@@ -6,11 +6,13 @@ import DatePicker from '../../Common/DatePicker';
 import { SaveAsDraft, SettingsIcon } from '../../../config/svg/MyGoalSvg';
 import { CreateKeyResult } from './../../V2/Goals/KeyResult/CreateKeyResult';
 import { OKRButton } from '../../Common/OKRButton';
-import { getUserDetails } from '../../../config/utils';
+import { formatDate, getReadTimer, getUserDetails, getUserName } from '../../../config/utils';
+import { AvatarGroup, Skeleton } from '@material-ui/lab';
 import { AddIconSvg } from '../../../config/svg/CommonSvg';
 import { CallOutTooltip } from '../CallOutTooltip';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
+import AlertDialog from '../../Common/Dialog';
 
 export const CreateObjectiveDetail: React.FC<any> = (props) => {
 	const {
@@ -44,6 +46,26 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 	} = props;
 
 	const loginUserAvatar = getUserDetails();
+	const [modalPropsOKR, setModalPropsOKR] = useState<any>({ open: false, type: '', message: '', module: '', data: {} });
+	const handleDateCloseModal = (event: any, type: Number) => {
+		if (type === 1) {
+			if (modalPropsOKR.type === 'updateDateForOKR') {
+				setModalPropsOKR({ open: false, type: '', message: '', module: '', data: {} });
+				handleDateChange(modalPropsOKR.data.date, '');
+			}
+		}
+		setModalPropsOKR({ open: false, type: '', message: '', module: '' });
+	};
+	const hasContributor = (objectiveDetail: any) => {
+		const krWithContributor = objectiveDetail.myGoalsDetails.filter(
+			(item: any) => item.contributors && item.contributors.length > 0
+		);
+		if (krWithContributor.length > 0) {
+			return true;
+		}
+		return false;
+	};
+
 	const isDisabled = () => {
 		return Boolean(objectiveDetail) &&
 			objectiveDetail?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR &&
@@ -274,7 +296,18 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 										<Box className='calender-date'>
 											<DatePicker
 												value={objectiveDetail.endDate}
-												handleDateChange={handleDateChange}
+												handleDateChange={(date: any) => {
+													console.log('objectiveDetail===========>', objectiveDetail);
+													setModalPropsOKR({
+														open: true,
+														type: 'updateDateForOKR',
+														message: hasContributor(objectiveDetail)
+															? t('updateObjectiveAttribute')
+															: t('updateObjAttrNoContributor'),
+														module: 'user',
+														data: { date: date, okr: objectiveDetail },
+													});
+												}}
 												name={''}
 												showLabel={false}
 												minDate={new Date()}
@@ -438,6 +471,14 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 						showNext={callOut.next}
 						showPrevious={callOut.prev}
 						showDone={callOut.done}
+					/>
+				)}
+				{modalPropsOKR.open && (
+					<AlertDialog
+						module={modalPropsOKR.module ? modalPropsOKR.module : 'user'}
+						message={modalPropsOKR.message}
+						handleCloseModal={handleDateCloseModal}
+						modalOpen={modalPropsOKR.open}
 					/>
 				)}
 			</Box>
