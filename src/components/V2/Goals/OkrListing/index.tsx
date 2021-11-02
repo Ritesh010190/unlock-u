@@ -1761,14 +1761,14 @@ export const OkrListing: React.FC<any> = (props) => {
 			module: 'myGoal',
 		});
 	};
-	
+
 	useEffect(() => {
 		if (showArchiveList) {
 			setOkrType('0');
 		} else {
 			setOkrType('1');
 		}
-	}, [showArchiveList])
+	}, [showArchiveList]);
 
 	const handleOkrTypeChange = (event: any) => {
 		setTabValue(0);
@@ -1789,14 +1789,14 @@ export const OkrListing: React.FC<any> = (props) => {
 			setTabButtonFilter('okrView');
 		} else if (tabValue === 1) {
 			setTabButtonFilter('teamView');
-		}else {
+		} else {
 			setTabButtonFilter('directReport');
 		}
 	}, [tabValue]);
 
 	const addDirectReportSortBy = (value: any) => {
-		setDirectReportFilter(value)
-	}
+		setDirectReportFilter(value);
+	};
 
 	const getFilter = () => {
 		// <GoalOkrFilter
@@ -2206,7 +2206,13 @@ export const OkrListing: React.FC<any> = (props) => {
 							/>
 						</OkrTabPanel>
 						<OkrTabPanel value={tabValue} index={2}>
-							<DirectReportCard directReportFilter={directReportFilter} userDetail={userDetail} year={year} cycleId={currentCycleId} {...props} />
+							<DirectReportCard
+								directReportFilter={directReportFilter}
+								userDetail={userDetail}
+								year={year}
+								cycleId={currentCycleId}
+								{...props}
+							/>
 						</OkrTabPanel>
 					</>
 				)}
