@@ -273,7 +273,7 @@ export const GoalAttributes: React.FC<any> = (props) => {
 		setIsCoachValue(event.target.checked);
 		setUpdateModalProps(true);
 	};
-
+	const [showSubmitCallouts, setshowSubmitCallouts] = useState(false);
 	return (
 		<Fragment>
 			<OKRDrawer
@@ -313,6 +313,7 @@ export const GoalAttributes: React.FC<any> = (props) => {
 						setUpdateModalProps={setUpdateModalProps}
 						isCoachValue={isCoachValue}
 						setIsCoachValue={setIsCoachValue}
+						setshowSubmitCallouts={setshowSubmitCallouts}
 						{...props}
 					/>
 				}
@@ -322,6 +323,7 @@ export const GoalAttributes: React.FC<any> = (props) => {
 				handleCancelClick={(event: any) => handleDrawerClose(event, 'close')}
 				hideDefaultButton={false}
 				isSaveButtonDisabled={isGoalAttributeUpdated()}
+				showSubmitCallouts={showSubmitCallouts}
 			/>
 			{goalAttributeModalProps.open && (
 				<AlertDialog

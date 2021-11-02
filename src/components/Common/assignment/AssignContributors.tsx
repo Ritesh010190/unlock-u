@@ -44,6 +44,13 @@ export const AssignContributors: React.FC<any> = (props) => {
 		setContributorDetails,
 		checkAlignStatus,
 		parentGoalTypeId,
+		setCallOut,
+		setAnchorElCallouts,
+		initialCallout,
+		setShowAssignKrDateCallouts,
+		showAssignKrDateCallouts,
+		setShowAssignKrTargetCallouts,
+		showAssignKrTargetCallouts,
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
@@ -68,7 +75,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 		krAssignerMessage: '',
 		metricName: '',
 		currencyName: '',
-		objectiveName: objectiveDetail?.objectiveName,
+		objectiveName: actionType === 'editKR' ? okr.objectiveName : objectiveDetail?.objectiveName,
 		cycleId: getLocalStorageItem('currentCycleId') || 0,
 		year,
 	};
@@ -835,6 +842,13 @@ export const AssignContributors: React.FC<any> = (props) => {
 				onSaveContributorDetailClick={onSaveContributorDetailClick}
 				dueCycle={okr?.dueCycle}
 				userAligned={userAligned}
+				setCallOut={setCallOut}
+				setAnchorElCallouts={setAnchorElCallouts}
+				initialCallout={initialCallout}
+				showAssignKrDateCallouts={showAssignKrDateCallouts}
+				setShowAssignKrDateCallouts={setShowAssignKrDateCallouts}
+				setShowAssignKrTargetCallouts={setShowAssignKrTargetCallouts}
+				showAssignKrTargetCallouts={showAssignKrTargetCallouts}
 			/>
 
 			{addContributorOpen ? (

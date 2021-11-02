@@ -696,7 +696,7 @@ export default class CompactViewTeamMap extends SampleBase {
 								background: {
 									color: 'none',
 								},
-								scrollLimit: 'Infinity'
+								scrollLimit: 'Infinity',
 							}}
 							scrollChange={() => {
 								if (ref_overview && ref_overview.current && !ref_overview.current.state.dragging) {
