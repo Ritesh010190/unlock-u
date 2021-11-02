@@ -1148,8 +1148,9 @@ export const OkrListing: React.FC<any> = (props) => {
 		return (
 			<>
 				{(props.listOkrResult &&
-                props.listOkrResult.myGoalOkrResponses &&
-                props.listOkrResult.myGoalOkrResponses.length > 0) || (showArchiveList && myArchiveGoalList && myArchiveGoalList.length > 0) ? (
+					props.listOkrResult.myGoalOkrResponses &&
+					props.listOkrResult.myGoalOkrResponses.length > 0) ||
+				(showArchiveList && myArchiveGoalList && myArchiveGoalList.length > 0) ? (
 					<Fragment>
 						{showArchiveList && myArchiveGoalList.length > 0
 							? getListHeader()
