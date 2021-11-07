@@ -483,7 +483,7 @@ export class DiagramSelectionHelper {
 		DiagramHelperUtil.RefreshDiagram(this.diagramIns);
 	}
 
-	SwapVirtualAndContributor() { }
+	SwapVirtualAndContributor() {}
 
 	SetChildsVisibility(node: any, visibility: boolean, isClearExpandProp: boolean = false) {
 		//if (node.data) {
@@ -598,7 +598,6 @@ export class DiagramSelectionHelper {
 				ins.SetElementVisibility(c, false);
 			}
 		});
-
 	}
 
 	GetRootKrNode(krItemNode: any) {

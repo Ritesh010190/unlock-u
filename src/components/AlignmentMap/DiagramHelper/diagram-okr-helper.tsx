@@ -86,9 +86,9 @@ export class DiagramOkrHelper {
 		} else {
 			style = !style
 				? {
-					strokeColor: 'none',
-					fill: 'none',
-				}
+						strokeColor: 'none',
+						fill: 'none',
+				  }
 				: style;
 			//let actionId = `${node.data.actionLevel > 0 ? '-left-con-port' : '-left-port'}`;
 			port = {
@@ -612,7 +612,6 @@ export class DiagramOkrHelper {
 		let bottomLineId = topNodeId + '_dist_link_helper' + '_btm_line';
 
 		if (targetOkrNode.offsetY - targetOkrNode.height / 2 - (srcOkrNode.offsetY + srcOkrNode.height / 2) >= 150) {
-
 			let topInfoNode = this.GetInfoLabelsObj(diagramIns, topNodeId, 'nodes');
 			let btmInfoNode = this.GetInfoLabelsObj(diagramIns, btmNodeId, 'nodes');
 

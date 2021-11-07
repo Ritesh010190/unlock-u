@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { ClickAwayListener, Grow, Popper, Typography } from '@material-ui/core';
+import { Box, ClickAwayListener, Grow, Popper, Typography } from '@material-ui/core';
 import { CancelIcon } from '../../config/svg/Action';
 import { OKRButton } from '../Common/OKRButton';
 import { WavingHandIcon } from '../../config/svg/CommonSvg';
@@ -19,15 +19,15 @@ export const CallOutTooltip: React.FC<any> = (props) => {
 		props.setAnchorEl(null);
 		props.setCallOut({ open: false, text: '' });
 	};
-	useEffect(() => {
-		if (open) {
-			setTimeout(() => {
-				props.setAnchorEl(null);
-				props.setCallOut({ open: false, text: '', timer: 0 });
-			}, timer);
-		}
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [open, timer]);
+	// useEffect(() => {
+	// 	if (open) {
+	// 		setTimeout(() => {
+	// 			props.setAnchorEl(null);
+	// 			props.setCallOut({ open: false, text: '', timer: 0 });
+	// 		}, timer);
+	// 	}
+	// 	// eslint-disable-next-line react-hooks/exhaustive-deps
+	// }, [open, timer]);
 	const modifiers = iconForText
 		? {
 				applyStyle: {
@@ -53,9 +53,13 @@ export const CallOutTooltip: React.FC<any> = (props) => {
 								{iconForText && <WavingHandIcon />}
 								{props.text}
 							</Typography>
-							{showPrevious && <OKRButton className='prev-btn' text={`Prev`} handleClick={handlePrev} />}
-							{showNext && <OKRButton className='next-btn' text={`Next`} handleClick={handleNext} />}
-							{showDone && <OKRButton className='done-btn' text={`Next`} handleClick={handleClose} />}
+							<Box
+								className={`callout-btn ${showNext && showPrevious ? ' ' : showNext ? 'callout-btn-onlynext' : ' '}`}
+							>
+								{showPrevious && <OKRButton className='prev-btn' text={`Prev`} handleClick={handlePrev} />}
+								{showNext && <OKRButton className='next-btn' text={`Next`} handleClick={handleNext} />}
+								{showDone && <OKRButton className='done-btn' text={`Done`} handleClick={handleClose} />}
+							</Box>
 						</>
 					</ClickAwayListener>
 				</Grow>

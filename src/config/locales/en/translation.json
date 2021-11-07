@@ -790,6 +790,12 @@
 	"Request11": "Request 1:1",
 	"krTeamGuidedText":"Selected team for which this key result is being created",
 	"krcontributorsGuidedText":"Now, Let's add some contributors. These are people who will help you in achieving this key result.",
-	"submitGuidedText":"You are all set! Now, Save and let’s add some key results."
+	"submitGuidedText":"You are all set! Now, Save and let’s add some key results.",
+	"availableLicenses": "Only {{availableLicenses}} available licenses on your instance.",
+	"letsAssignContributorGuidedText":"Pick contributors you think can add value. You can select all or pick a few individuals and assign them targets.Hit Next when done.",
+	"assignTargetGuidedText":"Let's add some tangible targets/Date for selected contributors.",
+	"assignKrDueDateGuidedText":"Assign a due date for this contributor... but not beyond your current cycle.",
+	"assignKrTargetGuidedText":"Let's start with the first one. Assign a target by clicking on “+ Target”"
+	
 	
 }

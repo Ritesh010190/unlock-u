@@ -98,6 +98,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const [linkObjectiveUserOpen, setLinkObjectiveUserOpen] = useState<boolean>(false);
 	const [isLinkObjectiveInitiated, setIsLinkObjectiveInitiated] = useState<boolean>(false);
 
+	const [currentValue, setCurrentValue] = useState(0);
 	//callout popup
 	const [showCallouts, setShowCallouts] = useState<boolean>(false);
 	useEffect(() => {
@@ -105,7 +106,64 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			setShowCallouts(true);
 		}
 	}, [props.onboardingCount]);
-	const initialCallout = { open: false, text: '', timer: 0, placement: '', classname: '' };
+	const initialCallout = {
+		open: false,
+		text: '',
+		placement: '',
+		classname: '',
+		currentCallout: '',
+		currentCalloutIndex: 0,
+		prev: false,
+		next: false,
+		done: false,
+	};
+
+	const calloutsData = [
+		{
+			open: true,
+			text: `${t('okrTitleGuidedText')}`,
+			placement: 'left-start',
+			classname: '',
+			currentCallout: 'okrTitle',
+			currentCalloutIndex: 0,
+			prev: false,
+			next: true,
+			done: false,
+		},
+		{
+			open: true,
+			text: `${t('desGuidedText')}`,
+			placement: 'left-start',
+			classname: 'desGuided',
+			currentCallout: 'okrDesc',
+			currentCalloutIndex: 1,
+			prev: true,
+			next: true,
+			done: false,
+		},
+		{
+			open: true,
+			text: '',
+			placement: 'left-start',
+			classname: 'middle-md-5',
+			currentCallout: '',
+			currentCalloutIndex: 2,
+			prev: true,
+			next: true,
+			done: false,
+		},
+		{
+			open: true,
+			text: `${t('ownerGuidedText')}`,
+			placement: 'left-start',
+			classname: 'middle-md',
+			currentCallout: 'okrOwner',
+			currentCalloutIndex: 3,
+			prev: true,
+			next: true,
+			done: false,
+		},
+	];
 	const [callOut, setCallOut] = useState(initialCallout);
 	const [anchorElCallouts, setAnchorElCallouts] = useState(null);
 	const inputRefOkrTitle: any = useRef();
@@ -119,15 +177,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		const timeout = setTimeout(() => {
 			//Callout for OKR Title Field
 			if (getLocalStorageItem('showCallouts')) {
-				setObjDesc(true);
 				setAnchorElCallouts(inputRefOkrTitle.current);
-				setCallOut({
-					open: true,
-					timer: getReadTimer(t('okrTitleGuidedText')),
-					text: `${t('okrTitleGuidedText')}`,
-					placement: 'left-start',
-					classname: '',
-				});
+				setCallOut(calloutsData[0]);
 			}
 		}, 1000);
 		return () => {
@@ -135,61 +186,38 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		};
 	}, [inputRefOkrTitle]);
 
-	const blurTitle = () => {
-		if (objDesc) {
-			//Callout for OKR Title Field
-			setAnchorElCallouts(inputRefOkrDescription.current);
-			setCallOut({
-				open: true,
-				timer: getReadTimer(t('desGuidedText')),
-				text: `${t('desGuidedText')}`,
-				placement: 'left-start',
-				classname: 'desGuided',
-			});
+	const nextCallout = (currentCalloutIndex: Number) => {
+		if (currentCalloutIndex === 0) {
+			setObjDesc(true);
+			setTimeout(() => {
+				//Callout for OKR Title Field
+				setAnchorElCallouts(inputRefOkrDescription.current);
+				setCallOut(calloutsData[1]);
+			}, 100);
+		} else if (currentCalloutIndex === 1) {
+			if (loggedInUserDetail.isTeamLeader) {
+				setAnchorElCallouts(inputRefOkrGoalType.current);
+				setCallOut({
+					...calloutsData[2],
+					text: `${t('teamAlignGuidedText')}`,
+					currentCallout: 'teamAlign',
+				});
+			} else {
+				setAnchorElCallouts(inputRefOkrGoalType.current);
+				setCallOut({
+					...calloutsData[2],
+					text: `${t('individualAlignGuidedText')}`,
+					currentCallout: 'individualAlign',
+				});
+			}
+		} else if (currentCalloutIndex === 2) {
+			setAnchorElCallouts(inputRefOkrOwner.current);
+			setCallOut(calloutsData[3]);
 		} else {
 			setAnchorElCallouts(null);
-			setCallOut({
-				open: false,
-				timer: 0,
-				text: '',
-				placement: '',
-				classname: '',
-			});
+			setCallOut(initialCallout);
 		}
-	};
-
-	const blurDesc = () => {
-		setAnchorElCallouts(inputRefOkrGoalType.current);
-		if (loggedInUserDetail.isTeamLeader) {
-			setCallOut({
-				open: true,
-				timer: getReadTimer(t('teamAlignGuidedText')),
-				text: `${t('teamAlignGuidedText')}`,
-				placement: 'left-start',
-				classname: 'middle-md-5',
-			});
-		} else {
-			setCallOut({
-				open: true,
-				timer: getReadTimer(t('individualAlignGuidedText')),
-				text: `${t('individualAlignGuidedText')}`,
-				placement: 'left-start',
-				classname: 'middle-md-5',
-			});
-		}
-
-		setTimeout(() => {
-			setAnchorElCallouts(inputRefOkrOwner.current);
-			setCallOut({
-				open: true,
-				timer: getReadTimer(t('ownerGuidedText')),
-				text: `${t('ownerGuidedText')}`,
-				placement: 'left-start',
-				classname: 'middle-md',
-			});
-		}, 9000);
-
-		setTimeout(() => {
+		/*else if (currentCallout === 'okrOwner') {
 			var element = document.getElementById('inputRefAVirtualLink');
 			if (element && getLocalStorageItem('showCallouts')) {
 				element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
@@ -197,24 +225,45 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			setAnchorElCallouts(inputRefOkrDate.current);
 			setCallOut({
 				open: true,
-				timer: getReadTimer(t('dateGuidedText')),
 				text: `${t('dateGuidedText')}`,
 				placement: 'left-start',
 				classname: 'middle-md-10',
+				currentCallout: 'okrDate',
+				prev: true,
+				next: true,
 			});
-		}, 18000);
-		setTimeout(() => {
+		} else if (currentCallout === 'okrDate') {
 			setAnchorElCallouts(virtualLinkRef.current);
 			setCallOut({
 				open: true,
-				timer: getReadTimer(t('virtuaLinkGuidedText')),
 				text: `${t('virtuaLinkGuidedText')}`,
 				placement: 'left-start',
 				classname: 'middle-md-10',
+				currentCallout: 'virtualLink',
+				prev: true,
+				next: true,
 			});
-		}, 26000);
+		} else if (currentCallout === 'virtualLink') {
+			props.setshowSubmitCallouts(true);
+			setAnchorElCallouts(null);
+			setCallOut(initialCallout);
+		}*/
 	};
 
+	const prevCallout = (currentCalloutIndex: Number) => {
+		if (currentCalloutIndex === 0) {
+		} else if (currentCalloutIndex === 1) {
+			setAnchorElCallouts(inputRefOkrTitle.current);
+			setCallOut(calloutsData[0]);
+		} else if (currentCalloutIndex === 2) {
+			setAnchorElCallouts(inputRefOkrDescription.current);
+			setCallOut(calloutsData[1]);
+		} else if (currentCalloutIndex === 3) {
+		} else {
+			setAnchorElCallouts(null);
+			setCallOut(initialCallout);
+		}
+	};
 	useEffect(() => {
 		if (updateModalProps === true) {
 			let callReset = resetObjectiveContributor();
@@ -1102,7 +1151,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 									setGoalsAttribute({ ...goalsAttribute, objectiveName: event.target.value });
 								}}
 								inputRef={inputRefOkrTitle}
-								onBlur={blurTitle}
 							/>
 						</Box>
 						<Box className='desc-action'>
@@ -1159,7 +1207,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 											objectiveDescription: value.toString('html') === '<p><br></p>' ? '' : value.toString('html'),
 										});
 									}}
-									onBlurDesc={blurDesc}
+									//onBlurDesc={blurDesc}
 								/>
 							</Typography>
 						</Collapse>
@@ -1658,13 +1706,12 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					setAnchorEl={setAnchorElCallouts}
 					setCallOut={setCallOut}
 					text={callOut.text}
-					timer={callOut.timer}
 					placement={callOut.placement}
 					classname={callOut.classname}
-					handlePrev={() => {}}
-					handleNext={() => {}}
-					showNext={true}
-					showPrevious={true}
+					handlePrev={() => prevCallout(callOut.currentCalloutIndex)}
+					handleNext={() => nextCallout(callOut.currentCalloutIndex)}
+					showNext={callOut.next}
+					showPrevious={callOut.prev}
 				/>
 			)}
 		</Fragment>

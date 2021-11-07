@@ -23,6 +23,8 @@ const INITIAL_STATE = {
 	listOkrStatusResult: [],
 	deltaScoreStatus: '',
 	deltaScoreResult: [],
+	archiveList: [],
+	archiveListStatus: '',
 };
 
 export default function okrReducer(state = INITIAL_STATE, action) {
@@ -250,6 +252,27 @@ export default function okrReducer(state = INITIAL_STATE, action) {
 		case actionTypes.RESET_OKR: {
 			return {
 				...INITIAL_STATE,
+			};
+		}
+		case actionTypes.ARCHIVE_OKR_PENDING: {
+			return {
+				...state,
+				archiveList: [],
+				archiveListStatus: 'pending',
+			};
+		}
+		case actionTypes.ARCHIVE_OKR_SUCCESS: {
+			return {
+				...state,
+				archiveList: action.payload.entity,
+				archiveListStatus: 'success',
+			};
+		}
+		case actionTypes.ARCHIVE_OKR_FAILED: {
+			return {
+				...state,
+				archiveList: [],
+				archiveListStatus: 'error',
 			};
 		}
 		default:

@@ -8,7 +8,7 @@ let nodeExpandedStr = 'IsNodeExpanded';
 let nodeVirtualExpandedStr = 'IsNodeVirtualExpanded';
 export class DiagramLayoutHelper {
 	startY: any;
-	constructor(diagramInstance: any) { }
+	constructor(diagramInstance: any) {}
 	SetDiagramInstance(diagramInstance: any, diagramOkrHelperIns: any) {
 		diagramIns = diagramInstance;
 		diagramOkrHelper = diagramOkrHelperIns;
