@@ -70,6 +70,7 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 
 	const handleCloseGuideMe = () => {
 		setLocalStorageItem('showCallouts', true);
+		setLocalStorageItem('calloutPanel', 'createOkr');
 		setOpenOnboarding(false);
 
 		let addBtn = document.getElementById('obj-header');
@@ -92,6 +93,7 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 	const handleClose = () => {
 		handleCloseBoard('ready');
 		setLocalStorageItem('showCallouts', true);
+		setLocalStorageItem('calloutPanel', 'createOkr');
 	};
 	const handleCloseBoard = async (type: any) => {
 		setOpenOnboarding(false);

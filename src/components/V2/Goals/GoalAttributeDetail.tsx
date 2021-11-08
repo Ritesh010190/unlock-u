@@ -14,7 +14,6 @@ import {
 	Avatar,
 	Tooltip,
 } from '@material-ui/core';
-import moment from 'moment';
 import DatePicker from '../../Common/DatePicker';
 import {
 	AddIconSvg,
@@ -22,16 +21,13 @@ import {
 	IndividualIcon,
 	TeamIcon,
 	VirtualDeleteIcon,
-	LinkingIcon,
 	VirtualLinkContributorIcon,
 } from '../../../config/svg/CommonSvg';
 import { Enums } from '../../../config/enums';
 import {
-	formatDate,
 	getMinDate,
 	getRandomBackgroundColor,
 	getRandomColor,
-	getReadTimer,
 	getUserDetails,
 	getUserName,
 } from '../../../config/utils';
@@ -42,7 +38,6 @@ import { DownFilledArrow } from '../../../config/svg/ArrowSvg';
 import { SearchOwnerPopover } from './SearchOwnerPopover';
 import AlertDialog from '../../Common/Dialog';
 import { LinkObjectivePopover } from './LinkObjectivePopover';
-import { useSnackbar } from 'notistack';
 import { TeamsOkr } from './TeamsOkr';
 import { CallOutTooltip } from '../../OkrAction/CallOutTooltip';
 
@@ -314,6 +309,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			setCallOut(initialCallout);
 		}
 	};
+
 	useEffect(() => {
 		if (updateModalProps === true) {
 			let callReset = resetObjectiveContributor();
@@ -398,6 +394,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			isCoach: true,
 		});
 	};
+
 	const setTeamOwner = (selectedTeamData: any) => {
 		setGoalsAttribute({
 			...goalsAttribute,
@@ -418,6 +415,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			isCoach: isCoachValue,
 		});
 	};
+
 	useEffect(() => {
 		if (selectedTeams && selectedTeams.length > 0) {
 			let coachTeam = [];

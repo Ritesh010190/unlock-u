@@ -380,7 +380,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 							<Box className='create-obj-col'>
 								<Box className='okr-col1'>
 									<TextField
-										className='add-kr 90899'
+										className='add-kr'
 										value={keyData.keyDescription}
 										onChange={handleKRNameChange}
 										onFocus={handleKRFocus}
@@ -500,6 +500,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 									<OKRButton
 										className='settings-btn'
 										handleClick={(e) => {
+											setLocalStorageItem('calloutPanel', 'krDrawer');
 											setCallOut && setCallOut(initialCallout);
 											handleDrawerOpen(e);
 										}}

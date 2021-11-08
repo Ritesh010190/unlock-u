@@ -47,7 +47,7 @@ import { AddIconSvg, DashIcon } from '../../../../config/svg/CommonSvg';
 import { NumberFormatComponent } from '../../../Common/NumberFormat';
 import { CallOutTooltip } from '../../../OkrAction/CallOutTooltip';
 import { AssignContributors } from '../../../Common/assignment/AssignContributors';
-import { getLocalStorageItem } from '../../../../services/StorageService';
+import { getLocalStorageItem, removeLocalStorageItem } from '../../../../services/StorageService';
 
 export const KeyResultAttributes: React.FC<any> = (props) => {
 	const {
@@ -777,11 +777,16 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				transitionDuration={{ enter: 500, exit: 1000 }}
 				moreButton={<></>}
 				handleDrawerClose={(event: any) => {
+					removeLocalStorageItem('calloutPanel');
 					setCallOut && setCallOut(initialCallout);
 					handleDrawerClose(event, 'close');
 				}}
-				handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
+				handleSaveClick={(event: any) => {
+					removeLocalStorageItem('calloutPanel');
+					handleDrawerClose(event, 'save');
+				}}
 				handleCancelClick={(event: any) => {
+					removeLocalStorageItem('calloutPanel');
 					setCallOut && setCallOut(initialCallout);
 					handleDrawerClose(event, 'close');
 				}}

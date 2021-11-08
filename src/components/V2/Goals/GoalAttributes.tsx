@@ -6,6 +6,7 @@ import { GoalAttributeDetail } from './GoalAttributeDetail';
 import AlertDialog from '../../Common/Dialog';
 import { formatDate, getUserDetails, isModulePermission } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
+import { removeLocalStorageItem } from '../../../services/StorageService';
 
 interface GoalAttributeModalProps {
 	open: boolean;
@@ -318,9 +319,18 @@ export const GoalAttributes: React.FC<any> = (props) => {
 					/>
 				}
 				moreButton={<></>}
-				handleDrawerClose={(event: any) => closeCalled(event)}
-				handleSaveClick={(event: any) => checkIfOwnerChanged(event)}
-				handleCancelClick={(event: any) => handleDrawerClose(event, 'close')}
+				handleDrawerClose={(event: any) => {
+					removeLocalStorageItem('calloutPanel');
+					closeCalled(event);
+				}}
+				handleSaveClick={(event: any) => {
+					removeLocalStorageItem('calloutPanel');
+					checkIfOwnerChanged(event);
+				}}
+				handleCancelClick={(event: any) => {
+					removeLocalStorageItem('calloutPanel');
+					handleDrawerClose(event, 'close');
+				}}
 				hideDefaultButton={false}
 				isSaveButtonDisabled={isGoalAttributeUpdated()}
 				showSubmitCallouts={showSubmitCallouts}

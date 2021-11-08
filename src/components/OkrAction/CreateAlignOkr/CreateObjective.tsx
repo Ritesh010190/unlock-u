@@ -547,6 +547,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 			setIsGoalCreated(false);
 		}
 		removeLocalStorageItem('showCallouts');
+		removeLocalStorageItem('calloutPanel');
 		setIsTabChanged(false);
 	};
 
@@ -733,6 +734,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 			if (response === 'success') {
 				if (type !== 4) {
 					removeLocalStorageItem('showCallouts');
+					removeLocalStorageItem('calloutPanel');
 				}
 
 				setShowKr(false);

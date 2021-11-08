@@ -9,7 +9,7 @@ import { OKRButton } from '../../Common/OKRButton';
 import { getUserDetails } from '../../../config/utils';
 import { AddIconSvg } from '../../../config/svg/CommonSvg';
 import { CallOutTooltip } from '../CallOutTooltip';
-import { getLocalStorageItem } from '../../../services/StorageService';
+import { getLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 
 export const CreateObjectiveDetail: React.FC<any> = (props) => {
@@ -219,8 +219,19 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 				clearTimeout(timeout);
 			};
 		}
+		if (getLocalStorageItem('calloutPanel') === 'createOkr') {
+			const timeout = setTimeout(() => {
+				inputRefOkrTitle.current.focus();
+				//Callout for OKR Title Field
+				setAnchorElCallouts(inputRefOkrTitle.current);
+				setCallOut(calloutsData[0]);
+			}, 500);
+			return () => {
+				clearTimeout(timeout);
+			};
+		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [inputRefOkrTitle]);
+	}, [inputRefOkrTitle, getLocalStorageItem('calloutPanel')]);
 
 	return (
 		<Collapse in={showAddGoal}>
@@ -310,6 +321,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 								className='settings-btn'
 								icon={<SettingsIcon />}
 								handleClick={(e) => {
+									setLocalStorageItem('calloutPanel', 'okrDrawer');
 									setCallOut(initialCallout);
 									handleDrawerOpen(e);
 								}}
