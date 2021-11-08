@@ -114,9 +114,12 @@ export default function Profile(props) {
 									centered
 								>
 									<Tab key={'UpdateProfile'} label={t('updateProfile')} />
-									{isModulePermission(6, 'Profile', 'Edit Profile') && isChangePwdVisible && (
+									{isModulePermission(6, 'Profile', 'Edit Profile')  && (
 										<Tab key={'ChangePassword'} label={t('changePassword')} />
 									)}
+									{/* {isModulePermission(6, 'Profile', 'Edit Profile') && isChangePwdVisible && (
+										<Tab key={'ChangePassword'} label={t('changePassword')} />
+									)} */}
 								</Tabs>
 							</div>
 							<div className='okr-drawer-content' id='custom-scroll'>
