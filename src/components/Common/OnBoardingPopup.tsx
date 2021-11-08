@@ -69,31 +69,41 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 	};
 
 	const handleCloseGuideMe = () => {
+		const activePanel = props.activeOnboardingPanel;
+		props.updateCalloutPanel('');
 		setLocalStorageItem('showCallouts', true);
-		setLocalStorageItem('calloutPanel', 'createOkr');
+		setTimeout(() => {
+			if (activePanel) {
+				props.updateCalloutPanel(activePanel);
+			} else {
+				props.updateCalloutPanel('createOkr');
+			}
+		}, 500);
 		setOpenOnboarding(false);
 
-		let addBtn = document.getElementById('obj-header');
-		addBtn?.classList.add('guided-btn');
-		if (document.getElementById('dashboard')) {
-			scrollTo();
-		} else {
-			setTimeout(function () {
-				window.scroll({ top: 150, left: 0, behavior: 'smooth' });
-			}, 500);
+		if (activePanel === '' || activePanel === 'createOkr') {
+			let addBtn = document.getElementById('obj-header');
+			addBtn?.classList.add('guided-btn');
+			if (document.getElementById('dashboard')) {
+				scrollTo();
+			} else {
+				setTimeout(function () {
+					window.scroll({ top: 150, left: 0, behavior: 'smooth' });
+				}, 500);
+			}
+			setTimeout(() => {
+				addBtn?.classList.remove('guided-btn');
+				scrollTo();
+				window.scroll({ top: document.documentElement.scrollTop + 2, left: 0, behavior: 'smooth' });
+				props.showAddGoalForm(true);
+			}, 2000);
 		}
-		setTimeout(() => {
-			addBtn?.classList.remove('guided-btn');
-			scrollTo();
-			window.scroll({ top: document.documentElement.scrollTop + 2, left: 0, behavior: 'smooth' });
-			props.showAddGoalForm(true);
-		}, 2000);
 	};
 
 	const handleClose = () => {
 		handleCloseBoard('ready');
 		setLocalStorageItem('showCallouts', true);
-		setLocalStorageItem('calloutPanel', 'createOkr');
+		props.updateCalloutPanel('createOkr');
 	};
 	const handleCloseBoard = async (type: any) => {
 		setOpenOnboarding(false);

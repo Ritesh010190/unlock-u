@@ -134,7 +134,7 @@ export const Goals: React.FC<any> = (props) => {
 		}
 
 		removeLocalStorageItem('showCallouts');
-		removeLocalStorageItem('calloutPanel');
+		props.updateCalloutPanel('');
 		// props.updateOnboardingCount({
 		// 	skipCount: 0,
 		// 	readyCount: 0,

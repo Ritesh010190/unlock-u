@@ -41,6 +41,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 		listOkrResult,
 		isDataSaved,
 		setIsDataSaved,
+		activeOnboardingPanel,
 	} = props;
 
 	const loginUserAvatar = getUserDetails();
@@ -219,7 +220,11 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 				clearTimeout(timeout);
 			};
 		}
-		if (getLocalStorageItem('calloutPanel') === 'createOkr') {
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [inputRefOkrTitle]);
+
+	useEffect(() => {
+		if (showAddGoal && activeOnboardingPanel === 'createOkr') {
 			const timeout = setTimeout(() => {
 				inputRefOkrTitle.current.focus();
 				//Callout for OKR Title Field
@@ -231,7 +236,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 			};
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [inputRefOkrTitle, getLocalStorageItem('calloutPanel')]);
+	}, [activeOnboardingPanel]);
 
 	return (
 		<Collapse in={showAddGoal}>
@@ -321,7 +326,10 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 								className='settings-btn'
 								icon={<SettingsIcon />}
 								handleClick={(e) => {
-									setLocalStorageItem('calloutPanel', 'okrDrawer');
+									props.updateCalloutPanel('');
+									setTimeout(() => {
+										props.updateCalloutPanel('okrDrawer');
+									}, 500);
 									setCallOut(initialCallout);
 									handleDrawerOpen(e);
 								}}
