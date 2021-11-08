@@ -695,6 +695,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	useEffect(() => {
 		let teamData = getTeamData();
 		if (activeOnboardingPanel === 'krDrawer' && getLocalStorageItem('showCallouts') === 'true') {
+			setShowCallouts(true);
 			if (teamData === '') {
 				const timeout = setTimeout(() => {
 					if (inputRefKrTitle && inputRefKrTitle.current) {
@@ -706,7 +707,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				return () => {
 					clearTimeout(timeout);
 				};
-			} else if (teamData !== '') {
+			} else {
 				//setKrDesc(true);
 				const timeout = setTimeout(() => {
 					//Callout for KR Title Field
