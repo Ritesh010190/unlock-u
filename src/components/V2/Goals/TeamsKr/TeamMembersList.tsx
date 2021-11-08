@@ -27,14 +27,10 @@ export const TeamMembersList: React.FC<any> = (props) => {
 		teamsLoading,
 		t,
 		completeOrgData,
-		selectedValues,
 		handleNext,
 		handleCancel,
 		setSelectedTeamIds,
 		selectedTeamIds,
-		setIsParentChecked,
-		isParentChecked,
-		prepareContributorList,
 		setCompleteOrgData,
 		keyAttribute,
 		keyData,
@@ -43,89 +39,105 @@ export const TeamMembersList: React.FC<any> = (props) => {
 		setCallOut,
 		setAnchorElCallouts,
 		initialCallout,
+		selectedParents,
+		setSelectedParents,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
-	const [isParentCheckboxClicked, setIsParentCheckboxClicked] = useState<boolean>(false);
-	const [searchTeamUsers, setSearchTeamUsers] = useState<any[]>([]);
-	const [externalUser, setExternalUser] = useState<any[]>([]);
+	const [intermediateList, setIntermediateList] = useState<any[]>([]);
 
 	useEffect(() => {
-		if (completeOrgData && completeOrgData.length > 0 && completeOrgData[0].children.length > 0) {
-			let users: any[] = [];
-			let external: any[] = [];
-			completeOrgData[0].children.forEach((child: any) => {
-				users.push({
-					...child,
-					designation: child.secondaryText,
-				});
-				if (child.isExternal === true) {
-					external.push(child);
-				}
-			});
-			setExternalUser(external);
-			setSearchTeamUsers(users);
-			if (selectedTeamIds.length > 0) {
-				setIsParentChecked(completeOrgData[0].children.length === selectedTeamIds.length ? true : false);
-			} else {
-				setIsParentChecked(false);
-			}
-		}
-	}, [completeOrgData]);
-
-	useEffect(() => {
-		if (selectedTeamIds !== undefined) {
+		if (
+			selectedTeamIds !== undefined &&
+			selectedTeamIds.length > 0 &&
+			completeOrgData &&
+			completeOrgData.length > 0 &&
+			completeOrgData[0].children.length > 0
+		) {
 			setSelectedTeamIds(selectedTeamIds);
-			if (
-				selectedTeamIds.length > 0 &&
-				completeOrgData &&
-				completeOrgData.length > 0 &&
-				completeOrgData[0].children.length > 0
-			) {
-				setIsParentChecked(completeOrgData[0].children.length === selectedTeamIds.length ? true : false);
-			} else {
-				setIsParentChecked(false);
-			}
+			setParentSelection(selectedTeamIds);
 		}
 	}, [selectedTeamIds]);
 
 	const parentSelected = (item: any, e: any) => {
 		let isChecked: boolean = e.target.checked;
-		setIsParentChecked(isChecked);
-		let selectedIdsL: any[] = [];
+		let selectedIdsL: any[] = Object.assign([], selectedTeamIds);
+		let indexParent = selectedParents.indexOf(item.id);
 		if (isChecked === true) {
-			item.children.forEach((child: any) => {
-				selectedIdsL.push(child.id);
-			});
+			if (indexParent === -1) {
+				selectedParents.push(item.id);
+				item.children.forEach((child: any) => {
+					selectedIdsL.push(child.id);
+				});
+			}
 		} else {
+			if (indexParent !== -1) {
+				selectedParents.splice(indexParent, 1);
+			}
 			item.children.forEach((child: any) => {
 				if (child.isAlreadyAligned === true) {
 					selectedIdsL.push(child.id);
+				} else {
+					let selectedIndex = selectedIdsL.indexOf(child.id);
+					if (selectedIndex !== -1) {
+						selectedIdsL.splice(selectedIndex, 1);
+					}
 				}
 			});
 		}
+		selectedIdsL = selectedIdsL.filter((c: any, index: any) => {
+			return selectedIdsL.indexOf(c) === index;
+		});
 		setSelectedTeamIds(selectedIdsL);
-		setIsParentCheckboxClicked(isChecked);
 	};
 
 	const childSelected = (item: any, e: any) => {
 		let isChecked: boolean = e.target.checked;
 		let selectedList: any[] = Object.assign([], selectedTeamIds);
-		const index = selectedList.indexOf(item.id, 0);
+		const index = selectedList.indexOf(item.id);
 		if (isChecked === true && index === -1) {
 			selectedList.push(item.id);
 		} else if (isChecked === false) {
-			if (index > -1) {
+			if (index !== -1) {
 				selectedList.splice(index, 1);
 			}
 		}
 		setSelectedTeamIds(selectedList);
-		setIsParentChecked(completeOrgData[0].children.length === selectedList.length);
-
-		if (isChecked === false) {
-			setIsParentCheckboxClicked(
-				completeOrgData[0].children.length > selectedTeamIds.length ? false : isParentCheckboxClicked
-			);
-		}
+	};
+	const setParentSelection = (selectedList: any) => {
+		let intermediateL = Object.assign([], intermediateList);
+		let selectedParentsL = Object.assign([], selectedParents);
+		completeOrgData.forEach((parent: any) => {
+			let selectedchild: any[] = [];
+			parent.children.forEach((child: any) => {
+				if (selectedList.indexOf(child.id) !== -1) {
+					selectedchild.push(child.id);
+				}
+			});
+			let selParentIndex = selectedParentsL.indexOf(parent.id);
+			if (selectedchild.length === parent.children.length) {
+				selectedParentsL.push(parent.id);
+			} else {
+				if (selParentIndex !== -1) {
+					selectedParentsL.splice(selParentIndex, 1);
+				}
+				let selInterIndex = intermediateL.indexOf(parent.id);
+				if (selectedchild.length > 0) {
+					intermediateL.push(parent.id);
+				} else {
+					if (selInterIndex !== -1) {
+						intermediateL.splice(selInterIndex, 1);
+					}
+				}
+			}
+		});
+		intermediateL = intermediateL.filter((c: any, index: any) => {
+			return intermediateL.indexOf(c) === index;
+		});
+		selectedParentsL = selectedParentsL.filter((c: any, index: any) => {
+			return selectedParentsL.indexOf(c) === index;
+		});
+		setIntermediateList(intermediateL);
+		setSelectedParents(selectedParentsL);
 	};
 	const prepareTreeChild = (orgData: any, childData: any) => {
 		return {
@@ -142,7 +154,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 			colorCode: childData.colorCode,
 			canHaveForm: true,
 			isParent: false,
-			parentID: orgData.organisationId,
+			parentID: childData.organisationId,
 			teamId: childData.organisationId,
 			startDate: keyAttribute.startDate ? keyAttribute.startDate : keyData.startDate,
 			dueDate: keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate,
@@ -165,27 +177,44 @@ export const TeamMembersList: React.FC<any> = (props) => {
 			selectedList.splice(indexS, 1);
 		}
 		setSelectedTeamIds(selectedList);
-		setIsParentChecked(completeOrgData[0].children.length === selectedList.length);
-
-		setIsParentCheckboxClicked(
-			completeOrgData[0].children.length > selectedTeamIds.length ? false : isParentCheckboxClicked
-		);
 	};
 	const userSelected = async (selectedUser: any) => {
 		let user = selectedUser[0];
 		let childExists: boolean = false;
-		completeOrgData[0].children.forEach((element: any) => {
-			if (element.id === completeOrgData[0].id + '_' + user.employeeId) {
-				childExists = true;
-				user = element;
+		let externalIndex = 0;
+		completeOrgData.forEach((parent: any, parentIndex: any) => {
+			parent.children.forEach((element: any) => {
+				if (element.id === parent.id + '_' + user.employeeId) {
+					childExists = true;
+					user = element;
+				}
+			});
+			if (parent.id === 'external') {
+				externalIndex = parentIndex;
 			}
 		});
 		if (childExists === false) {
 			let isAligned = await userAligned(user);
 			if (isAligned === false) {
-				user = prepareTreeChild(completeOrgData[0], user);
+				if (externalIndex !== 0) {
+					user = prepareTreeChild(completeOrgData[externalIndex], user);
+				} else {
+					completeOrgData.push({
+						id: 'external',
+						organisationId: 'external',
+						organisationName: '',
+						membersCount: 0,
+						backGroundColorCode: '',
+						colorCode: '',
+						children: [],
+						parentName: '',
+						imagePath: '',
+					});
+					externalIndex = completeOrgData.length - 1;
+					user = prepareTreeChild(completeOrgData[externalIndex], user);
+				}
 				let fullList = Object.assign([], completeOrgData);
-				fullList[0].children.push(user);
+				fullList[externalIndex].children.push(user);
 				setCompleteOrgData(fullList);
 				childSelected(user, { target: { checked: true } });
 			}
@@ -255,11 +284,6 @@ export const TeamMembersList: React.FC<any> = (props) => {
 						<Box className='assign-contributor-panel' {...({ ref: letsAssignContributorTitle } as any)}>
 							{treeNodesData != null && treeNodesData.length > 0 ? (
 								<Fragment>
-									<ListItem className='teams-kr-tag' id={`custom-scroll-id-${treeNodesData[0].id}`}>
-										<ListItemText>
-											<UserInfo userInfo={treeNodesData[0]} chartProps={props} />
-										</ListItemText>
-									</ListItem>
 									<Box className='contributor-search'>
 										<GlobalSearch
 											{...props}
@@ -268,87 +292,63 @@ export const TeamMembersList: React.FC<any> = (props) => {
 											fetchCycleUsers={true}
 											placeHolderText={t('SearchTeamMembers')}
 										/>
-										{/*<SearchUsers
-											module={'myGoal'}
-											{...props}
-											onSelectedUser={() => {}}
-											onInputChange={() => {}}
-											showTeamsUsersOnly={true}
-											linkObjectiveData={searchTeamUsers}
-											linkSelectedOwner={userSelected}
-											placeHolderText={t('SearchTeamMembers')}
-										/>*/}
 									</Box>
 									<Box className='teams-nested-list'>
 										<List component='div' disablePadding className='assigned-team-list'>
 											{treeNodesData != null && treeNodesData.length > 0 ? (
 												treeNodesData.map((item: any) => (
 													<Fragment>
-														<ListItem button className='assigned-team' id={`custom-scroll-id-${item.id}`}>
-															<ListItemIcon>
-																<Checkbox
-																	inputProps={{ 'aria-label': 'uncontrolled-checkbox' }}
-																	onChange={(e) => {
-																		parentSelected(item, e);
-																	}}
-																	checked={isParentChecked}
-																	indeterminate={
-																		selectedTeamIds.length === 0
-																			? false
-																			: completeOrgData && completeOrgData[0].children.length > selectedTeamIds.length
-																			? true
-																			: false
-																	}
-																/>
-															</ListItemIcon>
-															<ListItemText className='teams-select-all'>Select All</ListItemText>
-														</ListItem>
+														{item.id === 'external' ? (
+															<span className='external-user'>
+																<ExternalContributorIcon /> {t('externalContributor')}
+															</span>
+														) : (
+															<ListItem button className='assigned-team' id={`custom-scroll-id-${item.id}`}>
+																<ListItemIcon>
+																	<Checkbox
+																		inputProps={{ 'aria-label': 'uncontrolled-checkbox' }}
+																		onChange={(e) => {
+																			parentSelected(item, e);
+																		}}
+																		checked={selectedParents.indexOf(item.id) !== -1}
+																		indeterminate={
+																			selectedTeamIds.length === 0
+																				? false
+																				: completeOrgData &&
+																				  completeOrgData.length > 0 &&
+																				  intermediateList.indexOf(item.id) !== -1 &&
+																				  selectedParents.indexOf(item.id) === -1
+																				? true
+																				: false
+																		}
+																	/>
+																</ListItemIcon>
+																<ListItemText className='teams-select-all'>
+																	<UserInfo userInfo={item} chartProps={props} />
+																</ListItemText>
+															</ListItem>
+														)}
 														<Collapse in={open} timeout='auto' unmountOnExit className='assigned-team-members'>
 															<List component='div' disablePadding>
-																{item.children.map((child: any) =>
-																	child.isExternal === true ? (
-																		<></>
-																	) : (
-																		<ListItem
-																			id={`custom-scroll-id-${child.id}`}
-																			button
-																			className={`${child.isAlreadyAligned === true ? 'already-aligned-child' : ''}`}
-																		>
-																			<ListItemIcon>
-																				<Checkbox
-																					inputProps={{ 'aria-label': 'uncontrolled-checkbox' }}
-																					checked={selectedTeamIds.indexOf(child.id) !== -1}
-																					onChange={(e) => {
-																						childSelected(child, e);
-																					}}
-																					disabled={child.isAlreadyAligned === true ? true : false}
-																				/>
-																			</ListItemIcon>
-																			<ListItemText>
-																				<UserInfo userInfo={child} chartProps={props} />
-																			</ListItemText>
-																		</ListItem>
-																	)
-																)}
-																{externalUser.length > 0 && (
-																	<span className='external-user'>
-																		<ExternalContributorIcon /> {t('externalContributor')}
-																	</span>
-																)}
-																{externalUser.map((child: any) =>
-																	child.isExternal === true ? (
-																		<ListItem id={`custom-scroll-id-${child.id}`} button>
-																			<ListItemIcon>
-																				<Checkbox
-																					inputProps={{ 'aria-label': 'uncontrolled-checkbox' }}
-																					checked={selectedTeamIds.indexOf(child.id) !== -1}
-																					onChange={(e) => {
-																						childSelected(child, e);
-																					}}
-																				/>
-																			</ListItemIcon>
-																			<ListItemText>
-																				<UserInfo userInfo={child} chartProps={props} />
+																{item.children.map((child: any) => (
+																	<ListItem
+																		id={`custom-scroll-id-${child.id}`}
+																		button
+																		className={`${child.isAlreadyAligned === true ? 'already-aligned-child' : ''}`}
+																	>
+																		<ListItemIcon>
+																			<Checkbox
+																				inputProps={{ 'aria-label': 'uncontrolled-checkbox' }}
+																				checked={selectedTeamIds.indexOf(child.id) !== -1}
+																				onChange={(e) => {
+																					childSelected(child, e);
+																				}}
+																				disabled={child.isAlreadyAligned === true ? true : false}
+																			/>
+																		</ListItemIcon>
+																		<ListItemText>
+																			<UserInfo userInfo={child} chartProps={props} />
+																			{child.isExternal === true && (
 																				<Box
 																					className='search-user-close-icon'
 																					onClick={(e) => {
@@ -357,12 +357,10 @@ export const TeamMembersList: React.FC<any> = (props) => {
 																				>
 																					<LinkDeleteIcon />
 																				</Box>
-																			</ListItemText>
-																		</ListItem>
-																	) : (
-																		<></>
-																	)
-																)}
+																			)}
+																		</ListItemText>
+																	</ListItem>
+																))}
 															</List>
 														</Collapse>
 													</Fragment>
@@ -397,7 +395,15 @@ export const TeamMembersList: React.FC<any> = (props) => {
 				handleDrawerClose={handleCancel}
 				handleSaveClick={(event: any) => {
 					if (completeOrgData && completeOrgData.length > 0 && completeOrgData[0].children.length > 0) {
-						if (isParentChecked === true) {
+						let externalIndex = selectedParents.indexOf('external');
+						externalIndex !== -1 && selectedParents.splice(externalIndex, 1);
+						let isAllTeamSelected = true;
+						completeOrgData.forEach((parent: any) => {
+							if (parent.id !== 'external' && selectedParents.indexOf(parent.id) === -1) {
+								isAllTeamSelected = false;
+							}
+						});
+						if (isAllTeamSelected === true) {
 							handleNext(3);
 						} else {
 							handleNext(1);
