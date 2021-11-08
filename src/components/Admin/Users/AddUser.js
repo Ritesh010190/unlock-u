@@ -253,7 +253,7 @@ export const AddUser = (props) => {
 					</div>
 					{loader && <LinearLoader data={props.addUsersStatus === 'success'} />}
 
-					{props.addUserType === 'users' && licenseDetails.note && (
+					{licenseDetails.note && (
 						<div className='okr-form-notes errorMsg'>
 							<Typography>
 								<strong>{`${t('RoleEditNote')}:`}</strong> {licenseDetails.note}
