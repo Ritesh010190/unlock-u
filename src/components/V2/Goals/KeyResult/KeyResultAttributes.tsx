@@ -694,7 +694,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		let teamData = getTeamData();
-		if (activeOnboardingPanel === 'krDrawer') {
+		if (activeOnboardingPanel === 'krDrawer' && getLocalStorageItem('showCallouts') === 'true') {
 			if (teamData === '') {
 				const timeout = setTimeout(() => {
 					if (inputRefKrTitle && inputRefKrTitle.current) {

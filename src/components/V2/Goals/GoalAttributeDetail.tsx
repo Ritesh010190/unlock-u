@@ -206,13 +206,12 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	}, [inputRefOkrTitle]);
 
 	useEffect(() => {
-		if (activeOnboardingPanel === 'okrDrawer') {
+		if (activeOnboardingPanel === 'okrDrawer' && getLocalStorageItem('showCallouts') === 'true') {
+			setShowCallouts(true);
 			const timeout = setTimeout(() => {
 				//Callout for OKR Title Field
-				if (getLocalStorageItem('showCallouts')) {
-					setAnchorElCallouts(inputRefOkrTitle.current);
-					setCallOut(calloutsData[0]);
-				}
+				setAnchorElCallouts(inputRefOkrTitle.current);
+				setCallOut(calloutsData[0]);
 			}, 1000);
 			return () => {
 				clearTimeout(timeout);
