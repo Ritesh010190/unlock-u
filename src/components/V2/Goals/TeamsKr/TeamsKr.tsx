@@ -192,7 +192,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 					selectedTeamsData.push(child);
 				}
 			});
-		})
+		});
 		setSelectedUsersData(selectedTeamsData);
 	};
 

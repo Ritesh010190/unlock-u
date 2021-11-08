@@ -219,7 +219,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 		let externalContributors: any[] = [];
 		contributorDetails.forEach((contributor: any) => {
 			if (data && data.teamEmployees && contributor.isExternal === true) {
-				externalContributors.push(prepareTreeChild(data, contributor))
+				externalContributors.push(prepareTreeChild(data, contributor));
 				//data.teamEmployees.push(prepareTreeChild(data, contributor));
 				selVal.push('external_' + contributor.employeeId);
 				nodesData['external_' + contributor.employeeId] = contributor;
@@ -238,16 +238,16 @@ export const AssignContributors: React.FC<any> = (props) => {
 			actionType === 'editKR' ? okr.startDate : objectiveStartDate
 		);
 		data = [data];
-		if(externalContributors.length>0){
+		if (externalContributors.length > 0) {
 			data.push({
-				id:'external',
-				organisationId:'external',
+				id: 'external',
+				organisationId: 'external',
 				organisationName: '',
 				membersCount: 0,
 				backGroundColorCode: '',
 				colorCode: '',
 				teamEmployees: externalContributors,
-				parentName:'',
+				parentName: '',
 				imagePath: '',
 			});
 		}

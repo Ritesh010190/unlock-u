@@ -46,7 +46,13 @@ export const TeamMembersList: React.FC<any> = (props) => {
 	const [intermediateList, setIntermediateList] = useState<any[]>([]);
 
 	useEffect(() => {
-		if (selectedTeamIds !== undefined && selectedTeamIds.length > 0 && completeOrgData && completeOrgData.length > 0 && completeOrgData[0].children.length > 0) {
+		if (
+			selectedTeamIds !== undefined &&
+			selectedTeamIds.length > 0 &&
+			completeOrgData &&
+			completeOrgData.length > 0 &&
+			completeOrgData[0].children.length > 0
+		) {
 			setSelectedTeamIds(selectedTeamIds);
 			setParentSelection(selectedTeamIds);
 		}
@@ -57,14 +63,14 @@ export const TeamMembersList: React.FC<any> = (props) => {
 		let selectedIdsL: any[] = Object.assign([], selectedTeamIds);
 		let indexParent = selectedParents.indexOf(item.id);
 		if (isChecked === true) {
-			if(indexParent === -1){
+			if (indexParent === -1) {
 				selectedParents.push(item.id);
 				item.children.forEach((child: any) => {
 					selectedIdsL.push(child.id);
 				});
 			}
 		} else {
-			if(indexParent !== -1){
+			if (indexParent !== -1) {
 				selectedParents.splice(indexParent, 1);
 			}
 			item.children.forEach((child: any) => {
@@ -72,13 +78,13 @@ export const TeamMembersList: React.FC<any> = (props) => {
 					selectedIdsL.push(child.id);
 				} else {
 					let selectedIndex = selectedIdsL.indexOf(child.id);
-					if(selectedIndex !== -1) {
+					if (selectedIndex !== -1) {
 						selectedIdsL.splice(selectedIndex, 1);
 					}
 				}
 			});
 		}
-		selectedIdsL = selectedIdsL.filter((c:any, index:any) => {
+		selectedIdsL = selectedIdsL.filter((c: any, index: any) => {
 			return selectedIdsL.indexOf(c) === index;
 		});
 		setSelectedTeamIds(selectedIdsL);
@@ -98,41 +104,41 @@ export const TeamMembersList: React.FC<any> = (props) => {
 		setSelectedTeamIds(selectedList);
 	};
 	const setParentSelection = (selectedList: any) => {
-		let intermediateL = Object.assign([], intermediateList); 
-		let selectedParentsL = Object.assign([], selectedParents); 
-		completeOrgData.forEach((parent:any) => {
+		let intermediateL = Object.assign([], intermediateList);
+		let selectedParentsL = Object.assign([], selectedParents);
+		completeOrgData.forEach((parent: any) => {
 			let selectedchild: any[] = [];
-			parent.children.forEach((child:any) => {
-				if(selectedList.indexOf(child.id) !== -1) {
-					selectedchild.push(child.id)
+			parent.children.forEach((child: any) => {
+				if (selectedList.indexOf(child.id) !== -1) {
+					selectedchild.push(child.id);
 				}
 			});
 			let selParentIndex = selectedParentsL.indexOf(parent.id);
-			if(selectedchild.length === parent.children.length) {
+			if (selectedchild.length === parent.children.length) {
 				selectedParentsL.push(parent.id);
 			} else {
-				if(selParentIndex !== -1) {
+				if (selParentIndex !== -1) {
 					selectedParentsL.splice(selParentIndex, 1);
 				}
 				let selInterIndex = intermediateL.indexOf(parent.id);
-				if(selectedchild.length > 0){
+				if (selectedchild.length > 0) {
 					intermediateL.push(parent.id);
 				} else {
-					if(selInterIndex !== -1){		
-						intermediateL.splice(selInterIndex, 1)
+					if (selInterIndex !== -1) {
+						intermediateL.splice(selInterIndex, 1);
 					}
 				}
 			}
 		});
-		intermediateL = intermediateL.filter((c:any, index:any) => {
+		intermediateL = intermediateL.filter((c: any, index: any) => {
 			return intermediateL.indexOf(c) === index;
 		});
-		selectedParentsL = selectedParentsL.filter((c:any, index:any) => {
+		selectedParentsL = selectedParentsL.filter((c: any, index: any) => {
 			return selectedParentsL.indexOf(c) === index;
 		});
 		setIntermediateList(intermediateL);
 		setSelectedParents(selectedParentsL);
-	}
+	};
 	const prepareTreeChild = (orgData: any, childData: any) => {
 		return {
 			id: orgData.id + '_' + childData.employeeId,
@@ -176,35 +182,35 @@ export const TeamMembersList: React.FC<any> = (props) => {
 		let user = selectedUser[0];
 		let childExists: boolean = false;
 		let externalIndex = 0;
-		completeOrgData.forEach((parent:any, parentIndex:any) => {
+		completeOrgData.forEach((parent: any, parentIndex: any) => {
 			parent.children.forEach((element: any) => {
 				if (element.id === parent.id + '_' + user.employeeId) {
 					childExists = true;
 					user = element;
 				}
 			});
-			if(parent.id === 'external') {
+			if (parent.id === 'external') {
 				externalIndex = parentIndex;
 			}
-		})
+		});
 		if (childExists === false) {
 			let isAligned = await userAligned(user);
 			if (isAligned === false) {
-				if(externalIndex !== 0) {
+				if (externalIndex !== 0) {
 					user = prepareTreeChild(completeOrgData[externalIndex], user);
 				} else {
 					completeOrgData.push({
-						id:'external',
-						organisationId:'external',
+						id: 'external',
+						organisationId: 'external',
 						organisationName: '',
 						membersCount: 0,
 						backGroundColorCode: '',
 						colorCode: '',
 						children: [],
-						parentName:'',
+						parentName: '',
 						imagePath: '',
 					});
-					externalIndex = completeOrgData.length -1;
+					externalIndex = completeOrgData.length - 1;
 					user = prepareTreeChild(completeOrgData[externalIndex], user);
 				}
 				let fullList = Object.assign([], completeOrgData);
@@ -292,12 +298,11 @@ export const TeamMembersList: React.FC<any> = (props) => {
 											{treeNodesData != null && treeNodesData.length > 0 ? (
 												treeNodesData.map((item: any) => (
 													<Fragment>
-														{
-															item.id === 'external' ? (
-																	<span className='external-user'>
-																		<ExternalContributorIcon /> {t('externalContributor')}
-																	</span>
-																) :
+														{item.id === 'external' ? (
+															<span className='external-user'>
+																<ExternalContributorIcon /> {t('externalContributor')}
+															</span>
+														) : (
 															<ListItem button className='assigned-team' id={`custom-scroll-id-${item.id}`}>
 																<ListItemIcon>
 																	<Checkbox
@@ -309,12 +314,12 @@ export const TeamMembersList: React.FC<any> = (props) => {
 																		indeterminate={
 																			selectedTeamIds.length === 0
 																				? false
-																				: 	completeOrgData && 
-																					completeOrgData.length > 0 &&
-																					intermediateList.indexOf(item.id) !== -1 &&
-																					selectedParents.indexOf(item.id) === -1
-																					? true
-																					: false
+																				: completeOrgData &&
+																				  completeOrgData.length > 0 &&
+																				  intermediateList.indexOf(item.id) !== -1 &&
+																				  selectedParents.indexOf(item.id) === -1
+																				? true
+																				: false
 																		}
 																	/>
 																</ListItemIcon>
@@ -322,10 +327,10 @@ export const TeamMembersList: React.FC<any> = (props) => {
 																	<UserInfo userInfo={item} chartProps={props} />
 																</ListItemText>
 															</ListItem>
-														}
+														)}
 														<Collapse in={open} timeout='auto' unmountOnExit className='assigned-team-members'>
 															<List component='div' disablePadding>
-																{item.children.map((child: any) =>
+																{item.children.map((child: any) => (
 																	<ListItem
 																		id={`custom-scroll-id-${child.id}`}
 																		button
@@ -343,20 +348,19 @@ export const TeamMembersList: React.FC<any> = (props) => {
 																		</ListItemIcon>
 																		<ListItemText>
 																			<UserInfo userInfo={child} chartProps={props} />
-																			{ 
-																				child.isExternal === true &&
-																					<Box
-																						className='search-user-close-icon'
-																						onClick={(e) => {
-																							removeChild(child);
-																						}}
-																					>
-																						<LinkDeleteIcon />
-																					</Box>
-																			}
+																			{child.isExternal === true && (
+																				<Box
+																					className='search-user-close-icon'
+																					onClick={(e) => {
+																						removeChild(child);
+																					}}
+																				>
+																					<LinkDeleteIcon />
+																				</Box>
+																			)}
 																		</ListItemText>
 																	</ListItem>
-																)}
+																))}
 															</List>
 														</Collapse>
 													</Fragment>
@@ -394,8 +398,8 @@ export const TeamMembersList: React.FC<any> = (props) => {
 						let externalIndex = selectedParents.indexOf('external');
 						externalIndex !== -1 && selectedParents.splice(externalIndex, 1);
 						let isAllTeamSelected = true;
-						completeOrgData.forEach((parent:any) => {
-							if(parent.id !== 'external' && selectedParents.indexOf(parent.id) === -1) {
+						completeOrgData.forEach((parent: any) => {
+							if (parent.id !== 'external' && selectedParents.indexOf(parent.id) === -1) {
 								isAllTeamSelected = false;
 							}
 						});
