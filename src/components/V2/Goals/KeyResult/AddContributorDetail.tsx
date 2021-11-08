@@ -1,4 +1,4 @@
-import React, { useState, useEffect, Fragment } from 'react';
+import React, { useState, useEffect, Fragment, useRef } from 'react';
 import {
 	Box,
 	FormLabel,
@@ -44,6 +44,10 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 		defaultKRDashboardDateError,
 		setAssignmentTypeId,
 		goalTypeId,
+		setCallOut,
+		setAnchorElCallouts,
+		initialCallout,
+		calloutsData,
 	} = props;
 	const defaultKRDateError = { error: '', helperText: '', type: '' };
 	const [openCalender, setOpenCalender] = useState<Boolean>(false);
@@ -467,9 +471,22 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 
 		return false;
 	};
+	//callouts
+	const ContributorTitle: any = useRef();
+	/*useEffect(() => {
+		if (type === 2 && contributorDetail && contributorDetail.length > 0) {
+			setTimeout(() => {
+				setAnchorElCallouts && setAnchorElCallouts(ContributorTitle.current);
+				setCallOut && setCallOut(calloutsData[10]);
+			}, 800);
+		} else {
+			setAnchorElCallouts && setAnchorElCallouts(null);
+			setCallOut && setCallOut(initialCallout);
+		}
+	}, [type === 2 && contributorDetail && contributorDetail.length]);*/
 	const getBecomeAContributor = () => {
 		return (
-			<Box className='kr-assign-contributor-attr'>
+			<Box className='kr-assign-contributor-attr' {...({ ref: ContributorTitle } as any)}>
 				<form className='okr-attributes-form' noValidate autoComplete='off'>
 					{type === 2 && contributorDetail && contributorDetail.length && contributorDetail[0]?.firstName && (
 						<Box className='kr-contributor-people'>

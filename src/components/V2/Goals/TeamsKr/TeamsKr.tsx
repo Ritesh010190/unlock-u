@@ -259,6 +259,10 @@ export const TeamsKr: React.FC<any> = (props) => {
 							getCurrencyIcon={getCurrencyIcon}
 							handleBack={handleBack}
 							handleCancel={handleCancel}
+							setCallOut={setCallOut}
+							setAnchorElCallouts={setAnchorElCallouts}
+							initialCallout={initialCallout}
+							calloutsData={calloutsData}
 						/>
 					) : currentScreen === 2 ? (
 						<TeamContributorDetail

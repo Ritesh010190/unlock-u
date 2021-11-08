@@ -650,6 +650,17 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			next: false,
 			done: true,
 		},
+		{
+			open: true,
+			text: `${t('indvContributors')}`,
+			placement: 'left-start',
+			classname: '',
+			currentCallout: 'indvcontributerList',
+			currentCalloutIndex: 10,
+			prev: false,
+			next: false,
+			done: true,
+		},
 	];
 	const [callOut, setCallOut] = useState(initialCallout);
 	const [anchorElCallouts, setAnchorElCallouts] = useState(null);
