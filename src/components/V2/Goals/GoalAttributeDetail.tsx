@@ -1127,6 +1127,15 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			setSelectedTeams(teams);
 		}
 	};
+	const hasContributor = (goalsAttribute: any) => {
+		const krWithContributor = goalsAttribute.myGoalsDetails.filter(
+			(item: any) => item.contributors && item.contributors.length > 0
+		);
+		if (krWithContributor.length > 0) {
+			return true;
+		}
+		return false;
+	};
 	return (
 		<Fragment>
 			<Box className='okr-drawer-content'>
@@ -1499,6 +1508,17 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 											event: null,
 											data: { metricId: '', date: date, type: 'startDate' },
 										});
+									} else if (!Boolean(goalsAttribute?.goalObjectiveId)) {
+										setModalProps({
+											open: true,
+											type: 'updateDateForKR',
+											message: hasContributor(goalsAttribute)
+												? t('updateObjectiveAttribute')
+												: t('updateObjAttrNoContributor'),
+											module: 'user',
+											event: null,
+											data: { metricId: '', date: date, type: 'startDate' },
+										});
 									} else {
 										updateGoalStartDate(date, false);
 									}
@@ -1549,6 +1569,17 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 											module: 'user',
 											event: null,
 											data: { metricId: '', date: date, type: 'dueDate' },
+										});
+									} else if (!Boolean(goalsAttribute?.goalObjectiveId)) {
+										setModalProps({
+											open: true,
+											type: 'updateDateForKR',
+											message: hasContributor(goalsAttribute)
+												? t('updateObjectiveAttribute')
+												: t('updateObjAttrNoContributor'),
+											module: 'user',
+											event: null,
+											data: { metricId: '', date: date, type: 'startDate' },
 										});
 									} else {
 										updateGoalDueDate(date, false);

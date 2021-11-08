@@ -296,7 +296,6 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 											<DatePicker
 												value={objectiveDetail.endDate}
 												handleDateChange={(date: any) => {
-													console.log('objectiveDetail===========>', objectiveDetail);
 													setModalPropsOKR({
 														open: true,
 														type: 'updateDateForOKR',
