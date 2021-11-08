@@ -365,6 +365,7 @@ export default function Users(props) {
 			if (response.data.status === 200) {
 				fetchUsers(searchTextArray, 1, pageSize);
 				enqueueSnackbar(t('userDeletedSuccess'), { variant: 'success', autoHideDuration: 3000 });
+				props.getLicenseDetails();
 			} else if (response.data.status === 400) {
 				const responseAPI = response.data.messageList;
 				const keys = Object.keys(responseAPI);
