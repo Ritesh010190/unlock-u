@@ -130,7 +130,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	};
 
 	const handleNewKeyResultChange = useCallback((value: any, key: any, item: any) => {
-		console.log(value, key);
 		if (key.trim()) {
 			setNewKeyList((prevList: any) => {
 				const list = [...prevList];
