@@ -22,8 +22,6 @@ export const TeamContributorDetail: React.FC<any> = (props) => {
 		krContributorDetailDashboard,
 		handleBack,
 		handleCancel,
-		modalProps,
-		handleCloseModal,
 	} = props;
 	const defaultKRDateError = { error: '', helperText: '', type: '' };
 	const [krContributorDetail, setKRContributorDetail] = useState<any>(selectedContributorDetails);
@@ -301,14 +299,6 @@ export const TeamContributorDetail: React.FC<any> = (props) => {
 				drawerClassName={'okr-right-panel kr-sub-panel'}
 				hideCloseIcon={true}
 			/>
-			{modalProps && modalProps.open && (
-				<AlertDialog
-					module='organization'
-					message={modalProps.message}
-					handleCloseModal={handleCloseModal}
-					modalOpen={modalProps.open}
-				/>
-			)}
 		</Fragment>
 	);
 };
