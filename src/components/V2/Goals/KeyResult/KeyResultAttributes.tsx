@@ -783,7 +783,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			setAnchorElCallouts && setAnchorElCallouts(porgressMeasureRef.current);
 			setCallOut && setCallOut(calloutsData[3]);
 		} else if (currentCalloutIndex === 7) {
-			//setShowAssignKrTitleCallouts(true);
+			setShowAssignKrTitleCallouts(true);
+			setShowAssignKrTargetCallouts(false);
 		} else if (currentCalloutIndex === 8) {
 			setShowAssignKrTargetCallouts(true);
 		} else {
@@ -1252,7 +1253,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										setCallOut={setCallOut}
 										setAnchorElCallouts={setAnchorElCallouts}
 										initialCallout={initialCallout}
-										setshowAssignKrDateCallouts={setShowAssignKrDateCallouts}
+										setShowAssignKrDateCallouts={setShowAssignKrDateCallouts}
 										showAssignKrDateCallouts={showAssignKrDateCallouts}
 										setShowAssignKrTargetCallouts={setShowAssignKrTargetCallouts}
 										showAssignKrTargetCallouts={showAssignKrTargetCallouts}

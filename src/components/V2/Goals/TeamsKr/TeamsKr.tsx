@@ -239,9 +239,6 @@ export const TeamsKr: React.FC<any> = (props) => {
 				targetValue: teamDetailData.targetValue,
 			});
 			selectedContributorDetails.isAddedNew = true;
-		} else if (screenNumber === 2) {
-			setAnchorElCallouts && setAnchorElCallouts(null);
-			setCallOut && setCallOut(initialCallout);
 		}
 		setCurrentScreen(screenNumber);
 	};
