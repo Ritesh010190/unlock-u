@@ -55,6 +55,10 @@ export const ContributorList: React.FC<any> = (props) => {
 		initialCallout,
 		showAssignKrDateCallouts,
 		showAssignKrTargetCallouts,
+		setShowAssignKrTargetCallouts,
+		setShowAssignKrTitleCallouts,
+		showAssignKrTitleCallouts,
+		calloutsData,
 	} = props;
 	const [selectedUsersData, setSelectedUsersData] = useState<any[]>([]);
 	const [openTarget, setOpenTarget] = useState<boolean>(false);
@@ -217,74 +221,47 @@ export const ContributorList: React.FC<any> = (props) => {
 	const inputRefstartTarget: any = useRef();
 
 	useEffect(() => {
-		if (selectedUsersData && selectedUsersData.length > 0 && getLocalStorageItem('showCallouts') && assignTarget) {
+		//	setShowAssignKrTitleCallouts(true);
+		if (
+			selectedUsersData &&
+			selectedUsersData.length > 0 &&
+			getLocalStorageItem('showCallouts') &&
+			assignTarget.current
+		) {
 			setTimeout(() => {
 				setAnchorElCallouts && setAnchorElCallouts(assignTarget.current);
-				setCallOut &&
-					setCallOut({
-						open: true,
-						timer: '',
-						text: `${t('assignTargetGuidedText')}`,
-						placement: 'left-start',
-						classname: 'middle-md-10',
-						currentCallout: 'assignTargetTitle',
-						prev: false,
-						next: true,
-					});
+				setCallOut && setCallOut(calloutsData[6]);
 			}, 700);
 		} else {
 			setAnchorElCallouts && setAnchorElCallouts(null);
-			setCallOut &&
-				setCallOut({
-					open: false,
-					timer: 0,
-					text: '',
-					placement: '',
-					classname: '',
-				});
+			setCallOut && setCallOut(initialCallout);
 		}
 	}, [selectedUsersData]);
 	useEffect(() => {
 		//Callout for Assign Due Date
 		if (showAssignKrDateCallouts && inputRefcommonDueDate) {
-			calloutsKrAssignDueDate();
+			setAnchorElCallouts && setAnchorElCallouts(inputRefcommonDueDate.current);
+			setCallOut && setCallOut(calloutsData[8]);
+			setShowAssignKrTargetCallouts(false);
+			//setShowAssignKrTitleCallouts(false);
 		}
 	}, [showAssignKrDateCallouts]);
 	useEffect(() => {
-		//Callout for Assign Due Date
+		//Callout for Assign Target
 		if (showAssignKrTargetCallouts && inputRefstartTarget) {
-			calloutsKrAssignTarget();
+			setAnchorElCallouts && setAnchorElCallouts(inputRefstartTarget.current);
+			if (
+				selectedMetricDetail.selectedMetric.name === 'NoUnits' ||
+				selectedMetricDetail.selectedMetric.name === 'Boolean'
+			) {
+				setCallOut && setCallOut({ ...calloutsData[7], text: 'No Unit/Boolean' });
+			} else {
+				setCallOut && setCallOut(calloutsData[7]);
+			}
+			//setShowAssignKrTitleCallouts(false);
 		}
 	}, [showAssignKrTargetCallouts]);
 
-	const calloutsKrAssignDueDate = () => {
-		setAnchorElCallouts && setAnchorElCallouts(inputRefcommonDueDate.current);
-		setCallOut &&
-			setCallOut({
-				open: true,
-				timer: 0,
-				text: `${t('assignKrDueDateGuidedText')}`,
-				placement: 'top-start',
-				classname: 'assignkr-date-guidedtext',
-				currentCallout: 'assignKrCommonDueDate',
-				prev: true,
-				done: true,
-			});
-	};
-	const calloutsKrAssignTarget = () => {
-		setAnchorElCallouts && setAnchorElCallouts(inputRefstartTarget.current);
-		setCallOut &&
-			setCallOut({
-				open: true,
-				timer: 0,
-				text: `${t('assignKrTargetGuidedText')}`,
-				placement: 'top-start',
-				classname: 'assignkr-target-guidedtext',
-				currentCallout: 'assignKrTarget',
-				prev: true,
-				next: true,
-			});
-	};
 	return (
 		<Fragment>
 			{open ? (

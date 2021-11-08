@@ -18,7 +18,6 @@ import {
 	getUserDetails,
 	getRandomBackgroundColor,
 	getRandomColor,
-	getUserName,
 	formatDate,
 	getMinDate,
 } from '../../../../config/utils';
@@ -631,6 +630,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											showEditLoader={showEditLoader}
 											okr={okr}
 											type={1}
+											{...props}
 										/>
 									) : (
 										!showArchiveList &&
@@ -651,6 +651,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												showEditLoader={showEditLoader}
 												okr={okr}
 												type={1}
+												{...props}
 											/>
 										)
 									)}
@@ -929,6 +930,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																okr={okr}
 																kr={kr}
 																type={2}
+																{...props}
 															/>
 														)
 													)}
@@ -1145,7 +1147,14 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																<OKRButton
 																	title={t('KrAttributeText')}
 																	className='settings-btn'
-																	handleClick={(e: any) => showGoalAndKrAttribute(e, okr, item, 2, 1, setNewKeyList)}
+																	handleClick={(e: any) => {
+																		props.updateCalloutPanel && props.updateCalloutPanel('');
+																		setTimeout(() => {
+																			props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
+																		}, 500);
+
+																		showGoalAndKrAttribute(e, okr, item, 2, 1, setNewKeyList);
+																	}}
 																	icon={<SettingsIcon />}
 																	//text={t('attributesLabel')}
 																/>

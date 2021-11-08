@@ -42,6 +42,9 @@ export const TeamsKr: React.FC<any> = (props) => {
 		setShowAssignKrDateCallouts,
 		setShowAssignKrTargetCallouts,
 		showAssignKrTargetCallouts,
+		showAssignKrTitleCallouts,
+		setShowAssignKrTitleCallouts,
+		calloutsData,
 	} = props;
 	const [modalProps, setModalProps] = useState<any>({
 		open: false,
@@ -262,6 +265,10 @@ export const TeamsKr: React.FC<any> = (props) => {
 							getCurrencyIcon={getCurrencyIcon}
 							handleBack={handleBack}
 							handleCancel={handleCancel}
+							setCallOut={setCallOut}
+							setAnchorElCallouts={setAnchorElCallouts}
+							initialCallout={initialCallout}
+							calloutsData={calloutsData}
 						/>
 					) : currentScreen === 2 ? (
 						<TeamContributorDetail
@@ -294,6 +301,9 @@ export const TeamsKr: React.FC<any> = (props) => {
 							setShowAssignKrDateCallouts={setShowAssignKrDateCallouts}
 							setShowAssignKrTargetCallouts={setShowAssignKrTargetCallouts}
 							showAssignKrTargetCallouts={showAssignKrTargetCallouts}
+							showAssignKrTitleCallouts={showAssignKrTitleCallouts}
+							setShowAssignKrTitleCallouts={setShowAssignKrTitleCallouts}
+							calloutsData={calloutsData}
 						/>
 					) : (
 						<TeamMembersList
@@ -314,6 +324,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 							setCallOut={setCallOut}
 							setAnchorElCallouts={setAnchorElCallouts}
 							initialCallout={initialCallout}
+							calloutsData={calloutsData}
 							selectedParents={selectedParents}
 							setSelectedParents={setSelectedParents}
 						/>

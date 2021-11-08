@@ -37,6 +37,12 @@ export const updateOnboardingCount = (data) => {
 		data,
 	};
 };
+export const updateCalloutPanel = (panel) => {
+	return {
+		type: actionTypes.UPDATE_CALLOUT_PANEL,
+		payload: panel,
+	};
+};
 
 const fetchOnboardingCountPending = () => ({
 	type: actionTypes.ONBOARDING_COUNT_PENDING,
