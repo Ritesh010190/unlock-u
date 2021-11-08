@@ -1580,7 +1580,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 												: t('updateObjAttrNoContributor'),
 											module: 'user',
 											event: null,
-											data: { metricId: '', date: date, type: 'startDate' },
+											data: { metricId: '', date: date, type: 'dueDate' },
 										});
 									} else {
 										updateGoalDueDate(date, false);

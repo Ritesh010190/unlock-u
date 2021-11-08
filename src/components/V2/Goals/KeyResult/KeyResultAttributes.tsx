@@ -906,7 +906,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 												message: t('updateKRAttribute'),
 												module: 'user',
 												event: null,
-												data: { metricId: '', date: date, type: 'startDate' },
+												data: { metricId: '', date: date, type: 'dueDate' },
 											});
 										} else {
 											setKRAttrDateError({ error: '', helperText: '', type: '' });
