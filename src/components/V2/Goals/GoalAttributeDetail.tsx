@@ -146,7 +146,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			text: '',
 			placement: 'left-start',
 			classname: 'middle-md-5',
-			currentCallout: '',
+			currentCallout: 'OkrTeamORIndividual',
 			currentCalloutIndex: 2,
 			prev: true,
 			next: true,
@@ -217,24 +217,34 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				setCallOut(calloutsData[1]);
 			}, 100);
 		} else if (currentCalloutIndex === 1) {
-			if (loggedInUserDetail.isTeamLeader) {
-				setAnchorElCallouts(inputRefOkrGoalType.current);
-				setCallOut({
-					...calloutsData[2],
-					text: `${t('teamAlignGuidedText')}`,
-					currentCallout: 'teamAlign',
-				});
+			if (!goalsAttribute.isPrivate && inputRefOkrGoalType.current) {
+				if (loggedInUserDetail.isTeamLeader) {
+					setAnchorElCallouts(inputRefOkrGoalType.current);
+					setCallOut({
+						...calloutsData[2],
+						text: `${t('teamAlignGuidedText')}`,
+						currentCallout: 'teamAlign',
+					});
+				} else {
+					setAnchorElCallouts(inputRefOkrGoalType.current);
+					setCallOut({
+						...calloutsData[2],
+						text: `${t('individualAlignGuidedText')}`,
+						currentCallout: 'individualAlign',
+					});
+				}
 			} else {
-				setAnchorElCallouts(inputRefOkrGoalType.current);
-				setCallOut({
-					...calloutsData[2],
-					text: `${t('individualAlignGuidedText')}`,
-					currentCallout: 'individualAlign',
-				});
+				setAnchorElCallouts(inputRefOkrDate.current);
+				setCallOut(calloutsData[4]);
 			}
 		} else if (currentCalloutIndex === 2) {
-			setAnchorElCallouts(inputRefOkrOwner.current);
-			setCallOut(calloutsData[3]);
+			if (!goalsAttribute.isPrivate) {
+				setAnchorElCallouts(inputRefOkrOwner.current);
+				setCallOut(calloutsData[3]);
+			} else {
+				setAnchorElCallouts(null);
+				setCallOut(initialCallout);
+			}
 		} else if (currentCalloutIndex === 3) {
 			var element = document.getElementById('inputRefAVirtualLink');
 			if (element && getLocalStorageItem('showCallouts')) {
@@ -243,8 +253,14 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			setAnchorElCallouts(inputRefOkrDate.current);
 			setCallOut(calloutsData[4]);
 		} else if (currentCalloutIndex === 4) {
-			setAnchorElCallouts(virtualLinkRef.current);
-			setCallOut(calloutsData[5]);
+			if (!goalsAttribute.isPrivate) {
+				setAnchorElCallouts(virtualLinkRef.current);
+				setCallOut(calloutsData[5]);
+			} else {
+				props.setshowSubmitCallouts(true);
+				setAnchorElCallouts(null);
+				setCallOut(initialCallout);
+			}
 		} else if (currentCalloutIndex === 5) {
 			props.setshowSubmitCallouts(true);
 			setAnchorElCallouts(null);
@@ -280,8 +296,13 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				});
 			}
 		} else if (currentCalloutIndex === 4) {
-			setAnchorElCallouts(inputRefOkrOwner.current);
-			setCallOut(calloutsData[3]);
+			if (!goalsAttribute.isPrivate && inputRefOkrGoalType.current) {
+				setAnchorElCallouts(inputRefOkrOwner.current);
+				setCallOut(calloutsData[3]);
+			} else {
+				setAnchorElCallouts(inputRefOkrDescription.current);
+				setCallOut(calloutsData[1]);
+			}
 		} else if (currentCalloutIndex === 5) {
 			setAnchorElCallouts(inputRefOkrDate.current);
 			setCallOut(calloutsData[4]);
