@@ -50,7 +50,6 @@ export const TeamMembersList: React.FC<any> = (props) => {
 	useEffect(() => {
 		if (
 			selectedTeamIds !== undefined &&
-			selectedTeamIds.length > 0 &&
 			completeOrgData &&
 			completeOrgData.length > 0 &&
 			completeOrgData[0].children.length > 0
