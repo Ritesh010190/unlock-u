@@ -474,7 +474,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 	//callouts
 	const ContributorTitle: any = useRef();
 	useEffect(() => {
-		if (contributorDetail && contributorDetail.length && krContributorDetail?.goalTypeId != 1) {
+		if (type === 2 && contributorDetail && contributorDetail.length && krContributorDetail?.goalTypeId != 1) {
 			setTimeout(() => {
 				setAnchorElCallouts && setAnchorElCallouts(ContributorTitle.current);
 				setCallOut && setCallOut(calloutsData[10]);
