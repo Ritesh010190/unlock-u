@@ -563,7 +563,6 @@ export class DiagramSelectionHelper {
 				this.ToggleNodeVisibility(connectedNode, false, visibility, isParent, isVirtual);
 			}
 			this.SetConVisibility(con, visibility);
-
 		} else if (
 			(isVirtual && !connectedNode.data[virtualPropName]) ||
 			(!isVirtual && connectedNode.data[virtualPropName])

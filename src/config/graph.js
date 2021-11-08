@@ -71,7 +71,7 @@ export async function callLoginPostAPI(id) {
 	headers.append('Access-Control-Allow-Methods', 'GET,PUT,POST,DELETE,PATCH,OPTIONS');
 	headers.append('Ocp-Apim-Subscription-Key', process.env.REACT_APP_AZURE_SUBSCRIPTIONKEY);
 	headers.append('token', getEncryptString(new Date().toUTCString()));
-	var body = {code: id};
+	var body = { code: id };
 	const options = {
 		method: 'POST',
 		headers: headers,

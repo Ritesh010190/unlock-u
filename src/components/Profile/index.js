@@ -114,7 +114,7 @@ export default function Profile(props) {
 									centered
 								>
 									<Tab key={'UpdateProfile'} label={t('updateProfile')} />
-									{isModulePermission(6, 'Profile', 'Edit Profile')  && (
+									{isModulePermission(6, 'Profile', 'Edit Profile') && (
 										<Tab key={'ChangePassword'} label={t('changePassword')} />
 									)}
 									{/* {isModulePermission(6, 'Profile', 'Edit Profile') && isChangePwdVisible && (
