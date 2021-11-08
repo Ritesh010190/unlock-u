@@ -51,6 +51,9 @@ export const AssignContributors: React.FC<any> = (props) => {
 		showAssignKrDateCallouts,
 		setShowAssignKrTargetCallouts,
 		showAssignKrTargetCallouts,
+		setShowAssignKrTitleCallouts,
+		showAssignKrTitleCallouts,
+		calloutsData,
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
@@ -514,12 +517,16 @@ export const AssignContributors: React.FC<any> = (props) => {
 	};
 
 	const onHandleCancelClick = (_event: any) => {
+		setAnchorElCallouts && setAnchorElCallouts(null);
+		setCallOut && setCallOut(initialCallout);
 		setHideDefaultButton(false);
 		setIsButtonDisable(false);
 		setSelectedContributorDetails(contributorObject);
 	};
 
 	const onSaveContributorDetailClick = (_event: any, contributorDetail: any) => {
+		setAnchorElCallouts && setAnchorElCallouts(null);
+		setCallOut && setCallOut(initialCallout);
 		if (Boolean(selectedContributorDetails)) {
 			const isExist =
 				contributorDetails && contributorDetails.length
@@ -864,6 +871,9 @@ export const AssignContributors: React.FC<any> = (props) => {
 				setShowAssignKrDateCallouts={setShowAssignKrDateCallouts}
 				setShowAssignKrTargetCallouts={setShowAssignKrTargetCallouts}
 				showAssignKrTargetCallouts={showAssignKrTargetCallouts}
+				showAssignKrTitleCallouts={showAssignKrTitleCallouts}
+				setShowAssignKrTitleCallouts={setShowAssignKrTitleCallouts}
+				calloutsData={calloutsData}
 			/>
 
 			{addContributorOpen ? (
@@ -898,6 +908,10 @@ export const AssignContributors: React.FC<any> = (props) => {
 					hideBackButton={true}
 					handleCancel={onHandleCancelClick}
 					goalTypeId={goalTypeId}
+					setCallOut={setCallOut}
+					setAnchorElCallouts={setAnchorElCallouts}
+					initialCallout={initialCallout}
+					calloutsData={calloutsData}
 				/>
 			) : (
 				<></>
@@ -923,6 +937,10 @@ export const AssignContributors: React.FC<any> = (props) => {
 					updateKeyAttrDetail={updateKeyAttrDetail}
 					setIsContributorUpdated={() => {}}
 					dueCycle={okr?.dueCycle}
+					setCallOut={setCallOut}
+					setAnchorElCallouts={setAnchorElCallouts}
+					initialCallout={initialCallout}
+					calloutsData={calloutsData}
 				/>
 			)}
 

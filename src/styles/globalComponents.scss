@@ -1882,7 +1882,7 @@
 }
 /**callout tooltip**/
 .callout-tooltip {
-	z-index: 9990;
+	z-index: 9999;
 	padding: 23px 23px 60px 23px;
 	background-color: #39a3fa;
 	background-image: url(../images/callout-tooltip-bg.png);
@@ -2001,7 +2001,7 @@
 				background: none;
 			}
 		}
-		&.callout-btn-onlynext {
+		&.callout-btn-onlysingle {
 			justify-content: flex-end;
 		}
 	}

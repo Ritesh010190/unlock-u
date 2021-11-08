@@ -14,7 +14,6 @@ import {
 	Avatar,
 	Tooltip,
 } from '@material-ui/core';
-import moment from 'moment';
 import DatePicker from '../../Common/DatePicker';
 import {
 	AddIconSvg,
@@ -22,16 +21,13 @@ import {
 	IndividualIcon,
 	TeamIcon,
 	VirtualDeleteIcon,
-	LinkingIcon,
 	VirtualLinkContributorIcon,
 } from '../../../config/svg/CommonSvg';
 import { Enums } from '../../../config/enums';
 import {
-	formatDate,
 	getMinDate,
 	getRandomBackgroundColor,
 	getRandomColor,
-	getReadTimer,
 	getUserDetails,
 	getUserName,
 } from '../../../config/utils';
@@ -42,7 +38,6 @@ import { DownFilledArrow } from '../../../config/svg/ArrowSvg';
 import { SearchOwnerPopover } from './SearchOwnerPopover';
 import AlertDialog from '../../Common/Dialog';
 import { LinkObjectivePopover } from './LinkObjectivePopover';
-import { useSnackbar } from 'notistack';
 import { TeamsOkr } from './TeamsOkr';
 import { CallOutTooltip } from '../../OkrAction/CallOutTooltip';
 
@@ -66,6 +61,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		setUpdateModalProps,
 		isCoachValue,
 		setIsCoachValue,
+		activeOnboardingPanel,
 	} = props;
 	const { goalTypes } = Boolean(okrMasterData) && okrMasterData;
 	const isPrivate = getLocalStorageItem('isPrivate');
@@ -146,7 +142,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			text: '',
 			placement: 'left-start',
 			classname: 'middle-md-5',
-			currentCallout: '',
+			currentCallout: 'OkrTeamORIndividual',
 			currentCalloutIndex: 2,
 			prev: true,
 			next: true,
@@ -159,6 +155,28 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			classname: 'middle-md',
 			currentCallout: 'okrOwner',
 			currentCalloutIndex: 3,
+			prev: true,
+			next: true,
+			done: false,
+		},
+		{
+			open: true,
+			text: `${t('dateGuidedText')}`,
+			placement: 'left-start',
+			classname: 'middle-md-10',
+			currentCallout: 'okrDate',
+			currentCalloutIndex: 4,
+			prev: true,
+			next: true,
+			done: false,
+		},
+		{
+			open: true,
+			text: `${t('virtuaLinkGuidedText')}`,
+			placement: 'left-start',
+			classname: 'middle-md-10',
+			currentCallout: 'virtualLink',
+			currentCalloutIndex: 5,
 			prev: true,
 			next: true,
 			done: false,
@@ -184,7 +202,24 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		return () => {
 			clearTimeout(timeout);
 		};
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [inputRefOkrTitle]);
+
+	useEffect(() => {
+		if (activeOnboardingPanel === 'okrDrawer' && getLocalStorageItem('showCallouts') === 'true') {
+			setShowCallouts(true);
+			const timeout = setTimeout(() => {
+				inputRefOkrTitle.current.focus();
+				//Callout for OKR Title Field
+				setAnchorElCallouts(inputRefOkrTitle.current);
+				setCallOut(calloutsData[0]);
+			}, 1000);
+			return () => {
+				clearTimeout(timeout);
+			};
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [activeOnboardingPanel]);
 
 	const nextCallout = (currentCalloutIndex: Number) => {
 		if (currentCalloutIndex === 0) {
@@ -195,6 +230,69 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				setCallOut(calloutsData[1]);
 			}, 100);
 		} else if (currentCalloutIndex === 1) {
+			if (!goalsAttribute.isPrivate && inputRefOkrGoalType.current) {
+				if (loggedInUserDetail.isTeamLeader) {
+					setAnchorElCallouts(inputRefOkrGoalType.current);
+					setCallOut({
+						...calloutsData[2],
+						text: `${t('teamAlignGuidedText')}`,
+						currentCallout: 'teamAlign',
+					});
+				} else {
+					setAnchorElCallouts(inputRefOkrGoalType.current);
+					setCallOut({
+						...calloutsData[2],
+						text: `${t('individualAlignGuidedText')}`,
+						currentCallout: 'individualAlign',
+					});
+				}
+			} else {
+				setAnchorElCallouts(inputRefOkrDate.current);
+				setCallOut(calloutsData[4]);
+			}
+		} else if (currentCalloutIndex === 2) {
+			if (!goalsAttribute.isPrivate) {
+				setAnchorElCallouts(inputRefOkrOwner.current);
+				setCallOut(calloutsData[3]);
+			} else {
+				setAnchorElCallouts(null);
+				setCallOut(initialCallout);
+			}
+		} else if (currentCalloutIndex === 3) {
+			var element = document.getElementById('inputRefAVirtualLink');
+			if (element && getLocalStorageItem('showCallouts')) {
+				element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
+			}
+			setAnchorElCallouts(inputRefOkrDate.current);
+			setCallOut(calloutsData[4]);
+		} else if (currentCalloutIndex === 4) {
+			if (!goalsAttribute.isPrivate) {
+				setAnchorElCallouts(virtualLinkRef.current);
+				setCallOut(calloutsData[5]);
+			} else {
+				props.setshowSubmitCallouts(true);
+				setAnchorElCallouts(null);
+				setCallOut(initialCallout);
+			}
+		} else if (currentCalloutIndex === 5) {
+			props.setshowSubmitCallouts(true);
+			setAnchorElCallouts(null);
+			setCallOut(initialCallout);
+		} else {
+			setAnchorElCallouts(null);
+			setCallOut(initialCallout);
+		}
+	};
+
+	const prevCallout = (currentCalloutIndex: Number) => {
+		if (currentCalloutIndex === 0) {
+		} else if (currentCalloutIndex === 1) {
+			setAnchorElCallouts(inputRefOkrTitle.current);
+			setCallOut(calloutsData[0]);
+		} else if (currentCalloutIndex === 2) {
+			setAnchorElCallouts(inputRefOkrDescription.current);
+			setCallOut(calloutsData[1]);
+		} else if (currentCalloutIndex === 3) {
 			if (loggedInUserDetail.isTeamLeader) {
 				setAnchorElCallouts(inputRefOkrGoalType.current);
 				setCallOut({
@@ -210,60 +308,26 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					currentCallout: 'individualAlign',
 				});
 			}
-		} else if (currentCalloutIndex === 2) {
-			setAnchorElCallouts(inputRefOkrOwner.current);
-			setCallOut(calloutsData[3]);
+		} else if (currentCalloutIndex === 4) {
+			if (!goalsAttribute.isPrivate && inputRefOkrGoalType.current) {
+				setAnchorElCallouts(inputRefOkrOwner.current);
+				setCallOut(calloutsData[3]);
+			} else {
+				setAnchorElCallouts(inputRefOkrDescription.current);
+				setCallOut(calloutsData[1]);
+			}
+		} else if (currentCalloutIndex === 5) {
+			setAnchorElCallouts(inputRefOkrDate.current);
+			setCallOut(calloutsData[4]);
+		} else if (currentCalloutIndex === 6) {
+			setAnchorElCallouts(virtualLinkRef.current);
+			setCallOut(calloutsData[5]);
 		} else {
 			setAnchorElCallouts(null);
 			setCallOut(initialCallout);
 		}
-		/*else if (currentCallout === 'okrOwner') {
-			var element = document.getElementById('inputRefAVirtualLink');
-			if (element && getLocalStorageItem('showCallouts')) {
-				element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
-			}
-			setAnchorElCallouts(inputRefOkrDate.current);
-			setCallOut({
-				open: true,
-				text: `${t('dateGuidedText')}`,
-				placement: 'left-start',
-				classname: 'middle-md-10',
-				currentCallout: 'okrDate',
-				prev: true,
-				next: true,
-			});
-		} else if (currentCallout === 'okrDate') {
-			setAnchorElCallouts(virtualLinkRef.current);
-			setCallOut({
-				open: true,
-				text: `${t('virtuaLinkGuidedText')}`,
-				placement: 'left-start',
-				classname: 'middle-md-10',
-				currentCallout: 'virtualLink',
-				prev: true,
-				next: true,
-			});
-		} else if (currentCallout === 'virtualLink') {
-			props.setshowSubmitCallouts(true);
-			setAnchorElCallouts(null);
-			setCallOut(initialCallout);
-		}*/
 	};
 
-	const prevCallout = (currentCalloutIndex: Number) => {
-		if (currentCalloutIndex === 0) {
-		} else if (currentCalloutIndex === 1) {
-			setAnchorElCallouts(inputRefOkrTitle.current);
-			setCallOut(calloutsData[0]);
-		} else if (currentCalloutIndex === 2) {
-			setAnchorElCallouts(inputRefOkrDescription.current);
-			setCallOut(calloutsData[1]);
-		} else if (currentCalloutIndex === 3) {
-		} else {
-			setAnchorElCallouts(null);
-			setCallOut(initialCallout);
-		}
-	};
 	useEffect(() => {
 		if (updateModalProps === true) {
 			let callReset = resetObjectiveContributor();
@@ -280,6 +344,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				resetTeam();
 			}
 		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [updateModalProps]);
 
 	const resetTeam = async () => {
@@ -348,6 +413,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			isCoach: true,
 		});
 	};
+
 	const setTeamOwner = (selectedTeamData: any) => {
 		setGoalsAttribute({
 			...goalsAttribute,
@@ -368,6 +434,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			isCoach: isCoachValue,
 		});
 	};
+
 	useEffect(() => {
 		if (selectedTeams && selectedTeams.length > 0) {
 			let coachTeam = [];
@@ -1036,6 +1103,12 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				ownerEmployeeCode: loggedInUserDetail.employeeCode,
 			});
 		}
+
+		if (event.target.checked) {
+			if (callOut.currentCalloutIndex === 2 || callOut.currentCalloutIndex === 3 || callOut.currentCalloutIndex === 5) {
+				setCallOut(initialCallout);
+			}
+		}
 	};
 
 	const onHandleLinkObjectiveClick = async (event: any) => {
@@ -1126,6 +1199,16 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		} else {
 			setSelectedTeams(teams);
 		}
+	};
+	const hasContributor = (goalsAttribute: any) => {
+		const krWithContributor =
+			goalsAttribute &&
+			goalsAttribute.myGoalsDetails &&
+			goalsAttribute.myGoalsDetails.filter((item: any) => item.contributors && item.contributors.length > 0);
+		if (krWithContributor && krWithContributor.length > 0) {
+			return true;
+		}
+		return false;
 	};
 	return (
 		<Fragment>
@@ -1499,6 +1582,17 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 											event: null,
 											data: { metricId: '', date: date, type: 'startDate' },
 										});
+									} else if (!Boolean(goalsAttribute?.goalObjectiveId)) {
+										setModalProps({
+											open: true,
+											type: 'updateDateForKR',
+											message: hasContributor(objectiveDetail)
+												? t('updateObjectiveAttribute')
+												: t('updateObjAttrNoContributor'),
+											module: 'user',
+											event: null,
+											data: { metricId: '', date: date, type: 'startDate' },
+										});
 									} else {
 										updateGoalStartDate(date, false);
 									}
@@ -1546,6 +1640,17 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 												goalDetail?.contributors?.length > 1
 													? t('updateObjectiveAttribute')
 													: t('updateObjAttrNoContributor'),
+											module: 'user',
+											event: null,
+											data: { metricId: '', date: date, type: 'dueDate' },
+										});
+									} else if (!Boolean(goalsAttribute?.goalObjectiveId)) {
+										setModalProps({
+											open: true,
+											type: 'updateDateForKR',
+											message: hasContributor(objectiveDetail)
+												? t('updateObjectiveAttribute')
+												: t('updateObjAttrNoContributor'),
 											module: 'user',
 											event: null,
 											data: { metricId: '', date: date, type: 'dueDate' },

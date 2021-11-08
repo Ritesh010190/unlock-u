@@ -16,6 +16,7 @@ import {
 	getAllUsers,
 	callAPI,
 } from '../../../action/organization';
+import { getLicenseDetails } from '../../../action/users';
 import { getUsersList, addUsers, addAdUsers, changeUsersOrganization, getDesignation } from '../../../action/users';
 import { bindActionCreators } from 'redux';
 import { withRouter } from 'react-router-dom';
@@ -44,6 +45,7 @@ const mapStateToProps = (state) => {
 		addUsersError: state.usersReducer.addUsersError,
 		addUsersStatus: state.usersReducer.addUsersStatus,
 		callApi: state.organizationReducer.callApi,
+		licenseDetails: state.usersReducer.licenseDetails,
 	};
 };
 
@@ -75,6 +77,7 @@ const mapDispatchToProps = (dispatch) =>
 			getDesignation,
 			changeUsersOrganization,
 			callAPI,
+			getLicenseDetails,
 		},
 		dispatch
 	);

@@ -42,6 +42,7 @@ export const AddUser = (props) => {
 		open,
 		currentItem,
 		licenseDetails,
+		getLicenseDetails,
 	} = props;
 	const { t } = useTranslation();
 
@@ -126,9 +127,11 @@ export const AddUser = (props) => {
 
 						if (type === 2) {
 							handleDrawerClose('', 'success');
+							getLicenseDetails();
 						} else if (type === 1) {
 							//this for to show success message imediately
 							// handleDrawerClose('', 'success', 1);
+							getLicenseDetails();
 						}
 						if (props.isOrganization) {
 							props.fetchOrganization();
@@ -250,15 +253,15 @@ export const AddUser = (props) => {
 					</div>
 					{loader && <LinearLoader data={props.addUsersStatus === 'success'} />}
 
+					{licenseDetails.note && (
+						<div className='okr-form-notes errorMsg'>
+							<Typography>
+								<strong>{`${t('RoleEditNote')}:`}</strong> {licenseDetails.note}
+							</Typography>
+						</div>
+					)}
 					<div className='okr-drawer-content' id='custom-scroll'>
 						<div className='okr-drawer-content-inner'>
-							{props.addUserType === 'users' && (
-								<div className='okr-form-notes'>
-									<Typography>
-										<strong>{`${t('RoleEditNote')}:`}</strong> {licenseDetails.note}
-									</Typography>
-								</div>
-							)}
 							<div className='okr-drawer-form-area'>
 								<form className='okr-form-fields' noValidate autoComplete='off'>
 									<Fragment>

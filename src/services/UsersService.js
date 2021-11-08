@@ -41,3 +41,4 @@ export const updateProfileAPI = (data) => putRequest(`${UPDATE_PROFILE}`, data);
 export const updateProfilePicAPI = (data) => putRequest(`${UPDATE_PROFILE_PIC}`, data);
 export const updateProfilePasswordAPI = (data) => putRequest(`${UPDATE_PROFILE_PASSWORD}`, data);
 export const deleteProfilePicAPI = (data) => deleteRequest(`${DELETE_PROFILE_PIC}`, data);
+export const userLogin = (data, queryString) => postRequest(`${LIST_USER}?${queryString}`, data);
