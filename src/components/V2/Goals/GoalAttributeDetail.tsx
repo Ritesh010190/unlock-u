@@ -61,6 +61,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		setUpdateModalProps,
 		isCoachValue,
 		setIsCoachValue,
+		activeOnboardingPanel,
 	} = props;
 	const { goalTypes } = Boolean(okrMasterData) && okrMasterData;
 	const isPrivate = getLocalStorageItem('isPrivate');
@@ -201,7 +202,24 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		return () => {
 			clearTimeout(timeout);
 		};
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [inputRefOkrTitle]);
+
+	useEffect(() => {
+		if (activeOnboardingPanel === 'okrDrawer') {
+			const timeout = setTimeout(() => {
+				//Callout for OKR Title Field
+				if (getLocalStorageItem('showCallouts')) {
+					setAnchorElCallouts(inputRefOkrTitle.current);
+					setCallOut(calloutsData[0]);
+				}
+			}, 1000);
+			return () => {
+				clearTimeout(timeout);
+			};
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [activeOnboardingPanel]);
 
 	const nextCallout = (currentCalloutIndex: Number) => {
 		if (currentCalloutIndex === 0) {
@@ -326,6 +344,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				resetTeam();
 			}
 		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [updateModalProps]);
 
 	const resetTeam = async () => {

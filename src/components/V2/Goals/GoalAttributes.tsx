@@ -320,15 +320,15 @@ export const GoalAttributes: React.FC<any> = (props) => {
 				}
 				moreButton={<></>}
 				handleDrawerClose={(event: any) => {
-					removeLocalStorageItem('calloutPanel');
+					props.updateCalloutPanel('');
 					closeCalled(event);
 				}}
 				handleSaveClick={(event: any) => {
-					removeLocalStorageItem('calloutPanel');
+					props.updateCalloutPanel('');
 					checkIfOwnerChanged(event);
 				}}
 				handleCancelClick={(event: any) => {
-					removeLocalStorageItem('calloutPanel');
+					props.updateCalloutPanel('');
 					handleDrawerClose(event, 'close');
 				}}
 				hideDefaultButton={false}

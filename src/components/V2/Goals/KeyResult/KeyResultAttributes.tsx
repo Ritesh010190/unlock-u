@@ -70,6 +70,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		deleteContributor,
 		goalDetail,
 		year,
+		activeOnboardingPanel,
 	} = props;
 	const [metricData, setMetricData] = useState<any>([]);
 	const [openCalender, setOpenCalender] = useState<boolean>(false);
@@ -690,6 +691,35 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			};
 		}
 	}, [okrTeamDetailsRef]);
+
+	useEffect(() => {
+		let teamData = getTeamData();
+		if (activeOnboardingPanel === 'krDrawer') {
+			if (teamData === '') {
+				const timeout = setTimeout(() => {
+					if (inputRefKrTitle && inputRefKrTitle.current) {
+						inputRefKrTitle.current.focus();
+					}
+					setAnchorElCallouts && setAnchorElCallouts(inputRefKrTitle.current);
+					setCallOut({ ...calloutsData[1], prev: false });
+				}, 1000);
+				return () => {
+					clearTimeout(timeout);
+				};
+			} else if (teamData !== '') {
+				//setKrDesc(true);
+				const timeout = setTimeout(() => {
+					//Callout for KR Title Field
+					setAnchorElCallouts && setAnchorElCallouts(okrTeamDetailsRef.current);
+					setCallOut(calloutsData[0]);
+				}, 1500);
+				return () => {
+					clearTimeout(timeout);
+				};
+			}
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [activeOnboardingPanel]);
 	const nextCallout = (currentCalloutIndex: Number) => {
 		if (currentCalloutIndex === 0) {
 			if (inputRefKrTitle && inputRefKrTitle.current) {
@@ -764,7 +794,6 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		let teamData = getTeamData();
 		if (getLocalStorageItem('showCallouts')) {
 			//setKrDesc(true);
-
 			if (teamData === '') {
 				const timeout = setTimeout(() => {
 					if (inputRefKrTitle && inputRefKrTitle.current) {
@@ -788,16 +817,16 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				transitionDuration={{ enter: 500, exit: 1000 }}
 				moreButton={<></>}
 				handleDrawerClose={(event: any) => {
-					removeLocalStorageItem('calloutPanel');
+					props.updateCalloutPanel('');
 					setCallOut && setCallOut(initialCallout);
 					handleDrawerClose(event, 'close');
 				}}
 				handleSaveClick={(event: any) => {
-					removeLocalStorageItem('calloutPanel');
+					props.updateCalloutPanel('');
 					handleDrawerClose(event, 'save');
 				}}
 				handleCancelClick={(event: any) => {
-					removeLocalStorageItem('calloutPanel');
+					props.updateCalloutPanel('');
 					setCallOut && setCallOut(initialCallout);
 					handleDrawerClose(event, 'close');
 				}}
