@@ -23,6 +23,7 @@ export default function Organizations(props) {
 		showLoader(true);
 		props.getMasterData();
 		fetchOrganization();
+		props.getLicenseDetails();
 	}, [history.location]);
 
 	const [isSearch, setIsSearch] = useState(false);
