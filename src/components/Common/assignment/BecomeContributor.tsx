@@ -267,6 +267,8 @@ export const BecomeContributor: React.FC<any> = (props) => {
 									? objectiveKRDetails.krDetails
 									: objectiveKRDetails.okrDetails
 							}
+							setCallOut={() => {}}
+							setAnchorElCallouts={() => {}}
 						/>
 						{becomeAContributor && goalTypeId() === Enums.ONE && (
 							<AssignmentSelection

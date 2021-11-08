@@ -225,18 +225,22 @@ export const ContributorList: React.FC<any> = (props) => {
 		if (
 			selectedUsersData &&
 			selectedUsersData.length > 0 &&
+			open &&
 			getLocalStorageItem('showCallouts') &&
 			assignTarget.current
 		) {
-			setTimeout(() => {
+			const timeout = setTimeout(() => {
 				setAnchorElCallouts && setAnchorElCallouts(assignTarget.current);
 				setCallOut && setCallOut(calloutsData[6]);
 			}, 700);
+			return () => {
+				clearTimeout(timeout);
+			};
 		} else {
 			setAnchorElCallouts && setAnchorElCallouts(null);
 			setCallOut && setCallOut(initialCallout);
 		}
-	}, [selectedUsersData]);
+	}, [selectedUsersData && selectedUsersData.length > 0]);
 	useEffect(() => {
 		//Callout for Assign Due Date
 		if (showAssignKrDateCallouts && inputRefcommonDueDate) {
