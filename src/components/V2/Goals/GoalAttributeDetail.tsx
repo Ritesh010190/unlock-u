@@ -209,6 +209,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		if (activeOnboardingPanel === 'okrDrawer' && getLocalStorageItem('showCallouts') === 'true') {
 			setShowCallouts(true);
 			const timeout = setTimeout(() => {
+				inputRefOkrTitle.current.focus();
 				//Callout for OKR Title Field
 				setAnchorElCallouts(inputRefOkrTitle.current);
 				setCallOut(calloutsData[0]);
@@ -1101,6 +1102,12 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				ownerImagePath: loggedInUserDetail.imagePath,
 				ownerEmployeeCode: loggedInUserDetail.employeeCode,
 			});
+		}
+
+		if (event.target.checked) {
+			if (callOut.currentCalloutIndex === 2 || callOut.currentCalloutIndex === 3 || callOut.currentCalloutIndex === 5) {
+				setCallOut(initialCallout);
+			}
 		}
 	};
 

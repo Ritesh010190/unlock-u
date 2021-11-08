@@ -70,8 +70,9 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 
 	const handleCloseGuideMe = () => {
 		const activePanel = props.activeOnboardingPanel;
-		props.updateCalloutPanel('');
 		setLocalStorageItem('showCallouts', true);
+		props.updateCalloutPanel('');
+
 		setTimeout(() => {
 			if (activePanel) {
 				props.updateCalloutPanel(activePanel);
