@@ -1128,10 +1128,11 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		}
 	};
 	const hasContributor = (goalsAttribute: any) => {
-		const krWithContributor = goalsAttribute.myGoalsDetails.filter(
-			(item: any) => item.contributors && item.contributors.length > 0
-		);
-		if (krWithContributor.length > 0) {
+		const krWithContributor =
+			goalsAttribute &&
+			goalsAttribute.myGoalsDetails &&
+			goalsAttribute.myGoalsDetails.filter((item: any) => item.contributors && item.contributors.length > 0);
+		if (krWithContributor && krWithContributor.length > 0) {
 			return true;
 		}
 		return false;
@@ -1512,7 +1513,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 										setModalProps({
 											open: true,
 											type: 'updateDateForKR',
-											message: hasContributor(goalsAttribute)
+											message: hasContributor(objectiveDetail)
 												? t('updateObjectiveAttribute')
 												: t('updateObjAttrNoContributor'),
 											module: 'user',
@@ -1574,7 +1575,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 										setModalProps({
 											open: true,
 											type: 'updateDateForKR',
-											message: hasContributor(goalsAttribute)
+											message: hasContributor(objectiveDetail)
 												? t('updateObjectiveAttribute')
 												: t('updateObjAttrNoContributor'),
 											module: 'user',
