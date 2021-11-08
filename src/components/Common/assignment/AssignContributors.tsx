@@ -517,12 +517,16 @@ export const AssignContributors: React.FC<any> = (props) => {
 	};
 
 	const onHandleCancelClick = (_event: any) => {
+		setAnchorElCallouts && setAnchorElCallouts(null);
+		setCallOut && setCallOut(initialCallout);
 		setHideDefaultButton(false);
 		setIsButtonDisable(false);
 		setSelectedContributorDetails(contributorObject);
 	};
 
 	const onSaveContributorDetailClick = (_event: any, contributorDetail: any) => {
+		setAnchorElCallouts && setAnchorElCallouts(null);
+		setCallOut && setCallOut(initialCallout);
 		if (Boolean(selectedContributorDetails)) {
 			const isExist =
 				contributorDetails && contributorDetails.length
@@ -904,6 +908,10 @@ export const AssignContributors: React.FC<any> = (props) => {
 					hideBackButton={true}
 					handleCancel={onHandleCancelClick}
 					goalTypeId={goalTypeId}
+					setCallOut={setCallOut}
+					setAnchorElCallouts={setAnchorElCallouts}
+					initialCallout={initialCallout}
+					calloutsData={calloutsData}
 				/>
 			) : (
 				<></>

@@ -53,6 +53,8 @@ export const ManageContributorList: React.FC<any> = (props) => {
 	};
 
 	const handleCancel = () => {
+		setAnchorElCallouts && setAnchorElCallouts(null);
+		setCallOut && setCallOut(initialCallout);
 		setCurrentScreen(0);
 		handleClose();
 	};
@@ -114,6 +116,8 @@ export const ManageContributorList: React.FC<any> = (props) => {
 					handleCancel={handleCancel}
 					onHandleSaveClick={onHandleSaveClick}
 					isIndividual={true}
+					setCallOut={() => {}}
+					setAnchorElCallouts={() => {}}
 				/>
 			) : (
 				<OKRDrawer
