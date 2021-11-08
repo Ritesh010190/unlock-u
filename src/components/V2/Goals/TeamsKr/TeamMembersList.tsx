@@ -41,6 +41,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 		initialCallout,
 		selectedParents,
 		setSelectedParents,
+		setIsParentChecked,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const [intermediateList, setIntermediateList] = useState<any[]>([]);
@@ -404,8 +405,10 @@ export const TeamMembersList: React.FC<any> = (props) => {
 							}
 						});
 						if (isAllTeamSelected === true) {
+							setIsParentChecked(true);
 							handleNext(3);
 						} else {
+							setIsParentChecked(false);
 							handleNext(1);
 						}
 					}
