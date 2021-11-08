@@ -27,22 +27,18 @@ export class DiagramOkrHelper {
 		let iconMarginLeftIn: number = 6;
 		let iconMarginTopIn: number = 6;
 		let portYSpace: number = 22;
-		if (
-			DiagramHelperUtil.MapType === MapTypes.CompactViewTeam ||
-			DiagramHelperUtil.MapType === MapTypes.CompactViewOkr
-		) {
+		if (DiagramHelperUtil.MapType === MapTypes.CompactViewTeam ||
+			DiagramHelperUtil.MapType === MapTypes.CompactViewOkr) {
 			this.firstRowHeight = 109;
 			portYSpace = 20;
 		}
-		if (
-			DiagramHelperUtil.MapType === MapTypes.UltraCompactViewOkr ||
-			DiagramHelperUtil.MapType === MapTypes.UltraCompactViewTeam
-		) {
+		if (DiagramHelperUtil.MapType === MapTypes.UltraCompactViewOkr ||
+			DiagramHelperUtil.MapType === MapTypes.UltraCompactViewTeam) {
 			this.firstRowHeight = 40;
 			marginIn = 5;
 			iconMarginLeftIn = 8;
 			iconMarginTopIn = 5;
-			portYSpace = 15;
+			portYSpace = 13;
 		}
 		this.krHeight = 36;
 		this.margin = { left: marginIn, top: marginIn, right: marginIn, bottom: marginIn };
@@ -428,14 +424,14 @@ export class DiagramOkrHelper {
 		let contributorIcon = this.diagramIns.nodes.find((n: any) => n.id === node.id + '_contributorIcon');
 		if (contributorIcon) {
 			contributorIcon.offsetX = node.offsetX + node.width / 2 + this.iconInfo.margin.left;
-			if (
-				DiagramHelperUtil.MapType === MapTypes.UltraCompactViewOkr ||
-				DiagramHelperUtil.MapType === MapTypes.UltraCompactViewTeam
-			) {
-				contributorIcon.offsetX += 1;
-			}
+
 			contributorIcon.offsetY =
 				node.offsetY - node.height / 2 + contributorIcon.height / 2 + margin.top + this.iconInfo.margin.top;
+			if (DiagramHelperUtil.MapType === MapTypes.UltraCompactViewOkr ||
+				DiagramHelperUtil.MapType === MapTypes.UltraCompactViewTeam) {
+				// contributorIcon.offsetX += 1;
+				contributorIcon.offsetY -= 5;
+			}
 			DiagramHelperUtil.SetVisibility(contributorIcon, true);
 			DiagramHelperUtil.RefreshUI(contributorIcon);
 		}
@@ -459,6 +455,10 @@ export class DiagramOkrHelper {
 					node.offsetY - node.height / 2 + vContributorIcon.height / 2 + margin.top + this.iconInfo.margin.top;
 				if (vContributorIcon.data && vContributorIcon.data.isContributorExist)
 					vContributorIcon.offsetY += vContributorIcon.height / 2 + margin.top + this.iconInfo.margin.top;
+
+				if (DiagramHelperUtil.MapType === MapTypes.UltraCompactViewOkr) {
+					vContributorIcon.offsetY -= 5;
+				}
 				DiagramHelperUtil.SetVisibility(vContributorIcon, true);
 			}
 			DiagramHelperUtil.RefreshUI(vContributorIcon);
@@ -471,6 +471,9 @@ export class DiagramOkrHelper {
 			sourceIcon.offsetX = node.offsetX - node.width / 2 - this.iconInfo.margin.left;
 			sourceIcon.offsetY =
 				node.offsetY - node.height / 2 + sourceIcon.height / 2 + margin.top + this.iconInfo.margin.top;
+			if (DiagramHelperUtil.MapType === MapTypes.UltraCompactViewOkr) {
+				sourceIcon.offsetY -= 5;
+			}
 			DiagramHelperUtil.SetVisibility(sourceIcon, true);
 			DiagramHelperUtil.RefreshUI(sourceIcon);
 		}
@@ -484,6 +487,10 @@ export class DiagramOkrHelper {
 
 			if (vSourceIcon.data && vSourceIcon.data.isSourceExist)
 				vSourceIcon.offsetY += vSourceIcon.height / 2 + margin.top + this.iconInfo.margin.top;
+
+			if (DiagramHelperUtil.MapType === MapTypes.UltraCompactViewOkr) {
+				vSourceIcon.offsetY -= 5;
+			}
 			DiagramHelperUtil.SetVisibility(vSourceIcon, true);
 			DiagramHelperUtil.RefreshUI(vSourceIcon);
 		}

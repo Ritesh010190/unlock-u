@@ -533,6 +533,24 @@ export class DiagramSelectionHelper {
 			this.SetNodeVisibility(node, visibility);
 		}
 	}
+	IsSiblingExpanded(node: any, con: any, isParent: boolean, isVirtual: boolean) {
+		if (isParent) {
+			let edgePropName = isParent ? 'outEdges' : 'inEdges';
+			let edgeLinePropName = isParent ? 'targetID' : 'sourceID';
+			let iconNode;
+			let icSuffix = isVirtual ? '_sourceIcon_virtual' : '_sourceIcon';
+			for (let c = 0; node[edgePropName] && c < node[edgePropName].length; c++) {
+				if (node[edgePropName][c] !== con.id) {
+					let line = this.GetConnector(node[edgePropName][c]);
+					iconNode = this.GetNode(line[edgeLinePropName] + icSuffix);
+					if (iconNode && iconNode.data && iconNode.data.expanded) {
+						return true;
+					}
+				}
+			}
+		}
+		return false;
+	}
 	ToggleEdges(cId: string, visibility: boolean, isParent: boolean, isVirtual: boolean) {
 		let edgeNodePropName = isParent ? 'sourceID' : 'targetID';
 		let virtualPropName = isParent ? 'isParentVirtualLink' : 'isVirtualLink';
@@ -540,18 +558,23 @@ export class DiagramSelectionHelper {
 		let connectedNode = this.diagramIns.nodes.find((n: any) => n.id === con[edgeNodePropName]);
 
 		if (!isVirtual && !connectedNode.data[virtualPropName]) {
-			this.ToggleNodeVisibility(connectedNode, false, visibility, isParent, isVirtual);
+			let canToggle = visibility || !this.IsSiblingExpanded(connectedNode, con, isParent, isVirtual);
+			if (canToggle) {
+				this.ToggleNodeVisibility(connectedNode, false, visibility, isParent, isVirtual);
+			}
 			this.SetConVisibility(con, visibility);
+
 		} else if (
 			(isVirtual && !connectedNode.data[virtualPropName]) ||
 			(!isVirtual && connectedNode.data[virtualPropName])
 		) {
-			this.ToggleNodeVisibility(connectedNode, false, visibility, isParent, isVirtual);
-			//this.laterVisibleObj.push(con);
+			let canToggle = visibility || !this.IsSiblingExpanded(connectedNode, con, isParent, isVirtual);
+			if (canToggle) {
+				this.ToggleNodeVisibility(connectedNode, false, visibility, isParent, isVirtual);
+			}
 			this.SetConVisibility(con, visibility);
 		} else if (isVirtual && connectedNode.data[virtualPropName]) {
 			this.SetNodeVisibility(connectedNode, visibility);
-			//this.laterVisibleObj.push(con);
 			this.SetConVisibility(con, visibility);
 		}
 	}
