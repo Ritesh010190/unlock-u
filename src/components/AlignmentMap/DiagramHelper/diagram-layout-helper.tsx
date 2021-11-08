@@ -107,7 +107,7 @@ export class DiagramLayoutHelper {
 	}
 	GetStartY(di: any, node: any) {
 		if (!this.startY) {
-			this.startY = -10;//-(di.scroller.transform.ty + 450);
+			this.startY = -10; //-(di.scroller.transform.ty + 450);
 			if (DiagramHelperUtil.MapType === MapTypes.UltraCompactViewOkr) {
 				this.startY = -8;
 			}

@@ -12,7 +12,7 @@ import { useTranslation } from 'react-i18next';
 import { DeleteIcon } from '../../../config/svg/CommonSvg';
 
 export const BulkUserUpload = (props) => {
-	const { uploadUser, handleDrawerClose, openDrawer, open } = props;
+	const { uploadUser, handleDrawerClose, openDrawer, open, licenseDetails } = props;
 	const { t } = useTranslation();
 	const preventDefault = (event) => event.preventDefault();
 	const { enqueueSnackbar } = useSnackbar();
@@ -156,6 +156,14 @@ export const BulkUserUpload = (props) => {
 				</div>
 				{loader && <LinearLoader />}
 
+				{props.addUserType === 'users' && licenseDetails.note && (
+					<div className='okr-form-notes errorMsg'>
+						<Typography>
+							<strong>{`${t('RoleEditNote')}:`}</strong> {licenseDetails.note}
+						</Typography>
+					</div>
+				)}
+
 				<input ref={inputFileRef} type='file' style={{ display: 'none' }} onChange={handleFileChange} />
 				<div className='okr-drawer-content' id='custom-scroll'>
 					<div className='okr-drawer-content-inner'>
@@ -194,8 +202,8 @@ export const BulkUserUpload = (props) => {
 											className='error-log-btn'
 											filename='BulkUploadErrors'
 											fields={{
-												Key: 'Key',
-												Value: 'Errors',
+												key: 'key',
+												value: 'value',
 											}}
 											text={t('UsersBulkUploadErrorLog')}
 										/>

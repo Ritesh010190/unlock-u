@@ -27,13 +27,17 @@ export class DiagramOkrHelper {
 		let iconMarginLeftIn: number = 6;
 		let iconMarginTopIn: number = 6;
 		let portYSpace: number = 22;
-		if (DiagramHelperUtil.MapType === MapTypes.CompactViewTeam ||
-			DiagramHelperUtil.MapType === MapTypes.CompactViewOkr) {
+		if (
+			DiagramHelperUtil.MapType === MapTypes.CompactViewTeam ||
+			DiagramHelperUtil.MapType === MapTypes.CompactViewOkr
+		) {
 			this.firstRowHeight = 109;
 			portYSpace = 20;
 		}
-		if (DiagramHelperUtil.MapType === MapTypes.UltraCompactViewOkr ||
-			DiagramHelperUtil.MapType === MapTypes.UltraCompactViewTeam) {
+		if (
+			DiagramHelperUtil.MapType === MapTypes.UltraCompactViewOkr ||
+			DiagramHelperUtil.MapType === MapTypes.UltraCompactViewTeam
+		) {
 			this.firstRowHeight = 40;
 			marginIn = 5;
 			iconMarginLeftIn = 8;
@@ -427,8 +431,10 @@ export class DiagramOkrHelper {
 
 			contributorIcon.offsetY =
 				node.offsetY - node.height / 2 + contributorIcon.height / 2 + margin.top + this.iconInfo.margin.top;
-			if (DiagramHelperUtil.MapType === MapTypes.UltraCompactViewOkr ||
-				DiagramHelperUtil.MapType === MapTypes.UltraCompactViewTeam) {
+			if (
+				DiagramHelperUtil.MapType === MapTypes.UltraCompactViewOkr ||
+				DiagramHelperUtil.MapType === MapTypes.UltraCompactViewTeam
+			) {
 				// contributorIcon.offsetX += 1;
 				contributorIcon.offsetY -= 5;
 			}

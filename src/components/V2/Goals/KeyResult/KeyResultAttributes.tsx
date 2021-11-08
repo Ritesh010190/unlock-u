@@ -978,6 +978,15 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 												event: null,
 												data: { metricId: '', date: date, type: 'startDate' },
 											});
+										} else if (!Boolean(keyAttribute?.goalKeyId) && keyAttribute?.contributors?.length > 0) {
+											setModalProps({
+												open: true,
+												type: 'updateDateForKR',
+												message: t('updateKRAttribute'),
+												module: 'user',
+												event: null,
+												data: { metricId: '', date: date, type: 'startDate' },
+											});
 										} else {
 											setKRAttrDateError({ error: '', helperText: '', type: '' });
 											updateKeyAttrDetail('startDate', formatDate(new Date(date)));
@@ -1012,6 +1021,15 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									value={keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate || objectiveEndDate}
 									handleDateChange={(date: any) => {
 										if (goalDetail.actionType === 'editKR' && keyAttribute?.contributors?.length > 0) {
+											setModalProps({
+												open: true,
+												type: 'updateDateForKR',
+												message: t('updateKRAttribute'),
+												module: 'user',
+												event: null,
+												data: { metricId: '', date: date, type: 'dueDate' },
+											});
+										} else if (!Boolean(keyAttribute?.goalKeyId) && keyAttribute?.contributors?.length > 0) {
 											setModalProps({
 												open: true,
 												type: 'updateDateForKR',
