@@ -33,7 +33,19 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 					className='settings-btn'
 					icon={<SettingsIcon />}
 					title={`${type === 1 ? 'Objective Attributes' : 'Key Result Attributes'}`}
-					handleClick={(e: any) => showGoalAndKrAttribute(e, okr, kr, type)}
+					handleClick={(e: any) => {
+						props.updateCalloutPanel('');
+						if (type === 1) {
+							setTimeout(() => {
+								props.updateCalloutPanel && props.updateCalloutPanel('okrDrawer');
+							}, 500);
+						} else {
+							setTimeout(() => {
+								props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
+							}, 500);
+						}
+						showGoalAndKrAttribute(e, okr, kr, type);
+					}}
 				/>
 			)}
 			{!isOnlyEdit && showEditLoader && id === showEditLoader.id && showEditLoader.status === 'pending' && (

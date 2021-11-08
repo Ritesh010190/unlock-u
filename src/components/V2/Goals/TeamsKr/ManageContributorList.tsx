@@ -25,6 +25,10 @@ export const ManageContributorList: React.FC<any> = (props) => {
 		setIsContributorUpdated,
 		teamData,
 		dueCycle,
+		setCallOut,
+		setAnchorElCallouts,
+		initialCallout,
+		calloutsData,
 	} = props;
 
 	const [currentScreen, setCurrentScreen] = useState<number>(0);
@@ -134,6 +138,10 @@ export const ManageContributorList: React.FC<any> = (props) => {
 								sortContributorsList={sortContributorsList}
 								sortOrder={sortOrder}
 								sortingColumn={sortingColumn}
+								setCallOut={setCallOut}
+								setAnchorElCallouts={setAnchorElCallouts}
+								initialCallout={initialCallout}
+								calloutsData={calloutsData}
 							/>
 						</Box>
 					}

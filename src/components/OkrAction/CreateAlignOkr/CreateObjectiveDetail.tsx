@@ -9,7 +9,7 @@ import { OKRButton } from '../../Common/OKRButton';
 import { getUserDetails } from '../../../config/utils';
 import { AddIconSvg } from '../../../config/svg/CommonSvg';
 import { CallOutTooltip } from '../CallOutTooltip';
-import { getLocalStorageItem } from '../../../services/StorageService';
+import { getLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import AlertDialog from '../../Common/Dialog';
 
@@ -42,6 +42,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 		listOkrResult,
 		isDataSaved,
 		setIsDataSaved,
+		activeOnboardingPanel,
 	} = props;
 
 	const loginUserAvatar = getUserDetails();
@@ -243,6 +244,21 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [inputRefOkrTitle]);
 
+	useEffect(() => {
+		if (showAddGoal && activeOnboardingPanel === 'createOkr') {
+			const timeout = setTimeout(() => {
+				inputRefOkrTitle.current.focus();
+				//Callout for OKR Title Field
+				setAnchorElCallouts(inputRefOkrTitle.current);
+				setCallOut(calloutsData[0]);
+			}, 500);
+			return () => {
+				clearTimeout(timeout);
+			};
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [activeOnboardingPanel]);
+
 	return (
 		<Collapse in={showAddGoal}>
 			<Box className='create-okr-card'>
@@ -341,6 +357,10 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 								className='settings-btn'
 								icon={<SettingsIcon />}
 								handleClick={(e) => {
+									props.updateCalloutPanel('');
+									setTimeout(() => {
+										props.updateCalloutPanel('okrDrawer');
+									}, 500);
 									setCallOut(initialCallout);
 									handleDrawerOpen(e);
 								}}

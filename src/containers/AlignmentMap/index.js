@@ -51,7 +51,13 @@ import {
 	unlockRequest,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
-import { getOnboarding, updateOnboarding, updateOnboardingCount, getOnboardingCount } from '../../action/onboarding';
+import {
+	getOnboarding,
+	updateOnboarding,
+	updateOnboardingCount,
+	getOnboardingCount,
+	updateCalloutPanel,
+} from '../../action/onboarding';
 
 import {
 	requestOneToOnePersonalFeedback,
@@ -106,6 +112,7 @@ const mapStateToProps = (state) => {
 		onboardingStatus: state.onboardingReducer.onboardingStatus,
 		onboardingResult: state.onboardingReducer.onboardingResult,
 		onboardingCount: state.onboardingReducer.onboardingCount,
+		activeOnboardingPanel: state.onboardingReducer.activeOnboardingPanel,
 		dashboardCurrentTab: state.commonReducer.dashboardCurrentTab,
 	};
 };
@@ -181,6 +188,7 @@ const mapDispatchToProps = (dispatch) =>
 			updateOnboarding,
 			updateOnboardingCount,
 			getOnboardingCount,
+			updateCalloutPanel,
 		},
 		dispatch
 	);

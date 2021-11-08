@@ -30,6 +30,10 @@ export const AddEditContributorDetail: React.FC<any> = (props) => {
 		isIndividual,
 		hideBackButton,
 		goalTypeId,
+		setCallOut,
+		setAnchorElCallouts,
+		initialCallout,
+		calloutsData,
 	} = props;
 	const [selectedContributorDetailsD, setSelectedContributorDetails] = useState<any>(selectedContributorDetails);
 	const [krContributorDetailDashboard, setKRContributorDetailDashboard] = useState<any>(selectedContributorDetailsD);
@@ -112,6 +116,10 @@ export const AddEditContributorDetail: React.FC<any> = (props) => {
 						getCurrencyIcon={getCurrencyIcon}
 						goalTypeId={goalTypeId}
 						keyAttribute={keyAttribute}
+						setCallOut={setCallOut}
+						setAnchorElCallouts={setAnchorElCallouts}
+						initialCallout={initialCallout}
+						calloutsData={calloutsData}
 					/>
 				}
 				moreButton={false}

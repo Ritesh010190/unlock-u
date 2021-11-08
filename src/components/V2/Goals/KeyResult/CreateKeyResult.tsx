@@ -68,6 +68,8 @@ interface CreateKeyResultProps {
 	setShowKrSettingCallouts?: (item: any) => void;
 	setShowKrCallouts?: (item: any) => void;
 	index?: any;
+	updateCalloutPanel?: (panel: any) => void;
+	activeOnboardingPanel: any;
 }
 
 export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
@@ -98,6 +100,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		setShowKrCallouts,
 		index,
 		calloutsData,
+		activeOnboardingPanel,
 	} = props;
 	const defaultKRDateError = { error: '', helperText: '', type: '' };
 	const loginUserAvatar = getUserDetails();
@@ -392,7 +395,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 							<Box className='create-obj-col'>
 								<Box className='okr-col1'>
 									<TextField
-										className='add-kr 90899'
+										className='add-kr'
 										value={keyData.keyDescription}
 										onChange={handleKRNameChange}
 										onFocus={handleKRFocus}
@@ -529,6 +532,11 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 									<OKRButton
 										className='settings-btn'
 										handleClick={(e) => {
+											props.updateCalloutPanel && props.updateCalloutPanel('');
+											setTimeout(() => {
+												props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
+											}, 500);
+
 											setCallOut && setCallOut(initialCallout);
 											handleDrawerOpen(e);
 										}}
