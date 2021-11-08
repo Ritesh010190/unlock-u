@@ -198,6 +198,7 @@ export const GuidedTour: React.FC<any> = (props: any) => {
 		if (guideTourVisible) {
 			//GET Guided tour data via API
 			getGuidedTourData();
+
 			//Stop body scroll if show Guided Tour
 			document.body.style.overflow = 'hidden';
 			window.scrollTo(0, 0);

@@ -6,6 +6,7 @@ import { GoalAttributeDetail } from './GoalAttributeDetail';
 import AlertDialog from '../../Common/Dialog';
 import { formatDate, getUserDetails, isModulePermission } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
+import { removeLocalStorageItem } from '../../../services/StorageService';
 
 interface GoalAttributeModalProps {
 	open: boolean;
@@ -47,7 +48,11 @@ export const GoalAttributes: React.FC<any> = (props) => {
 	});
 	const [updateModalProps, setUpdateModalProps] = useState<boolean>(false);
 	const [isCoachValue, setIsCoachValue] = useState<boolean>(
-		goalsAttribute && goalsAttribute.isCoach ? goalsAttribute.isCoach : false
+		goalDetail.actionType === 'editGoal' && goalsAttribute && goalsAttribute.isCoach
+			? goalsAttribute.isCoach
+			: goalDetail.actionType !== 'editGoal' && objectiveDetail?.isCoach
+			? objectiveDetail.isCoach
+			: false
 	);
 	const loggedInUserDetail = getUserDetails();
 	const resetContributor = () => {
@@ -266,10 +271,10 @@ export const GoalAttributes: React.FC<any> = (props) => {
 	};
 
 	const toggleClicked = (event: any) => {
-		setUpdateModalProps(true);
 		setIsCoachValue(event.target.checked);
+		setUpdateModalProps(true);
 	};
-
+	const [showSubmitCallouts, setshowSubmitCallouts] = useState(false);
 	return (
 		<Fragment>
 			<OKRDrawer
@@ -309,15 +314,26 @@ export const GoalAttributes: React.FC<any> = (props) => {
 						setUpdateModalProps={setUpdateModalProps}
 						isCoachValue={isCoachValue}
 						setIsCoachValue={setIsCoachValue}
+						setshowSubmitCallouts={setshowSubmitCallouts}
 						{...props}
 					/>
 				}
 				moreButton={<></>}
-				handleDrawerClose={(event: any) => closeCalled(event)}
-				handleSaveClick={(event: any) => checkIfOwnerChanged(event)}
-				handleCancelClick={(event: any) => handleDrawerClose(event, 'close')}
+				handleDrawerClose={(event: any) => {
+					props.updateCalloutPanel('');
+					closeCalled(event);
+				}}
+				handleSaveClick={(event: any) => {
+					props.updateCalloutPanel('');
+					checkIfOwnerChanged(event);
+				}}
+				handleCancelClick={(event: any) => {
+					props.updateCalloutPanel('');
+					handleDrawerClose(event, 'close');
+				}}
 				hideDefaultButton={false}
 				isSaveButtonDisabled={isGoalAttributeUpdated()}
+				showSubmitCallouts={showSubmitCallouts}
 			/>
 			{goalAttributeModalProps.open && (
 				<AlertDialog

@@ -18,8 +18,8 @@ import {
 	getUserDetails,
 	getRandomBackgroundColor,
 	getRandomColor,
-	getUserName,
 	formatDate,
+	getMinDate,
 } from '../../../../config/utils';
 import { OkrProgressBar } from '../../../OkrAction/OkrProgressBar';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
@@ -90,6 +90,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 
 	const { enqueueSnackbar } = useSnackbar();
 	const [modalPropsOKR, setModalPropsOKR] = useState<any>({ open: false, type: '', message: '' });
+	const loginUserAvatar = getUserDetails();
 
 	useEffect(() => {
 		const { saved } = goalDetail;
@@ -116,17 +117,28 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	const addNewKeyResult = (e: any, okr: any) => {
 		handleUserClickOnCard(e);
 		setIsAddClicked(true);
-		setNewKeyList([...newKeyList, { ...keyDetailObject, id: createUUID(), dueDate: okr.dueDate, isNewKey: false }]);
+		setNewKeyList([
+			...newKeyList,
+			{
+				...keyDetailObject,
+				id: createUUID(),
+				dueDate: okr.dueDate,
+				isNewKey: false,
+				owner: okr.isCoach === true ? okr.owner : userDetail?.employeeId,
+			},
+		]);
 	};
 
-	const handleNewKeyResultChange = useCallback((e: any, okr: any, item: any) => {
-		const { value } = e.target;
-		setNewKeyList((prevList: any) => {
-			const list = [...prevList];
-			const index = list.findIndex((ele: any) => ele.id === item.id);
-			list[index] = { ...list[index], keyDescription: value };
-			return list;
-		});
+	const handleNewKeyResultChange = useCallback((value: any, key: any, item: any) => {
+		console.log(value, key);
+		if (key.trim()) {
+			setNewKeyList((prevList: any) => {
+				const list = [...prevList];
+				const index = list.findIndex((ele: any) => ele.id === item.id);
+				list[index][key] = value;
+				return list;
+			});
+		}
 	}, []);
 
 	const deleteNewKeyResult = (okr: any, item: any) => {
@@ -218,9 +230,11 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	 * Method to stop event bubbling
 	 * @param e HTMLEvent
 	 */
-	const handleUserClickOnCard = (e: any) => {
-		e.preventDefault();
-		e.stopPropagation();
+	const handleUserClickOnCard = (e: any, okr: any = null) => {
+		if ((okr && okr.edit) || !okr) {
+			e.preventDefault();
+			e.stopPropagation();
+		}
 	};
 
 	const expandKeyResult = (e: any, okr: any, expand: any) => {
@@ -344,24 +358,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		}
 		return !isPending;
 	};
-	const isKrContributor = (objective: any, kr: any) => {
-		let isContributor = false;
-		if (objective.myGoalsDetails && objective.myGoalsDetails.length > 0) {
-			objective.myGoalsDetails.forEach((objectiveKr: any) => {
-				if (objectiveKr.contributors && objectiveKr.contributors.length > 0) {
-					objectiveKr.contributors.forEach((contributor: any) => {
-						if (
-							contributor.employeeId === userDetail.employeeId &&
-							(kr === null || (kr !== null && kr.goalKeyId === objectiveKr.goalKeyId))
-						) {
-							isContributor = true;
-						}
-					});
-				}
-			});
-		}
-		return isContributor;
-	};
 	const checkCanAddKr = (objective: any, kr: any, addbtn = false) => {
 		if (objective.teamId > 0) {
 			if (
@@ -444,20 +440,55 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		return isColaborator;
 	};
 
+	const isKrContributor = (objective: any, kr: any) => {
+		let isContributor = false;
+		if (objective.myGoalsDetails && objective.myGoalsDetails.length > 0) {
+			objective.myGoalsDetails.forEach((objectiveKr: any) => {
+				if (objectiveKr.contributors && objectiveKr.contributors.length > 0) {
+					objectiveKr.contributors.forEach((contributor: any) => {
+						if (
+							contributor.employeeId === userDetail.employeeId &&
+							(kr === null || (kr !== null && kr.goalKeyId === objectiveKr.goalKeyId))
+						) {
+							isContributor = true;
+						}
+					});
+				}
+			});
+		}
+		return isContributor;
+	};
+	const canEditDescription = (objective: any, kr: any) => {
+		if (objective.teamId > 0) {
+			if (
+				objective.owner === userDetail.employeeId ||
+				objective.createdBy === userDetail.employeeId ||
+				isKrContributor(objective, kr)
+			) {
+				return hasPendingKr(objective, kr);
+			}
+		}
+		return false;
+	};
 	const handleCloseModal = async (event: any, type: Number) => {
 		if (type === 1) {
 			if (modalPropsOKR.type === 'updateDateForOKR') {
 				setModalPropsOKR({ open: false, type: '', message: '', module: '', data: {} });
-				updateDashboardDueDate(modalPropsOKR.data.date, modalPropsOKR.data.okr);
+				updateDashboardDueDate(modalPropsOKR.data.date, modalPropsOKR.data.okr, 1);
+			} else if (modalPropsOKR.type === 'updateDateForKR') {
+				setModalPropsOKR({ open: false, type: '', message: '', module: '', data: {} });
+				updateDashboardDueDate(modalPropsOKR.data.date, modalPropsOKR.data.okr, 2);
+			} else if (modalPropsOKR.type === 'updateDateForKRNew') {
+				handleNewKeyResultChange(modalPropsOKR.data.date, 'dueDate', modalPropsOKR.data.okr);
 			}
 		}
 		setModalPropsOKR({ open: false, type: '', message: '', module: '' });
 	};
 
-	const updateDashboardDueDate = async (dueDate: any, okr: any) => {
+	const updateDashboardDueDate = async (dueDate: any, okr: any, type: Number) => {
 		const data = {
-			goalType: 1,
-			goalId: okr.goalObjectiveId,
+			goalType: type,
+			goalId: okr.goalObjectiveId || okr.goalKeyId || 0,
 			endDate: formatDate(dueDate),
 			startDate: formatDate(okr.startDate),
 		};
@@ -496,7 +527,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 						<DragIndicator />
 						<List component='ul'>
 							<ListItem className='okr-col1 okr-drag-wrap'>
-								<Box className='okr-objective'>
+								<Box className='okr-objective' onClick={(e) => handleUserClickOnCard(e, okr)}>
 									<Box>
 										{!okr.edit ? (
 											<Box className='okr-after-edit'>
@@ -583,6 +614,26 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										<></>
 									)}
 									{!showArchiveList &&
+									!isLocked &&
+									!currentUser &&
+									(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
+										(okr.myGoalsDetails &&
+											okr.myGoalsDetails.find((item: any) => item.krStatusId !== Enums.KR_STATUS_PENDING))) &&
+									((okr.teamId === Enums.ZERO && okr?.employeeId === userDetail?.employeeId) ||
+										(okr.teamId !== Enums.ZERO && okr?.owner === userDetail?.employeeId) ||
+										(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT &&
+											okr.teamId !== Enums.ZERO &&
+											okr?.createdBy === userDetail?.employeeId)) ? (
+										<OkrFieldActions
+											handleListAction={handleListAction}
+											showGoalAndKrAttribute={showGoalAndKrAttribute}
+											showEditLoader={showEditLoader}
+											okr={okr}
+											type={1}
+											{...props}
+										/>
+									) : (
+										!showArchiveList &&
 										!isLocked &&
 										!currentUser &&
 										(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
@@ -600,8 +651,10 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												showEditLoader={showEditLoader}
 												okr={okr}
 												type={1}
+												{...props}
 											/>
-										)}
+										)
+									)}
 								</Box>
 							</ListItem>
 							<ListItem className='okr-col2' onClick={handleUserClickOnCard}>
@@ -656,15 +709,22 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													setModalPropsOKR({
 														open: true,
 														type: 'updateDateForOKR',
-														message: t('updateObjectiveAttribute'),
+														message:
+															okr?.contributors?.length > 1
+																? t('updateObjectiveAttribute')
+																: t('updateObjAttrNoContributor'),
 														module: 'user',
 														data: { date: date, okr: okr },
 													});
 												}}
 												name={''}
 												showLabel={false}
-												minDate={okr?.startDate}
-												maxDate={new Date(currentCycleEndDate)}
+												minDate={getMinDate(
+													okr?.importedId > 0 && okr.parentStartDate ? okr.parentStartDate : okr?.startDate
+												)}
+												maxDate={
+													okr?.importedId > 0 && okr.parentDueDate ? okr.parentDueDate : new Date(currentCycleEndDate)
+												}
 												error={''}
 												helperText={''}
 												format='MMM d'
@@ -870,6 +930,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																okr={okr}
 																kr={kr}
 																type={2}
+																{...props}
 															/>
 														)
 													)}
@@ -905,7 +966,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														}
 														currentUser={currentUser}
 														contributorDetailsType={true}
-														showTarget={true}
 													/>
 												) : (
 													<UserAvatarGroup
@@ -940,13 +1000,54 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														}
 														currentUser={currentUser}
 														contributorDetailsType={true}
-														showTarget={true}
 													/>
 												)}
 											</ListItem>
 											<ListItem className='okr-col3'>
 												<Box className='date-settings'>
-													<Box className='calender-date'>{getMonthDate(kr.dueDate)}</Box>
+													<Box className='calender-date'>
+														{!isLocked &&
+														!showArchiveList &&
+														!currentUser &&
+														kr.keyDescription &&
+														kr.keyDescription.trim() !== '' &&
+														// kr.teamId !== Enums.ZERO &&
+														(kr?.owner === userDetail?.employeeId ||
+															(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT &&
+																okr.teamId !== Enums.ZERO &&
+																okr?.createdBy === userDetail?.employeeId) ||
+															checkCanAddKr(okr, kr)) ? (
+															<DatePicker
+																id={'kr-due-date'}
+																value={kr.dueDate}
+																handleDateChange={(date: any) => {
+																	if (kr.contributors.length > 1) {
+																		setModalPropsOKR({
+																			open: true,
+																			type: 'updateDateForKR',
+																			message: t('updateKRAttribute'),
+																			module: 'user',
+																			data: { date: date, okr: kr },
+																		});
+																	} else {
+																		updateDashboardDueDate(date, kr, 2);
+																	}
+																}}
+																name={''}
+																showLabel={true}
+																minDate={new Date(kr.startDate || new Date())}
+																maxDate={new Date(kr.dueDate || new Date())}
+																error={''}
+																helperText={''}
+																format='MMM d'
+																disableToolbar={false}
+																durationCycleDetail={props.durationCycleDetail}
+																handleEndOfMonthDateSelection={(details: any) => {}}
+															/>
+														) : (
+															getMonthDate(kr.dueDate)
+														)}
+													</Box>
 													<Typography variant='body2'>
 														{okr.dueCycle ? `${t('cycle')}: ${okr.dueCycle}` : ''}
 													</Typography>
@@ -1034,7 +1135,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																rows={1}
 																placeholder='Add Key Result'
 																InputProps={{ 'aria-label': 'Add Key Result', disableUnderline: true }}
-																onChange={(e: any) => handleNewKeyResultChange(e, okr, item)}
+																onChange={(e: any) => handleNewKeyResultChange(e.target.value, 'keyDescription', item)}
 																error={isAddClicked && !Boolean(item.keyDescription)}
 																autoFocus
 																onFocus={handleKRFocus}
@@ -1046,7 +1147,14 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																<OKRButton
 																	title={t('KrAttributeText')}
 																	className='settings-btn'
-																	handleClick={(e: any) => showGoalAndKrAttribute(e, okr, item, 2, 1, setNewKeyList)}
+																	handleClick={(e: any) => {
+																		props.updateCalloutPanel && props.updateCalloutPanel('');
+																		setTimeout(() => {
+																			props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
+																		}, 500);
+
+																		showGoalAndKrAttribute(e, okr, item, 2, 1, setNewKeyList);
+																	}}
 																	icon={<SettingsIcon />}
 																	//text={t('attributesLabel')}
 																/>
@@ -1068,33 +1176,84 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														<ListItem className='okr-col2 contributors newKrList'>
 															<Box className='okr-col2'>
 																<Box className='contributors-avatar-group'>
-																	<Avatar
-																		className='contributor-owner'
-																		key={`user-icon`}
-																		alt={`${okr.firstName} ${okr.lastName}`}
-																		src={okr.imagePath || ''}
-																	>
-																		{getUserName({
-																			firstName: okr.firstName || '',
-																			lastName: okr.lastName || '',
-																			fullName: okr.fullName || '',
-																		})}
-																	</Avatar>
-																	<AvatarGroup max={3} className='contributor-list'>
-																		<Skeleton variant='circle' animation={false}>
-																			<Avatar />
-																		</Skeleton>
-																		<Skeleton variant='circle' animation={false}>
-																			<Avatar />
-																		</Skeleton>
-																	</AvatarGroup>
+																	<UserAvatarGroup
+																		{...props}
+																		contributorDetails={item?.contributors}
+																		avatarClassName=''
+																		isButtonVisible={false}
+																		max={3}
+																		handleAddUserClick={() => {}}
+																		loginUserAvatar={
+																			okr?.isCoach === true
+																				? {
+																						firstName: okr?.ownerFirstName,
+																						lastName: okr?.ownerLastName,
+																						imagePath: okr?.ownerImagePath,
+																						employeeId: okr?.employeeId,
+																				  }
+																				: loginUserAvatar
+																		}
+																		currentUser={false}
+																		contributorDetailsType={true}
+																	/>
+																	{item?.contributors.length <= 0 && (
+																		<AvatarGroup max={3} className='contributor-list'>
+																			<Skeleton variant='circle' animation={false}>
+																				<Avatar />
+																			</Skeleton>
+																			<Skeleton variant='circle' animation={false}>
+																				<Avatar />
+																			</Skeleton>
+																		</AvatarGroup>
+																	)}
 																</Box>
 															</Box>
 														</ListItem>
 
 														<ListItem className='okr-col3 newKrList'>
 															<Box className='date-settings'>
-																<Box className='calender-date'>{getMonthDate(okr.dueDate)}</Box>
+																<Box className='calender-date'>
+																	{!isLocked &&
+																	!showArchiveList &&
+																	!currentUser &&
+																	item.keyDescription &&
+																	item.keyDescription.trim() !== '' &&
+																	(item?.owner === userDetail?.employeeId ||
+																		(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT &&
+																			okr.teamId !== Enums.ZERO &&
+																			okr?.createdBy === userDetail?.employeeId) ||
+																		checkCanAddKr(okr, item)) ? (
+																		<DatePicker
+																			id={'kr-due-date'}
+																			value={item.dueDate}
+																			handleDateChange={(date: any) => {
+																				if (item.contributors.length > 0) {
+																					setModalPropsOKR({
+																						open: true,
+																						type: 'updateDateForKRNew',
+																						message: t('updateKRAttribute'),
+																						module: 'user',
+																						data: { date: date, okr: item },
+																					});
+																				} else {
+																					handleNewKeyResultChange(date, 'dueDate', item);
+																				}
+																			}}
+																			name={''}
+																			showLabel={true}
+																			minDate={new Date(item.startDate || new Date())}
+																			maxDate={new Date(item.dueDate || new Date())}
+																			error={''}
+																			helperText={''}
+																			format='MMM d'
+																			disableToolbar={false}
+																			durationCycleDetail={props.durationCycleDetail}
+																			handleEndOfMonthDateSelection={(details: any) => {}}
+																		/>
+																	) : (
+																		getMonthDate(item.dueDate)
+																	)}
+																</Box>
 																<Typography variant='body2'>
 																	{okr.dueCycle ? `${t('cycle')}: ${okr.dueCycle}` : ''}
 																</Typography>

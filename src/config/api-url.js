@@ -52,6 +52,7 @@ export const UPDATE_PROFILE_PIC = `${UserManagement}/User/UpdateProfileImage`;
 export const DELETE_PROFILE_PIC = `${UserManagement}/User/DeleteImage`;
 export const UPDATE_PROFILE_PASSWORD = `${UserManagement}/User/ChangePassword`;
 
+export const LICENSE_DETAILS = `${UserManagement}/Organisation/GetLicenceDetail`;
 export const LIST_ORG = `${UserManagement}/Organisation/GetAllActiveOrganisations`;
 export const ADD_ORG = `${UserManagement}/Organisation/AddOrganisation`;
 export const ADD_PARENT = `${UserManagement}/Organisation/AddParentToParent`;
@@ -139,7 +140,7 @@ export const CYCLE_DETAILS = `${UserManagement}/Organisation/GetOrganisationCycl
 export const IMPORT_CYCLE_DETAILS = `${UserManagement}/Organisation/GetImportOkrCycle`;
 export const GET_ORGANIZATION_OBJECTIVE = `${UserManagement}/Organisation/GetObjectives`;
 export const GET_USER_TEAMS = `${UserManagement}/Organisation/TeamDetails`;
-export const GET_OWNER_TEAMS = `${UserManagement}/Organisation/TeamDetailsById`;
+export const GET_OWNER_TEAMS = `${OkrManagement}/Dashboard/TeamDetailsById`;
 
 /** Personal Feedback */
 export const PERSONAL_FEEDBACK_OneOnOne = `${FEEDBACK_BASE_URL}/PersonalizeFeedback/PersonalFeedbackOneOnOne`;
@@ -162,7 +163,12 @@ export const TENANT_DATA = `${Tenant}/Tenant`;
 
 /**Guided Tour */
 export const GUIDED_TOUR = `${GuideTour}/GuidedTour`;
+export const GUIDED_TOUR_ANY_ACTIVITY = `${GuideTour}/GuidedTourAnyActivity`;
 
 export const FETCH_ONBOARDING = `${Onboarding}/OnBoarding`;
 export const UPDATE_ONBOARDING = `${Onboarding}/OnBoardingActionsCount`;
 export const ONBOARDING_COUNT = `${Onboarding}/OnBoardingControlDetailById`;
+
+// Archive
+
+export const ARCHIVE_LIST = `${OkrManagement}/Dashboard/Archive`;

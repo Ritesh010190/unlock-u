@@ -663,6 +663,7 @@
 	"addedAsContributor": "Congrats! You have successfully become a contributor",
 	"addAContributor": "Add a Contributor",
 	"updateObjectiveAttribute": "Objective attribute(s) have been modified which will be updated for all O/KR(s) and its contributor(s). Do you want to continue?",
+	"updateObjAttrNoContributor": "Objective attribute(s) have been modified which will be updated for KR(s). Do you want to continue?",
 	"updateKRAttribute": "KR attribute(s) have been modified which will be updated for all contributor(s). Do you want to continue?",
 	"contributorAssignedToKrDueDate": "Due date cannot be changed as you have contributors who are assisting you",
 	"contributorAssignedToKrStartDate": "Start date cannot be changed as you have contributors who are assisting you",
@@ -789,6 +790,14 @@
 	"Request11": "Request 1:1",
 	"krTeamGuidedText":"Selected team for which this key result is being created",
 	"krcontributorsGuidedText":"Now, Let's add some contributors. These are people who will help you in achieving this key result.",
-	"submitGuidedText":"You are all set! Now, Save and let’s add some key results."
+	"submitGuidedText":"You are all set! Now, Save and let’s add some key results.",
+	"availableLicenses": "Only {{availableLicenses}} available licenses on your instance.",
+	"letsAssignContributorGuidedText":"Pick contributors you think can add value. You can select all or pick a few individuals and assign them targets.Hit Next when done.",
+	"assignTargetGuidedText":"Let's add some tangible targets/Date for selected contributors.",
+	"assignKrDueDateGuidedText":"Assign a due date for this contributor... but not beyond your current cycle.",
+	"assignKrTargetGuidedText":"Let's start with the first one. Assign a target by clicking on “+ Target”",
+	"showContributors":"Manage all your contributors in this tab here.",
+	"indvContributors":"Pheww! Almost done. You can assign this key result as standalone or with parent objective you created. You can make small edits here before you hit assign."
+	
 	
 }

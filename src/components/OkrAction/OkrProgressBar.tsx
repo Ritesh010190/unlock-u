@@ -57,7 +57,8 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const [showTime, setShowTime] = useState<boolean>(true);
 	const [progressValue, setProgressValue] = useState<number | number[]>(scoreValue);
-	let { currentYear } = getQuarterStartEnd();
+	//let { currentYear } = getQuarterStartEnd();
+	let currentYear = getLocalStorageItem('currentYear');
 	const [fieldProgress, setFieldProgress] = useState<any>({
 		goalKeyId: 0,
 		assignmentTypeId: 0,
@@ -1034,14 +1035,14 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 						)}
 					</Popper>
 				</Fragment>
-			) : okr.goalStatusId === Enums.GOAL_STATUS_DRAFT || showArchiveList || props.newKr ? (
+			) : (okr.goalStatusId === Enums.GOAL_STATUS_DRAFT || showArchiveList || props.newKr) && !props.createKr ? (
 				<Box className='obj-progress'>
 					<Box className='kr-progress orphan-kr-progress' onMouseEnter={handleToggle} onMouseLeave={handleClose}>
 						<Typography>{t('notSubmitted')}</Typography>
 						<Slider
 							aria-label={t('MyGoalProgressSlider')}
 							style={{ color }}
-							value={okr.score}
+							value={props.newKr ? 0 : okr.score}
 							valueLabelDisplay='off'
 							marks={false}
 							step={10}
@@ -1050,6 +1051,20 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 						{getKrSettingValue()}
 					</Box>
 					{/* <Slider aria-label={t('MyGoalProgressSlider')} value={0} valueLabelDisplay='off' marks={false} disabled /> */}
+				</Box>
+			) : okr.goalStatusId === Enums.GOAL_STATUS_DRAFT || showArchiveList || props.createKr ? (
+				<Box className='obj-progress'>
+					<Box className='kr-progress orphan-kr-progress' onMouseEnter={handleToggle} onMouseLeave={handleClose}>
+						<Typography>{t('notSubmitted')}</Typography>
+						<Slider
+							aria-label={t('MyGoalProgressSlider')}
+							value={okr.score}
+							valueLabelDisplay='off'
+							marks={false}
+							disabled
+						/>
+						{getKrSettingValue()}
+					</Box>
 				</Box>
 			) : type === 'okr' ? (
 				<Box className='obj-progress'>

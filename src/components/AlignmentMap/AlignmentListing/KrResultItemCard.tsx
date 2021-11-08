@@ -37,6 +37,7 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 		t,
 		currentUser,
 		data,
+		tabFilter,
 		currentCycleEndDate,
 		handleDeleteOkr,
 		setOpenDrawer,
@@ -47,7 +48,7 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 		setGoalDetail,
 		fetchOkr,
 		listOkrResult,
-		krItemId,
+		krItem,
 		teamOkrFilterData,
 	} = props;
 	const okr = data.data;
@@ -57,7 +58,7 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 		}
 		return null;
 	};
-	const krItem = getKrItem(okr, krItemId);
+	//const krItem = getKrItem(okr, krItemId);
 	const [openObjectAttribute, setOpenObjectAttribute] = useState(false);
 	const [showKr, setShowKr] = useState(false);
 	const [modalPropsKR, setmodalPropsKR] = useState<any>({ open: false, type: '', message: '' });
@@ -367,139 +368,143 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 			setmodalPropsKR({ open: false, type: '', message: '', module: '' });
 		}
 	};
-
 	return (
 		<React.Fragment>
-			<Box className={`alignment-kr-card relaxed-card ${props.tabFilter === 'compact' ? 'compact-kr-view' : ''}`}>
-				<Box className='alignment-kr kr-list'>
-					{okr && okr.okrViewKeyResults && krItem && (
-						<Box className='kr-item' id={`kr_${krItem?.krUniqueId}`} key={`kr_${krItem?.krUniqueId}`}>
-							{/* {okr?.parent !== '' && (
+			{krItem && (
+				<Box className='kr-item' id={`kr_${krItem?.krUniqueId}`} key={`kr_${krItem?.krUniqueId}`}>
+					{/* {okr?.parent !== '' && (
 								<IconButton className='connect-icon connect-icon-link'>
 									<LinkIcon />
 								</IconButton>
 							)} */}
-							<Box className='kr-item-col1'>
-								<img src={krFlag} alt='kr flag' />
-								<ListTooltip
-									objName={krItem?.krName || ''}
-									description={krItem?.keyNotes || ''}
-									alignmentMapDescription={true}
-									characterCount={30}
-									titleClassName={'kr-details'}
-									currentUser={currentUser}
-									diagramInstance={props.diagramInstance}
-								/>
-							</Box>
-							<Box className='kr-item-col2'>
-								<UserAvatarGroup
-									{...props}
-									contributorDetails={
-										krItem.okrViewKeyContributors &&
-										krItem.okrViewKeyContributors.filter((item: any, idx: any) => idx !== 0)
-									}
-									addButtonClassName='add-btn'
-									avatarClassName=''
-									isButtonVisible={false}
-									max={2}
-									loginUserAvatar={krItem.okrViewKeyContributors && krItem.okrViewKeyContributors[0]}
-									currentUser={currentUser}
-									contributorDetailsType={true}
-									alignmentMapTab={true}
-									contributorClassName={
-										'contributor-details-popover alignmentmap-contributorPopup contributorPopup-krLevel'
-									}
-									showTarget={true}
-									popoverNoModifiers={true}
-								/>
-								<OkrProgressBar
-									parentOkr={okr}
-									okr={krItem}
-									type={'krAlignmentMap'}
-									t={t}
-									updateProgress={props.updateProgress}
-									showEditLoader={props.showEditLoader}
-									currentUser={currentUser}
-									okrMasterData={props.okrMasterData}
-									tabValue={props.tabValue}
-									diagramInstance={props.diagramInstance}
-								/>
+					<Box className='kr-item-col1'>
+						<img src={krFlag} alt='kr flag' />
+						<ListTooltip
+							objName={krItem?.krName || ''}
+							description={krItem?.keyNotes || ''}
+							alignmentMapDescription={true}
+							characterCount={30}
+							titleClassName={'kr-details'}
+							currentUser={currentUser}
+							diagramInstance={props.diagramInstance}
+						/>
+					</Box>
+					<Box className='kr-item-col2'>
+						{!krItem.isVirtualLink && !krItem.isParentVirtualLink && (
+							<UserAvatarGroup
+								{...props}
+								loginUserAvatar={
+									krItem.okrViewKeyContributors && krItem.okrViewKeyContributors.length
+										? krItem.okrViewKeyContributors.find((itemKR: any) => itemKR.isSource)
+										: krItem
+								}
+								contributorDetails={
+									krItem.okrViewKeyContributors && krItem.okrViewKeyContributors.length
+										? krItem.okrViewKeyContributors.filter(
+												(itemKR: any) => itemKR.krStatusId === Enums.KR_STATUS_ACCEPTED && !itemKR.isSource
+										  )
+										: []
+								}
+								addButtonClassName='add-btn'
+								avatarClassName=''
+								isButtonVisible={false}
+								max={2}
+								currentUser={currentUser}
+								contributorDetailsType={true}
+								alignmentMapTab={true}
+								contributorClassName={
+									'contributor-details-popover alignmentmap-contributorPopup contributorPopup-krLevel'
+								}
+								showTarget={true}
+								popoverNoModifiers={true}
+								actionLevel={krItem?.actionLevel}
+							/>
+						)}
+						<OkrProgressBar
+							parentOkr={okr}
+							okr={krItem}
+							type={'krAlignmentMap'}
+							t={t}
+							updateProgress={props.updateProgress}
+							showEditLoader={props.showEditLoader}
+							currentUser={currentUser}
+							okrMasterData={props.okrMasterData}
+							tabValue={props.tabValue}
+							diagramInstance={props.diagramInstance}
+						/>
 
-								{krItem.krStatusId === Enums.KR_STATUS_PENDING ? (
-									<OkrPopperMenu
-										{...props}
-										poperClassName={'alignment-popper-menu popper-menu-list okr-list-popper-menu'}
-										okr={okr}
-										kr={krItem}
-										type={4}
-										t={t}
-										handleDeleteOkr={handleDeleteOkr}
-										KRType={'WithParent'}
-										alignmentMap={true}
-										handleAcceptDeclineClick={handleAcceptDeclineClick}
-										currentUser={currentUser}
-										//poperPlacement={'bottom-start'}
-										poperContainer={false}
-										handleKRClick={handleKRClick}
-										keyAttribute={keyAttribute}
-										setKeyAttribute={setKeyAttribute}
-										keyRes={keyRes}
-										// setKeyRes={setKeyRes}
-										dataUpdated={dataUpdated}
-										setdataUpdated={setdataUpdated}
-										goalDetail={dataUpdated}
-										setGoalDetail={setdataUpdated}
-										handleDrawerClose={handleDrawerClose}
-										keyData={dataUpdated.kr}
-										handleKebabClick={handleKebabClick}
-										loader={krLoader}
-										showKr={showKr}
-										diagramInstance={props.diagramInstance}
-									/>
-								) : (
-									<OkrPopperMenu
-										{...props}
-										poperClassName={'alignment-popper-menu popper-menu-list okr-list-popper-menu'}
-										okr={okr}
-										kr={krItem}
-										type={2}
-										t={t}
-										handleDeleteOkr={handleDeleteOkr}
-										alignmentMap={true}
-										currentUser={currentUser}
-										//poperPlacement={'bottom'}
-										poperContainer={false}
-										handleKRClick={handleKRClick}
-										keyAttribute={keyAttribute}
-										setKeyAttribute={setKeyAttribute}
-										keyRes={keyRes}
-										// setKeyRes={setKeyRes}
-										showKr={showKr}
-										dataUpdated={dataUpdated}
-										setdataUpdated={setdataUpdated}
-										goalDetail={dataUpdated}
-										setGoalDetail={setdataUpdated}
-										handleDrawerClose={handleDrawerClose}
-										keyData={dataUpdated.kr}
-										loader={krLoader}
-										handleKebabClick={handleKebabClick}
-										diagramInstance={props.diagramInstance}
-									/>
-								)}
-							</Box>
-						</Box>
-					)}
+						{krItem.krStatusId === Enums.KR_STATUS_PENDING ? (
+							<OkrPopperMenu
+								{...props}
+								poperClassName={'alignment-popper-menu popper-menu-list okr-list-popper-menu'}
+								okr={okr}
+								kr={krItem}
+								type={4}
+								t={t}
+								handleDeleteOkr={handleDeleteOkr}
+								KRType={'WithParent'}
+								alignmentMap={true}
+								handleAcceptDeclineClick={handleAcceptDeclineClick}
+								currentUser={currentUser}
+								//poperPlacement={'bottom-start'}
+								poperContainer={false}
+								handleKRClick={handleKRClick}
+								keyAttribute={keyAttribute}
+								setKeyAttribute={setKeyAttribute}
+								keyRes={keyRes}
+								// setKeyRes={setKeyRes}
+								dataUpdated={dataUpdated}
+								setdataUpdated={setdataUpdated}
+								goalDetail={dataUpdated}
+								setGoalDetail={setdataUpdated}
+								handleDrawerClose={handleDrawerClose}
+								keyData={dataUpdated.kr}
+								handleKebabClick={handleKebabClick}
+								loader={krLoader}
+								showKr={showKr}
+								diagramInstance={props.diagramInstance}
+							/>
+						) : (
+							<OkrPopperMenu
+								{...props}
+								poperClassName={'alignment-popper-menu popper-menu-list okr-list-popper-menu'}
+								okr={okr}
+								kr={krItem}
+								type={2}
+								t={t}
+								handleDeleteOkr={handleDeleteOkr}
+								alignmentMap={true}
+								currentUser={currentUser}
+								//poperPlacement={'bottom'}
+								poperContainer={false}
+								handleKRClick={handleKRClick}
+								keyAttribute={keyAttribute}
+								setKeyAttribute={setKeyAttribute}
+								keyRes={keyRes}
+								// setKeyRes={setKeyRes}
+								showKr={showKr}
+								dataUpdated={dataUpdated}
+								setdataUpdated={setdataUpdated}
+								goalDetail={dataUpdated}
+								setGoalDetail={setdataUpdated}
+								handleDrawerClose={handleDrawerClose}
+								keyData={dataUpdated.kr}
+								loader={krLoader}
+								handleKebabClick={handleKebabClick}
+								diagramInstance={props.diagramInstance}
+							/>
+						)}
+					</Box>
 				</Box>
-			</Box>
-
-			{modalPropsKR.open && (
+			)}
+			{/* {modalPropsKR.open && (
 				<AlertDialog
 					module={modalPropsKR.module ? modalPropsKR.module : 'user'}
 					message={modalPropsKR.message}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalPropsKR.open}
 				/>
-			)}
+			)} */}
 		</React.Fragment>
 	);
 };

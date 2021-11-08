@@ -80,7 +80,7 @@ export default class DiagramOverview extends SampleBase {
 		htmlElement.style.transform = transStyle;
 		container.innerHTML += htmlElement.outerHTML;
 	}
-	updateOverview() {
+	updateOverview(isUpdateContent: boolean = true) {
 		let parentBounds = this.ref_parent.current.getBoundingClientRect();
 		let dIns = this.getDiagramInstance(this.props.diagramId);
 		let diagramElement: any = document.getElementById(this.props.diagramId);
@@ -103,7 +103,7 @@ export default class DiagramOverview extends SampleBase {
 
 			this.setState({ pos: { x: x, y: y }, width: w, height: h });
 		}
-		this.cloneDiagramHtml();
+		if (isUpdateContent) this.cloneDiagramHtml();
 	}
 	onMouseDown(e: any) {
 		if (e.button !== 0) return;

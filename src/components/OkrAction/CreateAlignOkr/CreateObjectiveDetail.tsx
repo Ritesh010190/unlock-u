@@ -1,16 +1,17 @@
 import React, { Fragment, useEffect, useRef, useState } from 'react';
-import { Avatar, Box, Collapse, Slider, TextField, Typography } from '@material-ui/core';
+import { Box, Collapse, Slider, TextField, Typography } from '@material-ui/core';
 import { CancelIcon } from '../../../config/svg/Action';
 import { Enums } from '../../../config/enums';
 import DatePicker from '../../Common/DatePicker';
 import { SaveAsDraft, SettingsIcon } from '../../../config/svg/MyGoalSvg';
 import { CreateKeyResult } from './../../V2/Goals/KeyResult/CreateKeyResult';
 import { OKRButton } from '../../Common/OKRButton';
-import { getReadTimer, getUserDetails, getUserName } from '../../../config/utils';
-import { AvatarGroup, Skeleton } from '@material-ui/lab';
+import { getUserDetails } from '../../../config/utils';
 import { AddIconSvg } from '../../../config/svg/CommonSvg';
 import { CallOutTooltip } from '../CallOutTooltip';
-import { getLocalStorageItem } from '../../../services/StorageService';
+import { getLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
+import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
+import AlertDialog from '../../Common/Dialog';
 
 export const CreateObjectiveDetail: React.FC<any> = (props) => {
 	const {
@@ -41,9 +42,30 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 		listOkrResult,
 		isDataSaved,
 		setIsDataSaved,
+		activeOnboardingPanel,
 	} = props;
 
 	const loginUserAvatar = getUserDetails();
+	const [modalPropsOKR, setModalPropsOKR] = useState<any>({ open: false, type: '', message: '', module: '', data: {} });
+	const handleDateCloseModal = (event: any, type: Number) => {
+		if (type === 1) {
+			if (modalPropsOKR.type === 'updateDateForOKR') {
+				setModalPropsOKR({ open: false, type: '', message: '', module: '', data: {} });
+				handleDateChange(modalPropsOKR.data.date, '');
+			}
+		}
+		setModalPropsOKR({ open: false, type: '', message: '', module: '' });
+	};
+	const hasContributor = (objectiveDetail: any) => {
+		const krWithContributor = objectiveDetail.myGoalsDetails.filter(
+			(item: any) => item.contributors && item.contributors.length > 0
+		);
+		if (krWithContributor.length > 0) {
+			return true;
+		}
+		return false;
+	};
+
 	const isDisabled = () => {
 		return Boolean(objectiveDetail) &&
 			objectiveDetail?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR &&
@@ -104,44 +126,138 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 			setShowCallouts(true);
 		}
 	}, []);
-	const initialCallout = { open: false, text: '', timer: 0, placement: '', classname: '' };
+
+	const initialCallout = {
+		open: false,
+		text: '',
+		placement: '',
+		classname: '',
+		currentCallout: '',
+		currentCalloutIndex: 0,
+		prev: false,
+		next: false,
+		done: false,
+	};
+
+	const calloutsData = [
+		{
+			open: true,
+			text: `${t('createokrTitleGuidedText')}`,
+			placement: '',
+			classname: '',
+			currentCallout: 'okrTitle',
+			currentCalloutIndex: 0,
+			prev: false,
+			next: true,
+			done: false,
+		},
+		{
+			open: true,
+			text: `${t('settingGuidedText')}`,
+			placement: '',
+			classname: '',
+			currentCallout: 'okrSetting',
+			currentCalloutIndex: 1,
+			prev: true,
+			next: true,
+			done: false,
+		},
+		{
+			open: true,
+			text: '',
+			placement: '',
+			classname: 'create-title-guidedtext',
+			currentCallout: 'krTitle',
+			currentCalloutIndex: 2,
+			prev: true,
+			next: true,
+			done: false,
+		},
+		{
+			open: true,
+			text: `${t('settingKrGuidedText')}`,
+			placement: '',
+			classname: 'setting-kr-guidedtext',
+			currentCallout: 'krSetting',
+			currentCalloutIndex: 3,
+			prev: true,
+			next: false,
+			done: true,
+		},
+	];
 	const [callOut, setCallOut] = useState(initialCallout);
 	const [anchorElCallouts, setAnchorElCallouts] = useState(null);
+	const [showKrCallouts, setShowKrCallouts] = useState(false);
+	const [showKrSettingCallouts, setShowKrSettingCallouts] = useState(false);
+
 	const inputRefOkrTitle: any = useRef();
 	const inputRefOkrSetting: any = useRef();
+	const nextCallout = (currentCalloutIndex: Number) => {
+		setShowKrCallouts(false);
+		setShowKrSettingCallouts(false);
+
+		if (currentCalloutIndex === 0) {
+			setAnchorElCallouts(inputRefOkrSetting.current);
+			setCallOut(calloutsData[1]);
+		} else if (currentCalloutIndex === 1) {
+			setShowKrCallouts(true);
+		} else if (currentCalloutIndex === 2) {
+			setShowKrSettingCallouts(true);
+			setCallOut(calloutsData[3]);
+		} else {
+			setAnchorElCallouts(null);
+			setCallOut(initialCallout);
+		}
+	};
+	const prevCallout = (currentCalloutIndex: Number) => {
+		setShowKrCallouts(false);
+		setShowKrSettingCallouts(false);
+
+		if (currentCalloutIndex === 3) {
+			setShowKrCallouts(true);
+		} else if (currentCalloutIndex === 2) {
+			setAnchorElCallouts(inputRefOkrSetting.current);
+			setCallOut(calloutsData[1]);
+		} else if (currentCalloutIndex === 1) {
+			inputRefOkrTitle.current.focus();
+			//Callout for OKR Title Field
+			setAnchorElCallouts(inputRefOkrTitle.current);
+			setCallOut(calloutsData[0]);
+		} else {
+			setAnchorElCallouts(null);
+			setCallOut(initialCallout);
+		}
+	};
+
 	useEffect(() => {
 		if (showAddGoal) {
 			const timeout = setTimeout(() => {
 				inputRefOkrTitle.current.focus();
 				//Callout for OKR Title Field
 				setAnchorElCallouts(inputRefOkrTitle.current);
-				setCallOut({
-					open: true,
-					timer: getReadTimer(t('createokrTitleGuidedText')),
-					text: `${t('createokrTitleGuidedText')}`,
-					placement: '',
-					classname: '',
-				});
+				setCallOut(calloutsData[0]);
 			}, 500);
 			return () => {
 				clearTimeout(timeout);
 			};
 		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [inputRefOkrTitle]);
 
 	useEffect(() => {
-		//Callout for Setting OKR Icon
-		if (objectiveDetail?.isTyped && isAutoSaving === false) {
-			setAnchorElCallouts(inputRefOkrSetting.current);
-			setCallOut({
-				open: true,
-				timer: getReadTimer(t('settingGuidedText')),
-				text: `${t('settingGuidedText')}`,
-				placement: '',
-				classname: '',
-			});
+		if (showAddGoal && activeOnboardingPanel === 'createOkr') {
+			const timeout = setTimeout(() => {
+				inputRefOkrTitle.current.focus();
+				//Callout for OKR Title Field
+				setAnchorElCallouts(inputRefOkrTitle.current);
+				setCallOut(calloutsData[0]);
+			}, 500);
+			return () => {
+				clearTimeout(timeout);
+			};
 		}
-	}, [objectiveDetail, isAutoSaving]);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [activeOnboardingPanel]);
 
 	return (
 		<Collapse in={showAddGoal}>
@@ -167,26 +283,27 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 							<Fragment>
 								<Box className='okr-col2 contributors'>
 									<Box className='contributors-avatar-group'>
-										<Avatar
-											className='contributor-owner'
-											key={`user-icon-${loginUserAvatar.employeeId}`}
-											alt={`${loginUserAvatar.firstName} ${loginUserAvatar.lastName}`}
-											src={loginUserAvatar.imagePath || ''}
-										>
-											{getUserName({
-												firstName: loginUserAvatar.firstName || '',
-												lastName: loginUserAvatar.lastName || '',
-												fullName: loginUserAvatar.fullName || '',
-											})}
-										</Avatar>
-										<AvatarGroup max={3} className='contributor-list'>
-											<Skeleton variant='circle' animation={false}>
-												<Avatar />
-											</Skeleton>
-											<Skeleton variant='circle' animation={false}>
-												<Avatar />
-											</Skeleton>
-										</AvatarGroup>
+										<UserAvatarGroup
+											{...props}
+											contributorDetails={objectiveDetail?.contributors}
+											avatarClassName=''
+											isButtonVisible={false}
+											max={3}
+											handleAddUserClick={() => {}}
+											loginUserAvatar={
+												objectiveDetail?.isCoach === true
+													? {
+															firstName: objectiveDetail?.ownerFirstName,
+															lastName: objectiveDetail?.ownerLastName,
+															imagePath: objectiveDetail?.ownerImagePath,
+															employeeId: objectiveDetail?.employeeId,
+													  }
+													: loginUserAvatar
+											}
+											currentUser={false}
+											contributorDetailsType={true}
+											showTarget={false}
+										/>
 									</Box>
 								</Box>
 								<Box className='okr-col3'>
@@ -194,7 +311,17 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 										<Box className='calender-date'>
 											<DatePicker
 												value={objectiveDetail.endDate}
-												handleDateChange={handleDateChange}
+												handleDateChange={(date: any) => {
+													setModalPropsOKR({
+														open: true,
+														type: 'updateDateForOKR',
+														message: hasContributor(objectiveDetail)
+															? t('updateObjectiveAttribute')
+															: t('updateObjAttrNoContributor'),
+														module: 'user',
+														data: { date: date, okr: objectiveDetail },
+													});
+												}}
 												name={''}
 												showLabel={false}
 												minDate={new Date()}
@@ -230,6 +357,10 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 								className='settings-btn'
 								icon={<SettingsIcon />}
 								handleClick={(e) => {
+									props.updateCalloutPanel('');
+									setTimeout(() => {
+										props.updateCalloutPanel('okrDrawer');
+									}, 500);
 									setCallOut(initialCallout);
 									handleDrawerOpen(e);
 								}}
@@ -244,6 +375,16 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 							) : (
 								objectiveDetail?.isTyped && isAutoSaving === false && <Typography variant='body2'>Saved</Typography>
 							)}
+						</Typography>
+					) : getLocalStorageItem('showCallouts') ? (
+						//This is non clickable button to show callouts
+						<Typography component='div' className='okr-field-actions' ref={inputRefOkrSetting}>
+							<OKRButton
+								className='settings-btn settings-btn-disable'
+								icon={<SettingsIcon />}
+								handleClick={(e) => {}}
+								text={t('attributesLabel')}
+							/>
 						</Typography>
 					) : (
 						<></>
@@ -274,6 +415,12 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 							setCallOut={setCallOut}
 							setAnchorElCallouts={setAnchorElCallouts}
 							initialCallout={initialCallout}
+							showKrCallouts={showKrCallouts}
+							showKrSettingCallouts={showKrSettingCallouts}
+							setShowKrSettingCallouts={setShowKrSettingCallouts}
+							setShowKrCallouts={setShowKrCallouts}
+							index={index}
+							calloutsData={calloutsData}
 							{...props}
 						/>
 					))
@@ -335,9 +482,21 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 						setAnchorEl={setAnchorElCallouts}
 						setCallOut={setCallOut}
 						text={callOut.text}
-						timer={callOut.timer}
 						placement={callOut.placement}
 						classname={callOut.classname}
+						handlePrev={() => prevCallout(callOut.currentCalloutIndex)}
+						handleNext={() => nextCallout(callOut.currentCalloutIndex)}
+						showNext={callOut.next}
+						showPrevious={callOut.prev}
+						showDone={callOut.done}
+					/>
+				)}
+				{modalPropsOKR.open && (
+					<AlertDialog
+						module={modalPropsOKR.module ? modalPropsOKR.module : 'user'}
+						message={modalPropsOKR.message}
+						handleCloseModal={handleDateCloseModal}
+						modalOpen={modalPropsOKR.open}
 					/>
 				)}
 			</Box>

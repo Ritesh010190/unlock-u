@@ -9,6 +9,7 @@ import {
 	OKR_STATUS,
 	EMPLOYEE_VIEW,
 	DASHBOARD_LIST,
+	ARCHIVE_LIST,
 	ALIGNMENT_LIST,
 	ALIGNMENT_DETAIL_LIST,
 	ALIGNMENT_PARENT_DETAIL,
@@ -99,7 +100,7 @@ export const updateKrProgressValueApi = (data) => putRequest(`${UPDATE_KR_PROGRE
 export const becomeContributorApi = (data) => postRequest(`${BECOME_CONTRIBUTOR}`, data);
 export const getKrDetailAPI = (data) => getRequest(`${GET_KR_DETAIL}/${data}`, data);
 export const getOkrDetailAPI = (data) => getRequest(`${GET_OKR_DETAIL}/${data}`, data);
-export const getOwnerTeamsDataApi = (data) => getRequest(`${GET_OWNER_TEAMS}/${data}`, data);
+export const getOwnerTeamsDataApi = (data) => getRequest(`${GET_OWNER_TEAMS}${data}`, data);
 export const getUserTeamsDataApi = (data) => getRequest(`${GET_USER_TEAMS}/${data}`, data);
 export const resetObjectiveApi = (data) => putRequest(`${RESET_OBJECTIVE}?${data}`, data);
 export const getLinkOwnerDataApi = (data) => getRequest(`${GET_LINK_OWNER_DATA}?${data}`, data);
@@ -109,3 +110,7 @@ export const changeOwnerDataApi = (data) => putRequest(`${OWNER_CHANGE_DATA}/${d
 export const updateProgressApi = (data) => putRequest(`${UPDATE_PROGRESS}`, data);
 export const recentContributorAPI = (data) => getRequest(`${RECENT_CONTRIBUTION_LIST}?${data}`, data);
 export const virtualAlignmentAPI = (data) => getRequest(`${VIRTUAL_ALIGNMENT}?${data}`, data);
+
+// Archve details
+
+export const archieveAPI = (data) => getRequest(`${ARCHIVE_LIST}?${data}`, data);

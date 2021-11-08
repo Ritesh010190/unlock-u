@@ -1,4 +1,4 @@
-import React, { useState, useEffect, Fragment } from 'react';
+import React, { useState, useEffect, Fragment, useRef } from 'react';
 import {
 	Box,
 	FormLabel,
@@ -44,6 +44,10 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 		defaultKRDashboardDateError,
 		setAssignmentTypeId,
 		goalTypeId,
+		setCallOut,
+		setAnchorElCallouts,
+		initialCallout,
+		calloutsData,
 	} = props;
 	const defaultKRDateError = { error: '', helperText: '', type: '' };
 	const [openCalender, setOpenCalender] = useState<Boolean>(false);
@@ -285,7 +289,9 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 			return false;
 		}
 		if (formData.metricName !== '' && formData.metricName !== 'Boolean' && formData.metricName !== 'NoUnits') {
-			if (formData.startValue === formData.targetValue) {
+			formData.startValue = !formData.startValue ? 0 : formData.startValue;
+			formData.targetValue = !formData.targetValue ? 0 : formData.targetValue;
+			if (formData.startValue == formData.targetValue) {
 				setKRAttrDateError({
 					error: t('startCurrentSameError'),
 					helperText: t('startCurrentSameError'),
@@ -465,11 +471,24 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 
 		return false;
 	};
+	//callouts
+	const ContributorTitle: any = useRef();
+	useEffect(() => {
+		if (contributorDetail && contributorDetail.length && krContributorDetail?.goalTypeId != 1) {
+			setTimeout(() => {
+				setAnchorElCallouts && setAnchorElCallouts(ContributorTitle.current);
+				setCallOut && setCallOut(calloutsData[10]);
+			}, 800);
+		} else {
+			setAnchorElCallouts && setAnchorElCallouts(null);
+			setCallOut && setCallOut(initialCallout);
+		}
+	}, [contributorDetail && contributorDetail.length]);
 	const getBecomeAContributor = () => {
 		return (
-			<Box className='kr-assign-contributor-attr'>
+			<Box className='kr-assign-contributor-attr' {...({ ref: ContributorTitle } as any)}>
 				<form className='okr-attributes-form' noValidate autoComplete='off'>
-					{type === 2 && (
+					{type === 2 && contributorDetail && contributorDetail.length && contributorDetail[0]?.firstName && (
 						<Box className='kr-contributor-people'>
 							<UserAvatarGroup
 								contributorDetails={contributorDetail}
@@ -535,16 +554,11 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 								}}
 								multiline
 								error={
-									type === 2
-										? krAttrDateError.type === 'objectiveName' && krAttrDateError?.error
-										: (defaultKRDashboardDateError.type === 'objectiveName' && defaultKRDashboardDateError?.error) || ''
+									(defaultKRDashboardDateError.type === 'objectiveName' && defaultKRDashboardDateError?.error) || ''
 								}
 								helperText={
-									type === 2
-										? krAttrDateError.type === 'objectiveName' && krAttrDateError?.helperText
-										: (defaultKRDashboardDateError.type === 'objectiveName' &&
-												defaultKRDashboardDateError?.helperText) ||
-										  ''
+									(defaultKRDashboardDateError.type === 'objectiveName' && defaultKRDashboardDateError?.helperText) ||
+									''
 								}
 								rows={2}
 								label={t('objective')}
@@ -567,15 +581,9 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 								});
 							}}
 							multiline
-							error={
-								type === 2
-									? krAttrDateError.type === 'keyResult' && krAttrDateError?.error
-									: (defaultKRDashboardDateError.type === 'keyResult' && defaultKRDashboardDateError?.error) || ''
-							}
+							error={(defaultKRDashboardDateError.type === 'keyResult' && defaultKRDashboardDateError?.error) || ''}
 							helperText={
-								type === 2
-									? krAttrDateError.type === 'keyResult' && krAttrDateError?.helperText
-									: (defaultKRDashboardDateError.type === 'keyResult' && defaultKRDashboardDateError?.helperText) || ''
+								(defaultKRDashboardDateError.type === 'keyResult' && defaultKRDashboardDateError?.helperText) || ''
 							}
 							rows={2}
 							label={t('keyResult')}
@@ -600,15 +608,9 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 							showLabel={false}
 							minDate={new Date(keyAttribute?.startDate || keyData?.startDate || new Date())}
 							maxDate={new Date(keyAttribute?.dueDate || keyData?.dueDate || new Date())}
-							error={
-								type === 2
-									? krAttrDateError.type === 'Date' && krAttrDateError?.error
-									: (defaultKRDashboardDateError.type === 'Date' && defaultKRDashboardDateError?.error) || ''
-							}
+							error={(defaultKRDashboardDateError.type === 'Date' && defaultKRDashboardDateError?.error) || ''}
 							helperText={
-								type === 2
-									? krAttrDateError.type === 'Date' && krAttrDateError?.helperText
-									: (defaultKRDashboardDateError.type === 'Date' && defaultKRDashboardDateError?.helperText) || ''
+								(defaultKRDashboardDateError.type === 'Date' && defaultKRDashboardDateError?.helperText) || ''
 							}
 							format='MMM d, yyyy'
 							open={openCalender}
@@ -701,17 +703,12 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 											placeholder={keyData.currencyId === 1 ? '0' : '0'}
 											fullWidth
 											error={
-												type === 2
-													? krAttrDateError.type === 'startValue' && krAttrDateError?.error
-													: (defaultKRDashboardDateError.type === 'startValue' && defaultKRDashboardDateError?.error) ||
-													  ''
+												(defaultKRDashboardDateError.type === 'startValue' && defaultKRDashboardDateError?.error) || ''
 											}
 											helperText={
-												type === 2
-													? krAttrDateError.type === 'startValue' && krAttrDateError?.helperText
-													: (defaultKRDashboardDateError.type === 'startValue' &&
-															defaultKRDashboardDateError?.helperText) ||
-													  ''
+												(defaultKRDashboardDateError.type === 'startValue' &&
+													defaultKRDashboardDateError?.helperText) ||
+												''
 											}
 											onChange={(event: any) => {
 												// event.preventDefault();
@@ -756,18 +753,12 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 											placeholder={keyData.currencyId === 1 ? '0' : '0'}
 											fullWidth
 											error={
-												type === 2
-													? krAttrDateError.type === 'targetValue' && krAttrDateError?.error
-													: (defaultKRDashboardDateError.type === 'targetValue' &&
-															defaultKRDashboardDateError?.error) ||
-													  ''
+												(defaultKRDashboardDateError.type === 'targetValue' && defaultKRDashboardDateError?.error) || ''
 											}
 											helperText={
-												type === 2
-													? krAttrDateError.type === 'targetValue' && krAttrDateError?.helperText
-													: (defaultKRDashboardDateError.type === 'targetValue' &&
-															defaultKRDashboardDateError?.helperText) ||
-													  ''
+												(defaultKRDashboardDateError.type === 'targetValue' &&
+													defaultKRDashboardDateError?.helperText) ||
+												''
 											}
 											onChange={(event: any) => {
 												// event.preventDefault();

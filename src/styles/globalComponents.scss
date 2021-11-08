@@ -1883,7 +1883,7 @@
 /**callout tooltip**/
 .callout-tooltip {
 	z-index: 9990;
-	padding: 23px 23px 50px 23px;
+	padding: 23px 23px 60px 23px;
 	background-color: #39a3fa;
 	background-image: url(../images/callout-tooltip-bg.png);
 	background-repeat: no-repeat;
@@ -1893,7 +1893,7 @@
 	border: 1px solid #abd9ff;
 	min-width: 330px;
 	max-width: 330px;
-	min-height: 118px;
+	min-height: 140px;
 	margin-left: -40px;
 	margin-top: 8px;
 	@include animation(fade-in 0.8s);
@@ -1916,6 +1916,12 @@
 		top: -0.4em;
 		background: $color1;
 		transform: rotate(45deg);
+	}
+	&.assignkr-date-guidedtext {
+		&::before {
+			left: 50%;
+			margin-left: 20px;
+		}
 	}
 	&[x-placement='top-start'] {
 		&::before {
@@ -1978,6 +1984,25 @@
 		}
 		&:hover {
 			background: none;
+		}
+	}
+	.callout-btn {
+		position: absolute;
+		width: 100%;
+		left: 0;
+		display: flex;
+		justify-content: space-between;
+		padding: 0 22px;
+		bottom: 26px;
+		.MuiButton-text {
+			color: $backgroundColor1;
+			padding: 0;
+			&:hover {
+				background: none;
+			}
+		}
+		&.callout-btn-onlysingle {
+			justify-content: flex-end;
 		}
 	}
 }
@@ -2152,5 +2177,20 @@
 		transform: scale(1.05);
 		transition: 1s;
 		@include animation(pulse 0.8s infinite);
+	}
+}
+
+//callout setting btn disable
+.create-okr-card {
+	.okr-field-actions {
+		.MuiButton-text.settings-btn-disable {
+			color: $color2;
+			cursor: default;
+			svg {
+				path {
+					fill: $color2;
+				}
+			}
+		}
 	}
 }

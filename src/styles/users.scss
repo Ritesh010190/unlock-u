@@ -316,6 +316,27 @@
 		padding-top: 20px;
 	}
 }
+.user-list-details {
+	@include flex;
+	justify-content: space-between;
+	align-items: center;
+	.licenses-details {
+		@include flex;
+		.MuiTypography-body1 {
+			padding-right: 1em;
+			margin-right: 1em;
+			border-right: 1px solid $color9;
+			line-height: 1;
+			strong{
+				font-weight: 700;
+			}
+			&:last-child{
+				border-right: none;
+			}
+		}
+	}
+}
+
 
 /* Bulk user Upload  CSS*/
 .bulk-user-content {
