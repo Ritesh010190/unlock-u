@@ -54,6 +54,7 @@ export const ContributorList: React.FC<any> = (props) => {
 		setAnchorElCallouts,
 		initialCallout,
 		showAssignKrDateCallouts,
+		setShowAssignKrDateCallouts,
 		showAssignKrTargetCallouts,
 		setShowAssignKrTargetCallouts,
 		setShowAssignKrTitleCallouts,
@@ -221,7 +222,9 @@ export const ContributorList: React.FC<any> = (props) => {
 	const inputRefstartTarget: any = useRef();
 
 	useEffect(() => {
-		//	setShowAssignKrTitleCallouts(true);
+		setShowAssignKrTargetCallouts(false);
+		setAnchorElCallouts && setAnchorElCallouts(null);
+		setCallOut && setCallOut(initialCallout);
 		if (
 			selectedUsersData &&
 			selectedUsersData.length > 0 &&
@@ -229,30 +232,37 @@ export const ContributorList: React.FC<any> = (props) => {
 			getLocalStorageItem('showCallouts') &&
 			assignTarget.current
 		) {
-			const timeout = setTimeout(() => {
+			setTimeout(() => {
 				setAnchorElCallouts && setAnchorElCallouts(assignTarget.current);
 				setCallOut && setCallOut(calloutsData[6]);
 			}, 700);
-			return () => {
-				clearTimeout(timeout);
-			};
 		} else {
 			setAnchorElCallouts && setAnchorElCallouts(null);
 			setCallOut && setCallOut(initialCallout);
 		}
 	}, [selectedUsersData && selectedUsersData.length > 0]);
 	useEffect(() => {
+		//Callout for prev Assign Kr Title
+		if (showAssignKrTitleCallouts && assignTarget) {
+			setAnchorElCallouts && setAnchorElCallouts(assignTarget.current);
+			setCallOut && setCallOut(calloutsData[6]);
+			setShowAssignKrTargetCallouts(false);
+			//setShowAssignKrTitleCallouts(false);
+		}
+	}, [showAssignKrTitleCallouts]);
+	useEffect(() => {
 		//Callout for Assign Due Date
 		if (showAssignKrDateCallouts && inputRefcommonDueDate) {
 			setAnchorElCallouts && setAnchorElCallouts(inputRefcommonDueDate.current);
 			setCallOut && setCallOut(calloutsData[8]);
 			setShowAssignKrTargetCallouts(false);
-			//setShowAssignKrTitleCallouts(false);
 		}
 	}, [showAssignKrDateCallouts]);
 	useEffect(() => {
 		//Callout for Assign Target
 		if (showAssignKrTargetCallouts && inputRefstartTarget) {
+			setShowAssignKrDateCallouts(false);
+			setShowAssignKrTitleCallouts(false);
 			setAnchorElCallouts && setAnchorElCallouts(inputRefstartTarget.current);
 			if (
 				selectedMetricDetail.selectedMetric.name === 'NoUnits' ||
@@ -508,6 +518,8 @@ export const ContributorList: React.FC<any> = (props) => {
 						handleDrawerClose={handleCancel}
 						handleSaveClick={(event: any) => {
 							handleNext(2);
+							setAnchorElCallouts && setAnchorElCallouts(null);
+							setCallOut && setCallOut(initialCallout);
 						}}
 						handleCancelClick={props.handleCancel}
 						hideDefaultButton={false}
@@ -519,8 +531,8 @@ export const ContributorList: React.FC<any> = (props) => {
 								className='backBtn'
 								onClick={() => {
 									handleBack(0);
-									setAnchorElCallouts(null);
-									setCallOut(initialCallout);
+									setAnchorElCallouts && setAnchorElCallouts(null);
+									setCallOut && setCallOut(initialCallout);
 								}}
 							>
 								{<KeyboardBackspaceIcon />}
