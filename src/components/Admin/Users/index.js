@@ -413,6 +413,7 @@ export default function Users(props) {
 				checkedUser={checkedUser}
 				doNotUnlock={doNotUnlock}
 				{...props}
+				addUserType={'users'}
 			/>
 
 			{props.listUsersResult.records && props.listUsersResult.records.length > 0 && (
