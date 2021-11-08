@@ -473,8 +473,8 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 	};
 	//callouts
 	const ContributorTitle: any = useRef();
-	/*useEffect(() => {
-		if (type === 2 && contributorDetail && contributorDetail.length > 0) {
+	useEffect(() => {
+		if (contributorDetail && contributorDetail.length && krContributorDetail?.goalTypeId != 1) {
 			setTimeout(() => {
 				setAnchorElCallouts && setAnchorElCallouts(ContributorTitle.current);
 				setCallOut && setCallOut(calloutsData[10]);
@@ -483,7 +483,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 			setAnchorElCallouts && setAnchorElCallouts(null);
 			setCallOut && setCallOut(initialCallout);
 		}
-	}, [type === 2 && contributorDetail && contributorDetail.length]);*/
+	}, [contributorDetail && contributorDetail.length]);
 	const getBecomeAContributor = () => {
 		return (
 			<Box className='kr-assign-contributor-attr' {...({ ref: ContributorTitle } as any)}>
