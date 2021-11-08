@@ -3787,6 +3787,12 @@ body .MuiPopover-root{
 	padding-left: 0px!important;
 	.team-avatar{
 		float:left;
+		padding-left: 2px;
+			padding-right: 10px;
+		.MuiAvatar-root{
+		width: 40px!important;
+    height: 40px!important;
+		}
 	}
 }
 .teams-select-all{
