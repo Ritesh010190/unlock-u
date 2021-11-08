@@ -560,13 +560,6 @@ export const CreateObjective: React.FC<any> = (props) => {
 				setOpenDrawer(false);
 				setGoalsAttribute({});
 			} else if (modalProps.type === 'Goal') {
-				/*setObjectiveDetail({
-					...goalDetailObject,
-					myGoalsDetails: [{ ...keyDetailObject }],
-				});
-				showAddGoalForm(false);
-				Boolean(isGoalCreated) && fetchDashboardList();
-				setIsGoalCreated(false);*/
 				if (autoSaveData) {
 					const { myGoalsDetails } = objectiveDetail;
 					const updatedDetail =

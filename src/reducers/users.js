@@ -13,6 +13,8 @@ const INITIAL_STATE = {
 	editUsersPending: false,
 	editUsersSuccess: false,
 	editUsersStatus: '',
+	licenseDetailsStatus: '',
+	licenseDetails: {},
 };
 
 export default function usersReducer(state = INITIAL_STATE, action) {
@@ -123,6 +125,27 @@ export default function usersReducer(state = INITIAL_STATE, action) {
 				editUsersPending: false,
 				editUsersSuccess: false,
 				editUsersStatus: '',
+			};
+		}
+		case actionTypes.FETCH_LICENCE_DETAIL_PENDING: {
+			return {
+				...state,
+				licenseDetailsStatus: 'pending',
+				licenseDetails: {},
+			};
+		}
+		case actionTypes.FETCH_LICENCE_DETAIL_SUCCESS: {
+			return {
+				...state,
+				licenseDetailsStatus: 'success',
+				licenseDetails: action.payload.entity,
+			};
+		}
+		case actionTypes.FETCH_LICENCE_DETAIL_FAILED: {
+			return {
+				...state,
+				licenseDetailsStatus: 'failed',
+				licenseDetails: {},
 			};
 		}
 		default:

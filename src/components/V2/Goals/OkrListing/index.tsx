@@ -154,6 +154,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	const [tabButtonFilter, setTabButtonFilter] = useState<String>('');
 	const [isListOkrResult, setIsListOkrResult] = useState<boolean>(false);
 	const [lastProgressUpdate, setLastProgressUpdate] = useState<any>({});
+	const [directReportFilter, setDirectReportFilter] = useState<any>('');
 	const [currentEditedObjective, setCurrentEditedObjective] = useState<any>({
 		okr: null,
 		kr: null,
@@ -1146,9 +1147,10 @@ export const OkrListing: React.FC<any> = (props) => {
 	const getListing = () => {
 		return (
 			<>
-				{props.listOkrResult &&
-				props.listOkrResult.myGoalOkrResponses &&
-				props.listOkrResult.myGoalOkrResponses.length > 0 ? (
+				{(props.listOkrResult &&
+					props.listOkrResult.myGoalOkrResponses &&
+					props.listOkrResult.myGoalOkrResponses.length > 0) ||
+				(showArchiveList && myArchiveGoalList && myArchiveGoalList.length > 0) ? (
 					<Fragment>
 						{showArchiveList && myArchiveGoalList.length > 0
 							? getListHeader()
@@ -1763,6 +1765,14 @@ export const OkrListing: React.FC<any> = (props) => {
 		});
 	};
 
+	useEffect(() => {
+		if (showArchiveList) {
+			setOkrType('0');
+		} else {
+			setOkrType('1');
+		}
+	}, [showArchiveList]);
+
 	const handleOkrTypeChange = (event: any) => {
 		setTabValue(0);
 		setOkrType(event.target.value);
@@ -1780,10 +1790,16 @@ export const OkrListing: React.FC<any> = (props) => {
 	useEffect(() => {
 		if (tabValue === 0) {
 			setTabButtonFilter('okrView');
+		} else if (tabValue === 1) {
+			setTabButtonFilter('teamView');
 		} else {
-			setTabButtonFilter('');
+			setTabButtonFilter('directReport');
 		}
 	}, [tabValue]);
+
+	const addDirectReportSortBy = (value: any) => {
+		setDirectReportFilter(value);
+	};
 
 	const getFilter = () => {
 		// <GoalOkrFilter
@@ -1799,9 +1815,9 @@ export const OkrListing: React.FC<any> = (props) => {
 				<Box className='goal-okr-filter alignment-map-filter'>
 					<AlignmentMapFilter
 						setCardDashboard={setCardDashboard}
-						viewPage={'okrDashboard'}
 						viewName={tabButtonFilter}
 						{...props}
+						addDirectReportSortBy={addDirectReportSortBy}
 					/>
 				</Box>
 			);
@@ -2192,7 +2208,13 @@ export const OkrListing: React.FC<any> = (props) => {
 							/>
 						</OkrTabPanel>
 						<OkrTabPanel value={tabValue} index={2}>
-							<DirectReportCard userDetail={userDetail} year={year} cycleId={currentCycleId} {...props} />
+							<DirectReportCard
+								directReportFilter={directReportFilter}
+								userDetail={userDetail}
+								year={year}
+								cycleId={currentCycleId}
+								{...props}
+							/>
 						</OkrTabPanel>
 					</>
 				)}

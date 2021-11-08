@@ -5,6 +5,7 @@ import { TeamContributorDetail } from './TeamContributorDetail';
 import { ContributorList } from './ContributorList';
 import { TeamMembersList } from './TeamMembersList';
 import { AddEditContributorDetail } from './AddEditContributorDetail';
+import AlertDialog from '../../../Common/Dialog';
 
 export const TeamsKr: React.FC<any> = (props) => {
 	const {
@@ -54,6 +55,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 	const [currentScreen, setCurrentScreen] = useState<number>(0);
 	const [selectedUsersData, setSelectedUsersData] = useState<any[]>([]);
 	const [isParentChecked, setIsParentChecked] = useState<boolean>(false);
+	const [selectedParents, setSelectedParents] = useState<any[]>([]);
 	const [teamDetails, setTeamDetails] = useState<any>({});
 	const [contributorObj, setContributorObj] = useState<any>(selectedContributorDetails);
 	const [targetValue, setTargetValue] = useState<number>(0);
@@ -168,10 +170,12 @@ export const TeamsKr: React.FC<any> = (props) => {
 			setSelectedValues(selectedT);
 			handleClose();
 			let selectedTeamsData: any[] = [];
-			treeNodesData[0].children.forEach((child: any) => {
-				if (selectedT.indexOf(child.id.toString()) !== -1 && child.isAlreadyAligned !== true) {
-					selectedTeamsData.push(child);
-				}
+			treeNodesData.forEach((parent: any) => {
+				parent.children.forEach((child: any) => {
+					if (selectedT.indexOf(child.id.toString()) !== -1 && child.isAlreadyAligned !== true) {
+						selectedTeamsData.push(child);
+					}
+				});
 			});
 			onSaveTeamContributorsDetailClick(event, krContributorDetail, selectedTeamsData, isParentChecked === true);
 			setCurrentScreen(0);
@@ -185,10 +189,12 @@ export const TeamsKr: React.FC<any> = (props) => {
 		});
 
 		let selectedTeamsData: any[] = [];
-		treeNodesData[0].children.forEach((child: any) => {
-			if (selectedT.indexOf(child.id.toString()) !== -1 && child.isAlreadyAligned !== true) {
-				selectedTeamsData.push(child);
-			}
+		treeNodesData.forEach((treeNode: any) => {
+			treeNode.children.forEach((child: any) => {
+				if (selectedT.indexOf(child.id.toString()) !== -1 && child.isAlreadyAligned !== true) {
+					selectedTeamsData.push(child);
+				}
+			});
 		});
 		setSelectedUsersData(selectedTeamsData);
 	};
@@ -315,11 +321,21 @@ export const TeamsKr: React.FC<any> = (props) => {
 							setAnchorElCallouts={setAnchorElCallouts}
 							initialCallout={initialCallout}
 							calloutsData={calloutsData}
+							selectedParents={selectedParents}
+							setSelectedParents={setSelectedParents}
 						/>
 					)}
 				</Box>
 			) : (
 				<span></span>
+			)}
+			{modalProps && modalProps.open && (
+				<AlertDialog
+					module='organization'
+					message={modalProps.message}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalProps.open}
+				/>
 			)}
 		</Fragment>
 	);
