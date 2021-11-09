@@ -112,7 +112,7 @@ export class DiagramLayoutHelper {
 				this.startY = -8;
 			}
 			if (DiagramHelperUtil.MapType === MapTypes.UltraCompactViewTeam) {
-				this.startY = -8;
+				this.startY = 10;
 			}
 		}
 		return this.startY;
