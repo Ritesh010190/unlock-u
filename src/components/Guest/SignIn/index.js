@@ -54,7 +54,10 @@ export default function Login(props) {
 						setLocalStorageItem('signInStatus', 200);
 						const userToken = jwtDecode(getLocalStorageItem('tokenId'));
 						props
-							.tenantAction({ subDomain: origin, emailId: (!!(userToken.email) ? userToken.email : accounts[0] && accounts[0].username) })
+							.tenantAction({
+								subDomain: origin,
+								emailId: !!userToken.email ? userToken.email : accounts[0] && accounts[0].username,
+							})
 							.then((resp) => {
 								//avoid multiple calls
 								if (resp.data.status === 200) {
