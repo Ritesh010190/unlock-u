@@ -219,7 +219,9 @@ export const ContributorList: React.FC<any> = (props) => {
 	//callouts
 	const assignTarget: any = useRef();
 	const inputRefcommonDueDate: any = useRef();
+	const inputRefcommonDueDateOther: any = useRef();
 	const inputRefstartTarget: any = useRef();
+	const inputRefstartTargetOther: any = useRef();
 
 	useEffect(() => {
 		setShowAssignKrTargetCallouts && setShowAssignKrTargetCallouts(false);
@@ -252,7 +254,7 @@ export const ContributorList: React.FC<any> = (props) => {
 	}, [showAssignKrTitleCallouts]);
 	useEffect(() => {
 		//Callout for Assign Due Date
-		if (showAssignKrDateCallouts && inputRefcommonDueDate) {
+		if (showAssignKrDateCallouts && inputRefcommonDueDate && inputRefcommonDueDate.current) {
 			setAnchorElCallouts && setAnchorElCallouts(inputRefcommonDueDate.current);
 			setCallOut && setCallOut(calloutsData[8]);
 			setShowAssignKrTargetCallouts(false);
@@ -260,7 +262,7 @@ export const ContributorList: React.FC<any> = (props) => {
 	}, [showAssignKrDateCallouts]);
 	useEffect(() => {
 		//Callout for Assign Target
-		if (showAssignKrTargetCallouts && inputRefstartTarget) {
+		if (showAssignKrTargetCallouts && inputRefstartTarget && inputRefstartTarget.current) {
 			setShowAssignKrDateCallouts(false);
 			setShowAssignKrTitleCallouts(false);
 			setAnchorElCallouts && setAnchorElCallouts(inputRefstartTarget.current);
@@ -299,21 +301,17 @@ export const ContributorList: React.FC<any> = (props) => {
 													<Typography variant='body2'>{t('nameLabel')}</Typography>
 												</ListItem>
 												<ListItem className='user-col2'>
-													<Typography variant='body2' ref={inputRefstartTarget}>
-														{t('startTarget')}
-													</Typography>
+													<Typography variant='body2'>{t('startTarget')}</Typography>
 												</ListItem>
 												<ListItem className='user-col3'>
-													<Typography variant='body2' ref={inputRefcommonDueDate}>
-														{t('commonDueDate')}
-													</Typography>
+													<Typography variant='body2'>{t('commonDueDate')}</Typography>
 												</ListItem>
 											</List>
 										</Box>
 
 										<Box className='kr-contributor-list-content'>
 											{selectedUsersData.length > 0 &&
-												selectedUsersData.map((selectedUser: any) => (
+												selectedUsersData.map((selectedUser: any, index: number) => (
 													<Box className='kr-contributor-list-row'>
 														<Box>
 															<List component='ul'>
@@ -377,7 +375,10 @@ export const ContributorList: React.FC<any> = (props) => {
 																		</Box>
 																	</Box>
 																</ListItem>
-																<ListItem className='user-col2'>
+																<ListItem
+																	className='user-col2'
+																	ref={index === 0 ? inputRefstartTarget : inputRefstartTargetOther}
+																>
 																	{selectedMetricDetail.selectedMetric.metricId &&
 																		selectedMetricDetail.selectedMetric.metricId !== 5 &&
 																		selectedMetricDetail.selectedMetric.metricId !== 4 && (
@@ -493,7 +494,10 @@ export const ContributorList: React.FC<any> = (props) => {
 																		selectedMetricDetail.selectedMetric.metricId === 4 &&
 																		selectedMetricDetail.selectedMetric.description}
 																</ListItem>
-																<ListItem className='user-col3'>
+																<ListItem
+																	className='user-col3'
+																	ref={index === 0 ? inputRefcommonDueDate : inputRefcommonDueDateOther}
+																>
 																	<Box className='date-settings'>
 																		<Box className='calender-date'>
 																			{/*getMonthDate(selectedUser.dueDate)*/}
