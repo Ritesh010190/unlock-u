@@ -2117,8 +2117,8 @@ export const OkrListing: React.FC<any> = (props) => {
 				!currentUser &&
 				!showArchiveList &&
 				tabValue === 0 && <Dashboard cardDashboard={cardDashboard} handleCardClick={handleCardClick} {...props} />}
+			{!goalDetail.showAttributeDrawer && props.listOkrSuccess !== 'pending' && (tabValue === 0 || tabValue === 2) && showAddGoal && (
 
-			{!goalDetail.showAttributeDrawer && props.listOkrSuccess !== 'pending' && tabValue === 0 && showAddGoal && (
 				<Fragment>
 					{props.okrMasterData && (
 						<CreateObjective
