@@ -112,7 +112,7 @@ export class DiagramLayoutHelper {
 				this.startY = -8;
 			}
 			if (DiagramHelperUtil.MapType === MapTypes.UltraCompactViewTeam) {
-				this.startY = 10;
+				this.startY = -8;
 			}
 		}
 		return this.startY;
@@ -231,7 +231,7 @@ export class DiagramLayoutHelper {
 			DiagramHelperUtil.MapType === MapTypes.UltraCompactViewOkr ||
 			DiagramHelperUtil.MapType === MapTypes.UltraCompactViewTeam
 		) {
-			hSpace = 120;
+			hSpace = 180;
 			vSpace = 15;
 		}
 		for (let i = 0; i < parentnodes.length; i++) {
