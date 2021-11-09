@@ -343,7 +343,7 @@ export const GoalAttributes: React.FC<any> = (props) => {
 				showSubmitCallouts={showSubmitCallouts}
 				setShowSubmitCallouts={setShowSubmitCallouts}
 				handlePrevForSubmit={handlePrevForSubmit}
-				{...props}
+				activeOnboardingPanel={props.activeOnboardingPanel}
 			/>
 			{goalAttributeModalProps.open && (
 				<AlertDialog

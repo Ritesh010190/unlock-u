@@ -41,7 +41,7 @@ interface OKRDrawerProps {
 	showSubmitCallouts?: any;
 	activeOnboardingPanel?: any;
 	handlePrevForSubmit?: () => void;
-	setShowSubmitCallouts?: (value: Boolean) => void;
+	setShowSubmitCallouts?: (value: boolean) => void;
 }
 
 export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
