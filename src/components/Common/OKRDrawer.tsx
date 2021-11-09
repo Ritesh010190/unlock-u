@@ -39,13 +39,15 @@ interface OKRDrawerProps {
 	headerPostFix?: any;
 	hideCloseIcon?: boolean;
 	showSubmitCallouts?: any;
+	activeOnboardingPanel?: any;
+	handlePrevForSubmit?: () => void;
+	setShowSubmitCallouts?: (value: Boolean) => void;
 }
 
 export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 	const {
 		drawerClassName,
 		open,
-		transitionDuration,
 		headerTitle,
 		children,
 		moreButton,
@@ -69,6 +71,9 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 		headerPostFix,
 		hideCloseIcon,
 		showSubmitCallouts,
+		activeOnboardingPanel,
+		handlePrevForSubmit,
+		setShowSubmitCallouts,
 	} = props;
 	const { t } = useTranslation();
 	//callout popup
@@ -104,7 +109,17 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 			setAnchorElCallouts(null);
 			setCallOut(initialCallout);
 		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [showSubmitCallouts]);
+
+	useEffect(() => {
+		if (activeOnboardingPanel === 'okrDrawer' && getLocalStorageItem('showCallouts') === 'true') {
+			setShowSubmitCallouts && setShowSubmitCallouts(false);
+			setAnchorElCallouts(null);
+			setCallOut(initialCallout);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [activeOnboardingPanel]);
 
 	return (
 		<Drawer
@@ -194,7 +209,12 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 				timer={callOut.timer}
 				placement={callOut.placement}
 				classname={callOut.classname}
-				handlePrev={() => {}}
+				handlePrev={() => {
+					setShowSubmitCallouts && setShowSubmitCallouts(false);
+					setAnchorElCallouts(null);
+					setCallOut(initialCallout);
+					handlePrevForSubmit && handlePrevForSubmit();
+				}}
 				handleNext={() => {}}
 				showNext={callOut.next}
 				showPrevious={callOut.prev}
