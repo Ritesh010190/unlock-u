@@ -549,14 +549,14 @@ export class DiagramOkrHelper {
 		let okrTitle: any = { text: 'MY OKRs', width: 70 };
 		let conTitle: any = { text: 'MY CONTRIBUTORS', width: 130 };
 		if (DiagramHelperUtil.MapType === MapTypes.UltraCompactViewOkr) {
-			hS = 120;
+			hS = 180;
 		}
 		if (
 			DiagramHelperUtil.MapType === MapTypes.RelaxTeam ||
 			DiagramHelperUtil.MapType === MapTypes.CompactViewTeam ||
 			DiagramHelperUtil.MapType === MapTypes.UltraCompactViewTeam
 		) {
-			hS = 120;
+			hS = 180;
 			okrTitle.text = 'TEAM OKRs';
 			okrTitle.width = 88;
 			conTitle.text = 'CONTRIBUTORS';
@@ -564,6 +564,10 @@ export class DiagramOkrHelper {
 		}
 		if (DiagramHelperUtil.MapType === MapTypes.RelaxTeam) {
 			parentTitle.width = 102;
+			hS = 200;
+		}
+		if (DiagramHelperUtil.MapType === MapTypes.CompactViewTeam) {
+			hS = 200;
 		}
 		this.CreateOkrLabel(
 			diagramIns,
