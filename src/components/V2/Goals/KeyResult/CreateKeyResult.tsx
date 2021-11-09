@@ -344,7 +344,9 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 
 	//callout popup
 	const inputRefKrType: any = useRef();
+	const inputRefKrTypeOther: any = useRef();
 	const inputRefkrSetting: any = useRef();
+	const inputRefkrSettingOther: any = useRef();
 	useEffect(() => {
 		if (showKrCallouts) {
 			callOutkrTypes();
@@ -368,11 +370,16 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 	}, [isAutoSaving, keyData.isTyped]);
 
 	const calloutsKrSetting = () => {
-		setAnchorElCallouts && setAnchorElCallouts(inputRefkrSetting.current);
+		if (setAnchorElCallouts && inputRefkrSetting && inputRefkrSetting.current) {
+			setAnchorElCallouts(inputRefkrSetting.current);
+		}
 	};
 
 	const callOutkrTypes = () => {
-		setAnchorElCallouts && setAnchorElCallouts(inputRefKrType.current);
+		if (setAnchorElCallouts && inputRefKrType && inputRefKrType.current) {
+			setAnchorElCallouts(inputRefKrType.current);
+			inputRefKrType.current.focus();
+		}
 		setCallOut &&
 			setCallOut({
 				...calloutsData[2],
@@ -415,8 +422,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 											isAutoSaving ||
 											objectiveDetail?.objectiveName?.trim() === ''
 										}
-										inputRef={inputRefKrType}
-										//onBlur={callOutkrTypes}
+										inputRef={index === 0 ? inputRefKrType : inputRefKrTypeOther}
 									/>
 								</Box>
 								{(objectiveDetail?.objectiveName?.length > 0 && krFocus) ||
@@ -527,7 +533,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 									<></>
 								)}
 							</Box>
-							<Box {...({ ref: inputRefkrSetting } as any)}>
+							<Box {...({ ref: index === 0 ? inputRefkrSetting : inputRefkrSettingOther } as any)}>
 								{Boolean(keyData.keyDescription) && keyData.keyDescription.length >= defaultTypeChar ? (
 									<Typography component='div' className='okr-field-actions'>
 										<OKRButton
