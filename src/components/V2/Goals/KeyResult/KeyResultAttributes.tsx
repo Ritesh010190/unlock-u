@@ -729,7 +729,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			setAnchorElCallouts && setAnchorElCallouts(inputRefKrTitle.current);
 			setCallOut(calloutsData[1]);
 		} else if (currentCalloutIndex === 1) {
-			var element = document.getElementById('inputRefAssignContributor');
+			const element = document.getElementById('inputRefAssignContributor');
 			if (element && getLocalStorageItem('showCallouts')) {
 				element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
 			}
@@ -747,6 +747,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		} else if (currentCalloutIndex === 3) {
 			//Callout for KR Contributors
 			if (inputRefAssign.current) {
+				const element = document.getElementById('inputRefAssignContributor');
+				if (element && getLocalStorageItem('showCallouts')) {
+					element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
+				}
 				setAnchorElCallouts && setAnchorElCallouts(inputRefAssign.current);
 				setCallOut && setCallOut(calloutsData[4]);
 			}
@@ -765,7 +769,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			setAnchorElCallouts && setAnchorElCallouts(okrTeamDetailsRef.current);
 			setCallOut(calloutsData[0]);
 		} else if (currentCalloutIndex === 2) {
-			var element = document.getElementById('inputKrTitle');
+			const element = document.getElementById('inputKrTitle');
 			if (element && getLocalStorageItem('showCallouts')) {
 				element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
 			}
@@ -1080,7 +1084,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											<OKRButton
 												className={`measure-btn ${item.name?.toLowerCase()}-btn ${setActiveMetric(item)}`}
 												handleClick={(event: any) => {
-													setCallOut && setCallOut(initialCallout);
+													//setCallOut && setCallOut(initialCallout);
 													handleMetric(event, item);
 													//callOutMetricsField(item);
 												}}
