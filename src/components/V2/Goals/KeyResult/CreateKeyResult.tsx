@@ -527,56 +527,59 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 									<></>
 								)}
 							</Box>
-							{Boolean(keyData.keyDescription) && keyData.keyDescription.length >= defaultTypeChar ? (
-								<Typography component='div' className='okr-field-actions' ref={inputRefkrSetting}>
-									<OKRButton
-										className='settings-btn'
-										handleClick={(e) => {
-											props.updateCalloutPanel && props.updateCalloutPanel('');
-											setTimeout(() => {
-												props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
-											}, 500);
+							<Box {...({ ref: inputRefkrSetting } as any)}>
+								{Boolean(keyData.keyDescription) && keyData.keyDescription.length >= defaultTypeChar ? (
+									<Typography component='div' className='okr-field-actions'>
+										<OKRButton
+											className='settings-btn'
+											handleClick={(e) => {
+												props.updateCalloutPanel && props.updateCalloutPanel('');
+												setTimeout(() => {
+													props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
+												}, 500);
 
-											setCallOut && setCallOut(initialCallout);
-											handleDrawerOpen(e);
-										}}
-										icon={<SettingsIcon />}
-										text={t('attributesLabel')}
-									/>
-									<OKRButton
-										className='delete-btn'
-										handleClick={(event) => deleteAddedKR(event, keyData)}
-										icon={<DeleteIcon />}
-										text={t('delete')}
-									/>
-									{/* <OKRButton className='add-notes-btn' icon={<AddNotesIcon />} /> */}
-									{keyData?.isTyped && isAutoSaving ? (
-										<Box className='spinner'>
-											<Box className='bounce1'></Box>
-											<Box className='bounce2'></Box>
-											<Box className='bounce3'></Box>
-										</Box>
-									) : (
-										keyData?.isTyped && isAutoSaving === false && <Typography variant='body2'>{t('saved')}</Typography>
-									)}
-								</Typography>
-							) : getLocalStorageItem('showCallouts') ? (
-								<>
-									{/* This is non clickable button to show callouts */}
-									{index === 0 && (
-										<Typography component='div' className='okr-field-actions' ref={inputRefkrSetting}>
-											<OKRButton
-												className='settings-btn settings-btn-disable'
-												handleClick={(e) => {}}
-												icon={<SettingsIcon />}
-												text={t('attributesLabel')}
-											/>
-										</Typography>
-									)}
-								</>
-							) : (
-								<> </>
-							)}
+												setCallOut && setCallOut(initialCallout);
+												handleDrawerOpen(e);
+											}}
+											icon={<SettingsIcon />}
+											text={t('attributesLabel')}
+										/>
+										<OKRButton
+											className='delete-btn'
+											handleClick={(event) => deleteAddedKR(event, keyData)}
+											icon={<DeleteIcon />}
+											text={t('delete')}
+										/>
+										{/* <OKRButton className='add-notes-btn' icon={<AddNotesIcon />} /> */}
+										{keyData?.isTyped && isAutoSaving ? (
+											<Box className='spinner'>
+												<Box className='bounce1'></Box>
+												<Box className='bounce2'></Box>
+												<Box className='bounce3'></Box>
+											</Box>
+										) : (
+											keyData?.isTyped &&
+											isAutoSaving === false && <Typography variant='body2'>{t('saved')}</Typography>
+										)}
+									</Typography>
+								) : getLocalStorageItem('showCallouts') ? (
+									<>
+										{/* This is non clickable button to show callouts */}
+										{index === 0 && (
+											<Typography component='div' className='okr-field-actions'>
+												<OKRButton
+													className='settings-btn settings-btn-disable'
+													handleClick={(e) => {}}
+													icon={<SettingsIcon />}
+													text={t('attributesLabel')}
+												/>
+											</Typography>
+										)}
+									</>
+								) : (
+									<> </>
+								)}
+							</Box>
 						</Box>
 					)}
 					{openDrawer && (
