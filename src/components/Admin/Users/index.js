@@ -629,7 +629,7 @@ export default function Users(props) {
 									Licenses Purchased: <strong>{licenseDetails.purchaseLicense}</strong>
 								</Typography>
 								<Typography>
-									Active User(s): <strong>{licenseDetails.activeUser}</strong>
+									License(s) Used: <strong>{licenseDetails.activeUser}</strong>
 								</Typography>
 								<Typography>
 									Available License(s): <strong>{licenseDetails.availableLicense}</strong>
