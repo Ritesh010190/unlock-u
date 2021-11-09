@@ -246,6 +246,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		if (showAddGoal && activeOnboardingPanel === 'createOkr') {
+			setShowCallouts(true);
 			const timeout = setTimeout(() => {
 				inputRefOkrTitle.current.focus();
 				//Callout for OKR Title Field

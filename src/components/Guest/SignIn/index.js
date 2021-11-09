@@ -13,6 +13,7 @@ import { useTranslation } from 'react-i18next';
 import { useSnackbar } from 'notistack';
 import { WithoutHttpDefaultOrigin, AZURE_LOGOUTURI } from '../../../config/constant';
 import { callLoginPostAPI } from '../../../config/graph';
+import jwtDecode from 'jwt-decode';
 export default function Login(props) {
 	const staticData = {
 		loadingMessage: 'Loading..',
@@ -51,8 +52,12 @@ export default function Login(props) {
 					setLocalStorageItem('accessTokenId', JSON.stringify(response.accessToken));
 					if (!signInStatus) {
 						setLocalStorageItem('signInStatus', 200);
+						const userToken = jwtDecode(getLocalStorageItem('tokenId'));
 						props
-							.tenantAction({ subDomain: origin, emailId: accounts[0] && accounts[0].username })
+							.tenantAction({
+								subDomain: origin,
+								emailId: !!userToken.email ? userToken.email : accounts[0] && accounts[0].username,
+							})
 							.then((resp) => {
 								//avoid multiple calls
 								if (resp.data.status === 200) {
