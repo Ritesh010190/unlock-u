@@ -115,7 +115,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 			setSelectedValues(modalProps.data.selectedT);
 			handleClose();
 			let selectedTeamsData: any[] = [];
-			treeNodesData.forEach((parent:any) => {
+			treeNodesData.forEach((parent: any) => {
 				parent.children.forEach((child: any) => {
 					if (modalProps.data.selectedT.indexOf(child.id.toString()) !== -1 && child.isAlreadyAligned !== true) {
 						selectedTeamsData.push(child);
