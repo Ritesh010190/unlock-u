@@ -222,7 +222,7 @@ export const ContributorList: React.FC<any> = (props) => {
 	const inputRefstartTarget: any = useRef();
 
 	useEffect(() => {
-		setShowAssignKrTargetCallouts(false);
+		setShowAssignKrTargetCallouts && setShowAssignKrTargetCallouts(false);
 		setAnchorElCallouts && setAnchorElCallouts(null);
 		setCallOut && setCallOut(initialCallout);
 		if (
