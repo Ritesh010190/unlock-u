@@ -322,6 +322,7 @@
 	align-items: center;
 	.licenses-details {
 		@include flex;
+		padding-top: 16px;
 		.MuiTypography-body1 {
 			padding-right: 1em;
 			margin-right: 1em;

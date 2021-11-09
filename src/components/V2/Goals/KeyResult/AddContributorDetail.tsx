@@ -472,11 +472,11 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 		return false;
 	};
 	//callouts
-	const ContributorTitle: any = useRef();
+	const krAssignType: any = useRef();
 	useEffect(() => {
 		if (type === 2 && contributorDetail && contributorDetail.length && krContributorDetail?.goalTypeId != 1) {
 			setTimeout(() => {
-				setAnchorElCallouts && setAnchorElCallouts(ContributorTitle.current);
+				setAnchorElCallouts && setAnchorElCallouts(krAssignType.current);
 				setCallOut && setCallOut(calloutsData[10]);
 			}, 800);
 		} else {
@@ -486,7 +486,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 	}, [contributorDetail && contributorDetail.length]);
 	const getBecomeAContributor = () => {
 		return (
-			<Box className='kr-assign-contributor-attr' {...({ ref: ContributorTitle } as any)}>
+			<Box className='kr-assign-contributor-attr'>
 				<form className='okr-attributes-form' noValidate autoComplete='off'>
 					{type === 2 && contributorDetail && contributorDetail.length && contributorDetail[0]?.firstName && (
 						<Box className='kr-contributor-people'>
@@ -508,7 +508,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 						</Box>
 					)}
 					{krContributorDetail?.goalTypeId != 1 && (
-						<Box className='kr-field-row kr-assign-type'>
+						<Box className='kr-field-row kr-assign-type' {...({ ref: krAssignType } as any)}>
 							<FormLabel component='legend'>{t('KRAssignmentType')}</FormLabel>
 							{krAssignmentTypes && krAssignmentTypes.length ? (
 								<ButtonGroup

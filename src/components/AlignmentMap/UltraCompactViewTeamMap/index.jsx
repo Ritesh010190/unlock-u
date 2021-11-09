@@ -687,7 +687,7 @@ function nodeDefaults(obj, diagram) {
 		if (DiagramHelperUtil.MapType === MapTypes.UltraCompactViewOkr) {
 			obj.width = 300;
 		} else if (DiagramHelperUtil.MapType === MapTypes.UltraCompactViewTeam) {
-			obj.width = 290;
+			obj.width = 300;
 		}
 		obj.data.width = obj.width;
 		if (obj.data.objectiveType === 2) {
