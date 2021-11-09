@@ -62,6 +62,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		isCoachValue,
 		setIsCoachValue,
 		activeOnboardingPanel,
+		showPrevForSubmitCallouts,
+		setShowPrevForSubmitCallouts,
 	} = props;
 	const { goalTypes } = Boolean(okrMasterData) && okrMasterData;
 	const isPrivate = getLocalStorageItem('isPrivate');
@@ -80,7 +82,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const [dataUpdated, setDataUpdated] = useState<boolean>(false);
 	const [totalCount, setTotalCount] = useState<number>(0);
 	const [linkOwnerLoading, setLinkOwnerLoading] = useState<boolean>(false);
-	const [linkOwnerOpen, setLinkOwnerOpen] = useState<boolean>(false);
 	const [linkObjectiveData, setLinkObjectiveData] = useState<any[]>([]);
 	const [showTeamsUsersOnly, setshowTeamsUsersOnly] = useState<boolean>(false);
 	const [isReset, setIsReset] = useState<boolean>(false);
@@ -221,6 +222,19 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [activeOnboardingPanel]);
 
+	useEffect(() => {
+		if (showPrevForSubmitCallouts) {
+			if (!goalsAttribute.isPrivate) {
+				setAnchorElCallouts(virtualLinkRef.current);
+				setCallOut(calloutsData[5]);
+			} else {
+				setAnchorElCallouts(inputRefOkrDate.current);
+				setCallOut(calloutsData[4]);
+			}
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [showPrevForSubmitCallouts]);
+
 	const nextCallout = (currentCalloutIndex: Number) => {
 		if (currentCalloutIndex === 0) {
 			setObjDesc(true);
@@ -270,12 +284,13 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				setAnchorElCallouts(virtualLinkRef.current);
 				setCallOut(calloutsData[5]);
 			} else {
-				props.setshowSubmitCallouts(true);
+				props.setShowSubmitCallouts(true);
 				setAnchorElCallouts(null);
 				setCallOut(initialCallout);
 			}
 		} else if (currentCalloutIndex === 5) {
-			props.setshowSubmitCallouts(true);
+			props.setShowSubmitCallouts(true);
+			setShowPrevForSubmitCallouts(false);
 			setAnchorElCallouts(null);
 			setCallOut(initialCallout);
 		} else {
