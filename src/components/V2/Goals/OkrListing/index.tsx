@@ -2117,36 +2117,38 @@ export const OkrListing: React.FC<any> = (props) => {
 				!currentUser &&
 				!showArchiveList &&
 				tabValue === 0 && <Dashboard cardDashboard={cardDashboard} handleCardClick={handleCardClick} {...props} />}
-
-			{!goalDetail.showAttributeDrawer && props.listOkrSuccess !== 'pending' && tabValue === 0 && showAddGoal && (
-				<Fragment>
-					{props.okrMasterData && (
-						<CreateObjective
-							{...props}
-							showAddGoalForm={showAddGoalForm}
-							showAddGoal={showAddGoal}
-							durationCycleDetail={durationCycleDetail}
-							currentCycleEndDate={currentCycleEndDate}
-							currentCycleId={currentCycleId}
-							year={year}
-							t={t}
-							fetchOkr={fetchOkr}
-							setGoalDetail={setGoalDetail}
-							setIsGoalCreated={setIsGoalCreated}
-							saveAndEditObjectiveAndKr={saveAndEditObjectiveAndKr}
-							setFormSubmit={setFormSubmit}
-							formSubmit={formSubmit}
-							isGoalCreated={isGoalCreated}
-							keyDetailObject={keyDetailObject}
-							goalDetailObject={goalDetailObject}
-							showApiMsgs={showApiMsgs}
-							isTabChanged={isTabChanged}
-							setIsTabChanged={setIsTabChanged}
-							addObjectiveCallback={addObjectiveCallback}
-						/>
-					)}
-				</Fragment>
-			)}
+			{!goalDetail.showAttributeDrawer &&
+				props.listOkrSuccess !== 'pending' &&
+				(tabValue === 0 || tabValue === 2) &&
+				showAddGoal && (
+					<Fragment>
+						{props.okrMasterData && (
+							<CreateObjective
+								{...props}
+								showAddGoalForm={showAddGoalForm}
+								showAddGoal={showAddGoal}
+								durationCycleDetail={durationCycleDetail}
+								currentCycleEndDate={currentCycleEndDate}
+								currentCycleId={currentCycleId}
+								year={year}
+								t={t}
+								fetchOkr={fetchOkr}
+								setGoalDetail={setGoalDetail}
+								setIsGoalCreated={setIsGoalCreated}
+								saveAndEditObjectiveAndKr={saveAndEditObjectiveAndKr}
+								setFormSubmit={setFormSubmit}
+								formSubmit={formSubmit}
+								isGoalCreated={isGoalCreated}
+								keyDetailObject={keyDetailObject}
+								goalDetailObject={goalDetailObject}
+								showApiMsgs={showApiMsgs}
+								isTabChanged={isTabChanged}
+								setIsTabChanged={setIsTabChanged}
+								addObjectiveCallback={addObjectiveCallback}
+							/>
+						)}
+					</Fragment>
+				)}
 
 			{goalDetail.showAttributeDrawer && props.listOkrSuccess !== 'pending' && (
 				<Fragment>
