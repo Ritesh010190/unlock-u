@@ -266,11 +266,10 @@ export const ContributorList: React.FC<any> = (props) => {
 			setShowAssignKrDateCallouts(false);
 			setShowAssignKrTitleCallouts(false);
 			setAnchorElCallouts && setAnchorElCallouts(inputRefstartTarget.current);
-			if (
-				selectedMetricDetail.selectedMetric.name === 'NoUnits' ||
-				selectedMetricDetail.selectedMetric.name === 'Boolean'
-			) {
-				setCallOut && setCallOut({ ...calloutsData[7], text: 'No Unit/Boolean' });
+			if (selectedMetricDetail.selectedMetric.name === 'NoUnits') {
+				setCallOut && setCallOut({ ...calloutsData[7], text: 'No Unit does not require targets' });
+			} else if (selectedMetricDetail.selectedMetric.name === 'Boolean') {
+				setCallOut && setCallOut({ ...calloutsData[7], text: 'Bullion Unit is simply measured in Y/N' });
 			} else {
 				setCallOut && setCallOut(calloutsData[7]);
 			}
