@@ -477,7 +477,10 @@ export class DiagramOkrHelper {
 			sourceIcon.offsetX = node.offsetX - node.width / 2 - this.iconInfo.margin.left;
 			sourceIcon.offsetY =
 				node.offsetY - node.height / 2 + sourceIcon.height / 2 + margin.top + this.iconInfo.margin.top;
-			if (DiagramHelperUtil.MapType === MapTypes.UltraCompactViewOkr) {
+			if (
+				DiagramHelperUtil.MapType === MapTypes.UltraCompactViewOkr ||
+				DiagramHelperUtil.MapType === MapTypes.UltraCompactViewTeam
+			) {
 				sourceIcon.offsetY -= 5;
 			}
 			DiagramHelperUtil.SetVisibility(sourceIcon, true);
