@@ -169,8 +169,17 @@ export const TeamMembersList: React.FC<any> = (props) => {
 	};
 	const removeChild = (user: any) => {
 		let fullList = Object.assign([], completeOrgData);
-		let index = fullList[0].children.findIndex((item: any) => item.id === user.id);
-		fullList[0].children.splice(index, 1);
+		let parentI = -1;
+		let childI = -1;
+		fullList.forEach((parent: any, parentIndex: any) => {
+			parentI = parentIndex;
+			if (childI === -1) {
+				childI = parent.children.findIndex((item: any) => item.id === user.id);
+			}
+		});
+		if (parentI !== -1 && childI !== -1) {
+			fullList[parentI].children.splice(childI, 1);
+		}
 		setCompleteOrgData(fullList);
 		let selectedList: any[] = Object.assign([], selectedTeamIds);
 		const indexS = selectedList.indexOf(user.id, 0);
@@ -279,75 +288,79 @@ export const TeamMembersList: React.FC<any> = (props) => {
 									<Box className='teams-nested-list'>
 										<List component='div' disablePadding className='assigned-team-list'>
 											{treeNodesData != null && treeNodesData.length > 0 ? (
-												treeNodesData.map((item: any) => (
-													<Fragment>
-														{item.id === 'external' ? (
-															<span className='external-user'>
-																<ExternalContributorIcon /> {t('externalContributor')}
-															</span>
-														) : (
-															<ListItem button className='assigned-team' id={`custom-scroll-id-${item.id}`}>
-																<ListItemIcon>
-																	<Checkbox
-																		inputProps={{ 'aria-label': 'uncontrolled-checkbox' }}
-																		onChange={(e) => {
-																			parentSelected(item, e);
-																		}}
-																		checked={selectedParents.indexOf(item.id) !== -1}
-																		indeterminate={
-																			selectedTeamIds.length === 0
-																				? false
-																				: completeOrgData &&
-																				  completeOrgData.length > 0 &&
-																				  intermediateList.indexOf(item.id) !== -1 &&
-																				  selectedParents.indexOf(item.id) === -1
-																				? true
-																				: false
-																		}
-																	/>
-																</ListItemIcon>
-																<ListItemText className='teams-select-all'>
-																	<UserInfo userInfo={item} chartProps={props} />
-																</ListItemText>
-															</ListItem>
-														)}
-														<Collapse in={open} timeout='auto' unmountOnExit className='assigned-team-members'>
-															<List component='div' disablePadding>
-																{item.children.map((child: any) => (
-																	<ListItem
-																		id={`custom-scroll-id-${child.id}`}
-																		button
-																		className={`${child.isAlreadyAligned === true ? 'already-aligned-child' : ''}`}
-																	>
-																		<ListItemIcon>
-																			<Checkbox
-																				inputProps={{ 'aria-label': 'uncontrolled-checkbox' }}
-																				checked={selectedTeamIds.indexOf(child.id) !== -1}
-																				onChange={(e) => {
-																					childSelected(child, e);
-																				}}
-																				disabled={child.isAlreadyAligned === true ? true : false}
-																			/>
-																		</ListItemIcon>
-																		<ListItemText>
-																			<UserInfo userInfo={child} chartProps={props} />
-																			{child.isExternal === true && (
-																				<Box
-																					className='search-user-close-icon'
-																					onClick={(e) => {
-																						removeChild(child);
+												treeNodesData.map((item: any) =>
+													item.children.length > 0 ? (
+														<Fragment>
+															{item.id === 'external' ? (
+																<span className='external-user'>
+																	<ExternalContributorIcon /> {t('externalContributor')}
+																</span>
+															) : (
+																<ListItem button className='assigned-team' id={`custom-scroll-id-${item.id}`}>
+																	<ListItemIcon>
+																		<Checkbox
+																			inputProps={{ 'aria-label': 'uncontrolled-checkbox' }}
+																			onChange={(e) => {
+																				parentSelected(item, e);
+																			}}
+																			checked={selectedParents.indexOf(item.id) !== -1}
+																			indeterminate={
+																				selectedTeamIds.length === 0
+																					? false
+																					: completeOrgData &&
+																					  completeOrgData.length > 0 &&
+																					  intermediateList.indexOf(item.id) !== -1 &&
+																					  selectedParents.indexOf(item.id) === -1
+																					? true
+																					: false
+																			}
+																		/>
+																	</ListItemIcon>
+																	<ListItemText className='teams-select-all'>
+																		<UserInfo userInfo={item} chartProps={props} />
+																	</ListItemText>
+																</ListItem>
+															)}
+															<Collapse in={open} timeout='auto' unmountOnExit className='assigned-team-members'>
+																<List component='div' disablePadding>
+																	{item.children.map((child: any) => (
+																		<ListItem
+																			id={`custom-scroll-id-${child.id}`}
+																			button
+																			className={`${child.isAlreadyAligned === true ? 'already-aligned-child' : ''}`}
+																		>
+																			<ListItemIcon>
+																				<Checkbox
+																					inputProps={{ 'aria-label': 'uncontrolled-checkbox' }}
+																					checked={selectedTeamIds.indexOf(child.id) !== -1}
+																					onChange={(e) => {
+																						childSelected(child, e);
 																					}}
-																				>
-																					<LinkDeleteIcon />
-																				</Box>
-																			)}
-																		</ListItemText>
-																	</ListItem>
-																))}
-															</List>
-														</Collapse>
-													</Fragment>
-												))
+																					disabled={child.isAlreadyAligned === true ? true : false}
+																				/>
+																			</ListItemIcon>
+																			<ListItemText>
+																				<UserInfo userInfo={child} chartProps={props} />
+																				{child.isExternal === true && (
+																					<Box
+																						className='search-user-close-icon'
+																						onClick={(e) => {
+																							removeChild(child);
+																						}}
+																					>
+																						<LinkDeleteIcon />
+																					</Box>
+																				)}
+																			</ListItemText>
+																		</ListItem>
+																	))}
+																</List>
+															</Collapse>
+														</Fragment>
+													) : (
+														<></>
+													)
+												)
 											) : (
 												<></>
 											)}
