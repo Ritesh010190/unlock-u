@@ -12,7 +12,7 @@ import { useTranslation } from 'react-i18next';
 import { DeleteIcon } from '../../../config/svg/CommonSvg';
 
 export const BulkUserUpload = (props) => {
-	const { uploadUser, handleDrawerClose, openDrawer, open, licenseDetails } = props;
+	const { uploadUser, handleDrawerClose, openDrawer, open, licenseDetails, getLicenseDetails } = props;
 	const { t } = useTranslation();
 	const preventDefault = (event) => event.preventDefault();
 	const { enqueueSnackbar } = useSnackbar();
@@ -100,6 +100,7 @@ export const BulkUserUpload = (props) => {
 							handleDrawerClose('', '');
 						}
 					}
+					getLicenseDetails();
 				} else {
 					const responseAPI = fileUploadDetails.messageList;
 					const keys = Object.keys(responseAPI);
