@@ -326,15 +326,13 @@ export const AddUser = (props) => {
 												}}
 												value={formData.emailId}
 												onChange={(e) => handleChange(e, 'emailId')}
-												error={
-													isFormSubmit &&
-													(formData.emailId === '' ||!isValidEmail(formData.emailId))
-												}
+												error={isFormSubmit && (formData.emailId === '' || !isValidEmail(formData.emailId))}
 												helperText={
-													isFormSubmit &&
-													formData.emailId !== '' &&
-													!isValidEmail(formData.emailId) ? t('emailInvalid'): 
-													  (isFormSubmit && formData.emailId === '' ? t('emailRequired'): '')
+													isFormSubmit && formData.emailId !== '' && !isValidEmail(formData.emailId)
+														? t('emailInvalid')
+														: isFormSubmit && formData.emailId === ''
+														? t('emailRequired')
+														: ''
 												}
 											/>
 											{/* {`${formData.addAdInviteUser}` == '1' && <label>{AdUserDomain}</label>} */}
