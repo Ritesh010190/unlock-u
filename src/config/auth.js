@@ -88,7 +88,7 @@ axios.interceptors.response.use(
 						return axios(originalRequest);
 					})
 					.catch((err) => {
-						//logoutUser();
+						logoutUser();
 						return Promise.reject(err);
 					});
 			}
@@ -113,7 +113,7 @@ axios.interceptors.response.use(
 					.catch((err) => {
 						processQueue(err, null);
 						reject(err);
-						//logoutUser();
+						logoutUser();
 					})
 					.finally(() => {
 						isRefreshing = false;
