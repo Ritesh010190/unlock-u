@@ -244,7 +244,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					} else {
 						cc.dueDate = formatDate(new Date(modalProps.data.date));
 					}
-				})
+				});
 				updateKeyAttrDetail('contributors', contri);
 				if (modalProps.data.type === 'startDate') {
 					updateKeyAttrDetail('startDate', formatDate(new Date(modalProps.data.date)));

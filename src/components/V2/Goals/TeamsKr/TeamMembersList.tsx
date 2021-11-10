@@ -171,13 +171,13 @@ export const TeamMembersList: React.FC<any> = (props) => {
 		let fullList = Object.assign([], completeOrgData);
 		let parentI = -1;
 		let childI = -1;
-		fullList.forEach((parent:any, parentIndex:any) => {
+		fullList.forEach((parent: any, parentIndex: any) => {
 			parentI = parentIndex;
-			if(childI === -1) {
+			if (childI === -1) {
 				childI = parent.children.findIndex((item: any) => item.id === user.id);
 			}
 		});
-		if(parentI !== -1 && childI !== -1){
+		if (parentI !== -1 && childI !== -1) {
 			fullList[parentI].children.splice(childI, 1);
 		}
 		setCompleteOrgData(fullList);
@@ -288,8 +288,8 @@ export const TeamMembersList: React.FC<any> = (props) => {
 									<Box className='teams-nested-list'>
 										<List component='div' disablePadding className='assigned-team-list'>
 											{treeNodesData != null && treeNodesData.length > 0 ? (
-												treeNodesData.map((item: any) => (
-													item.children.length > 0 ?
+												treeNodesData.map((item: any) =>
+													item.children.length > 0 ? (
 														<Fragment>
 															{item.id === 'external' ? (
 																<span className='external-user'>
@@ -308,9 +308,9 @@ export const TeamMembersList: React.FC<any> = (props) => {
 																				selectedTeamIds.length === 0
 																					? false
 																					: completeOrgData &&
-																					completeOrgData.length > 0 &&
-																					intermediateList.indexOf(item.id) !== -1 &&
-																					selectedParents.indexOf(item.id) === -1
+																					  completeOrgData.length > 0 &&
+																					  intermediateList.indexOf(item.id) !== -1 &&
+																					  selectedParents.indexOf(item.id) === -1
 																					? true
 																					: false
 																			}
@@ -357,9 +357,10 @@ export const TeamMembersList: React.FC<any> = (props) => {
 																</List>
 															</Collapse>
 														</Fragment>
-													:
+													) : (
 														<></>
-												))
+													)
+												)
 											) : (
 												<></>
 											)}
