@@ -232,6 +232,20 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				updateMetricDetails(target, modalProps.data, 2);
 			} else if (modalProps.type === 'updateDateForKR') {
 				setKRAttrDateError({ error: '', helperText: '', type: '' });
+				let contri: any[] = [];
+				if (goalDetail.actionType === 'editKR' && keyAttribute?.contributors?.length > 0) {
+					contri = keyAttribute?.contributors;
+				} else if (!Boolean(keyAttribute?.goalKeyId) && keyAttribute?.contributors?.length > 0) {
+					contri = keyAttribute?.contributors;
+				}
+				contri.map((cc: any) => {
+					if (modalProps.data.type === 'startDate') {
+						cc.startDate = formatDate(new Date(modalProps.data.date));
+					} else {
+						cc.dueDate = formatDate(new Date(modalProps.data.date));
+					}
+				})
+				updateKeyAttrDetail('contributors', contri);
 				if (modalProps.data.type === 'startDate') {
 					updateKeyAttrDetail('startDate', formatDate(new Date(modalProps.data.date)));
 				} else if (modalProps.data.type === 'dueDate') {
