@@ -169,8 +169,8 @@ export const TeamMembersList: React.FC<any> = (props) => {
 	};
 	const removeChild = (user: any) => {
 		let fullList = Object.assign([], completeOrgData);
-		let parentI = -1;
-		let childI = -1;
+		let parentI = -1; //parent index
+		let childI = -1; // child index
 		fullList.forEach((parent: any, parentIndex: any) => {
 			parentI = parentIndex;
 			if (childI === -1) {
