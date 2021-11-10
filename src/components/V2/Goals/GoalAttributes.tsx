@@ -6,6 +6,7 @@ import { GoalAttributeDetail } from './GoalAttributeDetail';
 import AlertDialog from '../../Common/Dialog';
 import { formatDate, getUserDetails, isModulePermission } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
+import { removeLocalStorageItem } from '../../../services/StorageService';
 
 interface GoalAttributeModalProps {
 	open: boolean;
@@ -273,7 +274,12 @@ export const GoalAttributes: React.FC<any> = (props) => {
 		setIsCoachValue(event.target.checked);
 		setUpdateModalProps(true);
 	};
+	const [showSubmitCallouts, setShowSubmitCallouts] = useState(false);
+	const [showPrevForSubmitCallouts, setShowPrevForSubmitCallouts] = useState(false);
 
+	const handlePrevForSubmit = () => {
+		setShowPrevForSubmitCallouts(true);
+	};
 	return (
 		<Fragment>
 			<OKRDrawer
@@ -313,15 +319,31 @@ export const GoalAttributes: React.FC<any> = (props) => {
 						setUpdateModalProps={setUpdateModalProps}
 						isCoachValue={isCoachValue}
 						setIsCoachValue={setIsCoachValue}
+						setShowSubmitCallouts={setShowSubmitCallouts}
+						showPrevForSubmitCallouts={showPrevForSubmitCallouts}
+						setShowPrevForSubmitCallouts={setShowPrevForSubmitCallouts}
 						{...props}
 					/>
 				}
 				moreButton={<></>}
-				handleDrawerClose={(event: any) => closeCalled(event)}
-				handleSaveClick={(event: any) => checkIfOwnerChanged(event)}
-				handleCancelClick={(event: any) => handleDrawerClose(event, 'close')}
+				handleDrawerClose={(event: any) => {
+					props.updateCalloutPanel('');
+					closeCalled(event);
+				}}
+				handleSaveClick={(event: any) => {
+					props.updateCalloutPanel('');
+					checkIfOwnerChanged(event);
+				}}
+				handleCancelClick={(event: any) => {
+					props.updateCalloutPanel('');
+					handleDrawerClose(event, 'close');
+				}}
 				hideDefaultButton={false}
 				isSaveButtonDisabled={isGoalAttributeUpdated()}
+				showSubmitCallouts={showSubmitCallouts}
+				setShowSubmitCallouts={setShowSubmitCallouts}
+				handlePrevForSubmit={handlePrevForSubmit}
+				activeOnboardingPanel={props.activeOnboardingPanel}
 			/>
 			{goalAttributeModalProps.open && (
 				<AlertDialog

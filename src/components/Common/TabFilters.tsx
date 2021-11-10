@@ -50,7 +50,7 @@ const TabsFilter: React.SFC<TabsFilterProps> = (props) => {
 					<OKRButton
 						className={`all-teams-btn ${showAll ? 'active' : ''}`}
 						text='All'
-						handleClick={() => handleFilterClick({}, {}, 'all')}
+						handleClick={() => handleFilterClick({}, '', 'all')}
 					/>
 				)}
 				{filters.map((item: any, index: number) => (

@@ -44,6 +44,16 @@ export const AssignContributors: React.FC<any> = (props) => {
 		setContributorDetails,
 		checkAlignStatus,
 		parentGoalTypeId,
+		setCallOut,
+		setAnchorElCallouts,
+		initialCallout,
+		setShowAssignKrDateCallouts,
+		showAssignKrDateCallouts,
+		setShowAssignKrTargetCallouts,
+		showAssignKrTargetCallouts,
+		setShowAssignKrTitleCallouts,
+		showAssignKrTitleCallouts,
+		calloutsData,
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
@@ -68,7 +78,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 		krAssignerMessage: '',
 		metricName: '',
 		currencyName: '',
-		objectiveName: objectiveDetail?.objectiveName,
+		objectiveName: actionType === 'editKR' ? okr.objectiveName : objectiveDetail?.objectiveName,
 		cycleId: getLocalStorageItem('currentCycleId') || 0,
 		year,
 	};
@@ -93,7 +103,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 	const [treeNodesData, setTreeNodesData] = React.useState<any>(null);
 	const [teamsLoading, setTeamsLoading] = useState<boolean>(true);
 	const [totalCount, setTotalCount] = useState<number>(0);
-	const [completeOrgData, setCompleteOrgData] = React.useState<any>([]);
+	const [completeOrgData, setCompleteOrgData] = React.useState<any[]>([]);
 	const [teamDetails, setTeamDetails] = useState<any>(null);
 	const [disabledNodes, setDisabledNodes] = React.useState<any>([]);
 
@@ -209,11 +219,13 @@ export const AssignContributors: React.FC<any> = (props) => {
 		if (data && data.teamEmployees) {
 			data.teamEmployees = data.teamEmployees.filter((element: any) => element.isExternal !== true);
 		}
+		let externalContributors: any[] = [];
 		contributorDetails.forEach((contributor: any) => {
 			if (data && data.teamEmployees && contributor.isExternal === true) {
-				data.teamEmployees.push(prepareTreeChild(data, contributor));
-				selVal.push(data.organisationId + '_' + contributor.employeeId);
-				nodesData[data.organisationId + '_' + contributor.employeeId] = contributor;
+				externalContributors.push(prepareTreeChild(data, contributor));
+				//data.teamEmployees.push(prepareTreeChild(data, contributor));
+				selVal.push('external_' + contributor.employeeId);
+				nodesData['external_' + contributor.employeeId] = contributor;
 			} else {
 				if (contributor.isTeamSelected === true) {
 					selValParent.push(contributor.teamId);
@@ -229,6 +241,19 @@ export const AssignContributors: React.FC<any> = (props) => {
 			actionType === 'editKR' ? okr.startDate : objectiveStartDate
 		);
 		data = [data];
+		if (externalContributors.length > 0) {
+			data.push({
+				id: 'external',
+				organisationId: 'external',
+				organisationName: '',
+				membersCount: 0,
+				backGroundColorCode: '',
+				colorCode: '',
+				teamEmployees: externalContributors,
+				parentName: '',
+				imagePath: '',
+			});
+		}
 		let ownerId = 0;
 		if (actionType === 'editKR' && okr?.goalTypeId) {
 			ownerId = okr.owner;
@@ -295,7 +320,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 						colorCode: childData.colorCode,
 						canHaveForm: true,
 						isParent: false,
-						parentID: orgData.organisationId,
+						parentID: childData.organisationId,
 						hasForm: isExists,
 						teamId: orgData.organisationId,
 						startDate: startDate,
@@ -335,7 +360,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 					tCount++;
 				}
 			});
-			teamObj.membersCount = tCount;
+			//teamObj.membersCount = tCount;
 			teamObj.children = childrenData;
 			completeOrgData.push(teamObj);
 		});
@@ -492,12 +517,16 @@ export const AssignContributors: React.FC<any> = (props) => {
 	};
 
 	const onHandleCancelClick = (_event: any) => {
+		setAnchorElCallouts && setAnchorElCallouts(null);
+		setCallOut && setCallOut(initialCallout);
 		setHideDefaultButton(false);
 		setIsButtonDisable(false);
 		setSelectedContributorDetails(contributorObject);
 	};
 
 	const onSaveContributorDetailClick = (_event: any, contributorDetail: any) => {
+		setAnchorElCallouts && setAnchorElCallouts(null);
+		setCallOut && setCallOut(initialCallout);
 		if (Boolean(selectedContributorDetails)) {
 			const isExist =
 				contributorDetails && contributorDetails.length
@@ -835,6 +864,16 @@ export const AssignContributors: React.FC<any> = (props) => {
 				onSaveContributorDetailClick={onSaveContributorDetailClick}
 				dueCycle={okr?.dueCycle}
 				userAligned={userAligned}
+				setCallOut={setCallOut}
+				setAnchorElCallouts={setAnchorElCallouts}
+				initialCallout={initialCallout}
+				showAssignKrDateCallouts={showAssignKrDateCallouts}
+				setShowAssignKrDateCallouts={setShowAssignKrDateCallouts}
+				setShowAssignKrTargetCallouts={setShowAssignKrTargetCallouts}
+				showAssignKrTargetCallouts={showAssignKrTargetCallouts}
+				showAssignKrTitleCallouts={showAssignKrTitleCallouts}
+				setShowAssignKrTitleCallouts={setShowAssignKrTitleCallouts}
+				calloutsData={calloutsData}
 			/>
 
 			{addContributorOpen ? (
@@ -869,6 +908,10 @@ export const AssignContributors: React.FC<any> = (props) => {
 					hideBackButton={true}
 					handleCancel={onHandleCancelClick}
 					goalTypeId={goalTypeId}
+					setCallOut={setCallOut}
+					setAnchorElCallouts={setAnchorElCallouts}
+					initialCallout={initialCallout}
+					calloutsData={calloutsData}
 				/>
 			) : (
 				<></>
@@ -894,6 +937,10 @@ export const AssignContributors: React.FC<any> = (props) => {
 					updateKeyAttrDetail={updateKeyAttrDetail}
 					setIsContributorUpdated={() => {}}
 					dueCycle={okr?.dueCycle}
+					setCallOut={setCallOut}
+					setAnchorElCallouts={setAnchorElCallouts}
+					initialCallout={initialCallout}
+					calloutsData={calloutsData}
 				/>
 			)}
 

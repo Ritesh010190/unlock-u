@@ -1,4 +1,4 @@
-import React, { useState, useEffect, Fragment } from 'react';
+import React, { useState, useEffect, Fragment, useRef } from 'react';
 import {
 	Box,
 	FormLabel,
@@ -44,6 +44,10 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 		defaultKRDashboardDateError,
 		setAssignmentTypeId,
 		goalTypeId,
+		setCallOut,
+		setAnchorElCallouts,
+		initialCallout,
+		calloutsData,
 	} = props;
 	const defaultKRDateError = { error: '', helperText: '', type: '' };
 	const [openCalender, setOpenCalender] = useState<Boolean>(false);
@@ -467,6 +471,19 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 
 		return false;
 	};
+	//callouts
+	const krAssignType: any = useRef();
+	useEffect(() => {
+		if (type === 2 && contributorDetail && contributorDetail.length && krContributorDetail?.goalTypeId != 1) {
+			setTimeout(() => {
+				setAnchorElCallouts && setAnchorElCallouts(krAssignType.current);
+				setCallOut && setCallOut(calloutsData[10]);
+			}, 800);
+		} else {
+			setAnchorElCallouts && setAnchorElCallouts(null);
+			setCallOut && setCallOut(initialCallout);
+		}
+	}, [contributorDetail && contributorDetail.length]);
 	const getBecomeAContributor = () => {
 		return (
 			<Box className='kr-assign-contributor-attr'>
@@ -491,7 +508,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 						</Box>
 					)}
 					{krContributorDetail?.goalTypeId != 1 && (
-						<Box className='kr-field-row kr-assign-type'>
+						<Box className='kr-field-row kr-assign-type' {...({ ref: krAssignType } as any)}>
 							<FormLabel component='legend'>{t('KRAssignmentType')}</FormLabel>
 							{krAssignmentTypes && krAssignmentTypes.length ? (
 								<ButtonGroup

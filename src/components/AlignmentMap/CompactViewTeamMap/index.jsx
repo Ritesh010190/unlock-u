@@ -21,18 +21,15 @@ import { DataManager } from '@syncfusion/ej2-data';
 import { MenuComponent } from '@syncfusion/ej2-react-navigations';
 import { ToolbarComponent } from '@syncfusion/ej2-react-navigations';
 import ObjectiveCard from '../AlignmentListing/ObjectiveCard';
-import KrResultItemCard from '../AlignmentListing/KrResultItemCard';
+import StandaloneCard from '../AlignmentListing/StandaloneCard';
 import { DiagramLayoutHelper } from '../DiagramHelper/diagram-layout-helper';
 import { DiagramSelectionHelper } from '../DiagramHelper/diagram-selection-helper';
 import { DiagramOkrHelper } from '../DiagramHelper/diagram-okr-helper';
-import { DiagramJsonHelper } from '../DiagramHelper/diagram-json-helper';
-// import CompactStandaloneCard from '../AlignmentListing/CompactStandaloneCard';
-import StandaloneCard from '../AlignmentListing/StandaloneCard';
+import { DiagramJsonHelper, TemplateType } from '../DiagramHelper/diagram-json-helper';
 import DiagramOverview from '../DiagramHelper/diagram-overview-component';
+import { DiagramHelperUtil, MapTypes, MapViews } from '../DiagramHelper/diagram-helper-util';
+import { getUserDetails } from '../../../config/utils';
 
-import { AnimatedIcon } from '../../Common/AnimatedIcon';
-import AlignmentImage from '../../../images/alignment-bg.svg';
-import { DiagramHelperUtil, MapTypes } from '../DiagramHelper/diagram-helper-util';
 let diagramInstance;
 let template;
 let diagramTimer;
@@ -42,21 +39,25 @@ let diagramOkrHelper;
 let alignmentData = [];
 let ref_overview;
 let diagramRendered = false;
+let scaleValue;
+let userDetail;
+let setStateList = [];
 let previouseActiveNode = null;
+let mapView = MapViews.Team;
+
 export default class CompactViewTeamMap extends SampleBase {
 	constructor(props) {
 		super(props);
-		// const { alignResult } = this.props;
-		// const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
 		diagramRendered = false;
 		this.state = {
 			overviewProps: { diagramId: 'diagram' },
 		};
+		userDetail = getUserDetails();
 		template = this.diagramTemplate.bind(this);
-		DiagramHelperUtil.MapType = MapTypes.CompactViewTeam;
+		DiagramHelperUtil.MapType = MapTypes.CompactViewTeamMap;
 		diagramLayoutHelper = new DiagramLayoutHelper();
 		diagramSelectionHelper = new DiagramSelectionHelper();
-		diagramOkrHelper = new DiagramOkrHelper();
+		diagramOkrHelper = new DiagramOkrHelper(userDetail);
 		ref_overview = React.createRef();
 	}
 
@@ -186,6 +187,42 @@ export default class CompactViewTeamMap extends SampleBase {
 	}
 
 	shouldComponentUpdate(nextProps, nextState) {
+		// if (nextProps.tabFilter !== this.props.tabFilter) {
+		// 	let nodes = diagramLayoutHelper.GetJsonNodes(diagramInstance);
+		// 	this.setMapType(nextProps.tabFilter);
+		// 	if (this.props.tabFilter == 'relaxed') {
+		// 		diagramSelectionHelper.SetHelpers(diagramInstance, diagramLayoutHelper, diagramOkrHelper);
+		// 		diagramSelectionHelper.RemoveAllSelection();
+		// 		diagramSelectionHelper.RemoveVirualLink();
+		// 	}
+		// 	DiagramHelperUtil.TimerStart('new bind');
+		// 	for (let i = 0; i < nodes.length; i++) {
+		// 		let n = nodes[i];
+		// 		updateSizeOnTabSwitch(n, diagramInstance);
+		// 		let nodeSetState = setStateList.pop();
+		// 		if (nodeSetState) {
+		// 			nodeSetState(nextProps.tabFilter);
+		// 		}
+		// 	}
+		// 	while (setStateList && setStateList.length > 0) {
+		// 		let nodeSetState = setStateList.pop();
+		// 		if (nodeSetState) {
+		// 			nodeSetState(nextProps.tabFilter);
+		// 		}
+		// 	}
+
+		// 	DiagramHelperUtil.TimerEnd('new bind');
+
+		// 	DiagramHelperUtil.TimerStart('new bind layout');
+		// 	diagramLayoutHelper.DoCustomOkrLayout(diagramInstance, diagramOkrHelper, false);
+		// 	DiagramHelperUtil.TimerEnd('new bind layout end');
+
+		// 	DiagramHelperUtil.TimerStart('new bind dia ins start');
+		// 	DiagramHelperUtil.RefreshDiagram(diagramInstance);
+		// 	DiagramHelperUtil.TimerEnd('new bind dia ins  end');
+		// 	this.updateOverview();
+		// 	return false;
+		// }
 		// console.log('update', nextProps.alignmentMapAction, this.props.alignmentMapAction);
 		if (
 			diagramInstance &&
@@ -244,6 +281,7 @@ export default class CompactViewTeamMap extends SampleBase {
 				break;
 			case 'Reset':
 				diagramInstance.reset();
+				diagramSelectionHelper.RemoveAllSelection();
 				this.layoutDiagram();
 				break;
 			case 'ToggleExpand':
@@ -374,13 +412,13 @@ export default class CompactViewTeamMap extends SampleBase {
 				helperNode = diagramInstance.nodes.find((n) => n.id === krNodeId + '_srcNode_link_helper');
 				if (helperNode && helperNode.annotations && helperNode.annotations.length > 0) {
 					helperNode.annotations[0].content = diagramSelectionHelper.GetKrSelectionText(krItems[i], 'source');
-					diagramInstance.dataBind();
+					DiagramHelperUtil.RefreshUI(helperNode);
 					diagramSelectionHelper.AddSelectionStyleToKr(krItems[i]);
 				}
 				helperNode = diagramInstance.nodes.find((n) => n.id === krNodeId + '_targetNode_link_helper');
 				if (helperNode && helperNode.annotations && helperNode.annotations.length > 0) {
 					helperNode.annotations[0].content = diagramSelectionHelper.GetKrSelectionText(krItems[i], 'target');
-					diagramInstance.dataBind();
+					DiagramHelperUtil.RefreshUI(helperNode);
 					diagramSelectionHelper.AddSelectionStyleToKr(krItems[i]);
 				}
 			}
@@ -405,6 +443,8 @@ export default class CompactViewTeamMap extends SampleBase {
 	diagramTemplate(node) {
 		if (node.data) {
 			if (node.data.objectiveType === 2) {
+				const [tabFilter, setTabFiter] = React.useState(this.props.tabFilter);
+				setStateList.push(setTabFiter);
 				const [nodeObj, setOkrData] = React.useState(node);
 				this.setReactProps(node.data.diagramParentNodeId, 'setOkrData', setOkrData);
 				return (
@@ -419,6 +459,7 @@ export default class CompactViewTeamMap extends SampleBase {
 						showEditLoader={this.props.showEditLoader}
 						isLocked={this.props.isLocked}
 						diagramInstance={diagramInstance}
+						tabFilter={tabFilter}
 					/>
 				);
 			}
@@ -448,49 +489,16 @@ export default class CompactViewTeamMap extends SampleBase {
 					);
 				}
 			}
-			if (node.data.krItemId && node.id.indexOf('krResItem') >= 0) {
-				const [nodeObj, setKrData] = React.useState(node);
-				this.setReactProps(node.data.diagramParentNodeId, 'setKrData', setKrData);
-				return (
-					<KrResultItemCard
-						{...this.props}
-						data={nodeObj}
-						krItemId={node.data.krItemId}
-						userDetail={this.props.userDetail}
-						handleDeleteOkr={this.props.handleDeleteOkr}
-						setModalProps={this.props.setModalProps}
-						updateProgress={this.props.updateProgress}
-						showEditLoader={this.props.showEditLoader}
-						showAddGoalForm={this.props.showAddGoalForm}
-						showAddGoal={this.props.showAddGoal}
-						durationCycleDetail={this.props.durationCycleDetail}
-						currentCycleEndDate={this.props.currentCycleEndDate}
-						currentCycleId={this.props.currentCycleId}
-						year={this.props.year}
-						t={this.props.t}
-						fetchOkr={this.props.fetchOkr}
-						setGoalDetail={this.props.setGoalDetail}
-						setIsGoalCreated={this.props.setIsGoalCreated}
-						saveAndEditObjectiveAndKr={this.props.saveAndEditObjectiveAndKr}
-						setFormSubmit={this.props.setFormSubmit}
-						formSubmit={this.props.formSubmit}
-						isGoalCreated={this.props.isGoalCreated}
-						keyDetailObject={this.props.keyDetailObject}
-						goalDetailObject={this.props.goalDetailObject}
-						diagramInstance={diagramInstance}
-						// showApiMsgs={showApiMsgs}
-						// isTabChanged={isTabChanged}
-						// setIsTabChanged={setIsTabChanged}
-						// addObjectiveCallback={addObjectiveCallback}
-					/>
-				);
-			}
-			if (node.id.indexOf('okrItem') >= 0) {
+			if (node.data.templateType == TemplateType.Okr) {
+				const [tabFilter, setTabFiter] = React.useState(this.props.tabFilter);
+				setStateList.push(setTabFiter);
 				const [nodeObj, setOkrData] = React.useState(node);
-				this.setReactProps(node.id.substring(0, node.id.indexOf('_')), 'setOkrData', setOkrData);
+				this.setReactProps(node.id, 'setOkrData', setOkrData);
 				return (
 					<ObjectiveCard
 						{...this.props}
+						setCount={this.props.setCount}
+						tabFilter={tabFilter}
 						data={nodeObj}
 						userDetail={this.props.userDetail}
 						handleDeleteOkr={this.props.handleDeleteOkr}
@@ -514,11 +522,8 @@ export default class CompactViewTeamMap extends SampleBase {
 						keyDetailObject={this.props.keyDetailObject}
 						goalDetailObject={this.props.goalDetailObject}
 						isLocked={this.props.isLocked}
+						scaleValue={scaleValue}
 						diagramInstance={diagramInstance}
-						// showApiMsgs={showApiMsgs}
-						// isTabChanged={isTabChanged}
-						// setIsTabChanged={setIsTabChanged}
-						// addObjectiveCallback={addObjectiveCallback}
 					/>
 				);
 			}
@@ -538,28 +543,19 @@ export default class CompactViewTeamMap extends SampleBase {
 	}
 	onAfterDiagramCreated() {
 		if (diagramInstance && diagramInstance.nodes) {
-			diagramInstance.layout.type = null;
+			diagramInstance.layout.type = 'None';
 			diagramSelectionHelper.DoReverseConnection(diagramInstance);
-			diagramOkrHelper.CreateOkrNodes(diagramInstance);
+			diagramOkrHelper.CreateOkrNodes(diagramInstance, diagramSelectionHelper);
 			this.layoutDiagram();
-			let nodes = diagramLayoutHelper.GetJsonNodes(diagramInstance);
-			for (let i = 0; i < nodes.length; i++) {
-				let n = nodes[i];
-				n.style.strokeColor = '#9CD3FF';
-				n.style.fill = 'white';
-			}
-			diagramInstance.reset();
-			diagramLayoutHelper.FocusMyOkrs(diagramInstance);
-			diagramInstance.dataBind();
-			//console.log('Dynamic creation done');
+			DiagramHelperUtil.RefreshDiagram(diagramInstance);
 		}
 	}
 	layoutDiagram() {
 		if (diagramInstance) {
 			diagramSelectionHelper.HideExceptMyOkrs(diagramInstance);
-			diagramLayoutHelper.FocusMyOkrs(diagramInstance);
 			diagramOkrHelper['ref_overview'] = ref_overview;
-			diagramLayoutHelper.DoCustomOkrLayout(diagramInstance, diagramOkrHelper);
+			diagramLayoutHelper.DoCustomOkrLayout(diagramInstance, diagramOkrHelper, true);
+			diagramLayoutHelper.FocusMyOkrs(diagramInstance);
 			//this.updateOverview();
 		}
 	}
@@ -572,8 +568,13 @@ export default class CompactViewTeamMap extends SampleBase {
 			wText.style.display = isShow ? '' : 'none';
 		}
 	}
+	setMapType(tabFilter) {
+		tabFilter = tabFilter ? tabFilter : this.props.tabFilter;
+		DiagramHelperUtil.SetMapType(tabFilter, mapView);
+		diagramOkrHelper.Reset();
+	}
 	render() {
-		DiagramHelperUtil.MapType = MapTypes.CompactViewTeam;
+		this.setMapType();
 		const { teamResult } = this.props;
 		this.setDiagramTimer();
 		if (teamResult.length <= 0) {
@@ -686,6 +687,17 @@ export default class CompactViewTeamMap extends SampleBase {
 							getConnectorDefaults={(connector, diagram) => {
 								return connectorDefaults(connector, diagram);
 							}}
+							pageSettings={{
+								// Sets the PageOrientation for the diagram to page
+								orientation: 'Landscape',
+								// Sets the Page Break for diagram
+								showPageBreaks: false,
+								// Defines the background color and image  of diagram
+								background: {
+									color: 'none',
+								},
+								scrollLimit: 'Infinity',
+							}}
 							scrollChange={() => {
 								if (ref_overview && ref_overview.current && !ref_overview.current.state.dragging) {
 									this.updateOverview();
@@ -703,11 +715,11 @@ export default class CompactViewTeamMap extends SampleBase {
 	}
 }
 
-//sets default value for Node.
 function nodeDefaults(obj, diagram) {
 	obj.constraints = NodeConstraints.Default & ~NodeConstraints.Select;
 	if (!diagramSelectionHelper.IsSelectionHelper(obj)) {
-		//obj.visible = false;
+		obj.visible = false;
+		obj.data.templateType = TemplateType.Okr;
 		obj.style = {
 			fill: 'none',
 			strokeColor: 'none',
@@ -715,9 +727,14 @@ function nodeDefaults(obj, diagram) {
 			color: 'white',
 		};
 		obj.shape = {
+			type: 'HTML',
 			cornerRadius: 6,
 		};
 		obj.width = 500;
+		if (DiagramHelperUtil.MapType === MapTypes.UltraCompactViewOkr) {
+			obj.width = 300;
+		}
+		obj.data.width = obj.width;
 		if (obj.data.objectiveType === 2) {
 			if (obj.data.krUniqueId) {
 				obj.id = 'sta-' + obj.data.krUniqueId;
@@ -725,8 +742,13 @@ function nodeDefaults(obj, diagram) {
 				obj.id = 'sta-' + obj.data.objectiveUniqueId;
 			}
 		}
-		obj.height = diagramOkrHelper.GetOkrHeight(obj);
-		obj.ports = [diagramOkrHelper.getLeftPort(obj), diagramOkrHelper.getRightPort(obj)];
+		obj.height = obj.data.height = diagramOkrHelper.GetOkrHeight(obj);
+		obj.ports = [
+			diagramOkrHelper.getLeftPort(obj),
+			diagramOkrHelper.getRightPort(obj),
+			diagramOkrHelper.getVLeftPort(obj),
+			diagramOkrHelper.getVRightPort(obj),
+		];
 	}
 	return obj;
 }
@@ -747,24 +769,8 @@ function connectorDefaults(connector, diagram) {
 			strokeColor: '#5B708B',
 			strokeWidth: 3,
 		};
+		//connector.targetPadding = 10;
 		return connector;
-	}
-}
-function ToggleButton() {
-	let element = document.querySelectorAll("[aria-label^='Map']");
-	let x = document.getElementById('overview-panel');
-	if (x.style.visibility === 'hidden') {
-		x.style.visibility = 'visible';
-		x.style.opacity = 1;
-		element.forEach(function (tile) {
-			tile.classList.add('active');
-		});
-	} else {
-		x.style.visibility = 'hidden';
-		x.style.opacity = 0;
-		element.forEach(function (tile) {
-			tile.classList.remove('active');
-		});
 	}
 }
 function expandAll(isOnLoad = false) {
@@ -783,30 +789,20 @@ function expandAll(isOnLoad = false) {
 	}
 	// }
 }
-/* function onAfterDiagramCreated() {
-	if (diagramInstance && diagramInstance.nodes) {
-		diagramInstance.layout.type = null;
-		diagramSelectionHelper.DoReverseConnection(diagramInstance);
-		diagramOkrHelper.CreateOkrNodes(diagramInstance);
-		layoutDiagram();
-		let nodes = diagramLayoutHelper.GetJsonNodes(diagramInstance);
-		for (let i = 0; i < nodes.length; i++) {
-			let n = nodes[i];
-			n.style.strokeColor = '#9CD3FF';
-			n.style.fill = 'white';
-		}
-		diagramInstance.reset();
-		diagramLayoutHelper.FocusMyOkrs(diagramInstance);
-		diagramInstance.dataBind();
-		console.log('Dynamic creation done');
+function ToggleButton() {
+	let element = document.querySelectorAll("[aria-label^='Map']");
+	let x = document.getElementById('overview-panel');
+	if (x.style.visibility === 'hidden') {
+		x.style.visibility = 'visible';
+		x.style.opacity = 1;
+		element.forEach(function (tile) {
+			tile.classList.add('active');
+		});
+	} else {
+		x.style.visibility = 'hidden';
+		x.style.opacity = 0;
+		element.forEach(function (tile) {
+			tile.classList.remove('active');
+		});
 	}
 }
-function layoutDiagram() {
-	if (diagramInstance) {
-		diagramSelectionHelper.HideExceptMyOkrs(diagramInstance);
-		diagramLayoutHelper.FocusMyOkrs(diagramInstance);
-		diagramLayoutHelper.DoCustomOkrLayout(diagramInstance, diagramOkrHelper);
-	}
-}
-}
-*/

@@ -81,7 +81,13 @@ import {
 	viewPersonalFeedback,
 } from '../../action/personalFeedback';
 import { fetchNotification } from '../../action/notification';
-import { getOnboarding, updateOnboarding, updateOnboardingCount, getOnboardingCount } from '../../action/onboarding';
+import {
+	getOnboarding,
+	updateOnboarding,
+	updateOnboardingCount,
+	getOnboardingCount,
+	updateCalloutPanel,
+} from '../../action/onboarding';
 
 import { fetchDirectsReportsMap, resetAlignment } from '../../action/alignment';
 
@@ -128,6 +134,7 @@ const mapStateToProps = (state) => {
 		onboardingStatus: state.onboardingReducer.onboardingStatus,
 		onboardingResult: state.onboardingReducer.onboardingResult,
 		onboardingCount: state.onboardingReducer.onboardingCount,
+		activeOnboardingPanel: state.onboardingReducer.activeOnboardingPanel,
 		dashboardCurrentTab: state.commonReducer.dashboardCurrentTab,
 	};
 };
@@ -212,6 +219,7 @@ const mapDispatchToProps = (dispatch) =>
 			updateOnboarding,
 			updateOnboardingCount,
 			getOnboardingCount,
+			updateCalloutPanel,
 			updateObjetciveDueDate,
 		},
 		dispatch

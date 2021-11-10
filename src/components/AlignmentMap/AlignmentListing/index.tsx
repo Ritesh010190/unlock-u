@@ -371,7 +371,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 			<Box className='tabpanel-inner'>
 				{tabValue === 0 ? (
 					<Fragment>
-						{tabFilter === 'relaxed' ? (
+						{tabFilter === 'relaxed' || tabFilter === 'compact' || tabFilter == 'ultracompact' ? (
 							<Box className='relaxed-tab'>
 								{alignStatus === 'success' && alignResult && alignResult.length > 0 ? (
 									<RelaxedMap
@@ -447,117 +447,64 @@ export const AlignmentListing: React.FC<any> = (props) => {
 									<></>
 								)}
 							</Box>
-						) : tabFilter === 'compact' ? (
-							<Box className='relaxed-tab'>
-								{alignStatus === 'success' && alignResult && alignResult.length > 0 ? (
-									<CompactViewOKRMap
-										{...props}
-										userDetail={userDetail}
-										tabValue={tabValue}
-										tabFilter={tabFilter}
-										handleDeleteOkr={handleDeleteOkr}
-										updateProgress={updateProgress}
-										showEditLoader={showEditLoader}
-										setGoalDetail={setGoalDetail}
-										goalDetail={goalDetail}
-										setDataUpdated={setDataUpdated}
-										goalDetailObject={goalDetailObject}
-									/>
-								) : alignStatus === 'pending' ? (
-									<Box className='welcome-content'>
-										<Box textAlign='center'>
-											<Typography>{t('loading')}</Typography>
-										</Box>
-									</Box>
-								) : alignStatus === 'success' ? (
-									<Fragment>
-										{alignmentFilterData.length > 0 ? (
-											<Box display='flex' justifyContent='center'>
-												<Box className='no-record-message' textAlign='center'>
-													<Typography variant='h2' component='h2'>
-														{t('CommonOOPS')}
-													</Typography>
-													<Typography variant='h3'>{t('allDone')}</Typography>
-													<Typography>{t('noOkr')}</Typography>
-													<img width='440' alt={t('globalSearchNoRecord')} src={noRecordFound} />
-												</Box>
-											</Box>
-										) : (
-											<Box className='welcome-content'>
-												<Box textAlign='center'>
-													<AnimatedIcon
-														className=''
-														width='519'
-														type='image/svg+xml'
-														alt='WelcomeImage'
-														imagePath={AlignmentImage}
-													/>
-													<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
-													<Typography>{t('myGoalNoDataMsg2')}</Typography>
-												</Box>
-											</Box>
-										)}
-									</Fragment>
-								) : (
-									<></>
-								)}
-							</Box>
-						) : tabFilter === 'ultracompact' ? (
-							<Box className='relaxed-tab'>
-								{alignStatus === 'success' && alignResult && alignResult.length > 0 ? (
-									<UltraCompactViewOKRMap
-										{...props}
-										userDetail={userDetail}
-										tabValue={tabValue}
-										tabFilter={tabFilter}
-										handleDeleteOkr={handleDeleteOkr}
-										updateProgress={updateProgress}
-										showEditLoader={showEditLoader}
-										setGoalDetail={setGoalDetail}
-										goalDetail={goalDetail}
-										setDataUpdated={setDataUpdated}
-										goalDetailObject={goalDetailObject}
-									/>
-								) : alignStatus === 'pending' ? (
-									<Box className='welcome-content'>
-										<Box textAlign='center'>
-											<Typography>{t('loading')}</Typography>
-										</Box>
-									</Box>
-								) : alignStatus === 'success' ? (
-									<Fragment>
-										{alignmentFilterData.length > 0 ? (
-											<Box display='flex' justifyContent='center'>
-												<Box className='no-record-message' textAlign='center'>
-													<Typography variant='h2' component='h2'>
-														{t('CommonOOPS')}
-													</Typography>
-													<Typography variant='h3'>{t('allDone')}</Typography>
-													<Typography>{t('noOkr')}</Typography>
-													<img width='440' alt={t('globalSearchNoRecord')} src={noRecordFound} />
-												</Box>
-											</Box>
-										) : (
-											<Box className='welcome-content'>
-												<Box textAlign='center'>
-													<AnimatedIcon
-														className=''
-														width='519'
-														type='image/svg+xml'
-														alt='WelcomeImage'
-														imagePath={AlignmentImage}
-													/>
-													<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
-													<Typography>{t('myGoalNoDataMsg2')}</Typography>
-												</Box>
-											</Box>
-										)}
-									</Fragment>
-								) : (
-									<></>
-								)}
-							</Box>
-						) : tabFilter === 'peoplerelaxed' ? (
+						) : // : tabFilter === 'ultracompact' ? (
+						// 	<Box className='relaxed-tab'>
+						// 		{alignStatus === 'success' && alignResult && alignResult.length > 0 ? (
+						// 			<UltraCompactViewOKRMap
+						// 				{...props}
+						// 				userDetail={userDetail}
+						// 				tabValue={tabValue}
+						// 				tabFilter={tabFilter}
+						// 				handleDeleteOkr={handleDeleteOkr}
+						// 				updateProgress={updateProgress}
+						// 				showEditLoader={showEditLoader}
+						// 				setGoalDetail={setGoalDetail}
+						// 				goalDetail={goalDetail}
+						// 				setDataUpdated={setDataUpdated}
+						// 				goalDetailObject={goalDetailObject}
+						// 			/>
+						// 		) : alignStatus === 'pending' ? (
+						// 			<Box className='welcome-content'>
+						// 				<Box textAlign='center'>
+						// 					<Typography>{t('loading')}</Typography>
+						// 				</Box>
+						// 			</Box>
+						// 		) : alignStatus === 'success' ? (
+						// 			<Fragment>
+						// 				{alignmentFilterData.length > 0 ? (
+						// 					<Box display='flex' justifyContent='center'>
+						// 						<Box className='no-record-message' textAlign='center'>
+						// 							<Typography variant='h2' component='h2'>
+						// 								{t('CommonOOPS')}
+						// 							</Typography>
+						// 							<Typography variant='h3'>{t('allDone')}</Typography>
+						// 							<Typography>{t('noOkr')}</Typography>
+						// 							<img width='440' alt={t('globalSearchNoRecord')} src={noRecordFound} />
+						// 						</Box>
+						// 					</Box>
+						// 				) : (
+						// 					<Box className='welcome-content'>
+						// 						<Box textAlign='center'>
+						// 							<AnimatedIcon
+						// 								className=''
+						// 								width='519'
+						// 								type='image/svg+xml'
+						// 								alt='WelcomeImage'
+						// 								imagePath={AlignmentImage}
+						// 							/>
+						// 							<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
+						// 							<Typography>{t('myGoalNoDataMsg2')}</Typography>
+						// 						</Box>
+						// 					</Box>
+						// 				)}
+						// 			</Fragment>
+						// 		) : (
+						// 			<></>
+						// 		)}
+						// 	</Box>
+						// )
+
+						tabFilter === 'peoplerelaxed' ? (
 							<Box className='people-relexed-tab'>
 								{peopleStatus === 'success' && peopleResult && peopleResult.length > 0 ? (
 									<>

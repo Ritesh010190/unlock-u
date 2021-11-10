@@ -154,11 +154,17 @@ export const OkrListing: React.FC<any> = (props) => {
 	const [tabButtonFilter, setTabButtonFilter] = useState<String>('');
 	const [isListOkrResult, setIsListOkrResult] = useState<boolean>(false);
 	const [lastProgressUpdate, setLastProgressUpdate] = useState<any>({});
+	const [directReportFilter, setDirectReportFilter] = useState<any>('');
 	const [currentEditedObjective, setCurrentEditedObjective] = useState<any>({
 		okr: null,
 		kr: null,
 		type: null,
 		updatedDescription: null,
+	});
+	const [nextObjectToEdit, setNextEditedObjective] = useState<any>({
+		okr: null,
+		kr: null,
+		type: null,
 	});
 
 	useEffect(() => {
@@ -250,7 +256,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		}
 	};
 
-	const handleListAction = (e: any, goal: any, keyData: any, type: any) => {
+	const enableEdit = (goal: any, keyData: any, type: any) => {
 		if (type === 1) {
 			const updatedList = myGoalList.map((item: any) => {
 				item.edit = false;
@@ -294,6 +300,20 @@ export const OkrListing: React.FC<any> = (props) => {
 			});
 			setMyGoalList(updatedList);
 		}
+	};
+
+	const handleListAction = (e: any, goal: any, keyData: any, type: any) => {
+		let editMode = myGoalList.filter((okr: any) => okr.edit || okr.myGoalsDetails.some((kr: any) => kr.edit));
+		if (editMode.length) {
+			setNextEditedObjective({
+				okr: goal,
+				kr: keyData,
+				type,
+			});
+			return false;
+		}
+
+		enableEdit(goal, keyData, type);
 	};
 
 	const handleKREndOfMonthDateSelection = (details: DurationCycleDetailProps) => {
@@ -528,6 +548,10 @@ export const OkrListing: React.FC<any> = (props) => {
 					});
 				}
 			} else if (modalProps.type === 'unsavedGoalDescription') {
+				// call here
+				if (nextObjectToEdit.okr || nextObjectToEdit.kr) {
+					enableEdit(nextObjectToEdit.okr, nextObjectToEdit.kr, nextObjectToEdit.type);
+				}
 				setModalProps({ open: false, type: '', message: '', module: '' });
 			}
 		} else if (type === 2) {
@@ -888,6 +912,15 @@ export const OkrListing: React.FC<any> = (props) => {
 				message: t('unSavedItemAlert'),
 				module: 'user',
 			});
+			setNextEditedObjective({
+				okr: null,
+				kr: null,
+				type: null,
+			});
+		}
+		if (nextObjectToEdit.okr || nextObjectToEdit.kr) {
+			enableEdit(nextObjectToEdit.okr, nextObjectToEdit.kr, nextObjectToEdit.type);
+			// return;
 		}
 		if (type === 1) {
 			const updatedList = myGoalList.map((item: any) => {
@@ -1114,9 +1147,10 @@ export const OkrListing: React.FC<any> = (props) => {
 	const getListing = () => {
 		return (
 			<>
-				{props.listOkrResult &&
-				props.listOkrResult.myGoalOkrResponses &&
-				props.listOkrResult.myGoalOkrResponses.length > 0 ? (
+				{(props.listOkrResult &&
+					props.listOkrResult.myGoalOkrResponses &&
+					props.listOkrResult.myGoalOkrResponses.length > 0) ||
+				(showArchiveList && myArchiveGoalList && myArchiveGoalList.length > 0) ? (
 					<Fragment>
 						{showArchiveList && myArchiveGoalList.length > 0
 							? getListHeader()
@@ -1731,6 +1765,14 @@ export const OkrListing: React.FC<any> = (props) => {
 		});
 	};
 
+	useEffect(() => {
+		if (showArchiveList) {
+			setOkrType('0');
+		} else {
+			setOkrType('1');
+		}
+	}, [showArchiveList]);
+
 	const handleOkrTypeChange = (event: any) => {
 		setTabValue(0);
 		setOkrType(event.target.value);
@@ -1748,10 +1790,16 @@ export const OkrListing: React.FC<any> = (props) => {
 	useEffect(() => {
 		if (tabValue === 0) {
 			setTabButtonFilter('okrView');
+		} else if (tabValue === 1) {
+			setTabButtonFilter('teamView');
 		} else {
-			setTabButtonFilter('');
+			setTabButtonFilter('directReport');
 		}
 	}, [tabValue]);
+
+	const addDirectReportSortBy = (value: any) => {
+		setDirectReportFilter(value);
+	};
 
 	const getFilter = () => {
 		// <GoalOkrFilter
@@ -1767,9 +1815,9 @@ export const OkrListing: React.FC<any> = (props) => {
 				<Box className='goal-okr-filter alignment-map-filter'>
 					<AlignmentMapFilter
 						setCardDashboard={setCardDashboard}
-						viewPage={'okrDashboard'}
 						viewName={tabButtonFilter}
 						{...props}
+						addDirectReportSortBy={addDirectReportSortBy}
 					/>
 				</Box>
 			);
@@ -2069,36 +2117,38 @@ export const OkrListing: React.FC<any> = (props) => {
 				!currentUser &&
 				!showArchiveList &&
 				tabValue === 0 && <Dashboard cardDashboard={cardDashboard} handleCardClick={handleCardClick} {...props} />}
-
-			{!goalDetail.showAttributeDrawer && props.listOkrSuccess !== 'pending' && tabValue === 0 && showAddGoal && (
-				<Fragment>
-					{props.okrMasterData && (
-						<CreateObjective
-							{...props}
-							showAddGoalForm={showAddGoalForm}
-							showAddGoal={showAddGoal}
-							durationCycleDetail={durationCycleDetail}
-							currentCycleEndDate={currentCycleEndDate}
-							currentCycleId={currentCycleId}
-							year={year}
-							t={t}
-							fetchOkr={fetchOkr}
-							setGoalDetail={setGoalDetail}
-							setIsGoalCreated={setIsGoalCreated}
-							saveAndEditObjectiveAndKr={saveAndEditObjectiveAndKr}
-							setFormSubmit={setFormSubmit}
-							formSubmit={formSubmit}
-							isGoalCreated={isGoalCreated}
-							keyDetailObject={keyDetailObject}
-							goalDetailObject={goalDetailObject}
-							showApiMsgs={showApiMsgs}
-							isTabChanged={isTabChanged}
-							setIsTabChanged={setIsTabChanged}
-							addObjectiveCallback={addObjectiveCallback}
-						/>
-					)}
-				</Fragment>
-			)}
+			{!goalDetail.showAttributeDrawer &&
+				props.listOkrSuccess !== 'pending' &&
+				(tabValue === 0 || tabValue === 2) &&
+				showAddGoal && (
+					<Fragment>
+						{props.okrMasterData && (
+							<CreateObjective
+								{...props}
+								showAddGoalForm={showAddGoalForm}
+								showAddGoal={showAddGoal}
+								durationCycleDetail={durationCycleDetail}
+								currentCycleEndDate={currentCycleEndDate}
+								currentCycleId={currentCycleId}
+								year={year}
+								t={t}
+								fetchOkr={fetchOkr}
+								setGoalDetail={setGoalDetail}
+								setIsGoalCreated={setIsGoalCreated}
+								saveAndEditObjectiveAndKr={saveAndEditObjectiveAndKr}
+								setFormSubmit={setFormSubmit}
+								formSubmit={formSubmit}
+								isGoalCreated={isGoalCreated}
+								keyDetailObject={keyDetailObject}
+								goalDetailObject={goalDetailObject}
+								showApiMsgs={showApiMsgs}
+								isTabChanged={isTabChanged}
+								setIsTabChanged={setIsTabChanged}
+								addObjectiveCallback={addObjectiveCallback}
+							/>
+						)}
+					</Fragment>
+				)}
 
 			{goalDetail.showAttributeDrawer && props.listOkrSuccess !== 'pending' && (
 				<Fragment>
@@ -2160,7 +2210,13 @@ export const OkrListing: React.FC<any> = (props) => {
 							/>
 						</OkrTabPanel>
 						<OkrTabPanel value={tabValue} index={2}>
-							<DirectReportCard userDetail={userDetail} year={year} cycleId={currentCycleId} {...props} />
+							<DirectReportCard
+								directReportFilter={directReportFilter}
+								userDetail={userDetail}
+								year={year}
+								cycleId={currentCycleId}
+								{...props}
+							/>
 						</OkrTabPanel>
 					</>
 				)}

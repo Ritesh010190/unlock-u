@@ -6,7 +6,13 @@ import { getPeopleViewList, resetPeople } from '../../action/people';
 import People from '../../components/People';
 import { updatePage, updateRoute, updatePrevRoute } from '../../action/common';
 import { fetchNotification } from '../../action/notification';
-import { getOnboarding, updateOnboarding, updateOnboardingCount, getOnboardingCount } from '../../action/onboarding';
+import {
+	getOnboarding,
+	updateOnboarding,
+	updateOnboardingCount,
+	getOnboardingCount,
+	updateCalloutPanel,
+} from '../../action/onboarding';
 
 const mapStateToProps = (state) => {
 	return {
@@ -17,6 +23,7 @@ const mapStateToProps = (state) => {
 		onboardingStatus: state.onboardingReducer.onboardingStatus,
 		onboardingResult: state.onboardingReducer.onboardingResult,
 		onboardingCount: state.onboardingReducer.onboardingCount,
+		activeOnboardingPanel: state.onboardingReducer.activeOnboardingPanel,
 		dashboardCurrentTab: state.commonReducer.dashboardCurrentTab,
 	};
 };
@@ -34,6 +41,7 @@ const mapDispatchToProps = (dispatch) =>
 			updateOnboarding,
 			updateOnboardingCount,
 			getOnboardingCount,
+			updateCalloutPanel,
 		},
 		dispatch
 	);
