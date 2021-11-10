@@ -98,7 +98,7 @@ export const AddUser = (props) => {
 			formData.firstName === '' ||
 			formData.lastName === '' ||
 			formData.emailId === '' ||
-			!isValidEmail(formData.addAdInviteUser === 1 ? formData.emailId + AdUserDomain : formData.emailId) ||
+			!isValidEmail(formData.emailId) ||
 			formData.organizationId === 0 ||
 			formData.designation === ''
 		) {
@@ -317,42 +317,21 @@ export const AddUser = (props) => {
 											<TextField
 												required
 												className='user-fields-col1 email-id'
-												InputProps={
-													`${formData.addAdInviteUser}` == '1'
-														? { endAdornment: <InputAdornment position='end'>{AdUserDomain}</InputAdornment> }
-														: {}
-												}
 												id='email-id'
-												label={`${formData.addAdInviteUser}` == '1' ? t('userNameLabel') : t('emailLabel')}
-												placeholder={
-													`${formData.addAdInviteUser}` == '1' ? t('userNamePlaceholder') : t('emailPlaceholder')
-												}
+												label={t('emailLabel')}
+												placeholder={t('emailPlaceholder')}
 												fullWidth
 												InputLabelProps={{
 													shrink: true,
 												}}
 												value={formData.emailId}
 												onChange={(e) => handleChange(e, 'emailId')}
-												error={
-													isFormSubmit &&
-													(formData.emailId === '' ||
-														!isValidEmail(
-															`${formData.addAdInviteUser}` == '1' ? formData.emailId + AdUserDomain : formData.emailId
-														))
-												}
+												error={isFormSubmit && (formData.emailId === '' || !isValidEmail(formData.emailId))}
 												helperText={
-													isFormSubmit &&
-													formData.emailId !== '' &&
-													!isValidEmail(
-														`${formData.addAdInviteUser}` == '1' ? formData.emailId + AdUserDomain : formData.emailId
-													)
-														? `${formData.addAdInviteUser}` == '1'
-															? t('userNameInvalid')
-															: t('emailInvalid')
+													isFormSubmit && formData.emailId !== '' && !isValidEmail(formData.emailId)
+														? t('emailInvalid')
 														: isFormSubmit && formData.emailId === ''
-														? `${formData.addAdInviteUser}` == '1'
-															? t('userNameRequired')
-															: t('emailRequired')
+														? t('emailRequired')
 														: ''
 												}
 											/>
