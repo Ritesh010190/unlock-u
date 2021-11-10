@@ -231,7 +231,7 @@ export const AddUser = (props) => {
 
 				<div className='okr-drawer-area'>
 					<div className='drawer-head'>
-						<RadioGroup
+						{/* <RadioGroup
 							row
 							aria-label='addAdInviteUser'
 							name='addAdInviteUser'
@@ -242,7 +242,10 @@ export const AddUser = (props) => {
 								<FormControlLabel value={'1'} control={<Radio />} label={t('addUserLabel')} />
 							)}
 							<FormControlLabel value={'2'} control={<Radio />} label={t('inviteUserLabel')} />
-						</RadioGroup>
+						</RadioGroup> */}
+						<Typography className='title' variant='h3'>
+							{t('addUserLabel')}
+						</Typography>
 
 						{props.showBulkUpload && (
 							<Link className='bulk-upload-btn' onClick={(e) => openDrawer(e, 'bulkUpload')}>
