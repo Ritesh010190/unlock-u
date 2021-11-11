@@ -147,6 +147,7 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 											closePopup();
 											showAddGoalForm(true);
 											scrollTo(e);
+											removeLocalStorageItem('showCallouts');
 										}}
 									>
 										<ListItemAvatar>

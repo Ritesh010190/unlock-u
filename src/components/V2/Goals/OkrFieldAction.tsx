@@ -2,6 +2,7 @@ import { Box } from '@material-ui/core';
 import React from 'react';
 import { EditIcon } from '../../../config/svg/CommonSvg';
 import { SettingsIcon } from '../../../config/svg/MyGoalSvg';
+import { removeLocalStorageItem } from '../../../services/StorageService';
 import { OKRButton } from '../../Common/OKRButton';
 import './style.scss';
 
@@ -45,6 +46,7 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 							}, 500);
 						}
 						showGoalAndKrAttribute(e, okr, kr, type);
+						removeLocalStorageItem('showCallouts');
 					}}
 				/>
 			)}
