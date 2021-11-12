@@ -139,19 +139,19 @@ export const Goals: React.FC<any> = (props) => {
 		// 	skipCount: 0,
 		// 	readyCount: 0,
 		// });
-		if(getCycle.cycleId && getCycle.year){
-            if((getCycle.cycleId === cycleId) && props.listOkrSuccess === ''){
+		if (getCycle.cycleId && getCycle.year) {
+			if (getCycle.cycleId === cycleId && props.listOkrSuccess === '') {
 				props.getOnboardingCount();
 				props.getOkrMasterData();
 				props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
-                fetchOkr(true);
-            }
-        }else if(!getCycle.cycleId){
+				fetchOkr(true);
+			}
+		} else if (!getCycle.cycleId) {
 			props.getOnboardingCount();
 			props.getOkrMasterData();
 			props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
-            fetchOkr(true);
-        }
+			fetchOkr(true);
+		}
 
 		return () => {
 			setShowAddGoal(false);
