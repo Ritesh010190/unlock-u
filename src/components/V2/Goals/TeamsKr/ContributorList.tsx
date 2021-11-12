@@ -1,4 +1,4 @@
-import React, { Fragment, useState, useEffect } from 'react';
+import React, { Fragment, useState, useEffect, useRef } from 'react';
 import {
 	Avatar,
 	Box,
@@ -33,6 +33,7 @@ import { OKRDrawer } from '../../../Common/OKRDrawer';
 import KeyboardBackspaceIcon from '@material-ui/icons/KeyboardBackspace';
 import { AvatarGroup } from '@material-ui/lab';
 import { OKRButton } from '../../../Common/OKRButton';
+import { getLocalStorageItem } from '../../../../services/StorageService';
 
 export const ContributorList: React.FC<any> = (props) => {
 	const {
@@ -49,6 +50,16 @@ export const ContributorList: React.FC<any> = (props) => {
 		teamDetails,
 		targetValue,
 		dueCycle,
+		setCallOut,
+		setAnchorElCallouts,
+		initialCallout,
+		showAssignKrDateCallouts,
+		setShowAssignKrDateCallouts,
+		showAssignKrTargetCallouts,
+		setShowAssignKrTargetCallouts,
+		setShowAssignKrTitleCallouts,
+		showAssignKrTitleCallouts,
+		calloutsData,
 	} = props;
 	const [selectedUsersData, setSelectedUsersData] = useState<any[]>([]);
 	const [openTarget, setOpenTarget] = useState<boolean>(false);
@@ -205,6 +216,67 @@ export const ContributorList: React.FC<any> = (props) => {
 		}
 		setHasError(isError);
 	};
+	//callouts
+	const assignTarget: any = useRef();
+	const inputRefcommonDueDate: any = useRef();
+	const inputRefcommonDueDateOther: any = useRef();
+	const inputRefstartTarget: any = useRef();
+	const inputRefstartTargetOther: any = useRef();
+
+	useEffect(() => {
+		setShowAssignKrTargetCallouts && setShowAssignKrTargetCallouts(false);
+		setAnchorElCallouts && setAnchorElCallouts(null);
+		setCallOut && setCallOut(initialCallout);
+		if (
+			selectedUsersData &&
+			selectedUsersData.length > 0 &&
+			open &&
+			getLocalStorageItem('showCallouts') &&
+			assignTarget.current
+		) {
+			setTimeout(() => {
+				setAnchorElCallouts && setAnchorElCallouts(assignTarget.current);
+				setCallOut && setCallOut(calloutsData[6]);
+			}, 700);
+		} else {
+			setAnchorElCallouts && setAnchorElCallouts(null);
+			setCallOut && setCallOut(initialCallout);
+		}
+	}, [selectedUsersData && selectedUsersData.length > 0]);
+	useEffect(() => {
+		//Callout for prev Assign Kr Title
+		if (showAssignKrTitleCallouts && assignTarget) {
+			setAnchorElCallouts && setAnchorElCallouts(assignTarget.current);
+			setCallOut && setCallOut(calloutsData[6]);
+			setShowAssignKrTargetCallouts(false);
+			//setShowAssignKrTitleCallouts(false);
+		}
+	}, [showAssignKrTitleCallouts]);
+	useEffect(() => {
+		//Callout for Assign Due Date
+		if (showAssignKrDateCallouts && inputRefcommonDueDate && inputRefcommonDueDate.current) {
+			setAnchorElCallouts && setAnchorElCallouts(inputRefcommonDueDate.current);
+			setCallOut && setCallOut(calloutsData[8]);
+			setShowAssignKrTargetCallouts(false);
+		}
+	}, [showAssignKrDateCallouts]);
+	useEffect(() => {
+		//Callout for Assign Target
+		if (showAssignKrTargetCallouts && inputRefstartTarget && inputRefstartTarget.current) {
+			setShowAssignKrDateCallouts(false);
+			setShowAssignKrTitleCallouts(false);
+			setAnchorElCallouts && setAnchorElCallouts(inputRefstartTarget.current);
+			if (selectedMetricDetail.selectedMetric.name === 'NoUnits') {
+				setCallOut && setCallOut({ ...calloutsData[7], text: 'No Unit does not require targets' });
+			} else if (selectedMetricDetail.selectedMetric.name === 'Boolean') {
+				setCallOut && setCallOut({ ...calloutsData[7], text: 'Bullion Unit is simply measured in Y/N' });
+			} else {
+				setCallOut && setCallOut(calloutsData[7]);
+			}
+			//setShowAssignKrTitleCallouts(false);
+		}
+	}, [showAssignKrTargetCallouts]);
+
 	return (
 		<Fragment>
 			{open ? (
@@ -220,7 +292,7 @@ export const ContributorList: React.FC<any> = (props) => {
 						headerPostFix={targetValue === 0 ? '' : { value: targetValue, icon: getCurrencyIconSpan() }}
 						children={
 							<Box className='okr-drawer-content'>
-								<Box className='assign-target-panel'>
+								<Box className='assign-target-panel' {...({ ref: assignTarget } as any)}>
 									<Box className='kr-contributor-listing' onClick={() => {}}>
 										<Box className='kr-contributor-list-head'>
 											<List component='ul'>
@@ -238,7 +310,7 @@ export const ContributorList: React.FC<any> = (props) => {
 
 										<Box className='kr-contributor-list-content'>
 											{selectedUsersData.length > 0 &&
-												selectedUsersData.map((selectedUser: any) => (
+												selectedUsersData.map((selectedUser: any, index: number) => (
 													<Box className='kr-contributor-list-row'>
 														<Box>
 															<List component='ul'>
@@ -302,7 +374,10 @@ export const ContributorList: React.FC<any> = (props) => {
 																		</Box>
 																	</Box>
 																</ListItem>
-																<ListItem className='user-col2'>
+																<ListItem
+																	className='user-col2'
+																	ref={index === 0 ? inputRefstartTarget : inputRefstartTargetOther}
+																>
 																	{selectedMetricDetail.selectedMetric.metricId &&
 																		selectedMetricDetail.selectedMetric.metricId !== 5 &&
 																		selectedMetricDetail.selectedMetric.metricId !== 4 && (
@@ -418,7 +493,10 @@ export const ContributorList: React.FC<any> = (props) => {
 																		selectedMetricDetail.selectedMetric.metricId === 4 &&
 																		selectedMetricDetail.selectedMetric.description}
 																</ListItem>
-																<ListItem className='user-col3'>
+																<ListItem
+																	className='user-col3'
+																	ref={index === 0 ? inputRefcommonDueDate : inputRefcommonDueDateOther}
+																>
 																	<Box className='date-settings'>
 																		<Box className='calender-date'>
 																			{/*getMonthDate(selectedUser.dueDate)*/}
@@ -443,6 +521,8 @@ export const ContributorList: React.FC<any> = (props) => {
 						handleDrawerClose={handleCancel}
 						handleSaveClick={(event: any) => {
 							handleNext(2);
+							setAnchorElCallouts && setAnchorElCallouts(null);
+							setCallOut && setCallOut(initialCallout);
 						}}
 						handleCancelClick={props.handleCancel}
 						hideDefaultButton={false}
@@ -454,6 +534,8 @@ export const ContributorList: React.FC<any> = (props) => {
 								className='backBtn'
 								onClick={() => {
 									handleBack(0);
+									setAnchorElCallouts && setAnchorElCallouts(null);
+									setCallOut && setCallOut(initialCallout);
 								}}
 							>
 								{<KeyboardBackspaceIcon />}

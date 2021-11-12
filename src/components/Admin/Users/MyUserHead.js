@@ -138,6 +138,19 @@ export default function MyUserHead(props) {
 		x.push('scrolled');
 	}
 
+	const handleAddNewUser = (e) => {
+		if (props.licenseDetails && props.licenseDetails.isAddUserAllow) {
+			openDrawer(e, 'createUser');
+		} else {
+			setModalProps({
+				open: true,
+				type: 'addUser',
+				isCancel: true,
+				message: props.licenseDetails && props.licenseDetails.note,
+			});
+		}
+	};
+
 	return (
 		<div className={x.join(' ')}>
 			<div className='global-header'>
@@ -258,7 +271,7 @@ export default function MyUserHead(props) {
 							/>
 						)} */}
 						{organizationList && organizationList.length > 0 && roleList && roleList.length > 0 && (
-							<Button className='add-btn' color='primary' onClick={(e) => openDrawer(e, 'createUser')}>
+							<Button className='add-btn' color='primary' onClick={(e) => handleAddNewUser(e)}>
 								<AddIconSvg />
 							</Button>
 						)}
@@ -390,6 +403,7 @@ export default function MyUserHead(props) {
 					message={modalProps.message}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalProps.open}
+					isCancel={modalProps.type === 'addUser' ? true : false}
 				/>
 			)}
 		</div>

@@ -10,9 +10,9 @@ import {
 	formatDate,
 	getCurrentUserDetails,
 	getDifferenceBetweenDates,
+	getMonthDate,
 	getReadTimer,
 	getUserDetails,
-	getUserName,
 } from '../../../../config/utils';
 import { OKRButton } from '../../../Common/OKRButton';
 import AlertDialog from '../../../Common/Dialog';
@@ -21,7 +21,6 @@ import { Enums } from '../../../../config/enums';
 import { getLocalStorageItem, setLocalStorageItem } from '../../../../services/StorageService';
 import { AvatarGroup, Skeleton } from '@material-ui/lab';
 import { OkrProgressBar } from '../../../OkrAction/OkrProgressBar';
-import { CallOutTooltip } from '../../../OkrAction/CallOutTooltip';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
 
 interface keyResultFormDataProps {
@@ -63,11 +62,14 @@ interface CreateKeyResultProps {
 	setCallOut?: (item: any) => void;
 	setAnchorElCallouts?: (item: any) => void;
 	initialCallout?: any;
+	calloutsData?: any;
 	showKrCallouts?: any;
 	showKrSettingCallouts?: any;
 	setShowKrSettingCallouts?: (item: any) => void;
 	setShowKrCallouts?: (item: any) => void;
 	index?: any;
+	updateCalloutPanel?: (panel: any) => void;
+	activeOnboardingPanel: any;
 }
 
 export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
@@ -97,6 +99,8 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		setShowKrSettingCallouts,
 		setShowKrCallouts,
 		index,
+		calloutsData,
+		activeOnboardingPanel,
 	} = props;
 	const defaultKRDateError = { error: '', helperText: '', type: '' };
 	const loginUserAvatar = getUserDetails();
@@ -111,6 +115,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 	const [snackbarProps, setSnackbarProps] = useState<any>({});
 	const year = getLocalStorageItem('currentYear');
 	const currentUser: any = getCurrentUserDetails();
+	const [modalPropsOKR, setModalPropsOKR] = useState<any>({ open: false, type: '', message: '' });
 	/** ======================================== */
 	useEffect(() => {
 		const { showAttributeDrawer, actionType, kr, okr } = goalDetail || {};
@@ -153,11 +158,22 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 
 	useEffect(() => {
 		props.setParentKeyAttribute && props.setParentKeyAttribute(keyAttribute);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [keyAttribute]);
 
-	const handleKRDateChange = (date: Date, _name: String) => {
-		setOpenCalender(false);
-		updateFormDetail(keyData, 'dueDate', formatDate(new Date(date)), false, {});
+	// const handleKRDateChange = (date: Date, _name: String) => {
+	// 	setOpenCalender(false);
+	// 	updateFormDetail(keyData, 'dueDate', formatDate(new Date(date)), false, {});
+	// };
+	const handleDateCloseModal = (event: any, type: Number) => {
+		if (type === 1) {
+			if (modalPropsOKR.type === 'updateDateForKR') {
+				setModalPropsOKR({ open: false, type: '', message: '', module: '', data: {} });
+				setOpenCalender(false);
+				updateFormDetail(modalPropsOKR.data.okr, 'dueDate', formatDate(new Date(modalPropsOKR.data.date)), false, {});
+			}
+		}
+		setModalPropsOKR({ open: false, type: '', message: '', module: '' });
 	};
 
 	const handleKREndOfMonthDateSelection = (details: DurationCycleDetailProps) => {
@@ -173,9 +189,6 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		const { value } = event.target;
 		updateFormDetail(keyData, 'owner', loginUserAvatar?.employeeId || Enums.ZERO, false, {});
 		updateFormDetail(keyData, 'keyDescription', value, false, {});
-		// if (value.length >= defaultTypeChar) {
-		// 	addNewKR(keyData);
-		// }
 	};
 
 	const handleDrawerOpen = (event: any) => {
@@ -209,7 +222,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		if (formData?.metricId === Enums.ONE || formData?.metricId === Enums.TWO || formData?.metricId === Enums.THREE) {
 			formData.startValue = !formData.startValue ? 0 : formData.startValue;
 			formData.targetValue = !formData.targetValue ? 0 : formData.targetValue;
-			if (formData.startValue == formData.targetValue) {
+			if (formData.startValue === formData.targetValue) {
 				setKRAttrDateError({
 					error: t('startCurrentSameError'),
 					helperText: t('startCurrentSameError'),
@@ -217,14 +230,6 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 				});
 				return false;
 			}
-			/*if (!formData.targetValue || formData.targetValue == 0) {
-				setKRAttrDateError({
-					error: t('targetValueError'),
-					helperText: t('targetValueError'),
-					type: 'targetValue',
-				});
-				return false;
-			}*/
 		}
 		if (formData.keyDescription === '') {
 			setKRAttrDateError({
@@ -322,7 +327,6 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		if (type === 1) {
 			if (modalProps.type === 'KRAttr') {
 				setOpenDrawer(false);
-				//resetKeyAttributeById(keyData);
 				setIsUpdated(false);
 				setKeyAttribute({});
 				setShowKr(false);
@@ -335,15 +339,14 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 	const [krFocus, setKrFocus] = useState(false);
 	const handleKRFocus = () => {
 		setKrFocus(true);
-		// if (keyData.keyDescription.length === 0) {
-		// 	callOutkrTypes();
-		// }
 	};
 	const handleKRBlur = () => setKrFocus(false);
 
 	//callout popup
 	const inputRefKrType: any = useRef();
+	const inputRefKrTypeOther: any = useRef();
 	const inputRefkrSetting: any = useRef();
+	const inputRefkrSettingOther: any = useRef();
 	useEffect(() => {
 		if (showKrCallouts) {
 			callOutkrTypes();
@@ -356,48 +359,35 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		if (showKrSettingCallouts) {
 			calloutsKrSetting();
 		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [showKrSettingCallouts]);
 	useEffect(() => {
 		if (keyData?.isTyped && isAutoSaving === true) {
 			setShowKrSettingCallouts && setShowKrSettingCallouts(false);
 			setShowKrCallouts && setShowKrCallouts(false);
 		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [isAutoSaving, keyData.isTyped]);
+
 	const calloutsKrSetting = () => {
-		setAnchorElCallouts && setAnchorElCallouts(inputRefkrSetting.current);
-		setCallOut &&
-			setCallOut({
-				open: true,
-				timer: getReadTimer(t('settingKrGuidedText')),
-				text: `${t('settingKrGuidedText')}`,
-				placement: '',
-				classname: 'setting-kr-guidedtext',
-				currentCallout: 'krSetting',
-				prev: true,
-				done: true,
-			});
+		if (setAnchorElCallouts && inputRefkrSetting && inputRefkrSetting.current) {
+			setAnchorElCallouts(inputRefkrSetting.current);
+		}
 	};
 
 	const callOutkrTypes = () => {
-		setAnchorElCallouts && setAnchorElCallouts(inputRefKrType.current);
+		if (setAnchorElCallouts && inputRefKrType && inputRefKrType.current) {
+			setAnchorElCallouts(inputRefKrType.current);
+			inputRefKrType.current.focus();
+		}
 		setCallOut &&
 			setCallOut({
-				open: true,
-				timer:
-					placeHolderTxt === 'Add a key result'
-						? getReadTimer(t('createkrTitleGuidedText'))
-						: getReadTimer(t('createkrTitleAnotherGuidedText')),
+				...calloutsData[2],
 				text: `${
 					placeHolderTxt === 'Add a key result'
 						? `${t('createkrTitleGuidedText')}`
 						: `${t('createkrTitleAnotherGuidedText')}`
 				}`,
-				placement: '',
-				classname: 'create-title-guidedtext',
-				currentCallout: 'krTitle',
-				prev: true,
-				next: true,
-				done: false,
 			});
 	};
 
@@ -412,7 +402,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 							<Box className='create-obj-col'>
 								<Box className='okr-col1'>
 									<TextField
-										className='add-kr 90899'
+										className='add-kr'
 										value={keyData.keyDescription}
 										onChange={handleKRNameChange}
 										onFocus={handleKRFocus}
@@ -429,11 +419,10 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 											(!objectiveDetail?.objectiveName &&
 												objectiveDetail?.objectiveName?.length === 0 &&
 												!objectiveDetail.myGoalsDetails.find((krData: any) => krData.keyDescription !== '')) ||
-											(isAutoSaving && !keyData.isTyped) ||
+											isAutoSaving ||
 											objectiveDetail?.objectiveName?.trim() === ''
 										}
-										inputRef={inputRefKrType}
-										//onBlur={callOutkrTypes}
+										inputRef={index === 0 ? inputRefKrType : inputRefKrTypeOther}
 									/>
 								</Box>
 								{(objectiveDetail?.objectiveName?.length > 0 && krFocus) ||
@@ -476,23 +465,40 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 										<Box className='okr-col3'>
 											<Box className='date-settings'>
 												<Box className='calender-date'>
-													<DatePicker
-														value={keyData.dueDate}
-														handleDateChange={handleKRDateChange}
-														name={''}
-														showLabel={false}
-														minDate={new Date(objectiveStartDate || new Date())}
-														maxDate={new Date(objectiveEndDate || new Date())}
-														error={''}
-														helperText={''}
-														format='MMM d'
-														disableToolbar={false}
-														open={openCalender}
-														handleKeyboardButtonClick={handleKeyboardButtonClick}
-														durationCycleDetail={durationCycleDetail}
-														handleEndOfMonthDateSelection={handleKREndOfMonthDateSelection}
-														module='add-key'
-													/>
+													{keyData.keyDescription && keyData.keyDescription.trim() !== '' ? (
+														<DatePicker
+															value={keyData.dueDate}
+															handleDateChange={(date: any) => {
+																if (keyData?.contributors.length >= 1) {
+																	setModalPropsOKR({
+																		open: true,
+																		type: 'updateDateForKR',
+																		message: t('updateKRAttribute'),
+																		module: 'user',
+																		data: { date: date, okr: keyData },
+																	});
+																} else {
+																	setOpenCalender(false);
+																	updateFormDetail(keyData, 'dueDate', formatDate(new Date(date)), false, {});
+																}
+															}}
+															name={''}
+															showLabel={false}
+															minDate={new Date(objectiveStartDate || new Date())}
+															maxDate={new Date(objectiveEndDate || new Date())}
+															error={''}
+															helperText={''}
+															format='MMM d'
+															disableToolbar={false}
+															open={openCalender}
+															handleKeyboardButtonClick={handleKeyboardButtonClick}
+															durationCycleDetail={durationCycleDetail}
+															handleEndOfMonthDateSelection={handleKREndOfMonthDateSelection}
+															module='add-key'
+														/>
+													) : (
+														getMonthDate(keyData.dueDate)
+													)}
 												</Box>
 												<Typography variant='body2'>{`${t('cycle')} ${quarterSymbol}, ${year}`}</Typography>
 											</Box>
@@ -527,49 +533,59 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 									<></>
 								)}
 							</Box>
-							{Boolean(keyData.keyDescription) && keyData.keyDescription.length >= defaultTypeChar ? (
-								<Typography component='div' className='okr-field-actions' ref={inputRefkrSetting}>
-									<OKRButton
-										className='settings-btn'
-										handleClick={(e) => {
-											setCallOut && setCallOut(initialCallout);
-											handleDrawerOpen(e);
-										}}
-										icon={<SettingsIcon />}
-										text={t('attributesLabel')}
-									/>
-									<OKRButton
-										className='delete-btn'
-										handleClick={(event) => deleteAddedKR(event, keyData)}
-										icon={<DeleteIcon />}
-										text={t('delete')}
-									/>
-									{/* <OKRButton className='add-notes-btn' icon={<AddNotesIcon />} /> */}
-									{keyData?.isTyped && isAutoSaving ? (
-										<Box className='spinner'>
-											<Box className='bounce1'></Box>
-											<Box className='bounce2'></Box>
-											<Box className='bounce3'></Box>
-										</Box>
-									) : (
-										keyData?.isTyped && isAutoSaving === false && <Typography variant='body2'>{t('saved')}</Typography>
-									)}
-								</Typography>
-							) : (
-								<>
-									{/* This is non clickable button to show callouts */}
-									{index === 0 && (
-										<Typography component='div' className='okr-field-actions' ref={inputRefkrSetting}>
-											<OKRButton
-												className='settings-btn settings-btn-disable'
-												handleClick={(e) => {}}
-												icon={<SettingsIcon />}
-												text={t('attributesLabel')}
-											/>
-										</Typography>
-									)}
-								</>
-							)}
+							<Box {...({ ref: index === 0 ? inputRefkrSetting : inputRefkrSettingOther } as any)}>
+								{Boolean(keyData.keyDescription) && keyData.keyDescription.length >= defaultTypeChar ? (
+									<Typography component='div' className='okr-field-actions'>
+										<OKRButton
+											className='settings-btn'
+											handleClick={(e) => {
+												props.updateCalloutPanel && props.updateCalloutPanel('');
+												setTimeout(() => {
+													props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
+												}, 500);
+
+												setCallOut && setCallOut(initialCallout);
+												handleDrawerOpen(e);
+											}}
+											icon={<SettingsIcon />}
+											text={t('attributesLabel')}
+										/>
+										<OKRButton
+											className='delete-btn'
+											handleClick={(event) => deleteAddedKR(event, keyData)}
+											icon={<DeleteIcon />}
+											text={t('delete')}
+										/>
+										{/* <OKRButton className='add-notes-btn' icon={<AddNotesIcon />} /> */}
+										{keyData?.isTyped && isAutoSaving ? (
+											<Box className='spinner'>
+												<Box className='bounce1'></Box>
+												<Box className='bounce2'></Box>
+												<Box className='bounce3'></Box>
+											</Box>
+										) : (
+											keyData?.isTyped &&
+											isAutoSaving === false && <Typography variant='body2'>{t('saved')}</Typography>
+										)}
+									</Typography>
+								) : getLocalStorageItem('showCallouts') ? (
+									<>
+										{/* This is non clickable button to show callouts */}
+										{index === 0 && (
+											<Typography component='div' className='okr-field-actions'>
+												<OKRButton
+													className='settings-btn settings-btn-disable'
+													handleClick={(e) => {}}
+													icon={<SettingsIcon />}
+													text={t('attributesLabel')}
+												/>
+											</Typography>
+										)}
+									</>
+								) : (
+									<> </>
+								)}
+							</Box>
 						</Box>
 					)}
 					{openDrawer && (
@@ -595,6 +611,14 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 							message={modalProps.message}
 							handleCloseModal={handleCloseModal}
 							modalOpen={modalProps.open}
+						/>
+					)}
+					{modalPropsOKR.open && (
+						<AlertDialog
+							module={modalPropsOKR.module ? modalPropsOKR.module : 'user'}
+							message={modalPropsOKR.message}
+							handleCloseModal={handleDateCloseModal}
+							modalOpen={modalPropsOKR.open}
 						/>
 					)}
 				</Fragment>

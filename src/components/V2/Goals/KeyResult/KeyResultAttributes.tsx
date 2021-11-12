@@ -47,7 +47,7 @@ import { AddIconSvg, DashIcon } from '../../../../config/svg/CommonSvg';
 import { NumberFormatComponent } from '../../../Common/NumberFormat';
 import { CallOutTooltip } from '../../../OkrAction/CallOutTooltip';
 import { AssignContributors } from '../../../Common/assignment/AssignContributors';
-import { getLocalStorageItem } from '../../../../services/StorageService';
+import { getLocalStorageItem, removeLocalStorageItem } from '../../../../services/StorageService';
 
 export const KeyResultAttributes: React.FC<any> = (props) => {
 	const {
@@ -70,6 +70,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		deleteContributor,
 		goalDetail,
 		year,
+		activeOnboardingPanel,
 	} = props;
 	const [metricData, setMetricData] = useState<any>([]);
 	const [openCalender, setOpenCalender] = useState<boolean>(false);
@@ -231,6 +232,20 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				updateMetricDetails(target, modalProps.data, 2);
 			} else if (modalProps.type === 'updateDateForKR') {
 				setKRAttrDateError({ error: '', helperText: '', type: '' });
+				let contri: any[] = [];
+				if (goalDetail.actionType === 'editKR' && keyAttribute?.contributors?.length > 0) {
+					contri = keyAttribute?.contributors;
+				} else if (!Boolean(keyAttribute?.goalKeyId) && keyAttribute?.contributors?.length > 0) {
+					contri = keyAttribute?.contributors;
+				}
+				contri.map((cc: any) => {
+					if (modalProps.data.type === 'startDate') {
+						cc.startDate = formatDate(new Date(modalProps.data.date));
+					} else {
+						cc.dueDate = formatDate(new Date(modalProps.data.date));
+					}
+				});
+				updateKeyAttrDetail('contributors', contri);
 				if (modalProps.data.type === 'startDate') {
 					updateKeyAttrDetail('startDate', formatDate(new Date(modalProps.data.date)));
 				} else if (modalProps.data.type === 'dueDate') {
@@ -531,13 +546,137 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	const initialCallout = {
 		open: false,
 		text: '',
-		timer: 0,
 		placement: '',
 		classname: '',
 		currentCallout: '',
+		currentCalloutIndex: 0,
 		prev: false,
 		next: false,
+		done: false,
 	};
+	const calloutsData = [
+		{
+			open: true,
+			text: `${t('krTeamGuidedText')}`,
+			placement: 'left-start',
+			classname: 'krTeamGuidedText middle-md',
+			currentCallout: 'krTeamText',
+			currentCalloutIndex: 0,
+			prev: false,
+			next: true,
+			done: false,
+		},
+		{
+			open: true,
+			text: `${t('krTitleGuidedText')}`,
+			placement: 'left-start',
+			classname: '',
+			currentCallout: 'KrTitleText',
+			currentCalloutIndex: 1,
+			prev: true,
+			next: true,
+			done: false,
+		},
+		{
+			open: true,
+			text: `${t('krDuedateGuidedText')}`,
+			placement: 'left-start',
+			classname: 'middle-md-10',
+			currentCallout: 'KrDueDate',
+			currentCalloutIndex: 2,
+			prev: true,
+			next: true,
+			done: false,
+		},
+		{
+			open: true,
+			text: `${t('measurementGuidedText')}`,
+			placement: 'left-start',
+			classname: 'middle-md',
+			currentCallout: 'Krmeasurement',
+			currentCalloutIndex: 3,
+			prev: true,
+			next: true,
+			done: false,
+		},
+		{
+			open: true,
+			text: `${t('krcontributorsGuidedText')}`,
+			placement: 'left-start',
+			classname: '',
+			currentCallout: 'Krcontributors',
+			currentCalloutIndex: 4,
+			prev: true,
+			next: false,
+			done: true,
+		},
+		{
+			open: true,
+			text: `${t('letsAssignContributorGuidedText')}`,
+			placement: 'left-start',
+			classname: 'middle-md-10',
+			currentCallout: '',
+			currentCalloutIndex: 5,
+			prev: false,
+			next: false,
+			done: true,
+		},
+		{
+			open: true,
+			text: `${t('assignTargetGuidedText')}`,
+			placement: 'left-start',
+			classname: 'middle-md-10',
+			currentCallout: 'assignTargetTitle',
+			currentCalloutIndex: 6,
+			prev: false,
+			next: true,
+			done: false,
+		},
+		{
+			open: true,
+			text: `${t('assignKrTargetGuidedText')}`,
+			placement: 'top-start',
+			classname: 'assignkr-target-guidedtext',
+			currentCallout: 'assignKrTarget',
+			currentCalloutIndex: 7,
+			prev: true,
+			next: true,
+			done: false,
+		},
+		{
+			open: true,
+			text: `${t('assignKrDueDateGuidedText')}`,
+			placement: 'top-start',
+			classname: 'assignkr-date-guidedtext',
+			currentCallout: 'assignKrCommonDueDate',
+			currentCalloutIndex: 8,
+			prev: true,
+			next: false,
+			done: true,
+		},
+		{
+			open: true,
+			text: `${t('showContributors')}`,
+			placement: 'left-start',
+			classname: 'middle-md-10',
+			currentCallout: 'contributerList',
+			currentCalloutIndex: 9,
+			prev: false,
+			next: false,
+			done: true,
+		},
+		{
+			open: true,
+			text: `${t('indvContributors')}`,
+			placement: 'left-start',
+			classname: '',
+			currentCallout: 'indvcontributerList',
+			currentCalloutIndex: 10,
+			prev: false,
+			next: false,
+			done: true,
+		},
+	];
 	const [callOut, setCallOut] = useState(initialCallout);
 	const [anchorElCallouts, setAnchorElCallouts] = useState(null);
 	const inputRefKrTitle: any = useRef();
@@ -548,6 +687,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	const porgressMeasureRef: any = useRef();
 	const metricsFieldRef: any = useRef();
 	const inputRefAssign: any = useRef();
+	const [showAssignKrTitleCallouts, setShowAssignKrTitleCallouts] = useState(false);
+	const [showAssignKrTargetCallouts, setShowAssignKrTargetCallouts] = useState(false);
+	const [showAssignKrDateCallouts, setShowAssignKrDateCallouts] = useState(false);
 
 	useEffect(() => {
 		let teamData = getTeamData();
@@ -556,80 +698,113 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			const timeout = setTimeout(() => {
 				//Callout for KR Title Field
 				setAnchorElCallouts && setAnchorElCallouts(okrTeamDetailsRef.current);
-				setCallOut({
-					open: true,
-					timer: getReadTimer(t('krTeamGuidedText')),
-					text: `${t('krTeamGuidedText')}`,
-					placement: 'left-start',
-					classname: 'krTeamGuidedText middle-md',
-					currentCallout: 'krTeamText',
-					prev: false,
-					next: true,
-				});
-				// setTimeout(() => {
-				// 	calloutForTitle();
-				// }, 9000);
+				setCallOut(calloutsData[0]);
 			}, 1500);
 			return () => {
 				clearTimeout(timeout);
 			};
 		}
 	}, [okrTeamDetailsRef]);
-	const nextCallout = (currentCallout: string) => {
-		if (currentCallout === 'krTeamText') {
-			calloutForTitle();
-		} else if (currentCallout === 'KrTitleText') {
-			var element = document.getElementById('inputRefAssignContributor');
+
+	useEffect(() => {
+		let teamData = getTeamData();
+		if (activeOnboardingPanel === 'krDrawer' && getLocalStorageItem('showCallouts') === 'true') {
+			setShowCallouts(true);
+			if (teamData === '') {
+				const timeout = setTimeout(() => {
+					if (inputRefKrTitle && inputRefKrTitle.current) {
+						inputRefKrTitle.current.focus();
+					}
+					setAnchorElCallouts && setAnchorElCallouts(inputRefKrTitle.current);
+					setCallOut({ ...calloutsData[1], prev: false });
+				}, 1000);
+				return () => {
+					clearTimeout(timeout);
+				};
+			} else {
+				//setKrDesc(true);
+				const timeout = setTimeout(() => {
+					//Callout for KR Title Field
+					setAnchorElCallouts && setAnchorElCallouts(okrTeamDetailsRef.current);
+					setCallOut(calloutsData[0]);
+				}, 1500);
+				return () => {
+					clearTimeout(timeout);
+				};
+			}
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [activeOnboardingPanel]);
+	const nextCallout = (currentCalloutIndex: Number) => {
+		if (currentCalloutIndex === 0) {
+			if (inputRefKrTitle && inputRefKrTitle.current) {
+				inputRefKrTitle.current.focus();
+			}
+			setAnchorElCallouts && setAnchorElCallouts(inputRefKrTitle.current);
+			setCallOut(calloutsData[1]);
+		} else if (currentCalloutIndex === 1) {
+			const element = document.getElementById('inputRefAssignContributor');
 			if (element && getLocalStorageItem('showCallouts')) {
 				element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
 			}
 			//Callout for Duedate Field
 			if (inputRefKrDate.current) {
 				setAnchorElCallouts && setAnchorElCallouts(inputRefKrDate.current);
-				setCallOut &&
-					setCallOut({
-						open: true,
-						timer: getReadTimer(t('krDuedateGuidedText')),
-						text: `${t('krDuedateGuidedText')}`,
-						placement: 'left-start',
-						classname: 'middle-md-10',
-						currentCallout: 'KrDueDate',
-						prev: true,
-						next: true,
-					});
+				setCallOut && setCallOut(calloutsData[2]);
 			}
-		} else if (currentCallout === 'KrDueDate') {
+		} else if (currentCalloutIndex === 2) {
 			//Callout for KR measurement
 			if (porgressMeasureRef.current) {
 				setAnchorElCallouts && setAnchorElCallouts(porgressMeasureRef.current);
-				setCallOut &&
-					setCallOut({
-						open: true,
-						timer: getReadTimer(t('measurementGuidedText')),
-						text: `${t('measurementGuidedText')}`,
-						placement: 'left-start',
-						classname: 'middle-md',
-						currentCallout: 'Krmeasurement',
-						prev: true,
-						next: true,
-					});
+				setCallOut && setCallOut(calloutsData[3]);
 			}
-		} else if (currentCallout === 'Krmeasurement') {
+		} else if (currentCalloutIndex === 3) {
 			//Callout for KR Contributors
 			if (inputRefAssign.current) {
+				const element = document.getElementById('inputRefAssignContributor');
+				if (element && getLocalStorageItem('showCallouts')) {
+					element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
+				}
 				setAnchorElCallouts && setAnchorElCallouts(inputRefAssign.current);
-				setCallOut &&
-					setCallOut({
-						open: true,
-						timer: getReadTimer(t('krcontributorsGuidedText')),
-						text: `${t('krcontributorsGuidedText')}`,
-						placement: 'left-start',
-						classname: '',
-						currentCallout: 'Krcontributors',
-						prev: true,
-						next: true,
-					});
+				setCallOut && setCallOut(calloutsData[4]);
 			}
+		} else if (currentCalloutIndex === 6) {
+			setShowAssignKrTargetCallouts(true);
+		} else if (currentCalloutIndex === 7) {
+			setShowAssignKrDateCallouts(true);
+		} else {
+			setAnchorElCallouts(null);
+			setCallOut(initialCallout);
+		}
+	};
+	const prevCallout = (currentCalloutIndex: Number) => {
+		if (currentCalloutIndex === 0) {
+		} else if (currentCalloutIndex === 1) {
+			setAnchorElCallouts && setAnchorElCallouts(okrTeamDetailsRef.current);
+			setCallOut(calloutsData[0]);
+		} else if (currentCalloutIndex === 2) {
+			const element = document.getElementById('inputKrTitle');
+			if (element && getLocalStorageItem('showCallouts')) {
+				element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
+			}
+			setAnchorElCallouts && setAnchorElCallouts(inputRefKrTitle.current);
+			let teamData = getTeamData();
+			if (teamData === '') {
+				setCallOut({ ...calloutsData[1], prev: false });
+			} else {
+				setCallOut(calloutsData[1]);
+			}
+		} else if (currentCalloutIndex === 3) {
+			setAnchorElCallouts && setAnchorElCallouts(inputRefKrDate.current);
+			setCallOut && setCallOut(calloutsData[2]);
+		} else if (currentCalloutIndex === 4) {
+			setAnchorElCallouts && setAnchorElCallouts(porgressMeasureRef.current);
+			setCallOut && setCallOut(calloutsData[3]);
+		} else if (currentCalloutIndex === 7) {
+			setShowAssignKrTitleCallouts(true);
+			setShowAssignKrTargetCallouts(false);
+		} else if (currentCalloutIndex === 8) {
+			setShowAssignKrTargetCallouts(true);
 		} else {
 			setAnchorElCallouts(null);
 			setCallOut(initialCallout);
@@ -639,10 +814,13 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		let teamData = getTeamData();
 		if (getLocalStorageItem('showCallouts')) {
 			//setKrDesc(true);
-
 			if (teamData === '') {
 				const timeout = setTimeout(() => {
-					calloutForTitle();
+					if (inputRefKrTitle && inputRefKrTitle.current) {
+						inputRefKrTitle.current.focus();
+					}
+					setAnchorElCallouts && setAnchorElCallouts(inputRefKrTitle.current);
+					setCallOut({ ...calloutsData[1], prev: false });
 				}, 1000);
 				return () => {
 					clearTimeout(timeout);
@@ -650,24 +828,6 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			}
 		}
 	}, [inputRefKrTitle]);
-
-	const calloutForTitle = () => {
-		//Callout for KR Title Field
-		if (inputRefKrTitle && inputRefKrTitle.current) {
-			inputRefKrTitle.current.focus();
-		}
-		setAnchorElCallouts && setAnchorElCallouts(inputRefKrTitle.current);
-		setCallOut({
-			open: true,
-			timer: getReadTimer(t('krTitleGuidedText')),
-			text: `${t('krTitleGuidedText')}`,
-			placement: 'left-start',
-			classname: '',
-			currentCallout: 'KrTitleText',
-			prev: true,
-			next: true,
-		});
-	};
 
 	return (
 		<Fragment>
@@ -677,11 +837,16 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				transitionDuration={{ enter: 500, exit: 1000 }}
 				moreButton={<></>}
 				handleDrawerClose={(event: any) => {
+					props.updateCalloutPanel('');
 					setCallOut && setCallOut(initialCallout);
 					handleDrawerClose(event, 'close');
 				}}
-				handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
+				handleSaveClick={(event: any) => {
+					props.updateCalloutPanel('');
+					handleDrawerClose(event, 'save');
+				}}
 				handleCancelClick={(event: any) => {
+					props.updateCalloutPanel('');
 					setCallOut && setCallOut(initialCallout);
 					handleDrawerClose(event, 'close');
 				}}
@@ -709,6 +874,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									InputProps={{ 'aria-label': t('keyResult'), disableUnderline: true }}
 									inputRef={inputRefKrTitle}
 									//onBlur={callOutOwnerType}
+									id='inputKrTitle'
 								/>
 							</Box>
 							<Box className='desc-action'>
@@ -831,6 +997,15 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 												event: null,
 												data: { metricId: '', date: date, type: 'startDate' },
 											});
+										} else if (!Boolean(keyAttribute?.goalKeyId) && keyAttribute?.contributors?.length > 0) {
+											setModalProps({
+												open: true,
+												type: 'updateDateForKR',
+												message: t('updateKRAttribute'),
+												module: 'user',
+												event: null,
+												data: { metricId: '', date: date, type: 'startDate' },
+											});
 										} else {
 											setKRAttrDateError({ error: '', helperText: '', type: '' });
 											updateKeyAttrDetail('startDate', formatDate(new Date(date)));
@@ -865,6 +1040,15 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									value={keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate || objectiveEndDate}
 									handleDateChange={(date: any) => {
 										if (goalDetail.actionType === 'editKR' && keyAttribute?.contributors?.length > 0) {
+											setModalProps({
+												open: true,
+												type: 'updateDateForKR',
+												message: t('updateKRAttribute'),
+												module: 'user',
+												event: null,
+												data: { metricId: '', date: date, type: 'dueDate' },
+											});
+										} else if (!Boolean(keyAttribute?.goalKeyId) && keyAttribute?.contributors?.length > 0) {
 											setModalProps({
 												open: true,
 												type: 'updateDateForKR',
@@ -914,7 +1098,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											<OKRButton
 												className={`measure-btn ${item.name?.toLowerCase()}-btn ${setActiveMetric(item)}`}
 												handleClick={(event: any) => {
-													setCallOut && setCallOut(initialCallout);
+													//setCallOut && setCallOut(initialCallout);
 													handleMetric(event, item);
 													//callOutMetricsField(item);
 												}}
@@ -1084,6 +1268,16 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										showAttributeDrawer={goalDetail.showAttributeDrawer}
 										contributorDetails={contributorDetails}
 										setContributorDetails={setContributorDetails}
+										setCallOut={setCallOut}
+										setAnchorElCallouts={setAnchorElCallouts}
+										initialCallout={initialCallout}
+										setShowAssignKrDateCallouts={setShowAssignKrDateCallouts}
+										showAssignKrDateCallouts={showAssignKrDateCallouts}
+										setShowAssignKrTargetCallouts={setShowAssignKrTargetCallouts}
+										showAssignKrTargetCallouts={showAssignKrTargetCallouts}
+										showAssignKrTitleCallouts={showAssignKrTitleCallouts}
+										setShowAssignKrTitleCallouts={setShowAssignKrTitleCallouts}
+										calloutsData={calloutsData}
 									/>
 								</Typography>
 							)}
@@ -1107,13 +1301,13 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					setAnchorEl={setAnchorElCallouts}
 					setCallOut={setCallOut}
 					text={callOut.text}
-					timer={callOut.timer}
 					placement={callOut.placement}
 					classname={callOut.classname}
-					handlePrev={() => {}}
-					handleNext={() => nextCallout(callOut.currentCallout)}
+					handlePrev={() => prevCallout(callOut.currentCalloutIndex)}
+					handleNext={() => nextCallout(callOut.currentCalloutIndex)}
 					showNext={callOut.next}
 					showPrevious={callOut.prev}
+					showDone={callOut.done}
 				/>
 			)}
 		</Fragment>

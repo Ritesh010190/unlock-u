@@ -1917,6 +1917,14 @@
 		background: $color1;
 		transform: rotate(45deg);
 	}
+	&.assignkr-date-guidedtext {
+		margin-top: -13px;
+		&::before {
+			left: 50%;
+			margin-left: 20px;
+		}
+	}
+
 	&[x-placement='top-start'] {
 		&::before {
 			bottom: -0.1em;
@@ -1930,6 +1938,16 @@
 				left: auto;
 				right: 130px;
 			}
+		}
+		&.assignkr-target-guidedtext {
+			margin-top: -22px;
+			margin-left: 0;
+		}
+	}
+	&[x-placement='bottom-start'] {
+		&.assignkr-target-guidedtext {
+			margin-left: 0;
+			margin-top: -22px;
 		}
 	}
 	&[x-placement='left-start'] {
@@ -1995,7 +2013,7 @@
 				background: none;
 			}
 		}
-		&.callout-btn-onlynext {
+		&.callout-btn-onlysingle {
 			justify-content: flex-end;
 		}
 	}

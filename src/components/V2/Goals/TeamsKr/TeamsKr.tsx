@@ -5,6 +5,7 @@ import { TeamContributorDetail } from './TeamContributorDetail';
 import { ContributorList } from './ContributorList';
 import { TeamMembersList } from './TeamMembersList';
 import { AddEditContributorDetail } from './AddEditContributorDetail';
+import AlertDialog from '../../../Common/Dialog';
 
 export const TeamsKr: React.FC<any> = (props) => {
 	const {
@@ -34,6 +35,16 @@ export const TeamsKr: React.FC<any> = (props) => {
 		dueCycle,
 		userAligned,
 		disabledNodes,
+		setCallOut,
+		setAnchorElCallouts,
+		initialCallout,
+		showAssignKrDateCallouts,
+		setShowAssignKrDateCallouts,
+		setShowAssignKrTargetCallouts,
+		showAssignKrTargetCallouts,
+		showAssignKrTitleCallouts,
+		setShowAssignKrTitleCallouts,
+		calloutsData,
 	} = props;
 	const [modalProps, setModalProps] = useState<any>({
 		open: false,
@@ -44,6 +55,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 	const [currentScreen, setCurrentScreen] = useState<number>(0);
 	const [selectedUsersData, setSelectedUsersData] = useState<any[]>([]);
 	const [isParentChecked, setIsParentChecked] = useState<boolean>(false);
+	const [selectedParents, setSelectedParents] = useState<any[]>([]);
 	const [teamDetails, setTeamDetails] = useState<any>({});
 	const [contributorObj, setContributorObj] = useState<any>(selectedContributorDetails);
 	const [targetValue, setTargetValue] = useState<number>(0);
@@ -103,10 +115,12 @@ export const TeamsKr: React.FC<any> = (props) => {
 			setSelectedValues(modalProps.data.selectedT);
 			handleClose();
 			let selectedTeamsData: any[] = [];
-			treeNodesData[0].children.forEach((child: any) => {
-				if (modalProps.data.selectedT.indexOf(child.id.toString()) !== -1 && child.isAlreadyAligned !== true) {
-					selectedTeamsData.push(child);
-				}
+			treeNodesData.forEach((parent: any) => {
+				parent.children.forEach((child: any) => {
+					if (modalProps.data.selectedT.indexOf(child.id.toString()) !== -1 && child.isAlreadyAligned !== true) {
+						selectedTeamsData.push(child);
+					}
+				});
 			});
 			onSaveTeamContributorsDetailClick(
 				modalProps.data.event,
@@ -158,10 +172,12 @@ export const TeamsKr: React.FC<any> = (props) => {
 			setSelectedValues(selectedT);
 			handleClose();
 			let selectedTeamsData: any[] = [];
-			treeNodesData[0].children.forEach((child: any) => {
-				if (selectedT.indexOf(child.id.toString()) !== -1 && child.isAlreadyAligned !== true) {
-					selectedTeamsData.push(child);
-				}
+			treeNodesData.forEach((parent: any) => {
+				parent.children.forEach((child: any) => {
+					if (selectedT.indexOf(child.id.toString()) !== -1 && child.isAlreadyAligned !== true) {
+						selectedTeamsData.push(child);
+					}
+				});
 			});
 			onSaveTeamContributorsDetailClick(event, krContributorDetail, selectedTeamsData, isParentChecked === true);
 			setCurrentScreen(0);
@@ -175,15 +191,19 @@ export const TeamsKr: React.FC<any> = (props) => {
 		});
 
 		let selectedTeamsData: any[] = [];
-		treeNodesData[0].children.forEach((child: any) => {
-			if (selectedT.indexOf(child.id.toString()) !== -1 && child.isAlreadyAligned !== true) {
-				selectedTeamsData.push(child);
-			}
+		treeNodesData.forEach((treeNode: any) => {
+			treeNode.children.forEach((child: any) => {
+				if (selectedT.indexOf(child.id.toString()) !== -1 && child.isAlreadyAligned !== true) {
+					selectedTeamsData.push(child);
+				}
+			});
 		});
 		setSelectedUsersData(selectedTeamsData);
 	};
 
 	const handleCancel = () => {
+		setAnchorElCallouts && setAnchorElCallouts(null);
+		setCallOut && setCallOut(initialCallout);
 		setCurrentScreen(0);
 		handleClose();
 	};
@@ -249,6 +269,10 @@ export const TeamsKr: React.FC<any> = (props) => {
 							getCurrencyIcon={getCurrencyIcon}
 							handleBack={handleBack}
 							handleCancel={handleCancel}
+							setCallOut={setCallOut}
+							setAnchorElCallouts={setAnchorElCallouts}
+							initialCallout={initialCallout}
+							calloutsData={calloutsData}
 						/>
 					) : currentScreen === 2 ? (
 						<TeamContributorDetail
@@ -274,6 +298,16 @@ export const TeamsKr: React.FC<any> = (props) => {
 							teamDetails={teamDetails}
 							targetValue={targetValue}
 							dueCycle={dueCycle}
+							setCallOut={setCallOut}
+							setAnchorElCallouts={setAnchorElCallouts}
+							initialCallout={initialCallout}
+							showAssignKrDateCallouts={showAssignKrDateCallouts}
+							setShowAssignKrDateCallouts={setShowAssignKrDateCallouts}
+							setShowAssignKrTargetCallouts={setShowAssignKrTargetCallouts}
+							showAssignKrTargetCallouts={showAssignKrTargetCallouts}
+							showAssignKrTitleCallouts={showAssignKrTitleCallouts}
+							setShowAssignKrTitleCallouts={setShowAssignKrTitleCallouts}
+							calloutsData={calloutsData}
 						/>
 					) : (
 						<TeamMembersList
@@ -291,11 +325,25 @@ export const TeamsKr: React.FC<any> = (props) => {
 							keyData={keyData}
 							userAligned={userAligned}
 							disabledNodes={disabledNodes}
+							setCallOut={setCallOut}
+							setAnchorElCallouts={setAnchorElCallouts}
+							initialCallout={initialCallout}
+							calloutsData={calloutsData}
+							selectedParents={selectedParents}
+							setSelectedParents={setSelectedParents}
 						/>
 					)}
 				</Box>
 			) : (
 				<span></span>
+			)}
+			{modalProps && modalProps.open && (
+				<AlertDialog
+					module='organization'
+					message={modalProps.message}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalProps.open}
+				/>
 			)}
 		</Fragment>
 	);

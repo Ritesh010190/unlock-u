@@ -102,6 +102,7 @@ const mapStateToProps = (state) => {
 		isClosedByUser: state.commonReducer.isClosedByUser,
 		cycleDetailsAction: state.commonReducer.cycleObj,
 		onboardingCount: state.onboardingReducer.onboardingCount,
+		activeOnboardingPanel: state.onboardingReducer.activeOnboardingPanel,
 	};
 };
 

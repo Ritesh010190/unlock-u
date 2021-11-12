@@ -3388,6 +3388,9 @@ span.text-name {
 				padding: 0.75em 0;
 				.assigned-team{
 					padding: 0.625em 0;
+					padding-bottom:0px;
+					padding-top:0px;
+					
 					.MuiCheckbox-indeterminate{
 						svg{
 							path{
@@ -3777,5 +3780,24 @@ body .MuiPopover-root{
 .become-contributor-assignment{
 	.kr-btn-group{
 		margin-top:1em;
+	}
+}
+.teams-kr-tag{
+	display:flex;
+	padding-left: 0px!important;
+	.team-avatar{
+		float:left;
+		padding-left: 2px;
+			padding-right: 10px;
+		.MuiAvatar-root{
+		width: 40px!important;
+    height: 40px!important;
+		}
+	}
+}
+.teams-select-all{
+	span{
+	font-weight:500;
+	color:#000;
 	}
 }

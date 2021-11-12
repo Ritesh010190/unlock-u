@@ -41,6 +41,8 @@ export const AddUser = (props) => {
 		designationList,
 		open,
 		currentItem,
+		licenseDetails,
+		getLicenseDetails,
 	} = props;
 	const { t } = useTranslation();
 
@@ -96,7 +98,7 @@ export const AddUser = (props) => {
 			formData.firstName === '' ||
 			formData.lastName === '' ||
 			formData.emailId === '' ||
-			!isValidEmail(formData.addAdInviteUser === 1 ? formData.emailId + AdUserDomain : formData.emailId) ||
+			!isValidEmail(formData.emailId) ||
 			formData.organizationId === 0 ||
 			formData.designation === ''
 		) {
@@ -125,9 +127,11 @@ export const AddUser = (props) => {
 
 						if (type === 2) {
 							handleDrawerClose('', 'success');
+							getLicenseDetails();
 						} else if (type === 1) {
 							//this for to show success message imediately
 							// handleDrawerClose('', 'success', 1);
+							getLicenseDetails();
 						}
 						if (props.isOrganization) {
 							props.fetchOrganization();
@@ -227,7 +231,7 @@ export const AddUser = (props) => {
 
 				<div className='okr-drawer-area'>
 					<div className='drawer-head'>
-						<RadioGroup
+						{/* <RadioGroup
 							row
 							aria-label='addAdInviteUser'
 							name='addAdInviteUser'
@@ -238,7 +242,10 @@ export const AddUser = (props) => {
 								<FormControlLabel value={'1'} control={<Radio />} label={t('addUserLabel')} />
 							)}
 							<FormControlLabel value={'2'} control={<Radio />} label={t('inviteUserLabel')} />
-						</RadioGroup>
+						</RadioGroup> */}
+						<Typography className='title' variant='h3'>
+							{t('addUserLabel')}
+						</Typography>
 
 						{props.showBulkUpload && (
 							<Link className='bulk-upload-btn' onClick={(e) => openDrawer(e, 'bulkUpload')}>
@@ -249,6 +256,13 @@ export const AddUser = (props) => {
 					</div>
 					{loader && <LinearLoader data={props.addUsersStatus === 'success'} />}
 
+					{licenseDetails.note && (
+						<div className='okr-form-notes errorMsg'>
+							<Typography>
+								<strong>{`${t('RoleEditNote')}:`}</strong> {licenseDetails.note}
+							</Typography>
+						</div>
+					)}
 					<div className='okr-drawer-content' id='custom-scroll'>
 						<div className='okr-drawer-content-inner'>
 							<div className='okr-drawer-form-area'>
@@ -306,42 +320,21 @@ export const AddUser = (props) => {
 											<TextField
 												required
 												className='user-fields-col1 email-id'
-												InputProps={
-													`${formData.addAdInviteUser}` == '1'
-														? { endAdornment: <InputAdornment position='end'>{AdUserDomain}</InputAdornment> }
-														: {}
-												}
 												id='email-id'
-												label={`${formData.addAdInviteUser}` == '1' ? t('userNameLabel') : t('emailLabel')}
-												placeholder={
-													`${formData.addAdInviteUser}` == '1' ? t('userNamePlaceholder') : t('emailPlaceholder')
-												}
+												label={t('emailLabel')}
+												placeholder={t('emailPlaceholder')}
 												fullWidth
 												InputLabelProps={{
 													shrink: true,
 												}}
 												value={formData.emailId}
 												onChange={(e) => handleChange(e, 'emailId')}
-												error={
-													isFormSubmit &&
-													(formData.emailId === '' ||
-														!isValidEmail(
-															`${formData.addAdInviteUser}` == '1' ? formData.emailId + AdUserDomain : formData.emailId
-														))
-												}
+												error={isFormSubmit && (formData.emailId === '' || !isValidEmail(formData.emailId))}
 												helperText={
-													isFormSubmit &&
-													formData.emailId !== '' &&
-													!isValidEmail(
-														`${formData.addAdInviteUser}` == '1' ? formData.emailId + AdUserDomain : formData.emailId
-													)
-														? `${formData.addAdInviteUser}` == '1'
-															? t('userNameInvalid')
-															: t('emailInvalid')
+													isFormSubmit && formData.emailId !== '' && !isValidEmail(formData.emailId)
+														? t('emailInvalid')
 														: isFormSubmit && formData.emailId === ''
-														? `${formData.addAdInviteUser}` == '1'
-															? t('userNameRequired')
-															: t('emailRequired')
+														? t('emailRequired')
 														: ''
 												}
 											/>
