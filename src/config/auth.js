@@ -103,12 +103,22 @@ axios.interceptors.response.use(
 						account: msalAccounts,
 					})
 					.then((response) => {
-						setLocalStorageItem('tokenId', JSON.stringify(response.idToken));
-						setLocalStorageItem('accessTokenId', JSON.stringify(response.accessToken));
-						axios.defaults.headers.common['Authorization'] = 'Bearer ' + response.idToken;
-						originalRequest.headers['Authorization'] = 'Bearer ' + response.idToken;
-						processQueue(null, response.idToken);
-						resolve(axios(originalRequest));
+						const token = jwtDecode(response.idToken);
+						var tokenExpTime = toDate(token.exp); // get current date
+						if (token === null || tokenExpTime <= toDate(Date.now())) {
+							console.log('tokenExpTime',tokenExpTime);
+							console.log(' toDate(Date.now())', toDate(Date.now()));
+							logoutUser();
+						}
+						else
+						{
+							setLocalStorageItem('tokenId', JSON.stringify(response.idToken));
+							setLocalStorageItem('accessTokenId', JSON.stringify(response.accessToken));
+							axios.defaults.headers.common['Authorization'] = 'Bearer ' + response.idToken;
+							originalRequest.headers['Authorization'] = 'Bearer ' + response.idToken;
+							processQueue(null, response.idToken);
+							resolve(axios(originalRequest));
+						}
 					})
 					.catch((err) => {
 						processQueue(err, null);
@@ -133,8 +143,19 @@ const refreshToken = () => {
 			account: msalAccounts,
 		})
 		.then((response) => {
-			setLocalStorageItem('tokenId', JSON.stringify(response.idToken));
-			setLocalStorageItem('accessTokenId', JSON.stringify(response.accessToken));
+			const token = jwtDecode(response.idToken);
+			var tokenExpTime = toDate(token.exp); // get current date
+			
+			if (token === null || tokenExpTime <= toDate(Date.now())) {
+				console.log('tokenExpTime',tokenExpTime);
+				console.log(' toDate(Date.now())', toDate(Date.now()));
+				logoutUser();
+			}
+			else
+			{
+				setLocalStorageItem('tokenId', JSON.stringify(response.idToken));
+				setLocalStorageItem('accessTokenId', JSON.stringify(response.accessToken));
+			}
 		})
 		.catch((error) => {
 			console.log(error);
@@ -142,23 +163,9 @@ const refreshToken = () => {
 		});
 };
 const logoutUser = () => {
-	const msalAccounts = JSON.parse(getLocalStorageItem('msalAccounts'));
-	if (msalAccounts) {
-		msalInstance
-			.logoutRedirect({
-				account: msalAccounts,
-				postLogoutRedirectUri: LOGOUT_INITIATOR_URL,
-			})
-			.catch((err) => {
-				clearLocalStorage();
-				sessionStorage.clear();
-				window.location.href = AZURE_LOGOUTURI;
-			});
-	} else {
-		clearLocalStorage();
-		sessionStorage.clear();
-		window.location.href = AZURE_LOGOUTURI;
-	}
+	clearLocalStorage();
+	sessionStorage.clear();
+	window.location.href = AZURE_LOGOUTURI;
 };
 
 const toDate = (eObj) => {
