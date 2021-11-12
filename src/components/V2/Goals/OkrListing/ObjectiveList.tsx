@@ -252,7 +252,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 
 	const expendKeyResult = (goal: any) => {
 		let hightLghtKr: any = getLocalStorageItem('highlightGoalKey') || 0;
-
+		
 		if (
 			getLocalStorageItem('goalType') &&
 			getLocalStorageItem('goalType') === '1' &&
@@ -275,8 +275,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			}
 		} else if (
 			//checking if request 1:1
-			parseInt(hightLghtKr) === okr.goalObjectiveId ||
-			goal.myGoalsDetails.find((item: any) => item.goalKeyId === parseInt(hightLghtKr))
+			(parseInt(hightLghtKr) === okr.goalObjectiveId ||
+			goal.myGoalsDetails.find((item: any) => item.goalKeyId === parseInt(hightLghtKr)) && props.listOkrSuccess === 'success')
 		) {
 			expandKeyResult(null, goal, 'expand');
 			return true;

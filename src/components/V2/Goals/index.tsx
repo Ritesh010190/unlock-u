@@ -127,6 +127,7 @@ export const Goals: React.FC<any> = (props) => {
 		linkedObjectiveId: 0,
 	};
 
+	let getCycle = JSON.parse(getLocalStorageItem('otherCycleObjective') || '{}');
 	useEffect(() => {
 		if (!currentUser) {
 			//== remove ActiveTab for alignment-map
@@ -138,10 +139,20 @@ export const Goals: React.FC<any> = (props) => {
 		// 	skipCount: 0,
 		// 	readyCount: 0,
 		// });
-		props.getOnboardingCount();
-		props.getOkrMasterData();
-		props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
-		fetchOkr(true);
+		if(getCycle.cycleId && getCycle.year){
+            if((getCycle.cycleId === cycleId) && props.listOkrSuccess === ''){
+				props.getOnboardingCount();
+				props.getOkrMasterData();
+				props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
+                fetchOkr(true);
+            }
+        }else if(!getCycle.cycleId){
+			props.getOnboardingCount();
+			props.getOkrMasterData();
+			props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
+            fetchOkr(true);
+        }
+
 		return () => {
 			setShowAddGoal(false);
 			clearAllFilter();
