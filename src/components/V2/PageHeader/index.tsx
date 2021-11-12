@@ -11,6 +11,7 @@ import { PeopleHeader } from './PeopleHeader';
 import { PersonalFeedbackAction } from '../../PersonalFeedback/PersonalFeedbackAction';
 import './style.scss';
 import { OnBoardingPopup } from '../../Common/OnBoardingPopup';
+import { HOME } from '../../../config/app-url';
 
 export const PageHeader: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
@@ -156,7 +157,7 @@ export const PageHeader: React.FC<any> = (props) => {
 						) : (
 							<PersonalFeedbackAction {...props} loggedInUser={!currentUser} userDetail={userDetail} />
 						)}
-						<CreateAlignOkr {...props} showAddGoalForm={showAddGoalForm} isTeamSearch={true} />
+						<CreateAlignOkr {...props} showAddGoalForm={showAddGoalForm} isTeamSearch={true} panelOpenFrom={HOME} />
 
 						{modalProps.open && (
 							<AlertDialog

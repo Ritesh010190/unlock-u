@@ -30,6 +30,8 @@ import { AlignmentMapFilter } from '../AlignmentMapFilter';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
 import { ALIGNMENTMAPS, HOME } from '../../../config/app-url';
 import Feedback from '../../Feedback';
+import { CreateAlignOkr } from '../../OkrAction/CreateAlignOkr';
+import { AlignmentMap } from '../../../config/url';
 
 export const AlignmentHeader: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
@@ -835,6 +837,12 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 						) : (
 							<PersonalFeedbackAction {...props} loggedInUser={!currentUser} userDetail={userDetail} />
 						)}
+						<CreateAlignOkr
+							{...props}
+							showAddGoalForm={showAddGoalForm}
+							isTeamSearch={true}
+							panelOpenFrom={ALIGNMENTMAPS}
+						/>
 					</Box>
 				</Box>
 			</Box>
