@@ -23,20 +23,21 @@ export default function DatePicker(props) {
 		durationCycleDetail,
 		module,
 		disablePast = true,
-		isNewOkr,
+		type,
 	} = props;
 	const { t } = useTranslation();
 	const cycleEndDate = getLocalStorageItem('cycleEndDate') || 0;
 	const TextFieldComponent = (props) => {
-		return <TextField {...props} inputProps={{ readOnly: true }} />;
-	};
-
-	const TextFieldComponentCreationFlow = (props) => {
 		return (
-			<Tooltip arrow title={props.name === 'dueDate' ? t('dueDateHelpText') : t('startDateHelpText')}>
-				<TextField {...props} inputProps={{ readOnly: true }} />
-			</Tooltip>
-		);
+			<Fragment>
+				{type === 'goal' ?
+					<Tooltip arrow title={props.name === 'dueDate' ? t('dueDateHelpText') : t('startDateHelpText')}>
+						<TextField {...props} inputProps={{ readOnly: true }} />
+					</Tooltip> :
+					<TextField {...props} inputProps={{ readOnly: true }} />
+				}
+			</Fragment>
+		)
 	};
 
 	const ToolbarComponent = (props) => {
@@ -95,7 +96,7 @@ export default function DatePicker(props) {
 				maxDate={maxDate ? maxDate : new Date(cycleEndDate)}
 				error={error}
 				helperText={helperText}
-				TextFieldComponent={isNewOkr ? TextFieldComponentCreationFlow : TextFieldComponent}
+				TextFieldComponent={TextFieldComponent}
 				ToolbarComponent={ToolbarComponent}
 				onClick={(e) => {
 					e.preventDefault();

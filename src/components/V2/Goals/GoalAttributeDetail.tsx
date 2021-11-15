@@ -13,6 +13,8 @@ import {
 	ListItemText,
 	Avatar,
 	Tooltip,
+	Select,
+	MenuItem,
 } from '@material-ui/core';
 import DatePicker from '../../Common/DatePicker';
 import {
@@ -98,6 +100,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const [isLinkObjectiveInitiated, setIsLinkObjectiveInitiated] = useState<boolean>(false);
 
 	const [currentValue, setCurrentValue] = useState(0);
+	const [nature, setNature] = useState<number>(0);
 	//callout popup
 	const [showCallouts, setShowCallouts] = useState<boolean>(false);
 	useEffect(() => {
@@ -1234,6 +1237,12 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		}
 		return false;
 	};
+
+	const handleNatureOfOkr = (e:any) => {
+		console.log(e.target.value);
+		setNature(e.target.value);
+	}
+
 	return (
 		<Fragment>
 			<Box className='okr-drawer-content'>
@@ -1318,6 +1327,22 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								/>
 							</Typography>
 						</Collapse>
+						
+						{/* {okrMasterData && okrMasterData.okrNature && okrMasterData.okrNature.length > 0 &&
+							<Select
+								labelId="demo-simple-select-label"
+								id="demo-simple-select"
+								label="Age"
+								value={nature}
+								placeholder='select nature'
+								onChange={handleNatureOfOkr}
+							>
+									{okrMasterData.okrNature.map((item:any, index:any) => (
+										<MenuItem key={index} value={item.okrNatureId}>{item.name}</MenuItem>
+									))}
+							</Select>
+						} */}
+
 						<Box className='assignment-type-div'>
 							{(loggedInUserDetail.isTeamLeader || isCoachAccess) && (
 								<Box>
@@ -1364,10 +1389,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																		}}
 																		text={item.name}
 																		icon={item.goalTypeId === Enums.ONE ? <TeamIcon /> : <IndividualIcon />}
-																		title={
-																			isNewOkr &&
-																			(item.goalTypeId === Enums.ONE ? t('teamsToggleBtn') : t('indvToggleBtn'))
-																		}
+																		title={item.goalTypeId === Enums.ONE ? t('teamsToggleBtn') : t('indvToggleBtn')}
 																		disabled={
 																			!(
 																				!goalsAttribute?.goalObjectiveId ||
@@ -1421,7 +1443,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								initialCallout={initialCallout}
 							></TeamsOkr>
 						</Box>
-						{console.log(selectedTeams)}
 						<Box>
 							{!goalsAttribute.isPrivate &&
 								selectedTeams.length > 0 &&
@@ -1663,7 +1684,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 										updateGoalStartDate(detail, false);
 									}
 								}}
-								isNewOkr={isNewOkr}
+								type={'goal'}
 							/>
 							<DatePicker
 								currentCycleEndDate={currentCycleEndDate}
@@ -1725,7 +1746,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 										updateGoalDueDate(detail.endOfMonthDate, false);
 									}
 								}}
-								isNewOkr={isNewOkr}
+								type={'goal'}
 							/>
 						</Typography>
 						{!goalsAttribute.isPrivate && (
