@@ -1,5 +1,5 @@
 import React, { Fragment, useEffect, useRef, useState } from 'react';
-import { Box, Collapse, Slider, TextField, Tooltip, Typography } from '@material-ui/core';
+import { Box, ClickAwayListener, Collapse, Slider, TextField, Tooltip, Typography } from '@material-ui/core';
 import { CancelIcon } from '../../../config/svg/Action';
 import { Enums } from '../../../config/enums';
 import DatePicker from '../../Common/DatePicker';
@@ -259,6 +259,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [inputRefOkrTitle]);
 
+	//black tooltip for seeting icon
 	useEffect(() => {
 		//Callout for Setting OKR Icon
 		if (objectiveDetail?.isTyped && isAutoSaving) {
@@ -290,6 +291,19 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [activeOnboardingPanel]);
 
+	//black tooltip for date settings
+	//custom tooltip open
+	const [tooltipOpen, setTooltipOpen] = React.useState(false);
+
+	const tooltipHandleClose = (e: any) => {
+		e.preventDefault();
+		setTooltipOpen(false);
+	};
+
+	const tooltipHandleOpen = (e: any) => {
+		e.preventDefault();
+		setTooltipOpen(true);
+	};
 	return (
 		<Collapse in={showAddGoal}>
 			<Box className='create-okr-card'>
@@ -342,7 +356,15 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 									</Box>
 								</Box>
 								<Box className='okr-col3'>
-									<Tooltip title={t('okrDuedateTooltip')} arrow>
+									<Tooltip
+										//open={tooltipOpen}
+										//onClose={tooltipHandleClose}
+										//onOpen={(e) => {
+										//	tooltipHandleOpen(e);
+										//}}
+										title={t('okrDuedateTooltip')}
+										arrow
+									>
 										<Box className='date-settings'>
 											<Box className='calender-date'>
 												<DatePicker
