@@ -136,7 +136,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 		prev: false,
 		next: false,
 		done: false,
-		tooltipIcon: '',
+		tooltipIcon: <></>,
 	};
 	const calloutsData = [
 		{
@@ -149,7 +149,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 			prev: false,
 			next: true,
 			done: false,
-			tooltipIcon: '',
+			tooltipIcon: <></>,
 		},
 		{
 			open: true,
@@ -161,7 +161,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 			prev: true,
 			next: true,
 			done: false,
-			tooltipIcon: '',
+			tooltipIcon: <></>,
 		},
 		{
 			open: true,
@@ -173,7 +173,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 			prev: true,
 			next: true,
 			done: false,
-			tooltipIcon: '',
+			tooltipIcon: <></>,
 		},
 		{
 			open: true,
@@ -185,7 +185,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 			prev: true,
 			next: false,
 			done: true,
-			tooltipIcon: '',
+			tooltipIcon: <></>,
 		},
 		{
 			open: true,
@@ -197,7 +197,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 			prev: false,
 			next: false,
 			done: false,
-			tooltipIcon: `${(<HayHandIcon />)}`,
+			tooltipIcon: <HayHandIcon />,
 		},
 	];
 	const [callOut, setCallOut] = useState(initialCallout);

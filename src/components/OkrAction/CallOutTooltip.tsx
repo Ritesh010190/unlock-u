@@ -29,40 +29,38 @@ export const CallOutTooltip: React.FC<any> = (props) => {
 		  }
 		: {};
 	return (
-		<Popper
-			className={iconForText ? props.classname : `callout-tooltip  ${props.classname}`}
-			open={open}
-			anchorEl={props.anchorEl}
-			placement={props.placement ? props.placement : 'bottom-start'}
-			modifiers={modifiers}
-		>
-			{({ TransitionProps }) => (
-				<Grow {...TransitionProps}>
-					<ClickAwayListener onClickAway={handleClose}>
-						<>
-							<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={handleClose} />
-							<Typography variant='body1'>{props.tooltipIcon}</Typography>
-							<Typography variant='body1'>
-								{iconForText && <WavingHandIcon />}
-								{props.text}
-							</Typography>
-							<Box
-								className={`callout-btn ${
-									(showNext && showPrevious) || (showDone && showPrevious)
-										? ' '
-										: showNext || showDone
-										? 'callout-btn-onlysingle'
-										: ' '
-								}`}
-							>
-								{showPrevious && <OKRButton className='prev-btn' text={`Prev`} handleClick={handlePrev} />}
-								{showNext && <OKRButton className='next-btn' text={`Next`} handleClick={handleNext} />}
-								{showDone && <OKRButton className='done-btn' text={`Done`} handleClick={handleClose} />}
-							</Box>
-						</>
-					</ClickAwayListener>
-				</Grow>
-			)}
-		</Popper>
+		<ClickAwayListener onClickAway={handleClose}>
+			<Popper
+				className={iconForText ? props.classname : `callout-tooltip  ${props.classname}`}
+				open={open}
+				anchorEl={props.anchorEl}
+				placement={props.placement ? props.placement : 'bottom-start'}
+				modifiers={modifiers}
+			>
+				{({ TransitionProps }) => (
+					<Grow {...TransitionProps}>
+						<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={handleClose} />
+						<Typography variant='body1'>{props.tooltipIcon}</Typography>
+						<Typography variant='body1'>
+							{iconForText && <WavingHandIcon />}
+							{props.text}
+						</Typography>
+						<Box
+							className={`callout-btn ${
+								(showNext && showPrevious) || (showDone && showPrevious)
+									? ' '
+									: showNext || showDone
+									? 'callout-btn-onlysingle'
+									: ' '
+							}`}
+						>
+							{showPrevious && <OKRButton className='prev-btn' text={`Prev`} handleClick={handlePrev} />}
+							{showNext && <OKRButton className='next-btn' text={`Next`} handleClick={handleNext} />}
+							{showDone && <OKRButton className='done-btn' text={`Done`} handleClick={handleClose} />}
+						</Box>
+					</Grow>
+				)}
+			</Popper>
+		</ClickAwayListener>
 	);
 };
