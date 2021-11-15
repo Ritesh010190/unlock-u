@@ -1330,53 +1330,36 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							</Typography>
 						</Collapse>
 
-						{/* {okrMasterData && okrMasterData.okrNature && okrMasterData.okrNature.length > 0 &&
-							<Select
-								labelId="demo-simple-select-label"
-								id="demo-simple-select"
-								label="Age"
-								value={nature}
-								placeholder='select nature'
-								onChange={handleNatureOfOkr}
-							>
+						{okrMasterData && okrMasterData.okrNature && okrMasterData.okrNature.length > 0 &&
+							<Box className='okr-nature-field'>
+								<FormLabel component='legend'>{t('natureOfOkr')}</FormLabel>
+								<Select
+									onChange={handleNatureOfOkr}
+									value={nature}
+									displayEmpty
+									style={{ width: 318 }}
+									MenuProps={{
+										PopoverClasses: { paper: 'okr-nature-menu' },
+									}}
+								>
+									{!nature &&
+										<MenuItem value={0} className='okr-nature-menulist' disabled>
+											<em>Select from the list...</em>
+										</MenuItem>
+									}
 									{okrMasterData.okrNature.map((item:any, index:any) => (
-										<MenuItem key={index} value={item.okrNatureId}>{item.name}</MenuItem>
+										<MenuItem key={index} value={item.okrNatureId} className='okr-nature-menulist'>
+											<OperationalIcon />
+											{/* <AspirationalIcon /> */}
+											<Box>
+												<Typography>{item.name}</Typography>
+												<Typography variant='body2'>{item.description}</Typography>
+											</Box>
+										</MenuItem>
 									))}
-							</Select>
-						} */}
-
-						<Box className='okr-nature-field'>
-							<FormLabel component='legend'>{t('natureOfOkr')}</FormLabel>
-							<Select
-								//onChange={handleChange}
-								//value={okrNature}
-								displayEmpty
-								style={{ width: 318 }}
-								MenuProps={{
-									PopoverClasses: { paper: 'okr-nature-menu' },
-								}}
-							>
-								<MenuItem className='okr-nature-menulist' disabled value=''>
-									<em>Select from the list...</em>
-								</MenuItem>
-								<MenuItem className='okr-nature-menulist'>
-									<OperationalIcon />
-									<Box>
-										<Typography>Operational</Typography>
-										<Typography variant='body2'>Select this nature if this OKR is aligned with Company</Typography>
-									</Box>
-								</MenuItem>
-								<MenuItem className='okr-nature-menulist'>
-									<AspirationalIcon />
-									<Box>
-										<Typography>Aspiration</Typography>
-										<Typography variant='body2'>
-											Select this nature if this OKR is aligned with daily execution
-										</Typography>
-									</Box>
-								</MenuItem>
-							</Select>
-						</Box>
+								</Select>
+							</Box>
+						}
 						<Box className='assignment-type-div'>
 							{(loggedInUserDetail.isTeamLeader || isCoachAccess) && (
 								<Box>
