@@ -323,6 +323,10 @@ export const GoalAttributes: React.FC<any> = (props) => {
 						showPrevForSubmitCallouts={showPrevForSubmitCallouts}
 						setShowPrevForSubmitCallouts={setShowPrevForSubmitCallouts}
 						{...props}
+						isCoachAccess={
+							(!goalsAttribute.goalStatusId || goalsAttribute.goalStatusId === Enums.GOAL_STATUS_DRAFT) &&
+							isModulePermission(1, 'MyGoal', 'Coach')
+						}
 					/>
 				}
 				moreButton={<></>}

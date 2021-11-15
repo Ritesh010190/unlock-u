@@ -1,6 +1,6 @@
 import React, { Fragment } from 'react';
 import moment from 'moment';
-import { Box, Button, TextField } from '@material-ui/core';
+import { Box, Button, TextField, Tooltip } from '@material-ui/core';
 import { MuiPickersUtilsProvider, KeyboardDatePicker } from '@material-ui/pickers';
 import DateFnsUtils from '@date-io/date-fns';
 import { getLocalStorageItem } from '../../services/StorageService';
@@ -23,11 +23,16 @@ export default function DatePicker(props) {
 		durationCycleDetail,
 		module,
 		disablePast = true,
+		isNewOkr,
 	} = props;
 	const { t } = useTranslation();
 	const cycleEndDate = getLocalStorageItem('cycleEndDate') || 0;
 	const TextFieldComponent = (props) => {
 		return <TextField {...props} inputProps={{ readOnly: true }} />;
+	};
+
+	const TextFieldComponentCreationFlow = (props) => {
+		return <Tooltip arrow title={props.name === 'dueDate' ? t('dueDateHelpText') : t('startDateHelpText') }><TextField {...props} inputProps={{ readOnly: true }} /></Tooltip>;
 	};
 
 	const ToolbarComponent = (props) => {
@@ -86,12 +91,13 @@ export default function DatePicker(props) {
 				maxDate={maxDate ? maxDate : new Date(cycleEndDate)}
 				error={error}
 				helperText={helperText}
-				TextFieldComponent={TextFieldComponent}
+				TextFieldComponent={isNewOkr ? TextFieldComponentCreationFlow : TextFieldComponent}
 				ToolbarComponent={ToolbarComponent}
 				onClick={(e) => {
 					e.preventDefault();
 					e.stopPropagation();
 				}}
+				name={name}
 			/>
 		</MuiPickersUtilsProvider>
 	);

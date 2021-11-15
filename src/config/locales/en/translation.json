@@ -616,7 +616,7 @@
 	"acceptance": "Acceptance",
 	"action": "Action",
 	"KRAssignmentType": "How would you like to assign this Key Result?",
-	"ObjectiveFor": "Who is this Objective for?",
+	"ObjectiveFor": "Select your Objective Type",
 	"OKRAssignmentType": "Who would you want to assign to?",
 	"OKROwnerDetails": "Who is the owner?",
 	"okrTeamDetails": "Your Selected Team",
@@ -627,6 +627,7 @@
 	"standalone": "Standalone",
 	"withParentObjective": "With Parent Objective",
 	"goalAttributeText": "Objective Attributes",
+	"giveNameGoalAttributeText": "Hey, lets give a name to your Objective",
 	"KrAttributeText": "Key Result Attributes",
 	"letsAssignContributor": "Let’s Assign Contributor(s)",
 	"deleteKeyResult": "Delete Key Result",
@@ -797,7 +798,11 @@
 	"assignKrDueDateGuidedText":"Assign Key Result's Due Date for the contributor.",
 	"assignKrTargetGuidedText":"Let's start with the first one. Assign a target by clicking on “+ Target”",
 	"showContributors":"Simply manage all your contributors under this tab.",
-	"indvContributors":"Pheww! Almost done. You can assign this key result as standalone or with parent objective you created. You can make small edits here before you hit assign."
-	
-	
+	"indvContributors":"Pheww! Almost done. You can assign this key result as standalone or with parent objective you created. You can make small edits here before you hit assign.",
+	"descriptionPlaceHolderForObjAttr": "You can detail out your Objective and even add reference links, for your contributors to take a look at.",
+	"teamsToggleBtn": "OKR will be owned by you & created for your team, but you can also seek help from others by adding contributors",
+	"indvToggleBtn": "OKR will be owned by you but you can also seek help from others by adding contributors",
+	"objectiveTypeError": "Please select objective type",
+	"startDateHelpText": "Define when this OKR progress should commence",
+	"dueDateHelpText": "Define when this OKR should be achieved by"
 }

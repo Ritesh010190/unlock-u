@@ -2145,6 +2145,7 @@ export const OkrListing: React.FC<any> = (props) => {
 								isTabChanged={isTabChanged}
 								setIsTabChanged={setIsTabChanged}
 								addObjectiveCallback={addObjectiveCallback}
+								isNewOkr={true}
 							/>
 						)}
 					</Fragment>
