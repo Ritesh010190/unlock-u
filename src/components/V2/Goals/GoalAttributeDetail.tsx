@@ -1330,7 +1330,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							</Typography>
 						</Collapse>
 
-						{okrMasterData && okrMasterData.okrNature && okrMasterData.okrNature.length > 0 &&
+						{okrMasterData && okrMasterData.okrNature && okrMasterData.okrNature.length > 0 && (
 							<Box className='okr-nature-field'>
 								<FormLabel component='legend'>{t('natureOfOkr')}</FormLabel>
 								<Select
@@ -1342,12 +1342,12 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 										PopoverClasses: { paper: 'okr-nature-menu' },
 									}}
 								>
-									{!nature &&
+									{!nature && (
 										<MenuItem value={0} className='okr-nature-menulist' disabled>
 											<em>Select from the list...</em>
 										</MenuItem>
-									}
-									{okrMasterData.okrNature.map((item:any, index:any) => (
+									)}
+									{okrMasterData.okrNature.map((item: any, index: any) => (
 										<MenuItem key={index} value={item.okrNatureId} className='okr-nature-menulist'>
 											<OperationalIcon />
 											{/* <AspirationalIcon /> */}
@@ -1359,7 +1359,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 									))}
 								</Select>
 							</Box>
-						}
+						)}
 						<Box className='assignment-type-div'>
 							{(loggedInUserDetail.isTeamLeader || isCoachAccess) && (
 								<Box>
