@@ -1238,10 +1238,10 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		return false;
 	};
 
-	const handleNatureOfOkr = (e:any) => {
+	const handleNatureOfOkr = (e: any) => {
 		console.log(e.target.value);
 		setNature(e.target.value);
-	}
+	};
 
 	return (
 		<Fragment>
@@ -1327,7 +1327,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								/>
 							</Typography>
 						</Collapse>
-						
+
 						{/* {okrMasterData && okrMasterData.okrNature && okrMasterData.okrNature.length > 0 &&
 							<Select
 								labelId="demo-simple-select-label"
