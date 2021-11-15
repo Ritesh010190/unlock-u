@@ -7,7 +7,7 @@ import { SaveAsDraft, SettingsIcon } from '../../../config/svg/MyGoalSvg';
 import { CreateKeyResult } from './../../V2/Goals/KeyResult/CreateKeyResult';
 import { OKRButton } from '../../Common/OKRButton';
 import { getUserDetails } from '../../../config/utils';
-import { AddIconSvg, HayHandIcon } from '../../../config/svg/CommonSvg';
+import { AddIconSvg, DeleteIcon, HayHandIcon } from '../../../config/svg/CommonSvg';
 import { CallOutTooltip } from '../CallOutTooltip';
 import { getLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
@@ -39,7 +39,6 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 		setShowKr,
 		autoSaveData,
 		isAutoSaving,
-		listOkrResult,
 		isDataSaved,
 		setIsDataSaved,
 		activeOnboardingPanel,
@@ -139,7 +138,6 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 		done: false,
 		tooltipIcon: '',
 	};
-
 	const calloutsData = [
 		{
 			open: true,
@@ -206,7 +204,6 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 	const [anchorElCallouts, setAnchorElCallouts] = useState(null);
 	const [showKrCallouts, setShowKrCallouts] = useState(false);
 	const [showKrSettingCallouts, setShowKrSettingCallouts] = useState(false);
-
 	const inputRefOkrTitle: any = useRef();
 	const inputRefOkrSetting: any = useRef();
 	const nextCallout = (currentCalloutIndex: Number) => {
@@ -226,6 +223,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 			setCallOut(initialCallout);
 		}
 	};
+
 	const prevCallout = (currentCalloutIndex: Number) => {
 		setShowKrCallouts(false);
 		setShowKrSettingCallouts(false);
@@ -273,7 +271,9 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 				setCallOut(initialCallout);
 			}, 3000);
 		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [objectiveDetail, isAutoSaving]);
+
 	useEffect(() => {
 		if (showAddGoal && activeOnboardingPanel === 'createOkr') {
 			setShowCallouts(true);
@@ -293,7 +293,11 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 	return (
 		<Collapse in={showAddGoal}>
 			<Box className='create-okr-card'>
-				<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={handleCloseCreateGoal} />
+				<OKRButton
+					className='cancel-btn'
+					icon={<CancelIcon />}
+					handleClick={(e) => handleCloseCreateGoal(e, 'cancel')}
+				/>
 				<Box className='create-obj'>
 					<Box className='create-obj-col'>
 						<Box className='okr-col1'>
@@ -402,6 +406,14 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 								}}
 								text={t('attributesLabel')}
 								title={t('okrHoverText')}
+							/>
+							<OKRButton
+								className='delete-btn'
+								icon={<DeleteIcon />}
+								handleClick={(e) => handleCloseCreateGoal(e, 'delete')}
+								handleOver={(e) => {}}
+								text={t('deleteObjective')}
+								title={t('okrDeleteHoverText')}
 							/>
 							{objectiveDetail?.isTyped && isAutoSaving ? (
 								<Box className='spinner'>
