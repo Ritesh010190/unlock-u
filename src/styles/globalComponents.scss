@@ -2253,8 +2253,16 @@ body{
 				&:last-child{
 					border:none;
 				}
+				&:hover{
+					background: $color10;
+				}
 				svg {
+					width: 1.5em;
+					height: 1.5em;
 					margin-right: 1.25em;
+				}
+				.MuiTouchRipple-root{
+					display:none;
 				}
 			}
 		}

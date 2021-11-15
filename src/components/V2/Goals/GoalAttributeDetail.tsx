@@ -1321,6 +1321,14 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								displayEmpty
 								style={{ width: 318 }}
 								MenuProps={{
+									anchorOrigin: {
+										vertical: 'bottom',
+										horizontal: 'left',
+									},
+									transformOrigin: {
+										vertical: 'top',
+										horizontal: 'left',
+									},
 									PopoverClasses: { paper: 'okr-nature-menu' },
 								}}
 							>
