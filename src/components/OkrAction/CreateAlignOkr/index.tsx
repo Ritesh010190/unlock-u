@@ -171,9 +171,9 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 					vertical: 'bottom',
 					horizontal: 'right',
 				}}
-				searchPlaceHolderText={isTeamSearch ? t('SearchTeamColleague') : t('SearchEmployee')}
+				searchPlaceHolderText={t('SearchTeamColleague')}
 				handleSearchUserInputChange={handleSearchUserInputChange}
-				isTeamSearch={isTeamSearch ? isTeamSearch : false}
+				isTeamSearch={true}
 			/>
 		</React.Fragment>
 	);

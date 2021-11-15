@@ -837,12 +837,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 						) : (
 							<PersonalFeedbackAction {...props} loggedInUser={!currentUser} userDetail={userDetail} />
 						)}
-						<CreateAlignOkr
-							{...props}
-							showAddGoalForm={showAddGoalForm}
-							isTeamSearch={true}
-							panelOpenFrom={ALIGNMENTMAPS}
-						/>
+						<CreateAlignOkr {...props} showAddGoalForm={showAddGoalForm} panelOpenFrom={ALIGNMENTMAPS} />
 					</Box>
 				</Box>
 			</Box>

@@ -157,7 +157,7 @@ export const PageHeader: React.FC<any> = (props) => {
 						) : (
 							<PersonalFeedbackAction {...props} loggedInUser={!currentUser} userDetail={userDetail} />
 						)}
-						<CreateAlignOkr {...props} showAddGoalForm={showAddGoalForm} isTeamSearch={true} panelOpenFrom={HOME} />
+						<CreateAlignOkr {...props} showAddGoalForm={showAddGoalForm} panelOpenFrom={HOME} />
 
 						{modalProps.open && (
 							<AlertDialog
