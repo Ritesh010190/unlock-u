@@ -2100,13 +2100,7 @@ export const OkrListing: React.FC<any> = (props) => {
 						)}
 
 						<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
-						<CreateAlignOkr
-							{...props}
-							isTeamSearch={true}
-							showAddGoalForm={showAddGoalForm}
-							currentCycleId={currentCycleId}
-							year={year}
-						/>
+						<CreateAlignOkr {...props} showAddGoalForm={showAddGoalForm} panelOpenFrom={HOME} />
 					</Box>
 				</Fragment>
 			</Box>
