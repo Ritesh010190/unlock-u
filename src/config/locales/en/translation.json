@@ -802,7 +802,7 @@
 	"assignKrTargetGuidedText": "Let's start with the first one. Assign a target by clicking on “+ Target”",
 	"showContributors": "Simply manage all your contributors under this tab.",
 	"indvContributors": "Pheww! Almost done. You can assign this key result as standalone or with parent objective you created. You can make small edits here before you hit assign.",
-	"okrSettingTooltipText": "Hey! {{brtag}} Other details can be filled through the attributes panel",
+	"okrSettingTooltipText": "Hey! <br /> Other details can be filled through the attributes panel",
 	"okrButtonDisableTooltip": "You need to add at least 1 Key Result to Submit the OKR",
 	"okrSubmitButtonTooltip": "By submitting the OKR, you are committing to try and achieve your set target",
 	"okrSubmitAnotherButtonTooltip": "Commit to this OKR and create a new one",

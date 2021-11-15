@@ -48,7 +48,6 @@ export const CallOutTooltip: React.FC<any> = (props) => {
 							)}
 							<Typography variant='body1'>
 								{iconForText && <WavingHandIcon />}
-								{props.text}
 								<span dangerouslySetInnerHTML={{ __html: props.text }}></span>
 							</Typography>
 							<Box
