@@ -32,7 +32,11 @@ export default function DatePicker(props) {
 	};
 
 	const TextFieldComponentCreationFlow = (props) => {
-		return <Tooltip arrow title={props.name === 'dueDate' ? t('dueDateHelpText') : t('startDateHelpText') }><TextField {...props} inputProps={{ readOnly: true }} /></Tooltip>;
+		return (
+			<Tooltip arrow title={props.name === 'dueDate' ? t('dueDateHelpText') : t('startDateHelpText')}>
+				<TextField {...props} inputProps={{ readOnly: true }} />
+			</Tooltip>
+		);
 	};
 
 	const ToolbarComponent = (props) => {
