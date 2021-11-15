@@ -477,7 +477,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 					<></>
 				)}
 
-				<Box display='flex' justifyContent='space-between'>
+				<Box display='flex' justifyContent='flex-end'>
 					{/* <Box
 						className={`create-okr-actions ${
 							Boolean(objectiveDetail) && objectiveDetail?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR
