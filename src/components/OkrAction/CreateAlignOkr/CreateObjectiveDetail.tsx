@@ -376,7 +376,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 								<Box className='okr-col4'>
 									<Box className='obj-progress'>
 										<Slider aria-label={t('MyGoalProgressSlider')} valueLabelDisplay='off' marks={false} disabled />
-										<Typography variant='body2'>{t('MyGoalPdfNotStarted')}</Typography>
+										<Typography variant='body2'>{t('notSubmitted')}</Typography>
 									</Box>
 								</Box>
 							</Fragment>
@@ -465,9 +465,8 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 					<></>
 				)}
 
-				{/* {Boolean(objectiveDetail) && objectiveDetail?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR ? ( */}
 				<Box display='flex' justifyContent='space-between'>
-					<Box
+					{/* <Box
 						className={`create-okr-actions ${
 							Boolean(objectiveDetail) && objectiveDetail?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR
 								? ''
@@ -481,7 +480,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 							disabled={isAutoSaving || formSubmit || objectiveDetail?.objectiveName?.trim() === ''}
 							handleClick={(event: any) => handleSaveObjective(event, 3)}
 						/>
-					</Box>
+					</Box> */}
 					<Box
 						className={`create-okr-actions ${
 							Boolean(objectiveDetail) && objectiveDetail?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR
