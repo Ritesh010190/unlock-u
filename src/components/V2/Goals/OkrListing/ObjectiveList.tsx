@@ -527,6 +527,10 @@ export const ObjectiveList: React.FC<any> = (props) => {
 						<DragIndicator />
 						<List component='ul'>
 							<ListItem className='okr-col1 okr-drag-wrap'>
+								<Box className='okr-nature-type-tag'>
+									<Typography className='operational'>{t('operationalLevel')}</Typography>
+									<Typography className='aspirational'>{t('aspirationalLevel')}</Typography>
+								</Box>
 								<Box className='okr-objective' onClick={(e) => handleUserClickOnCard(e, okr)}>
 									<Box>
 										{!okr.edit ? (

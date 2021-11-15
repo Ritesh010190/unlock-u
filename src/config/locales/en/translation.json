@@ -804,5 +804,8 @@
 	"indvToggleBtn": "OKR will be owned by you but you can also seek help from others by adding contributors",
 	"objectiveTypeError": "Please select objective type",
 	"startDateHelpText": "Define when this OKR progress should commence",
-	"dueDateHelpText": "Define when this OKR should be achieved by"
+	"dueDateHelpText": "Define when this OKR should be achieved by",
+	"operationalLevel": "Operational",
+	"aspirationalLevel": "Aspirational",
+	"natureOfOkr": "What is the Nature of this OKR?"
 }
