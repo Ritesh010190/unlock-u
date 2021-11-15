@@ -1,5 +1,5 @@
 import React, { Fragment, useEffect, useRef, useState } from 'react';
-import { Box, Collapse, Slider, TextField, Typography } from '@material-ui/core';
+import { Box, Collapse, Slider, TextField, Tooltip, Typography } from '@material-ui/core';
 import { CancelIcon } from '../../../config/svg/Action';
 import { Enums } from '../../../config/enums';
 import DatePicker from '../../Common/DatePicker';
@@ -338,38 +338,40 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 									</Box>
 								</Box>
 								<Box className='okr-col3'>
-									<Box className='date-settings'>
-										<Box className='calender-date'>
-											<DatePicker
-												value={objectiveDetail.endDate}
-												handleDateChange={(date: any) => {
-													setModalPropsOKR({
-														open: true,
-														type: 'updateDateForOKR',
-														message: hasContributor(objectiveDetail)
-															? t('updateObjectiveAttribute')
-															: t('updateObjAttrNoContributor'),
-														module: 'user',
-														data: { date: date, okr: objectiveDetail },
-													});
-												}}
-												name={''}
-												showLabel={false}
-												minDate={new Date()}
-												maxDate={new Date(currentCycleEndDate)}
-												error={''}
-												helperText={''}
-												format='MMM d'
-												open={openCalender}
-												handleKeyboardButtonClick={handleKeyboardButtonClick}
-												disableToolbar={false}
-												durationCycleDetail={durationCycleDetail}
-												handleEndOfMonthDateSelection={handleEndOfMonthDateSelection}
-												module='goal'
-											/>
+									<Tooltip title={t('okrDuedateTooltip')} arrow>
+										<Box className='date-settings'>
+											<Box className='calender-date'>
+												<DatePicker
+													value={objectiveDetail.endDate}
+													handleDateChange={(date: any) => {
+														setModalPropsOKR({
+															open: true,
+															type: 'updateDateForOKR',
+															message: hasContributor(objectiveDetail)
+																? t('updateObjectiveAttribute')
+																: t('updateObjAttrNoContributor'),
+															module: 'user',
+															data: { date: date, okr: objectiveDetail },
+														});
+													}}
+													name={''}
+													showLabel={false}
+													minDate={new Date()}
+													maxDate={new Date(currentCycleEndDate)}
+													error={''}
+													helperText={''}
+													format='MMM d'
+													open={openCalender}
+													handleKeyboardButtonClick={handleKeyboardButtonClick}
+													disableToolbar={false}
+													durationCycleDetail={durationCycleDetail}
+													handleEndOfMonthDateSelection={handleEndOfMonthDateSelection}
+													module='goal'
+												/>
+											</Box>
+											<Typography variant='body2'>{`${t('cycle')} ${quarterSymbol}, ${year}`}</Typography>
 										</Box>
-										<Typography variant='body2'>{`${t('cycle')} ${quarterSymbol}, ${year}`}</Typography>
-									</Box>
+									</Tooltip>
 								</Box>
 								<Box className='okr-col4'>
 									<Box className='obj-progress'>
@@ -399,7 +401,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 									setCallOut(initialCallout);
 								}}
 								text={t('attributesLabel')}
-								title={'Add your objective details (dates, virtual links....etc.) here'}
+								title={t('okrHoverText')}
 							/>
 							{objectiveDetail?.isTyped && isAutoSaving ? (
 								<Box className='spinner'>

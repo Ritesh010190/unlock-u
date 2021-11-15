@@ -28,6 +28,7 @@
 			display: none;
 		}
 		.date-settings {
+			width: 60%;
 			@include animation(fade-in 1.1s);
 			input {
 				padding: 0;
