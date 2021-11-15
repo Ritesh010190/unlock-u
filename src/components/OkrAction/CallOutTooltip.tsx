@@ -5,11 +5,21 @@ import { OKRButton } from '../Common/OKRButton';
 import { WavingHandIcon } from '../../config/svg/CommonSvg';
 
 export const CallOutTooltip: React.FC<any> = (props) => {
-	const { open, iconForText, handlePrev, handleNext, showPrevious = false, showNext = false, showDone = false } = props;
+	const {
+		open,
+		iconForText,
+		handlePrev,
+		handleNext,
+		showPrevious = false,
+		showNext = false,
+		showDone = false,
+		//tooltipIcon = '',
+	} = props;
 	const handleClose = () => {
 		props.setAnchorEl(null);
 		props.setCallOut({ open: false, text: '' });
 	};
+
 	const modifiers = iconForText
 		? {
 				applyStyle: {
@@ -31,6 +41,7 @@ export const CallOutTooltip: React.FC<any> = (props) => {
 					<ClickAwayListener onClickAway={handleClose}>
 						<>
 							<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={handleClose} />
+							<Typography variant='body1'>{props.tooltipIcon}</Typography>
 							<Typography variant='body1'>
 								{iconForText && <WavingHandIcon />}
 								{props.text}

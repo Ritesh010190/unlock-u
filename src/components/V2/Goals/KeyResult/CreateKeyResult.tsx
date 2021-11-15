@@ -1,5 +1,5 @@
 import React, { Fragment, useEffect, useRef, useState } from 'react';
-import { Avatar, Box, Slider, TextField, Typography } from '@material-ui/core';
+import { Avatar, Box, Slider, TextField, Tooltip, Typography } from '@material-ui/core';
 import moment from 'moment';
 import { DurationCycleDetailProps } from '../dataTypes';
 import DatePicker from '../../../Common/DatePicker';
@@ -463,45 +463,47 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 											</Box>
 										</Box>
 										<Box className='okr-col3'>
-											<Box className='date-settings'>
-												<Box className='calender-date'>
-													{keyData.keyDescription && keyData.keyDescription.trim() !== '' ? (
-														<DatePicker
-															value={keyData.dueDate}
-															handleDateChange={(date: any) => {
-																if (keyData?.contributors.length >= 1) {
-																	setModalPropsOKR({
-																		open: true,
-																		type: 'updateDateForKR',
-																		message: t('updateKRAttribute'),
-																		module: 'user',
-																		data: { date: date, okr: keyData },
-																	});
-																} else {
-																	setOpenCalender(false);
-																	updateFormDetail(keyData, 'dueDate', formatDate(new Date(date)), false, {});
-																}
-															}}
-															name={''}
-															showLabel={false}
-															minDate={new Date(objectiveStartDate || new Date())}
-															maxDate={new Date(objectiveEndDate || new Date())}
-															error={''}
-															helperText={''}
-															format='MMM d'
-															disableToolbar={false}
-															open={openCalender}
-															handleKeyboardButtonClick={handleKeyboardButtonClick}
-															durationCycleDetail={durationCycleDetail}
-															handleEndOfMonthDateSelection={handleKREndOfMonthDateSelection}
-															module='add-key'
-														/>
-													) : (
-														getMonthDate(keyData.dueDate)
-													)}
+											<Tooltip title={t('krDuedateTooltip')} arrow>
+												<Box className='date-settings'>
+													<Box className='calender-date'>
+														{keyData.keyDescription && keyData.keyDescription.trim() !== '' ? (
+															<DatePicker
+																value={keyData.dueDate}
+																handleDateChange={(date: any) => {
+																	if (keyData?.contributors.length >= 1) {
+																		setModalPropsOKR({
+																			open: true,
+																			type: 'updateDateForKR',
+																			message: t('updateKRAttribute'),
+																			module: 'user',
+																			data: { date: date, okr: keyData },
+																		});
+																	} else {
+																		setOpenCalender(false);
+																		updateFormDetail(keyData, 'dueDate', formatDate(new Date(date)), false, {});
+																	}
+																}}
+																name={''}
+																showLabel={false}
+																minDate={new Date(objectiveStartDate || new Date())}
+																maxDate={new Date(objectiveEndDate || new Date())}
+																error={''}
+																helperText={''}
+																format='MMM d'
+																disableToolbar={false}
+																open={openCalender}
+																handleKeyboardButtonClick={handleKeyboardButtonClick}
+																durationCycleDetail={durationCycleDetail}
+																handleEndOfMonthDateSelection={handleKREndOfMonthDateSelection}
+																module='add-key'
+															/>
+														) : (
+															getMonthDate(keyData.dueDate)
+														)}
+													</Box>
+													<Typography variant='body2'>{`${t('cycle')} ${quarterSymbol}, ${year}`}</Typography>
 												</Box>
-												<Typography variant='body2'>{`${t('cycle')} ${quarterSymbol}, ${year}`}</Typography>
-											</Box>
+											</Tooltip>
 										</Box>
 										<Box className='okr-col4'>
 											{keyData.metricId ? (
@@ -549,6 +551,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 											}}
 											icon={<SettingsIcon />}
 											text={t('attributesLabel')}
+											title={t('krHoverText')}
 										/>
 										<OKRButton
 											className='delete-btn'

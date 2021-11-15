@@ -1,5 +1,5 @@
 import React, { Fragment, useEffect, useRef, useState } from 'react';
-import { Box, Collapse, Slider, TextField, Typography } from '@material-ui/core';
+import { Box, Collapse, Slider, TextField, Tooltip, Typography } from '@material-ui/core';
 import { CancelIcon } from '../../../config/svg/Action';
 import { Enums } from '../../../config/enums';
 import DatePicker from '../../Common/DatePicker';
@@ -7,7 +7,7 @@ import { SaveAsDraft, SettingsIcon } from '../../../config/svg/MyGoalSvg';
 import { CreateKeyResult } from './../../V2/Goals/KeyResult/CreateKeyResult';
 import { OKRButton } from '../../Common/OKRButton';
 import { getUserDetails } from '../../../config/utils';
-import { AddIconSvg } from '../../../config/svg/CommonSvg';
+import { AddIconSvg, HayHandIcon } from '../../../config/svg/CommonSvg';
 import { CallOutTooltip } from '../CallOutTooltip';
 import { getLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
@@ -137,6 +137,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 		prev: false,
 		next: false,
 		done: false,
+		tooltipIcon: '',
 	};
 
 	const calloutsData = [
@@ -150,6 +151,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 			prev: false,
 			next: true,
 			done: false,
+			tooltipIcon: '',
 		},
 		{
 			open: true,
@@ -161,6 +163,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 			prev: true,
 			next: true,
 			done: false,
+			tooltipIcon: '',
 		},
 		{
 			open: true,
@@ -172,6 +175,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 			prev: true,
 			next: true,
 			done: false,
+			tooltipIcon: '',
 		},
 		{
 			open: true,
@@ -183,6 +187,19 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 			prev: true,
 			next: false,
 			done: true,
+			tooltipIcon: '',
+		},
+		{
+			open: true,
+			text: `${(t('hey'), t('okrSettingTooltipText'))}`,
+			placement: '',
+			classname: 'okr-tooltip',
+			currentCallout: 'okrSettingTooltip',
+			currentCalloutIndex: 4,
+			prev: false,
+			next: false,
+			done: false,
+			tooltipIcon: `${(<HayHandIcon />)}`,
 		},
 	];
 	const [callOut, setCallOut] = useState(initialCallout);
@@ -244,6 +261,19 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [inputRefOkrTitle]);
 
+	useEffect(() => {
+		//Callout for Setting OKR Icon
+		if (objectiveDetail?.isTyped && isAutoSaving) {
+			setShowCallouts(true);
+			setAnchorElCallouts(inputRefOkrSetting.current);
+			setCallOut(calloutsData[4]);
+		} else if (objectiveDetail?.isTyped && isAutoSaving === false) {
+			setTimeout(() => {
+				setAnchorElCallouts(null);
+				setCallOut(initialCallout);
+			}, 3000);
+		}
+	}, [objectiveDetail, isAutoSaving]);
 	useEffect(() => {
 		if (showAddGoal && activeOnboardingPanel === 'createOkr') {
 			setShowCallouts(true);
@@ -308,38 +338,40 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 									</Box>
 								</Box>
 								<Box className='okr-col3'>
-									<Box className='date-settings'>
-										<Box className='calender-date'>
-											<DatePicker
-												value={objectiveDetail.endDate}
-												handleDateChange={(date: any) => {
-													setModalPropsOKR({
-														open: true,
-														type: 'updateDateForOKR',
-														message: hasContributor(objectiveDetail)
-															? t('updateObjectiveAttribute')
-															: t('updateObjAttrNoContributor'),
-														module: 'user',
-														data: { date: date, okr: objectiveDetail },
-													});
-												}}
-												name={''}
-												showLabel={false}
-												minDate={new Date()}
-												maxDate={new Date(currentCycleEndDate)}
-												error={''}
-												helperText={''}
-												format='MMM d'
-												open={openCalender}
-												handleKeyboardButtonClick={handleKeyboardButtonClick}
-												disableToolbar={false}
-												durationCycleDetail={durationCycleDetail}
-												handleEndOfMonthDateSelection={handleEndOfMonthDateSelection}
-												module='goal'
-											/>
+									<Tooltip title={t('okrDuedateTooltip')} arrow>
+										<Box className='date-settings'>
+											<Box className='calender-date'>
+												<DatePicker
+													value={objectiveDetail.endDate}
+													handleDateChange={(date: any) => {
+														setModalPropsOKR({
+															open: true,
+															type: 'updateDateForOKR',
+															message: hasContributor(objectiveDetail)
+																? t('updateObjectiveAttribute')
+																: t('updateObjAttrNoContributor'),
+															module: 'user',
+															data: { date: date, okr: objectiveDetail },
+														});
+													}}
+													name={''}
+													showLabel={false}
+													minDate={new Date()}
+													maxDate={new Date(currentCycleEndDate)}
+													error={''}
+													helperText={''}
+													format='MMM d'
+													open={openCalender}
+													handleKeyboardButtonClick={handleKeyboardButtonClick}
+													disableToolbar={false}
+													durationCycleDetail={durationCycleDetail}
+													handleEndOfMonthDateSelection={handleEndOfMonthDateSelection}
+													module='goal'
+												/>
+											</Box>
+											<Typography variant='body2'>{`${t('cycle')} ${quarterSymbol}, ${year}`}</Typography>
 										</Box>
-										<Typography variant='body2'>{`${t('cycle')} ${quarterSymbol}, ${year}`}</Typography>
-									</Box>
+									</Tooltip>
 								</Box>
 								<Box className='okr-col4'>
 									<Box className='obj-progress'>
@@ -365,7 +397,11 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 									setCallOut(initialCallout);
 									handleDrawerOpen(e);
 								}}
+								handleOver={(e) => {
+									setCallOut(initialCallout);
+								}}
 								text={t('attributesLabel')}
+								title={t('okrHoverText')}
 							/>
 							{objectiveDetail?.isTyped && isAutoSaving ? (
 								<Box className='spinner'>
@@ -461,6 +497,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 							text={t('createAddAnother')}
 							disabled={isDisabled() || isAutoSaving || formSubmit || objectiveDetail?.objectiveName?.trim() === ''}
 							handleClick={(event: any) => handleSaveObjective(event, 1)}
+							title={isDisabled() ? t('okrButtonDisableTooltip') : t('okrSubmitAnotherButtonTooltip')}
 						/>
 						<OKRButton
 							className='button-blue-filled'
@@ -473,6 +510,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 								objectiveDetail?.objectiveName?.trim() === ''
 							}
 							handleClick={(event: any) => handleSaveObjective(event, 2)}
+							title={isDisabled() ? t('okrButtonDisableTooltip') : t('okrSubmitButtonTooltip')}
 						/>
 					</Box>
 				</Box>
@@ -490,6 +528,8 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 						showNext={callOut.next}
 						showPrevious={callOut.prev}
 						showDone={callOut.done}
+						initialCallout={initialCallout}
+						tooltipIcon={callOut.tooltipIcon}
 					/>
 				)}
 				{modalPropsOKR.open && (
