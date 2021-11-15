@@ -5,7 +5,6 @@ import { fetchNotification, fetchNotificationForAdmin } from '../action/notifica
 import jwtDecode from 'jwt-decode';
 import { loginRequest, msalConfig } from '../config/azureAuthConfig';
 import { PublicClientApplication } from '@azure/msal-browser';
-import { LOGOUT_INITIATOR_URL } from '../config/app-url';
 import { DefaultOrigin, AZURE_LOGOUTURI } from '../config/constant';
 import { userIdentity, currentCycle } from '../config/utils';
 
