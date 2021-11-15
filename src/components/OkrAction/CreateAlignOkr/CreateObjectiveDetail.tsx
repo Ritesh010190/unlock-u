@@ -80,9 +80,9 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 	 * This method adds placeholder based on its index
 	 * @param key Number
 	 */
-	const getPlaceHolderText = (key: Number) => {
+	const getPlaceHolderText = (key: Number, isFirstTimeUser: any) => {
 		//Checking if first time user
-		if (listOkrResult?.isFirstTimeUser) {
+		if (isFirstTimeUser) {
 			switch (key) {
 				case 0:
 					return t('letsAddFirstKR');
@@ -305,7 +305,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 								error={(goalFormError.type === 'objectiveName' && goalFormError?.error) || ''}
 								helperText={(goalFormError.type === 'objectiveName' && goalFormError?.helperText) || ''}
 								rows={2}
-								placeholder={listOkrResult?.isFirstTimeUser ? t('AddFirstObjective') : t('AddAnobjective')}
+								placeholder={t('AddAnobjective')} //listOkrResult?.isFirstTimeUser ? t('AddFirstObjective')
 								InputProps={{ 'aria-label': 'Add Objective', disableUnderline: true }}
 								inputRef={inputRefOkrTitle}
 							/>
@@ -430,7 +430,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 				{Boolean(objectiveDetail?.myGoalsDetails) && objectiveDetail?.myGoalsDetails.length ? (
 					objectiveDetail.myGoalsDetails.map((item: Number, index: Number) => (
 						<CreateKeyResult
-							placeHolderTxt={getPlaceHolderText(index)}
+							placeHolderTxt={t('addKeyRes')} //getPlaceHolderText(index)
 							currentCycleEndDate={currentCycleEndDate}
 							objectiveEndDate={objectiveDetail.endDate || new Date()}
 							objectiveStartDate={objectiveDetail.startDate || new Date()}
