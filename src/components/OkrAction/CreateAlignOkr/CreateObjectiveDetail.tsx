@@ -189,7 +189,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 		},
 		{
 			open: true,
-			text: `${(t('hey'), t('okrSettingTooltipText'))}`,
+			text: `${t('okrSettingTooltipText', 'brtag')}`,
 			placement: '',
 			classname: 'okr-tooltip',
 			currentCallout: 'okrSettingTooltip',
@@ -270,7 +270,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 			setTimeout(() => {
 				setAnchorElCallouts(null);
 				setCallOut(initialCallout);
-			}, 3000);
+			}, 30000000);
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [objectiveDetail, isAutoSaving]);

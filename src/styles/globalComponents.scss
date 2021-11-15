@@ -2031,6 +2031,7 @@
 		margin-left: -38px;
 		background-image: none;
 		border: 0px;
+		@include flex;
 
 		&::before {
 			width: 0.54em;
@@ -2042,7 +2043,9 @@
 			background: #626262;
 			transform: rotate(45deg);
 		}
-
+		.tooltip-icon {
+			margin-right: 8px;
+		}
 		.cancel-btn {
 			display: none;
 		}
