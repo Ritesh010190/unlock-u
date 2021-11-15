@@ -13,12 +13,16 @@ import {
 	ListItemText,
 	Avatar,
 	Tooltip,
+	Select,
+	MenuItem,
 } from '@material-ui/core';
 import DatePicker from '../../Common/DatePicker';
 import {
 	AddIconSvg,
+	AspirationalIcon,
 	DashIcon,
 	IndividualIcon,
+	OperationalIcon,
 	TeamIcon,
 	VirtualDeleteIcon,
 	VirtualLinkContributorIcon,
@@ -34,7 +38,7 @@ import {
 import { OKRButton } from '../../Common/OKRButton';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { OKRCKEditor } from '../../Common/OKRCKEditor';
-import { DownFilledArrow } from '../../../config/svg/ArrowSvg';
+import { DownFilledArrow, SelectArrow } from '../../../config/svg/ArrowSvg';
 import { SearchOwnerPopover } from './SearchOwnerPopover';
 import AlertDialog from '../../Common/Dialog';
 import { LinkObjectivePopover } from './LinkObjectivePopover';
@@ -1309,6 +1313,38 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								/>
 							</Typography>
 						</Collapse>
+						<Box className='okr-nature-field'>
+							<FormLabel component='legend'>{t('natureOfOkr')}</FormLabel>
+							<Select
+								//onChange={handleChange}
+								//value={okrNature}
+								displayEmpty
+								style={{ width: 318 }}
+								MenuProps={{
+									PopoverClasses: { paper: 'okr-nature-menu' },
+								}}
+							>
+								<MenuItem className='okr-nature-menulist' disabled value=''>
+									<em>Select from the list...</em>
+								</MenuItem>
+								<MenuItem className='okr-nature-menulist'>
+									<OperationalIcon />
+									<Box>
+										<Typography>Operational</Typography>
+										<Typography variant='body2'>Select this nature if this OKR is aligned with Company</Typography>
+									</Box>
+								</MenuItem>
+								<MenuItem className='okr-nature-menulist'>
+									<AspirationalIcon />
+									<Box>
+										<Typography>Aspiration</Typography>
+										<Typography variant='body2'>
+											Select this nature if this OKR is aligned with daily execution
+										</Typography>
+									</Box>
+								</MenuItem>
+							</Select>
+						</Box>
 						<Box className='assignment-type-div'>
 							{!goalsAttribute.isPrivate && (
 								<Box>
