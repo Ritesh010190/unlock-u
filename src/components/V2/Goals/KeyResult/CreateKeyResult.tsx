@@ -365,6 +365,21 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		if (keyData?.isTyped && isAutoSaving === true) {
 			setShowKrSettingCallouts && setShowKrSettingCallouts(false);
 			setShowKrCallouts && setShowKrCallouts(false);
+			if (!getLocalStorageItem('showCallouts')) {
+				if (setAnchorElCallouts && inputRefkrSetting && inputRefkrSetting.current) {
+					setAnchorElCallouts(inputRefkrSetting.current);
+				}
+				setCallOut && setCallOut(calloutsData[5]);
+				setShowKrSettingCallouts && setShowKrSettingCallouts(true);
+			}
+		} else if (keyData?.isTyped && isAutoSaving === false) {
+			if (!getLocalStorageItem('showCallouts')) {
+				setTimeout(() => {
+					setShowKrSettingCallouts && setShowKrSettingCallouts(false);
+					setShowKrCallouts && setShowKrCallouts(false);
+					setCallOut && setCallOut(initialCallout);
+				}, 3000);
+			}
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [isAutoSaving, keyData.isTyped]);
@@ -390,7 +405,6 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 				}`,
 			});
 	};
-
 	return (
 		<Fragment>
 			{keyData && (
@@ -552,6 +566,11 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 											icon={<SettingsIcon />}
 											text={t('attributesLabel')}
 											title={t('krHoverText')}
+											handleOver={(e) => {
+												if (!getLocalStorageItem('showCallouts')) {
+													setCallOut && setCallOut(initialCallout);
+												}
+											}}
 										/>
 										<OKRButton
 											className='delete-btn'

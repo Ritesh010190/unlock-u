@@ -3,6 +3,7 @@ import { Box, ClickAwayListener, Grow, Popper, Typography } from '@material-ui/c
 import { CancelIcon } from '../../config/svg/Action';
 import { OKRButton } from '../Common/OKRButton';
 import { WavingHandIcon } from '../../config/svg/CommonSvg';
+import { getLocalStorageItem } from '../../services/StorageService';
 
 export const CallOutTooltip: React.FC<any> = (props) => {
 	const {
@@ -19,6 +20,12 @@ export const CallOutTooltip: React.FC<any> = (props) => {
 		props.setAnchorEl(null);
 		props.setCallOut({ open: false, text: '' });
 	};
+	const clickAwayhandleClose = () => {
+		if (!getLocalStorageItem('showCallouts')) {
+			props.setAnchorEl(null);
+			props.setCallOut({ open: false, text: '' });
+		}
+	};
 
 	const modifiers = iconForText
 		? {
@@ -29,7 +36,7 @@ export const CallOutTooltip: React.FC<any> = (props) => {
 		  }
 		: {};
 	return (
-		<ClickAwayListener onClickAway={handleClose}>
+		<ClickAwayListener onClickAway={clickAwayhandleClose}>
 			<Popper
 				className={iconForText ? props.classname : `callout-tooltip  ${props.classname}`}
 				open={open}

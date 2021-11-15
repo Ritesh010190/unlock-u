@@ -199,6 +199,18 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 			done: false,
 			tooltipIcon: <HayHandIcon />,
 		},
+		{
+			open: true,
+			text: `${t('okrSettingTooltipText', 'brtag')}`,
+			placement: '',
+			classname: 'okr-tooltip kr-tooltip',
+			currentCallout: 'okrSettingTooltip',
+			currentCalloutIndex: 5,
+			prev: false,
+			next: false,
+			done: false,
+			tooltipIcon: <HayHandIcon />,
+		},
 	];
 	const [callOut, setCallOut] = useState(initialCallout);
 	const [anchorElCallouts, setAnchorElCallouts] = useState(null);
@@ -262,15 +274,17 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 	//black tooltip for seeting icon
 	useEffect(() => {
 		//Callout for Setting OKR Icon
-		if (objectiveDetail?.isTyped && isAutoSaving) {
-			setShowCallouts(true);
-			setAnchorElCallouts(inputRefOkrSetting.current);
-			setCallOut(calloutsData[4]);
-		} else if (objectiveDetail?.isTyped && isAutoSaving === false) {
-			setTimeout(() => {
-				setAnchorElCallouts(null);
-				setCallOut(initialCallout);
-			}, 30000000);
+		if (!getLocalStorageItem('showCallouts')) {
+			if (objectiveDetail?.isTyped && isAutoSaving) {
+				setShowCallouts(true);
+				setAnchorElCallouts(inputRefOkrSetting.current);
+				setCallOut(calloutsData[4]);
+			} else if (objectiveDetail?.isTyped && isAutoSaving === false) {
+				setTimeout(() => {
+					setAnchorElCallouts(null);
+					setCallOut(initialCallout);
+				}, 3000000);
+			}
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [objectiveDetail, isAutoSaving]);
@@ -424,10 +438,13 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 									handleDrawerOpen(e);
 								}}
 								handleOver={(e) => {
-									setCallOut(initialCallout);
+									if (!getLocalStorageItem('showCallouts')) {
+										setCallOut(initialCallout);
+									}
 								}}
 								text={t('attributesLabel')}
 								title={t('okrHoverText')}
+								//tooltipClassName='tooltip-layout1'
 							/>
 							<OKRButton
 								className='delete-btn'

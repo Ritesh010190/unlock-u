@@ -541,6 +541,8 @@ export const CreateObjective: React.FC<any> = (props) => {
 				module: 'createMyGoal',
 				details: { id: '' },
 			});
+			removeLocalStorageItem('showCallouts');
+			props.updateCalloutPanel('');
 		} else if (type === 'delete') {
 			setModalProps({
 				open: true,
