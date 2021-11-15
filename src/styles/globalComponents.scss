@@ -2017,6 +2017,43 @@
 			justify-content: flex-end;
 		}
 	}
+	&.okr-tooltip {
+		z-index: 9990;
+		padding: 8px;
+		background-color: #626262;
+		box-shadow: 0px 5px 10px rgba(41, 41, 41, 0.15);
+		border-radius: 6px;
+		min-width: 205px;
+		max-width: 205px;
+		min-height: 69px;
+		margin-bottom: 8px;
+		margin-left: -38px;
+		background-image: none;
+		border: 0px;
+
+		&::before {
+			width: 0.75em;
+			height: 0.75em;
+			content: '';
+			position: absolute;
+			left: 40px;
+			bottom: -0.4em;
+			background: #626262;
+			transform: rotate(45deg);
+		}
+
+		.cancel-btn {
+			display: none;
+		}
+		.MuiTypography-body1 {
+			color: $backgroundColor1;
+			font-size: 12px;
+			line-height: 16px;
+			svg {
+				vertical-align: text-bottom;
+			}
+		}
+	}
 }
 
 .tour-band {
