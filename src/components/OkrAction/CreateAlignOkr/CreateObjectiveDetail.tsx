@@ -189,7 +189,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 		},
 		{
 			open: true,
-			text: `${t('okrSettingTooltipText', 'brtag')}`,
+			text: `${t('okrSettingTooltipText')}`,
 			placement: '',
 			classname: 'okr-tooltip',
 			currentCallout: 'okrSettingTooltip',
@@ -201,7 +201,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 		},
 		{
 			open: true,
-			text: `${t('okrSettingTooltipText', 'brtag')}`,
+			text: `${t('okrSettingTooltipText')}`,
 			placement: '',
 			classname: 'okr-tooltip kr-tooltip',
 			currentCallout: 'okrSettingTooltip',
@@ -418,7 +418,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 									handleDrawerOpen(e);
 								}}
 								handleOver={(e) => {
-									if (!getLocalStorageItem('showCallouts') || showCallouts) {
+									if (!getLocalStorageItem('showCallouts')) {
 										props.updateCalloutPanel('');
 										setCallOut(initialCallout);
 									}
