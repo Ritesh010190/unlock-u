@@ -579,6 +579,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 											handleClick={(event) => deleteAddedKR(event, keyData)}
 											icon={<DeleteIcon />}
 											text={t('delete')}
+											title={t('deleteKeyResult')}
 										/>
 										{/* <OKRButton className='add-notes-btn' icon={<AddNotesIcon />} /> */}
 										{keyData?.isTyped && isAutoSaving ? (
