@@ -362,7 +362,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [showKrSettingCallouts]);
 	useEffect(() => {
-		if (Boolean(keyData) && keyData.keyDescription.length >= 1) {
+		if (Boolean(keyData) && keyData.keyDescription.length >= 1 && objectiveDetail?.myGoalsDetails?.length === 1) {
 			setShowKrSettingCallouts && setShowKrSettingCallouts(false);
 			setShowKrCallouts && setShowKrCallouts(false);
 			if (!getLocalStorageItem('showCallouts')) {
@@ -406,8 +406,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 				}`,
 			});
 	};
-	//custom tooltip open
-	const [tooltipOpen, setTooltipOpen] = React.useState(false);
+
 	return (
 		<Fragment>
 			{keyData && (
@@ -480,56 +479,46 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 											</Box>
 										</Box>
 										<Box className='okr-col3'>
-											<Tooltip
-												title={t('krDuedateTooltip')}
-												open={tooltipOpen}
-												disableHoverListener
-												onMouseEnter={() => setTooltipOpen(true)}
-												onMouseLeave={() => setTooltipOpen(false)}
-												classes={{ popper: 'tooltip-layout1' }}
-												arrow
-											>
-												<Box className='date-settings'>
-													<Box className='calender-date'>
-														{keyData.keyDescription && keyData.keyDescription.trim() !== '' ? (
-															<DatePicker
-																value={keyData.dueDate}
-																handleDateChange={(date: any) => {
-																	if (keyData?.contributors.length >= 1) {
-																		setModalPropsOKR({
-																			open: true,
-																			type: 'updateDateForKR',
-																			message: t('updateKRAttribute'),
-																			module: 'user',
-																			data: { date: date, okr: keyData },
-																		});
-																	} else {
-																		setOpenCalender(false);
-																		updateFormDetail(keyData, 'dueDate', formatDate(new Date(date)), false, {});
-																	}
-																}}
-																name={''}
-																showLabel={false}
-																minDate={new Date(objectiveStartDate || new Date())}
-																maxDate={new Date(objectiveEndDate || new Date())}
-																error={''}
-																helperText={''}
-																format='MMM d'
-																disableToolbar={false}
-																open={openCalender}
-																handleKeyboardButtonClick={handleKeyboardButtonClick}
-																durationCycleDetail={durationCycleDetail}
-																handleEndOfMonthDateSelection={handleKREndOfMonthDateSelection}
-																module='add-key'
-																setTooltipOpen={setTooltipOpen}
-															/>
-														) : (
-															getMonthDate(keyData.dueDate)
-														)}
-													</Box>
-													<Typography variant='body2'>{`${t('cycle')} ${quarterSymbol}, ${year}`}</Typography>
+											<Box className='date-settings'>
+												<Box className='calender-date'>
+													{keyData.keyDescription && keyData.keyDescription.trim() !== '' ? (
+														<DatePicker
+															value={keyData.dueDate}
+															handleDateChange={(date: any) => {
+																if (keyData?.contributors.length >= 1) {
+																	setModalPropsOKR({
+																		open: true,
+																		type: 'updateDateForKR',
+																		message: t('updateKRAttribute'),
+																		module: 'user',
+																		data: { date: date, okr: keyData },
+																	});
+																} else {
+																	setOpenCalender(false);
+																	updateFormDetail(keyData, 'dueDate', formatDate(new Date(date)), false, {});
+																}
+															}}
+															name={''}
+															showLabel={false}
+															minDate={new Date(objectiveStartDate || new Date())}
+															maxDate={new Date(objectiveEndDate || new Date())}
+															error={''}
+															helperText={''}
+															format='MMM d'
+															disableToolbar={false}
+															open={openCalender}
+															handleKeyboardButtonClick={handleKeyboardButtonClick}
+															durationCycleDetail={durationCycleDetail}
+															handleEndOfMonthDateSelection={handleKREndOfMonthDateSelection}
+															module='add-key'
+															type='createKr'
+														/>
+													) : (
+														getMonthDate(keyData.dueDate)
+													)}
 												</Box>
-											</Tooltip>
+												<Typography variant='body2'>{`${t('cycle')} ${quarterSymbol}, ${year}`}</Typography>
+											</Box>
 										</Box>
 										<Box className='okr-col4'>
 											{keyData.metricId ? (
