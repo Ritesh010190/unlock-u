@@ -291,7 +291,7 @@ class Tree extends React.Component {
 						g.attr('transform', `translate(${event.translate}) scale(${event.scale})`);
 						if (typeof onUpdate === 'function') {
 							// This callback is magically called not only on "zoom", but on "drag", as well,
-							// even though event.type == "zoom".
+							// even though event.type === "zoom".
 							// Taking advantage of this and not writing a "drag" handler.
 							onUpdate({
 								node: null,

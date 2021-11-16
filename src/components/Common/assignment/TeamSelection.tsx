@@ -82,7 +82,7 @@ export const TeamSelection: React.FC<any> = (props) => {
 		let selVal: string[] = [];
 		selectedTeams.forEach((selectedT: any) => {
 			completeOrgData.forEach((orgData: any) => {
-				if (orgData.id == selectedT.id) {
+				if (orgData.id === selectedT.id) {
 					orgData.isChecked = true;
 					orgData.selected = true;
 				}

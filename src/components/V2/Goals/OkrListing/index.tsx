@@ -548,13 +548,14 @@ export const OkrListing: React.FC<any> = (props) => {
 					});
 				}
 			} else if (modalProps.type === 'unsavedGoalDescription') {
-				// call here
+				// when user click on Yes
 				if (nextObjectToEdit.okr || nextObjectToEdit.kr) {
 					enableEdit(nextObjectToEdit.okr, nextObjectToEdit.kr, nextObjectToEdit.type);
 				}
 				setModalProps({ open: false, type: '', message: '', module: '' });
 			}
 		} else if (type === 2) {
+			// when user click on Cancel
 			openInEditMode();
 			setModalProps({ open: false, type: '', message: '', module: '' });
 		} else {
@@ -981,7 +982,8 @@ export const OkrListing: React.FC<any> = (props) => {
 											}
 											return {
 												...item,
-												isContributorOnly: okr.owner != userDetail?.employeeId && okr.goalTypeId == 1 && isContributor,
+												isContributorOnly:
+													okr.owner !== userDetail?.employeeId && okr.goalTypeId === 1 && isContributor,
 												contributors: item.contributors.filter(
 													(items: any) => !items.isSource && items.employeeId !== userDetail.employeeId
 												),
@@ -1012,7 +1014,8 @@ export const OkrListing: React.FC<any> = (props) => {
 											}
 											return {
 												...item,
-												isContributorOnly: okr.owner != userDetail?.employeeId && okr.goalTypeId == 1 && isContributor,
+												isContributorOnly:
+													okr.owner !== userDetail?.employeeId && okr.goalTypeId === 1 && isContributor,
 												contributors: item.contributors.filter(
 													(items: any) => !items.isSource && items.employeeId !== userDetail.employeeId
 												),
@@ -1034,7 +1037,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				kr && kr?.contributors && kr?.contributors.length
 					? {
 							...kr,
-							isContributorOnly: okr.owner != userDetail?.employeeId && okr.goalTypeId == 1 && isContributor,
+							isContributorOnly: okr.owner !== userDetail?.employeeId && okr.goalTypeId === 1 && isContributor,
 							contributors: kr.contributors.filter(
 								(item: any) => !item.isSource && item.employeeId !== userDetail.employeeId
 							),
@@ -1870,7 +1873,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		if (formData.metricName !== '' && formData.metricName !== 'Boolean' && formData.metricName !== 'NoUnits') {
 			formData.startValue = !formData.startValue ? 0 : formData.startValue;
 			formData.targetValue = !formData.targetValue ? 0 : formData.targetValue;
-			if (formData.startValue == formData.targetValue) {
+			if (formData.startValue === formData.targetValue) {
 				setKRAttrDateError({
 					error: t('startCurrentSameError'),
 					helperText: t('startCurrentSameError'),

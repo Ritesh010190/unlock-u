@@ -68,7 +68,7 @@ export class DiagramJsonHelper {
 	static UpdatMyOkrParents(myOkrJson: any, jsonList: any) {
 		if (myOkrJson) {
 			for (let i = 0; i < myOkrJson.parent.length; i++) {
-				let parentJson = jsonList.find((j: any) => j.objectiveUniqueId == myOkrJson.parent[i]);
+				let parentJson = jsonList.find((j: any) => j.objectiveUniqueId === myOkrJson.parent[i]);
 				if (parentJson) {
 					parentJson['isParentOkr'] = true;
 					this.UpdatMyOkrParents(parentJson, jsonList);
