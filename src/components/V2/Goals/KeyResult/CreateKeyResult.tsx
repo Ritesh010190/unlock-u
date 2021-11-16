@@ -362,7 +362,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [showKrSettingCallouts]);
 	useEffect(() => {
-		if (keyData?.isTyped && isAutoSaving === true) {
+		if (Boolean(keyData) && keyData.keyDescription.length >= 1) {
 			setShowKrSettingCallouts && setShowKrSettingCallouts(false);
 			setShowKrCallouts && setShowKrCallouts(false);
 			if (!getLocalStorageItem('showCallouts')) {
@@ -371,18 +371,19 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 				}
 				setCallOut && setCallOut(calloutsData[5]);
 				setShowKrSettingCallouts && setShowKrSettingCallouts(true);
-			}
-		} else if (keyData?.isTyped && isAutoSaving === false) {
-			if (!getLocalStorageItem('showCallouts')) {
 				setTimeout(() => {
 					setShowKrSettingCallouts && setShowKrSettingCallouts(false);
 					setShowKrCallouts && setShowKrCallouts(false);
 					setCallOut && setCallOut(initialCallout);
 				}, 3000);
 			}
+		} else {
+			setShowKrSettingCallouts && setShowKrSettingCallouts(false);
+			setShowKrCallouts && setShowKrCallouts(false);
+			setCallOut && setCallOut(initialCallout);
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [isAutoSaving, keyData.isTyped]);
+	}, [keyData.keyDescription]);
 
 	const calloutsKrSetting = () => {
 		if (setAnchorElCallouts && inputRefkrSetting && inputRefkrSetting.current) {

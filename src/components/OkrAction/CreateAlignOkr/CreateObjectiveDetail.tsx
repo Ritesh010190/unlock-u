@@ -275,19 +275,21 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 	useEffect(() => {
 		//Callout for Setting OKR Icon
 		if (!getLocalStorageItem('showCallouts')) {
-			if (objectiveDetail?.isTyped && isAutoSaving === true) {
+			if (Boolean(objectiveDetail) && objectiveDetail.objectiveName.length >= 1) {
 				setShowCallouts(true);
 				setAnchorElCallouts(inputRefOkrSetting.current);
 				setCallOut(calloutsData[4]);
-			} else if (objectiveDetail?.isTyped && isAutoSaving === false) {
 				setTimeout(() => {
 					setAnchorElCallouts(null);
 					setCallOut(initialCallout);
 				}, 3000);
+			} else {
+				setAnchorElCallouts(null);
+				setCallOut(initialCallout);
 			}
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [objectiveDetail, isAutoSaving]);
+	}, [objectiveDetail.objectiveName]);
 
 	useEffect(() => {
 		if (showAddGoal && activeOnboardingPanel === 'createOkr') {
