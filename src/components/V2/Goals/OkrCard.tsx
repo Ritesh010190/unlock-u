@@ -172,17 +172,18 @@ export const OkrCard: React.FC<any> = (props) => {
 					: { ...originalGoalList, myGoalOkrResponses: filteredArray }
 			);
 		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [cardDashboard]);
 
 	const getSelectedTeam = (data: any) => {
 		const currentSearchedTeamId = getLocalStorageItem('currentSearchedTeamId');
 		let crSrTeam: any = null;
-		if (data.length > 0 && currentSearchedTeamId && currentSearchedTeamId != '') {
+		if (data.length > 0 && currentSearchedTeamId && currentSearchedTeamId !== '') {
 			setLocalStorageItem('currentSearchedTeamId', '');
 			const currentSearchedTeam = JSON.parse(getLocalStorageItem('currentSearchedTeamData') || '{}');
 			setLocalStorageItem('currentSearchedTeamData', '{}');
 			data.forEach((teamD: any) => {
-				if (teamD.teamId == currentSearchedTeamId) {
+				if (teamD.teamId === currentSearchedTeamId) {
 					crSrTeam = teamD;
 				}
 			});

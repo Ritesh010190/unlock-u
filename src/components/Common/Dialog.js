@@ -18,6 +18,8 @@ export default function AlertDialog(props) {
 			return type === 1 ? t('cancelBtn') : t('acceptLabel');
 		} else if (module === 'accept') {
 			return type === 1 ? t('closeLabel') : t('okLabel');
+		} else if (module === 'deleteMyObjective') {
+			return type === 1 ? t('delete') : t('ignore');
 		} else {
 			return type === 1 ? t('cancelBtn') : t('yesLabel');
 		}

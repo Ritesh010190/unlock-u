@@ -400,7 +400,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 			if (
 				selectedContributorDetails &&
 				selectedContributorDetails.krAssignerMessage &&
-				selectedContributorDetails.krAssignerMessage != ''
+				selectedContributorDetails.krAssignerMessage !== ''
 			) {
 				setSelectedContributorDetails({
 					...selectedContributorDetails,
@@ -413,7 +413,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 			}
 			let existingContributor = [];
 			if (!selectedTeam.isParent) {
-				existingContributor = contributorDetails.filter((contri: any) => contri.employeeId == idVal);
+				existingContributor = contributorDetails.filter((contri: any) => contri.employeeId === idVal);
 			}
 			let contData = {
 				employeeId: selectedTeam.isParent ? 0 : idVal,
@@ -824,7 +824,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 					/>
 				</Box>
 			) : (
-				getTeamData() != '' && (
+				getTeamData() !== '' && (
 					<Box className='kr-no-contributors-text'>
 						<Typography>{t('ifNoContributors')}</Typography>
 					</Box>

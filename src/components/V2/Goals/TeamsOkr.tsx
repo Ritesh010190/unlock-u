@@ -116,7 +116,7 @@ export const TeamsOkr: React.FC<any> = (props) => {
 							className='contributors contibutor-score teams-data'
 						>
 							<Box className='tree-view-popover contributor-details-popover'>
-								{treeNodesData != null && treeNodesData.length > 0 ? (
+								{treeNodesData !== null && treeNodesData.length > 0 ? (
 									<Box>
 										<div
 											className='k-widget k-treeview contributor-details-list teams-list teamsDropdown'
@@ -126,7 +126,7 @@ export const TeamsOkr: React.FC<any> = (props) => {
 											{treeNodesData.map((item: any) => (
 												<Box
 													className={`teamsRow ${
-														selectedTeams.length > 0 && selectedTeams[0].id == item.id ? 'e-active' : ''
+														selectedTeams.length > 0 && selectedTeams[0].id === item.id ? 'e-active' : ''
 													} `}
 													onClick={() => {
 														nodeClicked(item);
@@ -354,7 +354,7 @@ export const UserInfo = (props: any) => {
 					) : (
 						''
 					)}
-					{kr.membersCount != undefined ? <span className='secondary-text-span'>{kr.membersCount} Member(s)</span> : ''}
+					{kr.membersCount !== undefined ? <span className='secondary-text-span'>{kr.membersCount} Member(s)</span> : ''}
 				</Typography>
 				{kr.secondaryText && (
 					<Typography

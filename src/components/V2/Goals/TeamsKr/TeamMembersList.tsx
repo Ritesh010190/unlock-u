@@ -251,7 +251,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 	const letsAssignContributorTitle: any = useRef();
 	useEffect(() => {
 		if (
-			treeNodesData != null &&
+			treeNodesData !== null &&
 			treeNodesData.length > 0 &&
 			getLocalStorageItem('showCallouts') &&
 			letsAssignContributorTitle
@@ -274,7 +274,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 				children={
 					<Box className='okr-drawer-content'>
 						<Box className='assign-contributor-panel' {...({ ref: letsAssignContributorTitle } as any)}>
-							{treeNodesData != null && treeNodesData.length > 0 ? (
+							{treeNodesData !== null && treeNodesData.length > 0 ? (
 								<Fragment>
 									<Box className='contributor-search'>
 										<GlobalSearch
@@ -287,7 +287,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 									</Box>
 									<Box className='teams-nested-list'>
 										<List component='div' disablePadding className='assigned-team-list'>
-											{treeNodesData != null && treeNodesData.length > 0 ? (
+											{treeNodesData !== null && treeNodesData.length > 0 ? (
 												treeNodesData.map((item: any) =>
 													item.children.length > 0 ? (
 														<Fragment>

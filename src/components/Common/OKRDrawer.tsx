@@ -148,14 +148,14 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 						</Typography>
 					</Box>
 
-					{showToggle && (
+					{/* {showToggle && (
 						<Typography className='coach-toggle'>
 							<Grid component='label' container alignItems='center' spacing={1}>
 								<Grid item>{toggleText.mainLabel}:</Grid>
 								<Grid item>
 									<Switch
 										name='checkedToggle'
-										checked={toggleValue == true}
+										checked={toggleValue === true}
 										onChange={(event) => {
 											toggleClicked && toggleClicked(event);
 										}}
@@ -164,7 +164,7 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 								<Grid item>{toggleText.label}</Grid>
 							</Grid>
 						</Typography>
-					)}
+					)} */}
 				</Box>
 				{loader && <LinearLoader />}
 				<Box className='drawer-content'>

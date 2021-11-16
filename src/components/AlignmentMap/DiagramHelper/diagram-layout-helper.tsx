@@ -300,10 +300,10 @@ export class DiagramLayoutHelper {
 			if (donelayout) {
 				return false;
 			}
-			if (expendedType == nodeExpandedStr && !currentnode.data.isParentVirtualLink) {
+			if (expendedType === nodeExpandedStr && !currentnode.data.isParentVirtualLink) {
 				return true;
 			}
-			if (expendedType == nodeVirtualExpandedStr && currentnode.data.isParentVirtualLink) {
+			if (expendedType === nodeVirtualExpandedStr && currentnode.data.isParentVirtualLink) {
 				return true;
 			}
 		}
