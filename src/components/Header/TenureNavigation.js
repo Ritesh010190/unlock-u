@@ -301,7 +301,7 @@ export default function TenureNavigation(props) {
 			redirectTo(saveCycleObject.index, saveCycleObject.quarter, cycleYear);
 			setCycleChanged(true);
 			setCurrentCycle(currentCycleObj);
-			removeLocalStorageItem('otherCycleObjective');
+			// removeLocalStorageItem('otherCycleObjective');
 		}
 	}, [cycleDetails, stepper]);
 

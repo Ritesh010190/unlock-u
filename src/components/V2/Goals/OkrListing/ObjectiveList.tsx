@@ -276,7 +276,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		} else if (
 			//checking if request 1:1
 			parseInt(hightLghtKr) === okr.goalObjectiveId ||
-			goal.myGoalsDetails.find((item: any) => item.goalKeyId === parseInt(hightLghtKr))
+			(goal.myGoalsDetails.find((item: any) => item.goalKeyId === parseInt(hightLghtKr)) &&
+				props.listOkrSuccess === 'success')
 		) {
 			expandKeyResult(null, goal, 'expand');
 			return true;
@@ -526,6 +527,10 @@ export const ObjectiveList: React.FC<any> = (props) => {
 						<DragIndicator />
 						<List component='ul'>
 							<ListItem className='okr-col1 okr-drag-wrap'>
+								<Box className='okr-nature-type-tag'>
+									<Typography className='operational'>{t('operationalLevel')}</Typography>
+									<Typography className='aspirational'>{t('aspirationalLevel')}</Typography>
+								</Box>
 								<Box className='okr-objective' onClick={(e) => handleUserClickOnCard(e, okr)}>
 									<Box>
 										{!okr.edit ? (

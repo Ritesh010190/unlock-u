@@ -384,6 +384,13 @@ export const CreateObjective: React.FC<any> = (props) => {
 				type: 'objectiveName',
 			});
 			return false;
+		} else if (!formData.goalTypeId || formData.goalTypeId === 0) {
+			setGaolAttrDateError({
+				error: t('objectiveTypeError'),
+				helperText: t('objectiveTypeError'),
+				type: 'objectiveTypeError',
+			});
+			return false;
 		}
 		return true;
 	};

@@ -257,6 +257,7 @@ export default function AppRoutes(props) {
 					};
 					store.dispatch(changeCycleId(cycleObj));
 				}
+				setLocalStorageItem('otherCycleObjective', JSON.stringify({ cycleId: cycleId, year: year }));
 				setRedirectDetails(redirectUrl, empId);
 			} else if (Boolean(redirectUrl) && !Boolean(userDetail)) {
 				setRedirectDetails(redirectUrl, empId);
