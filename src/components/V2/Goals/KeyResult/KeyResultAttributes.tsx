@@ -102,18 +102,17 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	useEffect(() => {
 		const { showAttributeDrawer, actionType } = goalDetail || {};
 		if (showAttributeDrawer && actionType === 'editKR') {
-			loadKrNature(goalDetail.okr.goalNatureId)
+			loadKrNature(goalDetail.okr.goalNatureId);
 			setGoalTypeId(goalDetail.okr.goalTypeId ? goalDetail.okr.goalTypeId : 2);
 		}
 	}, [goalDetail]);
 
-	const loadKrNature = (natureId : any) => {
-		if(natureId && okrMasterData.okrNature){
-			const result = okrMasterData.okrNature.filter((nature : any) => nature.okrNatureId  === natureId);
+	const loadKrNature = (natureId: any) => {
+		if (natureId && okrMasterData.okrNature) {
+			const result = okrMasterData.okrNature.filter((nature: any) => nature.okrNatureId === natureId);
 			result.length > 0 && setKrNatureData(result[0]);
 		}
-		
-	}
+	};
 
 	useEffect(() => {
 		const { actionType } = goalDetail || {};
