@@ -177,7 +177,7 @@ export default class RelaxedMap extends SampleBase {
 		}
 	}
 	updateBeforeSwitchMap(nextProps) {
-		if (this.props.tabFilter == 'relaxed') {
+		if (this.props.tabFilter === 'relaxed') {
 			diagramSelectionHelper.SetHelpers(diagramInstance, diagramLayoutHelper, diagramOkrHelper);
 			diagramSelectionHelper.RemoveAllSelection();
 			diagramSelectionHelper.RemoveVirualLink();
@@ -472,7 +472,7 @@ export default class RelaxedMap extends SampleBase {
 					);
 				}
 			}
-			if (node.data.templateType == TemplateType.Okr) {
+			if (node.data.templateType === TemplateType.Okr) {
 				const [tabFilter, setTabFiter] = React.useState(this.props.tabFilter);
 				setStateList.push(setTabFiter);
 				const [nodeObj, setOkrData] = React.useState(node);
@@ -737,7 +737,7 @@ function updateSizeOnTabSwitch(obj) {
 	if (DiagramHelperUtil.MapType === MapTypes.UltraCompactViewOkr) {
 		obj.width = 300;
 	}
-	if (!obj.ports || obj.ports.length == 0) {
+	if (!obj.ports || obj.ports.length === 0) {
 		obj.ports = [
 			diagramOkrHelper.getLeftPort(obj),
 			diagramOkrHelper.getRightPort(obj),

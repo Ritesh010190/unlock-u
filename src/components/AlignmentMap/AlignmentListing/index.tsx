@@ -371,7 +371,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 			<Box className='tabpanel-inner'>
 				{tabValue === 0 ? (
 					<Fragment>
-						{tabFilter === 'relaxed' || tabFilter === 'compact' || tabFilter == 'ultracompact' ? (
+						{tabFilter === 'relaxed' || tabFilter === 'compact' || tabFilter === 'ultracompact' ? (
 							<Box className='relaxed-tab'>
 								{alignStatus === 'success' && alignResult && alignResult.length > 0 ? (
 									<RelaxedMap

@@ -1,5 +1,5 @@
 import React, { Fragment, useEffect, useRef, useState } from 'react';
-import { Avatar, Box, Slider, TextField, Typography } from '@material-ui/core';
+import { Avatar, Box, Slider, TextField, Tooltip, Typography } from '@material-ui/core';
 import moment from 'moment';
 import { DurationCycleDetailProps } from '../dataTypes';
 import DatePicker from '../../../Common/DatePicker';
@@ -362,12 +362,28 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [showKrSettingCallouts]);
 	useEffect(() => {
-		if (keyData?.isTyped && isAutoSaving === true) {
+		if (Boolean(keyData) && keyData.keyDescription.length >= 1 && objectiveDetail?.myGoalsDetails?.length === 1) {
 			setShowKrSettingCallouts && setShowKrSettingCallouts(false);
 			setShowKrCallouts && setShowKrCallouts(false);
+			if (!getLocalStorageItem('showCallouts')) {
+				if (setAnchorElCallouts && inputRefkrSetting && inputRefkrSetting.current) {
+					setAnchorElCallouts(inputRefkrSetting.current);
+				}
+				setCallOut && setCallOut(calloutsData[5]);
+				setShowKrSettingCallouts && setShowKrSettingCallouts(true);
+				setTimeout(() => {
+					setShowKrSettingCallouts && setShowKrSettingCallouts(false);
+					setShowKrCallouts && setShowKrCallouts(false);
+					setCallOut && setCallOut(initialCallout);
+				}, 3000);
+			}
+		} else {
+			setShowKrSettingCallouts && setShowKrSettingCallouts(false);
+			setShowKrCallouts && setShowKrCallouts(false);
+			setCallOut && setCallOut(initialCallout);
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [isAutoSaving, keyData.isTyped]);
+	}, [keyData.keyDescription]);
 
 	const calloutsKrSetting = () => {
 		if (setAnchorElCallouts && inputRefkrSetting && inputRefkrSetting.current) {
@@ -495,6 +511,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 															durationCycleDetail={durationCycleDetail}
 															handleEndOfMonthDateSelection={handleKREndOfMonthDateSelection}
 															module='add-key'
+															type='createKr'
 														/>
 													) : (
 														getMonthDate(keyData.dueDate)
@@ -549,12 +566,20 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 											}}
 											icon={<SettingsIcon />}
 											text={t('attributesLabel')}
+											title={t('krHoverText')}
+											handleOver={(e) => {
+												if (!getLocalStorageItem('showCallouts')) {
+													setCallOut && setCallOut(initialCallout);
+												}
+											}}
+											tooltipClassName='tooltip-layout2'
 										/>
 										<OKRButton
 											className='delete-btn'
 											handleClick={(event) => deleteAddedKR(event, keyData)}
 											icon={<DeleteIcon />}
 											text={t('delete')}
+											title={t('deleteKeyResult')}
 										/>
 										{/* <OKRButton className='add-notes-btn' icon={<AddNotesIcon />} /> */}
 										{keyData?.isTyped && isAutoSaving ? (

@@ -239,7 +239,7 @@ export class DiagramSelectionHelper {
 		return null;
 	}
 	GetKrData(krItemNode: any) {
-		let topNode = this.diagramIns.nodes.find((n: any) => n.id == krItemNode.data.diagramParentNodeId);
+		let topNode = this.diagramIns.nodes.find((n: any) => n.id === krItemNode.data.diagramParentNodeId);
 		let okrData = topNode && topNode.data ? topNode.data : krItemNode.data;
 		if (okrData) {
 			if (okrData.objectiveType === 2) {
@@ -254,10 +254,10 @@ export class DiagramSelectionHelper {
 		return null;
 	}
 	OnOkrIconClick(node: any, iconType: string) {
-		if (iconType === 'virtualcontributor' || iconType == 'contributor') {
+		if (iconType === 'virtualcontributor' || iconType === 'contributor') {
 			this.SwapRightPort(node, iconType);
 		}
-		if (iconType === 'virtualparent' || iconType == 'source') {
+		if (iconType === 'virtualparent' || iconType === 'source') {
 			this.SwapLeftPort(node, iconType);
 		}
 		this.ToggleExpand(node, iconType);
@@ -271,14 +271,14 @@ export class DiagramSelectionHelper {
 				if (iconType === 'virtualcontributor') {
 					link.sourcePortID = topNode.ports[3].id;
 					DiagramHelperUtil.RefreshUI(link);
-					if (i == 0 && topNode.data.isContributorExist) {
+					if (i === 0 && topNode.data.isContributorExist) {
 						link.targetPortID = this.GetNode(link.targetID).ports[2].id;
 						DiagramHelperUtil.RefreshUI(link);
 					}
 				} else {
 					link.sourcePortID = topNode.ports[1].id;
 					DiagramHelperUtil.RefreshUI(link);
-					if (i == 0) {
+					if (i === 0) {
 						link.targetPortID = this.GetNode(link.targetID).ports[0].id;
 						DiagramHelperUtil.RefreshUI(link);
 					}
@@ -295,13 +295,13 @@ export class DiagramSelectionHelper {
 				if (iconType === 'virtualparent') {
 					if (topNode.data.isSourceExist) {
 						link.targetPortID = topNode.ports[2].id;
-						if (i == 0) {
+						if (i === 0) {
 							link.sourcePortID = this.GetNode(link.sourceID).ports[3].id;
 						}
 					}
 				} else {
 					link.targetPortID = topNode.ports[0].id;
-					if (i == 0) {
+					if (i === 0) {
 						link.sourcePortID = this.GetNode(link.sourceID).ports[1].id;
 					}
 				}
@@ -340,7 +340,7 @@ export class DiagramSelectionHelper {
 		// }
 	}
 	GetToggleValue(diagramIns: any, edges: any, nodeTypeName: string, isVirtual: boolean) {
-		let virtualPropName = nodeTypeName == 'sourceID' ? 'isParentVirtualLink' : 'isVirtualLink';
+		let virtualPropName = nodeTypeName === 'sourceID' ? 'isParentVirtualLink' : 'isVirtualLink';
 		for (let i = 0; i < edges.length; i++) {
 			let line = diagramIns.connectors.find((n: any) => n.id === edges[i]);
 			let node = diagramIns.nodes.find((n: any) => n.id === line[nodeTypeName]);
@@ -626,7 +626,7 @@ export class DiagramSelectionHelper {
 		return parentNode;
 	}
 	IsNullOrUndefined(obj: any) {
-		return obj == null || obj === undefined;
+		return obj === null || obj === undefined;
 	}
 	IsSelectionHelper(obj: any) {
 		return obj && obj.id.indexOf('_link_helper') >= 0;
@@ -670,7 +670,7 @@ export class DiagramSelectionHelper {
 		return false;
 	}
 	SetNodeProperty(node: any, name: string, value: any) {
-		let curNode = this.diagramIns.nodes.find((n: any) => n.id == node.id);
+		let curNode = this.diagramIns.nodes.find((n: any) => n.id === node.id);
 		if (curNode) {
 			curNode[name] = value;
 		}

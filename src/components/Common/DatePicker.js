@@ -22,7 +22,6 @@ export default function DatePicker(props) {
 		showLabel,
 		durationCycleDetail,
 		module,
-		disablePast = true,
 		type,
 	} = props;
 	const { t } = useTranslation();
@@ -30,8 +29,20 @@ export default function DatePicker(props) {
 	const TextFieldComponent = (props) => {
 		return (
 			<Fragment>
-				{type === 'goal' ? (
-					<Tooltip arrow title={props.name === 'dueDate' ? t('dueDateHelpText') : t('startDateHelpText')}>
+				{type ? (
+					<Tooltip
+						arrow
+						title={
+							type === 'createGoal'
+								? t('okrDuedateTooltip')
+								: type === 'createKr'
+								? t('krDuedateTooltip')
+								: type === 'goal' && props.name === 'dueDate'
+								? t('dueDateHelpText')
+								: t('startDateHelpText')
+						}
+						classes={type === 'createKr' ? { popper: 'tooltip-layout1' } : {}}
+					>
 						<TextField {...props} inputProps={{ readOnly: true }} />
 					</Tooltip>
 				) : (

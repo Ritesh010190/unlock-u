@@ -307,7 +307,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 		let goalNew = objectiveDetail;
 		if (isPopup === true) {
 			goalNew = goalDetail.okr;
-			if (goalNew.goalTypeId == 1 && goalPrev.teamOkrRequests && goalPrev.teamOkrRequests.length > 0) {
+			if (goalNew.goalTypeId === 1 && goalPrev.teamOkrRequests && goalPrev.teamOkrRequests.length > 0) {
 				goalNew.teamOkrRequests[0].id = goalNew.teamOkrRequests[0].teamId;
 			}
 		}
@@ -330,7 +330,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 					(goalPrev.endDate && goalNew.endDate !== goalPrev.endDate);
 			}
 		}
-		if (!isUpdated && goalPrev.goalTypeId && goalPrev.goalTypeId != goalNew.goalTypeId) {
+		if (!isUpdated && goalPrev.goalTypeId && goalPrev.goalTypeId !== goalNew.goalTypeId) {
 			isUpdated =
 				goalPrev.goalTypeId !== 1 ||
 				(goalPrev.teamOkrRequests !== undefined &&
@@ -339,8 +339,8 @@ export const CreateObjective: React.FC<any> = (props) => {
 					!isTeamArraySame(goalPrev, goalNew));
 		} else if (
 			!isUpdated &&
-			goalPrev.goalTypeId == 1 &&
-			goalNew.goalTypeId == 1 &&
+			goalPrev.goalTypeId === 1 &&
+			goalNew.goalTypeId === 1 &&
 			goalPrev.teamOkrRequests !== undefined &&
 			goalNew.teamOkrRequests !== undefined
 		) {
@@ -349,7 +349,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 		if (
 			(isUpdated || isUpdated === undefined) &&
 			!isPopup &&
-			(goalPrev.goalTypeId == 2 || (goalPrev.goalTypeId == undefined && goalNew.goalTypeId == 2))
+			(goalPrev.goalTypeId === 2 || (goalPrev.goalTypeId === undefined && goalNew.goalTypeId === 2))
 		) {
 			isUpdated = true;
 		}
@@ -358,13 +358,13 @@ export const CreateObjective: React.FC<any> = (props) => {
 	const isTeamArraySame = (goal: any, objective: any) => {
 		//This check is here for only 1 team as of now;
 		let isSame = true;
-		if (goal.teamOkrRequests.length != objective.teamOkrRequests.length) {
+		if (goal.teamOkrRequests.length !== objective.teamOkrRequests.length) {
 			isSame = false;
 		} else if (goal.teamOkrRequests.length === 0 && objective.teamOkrRequests.length === 0) {
 			isSame = true;
 		} else if (!goal.teamOkrRequests[0].id && objective.teamOkrRequests[0].id) {
 			isSame = false;
-		} else if (goal.teamOkrRequests[0].id != objective.teamOkrRequests[0].id) {
+		} else if (goal.teamOkrRequests[0].id !== objective.teamOkrRequests[0].id) {
 			isSame = false;
 		}
 		return isSame;
@@ -547,8 +547,8 @@ export const CreateObjective: React.FC<any> = (props) => {
 	};
 
 	/** handle close create goal drawer */
-	const handleCloseCreateGoal = (_event: any) => {
-		if (goalDetailObject.objectiveName !== objectiveDetail.objectiveName) {
+	const handleCloseCreateGoal = (_event: any, type: any) => {
+		if (type === 'cancel' && goalDetailObject.objectiveName !== objectiveDetail.objectiveName) {
 			setModalProps({
 				open: true,
 				type: 'Goal',
@@ -556,13 +556,23 @@ export const CreateObjective: React.FC<any> = (props) => {
 				module: 'createMyGoal',
 				details: { id: '' },
 			});
+			removeLocalStorageItem('showCallouts');
+			props.updateCalloutPanel('');
+		} else if (type === 'delete') {
+			setModalProps({
+				open: true,
+				type: 'deleteMyObjective',
+				message: t('deleteOkrAlertMessage'),
+				module: 'deleteMyObjective',
+				details: { id: '' },
+			});
 		} else {
 			showAddGoalForm(false);
 			Boolean(isGoalCreated) && fetchOkr(true);
 			setIsGoalCreated(false);
+			removeLocalStorageItem('showCallouts');
+			props.updateCalloutPanel('');
 		}
-		removeLocalStorageItem('showCallouts');
-		props.updateCalloutPanel('');
 		setIsTabChanged(false);
 	};
 
@@ -594,6 +604,8 @@ export const CreateObjective: React.FC<any> = (props) => {
 				} else {
 					handleSaveObjective(event, 3); // Save as Draft
 				}
+				removeLocalStorageItem('showCallouts');
+				props.updateCalloutPanel('');
 			} else if (modalProps.type === 'DeleteKR') {
 				const { myGoalsDetails } = objectiveDetail;
 				const updatedKeyResultDetails = myGoalsDetails.filter((ele: any) => ele.id !== modalProps.details.id);
@@ -622,6 +634,10 @@ export const CreateObjective: React.FC<any> = (props) => {
 				});
 				showAddGoalForm(false);
 				Boolean(isGoalCreated) && fetchOkr(true);
+				setIsGoalCreated(false);
+			} else if (modalProps.type === 'deleteMyObjective') {
+				showApiMsgs(t('okrDeletedSuccess'), 'success');
+				showAddGoalForm(false);
 				setIsGoalCreated(false);
 			}
 		}

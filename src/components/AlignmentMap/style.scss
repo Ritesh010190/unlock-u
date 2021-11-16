@@ -617,6 +617,7 @@
 		.cardHeader-col1 {
 			@include flex;
 			align-items: flex-start;
+			flex-direction: column;
 			padding-right: 1.3em;
 			.cardFlag {
 				min-width: 1.3125em;
@@ -624,6 +625,9 @@
 			}
 			.cardTitle {
 				overflow: hidden;
+			}
+			.okr-nature-type-tag{
+				margin-left: 1.95em;
 			}
 		}
 		.kebab-icon {

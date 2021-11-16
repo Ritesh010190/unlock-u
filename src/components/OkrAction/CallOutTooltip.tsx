@@ -3,13 +3,31 @@ import { Box, ClickAwayListener, Grow, Popper, Typography } from '@material-ui/c
 import { CancelIcon } from '../../config/svg/Action';
 import { OKRButton } from '../Common/OKRButton';
 import { WavingHandIcon } from '../../config/svg/CommonSvg';
+import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 
 export const CallOutTooltip: React.FC<any> = (props) => {
-	const { open, iconForText, handlePrev, handleNext, showPrevious = false, showNext = false, showDone = false } = props;
+	const {
+		open,
+		iconForText,
+		handlePrev,
+		handleNext,
+		showPrevious = false,
+		showNext = false,
+		showDone = false,
+		//tooltipIcon = '',
+	} = props;
 	const handleClose = () => {
 		props.setAnchorEl(null);
 		props.setCallOut({ open: false, text: '' });
+		removeLocalStorageItem('showCallouts');
 	};
+	const clickAwayhandleClose = () => {
+		if (!getLocalStorageItem('showCallouts')) {
+			props.setAnchorEl(null);
+			props.setCallOut({ open: false, text: '' });
+		}
+	};
+
 	const modifiers = iconForText
 		? {
 				applyStyle: {
@@ -19,21 +37,26 @@ export const CallOutTooltip: React.FC<any> = (props) => {
 		  }
 		: {};
 	return (
-		<Popper
-			className={iconForText ? props.classname : `callout-tooltip  ${props.classname}`}
-			open={open}
-			anchorEl={props.anchorEl}
-			placement={props.placement ? props.placement : 'bottom-start'}
-			modifiers={modifiers}
-		>
-			{({ TransitionProps }) => (
-				<Grow {...TransitionProps}>
-					<ClickAwayListener onClickAway={handleClose}>
+		<ClickAwayListener onClickAway={clickAwayhandleClose}>
+			<Popper
+				className={iconForText ? props.classname : `callout-tooltip  ${props.classname}`}
+				open={open}
+				anchorEl={props.anchorEl}
+				placement={props.placement ? props.placement : 'bottom-start'}
+				modifiers={modifiers}
+			>
+				{({ TransitionProps }) => (
+					<Grow {...TransitionProps}>
 						<>
 							<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={handleClose} />
+							{props.tooltipIcon && (
+								<Typography variant='body1' className='tooltip-icon'>
+									{props.tooltipIcon}
+								</Typography>
+							)}
 							<Typography variant='body1'>
 								{iconForText && <WavingHandIcon />}
-								{props.text}
+								<span dangerouslySetInnerHTML={{ __html: props.text }}></span>
 							</Typography>
 							<Box
 								className={`callout-btn ${
@@ -49,9 +72,9 @@ export const CallOutTooltip: React.FC<any> = (props) => {
 								{showDone && <OKRButton className='done-btn' text={`Done`} handleClick={handleClose} />}
 							</Box>
 						</>
-					</ClickAwayListener>
-				</Grow>
-			)}
-		</Popper>
+					</Grow>
+				)}
+			</Popper>
+		</ClickAwayListener>
 	);
 };
