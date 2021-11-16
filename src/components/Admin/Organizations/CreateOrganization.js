@@ -341,7 +341,7 @@ export default function CreateOrganization(props) {
 
 	const onSelectedUser = (selected) => {
 		if (selected.length > 0) {
-			if (leaderId != 0 && leaderId !== selected[0].employeeId) {
+			if (leaderId !== 0 && leaderId !== selected[0].employeeId) {
 				setModalProps({
 					open: true,
 					message: t('changeOrgLeader', {

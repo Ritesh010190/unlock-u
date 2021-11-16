@@ -68,13 +68,13 @@ const CompactObjectveCard: React.FC<any> = (props: any) => {
 	const isTeamArraySame = () => {
 		//This check is here for only 1 team as of now;
 		let isSame = true;
-		if (goalsAttribute.teamOkrRequests.length != objectiveDetail.teamOkrRequests.length) {
+		if (goalsAttribute.teamOkrRequests.length !== objectiveDetail.teamOkrRequests.length) {
 			isSame = false;
 		} else if (goalsAttribute.teamOkrRequests.length === 0 && objectiveDetail.teamOkrRequests.length === 0) {
 			isSame = true;
 		} else if (!goalsAttribute.teamOkrRequests[0].id && objectiveDetail.teamOkrRequests[0].id) {
 			isSame = false;
-		} else if (goalsAttribute.teamOkrRequests[0].id != objectiveDetail.teamOkrRequests[0].id) {
+		} else if (goalsAttribute.teamOkrRequests[0].id !== objectiveDetail.teamOkrRequests[0].id) {
 			isSame = false;
 		}
 		return isSame;
@@ -90,7 +90,7 @@ const CompactObjectveCard: React.FC<any> = (props: any) => {
 			objectiveDetail.isPrivate !== goalsAttribute?.isPrivate ||
 			(goalsAttribute?.linkedObjectiveId && objectiveDetail.linkedObjectiveId !== goalsAttribute?.linkedObjectiveId) ||
 			(goalsAttribute?.owner && objectiveDetail.owner !== goalsAttribute?.owner);
-		if (!isUpdated && goalsAttribute.goalTypeId && goalsAttribute.goalTypeId != objectiveDetail.goalTypeId) {
+		if (!isUpdated && goalsAttribute.goalTypeId && goalsAttribute.goalTypeId !== objectiveDetail.goalTypeId) {
 			isUpdated =
 				goalsAttribute.goalTypeId !== 1 ||
 				(goalsAttribute.teamOkrRequests !== undefined &&
@@ -99,14 +99,14 @@ const CompactObjectveCard: React.FC<any> = (props: any) => {
 					!isTeamArraySame());
 		} else if (
 			!isUpdated &&
-			goalsAttribute.goalTypeId == 1 &&
-			objectiveDetail.goalTypeId == 1 &&
+			goalsAttribute.goalTypeId === 1 &&
+			objectiveDetail.goalTypeId === 1 &&
 			goalsAttribute.teamOkrRequests !== undefined &&
 			objectiveDetail.teamOkrRequests !== undefined
 		) {
 			isUpdated = !isTeamArraySame();
 		}
-		if (goalsAttribute.goalTypeId == 2 || objectiveDetail.goalTypeId == 2) {
+		if (goalsAttribute.goalTypeId === 2 || objectiveDetail.goalTypeId === 2) {
 			//isUpdated = true;
 		}
 		return !isUpdated;

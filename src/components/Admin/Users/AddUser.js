@@ -59,7 +59,7 @@ export const AddUser = (props) => {
 		organizationId: currentItem && currentItem.organisationId ? currentItem.organisationId : 0,
 		reportingTo: 0,
 		selectedUser: [],
-		addAdInviteUser: process.env.REACT_APP_ISADDUSER_HIDE == 'false' ? 1 : 2,
+		addAdInviteUser: process.env.REACT_APP_ISADDUSER_HIDE === 'false' ? 1 : 2,
 	};
 
 	const onSelectedUser = (selected) => {
@@ -238,7 +238,7 @@ export const AddUser = (props) => {
 							value={`${formData.addAdInviteUser}`}
 							onChange={(e) => handleRadioChange(e, 'addAdInviteUser')}
 						>
-							{process.env.REACT_APP_ISADDUSER_HIDE == 'false' && (
+							{process.env.REACT_APP_ISADDUSER_HIDE === 'false' && (
 								<FormControlLabel value={'1'} control={<Radio />} label={t('addUserLabel')} />
 							)}
 							<FormControlLabel value={'2'} control={<Radio />} label={t('inviteUserLabel')} />
@@ -338,7 +338,7 @@ export const AddUser = (props) => {
 														: ''
 												}
 											/>
-											{/* {`${formData.addAdInviteUser}` == '1' && <label>{AdUserDomain}</label>} */}
+											{/* {`${formData.addAdInviteUser}` === '1' && <label>{AdUserDomain}</label>} */}
 										</div>
 
 										<div className='users-fields'>
