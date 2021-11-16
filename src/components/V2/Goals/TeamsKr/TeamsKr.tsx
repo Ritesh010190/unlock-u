@@ -308,6 +308,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 							showAssignKrTitleCallouts={showAssignKrTitleCallouts}
 							setShowAssignKrTitleCallouts={setShowAssignKrTitleCallouts}
 							calloutsData={calloutsData}
+							saveButtonText={'Next'}
 						/>
 					) : (
 						<TeamMembersList

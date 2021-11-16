@@ -14,6 +14,7 @@ import { TeamsKr } from '../../V2/Goals/TeamsKr/TeamsKr';
 import { UserAvatarGroup } from '../UserAvatarGroup';
 import moment from 'moment';
 import AlertDialog from '../Dialog';
+import { IndividualKr } from '../../V2/Goals/IndividualKr/IndividualKr';
 
 export const AssignContributors: React.FC<any> = (props) => {
 	const {
@@ -122,6 +123,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 
 	const onHandleAddUserClick = (event: any) => {
 		if (goalTypeId === 2 || isContributorOnly === true) {
+			contributorDetails.length> 0 && prepareIndividualData()
 			setCustomStyle(false);
 			setAddContributorAnchorEl(addContributorAnchorEl ? null : event.currentTarget);
 			setAddContributorOpen(true);
@@ -148,7 +150,38 @@ export const AssignContributors: React.FC<any> = (props) => {
 			}
 		}, 100);
 	};
-
+	const prepareIndividualData = ()  => {
+		let contributorsList: any[] = [];
+		let selVal: any[] = [];
+		contributorDetails.forEach((childData: any) => {
+			selVal.push(childData.employeeId);
+			contributorsList.push(
+				{
+					id: childData.employeeId,
+					employeeId: childData.employeeId,
+					fullName: childData.firstName + ' ' + childData.lastName,
+					firstName: childData.firstName,
+					lastName: childData.lastName,
+					teamCount: childData.teamCount,
+					membersCount: childData.membersCount,
+					isExternal: childData.isExternal === true ? true : false,
+					secondaryText: childData.designation,
+					imagePath: childData.imagePath,
+					backGroundColorCode: childData.backGroundColorCode,
+					colorCode: childData.colorCode,
+					parentID: childData.organisationId,
+					isAlreadyAligned: childData.isAlreadyAligned,
+					dueDate: childData['dueDate'],
+					startValue: childData['startValue'],
+					startDate: childData['startDate'],
+					targetValue: childData['targetValue']
+				}
+			);
+		});
+		setTreeNodesData(contributorsList);
+		setCompleteOrgData(contributorsList);
+		setSelectedValues(selVal);
+	}
 	const getUserTeams = async (event: any, scrollerId = '') => {
 		scrollTo('custom-scroll');
 		let teamId = keyAttribute.teamId ? keyAttribute.teamId : objectiveDetail.teamId;
@@ -443,6 +476,64 @@ export const AssignContributors: React.FC<any> = (props) => {
 				backGroundColorCode: selectedTeam.teambackGroundColorCode,
 				colorCode: selectedTeam.teamcolorCode,
 				isTeamSelected: selectedTeam.isParent ? true : false,
+				selectedMetric: selectedMetricDetail,
+			};
+			contData.startValue = contData.startValue === '' ? 0 : contData.startValue;
+			contData.targetValue = contData.targetValue === '' ? 0 : contData.targetValue;
+			updateContributors.push(contData);
+		});
+		setContributorDetails(updateContributors);
+		setShowTeamsOkr(false);
+		updateKeyAttrDetail('contributors', updateContributors);
+		setIsButtonDisable(false);
+		setIsContributorUpdated(true);
+	};
+
+	const onSaveIndividualContributorsDetailClick = (
+		_event: any,
+		contributorDetail: any,
+		selectedTeams: any,
+		isParent: boolean
+	) => {
+		let updateContributors: any = [];
+		selectedTeams.forEach((selectedTeam: any) => {
+			if (
+				selectedContributorDetails &&
+				selectedContributorDetails.krAssignerMessage &&
+				selectedContributorDetails.krAssignerMessage != ''
+			) {
+				setSelectedContributorDetails({
+					...selectedContributorDetails,
+					krAssignerMessage: contributorDetail.krAssignerMessage,
+				});
+			}
+			let idVal = selectedTeam.id;
+			let existingContributor = contributorDetails.filter((contri: any) => contri.employeeId == idVal);
+			let contData = {
+				employeeId: idVal,
+				assignmentTypeId: 2,
+				isExternal: selectedTeam.isExternal === true ? true : false,
+				objectiveName: contributorDetail.objectiveName,
+				fullName: selectedTeam.fullName,
+				firstName: selectedTeam.firstName,
+				lastName: selectedTeam.lastName,
+				designation: selectedTeam.secondaryText,
+				keyResult: contributorDetail.keyResult,
+				krStatusId: existingContributor.length > 0 ? existingContributor[0].krStatusId : Enums.ONE,
+				krStatusName: existingContributor.length > 0 ? existingContributor[0].krStatusName : 'Pending',
+				isSelfCreation: existingContributor.length > 0 ? existingContributor[0].isSelfCreation : false,
+				score: 0,
+				startDate: selectedTeam.startDate,
+				dueDate: selectedTeam.dueDate,
+				startValue: selectedTeam.startValue,
+				targetValue: selectedTeam.targetValue,
+				krAssignerMessage: contributorDetail.krAssignerMessage,
+				imagePath: selectedTeam.imagePath,
+				goalStatusId: 2,
+				cycleId: getLocalStorageItem('currentCycleId') || 0,
+				year: year,
+				backGroundColorCode: selectedTeam.teambackGroundColorCode,
+				colorCode: selectedTeam.teamcolorCode,
 				selectedMetric: selectedMetricDetail,
 			};
 			contData.startValue = contData.startValue === '' ? 0 : contData.startValue;
@@ -830,54 +921,93 @@ export const AssignContributors: React.FC<any> = (props) => {
 					</Box>
 				)
 			)}
-
-			<TeamsKr
-				{...props}
-				disabledNodes={disabledNodes}
-				selectedValues={selectedValues}
-				setSelectedValues={setSelectedValues}
-				treeNodesData={treeNodesData}
-				setTreeNodesData={setTreeNodesData}
-				open={showTeamsOkr}
-				setOpen={setShowTeamsOkr}
-				teamsLoading={teamsLoading}
-				setDataUpdated={() => {}}
-				setIsSaveDisabled={() => {}}
-				totalCount={totalCount}
-				t={t}
-				selectedContributorDetails={selectedContributorDetails}
-				keyAttribute={keyAttribute}
-				okrMasterData={okrMasterData}
-				onSaveTeamContributorsDetailClick={onSaveTeamContributorsDetailClick}
-				getCurrencyIcon={getCurrencyIcon}
-				selectedMetricDetail={selectedMetricDetail}
-				keyData={keyData}
-				completeOrgData={completeOrgData}
-				setCompleteOrgData={setCompleteOrgData}
-				deleteContributor={deleteContributorFromKR}
-				contributorDetails={contributorDetails}
-				type={2}
-				durationCycleDetail={durationCycleDetail}
-				objectiveStartDate={objectiveStartDate}
-				objectiveEndDate={objectiveEndDate}
-				onHandleCancelClick={onHandleCancelClick}
-				onSaveContributorDetailClick={onSaveContributorDetailClick}
-				dueCycle={okr?.dueCycle}
-				userAligned={userAligned}
-				setCallOut={setCallOut}
-				setAnchorElCallouts={setAnchorElCallouts}
-				initialCallout={initialCallout}
-				showAssignKrDateCallouts={showAssignKrDateCallouts}
-				setShowAssignKrDateCallouts={setShowAssignKrDateCallouts}
-				setShowAssignKrTargetCallouts={setShowAssignKrTargetCallouts}
-				showAssignKrTargetCallouts={showAssignKrTargetCallouts}
-				showAssignKrTitleCallouts={showAssignKrTitleCallouts}
-				setShowAssignKrTitleCallouts={setShowAssignKrTitleCallouts}
-				calloutsData={calloutsData}
-			/>
+			{showTeamsOkr && (
+				<TeamsKr
+					{...props}
+					disabledNodes={disabledNodes}
+					selectedValues={selectedValues}
+					setSelectedValues={setSelectedValues}
+					treeNodesData={treeNodesData}
+					setTreeNodesData={setTreeNodesData}
+					open={showTeamsOkr}
+					setOpen={setShowTeamsOkr}
+					teamsLoading={teamsLoading}
+					setDataUpdated={() => {}}
+					setIsSaveDisabled={() => {}}
+					totalCount={totalCount}
+					t={t}
+					selectedContributorDetails={selectedContributorDetails}
+					keyAttribute={keyAttribute}
+					okrMasterData={okrMasterData}
+					onSaveTeamContributorsDetailClick={onSaveTeamContributorsDetailClick}
+					getCurrencyIcon={getCurrencyIcon}
+					selectedMetricDetail={selectedMetricDetail}
+					keyData={keyData}
+					completeOrgData={completeOrgData}
+					setCompleteOrgData={setCompleteOrgData}
+					deleteContributor={deleteContributorFromKR}
+					contributorDetails={contributorDetails}
+					type={2}
+					durationCycleDetail={durationCycleDetail}
+					objectiveStartDate={objectiveStartDate}
+					objectiveEndDate={objectiveEndDate}
+					onHandleCancelClick={onHandleCancelClick}
+					onSaveContributorDetailClick={onSaveContributorDetailClick}
+					dueCycle={okr?.dueCycle}
+					userAligned={userAligned}
+					setCallOut={setCallOut}
+					setAnchorElCallouts={setAnchorElCallouts}
+					initialCallout={initialCallout}
+					showAssignKrDateCallouts={showAssignKrDateCallouts}
+					setShowAssignKrDateCallouts={setShowAssignKrDateCallouts}
+					setShowAssignKrTargetCallouts={setShowAssignKrTargetCallouts}
+					showAssignKrTargetCallouts={showAssignKrTargetCallouts}
+					showAssignKrTitleCallouts={showAssignKrTitleCallouts}
+					setShowAssignKrTitleCallouts={setShowAssignKrTitleCallouts}
+					calloutsData={calloutsData}
+				/>
+			)}
 
 			{addContributorOpen ? (
-				<SearchUserPopover
+				<IndividualKr
+					{...props}
+					t={t}
+					open={addContributorOpen}
+					setOpen={setAddContributorOpen}
+					completeOrgData={completeOrgData}
+					selectedValues={selectedValues}
+					setSelectedValues={setSelectedValues}
+					treeNodesData={treeNodesData}
+					setTreeNodesData={setTreeNodesData}
+					setDataUpdated={() => {}}
+					setIsSaveDisabled={() => {}}
+					totalCount={totalCount}
+					selectedContributorDetails={selectedContributorDetails}
+					keyAttribute={keyAttribute}
+					onSaveIndividualContributorsDetailClick={onSaveIndividualContributorsDetailClick}
+					getCurrencyIcon={getCurrencyIcon}
+					selectedMetricDetail={selectedMetricDetail}
+					keyData={keyData}
+					setCompleteOrgData={setCompleteOrgData}
+					deleteContributor={deleteContributorFromKR}
+					contributorDetails={contributorDetails}
+					type={2}
+					onHandleCancelClick={onHandleCancelClick}
+					onSaveContributorDetailClick={onSaveContributorDetailClick}
+					dueCycle={okr?.dueCycle}
+					userAligned={userAligned}
+					setCallOut={setCallOut}
+					setAnchorElCallouts={setAnchorElCallouts}
+					initialCallout={initialCallout}
+					showAssignKrDateCallouts={showAssignKrDateCallouts}
+					setShowAssignKrDateCallouts={setShowAssignKrDateCallouts}
+					setShowAssignKrTargetCallouts={setShowAssignKrTargetCallouts}
+					showAssignKrTargetCallouts={showAssignKrTargetCallouts}
+					showAssignKrTitleCallouts={showAssignKrTitleCallouts}
+					setShowAssignKrTitleCallouts={setShowAssignKrTitleCallouts}
+					calloutsData={calloutsData}
+				/>
+				/*<SearchUserPopover
 					{...props}
 					addContributorAnchorEl={addContributorAnchorEl}
 					addContributorOpen={addContributorOpen}
@@ -886,7 +1016,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 					isCustomStyle={customStyle}
 					onSelectedUser={onSelectedUser}
 					handleSearchUserInputChange={handleSearchUserInputChange}
-				/>
+				/>*/
 			) : (
 				<></>
 			)}

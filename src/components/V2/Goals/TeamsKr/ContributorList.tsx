@@ -47,7 +47,6 @@ export const ContributorList: React.FC<any> = (props) => {
 		handleBack,
 		handleNext,
 		handleCancel,
-		teamDetails,
 		targetValue,
 		dueCycle,
 		setCallOut,
@@ -60,6 +59,7 @@ export const ContributorList: React.FC<any> = (props) => {
 		setShowAssignKrTitleCallouts,
 		showAssignKrTitleCallouts,
 		calloutsData,
+		saveButtonText,
 	} = props;
 	const [selectedUsersData, setSelectedUsersData] = useState<any[]>([]);
 	const [openTarget, setOpenTarget] = useState<boolean>(false);
@@ -70,7 +70,7 @@ export const ContributorList: React.FC<any> = (props) => {
 	const { year, quarterSymbol } = getCurrentQuarterAndYear();
 
 	useEffect(() => {
-		if (contributorList && contributorList.length > 0 && completeOrgData[0].children.length > 0) {
+		if (contributorList && contributorList.length > 0 && completeOrgData.length > 0) {
 			setSelectedUsersData(contributorList);
 			isSaveButtonActive();
 		}
@@ -527,7 +527,7 @@ export const ContributorList: React.FC<any> = (props) => {
 						handleCancelClick={props.handleCancel}
 						hideDefaultButton={false}
 						isSaveButtonDisabled={hasError}
-						saveButtonText={'Next'}
+						saveButtonText={saveButtonText}
 						showBackButton={true}
 						backButton={
 							<Button
