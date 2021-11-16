@@ -362,7 +362,8 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [showKrSettingCallouts]);
 	useEffect(() => {
-		if (Boolean(keyData) && keyData.keyDescription.length >= 1) {
+		console.log('objectiveDetail', objectiveDetail);
+		if (Boolean(keyData) && keyData.keyDescription.length >= 1 && objectiveDetail?.myGoalsDetails?.length === 1) {
 			setShowKrSettingCallouts && setShowKrSettingCallouts(false);
 			setShowKrCallouts && setShowKrCallouts(false);
 			if (!getLocalStorageItem('showCallouts')) {
