@@ -568,7 +568,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 											text={t('attributesLabel')}
 											title={t('krHoverText')}
 											handleOver={(e) => {
-												if (!getLocalStorageItem('showCallouts') || showKrSettingCallouts) {
+												if (!getLocalStorageItem('showCallouts')) {
 													setCallOut && setCallOut(initialCallout);
 												}
 											}}

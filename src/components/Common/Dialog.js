@@ -50,7 +50,10 @@ export default function AlertDialog(props) {
 				) : (
 					<AlertUnsavedIcon />
 				)}
-				<DialogContentText id='alert-dialog-slide-description'>{message}</DialogContentText>
+				<DialogContentText
+					id='alert-dialog-slide-description'
+					dangerouslySetInnerHTML={{ __html: message }}
+				></DialogContentText>
 			</DialogContent>
 			<DialogActions>
 				{!isCancel ? (
