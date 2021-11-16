@@ -1368,12 +1368,24 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 									MenuProps={{
 										PopoverClasses: { paper: 'okr-nature-menu' },
 									}}
+									renderValue={(selected) => {
+										if (!selected) {
+											return (
+												<MenuItem value={0} className='okr-nature-menulist' disabled>
+													<em>Select from the list...</em>
+												</MenuItem>
+											);
+										} else if (selected === 1) {
+											return (
+												<Typography>{t('aspirationalLevel')}</Typography>
+											)
+										} else if (selected === 2){
+											return (
+												<Typography>{t('operationalLevel')}</Typography>
+											)
+										}
+									}}
 								>
-									{!nature && (
-										<MenuItem value={0} className='okr-nature-menulist' disabled>
-											<em>Select from the list...</em>
-										</MenuItem>
-									)}
 									{okrMasterData.okrNature.map((item: any, index: any) => (
 										<MenuItem key={index} value={item.okrNatureId} className='okr-nature-menulist'>
 											{item.okrNatureId === 1 ? <AspirationalIcon /> : <OperationalIcon />}
