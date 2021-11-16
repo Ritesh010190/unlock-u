@@ -1349,8 +1349,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 									)}
 									{okrMasterData.okrNature.map((item: any, index: any) => (
 										<MenuItem key={index} value={item.okrNatureId} className='okr-nature-menulist'>
-											<OperationalIcon />
-											{/* <AspirationalIcon /> */}
+											{item.name === 'Committed' ? <OperationalIcon /> : <AspirationalIcon />}
 											<Box>
 												<Typography>{item.name}</Typography>
 												<Typography variant='body2'>{item.description}</Typography>

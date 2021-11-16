@@ -298,18 +298,24 @@ const UltraCompactObjectiveCard: React.FC<any> = (props: any) => {
 						}`}
 					>
 						<Box className='cardHeader-col1'>
-							<Box className='cardFlag'>
-								<img src={OKRFlag} alt='Okr flag' />
+							<Box className='okr-nature-type-tag'>
+								<Typography className='operational'>{t('operationalLevel')}</Typography>
+								<Typography className='aspirational'>{t('aspirationalLevel')}</Typography>
 							</Box>
-							<Box className='okr-after-edit'>
-								<ListTooltip
-									objName={okr?.name || ''}
-									description={okr?.objectiveDescription || ''}
-									alignmentMapDescription={true}
-									characterCount={18}
-									titleClassName={'cardTitle'}
-									diagramInstance={props.diagramInstance}
-								/>
+							<Box display='flex'>
+								<Box className='cardFlag'>
+									<img src={OKRFlag} alt='Okr flag' />
+								</Box>
+								<Box className='okr-after-edit'>
+									<ListTooltip
+										objName={okr?.name || ''}
+										description={okr?.objectiveDescription || ''}
+										alignmentMapDescription={true}
+										characterCount={18}
+										titleClassName={'cardTitle'}
+										diagramInstance={props.diagramInstance}
+									/>
+								</Box>
 							</Box>
 						</Box>
 						<Box className='cardHeader-col2'>
