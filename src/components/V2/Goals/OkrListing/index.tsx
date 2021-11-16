@@ -548,13 +548,14 @@ export const OkrListing: React.FC<any> = (props) => {
 					});
 				}
 			} else if (modalProps.type === 'unsavedGoalDescription') {
-				// call here
+				// when user click on Yes
 				if (nextObjectToEdit.okr || nextObjectToEdit.kr) {
 					enableEdit(nextObjectToEdit.okr, nextObjectToEdit.kr, nextObjectToEdit.type);
 				}
 				setModalProps({ open: false, type: '', message: '', module: '' });
 			}
 		} else if (type === 2) {
+			// when user click on Cancel
 			openInEditMode();
 			setModalProps({ open: false, type: '', message: '', module: '' });
 		} else {
