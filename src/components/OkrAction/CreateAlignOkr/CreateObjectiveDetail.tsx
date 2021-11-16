@@ -307,10 +307,6 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [activeOnboardingPanel]);
 
-	//black tooltip for date settings
-	//custom tooltip open
-	const [tooltipOpen, setTooltipOpen] = React.useState(false);
-
 	return (
 		<Collapse in={showAddGoal}>
 			<Box className='create-okr-card'>
@@ -363,48 +359,39 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 									</Box>
 								</Box>
 								<Box className='okr-col3'>
-									<Tooltip
-										open={tooltipOpen}
-										disableHoverListener
-										onMouseEnter={() => setTooltipOpen(true)}
-										onMouseLeave={() => setTooltipOpen(false)}
-										title={t('okrDuedateTooltip')}
-										arrow
-									>
-										<Box className='date-settings'>
-											<Box className='calender-date'>
-												<DatePicker
-													value={objectiveDetail.endDate}
-													handleDateChange={(date: any) => {
-														setModalPropsOKR({
-															open: true,
-															type: 'updateDateForOKR',
-															message: hasContributor(objectiveDetail)
-																? t('updateObjectiveAttribute')
-																: t('updateObjAttrNoContributor'),
-															module: 'user',
-															data: { date: date, okr: objectiveDetail },
-														});
-													}}
-													name={''}
-													showLabel={false}
-													minDate={new Date()}
-													maxDate={new Date(currentCycleEndDate)}
-													error={''}
-													helperText={''}
-													format='MMM d'
-													open={openCalender}
-													handleKeyboardButtonClick={handleKeyboardButtonClick}
-													disableToolbar={false}
-													durationCycleDetail={durationCycleDetail}
-													handleEndOfMonthDateSelection={handleEndOfMonthDateSelection}
-													module='goal'
-													setTooltipOpen={setTooltipOpen}
-												/>
-											</Box>
-											<Typography variant='body2'>{`${t('cycle')} ${quarterSymbol}, ${year}`}</Typography>
+									<Box className='date-settings'>
+										<Box className='calender-date'>
+											<DatePicker
+												value={objectiveDetail.endDate}
+												handleDateChange={(date: any) => {
+													setModalPropsOKR({
+														open: true,
+														type: 'updateDateForOKR',
+														message: hasContributor(objectiveDetail)
+															? t('updateObjectiveAttribute')
+															: t('updateObjAttrNoContributor'),
+														module: 'user',
+														data: { date: date, okr: objectiveDetail },
+													});
+												}}
+												name={''}
+												showLabel={false}
+												minDate={new Date()}
+												maxDate={new Date(currentCycleEndDate)}
+												error={''}
+												helperText={''}
+												format='MMM d'
+												open={openCalender}
+												handleKeyboardButtonClick={handleKeyboardButtonClick}
+												disableToolbar={false}
+												durationCycleDetail={durationCycleDetail}
+												handleEndOfMonthDateSelection={handleEndOfMonthDateSelection}
+												module='goal'
+												type='createGoal'
+											/>
 										</Box>
-									</Tooltip>
+										<Typography variant='body2'>{`${t('cycle')} ${quarterSymbol}, ${year}`}</Typography>
+									</Box>
 								</Box>
 								<Box className='okr-col4'>
 									<Box className='obj-progress'>
