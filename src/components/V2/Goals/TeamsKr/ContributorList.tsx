@@ -139,7 +139,7 @@ export const ContributorList: React.FC<any> = (props) => {
 			}
 		} else {
 			treeData[field] = checkNumber(value, treeData[field]);
-			if (treeData['targetValue'] && treeData['startValue'] && treeData['targetValue'] == treeData['startValue']) {
+			if (treeData['targetValue'] && treeData['startValue'] && treeData['targetValue'] === treeData['startValue']) {
 				if (treeData['invalid']) {
 					treeData['invalid']['targetValue'] = 'Current and Target value is same';
 				} else {
@@ -148,7 +148,7 @@ export const ContributorList: React.FC<any> = (props) => {
 			} else if (
 				treeData['targetValue'] &&
 				treeData['startValue'] &&
-				treeData['targetValue'] != treeData['startValue'] &&
+				treeData['targetValue'] !== treeData['startValue'] &&
 				treeData['invalid']
 			) {
 				delete treeData['invalid']['targetValue'];

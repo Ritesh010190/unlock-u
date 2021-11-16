@@ -568,7 +568,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 											text={t('attributesLabel')}
 											title={t('krHoverText')}
 											handleOver={(e) => {
-												if (!getLocalStorageItem('showCallouts') || showKrSettingCallouts) {
+												if (!getLocalStorageItem('showCallouts')) {
 													setCallOut && setCallOut(initialCallout);
 												}
 											}}
@@ -579,6 +579,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 											handleClick={(event) => deleteAddedKR(event, keyData)}
 											icon={<DeleteIcon />}
 											text={t('delete')}
+											title={t('deleteKeyResult')}
 										/>
 										{/* <OKRButton className='add-notes-btn' icon={<AddNotesIcon />} /> */}
 										{keyData?.isTyped && isAutoSaving ? (

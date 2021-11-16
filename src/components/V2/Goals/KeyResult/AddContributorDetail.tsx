@@ -212,7 +212,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 					: [];
 			setKRAssignmentTypes([...updatedData]);
 		}
-		if (selectedContributorDetails.goalTypeId == 1) {
+		if (selectedContributorDetails.goalTypeId === 1) {
 			setKRContributorDetail({
 				...krContributorDetail,
 				assignmentTypeId: selectedContributorDetails.assignmentTypeId,
@@ -291,7 +291,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 		if (formData.metricName !== '' && formData.metricName !== 'Boolean' && formData.metricName !== 'NoUnits') {
 			formData.startValue = !formData.startValue ? 0 : formData.startValue;
 			formData.targetValue = !formData.targetValue ? 0 : formData.targetValue;
-			if (formData.startValue == formData.targetValue) {
+			if (formData.startValue === formData.targetValue) {
 				setKRAttrDateError({
 					error: t('startCurrentSameError'),
 					helperText: t('startCurrentSameError'),
@@ -452,7 +452,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 	};
 
 	const isAssignmentObjectiveDisabled = (item: any) => {
-		if (krContributorDetail?.goalTypeId == 1 && item?.assignmentTypeId == 1) {
+		if (krContributorDetail?.goalTypeId === 1 && item?.assignmentTypeId === 1) {
 			return true;
 		}
 		if (krContributorDetail?.isAddedNew && krContributorDetail.objectiveName) {
@@ -474,7 +474,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 	//callouts
 	const krAssignType: any = useRef();
 	useEffect(() => {
-		if (type === 2 && contributorDetail && contributorDetail.length && krContributorDetail?.goalTypeId != 1) {
+		if (type === 2 && contributorDetail && contributorDetail.length && krContributorDetail?.goalTypeId !== 1) {
 			setTimeout(() => {
 				setAnchorElCallouts && setAnchorElCallouts(krAssignType.current);
 				setCallOut && setCallOut(calloutsData[10]);
@@ -507,7 +507,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 							)}
 						</Box>
 					)}
-					{/*(krContributorDetail?.goalTypeId != 1 && 0) && (
+					{/*krContributorDetail?.goalTypeId !== 1 && (
 						<Box className='kr-field-row kr-assign-type' {...({ ref: krAssignType } as any)}>
 							<FormLabel component='legend'>{t('KRAssignmentType')}</FormLabel>
 							{krAssignmentTypes && krAssignmentTypes.length ? (

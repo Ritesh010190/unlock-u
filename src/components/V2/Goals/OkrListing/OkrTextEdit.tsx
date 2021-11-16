@@ -9,6 +9,11 @@ export const OkrTextEdit: React.FC<any> = (props) => {
 	const keyData = goalType === 2 ? kr : okr;
 	const description = goalType === 1 ? okr.objectiveName : keyData.keyDescription;
 	const [textValue, setTextValue] = useState<String>(description);
+	const inputRef = React.useRef<any>();
+
+	const enterFocus = (e: any) => {
+		e.currentTarget.setSelectionRange(e.currentTarget.value.length, e.currentTarget.value.length);
+	};
 
 	return (
 		<ClickAwayListener onClickAway={(e) => handleClickInputAway(e, okr, goalType, keyData, textValue)}>
@@ -20,6 +25,8 @@ export const OkrTextEdit: React.FC<any> = (props) => {
 					autoFocus
 					fullWidth
 					onChange={(e) => setTextValue(e.target.value)}
+					inputRef={inputRef}
+					onFocus={(e) => enterFocus(e)}
 				/>
 				<Box className='edit-okr-actions'>
 					<OKRButton
