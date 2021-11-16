@@ -307,7 +307,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 		let goalNew = objectiveDetail;
 		if (isPopup === true) {
 			goalNew = goalDetail.okr;
-			if (goalNew.goalTypeId == 1 && goalPrev.teamOkrRequests && goalPrev.teamOkrRequests.length > 0) {
+			if (goalNew.goalTypeId === 1 && goalPrev.teamOkrRequests && goalPrev.teamOkrRequests.length > 0) {
 				goalNew.teamOkrRequests[0].id = goalNew.teamOkrRequests[0].teamId;
 			}
 		}
@@ -330,7 +330,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 					(goalPrev.endDate && goalNew.endDate !== goalPrev.endDate);
 			}
 		}
-		if (!isUpdated && goalPrev.goalTypeId && goalPrev.goalTypeId != goalNew.goalTypeId) {
+		if (!isUpdated && goalPrev.goalTypeId && goalPrev.goalTypeId !== goalNew.goalTypeId) {
 			isUpdated =
 				goalPrev.goalTypeId !== 1 ||
 				(goalPrev.teamOkrRequests !== undefined &&
@@ -339,8 +339,8 @@ export const CreateObjective: React.FC<any> = (props) => {
 					!isTeamArraySame(goalPrev, goalNew));
 		} else if (
 			!isUpdated &&
-			goalPrev.goalTypeId == 1 &&
-			goalNew.goalTypeId == 1 &&
+			goalPrev.goalTypeId === 1 &&
+			goalNew.goalTypeId === 1 &&
 			goalPrev.teamOkrRequests !== undefined &&
 			goalNew.teamOkrRequests !== undefined
 		) {
@@ -349,7 +349,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 		if (
 			(isUpdated || isUpdated === undefined) &&
 			!isPopup &&
-			(goalPrev.goalTypeId == 2 || (goalPrev.goalTypeId == undefined && goalNew.goalTypeId == 2))
+			(goalPrev.goalTypeId === 2 || (goalPrev.goalTypeId === undefined && goalNew.goalTypeId === 2))
 		) {
 			isUpdated = true;
 		}
@@ -358,13 +358,13 @@ export const CreateObjective: React.FC<any> = (props) => {
 	const isTeamArraySame = (goal: any, objective: any) => {
 		//This check is here for only 1 team as of now;
 		let isSame = true;
-		if (goal.teamOkrRequests.length != objective.teamOkrRequests.length) {
+		if (goal.teamOkrRequests.length !== objective.teamOkrRequests.length) {
 			isSame = false;
 		} else if (goal.teamOkrRequests.length === 0 && objective.teamOkrRequests.length === 0) {
 			isSame = true;
 		} else if (!goal.teamOkrRequests[0].id && objective.teamOkrRequests[0].id) {
 			isSame = false;
-		} else if (goal.teamOkrRequests[0].id != objective.teamOkrRequests[0].id) {
+		} else if (goal.teamOkrRequests[0].id !== objective.teamOkrRequests[0].id) {
 			isSame = false;
 		}
 		return isSame;

@@ -400,7 +400,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	};
 
 	useEffect(() => {
-		if (goalDetail.okr && goalDetail.okr.goalObjectiveId != 0 && goalDetail.okr.teamId != 0) {
+		if (goalDetail.okr && goalDetail.okr.goalObjectiveId !== 0 && goalDetail.okr.teamId !== 0) {
 			setSelectedTeams([
 				{
 					id: goalDetail.okr.teamId,
@@ -461,10 +461,10 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		if (selectedTeams && selectedTeams.length > 0) {
 			let coachTeam = [];
 			if (isCoachValue === true && teamDetails) {
-				coachTeam = teamDetails.filter((item: any) => item.organisationId == selectedTeams[0].id);
+				coachTeam = teamDetails.filter((item: any) => item.organisationId === selectedTeams[0].id);
 			}
 			if (selectedTeams) {
-				if (selectedTeams[0].id != goalsAttribute.teamId && goalsAttribute.teamId) {
+				if (selectedTeams[0].id !== goalsAttribute.teamId && goalsAttribute.teamId) {
 					if (isCoachValue === true && coachTeam.length > 0) {
 						setCoachOwner(coachTeam, selectedTeams);
 					} else {
@@ -553,7 +553,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					} else if (
 						goalsAttribute.teamOkrRequests &&
 						goalsAttribute.teamOkrRequests.length !== 0 &&
-						objectiveDetail.teamOkrRequests.length != 0
+						objectiveDetail.teamOkrRequests.length !== 0
 					) {
 						if (goalsAttribute.teamOkrRequests.length > 0) {
 							let selected: any = [];
@@ -607,7 +607,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	}, [isNewOkr]);
 
 	const onHandleAssignmentTypeClick = (event: any, item: any) => {
-		if (isReset === false && goalsAttribute.goalTypeId != item.goalTypeId) {
+		if (isReset === false && goalsAttribute.goalTypeId !== item.goalTypeId) {
 			if (goalDetail.actionType === 'editGoal') {
 				setIsReset(true);
 				setModalProps({ open: true, message: t('resetTeamsOkrAlertMessage'), data: item, type: '' });
@@ -632,7 +632,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			} else if (parseInt(item.goalTypeId) === 1) {
 				setCurrentGoalId(item.goalTypeId);
 				setShowTeamsOkr(true);
-				if (goalsAttribute.goalTypeId != item.goalTypeId) {
+				if (goalsAttribute.goalTypeId !== item.goalTypeId) {
 					setGoalsAttribute({
 						...goalsAttribute,
 						contributors: [],
@@ -677,7 +677,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		setCurrentGoalId(item.goalTypeId);
 		if (item?.goalTypeId && parseInt(item.goalTypeId) === 1) {
 			setShowTeamsOkr(true);
-			if (goalsAttribute.goalTypeId != item.goalTypeId) {
+			if (goalsAttribute.goalTypeId !== item.goalTypeId) {
 				getUserTeams();
 				setGoalsAttribute({
 					...goalsAttribute,
@@ -706,7 +706,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			objectiveDetail.teamOkrRequests = [];
 			objectiveDetail.teamId = 0;
 			objectiveDetail.teamName = '';
-			if (goalsAttribute.goalTypeId && goalsAttribute.goalTypeId != item.goalTypeId) {
+			if (goalsAttribute.goalTypeId && goalsAttribute.goalTypeId !== item.goalTypeId) {
 				setGoalsAttribute({
 					...goalsAttribute,
 					goalTypeId: item.goalTypeId,
@@ -787,7 +787,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		let selVal: string[] = [];
 		selectedTeams.forEach((selectedT: any) => {
 			completeOrgData.forEach((orgData: any) => {
-				if (orgData.id == selectedT.id) {
+				if (orgData.id === selectedT.id) {
 					orgData.isChecked = true;
 					orgData.selected = true;
 				}
@@ -865,7 +865,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				teamItem.organisationName = apiRes.data.entity.organisationName;
 				teamItem.backGroundColorCode = apiRes.data.entity.backGroundColorCode;
 				teamItem.colorCode = apiRes.data.entity.colorCode;
-				if (teamItem?.employeeId == loggedInUserDetail?.employeeId) {
+				if (teamItem?.employeeId === loggedInUserDetail?.employeeId) {
 					userExists = true;
 				}
 			});
@@ -1143,9 +1143,9 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const onHandleLinkObjectiveClick = async (event: any) => {
 		if (
 			goalsAttribute.goalObjectiveId &&
-			goalsAttribute?.goalObjectiveId != 0 &&
-			goalsAttribute.createdBy != loggedInUserDetail.employeeId &&
-			goalsAttribute.owner != loggedInUserDetail.employeeId
+			goalsAttribute?.goalObjectiveId !== 0 &&
+			goalsAttribute.createdBy !== loggedInUserDetail.employeeId &&
+			goalsAttribute.owner !== loggedInUserDetail.employeeId
 		) {
 		} else {
 			setLinkObjectiveUserAnchorEl(linkObjectiveUserAnchorEl ? null : event.currentTarget);
@@ -1425,7 +1425,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 												) : (
 													<></>
 												)}
-												{goalsAttribute.goalTypeId === 1 && (selectedTeams == null || selectedTeams.length === 0) ? (
+												{goalsAttribute.goalTypeId === 1 && (selectedTeams === null || selectedTeams.length === 0) ? (
 													<span className='error-span'>Please select a team</span>
 												) : (
 													<></>
@@ -1589,8 +1589,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																		</Box>
 																		{goalsAttribute.goalTypeId === 1 && selectedTeams.length > 0 ? (
 																			goalsAttribute.goalObjectiveId &&
-																			goalsAttribute?.goalObjectiveId != 0 &&
-																			goalsAttribute.createdBy != loggedInUserDetail.employeeId ? (
+																			goalsAttribute?.goalObjectiveId !== 0 &&
+																			goalsAttribute.createdBy !== loggedInUserDetail.employeeId ? (
 																				''
 																			) : (
 																				<OKRButton
@@ -1787,7 +1787,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 															{goalsAttribute.linkedObjective.objectiveName}
 														</Typography>
 														<Typography className='objective-chips'>
-															{goalsAttribute.linkedObjective.dueCycle != '' && (
+															{goalsAttribute.linkedObjective.dueCycle !== '' && (
 																<span
 																	className='objective-chip quarter-chip'
 																	// title={goalsAttribute.linkedObjective.dueCycle}
@@ -1796,7 +1796,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																	{goalsAttribute.linkedObjective.dueCycle}
 																</span>
 															)}
-															{goalsAttribute.linkedObjective.teamName != '' && (
+															{goalsAttribute.linkedObjective.teamName !== '' && (
 																<Tooltip arrow title={goalsAttribute.linkedObjective.teamName}>
 																	<span
 																		style={{
@@ -1819,7 +1819,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 														{(goalDetail.actionType !== 'editGoal' ||
 															(goalDetail.actionType === 'editGoal' &&
 																(goalsAttribute.createdBy === loggedInUserDetail.employeeId ||
-																	goalsAttribute.owner == loggedInUserDetail.employeeId))) && (
+																	goalsAttribute.owner === loggedInUserDetail.employeeId))) && (
 															<span
 																className='virtualdeleteicon'
 																onClick={(e) => {
@@ -1836,7 +1836,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 											(goalDetail.actionType !== 'editGoal' ||
 												(goalDetail.actionType === 'editGoal' &&
 													(goalsAttribute.createdBy === loggedInUserDetail.employeeId ||
-														goalsAttribute.owner == loggedInUserDetail.employeeId))) && (
+														goalsAttribute.owner === loggedInUserDetail.employeeId))) && (
 												<Box className='left-content' onClick={onHandleLinkObjectiveClick}>
 													<Box className='link-objective-label'>
 														<VirtualLinkContributorIcon />

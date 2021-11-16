@@ -155,7 +155,7 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 								<Grid item>
 									<Switch
 										name='checkedToggle'
-										checked={toggleValue == true}
+										checked={toggleValue === true}
 										onChange={(event) => {
 											toggleClicked && toggleClicked(event);
 										}}

@@ -86,7 +86,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 			let counter = 0;
 			modalProps.data.missingContributor.forEach((contributor: any) => {
 				let childId = contributor.split('_')[1];
-				let contributorIs = contributorDetails.filter((cont: any) => childId == cont.employeeId);
+				let contributorIs = contributorDetails.filter((cont: any) => childId === cont.employeeId);
 				if (contributorIs.length > 0) {
 					counter++;
 					if (total === counter) {
@@ -203,7 +203,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 			fullTreeData[0].children.forEach((child: any, key: any) => {
 				let childIndex = -1;
 				if (element.children) {
-					childIndex = element.children.findIndex((child1: any) => child.id == child1.id);
+					childIndex = element.children.findIndex((child1: any) => child.id === child1.id);
 				}
 				if (childIndex > -1) {
 					childData.push(element.children[childIndex]);
@@ -352,7 +352,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 			}
 		} else {
 			treeData[field] = checkNumber(value, treeData[field]);
-			if (treeData['targetValue'] && treeData['startValue'] && treeData['targetValue'] == treeData['startValue']) {
+			if (treeData['targetValue'] && treeData['startValue'] && treeData['targetValue'] === treeData['startValue']) {
 				if (treeData['invalid']) {
 					treeData['invalid']['targetValue'] = 'Current and Target value is same';
 				} else {
@@ -361,7 +361,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 			} else if (
 				treeData['targetValue'] &&
 				treeData['startValue'] &&
-				treeData['targetValue'] != treeData['startValue'] &&
+				treeData['targetValue'] !== treeData['startValue'] &&
 				treeData['invalid']
 			) {
 				delete treeData['invalid']['targetValue'];
@@ -423,7 +423,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 											onChange={(e: any) => handleInputThrottled(e.target.value)}
 										/>
 									</div>
-									{treeNodesData != null && treeNodesData.length > 0 ? (
+									{treeNodesData !== null && treeNodesData.length > 0 ? (
 										<Box>
 											<div
 												className='k-widget k-treeview contributor-details-list teams-list matListTeams'
