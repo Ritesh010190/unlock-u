@@ -123,7 +123,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 
 	const onHandleAddUserClick = (event: any) => {
 		if (goalTypeId === 2 || isContributorOnly === true) {
-			contributorDetails.length> 0 && prepareIndividualData()
+			contributorDetails.length > 0 && prepareIndividualData();
 			setCustomStyle(false);
 			setAddContributorAnchorEl(addContributorAnchorEl ? null : event.currentTarget);
 			setAddContributorOpen(true);
@@ -150,38 +150,36 @@ export const AssignContributors: React.FC<any> = (props) => {
 			}
 		}, 100);
 	};
-	const prepareIndividualData = ()  => {
+	const prepareIndividualData = () => {
 		let contributorsList: any[] = [];
 		let selVal: any[] = [];
 		contributorDetails.forEach((childData: any) => {
 			selVal.push(childData.employeeId);
-			contributorsList.push(
-				{
-					id: childData.employeeId,
-					employeeId: childData.employeeId,
-					fullName: childData.firstName + ' ' + childData.lastName,
-					firstName: childData.firstName,
-					lastName: childData.lastName,
-					teamCount: childData.teamCount,
-					membersCount: childData.membersCount,
-					isExternal: childData.isExternal === true ? true : false,
-					secondaryText: childData.designation,
-					imagePath: childData.imagePath,
-					backGroundColorCode: childData.backGroundColorCode,
-					colorCode: childData.colorCode,
-					parentID: childData.organisationId,
-					isAlreadyAligned: childData.isAlreadyAligned,
-					dueDate: childData['dueDate'],
-					startValue: childData['startValue'],
-					startDate: childData['startDate'],
-					targetValue: childData['targetValue']
-				}
-			);
+			contributorsList.push({
+				id: childData.employeeId,
+				employeeId: childData.employeeId,
+				fullName: childData.firstName + ' ' + childData.lastName,
+				firstName: childData.firstName,
+				lastName: childData.lastName,
+				teamCount: childData.teamCount,
+				membersCount: childData.membersCount,
+				isExternal: childData.isExternal === true ? true : false,
+				secondaryText: childData.designation,
+				imagePath: childData.imagePath,
+				backGroundColorCode: childData.backGroundColorCode,
+				colorCode: childData.colorCode,
+				parentID: childData.organisationId,
+				isAlreadyAligned: childData.isAlreadyAligned,
+				dueDate: childData['dueDate'],
+				startValue: childData['startValue'],
+				startDate: childData['startDate'],
+				targetValue: childData['targetValue'],
+			});
 		});
 		setTreeNodesData(contributorsList);
 		setCompleteOrgData(contributorsList);
 		setSelectedValues(selVal);
-	}
+	};
 	const getUserTeams = async (event: any, scrollerId = '') => {
 		scrollTo('custom-scroll');
 		let teamId = keyAttribute.teamId ? keyAttribute.teamId : objectiveDetail.teamId;
@@ -1007,6 +1005,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 					setShowAssignKrTitleCallouts={setShowAssignKrTitleCallouts}
 					calloutsData={calloutsData}
 				/>
+			) : (
 				/*<SearchUserPopover
 					{...props}
 					addContributorAnchorEl={addContributorAnchorEl}
@@ -1017,7 +1016,6 @@ export const AssignContributors: React.FC<any> = (props) => {
 					onSelectedUser={onSelectedUser}
 					handleSearchUserInputChange={handleSearchUserInputChange}
 				/>*/
-			) : (
 				<></>
 			)}
 			{hideDefaultButton ? (

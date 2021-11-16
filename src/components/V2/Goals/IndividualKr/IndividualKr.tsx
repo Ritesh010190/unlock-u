@@ -157,7 +157,7 @@ export const IndividualKr: React.FC<any> = (props) => {
 					selectedTeamsData.push(child);
 				}
 			});
-			onSaveIndividualContributorsDetailClick(event, krContributorDetail, selectedTeamsData,false);
+			onSaveIndividualContributorsDetailClick(event, krContributorDetail, selectedTeamsData, false);
 			setCurrentScreen(0);
 		}
 	};
@@ -204,49 +204,47 @@ export const IndividualKr: React.FC<any> = (props) => {
 						keyAttribute && !keyAttribute.goalKeyId ? 'createdPopover' : 'contributor-details-popover teams-section-kr'
 					}
 				>
-					{
-						currentScreen === 1 ? (
-							<ContributorList
-								{...props}
-								handleBack={handleBack}
-								handleNext={handleNext}
-								handleCancel={handleCancel}
-								contributorList={selectedUsersData}
-								targetValue={targetValue}
-								dueCycle={dueCycle}
-								setCallOut={setCallOut}
-								setAnchorElCallouts={setAnchorElCallouts}
-								initialCallout={initialCallout}
-								showAssignKrDateCallouts={showAssignKrDateCallouts}
-								setShowAssignKrDateCallouts={setShowAssignKrDateCallouts}
-								setShowAssignKrTargetCallouts={setShowAssignKrTargetCallouts}
-								showAssignKrTargetCallouts={showAssignKrTargetCallouts}
-								showAssignKrTitleCallouts={showAssignKrTitleCallouts}
-								setShowAssignKrTitleCallouts={setShowAssignKrTitleCallouts}
-								calloutsData={calloutsData}
-								saveButtonText={'Assign'}
-							/>
-						) : (
-							<IndividualKrMembersList
-								{...props}
-								handleBack={handleBack}
-								handleNext={handleNext}
-								handleCancel={handleCancel}
-								setSelectedTeamIds={setSelectedTeamIds}
-								selectedTeamIds={selectedTeamIds}
-								prepareContributorList={prepareContributorList}
-								setCompleteOrgData={setCompleteOrgData}
-								keyAttribute={keyAttribute}
-								keyData={keyData}
-								userAligned={userAligned}
-								disabledNodes={disabledNodes}
-								setCallOut={setCallOut}
-								setAnchorElCallouts={setAnchorElCallouts}
-								initialCallout={initialCallout}
-								calloutsData={calloutsData}
-							/>
-						)
-					}
+					{currentScreen === 1 ? (
+						<ContributorList
+							{...props}
+							handleBack={handleBack}
+							handleNext={handleNext}
+							handleCancel={handleCancel}
+							contributorList={selectedUsersData}
+							targetValue={targetValue}
+							dueCycle={dueCycle}
+							setCallOut={setCallOut}
+							setAnchorElCallouts={setAnchorElCallouts}
+							initialCallout={initialCallout}
+							showAssignKrDateCallouts={showAssignKrDateCallouts}
+							setShowAssignKrDateCallouts={setShowAssignKrDateCallouts}
+							setShowAssignKrTargetCallouts={setShowAssignKrTargetCallouts}
+							showAssignKrTargetCallouts={showAssignKrTargetCallouts}
+							showAssignKrTitleCallouts={showAssignKrTitleCallouts}
+							setShowAssignKrTitleCallouts={setShowAssignKrTitleCallouts}
+							calloutsData={calloutsData}
+							saveButtonText={'Assign'}
+						/>
+					) : (
+						<IndividualKrMembersList
+							{...props}
+							handleBack={handleBack}
+							handleNext={handleNext}
+							handleCancel={handleCancel}
+							setSelectedTeamIds={setSelectedTeamIds}
+							selectedTeamIds={selectedTeamIds}
+							prepareContributorList={prepareContributorList}
+							setCompleteOrgData={setCompleteOrgData}
+							keyAttribute={keyAttribute}
+							keyData={keyData}
+							userAligned={userAligned}
+							disabledNodes={disabledNodes}
+							setCallOut={setCallOut}
+							setAnchorElCallouts={setAnchorElCallouts}
+							initialCallout={initialCallout}
+							calloutsData={calloutsData}
+						/>
+					)}
 				</Box>
 			) : (
 				<span></span>

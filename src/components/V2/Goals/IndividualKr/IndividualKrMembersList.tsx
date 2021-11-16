@@ -41,11 +41,7 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
 
 	useEffect(() => {
-		if (
-			selectedTeamIds !== undefined &&
-			completeOrgData &&
-			completeOrgData.length > 0
-		) {
+		if (selectedTeamIds !== undefined && completeOrgData && completeOrgData.length > 0) {
 			setSelectedTeamIds(selectedTeamIds);
 		}
 	}, [selectedTeamIds]);
@@ -180,7 +176,7 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 									<Box className='teams-nested-list'>
 										<List component='div' disablePadding className='assigned-team-list'>
 											{completeOrgData != null && completeOrgData.length > 0 ? (
-												completeOrgData.map((child: any) =>
+												completeOrgData.map((child: any) => (
 													<ListItem
 														id={`custom-scroll-id-${child.id}`}
 														button
@@ -200,7 +196,7 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 															<UserInfo userInfo={child} chartProps={props} />
 														</ListItemText>
 													</ListItem>
-												)
+												))
 											) : (
 												<></>
 											)}
@@ -236,13 +232,7 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 				}}
 				handleCancelClick={handleCancel}
 				hideDefaultButton={false}
-				isSaveButtonDisabled={
-					!(
-						completeOrgData &&
-						completeOrgData.length > 0 &&
-						selectedTeamIds.length > 0
-					)
-				}
+				isSaveButtonDisabled={!(completeOrgData && completeOrgData.length > 0 && selectedTeamIds.length > 0)}
 				saveButtonText={'Next'}
 				showBackButton={false}
 				drawerClassName={'okr-right-panel kr-sub-panel'}
