@@ -70,7 +70,9 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		setShowPrevForSubmitCallouts,
 		isCoachAccess,
 		isNewOkr,
+		setGaolAttrDateError,
 	} = props;
+
 	const { goalTypes } = Boolean(okrMasterData) && okrMasterData;
 	const isPrivate = getLocalStorageItem('isPrivate');
 	const [objDesc, setObjDesc] = useState<boolean>(false);
@@ -103,6 +105,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 
 	const [currentValue, setCurrentValue] = useState(0);
 	const [nature, setNature] = useState<number>(0);
+	const [otherTeams, setOtherTeams] = useState<number>(0);
 	//callout popup
 	const [showCallouts, setShowCallouts] = useState<boolean>(false);
 	useEffect(() => {
@@ -569,7 +572,25 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					getUserTeams();
 				}
 			}
+		} else if (objectiveDetail.goalTypeId){
+			setCurrentGoalId(objectiveDetail.goalTypeId);
+			setGoalsAttribute({
+				...goalsAttribute,
+				goalTypeId: objectiveDetail.goalTypeId,
+			})
 		}
+		
+		if(objectiveDetail?.goalNatureId && !goalsAttribute?.goalNatureId){
+			setNature(objectiveDetail.goalNatureId);
+			setGoalsAttribute({
+				...goalsAttribute,
+				goalNatureId: objectiveDetail.goalNatureId,
+			})
+		} else if (goalsAttribute.goalNatureId){
+			setNature(goalsAttribute.goalNatureId);
+		}
+
+
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [goalsAttribute]);
 
@@ -747,17 +768,19 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 
 	const getUserTeams = async () => {
 		setApiCalled(true);
-		let isCoach = goalsAttribute.isCoach ? goalsAttribute.isCoach : false;
+		// let isCoach = goalsAttribute.isCoach ? goalsAttribute.isCoach : false;
 		const apiRes = await props.getUserTeamsData(
-			'?goalType=1&empId=' + loggedInUserDetail?.employeeId + '&isCoach=' + isCoach
+			'?goalType=1&empId=' + loggedInUserDetail?.employeeId + '&isCoach=' + isCoachAccess
 		);
 		setTreeNodesData(null);
 		setApiCalled(false);
 		if (apiRes && apiRes.status === Enums.STATUS_SUCCESS) {
 			setTeamsLoading(false);
 			const filteredDataset = apiRes?.data?.entityList.filter((item: any) => item.membersCount > 0);
+			const otherTeams = filteredDataset.filter((item: any) => !item.isMyTeam);
 			setTeamDetails(filteredDataset || []);
 			prepareTeamData(filteredDataset || []);
+			setOtherTeams(otherTeams);
 		}
 	};
 	const prepareTeamNodeData = (orgData: any, secondaryText?: string) => {
@@ -774,6 +797,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			parentTeamBackGroundColorCode: orgData.parentTeamBackGroundColorCode,
 			parentTeamColorCode: orgData.parentTeamColorCode,
 			organisationHead: orgData.organisationHead,
+			isMyTeam: orgData.isMyTeam,
 		};
 	};
 	const prepareTeamData = (data: any) => {
@@ -1241,8 +1265,12 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	};
 
 	const handleNatureOfOkr = (e: any) => {
-		console.log(e.target.value);
 		setNature(e.target.value);
+		setGaolAttrDateError({})
+		setGoalsAttribute({
+			...goalsAttribute,
+			goalNatureId: e.target.value
+		})
 	};
 
 	return (
@@ -1349,8 +1377,10 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 									)}
 									{okrMasterData.okrNature.map((item: any, index: any) => (
 										<MenuItem key={index} value={item.okrNatureId} className='okr-nature-menulist'>
-											<OperationalIcon />
-											{/* <AspirationalIcon /> */}
+											{item.okrNatureId === 1 ?
+												<AspirationalIcon />
+												: <OperationalIcon /> 
+											}
 											<Box>
 												<Typography>{item.name}</Typography>
 												<Typography variant='body2'>{item.description}</Typography>
@@ -1358,6 +1388,9 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 										</MenuItem>
 									))}
 								</Select>
+								{goalAttrDateError.type === 'natureError' && (
+									<span className='error-span'>{goalAttrDateError.error}</span>
+								)}
 							</Box>
 						)}
 						<Box className='assignment-type-div'>
@@ -1458,6 +1491,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								setCallOut={setCallOut}
 								setAnchorElCallouts={setAnchorElCallouts}
 								initialCallout={initialCallout}
+								otherTeams={otherTeams}
 							></TeamsOkr>
 						</Box>
 						<Box>

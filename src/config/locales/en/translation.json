@@ -807,5 +807,6 @@
 	"dueDateHelpText": "Define when this OKR should be achieved by",
 	"operationalLevel": "Operational",
 	"aspirationalLevel": "Aspirational",
-	"natureOfOkr": "What is the Nature of this OKR?"
+	"natureOfOkr": "What is the Nature of this OKR?",
+	"errorTxtNatureOfOKR": "Please select Nature of OKR"
 }
