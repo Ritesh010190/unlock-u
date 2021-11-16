@@ -1,5 +1,5 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { Box, FormLabel, ButtonGroup, Typography } from '@material-ui/core';
+import { Box, FormLabel, ButtonGroup, Typography, TextField } from '@material-ui/core';
 import { OKRButton } from '../OKRButton';
 import { useTranslation } from 'react-i18next';
 import { AddIconSvg, EditIcon } from '../../../config/svg/CommonSvg';
@@ -642,106 +642,6 @@ export const AssignContributors: React.FC<any> = (props) => {
 		}
 	};
 
-	const updateSelectedContributor = (selectedUser: any, isAddedNew: boolean) => {
-		if (Boolean(isNoUnitOrBoolean) && !Boolean(isBoolean)) {
-			setSelectedContributorDetails({
-				...selectedContributorDetails,
-				...selectedUser,
-				isAddedNew: isAddedNew,
-				startDate: getMinDate(
-					keyAttribute.startDate ? keyAttribute.startDate : keyData.startDate,
-					actionType === 'editKR' ? okr.startDate : objectiveStartDate
-				),
-				dueDate: keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate || objectiveEndDate,
-				startValue: keyAttribute.startValue
-					? keyAttribute.startValue
-					: isStartValueUpdated
-					? keyAttribute.startValue
-						? keyAttribute.startValue
-						: 0
-					: keyData.startValue || 0,
-				targetValue: keyAttribute.targetValue
-					? keyAttribute.targetValue
-					: isTargetValueUpdated
-					? keyAttribute.targetValue
-						? keyAttribute.targetValue
-						: 0
-					: keyData.targetValue || 0,
-			});
-		} else {
-			setSelectedContributorDetails({
-				...selectedContributorDetails,
-				...selectedUser,
-				isAddedNew: isAddedNew,
-				startDate: getMinDate(
-					keyAttribute.startDate ? keyAttribute.startDate : keyData.startDate,
-					actionType === 'editKR' ? okr.startDate : objectiveStartDate
-				),
-				dueDate: keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate || objectiveEndDate,
-			});
-		}
-	};
-
-	const onSelectedUser = async (selected: any) => {
-		if (Boolean(selected) && selected.length) {
-			const selectedUser = selected[0];
-			const isExist =
-				contributorDetails && contributorDetails.length
-					? contributorDetails.find((item: any) => item.employeeId === selectedUser.employeeId)
-					: false;
-
-			if (isContributorOnly === true) {
-				selectedUser.assignmentTypeId = 2;
-				contributorObject.assignmentTypeId = 2;
-			}
-			if (isExist) {
-				setSelectedContributorDetails(contributorObject);
-				setAddContributorAnchorEl(null);
-				setAddContributorOpen(false);
-				if (isExist.krStatusId === Enums.ONE) {
-					//Pending
-					enqueueSnackbar(`${t('pendingUserMessage')}`, {
-						variant: 'info',
-						autoHideDuration: 3000,
-					});
-				} else if (isExist.krStatusId === Enums.THREE) {
-					//Declined
-					enqueueSnackbar(`${t('declinedUserMessage')}`, {
-						variant: 'info',
-						autoHideDuration: 3000,
-					});
-				} else {
-					enqueueSnackbar(`${getFullName(selectedUser)} ${t('alreadyAlign')}`, {
-						variant: 'info',
-						autoHideDuration: 3000,
-					});
-				}
-			} else {
-				const selectedUser = Boolean(selected) && selected.length ? selected[0] : null;
-				if (showAttributeDrawer && (actionType === 'editKR' || actionType === 'addNewKr')) {
-					let isAligned = await userAligned(selectedUser);
-					if (isAligned === false) {
-						updateSelectedContributor(selectedUser, true);
-						setAddContributorAnchorEl(null);
-						setAddContributorOpen(false);
-						setHideDefaultButton(true);
-						setIsButtonDisable(false);
-						setIsListEnabled(false);
-					}
-				} else {
-					updateSelectedContributor(selectedUser, true);
-					setAddContributorAnchorEl(null);
-					setAddContributorOpen(false);
-					setHideDefaultButton(true);
-					setIsButtonDisable(false);
-					setIsListEnabled(false);
-				}
-			}
-		} else {
-			setSelectedContributorDetails(contributorObject);
-		}
-	};
-
 	const userAligned = async (selectedUser: any) => {
 		const details = kr ? kr : okr;
 		const goalKeyId = details?.goalKeyId ? details?.goalKeyId : 0;
@@ -780,14 +680,6 @@ export const AssignContributors: React.FC<any> = (props) => {
 			});
 		}
 		return isAligned;
-	};
-
-	const handleSearchUserInputChange = (input: any, _searchUserRef: any) => {
-		if (input === '') {
-			setCustomStyle(false);
-		} else {
-			setCustomStyle(true);
-		}
 	};
 
 	const onDeleteContributor = (event: any, contributor: any, type: String) => {
@@ -829,6 +721,12 @@ export const AssignContributors: React.FC<any> = (props) => {
 		}
 		setModalProps(staticModalProps);
 	};
+
+	const handleKrMessageChange = (value: any) => {
+		contributorDetails.forEach((element: any) => {
+			element.krAssignerMessage = value;
+		});
+	}
 
 	return (
 		<Box
@@ -880,37 +778,57 @@ export const AssignContributors: React.FC<any> = (props) => {
 			</Box>
 
 			{contributorDetails && contributorDetails.length ? (
-				<Box className='add-more-contri'>
-					<Box className='kr-attribute-avatar-list'>
-						<UserAvatarGroup
-							{...props}
-							t={t}
-							contributorDetails={contributorDetails}
-							handleAddUserClick={onHandleAddUserClick}
-							addButtonClassName='add-btn'
-							avatarClassName=''
-							isButtonVisible={false}
-							isButtonDisable={hideDefaultButton || isButtonDisable}
-							isOnHoverVisible={true}
-							contributorDetailsType={true}
-							showEditHeader={true}
-							hideScore={true}
-							hideLinks={true}
-							doNotAllowUserSelection={true}
-							showTeamDetails={getTeamData() !== ''}
-							onEditHeaderclick={() => {
-								setIsListEnabled(true);
-							}}
+				<Box>
+					<Box className='add-more-contri'>
+						<Box className='kr-attribute-avatar-list'>
+							<UserAvatarGroup
+								{...props}
+								t={t}
+								contributorDetails={contributorDetails}
+								handleAddUserClick={onHandleAddUserClick}
+								addButtonClassName='add-btn'
+								avatarClassName=''
+								isButtonVisible={false}
+								isButtonDisable={hideDefaultButton || isButtonDisable}
+								isOnHoverVisible={true}
+								contributorDetailsType={true}
+								showEditHeader={true}
+								hideScore={true}
+								hideLinks={true}
+								doNotAllowUserSelection={true}
+								showTeamDetails={getTeamData() !== ''}
+								onEditHeaderclick={() => {
+									setIsListEnabled(true);
+								}}
+							/>
+						</Box>
+						<OKRButton
+							className={`add-btn2 ${addContributorOpen === true || showTeamsOkr === true ? 'no-pointer' : ''}`}
+							icon={<AddIconSvg />}
+							color='primary'
+							title={t('AddMoreContributors')}
+							handleClick={onHandleAddUserClick}
+							disabled={false}
 						/>
 					</Box>
-					<OKRButton
-						className={`add-btn2 ${addContributorOpen === true || showTeamsOkr === true ? 'no-pointer' : ''}`}
-						icon={<AddIconSvg />}
-						color='primary'
-						title={t('AddMoreContributors')}
-						handleClick={onHandleAddUserClick}
-						disabled={false}
-					/>
+					{
+						(goalTypeId === 2 && actionType !== 'editKR') && (
+							<Box className='kr-field-row' display='flex' alignItems='center' justifyContent='space-between'>
+								<TextField
+									className='kr-text-field'
+									defaultValue={contributorDetails[0]?.krAssignerMessage}
+									onChange={(event: any) => {
+										const { value } = event.target;
+										handleKrMessageChange(value);
+									}}
+									multiline
+									rows={2}
+									label={t('addMessage')}
+									InputProps={{ 'aria-label': t('addMessage'), disableUnderline: true }}
+								/>
+							</Box>
+						)
+					}
 				</Box>
 			) : (
 				getTeamData() !== '' && (
@@ -1006,16 +924,6 @@ export const AssignContributors: React.FC<any> = (props) => {
 					calloutsData={calloutsData}
 				/>
 			) : (
-				/*<SearchUserPopover
-					{...props}
-					addContributorAnchorEl={addContributorAnchorEl}
-					addContributorOpen={addContributorOpen}
-					setAddContributorOpen={setAddContributorOpen}
-					setAddContributorAnchorEl={setAddContributorAnchorEl}
-					isCustomStyle={customStyle}
-					onSelectedUser={onSelectedUser}
-					handleSearchUserInputChange={handleSearchUserInputChange}
-				/>*/
 				<></>
 			)}
 			{hideDefaultButton ? (
