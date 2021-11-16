@@ -405,6 +405,8 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 				}`,
 			});
 	};
+	//custom tooltip open
+	const [tooltipOpen, setTooltipOpen] = React.useState(false);
 	return (
 		<Fragment>
 			{keyData && (
@@ -477,7 +479,15 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 											</Box>
 										</Box>
 										<Box className='okr-col3'>
-											<Tooltip title={t('krDuedateTooltip')} arrow>
+											<Tooltip
+												title={t('krDuedateTooltip')}
+												open={tooltipOpen}
+												disableHoverListener
+												onMouseEnter={() => setTooltipOpen(true)}
+												onMouseLeave={() => setTooltipOpen(false)}
+												classes={{ popper: 'tooltip-layout1' }}
+												arrow
+											>
 												<Box className='date-settings'>
 													<Box className='calender-date'>
 														{keyData.keyDescription && keyData.keyDescription.trim() !== '' ? (
@@ -510,6 +520,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 																durationCycleDetail={durationCycleDetail}
 																handleEndOfMonthDateSelection={handleKREndOfMonthDateSelection}
 																module='add-key'
+																setTooltipOpen={setTooltipOpen}
 															/>
 														) : (
 															getMonthDate(keyData.dueDate)
@@ -567,10 +578,11 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 											text={t('attributesLabel')}
 											title={t('krHoverText')}
 											handleOver={(e) => {
-												if (!getLocalStorageItem('showCallouts')) {
+												if (!getLocalStorageItem('showCallouts') || showKrSettingCallouts) {
 													setCallOut && setCallOut(initialCallout);
 												}
 											}}
+											tooltipClassName='tooltip-layout2'
 										/>
 										<OKRButton
 											className='delete-btn'

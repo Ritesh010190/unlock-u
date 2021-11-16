@@ -275,7 +275,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 	useEffect(() => {
 		//Callout for Setting OKR Icon
 		if (!getLocalStorageItem('showCallouts')) {
-			if (objectiveDetail?.isTyped && isAutoSaving) {
+			if (objectiveDetail?.isTyped && isAutoSaving === true) {
 				setShowCallouts(true);
 				setAnchorElCallouts(inputRefOkrSetting.current);
 				setCallOut(calloutsData[4]);
@@ -283,7 +283,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 				setTimeout(() => {
 					setAnchorElCallouts(null);
 					setCallOut(initialCallout);
-				}, 3000000);
+				}, 3000);
 			}
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -309,15 +309,6 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 	//custom tooltip open
 	const [tooltipOpen, setTooltipOpen] = React.useState(false);
 
-	const tooltipHandleClose = (e: any) => {
-		e.preventDefault();
-		setTooltipOpen(false);
-	};
-
-	const tooltipHandleOpen = (e: any) => {
-		e.preventDefault();
-		setTooltipOpen(true);
-	};
 	return (
 		<Collapse in={showAddGoal}>
 			<Box className='create-okr-card'>
@@ -371,11 +362,10 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 								</Box>
 								<Box className='okr-col3'>
 									<Tooltip
-										//open={tooltipOpen}
-										//onClose={tooltipHandleClose}
-										//onOpen={(e) => {
-										//	tooltipHandleOpen(e);
-										//}}
+										open={tooltipOpen}
+										disableHoverListener
+										onMouseEnter={() => setTooltipOpen(true)}
+										onMouseLeave={() => setTooltipOpen(false)}
 										title={t('okrDuedateTooltip')}
 										arrow
 									>
@@ -407,6 +397,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 													durationCycleDetail={durationCycleDetail}
 													handleEndOfMonthDateSelection={handleEndOfMonthDateSelection}
 													module='goal'
+													setTooltipOpen={setTooltipOpen}
 												/>
 											</Box>
 											<Typography variant='body2'>{`${t('cycle')} ${quarterSymbol}, ${year}`}</Typography>
@@ -438,13 +429,14 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 									handleDrawerOpen(e);
 								}}
 								handleOver={(e) => {
-									if (!getLocalStorageItem('showCallouts')) {
+									if (!getLocalStorageItem('showCallouts') || showCallouts) {
+										props.updateCalloutPanel('');
 										setCallOut(initialCallout);
 									}
 								}}
 								text={t('attributesLabel')}
 								title={t('okrHoverText')}
-								//tooltipClassName='tooltip-layout1'
+								tooltipClassName='tooltip-layout1'
 							/>
 							<OKRButton
 								className='delete-btn'
@@ -548,6 +540,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 							disabled={isDisabled() || isAutoSaving || formSubmit || objectiveDetail?.objectiveName?.trim() === ''}
 							handleClick={(event: any) => handleSaveObjective(event, 1)}
 							title={isDisabled() ? t('okrButtonDisableTooltip') : t('okrSubmitAnotherButtonTooltip')}
+							tooltipClassName='tooltip-layout1'
 						/>
 						<OKRButton
 							className='button-blue-filled'
@@ -561,6 +554,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 							}
 							handleClick={(event: any) => handleSaveObjective(event, 2)}
 							title={isDisabled() ? t('okrButtonDisableTooltip') : t('okrSubmitButtonTooltip')}
+							tooltipClassName='tooltip-layout1'
 						/>
 					</Box>
 				</Box>

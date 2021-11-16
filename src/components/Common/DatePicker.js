@@ -23,6 +23,7 @@ export default function DatePicker(props) {
 		durationCycleDetail,
 		module,
 		disablePast = true,
+		setTooltipOpen,
 	} = props;
 	const { t } = useTranslation();
 	const cycleEndDate = getLocalStorageItem('cycleEndDate') || 0;
@@ -89,6 +90,9 @@ export default function DatePicker(props) {
 				TextFieldComponent={TextFieldComponent}
 				ToolbarComponent={ToolbarComponent}
 				onClick={(e) => {
+					if (setTooltipOpen) {
+						setTooltipOpen(false);
+					}
 					e.preventDefault();
 					e.stopPropagation();
 				}}

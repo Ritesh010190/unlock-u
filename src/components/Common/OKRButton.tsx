@@ -1,5 +1,5 @@
 import React from 'react';
-import { Button, Tooltip } from '@material-ui/core';
+import { Button, Tooltip, withStyles } from '@material-ui/core';
 import { minTwoDigits } from '../../config/utils';
 
 type Color = 'inherit' | 'primary' | 'secondary' | 'default';
@@ -16,13 +16,26 @@ interface OKRButtonProps {
 	style?: any;
 	handleOver?: (event: any) => void;
 	handleLeave?: (event: any) => void;
+	tooltipClassName?: string;
 }
 
 export const OKRButton: React.FC<OKRButtonProps> = (props) => {
-	const { className, percentage, text, handleClick, disabled, icon, title, style, handleOver, handleLeave } = props;
+	const {
+		className,
+		percentage,
+		text,
+		handleClick,
+		disabled,
+		icon,
+		title,
+		style,
+		handleOver,
+		handleLeave,
+		tooltipClassName,
+	} = props;
 
 	return (
-		<Tooltip title={title || ''} arrow>
+		<Tooltip title={title || ''} arrow classes={{ popper: tooltipClassName || '' }}>
 			<span>
 				<Button
 					className={className || ''}

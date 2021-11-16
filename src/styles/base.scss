@@ -153,8 +153,20 @@ body {
 		max-width: 166px;
 		font-size: $textSize2;
 		padding: 0.75em;
-		&.tooltip-layout1 {
+	}
+	.tooltip-layout1 {
+		.MuiTooltip-tooltip {
 			max-width: 195px;
+		}
+	}
+	.tooltip-layout2 {
+		.MuiTooltip-tooltip {
+			max-width: 209px;
+		}
+	}
+	.tooltip-layout3 {
+		.MuiTooltip-tooltip {
+			max-width: 187px;
 		}
 	}
 	.MuiPickersCalendarHeader-dayLabel {
