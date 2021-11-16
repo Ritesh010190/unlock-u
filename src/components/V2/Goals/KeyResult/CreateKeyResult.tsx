@@ -369,7 +369,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 				if (setAnchorElCallouts && inputRefkrSetting && inputRefkrSetting.current) {
 					setAnchorElCallouts(inputRefkrSetting.current);
 				}
-				(setCallOut && calloutsData) && setCallOut(calloutsData[5]);
+				setCallOut && calloutsData && setCallOut(calloutsData[5]);
 				setShowKrSettingCallouts && setShowKrSettingCallouts(true);
 				setTimeout(() => {
 					setShowKrSettingCallouts && setShowKrSettingCallouts(false);
