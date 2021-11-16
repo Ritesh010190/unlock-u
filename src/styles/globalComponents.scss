@@ -28,6 +28,7 @@
 			display: none;
 		}
 		.date-settings {
+			width: 60%;
 			@include animation(fade-in 1.1s);
 			input {
 				padding: 0;
@@ -2025,6 +2026,63 @@
 		}
 		&.callout-btn-onlysingle {
 			justify-content: flex-end;
+		}
+	}
+	&.okr-tooltip {
+		z-index: 9990;
+		padding: 7px 10px;
+		background-color: #626262;
+		box-shadow: 0px 5px 10px rgba(41, 41, 41, 0.15);
+		border-radius: 6px;
+		min-width: 205px;
+		max-width: 205px;
+		min-height: 69px;
+		margin-bottom: 8px;
+		margin-left: -38px;
+		background-image: none;
+		border: 0px;
+		@include flex;
+
+		&::before,
+		&::after {
+			width: 0.54em;
+			height: 0.54em;
+			content: '';
+			position: absolute;
+			left: 40px;
+			top: -0.3em;
+			background: #626262;
+			transform: rotate(45deg);
+		}
+		.tooltip-icon {
+			margin-right: 8px;
+		}
+		.cancel-btn {
+			display: none;
+		}
+		.MuiTypography-body1 {
+			color: $backgroundColor1;
+			font-size: 12px;
+			line-height: 16px;
+			svg {
+				vertical-align: text-bottom;
+			}
+		}
+		&[x-placement='top-start'] {
+			&::before {
+				display: none;
+			}
+			&::after {
+				top: auto;
+				bottom: -0.2em;
+			}
+		}
+		&.kr-tooltip {
+			margin-left: 0;
+			&::before,
+			&::after {
+				left: 27px;
+			}
 		}
 	}
 }

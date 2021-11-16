@@ -539,8 +539,8 @@ export const CreateObjective: React.FC<any> = (props) => {
 	};
 
 	/** handle close create goal drawer */
-	const handleCloseCreateGoal = (_event: any) => {
-		if (goalDetailObject.objectiveName !== objectiveDetail.objectiveName) {
+	const handleCloseCreateGoal = (_event: any, type: any) => {
+		if (type === 'cancel' && goalDetailObject.objectiveName !== objectiveDetail.objectiveName) {
 			setModalProps({
 				open: true,
 				type: 'Goal',
@@ -548,13 +548,23 @@ export const CreateObjective: React.FC<any> = (props) => {
 				module: 'createMyGoal',
 				details: { id: '' },
 			});
+			removeLocalStorageItem('showCallouts');
+			props.updateCalloutPanel('');
+		} else if (type === 'delete') {
+			setModalProps({
+				open: true,
+				type: 'deleteMyObjective',
+				message: t('deleteOkrAlertMessage'),
+				module: 'deleteMyObjective',
+				details: { id: '' },
+			});
 		} else {
 			showAddGoalForm(false);
 			Boolean(isGoalCreated) && fetchOkr(true);
 			setIsGoalCreated(false);
+			removeLocalStorageItem('showCallouts');
+			props.updateCalloutPanel('');
 		}
-		removeLocalStorageItem('showCallouts');
-		props.updateCalloutPanel('');
 		setIsTabChanged(false);
 	};
 
@@ -586,6 +596,8 @@ export const CreateObjective: React.FC<any> = (props) => {
 				} else {
 					handleSaveObjective(event, 3); // Save as Draft
 				}
+				removeLocalStorageItem('showCallouts');
+				props.updateCalloutPanel('');
 			} else if (modalProps.type === 'DeleteKR') {
 				const { myGoalsDetails } = objectiveDetail;
 				const updatedKeyResultDetails = myGoalsDetails.filter((ele: any) => ele.id !== modalProps.details.id);
@@ -614,6 +626,10 @@ export const CreateObjective: React.FC<any> = (props) => {
 				});
 				showAddGoalForm(false);
 				Boolean(isGoalCreated) && fetchOkr(true);
+				setIsGoalCreated(false);
+			} else if (modalProps.type === 'deleteMyObjective') {
+				showApiMsgs(t('okrDeletedSuccess'), 'success');
+				showAddGoalForm(false);
 				setIsGoalCreated(false);
 			}
 		}

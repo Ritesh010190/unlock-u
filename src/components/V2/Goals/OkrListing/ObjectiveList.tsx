@@ -1137,7 +1137,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																className='add-kr'
 																multiline
 																rows={1}
-																placeholder='Add Key Result'
+																placeholder={t('addKeyRes')}
 																InputProps={{ 'aria-label': 'Add Key Result', disableUnderline: true }}
 																onChange={(e: any) => handleNewKeyResultChange(e.target.value, 'keyDescription', item)}
 																error={isAddClicked && !Boolean(item.keyDescription)}

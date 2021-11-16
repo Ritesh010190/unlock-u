@@ -22,7 +22,7 @@ export default function DatePicker(props) {
 		showLabel,
 		durationCycleDetail,
 		module,
-		disablePast = true,
+		setTooltipOpen,
 		type,
 	} = props;
 	const { t } = useTranslation();
@@ -100,6 +100,9 @@ export default function DatePicker(props) {
 				TextFieldComponent={TextFieldComponent}
 				ToolbarComponent={ToolbarComponent}
 				onClick={(e) => {
+					if (setTooltipOpen) {
+						setTooltipOpen(false);
+					}
 					e.preventDefault();
 					e.stopPropagation();
 				}}

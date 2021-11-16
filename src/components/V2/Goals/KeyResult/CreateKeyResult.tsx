@@ -1,5 +1,5 @@
 import React, { Fragment, useEffect, useRef, useState } from 'react';
-import { Avatar, Box, Slider, TextField, Typography } from '@material-ui/core';
+import { Avatar, Box, Slider, TextField, Tooltip, Typography } from '@material-ui/core';
 import moment from 'moment';
 import { DurationCycleDetailProps } from '../dataTypes';
 import DatePicker from '../../../Common/DatePicker';
@@ -362,12 +362,28 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [showKrSettingCallouts]);
 	useEffect(() => {
-		if (keyData?.isTyped && isAutoSaving === true) {
+		if (Boolean(keyData) && keyData.keyDescription.length >= 1) {
 			setShowKrSettingCallouts && setShowKrSettingCallouts(false);
 			setShowKrCallouts && setShowKrCallouts(false);
+			if (!getLocalStorageItem('showCallouts')) {
+				if (setAnchorElCallouts && inputRefkrSetting && inputRefkrSetting.current) {
+					setAnchorElCallouts(inputRefkrSetting.current);
+				}
+				setCallOut && setCallOut(calloutsData[5]);
+				setShowKrSettingCallouts && setShowKrSettingCallouts(true);
+				setTimeout(() => {
+					setShowKrSettingCallouts && setShowKrSettingCallouts(false);
+					setShowKrCallouts && setShowKrCallouts(false);
+					setCallOut && setCallOut(initialCallout);
+				}, 3000);
+			}
+		} else {
+			setShowKrSettingCallouts && setShowKrSettingCallouts(false);
+			setShowKrCallouts && setShowKrCallouts(false);
+			setCallOut && setCallOut(initialCallout);
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [isAutoSaving, keyData.isTyped]);
+	}, [keyData.keyDescription]);
 
 	const calloutsKrSetting = () => {
 		if (setAnchorElCallouts && inputRefkrSetting && inputRefkrSetting.current) {
@@ -390,7 +406,8 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 				}`,
 			});
 	};
-
+	//custom tooltip open
+	const [tooltipOpen, setTooltipOpen] = React.useState(false);
 	return (
 		<Fragment>
 			{keyData && (
@@ -463,45 +480,56 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 											</Box>
 										</Box>
 										<Box className='okr-col3'>
-											<Box className='date-settings'>
-												<Box className='calender-date'>
-													{keyData.keyDescription && keyData.keyDescription.trim() !== '' ? (
-														<DatePicker
-															value={keyData.dueDate}
-															handleDateChange={(date: any) => {
-																if (keyData?.contributors.length >= 1) {
-																	setModalPropsOKR({
-																		open: true,
-																		type: 'updateDateForKR',
-																		message: t('updateKRAttribute'),
-																		module: 'user',
-																		data: { date: date, okr: keyData },
-																	});
-																} else {
-																	setOpenCalender(false);
-																	updateFormDetail(keyData, 'dueDate', formatDate(new Date(date)), false, {});
-																}
-															}}
-															name={''}
-															showLabel={false}
-															minDate={new Date(objectiveStartDate || new Date())}
-															maxDate={new Date(objectiveEndDate || new Date())}
-															error={''}
-															helperText={''}
-															format='MMM d'
-															disableToolbar={false}
-															open={openCalender}
-															handleKeyboardButtonClick={handleKeyboardButtonClick}
-															durationCycleDetail={durationCycleDetail}
-															handleEndOfMonthDateSelection={handleKREndOfMonthDateSelection}
-															module='add-key'
-														/>
-													) : (
-														getMonthDate(keyData.dueDate)
-													)}
+											<Tooltip
+												title={t('krDuedateTooltip')}
+												open={tooltipOpen}
+												disableHoverListener
+												onMouseEnter={() => setTooltipOpen(true)}
+												onMouseLeave={() => setTooltipOpen(false)}
+												classes={{ popper: 'tooltip-layout1' }}
+												arrow
+											>
+												<Box className='date-settings'>
+													<Box className='calender-date'>
+														{keyData.keyDescription && keyData.keyDescription.trim() !== '' ? (
+															<DatePicker
+																value={keyData.dueDate}
+																handleDateChange={(date: any) => {
+																	if (keyData?.contributors.length >= 1) {
+																		setModalPropsOKR({
+																			open: true,
+																			type: 'updateDateForKR',
+																			message: t('updateKRAttribute'),
+																			module: 'user',
+																			data: { date: date, okr: keyData },
+																		});
+																	} else {
+																		setOpenCalender(false);
+																		updateFormDetail(keyData, 'dueDate', formatDate(new Date(date)), false, {});
+																	}
+																}}
+																name={''}
+																showLabel={false}
+																minDate={new Date(objectiveStartDate || new Date())}
+																maxDate={new Date(objectiveEndDate || new Date())}
+																error={''}
+																helperText={''}
+																format='MMM d'
+																disableToolbar={false}
+																open={openCalender}
+																handleKeyboardButtonClick={handleKeyboardButtonClick}
+																durationCycleDetail={durationCycleDetail}
+																handleEndOfMonthDateSelection={handleKREndOfMonthDateSelection}
+																module='add-key'
+																setTooltipOpen={setTooltipOpen}
+															/>
+														) : (
+															getMonthDate(keyData.dueDate)
+														)}
+													</Box>
+													<Typography variant='body2'>{`${t('cycle')} ${quarterSymbol}, ${year}`}</Typography>
 												</Box>
-												<Typography variant='body2'>{`${t('cycle')} ${quarterSymbol}, ${year}`}</Typography>
-											</Box>
+											</Tooltip>
 										</Box>
 										<Box className='okr-col4'>
 											{keyData.metricId ? (
@@ -549,6 +577,13 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 											}}
 											icon={<SettingsIcon />}
 											text={t('attributesLabel')}
+											title={t('krHoverText')}
+											handleOver={(e) => {
+												if (!getLocalStorageItem('showCallouts') || showKrSettingCallouts) {
+													setCallOut && setCallOut(initialCallout);
+												}
+											}}
+											tooltipClassName='tooltip-layout2'
 										/>
 										<OKRButton
 											className='delete-btn'
