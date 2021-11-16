@@ -28,6 +28,7 @@
 			display: none;
 		}
 		.date-settings {
+			width: 60%;
 			@include animation(fade-in 1.1s);
 			input {
 				padding: 0;
@@ -527,6 +528,16 @@
 						.MuiFormLabel-root {
 							display: block;
 							padding-bottom: 0;
+						}
+					}
+					.okr-nature-field {
+						padding-bottom: 1.875em;
+						.MuiSelect-root{
+							padding-bottom: 0.5em;
+							border-bottom: 1.4px solid $color2Light1;
+							&:focus{
+								background-color: $backgroundColor1;
+							}
 						}
 					}
 					.date-settings {
@@ -2017,6 +2028,63 @@
 			justify-content: flex-end;
 		}
 	}
+	&.okr-tooltip {
+		z-index: 9990;
+		padding: 7px 10px;
+		background-color: #626262;
+		box-shadow: 0px 5px 10px rgba(41, 41, 41, 0.15);
+		border-radius: 6px;
+		min-width: 205px;
+		max-width: 205px;
+		min-height: 69px;
+		margin-bottom: 8px;
+		margin-left: -38px;
+		background-image: none;
+		border: 0px;
+		@include flex;
+
+		&::before,
+		&::after {
+			width: 0.54em;
+			height: 0.54em;
+			content: '';
+			position: absolute;
+			left: 40px;
+			top: -0.3em;
+			background: #626262;
+			transform: rotate(45deg);
+		}
+		.tooltip-icon {
+			margin-right: 8px;
+		}
+		.cancel-btn {
+			display: none;
+		}
+		.MuiTypography-body1 {
+			color: $backgroundColor1;
+			font-size: 12px;
+			line-height: 16px;
+			svg {
+				vertical-align: text-bottom;
+			}
+		}
+		&[x-placement='top-start'] {
+			&::before {
+				display: none;
+			}
+			&::after {
+				top: auto;
+				bottom: -0.2em;
+			}
+		}
+		&.kr-tooltip {
+			margin-left: 0;
+			&::before,
+			&::after {
+				left: 27px;
+			}
+		}
+	}
 }
 
 .tour-band {
@@ -2206,3 +2274,57 @@
 		}
 	}
 }
+.okr-nature-type-tag{
+	@include flex;
+	.MuiTypography-body1{
+		text-transform: uppercase;
+		color: $color9;
+		font-weight: $fontWeightBold;
+		font-size: $textSize4;
+		line-height: 1.5;
+		border-radius: 1em;
+		letter-spacing: 0.1px;
+		&.operational {
+			padding: 0 0.75em;
+			background: $color10Light2;
+		}
+	}
+}
+body{
+	.okr-nature-menu {
+		box-shadow: 0px 10px 30px $color3Light3;
+		@include border-radius(6px);
+		max-width: 318px;
+		.MuiList-root{
+			padding:0;
+			.okr-nature-menulist {
+				align-items: flex-start;
+				padding: 1.25em;
+				border-bottom: 1px solid $color10;
+				white-space: unset;
+				&.Mui-selected {
+					background-color: $backgroundColor1;
+				}
+				&.Mui-disabled {
+					display: none;
+				}
+				&:last-child{
+					border:none;
+				}
+				&:hover{
+					background: $color10;
+				}
+				svg {
+					width: 1.5em;
+					height: 1.5em;
+					margin-right: 1.25em;
+				}
+				.MuiTouchRipple-root{
+					display:none;
+				}
+			}
+		}
+	}
+}
+
+

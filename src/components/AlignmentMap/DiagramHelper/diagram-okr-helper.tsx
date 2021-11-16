@@ -111,7 +111,7 @@ export class DiagramOkrHelper {
 		return port;
 	}
 	getPortFromNode(node: any, portId: string) {
-		if (node.ports && node.ports.length > 0) return node.ports.find((p: any) => p.id == portId);
+		if (node.ports && node.ports.length > 0) return node.ports.find((p: any) => p.id === portId);
 		return null;
 	}
 	getPortPoints(node: any, type: string) {

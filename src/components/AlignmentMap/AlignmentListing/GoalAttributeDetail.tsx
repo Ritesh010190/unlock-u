@@ -149,7 +149,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			selVal.push(objectiveDetail.teamOkrRequests[aa].teamId);
 			for (let bb = 0; bb < completeOrgData.length; bb++) {
 				for (let cc = 0; cc < completeOrgData[bb].children.length; cc++) {
-					if (completeOrgData[bb].children[cc].id == objectiveDetail.teamOkrRequests[aa].teamId) {
+					if (completeOrgData[bb].children[cc].id === objectiveDetail.teamOkrRequests[aa].teamId) {
 						completeOrgData[bb].children[cc].checked = true;
 					}
 				}

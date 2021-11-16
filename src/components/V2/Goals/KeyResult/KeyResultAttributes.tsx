@@ -442,7 +442,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		if (goalDetail.actionType === 'editKR' && goalDetail?.okr.isPrivate) {
 			return true;
 		}
-		if (goalDetail?.okr?.goalTypeId == 1 || objectiveDetail.goalTypeId === 1) {
+		if (goalDetail?.okr?.goalTypeId === 1 || objectiveDetail.goalTypeId === 1) {
 			let ownerId = null;
 			let isCoach = false;
 			if (goalDetail && goalDetail?.okr?.goalTypeId) {
@@ -454,7 +454,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			}
 			if (
 				ownerId !== null &&
-				ownerId != loggedInUserDetail.employeeId &&
+				ownerId !== loggedInUserDetail.employeeId &&
 				goalDetail?.kr?.isContributorOnly !== true &&
 				isCoach !== true
 			) {

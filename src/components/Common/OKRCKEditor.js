@@ -12,6 +12,7 @@ const useStyles = makeStyles(() => ({
 			color: '#292929',
 			lineHeight: '22px',
 			maxHeight: '98px',
+			minHeight: '60px',
 			overflow: 'auto',
 			border: 'none !important',
 			borderBottom: '1.4px solid rgba(161,171,185,.5)!important',

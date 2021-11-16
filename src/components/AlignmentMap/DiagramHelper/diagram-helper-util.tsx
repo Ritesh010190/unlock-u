@@ -16,21 +16,21 @@ export class DiagramHelperUtil {
 	static SetMapType(tabFilter: string, mapView: MapViews) {
 		switch (tabFilter) {
 			case 'relaxed':
-				if (mapView == MapViews.Team) {
+				if (mapView === MapViews.Team) {
 					this.MapType = MapTypes.RelaxTeam;
 				} else {
 					this.MapType = MapTypes.Relax;
 				}
 				break;
 			case 'compact':
-				if (mapView == MapViews.Team) {
+				if (mapView === MapViews.Team) {
 					this.MapType = MapTypes.CompactViewTeam;
 				} else {
 					this.MapType = MapTypes.CompactViewOkr;
 				}
 				break;
 			case 'ultracompact':
-				if (mapView == MapViews.Team) {
+				if (mapView === MapViews.Team) {
 					this.MapType = MapTypes.UltraCompactViewTeam;
 				} else {
 					this.MapType = MapTypes.UltraCompactViewOkr;
