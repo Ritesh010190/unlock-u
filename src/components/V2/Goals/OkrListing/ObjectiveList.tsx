@@ -528,10 +528,11 @@ export const ObjectiveList: React.FC<any> = (props) => {
 						<List component='ul'>
 							<ListItem className='okr-col1 okr-drag-wrap'>
 								<Box className='okr-nature-type-tag'>
-									{okr.goalNatureId && okr.goalNatureId === 1 ?
+									{okr.goalNatureId && okr.goalNatureId === 1 ? (
 										<Typography className='operational'>{t('aspirationalLevel')}</Typography>
-										: <Typography className='aspirational'>{t('operationalLevel')}</Typography>
-									}
+									) : (
+										<Typography className='aspirational'>{t('operationalLevel')}</Typography>
+									)}
 								</Box>
 								<Box className='okr-objective' onClick={(e) => handleUserClickOnCard(e, okr)}>
 									<Box>

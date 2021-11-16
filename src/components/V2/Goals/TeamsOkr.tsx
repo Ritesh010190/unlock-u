@@ -126,7 +126,7 @@ export const TeamsOkr: React.FC<any> = (props) => {
 											<p className='team-tag-popover'>My Team(s)</p>
 											{treeNodesData.map((item: any) => (
 												<Fragment>
-													{item.isMyTeam &&
+													{item.isMyTeam && (
 														<Box
 															className={`teamsRow ${
 																selectedTeams.length > 0 && selectedTeams[0].id == item.id ? 'e-active' : ''
@@ -137,15 +137,15 @@ export const TeamsOkr: React.FC<any> = (props) => {
 														>
 															<UserInfo userInfo={item} chartProps={props} />
 														</Box>
-													}
+													)}
 												</Fragment>
 											))}
-											{otherTeams && otherTeams.length > 0 && 
+											{otherTeams && otherTeams.length > 0 && (
 												<Fragment>
 													<p className='team-tag-popover'>Other Team(s)</p>
 													{treeNodesData.map((item: any) => (
 														<Fragment>
-															{!item.isMyTeam &&
+															{!item.isMyTeam && (
 																<Box
 																	className={`teamsRow ${
 																		selectedTeams.length > 0 && selectedTeams[0].id == item.id ? 'e-active' : ''
@@ -156,11 +156,11 @@ export const TeamsOkr: React.FC<any> = (props) => {
 																>
 																	<UserInfo userInfo={item} chartProps={props} />
 																</Box>
-															}
+															)}
 														</Fragment>
 													))}
 												</Fragment>
-											}
+											)}
 										</div>
 									</Box>
 								) : teamsLoading ? (

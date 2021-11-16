@@ -572,24 +572,23 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					getUserTeams();
 				}
 			}
-		} else if (objectiveDetail.goalTypeId){
+		} else if (objectiveDetail.goalTypeId) {
 			setCurrentGoalId(objectiveDetail.goalTypeId);
 			setGoalsAttribute({
 				...goalsAttribute,
 				goalTypeId: objectiveDetail.goalTypeId,
-			})
+			});
 		}
-		
-		if(objectiveDetail?.goalNatureId && !goalsAttribute?.goalNatureId){
+
+		if (objectiveDetail?.goalNatureId && !goalsAttribute?.goalNatureId) {
 			setNature(objectiveDetail.goalNatureId);
 			setGoalsAttribute({
 				...goalsAttribute,
 				goalNatureId: objectiveDetail.goalNatureId,
-			})
-		} else if (goalsAttribute.goalNatureId){
+			});
+		} else if (goalsAttribute.goalNatureId) {
 			setNature(goalsAttribute.goalNatureId);
 		}
-
 
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [goalsAttribute]);
@@ -1266,11 +1265,11 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 
 	const handleNatureOfOkr = (e: any) => {
 		setNature(e.target.value);
-		setGaolAttrDateError({})
+		setGaolAttrDateError({});
 		setGoalsAttribute({
 			...goalsAttribute,
-			goalNatureId: e.target.value
-		})
+			goalNatureId: e.target.value,
+		});
 	};
 
 	return (
@@ -1377,10 +1376,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 									)}
 									{okrMasterData.okrNature.map((item: any, index: any) => (
 										<MenuItem key={index} value={item.okrNatureId} className='okr-nature-menulist'>
-											{item.okrNatureId === 1 ?
-												<AspirationalIcon />
-												: <OperationalIcon /> 
-											}
+											{item.okrNatureId === 1 ? <AspirationalIcon /> : <OperationalIcon />}
 											<Box>
 												<Typography>{item.name}</Typography>
 												<Typography variant='body2'>{item.description}</Typography>
