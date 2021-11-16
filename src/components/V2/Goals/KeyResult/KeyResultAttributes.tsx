@@ -97,13 +97,23 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	const [modalProps, setModalProps] = useState(staticModalProps);
 	const [selectedMetricDetail, setSelectedMetricDetail] = useState<any>({});
 	const [goalTypeId, setGoalTypeId] = useState<number>(0);
+	const [krNatureData, setKrNatureData] = useState<any>({});
 
 	useEffect(() => {
 		const { showAttributeDrawer, actionType } = goalDetail || {};
 		if (showAttributeDrawer && actionType === 'editKR') {
+			loadKrNature(goalDetail.okr.goalNatureId)
 			setGoalTypeId(goalDetail.okr.goalTypeId ? goalDetail.okr.goalTypeId : 2);
 		}
 	}, [goalDetail]);
+
+	const loadKrNature = (natureId : any) => {
+		if(natureId && okrMasterData.okrNature){
+			const result = okrMasterData.okrNature.filter((nature : any) => nature.okrNatureId  === natureId);
+			result.length > 0 && setKrNatureData(result[0]);
+		}
+		
+	}
 
 	useEffect(() => {
 		const { actionType } = goalDetail || {};
@@ -857,6 +867,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				<Box className='okr-drawer-content'>
 					<Box className='okr-drawer-content-inner'>
 						<form className='okr-attributes-form' noValidate autoComplete='off'>
+							{krNatureData && krNatureData.name && <p>{krNatureData.name}</p>}
+
 							{getOkrTeamSection()}
 							<Box className='kr-label-name'>
 								<TextField
