@@ -1376,13 +1376,9 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 												</MenuItem>
 											);
 										} else if (selected === 1) {
-											return (
-												<Typography>{t('aspirationalLevel')}</Typography>
-											)
-										} else if (selected === 2){
-											return (
-												<Typography>{t('operationalLevel')}</Typography>
-											)
+											return <Typography>{t('aspirationalLevel')}</Typography>;
+										} else if (selected === 2) {
+											return <Typography>{t('operationalLevel')}</Typography>;
 										}
 									}}
 								>
