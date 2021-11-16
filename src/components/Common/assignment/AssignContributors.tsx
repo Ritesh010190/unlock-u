@@ -726,7 +726,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 		contributorDetails.forEach((element: any) => {
 			element.krAssignerMessage = value;
 		});
-	}
+	};
 
 	return (
 		<Box
@@ -811,24 +811,22 @@ export const AssignContributors: React.FC<any> = (props) => {
 							disabled={false}
 						/>
 					</Box>
-					{
-						(goalTypeId === 2 && actionType !== 'editKR') && (
-							<Box className='kr-field-row' display='flex' alignItems='center' justifyContent='space-between'>
-								<TextField
-									className='kr-text-field'
-									defaultValue={contributorDetails[0]?.krAssignerMessage}
-									onChange={(event: any) => {
-										const { value } = event.target;
-										handleKrMessageChange(value);
-									}}
-									multiline
-									rows={2}
-									label={t('addMessage')}
-									InputProps={{ 'aria-label': t('addMessage'), disableUnderline: true }}
-								/>
-							</Box>
-						)
-					}
+					{goalTypeId === 2 && actionType !== 'editKR' && (
+						<Box className='kr-field-row' display='flex' alignItems='center' justifyContent='space-between'>
+							<TextField
+								className='kr-text-field'
+								defaultValue={contributorDetails[0]?.krAssignerMessage}
+								onChange={(event: any) => {
+									const { value } = event.target;
+									handleKrMessageChange(value);
+								}}
+								multiline
+								rows={2}
+								label={t('addMessage')}
+								InputProps={{ 'aria-label': t('addMessage'), disableUnderline: true }}
+							/>
+						</Box>
+					)}
 				</Box>
 			) : (
 				getTeamData() !== '' && (
