@@ -36,7 +36,7 @@ export default function AlertDialog(props) {
 			keepMounted
 			transitionDuration={DrawerTransitionSetting}
 			TransitionComponent={Transition}
-			onClose={(e) => handleCloseModal(e, 2)}
+			onClose={(e) => handleCloseModal(e, module === 'deleteMyObjective' ? 1 : 2)}
 			aria-labelledby='alert-dialog-slide-title'
 			aria-describedby='alert-dialog-slide-description'
 		>
@@ -50,7 +50,10 @@ export default function AlertDialog(props) {
 				) : (
 					<AlertUnsavedIcon />
 				)}
-				<DialogContentText id='alert-dialog-slide-description'>{message}</DialogContentText>
+				<DialogContentText
+					id='alert-dialog-slide-description'
+					dangerouslySetInnerHTML={{ __html: message }}
+				></DialogContentText>
 			</DialogContent>
 			<DialogActions>
 				{!isCancel ? (
