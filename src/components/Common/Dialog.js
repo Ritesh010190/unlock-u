@@ -36,7 +36,7 @@ export default function AlertDialog(props) {
 			keepMounted
 			transitionDuration={DrawerTransitionSetting}
 			TransitionComponent={Transition}
-			onClose={(e) => handleCloseModal(e, 2)}
+			onClose={(e) => handleCloseModal(e, module === 'deleteMyObjective' ? 1 : 2)}
 			aria-labelledby='alert-dialog-slide-title'
 			aria-describedby='alert-dialog-slide-description'
 		>
