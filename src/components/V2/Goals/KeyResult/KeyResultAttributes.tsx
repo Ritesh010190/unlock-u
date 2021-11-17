@@ -43,7 +43,7 @@ import {
 } from '../../../../config/svg/MyGoalSvg';
 import AlertDialog from '../../../Common/Dialog';
 import { OKRCKEditor } from '../../../Common/OKRCKEditor';
-import { AddIconSvg, DashIcon } from '../../../../config/svg/CommonSvg';
+import { AddIconSvg, AspirationalIcon, DashIcon, OperationalIcon } from '../../../../config/svg/CommonSvg';
 import { NumberFormatComponent } from '../../../Common/NumberFormat';
 import { CallOutTooltip } from '../../../OkrAction/CallOutTooltip';
 import { AssignContributors } from '../../../Common/assignment/AssignContributors';
@@ -866,12 +866,18 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				<Box className='okr-drawer-content'>
 					<Box className='okr-drawer-content-inner'>
 						<form className='okr-attributes-form' noValidate autoComplete='off'>
-							{krNatureData && krNatureData.name && <p>{krNatureData.name}</p>}
-
+							{krNatureData && krNatureData.name && (
+								<Box className='okr-nature-type-tag'>
+									<Box className='kr-nature-type'>
+										{krNatureData.okrNatureId === 1 ? <AspirationalIcon /> : <OperationalIcon />}
+										<Typography>{krNatureData.name}</Typography>
+									</Box>
+								</Box>
+							)}
 							{getOkrTeamSection()}
 							<Box className='kr-label-name'>
 								<TextField
-									label={t('keyResult')}
+									label={t('keyResultName')}
 									value={keyAttribute?.keyDescription}
 									onChange={(event: any) => {
 										updateKeyAttrDetail('keyDescription', event.target.value);
