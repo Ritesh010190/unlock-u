@@ -94,7 +94,13 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 			setFinalSubmitted(false);
 			handleSaveObjective(e, type);
 		} else {
-			//show alert for mandotory
+			setModalPropsOKR({
+				open: true,
+				type: 'validateForm',
+				message: t('confirmMandatoryOkrField'),
+				module: 'validateForm',
+				data: {},
+			});
 		}
 	};
 
@@ -601,6 +607,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 						message={modalPropsOKR.message}
 						handleCloseModal={handleDateCloseModal}
 						modalOpen={modalPropsOKR.open}
+						isCancel={modalPropsOKR.module === 'validateForm' ? true : false}
 					/>
 				)}
 			</Box>
