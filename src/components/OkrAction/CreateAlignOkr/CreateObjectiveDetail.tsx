@@ -75,6 +75,26 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 			: true;
 	};
 
+	const checkMandatoryFieldforObjective = () => {
+		return (
+			Boolean(objectiveDetail) &&
+			objectiveDetail?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR &&
+			objectiveDetail?.goalNatureId &&
+			objectiveDetail?.goalTypeId
+		);
+	};
+	const checkMandatoryFieldforKR = () => {
+		return true;
+	};
+
+	const validateOkrData = (e: any, type: number) => {
+		if (checkMandatoryFieldforObjective() && checkMandatoryFieldforKR()) {
+			handleSaveObjective(e, type);
+		} else {
+			//show alert for mandotory
+		}
+	};
+
 	/**
 	 * This method adds placeholder based on its index
 	 * @param key Number
@@ -407,7 +427,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 					{Boolean(objectiveDetail) && objectiveDetail?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR ? (
 						<Typography component='div' className='okr-field-actions' ref={inputRefOkrSetting}>
 							<OKRButton
-								className='settings-btn '
+								className={checkMandatoryFieldforObjective() ? 'settings-btn' : 'settings-btn settings-btn-error'}
 								icon={<SettingsIcon />}
 								handleClick={(e) => {
 									props.updateCalloutPanel('');
@@ -527,7 +547,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 							icon={<AddIconSvg />}
 							text={t('createAddAnother')}
 							disabled={isDisabled() || isAutoSaving || formSubmit || objectiveDetail?.objectiveName?.trim() === ''}
-							handleClick={(event: any) => handleSaveObjective(event, 1)}
+							handleClick={(event: any) => validateOkrData(event, 1)} //handleSaveObjective(event, 1)
 							title={isDisabled() ? t('okrButtonDisableTooltip') : t('okrSubmitAnotherButtonTooltip')}
 							tooltipClassName='tooltip-layout1'
 							buttonType='createOkr'
@@ -542,7 +562,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 								formSubmit ||
 								objectiveDetail?.objectiveName?.trim() === ''
 							}
-							handleClick={(event: any) => handleSaveObjective(event, 2)}
+							handleClick={(event: any) => validateOkrData(event, 2)} //handleSaveObjective(event, 2)
 							title={isDisabled() ? t('okrButtonDisableTooltip') : t('okrSubmitButtonTooltip')}
 							tooltipClassName='tooltip-layout1'
 							buttonType='createOkr'
