@@ -103,18 +103,22 @@ axios.interceptors.response.use(
 					})
 					.then((response) => {
 						const token = jwtDecode(response.idToken);
-						var tokenExpTime = toDate(token.exp); // get current date
-						if (token === null || tokenExpTime <= toDate(Date.now())) {
-							console.log('tokenExpTime', tokenExpTime);
-							console.log(' toDate(Date.now())', toDate(Date.now()));
+						if (token === null) {
 							logoutUser();
 						} else {
-							setLocalStorageItem('tokenId', JSON.stringify(response.idToken));
-							setLocalStorageItem('accessTokenId', JSON.stringify(response.accessToken));
-							axios.defaults.headers.common['Authorization'] = 'Bearer ' + response.idToken;
-							originalRequest.headers['Authorization'] = 'Bearer ' + response.idToken;
-							processQueue(null, response.idToken);
-							resolve(axios(originalRequest));
+							var tokenExpTime = toDate(token.exp); // get current date
+							if (tokenExpTime <= toDate(Date.now())) {
+								console.log('tokenExpTime', tokenExpTime);
+								console.log(' toDate(Date.now())', toDate(Date.now()));
+								logoutUser();
+							} else {
+								setLocalStorageItem('tokenId', JSON.stringify(response.idToken));
+								setLocalStorageItem('accessTokenId', JSON.stringify(response.accessToken));
+								axios.defaults.headers.common['Authorization'] = 'Bearer ' + response.idToken;
+								originalRequest.headers['Authorization'] = 'Bearer ' + response.idToken;
+								processQueue(null, response.idToken);
+								resolve(axios(originalRequest));
+							}
 						}
 					})
 					.catch((err) => {
@@ -141,15 +145,18 @@ const refreshToken = () => {
 		})
 		.then((response) => {
 			const token = jwtDecode(response.idToken);
-			var tokenExpTime = toDate(token.exp); // get current date
-
-			if (token === null || tokenExpTime <= toDate(Date.now())) {
-				console.log('tokenExpTime', tokenExpTime);
-				console.log(' toDate(Date.now())', toDate(Date.now()));
+			if (token === null) {
 				logoutUser();
 			} else {
-				setLocalStorageItem('tokenId', JSON.stringify(response.idToken));
-				setLocalStorageItem('accessTokenId', JSON.stringify(response.accessToken));
+				var tokenExpTime = toDate(token.exp); // get current date
+				if (tokenExpTime <= toDate(Date.now())) {
+					console.log('tokenExpTime', tokenExpTime);
+					console.log(' toDate(Date.now())', toDate(Date.now()));
+					logoutUser();
+				} else {
+					setLocalStorageItem('tokenId', JSON.stringify(response.idToken));
+					setLocalStorageItem('accessTokenId', JSON.stringify(response.accessToken));
+				}
 			}
 		})
 		.catch((error) => {

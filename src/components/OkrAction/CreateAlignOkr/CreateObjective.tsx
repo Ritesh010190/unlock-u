@@ -8,7 +8,6 @@ import {
 	formatDate,
 	createUUID,
 	getUserDetails,
-	getDifferenceBetweenDates,
 	getEndDateForEveryMonthForQuarter,
 } from '../../../config/utils';
 import AlertDialog from '../../Common/Dialog';
@@ -38,7 +37,6 @@ export const CreateObjective: React.FC<any> = (props) => {
 		keyDetailObject,
 		goalDetailObject,
 		showApiMsgs,
-		isTabChanged,
 		setIsTabChanged,
 		addObjectiveCallback,
 	} = props;
