@@ -439,13 +439,12 @@ export const KrContributorList: React.FC<any> = (props) => {
 														icon={<EditIcon />}
 														handleClick={(event: any) => onEditContributor(event, item, 'Edit')}
 													/>
-													{expandContributor && expandContributor.employeeId === item.employeeId && (
-														<OKRButton
-															disabled={false}
-															icon={<DeleteIcon />}
-															handleClick={(event: any) => onDeleteContributor(event, item, 'Delete')}
-														/>
-													)}
+													<OKRButton
+														className='edit-btn'
+														disabled={false}
+														icon={<DeleteIcon />}
+														handleClick={(event: any) => onDeleteContributor(event, item, 'Delete')}
+													/>
 												</Box>
 											</ListItem>
 										</List>

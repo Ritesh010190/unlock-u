@@ -111,7 +111,7 @@ export const Goals: React.FC<any> = (props) => {
 		source: Enums.ZERO,
 		sequence: Enums.ZERO,
 		goalStatusId: Enums.TWO,
-		goalTypeId: Enums.TWO,
+		goalTypeId: 0, //default unselected
 		myGoalsDetails: [],
 		showCurrentTarget: false,
 		metricName: '',

@@ -26,6 +26,7 @@ export const TeamsOkr: React.FC<any> = (props) => {
 		teamDetails,
 		setCallOut,
 		setAnchorElCallouts,
+		otherTeams,
 	} = props;
 
 	const [modalProps, setModalProps] = useState<any>({
@@ -124,17 +125,42 @@ export const TeamsOkr: React.FC<any> = (props) => {
 										>
 											<p className='team-tag-popover'>My Team(s)</p>
 											{treeNodesData.map((item: any) => (
-												<Box
-													className={`teamsRow ${
-														selectedTeams.length > 0 && selectedTeams[0].id === item.id ? 'e-active' : ''
-													} `}
-													onClick={() => {
-														nodeClicked(item);
-													}}
-												>
-													<UserInfo userInfo={item} chartProps={props} />
-												</Box>
+												<Fragment>
+													{item.isMyTeam && (
+														<Box
+															className={`teamsRow ${
+																selectedTeams.length > 0 && selectedTeams[0].id === item.id ? 'e-active' : ''
+															} `}
+															onClick={() => {
+																nodeClicked(item);
+															}}
+														>
+															<UserInfo userInfo={item} chartProps={props} />
+														</Box>
+													)}
+												</Fragment>
 											))}
+											{otherTeams && otherTeams.length > 0 && (
+												<Fragment>
+													<p className='team-tag-popover'>Other Team(s)</p>
+													{treeNodesData.map((item: any) => (
+														<Fragment>
+															{!item.isMyTeam && (
+																<Box
+																	className={`teamsRow ${
+																		selectedTeams.length > 0 && selectedTeams[0].id == item.id ? 'e-active' : ''
+																	} `}
+																	onClick={() => {
+																		nodeClicked(item);
+																	}}
+																>
+																	<UserInfo userInfo={item} chartProps={props} />
+																</Box>
+															)}
+														</Fragment>
+													))}
+												</Fragment>
+											)}
 										</div>
 									</Box>
 								) : teamsLoading ? (
@@ -354,7 +380,11 @@ export const UserInfo = (props: any) => {
 					) : (
 						''
 					)}
-					{kr.membersCount !== undefined ? <span className='secondary-text-span'>{kr.membersCount} Member(s)</span> : ''}
+					{kr.membersCount !== undefined ? (
+						<span className='secondary-text-span'>{kr.membersCount} Member(s)</span>
+					) : (
+						''
+					)}
 				</Typography>
 				{kr.secondaryText && (
 					<Typography
