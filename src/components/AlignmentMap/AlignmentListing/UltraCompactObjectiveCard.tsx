@@ -299,10 +299,11 @@ const UltraCompactObjectiveCard: React.FC<any> = (props: any) => {
 					>
 						<Box className='cardHeader-col1'>
 							<Box className='okr-nature-type-tag'>
-								{okr?.goalNatureId === 1 ?
+								{okr?.goalNatureId === 1 ? (
 									<Typography className='operational'>{t('aspirationalLevel')}</Typography>
-									: <Typography className='aspirational'>{t('operationalLevel')}</Typography>
-								}
+								) : (
+									<Typography className='aspirational'>{t('operationalLevel')}</Typography>
+								)}
 							</Box>
 							<Box display='flex'>
 								<Box className='cardFlag'>
