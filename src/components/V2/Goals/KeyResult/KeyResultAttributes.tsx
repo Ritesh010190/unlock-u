@@ -911,7 +911,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									/>
 								</Typography>
 							</Collapse>
-							<Typography className='date-settings' ref={inputRefKrDate}>
+							<Box className='date-settings' {...({ ref: inputRefKrDate } as any)}>
 								<DatePicker
 									id={'kr-start-date'}
 									value={getMinDate(
@@ -1017,7 +1017,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									}}
 									module='key-attribute'
 								/>
-							</Typography>
+							</Box>
 							<Box className='kr-measure-unit'>
 								<FormLabel component='legend' ref={porgressMeasureRef}>
 									{t('porgressMeasure')}
