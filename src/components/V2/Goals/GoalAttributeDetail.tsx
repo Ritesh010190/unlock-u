@@ -1641,7 +1641,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 									</Box>
 								)}
 						</Box>
-						<Typography component='div' className='date-settings' ref={inputRefOkrDate}>
+						<Box className='date-settings' {...({ ref: inputRefOkrDate } as any)}>
 							<DatePicker
 								currentCycleEndDate={currentCycleEndDate}
 								durationCycleDetail={durationCycleDetail}
@@ -1765,7 +1765,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								}}
 								type={'goal'}
 							/>
-						</Typography>
+						</Box>
 						{!goalsAttribute.isPrivate && (
 							<Box className='link-objective pos-rel'>
 								<Typography
