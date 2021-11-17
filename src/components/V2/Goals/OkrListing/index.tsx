@@ -2,10 +2,8 @@ import React, { Fragment, useEffect, useState } from 'react';
 import { Box, Button, MenuItem, Select, Typography } from '@material-ui/core';
 import clone from 'clone';
 import { useSnackbar } from 'notistack';
-import moment from 'moment';
 import { OkrListingHead } from './OkrListHead';
 import { DurationCycleDetailProps } from '../dataTypes';
-import { GoalOkrFilter } from '../OkrFilter';
 import { CreateObjective } from '../../../OkrAction/CreateAlignOkr/CreateObjective';
 import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
 import { NoListFound } from '../NoListFound';
@@ -16,8 +14,6 @@ import { Enums } from '../../../../config/enums';
 import { KrAcceptAttributes } from './../../../OkrAction/KrAcceptAttributes';
 import { KrAddObjective } from './KrAddObjective';
 import { SearchUserPopover } from '../SearchUserPopover';
-import { OKRDrawer } from '../../../Common/OKRDrawer';
-import { AddContributorDetail } from '../KeyResult/AddContributorDetail';
 import { DollarIcon, EuroIcon, PoundIcon, RupeeIcon, YenIcon } from '../../../../config/svg/MyGoalSvg';
 import AlertDialog from '../../../Common/Dialog';
 import { KrDeclineAttributes } from './../../../OkrAction/KrDeclineAttributes';
@@ -29,7 +25,6 @@ import PersonalFeedbackMenu from '../../../PersonalFeedback';
 import { CreateAlignOkr } from '../../../OkrAction/CreateAlignOkr';
 import './style.scss';
 import { CommonMessages } from '../CommonMessages';
-import { OKRButton } from '../../../Common/OKRButton';
 import Feedback from '../../../Feedback';
 import { OkrListingTabs, OkrTabPanel } from './OkrListingTabs';
 import { Dashboard } from '../../Dashboard';
@@ -52,7 +47,6 @@ export const OkrListing: React.FC<any> = (props) => {
 		myGoalList,
 		setMyGoalList,
 		currentUser,
-		filterCondition,
 		setIsGoalCreated,
 		saveAndEditObjectiveAndKr,
 		setFormSubmit,
@@ -205,9 +199,6 @@ export const OkrListing: React.FC<any> = (props) => {
 			removeLocalStorageItem('lastSavedGoal');
 		}
 	}, [currentRoute]);
-
-	//Reset filter on unmount
-	// useEffect(() => () => addAlignmentFilter && addAlignmentFilter([]), []);
 
 	const backUrlNavigation = () => {
 		const backUrl = JSON.parse(getLocalStorageItem('backUrl') || '{}');
@@ -1805,14 +1796,6 @@ export const OkrListing: React.FC<any> = (props) => {
 	};
 
 	const getFilter = () => {
-		// <GoalOkrFilter
-		// 	{...props}
-		// 	t={t}
-		// 	filterCondition={filterCondition}
-		// 	clearAllFilter={props.clearAllFilter}
-		// 	uncheckFilterCondition={props.uncheckFilterCondition}
-		// 	filterList={props.filterList}
-		// />
 		if (props.alignmentFilterData) {
 			return (
 				<Box className='goal-okr-filter alignment-map-filter'>
@@ -1837,53 +1820,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			isExpandAll={isExpandAll}
 		/>
 	);
-	const validateAddContributorForm = (formData: any) => {
-		if (formData.assignmentTypeId === Enums.TWO) {
-			if (!formData.objectiveName) {
-				setKRAttrDateError({
-					error: t('objectiveNameError'),
-					helperText: t('objectiveNameError'),
-					type: 'objectiveName',
-				});
-				return false;
-			} else if (formData.objectiveName.trim() === '') {
-				setKRAttrDateError({
-					error: t('objectiveNameError'),
-					helperText: t('objectiveNameError'),
-					type: 'objectiveName',
-				});
-				return false;
-			}
-		}
-		if (!formData.keyResult) {
-			setKRAttrDateError({
-				error: t('keyResultError'),
-				helperText: t('keyResultError'),
-				type: 'keyResult',
-			});
-			return false;
-		} else if (formData.keyResult.trim() === '') {
-			setKRAttrDateError({
-				error: t('keyResultError'),
-				helperText: t('keyResultError'),
-				type: 'keyResult',
-			});
-			return false;
-		}
-		if (formData.metricName !== '' && formData.metricName !== 'Boolean' && formData.metricName !== 'NoUnits') {
-			formData.startValue = !formData.startValue ? 0 : formData.startValue;
-			formData.targetValue = !formData.targetValue ? 0 : formData.targetValue;
-			if (formData.startValue === formData.targetValue) {
-				setKRAttrDateError({
-					error: t('startCurrentSameError'),
-					helperText: t('startCurrentSameError'),
-					type: 'targetValue',
-				});
-				return false;
-			}
-		}
-		return true;
-	};
+
 	const checkRedirectToUrl = async () => {
 		let redirectUrl: any = getLocalStorageItem('redirectUrl');
 		if (Boolean(redirectUrl)) {
@@ -1952,6 +1889,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		if (currentDashboardTab) {
 			currentDashboardTab(tabValue);
 		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [tabValue]);
 
 	const handleTabChange = (event: any, newValue: Number) => {

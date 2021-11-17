@@ -285,6 +285,7 @@
 	"people": "People",
 	"objectives": "Objective(s)",
 	"objective": "Objective",
+	"objectiveName": "Objective Name",
 	"zoomToFit": "Zoom to fit",
 	"viewObjectives": "View Objective(s)",
 	"executionOfYourGoals": "A good team keeps you steady in execution of your Objectives!",
@@ -299,6 +300,7 @@
 	"NoRecord": "No record found!",
 	"keyResults": "Key Result(s)",
 	"keyResult": "Key Result",
+	"keyResultName": "Key Result Name",
 	"noOkr": "Nothing to see! Now, why don't you spend this time to progress your KRs?",
 	"allDone": "All done here!",
 
@@ -633,7 +635,7 @@
 	"letsAssignContributor": "Let’s Assign Contributor(s)",
 	"okrDeleteHoverText": "Delete Objective",
 	"deleteObjective": "Delete",
-	"deleteOkrAlertMessage": "Delete this Objective? <br/> You will not be able to recover it once deleted.",
+	"deleteOkrAlertMessage": "You will not be able to recover this Objective once deleted. Do you still want to delete it?",
 	"deleteKeyResult": "Delete Key Result",
 	"accept": "Accept",
 	"decline": "Decline",
@@ -821,5 +823,8 @@
 	"assignKrTargetGuidedText": "Let's start with the first one. Assign a target by clicking on “+ Target”",
 	"showContributors": "Simply manage all your contributors under this tab.",
 	"indvContributors": "Pheww! Almost done. You can assign this key result as standalone or with parent objective you created. You can make small edits here before you hit assign.",
-	"letsAssignIndContributorGuidedText":"Select contributors who can add value to this Key Result. Hit Next button to assign targets."
+	"letsAssignIndContributorGuidedText":"Select contributors who can add value to this Key Result. Hit Next button to assign targets.",
+	"confirmMandatoryOkrField": "Please confirm the mandatory fields, by editing the attributes",
+	"successMessageForOkrCreation": "Objective and Key Result(s) created Successfully",
+	"saveAndClose": "Save & Close"
 }
