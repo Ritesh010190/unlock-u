@@ -285,6 +285,7 @@
 	"people": "People",
 	"objectives": "Objective(s)",
 	"objective": "Objective",
+	"objectiveName": "Objective Name",
 	"zoomToFit": "Zoom to fit",
 	"viewObjectives": "View Objective(s)",
 	"executionOfYourGoals": "A good team keeps you steady in execution of your Objectives!",
@@ -820,5 +821,8 @@
 	"assignKrDueDateGuidedText": "Assign Key Result's Due Date for the contributor.",
 	"assignKrTargetGuidedText": "Let's start with the first one. Assign a target by clicking on “+ Target”",
 	"showContributors": "Simply manage all your contributors under this tab.",
-	"indvContributors": "Pheww! Almost done. You can assign this key result as standalone or with parent objective you created. You can make small edits here before you hit assign."
+	"indvContributors": "Pheww! Almost done. You can assign this key result as standalone or with parent objective you created. You can make small edits here before you hit assign.",
+	"confirmMandatoryOkrField": "Please confirm the mandatory fields, by editing the attributes",
+	"successMessageForOkrCreation": "Objective and Key Result(s) created Successfully",
+	"saveAndClose": "Save & Close"
 }
