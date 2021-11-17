@@ -1279,7 +1279,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					<form className='okr-attributes-form' noValidate autoComplete='off'>
 						<Box className='obj-label-name'>
 							<TextField
-								label={t('objective')}
+								label={t('objectiveName')}
 								placeholder={t('giveNameGoalAttributeText')}
 								InputProps={{ 'aria-label': t('objective'), disableUnderline: true, autoFocus: true }}
 								fullWidth

@@ -75,6 +75,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 			: true;
 	};
 
+	const [finalSubmitted, setFinalSubmitted] = useState(false);
 	const checkMandatoryFieldforObjective = () => {
 		return (
 			Boolean(objectiveDetail) &&
@@ -88,10 +89,18 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 	};
 
 	const validateOkrData = (e: any, type: number) => {
+		setFinalSubmitted(true);
 		if (checkMandatoryFieldforObjective() && checkMandatoryFieldforKR()) {
+			setFinalSubmitted(false);
 			handleSaveObjective(e, type);
 		} else {
-			//show alert for mandotory
+			setModalPropsOKR({
+				open: true,
+				type: 'validateForm',
+				message: t('confirmMandatoryOkrField'),
+				module: 'validateForm',
+				data: {},
+			});
 		}
 	};
 
@@ -332,6 +341,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 			<Box className='create-okr-card'>
 				<OKRButton
 					className='cancel-btn'
+					title={t('saveAndClose')}
 					icon={<CancelIcon />}
 					handleClick={(e) => handleCloseCreateGoal(e, 'cancel')}
 				/>
@@ -427,7 +437,11 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 					{Boolean(objectiveDetail) && objectiveDetail?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR ? (
 						<Typography component='div' className='okr-field-actions' ref={inputRefOkrSetting}>
 							<OKRButton
-								className={checkMandatoryFieldforObjective() ? 'settings-btn' : 'settings-btn settings-btn-error'}
+								className={
+									!checkMandatoryFieldforObjective() && finalSubmitted
+										? 'settings-btn settings-btn-error'
+										: 'settings-btn'
+								}
 								icon={<SettingsIcon />}
 								handleClick={(e) => {
 									props.updateCalloutPanel('');
@@ -510,6 +524,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 							setShowKrCallouts={setShowKrCallouts}
 							index={index}
 							calloutsData={calloutsData}
+							finalSubmitted={finalSubmitted}
 							{...props}
 						/>
 					))
@@ -593,6 +608,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 						message={modalPropsOKR.message}
 						handleCloseModal={handleDateCloseModal}
 						modalOpen={modalPropsOKR.open}
+						isCancel={modalPropsOKR.module === 'validateForm' ? true : false}
 					/>
 				)}
 			</Box>
