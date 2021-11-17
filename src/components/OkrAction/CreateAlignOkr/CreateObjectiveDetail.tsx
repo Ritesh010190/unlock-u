@@ -530,6 +530,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 							handleClick={(event: any) => handleSaveObjective(event, 1)}
 							title={isDisabled() ? t('okrButtonDisableTooltip') : t('okrSubmitAnotherButtonTooltip')}
 							tooltipClassName='tooltip-layout1'
+							buttonType='createOkr'
 						/>
 						<OKRButton
 							className='button-blue-filled'
@@ -544,6 +545,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 							handleClick={(event: any) => handleSaveObjective(event, 2)}
 							title={isDisabled() ? t('okrButtonDisableTooltip') : t('okrSubmitButtonTooltip')}
 							tooltipClassName='tooltip-layout1'
+							buttonType='createOkr'
 						/>
 					</Box>
 				</Box>
