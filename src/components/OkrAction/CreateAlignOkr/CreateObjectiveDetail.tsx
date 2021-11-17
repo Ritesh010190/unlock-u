@@ -341,6 +341,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 			<Box className='create-okr-card'>
 				<OKRButton
 					className='cancel-btn'
+					title={t('saveAndClose')}
 					icon={<CancelIcon />}
 					handleClick={(e) => handleCloseCreateGoal(e, 'cancel')}
 				/>
