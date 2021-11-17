@@ -2294,9 +2294,25 @@
 		color: $color9Light4;
 		font-weight: $fontWeightBold;
 		font-size: $textSize4;
-		line-height: 1.5;
+		line-height: 1.6;
 		border-radius: 1em;
 		letter-spacing: 0.1px;
+	}
+	.kr-nature-type{
+		padding: 0 0.375em;
+		margin-bottom: 0.625em;
+		@include flex;
+		align-items: center;
+		background-color: $backgroundColor14;
+		@include border-radius(3px);
+		.MuiTypography-body1{
+			color: $color9;
+		}
+		svg{
+			width: 12px;
+			height: 12px;
+			margin-right: 5px;
+		}
 	}
 }
 body {
