@@ -70,6 +70,7 @@ interface CreateKeyResultProps {
 	index?: any;
 	updateCalloutPanel?: (panel: any) => void;
 	activeOnboardingPanel: any;
+	finalSubmitted?: Boolean;
 }
 
 export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
@@ -100,7 +101,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		setShowKrCallouts,
 		index,
 		calloutsData,
-		activeOnboardingPanel,
+		finalSubmitted,
 	} = props;
 	const defaultKRDateError = { error: '', helperText: '', type: '' };
 	const loginUserAvatar = getUserDetails();
@@ -407,6 +408,10 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 			});
 	};
 
+	const checkMandatoryFieldforKR = () => {
+		return true;
+	};
+
 	return (
 		<Fragment>
 			{keyData && (
@@ -554,7 +559,11 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 								{Boolean(keyData.keyDescription) && keyData.keyDescription.length >= defaultTypeChar ? (
 									<Typography component='div' className='okr-field-actions'>
 										<OKRButton
-											className='settings-btn'
+											className={
+												!checkMandatoryFieldforKR() && finalSubmitted
+													? 'settings-btn settings-btn-error'
+													: 'settings-btn'
+											}
 											handleClick={(e) => {
 												props.updateCalloutPanel && props.updateCalloutPanel('');
 												setTimeout(() => {
