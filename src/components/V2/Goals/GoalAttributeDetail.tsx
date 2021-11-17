@@ -234,13 +234,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		if (showPrevForSubmitCallouts) {
-			if (!goalsAttribute.isPrivate) {
-				setAnchorElCallouts(virtualLinkRef.current);
-				setCallOut(calloutsData[5]);
-			} else {
-				setAnchorElCallouts(inputRefOkrDate.current);
-				setCallOut(calloutsData[4]);
-			}
+			setAnchorElCallouts(virtualLinkRef.current);
+			setCallOut(calloutsData[5]);
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [showPrevForSubmitCallouts]);
@@ -254,50 +249,56 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				setCallOut(calloutsData[1]);
 			}, 100);
 		} else if (currentCalloutIndex === 1) {
-			if (!goalsAttribute.isPrivate && inputRefOkrGoalType.current) {
-				if (loggedInUserDetail.isTeamLeader) {
-					setAnchorElCallouts(inputRefOkrGoalType.current);
-					setCallOut({
-						...calloutsData[2],
-						text: `${t('teamAlignGuidedText')}`,
-						currentCallout: 'teamAlign',
-					});
-				} else {
-					setAnchorElCallouts(inputRefOkrGoalType.current);
-					setCallOut({
-						...calloutsData[2],
-						text: `${t('individualAlignGuidedText')}`,
-						currentCallout: 'individualAlign',
-					});
+			if (loggedInUserDetail.isTeamLeader || isCoachAccess) {
+				if (inputRefOkrGoalType.current) {
+					if (loggedInUserDetail.isTeamLeader) {
+						setAnchorElCallouts(inputRefOkrGoalType.current);
+						setCallOut({
+							...calloutsData[2],
+							text: `${t('teamAlignGuidedText')}`,
+							currentCallout: 'teamAlign',
+						});
+					} else {
+						setAnchorElCallouts(inputRefOkrGoalType.current);
+						setCallOut({
+							...calloutsData[2],
+							text: `${t('individualAlignGuidedText')}`,
+							currentCallout: 'individualAlign',
+						});
+					}
 				}
 			} else {
+				var element = document.getElementById('inputRefAVirtualLink');
+				if (element && getLocalStorageItem('showCallouts')) {
+					element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
+				}
 				setAnchorElCallouts(inputRefOkrDate.current);
 				setCallOut(calloutsData[4]);
 			}
 		} else if (currentCalloutIndex === 2) {
-			if (!goalsAttribute.isPrivate) {
-				setAnchorElCallouts(inputRefOkrOwner.current);
-				setCallOut(calloutsData[3]);
-			} else {
-				setAnchorElCallouts(null);
-				setCallOut(initialCallout);
-			}
-		} else if (currentCalloutIndex === 3) {
 			var element = document.getElementById('inputRefAVirtualLink');
 			if (element && getLocalStorageItem('showCallouts')) {
 				element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
 			}
-			setAnchorElCallouts(inputRefOkrDate.current);
-			setCallOut(calloutsData[4]);
-		} else if (currentCalloutIndex === 4) {
-			if (!goalsAttribute.isPrivate) {
-				setAnchorElCallouts(virtualLinkRef.current);
-				setCallOut(calloutsData[5]);
+			if (selectedTeams.length > 0 && selectedTeams[0].organisationHead !== loggedInUserDetail.employeeId) {
+				setAnchorElCallouts(inputRefOkrOwner.current);
+				setCallOut(calloutsData[3]);
 			} else {
-				props.setShowSubmitCallouts(true);
-				setAnchorElCallouts(null);
-				setCallOut(initialCallout);
+				setAnchorElCallouts(inputRefOkrDate.current);
+				setCallOut(calloutsData[4]);
 			}
+		} else if (currentCalloutIndex === 3) {
+			if (selectedTeams.length > 0 && selectedTeams[0].organisationHead !== loggedInUserDetail.employeeId) {
+				var element = document.getElementById('inputRefAVirtualLink');
+				if (element && getLocalStorageItem('showCallouts')) {
+					element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
+				}
+				setAnchorElCallouts(inputRefOkrDate.current);
+				setCallOut(calloutsData[4]);
+			}
+		} else if (currentCalloutIndex === 4) {
+			setAnchorElCallouts(virtualLinkRef.current);
+			setCallOut(calloutsData[5]);
 		} else if (currentCalloutIndex === 5) {
 			props.setShowSubmitCallouts(true);
 			setShowPrevForSubmitCallouts(false);
@@ -318,28 +319,61 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			setAnchorElCallouts(inputRefOkrDescription.current);
 			setCallOut(calloutsData[1]);
 		} else if (currentCalloutIndex === 3) {
-			if (loggedInUserDetail.isTeamLeader) {
-				setAnchorElCallouts(inputRefOkrGoalType.current);
-				setCallOut({
-					...calloutsData[2],
-					text: `${t('teamAlignGuidedText')}`,
-					currentCallout: 'teamAlign',
-				});
-			} else {
-				setAnchorElCallouts(inputRefOkrGoalType.current);
-				setCallOut({
-					...calloutsData[2],
-					text: `${t('individualAlignGuidedText')}`,
-					currentCallout: 'individualAlign',
-				});
-			}
-		} else if (currentCalloutIndex === 4) {
-			if (!goalsAttribute.isPrivate && inputRefOkrGoalType.current) {
-				setAnchorElCallouts(inputRefOkrOwner.current);
-				setCallOut(calloutsData[3]);
+			if (loggedInUserDetail.isTeamLeader || isCoachAccess) {
+				var element = document.getElementById('obj-name');
+				if (element && getLocalStorageItem('showCallouts')) {
+					element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
+				}
+				if (loggedInUserDetail.isTeamLeader) {
+					setAnchorElCallouts(inputRefOkrGoalType.current);
+					setCallOut({
+						...calloutsData[2],
+						text: `${t('teamAlignGuidedText')}`,
+						currentCallout: 'teamAlign',
+					});
+				} else {
+					setAnchorElCallouts(inputRefOkrGoalType.current);
+					setCallOut({
+						...calloutsData[2],
+						text: `${t('individualAlignGuidedText')}`,
+						currentCallout: 'individualAlign',
+					});
+				}
 			} else {
 				setAnchorElCallouts(inputRefOkrDescription.current);
 				setCallOut(calloutsData[1]);
+			}
+		} else if (currentCalloutIndex === 4) {
+			if (selectedTeams.length > 0 && selectedTeams[0].organisationHead !== loggedInUserDetail.employeeId) {
+				if (inputRefOkrGoalType.current) {
+					setAnchorElCallouts(inputRefOkrOwner.current);
+					setCallOut(calloutsData[3]);
+				}
+			} else {
+				var element = document.getElementById('obj-name');
+				if (element && getLocalStorageItem('showCallouts')) {
+					element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
+				}
+				if (loggedInUserDetail.isTeamLeader || isCoachAccess) {
+					if (loggedInUserDetail.isTeamLeader) {
+						setAnchorElCallouts(inputRefOkrGoalType.current);
+						setCallOut({
+							...calloutsData[2],
+							text: `${t('teamAlignGuidedText')}`,
+							currentCallout: 'teamAlign',
+						});
+					} else {
+						setAnchorElCallouts(inputRefOkrGoalType.current);
+						setCallOut({
+							...calloutsData[2],
+							text: `${t('individualAlignGuidedText')}`,
+							currentCallout: 'individualAlign',
+						});
+					}
+				} else {
+					setAnchorElCallouts(inputRefOkrDescription.current);
+					setCallOut(calloutsData[1]);
+				}
 			}
 		} else if (currentCalloutIndex === 5) {
 			setAnchorElCallouts(inputRefOkrDate.current);
@@ -1288,9 +1322,9 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			<Box className='okr-drawer-content'>
 				<Box className='okr-drawer-content-inner'>
 					<form className='okr-attributes-form' noValidate autoComplete='off'>
-						<Box className='obj-label-name'>
+						<Box className='obj-label-name' id='obj-name'>
 							<TextField
-								label={t('objective')}
+								label={t('objectiveName')}
 								placeholder={t('giveNameGoalAttributeText')}
 								InputProps={{ 'aria-label': t('objective'), disableUnderline: true, autoFocus: true }}
 								fullWidth

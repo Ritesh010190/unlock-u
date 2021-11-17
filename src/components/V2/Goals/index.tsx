@@ -653,7 +653,6 @@ export const Goals: React.FC<any> = (props) => {
 		setFormSubmit(true);
 		const { metricMasters } = okrMasterData || [];
 		const noUnit = metricMasters?.find((item: any) => item.isDefault);
-		// const standAlone = assignmentTypes && assignmentTypes.length && assignmentTypes.find((item: any) => item.isDefault);
 		const updatedGoalDetail = objectiveDetail.myGoalsDetails.map((item: any) => {
 			item.keyDescription = item?.keyDescription?.trim();
 			if (item.metricId === 0) {
@@ -701,8 +700,9 @@ export const Goals: React.FC<any> = (props) => {
 						: response?.data?.entity || {};
 					return responseModal || {};
 				}
+
 				setTimeout(() => {
-					enqueueSnackbar(response?.data?.messageList?.Result, {
+					enqueueSnackbar(t('successMessageForOkrCreation'), {
 						variant: 'success',
 						autoHideDuration: 3000,
 					});

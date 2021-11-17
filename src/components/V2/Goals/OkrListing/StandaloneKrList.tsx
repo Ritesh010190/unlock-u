@@ -123,7 +123,12 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 									<Typography className='aspirational'>{t('operationalLevel')}</Typography>
 								)}
 							</Box>
-							<Box className='okr-objective'>
+							<Box
+								className='okr-objective'
+								onClick={(e) => {
+									e.stopPropagation();
+								}}
+							>
 								{!okr.edit ? (
 									<Box className='okr-after-edit'>
 										<ListTooltip objName={okr?.keyDescription || ''} description={okr?.keyNotes || ''} />
