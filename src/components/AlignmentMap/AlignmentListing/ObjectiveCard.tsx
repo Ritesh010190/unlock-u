@@ -377,8 +377,11 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 									<Box className='cardHeader'>
 										<Box className='cardHeader-col1'>
 											<Box className='okr-nature-type-tag'>
-												<Typography className='operational'>{t('operationalLevel')}</Typography>
-												<Typography className='aspirational'>{t('aspirationalLevel')}</Typography>
+												{okr?.goalNatureId === 1 ? (
+													<Typography className='operational'>{t('aspirationalLevel')}</Typography>
+												) : (
+													<Typography className='aspirational'>{t('operationalLevel')}</Typography>
+												)}
 											</Box>
 											<Box display='flex'>
 												<Box className='cardFlag'>
