@@ -465,7 +465,11 @@ export const ObjectiveList: React.FC<any> = (props) => {
 						<List component='ul'>
 							<ListItem className='okr-col1 okr-drag-wrap' onClick={(e) => handleUserClickOnCard(e, okr)}>
 								<Box className='okr-objective'>
-									<Box>
+									<Box
+										onClick={(e) => {
+											e.stopPropagation();
+										}}
+									>
 										{!okr.edit ? (
 											<Box className='okr-after-edit'>
 												<ListTooltip objName={okr?.objectiveName || ''} description={okr?.objectiveDescription || ''} />
@@ -667,7 +671,11 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										<List component='ul'>
 											<ListItem className='okr-col1 okr-drag-wrap'>
 												<Box className='okr-objective'>
-													<Box>
+													<Box
+														onClick={(e) => {
+															e.stopPropagation();
+														}}
+													>
 														{!kr.edit ? (
 															<Box className='okr-after-edit'>
 																<ListTooltip objName={kr?.keyDescription || ''} description={kr?.keyNotes || ''} />
