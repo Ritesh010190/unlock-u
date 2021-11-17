@@ -635,7 +635,7 @@
 	"letsAssignContributor": "Let’s Assign Contributor(s)",
 	"okrDeleteHoverText": "Delete Objective",
 	"deleteObjective": "Delete",
-	"deleteOkrAlertMessage": "Delete this Objective? <br/> You will not be able to recover it once deleted.",
+	"deleteOkrAlertMessage": "You will not be able to recover this Objective once deleted. Do you still want to delete it?",
 	"deleteKeyResult": "Delete Key Result",
 	"accept": "Accept",
 	"decline": "Decline",
