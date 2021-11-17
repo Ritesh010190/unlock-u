@@ -369,7 +369,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 				if (setAnchorElCallouts && inputRefkrSetting && inputRefkrSetting.current) {
 					setAnchorElCallouts(inputRefkrSetting.current);
 				}
-				setCallOut && setCallOut(calloutsData[5]);
+				setCallOut && calloutsData && setCallOut(calloutsData[5]);
 				setShowKrSettingCallouts && setShowKrSettingCallouts(true);
 				setTimeout(() => {
 					setShowKrSettingCallouts && setShowKrSettingCallouts(false);
@@ -579,6 +579,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 											handleClick={(event) => deleteAddedKR(event, keyData)}
 											icon={<DeleteIcon />}
 											text={t('delete')}
+											title={t('deleteKeyResult')}
 										/>
 										{/* <OKRButton className='add-notes-btn' icon={<AddNotesIcon />} /> */}
 										{keyData?.isTyped && isAutoSaving ? (

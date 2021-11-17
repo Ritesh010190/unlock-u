@@ -392,18 +392,24 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 					<Box className='objective-section'>
 						<Box className='cardHeader'>
 							<Box className='cardHeader-col1'>
-								<Box className='cardFlag'>
-									<img src={krFlag} alt='Kr Flag' />
+								<Box className='okr-nature-type-tag'>
+									<Typography className='operational'>{t('operationalLevel')}</Typography>
+									<Typography className='aspirational'>{t('aspirationalLevel')}</Typography>
 								</Box>
-								<Box className='okr-after-edit'>
-									<ListTooltip
-										objName={okr?.name || ''}
-										description={okr?.keyNotes || ''}
-										alignmentMapDescription={true}
-										characterCount={18}
-										titleClassName={'cardTitle'}
-										diagramInstance={props.diagramInstance}
-									/>
+								<Box display='flex'>
+									<Box className='cardFlag'>
+										<img src={krFlag} alt='Kr Flag' />
+									</Box>
+									<Box className='okr-after-edit'>
+										<ListTooltip
+											objName={okr?.name || ''}
+											description={okr?.keyNotes || ''}
+											alignmentMapDescription={true}
+											characterCount={18}
+											titleClassName={'cardTitle'}
+											diagramInstance={props.diagramInstance}
+										/>
+									</Box>
 								</Box>
 							</Box>
 							<Box className='cardHeader-col2'>
@@ -457,18 +463,24 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 							<Box className='alignment-card-top'>
 								<Box className='cardHeader'>
 									<Box className='cardHeader-col1'>
-										<Box className='cardFlag'>
-											<img alt='' src={krFlag} />
+										<Box className='okr-nature-type-tag'>
+											<Typography className='operational'>{t('operationalLevel')}</Typography>
+											<Typography className='aspirational'>{t('aspirationalLevel')}</Typography>
 										</Box>
-										<Box className='okr-after-edit'>
-											<ListTooltip
-												objName={okr?.name || ''}
-												description={okr?.keyNotes || ''}
-												alignmentMapDescription={true}
-												characterCount={tabFilter === 'compact' ? 78 : 92}
-												titleClassName={'cardTitle'}
-												diagramInstance={props.diagramInstance}
-											/>
+										<Box display='flex'>
+											<Box className='cardFlag'>
+												<img alt='' src={krFlag} />
+											</Box>
+											<Box className='okr-after-edit'>
+												<ListTooltip
+													objName={okr?.name || ''}
+													description={okr?.keyNotes || ''}
+													alignmentMapDescription={true}
+													characterCount={tabFilter === 'compact' ? 78 : 92}
+													titleClassName={'cardTitle'}
+													diagramInstance={props.diagramInstance}
+												/>
+											</Box>
 										</Box>
 									</Box>
 									<Box className='cardHeader-col2'>
