@@ -680,7 +680,7 @@
 	"pendingUserMessage": "It appears that the user is already present in this OKR's contributor list with the status being in pending state. You can always update it directly from the contributor list and resend the updated OKR.",
 	"unSavedItemAlertMessage": "All the particulars of the current OKR will be automatically saved as a draft in your home page. Would you want to discard this OKR?",
 	"createObjective": "Submit OKR",
-	"createAddAnother": "Submit and Add Another OKR",
+	"createAddAnother": "Submit & Add Another OKR",
 	"viewOkr": "View OKRs",
 	"nudgeTeam": "Nudge Team",
 	"nudgePerson": "Nudge",
