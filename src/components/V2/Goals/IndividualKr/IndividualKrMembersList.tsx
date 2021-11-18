@@ -17,6 +17,7 @@ import { OKRDrawer } from '../../../Common/OKRDrawer';
 import GlobalSearch from '../../../Common/GlobalSearch';
 import { useSnackbar } from 'notistack';
 import { getLocalStorageItem } from '../../../../services/StorageService';
+import noColleaguesImg from '../../../../images/search-no-colleagues.svg';
 
 export const IndividualKrMembersList: React.FC<any> = (props) => {
 	const {
@@ -203,15 +204,11 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 									<span>Loading...</span>
 								</Box>
 							) : (
-								<Box className='search-no-record ' display='flex' justifyContent='center'>
+								<Box className='search-no-record search-no-colleague' display='flex' justifyContent='center'>
 									<Box className='no-record-message' textAlign='center'>
-										<Typography variant='h2' component='h2'>
-											{t('CommonOOPS')}
-										</Typography>
-										<Typography variant='h3' component='h3'>
-											{t('globalSearchNoRecord')}
-										</Typography>
-										<img alt={t('globalSearchNoRecord')} src={noRecordFound} />
+										<Typography>Search and add Colleagues to work together</Typography>
+										<Typography variant='body2'>You can add multiple colleagues to this OKR</Typography>
+										<img alt='No Colleagues' src={noColleaguesImg} />
 									</Box>
 								</Box>
 							)}

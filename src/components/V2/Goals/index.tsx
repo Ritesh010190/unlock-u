@@ -286,7 +286,7 @@ export const Goals: React.FC<any> = (props) => {
 							if (scoreItem.code === 'Individual') {
 								return item.teamId === 0;
 							}
-							if (scoreItem.code === 'Aspiration') {
+							if (scoreItem.code === 'Aspirational') {
 								return item.goalNatureId === 1;
 							}
 							if (scoreItem.code === 'Committed') {
