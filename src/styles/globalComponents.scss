@@ -624,6 +624,20 @@
 								box-shadow: none;
 							}
 						}
+						&.choose-metric-field{
+							.MuiFormLabel-root{
+								padding-bottom: 0.15em;
+							}
+							.choose-metric-msg{
+								max-width: 400px;
+								font-style: italic;
+								font-weight: 500;
+								font-size: 14px;
+								line-height: 18px;
+								color: $color9Light4;
+								margin-bottom: 0.3125em;
+							}
+						}
 					}
 					> .kr-metrics-fileds {
 						padding-bottom: 0;

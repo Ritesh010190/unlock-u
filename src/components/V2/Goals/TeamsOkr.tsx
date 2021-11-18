@@ -45,6 +45,12 @@ export const TeamsOkr: React.FC<any> = (props) => {
 		nodeDetails.fullname = args.fullname;
 		nodeDetails.goalObjectiveId = 0;
 		nodeDetails.teamEmployees = [];
+		nodeDetails.teamEmployees = [];
+		nodeDetails.leaderDesignation = args.leaderDesignation;
+		nodeDetails.leaderFirstName = args.leaderFirstName;
+		nodeDetails.leaderImagePath = args.leaderImagePath;
+		nodeDetails.leaderLastName = args.leaderLastName;
+
 		selectedNode.push(nodeDetails);
 		setSelectedTeams(selectedNode);
 		setShowChips(true);

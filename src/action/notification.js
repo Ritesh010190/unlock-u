@@ -1,5 +1,7 @@
 import * as actionTypes from './actionTypes';
 import {
+	userUnreadNotificationAPI,
+	adminUnreadNotificationAPI,
 	fetchNotificationAPI,
 	fetchNotificationForAdminAPI,
 	readAlertsAPI,
@@ -7,6 +9,56 @@ import {
 	readSingleNotificationAPI,
 } from '../services/NotificationService';
 import { personalFeedbackAcceptRejectAPI } from '../services/FeedbackService';
+
+const userUnreadNotificationPending = () => ({
+	type: actionTypes.USER_UNREAD_NOTIFICATION_PENDING,
+});
+const userUnreadNotificationCompleted = (payload) => ({
+	type: actionTypes.USER_UNREAD_NOTIFICATION_SUCCESS,
+	payload,
+});
+const userUnreadNotificationFailed = (error) => ({
+	type: actionTypes.USER_UNREAD_NOTIFICATION_FAILED,
+	error,
+});
+
+export const userUnreadNotification = (data) => {
+	return (dispatch) => {
+		dispatch(userUnreadNotificationPending());
+		return userUnreadNotificationAPI(data)
+			.then((response) => {
+				dispatch(userUnreadNotificationCompleted(response.data));
+			})
+			.catch((error) => {
+				dispatch(userUnreadNotificationFailed(error));
+			});
+	};
+};
+
+const adminUnreadNotificationPending = () => ({
+	type: actionTypes.ADMIN_UNREAD_NOTIFICATION_PENDING,
+});
+const adminUnreadNotificationCompleted = (payload) => ({
+	type: actionTypes.ADMIN_UNREAD_NOTIFICATION_SUCCESS,
+	payload,
+});
+const adminUnreadNotificationFailed = (error) => ({
+	type: actionTypes.ADMIN_UNREAD_NOTIFICATION_FAILED,
+	error,
+});
+
+export const adminUnreadNotification = (data) => {
+	return (dispatch) => {
+		dispatch(adminUnreadNotificationPending());
+		return adminUnreadNotificationAPI(data)
+			.then((response) => {
+				dispatch(adminUnreadNotificationCompleted(response.data));
+			})
+			.catch((error) => {
+				dispatch(adminUnreadNotificationFailed(error));
+			});
+	};
+};
 
 const fetchNotificationPending = () => ({
 	type: actionTypes.FETCH_NOTIFICATION_PENDING,

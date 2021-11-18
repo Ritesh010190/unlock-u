@@ -6,7 +6,6 @@ import { GoalAttributeDetail } from './GoalAttributeDetail';
 import AlertDialog from '../../Common/Dialog';
 import { formatDate, getUserDetails, isModulePermission } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
-
 interface GoalAttributeModalProps {
 	open: boolean;
 	type: String;
