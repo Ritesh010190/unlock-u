@@ -1084,10 +1084,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									<></>
 								)} */}
 								<Box>
-                                    {krAttrDateError.type === 'krUnit' && krAttrDateError?.error && (
-                                        <span className='error-metric'>{krAttrDateError?.helperText}</span>
-                                    )}
-                                </Box>
+									{krAttrDateError.type === 'krUnit' && krAttrDateError?.error && (
+										<span className='error-metric'>{krAttrDateError?.helperText}</span>
+									)}
+								</Box>
 							</Box>
 							<Box className='kr-metrics-fileds'>
 								{Boolean(isNoUnitOrBoolean) && !Boolean(isBoolean) ? (
