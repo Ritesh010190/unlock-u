@@ -18,7 +18,7 @@ import { OKRButton } from '../../../Common/OKRButton';
 import AlertDialog from '../../../Common/Dialog';
 import { CommonMessages } from '../CommonMessages';
 import { Enums } from '../../../../config/enums';
-import { getLocalStorageItem, setLocalStorageItem } from '../../../../services/StorageService';
+import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../../services/StorageService';
 import { AvatarGroup, Skeleton } from '@material-ui/lab';
 import { OkrProgressBar } from '../../../OkrAction/OkrProgressBar';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
@@ -379,12 +379,14 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 				}, 3000);
 			}
 		} else {
-			setShowKrSettingCallouts && setShowKrSettingCallouts(false);
-			setShowKrCallouts && setShowKrCallouts(false);
-			setCallOut && setCallOut(initialCallout);
+			if (!getLocalStorageItem('showCallouts')) {
+				setShowKrSettingCallouts && setShowKrSettingCallouts(false);
+				setShowKrCallouts && setShowKrCallouts(false);
+				setCallOut && setCallOut(initialCallout);
+			}
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [keyData.keyDescription]);
+	}, [keyData.keyDescription, getLocalStorageItem('showCallouts')]);
 
 	const calloutsKrSetting = () => {
 		if (setAnchorElCallouts && inputRefkrSetting && inputRefkrSetting.current) {
@@ -516,7 +518,11 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 															durationCycleDetail={durationCycleDetail}
 															handleEndOfMonthDateSelection={handleKREndOfMonthDateSelection}
 															module='add-key'
-															type='createKr'
+															type={
+																!getLocalStorageItem('showCallouts') || getLocalStorageItem('hideCallouts')
+																	? 'createKr'
+																	: ''
+															}
 														/>
 													) : (
 														getMonthDate(keyData.dueDate)
@@ -572,10 +578,15 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 
 												setCallOut && setCallOut(initialCallout);
 												handleDrawerOpen(e);
+												removeLocalStorageItem('hideCallouts');
 											}}
 											icon={<SettingsIcon />}
 											text={t('attributesLabel')}
-											title={t('krHoverText')}
+											title={
+												!getLocalStorageItem('showCallouts') || getLocalStorageItem('hideCallouts')
+													? t('krHoverText')
+													: ''
+											}
 											handleOver={(e) => {
 												if (!getLocalStorageItem('showCallouts')) {
 													setCallOut && setCallOut(initialCallout);
@@ -588,7 +599,11 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 											handleClick={(event) => deleteAddedKR(event, keyData)}
 											icon={<DeleteIcon />}
 											text={t('delete')}
-											title={t('deleteKeyResult')}
+											title={
+												!getLocalStorageItem('showCallouts') || getLocalStorageItem('hideCallouts')
+													? t('deleteKeyResult')
+													: ''
+											}
 										/>
 										{/* <OKRButton className='add-notes-btn' icon={<AddNotesIcon />} /> */}
 										{keyData?.isTyped && isAutoSaving ? (
