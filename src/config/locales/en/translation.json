@@ -836,5 +836,7 @@
 	"numberMetricText" : "Example: Review 15 customer requirements documents from Product Marketing",
 	"currencyMetricText" : "Example: Expand successfully into the APAC region by achieving $1,000,000 in New ARR",
 	"booleanMetricText" : "Example: Get sign off for the final budget from all leads (Achieved/Not Achieved)",
-	"noUnitsMetricText" : "Example: Review every department's budget proposals before mid-Q3"
+	"noUnitsMetricText" : "Example: Review every department's budget proposals before mid-Q3",
+	"searchAddColleague" : "Search and add Colleagues to work together",
+	"searchAddMultiColleague" : "You can add multiple colleagues to this OKR"
 }

@@ -71,6 +71,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		goalDetail,
 		year,
 		activeOnboardingPanel,
+		isNewKr,
 	} = props;
 	const [metricData, setMetricData] = useState<any>([]);
 	const [openCalender, setOpenCalender] = useState<boolean>(false);
@@ -485,6 +486,12 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	const handleDescChange = () => {
 		setKrDesc((prev) => !prev);
 	};
+
+	useEffect(() => {
+		if (isNewKr) {
+			setKrDesc(true);
+		}
+	}, [isNewKr]);
 
 	const getTeamData = () => {
 		let goalTypeID = 2;
