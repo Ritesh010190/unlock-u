@@ -7,11 +7,9 @@ describe('Notification reducer', () => {
 			listNotificationPending: false,
 			listNotificationSuccess: false,
 			listNotificationResult: [],
-			listNotificationError: '',
 			listNotificationForAdminPending: false,
 			listNotificationForAdminSuccess: false,
 			listNotificationForAdminResult: [],
-			listNotificationForAdminError: '',
 			readNotificationSuccess: false,
 			deleteNotificationSuccess: false,
 		});
@@ -62,7 +60,6 @@ describe('Notification reducer', () => {
 				{
 					listNotificationPending: true,
 					listNotificationSuccess: true,
-					listNotificationError: {},
 				},
 				{
 					type: actionTypes.FETCH_NOTIFICATION_FAILED,
@@ -72,7 +69,6 @@ describe('Notification reducer', () => {
 		).toEqual({
 			listNotificationPending: false,
 			listNotificationSuccess: false,
-			listNotificationError: { Error: '400' },
 		});
 	});
 
@@ -215,7 +211,6 @@ describe('Notification reducer', () => {
 				{
 					listNotificationForAdminPending: false,
 					listNotificationForAdminSuccess: false,
-					listNotificationForAdminError: {},
 				},
 				{
 					type: actionTypes.FETCH_NOTIFICATION_ADMIN_FAILED,
@@ -225,7 +220,6 @@ describe('Notification reducer', () => {
 		).toEqual({
 			listNotificationForAdminPending: false,
 			listNotificationForAdminSuccess: false,
-			listNotificationForAdminError: { Error: '400' },
 		});
 	});
 

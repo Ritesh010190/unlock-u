@@ -79,7 +79,6 @@ export default function Notification(props) {
 
 	/** call fetch notification at initial loading */
 	useEffect(() => {
-		fetchNotifications();
 		return () => {
 			setModalOpen(false);
 			resetNotification();
@@ -115,11 +114,14 @@ export default function Notification(props) {
 		}
 	}, [deleteNotificationSuccess]);
 
+	const [pageIndex, setPageIndex] = useState(1);
+	const [pageSize, setPageSize] = useState(10);
 	/** fetch notification */
 	const fetchNotifications = () => {
 		if (userDetail && userDetail.employeeId) {
-			const data = `employeeId=${userDetail.employeeId}`;
-			props.fetchNotification(data);
+			props.userUnreadNotification(`EmployeeId=${userDetail.employeeId}&NotificationType=1`);
+
+			props.userUnreadNotification(`EmployeeId=${userDetail.employeeId}&NotificationType=2`);
 
 			setTimeout(() => {
 				redirectToUrl();
@@ -129,6 +131,7 @@ export default function Notification(props) {
 
 	/** open notification */
 	const handleNotificationOpen = () => {
+		fetchNotifications();
 		setNotificationId(0);
 		setFeedbackRedirection(false);
 		setFeedbackData({});

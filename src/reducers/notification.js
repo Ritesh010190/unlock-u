@@ -1,20 +1,54 @@
 import * as actionTypes from './../action/actionTypes';
 
 const INITIAL_STATE = {
+	userUnreadNotificationStatus: '',
+	userUnreadNotificationResult: [],
+	adminUnreadNotificationStatus: '',
+	adminUnreadNotificationResult: [],
 	listNotificationPending: false,
 	listNotificationSuccess: false,
 	listNotificationResult: [],
-	listNotificationError: '',
 	listNotificationForAdminPending: false,
 	listNotificationForAdminSuccess: false,
 	listNotificationForAdminResult: [],
-	listNotificationForAdminError: '',
 	readNotificationSuccess: false,
 	deleteNotificationSuccess: false,
 };
 
 export default function notificationReducer(state = INITIAL_STATE, action) {
 	switch (action.type) {
+		case actionTypes.USER_UNREAD_NOTIFICATION_PENDING:
+			return {
+				...state,
+				userUnreadNotificationStatus: 'pending',
+			};
+		case actionTypes.USER_UNREAD_NOTIFICATION_SUCCESS:
+			return {
+				...state,
+				userUnreadNotificationStatus: 'success',
+				userUnreadNotificationResult: action.payload.entity,
+			};
+		case actionTypes.USER_UNREAD_NOTIFICATION_FAILED:
+			return {
+				...state,
+				userUnreadNotificationStatus: 'fail',
+			};
+		case actionTypes.ADMIN_UNREAD_NOTIFICATION_PENDING:
+			return {
+				...state,
+				adminUnreadNotificationStatus: '',
+			};
+		case actionTypes.ADMIN_UNREAD_NOTIFICATION_SUCCESS:
+			return {
+				...state,
+				adminUnreadNotificationStatus: 'success',
+				adminUnreadNotificationResult: action.payload.entity,
+			};
+		case actionTypes.ADMIN_UNREAD_NOTIFICATION_FAILED:
+			return {
+				...state,
+				adminUnreadNotificationStatus: 'fail',
+			};
 		case actionTypes.FETCH_NOTIFICATION_PENDING:
 			return {
 				...state,
@@ -33,7 +67,6 @@ export default function notificationReducer(state = INITIAL_STATE, action) {
 				...state,
 				listNotificationPending: false,
 				listNotificationSuccess: false,
-				listNotificationError: action.error,
 			};
 		case actionTypes.FETCH_NOTIFICATION_ADMIN_PENDING:
 			return {
@@ -53,7 +86,6 @@ export default function notificationReducer(state = INITIAL_STATE, action) {
 				...state,
 				listNotificationForAdminPending: false,
 				listNotificationForAdminSuccess: false,
-				listNotificationForAdminError: action.error,
 			};
 		case actionTypes.READ_NOTIFICATION_PENDING:
 			return {
