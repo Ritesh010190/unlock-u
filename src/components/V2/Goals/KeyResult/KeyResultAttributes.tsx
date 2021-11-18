@@ -1243,7 +1243,6 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 												</Box>
 											</Box>
 											<Box className='initial-contibutor-text grey-out-section'>{t('noMetricContributor')}</Box>
-											
 										</Box>
 									)}
 								</Typography>
