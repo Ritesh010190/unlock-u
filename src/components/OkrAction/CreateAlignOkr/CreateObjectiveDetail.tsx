@@ -581,7 +581,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 										: t('okrSubmitAnotherButtonTooltip')
 									: ''
 							}
-							tooltipClassName='tooltip-layout1'
+							tooltipClassName='tooltip-layout1 tooltip-layout-button'
 							buttonType='createOkr'
 						/>
 						<OKRButton

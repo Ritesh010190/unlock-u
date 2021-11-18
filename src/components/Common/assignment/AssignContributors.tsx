@@ -806,7 +806,11 @@ export const AssignContributors: React.FC<any> = (props) => {
 							className={`add-btn2 ${addContributorOpen === true || showTeamsOkr === true ? 'no-pointer' : ''}`}
 							icon={<AddIconSvg />}
 							color='primary'
-							title={t('AddMoreContributors')}
+							title={
+								!getLocalStorageItem('showCallouts') || getLocalStorageItem('hideCallouts')
+									? t('AddMoreContributors')
+									: ''
+							}
 							handleClick={onHandleAddUserClick}
 							disabled={false}
 						/>

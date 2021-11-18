@@ -982,7 +982,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										setKRAttrDateError({ error: '', helperText: '', type: '' });
 									}}
 									module='key-attribute'
-									type={'goal'}
+									type={!getLocalStorageItem('showCallouts') || getLocalStorageItem('hideCallouts') ? 'goal' : ''}
 								/>
 								<DatePicker
 									id={'kr-due-date'}
@@ -1034,7 +1034,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										setKRAttrDateError({ error: '', helperText: '', type: '' });
 									}}
 									module='key-attribute'
-									type={'goal'}
+									type={!getLocalStorageItem('showCallouts') || getLocalStorageItem('hideCallouts') ? 'goal' : ''}
 								/>
 							</Box>
 							<Box className='kr-measure-unit choose-metric-field'>
