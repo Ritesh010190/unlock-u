@@ -1,7 +1,7 @@
 export const BaseUrl = process.env.REACT_APP_API_BASEURL;
 
 /** notification */
-export const NOTIFICATION_BASE_URL = `http://20.72.177.30/api/v2/OkrNotifications`; //'https://okrnotifications-dev.compunnel.com/api/OkrNotifications';
+export const NOTIFICATION_BASE_URL = `${BaseUrl}/notification/api/v2/OkrNotifications`; //'https://okrnotifications-dev.compunnel.com/api/OkrNotifications';
 
 /** user management  */
 export const UserManagement = `${BaseUrl}/admin/api`; //'https://management-dev.compunnel.com/api';
