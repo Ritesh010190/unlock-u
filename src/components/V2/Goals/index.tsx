@@ -135,6 +135,7 @@ export const Goals: React.FC<any> = (props) => {
 		}
 
 		removeLocalStorageItem('showCallouts');
+		removeLocalStorageItem('hideCallouts');
 		props.updateCalloutPanel('');
 		// props.updateOnboardingCount({
 		// 	skipCount: 0,
@@ -603,10 +604,10 @@ export const Goals: React.FC<any> = (props) => {
 
 	const setDefaultData = (data: any, masterData: any, type: number) => {
 		const { goalTypes, goalStatus } = okrMasterData;
-		if (data.goalTypeId === Enums.ZERO) {
-			const { goalTypeId } = goalTypes.find((item: any) => item.isDefault);
-			data.goalTypeId = goalTypeId;
-		}
+		// if (data.goalTypeId === Enums.ZERO) {
+		// 	const { goalTypeId } = goalTypes.find((item: any) => item.isDefault);
+		// 	data.goalTypeId = goalTypeId;
+		// }
 		if (data.goalStatusId === Enums.ZERO) {
 			const { goalStatusId } = goalStatus.find((item: any) => item.isDefault);
 			data.goalStatusId = goalStatusId;
@@ -656,7 +657,7 @@ export const Goals: React.FC<any> = (props) => {
 		const updatedGoalDetail = objectiveDetail.myGoalsDetails.map((item: any) => {
 			item.keyDescription = item?.keyDescription?.trim();
 			if (item.metricId === 0) {
-				item.metricId = noUnit?.metricId;
+				//item.metricId = noUnit?.metricId; // Fix Here for default Id
 			}
 			setGoalStatusId(type, item);
 			item.goalStatusId = objectiveDetail?.goalStatusId || item.goalStatusId;

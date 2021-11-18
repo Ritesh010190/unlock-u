@@ -1170,6 +1170,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 
 																		showGoalAndKrAttribute(e, okr, item, 2, 1, setNewKeyList);
 																		removeLocalStorageItem('showCallouts');
+																		removeLocalStorageItem('hideCallouts');
 																	}}
 																	icon={<SettingsIcon />}
 																/>
