@@ -1,6 +1,5 @@
 import {
 	NOTIFICATION_BASE_URL,
-	NOTIFICATION_BASE_V2_URL,
 	UserManagement,
 	OkrManagement,
 	FEEDBACK_BASE_URL,
@@ -11,8 +10,9 @@ import {
 } from './url';
 
 export const NOTIFICATION = `${NOTIFICATION_BASE_URL}/Notifications`;
-export const NOTIFICATION_V2 = `${NOTIFICATION_BASE_V2_URL}/Notifications`;
-export const READ_ALERTS = `${NOTIFICATION_BASE_V2_URL}/ReadAlerts`;
+export const UNREAD_NOTIFICATION = `${NOTIFICATION_BASE_URL}/IsUnreadNotification`;
+export const NOTIFICATION_LISTING = `${NOTIFICATION_BASE_URL}/NotificationsAsync`;
+export const READ_ALERTS = `${NOTIFICATION_BASE_URL}/ReadAlerts`;
 
 /** ------UserManagement------- */
 export const AZURE_SIGN_IN = `${UserManagement}/User/UserByToken`;

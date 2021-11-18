@@ -1,6 +1,8 @@
 import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux';
 import {
+	userUnreadNotification,
+	adminUnreadNotification,
 	fetchNotification,
 	fetchNotificationForAdmin,
 	readAlerts,
@@ -77,14 +79,17 @@ const mapStateToProps = (state) => {
 		searchSuccess: state.searchReducer.searchSuccess,
 		searchError: state.searchReducer.searchError,
 
+		userUnreadNotificationStatus: state.notificationReducer.userUnreadNotificationStatus,
+		userUnreadNotificationResult: state.notificationReducer.userUnreadNotificationResult,
+		adminUnreadNotificationStatus: state.notificationReducer.adminUnreadNotificationStatus,
+		adminUnreadNotificationResult: state.notificationReducer.adminUnreadNotificationResult,
+
 		listNotificationPending: state.notificationReducer.listNotificationPending,
 		listNotificationResult: state.notificationReducer.listNotificationResult,
 		listNotificationSuccess: state.notificationReducer.listNotificationSuccess,
-		listNotificationError: state.notificationReducer.listNotificationError,
 		listNotificationForAdminPending: state.notificationReducer.listNotificationForAdminPending,
 		listNotificationForAdminResult: state.notificationReducer.listNotificationForAdminResult,
 		listNotificationForAdminSuccess: state.notificationReducer.listNotificationForAdminSuccess,
-		listNotificationForAdminError: state.notificationReducer.listNotificationForAdminError,
 		readNotificationSuccess: state.notificationReducer.readNotificationSuccess,
 		deleteNotificationSuccess: state.notificationReducer.deleteNotificationSuccess,
 		giveFeedbackStatus: state.feedbackReducer.giveFeedbackStatus,
@@ -164,6 +169,8 @@ const mapDispatchToProps = (dispatch) =>
 			userClosedGuidedTour,
 			changeCycleId,
 			getGuidedTourActivity,
+			userUnreadNotification,
+			adminUnreadNotification,
 		},
 		dispatch
 	);
