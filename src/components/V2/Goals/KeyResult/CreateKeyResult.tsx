@@ -18,7 +18,7 @@ import { OKRButton } from '../../../Common/OKRButton';
 import AlertDialog from '../../../Common/Dialog';
 import { CommonMessages } from '../CommonMessages';
 import { Enums } from '../../../../config/enums';
-import { getLocalStorageItem, setLocalStorageItem } from '../../../../services/StorageService';
+import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../../services/StorageService';
 import { AvatarGroup, Skeleton } from '@material-ui/lab';
 import { OkrProgressBar } from '../../../OkrAction/OkrProgressBar';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
@@ -220,6 +220,14 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 	};
 
 	const validateAddKRForm = (formData: any) => {
+		if (formData?.metricId === 0) {
+			setKRAttrDateError({
+				error: t('noMetricSelected'),
+				helperText: t('noMetricSelected'),
+				type: 'krUnit',
+			});
+			return false;
+		}
 		if (formData?.metricId === Enums.ONE || formData?.metricId === Enums.TWO || formData?.metricId === Enums.THREE) {
 			formData.startValue = !formData.startValue ? 0 : formData.startValue;
 			formData.targetValue = !formData.targetValue ? 0 : formData.targetValue;
@@ -379,12 +387,14 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 				}, 3000);
 			}
 		} else {
-			setShowKrSettingCallouts && setShowKrSettingCallouts(false);
-			setShowKrCallouts && setShowKrCallouts(false);
-			setCallOut && setCallOut(initialCallout);
+			if (!getLocalStorageItem('showCallouts')) {
+				setShowKrSettingCallouts && setShowKrSettingCallouts(false);
+				setShowKrCallouts && setShowKrCallouts(false);
+				setCallOut && setCallOut(initialCallout);
+			}
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [keyData.keyDescription]);
+	}, [keyData.keyDescription, getLocalStorageItem('showCallouts')]);
 
 	const calloutsKrSetting = () => {
 		if (setAnchorElCallouts && inputRefkrSetting && inputRefkrSetting.current) {
@@ -409,7 +419,14 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 	};
 
 	const checkMandatoryFieldforKR = () => {
-		return true;
+		if (keyData?.metricId === Enums.ONE || keyData?.metricId === Enums.TWO || keyData?.metricId === Enums.THREE) {
+			keyData.startValue = !keyData.startValue ? 0 : keyData.startValue;
+			keyData.targetValue = !keyData.targetValue ? 0 : keyData.targetValue;
+			if (keyData.startValue === keyData.targetValue) {
+				return true;
+			}
+		}
+		return Boolean(keyData) && keyData.keyDescription.length >= Enums.DEFAULT_TYPE_CHAR && keyData.metricId;
 	};
 
 	return (
@@ -516,7 +533,11 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 															durationCycleDetail={durationCycleDetail}
 															handleEndOfMonthDateSelection={handleKREndOfMonthDateSelection}
 															module='add-key'
-															type='createKr'
+															type={
+																!getLocalStorageItem('showCallouts') || getLocalStorageItem('hideCallouts')
+																	? 'createKr'
+																	: ''
+															}
 														/>
 													) : (
 														getMonthDate(keyData.dueDate)
@@ -572,10 +593,15 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 
 												setCallOut && setCallOut(initialCallout);
 												handleDrawerOpen(e);
+												removeLocalStorageItem('hideCallouts');
 											}}
 											icon={<SettingsIcon />}
 											text={t('attributesLabel')}
-											title={t('krHoverText')}
+											title={
+												!getLocalStorageItem('showCallouts') || getLocalStorageItem('hideCallouts')
+													? t('krHoverText')
+													: ''
+											}
 											handleOver={(e) => {
 												if (!getLocalStorageItem('showCallouts')) {
 													setCallOut && setCallOut(initialCallout);
@@ -588,7 +614,11 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 											handleClick={(event) => deleteAddedKR(event, keyData)}
 											icon={<DeleteIcon />}
 											text={t('delete')}
-											title={t('deleteKeyResult')}
+											title={
+												!getLocalStorageItem('showCallouts') || getLocalStorageItem('hideCallouts')
+													? t('deleteKeyResult')
+													: ''
+											}
 										/>
 										{/* <OKRButton className='add-notes-btn' icon={<AddNotesIcon />} /> */}
 										{keyData?.isTyped && isAutoSaving ? (

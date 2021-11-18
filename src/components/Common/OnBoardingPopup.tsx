@@ -24,7 +24,7 @@ import { getUserDetails } from '../../config/utils';
 import { VideoViewer } from './VideoViwer';
 import { Enums } from '../../config/enums';
 import { TourBand } from './TourBand';
-import { setLocalStorageItem } from '../../services/StorageService';
+import { removeLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 
 export const OnBoardingPopup: React.FC<any> = (props) => {
 	const [openOnboarding, setOpenOnboarding] = useState<boolean>(false);
@@ -71,6 +71,7 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 	const handleCloseGuideMe = () => {
 		const activePanel = props.activeOnboardingPanel;
 		setLocalStorageItem('showCallouts', true);
+		removeLocalStorageItem('hideCallouts');
 		props.updateCalloutPanel('');
 
 		setTimeout(() => {
@@ -104,6 +105,7 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 	const handleClose = () => {
 		handleCloseBoard('ready');
 		setLocalStorageItem('showCallouts', true);
+		removeLocalStorageItem('hideCallouts');
 		props.updateCalloutPanel('createOkr');
 	};
 	const handleCloseBoard = async (type: any) => {

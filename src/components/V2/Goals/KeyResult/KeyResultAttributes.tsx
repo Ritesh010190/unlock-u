@@ -43,7 +43,7 @@ import {
 } from '../../../../config/svg/MyGoalSvg';
 import AlertDialog from '../../../Common/Dialog';
 import { OKRCKEditor } from '../../../Common/OKRCKEditor';
-import { AddIconSvg, AspirationalIcon, DashIcon, OperationalIcon } from '../../../../config/svg/CommonSvg';
+import { AddIconSvg, AspirationalIcon, DashIcon, OperationalIcon, EditIcon } from '../../../../config/svg/CommonSvg';
 import { NumberFormatComponent } from '../../../Common/NumberFormat';
 import { CallOutTooltip } from '../../../OkrAction/CallOutTooltip';
 import { AssignContributors } from '../../../Common/assignment/AssignContributors';
@@ -129,7 +129,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		}
 		const { metricId } = keyAttribute;
 		const { metricMasters } = okrMasterData;
-		const selectedMetricId = metricId ? metricId : keyData?.metricId === 0 ? 5 : keyData?.metricId;
+		const selectedMetricId = metricId ? metricId : keyData?.metricId === 0 ? 0 : keyData?.metricId;
 		const selectedCurrencyId = keyAttribute?.currencyId ? keyAttribute.currencyId : keyData?.currencyId;
 		let selectedCurrencyDetail: any = {};
 		const selectedMetric =
@@ -192,9 +192,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 							item.Component = Icon[SvgIcon];
 							item.activeButton = '';
 							if (item.isDefault && keyData.metricId === Enums.ZERO && keyAttribute.metricId === Enums.ZERO) {
-								item.activeButton = Enums.ACTIVE;
-								item.isDisabled = true;
-								updateKeyAttrDetail('metricId', item.metricId);
+								//item.activeButton = Enums.ACTIVE;
+								//item.isDisabled = true;
+								//updateKeyAttrDetail('metricId', item.metricId);
 							}
 							return item;
 					  })
@@ -211,7 +211,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					const metricId =
 						modalProps && modalProps?.data && modalProps?.data?.metricId ? modalProps.data.metricId : { metricId: '' };
 					const { metricMasters } = okrMasterData;
-					const selectedMetricId = metricId ? metricId : keyData?.metricId === 0 ? 5 : keyData?.metricId;
+					const selectedMetricId = metricId ? metricId : keyData?.metricId === 0 ? 0 : keyData?.metricId;
 					const selectedCurrencyId = keyAttribute?.currencyId ? keyAttribute.currencyId : keyData?.currencyId;
 					let selectedCurrencyDetail: any = {};
 					const selectedMetric =
@@ -321,6 +321,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	 * @param data
 	 */
 	const handleMetric = (event: any, data: any) => {
+		if (krAttrDateError && krAttrDateError.type === 'krUnit') {
+			setKRAttrDateError({ error: '', helperText: '', type: '' });
+		}
 		try {
 			if (handleMetricValidation(contributorDetails)) {
 				setModalProps({
@@ -413,7 +416,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		if (metricId === item.metricId) {
 			return 'active';
 		} else if (metricId === Enums.ZERO && item.metricId === Enums.FIVE) {
-			return 'active';
+			//return 'active';
 		}
 
 		return item.activeButton;
@@ -982,7 +985,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										setKRAttrDateError({ error: '', helperText: '', type: '' });
 									}}
 									module='key-attribute'
-									type={'goal'}
+									type={!getLocalStorageItem('showCallouts') || getLocalStorageItem('hideCallouts') ? 'goal' : ''}
 								/>
 								<DatePicker
 									id={'kr-due-date'}
@@ -1034,7 +1037,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										setKRAttrDateError({ error: '', helperText: '', type: '' });
 									}}
 									module='key-attribute'
-									type={'goal'}
+									type={!getLocalStorageItem('showCallouts') || getLocalStorageItem('hideCallouts') ? 'goal' : ''}
 								/>
 							</Box>
 							<Box className='kr-measure-unit choose-metric-field'>
@@ -1080,6 +1083,11 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								) : (
 									<></>
 								)} */}
+								<Box>
+									{krAttrDateError.type === 'krUnit' && krAttrDateError?.error && (
+										<span className='error-metric'>{krAttrDateError?.helperText}</span>
+									)}
+								</Box>
 							</Box>
 							<Box className='kr-metrics-fileds'>
 								{Boolean(isNoUnitOrBoolean) && !Boolean(isBoolean) ? (
@@ -1188,48 +1196,75 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								<></>
 							) : (
 								<Typography component='div' ref={inputRefAssign} id='inputRefAssignContributor'>
-									<AssignContributors
-										updatePage={props.updatePage}
-										getOwnerTeamsData={props.getOwnerTeamsData}
-										globalSearchAPIWithTeam={props.globalSearchAPIWithTeam}
-										checkAlignStatus={props.checkAlignStatus}
-										keyData={keyData}
-										kr={goalDetail.kr}
-										okr={goalDetail && goalDetail.okr ? goalDetail.okr : objectiveDetail}
-										okrMasterData={okrMasterData}
-										durationCycleDetail={durationCycleDetail}
-										currentUser={currentUser}
-										keyAttribute={keyAttribute}
-										objectiveDetail={objectiveDetail}
-										year={year}
-										goalTypeId={goalTypeId}
-										isContributorOnly={goalDetail?.kr?.isContributorOnly}
-										actionType={goalDetail.actionType}
-										selectedMetricDetail={selectedMetricDetail}
-										objectiveStartDate={objectiveStartDate}
-										objectiveEndDate={objectiveEndDate}
-										updateKeyAttrDetail={updateKeyAttrDetail}
-										updateMetricDetails={updateMetricDetails} // addtarget
-										setIsContributorUpdated={setIsContributorUpdated}
-										deleteContributor={deleteContributor}
-										isNoUnitOrBoolean={isNoUnitOrBoolean}
-										isBoolean={isBoolean}
-										isStartValueUpdated={isStartValueUpdated}
-										isTargetValueUpdated={isTargetValueUpdated}
-										showAttributeDrawer={goalDetail.showAttributeDrawer}
-										contributorDetails={contributorDetails}
-										setContributorDetails={setContributorDetails}
-										setCallOut={setCallOut}
-										setAnchorElCallouts={setAnchorElCallouts}
-										initialCallout={initialCallout}
-										setShowAssignKrDateCallouts={setShowAssignKrDateCallouts}
-										showAssignKrDateCallouts={showAssignKrDateCallouts}
-										setShowAssignKrTargetCallouts={setShowAssignKrTargetCallouts}
-										showAssignKrTargetCallouts={showAssignKrTargetCallouts}
-										showAssignKrTitleCallouts={showAssignKrTitleCallouts}
-										setShowAssignKrTitleCallouts={setShowAssignKrTitleCallouts}
-										calloutsData={calloutsData}
-									/>
+									{selectedMetricDetail?.selectedMetric && selectedMetricDetail?.selectedMetric?.metricId ? (
+										<AssignContributors
+											updatePage={props.updatePage}
+											getOwnerTeamsData={props.getOwnerTeamsData}
+											globalSearchAPIWithTeam={props.globalSearchAPIWithTeam}
+											checkAlignStatus={props.checkAlignStatus}
+											keyData={keyData}
+											kr={goalDetail.kr}
+											okr={goalDetail && goalDetail.okr ? goalDetail.okr : objectiveDetail}
+											okrMasterData={okrMasterData}
+											durationCycleDetail={durationCycleDetail}
+											currentUser={currentUser}
+											keyAttribute={keyAttribute}
+											objectiveDetail={objectiveDetail}
+											year={year}
+											goalTypeId={goalTypeId}
+											isContributorOnly={goalDetail?.kr?.isContributorOnly}
+											actionType={goalDetail.actionType}
+											selectedMetricDetail={selectedMetricDetail}
+											objectiveStartDate={objectiveStartDate}
+											objectiveEndDate={objectiveEndDate}
+											updateKeyAttrDetail={updateKeyAttrDetail}
+											updateMetricDetails={updateMetricDetails} // addtarget
+											setIsContributorUpdated={setIsContributorUpdated}
+											deleteContributor={deleteContributor}
+											isNoUnitOrBoolean={isNoUnitOrBoolean}
+											isBoolean={isBoolean}
+											isStartValueUpdated={isStartValueUpdated}
+											isTargetValueUpdated={isTargetValueUpdated}
+											showAttributeDrawer={goalDetail.showAttributeDrawer}
+											contributorDetails={contributorDetails}
+											setContributorDetails={setContributorDetails}
+											setCallOut={setCallOut}
+											setAnchorElCallouts={setAnchorElCallouts}
+											initialCallout={initialCallout}
+											setShowAssignKrDateCallouts={setShowAssignKrDateCallouts}
+											showAssignKrDateCallouts={showAssignKrDateCallouts}
+											setShowAssignKrTargetCallouts={setShowAssignKrTargetCallouts}
+											showAssignKrTargetCallouts={showAssignKrTargetCallouts}
+											showAssignKrTitleCallouts={showAssignKrTitleCallouts}
+											setShowAssignKrTitleCallouts={setShowAssignKrTitleCallouts}
+											calloutsData={calloutsData}
+										/>
+									) : (
+										<Box className='kr-assign-contributor assignee-data'>
+											<Box className='assign-contributor-label'>
+												<Box display='flex' alignItems='center'>
+													<Fragment>
+														<OKRButton
+															className={`add-btn2 no-pointer  grey-out-section`}
+															icon={<AddIconSvg />}
+															color='primary'
+															disabled={false}
+														/>
+														<FormLabel component='legend'>{t('contributorsLabel')}</FormLabel>
+													</Fragment>
+												</Box>
+												<Box>
+													<OKRButton
+														className={`manage-contri-btn disabled no-pointer`}
+														disabled={true}
+														icon={<EditIcon />}
+														text={t('manageContributor')}
+													/>
+												</Box>
+											</Box>
+											<Box className='initial-contibutor-text grey-out-section'>{t('noMetricContributor')}</Box>
+										</Box>
+									)}
 								</Typography>
 							)}
 						</form>
