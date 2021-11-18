@@ -887,7 +887,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									error={(krAttrDateError.type === 'keyDescription' && krAttrDateError?.error) || ''}
 									helperText={(krAttrDateError.type === 'keyDescription' && krAttrDateError?.helperText) || ''}
 									rows={2}
-									placeholder={t('TypeKeyResultName')}
+									placeholder={t('KeyResultPlaceholderText')}
 									InputProps={{ 'aria-label': t('keyResult'), disableUnderline: true }}
 									inputRef={inputRefKrTitle}
 									//onBlur={callOutOwnerType}
@@ -906,7 +906,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										className={'text-editor'}
 										toolbarClassName={'text-editor-toolbar'}
 										editorClassName={'text-editor-textarea'}
-										placeholder={t('objectiveDescPlaceholder')}
+										placeholder={t('descriptionPlaceHolderForKrAttr')}
 										description={keyAttribute?.keyNotes ? keyAttribute?.keyNotes : keyData?.keyNotes || ''}
 										handleEditorChange={(value: any) => {
 											updateKeyAttrDetail(
@@ -948,7 +948,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											updateKeyAttrDetail('startDate', formatDate(new Date(date)));
 										}
 									}}
-									name={''}
+									name={'startDate'}
 									showLabel={false}
 									minDate={
 										new Date(
@@ -971,6 +971,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										setKRAttrDateError({ error: '', helperText: '', type: '' });
 									}}
 									module='key-attribute'
+									type={'goal'}
 								/>
 								<DatePicker
 									id={'kr-due-date'}
@@ -999,7 +1000,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											updateKeyAttrDetail('dueDate', formatDate(new Date(date)));
 										}
 									}}
-									name={''}
+									name={'dueDate'}
 									showLabel={true}
 									minDate={
 										new Date(
@@ -1022,12 +1023,14 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										setKRAttrDateError({ error: '', helperText: '', type: '' });
 									}}
 									module='key-attribute'
+									type={'goal'}
 								/>
 							</Box>
-							<Box className='kr-measure-unit'>
+							<Box className='kr-measure-unit choose-metric-field'>
 								<FormLabel component='legend' ref={porgressMeasureRef}>
 									{t('porgressMeasure')}
 								</FormLabel>
+								<Box className='choose-metric-msg'>{t('chooseMetricMessage')}</Box>
 								<Box display='flex'>
 									{metricData.map((item: any) => {
 										const { Component } = item;
@@ -1061,11 +1064,11 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										)}
 									</Popper>
 								</Box>
-								{selectedMetricDetail?.selectedMetric && selectedMetricDetail?.selectedMetric?.metricId === 5 ? (
+								{/* {selectedMetricDetail?.selectedMetric && selectedMetricDetail?.selectedMetric?.metricId === 5 ? (
 									<Box className='msg'>{t('trackingProgress')}</Box>
 								) : (
 									<></>
-								)}
+								)} */}
 							</Box>
 							<Box className='kr-metrics-fileds'>
 								{Boolean(isNoUnitOrBoolean) && !Boolean(isBoolean) ? (
