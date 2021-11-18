@@ -1064,18 +1064,22 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 														: item.isDisabled
 												}
 												title={
-													item.name === 'Percentage' ? (
-														t('percentageMetricText')
-													) : item.name === 'Numbers' ? (
-														t('numberMetricText')
-													) : item.name === 'Currency' ? (
-														t('currencyMetricText')
-													) : item.name === 'Boolean' ? (
-														t('booleanMetricText')
-													) : item.name === 'NoUnits' ? (
-														t('noUnitsMetricText')
+													!getLocalStorageItem('showCallouts') || getLocalStorageItem('hideCallouts') ? (
+														item.name === 'Percentage' ? (
+															t('percentageMetricText')
+														) : item.name === 'Numbers' ? (
+															t('numberMetricText')
+														) : item.name === 'Currency' ? (
+															t('currencyMetricText')
+														) : item.name === 'Boolean' ? (
+															t('booleanMetricText')
+														) : item.name === 'NoUnits' ? (
+															t('noUnitsMetricText')
+														) : (
+															<></>
+														)
 													) : (
-														<></>
+														''
 													)
 												}
 												tooltipClassName='tooltip-layout1'
