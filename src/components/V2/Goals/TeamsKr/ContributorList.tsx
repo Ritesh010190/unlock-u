@@ -33,7 +33,7 @@ import { OKRDrawer } from '../../../Common/OKRDrawer';
 import KeyboardBackspaceIcon from '@material-ui/icons/KeyboardBackspace';
 import { AvatarGroup } from '@material-ui/lab';
 import { OKRButton } from '../../../Common/OKRButton';
-import { getLocalStorageItem } from '../../../../services/StorageService';
+import { getLocalStorageItem, removeLocalStorageItem } from '../../../../services/StorageService';
 
 export const ContributorList: React.FC<any> = (props) => {
 	const {
@@ -224,6 +224,7 @@ export const ContributorList: React.FC<any> = (props) => {
 	const inputRefstartTargetOther: any = useRef();
 
 	useEffect(() => {
+		removeLocalStorageItem('hideCallouts');
 		setShowAssignKrTargetCallouts && setShowAssignKrTargetCallouts(false);
 		setAnchorElCallouts && setAnchorElCallouts(null);
 		setCallOut && setCallOut(initialCallout);
@@ -350,14 +351,30 @@ export const ContributorList: React.FC<any> = (props) => {
 																			{selectedUser && selectedUser?.teamName && (
 																				<Box className='teams-chips'>
 																					{selectedUser?.isExternal && (
-																						<Tooltip title={t('externalContributorTooltip')} arrow>
+																						<Tooltip
+																							title={
+																								!getLocalStorageItem('showCallouts') ||
+																								getLocalStorageItem('hideCallouts')
+																									? t('externalContributorTooltip')
+																									: ''
+																							}
+																							arrow
+																						>
 																							<span className='external-link'>
 																								{' '}
 																								<ExternalContributorIcon />{' '}
 																							</span>
 																						</Tooltip>
 																					)}
-																					<Tooltip title={selectedUser?.teamName} arrow>
+																					<Tooltip
+																						title={
+																							!getLocalStorageItem('showCallouts') ||
+																							getLocalStorageItem('hideCallouts')
+																								? selectedUser?.teamName
+																								: ''
+																						}
+																						arrow
+																					>
 																						<Chip
 																							className='chip'
 																							style={{
@@ -440,7 +457,12 @@ export const ContributorList: React.FC<any> = (props) => {
 																					<OKRButton
 																						className={'edit-btn'}
 																						icon={<EditIcon />}
-																						title={t('editLabel')}
+																						title={
+																							!getLocalStorageItem('showCallouts') ||
+																							getLocalStorageItem('hideCallouts')
+																								? t('editLabel')
+																								: ''
+																						}
 																						handleClick={(e) => {
 																							handleTarget(e, selectedUser);
 																						}}

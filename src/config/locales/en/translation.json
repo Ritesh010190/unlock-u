@@ -680,7 +680,7 @@
 	"pendingUserMessage": "It appears that the user is already present in this OKR's contributor list with the status being in pending state. You can always update it directly from the contributor list and resend the updated OKR.",
 	"unSavedItemAlertMessage": "All the particulars of the current OKR will be automatically saved as a draft in your home page. Would you want to discard this OKR?",
 	"createObjective": "Submit OKR",
-	"createAddAnother": "Submit and Add Another OKR",
+	"createAddAnother": "Submit & Add Another OKR",
 	"viewOkr": "View OKRs",
 	"nudgeTeam": "Nudge Team",
 	"nudgePerson": "Nudge",
@@ -831,5 +831,10 @@
 	"confirmMandatoryOkrField": "Please confirm the mandatory fields, by editing the attributes",
 	"successMessageForOkrCreation": "Objective and Key Result(s) created Successfully",
 	"saveAndClose": "Save & Close",
-	"behalfOwner": "You are creating OKRs on behalf of"
+	"behalfOwner": "You are creating OKRs on behalf of",
+	"percentageMetricText" : "Example: Increase code coverage from 35% to 50%",
+	"numberMetricText" : "Example: Review 15 customer requirements documents from Product Marketing",
+	"currencyMetricText" : "Example: Expand successfully into the APAC region by achieving $1,000,000 in New ARR",
+	"booleanMetricText" : "Example: Get sign off for the final budget from all leads (Achieved/Not Achieved)",
+	"noUnitsMetricText" : "Example: Review every department's budget proposals before mid-Q3"
 }
