@@ -45,6 +45,12 @@ export const TeamsOkr: React.FC<any> = (props) => {
 		nodeDetails.fullname = args.fullname;
 		nodeDetails.goalObjectiveId = 0;
 		nodeDetails.teamEmployees = [];
+		nodeDetails.teamEmployees = [];
+		nodeDetails.leaderDesignation = args.leaderDesignation;
+		nodeDetails.leaderFirstName = args.leaderFirstName;
+		nodeDetails.leaderImagePath = args.leaderImagePath;
+		nodeDetails.leaderLastName = args.leaderLastName;
+
 		selectedNode.push(nodeDetails);
 		setSelectedTeams(selectedNode);
 		setShowChips(true);
@@ -332,6 +338,27 @@ export const TeamsOkr: React.FC<any> = (props) => {
 							<span></span>
 						)}
 					</Box>
+
+
+					{selectedTeams[0].leaderImagePath ? (
+						<Avatar
+							className='avatar-default'
+							alt={`${selectedTeams[0].leaderFirstName} ${selectedTeams[0].leaderLastName}`}
+							src={selectedTeams[0].leaderImagePath}
+						/>
+					) : (
+						<Fragment>
+							<Avatar
+								style={{
+									backgroundColor: getRandomBackgroundColor(
+										selectedTeams[0].backGroundColorCode
+									),
+									color: getRandomColor(selectedTeams[0].colorCode),
+								}}
+							></Avatar>
+							<Typography>{selectedTeams[0].organisationName}</Typography>
+						</Fragment>
+					)}
 				</Box>
 			) : (
 				<span></span>

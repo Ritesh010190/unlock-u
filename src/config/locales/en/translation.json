@@ -829,5 +829,6 @@
 	"letsAssignIndContributorGuidedText":"Select contributors who can add value to this Key Result. Hit Next button to assign targets.",
 	"confirmMandatoryOkrField": "Please confirm the mandatory fields, by editing the attributes",
 	"successMessageForOkrCreation": "Objective and Key Result(s) created Successfully",
-	"saveAndClose": "Save & Close"
+	"saveAndClose": "Save & Close",
+	"behalfOwner": "You are creating OKRs on behalf of"
 }
