@@ -85,7 +85,19 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 		);
 	};
 	const checkMandatoryFieldforKR = () => {
-		return true;
+		return Boolean(objectiveDetail) &&  
+				Boolean(objectiveDetail.myGoalsDetails) &&
+				objectiveDetail.myGoalsDetails.length &&
+				objectiveDetail.myGoalsDetails.find((item: any) => {
+					if (item?.metricId === Enums.ONE || item?.metricId === Enums.TWO || item?.metricId === Enums.THREE) {
+						item.startValue = !item.startValue ? 0 : item.startValue;
+						item.targetValue = !item.targetValue ? 0 : item.targetValue;
+						if (item.startValue === item.targetValue) {
+							return false;
+						}
+					}
+					return item.keyDescription.length >= Enums.DEFAULT_TYPE_CHAR && item.metricId
+				});
 	};
 
 	const validateOkrData = (e: any, type: number) => {

@@ -220,6 +220,14 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 	};
 
 	const validateAddKRForm = (formData: any) => {
+		if (formData?.metricId === 0) {
+			setKRAttrDateError({
+				error: t('noMetricSelected'),
+				helperText: t('noMetricSelected'),
+				type: 'krUnit',
+			});
+			return false;
+		}
 		if (formData?.metricId === Enums.ONE || formData?.metricId === Enums.TWO || formData?.metricId === Enums.THREE) {
 			formData.startValue = !formData.startValue ? 0 : formData.startValue;
 			formData.targetValue = !formData.targetValue ? 0 : formData.targetValue;
@@ -409,7 +417,14 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 	};
 
 	const checkMandatoryFieldforKR = () => {
-		return true;
+		if (keyData?.metricId === Enums.ONE || keyData?.metricId === Enums.TWO || keyData?.metricId === Enums.THREE) {
+			keyData.startValue = !keyData.startValue ? 0 : keyData.startValue;
+			keyData.targetValue = !keyData.targetValue ? 0 : keyData.targetValue;
+			if (keyData.startValue === keyData.targetValue) {
+				return true;
+			}
+		}
+		return Boolean(keyData) &&  keyData.keyDescription.length >= Enums.DEFAULT_TYPE_CHAR && keyData.metricId;
 	};
 
 	return (
