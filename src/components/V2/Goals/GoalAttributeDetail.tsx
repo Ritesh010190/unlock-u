@@ -1477,7 +1477,13 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																		}}
 																		text={item.name}
 																		icon={item.goalTypeId === Enums.ONE ? <TeamIcon /> : <IndividualIcon />}
-																		title={item.goalTypeId === Enums.ONE ? t('teamsToggleBtn') : t('indvToggleBtn')}
+																		title={
+																			!getLocalStorageItem('showCallouts') || getLocalStorageItem('hideCallouts')
+																				? item.goalTypeId === Enums.ONE
+																					? t('teamsToggleBtn')
+																					: t('indvToggleBtn')
+																				: ''
+																		}
 																		disabled={
 																			!(
 																				!goalsAttribute?.goalObjectiveId ||
@@ -1773,7 +1779,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 										updateGoalStartDate(detail, false);
 									}
 								}}
-								type={'goal'}
+								type={!getLocalStorageItem('showCallouts') || getLocalStorageItem('hideCallouts') ? 'goal' : ''}
 							/>
 							<DatePicker
 								currentCycleEndDate={currentCycleEndDate}
@@ -1835,7 +1841,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 										updateGoalDueDate(detail.endOfMonthDate, false);
 									}
 								}}
-								type={'goal'}
+								type={!getLocalStorageItem('showCallouts') || getLocalStorageItem('hideCallouts') ? 'goal' : ''}
 							/>
 						</Box>
 						{!goalsAttribute.isPrivate && (

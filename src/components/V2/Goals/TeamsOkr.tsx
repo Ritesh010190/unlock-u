@@ -214,7 +214,14 @@ export const TeamsOkr: React.FC<any> = (props) => {
 								if (editEnabled) {
 									return (
 										<>
-											<Tooltip title={element.fullname} arrow>
+											<Tooltip
+												title={
+													!getLocalStorageItem('showCallouts') || getLocalStorageItem('hideCallouts')
+														? element.fullname
+														: ''
+												}
+												arrow
+											>
 												<Chip
 													label={element.fullname}
 													className={`selected-t1 assigned-${index} `}
@@ -323,7 +330,10 @@ export const TeamsOkr: React.FC<any> = (props) => {
 							</Menu>
 						}
 						{editEnabled && selectedTeams.length > 0 ? (
-							<Tooltip arrow title={'Edit'}>
+							<Tooltip
+								arrow
+								title={!getLocalStorageItem('showCallouts') || getLocalStorageItem('hideCallouts') ? 'Edit' : ''}
+							>
 								<span className='edit-tree' onClick={callTreeNodes}>
 									<EditTreeIcon />
 								</span>
