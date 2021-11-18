@@ -1504,7 +1504,9 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																			text={item.name}
 																			icon={item.goalTypeId === Enums.ONE ? <TeamIcon /> : <IndividualIcon />}
 																			title={
-																				!getLocalStorageItem('showCallouts') || getLocalStorageItem('hideCallouts')
+																				!getLocalStorageItem('showCallouts') ||
+																				getLocalStorageItem('hideCallouts') ||
+																				anchorElCallouts === null
 																					? item.goalTypeId === Enums.ONE
 																						? t('teamsToggleBtn')
 																						: t('indvToggleBtn')
@@ -1559,6 +1561,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 									setDeletedNodes={setDeletedNodes}
 									teamDetails={teamDetails}
 									setCallOut={setCallOut}
+									anchorElCallouts={anchorElCallouts}
 									setAnchorElCallouts={setAnchorElCallouts}
 									initialCallout={initialCallout}
 									otherTeams={otherTeams}
@@ -1870,7 +1873,13 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 										updateGoalStartDate(detail, false);
 									}
 								}}
-								type={!getLocalStorageItem('showCallouts') || getLocalStorageItem('hideCallouts') ? 'goal' : ''}
+								type={
+									!getLocalStorageItem('showCallouts') ||
+									getLocalStorageItem('hideCallouts') ||
+									anchorElCallouts === null
+										? 'goal'
+										: ''
+								}
 							/>
 							<DatePicker
 								currentCycleEndDate={currentCycleEndDate}
@@ -1932,7 +1941,13 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 										updateGoalDueDate(detail.endOfMonthDate, false);
 									}
 								}}
-								type={!getLocalStorageItem('showCallouts') || getLocalStorageItem('hideCallouts') ? 'goal' : ''}
+								type={
+									!getLocalStorageItem('showCallouts') ||
+									getLocalStorageItem('hideCallouts') ||
+									anchorElCallouts === null
+										? 'goal'
+										: ''
+								}
 							/>
 						</Box>
 						{!goalsAttribute.isPrivate && (
