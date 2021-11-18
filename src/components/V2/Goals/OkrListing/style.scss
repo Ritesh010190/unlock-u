@@ -2770,6 +2770,23 @@ span.text-name {
 	line-height: 1.66;
 	position: absolute;
 }
+.grey-out-section{
+	opacity:0.5;
+}
+.initial-contibutor-text{
+	font-size:14px;
+	font-weight: 500;
+}
+.error-metric {
+	display: block;
+	color: #f44336;
+	margin: 0;
+	font-size: 0.75rem;
+	margin-top: 3px;
+	text-align: left;
+	font-weight: 400;
+	line-height: 1.66;
+}
 .teamPopover {
 	.teams-data {
 		.tree-view-popover {

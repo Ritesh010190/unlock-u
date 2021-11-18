@@ -632,6 +632,7 @@
 	"goalAttributeText": "Objective Attributes",
 	"giveNameGoalAttributeText": "Hey, lets give a name to your Objective",
 	"KrAttributeText": "Key Result Attributes",
+	"KeyResultPlaceholderText": "Hey, lets give a name to your Key Result...",
 	"letsAssignContributor": "Let’s Assign Contributor(s)",
 	"okrDeleteHoverText": "Delete Objective",
 	"deleteObjective": "Delete",
@@ -688,6 +689,7 @@
 	"resetTeamsOkrAlertMessage": "Your action will reset progress and assigned contributor(s) of the Objective. Are you sure you want to proceed?",
 	"assignBtn": "Assign",
 	"trackingProgress": "Your key result will not display a metric for tracking progress.",
+	"chooseMetricMessage": "Choose a metric based on which you and your contributors will measure the OKR progress",
 	"noTeamFound": "No teams found!",
 	"alignmentMap": "Alignment Map",
 	"selectContrib": "User should have atleast one contributor.",
@@ -807,7 +809,8 @@
 	"krDuedateTooltip": "You can change the due date of your Key Result, this comes by default from the Objective.",
 	"okrHoverText": "Add your objective details (dates, virtual links....etc.) here",
 	"krHoverText": "Add your key result details  (metrics, contributors....etc.) here",
-	"descriptionPlaceHolderForObjAttr": "You can detail out your Objective and even add reference links, for your contributors to take a look at.",
+	"descriptionPlaceHolderForObjAttr": "You can detail out your Objective and even add reference links, for your contributors to take a look at...",
+	"descriptionPlaceHolderForKrAttr": "You can detail out your Key Result and even add reference links, for your contributors to take a look at...",
 	"teamsToggleBtn": "OKR will be owned by you & created for your team, but you can also seek help from others by adding contributors",
 	"indvToggleBtn": "OKR will be owned by you but you can also seek help from others by adding contributors",
 	"objectiveTypeError": "Please select objective type",
@@ -823,8 +826,10 @@
 	"assignKrTargetGuidedText": "Let's start with the first one. Assign a target by clicking on “+ Target”",
 	"showContributors": "Simply manage all your contributors under this tab.",
 	"indvContributors": "Pheww! Almost done. You can assign this key result as standalone or with parent objective you created. You can make small edits here before you hit assign.",
+	"noMetricContributor": "This option will be enabled once you select the Metric type",
 	"letsAssignIndContributorGuidedText":"Select contributors who can add value to this Key Result. Hit Next button to assign targets.",
 	"confirmMandatoryOkrField": "Please confirm the mandatory fields, by editing the attributes",
 	"successMessageForOkrCreation": "Objective and Key Result(s) created Successfully",
-	"saveAndClose": "Save & Close"
+	"saveAndClose": "Save & Close",
+	"behalfOwner": "You are creating OKRs on behalf of"
 }
