@@ -317,7 +317,11 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 	//black tooltip for seeting icon
 	useEffect(() => {
 		//Callout for Setting OKR Icon
-		if (!getLocalStorageItem('showCallouts')) {
+		if (
+			(!getLocalStorageItem('showCallouts') || getLocalStorageItem('hideCallouts')) &&
+			Boolean(objectiveDetail) &&
+			objectiveDetail.objectiveName.length >= 1
+		) {
 			if (Boolean(objectiveDetail) && objectiveDetail.objectiveName.length >= 1) {
 				setShowCallouts(true);
 				setAnchorElCallouts(inputRefOkrSetting.current);
