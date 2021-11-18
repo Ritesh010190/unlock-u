@@ -424,7 +424,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 				return true;
 			}
 		}
-		return Boolean(keyData) &&  keyData.keyDescription.length >= Enums.DEFAULT_TYPE_CHAR && keyData.metricId;
+		return Boolean(keyData) && keyData.keyDescription.length >= Enums.DEFAULT_TYPE_CHAR && keyData.metricId;
 	};
 
 	return (
