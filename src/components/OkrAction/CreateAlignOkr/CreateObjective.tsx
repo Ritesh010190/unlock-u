@@ -497,7 +497,20 @@ export const CreateObjective: React.FC<any> = (props) => {
 							teamMembersCount: goalsAttribute.teamMembersCount
 								? goalsAttribute.teamMembersCount
 								: objectiveDetail.teamMembersCount,
-							owner: goalsAttribute.owner ? goalsAttribute.owner : objectiveDetail.owner,
+							owner:
+								goalsAttribute.goalTypeId === 2
+									? goalsAttribute.owner
+										? goalsAttribute.owner
+										: objectiveDetail.owner
+									: goalsAttribute.teamOkrRequests[0]?.isMyTeam
+									? goalsAttribute.owner
+										? goalsAttribute.owner
+										: objectiveDetail.owner
+									: goalsAttribute.teamOkrRequests[0].organisationHead,
+
+							// (goalsAttribute.teamOkrRequests[0]?.isMyTeam)
+							// 	? (goalsAttribute.owner ? goalsAttribute.owner : objectiveDetail.owner)
+							// 	: goalsAttribute.teamOkrRequests[0].organisationHead,//goalsAttribute.owner ? goalsAttribute.owner : objectiveDetail.owner,
 							ownerDesignation: goalsAttribute.ownerDesignation
 								? goalsAttribute.ownerDesignation
 								: objectiveDetail.ownerDesignation,

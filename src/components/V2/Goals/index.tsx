@@ -604,10 +604,10 @@ export const Goals: React.FC<any> = (props) => {
 
 	const setDefaultData = (data: any, masterData: any, type: number) => {
 		const { goalTypes, goalStatus } = okrMasterData;
-		if (data.goalTypeId === Enums.ZERO) {
-			const { goalTypeId } = goalTypes.find((item: any) => item.isDefault);
-			data.goalTypeId = goalTypeId;
-		}
+		// if (data.goalTypeId === Enums.ZERO) {
+		// 	const { goalTypeId } = goalTypes.find((item: any) => item.isDefault);
+		// 	data.goalTypeId = goalTypeId;
+		// }
 		if (data.goalStatusId === Enums.ZERO) {
 			const { goalStatusId } = goalStatus.find((item: any) => item.isDefault);
 			data.goalStatusId = goalStatusId;
