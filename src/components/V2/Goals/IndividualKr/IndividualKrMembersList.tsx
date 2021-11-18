@@ -82,8 +82,8 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 			teamName: childData.organisationName,
 			teambackGroundColorCode: childData.backGroundColorCode,
 			teamcolorCode: childData.colorCode,
-			startValue: 0,
-			targetValue: 0,
+			startValue: keyAttribute.startValue,
+			targetValue: keyAttribute.targetValue,
 		};
 	};
 	const removeChild = (user: any) => {
