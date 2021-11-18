@@ -91,6 +91,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
 	const [modalPropsOKR, setModalPropsOKR] = useState<any>({ open: false, type: '', message: '' });
 	const loginUserAvatar = getUserDetails();
+	const [finalSubmitted, setFinalSubmitted] = useState<boolean>(false);
 
 	useEffect(() => {
 		const { saved } = goalDetail;
@@ -115,6 +116,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	);
 
 	const addNewKeyResult = (e: any, okr: any) => {
+		setFinalSubmitted(false);
 		handleUserClickOnCard(e);
 		setIsAddClicked(true);
 		setNewKeyList([
@@ -180,15 +182,20 @@ export const ObjectiveList: React.FC<any> = (props) => {
 
 	const checkNewKrChanges = (event: any, okr: any, saveType: number) => {
 		if (newKeyList && newKeyList.length > 0) {
+			setFinalSubmitted(true);
 			let isError: boolean = false;
 			if (okr.myGoalsDetails && okr.myGoalsDetails.length > 0) {
 				isError = false;
 			} else if (newKeyList.find((ele: any) => ele.keyDescription === '' || ele.keyDescription?.trim() === '')) {
 				isError = true;
 			}
+			let isInvalid = false;
+			if (newKeyList.find((ele: any) => !checkMandatoryFieldforKR(ele) && (ele.keyDescription !== '' && ele.keyDescription?.trim() !== ''))) {
+				isInvalid = true;
+			}
 			if (isError === true) {
 				showApiMsgs(t('Please enter Key Result description'), 'error');
-			} else {
+			} else if(!isInvalid){
 				let newKeyListFiltered = newKeyList.filter((keyL: any) => keyL.keyDescription?.trim() !== '');
 				const newList =
 					newKeyListFiltered && newKeyListFiltered.length > 0
@@ -503,6 +510,18 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
 		}
 	};
+
+	const checkMandatoryFieldforKR = (krData:any) => {
+		console.log(krData, krData.metricId)
+		if (krData?.metricId === Enums.ONE || krData?.metricId === Enums.TWO || krData?.metricId === Enums.THREE) {
+			krData.startValue = !krData.startValue ? 0 : krData.startValue;
+			krData.targetValue = !krData.targetValue ? 0 : krData.targetValue;
+			if (krData.startValue === krData.targetValue) {
+				return true;
+			}
+		}
+		return Boolean(krData) && krData.keyDescription.length >= Enums.DEFAULT_TYPE_CHAR && krData.metricId;
+	}
 
 	return (
 		<Fragment>
@@ -1161,7 +1180,11 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															<Box className='okr-field-actions'>
 																<OKRButton
 																	title={t('KrAttributeText')}
-																	className='settings-btn'
+																	className={
+																		!checkMandatoryFieldforKR(item) && finalSubmitted
+																			? 'settings-btn settings-btn-error'
+																			: 'settings-btn'
+																	}
 																	handleClick={(e: any) => {
 																		props.updateCalloutPanel && props.updateCalloutPanel('');
 																		setTimeout(() => {

@@ -3818,3 +3818,21 @@ body .MuiPopover-root{
 	color:#000;
 	}
 }
+.add-kr-textfield{
+.okr-field-actions{
+	.MuiButton-text.settings-btn-error {
+	color: $backgroundColor6;
+	.icon {
+		@include animation(rotation 2s linear infinite);
+		//animation-iteration-count: infinite;
+		margin-right: 5px;
+		svg {
+			margin-right: 0px;
+			path {
+				fill: $backgroundColor6;
+			}
+		}
+	}
+}
+}
+}
