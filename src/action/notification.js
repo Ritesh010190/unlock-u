@@ -73,15 +73,18 @@ const fetchNotificationFailed = (error) => ({
 });
 
 export const fetchNotification = (data) => {
-	return (dispatch) => {
-		dispatch(fetchNotificationPending());
-		return fetchNotificationAPI(data)
-			.then((response) => {
-				dispatch(fetchNotificationCompleted(response.data));
-			})
-			.catch((error) => {
-				dispatch(fetchNotificationFailed(error));
-			});
+	// return (dispatch) => {
+	// 	dispatch(fetchNotificationPending());
+	// 	return fetchNotificationAPI(data)
+	// 		.then((response) => {
+	// 			dispatch(fetchNotificationCompleted(response.data));
+	// 		})
+	// 		.catch((error) => {
+	// 			dispatch(fetchNotificationFailed(error));
+	// 		});
+	// };
+	return () => {
+		return fetchNotificationAPI(data);
 	};
 };
 
@@ -97,15 +100,18 @@ const fetchNotificationForAdminFailed = (error) => ({
 	error,
 });
 export const fetchNotificationForAdmin = (data) => {
-	return (dispatch) => {
-		dispatch(fetchNotificationForAdminPending());
-		return fetchNotificationForAdminAPI(data)
-			.then((response) => {
-				dispatch(fetchNotificationForAdminCompleted(response.data));
-			})
-			.catch((error) => {
-				dispatch(fetchNotificationForAdminFailed(error));
-			});
+	// return (dispatch) => {
+	// 	dispatch(fetchNotificationForAdminPending());
+	// 	return fetchNotificationForAdminAPI(data)
+	// 		.then((response) => {
+	// 			dispatch(fetchNotificationForAdminCompleted(response.data));
+	// 		})
+	// 		.catch((error) => {
+	// 			dispatch(fetchNotificationForAdminFailed(error));
+	// 		});
+	// };
+	return () => {
+		return fetchNotificationForAdminAPI(data);
 	};
 };
 

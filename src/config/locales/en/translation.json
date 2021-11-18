@@ -831,5 +831,10 @@
 	"confirmMandatoryOkrField": "Please confirm the mandatory fields, by editing the attributes",
 	"successMessageForOkrCreation": "Objective and Key Result(s) created Successfully",
 	"saveAndClose": "Save & Close",
-	"behalfOwner": "You are creating OKRs on behalf of"
+	"behalfOwner": "You are creating OKRs on behalf of",
+	"percentageMetricText" : "Example: Increase code coverage from 35% to 50%",
+	"numberMetricText" : "Example: Review 15 customer requirements documents from Product Marketing",
+	"currencyMetricText" : "Example: Expand successfully into the APAC region by achieving $1,000,000 in New ARR",
+	"booleanMetricText" : "Example: Get sign off for the final budget from all leads (Achieved/Not Achieved)",
+	"noUnitsMetricText" : "Example: Review every department's budget proposals before mid-Q3"
 }

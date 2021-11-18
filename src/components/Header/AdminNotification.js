@@ -27,6 +27,7 @@ import { ORGANIZATIONS } from '../../config/app-url';
 import { useHistory } from 'react-router-dom';
 import { AnimatedIcon } from '../Common/AnimatedIcon';
 import NotificationImage from '../../images/notification.svg';
+import { Enums } from '../../config/enums';
 
 function NotificationTabPanel(props) {
 	const { children, value, index, ...other } = props;
@@ -89,11 +90,30 @@ export default function AdminNotification(props) {
 		}
 	}, [deleteNotificationSuccess]);
 
+	const [pageIndex, setPageIndex] = useState(1);
+	const [pageSize, setPageSize] = useState(10);
+	const [notificationData, setNotificationData] = useState([]);
+	const [alertData, setAlertData] = useState([]);
 	/** fetch notification */
-	const fetchAdminNotifications = () => {
+	const fetchAdminNotifications = async () => {
 		if (userDetail && userDetail.employeeId) {
-			const data = `employeeId=${userDetail.employeeId}`;
-			props.fetchNotificationForAdmin(data);
+			const response = await props.fetchNotificationForAdmin(
+				`EmployeeId=${userDetail.employeeId}&NotificationType=1&pageIndex=${pageIndex}&pageSize=${pageSize}`
+			);
+			if (response.data.status === Enums.STATUS_SUCCESS) {
+				setNotificationData(response?.data?.entity.records);
+			}
+		}
+	};
+
+	const fetchAdminAlerts = async () => {
+		if (userDetail && userDetail.employeeId) {
+			const response = await props.fetchNotificationForAdmin(
+				`EmployeeId=${userDetail.employeeId}&NotificationType=2&pageIndex=${pageIndex}&pageSize=${pageSize}`
+			);
+			if (response.data.status === Enums.STATUS_SUCCESS) {
+				setAlertData(response?.data?.entity.records);
+			}
 		}
 	};
 
@@ -266,17 +286,33 @@ export default function AdminNotification(props) {
 				{
 					<div className='notification-tabs-area'>
 						<Tabs value={value} onChange={handleTabChange} aria-label={t('NotificationTabsAriaLabel')}>
-							<Tab label={getNotificationTab(0, 'Notifications')} {...a11yProps(0)} />
-							<Tab label={getNotificationTab(1, 'Alerts')} {...a11yProps(1)} onClick={(e) => readAlerts(e)} />
+							<Tab
+								label={getNotificationTab(0, 'Notifications')}
+								{...a11yProps(0)}
+								onClick={() => {
+									setPageIndex(1);
+									setPageSize(10);
+									fetchAdminNotifications();
+								}}
+							/>
+							<Tab
+								label={getNotificationTab(1, 'Alerts')}
+								{...a11yProps(1)}
+								onClick={(e) => {
+									setPageIndex(1);
+									setPageSize(10);
+									fetchAdminAlerts();
+									readAlerts(e);
+								}}
+							/>
 						</Tabs>
 						<NotificationTabPanel value={value} index={0}>
 							<List autoFocusItem={openNotification} id='menu-list-grow'>
 								{props?.listNotificationForAdminResult?.getMessage && (
 									<Typography className='unread-message-count'>{getUnreadCount(0)}</Typography>
 								)}
-								{props?.listNotificationForAdminResult?.getMessage &&
-								props?.listNotificationForAdminResult?.getMessage?.length > 0 ? (
-									props.listNotificationForAdminResult.getMessage.map((item) => (
+								{notificationData && notificationData.length > 0 ? (
+									notificationData.map((item) => (
 										<ListItem
 											key={item.id}
 											style={{ cursor: 'pointer' }}
@@ -310,9 +346,8 @@ export default function AdminNotification(props) {
 								{props?.listNotificationForAdminResult?.getSystem && (
 									<Typography className='unread-message-count'>{getUnreadCount(1)}</Typography>
 								)}
-								{props?.listNotificationForAdminResult?.getSystem &&
-								props?.listNotificationForAdminResult?.getSystem?.length > 0 ? (
-									props.listNotificationForAdminResult.getSystem.map((item) => (
+								{alertData && alertData.length > 0 ? (
+									alertData.map((item) => (
 										<ListItem key={item.id} className={item.isRead === false ? 'unread-message' : ''}>
 											<Avatar>!</Avatar>
 											<ListItemText
