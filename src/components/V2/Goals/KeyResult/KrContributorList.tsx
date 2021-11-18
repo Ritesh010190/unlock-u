@@ -342,10 +342,16 @@ export const KrContributorList: React.FC<any> = (props) => {
 								</Typography>
 							</ListItem>
 							<ListItem className='user-col4'>
-								<Typography variant='body2' className=''>
-									{t('acceptance')}
+								<Typography
+									variant='body2'
+									className={sortingColumn === 'krStatusName' ? `sortTitle ${sortOrder}` : 'sortTitle asc'}
+									onClick={(e) => sortContributorsList(e, 'krStatusName')}
+								>
+									<span className='sortable-label'>
+										<span className='txt-wrap'>{t('acceptance')}</span> <SortIcon />
+									</span>
 								</Typography>
-								<OKRButton className='kebab-icon' icon={<KebabIcon />} handleClick={handleToggle} />
+								{/* <OKRButton className='kebab-icon' icon={<KebabIcon />} handleClick={handleToggle} />
 								<OKRPopper
 									{...props}
 									openPopper={openPopper}
@@ -354,7 +360,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 									setAnchorEl={setAnchorEl}
 									popperClassName='popper-menu-list acceptance-menu-list'
 									children={getStatusList()}
-								/>
+								/> */}
 							</ListItem>
 						</List>
 					</Box>
