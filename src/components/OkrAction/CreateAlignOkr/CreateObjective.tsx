@@ -313,7 +313,8 @@ export const CreateObjective: React.FC<any> = (props) => {
 			(goalPrev.objectiveDescription && goalNew.objectiveDescription !== goalPrev.objectiveDescription) ||
 			goalNew.objectiveName !== goalPrev.objectiveName ||
 			goalNew.isPrivate !== goalPrev?.isPrivate ||
-			(goalPrev?.owner && goalNew.owner !== goalPrev?.owner) || (goalPrev?.goalNatureId && goalNew.goalNatureId !== goalPrev?.goalNatureId);
+			(goalPrev?.owner && goalNew.owner !== goalPrev?.owner) ||
+			(goalPrev?.goalNatureId && goalNew.goalNatureId !== goalPrev?.goalNatureId);
 
 		if (!isUpdated) {
 			if (isPopup === true) {

@@ -338,27 +338,6 @@ export const TeamsOkr: React.FC<any> = (props) => {
 							<span></span>
 						)}
 					</Box>
-
-
-					{selectedTeams[0].leaderImagePath ? (
-						<Avatar
-							className='avatar-default'
-							alt={`${selectedTeams[0].leaderFirstName} ${selectedTeams[0].leaderLastName}`}
-							src={selectedTeams[0].leaderImagePath}
-						/>
-					) : (
-						<Fragment>
-							<Avatar
-								style={{
-									backgroundColor: getRandomBackgroundColor(
-										selectedTeams[0].backGroundColorCode
-									),
-									color: getRandomColor(selectedTeams[0].colorCode),
-								}}
-							></Avatar>
-							<Typography>{selectedTeams[0].organisationName}</Typography>
-						</Fragment>
-					)}
 				</Box>
 			) : (
 				<span></span>
