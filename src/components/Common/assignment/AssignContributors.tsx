@@ -1,5 +1,5 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { Box, FormLabel, ButtonGroup, Typography, TextField } from '@material-ui/core';
+import { Box, FormLabel, ButtonGroup, Typography, TextField, FormControl } from '@material-ui/core';
 import { OKRButton } from '../OKRButton';
 import { useTranslation } from 'react-i18next';
 import { AddIconSvg, EditIcon } from '../../../config/svg/CommonSvg';
@@ -816,9 +816,9 @@ export const AssignContributors: React.FC<any> = (props) => {
 						/>
 					</Box>
 					{goalTypeId === 2 && actionType !== 'editKR' && (
-						<Box className='kr-field-row' display='flex' alignItems='center' justifyContent='space-between'>
+						<FormControl fullWidth>
 							<TextField
-								className='kr-text-field'
+								className='assign-contributor-message'
 								defaultValue={contributorDetails[0]?.krAssignerMessage}
 								onChange={(event: any) => {
 									const { value } = event.target;
@@ -829,7 +829,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 								label={t('addMessage')}
 								InputProps={{ 'aria-label': t('addMessage'), disableUnderline: true }}
 							/>
-						</Box>
+						</FormControl>
 					)}
 				</Box>
 			) : (
