@@ -573,6 +573,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		}
 		if (goalsAttribute && goalsAttribute.goalTypeId) {
 			setCurrentGoalId(goalsAttribute.goalTypeId);
+			setGaolAttrDateError({});
 			if (goalsAttribute.goalTypeId === 1) {
 				if (!apiCalled) {
 					if (
@@ -1471,54 +1472,30 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																color='primary'
 															>
 																{goalTypes.map((item: any) =>
-																	!(
-																		!goalsAttribute?.goalObjectiveId ||
-																		(goalsAttribute.createdBy === loggedInUserDetail.employeeId &&
-																			!goalsAttribute.importedId)
-																	) ? (
-																		<OKRButton
-																			className={`teams-btn assign-${item?.name?.toLowerCase()} ${
-																				item.goalTypeId === currentGoalId ? 'active' : ''
-																			}`}
-																			handleClick={(event: any) => {
-																				onHandleAssignmentTypeClick(event, item);
-																			}}
-																			text={item.name}
-																			icon={item.goalTypeId === Enums.ONE ? <TeamIcon /> : <IndividualIcon />}
-																			disabled={true}
-																		/>
-																	) : (item.goalTypeId === Enums.ONE && goalsAttribute.isPrivate) ||
-																	  (loggedInUserDetail.isTeamLeader === false &&
-																			// goalsAttribute.isCoach !== true &&
-																			item.goalTypeId === Enums.ONE) ? (
-																		// || (goalsAttribute.isCoach === true && item.goalTypeId === Enums.TWO)
-																		''
-																	) : (
-																		<OKRButton
-																			className={`teams-btn assign-${item?.name?.toLowerCase()} ${
-																				item.goalTypeId === currentGoalId ? 'active' : ''
-																			}`}
-																			handleClick={(event: any) => {
-																				onHandleAssignmentTypeClick(event, item);
-																			}}
-																			text={item.name}
-																			icon={item.goalTypeId === Enums.ONE ? <TeamIcon /> : <IndividualIcon />}
-																			title={
-																				!getLocalStorageItem('showCallouts') || getLocalStorageItem('hideCallouts')
-																					? item.goalTypeId === Enums.ONE
-																						? t('teamsToggleBtn')
-																						: t('indvToggleBtn')
-																					: ''
-																			}
-																			disabled={
-																				!(
-																					!goalsAttribute?.goalObjectiveId ||
-																					(goalsAttribute.createdBy === loggedInUserDetail.employeeId &&
-																						!goalsAttribute.importedId)
-																				)
-																			}
-																		/>
-																	)
+																	<OKRButton
+																		className={`teams-btn assign-${item?.name?.toLowerCase()} ${
+																			item.goalTypeId === currentGoalId ? 'active' : ''
+																		}`}
+																		handleClick={(event: any) => {
+																			onHandleAssignmentTypeClick(event, item);
+																		}}
+																		text={item.name}
+																		icon={item.goalTypeId === Enums.ONE ? <TeamIcon /> : <IndividualIcon />}
+																		title={
+																			!getLocalStorageItem('showCallouts') || getLocalStorageItem('hideCallouts')
+																				? item.goalTypeId === Enums.ONE
+																					? t('teamsToggleBtn')
+																					: t('indvToggleBtn')
+																				: ''
+																		}
+																		disabled={
+																			!(
+																				!goalsAttribute?.goalObjectiveId ||
+																				(goalsAttribute.createdBy === loggedInUserDetail.employeeId &&
+																					!goalsAttribute.importedId)
+																			)
+																		}
+																	/>
 																)}
 															</ButtonGroup>
 															{goalAttrDateError.type === 'objectiveTypeError' && (
