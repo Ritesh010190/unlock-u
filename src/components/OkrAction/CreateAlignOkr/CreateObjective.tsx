@@ -437,7 +437,9 @@ export const CreateObjective: React.FC<any> = (props) => {
 						}
 
 						if (goalsAttribute.goalTypeId === 1) {
-							data.owner = (goalsAttribute?.teamOkrRequests[0].isMyTeam) ? goalsAttribute.owner : goalsAttribute?.teamOkrRequests[0].organisationHead
+							data.owner = goalsAttribute?.teamOkrRequests[0].isMyTeam
+								? goalsAttribute.owner
+								: goalsAttribute?.teamOkrRequests[0].organisationHead;
 						}
 						const response = await props.updateGoalAttributes(data);
 						if (response && response.data && response.data.status === 200) {
