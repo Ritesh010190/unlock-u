@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { clearLocalStorage, getLocalStorageItem, setLocalStorageItem } from '../services/StorageService';
 import store from '../store/configureStore';
-import { fetchNotification, fetchNotificationForAdmin } from '../action/notification';
+import { userUnreadNotification, adminUnreadNotification } from '../action/notification';
 import jwtDecode from 'jwt-decode';
 import { loginRequest, msalConfig } from '../config/azureAuthConfig';
 import { PublicClientApplication } from '@azure/msal-browser';
@@ -35,14 +35,14 @@ axios.interceptors.request.use((req) => {
 		userDetail &&
 		((req && req.method === 'post') || req.method === 'put' || req.method === 'delete')
 	) {
-		setTimeout(() => {
-			const data = `employeeId=${userDetail.employeeId}`;
-			if (getLocalStorageItem('LoginAs') === 'admin') {
-				store.dispatch(fetchNotificationForAdmin(data));
-			} else {
-				store.dispatch(fetchNotification(data));
-			}
-		}, 2000);
+		// setTimeout(() => {
+		// 	const data = `EmployeeId=${userDetail.employeeId}`;
+		// 	if (getLocalStorageItem('LoginAs') === 'admin') {
+		// 		store.dispatch(adminUnreadNotification(data));
+		// 	} else {
+		// 		store.dispatch(userUnreadNotification(data));
+		// 	}
+		// }, 2000);
 	}
 	return req;
 });

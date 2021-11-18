@@ -118,8 +118,8 @@ export default function Notification(props) {
 	/** fetch notification */
 	const fetchNotifications = () => {
 		if (userDetail && userDetail.employeeId) {
-			const data = `employeeId=${userDetail.employeeId}`;
-			props.fetchNotification(data);
+			// const data = `EmployeeId=${userDetail.employeeId}`;
+			// props.userUnreadNotification(data);
 
 			setTimeout(() => {
 				redirectToUrl();
