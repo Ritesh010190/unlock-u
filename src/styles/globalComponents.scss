@@ -624,6 +624,20 @@
 								box-shadow: none;
 							}
 						}
+						&.choose-metric-field{
+							.MuiFormLabel-root{
+								padding-bottom: 0.15em;
+							}
+							.choose-metric-msg{
+								max-width: 400px;
+								font-style: italic;
+								font-weight: 500;
+								font-size: 14px;
+								line-height: 18px;
+								color: $color9Light4;
+								margin-bottom: 0.3125em;
+							}
+						}
 					}
 					> .kr-metrics-fileds {
 						padding-bottom: 0;
@@ -1909,7 +1923,9 @@
 	margin-left: -2.5em;
 	margin-top: 0.5em;
 	@include animation(fade-in 0.8s);
-
+	&.assignContributorTooltip {
+		z-index: 9999;
+	}
 	&.create-title-guidedtext {
 		margin-left: -1.5625em;
 	}
@@ -2294,9 +2310,25 @@
 		color: $color9Light4;
 		font-weight: $fontWeightBold;
 		font-size: $textSize4;
-		line-height: 1.5;
+		line-height: 1.6;
 		border-radius: 1em;
 		letter-spacing: 0.1px;
+	}
+	.kr-nature-type{
+		padding: 0 0.375em;
+		margin-bottom: 0.375em;
+		@include flex;
+		align-items: center;
+		background-color: $backgroundColor14;
+		@include border-radius(3px);
+		.MuiTypography-body1{
+			color: $color9;
+		}
+		svg{
+			width: 12px;
+			height: 12px;
+			margin-right: 5px;
+		}
 	}
 }
 body {

@@ -3,23 +3,14 @@ import { Box, ClickAwayListener, Grow, Popper, Typography } from '@material-ui/c
 import { CancelIcon } from '../../config/svg/Action';
 import { OKRButton } from '../Common/OKRButton';
 import { WavingHandIcon } from '../../config/svg/CommonSvg';
-import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
+import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 
 export const CallOutTooltip: React.FC<any> = (props) => {
-	const {
-		open,
-		iconForText,
-		handlePrev,
-		handleNext,
-		showPrevious = false,
-		showNext = false,
-		showDone = false,
-		//tooltipIcon = '',
-	} = props;
+	const { open, iconForText, handlePrev, handleNext, showPrevious = false, showNext = false, showDone = false } = props;
 	const handleClose = () => {
 		props.setAnchorEl(null);
 		props.setCallOut({ open: false, text: '' });
-		removeLocalStorageItem('showCallouts');
+		setLocalStorageItem('hideCallouts', true);
 	};
 	const clickAwayhandleClose = () => {
 		if (!getLocalStorageItem('showCallouts')) {

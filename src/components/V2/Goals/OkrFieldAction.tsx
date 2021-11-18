@@ -47,6 +47,7 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 						}
 						showGoalAndKrAttribute(e, okr, kr, type);
 						removeLocalStorageItem('showCallouts');
+						removeLocalStorageItem('hideCallouts');
 					}}
 				/>
 			)}

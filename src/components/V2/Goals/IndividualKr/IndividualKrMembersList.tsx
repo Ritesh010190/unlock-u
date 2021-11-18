@@ -138,21 +138,16 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 	//callouts
 	const letsAssignContributorTitle: any = useRef();
 	useEffect(() => {
-		if (
-			completeOrgData != null &&
-			completeOrgData.length > 0 &&
-			getLocalStorageItem('showCallouts') &&
-			letsAssignContributorTitle
-		) {
+		if (open && getLocalStorageItem('showCallouts')) {
 			setTimeout(() => {
 				setAnchorElCallouts && setAnchorElCallouts(letsAssignContributorTitle.current);
-				setCallOut && setCallOut(calloutsData[5]);
+				setCallOut && setCallOut(calloutsData[11]);
 			}, 800);
 		} else {
 			setAnchorElCallouts && setAnchorElCallouts(null);
 			setCallOut && setCallOut(initialCallout);
 		}
-	}, [completeOrgData]);
+	}, [open]);
 	return (
 		<Fragment>
 			<OKRDrawer
@@ -161,7 +156,7 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 				headerTitle={t('letsAssignContributor')}
 				children={
 					<Box className='okr-drawer-content'>
-						<Box className='contributor-search'>
+						<Box className='contributor-search' {...({ ref: letsAssignContributorTitle } as any)}>
 							<GlobalSearch
 								{...props}
 								module={'myGoal'}
@@ -170,7 +165,7 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 								placeHolderText={props.searchPlaceHolderText}
 							/>
 						</Box>
-						<Box className='assign-contributor-panel' {...({ ref: letsAssignContributorTitle } as any)}>
+						<Box className='assign-contributor-panel'>
 							{completeOrgData != null && completeOrgData.length > 0 ? (
 								<Fragment>
 									<Box className='teams-nested-list'>

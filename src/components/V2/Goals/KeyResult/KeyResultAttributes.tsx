@@ -43,7 +43,7 @@ import {
 } from '../../../../config/svg/MyGoalSvg';
 import AlertDialog from '../../../Common/Dialog';
 import { OKRCKEditor } from '../../../Common/OKRCKEditor';
-import { AddIconSvg, DashIcon, EditIcon } from '../../../../config/svg/CommonSvg';
+import { AddIconSvg, AspirationalIcon, DashIcon, OperationalIcon, EditIcon } from '../../../../config/svg/CommonSvg';
 import { NumberFormatComponent } from '../../../Common/NumberFormat';
 import { CallOutTooltip } from '../../../OkrAction/CallOutTooltip';
 import { AssignContributors } from '../../../Common/assignment/AssignContributors';
@@ -626,7 +626,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			open: true,
 			text: `${t('letsAssignContributorGuidedText')}`,
 			placement: 'left-start',
-			classname: 'middle-md-10',
+			classname: 'middle-md-10 assignContributorTooltip',
 			currentCallout: '',
 			currentCalloutIndex: 5,
 			prev: false,
@@ -684,6 +684,17 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			classname: '',
 			currentCallout: 'indvcontributerList',
 			currentCalloutIndex: 10,
+			prev: false,
+			next: false,
+			done: true,
+		},
+		{
+			open: true,
+			text: `${t('letsAssignIndContributorGuidedText')}`,
+			placement: 'left-start',
+			classname: 'middle-md-10 assignContributorTooltip',
+			currentCallout: '',
+			currentCalloutIndex: 11,
 			prev: false,
 			next: false,
 			done: true,
@@ -869,12 +880,18 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				<Box className='okr-drawer-content'>
 					<Box className='okr-drawer-content-inner'>
 						<form className='okr-attributes-form' noValidate autoComplete='off'>
-							{krNatureData && krNatureData.name && <p>{krNatureData.name}</p>}
-
+							{krNatureData && krNatureData.name && (
+								<Box className='okr-nature-type-tag'>
+									<Box className='kr-nature-type'>
+										{krNatureData.okrNatureId === 1 ? <AspirationalIcon /> : <OperationalIcon />}
+										<Typography>{krNatureData.name}</Typography>
+									</Box>
+								</Box>
+							)}
 							{getOkrTeamSection()}
 							<Box className='kr-label-name'>
 								<TextField
-									label={t('keyResult')}
+									label={t('keyResultName')}
 									value={keyAttribute?.keyDescription}
 									onChange={(event: any) => {
 										updateKeyAttrDetail('keyDescription', event.target.value);
@@ -884,7 +901,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									error={(krAttrDateError.type === 'keyDescription' && krAttrDateError?.error) || ''}
 									helperText={(krAttrDateError.type === 'keyDescription' && krAttrDateError?.helperText) || ''}
 									rows={2}
-									placeholder={t('TypeKeyResultName')}
+									placeholder={t('KeyResultPlaceholderText')}
 									InputProps={{ 'aria-label': t('keyResult'), disableUnderline: true }}
 									inputRef={inputRefKrTitle}
 									//onBlur={callOutOwnerType}
@@ -903,7 +920,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										className={'text-editor'}
 										toolbarClassName={'text-editor-toolbar'}
 										editorClassName={'text-editor-textarea'}
-										placeholder={t('objectiveDescPlaceholder')}
+										placeholder={t('descriptionPlaceHolderForKrAttr')}
 										description={keyAttribute?.keyNotes ? keyAttribute?.keyNotes : keyData?.keyNotes || ''}
 										handleEditorChange={(value: any) => {
 											updateKeyAttrDetail(
@@ -945,7 +962,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											updateKeyAttrDetail('startDate', formatDate(new Date(date)));
 										}
 									}}
-									name={''}
+									name={'startDate'}
 									showLabel={false}
 									minDate={
 										new Date(
@@ -968,6 +985,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										setKRAttrDateError({ error: '', helperText: '', type: '' });
 									}}
 									module='key-attribute'
+									type={'goal'}
 								/>
 								<DatePicker
 									id={'kr-due-date'}
@@ -996,7 +1014,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											updateKeyAttrDetail('dueDate', formatDate(new Date(date)));
 										}
 									}}
-									name={''}
+									name={'dueDate'}
 									showLabel={true}
 									minDate={
 										new Date(
@@ -1019,12 +1037,14 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										setKRAttrDateError({ error: '', helperText: '', type: '' });
 									}}
 									module='key-attribute'
+									type={'goal'}
 								/>
 							</Box>
-							<Box className='kr-measure-unit'>
+							<Box className='kr-measure-unit choose-metric-field'>
 								<FormLabel component='legend' ref={porgressMeasureRef}>
 									{t('porgressMeasure')}
 								</FormLabel>
+								<Box className='choose-metric-msg'>{t('chooseMetricMessage')}</Box>
 								<Box display='flex'>
 									{metricData.map((item: any) => {
 										const { Component } = item;
@@ -1058,16 +1078,16 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										)}
 									</Popper>
 								</Box>
-								<Box>
-									{krAttrDateError.type === 'krUnit' && krAttrDateError?.error && (
-										<span className='error-metric'>{krAttrDateError?.helperText}</span>
-									)}
-								</Box>
-								{selectedMetricDetail?.selectedMetric && selectedMetricDetail?.selectedMetric?.metricId === 5 ? (
+								{/* {selectedMetricDetail?.selectedMetric && selectedMetricDetail?.selectedMetric?.metricId === 5 ? (
 									<Box className='msg'>{t('trackingProgress')}</Box>
 								) : (
 									<></>
-								)}
+								)} */}
+								<Box>
+                                    {krAttrDateError.type === 'krUnit' && krAttrDateError?.error && (
+                                        <span className='error-metric'>{krAttrDateError?.helperText}</span>
+                                    )}
+                                </Box>
 							</Box>
 							<Box className='kr-metrics-fileds'>
 								{Boolean(isNoUnitOrBoolean) && !Boolean(isBoolean) ? (

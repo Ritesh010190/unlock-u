@@ -116,7 +116,19 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 					<DragIndicator />
 					<List component='ul'>
 						<ListItem className='okr-col1 okr-drag-wrap'>
-							<Box className='okr-objective'>
+							<Box className='okr-nature-type-tag'>
+								{okr?.goalNatureId === 1 ? (
+									<Typography className='operational'>{t('aspirationalLevel')}</Typography>
+								) : (
+									<Typography className='aspirational'>{t('operationalLevel')}</Typography>
+								)}
+							</Box>
+							<Box
+								className='okr-objective'
+								onClick={(e) => {
+									e.stopPropagation();
+								}}
+							>
 								{!okr.edit ? (
 									<Box className='okr-after-edit'>
 										<ListTooltip objName={okr?.keyDescription || ''} description={okr?.keyNotes || ''} />

@@ -9,7 +9,7 @@ import { OKRButton } from '../../Common/OKRButton';
 import { getUserDetails } from '../../../config/utils';
 import { AddIconSvg, DeleteIcon, HayHandIcon } from '../../../config/svg/CommonSvg';
 import { CallOutTooltip } from '../CallOutTooltip';
-import { getLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
+import { getLocalStorageItem, removeLocalStorageItem } from '../../../services/StorageService';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import AlertDialog from '../../Common/Dialog';
 
@@ -108,7 +108,13 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 			setFinalSubmitted(false);
 			handleSaveObjective(e, type);
 		} else {
-			//show alert for mandotory
+			setModalPropsOKR({
+				open: true,
+				type: 'validateForm',
+				message: t('confirmMandatoryOkrField'),
+				module: 'validateForm',
+				data: {},
+			});
 		}
 	};
 
@@ -349,6 +355,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 			<Box className='create-okr-card'>
 				<OKRButton
 					className='cancel-btn'
+					title={!getLocalStorageItem('showCallouts') || getLocalStorageItem('hideCallouts') ? t('saveAndClose') : ''}
 					icon={<CancelIcon />}
 					handleClick={(e) => handleCloseCreateGoal(e, 'cancel')}
 				/>
@@ -424,7 +431,11 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 												durationCycleDetail={durationCycleDetail}
 												handleEndOfMonthDateSelection={handleEndOfMonthDateSelection}
 												module='goal'
-												type='createGoal'
+												type={
+													!getLocalStorageItem('showCallouts') || getLocalStorageItem('hideCallouts')
+														? 'createGoal'
+														: ''
+												}
 											/>
 										</Box>
 										<Typography variant='body2'>{`${t('cycle')} ${quarterSymbol}, ${year}`}</Typography>
@@ -457,6 +468,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 									}, 500);
 									setCallOut(initialCallout);
 									handleDrawerOpen(e);
+									removeLocalStorageItem('hideCallouts');
 								}}
 								handleOver={(e) => {
 									if (!getLocalStorageItem('showCallouts')) {
@@ -465,7 +477,9 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 									}
 								}}
 								text={t('attributesLabel')}
-								title={t('okrHoverText')}
+								title={
+									!getLocalStorageItem('showCallouts') || getLocalStorageItem('hideCallouts') ? t('okrHoverText') : ''
+								}
 								tooltipClassName='tooltip-layout1'
 							/>
 							<OKRButton
@@ -474,7 +488,11 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 								handleClick={(e) => handleCloseCreateGoal(e, 'delete')}
 								handleOver={(e) => {}}
 								text={t('deleteObjective')}
-								title={t('okrDeleteHoverText')}
+								title={
+									!getLocalStorageItem('showCallouts') || getLocalStorageItem('hideCallouts')
+										? t('okrDeleteHoverText')
+										: ''
+								}
 							/>
 							{objectiveDetail?.isTyped && isAutoSaving ? (
 								<Box className='spinner'>
@@ -570,7 +588,13 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 							text={t('createAddAnother')}
 							disabled={isDisabled() || isAutoSaving || formSubmit || objectiveDetail?.objectiveName?.trim() === ''}
 							handleClick={(event: any) => validateOkrData(event, 1)} //handleSaveObjective(event, 1)
-							title={isDisabled() ? t('okrButtonDisableTooltip') : t('okrSubmitAnotherButtonTooltip')}
+							title={
+								!getLocalStorageItem('showCallouts') || getLocalStorageItem('hideCallouts')
+									? isDisabled()
+										? t('okrButtonDisableTooltip')
+										: t('okrSubmitAnotherButtonTooltip')
+									: ''
+							}
 							tooltipClassName='tooltip-layout1'
 							buttonType='createOkr'
 						/>
@@ -585,7 +609,13 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 								objectiveDetail?.objectiveName?.trim() === ''
 							}
 							handleClick={(event: any) => validateOkrData(event, 2)} //handleSaveObjective(event, 2)
-							title={isDisabled() ? t('okrButtonDisableTooltip') : t('okrSubmitButtonTooltip')}
+							title={
+								!getLocalStorageItem('showCallouts') || getLocalStorageItem('hideCallouts')
+									? isDisabled()
+										? t('okrButtonDisableTooltip')
+										: t('okrSubmitButtonTooltip')
+									: ''
+							}
 							tooltipClassName='tooltip-layout1'
 							buttonType='createOkr'
 						/>
@@ -615,6 +645,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 						message={modalPropsOKR.message}
 						handleCloseModal={handleDateCloseModal}
 						modalOpen={modalPropsOKR.open}
+						isCancel={modalPropsOKR.module === 'validateForm' ? true : false}
 					/>
 				)}
 			</Box>
