@@ -111,7 +111,7 @@ export const Goals: React.FC<any> = (props) => {
 		source: Enums.ZERO,
 		sequence: Enums.ZERO,
 		goalStatusId: Enums.TWO,
-		goalTypeId: Enums.TWO,
+		goalTypeId: 0, //default unselected
 		myGoalsDetails: [],
 		showCurrentTarget: false,
 		metricName: '',
@@ -284,6 +284,12 @@ export const Goals: React.FC<any> = (props) => {
 							}
 							if (scoreItem.code === 'Individual') {
 								return item.teamId === 0;
+							}
+							if (scoreItem.code === 'Aspiration') {
+								return item.goalNatureId === 1;
+							}
+							if (scoreItem.code === 'Committed') {
+								return item.goalNatureId === 2;
 							}
 						}
 						if (scoreItem.type === 'private') {
@@ -647,7 +653,6 @@ export const Goals: React.FC<any> = (props) => {
 		setFormSubmit(true);
 		const { metricMasters } = okrMasterData || [];
 		const noUnit = metricMasters?.find((item: any) => item.isDefault);
-		// const standAlone = assignmentTypes && assignmentTypes.length && assignmentTypes.find((item: any) => item.isDefault);
 		const updatedGoalDetail = objectiveDetail.myGoalsDetails.map((item: any) => {
 			item.keyDescription = item?.keyDescription?.trim();
 			if (item.metricId === 0) {
@@ -695,8 +700,9 @@ export const Goals: React.FC<any> = (props) => {
 						: response?.data?.entity || {};
 					return responseModal || {};
 				}
+
 				setTimeout(() => {
-					enqueueSnackbar(response?.data?.messageList?.Result, {
+					enqueueSnackbar(t('successMessageForOkrCreation'), {
 						variant: 'success',
 						autoHideDuration: 3000,
 					});

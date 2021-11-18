@@ -528,11 +528,18 @@ export const ObjectiveList: React.FC<any> = (props) => {
 						<List component='ul'>
 							<ListItem className='okr-col1 okr-drag-wrap'>
 								<Box className='okr-nature-type-tag'>
-									<Typography className='operational'>{t('operationalLevel')}</Typography>
-									<Typography className='aspirational'>{t('aspirationalLevel')}</Typography>
+									{okr?.goalNatureId === 1 ? (
+										<Typography className='operational'>{t('aspirationalLevel')}</Typography>
+									) : (
+										<Typography className='aspirational'>{t('operationalLevel')}</Typography>
+									)}
 								</Box>
 								<Box className='okr-objective' onClick={(e) => handleUserClickOnCard(e, okr)}>
-									<Box>
+									<Box
+										onClick={(e) => {
+											e.stopPropagation();
+										}}
+									>
 										{!okr.edit ? (
 											<Box className='okr-after-edit'>
 												<ListTooltip objName={okr?.objectiveName || ''} description={okr?.objectiveDescription || ''} />
@@ -790,7 +797,11 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										<List component='ul'>
 											<ListItem className='okr-col1 okr-drag-wrap'>
 												<Box className='okr-objective'>
-													<Box>
+													<Box
+														onClick={(e) => {
+															e.stopPropagation();
+														}}
+													>
 														{!kr.edit ? (
 															<Box className='okr-after-edit'>
 																<ListTooltip objName={kr?.keyDescription || ''} description={kr?.keyNotes || ''} />

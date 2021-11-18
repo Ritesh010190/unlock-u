@@ -8,7 +8,6 @@ import {
 	formatDate,
 	createUUID,
 	getUserDetails,
-	getDifferenceBetweenDates,
 	getEndDateForEveryMonthForQuarter,
 } from '../../../config/utils';
 import AlertDialog from '../../Common/Dialog';
@@ -38,7 +37,6 @@ export const CreateObjective: React.FC<any> = (props) => {
 		keyDetailObject,
 		goalDetailObject,
 		showApiMsgs,
-		isTabChanged,
 		setIsTabChanged,
 		addObjectiveCallback,
 	} = props;
@@ -384,6 +382,13 @@ export const CreateObjective: React.FC<any> = (props) => {
 				type: 'objectiveName',
 			});
 			return false;
+		} else if (!formData.goalNatureId || formData.goalNatureId === 0) {
+			setGaolAttrDateError({
+				error: t('errorTxtNatureOfOKR'),
+				helperText: t('errorTxtNatureOfOKR'),
+				type: 'natureError',
+			});
+			return false;
 		} else if (!formData.goalTypeId || formData.goalTypeId === 0) {
 			setGaolAttrDateError({
 				error: t('objectiveTypeError'),
@@ -464,6 +469,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 								: objectiveDetail.goalTypeId
 								? objectiveDetail.goalTypeId
 								: 2,
+							goalNatureId: goalsAttribute.goalNatureId,
 							objectiveName: goalsAttribute.objectiveName
 								? goalsAttribute.objectiveName
 								: objectiveDetail.objectiveName,

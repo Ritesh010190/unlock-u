@@ -507,7 +507,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 							)}
 						</Box>
 					)}
-					{krContributorDetail?.goalTypeId !== 1 && (
+					{/*krContributorDetail?.goalTypeId !== 1 && (
 						<Box className='kr-field-row kr-assign-type' {...({ ref: krAssignType } as any)}>
 							<FormLabel component='legend'>{t('KRAssignmentType')}</FormLabel>
 							{krAssignmentTypes && krAssignmentTypes.length ? (
@@ -537,8 +537,8 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 								<></>
 							)}
 						</Box>
-					)}
-					{isWithParentObjective && (
+							)*/}
+					{1 && (
 						<Box className='kr-field-row kr-no-edit-field'>
 							<TextField
 								className='kr-text-field'

@@ -27,7 +27,10 @@ export const CallOutTooltip: React.FC<any> = (props) => {
 			props.setCallOut({ open: false, text: '' });
 		}
 	};
-
+	const handleDoneClose = () => {
+		props.setAnchorEl(null);
+		props.setCallOut({ open: false, text: '' });
+	};
 	const modifiers = iconForText
 		? {
 				applyStyle: {
@@ -69,7 +72,7 @@ export const CallOutTooltip: React.FC<any> = (props) => {
 							>
 								{showPrevious && <OKRButton className='prev-btn' text={`Prev`} handleClick={handlePrev} />}
 								{showNext && <OKRButton className='next-btn' text={`Next`} handleClick={handleNext} />}
-								{showDone && <OKRButton className='done-btn' text={`Done`} handleClick={handleClose} />}
+								{showDone && <OKRButton className='done-btn' text={`Done`} handleClick={handleDoneClose} />}
 							</Box>
 						</>
 					</Grow>

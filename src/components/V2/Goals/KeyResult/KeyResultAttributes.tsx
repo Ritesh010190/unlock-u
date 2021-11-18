@@ -43,7 +43,7 @@ import {
 } from '../../../../config/svg/MyGoalSvg';
 import AlertDialog from '../../../Common/Dialog';
 import { OKRCKEditor } from '../../../Common/OKRCKEditor';
-import { AddIconSvg, DashIcon } from '../../../../config/svg/CommonSvg';
+import { AddIconSvg, AspirationalIcon, DashIcon, OperationalIcon } from '../../../../config/svg/CommonSvg';
 import { NumberFormatComponent } from '../../../Common/NumberFormat';
 import { CallOutTooltip } from '../../../OkrAction/CallOutTooltip';
 import { AssignContributors } from '../../../Common/assignment/AssignContributors';
@@ -97,13 +97,22 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	const [modalProps, setModalProps] = useState(staticModalProps);
 	const [selectedMetricDetail, setSelectedMetricDetail] = useState<any>({});
 	const [goalTypeId, setGoalTypeId] = useState<number>(0);
+	const [krNatureData, setKrNatureData] = useState<any>({});
 
 	useEffect(() => {
 		const { showAttributeDrawer, actionType } = goalDetail || {};
 		if (showAttributeDrawer && actionType === 'editKR') {
+			loadKrNature(goalDetail.okr.goalNatureId);
 			setGoalTypeId(goalDetail.okr.goalTypeId ? goalDetail.okr.goalTypeId : 2);
 		}
 	}, [goalDetail]);
+
+	const loadKrNature = (natureId: any) => {
+		if (natureId && okrMasterData.okrNature) {
+			const result = okrMasterData.okrNature.filter((nature: any) => nature.okrNatureId === natureId);
+			result.length > 0 && setKrNatureData(result[0]);
+		}
+	};
 
 	useEffect(() => {
 		const { actionType } = goalDetail || {};
@@ -614,7 +623,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			open: true,
 			text: `${t('letsAssignContributorGuidedText')}`,
 			placement: 'left-start',
-			classname: 'middle-md-10',
+			classname: 'middle-md-10 assignContributorTooltip',
 			currentCallout: '',
 			currentCalloutIndex: 5,
 			prev: false,
@@ -672,6 +681,17 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			classname: '',
 			currentCallout: 'indvcontributerList',
 			currentCalloutIndex: 10,
+			prev: false,
+			next: false,
+			done: true,
+		},
+		{
+			open: true,
+			text: `${t('letsAssignIndContributorGuidedText')}`,
+			placement: 'left-start',
+			classname: 'middle-md-10 assignContributorTooltip',
+			currentCallout: '',
+			currentCalloutIndex: 11,
 			prev: false,
 			next: false,
 			done: true,
@@ -857,10 +877,18 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				<Box className='okr-drawer-content'>
 					<Box className='okr-drawer-content-inner'>
 						<form className='okr-attributes-form' noValidate autoComplete='off'>
+							{krNatureData && krNatureData.name && (
+								<Box className='okr-nature-type-tag'>
+									<Box className='kr-nature-type'>
+										{krNatureData.okrNatureId === 1 ? <AspirationalIcon /> : <OperationalIcon />}
+										<Typography>{krNatureData.name}</Typography>
+									</Box>
+								</Box>
+							)}
 							{getOkrTeamSection()}
 							<Box className='kr-label-name'>
 								<TextField
-									label={t('keyResult')}
+									label={t('keyResultName')}
 									value={keyAttribute?.keyDescription}
 									onChange={(event: any) => {
 										updateKeyAttrDetail('keyDescription', event.target.value);
@@ -900,87 +928,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									/>
 								</Typography>
 							</Collapse>
-							<Box className='okr-assign-btn-grp kr-assign-contributor-attr owner-detail owner-details'>
-								<Box className='kr-field-row assigned-btn'>
-									<FormLabel component='legend' ref={inputRefKrOwner}>
-										{t('OKROwnerDetails')}
-									</FormLabel>
-									{goalDetail.actionType === 'editKR' && keyAttribute.ownerFirstName ? (
-										<Box className=' teams-listing'>
-											<ListItemAvatar>
-												<Avatar
-													className='avatar-default'
-													alt={`${keyAttribute.ownerFirstName} ${keyAttribute.ownerLastName}`}
-													src={keyAttribute.ownerImagePath}
-												>
-													{getUserName({
-														firstName: keyAttribute.ownerFirstName,
-														lastName: keyAttribute.ownerLastName,
-														fullName: '',
-													})}
-												</Avatar>
-											</ListItemAvatar>
-											<Box className='contributor-info'>
-												<ListItemText
-													className='contributor-name myself-owner'
-													primary={`${keyAttribute.ownerFirstName} ${keyAttribute.ownerLastName}`}
-													secondary={<Typography variant='body2'></Typography>}
-												/>
-												<Typography variant='body2'>{keyAttribute.ownerDesignation}</Typography>
-											</Box>
-										</Box>
-									) : objectiveDetail && objectiveDetail.ownerFirstName ? (
-										<Box className=' teams-listing'>
-											<ListItemAvatar>
-												<Avatar
-													className='avatar-default'
-													alt={`${objectiveDetail.ownerFirstName} ${objectiveDetail.ownerLastName}`}
-													src={objectiveDetail.ownerImagePath}
-												>
-													{getUserName({
-														firstName: objectiveDetail.ownerFirstName,
-														lastName: objectiveDetail.ownerLastName,
-														fullName: '',
-													})}
-												</Avatar>
-											</ListItemAvatar>
-											<Box className='contributor-info'>
-												<ListItemText
-													className='contributor-name myself-owner'
-													primary={`${objectiveDetail.ownerFirstName} ${objectiveDetail.ownerLastName}`}
-													secondary={<Typography variant='body2'></Typography>}
-												/>
-												<Typography variant='body2'>{objectiveDetail.ownerDesignation}</Typography>
-											</Box>
-										</Box>
-									) : (
-										<Box className=' teams-listing'>
-											<ListItemAvatar>
-												<Avatar
-													className='avatar-default'
-													alt={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
-													src={loggedInUserDetail.imagePath}
-												>
-													{getUserName({
-														firstName: loggedInUserDetail.firstName,
-														lastName: loggedInUserDetail.lastName,
-														fullName: loggedInUserDetail.fullname,
-													})}
-												</Avatar>
-											</ListItemAvatar>
-											<Box className='contributor-info'>
-												<ListItemText
-													className='contributor-name myself-owner'
-													primary={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
-													secondary={<Typography variant='body2'>{t('mySelfLabel')}</Typography>}
-												/>
-												<Typography variant='body2'>{loggedInUserDetail.designation}</Typography>
-											</Box>
-										</Box>
-									)}
-								</Box>
-							</Box>
-							<Typography className='date-settings' ref={inputRefKrDate}>
+							<Box className='date-settings' {...({ ref: inputRefKrDate } as any)}>
 								<DatePicker
 									id={'kr-start-date'}
 									value={getMinDate(
@@ -1086,7 +1034,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									}}
 									module='key-attribute'
 								/>
-							</Typography>
+							</Box>
 							<Box className='kr-measure-unit'>
 								<FormLabel component='legend' ref={porgressMeasureRef}>
 									{t('porgressMeasure')}

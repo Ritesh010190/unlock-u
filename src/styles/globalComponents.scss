@@ -531,11 +531,12 @@
 						}
 					}
 					.okr-nature-field {
+						position: relative;
 						padding-bottom: 1.875em;
-						.MuiSelect-root{
+						.MuiSelect-root {
 							padding-bottom: 0.5em;
 							border-bottom: 1.4px solid $color2Light1;
-							&:focus{
+							&:focus {
 								background-color: $backgroundColor1;
 							}
 						}
@@ -1894,26 +1895,28 @@
 /**callout tooltip**/
 .callout-tooltip {
 	z-index: 9990;
-	padding: 23px 23px 60px 23px;
-	background-color: #39a3fa;
+	padding: 1.4375em 1.4375em 3.75em 1.4375em;
+	background-color: $color1;
 	background-image: url(../images/callout-tooltip-bg.png);
 	background-repeat: no-repeat;
 	background-position: 0 bottom;
-	box-shadow: 0px 0px 30px rgba(41, 41, 41, 0.3);
-	border-radius: 10px;
+	@include border-radius(10px);
+	@include box-shadow(0px 0px 30px $color3Light5);
 	border: 1px solid #abd9ff;
 	min-width: 330px;
 	max-width: 330px;
 	min-height: 140px;
-	margin-left: -40px;
-	margin-top: 8px;
+	margin-left: -2.5em;
+	margin-top: 0.5em;
 	@include animation(fade-in 0.8s);
-
+	&.assignContributorTooltip {
+		z-index: 9999;
+	}
 	&.create-title-guidedtext {
-		margin-left: -25px;
+		margin-left: -1.5625em;
 	}
 	&.setting-kr-guidedtext {
-		margin-left: -15px;
+		margin-left: -0.9375em;
 	}
 	.MuiTypography-body1 {
 		color: $backgroundColor1;
@@ -1923,16 +1926,16 @@
 		height: 0.75em;
 		content: '';
 		position: absolute;
-		left: 40px;
+		left: 2.5em;
 		top: -0.4em;
 		background: $color1;
 		transform: rotate(45deg);
 	}
 	&.assignkr-date-guidedtext {
-		margin-top: -13px;
+		margin-top: -0.8125em;
 		&::before {
 			left: 50%;
-			margin-left: 20px;
+			margin-left: 1.25em;
 		}
 	}
 
@@ -1942,59 +1945,57 @@
 			top: auto;
 		}
 		&.submitGuidedText {
-			//margin-right: 30px;
 			margin-top: 0px;
-			margin-bottom: 15px;
+			margin-bottom: 0.9375em;
 			&::before {
 				left: auto;
-				right: 130px;
+				right: 8.125em;
 			}
 		}
 		&.assignkr-target-guidedtext {
-			margin-top: -22px;
+			margin-top: -1.375em;
 			margin-left: 0;
 		}
 	}
 	&[x-placement='bottom-start'] {
 		&.assignkr-target-guidedtext {
 			margin-left: 0;
-			margin-top: -22px;
+			margin-top: -1.375em;
 		}
 	}
 	&[x-placement='left-start'] {
-		margin-right: 30px;
+		margin-right: 1.875em;
 		margin-left: 0;
-		margin-top: -45px;
+		margin-top: -2.8125em;
 		&::before {
 			width: 0.75em;
 			height: 0.75em;
 			content: '';
 			position: absolute;
 			right: -6px;
-			top: 50px;
+			top: 3.125em;
 			background: $color1;
 			transform: rotate(45deg);
-			//margin-top: -8px;
 			left: auto;
 		}
 		&.middle-md {
 			margin-top: 0px;
 		}
 		&.middle-md-5 {
-			margin-top: -5px;
+			margin-top: -0.3125em;
 		}
 		&.middle-md-10 {
-			margin-top: -10px;
+			margin-top: -0.625em;
 		}
 		&.desGuided {
-			margin-top: -33px;
+			margin-top: -2.0625em;
 		}
 	}
 	.cancel-btn {
 		position: absolute;
-		top: 7px;
-		right: 2px;
-		padding: 0 6px;
+		top: 0.4375em;
+		right: 0.125em;
+		padding: 0 0.375em;
 		svg {
 			width: 10px;
 			path {
@@ -2015,8 +2016,8 @@
 		left: 0;
 		display: flex;
 		justify-content: space-between;
-		padding: 0 22px;
-		bottom: 26px;
+		padding: 0 1.375em;
+		bottom: 1.625em;
 		.MuiButton-text {
 			color: $backgroundColor1;
 			padding: 0;
@@ -2030,15 +2031,15 @@
 	}
 	&.okr-tooltip {
 		z-index: 9990;
-		padding: 7px 10px;
-		background-color: #626262;
-		box-shadow: 0px 5px 10px rgba(41, 41, 41, 0.15);
-		border-radius: 6px;
+		padding: 0.4375em 0.625em;
+		background-color: $color9;
+		@include box-shadow(0px 5px 10px rgba(41, 41, 41, 0.15));
+		@include border-radius(6px);
 		min-width: 205px;
 		max-width: 205px;
-		min-height: 69px;
-		margin-bottom: 8px;
-		margin-left: -38px;
+		min-height: 64px;
+		margin-bottom: 0.5em;
+		margin-left: -2.375em;
 		background-image: none;
 		border: 0px;
 		@include flex;
@@ -2049,20 +2050,20 @@
 			height: 0.54em;
 			content: '';
 			position: absolute;
-			left: 40px;
+			left: 2.5em;
 			top: -0.3em;
-			background: #626262;
+			background: $color9;
 			transform: rotate(45deg);
 		}
 		.tooltip-icon {
-			margin-right: 8px;
+			margin-right: 0.5em;
 		}
 		.cancel-btn {
 			display: none;
 		}
 		.MuiTypography-body1 {
 			color: $backgroundColor1;
-			font-size: 12px;
+			font-size: $textSize2;
 			line-height: 16px;
 			svg {
 				vertical-align: text-bottom;
@@ -2081,14 +2082,14 @@
 			margin-left: 0;
 			&::before,
 			&::after {
-				left: 27px;
+				left: 1.6875em;
 			}
 		}
 	}
 }
 
 .tour-band {
-	padding-left: 40px;
+	padding-left: 2.5em;
 	position: fixed;
 	bottom: 40px;
 	left: -379px;
@@ -2113,13 +2114,13 @@
 	}
 	.guide-me-tour-action {
 		z-index: 9990;
-		padding: 21px 12px 50px 12px;
-		background-color: #39a3fa;
+		padding: 1.3125em 0.75em 3.125em 0.75em;
+		background-color: $color1;
 		background-image: url(../images/hills_City.png);
 		background-repeat: no-repeat;
 		background-position: 0 bottom;
-		box-shadow: 0px 0px 20px rgba(41, 41, 41, 0.2);
-		border-radius: 6px;
+		@include box-shadow(0px 0px 20px $color3Light3);
+		@include border-radius(6px);
 		border: 1px solid #abd9ff;
 		min-width: 350px;
 		max-width: 350px;
@@ -2142,7 +2143,7 @@
 			padding: 0.25em 1.09375em;
 			@include transition;
 			border: 0px solid $color1;
-			margin-top: 17px;
+			margin-top: 1.0625em;
 			line-height: 27px;
 			&:hover {
 				background: $backgroundColor1;
@@ -2157,10 +2158,10 @@
 		right: -146px;
 		bottom: -37px;
 		max-width: 116px;
-		padding-top: 54px;
+		padding-top: 3.375em;
 		pointer-events: none;
 		opacity: 0;
-		transition: 0.5s;
+		@include transition-value(0.5s);
 		//@include animation(fade-out 1s);
 		svg {
 			position: absolute;
@@ -2272,31 +2273,57 @@
 				}
 			}
 		}
-	}
-}
-.okr-nature-type-tag{
-	@include flex;
-	.MuiTypography-body1{
-		text-transform: uppercase;
-		color: $color9;
-		font-weight: $fontWeightBold;
-		font-size: $textSize4;
-		line-height: 1.5;
-		border-radius: 1em;
-		letter-spacing: 0.1px;
-		&.operational {
-			padding: 0 0.75em;
-			background: $color10Light2;
+		.MuiButton-text.settings-btn-error {
+			color: $backgroundColor6;
+			.icon {
+				@include animation(rotation 2s linear infinite);
+				//animation-iteration-count: infinite;
+				margin-right: 5px;
+				svg {
+					margin-right: 0px;
+					path {
+						fill: $backgroundColor6;
+					}
+				}
+			}
 		}
 	}
 }
-body{
+.okr-nature-type-tag {
+	@include flex;
+	.MuiTypography-body1 {
+		text-transform: uppercase;
+		color: $color9Light4;
+		font-weight: $fontWeightBold;
+		font-size: $textSize4;
+		line-height: 1.6;
+		border-radius: 1em;
+		letter-spacing: 0.1px;
+	}
+	.kr-nature-type{
+		padding: 0 0.375em;
+		margin-bottom: 0.375em;
+		@include flex;
+		align-items: center;
+		background-color: $backgroundColor14;
+		@include border-radius(3px);
+		.MuiTypography-body1{
+			color: $color9;
+		}
+		svg{
+			width: 12px;
+			height: 12px;
+			margin-right: 5px;
+		}
+	}
+}
+body {
 	.okr-nature-menu {
 		box-shadow: 0px 10px 30px $color3Light3;
 		@include border-radius(6px);
 		max-width: 318px;
-		.MuiList-root{
-			padding:0;
+		.MuiList-root {
+			padding: 0;
 			.okr-nature-menulist {
 				align-items: flex-start;
 				padding: 1.25em;
@@ -2308,23 +2335,21 @@ body{
 				&.Mui-disabled {
 					display: none;
 				}
-				&:last-child{
-					border:none;
+				&:last-child {
+					border: none;
 				}
-				&:hover{
+				&:hover {
 					background: $color10;
 				}
 				svg {
-					width: 1.5em;
-					height: 1.5em;
+					min-width: 1em;
+					height: 1em;
 					margin-right: 1.25em;
 				}
-				.MuiTouchRipple-root{
-					display:none;
+				.MuiTouchRipple-root {
+					display: none;
 				}
 			}
 		}
 	}
 }
-
-
