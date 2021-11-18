@@ -1060,7 +1060,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								</Box>
 								<Box>
 									{krAttrDateError.type === 'krUnit' && krAttrDateError?.error && (
-										<span className='error-txt'>{krAttrDateError?.helperText}</span>
+										<span className='error-metric'>{krAttrDateError?.helperText}</span>
 									)}
 								</Box>
 								{selectedMetricDetail?.selectedMetric && selectedMetricDetail?.selectedMetric?.metricId === 5 ? (
@@ -1221,11 +1221,11 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										/>
 									) : (
 										<Box className='kr-assign-contributor assignee-data'>
-											<Box className='assign-contributor-label grey-out'>
+											<Box className='assign-contributor-label'>
 												<Box display='flex' alignItems='center'>
 													<Fragment>
 														<OKRButton
-															className={`add-btn2 no-pointer`}
+															className={`add-btn2 no-pointer  grey-out-section`}
 															icon={<AddIconSvg />}
 															color='primary'
 															disabled={false}
@@ -1242,7 +1242,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 													/>
 												</Box>
 											</Box>
-											<Box>{t('noMetricContributor')}</Box>
+											<Box className='initial-contibutor-text grey-out-section'>{t('noMetricContributor')}</Box>
+											
 										</Box>
 									)}
 								</Typography>
