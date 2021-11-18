@@ -606,7 +606,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					getUserTeams();
 				}
 			}
-		} else if (objectiveDetail.goalTypeId) {
+		} else if (objectiveDetail.goalTypeId !== goalsAttribute.goalTypeId) {
 			setCurrentGoalId(objectiveDetail.goalTypeId);
 			setGoalsAttribute({
 				...goalsAttribute,
@@ -620,22 +620,20 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				...goalsAttribute,
 				goalNatureId: objectiveDetail.goalNatureId,
 			});
-		} else if (goalsAttribute.goalNatureId) {
+		} else if (goalsAttribute?.goalNatureId) {
 			setNature(goalsAttribute.goalNatureId);
 		}
 
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [goalsAttribute]);
-
-	useEffect(() => {
-		if (!isCoachAccess && !loggedInUserDetail.isTeamLeader) {
-			setCurrentGoalId(objectiveDetail.goalTypeId);
+		if (!isCoachAccess && !loggedInUserDetail.isTeamLeader && !goalsAttribute.goalTypeId) {
+			// setCurrentGoalId(objectiveDetail.goalTypeId);
 			setGoalsAttribute({
 				...goalsAttribute,
 				goalTypeId: 2,
 			});
 		}
-	}, [isCoachAccess, loggedInUserDetail]);
+
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [goalsAttribute]);
 
 	useEffect(() => {
 		if (goalDetail.actionType === 'editGoal') {
