@@ -135,6 +135,7 @@ export const Goals: React.FC<any> = (props) => {
 		}
 
 		removeLocalStorageItem('showCallouts');
+		removeLocalStorageItem('hideCallouts');
 		props.updateCalloutPanel('');
 		// props.updateOnboardingCount({
 		// 	skipCount: 0,
@@ -656,7 +657,7 @@ export const Goals: React.FC<any> = (props) => {
 		const updatedGoalDetail = objectiveDetail.myGoalsDetails.map((item: any) => {
 			item.keyDescription = item?.keyDescription?.trim();
 			if (item.metricId === 0) {
-				item.metricId = noUnit?.metricId;
+				//item.metricId = noUnit?.metricId; // Fix Here for default Id
 			}
 			setGoalStatusId(type, item);
 			item.goalStatusId = objectiveDetail?.goalStatusId || item.goalStatusId;
