@@ -15,7 +15,7 @@ import { AddIconSvg } from '../../../config/svg/CommonSvg';
 import { AlignObjectiveIcon, SetGoalIcon } from '../../../config/svg/MyGoalSvg';
 import { SearchUserPopover } from '../../V2/Goals/SearchUserPopover';
 import { USER_VIEW, HOME } from '../../../config/app-url';
-import { getLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
+import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
 import { getCurrentUserDetails, isCurrentCycle } from '../../../config/utils';
 
 export interface CreateAlignOkrProps {
@@ -102,6 +102,7 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 			setAnchorEl(anchorEl ? null : event.currentTarget);
 			setOpen(anchorEl ? false : true);
 		}
+		removeLocalStorageItem('showCallouts');
 	};
 	const closePopup = () => {
 		setAnchorEl(null);

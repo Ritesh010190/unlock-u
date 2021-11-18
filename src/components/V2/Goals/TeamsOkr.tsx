@@ -25,6 +25,7 @@ export const TeamsOkr: React.FC<any> = (props) => {
 		setDeletedNodes,
 		teamDetails,
 		setCallOut,
+		anchorElCallouts,
 		setAnchorElCallouts,
 		otherTeams,
 	} = props;
@@ -222,7 +223,9 @@ export const TeamsOkr: React.FC<any> = (props) => {
 										<>
 											<Tooltip
 												title={
-													!getLocalStorageItem('showCallouts') || getLocalStorageItem('hideCallouts')
+													!getLocalStorageItem('showCallouts') ||
+													getLocalStorageItem('hideCallouts') ||
+													anchorElCallouts === null
 														? element.fullname
 														: ''
 												}
@@ -338,7 +341,13 @@ export const TeamsOkr: React.FC<any> = (props) => {
 						{editEnabled && selectedTeams.length > 0 ? (
 							<Tooltip
 								arrow
-								title={!getLocalStorageItem('showCallouts') || getLocalStorageItem('hideCallouts') ? 'Edit' : ''}
+								title={
+									!getLocalStorageItem('showCallouts') ||
+									getLocalStorageItem('hideCallouts') ||
+									anchorElCallouts === null
+										? 'Edit'
+										: ''
+								}
 							>
 								<span className='edit-tree' onClick={callTreeNodes}>
 									<EditTreeIcon />
