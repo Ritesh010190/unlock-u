@@ -190,12 +190,16 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				isError = true;
 			}
 			let isInvalid = false;
-			if (newKeyList.find((ele: any) => !checkMandatoryFieldforKR(ele) && (ele.keyDescription !== '' && ele.keyDescription?.trim() !== ''))) {
+			if (
+				newKeyList.find(
+					(ele: any) => !checkMandatoryFieldforKR(ele) && ele.keyDescription !== '' && ele.keyDescription?.trim() !== ''
+				)
+			) {
 				isInvalid = true;
 			}
 			if (isError === true) {
 				showApiMsgs(t('Please enter Key Result description'), 'error');
-			} else if(!isInvalid){
+			} else if (!isInvalid) {
 				let newKeyListFiltered = newKeyList.filter((keyL: any) => keyL.keyDescription?.trim() !== '');
 				const newList =
 					newKeyListFiltered && newKeyListFiltered.length > 0
@@ -511,8 +515,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		}
 	};
 
-	const checkMandatoryFieldforKR = (krData:any) => {
-		console.log(krData, krData.metricId)
+	const checkMandatoryFieldforKR = (krData: any) => {
+		console.log(krData, krData.metricId);
 		if (krData?.metricId === Enums.ONE || krData?.metricId === Enums.TWO || krData?.metricId === Enums.THREE) {
 			krData.startValue = !krData.startValue ? 0 : krData.startValue;
 			krData.targetValue = !krData.targetValue ? 0 : krData.targetValue;
@@ -521,7 +525,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			}
 		}
 		return Boolean(krData) && krData.keyDescription.length >= Enums.DEFAULT_TYPE_CHAR && krData.metricId;
-	}
+	};
 
 	return (
 		<Fragment>

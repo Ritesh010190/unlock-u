@@ -43,7 +43,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 		setIsDataSaved,
 		activeOnboardingPanel,
 		finalSubmitted,
-		setFinalSubmitted
+		setFinalSubmitted,
 	} = props;
 
 	const loginUserAvatar = getUserDetails();
@@ -87,7 +87,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 	};
 	const checkMandatoryFieldforKR = () => {
 		let isValid = Boolean(objectiveDetail) && Boolean(objectiveDetail.myGoalsDetails);
-		if(isValid && objectiveDetail.myGoalsDetails.length) {
+		if (isValid && objectiveDetail.myGoalsDetails.length) {
 			let validKrs = objectiveDetail.myGoalsDetails.find((item: any) => {
 				if (item?.metricId === Enums.ONE || item?.metricId === Enums.TWO || item?.metricId === Enums.THREE) {
 					item.startValue = !item.startValue ? 0 : item.startValue;
@@ -96,7 +96,9 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 						return true;
 					}
 				}
-				return (item.keyDescription.length >= Enums.DEFAULT_TYPE_CHAR) && (item.metricId === 0 || item.metricId === undefined);
+				return (
+					item.keyDescription.length >= Enums.DEFAULT_TYPE_CHAR && (item.metricId === 0 || item.metricId === undefined)
+				);
 			});
 			isValid = !Boolean(validKrs);
 		}
