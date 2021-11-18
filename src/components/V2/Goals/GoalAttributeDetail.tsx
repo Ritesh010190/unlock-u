@@ -249,7 +249,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				setCallOut(calloutsData[1]);
 			}, 100);
 		} else if (currentCalloutIndex === 1) {
-			if (loggedInUserDetail.isTeamLeader || isCoachAccess) {
+			if ((loggedInUserDetail.isTeamLeader || isCoachAccess) && nature !== 0) {
 				if (inputRefOkrGoalType.current) {
 					if (loggedInUserDetail.isTeamLeader) {
 						setAnchorElCallouts(inputRefOkrGoalType.current);
@@ -319,7 +319,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			setAnchorElCallouts(inputRefOkrDescription.current);
 			setCallOut(calloutsData[1]);
 		} else if (currentCalloutIndex === 3) {
-			if (loggedInUserDetail.isTeamLeader || isCoachAccess) {
+			if ((loggedInUserDetail.isTeamLeader || isCoachAccess) && nature !== 0) {
 				var element = document.getElementById('obj-name');
 				if (element && getLocalStorageItem('showCallouts')) {
 					element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
@@ -354,7 +354,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				if (element && getLocalStorageItem('showCallouts')) {
 					element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
 				}
-				if (loggedInUserDetail.isTeamLeader || isCoachAccess) {
+				if ((loggedInUserDetail.isTeamLeader || isCoachAccess) && nature !== 0) {
 					if (loggedInUserDetail.isTeamLeader) {
 						setAnchorElCallouts(inputRefOkrGoalType.current);
 						setCallOut({
@@ -1504,7 +1504,9 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																			text={item.name}
 																			icon={item.goalTypeId === Enums.ONE ? <TeamIcon /> : <IndividualIcon />}
 																			title={
-																				!getLocalStorageItem('showCallouts') || getLocalStorageItem('hideCallouts')
+																				!getLocalStorageItem('showCallouts') ||
+																				getLocalStorageItem('hideCallouts') ||
+																				anchorElCallouts === null
 																					? item.goalTypeId === Enums.ONE
 																						? t('teamsToggleBtn')
 																						: t('indvToggleBtn')
@@ -1559,6 +1561,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 									setDeletedNodes={setDeletedNodes}
 									teamDetails={teamDetails}
 									setCallOut={setCallOut}
+									anchorElCallouts={anchorElCallouts}
 									setAnchorElCallouts={setAnchorElCallouts}
 									initialCallout={initialCallout}
 									otherTeams={otherTeams}
@@ -1870,7 +1873,13 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 										updateGoalStartDate(detail, false);
 									}
 								}}
-								type={!getLocalStorageItem('showCallouts') || getLocalStorageItem('hideCallouts') ? 'goal' : ''}
+								type={
+									!getLocalStorageItem('showCallouts') ||
+									getLocalStorageItem('hideCallouts') ||
+									anchorElCallouts === null
+										? 'goal'
+										: ''
+								}
 							/>
 							<DatePicker
 								currentCycleEndDate={currentCycleEndDate}
@@ -1932,7 +1941,13 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 										updateGoalDueDate(detail.endOfMonthDate, false);
 									}
 								}}
-								type={!getLocalStorageItem('showCallouts') || getLocalStorageItem('hideCallouts') ? 'goal' : ''}
+								type={
+									!getLocalStorageItem('showCallouts') ||
+									getLocalStorageItem('hideCallouts') ||
+									anchorElCallouts === null
+										? 'goal'
+										: ''
+								}
 							/>
 						</Box>
 						{!goalsAttribute.isPrivate && (
