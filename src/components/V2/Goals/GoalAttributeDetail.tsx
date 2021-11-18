@@ -1471,7 +1471,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																variant='contained'
 																color='primary'
 															>
-																{goalTypes.map((item: any) =>
+																{goalTypes.map((item: any) => (
 																	<OKRButton
 																		className={`teams-btn assign-${item?.name?.toLowerCase()} ${
 																			item.goalTypeId === currentGoalId ? 'active' : ''
@@ -1496,7 +1496,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																			)
 																		}
 																	/>
-																)}
+																))}
 															</ButtonGroup>
 															{goalAttrDateError.type === 'objectiveTypeError' && (
 																<span className='error-span'>{goalAttrDateError.error}</span>
