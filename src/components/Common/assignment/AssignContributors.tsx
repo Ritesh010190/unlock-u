@@ -123,7 +123,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 
 	const onHandleAddUserClick = (event: any) => {
 		if (goalTypeId === 2 || isContributorOnly === true) {
-			contributorDetails.length > 0 && prepareIndividualData();
+			prepareIndividualData();
 			setCustomStyle(false);
 			setAddContributorAnchorEl(addContributorAnchorEl ? null : event.currentTarget);
 			setAddContributorOpen(true);
