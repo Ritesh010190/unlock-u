@@ -1923,7 +1923,9 @@
 	margin-left: -2.5em;
 	margin-top: 0.5em;
 	@include animation(fade-in 0.8s);
-
+	&.assignContributorTooltip {
+		z-index: 9999;
+	}
 	&.create-title-guidedtext {
 		margin-left: -1.5625em;
 	}
