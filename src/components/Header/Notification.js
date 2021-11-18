@@ -30,6 +30,7 @@ import { useHistory } from 'react-router-dom';
 import PersonalFeedbackMenu from '../PersonalFeedback';
 import { AnimatedIcon } from '../Common/AnimatedIcon';
 import NotificationImage from '../../images/notification.svg';
+import { Enums } from '../../config/enums';
 
 function NotificationTabPanel(props) {
 	const { children, value, index, ...other } = props;
@@ -79,6 +80,7 @@ export default function Notification(props) {
 
 	/** call fetch notification at initial loading */
 	useEffect(() => {
+		fetchNotifications();
 		return () => {
 			setModalOpen(false);
 			resetNotification();
@@ -116,16 +118,32 @@ export default function Notification(props) {
 
 	const [pageIndex, setPageIndex] = useState(1);
 	const [pageSize, setPageSize] = useState(10);
+	const [notificationData, setNotificationData] = useState([]);
+	const [alertData, setAlertData] = useState([]);
 	/** fetch notification */
-	const fetchNotifications = () => {
+	const fetchNotifications = async () => {
 		if (userDetail && userDetail.employeeId) {
-			props.userUnreadNotification(`EmployeeId=${userDetail.employeeId}`);
-
-			//props.userUnreadNotification(`EmployeeId=${userDetail.employeeId}&NotificationType=2`);
+			const response = await props.fetchNotification(
+				`EmployeeId=${userDetail.employeeId}&NotificationType=1&pageIndex=${pageIndex}&pageSize=${pageSize}`
+			);
+			if (response.data.status === Enums.STATUS_SUCCESS) {
+				setNotificationData(response?.data?.entity.records);
+			}
 
 			setTimeout(() => {
 				redirectToUrl();
 			}, 1000);
+		}
+	};
+
+	const fetchAlerts = async () => {
+		if (userDetail && userDetail.employeeId) {
+			const response = await props.fetchNotification(
+				`EmployeeId=${userDetail.employeeId}&NotificationType=2&pageIndex=${pageIndex}&pageSize=${pageSize}`
+			);
+			if (response.data.status === Enums.STATUS_SUCCESS) {
+				setAlertData(response?.data?.entity.records);
+			}
 		}
 	};
 
@@ -209,7 +227,7 @@ export default function Notification(props) {
 			}
 
 			if (item.url && item.url.includes('PersonalFeedback')) {
-				const itemArray = item.url.split('/');
+				const itemArray = item.url && item.url.split('/');
 				const type = itemArray[1] ? parseInt(itemArray[1]) : 0;
 				if (type === 1) {
 					//1 --- give drawer --- if requested
@@ -231,7 +249,7 @@ export default function Notification(props) {
 					setFeedbackData({ feedbackDetailId: feedbackDetailId });
 				}
 			} else if (item.url && item.url.includes('Feedback')) {
-				const itemArray = item.url.split('/');
+				const itemArray = item.url && item.url.split('/');
 				const type = itemArray[1] ? parseInt(itemArray[1]) : 0;
 				const id = itemArray[2] ? parseInt(itemArray[2]) : 0;
 				if (type && type === 3) {
@@ -272,7 +290,7 @@ export default function Notification(props) {
 					}
 				}
 			} else if (item.url && item.url.includes('Comments')) {
-				const itemArray = item.url.split('/');
+				const itemArray = item.url && item.url.split('/');
 				const type = itemArray[1] ? itemArray[1].trim() : 0;
 				const id = itemArray[2] ? itemArray[2].trim() : 0;
 				const feedbackDetailId = itemArray[3] ? itemArray[3].trim() : 0;
@@ -287,7 +305,7 @@ export default function Notification(props) {
 					}
 				}
 			} else if (item.url && item.url.includes('Contributors')) {
-				const itemArray = item.url.split('/');
+				const itemArray = item.url && item.url.split('/');
 				const goalId = itemArray[1] ? itemArray[1].trim() : 0;
 				let { currentYear } = getQuarterStartEnd();
 				const year = getLocalStorageItem('year') || currentYear;
@@ -301,7 +319,7 @@ export default function Notification(props) {
 					props.updateRoute(HOME);
 				}
 			} else if (item.url && item.url.includes('Alignment')) {
-				const itemArray = item.url.split('/');
+				const itemArray = item.url && item.url.split('/');
 				const goalId = itemArray[2] ? itemArray[2].trim() : 0;
 				let { currentYear } = getQuarterStartEnd();
 				const year = getLocalStorageItem('year') || currentYear;
@@ -317,7 +335,7 @@ export default function Notification(props) {
 				}
 			} else if (item.url && item.url.includes('KRAcceptDecline')) {
 				removeLocalStorageItem('currentUser');
-				const itemArray = item.url.split('/');
+				const itemArray = item.url && item.url.split('/');
 				const krId = itemArray[2] ? parseInt(itemArray[2]) : 0; // this is objective id
 				const objId = itemArray[3] ? parseInt(itemArray[3]) : 0; // this is kr id
 				// props.resetOkr();
@@ -337,7 +355,7 @@ export default function Notification(props) {
 				history.push(HOME);
 				props.updateRoute(HOME);
 			} else if (item.url && item.url.includes('hightlightOKR')) {
-				const itemArray = item.url.split('/');
+				const itemArray = item.url && item.url.split('/');
 				const id = itemArray[1] ? parseInt(itemArray[1]) : 0; // Objective id
 				const goalType = Boolean(itemArray[2]) ? itemArray[2] : 0;
 				removeLocalStorageItem('currentUser');
@@ -395,35 +413,41 @@ export default function Notification(props) {
 		);
 	};
 	const checkKrAssignment = (notification) => {
-		const itemArray = notification.url.split('/');
-		const type = itemArray[4] ? parseInt(itemArray[4]) : 0; //=== 0 = action already been taken yet
-		let flag = false;
-		if (notification.url && notification.url.toLowerCase().includes('krassignment')) {
-			if (type > 0) {
-				flag = true;
+		const itemArray = notification.url && notification.url.split('/');
+		if (itemArray && itemArray.length > 1) {
+			const type = itemArray[4] ? parseInt(itemArray[4]) : 0; //=== 0 = action already been taken yet
+			let flag = false;
+			if (notification.url && notification.url.toLowerCase().includes('krassignment')) {
+				if (type > 0) {
+					flag = true;
+				} else {
+					flag = false;
+				}
 			} else {
 				flag = false;
 			}
-		} else {
-			flag = false;
+			return flag;
 		}
-		return flag;
+		return false;
 	};
 
 	const checkRequestOneOnOneType = (notification) => {
-		const itemArray = notification.url.split('/');
-		const type = itemArray[1] ? parseInt(itemArray[1]) : 0;
-		let flag = false;
-		if (notification.url && notification.url.includes('PersonalFeedback')) {
-			if (type === 3 && notification.notificationTypeId === 4) {
-				flag = true;
+		const itemArray = notification.url && notification.url.split('/');
+		if (itemArray && itemArray.length > 1) {
+			const type = itemArray[1] ? parseInt(itemArray[1]) : 0;
+			let flag = false;
+			if (notification.url && notification.url.includes('PersonalFeedback')) {
+				if (type === 3 && notification.notificationTypeId === 4) {
+					flag = true;
+				} else {
+					flag = false;
+				}
 			} else {
 				flag = false;
 			}
-		} else {
-			flag = false;
+			return flag;
 		}
-		return flag;
+		return false;
 	};
 	const requestOneOnOneAcceptOrReject = (_event, notification, status) => {
 		try {
@@ -466,7 +490,7 @@ export default function Notification(props) {
 
 	const requestKrAssignment = async (notification, status) => {
 		try {
-			const itemArray = notification.url.split('/');
+			const itemArray = notification.url && notification.url.split('/');
 			const krId = itemArray[2] ? parseInt(itemArray[2]) : 0;
 			const okrId = itemArray[3] ? parseInt(itemArray[3]) : 0;
 			if (krId > 0) {
@@ -524,16 +548,33 @@ export default function Notification(props) {
 				{
 					<div className='notification-tabs-area'>
 						<Tabs value={value} onChange={handleTabChange} aria-label='notification tabs'>
-							<Tab label={getNotificationTab(0, 'Notifications')} {...a11yProps(0)} />
-							<Tab label={getNotificationTab(1, 'Alerts')} {...a11yProps(1)} onClick={(e) => readAlerts(e)} />
+							<Tab
+								label={getNotificationTab(0, 'Notifications')}
+								{...a11yProps(0)}
+								onClick={(e) => {
+									setPageIndex(1);
+									setPageSize(10);
+									fetchNotifications();
+								}}
+							/>
+							<Tab
+								label={getNotificationTab(1, 'Alerts')}
+								{...a11yProps(1)}
+								onClick={(e) => {
+									setPageIndex(1);
+									setPageSize(10);
+									fetchAlerts();
+									readAlerts(e);
+								}}
+							/>
 						</Tabs>
 						<NotificationTabPanel value={value} index={0}>
 							<List autoFocusItem={openNotification} id='menu-list-grow'>
 								{props?.listNotificationResult?.getMessage && (
 									<Typography className='unread-message-count'>{getUnreadCount(0)}</Typography>
 								)}
-								{props?.listNotificationResult?.getMessage && props?.listNotificationResult?.getMessage?.length > 0 ? (
-									props.listNotificationResult.getMessage.map((item) => (
+								{notificationData && notificationData.length > 0 ? (
+									notificationData.map((item) => (
 										<ListItem
 											key={item.id}
 											style={{ cursor: 'pointer' }}
@@ -618,8 +659,8 @@ export default function Notification(props) {
 								{props?.listNotificationResult?.getSystem && (
 									<Typography className='unread-message-count'>{getUnreadCount(1)}</Typography>
 								)}
-								{props?.listNotificationResult?.getSystem && props?.listNotificationResult?.getSystem?.length > 0 ? (
-									props.listNotificationResult.getSystem.map((item) => (
+								{alertData && alertData.length > 0 ? (
+									alertData.map((item) => (
 										<ListItem key={`notification${item.id}`} className={item.isRead === false ? 'unread-message' : ''}>
 											<Avatar>
 												<NotificationAlertIcon />
