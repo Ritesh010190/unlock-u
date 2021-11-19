@@ -2841,6 +2841,26 @@ span.text-name {
 			padding-left: 0.6em;
 		}
 	}
+	.assign-contributor-message {
+		margin-top: 1.5em;
+		border-bottom: 1.4px solid $color2Light1;
+		padding: 0 0 0.75em;
+		&:hover {
+			border-bottom: 1.4px solid $color1;
+			.MuiFormLabel-root {
+				color: $color1 !important;
+			}
+		}
+		&.Mui-error {
+			border-bottom: 1.4px solid $backgroundColor6;
+			.MuiFormLabel-root {
+				color: $backgroundColor6 !important;
+			}
+			&:hover {
+				border-bottom: 1.4px solid $backgroundColor6;
+			}
+		}
+	}
 }
 
 .pos-rel {
@@ -3817,4 +3837,22 @@ body .MuiPopover-root{
 	font-weight:500;
 	color:#000;
 	}
+}
+.add-kr-textfield{
+.okr-field-actions{
+	.MuiButton-text.settings-btn-error {
+	color: $backgroundColor6;
+	.icon {
+		@include animation(rotation 2s linear infinite);
+		//animation-iteration-count: infinite;
+		margin-right: 5px;
+		svg {
+			margin-right: 0px;
+			path {
+				fill: $backgroundColor6;
+			}
+		}
+	}
+}
+}
 }

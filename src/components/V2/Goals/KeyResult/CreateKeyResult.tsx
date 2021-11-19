@@ -220,7 +220,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 	};
 
 	const validateAddKRForm = (formData: any) => {
-		if (formData?.metricId === 0) {
+		if (!formData?.metricId) {
 			setKRAttrDateError({
 				error: t('noMetricSelected'),
 				helperText: t('noMetricSelected'),
@@ -666,6 +666,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 							setCallOut={setCallOut}
 							setAnchorElCallouts={setAnchorElCallouts}
 							initialCallout={initialCallout}
+							isNewKr={true}
 							{...props}
 						/>
 					)}

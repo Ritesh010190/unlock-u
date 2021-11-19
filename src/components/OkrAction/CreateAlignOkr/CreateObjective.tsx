@@ -52,6 +52,8 @@ export const CreateObjective: React.FC<any> = (props) => {
 	/** ========= state hooks start ============*/
 
 	const [durationCycleDetail, setDurationCycleDetail] = useState<any>(null);
+	const [finalSubmitted, setFinalSubmitted] = useState(false);
+
 	useEffect(() => {
 		const durationForQuarter = getEndDateForEveryMonthForQuarter(
 			cycleStartDate,
@@ -204,6 +206,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 	 * @param formData
 	 */
 	const addNewKR = (formData: any, okrDetails: any) => {
+		setFinalSubmitted(false);
 		const length = okrDetails.myGoalsDetails.length;
 		const index = formData ? okrDetails.myGoalsDetails.findIndex((data: any) => data.id === formData.id) : -1;
 		if (index + Enums.ONE === length) {
@@ -435,6 +438,12 @@ export const CreateObjective: React.FC<any> = (props) => {
 						if (data.linkedObjective && data.linkedObjective.objectiveId && !data.linkedObjectiveId) {
 							data.linkedObjectiveId = data.linkedObjective.objectiveId;
 						}
+
+						if (goalsAttribute.goalTypeId === 1) {
+							data.owner = goalsAttribute?.teamOkrRequests[0].isMyTeam
+								? goalsAttribute.owner
+								: goalsAttribute?.teamOkrRequests[0].organisationHead;
+						}
 						const response = await props.updateGoalAttributes(data);
 						if (response && response.data && response.data.status === 200) {
 							if (event && event.ownerChanged === true) {
@@ -599,7 +608,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 				setOpenDrawer(false);
 				setGoalsAttribute({});
 			} else if (modalProps.type === 'Goal') {
-				if (autoSaveData) {
+				/*if (autoSaveData) {
 					const { myGoalsDetails } = objectiveDetail;
 					const updatedDetail =
 						myGoalsDetails && myGoalsDetails.length > 0
@@ -620,7 +629,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 				}
 				removeLocalStorageItem('showCallouts');
 				removeLocalStorageItem('hideCallouts');
-				props.updateCalloutPanel('');
+				props.updateCalloutPanel('');*/
 			} else if (modalProps.type === 'DeleteKR') {
 				const { myGoalsDetails } = objectiveDetail;
 				const updatedKeyResultDetails = myGoalsDetails.filter((ele: any) => ele.id !== modalProps.details.id);
@@ -896,6 +905,8 @@ export const CreateObjective: React.FC<any> = (props) => {
 				isAutoSaving={isAutoSaving}
 				isDataSaved={isDataSaved}
 				setIsDataSaved={setIsDataSaved}
+				setFinalSubmitted={setFinalSubmitted}
+				finalSubmitted={finalSubmitted}
 			/>
 			{openDrawer && (
 				<GoalAttributes
