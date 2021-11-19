@@ -83,7 +83,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	const [isTargetValueUpdated, setIsTargetValueUpdated] = useState<Boolean>(false);
 	const [isStartValueUpdated, setIsStartValueUpdated] = useState<Boolean>(false);
 	const [isContributorUpdated, setIsContributorUpdated] = useState<Boolean>(false);
-	const [krDesc, setKrDesc] = useState<boolean>(false);
+	const [krDesc, setKrDesc] = useState<boolean>(keyAttribute?.goalKeyId ? false : true);
 	const loggedInUserDetail = getUserDetails();
 
 	const staticModalProps = {
