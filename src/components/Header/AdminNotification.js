@@ -168,17 +168,6 @@ export default function AdminNotification(props) {
 		setNotificationId(0);
 	};
 
-	/** get unread message */
-	const getUnreadCount = (count) => {
-		if (props.listNotificationForAdminResult) {
-			const unreadCount =
-				props?.listNotificationForAdminResult?.unreadNotifications[count]?.countUnreadNotifications || 0;
-			return t('unreadMessages', { unreadCount: unreadCount });
-		}
-
-		return '';
-	};
-
 	const resetNotificationData = () => {
 		setFeedbackRedirection(false);
 		setFeedbackData({});
@@ -214,19 +203,12 @@ export default function AdminNotification(props) {
 
 	const readAlerts = async (e) => {
 		e.preventDefault();
-		const { listNotificationForAdminResult } = props;
 		try {
-			if (
-				userDetail &&
-				userDetail.employeeId &&
-				listNotificationForAdminResult &&
-				listNotificationForAdminResult?.unreadNotifications &&
-				listNotificationForAdminResult?.unreadNotifications[1]?.countUnreadNotifications > 0
-			) {
+			if (userDetail && userDetail.employeeId) {
 				const data = `employeeId=${userDetail.employeeId}`;
 				const resp = await props.readAlerts(data);
 				if (resp) {
-					//fetch notification is done from interceptor
+					props.adminUnreadNotification(data);
 				}
 			}
 		} catch (err) {}
@@ -234,19 +216,13 @@ export default function AdminNotification(props) {
 
 	/** render notification tab */
 	const getNotificationTab = (tab, text) => {
-		const { listNotificationForAdminResult } = props;
+		const count =
+			tab === 0
+				? parseInt(props?.adminUnreadNotificationResult.notificationCount)
+				: parseInt(props?.adminUnreadNotificationResult.alertCount);
 
-		return listNotificationForAdminResult &&
-			listNotificationForAdminResult.unreadNotifications &&
-			listNotificationForAdminResult?.unreadNotifications[tab]?.countUnreadNotifications > 0 ? (
-			<Badge
-				color='secondary'
-				variant='dot'
-				invisible={
-					Boolean(!props.listNotificationForAdminResult) ||
-					props.listNotificationForAdminResult.unreadNotifications[tab].countUnreadNotifications === 0
-				}
-			>
+		return count > 0 ? (
+			<Badge color='secondary' variant='dot' invisible={count === 0}>
 				{text}
 			</Badge>
 		) : (
@@ -258,8 +234,9 @@ export default function AdminNotification(props) {
 		<div className='notification-area'>
 			<IconButton
 				className={
-					props?.listNotificationForAdminResult?.length ||
-					props?.listNotificationForAdminResult?.totalUnreadNotifications > 0
+					parseInt(props?.adminUnreadNotificationResult.notificationCount) +
+						parseInt(props?.adminUnreadNotificationResult.alertCount) >
+					0
 						? 'notification-btn notification-btn-alert'
 						: 'notification-btn'
 				}
@@ -271,9 +248,9 @@ export default function AdminNotification(props) {
 					className='chat-bubble'
 					color='secondary'
 					invisible={
-						Boolean(!props.listNotificationForAdminResult) ||
-						props?.listNotificationForAdminResult.length === 0 ||
-						props?.listNotificationForAdminResult?.totalUnreadNotifications === 0
+						parseInt(props?.adminUnreadNotificationResult.notificationCount) +
+							parseInt(props?.adminUnreadNotificationResult.alertCount) ===
+						0
 					}
 				>
 					<NotificationIcon />
@@ -318,9 +295,10 @@ export default function AdminNotification(props) {
 					{loader && <LinearLoader data={props.listNotificationForAdminSuccess} />}
 					<NotificationTabPanel value={value} index={0}>
 						<List autoFocusItem={openNotification} id='menu-list-grow'>
-							{console.log('adminUnreadNotificationResult======>', props.adminUnreadNotificationResult)}
-							{props?.listNotificationForAdminResult?.getMessage && (
-								<Typography className='unread-message-count'>{getUnreadCount(0)}</Typography>
+							{props?.adminUnreadNotificationResult.notificationCount && (
+								<Typography className='unread-message-count'>
+									{t('unreadMessages', { unreadCount: props?.adminUnreadNotificationResult.notificationCount })}
+								</Typography>
 							)}
 							{notificationData && notificationData.length > 0 ? (
 								notificationData.map((item) => (
@@ -363,8 +341,12 @@ export default function AdminNotification(props) {
 					</NotificationTabPanel>
 					<NotificationTabPanel value={value} index={1}>
 						<List id='menu-list-grow'>
-							{props?.listNotificationForAdminResult?.getSystem && (
-								<Typography className='unread-message-count'>{getUnreadCount(1)}</Typography>
+							{props?.adminUnreadNotificationResult.alertCount ? (
+								<Typography className='unread-message-count'>
+									{t('unreadMessages', { unreadCount: props?.adminUnreadNotificationResult.alertCount })}
+								</Typography>
+							) : (
+								<></>
 							)}
 							{alertData && alertData.length > 0 ? (
 								alertData.map((item) => (

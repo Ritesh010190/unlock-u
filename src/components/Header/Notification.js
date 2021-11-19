@@ -372,19 +372,12 @@ export default function Notification(props) {
 
 	const readAlerts = async (e) => {
 		e.preventDefault();
-		const { listNotificationResult } = props;
 		try {
-			if (
-				userDetail &&
-				userDetail.employeeId &&
-				listNotificationResult &&
-				listNotificationResult?.unreadNotifications &&
-				listNotificationResult?.unreadNotifications[1]?.countUnreadNotifications > 0
-			) {
+			if (userDetail && userDetail.employeeId) {
 				const data = `employeeId=${userDetail.employeeId}`;
 				const resp = await props.readAlerts(data);
 				if (resp) {
-					//handle notification after read TBD
+					props.adminUnreadNotification(data);
 				}
 			}
 		} catch (err) {}
@@ -392,19 +385,12 @@ export default function Notification(props) {
 
 	/** render notification tab */
 	const getNotificationTab = (tab, text) => {
-		const { listNotificationResult } = props;
-
-		return listNotificationResult &&
-			listNotificationResult.unreadNotifications &&
-			listNotificationResult?.unreadNotifications[tab]?.countUnreadNotifications > 0 ? (
-			<Badge
-				color='secondary'
-				variant='dot'
-				invisible={
-					Boolean(!props.listNotificationResult) ||
-					props.listNotificationResult.unreadNotifications[tab].countUnreadNotifications === 0
-				}
-			>
+		const count =
+			tab === 0
+				? parseInt(props?.userUnreadNotificationResult.notificationCount)
+				: parseInt(props?.userUnreadNotificationResult.alertCount);
+		return count ? (
+			<Badge color='secondary' variant='dot' invisible={count === 0}>
 				{text}
 			</Badge>
 		) : (
@@ -513,7 +499,9 @@ export default function Notification(props) {
 		<div className='notification-area'>
 			<IconButton
 				className={
-					props?.listNotificationResult?.length || props?.listNotificationResult?.totalUnreadNotifications > 0
+					parseInt(props?.userUnreadNotificationResult.notificationCount) +
+						parseInt(props?.userUnreadNotificationResult.alertCount) >
+					0
 						? 'notification-btn notification-btn-alert'
 						: 'notification-btn'
 				}
@@ -525,9 +513,9 @@ export default function Notification(props) {
 					className='chat-bubble'
 					color='secondary'
 					invisible={
-						Boolean(!props.listNotificationResult) ||
-						props?.listNotificationResult.length === 0 ||
-						props?.listNotificationResult?.totalUnreadNotifications === 0
+						parseInt(props?.userUnreadNotificationResult.notificationCount) +
+							parseInt(props?.userUnreadNotificationResult.alertCount) ===
+						0
 					}
 				>
 					<NotificationIcon />
@@ -658,10 +646,12 @@ export default function Notification(props) {
 					</NotificationTabPanel>
 					<NotificationTabPanel value={value} index={1}>
 						<List id='menu-list-grow'>
-							{props?.userUnreadNotificationResult.alertCount && (
+							{props?.userUnreadNotificationResult.alertCount ? (
 								<Typography className='unread-message-count'>
 									{t('unreadMessages', { unreadCount: props?.userUnreadNotificationResult.alertCount })}
 								</Typography>
+							) : (
+								<></>
 							)}
 							{alertData && alertData.length > 0 ? (
 								alertData.map((item) => (
