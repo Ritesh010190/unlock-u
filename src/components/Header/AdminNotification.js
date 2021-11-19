@@ -285,6 +285,7 @@ export default function AdminNotification(props) {
 							label={getNotificationTab(0, 'Notifications')}
 							{...a11yProps(0)}
 							onClick={() => {
+								setAlertData([]);
 								setNotificationData([]);
 								fetchAdminNotifications(0);
 							}}
@@ -294,6 +295,7 @@ export default function AdminNotification(props) {
 							{...a11yProps(1)}
 							onClick={(e) => {
 								setAlertData([]);
+								setNotificationData([]);
 								fetchAdminAlerts(0);
 								readAlerts(e);
 							}}
