@@ -424,8 +424,8 @@ export const TeamsOkr: React.FC<any> = (props) => {
 export const UserInfo = (props: any) => {
 	let kr = props.userInfo;
 	return (
-		<div className='teams-listing'>
-			<div>
+		<Box className='teams-listing'>
+			<ListItemAvatar>
 				{kr && kr.imagePath ? (
 					<Avatar alt={`${kr.fullname}`} src={kr.imagePath} />
 				) : (
@@ -442,8 +442,8 @@ export const UserInfo = (props: any) => {
 						})}
 					</Avatar>
 				)}
-			</div>
-			<div className='contributor-info'>
+			</ListItemAvatar>
+			<Box className='contributor-info'>
 				<Typography variant='body1'>{kr.fullname}</Typography>
 				<Typography className='secondary-text-div' variant='body2'>
 					{kr.teamCount !== undefined ? <span className='secondary-text-span'>{kr.teamCount} Teams(s)</span> : ''}
@@ -470,7 +470,7 @@ export const UserInfo = (props: any) => {
 						{kr.secondaryText}
 					</Typography>
 				)}
-			</div>
-		</div>
+			</Box>
+		</Box>
 	);
 };
