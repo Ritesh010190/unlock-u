@@ -18,6 +18,7 @@ interface OKRButtonProps {
 	handleLeave?: (event: any) => void;
 	tooltipClassName?: string;
 	buttonType?: any;
+	id?: string;
 }
 
 export const OKRButton: React.FC<OKRButtonProps> = (props) => {
@@ -34,6 +35,7 @@ export const OKRButton: React.FC<OKRButtonProps> = (props) => {
 		handleLeave,
 		tooltipClassName,
 		buttonType,
+		id,
 	} = props;
 
 	return (
@@ -47,6 +49,7 @@ export const OKRButton: React.FC<OKRButtonProps> = (props) => {
 						style={style || {}}
 						onMouseOver={handleOver}
 						onMouseLeave={handleLeave}
+						id={id ? id : ''}
 					>
 						<span className='icon'>{icon}</span> {text || ''}
 						{percentage && !isNaN(percentage?.teamScore) && (
@@ -64,6 +67,7 @@ export const OKRButton: React.FC<OKRButtonProps> = (props) => {
 					style={style || {}}
 					onMouseOver={handleOver}
 					onMouseLeave={handleLeave}
+					id={id ? id : ''}
 				>
 					<span className='icon'>{icon}</span> {text || ''}
 					{percentage && !isNaN(percentage?.teamScore) && (
