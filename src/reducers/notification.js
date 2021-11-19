@@ -23,7 +23,6 @@ export default function notificationReducer(state = INITIAL_STATE, action) {
 				userUnreadNotificationStatus: 'pending',
 			};
 		case actionTypes.USER_UNREAD_NOTIFICATION_SUCCESS:
-			console.log('action.payload', action.payload);
 			return {
 				...state,
 				userUnreadNotificationStatus: 'success',

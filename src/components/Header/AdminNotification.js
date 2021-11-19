@@ -79,16 +79,21 @@ export default function AdminNotification(props) {
 		const data = `EmployeeId=${userDetail.employeeId}`;
 		props.adminUnreadNotification(data);
 		setAllAlertRead(false);
-		setNotificationData([]);
-		fetchAdminNotifications(0);
 		return () => {
 			setModalOpen(false);
 			resetNotification();
 		};
 	}, []);
+	useEffect(() => {
+		if (
+			props?.adminUnreadNotificationResult.notificationCount === 0 &&
+			props?.adminUnreadNotificationResult.alertCount > 0
+		) {
+			setValue(1);
+		}
+	}, [props?.adminUnreadNotificationResult.notificationCount, props?.adminUnreadNotificationResult.alertCount]);
 
 	/** delete notification tracking */
-
 	useEffect(() => {
 		if (deleteNotificationSuccess) {
 			enqueueSnackbar(t('deleteNotification'), { variant: 'success', autoHideDuration: 5000 });
@@ -132,6 +137,16 @@ export default function AdminNotification(props) {
 
 	/** open notification */
 	const handleNotificationOpen = () => {
+		setNotificationData([]);
+		setAlertData([]);
+		if (
+			props?.adminUnreadNotificationResult.notificationCount === 0 &&
+			props?.adminUnreadNotificationResult.alertCount > 0
+		) {
+			fetchAdminAlerts(0);
+		} else {
+			fetchAdminNotifications(0);
+		}
 		setNotificationId(0);
 		setFeedbackRedirection(false);
 		setFeedbackData({});
