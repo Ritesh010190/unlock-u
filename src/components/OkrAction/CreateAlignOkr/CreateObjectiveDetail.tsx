@@ -317,6 +317,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [inputRefOkrTitle]);
 
+	const [handIconShowed, setHandIconShowed] = useState(false);
 	//black tooltip for seeting icon
 	useEffect(() => {
 		//Callout for Setting OKR Icon
@@ -325,18 +326,20 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 			Boolean(objectiveDetail) &&
 			objectiveDetail.objectiveName.length >= 1
 		) {
-			if (Boolean(objectiveDetail) && objectiveDetail.objectiveName.length >= 1) {
+			if (!handIconShowed) {
+				setHandIconShowed(true);
 				setShowCallouts(true);
 				setAnchorElCallouts(inputRefOkrSetting.current);
 				setCallOut(calloutsData[4]);
 				setTimeout(() => {
 					setAnchorElCallouts(null);
 					setCallOut(initialCallout);
-				}, 3000);
-			} else {
-				setAnchorElCallouts(null);
-				setCallOut(initialCallout);
+				}, 5000);
 			}
+		}
+		if (Boolean(objectiveDetail) && objectiveDetail.objectiveName.length <= 0) {
+			setAnchorElCallouts(null);
+			setCallOut(initialCallout);
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [objectiveDetail.objectiveName]);
