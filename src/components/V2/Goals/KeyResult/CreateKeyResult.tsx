@@ -666,7 +666,6 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 							setCallOut={setCallOut}
 							setAnchorElCallouts={setAnchorElCallouts}
 							initialCallout={initialCallout}
-							isNewKr={true}
 							{...props}
 						/>
 					)}
