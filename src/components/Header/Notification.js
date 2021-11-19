@@ -84,6 +84,7 @@ export default function Notification(props) {
 	useEffect(() => {
 		const data = `EmployeeId=${userDetail.employeeId}`;
 		props.userUnreadNotification(data);
+		setAllAlertRead(false);
 		return () => {
 			setModalOpen(false);
 			resetNotification();
@@ -158,6 +159,7 @@ export default function Notification(props) {
 
 	/** open notification */
 	const handleNotificationOpen = () => {
+		setNotificationData([]);
 		fetchNotifications(0);
 		setNotificationId(0);
 		setFeedbackRedirection(false);
@@ -221,7 +223,10 @@ export default function Notification(props) {
 			if (Boolean(item.id) && item.id) {
 				props.readSingleNotification(item.id).then((resp) => {
 					if (resp) {
-						//fetch notification is done from interceptor
+						const element = document.getElementById(`notification${item.id}`);
+						if (element) {
+							element.classList.remove('unread-message');
+						}
 					}
 				});
 			}
@@ -370,6 +375,7 @@ export default function Notification(props) {
 		} catch (err) {}
 	};
 
+	const [allAlertRead, setAllAlertRead] = useState(false);
 	const readAlerts = async (e) => {
 		e.preventDefault();
 		try {
@@ -378,6 +384,7 @@ export default function Notification(props) {
 				const resp = await props.readAlerts(data);
 				if (resp) {
 					props.adminUnreadNotification(data);
+					setAllAlertRead(true);
 				}
 			}
 		} catch (err) {}
@@ -565,7 +572,8 @@ export default function Notification(props) {
 							{notificationData && notificationData.length > 0 ? (
 								notificationData.map((item) => (
 									<ListItem
-										key={item.id}
+										key={`notification${item.id}`}
+										id={`notification${item.id}`}
 										style={{ cursor: 'pointer' }}
 										className={!item.isRead ? 'unread-message' : ''}
 									>
@@ -655,7 +663,11 @@ export default function Notification(props) {
 							)}
 							{alertData && alertData.length > 0 ? (
 								alertData.map((item) => (
-									<ListItem key={`notification${item.id}`} className={item.isRead === false ? 'unread-message' : ''}>
+									<ListItem
+										key={`alert${item.id}`}
+										id={`alert${item.id}`}
+										className={!item.isRead && !allAlertRead ? 'unread-message' : ''}
+									>
 										<Avatar>
 											<NotificationAlertIcon />
 										</Avatar>

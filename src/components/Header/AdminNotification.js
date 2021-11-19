@@ -78,6 +78,8 @@ export default function AdminNotification(props) {
 	useEffect(() => {
 		const data = `EmployeeId=${userDetail.employeeId}`;
 		props.adminUnreadNotification(data);
+		setAllAlertRead(false);
+		setNotificationData([]);
 		fetchAdminNotifications(0);
 		return () => {
 			setModalOpen(false);
@@ -181,7 +183,10 @@ export default function AdminNotification(props) {
 		try {
 			props.readSingleNotification(item.id).then((resp) => {
 				if (resp) {
-					//fetch notification is done from interceptor
+					const element = document.getElementById(`notification${item.id}`);
+					if (element) {
+						element.classList.remove('unread-message');
+					}
 				}
 			});
 			if (item.url && item.url.includes('Organization')) {
@@ -201,6 +206,7 @@ export default function AdminNotification(props) {
 		} catch (err) {}
 	};
 
+	const [allAlertRead, setAllAlertRead] = useState(false);
 	const readAlerts = async (e) => {
 		e.preventDefault();
 		try {
@@ -209,6 +215,7 @@ export default function AdminNotification(props) {
 				const resp = await props.readAlerts(data);
 				if (resp) {
 					props.adminUnreadNotification(data);
+					setAllAlertRead(false);
 				}
 			}
 		} catch (err) {}
@@ -303,7 +310,8 @@ export default function AdminNotification(props) {
 							{notificationData && notificationData.length > 0 ? (
 								notificationData.map((item) => (
 									<ListItem
-										key={item.id}
+										key={`notification${item.id}`}
+										id={`notification${item.id}`}
 										style={{ cursor: 'pointer' }}
 										className={!item.isRead ? 'unread-message' : ''}
 									>
@@ -350,7 +358,11 @@ export default function AdminNotification(props) {
 							)}
 							{alertData && alertData.length > 0 ? (
 								alertData.map((item) => (
-									<ListItem key={item.id} className={item.isRead === false ? 'unread-message' : ''}>
+									<ListItem
+										key={`alert${item.id}`}
+										id={`alert${item.id}`}
+										className={!item.isRead || !allAlertRead ? 'unread-message' : ''}
+									>
 										<Avatar>!</Avatar>
 										<ListItemText primary={<span dangerouslySetInnerHTML={{ __html: item.notificationsMessage }} />} />
 									</ListItem>
