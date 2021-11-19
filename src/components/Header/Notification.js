@@ -160,6 +160,7 @@ export default function Notification(props) {
 	/** open notification */
 	const handleNotificationOpen = () => {
 		setNotificationData([]);
+		setAlertData([]);
 		fetchNotifications(0);
 		setNotificationId(0);
 		setFeedbackRedirection(false);
@@ -547,6 +548,7 @@ export default function Notification(props) {
 							{...a11yProps(0)}
 							onClick={(e) => {
 								setNotificationData([]);
+								setAlertData([]);
 								fetchNotifications(0);
 							}}
 						/>
@@ -554,6 +556,7 @@ export default function Notification(props) {
 							label={getNotificationTab(1, 'Alerts')}
 							{...a11yProps(1)}
 							onClick={(e) => {
+								setNotificationData([]);
 								setAlertData([]);
 								fetchAlerts(0);
 								readAlerts(e);
