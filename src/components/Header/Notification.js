@@ -91,6 +91,15 @@ export default function Notification(props) {
 		};
 	}, []);
 
+	useEffect(() => {
+		if (
+			props?.userUnreadNotificationResult.notificationCount === 0 &&
+			props?.userUnreadNotificationResult.alertCount > 0
+		) {
+			setValue(1);
+		}
+	}, [props?.userUnreadNotificationResult.notificationCount, props?.userUnreadNotificationResult.alertCount]);
+
 	const redirectToUrl = () => {
 		let redirectUrl = getLocalStorageItem('redirectUrl');
 		if (Boolean(redirectUrl)) {
@@ -107,7 +116,6 @@ export default function Notification(props) {
 	};
 
 	/** delete notification tracking */
-
 	useEffect(() => {
 		if (deleteNotificationSuccess) {
 			enqueueSnackbar(t('deleteNotification'), {
@@ -160,7 +168,15 @@ export default function Notification(props) {
 	/** open notification */
 	const handleNotificationOpen = () => {
 		setNotificationData([]);
-		fetchNotifications(0);
+		setAlertData([]);
+		if (
+			props?.userUnreadNotificationResult.notificationCount === 0 &&
+			props?.userUnreadNotificationResult.alertCount > 0
+		) {
+			fetchAlerts(0);
+		} else {
+			fetchNotifications(0);
+		}
 		setNotificationId(0);
 		setFeedbackRedirection(false);
 		setFeedbackData({});
@@ -547,6 +563,7 @@ export default function Notification(props) {
 							{...a11yProps(0)}
 							onClick={(e) => {
 								setNotificationData([]);
+								setAlertData([]);
 								fetchNotifications(0);
 							}}
 						/>
@@ -554,6 +571,7 @@ export default function Notification(props) {
 							label={getNotificationTab(1, 'Alerts')}
 							{...a11yProps(1)}
 							onClick={(e) => {
+								setNotificationData([]);
 								setAlertData([]);
 								fetchAlerts(0);
 								readAlerts(e);
@@ -563,10 +581,12 @@ export default function Notification(props) {
 					{loader && <LinearLoader data={props.listNotificationSuccess} />}
 					<NotificationTabPanel value={value} index={0}>
 						<List autoFocusItem={openNotification} id='menu-list-grow'>
-							{props?.userUnreadNotificationResult.notificationCount && (
+							{props?.userUnreadNotificationResult.notificationCount ? (
 								<Typography className='unread-message-count'>
 									{t('unreadMessages', { unreadCount: props?.userUnreadNotificationResult.notificationCount })}
 								</Typography>
+							) : (
+								<></>
 							)}
 
 							{notificationData && notificationData.length > 0 ? (

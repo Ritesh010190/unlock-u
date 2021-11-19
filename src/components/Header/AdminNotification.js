@@ -79,16 +79,21 @@ export default function AdminNotification(props) {
 		const data = `EmployeeId=${userDetail.employeeId}`;
 		props.adminUnreadNotification(data);
 		setAllAlertRead(false);
-		setNotificationData([]);
-		fetchAdminNotifications(0);
 		return () => {
 			setModalOpen(false);
 			resetNotification();
 		};
 	}, []);
+	useEffect(() => {
+		if (
+			props?.adminUnreadNotificationResult.notificationCount === 0 &&
+			props?.adminUnreadNotificationResult.alertCount > 0
+		) {
+			setValue(1);
+		}
+	}, [props?.adminUnreadNotificationResult.notificationCount, props?.adminUnreadNotificationResult.alertCount]);
 
 	/** delete notification tracking */
-
 	useEffect(() => {
 		if (deleteNotificationSuccess) {
 			enqueueSnackbar(t('deleteNotification'), { variant: 'success', autoHideDuration: 5000 });
@@ -132,6 +137,16 @@ export default function AdminNotification(props) {
 
 	/** open notification */
 	const handleNotificationOpen = () => {
+		setNotificationData([]);
+		setAlertData([]);
+		if (
+			props?.adminUnreadNotificationResult.notificationCount === 0 &&
+			props?.adminUnreadNotificationResult.alertCount > 0
+		) {
+			fetchAdminAlerts(0);
+		} else {
+			fetchAdminNotifications(0);
+		}
 		setNotificationId(0);
 		setFeedbackRedirection(false);
 		setFeedbackData({});
@@ -285,6 +300,7 @@ export default function AdminNotification(props) {
 							label={getNotificationTab(0, 'Notifications')}
 							{...a11yProps(0)}
 							onClick={() => {
+								setAlertData([]);
 								setNotificationData([]);
 								fetchAdminNotifications(0);
 							}}
@@ -294,6 +310,7 @@ export default function AdminNotification(props) {
 							{...a11yProps(1)}
 							onClick={(e) => {
 								setAlertData([]);
+								setNotificationData([]);
 								fetchAdminAlerts(0);
 								readAlerts(e);
 							}}
@@ -302,10 +319,12 @@ export default function AdminNotification(props) {
 					{loader && <LinearLoader data={props.listNotificationForAdminSuccess} />}
 					<NotificationTabPanel value={value} index={0}>
 						<List autoFocusItem={openNotification} id='menu-list-grow'>
-							{props?.adminUnreadNotificationResult.notificationCount && (
+							{props?.adminUnreadNotificationResult.notificationCount ? (
 								<Typography className='unread-message-count'>
 									{t('unreadMessages', { unreadCount: props?.adminUnreadNotificationResult.notificationCount })}
 								</Typography>
+							) : (
+								<></>
 							)}
 							{notificationData && notificationData.length > 0 ? (
 								notificationData.map((item) => (

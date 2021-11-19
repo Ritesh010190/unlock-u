@@ -268,7 +268,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					}
 				}
 			} else {
-				var element = document.getElementById('inputRefAVirtualLink');
+				const element = document.getElementById('inputRefAVirtualLink');
 				if (element && getLocalStorageItem('showCallouts')) {
 					element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
 				}
@@ -276,7 +276,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				setCallOut(calloutsData[4]);
 			}
 		} else if (currentCalloutIndex === 2) {
-			var element = document.getElementById('inputRefAVirtualLink');
+			const element = document.getElementById('inputRefAVirtualLink');
 			if (element && getLocalStorageItem('showCallouts')) {
 				element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
 			}
@@ -289,7 +289,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			}
 		} else if (currentCalloutIndex === 3) {
 			if (selectedTeams.length > 0 && selectedTeams[0].organisationHead !== loggedInUserDetail.employeeId) {
-				var element = document.getElementById('inputRefAVirtualLink');
+				const element = document.getElementById('inputRefAVirtualLink');
 				if (element && getLocalStorageItem('showCallouts')) {
 					element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
 				}
@@ -320,7 +320,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			setCallOut(calloutsData[1]);
 		} else if (currentCalloutIndex === 3) {
 			if ((loggedInUserDetail.isTeamLeader || isCoachAccess) && nature !== 0) {
-				var element = document.getElementById('obj-name');
+				const element = document.getElementById('obj-name');
 				if (element && getLocalStorageItem('showCallouts')) {
 					element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
 				}
@@ -350,7 +350,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					setCallOut(calloutsData[3]);
 				}
 			} else {
-				var element = document.getElementById('obj-name');
+				const element = document.getElementById('obj-name');
 				if (element && getLocalStorageItem('showCallouts')) {
 					element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
 				}
