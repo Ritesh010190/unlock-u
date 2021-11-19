@@ -509,7 +509,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			return (
 				<Box className='okr-assign-btn-grp kr-assign-contributor-attr owner-detail owner-details'>
 					<Typography ref={okrTeamDetailsRef} className='kr-field-row assigned-btn'>
-						<FormLabel component='legend'>{t('okrTeamDetails')}</FormLabel>
+						{/* <FormLabel component='legend'>{t('okrTeamDetails')}</FormLabel> */}
 						<Box className='teams-listing'>
 							<ListItemAvatar>
 								{teamData.teamLogo ? (
