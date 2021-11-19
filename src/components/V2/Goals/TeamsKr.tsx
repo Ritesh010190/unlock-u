@@ -14,6 +14,7 @@ import {
 	List,
 	TextField,
 	InputAdornment,
+	ListItemAvatar,
 } from '@material-ui/core';
 import { getUserName, getRandomBackgroundColor, getRandomColor, formatDate } from '../../../config/utils';
 import { ExpandArrowIcon } from '../../../config/svg/CommonSvg';
@@ -590,8 +591,8 @@ export const TeamsKr: React.FC<any> = (props) => {
 export const UserInfo = (props: any) => {
 	let kr = props.userInfo;
 	return (
-		<div className='teams-listing'>
-			<div className='MuiListItemAvatar-root'>
+		<Box className='teams-listing'>
+			<ListItemAvatar>
 				{kr && kr.imagePath ? (
 					<Avatar alt={`${kr.fullname}`} src={kr.imagePath} />
 				) : (
@@ -608,8 +609,8 @@ export const UserInfo = (props: any) => {
 						})}
 					</Avatar>
 				)}
-			</div>
-			<div className='contributor-info'>
+			</ListItemAvatar>
+			<Box className='contributor-info'>
 				<ListItemText className={`contributor-name`}>
 					<Typography variant='body1'>{kr.fullName}</Typography>
 					{kr.isParent && (
@@ -643,8 +644,8 @@ export const UserInfo = (props: any) => {
 						{kr.secondaryText ? <span className='secondary-text-span'>{kr.secondaryText}</span> : ''}
 					</Typography>
 				)}
-			</div>
-		</div>
+			</Box>
+		</Box>
 	);
 };
 

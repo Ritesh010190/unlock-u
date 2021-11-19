@@ -392,13 +392,13 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 					<Box className='objective-section'>
 						<Box className='cardHeader'>
 							<Box className='cardHeader-col1'>
-								<Box className='okr-nature-type-tag'>
+								{/* <Box className='okr-nature-type-tag'>
 									{okr?.goalNatureId === 1 ? (
 										<Typography className='operational'>{t('aspirationalLevel')}</Typography>
 									) : (
 										<Typography className='aspirational'>{t('operationalLevel')}</Typography>
 									)}
-								</Box>
+								</Box> */}
 								<Box display='flex'>
 									<Box className='cardFlag'>
 										<img src={krFlag} alt='Kr Flag' />
@@ -466,13 +466,13 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 							<Box className='alignment-card-top'>
 								<Box className='cardHeader'>
 									<Box className='cardHeader-col1'>
-										<Box className='okr-nature-type-tag'>
+										{/* <Box className='okr-nature-type-tag'>
 											{okr?.goalNatureId === 1 ? (
 												<Typography className='operational'>{t('aspirationalLevel')}</Typography>
 											) : (
 												<Typography className='aspirational'>{t('operationalLevel')}</Typography>
 											)}
-										</Box>
+										</Box> */}
 										<Box display='flex'>
 											<Box className='cardFlag'>
 												<img alt='' src={krFlag} />
