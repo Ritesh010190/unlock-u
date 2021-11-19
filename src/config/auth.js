@@ -35,14 +35,14 @@ axios.interceptors.request.use((req) => {
 		userDetail &&
 		((req && req.method === 'post') || req.method === 'put' || req.method === 'delete')
 	) {
-		// setTimeout(() => {
-		// 	const data = `EmployeeId=${userDetail.employeeId}`;
-		// 	if (getLocalStorageItem('LoginAs') === 'admin') {
-		// 		store.dispatch(adminUnreadNotification(data));
-		// 	} else {
-		// 		store.dispatch(userUnreadNotification(data));
-		// 	}
-		// }, 2000);
+		setTimeout(() => {
+			const data = `EmployeeId=${userDetail.employeeId}`;
+			if (getLocalStorageItem('LoginAs') === 'admin') {
+				store.dispatch(adminUnreadNotification(data));
+			} else {
+				store.dispatch(userUnreadNotification(data));
+			}
+		}, 2000);
 	}
 	return req;
 });
