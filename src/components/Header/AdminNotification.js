@@ -78,7 +78,7 @@ export default function AdminNotification(props) {
 	useEffect(() => {
 		const data = `EmployeeId=${userDetail.employeeId}`;
 		props.adminUnreadNotification(data);
-		fetchAdminNotifications();
+		fetchAdminNotifications(0);
 		return () => {
 			setModalOpen(false);
 			resetNotification();
@@ -355,7 +355,7 @@ export default function AdminNotification(props) {
 									text={loader ? t('loading') : t('Load More')}
 									className='button-blue-filled'
 									handleClick={(e) => {
-										fetchAdminNotifications(pageIndex);
+										fetchAdminNotifications(pageIndex || 0);
 									}}
 								></OKRButton>
 							)}
@@ -388,7 +388,7 @@ export default function AdminNotification(props) {
 									text={loader ? t('loading') : t('Load More')}
 									className='button-blue-filled'
 									handleClick={(e) => {
-										fetchAdminAlerts(pageIndex);
+										fetchAdminAlerts(pageIndex || 0);
 									}}
 								></OKRButton>
 							)}

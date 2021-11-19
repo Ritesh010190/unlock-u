@@ -650,7 +650,7 @@ export default function Notification(props) {
 									text={loader ? t('loading') : t('Load More')}
 									className='button-blue-filled'
 									handleClick={(e) => {
-										fetchNotifications(pageIndex);
+										fetchNotifications(pageIndex || 0);
 									}}
 								></OKRButton>
 							)}
@@ -688,7 +688,7 @@ export default function Notification(props) {
 									text={loader ? t('loading') : t('Load More')}
 									className='button-blue-filled'
 									handleClick={(e) => {
-										fetchAlerts();
+										fetchAlerts(pageIndex || 0);
 									}}
 								></OKRButton>
 							)}
