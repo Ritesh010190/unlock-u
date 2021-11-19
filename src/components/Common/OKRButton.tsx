@@ -49,7 +49,7 @@ export const OKRButton: React.FC<OKRButtonProps> = (props) => {
 						style={style || {}}
 						onMouseOver={handleOver}
 						onMouseLeave={handleLeave}
-						id={id ? id : '' }
+						id={id ? id : ''}
 					>
 						<span className='icon'>{icon}</span> {text || ''}
 						{percentage && !isNaN(percentage?.teamScore) && (
@@ -67,7 +67,7 @@ export const OKRButton: React.FC<OKRButtonProps> = (props) => {
 					style={style || {}}
 					onMouseOver={handleOver}
 					onMouseLeave={handleLeave}
-					id={id ? id : '' }
+					id={id ? id : ''}
 				>
 					<span className='icon'>{icon}</span> {text || ''}
 					{percentage && !isNaN(percentage?.teamScore) && (
