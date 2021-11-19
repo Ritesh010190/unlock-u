@@ -164,7 +164,7 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 								module={'myGoal'}
 								onSelectedUser={userSelected}
 								fetchCycleUsers={true}
-								placeHolderText={'Search Colleague'}
+								placeHolderText={t('searchColleague')}
 							/>
 						</Box>
 						<Box className='assign-contributor-panel'>

@@ -302,10 +302,12 @@ export default function AdminNotification(props) {
 					{loader && <LinearLoader data={props.listNotificationForAdminSuccess} />}
 					<NotificationTabPanel value={value} index={0}>
 						<List autoFocusItem={openNotification} id='menu-list-grow'>
-							{props?.adminUnreadNotificationResult.notificationCount && (
+							{props?.adminUnreadNotificationResult.notificationCount ? (
 								<Typography className='unread-message-count'>
 									{t('unreadMessages', { unreadCount: props?.adminUnreadNotificationResult.notificationCount })}
 								</Typography>
+							) : (
+								<></>
 							)}
 							{notificationData && notificationData.length > 0 ? (
 								notificationData.map((item) => (

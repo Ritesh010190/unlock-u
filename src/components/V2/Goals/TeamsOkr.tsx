@@ -1,6 +1,6 @@
 import React, { Fragment, useEffect, useRef, useState } from 'react';
 import noRecordFound from '../../../images/search-placeholder.svg';
-import { Avatar, Box, Typography, Chip, Menu, Tooltip } from '@material-ui/core';
+import { Avatar, Box, Typography, Chip, Menu, Tooltip, ListItemAvatar, ListItemText } from '@material-ui/core';
 import { getUserName, getRandomBackgroundColor, getRandomColor, getReadTimer } from '../../../config/utils';
 import { EditTreeIcon, CrossIconSvg } from '../../../config/svg/CommonSvg';
 import { ClickAwayListener } from '@material-ui/core';
@@ -214,150 +214,197 @@ export const TeamsOkr: React.FC<any> = (props) => {
 			)}
 
 			{showChips && selectedTeams.length > 0 ? (
-				<Box>
-					<Box className='teams-chips'>
+				<Fragment>
+					<Box className='teams-listing'>
 						{selectedTeams.map((element: any, index: any) => {
 							if (index < 4) {
 								if (editEnabled) {
 									return (
 										<>
-											<Tooltip
-												title={
-													!getLocalStorageItem('showCallouts') ||
-													getLocalStorageItem('hideCallouts') ||
-													anchorElCallouts === null
-														? element.fullname
-														: ''
-												}
-												arrow
-											>
-												<Chip
-													label={element.fullname}
-													className={`selected-t1 assigned-${index} `}
-													onDelete={() => {
-														handleDelete(element.id);
-													}}
-													deleteIcon={<CloseIcon />}
-													title={element.fullname}
-													style={{
-														backgroundColor: getRandomBackgroundColor(element.backGroundColorCode),
-														color: getRandomColor(element.colorCode),
-													}}
-												/>
-											</Tooltip>
+											<ListItemAvatar>
+												{element && element.imagePath ? (
+													<Avatar
+														className='avatar-default'
+														alt={`${element.firstName} ${element.lastName}`}
+														src={element.imagePath}
+													/>
+												) : (
+													<Avatar
+														className='avatar-default'
+														style={{
+															backgroundColor: getRandomBackgroundColor(element?.backGroundColorCode),
+															color: getRandomColor(element?.colorCode),
+														}}
+													>
+														{getUserName({
+															firstName: '',
+															lastName: '',
+															fullName: element.fullname,
+														})}
+													</Avatar>
+												)}
+											</ListItemAvatar>
+											<Box className='contributor-info'>
+												<ListItemText className='contributor-name' primary={`${element.fullname}`} />
+												<Typography variant='body2'>
+													{element.teamMembersCount !== undefined ? (
+														<span className='secondary-text-span'>{element.teamMembersCount} Members</span>
+													) : (
+														''
+													)}
+												</Typography>
+											</Box>
 										</>
-									);
-								} else {
-									return (
-										<Chip
-											label={element.fullname}
-											style={{
-												backgroundColor: getRandomBackgroundColor(element?.backGroundColorCode),
-												color: getRandomColor(element?.colorCode),
-											}}
-											className={`selected-t1 assigned-${index} `}
-										/>
 									);
 								}
 							}
-							return '';
 						})}
-						{selectedTeams.length > 4 ? (
-							<Box>
-								<span className='plus-more-icon' onClick={handleClick}>
-									+{selectedTeams.length - 4}{' '}
-								</span>
-							</Box>
-						) : (
-							''
-						)}
-						{
-							<Menu
-								id='simple-menu'
-								className='assigned-list'
-								anchorEl={modalProps?.anchorEl}
-								elevation={0}
-								getContentAnchorEl={null}
-								anchorOrigin={{
-									vertical: 'bottom',
-									horizontal: 'left',
-								}}
-								transformOrigin={{
-									vertical: 'top',
-									horizontal: 'right',
-								}}
-								keepMounted
-								open={Boolean(modalProps?.anchorEl)}
-								onClose={handleClose1}
-							>
-								{selectedTeams.map((element: any, index: any) => {
-									if (index >= 4) {
+					</Box>
+					<Box>
+						<Box className='teams-chips'>
+							{selectedTeams.map((element: any, index: any) => {
+								if (index < 4) {
+									if (editEnabled) {
 										return (
-											<div className={`selected-t1-menu assigned-${index} `}>
-												<span className='userText'>
-													{element && element.imagePath ? (
-														<Avatar
-															className='avatar-default small-avatar'
-															alt={`${element.fullname}`}
-															src={element.imagePath}
-														/>
-													) : (
-														<Avatar
-															className='avatar-default small-avatar'
-															style={{
-																backgroundColor: getRandomBackgroundColor(element?.backGroundColorCode),
-																color: getRandomColor(element?.colorCode),
-															}}
-														>
-															{getUserName({
-																firstName: '',
-																lastName: '',
-																fullName: element.fullname,
-															})}
-														</Avatar>
-													)}
-													<span className='text-name'>{element.fullname}</span>
-												</span>
-												{editEnabled ? (
-													<span
-														className='delete-icon'
-														onClick={() => {
+											<>
+												<Tooltip
+													title={
+														!getLocalStorageItem('showCallouts') ||
+														getLocalStorageItem('hideCallouts') ||
+														anchorElCallouts === null
+															? element.fullname
+															: ''
+													}
+													arrow
+												>
+													<Chip
+														label={element.fullname}
+														className={`selected-t1 assigned-${index} `}
+														onDelete={() => {
 															handleDelete(element.id);
 														}}
-													>
-														{' '}
-														<CrossIconSvg />
-													</span>
-												) : (
-													<span></span>
-												)}
-											</div>
+														deleteIcon={<CloseIcon />}
+														title={element.fullname}
+														style={{
+															backgroundColor: getRandomBackgroundColor(element.backGroundColorCode),
+															color: getRandomColor(element.colorCode),
+														}}
+													/>
+												</Tooltip>
+											</>
+										);
+									} else {
+										return (
+											<Chip
+												label={element.fullname}
+												style={{
+													backgroundColor: getRandomBackgroundColor(element?.backGroundColorCode),
+													color: getRandomColor(element?.colorCode),
+												}}
+												className={`selected-t1 assigned-${index} `}
+											/>
 										);
 									}
-									return '';
-								})}
-							</Menu>
-						}
-						{editEnabled && selectedTeams.length > 0 ? (
-							<Tooltip
-								arrow
-								title={
-									!getLocalStorageItem('showCallouts') ||
-									getLocalStorageItem('hideCallouts') ||
-									anchorElCallouts === null
-										? 'Edit'
-										: ''
 								}
-							>
-								<span className='edit-tree' onClick={callTreeNodes}>
-									<EditTreeIcon />
-								</span>
-							</Tooltip>
-						) : (
-							<span></span>
-						)}
+								return '';
+							})}
+							{selectedTeams.length > 4 ? (
+								<Box>
+									<span className='plus-more-icon' onClick={handleClick}>
+										+{selectedTeams.length - 4}{' '}
+									</span>
+								</Box>
+							) : (
+								''
+							)}
+							{
+								<Menu
+									id='simple-menu'
+									className='assigned-list'
+									anchorEl={modalProps?.anchorEl}
+									elevation={0}
+									getContentAnchorEl={null}
+									anchorOrigin={{
+										vertical: 'bottom',
+										horizontal: 'left',
+									}}
+									transformOrigin={{
+										vertical: 'top',
+										horizontal: 'right',
+									}}
+									keepMounted
+									open={Boolean(modalProps?.anchorEl)}
+									onClose={handleClose1}
+								>
+									{selectedTeams.map((element: any, index: any) => {
+										if (index >= 4) {
+											return (
+												<div className={`selected-t1-menu assigned-${index} `}>
+													<span className='userText'>
+														{element && element.imagePath ? (
+															<Avatar
+																className='avatar-default small-avatar'
+																alt={`${element.fullname}`}
+																src={element.imagePath}
+															/>
+														) : (
+															<Avatar
+																className='avatar-default small-avatar'
+																style={{
+																	backgroundColor: getRandomBackgroundColor(element?.backGroundColorCode),
+																	color: getRandomColor(element?.colorCode),
+																}}
+															>
+																{getUserName({
+																	firstName: '',
+																	lastName: '',
+																	fullName: element.fullname,
+																})}
+															</Avatar>
+														)}
+														<span className='text-name'>{element.fullname}</span>
+													</span>
+													{editEnabled ? (
+														<span
+															className='delete-icon'
+															onClick={() => {
+																handleDelete(element.id);
+															}}
+														>
+															{' '}
+															<CrossIconSvg />
+														</span>
+													) : (
+														<span></span>
+													)}
+												</div>
+											);
+										}
+										return '';
+									})}
+								</Menu>
+							}
+							{editEnabled && selectedTeams.length > 0 ? (
+								<Tooltip
+									arrow
+									title={
+										!getLocalStorageItem('showCallouts') ||
+										getLocalStorageItem('hideCallouts') ||
+										anchorElCallouts === null
+											? 'Edit'
+											: ''
+									}
+								>
+									<span className='edit-tree' onClick={callTreeNodes}>
+										<EditTreeIcon />
+									</span>
+								</Tooltip>
+							) : (
+								<span></span>
+							)}
+						</Box>
 					</Box>
-				</Box>
+				</Fragment>
 			) : (
 				<span></span>
 			)}
@@ -377,8 +424,8 @@ export const TeamsOkr: React.FC<any> = (props) => {
 export const UserInfo = (props: any) => {
 	let kr = props.userInfo;
 	return (
-		<div className='teams-listing'>
-			<div>
+		<Box className='teams-listing'>
+			<ListItemAvatar>
 				{kr && kr.imagePath ? (
 					<Avatar alt={`${kr.fullname}`} src={kr.imagePath} />
 				) : (
@@ -395,8 +442,8 @@ export const UserInfo = (props: any) => {
 						})}
 					</Avatar>
 				)}
-			</div>
-			<div className='contributor-info'>
+			</ListItemAvatar>
+			<Box className='contributor-info'>
 				<Typography variant='body1'>{kr.fullname}</Typography>
 				<Typography className='secondary-text-div' variant='body2'>
 					{kr.teamCount !== undefined ? <span className='secondary-text-span'>{kr.teamCount} Teams(s)</span> : ''}
@@ -423,7 +470,7 @@ export const UserInfo = (props: any) => {
 						{kr.secondaryText}
 					</Typography>
 				)}
-			</div>
-		</div>
+			</Box>
+		</Box>
 	);
 };

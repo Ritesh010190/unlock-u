@@ -563,10 +563,12 @@ export default function Notification(props) {
 					{loader && <LinearLoader data={props.listNotificationSuccess} />}
 					<NotificationTabPanel value={value} index={0}>
 						<List autoFocusItem={openNotification} id='menu-list-grow'>
-							{props?.userUnreadNotificationResult.notificationCount && (
+							{props?.userUnreadNotificationResult.notificationCount ? (
 								<Typography className='unread-message-count'>
 									{t('unreadMessages', { unreadCount: props?.userUnreadNotificationResult.notificationCount })}
 								</Typography>
+							) : (
+								<></>
 							)}
 
 							{notificationData && notificationData.length > 0 ? (
