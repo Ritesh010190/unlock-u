@@ -332,7 +332,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 				setTimeout(() => {
 					setAnchorElCallouts(null);
 					setCallOut(initialCallout);
-				}, 3000);
+				}, 5000);
 			} else {
 				setAnchorElCallouts(null);
 				setCallOut(initialCallout);

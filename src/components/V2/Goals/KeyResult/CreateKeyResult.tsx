@@ -384,7 +384,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 					setShowKrSettingCallouts && setShowKrSettingCallouts(false);
 					setShowKrCallouts && setShowKrCallouts(false);
 					setCallOut && setCallOut(initialCallout);
-				}, 3000);
+				}, 5000);
 			}
 		} else {
 			if (!getLocalStorageItem('showCallouts')) {
