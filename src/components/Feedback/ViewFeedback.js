@@ -125,8 +125,8 @@ export default function ViewFeedback(props) {
 				if (response.status === 200 && response.data.entity) {
 					setLoader(false);
 					setFeedbackData(response.data.entity);
-					// const data = `EmployeeId=${userDetail.employeeId}`;
-					// props.userUnreadNotification(data);
+					const data = `EmployeeId=${userDetail.employeeId}`;
+					props.userUnreadNotification(data);
 				}
 			})
 			.catch((err) => {
