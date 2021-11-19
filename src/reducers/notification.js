@@ -23,13 +23,11 @@ export default function notificationReducer(state = INITIAL_STATE, action) {
 				userUnreadNotificationStatus: 'pending',
 			};
 		case actionTypes.USER_UNREAD_NOTIFICATION_SUCCESS:
+			console.log('action.payload', action.payload);
 			return {
 				...state,
 				userUnreadNotificationStatus: 'success',
-				userUnreadNotificationResult: {
-					alertCount: 69,
-					notificationCount: 194,
-				}, //action.payload.entity,
+				userUnreadNotificationResult: action.payload.entity,
 			};
 		case actionTypes.USER_UNREAD_NOTIFICATION_FAILED:
 			return {
@@ -45,10 +43,7 @@ export default function notificationReducer(state = INITIAL_STATE, action) {
 			return {
 				...state,
 				adminUnreadNotificationStatus: 'success',
-				adminUnreadNotificationResult: {
-					alertCount: 69,
-					notificationCount: 194,
-				}, //action.payload.entity,
+				adminUnreadNotificationResult: action.payload.entity,
 			};
 		case actionTypes.ADMIN_UNREAD_NOTIFICATION_FAILED:
 			return {

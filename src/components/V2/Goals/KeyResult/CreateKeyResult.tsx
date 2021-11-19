@@ -220,7 +220,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 	};
 
 	const validateAddKRForm = (formData: any) => {
-		if (formData?.metricId === 0) {
+		if (!formData?.metricId) {
 			setKRAttrDateError({
 				error: t('noMetricSelected'),
 				helperText: t('noMetricSelected'),
@@ -384,7 +384,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 					setShowKrSettingCallouts && setShowKrSettingCallouts(false);
 					setShowKrCallouts && setShowKrCallouts(false);
 					setCallOut && setCallOut(initialCallout);
-				}, 3000);
+				}, 5000);
 			}
 		} else {
 			if (!getLocalStorageItem('showCallouts')) {
@@ -666,7 +666,6 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 							setCallOut={setCallOut}
 							setAnchorElCallouts={setAnchorElCallouts}
 							initialCallout={initialCallout}
-							isNewKr={true}
 							{...props}
 						/>
 					)}

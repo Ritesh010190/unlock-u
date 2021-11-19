@@ -18,6 +18,7 @@ import GlobalSearch from '../../../Common/GlobalSearch';
 import { useSnackbar } from 'notistack';
 import { getLocalStorageItem } from '../../../../services/StorageService';
 import noColleaguesImg from '../../../../images/search-no-colleagues.svg';
+import { AnimatedIcon } from '../../../Common/AnimatedIcon';
 
 export const IndividualKrMembersList: React.FC<any> = (props) => {
 	const {
@@ -82,8 +83,8 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 			teamName: childData.organisationName,
 			teambackGroundColorCode: childData.backGroundColorCode,
 			teamcolorCode: childData.colorCode,
-			startValue: 0,
-			targetValue: 0,
+			startValue: keyAttribute.startValue,
+			targetValue: keyAttribute.targetValue,
 		};
 	};
 	const removeChild = (user: any) => {
@@ -163,7 +164,7 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 								module={'myGoal'}
 								onSelectedUser={userSelected}
 								fetchCycleUsers={true}
-								placeHolderText={props.searchPlaceHolderText}
+								placeHolderText={'Search Colleague'}
 							/>
 						</Box>
 						<Box className='assign-contributor-panel'>
@@ -206,9 +207,15 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 							) : (
 								<Box className='search-no-record search-no-colleague' display='flex' justifyContent='center'>
 									<Box className='no-record-message' textAlign='center'>
-										<Typography>Search and add Colleagues to work together</Typography>
-										<Typography variant='body2'>You can add multiple colleagues to this OKR</Typography>
-										<img alt='No Colleagues' src={noColleaguesImg} />
+										<Typography>{t('searchAddColleague')}</Typography>
+										<Typography variant='body2'>{t('searchAddMultiColleague')}</Typography>
+										<AnimatedIcon
+											className=''
+											width='355'
+											type='image/svg+xml'
+											alt='No Colleagues'
+											imagePath={noColleaguesImg}
+										/>
 									</Box>
 								</Box>
 							)}

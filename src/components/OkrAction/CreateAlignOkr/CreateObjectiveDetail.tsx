@@ -42,6 +42,8 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 		isDataSaved,
 		setIsDataSaved,
 		activeOnboardingPanel,
+		finalSubmitted,
+		setFinalSubmitted,
 	} = props;
 
 	const loginUserAvatar = getUserDetails();
@@ -75,7 +77,6 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 			: true;
 	};
 
-	const [finalSubmitted, setFinalSubmitted] = useState(false);
 	const checkMandatoryFieldforObjective = () => {
 		return (
 			Boolean(objectiveDetail) &&
@@ -85,21 +86,23 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 		);
 	};
 	const checkMandatoryFieldforKR = () => {
-		return (
-			Boolean(objectiveDetail) &&
-			Boolean(objectiveDetail.myGoalsDetails) &&
-			objectiveDetail.myGoalsDetails.length &&
-			objectiveDetail.myGoalsDetails.find((item: any) => {
+		let isValid = Boolean(objectiveDetail) && Boolean(objectiveDetail.myGoalsDetails);
+		if (isValid && objectiveDetail.myGoalsDetails.length) {
+			let validKrs = objectiveDetail.myGoalsDetails.find((item: any) => {
 				if (item?.metricId === Enums.ONE || item?.metricId === Enums.TWO || item?.metricId === Enums.THREE) {
 					item.startValue = !item.startValue ? 0 : item.startValue;
 					item.targetValue = !item.targetValue ? 0 : item.targetValue;
 					if (item.startValue === item.targetValue) {
-						return false;
+						return true;
 					}
 				}
-				return item.keyDescription.length >= Enums.DEFAULT_TYPE_CHAR && item.metricId;
-			})
-		);
+				return (
+					item.keyDescription.length >= Enums.DEFAULT_TYPE_CHAR && (item.metricId === 0 || item.metricId === undefined)
+				);
+			});
+			isValid = !Boolean(validKrs);
+		}
+		return isValid;
 	};
 
 	const validateOkrData = (e: any, type: number) => {
@@ -329,7 +332,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 				setTimeout(() => {
 					setAnchorElCallouts(null);
 					setCallOut(initialCallout);
-				}, 3000);
+				}, 5000);
 			} else {
 				setAnchorElCallouts(null);
 				setCallOut(initialCallout);

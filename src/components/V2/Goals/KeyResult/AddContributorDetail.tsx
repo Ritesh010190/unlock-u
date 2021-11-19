@@ -146,7 +146,8 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 			setKRContributorDetail({
 				...contributorDefaultData,
 				...myObj,
-				assignmentTypeId: Enums.ONE,
+				//assignmentTypeId: Enums.ONE,
+				assignmentTypeId: Enums.TWO,
 				goalObjectiveId: Enums.ZERO,
 				metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
 				currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
@@ -167,11 +168,13 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 					setKRContributorDetail({
 						...contributorDefaultData,
 						...myObj,
-						assignmentTypeId: Enums.ONE,
+						assignmentTypeId: Enums.TWO,
+						//assignmentTypeId: Enums.ONE,
 						metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
 						currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
 					});
 					setAssignmentTypeId(Enums.ONE);
+					setAssignmentTypeId(Enums.TWO);
 				} else {
 					setKRContributorDetail({
 						...contributorDefaultData,
@@ -185,7 +188,8 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 			setKRContributorDetail({
 				...contributorDefaultData,
 				...myObj,
-				assignmentTypeId: Enums.ONE,
+				assignmentTypeId: Enums.TWO,
+				//assignmentTypeId: Enums.ONE,
 				metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
 				currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
 			});
@@ -215,7 +219,8 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 		if (selectedContributorDetails.goalTypeId === 1) {
 			setKRContributorDetail({
 				...krContributorDetail,
-				assignmentTypeId: selectedContributorDetails.assignmentTypeId,
+				//assignmentTypeId: selectedContributorDetails.assignmentTypeId,
+				assignmentTypeId: Enums.TWO,
 			});
 			setIsWithParentObjective(true);
 		}
@@ -337,20 +342,23 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 				...contributorDetail,
 				objectiveName: '',
 				goalObjectiveId: Enums.ZERO,
-				assignmentTypeId: Enums.ONE,
+				//assignmentTypeId: Enums.ONE,
+				assignmentTypeId: Enums.TWO,
 			});
 			if (type === 3) {
 				setKRContributorDetailDashboard({
 					...krContributorDetailDashboard,
 					objectiveName: '',
 					goalObjectiveId: Enums.ZERO,
-					assignmentTypeId: Enums.ONE,
+					//assignmentTypeId: Enums.ONE,
+					assignmentTypeId: Enums.TWO,
 				});
 				setKRContributorDetail({
 					...krContributorDetail,
 					objectiveName: '',
 					goalObjectiveId: Enums.ZERO,
-					assignmentTypeId: Enums.ONE,
+					//assignmentTypeId: Enums.ONE,
+					assignmentTypeId: Enums.TWO,
 				});
 			}
 		} else {
@@ -358,7 +366,8 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 				...contributorDetail,
 				objectiveName: selectedGoal?.objectiveName || '',
 				goalObjectiveId: selectedGoal?.goalObjectiveId || Enums.ZERO,
-				assignmentTypeId: selectedGoal.assignmentTypeId || Enums.ONE,
+				//assignmentTypeId: selectedGoal.assignmentTypeId || Enums.ONE,
+				assignmentTypeId: Enums.TWO,
 			});
 			setSelectedGoalData(selectedGoal);
 			if (type === 3) {
@@ -412,28 +421,32 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 				setKRContributorDetail({
 					...krContributorDetail,
 					goalObjectiveId: selectedContributorDetails.goalObjectiveId,
-					assignmentTypeId: item?.assignmentTypeId ? item?.assignmentTypeId : 0,
+					assignmentTypeId: Enums.TWO,
+					//assignmentTypeId: item?.assignmentTypeId ? item?.assignmentTypeId : 0,
 				});
 			} else {
 				setKRContributorDetail({
 					...krContributorDetail,
 					goalObjectiveId: Enums.ZERO,
-					assignmentTypeId: item?.assignmentTypeId ? item?.assignmentTypeId : 0,
+					assignmentTypeId: Enums.TWO,
+					//assignmentTypeId: item?.assignmentTypeId ? item?.assignmentTypeId : 0,
 				});
 			}
 		} else {
 			setKRContributorDetail({
 				...krContributorDetail,
-				assignmentTypeId: item?.assignmentTypeId ? item?.assignmentTypeId : 0,
+				assignmentTypeId: Enums.TWO,
+				//assignmentTypeId: item?.assignmentTypeId ? item?.assignmentTypeId : 0,
 			});
 		}
 
 		setKRContributorDetailDashboard({
 			...krContributorDetailDashboard,
-			assignmentTypeId: item?.assignmentTypeId ? item?.assignmentTypeId : 0,
+			assignmentTypeId: Enums.TWO,
+			//assignmentTypeId: item?.assignmentTypeId ? item?.assignmentTypeId : 0,
 		});
 
-		type === 1 && setAssignmentTypeId(item?.assignmentTypeId ? item?.assignmentTypeId : null);
+		type === 1 && setAssignmentTypeId(Enums.TWO);
 
 		if (okrMasterData) {
 			const { assignmentTypes } = okrMasterData;
