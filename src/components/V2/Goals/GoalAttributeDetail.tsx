@@ -1419,6 +1419,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 									onChange={handleNatureOfOkr}
 									value={nature}
 									displayEmpty
+									id='natureOfOkr'
 									style={{ width: 318 }}
 									MenuProps={{
 										PopoverClasses: { paper: 'okr-nature-menu' },
@@ -1480,6 +1481,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																			onHandleAssignmentTypeClick(event, item);
 																		}}
 																		text={item.name}
+																		id={item.goalTypeId === Enums.ONE ? 'teamBtn' : 'individualBtn'}
 																		icon={item.goalTypeId === Enums.ONE ? <TeamIcon /> : <IndividualIcon />}
 																		title={
 																			!getLocalStorageItem('showCallouts') || getLocalStorageItem('hideCallouts')
