@@ -186,6 +186,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 		let teamId = keyAttribute.teamId ? keyAttribute.teamId : objectiveDetail.teamId;
 		let goalKeyId = kr?.goalKeyId ? kr.goalKeyId : 0;
 		let sourceId = kr?.source ? kr.source : goalKeyId;
+		console.log(completeOrgData, 'erfe');
 		if (completeOrgData.length === 0) {
 			const apiRes = await props.getOwnerTeamsData(
 				'?teamId=' + teamId + '&sourceId=' + sourceId + '&goalKeyId=' + goalKeyId
@@ -398,6 +399,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 			teamObj.children = childrenData;
 			completeOrgData.push(teamObj);
 		});
+		console.log(completeOrgData);
 		setDisabledNodes(disabledNodesList);
 		setTreeNodesData(completeOrgData);
 		setCompleteOrgData(completeOrgData);
