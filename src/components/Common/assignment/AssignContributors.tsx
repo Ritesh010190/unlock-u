@@ -82,6 +82,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 		objectiveName: actionType === 'editKR' ? okr.objectiveName : objectiveDetail?.objectiveName,
 		cycleId: getLocalStorageItem('currentCycleId') || 0,
 		year,
+		isAddedNew: false,
 	};
 	const staticModalProps = {
 		open: false,
@@ -185,6 +186,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 		let teamId = keyAttribute.teamId ? keyAttribute.teamId : objectiveDetail.teamId;
 		let goalKeyId = kr?.goalKeyId ? kr.goalKeyId : 0;
 		let sourceId = kr?.source ? kr.source : goalKeyId;
+		console.log(completeOrgData, 'erfe');
 		if (completeOrgData.length === 0) {
 			const apiRes = await props.getOwnerTeamsData(
 				'?teamId=' + teamId + '&sourceId=' + sourceId + '&goalKeyId=' + goalKeyId
@@ -318,8 +320,8 @@ export const AssignContributors: React.FC<any> = (props) => {
 				expanded: false,
 				startDate: startDate,
 				dueDate: keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate,
-				startValue: 0,
-				targetValue: 0,
+				startValue: keyAttribute.startValue ? keyAttribute.startValue : keyData.startValue,
+				targetValue: keyAttribute.targetValue ? keyAttribute.targetValue : keyData.targetValue,
 			};
 			if (nodesData[orgData.organisationId]) {
 				teamObj = Object.assign(teamObj, {
@@ -360,6 +362,8 @@ export const AssignContributors: React.FC<any> = (props) => {
 						teambackGroundColorCode: orgData.backGroundColorCode,
 						teamcolorCode: orgData.colorCode,
 						isAlreadyAligned: childData.isAlreadyAligned,
+						startValue: keyAttribute.startValue ? keyAttribute.startValue : keyData.startValue,
+						targetValue: keyAttribute.targetValue ? keyAttribute.targetValue : keyData.targetValue,
 					};
 					if (isExists === true) {
 						teamObj.expanded = true;
@@ -395,6 +399,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 			teamObj.children = childrenData;
 			completeOrgData.push(teamObj);
 		});
+		console.log(completeOrgData);
 		setDisabledNodes(disabledNodesList);
 		setTreeNodesData(completeOrgData);
 		setCompleteOrgData(completeOrgData);
@@ -485,6 +490,10 @@ export const AssignContributors: React.FC<any> = (props) => {
 		updateKeyAttrDetail('contributors', updateContributors);
 		setIsButtonDisable(false);
 		setIsContributorUpdated(true);
+		enqueueSnackbar(t('contributorsAddedMsg'), {
+			variant: 'success',
+			autoHideDuration: 5000,
+		});
 	};
 
 	const onSaveIndividualContributorsDetailClick = (
@@ -533,6 +542,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 				backGroundColorCode: selectedTeam.teambackGroundColorCode,
 				colorCode: selectedTeam.teamcolorCode,
 				selectedMetric: selectedMetricDetail,
+				isAddedNew: selectedTeam.isAddedNew,
 			};
 			contData.startValue = contData.startValue === '' ? 0 : contData.startValue;
 			contData.targetValue = contData.targetValue === '' ? 0 : contData.targetValue;
@@ -543,6 +553,10 @@ export const AssignContributors: React.FC<any> = (props) => {
 		updateKeyAttrDetail('contributors', updateContributors);
 		setIsButtonDisable(false);
 		setIsContributorUpdated(true);
+		enqueueSnackbar(t('contributorsAddedMsg'), {
+			variant: 'success',
+			autoHideDuration: 5000,
+		});
 	};
 
 	const deleteContributorFromKR = async (
@@ -724,7 +738,9 @@ export const AssignContributors: React.FC<any> = (props) => {
 
 	const handleKrMessageChange = (value: any) => {
 		contributorDetails.forEach((element: any) => {
-			element.krAssignerMessage = value;
+			if (element.isAddedNew === true) {
+				element.krAssignerMessage = value;
+			}
 		});
 	};
 
@@ -815,7 +831,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 							disabled={false}
 						/>
 					</Box>
-					{goalTypeId === 2 && actionType !== 'editKR' && (
+					{goalTypeId === 2 && (
 						<FormControl fullWidth>
 							<TextField
 								className='assign-contributor-message'
