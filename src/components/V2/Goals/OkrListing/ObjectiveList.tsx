@@ -222,6 +222,14 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				saveChanges(event, updatedDetails, saveType);
 				setNewKeyList([]);
 				setIsAddClicked(false);
+			} else {
+				setModalPropsOKR({
+					open: true,
+					type: 'validateForm',
+					message: t('confirmMandatoryOkrField'),
+					module: 'validateForm',
+					data: {},
+				});
 			}
 		} else {
 			if (okr.goalStatusId === Enums.GOAL_STATUS_ARCHIVE) {
@@ -516,7 +524,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	};
 
 	const checkMandatoryFieldforKR = (krData: any) => {
-		console.log(krData, krData.metricId);
 		if (krData?.metricId === Enums.ONE || krData?.metricId === Enums.TWO || krData?.metricId === Enums.THREE) {
 			krData.startValue = !krData.startValue ? 0 : krData.startValue;
 			krData.targetValue = !krData.targetValue ? 0 : krData.targetValue;

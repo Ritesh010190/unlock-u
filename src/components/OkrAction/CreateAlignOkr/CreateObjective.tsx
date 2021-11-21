@@ -608,7 +608,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 				setOpenDrawer(false);
 				setGoalsAttribute({});
 			} else if (modalProps.type === 'Goal') {
-				/*if (autoSaveData) {
+				if (autoSaveData) {
 					const { myGoalsDetails } = objectiveDetail;
 					const updatedDetail =
 						myGoalsDetails && myGoalsDetails.length > 0
@@ -629,7 +629,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 				}
 				removeLocalStorageItem('showCallouts');
 				removeLocalStorageItem('hideCallouts');
-				props.updateCalloutPanel('');*/
+				props.updateCalloutPanel('');
 			} else if (modalProps.type === 'DeleteKR') {
 				const { myGoalsDetails } = objectiveDetail;
 				const updatedKeyResultDetails = myGoalsDetails.filter((ele: any) => ele.id !== modalProps.details.id);

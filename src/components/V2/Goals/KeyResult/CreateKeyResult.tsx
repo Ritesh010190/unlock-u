@@ -193,6 +193,10 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 	};
 
 	const handleDrawerOpen = (event: any) => {
+		const { actionType } = goalDetail || {};
+		if (actionType !== 'editKR' && actionType !== 'addNewKr') {
+			setKeyAttribute({ ...keyAttribute, ...keyData });
+		}
 		setOpenDrawer(true);
 	};
 
@@ -302,6 +306,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 					}
 				} else {
 					if (validateAddKRForm(keyAttribute)) {
+						setSnackbarProps({ show: true, message: t('krAddedSuccessMsg'), variant: 'success' });
 						if (showAttributeDrawer && actionType === 'addNewKr') {
 							setGoalDetail({ ...goalDetail, kr: { ...goalDetail.kr, ...keyAttribute }, saved: true });
 							setKRAttrDateError(defaultKRDateError);
