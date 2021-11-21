@@ -118,6 +118,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		const { actionType } = goalDetail || {};
 		if (actionType !== 'editKR') {
 			setGoalTypeId(objectiveDetail.goalTypeId ? objectiveDetail.goalTypeId : 2);
+			loadKrNature(objectiveDetail.goalNatureId);
 		}
 	}, [objectiveDetail]);
 
@@ -145,6 +146,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			selectedCurrencyDetail = selectedCurrency;
 		}
 		setSelectedMetricDetail({ selectedMetric, selectedCurrencyDetail });
+		if(!keyAttribute.metricId && keyData?.metricId) {
+			setKeyAttribute({...keyAttribute, metricId: keyData.metricId})
+		}
 	}, [keyAttribute, keyData]);
 
 	useEffect(() => {
@@ -370,6 +374,14 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		checkNumber(value, 'startValue');
 		setIsUpdated(true);
 		setIsStartValueUpdated(true);
+		if(contributorDetails.length > 0 ){
+			const updatedContributorDetails = contributorDetails.map((item: any) => ({
+				...item,
+				startValue: value,
+			}));
+			setContributorDetails(updatedContributorDetails);
+			updateKeyAttrDetail('contributors', updatedContributorDetails);
+		}
 	};
 
 	const handelTargetValueChange = (event: any) => {
@@ -378,6 +390,14 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		setIsUpdated(true);
 		setIsTargetValueUpdated(true);
 		setKRAttrDateError({ error: '', helperText: '', type: '' });
+		if(contributorDetails.length > 0 ){
+			const updatedContributorDetails = contributorDetails.map((item: any) => ({
+				...item,
+				targetValue: value,
+			}));
+			setContributorDetails(updatedContributorDetails);
+			updateKeyAttrDetail('contributors', updatedContributorDetails);
+		}
 	};
 
 	const handleCurrencySelection = (selectedCurrency: any) => {

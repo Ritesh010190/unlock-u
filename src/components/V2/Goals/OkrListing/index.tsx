@@ -384,6 +384,7 @@ export const OkrListing: React.FC<any> = (props) => {
 					: orphanKRData.goalTypeId
 					? orphanKRData.goalTypeId
 					: 2,
+				keyNotes: orphanKRData?.keyNotes
 			};
 			if (orphanKRData?.GoalTypeId === 1) {
 				apiRequest.IsSelf = false;

@@ -2,7 +2,7 @@
 	"title": "OKR System",
 	"about": "This is working",
 	"internalServerError": "Internal server error, problem while fetching data from server",
-	"unSavedItemAlert": "You have unsaved items. Are you sure you wish to cancel? Any unsaved changes will be lost",
+	"unSavedItemAlert": "You have unsaved items. Any unsaved changes will be lost. Are you sure you wish to cancel?",
 	"emailNotify": "Email notification will be sent to the user(s) once assigned!",
 	"saveChangesBtn": "Save Changes",
 	"saveAndExitBtn": "Save & Exit",
@@ -838,5 +838,7 @@
 	"booleanMetricText" : "Example: Get sign off for the final budget from all leads (Achieved/Not Achieved)",
 	"noUnitsMetricText" : "Example: Review every department's budget proposals before mid-Q3",
 	"searchAddColleague" : "Search and add Colleagues to work together",
-	"searchAddMultiColleague" : "You can add multiple colleagues to this OKR"
+	"searchAddMultiColleague" : "You can add multiple colleagues to this OKR",
+	"contributorsAddedMsg" : "Wow! you have added your contributor(s).",
+	"krAddedSuccessMsg" : "Your Key Results Attributes saved successfully."
 }
