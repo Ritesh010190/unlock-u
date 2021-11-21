@@ -146,8 +146,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			selectedCurrencyDetail = selectedCurrency;
 		}
 		setSelectedMetricDetail({ selectedMetric, selectedCurrencyDetail });
-		if(!keyAttribute.metricId && keyData?.metricId) {
-			setKeyAttribute({...keyAttribute, metricId: keyData.metricId})
+		if (!keyAttribute.metricId && keyData?.metricId) {
+			setKeyAttribute({ ...keyAttribute, metricId: keyData.metricId });
 		}
 	}, [keyAttribute, keyData]);
 
@@ -374,7 +374,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		checkNumber(value, 'startValue');
 		setIsUpdated(true);
 		setIsStartValueUpdated(true);
-		if(contributorDetails.length > 0 ){
+		if (contributorDetails.length > 0) {
 			const updatedContributorDetails = contributorDetails.map((item: any) => ({
 				...item,
 				startValue: value,
@@ -390,7 +390,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		setIsUpdated(true);
 		setIsTargetValueUpdated(true);
 		setKRAttrDateError({ error: '', helperText: '', type: '' });
-		if(contributorDetails.length > 0 ){
+		if (contributorDetails.length > 0) {
 			const updatedContributorDetails = contributorDetails.map((item: any) => ({
 				...item,
 				targetValue: value,

@@ -198,7 +198,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 				if (element.id === parent.id + '_' + user.employeeId) {
 					childExists = true;
 					user = element;
-					user.isAddedNew= true;
+					user.isAddedNew = true;
 				}
 			});
 			if (parent.id === 'external') {

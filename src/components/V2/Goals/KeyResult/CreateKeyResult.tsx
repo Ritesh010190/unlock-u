@@ -195,7 +195,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 	const handleDrawerOpen = (event: any) => {
 		const { actionType } = goalDetail || {};
 		if (actionType !== 'editKR' && actionType !== 'addNewKr') {
-			setKeyAttribute({...keyAttribute, ...keyData})
+			setKeyAttribute({ ...keyAttribute, ...keyData });
 		}
 		setOpenDrawer(true);
 	};

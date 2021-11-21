@@ -320,7 +320,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 				startDate: startDate,
 				dueDate: keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate,
 				startValue: keyAttribute.startValue ? keyAttribute.startValue : keyData.startValue,
-				targetValue: keyAttribute.targetValue ? keyAttribute.targetValue : keyData.targetValue
+				targetValue: keyAttribute.targetValue ? keyAttribute.targetValue : keyData.targetValue,
 			};
 			if (nodesData[orgData.organisationId]) {
 				teamObj = Object.assign(teamObj, {
@@ -362,7 +362,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 						teamcolorCode: orgData.colorCode,
 						isAlreadyAligned: childData.isAlreadyAligned,
 						startValue: keyAttribute.startValue ? keyAttribute.startValue : keyData.startValue,
-						targetValue: keyAttribute.targetValue ? keyAttribute.targetValue : keyData.targetValue
+						targetValue: keyAttribute.targetValue ? keyAttribute.targetValue : keyData.targetValue,
 					};
 					if (isExists === true) {
 						teamObj.expanded = true;
@@ -736,7 +736,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 
 	const handleKrMessageChange = (value: any) => {
 		contributorDetails.forEach((element: any) => {
-			if(element.isAddedNew === true) {
+			if (element.isAddedNew === true) {
 				element.krAssignerMessage = value;
 			}
 		});

@@ -109,7 +109,7 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 			if (element.id === user.employeeId) {
 				childExists = true;
 				user = element;
-				user.isAddedNew= true;
+				user.isAddedNew = true;
 			}
 		});
 		if (childExists === false) {
