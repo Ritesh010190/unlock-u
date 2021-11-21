@@ -52,7 +52,7 @@ export const TeamSelection: React.FC<any> = (props) => {
 			if (apiRes && apiRes.status === Enums.STATUS_SUCCESS) {
 				setTeamsLoading(false);
 				const filteredDataset = apiRes?.data?.entityList.filter((item: any) => item.membersCount > 0);
-				console.log('filteredDataset',filteredDataset)
+				console.log('filteredDataset', filteredDataset);
 				setTeamDetails(filteredDataset || []);
 				prepareTeamData(filteredDataset || []);
 			}
@@ -71,7 +71,7 @@ export const TeamSelection: React.FC<any> = (props) => {
 			colorCode: orgData.colorCode,
 			parentTeamBackGroundColorCode: orgData.parentTeamBackGroundColorCode,
 			parentTeamColorCode: orgData.parentTeamColorCode,
-			isMyTeam:true,
+			isMyTeam: true,
 		};
 	};
 	const prepareTeamData = (data: any) => {
@@ -90,7 +90,7 @@ export const TeamSelection: React.FC<any> = (props) => {
 				}
 			});
 		});
-		console.log('completeOrgData', completeOrgData)
+		console.log('completeOrgData', completeOrgData);
 		setTreeNodesData(completeOrgData);
 		setCompleteOrgData(completeOrgData);
 		setSelectedValues(selVal);
