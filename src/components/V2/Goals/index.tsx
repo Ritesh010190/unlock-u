@@ -703,7 +703,7 @@ export const Goals: React.FC<any> = (props) => {
 				}
 
 				setTimeout(() => {
-					enqueueSnackbar(t('successMessageForOkrCreation'), {
+					enqueueSnackbar(type === Enums.THREE ? t('successMessageForOkrDraft') : t('successMessageForOkrCreation'), {
 						variant: 'success',
 						autoHideDuration: 3000,
 					});
