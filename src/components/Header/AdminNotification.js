@@ -106,15 +106,20 @@ export default function AdminNotification(props) {
 	const [notificationData, setNotificationData] = useState([]);
 	const [alertData, setAlertData] = useState([]);
 	const [loader, setLoader] = useState(false);
+	const [hideLoadMore, setHideLoadMore] = useState(false);
 	/** fetch notification */
 	const fetchAdminNotifications = async (pgIndex) => {
 		if (userDetail && userDetail.employeeId) {
+			setHideLoadMore(true);
 			setLoader(true);
 			setPageIndex(pgIndex + 1);
 			const response = await props.fetchNotificationForAdmin(
 				`EmployeeId=${userDetail.employeeId}&NotificationType=1&pageIndex=${pgIndex + 1}&pageSize=${pageSize}`
 			);
 			if (response.data.status === Enums.STATUS_SUCCESS) {
+				if (response?.data?.entity.totalRecords > 10 * (pgIndex + 1)) {
+					setHideLoadMore(false);
+				}
 				setNotificationData([...notificationData, ...response?.data?.entity.records]);
 			}
 			setLoader(false);
@@ -123,12 +128,16 @@ export default function AdminNotification(props) {
 
 	const fetchAdminAlerts = async (pgIndex) => {
 		if (userDetail && userDetail.employeeId) {
+			setHideLoadMore(true);
 			setLoader(true);
 			setPageIndex(pgIndex + 1);
 			const response = await props.fetchNotificationForAdmin(
 				`EmployeeId=${userDetail.employeeId}&NotificationType=2&pageIndex=${pgIndex + 1}&pageSize=${pageSize}`
 			);
 			if (response.data.status === Enums.STATUS_SUCCESS) {
+				if (response?.data?.entity.totalRecords > 10 * (pgIndex + 1)) {
+					setHideLoadMore(false);
+				}
 				setAlertData([...alertData, ...response?.data?.entity.records]);
 			}
 			setLoader(false);
@@ -203,6 +212,8 @@ export default function AdminNotification(props) {
 						element.classList.remove('unread-message');
 					}
 				}
+				const data = `employeeId=${userDetail.employeeId}`;
+				props.userUnreadNotification(data);
 			});
 			if (item.url && item.url.includes('Organization')) {
 				const itemArray = item.url.split('/');
@@ -354,7 +365,7 @@ export default function AdminNotification(props) {
 								</ListItem>
 							)}
 
-							{notificationData && notificationData.length > 0 && (
+							{notificationData && notificationData.length > 10 && (
 								<OKRButton
 									title={loader ? t('loading') : t('Load More')}
 									text={loader ? t('loading') : t('Load More')}
@@ -395,7 +406,7 @@ export default function AdminNotification(props) {
 									</ListItemText>
 								</ListItem>
 							)}
-							{alertData && alertData.length > 0 && (
+							{alertData && alertData.length > 10 && (
 								<OKRButton
 									title={loader ? t('loading') : t('Load More')}
 									text={loader ? t('loading') : t('Load More')}

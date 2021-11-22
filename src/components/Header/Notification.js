@@ -133,15 +133,20 @@ export default function Notification(props) {
 	const [notificationData, setNotificationData] = useState([]);
 	const [alertData, setAlertData] = useState([]);
 	const [loader, setLoader] = useState(false);
+	const [hideLoadMore, setHideLoadMore] = useState(false);
 	/** fetch notification */
 	const fetchNotifications = async (pgIndex) => {
 		if (userDetail && userDetail.employeeId) {
+			setHideLoadMore(true);
 			setLoader(true);
 			setPageIndex(pgIndex + 1);
 			const response = await props.fetchNotification(
 				`EmployeeId=${userDetail.employeeId}&NotificationType=1&pageIndex=${pgIndex + 1}&pageSize=${pageSize}`
 			);
 			if (response.data.status === Enums.STATUS_SUCCESS) {
+				if (response?.data?.entity.totalRecords > 10 * (pgIndex + 1)) {
+					setHideLoadMore(false);
+				}
 				setNotificationData([...notificationData, ...response?.data?.entity.records]);
 			}
 			setLoader(false);
@@ -153,12 +158,16 @@ export default function Notification(props) {
 
 	const fetchAlerts = async (pgIndex) => {
 		if (userDetail && userDetail.employeeId) {
+			setHideLoadMore(true);
 			setLoader(true);
 			setPageIndex(pgIndex + 1);
 			const response = await props.fetchNotification(
 				`EmployeeId=${userDetail.employeeId}&NotificationType=2&pageIndex=${pgIndex + 1}&pageSize=${pageSize}`
 			);
 			if (response.data.status === Enums.STATUS_SUCCESS) {
+				if (response?.data?.entity.totalRecords > 10 * (pgIndex + 1)) {
+					setHideLoadMore(false);
+				}
 				setAlertData([...alertData, ...response?.data?.entity.records]);
 			}
 			setLoader(false);
@@ -244,6 +253,8 @@ export default function Notification(props) {
 							element.classList.remove('unread-message');
 						}
 					}
+					const data = `EmployeeId=${userDetail.employeeId}`;
+					props.userUnreadNotification(data);
 				});
 			}
 
@@ -399,7 +410,7 @@ export default function Notification(props) {
 				const data = `employeeId=${userDetail.employeeId}`;
 				const resp = await props.readAlerts(data);
 				if (resp) {
-					props.adminUnreadNotification(data);
+					props.userUnreadNotification(data);
 					setAllAlertRead(true);
 				}
 			}
@@ -660,7 +671,7 @@ export default function Notification(props) {
 								</ListItem>
 							)}
 
-							{notificationData && notificationData.length > 0 && (
+							{notificationData && notificationData.length > 10 && (
 								<OKRButton
 									title={loader ? t('loading') : t('Load More')}
 									text={loader ? t('loading') : t('Load More')}
@@ -704,7 +715,7 @@ export default function Notification(props) {
 								</ListItem>
 							)}
 
-							{alertData && alertData.length > 0 && (
+							{alertData && alertData.length > 10 && (
 								<OKRButton
 									title={loader ? t('loading') : t('Load More')}
 									text={loader ? t('loading') : t('Load More')}
