@@ -196,6 +196,13 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				)
 			) {
 				isInvalid = true;
+				setModalPropsOKR({
+					open: true,
+					type: 'validateForm',
+					message: t('confirmMandatoryOkrField'),
+					module: 'validateForm',
+					data: {},
+				});
 			}
 			if (isError === true) {
 				showApiMsgs(t('Please enter Key Result description'), 'error');
@@ -1481,6 +1488,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 					message={modalPropsOKR.message}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalPropsOKR.open}
+					isCancel={modalPropsOKR.module === 'validateForm' ? true : false}
 				/>
 			)}
 		</Fragment>
