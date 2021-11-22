@@ -591,7 +591,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			open: true,
 			text: `${t('krTeamGuidedText')}`,
 			placement: 'left-start',
-			classname: 'krTeamGuidedText middle-md',
+			classname: 'krTeamGuidedText',
 			currentCallout: 'krTeamText',
 			currentCalloutIndex: 0,
 			prev: false,
