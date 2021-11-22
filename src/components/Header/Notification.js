@@ -133,19 +133,23 @@ export default function Notification(props) {
 	const [notificationData, setNotificationData] = useState([]);
 	const [alertData, setAlertData] = useState([]);
 	const [loader, setLoader] = useState(false);
-	const [hideLoadMore, setHideLoadMore] = useState(false);
+	const [showLoadMore, setShowLoadMore] = useState(false);
 	/** fetch notification */
 	const fetchNotifications = async (pgIndex) => {
 		if (userDetail && userDetail.employeeId) {
-			setHideLoadMore(true);
 			setLoader(true);
 			setPageIndex(pgIndex + 1);
 			const response = await props.fetchNotification(
 				`EmployeeId=${userDetail.employeeId}&NotificationType=1&pageIndex=${pgIndex + 1}&pageSize=${pageSize}`
 			);
 			if (response.data.status === Enums.STATUS_SUCCESS) {
-				if (response?.data?.entity.totalRecords > 10 * (pgIndex + 1)) {
-					setHideLoadMore(false);
+				if (
+					response?.data?.entity.totalPages > 1 &&
+					response?.data?.entity.totalPages > response?.data?.entity.pageIndex
+				) {
+					setShowLoadMore(true);
+				} else {
+					setShowLoadMore(false);
 				}
 
 				if (pgIndex === 0) {
@@ -163,16 +167,21 @@ export default function Notification(props) {
 
 	const fetchAlerts = async (pgIndex) => {
 		if (userDetail && userDetail.employeeId) {
-			setHideLoadMore(true);
 			setLoader(true);
 			setPageIndex(pgIndex + 1);
 			const response = await props.fetchNotification(
 				`EmployeeId=${userDetail.employeeId}&NotificationType=2&pageIndex=${pgIndex + 1}&pageSize=${pageSize}`
 			);
 			if (response.data.status === Enums.STATUS_SUCCESS) {
-				if (response?.data?.entity.totalRecords > 10 * (pgIndex + 1)) {
-					setHideLoadMore(false);
+				if (
+					response?.data?.entity.totalPages > 1 &&
+					response?.data?.entity.totalPages > response?.data?.entity.pageIndex
+				) {
+					setShowLoadMore(true);
+				} else {
+					setShowLoadMore(false);
 				}
+
 				if (pgIndex === 0) {
 					setAlertData(response?.data?.entity.records);
 				} else {
@@ -193,9 +202,11 @@ export default function Notification(props) {
 		) {
 			setValue(1);
 			setAllAlertRead(false);
+			setShowLoadMore(false);
 			fetchAlerts(0);
 		} else {
 			setValue(0);
+			setShowLoadMore(false);
 			fetchNotifications(0);
 		}
 		setNotificationId(0);
@@ -545,7 +556,7 @@ export default function Notification(props) {
 	};
 
 	return (
-		<div className='notification-area'>
+		<div className='notification-area' id='notification-area'>
 			<IconButton
 				className={
 					parseInt(props?.userUnreadNotificationResult.notificationCount) +
@@ -582,7 +593,7 @@ export default function Notification(props) {
 					<RightArrowIcon />
 				</IconButton>
 
-				<Box className='notification-tabs-area'>
+				<Box className='notification-tabs-area' id='notification-tabs-area'>
 					<Tabs value={value} onChange={handleTabChange} aria-label='notification tabs'>
 						<Tab
 							label={getNotificationTab(0, 'Notifications')}
@@ -590,8 +601,10 @@ export default function Notification(props) {
 							onClick={(e) => {
 								setNotificationData([]);
 								setAlertData([]);
+								setShowLoadMore(false);
 								fetchNotifications(0);
 							}}
+							id='notification-tab'
 						/>
 						<Tab
 							label={getNotificationTab(1, 'Alerts')}
@@ -600,13 +613,15 @@ export default function Notification(props) {
 								setNotificationData([]);
 								setAlertData([]);
 								setAllAlertRead(false);
+								setShowLoadMore(false);
 								fetchAlerts(0);
 								readAlerts(e);
 							}}
+							id='alert-tab'
 						/>
 					</Tabs>
 					{loader && <LinearLoader data={props.listNotificationSuccess} />}
-					<NotificationTabPanel value={value} index={0}>
+					<NotificationTabPanel value={value} index={0} id='notification-tab-content'>
 						<List autoFocusItem={openNotification} id='menu-list-grow'>
 							{props?.userUnreadNotificationResult.notificationCount ? (
 								<Typography className='unread-message-count'>
@@ -687,7 +702,7 @@ export default function Notification(props) {
 								</ListItem>
 							)}
 
-							{notificationData && (notificationData.length > 10 || !hideLoadMore) && (
+							{notificationData && showLoadMore && (
 								<ListItem class='load-more-link'>
 									<ListItemText
 										onClick={(e) => {
@@ -708,7 +723,7 @@ export default function Notification(props) {
 							)}
 						</List>
 					</NotificationTabPanel>
-					<NotificationTabPanel value={value} index={1}>
+					<NotificationTabPanel value={value} index={1} id='alert-tab-content'>
 						<List id='menu-list-grow'>
 							{props?.userUnreadNotificationResult.alertCount ? (
 								<Typography className='unread-message-count'>
@@ -740,7 +755,7 @@ export default function Notification(props) {
 								</ListItem>
 							)}
 
-							{alertData && (alertData.length > 10 || !hideLoadMore) && (
+							{alertData && showLoadMore && (
 								<ListItem class='load-more-link'>
 									<ListItemText
 										onClick={(e) => {
