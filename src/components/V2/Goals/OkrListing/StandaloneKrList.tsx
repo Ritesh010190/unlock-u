@@ -279,6 +279,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 											okr={okr}
 											type={3}
 											showAddToObjective={showAddToObjective}
+											{...props}
 										/>
 									)}
 							</Box>

@@ -46,6 +46,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 		checkAlignStatus,
 		parentGoalTypeId,
 		setCallOut,
+		anchorElCallouts,
 		setAnchorElCallouts,
 		initialCallout,
 		setShowAssignKrDateCallouts,
@@ -993,6 +994,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 					dueCycle={okr?.dueCycle}
 					setCallOut={setCallOut}
 					setAnchorElCallouts={setAnchorElCallouts}
+					anchorElCallouts={anchorElCallouts}
 					initialCallout={initialCallout}
 					calloutsData={calloutsData}
 				/>
