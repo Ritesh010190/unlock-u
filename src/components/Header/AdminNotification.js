@@ -119,7 +119,11 @@ export default function AdminNotification(props) {
 				if (response?.data?.entity.totalRecords > 10 * (pgIndex + 1)) {
 					setHideLoadMore(false);
 				}
-				setNotificationData([...notificationData, ...response?.data?.entity.records]);
+				if (pgIndex === 0) {
+					setNotificationData(response?.data?.entity.records);
+				} else {
+					setNotificationData([...notificationData, ...response?.data?.entity.records]);
+				}
 			}
 			setLoader(false);
 		}
@@ -137,7 +141,11 @@ export default function AdminNotification(props) {
 				if (response?.data?.entity.totalRecords > 10 * (pgIndex + 1)) {
 					setHideLoadMore(false);
 				}
-				setAlertData([...alertData, ...response?.data?.entity.records]);
+				if (pgIndex === 0) {
+					setAlertData(response?.data?.entity.records);
+				} else {
+					setAlertData([...alertData, ...response?.data?.entity.records]);
+				}
 			}
 			setLoader(false);
 		}
