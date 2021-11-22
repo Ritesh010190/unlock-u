@@ -447,7 +447,12 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					colorCode: goalDetail.okr.colorCode,
 					teamLogo: goalDetail.okr.imagePath,
 					teamMembersCount: goalDetail.okr.membersCount,
-					organisationHead: goalDetail.okr.employeeId,
+					// organisationHead: goalDetail.okr.employeeId,
+					organisationHead: goalsAttribute.owner !== loggedInUserDetail.employeeId ? goalsAttribute.owner : goalDetail.okr.employeeId,
+					leaderLastName: goalsAttribute.ownerLastName,
+					leaderImagePath: goalsAttribute.ownerImagePath,
+					leaderFirstName : goalsAttribute.ownerFirstName,
+					leaderDesignation: goalsAttribute.ownerDesignation 
 				},
 			]);
 			setShowChips(true);
@@ -523,6 +528,10 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							selectedTeamBackgroundColor: selectedTeams[0].backGroundColorCode,
 							selectedTeamTextColor: selectedTeams[0].colorCode,
 							isCoach: !selectedTeams[0].isMyTeam ? true : false,
+							owner: selectedTeams[0].organisationHead,
+							ownerFirstName: selectedTeams[0].leaderFirstName,
+							ownerLastName: selectedTeams[0].leaderLastName,
+							ownerImagePath: selectedTeams[0].leaderImagePath,
 						});
 					}
 				}
@@ -1459,7 +1468,9 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 						{nature !== 0 && (
 							<Box className='assignment-type-div'>
 								{/* Creation flow and if its user okr */}
-								{(loggedInUserDetail.isTeamLeader || isCoachAccess) && (
+								{(loggedInUserDetail.isTeamLeader || isCoachAccess) 
+								&& (isNewOkr || goalsAttribute.goalStatusId === 1 || goalsAttribute.owner === loggedInUserDetail.employeeId) 
+								&& (
 									<Box>
 										{
 											/*!objectiveDetail.isPrivate && (*/
