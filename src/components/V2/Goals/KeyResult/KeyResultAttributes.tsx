@@ -1235,78 +1235,84 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 							{checkObjectiveIsPrivate() ? (
 								<></>
 							) : (
-								<Typography component='div' ref={inputRefAssign} id='inputRefAssignContributor'>
-									{selectedMetricDetail?.selectedMetric && selectedMetricDetail?.selectedMetric?.metricId ? (
-										<AssignContributors
-											updatePage={props.updatePage}
-											getOwnerTeamsData={props.getOwnerTeamsData}
-											globalSearchAPIWithTeam={props.globalSearchAPIWithTeam}
-											checkAlignStatus={props.checkAlignStatus}
-											keyData={keyData}
-											kr={goalDetail.kr}
-											okr={goalDetail && goalDetail.okr ? goalDetail.okr : objectiveDetail}
-											okrMasterData={okrMasterData}
-											durationCycleDetail={durationCycleDetail}
-											currentUser={currentUser}
-											keyAttribute={keyAttribute}
-											objectiveDetail={objectiveDetail}
-											year={year}
-											goalTypeId={goalTypeId}
-											isContributorOnly={goalDetail?.kr?.isContributorOnly}
-											actionType={goalDetail.actionType}
-											selectedMetricDetail={selectedMetricDetail}
-											objectiveStartDate={objectiveStartDate}
-											objectiveEndDate={objectiveEndDate}
-											updateKeyAttrDetail={updateKeyAttrDetail}
-											updateMetricDetails={updateMetricDetails} // addtarget
-											setIsContributorUpdated={setIsContributorUpdated}
-											deleteContributor={deleteContributor}
-											isNoUnitOrBoolean={isNoUnitOrBoolean}
-											isBoolean={isBoolean}
-											isStartValueUpdated={isStartValueUpdated}
-											isTargetValueUpdated={isTargetValueUpdated}
-											showAttributeDrawer={goalDetail.showAttributeDrawer}
-											contributorDetails={contributorDetails}
-											setContributorDetails={setContributorDetails}
-											setCallOut={setCallOut}
-											setAnchorElCallouts={setAnchorElCallouts}
-											anchorElCallouts={anchorElCallouts}
-											initialCallout={initialCallout}
-											setShowAssignKrDateCallouts={setShowAssignKrDateCallouts}
-											showAssignKrDateCallouts={showAssignKrDateCallouts}
-											setShowAssignKrTargetCallouts={setShowAssignKrTargetCallouts}
-											showAssignKrTargetCallouts={showAssignKrTargetCallouts}
-											showAssignKrTitleCallouts={showAssignKrTitleCallouts}
-											setShowAssignKrTitleCallouts={setShowAssignKrTitleCallouts}
-											calloutsData={calloutsData}
-										/>
+								<Fragment>
+									{goalDetail?.okr?.isCoach ? (
+										''
 									) : (
-										<Box className='kr-assign-contributor assignee-data'>
-											<Box className='assign-contributor-label'>
-												<Box display='flex' alignItems='center'>
-													<Fragment>
-														<OKRButton
-															className={`add-btn2 no-pointer  grey-out-section`}
-															icon={<AddIconSvg />}
-															color='primary'
-															disabled={false}
-														/>
-														<FormLabel component='legend'>{t('contributorsLabel')}</FormLabel>
-													</Fragment>
+										<Typography component='div' ref={inputRefAssign} id='inputRefAssignContributor'>
+											{selectedMetricDetail?.selectedMetric && selectedMetricDetail?.selectedMetric?.metricId ? (
+												<AssignContributors
+													updatePage={props.updatePage}
+													getOwnerTeamsData={props.getOwnerTeamsData}
+													globalSearchAPIWithTeam={props.globalSearchAPIWithTeam}
+													checkAlignStatus={props.checkAlignStatus}
+													keyData={keyData}
+													kr={goalDetail.kr}
+													okr={goalDetail && goalDetail.okr ? goalDetail.okr : objectiveDetail}
+													okrMasterData={okrMasterData}
+													durationCycleDetail={durationCycleDetail}
+													currentUser={currentUser}
+													keyAttribute={keyAttribute}
+													objectiveDetail={objectiveDetail}
+													year={year}
+													goalTypeId={goalTypeId}
+													isContributorOnly={goalDetail?.kr?.isContributorOnly}
+													actionType={goalDetail.actionType}
+													selectedMetricDetail={selectedMetricDetail}
+													objectiveStartDate={objectiveStartDate}
+													objectiveEndDate={objectiveEndDate}
+													updateKeyAttrDetail={updateKeyAttrDetail}
+													updateMetricDetails={updateMetricDetails} // addtarget
+													setIsContributorUpdated={setIsContributorUpdated}
+													deleteContributor={deleteContributor}
+													isNoUnitOrBoolean={isNoUnitOrBoolean}
+													isBoolean={isBoolean}
+													isStartValueUpdated={isStartValueUpdated}
+													isTargetValueUpdated={isTargetValueUpdated}
+													showAttributeDrawer={goalDetail.showAttributeDrawer}
+													contributorDetails={contributorDetails}
+													setContributorDetails={setContributorDetails}
+													setCallOut={setCallOut}
+													setAnchorElCallouts={setAnchorElCallouts}
+													anchorElCallouts={anchorElCallouts}
+													initialCallout={initialCallout}
+													setShowAssignKrDateCallouts={setShowAssignKrDateCallouts}
+													showAssignKrDateCallouts={showAssignKrDateCallouts}
+													setShowAssignKrTargetCallouts={setShowAssignKrTargetCallouts}
+													showAssignKrTargetCallouts={showAssignKrTargetCallouts}
+													showAssignKrTitleCallouts={showAssignKrTitleCallouts}
+													setShowAssignKrTitleCallouts={setShowAssignKrTitleCallouts}
+													calloutsData={calloutsData}
+												/>
+											) : (
+												<Box className='kr-assign-contributor assignee-data'>
+													<Box className='assign-contributor-label'>
+														<Box display='flex' alignItems='center'>
+															<Fragment>
+																<OKRButton
+																	className={`add-btn2 no-pointer  grey-out-section`}
+																	icon={<AddIconSvg />}
+																	color='primary'
+																	disabled={false}
+																/>
+																<FormLabel component='legend'>{t('contributorsLabel')}</FormLabel>
+															</Fragment>
+														</Box>
+														<Box>
+															<OKRButton
+																className={`manage-contri-btn disabled no-pointer`}
+																disabled={true}
+																icon={<EditIcon />}
+																text={t('manageContributor')}
+															/>
+														</Box>
+													</Box>
+													<Box className='initial-contibutor-text grey-out-section'>{t('noMetricContributor')}</Box>
 												</Box>
-												<Box>
-													<OKRButton
-														className={`manage-contri-btn disabled no-pointer`}
-														disabled={true}
-														icon={<EditIcon />}
-														text={t('manageContributor')}
-													/>
-												</Box>
-											</Box>
-											<Box className='initial-contibutor-text grey-out-section'>{t('noMetricContributor')}</Box>
-										</Box>
+											)}
+										</Typography>
 									)}
-								</Typography>
+								</Fragment>
 							)}
 						</form>
 					</Box>

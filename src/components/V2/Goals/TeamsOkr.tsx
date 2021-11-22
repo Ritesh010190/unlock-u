@@ -130,7 +130,7 @@ export const TeamsOkr: React.FC<any> = (props) => {
 											className='k-widget k-treeview contributor-details-list teams-list teamsDropdown'
 											id='custom-scroll'
 										>
-											<p className='team-tag-popover'>My Team(s)</p>
+											{props.myTeams && props.myTeams.length > 0 && <p className='team-tag-popover'>My Team(s)</p>}
 											{treeNodesData.map((item: any) => (
 												<Fragment>
 													{item.isMyTeam && (
