@@ -1422,7 +1422,16 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 									id='natureOfOkr'
 									style={{ width: 318 }}
 									MenuProps={{
+										anchorOrigin: {
+											vertical: 'top',
+											horizontal: 'left',
+										},
+										transformOrigin: {
+											vertical: 'top',
+											horizontal: 'left',
+										},
 										PopoverClasses: { paper: 'okr-nature-menu' },
+										getContentAnchorEl: null,
 									}}
 									renderValue={(selected) => {
 										if (!selected) {
