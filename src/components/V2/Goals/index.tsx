@@ -96,6 +96,7 @@ export const Goals: React.FC<any> = (props) => {
 		goalStatusId: Enums.TWO,
 		isNewKey: true,
 		owner: userDetail?.employeeId || Enums.ZERO,
+		krMsg: '',
 	};
 	const goalDetailObject = {
 		goalObjectiveId: Enums.ZERO,

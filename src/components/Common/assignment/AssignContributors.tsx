@@ -109,6 +109,8 @@ export const AssignContributors: React.FC<any> = (props) => {
 	const [completeOrgData, setCompleteOrgData] = React.useState<any[]>([]);
 	const [teamDetails, setTeamDetails] = useState<any>(null);
 	const [disabledNodes, setDisabledNodes] = React.useState<any>([]);
+	const [krMsg, setKrMsg] = React.useState<any>('');
+	const [showKrAddMessage, setShowKrAddMessage] = useState<boolean>(false);
 
 	useEffect(() => {
 		if (actionType === 'editKR') {
@@ -122,6 +124,21 @@ export const AssignContributors: React.FC<any> = (props) => {
 			});
 		}
 	}, [okr]);
+
+	useEffect(() => {
+		if (contributorDetails.length > 0) {
+			let isAddedNewContributor = false;
+			contributorDetails.forEach((element: any) => {
+				if (element.isAddedNew === true) {
+					isAddedNewContributor = true;
+				}
+			});
+			setKrMsg(keyAttribute.krMsg);
+			setShowKrAddMessage(isAddedNewContributor);
+		} else {
+			setShowKrAddMessage(false);
+		}
+	}, [contributorDetails]);
 
 	const onHandleAddUserClick = (event: any) => {
 		if (goalTypeId === 2 || isContributorOnly === true) {
@@ -176,6 +193,8 @@ export const AssignContributors: React.FC<any> = (props) => {
 				startValue: childData['startValue'],
 				startDate: childData['startDate'],
 				targetValue: childData['targetValue'],
+				isAddedNew: childData.isAddedNew,
+				krAssignerMessage: childData.krAssignerMessage,
 			});
 		});
 		setTreeNodesData(contributorsList);
@@ -187,7 +206,6 @@ export const AssignContributors: React.FC<any> = (props) => {
 		let teamId = keyAttribute.teamId ? keyAttribute.teamId : objectiveDetail.teamId;
 		let goalKeyId = kr?.goalKeyId ? kr.goalKeyId : 0;
 		let sourceId = kr?.source ? kr.source : goalKeyId;
-		console.log(completeOrgData, 'erfe');
 		if (completeOrgData.length === 0) {
 			const apiRes = await props.getOwnerTeamsData(
 				'?teamId=' + teamId + '&sourceId=' + sourceId + '&goalKeyId=' + goalKeyId
@@ -400,7 +418,6 @@ export const AssignContributors: React.FC<any> = (props) => {
 			teamObj.children = childrenData;
 			completeOrgData.push(teamObj);
 		});
-		console.log(completeOrgData);
 		setDisabledNodes(disabledNodesList);
 		setTreeNodesData(completeOrgData);
 		setCompleteOrgData(completeOrgData);
@@ -535,7 +552,6 @@ export const AssignContributors: React.FC<any> = (props) => {
 				dueDate: selectedTeam.dueDate,
 				startValue: selectedTeam.startValue,
 				targetValue: selectedTeam.targetValue,
-				krAssignerMessage: contributorDetail.krAssignerMessage,
 				imagePath: selectedTeam.imagePath,
 				goalStatusId: 2,
 				cycleId: getLocalStorageItem('currentCycleId') || 0,
@@ -544,6 +560,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 				colorCode: selectedTeam.teamcolorCode,
 				selectedMetric: selectedMetricDetail,
 				isAddedNew: selectedTeam.isAddedNew,
+				krAssignerMessage: selectedTeam.krAssignerMessage,
 			};
 			contData.startValue = contData.startValue === '' ? 0 : contData.startValue;
 			contData.targetValue = contData.targetValue === '' ? 0 : contData.targetValue;
@@ -832,14 +849,16 @@ export const AssignContributors: React.FC<any> = (props) => {
 							disabled={false}
 						/>
 					</Box>
-					{goalTypeId === 2 && (
+					{goalTypeId === 2 && showKrAddMessage === true && (
 						<FormControl fullWidth>
 							<TextField
 								className='assign-contributor-message'
-								defaultValue={contributorDetails[0]?.krAssignerMessage}
+								defaultValue={keyAttribute.krMsg}
 								onChange={(event: any) => {
 									const { value } = event.target;
 									handleKrMessageChange(value);
+									setKrMsg(value);
+									updateKeyAttrDetail('krMsg', value);
 								}}
 								multiline
 								rows={2}
@@ -945,6 +964,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 					showAssignKrTitleCallouts={showAssignKrTitleCallouts}
 					setShowAssignKrTitleCallouts={setShowAssignKrTitleCallouts}
 					calloutsData={calloutsData}
+					krMsg={krMsg}
 				/>
 			) : (
 				<></>

@@ -39,6 +39,7 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 		setAnchorElCallouts,
 		initialCallout,
 		calloutsData,
+		krMsg,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 
@@ -86,6 +87,7 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 			startValue: keyAttribute.startValue ? keyAttribute.startValue : keyData.startValue,
 			targetValue: keyAttribute.targetValue ? keyAttribute.targetValue : keyData.targetValue,
 			isAddedNew: true,
+			krAssignerMessage: krMsg,
 		};
 	};
 	const removeChild = (user: any) => {

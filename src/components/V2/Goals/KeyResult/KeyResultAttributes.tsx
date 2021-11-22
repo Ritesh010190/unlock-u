@@ -385,7 +385,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	};
 
 	const handelTargetValueChange = (event: any) => {
-		const { value } = event.target;
+		let { value } = event.target;
+		if (value == 0) {
+			value = '';
+		}
 		checkNumber(value, 'targetValue');
 		setIsUpdated(true);
 		setIsTargetValueUpdated(true);
@@ -1236,7 +1239,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								<></>
 							) : (
 								<Fragment>
-									{goalDetail?.okr?.isCoach ? (
+									{goalDetail?.okr?.isCoach || objectiveDetail.owner !== loggedInUserDetail.employeeId ? (
 										''
 									) : (
 										<Typography component='div' ref={inputRefAssign} id='inputRefAssignContributor'>
