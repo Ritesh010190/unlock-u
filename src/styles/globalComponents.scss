@@ -624,11 +624,11 @@
 								box-shadow: none;
 							}
 						}
-						&.choose-metric-field{
-							.MuiFormLabel-root{
+						&.choose-metric-field {
+							.MuiFormLabel-root {
 								padding-bottom: 0.15em;
 							}
-							.choose-metric-msg{
+							.choose-metric-msg {
 								max-width: 400px;
 								font-style: italic;
 								font-weight: 500;
@@ -752,18 +752,18 @@
 						line-height: 1.2;
 					}
 				}
-				&.search-no-colleague{
+				&.search-no-colleague {
 					padding-top: 3em;
 					.no-record-message {
-						object{
-							margin-top:2.5em;
+						object {
+							margin-top: 2.5em;
 						}
-						.MuiTypography-body2{
+						.MuiTypography-body2 {
 							padding-top: 0.25em;
 							font-weight: $fontWeightReg;
 							font-size: $textSize3;
 						}
-					}	
+					}
 				}
 			}
 		}
@@ -2023,6 +2023,9 @@
 		top: 0.4375em;
 		right: 0.125em;
 		padding: 0 0.375em;
+		border-radius: 50%;
+		width: 20px;
+		height: 20px;
 		svg {
 			width: 10px;
 			path {
@@ -2034,7 +2037,12 @@
 			display: none;
 		}
 		&:hover {
-			background: none;
+			//background: none;
+			svg {
+				path {
+					fill: #fff;
+				}
+			}
 		}
 	}
 	.callout-btn {
@@ -2139,6 +2147,7 @@
 			opacity: 1;
 		}
 	}
+
 	.guide-me-tour-action {
 		z-index: 9990;
 		padding: 1.3125em 0.75em 3.125em 0.75em;
@@ -2205,10 +2214,14 @@
 }
 .guideme-home {
 	.tour-band {
-		display: block;
+		display: none;
+		&#guide-tour-nolocked {
+			display: block;
+		}
 	}
 	&.guide-me-check {
-		.tour-band {
+		.tour-band,
+		#guide-tour-nolocked {
 			display: none;
 		}
 	}
@@ -2327,17 +2340,17 @@
 		border-radius: 1em;
 		letter-spacing: 0.1px;
 	}
-	.kr-nature-type{
+	.kr-nature-type {
 		padding: 0 0.375em;
 		margin-bottom: 0.375em;
 		@include flex;
 		align-items: center;
 		background-color: $backgroundColor14;
 		@include border-radius(3px);
-		.MuiTypography-body1{
+		.MuiTypography-body1 {
 			color: $color9;
 		}
-		svg{
+		svg {
 			width: 12px;
 			height: 12px;
 			margin-right: 5px;
