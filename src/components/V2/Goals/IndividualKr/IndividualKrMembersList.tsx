@@ -83,8 +83,9 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 			teamName: childData.organisationName,
 			teambackGroundColorCode: childData.backGroundColorCode,
 			teamcolorCode: childData.colorCode,
-			startValue: keyAttribute.startValue,
-			targetValue: keyAttribute.targetValue,
+			startValue: keyAttribute.startValue ? keyAttribute.startValue : keyData.startValue,
+			targetValue: keyAttribute.targetValue ? keyAttribute.targetValue : keyData.targetValue,
+			isAddedNew: true,
 		};
 	};
 	const removeChild = (user: any) => {
@@ -108,6 +109,7 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 			if (element.id === user.employeeId) {
 				childExists = true;
 				user = element;
+				user.isAddedNew = true;
 			}
 		});
 		if (childExists === false) {
@@ -165,6 +167,7 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 								onSelectedUser={userSelected}
 								fetchCycleUsers={true}
 								placeHolderText={t('searchColleague')}
+								defaultFocus={true}
 							/>
 						</Box>
 						<Box className='assign-contributor-panel'>
