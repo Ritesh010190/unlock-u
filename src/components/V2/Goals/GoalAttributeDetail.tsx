@@ -843,7 +843,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			setTeamDetails(filteredDataset || []);
 			prepareTeamData(filteredDataset || []);
 			setOtherTeams(otherTeams);
-			setMyTeams(otherTeams);
+			setMyTeams(myTeams);
 		}
 	};
 	const prepareTeamNodeData = (orgData: any, secondaryText?: string) => {
