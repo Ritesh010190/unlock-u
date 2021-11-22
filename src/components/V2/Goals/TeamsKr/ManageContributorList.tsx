@@ -26,6 +26,7 @@ export const ManageContributorList: React.FC<any> = (props) => {
 		teamData,
 		dueCycle,
 		setCallOut,
+		anchorElCallouts,
 		setAnchorElCallouts,
 		initialCallout,
 		calloutsData,
@@ -146,6 +147,7 @@ export const ManageContributorList: React.FC<any> = (props) => {
 								setAnchorElCallouts={setAnchorElCallouts}
 								initialCallout={initialCallout}
 								calloutsData={calloutsData}
+								anchorElCallouts={anchorElCallouts}
 							/>
 						</Box>
 					}

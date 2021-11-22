@@ -52,6 +52,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 		setAnchorElCallouts,
 		initialCallout,
 		calloutsData,
+		anchorElCallouts,
 	} = props;
 	const [expandContributor, setExpandContributor] = useState<any>(null);
 	const [addAnchorEl, setAddAnchorEl] = useState<HTMLElement | null>(null);
@@ -416,7 +417,16 @@ export const KrContributorList: React.FC<any> = (props) => {
 												</Box>
 											</ListItem>
 											<ListItem className='user-col2'>
-												<Typography variant='body1'>{getMetricCurrencyIcon(item)}</Typography>
+												<Tooltip
+													title={
+														!getLocalStorageItem('showCallouts') || getLocalStorageItem('hideCallouts')
+															? t('metricNotChangeMessage')
+															: ''
+													}
+													arrow
+												>
+													<Typography variant='body1'>{getMetricCurrencyIcon(item)}</Typography>
+												</Tooltip>
 											</ListItem>
 											<ListItem className='user-col3'>
 												<Typography variant='body1'>{getMonthDate(item?.dueDate || objectiveEndDate)}</Typography>
@@ -444,12 +454,22 @@ export const KrContributorList: React.FC<any> = (props) => {
 														disabled={false}
 														icon={<EditIcon />}
 														handleClick={(event: any) => onEditContributor(event, item, 'Edit')}
+														title={
+															!getLocalStorageItem('showCallouts') || getLocalStorageItem('hideCallouts')
+																? t('editLabel')
+																: ''
+														}
 													/>
 													<OKRButton
-														className='edit-btn'
+														className='delete-btn'
 														disabled={false}
 														icon={<DeleteIcon />}
 														handleClick={(event: any) => onDeleteContributor(event, item, 'Delete')}
+														title={
+															!getLocalStorageItem('showCallouts') || getLocalStorageItem('hideCallouts')
+																? t('delete')
+																: ''
+														}
 													/>
 												</Box>
 											</ListItem>
