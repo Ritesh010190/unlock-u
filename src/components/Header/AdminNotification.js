@@ -83,14 +83,14 @@ export default function AdminNotification(props) {
 			resetNotification();
 		};
 	}, []);
-	useEffect(() => {
-		if (
-			props?.adminUnreadNotificationResult.notificationCount === 0 &&
-			props?.adminUnreadNotificationResult.alertCount > 0
-		) {
-			setValue(1);
-		}
-	}, [props?.adminUnreadNotificationResult.notificationCount, props?.adminUnreadNotificationResult.alertCount]);
+	// useEffect(() => {
+	// 	if (
+	// 		props?.adminUnreadNotificationResult.notificationCount === 0 &&
+	// 		props?.adminUnreadNotificationResult.alertCount > 0
+	// 	) {
+	// 		setValue(1);
+	// 	}
+	// }, [props?.adminUnreadNotificationResult.notificationCount, props?.adminUnreadNotificationResult.alertCount]);
 
 	/** delete notification tracking */
 	useEffect(() => {

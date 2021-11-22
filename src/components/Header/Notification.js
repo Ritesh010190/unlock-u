@@ -90,15 +90,15 @@ export default function Notification(props) {
 		};
 	}, []);
 
-	useEffect(() => {
-		if (
-			props?.userUnreadNotificationResult.notificationCount === 0 &&
-			props?.userUnreadNotificationResult.alertCount > 0
-		) {
-			setAllAlertRead(false);
-			setValue(1);
-		}
-	}, [props?.userUnreadNotificationResult.notificationCount, props?.userUnreadNotificationResult.alertCount]);
+	// useEffect(() => {
+	// 	if (
+	// 		props?.userUnreadNotificationResult.notificationCount === 0 &&
+	// 		props?.userUnreadNotificationResult.alertCount > 0
+	// 	) {
+	// 		setAllAlertRead(false);
+	// 		setValue(1);
+	// 	}
+	// }, [props?.userUnreadNotificationResult.notificationCount, props?.userUnreadNotificationResult.alertCount]);
 
 	const redirectToUrl = () => {
 		let redirectUrl = getLocalStorageItem('redirectUrl');
