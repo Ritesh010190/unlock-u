@@ -1270,6 +1270,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											setContributorDetails={setContributorDetails}
 											setCallOut={setCallOut}
 											setAnchorElCallouts={setAnchorElCallouts}
+											anchorElCallouts={anchorElCallouts}
 											initialCallout={initialCallout}
 											setShowAssignKrDateCallouts={setShowAssignKrDateCallouts}
 											showAssignKrDateCallouts={showAssignKrDateCallouts}
