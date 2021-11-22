@@ -126,14 +126,14 @@ export const AssignContributors: React.FC<any> = (props) => {
 	}, [okr]);
 
 	useEffect(() => {
-		if (contributorDetails.length> 0) {
+		if (contributorDetails.length > 0) {
 			let isAddedNewContributor = false;
 			contributorDetails.forEach((element: any) => {
 				if (element.isAddedNew === true) {
 					isAddedNewContributor = true;
 				}
 			});
-			setKrMsg(keyAttribute.krMsg)
+			setKrMsg(keyAttribute.krMsg);
 			setShowKrAddMessage(isAddedNewContributor);
 		} else {
 			setShowKrAddMessage(false);
@@ -849,7 +849,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 							disabled={false}
 						/>
 					</Box>
-					{ (goalTypeId === 2 && showKrAddMessage === true) && (
+					{goalTypeId === 2 && showKrAddMessage === true && (
 						<FormControl fullWidth>
 							<TextField
 								className='assign-contributor-message'
@@ -857,7 +857,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 								onChange={(event: any) => {
 									const { value } = event.target;
 									handleKrMessageChange(value);
-									setKrMsg(value)
+									setKrMsg(value);
 									updateKeyAttrDetail('krMsg', value);
 								}}
 								multiline
