@@ -37,6 +37,7 @@ export const IndividualKr: React.FC<any> = (props) => {
 		showAssignKrTitleCallouts,
 		setShowAssignKrTitleCallouts,
 		calloutsData,
+		krMsg,
 	} = props;
 	const [modalProps, setModalProps] = useState<any>({
 		open: false,
@@ -243,6 +244,7 @@ export const IndividualKr: React.FC<any> = (props) => {
 							setAnchorElCallouts={setAnchorElCallouts}
 							initialCallout={initialCallout}
 							calloutsData={calloutsData}
+							krMsg={krMsg}
 						/>
 					)}
 				</Box>
