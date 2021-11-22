@@ -403,6 +403,22 @@ body {
 								color: $color1;
 							}
 						}
+						&.load-more-link{
+							&:hover{
+								box-shadow: none;
+							}
+							.MuiListItemText-root{
+								@include flex;
+								align-items: center;
+								.MuiTypography-body1{
+									cursor: pointer;
+									color: $color1;
+									&:hover {
+										text-decoration: underline;
+									}
+								}
+							}
+						}
 					}
 				}
 			}

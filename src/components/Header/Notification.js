@@ -540,7 +540,7 @@ export default function Notification(props) {
 					<RightArrowIcon />
 				</IconButton>
 
-				<div className='notification-tabs-area'>
+				<Box className='notification-tabs-area'>
 					<Tabs value={value} onChange={handleTabChange} aria-label='notification tabs'>
 						<Tab
 							label={getNotificationTab(0, 'Notifications')}
@@ -641,14 +641,23 @@ export default function Notification(props) {
 							)}
 
 							{notificationData && notificationData.length > 0 && (
-								<OKRButton
-									title={loader ? t('loading') : t('Load More')}
-									text={loader ? t('loading') : t('Load More')}
-									className='button-blue-filled'
-									handleClick={(e) => {
-										fetchNotifications(pageIndex || 0);
-									}}
-								></OKRButton>
+								<ListItem class='load-more-link'>
+									<ListItemText
+										onClick={(e) => {
+											fetchNotifications(pageIndex || 0);
+										}}
+									>
+										{loader ? (
+											<Box className='spinner'>
+												<Box className='bounce1'></Box>
+												<Box className='bounce2'></Box>
+												<Box className='bounce3'></Box>
+											</Box>
+										) : (
+											t('Load More')
+										)}
+									</ListItemText>
+								</ListItem>
 							)}
 						</List>
 					</NotificationTabPanel>
@@ -685,18 +694,27 @@ export default function Notification(props) {
 							)}
 
 							{alertData && alertData.length > 0 && (
-								<OKRButton
-									title={loader ? t('loading') : t('Load More')}
-									text={loader ? t('loading') : t('Load More')}
-									className='button-blue-filled'
-									handleClick={(e) => {
-										fetchAlerts(pageIndex || 0);
-									}}
-								></OKRButton>
+								<ListItem class='load-more-link'>
+									<ListItemText
+										onClick={(e) => {
+											fetchAlerts(pageIndex || 0);
+										}}
+									>
+										{loader ? (
+											<Box className='spinner'>
+												<Box className='bounce1'></Box>
+												<Box className='bounce2'></Box>
+												<Box className='bounce3'></Box>
+											</Box>
+										) : (
+											t('Load More')
+										)}
+									</ListItemText>{' '}
+								</ListItem>
 							)}
 						</List>
 					</NotificationTabPanel>
-				</div>
+				</Box>
 
 				{modalOpen && (
 					<AlertDialog
