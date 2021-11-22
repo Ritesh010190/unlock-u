@@ -843,6 +843,9 @@ export const AssignContributors: React.FC<any> = (props) => {
 								}}
 								multiline
 								rows={2}
+								InputLabelProps={{
+									shrink: true,
+								}}
 								label={t('addMessage')}
 								InputProps={{ 'aria-label': t('addMessage'), disableUnderline: true }}
 								placeholder={t('addMessagePlaceholder')}
