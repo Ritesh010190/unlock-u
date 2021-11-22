@@ -845,6 +845,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 								rows={2}
 								label={t('addMessage')}
 								InputProps={{ 'aria-label': t('addMessage'), disableUnderline: true }}
+								placeholder={t('addMessagePlaceholder')}
 							/>
 						</FormControl>
 					)}
