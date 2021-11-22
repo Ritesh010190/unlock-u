@@ -31,6 +31,7 @@ export const KrAcceptAttributes: React.FC<any> = (props) => {
 						objectiveName: objectiveData?.objectiveName || '',
 						goalObjectiveId: objectiveData?.goalObjectiveId,
 						goalTypeId: okr.goalTypeId,
+						objectiveDescription: objectiveData?.objectiveDescription,
 				  }
 				: {};
 		setOrphanKRData({ ...keyData, ...myObj });
