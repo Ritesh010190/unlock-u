@@ -106,6 +106,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const [currentValue, setCurrentValue] = useState(0);
 	const [nature, setNature] = useState<number>(0);
 	const [otherTeams, setOtherTeams] = useState<number>(0);
+	const [myTeams, setMyTeams] = useState<number>(0);
 	//callout popup
 	const [showCallouts, setShowCallouts] = useState<boolean>(false);
 	useEffect(() => {
@@ -828,9 +829,11 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			const filteredDataset =
 				(apiRes?.data?.entityList && apiRes?.data?.entityList.filter((item: any) => item.membersCount > 0)) || [];
 			const otherTeams = filteredDataset.length ? filteredDataset.filter((item: any) => !item.isMyTeam) : [];
+			const myTeams = filteredDataset.length ? filteredDataset.filter((item: any) => item.isMyTeam) : [];
 			setTeamDetails(filteredDataset || []);
 			prepareTeamData(filteredDataset || []);
 			setOtherTeams(otherTeams);
+			setMyTeams(otherTeams);
 		}
 	};
 	const prepareTeamNodeData = (orgData: any, secondaryText?: string) => {
@@ -1609,6 +1612,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 									setAnchorElCallouts={setAnchorElCallouts}
 									initialCallout={initialCallout}
 									otherTeams={otherTeams}
+									myTeams={myTeams}
 								></TeamsOkr>
 							</Box>
 						)}
