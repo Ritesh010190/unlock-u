@@ -31,7 +31,6 @@ import PersonalFeedbackMenu from '../PersonalFeedback';
 import { AnimatedIcon } from '../Common/AnimatedIcon';
 import NotificationImage from '../../images/notification.svg';
 import { Enums } from '../../config/enums';
-import { OKRButton } from '../Common/OKRButton';
 import LinearLoader from '../Common/Loader';
 
 function NotificationTabPanel(props) {
@@ -133,15 +132,20 @@ export default function Notification(props) {
 	const [notificationData, setNotificationData] = useState([]);
 	const [alertData, setAlertData] = useState([]);
 	const [loader, setLoader] = useState(false);
+	const [hideLoadMore, setHideLoadMore] = useState(false);
 	/** fetch notification */
 	const fetchNotifications = async (pgIndex) => {
 		if (userDetail && userDetail.employeeId) {
+			setHideLoadMore(true);
 			setLoader(true);
 			setPageIndex(pgIndex + 1);
 			const response = await props.fetchNotification(
 				`EmployeeId=${userDetail.employeeId}&NotificationType=1&pageIndex=${pgIndex + 1}&pageSize=${pageSize}`
 			);
 			if (response.data.status === Enums.STATUS_SUCCESS) {
+				if (response?.data?.entity.totalRecords > 10 * (pgIndex + 1)) {
+					setHideLoadMore(false);
+				}
 				setNotificationData([...notificationData, ...response?.data?.entity.records]);
 			}
 			setLoader(false);
@@ -153,12 +157,16 @@ export default function Notification(props) {
 
 	const fetchAlerts = async (pgIndex) => {
 		if (userDetail && userDetail.employeeId) {
+			setHideLoadMore(true);
 			setLoader(true);
 			setPageIndex(pgIndex + 1);
 			const response = await props.fetchNotification(
 				`EmployeeId=${userDetail.employeeId}&NotificationType=2&pageIndex=${pgIndex + 1}&pageSize=${pageSize}`
 			);
 			if (response.data.status === Enums.STATUS_SUCCESS) {
+				if (response?.data?.entity.totalRecords > 10 * (pgIndex + 1)) {
+					setHideLoadMore(false);
+				}
 				setAlertData([...alertData, ...response?.data?.entity.records]);
 			}
 			setLoader(false);
@@ -173,8 +181,10 @@ export default function Notification(props) {
 			props?.userUnreadNotificationResult.notificationCount === 0 &&
 			props?.userUnreadNotificationResult.alertCount > 0
 		) {
+			setValue(1);
 			fetchAlerts(0);
 		} else {
+			setValue(0);
 			fetchNotifications(0);
 		}
 		setNotificationId(0);
@@ -244,6 +254,8 @@ export default function Notification(props) {
 							element.classList.remove('unread-message');
 						}
 					}
+					const data = `EmployeeId=${userDetail.employeeId}`;
+					props.userUnreadNotification(data);
 				});
 			}
 
@@ -399,7 +411,7 @@ export default function Notification(props) {
 				const data = `employeeId=${userDetail.employeeId}`;
 				const resp = await props.readAlerts(data);
 				if (resp) {
-					props.adminUnreadNotification(data);
+					props.userUnreadNotification(data);
 					setAllAlertRead(true);
 				}
 			}
@@ -556,7 +568,7 @@ export default function Notification(props) {
 					<RightArrowIcon />
 				</IconButton>
 
-				<div className='notification-tabs-area'>
+				<Box className='notification-tabs-area'>
 					<Tabs value={value} onChange={handleTabChange} aria-label='notification tabs'>
 						<Tab
 							label={getNotificationTab(0, 'Notifications')}
@@ -660,15 +672,24 @@ export default function Notification(props) {
 								</ListItem>
 							)}
 
-							{notificationData && notificationData.length > 0 && (
-								<OKRButton
-									title={loader ? t('loading') : t('Load More')}
-									text={loader ? t('loading') : t('Load More')}
-									className='button-blue-filled'
-									handleClick={(e) => {
-										fetchNotifications(pageIndex || 0);
-									}}
-								></OKRButton>
+							{notificationData && (notificationData.length > 10 || !hideLoadMore) && (
+								<ListItem class='load-more-link'>
+									<ListItemText
+										onClick={(e) => {
+											fetchNotifications(pageIndex || 0);
+										}}
+									>
+										{loader ? (
+											<Box className='spinner'>
+												<Box className='bounce1'></Box>
+												<Box className='bounce2'></Box>
+												<Box className='bounce3'></Box>
+											</Box>
+										) : (
+											t('Load More')
+										)}
+									</ListItemText>
+								</ListItem>
 							)}
 						</List>
 					</NotificationTabPanel>
@@ -704,19 +725,28 @@ export default function Notification(props) {
 								</ListItem>
 							)}
 
-							{alertData && alertData.length > 0 && (
-								<OKRButton
-									title={loader ? t('loading') : t('Load More')}
-									text={loader ? t('loading') : t('Load More')}
-									className='button-blue-filled'
-									handleClick={(e) => {
-										fetchAlerts(pageIndex || 0);
-									}}
-								></OKRButton>
+							{alertData && (alertData.length > 10 || !hideLoadMore) && (
+								<ListItem class='load-more-link'>
+									<ListItemText
+										onClick={(e) => {
+											fetchAlerts(pageIndex || 0);
+										}}
+									>
+										{loader ? (
+											<Box className='spinner'>
+												<Box className='bounce1'></Box>
+												<Box className='bounce2'></Box>
+												<Box className='bounce3'></Box>
+											</Box>
+										) : (
+											t('Load More')
+										)}
+									</ListItemText>{' '}
+								</ListItem>
 							)}
 						</List>
 					</NotificationTabPanel>
-				</div>
+				</Box>
 
 				{modalOpen && (
 					<AlertDialog
