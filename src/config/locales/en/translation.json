@@ -841,5 +841,6 @@
 	"searchAddMultiColleague" : "You can add multiple colleagues to this OKR",
 	"contributorsAddedMsg" : "Wow! you have added your contributor(s).",
 	"krAddedSuccessMsg" : "Your Key Results Attributes saved successfully.",
-	"metricNotChangeMessage" : "Metric selected cannot be changed from here"
+	"metricNotChangeMessage" : "Metric selected cannot be changed from here",
+	"addMessagePlaceholder" : "Type your message here..."
 }
