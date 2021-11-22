@@ -95,6 +95,7 @@ export default function Notification(props) {
 			props?.userUnreadNotificationResult.notificationCount === 0 &&
 			props?.userUnreadNotificationResult.alertCount > 0
 		) {
+			setAllAlertRead(false);
 			setValue(1);
 		}
 	}, [props?.userUnreadNotificationResult.notificationCount, props?.userUnreadNotificationResult.alertCount]);
@@ -191,6 +192,7 @@ export default function Notification(props) {
 			props?.userUnreadNotificationResult.alertCount > 0
 		) {
 			setValue(1);
+			setAllAlertRead(false);
 			fetchAlerts(0);
 		} else {
 			setValue(0);
@@ -597,6 +599,7 @@ export default function Notification(props) {
 							onClick={(e) => {
 								setNotificationData([]);
 								setAlertData([]);
+								setAllAlertRead(false);
 								fetchAlerts(0);
 								readAlerts(e);
 							}}

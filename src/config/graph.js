@@ -23,7 +23,6 @@ export async function callMsGraph(accessToken) {
 }
 
 export async function callMsGraphPostAPI(accessToken) {
-	debugger;
 	const headers = new Headers();
 	const bearer = `Bearer ${accessToken}`;
 
