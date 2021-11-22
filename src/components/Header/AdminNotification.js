@@ -28,7 +28,6 @@ import { useHistory } from 'react-router-dom';
 import { AnimatedIcon } from '../Common/AnimatedIcon';
 import NotificationImage from '../../images/notification.svg';
 import { Enums } from '../../config/enums';
-import { OKRButton } from '../Common/OKRButton';
 import LinearLoader from '../Common/Loader';
 
 function NotificationTabPanel(props) {
@@ -152,8 +151,10 @@ export default function AdminNotification(props) {
 			props?.adminUnreadNotificationResult.notificationCount === 0 &&
 			props?.adminUnreadNotificationResult.alertCount > 0
 		) {
+			setValue(1);
 			fetchAdminAlerts(0);
 		} else {
+			setValue(0);
 			fetchAdminNotifications(0);
 		}
 		setNotificationId(0);
@@ -305,7 +306,7 @@ export default function AdminNotification(props) {
 					<RightArrowIcon />
 				</IconButton>
 
-				<div className='notification-tabs-area'>
+				<Box className='notification-tabs-area'>
 					<Tabs value={value} onChange={handleTabChange} aria-label={t('NotificationTabsAriaLabel')}>
 						<Tab
 							label={getNotificationTab(0, 'Notifications')}
@@ -365,15 +366,24 @@ export default function AdminNotification(props) {
 								</ListItem>
 							)}
 
-							{notificationData && notificationData.length > 10 && (
-								<OKRButton
-									title={loader ? t('loading') : t('Load More')}
-									text={loader ? t('loading') : t('Load More')}
-									className='button-blue-filled'
-									handleClick={(e) => {
-										fetchAdminNotifications(pageIndex || 0);
-									}}
-								></OKRButton>
+							{notificationData && (notificationData.length > 10 || !hideLoadMore) && (
+								<ListItem class='load-more-link'>
+									<ListItemText
+										onClick={(e) => {
+											fetchAdminNotifications(pageIndex || 0);
+										}}
+									>
+										{loader ? (
+											<Box className='spinner'>
+												<Box className='bounce1'></Box>
+												<Box className='bounce2'></Box>
+												<Box className='bounce3'></Box>
+											</Box>
+										) : (
+											t('Load More')
+										)}
+									</ListItemText>
+								</ListItem>
 							)}
 						</List>
 					</NotificationTabPanel>
@@ -406,19 +416,28 @@ export default function AdminNotification(props) {
 									</ListItemText>
 								</ListItem>
 							)}
-							{alertData && alertData.length > 10 && (
-								<OKRButton
-									title={loader ? t('loading') : t('Load More')}
-									text={loader ? t('loading') : t('Load More')}
-									className='button-blue-filled'
-									handleClick={(e) => {
-										fetchAdminAlerts(pageIndex || 0);
-									}}
-								></OKRButton>
+							{alertData && (alertData.length > 10 || !hideLoadMore) && (
+								<ListItem class='load-more-link'>
+									<ListItemText
+										onClick={(e) => {
+											fetchAdminAlerts(pageIndex || 0);
+										}}
+									>
+										{loader ? (
+											<Box className='spinner'>
+												<Box className='bounce1'></Box>
+												<Box className='bounce2'></Box>
+												<Box className='bounce3'></Box>
+											</Box>
+										) : (
+											t('Load More')
+										)}
+									</ListItemText>
+								</ListItem>
 							)}
 						</List>
 					</NotificationTabPanel>
-				</div>
+				</Box>
 
 				{modalOpen && (
 					<AlertDialog
