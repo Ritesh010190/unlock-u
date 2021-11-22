@@ -83,14 +83,14 @@ export default function AdminNotification(props) {
 			resetNotification();
 		};
 	}, []);
-	useEffect(() => {
-		if (
-			props?.adminUnreadNotificationResult.notificationCount === 0 &&
-			props?.adminUnreadNotificationResult.alertCount > 0
-		) {
-			setValue(1);
-		}
-	}, [props?.adminUnreadNotificationResult.notificationCount, props?.adminUnreadNotificationResult.alertCount]);
+	// useEffect(() => {
+	// 	if (
+	// 		props?.adminUnreadNotificationResult.notificationCount === 0 &&
+	// 		props?.adminUnreadNotificationResult.alertCount > 0
+	// 	) {
+	// 		setValue(1);
+	// 	}
+	// }, [props?.adminUnreadNotificationResult.notificationCount, props?.adminUnreadNotificationResult.alertCount]);
 
 	/** delete notification tracking */
 	useEffect(() => {
@@ -105,20 +105,25 @@ export default function AdminNotification(props) {
 	const [notificationData, setNotificationData] = useState([]);
 	const [alertData, setAlertData] = useState([]);
 	const [loader, setLoader] = useState(false);
-	const [hideLoadMore, setHideLoadMore] = useState(false);
+	const [showLoadMore, setShowLoadMore] = useState(false);
 	/** fetch notification */
 	const fetchAdminNotifications = async (pgIndex) => {
 		if (userDetail && userDetail.employeeId) {
-			setHideLoadMore(true);
 			setLoader(true);
 			setPageIndex(pgIndex + 1);
 			const response = await props.fetchNotificationForAdmin(
 				`EmployeeId=${userDetail.employeeId}&NotificationType=1&pageIndex=${pgIndex + 1}&pageSize=${pageSize}`
 			);
 			if (response.data.status === Enums.STATUS_SUCCESS) {
-				if (response?.data?.entity.totalRecords > 10 * (pgIndex + 1)) {
-					setHideLoadMore(false);
+				if (
+					response?.data?.entity.totalPages > 1 &&
+					response?.data?.entity.totalPages > response?.data?.entity.pageIndex
+				) {
+					setShowLoadMore(true);
+				} else {
+					setShowLoadMore(false);
 				}
+
 				if (pgIndex === 0) {
 					setNotificationData(response?.data?.entity.records);
 				} else {
@@ -131,16 +136,21 @@ export default function AdminNotification(props) {
 
 	const fetchAdminAlerts = async (pgIndex) => {
 		if (userDetail && userDetail.employeeId) {
-			setHideLoadMore(true);
 			setLoader(true);
 			setPageIndex(pgIndex + 1);
 			const response = await props.fetchNotificationForAdmin(
 				`EmployeeId=${userDetail.employeeId}&NotificationType=2&pageIndex=${pgIndex + 1}&pageSize=${pageSize}`
 			);
 			if (response.data.status === Enums.STATUS_SUCCESS) {
-				if (response?.data?.entity.totalRecords > 10 * (pgIndex + 1)) {
-					setHideLoadMore(false);
+				if (
+					response?.data?.entity.totalPages > 1 &&
+					response?.data?.entity.totalPages > response?.data?.entity.pageIndex
+				) {
+					setShowLoadMore(true);
+				} else {
+					setShowLoadMore(false);
 				}
+
 				if (pgIndex === 0) {
 					setAlertData(response?.data?.entity.records);
 				} else {
@@ -160,9 +170,11 @@ export default function AdminNotification(props) {
 			props?.adminUnreadNotificationResult.alertCount > 0
 		) {
 			setValue(1);
+			setShowLoadMore(false);
 			fetchAdminAlerts(0);
 		} else {
 			setValue(0);
+			setShowLoadMore(false);
 			fetchAdminNotifications(0);
 		}
 		setNotificationId(0);
@@ -276,7 +288,7 @@ export default function AdminNotification(props) {
 	};
 
 	return (
-		<div className='notification-area'>
+		<div className='notification-area' id='notification-area'>
 			<IconButton
 				className={
 					parseInt(props?.adminUnreadNotificationResult.notificationCount) +
@@ -317,7 +329,7 @@ export default function AdminNotification(props) {
 					<RightArrowIcon />
 				</IconButton>
 
-				<Box className='notification-tabs-area'>
+				<Box className='notification-tabs-area' id='notification-tabs-area'>
 					<Tabs value={value} onChange={handleTabChange} aria-label={t('NotificationTabsAriaLabel')}>
 						<Tab
 							label={getNotificationTab(0, 'Notifications')}
@@ -325,8 +337,10 @@ export default function AdminNotification(props) {
 							onClick={() => {
 								setAlertData([]);
 								setNotificationData([]);
+								setShowLoadMore(false);
 								fetchAdminNotifications(0);
 							}}
+							id='notification-tab'
 						/>
 						<Tab
 							label={getNotificationTab(1, 'Alerts')}
@@ -334,13 +348,15 @@ export default function AdminNotification(props) {
 							onClick={(e) => {
 								setAlertData([]);
 								setNotificationData([]);
+								setShowLoadMore(false);
 								fetchAdminAlerts(0);
 								readAlerts(e);
 							}}
+							id='alert-tab'
 						/>
 					</Tabs>
 					{loader && <LinearLoader data={props.listNotificationForAdminSuccess} />}
-					<NotificationTabPanel value={value} index={0}>
+					<NotificationTabPanel value={value} index={0} id='notification-tab-content'>
 						<List autoFocusItem={openNotification} id='menu-list-grow'>
 							{props?.adminUnreadNotificationResult.notificationCount ? (
 								<Typography className='unread-message-count'>
@@ -377,7 +393,7 @@ export default function AdminNotification(props) {
 								</ListItem>
 							)}
 
-							{notificationData && (notificationData.length > 10 || !hideLoadMore) && (
+							{notificationData && showLoadMore && (
 								<ListItem class='load-more-link'>
 									<ListItemText
 										onClick={(e) => {
@@ -398,7 +414,7 @@ export default function AdminNotification(props) {
 							)}
 						</List>
 					</NotificationTabPanel>
-					<NotificationTabPanel value={value} index={1}>
+					<NotificationTabPanel value={value} index={1} id='alert-tab-content'>
 						<List id='menu-list-grow'>
 							{props?.adminUnreadNotificationResult.alertCount ? (
 								<Typography className='unread-message-count'>
@@ -427,7 +443,7 @@ export default function AdminNotification(props) {
 									</ListItemText>
 								</ListItem>
 							)}
-							{alertData && (alertData.length > 10 || !hideLoadMore) && (
+							{alertData && showLoadMore && (
 								<ListItem class='load-more-link'>
 									<ListItemText
 										onClick={(e) => {
