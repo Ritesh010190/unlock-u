@@ -89,22 +89,8 @@ export default function Notification(props) {
 			resetNotification();
 		};
 	}, []);
-	const redirectToUrl = () => {
-		let redirectUrl = getLocalStorageItem('redirectUrl');
-		if (Boolean(redirectUrl)) {
-			redirectUrl = JSON.parse(redirectUrl);
-			if (redirectUrl.url && redirectUrl.url.includes('/')) {
-				if (redirectUrl.url && redirectUrl.url.includes('krAssignmentOpenDrawer')) {
-					//it's for email redirection to open accept/decline KR
-				} else {
-					readNotifications('', redirectUrl);
-					removeLocalStorageItem('redirectUrl');
-				}
-			}
-		}
-	};
 
-	/** delete notification tracking */
+	/** delete notification tracking to show snackbar */
 	useEffect(() => {
 		if (deleteNotificationSuccess) {
 			enqueueSnackbar(t('deleteNotification'), {
@@ -124,7 +110,7 @@ export default function Notification(props) {
 	const [loader, setLoader] = useState(false);
 	const [showLoadMore, setShowLoadMore] = useState(false);
 
-	/** fetch notification */
+	/** fetch notifications */
 	const fetchNotifications = async (pgIndex) => {
 		if (userDetail && userDetail.employeeId) {
 			setLoader(true);
@@ -155,6 +141,7 @@ export default function Notification(props) {
 		}
 	};
 
+	/** fetch alerts */
 	const fetchAlerts = async (pgIndex) => {
 		if (userDetail && userDetail.employeeId) {
 			setLoader(true);
@@ -182,7 +169,23 @@ export default function Notification(props) {
 		}
 	};
 
-	/** open notification */
+	/** redirect from the notification*/
+	const redirectToUrl = () => {
+		let redirectUrl = getLocalStorageItem('redirectUrl');
+		if (Boolean(redirectUrl)) {
+			redirectUrl = JSON.parse(redirectUrl);
+			if (redirectUrl.url && redirectUrl.url.includes('/')) {
+				if (redirectUrl.url && redirectUrl.url.includes('krAssignmentOpenDrawer')) {
+					//it's for email redirection to open accept/decline KR
+				} else {
+					readNotifications('', redirectUrl);
+					removeLocalStorageItem('redirectUrl');
+				}
+			}
+		}
+	};
+
+	/** open notification drawer */
 	const handleNotificationOpen = () => {
 		setNotificationData([]);
 		setAlertData([]);
@@ -219,6 +222,7 @@ export default function Notification(props) {
 		setValue(newValue);
 	};
 
+	/** deleting notification */
 	const deleteNotification = (event, id) => {
 		event.preventDefault();
 		setNotificationId(id);
