@@ -1455,20 +1455,21 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 												</MenuItem>
 											);
 										} else {
-											return (
-												okrMasterData.okrNature.map((item: any, index: any) => (
-													selected === item.okrNatureId && <Typography>{item.name}</Typography>
-												))
+											return okrMasterData.okrNature.map(
+												(item: any, index: any) => selected === item.okrNatureId && <Typography>{item.name}</Typography>
 											);
 										}
 									}}
 								>
 									{okrMasterData.okrNature.map((item: any, index: any) => (
 										<MenuItem key={index} value={item.okrNatureId} className='okr-nature-menulist'>
-											{item.okrNatureId === 1 ? 
-												<AspirationalIcon /> 
-												: item.okrNatureId === 2 ? <OperationalIcon />
-											: <OperationalIcon />}
+											{item.okrNatureId === 1 ? (
+												<AspirationalIcon />
+											) : item.okrNatureId === 2 ? (
+												<OperationalIcon />
+											) : (
+												<OperationalIcon />
+											)}
 											<Box>
 												<Typography>{item.name}</Typography>
 												<Typography variant='body2'>{item.description}</Typography>
