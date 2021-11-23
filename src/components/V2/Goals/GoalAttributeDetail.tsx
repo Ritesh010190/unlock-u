@@ -1488,8 +1488,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								{(loggedInUserDetail.isTeamLeader || isCoachAccess) &&
 									(isNewOkr ||
 										goalsAttribute.goalStatusId === 1 ||
-										goalsAttribute.owner === loggedInUserDetail.employeeId) && 
-										(!goalsAttribute.importedId || goalsAttribute.importedId === Enums.ZERO ? true : false) && (
+										goalsAttribute.owner === loggedInUserDetail.employeeId) &&
+									(!goalsAttribute.importedId || goalsAttribute.importedId === Enums.ZERO ? true : false) && (
 										<Box>
 											{
 												/*!objectiveDetail.isPrivate && (*/
