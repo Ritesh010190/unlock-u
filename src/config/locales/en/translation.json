@@ -829,6 +829,7 @@
 	"noMetricContributor": "This option will be enabled once you select the Metric type",
 	"letsAssignIndContributorGuidedText":"Select contributors who can add value to this Key Result. Hit Next button to assign targets.",
 	"confirmMandatoryOkrField": "Please confirm the mandatory fields, by editing the attributes",
+	"confirmMandatoryObjectiveField": "Please confirm the mandatory fields, by editing the Objective  attributes",
 	"successMessageForOkrCreation": "Objective and Key Result(s) created Successfully",
 	"successMessageForOkrDraft": "Saved in Draft",
 	"saveAndClose": "Save & Close",
