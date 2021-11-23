@@ -828,7 +828,6 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 							InputProps={{ 'aria-label': t('addMessage'), disableUnderline: true }}
 						/>
 					</Box>
-
 				</form>
 			</Box>
 		);
