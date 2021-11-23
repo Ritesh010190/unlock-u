@@ -190,9 +190,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				isError = true;
 			}
 			let isInvalid = false;
-			if (
-				!checkMandatoryFieldforObjective(okr)
-			) {
+			if (!checkMandatoryFieldforObjective(okr)) {
 				isInvalid = true;
 				setModalPropsOKR({
 					open: true,
@@ -201,7 +199,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 					module: 'validateForm',
 					data: {},
 				});
-			}else if (
+			} else if (
 				newKeyList.find(
 					(ele: any) => !checkMandatoryFieldforKR(ele) && ele.keyDescription !== '' && ele.keyDescription?.trim() !== ''
 				)
@@ -553,12 +551,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	};
 
 	const checkMandatoryFieldforObjective = (okr: any) => {
-		return (
-			Boolean(okr) &&
-			okr?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR &&
-			okr?.goalNatureId &&
-			okr?.goalTypeId
-		);
+		return Boolean(okr) && okr?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR && okr?.goalNatureId && okr?.goalTypeId;
 	};
 	return (
 		<Fragment>

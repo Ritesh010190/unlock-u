@@ -7,7 +7,16 @@ import { OKRButton } from '../../Common/OKRButton';
 import './style.scss';
 
 export const OkrFieldActions: React.FC<any> = (props) => {
-	const { handleListAction, okr, kr, type, showGoalAndKrAttribute, showEditLoader, isOnlyEdit, settingBtnclassName } = props;
+	const {
+		handleListAction,
+		okr,
+		kr,
+		type,
+		showGoalAndKrAttribute,
+		showEditLoader,
+		isOnlyEdit,
+		settingBtnclassName,
+	} = props;
 	// const isAddToObjVisible = Boolean(okr.krStatusId === Enums.KR_STATUS_ACCEPTED);
 	const keyData = type === 2 ? kr : okr;
 	const id = type === 1 ? okr.goalObjectiveId : keyData.goalKeyId;
