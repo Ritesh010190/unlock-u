@@ -49,6 +49,7 @@ import {
 	getRecentContributordDetail,
 	virtualAlignment,
 	getArchiveDetail,
+	getDashboardProgress,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import { addAlignmentFilter, updateObjetciveDueDate } from '../../action/alignment';
@@ -154,6 +155,9 @@ const mapStateToProps = (state) => {
 		cycleDetailsAction: state.commonReducer.cycleObj,
 		archiveList: state.okrReducer.archiveList,
 		archiveListStatus: state.okrReducer.archiveListStatus,
+
+		dashboardProgressStatus: state.okrReducer.dashboardProgressStatus,
+		dashboardProgressData: state.okrReducer.dashboardProgressData,
 	};
 };
 
@@ -246,6 +250,7 @@ const mapDispatchToProps = (dispatch) =>
 			updateObjetciveDueDate,
 			getArchiveDetail,
 			updateCalloutPanel,
+			getDashboardProgress,
 		},
 		dispatch
 	);

@@ -43,6 +43,7 @@ import {
 	recentContributorAPI,
 	virtualAlignmentAPI,
 	archieveAPI,
+	dashboardProgressAPI,
 } from '../services/OkrService';
 import { showLoader } from './common';
 
@@ -633,6 +634,20 @@ const fetchArchiveFailed = (error) => ({
 	error,
 });
 
+// Dashboard Progress actions
+
+const fetchDaboardProgressPending = () => ({
+	type: actionTypes.DASHBOARD_PROGRESS_PENDING,
+});
+const fetchDaboardProgressCompleted = (payload) => ({
+	type: actionTypes.DASHBOARD_PROGRESS_SUCCESS,
+	payload,
+});
+const fetchDaboardProgressFailed = (error) => ({
+	type: actionTypes.DASHBOARD_PROGRESS_FAILED,
+	error,
+});
+
 /**
  * Get Archive api call
  * @param {Object} data
@@ -654,6 +669,33 @@ export const getArchiveDetail = (data) => {
 			})
 			.catch((error) => {
 				dispatch(fetchArchiveFailed(error));
+				dispatch(showLoader(false));
+			});
+	};
+};
+
+/**
+ * Get Dashboard Progress api call
+ * @param {Object} data
+ * @returns promise
+ */
+
+export const getDashboardProgress = (data) => {
+	return (dispatch) => {
+		// dispatch(showLoader(true));
+		dispatch(fetchDaboardProgressPending());
+		return dashboardProgressAPI(data)
+			.then((response) => {
+				if (response.status === 200) {
+					dispatch(fetchDaboardProgressCompleted(response.data));
+				} else {
+					dispatch(fetchDaboardProgressFailed('error'));
+				}
+
+				dispatch(showLoader(false));
+			})
+			.catch((error) => {
+				dispatch(fetchDaboardProgressFailed(error));
 				dispatch(showLoader(false));
 			});
 	};

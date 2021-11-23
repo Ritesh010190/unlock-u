@@ -25,6 +25,8 @@ const INITIAL_STATE = {
 	deltaScoreResult: [],
 	archiveList: [],
 	archiveListStatus: '',
+	dashboardProgressData: [],
+	dashboardProgressStatus: '',
 };
 
 export default function okrReducer(state = INITIAL_STATE, action) {
@@ -273,6 +275,27 @@ export default function okrReducer(state = INITIAL_STATE, action) {
 				...state,
 				archiveList: [],
 				archiveListStatus: 'error',
+			};
+		}
+		case actionTypes.DASHBOARD_PROGRESS_PENDING: {
+			return {
+				...state,
+				dashboardProgressData: [],
+				dashboardProgressStatus: 'pending',
+			};
+		}
+		case actionTypes.DASHBOARD_PROGRESS_SUCCESS: {
+			return {
+				...state,
+				dashboardProgressData: action.payload.entity,
+				dashboardProgressStatus: 'success',
+			};
+		}
+		case actionTypes.DASHBOARD_PROGRESS_FAILED: {
+			return {
+				...state,
+				dashboardProgressData: [],
+				dashboardProgressStatus: 'error',
 			};
 		}
 		default:

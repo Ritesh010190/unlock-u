@@ -764,10 +764,10 @@ export const OkrListing: React.FC<any> = (props) => {
 		const data = { goalKeyId: goalKeyId, currentValue: value, year: year };
 		const resp = await props.updateKrProgressValue(data);
 		if (resp && resp.data.status === Enums.STATUS_SUCCESS) {
-			if (okr?.expand) {
-				setLocalStorageItem('lastSavedGoal', JSON.stringify(okr));
-				setLastProgressUpdate(okr);
-			}
+			// if (okr?.expand) {
+			// 	setLocalStorageItem('lastSavedGoal', JSON.stringify(okr));
+			// 	setLastProgressUpdate(okr);
+			// }
 			const respData = resp?.data?.entity;
 			const { employeeId, score, updatedOn } = respData;
 			let newScore = 0;
@@ -785,6 +785,7 @@ export const OkrListing: React.FC<any> = (props) => {
 						item.krStatusId = Enums.KR_STATUS_ACCEPTED;
 						item.keyProgressTime = Boolean(respData.updatedOn) ? respData.updatedOn : item.keyProgressTime;
 						item.score = newScore;
+						// item.goalStatusId = respData.goalStatusId;
 						item.contributors =
 							item?.contributors && item?.contributors.length > 0
 								? item.contributors.map((member: any) => {
@@ -837,7 +838,10 @@ export const OkrListing: React.FC<any> = (props) => {
 
 			setMyGoalList(updatedList);
 			setShowEditLoader({ status: '', id: 0 });
-			fetchOkr(true);
+			// fetchOkr(true);
+
+			const data = `empId=${userDetail.employeeId}&cycle=${currentCycleId}&year=${year}`;
+			props.getDashboardProgress(data);
 
 			if (respData.metricId === 4 && value === 100 && !respData.isAchieved) {
 				/*enqueueSnackbar(t('booleanProgressUpdated'), {
@@ -2046,9 +2050,9 @@ export const OkrListing: React.FC<any> = (props) => {
 				</Fragment>
 			</Box>
 			{/* )} */}
-			{props.listOkrResult &&
-				props.listOkrResult.myGoalOkrResponses &&
-				props.listOkrResult.myGoalOkrResponses.length > 0 &&
+			{props.dashboardProgressData &&
+				props.dashboardProgressData.avgScore &&
+				// props.dashboardProgressData.myGoalOkrResponses.length > 0 &&
 				!currentUser &&
 				!showArchiveList &&
 				tabValue === 0 && <Dashboard cardDashboard={cardDashboard} handleCardClick={handleCardClick} {...props} />}

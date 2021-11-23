@@ -48,6 +48,7 @@ import {
 	DELTA_SCORE,
 	RECENT_CONTRIBUTION_LIST,
 	VIRTUAL_ALIGNMENT,
+	DASHBOARD_PROGRESS,
 } from '../config/api-url';
 
 export const getObjectiveListApi = (data) => getRequest(`${OKR_LISTING}?${data}`, data);
@@ -114,3 +115,6 @@ export const virtualAlignmentAPI = (data) => getRequest(`${VIRTUAL_ALIGNMENT}?${
 // Archve details
 
 export const archieveAPI = (data) => getRequest(`${ARCHIVE_LIST}?${data}`, data);
+
+// Dashboard progress summary
+export const dashboardProgressAPI = (data) => getRequest(`${DASHBOARD_PROGRESS}?${data}`, data);
