@@ -45,6 +45,7 @@ function NotificationTabPanel(props) {
 		</div>
 	);
 }
+
 NotificationTabPanel.propTypes = {
 	children: PropTypes.node,
 	index: PropTypes.any.isRequired,
@@ -83,14 +84,6 @@ export default function AdminNotification(props) {
 			resetNotification();
 		};
 	}, []);
-	// useEffect(() => {
-	// 	if (
-	// 		props?.adminUnreadNotificationResult.notificationCount === 0 &&
-	// 		props?.adminUnreadNotificationResult.alertCount > 0
-	// 	) {
-	// 		setValue(1);
-	// 	}
-	// }, [props?.adminUnreadNotificationResult.notificationCount, props?.adminUnreadNotificationResult.alertCount]);
 
 	/** delete notification tracking */
 	useEffect(() => {
@@ -101,7 +94,7 @@ export default function AdminNotification(props) {
 	}, [deleteNotificationSuccess]);
 
 	const [pageIndex, setPageIndex] = useState(1);
-	const [pageSize, setPageSize] = useState(10);
+	const pageSize = 10;
 	const [notificationData, setNotificationData] = useState([]);
 	const [alertData, setAlertData] = useState([]);
 	const [loader, setLoader] = useState(false);
