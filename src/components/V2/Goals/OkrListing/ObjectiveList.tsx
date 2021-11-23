@@ -190,7 +190,16 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				isError = true;
 			}
 			let isInvalid = false;
-			if (
+			if (!checkMandatoryFieldforObjective(okr)) {
+				isInvalid = true;
+				setModalPropsOKR({
+					open: true,
+					type: 'validateForm',
+					message: t('confirmMandatoryObjectiveField'),
+					module: 'validateForm',
+					data: {},
+				});
+			} else if (
 				newKeyList.find(
 					(ele: any) => !checkMandatoryFieldforKR(ele) && ele.keyDescription !== '' && ele.keyDescription?.trim() !== ''
 				)
@@ -541,6 +550,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		return Boolean(krData) && krData.keyDescription.length >= Enums.DEFAULT_TYPE_CHAR && krData.metricId;
 	};
 
+	const checkMandatoryFieldforObjective = (okr: any) => {
+		return Boolean(okr) && okr?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR && okr?.goalNatureId && okr?.goalTypeId;
+	};
 	return (
 		<Fragment>
 			<Box
@@ -680,6 +692,11 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											showEditLoader={showEditLoader}
 											okr={okr}
 											type={1}
+											settingBtnclassName={
+												!checkMandatoryFieldforObjective(okr) && finalSubmitted
+													? 'settings-btn settings-btn-error'
+													: 'settings-btn'
+											}
 											{...props}
 										/>
 									) : (
@@ -701,6 +718,11 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												showEditLoader={showEditLoader}
 												okr={okr}
 												type={1}
+												settingBtnclassName={
+													!checkMandatoryFieldforObjective(okr) && finalSubmitted
+														? 'settings-btn settings-btn-error'
+														: 'settings-btn'
+												}
 												{...props}
 											/>
 										)
