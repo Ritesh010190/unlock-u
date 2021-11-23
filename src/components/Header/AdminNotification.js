@@ -45,6 +45,7 @@ function NotificationTabPanel(props) {
 		</div>
 	);
 }
+
 NotificationTabPanel.propTypes = {
 	children: PropTypes.node,
 	index: PropTypes.any.isRequired,
@@ -83,16 +84,8 @@ export default function AdminNotification(props) {
 			resetNotification();
 		};
 	}, []);
-	// useEffect(() => {
-	// 	if (
-	// 		props?.adminUnreadNotificationResult.notificationCount === 0 &&
-	// 		props?.adminUnreadNotificationResult.alertCount > 0
-	// 	) {
-	// 		setValue(1);
-	// 	}
-	// }, [props?.adminUnreadNotificationResult.notificationCount, props?.adminUnreadNotificationResult.alertCount]);
 
-	/** delete notification tracking */
+	/** delete notification tracking to show snackbar */
 	useEffect(() => {
 		if (deleteNotificationSuccess) {
 			enqueueSnackbar(t('deleteNotification'), { variant: 'success', autoHideDuration: 5000 });
@@ -101,12 +94,13 @@ export default function AdminNotification(props) {
 	}, [deleteNotificationSuccess]);
 
 	const [pageIndex, setPageIndex] = useState(1);
-	const [pageSize, setPageSize] = useState(10);
+	const pageSize = 10;
 	const [notificationData, setNotificationData] = useState([]);
 	const [alertData, setAlertData] = useState([]);
 	const [loader, setLoader] = useState(false);
 	const [showLoadMore, setShowLoadMore] = useState(false);
-	/** fetch notification */
+
+	/** fetch notifications */
 	const fetchAdminNotifications = async (pgIndex) => {
 		if (userDetail && userDetail.employeeId) {
 			setLoader(true);
@@ -134,6 +128,7 @@ export default function AdminNotification(props) {
 		}
 	};
 
+	/** fetch alerts */
 	const fetchAdminAlerts = async (pgIndex) => {
 		if (userDetail && userDetail.employeeId) {
 			setLoader(true);
@@ -161,7 +156,7 @@ export default function AdminNotification(props) {
 		}
 	};
 
-	/** open notification */
+	/** open notification drawer */
 	const handleNotificationOpen = () => {
 		setNotificationData([]);
 		setAlertData([]);
@@ -191,12 +186,13 @@ export default function AdminNotification(props) {
 		setOpenNotification(false);
 	};
 
-	/** tab change */
+	/** Tab change */
 	const handleTabChange = (event, newValue) => {
 		event.preventDefault();
 		setValue(newValue);
 	};
 
+	/** deleting notification */
 	const deleteNotification = (event, id) => {
 		event.preventDefault();
 		setNotificationId(id);

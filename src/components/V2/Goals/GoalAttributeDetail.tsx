@@ -1431,6 +1431,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							</Typography>
 						</Collapse>
 
+						{/* Select Nature field */}
 						{okrMasterData && okrMasterData.okrNature && okrMasterData.okrNature.length > 0 && (
 							<Box className='okr-nature-field'>
 								<FormLabel component='legend'>{t('natureOfOkr')}</FormLabel>
@@ -1456,19 +1457,25 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 										if (!selected) {
 											return (
 												<MenuItem value={0} className='okr-nature-menulist' disabled>
-													<em>Select from the list...</em>
+													<em>{t('selectFromListDots')}</em>
 												</MenuItem>
 											);
-										} else if (selected === 1) {
-											return <Typography>{t('aspirationalLevel')}</Typography>;
-										} else if (selected === 2) {
-											return <Typography>{t('operationalLevel')}</Typography>;
+										} else {
+											return okrMasterData.okrNature.map(
+												(item: any, index: any) => selected === item.okrNatureId && <Typography>{item.name}</Typography>
+											);
 										}
 									}}
 								>
 									{okrMasterData.okrNature.map((item: any, index: any) => (
 										<MenuItem key={index} value={item.okrNatureId} className='okr-nature-menulist'>
-											{item.okrNatureId === 1 ? <AspirationalIcon /> : <OperationalIcon />}
+											{item.okrNatureId === 1 ? (
+												<AspirationalIcon />
+											) : item.okrNatureId === 2 ? (
+												<OperationalIcon />
+											) : (
+												<OperationalIcon />
+											)}
 											<Box>
 												<Typography>{item.name}</Typography>
 												<Typography variant='body2'>{item.description}</Typography>
@@ -1555,6 +1562,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								{/* if Contributor */}
 								{goalDetail?.actionType === 'editGoal' &&
 									goalsAttribute.importedId > 0 &&
+									goalsAttribute.owner !== loggedInUserDetail.employeeId &&
 									goalsAttribute?.goalTypeId !== 2 && (
 										<Box>
 											{
