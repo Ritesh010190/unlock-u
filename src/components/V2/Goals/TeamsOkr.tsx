@@ -212,46 +212,50 @@ export const TeamsOkr: React.FC<any> = (props) => {
 			) : (
 				<span></span>
 			)}
-
 			{showChips && selectedTeams.length > 0 ? (
 				<Fragment>
 					<Box className='teams-listing'>
 						{selectedTeams.map((element: any, index: any) => {
+							let selectedTags = (
+								<>
+									<ListItemAvatar>
+										{element && element.imagePath ? (
+											<Avatar className='avatar-default' alt={`${element.fullname}`} src={element.imagePath} />
+										) : (
+											<Avatar
+												className='avatar-default'
+												style={{
+													backgroundColor: getRandomBackgroundColor(element?.backGroundColorCode),
+													color: getRandomColor(element?.colorCode),
+												}}
+											>
+												{getUserName({
+													firstName: '',
+													lastName: '',
+													fullName: element.fullname,
+												})}
+											</Avatar>
+										)}
+									</ListItemAvatar>
+									<Box className='contributor-info'>
+										<ListItemText className='contributor-name' primary={`${element.fullname}`} />
+										<Typography variant='body2'>
+											{element.teamMembersCount !== undefined ? (
+												<span className='secondary-text-span'>{element.teamMembersCount} Members</span>
+											) : element.membersCount !== undefined ? (
+												<span className='secondary-text-span'>{element.membersCount} Members</span>
+											) : (
+												''
+											)}
+										</Typography>
+									</Box>
+								</>
+							);
 							if (index < 4) {
 								if (editEnabled) {
 									return (
 										<>
-											<ListItemAvatar>
-												{element && element.imagePath ? (
-													<Avatar className='avatar-default' alt={`${element.fullname}`} src={element.imagePath} />
-												) : (
-													<Avatar
-														className='avatar-default'
-														style={{
-															backgroundColor: getRandomBackgroundColor(element?.backGroundColorCode),
-															color: getRandomColor(element?.colorCode),
-														}}
-													>
-														{getUserName({
-															firstName: '',
-															lastName: '',
-															fullName: element.fullname,
-														})}
-													</Avatar>
-												)}
-											</ListItemAvatar>
-											<Box className='contributor-info'>
-												<ListItemText className='contributor-name' primary={`${element.fullname}`} />
-												<Typography variant='body2'>
-													{element.teamMembersCount !== undefined ? (
-														<span className='secondary-text-span'>{element.teamMembersCount} Members</span>
-													) : element.membersCount !== undefined ? (
-														<span className='secondary-text-span'>{element.membersCount} Members</span>
-													) : (
-														''
-													)}
-												</Typography>
-											</Box>
+											{selectedTags}
 											{editEnabled && selectedTeams.length > 0 ? (
 												<Tooltip
 													arrow
@@ -272,6 +276,8 @@ export const TeamsOkr: React.FC<any> = (props) => {
 											)}
 										</>
 									);
+								} else {
+									return selectedTags;
 								}
 							}
 						})}
