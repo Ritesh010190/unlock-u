@@ -467,7 +467,9 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			teamId: selectedTeamData[0].id,
 			teamName: selectedTeamData[0].fullname,
 			teamLogo: selectedTeamData[0].imagePath,
-			teamMembersCount: selectedTeamData[0].membersCount ? selectedTeamData[0].membersCount : selectedTeamData[0].teamMembersCount,
+			teamMembersCount: selectedTeamData[0].membersCount
+				? selectedTeamData[0].membersCount
+				: selectedTeamData[0].teamMembersCount,
 			selectedTeamBackgroundColor: selectedTeamData[0].backGroundColorCode,
 			selectedTeamTextColor: selectedTeamData[0].colorCode,
 			owner: coachTeam[0].organisationHead,
@@ -488,7 +490,9 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			teamId: selectedTeamData[0].id,
 			teamName: selectedTeamData[0].fullname,
 			teamLogo: selectedTeamData[0].imagePath,
-			teamMembersCount: selectedTeamData[0].membersCount ? selectedTeamData[0].membersCount : selectedTeamData[0].teamMembersCount,
+			teamMembersCount: selectedTeamData[0].membersCount
+				? selectedTeamData[0].membersCount
+				: selectedTeamData[0].teamMembersCount,
 			selectedTeamBackgroundColor: selectedTeamData[0].backGroundColorCode,
 			selectedTeamTextColor: selectedTeamData[0].colorCode,
 			owner: loggedInUserDetail.employeeId,
@@ -525,7 +529,9 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							teamId: selectedTeams[0].id,
 							teamName: selectedTeams[0].fullname,
 							teamLogo: selectedTeams[0].imagePath,
-							teamMembersCount: selectedTeams[0].membersCount? selectedTeams[0].membersCount : selectedTeams[0].teamMembersCount,
+							teamMembersCount: selectedTeams[0].membersCount
+								? selectedTeams[0].membersCount
+								: selectedTeams[0].teamMembersCount,
 							selectedTeamBackgroundColor: selectedTeams[0].backGroundColorCode,
 							selectedTeamTextColor: selectedTeams[0].colorCode,
 							isCoach: !selectedTeams[0].isMyTeam ? true : false,

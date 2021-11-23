@@ -223,11 +223,7 @@ export const TeamsOkr: React.FC<any> = (props) => {
 										<>
 											<ListItemAvatar>
 												{element && element.imagePath ? (
-													<Avatar
-														className='avatar-default'
-														alt={`${element.fullname}`}
-														src={element.imagePath}
-													/>
+													<Avatar className='avatar-default' alt={`${element.fullname}`} src={element.imagePath} />
 												) : (
 													<Avatar
 														className='avatar-default'
@@ -247,13 +243,13 @@ export const TeamsOkr: React.FC<any> = (props) => {
 											<Box className='contributor-info'>
 												<ListItemText className='contributor-name' primary={`${element.fullname}`} />
 												<Typography variant='body2'>
-													{
-														element.teamMembersCount !== undefined ? (
-															<span className='secondary-text-span'>{element.teamMembersCount} Members</span>
-														) : element.membersCount !== undefined ? (
-															<span className='secondary-text-span'>{element.membersCount} Members</span>
-														) : ''
-													}
+													{element.teamMembersCount !== undefined ? (
+														<span className='secondary-text-span'>{element.teamMembersCount} Members</span>
+													) : element.membersCount !== undefined ? (
+														<span className='secondary-text-span'>{element.membersCount} Members</span>
+													) : (
+														''
+													)}
 												</Typography>
 											</Box>
 										</>
