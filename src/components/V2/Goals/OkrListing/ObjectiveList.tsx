@@ -564,13 +564,15 @@ export const ObjectiveList: React.FC<any> = (props) => {
 						<DragIndicator />
 						<List component='ul'>
 							<ListItem className='okr-col1 okr-drag-wrap'>
-								<Box className='okr-nature-type-tag'>
-									{okr?.goalNatureId === 1 ? (
-										<Typography className='operational'>{t('aspirationalLevel')}</Typography>
-									) : (
-										<Typography className='aspirational'>{t('operationalLevel')}</Typography>
-									)}
-								</Box>
+								{okrMasterData?.okrNature.length &&
+									okrMasterData?.okrNature.map((item: any, index: number) => (
+										<Box className='okr-nature-type-tag' key={index}>
+											{okr?.goalNatureId === item.okrNatureId && (
+												<Typography className='operational'>{item.name}</Typography>
+											)}
+										</Box>
+									))}
+
 								<Box className='okr-objective' onClick={(e) => handleUserClickOnCard(e, okr)}>
 									<Box
 										onClick={(e) => {

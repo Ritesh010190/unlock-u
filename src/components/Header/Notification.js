@@ -90,32 +90,7 @@ export default function Notification(props) {
 		};
 	}, []);
 
-	// useEffect(() => {
-	// 	if (
-	// 		props?.userUnreadNotificationResult.notificationCount === 0 &&
-	// 		props?.userUnreadNotificationResult.alertCount > 0
-	// 	) {
-	// 		setAllAlertRead(false);
-	// 		setValue(1);
-	// 	}
-	// }, [props?.userUnreadNotificationResult.notificationCount, props?.userUnreadNotificationResult.alertCount]);
-
-	const redirectToUrl = () => {
-		let redirectUrl = getLocalStorageItem('redirectUrl');
-		if (Boolean(redirectUrl)) {
-			redirectUrl = JSON.parse(redirectUrl);
-			if (redirectUrl.url && redirectUrl.url.includes('/')) {
-				if (redirectUrl.url && redirectUrl.url.includes('krAssignmentOpenDrawer')) {
-					//it's for email redirection to open accept/decline KR
-				} else {
-					readNotifications('', redirectUrl);
-					removeLocalStorageItem('redirectUrl');
-				}
-			}
-		}
-	};
-
-	/** delete notification tracking */
+	/** delete notification tracking to show snackbar */
 	useEffect(() => {
 		if (deleteNotificationSuccess) {
 			enqueueSnackbar(t('deleteNotification'), {
@@ -129,12 +104,13 @@ export default function Notification(props) {
 	}, [deleteNotificationSuccess]);
 
 	const [pageIndex, setPageIndex] = useState(0);
-	const [pageSize, setPageSize] = useState(10);
+	const pageSize = 10;
 	const [notificationData, setNotificationData] = useState([]);
 	const [alertData, setAlertData] = useState([]);
 	const [loader, setLoader] = useState(false);
 	const [showLoadMore, setShowLoadMore] = useState(false);
-	/** fetch notification */
+
+	/** fetch notifications */
 	const fetchNotifications = async (pgIndex) => {
 		if (userDetail && userDetail.employeeId) {
 			setLoader(true);
@@ -165,6 +141,7 @@ export default function Notification(props) {
 		}
 	};
 
+	/** fetch alerts */
 	const fetchAlerts = async (pgIndex) => {
 		if (userDetail && userDetail.employeeId) {
 			setLoader(true);
@@ -192,7 +169,23 @@ export default function Notification(props) {
 		}
 	};
 
-	/** open notification */
+	/** redirect from the notification*/
+	const redirectToUrl = () => {
+		let redirectUrl = getLocalStorageItem('redirectUrl');
+		if (Boolean(redirectUrl)) {
+			redirectUrl = JSON.parse(redirectUrl);
+			if (redirectUrl.url && redirectUrl.url.includes('/')) {
+				if (redirectUrl.url && redirectUrl.url.includes('krAssignmentOpenDrawer')) {
+					//it's for email redirection to open accept/decline KR
+				} else {
+					readNotifications('', redirectUrl);
+					removeLocalStorageItem('redirectUrl');
+				}
+			}
+		}
+	};
+
+	/** open notification drawer */
 	const handleNotificationOpen = () => {
 		setNotificationData([]);
 		setAlertData([]);
@@ -229,6 +222,7 @@ export default function Notification(props) {
 		setValue(newValue);
 	};
 
+	/** deleting notification */
 	const deleteNotification = (event, id) => {
 		event.preventDefault();
 		setNotificationId(id);
@@ -258,6 +252,7 @@ export default function Notification(props) {
 		setPFRedirection(false);
 		setShowPersonalFeedback('');
 	};
+
 	const openPersonalFeedback = (type) => {
 		handleNotificationClose();
 		setPFRedirection(true);
@@ -457,6 +452,7 @@ export default function Notification(props) {
 			text
 		);
 	};
+
 	const checkKrAssignment = (notification) => {
 		const itemArray = notification.url && notification.url.split('/');
 		if (itemArray && itemArray.length > 1) {
@@ -494,6 +490,7 @@ export default function Notification(props) {
 		}
 		return false;
 	};
+
 	const requestOneOnOneAcceptOrReject = (_event, notification, status) => {
 		try {
 			const itemArray = notification.url && notification.url.split('/');

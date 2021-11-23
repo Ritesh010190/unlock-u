@@ -843,5 +843,6 @@
 	"contributorsAddedMsg" : "Wow! you have added your contributor(s).",
 	"krAddedSuccessMsg" : "Your Key Results Attributes saved successfully.",
 	"metricNotChangeMessage" : "Metric selected cannot be changed from here",
-	"addMessagePlaceholder" : "Type your message here..."
+	"addMessagePlaceholder" : "Type your message here...",
+	"selectFromListDots": "Select from the list..."
 }
