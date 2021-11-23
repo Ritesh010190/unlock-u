@@ -281,7 +281,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 					data: {},
 				});
 			}
-			if(!isInvalid){
+			if (!isInvalid) {
 				saveChanges(event, okr, saveType);
 				setNewKeyList([]);
 				setIsAddClicked(false);
@@ -580,7 +580,13 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	};
 
 	const checkMandatoryFieldforObjective = (okr: any) => {
-		return Boolean(okr) && okr?.objectiveName && okr?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR && okr?.goalNatureId && okr?.goalTypeId;
+		return (
+			Boolean(okr) &&
+			okr?.objectiveName &&
+			okr?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR &&
+			okr?.goalNatureId &&
+			okr?.goalTypeId
+		);
 	};
 	return (
 		<Fragment>
