@@ -26,9 +26,6 @@ import { getLocalStorageItem } from '../../../services/StorageService';
 import AlertDialog from '../../Common/Dialog';
 import { ListTooltip } from '../../OkrAction/ListTooltip';
 import { DiagramJsonHelper } from '../DiagramHelper/diagram-json-helper';
-const year = getLocalStorageItem('currentYear') || null;
-const selectedYear = getLocalStorageItem('year') || year;
-const cycleId = getLocalStorageItem('cycleId') || 0;
 
 export interface RelaxedCardProps {}
 
@@ -80,10 +77,14 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 	const [keyRes, setKeyRes] = useState<boolean>(false);
 	const [dataUpdated, setdataUpdated] = useState<any>({});
 
-	const year = getLocalStorageItem('currentYear');
+	// const year = getLocalStorageItem('currentYear');
 	const [krLoader, setKrLoader] = useState<Boolean>(false);
 	const [keyData, setKeyData] = useState<any>({});
 	const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
+
+	const year = getLocalStorageItem('currentYear') || null;
+	const selectedYear = getLocalStorageItem('year') || year;
+	const cycleId = getLocalStorageItem('cycleId') || 0;
 
 	const handleKRClick = async (krObj: any, okrObj: any) => {
 		let okrs = JSON.parse(JSON.stringify(listOkrResult));
