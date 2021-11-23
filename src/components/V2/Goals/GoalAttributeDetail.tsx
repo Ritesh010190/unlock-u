@@ -1489,7 +1489,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 									(isNewOkr ||
 										goalsAttribute.goalStatusId === 1 ||
 										goalsAttribute.owner === loggedInUserDetail.employeeId) &&
-									(!goalsAttribute.importedId || goalsAttribute.importedId === Enums.ZERO ? true : false) && (
+									(!goalsAttribute.importedId || goalsAttribute.importedId === Enums.ZERO	) && (
 										<Box>
 											{
 												/*!objectiveDetail.isPrivate && (*/
@@ -1649,7 +1649,9 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 						)}
 
 						<Box>
-							{selectedTeams.length > 0 && selectedTeams[0].organisationHead !== loggedInUserDetail.employeeId && (
+							{selectedTeams.length > 0 && 
+							selectedTeams[0].organisationHead !== loggedInUserDetail.employeeId && 
+							!goalsAttribute.importedId && (
 								<Box className='owner-box'>
 									{
 										/*!objectiveDetail.isPrivate && (*/
