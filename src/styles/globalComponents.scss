@@ -475,20 +475,14 @@
 							text-decoration: none;
 							margin-right: 0;
 							@include transition;
+							color: $color9;
+							font-weight: 400;
 							svg {
 								width: 0.75em;
 								height: 0.75em;
 								margin-right: 0.325em;
 								path {
-									fill: $color1;
-								}
-							}
-							&.active {
-								color: $color9Light1;
-								svg {
-									path {
-										fill: $color9Light1;
-									}
+									fill: $color9;
 								}
 							}
 						}
