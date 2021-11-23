@@ -181,8 +181,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	};
 
 	const checkNewKrChanges = (event: any, okr: any, saveType: number) => {
+		setFinalSubmitted(true);
 		if (newKeyList && newKeyList.length > 0) {
-			setFinalSubmitted(true);
 			let isError: boolean = false;
 			if (okr.myGoalsDetails && okr.myGoalsDetails.length > 0) {
 				isError = false;
@@ -201,6 +201,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				});
 			} else if (
 				newKeyList.find(
+					(ele: any) => !checkMandatoryFieldforKR(ele) && ele.keyDescription !== '' && ele.keyDescription?.trim() !== ''
+				) ||
+				okr.myGoalsDetails.find(
 					(ele: any) => !checkMandatoryFieldforKR(ele) && ele.keyDescription !== '' && ele.keyDescription?.trim() !== ''
 				)
 			) {
@@ -254,9 +257,35 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			if (okr.linkedObjective && okr.linkedObjective.objectiveId && !okr.linkedObjectiveId) {
 				okr.linkedObjectiveId = okr.linkedObjective.objectiveId;
 			}
-			saveChanges(event, okr, saveType);
-			setNewKeyList([]);
-			setIsAddClicked(false);
+			let isInvalid = false;
+			if (!checkMandatoryFieldforObjective(okr)) {
+				isInvalid = true;
+				setModalPropsOKR({
+					open: true,
+					type: 'validateForm',
+					message: t('confirmMandatoryObjectiveField'),
+					module: 'validateForm',
+					data: {},
+				});
+			} else if (
+				okr.myGoalsDetails.find(
+					(ele: any) => !checkMandatoryFieldforKR(ele) && ele.keyDescription !== '' && ele.keyDescription?.trim() !== ''
+				)
+			) {
+				isInvalid = true;
+				setModalPropsOKR({
+					open: true,
+					type: 'validateForm',
+					message: t('confirmMandatoryOkrField'),
+					module: 'validateForm',
+					data: {},
+				});
+			}
+			if(!isInvalid){
+				saveChanges(event, okr, saveType);
+				setNewKeyList([]);
+				setIsAddClicked(false);
+			}
 		}
 	};
 
@@ -551,7 +580,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	};
 
 	const checkMandatoryFieldforObjective = (okr: any) => {
-		return Boolean(okr) && okr?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR && okr?.goalNatureId && okr?.goalTypeId;
+		return Boolean(okr) && okr?.objectiveName && okr?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR && okr?.goalNatureId && okr?.goalTypeId;
 	};
 	return (
 		<Fragment>
@@ -1007,6 +1036,11 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																kr={kr}
 																type={2}
 																{...props}
+																settingBtnclassName={
+																	!checkMandatoryFieldforObjective(kr) && finalSubmitted
+																		? 'settings-btn settings-btn-error'
+																		: 'settings-btn'
+																}
 															/>
 														)
 													)}
