@@ -657,7 +657,7 @@
 	"deleteKeyResultConfirmation": "Are you sure you want to delete this Key Result",
 	"notYetAccepted": "Not yet accepted",
 	"startCurrentSameError": "Current and Target value is same",
-	"noMetricSelected": "No Metric Selected",
+	"noMetricSelected": "No metric selected",
 	"goalDueDateUpdate": "As the edited Objective due date is lesser than your key result(s) , the due date of the corresponding key result(s) shall be updated accordingly. Do you wish to continue?",
 	"goalStartDateUpdate": "As the edited Objective start date is greater than your key result(s) , the start date of the corresponding key result(s) shall be updated accordingly. Do you wish to continue?",
 	"goalStartDateGreaterThanDueDate": "Selected start date of the objective can not be greater than existing KR(s) due date.",
