@@ -103,8 +103,7 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 					}
 				});
 			}
-			getKR[0].isContributorOnly =
-				currentORK[0].owner !== userDetail?.employeeId && currentORK[0].goalTypeId === 1 && isContributor;
+			getKR[0].isContributorOnly = currentORK[0].owner !== userDetail?.employeeId && isContributor;
 			let obj = {
 				kr: getKR[0],
 				okr: currentORK[0],
