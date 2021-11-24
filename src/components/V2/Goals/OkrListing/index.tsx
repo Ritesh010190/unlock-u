@@ -222,7 +222,9 @@ export const OkrListing: React.FC<any> = (props) => {
 	const showActionButton = (e: any, goal: any, key: any) => {
 		if (!showArchiveList) {
 			const updatedList = myGoalList.map((item: any) => {
-				if (item.goalObjectiveId === goal.goalObjectiveId) {
+				if (lastProgressUpdate && lastProgressUpdate.goalObjectiveId === item.goalObjectiveId) {
+					item[key] = false;
+				} else if (item.goalObjectiveId === goal.goalObjectiveId) {
 					if (item[key]) {
 						item[key] = false;
 					} else {
@@ -232,6 +234,10 @@ export const OkrListing: React.FC<any> = (props) => {
 				return item;
 			});
 			setMyGoalList(updatedList);
+			if (lastProgressUpdate && lastProgressUpdate.goalObjectiveId) {
+				setLastProgressUpdate({});
+				removeLocalStorageItem('lastSavedGoal');
+			}
 		} else {
 			const updatedList = myArchiveGoalList.map((item: any) => {
 				if (item.goalObjectiveId === goal.goalObjectiveId) {
@@ -1321,6 +1327,7 @@ export const OkrListing: React.FC<any> = (props) => {
 																		currentCycleEndDate={currentCycleEndDate}
 																		{...props}
 																		lastProgressUpdate={lastProgressUpdate}
+																		setLastProgressUpdate={setLastProgressUpdate}
 																	/>
 																)}
 															</Fragment>
