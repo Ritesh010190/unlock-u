@@ -31,6 +31,7 @@ export const KrAcceptAttributes: React.FC<any> = (props) => {
 						objectiveName: objectiveData?.objectiveName || '',
 						goalObjectiveId: objectiveData?.goalObjectiveId,
 						goalTypeId: okr.goalTypeId,
+						objectiveDescription: objectiveData?.objectiveDescription,
 				  }
 				: {};
 		setOrphanKRData({ ...keyData, ...myObj });
@@ -81,7 +82,7 @@ export const KrAcceptAttributes: React.FC<any> = (props) => {
 		if (formData?.metricId === Enums.ONE || formData?.metricId === Enums.TWO || formData?.metricId === Enums.THREE) {
 			formData.startValue = !formData.startValue ? 0 : formData.startValue;
 			formData.targetValue = !formData.targetValue ? 0 : formData.targetValue;
-			if (formData.startValue == formData.targetValue) {
+			if (formData.startValue === formData.targetValue) {
 				setKRAttrDateError({
 					error: t('startCurrentSameError'),
 					helperText: t('startCurrentSameError'),

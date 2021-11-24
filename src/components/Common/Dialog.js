@@ -18,6 +18,10 @@ export default function AlertDialog(props) {
 			return type === 1 ? t('cancelBtn') : t('acceptLabel');
 		} else if (module === 'accept') {
 			return type === 1 ? t('closeLabel') : t('okLabel');
+		} else if (module === 'deleteMyObjective') {
+			return type === 1 ? t('delete') : t('ignore');
+		} else if (module === 'deleteKR') {
+			return type === 1 ? t('delete') : t('ignore');
 		} else {
 			return type === 1 ? t('cancelBtn') : t('yesLabel');
 		}
@@ -34,7 +38,7 @@ export default function AlertDialog(props) {
 			keepMounted
 			transitionDuration={DrawerTransitionSetting}
 			TransitionComponent={Transition}
-			onClose={(e) => handleCloseModal(e, 2)}
+			onClose={(e) => handleCloseModal(e, module === 'deleteMyObjective' ? 1 : 2)}
 			aria-labelledby='alert-dialog-slide-title'
 			aria-describedby='alert-dialog-slide-description'
 		>
@@ -48,7 +52,10 @@ export default function AlertDialog(props) {
 				) : (
 					<AlertUnsavedIcon />
 				)}
-				<DialogContentText id='alert-dialog-slide-description'>{message}</DialogContentText>
+				<DialogContentText
+					id='alert-dialog-slide-description'
+					dangerouslySetInnerHTML={{ __html: message }}
+				></DialogContentText>
 			</DialogContent>
 			<DialogActions>
 				{!isCancel ? (

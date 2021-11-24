@@ -26,9 +26,6 @@ import { getLocalStorageItem } from '../../../services/StorageService';
 import AlertDialog from '../../Common/Dialog';
 import { ListTooltip } from '../../OkrAction/ListTooltip';
 import { DiagramJsonHelper } from '../DiagramHelper/diagram-json-helper';
-const year = getLocalStorageItem('currentYear') || null;
-const selectedYear = getLocalStorageItem('year') || year;
-const cycleId = getLocalStorageItem('cycleId') || 0;
 
 export interface RelaxedCardProps {}
 
@@ -80,10 +77,14 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 	const [keyRes, setKeyRes] = useState<boolean>(false);
 	const [dataUpdated, setdataUpdated] = useState<any>({});
 
-	const year = getLocalStorageItem('currentYear');
+	// const year = getLocalStorageItem('currentYear');
 	const [krLoader, setKrLoader] = useState<Boolean>(false);
 	const [keyData, setKeyData] = useState<any>({});
 	const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
+
+	const year = getLocalStorageItem('currentYear') || null;
+	const selectedYear = getLocalStorageItem('year') || year;
+	const cycleId = getLocalStorageItem('cycleId') || 0;
 
 	const handleKRClick = async (krObj: any, okrObj: any) => {
 		let okrs = JSON.parse(JSON.stringify(listOkrResult));
@@ -102,8 +103,7 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 					}
 				});
 			}
-			getKR[0].isContributorOnly =
-				currentORK[0].owner !== userDetail?.employeeId && currentORK[0].goalTypeId === 1 && isContributor;
+			getKR[0].isContributorOnly = currentORK[0].owner !== userDetail?.employeeId && isContributor;
 			let obj = {
 				kr: getKR[0],
 				okr: currentORK[0],
@@ -308,8 +308,7 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 			(keyAttribute.startValue && keyAttribute.startValue !== keyData.startValue) ||
 			(keyAttribute.targetValue && keyAttribute.targetValue !== keyData.targetValue) ||
 			(keyAttribute?.keyNotes && keyAttribute?.keyNotes !== keyData.keyNotes) ||
-			(keyAttribute?.keyDescription && keyAttribute?.keyDescription !== keyData.keyDescription) ||
-			(keyAttribute.contributors && keyAttribute.contributors.length !== keyData.contributors.length - 1)
+			(keyAttribute?.keyDescription && keyAttribute?.keyDescription !== keyData.keyDescription)
 			? false
 			: true;
 	};
@@ -497,14 +496,14 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 					</Box>
 				</Box>
 			)}
-			{/* {modalPropsKR.open && (
+			{modalPropsKR.open && (
 				<AlertDialog
 					module={modalPropsKR.module ? modalPropsKR.module : 'user'}
 					message={modalPropsKR.message}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalPropsKR.open}
 				/>
-			)} */}
+			)}
 		</React.Fragment>
 	);
 };

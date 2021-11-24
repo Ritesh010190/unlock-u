@@ -617,6 +617,7 @@
 		.cardHeader-col1 {
 			@include flex;
 			align-items: flex-start;
+			flex-direction: column;
 			padding-right: 1.3em;
 			.cardFlag {
 				min-width: 1.3125em;
@@ -624,6 +625,9 @@
 			}
 			.cardTitle {
 				overflow: hidden;
+			}
+			.okr-nature-type-tag {
+				margin-left: 1.95em;
 			}
 		}
 		.kebab-icon {
@@ -986,7 +990,7 @@
 			left: 0;
 		}
 		.card-key-result {
-			margin-top: -1.5em;
+			margin-top: -0.5em;
 			width: 30%;
 		}
 		.action-message-wrap {
@@ -1686,7 +1690,7 @@
 		// }
 		&.relaxed-card {
 			.objective-section {
-				min-height: 165px;
+				min-height: 177px;
 			}
 		}
 		&.orphan-card {

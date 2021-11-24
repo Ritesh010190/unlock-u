@@ -103,7 +103,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 			let counter = 0;
 			modalProps.data.missingContributor.forEach((contributor: any) => {
 				let childId = contributor.split('_')[1];
-				let contributorIs = contributorDetails.filter((cont: any) => childId == cont.employeeId);
+				let contributorIs = contributorDetails.filter((cont: any) => childId === cont.employeeId);
 				if (contributorIs.length > 0) {
 					counter++;
 					if (total === counter) {
@@ -308,6 +308,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 							showAssignKrTitleCallouts={showAssignKrTitleCallouts}
 							setShowAssignKrTitleCallouts={setShowAssignKrTitleCallouts}
 							calloutsData={calloutsData}
+							saveButtonText={'Next'}
 						/>
 					) : (
 						<TeamMembersList

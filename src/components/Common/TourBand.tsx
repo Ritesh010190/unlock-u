@@ -4,6 +4,7 @@ import { TourBandArrow } from '../../config/svg/CommonSvg';
 import author from '../../images/avatar.svg';
 import { OKRButton } from './OKRButton';
 import ReactDOM from 'react-dom';
+import { getLocalStorageItem } from '../../services/StorageService';
 
 const getTourBand = (props: any) => {
 	const theme = createMuiTheme({
@@ -11,10 +12,13 @@ const getTourBand = (props: any) => {
 			fontFamily: ['DM Sans', 'sans-serif'].join(','),
 		},
 	});
+	const currentCycleId = getLocalStorageItem('currentCycleId') || 0;
+	const cycleId = getLocalStorageItem('cycleId') || 0;
 	return (
 		<ThemeProvider theme={theme}>
 			<Box
 				className={`tour-band ${props.openTourBand ? 'active-band' : props.openTourBandText ? 'openTourBandText' : ''}`}
+				id={currentCycleId === cycleId && !props.listOkrResult.isLocked ? 'guide-tour-nolocked' : ''}
 			>
 				<Box className='guide-me-tour-action'>
 					<Box className='guided-intro'>

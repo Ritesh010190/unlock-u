@@ -68,13 +68,13 @@ const CompactObjectveCard: React.FC<any> = (props: any) => {
 	const isTeamArraySame = () => {
 		//This check is here for only 1 team as of now;
 		let isSame = true;
-		if (goalsAttribute.teamOkrRequests.length != objectiveDetail.teamOkrRequests.length) {
+		if (goalsAttribute.teamOkrRequests.length !== objectiveDetail.teamOkrRequests.length) {
 			isSame = false;
 		} else if (goalsAttribute.teamOkrRequests.length === 0 && objectiveDetail.teamOkrRequests.length === 0) {
 			isSame = true;
 		} else if (!goalsAttribute.teamOkrRequests[0].id && objectiveDetail.teamOkrRequests[0].id) {
 			isSame = false;
-		} else if (goalsAttribute.teamOkrRequests[0].id != objectiveDetail.teamOkrRequests[0].id) {
+		} else if (goalsAttribute.teamOkrRequests[0].id !== objectiveDetail.teamOkrRequests[0].id) {
 			isSame = false;
 		}
 		return isSame;
@@ -90,7 +90,7 @@ const CompactObjectveCard: React.FC<any> = (props: any) => {
 			objectiveDetail.isPrivate !== goalsAttribute?.isPrivate ||
 			(goalsAttribute?.linkedObjectiveId && objectiveDetail.linkedObjectiveId !== goalsAttribute?.linkedObjectiveId) ||
 			(goalsAttribute?.owner && objectiveDetail.owner !== goalsAttribute?.owner);
-		if (!isUpdated && goalsAttribute.goalTypeId && goalsAttribute.goalTypeId != objectiveDetail.goalTypeId) {
+		if (!isUpdated && goalsAttribute.goalTypeId && goalsAttribute.goalTypeId !== objectiveDetail.goalTypeId) {
 			isUpdated =
 				goalsAttribute.goalTypeId !== 1 ||
 				(goalsAttribute.teamOkrRequests !== undefined &&
@@ -99,14 +99,14 @@ const CompactObjectveCard: React.FC<any> = (props: any) => {
 					!isTeamArraySame());
 		} else if (
 			!isUpdated &&
-			goalsAttribute.goalTypeId == 1 &&
-			objectiveDetail.goalTypeId == 1 &&
+			goalsAttribute.goalTypeId === 1 &&
+			objectiveDetail.goalTypeId === 1 &&
 			goalsAttribute.teamOkrRequests !== undefined &&
 			objectiveDetail.teamOkrRequests !== undefined
 		) {
 			isUpdated = !isTeamArraySame();
 		}
-		if (goalsAttribute.goalTypeId == 2 || objectiveDetail.goalTypeId == 2) {
+		if (goalsAttribute.goalTypeId === 2 || objectiveDetail.goalTypeId === 2) {
 			//isUpdated = true;
 		}
 		return !isUpdated;
@@ -209,6 +209,7 @@ const CompactObjectveCard: React.FC<any> = (props: any) => {
 
 	const openSettingsDrawer = async (okrObj: any) => {
 		let okrs = JSON.parse(JSON.stringify(listOkrResult));
+		setObjectiveDetail({ ...objectiveDetail, owner: okrObj.owner });
 		if (okrs && okrs.myGoalOkrResponses && okrs.myGoalOkrResponses.length) {
 			let currentORK = okrs.myGoalOkrResponses.filter((item: any) => item.goalObjectiveId === okrObj.objectiveId);
 			let getKR = currentORK[0].myGoalsDetails;
@@ -258,18 +259,24 @@ const CompactObjectveCard: React.FC<any> = (props: any) => {
 						)}*/}
 
 						<Box className='cardHeader-col1'>
-							<Box className='cardFlag'>
-								<img src={OKRFlag} alt='Okr flag' />
+							<Box className='okr-nature-type-tag'>
+								<Typography className='operational'>{t('operationalLevel')}</Typography>
+								<Typography className='aspirational'>{t('aspirationalLevel')}</Typography>
 							</Box>
-							<Box className='okr-after-edit'>
-								<ListTooltip
-									objName={okr?.name || ''}
-									description={okr?.objectiveDescription || ''}
-									alignmentMapDescription={true}
-									characterCount={68}
-									titleClassName={'cardTitle'}
-									diagramInstance={props.diagramInstance}
-								/>
+							<Box display='flex'>
+								<Box className='cardFlag'>
+									<img src={OKRFlag} alt='Okr flag' />
+								</Box>
+								<Box className='okr-after-edit'>
+									<ListTooltip
+										objName={okr?.name || ''}
+										description={okr?.objectiveDescription || ''}
+										alignmentMapDescription={true}
+										characterCount={68}
+										titleClassName={'cardTitle'}
+										diagramInstance={props.diagramInstance}
+									/>
+								</Box>
 							</Box>
 						</Box>
 						<Box className='cardHeader-col2'>

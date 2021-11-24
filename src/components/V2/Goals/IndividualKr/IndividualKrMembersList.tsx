@@ -1,0 +1,308 @@
+import React, { Fragment, useState, useCallback, useEffect, useRef } from 'react';
+import noRecordFound from '../../../../images/search-placeholder.svg';
+import {
+	Avatar,
+	Box,
+	Typography,
+	ListItem,
+	Checkbox,
+	ListItemIcon,
+	ListItemText,
+	Collapse,
+	List,
+} from '@material-ui/core';
+import { getUserName, getRandomBackgroundColor, getRandomColor } from '../../../../config/utils';
+import _ from 'lodash';
+import { OKRDrawer } from '../../../Common/OKRDrawer';
+import GlobalSearch from '../../../Common/GlobalSearch';
+import { useSnackbar } from 'notistack';
+import { getLocalStorageItem } from '../../../../services/StorageService';
+import noColleaguesImg from '../../../../images/search-no-colleagues.svg';
+import { AnimatedIcon } from '../../../Common/AnimatedIcon';
+
+export const IndividualKrMembersList: React.FC<any> = (props) => {
+	const {
+		treeNodesData,
+		open,
+		teamsLoading,
+		t,
+		completeOrgData,
+		handleNext,
+		handleCancel,
+		setSelectedTeamIds,
+		selectedTeamIds,
+		setCompleteOrgData,
+		keyAttribute,
+		keyData,
+		userAligned,
+		setCallOut,
+		setAnchorElCallouts,
+		initialCallout,
+		calloutsData,
+		krMsg,
+	} = props;
+	const { enqueueSnackbar } = useSnackbar();
+
+	useEffect(() => {
+		if (selectedTeamIds !== undefined && completeOrgData && completeOrgData.length > 0) {
+			setSelectedTeamIds(selectedTeamIds);
+		}
+	}, [selectedTeamIds]);
+
+	const childSelected = (item: any, e: any) => {
+		let isChecked: boolean = e.target.checked;
+		let selectedList: any[] = Object.assign([], selectedTeamIds);
+		const index = selectedList.indexOf(item.id);
+		if (isChecked === true && index === -1) {
+			selectedList.push(item.id);
+		} else if (isChecked === false) {
+			if (index !== -1) {
+				selectedList.splice(index, 1);
+			}
+		}
+		setSelectedTeamIds(selectedList);
+	};
+	const prepareTreeChild = (childData: any) => {
+		return {
+			id: childData.employeeId,
+			employeeId: childData.employeeId,
+			fullName: childData.firstName + ' ' + childData.lastName,
+			firstName: childData.firstName,
+			lastName: childData.lastName,
+			teamCount: childData.teamCount,
+			membersCount: childData.membersCount,
+			secondaryText: childData.designation,
+			imagePath: childData.imagePath,
+			backGroundColorCode: childData.backGroundColorCode,
+			colorCode: childData.colorCode,
+			canHaveForm: true,
+			isParent: false,
+			parentID: childData.organisationId,
+			teamId: childData.organisationId,
+			startDate: keyAttribute.startDate ? keyAttribute.startDate : keyData.startDate,
+			dueDate: keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate,
+			teamName: childData.organisationName,
+			teambackGroundColorCode: childData.backGroundColorCode,
+			teamcolorCode: childData.colorCode,
+			startValue: keyAttribute.startValue ? keyAttribute.startValue : keyData.startValue,
+			targetValue: keyAttribute.targetValue ? keyAttribute.targetValue : keyData.targetValue,
+			isAddedNew: true,
+			krAssignerMessage: krMsg,
+		};
+	};
+	const removeChild = (user: any) => {
+		let fullList = Object.assign([], completeOrgData);
+		let childI = fullList.findIndex((item: any) => item.id === user.id);
+		if (childI !== -1) {
+			fullList.splice(childI, 1);
+			setCompleteOrgData(fullList);
+		}
+		let selectedList: any[] = Object.assign([], selectedTeamIds);
+		const indexS = selectedList.indexOf(user.id, 0);
+		if (indexS > -1) {
+			selectedList.splice(indexS, 1);
+			setSelectedTeamIds(selectedList);
+		}
+	};
+	const userSelected = async (selectedUser: any) => {
+		let user = selectedUser[0];
+		let childExists: boolean = false;
+		completeOrgData.forEach((element: any) => {
+			if (element.id === user.employeeId) {
+				childExists = true;
+				user = element;
+				user.isAddedNew = true;
+			}
+		});
+		if (childExists === false) {
+			let isAligned = await userAligned(user);
+			if (isAligned === false) {
+				user = prepareTreeChild(user);
+				let fullList = Object.assign([], completeOrgData);
+				fullList.push(user);
+				setCompleteOrgData(fullList);
+				childSelected(user, { target: { checked: true } });
+			}
+		} else if (selectedTeamIds.indexOf(user.employeeId) > 0) {
+			enqueueSnackbar(`${user.firstName + ' ' + user.lastName} ${t('alreadyAlign')}`, {
+				variant: 'info',
+				autoHideDuration: 3000,
+			});
+		} else {
+			let isAligned = await userAligned(user);
+			if (isAligned === false) {
+				childSelected(user, { target: { checked: true } });
+			}
+		}
+		setTimeout(function () {
+			let element = document.getElementById('custom-scroll-id-' + user.id);
+			if (element) {
+				element.scrollIntoView({ behavior: 'smooth' });
+			}
+		}, 100);
+	};
+	//callouts
+	const letsAssignContributorTitle: any = useRef();
+	useEffect(() => {
+		if (open && getLocalStorageItem('showCallouts')) {
+			setTimeout(() => {
+				setAnchorElCallouts && setAnchorElCallouts(letsAssignContributorTitle.current);
+				setCallOut && setCallOut(calloutsData[11]);
+			}, 800);
+		} else {
+			setAnchorElCallouts && setAnchorElCallouts(null);
+			setCallOut && setCallOut(initialCallout);
+		}
+	}, [open]);
+	return (
+		<Fragment>
+			<OKRDrawer
+				open={open}
+				transitionDuration={{ enter: 500, exit: 1000 }}
+				headerTitle={t('letsAssignContributor')}
+				children={
+					<Box className='okr-drawer-content'>
+						<Box className='contributor-search' {...({ ref: letsAssignContributorTitle } as any)}>
+							<GlobalSearch
+								{...props}
+								module={'myGoal'}
+								onSelectedUser={userSelected}
+								fetchCycleUsers={true}
+								placeHolderText={t('searchColleague')}
+								defaultFocus={true}
+							/>
+						</Box>
+						<Box className='assign-contributor-panel'>
+							{completeOrgData != null && completeOrgData.length > 0 ? (
+								<Fragment>
+									<Box className='teams-nested-list'>
+										<List component='div' disablePadding className='assigned-team-list'>
+											{completeOrgData != null && completeOrgData.length > 0 ? (
+												completeOrgData.map((child: any) => (
+													<ListItem
+														id={`custom-scroll-id-${child.id}`}
+														button
+														className={`${child.isAlreadyAligned === true ? 'already-aligned-child' : ''}`}
+													>
+														<ListItemIcon>
+															<Checkbox
+																inputProps={{ 'aria-label': 'uncontrolled-checkbox' }}
+																checked={selectedTeamIds.indexOf(child.id) !== -1}
+																onChange={(e) => {
+																	childSelected(child, e);
+																}}
+																disabled={child.isAlreadyAligned === true ? true : false}
+															/>
+														</ListItemIcon>
+														<ListItemText>
+															<UserInfo userInfo={child} chartProps={props} />
+														</ListItemText>
+													</ListItem>
+												))
+											) : (
+												<></>
+											)}
+										</List>
+									</Box>
+								</Fragment>
+							) : teamsLoading ? (
+								<Box className='teams-loader'>
+									<span>Loading...</span>
+								</Box>
+							) : (
+								<Box className='search-no-record search-no-colleague' display='flex' justifyContent='center'>
+									<Box className='no-record-message' textAlign='center'>
+										<Typography>{t('searchAddColleague')}</Typography>
+										<Typography variant='body2'>{t('searchAddMultiColleague')}</Typography>
+										<AnimatedIcon
+											className=''
+											width='355'
+											type='image/svg+xml'
+											alt='No Colleagues'
+											imagePath={noColleaguesImg}
+										/>
+									</Box>
+								</Box>
+							)}
+						</Box>
+					</Box>
+				}
+				moreButton={false}
+				handleDrawerClose={handleCancel}
+				handleSaveClick={(event: any) => {
+					if (completeOrgData && completeOrgData.length > 0) {
+						handleNext(1);
+					}
+				}}
+				handleCancelClick={handleCancel}
+				hideDefaultButton={false}
+				isSaveButtonDisabled={!(completeOrgData && completeOrgData.length > 0 && selectedTeamIds.length > 0)}
+				saveButtonText={'Next'}
+				showBackButton={false}
+				drawerClassName={'okr-right-panel kr-sub-panel'}
+				hideCloseIcon={true}
+			/>
+		</Fragment>
+	);
+};
+
+export const UserInfo = (props: any) => {
+	let kr = props.userInfo;
+	return (
+		<Box className='assigned-team-info'>
+			<Box className='MuiListItemAvatar-root team-avatar'>
+				{kr && kr.imagePath ? (
+					<Avatar alt={`${kr.fullname}`} src={kr.imagePath} />
+				) : (
+					<Avatar
+						style={{
+							backgroundColor: getRandomBackgroundColor(kr.backGroundColorCode),
+							color: getRandomColor(kr.colorCode),
+						}}
+					>
+						{getUserName({
+							firstName: '',
+							lastName: '',
+							fullName: kr.fullName,
+						})}
+					</Avatar>
+				)}
+			</Box>
+			<Box className='contributor-info'>
+				<ListItemText className={`contributor-name`}>
+					<Typography variant='body1'>{kr.fullName}</Typography>
+					{kr.isParent && (
+						<Typography
+							variant='body2'
+							style={{
+								backgroundColor: getRandomBackgroundColor(kr.parentTeamBackGroundColorCode),
+								color: getRandomColor(kr.parentTeamColorCode),
+							}}
+						>
+							{kr.secondaryText}
+						</Typography>
+					)}
+				</ListItemText>
+				{kr.isParent ? (
+					<Typography variant='body2'>
+						{kr.teamCount !== undefined ? <span className='secondary-text-span'>{kr.teamCount} Teams</span> : ''}
+						{kr.membersCount !== undefined && kr.teamCount !== undefined ? (
+							<span className='secondary-text-span'> | </span>
+						) : (
+							''
+						)}
+						{kr.membersCount !== undefined ? (
+							<span className='secondary-text-span'>{kr.membersCount} Members</span>
+						) : (
+							''
+						)}
+					</Typography>
+				) : (
+					<Typography variant='body2'>
+						{kr.secondaryText ? <span className='secondary-text-span'>{kr.secondaryText}</span> : ''}
+					</Typography>
+				)}
+			</Box>
+		</Box>
+	);
+};

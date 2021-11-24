@@ -6,8 +6,6 @@ import { GoalAttributeDetail } from './GoalAttributeDetail';
 import AlertDialog from '../../Common/Dialog';
 import { formatDate, getUserDetails, isModulePermission } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
-import { removeLocalStorageItem } from '../../../services/StorageService';
-
 interface GoalAttributeModalProps {
 	open: boolean;
 	type: String;
@@ -74,7 +72,7 @@ export const GoalAttributes: React.FC<any> = (props) => {
 		// }
 
 		if (type === 1) {
-			if (goalAttributeModalProps.type == 'owner') {
+			if (goalAttributeModalProps.type === 'owner') {
 				changeOwnerApi();
 			} else if (goalAttributeModalProps.type === 'KRAttr') {
 				handleDrawerClose({}, 'close');
@@ -84,7 +82,7 @@ export const GoalAttributes: React.FC<any> = (props) => {
 				updateDueDate(goalAttributeModalProps.date);
 			}
 		}
-		if (goalAttributeModalProps.type != 'owner' || type !== 1) {
+		if (goalAttributeModalProps.type !== 'owner' || type !== 1) {
 			setGoalAttributeModalProps({ open: false, type: '', message: '', module: '', date: '' });
 		}
 	};
@@ -323,6 +321,7 @@ export const GoalAttributes: React.FC<any> = (props) => {
 						showPrevForSubmitCallouts={showPrevForSubmitCallouts}
 						setShowPrevForSubmitCallouts={setShowPrevForSubmitCallouts}
 						{...props}
+						isCoachAccess={isModulePermission(1, 'MyGoal', 'Coach')}
 					/>
 				}
 				moreButton={<></>}

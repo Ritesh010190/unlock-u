@@ -8,7 +8,6 @@ import {
 	formatDate,
 	createUUID,
 	getUserDetails,
-	getDifferenceBetweenDates,
 	getEndDateForEveryMonthForQuarter,
 } from '../../../config/utils';
 import AlertDialog from '../../Common/Dialog';
@@ -38,7 +37,6 @@ export const CreateObjective: React.FC<any> = (props) => {
 		keyDetailObject,
 		goalDetailObject,
 		showApiMsgs,
-		isTabChanged,
 		setIsTabChanged,
 		addObjectiveCallback,
 	} = props;
@@ -54,6 +52,8 @@ export const CreateObjective: React.FC<any> = (props) => {
 	/** ========= state hooks start ============*/
 
 	const [durationCycleDetail, setDurationCycleDetail] = useState<any>(null);
+	const [finalSubmitted, setFinalSubmitted] = useState(false);
+
 	useEffect(() => {
 		const durationForQuarter = getEndDateForEveryMonthForQuarter(
 			cycleStartDate,
@@ -206,6 +206,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 	 * @param formData
 	 */
 	const addNewKR = (formData: any, okrDetails: any) => {
+		setFinalSubmitted(false);
 		const length = okrDetails.myGoalsDetails.length;
 		const index = formData ? okrDetails.myGoalsDetails.findIndex((data: any) => data.id === formData.id) : -1;
 		if (index + Enums.ONE === length) {
@@ -269,6 +270,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 					element.contributors = keyAttribute.contributors ? keyAttribute.contributors : element.contributors;
 					element.keyNotes = keyAttribute.keyNotes ? keyAttribute.keyNotes : element.keyNotes;
 					element.keyDescription = keyAttribute.keyDescription ? keyAttribute.keyDescription : element.keyDescription;
+					element.krMsg = keyAttribute.krMsg ? keyAttribute.krMsg : element.krMsg;
 					element.isNewKey = false;
 				}
 				if (resetContribtor === true) {
@@ -307,7 +309,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 		let goalNew = objectiveDetail;
 		if (isPopup === true) {
 			goalNew = goalDetail.okr;
-			if (goalNew.goalTypeId == 1 && goalPrev.teamOkrRequests && goalPrev.teamOkrRequests.length > 0) {
+			if (goalNew.goalTypeId === 1 && goalPrev.teamOkrRequests && goalPrev.teamOkrRequests.length > 0) {
 				goalNew.teamOkrRequests[0].id = goalNew.teamOkrRequests[0].teamId;
 			}
 		}
@@ -315,7 +317,8 @@ export const CreateObjective: React.FC<any> = (props) => {
 			(goalPrev.objectiveDescription && goalNew.objectiveDescription !== goalPrev.objectiveDescription) ||
 			goalNew.objectiveName !== goalPrev.objectiveName ||
 			goalNew.isPrivate !== goalPrev?.isPrivate ||
-			(goalPrev?.owner && goalNew.owner !== goalPrev?.owner);
+			(goalPrev?.owner && goalNew.owner !== goalPrev?.owner) ||
+			(goalPrev?.goalNatureId && goalNew.goalNatureId !== goalPrev?.goalNatureId);
 
 		if (!isUpdated) {
 			if (isPopup === true) {
@@ -330,7 +333,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 					(goalPrev.endDate && goalNew.endDate !== goalPrev.endDate);
 			}
 		}
-		if (!isUpdated && goalPrev.goalTypeId && goalPrev.goalTypeId != goalNew.goalTypeId) {
+		if (!isUpdated && goalPrev.goalTypeId && goalPrev.goalTypeId !== goalNew.goalTypeId) {
 			isUpdated =
 				goalPrev.goalTypeId !== 1 ||
 				(goalPrev.teamOkrRequests !== undefined &&
@@ -339,8 +342,8 @@ export const CreateObjective: React.FC<any> = (props) => {
 					!isTeamArraySame(goalPrev, goalNew));
 		} else if (
 			!isUpdated &&
-			goalPrev.goalTypeId == 1 &&
-			goalNew.goalTypeId == 1 &&
+			goalPrev.goalTypeId === 1 &&
+			goalNew.goalTypeId === 1 &&
 			goalPrev.teamOkrRequests !== undefined &&
 			goalNew.teamOkrRequests !== undefined
 		) {
@@ -349,7 +352,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 		if (
 			(isUpdated || isUpdated === undefined) &&
 			!isPopup &&
-			(goalPrev.goalTypeId == 2 || (goalPrev.goalTypeId == undefined && goalNew.goalTypeId == 2))
+			(goalPrev.goalTypeId === 2 || (goalPrev.goalTypeId === undefined && goalNew.goalTypeId === 2))
 		) {
 			isUpdated = true;
 		}
@@ -358,13 +361,13 @@ export const CreateObjective: React.FC<any> = (props) => {
 	const isTeamArraySame = (goal: any, objective: any) => {
 		//This check is here for only 1 team as of now;
 		let isSame = true;
-		if (goal.teamOkrRequests.length != objective.teamOkrRequests.length) {
+		if (goal.teamOkrRequests.length !== objective.teamOkrRequests.length) {
 			isSame = false;
 		} else if (goal.teamOkrRequests.length === 0 && objective.teamOkrRequests.length === 0) {
 			isSame = true;
 		} else if (!goal.teamOkrRequests[0].id && objective.teamOkrRequests[0].id) {
 			isSame = false;
-		} else if (goal.teamOkrRequests[0].id != objective.teamOkrRequests[0].id) {
+		} else if (goal.teamOkrRequests[0].id !== objective.teamOkrRequests[0].id) {
 			isSame = false;
 		}
 		return isSame;
@@ -382,6 +385,20 @@ export const CreateObjective: React.FC<any> = (props) => {
 				error: t('objectiveNameError'),
 				helperText: t('objectiveNameError'),
 				type: 'objectiveName',
+			});
+			return false;
+		} else if (!formData.goalNatureId || formData.goalNatureId === 0) {
+			setGaolAttrDateError({
+				error: t('errorTxtNatureOfOKR'),
+				helperText: t('errorTxtNatureOfOKR'),
+				type: 'natureError',
+			});
+			return false;
+		} else if (!formData.goalTypeId || formData.goalTypeId === 0) {
+			setGaolAttrDateError({
+				error: t('objectiveTypeError'),
+				helperText: t('objectiveTypeError'),
+				type: 'objectiveTypeError',
 			});
 			return false;
 		}
@@ -422,6 +439,12 @@ export const CreateObjective: React.FC<any> = (props) => {
 						if (data.linkedObjective && data.linkedObjective.objectiveId && !data.linkedObjectiveId) {
 							data.linkedObjectiveId = data.linkedObjective.objectiveId;
 						}
+
+						if (goalsAttribute.goalTypeId === 1) {
+							data.owner = goalsAttribute?.teamOkrRequests[0].isMyTeam
+								? goalsAttribute.owner
+								: goalsAttribute?.teamOkrRequests[0].organisationHead;
+						}
 						const response = await props.updateGoalAttributes(data);
 						if (response && response.data && response.data.status === 200) {
 							if (event && event.ownerChanged === true) {
@@ -457,6 +480,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 								: objectiveDetail.goalTypeId
 								? objectiveDetail.goalTypeId
 								: 2,
+							goalNatureId: goalsAttribute.goalNatureId,
 							objectiveName: goalsAttribute.objectiveName
 								? goalsAttribute.objectiveName
 								: objectiveDetail.objectiveName,
@@ -483,7 +507,20 @@ export const CreateObjective: React.FC<any> = (props) => {
 							teamMembersCount: goalsAttribute.teamMembersCount
 								? goalsAttribute.teamMembersCount
 								: objectiveDetail.teamMembersCount,
-							owner: goalsAttribute.owner ? goalsAttribute.owner : objectiveDetail.owner,
+							owner:
+								goalsAttribute.goalTypeId === 2
+									? goalsAttribute.owner
+										? goalsAttribute.owner
+										: objectiveDetail.owner
+									: goalsAttribute.teamOkrRequests[0]?.isMyTeam
+									? goalsAttribute.owner
+										? goalsAttribute.owner
+										: objectiveDetail.owner
+									: goalsAttribute.teamOkrRequests[0].organisationHead,
+
+							// (goalsAttribute.teamOkrRequests[0]?.isMyTeam)
+							// 	? (goalsAttribute.owner ? goalsAttribute.owner : objectiveDetail.owner)
+							// 	: goalsAttribute.teamOkrRequests[0].organisationHead,//goalsAttribute.owner ? goalsAttribute.owner : objectiveDetail.owner,
 							ownerDesignation: goalsAttribute.ownerDesignation
 								? goalsAttribute.ownerDesignation
 								: objectiveDetail.ownerDesignation,
@@ -532,8 +569,8 @@ export const CreateObjective: React.FC<any> = (props) => {
 	};
 
 	/** handle close create goal drawer */
-	const handleCloseCreateGoal = (_event: any) => {
-		if (goalDetailObject.objectiveName !== objectiveDetail.objectiveName) {
+	const handleCloseCreateGoal = (_event: any, type: any) => {
+		if (type === 'cancel' && goalDetailObject.objectiveName !== objectiveDetail.objectiveName) {
 			setModalProps({
 				open: true,
 				type: 'Goal',
@@ -541,13 +578,25 @@ export const CreateObjective: React.FC<any> = (props) => {
 				module: 'createMyGoal',
 				details: { id: '' },
 			});
+			removeLocalStorageItem('showCallouts');
+			removeLocalStorageItem('hideCallouts');
+			props.updateCalloutPanel('');
+		} else if (type === 'delete') {
+			setModalProps({
+				open: true,
+				type: 'deleteMyObjective',
+				message: t('deleteOkrAlertMessage'),
+				module: 'deleteMyObjective',
+				details: { id: '' },
+			});
 		} else {
 			showAddGoalForm(false);
 			Boolean(isGoalCreated) && fetchOkr(true);
 			setIsGoalCreated(false);
+			removeLocalStorageItem('showCallouts');
+			removeLocalStorageItem('hideCallouts');
+			props.updateCalloutPanel('');
 		}
-		removeLocalStorageItem('showCallouts');
-		props.updateCalloutPanel('');
 		setIsTabChanged(false);
 	};
 
@@ -579,10 +628,9 @@ export const CreateObjective: React.FC<any> = (props) => {
 				} else {
 					handleSaveObjective(event, 3); // Save as Draft
 				}
-			} else if (modalProps.type === 'DeleteKR') {
-				const { myGoalsDetails } = objectiveDetail;
-				const updatedKeyResultDetails = myGoalsDetails.filter((ele: any) => ele.id !== modalProps.details.id);
-				setObjectiveDetail({ ...objectiveDetail, myGoalsDetails: updatedKeyResultDetails });
+				removeLocalStorageItem('showCallouts');
+				removeLocalStorageItem('hideCallouts');
+				props.updateCalloutPanel('');
 			}
 		} else if (type === 2) {
 			if (modalProps.type === 'Goal') {
@@ -608,6 +656,14 @@ export const CreateObjective: React.FC<any> = (props) => {
 				showAddGoalForm(false);
 				Boolean(isGoalCreated) && fetchOkr(true);
 				setIsGoalCreated(false);
+			} else if (modalProps.type === 'deleteMyObjective') {
+				showApiMsgs(t('okrDeletedSuccess'), 'success');
+				showAddGoalForm(false);
+				setIsGoalCreated(false);
+			} else if (modalProps.type === 'DeleteKR') {
+				const { myGoalsDetails } = objectiveDetail;
+				const updatedKeyResultDetails = myGoalsDetails.filter((ele: any) => ele.id !== modalProps.details.id);
+				setObjectiveDetail({ ...objectiveDetail, myGoalsDetails: updatedKeyResultDetails });
 			}
 		}
 		setModalProps({ open: false, type: '', message: '', module: '', details: { id: '' } });
@@ -620,7 +676,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 				open: true,
 				type: 'DeleteKR',
 				message: t('deleteKrAlert'),
-				module: 'user',
+				module: 'deleteKR',
 				details: item,
 			});
 		} else {
@@ -727,6 +783,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 			if (response === 'success') {
 				if (type !== 4) {
 					removeLocalStorageItem('showCallouts');
+					removeLocalStorageItem('hideCallouts');
 					props.updateCalloutPanel('');
 				}
 
@@ -849,6 +906,8 @@ export const CreateObjective: React.FC<any> = (props) => {
 				isAutoSaving={isAutoSaving}
 				isDataSaved={isDataSaved}
 				setIsDataSaved={setIsDataSaved}
+				setFinalSubmitted={setFinalSubmitted}
+				finalSubmitted={finalSubmitted}
 			/>
 			{openDrawer && (
 				<GoalAttributes

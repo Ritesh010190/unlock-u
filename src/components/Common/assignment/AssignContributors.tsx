@@ -1,5 +1,5 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { Box, FormLabel, ButtonGroup, Typography } from '@material-ui/core';
+import { Box, FormLabel, ButtonGroup, Typography, TextField, FormControl } from '@material-ui/core';
 import { OKRButton } from '../OKRButton';
 import { useTranslation } from 'react-i18next';
 import { AddIconSvg, EditIcon } from '../../../config/svg/CommonSvg';
@@ -14,6 +14,7 @@ import { TeamsKr } from '../../V2/Goals/TeamsKr/TeamsKr';
 import { UserAvatarGroup } from '../UserAvatarGroup';
 import moment from 'moment';
 import AlertDialog from '../Dialog';
+import { IndividualKr } from '../../V2/Goals/IndividualKr/IndividualKr';
 
 export const AssignContributors: React.FC<any> = (props) => {
 	const {
@@ -45,6 +46,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 		checkAlignStatus,
 		parentGoalTypeId,
 		setCallOut,
+		anchorElCallouts,
 		setAnchorElCallouts,
 		initialCallout,
 		setShowAssignKrDateCallouts,
@@ -81,6 +83,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 		objectiveName: actionType === 'editKR' ? okr.objectiveName : objectiveDetail?.objectiveName,
 		cycleId: getLocalStorageItem('currentCycleId') || 0,
 		year,
+		isAddedNew: false,
 	};
 	const staticModalProps = {
 		open: false,
@@ -106,6 +109,8 @@ export const AssignContributors: React.FC<any> = (props) => {
 	const [completeOrgData, setCompleteOrgData] = React.useState<any[]>([]);
 	const [teamDetails, setTeamDetails] = useState<any>(null);
 	const [disabledNodes, setDisabledNodes] = React.useState<any>([]);
+	const [krMsg, setKrMsg] = React.useState<any>('');
+	const [showKrAddMessage, setShowKrAddMessage] = useState<boolean>(false);
 
 	useEffect(() => {
 		if (actionType === 'editKR') {
@@ -120,8 +125,24 @@ export const AssignContributors: React.FC<any> = (props) => {
 		}
 	}, [okr]);
 
+	useEffect(() => {
+		if (contributorDetails.length > 0) {
+			let isAddedNewContributor = false;
+			contributorDetails.forEach((element: any) => {
+				if (element.isAddedNew === true) {
+					isAddedNewContributor = true;
+				}
+			});
+			setKrMsg(keyAttribute.krMsg);
+			setShowKrAddMessage(isAddedNewContributor);
+		} else {
+			setShowKrAddMessage(false);
+		}
+	}, [contributorDetails]);
+
 	const onHandleAddUserClick = (event: any) => {
 		if (goalTypeId === 2 || isContributorOnly === true) {
+			prepareIndividualData();
 			setCustomStyle(false);
 			setAddContributorAnchorEl(addContributorAnchorEl ? null : event.currentTarget);
 			setAddContributorOpen(true);
@@ -148,7 +169,38 @@ export const AssignContributors: React.FC<any> = (props) => {
 			}
 		}, 100);
 	};
-
+	const prepareIndividualData = () => {
+		let contributorsList: any[] = [];
+		let selVal: any[] = [];
+		contributorDetails.forEach((childData: any) => {
+			selVal.push(childData.employeeId);
+			contributorsList.push({
+				id: childData.employeeId,
+				employeeId: childData.employeeId,
+				fullName: childData.firstName + ' ' + childData.lastName,
+				firstName: childData.firstName,
+				lastName: childData.lastName,
+				teamCount: childData.teamCount,
+				membersCount: childData.membersCount,
+				isExternal: childData.isExternal === true ? true : false,
+				secondaryText: childData.designation,
+				imagePath: childData.imagePath,
+				backGroundColorCode: childData.backGroundColorCode,
+				colorCode: childData.colorCode,
+				parentID: childData.organisationId,
+				isAlreadyAligned: childData.isAlreadyAligned,
+				dueDate: childData['dueDate'],
+				startValue: childData['startValue'],
+				startDate: childData['startDate'],
+				targetValue: childData['targetValue'],
+				isAddedNew: childData.isAddedNew,
+				krAssignerMessage: childData.krAssignerMessage,
+			});
+		});
+		setTreeNodesData(contributorsList);
+		setCompleteOrgData(contributorsList);
+		setSelectedValues(selVal);
+	};
 	const getUserTeams = async (event: any, scrollerId = '') => {
 		scrollTo('custom-scroll');
 		let teamId = keyAttribute.teamId ? keyAttribute.teamId : objectiveDetail.teamId;
@@ -287,8 +339,8 @@ export const AssignContributors: React.FC<any> = (props) => {
 				expanded: false,
 				startDate: startDate,
 				dueDate: keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate,
-				startValue: 0,
-				targetValue: 0,
+				startValue: keyAttribute.startValue ? keyAttribute.startValue : keyData.startValue,
+				targetValue: keyAttribute.targetValue ? keyAttribute.targetValue : keyData.targetValue,
 			};
 			if (nodesData[orgData.organisationId]) {
 				teamObj = Object.assign(teamObj, {
@@ -329,6 +381,8 @@ export const AssignContributors: React.FC<any> = (props) => {
 						teambackGroundColorCode: orgData.backGroundColorCode,
 						teamcolorCode: orgData.colorCode,
 						isAlreadyAligned: childData.isAlreadyAligned,
+						startValue: keyAttribute.startValue ? keyAttribute.startValue : keyData.startValue,
+						targetValue: keyAttribute.targetValue ? keyAttribute.targetValue : keyData.targetValue,
 					};
 					if (isExists === true) {
 						teamObj.expanded = true;
@@ -400,7 +454,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 			if (
 				selectedContributorDetails &&
 				selectedContributorDetails.krAssignerMessage &&
-				selectedContributorDetails.krAssignerMessage != ''
+				selectedContributorDetails.krAssignerMessage !== ''
 			) {
 				setSelectedContributorDetails({
 					...selectedContributorDetails,
@@ -413,7 +467,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 			}
 			let existingContributor = [];
 			if (!selectedTeam.isParent) {
-				existingContributor = contributorDetails.filter((contri: any) => contri.employeeId == idVal);
+				existingContributor = contributorDetails.filter((contri: any) => contri.employeeId === idVal);
 			}
 			let contData = {
 				employeeId: selectedTeam.isParent ? 0 : idVal,
@@ -454,6 +508,73 @@ export const AssignContributors: React.FC<any> = (props) => {
 		updateKeyAttrDetail('contributors', updateContributors);
 		setIsButtonDisable(false);
 		setIsContributorUpdated(true);
+		enqueueSnackbar(t('contributorsAddedMsg'), {
+			variant: 'success',
+			autoHideDuration: 5000,
+		});
+	};
+
+	const onSaveIndividualContributorsDetailClick = (
+		_event: any,
+		contributorDetail: any,
+		selectedTeams: any,
+		isParent: boolean
+	) => {
+		let updateContributors: any = [];
+		selectedTeams.forEach((selectedTeam: any) => {
+			if (
+				selectedContributorDetails &&
+				selectedContributorDetails.krAssignerMessage &&
+				selectedContributorDetails.krAssignerMessage != ''
+			) {
+				setSelectedContributorDetails({
+					...selectedContributorDetails,
+					krAssignerMessage: contributorDetail.krAssignerMessage,
+				});
+			}
+			let idVal = selectedTeam.id;
+			let existingContributor = contributorDetails.filter((contri: any) => contri.employeeId == idVal);
+			let contData = {
+				employeeId: idVal,
+				assignmentTypeId: 2,
+				isExternal: selectedTeam.isExternal === true ? true : false,
+				objectiveName: contributorDetail.objectiveName,
+				fullName: selectedTeam.fullName,
+				firstName: selectedTeam.firstName,
+				lastName: selectedTeam.lastName,
+				designation: selectedTeam.secondaryText,
+				keyResult: contributorDetail.keyResult,
+				krStatusId: existingContributor.length > 0 ? existingContributor[0].krStatusId : Enums.ONE,
+				krStatusName: existingContributor.length > 0 ? existingContributor[0].krStatusName : 'Pending',
+				isSelfCreation: existingContributor.length > 0 ? existingContributor[0].isSelfCreation : false,
+				score: 0,
+				startDate: selectedTeam.startDate,
+				dueDate: selectedTeam.dueDate,
+				startValue: selectedTeam.startValue,
+				targetValue: selectedTeam.targetValue,
+				imagePath: selectedTeam.imagePath,
+				goalStatusId: 2,
+				cycleId: getLocalStorageItem('currentCycleId') || 0,
+				year: year,
+				backGroundColorCode: selectedTeam.teambackGroundColorCode,
+				colorCode: selectedTeam.teamcolorCode,
+				selectedMetric: selectedMetricDetail,
+				isAddedNew: selectedTeam.isAddedNew,
+				krAssignerMessage: selectedTeam.krAssignerMessage,
+			};
+			contData.startValue = contData.startValue === '' ? 0 : contData.startValue;
+			contData.targetValue = contData.targetValue === '' ? 0 : contData.targetValue;
+			updateContributors.push(contData);
+		});
+		setContributorDetails(updateContributors);
+		setShowTeamsOkr(false);
+		updateKeyAttrDetail('contributors', updateContributors);
+		setIsButtonDisable(false);
+		setIsContributorUpdated(true);
+		enqueueSnackbar(t('contributorsAddedMsg'), {
+			variant: 'success',
+			autoHideDuration: 5000,
+		});
 	};
 
 	const deleteContributorFromKR = async (
@@ -553,106 +674,6 @@ export const AssignContributors: React.FC<any> = (props) => {
 		}
 	};
 
-	const updateSelectedContributor = (selectedUser: any, isAddedNew: boolean) => {
-		if (Boolean(isNoUnitOrBoolean) && !Boolean(isBoolean)) {
-			setSelectedContributorDetails({
-				...selectedContributorDetails,
-				...selectedUser,
-				isAddedNew: isAddedNew,
-				startDate: getMinDate(
-					keyAttribute.startDate ? keyAttribute.startDate : keyData.startDate,
-					actionType === 'editKR' ? okr.startDate : objectiveStartDate
-				),
-				dueDate: keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate || objectiveEndDate,
-				startValue: keyAttribute.startValue
-					? keyAttribute.startValue
-					: isStartValueUpdated
-					? keyAttribute.startValue
-						? keyAttribute.startValue
-						: 0
-					: keyData.startValue || 0,
-				targetValue: keyAttribute.targetValue
-					? keyAttribute.targetValue
-					: isTargetValueUpdated
-					? keyAttribute.targetValue
-						? keyAttribute.targetValue
-						: 0
-					: keyData.targetValue || 0,
-			});
-		} else {
-			setSelectedContributorDetails({
-				...selectedContributorDetails,
-				...selectedUser,
-				isAddedNew: isAddedNew,
-				startDate: getMinDate(
-					keyAttribute.startDate ? keyAttribute.startDate : keyData.startDate,
-					actionType === 'editKR' ? okr.startDate : objectiveStartDate
-				),
-				dueDate: keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate || objectiveEndDate,
-			});
-		}
-	};
-
-	const onSelectedUser = async (selected: any) => {
-		if (Boolean(selected) && selected.length) {
-			const selectedUser = selected[0];
-			const isExist =
-				contributorDetails && contributorDetails.length
-					? contributorDetails.find((item: any) => item.employeeId === selectedUser.employeeId)
-					: false;
-
-			if (isContributorOnly === true) {
-				selectedUser.assignmentTypeId = 2;
-				contributorObject.assignmentTypeId = 2;
-			}
-			if (isExist) {
-				setSelectedContributorDetails(contributorObject);
-				setAddContributorAnchorEl(null);
-				setAddContributorOpen(false);
-				if (isExist.krStatusId === Enums.ONE) {
-					//Pending
-					enqueueSnackbar(`${t('pendingUserMessage')}`, {
-						variant: 'info',
-						autoHideDuration: 3000,
-					});
-				} else if (isExist.krStatusId === Enums.THREE) {
-					//Declined
-					enqueueSnackbar(`${t('declinedUserMessage')}`, {
-						variant: 'info',
-						autoHideDuration: 3000,
-					});
-				} else {
-					enqueueSnackbar(`${getFullName(selectedUser)} ${t('alreadyAlign')}`, {
-						variant: 'info',
-						autoHideDuration: 3000,
-					});
-				}
-			} else {
-				const selectedUser = Boolean(selected) && selected.length ? selected[0] : null;
-				if (showAttributeDrawer && (actionType === 'editKR' || actionType === 'addNewKr')) {
-					let isAligned = await userAligned(selectedUser);
-					if (isAligned === false) {
-						updateSelectedContributor(selectedUser, true);
-						setAddContributorAnchorEl(null);
-						setAddContributorOpen(false);
-						setHideDefaultButton(true);
-						setIsButtonDisable(false);
-						setIsListEnabled(false);
-					}
-				} else {
-					updateSelectedContributor(selectedUser, true);
-					setAddContributorAnchorEl(null);
-					setAddContributorOpen(false);
-					setHideDefaultButton(true);
-					setIsButtonDisable(false);
-					setIsListEnabled(false);
-				}
-			}
-		} else {
-			setSelectedContributorDetails(contributorObject);
-		}
-	};
-
 	const userAligned = async (selectedUser: any) => {
 		const details = kr ? kr : okr;
 		const goalKeyId = details?.goalKeyId ? details?.goalKeyId : 0;
@@ -693,14 +714,6 @@ export const AssignContributors: React.FC<any> = (props) => {
 		return isAligned;
 	};
 
-	const handleSearchUserInputChange = (input: any, _searchUserRef: any) => {
-		if (input === '') {
-			setCustomStyle(false);
-		} else {
-			setCustomStyle(true);
-		}
-	};
-
 	const onDeleteContributor = (event: any, contributor: any, type: String) => {
 		event.preventDefault();
 		event.stopPropagation();
@@ -739,6 +752,14 @@ export const AssignContributors: React.FC<any> = (props) => {
 			}
 		}
 		setModalProps(staticModalProps);
+	};
+
+	const handleKrMessageChange = (value: any) => {
+		contributorDetails.forEach((element: any) => {
+			if (element.isAddedNew === true) {
+				element.krAssignerMessage = value;
+			}
+		});
 	};
 
 	return (
@@ -791,101 +812,159 @@ export const AssignContributors: React.FC<any> = (props) => {
 			</Box>
 
 			{contributorDetails && contributorDetails.length ? (
-				<Box className='add-more-contri'>
-					<Box className='kr-attribute-avatar-list'>
-						<UserAvatarGroup
-							{...props}
-							t={t}
-							contributorDetails={contributorDetails}
-							handleAddUserClick={onHandleAddUserClick}
-							addButtonClassName='add-btn'
-							avatarClassName=''
-							isButtonVisible={false}
-							isButtonDisable={hideDefaultButton || isButtonDisable}
-							isOnHoverVisible={true}
-							contributorDetailsType={true}
-							showEditHeader={true}
-							hideScore={true}
-							hideLinks={true}
-							doNotAllowUserSelection={true}
-							showTeamDetails={getTeamData() !== ''}
-							onEditHeaderclick={() => {
-								setIsListEnabled(true);
-							}}
+				<Box>
+					<Box className='add-more-contri'>
+						<Box className='kr-attribute-avatar-list'>
+							<UserAvatarGroup
+								{...props}
+								t={t}
+								contributorDetails={contributorDetails}
+								handleAddUserClick={onHandleAddUserClick}
+								addButtonClassName='add-btn'
+								avatarClassName=''
+								isButtonVisible={false}
+								isButtonDisable={hideDefaultButton || isButtonDisable}
+								isOnHoverVisible={true}
+								contributorDetailsType={true}
+								showEditHeader={true}
+								hideScore={true}
+								hideLinks={true}
+								doNotAllowUserSelection={true}
+								showTeamDetails={getTeamData() !== ''}
+								onEditHeaderclick={() => {
+									setIsListEnabled(true);
+								}}
+							/>
+						</Box>
+						<OKRButton
+							className={`add-btn2 ${addContributorOpen === true || showTeamsOkr === true ? 'no-pointer' : ''}`}
+							icon={<AddIconSvg />}
+							color='primary'
+							title={
+								!getLocalStorageItem('showCallouts') || getLocalStorageItem('hideCallouts')
+									? t('AddMoreContributors')
+									: ''
+							}
+							handleClick={onHandleAddUserClick}
+							disabled={false}
 						/>
 					</Box>
-					<OKRButton
-						className={`add-btn2 ${addContributorOpen === true || showTeamsOkr === true ? 'no-pointer' : ''}`}
-						icon={<AddIconSvg />}
-						color='primary'
-						title={t('AddMoreContributors')}
-						handleClick={onHandleAddUserClick}
-						disabled={false}
-					/>
+					{goalTypeId === 2 && showKrAddMessage === true && (
+						<FormControl fullWidth>
+							<TextField
+								className='assign-contributor-message'
+								defaultValue={keyAttribute.krMsg}
+								onChange={(event: any) => {
+									const { value } = event.target;
+									handleKrMessageChange(value);
+									setKrMsg(value);
+									updateKeyAttrDetail('krMsg', value);
+								}}
+								multiline
+								rows={2}
+								InputLabelProps={{
+									shrink: true,
+								}}
+								label={t('addMessage')}
+								InputProps={{ 'aria-label': t('addMessage'), disableUnderline: true }}
+								placeholder={t('addMessagePlaceholder')}
+							/>
+						</FormControl>
+					)}
 				</Box>
 			) : (
-				getTeamData() != '' && (
+				getTeamData() !== '' && (
 					<Box className='kr-no-contributors-text'>
 						<Typography>{t('ifNoContributors')}</Typography>
 					</Box>
 				)
 			)}
-
-			<TeamsKr
-				{...props}
-				disabledNodes={disabledNodes}
-				selectedValues={selectedValues}
-				setSelectedValues={setSelectedValues}
-				treeNodesData={treeNodesData}
-				setTreeNodesData={setTreeNodesData}
-				open={showTeamsOkr}
-				setOpen={setShowTeamsOkr}
-				teamsLoading={teamsLoading}
-				setDataUpdated={() => {}}
-				setIsSaveDisabled={() => {}}
-				totalCount={totalCount}
-				t={t}
-				selectedContributorDetails={selectedContributorDetails}
-				keyAttribute={keyAttribute}
-				okrMasterData={okrMasterData}
-				onSaveTeamContributorsDetailClick={onSaveTeamContributorsDetailClick}
-				getCurrencyIcon={getCurrencyIcon}
-				selectedMetricDetail={selectedMetricDetail}
-				keyData={keyData}
-				completeOrgData={completeOrgData}
-				setCompleteOrgData={setCompleteOrgData}
-				deleteContributor={deleteContributorFromKR}
-				contributorDetails={contributorDetails}
-				type={2}
-				durationCycleDetail={durationCycleDetail}
-				objectiveStartDate={objectiveStartDate}
-				objectiveEndDate={objectiveEndDate}
-				onHandleCancelClick={onHandleCancelClick}
-				onSaveContributorDetailClick={onSaveContributorDetailClick}
-				dueCycle={okr?.dueCycle}
-				userAligned={userAligned}
-				setCallOut={setCallOut}
-				setAnchorElCallouts={setAnchorElCallouts}
-				initialCallout={initialCallout}
-				showAssignKrDateCallouts={showAssignKrDateCallouts}
-				setShowAssignKrDateCallouts={setShowAssignKrDateCallouts}
-				setShowAssignKrTargetCallouts={setShowAssignKrTargetCallouts}
-				showAssignKrTargetCallouts={showAssignKrTargetCallouts}
-				showAssignKrTitleCallouts={showAssignKrTitleCallouts}
-				setShowAssignKrTitleCallouts={setShowAssignKrTitleCallouts}
-				calloutsData={calloutsData}
-			/>
+			{showTeamsOkr && (
+				<TeamsKr
+					{...props}
+					disabledNodes={disabledNodes}
+					selectedValues={selectedValues}
+					setSelectedValues={setSelectedValues}
+					treeNodesData={treeNodesData}
+					setTreeNodesData={setTreeNodesData}
+					open={showTeamsOkr}
+					setOpen={setShowTeamsOkr}
+					teamsLoading={teamsLoading}
+					setDataUpdated={() => {}}
+					setIsSaveDisabled={() => {}}
+					totalCount={totalCount}
+					t={t}
+					selectedContributorDetails={selectedContributorDetails}
+					keyAttribute={keyAttribute}
+					okrMasterData={okrMasterData}
+					onSaveTeamContributorsDetailClick={onSaveTeamContributorsDetailClick}
+					getCurrencyIcon={getCurrencyIcon}
+					selectedMetricDetail={selectedMetricDetail}
+					keyData={keyData}
+					completeOrgData={completeOrgData}
+					setCompleteOrgData={setCompleteOrgData}
+					deleteContributor={deleteContributorFromKR}
+					contributorDetails={contributorDetails}
+					type={2}
+					durationCycleDetail={durationCycleDetail}
+					objectiveStartDate={objectiveStartDate}
+					objectiveEndDate={objectiveEndDate}
+					onHandleCancelClick={onHandleCancelClick}
+					onSaveContributorDetailClick={onSaveContributorDetailClick}
+					dueCycle={okr?.dueCycle}
+					userAligned={userAligned}
+					setCallOut={setCallOut}
+					setAnchorElCallouts={setAnchorElCallouts}
+					initialCallout={initialCallout}
+					showAssignKrDateCallouts={showAssignKrDateCallouts}
+					setShowAssignKrDateCallouts={setShowAssignKrDateCallouts}
+					setShowAssignKrTargetCallouts={setShowAssignKrTargetCallouts}
+					showAssignKrTargetCallouts={showAssignKrTargetCallouts}
+					showAssignKrTitleCallouts={showAssignKrTitleCallouts}
+					setShowAssignKrTitleCallouts={setShowAssignKrTitleCallouts}
+					calloutsData={calloutsData}
+				/>
+			)}
 
 			{addContributorOpen ? (
-				<SearchUserPopover
+				<IndividualKr
 					{...props}
-					addContributorAnchorEl={addContributorAnchorEl}
-					addContributorOpen={addContributorOpen}
-					setAddContributorOpen={setAddContributorOpen}
-					setAddContributorAnchorEl={setAddContributorAnchorEl}
-					isCustomStyle={customStyle}
-					onSelectedUser={onSelectedUser}
-					handleSearchUserInputChange={handleSearchUserInputChange}
+					t={t}
+					open={addContributorOpen}
+					setOpen={setAddContributorOpen}
+					completeOrgData={completeOrgData}
+					selectedValues={selectedValues}
+					setSelectedValues={setSelectedValues}
+					treeNodesData={treeNodesData}
+					setTreeNodesData={setTreeNodesData}
+					setDataUpdated={() => {}}
+					setIsSaveDisabled={() => {}}
+					totalCount={totalCount}
+					selectedContributorDetails={selectedContributorDetails}
+					keyAttribute={keyAttribute}
+					onSaveIndividualContributorsDetailClick={onSaveIndividualContributorsDetailClick}
+					getCurrencyIcon={getCurrencyIcon}
+					selectedMetricDetail={selectedMetricDetail}
+					keyData={keyData}
+					setCompleteOrgData={setCompleteOrgData}
+					deleteContributor={deleteContributorFromKR}
+					contributorDetails={contributorDetails}
+					type={2}
+					onHandleCancelClick={onHandleCancelClick}
+					onSaveContributorDetailClick={onSaveContributorDetailClick}
+					dueCycle={okr?.dueCycle}
+					userAligned={userAligned}
+					setCallOut={setCallOut}
+					setAnchorElCallouts={setAnchorElCallouts}
+					initialCallout={initialCallout}
+					showAssignKrDateCallouts={showAssignKrDateCallouts}
+					setShowAssignKrDateCallouts={setShowAssignKrDateCallouts}
+					setShowAssignKrTargetCallouts={setShowAssignKrTargetCallouts}
+					showAssignKrTargetCallouts={showAssignKrTargetCallouts}
+					showAssignKrTitleCallouts={showAssignKrTitleCallouts}
+					setShowAssignKrTitleCallouts={setShowAssignKrTitleCallouts}
+					calloutsData={calloutsData}
+					krMsg={krMsg}
 				/>
 			) : (
 				<></>
@@ -939,6 +1018,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 					dueCycle={okr?.dueCycle}
 					setCallOut={setCallOut}
 					setAnchorElCallouts={setAnchorElCallouts}
+					anchorElCallouts={anchorElCallouts}
 					initialCallout={initialCallout}
 					calloutsData={calloutsData}
 				/>

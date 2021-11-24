@@ -33,7 +33,7 @@ import { OKRDrawer } from '../../../Common/OKRDrawer';
 import KeyboardBackspaceIcon from '@material-ui/icons/KeyboardBackspace';
 import { AvatarGroup } from '@material-ui/lab';
 import { OKRButton } from '../../../Common/OKRButton';
-import { getLocalStorageItem } from '../../../../services/StorageService';
+import { getLocalStorageItem, removeLocalStorageItem } from '../../../../services/StorageService';
 
 export const ContributorList: React.FC<any> = (props) => {
 	const {
@@ -47,7 +47,6 @@ export const ContributorList: React.FC<any> = (props) => {
 		handleBack,
 		handleNext,
 		handleCancel,
-		teamDetails,
 		targetValue,
 		dueCycle,
 		setCallOut,
@@ -60,6 +59,7 @@ export const ContributorList: React.FC<any> = (props) => {
 		setShowAssignKrTitleCallouts,
 		showAssignKrTitleCallouts,
 		calloutsData,
+		saveButtonText,
 	} = props;
 	const [selectedUsersData, setSelectedUsersData] = useState<any[]>([]);
 	const [openTarget, setOpenTarget] = useState<boolean>(false);
@@ -70,7 +70,7 @@ export const ContributorList: React.FC<any> = (props) => {
 	const { year, quarterSymbol } = getCurrentQuarterAndYear();
 
 	useEffect(() => {
-		if (contributorList && contributorList.length > 0 && completeOrgData[0].children.length > 0) {
+		if (contributorList && contributorList.length > 0 && completeOrgData.length > 0) {
 			setSelectedUsersData(contributorList);
 			isSaveButtonActive();
 		}
@@ -139,7 +139,7 @@ export const ContributorList: React.FC<any> = (props) => {
 			}
 		} else {
 			treeData[field] = checkNumber(value, treeData[field]);
-			if (treeData['targetValue'] && treeData['startValue'] && treeData['targetValue'] == treeData['startValue']) {
+			if (treeData['targetValue'] && treeData['startValue'] && treeData['targetValue'] === treeData['startValue']) {
 				if (treeData['invalid']) {
 					treeData['invalid']['targetValue'] = 'Current and Target value is same';
 				} else {
@@ -148,7 +148,7 @@ export const ContributorList: React.FC<any> = (props) => {
 			} else if (
 				treeData['targetValue'] &&
 				treeData['startValue'] &&
-				treeData['targetValue'] != treeData['startValue'] &&
+				treeData['targetValue'] !== treeData['startValue'] &&
 				treeData['invalid']
 			) {
 				delete treeData['invalid']['targetValue'];
@@ -224,6 +224,7 @@ export const ContributorList: React.FC<any> = (props) => {
 	const inputRefstartTargetOther: any = useRef();
 
 	useEffect(() => {
+		removeLocalStorageItem('hideCallouts');
 		setShowAssignKrTargetCallouts && setShowAssignKrTargetCallouts(false);
 		setAnchorElCallouts && setAnchorElCallouts(null);
 		setCallOut && setCallOut(initialCallout);
@@ -350,14 +351,30 @@ export const ContributorList: React.FC<any> = (props) => {
 																			{selectedUser && selectedUser?.teamName && (
 																				<Box className='teams-chips'>
 																					{selectedUser?.isExternal && (
-																						<Tooltip title={t('externalContributorTooltip')} arrow>
+																						<Tooltip
+																							title={
+																								!getLocalStorageItem('showCallouts') ||
+																								getLocalStorageItem('hideCallouts')
+																									? t('externalContributorTooltip')
+																									: ''
+																							}
+																							arrow
+																						>
 																							<span className='external-link'>
 																								{' '}
 																								<ExternalContributorIcon />{' '}
 																							</span>
 																						</Tooltip>
 																					)}
-																					<Tooltip title={selectedUser?.teamName} arrow>
+																					<Tooltip
+																						title={
+																							!getLocalStorageItem('showCallouts') ||
+																							getLocalStorageItem('hideCallouts')
+																								? selectedUser?.teamName
+																								: ''
+																						}
+																						arrow
+																					>
 																						<Chip
 																							className='chip'
 																							style={{
@@ -440,7 +457,12 @@ export const ContributorList: React.FC<any> = (props) => {
 																					<OKRButton
 																						className={'edit-btn'}
 																						icon={<EditIcon />}
-																						title={t('editLabel')}
+																						title={
+																							!getLocalStorageItem('showCallouts') ||
+																							getLocalStorageItem('hideCallouts')
+																								? t('editLabel')
+																								: ''
+																						}
 																						handleClick={(e) => {
 																							handleTarget(e, selectedUser);
 																						}}
@@ -527,7 +549,7 @@ export const ContributorList: React.FC<any> = (props) => {
 						handleCancelClick={props.handleCancel}
 						hideDefaultButton={false}
 						isSaveButtonDisabled={hasError}
-						saveButtonText={'Next'}
+						saveButtonText={saveButtonText}
 						showBackButton={true}
 						backButton={
 							<Button

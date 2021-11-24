@@ -1,5 +1,7 @@
 import * as actionTypes from './actionTypes';
 import {
+	userUnreadNotificationAPI,
+	adminUnreadNotificationAPI,
 	fetchNotificationAPI,
 	fetchNotificationForAdminAPI,
 	readAlertsAPI,
@@ -7,6 +9,56 @@ import {
 	readSingleNotificationAPI,
 } from '../services/NotificationService';
 import { personalFeedbackAcceptRejectAPI } from '../services/FeedbackService';
+
+const userUnreadNotificationPending = () => ({
+	type: actionTypes.USER_UNREAD_NOTIFICATION_PENDING,
+});
+const userUnreadNotificationCompleted = (payload) => ({
+	type: actionTypes.USER_UNREAD_NOTIFICATION_SUCCESS,
+	payload,
+});
+const userUnreadNotificationFailed = (error) => ({
+	type: actionTypes.USER_UNREAD_NOTIFICATION_FAILED,
+	error,
+});
+
+export const userUnreadNotification = (data) => {
+	return (dispatch) => {
+		dispatch(userUnreadNotificationPending());
+		return userUnreadNotificationAPI(data)
+			.then((response) => {
+				dispatch(userUnreadNotificationCompleted(response.data));
+			})
+			.catch((error) => {
+				dispatch(userUnreadNotificationFailed(error));
+			});
+	};
+};
+
+const adminUnreadNotificationPending = () => ({
+	type: actionTypes.ADMIN_UNREAD_NOTIFICATION_PENDING,
+});
+const adminUnreadNotificationCompleted = (payload) => ({
+	type: actionTypes.ADMIN_UNREAD_NOTIFICATION_SUCCESS,
+	payload,
+});
+const adminUnreadNotificationFailed = (error) => ({
+	type: actionTypes.ADMIN_UNREAD_NOTIFICATION_FAILED,
+	error,
+});
+
+export const adminUnreadNotification = (data) => {
+	return (dispatch) => {
+		dispatch(adminUnreadNotificationPending());
+		return adminUnreadNotificationAPI(data)
+			.then((response) => {
+				dispatch(adminUnreadNotificationCompleted(response.data));
+			})
+			.catch((error) => {
+				dispatch(adminUnreadNotificationFailed(error));
+			});
+	};
+};
 
 const fetchNotificationPending = () => ({
 	type: actionTypes.FETCH_NOTIFICATION_PENDING,
@@ -21,15 +73,18 @@ const fetchNotificationFailed = (error) => ({
 });
 
 export const fetchNotification = (data) => {
-	return (dispatch) => {
-		dispatch(fetchNotificationPending());
-		return fetchNotificationAPI(data)
-			.then((response) => {
-				dispatch(fetchNotificationCompleted(response.data));
-			})
-			.catch((error) => {
-				dispatch(fetchNotificationFailed(error));
-			});
+	// return (dispatch) => {
+	// 	dispatch(fetchNotificationPending());
+	// 	return fetchNotificationAPI(data)
+	// 		.then((response) => {
+	// 			dispatch(fetchNotificationCompleted(response.data));
+	// 		})
+	// 		.catch((error) => {
+	// 			dispatch(fetchNotificationFailed(error));
+	// 		});
+	// };
+	return () => {
+		return fetchNotificationAPI(data);
 	};
 };
 
@@ -45,15 +100,18 @@ const fetchNotificationForAdminFailed = (error) => ({
 	error,
 });
 export const fetchNotificationForAdmin = (data) => {
-	return (dispatch) => {
-		dispatch(fetchNotificationForAdminPending());
-		return fetchNotificationForAdminAPI(data)
-			.then((response) => {
-				dispatch(fetchNotificationForAdminCompleted(response.data));
-			})
-			.catch((error) => {
-				dispatch(fetchNotificationForAdminFailed(error));
-			});
+	// return (dispatch) => {
+	// 	dispatch(fetchNotificationForAdminPending());
+	// 	return fetchNotificationForAdminAPI(data)
+	// 		.then((response) => {
+	// 			dispatch(fetchNotificationForAdminCompleted(response.data));
+	// 		})
+	// 		.catch((error) => {
+	// 			dispatch(fetchNotificationForAdminFailed(error));
+	// 		});
+	// };
+	return () => {
+		return fetchNotificationForAdminAPI(data);
 	};
 };
 

@@ -96,6 +96,7 @@ export const Goals: React.FC<any> = (props) => {
 		goalStatusId: Enums.TWO,
 		isNewKey: true,
 		owner: userDetail?.employeeId || Enums.ZERO,
+		krMsg: '',
 	};
 	const goalDetailObject = {
 		goalObjectiveId: Enums.ZERO,
@@ -111,7 +112,7 @@ export const Goals: React.FC<any> = (props) => {
 		source: Enums.ZERO,
 		sequence: Enums.ZERO,
 		goalStatusId: Enums.TWO,
-		goalTypeId: Enums.TWO,
+		goalTypeId: 0, //default unselected
 		myGoalsDetails: [],
 		showCurrentTarget: false,
 		metricName: '',
@@ -127,6 +128,7 @@ export const Goals: React.FC<any> = (props) => {
 		linkedObjectiveId: 0,
 	};
 
+	let getCycle = JSON.parse(getLocalStorageItem('otherCycleObjective') || '{}');
 	useEffect(() => {
 		if (!currentUser) {
 			//== remove ActiveTab for alignment-map
@@ -134,15 +136,26 @@ export const Goals: React.FC<any> = (props) => {
 		}
 
 		removeLocalStorageItem('showCallouts');
+		removeLocalStorageItem('hideCallouts');
 		props.updateCalloutPanel('');
 		// props.updateOnboardingCount({
 		// 	skipCount: 0,
 		// 	readyCount: 0,
 		// });
-		props.getOnboardingCount();
-		props.getOkrMasterData();
-		props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
-		fetchOkr(true);
+		if (getCycle.cycleId && getCycle.year) {
+			if (getCycle.cycleId === cycleId && props.listOkrSuccess === '') {
+				props.getOnboardingCount();
+				props.getOkrMasterData();
+				props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
+				fetchOkr(true);
+			}
+		} else if (!getCycle.cycleId) {
+			props.getOnboardingCount();
+			props.getOkrMasterData();
+			props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
+			fetchOkr(true);
+		}
+
 		return () => {
 			setShowAddGoal(false);
 			clearAllFilter();
@@ -273,6 +286,12 @@ export const Goals: React.FC<any> = (props) => {
 							}
 							if (scoreItem.code === 'Individual') {
 								return item.teamId === 0;
+							}
+							if (scoreItem.code === 'Aspirational') {
+								return item.goalNatureId === 1;
+							}
+							if (scoreItem.code === 'Committed') {
+								return item.goalNatureId === 2;
 							}
 						}
 						if (scoreItem.type === 'private') {
@@ -586,10 +605,10 @@ export const Goals: React.FC<any> = (props) => {
 
 	const setDefaultData = (data: any, masterData: any, type: number) => {
 		const { goalTypes, goalStatus } = okrMasterData;
-		if (data.goalTypeId === Enums.ZERO) {
-			const { goalTypeId } = goalTypes.find((item: any) => item.isDefault);
-			data.goalTypeId = goalTypeId;
-		}
+		// if (data.goalTypeId === Enums.ZERO) {
+		// 	const { goalTypeId } = goalTypes.find((item: any) => item.isDefault);
+		// 	data.goalTypeId = goalTypeId;
+		// }
 		if (data.goalStatusId === Enums.ZERO) {
 			const { goalStatusId } = goalStatus.find((item: any) => item.isDefault);
 			data.goalStatusId = goalStatusId;
@@ -636,11 +655,10 @@ export const Goals: React.FC<any> = (props) => {
 		setFormSubmit(true);
 		const { metricMasters } = okrMasterData || [];
 		const noUnit = metricMasters?.find((item: any) => item.isDefault);
-		// const standAlone = assignmentTypes && assignmentTypes.length && assignmentTypes.find((item: any) => item.isDefault);
 		const updatedGoalDetail = objectiveDetail.myGoalsDetails.map((item: any) => {
 			item.keyDescription = item?.keyDescription?.trim();
 			if (item.metricId === 0) {
-				item.metricId = noUnit?.metricId;
+				//item.metricId = noUnit?.metricId; // Fix Here for default Id
 			}
 			setGoalStatusId(type, item);
 			item.goalStatusId = objectiveDetail?.goalStatusId || item.goalStatusId;
@@ -684,11 +702,19 @@ export const Goals: React.FC<any> = (props) => {
 						: response?.data?.entity || {};
 					return responseModal || {};
 				}
+
 				setTimeout(() => {
-					enqueueSnackbar(response?.data?.messageList?.Result, {
-						variant: 'success',
-						autoHideDuration: 3000,
-					});
+					enqueueSnackbar(
+						type === Enums.THREE
+							? t('successMessageForOkrDraft')
+							: Boolean(response) && response.data && response.data.messageList
+							? response.data.messageList.Result
+							: t('successMessageForOkrCreation'),
+						{
+							variant: 'success',
+							autoHideDuration: 3000,
+						}
+					);
 				}, 1200);
 				return 'success';
 			} else if (response && response.data.status === Enums.STATUS_BAD_REQUEST) {

@@ -341,7 +341,7 @@ export default function CreateOrganization(props) {
 
 	const onSelectedUser = (selected) => {
 		if (selected.length > 0) {
-			if (leaderId != 0 && leaderId !== selected[0].employeeId) {
+			if (leaderId !== 0 && leaderId !== selected[0].employeeId) {
 				setModalProps({
 					open: true,
 					message: t('changeOrgLeader', {
@@ -544,7 +544,7 @@ export default function CreateOrganization(props) {
 													</Typography>
 												)}
 											</FormControl>
-											<FormControl variant='outlined' style={{ width: '100%' }}>
+											{/* <FormControl variant='outlined' style={{ width: '100%' }}>
 												<FormLabel>{t('objectiveTypeLabel')}</FormLabel>
 												<FormControlLabel
 													control={
@@ -558,7 +558,7 @@ export default function CreateOrganization(props) {
 													label={t('privateLabel')}
 												/>
 												<Typography variant='body2'>{t('privateGoalLabel')}</Typography>
-											</FormControl>
+											</FormControl> */}
 											<div className='okr-form-action'>
 												{createType !== 'editOrg' && (
 													<Fragment>

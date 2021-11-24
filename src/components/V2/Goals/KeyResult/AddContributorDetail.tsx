@@ -146,7 +146,8 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 			setKRContributorDetail({
 				...contributorDefaultData,
 				...myObj,
-				assignmentTypeId: Enums.ONE,
+				//assignmentTypeId: Enums.ONE,
+				assignmentTypeId: Enums.TWO,
 				goalObjectiveId: Enums.ZERO,
 				metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
 				currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
@@ -167,11 +168,13 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 					setKRContributorDetail({
 						...contributorDefaultData,
 						...myObj,
-						assignmentTypeId: Enums.ONE,
+						assignmentTypeId: Enums.TWO,
+						//assignmentTypeId: Enums.ONE,
 						metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
 						currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
 					});
 					setAssignmentTypeId(Enums.ONE);
+					setAssignmentTypeId(Enums.TWO);
 				} else {
 					setKRContributorDetail({
 						...contributorDefaultData,
@@ -185,7 +188,8 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 			setKRContributorDetail({
 				...contributorDefaultData,
 				...myObj,
-				assignmentTypeId: Enums.ONE,
+				assignmentTypeId: Enums.TWO,
+				//assignmentTypeId: Enums.ONE,
 				metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
 				currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
 			});
@@ -212,10 +216,11 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 					: [];
 			setKRAssignmentTypes([...updatedData]);
 		}
-		if (selectedContributorDetails.goalTypeId == 1) {
+		if (selectedContributorDetails.goalTypeId === 1) {
 			setKRContributorDetail({
 				...krContributorDetail,
-				assignmentTypeId: selectedContributorDetails.assignmentTypeId,
+				//assignmentTypeId: selectedContributorDetails.assignmentTypeId,
+				assignmentTypeId: Enums.TWO,
 			});
 			setIsWithParentObjective(true);
 		}
@@ -291,7 +296,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 		if (formData.metricName !== '' && formData.metricName !== 'Boolean' && formData.metricName !== 'NoUnits') {
 			formData.startValue = !formData.startValue ? 0 : formData.startValue;
 			formData.targetValue = !formData.targetValue ? 0 : formData.targetValue;
-			if (formData.startValue == formData.targetValue) {
+			if (formData.startValue === formData.targetValue) {
 				setKRAttrDateError({
 					error: t('startCurrentSameError'),
 					helperText: t('startCurrentSameError'),
@@ -337,20 +342,23 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 				...contributorDetail,
 				objectiveName: '',
 				goalObjectiveId: Enums.ZERO,
-				assignmentTypeId: Enums.ONE,
+				//assignmentTypeId: Enums.ONE,
+				assignmentTypeId: Enums.TWO,
 			});
 			if (type === 3) {
 				setKRContributorDetailDashboard({
 					...krContributorDetailDashboard,
 					objectiveName: '',
 					goalObjectiveId: Enums.ZERO,
-					assignmentTypeId: Enums.ONE,
+					//assignmentTypeId: Enums.ONE,
+					assignmentTypeId: Enums.TWO,
 				});
 				setKRContributorDetail({
 					...krContributorDetail,
 					objectiveName: '',
 					goalObjectiveId: Enums.ZERO,
-					assignmentTypeId: Enums.ONE,
+					//assignmentTypeId: Enums.ONE,
+					assignmentTypeId: Enums.TWO,
 				});
 			}
 		} else {
@@ -358,7 +366,8 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 				...contributorDetail,
 				objectiveName: selectedGoal?.objectiveName || '',
 				goalObjectiveId: selectedGoal?.goalObjectiveId || Enums.ZERO,
-				assignmentTypeId: selectedGoal.assignmentTypeId || Enums.ONE,
+				//assignmentTypeId: selectedGoal.assignmentTypeId || Enums.ONE,
+				assignmentTypeId: Enums.TWO,
 			});
 			setSelectedGoalData(selectedGoal);
 			if (type === 3) {
@@ -412,28 +421,32 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 				setKRContributorDetail({
 					...krContributorDetail,
 					goalObjectiveId: selectedContributorDetails.goalObjectiveId,
-					assignmentTypeId: item?.assignmentTypeId ? item?.assignmentTypeId : 0,
+					assignmentTypeId: Enums.TWO,
+					//assignmentTypeId: item?.assignmentTypeId ? item?.assignmentTypeId : 0,
 				});
 			} else {
 				setKRContributorDetail({
 					...krContributorDetail,
 					goalObjectiveId: Enums.ZERO,
-					assignmentTypeId: item?.assignmentTypeId ? item?.assignmentTypeId : 0,
+					assignmentTypeId: Enums.TWO,
+					//assignmentTypeId: item?.assignmentTypeId ? item?.assignmentTypeId : 0,
 				});
 			}
 		} else {
 			setKRContributorDetail({
 				...krContributorDetail,
-				assignmentTypeId: item?.assignmentTypeId ? item?.assignmentTypeId : 0,
+				assignmentTypeId: Enums.TWO,
+				//assignmentTypeId: item?.assignmentTypeId ? item?.assignmentTypeId : 0,
 			});
 		}
 
 		setKRContributorDetailDashboard({
 			...krContributorDetailDashboard,
-			assignmentTypeId: item?.assignmentTypeId ? item?.assignmentTypeId : 0,
+			assignmentTypeId: Enums.TWO,
+			//assignmentTypeId: item?.assignmentTypeId ? item?.assignmentTypeId : 0,
 		});
 
-		type === 1 && setAssignmentTypeId(item?.assignmentTypeId ? item?.assignmentTypeId : null);
+		type === 1 && setAssignmentTypeId(Enums.TWO);
 
 		if (okrMasterData) {
 			const { assignmentTypes } = okrMasterData;
@@ -452,7 +465,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 	};
 
 	const isAssignmentObjectiveDisabled = (item: any) => {
-		if (krContributorDetail?.goalTypeId == 1 && item?.assignmentTypeId == 1) {
+		if (krContributorDetail?.goalTypeId === 1 && item?.assignmentTypeId === 1) {
 			return true;
 		}
 		if (krContributorDetail?.isAddedNew && krContributorDetail.objectiveName) {
@@ -474,7 +487,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 	//callouts
 	const krAssignType: any = useRef();
 	useEffect(() => {
-		if (type === 2 && contributorDetail && contributorDetail.length && krContributorDetail?.goalTypeId != 1) {
+		if (type === 2 && contributorDetail && contributorDetail.length && krContributorDetail?.goalTypeId !== 1) {
 			setTimeout(() => {
 				setAnchorElCallouts && setAnchorElCallouts(krAssignType.current);
 				setCallOut && setCallOut(calloutsData[10]);
@@ -507,7 +520,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 							)}
 						</Box>
 					)}
-					{krContributorDetail?.goalTypeId != 1 && (
+					{/*krContributorDetail?.goalTypeId !== 1 && (
 						<Box className='kr-field-row kr-assign-type' {...({ ref: krAssignType } as any)}>
 							<FormLabel component='legend'>{t('KRAssignmentType')}</FormLabel>
 							{krAssignmentTypes && krAssignmentTypes.length ? (
@@ -537,8 +550,8 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 								<></>
 							)}
 						</Box>
-					)}
-					{isWithParentObjective && (
+							)*/}
+					{1 && (
 						<Box className='kr-field-row kr-no-edit-field'>
 							<TextField
 								className='kr-text-field'
@@ -815,125 +828,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 							InputProps={{ 'aria-label': t('addMessage'), disableUnderline: true }}
 						/>
 					</Box>
-
-					{type === 3 && !isWithParentObjective && (
-						<Box className='kr-field-row add-objective-dropdown'>
-							<FormLabel component='legend'>{t('exitingObjective')}</FormLabel>
-							<List
-								component='ul'
-								aria-label='Device settings'
-								className='add-objective-select'
-								onClick={handleClickListItem}
-							>
-								{selectedGoalData === null ? (
-									<ListItem className='choose-txt'>
-										<Typography variant='body1'>{'Choose an Objective to add this Key Result...'}</Typography>
-									</ListItem>
-								) : (
-									<ListItem aria-haspopup='true' className='add-objective-select-list'>
-										<Box className='kr-add-objective-left'>
-											<Box className='obj-head-title'>
-												<Typography variant='h4'>{selectedGoalData?.objectiveName || ''}</Typography>
-											</Box>
-											<Box className='kr-short-info'>
-												<OKRButton
-													className='btn-grey-border'
-													text={`${
-														selectedGoalData.myGoalsDetails ? selectedGoalData.myGoalsDetails.length : ''
-													} Key Result`}
-												/>
-												<Typography variant='body2'>
-													{getMonthDate(selectedGoalData.dueDate)}, Cycle: {selectedGoalData.dueCycle}
-												</Typography>
-											</Box>
-										</Box>
-										<Box className='kr-add-objective-right'>
-											<ListItemAvatar>
-												<UserAvatarGroup
-													contributorDetails={
-														selectedGoalData.contributors && selectedGoalData.contributors.length
-															? selectedGoalData.contributors.filter(
-																	(item: any) => item.krStatusId === Enums.KR_STATUS_ACCEPTED
-															  )
-															: []
-													}
-													avatarClassName='contributor-people-img'
-													isButtonVisible={false}
-													isButtonDisable={true}
-													avatarGroupClassName='contributor-user-avatar'
-													loginUserAvatar={selectedGoalData}
-													max={3}
-												/>
-											</ListItemAvatar>
-										</Box>
-									</ListItem>
-								)}
-							</List>
-							<Menu anchorEl={anchorEl} open={Boolean(anchorEl)} onClose={handleClose}>
-								<MenuItem className='kr-add-objective kr-add-existing-objective'>
-									<MenuList className='kr-add-objective-wrap-list'>
-										{goalList && goalList.length > 0 ? (
-											goalList.map((item: any, index: any) => (
-												<MenuItem
-													className=''
-													key={item}
-													selected={item?.goalObjectiveId === selectedGoalData?.goalObjectiveId}
-													onClick={(event: any) => handleMenuItemClick(event, item)}
-												>
-													<Box className='kr-add-objective-left'>
-														<Box className='obj-head-title'>
-															<Typography variant='h4'>{item.objectiveName}</Typography>
-														</Box>
-														<Box className='kr-short-info'>
-															<OKRButton
-																className='btn-grey-border'
-																text={`${item.myGoalsDetails ? item.myGoalsDetails.length : ''} ${t('keyResult')}`}
-															/>
-															<Typography variant='body2'>
-																{getMonthDate(item.dueDate)}, Cycle: {item.dueCycle}
-															</Typography>
-														</Box>
-													</Box>
-													<Box className='kr-add-objective-right'>
-														<ListItemAvatar>
-															<UserAvatarGroup
-																contributorDetails={item.contributors}
-																avatarClassName='contributor-people-img'
-																isButtonVisible={false}
-																isButtonDisable={true}
-																avatarGroupClassName='contributor-user-avatar'
-																loginUserAvatar={item}
-																max={3}
-															/>
-														</ListItemAvatar>
-													</Box>
-												</MenuItem>
-											))
-										) : (
-											<MenuItem className='' onClick={(event: any) => setAnchorEl(null)}>
-												{t('NoObjCreated')}
-											</MenuItem>
-										)}
-									</MenuList>
-								</MenuItem>
-							</Menu>
-							<Typography variant='body1' className='add-objective-short-des'>
-								{t('leaveItAsIs')}
-							</Typography>
-						</Box>
-					)}
 				</form>
-				{/*type === 2 && (
-					<Box className='drawer-footer-actions' display='flex' justifyContent='flex-end'>
-						<OKRButton className='button-blue-text' text={t('cancelBtn')} handleClick={onHandleCancelClick} />
-						<OKRButton
-							disabled={false}
-							className='button-blue-filled'
-							text={t('saveBtn')}
-							handleClick={onHandleSaveClick}
-						/>
-					</Box>
-				)*/}
 			</Box>
 		);
 	};

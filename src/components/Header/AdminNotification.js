@@ -27,6 +27,8 @@ import { ORGANIZATIONS } from '../../config/app-url';
 import { useHistory } from 'react-router-dom';
 import { AnimatedIcon } from '../Common/AnimatedIcon';
 import NotificationImage from '../../images/notification.svg';
+import { Enums } from '../../config/enums';
+import LinearLoader from '../Common/Loader';
 
 function NotificationTabPanel(props) {
 	const { children, value, index, ...other } = props;
@@ -43,6 +45,7 @@ function NotificationTabPanel(props) {
 		</div>
 	);
 }
+
 NotificationTabPanel.propTypes = {
 	children: PropTypes.node,
 	index: PropTypes.any.isRequired,
@@ -73,15 +76,16 @@ export default function AdminNotification(props) {
 
 	/** call fetch notification at initial loading */
 	useEffect(() => {
-		fetchAdminNotifications();
+		const data = `EmployeeId=${userDetail.employeeId}`;
+		props.adminUnreadNotification(data);
+		setAllAlertRead(false);
 		return () => {
 			setModalOpen(false);
 			resetNotification();
 		};
 	}, []);
 
-	/** delete notification tracking */
-
+	/** delete notification tracking to show snackbar */
 	useEffect(() => {
 		if (deleteNotificationSuccess) {
 			enqueueSnackbar(t('deleteNotification'), { variant: 'success', autoHideDuration: 5000 });
@@ -89,16 +93,85 @@ export default function AdminNotification(props) {
 		}
 	}, [deleteNotificationSuccess]);
 
-	/** fetch notification */
-	const fetchAdminNotifications = () => {
+	const [pageIndex, setPageIndex] = useState(1);
+	const pageSize = 10;
+	const [notificationData, setNotificationData] = useState([]);
+	const [alertData, setAlertData] = useState([]);
+	const [loader, setLoader] = useState(false);
+	const [showLoadMore, setShowLoadMore] = useState(false);
+
+	/** fetch notifications */
+	const fetchAdminNotifications = async (pgIndex) => {
 		if (userDetail && userDetail.employeeId) {
-			const data = `employeeId=${userDetail.employeeId}`;
-			props.fetchNotificationForAdmin(data);
+			setLoader(true);
+			setPageIndex(pgIndex + 1);
+			const response = await props.fetchNotificationForAdmin(
+				`EmployeeId=${userDetail.employeeId}&NotificationType=1&pageIndex=${pgIndex + 1}&pageSize=${pageSize}`
+			);
+			if (response.data.status === Enums.STATUS_SUCCESS) {
+				if (
+					response?.data?.entity.totalPages > 1 &&
+					response?.data?.entity.totalPages > response?.data?.entity.pageIndex
+				) {
+					setShowLoadMore(true);
+				} else {
+					setShowLoadMore(false);
+				}
+
+				if (pgIndex === 0) {
+					setNotificationData(response?.data?.entity.records);
+				} else {
+					setNotificationData([...notificationData, ...response?.data?.entity.records]);
+				}
+			}
+			setLoader(false);
 		}
 	};
 
-	/** open notification */
+	/** fetch alerts */
+	const fetchAdminAlerts = async (pgIndex) => {
+		if (userDetail && userDetail.employeeId) {
+			setLoader(true);
+			setPageIndex(pgIndex + 1);
+			const response = await props.fetchNotificationForAdmin(
+				`EmployeeId=${userDetail.employeeId}&NotificationType=2&pageIndex=${pgIndex + 1}&pageSize=${pageSize}`
+			);
+			if (response.data.status === Enums.STATUS_SUCCESS) {
+				if (
+					response?.data?.entity.totalPages > 1 &&
+					response?.data?.entity.totalPages > response?.data?.entity.pageIndex
+				) {
+					setShowLoadMore(true);
+				} else {
+					setShowLoadMore(false);
+				}
+
+				if (pgIndex === 0) {
+					setAlertData(response?.data?.entity.records);
+				} else {
+					setAlertData([...alertData, ...response?.data?.entity.records]);
+				}
+			}
+			setLoader(false);
+		}
+	};
+
+	/** open notification drawer */
 	const handleNotificationOpen = () => {
+		setNotificationData([]);
+		setAlertData([]);
+		if (
+			props?.adminUnreadNotificationResult.notificationCount === 0 &&
+			props?.adminUnreadNotificationResult.alertCount > 0
+		) {
+			setValue(1);
+			setShowLoadMore(false);
+			fetchAdminAlerts(0);
+		} else {
+			setValue(0);
+			setShowLoadMore(false);
+			fetchAdminNotifications(0);
+		}
 		setNotificationId(0);
 		setFeedbackRedirection(false);
 		setFeedbackData({});
@@ -113,12 +186,13 @@ export default function AdminNotification(props) {
 		setOpenNotification(false);
 	};
 
-	/** tab change */
+	/** Tab change */
 	const handleTabChange = (event, newValue) => {
 		event.preventDefault();
 		setValue(newValue);
 	};
 
+	/** deleting notification */
 	const deleteNotification = (event, id) => {
 		event.preventDefault();
 		setNotificationId(id);
@@ -130,22 +204,14 @@ export default function AdminNotification(props) {
 		e.stopPropagation();
 		if (type === 1) {
 			props.deleteNotification(notificationId);
+			const element = document.getElementById(`notification${notificationId}`);
+			if (element) {
+				element.parentNode.removeChild(element);
+			}
 			setModalOpen(false);
-			//fetch notification is done from interceptor
 		}
 		setModalOpen(false);
 		setNotificationId(0);
-	};
-
-	/** get unread message */
-	const getUnreadCount = (count) => {
-		if (props.listNotificationForAdminResult) {
-			const unreadCount =
-				props?.listNotificationForAdminResult?.unreadNotifications[count]?.countUnreadNotifications || 0;
-			return t('unreadMessages', { unreadCount: unreadCount });
-		}
-
-		return '';
 	};
 
 	const resetNotificationData = () => {
@@ -161,8 +227,13 @@ export default function AdminNotification(props) {
 		try {
 			props.readSingleNotification(item.id).then((resp) => {
 				if (resp) {
-					//fetch notification is done from interceptor
+					const element = document.getElementById(`notification${item.id}`);
+					if (element) {
+						element.classList.remove('unread-message');
+					}
 				}
+				const data = `employeeId=${userDetail.employeeId}`;
+				props.adminUnreadNotification(data);
 			});
 			if (item.url && item.url.includes('Organization')) {
 				const itemArray = item.url.split('/');
@@ -181,21 +252,16 @@ export default function AdminNotification(props) {
 		} catch (err) {}
 	};
 
+	const [allAlertRead, setAllAlertRead] = useState(false);
 	const readAlerts = async (e) => {
 		e.preventDefault();
-		const { listNotificationForAdminResult } = props;
 		try {
-			if (
-				userDetail &&
-				userDetail.employeeId &&
-				listNotificationForAdminResult &&
-				listNotificationForAdminResult?.unreadNotifications &&
-				listNotificationForAdminResult?.unreadNotifications[1]?.countUnreadNotifications > 0
-			) {
+			if (userDetail && userDetail.employeeId) {
 				const data = `employeeId=${userDetail.employeeId}`;
 				const resp = await props.readAlerts(data);
 				if (resp) {
-					//fetch notification is done from interceptor
+					props.adminUnreadNotification(data);
+					setAllAlertRead(false);
 				}
 			}
 		} catch (err) {}
@@ -203,19 +269,13 @@ export default function AdminNotification(props) {
 
 	/** render notification tab */
 	const getNotificationTab = (tab, text) => {
-		const { listNotificationForAdminResult } = props;
+		const count =
+			tab === 0
+				? parseInt(props?.adminUnreadNotificationResult.notificationCount)
+				: parseInt(props?.adminUnreadNotificationResult.alertCount);
 
-		return listNotificationForAdminResult &&
-			listNotificationForAdminResult.unreadNotifications &&
-			listNotificationForAdminResult?.unreadNotifications[tab]?.countUnreadNotifications > 0 ? (
-			<Badge
-				color='secondary'
-				variant='dot'
-				invisible={
-					Boolean(!props.listNotificationForAdminResult) ||
-					props.listNotificationForAdminResult.unreadNotifications[tab].countUnreadNotifications === 0
-				}
-			>
+		return count > 0 ? (
+			<Badge color='secondary' variant='dot' invisible={count === 0}>
 				{text}
 			</Badge>
 		) : (
@@ -224,11 +284,12 @@ export default function AdminNotification(props) {
 	};
 
 	return (
-		<div className='notification-area'>
+		<div className='notification-area' id='notification-area'>
 			<IconButton
 				className={
-					props?.listNotificationForAdminResult?.length ||
-					props?.listNotificationForAdminResult?.totalUnreadNotifications > 0
+					parseInt(props?.adminUnreadNotificationResult.notificationCount) +
+						parseInt(props?.adminUnreadNotificationResult.alertCount) >
+					0
 						? 'notification-btn notification-btn-alert'
 						: 'notification-btn'
 				}
@@ -240,9 +301,9 @@ export default function AdminNotification(props) {
 					className='chat-bubble'
 					color='secondary'
 					invisible={
-						Boolean(!props.listNotificationForAdminResult) ||
-						props?.listNotificationForAdminResult.length === 0 ||
-						props?.listNotificationForAdminResult?.totalUnreadNotifications === 0
+						parseInt(props?.adminUnreadNotificationResult.notificationCount) +
+							parseInt(props?.adminUnreadNotificationResult.alertCount) ===
+						0
 					}
 				>
 					<NotificationIcon />
@@ -263,74 +324,144 @@ export default function AdminNotification(props) {
 				>
 					<RightArrowIcon />
 				</IconButton>
-				{
-					<div className='notification-tabs-area'>
-						<Tabs value={value} onChange={handleTabChange} aria-label={t('NotificationTabsAriaLabel')}>
-							<Tab label={getNotificationTab(0, 'Notifications')} {...a11yProps(0)} />
-							<Tab label={getNotificationTab(1, 'Alerts')} {...a11yProps(1)} onClick={(e) => readAlerts(e)} />
-						</Tabs>
-						<NotificationTabPanel value={value} index={0}>
-							<List autoFocusItem={openNotification} id='menu-list-grow'>
-								{props?.listNotificationForAdminResult?.getMessage && (
-									<Typography className='unread-message-count'>{getUnreadCount(0)}</Typography>
-								)}
-								{props?.listNotificationForAdminResult?.getMessage &&
-								props?.listNotificationForAdminResult?.getMessage?.length > 0 ? (
-									props.listNotificationForAdminResult.getMessage.map((item) => (
-										<ListItem
-											key={item.id}
-											style={{ cursor: 'pointer' }}
-											className={!item.isRead ? 'unread-message' : ''}
-										>
-											{item.imagePath ? <Avatar src={item.imagePath} /> : <Avatar>{getUserName(item)}</Avatar>}
-											<ListItemText onClick={(e) => readNotifications(e, item)}>
-												<Typography component='p' dangerouslySetInnerHTML={{ __html: item.notificationsMessage }} />
-												<Typography variant='body2'>{getTime(item.createdOn)}</Typography>
-											</ListItemText>
-											<div
-												className='notification-delete'
-												role='button'
-												onClick={(e) => deleteNotification(e, item.id)}
-											>
-												<DeleteIcon />
-											</div>
-										</ListItem>
-									))
-								) : (
-									<ListItem className='no-notification'>
-										<ListItemText>
-											<Typography component='p'>{t('noNotification')}</Typography>
+
+				<Box className='notification-tabs-area' id='notification-tabs-area'>
+					<Tabs value={value} onChange={handleTabChange} aria-label={t('NotificationTabsAriaLabel')}>
+						<Tab
+							label={getNotificationTab(0, 'Notifications')}
+							{...a11yProps(0)}
+							onClick={() => {
+								setAlertData([]);
+								setNotificationData([]);
+								setShowLoadMore(false);
+								fetchAdminNotifications(0);
+							}}
+							id='notification-tab'
+						/>
+						<Tab
+							label={getNotificationTab(1, 'Alerts')}
+							{...a11yProps(1)}
+							onClick={(e) => {
+								setAlertData([]);
+								setNotificationData([]);
+								setShowLoadMore(false);
+								fetchAdminAlerts(0);
+								readAlerts(e);
+							}}
+							id='alert-tab'
+						/>
+					</Tabs>
+					{loader && <LinearLoader data={props.listNotificationForAdminSuccess} />}
+					<NotificationTabPanel value={value} index={0} id='notification-tab-content'>
+						<List autoFocusItem={openNotification} id='menu-list-grow'>
+							{props?.adminUnreadNotificationResult.notificationCount ? (
+								<Typography className='unread-message-count'>
+									{t('unreadMessages', { unreadCount: props?.adminUnreadNotificationResult.notificationCount })}
+								</Typography>
+							) : (
+								<></>
+							)}
+							{notificationData && notificationData.length > 0 ? (
+								notificationData.map((item) => (
+									<ListItem
+										key={`notification${item.id}`}
+										id={`notification${item.id}`}
+										style={{ cursor: 'pointer' }}
+										className={!item.isRead ? 'unread-message' : ''}
+									>
+										{item.imagePath ? <Avatar src={item.imagePath} /> : <Avatar>{getUserName(item)}</Avatar>}
+										<ListItemText onClick={(e) => readNotifications(e, item)}>
+											<Typography component='p' dangerouslySetInnerHTML={{ __html: item.notificationsMessage }} />
+											<Typography variant='body2'>{getTime(item.createdOn)}</Typography>
 										</ListItemText>
+										<div className='notification-delete' role='button' onClick={(e) => deleteNotification(e, item.id)}>
+											<DeleteIcon />
+										</div>
 									</ListItem>
-								)}
-							</List>
-						</NotificationTabPanel>
-						<NotificationTabPanel value={value} index={1}>
-							<List id='menu-list-grow'>
-								{props?.listNotificationForAdminResult?.getSystem && (
-									<Typography className='unread-message-count'>{getUnreadCount(1)}</Typography>
-								)}
-								{props?.listNotificationForAdminResult?.getSystem &&
-								props?.listNotificationForAdminResult?.getSystem?.length > 0 ? (
-									props.listNotificationForAdminResult.getSystem.map((item) => (
-										<ListItem key={item.id} className={item.isRead === false ? 'unread-message' : ''}>
-											<Avatar>!</Avatar>
-											<ListItemText
-												primary={<span dangerouslySetInnerHTML={{ __html: item.notificationsMessage }} />}
-											/>
-										</ListItem>
-									))
-								) : (
-									<ListItem className='no-notification'>
-										<ListItemText>
-											<Typography component='p'>{t('noAlerts')}</Typography>
-										</ListItemText>
+								))
+							) : loader ? (
+								<></>
+							) : (
+								<ListItem className='no-notification'>
+									<ListItemText>
+										<Typography component='p'>{t('noNotification')}</Typography>
+									</ListItemText>
+								</ListItem>
+							)}
+
+							{notificationData && showLoadMore && (
+								<ListItem class='load-more-link'>
+									<ListItemText
+										onClick={(e) => {
+											fetchAdminNotifications(pageIndex || 0);
+										}}
+									>
+										{loader ? (
+											<Box className='spinner'>
+												<Box className='bounce1'></Box>
+												<Box className='bounce2'></Box>
+												<Box className='bounce3'></Box>
+											</Box>
+										) : (
+											t('Load More')
+										)}
+									</ListItemText>
+								</ListItem>
+							)}
+						</List>
+					</NotificationTabPanel>
+					<NotificationTabPanel value={value} index={1} id='alert-tab-content'>
+						<List id='menu-list-grow'>
+							{props?.adminUnreadNotificationResult.alertCount ? (
+								<Typography className='unread-message-count'>
+									{t('unreadMessages', { unreadCount: props?.adminUnreadNotificationResult.alertCount })}
+								</Typography>
+							) : (
+								<></>
+							)}
+							{alertData && alertData.length > 0 ? (
+								alertData.map((item) => (
+									<ListItem
+										key={`alert${item.id}`}
+										id={`alert${item.id}`}
+										className={!item.isRead || !allAlertRead ? 'unread-message' : ''}
+									>
+										<Avatar>!</Avatar>
+										<ListItemText primary={<span dangerouslySetInnerHTML={{ __html: item.notificationsMessage }} />} />
 									</ListItem>
-								)}
-							</List>
-						</NotificationTabPanel>
-					</div>
-				}
+								))
+							) : loader ? (
+								<></>
+							) : (
+								<ListItem className='no-notification'>
+									<ListItemText>
+										<Typography component='p'>{t('noAlerts')}</Typography>
+									</ListItemText>
+								</ListItem>
+							)}
+							{alertData && showLoadMore && (
+								<ListItem class='load-more-link'>
+									<ListItemText
+										onClick={(e) => {
+											fetchAdminAlerts(pageIndex || 0);
+										}}
+									>
+										{loader ? (
+											<Box className='spinner'>
+												<Box className='bounce1'></Box>
+												<Box className='bounce2'></Box>
+												<Box className='bounce3'></Box>
+											</Box>
+										) : (
+											t('Load More')
+										)}
+									</ListItemText>
+								</ListItem>
+							)}
+						</List>
+					</NotificationTabPanel>
+				</Box>
+
 				{modalOpen && (
 					<AlertDialog
 						message={t('notificationDeleteMessage')}
