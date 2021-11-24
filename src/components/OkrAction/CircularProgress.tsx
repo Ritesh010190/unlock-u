@@ -15,19 +15,29 @@ const CircularProgress: React.SFC<CircularProgressProps> = (props) => {
 		value: props.score,
 		dueDate: props.dueDate,
 	});
+	const [showProgress, setShowProgress] = React.useState(false);
+	setTimeout(() => {
+		setShowProgress(true);
+	}, 500);
 	return (
-		<CircularProgressbar
-			styles={buildStyles({
-				// Rotation of path and trail, in number of turns (0-1)
-				textSize: '20px',
-				trailColor: '#E3E6EA',
-				pathColor: props.colorCode ? `#${props.colorCode}` : color,
-				textColor: '#292929',
-			})}
-			strokeWidth={12}
-			value={props.percentage}
-			text={`${props.percentage}%`}
-		></CircularProgressbar>
+		<>
+			{showProgress ? (
+				<CircularProgressbar
+					styles={buildStyles({
+						// Rotation of path and trail, in number of turns (0-1)
+						textSize: '20px',
+						trailColor: '#E3E6EA',
+						pathColor: props.colorCode ? `#${props.colorCode}` : color,
+						textColor: '#292929',
+					})}
+					strokeWidth={12}
+					value={props.percentage}
+					text={`${props.percentage}%`}
+				></CircularProgressbar>
+			) : (
+				<></>
+			)}
+		</>
 	);
 };
 

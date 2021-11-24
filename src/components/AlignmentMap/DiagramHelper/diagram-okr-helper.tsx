@@ -22,7 +22,7 @@ export class DiagramOkrHelper {
 		this.Reset();
 	}
 	Reset() {
-		this.firstRowHeight = 178;
+		this.firstRowHeight = 190;
 		let marginIn: number = 10;
 		let iconMarginLeftIn: number = 6;
 		let iconMarginTopIn: number = 6;
@@ -31,7 +31,7 @@ export class DiagramOkrHelper {
 			DiagramHelperUtil.MapType === MapTypes.CompactViewTeam ||
 			DiagramHelperUtil.MapType === MapTypes.CompactViewOkr
 		) {
-			this.firstRowHeight = 109;
+			this.firstRowHeight = 120;
 			portYSpace = 20;
 		}
 		if (
