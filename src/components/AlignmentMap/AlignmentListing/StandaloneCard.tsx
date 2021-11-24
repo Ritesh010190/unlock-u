@@ -132,6 +132,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 	};
 	const openSettingsDrawer = async (okrObj: any) => {
 		let okrs = JSON.parse(JSON.stringify(props.listOkrResult));
+		setObjectiveDetail({...objectiveDetail, owner: okrObj.owner})
 		if (okrs && okrs.myGoalOkrResponses && okrs.myGoalOkrResponses.length) {
 			let currentORK = okrs.myGoalOkrResponses.filter((item: any) => item.goalKeyId === okrObj.objectiveId);
 			let getKR = currentORK[0].myGoalsDetails;
