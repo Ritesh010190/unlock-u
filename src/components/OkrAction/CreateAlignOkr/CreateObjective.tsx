@@ -630,10 +630,6 @@ export const CreateObjective: React.FC<any> = (props) => {
 				removeLocalStorageItem('showCallouts');
 				removeLocalStorageItem('hideCallouts');
 				props.updateCalloutPanel('');
-			} else if (modalProps.type === 'DeleteKR') {
-				const { myGoalsDetails } = objectiveDetail;
-				const updatedKeyResultDetails = myGoalsDetails.filter((ele: any) => ele.id !== modalProps.details.id);
-				setObjectiveDetail({ ...objectiveDetail, myGoalsDetails: updatedKeyResultDetails });
 			}
 		} else if (type === 2) {
 			if (modalProps.type === 'Goal') {
@@ -663,6 +659,10 @@ export const CreateObjective: React.FC<any> = (props) => {
 				showApiMsgs(t('okrDeletedSuccess'), 'success');
 				showAddGoalForm(false);
 				setIsGoalCreated(false);
+			} else if (modalProps.type === 'DeleteKR') {
+				const { myGoalsDetails } = objectiveDetail;
+				const updatedKeyResultDetails = myGoalsDetails.filter((ele: any) => ele.id !== modalProps.details.id);
+				setObjectiveDetail({ ...objectiveDetail, myGoalsDetails: updatedKeyResultDetails });
 			}
 		}
 		setModalProps({ open: false, type: '', message: '', module: '', details: { id: '' } });
@@ -675,7 +675,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 				open: true,
 				type: 'DeleteKR',
 				message: t('deleteKrAlert'),
-				module: 'user',
+				module: 'deleteKR',
 				details: item,
 			});
 		} else {

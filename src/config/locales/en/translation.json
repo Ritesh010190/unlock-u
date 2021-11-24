@@ -786,7 +786,7 @@
 	"mySelfTabToolTip": "Hey! you can contribute to this OKR yourself and further assign or request to align, individual contributors from accross the Organisation.",
 	"errorTeamRequired": "Please select Team",
 	"externalContributorTooltip": "External Contributor",
-	"deleteKrAlert": "Are you sure you wish to delete respective KR?",
+	"deleteKrAlert": "You will not be able to recover this Key Result once deleted. Do you still want to delete it?",
 	"createkrTitleGuidedText": "Key Results define what the success of your Objectives looks like.",
 	"settingKrGuidedText": "Under KR attributes, you define the measurable metrics of success for the Objective and add contributors who will work with you to achieve it.",
 	"createkrTitleAnotherGuidedText": "Now add more key results or hit Create Objective to finish creating this Objective.",
@@ -843,5 +843,6 @@
 	"contributorsAddedMsg" : "Wow! you have added your contributor(s).",
 	"krAddedSuccessMsg" : "Your Key Results Attributes saved successfully.",
 	"metricNotChangeMessage" : "Metric selected cannot be changed from here",
-	"addMessagePlaceholder" : "Type your message here..."
+	"addMessagePlaceholder" : "Type your message here...",
+	"selectFromListDots": "Select from the list..."
 }
