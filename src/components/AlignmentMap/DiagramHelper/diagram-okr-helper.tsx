@@ -38,7 +38,7 @@ export class DiagramOkrHelper {
 			DiagramHelperUtil.MapType === MapTypes.UltraCompactViewOkr ||
 			DiagramHelperUtil.MapType === MapTypes.UltraCompactViewTeam
 		) {
-			this.firstRowHeight = 55;
+			this.firstRowHeight = 52;
 			marginIn = 5;
 			iconMarginLeftIn = 8;
 			iconMarginTopIn = 5;
