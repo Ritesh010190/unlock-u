@@ -289,7 +289,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 
 	const openSettingsDrawer = async (okrObj: any) => {
 		let okrs = JSON.parse(JSON.stringify(listOkrResult));
-		setObjectiveDetail({...objectiveDetail, owner: okrObj.owner})
+		setObjectiveDetail({ ...objectiveDetail, owner: okrObj.owner });
 		if (okrs && okrs.myGoalOkrResponses && okrs.myGoalOkrResponses.length) {
 			let currentORK = okrs.myGoalOkrResponses.filter((item: any) => item.goalObjectiveId === okrObj.objectiveId);
 			let getKR = currentORK[0].myGoalsDetails;
