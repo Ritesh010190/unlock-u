@@ -309,8 +309,7 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 			(keyAttribute.startValue && keyAttribute.startValue !== keyData.startValue) ||
 			(keyAttribute.targetValue && keyAttribute.targetValue !== keyData.targetValue) ||
 			(keyAttribute?.keyNotes && keyAttribute?.keyNotes !== keyData.keyNotes) ||
-			(keyAttribute?.keyDescription && keyAttribute?.keyDescription !== keyData.keyDescription) ||
-			(keyAttribute.contributors && keyAttribute.contributors.length !== keyData.contributors.length - 1)
+			(keyAttribute?.keyDescription && keyAttribute?.keyDescription !== keyData.keyDescription)
 			? false
 			: true;
 	};
@@ -498,14 +497,14 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 					</Box>
 				</Box>
 			)}
-			{/* {modalPropsKR.open && (
+			{modalPropsKR.open && (
 				<AlertDialog
 					module={modalPropsKR.module ? modalPropsKR.module : 'user'}
 					message={modalPropsKR.message}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalPropsKR.open}
 				/>
-			)} */}
+			)}
 		</React.Fragment>
 	);
 };
