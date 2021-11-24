@@ -1239,10 +1239,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								<></>
 							) : (
 								<Fragment>
-									{
-										(goalDetail?.okr?.isCoach || objectiveDetail.owner !== loggedInUserDetail.employeeId) && 
-										goalDetail?.kr?.isContributorOnly !== true
-									? (
+									{(goalDetail?.okr?.isCoach || objectiveDetail.owner !== loggedInUserDetail.employeeId) &&
+									goalDetail?.kr?.isContributorOnly !== true ? (
 										''
 									) : (
 										<Typography component='div' ref={inputRefAssign} id='inputRefAssignContributor'>
