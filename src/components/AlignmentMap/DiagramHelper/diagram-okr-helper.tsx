@@ -31,14 +31,14 @@ export class DiagramOkrHelper {
 			DiagramHelperUtil.MapType === MapTypes.CompactViewTeam ||
 			DiagramHelperUtil.MapType === MapTypes.CompactViewOkr
 		) {
-			this.firstRowHeight = 120;
+			this.firstRowHeight = 109;
 			portYSpace = 20;
 		}
 		if (
 			DiagramHelperUtil.MapType === MapTypes.UltraCompactViewOkr ||
 			DiagramHelperUtil.MapType === MapTypes.UltraCompactViewTeam
 		) {
-			this.firstRowHeight = 40;
+			this.firstRowHeight = 55;
 			marginIn = 5;
 			iconMarginLeftIn = 8;
 			iconMarginTopIn = 5;
