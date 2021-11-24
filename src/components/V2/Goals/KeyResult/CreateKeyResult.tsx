@@ -233,8 +233,8 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 			return false;
 		}
 		if (formData?.metricId === Enums.ONE || formData?.metricId === Enums.TWO || formData?.metricId === Enums.THREE) {
-			formData.startValue = !formData.startValue ? 0 : formData.startValue;
-			formData.targetValue = !formData.targetValue ? 0 : formData.targetValue;
+			formData.startValue = !formData.startValue ? 0 : parseInt(formData.startValue);
+			formData.targetValue = !formData.targetValue ? 0 : parseInt(formData.targetValue);
 			if (formData.startValue === formData.targetValue) {
 				setKRAttrDateError({
 					error: t('startCurrentSameError'),
@@ -327,7 +327,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 			}
 		} else if (type === 'close') {
 			if (!isKRAttributeUpdated()) {
-				setModalProps({ open: true, type: 'KRAttr', message: t('unSavedItemAlert'), module: 'user' });
+				setModalProps({ open: true, type: 'KRAttr', message: t('unSavedItemAlert'), module: 'nudgeTeam' });
 			} else {
 				setOpenDrawer(false);
 				setShowKr(false);

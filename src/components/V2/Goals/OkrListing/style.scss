@@ -2339,6 +2339,9 @@
 	.teams-data {
 		position: absolute;
 	}
+	.teams-listing {
+		margin-top: 0.5em;
+	}
 }
 .teams-list ul li.Mui-selected {
 	background: unset;
@@ -3837,7 +3840,7 @@ body .MuiPopover-root{
 	color:#000;
 	}
 }
-.add-kr-textfield{
+.add-kr-textfield, .okr-drag-wrap{
 .okr-field-actions{
 	.MuiButton-text.settings-btn-error {
 	color: $backgroundColor6;

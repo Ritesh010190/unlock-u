@@ -270,6 +270,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 					element.contributors = keyAttribute.contributors ? keyAttribute.contributors : element.contributors;
 					element.keyNotes = keyAttribute.keyNotes ? keyAttribute.keyNotes : element.keyNotes;
 					element.keyDescription = keyAttribute.keyDescription ? keyAttribute.keyDescription : element.keyDescription;
+					element.krMsg = keyAttribute.krMsg ? keyAttribute.krMsg : element.krMsg;
 					element.isNewKey = false;
 				}
 				if (resetContribtor === true) {

@@ -212,197 +212,75 @@ export const TeamsOkr: React.FC<any> = (props) => {
 			) : (
 				<span></span>
 			)}
-
 			{showChips && selectedTeams.length > 0 ? (
 				<Fragment>
 					<Box className='teams-listing'>
 						{selectedTeams.map((element: any, index: any) => {
-							if (index < 4) {
-								if (editEnabled) {
-									return (
-										<>
-											<ListItemAvatar>
-												{element && element.imagePath ? (
-													<Avatar
-														className='avatar-default'
-														alt={`${element.firstName} ${element.lastName}`}
-														src={element.imagePath}
-													/>
-												) : (
-													<Avatar
-														className='avatar-default'
-														style={{
-															backgroundColor: getRandomBackgroundColor(element?.backGroundColorCode),
-															color: getRandomColor(element?.colorCode),
-														}}
-													>
-														{getUserName({
-															firstName: '',
-															lastName: '',
-															fullName: element.fullname,
-														})}
-													</Avatar>
-												)}
-											</ListItemAvatar>
-											<Box className='contributor-info'>
-												<ListItemText className='contributor-name' primary={`${element.fullname}`} />
-												<Typography variant='body2'>
-													{element.teamMembersCount !== undefined ? (
-														<span className='secondary-text-span'>{element.teamMembersCount} Members</span>
-													) : (
-														''
-													)}
-												</Typography>
-											</Box>
-										</>
-									);
-								}
-							}
-						})}
-					</Box>
-					<Box>
-						<Box className='teams-chips'>
-							{selectedTeams.map((element: any, index: any) => {
-								if (index < 4) {
-									if (editEnabled) {
-										return (
-											<>
-												<Tooltip
-													title={
-														!getLocalStorageItem('showCallouts') ||
-														getLocalStorageItem('hideCallouts') ||
-														anchorElCallouts === null
-															? element.fullname
-															: ''
-													}
-													arrow
-												>
-													<Chip
-														label={element.fullname}
-														className={`selected-t1 assigned-${index} `}
-														onDelete={() => {
-															handleDelete(element.id);
-														}}
-														deleteIcon={<CloseIcon />}
-														title={element.fullname}
-														style={{
-															backgroundColor: getRandomBackgroundColor(element.backGroundColorCode),
-															color: getRandomColor(element.colorCode),
-														}}
-													/>
-												</Tooltip>
-											</>
-										);
-									} else {
-										return (
-											<Chip
-												label={element.fullname}
+							let selectedTags = (
+								<>
+									<ListItemAvatar>
+										{element && element.imagePath ? (
+											<Avatar className='avatar-default' alt={`${element.fullname}`} src={element.imagePath} />
+										) : (
+											<Avatar
+												className='avatar-default'
 												style={{
 													backgroundColor: getRandomBackgroundColor(element?.backGroundColorCode),
 													color: getRandomColor(element?.colorCode),
 												}}
-												className={`selected-t1 assigned-${index} `}
-											/>
-										);
-									}
-								}
-								return '';
-							})}
-							{selectedTeams.length > 4 ? (
-								<Box>
-									<span className='plus-more-icon' onClick={handleClick}>
-										+{selectedTeams.length - 4}{' '}
-									</span>
-								</Box>
-							) : (
-								''
-							)}
-							{
-								<Menu
-									id='simple-menu'
-									className='assigned-list'
-									anchorEl={modalProps?.anchorEl}
-									elevation={0}
-									getContentAnchorEl={null}
-									anchorOrigin={{
-										vertical: 'bottom',
-										horizontal: 'left',
-									}}
-									transformOrigin={{
-										vertical: 'top',
-										horizontal: 'right',
-									}}
-									keepMounted
-									open={Boolean(modalProps?.anchorEl)}
-									onClose={handleClose1}
-								>
-									{selectedTeams.map((element: any, index: any) => {
-										if (index >= 4) {
-											return (
-												<div className={`selected-t1-menu assigned-${index} `}>
-													<span className='userText'>
-														{element && element.imagePath ? (
-															<Avatar
-																className='avatar-default small-avatar'
-																alt={`${element.fullname}`}
-																src={element.imagePath}
-															/>
-														) : (
-															<Avatar
-																className='avatar-default small-avatar'
-																style={{
-																	backgroundColor: getRandomBackgroundColor(element?.backGroundColorCode),
-																	color: getRandomColor(element?.colorCode),
-																}}
-															>
-																{getUserName({
-																	firstName: '',
-																	lastName: '',
-																	fullName: element.fullname,
-																})}
-															</Avatar>
-														)}
-														<span className='text-name'>{element.fullname}</span>
+											>
+												{getUserName({
+													firstName: '',
+													lastName: '',
+													fullName: element.fullname,
+												})}
+											</Avatar>
+										)}
+									</ListItemAvatar>
+									<Box className='contributor-info'>
+										<ListItemText className='contributor-name' primary={`${element.fullname}`} />
+										<Typography variant='body2'>
+											{element.teamMembersCount !== undefined ? (
+												<span className='secondary-text-span'>{element.teamMembersCount} Members</span>
+											) : element.membersCount !== undefined ? (
+												<span className='secondary-text-span'>{element.membersCount} Members</span>
+											) : (
+												''
+											)}
+										</Typography>
+									</Box>
+								</>
+							);
+							if (index < 4) {
+								if (editEnabled) {
+									return (
+										<>
+											{selectedTags}
+											{editEnabled && selectedTeams.length > 0 ? (
+												<Tooltip
+													arrow
+													title={
+														!getLocalStorageItem('showCallouts') ||
+														getLocalStorageItem('hideCallouts') ||
+														anchorElCallouts === null
+															? 'Edit'
+															: ''
+													}
+												>
+													<span className='edit-tree' onClick={callTreeNodes}>
+														<EditTreeIcon />
 													</span>
-													{editEnabled ? (
-														<span
-															className='delete-icon'
-															onClick={() => {
-																handleDelete(element.id);
-															}}
-														>
-															{' '}
-															<CrossIconSvg />
-														</span>
-													) : (
-														<span></span>
-													)}
-												</div>
-											);
-										}
-										return '';
-									})}
-								</Menu>
+												</Tooltip>
+											) : (
+												<span></span>
+											)}
+										</>
+									);
+								} else {
+									return selectedTags;
+								}
 							}
-							{editEnabled && selectedTeams.length > 0 ? (
-								<Tooltip
-									arrow
-									title={
-										!getLocalStorageItem('showCallouts') ||
-										getLocalStorageItem('hideCallouts') ||
-										anchorElCallouts === null
-											? 'Edit'
-											: ''
-									}
-								>
-									<span className='edit-tree' onClick={callTreeNodes}>
-										<EditTreeIcon />
-									</span>
-								</Tooltip>
-							) : (
-								<span></span>
-							)}
-						</Box>
+						})}
 					</Box>
 				</Fragment>
 			) : (

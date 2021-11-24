@@ -96,6 +96,7 @@ export const Goals: React.FC<any> = (props) => {
 		goalStatusId: Enums.TWO,
 		isNewKey: true,
 		owner: userDetail?.employeeId || Enums.ZERO,
+		krMsg: '',
 	};
 	const goalDetailObject = {
 		goalObjectiveId: Enums.ZERO,
@@ -703,10 +704,17 @@ export const Goals: React.FC<any> = (props) => {
 				}
 
 				setTimeout(() => {
-					enqueueSnackbar(type === Enums.THREE ? t('successMessageForOkrDraft') : t('successMessageForOkrCreation'), {
-						variant: 'success',
-						autoHideDuration: 3000,
-					});
+					enqueueSnackbar(
+						type === Enums.THREE
+							? t('successMessageForOkrDraft')
+							: Boolean(response) && response.data && response.data.messageList
+							? response.data.messageList.Result
+							: t('successMessageForOkrCreation'),
+						{
+							variant: 'success',
+							autoHideDuration: 3000,
+						}
+					);
 				}, 1200);
 				return 'success';
 			} else if (response && response.data.status === Enums.STATUS_BAD_REQUEST) {
