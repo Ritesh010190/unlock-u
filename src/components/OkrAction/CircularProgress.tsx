@@ -18,7 +18,7 @@ const CircularProgress: React.SFC<CircularProgressProps> = (props) => {
 	const [showProgress, setShowProgress] = React.useState(false);
 	setTimeout(() => {
 		setShowProgress(true);
-	}, 500);
+	}, 50);
 	return (
 		<>
 			{showProgress ? (
