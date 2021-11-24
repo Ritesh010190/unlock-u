@@ -326,7 +326,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			expandKeyResult(null, goal, 'expand');
 			return true;
 		} else if (props.lastProgressUpdate && props.lastProgressUpdate.goalObjectiveId === goal.goalObjectiveId) {
-			expandKeyResult(null, goal, 'expand');
+			// this is handled form showActionButton function in parent file
+			//expandKeyResult(null, goal, 'expand');
 			return true;
 		} else if (localStorage.getItem('lastSavedGoal') !== null) {
 			let currentOpened = JSON.parse(localStorage.getItem('lastSavedGoal') || '{}');
@@ -611,7 +612,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 						<DragIndicator />
 						<List component='ul'>
 							<ListItem className='okr-col1 okr-drag-wrap'>
-								{okrMasterData?.okrNature.length &&
+								{okrMasterData &&
+									okrMasterData?.okrNature &&
+									okrMasterData?.okrNature.length &&
 									okrMasterData?.okrNature.map((item: any, index: number) => (
 										<Box className='okr-nature-type-tag' key={index}>
 											{okr?.goalNatureId === item.okrNatureId && (
