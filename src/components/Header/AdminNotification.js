@@ -233,7 +233,7 @@ export default function AdminNotification(props) {
 					}
 				}
 				const data = `employeeId=${userDetail.employeeId}`;
-				props.userUnreadNotification(data);
+				props.adminUnreadNotification(data);
 			});
 			if (item.url && item.url.includes('Organization')) {
 				const itemArray = item.url.split('/');
