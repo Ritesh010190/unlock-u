@@ -706,7 +706,7 @@ export const Goals: React.FC<any> = (props) => {
 							? response.data.messageList.Result
 							: t('successMessageForOkrCreation'),
 						{
-							variant: 'success',
+							variant: type === Enums.THREE ? 'info' : 'success',
 							autoHideDuration: 3000,
 						}
 					);
