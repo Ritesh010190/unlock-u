@@ -511,7 +511,8 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 									<Box className='bounce3'></Box>
 								</Box>
 							) : (
-								objectiveDetail?.isTyped && isAutoSaving === false && <Typography variant='body2'>Saved</Typography>
+								objectiveDetail?.isTyped &&
+								isAutoSaving === false && <Typography variant='body2'>{t('saved')}</Typography>
 							)}
 						</Typography>
 					) : getLocalStorageItem('showCallouts') ? (
