@@ -1655,9 +1655,14 @@ export const OkrListing: React.FC<any> = (props) => {
 		const id = type === 1 || type === 5 ? okr.goalObjectiveId : keyData.goalKeyId;
 		let goalType = type === 1 || type === 5 ? 1 : 2;
 
+		let module = '';
 		let message = t('deleteConfirmationForAlignment', {
-			type: `${type === 1 ? t('objective') : type === 5 ? t('draft') : t('keyResult')}`,
+			type: `${type === 5 ? t('draft') : t('keyResult')}`,
 		});
+		if (type === 1) {
+			message = t('deleteOkrAlertMessage');
+			module = 'deleteMyObjective';
+		}
 
 		if (goalType === 2) {
 			const findKrLength = okr && okr.myGoalsDetails ? okr.myGoalsDetails?.length : 0;
@@ -1671,6 +1676,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			type: goalType,
 			id,
 			message,
+			module: module,
 		});
 	};
 
@@ -1682,18 +1688,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		const { employeeId } = userDetail;
 		let message = '';
 		if (type === 1) {
-			message = 'Objective';
-
-			if (dataProps.type === 1) {
-				const data = `employeeId=${employeeId}&goalObjectiveId=${id}&goalType=${dataProps.type}`;
-				const response = await props.deleteObjective(data);
-				if (response.data.status === 200) {
-					fetchOkr();
-					showApiMsgs(response?.data?.messageList?.Result, 'success');
-				} else {
-					showApiMsgs(t('deletedMessageFail', { message: `${message}` }), 'error');
-				}
-			} else {
+			if (dataProps.type !== 1) {
 				message = 'Key Result';
 				const data = `goalKeyId=${id}&employeeId=${employeeId}`;
 				const response = await deleteContributor(data);
@@ -1702,6 +1697,18 @@ export const OkrListing: React.FC<any> = (props) => {
 					fetchOkr();
 				} else if (response && response.data.status === Enums.STATUS_BAD_REQUEST) {
 					showErrorMsgWithObject(response);
+				}
+			}
+		} else if (type === 2) {
+			if (dataProps.type === 1) {
+				message = 'Objective';
+				const data = `employeeId=${employeeId}&goalObjectiveId=${id}&goalType=${dataProps.type}`;
+				const response = await props.deleteObjective(data);
+				if (response.data.status === 200) {
+					fetchOkr();
+					showApiMsgs(response?.data?.messageList?.Result, 'success');
+				} else {
+					showApiMsgs(t('deletedMessageFail', { message: `${message}` }), 'error');
 				}
 			}
 		}

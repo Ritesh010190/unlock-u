@@ -653,13 +653,8 @@ export const Goals: React.FC<any> = (props) => {
 		setLocalStorageItem('maxGoalObjectiveId', maxGoalObjectiveId);
 		/**---Max Id ------------ */
 		setFormSubmit(true);
-		const { metricMasters } = okrMasterData || [];
-		const noUnit = metricMasters?.find((item: any) => item.isDefault);
 		const updatedGoalDetail = objectiveDetail.myGoalsDetails.map((item: any) => {
 			item.keyDescription = item?.keyDescription?.trim();
-			if (item.metricId === 0) {
-				//item.metricId = noUnit?.metricId; // Fix Here for default Id
-			}
 			setGoalStatusId(type, item);
 			item.goalStatusId = objectiveDetail?.goalStatusId || item.goalStatusId;
 			item.contributors = objectiveDetail?.isPrivate
@@ -711,7 +706,7 @@ export const Goals: React.FC<any> = (props) => {
 							? response.data.messageList.Result
 							: t('successMessageForOkrCreation'),
 						{
-							variant: 'success',
+							variant: type === Enums.THREE ? 'info' : 'success',
 							autoHideDuration: 3000,
 						}
 					);
