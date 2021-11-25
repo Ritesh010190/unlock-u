@@ -47,16 +47,16 @@ export const ListTooltip: React.FC<any> = (props) => {
 			{alignmentMapDescription ? (
 				<Fragment>
 					{objName.length > props.characterCount ? (
-						<Tooltip arrow title={objName}>
-							<Typography variant='h4' className={`cursorTitle ${props.titleClassName}`} ref={divRef}>
-								{objName.substring(0, props.characterCount)}...
-								{description && (
-									<Tooltip title={'Description'} arrow>
-										<span className='description-arrow' onClick={handleClick}></span>
-									</Tooltip>
-								)}
-							</Typography>
-						</Tooltip>
+						<Typography variant='h4' className={`cursorTitle ${props.titleClassName}`} ref={divRef}>
+							<Tooltip arrow title={objName}>
+								<span>{objName.substring(0, props.characterCount)}...</span>
+							</Tooltip>
+							{description && (
+								<Tooltip title={'Description'} arrow className={'descriptiontool'}>
+									<span className='description-arrow' onClick={handleClick}></span>
+								</Tooltip>
+							)}
+						</Typography>
 					) : (
 						<Typography variant='h4' className={props.titleClassName} ref={divRef}>
 							{objName}

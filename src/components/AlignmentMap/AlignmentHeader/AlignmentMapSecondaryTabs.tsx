@@ -162,10 +162,10 @@ export const AlignmentMapSecondaryTabs: React.FC<any> = (props) => {
 							text={t('oKRView')}
 							handleClick={() => {
 								setTabButtonFilter('okrView');
-								setTabFilter('compact');
+								setTabFilter('relaxed');
 								addAlignmentFilter([]);
 								addTeamOkrFilter(null);
-								setLocalStorageItem('activeTab', 'okr_compact');
+								setLocalStorageItem('activeTab', 'okr_relaxed');
 							}}
 						/>
 						<OKRButton
@@ -174,10 +174,10 @@ export const AlignmentMapSecondaryTabs: React.FC<any> = (props) => {
 							text={t('peopleView')}
 							handleClick={() => {
 								setTabButtonFilter('peopleView');
-								setTabFilter('peoplecompact');
+								setTabFilter('peoplerelaxed');
 								addAlignmentFilter([]);
 								addTeamOkrFilter(null);
-								setLocalStorageItem('activeTab', 'people_compact');
+								setLocalStorageItem('activeTab', 'people_relaxed');
 
 								setLocalStorageItem(
 									'globalBackUrl',

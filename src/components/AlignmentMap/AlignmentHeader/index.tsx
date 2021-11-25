@@ -717,7 +717,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 			setTabFilter(activeTabName[1] || 'compact');
 			if (tabValueIndex === 0 && activeTabName[0] === 'people') {
 				setTabButtonFilter('peopleView');
-				setTabFilter(activeTabName.length === 2 ? `people${activeTabName[1]}` : 'peoplecompact');
+				setTabFilter(activeTabName.length === 2 ? `people${activeTabName[1]}` : 'peoplerelaxed');
 			}
 		} else if (currentUser && activeTabName.length === 2) {
 			addAlignmentFilter([]);

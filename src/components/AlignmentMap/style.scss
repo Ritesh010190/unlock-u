@@ -738,7 +738,7 @@
 			.kr-item-col1 {
 				@include flex;
 				align-items: flex-start;
-				padding-right: 1.25em;
+				padding-right: 15px; //1.25em;
 				.kr-details {
 					overflow: hidden;
 					padding-left: 0.4375em;
@@ -766,6 +766,37 @@
 					width: 20px;
 					height: 20px;
 					margin: 0px;
+				}
+
+				.contributors {
+					.MuiAvatar-root {
+						width: 26px;
+						height: 26px;
+						font-size: $textSize2;
+					}
+					.contributor-list {
+						.MuiAvatarGroup-avatar {
+							width: 22px;
+							height: 22px;
+							font-size: $textSize2;
+							&.MuiAvatar-colorDefault:nth-child(2) {
+								width: 20px;
+								height: 20px;
+								background-color: $color1;
+								color: $backgroundColor1;
+								z-index: 2 !important;
+								font-size: $textSize4;
+								line-height: 19px;
+							}
+							&.MuiAvatar-colorDefault.removeBlue:nth-child(2) {
+								background: $backgroundColor4;
+								color: $color6;
+								font-size: $textSize4;
+								width: 22px;
+								height: 22px;
+							}
+						}
+					}
 				}
 			}
 		}
@@ -1407,7 +1438,7 @@
 		}
 	}
 }
-.alignment-teams-card {
+/*.alignment-teams-card {
 	.MuiIconButton-root {
 		&.connect-icon {
 			&.connect-icon-first.connect-icon-arrow {
@@ -1467,7 +1498,7 @@
 			}
 		}
 	}
-}
+}*/
 .alignment-create-card {
 	padding-left: 4%;
 	padding-right: 4%;
@@ -1597,25 +1628,62 @@
 		right: 4px;
 	}
 	.kr-list {
-		margin-top: 0px;
+		margin-top: 10px;
 		.kr-item {
 			//padding:0px 0 0 8px;
-			margin-top: 0px;
+			margin-top: 6px;
 		}
 	}
 }
 .okr-view-relaxed {
-	.alignment-card,
-	.okr-tabpanel-card {
-		border: 0;
-		border-radius: 0px;
-		box-shadow: none;
-		padding: 0;
-		min-width: 30em;
-		cursor: default;
-		&:hover {
-			box-shadow: none;
+	.source-helper {
+		width: 100%;
+		height: 100%;
+		font-style: normal;
+		font-weight: normal;
+		font-size: $textSize2;
+		font-family: $fontFamily;
+		text-align: center;
+		color: $backgroundColor1;
+		line-height: 20px;
+		@include border-radius(0px 3px 3px 0px);
+		border: 0px !important;
+	}
+	.target-helper {
+		// margin-left: 1px;
+		color: $backgroundColor1;
+		.text-div {
+			width: 100%;
+			height: 100%;
+			position: absolute;
+			font-style: normal;
+			font-weight: normal;
+			font-size: $textSize2;
+			font-family: $fontFamily;
+			text-align: center;
+			color: $color1;
+			top: 0px;
+			left: 0px;
+			line-height: 20px;
+			padding-left: 9px;
 		}
+	}
+	.alignment-card
+	//.okr-tabpanel-card
+	{
+		//border: 0;
+		//border-radius: 0px;
+		// box-shadow: none;
+		//padding: 0px;
+		//min-width: 30em;
+		//cursor: default;
+		//border: 1px solid $backgroundColor13;
+		&:hover {
+			//@include box-shadow(0px 10px 30px $color3Light3);
+		}
+		// &:hover {
+		// 	box-shadow: none;
+		// }
 		&.relaxed-card {
 			.objective-section {
 				min-height: 165px;
@@ -1624,6 +1692,11 @@
 		&.orphan-card {
 			.objective-section {
 				min-height: 171px;
+				//border-radius: 6px;
+				//background-color: #f1f3f4;
+				//border-radius: 6px;
+				//border: 1px solid #cde4ef;
+
 				.alignment-card-top {
 					.connect-icon {
 						display: none;
@@ -1632,8 +1705,10 @@
 			}
 		}
 		&.ultra-compact-view {
-			min-width: 18.1875em;
+			min-width: 300px; //18.1875em;
 			min-height: 32px;
+			max-width: 300px;
+			width: 300px;
 			.objective-section {
 				padding: 3px 6px;
 				min-height: 29px;
@@ -1646,13 +1721,12 @@
 		}
 	}
 	.orphan-card {
+		border-radius: 0;
+		background: $backgroundColor1;
 		border-radius: 6px;
-		background-color: #f1f3f4;
-		//border-radius: 6px;
-		border: 1px solid #cde4ef;
 		.objective-section {
-			border: 0px;
-			background: none;
+			//border: 0px;
+			//background: none;
 		}
 	}
 	.MuiIconButton-root.connect-icon {
@@ -1800,6 +1874,22 @@
 			}
 		}
 	}
+	&.contributorPopup-krLevel {
+		.contributor-details-inner {
+			min-width: 470px !important;
+			max-width: 627px !important;
+		}
+		&[x-placement='bottom-end'] {
+			.contributor-details-inner {
+				transform-origin: top right;
+			}
+		}
+		&[x-placement='top-end'] {
+			.contributor-details-inner {
+				transform-origin: bottom right;
+			}
+		}
+	}
 	&.alignment-direct-contributor {
 		background: none !important;
 		box-shadow: none;
@@ -1845,6 +1935,7 @@
 	border: 1px solid $backgroundColor13;
 	@include border-radius(6px);
 	box-shadow: 0px 10px 30px $color9Light2;
+	overflow: hidden;
 }
 
 .overview-dragger {
@@ -1879,7 +1970,7 @@
 	}
 }
 body.alignment-body-class {
-	overflow: hidden;
+	overflow: hidden !important;
 	.okr-tabs {
 		.MuiTab-root {
 			.MuiBadge-anchorOriginTopRightRectangle {

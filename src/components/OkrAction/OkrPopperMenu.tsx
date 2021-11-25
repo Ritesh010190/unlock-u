@@ -726,7 +726,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 											goalType === 'kr' &&
 												!kr.isVirtualLink &&
 												!kr.isParentVirtualLink &&
-												(kr.teamName === '' || kr.isCollaborator) &&
+												// (kr.teamName === '' || kr.isCollaborator) &&  // discussed with Pragya
 												!kr.isContributor && (
 													<MenuItem
 														key={'become-a-contributor'}
@@ -1012,21 +1012,23 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 										  okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT
 										? [
 												((goalType === 'okr' && !okr?.isLastStatusDraft) ||
-													(goalType === 'kr' && !kr?.isLastStatusDraft)) && (
-													<MenuItem
-														key={'req-feedback-okr'}
-														onClick={() => {
-															setAnchorEl(null);
-															setOpenMenu(false);
-															setFeedback({ open: true, reqType: 1, okr, kr, goalType, goalId });
-														}}
-													>
-														<ListItemIcon>
-															<AskFeedbackIcon />
-														</ListItemIcon>
-														<ListItemText primary={t('requestFeedback')} />
-													</MenuItem>
-												),
+													(goalType === 'kr' && !kr?.isLastStatusDraft)) &&
+													((goalType === 'kr' && !kr?.isCollaborator) ||
+														(goalType === 'okr' && !okr?.isCollaborator)) && (
+														<MenuItem
+															key={'req-feedback-okr'}
+															onClick={() => {
+																setAnchorEl(null);
+																setOpenMenu(false);
+																setFeedback({ open: true, reqType: 1, okr, kr, goalType, goalId });
+															}}
+														>
+															<ListItemIcon>
+																<AskFeedbackIcon />
+															</ListItemIcon>
+															<ListItemText primary={t('requestFeedback')} />
+														</MenuItem>
+													),
 												((goalType === 'okr' && okr?.isAnyFeedback) || (goalType === 'kr' && kr.isAnyFeedback)) && (
 													<MenuItem
 														key={'read-feedback-okr'}
@@ -1058,7 +1060,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 														<ListItemText primary={t('requestOnetoOne')} />
 													</MenuItem>
 												),
-												!isLocked && (
+												!isLocked && okr.teamId < 1 && (
 													<MenuItem
 														key={'delete-okr'}
 														onClick={(e: any) => {
@@ -1073,6 +1075,23 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 														<ListItemText primary={t('delete')} />
 													</MenuItem>
 												),
+												!isLocked &&
+													okr.teamId > 0 &&
+													(props.dashboardCurrentTab === 0 || userDetail.employeeId === okr.owner) && (
+														<MenuItem
+															key={'delete-okr'}
+															onClick={(e: any) => {
+																setAnchorEl(null);
+																setOpenMenu(false);
+																handleDeleteOkr(e, okr, kr, type);
+															}}
+														>
+															<ListItemIcon>
+																<DeleteIcon />
+															</ListItemIcon>
+															<ListItemText primary={t('delete')} />
+														</MenuItem>
+													),
 												/* !isLocked && okr.teamId > 0 && userDetail.employeeId === okr.owner && (
 													<MenuItem
 														key={'delete-okr'}
@@ -1140,6 +1159,8 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 					setKRAttrDateError={setKRAttrDateError}
 					goalDetail={goalDetail}
 					objectiveDetail={okr}
+					setCallOut={() => {}}
+					setAnchorElCallouts={() => {}}
 				/>
 			)}
 
@@ -1181,38 +1202,27 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 			)}
 
 			{openAddContributorDrawer && (
-				<OKRDrawer
-					drawerClassName={'okr-right-panel add-contributor-panel'}
-					open={openAddContributorDrawer}
-					transitionDuration={{ enter: 500, exit: 1000 }}
-					headerTitle={t('becomeAContributor')}
-					moreButton={<></>}
-					handleDrawerClose={(event: any) => handleAddContributor(event, 'close')}
-					handleSaveClick={(event: any) => handleAddContributor(event, 'save')}
-					handleCancelClick={(event: any) => handleAddContributor(event, 'close')}
-					hideDefaultButton={true}
+				<BecomeContributor
+					{...props}
+					type={3}
+					becomeAContributor={openAddContributorDrawer}
+					myGoalList={props.myGoalList}
+					krContributorDetailDashboard={krContributorDetailDashboard}
+					setKRContributorDetailDashboard={setKRContributorDetailDashboard}
+					krAttrDateError={krAttrDateError}
+					handleAddContributor={handleAddContributor}
+					onSaveContributorDetailClick={onSaveContributorDetailClick}
+					onSaveBecomeContributorClick={onSaveBecomeContributorClick}
+					getCurrencyIcon={getCurrencyIcon}
+					selectedContributorDetails={selectedContributorDetails}
+					objectiveKRDetails={objectiveKRDetails}
+					t={t}
+					setKRAttrDateError={setKRAttrDateError}
+					defaultKRDateError={defaultKRDateError}
+					okrMasterData={props.okrMasterData}
+					openDrawer={openAddContributorDrawer}
 					loader={loader}
-				>
-					<BecomeContributor
-						{...props}
-						type={3}
-						becomeAContributor={openAddContributorDrawer}
-						myGoalList={props.myGoalList}
-						krContributorDetailDashboard={krContributorDetailDashboard}
-						setKRContributorDetailDashboard={setKRContributorDetailDashboard}
-						krAttrDateError={krAttrDateError}
-						handleAddContributor={handleAddContributor}
-						onSaveContributorDetailClick={onSaveContributorDetailClick}
-						onSaveBecomeContributorClick={onSaveBecomeContributorClick}
-						getCurrencyIcon={getCurrencyIcon}
-						selectedContributorDetails={selectedContributorDetails}
-						objectiveKRDetails={objectiveKRDetails}
-						t={t}
-						setKRAttrDateError={setKRAttrDateError}
-						defaultKRDateError={defaultKRDateError}
-						okrMasterData={props.okrMasterData}
-					/>
-				</OKRDrawer>
+				/>
 			)}
 		</Fragment>
 	);

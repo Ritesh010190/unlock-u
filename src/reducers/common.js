@@ -15,6 +15,9 @@ const INITIAL_STATE = {
 	guidedTour: [],
 	dashboardCurrentTab: 0,
 	isClosedByUser: false,
+	cycleObj: {
+		cycleChangedStatus: true,
+	},
 };
 
 export default function commonReducer(state = INITIAL_STATE, action) {
@@ -61,6 +64,11 @@ export default function commonReducer(state = INITIAL_STATE, action) {
 			return {
 				...state,
 				guidedTour: action.payload,
+			};
+		case actionTypes.CHANGE_CYCLE:
+			return {
+				...state,
+				cycleObj: action.data,
 			};
 		default:
 			return { ...state };

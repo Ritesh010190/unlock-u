@@ -344,10 +344,10 @@ export default function Feedback(props) {
 			requestedTo = [feedbackDetail.employeeId];
 		}
 
-		if (type === 1) {
+		if (type === 1 || type === 2) {
 			const data = {
 				requestId: feedbackDetail.id,
-				requestType: feedbackDetail.typeId,
+				requestType: type === 2 ? type : feedbackDetail.typeId,
 				requestedTo,
 				requestedFrom: userDetail.employeeId,
 				onetoOneRemark: feedbackDetail.message ? feedbackDetail.message : t('thankyouFeedback'),
@@ -405,7 +405,6 @@ export default function Feedback(props) {
 				obj.objectiveId = props.feedbackOnData.feedbackItem.okrId || 0;
 				obj.krId = props.feedbackOnData.feedbackItem.krId || 0;
 			}
-			// console.log('obj', obj)
 			const alignmentMapAction = {
 				actionType: 'VIEW_FEEDBACK',
 				status: 'PENDING',
@@ -559,6 +558,7 @@ export default function Feedback(props) {
 					message={t('requestOnToOneMsg')}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalOpen}
+					objective={objective}
 				/>
 			)}
 			{modalWaringOpen && (

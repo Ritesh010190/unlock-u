@@ -429,6 +429,15 @@
 					}
 				}
 			}
+			&.show-highlighted{
+				.my-obj-listing-inner,
+				ul {
+					background-color: #fff5ef !important;
+				}
+				ul {
+					box-shadow: 0px 10px 30px rgba(41, 41, 41, 0.2)!important;
+				}
+			}
 		}
 		&.orphen-kr-content {
 			.my-obj-listing-inner {
@@ -3379,6 +3388,9 @@ span.text-name {
 				padding: 0.75em 0;
 				.assigned-team{
 					padding: 0.625em 0;
+					padding-bottom:0px;
+					padding-top:0px;
+					
 					.MuiCheckbox-indeterminate{
 						svg{
 							path{
@@ -3411,6 +3423,9 @@ span.text-name {
 				.assigned-team-members{
 					.MuiListItem-root{
 						padding: 0.75em 2em;
+					}
+					.already-aligned-child { 
+						opacity: 0.5;
 					}
 				}
 				.MuiListItem-button{
@@ -3660,6 +3675,9 @@ span.text-name {
 				}
 			}
 		}
+		.matrics-field-seprator{
+			margin: 0 1em;
+		}
 	}
 }
 .contributors-chip{
@@ -3762,5 +3780,24 @@ body .MuiPopover-root{
 .become-contributor-assignment{
 	.kr-btn-group{
 		margin-top:1em;
+	}
+}
+.teams-kr-tag{
+	display:flex;
+	padding-left: 0px!important;
+	.team-avatar{
+		float:left;
+		padding-left: 2px;
+			padding-right: 10px;
+		.MuiAvatar-root{
+		width: 40px!important;
+    height: 40px!important;
+		}
+	}
+}
+.teams-select-all{
+	span{
+	font-weight:500;
+	color:#000;
 	}
 }

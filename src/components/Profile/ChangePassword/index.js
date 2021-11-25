@@ -14,6 +14,7 @@ import { useSnackbar } from 'notistack';
 import AlertDialog from '../../Common/Dialog';
 import { clearLocalStorage, getLocalStorageItem } from '../../../services/StorageService';
 import { LockIcon } from '../../../config/svg/CommonSvg';
+import { AZURE_LOGOUTURI } from '../../../config/constant';
 
 export default function ChangePassword(props) {
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
@@ -117,9 +118,9 @@ export default function ChangePassword(props) {
 				enqueueSnackbar(t('successfullyUpdatedPassword'), { variant: 'success', autoHideDuration: 5000 });
 				props.setProfileOpen(false);
 				/*=== Logout User =====*/
-				await props.logoutAction();
 				clearLocalStorage();
-				window.location.reload();
+				sessionStorage.clear();
+				window.location.href = AZURE_LOGOUTURI;
 			} else {
 				props.setLoader(false);
 				const responseAPI = resp.data.messageList;
