@@ -1,4 +1,4 @@
-import React, { Fragment, useState, useEffect } from 'react';
+import React, { Fragment, useState, useEffect, useRef } from 'react';
 import {
 	Avatar,
 	Box,
@@ -33,6 +33,7 @@ import { OKRDrawer } from '../../../Common/OKRDrawer';
 import KeyboardBackspaceIcon from '@material-ui/icons/KeyboardBackspace';
 import { AvatarGroup } from '@material-ui/lab';
 import { OKRButton } from '../../../Common/OKRButton';
+import { getLocalStorageItem } from '../../../../services/StorageService';
 
 export const ContributorList: React.FC<any> = (props) => {
 	const {
@@ -49,6 +50,16 @@ export const ContributorList: React.FC<any> = (props) => {
 		teamDetails,
 		targetValue,
 		dueCycle,
+		setCallOut,
+		setAnchorElCallouts,
+		initialCallout,
+		showAssignKrDateCallouts,
+		setShowAssignKrDateCallouts,
+		showAssignKrTargetCallouts,
+		setShowAssignKrTargetCallouts,
+		setShowAssignKrTitleCallouts,
+		showAssignKrTitleCallouts,
+		calloutsData,
 	} = props;
 	const [selectedUsersData, setSelectedUsersData] = useState<any[]>([]);
 	const [openTarget, setOpenTarget] = useState<boolean>(false);
@@ -197,13 +208,75 @@ export const ContributorList: React.FC<any> = (props) => {
 			selectedMetricDetail.selectedMetric.metricId !== 4
 		) {
 			selectedUsersData.forEach((userData: any) => {
-				if (userData.targetValue === 0 || userData.targetValue === '') {
+				//if (userData.targetValue === 0 || userData.targetValue === '') {
+				if (userData.targetValue === userData.startValue) {
 					isError = true;
 				}
 			});
 		}
 		setHasError(isError);
 	};
+	//callouts
+	const assignTarget: any = useRef();
+	const inputRefcommonDueDate: any = useRef();
+	const inputRefcommonDueDateOther: any = useRef();
+	const inputRefstartTarget: any = useRef();
+	const inputRefstartTargetOther: any = useRef();
+
+	useEffect(() => {
+		setShowAssignKrTargetCallouts && setShowAssignKrTargetCallouts(false);
+		setAnchorElCallouts && setAnchorElCallouts(null);
+		setCallOut && setCallOut(initialCallout);
+		if (
+			selectedUsersData &&
+			selectedUsersData.length > 0 &&
+			open &&
+			getLocalStorageItem('showCallouts') &&
+			assignTarget.current
+		) {
+			setTimeout(() => {
+				setAnchorElCallouts && setAnchorElCallouts(assignTarget.current);
+				setCallOut && setCallOut(calloutsData[6]);
+			}, 700);
+		} else {
+			setAnchorElCallouts && setAnchorElCallouts(null);
+			setCallOut && setCallOut(initialCallout);
+		}
+	}, [selectedUsersData && selectedUsersData.length > 0]);
+	useEffect(() => {
+		//Callout for prev Assign Kr Title
+		if (showAssignKrTitleCallouts && assignTarget) {
+			setAnchorElCallouts && setAnchorElCallouts(assignTarget.current);
+			setCallOut && setCallOut(calloutsData[6]);
+			setShowAssignKrTargetCallouts(false);
+			//setShowAssignKrTitleCallouts(false);
+		}
+	}, [showAssignKrTitleCallouts]);
+	useEffect(() => {
+		//Callout for Assign Due Date
+		if (showAssignKrDateCallouts && inputRefcommonDueDate && inputRefcommonDueDate.current) {
+			setAnchorElCallouts && setAnchorElCallouts(inputRefcommonDueDate.current);
+			setCallOut && setCallOut(calloutsData[8]);
+			setShowAssignKrTargetCallouts(false);
+		}
+	}, [showAssignKrDateCallouts]);
+	useEffect(() => {
+		//Callout for Assign Target
+		if (showAssignKrTargetCallouts && inputRefstartTarget && inputRefstartTarget.current) {
+			setShowAssignKrDateCallouts(false);
+			setShowAssignKrTitleCallouts(false);
+			setAnchorElCallouts && setAnchorElCallouts(inputRefstartTarget.current);
+			if (selectedMetricDetail.selectedMetric.name === 'NoUnits') {
+				setCallOut && setCallOut({ ...calloutsData[7], text: 'No Unit does not require targets' });
+			} else if (selectedMetricDetail.selectedMetric.name === 'Boolean') {
+				setCallOut && setCallOut({ ...calloutsData[7], text: 'Bullion Unit is simply measured in Y/N' });
+			} else {
+				setCallOut && setCallOut(calloutsData[7]);
+			}
+			//setShowAssignKrTitleCallouts(false);
+		}
+	}, [showAssignKrTargetCallouts]);
+
 	return (
 		<Fragment>
 			{open ? (
@@ -219,7 +292,7 @@ export const ContributorList: React.FC<any> = (props) => {
 						headerPostFix={targetValue === 0 ? '' : { value: targetValue, icon: getCurrencyIconSpan() }}
 						children={
 							<Box className='okr-drawer-content'>
-								<Box className='assign-target-panel'>
+								<Box className='assign-target-panel' {...({ ref: assignTarget } as any)}>
 									<Box className='kr-contributor-listing' onClick={() => {}}>
 										<Box className='kr-contributor-list-head'>
 											<List component='ul'>
@@ -237,7 +310,7 @@ export const ContributorList: React.FC<any> = (props) => {
 
 										<Box className='kr-contributor-list-content'>
 											{selectedUsersData.length > 0 &&
-												selectedUsersData.map((selectedUser: any) => (
+												selectedUsersData.map((selectedUser: any, index: number) => (
 													<Box className='kr-contributor-list-row'>
 														<Box>
 															<List component='ul'>
@@ -301,7 +374,10 @@ export const ContributorList: React.FC<any> = (props) => {
 																		</Box>
 																	</Box>
 																</ListItem>
-																<ListItem className='user-col2'>
+																<ListItem
+																	className='user-col2'
+																	ref={index === 0 ? inputRefstartTarget : inputRefstartTargetOther}
+																>
 																	{selectedMetricDetail.selectedMetric.metricId &&
 																		selectedMetricDetail.selectedMetric.metricId !== 5 &&
 																		selectedMetricDetail.selectedMetric.metricId !== 4 && (
@@ -417,7 +493,10 @@ export const ContributorList: React.FC<any> = (props) => {
 																		selectedMetricDetail.selectedMetric.metricId === 4 &&
 																		selectedMetricDetail.selectedMetric.description}
 																</ListItem>
-																<ListItem className='user-col3'>
+																<ListItem
+																	className='user-col3'
+																	ref={index === 0 ? inputRefcommonDueDate : inputRefcommonDueDateOther}
+																>
 																	<Box className='date-settings'>
 																		<Box className='calender-date'>
 																			{/*getMonthDate(selectedUser.dueDate)*/}
@@ -442,6 +521,8 @@ export const ContributorList: React.FC<any> = (props) => {
 						handleDrawerClose={handleCancel}
 						handleSaveClick={(event: any) => {
 							handleNext(2);
+							setAnchorElCallouts && setAnchorElCallouts(null);
+							setCallOut && setCallOut(initialCallout);
 						}}
 						handleCancelClick={props.handleCancel}
 						hideDefaultButton={false}
@@ -453,6 +534,8 @@ export const ContributorList: React.FC<any> = (props) => {
 								className='backBtn'
 								onClick={() => {
 									handleBack(0);
+									setAnchorElCallouts && setAnchorElCallouts(null);
+									setCallOut && setCallOut(initialCallout);
 								}}
 							>
 								{<KeyboardBackspaceIcon />}
@@ -568,174 +651,10 @@ export const DueDateInput = (props: any) => {
 			handleDateChange={(date: any) => {
 				valueChanged(date, 'dueDate', 'date');
 			}}
+			minDate={new Date(props.data['startDate'] || new Date())}
+			maxDate={new Date(props.data['dueDate'] || new Date())}
 			error={props.data['invalid'] && props.data['invalid']['dueDate'] ? true : false}
 			helperText={props.data['invalid'] && props.data['invalid']['dueDate'] ? props.data['invalid']['dueDate'] : ''}
 		/>
-	);
-};
-
-export const PageFormSection = (props: any) => {
-	const [startDate, setStartDate] = useState('');
-	const [endDate, setEndDate] = useState('');
-	const valueChanged = (value: any, field: any, type: any) => {
-		if (field === 'startDate') {
-			setStartDate(formatDate(value));
-			props.valueChanged(field, type, value, props.data);
-		} else if (field === 'dueDate') {
-			setEndDate(formatDate(value));
-			props.valueChanged(field, type, value, props.data);
-		} else {
-			props.valueChanged(field, type, value, props.data);
-		}
-	};
-	const resetForm = () => {
-		props.resetForm(props.data);
-	};
-	return (
-		<div className='team-expanded-form'>
-			<Box display='flex' justifyContent='space-between'>
-				{props.data.isParent === true ? (
-					<UserAvatarGroup
-						contributorDetails={props.data.children}
-						avatarClassName='contributor-people-img'
-						avatarGroupClassName='contributor-user-avatar'
-					/>
-				) : (
-					<span className='avatar-box'></span>
-				)}
-
-				<span className='disp-flex reset' onClick={resetForm}>
-					Reset
-				</span>
-			</Box>
-
-			<div className='assign-target-title disp-flex'>
-				{props.selectedMetricDetail.selectedMetric.metricId &&
-				props.selectedMetricDetail.selectedMetric.metricId !== 5 &&
-				props.selectedMetricDetail.selectedMetric.metricId !== 4 ? (
-					<span className='assign-title disp-flex'>Assign a Target</span>
-				) : (
-					<span className='assign-title disp-flex'></span>
-				)}
-			</div>
-			<Box className='date-settings'>
-				<DatePicker
-					id={'kr-start-date'}
-					name={''}
-					showLabel={false}
-					value={props.data['startDate'] ? props.data['startDate'] : startDate ? startDate : ''}
-					format='MMM d, yyyy'
-					open={true}
-					disableToolbar={false}
-					module='key-attribute'
-					handleDateChange={(date: any) => {
-						valueChanged(date, 'startDate', 'date');
-					}}
-					error={props.data['invalid'] && props.data['invalid']['startDate'] ? true : false}
-					helperText={
-						props.data['invalid'] && props.data['invalid']['startDate'] ? props.data['invalid']['startDate'] : ''
-					}
-				/>
-				<DatePicker
-					id={'kr-due-date'}
-					name={''}
-					showLabel={true}
-					format='MMM d, yyyy'
-					open={true}
-					disableToolbar={false}
-					value={props.data['dueDate'] ? props.data['dueDate'] : endDate ? endDate : ''}
-					handleDateChange={(date: any) => {
-						valueChanged(date, 'dueDate', 'date');
-					}}
-					error={props.data['invalid'] && props.data['invalid']['dueDate'] ? true : false}
-					helperText={props.data['invalid'] && props.data['invalid']['dueDate'] ? props.data['invalid']['dueDate'] : ''}
-				/>
-			</Box>
-			{props.selectedMetricDetail.selectedMetric.metricId &&
-			props.selectedMetricDetail.selectedMetric.metricId !== 5 &&
-			props.selectedMetricDetail.selectedMetric.metricId !== 4 ? (
-				<Box className='kr-metrics-fileds'>
-					<Box display='flex'>
-						<TextField
-							className='current-value'
-							label={'Current'}
-							placeholder={props.selectedMetricDetail.selectedMetric.metricId === 2 ? '0' : '0'}
-							value={props.data['startValue']}
-							fullWidth
-							onChange={(e) => {
-								valueChanged(e.target.value, 'startValue', 'text');
-							}}
-							inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
-							InputProps={{
-								...(props.selectedMetricDetail.selectedMetric.name !== 'Percentage' && {
-									inputComponent: NumberFormatComponent,
-								}),
-								startAdornment: (
-									<InputAdornment position='start'>
-										{props.selectedMetricDetail.selectedMetric.name === 'Percentage' ? (
-											<PercentageIcon />
-										) : props.selectedMetricDetail.selectedMetric.name === 'Numbers' ? (
-											<NumbersIcon />
-										) : (
-											props.getCurrencyIcon(
-												props.selectedMetricDetail.selectedCurrencyDetail?.name
-													? props.selectedMetricDetail.selectedCurrencyDetail.name
-													: 'Dollar'
-											)
-										)}
-									</InputAdornment>
-								),
-							}}
-							error={props.data['invalid'] && props.data['invalid']['startValue'] ? true : false}
-							helperText={
-								props.data['invalid'] && props.data['invalid']['startValue'] ? props.data['invalid']['startValue'] : ''
-							}
-						/>
-						<Box className='matrics-field-seprator' component='span'>
-							{'/'}
-						</Box>
-						<TextField
-							className='target-value'
-							label={'Target'}
-							placeholder={props.selectedMetricDetail.selectedMetric.metricId === 2 ? '0' : '0'}
-							value={props.data['targetValue']}
-							fullWidth
-							onChange={(e) => {
-								valueChanged(e.target.value, 'targetValue', 'text');
-							}}
-							inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
-							InputProps={{
-								...(props.selectedMetricDetail.selectedMetric.name !== 'Percentage' && {
-									inputComponent: NumberFormatComponent,
-								}),
-								startAdornment: (
-									<InputAdornment position='start'>
-										{props.selectedMetricDetail.selectedMetric.name === 'Percentage' ? (
-											<PercentageIcon />
-										) : props.selectedMetricDetail.selectedMetric.name === 'Numbers' ? (
-											<NumbersIcon />
-										) : (
-											props.getCurrencyIcon(
-												props.selectedMetricDetail.selectedCurrencyDetail?.name
-													? props.selectedMetricDetail.selectedCurrencyDetail.name
-													: 'Dollar'
-											)
-										)}
-									</InputAdornment>
-								),
-							}}
-							error={props.data['invalid'] && props.data['invalid']['targetValue'] ? true : false}
-							helperText={
-								props.data['invalid'] && props.data['invalid']['targetValue']
-									? props.data['invalid']['targetValue']
-									: ''
-							}
-						/>
-					</Box>
-				</Box>
-			) : (
-				''
-			)}
-		</div>
 	);
 };

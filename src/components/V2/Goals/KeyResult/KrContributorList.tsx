@@ -1,4 +1,4 @@
-import React, { Fragment, useEffect, useState } from 'react';
+import React, { Fragment, useEffect, useRef, useState } from 'react';
 import {
 	Box,
 	List,
@@ -14,7 +14,7 @@ import {
 	MenuItem,
 } from '@material-ui/core';
 import { OKRButton } from '../../../Common/OKRButton';
-import { DeleteIcon, EditIcon, ExternalContributorIcon, KebabIcon } from '../../../../config/svg/CommonSvg';
+import { DeleteIcon, EditIcon, ExternalContributorIcon, KebabIcon, SortIcon } from '../../../../config/svg/CommonSvg';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
 import {
 	abbreviateNumber,
@@ -29,6 +29,7 @@ import {
 import { NumbersIcon, PercentageIcon } from '../../../../config/svg/MyGoalSvg';
 import { NumberFormatComponent } from '../../../Common/NumberFormat';
 import { OKRPopper } from '../../../Common/OKRPopper';
+import { getLocalStorageItem } from '../../../../services/StorageService';
 
 export const KrContributorList: React.FC<any> = (props) => {
 	const {
@@ -44,6 +45,13 @@ export const KrContributorList: React.FC<any> = (props) => {
 		onEditContributor,
 		goalTypeId,
 		dueCycle,
+		sortContributorsList,
+		sortingColumn,
+		sortOrder,
+		setCallOut,
+		setAnchorElCallouts,
+		initialCallout,
+		calloutsData,
 	} = props;
 	const [expandContributor, setExpandContributor] = useState<any>(null);
 	const [addAnchorEl, setAddAnchorEl] = useState<HTMLElement | null>(null);
@@ -274,26 +282,63 @@ export const KrContributorList: React.FC<any> = (props) => {
 		}
 		setFilteredConList(getFilteredList);
 	};
-
+	//callouts
+	const refcontributorList: any = useRef();
+	useEffect(() => {
+		if (
+			filteredConList &&
+			filteredConList.length &&
+			getLocalStorageItem('showCallouts') &&
+			refcontributorList.current
+		) {
+			setTimeout(() => {
+				setAnchorElCallouts && setAnchorElCallouts(refcontributorList.current);
+				setCallOut && setCallOut(calloutsData[9]);
+			}, 800);
+		} else {
+			setAnchorElCallouts && setAnchorElCallouts(null);
+			setCallOut && setCallOut(initialCallout);
+		}
+	}, [filteredConList]);
 	return (
-		<Box className='contributors-list-panel'>
+		<Box className='contributors-list-panel' {...({ ref: refcontributorList } as any)}>
 			{filteredConList && filteredConList.length ? (
 				<Box className='kr-contributor-listing' onClick={() => {}}>
 					<Box className='kr-contributor-list-head'>
 						<List component='ul' disablePadding>
 							<ListItem className='user-col1'>
-								<Typography variant='body2'>
-									<span className='sortable-label'>{t('nameLabel')}</span>
+								<Typography
+									variant='body2'
+									className={sortingColumn === 'firstName' ? `sortTitle ${sortOrder}` : 'sortTitle asc'}
+									onClick={(e) => sortContributorsList(e, 'firstName')}
+								>
+									<span className='sortable-label'>
+										<span className='txt-wrap'>{t('nameLabel')}</span> <SortIcon />
+									</span>
 								</Typography>
 							</ListItem>
 							<ListItem className='user-col2'>
-								<Typography variant='body2'>
-									<span className='sortable-label'>{t('startTarget')}</span>
+								<Typography
+									variant='body2'
+									className={sortingColumn === 'targetValue' ? `sortTitle ${sortOrder}` : 'sortTitle asc'}
+									onClick={(e) => sortContributorsList(e, 'targetValue')}
+								>
+									<span className='sortable-label'>
+										<span className='txt-wrap'>{t('startTarget')}</span>
+										<SortIcon />
+									</span>
 								</Typography>
 							</ListItem>
 							<ListItem className='user-col3'>
-								<Typography variant='body2'>
-									<span className='sortable-label'>{t('commonDueDate')}</span>
+								<Typography
+									variant='body2'
+									className={sortingColumn === 'dueDate' ? `sortTitle ${sortOrder}` : 'sortTitle asc'}
+									onClick={(e) => sortContributorsList(e, 'dueDate')}
+								>
+									<span className='sortable-label'>
+										<span className='txt-wrap'>{t('commonDueDate')}</span>
+										<SortIcon />
+									</span>
 								</Typography>
 							</ListItem>
 							<ListItem className='user-col4'>

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { Fragment, useState } from 'react';
 import { Avatar, Box } from '@material-ui/core';
 import { AddIconSvg, ProfileIcon } from '../../config/svg/CommonSvg';
 import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../config/utils';
@@ -43,7 +43,11 @@ interface UserAvatarGroupProps {
 	hideLinks?: boolean;
 	doNotAllowUserSelection?: boolean;
 	showTeamDetails?: boolean;
+	isCoach?: boolean;
 	t?: (event: any) => void;
+	showTarget?: any;
+	popoverNoModifiers?: any;
+	actionLevel?: any;
 }
 
 export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
@@ -72,6 +76,10 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 		doNotAllowUserSelection,
 		showTeamDetails,
 		t,
+		isCoach,
+		showTarget,
+		popoverNoModifiers,
+		actionLevel,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -104,7 +112,6 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 			onEditHeaderclick(e);
 		}
 	};
-
 	return (
 		<Box className='contributors'>
 			<Box
@@ -133,41 +140,64 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 							})}
 						</Avatar>
 					))}
-				{contributorDetails && contributorDetails.length ? (
-					<AvatarGroup max={max || 10} className='contributor-list'>
-						{contributorDetails.map(
-							(item: ContributorDetailsProps) =>
-								item &&
-								!item.isSource &&
-								(item.employeeId || item.teamId) &&
-								(item.imagePath || item.image ? (
-									<Avatar
-										className={`${contributorDetails.length <= 3 ? 'removeBlue' : avatarClassName}`}
-										key={`user-icon-${item.employeeId}`}
-										alt={`${item.firstName} ${item.lastName}`}
-										src={item.imagePath || item.image || ''}
-									/>
-								) : (
-									<Avatar
-										className={`${contributorDetails.length <= 3 ? 'removeBlue' : avatarClassName}`}
-										key={`user-icon-${item.employeeId}`}
-									>
-										{getUserName({
-											firstName: item.firstName || '',
-											lastName: item.lastName || '',
-											fullName: item.fullName || '',
-										})}
-									</Avatar>
-								))
-						)}
-					</AvatarGroup>
-				) : (
-					!loginUserAvatar &&
-					showLoginUserAvatar && (
-						<Avatar className='avatar-default'>
-							<ProfileIcon />
+				{Boolean(isCoach) &&
+					contributorDetails &&
+					contributorDetails.length &&
+					(contributorDetails[0].imagePath || contributorDetails[0].image ? (
+						<Avatar
+							className='contributor-owner'
+							key={`user-icon-${contributorDetails[0].employeeId}`}
+							alt={`${contributorDetails[0].firstName} ${contributorDetails[0].lastName}`}
+							src={contributorDetails[0].imagePath || contributorDetails[0].image || ''}
+						/>
+					) : (
+						<Avatar className='contributor-owner' key={`user-icon-${contributorDetails[0].employeeId}`}>
+							{getUserName({
+								firstName: contributorDetails[0].firstName || '',
+								lastName: contributorDetails[0].lastName || '',
+								fullName: contributorDetails[0].fullName || '',
+							})}
 						</Avatar>
-					)
+					))}
+				{!isCoach && (
+					<Fragment>
+						{contributorDetails && contributorDetails.length ? (
+							<AvatarGroup max={max || 10} className='contributor-list'>
+								{contributorDetails.map(
+									(item: ContributorDetailsProps) =>
+										item &&
+										!item.isSource &&
+										(item.employeeId || item.teamId) &&
+										(item.imagePath || item.image ? (
+											<Avatar
+												className={`${contributorDetails.length <= 3 ? 'removeBlue' : avatarClassName}`}
+												key={`user-icon-${item.employeeId}`}
+												alt={`${item.firstName} ${item.lastName}`}
+												src={item.imagePath || item.image || ''}
+											/>
+										) : (
+											<Avatar
+												className={`${contributorDetails.length <= 3 ? 'removeBlue' : avatarClassName}`}
+												key={`user-icon-${item.employeeId}`}
+											>
+												{getUserName({
+													firstName: item.firstName || '',
+													lastName: item.lastName || '',
+													fullName: item.fullName || '',
+												})}
+											</Avatar>
+										))
+								)}
+							</AvatarGroup>
+						) : (
+							!loginUserAvatar &&
+							showLoginUserAvatar && (
+								<Avatar className='avatar-default'>
+									<ProfileIcon />
+								</Avatar>
+							)
+						)}
+					</Fragment>
 				)}
 				{contributorDetailsType && (
 					<ContributorsListPopover
@@ -191,6 +221,9 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 						hideLinks={hideLinks}
 						doNotAllowUserSelection={doNotAllowUserSelection}
 						showTeamDetails={showTeamDetails}
+						showTarget={showTarget ? true : false}
+						popoverNoModifiers={popoverNoModifiers ? true : false}
+						actionLevel={actionLevel}
 					/>
 				)}
 			</Box>

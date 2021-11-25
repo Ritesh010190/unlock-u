@@ -28,3 +28,6 @@ export const GuideTour = `${BaseUrl}/guidedtour/api/GuidedTour`;
 
 /**Onboarding */
 export const Onboarding = `${BaseUrl}/guidedtour/api/OnBoarding`;
+
+/**Okrtrail */
+export const OkrTrial = `${BaseUrl}/okrtrial`;

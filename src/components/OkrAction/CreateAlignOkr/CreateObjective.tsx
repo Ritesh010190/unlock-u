@@ -547,6 +547,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 			setIsGoalCreated(false);
 		}
 		removeLocalStorageItem('showCallouts');
+		props.updateCalloutPanel('');
 		setIsTabChanged(false);
 	};
 
@@ -559,13 +560,6 @@ export const CreateObjective: React.FC<any> = (props) => {
 				setOpenDrawer(false);
 				setGoalsAttribute({});
 			} else if (modalProps.type === 'Goal') {
-				/*setObjectiveDetail({
-					...goalDetailObject,
-					myGoalsDetails: [{ ...keyDetailObject }],
-				});
-				showAddGoalForm(false);
-				Boolean(isGoalCreated) && fetchDashboardList();
-				setIsGoalCreated(false);*/
 				if (autoSaveData) {
 					const { myGoalsDetails } = objectiveDetail;
 					const updatedDetail =
@@ -733,6 +727,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 			if (response === 'success') {
 				if (type !== 4) {
 					removeLocalStorageItem('showCallouts');
+					props.updateCalloutPanel('');
 				}
 
 				setShowKr(false);

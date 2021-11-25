@@ -49,8 +49,12 @@ export default function Header(props) {
 	const { t } = useTranslation();
 
 	useEffect(() => {
-		if (listOkrSuccess === 'success' && listOkrResult.toShowGuidedTour) {
-			showGuidedTour(true);
+		if (listOkrSuccess === 'success') {
+			props.getGuidedTourActivity().then((res) => {
+				if (res.data.entity.toShowGuidedTour) {
+					showGuidedTour(true);
+				}
+			});
 		}
 	}, [listOkrResult]);
 
@@ -59,10 +63,12 @@ export default function Header(props) {
 		//==== save redirect Url before clearing storage
 
 		let redirectUrl = getLocalStorageItem('redirectUrl');
+		let otherCycleObjective = getLocalStorageItem('otherCycleObjective');
 		let empId = getLocalStorageItem('empId');
 		clearLocalStorage();
 		if (redirectUrl) {
 			setLocalStorageItem('redirectUrl', redirectUrl);
+			setLocalStorageItem('otherCycleObjective', otherCycleObjective);
 		}
 		if (empId) {
 			setLocalStorageItem('empId', empId);

@@ -48,10 +48,17 @@ import {
 	changeOwnerData,
 	getRecentContributordDetail,
 	virtualAlignment,
+	getArchiveDetail,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
-import { addAlignmentFilter } from '../../action/alignment';
-import { getOnboarding, updateOnboarding, updateOnboardingCount, getOnboardingCount } from '../../action/onboarding';
+import { addAlignmentFilter, updateObjetciveDueDate } from '../../action/alignment';
+import {
+	getOnboarding,
+	updateOnboarding,
+	updateOnboardingCount,
+	getOnboardingCount,
+	updateCalloutPanel,
+} from '../../action/onboarding';
 import { Goals } from '../../components/V2/Goals';
 
 import { searchEmployee, globalSearchAPIWithTeam, searchTeamEmpAPI } from '../../action/search';
@@ -65,6 +72,7 @@ import {
 	getUserById,
 	showGuidedTour,
 	getGuidedTourData,
+	getGuidedTourActivity,
 	currentDashboardTab,
 	userClosedGuidedTour,
 } from '../../action/common';
@@ -141,7 +149,11 @@ const mapStateToProps = (state) => {
 		onboardingStatus: state.onboardingReducer.onboardingStatus,
 		onboardingResult: state.onboardingReducer.onboardingResult,
 		onboardingCount: state.onboardingReducer.onboardingCount,
+		activeOnboardingPanel: state.onboardingReducer.activeOnboardingPanel,
 		dashboardCurrentTab: state.commonReducer.dashboardCurrentTab,
+		cycleDetailsAction: state.commonReducer.cycleObj,
+		archiveList: state.okrReducer.archiveList,
+		archiveListStatus: state.okrReducer.archiveListStatus,
 	};
 };
 
@@ -224,12 +236,16 @@ const mapDispatchToProps = (dispatch) =>
 			virtualAlignment,
 			showGuidedTour,
 			getGuidedTourData,
+			getGuidedTourActivity,
 			currentDashboardTab,
 			userClosedGuidedTour,
 			getOnboarding,
 			updateOnboarding,
 			updateOnboardingCount,
 			getOnboardingCount,
+			updateObjetciveDueDate,
+			getArchiveDetail,
+			updateCalloutPanel,
 		},
 		dispatch
 	);

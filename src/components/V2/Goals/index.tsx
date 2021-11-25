@@ -1,17 +1,5 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import {
-	Box,
-	Slide,
-	Dialog,
-	DialogContent,
-	DialogContentText,
-	Typography,
-	Select,
-	MenuItem,
-	FormControl,
-	InputLabel,
-	OutlinedInput,
-} from '@material-ui/core';
+import { Box, Slide, Dialog, DialogContent, DialogContentText, Typography } from '@material-ui/core';
 import { PageHeader } from '../PageHeader';
 import { OkrListing } from '../Goals/OkrListing';
 import { useTranslation } from 'react-i18next';
@@ -31,8 +19,6 @@ import { Enums } from '../../../config/enums';
 import './style.scss';
 import { CancelIcon } from '../../../config/svg/Action';
 import { OKRButton } from '../../Common/OKRButton';
-import Joyride, { CallBackProps, STATUS, ACTIONS, EVENTS, Step, StoreHelpers } from 'react-joyride';
-import ReactJoyride from 'react-joyride';
 import GuidedTour from '../../Common/GuidedTour';
 
 export const Goals: React.FC<any> = (props) => {
@@ -74,6 +60,7 @@ export const Goals: React.FC<any> = (props) => {
 	const [openDialog, setOpenDialog] = useState<boolean>(false);
 	const [alreadyShown, setAlreadyShown] = useState<boolean>(false);
 	const [highlightGoalId, setHighlightGoalId] = useState<Number>(0);
+	const [highlightKR, setHighlightKR] = useState<Number>(0);
 	const [isTeamTabVisible, setIsTeamTabVisible] = useState<boolean>(false);
 
 	const year = getLocalStorageItem('currentYear') || null;
@@ -147,11 +134,12 @@ export const Goals: React.FC<any> = (props) => {
 		}
 
 		removeLocalStorageItem('showCallouts');
-		props.getOnboardingCount();
+		props.updateCalloutPanel('');
 		// props.updateOnboardingCount({
 		// 	skipCount: 0,
 		// 	readyCount: 0,
 		// });
+		props.getOnboardingCount();
 		props.getOkrMasterData();
 		props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
 		fetchOkr(true);
@@ -164,9 +152,10 @@ export const Goals: React.FC<any> = (props) => {
 	}, [cycleId, selectedYear, props.location]);
 
 	useEffect(() => {
+		const goalListUpdated = updateExpandOption(false);
+		setMyGoalList(goalListUpdated);
 		if (props.listOkrSuccess === 'success') {
 			if (props.listOkrResult) {
-				const goalListUpdated = updateExpandOption(false);
 				setMyGoalList(goalListUpdated);
 				updateCheckedOption(false);
 				setDashboardDetails(props.listOkrResult);
@@ -181,7 +170,12 @@ export const Goals: React.FC<any> = (props) => {
 
 				//==== check is highlightGoal is set and goal is exits in the list
 				let highlightGoalId: any = getLocalStorageItem('highlightGoal');
+				let highlightKR: any = getLocalStorageItem('goalType');
 				if (getLocalStorageItem('highlightGoal')) {
+					if (getLocalStorageItem('goalType')) {
+						highlightKR = parseInt(highlightKR);
+						setHighlightKR(highlightKR);
+					}
 					highlightGoalId = parseInt(highlightGoalId);
 					setHighlightGoalId(highlightGoalId);
 
@@ -196,12 +190,15 @@ export const Goals: React.FC<any> = (props) => {
 						setTimeout(() => {
 							removeLocalStorageItem('highlightGoal');
 							removeLocalStorageItem('goalType');
+							removeLocalStorageItem('highlightGoalKey');
 						}, 20000);
 					} else {
 						setTimeout(() => {
 							setHighlightGoalId(0);
+							setHighlightKR(0);
 							removeLocalStorageItem('highlightGoal');
 							removeLocalStorageItem('goalType');
+							removeLocalStorageItem('highlightGoalKey');
 						}, 7000);
 					}
 				}
@@ -396,16 +393,35 @@ export const Goals: React.FC<any> = (props) => {
 			return item;
 		});
 	};
+
+	const fetchArchiveList = () => {
+		setArchiveMyGoalList([]);
+		const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
+		props.getArchiveDetail(data);
+	};
+
+	useEffect(() => {
+		if (showArchiveList && props.listOkrSuccess === 'success') {
+			fetchArchiveList();
+		}
+	}, [showArchiveList, props.listOkrSuccess]);
+
+	useEffect(() => {
+		if (props.archiveList?.myGoalOkrResponses?.length) {
+			const objective = getLocalStorageItem('currentKey');
+			setArchiveMyGoalList(getUpdatedMainList(props.archiveList.myGoalOkrResponses, objective, false));
+		}
+	}, [props.archiveList]);
+
 	const updateExpandOption = (isExpand: boolean) => {
 		const objective = getLocalStorageItem('currentKey');
 		removeLocalStorageItem('currentKey');
 		const allListData = (props.listOkrResult.myGoalOkrResponses && clone(props.listOkrResult.myGoalOkrResponses)) || [];
-		const allArchiveData = clone(allListData).filter((data: any) => data.goalStatusId === Enums.GOAL_STATUS_ARCHIVE);
-		setArchiveMyGoalList(getUpdatedMainList(allArchiveData, objective, isExpand));
+		// const allArchiveData = clone(allListData).filter((data: any) => data.goalStatusId === Enums.GOAL_STATUS_ARCHIVE);
+		// setArchiveMyGoalList(getUpdatedMainList(allArchiveData, objective, isExpand));
 		const allObjectiveData = clone(allListData).filter((data: any) => data.goalStatusId !== Enums.GOAL_STATUS_ARCHIVE);
 		let goalList = getUpdatedMainList(allObjectiveData, objective, isExpand);
 		setOriginalGoalList(goalList);
-
 		return goalList;
 	};
 
@@ -758,7 +774,7 @@ export const Goals: React.FC<any> = (props) => {
 			});
 			setMyGoalList(isFilter === 0 ? originalGoalList : filteredArray);
 		}
-	}, [cardDashboard]);
+	}, [cardDashboard, originalGoalList]);
 
 	return (
 		<Fragment>
@@ -830,6 +846,7 @@ export const Goals: React.FC<any> = (props) => {
 						maxObjectiveId={maxObjectiveId}
 						highlightGoalId={highlightGoalId}
 						setHighlightGoalId={setHighlightGoalId}
+						highlightKR={highlightKR}
 						setIsGoalCreated={setIsGoalCreated}
 						saveAndEditObjectiveAndKr={saveAndEditObjectiveAndKr}
 						setFormSubmit={setFormSubmit}

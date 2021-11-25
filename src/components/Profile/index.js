@@ -9,6 +9,8 @@ import LinearLoader from '../Common/Loader';
 import AlertDialog from '../Common/Dialog';
 import { ImageEditor } from './ImageEditor';
 import { isModulePermission } from '../../config/utils';
+import { getLocalStorageItem } from '../../services/StorageService';
+import { AZURE_Created_domains } from '../../config/constant';
 
 export default function Profile(props) {
 	const { open, setProfileOpen, userData } = props;
@@ -19,6 +21,7 @@ export default function Profile(props) {
 	const [modalProps, setModalProps] = useState({ open: false, type: '', message: '', module: '' });
 	const [isImageEditor, setIsImageEditor] = useState(false);
 	const { t } = useTranslation();
+	const [isChangePwdVisible, setChangePwdVisible] = useState(false);
 
 	const handleCloseModal = (e, type) => {
 		e.preventDefault();
@@ -30,6 +33,7 @@ export default function Profile(props) {
 	};
 
 	useEffect(() => {
+		isChangePasswordEnable();
 		setLoader(true);
 		props.getProfile('').then((response) => {
 			if (response && response.data && response.data.entity) {
@@ -56,6 +60,19 @@ export default function Profile(props) {
 
 	const showImageEditor = (event, open) => {
 		setIsImageEditor(open);
+	};
+
+	const isChangePasswordEnable = () => {
+		const userDetailsString = getLocalStorageItem('userDetail');
+		if (userDetailsString) {
+			var userDetail = JSON.parse(userDetailsString);
+			var domain = userDetail.emailId.substring(userDetail.emailId.lastIndexOf('@') + 1);
+			AZURE_Created_domains.filter((string) => {
+				if (string.toLowerCase().includes(domain)) {
+					setChangePwdVisible(true);
+				}
+			});
+		}
 	};
 
 	return (
@@ -100,6 +117,9 @@ export default function Profile(props) {
 									{isModulePermission(6, 'Profile', 'Edit Profile') && (
 										<Tab key={'ChangePassword'} label={t('changePassword')} />
 									)}
+									{/* {isModulePermission(6, 'Profile', 'Edit Profile') && isChangePwdVisible && (
+										<Tab key={'ChangePassword'} label={t('changePassword')} />
+									)} */}
 								</Tabs>
 							</div>
 							<div className='okr-drawer-content' id='custom-scroll'>
