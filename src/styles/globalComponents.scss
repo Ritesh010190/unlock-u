@@ -2210,9 +2210,9 @@
 }
 .guideme-home {
 	.tour-band {
-		display: none;
+		display: block;
 		&#guide-tour-nolocked {
-			display: block;
+			//display: block;
 		}
 	}
 	&.guide-me-check {
