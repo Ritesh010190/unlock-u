@@ -180,3 +180,13 @@
 		"not op_mini all"
 	]
 }
+{
+  "name": "node",
+  "version": "0.0.1",
+  "dependencies" : {
+    "newrelic" : "*"
+  },
+  "engine": {
+    "node": "10.18"
+  }
+}
