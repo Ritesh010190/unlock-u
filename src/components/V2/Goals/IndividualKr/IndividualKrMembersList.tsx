@@ -5,7 +5,7 @@ import _ from 'lodash';
 import { OKRDrawer } from '../../../Common/OKRDrawer';
 import GlobalSearch from '../../../Common/GlobalSearch';
 import { useSnackbar } from 'notistack';
-import { getLocalStorageItem } from '../../../../services/StorageService';
+import { getLocalStorageItem, removeLocalStorageItem } from '../../../../services/StorageService';
 import noColleaguesImg from '../../../../images/search-no-colleagues.svg';
 import { AnimatedIcon } from '../../../Common/AnimatedIcon';
 
@@ -216,13 +216,27 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 					</Box>
 				}
 				moreButton={false}
-				handleDrawerClose={handleCancel}
+				handleDrawerClose={(e: any) => {
+					handleCancel(e);
+					// removeLocalStorageItem('showCallouts');
+					props.updateCalloutPanel && props.updateCalloutPanel('');
+					setTimeout(() => {
+						props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
+					}, 500);
+				}}
 				handleSaveClick={(event: any) => {
 					if (completeOrgData && completeOrgData.length > 0) {
 						handleNext(1);
 					}
 				}}
-				handleCancelClick={handleCancel}
+				handleCancelClick={(e: any) => {
+					handleCancel(e);
+					// removeLocalStorageItem('showCallouts');
+					props.updateCalloutPanel && props.updateCalloutPanel('');
+					setTimeout(() => {
+						props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
+					}, 500);
+				}}
 				hideDefaultButton={false}
 				isSaveButtonDisabled={!(completeOrgData && completeOrgData.length > 0 && selectedTeamIds.length > 0)}
 				saveButtonText={'Next'}

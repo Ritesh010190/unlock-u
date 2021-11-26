@@ -18,7 +18,7 @@ const getTourBand = (props: any, t: any) => {
 	const cycleId = getLocalStorageItem('cycleId') || 0;
 	return (
 		<ThemeProvider theme={theme}>
-			{currentCycleId === cycleId && !props.listOkrResult.isLocked && props.listOkrResult.okrCount < 5 ? (
+			{currentCycleId === cycleId && !props.listOkrResult.isLocked ? (
 				<Box
 					className={`tour-band ${
 						props.openTourBand ? 'active-band' : props.openTourBandText ? 'openTourBandText' : ''

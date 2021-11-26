@@ -1191,8 +1191,6 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					isCancel={false}
 				/>
 			)}
-			{console.log('showCallouts', showCallouts)}
-			{console.log(callOut)}
 			{showCallouts && (
 				<CallOutTooltip
 					open={callOut.open}
