@@ -1,6 +1,6 @@
 /* eslint-disable react/react-in-jsx-scope */
 import React from 'react';
-import { HayHandIcon } from './svg/CommonSvg';
+import { DefaultIcon, HayHandIcon } from './svg/CommonSvg';
 
 export const APP_ID = 3;
 export const REQUEST_TYPE_OKR = 1;
@@ -96,7 +96,7 @@ export const defaultCalloutProps = {
 	prev: false,
 	next: false,
 	done: false,
-	tooltipIcon: React.Fragment,
+	tooltipIcon: <DefaultIcon />,
 };
 
 export const calloutsDataForOKR = [
@@ -110,7 +110,7 @@ export const calloutsDataForOKR = [
 		prev: false,
 		next: true,
 		done: false,
-		tooltipIcon: React.Fragment,
+		tooltipIcon: <DefaultIcon />,
 	},
 	{
 		open: true,
@@ -122,7 +122,7 @@ export const calloutsDataForOKR = [
 		prev: true,
 		next: true,
 		done: false,
-		tooltipIcon: React.Fragment,
+		tooltipIcon: <DefaultIcon />,
 	},
 	{
 		open: true,
@@ -134,7 +134,7 @@ export const calloutsDataForOKR = [
 		prev: true,
 		next: true,
 		done: false,
-		tooltipIcon: React.Fragment,
+		tooltipIcon: <DefaultIcon />,
 	},
 	{
 		open: true,
@@ -146,7 +146,7 @@ export const calloutsDataForOKR = [
 		prev: true,
 		next: false,
 		done: true,
-		tooltipIcon: React.Fragment,
+		tooltipIcon: <DefaultIcon />,
 	},
 	{
 		open: true,
@@ -184,7 +184,7 @@ export const calloutsDataForKeyResult = [
 		prev: false,
 		next: true,
 		done: false,
-		tooltipIcon: React.Fragment,
+		tooltipIcon: <DefaultIcon />,
 	},
 	{
 		open: true,
@@ -196,7 +196,7 @@ export const calloutsDataForKeyResult = [
 		prev: true,
 		next: true,
 		done: false,
-		tooltipIcon: React.Fragment,
+		tooltipIcon: <DefaultIcon />,
 	},
 	{
 		open: true,
@@ -208,7 +208,7 @@ export const calloutsDataForKeyResult = [
 		prev: true,
 		next: true,
 		done: false,
-		tooltipIcon: React.Fragment,
+		tooltipIcon: <DefaultIcon />,
 	},
 	{
 		open: true,
@@ -220,7 +220,7 @@ export const calloutsDataForKeyResult = [
 		prev: true,
 		next: true,
 		done: false,
-		tooltipIcon: React.Fragment,
+		tooltipIcon: <DefaultIcon />,
 	},
 	{
 		open: true,
@@ -232,7 +232,7 @@ export const calloutsDataForKeyResult = [
 		prev: true,
 		next: false,
 		done: true,
-		tooltipIcon: React.Fragment,
+		tooltipIcon: <DefaultIcon />,
 	},
 	{
 		open: true,
@@ -244,7 +244,7 @@ export const calloutsDataForKeyResult = [
 		prev: false,
 		next: false,
 		done: true,
-		tooltipIcon: React.Fragment,
+		tooltipIcon: <DefaultIcon />,
 	},
 	{
 		open: true,
@@ -256,7 +256,7 @@ export const calloutsDataForKeyResult = [
 		prev: false,
 		next: true,
 		done: false,
-		tooltipIcon: React.Fragment,
+		tooltipIcon: <DefaultIcon />,
 	},
 	{
 		open: true,
@@ -268,7 +268,7 @@ export const calloutsDataForKeyResult = [
 		prev: true,
 		next: true,
 		done: false,
-		tooltipIcon: React.Fragment,
+		tooltipIcon: <DefaultIcon />,
 	},
 	{
 		open: true,
@@ -280,7 +280,7 @@ export const calloutsDataForKeyResult = [
 		prev: true,
 		next: false,
 		done: true,
-		tooltipIcon: React.Fragment,
+		tooltipIcon: <DefaultIcon />,
 	},
 	{
 		open: true,
@@ -292,7 +292,7 @@ export const calloutsDataForKeyResult = [
 		prev: false,
 		next: false,
 		done: true,
-		tooltipIcon: React.Fragment,
+		tooltipIcon: <DefaultIcon />,
 	},
 	{
 		open: true,
@@ -304,7 +304,7 @@ export const calloutsDataForKeyResult = [
 		prev: false,
 		next: false,
 		done: true,
-		tooltipIcon: React.Fragment,
+		tooltipIcon: <DefaultIcon />,
 	},
 	{
 		open: true,
@@ -316,7 +316,7 @@ export const calloutsDataForKeyResult = [
 		prev: false,
 		next: false,
 		done: true,
-		tooltipIcon: React.Fragment,
+		tooltipIcon: <DefaultIcon />,
 	},
 ];
 
@@ -331,7 +331,7 @@ export const calloutsDataForObjective = [
 		prev: false,
 		next: true,
 		done: false,
-		tooltipIcon: React.Fragment,
+		tooltipIcon: <DefaultIcon />,
 	},
 	{
 		open: true,
@@ -343,7 +343,7 @@ export const calloutsDataForObjective = [
 		prev: true,
 		next: true,
 		done: false,
-		tooltipIcon: React.Fragment,
+		tooltipIcon: <DefaultIcon />,
 	},
 	{
 		open: true,
@@ -355,7 +355,7 @@ export const calloutsDataForObjective = [
 		prev: true,
 		next: true,
 		done: false,
-		tooltipIcon: React.Fragment,
+		tooltipIcon: <DefaultIcon />,
 	},
 	{
 		open: true,
@@ -367,7 +367,7 @@ export const calloutsDataForObjective = [
 		prev: true,
 		next: true,
 		done: false,
-		tooltipIcon: React.Fragment,
+		tooltipIcon: <DefaultIcon />,
 	},
 	{
 		open: true,
@@ -379,7 +379,7 @@ export const calloutsDataForObjective = [
 		prev: true,
 		next: true,
 		done: false,
-		tooltipIcon: React.Fragment,
+		tooltipIcon: <DefaultIcon />,
 	},
 	{
 		open: true,
@@ -391,6 +391,6 @@ export const calloutsDataForObjective = [
 		prev: true,
 		next: true,
 		done: false,
-		tooltipIcon: React.Fragment,
+		tooltipIcon: <DefaultIcon />,
 	},
 ];

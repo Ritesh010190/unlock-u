@@ -8,6 +8,7 @@ import { CallOutTooltip } from '../OkrAction/CallOutTooltip';
 import { useTranslation } from 'react-i18next';
 import { getLocalStorageItem } from '../../services/StorageService';
 import { defaultCalloutProps } from '../../config/constant';
+import { DefaultIcon } from '../../config/svg/CommonSvg';
 
 interface TransitionDurationProps {
 	enter?: number;
@@ -95,7 +96,7 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 				prev: true,
 				next: false,
 				done: true,
-				tooltipIcon: React.Fragment,
+				tooltipIcon: <DefaultIcon />,
 			});
 		} else {
 			setAnchorElCallouts(null);
