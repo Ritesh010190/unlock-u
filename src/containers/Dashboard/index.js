@@ -50,6 +50,7 @@ import {
 	virtualAlignment,
 	getArchiveDetail,
 	getDashboardProgress,
+	getTeamsOkrProgress,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import { addAlignmentFilter, updateObjetciveDueDate } from '../../action/alignment';
@@ -158,6 +159,9 @@ const mapStateToProps = (state) => {
 
 		dashboardProgressStatus: state.okrReducer.dashboardProgressStatus,
 		dashboardProgressData: state.okrReducer.dashboardProgressData,
+
+		teamsOkrProgressStatus: state.okrReducer.teamsOkrProgressStatus,
+		teamsOkrProgressData: state.okrReducer.teamsOkrProgressData,
 	};
 };
 
@@ -251,6 +255,7 @@ const mapDispatchToProps = (dispatch) =>
 			getArchiveDetail,
 			updateCalloutPanel,
 			getDashboardProgress,
+			getTeamsOkrProgress,
 		},
 		dispatch
 	);

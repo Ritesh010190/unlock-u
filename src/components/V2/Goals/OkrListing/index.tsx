@@ -17,7 +17,7 @@ import { SearchUserPopover } from '../SearchUserPopover';
 import { DollarIcon, EuroIcon, PoundIcon, RupeeIcon, YenIcon } from '../../../../config/svg/MyGoalSvg';
 import AlertDialog from '../../../Common/Dialog';
 import { KrDeclineAttributes } from './../../../OkrAction/KrDeclineAttributes';
-import { getFullName, getUserDetails } from '../../../../config/utils';
+import { getFullName, getUserDetails, getOkrProgressDetails } from '../../../../config/utils';
 import { AnimatedIcon } from '../../../Common/AnimatedIcon';
 import { LockIcon } from '../../../../config/svg/CommonSvg';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../../services/StorageService';
@@ -786,6 +786,7 @@ export const OkrListing: React.FC<any> = (props) => {
 						item.keyProgressTime = Boolean(respData.updatedOn) ? respData.updatedOn : item.keyProgressTime;
 						item.score = newScore;
 						// item.goalStatusId = respData.goalStatusId;
+						// item.okrProgress = 4;
 						item.contributors =
 							item?.contributors && item?.contributors.length > 0
 								? item.contributors.map((member: any) => {
@@ -808,6 +809,7 @@ export const OkrListing: React.FC<any> = (props) => {
 							item.krStatusId = Enums.KR_STATUS_ACCEPTED;
 							keys.keyProgressTime = Boolean(respData.updatedOn) ? respData.updatedOn : keys.keyProgressTime;
 							keys.score = newScore;
+							// item.goalStatusId = respData.goalStatusId;
 							keys.contributors =
 								keys?.contributors && keys?.contributors.length > 0
 									? keys.contributors.map((member: any) => {
@@ -830,18 +832,25 @@ export const OkrListing: React.FC<any> = (props) => {
 				updatedList = updatedKrList.map((item: any) => {
 					if (item.goalObjectiveId === goalData.goalObjectiveId) {
 						item.score = Math.round(progressionScore);
+						let { okrProgress } = getOkrProgressDetails({
+							value: item.score,
+							dueDate: item.dueDate,
+						});
+						item.okrProgress = okrProgress;
 						item.goalProgressTime = Boolean(respData.updatedOn) ? respData.updatedOn : item.goalProgressTime;
 					}
 					return item;
 				});
 			}
 
-			setMyGoalList(updatedList);
+			props.filterMyOkr(updatedList);
+			// setMyGoalList(updatedList);
 			setShowEditLoader({ status: '', id: 0 });
 			// fetchOkr(true);
 
 			const data = `empId=${userDetail.employeeId}&cycle=${currentCycleId}&year=${year}`;
 			props.getDashboardProgress(data);
+			props.getDeltaScore(data, false);
 
 			if (respData.metricId === 4 && value === 100 && !respData.isAchieved) {
 				/*enqueueSnackbar(t('booleanProgressUpdated'), {
@@ -1683,7 +1692,9 @@ export const OkrListing: React.FC<any> = (props) => {
 				const data = `employeeId=${employeeId}&goalObjectiveId=${id}&goalType=${dataProps.type}`;
 				const response = await props.deleteObjective(data);
 				if (response.data.status === 200) {
-					fetchOkr();
+					// fetchOkr();
+					let updatedOkr = myGoalList.filter((okr: any) => okr.goalObjectiveId !== id);
+					setMyGoalList(updatedOkr);
 					showApiMsgs(response?.data?.messageList?.Result, 'success');
 				} else {
 					showApiMsgs(t('deletedMessageFail', { message: `${message}` }), 'error');
@@ -1694,7 +1705,14 @@ export const OkrListing: React.FC<any> = (props) => {
 				const response = await deleteContributor(data);
 				if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
 					showApiMsgs(t('deletedMessage', { message: `${message}` }), 'success');
-					fetchOkr();
+					// fetchOkr();
+					let updatedOkr = myGoalList.map((okr: any) => {
+						return {
+							...okr,
+							myGoalsDetails: okr.myGoalsDetails.filter((kr: any) => kr.goalKeyId !== id),
+						};
+					});
+					setMyGoalList(updatedOkr);
 				} else if (response && response.data.status === Enums.STATUS_BAD_REQUEST) {
 					showErrorMsgWithObject(response);
 				}
@@ -2051,7 +2069,8 @@ export const OkrListing: React.FC<any> = (props) => {
 			</Box>
 			{/* )} */}
 			{props.dashboardProgressData &&
-				props.dashboardProgressData.avgScore &&
+				props.dashboardProgressData.hasOwnProperty('avgScore') &&
+				// props.dashboardProgressData.myGoalOkrResponses &&
 				// props.dashboardProgressData.myGoalOkrResponses.length > 0 &&
 				!currentUser &&
 				!showArchiveList &&

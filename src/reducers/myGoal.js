@@ -27,6 +27,8 @@ const INITIAL_STATE = {
 	archiveListStatus: '',
 	dashboardProgressData: [],
 	dashboardProgressStatus: '',
+	teamsOkrProgressData: [],
+	teamsOkrProgressStatus: '',
 };
 
 export default function okrReducer(state = INITIAL_STATE, action) {
@@ -280,7 +282,7 @@ export default function okrReducer(state = INITIAL_STATE, action) {
 		case actionTypes.DASHBOARD_PROGRESS_PENDING: {
 			return {
 				...state,
-				dashboardProgressData: [],
+				// dashboardProgressData: [],
 				dashboardProgressStatus: 'pending',
 			};
 		}
@@ -296,6 +298,27 @@ export default function okrReducer(state = INITIAL_STATE, action) {
 				...state,
 				dashboardProgressData: [],
 				dashboardProgressStatus: 'error',
+			};
+		}
+		case actionTypes.TEAMSOKR_PROGRESS_PENDING: {
+			return {
+				...state,
+				// dashboardProgressData: [],
+				teamsOkrProgressStatus: 'pending',
+			};
+		}
+		case actionTypes.TEAMSOKR_PROGRESS_SUCCESS: {
+			return {
+				...state,
+				teamsOkrProgressData: action.payload.entity,
+				teamsOkrProgressStatus: 'success',
+			};
+		}
+		case actionTypes.TEAMSOKR_PROGRESS_FAILED: {
+			return {
+				...state,
+				teamsOkrProgressData: [],
+				teamsOkrProgressStatus: 'error',
 			};
 		}
 		default:
