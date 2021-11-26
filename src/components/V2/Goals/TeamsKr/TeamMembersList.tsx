@@ -1,4 +1,4 @@
-import React, { Fragment, useState, useCallback, useEffect, useRef } from 'react';
+import React, { Fragment, useState, useEffect, useRef } from 'react';
 import noRecordFound from '../../../../images/search-placeholder.svg';
 import {
 	Avatar,
@@ -14,7 +14,6 @@ import {
 import { getUserName, getRandomBackgroundColor, getRandomColor } from '../../../../config/utils';
 import _ from 'lodash';
 import { OKRDrawer } from '../../../Common/OKRDrawer';
-import { SearchUsers } from '../../../Common/SearchUsers';
 import GlobalSearch from '../../../Common/GlobalSearch';
 import { LinkDeleteIcon, ExternalContributorIcon } from '../../../../config/svg/CommonSvg';
 import { useSnackbar } from 'notistack';
@@ -252,7 +251,19 @@ export const TeamMembersList: React.FC<any> = (props) => {
 	//callouts
 	const letsAssignContributorTitle: any = useRef();
 	useEffect(() => {
+		props.updateCalloutPanel && props.updateCalloutPanel('');
+		setTimeout(() => {
+			props.updateCalloutPanel && props.updateCalloutPanel('memberListDrawer');
+		}, 500);
+
+		return () => {
+			props.updateCalloutPanel && props.updateCalloutPanel('');
+		};
+	}, []);
+
+	useEffect(() => {
 		if (
+			props.activeOnboardingPanel === 'memberListDrawer' &&
 			treeNodesData !== null &&
 			treeNodesData.length > 0 &&
 			getLocalStorageItem('showCallouts') &&
@@ -266,7 +277,8 @@ export const TeamMembersList: React.FC<any> = (props) => {
 			setAnchorElCallouts && setAnchorElCallouts(null);
 			setCallOut && setCallOut(initialCallout);
 		}
-	}, [treeNodesData]);
+	}, [treeNodesData, props.activeOnboardingPanel]);
+
 	return (
 		<Fragment>
 			<OKRDrawer

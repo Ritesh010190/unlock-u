@@ -574,10 +574,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	//callout popup
 	const [showCallouts, setShowCallouts] = useState<boolean>(false);
 	useEffect(() => {
-		if (getLocalStorageItem('showCallouts')) {
+		if (getLocalStorageItem('showCallouts') && props.activeOnboardingPanel) {
 			setShowCallouts(true);
 		}
-	}, [props.onboardingCount]);
+	}, [props.onboardingCount, props.activeOnboardingPanel]);
 	const initialCallout = {
 		open: false,
 		text: '',
@@ -1287,6 +1287,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 													showAssignKrTitleCallouts={showAssignKrTitleCallouts}
 													setShowAssignKrTitleCallouts={setShowAssignKrTitleCallouts}
 													calloutsData={calloutsData}
+													updateCalloutPanel={props.updateCalloutPanel}
+													activeOnboardingPanel={activeOnboardingPanel}
 												/>
 											) : (
 												<Box className='kr-assign-contributor assignee-data'>
@@ -1331,6 +1333,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					isCancel={false}
 				/>
 			)}
+			{console.log('showCallouts', showCallouts)}
+			{console.log(callOut)}
 			{showCallouts && (
 				<CallOutTooltip
 					open={callOut.open}
