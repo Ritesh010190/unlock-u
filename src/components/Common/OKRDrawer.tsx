@@ -95,7 +95,7 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 				prev: true,
 				next: false,
 				done: true,
-				tooltipIcon: <></>,
+				tooltipIcon: React.Fragment,
 			});
 		} else {
 			setAnchorElCallouts(null);
