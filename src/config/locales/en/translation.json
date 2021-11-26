@@ -845,5 +845,9 @@
 	"krAddedSuccessMsg" : "Your Key Results Attributes saved successfully.",
 	"metricNotChangeMessage" : "Metric selected cannot be changed from here",
 	"addMessagePlaceholder" : "Type your message here...",
-	"selectFromListDots": "Select from the list..."
+	"selectFromListDots": "Select from the list...",
+	"tourBandText1":"Let’s explore together!",
+	"tourBandText2":"I am here to guide you to make the most out of OKRs.",
+	"tourBandText3":"You can always start your tour from here!",
+	"guideMeText":"Guide me!"
 }
