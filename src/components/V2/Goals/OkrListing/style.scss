@@ -2132,7 +2132,6 @@
 		}
 	}
 	.contributor-info {
-		padding-left: 1em;
 		.team-text-span {
 			padding: 0 0.625em;
 			background: #e3e5e5;
@@ -2339,6 +2338,9 @@
 	margin-bottom: 1.875em;
 	.teams-data {
 		position: absolute;
+	}
+	.teams-listing {
+		margin-top: 0.5em;
 	}
 }
 .teams-list ul li.Mui-selected {
@@ -2770,6 +2772,23 @@ span.text-name {
 	line-height: 1.66;
 	position: absolute;
 }
+.grey-out-section{
+	opacity:0.5;
+}
+.initial-contibutor-text{
+	font-size:14px;
+	font-weight: 500;
+}
+.error-metric {
+	display: block;
+	color: #f44336;
+	margin: 0;
+	font-size: 0.75rem;
+	margin-top: 3px;
+	text-align: left;
+	font-weight: 400;
+	line-height: 1.66;
+}
 .teamPopover {
 	.teams-data {
 		.tree-view-popover {
@@ -2822,6 +2841,26 @@ span.text-name {
 		@include flex;
 		.kr-attribute-avatar-list {
 			padding-left: 0.6em;
+		}
+	}
+	.assign-contributor-message {
+		margin-top: 1.5em;
+		border-bottom: 1.4px solid $color2Light1;
+		padding: 0 0 0.75em;
+		&:hover {
+			border-bottom: 1.4px solid $color1;
+			.MuiFormLabel-root {
+				color: $color1 !important;
+			}
+		}
+		&.Mui-error {
+			border-bottom: 1.4px solid $backgroundColor6;
+			.MuiFormLabel-root {
+				color: $backgroundColor6 !important;
+			}
+			&:hover {
+				border-bottom: 1.4px solid $backgroundColor6;
+			}
 		}
 	}
 }
@@ -3800,4 +3839,22 @@ body .MuiPopover-root{
 	font-weight:500;
 	color:#000;
 	}
+}
+.add-kr-textfield, .okr-drag-wrap{
+.okr-field-actions{
+	.MuiButton-text.settings-btn-error {
+	color: $backgroundColor6;
+	.icon {
+		@include animation(rotation 2s linear infinite);
+		//animation-iteration-count: infinite;
+		margin-right: 5px;
+		svg {
+			margin-right: 0px;
+			path {
+				fill: $backgroundColor6;
+			}
+		}
+	}
+}
+}
 }

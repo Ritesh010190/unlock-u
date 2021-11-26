@@ -480,7 +480,7 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 				kr && kr?.contributors && kr?.contributors.length
 					? {
 							...kr,
-							isContributorOnly: okr.owner !== userDetail?.employeeId && okr.goalTypeId === 1 && isContributor,
+							isContributorOnly: okr.owner !== userDetail?.employeeId && isContributor,
 							contributors: kr.contributors.filter(
 								(item: any) => !item.isSource && item.employeeId !== userDetail.employeeId
 							),

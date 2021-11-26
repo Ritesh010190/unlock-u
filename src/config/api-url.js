@@ -103,7 +103,7 @@ export const DELTA_SCORE = `${OkrManagement}/Dashboard/DeltaScore`;
 export const RECENT_CONTRIBUTION_LIST = `${OkrManagement}/Dashboard/RecentContribution`;
 // Dashboard Progress summary
 export const DASHBOARD_PROGRESS = `${OkrManagement}/Dashboard/AllOkrProgressCard`;
-export const TEAMSOKR_PROGRESS = `${OkrManagement}/Dashboard/TeamOkrGoalDetailsById`;
+export const TEAMSOKR_PROGRESS = `${OkrManagement}/Dashboard/TeamOkrProgressCard`;
 
 /** ---------- alignment --------------- */
 export const ALIGNMENT_LIST = `${AlignmentMap}/Alignment/OkrView`;

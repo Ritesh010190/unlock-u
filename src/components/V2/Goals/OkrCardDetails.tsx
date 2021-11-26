@@ -32,12 +32,6 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 	const [sortOrder, setSortOrder] = useState<string>('asc');
 	const [isExpandAll, setIsExpandAll] = useState<boolean>(false);
 	const [popupView, setPopupView] = useState<number>(0);
-	// const teamData: any = JSON.parse(getLocalStorageItem('teamId') || '{}');
-
-	// useEffect(() => {
-	// 	const data = `teamId=${teamData?.teamId}&empId=${userDetail.employeeId}&cycle=${currentCycleId}&year=${year}`;
-	// 	props.getTeamsOkrProgress(data);
-	// }, []);
 
 	const expandCollapseAll = (type: number) => {
 		if (type === 1) {

@@ -222,7 +222,9 @@ export const OkrListing: React.FC<any> = (props) => {
 	const showActionButton = (e: any, goal: any, key: any) => {
 		if (!showArchiveList) {
 			const updatedList = myGoalList.map((item: any) => {
-				if (item.goalObjectiveId === goal.goalObjectiveId) {
+				if (lastProgressUpdate && lastProgressUpdate.goalObjectiveId === item.goalObjectiveId) {
+					item[key] = false;
+				} else if (item.goalObjectiveId === goal.goalObjectiveId) {
 					if (item[key]) {
 						item[key] = false;
 					} else {
@@ -232,6 +234,10 @@ export const OkrListing: React.FC<any> = (props) => {
 				return item;
 			});
 			setMyGoalList(updatedList);
+			if (lastProgressUpdate && lastProgressUpdate.goalObjectiveId) {
+				setLastProgressUpdate({});
+				removeLocalStorageItem('lastSavedGoal');
+			}
 		} else {
 			const updatedList = myArchiveGoalList.map((item: any) => {
 				if (item.goalObjectiveId === goal.goalObjectiveId) {
@@ -384,6 +390,8 @@ export const OkrListing: React.FC<any> = (props) => {
 					: orphanKRData.goalTypeId
 					? orphanKRData.goalTypeId
 					: 2,
+				keyNotes: orphanKRData?.keyNotes,
+				objectiveDescription: orphanKRData?.objectiveDescription,
 			};
 			if (orphanKRData?.GoalTypeId === 1) {
 				apiRequest.IsSelf = false;
@@ -1041,7 +1049,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				kr && kr?.contributors && kr?.contributors.length
 					? {
 							...kr,
-							isContributorOnly: okr.owner !== userDetail?.employeeId && okr.goalTypeId === 1 && isContributor,
+							isContributorOnly: okr.owner !== userDetail?.employeeId && isContributor,
 							contributors: kr.contributors.filter(
 								(item: any) => !item.isSource && item.employeeId !== userDetail.employeeId
 							),
@@ -1332,6 +1340,7 @@ export const OkrListing: React.FC<any> = (props) => {
 																		currentCycleEndDate={currentCycleEndDate}
 																		{...props}
 																		lastProgressUpdate={lastProgressUpdate}
+																		setLastProgressUpdate={setLastProgressUpdate}
 																	/>
 																)}
 															</Fragment>
@@ -1659,9 +1668,14 @@ export const OkrListing: React.FC<any> = (props) => {
 		const id = type === 1 || type === 5 ? okr.goalObjectiveId : keyData.goalKeyId;
 		let goalType = type === 1 || type === 5 ? 1 : 2;
 
+		let module = '';
 		let message = t('deleteConfirmationForAlignment', {
-			type: `${type === 1 ? t('objective') : type === 5 ? t('draft') : t('keyResult')}`,
+			type: `${type === 5 ? t('draft') : t('keyResult')}`,
 		});
+		if (type === 1) {
+			message = t('deleteOkrAlertMessage');
+			module = 'deleteMyObjective';
+		}
 
 		if (goalType === 2) {
 			const findKrLength = okr && okr.myGoalsDetails ? okr.myGoalsDetails?.length : 0;
@@ -1675,6 +1689,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			type: goalType,
 			id,
 			message,
+			module: module,
 		});
 	};
 
@@ -1686,20 +1701,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		const { employeeId } = userDetail;
 		let message = '';
 		if (type === 1) {
-			message = 'Objective';
-
-			if (dataProps.type === 1) {
-				const data = `employeeId=${employeeId}&goalObjectiveId=${id}&goalType=${dataProps.type}`;
-				const response = await props.deleteObjective(data);
-				if (response.data.status === 200) {
-					// fetchOkr();
-					let updatedOkr = myGoalList.filter((okr: any) => okr.goalObjectiveId !== id);
-					setMyGoalList(updatedOkr);
-					showApiMsgs(response?.data?.messageList?.Result, 'success');
-				} else {
-					showApiMsgs(t('deletedMessageFail', { message: `${message}` }), 'error');
-				}
-			} else {
+			if (dataProps.type !== 1) {
 				message = 'Key Result';
 				const data = `goalKeyId=${id}&employeeId=${employeeId}`;
 				const response = await deleteContributor(data);
@@ -1715,6 +1717,20 @@ export const OkrListing: React.FC<any> = (props) => {
 					setMyGoalList(updatedOkr);
 				} else if (response && response.data.status === Enums.STATUS_BAD_REQUEST) {
 					showErrorMsgWithObject(response);
+				}
+			}
+		} else if (type === 2) {
+			if (dataProps.type === 1) {
+				message = 'Objective';
+				const data = `employeeId=${employeeId}&goalObjectiveId=${id}&goalType=${dataProps.type}`;
+				const response = await props.deleteObjective(data);
+				if (response.data.status === 200) {
+					// fetchOkr();
+					let updatedOkr = myGoalList.filter((okr: any) => okr.goalObjectiveId !== id);
+					setMyGoalList(updatedOkr);
+					showApiMsgs(response?.data?.messageList?.Result, 'success');
+				} else {
+					showApiMsgs(t('deletedMessageFail', { message: `${message}` }), 'error');
 				}
 			}
 		}

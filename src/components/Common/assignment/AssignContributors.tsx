@@ -1,5 +1,5 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { Box, FormLabel, ButtonGroup, Typography, TextField } from '@material-ui/core';
+import { Box, FormLabel, ButtonGroup, Typography, TextField, FormControl } from '@material-ui/core';
 import { OKRButton } from '../OKRButton';
 import { useTranslation } from 'react-i18next';
 import { AddIconSvg, EditIcon } from '../../../config/svg/CommonSvg';
@@ -46,6 +46,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 		checkAlignStatus,
 		parentGoalTypeId,
 		setCallOut,
+		anchorElCallouts,
 		setAnchorElCallouts,
 		initialCallout,
 		setShowAssignKrDateCallouts,
@@ -82,6 +83,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 		objectiveName: actionType === 'editKR' ? okr.objectiveName : objectiveDetail?.objectiveName,
 		cycleId: getLocalStorageItem('currentCycleId') || 0,
 		year,
+		isAddedNew: false,
 	};
 	const staticModalProps = {
 		open: false,
@@ -107,6 +109,8 @@ export const AssignContributors: React.FC<any> = (props) => {
 	const [completeOrgData, setCompleteOrgData] = React.useState<any[]>([]);
 	const [teamDetails, setTeamDetails] = useState<any>(null);
 	const [disabledNodes, setDisabledNodes] = React.useState<any>([]);
+	const [krMsg, setKrMsg] = React.useState<any>('');
+	const [showKrAddMessage, setShowKrAddMessage] = useState<boolean>(false);
 
 	useEffect(() => {
 		if (actionType === 'editKR') {
@@ -121,9 +125,24 @@ export const AssignContributors: React.FC<any> = (props) => {
 		}
 	}, [okr]);
 
+	useEffect(() => {
+		if (contributorDetails.length > 0) {
+			let isAddedNewContributor = false;
+			contributorDetails.forEach((element: any) => {
+				if (element.isAddedNew === true) {
+					isAddedNewContributor = true;
+				}
+			});
+			setKrMsg(keyAttribute.krMsg);
+			setShowKrAddMessage(isAddedNewContributor);
+		} else {
+			setShowKrAddMessage(false);
+		}
+	}, [contributorDetails]);
+
 	const onHandleAddUserClick = (event: any) => {
 		if (goalTypeId === 2 || isContributorOnly === true) {
-			contributorDetails.length > 0 && prepareIndividualData();
+			prepareIndividualData();
 			setCustomStyle(false);
 			setAddContributorAnchorEl(addContributorAnchorEl ? null : event.currentTarget);
 			setAddContributorOpen(true);
@@ -174,6 +193,8 @@ export const AssignContributors: React.FC<any> = (props) => {
 				startValue: childData['startValue'],
 				startDate: childData['startDate'],
 				targetValue: childData['targetValue'],
+				isAddedNew: childData.isAddedNew,
+				krAssignerMessage: childData.krAssignerMessage,
 			});
 		});
 		setTreeNodesData(contributorsList);
@@ -318,8 +339,8 @@ export const AssignContributors: React.FC<any> = (props) => {
 				expanded: false,
 				startDate: startDate,
 				dueDate: keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate,
-				startValue: 0,
-				targetValue: 0,
+				startValue: keyAttribute.startValue ? keyAttribute.startValue : keyData.startValue,
+				targetValue: keyAttribute.targetValue ? keyAttribute.targetValue : keyData.targetValue,
 			};
 			if (nodesData[orgData.organisationId]) {
 				teamObj = Object.assign(teamObj, {
@@ -360,6 +381,8 @@ export const AssignContributors: React.FC<any> = (props) => {
 						teambackGroundColorCode: orgData.backGroundColorCode,
 						teamcolorCode: orgData.colorCode,
 						isAlreadyAligned: childData.isAlreadyAligned,
+						startValue: keyAttribute.startValue ? keyAttribute.startValue : keyData.startValue,
+						targetValue: keyAttribute.targetValue ? keyAttribute.targetValue : keyData.targetValue,
 					};
 					if (isExists === true) {
 						teamObj.expanded = true;
@@ -485,6 +508,10 @@ export const AssignContributors: React.FC<any> = (props) => {
 		updateKeyAttrDetail('contributors', updateContributors);
 		setIsButtonDisable(false);
 		setIsContributorUpdated(true);
+		enqueueSnackbar(t('contributorsAddedMsg'), {
+			variant: 'success',
+			autoHideDuration: 5000,
+		});
 	};
 
 	const onSaveIndividualContributorsDetailClick = (
@@ -525,7 +552,6 @@ export const AssignContributors: React.FC<any> = (props) => {
 				dueDate: selectedTeam.dueDate,
 				startValue: selectedTeam.startValue,
 				targetValue: selectedTeam.targetValue,
-				krAssignerMessage: contributorDetail.krAssignerMessage,
 				imagePath: selectedTeam.imagePath,
 				goalStatusId: 2,
 				cycleId: getLocalStorageItem('currentCycleId') || 0,
@@ -533,6 +559,8 @@ export const AssignContributors: React.FC<any> = (props) => {
 				backGroundColorCode: selectedTeam.teambackGroundColorCode,
 				colorCode: selectedTeam.teamcolorCode,
 				selectedMetric: selectedMetricDetail,
+				isAddedNew: selectedTeam.isAddedNew,
+				krAssignerMessage: selectedTeam.krAssignerMessage,
 			};
 			contData.startValue = contData.startValue === '' ? 0 : contData.startValue;
 			contData.targetValue = contData.targetValue === '' ? 0 : contData.targetValue;
@@ -543,6 +571,10 @@ export const AssignContributors: React.FC<any> = (props) => {
 		updateKeyAttrDetail('contributors', updateContributors);
 		setIsButtonDisable(false);
 		setIsContributorUpdated(true);
+		enqueueSnackbar(t('contributorsAddedMsg'), {
+			variant: 'success',
+			autoHideDuration: 5000,
+		});
 	};
 
 	const deleteContributorFromKR = async (
@@ -724,7 +756,9 @@ export const AssignContributors: React.FC<any> = (props) => {
 
 	const handleKrMessageChange = (value: any) => {
 		contributorDetails.forEach((element: any) => {
-			element.krAssignerMessage = value;
+			if (element.isAddedNew === true) {
+				element.krAssignerMessage = value;
+			}
 		});
 	};
 
@@ -806,26 +840,36 @@ export const AssignContributors: React.FC<any> = (props) => {
 							className={`add-btn2 ${addContributorOpen === true || showTeamsOkr === true ? 'no-pointer' : ''}`}
 							icon={<AddIconSvg />}
 							color='primary'
-							title={t('AddMoreContributors')}
+							title={
+								!getLocalStorageItem('showCallouts') || getLocalStorageItem('hideCallouts')
+									? t('AddMoreContributors')
+									: ''
+							}
 							handleClick={onHandleAddUserClick}
 							disabled={false}
 						/>
 					</Box>
-					{goalTypeId === 2 && actionType !== 'editKR' && (
-						<Box className='kr-field-row' display='flex' alignItems='center' justifyContent='space-between'>
+					{goalTypeId === 2 && showKrAddMessage === true && (
+						<FormControl fullWidth>
 							<TextField
-								className='kr-text-field'
-								defaultValue={contributorDetails[0]?.krAssignerMessage}
+								className='assign-contributor-message'
+								defaultValue={keyAttribute.krMsg}
 								onChange={(event: any) => {
 									const { value } = event.target;
 									handleKrMessageChange(value);
+									setKrMsg(value);
+									updateKeyAttrDetail('krMsg', value);
 								}}
 								multiline
 								rows={2}
+								InputLabelProps={{
+									shrink: true,
+								}}
 								label={t('addMessage')}
 								InputProps={{ 'aria-label': t('addMessage'), disableUnderline: true }}
+								placeholder={t('addMessagePlaceholder')}
 							/>
-						</Box>
+						</FormControl>
 					)}
 				</Box>
 			) : (
@@ -920,6 +964,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 					showAssignKrTitleCallouts={showAssignKrTitleCallouts}
 					setShowAssignKrTitleCallouts={setShowAssignKrTitleCallouts}
 					calloutsData={calloutsData}
+					krMsg={krMsg}
 				/>
 			) : (
 				<></>
@@ -973,6 +1018,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 					dueCycle={okr?.dueCycle}
 					setCallOut={setCallOut}
 					setAnchorElCallouts={setAnchorElCallouts}
+					anchorElCallouts={anchorElCallouts}
 					initialCallout={initialCallout}
 					calloutsData={calloutsData}
 				/>

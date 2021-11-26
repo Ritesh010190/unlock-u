@@ -423,7 +423,7 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 										</List>
 									</Box>
 									{/* {Show this option only for okr view} */}
-									{viewName && viewName === 'okrView' && (
+									{/* {viewName && viewName === 'okrView' && (
 										<Box className='private-public-filter'>
 											<List>
 												<ListItem>
@@ -436,7 +436,7 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 												</ListItem>
 											</List>
 										</Box>
-									)}
+									)} */}
 								</Box>
 							</Paper>
 						</ClickAwayListener>

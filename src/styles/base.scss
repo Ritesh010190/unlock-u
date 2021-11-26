@@ -169,6 +169,12 @@ body {
 			max-width: 187px;
 		}
 	}
+	.tooltip-layout-button {
+		margin-top: -15px;
+		&[x-placement='top'] {
+			margin-bottom: -15px;
+		}
+	}
 	.MuiPickersCalendarHeader-dayLabel {
 		color: $color2;
 		font-weight: $fontWeightMed;

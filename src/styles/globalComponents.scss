@@ -475,20 +475,14 @@
 							text-decoration: none;
 							margin-right: 0;
 							@include transition;
+							color: $color9;
+							font-weight: 400;
 							svg {
 								width: 0.75em;
 								height: 0.75em;
 								margin-right: 0.325em;
 								path {
-									fill: $color1;
-								}
-							}
-							&.active {
-								color: $color9Light1;
-								svg {
-									path {
-										fill: $color9Light1;
-									}
+									fill: $color9;
 								}
 							}
 						}
@@ -624,11 +618,11 @@
 								box-shadow: none;
 							}
 						}
-						&.choose-metric-field{
-							.MuiFormLabel-root{
+						&.choose-metric-field {
+							.MuiFormLabel-root {
 								padding-bottom: 0.15em;
 							}
-							.choose-metric-msg{
+							.choose-metric-msg {
 								max-width: 400px;
 								font-style: italic;
 								font-weight: 500;
@@ -750,6 +744,19 @@
 						font-size: $textSize1;
 						color: $color2;
 						line-height: 1.2;
+					}
+				}
+				&.search-no-colleague {
+					padding-top: 3em;
+					.no-record-message {
+						object {
+							margin-top: 2.5em;
+						}
+						.MuiTypography-body2 {
+							padding-top: 0.25em;
+							font-weight: $fontWeightReg;
+							font-size: $textSize3;
+						}
 					}
 				}
 			}
@@ -2010,6 +2017,11 @@
 		top: 0.4375em;
 		right: 0.125em;
 		padding: 0 0.375em;
+		border-radius: 50%;
+		width: 20px;
+		height: 20px;
+		margin-top: -2px;
+		margin-right: 2px;
 		svg {
 			width: 10px;
 			path {
@@ -2021,7 +2033,12 @@
 			display: none;
 		}
 		&:hover {
-			background: none;
+			//background: none;
+			svg {
+				path {
+					fill: #fff;
+				}
+			}
 		}
 	}
 	.callout-btn {
@@ -2126,6 +2143,7 @@
 			opacity: 1;
 		}
 	}
+
 	.guide-me-tour-action {
 		z-index: 9990;
 		padding: 1.3125em 0.75em 3.125em 0.75em;
@@ -2192,10 +2210,14 @@
 }
 .guideme-home {
 	.tour-band {
-		display: block;
+		display: none;
+		&#guide-tour-nolocked {
+			display: block;
+		}
 	}
 	&.guide-me-check {
-		.tour-band {
+		.tour-band,
+		#guide-tour-nolocked {
 			display: none;
 		}
 	}
@@ -2314,17 +2336,17 @@
 		border-radius: 1em;
 		letter-spacing: 0.1px;
 	}
-	.kr-nature-type{
+	.kr-nature-type {
 		padding: 0 0.375em;
 		margin-bottom: 0.375em;
 		@include flex;
 		align-items: center;
 		background-color: $backgroundColor14;
 		@include border-radius(3px);
-		.MuiTypography-body1{
+		.MuiTypography-body1 {
 			color: $color9;
 		}
-		svg{
+		svg {
 			width: 12px;
 			height: 12px;
 			margin-right: 5px;

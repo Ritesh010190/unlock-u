@@ -17,6 +17,8 @@ import { OKRDrawer } from '../../../Common/OKRDrawer';
 import GlobalSearch from '../../../Common/GlobalSearch';
 import { useSnackbar } from 'notistack';
 import { getLocalStorageItem } from '../../../../services/StorageService';
+import noColleaguesImg from '../../../../images/search-no-colleagues.svg';
+import { AnimatedIcon } from '../../../Common/AnimatedIcon';
 
 export const IndividualKrMembersList: React.FC<any> = (props) => {
 	const {
@@ -37,6 +39,7 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 		setAnchorElCallouts,
 		initialCallout,
 		calloutsData,
+		krMsg,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 
@@ -81,8 +84,10 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 			teamName: childData.organisationName,
 			teambackGroundColorCode: childData.backGroundColorCode,
 			teamcolorCode: childData.colorCode,
-			startValue: 0,
-			targetValue: 0,
+			startValue: keyAttribute.startValue ? keyAttribute.startValue : keyData.startValue,
+			targetValue: keyAttribute.targetValue ? keyAttribute.targetValue : keyData.targetValue,
+			isAddedNew: true,
+			krAssignerMessage: krMsg,
 		};
 	};
 	const removeChild = (user: any) => {
@@ -106,6 +111,7 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 			if (element.id === user.employeeId) {
 				childExists = true;
 				user = element;
+				user.isAddedNew = true;
 			}
 		});
 		if (childExists === false) {
@@ -162,7 +168,8 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 								module={'myGoal'}
 								onSelectedUser={userSelected}
 								fetchCycleUsers={true}
-								placeHolderText={props.searchPlaceHolderText}
+								placeHolderText={t('searchColleague')}
+								defaultFocus={true}
 							/>
 						</Box>
 						<Box className='assign-contributor-panel'>
@@ -203,15 +210,17 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 									<span>Loading...</span>
 								</Box>
 							) : (
-								<Box className='search-no-record ' display='flex' justifyContent='center'>
+								<Box className='search-no-record search-no-colleague' display='flex' justifyContent='center'>
 									<Box className='no-record-message' textAlign='center'>
-										<Typography variant='h2' component='h2'>
-											{t('CommonOOPS')}
-										</Typography>
-										<Typography variant='h3' component='h3'>
-											{t('globalSearchNoRecord')}
-										</Typography>
-										<img alt={t('globalSearchNoRecord')} src={noRecordFound} />
+										<Typography>{t('searchAddColleague')}</Typography>
+										<Typography variant='body2'>{t('searchAddMultiColleague')}</Typography>
+										<AnimatedIcon
+											className=''
+											width='355'
+											type='image/svg+xml'
+											alt='No Colleagues'
+											imagePath={noColleaguesImg}
+										/>
 									</Box>
 								</Box>
 							)}

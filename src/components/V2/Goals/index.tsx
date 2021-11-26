@@ -96,6 +96,7 @@ export const Goals: React.FC<any> = (props) => {
 		goalStatusId: Enums.TWO,
 		isNewKey: true,
 		owner: userDetail?.employeeId || Enums.ZERO,
+		krMsg: '',
 	};
 	const goalDetailObject = {
 		goalObjectiveId: Enums.ZERO,
@@ -135,6 +136,7 @@ export const Goals: React.FC<any> = (props) => {
 		}
 
 		removeLocalStorageItem('showCallouts');
+		removeLocalStorageItem('hideCallouts');
 		props.updateCalloutPanel('');
 		// props.updateOnboardingCount({
 		// 	skipCount: 0,
@@ -288,7 +290,7 @@ export const Goals: React.FC<any> = (props) => {
 							if (scoreItem.code === 'Individual') {
 								return item.teamId === 0;
 							}
-							if (scoreItem.code === 'Aspiration') {
+							if (scoreItem.code === 'Aspirational') {
 								return item.goalNatureId === 1;
 							}
 							if (scoreItem.code === 'Committed') {
@@ -606,10 +608,10 @@ export const Goals: React.FC<any> = (props) => {
 
 	const setDefaultData = (data: any, masterData: any, type: number) => {
 		const { goalTypes, goalStatus } = okrMasterData;
-		if (data.goalTypeId === Enums.ZERO) {
-			const { goalTypeId } = goalTypes.find((item: any) => item.isDefault);
-			data.goalTypeId = goalTypeId;
-		}
+		// if (data.goalTypeId === Enums.ZERO) {
+		// 	const { goalTypeId } = goalTypes.find((item: any) => item.isDefault);
+		// 	data.goalTypeId = goalTypeId;
+		// }
 		if (data.goalStatusId === Enums.ZERO) {
 			const { goalStatusId } = goalStatus.find((item: any) => item.isDefault);
 			data.goalStatusId = goalStatusId;
@@ -654,13 +656,8 @@ export const Goals: React.FC<any> = (props) => {
 		setLocalStorageItem('maxGoalObjectiveId', maxGoalObjectiveId);
 		/**---Max Id ------------ */
 		setFormSubmit(true);
-		const { metricMasters } = okrMasterData || [];
-		const noUnit = metricMasters?.find((item: any) => item.isDefault);
 		const updatedGoalDetail = objectiveDetail.myGoalsDetails.map((item: any) => {
 			item.keyDescription = item?.keyDescription?.trim();
-			if (item.metricId === 0) {
-				item.metricId = noUnit?.metricId;
-			}
 			setGoalStatusId(type, item);
 			item.goalStatusId = objectiveDetail?.goalStatusId || item.goalStatusId;
 			item.contributors = objectiveDetail?.isPrivate
@@ -705,10 +702,17 @@ export const Goals: React.FC<any> = (props) => {
 				}
 
 				setTimeout(() => {
-					enqueueSnackbar(t('successMessageForOkrCreation'), {
-						variant: 'success',
-						autoHideDuration: 3000,
-					});
+					enqueueSnackbar(
+						type === Enums.THREE
+							? t('successMessageForOkrDraft')
+							: Boolean(response) && response.data && response.data.messageList
+							? response.data.messageList.Result
+							: t('successMessageForOkrCreation'),
+						{
+							variant: type === Enums.THREE ? 'info' : 'success',
+							autoHideDuration: 3000,
+						}
+					);
 				}, 1200);
 				return 'success';
 			} else if (response && response.data.status === Enums.STATUS_BAD_REQUEST) {

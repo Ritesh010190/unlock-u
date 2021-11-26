@@ -163,8 +163,9 @@ export const TeamMembersList: React.FC<any> = (props) => {
 			teamName: childData.organisationName,
 			teambackGroundColorCode: childData.backGroundColorCode,
 			teamcolorCode: childData.colorCode,
-			startValue: 0,
-			targetValue: 0,
+			startValue: keyAttribute.startValue ? keyAttribute.startValue : keyData.startValue,
+			targetValue: keyAttribute.targetValue ? keyAttribute.targetValue : keyData.targetValue,
+			isAddedNew: true,
 		};
 	};
 	const removeChild = (user: any) => {
@@ -197,6 +198,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 				if (element.id === parent.id + '_' + user.employeeId) {
 					childExists = true;
 					user = element;
+					user.isAddedNew = true;
 				}
 			});
 			if (parent.id === 'external') {
