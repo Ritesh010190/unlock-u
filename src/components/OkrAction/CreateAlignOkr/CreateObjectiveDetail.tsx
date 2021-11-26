@@ -12,6 +12,7 @@ import { CallOutTooltip } from '../CallOutTooltip';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../../services/StorageService';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import AlertDialog from '../../Common/Dialog';
+import { calloutsDataForOKR, defaultCalloutProps } from '../../../config/constant';
 
 export const CreateObjectiveDetail: React.FC<any> = (props) => {
 	const {
@@ -172,92 +173,8 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 		}
 	}, []);
 
-	const initialCallout = {
-		open: false,
-		text: '',
-		placement: '',
-		classname: '',
-		currentCallout: '',
-		currentCalloutIndex: 0,
-		prev: false,
-		next: false,
-		done: false,
-		tooltipIcon: <></>,
-	};
-	const calloutsData = [
-		{
-			open: true,
-			text: `${t('createokrTitleGuidedText')}`,
-			placement: '',
-			classname: '',
-			currentCallout: 'okrTitle',
-			currentCalloutIndex: 0,
-			prev: false,
-			next: true,
-			done: false,
-			tooltipIcon: <></>,
-		},
-		{
-			open: true,
-			text: `${t('settingGuidedText')}`,
-			placement: '',
-			classname: '',
-			currentCallout: 'okrSetting',
-			currentCalloutIndex: 1,
-			prev: true,
-			next: true,
-			done: false,
-			tooltipIcon: <></>,
-		},
-		{
-			open: true,
-			text: '',
-			placement: '',
-			classname: 'create-title-guidedtext',
-			currentCallout: 'krTitle',
-			currentCalloutIndex: 2,
-			prev: true,
-			next: true,
-			done: false,
-			tooltipIcon: <></>,
-		},
-		{
-			open: true,
-			text: `${t('settingKrGuidedText')}`,
-			placement: '',
-			classname: 'setting-kr-guidedtext',
-			currentCallout: 'krSetting',
-			currentCalloutIndex: 3,
-			prev: true,
-			next: false,
-			done: true,
-			tooltipIcon: <></>,
-		},
-		{
-			open: true,
-			text: `${t('okrSettingTooltipText')}`,
-			placement: '',
-			classname: 'okr-tooltip',
-			currentCallout: 'okrSettingTooltip',
-			currentCalloutIndex: 4,
-			prev: false,
-			next: false,
-			done: false,
-			tooltipIcon: <HayHandIcon />,
-		},
-		{
-			open: true,
-			text: `${t('okrSettingTooltipText')}`,
-			placement: '',
-			classname: 'okr-tooltip kr-tooltip',
-			currentCallout: 'okrSettingTooltip',
-			currentCalloutIndex: 5,
-			prev: false,
-			next: false,
-			done: false,
-			tooltipIcon: <HayHandIcon />,
-		},
-	];
+	const initialCallout = defaultCalloutProps;
+	const calloutsData = calloutsDataForOKR;
 	const [callOut, setCallOut] = useState(initialCallout);
 	const [anchorElCallouts, setAnchorElCallouts] = useState(null);
 	const [showKrCallouts, setShowKrCallouts] = useState(false);
@@ -638,7 +555,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 						anchorEl={anchorElCallouts}
 						setAnchorEl={setAnchorElCallouts}
 						setCallOut={setCallOut}
-						text={callOut.text}
+						text={t(callOut.text)}
 						placement={callOut.placement}
 						classname={callOut.classname}
 						handlePrev={() => prevCallout(callOut.currentCalloutIndex)}
