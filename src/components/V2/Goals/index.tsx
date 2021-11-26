@@ -155,6 +155,9 @@ export const Goals: React.FC<any> = (props) => {
 			fetchOkr(true);
 		}
 
+		const data = `empId=${userDetail.employeeId}&cycle=${currentCycleId}&year=${year}`;
+		props.getDashboardProgress(data);
+
 		return () => {
 			setShowAddGoal(false);
 			clearAllFilter();
@@ -781,9 +784,13 @@ export const Goals: React.FC<any> = (props) => {
 	};
 
 	useEffect(() => {
+		filterMyOkr(originalGoalList);
+	}, [cardDashboard, originalGoalList]);
+
+	const filterMyOkr = (myOkrs: any) => {
 		let isFilter = 0;
 		if (Object.keys(cardDashboard).length) {
-			const filteredArray = originalGoalList.filter((item: any) => {
+			const filteredArray = myOkrs.filter((item: any) => {
 				const filterObj = cardDashboard;
 				for (const property in filterObj) {
 					isFilter += filterObj[property] ? 1 : 0;
@@ -792,9 +799,9 @@ export const Goals: React.FC<any> = (props) => {
 					}
 				}
 			});
-			setMyGoalList(isFilter === 0 ? originalGoalList : filteredArray);
+			setMyGoalList(isFilter === 0 ? myOkrs : filteredArray);
 		}
-	}, [cardDashboard, originalGoalList]);
+	};
 
 	return (
 		<Fragment>
@@ -886,6 +893,7 @@ export const Goals: React.FC<any> = (props) => {
 						handleCardClick={handleCardClick}
 						cardDashboard={cardDashboard}
 						setCardDashboard={setCardDashboard}
+						filterMyOkr={filterMyOkr}
 					/>
 				</Box>
 			</Box>

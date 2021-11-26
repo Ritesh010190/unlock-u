@@ -1,4 +1,4 @@
-import React, { Fragment, useState } from 'react';
+import React, { Fragment, useState, useEffect } from 'react';
 import { Box, Typography } from '@material-ui/core';
 import { NoListFound } from './NoListFound';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
@@ -10,6 +10,7 @@ import { ContributorsListPopover } from '../../Common/ContributorsListPopover';
 import _ from 'lodash';
 import { TeamsDashboard } from './TeamDashboard';
 import { CreateObjective } from '../../OkrAction/CreateAlignOkr/CreateObjective';
+import { getLocalStorageItem } from '../../../services/StorageService';
 
 export const OkrCardDetails: React.FC<any> = (props) => {
 	const {
@@ -86,14 +87,19 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 
 	return (
 		<Fragment>
-			<TeamsDashboard
-				{...props}
-				handleMenuAction={handleMenuAction}
-				teamsOKRDetails={teamsOKRDetails}
-				setAnchorEl={setAnchorEl}
-				setOpen={setOpen}
-				teamsOKR={teamsOKR}
-			/>
+			{props.teamsOkrProgressData && props.teamsOkrProgressData.hasOwnProperty('teamAvgScore') ? (
+				<TeamsDashboard
+					{...props}
+					handleMenuAction={handleMenuAction}
+					// teamsOKRDetails={teamsOKRDetails}
+					teamsOKRDetails={props.teamsOkrProgressData}
+					setAnchorEl={setAnchorEl}
+					setOpen={setOpen}
+					teamsOKR={teamsOKR}
+				/>
+			) : (
+				''
+			)}
 
 			{!goalDetail.showAttributeDrawer && props.listOkrSuccess !== 'pending' && showAddGoal && (
 				<Fragment>
