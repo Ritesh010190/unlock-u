@@ -1,28 +1,16 @@
-import React, { Fragment, useState, useCallback, useEffect, useRef } from 'react';
-import noRecordFound from '../../../../images/search-placeholder.svg';
-import {
-	Avatar,
-	Box,
-	Typography,
-	ListItem,
-	Checkbox,
-	ListItemIcon,
-	ListItemText,
-	Collapse,
-	List,
-} from '@material-ui/core';
+import React, { Fragment, useEffect, useRef } from 'react';
+import { Avatar, Box, Typography, ListItem, Checkbox, ListItemIcon, ListItemText, List } from '@material-ui/core';
 import { getUserName, getRandomBackgroundColor, getRandomColor } from '../../../../config/utils';
 import _ from 'lodash';
 import { OKRDrawer } from '../../../Common/OKRDrawer';
 import GlobalSearch from '../../../Common/GlobalSearch';
 import { useSnackbar } from 'notistack';
-import { getLocalStorageItem } from '../../../../services/StorageService';
+import { getLocalStorageItem, removeLocalStorageItem } from '../../../../services/StorageService';
 import noColleaguesImg from '../../../../images/search-no-colleagues.svg';
 import { AnimatedIcon } from '../../../Common/AnimatedIcon';
 
 export const IndividualKrMembersList: React.FC<any> = (props) => {
 	const {
-		treeNodesData,
 		open,
 		teamsLoading,
 		t,
@@ -62,6 +50,7 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 		}
 		setSelectedTeamIds(selectedList);
 	};
+
 	const prepareTreeChild = (childData: any) => {
 		return {
 			id: childData.employeeId,
@@ -90,20 +79,7 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 			krAssignerMessage: krMsg,
 		};
 	};
-	const removeChild = (user: any) => {
-		let fullList = Object.assign([], completeOrgData);
-		let childI = fullList.findIndex((item: any) => item.id === user.id);
-		if (childI !== -1) {
-			fullList.splice(childI, 1);
-			setCompleteOrgData(fullList);
-		}
-		let selectedList: any[] = Object.assign([], selectedTeamIds);
-		const indexS = selectedList.indexOf(user.id, 0);
-		if (indexS > -1) {
-			selectedList.splice(indexS, 1);
-			setSelectedTeamIds(selectedList);
-		}
-	};
+
 	const userSelected = async (selectedUser: any) => {
 		let user = selectedUser[0];
 		let childExists: boolean = false;
@@ -144,7 +120,18 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 	//callouts
 	const letsAssignContributorTitle: any = useRef();
 	useEffect(() => {
-		if (open && getLocalStorageItem('showCallouts')) {
+		props.updateCalloutPanel && props.updateCalloutPanel('');
+		setTimeout(() => {
+			props.updateCalloutPanel('memberListDrawer');
+		}, 500);
+
+		return () => {
+			props.updateCalloutPanel && props.updateCalloutPanel('');
+		};
+	}, []);
+
+	useEffect(() => {
+		if (open && props.activeOnboardingPanel === 'memberListDrawer' && getLocalStorageItem('showCallouts')) {
 			setTimeout(() => {
 				setAnchorElCallouts && setAnchorElCallouts(letsAssignContributorTitle.current);
 				setCallOut && setCallOut(calloutsData[11]);
@@ -153,7 +140,8 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 			setAnchorElCallouts && setAnchorElCallouts(null);
 			setCallOut && setCallOut(initialCallout);
 		}
-	}, [open]);
+	}, [props.activeOnboardingPanel, open]);
+
 	return (
 		<Fragment>
 			<OKRDrawer
@@ -228,13 +216,27 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 					</Box>
 				}
 				moreButton={false}
-				handleDrawerClose={handleCancel}
+				handleDrawerClose={(e: any) => {
+					handleCancel(e);
+					// removeLocalStorageItem('showCallouts');
+					props.updateCalloutPanel && props.updateCalloutPanel('');
+					setTimeout(() => {
+						props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
+					}, 500);
+				}}
 				handleSaveClick={(event: any) => {
 					if (completeOrgData && completeOrgData.length > 0) {
 						handleNext(1);
 					}
 				}}
-				handleCancelClick={handleCancel}
+				handleCancelClick={(e: any) => {
+					handleCancel(e);
+					// removeLocalStorageItem('showCallouts');
+					props.updateCalloutPanel && props.updateCalloutPanel('');
+					setTimeout(() => {
+						props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
+					}, 500);
+				}}
 				hideDefaultButton={false}
 				isSaveButtonDisabled={!(completeOrgData && completeOrgData.length > 0 && selectedTeamIds.length > 0)}
 				saveButtonText={'Next'}

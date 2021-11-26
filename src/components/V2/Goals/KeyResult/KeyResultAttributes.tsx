@@ -47,7 +47,8 @@ import { AddIconSvg, AspirationalIcon, DashIcon, OperationalIcon, EditIcon } fro
 import { NumberFormatComponent } from '../../../Common/NumberFormat';
 import { CallOutTooltip } from '../../../OkrAction/CallOutTooltip';
 import { AssignContributors } from '../../../Common/assignment/AssignContributors';
-import { getLocalStorageItem, removeLocalStorageItem } from '../../../../services/StorageService';
+import { getLocalStorageItem } from '../../../../services/StorageService';
+import { calloutsDataForKeyResult, defaultCalloutProps } from '../../../../config/constant';
 
 export const KeyResultAttributes: React.FC<any> = (props) => {
 	const {
@@ -574,155 +575,12 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	//callout popup
 	const [showCallouts, setShowCallouts] = useState<boolean>(false);
 	useEffect(() => {
-		if (getLocalStorageItem('showCallouts')) {
+		if (getLocalStorageItem('showCallouts') && props.activeOnboardingPanel) {
 			setShowCallouts(true);
 		}
-	}, [props.onboardingCount]);
-	const initialCallout = {
-		open: false,
-		text: '',
-		placement: '',
-		classname: '',
-		currentCallout: '',
-		currentCalloutIndex: 0,
-		prev: false,
-		next: false,
-		done: false,
-	};
-	const calloutsData = [
-		{
-			open: true,
-			text: `${t('krTeamGuidedText')}`,
-			placement: 'left-start',
-			classname: 'krTeamGuidedText',
-			currentCallout: 'krTeamText',
-			currentCalloutIndex: 0,
-			prev: false,
-			next: true,
-			done: false,
-		},
-		{
-			open: true,
-			text: `${t('krTitleGuidedText')}`,
-			placement: 'left-start',
-			classname: '',
-			currentCallout: 'KrTitleText',
-			currentCalloutIndex: 1,
-			prev: true,
-			next: true,
-			done: false,
-		},
-		{
-			open: true,
-			text: `${t('krDuedateGuidedText')}`,
-			placement: 'left-start',
-			classname: 'middle-md-10',
-			currentCallout: 'KrDueDate',
-			currentCalloutIndex: 2,
-			prev: true,
-			next: true,
-			done: false,
-		},
-		{
-			open: true,
-			text: `${t('measurementGuidedText')}`,
-			placement: 'left-start',
-			classname: 'middle-md',
-			currentCallout: 'Krmeasurement',
-			currentCalloutIndex: 3,
-			prev: true,
-			next: true,
-			done: false,
-		},
-		{
-			open: true,
-			text: `${t('krcontributorsGuidedText')}`,
-			placement: 'left-start',
-			classname: '',
-			currentCallout: 'Krcontributors',
-			currentCalloutIndex: 4,
-			prev: true,
-			next: false,
-			done: true,
-		},
-		{
-			open: true,
-			text: `${t('letsAssignContributorGuidedText')}`,
-			placement: 'left-start',
-			classname: 'middle-md-10 assignContributorTooltip',
-			currentCallout: '',
-			currentCalloutIndex: 5,
-			prev: false,
-			next: false,
-			done: true,
-		},
-		{
-			open: true,
-			text: `${t('assignTargetGuidedText')}`,
-			placement: 'left-start',
-			classname: 'middle-md-10',
-			currentCallout: 'assignTargetTitle',
-			currentCalloutIndex: 6,
-			prev: false,
-			next: true,
-			done: false,
-		},
-		{
-			open: true,
-			text: `${t('assignKrTargetGuidedText')}`,
-			placement: 'top-start',
-			classname: 'assignkr-target-guidedtext',
-			currentCallout: 'assignKrTarget',
-			currentCalloutIndex: 7,
-			prev: true,
-			next: true,
-			done: false,
-		},
-		{
-			open: true,
-			text: `${t('assignKrDueDateGuidedText')}`,
-			placement: 'top-start',
-			classname: 'assignkr-date-guidedtext',
-			currentCallout: 'assignKrCommonDueDate',
-			currentCalloutIndex: 8,
-			prev: true,
-			next: false,
-			done: true,
-		},
-		{
-			open: true,
-			text: `${t('showContributors')}`,
-			placement: 'left-start',
-			classname: 'middle-md-10',
-			currentCallout: 'contributerList',
-			currentCalloutIndex: 9,
-			prev: false,
-			next: false,
-			done: true,
-		},
-		{
-			open: true,
-			text: `${t('indvContributors')}`,
-			placement: 'left-start',
-			classname: '',
-			currentCallout: 'indvcontributerList',
-			currentCalloutIndex: 10,
-			prev: false,
-			next: false,
-			done: true,
-		},
-		{
-			open: true,
-			text: `${t('letsAssignIndContributorGuidedText')}`,
-			placement: 'left-start',
-			classname: 'middle-md-10 assignContributorTooltip',
-			currentCallout: '',
-			currentCalloutIndex: 11,
-			prev: false,
-			next: false,
-			done: true,
-		},
-	];
+	}, [props.onboardingCount, props.activeOnboardingPanel]);
+	const initialCallout = defaultCalloutProps;
+	const calloutsData = calloutsDataForKeyResult;
 	const [callOut, setCallOut] = useState(initialCallout);
 	const [anchorElCallouts, setAnchorElCallouts] = useState(null);
 	const inputRefKrTitle: any = useRef();
@@ -1287,6 +1145,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 													showAssignKrTitleCallouts={showAssignKrTitleCallouts}
 													setShowAssignKrTitleCallouts={setShowAssignKrTitleCallouts}
 													calloutsData={calloutsData}
+													updateCalloutPanel={props.updateCalloutPanel}
+													activeOnboardingPanel={activeOnboardingPanel}
 												/>
 											) : (
 												<Box className='kr-assign-contributor assignee-data'>
@@ -1337,7 +1197,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					anchorEl={anchorElCallouts}
 					setAnchorEl={setAnchorElCallouts}
 					setCallOut={setCallOut}
-					text={callOut.text}
+					text={t(callOut.text)}
 					placement={callOut.placement}
 					classname={callOut.classname}
 					handlePrev={() => prevCallout(callOut.currentCalloutIndex)}

@@ -286,11 +286,22 @@ export const KrContributorList: React.FC<any> = (props) => {
 	//callouts
 	const refcontributorList: any = useRef();
 	useEffect(() => {
+		props.updateCalloutPanel && props.updateCalloutPanel('');
+		setTimeout(() => {
+			props.updateCalloutPanel('krContributorDrawer');
+		}, 500);
+
+		return () => {
+			props.updateCalloutPanel && props.updateCalloutPanel('');
+		};
+	}, []);
+	useEffect(() => {
 		if (
 			filteredConList &&
 			filteredConList.length &&
 			getLocalStorageItem('showCallouts') &&
-			refcontributorList.current
+			refcontributorList.current &&
+			props.activeOnboardingPanel === 'krContributorDrawer'
 		) {
 			setTimeout(() => {
 				setAnchorElCallouts && setAnchorElCallouts(refcontributorList.current);
@@ -300,7 +311,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 			setAnchorElCallouts && setAnchorElCallouts(null);
 			setCallOut && setCallOut(initialCallout);
 		}
-	}, [filteredConList]);
+	}, [filteredConList, props.activeOnboardingPanel]);
 	return (
 		<Box className='contributors-list-panel' {...({ ref: refcontributorList } as any)}>
 			{filteredConList && filteredConList.length ? (

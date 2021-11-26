@@ -1,6 +1,5 @@
-import React, { Fragment, useState, useCallback, useEffect } from 'react';
-import { Avatar, Box, Typography, ListItemText } from '@material-ui/core';
-import { getUserName, getRandomBackgroundColor, getRandomColor } from '../../../../config/utils';
+import React, { Fragment, useState, useEffect } from 'react';
+import { Box } from '@material-ui/core';
 import { TeamContributorDetail } from './TeamContributorDetail';
 import { ContributorList } from './ContributorList';
 import { TeamMembersList } from './TeamMembersList';
@@ -11,7 +10,6 @@ export const TeamsKr: React.FC<any> = (props) => {
 	const {
 		treeNodesData,
 		open,
-		teamsLoading,
 		t,
 		setOpen,
 		keyAttribute,
@@ -22,11 +20,9 @@ export const TeamsKr: React.FC<any> = (props) => {
 		setSelectedValues,
 		onSaveTeamContributorsDetailClick,
 		completeOrgData,
-		setTreeNodesData,
 		selectedValues,
 		selectedMetricDetail,
 		getCurrencyIcon,
-		type,
 		durationCycleDetail,
 		objectiveStartDate,
 		objectiveEndDate,
