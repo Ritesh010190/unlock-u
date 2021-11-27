@@ -22,7 +22,6 @@ export const CallOutTooltip: React.FC<any> = (props) => {
 	const handleClose = () => {
 		props.setAnchorEl(null);
 		props.setCallOut({ open: false, text: '' });
-		setLocalStorageItem('hideCallouts', true);
 	};
 	const handleCloseModal = (event: any, type: Number) => {
 		if (type === 1) {

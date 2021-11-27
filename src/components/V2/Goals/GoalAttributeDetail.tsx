@@ -1447,7 +1447,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																			id={item.goalTypeId === Enums.ONE ? 'teamBtn' : 'individualBtn'}
 																			icon={item.goalTypeId === Enums.ONE ? <TeamIcon /> : <IndividualIcon />}
 																			title={
-																				!getLocalStorageItem('showCallouts') || getLocalStorageItem('hideCallouts')
+																				!getLocalStorageItem('showCallouts') || anchorElCallouts === null
 																					? item.goalTypeId === Enums.ONE
 																						? t('teamsToggleBtn')
 																						: t('indvToggleBtn')
@@ -1514,7 +1514,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																			id={item.goalTypeId === Enums.ONE ? 'teamBtn' : 'individualBtn'}
 																			icon={item.goalTypeId === Enums.ONE ? <TeamIcon /> : <IndividualIcon />}
 																			title={
-																				!getLocalStorageItem('showCallouts') || getLocalStorageItem('hideCallouts')
+																				!getLocalStorageItem('showCallouts') || anchorElCallouts === null
 																					? item.goalTypeId === Enums.ONE
 																						? t('teamsToggleBtn')
 																						: t('indvToggleBtn')
@@ -1883,13 +1883,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 										updateGoalStartDate(detail, false);
 									}
 								}}
-								type={
-									!getLocalStorageItem('showCallouts') ||
-									getLocalStorageItem('hideCallouts') ||
-									anchorElCallouts === null
-										? 'goal'
-										: ''
-								}
+								type={!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? 'goal' : ''}
 							/>
 							<DatePicker
 								currentCycleEndDate={currentCycleEndDate}
@@ -1952,9 +1946,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 									}
 								}}
 								type={
-									!getLocalStorageItem('showCallouts') ||
-									getLocalStorageItem('hideCallouts') ||
-									anchorElCallouts === null
+									!getLocalStorageItem('showCallouts') || anchorElCallouts === null || anchorElCallouts === null
 										? 'goal'
 										: ''
 								}
