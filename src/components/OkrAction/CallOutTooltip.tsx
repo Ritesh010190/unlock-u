@@ -83,7 +83,16 @@ export const CallOutTooltip: React.FC<any> = (props) => {
 								>
 									{showPrevious && <OKRButton className='prev-btn' text={t('prevText')} handleClick={handlePrev} />}
 									{showNext && <OKRButton className='next-btn' text={t('NextText')} handleClick={handleNext} />}
-									{showDone && <OKRButton className='done-btn' text={t('gotItText')} handleClick={handleClose} />}
+									{showDone && (
+										<OKRButton
+											className='done-btn'
+											text={t('gotItText')}
+											handleClick={() => {
+												handleClose();
+												setLocalStorageItem(props.activeOnboardingPanel + 'calloutDone', true);
+											}}
+										/>
+									)}
 								</Box>
 							</>
 						</Grow>

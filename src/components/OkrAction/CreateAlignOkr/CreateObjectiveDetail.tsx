@@ -176,21 +176,6 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 		}
 	};
 
-	useEffect(() => {
-		if (showAddGoal) {
-			const timeout = setTimeout(() => {
-				inputRefOkrTitle.current.focus();
-				//Callout for OKR Title Field
-				setAnchorElCallouts(inputRefOkrTitle.current);
-				setCallOut(calloutsData[0]);
-			}, 500);
-			return () => {
-				clearTimeout(timeout);
-			};
-		}
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [inputRefOkrTitle]);
-
 	const [handIconShowed, setHandIconShowed] = useState(false);
 	//black tooltip for seeting icon
 	useEffect(() => {
@@ -219,7 +204,12 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 	}, [objectiveDetail.objectiveName]);
 
 	useEffect(() => {
-		if (showAddGoal && activeOnboardingPanel === 'createOkr') {
+		if (
+			showAddGoal &&
+			activeOnboardingPanel === 'createOkr' &&
+			getLocalStorageItem('createOkrcalloutDone') === null &&
+			getLocalStorageItem('showCallouts') === 'true'
+		) {
 			setShowCallouts(true);
 			const timeout = setTimeout(() => {
 				inputRefOkrTitle.current.focus();
@@ -233,7 +223,6 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [activeOnboardingPanel]);
-
 	return (
 		<Collapse in={showAddGoal}>
 			<Box className='create-okr-card' id='create-okr-card'>
@@ -497,6 +486,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 						showDone={callOut.done}
 						initialCallout={initialCallout}
 						tooltipIcon={callOut.tooltipIcon}
+						activeOnboardingPanel={activeOnboardingPanel}
 					/>
 				)}
 				{modalPropsOKR.open && (

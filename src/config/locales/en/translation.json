@@ -850,7 +850,7 @@
 	"tourBandText2":"I am here to guide you to make the most out of OKRs.",
 	"tourBandText3":"You can always start your tour from here!",
 	"guideMeText":"Guide me!",
-	"guideMeAlertText":"You can always resume this<br /> 'on-boarding' journey by clicking on 'Guide me' panel at bottom left. &#60;Click 'Yes' to close this journey&#62;",
+	"guideMeAlertText":"You can always resume 'On-Boarding' journey by clicking on 'Guide me' panel.<br>Click 'Yes' to close this journey",
 	"prevText":"Prev",
 	"NextText":"Next",
 	"gotItText":"Got It"

@@ -547,6 +547,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 						setGaolAttrDateError(defaultGaolDateError);
 						setOpenDrawer(false);
 						setGoalsAttribute({});
+						props.updateCalloutPanel && props.updateCalloutPanel('createOkr');
 					}
 				}
 			}
@@ -564,6 +565,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 			} else {
 				setGoalsAttribute({});
 				setOpenDrawer(false);
+				props.updateCalloutPanel && props.updateCalloutPanel('createOkr');
 			}
 		}
 	};
@@ -606,6 +608,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 				setIsSaveDisabled(true);
 				setOpenDrawer(false);
 				setGoalsAttribute({});
+				props.updateCalloutPanel && props.updateCalloutPanel('createOkr');
 			} else if (modalProps.type === 'Goal') {
 				if (autoSaveData) {
 					const { myGoalsDetails } = objectiveDetail;

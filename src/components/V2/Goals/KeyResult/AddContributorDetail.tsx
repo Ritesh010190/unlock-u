@@ -487,6 +487,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 	//callouts
 	const krAssignType: any = useRef();
 	useEffect(() => {
+		props.updateCalloutPanel('');
 		if (type === 2 && contributorDetail && contributorDetail.length && krContributorDetail?.goalTypeId !== 1) {
 			setTimeout(() => {
 				setAnchorElCallouts && setAnchorElCallouts(krAssignType.current);
