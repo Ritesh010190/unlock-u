@@ -50,6 +50,7 @@ export const ContributorList: React.FC<any> = (props) => {
 		targetValue,
 		dueCycle,
 		setCallOut,
+		anchorElCallouts,
 		setAnchorElCallouts,
 		initialCallout,
 		showAssignKrDateCallouts,
@@ -222,16 +223,23 @@ export const ContributorList: React.FC<any> = (props) => {
 	const inputRefcommonDueDateOther: any = useRef();
 	const inputRefstartTarget: any = useRef();
 	const inputRefstartTargetOther: any = useRef();
-
 	useEffect(() => {
-		removeLocalStorageItem('hideCallouts');
+		props.updateCalloutPanel && props.updateCalloutPanel('');
+		setTimeout(() => {
+			props.updateCalloutPanel('assignTargetDrawer');
+		}, 500);
+
+		return () => {
+			props.updateCalloutPanel && props.updateCalloutPanel('');
+		};
+	}, []);
+	useEffect(() => {
 		setShowAssignKrTargetCallouts && setShowAssignKrTargetCallouts(false);
 		setAnchorElCallouts && setAnchorElCallouts(null);
 		setCallOut && setCallOut(initialCallout);
 		if (
-			selectedUsersData &&
-			selectedUsersData.length > 0 &&
 			open &&
+			props.activeOnboardingPanel === 'assignTargetDrawer' &&
 			getLocalStorageItem('showCallouts') &&
 			assignTarget.current
 		) {
@@ -243,14 +251,13 @@ export const ContributorList: React.FC<any> = (props) => {
 			setAnchorElCallouts && setAnchorElCallouts(null);
 			setCallOut && setCallOut(initialCallout);
 		}
-	}, [selectedUsersData && selectedUsersData.length > 0]);
+	}, [props.activeOnboardingPanel && open]);
 	useEffect(() => {
 		//Callout for prev Assign Kr Title
 		if (showAssignKrTitleCallouts && assignTarget) {
 			setAnchorElCallouts && setAnchorElCallouts(assignTarget.current);
 			setCallOut && setCallOut(calloutsData[6]);
 			setShowAssignKrTargetCallouts(false);
-			//setShowAssignKrTitleCallouts(false);
 		}
 	}, [showAssignKrTitleCallouts]);
 	useEffect(() => {
@@ -274,7 +281,6 @@ export const ContributorList: React.FC<any> = (props) => {
 			} else {
 				setCallOut && setCallOut(calloutsData[7]);
 			}
-			//setShowAssignKrTitleCallouts(false);
 		}
 	}, [showAssignKrTargetCallouts]);
 
@@ -353,8 +359,7 @@ export const ContributorList: React.FC<any> = (props) => {
 																					{selectedUser?.isExternal && (
 																						<Tooltip
 																							title={
-																								!getLocalStorageItem('showCallouts') ||
-																								getLocalStorageItem('hideCallouts')
+																								!getLocalStorageItem('showCallouts') || anchorElCallouts === null
 																									? t('externalContributorTooltip')
 																									: ''
 																							}
@@ -368,8 +373,7 @@ export const ContributorList: React.FC<any> = (props) => {
 																					)}
 																					<Tooltip
 																						title={
-																							!getLocalStorageItem('showCallouts') ||
-																							getLocalStorageItem('hideCallouts')
+																							!getLocalStorageItem('showCallouts') || anchorElCallouts === null
 																								? selectedUser?.teamName
 																								: ''
 																						}
@@ -458,8 +462,7 @@ export const ContributorList: React.FC<any> = (props) => {
 																						className={'edit-btn'}
 																						icon={<EditIcon />}
 																						title={
-																							!getLocalStorageItem('showCallouts') ||
-																							getLocalStorageItem('hideCallouts')
+																							!getLocalStorageItem('showCallouts') || anchorElCallouts === null
 																								? t('editLabel')
 																								: ''
 																						}
@@ -540,13 +543,27 @@ export const ContributorList: React.FC<any> = (props) => {
 							</Box>
 						}
 						moreButton={false}
-						handleDrawerClose={handleCancel}
+						handleDrawerClose={(e: any) => {
+							handleCancel(e);
+							// removeLocalStorageItem('showCallouts');
+							props.updateCalloutPanel && props.updateCalloutPanel('');
+							setTimeout(() => {
+								props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
+							}, 500);
+						}}
 						handleSaveClick={(event: any) => {
 							handleNext(2);
 							setAnchorElCallouts && setAnchorElCallouts(null);
 							setCallOut && setCallOut(initialCallout);
 						}}
-						handleCancelClick={props.handleCancel}
+						handleCancelClick={(e: any) => {
+							handleCancel(e);
+							// removeLocalStorageItem('showCallouts');
+							props.updateCalloutPanel && props.updateCalloutPanel('');
+							setTimeout(() => {
+								props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
+							}, 500);
+						}}
 						hideDefaultButton={false}
 						isSaveButtonDisabled={hasError}
 						saveButtonText={saveButtonText}

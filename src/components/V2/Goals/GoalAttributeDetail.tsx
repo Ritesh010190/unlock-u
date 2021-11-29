@@ -44,6 +44,7 @@ import AlertDialog from '../../Common/Dialog';
 import { LinkObjectivePopover } from './LinkObjectivePopover';
 import { TeamsOkr } from './TeamsOkr';
 import { CallOutTooltip } from '../../OkrAction/CallOutTooltip';
+import { calloutsDataForObjective, defaultCalloutProps } from '../../../config/constant';
 
 export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const {
@@ -114,86 +115,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			setShowCallouts(true);
 		}
 	}, [props.onboardingCount]);
-	const initialCallout = {
-		open: false,
-		text: '',
-		placement: '',
-		classname: '',
-		currentCallout: '',
-		currentCalloutIndex: 0,
-		prev: false,
-		next: false,
-		done: false,
-	};
-
-	const calloutsData = [
-		{
-			open: true,
-			text: `${t('okrTitleGuidedText')}`,
-			placement: 'left-start',
-			classname: '',
-			currentCallout: 'okrTitle',
-			currentCalloutIndex: 0,
-			prev: false,
-			next: true,
-			done: false,
-		},
-		{
-			open: true,
-			text: `${t('desGuidedText')}`,
-			placement: 'left-start',
-			classname: 'desGuided',
-			currentCallout: 'okrDesc',
-			currentCalloutIndex: 1,
-			prev: true,
-			next: true,
-			done: false,
-		},
-		{
-			open: true,
-			text: '',
-			placement: 'left-start',
-			classname: 'middle-md-5',
-			currentCallout: 'OkrTeamORIndividual',
-			currentCalloutIndex: 2,
-			prev: true,
-			next: true,
-			done: false,
-		},
-		{
-			open: true,
-			text: `${t('ownerGuidedText')}`,
-			placement: 'left-start',
-			classname: 'middle-md',
-			currentCallout: 'okrOwner',
-			currentCalloutIndex: 3,
-			prev: true,
-			next: true,
-			done: false,
-		},
-		{
-			open: true,
-			text: `${t('dateGuidedText')}`,
-			placement: 'left-start',
-			classname: 'middle-md-10',
-			currentCallout: 'okrDate',
-			currentCalloutIndex: 4,
-			prev: true,
-			next: true,
-			done: false,
-		},
-		{
-			open: true,
-			text: `${t('virtuaLinkGuidedText')}`,
-			placement: 'left-start',
-			classname: 'middle-md-10',
-			currentCallout: 'virtualLink',
-			currentCalloutIndex: 5,
-			prev: true,
-			next: true,
-			done: false,
-		},
-	];
+	const initialCallout = defaultCalloutProps;
+	const calloutsData = calloutsDataForObjective;
 	const [callOut, setCallOut] = useState(initialCallout);
 	const [anchorElCallouts, setAnchorElCallouts] = useState(null);
 	const inputRefOkrTitle: any = useRef();
@@ -1524,7 +1447,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																			id={item.goalTypeId === Enums.ONE ? 'teamBtn' : 'individualBtn'}
 																			icon={item.goalTypeId === Enums.ONE ? <TeamIcon /> : <IndividualIcon />}
 																			title={
-																				!getLocalStorageItem('showCallouts') || getLocalStorageItem('hideCallouts')
+																				!getLocalStorageItem('showCallouts') || anchorElCallouts === null
 																					? item.goalTypeId === Enums.ONE
 																						? t('teamsToggleBtn')
 																						: t('indvToggleBtn')
@@ -1591,7 +1514,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																			id={item.goalTypeId === Enums.ONE ? 'teamBtn' : 'individualBtn'}
 																			icon={item.goalTypeId === Enums.ONE ? <TeamIcon /> : <IndividualIcon />}
 																			title={
-																				!getLocalStorageItem('showCallouts') || getLocalStorageItem('hideCallouts')
+																				!getLocalStorageItem('showCallouts') || anchorElCallouts === null
 																					? item.goalTypeId === Enums.ONE
 																						? t('teamsToggleBtn')
 																						: t('indvToggleBtn')
@@ -1960,13 +1883,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 										updateGoalStartDate(detail, false);
 									}
 								}}
-								type={
-									!getLocalStorageItem('showCallouts') ||
-									getLocalStorageItem('hideCallouts') ||
-									anchorElCallouts === null
-										? 'goal'
-										: ''
-								}
+								type={!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? 'goal' : ''}
 							/>
 							<DatePicker
 								currentCycleEndDate={currentCycleEndDate}
@@ -2029,9 +1946,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 									}
 								}}
 								type={
-									!getLocalStorageItem('showCallouts') ||
-									getLocalStorageItem('hideCallouts') ||
-									anchorElCallouts === null
+									!getLocalStorageItem('showCallouts') || anchorElCallouts === null || anchorElCallouts === null
 										? 'goal'
 										: ''
 								}
@@ -2160,7 +2075,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					anchorEl={anchorElCallouts}
 					setAnchorEl={setAnchorElCallouts}
 					setCallOut={setCallOut}
-					text={callOut.text}
+					text={t(callOut.text)}
 					placement={callOut.placement}
 					classname={callOut.classname}
 					handlePrev={() => prevCallout(callOut.currentCalloutIndex)}

@@ -71,7 +71,6 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 	const handleCloseGuideMe = () => {
 		const activePanel = props.activeOnboardingPanel;
 		setLocalStorageItem('showCallouts', true);
-		removeLocalStorageItem('hideCallouts');
 		props.updateCalloutPanel('');
 
 		setTimeout(() => {
@@ -105,7 +104,6 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 	const handleClose = () => {
 		handleCloseBoard('ready');
 		setLocalStorageItem('showCallouts', true);
-		removeLocalStorageItem('hideCallouts');
 		props.updateCalloutPanel('createOkr');
 	};
 	const handleCloseBoard = async (type: any) => {

@@ -12,6 +12,7 @@ import { CallOutTooltip } from '../CallOutTooltip';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../../services/StorageService';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import AlertDialog from '../../Common/Dialog';
+import { calloutsDataForOKR, defaultCalloutProps } from '../../../config/constant';
 
 export const CreateObjectiveDetail: React.FC<any> = (props) => {
 	const {
@@ -172,92 +173,8 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 		}
 	}, []);
 
-	const initialCallout = {
-		open: false,
-		text: '',
-		placement: '',
-		classname: '',
-		currentCallout: '',
-		currentCalloutIndex: 0,
-		prev: false,
-		next: false,
-		done: false,
-		tooltipIcon: <></>,
-	};
-	const calloutsData = [
-		{
-			open: true,
-			text: `${t('createokrTitleGuidedText')}`,
-			placement: '',
-			classname: '',
-			currentCallout: 'okrTitle',
-			currentCalloutIndex: 0,
-			prev: false,
-			next: true,
-			done: false,
-			tooltipIcon: <></>,
-		},
-		{
-			open: true,
-			text: `${t('settingGuidedText')}`,
-			placement: '',
-			classname: '',
-			currentCallout: 'okrSetting',
-			currentCalloutIndex: 1,
-			prev: true,
-			next: true,
-			done: false,
-			tooltipIcon: <></>,
-		},
-		{
-			open: true,
-			text: '',
-			placement: '',
-			classname: 'create-title-guidedtext',
-			currentCallout: 'krTitle',
-			currentCalloutIndex: 2,
-			prev: true,
-			next: true,
-			done: false,
-			tooltipIcon: <></>,
-		},
-		{
-			open: true,
-			text: `${t('settingKrGuidedText')}`,
-			placement: '',
-			classname: 'setting-kr-guidedtext',
-			currentCallout: 'krSetting',
-			currentCalloutIndex: 3,
-			prev: true,
-			next: false,
-			done: true,
-			tooltipIcon: <></>,
-		},
-		{
-			open: true,
-			text: `${t('okrSettingTooltipText')}`,
-			placement: '',
-			classname: 'okr-tooltip',
-			currentCallout: 'okrSettingTooltip',
-			currentCalloutIndex: 4,
-			prev: false,
-			next: false,
-			done: false,
-			tooltipIcon: <HayHandIcon />,
-		},
-		{
-			open: true,
-			text: `${t('okrSettingTooltipText')}`,
-			placement: '',
-			classname: 'okr-tooltip kr-tooltip',
-			currentCallout: 'okrSettingTooltip',
-			currentCalloutIndex: 5,
-			prev: false,
-			next: false,
-			done: false,
-			tooltipIcon: <HayHandIcon />,
-		},
-	];
+	const initialCallout = defaultCalloutProps;
+	const calloutsData = calloutsDataForOKR;
 	const [callOut, setCallOut] = useState(initialCallout);
 	const [anchorElCallouts, setAnchorElCallouts] = useState(null);
 	const [showKrCallouts, setShowKrCallouts] = useState(false);
@@ -322,7 +239,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 	useEffect(() => {
 		//Callout for Setting OKR Icon
 		if (
-			(!getLocalStorageItem('showCallouts') || getLocalStorageItem('hideCallouts')) &&
+			(!getLocalStorageItem('showCallouts') || anchorElCallouts === null) &&
 			Boolean(objectiveDetail) &&
 			objectiveDetail.objectiveName.length >= 1
 		) {
@@ -365,7 +282,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 			<Box className='create-okr-card' id='create-okr-card'>
 				<OKRButton
 					className='cancel-btn'
-					title={!getLocalStorageItem('showCallouts') || getLocalStorageItem('hideCallouts') ? t('saveAndClose') : ''}
+					title={!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? t('saveAndClose') : ''}
 					icon={<CancelIcon />}
 					handleClick={(e) => handleCloseCreateGoal(e, 'cancel')}
 				/>
@@ -441,11 +358,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 												durationCycleDetail={durationCycleDetail}
 												handleEndOfMonthDateSelection={handleEndOfMonthDateSelection}
 												module='goal'
-												type={
-													!getLocalStorageItem('showCallouts') || getLocalStorageItem('hideCallouts')
-														? 'createGoal'
-														: ''
-												}
+												type={!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? 'createGoal' : ''}
 											/>
 										</Box>
 										<Typography variant='body2'>{`${t('cycle')} ${quarterSymbol}, ${year}`}</Typography>
@@ -478,7 +391,6 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 									}, 500);
 									setCallOut(initialCallout);
 									handleDrawerOpen(e);
-									removeLocalStorageItem('hideCallouts');
 								}}
 								handleOver={(e) => {
 									if (!getLocalStorageItem('showCallouts')) {
@@ -487,9 +399,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 									}
 								}}
 								text={t('attributesLabel')}
-								title={
-									!getLocalStorageItem('showCallouts') || getLocalStorageItem('hideCallouts') ? t('okrHoverText') : ''
-								}
+								title={!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? t('okrHoverText') : ''}
 								tooltipClassName='tooltip-layout1'
 							/>
 							<OKRButton
@@ -498,11 +408,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 								handleClick={(e) => handleCloseCreateGoal(e, 'delete')}
 								handleOver={(e) => {}}
 								text={t('deleteObjective')}
-								title={
-									!getLocalStorageItem('showCallouts') || getLocalStorageItem('hideCallouts')
-										? t('okrDeleteHoverText')
-										: ''
-								}
+								title={!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? t('okrDeleteHoverText') : ''}
 							/>
 							{objectiveDetail?.isTyped && isAutoSaving ? (
 								<Box className='spinner'>
@@ -511,7 +417,8 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 									<Box className='bounce3'></Box>
 								</Box>
 							) : (
-								objectiveDetail?.isTyped && isAutoSaving === false && <Typography variant='body2'>Saved</Typography>
+								objectiveDetail?.isTyped &&
+								isAutoSaving === false && <Typography variant='body2'>{t('saved')}</Typography>
 							)}
 						</Typography>
 					) : getLocalStorageItem('showCallouts') ? (
@@ -551,6 +458,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 							isAutoSaving={isAutoSaving}
 							setIsDataSaved={setIsDataSaved}
 							setCallOut={setCallOut}
+							anchorElCallouts={anchorElCallouts}
 							setAnchorElCallouts={setAnchorElCallouts}
 							initialCallout={initialCallout}
 							showKrCallouts={showKrCallouts}
@@ -599,7 +507,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 							disabled={isDisabled() || isAutoSaving || formSubmit || objectiveDetail?.objectiveName?.trim() === ''}
 							handleClick={(event: any) => validateOkrData(event, 1)} //handleSaveObjective(event, 1)
 							title={
-								!getLocalStorageItem('showCallouts') || getLocalStorageItem('hideCallouts')
+								!getLocalStorageItem('showCallouts') || anchorElCallouts === null
 									? isDisabled()
 										? t('okrButtonDisableTooltip')
 										: t('okrSubmitAnotherButtonTooltip')
@@ -620,7 +528,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 							}
 							handleClick={(event: any) => validateOkrData(event, 2)} //handleSaveObjective(event, 2)
 							title={
-								!getLocalStorageItem('showCallouts') || getLocalStorageItem('hideCallouts')
+								!getLocalStorageItem('showCallouts') || anchorElCallouts === null
 									? isDisabled()
 										? t('okrButtonDisableTooltip')
 										: t('okrSubmitButtonTooltip')
@@ -637,7 +545,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 						anchorEl={anchorElCallouts}
 						setAnchorEl={setAnchorElCallouts}
 						setCallOut={setCallOut}
-						text={callOut.text}
+						text={t(callOut.text)}
 						placement={callOut.placement}
 						classname={callOut.classname}
 						handlePrev={() => prevCallout(callOut.currentCalloutIndex)}

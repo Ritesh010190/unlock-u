@@ -136,7 +136,6 @@ export const Goals: React.FC<any> = (props) => {
 		}
 
 		removeLocalStorageItem('showCallouts');
-		removeLocalStorageItem('hideCallouts');
 		props.updateCalloutPanel('');
 		// props.updateOnboardingCount({
 		// 	skipCount: 0,
@@ -155,6 +154,9 @@ export const Goals: React.FC<any> = (props) => {
 			props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
 			fetchOkr(true);
 		}
+
+		const data = `empId=${userDetail.employeeId}&cycle=${currentCycleId}&year=${year}`;
+		props.getDashboardProgress(data);
 
 		return () => {
 			setShowAddGoal(false);
@@ -653,13 +655,8 @@ export const Goals: React.FC<any> = (props) => {
 		setLocalStorageItem('maxGoalObjectiveId', maxGoalObjectiveId);
 		/**---Max Id ------------ */
 		setFormSubmit(true);
-		const { metricMasters } = okrMasterData || [];
-		const noUnit = metricMasters?.find((item: any) => item.isDefault);
 		const updatedGoalDetail = objectiveDetail.myGoalsDetails.map((item: any) => {
 			item.keyDescription = item?.keyDescription?.trim();
-			if (item.metricId === 0) {
-				//item.metricId = noUnit?.metricId; // Fix Here for default Id
-			}
 			setGoalStatusId(type, item);
 			item.goalStatusId = objectiveDetail?.goalStatusId || item.goalStatusId;
 			item.contributors = objectiveDetail?.isPrivate
@@ -711,7 +708,7 @@ export const Goals: React.FC<any> = (props) => {
 							? response.data.messageList.Result
 							: t('successMessageForOkrCreation'),
 						{
-							variant: 'success',
+							variant: type === Enums.THREE ? 'info' : 'success',
 							autoHideDuration: 3000,
 						}
 					);
@@ -787,9 +784,13 @@ export const Goals: React.FC<any> = (props) => {
 	};
 
 	useEffect(() => {
+		filterMyOkr(originalGoalList);
+	}, [cardDashboard, originalGoalList]);
+
+	const filterMyOkr = (myOkrs: any) => {
 		let isFilter = 0;
 		if (Object.keys(cardDashboard).length) {
-			const filteredArray = originalGoalList.filter((item: any) => {
+			const filteredArray = myOkrs.filter((item: any) => {
 				const filterObj = cardDashboard;
 				for (const property in filterObj) {
 					isFilter += filterObj[property] ? 1 : 0;
@@ -798,9 +799,9 @@ export const Goals: React.FC<any> = (props) => {
 					}
 				}
 			});
-			setMyGoalList(isFilter === 0 ? originalGoalList : filteredArray);
+			setMyGoalList(isFilter === 0 ? myOkrs : filteredArray);
 		}
-	}, [cardDashboard, originalGoalList]);
+	};
 
 	return (
 		<Fragment>
@@ -892,6 +893,7 @@ export const Goals: React.FC<any> = (props) => {
 						handleCardClick={handleCardClick}
 						cardDashboard={cardDashboard}
 						setCardDashboard={setCardDashboard}
+						filterMyOkr={filterMyOkr}
 					/>
 				</Box>
 			</Box>

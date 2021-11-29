@@ -1931,7 +1931,7 @@
 	margin-top: 0.5em;
 	@include animation(fade-in 0.8s);
 	&.assignContributorTooltip {
-		z-index: 9999;
+		z-index: 9991;
 	}
 	&.create-title-guidedtext {
 		margin-left: -1.5625em;
@@ -2210,9 +2210,9 @@
 }
 .guideme-home {
 	.tour-band {
-		display: none;
+		display: block;
 		&#guide-tour-nolocked {
-			display: block;
+			//display: block;
 		}
 	}
 	&.guide-me-check {

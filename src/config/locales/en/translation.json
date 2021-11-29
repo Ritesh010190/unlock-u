@@ -642,7 +642,7 @@
 	"decline": "Decline",
 	"deleteKRContributor": "Are you sure you want to delete this contributor?",
 	"blankValueText": "Please enter value",
-	"saved": "Saved",
+	"saved": "Draft Saved",
 	"draft": "Draft",
 	"savedAsDraft": "Saved as Draft",
 	"archive": "Archive",
@@ -845,5 +845,14 @@
 	"krAddedSuccessMsg" : "Your Key Results Attributes saved successfully.",
 	"metricNotChangeMessage" : "Metric selected cannot be changed from here",
 	"addMessagePlaceholder" : "Type your message here...",
-	"selectFromListDots": "Select from the list..."
+	"selectFromListDots": "Select from the list...",
+	"tourBandText1":"Let’s explore together!",
+	"tourBandText2":"I am here to guide you to make the most out of OKRs.",
+	"tourBandText3":"You can always start your tour from here!",
+	"guideMeText":"Guide me!",
+	"guideMeAlertText":"Are you sure you want to end the guided tour?",
+	"prevText":"Prev",
+	"NextText":"Next",
+	"gotItText":"Got It"
+
 }

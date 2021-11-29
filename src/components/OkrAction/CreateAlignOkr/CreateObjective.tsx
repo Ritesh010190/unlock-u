@@ -579,7 +579,6 @@ export const CreateObjective: React.FC<any> = (props) => {
 				details: { id: '' },
 			});
 			removeLocalStorageItem('showCallouts');
-			removeLocalStorageItem('hideCallouts');
 			props.updateCalloutPanel('');
 		} else if (type === 'delete') {
 			setModalProps({
@@ -594,7 +593,6 @@ export const CreateObjective: React.FC<any> = (props) => {
 			Boolean(isGoalCreated) && fetchOkr(true);
 			setIsGoalCreated(false);
 			removeLocalStorageItem('showCallouts');
-			removeLocalStorageItem('hideCallouts');
 			props.updateCalloutPanel('');
 		}
 		setIsTabChanged(false);
@@ -629,7 +627,6 @@ export const CreateObjective: React.FC<any> = (props) => {
 					handleSaveObjective(event, 3); // Save as Draft
 				}
 				removeLocalStorageItem('showCallouts');
-				removeLocalStorageItem('hideCallouts');
 				props.updateCalloutPanel('');
 			}
 		} else if (type === 2) {
@@ -783,7 +780,6 @@ export const CreateObjective: React.FC<any> = (props) => {
 			if (response === 'success') {
 				if (type !== 4) {
 					removeLocalStorageItem('showCallouts');
-					removeLocalStorageItem('hideCallouts');
 					props.updateCalloutPanel('');
 				}
 

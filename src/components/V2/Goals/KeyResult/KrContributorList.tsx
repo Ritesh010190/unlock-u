@@ -286,11 +286,22 @@ export const KrContributorList: React.FC<any> = (props) => {
 	//callouts
 	const refcontributorList: any = useRef();
 	useEffect(() => {
+		props.updateCalloutPanel && props.updateCalloutPanel('');
+		setTimeout(() => {
+			props.updateCalloutPanel('krContributorDrawer');
+		}, 500);
+
+		return () => {
+			props.updateCalloutPanel && props.updateCalloutPanel('');
+		};
+	}, []);
+	useEffect(() => {
 		if (
 			filteredConList &&
 			filteredConList.length &&
 			getLocalStorageItem('showCallouts') &&
-			refcontributorList.current
+			refcontributorList.current &&
+			props.activeOnboardingPanel === 'krContributorDrawer'
 		) {
 			setTimeout(() => {
 				setAnchorElCallouts && setAnchorElCallouts(refcontributorList.current);
@@ -300,7 +311,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 			setAnchorElCallouts && setAnchorElCallouts(null);
 			setCallOut && setCallOut(initialCallout);
 		}
-	}, [filteredConList]);
+	}, [filteredConList, props.activeOnboardingPanel]);
 	return (
 		<Box className='contributors-list-panel' {...({ ref: refcontributorList } as any)}>
 			{filteredConList && filteredConList.length ? (
@@ -419,7 +430,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 											<ListItem className='user-col2'>
 												<Tooltip
 													title={
-														!getLocalStorageItem('showCallouts') || getLocalStorageItem('hideCallouts')
+														!getLocalStorageItem('showCallouts') || anchorElCallouts === null
 															? t('metricNotChangeMessage')
 															: ''
 													}
@@ -455,9 +466,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 														icon={<EditIcon />}
 														handleClick={(event: any) => onEditContributor(event, item, 'Edit')}
 														title={
-															!getLocalStorageItem('showCallouts') || getLocalStorageItem('hideCallouts')
-																? t('editLabel')
-																: ''
+															!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? t('editLabel') : ''
 														}
 													/>
 													<OKRButton
@@ -465,11 +474,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 														disabled={false}
 														icon={<DeleteIcon />}
 														handleClick={(event: any) => onDeleteContributor(event, item, 'Delete')}
-														title={
-															!getLocalStorageItem('showCallouts') || getLocalStorageItem('hideCallouts')
-																? t('delete')
-																: ''
-														}
+														title={!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? t('delete') : ''}
 													/>
 												</Box>
 											</ListItem>

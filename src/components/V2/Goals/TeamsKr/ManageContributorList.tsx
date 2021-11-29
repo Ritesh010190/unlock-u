@@ -4,6 +4,7 @@ import { AddEditContributorDetail } from './AddEditContributorDetail';
 import { KrContributorList } from '../KeyResult/KrContributorList';
 import { OKRDrawer } from '../../../Common/OKRDrawer';
 import _ from 'lodash';
+import { removeLocalStorageItem } from '../../../../services/StorageService';
 
 export const ManageContributorList: React.FC<any> = (props) => {
 	const {
@@ -56,6 +57,10 @@ export const ManageContributorList: React.FC<any> = (props) => {
 	const handleCancel = () => {
 		setAnchorElCallouts && setAnchorElCallouts(null);
 		setCallOut && setCallOut(initialCallout);
+		props.updateCalloutPanel && props.updateCalloutPanel('');
+		setTimeout(() => {
+			props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
+		}, 500);
 		setCurrentScreen(0);
 		handleClose();
 	};
