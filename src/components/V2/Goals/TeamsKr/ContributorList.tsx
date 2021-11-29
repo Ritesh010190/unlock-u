@@ -575,6 +575,7 @@ export const ContributorList: React.FC<any> = (props) => {
 									handleBack(0);
 									setAnchorElCallouts && setAnchorElCallouts(null);
 									setCallOut && setCallOut(initialCallout);
+									props.updateCalloutPanel && props.updateCalloutPanel('backButtonPress');
 								}}
 							>
 								{<KeyboardBackspaceIcon />}
