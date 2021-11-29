@@ -23,7 +23,6 @@ const getTourBand = (props: any, t: any) => {
 					className={`tour-band ${
 						props.openTourBand ? 'active-band' : props.openTourBandText ? 'openTourBandText' : ''
 					}`}
-					//id={currentCycleId === cycleId && !props.listOkrResult.isLocked ? 'guide-tour-nolocked' : ''}
 				>
 					<Box className='guide-me-tour-action'>
 						<Box className='guided-intro'>
