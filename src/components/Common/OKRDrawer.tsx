@@ -1,5 +1,5 @@
 import React, { Fragment, useEffect, useRef, useState } from 'react';
-import { Drawer, Button, Box, Typography, Grid, Switch } from '@material-ui/core';
+import { Drawer, Button, Box, Typography, Grid, Switch, Tooltip } from '@material-ui/core';
 import { OKRButton } from './OKRButton';
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 import LinearLoader from './Loader';
@@ -44,6 +44,7 @@ interface OKRDrawerProps {
 	activeOnboardingPanel?: any;
 	handlePrevForSubmit?: () => void;
 	setShowSubmitCallouts?: (value: boolean) => void;
+	nextButtonTooltip?: any;
 }
 
 export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
@@ -61,6 +62,7 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 		loader,
 		cancelBtnText,
 		saveButtonText,
+		nextButtonTooltip,
 		cancelBtnClass,
 		cancelBtnIcon,
 		isCancelButtonDisabled,
@@ -178,6 +180,7 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 							/>
 							<OKRButton
 								disabled={isSaveButtonDisabled || false}
+								title={nextButtonTooltip}
 								className='button-blue-filled'
 								text={saveButtonText || 'Save'}
 								handleClick={handleSaveClick}
