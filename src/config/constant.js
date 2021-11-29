@@ -394,3 +394,46 @@ export const calloutsDataForObjective = [
 		tooltipIcon: <DefaultIcon />,
 	},
 ];
+
+/**
+ * This method adds placeholder based on its index
+ * @param key Number
+ */
+export const getPlaceHolderText = (key, isFirstTimeUser) => {
+	//Checking if first time user
+	if (isFirstTimeUser) {
+		switch (key) {
+			case 0:
+				return 'letsAddFirstKR';
+			case 1:
+				return 'letsAddAnotherKR';
+			case 2:
+				return 'wantAddAnother';
+			case 3:
+				return 'addFourthKey';
+			case 4:
+				return 'addFifthKey';
+			case 5:
+				return 'specialObjectiveKey';
+			default:
+				return 'specialObjectiveKey';
+		}
+	} else {
+		switch (key) {
+			case 0:
+				return 'addKeyRes';
+			case 1:
+				return 'AddAnotherKeyRes';
+			case 2:
+				return 'wantAddAnother';
+			case 3:
+				return 'addFourthKey';
+			case 4:
+				return 'addFifthKey';
+			case 5:
+				return 'specialObjectiveKey';
+			default:
+				return 'specialObjectiveKey';
+		}
+	}
+};

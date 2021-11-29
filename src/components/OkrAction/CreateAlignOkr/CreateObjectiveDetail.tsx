@@ -1,15 +1,15 @@
 import React, { Fragment, useEffect, useRef, useState } from 'react';
-import { Box, ClickAwayListener, Collapse, Slider, TextField, Tooltip, Typography } from '@material-ui/core';
+import { Box, Collapse, Slider, TextField, Typography } from '@material-ui/core';
 import { CancelIcon } from '../../../config/svg/Action';
 import { Enums } from '../../../config/enums';
 import DatePicker from '../../Common/DatePicker';
-import { SaveAsDraft, SettingsIcon } from '../../../config/svg/MyGoalSvg';
+import { SettingsIcon } from '../../../config/svg/MyGoalSvg';
 import { CreateKeyResult } from './../../V2/Goals/KeyResult/CreateKeyResult';
 import { OKRButton } from '../../Common/OKRButton';
 import { getUserDetails } from '../../../config/utils';
-import { AddIconSvg, DeleteIcon, HayHandIcon } from '../../../config/svg/CommonSvg';
+import { AddIconSvg, DeleteIcon } from '../../../config/svg/CommonSvg';
 import { CallOutTooltip } from '../CallOutTooltip';
-import { getLocalStorageItem, removeLocalStorageItem } from '../../../services/StorageService';
+import { getLocalStorageItem } from '../../../services/StorageService';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import AlertDialog from '../../Common/Dialog';
 import { calloutsDataForOKR, defaultCalloutProps } from '../../../config/constant';
@@ -119,49 +119,6 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 				module: 'validateForm',
 				data: {},
 			});
-		}
-	};
-
-	/**
-	 * This method adds placeholder based on its index
-	 * @param key Number
-	 */
-	const getPlaceHolderText = (key: Number, isFirstTimeUser: any) => {
-		//Checking if first time user
-		if (isFirstTimeUser) {
-			switch (key) {
-				case 0:
-					return t('letsAddFirstKR');
-				case 1:
-					return t('letsAddAnotherKR');
-				case 2:
-					return t('wantAddAnother');
-				case 3:
-					return t('addFourthKey');
-				case 4:
-					return t('addFifthKey');
-				case 5:
-					return t('specialObjectiveKey');
-				default:
-					return t('specialObjectiveKey');
-			}
-		} else {
-			switch (key) {
-				case 0:
-					return t('addKeyRes');
-				case 1:
-					return t('AddAnotherKeyRes');
-				case 2:
-					return t('wantAddAnother');
-				case 3:
-					return t('addFourthKey');
-				case 4:
-					return t('addFifthKey');
-				case 5:
-					return t('specialObjectiveKey');
-				default:
-					return t('specialObjectiveKey');
-			}
 		}
 	};
 
@@ -476,21 +433,6 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 				)}
 
 				<Box display='flex' justifyContent='flex-end'>
-					{/* <Box
-						className={`create-okr-actions ${
-							Boolean(objectiveDetail) && objectiveDetail?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR
-								? ''
-								: 'hidden-actions'
-						}`}
-					>
-						<OKRButton
-							className='button-blue-text draft-btn'
-							icon={<SaveAsDraft />}
-							text={t('saveAsDraft')}
-							disabled={isAutoSaving || formSubmit || objectiveDetail?.objectiveName?.trim() === ''}
-							handleClick={(event: any) => handleSaveObjective(event, 3)}
-						/>
-					</Box> */}
 					<Box
 						className={`create-okr-actions ${
 							Boolean(objectiveDetail) && objectiveDetail?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR
