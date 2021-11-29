@@ -47,7 +47,7 @@ import {
 	getLinkObjectiveData,
 	changeOwnerData,
 	getRecentContributordDetail,
-	// getDashboardProgress,
+	getDashboardProgress,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import { addAlignmentFilter, updateObjetciveDueDate } from '../../action/alignment';
@@ -138,8 +138,8 @@ const mapStateToProps = (state) => {
 		activeOnboardingPanel: state.onboardingReducer.activeOnboardingPanel,
 		dashboardCurrentTab: state.commonReducer.dashboardCurrentTab,
 
-		// dashboardProgressStatus: state.okrReducer.dashboardProgressStatus,
-		// dashboardProgressData: state.okrReducer.dashboardProgressData,
+		dashboardProgressStatus: state.okrReducer.dashboardProgressStatus,
+		dashboardProgressData: state.okrReducer.dashboardProgressData,
 	};
 };
 
@@ -225,7 +225,7 @@ const mapDispatchToProps = (dispatch) =>
 			getOnboardingCount,
 			updateCalloutPanel,
 			updateObjetciveDueDate,
-			// getDashboardProgress,
+			getDashboardProgress,
 		},
 		dispatch
 	);
