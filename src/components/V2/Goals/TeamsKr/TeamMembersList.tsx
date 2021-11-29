@@ -250,10 +250,14 @@ export const TeamMembersList: React.FC<any> = (props) => {
 	};
 	//callouts
 	const letsAssignContributorTitle: any = useRef();
+	const [backButtonPress, setBackButtonPress] = useState(false);
 	useEffect(() => {
 		props.updateCalloutPanel && props.updateCalloutPanel('');
 		setTimeout(() => {
-			props.updateCalloutPanel && props.updateCalloutPanel('memberListDrawer');
+			if (props.activeOnboardingPanel === 'backButtonPress') {
+				setBackButtonPress(true);
+			}
+			props.updateCalloutPanel('memberListDrawer');
 		}, 500);
 
 		return () => {
@@ -262,8 +266,12 @@ export const TeamMembersList: React.FC<any> = (props) => {
 	}, []);
 
 	useEffect(() => {
+		if (props.activeOnboardingPanel === '') {
+			setBackButtonPress(false);
+		}
 		if (
 			props.activeOnboardingPanel === 'memberListDrawer' &&
+			!backButtonPress &&
 			treeNodesData !== null &&
 			treeNodesData.length > 0 &&
 			getLocalStorageItem('showCallouts')
