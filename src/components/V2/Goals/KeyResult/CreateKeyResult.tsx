@@ -309,6 +309,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 				} else {
 					if (validateAddKRForm(keyAttribute)) {
 						setSnackbarProps({ show: true, message: t('krAddedSuccessMsg'), variant: 'success' });
+						props.updateCalloutPanel && props.updateCalloutPanel('createOkr');
 						if (showAttributeDrawer && actionType === 'addNewKr') {
 							setGoalDetail({ ...goalDetail, kr: { ...goalDetail.kr, ...keyAttribute }, saved: true });
 							setKRAttrDateError(defaultKRDateError);
@@ -334,6 +335,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 				setOpenDrawer(false);
 				setShowKr(false);
 				setGoalDetail({});
+				props.updateCalloutPanel && props.updateCalloutPanel('createOkr');
 			}
 		}
 	};
@@ -347,6 +349,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 				setKeyAttribute({});
 				setShowKr(false);
 				setGoalDetail({});
+				props.updateCalloutPanel && props.updateCalloutPanel('createOkr');
 			}
 		}
 		setModalProps({ open: false, type: '', message: '', module: '' });

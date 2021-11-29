@@ -297,11 +297,10 @@ export const KrContributorList: React.FC<any> = (props) => {
 	}, []);
 	useEffect(() => {
 		if (
-			filteredConList &&
-			filteredConList.length &&
 			getLocalStorageItem('showCallouts') &&
 			refcontributorList.current &&
-			props.activeOnboardingPanel === 'krContributorDrawer'
+			props.activeOnboardingPanel === 'krContributorDrawer' &&
+			getLocalStorageItem('krContributorDrawercalloutDone') === null
 		) {
 			setTimeout(() => {
 				setAnchorElCallouts && setAnchorElCallouts(refcontributorList.current);
@@ -311,7 +310,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 			setAnchorElCallouts && setAnchorElCallouts(null);
 			setCallOut && setCallOut(initialCallout);
 		}
-	}, [filteredConList, props.activeOnboardingPanel]);
+	}, [props.activeOnboardingPanel]);
 	return (
 		<Box className='contributors-list-panel' {...({ ref: refcontributorList } as any)}>
 			{filteredConList && filteredConList.length ? (
@@ -405,14 +404,28 @@ export const KrContributorList: React.FC<any> = (props) => {
 														{item && item.teamName && (
 															<Box className='teams-chips'>
 																{item?.isExternal && (
-																	<Tooltip title={t('externalContributorTooltip')} arrow>
+																	<Tooltip
+																		title={
+																			!getLocalStorageItem('showCallouts') || anchorElCallouts === null
+																				? t('externalContributorTooltip')
+																				: ''
+																		}
+																		arrow
+																	>
 																		<span className='external-link'>
 																			{' '}
 																			<ExternalContributorIcon />{' '}
 																		</span>
 																	</Tooltip>
 																)}
-																<Tooltip title={item.teamName} arrow>
+																<Tooltip
+																	title={
+																		!getLocalStorageItem('showCallouts') || anchorElCallouts === null
+																			? item.teamName
+																			: ''
+																	}
+																	arrow
+																>
 																	<Chip
 																		className='chip'
 																		style={{

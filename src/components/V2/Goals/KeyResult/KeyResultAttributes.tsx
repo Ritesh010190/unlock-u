@@ -596,22 +596,11 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		let teamData = getTeamData();
-		if (teamData !== '') {
-			//setKrDesc(true);
-			const timeout = setTimeout(() => {
-				//Callout for KR Title Field
-				setAnchorElCallouts && setAnchorElCallouts(okrTeamDetailsRef.current);
-				setCallOut(calloutsData[0]);
-			}, 1500);
-			return () => {
-				clearTimeout(timeout);
-			};
-		}
-	}, [okrTeamDetailsRef]);
-
-	useEffect(() => {
-		let teamData = getTeamData();
-		if (activeOnboardingPanel === 'krDrawer' && getLocalStorageItem('showCallouts') === 'true') {
+		if (
+			activeOnboardingPanel === 'krDrawer' &&
+			getLocalStorageItem('krDrawercalloutDone') === null &&
+			getLocalStorageItem('showCallouts') === 'true'
+		) {
 			setShowCallouts(true);
 			if (teamData === '') {
 				const timeout = setTimeout(() => {
@@ -713,25 +702,6 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			setCallOut(initialCallout);
 		}
 	};
-
-	useEffect(() => {
-		let teamData = getTeamData();
-		if (getLocalStorageItem('showCallouts')) {
-			//setKrDesc(true);
-			if (teamData === '') {
-				const timeout = setTimeout(() => {
-					if (inputRefKrTitle && inputRefKrTitle.current) {
-						inputRefKrTitle.current.focus();
-					}
-					setAnchorElCallouts && setAnchorElCallouts(inputRefKrTitle.current);
-					setCallOut({ ...calloutsData[1], prev: false });
-				}, 1000);
-				return () => {
-					clearTimeout(timeout);
-				};
-			}
-		}
-	}, [inputRefKrTitle]);
 
 	return (
 		<Fragment>
@@ -1205,6 +1175,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					showNext={callOut.next}
 					showPrevious={callOut.prev}
 					showDone={callOut.done}
+					activeOnboardingPanel={activeOnboardingPanel}
 				/>
 			)}
 		</Fragment>

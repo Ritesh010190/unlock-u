@@ -7,9 +7,9 @@ import { SaveAsDraft, SettingsIcon } from '../../../config/svg/MyGoalSvg';
 import { CreateKeyResult } from './../../V2/Goals/KeyResult/CreateKeyResult';
 import { OKRButton } from '../../Common/OKRButton';
 import { getUserDetails } from '../../../config/utils';
-import { AddIconSvg, DeleteIcon, HayHandIcon } from '../../../config/svg/CommonSvg';
+import { AddIconSvg, DeleteIcon } from '../../../config/svg/CommonSvg';
 import { CallOutTooltip } from '../CallOutTooltip';
-import { getLocalStorageItem, removeLocalStorageItem } from '../../../services/StorageService';
+import { getLocalStorageItem } from '../../../services/StorageService';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import AlertDialog from '../../Common/Dialog';
 import { calloutsDataForOKR, defaultCalloutProps } from '../../../config/constant';
@@ -219,21 +219,6 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 		}
 	};
 
-	useEffect(() => {
-		if (showAddGoal) {
-			const timeout = setTimeout(() => {
-				inputRefOkrTitle.current.focus();
-				//Callout for OKR Title Field
-				setAnchorElCallouts(inputRefOkrTitle.current);
-				setCallOut(calloutsData[0]);
-			}, 500);
-			return () => {
-				clearTimeout(timeout);
-			};
-		}
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [inputRefOkrTitle]);
-
 	const [handIconShowed, setHandIconShowed] = useState(false);
 	//black tooltip for seeting icon
 	useEffect(() => {
@@ -262,7 +247,12 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 	}, [objectiveDetail.objectiveName]);
 
 	useEffect(() => {
-		if (showAddGoal && activeOnboardingPanel === 'createOkr') {
+		if (
+			showAddGoal &&
+			activeOnboardingPanel === 'createOkr' &&
+			getLocalStorageItem('createOkrcalloutDone') === null &&
+			getLocalStorageItem('showCallouts') === 'true'
+		) {
 			setShowCallouts(true);
 			const timeout = setTimeout(() => {
 				inputRefOkrTitle.current.focus();
@@ -276,7 +266,6 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [activeOnboardingPanel]);
-
 	return (
 		<Collapse in={showAddGoal}>
 			<Box className='create-okr-card' id='create-okr-card'>
@@ -555,6 +544,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 						showDone={callOut.done}
 						initialCallout={initialCallout}
 						tooltipIcon={callOut.tooltipIcon}
+						activeOnboardingPanel={activeOnboardingPanel}
 					/>
 				)}
 				{modalPropsOKR.open && (
