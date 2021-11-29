@@ -291,14 +291,16 @@ export const TeamMembersList: React.FC<any> = (props) => {
 										<List component='div' disablePadding className='assigned-team-list'>
 											{treeNodesData !== null && treeNodesData.length > 0 ? (
 												treeNodesData.map((item: any) =>
-													item.children.length > 0 ? (
+													(item.id !== 'external' || item.children.length > 0) ? (
 														<Fragment>
 															{item.id === 'external' ? (
 																<span className='external-user'>
 																	<ExternalContributorIcon /> {t('externalContributor')}
 																</span>
 															) : (
-																<ListItem button className='assigned-team' id={`custom-scroll-id-${item.id}`}>
+																<ListItem button 
+																	className={`${item.children.length === 0 ? 'teamCountZero assigned-team' : 'assigned-team'}`}
+																	id={`custom-scroll-id-${item.id}`}>
 																	<ListItemIcon>
 																		<Checkbox
 																			inputProps={{ 'aria-label': 'uncontrolled-checkbox' }}
@@ -306,6 +308,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 																				parentSelected(item, e);
 																			}}
 																			checked={selectedParents.indexOf(item.id) !== -1}
+																			disabled ={item.children.length === 0}
 																			indeterminate={
 																				selectedTeamIds.length === 0
 																					? false
@@ -412,6 +415,13 @@ export const TeamMembersList: React.FC<any> = (props) => {
 				}}
 				handleCancelClick={handleCancel}
 				hideDefaultButton={false}
+				nextButtonTooltip={
+					!(
+						completeOrgData &&
+						completeOrgData.length > 0 &&
+						selectedTeamIds.length > 0 &&
+						!(disabledNodes.length !== 0 && selectedTeamIds.length === disabledNodes.length)
+					) && t('disabledNextButton')}
 				isSaveButtonDisabled={
 					!(
 						completeOrgData &&

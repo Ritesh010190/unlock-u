@@ -142,7 +142,17 @@ export const TeamsOkr: React.FC<any> = (props) => {
 																nodeClicked(item);
 															}}
 														>
-															<UserInfo userInfo={item} chartProps={props} />
+															{ 
+																item.membersCount === undefined || parseInt(item.membersCount)  === 0 ? 
+																	<Tooltip
+																		arrow
+																		title={t('teamsZeroMember')}
+																	>
+																		<Box><UserInfo userInfo={item} chartProps={props} /></Box>
+																	</Tooltip>
+																	:
+																		<UserInfo userInfo={item} chartProps={props} />
+																	}
 														</Box>
 													)}
 												</Fragment>
@@ -161,7 +171,17 @@ export const TeamsOkr: React.FC<any> = (props) => {
 																		nodeClicked(item);
 																	}}
 																>
-																	<UserInfo userInfo={item} chartProps={props} />
+																	{ 
+																item.membersCount === undefined || parseInt(item.membersCount)  === 0 ? 
+																	<Tooltip
+																		arrow
+																		title={t('teamsZeroMember')}
+																	>
+																		<Box><UserInfo userInfo={item} chartProps={props} /></Box>
+																	</Tooltip>
+																	:
+																		<UserInfo userInfo={item} chartProps={props} />
+																	}
 																</Box>
 															)}
 														</Fragment>
