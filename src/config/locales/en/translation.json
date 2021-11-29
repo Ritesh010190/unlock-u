@@ -850,5 +850,9 @@
 	"tourBandText2":"I am here to guide you to make the most out of OKRs.",
 	"tourBandText3":"You can always start your tour from here!",
 	"guideMeText":"Guide me!",
-	"guideMeAlertText":"Are you sure you want to end the guided tour?"
+	"guideMeAlertText":"Are you sure you want to end the guided tour?",
+	"prevText":"Prev",
+	"NextText":"Next",
+	"gotItText":"Got It"
+
 }

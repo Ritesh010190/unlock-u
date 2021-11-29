@@ -50,6 +50,7 @@ export const ContributorList: React.FC<any> = (props) => {
 		targetValue,
 		dueCycle,
 		setCallOut,
+		anchorElCallouts,
 		setAnchorElCallouts,
 		initialCallout,
 		showAssignKrDateCallouts,
@@ -233,7 +234,6 @@ export const ContributorList: React.FC<any> = (props) => {
 		};
 	}, []);
 	useEffect(() => {
-		removeLocalStorageItem('hideCallouts');
 		setShowAssignKrTargetCallouts && setShowAssignKrTargetCallouts(false);
 		setAnchorElCallouts && setAnchorElCallouts(null);
 		setCallOut && setCallOut(initialCallout);
@@ -359,8 +359,7 @@ export const ContributorList: React.FC<any> = (props) => {
 																					{selectedUser?.isExternal && (
 																						<Tooltip
 																							title={
-																								!getLocalStorageItem('showCallouts') ||
-																								getLocalStorageItem('hideCallouts')
+																								!getLocalStorageItem('showCallouts') || anchorElCallouts === null
 																									? t('externalContributorTooltip')
 																									: ''
 																							}
@@ -374,8 +373,7 @@ export const ContributorList: React.FC<any> = (props) => {
 																					)}
 																					<Tooltip
 																						title={
-																							!getLocalStorageItem('showCallouts') ||
-																							getLocalStorageItem('hideCallouts')
+																							!getLocalStorageItem('showCallouts') || anchorElCallouts === null
 																								? selectedUser?.teamName
 																								: ''
 																						}
@@ -464,8 +462,7 @@ export const ContributorList: React.FC<any> = (props) => {
 																						className={'edit-btn'}
 																						icon={<EditIcon />}
 																						title={
-																							!getLocalStorageItem('showCallouts') ||
-																							getLocalStorageItem('hideCallouts')
+																							!getLocalStorageItem('showCallouts') || anchorElCallouts === null
 																								? t('editLabel')
 																								: ''
 																						}

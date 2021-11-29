@@ -22,7 +22,6 @@ export const CallOutTooltip: React.FC<any> = (props) => {
 	const handleClose = () => {
 		props.setAnchorEl(null);
 		props.setCallOut({ open: false, text: '' });
-		setLocalStorageItem('hideCallouts', true);
 	};
 	const handleCloseModal = (event: any, type: Number) => {
 		if (type === 1) {
@@ -82,9 +81,9 @@ export const CallOutTooltip: React.FC<any> = (props) => {
 											: ' '
 									}`}
 								>
-									{showPrevious && <OKRButton className='prev-btn' text={`Prev`} handleClick={handlePrev} />}
-									{showNext && <OKRButton className='next-btn' text={`Next`} handleClick={handleNext} />}
-									{showDone && <OKRButton className='done-btn' text={`Got It`} handleClick={handleClose} />}
+									{showPrevious && <OKRButton className='prev-btn' text={t('prevText')} handleClick={handlePrev} />}
+									{showNext && <OKRButton className='next-btn' text={t('NextText')} handleClick={handleNext} />}
+									{showDone && <OKRButton className='done-btn' text={t('gotItText')} handleClick={handleClose} />}
 								</Box>
 							</>
 						</Grow>

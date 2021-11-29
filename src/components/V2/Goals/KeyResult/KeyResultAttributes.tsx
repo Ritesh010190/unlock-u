@@ -585,7 +585,6 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	const [anchorElCallouts, setAnchorElCallouts] = useState(null);
 	const inputRefKrTitle: any = useRef();
 	const inputRefKrDescription: any = useRef();
-	const inputRefKrOwner: any = useRef();
 	const inputRefKrDate: any = useRef();
 	const okrTeamDetailsRef: any = useRef();
 	const porgressMeasureRef: any = useRef();
@@ -714,6 +713,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			setCallOut(initialCallout);
 		}
 	};
+
 	useEffect(() => {
 		let teamData = getTeamData();
 		if (getLocalStorageItem('showCallouts')) {
@@ -866,7 +866,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										setKRAttrDateError({ error: '', helperText: '', type: '' });
 									}}
 									module='key-attribute'
-									type={!getLocalStorageItem('showCallouts') || getLocalStorageItem('hideCallouts') ? 'goal' : ''}
+									type={!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? 'goal' : ''}
 								/>
 								<DatePicker
 									id={'kr-due-date'}
@@ -918,7 +918,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										setKRAttrDateError({ error: '', helperText: '', type: '' });
 									}}
 									module='key-attribute'
-									type={!getLocalStorageItem('showCallouts') || getLocalStorageItem('hideCallouts') ? 'goal' : ''}
+									type={!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? 'goal' : ''}
 								/>
 							</Box>
 							<Box className='kr-measure-unit choose-metric-field'>
@@ -945,7 +945,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 														: item.isDisabled
 												}
 												title={
-													!getLocalStorageItem('showCallouts') || getLocalStorageItem('hideCallouts') ? (
+													!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? (
 														item.name === 'Percentage' ? (
 															t('percentageMetricText')
 														) : item.name === 'Numbers' ? (
