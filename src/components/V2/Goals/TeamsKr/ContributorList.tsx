@@ -241,6 +241,7 @@ export const ContributorList: React.FC<any> = (props) => {
 			open &&
 			props.activeOnboardingPanel === 'assignTargetDrawer' &&
 			getLocalStorageItem('showCallouts') &&
+			getLocalStorageItem('assignTargetDrawercalloutDone') === null &&
 			assignTarget.current
 		) {
 			setTimeout(() => {
@@ -545,7 +546,6 @@ export const ContributorList: React.FC<any> = (props) => {
 						moreButton={false}
 						handleDrawerClose={(e: any) => {
 							handleCancel(e);
-							// removeLocalStorageItem('showCallouts');
 							props.updateCalloutPanel && props.updateCalloutPanel('');
 							setTimeout(() => {
 								props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
@@ -555,10 +555,15 @@ export const ContributorList: React.FC<any> = (props) => {
 							handleNext(2);
 							setAnchorElCallouts && setAnchorElCallouts(null);
 							setCallOut && setCallOut(initialCallout);
+							props.updateCalloutPanel && props.updateCalloutPanel('');
+							if (saveButtonText !== 'Next') {
+								setTimeout(() => {
+									props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
+								}, 500);
+							}
 						}}
 						handleCancelClick={(e: any) => {
 							handleCancel(e);
-							// removeLocalStorageItem('showCallouts');
 							props.updateCalloutPanel && props.updateCalloutPanel('');
 							setTimeout(() => {
 								props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
@@ -575,7 +580,6 @@ export const ContributorList: React.FC<any> = (props) => {
 									handleBack(0);
 									setAnchorElCallouts && setAnchorElCallouts(null);
 									setCallOut && setCallOut(initialCallout);
-									props.updateCalloutPanel && props.updateCalloutPanel('backButtonPress');
 								}}
 							>
 								{<KeyboardBackspaceIcon />}

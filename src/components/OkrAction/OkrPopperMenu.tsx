@@ -273,10 +273,8 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 		objectiveName: '',
 	};
 
-	const [snackbarProps, setSnackbarProps] = useState<any>({});
+	// const [snackbarProps, setSnackbarProps] = useState<any>({});
 	const [loader, setLoader] = useState<boolean>(false);
-	const [addContributorAnchorEl, setAddContributorAnchorEl] = useState<HTMLElement | null>(null);
-	const [addContributorOpen, setAddContributorOpen] = useState<boolean>(false);
 	const [openAddContributorDrawer, setOpenAddContributorDrawer] = useState<boolean>(false);
 	const [selectedContributorDetails, setSelectedContributorDetails] = useState<any>(contributorObject);
 	const [krContributorDetailDashboard, setKRContributorDetailDashboard] = useState<any>(selectedContributorDetails);
@@ -349,8 +347,6 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 				goalKeyId: goalKeyId || Enums.ZERO,
 				isAddedNew: true,
 			});
-			setAddContributorAnchorEl(null);
-			setAddContributorOpen(false);
 			setOpenAddContributorDrawer(true);
 		} else if (entity?.isAligned && entity?.alignStatus) {
 			if (entity?.alignStatus === Enums.ONE) {
@@ -409,7 +405,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 		event.preventDefault();
 		event.stopPropagation();
 		setLoader(true);
-		setSnackbarProps({});
+		//setSnackbarProps({});
 		if (contributorDetail) {
 			const krDetails = {
 				goalKeyId: contributorDetail.goalKeyId,
@@ -446,7 +442,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 			krDetails.GoalTypeId = contributorDetail.goalTypeId ? contributorDetail.goalTypeId : 2;
 			const response = await props.becomeContributor(krDetails);
 			if (response && response.data && response.data.status === Enums.STATUS_SUCCESS) {
-				setSnackbarProps({ show: true, message: t('addedAsContributor'), variant: 'success' });
+				// setSnackbarProps({ show: true, message: t('addedAsContributor'), variant: 'success' });
 				setLoader(false);
 				setOpenAddContributorDrawer(false);
 				setObjectiveKRDetails({ krDetails: null, okrDetails: null });
@@ -458,7 +454,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 		event.preventDefault();
 		event.stopPropagation();
 		setLoader(true);
-		setSnackbarProps({});
+		// setSnackbarProps({});
 		if (contributorDetail) {
 			let krDetails =
 				objectiveKRDetails && objectiveKRDetails.krDetails
@@ -467,7 +463,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 			krDetails = { ...krDetails, contributors: [contributorDetail] };
 			const response = await props.updateKrAttributes(krDetails);
 			if (response && response.data && response.data.status === Enums.STATUS_SUCCESS) {
-				setSnackbarProps({ show: true, message: response?.data?.messageList?.Result, variant: 'success' });
+				// setSnackbarProps({ show: true, message: response?.data?.messageList?.Result, variant: 'success' });
 				setLoader(false);
 				setOpenAddContributorDrawer(false);
 				setKRAttrDateError(defaultKRDateError);

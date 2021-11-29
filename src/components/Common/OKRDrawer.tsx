@@ -211,6 +211,7 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 				showNext={callOut.next}
 				showPrevious={callOut.prev}
 				showDone={callOut.done}
+				activeOnboardingPanel={activeOnboardingPanel}
 			/>
 		</Drawer>
 	);

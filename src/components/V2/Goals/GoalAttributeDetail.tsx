@@ -127,21 +127,11 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const virtualLinkRef: any = useRef();
 
 	useEffect(() => {
-		const timeout = setTimeout(() => {
-			//Callout for OKR Title Field
-			if (getLocalStorageItem('showCallouts')) {
-				setAnchorElCallouts(inputRefOkrTitle.current);
-				setCallOut(calloutsData[0]);
-			}
-		}, 1000);
-		return () => {
-			clearTimeout(timeout);
-		};
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [inputRefOkrTitle]);
-
-	useEffect(() => {
-		if (activeOnboardingPanel === 'okrDrawer' && getLocalStorageItem('showCallouts') === 'true') {
+		if (
+			activeOnboardingPanel === 'okrDrawer' &&
+			getLocalStorageItem('okrDrawercalloutDone') === null &&
+			getLocalStorageItem('showCallouts') === 'true'
+		) {
 			setShowCallouts(true);
 			const timeout = setTimeout(() => {
 				inputRefOkrTitle.current.focus();

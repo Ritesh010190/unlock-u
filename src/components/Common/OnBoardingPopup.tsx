@@ -72,6 +72,12 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 		const activePanel = props.activeOnboardingPanel;
 		setLocalStorageItem('showCallouts', true);
 		props.updateCalloutPanel('');
+		removeLocalStorageItem('krDrawercalloutDone');
+		removeLocalStorageItem('memberListDrawercalloutDone');
+		removeLocalStorageItem('assignTargetDrawercalloutDone');
+		removeLocalStorageItem('krContributorDrawercalloutDone');
+		removeLocalStorageItem('okrDrawercalloutDone');
+		removeLocalStorageItem('createOkrcalloutDone');
 
 		setTimeout(() => {
 			if (activePanel) {

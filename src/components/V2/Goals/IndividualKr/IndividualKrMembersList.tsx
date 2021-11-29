@@ -119,13 +119,9 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 	};
 	//callouts
 	const letsAssignContributorTitle: any = useRef();
-	const [backButtonPress, setBackButtonPress] = useState(false);
 	useEffect(() => {
 		props.updateCalloutPanel && props.updateCalloutPanel('');
 		setTimeout(() => {
-			if (props.activeOnboardingPanel === 'backButtonPress') {
-				setBackButtonPress(true);
-			}
 			props.updateCalloutPanel('memberListDrawer');
 		}, 500);
 
@@ -135,13 +131,10 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 	}, []);
 
 	useEffect(() => {
-		if (props.activeOnboardingPanel === '') {
-			setBackButtonPress(false);
-		}
 		if (
 			open &&
 			props.activeOnboardingPanel === 'memberListDrawer' &&
-			!backButtonPress &&
+			getLocalStorageItem('memberListDrawercalloutDone') === null &&
 			getLocalStorageItem('showCallouts')
 		) {
 			setTimeout(() => {
