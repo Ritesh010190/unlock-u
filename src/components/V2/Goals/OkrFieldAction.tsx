@@ -46,17 +46,27 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 					handleClick={(e: any) => {
 						props.updateCalloutPanel('');
 						if (type === 1) {
+							Promise.allSettled([props.getOkrDetail(okr.goalObjectiveId)]).then((response: any) => {
+								const okrData = response[0].value.data.entity;
+								showGoalAndKrAttribute(e, okrData, {}, type);
+							});
 							setTimeout(() => {
 								props.updateCalloutPanel && props.updateCalloutPanel('okrDrawer');
 							}, 500);
 						} else {
+							Promise.allSettled([props.getOkrDetail(okr.goalObjectiveId), props.getKrDetail(keyData.goalKeyId)]).then(
+								(response: any) => {
+									const okrData = response[0].value.data.entity;
+									const krData = response[1].value.data.entity;
+									showGoalAndKrAttribute(e, okrData, krData, type);
+								}
+							);
 							setTimeout(() => {
 								props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
 							}, 500);
 						}
-						showGoalAndKrAttribute(e, okr, kr, type);
+
 						removeLocalStorageItem('showCallouts');
-						removeLocalStorageItem('hideCallouts');
 					}}
 				/>
 			)}

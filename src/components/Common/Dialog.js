@@ -22,6 +22,8 @@ export default function AlertDialog(props) {
 			return type === 1 ? t('delete') : t('ignore');
 		} else if (module === 'deleteKR') {
 			return type === 1 ? t('delete') : t('ignore');
+		} else if (module === 'calloutOnboarding') {
+			return type === 1 ? t('noLabel') : t('yesLabel');
 		} else {
 			return type === 1 ? t('cancelBtn') : t('yesLabel');
 		}

@@ -40,6 +40,7 @@ import {
 	fetchObjectiveList,
 	becomeContributor,
 	unlockRequest,
+	getDashboardProgress,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import {
@@ -103,6 +104,9 @@ const mapStateToProps = (state) => {
 		onboardingCount: state.onboardingReducer.onboardingCount,
 		activeOnboardingPanel: state.onboardingReducer.activeOnboardingPanel,
 		dashboardCurrentTab: state.commonReducer.dashboardCurrentTab,
+
+		dashboardProgressData: state.okrReducer.dashboardProgressData,
+		dashboardProgressStatus: state.okrReducer.dashboardProgressStatus,
 	};
 };
 
@@ -170,6 +174,7 @@ const mapDispatchToProps = (dispatch) =>
 			updateOnboardingCount,
 			getOnboardingCount,
 			updateCalloutPanel,
+			getDashboardProgress,
 		},
 		dispatch
 	);

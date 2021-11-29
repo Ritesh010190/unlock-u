@@ -86,6 +86,7 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 	});
 	const [currentObjective, setCurrentObjective] = useState<any>({});
 	const [selectedAssignmentTypeId, setAssignmentTypeId] = useState<any>(null);
+	const teamData: any = JSON.parse(getLocalStorageItem('teamId') || '{}');
 
 	useEffect(() => {
 		setMyGoalList(teamOKRData);
@@ -256,12 +257,14 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 					}
 					return item;
 				});
-				getMyTeamOKR(teamsOKR);
+				// getMyTeamOKR(teamsOKR);
 			}
 
 			setMyGoalList(updatedList);
 			setShowEditLoader({ status: '', id: 0 });
-			fetchOkr(true);
+			const data = `teamId=${teamData?.teamId}&empId=${userDetail.employeeId}&cycle=${currentCycleId}&year=${year}`;
+			props.getTeamsOkrProgress(data);
+			// fetchOkr(true);
 
 			if (respData.metricId === 4 && value === 100 && !respData.isAchieved) {
 				/*enqueueSnackbar(t('booleanProgressUpdated'), {

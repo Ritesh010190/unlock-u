@@ -275,13 +275,7 @@ export const TeamsOkr: React.FC<any> = (props) => {
 											{editEnabled && selectedTeams.length > 0 ? (
 												<Tooltip
 													arrow
-													title={
-														!getLocalStorageItem('showCallouts') ||
-														getLocalStorageItem('hideCallouts') ||
-														anchorElCallouts === null
-															? 'Edit'
-															: ''
-													}
+													title={!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? 'Edit' : ''}
 												>
 													<span className='edit-tree' onClick={callTreeNodes}>
 														<EditTreeIcon />

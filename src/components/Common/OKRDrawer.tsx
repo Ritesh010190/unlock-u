@@ -3,10 +3,12 @@ import { Drawer, Button, Box, Typography, Grid, Switch, Tooltip } from '@materia
 import { OKRButton } from './OKRButton';
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 import LinearLoader from './Loader';
-import { DrawerTransitionSetting, getReadTimer } from '../../config/utils';
+import { DrawerTransitionSetting } from '../../config/utils';
 import { CallOutTooltip } from '../OkrAction/CallOutTooltip';
 import { useTranslation } from 'react-i18next';
 import { getLocalStorageItem } from '../../services/StorageService';
+import { defaultCalloutProps } from '../../config/constant';
+import { DefaultIcon } from '../../config/svg/CommonSvg';
 
 interface TransitionDurationProps {
 	enter?: number;
@@ -79,17 +81,7 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 	} = props;
 	const { t } = useTranslation();
 	//callout popup
-	const initialCallout = {
-		open: false,
-		text: '',
-		timer: 0,
-		placement: '',
-		classname: '',
-		currentCallout: '',
-		prev: false,
-		next: false,
-		done: false,
-	};
+	const initialCallout = defaultCalloutProps;
 	const [callOut, setCallOut] = useState(initialCallout);
 	const [anchorElCallouts, setAnchorElCallouts] = useState(null);
 	const saveButtonRef: any = useRef();
@@ -98,14 +90,15 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 			setAnchorElCallouts(saveButtonRef.current);
 			setCallOut({
 				open: true,
-				timer: 5000,
 				text: `${t('submitGuidedText')}`,
 				placement: 'top-start',
 				classname: 'submitGuidedText',
 				currentCallout: 'okrSubmit',
+				currentCalloutIndex: 0,
 				prev: true,
 				next: false,
 				done: true,
+				tooltipIcon: <DefaultIcon />,
 			});
 		} else {
 			setAnchorElCallouts(null);
@@ -208,8 +201,7 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 				anchorEl={anchorElCallouts}
 				setAnchorEl={setAnchorElCallouts}
 				setCallOut={setCallOut}
-				text={callOut.text}
-				timer={callOut.timer}
+				text={t(callOut.text)}
 				placement={callOut.placement}
 				classname={callOut.classname}
 				handlePrev={() => {
@@ -222,6 +214,7 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 				showNext={callOut.next}
 				showPrevious={callOut.prev}
 				showDone={callOut.done}
+				activeOnboardingPanel={activeOnboardingPanel}
 			/>
 		</Drawer>
 	);

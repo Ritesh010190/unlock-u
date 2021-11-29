@@ -1,4 +1,4 @@
-import React, { Fragment, useState, useCallback, useEffect, useRef } from 'react';
+import React, { Fragment, useState, useEffect, useRef } from 'react';
 import noRecordFound from '../../../../images/search-placeholder.svg';
 import {
 	Avatar,
@@ -14,11 +14,10 @@ import {
 import { getUserName, getRandomBackgroundColor, getRandomColor } from '../../../../config/utils';
 import _ from 'lodash';
 import { OKRDrawer } from '../../../Common/OKRDrawer';
-import { SearchUsers } from '../../../Common/SearchUsers';
 import GlobalSearch from '../../../Common/GlobalSearch';
 import { LinkDeleteIcon, ExternalContributorIcon } from '../../../../config/svg/CommonSvg';
 import { useSnackbar } from 'notistack';
-import { getLocalStorageItem } from '../../../../services/StorageService';
+import { getLocalStorageItem, removeLocalStorageItem } from '../../../../services/StorageService';
 
 export const TeamMembersList: React.FC<any> = (props) => {
 	const {
@@ -252,11 +251,22 @@ export const TeamMembersList: React.FC<any> = (props) => {
 	//callouts
 	const letsAssignContributorTitle: any = useRef();
 	useEffect(() => {
+		props.updateCalloutPanel && props.updateCalloutPanel('');
+		setTimeout(() => {
+			props.updateCalloutPanel('memberListDrawer');
+		}, 500);
+
+		return () => {
+			props.updateCalloutPanel && props.updateCalloutPanel('');
+		};
+	}, []);
+
+	useEffect(() => {
 		if (
-			treeNodesData !== null &&
-			treeNodesData.length > 0 &&
-			getLocalStorageItem('showCallouts') &&
-			letsAssignContributorTitle
+			open &&
+			props.activeOnboardingPanel === 'memberListDrawer' &&
+			getLocalStorageItem('memberListDrawercalloutDone') === null &&
+			getLocalStorageItem('showCallouts')
 		) {
 			setTimeout(() => {
 				setAnchorElCallouts && setAnchorElCallouts(letsAssignContributorTitle.current);
@@ -266,7 +276,8 @@ export const TeamMembersList: React.FC<any> = (props) => {
 			setAnchorElCallouts && setAnchorElCallouts(null);
 			setCallOut && setCallOut(initialCallout);
 		}
-	}, [treeNodesData]);
+	}, [props.activeOnboardingPanel, open]);
+
 	return (
 		<Fragment>
 			<OKRDrawer
@@ -397,7 +408,14 @@ export const TeamMembersList: React.FC<any> = (props) => {
 					</Box>
 				}
 				moreButton={false}
-				handleDrawerClose={handleCancel}
+				handleDrawerClose={(e: any) => {
+					handleCancel(e);
+					// removeLocalStorageItem('showCallouts');
+					props.updateCalloutPanel && props.updateCalloutPanel('');
+					setTimeout(() => {
+						props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
+					}, 500);
+				}}
 				handleSaveClick={(event: any) => {
 					if (completeOrgData && completeOrgData.length > 0 && completeOrgData[0].children.length > 0) {
 						let externalIndex = selectedParents.indexOf('external');
@@ -417,7 +435,14 @@ export const TeamMembersList: React.FC<any> = (props) => {
 						}
 					}
 				}}
-				handleCancelClick={handleCancel}
+				handleCancelClick={(e: any) => {
+					handleCancel(e);
+					// removeLocalStorageItem('showCallouts');
+					props.updateCalloutPanel && props.updateCalloutPanel('');
+					setTimeout(() => {
+						props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
+					}, 500);
+				}}
 				hideDefaultButton={false}
 				nextButtonTooltip={
 					!(

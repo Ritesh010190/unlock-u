@@ -190,7 +190,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				isError = true;
 			}
 			let isInvalid = false;
-			if (!checkMandatoryFieldforObjective(okr)) {
+			if (!checkMandatoryFieldforObjective(okr) && saveType !== 3) {
 				isInvalid = true;
 				setModalPropsOKR({
 					open: true,
@@ -258,7 +258,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				okr.linkedObjectiveId = okr.linkedObjective.objectiveId;
 			}
 			let isInvalid = false;
-			if (!checkMandatoryFieldforObjective(okr)) {
+			if (saveType !== 3 && !checkMandatoryFieldforObjective(okr)) {
 				isInvalid = true;
 				setModalPropsOKR({
 					open: true,
@@ -268,6 +268,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 					data: {},
 				});
 			} else if (
+				saveType !== 3 &&
 				okr.myGoalsDetails.find(
 					(ele: any) => !checkMandatoryFieldforKR(ele) && ele.keyDescription !== '' && ele.keyDescription?.trim() !== ''
 				)
@@ -1278,7 +1279,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 
 																		showGoalAndKrAttribute(e, okr, item, 2, 1, setNewKeyList);
 																		removeLocalStorageItem('showCallouts');
-																		removeLocalStorageItem('hideCallouts');
 																	}}
 																	icon={<SettingsIcon />}
 																/>
@@ -1406,37 +1406,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										</Box>
 									</Box>
 								</Box>
-
-								// <Box className='add-kr-textfield' key={`newly_added_key_${item.id}`} onClick={handleUserClickOnCard}>
-								// 	<Box className='kr-field' display='flex' alignItems='center' justifyContent='space-between'>
-								// 		<TextField
-								// 			value={item.keyDescription}
-								// 			className='add-kr'
-								// 			multiline
-								// 			rows={1}
-								// 			placeholder='Add Key Result'
-								// 			InputProps={{ 'aria-label': 'Add Key Result', disableUnderline: true }}
-								// 			onChange={(e: any) => handleNewKeyResultChange(e, okr, item)}
-								// 			error={isAddClicked && !Boolean(item.keyDescription)}
-								// 			autoFocus
-								// 		/>
-								// 		<OKRButton
-								// 			handleClick={() => deleteNewKeyResult(okr, item)}
-								// 			className='delete-btn'
-								// 			icon={<DeleteIcon />}
-								// 		/>
-								// 	</Box>
-								// 	{item.keyDescription && item.keyDescription.trim() !== '' && (
-								// 		<Box className='okr-field-actions'>
-								// 			<OKRButton
-								// 				title={t('KrAttributeText')}
-								// 				className='settings-btn'
-								// 				handleClick={(e: any) => showGoalAndKrAttribute(e, okr, item, 2, 1, setNewKeyList)}
-								// 				icon={<SettingsIcon />}
-								// 			/>
-								// 		</Box>
-								// 	)}
-								// </Box>
 							))}
 						<Box className='key-result-action'>
 							{!showArchiveList &&
