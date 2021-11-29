@@ -1,11 +1,11 @@
-import React, { Fragment, useEffect, useRef } from 'react';
+import React, { Fragment, useEffect, useRef, useState } from 'react';
 import { Avatar, Box, Typography, ListItem, Checkbox, ListItemIcon, ListItemText, List } from '@material-ui/core';
 import { getUserName, getRandomBackgroundColor, getRandomColor } from '../../../../config/utils';
 import _ from 'lodash';
 import { OKRDrawer } from '../../../Common/OKRDrawer';
 import GlobalSearch from '../../../Common/GlobalSearch';
 import { useSnackbar } from 'notistack';
-import { getLocalStorageItem, removeLocalStorageItem } from '../../../../services/StorageService';
+import { getLocalStorageItem } from '../../../../services/StorageService';
 import noColleaguesImg from '../../../../images/search-no-colleagues.svg';
 import { AnimatedIcon } from '../../../Common/AnimatedIcon';
 
@@ -119,9 +119,13 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 	};
 	//callouts
 	const letsAssignContributorTitle: any = useRef();
+	const [backButtonPress, setBackButtonPress] = useState(false);
 	useEffect(() => {
 		props.updateCalloutPanel && props.updateCalloutPanel('');
 		setTimeout(() => {
+			if (props.activeOnboardingPanel === 'backButtonPress') {
+				setBackButtonPress(true);
+			}
 			props.updateCalloutPanel('memberListDrawer');
 		}, 500);
 
@@ -131,7 +135,15 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 	}, []);
 
 	useEffect(() => {
-		if (open && props.activeOnboardingPanel === 'memberListDrawer' && getLocalStorageItem('showCallouts')) {
+		if (props.activeOnboardingPanel === '') {
+			setBackButtonPress(false);
+		}
+		if (
+			open &&
+			props.activeOnboardingPanel === 'memberListDrawer' &&
+			!backButtonPress &&
+			getLocalStorageItem('showCallouts')
+		) {
 			setTimeout(() => {
 				setAnchorElCallouts && setAnchorElCallouts(letsAssignContributorTitle.current);
 				setCallOut && setCallOut(calloutsData[11]);
