@@ -186,13 +186,13 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 								handleClick={handleCancelClick}
 							/>
 							<OKRButton
-									disabled={isSaveButtonDisabled || false}
-									title={nextButtonTooltip}
-									className='button-blue-filled'
-									text={saveButtonText || 'Save'}
-									handleClick={handleSaveClick}
-									//handleOver={callOutSaveButton}
-									//handleLeave={callOutClose}
+								disabled={isSaveButtonDisabled || false}
+								title={nextButtonTooltip}
+								className='button-blue-filled'
+								text={saveButtonText || 'Save'}
+								handleClick={handleSaveClick}
+								//handleOver={callOutSaveButton}
+								//handleLeave={callOutClose}
 							/>
 						</Typography>
 					) : (
