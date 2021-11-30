@@ -120,6 +120,10 @@ export const TeamContributorDetail: React.FC<any> = (props) => {
 			setKRAttrDateError(defaultKRDateError);
 			onSaveContributorDetailClick && onSaveContributorDetailClick(event, krContributorDetail);
 		}
+		props.updateCalloutPanel && props.updateCalloutPanel('');
+		setTimeout(() => {
+			props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
+		}, 500);
 	};
 
 	const onHandleAssignmentTypeClick = (event: any, item: any) => {
@@ -278,9 +282,21 @@ export const TeamContributorDetail: React.FC<any> = (props) => {
 					</Box>
 				}
 				moreButton={false}
-				handleDrawerClose={handleCancel}
+				handleDrawerClose={(e: any) => {
+					handleCancel(e);
+					props.updateCalloutPanel && props.updateCalloutPanel('');
+					setTimeout(() => {
+						props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
+					}, 500);
+				}}
 				handleSaveClick={onHandleSaveClick}
-				handleCancelClick={handleCancel}
+				handleCancelClick={(e: any) => {
+					handleCancel(e);
+					props.updateCalloutPanel && props.updateCalloutPanel('');
+					setTimeout(() => {
+						props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
+					}, 500);
+				}}
 				hideDefaultButton={false}
 				isSaveButtonDisabled={false}
 				saveButtonText={'Assign'}

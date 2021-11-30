@@ -123,7 +123,13 @@ export const AddEditContributorDetail: React.FC<any> = (props) => {
 					/>
 				}
 				moreButton={false}
-				handleDrawerClose={handleCancel}
+				handleDrawerClose={(e: any) => {
+					handleCancel(e);
+					props.updateCalloutPanel && props.updateCalloutPanel('');
+					setTimeout(() => {
+						props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
+					}, 500);
+				}}
 				handleSaveClick={(event: any) => {
 					const datesDifferenceInDays = moment(new Date(krContributorDetailDashboard.startDate || new Date())).isAfter(
 						new Date(krContributorDetailDashboard.dueDate || new Date()),
@@ -141,8 +147,18 @@ export const AddEditContributorDetail: React.FC<any> = (props) => {
 							onSaveContributorDetailClick && onSaveContributorDetailClick(event, krContributorDetailDashboard);
 						}
 					}
+					props.updateCalloutPanel && props.updateCalloutPanel('');
+					setTimeout(() => {
+						props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
+					}, 500);
 				}}
-				handleCancelClick={handleCancel}
+				handleCancelClick={(e: any) => {
+					handleCancel(e);
+					props.updateCalloutPanel && props.updateCalloutPanel('');
+					setTimeout(() => {
+						props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
+					}, 500);
+				}}
 				hideDefaultButton={false}
 				isSaveButtonDisabled={false}
 				saveButtonText={'Assign'}
