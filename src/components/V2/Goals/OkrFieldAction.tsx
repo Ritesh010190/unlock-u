@@ -47,8 +47,15 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 						props.updateCalloutPanel('');
 						if (type === 1) {
 							Promise.allSettled([props.getOkrDetail(okr.goalObjectiveId)]).then((response: any) => {
-								const okrData = response[0].value.data.entity;
-								showGoalAndKrAttribute(e, okrData, {}, type);
+								if (response) {
+									let getOKRDetail =
+										Boolean(response) && response.length && response[0] && response[0].value
+											? response[0].value.data.entity
+											: '';
+									if (getOKRDetail) {
+										showGoalAndKrAttribute(e, getOKRDetail, {}, type);
+									}
+								}
 							});
 							setTimeout(() => {
 								props.updateCalloutPanel && props.updateCalloutPanel('okrDrawer');
@@ -56,11 +63,22 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 						} else {
 							Promise.allSettled([props.getOkrDetail(okr.goalObjectiveId), props.getKrDetail(keyData.goalKeyId)]).then(
 								(response: any) => {
-									const okrData = response[0].value.data.entity;
-									const krData = response[1].value.data.entity;
-									showGoalAndKrAttribute(e, okrData, krData, type);
+									if (response) {
+										let getOKRDetail =
+											Boolean(response) && response.length && response[0] && response[0].value
+												? response[0].value.data.entity
+												: '';
+										let getKRDetail =
+											Boolean(response) && response.length && response[1] && response[1].value
+												? response[1].value.data.entity
+												: '';
+										if (getOKRDetail && getKRDetail) {
+											showGoalAndKrAttribute(e, getOKRDetail, getKRDetail, type);
+										}
+									}
 								}
 							);
+
 							setTimeout(() => {
 								props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
 							}, 500);
