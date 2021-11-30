@@ -238,7 +238,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 		let goalNew = objectiveDetail;
 		if (isPopup === true) {
 			goalNew = dataUpdated.okr;
-			if (goalNew.goalTypeId === 1 && goalPrev.teamOkrRequests && goalPrev.teamOkrRequests.length > 0) {
+			if (goalNew.goalTypeId === 1 && goalNew.teamOkrRequests && goalNew.teamOkrRequests.length > 0) {
 				goalNew.teamOkrRequests[0].id = goalNew.teamOkrRequests[0].teamId;
 			}
 		}
