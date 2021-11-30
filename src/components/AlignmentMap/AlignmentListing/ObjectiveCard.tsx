@@ -288,34 +288,37 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 	};
 
 	const openSettingsDrawer = async (okrObj: any) => {
-		let okrs = JSON.parse(JSON.stringify(listOkrResult));
-		setObjectiveDetail({ ...objectiveDetail, owner: okrObj.owner });
-		if (okrs && okrs.myGoalOkrResponses && okrs.myGoalOkrResponses.length) {
-			let currentORK = okrs.myGoalOkrResponses.filter((item: any) => item.goalObjectiveId === okrObj.objectiveId);
-			let getKR = currentORK[0].myGoalsDetails;
+		// let okrs = JSON.parse(JSON.stringify(listOkrResult));
+		// setObjectiveDetail({ ...objectiveDetail, owner: okrObj.owner });
+		// if (okrs && okrs.myGoalOkrResponses && okrs.myGoalOkrResponses.length) {
+		// 	let currentORK = okrs.myGoalOkrResponses.filter((item: any) => item.goalObjectiveId === okrObj.objectiveId);
+		// 	let getKR = currentORK[0].myGoalsDetails;
 
-			currentORK[0] = {
-				...currentORK[0],
-				myGoalsDetails: currentORK[0].myGoalsDetails.map((i: any) => ({
-					...i,
-					contributors: i.contributors.filter(
-						(item: any) => !item.isSource && item.employeeId !== userDetail.employeeId
-					),
-				})),
-			};
-
+		// 	currentORK[0] = {
+		// 		...currentORK[0],
+		// 		myGoalsDetails: currentORK[0].myGoalsDetails.map((i: any) => ({
+		// 			...i,
+		// 			contributors: i.contributors.filter(
+		// 				(item: any) => !item.isSource && item.employeeId !== userDetail.employeeId
+		// 			),
+		// 		})),
+		// 	};
+		Promise.allSettled([props.getOkrDetail(okrObj.objectiveId)]).then((response: any) => {
+			const okrData = response[0].value.data.entity;
 			let obj = {
-				kr: getKR,
-				okr: currentORK[0],
+				kr: okrData.myGoalsDetails,
+				okr: okrData,
 				actionType: 'editGoal',
 				goalDetail: {},
 				showAttributeDrawer: true,
 			};
 
-			setGoalsAttribute(currentORK[0]);
+			setGoalsAttribute(okrData);
 			setOpenObjectAttribute(true);
 			setdataUpdated(obj);
-		}
+		});
+
+		// }
 	};
 
 	const handleCloseModal = async (event: any, type: Number) => {
