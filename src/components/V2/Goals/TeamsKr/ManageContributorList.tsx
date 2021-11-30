@@ -162,7 +162,7 @@ export const ManageContributorList: React.FC<any> = (props) => {
 					saveButtonText={'Next'}
 					showBackButton={currentScreen === 1}
 					drawerClassName={'okr-right-panel kr-sub-panel'}
-					hideCloseIcon={true}
+					// hideCloseIcon={true}
 				/>
 			)}
 		</Fragment>

@@ -129,11 +129,11 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 			open={open || false}
 			transitionDuration={DrawerTransitionSetting}
 		>
-			{!hideCloseIcon && (
-				<Button className='drawer-close-btn' onClick={handleDrawerClose}>
-					<RightArrowIcon />
-				</Button>
-			)}
+			{/* {!hideCloseIcon && ( */}
+			<Button className='drawer-close-btn' onClick={handleDrawerClose}>
+				<RightArrowIcon />
+			</Button>
+			{/* )} */}
 			<Box className='drawer-area'>
 				<Box className='drawer-head'>
 					<Box className='drawer-title'>

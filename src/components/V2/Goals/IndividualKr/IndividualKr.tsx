@@ -48,6 +48,7 @@ export const IndividualKr: React.FC<any> = (props) => {
 	const [currentScreen, setCurrentScreen] = useState<number>(0);
 	const [selectedUsersData, setSelectedUsersData] = useState<any[]>([]);
 	const [targetValue, setTargetValue] = useState<number>(0);
+	const [subModalProps, setSubModalProps] = useState<any>(null);
 
 	useEffect(() => {
 		if (
@@ -176,12 +177,20 @@ export const IndividualKr: React.FC<any> = (props) => {
 		});
 		setSelectedUsersData(selectedTeamsData);
 	};
-
 	const handleCancel = () => {
 		setAnchorElCallouts && setAnchorElCallouts(null);
 		setCallOut && setCallOut(initialCallout);
 		setCurrentScreen(0);
 		handleClose();
+	};
+	const handleCloseSubModal = (e: { preventDefault: () => void }, type: number) => {
+		if (type === 1) {
+			setAnchorElCallouts && setAnchorElCallouts(null);
+			setCallOut && setCallOut(initialCallout);
+			setCurrentScreen(0);
+			handleClose();
+		}
+		setSubModalProps(false);
 	};
 
 	const handleBack = (screenNum: number) => {
