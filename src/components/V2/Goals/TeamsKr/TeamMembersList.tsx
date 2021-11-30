@@ -417,7 +417,12 @@ export const TeamMembersList: React.FC<any> = (props) => {
 					}, 500);
 				}}
 				handleSaveClick={(event: any) => {
-					if (completeOrgData && completeOrgData.length > 0 && completeOrgData[0].children.length > 0) {
+					if (
+						completeOrgData &&
+						completeOrgData.length > 0 &&
+						selectedTeamIds.length > 0 &&
+						!(disabledNodes.length !== 0 && selectedTeamIds.length === disabledNodes.length)
+					) {
 						let externalIndex = selectedParents.indexOf('external');
 						externalIndex !== -1 && selectedParents.splice(externalIndex, 1);
 						let isAllTeamSelected = true;
