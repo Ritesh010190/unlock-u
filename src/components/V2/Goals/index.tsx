@@ -156,7 +156,7 @@ export const Goals: React.FC<any> = (props) => {
 			fetchOkr(true);
 		}
 
-		const data = `empId=${userDetail.employeeId}&cycle=${currentCycleId}&year=${year}`;
+		const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${year}`;
 		props.getDashboardProgress(data);
 
 		return () => {
