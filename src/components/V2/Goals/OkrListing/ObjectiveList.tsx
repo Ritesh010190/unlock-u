@@ -181,7 +181,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	};
 
 	const checkNewKrChanges = (event: any, okr: any, saveType: number) => {
-		setFinalSubmitted(true);
+		if (saveType !== 3) {
+			setFinalSubmitted(true);
+		}
 		if (newKeyList && newKeyList.length > 0) {
 			let isError: boolean = false;
 			if (okr.myGoalsDetails && okr.myGoalsDetails.length > 0) {
@@ -200,12 +202,14 @@ export const ObjectiveList: React.FC<any> = (props) => {
 					data: {},
 				});
 			} else if (
-				newKeyList.find(
+				saveType !== 3 &&
+				(newKeyList.find(
 					(ele: any) => !checkMandatoryFieldforKR(ele) && ele.keyDescription !== '' && ele.keyDescription?.trim() !== ''
 				) ||
-				okr.myGoalsDetails.find(
-					(ele: any) => !checkMandatoryFieldforKR(ele) && ele.keyDescription !== '' && ele.keyDescription?.trim() !== ''
-				)
+					okr.myGoalsDetails.find(
+						(ele: any) =>
+							!checkMandatoryFieldforKR(ele) && ele.keyDescription !== '' && ele.keyDescription?.trim() !== ''
+					))
 			) {
 				isInvalid = true;
 				setModalPropsOKR({
@@ -216,6 +220,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 					data: {},
 				});
 			}
+
 			if (isError === true) {
 				showApiMsgs(t('Please enter Key Result description'), 'error');
 			} else if (!isInvalid) {
@@ -241,7 +246,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				saveChanges(event, updatedDetails, saveType);
 				setNewKeyList([]);
 				setIsAddClicked(false);
-			} else {
+			} else if (saveType !== 3) {
 				setModalPropsOKR({
 					open: true,
 					type: 'validateForm',
