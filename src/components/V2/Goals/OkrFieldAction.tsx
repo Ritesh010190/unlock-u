@@ -1,5 +1,5 @@
 import { Box } from '@material-ui/core';
-import React from 'react';
+import React, { useState } from 'react';
 import { EditIcon } from '../../../config/svg/CommonSvg';
 import { SettingsIcon } from '../../../config/svg/MyGoalSvg';
 import { removeLocalStorageItem } from '../../../services/StorageService';
@@ -20,6 +20,52 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 	// const isAddToObjVisible = Boolean(okr.krStatusId === Enums.KR_STATUS_ACCEPTED);
 	const keyData = type === 2 ? kr : okr;
 	const id = type === 1 ? okr.goalObjectiveId : keyData.goalKeyId;
+
+	const [apiCallWip, setApiCallWip] = useState(false);
+	const callAPIForOkr = (e: any) => {
+		if (type === 1) {
+			Promise.allSettled([props.getOkrDetail(okr.goalObjectiveId)]).then((response: any) => {
+				if (response) {
+					let getOKRDetail =
+						Boolean(response) && response.length && response[0] && response[0].value
+							? response[0].value.data.entity
+							: '';
+					if (getOKRDetail) {
+						showGoalAndKrAttribute(e, getOKRDetail, {}, type);
+					}
+				}
+			});
+			setTimeout(() => {
+				props.updateCalloutPanel && props.updateCalloutPanel('okrDrawer');
+				setApiCallWip(false);
+			}, 1500);
+		} else if (type === 2) {
+			Promise.allSettled([props.getOkrDetail(okr.goalObjectiveId), props.getKrDetail(keyData.goalKeyId)]).then(
+				(response: any) => {
+					if (response) {
+						let getOKRDetail =
+							Boolean(response) && response.length && response[0] && response[0].value
+								? response[0].value.data.entity
+								: '';
+						let getKRDetail =
+							Boolean(response) && response.length && response[1] && response[1].value
+								? response[1].value.data.entity
+								: '';
+						if (getOKRDetail && getKRDetail) {
+							showGoalAndKrAttribute(e, getOKRDetail, getKRDetail, type);
+						}
+					}
+				}
+			);
+
+			setTimeout(() => {
+				props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
+				setApiCallWip(false);
+			}, 1500);
+		}
+		//type === 3 =======> is for standalone
+	};
+
 	return (
 		<Box className='okr-field-actions'>
 			{isOnlyEdit === true && (
@@ -44,29 +90,14 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 					icon={<SettingsIcon />}
 					title={`${type === 1 ? 'Objective Attributes' : 'Key Result Attributes'}`}
 					handleClick={(e: any) => {
-						props.updateCalloutPanel('');
-						if (type === 1) {
-							Promise.allSettled([props.getOkrDetail(okr.goalObjectiveId)]).then((response: any) => {
-								const okrData = response[0].value.data.entity;
-								showGoalAndKrAttribute(e, okrData, {}, type);
-							});
-							setTimeout(() => {
-								props.updateCalloutPanel && props.updateCalloutPanel('okrDrawer');
-							}, 500);
-						} else {
-							Promise.allSettled([props.getOkrDetail(okr.goalObjectiveId), props.getKrDetail(keyData.goalKeyId)]).then(
-								(response: any) => {
-									const okrData = response[0].value.data.entity;
-									const krData = response[1].value.data.entity;
-									showGoalAndKrAttribute(e, okrData, krData, type);
-								}
-							);
-							setTimeout(() => {
-								props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
-							}, 500);
-						}
+						if (!apiCallWip) {
+							props.updateCalloutPanel('');
 
-						removeLocalStorageItem('showCallouts');
+							// Call API
+							setApiCallWip(true);
+							callAPIForOkr(e);
+							removeLocalStorageItem('showCallouts');
+						}
 					}}
 				/>
 			)}
@@ -77,18 +108,6 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 					<Box className='bounce3'></Box>
 				</Box>
 			)}
-
-			{/* Not in Scope */}
-			{/* {isAddToObjVisible ? (
-				<OKRButton
-					className='add-objective-btn'
-					icon={<AddObjectivesIcon />}
-					title={'Add to Objective'}
-					handleClick={(e: any) => props.showAddToObjective(e, okr, kr, type)}
-				/>
-			) : (
-				<></>
-			)} */}
 		</Box>
 	);
 };

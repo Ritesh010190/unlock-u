@@ -1,31 +1,17 @@
-import { Box, Chip, IconButton, Typography } from '@material-ui/core';
-import React, { useState, useEffect, Fragment } from 'react';
+import { Box } from '@material-ui/core';
+import React, { useState, useEffect } from 'react';
 import '../../../styles/alignmentMap.scss';
-import OKRFlag from '../../../images/okrFlag.svg';
-import { IndividualSmallIcon, LinkIcon, PrivateIcon } from '../../../config/svg/CommonSvg';
 import krFlag from '../../../images/krFlag.svg';
-import CircularProgress from '../../OkrAction/CircularProgress';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import { Enums } from '../../../config/enums';
-import {
-	getMonthDate,
-	getRandomBackgroundColor,
-	getRandomColor,
-	getTeamFilterQueryString,
-} from '../../../config/utils';
-import { OKRButton } from '../../Common/OKRButton';
-import { SettingsIcon } from '../../../config/svg/MyGoalSvg';
-import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
+import { getTeamFilterQueryString } from '../../../config/utils';
 import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
-// import { GoalAttributes } from './GoalAttributes';
-import { GoalAttributes } from '../../../components/V2/Goals/GoalAttributes';
 import { getDifferenceBetweenDates } from '../../../config/utils';
 import { OkrProgressBar } from '../../OkrAction/OkrProgressBar';
 import moment from 'moment';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import AlertDialog from '../../Common/Dialog';
 import { ListTooltip } from '../../OkrAction/ListTooltip';
-import { DiagramJsonHelper } from '../DiagramHelper/diagram-json-helper';
 
 export interface RelaxedCardProps {}
 
@@ -34,29 +20,16 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 		t,
 		currentUser,
 		data,
-		tabFilter,
-		currentCycleEndDate,
 		handleDeleteOkr,
 		setOpenDrawer,
 		goalDetailObject,
 		keyDetailObject,
 		setModalProps,
-		goalDetail,
-		setGoalDetail,
-		fetchOkr,
-		listOkrResult,
 		krItem,
 		teamOkrFilterData,
 	} = props;
 	const okr = data.data;
-	const getKrItem = (okrObj: any, krId: string): any => {
-		if (okrObj && okrObj.okrViewKeyResults && okrObj.okrViewKeyResults.length > 0) {
-			return okrObj.okrViewKeyResults.find((kr: any) => kr[DiagramJsonHelper.bindProps.krId] === krId);
-		}
-		return null;
-	};
-	//const krItem = getKrItem(okr, krItemId);
-	const [openObjectAttribute, setOpenObjectAttribute] = useState(false);
+
 	const [showKr, setShowKr] = useState(false);
 	const [modalPropsKR, setmodalPropsKR] = useState<any>({ open: false, type: '', message: '' });
 
@@ -68,16 +41,13 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 	const [krAttrDateError, setKRAttrDateError] = useState<any>(defaultKRDateError);
 
 	const defaultGaolDateError = { error: '', helperText: '', type: '' };
-	const [isSaveDisabled, setIsSaveDisabled] = useState<Boolean>(true);
 	const [goalsAttribute, setGoalsAttribute] = useState<any>({});
-	const [loader, setLoader] = useState<Boolean>(false);
 	const [goalAttrDateError, setGaolAttrDateError] = useState<any>(defaultGaolDateError);
 	const [snackbarProps, setSnackbarProps] = useState<any>({});
 	const [keyAttribute, setKeyAttribute] = useState<any>({});
 	const [keyRes, setKeyRes] = useState<boolean>(false);
 	const [dataUpdated, setdataUpdated] = useState<any>({});
 
-	// const year = getLocalStorageItem('currentYear');
 	const [krLoader, setKrLoader] = useState<Boolean>(false);
 	const [keyData, setKeyData] = useState<any>({});
 	const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
@@ -87,40 +57,87 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 	const cycleId = getLocalStorageItem('cycleId') || 0;
 
 	const handleKRClick = async (krObj: any, okrObj: any) => {
-		let okrs = JSON.parse(JSON.stringify(listOkrResult));
-		let currentORK =
-			okrs &&
-			okrs.myGoalOkrResponses &&
-			okrs.myGoalOkrResponses.filter((item: any) => item.goalObjectiveId === okrObj.objectiveId);
-
-		if (currentORK) {
-			let getKR = currentORK[0].myGoalsDetails.filter((kr: any) => kr.goalKeyId === krObj.krId);
-			let isContributor = false;
-			if (getKR && getKR.length > 0 && getKR[0].contributors && getKR[0].contributors.length > 0) {
-				getKR[0].contributors.forEach((item: any) => {
-					if (item.employeeId === userDetail?.employeeId) {
-						isContributor = true;
+		Promise.allSettled([props.getOkrDetail(okrObj.objectiveId), props.getKrDetail(krObj.krId)]).then(
+			(response: any) => {
+				if (response) {
+					let getOKRDetail =
+						Boolean(response) && response.length && response[0] && response[0].value
+							? response[0].value.data.entity
+							: '';
+					let getKRDetail =
+						Boolean(response) && response.length && response[1] && response[1].value
+							? response[1].value.data.entity
+							: '';
+					if (getOKRDetail && getKRDetail) {
+						let isContributor = false;
+						if (
+							getKRDetail &&
+							getKRDetail.length > 0 &&
+							getKRDetail.contributors &&
+							getKRDetail.contributors.length > 0
+						) {
+							getKRDetail.contributors.forEach((item: any) => {
+								if (item.employeeId === userDetail?.employeeId) {
+									isContributor = true;
+								}
+							});
+						}
+						getKRDetail.isContributorOnly = getOKRDetail.owner !== userDetail?.employeeId && isContributor;
+						let obj = {
+							kr: getKRDetail,
+							okr: getOKRDetail,
+							actionType: 'editKR',
+							goalDetail: {},
+							showAttributeDrawer: true,
+						};
+						getKRDetail = {
+							...getKRDetail,
+							contributors: getKRDetail.contributors.filter(
+								(item: any) => !item.isSource && item.employeeId !== userDetail.employeeId
+							),
+						};
+						setKeyRes(true);
+						setKeyAttribute(getKRDetail);
+						setdataUpdated(obj);
 					}
-				});
+				}
 			}
-			getKR[0].isContributorOnly = currentORK[0].owner !== userDetail?.employeeId && isContributor;
-			let obj = {
-				kr: getKR[0],
-				okr: currentORK[0],
-				actionType: 'editKR',
-				goalDetail: {},
-				showAttributeDrawer: true,
-			};
-			getKR[0] = {
-				...getKR[0],
-				contributors: getKR[0].contributors.filter(
-					(item: any) => !item.isSource && item.employeeId !== userDetail.employeeId
-				),
-			};
-			setKeyRes(true);
-			setKeyAttribute(getKR[0]);
-			setdataUpdated(obj);
-		}
+		);
+
+		// let okrs = JSON.parse(JSON.stringify(listOkrResult));
+		// let currentORK =
+		// 	okrs &&
+		// 	okrs.myGoalOkrResponses &&
+		// 	okrs.myGoalOkrResponses.filter((item: any) => item.goalObjectiveId === okrObj.objectiveId);
+
+		// if (currentORK) {
+		// 	let getKR = currentORK[0].myGoalsDetails.filter((kr: any) => kr.goalKeyId === krObj.krId);
+		// 	let isContributor = false;
+		// 	if (getKR && getKR.length > 0 && getKR[0].contributors && getKR[0].contributors.length > 0) {
+		// 		getKR[0].contributors.forEach((item: any) => {
+		// 			if (item.employeeId === userDetail?.employeeId) {
+		// 				isContributor = true;
+		// 			}
+		// 		});
+		// 	}
+		// 	getKR[0].isContributorOnly = currentORK[0].owner !== userDetail?.employeeId && isContributor;
+		// 	let obj = {
+		// 		kr: getKR[0],
+		// 		okr: currentORK[0],
+		// 		actionType: 'editKR',
+		// 		goalDetail: {},
+		// 		showAttributeDrawer: true,
+		// 	};
+		// 	getKR[0] = {
+		// 		...getKR[0],
+		// 		contributors: getKR[0].contributors.filter(
+		// 			(item: any) => !item.isSource && item.employeeId !== userDetail.employeeId
+		// 		),
+		// 	};
+		// 	setKeyRes(true);
+		// 	setKeyAttribute(getKR[0]);
+		// 	setdataUpdated(obj);
+		// }
 	};
 
 	const validateAddKRForm = (formData: any) => {
