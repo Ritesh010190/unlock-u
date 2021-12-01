@@ -34,6 +34,7 @@ import KeyboardBackspaceIcon from '@material-ui/icons/KeyboardBackspace';
 import { AvatarGroup } from '@material-ui/lab';
 import { OKRButton } from '../../../Common/OKRButton';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../../../services/StorageService';
+import AlertDialog from '../../../Common/Dialog';
 
 export const ContributorList: React.FC<any> = (props) => {
 	const {
@@ -69,6 +70,8 @@ export const ContributorList: React.FC<any> = (props) => {
 	const [prevValue, setPrevValue] = useState<any>({});
 	const [hasError, setHasError] = useState<boolean>(false);
 	const { year, quarterSymbol } = getCurrentQuarterAndYear();
+	const [subModalProps, setSubModalProps] = useState<any>(null);
+	const [defaultSelectedUsersData, setDefaultSelectedUsersData] = useState([]);
 
 	useEffect(() => {
 		if (contributorList && contributorList.length > 0 && completeOrgData.length > 0) {
@@ -228,6 +231,9 @@ export const ContributorList: React.FC<any> = (props) => {
 		setTimeout(() => {
 			props.updateCalloutPanel('assignTargetDrawer');
 		}, 500);
+		setDefaultSelectedUsersData(contributorList);
+		alert('Hi');
+		console.log('contributorList', contributorList, 'defaultSelectedUsersData', defaultSelectedUsersData);
 
 		return () => {
 			props.updateCalloutPanel && props.updateCalloutPanel('');
@@ -284,6 +290,29 @@ export const ContributorList: React.FC<any> = (props) => {
 			}
 		}
 	}, [showAssignKrTargetCallouts]);
+
+	const checkAssignContributorUpdated = (e: any) => {
+		console.log('contributorList', contributorList, 'defaultSelectedUsersData', defaultSelectedUsersData);
+		if (_.isEqual(defaultSelectedUsersData, contributorList)) {
+			handleCancel(e);
+			props.updateCalloutPanel && props.updateCalloutPanel('');
+			setTimeout(() => {
+				props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
+			}, 500);
+		} else {
+			setSubModalProps(true);
+		}
+	};
+	const handleCloseSubModal = (event: any, type: number) => {
+		event.preventDefault();
+		event.stopPropagation();
+		if (type === 1) {
+			setAnchorElCallouts && setAnchorElCallouts(null);
+			setCallOut && setCallOut(initialCallout);
+			handleCancel(event);
+		}
+		setSubModalProps(false);
+	};
 
 	return (
 		<Fragment>
@@ -545,11 +574,7 @@ export const ContributorList: React.FC<any> = (props) => {
 						}
 						moreButton={false}
 						handleDrawerClose={(e: any) => {
-							handleCancel(e);
-							props.updateCalloutPanel && props.updateCalloutPanel('');
-							setTimeout(() => {
-								props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
-							}, 500);
+							checkAssignContributorUpdated(e);
 						}}
 						handleSaveClick={(event: any) => {
 							handleNext(2);
@@ -563,11 +588,7 @@ export const ContributorList: React.FC<any> = (props) => {
 							}
 						}}
 						handleCancelClick={(e: any) => {
-							handleCancel(e);
-							props.updateCalloutPanel && props.updateCalloutPanel('');
-							setTimeout(() => {
-								props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
-							}, 500);
+							checkAssignContributorUpdated(e);
 						}}
 						hideDefaultButton={false}
 						isSaveButtonDisabled={hasError}
@@ -592,6 +613,14 @@ export const ContributorList: React.FC<any> = (props) => {
 				</Box>
 			) : (
 				<span></span>
+			)}
+			{subModalProps && (
+				<AlertDialog
+					module='myGoal'
+					message={t('unSavedItemAlert')}
+					handleCloseModal={handleCloseSubModal}
+					modalOpen={subModalProps}
+				/>
 			)}
 		</Fragment>
 	);

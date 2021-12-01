@@ -18,6 +18,7 @@ import GlobalSearch from '../../../Common/GlobalSearch';
 import { LinkDeleteIcon, ExternalContributorIcon } from '../../../../config/svg/CommonSvg';
 import { useSnackbar } from 'notistack';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../../../services/StorageService';
+import AlertDialog from '../../../Common/Dialog';
 
 export const TeamMembersList: React.FC<any> = (props) => {
 	const {
@@ -45,6 +46,8 @@ export const TeamMembersList: React.FC<any> = (props) => {
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const [intermediateList, setIntermediateList] = useState<any[]>([]);
+	const [subModalProps, setSubModalProps] = useState<any>(null);
+	const [defaultSelectedTeamsData, setDefaultSelectedTeamsData] = useState([]);
 
 	useEffect(() => {
 		if (
@@ -255,7 +258,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 		setTimeout(() => {
 			props.updateCalloutPanel('memberListDrawer');
 		}, 500);
-
+		setDefaultSelectedTeamsData(selectedTeamIds);
 		return () => {
 			props.updateCalloutPanel && props.updateCalloutPanel('');
 		};
@@ -277,6 +280,28 @@ export const TeamMembersList: React.FC<any> = (props) => {
 			setCallOut && setCallOut(initialCallout);
 		}
 	}, [props.activeOnboardingPanel, open]);
+
+	const checkCloseForUnsavedData = (e: any) => {
+		if (_.isEqual(defaultSelectedTeamsData, selectedTeamIds)) {
+			handleCancel(e);
+			props.updateCalloutPanel && props.updateCalloutPanel('');
+			setTimeout(() => {
+				props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
+			}, 500);
+		} else {
+			setSubModalProps(true);
+		}
+	};
+	const handleCloseSubModal = (event: any, type: number) => {
+		event.preventDefault();
+		event.stopPropagation();
+		if (type === 1) {
+			setAnchorElCallouts && setAnchorElCallouts(null);
+			setCallOut && setCallOut(initialCallout);
+			handleCancel(event);
+		}
+		setSubModalProps(false);
+	};
 
 	return (
 		<Fragment>
@@ -409,12 +434,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 				}
 				moreButton={false}
 				handleDrawerClose={(e: any) => {
-					handleCancel(e);
-					// removeLocalStorageItem('showCallouts');
-					props.updateCalloutPanel && props.updateCalloutPanel('');
-					setTimeout(() => {
-						props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
-					}, 500);
+					checkCloseForUnsavedData(e);
 				}}
 				handleSaveClick={(event: any) => {
 					if (
@@ -441,12 +461,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 					}
 				}}
 				handleCancelClick={(e: any) => {
-					handleCancel(e);
-					// removeLocalStorageItem('showCallouts');
-					props.updateCalloutPanel && props.updateCalloutPanel('');
-					setTimeout(() => {
-						props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
-					}, 500);
+					checkCloseForUnsavedData(e);
 				}}
 				hideDefaultButton={false}
 				nextButtonTooltip={
@@ -470,6 +485,14 @@ export const TeamMembersList: React.FC<any> = (props) => {
 				drawerClassName={'okr-right-panel kr-sub-panel'}
 				// hideCloseIcon={true}
 			/>
+			{subModalProps && (
+				<AlertDialog
+					module='myGoal'
+					message={t('unSavedItemAlert')}
+					handleCloseModal={handleCloseSubModal}
+					modalOpen={subModalProps}
+				/>
+			)}
 		</Fragment>
 	);
 };

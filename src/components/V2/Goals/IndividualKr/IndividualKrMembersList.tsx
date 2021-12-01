@@ -8,6 +8,7 @@ import { useSnackbar } from 'notistack';
 import { getLocalStorageItem } from '../../../../services/StorageService';
 import noColleaguesImg from '../../../../images/search-no-colleagues.svg';
 import { AnimatedIcon } from '../../../Common/AnimatedIcon';
+import AlertDialog from '../../../Common/Dialog';
 
 export const IndividualKrMembersList: React.FC<any> = (props) => {
 	const {
@@ -117,6 +118,7 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 			}
 		}, 100);
 	};
+	const [subModalProps, setSubModalProps] = useState<any>(null);
 	const [defaultCompleteOrgData, setDefaultCompleteOrgData] = useState([]);
 	//callouts
 	const letsAssignContributorTitle: any = useRef();
@@ -157,8 +159,18 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 				props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
 			}, 500);
 		} else {
-			alert('show unsaved alert handleDrawerClose');
+			setSubModalProps(true);
 		}
+	};
+	const handleCloseSubModal = (event: any, type: number) => {
+		event.preventDefault();
+		event.stopPropagation();
+		if (type === 1) {
+			setAnchorElCallouts && setAnchorElCallouts(null);
+			setCallOut && setCallOut(initialCallout);
+			handleCancel(event);
+		}
+		setSubModalProps(false);
 	};
 	return (
 		<Fragment>
@@ -250,8 +262,15 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 				saveButtonText={'Next'}
 				showBackButton={false}
 				drawerClassName={'okr-right-panel kr-sub-panel'}
-				//hideCloseIcon={true}
 			/>
+			{subModalProps && (
+				<AlertDialog
+					module='myGoal'
+					message={t('unSavedItemAlert')}
+					handleCloseModal={handleCloseSubModal}
+					modalOpen={subModalProps}
+				/>
+			)}
 		</Fragment>
 	);
 };
