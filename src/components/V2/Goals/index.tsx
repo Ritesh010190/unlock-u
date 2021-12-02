@@ -73,6 +73,7 @@ export const Goals: React.FC<any> = (props) => {
 	const userDetail: any = getUserDetails();
 	const currentUser: any = getCurrentUserDetails();
 	const { employeeId }: any = getUserDetails();
+	const [tabZeroOnTeamCreateObjecive, setTabZeroOnTeamCreateObjecive] = useState<Boolean>(false);
 
 	const keyDetailObject = {
 		id: createUUID(),
@@ -386,6 +387,14 @@ export const Goals: React.FC<any> = (props) => {
 		setGoalDetail({});
 		setShowAddGoal(show);
 	};
+
+	
+	const showAddGoalFormAndUpdateList = (show:boolean) => {
+		setFormSubmit(false);
+		setGoalDetail({});
+		setShowAddGoal(show);
+		setTabZeroOnTeamCreateObjecive(true);
+	}
 
 	const getUpdatedMainList = (objectiveData: any, objective: any, isExpand: boolean) => {
 		return objectiveData.map((item: any) => {
@@ -828,7 +837,7 @@ export const Goals: React.FC<any> = (props) => {
 			)}
 			<PageHeader
 				{...props}
-				showAddGoalForm={showAddGoalForm}
+				showAddGoalForm={showAddGoalFormAndUpdateList}
 				showAddGoal={showAddGoal}
 				t={t}
 				scrollTo={scrollTo}
@@ -894,6 +903,8 @@ export const Goals: React.FC<any> = (props) => {
 						cardDashboard={cardDashboard}
 						setCardDashboard={setCardDashboard}
 						filterMyOkr={filterMyOkr}
+						tabZeroOnTeamCreateObjecive={tabZeroOnTeamCreateObjecive}
+						setTabZeroOnTeamCreateObjecive={setTabZeroOnTeamCreateObjecive}
 					/>
 				</Box>
 			</Box>

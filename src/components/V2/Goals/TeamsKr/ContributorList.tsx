@@ -406,9 +406,15 @@ export const ContributorList: React.FC<any> = (props) => {
 																			<Box>
 																				{openTarget && openId === selectedUser.id ? (
 																					<Box className='edit_icon-target'>
-																						{prevValue &&
-																							((prevValue.startValue !== '' && prevValue.startValue !== 0) ||
-																								(prevValue.targetValue !== 0 && prevValue.targetValue !== '')) && (
+																						{(prevValue &&
+																							(
+																								(prevValue.startValue !== '' && prevValue.startValue !== 0) ||
+																								(prevValue.targetValue !== 0 && prevValue.targetValue !== '')
+																							) && (
+																								((selectedUser.startValue !== 0 && selectedUser.startValue !== '') ||
+																								(selectedUser.targetValue !== 0 && selectedUser.targetValue !== ''))
+																							)
+																							) && (
 																								<Box display='flex' className='dispFlex'>
 																									<Typography variant='body1'>
 																										{getCurrencyIconSpan()}

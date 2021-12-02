@@ -1052,7 +1052,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																type={2}
 																{...props}
 																settingBtnclassName={
-																	!checkMandatoryFieldforObjective(kr) && finalSubmitted
+																	!checkMandatoryFieldforKR(kr) && finalSubmitted
 																		? 'settings-btn settings-btn-error'
 																		: 'settings-btn'
 																}
