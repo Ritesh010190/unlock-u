@@ -99,23 +99,42 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 			value: kr.contributorsContribution,
 			dueDate: kr.dueDate,
 		});
+		const krUpdate = props.showTarget ? kr.updatedOn && kr.contributorsContribution !== 0 : kr.updatedOn;
 		return (
 			<Box className='contributordetails-right'>
-				{kr.updatedOn ? (
-					<Fragment>
-						<Typography variant='body2' style={{ color }}>
-							{`${kr.contributorsContribution}%`}
-						</Typography>
-						<Typography variant='body2'>{getTime(kr.updatedOn)}</Typography>
-					</Fragment>
-				) : kr.contributorsContribution === 0 ? (
-					<Fragment>
-						<Typography variant='body2' style={{ color }}>
-							{`${kr.contributorsContribution}%`}
-						</Typography>
-						<Typography variant='body2'>Not Started</Typography>
-					</Fragment>
-				) : null}
+				{props.showTarget && kr.krStatusId === 1 ? (
+					<Typography variant='body2' className='pending-text'>
+						{`${kr.krStatusName}`}
+					</Typography>
+				) : props.showTarget && kr.krStatusId === 3 ? (
+					<Typography variant='body2' className='declined-text'>
+						{`${kr.krStatusName}`}
+					</Typography>
+				) : (
+					<>
+						{krUpdate ? (
+							<Fragment>
+								<Typography variant='body2' style={{ color }}>
+									{`${props.showTarget && kr.metricId === 4 ? t('achieved') : kr.contributorsContribution + '%'}`}
+								</Typography>
+								<Typography variant='body2'>{getTime(kr.updatedOn)}</Typography>
+							</Fragment>
+						) : kr.contributorsContribution === 0 ? (
+							<Fragment>
+								<Typography variant='body2' style={{ color }} className={props.showTarget ? 'notstarted-color' : ''}>
+									{`${
+										props.showTarget && kr.metricId === 4
+											? t('notAchieved')
+											: props.showTarget && kr.metricId === 5
+											? t('noUnits')
+											: kr.contributorsContribution + '%'
+									}`}
+								</Typography>
+								<Typography variant='body2'>Not Started</Typography>
+							</Fragment>
+						) : null}
+					</>
+				)}
 			</Box>
 		);
 	};
