@@ -483,6 +483,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 				saveButtonText={'Next'}
 				showBackButton={false}
 				drawerClassName={'okr-right-panel kr-sub-panel'}
+				activeOnboardingPanel={props.activeOnboardingPanel}
 				// hideCloseIcon={true}
 			/>
 			{subModalProps && (

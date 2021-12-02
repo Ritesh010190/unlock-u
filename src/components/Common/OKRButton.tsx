@@ -40,7 +40,7 @@ export const OKRButton: React.FC<OKRButtonProps> = (props) => {
 
 	return (
 		<Tooltip title={title || ''} arrow classes={{ popper: tooltipClassName || '' }}>
-			{buttonType === 'createOkr' ? (
+			{buttonType === 'createOkr' || 'disableButtonTooltip' ? (
 				<span>
 					<Button
 						className={className || ''}
