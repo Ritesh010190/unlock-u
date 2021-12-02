@@ -175,6 +175,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			setSaveActionType(1);
 			setLocalStorageItem('currentSearchedTeam', '{}');
 		}
+
 		return () => {
 			const objHeadClass = document.getElementById('obj-header');
 			objHeadClass?.classList.remove('sticky');
@@ -185,6 +186,16 @@ export const OkrListing: React.FC<any> = (props) => {
 	useEffect(() => {
 		backUrlNavigation();
 	}, []);
+
+	useEffect(() => {
+		const notificationRedirection = JSON.parse(getLocalStorageItem('notificationRedirection') || '{}');
+		if (notificationRedirection && notificationRedirection.url) {
+			if (notificationRedirection.tabToOpen && notificationRedirection.tabToOpen === 'TEAMSOKR') {
+				addAlignmentFilter([]);
+				setTabValue(1);
+			}
+		}
+	}, [props.location, addAlignmentFilter]);
 
 	useEffect(() => {
 		if (listOkrResult && listOkrResult?.myGoalOkrResponses?.length > 0) {

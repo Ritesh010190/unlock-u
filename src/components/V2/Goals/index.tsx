@@ -137,10 +137,7 @@ export const Goals: React.FC<any> = (props) => {
 
 		removeLocalStorageItem('showCallouts');
 		props.updateCalloutPanel('');
-		// props.updateOnboardingCount({
-		// 	skipCount: 0,
-		// 	readyCount: 0,
-		// });
+
 		if (getCycle.cycleId && getCycle.year) {
 			if (getCycle.cycleId === cycleId && props.listOkrSuccess === '') {
 				props.getOnboardingCount();
@@ -240,11 +237,6 @@ export const Goals: React.FC<any> = (props) => {
 					setOpenDialog(false);
 				}, 3000);
 			}
-		} else if (props.listOkrSuccess === 'error') {
-			// enqueueSnackbar(t('internalServerError'), {
-			// 	variant: 'error',
-			// 	autoHideDuration: 3000,
-			// });
 		}
 		return () => clearTimeout();
 		// eslint-disable-next-line react-hooks/exhaustive-deps

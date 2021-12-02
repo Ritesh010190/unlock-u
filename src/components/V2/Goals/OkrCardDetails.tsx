@@ -1,4 +1,4 @@
-import React, { Fragment, useState, useEffect } from 'react';
+import React, { Fragment, useState } from 'react';
 import { Box, Typography } from '@material-ui/core';
 import { NoListFound } from './NoListFound';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
@@ -10,7 +10,6 @@ import { ContributorsListPopover } from '../../Common/ContributorsListPopover';
 import _ from 'lodash';
 import { TeamsDashboard } from './TeamDashboard';
 import { CreateObjective } from '../../OkrAction/CreateAlignOkr/CreateObjective';
-import { getLocalStorageItem } from '../../../services/StorageService';
 
 export const OkrCardDetails: React.FC<any> = (props) => {
 	const {
