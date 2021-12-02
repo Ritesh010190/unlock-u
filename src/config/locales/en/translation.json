@@ -856,5 +856,10 @@
 	"prevText":"Prev",
 	"NextText":"Next",
 	"gotItText":"Got It",
+	"notAchieved":"Not Achieved",
+	"achieved":"Achieved",
+	"noUnits":"No Units",
+	"notSubmittedCapitalize" :"Not Yet Submitted",
 	"alreadyAssignedLabel":"Already Assigned"
+
 }

@@ -416,9 +416,7 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 								}
 								contributorDetails={
 									krItem.okrViewKeyContributors && krItem.okrViewKeyContributors.length
-										? krItem.okrViewKeyContributors.filter(
-												(itemKR: any) => itemKR.krStatusId === Enums.KR_STATUS_ACCEPTED && !itemKR.isSource
-										  )
+										? krItem.okrViewKeyContributors.filter((itemKR: any) => !itemKR.isSource)
 										: []
 								}
 								addButtonClassName='add-btn'

@@ -1067,9 +1067,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														{...props}
 														contributorDetails={
 															kr.contributors && kr.contributors.length
-																? kr.contributors.filter(
-																		(itemKR: any) => itemKR.krStatusId === Enums.KR_STATUS_ACCEPTED && !itemKR.isSource
-																  )
+																? kr.contributors.filter((itemKR: any) => !itemKR.isSource)
 																: []
 														}
 														addButtonClassName='add-btn'
@@ -1091,15 +1089,14 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														}
 														currentUser={currentUser}
 														contributorDetailsType={true}
+														showTarget={true}
 													/>
 												) : (
 													<UserAvatarGroup
 														{...props}
 														contributorDetails={
 															kr.contributors && kr.contributors.length && okr.goalStatusId === Enums.GOAL_STATUS_PUBLIC
-																? kr.contributors.filter(
-																		(itemKR: any) => itemKR.krStatusId === Enums.KR_STATUS_ACCEPTED && !itemKR.isSource
-																  )
+																? kr.contributors.filter((itemKR: any) => !itemKR.isSource)
 																: okr.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
 																  okr.goalStatusId === Enums.GOAL_STATUS_ARCHIVE
 																? kr.contributors.filter((itemKR: any) => !itemKR.isSource)
@@ -1125,6 +1122,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														}
 														currentUser={currentUser}
 														contributorDetailsType={true}
+														showTarget={true}
 													/>
 												)}
 											</ListItem>
