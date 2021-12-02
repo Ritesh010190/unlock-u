@@ -855,6 +855,11 @@
 	"guideMeAlertText":"You can always resume 'On-Boarding' journey by clicking on 'Guide me' panel.<br>Click 'Yes' to close this journey",
 	"prevText":"Prev",
 	"NextText":"Next",
-	"gotItText":"Got It"
+	"gotItText":"Got It",
+	"notAchieved":"Not Achieved",
+	"achieved":"Achieved",
+	"noUnits":"No Units",
+	"notSubmittedCapitalize" :"Not Yet Submitted",
+	"alreadyAssignedLabel":"Already Assigned"
 
 }

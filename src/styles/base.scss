@@ -2502,6 +2502,10 @@ body {
 		.contributordetails-right {
 			width: 25%;
 			padding-left: 0.3125em;
+			.pending-text,
+			.declined-text {
+				display: initial;
+			}
 		}
 	}
 }
