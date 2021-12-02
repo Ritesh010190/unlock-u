@@ -164,36 +164,34 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 					<Fragment>
 						{contributorDetails && contributorDetails.length ? (
 							<AvatarGroup max={max || 10} className='contributor-list'>
-								{contributorDetails.map((item: ContributorDetailsProps) => (
-									<>
-										{props.showTarget && item.krStatusId === 3 ? (
-											<></>
+								{contributorDetails.map((item: ContributorDetailsProps) =>
+									props.showTarget && item.krStatusId === 3 ? (
+										<Avatar className='avatar-decline'></Avatar>
+									) : (
+										item &&
+										!item.isSource &&
+										(item.employeeId || item.teamId) &&
+										(item.imagePath || item.image ? (
+											<Avatar
+												className={`${contributorDetails.length <= 3 ? 'removeBlue' : avatarClassName}`}
+												key={`user-icon-${item.employeeId}`}
+												alt={`${item.firstName} ${item.lastName}`}
+												src={item.imagePath || item.image || ''}
+											/>
 										) : (
-											item &&
-											!item.isSource &&
-											(item.employeeId || item.teamId) &&
-											(item.imagePath || item.image ? (
-												<Avatar
-													className={`${contributorDetails.length <= 3 ? 'removeBlue' : avatarClassName}`}
-													key={`user-icon-${item.employeeId}`}
-													alt={`${item.firstName} ${item.lastName}`}
-													src={item.imagePath || item.image || ''}
-												/>
-											) : (
-												<Avatar
-													className={`${contributorDetails.length <= 3 ? 'removeBlue' : avatarClassName}`}
-													key={`user-icon-${item.employeeId}`}
-												>
-													{getUserName({
-														firstName: item.firstName || '',
-														lastName: item.lastName || '',
-														fullName: item.fullName || '',
-													})}
-												</Avatar>
-											))
-										)}
-									</>
-								))}
+											<Avatar
+												className={`${contributorDetails.length <= 3 ? 'removeBlue' : avatarClassName}`}
+												key={`user-icon-${item.employeeId}`}
+											>
+												{getUserName({
+													firstName: item.firstName || '',
+													lastName: item.lastName || '',
+													fullName: item.fullName || '',
+												})}
+											</Avatar>
+										))
+									)
+								)}
 							</AvatarGroup>
 						) : (
 							!loginUserAvatar &&
