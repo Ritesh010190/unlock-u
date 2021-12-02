@@ -388,13 +388,12 @@ export const Goals: React.FC<any> = (props) => {
 		setShowAddGoal(show);
 	};
 
-	
-	const showAddGoalFormAndUpdateList = (show:boolean) => {
+	const showAddGoalFormAndUpdateList = (show: boolean) => {
 		setFormSubmit(false);
 		setGoalDetail({});
 		setShowAddGoal(show);
 		setTabZeroOnTeamCreateObjecive(true);
-	}
+	};
 
 	const getUpdatedMainList = (objectiveData: any, objective: any, isExpand: boolean) => {
 		return objectiveData.map((item: any) => {

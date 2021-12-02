@@ -207,7 +207,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			setTabValue(0);
 			setTabZeroOnTeamCreateObjecive(false);
 			setTimeout(function () {
-				let element = document.getElementById('create-okr-card');		
+				let element = document.getElementById('create-okr-card');
 				if (element) {
 					let topPos = element?.offsetTop;
 					topPos = topPos ? topPos - 150 : 0;
@@ -1984,8 +1984,8 @@ export const OkrListing: React.FC<any> = (props) => {
 		setSaveActionType(type);
 	};
 
-	const showAddGoalFormAndUpdateList = (type:boolean) => {
-		if(tabValue !== 0) {
+	const showAddGoalFormAndUpdateList = (type: boolean) => {
+		if (tabValue !== 0) {
 			setTabValue(0);
 			setIsTabChanged(true);
 			setLastProgressUpdate({});
@@ -1995,7 +1995,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			currentDashboardTab(0);
 		}
 		showAddGoalForm(type);
-	}
+	};
 
 	return (
 		<Fragment>
