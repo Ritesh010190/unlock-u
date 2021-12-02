@@ -858,6 +858,7 @@
 	"gotItText":"Got It",
 	"notAchieved":"Not Achieved",
 	"achieved":"Achieved",
-	"noUnits":"No Unit"
+	"noUnits":"No Units",
+	"notSubmittedCapitalize" :"Not Yet Submitted"
 
 }

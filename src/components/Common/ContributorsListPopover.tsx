@@ -80,6 +80,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 		popoverNoModifiers,
 		actionLevel,
 	} = props;
+
 	const handleClose = () => {
 		setOpen(false);
 		setAnchorEl(null);
@@ -102,11 +103,11 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 		const krUpdate = props.showTarget ? kr.updatedOn && kr.contributorsContribution !== 0 : kr.updatedOn;
 		return (
 			<Box className='contributordetails-right'>
-				{props.showTarget && kr.krStatusId === 1 ? (
+				{props.showTarget && kr.krStatusId === Enums.KR_STATUS_PENDING ? (
 					<Typography variant='body2' className='pending-text'>
 						{`${kr.krStatusName}`}
 					</Typography>
-				) : props.showTarget && kr.krStatusId === 3 ? (
+				) : props.showTarget && kr.krStatusId === Enums.KR_STATUS_DECLINED ? (
 					<Typography variant='body2' className='declined-text'>
 						{`${kr.krStatusName}`}
 					</Typography>
@@ -130,7 +131,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 											: kr.contributorsContribution + '%'
 									}`}
 								</Typography>
-								<Typography variant='body2'>Not Started</Typography>
+								<Typography variant='body2'>{t('MyGoalPdfNotStarted')}</Typography>
 							</Fragment>
 						) : null}
 					</>
