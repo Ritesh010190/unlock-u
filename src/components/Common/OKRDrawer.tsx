@@ -180,12 +180,21 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 							/>
 							<OKRButton
 								disabled={isSaveButtonDisabled || false}
-								title={nextButtonTooltip}
+								title={
+									activeOnboardingPanel === 'memberListDrawer' && isSaveButtonDisabled && saveButtonText === 'Next'
+										? nextButtonTooltip
+										: ''
+								}
 								className='button-blue-filled'
 								text={saveButtonText || 'Save'}
 								handleClick={handleSaveClick}
 								//handleOver={callOutSaveButton}
 								//handleLeave={callOutClose}
+								buttonType={
+									activeOnboardingPanel === 'memberListDrawer' && isSaveButtonDisabled && saveButtonText === 'Next'
+										? 'disableButtonTooltip'
+										: ''
+								}
 							/>
 						</Typography>
 					) : (

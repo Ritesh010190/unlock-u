@@ -72,6 +72,8 @@ export const OkrListing: React.FC<any> = (props) => {
 		setCardDashboard,
 		currentDashboardTab,
 		currentRoute,
+		tabZeroOnTeamCreateObjecive,
+		setTabZeroOnTeamCreateObjecive,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const contributorObject = {
@@ -210,6 +212,23 @@ export const OkrListing: React.FC<any> = (props) => {
 			removeLocalStorageItem('lastSavedGoal');
 		}
 	}, [currentRoute]);
+
+	useEffect(() => {
+		if (tabZeroOnTeamCreateObjecive === true) {
+			setTabValue(0);
+			setTabZeroOnTeamCreateObjecive(false);
+			setTimeout(function () {
+				let element = document.getElementById('create-okr-card');
+				if (element) {
+					let topPos = element?.offsetTop;
+					topPos = topPos ? topPos - 150 : 0;
+					setTimeout(function () {
+						window.scroll({ top: topPos, left: 0, behavior: 'smooth' });
+					}, 200);
+				}
+			}, 200);
+		}
+	}, [tabZeroOnTeamCreateObjecive]);
 
 	const backUrlNavigation = () => {
 		const backUrl = JSON.parse(getLocalStorageItem('backUrl') || '{}');
@@ -1976,6 +1995,19 @@ export const OkrListing: React.FC<any> = (props) => {
 		setSaveActionType(type);
 	};
 
+	const showAddGoalFormAndUpdateList = (type: boolean) => {
+		if (tabValue !== 0) {
+			setTabValue(0);
+			setIsTabChanged(true);
+			setLastProgressUpdate({});
+			removeLocalStorageItem('lastSavedGoal');
+			removeLocalStorageItem('teamId');
+			setOpenTeamDetails(null);
+			currentDashboardTab(0);
+		}
+		showAddGoalForm(type);
+	};
+
 	return (
 		<Fragment>
 			{snackbarProps.show && <CommonMessages snackbarProps={snackbarProps} setSnackbarProps={setSnackbarProps} />}
@@ -2090,7 +2122,7 @@ export const OkrListing: React.FC<any> = (props) => {
 						)}
 
 						<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
-						<CreateAlignOkr {...props} showAddGoalForm={showAddGoalForm} panelOpenFrom={HOME} />
+						<CreateAlignOkr {...props} showAddGoalForm={showAddGoalFormAndUpdateList} panelOpenFrom={HOME} />
 					</Box>
 				</Fragment>
 			</Box>

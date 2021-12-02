@@ -243,11 +243,15 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 					}, 500);
 				}}
 				hideDefaultButton={false}
+				nextButtonTooltip={
+					!(completeOrgData && completeOrgData.length > 0 && selectedTeamIds.length > 0) && t('disabledNextButton')
+				}
 				isSaveButtonDisabled={!(completeOrgData && completeOrgData.length > 0 && selectedTeamIds.length > 0)}
 				saveButtonText={'Next'}
 				showBackButton={false}
 				drawerClassName={'okr-right-panel kr-sub-panel'}
 				hideCloseIcon={true}
+				activeOnboardingPanel={props.activeOnboardingPanel}
 			/>
 		</Fragment>
 	);
