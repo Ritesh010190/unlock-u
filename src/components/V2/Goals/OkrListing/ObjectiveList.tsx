@@ -68,6 +68,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		handleBecomeAContributorClick,
 		okrMasterData,
 		highlightGoalId,
+		highlightTeamsOkrId,
 		listOkrResult,
 		virtualAlignment,
 		currentCycleEndDate,
@@ -381,14 +382,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		);
 	};
 
-	const getClass = (goalKeyId: any) => {
-		if (getLocalStorageItem('goalType') && getLocalStorageItem('goalType') === '1' && goalKeyId === highlightGoalId) {
-			return 'my-obj-listing-content drafted-okr-content newly-highlighted';
-		} else {
-			return 'my-obj-listing-content drafted-okr-content';
-		}
-	};
-
 	/**
 	 * Check if teams Objective
 	 * @param objective Object //Can be OKR or KR
@@ -601,9 +594,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				ref={provided.innerRef}
 				{...provided.draggableProps}
 				{...provided.dragHandleProps}
-				// className={getClass(okr.goalObjectiveId)}
 				className={
-					getLocalStorageItem('goalType') && okr.goalObjectiveId === highlightGoalId
+					(getLocalStorageItem('goalType') && okr.goalObjectiveId === highlightGoalId) ||
+					okr.goalObjectiveId === highlightTeamsOkrId
 						? 'my-obj-listing-content drafted-okr-content newly-highlighted'
 						: maxObjectiveId && okr.goalObjectiveId > maxObjectiveId
 						? 'newly-highlighted my-obj-listing-content drafted-okr-content'
