@@ -75,7 +75,6 @@ export default class RelaxedMap extends SampleBase {
 			}
 		});
 		//console.log('objs', okrObj, krObj);
-
 		let nodeToUpdate = nextProps.alignmentMapAction.value
 			.map((item) =>
 				alignmentData.find(
@@ -108,9 +107,9 @@ export default class RelaxedMap extends SampleBase {
 					currencyInValue: krObj[kr.krId] ? krObj[kr.krId].currencyInValue : kr.currencyInValue,
 					currencyOutValue: krObj[kr.krId] ? krObj[kr.krId].currencyOutValue : kr.currencyOutValue,
 					okrViewKeyContributors: kr.okrViewKeyContributors.map((item, i) => {
-						if (i === 0) {
-							item.contributorsContribution = krObj[kr.krId] ? krObj[kr.krId].krScore : kr.krScore;
-							item.updatedOn = new Date();
+						if (item.employeeId === this.props.userDetail.employeeId) {
+							item.contributorsContribution = krObj[kr.krId] ? krObj[kr.krId].krScore : item.contributorsContribution;
+							item.updatedOn = krObj[kr.krId] ? krObj[kr.krId].updatedOn : item.updatedOn;
 						}
 						return item;
 					}),
