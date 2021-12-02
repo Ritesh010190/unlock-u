@@ -697,7 +697,7 @@ export const getArchiveDetail = (data) => {
 
 export const getDashboardProgress = (data) => {
 	return (dispatch) => {
-		// dispatch(showLoader(true));
+		dispatch(showLoader(true));
 		dispatch(fetchDaboardProgressPending());
 		return dashboardProgressAPI(data)
 			.then((response) => {
@@ -724,7 +724,7 @@ export const getDashboardProgress = (data) => {
 
 export const getTeamsOkrProgress = (data) => {
 	return (dispatch) => {
-		// dispatch(showLoader(true));
+		dispatch(showLoader(true));
 		dispatch(fetchTeamsOkrProgressPending());
 		return teamOkrProgressAPI(data)
 			.then((response) => {
