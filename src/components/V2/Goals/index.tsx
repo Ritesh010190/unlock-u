@@ -673,7 +673,7 @@ export const Goals: React.FC<any> = (props) => {
 		let data = {
 			...objectiveDetail,
 			objectiveName: objectiveDetail?.objectiveName.trim(),
-			endDate: objectiveDetail?.dueDate,
+			endDate: objectiveDetail?.endDate ? objectiveDetail?.endDate : objectiveDetail?.dueDate,
 			myGoalsDetails: filterData,
 			isSavedAsDraft: type === 3 ? true : false,
 		};
