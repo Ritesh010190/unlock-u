@@ -101,6 +101,16 @@ export const OkrCard: React.FC<any> = (props) => {
 			viewSelectedTeamsOkr('', openTeamDetails, '');
 		}
 	}, []);
+	useEffect(() => {
+		const notificationRedirection = JSON.parse(getLocalStorageItem('notificationRedirection') || '{}');
+		if (
+			notificationRedirection &&
+			notificationRedirection.tabToOpen &&
+			notificationRedirection.tabToOpen === 'TEAMSOKR'
+		) {
+			getTeamDetails();
+		}
+	}, [props.location]);
 
 	// based on saveActionType teamokrdetail reloaded
 	// [todo] add check of type e.g. teams tab / all tab
@@ -449,7 +459,8 @@ export const OkrCard: React.FC<any> = (props) => {
 		}
 		if (teamDetails && teamDetails.length) {
 			const copy = [...teamDetails];
-			const index = teamDetails.indexOf(selectedTeamDetails);
+			// const index = teamDetails.indexOf(selectedTeamDetails);
+			const index = teamDetails.findIndex((item: any) => item.teamId === selectedTeamDetails.teamId);
 			const selected = teamDetails[index];
 			copy.splice(index, 1);
 			copy.unshift(selected);
