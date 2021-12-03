@@ -280,7 +280,7 @@ export default function Notification(props) {
 			}
 
 			//teamOkr/<teamId>/<ObjectiveId>/<cycleId>/<year>
-			item.url = 'teamOkr/377/13642/751/2021';
+			//item.url = 'teamOkr/377/13642/751/2021';
 			if (item.url && item.url.includes('teamOkr')) {
 				removeLocalStorageItem('notificationRedirection');
 				const itemArray = item.url && item.url.split('/');
