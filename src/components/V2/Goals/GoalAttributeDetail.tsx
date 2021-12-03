@@ -1443,11 +1443,13 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																					: ''
 																			}
 																			disabled={
+																				!goalsAttribute.isCoachCreated ?
 																				!(
 																					!goalsAttribute?.goalObjectiveId ||
 																					(goalsAttribute.createdBy === loggedInUserDetail.employeeId &&
 																						!goalsAttribute.importedId)
 																				)
+																				: (item.goalTypeId !== Enums.ONE)
 																			}
 																		/>
 																	))}
