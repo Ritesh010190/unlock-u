@@ -212,6 +212,7 @@ export const OkrCard: React.FC<any> = (props) => {
 		return crSrTeam;
 	};
 	const getTeamDetails = () => {
+		debugger
 		props.showLoader(true);
 		getMyTeamDetails(`empId=${userDetail.employeeId}&cycle=${currentCycleId}&year=${year}`)
 			.then((response: any) => {
@@ -460,7 +461,8 @@ export const OkrCard: React.FC<any> = (props) => {
 		}
 		if (teamDetails && teamDetails.length) {
 			const copy = [...teamDetails];
-			const index = teamDetails.indexOf(selectedTeamDetails);
+			// const index = teamDetails.indexOf(selectedTeamDetails);
+			const index = teamDetails.findIndex((item:any) => item.teamId === selectedTeamDetails.teamId);
 			const selected = teamDetails[index];
 			copy.splice(index, 1);
 			copy.unshift(selected);
