@@ -101,6 +101,16 @@ export const OkrCard: React.FC<any> = (props) => {
 			viewSelectedTeamsOkr('', openTeamDetails, '');
 		}
 	}, []);
+	useEffect(() => {
+		const notificationRedirection = JSON.parse(getLocalStorageItem('notificationRedirection') || '{}');
+		if (
+			notificationRedirection &&
+			notificationRedirection.tabToOpen &&
+			notificationRedirection.tabToOpen === 'TEAMSOKR'
+		) {
+			getTeamDetails();
+		}
+	}, [props.location]);
 
 	// based on saveActionType teamokrdetail reloaded
 	// [todo] add check of type e.g. teams tab / all tab
@@ -234,6 +244,7 @@ export const OkrCard: React.FC<any> = (props) => {
 						});
 
 						if (selectedTeamDetail && selectedTeamDetail.length > 0) {
+							alert('herererr');
 							viewSelectedTeamsOkr('', selectedTeamDetail[0], selectedTeamDetail[0]?.teamName);
 						} else {
 							viewSelectedTeamsOkr('', entityList[0], entityList[0]?.teamName);
