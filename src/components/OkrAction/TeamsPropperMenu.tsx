@@ -71,12 +71,6 @@ export const TeamsPopperMenu: React.FC<any> = (props) => {
 							const messages = keys.map((item) => messageList[item]);
 							showApiMsgs(messages, 'success');
 						}
-						// if (modalProps?.actionType === 'teamsOKR') {
-						// 	getMyTeamOKR(modalProps?.details);
-						// 	localStorage.setItem('teamId', JSON.stringify(modalProps?.details));
-						// } else {
-						// 	getTeamDetails();
-						// }
 					} else {
 						const { messageList } = response?.data;
 						if (messageList) {

@@ -483,6 +483,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 				saveButtonText={'Next'}
 				showBackButton={false}
 				drawerClassName={'okr-right-panel kr-sub-panel'}
+				activeOnboardingPanel={props.activeOnboardingPanel}
 				// hideCloseIcon={true}
 			/>
 			{subModalProps && (
@@ -521,7 +522,14 @@ export const UserInfo = (props: any) => {
 			</Box>
 			<Box className='contributor-info'>
 				<ListItemText className={`contributor-name`}>
-					<Typography variant='body1'>{kr.fullName}</Typography>
+					<Box display='flex' alignItems='center'>
+						<Typography variant='body1'>{kr.fullName}</Typography>
+						{kr.isAlreadyAligned === true && (
+							<Typography className='already-aligned-tag' variant='body2'>
+								Already Assigned
+							</Typography>
+						)}
+					</Box>
 					{kr.isParent && (
 						<Typography
 							variant='body2'
