@@ -1067,7 +1067,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								<></>
 							) : (
 								<Fragment>
-									{(objectiveDetail.owner !== loggedInUserDetail.employeeId) &&
+									{objectiveDetail.owner !== loggedInUserDetail.employeeId &&
 									goalDetail?.kr?.isContributorOnly !== true ? (
 										''
 									) : (
