@@ -55,7 +55,7 @@ export const Dashboard: React.FC<any> = (props) => {
 				onClick={(e) => handleCardClick(e, cardType)}
 			>
 				<Box className='progress-card-top'>
-					{cardData[0] && cardData[0].score ? (
+					{cardData && cardData.length > 0 && cardData[0] && cardData[0].score ? (
 						<Box className='user-progress-text'>
 							<Typography className='bold-text' variant='h3'>
 								{`${cardData[0].score}%`}
@@ -74,7 +74,7 @@ export const Dashboard: React.FC<any> = (props) => {
 						<></>
 					)}
 					<Typography variant='h3'>{cardName}</Typography>
-					{cardData[0] && cardData[0].score === 0 && (
+					{cardData && cardData.length > 0 && cardData[0] && cardData[0].score === 0 && (
 						<Typography variant='h5'>{cardData[0] && cardData[0].description}</Typography>
 					)}
 				</Box>
@@ -82,13 +82,15 @@ export const Dashboard: React.FC<any> = (props) => {
 					<Box className='okrs-count'>
 						<Typography variant='body2'>OKRs</Typography>
 						<Typography variant='h5'>
-							{cardData[0] && cardData[0].objectiveCount ? cardData[0].objectiveCount : 0}
+							{cardData && cardData.length > 0 && cardData[0] && cardData[0].objectiveCount
+								? cardData[0].objectiveCount
+								: 0}
 						</Typography>
 					</Box>
 					<Box className='progress-bar'>
 						<Slider
 							className={cardClassName || ''}
-							value={cardData[0] && cardData[0].score ? cardData[0].score : 0}
+							value={cardData && cardData.length > 0 && cardData[0] && cardData[0].score ? cardData[0].score : 0}
 							aria-label=''
 							valueLabelDisplay='off'
 							marks={false}
