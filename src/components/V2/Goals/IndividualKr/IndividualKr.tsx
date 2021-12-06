@@ -172,7 +172,6 @@ export const IndividualKr: React.FC<any> = (props) => {
 		});
 		setSelectedUsersData(selectedTeamsData);
 	};
-
 	const handleCancel = () => {
 		setAnchorElCallouts && setAnchorElCallouts(null);
 		setCallOut && setCallOut(initialCallout);
