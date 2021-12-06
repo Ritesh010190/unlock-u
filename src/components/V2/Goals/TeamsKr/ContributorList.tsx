@@ -231,9 +231,8 @@ export const ContributorList: React.FC<any> = (props) => {
 		setTimeout(() => {
 			props.updateCalloutPanel('assignTargetDrawer');
 		}, 500);
-		setDefaultSelectedUsersData(contributorList);
-		alert('Hi');
-		console.log('contributorList', contributorList, 'defaultSelectedUsersData', defaultSelectedUsersData);
+		let listContributors = JSON.parse(JSON.stringify(contributorList));
+		setDefaultSelectedUsersData(listContributors);
 
 		return () => {
 			props.updateCalloutPanel && props.updateCalloutPanel('');
@@ -292,8 +291,29 @@ export const ContributorList: React.FC<any> = (props) => {
 	}, [showAssignKrTargetCallouts]);
 
 	const checkAssignContributorUpdated = (e: any) => {
-		console.log('contributorList', contributorList, 'defaultSelectedUsersData', defaultSelectedUsersData);
-		if (_.isEqual(defaultSelectedUsersData, contributorList)) {
+		let isUpdated: boolean = false;
+		if (
+			selectedMetricDetail &&
+			selectedMetricDetail.selectedMetric.metricId !== 5 &&
+			selectedMetricDetail.selectedMetric.metricId !== 4
+		) {
+			contributorList.forEach((userData: any, index: any) => {
+				if (
+					userData.dueDate !== defaultSelectedUsersData[index]['dueDate'] ||
+					userData.startValue !== defaultSelectedUsersData[index]['startValue'] ||
+					userData.targetValue !== defaultSelectedUsersData[index]['targetValue']
+				) {
+					isUpdated = true;
+				}
+			});
+		} else {
+			contributorList.forEach((userData: any, index: any) => {
+				if (userData.dueDate !== defaultSelectedUsersData[index]['dueDate']) {
+					isUpdated = true;
+				}
+			});
+		}
+		if (isUpdated === false) {
 			handleCancel(e);
 			props.updateCalloutPanel && props.updateCalloutPanel('');
 			setTimeout(() => {
@@ -437,7 +457,10 @@ export const ContributorList: React.FC<any> = (props) => {
 																					<Box className='edit_icon-target'>
 																						{prevValue &&
 																							((prevValue.startValue !== '' && prevValue.startValue !== 0) ||
-																								(prevValue.targetValue !== 0 && prevValue.targetValue !== '')) && (
+																								(prevValue.targetValue !== 0 && prevValue.targetValue !== '')) &&
+																							((selectedUser.startValue !== 0 && selectedUser.startValue !== '') ||
+																								(selectedUser.targetValue !== 0 &&
+																									selectedUser.targetValue !== '')) && (
 																								<Box display='flex' className='dispFlex'>
 																									<Typography variant='body1'>
 																										{getCurrencyIconSpan()}
