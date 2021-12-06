@@ -156,8 +156,11 @@ export const ManageContributorList: React.FC<any> = (props) => {
 					handleCancel={handleCancel}
 					onHandleSaveClick={onHandleSaveClick}
 					isIndividual={true}
-					setCallOut={() => {}}
-					setAnchorElCallouts={() => {}}
+					setCallOut={setCallOut}
+					setAnchorElCallouts={setAnchorElCallouts}
+					initialCallout={initialCallout}
+					calloutsData={calloutsData}
+					anchorElCallouts={anchorElCallouts}
 				/>
 			) : (
 				<OKRDrawer
