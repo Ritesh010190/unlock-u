@@ -278,7 +278,7 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 			setMyGoalList(updatedList);
 			setShowEditLoader({ status: '', id: 0 });
 			const data = `teamId=${teamData?.teamId}&empId=${userDetail.employeeId}&cycle=${currentCycleId}&year=${year}`;
-			props.getTeamsOkrProgress(data);
+			props.getTeamsOkrProgress(data, true);
 		} else {
 			setShowEditLoader({ status: '', id: 0 });
 		}
