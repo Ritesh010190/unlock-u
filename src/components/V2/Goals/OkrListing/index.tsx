@@ -887,7 +887,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			// fetchOkr(true);
 
 			const data = `empId=${userDetail.employeeId}&cycle=${currentCycleId}&year=${year}`;
-			props.getDashboardProgress(data);
+			props.getDashboardProgress(data, true);
 			props.getDeltaScore(data, false);
 
 			if (respData.metricId === 4 && value === 100 && !respData.isAchieved) {
