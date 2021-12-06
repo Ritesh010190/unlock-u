@@ -80,6 +80,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 		popoverNoModifiers,
 		actionLevel,
 	} = props;
+
 	const handleClose = () => {
 		setOpen(false);
 		setAnchorEl(null);
@@ -99,23 +100,42 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 			value: kr.contributorsContribution,
 			dueDate: kr.dueDate,
 		});
+		const krUpdate = props.showTarget ? kr.updatedOn && kr.contributorsContribution !== 0 : kr.updatedOn;
 		return (
 			<Box className='contributordetails-right'>
-				{kr.updatedOn ? (
-					<Fragment>
-						<Typography variant='body2' style={{ color }}>
-							{`${kr.contributorsContribution}%`}
-						</Typography>
-						<Typography variant='body2'>{getTime(kr.updatedOn)}</Typography>
-					</Fragment>
-				) : kr.contributorsContribution === 0 ? (
-					<Fragment>
-						<Typography variant='body2' style={{ color }}>
-							{`${kr.contributorsContribution}%`}
-						</Typography>
-						<Typography variant='body2'>Not Started</Typography>
-					</Fragment>
-				) : null}
+				{props.showTarget && kr.krStatusId === Enums.KR_STATUS_PENDING ? (
+					<Typography variant='body2' className='pending-text'>
+						{`${kr.krStatusName}`}
+					</Typography>
+				) : props.showTarget && kr.krStatusId === Enums.KR_STATUS_DECLINED ? (
+					<Typography variant='body2' className='declined-text'>
+						{`${kr.krStatusName}`}
+					</Typography>
+				) : (
+					<>
+						{krUpdate ? (
+							<Fragment>
+								<Typography variant='body2' style={{ color }}>
+									{`${props.showTarget && kr.metricId === 4 ? t('achieved') : kr.contributorsContribution + '%'}`}
+								</Typography>
+								<Typography variant='body2'>{getTime(kr.updatedOn)}</Typography>
+							</Fragment>
+						) : kr.contributorsContribution === 0 ? (
+							<Fragment>
+								<Typography variant='body2' style={{ color }} className={props.showTarget ? 'notstarted-color' : ''}>
+									{`${
+										props.showTarget && kr.metricId === 4
+											? t('notAchieved')
+											: props.showTarget && kr.metricId === 5
+											? t('noUnits')
+											: kr.contributorsContribution + '%'
+									}`}
+								</Typography>
+								<Typography variant='body2'>{t('MyGoalPdfNotStarted')}</Typography>
+							</Fragment>
+						) : null}
+					</>
+				)}
 			</Box>
 		);
 	};
@@ -264,7 +284,13 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 													src={loginUserAvatar.imagePath || loginUserAvatar.image}
 												/>
 											) : (
-												<Avatar className='avatar-default'>
+												<Avatar
+													className='avatar-default'
+													style={{
+														backgroundColor: getRandomBackgroundColor(loginUserAvatar.backGroundColorCode),
+														color: getRandomColor(loginUserAvatar.colorCode),
+													}}
+												>
 													{getUserName({
 														firstName: loginUserAvatar.firstName || '',
 														lastName: loginUserAvatar.lastName || '',
@@ -338,7 +364,13 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 											</Typography>
 										</Box>
 									)}
-									{getScoreDetails(loginUserAvatar)}
+									{props.showTarget && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
+										<Box className='contributordetails-right'>
+											<Typography variant='body2'>{t('notSubmitted')}</Typography>
+										</Box>
+									) : (
+										getScoreDetails(loginUserAvatar)
+									)}
 								</MenuItem>
 							)}
 							{contributorDetails ? (
@@ -430,7 +462,13 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 														</Typography>
 													</Box>
 												)}
-												{props.viewType !== 'okrList' && hideScore !== true && getScoreDetails(item)}
+												{props.showTarget && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
+													<Box className='contributordetails-right'>
+														<Typography variant='body2'>{t('notSubmitted')}</Typography>
+													</Box>
+												) : (
+													props.viewType !== 'okrList' && hideScore !== true && getScoreDetails(item)
+												)}
 											</MenuItem>
 										)
 								)
