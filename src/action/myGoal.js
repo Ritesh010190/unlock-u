@@ -45,6 +45,7 @@ import {
 	archieveAPI,
 	dashboardProgressAPI,
 	teamOkrProgressAPI,
+	getObjectiveDetailsAPI,
 } from '../services/OkrService';
 import { showLoader } from './common';
 
@@ -618,6 +619,12 @@ export const updateProgress = (data) => {
 export const virtualAlignment = (data) => {
 	return () => {
 		return virtualAlignmentAPI(data);
+	};
+};
+
+export const getObjectiveDetails = (data) => {
+	return () => {
+		return getObjectiveDetailsAPI(data);
 	};
 };
 

@@ -1707,7 +1707,12 @@ export const OkrListing: React.FC<any> = (props) => {
 				const response = await deleteContributor(data);
 				if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
 					showApiMsgs(t('deletedMessage', { message: `${message}` }), 'success');
-					fetchOkr();
+					// fetchOkr();
+					console.log('--------');
+					const qstring = `goalObjectiveId=${id}&goalType=1`;
+					props.getObjectiveDetails(qstring).then((res: any) => {
+						console.log('------', res);
+					});
 					let updatedOkr = myGoalList.map((okr: any) => {
 						return {
 							...okr,

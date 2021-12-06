@@ -51,6 +51,7 @@ import {
 	getArchiveDetail,
 	getDashboardProgress,
 	getTeamsOkrProgress,
+	getObjectiveDetails,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import { addAlignmentFilter, updateObjetciveDueDate } from '../../action/alignment';
@@ -256,6 +257,7 @@ const mapDispatchToProps = (dispatch) =>
 			updateCalloutPanel,
 			getDashboardProgress,
 			getTeamsOkrProgress,
+			getObjectiveDetails,
 		},
 		dispatch
 	);
