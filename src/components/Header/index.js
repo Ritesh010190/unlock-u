@@ -45,10 +45,14 @@ export default function Header(props) {
 	const { t } = useTranslation();
 
 	useEffect(() => {
-		if (listOkrSuccess === 'success') {
+		// restrict api call if toShowGuidedTour is set to false
+		let checkGuidedTourStatus = JSON.parse(getLocalStorageItem('guidedTourCompleted')) || null;
+		if (listOkrSuccess === 'success' && !checkGuidedTourStatus) {
 			props.getGuidedTourActivity().then((res) => {
 				if (res.data.entity.toShowGuidedTour) {
 					showGuidedTour(true);
+				} else {
+					setLocalStorageItem('guidedTourCompleted', true);
 				}
 			});
 		}
