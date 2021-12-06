@@ -122,10 +122,8 @@ export const OkrCard: React.FC<any> = (props) => {
 		}
 		if ((saveActionType === Enums.ONE || saveActionType === Enums.TWO) && teamData && teamData.teamId) {
 			getMyTeamOKR(teamData);
-		} else if (isListOkrResult) {
-			getMyTeamOKR(teamData);
 		}
-	}, [saveActionType, isListOkrResult]);
+	}, [saveActionType]);
 
 	useEffect(() => {
 		if (tabValue === 1) {
