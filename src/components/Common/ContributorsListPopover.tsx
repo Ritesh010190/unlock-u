@@ -284,13 +284,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 													src={loginUserAvatar.imagePath || loginUserAvatar.image}
 												/>
 											) : (
-												<Avatar
-													className='avatar-default'
-													style={{
-														backgroundColor: getRandomBackgroundColor(loginUserAvatar.backGroundColorCode),
-														color: getRandomColor(loginUserAvatar.colorCode),
-													}}
-												>
+												<Avatar className='avatar-default'>
 													{getUserName({
 														firstName: loginUserAvatar.firstName || '',
 														lastName: loginUserAvatar.lastName || '',
