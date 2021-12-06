@@ -297,7 +297,7 @@ export const ContributorList: React.FC<any> = (props) => {
 			selectedMetricDetail.selectedMetric.metricId !== 5 &&
 			selectedMetricDetail.selectedMetric.metricId !== 4
 		) {
-			contributorList.forEach((userData: any, index:any) => {
+			contributorList.forEach((userData: any, index: any) => {
 				if (
 					userData.dueDate !== defaultSelectedUsersData[index]['dueDate'] ||
 					userData.startValue !== defaultSelectedUsersData[index]['startValue'] ||
@@ -307,7 +307,7 @@ export const ContributorList: React.FC<any> = (props) => {
 				}
 			});
 		} else {
-			contributorList.forEach((userData: any, index:any) => {
+			contributorList.forEach((userData: any, index: any) => {
 				if (userData.dueDate !== defaultSelectedUsersData[index]['dueDate']) {
 					isUpdated = true;
 				}

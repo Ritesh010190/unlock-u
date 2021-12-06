@@ -32,9 +32,9 @@ export const TeamContributorDetail: React.FC<any> = (props) => {
 	const [subModalProps, setSubModalProps] = useState<any>(null);
 
 	useEffect(() => {
-		if(selectedContributorDetails && defaultDetails === null){
-			let defDetails = Object.assign({},selectedContributorDetails);
-			setDefaultDetails(defDetails)
+		if (selectedContributorDetails && defaultDetails === null) {
+			let defDetails = Object.assign({}, selectedContributorDetails);
+			setDefaultDetails(defDetails);
 		}
 	}, [selectedContributorDetails]);
 
@@ -288,9 +288,9 @@ export const TeamContributorDetail: React.FC<any> = (props) => {
 			handleCancel(event);
 		}
 		setSubModalProps(false);
-	}
-	const checkDetailsChanged = (e:any) => {
-		if(
+	};
+	const checkDetailsChanged = (e: any) => {
+		if (
 			defaultDetails.objectiveName !== krContributorDetail?.objectiveName ||
 			defaultDetails.keyResult !== krContributorDetail?.keyResult ||
 			defaultDetails.krAssignerMessage !== krContributorDetail?.krAssignerMessage
@@ -303,7 +303,7 @@ export const TeamContributorDetail: React.FC<any> = (props) => {
 				props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
 			}, 500);
 		}
-	}
+	};
 	return (
 		<Fragment>
 			<OKRDrawer
