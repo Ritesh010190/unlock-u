@@ -5,6 +5,7 @@ import { KrContributorList } from '../KeyResult/KrContributorList';
 import { OKRDrawer } from '../../../Common/OKRDrawer';
 import _ from 'lodash';
 import { removeLocalStorageItem } from '../../../../services/StorageService';
+import AlertDialog from '../../../Common/Dialog';
 
 export const ManageContributorList: React.FC<any> = (props) => {
 	const {
@@ -38,6 +39,8 @@ export const ManageContributorList: React.FC<any> = (props) => {
 	const [teamDetails, setTeamDetails] = useState<any>({});
 	const [sortOrder, setSortOrder] = useState('asc');
 	const [sortingColumn, setSortingColumn] = useState('');
+	const [subModalProps, setSubModalProps] = useState<any>(null);
+	const [defaultContributorDetails, setDefaultContributorDetails] = useState([]);
 
 	useEffect(() => {
 		if (teamData && teamData !== '') {
@@ -102,6 +105,27 @@ export const ManageContributorList: React.FC<any> = (props) => {
 		setSortOrder(sortClass);
 		setSortingColumn(column);
 	};
+	const checkContributorsUpdated = (e: any) => {
+		if (_.isEqual(defaultContributorDetails, contributorDetails)) {
+			handleCancel();
+			props.updateCalloutPanel && props.updateCalloutPanel('');
+			setTimeout(() => {
+				props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
+			}, 500);
+		} else {
+			setSubModalProps(true);
+		}
+	};
+	const handleCloseSubModal = (event: any, type: number) => {
+		event.preventDefault();
+		event.stopPropagation();
+		if (type === 1) {
+			setAnchorElCallouts && setAnchorElCallouts(null);
+			setCallOut && setCallOut(initialCallout);
+			handleCancel();
+		}
+		setSubModalProps(false);
+	};
 
 	return (
 		<Fragment>
@@ -157,17 +181,25 @@ export const ManageContributorList: React.FC<any> = (props) => {
 						</Box>
 					}
 					moreButton={false}
-					handleDrawerClose={handleCancel}
+					handleDrawerClose={checkContributorsUpdated}
 					handleSaveClick={(event: any) => {
 						handleNext(1);
 					}}
-					handleCancelClick={handleCancel}
+					handleCancelClick={checkContributorsUpdated}
 					hideDefaultButton={currentScreen === 0}
 					isSaveButtonDisabled={false}
 					saveButtonText={'Next'}
 					showBackButton={currentScreen === 1}
 					drawerClassName={'okr-right-panel kr-sub-panel'}
-					hideCloseIcon={true}
+					// hideCloseIcon={true}
+				/>
+			)}
+			{subModalProps && (
+				<AlertDialog
+					module='myGoal'
+					message={t('unSavedItemAlert')}
+					handleCloseModal={handleCloseSubModal}
+					modalOpen={subModalProps}
 				/>
 			)}
 		</Fragment>
