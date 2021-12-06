@@ -299,6 +299,10 @@ export const TeamMembersList: React.FC<any> = (props) => {
 			setAnchorElCallouts && setAnchorElCallouts(null);
 			setCallOut && setCallOut(initialCallout);
 			handleCancel(event);
+			props.updateCalloutPanel && props.updateCalloutPanel('');
+			setTimeout(() => {
+				props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
+			}, 500);
 		}
 		setSubModalProps(false);
 	};
