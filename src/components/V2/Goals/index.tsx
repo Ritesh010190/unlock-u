@@ -828,75 +828,67 @@ export const Goals: React.FC<any> = (props) => {
 				</Dialog>
 			)}
 
-			{props.listOkrSuccess === 'success' ? (
-				<>
-					<PageHeader
+			<PageHeader
+				{...props}
+				showAddGoalForm={showAddGoalFormAndUpdateList}
+				showAddGoal={showAddGoal}
+				t={t}
+				scrollTo={scrollTo}
+				year={year}
+				currentCycleId={currentCycleId}
+				showArchiveList={showArchiveList}
+			/>
+			<Box className={`wrapper-container ${showAddGoal ? 'create-form-display' : ''}`} id='wrap-container'>
+				<Box className='my-goals-area' id='myObjective'>
+					<OkrListing
 						{...props}
-						showAddGoalForm={showAddGoalFormAndUpdateList}
 						showAddGoal={showAddGoal}
-						t={t}
-						scrollTo={scrollTo}
-						year={year}
+						showAddGoalForm={showAddGoalForm}
 						currentCycleId={currentCycleId}
+						currentCycleEndDate={currentCycleEndDate}
+						fetchOkr={fetchOkr}
+						setMyGoalList={setMyGoalList}
+						myGoalList={myGoalList}
+						t={t}
+						currentUser={currentUser}
+						durationCycleDetail={durationCycleDetail}
+						year={year}
+						filterCondition={filterCondition}
+						clearAllFilter={clearAllFilter}
+						uncheckFilterCondition={uncheckFilterCondition}
+						filterList={filterList}
+						sortGoalList={sortGoalList}
+						sortingColumn={sortingColumn}
+						sortOrder={sortOrder}
+						maxObjectiveId={maxObjectiveId}
+						highlightGoalId={highlightGoalId}
+						setHighlightGoalId={setHighlightGoalId}
+						highlightKR={highlightKR}
+						setIsGoalCreated={setIsGoalCreated}
+						saveAndEditObjectiveAndKr={saveAndEditObjectiveAndKr}
+						setFormSubmit={setFormSubmit}
+						formSubmit={formSubmit}
+						isGoalCreated={isGoalCreated}
+						keyDetailObject={keyDetailObject}
+						goalDetailObject={goalDetailObject}
+						setGoalDetail={setGoalDetail}
+						goalDetail={goalDetail}
+						myArchiveGoalList={myArchiveGoalList}
 						showArchiveList={showArchiveList}
+						showHideArchiveList={showHideArchiveList}
+						setArchiveMyGoalList={setArchiveMyGoalList}
+						isLocked={props.listOkrResult && props.listOkrResult.isLocked}
+						scrollTo={scrollTo}
+						isTeamTabVisible={isTeamTabVisible}
+						handleCardClick={handleCardClick}
+						cardDashboard={cardDashboard}
+						setCardDashboard={setCardDashboard}
+						filterMyOkr={filterMyOkr}
+						tabZeroOnTeamCreateObjecive={tabZeroOnTeamCreateObjecive}
+						setTabZeroOnTeamCreateObjecive={setTabZeroOnTeamCreateObjecive}
 					/>
-					<Box className={`wrapper-container ${showAddGoal ? 'create-form-display' : ''}`} id='wrap-container'>
-						<Box className='my-goals-area' id='myObjective'>
-							<OkrListing
-								{...props}
-								showAddGoal={showAddGoal}
-								showAddGoalForm={showAddGoalForm}
-								currentCycleId={currentCycleId}
-								currentCycleEndDate={currentCycleEndDate}
-								fetchOkr={fetchOkr}
-								setMyGoalList={setMyGoalList}
-								myGoalList={myGoalList}
-								t={t}
-								currentUser={currentUser}
-								durationCycleDetail={durationCycleDetail}
-								year={year}
-								filterCondition={filterCondition}
-								clearAllFilter={clearAllFilter}
-								uncheckFilterCondition={uncheckFilterCondition}
-								filterList={filterList}
-								sortGoalList={sortGoalList}
-								sortingColumn={sortingColumn}
-								sortOrder={sortOrder}
-								maxObjectiveId={maxObjectiveId}
-								highlightGoalId={highlightGoalId}
-								setHighlightGoalId={setHighlightGoalId}
-								highlightKR={highlightKR}
-								setIsGoalCreated={setIsGoalCreated}
-								saveAndEditObjectiveAndKr={saveAndEditObjectiveAndKr}
-								setFormSubmit={setFormSubmit}
-								formSubmit={formSubmit}
-								isGoalCreated={isGoalCreated}
-								keyDetailObject={keyDetailObject}
-								goalDetailObject={goalDetailObject}
-								setGoalDetail={setGoalDetail}
-								goalDetail={goalDetail}
-								myArchiveGoalList={myArchiveGoalList}
-								showArchiveList={showArchiveList}
-								showHideArchiveList={showHideArchiveList}
-								setArchiveMyGoalList={setArchiveMyGoalList}
-								isLocked={props.listOkrResult && props.listOkrResult.isLocked}
-								scrollTo={scrollTo}
-								isTeamTabVisible={isTeamTabVisible}
-								handleCardClick={handleCardClick}
-								cardDashboard={cardDashboard}
-								setCardDashboard={setCardDashboard}
-								filterMyOkr={filterMyOkr}
-								tabZeroOnTeamCreateObjecive={tabZeroOnTeamCreateObjecive}
-								setTabZeroOnTeamCreateObjecive={setTabZeroOnTeamCreateObjecive}
-							/>
-						</Box>
-					</Box>
-				</>
-			) : (
-				<Box className='loading-container'>
-					<Box className='pulse'></Box>
 				</Box>
-			)}
+			</Box>
 
 			{<GuidedTour {...props} />}
 		</Fragment>

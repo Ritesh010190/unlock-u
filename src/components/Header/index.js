@@ -15,10 +15,6 @@ import AdminNotification from './AdminNotification';
 import TenureNavigation from './TenureNavigation';
 import LinearLoader from '../Common/Loader';
 import { AppBar, Toolbar, IconButton, Drawer } from '@material-ui/core';
-import { loginRequest, msalConfig } from '../../config/azureAuthConfig';
-import { PublicClientApplication } from '@azure/msal-browser';
-import store from './../../store/configureStore';
-import { LoginUrl } from '../../config/constant';
 import {
 	clearLocalStorage,
 	getLocalStorageItem,
@@ -30,8 +26,6 @@ import '../../styles/header.scss';
 import { ClientLogo } from '../Common/ClientLogo';
 
 export default function Header(props) {
-	const msalInstance = new PublicClientApplication(msalConfig);
-	const { enqueueSnackbar } = useSnackbar();
 	const {
 		loaderStatus,
 		listOkrResult,
@@ -42,6 +36,8 @@ export default function Header(props) {
 		guideTourVisible,
 		listOkrSuccess,
 	} = props;
+	const { enqueueSnackbar } = useSnackbar();
+
 	const history = useHistory();
 	const [profileOpen, setProfileOpen] = useState(false);
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
@@ -232,7 +228,7 @@ export default function Header(props) {
 								/>
 							</div>
 						</Toolbar>
-						{loaderStatus && <LinearLoader data={listOkrResult && listOkrResult.length > 0 ? true : false} />}
+						{loaderStatus && <LinearLoader data={listOkrSuccess === 'success' ? false : true} />}
 					</AppBar>
 					<Drawer
 						className='drawer-nav'
