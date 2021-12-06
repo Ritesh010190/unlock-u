@@ -106,10 +106,8 @@ export const AddEditContributorDetail: React.FC<any> = (props) => {
 			defaultAssignData.krAssignerMessage !== krContributorDetailDashboard?.krAssignerMessage ||
 			defaultAssignData.startDate !== krContributorDetailDashboard?.startDate ||
 			defaultAssignData.dueDate !== krContributorDetailDashboard?.dueDate ||
-			(
-				defaultAssignData.startValue !== krContributorDetailDashboard['startValue'] ||
-				defaultAssignData.targetValue !== krContributorDetailDashboard['targetValue']
-			)
+			defaultAssignData.startValue !== krContributorDetailDashboard['startValue'] ||
+			defaultAssignData.targetValue !== krContributorDetailDashboard['targetValue']
 		) {
 			setSubModalProps(true);
 		} else {
