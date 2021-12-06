@@ -40,7 +40,13 @@ export const ManageContributorList: React.FC<any> = (props) => {
 	const [sortOrder, setSortOrder] = useState('asc');
 	const [sortingColumn, setSortingColumn] = useState('');
 	const [subModalProps, setSubModalProps] = useState<any>(null);
-	const [defaultContributorDetails, setDefaultContributorDetails] = useState([]);
+	const [defaultContributorDetails, setDefaultContributorDetails] = useState<any>(null);
+
+	useEffect(() => {
+		if (defaultContributorDetails === null && contributorDetails) {
+			setDefaultContributorDetails(contributorDetails);
+		}
+	}, [contributorDetails]);
 
 	useEffect(() => {
 		if (teamData && teamData !== '') {
