@@ -124,11 +124,11 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 			open={open || false}
 			transitionDuration={DrawerTransitionSetting}
 		>
-			{!hideCloseIcon && (
-				<Button className='drawer-close-btn' onClick={handleDrawerClose}>
-					<RightArrowIcon />
-				</Button>
-			)}
+			{/* {!hideCloseIcon && ( */}
+			<Button className='drawer-close-btn' onClick={handleDrawerClose}>
+				<RightArrowIcon />
+			</Button>
+			{/* )} */}
 			<Box className='drawer-area'>
 				<Box className='drawer-head'>
 					<Box className='drawer-title'>
@@ -180,12 +180,21 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 							/>
 							<OKRButton
 								disabled={isSaveButtonDisabled || false}
-								title={nextButtonTooltip}
+								title={
+									activeOnboardingPanel === 'memberListDrawer' && isSaveButtonDisabled && saveButtonText === 'Next'
+										? nextButtonTooltip
+										: ''
+								}
 								className='button-blue-filled'
 								text={saveButtonText || 'Save'}
 								handleClick={handleSaveClick}
 								//handleOver={callOutSaveButton}
 								//handleLeave={callOutClose}
+								buttonType={
+									activeOnboardingPanel === 'memberListDrawer' && isSaveButtonDisabled && saveButtonText === 'Next'
+										? 'disableButtonTooltip'
+										: ''
+								}
 							/>
 						</Typography>
 					) : (

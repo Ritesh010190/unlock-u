@@ -68,6 +68,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		handleBecomeAContributorClick,
 		okrMasterData,
 		highlightGoalId,
+		highlightTeamsOkrId,
 		listOkrResult,
 		virtualAlignment,
 		currentCycleEndDate,
@@ -381,14 +382,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		);
 	};
 
-	const getClass = (goalKeyId: any) => {
-		if (getLocalStorageItem('goalType') && getLocalStorageItem('goalType') === '1' && goalKeyId === highlightGoalId) {
-			return 'my-obj-listing-content drafted-okr-content newly-highlighted';
-		} else {
-			return 'my-obj-listing-content drafted-okr-content';
-		}
-	};
-
 	/**
 	 * Check if teams Objective
 	 * @param objective Object //Can be OKR or KR
@@ -601,9 +594,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				ref={provided.innerRef}
 				{...provided.draggableProps}
 				{...provided.dragHandleProps}
-				// className={getClass(okr.goalObjectiveId)}
 				className={
-					getLocalStorageItem('goalType') && okr.goalObjectiveId === highlightGoalId
+					(getLocalStorageItem('goalType') && okr.goalObjectiveId === highlightGoalId) ||
+					okr.goalObjectiveId === highlightTeamsOkrId
 						? 'my-obj-listing-content drafted-okr-content newly-highlighted'
 						: maxObjectiveId && okr.goalObjectiveId > maxObjectiveId
 						? 'newly-highlighted my-obj-listing-content drafted-okr-content'
@@ -1052,7 +1045,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																type={2}
 																{...props}
 																settingBtnclassName={
-																	!checkMandatoryFieldforObjective(kr) && finalSubmitted
+																	!checkMandatoryFieldforKR(kr) && finalSubmitted
 																		? 'settings-btn settings-btn-error'
 																		: 'settings-btn'
 																}
@@ -1067,9 +1060,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														{...props}
 														contributorDetails={
 															kr.contributors && kr.contributors.length
-																? kr.contributors.filter(
-																		(itemKR: any) => itemKR.krStatusId === Enums.KR_STATUS_ACCEPTED && !itemKR.isSource
-																  )
+																? kr.contributors.filter((itemKR: any) => !itemKR.isSource)
 																: []
 														}
 														addButtonClassName='add-btn'
@@ -1091,15 +1082,14 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														}
 														currentUser={currentUser}
 														contributorDetailsType={true}
+														showTarget={true}
 													/>
 												) : (
 													<UserAvatarGroup
 														{...props}
 														contributorDetails={
 															kr.contributors && kr.contributors.length && okr.goalStatusId === Enums.GOAL_STATUS_PUBLIC
-																? kr.contributors.filter(
-																		(itemKR: any) => itemKR.krStatusId === Enums.KR_STATUS_ACCEPTED && !itemKR.isSource
-																  )
+																? kr.contributors.filter((itemKR: any) => !itemKR.isSource)
 																: okr.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
 																  okr.goalStatusId === Enums.GOAL_STATUS_ARCHIVE
 																? kr.contributors.filter((itemKR: any) => !itemKR.isSource)
@@ -1125,6 +1115,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														}
 														currentUser={currentUser}
 														contributorDetailsType={true}
+														showTarget={true}
 													/>
 												)}
 											</ListItem>

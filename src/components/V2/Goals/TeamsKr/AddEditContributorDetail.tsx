@@ -6,6 +6,8 @@ import { OKRDrawer } from '../../../Common/OKRDrawer';
 import { AddContributorDetail } from '../KeyResult/AddContributorDetail';
 import moment from 'moment';
 import { Enums } from '../../../../config/enums';
+import _ from 'lodash';
+import AlertDialog from '../../../Common/Dialog';
 
 export const AddEditContributorDetail: React.FC<any> = (props) => {
 	const {
@@ -39,6 +41,12 @@ export const AddEditContributorDetail: React.FC<any> = (props) => {
 	const [krContributorDetailDashboard, setKRContributorDetailDashboard] = useState<any>(selectedContributorDetailsD);
 	const defaultKRDateError = { error: '', helperText: '', type: '' };
 	const [krAttrDateError, setKRAttrDateError] = useState<any>(defaultKRDateError);
+	const [subModalProps, setSubModalProps] = useState<any>(null);
+	const [defaultAssignData, setDefaultAssignData] = useState<any>({});
+
+	useEffect(() => {
+		setDefaultAssignData(krContributorDetailDashboard);
+	}, []);
 
 	const onHandleSaveClicked = (e: any) => {
 		onSaveContributorDetailClick(e, krContributorDetailDashboard);
@@ -91,6 +99,39 @@ export const AddEditContributorDetail: React.FC<any> = (props) => {
 		}
 		return true;
 	};
+	const checkAssignUnsavedData = (e: any) => {
+		if (
+			defaultAssignData.objectiveName !== krContributorDetailDashboard?.objectiveName ||
+			defaultAssignData.keyResult !== krContributorDetailDashboard?.keyResult ||
+			defaultAssignData.krAssignerMessage !== krContributorDetailDashboard?.krAssignerMessage ||
+			defaultAssignData.startDate !== krContributorDetailDashboard?.startDate ||
+			defaultAssignData.dueDate !== krContributorDetailDashboard?.dueDate ||
+			defaultAssignData.startValue !== krContributorDetailDashboard['startValue'] ||
+			defaultAssignData.targetValue !== krContributorDetailDashboard['targetValue']
+		) {
+			setSubModalProps(true);
+		} else {
+			handleCancel(e);
+			props.updateCalloutPanel && props.updateCalloutPanel('');
+			setTimeout(() => {
+				props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
+			}, 500);
+		}
+	};
+	const handleCloseSubModal = (event: any, type: number) => {
+		event.preventDefault();
+		event.stopPropagation();
+		if (type === 1) {
+			setAnchorElCallouts && setAnchorElCallouts(null);
+			setCallOut && setCallOut(initialCallout);
+			handleCancel(event);
+			props.updateCalloutPanel && props.updateCalloutPanel('');
+			setTimeout(() => {
+				props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
+			}, 500);
+		}
+		setSubModalProps(false);
+	};
 
 	return (
 		<Fragment>
@@ -124,11 +165,7 @@ export const AddEditContributorDetail: React.FC<any> = (props) => {
 				}
 				moreButton={false}
 				handleDrawerClose={(e: any) => {
-					handleCancel(e);
-					props.updateCalloutPanel && props.updateCalloutPanel('');
-					setTimeout(() => {
-						props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
-					}, 500);
+					checkAssignUnsavedData(e);
 				}}
 				handleSaveClick={(event: any) => {
 					const datesDifferenceInDays = moment(new Date(krContributorDetailDashboard.startDate || new Date())).isAfter(
@@ -153,11 +190,7 @@ export const AddEditContributorDetail: React.FC<any> = (props) => {
 					}, 500);
 				}}
 				handleCancelClick={(e: any) => {
-					handleCancel(e);
-					props.updateCalloutPanel && props.updateCalloutPanel('');
-					setTimeout(() => {
-						props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
-					}, 500);
+					checkAssignUnsavedData(e);
 				}}
 				hideDefaultButton={false}
 				isSaveButtonDisabled={false}
@@ -175,8 +208,16 @@ export const AddEditContributorDetail: React.FC<any> = (props) => {
 					</Button>
 				}
 				drawerClassName={'okr-right-panel kr-sub-panel'}
-				hideCloseIcon={true}
+				// hideCloseIcon={true}
 			/>
+			{subModalProps && (
+				<AlertDialog
+					module='myGoal'
+					message={t('unSavedItemAlert')}
+					handleCloseModal={handleCloseSubModal}
+					modalOpen={subModalProps}
+				/>
+			)}
 		</Fragment>
 	);
 };

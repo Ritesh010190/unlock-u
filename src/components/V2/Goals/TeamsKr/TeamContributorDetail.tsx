@@ -28,6 +28,15 @@ export const TeamContributorDetail: React.FC<any> = (props) => {
 	const [krAssignmentTypes, setKRAssignmentTypes] = useState<any>(selectedContributorDetails);
 	const [contributorDetail, setContributorDetail] = useState<any>([]);
 	const [krAttrDateError, setKRAttrDateError] = useState<any>(defaultKRDateError);
+	const [defaultDetails, setDefaultDetails] = useState<any>(null);
+	const [subModalProps, setSubModalProps] = useState<any>(null);
+
+	useEffect(() => {
+		if (selectedContributorDetails && defaultDetails === null) {
+			let defDetails = Object.assign({}, selectedContributorDetails);
+			setDefaultDetails(defDetails);
+		}
+	}, [selectedContributorDetails]);
 
 	useEffect(() => {
 		const { metricId, keyDescription } = keyAttribute;
@@ -268,6 +277,33 @@ export const TeamContributorDetail: React.FC<any> = (props) => {
 			</Box>
 		);
 	};
+	const handleCloseSubModal = (event: any, type: number) => {
+		event.preventDefault();
+		event.stopPropagation();
+		if (type === 1) {
+			props.updateCalloutPanel && props.updateCalloutPanel('');
+			setTimeout(() => {
+				props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
+			}, 500);
+			handleCancel(event);
+		}
+		setSubModalProps(false);
+	};
+	const checkDetailsChanged = (e: any) => {
+		if (
+			defaultDetails.objectiveName !== krContributorDetail?.objectiveName ||
+			defaultDetails.keyResult !== krContributorDetail?.keyResult ||
+			defaultDetails.krAssignerMessage !== krContributorDetail?.krAssignerMessage
+		) {
+			setSubModalProps(true);
+		} else {
+			handleCancel(e);
+			props.updateCalloutPanel && props.updateCalloutPanel('');
+			setTimeout(() => {
+				props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
+			}, 500);
+		}
+	};
 	return (
 		<Fragment>
 			<OKRDrawer
@@ -283,19 +319,11 @@ export const TeamContributorDetail: React.FC<any> = (props) => {
 				}
 				moreButton={false}
 				handleDrawerClose={(e: any) => {
-					handleCancel(e);
-					props.updateCalloutPanel && props.updateCalloutPanel('');
-					setTimeout(() => {
-						props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
-					}, 500);
+					checkDetailsChanged(e);
 				}}
 				handleSaveClick={onHandleSaveClick}
 				handleCancelClick={(e: any) => {
-					handleCancel(e);
-					props.updateCalloutPanel && props.updateCalloutPanel('');
-					setTimeout(() => {
-						props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
-					}, 500);
+					checkDetailsChanged(e);
 				}}
 				hideDefaultButton={false}
 				isSaveButtonDisabled={false}
@@ -313,8 +341,16 @@ export const TeamContributorDetail: React.FC<any> = (props) => {
 					</Button>
 				}
 				drawerClassName={'okr-right-panel kr-sub-panel'}
-				hideCloseIcon={true}
+				// hideCloseIcon={true}
 			/>
+			{subModalProps && (
+				<AlertDialog
+					module='myGoal'
+					message={t('unSavedItemAlert')}
+					handleCloseModal={handleCloseSubModal}
+					modalOpen={subModalProps}
+				/>
+			)}
 		</Fragment>
 	);
 };

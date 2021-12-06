@@ -8,6 +8,7 @@ import { useSnackbar } from 'notistack';
 import { getLocalStorageItem } from '../../../../services/StorageService';
 import noColleaguesImg from '../../../../images/search-no-colleagues.svg';
 import { AnimatedIcon } from '../../../Common/AnimatedIcon';
+import AlertDialog from '../../../Common/Dialog';
 
 export const IndividualKrMembersList: React.FC<any> = (props) => {
 	const {
@@ -117,6 +118,8 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 			}
 		}, 100);
 	};
+	const [subModalProps, setSubModalProps] = useState<any>(null);
+	const [defaultCompleteOrgData, setDefaultCompleteOrgData] = useState([]);
 	//callouts
 	const letsAssignContributorTitle: any = useRef();
 	useEffect(() => {
@@ -124,6 +127,7 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 		setTimeout(() => {
 			props.updateCalloutPanel('memberListDrawer');
 		}, 500);
+		setDefaultCompleteOrgData(completeOrgData);
 
 		return () => {
 			props.updateCalloutPanel && props.updateCalloutPanel('');
@@ -147,6 +151,31 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 		}
 	}, [props.activeOnboardingPanel, open]);
 
+	const checkCloseForUnsavedData = (e: any) => {
+		if (_.isEqual(defaultCompleteOrgData, completeOrgData)) {
+			handleCancel(e);
+			props.updateCalloutPanel && props.updateCalloutPanel('');
+			setTimeout(() => {
+				props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
+			}, 500);
+		} else {
+			setSubModalProps(true);
+		}
+	};
+	const handleCloseSubModal = (event: any, type: number) => {
+		event.preventDefault();
+		event.stopPropagation();
+		if (type === 1) {
+			setAnchorElCallouts && setAnchorElCallouts(null);
+			setCallOut && setCallOut(initialCallout);
+			handleCancel(event);
+			props.updateCalloutPanel && props.updateCalloutPanel('');
+			setTimeout(() => {
+				props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
+			}, 500);
+		}
+		setSubModalProps(false);
+	};
 	return (
 		<Fragment>
 			<OKRDrawer
@@ -222,12 +251,7 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 				}
 				moreButton={false}
 				handleDrawerClose={(e: any) => {
-					handleCancel(e);
-					// removeLocalStorageItem('showCallouts');
-					props.updateCalloutPanel && props.updateCalloutPanel('');
-					setTimeout(() => {
-						props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
-					}, 500);
+					checkCloseForUnsavedData(e);
 				}}
 				handleSaveClick={(event: any) => {
 					if (completeOrgData && completeOrgData.length > 0) {
@@ -235,20 +259,27 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 					}
 				}}
 				handleCancelClick={(e: any) => {
-					handleCancel(e);
-					// removeLocalStorageItem('showCallouts');
-					props.updateCalloutPanel && props.updateCalloutPanel('');
-					setTimeout(() => {
-						props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
-					}, 500);
+					checkCloseForUnsavedData(e);
 				}}
 				hideDefaultButton={false}
+				nextButtonTooltip={
+					!(completeOrgData && completeOrgData.length > 0 && selectedTeamIds.length > 0) && t('disabledNextButton')
+				}
 				isSaveButtonDisabled={!(completeOrgData && completeOrgData.length > 0 && selectedTeamIds.length > 0)}
 				saveButtonText={'Next'}
 				showBackButton={false}
 				drawerClassName={'okr-right-panel kr-sub-panel'}
 				hideCloseIcon={true}
+				activeOnboardingPanel={props.activeOnboardingPanel}
 			/>
+			{subModalProps && (
+				<AlertDialog
+					module='myGoal'
+					message={t('unSavedItemAlert')}
+					handleCloseModal={handleCloseSubModal}
+					modalOpen={subModalProps}
+				/>
+			)}
 		</Fragment>
 	);
 };

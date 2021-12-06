@@ -279,7 +279,30 @@ export default function Notification(props) {
 				});
 			}
 
-			if (item.url && item.url.includes('PersonalFeedback')) {
+			//teamOkr/<teamId>/<ObjectiveId>/<cycleId>/<year>
+			//item.url = 'teamOkr/377/13642/751/2021';
+			if (item.url && item.url.includes('teamOkr')) {
+				removeLocalStorageItem('notificationRedirection');
+				const itemArray = item.url && item.url.split('/');
+				const goalId = itemArray[2] ? itemArray[2].trim() : 0;
+				const cycleId = itemArray[3] ? itemArray[3].trim() : 0;
+				const year = itemArray[4] ? itemArray[4].trim() : 0;
+				const goalDetail = await props.getGoalsDetails(`goalObjectiveId=${goalId}&cycle=${cycleId}&year=${year}`);
+				if (goalDetail.status === 200) {
+					removeLocalStorageItem('currentUser');
+					setLocalStorageItem(
+						'notificationRedirection',
+						JSON.stringify({
+							url: HOME,
+							tabToOpen: 'TEAMSOKR',
+							data: item.url,
+						})
+					);
+					handleNotificationClose();
+					props.updateRoute(HOME);
+					history.push(HOME);
+				}
+			} else if (item.url && item.url.includes('PersonalFeedback')) {
 				const itemArray = item.url && item.url.split('/');
 				const type = itemArray[1] ? parseInt(itemArray[1]) : 0;
 				if (type === 1) {

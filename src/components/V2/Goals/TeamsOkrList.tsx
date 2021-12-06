@@ -7,12 +7,11 @@ import { DurationCycleDetailProps } from './dataTypes';
 import { ObjectiveList } from './OkrListing/ObjectiveList';
 import { StandaloneKrList } from './OkrListing/StandaloneKrList';
 import { getFullName, getUserDetails } from '../../../config/utils';
-import { getLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
+import { getLocalStorageItem, setLocalStorageItem, removeLocalStorageItem } from '../../../services/StorageService';
 import { NoListFound } from './NoListFound';
 import { Box } from '@material-ui/core';
 import AlertDialog from '../../Common/Dialog';
 import { SearchUserPopover } from './SearchUserPopover';
-import { OKRDrawer } from '../../Common/OKRDrawer';
 import { DollarIcon, EuroIcon, PoundIcon, RupeeIcon, YenIcon } from '../../../config/svg/MyGoalSvg';
 import { BecomeContributor } from '../../Common/assignment/BecomeContributor';
 
@@ -23,14 +22,12 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 		t,
 		showAddGoalForm,
 		setGoalDetail,
-		setHighlightGoalId,
 		currentCycleId,
 		saveAndEditObjectiveAndKr,
 		showArchiveList,
 		getMyTeamOKR,
 		teamsOKR,
 		deleteContributor,
-		fetchOkr,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const contributorObject = {
@@ -56,6 +53,7 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 	};
 	const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
 	const currentCycleEndDate = getLocalStorageItem('currentCycleEndDate') || null;
+	const [highlightTeamsOkrId, setHighlightTeamsOkrId] = useState(0);
 
 	const [myGoalList, setMyGoalList] = useState<any>([]);
 	const [myArchiveGoalList, setArchiveMyGoalList] = useState<any>([]);
@@ -89,6 +87,24 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 	const teamData: any = JSON.parse(getLocalStorageItem('teamId') || '{}');
 
 	useEffect(() => {
+		// load teams details first if redirected from Notification
+		const notificationRedirection = JSON.parse(getLocalStorageItem('notificationRedirection') || '{}');
+		if (
+			notificationRedirection &&
+			notificationRedirection.tabToOpen &&
+			notificationRedirection.tabToOpen === 'TEAMSOKR'
+		) {
+			const itemArray = notificationRedirection.data && notificationRedirection.data.split('/');
+			const goalId = itemArray[2] ? parseInt(itemArray[2].trim()) : 0;
+			if (goalId) {
+				removeLocalStorageItem('notificationRedirection');
+				setHighlightTeamsOkrId(goalId);
+
+				setTimeout(() => {
+					setHighlightTeamsOkrId(0);
+				}, 5000);
+			}
+		}
 		setMyGoalList(teamOKRData);
 	}, [teamOKRData]);
 
@@ -257,21 +273,12 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 					}
 					return item;
 				});
-				// getMyTeamOKR(teamsOKR);
 			}
 
 			setMyGoalList(updatedList);
 			setShowEditLoader({ status: '', id: 0 });
 			const data = `teamId=${teamData?.teamId}&empId=${userDetail.employeeId}&cycle=${currentCycleId}&year=${year}`;
-			props.getTeamsOkrProgress(data);
-			// fetchOkr(true);
-
-			if (respData.metricId === 4 && value === 100 && !respData.isAchieved) {
-				/*enqueueSnackbar(t('booleanProgressUpdated'), {
-					variant: 'success',
-					autoHideDuration: 5000,
-				});*/
-			}
+			props.getTeamsOkrProgress(data, true);
 		} else {
 			setShowEditLoader({ status: '', id: 0 });
 		}
@@ -690,11 +697,6 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 	const reorder = (list: any, startIndex: number, endIndex: number) => {
 		const result = Array.from(list);
 		const [removed] = result.splice(startIndex, 1);
-		// setHighlightGoalId(removed.goalObjectiveId);
-
-		// setTimeout(() => {
-		// 	setHighlightGoalId(0);
-		// }, 3000);
 		result.splice(endIndex, 0, removed);
 		return result;
 	};
@@ -808,54 +810,6 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 				props.fetchOkr();
 			}
 		}
-	};
-
-	const validateAddContributorForm = (formData: any) => {
-		if (formData.assignmentTypeId === Enums.TWO) {
-			if (!formData.objectiveName) {
-				setKRAttrDateError({
-					error: t('objectiveNameError'),
-					helperText: t('objectiveNameError'),
-					type: 'objectiveName',
-				});
-				return false;
-			} else if (formData.objectiveName.trim() === '') {
-				setKRAttrDateError({
-					error: t('objectiveNameError'),
-					helperText: t('objectiveNameError'),
-					type: 'objectiveName',
-				});
-				return false;
-			}
-		}
-		if (!formData.keyResult) {
-			setKRAttrDateError({
-				error: t('keyResultError'),
-				helperText: t('keyResultError'),
-				type: 'keyResult',
-			});
-			return false;
-		} else if (formData.keyResult.trim() === '') {
-			setKRAttrDateError({
-				error: t('keyResultError'),
-				helperText: t('keyResultError'),
-				type: 'keyResult',
-			});
-			return false;
-		}
-		if (formData.metricName !== '' && formData.metricName !== 'Boolean' && formData.metricName !== 'NoUnits') {
-			formData.startValue = !formData.startValue ? 0 : formData.startValue;
-			formData.targetValue = !formData.targetValue ? 0 : formData.targetValue;
-			if (formData.startValue === formData.targetValue) {
-				setKRAttrDateError({
-					error: t('startCurrentSameError'),
-					helperText: t('startCurrentSameError'),
-					type: 'targetValue',
-				});
-				return false;
-			}
-		}
-		return true;
 	};
 
 	const handleSearchUserInputChange = (input: any, _searchUserRef: any) => {
@@ -1090,8 +1044,8 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 																handleAddUserClick={handleAddUserClick}
 																handleBecomeAContributorClick={handleBecomeAContributorClick}
 																maxObjectiveId={props.maxObjectiveId}
-																highlightGoalId={props.highlightGoalId}
-																setHighlightGoalId={setHighlightGoalId}
+																highlightTeamsOkrId={highlightTeamsOkrId}
+																setHighlightTeamsOkrId={setHighlightTeamsOkrId}
 																addNewKeyResult={addNewKeyResult}
 																saveChanges={saveChanges}
 																handleDeleteOkr={handleDeleteOkr}

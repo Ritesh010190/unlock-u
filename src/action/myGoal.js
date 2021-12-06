@@ -702,9 +702,9 @@ export const getArchiveDetail = (data) => {
  * @returns promise
  */
 
-export const getDashboardProgress = (data) => {
+export const getDashboardProgress = (data, showProgress = false) => {
 	return (dispatch) => {
-		dispatch(showLoader(true));
+		showProgress && dispatch(showLoader(true));
 		dispatch(fetchDaboardProgressPending());
 		return dashboardProgressAPI(data)
 			.then((response) => {
@@ -714,11 +714,11 @@ export const getDashboardProgress = (data) => {
 					dispatch(fetchDaboardProgressFailed('error'));
 				}
 
-				dispatch(showLoader(false));
+				showProgress && dispatch(showLoader(false));
 			})
 			.catch((error) => {
 				dispatch(fetchDaboardProgressFailed(error));
-				dispatch(showLoader(false));
+				showProgress && dispatch(showLoader(false));
 			});
 	};
 };
@@ -729,9 +729,9 @@ export const getDashboardProgress = (data) => {
  * @returns promise
  */
 
-export const getTeamsOkrProgress = (data) => {
+export const getTeamsOkrProgress = (data, showLoader = false) => {
 	return (dispatch) => {
-		dispatch(showLoader(true));
+		showLoader && dispatch(showLoader(true));
 		dispatch(fetchTeamsOkrProgressPending());
 		return teamOkrProgressAPI(data)
 			.then((response) => {
@@ -741,11 +741,11 @@ export const getTeamsOkrProgress = (data) => {
 					dispatch(fetchTeamsOkrProgressFailed('error'));
 				}
 
-				dispatch(showLoader(false));
+				showLoader && dispatch(showLoader(false));
 			})
 			.catch((error) => {
 				dispatch(fetchTeamsOkrProgressFailed(error));
-				dispatch(showLoader(false));
+				showLoader && dispatch(showLoader(false));
 			});
 	};
 };

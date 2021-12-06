@@ -73,6 +73,7 @@ export const Goals: React.FC<any> = (props) => {
 	const userDetail: any = getUserDetails();
 	const currentUser: any = getCurrentUserDetails();
 	const { employeeId }: any = getUserDetails();
+	const [tabZeroOnTeamCreateObjecive, setTabZeroOnTeamCreateObjecive] = useState<Boolean>(false);
 
 	const keyDetailObject = {
 		id: createUUID(),
@@ -137,10 +138,7 @@ export const Goals: React.FC<any> = (props) => {
 
 		removeLocalStorageItem('showCallouts');
 		props.updateCalloutPanel('');
-		// props.updateOnboardingCount({
-		// 	skipCount: 0,
-		// 	readyCount: 0,
-		// });
+
 		if (getCycle.cycleId && getCycle.year) {
 			if (getCycle.cycleId === cycleId && props.listOkrSuccess === '') {
 				props.getOnboardingCount();
@@ -242,11 +240,6 @@ export const Goals: React.FC<any> = (props) => {
 					setOpenDialog(false);
 				}, 3000);
 			}
-		} else if (props.listOkrSuccess === 'error') {
-			// enqueueSnackbar(t('internalServerError'), {
-			// 	variant: 'error',
-			// 	autoHideDuration: 3000,
-			// });
 		}
 		return () => clearTimeout();
 		// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -387,6 +380,13 @@ export const Goals: React.FC<any> = (props) => {
 		setFormSubmit(false);
 		setGoalDetail({});
 		setShowAddGoal(show);
+	};
+
+	const showAddGoalFormAndUpdateList = (show: boolean) => {
+		setFormSubmit(false);
+		setGoalDetail({});
+		setShowAddGoal(show);
+		setTabZeroOnTeamCreateObjecive(true);
 	};
 
 	const getUpdatedMainList = (objectiveData: any, objective: any, isExpand: boolean) => {
@@ -675,6 +675,7 @@ export const Goals: React.FC<any> = (props) => {
 		let data = {
 			...objectiveDetail,
 			objectiveName: objectiveDetail?.objectiveName.trim(),
+			endDate: objectiveDetail?.endDate ? objectiveDetail?.endDate : objectiveDetail?.dueDate,
 			myGoalsDetails: filterData,
 			isSavedAsDraft: type === 3 ? true : false,
 		};
@@ -828,9 +829,10 @@ export const Goals: React.FC<any> = (props) => {
 					</DialogContent>
 				</Dialog>
 			)}
+
 			<PageHeader
 				{...props}
-				showAddGoalForm={showAddGoalForm}
+				showAddGoalForm={showAddGoalFormAndUpdateList}
 				showAddGoal={showAddGoal}
 				t={t}
 				scrollTo={scrollTo}
@@ -839,18 +841,6 @@ export const Goals: React.FC<any> = (props) => {
 				showArchiveList={showArchiveList}
 			/>
 			<Box className={`wrapper-container ${showAddGoal ? 'create-form-display' : ''}`} id='wrap-container'>
-				{/* {props.listOkrResult &&
-					props.listOkrResult.myGoalOkrResponses &&
-					props.listOkrResult.myGoalOkrResponses.length > 0 &&
-					!currentUser && (
-						<Dashboard
-							{...props}
-							listOkrResult={dashboardDetails}
-							listOkrStatusResult={props.listOkrStatusResult}
-							updateCheckedOption={updateCheckedOption}
-						/>
-					)} */}
-
 				<Box className='my-goals-area' id='myObjective'>
 					<OkrListing
 						{...props}
@@ -896,6 +886,8 @@ export const Goals: React.FC<any> = (props) => {
 						cardDashboard={cardDashboard}
 						setCardDashboard={setCardDashboard}
 						filterMyOkr={filterMyOkr}
+						tabZeroOnTeamCreateObjecive={tabZeroOnTeamCreateObjecive}
+						setTabZeroOnTeamCreateObjecive={setTabZeroOnTeamCreateObjecive}
 					/>
 				</Box>
 			</Box>

@@ -349,13 +349,6 @@ export const CreateObjective: React.FC<any> = (props) => {
 		) {
 			isUpdated = !isTeamArraySame(goalPrev, goalNew);
 		}
-		if (
-			(isUpdated || isUpdated === undefined) &&
-			!isPopup &&
-			(goalPrev.goalTypeId === 2 || (goalPrev.goalTypeId === undefined && goalNew.goalTypeId === 2))
-		) {
-			isUpdated = true;
-		}
 		return !isUpdated;
 	};
 	const isTeamArraySame = (goal: any, objective: any) => {

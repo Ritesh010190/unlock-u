@@ -742,7 +742,7 @@
 			.kr-item-col1 {
 				@include flex;
 				align-items: flex-start;
-				padding-right: 15px; //1.25em;
+				padding-right: 13px; //1.25em;
 				.kr-details {
 					overflow: hidden;
 					padding-left: 0.4375em;
@@ -753,7 +753,7 @@
 				@include flex;
 				align-items: center;
 				.kr-percentage {
-					min-width: 3.1875em;
+					min-width: 3.625em;
 					background: #f8f9fa;
 					border: 1px solid #e1e1e2;
 					box-sizing: border-box;
@@ -777,8 +777,16 @@
 						width: 26px;
 						height: 26px;
 						font-size: $textSize2;
+						&.contributor-owner {
+							margin-right: 0;
+						}
 					}
 					.contributor-list {
+						.MuiAvatar-root {
+							&:first-child {
+								margin-left: 0.5em;
+							}
+						}
 						.MuiAvatarGroup-avatar {
 							width: 22px;
 							height: 22px;

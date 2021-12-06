@@ -72,6 +72,8 @@ export const OkrListing: React.FC<any> = (props) => {
 		setCardDashboard,
 		currentDashboardTab,
 		currentRoute,
+		tabZeroOnTeamCreateObjecive,
+		setTabZeroOnTeamCreateObjecive,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const contributorObject = {
@@ -175,6 +177,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			setSaveActionType(1);
 			setLocalStorageItem('currentSearchedTeam', '{}');
 		}
+
 		return () => {
 			const objHeadClass = document.getElementById('obj-header');
 			objHeadClass?.classList.remove('sticky');
@@ -185,6 +188,16 @@ export const OkrListing: React.FC<any> = (props) => {
 	useEffect(() => {
 		backUrlNavigation();
 	}, []);
+
+	useEffect(() => {
+		const notificationRedirection = JSON.parse(getLocalStorageItem('notificationRedirection') || '{}');
+		if (notificationRedirection && notificationRedirection.url) {
+			if (notificationRedirection.tabToOpen && notificationRedirection.tabToOpen === 'TEAMSOKR') {
+				addAlignmentFilter([]);
+				setTabValue(1);
+			}
+		}
+	}, [props.location, addAlignmentFilter]);
 
 	useEffect(() => {
 		if (listOkrResult && listOkrResult?.myGoalOkrResponses?.length > 0) {
@@ -199,6 +212,23 @@ export const OkrListing: React.FC<any> = (props) => {
 			removeLocalStorageItem('lastSavedGoal');
 		}
 	}, [currentRoute]);
+
+	useEffect(() => {
+		if (tabZeroOnTeamCreateObjecive === true) {
+			setTabValue(0);
+			setTabZeroOnTeamCreateObjecive(false);
+			setTimeout(function () {
+				let element = document.getElementById('create-okr-card');
+				if (element) {
+					let topPos = element?.offsetTop;
+					topPos = topPos ? topPos - 150 : 0;
+					setTimeout(function () {
+						window.scroll({ top: topPos, left: 0, behavior: 'smooth' });
+					}, 200);
+				}
+			}, 200);
+		}
+	}, [tabZeroOnTeamCreateObjecive]);
 
 	const backUrlNavigation = () => {
 		const backUrl = JSON.parse(getLocalStorageItem('backUrl') || '{}');
@@ -857,7 +887,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			// fetchOkr(true);
 
 			const data = `empId=${userDetail.employeeId}&cycle=${currentCycleId}&year=${year}`;
-			props.getDashboardProgress(data);
+			props.getDashboardProgress(data, true);
 			props.getDeltaScore(data, false);
 
 			if (respData.metricId === 4 && value === 100 && !respData.isAchieved) {
@@ -1970,6 +2000,19 @@ export const OkrListing: React.FC<any> = (props) => {
 		setSaveActionType(type);
 	};
 
+	const showAddGoalFormAndUpdateList = (type: boolean) => {
+		if (tabValue !== 0) {
+			setTabValue(0);
+			setIsTabChanged(true);
+			setLastProgressUpdate({});
+			removeLocalStorageItem('lastSavedGoal');
+			removeLocalStorageItem('teamId');
+			setOpenTeamDetails(null);
+			currentDashboardTab(0);
+		}
+		showAddGoalForm(type);
+	};
+
 	return (
 		<Fragment>
 			{snackbarProps.show && <CommonMessages snackbarProps={snackbarProps} setSnackbarProps={setSnackbarProps} />}
@@ -2084,7 +2127,7 @@ export const OkrListing: React.FC<any> = (props) => {
 						)}
 
 						<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
-						<CreateAlignOkr {...props} showAddGoalForm={showAddGoalForm} panelOpenFrom={HOME} />
+						<CreateAlignOkr {...props} showAddGoalForm={showAddGoalFormAndUpdateList} panelOpenFrom={HOME} />
 					</Box>
 				</Fragment>
 			</Box>
