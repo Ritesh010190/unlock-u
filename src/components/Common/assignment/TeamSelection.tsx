@@ -51,8 +51,7 @@ export const TeamSelection: React.FC<any> = (props) => {
 			setTreeNodesData(null);
 			if (apiRes && apiRes.status === Enums.STATUS_SUCCESS) {
 				setTeamsLoading(false);
-				const filteredDataset = apiRes?.data?.entityList.filter((item: any) => item.membersCount > 0);
-				console.log('filteredDataset', filteredDataset);
+				const filteredDataset = apiRes?.data?.entityList;
 				setTeamDetails(filteredDataset || []);
 				prepareTeamData(filteredDataset || []);
 			}
