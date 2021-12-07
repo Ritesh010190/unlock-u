@@ -110,6 +110,9 @@ export default class RelaxedMap extends SampleBase {
 						if (item.employeeId === this.props.userDetail.employeeId) {
 							item.contributorsContribution = krObj[kr.krId] ? krObj[kr.krId].krScore : item.contributorsContribution;
 							item.updatedOn = krObj[kr.krId] ? krObj[kr.krId].updatedOn : item.updatedOn;
+							item.currentValue = krObj[kr.krId] ? krObj[kr.krId].currentValue : item.currentValue;
+							item.metricId = krObj[kr.krId] ? krObj[kr.krId].metricId : item.metricId;
+							item.currencyId = krObj[kr.krId] ? krObj[kr.krId].currencyId : item.currencyId;
 						}
 						return item;
 					}),
