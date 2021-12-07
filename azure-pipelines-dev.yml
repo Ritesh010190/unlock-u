@@ -25,7 +25,7 @@ steps:
     npm install
   displayName: 'npm install'
   workingDirectory: .
- 
+
 - task: CmdLine@2
   displayName: 'Install Sonar Tools and Start Scanner'
   inputs:

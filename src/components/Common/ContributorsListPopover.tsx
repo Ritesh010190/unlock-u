@@ -100,6 +100,10 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 			value: kr.contributorsContribution,
 			dueDate: kr.dueDate,
 		});
+		const { okrProgress } = getOkrProgressDetails({
+			value: kr.contributorsContribution,
+			dueDate: kr.dueDate,
+		});
 		const krUpdate = props.showTarget ? kr.updatedOn && kr.contributorsContribution !== 0 : kr.updatedOn;
 		return (
 			<Box className='contributordetails-right'>
@@ -115,8 +119,15 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 					<>
 						{krUpdate ? (
 							<Fragment>
-								<Typography variant='body2' style={{ color }}>
-									{`${props.showTarget && kr.metricId === 4 ? t('achieved') : kr.contributorsContribution + '%'}`}
+								<Typography variant='body2' style={{ color }} className={okrProgress}>
+									{`${
+										props.showTarget && kr.metricId === Enums.FOUR ? t('achieved') : kr.contributorsContribution + '%'
+									}`}
+									{(props.showTarget && kr.metricId === Enums.ONE) ||
+									(props.showTarget && kr.metricId === Enums.TWO) ||
+									(props.showTarget && kr.metricId === Enums.THREE)
+										? getKrContributionValueFormated(kr.currentValue, kr.metricId, kr.currencyId)
+										: ''}
 								</Typography>
 								<Typography variant='body2'>{getTime(kr.updatedOn)}</Typography>
 							</Fragment>
@@ -124,9 +135,9 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 							<Fragment>
 								<Typography variant='body2' style={{ color }} className={props.showTarget ? 'notstarted-color' : ''}>
 									{`${
-										props.showTarget && kr.metricId === 4
+										props.showTarget && kr.metricId === Enums.FOUR
 											? t('notAchieved')
-											: props.showTarget && kr.metricId === 5
+											: props.showTarget && kr.metricId === Enums.FIVE
 											? t('noUnits')
 											: kr.contributorsContribution + '%'
 									}`}
@@ -162,6 +173,17 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 				{metricId !== Enums.ONE ? getSignByType(metricId, currencyId, props.okrMasterData) : ''}
 				{metricId === Enums.FIVE ? 'No Unit' : metricId === Enums.FOUR ? 'Yes/No' : abbreviateNumber(targetValue)}
 				{metricId === Enums.ONE ? getSignByType(metricId, currencyId, props.okrMasterData) : ''}
+			</>
+		);
+	};
+	const getKrContributionValueFormated = (currentValue: any, metricId: any, currencyId: any) => {
+		return (
+			<>
+				({metricId !== Enums.ONE ? getSignByType(metricId, currencyId, props.okrMasterData) : ''}
+				{metricId === Enums.ONE || metricId === Enums.TWO || metricId === Enums.THREE
+					? abbreviateNumber(currentValue)
+					: ''}
+				{metricId === Enums.ONE ? getSignByType(metricId, currencyId, props.okrMasterData) : ''})
 			</>
 		);
 	};

@@ -256,12 +256,12 @@ export const TeamsOkr: React.FC<any> = (props) => {
 									<Box className='contributor-info'>
 										<ListItemText className='contributor-name' primary={`${element.fullname}`} />
 										<Typography variant='body2'>
-											{element.teamMembersCount !== undefined ? (
+											{element.teamMembersCount !== undefined && element.teamMembersCount !== 0 ? (
 												<span className='secondary-text-span'>{element.teamMembersCount} Members</span>
-											) : element.membersCount !== undefined ? (
+											) : element.membersCount !== undefined && element.membersCount !== 0 ? (
 												<span className='secondary-text-span'>{element.membersCount} Members</span>
 											) : (
-												''
+												<span className='secondary-text-span'>No Member</span>
 											)}
 										</Typography>
 									</Box>
