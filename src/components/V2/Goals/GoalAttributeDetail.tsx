@@ -445,7 +445,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							ownerFirstName: selectedTeams[0].leaderFirstName,
 							ownerLastName: selectedTeams[0].leaderLastName,
 							ownerImagePath: selectedTeams[0].leaderImagePath,
-						})
+						});
 					} else {
 						setTeamOwner(selectedTeams);
 					}
@@ -1423,7 +1423,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								{(loggedInUserDetail.isTeamLeader || isCoachAccess) &&
 									(isNewOkr ||
 										goalsAttribute.goalStatusId === 1 ||
-										goalsAttribute.owner === loggedInUserDetail.employeeId || goalsAttribute.isCoach) && 
+										goalsAttribute.owner === loggedInUserDetail.employeeId ||
+										goalsAttribute.isCoach) &&
 									(!goalsAttribute.importedId || goalsAttribute.importedId === Enums.ZERO) && (
 										<Box>
 											{
@@ -1570,7 +1571,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 									teamsLoading={teamsLoading}
 									editEnabled={
 										!goalsAttribute?.goalObjectiveId ||
-										(goalsAttribute.createdBy === loggedInUserDetail.employeeId && !goalsAttribute.importedId) || 
+										(goalsAttribute.createdBy === loggedInUserDetail.employeeId && !goalsAttribute.importedId) ||
 										goalsAttribute.isCoachCreated
 									}
 									callTreeNodes={callTreeNodes}
