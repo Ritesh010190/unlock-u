@@ -112,15 +112,11 @@ export const ManageContributorList: React.FC<any> = (props) => {
 		setSortingColumn(column);
 	};
 	const checkContributorsUpdated = (e: any) => {
-		if (_.isEqual(defaultContributorDetails, contributorDetails)) {
-			handleCancel();
-			props.updateCalloutPanel && props.updateCalloutPanel('');
-			setTimeout(() => {
-				props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
-			}, 500);
-		} else {
-			setSubModalProps(true);
-		}
+		handleCancel();
+		props.updateCalloutPanel && props.updateCalloutPanel('');
+		setTimeout(() => {
+			props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
+		}, 500);
 	};
 	const handleCloseSubModal = (event: any, type: number) => {
 		event.preventDefault();
