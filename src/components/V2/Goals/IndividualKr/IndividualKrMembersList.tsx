@@ -329,10 +329,10 @@ export const UserInfo = (props: any) => {
 						) : (
 							''
 						)}
-						{kr.membersCount !== undefined ? (
+						{kr.membersCount !== undefined && kr.membersCount !== 0 ? (
 							<span className='secondary-text-span'>{kr.membersCount} Members</span>
 						) : (
-							''
+							<span className='secondary-text-span'>No Member</span>
 						)}
 					</Typography>
 				) : (
