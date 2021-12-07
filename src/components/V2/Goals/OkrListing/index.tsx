@@ -882,20 +882,11 @@ export const OkrListing: React.FC<any> = (props) => {
 			}
 
 			props.filterMyOkr(updatedList);
-			// setMyGoalList(updatedList);
 			setShowEditLoader({ status: '', id: 0 });
-			// fetchOkr(true);
 
 			const data = `empId=${userDetail.employeeId}&cycle=${currentCycleId}&year=${year}`;
 			props.getDashboardProgress(data, true);
 			props.getDeltaScore(data, false);
-
-			if (respData.metricId === 4 && value === 100 && !respData.isAchieved) {
-				/*enqueueSnackbar(t('booleanProgressUpdated'), {
-					variant: 'success',
-					autoHideDuration: 5000,
-				});*/
-			}
 		} else {
 			setShowEditLoader({ status: '', id: 0 });
 		}
