@@ -106,7 +106,7 @@ export default class RelaxedMap extends SampleBase {
 					outValue: krObj[kr.krId] ? krObj[kr.krId].outValue : kr.outValue,
 					currencyInValue: krObj[kr.krId] ? krObj[kr.krId].currencyInValue : kr.currencyInValue,
 					currencyOutValue: krObj[kr.krId] ? krObj[kr.krId].currencyOutValue : kr.currencyOutValue,
-					okrViewKeyContributors: kr.okrViewKeyContributors.map((item, i) => {
+					okrViewKeyContributors: kr.okrViewKeyContributors.map((item) => {
 						if (item.employeeId === this.props.userDetail.employeeId) {
 							item.contributorsContribution = krObj[kr.krId] ? krObj[kr.krId].krScore : item.contributorsContribution;
 							item.updatedOn = krObj[kr.krId] ? krObj[kr.krId].updatedOn : item.updatedOn;

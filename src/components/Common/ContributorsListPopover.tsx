@@ -104,6 +104,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 			value: kr.contributorsContribution,
 			dueDate: kr.dueDate,
 		});
+		const currencyClass = kr.currencyId === 1 ? 'dollarCurrency' : '';
 		const krUpdate = props.showTarget ? kr.updatedOn && kr.contributorsContribution !== 0 : kr.updatedOn;
 		return (
 			<Box className='contributordetails-right'>
@@ -119,7 +120,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 					<>
 						{krUpdate ? (
 							<Fragment>
-								<Typography variant='body2' style={{ color }} className={okrProgress}>
+								<Typography variant='body2' style={{ color }} className={okrProgress + ' ' + currencyClass}>
 									{`${
 										props.showTarget && kr.metricId === Enums.FOUR ? t('achieved') : kr.contributorsContribution + '%'
 									}`}
