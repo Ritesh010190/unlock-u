@@ -1901,6 +1901,15 @@
 				transform-origin: bottom right;
 			}
 		}
+		.show-target {
+			.contributordetails-right {
+				p {
+					svg {
+						line-height: 15px;
+					}
+				}
+			}
+		}
 	}
 	&.alignment-direct-contributor {
 		background: none !important;
