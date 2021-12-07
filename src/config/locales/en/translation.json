@@ -859,6 +859,6 @@
 	"notAchieved":"Not Achieved",
 	"achieved":"Achieved",
 	"noUnits":"No Units",
-	"alreadyAssignedLabel":"Already Assigned"
-
+	"alreadyAssignedLabel":"Already Assigned",
+	"noMemberLabel":"No Member"
 }
