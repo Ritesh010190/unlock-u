@@ -102,7 +102,7 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 
 				setTimeout(() => {
 					setHighlightTeamsOkrId(0);
-				}, 5000);
+				}, 10000);
 			}
 		}
 		setMyGoalList(teamOKRData);
