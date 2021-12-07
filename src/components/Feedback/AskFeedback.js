@@ -471,7 +471,11 @@ export default function AskFeedback(props) {
 												)}
 												<Box className='user-info-text'>
 													<Typography variant='h4'>{objective?.teamName}</Typography>
-													<Typography variant='body2'>{`${objective?.teamEmployeeCount} Members`}</Typography>
+													{objective?.teamEmployeeCount !== undefined && objective?.teamEmployeeCount !== 0 ? (
+														<Typography variant='body2'>{objective.teamEmployeeCount} Members</Typography>
+													) : (
+														<Typography variant='body2'>{t('noMemberLabel')}</Typography>
+													)}
 												</Box>
 											</Box>
 										</Box>
