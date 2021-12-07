@@ -153,8 +153,10 @@ export const Goals: React.FC<any> = (props) => {
 			fetchOkr(true);
 		}
 
-		const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${year}`;
-		props.getDashboardProgress(data);
+		if (userDetail.employeeId && cycleId && year) {
+			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${year}`;
+			props.getDashboardProgress(data);
+		}
 
 		return () => {
 			setShowAddGoal(false);
