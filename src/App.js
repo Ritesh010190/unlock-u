@@ -1,4 +1,4 @@
-import React, { Fragment } from 'react';
+import React, { useEffect, Fragment } from 'react';
 import { Typography, Box } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { ThemeProvider, createMuiTheme } from '@material-ui/core/styles';
@@ -9,14 +9,19 @@ import './styles/syncfusion.css';
 import { PublicClientApplication } from '@azure/msal-browser';
 import { MsalProvider } from '@azure/msal-react';
 import { msalConfig } from './config/azureAuthConfig';
-
+import ReactGA from 'react-ga';
+import { GAinitialize, GApageView } from './config/utils';
 /**
  * Initialize a PublicClientApplication instance which is provided to the MsalProvider component
  * We recommend initializing this outside of your root component to ensure it is not re-initialized on re-renders
  */
-const msalInstance = new PublicClientApplication(msalConfig);
 
+const msalInstance = new PublicClientApplication(msalConfig);
 const App = (props) => {
+	useEffect(() => {
+		GAinitialize(process.env.REACT_APP_GOOGLE_ANALYTICS);
+		GApageView(window.location.pathname + window.location.search);
+	}, []);
 	const theme = createMuiTheme({
 		typography: {
 			fontFamily: ['DM Sans', 'sans-serif'].join(','),

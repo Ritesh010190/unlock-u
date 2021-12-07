@@ -13,7 +13,7 @@ import { TipsIcon } from '../../config/svg/CommonSvg';
 import OKRChart from './OKRChart';
 import '../../styles/reports.scss';
 import { useTranslation } from 'react-i18next';
-
+import ReactGA from 'react-ga';
 const useStyle = makeStyles((theme) => ({
 	fullScreen: {
 		width: '100%',
@@ -51,6 +51,7 @@ const Reports = (props) => {
 		chartData.filter((data) => data.value.config.url.includes('KrUpdateGrowthCycle'))[0].value.data.entity.week2.length;
 
 	useEffect(() => {
+		//ReactGA.pageview(window.location.pathname + window.location.search);
 		showLoader(true);
 		callApis();
 	}, []);
