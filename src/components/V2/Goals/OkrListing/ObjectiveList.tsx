@@ -95,6 +95,15 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	const [finalSubmitted, setFinalSubmitted] = useState<boolean>(false);
 
 	useEffect(() => {
+		if (highlightTeamsOkrId) {
+			const element = document.getElementById(`myGoal${highlightTeamsOkrId}`);
+
+			if (element) {
+				element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
+			}
+		}
+	}, [highlightTeamsOkrId]);
+	useEffect(() => {
 		const { saved } = goalDetail;
 		if (goalDetail && goalDetail.actionType === 'addNewKr' && saved) {
 			const detail = goalDetail;
