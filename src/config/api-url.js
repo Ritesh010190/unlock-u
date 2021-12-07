@@ -175,4 +175,4 @@ export const ONBOARDING_COUNT = `${Onboarding}/OnBoardingControlDetailById`;
 // Archive
 
 export const ARCHIVE_LIST = `${OkrManagement}/Dashboard/Archive`;
-export const OBJECTIVE_DETAILS = `${OkrManagement}/MyGoalsService/GetObjectiveDetails`;
+export const OBJECTIVE_DETAILS = `${OkrManagement}/MyGoals/GetObjectiveDetails`;
