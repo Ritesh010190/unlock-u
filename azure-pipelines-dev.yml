@@ -14,7 +14,6 @@ variables:
   stage: development
   serviceConnection: unlockokr-ui-dev
   appServiceName: unlockokr-ui-dev
-  environment: unlockokr-dev
  
 steps:
 - task: NodeTool@0
