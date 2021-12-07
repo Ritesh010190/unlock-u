@@ -42,7 +42,7 @@ export const AddEditContributorDetail: React.FC<any> = (props) => {
 	const defaultKRDateError = { error: '', helperText: '', type: '' };
 	const [krAttrDateError, setKRAttrDateError] = useState<any>(defaultKRDateError);
 	const [subModalProps, setSubModalProps] = useState<any>(null);
-	const [defaultAssignData, setDefaultAssignData] = useState([]);
+	const [defaultAssignData, setDefaultAssignData] = useState<any>({});
 
 	useEffect(() => {
 		setDefaultAssignData(krContributorDetailDashboard);
@@ -100,14 +100,22 @@ export const AddEditContributorDetail: React.FC<any> = (props) => {
 		return true;
 	};
 	const checkAssignUnsavedData = (e: any) => {
-		if (_.isEqual(defaultAssignData, krContributorDetailDashboard)) {
+		if (
+			defaultAssignData.objectiveName !== krContributorDetailDashboard?.objectiveName ||
+			defaultAssignData.keyResult !== krContributorDetailDashboard?.keyResult ||
+			defaultAssignData.krAssignerMessage !== krContributorDetailDashboard?.krAssignerMessage ||
+			defaultAssignData.startDate !== krContributorDetailDashboard?.startDate ||
+			defaultAssignData.dueDate !== krContributorDetailDashboard?.dueDate ||
+			defaultAssignData.startValue !== krContributorDetailDashboard['startValue'] ||
+			defaultAssignData.targetValue !== krContributorDetailDashboard['targetValue']
+		) {
+			setSubModalProps(true);
+		} else {
 			handleCancel(e);
 			props.updateCalloutPanel && props.updateCalloutPanel('');
 			setTimeout(() => {
 				props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
 			}, 500);
-		} else {
-			setSubModalProps(true);
 		}
 	};
 	const handleCloseSubModal = (event: any, type: number) => {
