@@ -1,4 +1,4 @@
-import React, { Fragment, useState } from 'react';
+import React, { Fragment, useState, useEffect } from 'react';
 import { Route, useHistory } from 'react-router';
 import { Switch } from 'react-router-dom';
 import SignIn from '../containers/Guest/SignIn';
@@ -47,13 +47,18 @@ import PrivacyPolicy from '../components/PrivacyPolicy';
 import TermsOfUse from '../components/TermsOfUse';
 import Logout from '../components/Logout';
 import { resetOkr } from '../action/myGoal';
-
+import { useLocation } from 'react-router-dom';
+import { GApageView } from './utils';
 export default function AppRoutes(props) {
 	const history = useHistory();
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const [loginAs, setLoginAs] = useState(
 		userDetail && userDetail.loggedInAs && userDetail.loggedInAs === 'Admin' ? 'admin' : 'user'
 	);
+	const location = useLocation();
+	useEffect(() => {
+		GApageView(window.location.pathname + window.location.search);
+	}, [location.pathname]);
 	const switchUser = (e, type) => {
 		e.preventDefault();
 		removeLocalStorageItem('currentUser');

@@ -96,13 +96,16 @@ export const ObjectiveList: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		if (highlightTeamsOkrId) {
-			const element = document.getElementById(`myGoal${highlightTeamsOkrId}`);
+			setTimeout(() => {
+				const element = document.getElementById(`myGoal${highlightTeamsOkrId}`);
 
-			if (element) {
-				element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
-			}
+				if (element) {
+					element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
+				}
+			}, 1000);
 		}
 	}, [highlightTeamsOkrId]);
+
 	useEffect(() => {
 		const { saved } = goalDetail;
 		if (goalDetail && goalDetail.actionType === 'addNewKr' && saved) {

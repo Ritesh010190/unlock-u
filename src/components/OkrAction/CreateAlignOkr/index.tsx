@@ -16,7 +16,7 @@ import { AlignObjectiveIcon, SetGoalIcon } from '../../../config/svg/MyGoalSvg';
 import { SearchUserPopover } from '../../V2/Goals/SearchUserPopover';
 import { USER_VIEW, HOME } from '../../../config/app-url';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
-import { getCurrentUserDetails, isCurrentCycle } from '../../../config/utils';
+import { getCurrentUserDetails, isCurrentCycle, GAevent } from '../../../config/utils';
 
 export interface CreateAlignOkrProps {
 	showAddGoalForm?: (hideShowFlag: Boolean) => void;
@@ -105,6 +105,7 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 		removeLocalStorageItem('showCallouts');
 	};
 	const closePopup = () => {
+		GAevent('OKRCreation', 'Clicked Create OKR', 'Create a new Objective');
 		setAnchorEl(null);
 		setOpen(false);
 	};

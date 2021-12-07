@@ -50,6 +50,7 @@ import {
 	VIRTUAL_ALIGNMENT,
 	DASHBOARD_PROGRESS,
 	TEAMSOKR_PROGRESS,
+	OBJECTIVE_DETAILS,
 } from '../config/api-url';
 
 export const getObjectiveListApi = (data) => getRequest(`${OKR_LISTING}?${data}`, data);
@@ -121,3 +122,4 @@ export const archieveAPI = (data) => getRequest(`${ARCHIVE_LIST}?${data}`, data)
 export const dashboardProgressAPI = (data) => getRequest(`${DASHBOARD_PROGRESS}?${data}`, data);
 // Dashboard progress for Teams okr Tab
 export const teamOkrProgressAPI = (data) => getRequest(`${TEAMSOKR_PROGRESS}?${data}`, data);
+export const getObjectiveDetailsAPI = (data) => getRequest(`${OBJECTIVE_DETAILS}?${data}`, data);

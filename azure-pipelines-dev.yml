@@ -14,7 +14,6 @@ variables:
   stage: development
   serviceConnection: unlockokr-ui-dev
   appServiceName: unlockokr-ui-dev
-  environment: unlockokr-dev
  
 steps:
 - task: NodeTool@0
@@ -26,9 +25,6 @@ steps:
     npm install
   displayName: 'npm install'
   workingDirectory: .
-
-- bash: sed -i 's/env-name/$(environment)/g' ./Dockerfile
-  displayName: 'Replace envoriment name in Docker file'
 
 - task: CmdLine@2
   displayName: 'Install Sonar Tools and Start Scanner'
