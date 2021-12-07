@@ -47,7 +47,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
 	const [intermediateList, setIntermediateList] = useState<any[]>([]);
 	const [subModalProps, setSubModalProps] = useState<any>(null);
-	const [defaultSelectedTeamsData, setDefaultSelectedTeamsData] = useState([]);
+	const [defaultSelectedTeamsData, setDefaultSelectedTeamsData] = useState(null);
 
 	useEffect(() => {
 		if (
@@ -58,6 +58,9 @@ export const TeamMembersList: React.FC<any> = (props) => {
 		) {
 			setSelectedTeamIds(selectedTeamIds);
 			setParentSelection(selectedTeamIds);
+			if (defaultSelectedTeamsData === null && selectedTeamIds.length > 0) {
+				setDefaultSelectedTeamsData(selectedTeamIds);
+			}
 		}
 	}, [selectedTeamIds]);
 
@@ -258,7 +261,6 @@ export const TeamMembersList: React.FC<any> = (props) => {
 		setTimeout(() => {
 			props.updateCalloutPanel('memberListDrawer');
 		}, 500);
-		setDefaultSelectedTeamsData(selectedTeamIds);
 		return () => {
 			props.updateCalloutPanel && props.updateCalloutPanel('');
 		};
@@ -481,7 +483,11 @@ export const TeamMembersList: React.FC<any> = (props) => {
 						completeOrgData &&
 						completeOrgData.length > 0 &&
 						selectedTeamIds.length > 0 &&
-						!(disabledNodes.length !== 0 && selectedTeamIds.length === disabledNodes.length)
+						!(
+							(
+								disabledNodes.length !== 0 && _.isEqual(disabledNodes, selectedTeamIds)
+							) /* selectedTeamIds.length === disabledNodes.length*/
+						)
 					)
 				}
 				saveButtonText={'Next'}
@@ -554,10 +560,10 @@ export const UserInfo = (props: any) => {
 						) : (
 							''
 						)}
-						{kr.membersCount !== undefined ? (
+						{kr.membersCount !== undefined && kr.membersCount !== 0 ? (
 							<span className='secondary-text-span'>{kr.membersCount} Members</span>
 						) : (
-							''
+							<span className='secondary-text-span'>No Member</span>
 						)}
 					</Typography>
 				) : (

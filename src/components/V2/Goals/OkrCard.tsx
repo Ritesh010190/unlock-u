@@ -221,7 +221,6 @@ export const OkrCard: React.FC<any> = (props) => {
 					response?.data?.entityList.length > 0
 				) {
 					let crSrTeam: any = getSelectedTeam(response?.data?.entityList || []);
-					response.data.entityList = response?.data?.entityList.filter((xx: any) => xx.membersCount > 0);
 					response?.data?.entityList?.sort((a: any, b: any) => a.teamName.localeCompare(b.teamName));
 					const { entityList } = response?.data;
 					setLocalStorageItem('teamId', JSON.stringify(entityList));
@@ -375,7 +374,6 @@ export const OkrCard: React.FC<any> = (props) => {
 					response?.data?.entityList &&
 					response?.data?.entityList.length > 0
 				) {
-					response.data.entityList = response?.data?.entityList.filter((xx: any) => xx.membersCount > 0);
 					response?.data?.entityList?.sort((a: any, b: any) => a.teamName.localeCompare(b.teamName));
 					const { entityList } = response?.data;
 					if (isProgressUpdate) {

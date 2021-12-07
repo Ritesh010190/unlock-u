@@ -557,10 +557,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 							<Box className='contributor-info'>
 								<ListItemText className='contributor-name myself-owner' primary={`${teamData.teamName}`} />
 								<Typography variant='body2'>
-									{teamData.teamMembersCount !== undefined ? (
+									{teamData.teamMembersCount !== undefined && teamData.teamMembersCount !== 0 ? (
 										<span className='secondary-text-span'>{teamData.teamMembersCount} Members</span>
 									) : (
-										''
+										<span className='secondary-text-span'>No Member</span>
 									)}
 								</Typography>
 							</Box>
@@ -1067,7 +1067,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								<></>
 							) : (
 								<Fragment>
-									{objectiveDetail.owner !== loggedInUserDetail.employeeId &&
+									{((goalDetail?.okr?.goalStatusId === Enums.ONE && goalDetail?.okr?.isCoach) ||
+										objectiveDetail.owner !== loggedInUserDetail.employeeId) &&
 									goalDetail?.kr?.isContributorOnly !== true ? (
 										''
 									) : (
