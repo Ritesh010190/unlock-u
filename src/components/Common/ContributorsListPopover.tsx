@@ -179,6 +179,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 	const getKrContributionValueFormated = (currentValue: any, metricId: any, currencyId: any) => {
 		return (
 			<>
+				{' '}
 				({metricId !== Enums.ONE ? getSignByType(metricId, currencyId, props.okrMasterData) : ''}
 				{metricId === Enums.ONE || metricId === Enums.TWO || metricId === Enums.THREE
 					? abbreviateNumber(currentValue)

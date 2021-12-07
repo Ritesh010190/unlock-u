@@ -807,7 +807,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			// 	setLastProgressUpdate(okr);
 			// }
 			const respData = resp?.data?.entity;
-			const { employeeId, score, updatedOn } = respData;
+			const { employeeId, score, updatedOn, currentValue, metricId, currencyId } = respData;
 			let newScore = 0;
 			if (respData?.score) {
 				newScore = respData.score < 0 ? 0 : respData.score > 100 ? 100 : respData.score;
@@ -854,6 +854,9 @@ export const OkrListing: React.FC<any> = (props) => {
 											if (member.employeeId === employeeId) {
 												member.contributorsContribution = score;
 												member.updatedOn = updatedOn;
+												member.currentValue = currentValue;
+												member.metricId = metricId;
+												member.currencyId = currencyId;
 											}
 											return member;
 									  })
