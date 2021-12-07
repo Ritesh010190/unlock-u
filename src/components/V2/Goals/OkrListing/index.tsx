@@ -1728,14 +1728,60 @@ export const OkrListing: React.FC<any> = (props) => {
 				const response = await deleteContributor(data);
 				if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
 					showApiMsgs(t('deletedMessage', { message: `${message}` }), 'success');
-					fetchOkr();
-					let updatedOkr = myGoalList.map((okr: any) => {
-						return {
-							...okr,
-							myGoalsDetails: okr.myGoalsDetails.filter((kr: any) => kr.goalKeyId !== id),
-						};
+					// fetchOkr();
+
+					// get objetiveId of kr which is being deleted
+					let okr = myGoalList
+						.map((okr: any) => {
+							return {
+								...okr,
+								myGoalsDetails: okr.myGoalsDetails.filter((kr: any) => kr.goalKeyId === id),
+							};
+						})
+						.filter((i: any) => i.myGoalsDetails.length);
+
+					// createing object for okr / kr to extract new scores from
+					let okrObj: any = {};
+					const qstring = `goalObjectiveId=${okr[0].goalObjectiveId}&goalType=1`;
+					props.getObjectiveDetails(qstring).then((res: any) => {
+						if (res.data.entity) {
+							okrObj[res.data.entity.goalObjectiveId] = {
+								objectiveName: res.data.entity.objectiveName,
+								progress: res.data.entity.progress,
+								score: res.data.entity.score,
+								krData: {},
+							};
+							res.data.entity.keyDetails.forEach((kr: any) => {
+								okrObj[res.data.entity.goalObjectiveId].krData[kr.goalKeyId] = kr;
+							});
+
+							// console.log('___final__', okrObj);
+							// update new score in existing data and rerender
+							let updatedOkr = myGoalList.map((okr: any) => {
+								return {
+									...okr,
+									score: okrObj[okr.goalObjectiveId]?.score || okr.score,
+									progress: okrObj[okr.goalObjectiveId]?.progress || okr.progress,
+									myGoalsDetails: okr.myGoalsDetails.filter((kr: any) => {
+										if (okrObj[okr.goalObjectiveId] && okrObj[okr.goalObjectiveId].krData[kr.goalKeyId]) {
+											return {
+												...kr,
+												score: okrObj[okr.goalObjectiveId].krData[kr.goalKeyId]?.score,
+												progress: okrObj[okr.goalObjectiveId].krData[kr.goalKeyId]?.score,
+											};
+										}
+									}),
+								};
+							});
+							setMyGoalList(updatedOkr);
+						} else {
+							// case : when there is only single kr to delete
+							let updatedOkr = myGoalList.filter((okrData: any) => okrData.goalObjectiveId !== okr[0].goalObjectiveId);
+							setMyGoalList(updatedOkr);
+						}
+						const data = `empId=${userDetail.employeeId}&cycle=${currentCycleId}&year=${currentYear}`;
+						props.getDashboardProgress(data, true);
 					});
-					setMyGoalList(updatedOkr);
 				} else if (response && response.data.status === Enums.STATUS_BAD_REQUEST) {
 					showErrorMsgWithObject(response);
 				}
