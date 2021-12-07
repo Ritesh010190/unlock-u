@@ -429,6 +429,23 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				if (selectedTeams[0].id !== goalsAttribute.teamId && goalsAttribute.teamId) {
 					if (isCoachValue === true && coachTeam.length > 0) {
 						setCoachOwner(coachTeam, selectedTeams);
+						setGoalsAttribute({
+							...goalsAttribute,
+							teamOkrRequests: selectedTeams,
+							teamId: selectedTeams[0].id,
+							teamName: selectedTeams[0].fullname,
+							teamLogo: selectedTeams[0].imagePath,
+							teamMembersCount: selectedTeams[0].membersCount
+								? selectedTeams[0].membersCount
+								: selectedTeams[0].teamMembersCount,
+							selectedTeamBackgroundColor: selectedTeams[0].backGroundColorCode,
+							selectedTeamTextColor: selectedTeams[0].colorCode,
+							isCoach: !selectedTeams[0].isMyTeam ? true : false,
+							owner: selectedTeams[0].organisationHead,
+							ownerFirstName: selectedTeams[0].leaderFirstName,
+							ownerLastName: selectedTeams[0].leaderLastName,
+							ownerImagePath: selectedTeams[0].leaderImagePath,
+						})
 					} else {
 						setTeamOwner(selectedTeams);
 					}
@@ -1406,7 +1423,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								{(loggedInUserDetail.isTeamLeader || isCoachAccess) &&
 									(isNewOkr ||
 										goalsAttribute.goalStatusId === 1 ||
-										goalsAttribute.owner === loggedInUserDetail.employeeId) &&
+										goalsAttribute.owner === loggedInUserDetail.employeeId || goalsAttribute.isCoach) && 
 									(!goalsAttribute.importedId || goalsAttribute.importedId === Enums.ZERO) && (
 										<Box>
 											{
@@ -1553,7 +1570,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 									teamsLoading={teamsLoading}
 									editEnabled={
 										!goalsAttribute?.goalObjectiveId ||
-										(goalsAttribute.createdBy === loggedInUserDetail.employeeId && !goalsAttribute.importedId)
+										(goalsAttribute.createdBy === loggedInUserDetail.employeeId && !goalsAttribute.importedId) || 
+										goalsAttribute.isCoachCreated
 									}
 									callTreeNodes={callTreeNodes}
 									setDeletedNodes={setDeletedNodes}
@@ -1784,7 +1802,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 															}
 														</Box>
 														<Box className='owner-popover'>
-															{1 && (
+															{
 																<SearchOwnerPopover
 																	{...props}
 																	addContributorAnchorEl={addContributorAnchorEl}
@@ -1804,7 +1822,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																	linkSelectedOwner={linkSelectedOwner}
 																	linkOwnerLoading={linkOwnerLoading}
 																/>
-															)}
+															}
 														</Box>
 													</Box>
 												</Box>
