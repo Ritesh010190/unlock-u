@@ -624,7 +624,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	}, [isNewOkr]);
 
 	const onHandleAssignmentTypeClick = (event: any, item: any) => {
-		if (isReset === false && goalsAttribute.goalTypeId !== item.goalTypeId) {
+		console.log(goalsAttribute.goalTypeId, item.goalTypeId);
+		if (isReset === false && goalsAttribute.goalTypeId !== 0 && goalsAttribute.goalTypeId !== item.goalTypeId) {
 			if (goalDetail.actionType === 'editGoal') {
 				setIsReset(true);
 				setModalProps({ open: true, message: t('resetTeamsOkrAlertMessage'), data: item, type: '' });
@@ -655,13 +656,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 						contributors: [],
 						score: 0,
 						goalTypeId: item.goalTypeId,
-						/*owner: loggedInUserDetail.employeeId,
-						ownerDesignation: loggedInUserDetail.designation,
-						ownerEmailId: loggedInUserDetail.employeeId,
-						ownerFirstName: loggedInUserDetail.firstName,
-						ownerLastName: loggedInUserDetail.lastName,
-						ownerImagePath: loggedInUserDetail.imagePath,
-						ownerEmployeeCode: loggedInUserDetail.employeeCode,*/
 					});
 				}
 			} else {
@@ -1083,88 +1077,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		}
 		setModalProps({ open: false, data: '', type: '' });
 	};
-	const handleIsPrivate = (event: any) => {
-		if (event.target.checked !== false && isReset === false) {
-			if (goalDetail.actionType === 'editGoal') {
-				setIsReset(true);
-				setModalProps({
-					open: true,
-					message: t('resetTeamsOkrAlertMessage'),
-					data: event.target.checked,
-					type: 'private',
-				});
-			} else {
-				let callReset = resetObjectiveContributor();
-				if (callReset === false) {
-					setIsSaveDisabled(false);
-					if (event.target.checked) {
-						setCurrentGoalId(2);
-						setGoalsAttribute({
-							...goalsAttribute,
-							isPrivate: event.target.checked,
-							goalTypeId: 2,
-							teamOkrRequests: [],
-						});
-						setShowChips(false);
-						setSelectedTeams([]);
-						objectiveDetail.teamOkrRequests = [];
-					} else {
-						setGoalsAttribute({ ...goalsAttribute, isPrivate: event.target.checked, teamOkrRequests: [] });
-					}
-					setGoalsAttribute({
-						...goalsAttribute,
-						isPrivate: event.target.checked,
-						teamOkrRequests: [],
-						owner: loggedInUserDetail.employeeId,
-						ownerDesignation: loggedInUserDetail.designation,
-						ownerEmailId: loggedInUserDetail.employeeId,
-						ownerFirstName: loggedInUserDetail.firstName,
-						ownerLastName: loggedInUserDetail.lastName,
-						ownerImagePath: loggedInUserDetail.imagePath,
-						ownerEmployeeCode: loggedInUserDetail.employeeCode,
-					});
-				} else {
-					setIsReset(true);
-					setModalProps({
-						open: true,
-						message: t('resetTeamsOkrAlertMessage'),
-						data: event.target.checked,
-						type: 'private',
-						callReset: callReset,
-					});
-				}
-			}
-		} else {
-			setIsSaveDisabled(false);
-			if (event.target.checked) {
-				setCurrentGoalId(2);
-				setGoalsAttribute({ ...goalsAttribute, isPrivate: event.target.checked, goalTypeId: 2, teamOkrRequests: [] });
-				setShowChips(false);
-				setSelectedTeams([]);
-				objectiveDetail.teamOkrRequests = [];
-			} else {
-				setGoalsAttribute({ ...goalsAttribute, isPrivate: event.target.checked, teamOkrRequests: [] });
-			}
-			setGoalsAttribute({
-				...goalsAttribute,
-				isPrivate: event.target.checked,
-				teamOkrRequests: [],
-				owner: loggedInUserDetail.employeeId,
-				ownerDesignation: loggedInUserDetail.designation,
-				ownerEmailId: loggedInUserDetail.employeeId,
-				ownerFirstName: loggedInUserDetail.firstName,
-				ownerLastName: loggedInUserDetail.lastName,
-				ownerImagePath: loggedInUserDetail.imagePath,
-				ownerEmployeeCode: loggedInUserDetail.employeeCode,
-			});
-		}
-
-		if (event.target.checked) {
-			if (callOut.currentCalloutIndex === 2 || callOut.currentCalloutIndex === 3 || callOut.currentCalloutIndex === 5) {
-				setCallOut(initialCallout);
-			}
-		}
-	};
 
 	const onHandleLinkObjectiveClick = async (event: any) => {
 		if (
@@ -1306,35 +1218,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								{objDesc ? <DashIcon /> : <AddIconSvg />}
 								{t('objectiveDescLabel')}
 							</Button>
-							{/* {goalsAttribute.goalTypeId !== 1 && goalsAttribute.isCoach !== true && (
-								<Typography component='div'>
-									<Grid component='label' container alignItems='center' spacing={1}>
-										<Grid item>{t('publicLabel')}</Grid>
-										<Grid item>
-											<Switch
-												name='checkedB'
-												checked={
-													goalsAttribute.isPrivate === false
-														? goalsAttribute.isPrivate
-														: objectiveDetail.isPrivate
-														? objectiveDetail.isPrivate
-														: goalsAttribute.isPrivate
-												}
-												onChange={(event) => {
-													handleIsPrivate(event);
-												}}
-												disabled={
-													!(
-														!goalsAttribute?.goalObjectiveId ||
-														(goalsAttribute.createdBy === loggedInUserDetail.employeeId && !goalsAttribute.importedId)
-													)
-												}
-											/>
-										</Grid>
-										<Grid item>{t('privateLabel')}</Grid>
-									</Grid>
-								</Typography>
-							)} */}
 						</Box>
 						<Collapse in={objDesc}>
 							<Typography component='div' className='obj-desc' ref={inputRefOkrDescription}>
