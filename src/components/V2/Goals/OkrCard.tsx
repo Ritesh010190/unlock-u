@@ -54,7 +54,6 @@ export const OkrCard: React.FC<any> = (props) => {
 		openTeamDetails,
 		saveActionType,
 		setSaveActionType,
-		isListOkrResult,
 		alignmentFilterData,
 		tabValue,
 		cardDashboard,
@@ -242,6 +241,12 @@ export const OkrCard: React.FC<any> = (props) => {
 
 						if (selectedTeamDetail && selectedTeamDetail.length > 0) {
 							viewSelectedTeamsOkr('', selectedTeamDetail[0], selectedTeamDetail[0]?.teamName);
+							const copy = [...entityList];
+							const index = entityList.findIndex((item: any) => item.teamId === selectedTeamDetail[0].teamId);
+							const selected = entityList[index];
+							copy.splice(index, 1);
+							copy.unshift(selected);
+							setTeamDetails(copy);
 						} else {
 							viewSelectedTeamsOkr('', entityList[0], entityList[0]?.teamName);
 						}
@@ -453,15 +458,19 @@ export const OkrCard: React.FC<any> = (props) => {
 			getMyTeamOKR(selectedTeamDetails);
 			localStorage.setItem('teamId', JSON.stringify(selectedTeamDetails));
 		}
+
 		if (teamDetails && teamDetails.length) {
-			const copy = [...teamDetails];
-			// const index = teamDetails.indexOf(selectedTeamDetails);
-			const index = teamDetails.findIndex((item: any) => item.teamId === selectedTeamDetails.teamId);
-			const selected = teamDetails[index];
-			copy.splice(index, 1);
-			copy.unshift(selected);
-			setTeamDetails(copy);
+			setTeamDetailsSequence(selectedTeamDetails);
 		}
+	};
+
+	const setTeamDetailsSequence = (selectedTeamDetails: any) => {
+		const copy = [...teamDetails];
+		const index = teamDetails.findIndex((item: any) => item.teamId === selectedTeamDetails.teamId);
+		const selected = teamDetails[index];
+		copy.splice(index, 1);
+		copy.unshift(selected);
+		setTeamDetails(copy);
 	};
 	const handleMenuAction = (menuName: string, selectedTeamDetails: any, type: string) => {
 		if (menuName === 'viewOKR') {
