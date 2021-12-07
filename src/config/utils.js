@@ -5,7 +5,7 @@ import _ from 'lodash';
 import { DollarIcon, EuroIcon, NumbersIcon, PercentageIcon, PoundIcon, RupeeIcon, YenIcon } from './svg/MyGoalSvg';
 import CryptoJS from 'crypto-js'; //imports
 import { Enums } from './enums';
-
+import ReactGA from 'react-ga';
 export const userIdentity = () => {
 	const userDetailsString = getLocalStorageItem('userDetail');
 	if (userDetailsString) {
@@ -707,4 +707,38 @@ export const getCurrencyData = (selectedMetric, currencyId) => {
 export const getMinDate = (date) => {
 	const datesDifferenceInDays = moment(new Date()).isAfter(new Date(formatDate(date) || new Date()), 'days');
 	return datesDifferenceInDays ? date : new Date();
+};
+//Google Analytical functions
+export const GAinitialize = (gcode) => {
+	ReactGA.initialize(gcode);
+};
+//This  method can be used for modal views:
+export const GApageView = (page) => {
+	ReactGA.pageview(page);
+};
+//This  method can be used for modal views:
+export const GAmodalView = (modal) => {
+	ReactGA.modalview(modal);
+};
+//This method is used to track a event
+export const GAevent = (categoryName, eventName, lableName = '') => {
+	ReactGA.event({
+		category: categoryName, // Required
+		action: eventName, // Required
+		label: lableName,
+		// value: 10,
+		nonInteraction: false,
+	});
+};
+//This Method is used to track load/Render timing
+export const GAtiming = (categoryName, variableName, valueNum) => {
+	ReactGA.timing({
+		category: categoryName,
+		variable: variableName,
+		value: valueNum,
+	});
+};
+//This Method is used to track exception
+export const GAexception = (detail) => {
+	ReactGA.exception({ description: detail });
 };
