@@ -381,7 +381,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 						teamObj.expanded = true;
 					}
 					if (childData.isAlreadyAligned === true) {
-						if(selVal.indexOf(childKey) === -1){
+						if (selVal.indexOf(childKey) === -1) {
 							selVal.push(childKey);
 						}
 						disabledNodesList.push(childKey);

@@ -58,10 +58,9 @@ export const TeamMembersList: React.FC<any> = (props) => {
 		) {
 			setSelectedTeamIds(selectedTeamIds);
 			setParentSelection(selectedTeamIds);
-			if (defaultSelectedTeamsData === null && selectedTeamIds.length>0) {
+			if (defaultSelectedTeamsData === null && selectedTeamIds.length > 0) {
 				setDefaultSelectedTeamsData(selectedTeamIds);
 			}
-
 		}
 	}, [selectedTeamIds]);
 
@@ -484,7 +483,11 @@ export const TeamMembersList: React.FC<any> = (props) => {
 						completeOrgData &&
 						completeOrgData.length > 0 &&
 						selectedTeamIds.length > 0 &&
-						!(disabledNodes.length !== 0 && _.isEqual(disabledNodes, selectedTeamIds)/* selectedTeamIds.length === disabledNodes.length*/)
+						!(
+							(
+								disabledNodes.length !== 0 && _.isEqual(disabledNodes, selectedTeamIds)
+							) /* selectedTeamIds.length === disabledNodes.length*/
+						)
 					)
 				}
 				saveButtonText={'Next'}
