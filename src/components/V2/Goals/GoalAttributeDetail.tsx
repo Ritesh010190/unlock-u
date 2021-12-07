@@ -625,7 +625,12 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 
 	const onHandleAssignmentTypeClick = (event: any, item: any) => {
 		console.log(goalsAttribute.goalTypeId, item.goalTypeId);
-		if (isReset === false && goalsAttribute.goalTypeId !== 0 && goalsAttribute.goalTypeId !== item.goalTypeId) {
+		if (
+			isReset === false &&
+			goalsAttribute.goalTypeId !== 0 &&
+			goalsAttribute.goalStatusId !== Enums.GOAL_STATUS_DRAFT &&
+			goalsAttribute.goalTypeId !== item.goalTypeId
+		) {
 			if (goalDetail.actionType === 'editGoal') {
 				setIsReset(true);
 				setModalProps({ open: true, message: t('resetTeamsOkrAlertMessage'), data: item, type: '' });
