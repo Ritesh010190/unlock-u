@@ -234,6 +234,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 			imagePath: childData.imagePath,
 			organisationId: orgData.organisationId,
 			isExternal: true,
+			isAlreadyAligned: childData.isAlreadyAligned,
 		};
 	};
 
