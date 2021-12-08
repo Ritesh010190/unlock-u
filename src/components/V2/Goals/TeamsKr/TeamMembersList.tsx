@@ -378,11 +378,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 																		<ListItem
 																			id={`custom-scroll-id-${child.id}`}
 																			button
-																			className={`${
-																				child.isAlreadyAligned === true || child.isExternal === true
-																					? 'already-aligned-child'
-																					: ''
-																			}`}
+																			className={`${child.isAlreadyAligned === true ? 'already-aligned-child' : ''}`}
 																		>
 																			<ListItemIcon>
 																				<Checkbox
@@ -391,9 +387,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 																					onChange={(e) => {
 																						childSelected(child, e);
 																					}}
-																					disabled={
-																						child.isAlreadyAligned === true || child.isExternal === true ? true : false
-																					}
+																					disabled={child.isAlreadyAligned === true ? true : false}
 																				/>
 																			</ListItemIcon>
 																			<ListItemText>
@@ -541,7 +535,7 @@ export const UserInfo = (props: any) => {
 				<ListItemText className={`contributor-name`}>
 					<Box display='flex' alignItems='center'>
 						<Typography variant='body1'>{kr.fullName}</Typography>
-						{(kr.isAlreadyAligned === true || kr.isExternal === true) && (
+						{kr.isAlreadyAligned === true && (
 							<Typography className='already-aligned-tag' variant='body2'>
 								{t('alreadyAssignedLabel')}
 							</Typography>
