@@ -17,7 +17,7 @@ import { SearchUserPopover } from '../SearchUserPopover';
 import { DollarIcon, EuroIcon, PoundIcon, RupeeIcon, YenIcon } from '../../../../config/svg/MyGoalSvg';
 import AlertDialog from '../../../Common/Dialog';
 import { KrDeclineAttributes } from './../../../OkrAction/KrDeclineAttributes';
-import { getFullName, getUserDetails } from '../../../../config/utils';
+import { getFullName, getUserDetails, getOkrProgressDetails } from '../../../../config/utils';
 import { AnimatedIcon } from '../../../Common/AnimatedIcon';
 import { LockIcon } from '../../../../config/svg/CommonSvg';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../../services/StorageService';
@@ -72,6 +72,8 @@ export const OkrListing: React.FC<any> = (props) => {
 		setCardDashboard,
 		currentDashboardTab,
 		currentRoute,
+		tabZeroOnTeamCreateObjecive,
+		setTabZeroOnTeamCreateObjecive,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const contributorObject = {
@@ -175,6 +177,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			setSaveActionType(1);
 			setLocalStorageItem('currentSearchedTeam', '{}');
 		}
+
 		return () => {
 			const objHeadClass = document.getElementById('obj-header');
 			objHeadClass?.classList.remove('sticky');
@@ -185,6 +188,16 @@ export const OkrListing: React.FC<any> = (props) => {
 	useEffect(() => {
 		backUrlNavigation();
 	}, []);
+
+	useEffect(() => {
+		const notificationRedirection = JSON.parse(getLocalStorageItem('notificationRedirection') || '{}');
+		if (notificationRedirection && notificationRedirection.url) {
+			if (notificationRedirection.tabToOpen && notificationRedirection.tabToOpen === 'TEAMSOKR') {
+				addAlignmentFilter([]);
+				setTabValue(1);
+			}
+		}
+	}, [props.location, addAlignmentFilter]);
 
 	useEffect(() => {
 		if (listOkrResult && listOkrResult?.myGoalOkrResponses?.length > 0) {
@@ -199,6 +212,23 @@ export const OkrListing: React.FC<any> = (props) => {
 			removeLocalStorageItem('lastSavedGoal');
 		}
 	}, [currentRoute]);
+
+	useEffect(() => {
+		if (tabZeroOnTeamCreateObjecive === true) {
+			setTabValue(0);
+			setTabZeroOnTeamCreateObjecive(false);
+			setTimeout(function () {
+				let element = document.getElementById('create-okr-card');
+				if (element) {
+					let topPos = element?.offsetTop;
+					topPos = topPos ? topPos - 150 : 0;
+					setTimeout(function () {
+						window.scroll({ top: topPos, left: 0, behavior: 'smooth' });
+					}, 200);
+				}
+			}, 200);
+		}
+	}, [tabZeroOnTeamCreateObjecive]);
 
 	const backUrlNavigation = () => {
 		const backUrl = JSON.parse(getLocalStorageItem('backUrl') || '{}');
@@ -772,12 +802,12 @@ export const OkrListing: React.FC<any> = (props) => {
 		const data = { goalKeyId: goalKeyId, currentValue: value, year: year };
 		const resp = await props.updateKrProgressValue(data);
 		if (resp && resp.data.status === Enums.STATUS_SUCCESS) {
-			if (okr?.expand) {
-				setLocalStorageItem('lastSavedGoal', JSON.stringify(okr));
-				setLastProgressUpdate(okr);
-			}
+			// if (okr?.expand) {
+			// 	setLocalStorageItem('lastSavedGoal', JSON.stringify(okr));
+			// 	setLastProgressUpdate(okr);
+			// }
 			const respData = resp?.data?.entity;
-			const { employeeId, score, updatedOn } = respData;
+			const { employeeId, score, updatedOn, currentValue, metricId, currencyId } = respData;
 			let newScore = 0;
 			if (respData?.score) {
 				newScore = respData.score < 0 ? 0 : respData.score > 100 ? 100 : respData.score;
@@ -793,6 +823,8 @@ export const OkrListing: React.FC<any> = (props) => {
 						item.krStatusId = Enums.KR_STATUS_ACCEPTED;
 						item.keyProgressTime = Boolean(respData.updatedOn) ? respData.updatedOn : item.keyProgressTime;
 						item.score = newScore;
+						// item.goalStatusId = respData.goalStatusId;
+						// item.okrProgress = 4;
 						item.contributors =
 							item?.contributors && item?.contributors.length > 0
 								? item.contributors.map((member: any) => {
@@ -815,12 +847,16 @@ export const OkrListing: React.FC<any> = (props) => {
 							item.krStatusId = Enums.KR_STATUS_ACCEPTED;
 							keys.keyProgressTime = Boolean(respData.updatedOn) ? respData.updatedOn : keys.keyProgressTime;
 							keys.score = newScore;
+							// item.goalStatusId = respData.goalStatusId;
 							keys.contributors =
 								keys?.contributors && keys?.contributors.length > 0
 									? keys.contributors.map((member: any) => {
 											if (member.employeeId === employeeId) {
 												member.contributorsContribution = score;
 												member.updatedOn = updatedOn;
+												member.currentValue = currentValue;
+												member.metricId = metricId;
+												member.currencyId = currencyId;
 											}
 											return member;
 									  })
@@ -837,22 +873,23 @@ export const OkrListing: React.FC<any> = (props) => {
 				updatedList = updatedKrList.map((item: any) => {
 					if (item.goalObjectiveId === goalData.goalObjectiveId) {
 						item.score = Math.round(progressionScore);
+						let { okrProgress } = getOkrProgressDetails({
+							value: item.score,
+							dueDate: item.dueDate,
+						});
+						item.okrProgress = okrProgress;
 						item.goalProgressTime = Boolean(respData.updatedOn) ? respData.updatedOn : item.goalProgressTime;
 					}
 					return item;
 				});
 			}
 
-			setMyGoalList(updatedList);
+			props.filterMyOkr(updatedList);
 			setShowEditLoader({ status: '', id: 0 });
-			fetchOkr(true);
 
-			if (respData.metricId === 4 && value === 100 && !respData.isAchieved) {
-				/*enqueueSnackbar(t('booleanProgressUpdated'), {
-					variant: 'success',
-					autoHideDuration: 5000,
-				});*/
-			}
+			const data = `empId=${userDetail.employeeId}&cycle=${currentCycleId}&year=${year}`;
+			props.getDashboardProgress(data, true);
+			props.getDeltaScore(data, false);
 		} else {
 			setShowEditLoader({ status: '', id: 0 });
 		}
@@ -1655,9 +1692,14 @@ export const OkrListing: React.FC<any> = (props) => {
 		const id = type === 1 || type === 5 ? okr.goalObjectiveId : keyData.goalKeyId;
 		let goalType = type === 1 || type === 5 ? 1 : 2;
 
+		let module = '';
 		let message = t('deleteConfirmationForAlignment', {
-			type: `${type === 1 ? t('objective') : type === 5 ? t('draft') : t('keyResult')}`,
+			type: `${type === 5 ? t('draft') : t('keyResult')}`,
 		});
+		if (type === 1) {
+			message = t('deleteOkrAlertMessage');
+			module = 'deleteMyObjective';
+		}
 
 		if (goalType === 2) {
 			const findKrLength = okr && okr.myGoalsDetails ? okr.myGoalsDetails?.length : 0;
@@ -1671,6 +1713,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			type: goalType,
 			id,
 			message,
+			module: module,
 		});
 	};
 
@@ -1682,26 +1725,82 @@ export const OkrListing: React.FC<any> = (props) => {
 		const { employeeId } = userDetail;
 		let message = '';
 		if (type === 1) {
-			message = 'Objective';
-
-			if (dataProps.type === 1) {
-				const data = `employeeId=${employeeId}&goalObjectiveId=${id}&goalType=${dataProps.type}`;
-				const response = await props.deleteObjective(data);
-				if (response.data.status === 200) {
-					fetchOkr();
-					showApiMsgs(response?.data?.messageList?.Result, 'success');
-				} else {
-					showApiMsgs(t('deletedMessageFail', { message: `${message}` }), 'error');
-				}
-			} else {
+			if (dataProps.type !== 1) {
 				message = 'Key Result';
 				const data = `goalKeyId=${id}&employeeId=${employeeId}`;
 				const response = await deleteContributor(data);
 				if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
 					showApiMsgs(t('deletedMessage', { message: `${message}` }), 'success');
-					fetchOkr();
+					// fetchOkr();
+
+					// get objetiveId of kr which is being deleted
+					let okr = myGoalList
+						.map((okr: any) => {
+							return {
+								...okr,
+								myGoalsDetails: okr.myGoalsDetails.filter((kr: any) => kr.goalKeyId === id),
+							};
+						})
+						.filter((i: any) => i.myGoalsDetails.length);
+
+					// createing object for okr / kr to extract new scores from
+					let okrObj: any = {};
+					const qstring = `goalObjectiveId=${okr[0].goalObjectiveId}&goalType=1`;
+					props.getObjectiveDetails(qstring).then((res: any) => {
+						if (res.data.entity) {
+							okrObj[res.data.entity.goalObjectiveId] = {
+								objectiveName: res.data.entity.objectiveName,
+								progress: res.data.entity.progress,
+								score: res.data.entity.score,
+								krData: {},
+							};
+							res.data.entity.keyDetails.forEach((kr: any) => {
+								okrObj[res.data.entity.goalObjectiveId].krData[kr.goalKeyId] = kr;
+							});
+
+							// console.log('___final__', okrObj);
+							// update new score in existing data and rerender
+							let updatedOkr = myGoalList.map((okr: any) => {
+								return {
+									...okr,
+									score: okrObj[okr.goalObjectiveId]?.score || okr.score,
+									progress: okrObj[okr.goalObjectiveId]?.progress || okr.progress,
+									myGoalsDetails: okr.myGoalsDetails.filter((kr: any) => {
+										if (okrObj[okr.goalObjectiveId] && okrObj[okr.goalObjectiveId].krData[kr.goalKeyId]) {
+											return {
+												...kr,
+												score: okrObj[okr.goalObjectiveId].krData[kr.goalKeyId]?.score,
+												progress: okrObj[okr.goalObjectiveId].krData[kr.goalKeyId]?.score,
+											};
+										}
+									}),
+								};
+							});
+							setMyGoalList(updatedOkr);
+						} else {
+							// case : when there is only single kr to delete
+							let updatedOkr = myGoalList.filter((okrData: any) => okrData.goalObjectiveId !== okr[0].goalObjectiveId);
+							setMyGoalList(updatedOkr);
+						}
+						const data = `empId=${userDetail.employeeId}&cycle=${currentCycleId}&year=${currentYear}`;
+						props.getDashboardProgress(data, true);
+					});
 				} else if (response && response.data.status === Enums.STATUS_BAD_REQUEST) {
 					showErrorMsgWithObject(response);
+				}
+			}
+		} else if (type === 2) {
+			if (dataProps.type === 1) {
+				message = 'Objective';
+				const data = `employeeId=${employeeId}&goalObjectiveId=${id}&goalType=${dataProps.type}`;
+				const response = await props.deleteObjective(data);
+				if (response.data.status === 200) {
+					// fetchOkr();
+					let updatedOkr = myGoalList.filter((okr: any) => okr.goalObjectiveId !== id);
+					setMyGoalList(updatedOkr);
+					showApiMsgs(response?.data?.messageList?.Result, 'success');
+				} else {
+					showApiMsgs(t('deletedMessageFail', { message: `${message}` }), 'error');
 				}
 			}
 		}
@@ -1936,6 +2035,19 @@ export const OkrListing: React.FC<any> = (props) => {
 		setSaveActionType(type);
 	};
 
+	const showAddGoalFormAndUpdateList = (type: boolean) => {
+		if (tabValue !== 0) {
+			setTabValue(0);
+			setIsTabChanged(true);
+			setLastProgressUpdate({});
+			removeLocalStorageItem('lastSavedGoal');
+			removeLocalStorageItem('teamId');
+			setOpenTeamDetails(null);
+			currentDashboardTab(0);
+		}
+		showAddGoalForm(type);
+	};
+
 	return (
 		<Fragment>
 			{snackbarProps.show && <CommonMessages snackbarProps={snackbarProps} setSnackbarProps={setSnackbarProps} />}
@@ -2050,14 +2162,15 @@ export const OkrListing: React.FC<any> = (props) => {
 						)}
 
 						<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
-						<CreateAlignOkr {...props} showAddGoalForm={showAddGoalForm} panelOpenFrom={HOME} />
+						<CreateAlignOkr {...props} showAddGoalForm={showAddGoalFormAndUpdateList} panelOpenFrom={HOME} />
 					</Box>
 				</Fragment>
 			</Box>
 			{/* )} */}
-			{props.listOkrResult &&
-				props.listOkrResult.myGoalOkrResponses &&
-				props.listOkrResult.myGoalOkrResponses.length > 0 &&
+			{props.dashboardProgressData &&
+				props.dashboardProgressData.hasOwnProperty('avgScore') &&
+				// props.dashboardProgressData.myGoalOkrResponses &&
+				// props.dashboardProgressData.myGoalOkrResponses.length > 0 &&
 				!currentUser &&
 				!showArchiveList &&
 				tabValue === 0 && <Dashboard cardDashboard={cardDashboard} handleCardClick={handleCardClick} {...props} />}

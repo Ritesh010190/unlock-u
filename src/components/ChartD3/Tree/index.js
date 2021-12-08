@@ -962,6 +962,7 @@ class Tree extends React.Component {
 							currentOrg={this.state.currentOrg}
 							closeSlider={this.closeDrawer}
 							openDrawer={this.openDrawer}
+							{...this.props}
 						/>
 					)}
 					{this.state.modalProps.open && (

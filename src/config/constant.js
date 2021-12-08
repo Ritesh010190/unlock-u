@@ -1,3 +1,7 @@
+/* eslint-disable react/react-in-jsx-scope */
+import React from 'react';
+import { DefaultIcon, HayHandIcon } from './svg/CommonSvg';
+
 export const APP_ID = 3;
 export const REQUEST_TYPE_OKR = 1;
 export const REQUEST_TYPE_KR = 2;
@@ -64,12 +68,7 @@ export const labels = {
 	4: 'Exceptional',
 	5: 'Extraordinary',
 };
-/**
- * version2Flag will used to render V2 Components
- * true -> to render V2 components
- * false -> to render V1 components
- */
-export const version2Flag = true;
+
 export const AdUserDomain = '@msdnincsysinc.onmicrosoft.com';
 export const DefaultOrigin = 'https://dev.unlockokr.com';
 export const WithoutHttpDefaultOrigin = 'dev.unlockokr.com';
@@ -78,3 +77,358 @@ export const AZURE_LOGOUTURI =
 	window.location.origin +
 	'/logout';
 export const AZURE_Created_domains = ['msdnincsysinc.onmicrosoft.com', 'unlockokr.online'];
+
+/**
+ * Callouts constant
+ */
+export const defaultCalloutProps = {
+	open: false,
+	text: '',
+	placement: '',
+	classname: '',
+	currentCallout: '',
+	currentCalloutIndex: 0,
+	prev: false,
+	next: false,
+	done: false,
+	tooltipIcon: <DefaultIcon />,
+};
+
+export const calloutsDataForOKR = [
+	{
+		open: true,
+		text: `${'createokrTitleGuidedText'}`,
+		placement: '',
+		classname: '',
+		currentCallout: 'okrTitle',
+		currentCalloutIndex: 0,
+		prev: false,
+		next: true,
+		done: false,
+		tooltipIcon: <DefaultIcon />,
+	},
+	{
+		open: true,
+		text: `${'settingGuidedText'}`,
+		placement: '',
+		classname: '',
+		currentCallout: 'okrSetting',
+		currentCalloutIndex: 1,
+		prev: true,
+		next: true,
+		done: false,
+		tooltipIcon: <DefaultIcon />,
+	},
+	{
+		open: true,
+		text: '',
+		placement: '',
+		classname: 'create-title-guidedtext',
+		currentCallout: 'krTitle',
+		currentCalloutIndex: 2,
+		prev: true,
+		next: true,
+		done: false,
+		tooltipIcon: <DefaultIcon />,
+	},
+	{
+		open: true,
+		text: `${'settingKrGuidedText'}`,
+		placement: '',
+		classname: 'setting-kr-guidedtext',
+		currentCallout: 'krSetting',
+		currentCalloutIndex: 3,
+		prev: true,
+		next: false,
+		done: true,
+		tooltipIcon: <DefaultIcon />,
+	},
+	{
+		open: true,
+		text: `${'okrSettingTooltipText'}`,
+		placement: '',
+		classname: 'okr-tooltip',
+		currentCallout: 'okrSettingTooltip',
+		currentCalloutIndex: 4,
+		prev: false,
+		next: false,
+		done: false,
+		tooltipIcon: <HayHandIcon />,
+	},
+	{
+		open: true,
+		text: `${'okrSettingTooltipText'}`,
+		placement: '',
+		classname: 'okr-tooltip kr-tooltip',
+		currentCallout: 'okrSettingTooltip',
+		currentCalloutIndex: 5,
+		prev: false,
+		next: false,
+		done: false,
+		tooltipIcon: <HayHandIcon />,
+	},
+];
+export const calloutsDataForKeyResult = [
+	{
+		open: true,
+		text: `${'krTeamGuidedText'}`,
+		placement: 'left-start',
+		classname: 'krTeamGuidedText',
+		currentCallout: 'krTeamText',
+		currentCalloutIndex: 0,
+		prev: false,
+		next: true,
+		done: false,
+		tooltipIcon: <DefaultIcon />,
+	},
+	{
+		open: true,
+		text: `${'krTitleGuidedText'}`,
+		placement: 'left-start',
+		classname: '',
+		currentCallout: 'KrTitleText',
+		currentCalloutIndex: 1,
+		prev: true,
+		next: true,
+		done: false,
+		tooltipIcon: <DefaultIcon />,
+	},
+	{
+		open: true,
+		text: `${'krDuedateGuidedText'}`,
+		placement: 'left-start',
+		classname: 'middle-md-10',
+		currentCallout: 'KrDueDate',
+		currentCalloutIndex: 2,
+		prev: true,
+		next: true,
+		done: false,
+		tooltipIcon: <DefaultIcon />,
+	},
+	{
+		open: true,
+		text: `${'measurementGuidedText'}`,
+		placement: 'left-start',
+		classname: 'middle-md',
+		currentCallout: 'Krmeasurement',
+		currentCalloutIndex: 3,
+		prev: true,
+		next: true,
+		done: false,
+		tooltipIcon: <DefaultIcon />,
+	},
+	{
+		open: true,
+		text: `${'krcontributorsGuidedText'}`,
+		placement: 'left-start',
+		classname: '',
+		currentCallout: 'Krcontributors',
+		currentCalloutIndex: 4,
+		prev: true,
+		next: false,
+		done: true,
+		tooltipIcon: <DefaultIcon />,
+	},
+	{
+		open: true,
+		text: `${'letsAssignContributorGuidedText'}`,
+		placement: 'left-start',
+		classname: 'middle-md-10 assignContributorTooltip',
+		currentCallout: '',
+		currentCalloutIndex: 5,
+		prev: false,
+		next: false,
+		done: true,
+		tooltipIcon: <DefaultIcon />,
+	},
+	{
+		open: true,
+		text: `${'assignTargetGuidedText'}`,
+		placement: 'left-start',
+		classname: 'middle-md-10',
+		currentCallout: 'assignTargetTitle',
+		currentCalloutIndex: 6,
+		prev: false,
+		next: true,
+		done: false,
+		tooltipIcon: <DefaultIcon />,
+	},
+	{
+		open: true,
+		text: `${'assignKrTargetGuidedText'}`,
+		placement: 'top-start',
+		classname: 'assignkr-target-guidedtext',
+		currentCallout: 'assignKrTarget',
+		currentCalloutIndex: 7,
+		prev: true,
+		next: true,
+		done: false,
+		tooltipIcon: <DefaultIcon />,
+	},
+	{
+		open: true,
+		text: `${'assignKrDueDateGuidedText'}`,
+		placement: 'top-start',
+		classname: 'assignkr-date-guidedtext',
+		currentCallout: 'assignKrCommonDueDate',
+		currentCalloutIndex: 8,
+		prev: true,
+		next: false,
+		done: true,
+		tooltipIcon: <DefaultIcon />,
+	},
+	{
+		open: true,
+		text: `${'showContributors'}`,
+		placement: 'left-start',
+		classname: 'middle-md-10',
+		currentCallout: 'contributerList',
+		currentCalloutIndex: 9,
+		prev: false,
+		next: false,
+		done: true,
+		tooltipIcon: <DefaultIcon />,
+	},
+	{
+		open: true,
+		text: `${'indvContributors'}`,
+		placement: 'left-start',
+		classname: '',
+		currentCallout: 'indvcontributerList',
+		currentCalloutIndex: 10,
+		prev: false,
+		next: false,
+		done: true,
+		tooltipIcon: <DefaultIcon />,
+	},
+	{
+		open: true,
+		text: `${'letsAssignIndContributorGuidedText'}`,
+		placement: 'left-start',
+		classname: 'middle-md-10 assignContributorTooltip',
+		currentCallout: '',
+		currentCalloutIndex: 11,
+		prev: false,
+		next: false,
+		done: true,
+		tooltipIcon: <DefaultIcon />,
+	},
+];
+
+export const calloutsDataForObjective = [
+	{
+		open: true,
+		text: `${'okrTitleGuidedText'}`,
+		placement: 'left-start',
+		classname: '',
+		currentCallout: 'okrTitle',
+		currentCalloutIndex: 0,
+		prev: false,
+		next: true,
+		done: false,
+		tooltipIcon: <DefaultIcon />,
+	},
+	{
+		open: true,
+		text: `${'desGuidedText'}`,
+		placement: 'left-start',
+		classname: 'desGuided',
+		currentCallout: 'okrDesc',
+		currentCalloutIndex: 1,
+		prev: true,
+		next: true,
+		done: false,
+		tooltipIcon: <DefaultIcon />,
+	},
+	{
+		open: true,
+		text: '',
+		placement: 'left-start',
+		classname: 'middle-md-5',
+		currentCallout: 'OkrTeamORIndividual',
+		currentCalloutIndex: 2,
+		prev: true,
+		next: true,
+		done: false,
+		tooltipIcon: <DefaultIcon />,
+	},
+	{
+		open: true,
+		text: `${'ownerGuidedText'}`,
+		placement: 'left-start',
+		classname: 'middle-md',
+		currentCallout: 'okrOwner',
+		currentCalloutIndex: 3,
+		prev: true,
+		next: true,
+		done: false,
+		tooltipIcon: <DefaultIcon />,
+	},
+	{
+		open: true,
+		text: `${'dateGuidedText'}`,
+		placement: 'left-start',
+		classname: 'middle-md-10',
+		currentCallout: 'okrDate',
+		currentCalloutIndex: 4,
+		prev: true,
+		next: true,
+		done: false,
+		tooltipIcon: <DefaultIcon />,
+	},
+	{
+		open: true,
+		text: `${'virtuaLinkGuidedText'}`,
+		placement: 'left-start',
+		classname: 'middle-md-10',
+		currentCallout: 'virtualLink',
+		currentCalloutIndex: 5,
+		prev: true,
+		next: true,
+		done: false,
+		tooltipIcon: <DefaultIcon />,
+	},
+];
+
+/**
+ * This method adds placeholder based on its index
+ * @param key Number
+ */
+export const getPlaceHolderText = (key, isFirstTimeUser) => {
+	//Checking if first time user
+	if (isFirstTimeUser) {
+		switch (key) {
+			case 0:
+				return 'letsAddFirstKR';
+			case 1:
+				return 'letsAddAnotherKR';
+			case 2:
+				return 'wantAddAnother';
+			case 3:
+				return 'addFourthKey';
+			case 4:
+				return 'addFifthKey';
+			case 5:
+				return 'specialObjectiveKey';
+			default:
+				return 'specialObjectiveKey';
+		}
+	} else {
+		switch (key) {
+			case 0:
+				return 'addKeyRes';
+			case 1:
+				return 'AddAnotherKeyRes';
+			case 2:
+				return 'wantAddAnother';
+			case 3:
+				return 'addFourthKey';
+			case 4:
+				return 'addFifthKey';
+			case 5:
+				return 'specialObjectiveKey';
+			default:
+				return 'specialObjectiveKey';
+		}
+	}
+};

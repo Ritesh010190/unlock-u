@@ -1,11 +1,10 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { Box, FormLabel, ButtonGroup, Typography, TextField, FormControl } from '@material-ui/core';
+import { Box, FormLabel, Typography, TextField, FormControl } from '@material-ui/core';
 import { OKRButton } from '../OKRButton';
 import { useTranslation } from 'react-i18next';
 import { AddIconSvg, EditIcon } from '../../../config/svg/CommonSvg';
-import { formatDate, getCurrencyIcon, getFullName, getUserDetails } from '../../../config/utils';
+import { formatDate, getCurrencyIcon, getFullName } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
-import { SearchUserPopover } from '../../V2/Goals/SearchUserPopover';
 import { AddEditContributorDetail } from '../../V2/Goals/TeamsKr/AddEditContributorDetail';
 import { ManageContributorList } from '../../V2/Goals/TeamsKr/ManageContributorList';
 import { getLocalStorageItem } from '../../../services/StorageService';
@@ -23,7 +22,6 @@ export const AssignContributors: React.FC<any> = (props) => {
 		okr,
 		okrMasterData,
 		durationCycleDetail,
-		currentUser,
 		keyAttribute, //startDate, dueDate, keyDescription, teamId, contributors, currencyId, startValue, targetValue, goalKeyId, metricId
 		objectiveDetail, //objectiveName
 		year,
@@ -36,11 +34,6 @@ export const AssignContributors: React.FC<any> = (props) => {
 		updateKeyAttrDetail,
 		setIsContributorUpdated,
 		deleteContributor,
-		isNoUnitOrBoolean,
-		isBoolean,
-		isStartValueUpdated,
-		isTargetValueUpdated,
-		showAttributeDrawer,
 		contributorDetails,
 		setContributorDetails,
 		checkAlignStatus,
@@ -241,6 +234,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 			imagePath: childData.imagePath,
 			organisationId: orgData.organisationId,
 			isExternal: true,
+			isAlreadyAligned: childData.isAlreadyAligned,
 		};
 	};
 
@@ -388,7 +382,9 @@ export const AssignContributors: React.FC<any> = (props) => {
 						teamObj.expanded = true;
 					}
 					if (childData.isAlreadyAligned === true) {
-						selVal.push(childKey);
+						if (selVal.indexOf(childKey) === -1) {
+							selVal.push(childKey);
+						}
 						disabledNodesList.push(childKey);
 					}
 					if (nodesData[childKey]) {
@@ -840,11 +836,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 							className={`add-btn2 ${addContributorOpen === true || showTeamsOkr === true ? 'no-pointer' : ''}`}
 							icon={<AddIconSvg />}
 							color='primary'
-							title={
-								!getLocalStorageItem('showCallouts') || getLocalStorageItem('hideCallouts')
-									? t('AddMoreContributors')
-									: ''
-							}
+							title={!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? t('AddMoreContributors') : ''}
 							handleClick={onHandleAddUserClick}
 							disabled={false}
 						/>

@@ -142,7 +142,15 @@ export const TeamsOkr: React.FC<any> = (props) => {
 																nodeClicked(item);
 															}}
 														>
-															<UserInfo userInfo={item} chartProps={props} />
+															{item.membersCount === undefined || parseInt(item.membersCount) === 0 ? (
+																<Tooltip arrow title={t('teamsZeroMember')}>
+																	<Box>
+																		<UserInfo userInfo={item} chartProps={props} />
+																	</Box>
+																</Tooltip>
+															) : (
+																<UserInfo userInfo={item} chartProps={props} />
+															)}
 														</Box>
 													)}
 												</Fragment>
@@ -161,7 +169,15 @@ export const TeamsOkr: React.FC<any> = (props) => {
 																		nodeClicked(item);
 																	}}
 																>
-																	<UserInfo userInfo={item} chartProps={props} />
+																	{item.membersCount === undefined || parseInt(item.membersCount) === 0 ? (
+																		<Tooltip arrow title={t('teamsZeroMember')}>
+																			<Box>
+																				<UserInfo userInfo={item} chartProps={props} />
+																			</Box>
+																		</Tooltip>
+																	) : (
+																		<UserInfo userInfo={item} chartProps={props} />
+																	)}
 																</Box>
 															)}
 														</Fragment>
@@ -240,12 +256,12 @@ export const TeamsOkr: React.FC<any> = (props) => {
 									<Box className='contributor-info'>
 										<ListItemText className='contributor-name' primary={`${element.fullname}`} />
 										<Typography variant='body2'>
-											{element.teamMembersCount !== undefined ? (
+											{element.teamMembersCount !== undefined && element.teamMembersCount !== 0 ? (
 												<span className='secondary-text-span'>{element.teamMembersCount} Members</span>
-											) : element.membersCount !== undefined ? (
+											) : element.membersCount !== undefined && element.membersCount !== 0 ? (
 												<span className='secondary-text-span'>{element.membersCount} Members</span>
 											) : (
-												''
+												<span className='secondary-text-span'>No Member</span>
 											)}
 										</Typography>
 									</Box>
@@ -259,13 +275,7 @@ export const TeamsOkr: React.FC<any> = (props) => {
 											{editEnabled && selectedTeams.length > 0 ? (
 												<Tooltip
 													arrow
-													title={
-														!getLocalStorageItem('showCallouts') ||
-														getLocalStorageItem('hideCallouts') ||
-														anchorElCallouts === null
-															? 'Edit'
-															: ''
-													}
+													title={!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? 'Edit' : ''}
 												>
 													<span className='edit-tree' onClick={callTreeNodes}>
 														<EditTreeIcon />
@@ -330,10 +340,10 @@ export const UserInfo = (props: any) => {
 					) : (
 						''
 					)}
-					{kr.membersCount !== undefined ? (
+					{kr.membersCount !== undefined && kr.membersCount !== 0 ? (
 						<span className='secondary-text-span'>{kr.membersCount} Member(s)</span>
 					) : (
-						''
+						<span className='secondary-text-span'>No Member</span>
 					)}
 				</Typography>
 				{kr.secondaryText && (

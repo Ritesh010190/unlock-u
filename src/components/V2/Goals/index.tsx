@@ -73,6 +73,7 @@ export const Goals: React.FC<any> = (props) => {
 	const userDetail: any = getUserDetails();
 	const currentUser: any = getCurrentUserDetails();
 	const { employeeId }: any = getUserDetails();
+	const [tabZeroOnTeamCreateObjecive, setTabZeroOnTeamCreateObjecive] = useState<Boolean>(false);
 
 	const keyDetailObject = {
 		id: createUUID(),
@@ -136,12 +137,8 @@ export const Goals: React.FC<any> = (props) => {
 		}
 
 		removeLocalStorageItem('showCallouts');
-		removeLocalStorageItem('hideCallouts');
 		props.updateCalloutPanel('');
-		// props.updateOnboardingCount({
-		// 	skipCount: 0,
-		// 	readyCount: 0,
-		// });
+
 		if (getCycle.cycleId && getCycle.year) {
 			if (getCycle.cycleId === cycleId && props.listOkrSuccess === '') {
 				props.getOnboardingCount();
@@ -154,6 +151,11 @@ export const Goals: React.FC<any> = (props) => {
 			props.getOkrMasterData();
 			props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
 			fetchOkr(true);
+		}
+
+		if (userDetail.employeeId && cycleId && year) {
+			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${year}`;
+			props.getDashboardProgress(data);
 		}
 
 		return () => {
@@ -238,11 +240,6 @@ export const Goals: React.FC<any> = (props) => {
 					setOpenDialog(false);
 				}, 3000);
 			}
-		} else if (props.listOkrSuccess === 'error') {
-			// enqueueSnackbar(t('internalServerError'), {
-			// 	variant: 'error',
-			// 	autoHideDuration: 3000,
-			// });
 		}
 		return () => clearTimeout();
 		// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -383,6 +380,13 @@ export const Goals: React.FC<any> = (props) => {
 		setFormSubmit(false);
 		setGoalDetail({});
 		setShowAddGoal(show);
+	};
+
+	const showAddGoalFormAndUpdateList = (show: boolean) => {
+		setFormSubmit(false);
+		setGoalDetail({});
+		setShowAddGoal(show);
+		setTabZeroOnTeamCreateObjecive(true);
 	};
 
 	const getUpdatedMainList = (objectiveData: any, objective: any, isExpand: boolean) => {
@@ -653,13 +657,8 @@ export const Goals: React.FC<any> = (props) => {
 		setLocalStorageItem('maxGoalObjectiveId', maxGoalObjectiveId);
 		/**---Max Id ------------ */
 		setFormSubmit(true);
-		const { metricMasters } = okrMasterData || [];
-		const noUnit = metricMasters?.find((item: any) => item.isDefault);
 		const updatedGoalDetail = objectiveDetail.myGoalsDetails.map((item: any) => {
 			item.keyDescription = item?.keyDescription?.trim();
-			if (item.metricId === 0) {
-				//item.metricId = noUnit?.metricId; // Fix Here for default Id
-			}
 			setGoalStatusId(type, item);
 			item.goalStatusId = objectiveDetail?.goalStatusId || item.goalStatusId;
 			item.contributors = objectiveDetail?.isPrivate
@@ -676,6 +675,7 @@ export const Goals: React.FC<any> = (props) => {
 		let data = {
 			...objectiveDetail,
 			objectiveName: objectiveDetail?.objectiveName.trim(),
+			endDate: objectiveDetail?.endDate ? objectiveDetail?.endDate : objectiveDetail?.dueDate,
 			myGoalsDetails: filterData,
 			isSavedAsDraft: type === 3 ? true : false,
 		};
@@ -711,7 +711,7 @@ export const Goals: React.FC<any> = (props) => {
 							? response.data.messageList.Result
 							: t('successMessageForOkrCreation'),
 						{
-							variant: 'success',
+							variant: type === Enums.THREE ? 'info' : 'success',
 							autoHideDuration: 3000,
 						}
 					);
@@ -787,9 +787,13 @@ export const Goals: React.FC<any> = (props) => {
 	};
 
 	useEffect(() => {
+		filterMyOkr(originalGoalList);
+	}, [cardDashboard, originalGoalList]);
+
+	const filterMyOkr = (myOkrs: any) => {
 		let isFilter = 0;
 		if (Object.keys(cardDashboard).length) {
-			const filteredArray = originalGoalList.filter((item: any) => {
+			const filteredArray = myOkrs.filter((item: any) => {
 				const filterObj = cardDashboard;
 				for (const property in filterObj) {
 					isFilter += filterObj[property] ? 1 : 0;
@@ -798,9 +802,9 @@ export const Goals: React.FC<any> = (props) => {
 					}
 				}
 			});
-			setMyGoalList(isFilter === 0 ? originalGoalList : filteredArray);
+			setMyGoalList(isFilter === 0 ? myOkrs : filteredArray);
 		}
-	}, [cardDashboard, originalGoalList]);
+	};
 
 	return (
 		<Fragment>
@@ -825,9 +829,10 @@ export const Goals: React.FC<any> = (props) => {
 					</DialogContent>
 				</Dialog>
 			)}
+
 			<PageHeader
 				{...props}
-				showAddGoalForm={showAddGoalForm}
+				showAddGoalForm={showAddGoalFormAndUpdateList}
 				showAddGoal={showAddGoal}
 				t={t}
 				scrollTo={scrollTo}
@@ -836,18 +841,6 @@ export const Goals: React.FC<any> = (props) => {
 				showArchiveList={showArchiveList}
 			/>
 			<Box className={`wrapper-container ${showAddGoal ? 'create-form-display' : ''}`} id='wrap-container'>
-				{/* {props.listOkrResult &&
-					props.listOkrResult.myGoalOkrResponses &&
-					props.listOkrResult.myGoalOkrResponses.length > 0 &&
-					!currentUser && (
-						<Dashboard
-							{...props}
-							listOkrResult={dashboardDetails}
-							listOkrStatusResult={props.listOkrStatusResult}
-							updateCheckedOption={updateCheckedOption}
-						/>
-					)} */}
-
 				<Box className='my-goals-area' id='myObjective'>
 					<OkrListing
 						{...props}
@@ -892,6 +885,9 @@ export const Goals: React.FC<any> = (props) => {
 						handleCardClick={handleCardClick}
 						cardDashboard={cardDashboard}
 						setCardDashboard={setCardDashboard}
+						filterMyOkr={filterMyOkr}
+						tabZeroOnTeamCreateObjecive={tabZeroOnTeamCreateObjecive}
+						setTabZeroOnTeamCreateObjecive={setTabZeroOnTeamCreateObjecive}
 					/>
 				</Box>
 			</Box>

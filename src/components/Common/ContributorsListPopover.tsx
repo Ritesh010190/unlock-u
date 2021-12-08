@@ -80,6 +80,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 		popoverNoModifiers,
 		actionLevel,
 	} = props;
+
 	const handleClose = () => {
 		setOpen(false);
 		setAnchorEl(null);
@@ -99,23 +100,54 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 			value: kr.contributorsContribution,
 			dueDate: kr.dueDate,
 		});
+		const { okrProgress } = getOkrProgressDetails({
+			value: kr.contributorsContribution,
+			dueDate: kr.dueDate,
+		});
+		const currencyClass = kr.currencyId === 1 ? 'dollarCurrency' : '';
+		const krUpdate = props.showTarget ? kr.updatedOn && kr.contributorsContribution !== 0 : kr.updatedOn;
 		return (
 			<Box className='contributordetails-right'>
-				{kr.updatedOn ? (
-					<Fragment>
-						<Typography variant='body2' style={{ color }}>
-							{`${kr.contributorsContribution}%`}
-						</Typography>
-						<Typography variant='body2'>{getTime(kr.updatedOn)}</Typography>
-					</Fragment>
-				) : kr.contributorsContribution === 0 ? (
-					<Fragment>
-						<Typography variant='body2' style={{ color }}>
-							{`${kr.contributorsContribution}%`}
-						</Typography>
-						<Typography variant='body2'>Not Started</Typography>
-					</Fragment>
-				) : null}
+				{props.showTarget && kr.krStatusId === Enums.KR_STATUS_PENDING ? (
+					<Typography variant='body2' className='pending-text'>
+						{`${kr.krStatusName}`}
+					</Typography>
+				) : props.showTarget && kr.krStatusId === Enums.KR_STATUS_DECLINED ? (
+					<Typography variant='body2' className='declined-text'>
+						{`${kr.krStatusName}`}
+					</Typography>
+				) : (
+					<>
+						{krUpdate ? (
+							<Fragment>
+								<Typography variant='body2' style={{ color }} className={okrProgress + ' ' + currencyClass}>
+									{`${
+										props.showTarget && kr.metricId === Enums.FOUR ? t('achieved') : kr.contributorsContribution + '%'
+									}`}
+									{(props.showTarget && kr.metricId === Enums.ONE) ||
+									(props.showTarget && kr.metricId === Enums.TWO) ||
+									(props.showTarget && kr.metricId === Enums.THREE)
+										? getKrContributionValueFormated(kr.currentValue, kr.metricId, kr.currencyId)
+										: ''}
+								</Typography>
+								<Typography variant='body2'>{getTime(kr.updatedOn)}</Typography>
+							</Fragment>
+						) : kr.contributorsContribution === 0 ? (
+							<Fragment>
+								<Typography variant='body2' style={{ color }} className={props.showTarget ? 'notstarted-color' : ''}>
+									{`${
+										props.showTarget && kr.metricId === Enums.FOUR
+											? t('notAchieved')
+											: props.showTarget && kr.metricId === Enums.FIVE
+											? t('noUnits')
+											: kr.contributorsContribution + '%'
+									}`}
+								</Typography>
+								<Typography variant='body2'>{t('MyGoalPdfNotStarted')}</Typography>
+							</Fragment>
+						) : null}
+					</>
+				)}
 			</Box>
 		);
 	};
@@ -142,6 +174,18 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 				{metricId !== Enums.ONE ? getSignByType(metricId, currencyId, props.okrMasterData) : ''}
 				{metricId === Enums.FIVE ? 'No Unit' : metricId === Enums.FOUR ? 'Yes/No' : abbreviateNumber(targetValue)}
 				{metricId === Enums.ONE ? getSignByType(metricId, currencyId, props.okrMasterData) : ''}
+			</>
+		);
+	};
+	const getKrContributionValueFormated = (currentValue: any, metricId: any, currencyId: any) => {
+		return (
+			<>
+				{' '}
+				({metricId !== Enums.ONE ? getSignByType(metricId, currencyId, props.okrMasterData) : ''}
+				{metricId === Enums.ONE || metricId === Enums.TWO || metricId === Enums.THREE
+					? abbreviateNumber(currentValue)
+					: ''}
+				{metricId === Enums.ONE ? getSignByType(metricId, currencyId, props.okrMasterData) : ''})
 			</>
 		);
 	};
@@ -264,13 +308,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 													src={loginUserAvatar.imagePath || loginUserAvatar.image}
 												/>
 											) : (
-												<Avatar
-													className='avatar-default'
-													style={{
-														backgroundColor: getRandomBackgroundColor(loginUserAvatar.backGroundColorCode),
-														color: getRandomColor(loginUserAvatar.colorCode),
-													}}
-												>
+												<Avatar className='avatar-default'>
 													{getUserName({
 														firstName: loginUserAvatar.firstName || '',
 														lastName: loginUserAvatar.lastName || '',
@@ -344,7 +382,13 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 											</Typography>
 										</Box>
 									)}
-									{getScoreDetails(loginUserAvatar)}
+									{props.showTarget && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
+										<Box className='contributordetails-right'>
+											<Typography variant='body2'>{t('notSubmitted')}</Typography>
+										</Box>
+									) : (
+										getScoreDetails(loginUserAvatar)
+									)}
 								</MenuItem>
 							)}
 							{contributorDetails ? (
@@ -436,7 +480,13 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 														</Typography>
 													</Box>
 												)}
-												{props.viewType !== 'okrList' && hideScore !== true && getScoreDetails(item)}
+												{props.showTarget && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
+													<Box className='contributordetails-right'>
+														<Typography variant='body2'>{t('notSubmitted')}</Typography>
+													</Box>
+												) : (
+													props.viewType !== 'okrList' && hideScore !== true && getScoreDetails(item)
+												)}
 											</MenuItem>
 										)
 								)

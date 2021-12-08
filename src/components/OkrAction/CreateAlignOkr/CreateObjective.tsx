@@ -309,7 +309,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 		let goalNew = objectiveDetail;
 		if (isPopup === true) {
 			goalNew = goalDetail.okr;
-			if (goalNew.goalTypeId === 1 && goalPrev.teamOkrRequests && goalPrev.teamOkrRequests.length > 0) {
+			if (goalNew.goalTypeId === 1 && goalNew.teamOkrRequests && goalNew.teamOkrRequests.length > 0) {
 				goalNew.teamOkrRequests[0].id = goalNew.teamOkrRequests[0].teamId;
 			}
 		}
@@ -348,13 +348,6 @@ export const CreateObjective: React.FC<any> = (props) => {
 			goalNew.teamOkrRequests !== undefined
 		) {
 			isUpdated = !isTeamArraySame(goalPrev, goalNew);
-		}
-		if (
-			(isUpdated || isUpdated === undefined) &&
-			!isPopup &&
-			(goalPrev.goalTypeId === 2 || (goalPrev.goalTypeId === undefined && goalNew.goalTypeId === 2))
-		) {
-			isUpdated = true;
 		}
 		return !isUpdated;
 	};
@@ -547,6 +540,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 						setGaolAttrDateError(defaultGaolDateError);
 						setOpenDrawer(false);
 						setGoalsAttribute({});
+						props.updateCalloutPanel && props.updateCalloutPanel('createOkr');
 					}
 				}
 			}
@@ -564,6 +558,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 			} else {
 				setGoalsAttribute({});
 				setOpenDrawer(false);
+				props.updateCalloutPanel && props.updateCalloutPanel('createOkr');
 			}
 		}
 	};
@@ -579,7 +574,6 @@ export const CreateObjective: React.FC<any> = (props) => {
 				details: { id: '' },
 			});
 			removeLocalStorageItem('showCallouts');
-			removeLocalStorageItem('hideCallouts');
 			props.updateCalloutPanel('');
 		} else if (type === 'delete') {
 			setModalProps({
@@ -594,7 +588,6 @@ export const CreateObjective: React.FC<any> = (props) => {
 			Boolean(isGoalCreated) && fetchOkr(true);
 			setIsGoalCreated(false);
 			removeLocalStorageItem('showCallouts');
-			removeLocalStorageItem('hideCallouts');
 			props.updateCalloutPanel('');
 		}
 		setIsTabChanged(false);
@@ -608,6 +601,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 				setIsSaveDisabled(true);
 				setOpenDrawer(false);
 				setGoalsAttribute({});
+				props.updateCalloutPanel && props.updateCalloutPanel('createOkr');
 			} else if (modalProps.type === 'Goal') {
 				if (autoSaveData) {
 					const { myGoalsDetails } = objectiveDetail;
@@ -629,7 +623,6 @@ export const CreateObjective: React.FC<any> = (props) => {
 					handleSaveObjective(event, 3); // Save as Draft
 				}
 				removeLocalStorageItem('showCallouts');
-				removeLocalStorageItem('hideCallouts');
 				props.updateCalloutPanel('');
 			}
 		} else if (type === 2) {
@@ -783,7 +776,6 @@ export const CreateObjective: React.FC<any> = (props) => {
 			if (response === 'success') {
 				if (type !== 4) {
 					removeLocalStorageItem('showCallouts');
-					removeLocalStorageItem('hideCallouts');
 					props.updateCalloutPanel('');
 				}
 

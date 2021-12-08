@@ -1,4 +1,4 @@
-import React, { Fragment, useState, useCallback, useEffect } from 'react';
+import React, { Fragment, useState, useEffect } from 'react';
 import { Box } from '@material-ui/core';
 import { ContributorList } from './../TeamsKr/ContributorList';
 import AlertDialog from '../../../Common/Dialog';
@@ -6,9 +6,7 @@ import { IndividualKrMembersList } from './IndividualKrMembersList';
 
 export const IndividualKr: React.FC<any> = (props) => {
 	const {
-		treeNodesData,
 		open,
-		teamsLoading,
 		t,
 		setOpen,
 		keyAttribute,
@@ -18,10 +16,8 @@ export const IndividualKr: React.FC<any> = (props) => {
 		setSelectedValues,
 		onSaveIndividualContributorsDetailClick,
 		completeOrgData,
-		setTreeNodesData,
 		selectedValues,
 		selectedMetricDetail,
-		getCurrencyIcon,
 		keyData,
 		setCompleteOrgData,
 		dueCycle,
@@ -176,7 +172,6 @@ export const IndividualKr: React.FC<any> = (props) => {
 		});
 		setSelectedUsersData(selectedTeamsData);
 	};
-
 	const handleCancel = () => {
 		setAnchorElCallouts && setAnchorElCallouts(null);
 		setCallOut && setCallOut(initialCallout);

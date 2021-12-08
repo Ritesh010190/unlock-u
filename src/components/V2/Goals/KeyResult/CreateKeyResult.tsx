@@ -60,6 +60,7 @@ interface CreateKeyResultProps {
 	setParentKeyAttribute?: (item: any) => void;
 	onboardingCount?: any;
 	setCallOut?: (item: any) => void;
+	anchorElCallouts?: any;
 	setAnchorElCallouts?: (item: any) => void;
 	initialCallout?: any;
 	calloutsData?: any;
@@ -93,6 +94,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		quarterSymbol,
 		setIsDataSaved,
 		setCallOut,
+		anchorElCallouts,
 		setAnchorElCallouts,
 		initialCallout,
 		showKrCallouts,
@@ -307,6 +309,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 				} else {
 					if (validateAddKRForm(keyAttribute)) {
 						setSnackbarProps({ show: true, message: t('krAddedSuccessMsg'), variant: 'success' });
+						props.updateCalloutPanel && props.updateCalloutPanel('createOkr');
 						if (showAttributeDrawer && actionType === 'addNewKr') {
 							setGoalDetail({ ...goalDetail, kr: { ...goalDetail.kr, ...keyAttribute }, saved: true });
 							setKRAttrDateError(defaultKRDateError);
@@ -332,6 +335,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 				setOpenDrawer(false);
 				setShowKr(false);
 				setGoalDetail({});
+				props.updateCalloutPanel && props.updateCalloutPanel('createOkr');
 			}
 		}
 	};
@@ -345,6 +349,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 				setKeyAttribute({});
 				setShowKr(false);
 				setGoalDetail({});
+				props.updateCalloutPanel && props.updateCalloutPanel('createOkr');
 			}
 		}
 		setModalProps({ open: false, type: '', message: '', module: '' });
@@ -538,11 +543,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 															durationCycleDetail={durationCycleDetail}
 															handleEndOfMonthDateSelection={handleKREndOfMonthDateSelection}
 															module='add-key'
-															type={
-																!getLocalStorageItem('showCallouts') || getLocalStorageItem('hideCallouts')
-																	? 'createKr'
-																	: ''
-															}
+															type={!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? 'createKr' : ''}
 														/>
 													) : (
 														getMonthDate(keyData.dueDate)
@@ -598,15 +599,10 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 
 												setCallOut && setCallOut(initialCallout);
 												handleDrawerOpen(e);
-												removeLocalStorageItem('hideCallouts');
 											}}
 											icon={<SettingsIcon />}
 											text={t('attributesLabel')}
-											title={
-												!getLocalStorageItem('showCallouts') || getLocalStorageItem('hideCallouts')
-													? t('krHoverText')
-													: ''
-											}
+											title={!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? t('krHoverText') : ''}
 											handleOver={(e) => {
 												if (!getLocalStorageItem('showCallouts')) {
 													setCallOut && setCallOut(initialCallout);
@@ -620,9 +616,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 											icon={<DeleteIcon />}
 											text={t('delete')}
 											title={
-												!getLocalStorageItem('showCallouts') || getLocalStorageItem('hideCallouts')
-													? t('deleteKeyResult')
-													: ''
+												!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? t('deleteKeyResult') : ''
 											}
 										/>
 										{/* <OKRButton className='add-notes-btn' icon={<AddNotesIcon />} /> */}
