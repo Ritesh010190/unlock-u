@@ -95,7 +95,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	const [finalSubmitted, setFinalSubmitted] = useState<boolean>(false);
 
 	useEffect(() => {
-		if (highlightTeamsOkrId) {
+		if (props.teamsOkrProgressStatus === 'success') {
 			setTimeout(() => {
 				const element = document.getElementById(`myGoal${highlightTeamsOkrId}`);
 
@@ -104,7 +104,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				}
 			}, 1000);
 		}
-	}, [highlightTeamsOkrId]);
+	}, [highlightTeamsOkrId, props.teamsOkrProgressStatus]);
 
 	useEffect(() => {
 		const { saved } = goalDetail;
