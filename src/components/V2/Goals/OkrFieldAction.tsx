@@ -21,6 +21,7 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 	const keyData = type === 2 ? kr : okr;
 	const id = type === 1 ? okr.goalObjectiveId : keyData.goalKeyId;
 
+	// commented for now as YW suggested to open Drawer Fast
 	const [apiCallWip, setApiCallWip] = useState(false);
 	const callAPIForOkr = (e: any) => {
 		if (type === 1) {
@@ -94,8 +95,9 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 							props.updateCalloutPanel('');
 
 							// Call API
-							setApiCallWip(true);
-							callAPIForOkr(e);
+							//setApiCallWip(true);
+							//callAPIForOkr(e);
+							showGoalAndKrAttribute(e, okr, kr, type);
 							removeLocalStorageItem('showCallouts');
 						}
 					}}

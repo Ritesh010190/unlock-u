@@ -68,12 +68,7 @@ export const labels = {
 	4: 'Exceptional',
 	5: 'Extraordinary',
 };
-/**
- * version2Flag will used to render V2 Components
- * true -> to render V2 components
- * false -> to render V1 components
- */
-export const version2Flag = true;
+
 export const AdUserDomain = '@msdnincsysinc.onmicrosoft.com';
 export const DefaultOrigin = 'https://dev.unlockokr.com';
 export const WithoutHttpDefaultOrigin = 'dev.unlockokr.com';
