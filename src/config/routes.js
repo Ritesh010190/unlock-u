@@ -5,6 +5,7 @@ import SignIn from '../containers/Guest/SignIn';
 import ForgotPassword from '../containers/Guest/ForgotPassword';
 import MyGoal from '../containers/MyGoal';
 import Header from '../containers/Header';
+import AdminHeader from '../containers/AdminHeader';
 import Dashboard from '../containers/Dashboard';
 import AlignmentMap from '../containers/AlignmentMap';
 import PeopleMap from '../containers/PeopleMap';
@@ -59,21 +60,21 @@ export default function AppRoutes(props) {
 	useEffect(() => {
 		GApageView(window.location.pathname + window.location.search);
 	}, [location.pathname]);
-	const switchUser = (e, type) => {
+	const switchUser = (e, type, url) => {
 		e.preventDefault();
 		removeLocalStorageItem('currentUser');
+		store.dispatch(resetOkr());
+
 		if (type === 'admin') {
 			setLocalStorageItem('LoginAs', 'admin');
 			setLoginAs('admin');
-			history.push(ORGANIZATIONS);
-
-			store.dispatch(resetOkr());
-			store.dispatch(updateRoute(ORGANIZATIONS));
+			history.push(url);
+			store.dispatch(updateRoute(url));
 		} else if (type === 'user') {
 			setLocalStorageItem('LoginAs', 'user');
 			setLoginAs('user');
-			store.dispatch(updateRoute(HOME));
-			history.push(HOME);
+			store.dispatch(updateRoute(url));
+			history.push(url);
 		}
 	};
 
@@ -291,20 +292,25 @@ export default function AppRoutes(props) {
 		}
 
 		checkForAuthorization(url);
+
+		const userTypeLogin = getLocalStorageItem('LoginAs');
 		return (
 			<Fragment>
-				<div
-					className={
-						getLocalStorageItem('LoginAs') === 'admin'
-							? `${url}-wrapper admin-wrapper wrapper`
-							: `${url}-wrapper user-wrapper wrapper`
-					}
-				>
-					<Header {...props} switchUser={switchUser} loginAs={loginAs} />
-					<main role='main' className={url === 'people-view' ? 'people-main-wrapper' : 'main-wrapper'}>
-						{props.children}
-					</main>
-				</div>
+				{userTypeLogin === 'admin' ? (
+					<div className={`${url}-wrapper admin-wrapper wrapper`}>
+						<AdminHeader {...props} switchUser={switchUser} loginAs={loginAs} />
+						<main role='main' className={url === 'people-view' ? 'people-main-wrapper' : 'main-wrapper'}>
+							{props.children}
+						</main>
+					</div>
+				) : (
+					<div className={`${url}-wrapper user-wrapper wrapper`}>
+						<Header {...props} switchUser={switchUser} loginAs={loginAs} />
+						<main role='main' className={url === 'people-view' ? 'people-main-wrapper' : 'main-wrapper'}>
+							{props.children}
+						</main>
+					</div>
+				)}
 			</Fragment>
 		);
 	};

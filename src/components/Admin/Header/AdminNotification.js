@@ -15,20 +15,19 @@ import {
 	ListItem,
 	Avatar,
 } from '@material-ui/core';
-import { RightArrowIcon } from '../../config/svg/ArrowSvg';
-import { DeleteIcon } from '../../config/svg/CommonSvg';
-import { NotificationIcon } from '../../config/svg/HeaderActionSvg';
-import { getTime, getUserName } from '../../config/utils';
-import AlertDialog from '../Common/Dialog';
-import { getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
+import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
+import { DeleteIcon } from '../../../config/svg/CommonSvg';
+import { NotificationIcon } from '../../../config/svg/HeaderActionSvg';
+import { getTime, getUserName } from '../../../config/utils';
+import AlertDialog from '../../Common/Dialog';
+import { getLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
 import { useSnackbar } from 'notistack';
-import Feedback from '../Feedback';
-import { ORGANIZATIONS } from '../../config/app-url';
+import { ORGANIZATIONS } from '../../../config/app-url';
 import { useHistory } from 'react-router-dom';
-import { AnimatedIcon } from '../Common/AnimatedIcon';
-import NotificationImage from '../../images/notification.svg';
-import { Enums } from '../../config/enums';
-import LinearLoader from '../Common/Loader';
+import { AnimatedIcon } from '../../Common/AnimatedIcon';
+import NotificationImage from '../../../images/notification.svg';
+import { Enums } from '../../../config/enums';
+import LinearLoader from '../../Common/Loader';
 
 function NotificationTabPanel(props) {
 	const { children, value, index, ...other } = props;
@@ -66,9 +65,6 @@ export default function AdminNotification(props) {
 	const [value, setValue] = useState(0);
 	const [modalOpen, setModalOpen] = useState(false);
 	const [notificationId, setNotificationId] = useState(0);
-	const [feedbackRedirection, setFeedbackRedirection] = useState(false);
-	const [feedbackData, setFeedbackData] = useState();
-	const [feedbackType, setFeedbackType] = useState(0);
 	const [notificationBy, setNotificationBy] = useState(0);
 	const { t } = useTranslation();
 	const { deleteNotificationSuccess, resetNotification } = props;
@@ -173,9 +169,6 @@ export default function AdminNotification(props) {
 			fetchAdminNotifications(0);
 		}
 		setNotificationId(0);
-		setFeedbackRedirection(false);
-		setFeedbackData({});
-		setFeedbackType(0);
 		setNotificationBy(0);
 		setOpenNotification(true);
 	};
@@ -215,10 +208,7 @@ export default function AdminNotification(props) {
 	};
 
 	const resetNotificationData = () => {
-		setFeedbackRedirection(false);
-		setFeedbackData({});
 		setNotificationBy(0);
-		setFeedbackType(0);
 	};
 
 	/** read single notification */
@@ -470,21 +460,6 @@ export default function AdminNotification(props) {
 					/>
 				)}
 			</Drawer>
-			{feedbackRedirection && (
-				<Feedback
-					objId={0}
-					objective={feedbackData ? feedbackData.entity : {}}
-					feedbackDetailId={feedbackData ? feedbackData.feedbackDetailId : 0}
-					feedbackRequestId={feedbackData ? feedbackData.feedbackRequestId : 0}
-					{...props}
-					userDetail={userDetail}
-					feedbackRedirection={feedbackRedirection}
-					showGiveFeedback={feedbackType}
-					notificationBy={notificationBy}
-					resetNotificationData={resetNotificationData}
-					setFeedback={() => {}}
-				/>
-			)}
 		</div>
 	);
 }
