@@ -1,5 +1,131 @@
 @import url('https://fonts.googleapis.com/css?family=Lato');
+@import '../styles/reset.scss';
 @import '../styles/globalVariable.scss';
 @import '../styles/tabs.scss';
 
-//matrial overwrite css
+.main-wrapper {
+	max-width: 98%;
+	min-height: calc(100vh + 3em);
+	margin: 0 auto;
+	padding: $headerHeight 0 3em;
+	position: relative;
+	z-index: 1;
+}
+
+/*matrial overwrite css*/
+body {
+	background: $backgroundColor2;
+	font-weight: $fontWeightReg;
+    line-height: $lineHeightH4;
+    .MuiAvatar-colorDefault {
+        background: $backgroundColor4;
+        color: $color6;
+        font-size: $textSize3;
+    }
+
+}
+/* loader styling */
+.MuiLinearProgress-colorPrimary {
+	background-color: #dcdbdc;
+	.MuiLinearProgress-barColorPrimary {
+		background-color: #cb00ff;
+	}
+}
+
+/*Lock Screen Message*/
+.screenlock-message {
+	display: none;
+}
+@media only screen and (max-width: 1023px) {
+	.screenlock-message {
+		position: fixed;
+		background: #e5f0ff;
+		width: 100%;
+		height: 100%;
+		top: 0;
+		left: 0;
+		z-index: 999999;
+		@include flex;
+		justify-content: center;
+		padding: 5em;
+		flex-direction: column;
+		p {
+			padding-bottom: 1em;
+		}
+		.screenlock-img {
+			text-align: center;
+			margin: 0 auto 2em;
+			img {
+				max-width: 250px;
+			}
+		}
+	}
+}
+/* Guided Tour Call Out*/
+.guided-tour-callout {
+	z-index: 9990;
+	padding: 0.875em;
+	background-color: $color3;
+	box-shadow: 0px 30px 30px $color3Light5;
+	@include border-radius(10px);
+	min-width: 300px;
+	max-width: 300px;
+	min-height: 110px;
+	margin-bottom: 8px;
+	margin-left: 60px;
+	animation-iteration-count: infinite;
+	animation-duration: 1.5s;
+	animation-name: bounce;
+	transform-origin: center bottom;
+	animation-fill-mode: both;
+
+	&::before {
+		width: 0.75em;
+		height: 0.75em;
+		content: '';
+		position: absolute;
+		left: 40px;
+		bottom: -0.4em;
+		background: $color3;
+		transform: rotate(45deg);
+	}
+
+	.cancel-btn {
+		display: none;
+	}
+	.MuiTypography-body1 {
+		color: $backgroundColor1;
+		line-height: 24px;
+		svg {
+			vertical-align: text-bottom;
+		}
+	}
+}
+
+@keyframes bounce {
+	from,
+	20%,
+	53%,
+	80%,
+	to {
+		animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+		transform: translate3d(0, 0, 0);
+	}
+
+	40%,
+	43% {
+		animation-timing-function: cubic-bezier(0.755, 0.05, 0.855, 0.06);
+		transform: translate3d(0, -30px, 0);
+	}
+
+	70% {
+		animation-timing-function: cubic-bezier(0.755, 0.05, 0.855, 0.06);
+		transform: translate3d(0, -15px, 0);
+	}
+
+	90% {
+		transform: translate3d(0, -4px, 0);
+	}
+}
+
+
