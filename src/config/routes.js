@@ -50,7 +50,7 @@ import Logout from '../components/Logout';
 import { resetOkr } from '../action/myGoal';
 import { useLocation } from 'react-router-dom';
 import { GApageView } from './utils';
-import { AdminListingTabs } from '../components/Admin/AdminListingTabs';
+import { SubHeader } from '../components/Admin/SubHeader';
 export default function AppRoutes(props) {
 	const history = useHistory();
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
@@ -302,7 +302,7 @@ export default function AppRoutes(props) {
 						<AdminHeader {...props} switchUser={switchUser} loginAs={loginAs} />
 
 						<main role='main' className={'main-wrapper'}>
-							<AdminListingTabs {...props} />
+							<SubHeader {...props} />
 							{props.children}
 						</main>
 					</div>

@@ -21,6 +21,7 @@ import { ORGANIZATIONS, LOGIN_INITIATOR_URL } from '../../../config/app-url';
 import '../../../styles/header.scss';
 import { ClientLogo } from '../../Common/ClientLogo';
 import { getUserDetails } from '../../../config/utils';
+import '../styles/main.scss';
 
 export const Header: React.FC<any> = (props) => {
 	const {

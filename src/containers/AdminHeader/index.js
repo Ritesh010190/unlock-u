@@ -59,7 +59,6 @@ import {
 	fetchFeedback,
 } from '../../action/feedback';
 import { resetAlignment, setAlignmentMapAction } from '../../action/alignment';
-
 import { Header } from '../../components/Admin/Header';
 
 const mapStateToProps = (state) => {
