@@ -264,6 +264,7 @@ const UltraCompactObjectiveCard: React.FC<any> = (props: any) => {
 				goalDetail: {},
 				showAttributeDrawer: true,
 			};
+			setObjectiveDetail({ ...objectiveDetail, owner: okrData.owner });
 
 			setGoalsAttribute(okrData);
 			setOpenObjectAttribute(true);
