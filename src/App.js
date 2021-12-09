@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next';
 import { ThemeProvider, createMuiTheme } from '@material-ui/core/styles';
 import AppRoutes from './config/routes';
 import ResponsiveImg from '../src/images/responsive-img.svg';
-import './styles/base.scss';
 import './styles/syncfusion.css';
 import { PublicClientApplication } from '@azure/msal-browser';
 import { MsalProvider } from '@azure/msal-react';
@@ -23,7 +22,7 @@ const App = (props) => {
 	}, []);
 	const theme = createMuiTheme({
 		typography: {
-			fontFamily: ['DM Sans', 'sans-serif'].join(','),
+			fontFamily: ['Lato', 'sans-serif'].join(','),
 		},
 	});
 	const { t } = useTranslation();
