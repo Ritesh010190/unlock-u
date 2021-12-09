@@ -9,7 +9,6 @@ import './styles/syncfusion.css';
 import { PublicClientApplication } from '@azure/msal-browser';
 import { MsalProvider } from '@azure/msal-react';
 import { msalConfig } from './config/azureAuthConfig';
-import ReactGA from 'react-ga';
 import { GAinitialize, GApageView } from './config/utils';
 /**
  * Initialize a PublicClientApplication instance which is provided to the MsalProvider component
