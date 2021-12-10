@@ -1,0 +1,19 @@
+@import '../styles/globalVariable.scss';
+
+body {
+	.add-btn {
+		min-width: auto;
+		width: 50px;
+		height: 50px;
+		background: $color1;
+		@include border-radius(100%);
+		@include transition;
+		@include box-shadow(5px 8px 24px rgba(62, 162, 229, 0.5));
+		&:hover {
+			background: $color1;
+		}
+		svg {
+			transition: 0.5s all;
+		}
+	}
+}

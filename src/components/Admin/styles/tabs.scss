@@ -8,8 +8,11 @@
 		min-width: auto;
 		min-height: 60px;
 		opacity: 1;
-		font-size: $textSize3;
+		font-size: $textSize1;
 		margin: 0 0.5em;
+		&:first-child {
+			margin-left: 0px;
+		}
 		.MuiTab-wrapper {
 			@include flex;
 			align-items: center;
@@ -29,6 +32,7 @@
 			}
 		}
 	}
+
 	.MuiTabs-indicator {
 		height: 3px;
 		background-color: $primaryColor1;
