@@ -48,10 +48,10 @@
 					@include border-radius(6px 6px 0 0);
 				}
 				.MuiTypography-root {
-					font-size: $textSize3;
+					font-size: $fontSize5;
 					color: $primaryColor2;
-					line-height: 20px;
-					font-weight: $fontWeightMed;
+					font-weight: $fontMedium;
+					line-height: $lineHeight3;
 				}
 				.MuiListItemAvatar-root {
 					min-width: 1.625em;
