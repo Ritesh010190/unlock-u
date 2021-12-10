@@ -9,6 +9,7 @@ import {
 	ListItem,
 	ListItemAvatar,
 	ListItemText,
+	Box,
 } from '@material-ui/core';
 import { AddRoleIcon, AddUserIcon } from './CommonSvgIcon';
 
@@ -22,20 +23,23 @@ export const PopperMenu: React.FC<any> = (props) => {
 				<Grow {...TransitionProps}>
 					<Paper>
 						<ClickAwayListener onClickAway={() => handleClose()}>
-							<List>
-								<ListItem onClick={(e) => {}}>
-									<ListItemAvatar>
-										<AddUserIcon />
-									</ListItemAvatar>
-									<ListItemText primary={t('addUserLabel')} />
-								</ListItem>
-								<ListItem onClick={(e) => {}}>
-									<ListItemAvatar>
-										<AddRoleIcon />
-									</ListItemAvatar>
-									<ListItemText primary={t('addRolesLabel')} />
-								</ListItem>
-							</List>
+							<>
+								<Box className='connnector-icon'></Box>
+								<List>
+									<ListItem onClick={(e) => {}}>
+										<ListItemAvatar>
+											<AddUserIcon />
+										</ListItemAvatar>
+										<ListItemText primary={t('addUserLabel')} />
+									</ListItem>
+									<ListItem onClick={(e) => {}}>
+										<ListItemAvatar>
+											<AddRoleIcon />
+										</ListItemAvatar>
+										<ListItemText primary={t('addRolesLabel')} />
+									</ListItem>
+								</List>
+							</>
 						</ClickAwayListener>
 					</Paper>
 				</Grow>
