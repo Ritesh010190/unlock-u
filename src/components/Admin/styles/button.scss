@@ -18,12 +18,12 @@ body {
 			max-width: 14px;
 		}
 		&.active {
-			background: $backgroundColor1;
+			background: $whiteColor;
 			@include box-shadow(2px 2px 10px rgba(41, 41, 41, 0.12));
 			svg {
 				@include transform(rotate(45deg));
 				path {
-					fill: $color1;
+					fill: $primaryColor1;
 				}
 			}
 		}
