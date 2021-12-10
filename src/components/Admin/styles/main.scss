@@ -14,12 +14,12 @@
 
 /*matrial overwrite css*/
 body {
-	background: $backgroundColor2;
+	background: $secondaryColor2;
 	font-weight: $fontWeightReg;
     line-height: $lineHeightH4;
     .MuiAvatar-colorDefault {
-        background: $backgroundColor4;
-        color: $color6;
+        background: $otherColor15;
+        color: $primaryColor2Light2;
         font-size: $textSize3;
     }
 
@@ -28,7 +28,7 @@ body {
 .MuiLinearProgress-colorPrimary {
 	background-color: #dcdbdc;
 	.MuiLinearProgress-barColorPrimary {
-		background-color: #cb00ff;
+		background-color: $otherColor8;
 	}
 }
 
@@ -39,7 +39,7 @@ body {
 @media only screen and (max-width: 1023px) {
 	.screenlock-message {
 		position: fixed;
-		background: #e5f0ff;
+		background: $secondaryColor2;
 		width: 100%;
 		height: 100%;
 		top: 0;
@@ -65,8 +65,8 @@ body {
 .guided-tour-callout {
 	z-index: 9990;
 	padding: 0.875em;
-	background-color: $color3;
-	box-shadow: 0px 30px 30px $color3Light5;
+	background-color: $primaryColor2;
+	box-shadow: 0px 30px 30px $primaryColor2Light5;
 	@include border-radius(10px);
 	min-width: 300px;
 	max-width: 300px;
@@ -86,7 +86,7 @@ body {
 		position: absolute;
 		left: 40px;
 		bottom: -0.4em;
-		background: $color3;
+		background: $primaryColor2;
 		transform: rotate(45deg);
 	}
 
@@ -94,7 +94,7 @@ body {
 		display: none;
 	}
 	.MuiTypography-body1 {
-		color: $backgroundColor1;
+		color: $whiteColor;
 		line-height: 24px;
 		svg {
 			vertical-align: text-bottom;

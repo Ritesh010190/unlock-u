@@ -1,79 +1,41 @@
-//Font-Color 1
-$color1: #39a3fa;
-$color1Light1: #e1f1fe;
-$color1Light2: rgba(57, 163, 250, 0.04);
-$color1Light3: #bbe7ff;
-$color1Light4: rgba(57, 163, 250, 0.5);
-$color1Light6: rgba(57, 163, 250, 1);
-$color1Light7: rgba(227, 242, 250, 0.9);
+/*Color Settings*/
+/*Primary Color*/
+$primaryColor1: #39a3fa;
+$primaryColor1Light1: rgba(57, 163, 250, 0.04);
+$primaryColor1Light2: rgba(227, 242, 250, 0.5);
 
-$color2: #a1abb9;
-$color2Light1: rgba(161, 171, 185, 0.5);
-$color2Light2: rgba(161, 171, 185, 0.3);
-$color2Light3: rgba(161, 171, 185, 0.2);
-$color2Light4: rgba(161, 171, 185, 0.4);
-$color1Light5: rgba(212, 223, 237, 1);
+$primaryColor2: #292929;
+$primaryColor2Light1: rgba(41, 41, 41, 0.1);
+$primaryColor2Light2: rgba(41, 41, 41, 0.2);
+$primaryColor2Light3: rgba(41, 41, 41, 0.3);
+$primaryColor2Light4: rgba(41, 41, 41, 0.5);
+$primaryColor2Light5: rgba(41, 41, 41, 0.8);
 
-$color3: #292929;
-$color3Light1: rgba(41, 41, 41, 0.8);
-$color3Light2: rgba(41, 41, 41, 0.5);
-$color3Light3: rgba(41, 41, 41, 0.2);
-$color3Light4: rgba(41, 41, 41, 0.1);
-$color3Light5: rgba(41, 41, 41, 0.3);
-$color4: #ffe55a;
-$color5: #e3e6ea;
-$color6: #ec6363;
-$color7: #d049ff;
-$color8: #d0d5dc;
+/*Secondary Colors*/
+$secondaryColor1:#738FB5;
 
-$color9: #626262;
-$color9Light1: rgba(98, 98, 98, 0.5);
-$color9Light2: rgba(98, 98, 98, 0.1);
-$color9Light3: rgba(98, 98, 98, 0.3);
-$color9Light4: rgba(98, 98, 98, 0.7);
-$color9Light5: rgba(98, 98, 98, 0.2);
+$secondaryColor2: #E5F0FF;
 
-$color10: #efefef;
-$color10Light1: rgba(239, 239, 239, 0.2);
-$color10Light2: rgba(239, 239, 239, 0.7);
+/*Other Colors*/
+$whiteColor: #ffffff;
+$otherColor1: #CB6228;
+$otherColor2: #0CBC74;
+$otherColor3: #416390;
+$otherColor4: #909090;
+$otherColor5: #F4F8FF;
+$otherColor6: #D5E7FD;
+$otherColor7: #CEE3FF;
+$otherColor8: #CB00FF;
+$otherColor9: #DEBDFF;
+$otherColor10: #FEEDE3;
+$otherColor11: #FF0000;
+$otherColor12: #F3C3C3;
+$otherColor13: #FFEDED;
+$otherColor14: #EFEFEF;
+$otherColor15: #F7F7F7;
+$otherColor16: #f1f3f4;
 
-$color11: #0cbc74;
-$color12: #cee3ff;
-$color12Light1: rgba(206, 227, 255, 0.9);
-$color13: #e5eabe;
-$color14: #576402;
-$color15: #fda4a0;
-$color16: #fff1f0;
-$color17: #df6321;
-$color18: #798819;
-$color19: #ff2200;
-$color20: #ffc200;
-
-$backgroundColor1: #ffffff;
-$backgroundColor2: #e5f0ff;
-$backgroundColor3: #e1f1fe;
-$backgroundColor4: #ffe3e3;
-$backgroundColor5: #eeeeee;
-$backgroundColor6: #ff0000;
-$backgroundColor7: #ff9401;
-$backgroundColor8: #60a917;
-$backgroundColor9: #f1f3f4;
-$backgroundColor91: rgba(241, 243, 244, 0.5);
-$backgroundColor92: rgba(241, 243, 244, 0.2);
-$backgroundColor10: rgba(249, 250, 251, 0.5);
-$backgroundColor11: #f1f2f4;
-$backgroundColor12: #cde4ef;
-$backgroundColor13: #9cd3ff;
-$backgroundColor14: #e3e5e5;
-$backgroundColor15: #cde2ff;
-$backgroundColor16: #fde1cd;
-$backgroundColor17: #a64a08;
-$backgroundColor18: #6db8fb;
-$backgroundColor19: #f2f7ff;
-$backgroundColor20: #bdbdbd;
-$backgroundColor21: #e8e9a1;
-$fontFamily: 'DM Sans', sans-serif;
-$fontFamily2: 'indie_flowerregular';
+$fontFamily: 'Lato', sans-serif;
 $fullWidth: 100%;
 $headerHeight: 64px;
 $heading1textSize: 32px;

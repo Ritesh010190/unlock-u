@@ -21,16 +21,16 @@
 			}
 		}
 		&.Mui-selected {
-			color: $color1;
+			color: $primaryColor1;
 			svg {
 				path {
-					fill: $color1;
+					fill: $primaryColor1;
 				}
 			}
 		}
 	}
 	.MuiTabs-indicator {
 		height: 3px;
-		background-color: $color1;
+		background-color: $primaryColor1;
 	}
 }
