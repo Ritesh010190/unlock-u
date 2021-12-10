@@ -19,12 +19,12 @@
 /*matrial overwrite css*/
 body {
 	background: $secondaryColor2;
-	font-weight: $fontWeightReg;
-    line-height: $lineHeightH4;
+	font-weight: $fontRegular;
+    line-height: $lineHeight2;
     .MuiAvatar-colorDefault {
         background: $otherColor15;
         color: $primaryColor2Light2;
-        font-size: $textSize3;
+        font-size: $fontSize4;
     }
 	/**drawer close button**/
 	.drawer-close-btn {
@@ -36,7 +36,7 @@ body {
 		background: $whiteColor;
 		z-index: 1;
 		box-shadow: 0px 4px 30px rgba(0, 0, 0, 0.15);
-		font-size: $textSize1;
+		font-size: $fontSize3;
 		padding: 0.5em;
 		&:hover {
 			background: $whiteColor;
