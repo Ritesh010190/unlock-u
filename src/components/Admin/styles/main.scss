@@ -25,7 +25,11 @@ body {
         background: $otherColor15;
         color: $primaryColor2Light2;
         font-size: $fontSize4;
-    }
+	}
+	.MuiListItemText-root {
+		margin: 0px;
+	}
+
 	/**drawer close button**/
 	.drawer-close-btn {
 		width: 1.75em;
