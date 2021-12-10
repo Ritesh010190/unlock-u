@@ -1,0 +1,45 @@
+import React from 'react';
+import { useTranslation } from 'react-i18next';
+import {
+	Paper,
+	Popper,
+	Grow,
+	ClickAwayListener,
+	List,
+	ListItem,
+	ListItemAvatar,
+	ListItemText,
+} from '@material-ui/core';
+import { AddRoleIcon, AddUserIcon } from './CommonSvgIcon';
+
+export const PopperMenu: React.FC<any> = (props) => {
+	const { open, anchorEl, handleClose } = props;
+	const { t } = useTranslation();
+
+	return (
+		<Popper className='create-popper-menu' open={open} anchorEl={anchorEl} placement={'bottom-end'} transition>
+			{({ TransitionProps }) => (
+				<Grow {...TransitionProps}>
+					<Paper>
+						<ClickAwayListener onClickAway={() => handleClose()}>
+							<List>
+								<ListItem onClick={(e) => {}}>
+									<ListItemAvatar>
+										<AddUserIcon />
+									</ListItemAvatar>
+									<ListItemText primary={t('addUserLabel')} />
+								</ListItem>
+								<ListItem onClick={(e) => {}}>
+									<ListItemAvatar>
+										<AddRoleIcon />
+									</ListItemAvatar>
+									<ListItemText primary={t('addRolesLabel')} />
+								</ListItem>
+							</List>
+						</ClickAwayListener>
+					</Paper>
+				</Grow>
+			)}
+		</Popper>
+	);
+};
