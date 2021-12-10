@@ -14,7 +14,7 @@ body {
 			background: $primaryColor1;
 		}
 		svg {
-			@include transition-value(0.5s all);
+			@include transition(0.5s all);
 			max-width: 14px;
 		}
 		&.active {

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
 	Paper,
@@ -23,7 +23,7 @@ export const PopperMenu: React.FC<any> = (props) => {
 				<Grow {...TransitionProps}>
 					<Paper>
 						<ClickAwayListener onClickAway={() => handleClose()}>
-							<>
+							<Box>
 								<Box className='connnector-icon'></Box>
 								<List>
 									<ListItem onClick={(e) => {}}>
@@ -39,7 +39,7 @@ export const PopperMenu: React.FC<any> = (props) => {
 										<ListItemText primary={t('addRolesLabel')} />
 									</ListItem>
 								</List>
-							</>
+							</Box>
 						</ClickAwayListener>
 					</Paper>
 				</Grow>

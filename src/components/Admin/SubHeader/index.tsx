@@ -11,7 +11,7 @@ export const SubHeader: React.FC<any> = (props) => {
 		setAnchorEl(anchorEl ? null : event.currentTarget);
 		setOpen(true);
 	};
-	const handleClose = () => {
+	const handleClose = (e: any) => {
 		setAnchorEl(null);
 		setOpen(false);
 	};

@@ -21,7 +21,7 @@
 			&::before,
 			&:after {
 				width: 1em;
-				height: 0.6875em;
+				height: 0.75em;
 				content: '';
 				position: absolute;
 				right: -1em;
@@ -48,7 +48,7 @@
 					@include border-radius(6px 6px 0 0);
 				}
 				.MuiTypography-root {
-					font-size: $fontSize5;
+					font-size: $fontSize4;
 					color: $primaryColor2;
 					font-weight: $fontMedium;
 					line-height: $lineHeight3;
