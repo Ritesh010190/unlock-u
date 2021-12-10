@@ -589,3 +589,11 @@ body {
 		}
 	}
 }
+/**subheader**/
+.adminsubHeader {
+	padding: 1.5em 0 0;
+	border-bottom: 1px solid rgba(161, 171, 185, 0.5);
+	@include flex;
+	align-items: center;
+	justify-content: space-between;
+}
