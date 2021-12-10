@@ -28,7 +28,12 @@
 						top: -0.4em;
 						background: $whiteColor;
 						transform: rotate(45deg);
+						// border-radius: 50%;
+						// border: 0 solid lightgreen;
+						// border-width: 0 9px 0 0;
+						// transform: rotate(180deg);
 					}
+
 					&:hover {
 						&::before {
 							background: $otherColor14;
