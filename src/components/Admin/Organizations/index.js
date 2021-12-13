@@ -7,6 +7,7 @@ import { toTree, find } from '../../../config/utils';
 import '../../../styles/organization.scss';
 import '../../../styles/customTree.scss';
 import { useTranslation } from 'react-i18next';
+import RolesnPermisson from '../AddRoleandPermission/drawer';
 
 export default function Organizations(props) {
 	const treeRef = useRef(null);
@@ -132,6 +133,8 @@ export default function Organizations(props) {
 					<Typography variant='body2'>{t('dragToMoveView')}</Typography>
 				</div>
 			)}
+
+			<RolesnPermisson {...props} />
 		</Fragment>
 	);
 }

@@ -1,0 +1,69 @@
+import { Box, Collapse, Switch, TextField, Typography } from '@material-ui/core';
+import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { OKRCKEditor } from '../../Common/OKRCKEditor';
+
+interface RolePermissionFormProps {}
+
+const mystyle = {
+	color: 'red',
+};
+
+const RolePermission: React.FC<any> = (props: any) => {
+	const { handleChangeValue, handleDescription, roleData, formError } = props;
+	const { t } = useTranslation();
+	console.log(formError);
+	return (
+		<Box>
+			<h2>Roles Detail</h2>
+
+			<Box className=''>
+				<Typography>Role Name</Typography>
+				<TextField
+					error={formError?.roleName}
+					value={roleData.roleName}
+					name='roleName'
+					helperText={formError?.roleName}
+					onChange={handleChangeValue}
+				/>
+
+				<Typography> + DESCRIPTION </Typography>
+
+				<Box className='descriptionBox'>
+					<Collapse in={true}>
+						<Box className='obj-desc'>
+							<OKRCKEditor
+								name='roleDescription'
+								className={'text-editor'}
+								toolbarClassName={'text-editor-toolbar'}
+								editorClassName={'text-editor-textarea'}
+								label={t('objectiveDescLabel')}
+								placeholder={t('objectiveDescPlaceholder')}
+								description={roleData.roleDescription}
+								handleEditorChange={(value: string) => {
+									handleDescription(value);
+								}}
+							/>
+							<Typography style={mystyle}>{formError?.roleDescription}</Typography>
+						</Box>
+					</Collapse>
+				</Box>
+
+				<Switch
+					name='status'
+					checked={roleData.status}
+					onChange={handleChangeValue}
+					inputProps={{ 'aria-label': 'controlled' }}
+				/>
+
+				<Box>
+					<Typography>Assign Users</Typography>
+
+					<Typography>Open another drawer</Typography>
+				</Box>
+			</Box>
+		</Box>
+	);
+};
+
+export default RolePermission;

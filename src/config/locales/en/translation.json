@@ -860,5 +860,6 @@
 	"achieved": "Achieved",
 	"noUnits": "No Units",
 	"alreadyAssignedLabel": "Already Assigned",
-	"noMemberLabel": "No Member"
+	"noMemberLabel": "No Member",
+	"AddRolePermission": "Add Role and Permissions"
 }
