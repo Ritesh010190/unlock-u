@@ -318,7 +318,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			setIsNoUnitOrBoolean(null);
 			setIsBoolean(null);
 		}
-		setIsUpdated(true);
+		setIsUpdated &&	setIsUpdated(true);
 	};
 	/**
 	 *
@@ -373,7 +373,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	const handelCurrentValueChange = (event: any) => {
 		const { value } = event.target;
 		checkNumber(value, 'startValue');
-		setIsUpdated(true);
+		setIsUpdated &&	setIsUpdated(true);
 		setIsStartValueUpdated(true);
 		if (contributorDetails.length > 0) {
 			const updatedContributorDetails = contributorDetails.map((item: any) => ({
@@ -391,7 +391,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			value = '';
 		}
 		checkNumber(value, 'targetValue');
-		setIsUpdated(true);
+		setIsUpdated &&	setIsUpdated(true);
 		setIsTargetValueUpdated(true);
 		setKRAttrDateError({ error: '', helperText: '', type: '' });
 		if (contributorDetails.length > 0) {
