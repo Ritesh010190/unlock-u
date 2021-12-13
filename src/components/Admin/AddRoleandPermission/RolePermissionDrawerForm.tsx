@@ -2,6 +2,8 @@ import { Box, Collapse, Switch, TextField, Typography } from '@material-ui/core'
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { OKRCKEditor } from '../../Common/OKRCKEditor';
+import { Drawer, Button, Tooltip } from '@material-ui/core';
+import { DrawerTransitionSetting } from '../../../config/utils';
 
 interface RolePermissionFormProps {}
 
@@ -9,10 +11,10 @@ const mystyle = {
 	color: 'red',
 };
 
-const RolePermission: React.FC<any> = (props: any) => {
-	const { handleChangeValue, handleDescription, roleData, formError } = props;
+const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
+	const { handleChangeValue, handleDescription, roleData, formError, handleAssignModal, trimValueOnBlur } = props;
 	const { t } = useTranslation();
-	console.log(formError);
+
 	return (
 		<Box>
 			<h2>Roles Detail</h2>
@@ -25,6 +27,7 @@ const RolePermission: React.FC<any> = (props: any) => {
 					name='roleName'
 					helperText={formError?.roleName}
 					onChange={handleChangeValue}
+					onBlur={trimValueOnBlur}
 				/>
 
 				<Typography> + DESCRIPTION </Typography>
@@ -58,12 +61,11 @@ const RolePermission: React.FC<any> = (props: any) => {
 
 				<Box>
 					<Typography>Assign Users</Typography>
-
-					<Typography>Open another drawer</Typography>
+					<Button onClick={handleAssignModal}>Open another drawer</Button>
 				</Box>
 			</Box>
 		</Box>
 	);
 };
 
-export default RolePermission;
+export default RolePermissionDrawerForm;
