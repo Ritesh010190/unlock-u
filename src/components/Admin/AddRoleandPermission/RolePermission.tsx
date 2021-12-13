@@ -8,9 +8,9 @@ import RolePermissionDrawerForm from './RolePermissionDrawerForm';
 
 interface RolesnPermissonProps {
 	addRolePermission?: (event: any) => void;
-};
+}
 
-const RolesnPermisson: React.FC<RolesnPermissonProps> = (props:any) => {
+const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	const { addRolePermission } = props;
 	const [loader, setloader] = useState(false);
 	const [openDrawer, setOpenDrawer] = useState(true);
@@ -64,7 +64,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props:any) => {
 
 	const saveNewRoleAndPermission = async () => {
 		console.log(roleData);
-		const response:any = await addRolePermission(roleData);
+		const response: any = await addRolePermission(roleData);
 		if (response.data.status === Enums.STATUS_SUCCESS) {
 			setFormError({});
 		}
@@ -107,24 +107,24 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props:any) => {
 	 */
 	const handleAssignModal = () => {
 		setOpenUserDrawer(!openUserDrawer);
-	}
+	};
 
 	/**
-	 * 
+	 *
 	 * @param event HTML Event
 	 * @param type string
 	 */
 	const handleAddUserDrawerClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
 		setOpenUserDrawer(!openUserDrawer);
-	}
+	};
 
 	const handleSearchTextBox = (event: React.ChangeEvent<HTMLInputElement>) => {
 		const { value } = event.target;
-		setSearchTxt(value)
-	}
+		setSearchTxt(value);
+	};
 
 	/**
-	 * 
+	 *
 	 * @param event HTML Event
 	 */
 	const trimValueOnBlur = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -132,20 +132,20 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props:any) => {
 		const trimmedVal = value.trim();
 		setroleData({
 			...roleData,
-			roleName: trimmedVal
+			roleName: trimmedVal,
 		});
-	}
+	};
 
 	/**Add users to list panel*/
 	const handleAddUserNextClick = () => {
-		let aa = userList.filter((x:any)=>{
-			return !employeeList.some((t:any)=> t.value === x.value)
+		let aa = userList.filter((x: any) => {
+			return !employeeList.some((t: any) => t.value === x.value);
 		});
 		let mergeList = [...selectedUserList, ...employeeList];
 		setSelectedUserList(mergeList);
 		setUserList(aa);
 		setEmployeeList([]);
-	}
+	};
 
 	/**
 	 * Fetch all users
@@ -154,7 +154,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props:any) => {
 		const data = `pageIndex=0&pageSize=999`;
 		props
 			.getAllUsers(data)
-			.then((response:any) => {
+			.then((response: any) => {
 				if (
 					response &&
 					response.data &&
@@ -163,31 +163,31 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props:any) => {
 					response.data.entity.records.length > 0
 				) {
 					const { records } = response.data.entity;
-					const activeUser = records.filter((user:any) => user.isActive);
-					const updatedList = activeUser.map((item:any) => {
+					const activeUser = records.filter((user: any) => user.isActive);
+					const updatedList = activeUser.map((item: any) => {
 						return { label: `${item.firstName} ${item.lastName}`, value: item.employeeId };
 					});
 					setUserList(updatedList);
 				}
 			})
-			.catch((err:any) => {});
+			.catch((err: any) => {});
 	};
 
 	useEffect(() => {
-		if(openUserDrawer){
+		if (openUserDrawer) {
 			fetchUsers();
 		}
 	}, [openUserDrawer]);
 
-	const onSelectEmployee = (selectedOptions:any) => {
+	const onSelectEmployee = (selectedOptions: any) => {
 		setEmployeeList(selectedOptions);
-	}
+	};
 
-	const handleDeleteUser = (event: React.ChangeEvent<HTMLInputElement>, index:number) => {
+	const handleDeleteUser = (event: React.ChangeEvent<HTMLInputElement>, index: number) => {
 		const allSelectedEmployee = [...selectedUserList];
 		allSelectedEmployee.splice(index, 1);
 		setSelectedUserList(allSelectedEmployee);
-	}
+	};
 
 	return (
 		<Fragment>
