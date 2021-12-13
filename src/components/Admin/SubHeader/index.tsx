@@ -5,7 +5,7 @@ import { AdminListingTabs } from '../AdminListingTabs';
 import { PopperMenu } from '../CommonComponent/PopperMenu';
 
 export const SubHeader: React.FC<any> = (props) => {
-	const [anchorEl, setAnchorEl] = React.useState(null);
+	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
 	const handleClick = (event: any) => {
 		setAnchorEl(anchorEl ? null : event.currentTarget);
@@ -17,7 +17,7 @@ export const SubHeader: React.FC<any> = (props) => {
 	};
 	return (
 		<Box className='adminsubHeader'>
-			<AdminListingTabs {...props} />
+			<AdminListingTabs tabSelected={props.tabSelected} handleTabChange={props.handleTabChange} {...props} />
 			<Box className='adminsubHeader-right'>
 				<Button className={open ? 'add-btn active' : 'add-btn'} color='primary' onClick={handleClick}>
 					<AddIconSvg />
