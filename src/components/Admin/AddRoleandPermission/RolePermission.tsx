@@ -31,6 +31,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	const [originalList, setOriginalList] = useState<any>([]);
 	const { t } = useTranslation();
 	const [modalOpen, setModalOpen] = useState(false);
+	const [tabSelected, setTabSelected] = useState<any>(0);
 
 	/**
 	 *
@@ -229,12 +230,16 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		setModalOpen(false);
 	};
 
+	const handleTabChange = (event: React.ChangeEvent<HTMLInputElement>, newValue: Number) => {
+		setTabSelected(newValue);
+	}
+
 	return (
 		<Fragment>
 			<AdminDrawer
 				open={openDrawer}
 				transitionDuration={{ enter: 500, exit: 1000 }}
-				headerTitle={t('AddRolePermission')}
+				headerTitle={t('addRolePermission')}
 				loader={loader}
 				children={
 					<Box className='drawer-inner-content'>
@@ -246,7 +251,9 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 							handleAssignModal={handleAssignModal}
 							trimValueOnBlur={trimValueOnBlur}
 							t={t}
+							tabSelected={tabSelected}
 							assignedUser={assignedUser}
+							handleTabChange={handleTabChange}
 							{...props}
 						/>
 					</Box>

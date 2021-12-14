@@ -863,5 +863,7 @@
 	"alreadyAssignedLabel": "Already Assigned",
 	"noMemberLabel": "No Member",
 	"addRolesLabel":"Add Roles",
-	"AddRolePermission": "Add Role and Permissions"
+	"addRolePermission": "Add Role and Permissions",
+	"roleDetail": "Role Detail",
+	"manageUser": "Manage Users"
 }
