@@ -56,30 +56,6 @@ export default function AdminNavigation(props) {
 			>
 				<Link>{t('admin')}</Link>
 			</MenuItem>
-			{/* <MenuItem
-				className={currentRoute === ORGANIZATIONS ? 'active' : ''}
-				onClick={(e) => {
-					props.switchUser(e, 'user', ORGANIZATIONS);
-				}}
-			>
-				<Link>{t('organizations')}</Link>
-			</MenuItem>
-			<MenuItem
-				className={currentRoute === ROLES ? 'active' : ''}
-				onClick={(e) => {
-					props.switchUser(e, 'user', ROLES);
-				}}
-			>
-				<Link>{t('roles')}</Link>
-			</MenuItem>
-			<MenuItem
-				className={currentRoute === USERS ? 'active' : ''}
-				onClick={(e) => {
-					props.switchUser(e, 'user', USERS);
-				}}
-			>
-				<Link>{t('users')}</Link>
-			</MenuItem> */}
 		</MenuList>
 	);
 }

@@ -29,4 +29,56 @@ body {
 			}
 		}
 	}
+	.btn{
+
+	}
+	.btn-default{
+
+	}
+	.btn-primary{
+		min-width: 6em;
+		@include border-radius(30px);
+		color: $whiteColor;
+		background: $primaryColor1;
+		padding: 0.375em 1.09375em;
+		@include transition(all ease-in-out 0.25s);
+		&:hover {
+			background: $primaryColor1;
+			color: $whiteColor;
+			box-shadow: 6px 9px 26px rgba(57, 163, 250, 0.5);
+		}
+		&.Mui-disabled {
+			background-color: $secondaryColor2;
+			color: $otherColor17;
+		}
+
+	}
+	.btn-success{
+
+	}
+	.btn-info{
+
+	}
+	.btn-warning{
+
+	}
+	.btn-danger{
+
+	}
+	.btn-link{
+		min-width: auto;
+		height: 35px;
+		line-height: 35px;
+		color: $primaryColor1;
+		padding: 0;
+		margin-right: 1em;
+		@include transition(all ease-in-out 0.25s);
+		&:hover {
+			background: none;
+			text-decoration: underline;
+		}
+		.MuiTouchRipple-root {
+			display: none;
+		}
+	}
 }
