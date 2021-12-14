@@ -4,6 +4,7 @@ export const PEOPLE = '/people';
 export const ALIGNMENT_MAP = '/goal-map';
 export const ALIGNMENT_MAP_POC = '/goal-map-poc';
 export const USER_VIEW = '/people-view';
+export const ADMIN = '/admin';
 export const ORGANIZATIONS = '/organization';
 export const ROLES = 'roles';
 export const USERS = 'users';
@@ -16,8 +17,9 @@ export const ALIGNMENTMAPS = '/alignment-maps';
 export const PEOPLEMAPS = '/people-maps';
 export const PRIVACY_POLICY = '/privacy-policy';
 export const TERMS_OF_USE = '/terms-of-use';
-export const ADMIN_ROUTES = ['organization', 'roles', 'users', 'forbidden'];
+export const ADMIN_ROUTES = ['admin', 'organization', 'roles', 'users', 'forbidden'];
 export const USER_ROUTES = [
+	'admin',
 	'unlock-me',
 	'my-goal',
 	'people',

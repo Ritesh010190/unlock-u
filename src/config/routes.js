@@ -12,6 +12,7 @@ import PeopleMap from '../containers/PeopleMap';
 import Organization from '../containers/Admin/Organization';
 import Roles from '../containers/Admin/Roles';
 import Users from '../containers/Admin/Users';
+import Admin from '../containers/Admin';
 import {
 	getLocalStorageItem,
 	setLocalStorageItem,
@@ -19,7 +20,7 @@ import {
 	clearLocalStorage,
 } from '../services/StorageService';
 import {
-	ORGANIZATIONS,
+	ADMIN,
 	HOME,
 	USER_ROUTES,
 	ADMIN_ROUTES,
@@ -50,7 +51,6 @@ import Logout from '../components/Logout';
 import { resetOkr } from '../action/myGoal';
 import { useLocation } from 'react-router-dom';
 import { GApageView } from './utils';
-import { Admin } from '../components/Admin';
 export default function AppRoutes(props) {
 	const history = useHistory();
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
@@ -300,9 +300,7 @@ export default function AppRoutes(props) {
 				{userTypeLogin === 'admin' ? (
 					<div className={`${url}-wrapper admin-wrapper wrapper`}>
 						<AdminHeader {...props} switchUser={switchUser} loginAs={loginAs} />
-
 						<main role='main' className={'main-wrapper'}>
-							<Admin {...props} />
 							{props.children}
 						</main>
 					</div>
@@ -367,9 +365,10 @@ export default function AppRoutes(props) {
 			<Route path={'/500'} exact component={InternalServerErrorComponent} />
 
 			<RenderRoute>
-				<PrivateRoute path={ORGANIZATIONS} exact component={Organization} />
+				<PrivateRoute path={ADMIN} exact component={Admin} />
+				{/* <PrivateRoute path={ORGANIZATIONS} exact component={Organization} />
 				<PrivateRoute path={`/${ROLES}`} exact component={Roles} />
-				<PrivateRoute path={`/${USERS}`} exact component={Users} />
+				<PrivateRoute path={`/${USERS}`} exact component={Users} /> */}
 
 				<Route path='/' exact component={Dashboard} />
 				<PrivateRoute path='/forbidden' exact component={Forbidden} />

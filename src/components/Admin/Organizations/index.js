@@ -12,7 +12,7 @@ import RolesnPermisson from '../AddRoleandPermission/RolePermission';
 export default function Organizations(props) {
 	const treeRef = useRef(null);
 	const { enqueueSnackbar } = useSnackbar();
-	const { getOrgList, history, fetchOrgFailed, showLoader, loaderStatus, listOrgResult, fetchOrgCompleted } = props;
+	const { getOrgList, tabSelected, fetchOrgFailed, showLoader, loaderStatus, listOrgResult, fetchOrgCompleted } = props;
 	const [dataFound, setDataFound] = useState(false);
 	const [orgData, setOrgData] = useState([]);
 	const [organizationList, setOrganizationList] = useState([]);
@@ -21,11 +21,13 @@ export default function Organizations(props) {
 	const { t } = useTranslation();
 
 	useEffect(() => {
-		showLoader(true);
-		props.getMasterData();
-		fetchOrganization();
-		props.getLicenseDetails();
-	}, [history.location]);
+		if (tabSelected === 2) {
+			showLoader(true);
+			props.getMasterData();
+			fetchOrganization();
+			props.getLicenseDetails();
+		}
+	}, [tabSelected]);
 
 	const [isSearch, setIsSearch] = useState(false);
 	const filterSearchValue = (text) => {
@@ -134,7 +136,7 @@ export default function Organizations(props) {
 				</div>
 			)}
 
-			<RolesnPermisson {...props} />
+			{/* <RolesnPermisson {...props} /> */}
 		</Fragment>
 	);
 }
