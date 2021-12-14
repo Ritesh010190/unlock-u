@@ -59,9 +59,9 @@ const AddUserDrawer: React.FC<any> = (props) => {
                 <Button onClick={handleAddUserNextClick}>Next</Button>
 
                 <Box className='usersList'>
-                    <Box className='userCount'>{selectedUserList.length > 0 && `(${selectedUserList.length} Users)`}</Box>
+                    <Box className='userCount'>{selectedUserList?.length > 0 && `(${selectedUserList.length} Users)`}</Box>
 
-                    {selectedUserList.length > 0 &&
+                    {selectedUserList?.length > 0 &&
                         selectedUserList.map((item: any, index: number) => (
                             <Box display='flex' key={index}>
                                 <Box>{item?.label}</Box>
