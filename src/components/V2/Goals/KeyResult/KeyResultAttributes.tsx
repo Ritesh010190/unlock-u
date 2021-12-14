@@ -962,14 +962,12 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								</Box>
 							</Box>
 							<Box className='kr-metrics-fileds'>
-								{Boolean(isNoUnitOrBoolean) &&
-								!Boolean(isBoolean) &&
-								((selectedMetricDetail?.selectedMetric && selectedMetricDetail?.selectedMetric?.metricId === 1) ||
-									(selectedMetricDetail?.selectedMetric && selectedMetricDetail?.selectedMetric?.metricId === 3) ||
-									(selectedMetricDetail?.selectedMetric &&
-										selectedMetricDetail?.selectedMetric?.metricId === 2 &&
+								{(
+									(selectedMetricDetail?.selectedMetric) && 
+									((selectedMetricDetail?.selectedMetric?.metricId === 1) || (selectedMetricDetail?.selectedMetric?.metricId === 3) ||
+										(selectedMetricDetail?.selectedMetric?.metricId === 2 &&
 										selectedMetricDetail?.selectedCurrencyDetail &&
-										selectedMetricDetail?.selectedCurrencyDetail !== undefined)) ? (
+										selectedMetricDetail?.selectedCurrencyDetail !== undefined) )) ? (
 									<Typography component='div' ref={metricsFieldRef}>
 										<Box display='flex'>
 											<TextField
