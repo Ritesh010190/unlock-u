@@ -5,7 +5,7 @@ import { Enums } from '../../../config/enums';
 import { OKRDrawer } from '../../Common/OKRDrawer';
 import AddUserDrawer from './AddUserDrawer';
 import RolePermissionDrawerForm from './RolePermissionDrawerForm';
-
+import AlertDialog from '../../Common/Dialog';
 interface RolesnPermissonProps {
 	addRolePermission?: (event: any) => void;
 }
@@ -25,7 +25,10 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	const [userList, setUserList] = useState<any>([]);
 	const [employeeList, setEmployeeList] = useState<any>([]);
 	const [selectedUserList, setSelectedUserList] = useState<any>([]);
+	const [assignedUser, setAssignedUser] = useState<any>([]);
+	const [originalList, setOriginalList] = useState<any>([]);
 	const { t } = useTranslation();
+	const [modalOpen, setModalOpen] = useState(false);
 
 	/**
 	 *
@@ -57,21 +60,21 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		if (type === 'save') {
 			if (validateForm()) {
 				saveNewRoleAndPermission();
+				setOpenDrawer(!openDrawer);
 			}
+		} else if (type === 'close') {
+			setOpenDrawer(!openDrawer);
 		}
-		setOpenDrawer(!openDrawer);
 	};
 
+	/**
+	 * Save new role
+	 */
 	const saveNewRoleAndPermission = async () => {
-		console.log(roleData);
 		const response: any = await addRolePermission(roleData);
 		if (response.data.status === Enums.STATUS_SUCCESS) {
 			setFormError({});
 		}
-	};
-
-	const disbleSaveButton = () => {
-		return false;
 	};
 
 	/**
@@ -115,7 +118,13 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	 * @param type string
 	 */
 	const handleAddUserDrawerClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
-		setOpenUserDrawer(!openUserDrawer);
+		if(type === 'save'){
+			setAssignedUser(selectedUserList);
+			setOpenUserDrawer(!openUserDrawer);
+		} else {
+			setSelectedUserList(assignedUser);
+			setOpenUserDrawer(!openUserDrawer);
+		}
 	};
 
 	const handleSearchTextBox = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -165,8 +174,9 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 					const { records } = response.data.entity;
 					const activeUser = records.filter((user: any) => user.isActive);
 					const updatedList = activeUser.map((item: any) => {
-						return { label: `${item.firstName} ${item.lastName}`, value: item.employeeId };
+						return {...item, label: `${item.firstName} ${item.lastName}`, value: item.employeeId };
 					});
+					setOriginalList(updatedList);
 					setUserList(updatedList);
 				}
 			})
@@ -174,20 +184,48 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	};
 
 	useEffect(() => {
-		if (openUserDrawer) {
+		if (openUserDrawer && !originalList.length) {
 			fetchUsers();
 		}
 	}, [openUserDrawer]);
 
+	/**
+	 * Handle when user click on any records
+	 * 
+	 * @param selectedOptions Array
+	 */
 	const onSelectEmployee = (selectedOptions: any) => {
 		setEmployeeList(selectedOptions);
 	};
 
+	/**
+	 * Handle user delete
+	 * @param event HTML Event
+	 * @param index Number
+	 */
 	const handleDeleteUser = (event: React.ChangeEvent<HTMLInputElement>, index: number) => {
 		const allSelectedEmployee = [...selectedUserList];
+		const originalListCopy = [...originalList];
 		allSelectedEmployee.splice(index, 1);
+		let removeSelectedRecords = originalListCopy.filter((x: any) => {
+			return !allSelectedEmployee.some((t: any) => t.value === x.value);
+		});
+		setUserList(removeSelectedRecords);
 		setSelectedUserList(allSelectedEmployee);
 	};
+
+	/**
+	 * Handle alert dialog box
+	 * @param e HTMLInputElement
+	 * @param type Number
+	 */
+	const handleCloseAlertModal = (e:React.ChangeEvent<HTMLInputElement>, type:number) => {
+		e.preventDefault();
+		if (type === 1) {
+			setOpenDrawer(!openDrawer);
+		}
+		setModalOpen(false);
+	}
 
 	return (
 		<Fragment>
@@ -205,6 +243,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 						handleAssignModal={handleAssignModal}
 						trimValueOnBlur={trimValueOnBlur}
 						t={t}
+						assignedUser={assignedUser}
 						{...props}
 					/>
 				}
@@ -213,7 +252,6 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 				handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
 				handleCancelClick={(event: any) => handleDrawerClose(event, 'close')}
 				hideDefaultButton={false}
-				isSaveButtonDisabled={disbleSaveButton()}
 			/>
 
 			<OKRDrawer
@@ -236,6 +274,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 				moreButton={false}
 				hideDefaultButton={false}
 				saveButtonText={'Next'}
+				isSaveButtonDisabled={!selectedUserList.length}
 				showBackButton={false}
 				drawerClassName={'okr-right-panel kr-sub-panel'}
 				hideCloseIcon={true}
@@ -243,6 +282,15 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 				handleSaveClick={(event: any) => handleAddUserDrawerClose(event, 'save')}
 				handleCancelClick={(event: any) => handleAddUserDrawerClose(event, 'close')}
 			/>
+
+			{modalOpen && (
+				<AlertDialog
+					module='organization'
+					message={t('unSavedItemAlert')}
+					handleCloseModal={handleCloseAlertModal}
+					modalOpen={modalOpen}
+				/>
+			)}
 		</Fragment>
 	);
 };

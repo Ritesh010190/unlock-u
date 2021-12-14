@@ -12,9 +12,9 @@ const mystyle = {
 };
 
 const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
-	const { handleChangeValue, handleDescription, roleData, formError, handleAssignModal, trimValueOnBlur } = props;
+	const { handleChangeValue, handleDescription, roleData, formError, handleAssignModal, trimValueOnBlur, assignedUser } = props;
 	const { t } = useTranslation();
-
+	console.log(assignedUser);
 	return (
 		<Box>
 			<h2>Roles Detail</h2>
@@ -61,6 +61,13 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 
 				<Box>
 					<Typography>Assign Users</Typography>
+					{assignedUser &&
+					assignedUser.length > 0 &&
+					assignedUser.map((item:any, index:number) => (
+						<Box>
+							{item.label}
+						</Box>	
+					))}
 					<Button onClick={handleAssignModal}>Open another drawer</Button>
 				</Box>
 			</Box>
