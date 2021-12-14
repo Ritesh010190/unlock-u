@@ -1,9 +1,8 @@
-import { Box, Collapse, Switch, TextField, Typography } from '@material-ui/core';
-import React, { useEffect, useState } from 'react';
+import { Box, Collapse, Switch, TextField, Typography, Tabs, Tab } from '@material-ui/core';
+import React, { Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
 import { OKRCKEditor } from '../../Common/OKRCKEditor';
-import { Drawer, Button, Tooltip } from '@material-ui/core';
-import { DrawerTransitionSetting } from '../../../config/utils';
+import { Button } from '@material-ui/core';
 
 interface RolePermissionFormProps {}
 
@@ -20,61 +19,77 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 		handleAssignModal,
 		trimValueOnBlur,
 		assignedUser,
+		tabSelected,
+		handleTabChange,
 	} = props;
 	const { t } = useTranslation();
+
+	function a11yProps(index: number) {
+		return {
+			id: `admin-tab-${index}`,
+			'aria-controls': `admin-tabpanel-${index}`,
+		};
+	}
+
 	return (
-		<Box>
-			<h2>Roles Detail</h2>
+		<>
+			<Tabs className='admin-tabs drawer-tabs' value={tabSelected} onChange={handleTabChange} aria-label='Admin Tabs'>
+				<Tab label={t('roleDetail')} value={0} {...a11yProps(0)} />
+				<Tab disabled label={t('manageUser')} value={1} {...a11yProps(1)} />
+			</Tabs>
+			<Box className='drawer-tabs-panel'>
+				{tabSelected === 0 && (
+					<>
+						<Typography>Role Name</Typography>
+						<TextField
+							error={formError?.roleName}
+							value={roleData.roleName}
+							name='roleName'
+							helperText={formError?.roleName}
+							onChange={handleChangeValue}
+							onBlur={trimValueOnBlur}
+						/>
 
-			<Box className=''>
-				<Typography>Role Name</Typography>
-				<TextField
-					error={formError?.roleName}
-					value={roleData.roleName}
-					name='roleName'
-					helperText={formError?.roleName}
-					onChange={handleChangeValue}
-					onBlur={trimValueOnBlur}
-				/>
+						<Typography> + DESCRIPTION </Typography>
 
-				<Typography> + DESCRIPTION </Typography>
-
-				<Box className='descriptionBox'>
-					<Collapse in={true}>
-						<Box className='obj-desc'>
-							<OKRCKEditor
-								name='roleDescription'
-								className={'text-editor'}
-								toolbarClassName={'text-editor-toolbar'}
-								editorClassName={'text-editor-textarea'}
-								label={t('objectiveDescLabel')}
-								placeholder={t('objectiveDescPlaceholder')}
-								description={roleData.roleDescription}
-								handleEditorChange={(value: string) => {
-									handleDescription(value);
-								}}
-							/>
-							<Typography style={mystyle}>{formError?.roleDescription}</Typography>
+						<Box className='descriptionBox'>
+							<Collapse in={true}>
+								<Box className='obj-desc'>
+									<OKRCKEditor
+										name='roleDescription'
+										className={'text-editor'}
+										toolbarClassName={'text-editor-toolbar'}
+										editorClassName={'text-editor-textarea'}
+										label={t('objectiveDescLabel')}
+										placeholder={t('objectiveDescPlaceholder')}
+										description={roleData.roleDescription}
+										handleEditorChange={(value: string) => {
+											handleDescription(value);
+										}}
+									/>
+									<Typography style={mystyle}>{formError?.roleDescription}</Typography>
+								</Box>
+							</Collapse>
 						</Box>
-					</Collapse>
-				</Box>
 
-				<Switch
-					name='status'
-					checked={roleData.status}
-					onChange={handleChangeValue}
-					inputProps={{ 'aria-label': 'controlled' }}
-				/>
+						<Switch
+							name='status'
+							checked={roleData.status}
+							onChange={handleChangeValue}
+							inputProps={{ 'aria-label': 'controlled' }}
+						/>
 
-				<Box>
-					<Typography>Assign Users</Typography>
-					{assignedUser &&
-						assignedUser.length > 0 &&
-						assignedUser.map((item: any, index: number) => <Box>{item.label}</Box>)}
-					<Button onClick={handleAssignModal}>Open another drawer</Button>
-				</Box>
+						<Box>
+							<Typography>Assign Users</Typography>
+							{assignedUser &&
+								assignedUser.length > 0 &&
+								assignedUser.map((item: any, index: number) => <Box>{item.label}</Box>)}
+							<Button onClick={handleAssignModal}>Open another drawer</Button>
+						</Box>
+					</>
+				)}
 			</Box>
-		</Box>
+		</>
 	);
 };
 

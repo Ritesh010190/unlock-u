@@ -10,18 +10,20 @@
 			@include flex;
 			align-items: center;
 			justify-content: space-between;
-			padding: 0 3.75em;
-			min-height: 60px;
+			padding: 20px 3.75em 20px;
 		}
 		.drawer-content {
-			max-height: calc(100vh - 154px);
-			min-height: calc(100vh - 154px);
-			overflow-y: auto;
-			@include custom-scrollbar;
+			padding-top: 10px;
 			.drawer-inner-content {
-				min-height: 65vh;
-				padding: 3.5em 3.75em;
-				margin: 0;
+				.drawer-tabs-panel {
+					max-height: calc(100vh - 225px);
+					min-height: calc(100vh - 225px);
+					overflow-y: auto;
+					@include custom-scrollbar;
+
+					padding: 3.75em 0;
+					margin: 0;
+				}
 			}
 		}
 		.drawer-footer-actions {
