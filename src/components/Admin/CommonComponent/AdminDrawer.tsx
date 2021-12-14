@@ -49,20 +49,19 @@ export const AdminDrawer: React.FC<AdminDrawerProps> = (props) => {
 
 	return (
 		<Drawer
-			className={drawerClassName || 'admin-right-panel'}
+			className={drawerClassName || 'main-drawer-panel'}
 			onClose={handleDrawerClose}
 			anchor='right'
 			open={open || false}
 			transitionDuration={DrawerTransitionSetting}
 		>
-			<Button className='drawer-close-btn' onClick={handleDrawerClose}>
-				<RightArrowIcon />
-			</Button>
-
 			<Box className='drawer-area'>
 				<Box className='drawer-head'>
-					<Box className='drawer-title'>
+					<Box className='drawer-head-left'>
 						<Typography variant='h3'>{headerTitle || ''}</Typography>
+					</Box>
+					<Box className='drawer-head-right'>
+						<OKRButton className={'button-close'} text={'Close'} handleClick={handleDrawerClose} />
 					</Box>
 				</Box>
 				{loader && <LinearLoader />}

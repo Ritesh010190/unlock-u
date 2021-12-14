@@ -1,1 +1,20 @@
 //@import '../styles/adminGlobalVariable.scss';
+.main-drawer-panel {
+	z-index: 9990 !important;
+	.MuiDrawer-paper {
+		overflow: inherit;
+		width: 800px;
+	}
+	.drawer-area {
+		.drawer-head {
+			@include flex;
+			align-items: center;
+			justify-content: space-between;
+			padding: 0 3.75em;
+			min-height: 60px;
+			border-bottom: 1px solid rgba(161, 171, 185, 0.5);
+			.MuiTypography-h3 {
+			}
+		}
+	}
+}
