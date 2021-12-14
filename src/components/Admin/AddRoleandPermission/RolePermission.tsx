@@ -118,7 +118,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	 * @param type string
 	 */
 	const handleAddUserDrawerClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
-		if(type === 'save'){
+		if (type === 'save') {
 			setAssignedUser(selectedUserList);
 			setOpenUserDrawer(!openUserDrawer);
 		} else {
@@ -174,7 +174,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 					const { records } = response.data.entity;
 					const activeUser = records.filter((user: any) => user.isActive);
 					const updatedList = activeUser.map((item: any) => {
-						return {...item, label: `${item.firstName} ${item.lastName}`, value: item.employeeId };
+						return { ...item, label: `${item.firstName} ${item.lastName}`, value: item.employeeId };
 					});
 					setOriginalList(updatedList);
 					setUserList(updatedList);
@@ -191,7 +191,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 
 	/**
 	 * Handle when user click on any records
-	 * 
+	 *
 	 * @param selectedOptions Array
 	 */
 	const onSelectEmployee = (selectedOptions: any) => {
@@ -219,13 +219,13 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	 * @param e HTMLInputElement
 	 * @param type Number
 	 */
-	const handleCloseAlertModal = (e:React.ChangeEvent<HTMLInputElement>, type:number) => {
+	const handleCloseAlertModal = (e: React.ChangeEvent<HTMLInputElement>, type: number) => {
 		e.preventDefault();
 		if (type === 1) {
 			setOpenDrawer(!openDrawer);
 		}
 		setModalOpen(false);
-	}
+	};
 
 	return (
 		<Fragment>

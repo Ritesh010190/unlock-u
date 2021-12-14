@@ -36,7 +36,7 @@ const AddUserDrawer: React.FC<any> = (props) => {
 		handleDeleteUser,
 	} = props;
 
-    console.log(userList);
+	console.log(userList);
 
 	return (
 		<Box className='users-fields' style={{ minHeight: 400 }}>
