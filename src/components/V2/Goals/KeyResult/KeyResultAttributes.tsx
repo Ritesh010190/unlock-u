@@ -292,12 +292,12 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 						return item;
 				  })
 				: [];
-
 		if (data.metricId === 2) {
 			type === 1 ? setAnchorEl(event.currentTarget) : setAnchorEl(event);
 			setOpenMenu(anchorEl ? false : true);
 			const currencyList = Boolean(data) && data.metricDataMaster;
-			const selectedCurrencyDetails = currencyList && currencyList.length > 0 ? currencyList[0] : null;
+			const selectedCurrencyDetails =
+				selectedCurrency || (currencyList && currencyList.length > 0 ? currencyList[0] : null);
 			setSelectedCurrency(selectedCurrencyDetails);
 			setIsNoUnitOrBoolean(selectedCurrencyDetails);
 			setIsBoolean(null);
@@ -308,7 +308,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		}
 		setMetricData(updatedData);
 		updateKeyAttrDetail('metricId', data.metricId);
-		setSelectedCurrency(null);
+		setSelectedCurrency(selectedCurrency || null);
 		if ([Enums.ONE, Enums.THREE].includes(data.metricId)) {
 			setIsNoUnitOrBoolean(data);
 			setIsBoolean(null);
