@@ -82,7 +82,7 @@ export const MainDrawer: React.FC<MainDrawerProps> = (props) => {
 					<Box>
 						<OKRButton
 							disabled={isSaveButtonDisabled || false}
-							className='button-blue-filled'
+							className='btn-primary'
 							text={saveButtonText || 'Save'}
 							handleClick={handleSaveClick}
 						/>
