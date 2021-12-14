@@ -16,6 +16,7 @@ import {
 	getAllUsers,
 	callAPI,
 } from '../../../action/organization';
+import { addRolePermission } from '../../../action/roles';
 import { getLicenseDetails } from '../../../action/users';
 import { getUsersList, addUsers, addAdUsers, changeUsersOrganization, getDesignation } from '../../../action/users';
 import { bindActionCreators } from 'redux';
@@ -78,6 +79,7 @@ const mapDispatchToProps = (dispatch) =>
 			changeUsersOrganization,
 			callAPI,
 			getLicenseDetails,
+			addRolePermission,
 		},
 		dispatch
 	);
