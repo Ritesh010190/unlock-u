@@ -17,7 +17,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	const [roleData, setroleData] = useState<any>({
 		roleName: '',
 		roleDescription: '',
-		status: true,
+		isActive: true,
 	});
 	const [openUserDrawer, setOpenUserDrawer] = useState<boolean>(false);
 	const [formError, setFormError] = useState<any>({});
@@ -41,7 +41,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		let isValidated = true;
 		if (formData.roleName === '') {
 			isValidated = false;
-			errorData.roleName = t('RoleNameRequired');
+			errorData.roleName = t('roleNameRequired');
 		}
 		if (formData.roleDescription === '') {
 			isValidated = false;
@@ -84,7 +84,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	 */
 	const handleChangeValue = (event: React.ChangeEvent<HTMLInputElement>) => {
 		const { value, name } = event.target;
-		if (name === 'status') {
+		if (name === 'isActive') {
 			setroleData({ ...roleData, [name]: event.target.checked });
 		} else {
 			setroleData({
@@ -228,7 +228,13 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		setModalOpen(false);
 	};
 
+	/**
+	 * Handle Role detail and Manage User tab change
+	 * @param event HTML Event
+	 * @param newValue Number
+	 */
 	const handleTabChange = (event: React.ChangeEvent<HTMLInputElement>, newValue: Number) => {
+		event.preventDefault();
 		setTabSelected(newValue);
 	}
 
@@ -265,7 +271,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 			<MainDrawer
 				open={openUserDrawer}
 				transitionDuration={{ enter: 500, exit: 1000 }}
-				headerTitle={t('addUserLabel')}
+				// headerTitle={t('addUserLabel')}
 				children={
 					<Box className='drawer-inner-content'>
 						<AddUserDrawer

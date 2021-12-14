@@ -865,5 +865,6 @@
 	"addRolesLabel":"Add Roles",
 	"addRolePermission": "Add Role and Permissions",
 	"roleDetail": "Role Details",
-	"manageUser": "Manage Users"
+	"manageUser": "Manage Users",
+	"roleDescriptionRequired": "Please enter role description"
 }
