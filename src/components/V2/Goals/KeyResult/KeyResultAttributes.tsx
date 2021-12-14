@@ -305,6 +305,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		} else {
 			setAnchorEl(null);
 			setOpenMenu(false);
+			setKeyAttribute({ ...keyAttribute, currencyId: 0 });
 		}
 		setMetricData(updatedData);
 		updateKeyAttrDetail('metricId', data.metricId);
