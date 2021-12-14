@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { useHistory } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { MenuList, MenuItem, Link } from '@material-ui/core';
-import { HOME, INSIGHT, ALIGNMENTMAPS, ORGANIZATIONS } from '../../config/app-url';
+import { HOME, INSIGHT, ALIGNMENTMAPS, ORGANIZATIONS, ADMIN } from '../../config/app-url';
 import { removeLocalStorageItem } from '../../services/StorageService';
 
 export default function UserNavigation(props) {
@@ -51,9 +51,9 @@ export default function UserNavigation(props) {
 				<Link>{t('insights')}</Link>
 			</MenuItem>
 			<MenuItem
-				className={currentRoute === ORGANIZATIONS ? 'active' : ''}
+				className={currentRoute === ADMIN ? 'active' : ''}
 				onClick={(e) => {
-					props.switchUser(e, 'admin', ORGANIZATIONS);
+					props.switchUser(e, 'admin', ADMIN);
 				}}
 			>
 				<Link>{t('admin')}</Link>
