@@ -76,8 +76,8 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 						</Box>
 
 						<Switch
-							name='status'
-							checked={roleData.status}
+							name='isActive'
+							checked={roleData.isActive}
 							onChange={handleChangeValue}
 							inputProps={{ 'aria-label': 'controlled' }}
 						/>
