@@ -1,3 +1,4 @@
+import { Box } from '@material-ui/core';
 import React, { Fragment, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { unlockRequest } from '../../../action/myGoal';
@@ -198,16 +199,18 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 				headerTitle={t('AddRolePermission')}
 				loader={loader}
 				children={
-					<RolePermissionDrawerForm
-						handleChangeValue={handleChangeValue}
-						handleDescription={handleDescription}
-						roleData={roleData}
-						formError={formError}
-						handleAssignModal={handleAssignModal}
-						trimValueOnBlur={trimValueOnBlur}
-						t={t}
-						{...props}
-					/>
+					<Box className='drawer-inner-content'>
+						<RolePermissionDrawerForm
+							handleChangeValue={handleChangeValue}
+							handleDescription={handleDescription}
+							roleData={roleData}
+							formError={formError}
+							handleAssignModal={handleAssignModal}
+							trimValueOnBlur={trimValueOnBlur}
+							t={t}
+							{...props}
+						/>
+					</Box>
 				}
 				saveButtonText={'Add'}
 				handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
@@ -221,17 +224,19 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 				transitionDuration={{ enter: 500, exit: 1000 }}
 				headerTitle={t('addUserLabel')}
 				children={
-					<AddUserDrawer
-						t={t}
-						searchTxt={searchTxt}
-						userList={userList}
-						handleSearchTextBox={handleSearchTextBox}
-						onSelectEmployee={onSelectEmployee}
-						handleAddUserNextClick={handleAddUserNextClick}
-						selectedUserList={selectedUserList}
-						employeeList={employeeList}
-						handleDeleteUser={handleDeleteUser}
-					/>
+					<Box className='drawer-inner-content'>
+						<AddUserDrawer
+							t={t}
+							searchTxt={searchTxt}
+							userList={userList}
+							handleSearchTextBox={handleSearchTextBox}
+							onSelectEmployee={onSelectEmployee}
+							handleAddUserNextClick={handleAddUserNextClick}
+							selectedUserList={selectedUserList}
+							employeeList={employeeList}
+							handleDeleteUser={handleDeleteUser}
+						/>
+					</Box>
 				}
 				saveButtonText={'Next'}
 				drawerClassName={'okr-right-panel kr-sub-panel'}

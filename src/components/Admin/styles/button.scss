@@ -37,7 +37,8 @@ body {
 	}
 	.button-close {
 		border: 1px solid $primaryColor2;
-		width: 3.75em;
+		width: 5em;
+		min-width: 5em;
 		height: 2em;
 		@include border-radius(50px);
 		color: $primaryColor2;

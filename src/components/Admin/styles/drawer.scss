@@ -14,11 +14,13 @@
 			min-height: 60px;
 		}
 		.drawer-content {
-			max-height: calc(100vh - 9.5em);
-			overflow-y: scroll;
-			.okr-drawer-content {
+			max-height: calc(100vh - 154px);
+			min-height: calc(100vh - 154px);
+			overflow-y: auto;
+			@include custom-scrollbar;
+			.drawer-inner-content {
 				min-height: 65vh;
-				padding: 3.5em 2em;
+				padding: 3.5em 3.75em;
 				margin: 0;
 			}
 		}
