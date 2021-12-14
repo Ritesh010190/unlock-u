@@ -69,8 +69,8 @@ export const AdminDrawer: React.FC<AdminDrawerProps> = (props) => {
 					{/* Need to render children */}
 					{children}
 				</Box>
-				<Box className='drawer-footer-actions' display='flex' justifyContent='flex-end'>
-					<Box component='div'>
+				<Box className='drawer-footer-actions' display='flex' justifyContent='space-between'>
+					<Box>
 						<OKRButton
 							icon={cancelBtnIcon}
 							disabled={isCancelButtonDisabled || false}
@@ -78,6 +78,8 @@ export const AdminDrawer: React.FC<AdminDrawerProps> = (props) => {
 							text={cancelBtnText || 'Cancel'}
 							handleClick={handleCancelClick}
 						/>
+					</Box>
+					<Box>
 						<OKRButton
 							disabled={isSaveButtonDisabled || false}
 							className='button-blue-filled'

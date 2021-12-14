@@ -209,6 +209,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 						{...props}
 					/>
 				}
+				saveButtonText={'Add'}
 				handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
 				handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
 				handleCancelClick={(event: any) => handleDrawerClose(event, 'close')}

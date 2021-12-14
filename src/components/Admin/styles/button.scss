@@ -1,6 +1,12 @@
 @import '../styles/globalVariable.scss';
 
 body {
+	.MuiButton-root {
+		font-family: $fontFamily;
+		letter-spacing: unset;
+		font-size: $fontSize3;
+		color: $primaryColor1;
+	}
 	.add-btn {
 		min-width: auto;
 		width: 50px;
@@ -19,7 +25,7 @@ body {
 		}
 		&.active {
 			background: $whiteColor;
-			@include box-shadow(2px 2px 10px rgba(41, 41, 41, 0.12));
+			@include box-shadow(2px 2px 10px $primaryColor2Light1);
 			animation: none;
 			svg {
 				@include transform(rotate(45deg));
@@ -27,6 +33,38 @@ body {
 					fill: $primaryColor1;
 				}
 			}
+		}
+	}
+	.button-close {
+		border: 1px solid $primaryColor2;
+		width: 3.75em;
+		height: 2em;
+		@include border-radius(50px);
+		color: $primaryColor2;
+		font-size: $fontSize5;
+		line-height: $lineHeight5;
+		font-weight: $fontBold;
+		text-transform: uppercase !important;
+		padding: 0.375em 1.4375em;
+		opacity: 0.5;
+		@include transition(0.5s);
+		&:hover {
+			opacity: 1;
+		}
+	}
+	.button-blue-filled {
+		margin-left: 1em;
+		min-width: 6.6875em;
+		@include border-radius(100px);
+		color: $whiteColor;
+		background: $primaryColor1;
+		padding: 0.375em 1.09375em;
+		@include transition(0.5s);
+		@include box-shadow(5px 8px 24px rgba(62, 162, 229, 0.5));
+		&:hover {
+			background: $primaryColor1;
+			color: $whiteColor;
+			box-shadow: 6px 9px 26px rgba(57, 163, 250, 0.5);
 		}
 	}
 }
