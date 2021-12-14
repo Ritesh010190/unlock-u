@@ -22,7 +22,6 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 		assignedUser,
 	} = props;
 	const { t } = useTranslation();
-	console.log(assignedUser);
 	return (
 		<Box>
 			<h2>Roles Detail</h2>

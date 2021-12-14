@@ -10,7 +10,7 @@ interface TransitionDurationProps {
 	enter?: number;
 	exit?: number;
 }
-interface AdminDrawerProps {
+interface MainDrawerProps {
 	drawerClassName?: string;
 	open?: boolean;
 	transitionDuration?: TransitionDurationProps;
@@ -28,7 +28,7 @@ interface AdminDrawerProps {
 	isCancelButtonDisabled?: boolean;
 }
 
-export const AdminDrawer: React.FC<AdminDrawerProps> = (props) => {
+export const MainDrawer: React.FC<MainDrawerProps> = (props) => {
 	const {
 		drawerClassName,
 		open,
