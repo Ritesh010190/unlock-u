@@ -17,17 +17,29 @@ export const ALIGNMENTMAPS = '/alignment-maps';
 export const PEOPLEMAPS = '/people-maps';
 export const PRIVACY_POLICY = '/privacy-policy';
 export const TERMS_OF_USE = '/terms-of-use';
-export const ADMIN_ROUTES = ['admin', 'organization', 'roles', 'users', 'forbidden'];
+export const ADMIN_ROUTES = ['admin', 'forbidden'];
 export const USER_ROUTES = [
 	'admin',
 	'unlock-me',
-	'my-goal',
 	'people',
 	'people-view',
 	'goal-map',
 	'insight',
 	'forbidden',
-	'goal-map-poc',
+	'privacy-policy',
+	'terms-of-use',
+	'type-script-poc',
+	'alignment-maps',
+	'people-maps',
+];
+export const VALID_ROUTES = [
+	'admin',
+	'unlock-me',
+	'people',
+	'people-view',
+	'goal-map',
+	'insight',
+	'forbidden',
 	'privacy-policy',
 	'terms-of-use',
 	'type-script-poc',

@@ -9,9 +9,6 @@ import AdminHeader from '../containers/AdminHeader';
 import Dashboard from '../containers/Dashboard';
 import AlignmentMap from '../containers/AlignmentMap';
 import PeopleMap from '../containers/PeopleMap';
-import Organization from '../containers/Admin/Organization';
-import Roles from '../containers/Admin/Roles';
-import Users from '../containers/Admin/Users';
 import Admin from '../containers/Admin';
 import {
 	getLocalStorageItem,
@@ -31,9 +28,8 @@ import {
 	PRIVACY_POLICY,
 	TERMS_OF_USE,
 	SECRET_LOGIN,
-	USERS,
-	ROLES,
 	INSIGHT,
+	VALID_ROUTES,
 } from './app-url';
 import { updateRoute, changeCycleId } from '../action/common';
 import store from '../store/configureStore';
@@ -323,16 +319,9 @@ export default function AppRoutes(props) {
 		} else if (getLocalStorageItem('userDetail') && (url === '' || url === SECRET_LOGIN || url === '/')) {
 			history.push(HOME);
 		} else {
-			if (getLocalStorageItem('LoginAs') === 'user') {
-				if (USER_ROUTES.findIndex((item) => item === url) === -1) {
-					clearLocalStorage();
-					history.push('/');
-				}
-			} else if (getLocalStorageItem('LoginAs') === 'admin') {
-				if (ADMIN_ROUTES.findIndex((item) => item === url) === -1) {
-					clearLocalStorage();
-					history.push('/');
-				}
+			if (VALID_ROUTES.findIndex((item) => item === url) === -1) {
+				clearLocalStorage();
+				history.push('/');
 			}
 		}
 	};
