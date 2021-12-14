@@ -862,7 +862,6 @@
 	"noUnits": "No Units",
 	"alreadyAssignedLabel": "Already Assigned",
 	"noMemberLabel": "No Member",
-	"AddRolePermission": "Add Role and Permissions",
-	"addRolesLabel":"Add Roles"
-	
+	"addRolesLabel":"Add Roles",
+	"AddRolePermission": "Add Role and Permissions"
 }

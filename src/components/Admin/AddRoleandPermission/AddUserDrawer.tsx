@@ -36,6 +36,8 @@ const AddUserDrawer: React.FC<any> = (props) => {
 		handleDeleteUser,
 	} = props;
 
+	console.log(userList);
+
 	return (
 		<Box className='users-fields' style={{ minHeight: 400 }}>
 			<FormControl variant='outlined' style={{ width: '100%' }}>
@@ -58,8 +60,7 @@ const AddUserDrawer: React.FC<any> = (props) => {
 				{selectedUserList.length > 0 &&
 					selectedUserList.map((item: any, index: number) => (
 						<Box display='flex' key={index}>
-							<Box>{item.label}</Box>
-							<Box>{item.value}</Box>
+							<Box>{item?.label}</Box>
 							<Button onClick={(e) => handleDeleteUser(e, index)}>Delete</Button>
 						</Box>
 					))}

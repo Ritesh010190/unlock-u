@@ -12,9 +12,22 @@
 			justify-content: space-between;
 			padding: 0 3.75em;
 			min-height: 60px;
-			border-bottom: 1px solid rgba(161, 171, 185, 0.5);
-			.MuiTypography-h3 {
+		}
+		.drawer-content {
+			max-height: calc(100vh - 154px);
+			min-height: calc(100vh - 154px);
+			overflow-y: auto;
+			@include custom-scrollbar;
+			.drawer-inner-content {
+				min-height: 65vh;
+				padding: 3.5em 3.75em;
+				margin: 0;
 			}
+		}
+		.drawer-footer-actions {
+			min-height: 5.8125em;
+			padding: 1.625em 3.75em;
+			@include box-shadow(0px 0px 17px rgba(0, 0, 0, 0.08));
 		}
 	}
 }

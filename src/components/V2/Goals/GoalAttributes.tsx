@@ -225,25 +225,7 @@ export const GoalAttributes: React.FC<any> = (props) => {
 	};
 
 	const checkIfOwnerChanged = (event: any) => {
-		if (!goalsAttribute.goalObjectiveId || goalsAttribute.goalStatusId === Enums.GOAL_STATUS_DRAFT) {
-			handleDrawerClose(event, 'save');
-		} else {
-			if (goalsAttribute.owner !== objectiveDetail.owner) {
-				let newOwnerName: string = goalsAttribute.ownerFirstName + ' ' + goalsAttribute.ownerLastName;
-				setGoalAttributeModalProps({
-					open: true,
-					type: 'owner',
-					message: t('ownerChangePrompt', {
-						ownerName: newOwnerName,
-						currentOwnerName: loggedInUserDetail.firstName + ' ' + loggedInUserDetail.lastName,
-					}),
-					module: 'goalAttribute',
-					date: '',
-				});
-			} else {
-				handleDrawerClose(event, 'save');
-			}
-		}
+		handleDrawerClose(event, 'save');
 	};
 
 	const isOKRUpdated = (event: any) => {

@@ -1,0 +1,20 @@
+body {
+	.MuiTypography-h1 {
+		font-size: $fontSize1;
+		font-weight: $fontBold;
+		line-height: $lineHeight1;
+		padding: 0;
+	}
+	.MuiTypography-h2 {
+		font-size: $fontSize2;
+		font-weight: $fontBold;
+		line-height: $lineHeight2;
+		padding: 0;
+	}
+	.MuiTypography-h3 {
+		font-size: $fontSize2;
+		font-weight: $fontMedium;
+		line-height: $lineHeight3;
+		padding: 0;
+	}
+}
