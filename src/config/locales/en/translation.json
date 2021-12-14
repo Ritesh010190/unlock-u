@@ -41,6 +41,11 @@
 	"goalsMap": "OKR Map",
 	"peopleMap": "People Map",
 	"insights": "Insights",
+	"manageUsers": "Manage Users",
+	"role&Permission": "Roles & Permission",
+	"organizations": "Organizations",
+	"roles": "Roles",
+	"users": "Users",
 
 	"AllTabLabel": "ALL",
 	"TeamOkrsLabel": "Team OKRs",
@@ -258,10 +263,6 @@
 	"errorRaisingRequest": "Error while raising Request 1:1",
 	"clearFilterLabel": "Clear Filter",
 	"myProgressLabel": "My Progress",
-
-	"organizations": "Organizations",
-	"roles": "Roles",
-	"users": "Users",
 
 	"aboutUnlockOKR": "About UnlockOKR",
 	"learning": "Learning",
@@ -861,5 +862,7 @@
 	"noUnits": "No Units",
 	"alreadyAssignedLabel": "Already Assigned",
 	"noMemberLabel": "No Member",
-	"AddRolePermission": "Add Role and Permissions"
+	"AddRolePermission": "Add Role and Permissions",
+	"addRolesLabel":"Add Roles"
+	
 }

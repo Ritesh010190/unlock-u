@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { unlockRequest } from '../../../action/myGoal';
 import { Enums } from '../../../config/enums';
 import { OKRDrawer } from '../../Common/OKRDrawer';
+import { AdminDrawer } from '../CommonComponent/AdminDrawer';
 import AddUserDrawer from './AddUserDrawer';
 import RolePermissionDrawerForm from './RolePermissionDrawerForm';
 
@@ -191,7 +192,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 
 	return (
 		<Fragment>
-			<OKRDrawer
+			<AdminDrawer
 				open={openDrawer}
 				transitionDuration={{ enter: 500, exit: 1000 }}
 				headerTitle={t('AddRolePermission')}
@@ -208,15 +209,13 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 						{...props}
 					/>
 				}
-				moreButton={false}
 				handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
 				handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
 				handleCancelClick={(event: any) => handleDrawerClose(event, 'close')}
-				hideDefaultButton={false}
 				isSaveButtonDisabled={disbleSaveButton()}
 			/>
 
-			<OKRDrawer
+			<AdminDrawer
 				open={openUserDrawer}
 				transitionDuration={{ enter: 500, exit: 1000 }}
 				headerTitle={t('addUserLabel')}
@@ -233,12 +232,8 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 						handleDeleteUser={handleDeleteUser}
 					/>
 				}
-				moreButton={false}
-				hideDefaultButton={false}
 				saveButtonText={'Next'}
-				showBackButton={false}
 				drawerClassName={'okr-right-panel kr-sub-panel'}
-				hideCloseIcon={true}
 				handleDrawerClose={(event: any) => handleAddUserDrawerClose(event, 'close')}
 				handleSaveClick={(event: any) => handleAddUserDrawerClose(event, 'save')}
 				handleCancelClick={(event: any) => handleAddUserDrawerClose(event, 'close')}

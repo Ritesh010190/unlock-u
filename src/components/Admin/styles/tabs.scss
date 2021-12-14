@@ -1,0 +1,41 @@
+//@import '../styles/adminGlobalVariable.scss';
+
+/**tab css start here**/
+.admin-tabs {
+	margin-right: 1em;
+	min-height: 60px;
+	.MuiTab-root {
+		min-width: auto;
+		min-height: 60px;
+		opacity: 1;
+		font-size: $fontSize3;
+		font-weight: $fontMedium;
+		margin: 0 0.5em;
+		&:first-child {
+			margin-left: 0px;
+		}
+		.MuiTab-wrapper {
+			@include flex;
+			align-items: center;
+			flex-direction: unset;
+			svg {
+				width: 1em;
+				height: 1em;
+				margin: 0 0.625em 0 0;
+			}
+		}
+		&.Mui-selected {
+			color: $primaryColor1;
+			svg {
+				path {
+					fill: $primaryColor1;
+				}
+			}
+		}
+	}
+
+	.MuiTabs-indicator {
+		height: 3px;
+		background-color: $primaryColor1;
+	}
+}

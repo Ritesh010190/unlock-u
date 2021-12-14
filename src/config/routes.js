@@ -50,6 +50,7 @@ import Logout from '../components/Logout';
 import { resetOkr } from '../action/myGoal';
 import { useLocation } from 'react-router-dom';
 import { GApageView } from './utils';
+import { Admin } from '../components/Admin';
 export default function AppRoutes(props) {
 	const history = useHistory();
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
@@ -299,7 +300,9 @@ export default function AppRoutes(props) {
 				{userTypeLogin === 'admin' ? (
 					<div className={`${url}-wrapper admin-wrapper wrapper`}>
 						<AdminHeader {...props} switchUser={switchUser} loginAs={loginAs} />
-						<main role='main' className={url === 'people-view' ? 'people-main-wrapper' : 'main-wrapper'}>
+
+						<main role='main' className={'main-wrapper'}>
+							<Admin {...props} />
 							{props.children}
 						</main>
 					</div>
