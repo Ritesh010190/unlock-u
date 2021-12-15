@@ -292,7 +292,6 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 						return item;
 				  })
 				: [];
-
 		if (data.metricId === 2) {
 			type === 1 ? setAnchorEl(event.currentTarget) : setAnchorEl(event);
 			setOpenMenu(anchorEl ? false : true);
@@ -302,14 +301,14 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			//setIsNoUnitOrBoolean(selectedCurrencyDetails);
 			setIsBoolean(null);
 			//updateKeyAttrDetail('currencyId', selectedCurrencyDetails?.dataId);
-		} else { 
+		} else {
 			setAnchorEl(null);
 			setOpenMenu(false);
 			setKeyAttribute({ ...keyAttribute, currencyId: 0 });
 		}
 		setMetricData(updatedData);
 		updateKeyAttrDetail('metricId', data.metricId);
-		setSelectedCurrency(null);
+		setSelectedCurrency(selectedCurrency || null);
 		if ([Enums.ONE, Enums.THREE].includes(data.metricId)) {
 			setIsNoUnitOrBoolean(data);
 			setIsBoolean(null);
@@ -962,12 +961,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								</Box>
 							</Box>
 							<Box className='kr-metrics-fileds'>
-								{selectedMetricDetail?.selectedMetric &&
-								(selectedMetricDetail?.selectedMetric?.metricId === 1 ||
-									selectedMetricDetail?.selectedMetric?.metricId === 3 ||
-									(selectedMetricDetail?.selectedMetric?.metricId === 2 &&
-										selectedMetricDetail?.selectedCurrencyDetail &&
-										selectedMetricDetail?.selectedCurrencyDetail !== undefined)) ? (
+								{Boolean(isNoUnitOrBoolean) && !Boolean(isBoolean) ? (
 									<Typography component='div' ref={metricsFieldRef}>
 										<Box display='flex'>
 											<TextField
