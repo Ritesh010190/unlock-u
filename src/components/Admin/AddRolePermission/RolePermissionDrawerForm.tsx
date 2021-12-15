@@ -1,5 +1,5 @@
 import { Box, Collapse, Switch, TextField, Typography, Tabs, Tab } from '@material-ui/core';
-import React, { Fragment } from 'react';
+import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { OKRCKEditor } from '../../Common/OKRCKEditor';
 import { Button } from '@material-ui/core';
@@ -107,11 +107,6 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 									}
 									handleAddUserClick={handleAssignModal}
 								/>
-
-								{assignedUser &&
-									assignedUser.length > 0 &&
-									assignedUser.map((item: any, index: number) => <Box>{item.label}</Box>)}
-								{/* <Button onClick={handleAssignModal}>Open another drawer</Button> */}
 							</Box>
 						</>
 					)}
