@@ -1,4 +1,4 @@
-import { Box, Collapse, Switch, TextField, Typography, Tabs, Tab } from '@material-ui/core';
+import { Box, Collapse, Switch, TextField, Typography, Tabs, Tab, Grid } from '@material-ui/core';
 import React, { Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
 import { OKRCKEditor } from '../../Common/OKRCKEditor';
@@ -58,22 +58,17 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 								/>
 							</Box>
 							<Box className='drawer-input-field'>
-								<Button className='btn-link'>
+								<Button className='btn-small-text desc-btn-link'>
 									<AddIconSvg />
 									{t('objectiveDescLabel')}
 								</Button>
-							</Box>
-							<Typography> + DESCRIPTION </Typography>
-
-							<Box className='descriptionBox'>
 								<Collapse in={true}>
-									<Box className='obj-desc'>
+									<Box className='description-field'>
 										<OKRCKEditor
 											name='roleDescription'
 											className={'text-editor'}
 											toolbarClassName={'text-editor-toolbar'}
 											editorClassName={'text-editor-textarea'}
-											label={t('objectiveDescLabel')}
 											placeholder={t('objectiveDescPlaceholder')}
 											description={roleData.roleDescription}
 											handleEditorChange={(value: string) => {
@@ -84,22 +79,20 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 									</Box>
 								</Collapse>
 							</Box>
-
-							<Switch
-								name='status'
-								checked={roleData.status}
-								onChange={handleChangeValue}
-								inputProps={{ 'aria-label': 'controlled' }}
-							/>
-
-							<Switch
-								name='isActive'
-								checked={roleData.isActive}
-								onChange={handleChangeValue}
-								inputProps={{ 'aria-label': 'controlled' }}
-							/>
-
-							<Box>
+							<Box className='drawer-input-field'>
+								<Grid component='label' container alignItems='center' spacing={1}>
+									<Grid item>{t('publicLabel')}</Grid>
+									<Grid item>
+										<Switch
+											name='status'
+											checked={roleData.status}
+											onChange={handleChangeValue}
+											inputProps={{ 'aria-label': 'controlled' }}
+										/>
+									</Grid>
+								</Grid>
+							</Box>
+							<Box className='drawer-input-field'>
 								<UserAvatarGroup
 									{...props}
 									assignedUserDetails={

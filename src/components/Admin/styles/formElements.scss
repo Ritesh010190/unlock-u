@@ -11,6 +11,9 @@ body {
         font-size: $fontSize3;
         line-height: $lineHeight2;
         color: $primaryColor2;
+        &.Mui-focused{
+            color: $primaryColor2;
+        }
     }
     .MuiInputBase-root,
     .MuiInputBase-input {
@@ -20,6 +23,11 @@ body {
         line-height: $lineHeight2;
         height: auto;
         @include border-radius(6px);
+        @include transition(0.25s);
+        &.Mui-focused{
+            border: 1.4px solid $primaryColor1;
+            box-shadow: 0px 0px 5px $primaryColor1Light2;
+        }
     }
     .MuiInputBase-root {
         padding: 0 1em;
@@ -36,5 +44,15 @@ body {
         .field-col1{
             width: calc(50% - 15px);  
         }
+        .desc-btn-link{
+            svg {
+                width: 0.75em;
+                height: 0.75em;
+                margin-right: 0.325em;
+                path {
+                    fill: $primaryColor1;
+                }
+            }
+        }   
     }
 }
