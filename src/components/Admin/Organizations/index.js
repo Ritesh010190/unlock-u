@@ -93,6 +93,7 @@ export default function Organizations(props) {
 					height: '100vh',
 				}}
 				ref={treeRef}
+				className='organization-wrapper'
 			>
 				<Tree
 					useCollapseData={true}

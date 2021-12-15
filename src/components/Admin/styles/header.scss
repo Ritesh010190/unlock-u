@@ -396,7 +396,7 @@ body {
 							height: 100%;
 							width: 3.25em;
 							justify-content: center;
-							@include transition(all ease-in-out 0.5s)
+							@include transition(all ease-in-out 0.5s);
 						}
 						&.unread-message {
 							.MuiTypography-body1 {
@@ -448,7 +448,7 @@ body {
 		border-top: 1px solid $otherColor17Light4;
 		.MuiPaper-elevation1 {
 			box-shadow: none;
-			@include transition(all ease-in-out 0.25s)
+			@include transition(all ease-in-out 0.25s);
 			&.Mui-expanded {
 				margin: 0;
 			}
@@ -591,9 +591,11 @@ body {
 }
 /**subheader**/
 .adminsubHeader {
-	padding: 1.5em 0 0;
-	border-bottom: 1px solid rgba(161, 171, 185, 0.5);
-	@include flex;
-	align-items: center;
-	justify-content: space-between;
+	padding: 1.5em 3%;
+	.adminsubHeaderInner {
+		border-bottom: 1px solid rgba(161, 171, 185, 0.5);
+		@include flex;
+		align-items: center;
+		justify-content: space-between;
+	}
 }

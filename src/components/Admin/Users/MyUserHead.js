@@ -153,7 +153,7 @@ export default function MyUserHead(props) {
 
 	return (
 		<div className={x.join(' ')}>
-			<div className='global-header'>
+			<div className='global-header admin-user-header'>
 				<div className='global-head-info'>
 					<Fragment>
 						<div className='global-head-title'>

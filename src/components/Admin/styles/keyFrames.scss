@@ -68,3 +68,34 @@
 	}
 }
 
+@keyframes slideUp {
+	from {
+		opacity: 0;
+		@include transform(translateY(-50px));
+	}
+	to {
+		opacity: 1;
+		@include transform(translateY(0));
+	}
+}
+
+@-webkit-keyframes slideUp {
+	0% {
+		opacity: 0;
+		@include transform(translateY(-50px));
+	}
+	100% {
+		opacity: 1;
+		@include transform(translateY(0));
+	}
+}
+@-moz-keyframes slideUp {
+	0% {
+		opacity: 0;
+		@include transform(translateY(-50px));
+	}
+	100% {
+		opacity: 1;
+		@include transform(translateY(0));
+	}
+}
