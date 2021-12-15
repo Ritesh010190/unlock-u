@@ -5,6 +5,7 @@ import { OKRCKEditor } from '../../Common/OKRCKEditor';
 import { Button } from '@material-ui/core';
 import '../styles/formElements.scss';
 import { AddIconSvg, AddRoleIcon, UserIcon } from '../CommonComponent/CommonSvgIcon';
+import { UserAvatarGroup } from '../CommonComponent/UserAvatarGroup';
 
 interface RolePermissionFormProps {}
 
@@ -91,12 +92,26 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 								inputProps={{ 'aria-label': 'controlled' }}
 							/>
 
+							<Switch
+								name='isActive'
+								checked={roleData.isActive}
+								onChange={handleChangeValue}
+								inputProps={{ 'aria-label': 'controlled' }}
+							/>
+
 							<Box>
-								<Typography>Assign Users</Typography>
+								<UserAvatarGroup
+									{...props}
+									assignedUserDetails={
+										assignedUser && assignedUser.length > 0 && assignedUser.map((item: any, index: number) => item)
+									}
+									handleAddUserClick={handleAssignModal}
+								/>
+
 								{assignedUser &&
 									assignedUser.length > 0 &&
 									assignedUser.map((item: any, index: number) => <Box>{item.label}</Box>)}
-								<Button onClick={handleAssignModal}>Open another drawer</Button>
+								{/* <Button onClick={handleAssignModal}>Open another drawer</Button> */}
 							</Box>
 						</>
 					)}

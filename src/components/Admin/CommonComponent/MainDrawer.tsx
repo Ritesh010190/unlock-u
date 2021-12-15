@@ -55,14 +55,16 @@ export const MainDrawer: React.FC<MainDrawerProps> = (props) => {
 			transitionDuration={DrawerTransitionSetting}
 		>
 			<Box className='drawer-area'>
-				<Box className='drawer-head'>
-					<Box className='drawer-head-left'>
-						<Typography variant='h3'>{headerTitle || ''}</Typography>
+				{headerTitle && (
+					<Box className='drawer-head'>
+						<Box className='drawer-head-left'>
+							<Typography variant='h3'>{headerTitle}</Typography>
+						</Box>
+						<Box className='drawer-head-right'>
+							<OKRButton className={'btn-close'} text={'Close'} handleClick={handleDrawerClose} />
+						</Box>
 					</Box>
-					<Box className='drawer-head-right'>
-						<OKRButton className={'btn-close'} text={'Close'} handleClick={handleDrawerClose} />
-					</Box>
-				</Box>
+				)}
 				{loader && <LinearLoader />}
 				<Box className='drawer-content'>
 					{/* Need to render children */}

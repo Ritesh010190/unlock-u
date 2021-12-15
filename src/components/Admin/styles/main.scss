@@ -31,7 +31,23 @@ body {
 	.MuiListItemText-root {
 		margin: 0px;
 	}
-
+	.MuiChip-root {
+		background: $otherColor16;
+		height: 1em;
+		min-width: 3.0625em;
+		@include border-radius(10px);
+		padding: 0 0.4375em;
+		.MuiChip-label {
+			font-size: $fontSize6;
+			font-weight: $fontBold;
+			line-height: $lineHeight5;
+			padding: 0px;
+			display: block;
+			text-align: center;
+			margin-top: -0.01em;
+			text-transform: uppercase;
+		}
+	}
 	/**drawer close button**/
 	.drawer-close-btn {
 		width: 1.75em;

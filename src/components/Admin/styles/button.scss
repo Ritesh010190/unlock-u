@@ -35,13 +35,28 @@ body {
 			}
 		}
 	}
-	.btn{
-
+	.add-btn2 {
+		min-width: auto;
+		width: 30px;
+		height: 30px;
+		background: $primaryColor1;
+		@include border-radius(100%);
+		box-shadow: none;
+		border: 1.6px solid $primaryColor1;
+		animation: none;
+		&:hover {
+			background: $primaryColor1;
+			@include box-shadow(6px 9px 26px $primaryColor1Light2);
+		}
+		svg {
+			width: 14px;
+		}
 	}
-	.btn-default{
-
+	.btn {
 	}
-	.btn-primary{
+	.btn-default {
+	}
+	.btn-primary {
 		margin-left: 1em;
 		min-width: 6.6875em;
 		@include border-radius(100px);
@@ -59,21 +74,16 @@ body {
 			background-color: $secondaryColor2;
 			color: $otherColor17;
 		}
-
 	}
-	.btn-success{
-
+	.btn-success {
 	}
-	.btn-info{
-
+	.btn-info {
 	}
-	.btn-warning{
-
+	.btn-warning {
 	}
-	.btn-danger{
-
+	.btn-danger {
 	}
-	.btn-link{
+	.btn-link {
 		min-width: auto;
 		height: 35px;
 		line-height: 35px;
