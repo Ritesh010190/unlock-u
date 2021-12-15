@@ -4,7 +4,7 @@ import { AdminTabPanel } from './AdminListingTabs';
 import Organizations from './Organizations';
 import { SubHeader } from './SubHeader';
 import Users from './Users';
-import RolesnPermisson from './AddRoleandPermission/RolePermission';
+import RolesnPermisson from './AddRolePermission/RolePermission';
 
 export const Admin: React.FC<any> = (props: any) => {
 	const [tabSelected, setTabSelected] = useState<Number>(0);

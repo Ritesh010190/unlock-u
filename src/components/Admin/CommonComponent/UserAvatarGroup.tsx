@@ -6,7 +6,7 @@ import { OKRButton } from '../../Common/OKRButton';
 import '../styles/assignUser.scss';
 import { AvtarPlaceholderIcon } from './CommonSvgIcon';
 import { getUserName } from '../../../config/utils';
-import { AssignedUserListPopover } from './AssignedUserListPopover';
+import { AssignedUserListPopover } from './UserListPopover';
 import { useTranslation } from 'react-i18next';
 
 interface AssignedUserDetailsProps {
@@ -15,6 +15,7 @@ interface AssignedUserDetailsProps {
 	firstName?: String;
 	lastName?: String;
 	fullName?: String;
+	imagePath?: string;
 }
 interface UserAvatarGroupProps {
 	assignedUserDetails?: Array<AssignedUserDetailsProps>;
@@ -57,6 +58,7 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 								<Avatar
 									className={`${assignedUserDetails.length <= 6 ? 'removeBlue' : ''}`}
 									key={`user-icon-${item.employeeId}`}
+									src={item.imagePath || ''}
 								>
 									{getUserName({
 										firstName: item.firstName || '',
