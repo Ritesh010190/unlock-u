@@ -7,6 +7,7 @@ import '../styles/assignUser.scss';
 import { AvtarPlaceholderIcon } from './CommonSvgIcon';
 import { getUserName } from '../../../config/utils';
 import { AssignedUserListPopover } from './AssignedUserListPopover';
+import { useTranslation } from 'react-i18next';
 
 interface AssignedUserDetailsProps {
 	image?: string;
@@ -38,7 +39,7 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 		setOpen(false);
 		setAnchorEl(null);
 	};
-	console.log(assignedUserDetails);
+	const { t } = useTranslation();
 	return (
 		<Box className='assign-users'>
 			<Box className='assign-users-inner'>
@@ -78,17 +79,18 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 							anchorEl={anchorEl}
 							setAnchorEl={setAnchorEl}
 							assignedUserDetails={assignedUserDetails}
+							t={t}
 						/>
 					)}
 				</Box>
 				<OKRButton className='add-btn2' icon={<AddIconSvg />} color='primary' handleClick={handleAddUserClick} />
 				<Typography variant='subtitle1'>
-					<em>{subTitle || 'Assign Users'}</em>
+					<em>{subTitle || t('assigneUser')}</em>
 				</Typography>
 			</Box>
 			<Box className='help-text'>
 				<Typography variant='subtitle1'>
-					<em>{helpText || 'You can Assign this Role to multiple Users.'}</em>
+					<em>{helpText || t('assigneUserHelpText')}</em>
 				</Typography>
 			</Box>
 		</Box>

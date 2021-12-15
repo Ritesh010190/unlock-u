@@ -26,6 +26,7 @@ interface MainDrawerProps {
 	cancelBtnClass?: string;
 	cancelBtnIcon?: React.ReactNode;
 	isCancelButtonDisabled?: boolean;
+	rightCloseBtn?: boolean;
 }
 
 export const MainDrawer: React.FC<MainDrawerProps> = (props) => {
@@ -44,6 +45,7 @@ export const MainDrawer: React.FC<MainDrawerProps> = (props) => {
 		cancelBtnClass,
 		cancelBtnIcon,
 		isCancelButtonDisabled,
+		rightCloseBtn = false,
 	} = props;
 	const { t } = useTranslation();
 
@@ -55,8 +57,13 @@ export const MainDrawer: React.FC<MainDrawerProps> = (props) => {
 			open={open || false}
 			transitionDuration={DrawerTransitionSetting}
 		>
+			{rightCloseBtn && (
+				<Button className='maindrawer-close-btn' onClick={handleDrawerClose}>
+					<RightArrowIcon />
+				</Button>
+			)}
 			<Box className='drawer-area'>
-				{headerTitle &&
+				{headerTitle && (
 					<Box className='drawer-head'>
 						<Box className='drawer-head-left'>
 							<Typography variant='h3'>{headerTitle}</Typography>
@@ -65,7 +72,7 @@ export const MainDrawer: React.FC<MainDrawerProps> = (props) => {
 							<OKRButton className={'button-close'} text={'Close'} handleClick={handleDrawerClose} />
 						</Box>
 					</Box>
-				}
+				)}
 				{loader && <LinearLoader />}
 				<Box className='drawer-content'>
 					{/* Need to render children */}

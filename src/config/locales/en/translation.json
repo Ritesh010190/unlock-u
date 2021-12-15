@@ -866,5 +866,9 @@
 	"addRolePermission": "Add Role and Permissions",
 	"roleDetail": "Role Details",
 	"manageUser": "Manage Users",
-	"roleDescriptionRequired": "Please enter role description"
+	"roleDescriptionRequired": "Please enter role description",
+	"addUsersLabel":"Add Users",
+	"assigneUser":"Assign Users",
+	"assigneUserHelpText":"You can Assign this Role to multiple Users.",
+	"assignedUsers":"Assigned Users"
 }
