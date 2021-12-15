@@ -302,7 +302,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			//setIsNoUnitOrBoolean(selectedCurrencyDetails);
 			setIsBoolean(null);
 			//updateKeyAttrDetail('currencyId', selectedCurrencyDetails?.dataId);
-		} else {
+		} else { 
 			setAnchorEl(null);
 			setOpenMenu(false);
 			setKeyAttribute({ ...keyAttribute, currencyId: 0 });
