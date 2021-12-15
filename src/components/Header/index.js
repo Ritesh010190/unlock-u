@@ -44,9 +44,9 @@ export default function Header(props) {
 	const { t } = useTranslation();
 
 	useEffect(() => {
-		document.body.classList.add('userSection');
+		document.body.classList.add('user-body-class');
 		return () => {
-			document.body.classList.remove('userSection');
+			document.body.classList.remove('user-body-class');
 		};
 	}, [history.location]);
 

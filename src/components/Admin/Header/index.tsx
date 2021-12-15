@@ -42,9 +42,9 @@ export const Header: React.FC<any> = (props) => {
 	const { t } = useTranslation();
 
 	useEffect(() => {
-		document.body.classList.add('adminSection');
+		document.body.classList.add('admin-body-class');
 		return () => {
-			document.body.classList.remove('adminSection');
+			document.body.classList.remove('admin-body-class');
 		};
 	}, [history.location]);
 

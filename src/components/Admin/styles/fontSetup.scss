@@ -1,4 +1,4 @@
-body {
+body.admin-body-class {
 	.MuiTypography-h1 {
 		font-size: $fontSize1;
 		font-weight: $fontBold;
@@ -38,8 +38,8 @@ body {
 	}
 
 	.MuiTypography-body2 {
-		font-size: $fontSize4;
-		line-height: $lineHeight4;
+		font-size: $fontSize5;
+		line-height: $lineHeight5;
 		color: $primaryColor2;
 	}
 	.MuiTypography-subtitle1 {

@@ -1,40 +1,40 @@
 @import '../styles/globalVariable.scss';
 
-body {
-    label + .MuiInput-formControl{
-        margin:0;
-    }
-    .MuiFormLabel-root {
-        padding-bottom: 0.75em;
-        position: static;
-        transform: unset;
-        font-size: $fontSize3;
-        line-height: $lineHeight2;
-        color: $primaryColor2;
-    }
-    .MuiInputBase-root,
-    .MuiInputBase-input {
-        font-family: $fontFamily;
-        font-size: $fontSize3;
-        color: $primaryColor2;
-        line-height: $lineHeight2;
-        height: auto;
-        @include border-radius(6px);
-    }
-    .MuiInputBase-root {
-        padding: 0 1em;
-        border: 1.4px solid $otherColor17Light1;
-        &:before,
-        &:after{
-            display:none;
-        }
-    }   
+body.admin-body-class {
+	label + .MuiInput-formControl {
+		margin: 0;
+	}
+	.MuiFormLabel-root {
+		padding-bottom: 0.75em;
+		position: static;
+		transform: unset;
+		font-size: $fontSize3;
+		line-height: $lineHeight2;
+		color: $primaryColor2;
+	}
+	.MuiInputBase-root,
+	.MuiInputBase-input {
+		font-family: $fontFamily;
+		font-size: $fontSize3;
+		color: $primaryColor2;
+		line-height: $lineHeight2;
+		height: auto;
+		@include border-radius(6px);
+	}
+	.MuiInputBase-root {
+		padding: 0 1em;
+		border: 1.4px solid $otherColor17Light1;
+		&:before,
+		&:after {
+			display: none;
+		}
+	}
 }
-.drawer-form-fields{
-    .drawer-input-field{
-        padding: 0 3.75em;
-        .field-col1{
-            width: calc(50% - 15px);  
-        }
-    }
+.drawer-form-fields {
+	.drawer-input-field {
+		padding: 0 3.75em;
+		.field-col1 {
+			width: calc(50% - 15px);
+		}
+	}
 }
