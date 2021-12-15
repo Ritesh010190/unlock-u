@@ -3,6 +3,8 @@ import React, { Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
 import { OKRCKEditor } from '../../Common/OKRCKEditor';
 import { Button } from '@material-ui/core';
+import '../styles/formElements.scss';
+import { AddIconSvg, AddRoleIcon, UserIcon } from '../CommonComponent/CommonSvgIcon';
 
 interface RolePermissionFormProps {}
 
@@ -38,56 +40,67 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 				<Tab disabled label={t('manageUser')} value={1} {...a11yProps(1)} />
 			</Tabs>
 			<Box className='drawer-tabs-panel'>
-				{tabSelected === 0 && (
-					<>
-						<Typography>Role Name</Typography>
-						<TextField
-							error={formError?.roleName}
-							value={roleData.roleName}
-							name='roleName'
-							helperText={formError?.roleName}
-							onChange={handleChangeValue}
-							onBlur={trimValueOnBlur}
-						/>
+				<form className='drawer-form-fields' noValidate autoComplete='off'>
+					{tabSelected === 0 && (
+						<>
+							<Box className='drawer-input-field'>
+								<TextField
+									className='field-col1'
+									label={t('roleNameLabel')}
+									placeholder={t('rolePlaceholder')}
+									error={formError?.roleName}
+									value={roleData.roleName}
+									name='roleName'
+									helperText={formError?.roleName}
+									onChange={handleChangeValue}
+									onBlur={trimValueOnBlur}
+								/>
+							</Box>
+							<Box className='drawer-input-field'>
+								<Button className='btn-link'>
+									<AddIconSvg />
+									{t('objectiveDescLabel')}
+								</Button>
+							</Box>
+							<Typography> + DESCRIPTION </Typography>
 
-						<Typography> + DESCRIPTION </Typography>
+							<Box className='descriptionBox'>
+								<Collapse in={true}>
+									<Box className='obj-desc'>
+										<OKRCKEditor
+											name='roleDescription'
+											className={'text-editor'}
+											toolbarClassName={'text-editor-toolbar'}
+											editorClassName={'text-editor-textarea'}
+											label={t('objectiveDescLabel')}
+											placeholder={t('objectiveDescPlaceholder')}
+											description={roleData.roleDescription}
+											handleEditorChange={(value: string) => {
+												handleDescription(value);
+											}}
+										/>
+										<Typography style={mystyle}>{formError?.roleDescription}</Typography>
+									</Box>
+								</Collapse>
+							</Box>
 
-						<Box className='descriptionBox'>
-							<Collapse in={true}>
-								<Box className='obj-desc'>
-									<OKRCKEditor
-										name='roleDescription'
-										className={'text-editor'}
-										toolbarClassName={'text-editor-toolbar'}
-										editorClassName={'text-editor-textarea'}
-										label={t('objectiveDescLabel')}
-										placeholder={t('objectiveDescPlaceholder')}
-										description={roleData.roleDescription}
-										handleEditorChange={(value: string) => {
-											handleDescription(value);
-										}}
-									/>
-									<Typography style={mystyle}>{formError?.roleDescription}</Typography>
-								</Box>
-							</Collapse>
-						</Box>
+							<Switch
+								name='status'
+								checked={roleData.status}
+								onChange={handleChangeValue}
+								inputProps={{ 'aria-label': 'controlled' }}
+							/>
 
-						<Switch
-							name='status'
-							checked={roleData.status}
-							onChange={handleChangeValue}
-							inputProps={{ 'aria-label': 'controlled' }}
-						/>
-
-						<Box>
-							<Typography>Assign Users</Typography>
-							{assignedUser &&
-								assignedUser.length > 0 &&
-								assignedUser.map((item: any, index: number) => <Box>{item.label}</Box>)}
-							<Button onClick={handleAssignModal}>Open another drawer</Button>
-						</Box>
-					</>
-				)}
+							<Box>
+								<Typography>Assign Users</Typography>
+								{assignedUser &&
+									assignedUser.length > 0 &&
+									assignedUser.map((item: any, index: number) => <Box>{item.label}</Box>)}
+								<Button onClick={handleAssignModal}>Open another drawer</Button>
+							</Box>
+						</>
+					)}
+				</form>
 			</Box>
 		</>
 	);

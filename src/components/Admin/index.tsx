@@ -4,7 +4,6 @@ import { AdminTabPanel } from './AdminListingTabs';
 import Organizations from './Organizations';
 import { SubHeader } from './SubHeader';
 import Users from './Users';
-import Roles from './Roles';
 import RolesnPermisson from './AddRoleandPermission/RolePermission';
 
 export const Admin: React.FC<any> = (props: any) => {
