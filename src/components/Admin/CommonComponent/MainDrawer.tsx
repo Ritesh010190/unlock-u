@@ -1,9 +1,10 @@
 import React from 'react';
-import { Drawer, Box, Typography } from '@material-ui/core';
+import { Drawer, Box, Typography, Button } from '@material-ui/core';
 import { OKRButton } from '../../Common/OKRButton';
 import { DrawerTransitionSetting } from '../../../config/utils';
 import { useTranslation } from 'react-i18next';
 import LinearLoader from '../../Common/Loader';
+import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 
 interface TransitionDurationProps {
 	enter?: number;
@@ -25,6 +26,7 @@ interface MainDrawerProps {
 	cancelBtnClass?: string;
 	cancelBtnIcon?: React.ReactNode;
 	isCancelButtonDisabled?: boolean;
+	rightCloseBtn?: boolean;
 }
 
 export const MainDrawer: React.FC<MainDrawerProps> = (props) => {
@@ -43,6 +45,7 @@ export const MainDrawer: React.FC<MainDrawerProps> = (props) => {
 		cancelBtnClass,
 		cancelBtnIcon,
 		isCancelButtonDisabled,
+		rightCloseBtn = false,
 	} = props;
 	const { t } = useTranslation();
 
@@ -54,6 +57,11 @@ export const MainDrawer: React.FC<MainDrawerProps> = (props) => {
 			open={open || false}
 			transitionDuration={DrawerTransitionSetting}
 		>
+			{rightCloseBtn && (
+				<Button className='maindrawer-close-btn' onClick={handleDrawerClose}>
+					<RightArrowIcon />
+				</Button>
+			)}
 			<Box className='drawer-area'>
 				{headerTitle && (
 					<Box className='drawer-head'>

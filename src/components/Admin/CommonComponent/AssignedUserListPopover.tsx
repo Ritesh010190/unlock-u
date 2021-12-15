@@ -14,7 +14,7 @@ import {
 } from '@material-ui/core';
 
 export const AssignedUserListPopover: React.FC<any> = (props) => {
-	const { assignedUserDetails, open, anchorEl, setOpen, setAnchorEl, poperContainer } = props;
+	const { open, anchorEl, setOpen, setAnchorEl, poperContainer, t } = props;
 
 	const handleClose = () => {
 		setOpen(false);
@@ -33,7 +33,7 @@ export const AssignedUserListPopover: React.FC<any> = (props) => {
 			<ClickAwayListener onClickAway={handleClose}>
 				<Box className='assignedUser-details-inner'>
 					<Box className='assignedUser-details-head'>
-						<Typography variant='h4'>Assigned Users</Typography>
+						<Typography variant='h4'>{t('assignedUsers')}</Typography>
 					</Box>
 					<MenuList className='assignedUser-details-list'>
 						<MenuItem>

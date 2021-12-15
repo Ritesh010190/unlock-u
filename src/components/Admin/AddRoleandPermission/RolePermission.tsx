@@ -236,7 +236,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	const handleTabChange = (event: React.ChangeEvent<HTMLInputElement>, newValue: Number) => {
 		event.preventDefault();
 		setTabSelected(newValue);
-	}
+	};
 
 	return (
 		<Fragment>
@@ -287,9 +287,10 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 						/>
 					</Box>
 				}
-				saveButtonText={'Next'}
+				saveButtonText={'Add'}
+				rightCloseBtn={true}
 				isSaveButtonDisabled={!selectedUserList.length}
-				drawerClassName={'okr-right-panel kr-sub-panel'}
+				drawerClassName={'main-drawer-panel main-drawer-subpanel'}
 				handleDrawerClose={(event: any) => handleAddUserDrawerClose(event, 'close')}
 				handleSaveClick={(event: any) => handleAddUserDrawerClose(event, 'save')}
 				handleCancelClick={(event: any) => handleAddUserDrawerClose(event, 'close')}
