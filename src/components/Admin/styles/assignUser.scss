@@ -146,7 +146,7 @@
 		padding: 1.25em 0.75em 0;
 	}
 	.users-list-head {
-		padding: 1.25em 0.75em;
+		padding: 1em 0.75em 1.25em;
 		.MuiList-root {
 			@include flex;
 			align-items: center;
@@ -154,7 +154,7 @@
 			.MuiListItem-gutters {
 				padding: 0;
 				&.user-col1 {
-					width: 48%;
+					width: 49%;
 				}
 				&.user-col2 {
 					width: 50%;
@@ -175,6 +175,7 @@
 				.sortable-label {
 					@include flex;
 					align-items: center;
+					cursor: pointer;
 					svg {
 						max-width: 1em;
 						max-height: 0.9em;
@@ -186,7 +187,7 @@
 	}
 	.users-list-content {
 		.users-list-row {
-			padding: 0.75em;
+			padding: 0.6875em 0.75em;
 			cursor: pointer;
 			@include transition(0.3s);
 			.MuiList-root {
@@ -195,7 +196,7 @@
 				.MuiListItem-gutters {
 					padding: 0px;
 					&.user-col1 {
-						width: 48%;
+						width: 49%;
 					}
 					&.user-col2 {
 						width: 50%;
@@ -209,11 +210,16 @@
 					}
 					.btn-cross {
 						position: absolute;
-						right: -1.125em;
+						right: -0.625em;
 						top: 0px;
 						opacity: 0;
 						pointer-events: none;
 						@include transition(0.5s);
+						svg {
+							path {
+								stroke: $primaryColor1;
+							}
+						}
 					}
 				}
 			}

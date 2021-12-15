@@ -187,8 +187,11 @@ body {
 /**user no record**/
 .user-no-record {
 	text-align: center;
-	padding: 4.6875em 0 0;
+	padding: 5em 0 0;
+	.MuiTypography-body1 {
+		margin-bottom: 10px;
+	}
 	object {
-		margin-top: 50px;
+		margin-top: 3.125em;
 	}
 }
