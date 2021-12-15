@@ -6,6 +6,7 @@ import { MainDrawer } from '../CommonComponent/MainDrawer';
 import AddUserDrawer from './AddUserDrawer';
 import RolePermissionDrawerForm from './RolePermissionDrawerForm';
 import AlertDialog from '../../Common/Dialog';
+import { useSnackbar } from 'notistack';
 interface RolesnPermissonProps {
 	addRolePermission?: (event: any) => void;
 }
@@ -30,6 +31,9 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	const { t } = useTranslation();
 	const [modalOpen, setModalOpen] = useState(false);
 	const [tabSelected, setTabSelected] = useState<any>(0);
+	const [formEdited, setFormEdited] = useState<boolean>(false);
+
+	const { enqueueSnackbar } = useSnackbar();
 
 	/**
 	 *
@@ -61,20 +65,34 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		if (type === 'save') {
 			if (validateForm()) {
 				saveNewRoleAndPermission();
-				setOpenDrawer(!openDrawer);
 			}
-		} else if (type === 'close') {
+		} else if (type === 'cancel') {
 			setOpenDrawer(!openDrawer);
+		} else if (type === 'close') {
+			setModalOpen(true);
 		}
+	};
+
+	const showApiMsgs = (msg: any, variant: any) => {
+		enqueueSnackbar(msg, {
+			variant: variant,
+			autoHideDuration: 5000,
+		});
 	};
 
 	/**
 	 * Save new role
 	 */
 	const saveNewRoleAndPermission = async () => {
-		const response: any = await addRolePermission(roleData);
+		// roleData, setroleData
+		const roleObj = { ...roleData };
+		roleObj.assignEmployeeIds = assignedUser.map((item: any) => item.employeeId);
+		roleObj.permissionIds = [];
+		const response: any = await addRolePermission(roleObj);
 		if (response.data.status === Enums.STATUS_SUCCESS) {
 			setFormError({});
+			showApiMsgs(response?.data?.messageList?.messageSuccess, 'success');
+			setOpenDrawer(!openDrawer);
 		}
 	};
 
@@ -84,6 +102,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	 */
 	const handleChangeValue = (event: React.ChangeEvent<HTMLInputElement>) => {
 		const { value, name } = event.target;
+		setFormEdited(true);
 		if (name === 'isActive') {
 			setroleData({ ...roleData, [name]: event.target.checked });
 		} else {
@@ -121,6 +140,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	const handleAddUserDrawerClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
 		if (type === 'save') {
 			setAssignedUser(selectedUserList);
+			setFormEdited(true);
 			setOpenUserDrawer(!openUserDrawer);
 		} else {
 			setSelectedUserList(assignedUser);
@@ -162,6 +182,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	 */
 	const fetchUsers = () => {
 		const data = `pageIndex=0&pageSize=999`;
+
 		props
 			.getAllUsers(data)
 			.then((response: any) => {
@@ -195,7 +216,8 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	 *
 	 * @param selectedOptions Array
 	 */
-	const onSelectEmployee = (selectedOptions: any) => {
+	const onSelectEmployee = (selectedOptions: any, actionMeta: any) => {
+		console.log(actionMeta);
 		setEmployeeList(selectedOptions);
 	};
 
@@ -265,7 +287,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 				saveButtonText={'Add'}
 				handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
 				handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
-				handleCancelClick={(event: any) => handleDrawerClose(event, 'close')}
+				handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
 			/>
 
 			<MainDrawer

@@ -8,6 +8,7 @@
 @import '../styles/popperMenu.scss';
 @import '../styles/header.scss';
 @import '../styles/drawer.scss';
+@import '../styles/overwrite.scss';
 
 .main-wrapper {
 	max-width: 98%;
@@ -65,6 +66,7 @@ body {
 		}
 	}
 }
+
 /* loader styling */
 .MuiLinearProgress-colorPrimary {
 	background-color: #dcdbdc;
@@ -184,14 +186,23 @@ body {
 	}
 }
 
-/**user no record**/
-.user-no-record {
-	text-align: center;
-	padding: 5em 0 0;
-	.MuiTypography-body1 {
-		margin-bottom: 10px;
-	}
-	object {
-		margin-top: 3.125em;
+/**information message css start here**/
+.information-message {
+	position: absolute;
+	width: 100%;
+	left: 0;
+	top: 0;
+	padding: 0.3125em 3.75em;
+	background: $otherColor13;
+	@include animation(slideUp 0.8s);
+	.MuiTypography-h6 {
+		@include flex;
+		align-items: center;
+		color: $otherColor11;
+		text-transform: initial;
+		line-height: 14px;
+		svg {
+			margin-right: 0.25em;
+		}
 	}
 }

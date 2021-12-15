@@ -7,7 +7,7 @@ import { toTree, find } from '../../../config/utils';
 import '../../../styles/organization.scss';
 import '../../../styles/customTree.scss';
 import { useTranslation } from 'react-i18next';
-import RolesnPermisson from '../AddRoleandPermission/RolePermission';
+import RolesnPermisson from '../AddRolePermission/RolePermission';
 
 export default function Organizations(props) {
 	const treeRef = useRef(null);
@@ -93,6 +93,7 @@ export default function Organizations(props) {
 					height: '100vh',
 				}}
 				ref={treeRef}
+				className='organization-wrapper'
 			>
 				<Tree
 					useCollapseData={true}

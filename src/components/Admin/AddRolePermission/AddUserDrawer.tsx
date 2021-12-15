@@ -1,9 +1,12 @@
 import * as React from 'react';
-import { Button, Box, Typography, FormControl, InputLabel, Tabs, Tab, List, ListItem, Avatar } from '@material-ui/core';
+import { Box, Typography, FormControl, Tabs, Tab, List, ListItem, Avatar } from '@material-ui/core';
 import Select from 'react-select';
 import { CrossIcon, SortingIcon } from '../CommonComponent/CommonSvgIcon';
 import { OKRButton } from '../../Common/OKRButton';
 import { NoRecord } from '../CommonComponent/NoRecord';
+import '../styles/userListing.scss';
+import { InformationMessage } from '../CommonComponent/InformationMessage';
+import LinearLoader from '../../Common/Loader';
 
 // interface AddUserDrawerProps {
 //     handleDrawerClose?: (event: any) => void;
@@ -17,23 +20,22 @@ import { NoRecord } from '../CommonComponent/NoRecord';
 // }
 
 const AddUserDrawer: React.FC<any> = (props) => {
-	const {
-		handleSearchTextBox,
-		searchTxt,
-		employeeList,
-		handleAddUserNextClick,
-		userList,
-		t,
-		selectedUserList,
-		handleDeleteUser,
-	} = props;
+	const { employeeList, handleAddUserNextClick, userList, t, selectedUserList, handleDeleteUser } = props;
+
+	const [loader, setLoader] = React.useState<boolean>(true);
+
+	React.useEffect(() => {
+		userList.length && setLoader(false);
+	}, [userList]);
 
 	return (
 		<React.Fragment>
 			<Tabs className='admin-tabs drawer-tabs' value={0} aria-label='Admin Tabs'>
 				<Tab label={t('addUsersLabel')} value={0} />
 			</Tabs>
+			{loader && <LinearLoader data={userList.length > 0} />}
 			<Box className='drawer-tabs-panel'>
+				<InformationMessage {...props} messageText={'HR Admin role will be applied to the users.'} />
 				<Box className='users-select-fields'>
 					<FormControl variant='outlined'>
 						<Select
