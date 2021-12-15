@@ -27,7 +27,7 @@ import { useTranslation } from 'react-i18next';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 
 export default function Users(props) {
-	const { licenseDetails } = props;
+	const { licenseDetails, tabSelected } = props;
 	const loginUser = JSON.parse(getLocalStorageItem('userDetail'));
 	const { enqueueSnackbar } = useSnackbar();
 	const { t } = useTranslation();
@@ -64,11 +64,13 @@ export default function Users(props) {
 	};
 
 	useEffect(() => {
-		props.getMasterData();
-		fetchOrganization();
-		fetchUsers(searchTextArray, pageIndex, pageSize);
-		props.getLicenseDetails();
-	}, [props.history.location]);
+		if (tabSelected === 0) {
+			props.getMasterData();
+			fetchOrganization();
+			fetchUsers(searchTextArray, pageIndex, pageSize);
+			props.getLicenseDetails();
+		}
+	}, [tabSelected]);
 
 	const fetchUsers = (users = [], pi, ps) => {
 		pi = pi > 0 ? pi : 1;

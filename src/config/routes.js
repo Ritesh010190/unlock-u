@@ -9,9 +9,7 @@ import AdminHeader from '../containers/AdminHeader';
 import Dashboard from '../containers/Dashboard';
 import AlignmentMap from '../containers/AlignmentMap';
 import PeopleMap from '../containers/PeopleMap';
-import Organization from '../containers/Admin/Organization';
-import Roles from '../containers/Admin/Roles';
-import Users from '../containers/Admin/Users';
+import Admin from '../containers/Admin';
 import {
 	getLocalStorageItem,
 	setLocalStorageItem,
@@ -19,7 +17,7 @@ import {
 	clearLocalStorage,
 } from '../services/StorageService';
 import {
-	ORGANIZATIONS,
+	ADMIN,
 	HOME,
 	USER_ROUTES,
 	ADMIN_ROUTES,
@@ -30,9 +28,8 @@ import {
 	PRIVACY_POLICY,
 	TERMS_OF_USE,
 	SECRET_LOGIN,
-	USERS,
-	ROLES,
 	INSIGHT,
+	VALID_ROUTES,
 } from './app-url';
 import { updateRoute, changeCycleId } from '../action/common';
 import store from '../store/configureStore';
@@ -50,7 +47,6 @@ import Logout from '../components/Logout';
 import { resetOkr } from '../action/myGoal';
 import { useLocation } from 'react-router-dom';
 import { GApageView } from './utils';
-import { Admin } from '../components/Admin';
 export default function AppRoutes(props) {
 	const history = useHistory();
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
@@ -300,9 +296,7 @@ export default function AppRoutes(props) {
 				{userTypeLogin === 'admin' ? (
 					<div className={`${url}-wrapper admin-wrapper wrapper`}>
 						<AdminHeader {...props} switchUser={switchUser} loginAs={loginAs} />
-
 						<main role='main' className={'main-wrapper'}>
-							<Admin {...props} />
 							{props.children}
 						</main>
 					</div>
@@ -325,16 +319,9 @@ export default function AppRoutes(props) {
 		} else if (getLocalStorageItem('userDetail') && (url === '' || url === SECRET_LOGIN || url === '/')) {
 			history.push(HOME);
 		} else {
-			if (getLocalStorageItem('LoginAs') === 'user') {
-				if (USER_ROUTES.findIndex((item) => item === url) === -1) {
-					clearLocalStorage();
-					history.push('/');
-				}
-			} else if (getLocalStorageItem('LoginAs') === 'admin') {
-				if (ADMIN_ROUTES.findIndex((item) => item === url) === -1) {
-					clearLocalStorage();
-					history.push('/');
-				}
+			if (VALID_ROUTES.findIndex((item) => item === url) === -1) {
+				clearLocalStorage();
+				history.push('/');
 			}
 		}
 	};
@@ -367,9 +354,10 @@ export default function AppRoutes(props) {
 			<Route path={'/500'} exact component={InternalServerErrorComponent} />
 
 			<RenderRoute>
-				<PrivateRoute path={ORGANIZATIONS} exact component={Organization} />
+				<PrivateRoute path={ADMIN} exact component={Admin} />
+				{/* <PrivateRoute path={ORGANIZATIONS} exact component={Organization} />
 				<PrivateRoute path={`/${ROLES}`} exact component={Roles} />
-				<PrivateRoute path={`/${USERS}`} exact component={Users} />
+				<PrivateRoute path={`/${USERS}`} exact component={Users} /> */}
 
 				<Route path='/' exact component={Dashboard} />
 				<PrivateRoute path='/forbidden' exact component={Forbidden} />

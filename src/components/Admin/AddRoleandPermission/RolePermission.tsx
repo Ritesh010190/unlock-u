@@ -1,10 +1,8 @@
 import { Box } from '@material-ui/core';
 import React, { Fragment, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { unlockRequest } from '../../../action/myGoal';
 import { Enums } from '../../../config/enums';
-import { OKRDrawer } from '../../Common/OKRDrawer';
-import { AdminDrawer } from '../CommonComponent/AdminDrawer';
+import { MainDrawer } from '../CommonComponent/MainDrawer';
 import AddUserDrawer from './AddUserDrawer';
 import RolePermissionDrawerForm from './RolePermissionDrawerForm';
 import AlertDialog from '../../Common/Dialog';
@@ -259,11 +257,11 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	const handleTabChange = (event: React.ChangeEvent<HTMLInputElement>, newValue: Number) => {
 		event.preventDefault();
 		setTabSelected(newValue);
-	}
+	};
 
 	return (
 		<Fragment>
-			<AdminDrawer
+			<MainDrawer
 				open={openDrawer}
 				transitionDuration={{ enter: 500, exit: 1000 }}
 				headerTitle={t('addRolePermission')}
@@ -291,7 +289,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 				handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
 			/>
 
-			<AdminDrawer
+			<MainDrawer
 				open={openUserDrawer}
 				transitionDuration={{ enter: 500, exit: 1000 }}
 				// headerTitle={t('addUserLabel')}
@@ -310,9 +308,10 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 						/>
 					</Box>
 				}
-				saveButtonText={'Next'}
+				saveButtonText={'Add'}
+				rightCloseBtn={true}
 				isSaveButtonDisabled={!selectedUserList.length}
-				drawerClassName={'okr-right-panel kr-sub-panel'}
+				drawerClassName={'main-drawer-panel main-drawer-subpanel'}
 				handleDrawerClose={(event: any) => handleAddUserDrawerClose(event, 'close')}
 				handleSaveClick={(event: any) => handleAddUserDrawerClose(event, 'save')}
 				handleCancelClick={(event: any) => handleAddUserDrawerClose(event, 'close')}
