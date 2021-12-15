@@ -1,10 +1,10 @@
 import React from 'react';
-import { Drawer, Button, Box, Typography } from '@material-ui/core';
+import { Drawer, Box, Typography, Button } from '@material-ui/core';
 import { OKRButton } from '../../Common/OKRButton';
-import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { DrawerTransitionSetting } from '../../../config/utils';
 import { useTranslation } from 'react-i18next';
 import LinearLoader from '../../Common/Loader';
+import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 
 interface TransitionDurationProps {
 	enter?: number;
@@ -69,7 +69,7 @@ export const MainDrawer: React.FC<MainDrawerProps> = (props) => {
 							<Typography variant='h3'>{headerTitle}</Typography>
 						</Box>
 						<Box className='drawer-head-right'>
-							<OKRButton className={'button-close'} text={'Close'} handleClick={handleDrawerClose} />
+							<OKRButton className={'btn-close'} text={'Close'} handleClick={handleDrawerClose} />
 						</Box>
 					</Box>
 				)}
