@@ -183,3 +183,15 @@ body {
 		@include border-radius(4px);
 	}
 }
+
+/**user no record**/
+.user-no-record {
+	text-align: center;
+	padding: 5em 0 0;
+	.MuiTypography-body1 {
+		margin-bottom: 10px;
+	}
+	object {
+		margin-top: 3.125em;
+	}
+}

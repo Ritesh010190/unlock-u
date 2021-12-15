@@ -129,6 +129,111 @@
 	}
 }
 
-/**asigned user listing**/
-.assigned-users-listing {
+/**user listing**/
+.users-select-fields {
+	.MuiFormControl-root {
+		width: 100%;
+	}
+	.action-btn {
+		@include flex;
+		justify-content: flex-end;
+		padding-top: 1.25em;
+	}
+}
+.users-listing {
+	margin-top: 1.5625em;
+	.userCount {
+		padding: 1.25em 0.75em 0;
+	}
+	.users-list-head {
+		padding: 1em 0.75em 1.25em;
+		.MuiList-root {
+			@include flex;
+			align-items: center;
+
+			.MuiListItem-gutters {
+				padding: 0;
+				&.user-col1 {
+					width: 49%;
+				}
+				&.user-col2 {
+					width: 50%;
+					position: relative;
+					padding-left: 1.25em;
+					&:before {
+						content: '';
+						width: 2px;
+						height: 0.8125em;
+
+						background: linear-gradient(to bottom, #292929 0%, #292929 100%);
+						opacity: 0.2;
+						position: absolute;
+						left: 0;
+					}
+				}
+
+				.sortable-label {
+					@include flex;
+					align-items: center;
+					cursor: pointer;
+					svg {
+						max-width: 1em;
+						max-height: 0.9em;
+						margin-left: 0.25em;
+					}
+				}
+			}
+		}
+	}
+	.users-list-content {
+		.users-list-row {
+			padding: 0.6875em 0.75em;
+			cursor: pointer;
+			@include transition(0.3s);
+			.MuiList-root {
+				@include flex;
+				align-items: flex-start;
+				.MuiListItem-gutters {
+					padding: 0px;
+					&.user-col1 {
+						width: 49%;
+					}
+					&.user-col2 {
+						width: 50%;
+						position: relative;
+						padding-left: 1.25em;
+					}
+					.MuiAvatar-root {
+						width: 30px;
+						height: 30px;
+						margin-right: 0.9375em;
+					}
+					.btn-cross {
+						position: absolute;
+						right: -0.625em;
+						top: 0px;
+						opacity: 0;
+						pointer-events: none;
+						@include transition(0.5s);
+						svg {
+							path {
+								stroke: $primaryColor1;
+							}
+						}
+					}
+				}
+			}
+			&:hover {
+				background: $otherColor14;
+				.MuiList-root {
+					.MuiListItem-gutters {
+						.btn-cross {
+							opacity: 1;
+							pointer-events: initial;
+						}
+					}
+				}
+			}
+		}
+	}
 }

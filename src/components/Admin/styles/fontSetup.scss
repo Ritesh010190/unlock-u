@@ -23,11 +23,27 @@ body {
 		line-height: $lineHeight2;
 		padding: 0;
 	}
+	.MuiTypography-h6 {
+		color: $secondaryColor1;
+		font-size: $fontSize5;
+		line-height: $lineHeight4;
+		font-weight: $fontBold;
+		text-transform: uppercase;
+		padding: 0;
+	}
 	.MuiTypography-subtitle1 {
 		color: $secondaryColor1;
 		font-size: $fontSize4;
 		line-height: $lineHeight2;
 		font-weight: $fontBold;
+		padding: 0;
+	}
+	.MuiTypography-subtitle2 {
+		color: $secondaryColor1;
+		font-size: $fontSize6;
+		line-height: $lineHeight3;
+		font-weight: $fontBold;
+		text-transform: uppercase;
 		padding: 0;
 	}
 	em {
