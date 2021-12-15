@@ -258,7 +258,6 @@ export default function CreateOrganization(props) {
 					});
 				}
 			} catch (err) {
-				console.log(err);
 				setLoader(false);
 				enqueueSnackbar(t('saveOrgFail'), { variant: 'error', autoHideDuration: 5000, TransitionComponent: Collapse });
 			}

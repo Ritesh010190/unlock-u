@@ -42,6 +42,13 @@ export const Header: React.FC<any> = (props) => {
 	const { t } = useTranslation();
 
 	useEffect(() => {
+		document.body.classList.add('adminSection');
+		return () => {
+			document.body.classList.remove('adminSection');
+		};
+	}, [history.location]);
+
+	useEffect(() => {
 		if (listOkrSuccess === 'success') {
 			props.getGuidedTourActivity().then((res: any) => {
 				if (res.data.entity.toShowGuidedTour) {
