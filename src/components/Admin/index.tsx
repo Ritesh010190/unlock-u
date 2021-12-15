@@ -8,19 +8,30 @@ import RolesnPermisson from './AddRolePermission/RolePermission';
 
 export const Admin: React.FC<any> = (props: any) => {
 	const [tabSelected, setTabSelected] = useState<Number>(0);
+	const [openRolePermissionDrawer, setOpenRolePermissionDrawer] = useState<boolean>(false);
 
 	const handleTabChange = (event: any, newValue: Number) => {
 		setTabSelected(newValue);
 	};
+
+	/**
+	 * 
+	 * @param event HTMLEvent
+	 * @param newValue number
+	 */
+	const handleMenuClick = () => {
+		setOpenRolePermissionDrawer(!openRolePermissionDrawer);
+	}
+
 	return (
 		<div className='admin-area'>
-			<SubHeader handleTabChange={handleTabChange} tabSelected={tabSelected} />
+			<SubHeader handleTabChange={handleTabChange} handleMenuClick={handleMenuClick} tabSelected={tabSelected} />
 			<Box className='admin-tabPanel'>
 				<AdminTabPanel value={tabSelected} index={0}>
 					<Users {...props} tabSelected={tabSelected} />
 				</AdminTabPanel>
 				<AdminTabPanel value={tabSelected} index={1}>
-					<RolesnPermisson {...props} />
+					<RolesnPermisson {...props} openRolePermissionDrawer={openRolePermissionDrawer} handleMenuClick={handleMenuClick} />
 				</AdminTabPanel>
 				<AdminTabPanel value={tabSelected} index={2}>
 					<Organizations {...props} tabSelected={tabSelected} />

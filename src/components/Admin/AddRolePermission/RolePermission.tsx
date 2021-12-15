@@ -12,9 +12,9 @@ interface RolesnPermissonProps {
 }
 
 const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
-	const { addRolePermission } = props;
+	const { addRolePermission, openRolePermissionDrawer, handleMenuClick } = props;
 	const [loader, setloader] = useState(false);
-	const [openDrawer, setOpenDrawer] = useState(true);
+	const [openDrawer, setOpenDrawer] = useState(false);
 	const [roleData, setroleData] = useState<any>({
 		roleName: '',
 		roleDescription: '',
@@ -31,8 +31,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	const { t } = useTranslation();
 	const [modalOpen, setModalOpen] = useState(false);
 	const [tabSelected, setTabSelected] = useState<any>(0);
-	const [formEdited, setFormEdited] = useState<boolean>(false);
-
+	const [formEdited, setFormEdited] = useState<boolean>(false)
 	const { enqueueSnackbar } = useSnackbar();
 
 	/**
@@ -67,7 +66,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 				saveNewRoleAndPermission();
 			}
 		} else if (type === 'cancel') {
-			setOpenDrawer(!openDrawer);
+			handleMenuClick();
 		} else if (type === 'close') {
 			setModalOpen(true);
 		}
@@ -92,7 +91,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		if (response.data.status === Enums.STATUS_SUCCESS) {
 			setFormError({});
 			showApiMsgs(response?.data?.messageList?.messageSuccess, 'success');
-			setOpenDrawer(!openDrawer);
+			handleMenuClick();
 		}
 	};
 
@@ -245,7 +244,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	const handleCloseAlertModal = (e: React.ChangeEvent<HTMLInputElement>, type: number) => {
 		e.preventDefault();
 		if (type === 1) {
-			setOpenDrawer(!openDrawer);
+			handleMenuClick();
 		}
 		setModalOpen(false);
 	};
@@ -263,7 +262,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	return (
 		<Fragment>
 			<MainDrawer
-				open={openDrawer}
+				open={openRolePermissionDrawer}
 				transitionDuration={{ enter: 500, exit: 1000 }}
 				headerTitle={t('addRolePermission')}
 				loader={loader}
