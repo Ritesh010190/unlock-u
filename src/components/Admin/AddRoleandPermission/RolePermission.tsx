@@ -85,8 +85,8 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	 */
 	const saveNewRoleAndPermission = async () => {
 		// roleData, setroleData
-		const roleObj = {...roleData};
-		roleObj.assignEmployeeIds = assignedUser.map((item:any) => item.employeeId);
+		const roleObj = { ...roleData };
+		roleObj.assignEmployeeIds = assignedUser.map((item: any) => item.employeeId);
 		roleObj.permissionIds = [];
 		const response: any = await addRolePermission(roleObj);
 		if (response.data.status === Enums.STATUS_SUCCESS) {
@@ -215,7 +215,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	 *
 	 * @param selectedOptions Array
 	 */
-	const onSelectEmployee = (selectedOptions: any, actionMeta:any) => {
+	const onSelectEmployee = (selectedOptions: any, actionMeta: any) => {
 		console.log(actionMeta);
 		setEmployeeList(selectedOptions);
 	};
