@@ -183,3 +183,12 @@ body {
 		@include border-radius(4px);
 	}
 }
+
+/**user no record**/
+.user-no-record {
+	text-align: center;
+	padding: 4.6875em 0 0;
+	object {
+		margin-top: 50px;
+	}
+}
