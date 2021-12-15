@@ -30,14 +30,14 @@ const AddUserDrawer: React.FC<any> = (props) => {
 
 	React.useEffect(() => {
 		userList.length && setLoader(false);
-	}, [userList])
+	}, [userList]);
 
 	return (
 		<React.Fragment>
 			<Tabs className='admin-tabs drawer-tabs' value={0} aria-label='Admin Tabs'>
 				<Tab label={t('addUsersLabel')} value={0} />
 			</Tabs>
-			{loader && <LinearLoader data={userList.length > 0}/>}
+			{loader && <LinearLoader data={userList.length > 0} />}
 			<Box className='drawer-tabs-panel'>
 				<Box className='users-fields'>
 					<FormControl variant='outlined' style={{ width: '100%' }}>

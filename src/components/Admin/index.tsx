@@ -15,13 +15,13 @@ export const Admin: React.FC<any> = (props: any) => {
 	};
 
 	/**
-	 * 
+	 *
 	 * @param event HTMLEvent
 	 * @param newValue number
 	 */
 	const handleMenuClick = () => {
 		setOpenRolePermissionDrawer(!openRolePermissionDrawer);
-	}
+	};
 
 	return (
 		<div className='admin-area'>
@@ -31,7 +31,11 @@ export const Admin: React.FC<any> = (props: any) => {
 					<Users {...props} tabSelected={tabSelected} />
 				</AdminTabPanel>
 				<AdminTabPanel value={tabSelected} index={1}>
-					<RolesnPermisson {...props} openRolePermissionDrawer={openRolePermissionDrawer} handleMenuClick={handleMenuClick} />
+					<RolesnPermisson
+						{...props}
+						openRolePermissionDrawer={openRolePermissionDrawer}
+						handleMenuClick={handleMenuClick}
+					/>
 				</AdminTabPanel>
 				<AdminTabPanel value={tabSelected} index={2}>
 					<Organizations {...props} tabSelected={tabSelected} />

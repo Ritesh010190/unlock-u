@@ -31,7 +31,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	const { t } = useTranslation();
 	const [modalOpen, setModalOpen] = useState(false);
 	const [tabSelected, setTabSelected] = useState<any>(0);
-	const [formEdited, setFormEdited] = useState<boolean>(false)
+	const [formEdited, setFormEdited] = useState<boolean>(false);
 	const { enqueueSnackbar } = useSnackbar();
 
 	/**
