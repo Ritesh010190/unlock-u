@@ -1,17 +1,7 @@
 import * as React from 'react';
-import {
-	Drawer,
-	Button,
-	Box,
-	Typography,
-	FormControl,
-	InputLabel,
-	Tabs,
-	Tab,
-	List,
-	ListItem,
-} from '@material-ui/core';
+import { Drawer, Button, Box, Typography, FormControl, InputLabel, Tabs, Tab, List, ListItem } from '@material-ui/core';
 import Select from 'react-select';
+import LinearLoader from '../../Common/Loader';
 
 // interface AddUserDrawerProps {
 //     handleDrawerClose?: (event: any) => void;
@@ -36,11 +26,18 @@ const AddUserDrawer: React.FC<any> = (props) => {
 		handleDeleteUser,
 	} = props;
 
+	const [loader, setLoader] = React.useState<boolean>(true);
+
+	React.useEffect(() => {
+		userList.length && setLoader(false);
+	}, [userList])
+
 	return (
 		<React.Fragment>
 			<Tabs className='admin-tabs drawer-tabs' value={0} aria-label='Admin Tabs'>
 				<Tab label={t('addUsersLabel')} value={0} />
 			</Tabs>
+			{loader && <LinearLoader data={userList.length > 0}/>}
 			<Box className='drawer-tabs-panel'>
 				<Box className='users-fields'>
 					<FormControl variant='outlined' style={{ width: '100%' }}>

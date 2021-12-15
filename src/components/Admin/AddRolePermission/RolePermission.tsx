@@ -182,6 +182,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	 */
 	const fetchUsers = () => {
 		const data = `pageIndex=0&pageSize=999`;
+
 		props
 			.getAllUsers(data)
 			.then((response: any) => {

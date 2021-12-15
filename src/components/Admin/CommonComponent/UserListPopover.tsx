@@ -36,20 +36,22 @@ export const AssignedUserListPopover: React.FC<any> = (props) => {
 						<Typography variant='h4'>{t('assignedUsers')}</Typography>
 					</Box>
 					<MenuList className='assignedUser-details-list'>
-						{assignedUserDetails && assignedUserDetails.length > 0 &&
-							assignedUserDetails.map((item:any, index:number) => (
+						{assignedUserDetails &&
+							assignedUserDetails.length > 0 &&
+							assignedUserDetails.map((item: any, index: number) => (
 								<MenuItem key={index}>
 									<Box className='assignedUser-details-left'>
 										<ListItemAvatar>
-											<Avatar className='avatar-default'
+											<Avatar
+												className='avatar-default'
 												key={`user-icon-${item.employeeId}`}
 												src={item.imagePath || ''}
-										>
-											{getUserName({
-												firstName: item.firstName || '',
-												lastName: item.lastName || '',
-												fullName: item.label || '',
-											})}
+											>
+												{getUserName({
+													firstName: item.firstName || '',
+													lastName: item.lastName || '',
+													fullName: item.label || '',
+												})}
 											</Avatar>
 										</ListItemAvatar>
 										<Box className='assignedUser-info'>
@@ -68,8 +70,7 @@ export const AssignedUserListPopover: React.FC<any> = (props) => {
 										<Chip className='chip' label={'Admin'} />
 									</Box> */}
 								</MenuItem>
-							))
-						}
+							))}
 					</MenuList>
 				</Box>
 			</ClickAwayListener>

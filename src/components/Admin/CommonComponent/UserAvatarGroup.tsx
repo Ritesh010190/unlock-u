@@ -15,7 +15,7 @@ interface AssignedUserDetailsProps {
 	firstName?: String;
 	lastName?: String;
 	fullName?: String;
-	imagePath?: string
+	imagePath?: string;
 }
 interface UserAvatarGroupProps {
 	assignedUserDetails?: Array<AssignedUserDetailsProps>;
