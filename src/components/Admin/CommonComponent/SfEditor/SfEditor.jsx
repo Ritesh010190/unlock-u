@@ -46,6 +46,7 @@ export default class SfEditor extends SampleBase {
 	onCreate() {
 		this.customBtn = document.getElementById('custom_tbar');
 		this.customBtn.onclick = (e) => {
+			e.preventDefault();
 			this.rteObj.contentModule.getEditPanel().focus();
 			this.dialogObj.element.style.display = '';
 			this.range = this.selection.getRange(document);
