@@ -22,7 +22,7 @@ const App = (props) => {
 	}, []);
 	const theme = createMuiTheme({
 		typography: {
-			fontFamily: ['Lato', 'sans-serif'].join(','),
+			fontFamily: ['DM Sans', 'sans-serif'].join(','),
 		},
 	});
 	const { t } = useTranslation();

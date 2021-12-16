@@ -22,7 +22,7 @@
 
 /*matrial overwrite css*/
 body.admin-body-class {
-	font-family: $fontFamily;
+	font-family: $adminFontFamily!important;
 	font-weight: $fontRegular;
 	line-height: $lineHeight2;
 	background: $secondaryColor2;
