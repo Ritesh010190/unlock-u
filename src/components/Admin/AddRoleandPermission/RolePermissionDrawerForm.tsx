@@ -68,7 +68,7 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 											handleDescription(value);
 										}}
 									/>*/}
-									
+
 									<SfEditor
 										name='roleDescription'
 										label={t('objectiveName')}
