@@ -33,7 +33,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	// const [formEdited, setFormEdited] = useState<boolean>(false);
 	const { enqueueSnackbar } = useSnackbar();
 	const [sortOrder, setSortOrder] = useState<any>('asc');
-	
+
 	/** handle unmount */
 	useEffect(() => {
 		return () => {

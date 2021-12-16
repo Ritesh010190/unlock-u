@@ -126,7 +126,7 @@ const mapDispatchToProps = (dispatch) =>
 			getLicenseDetails,
 			addRolePermission,
 			getRolesAndPermission,
-			
+
 			getSearchUsersList,
 			editUsers,
 			updateStatus,

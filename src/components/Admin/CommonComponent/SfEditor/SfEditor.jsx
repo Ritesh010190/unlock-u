@@ -131,8 +131,8 @@ export default class SfEditor extends SampleBase {
 							created={this.onCreate.bind(this)}
 							value={this.props.value}
 							placeholder={this.props.placeholder}
-							blur= {(data) => {
-								this.props.handleEditorChange(data.event.target.innerHTML)
+							blur={(data) => {
+								this.props.handleEditorChange(data.event.target.innerHTML);
 								console.log('data', data.event.target.innerHTML);
 							}}
 						>

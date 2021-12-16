@@ -38,7 +38,12 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 
 	return (
 		<>
-			<Tabs className='admin-tabs drawer-tabs' value={selectedRoleTab} onChange={handleTabChange} aria-label='Admin Tabs'>
+			<Tabs
+				className='admin-tabs drawer-tabs'
+				value={selectedRoleTab}
+				onChange={handleTabChange}
+				aria-label='Admin Tabs'
+			>
 				<Tab label={t('roleDetail')} value={0} {...a11yProps(0)} />
 				<Tab disabled label={t('manageUser')} value={1} {...a11yProps(1)} />
 			</Tabs>
