@@ -1,0 +1,361 @@
+import { Box } from '@material-ui/core';
+import React, { Fragment, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Enums } from '../../../config/enums';
+import { MainDrawer } from '../CommonComponent/MainDrawer';
+import AddUserDrawer from './AddUserDrawer';
+import RolePermissionDrawerForm from './RolePermissionDrawerForm';
+import AlertDialog from '../../Common/Dialog';
+import { useSnackbar } from 'notistack';
+import _ from 'lodash';
+interface RolesnPermissonProps {
+	addRolePermission?: (event: any) => void;
+}
+
+const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
+	const { addRolePermission, openRolePermissionDrawer, handleMenuClick } = props;
+	const [loader, setLoader] = useState(false);
+	const [roleData, setRoleData] = useState<any>({
+		roleName: '',
+		roleDescription: '',
+		isActive: true,
+	});
+	const [openUserDrawer, setOpenUserDrawer] = useState<boolean>(false);
+	const [formError, setFormError] = useState<any>({});
+	const [userList, setUserList] = useState<any>([]);
+	const [employeeList, setEmployeeList] = useState<any>([]);
+	const [selectedUserList, setSelectedUserList] = useState<any>([]);
+	const [assignedUser, setAssignedUser] = useState<any>([]);
+	const [originalList, setOriginalList] = useState<any>([]);
+	const { t } = useTranslation();
+	const [modalOpen, setModalOpen] = useState(false);
+	const [tabSelected, setTabSelected] = useState<any>(0);
+	// const [formEdited, setFormEdited] = useState<boolean>(false);
+	const { enqueueSnackbar } = useSnackbar();
+	const [sortOrder, setSortOrder] = useState<any>('asc');
+
+	/** handle unmount */
+	useEffect(() => {
+		return () => {
+			setTabSelected(0);
+			setUserList([]);
+			setEmployeeList([]);
+			setSelectedUserList([]);
+			setAssignedUser([]);
+			setRoleData({
+				roleName: '',
+				roleDescription: '',
+				isActive: true,
+			});
+		};
+	}, [openRolePermissionDrawer]);
+
+	/**
+	 * validate user form
+	 * @returns Boolean
+	 */
+	const validateForm = () => {
+		let formData = { ...roleData };
+		let errorData = { ...formError };
+		let isValidated = true;
+		if (formData.roleName === '') {
+			isValidated = false;
+			errorData.roleName = t('roleNameRequired');
+		}
+		if (formData.roleDescription === '') {
+			isValidated = false;
+			errorData.roleDescription = t('roleDescriptionRequired');
+		}
+		setFormError(errorData);
+		return isValidated;
+	};
+
+	/**
+	 * Handle drawer actions
+	 * @param event HTMLInputElement
+	 * @param type String
+	 */
+	const handleDrawerClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
+		event.preventDefault();
+		if (type === 'save') {
+			if (validateForm()) {
+				saveNewRoleAndPermission();
+			}
+		} else if (type === 'cancel') {
+			handleMenuClick();
+		} else if (type === 'close') {
+			setModalOpen(true);
+		}
+	};
+
+	const showApiMsgs = (msg: any, variant: any) => {
+		enqueueSnackbar(msg, {
+			variant: variant,
+			autoHideDuration: 5000,
+		});
+	};
+
+	/**
+	 * Save new role
+	 */
+	const saveNewRoleAndPermission = async () => {
+		// roleData, setroleData
+		const roleObj = { ...roleData };
+		roleObj.assignEmployeeIds = assignedUser.map((item: any) => item.employeeId);
+		roleObj.permissionIds = [];
+		const response: any = await addRolePermission(roleObj);
+		if (response.data.status === Enums.STATUS_SUCCESS) {
+			setFormError({});
+			showApiMsgs(response?.data?.messageList?.messageSuccess, 'success');
+			handleMenuClick();
+		}
+	};
+
+	/**
+	 * Handle Input change values
+	 * @param event HTMLInputElement
+	 */
+	const handleChangeValue = (event: React.ChangeEvent<HTMLInputElement>) => {
+		const { value, name } = event.target;
+		// setFormEdited(true);
+		if (name === 'isActive') {
+			setRoleData({ ...roleData, [name]: event.target.checked });
+		} else {
+			setRoleData({
+				...roleData,
+				[name]: value,
+			});
+			setFormError({
+				...formError,
+				[name]: '',
+			});
+		}
+	};
+
+	const handleDescription = (value: string) => {
+		setRoleData({
+			...roleData,
+			roleDescription: value,
+		});
+		setFormError({ ...formError, roleDescription: '' });
+	};
+
+	/**
+	 * Toggle assign user drawer
+	 */
+	const handleAssignModal = () => {
+		setOpenUserDrawer(!openUserDrawer);
+	};
+
+	/**
+	 *
+	 * @param event HTML Event
+	 * @param type string
+	 */
+	const handleAddUserDrawerClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
+		if (type === 'save') {
+			setAssignedUser(selectedUserList);
+			// setFormEdited(true);
+			setOpenUserDrawer(!openUserDrawer);
+		} else {
+			setSelectedUserList(assignedUser);
+			setOpenUserDrawer(!openUserDrawer);
+		}
+	};
+
+	/**
+	 *
+	 * @param event HTML Event
+	 */
+	const trimValueOnBlur = (event: React.ChangeEvent<HTMLInputElement>) => {
+		const { value } = event.target;
+		const trimmedVal = value.trim();
+		setRoleData({
+			...roleData,
+			roleName: trimmedVal,
+		});
+	};
+
+	/**Add users to list panel*/
+	const handleAddUserNextClick = () => {
+		let aa = userList.filter((x: any) => {
+			return !employeeList.some((t: any) => t.value === x.value);
+		});
+		let mergeList = [...employeeList, ...selectedUserList];
+		setSelectedUserList(mergeList);
+		setUserList(aa);
+		setEmployeeList([]);
+	};
+
+	/**
+	 * Fetch all users
+	 */
+	const fetchUsers = () => {
+		const data = `pageIndex=0&pageSize=999`;
+		props.getAllUsers(data);
+	};
+
+	/**
+	 * fetch user if not avalable in store
+	 */
+	useEffect(() => {
+		if (openUserDrawer && !props.fetchAllUserStatus) {
+			if (!props.allUsers?.records?.length) {
+				fetchUsers();
+			}
+		}
+	}, [openUserDrawer]);
+
+	/** If users avaible set data */
+	useEffect(() => {
+		if (props.allUsers?.records?.length) {
+			const { records } = props.allUsers;
+			const activeUser = records.filter((user: any) => user.isActive);
+			const updatedList = activeUser.map((item: any) => {
+				return { ...item, label: `${item.firstName} ${item.lastName}`, value: item.employeeId };
+			});
+			setOriginalList(updatedList);
+			setUserList(updatedList);
+		}
+	}, [props.allUsers]);
+
+	/**
+	 * Handle when user click on any records
+	 *
+	 * @param selectedOptions Array
+	 */
+	const onSelectEmployee = (selectedOptions: any, actionMeta: any) => {
+		setEmployeeList(selectedOptions);
+	};
+
+	/**
+	 * Handle user delete
+	 * @param event HTML Event
+	 * @param index Number
+	 */
+	const handleDeleteUser = (event: React.ChangeEvent<HTMLInputElement>, index: number) => {
+		const allSelectedEmployee = [...selectedUserList];
+		const originalListCopy = [...originalList];
+		allSelectedEmployee.splice(index, 1);
+		let removeSelectedRecords = originalListCopy.filter((x: any) => {
+			return !allSelectedEmployee.some((t: any) => t.value === x.value);
+		});
+		setUserList(removeSelectedRecords);
+		setSelectedUserList(allSelectedEmployee);
+	};
+
+	/**
+	 * Handle alert dialog box
+	 * @param e HTMLInputElement
+	 * @param type Number
+	 */
+	const handleCloseAlertModal = (e: React.ChangeEvent<HTMLInputElement>, type: number) => {
+		e.preventDefault();
+		if (type === 1) {
+			handleMenuClick();
+		}
+		setModalOpen(false);
+	};
+
+	/**
+	 * Handle Role detail and Manage User tab change
+	 * @param event HTML Event
+	 * @param newValue Number
+	 */
+	const handleTabChange = (event: React.ChangeEvent<HTMLInputElement>, newValue: Number) => {
+		event.preventDefault();
+		setTabSelected(newValue);
+	};
+
+	/**
+	 * Handle sorting in user list drawer
+	 * @param type string
+	 */
+	const handleSortData = (type: any) => {
+		let list = _.orderBy(selectedUserList, [(user: any) => user[type].toLowerCase()], sortOrder);
+		setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
+		setSelectedUserList(list);
+	};
+
+	const customFilter = (option: any, searchText: any) => {
+		if (
+			option.label.toLowerCase().includes(searchText.toLowerCase()) ||
+			option.data.emailId.toLowerCase().includes(searchText.toLowerCase()) ||
+			option.data.employeeId === parseInt(searchText)
+		) {
+			return true;
+		}
+	};
+
+	return (
+		<Fragment>
+			<MainDrawer
+				open={openRolePermissionDrawer}
+				transitionDuration={{ enter: 500, exit: 1000 }}
+				headerTitle={t('addRolePermission')}
+				loader={loader}
+				children={
+					<Box className='drawer-inner-content'>
+						<RolePermissionDrawerForm
+							handleChangeValue={handleChangeValue}
+							handleDescription={handleDescription}
+							roleData={roleData}
+							formError={formError}
+							handleAssignModal={handleAssignModal}
+							trimValueOnBlur={trimValueOnBlur}
+							t={t}
+							tabSelected={tabSelected}
+							assignedUser={assignedUser}
+							handleTabChange={handleTabChange}
+							{...props}
+						/>
+					</Box>
+				}
+				saveButtonText={'Add'}
+				handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
+				handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
+				handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
+			/>
+
+			<MainDrawer
+				open={openUserDrawer}
+				transitionDuration={{ enter: 500, exit: 1000 }}
+				// headerTitle={t('addUserLabel')}
+				children={
+					<Box className='drawer-inner-content'>
+						<AddUserDrawer
+							t={t}
+							userList={userList}
+							onSelectEmployee={onSelectEmployee}
+							handleAddUserNextClick={handleAddUserNextClick}
+							selectedUserList={selectedUserList}
+							employeeList={employeeList}
+							handleDeleteUser={handleDeleteUser}
+							handleSortData={handleSortData}
+							sortOrder={sortOrder}
+							customFilter={customFilter}
+						/>
+					</Box>
+				}
+				saveButtonText={'Add'}
+				rightCloseBtn={true}
+				isSaveButtonDisabled={!selectedUserList.length}
+				drawerClassName={'main-drawer-panel main-drawer-subpanel'}
+				handleDrawerClose={(event: any) => handleAddUserDrawerClose(event, 'close')}
+				handleSaveClick={(event: any) => handleAddUserDrawerClose(event, 'save')}
+				handleCancelClick={(event: any) => handleAddUserDrawerClose(event, 'cancel')}
+			/>
+
+			{modalOpen && (
+				<AlertDialog
+					module='organization'
+					message={t('unSavedItemAlert')}
+					handleCloseModal={handleCloseAlertModal}
+					modalOpen={modalOpen}
+				/>
+			)}
+		</Fragment>
+	);
+};
+
+export default RolesnPermisson;

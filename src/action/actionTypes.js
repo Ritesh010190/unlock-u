@@ -179,6 +179,10 @@ export const FETCH_LICENCE_DETAIL_PENDING = 'FETCH_LICENCE_DETAIL_PENDING';
 export const FETCH_LICENCE_DETAIL_SUCCESS = 'FETCH_LICENCE_DETAIL_SUCCESS';
 export const FETCH_LICENCE_DETAIL_FAILED = 'FETCH_LICENCE_DETAIL_FAILED';
 
+export const FETCH_ALL_USERS_PENDING = 'FETCH_ALL_USERS_PENDING';
+export const FETCH_ALL_USERS_SUCCESS = 'FETCH_ALL_USERS_SUCCESS';
+export const FETCH_ALL_USERS_FAILED = 'FETCH_ALL_USERS_FAILED';
+
 /**========================== Users END ================================**/
 
 /**======================= PEOPLE ======================================= */

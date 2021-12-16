@@ -296,15 +296,15 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			type === 1 ? setAnchorEl(event.currentTarget) : setAnchorEl(event);
 			setOpenMenu(anchorEl ? false : true);
 			const currencyList = Boolean(data) && data.metricDataMaster;
-			const selectedCurrencyDetails =
-				selectedCurrency || (currencyList && currencyList.length > 0 ? currencyList[0] : null);
-			setSelectedCurrency(selectedCurrencyDetails);
-			setIsNoUnitOrBoolean(selectedCurrencyDetails);
+			const selectedCurrencyDetails = currencyList && currencyList.length > 0 ? currencyList[0] : null;
+			//setSelectedCurrency(selectedCurrencyDetails);
+			//setIsNoUnitOrBoolean(selectedCurrencyDetails);
 			setIsBoolean(null);
-			updateKeyAttrDetail('currencyId', selectedCurrencyDetails?.dataId);
+			//updateKeyAttrDetail('currencyId', selectedCurrencyDetails?.dataId);
 		} else {
 			setAnchorEl(null);
 			setOpenMenu(false);
+			setKeyAttribute({ ...keyAttribute, currencyId: 0 });
 		}
 		setMetricData(updatedData);
 		updateKeyAttrDetail('metricId', data.metricId);

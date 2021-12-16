@@ -162,7 +162,7 @@ const OKRChart = (props) => {
 						showActive={showActive}
 						selectedButton={selectedButton}
 					/>
-					<div class='help-text'>
+					<div className='help-text'>
 						<Typography variant='body2'>{t('InsightsChartDragText')}</Typography>
 					</div>
 					<div className='okr-label-bg'></div>

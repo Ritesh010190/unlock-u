@@ -1,0 +1,104 @@
+import React from 'react';
+import { Drawer, Box, Typography, Button } from '@material-ui/core';
+import { OKRButton } from '../../Common/OKRButton';
+import { DrawerTransitionSetting } from '../../../config/utils';
+import { useTranslation } from 'react-i18next';
+import LinearLoader from '../../Common/Loader';
+import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
+
+interface TransitionDurationProps {
+	enter?: number;
+	exit?: number;
+}
+interface MainDrawerProps {
+	drawerClassName?: string;
+	open?: boolean;
+	transitionDuration?: TransitionDurationProps;
+	headerTitle?: String;
+	children?: React.ReactNode;
+	handleDrawerClose?: (event: any) => void;
+	handleSaveClick?: (event: any) => void;
+	handleCancelClick?: (event: any) => void;
+	isSaveButtonDisabled?: boolean;
+	loader?: boolean;
+	cancelBtnText?: String;
+	saveButtonText?: String;
+	cancelBtnClass?: string;
+	cancelBtnIcon?: React.ReactNode;
+	isCancelButtonDisabled?: boolean;
+	rightCloseBtn?: boolean;
+}
+
+export const MainDrawer: React.FC<MainDrawerProps> = (props) => {
+	const {
+		drawerClassName,
+		open,
+		headerTitle,
+		children,
+		handleDrawerClose,
+		handleSaveClick,
+		handleCancelClick,
+		isSaveButtonDisabled,
+		loader,
+		cancelBtnText,
+		saveButtonText,
+		cancelBtnClass,
+		cancelBtnIcon,
+		isCancelButtonDisabled,
+		rightCloseBtn = false,
+	} = props;
+	const { t } = useTranslation();
+
+	return (
+		<Drawer
+			className={drawerClassName || 'main-drawer-panel'}
+			onClose={handleDrawerClose}
+			anchor='right'
+			open={open || false}
+			transitionDuration={DrawerTransitionSetting}
+			keepMounted={false}
+		>
+			{rightCloseBtn && (
+				<Button className='maindrawer-close-btn' onClick={handleDrawerClose}>
+					<RightArrowIcon />
+				</Button>
+			)}
+			<Box className='drawer-area'>
+				{headerTitle && (
+					<Box className='drawer-head'>
+						<Box className='drawer-head-left'>
+							<Typography variant='h3'>{headerTitle}</Typography>
+						</Box>
+						<Box className='drawer-head-right'>
+							<OKRButton className={'btn-close'} text={'Close'} handleClick={handleDrawerClose} />
+						</Box>
+					</Box>
+				)}
+				{loader && <LinearLoader />}
+				<Box className='drawer-content'>
+					{/* Need to render children */}
+					{children}
+				</Box>
+				<Box className='drawer-footer-actions' display='flex' justifyContent='space-between'>
+					<Box>
+						<OKRButton
+							icon={cancelBtnIcon}
+							disabled={isCancelButtonDisabled || false}
+							className={cancelBtnClass || 'btn-link'}
+							text={cancelBtnText || 'Cancel'}
+							handleClick={handleCancelClick}
+						/>
+					</Box>
+					<Box>
+						<OKRButton
+							disabled={isSaveButtonDisabled || false}
+							className='btn-primary'
+							text={saveButtonText || 'Save'}
+							handleClick={handleSaveClick}
+						/>
+					</Box>
+				</Box>
+			</Box>
+		</Drawer>
+	);
+};

@@ -1,0 +1,177 @@
+import { connect } from 'react-redux';
+import { bindActionCreators } from 'redux';
+import {
+	userUnreadNotification,
+	adminUnreadNotification,
+	fetchNotification,
+	fetchNotificationForAdmin,
+	readAlerts,
+	deleteNotification,
+	readSingleNotification,
+	resetNotification,
+	personalFeedbackAcceptReject,
+} from '../../action/notification';
+import { fetchProgressReport, fetchStatusReport, fetchQuarterReport, getGoalsDetails } from '../../action/myGoal';
+import { searchEmployee, searchCompleted, searchFailed, globalSearchAPIWithTeam } from '../../action/search';
+import { logoutAction } from '../../action/signin';
+import {
+	updateRoute,
+	showLoader,
+	updatePage,
+	getCycleDetails,
+	getOrganizationObjective,
+	updatePrevRoute,
+	getUserById,
+	showGuidedTour,
+	userClosedGuidedTour,
+	changeCycleId,
+	getGuidedTourActivity,
+} from '../../action/common';
+import {
+	requestOneToOnePersonalFeedback,
+	askDetailsPersonalFeedback,
+	askPersonalFeedback,
+	giveDetailsPersonalFeedback,
+	giveUpdatePersonalFeedback,
+	getCriteriaMaster,
+	cancelRequestPersonalFeedback,
+	requestAgainPersonalFeedback,
+	viewPersonalFeedback,
+	personalFeedbackDetail,
+} from '../../action/personalFeedback';
+import { getObjectiveList, resetOkr, checkAlignStatus } from '../../action/myGoal';
+import { getOrganization } from '../../action/organization';
+import {
+	updateProfileDetail,
+	updateProfilePassword,
+	deleteProfilePic,
+	getProfile,
+	updateProfilePic,
+} from '../../action/users';
+
+import {
+	redirectToFeedback,
+	resetFeedback,
+	giveFeedback,
+	askFeedback,
+	requestOneToOneFeedback,
+	commentFeedback,
+	fetchFeedback,
+} from '../../action/feedback';
+import { resetAlignment, setAlignmentMapAction } from '../../action/alignment';
+import { Header } from '../../components/Admin/Header';
+
+const mapStateToProps = (state) => {
+	return {
+		loaderStatus: state.commonReducer.loaderStatus,
+		currentRoute: state.commonReducer.currentRoute,
+		globalSearchPage: state.commonReducer.globalSearchPage,
+		showNotifier: state.commonReducer.showNotifier,
+
+		listOkrPending: state.okrReducer.listOkrPending,
+		listOkrResult: state.okrReducer.listOkrResult,
+		listOkrSuccess: state.okrReducer.listOkrSuccess,
+		listOkrError: state.okrReducer.listOkrError,
+
+		searchPending: state.searchReducer.searchPending,
+		searchResult: state.searchReducer.searchResult,
+		searchSuccess: state.searchReducer.searchSuccess,
+		searchError: state.searchReducer.searchError,
+
+		userUnreadNotificationStatus: state.notificationReducer.userUnreadNotificationStatus,
+		userUnreadNotificationResult: state.notificationReducer.userUnreadNotificationResult,
+		adminUnreadNotificationStatus: state.notificationReducer.adminUnreadNotificationStatus,
+		adminUnreadNotificationResult: state.notificationReducer.adminUnreadNotificationResult,
+
+		listNotificationPending: state.notificationReducer.listNotificationPending,
+		listNotificationResult: state.notificationReducer.listNotificationResult,
+		listNotificationSuccess: state.notificationReducer.listNotificationSuccess,
+		listNotificationForAdminPending: state.notificationReducer.listNotificationForAdminPending,
+		listNotificationForAdminResult: state.notificationReducer.listNotificationForAdminResult,
+		listNotificationForAdminSuccess: state.notificationReducer.listNotificationForAdminSuccess,
+		readNotificationSuccess: state.notificationReducer.readNotificationSuccess,
+		deleteNotificationSuccess: state.notificationReducer.deleteNotificationSuccess,
+		giveFeedbackStatus: state.feedbackReducer.giveFeedbackStatus,
+		askFeedbackStatus: state.feedbackReducer.askFeedbackStatus,
+		feedbackOneOnOneStatus: state.feedbackReducer.feedback1To1Status,
+
+		commentFeedbackStatus: state.feedbackReducer.commentFeedbackStatus,
+		fetchFeedbackPending: state.feedbackReducer.fetchFeedbackPending,
+		fetchFeedbackSuccess: state.feedbackReducer.fetchFeedbackSuccess,
+		fetchFeedbackResult: state.feedbackReducer.fetchFeedbackResult,
+		fetchFeedbackError: state.feedbackReducer.fetchFeedbackError,
+
+		guideTourVisible: state.commonReducer.guideTourVisible,
+		dashboardCurrentTab: state.commonReducer.dashboardCurrentTab,
+		isClosedByUser: state.commonReducer.isClosedByUser,
+		cycleDetailsAction: state.commonReducer.cycleObj,
+		onboardingCount: state.onboardingReducer.onboardingCount,
+		activeOnboardingPanel: state.onboardingReducer.activeOnboardingPanel,
+	};
+};
+
+const mapDispatchToProps = (dispatch) =>
+	bindActionCreators(
+		{
+			searchEmployee,
+			globalSearchAPIWithTeam,
+			fetchNotification,
+			fetchNotificationForAdmin,
+			deleteNotification,
+			searchCompleted,
+			searchFailed,
+			logoutAction,
+			updateRoute,
+			showLoader,
+			readSingleNotification,
+			readAlerts,
+			resetNotification,
+			updatePage,
+			getObjectiveList,
+			getCycleDetails,
+			redirectToFeedback,
+			resetFeedback,
+			giveFeedback,
+			askFeedback,
+			requestOneToOneFeedback,
+			commentFeedback,
+			fetchFeedback,
+			resetOkr,
+			resetAlignment,
+			getOrganization,
+			getOrganizationObjective,
+			updatePrevRoute,
+			updateProfileDetail,
+			updateProfilePassword,
+			deleteProfilePic,
+			getProfile,
+			updateProfilePic,
+			checkAlignStatus,
+			fetchProgressReport,
+			fetchStatusReport,
+			fetchQuarterReport,
+			getGoalsDetails,
+			getUserById,
+			requestOneToOnePersonalFeedback,
+			askDetailsPersonalFeedback,
+			askPersonalFeedback,
+			giveDetailsPersonalFeedback,
+			giveUpdatePersonalFeedback,
+			getCriteriaMaster,
+			cancelRequestPersonalFeedback,
+			requestAgainPersonalFeedback,
+			viewPersonalFeedback,
+			personalFeedbackDetail,
+			personalFeedbackAcceptReject,
+			setAlignmentMapAction,
+			showGuidedTour,
+			userClosedGuidedTour,
+			changeCycleId,
+			getGuidedTourActivity,
+			userUnreadNotification,
+			adminUnreadNotification,
+		},
+		dispatch
+	);
+
+export default connect(mapStateToProps, mapDispatchToProps)(Header);

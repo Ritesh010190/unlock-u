@@ -7,11 +7,9 @@ import { MenuIcon } from '../../config/svg/HeaderActionSvg';
 import { LeftArrow } from '../../config/svg/ArrowSvg';
 import DrawerList from './DrawerList';
 import PrimarySearch from './PrimarySearch';
-import AdminNavigation from './AdminNavigation';
-import MainNavigation from './MainNavigation';
+import UserNavigation from './UserNavigation';
 import MyAccount from './MyAccount';
 import Notification from './Notification';
-import AdminNotification from './AdminNotification';
 import TenureNavigation from './TenureNavigation';
 import LinearLoader from '../Common/Loader';
 import { AppBar, Toolbar, IconButton, Drawer } from '@material-ui/core';
@@ -21,7 +19,7 @@ import {
 	setLocalStorageItem,
 	removeLocalStorageItem,
 } from '../../services/StorageService';
-import { HOME, ORGANIZATIONS, LOGIN_INITIATOR_URL } from '../../config/app-url';
+import { HOME, LOGIN_INITIATOR_URL } from '../../config/app-url';
 import '../../styles/header.scss';
 import { ClientLogo } from '../Common/ClientLogo';
 
@@ -43,6 +41,13 @@ export default function Header(props) {
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const [open, setOpen] = useState(false);
 	const { t } = useTranslation();
+
+	useEffect(() => {
+		document.body.classList.add('user-body-class');
+		return () => {
+			document.body.classList.remove('user-body-class');
+		};
+	}, [history.location]);
 
 	useEffect(() => {
 		if (listOkrSuccess === 'success') {
@@ -80,6 +85,7 @@ export default function Header(props) {
 			props.userClosedGuidedTour(false);
 		}
 	}, [guideTourVisible]);
+
 	useEffect(() => {
 		if (open) {
 			document.body.classList.add('guide-me-check');
@@ -109,13 +115,8 @@ export default function Header(props) {
 	const navigateToHomePage = () => {
 		removeLocalStorageItem('currentUser');
 		props.resetOkr();
-		if (getLocalStorageItem('LoginAs') === 'user') {
-			history.push(HOME);
-			props.updateRoute(HOME);
-		} else {
-			history.push(ORGANIZATIONS);
-			props.updateRoute(ORGANIZATIONS);
-		}
+		history.push(HOME);
+		props.updateRoute(HOME);
 	};
 
 	const checkDrawer = () => {
@@ -201,29 +202,21 @@ export default function Header(props) {
 										<Logo />
 									</IconButton>
 								</div>
-								{getLocalStorageItem('LoginAs') === 'user' && <PrimarySearch {...props} />}
+								<PrimarySearch {...props} />
 							</div>
 							<nav className='main-nav' aria-label='Main'>
-								{getLocalStorageItem('LoginAs') === 'admin' ? (
-									<AdminNavigation {...props} />
-								) : (
-									<MainNavigation {...props} />
-								)}
+								<UserNavigation {...props} />
 							</nav>
 							<div className='header-right'>
 								<ClientLogo className='client-logo' />
 								<TenureNavigation {...props} handleToggle={handleToggle} />
-								{getLocalStorageItem('LoginAs') === 'admin' ? (
-									<AdminNotification {...props} />
-								) : (
-									<Notification {...props} />
-								)}
+
+								<Notification {...props} />
 
 								<MyAccount
 									{...props}
 									profileOpen={profileOpen}
 									setProfileOpen={setProfileOpen}
-									switchUser={props.switchUser}
 									loginAs={props.loginAs}
 								/>
 							</div>

@@ -1,13 +1,11 @@
 import React, { useEffect } from 'react';
 import { useHistory } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { MenuList, MenuItem, Link, Typography } from '@material-ui/core';
-import { HOME, MY_GOAL, INSIGHT, ALIGNMENTMAPS } from '../../config/app-url';
-import { HomeHoverIcon, HomeIcon } from '../../config/svg/HeaderActionSvg';
+import { MenuList, MenuItem, Link } from '@material-ui/core';
+import { HOME, INSIGHT, ALIGNMENTMAPS, ORGANIZATIONS, ADMIN } from '../../config/app-url';
 import { removeLocalStorageItem } from '../../services/StorageService';
-import { isModulePermission } from '../../config/utils';
 
-export default function MainNavigation(props) {
+export default function UserNavigation(props) {
 	const { currentRoute, updateRoute, location, resetOkr } = props;
 	const history = useHistory();
 	const { t } = useTranslation();
@@ -34,26 +32,31 @@ export default function MainNavigation(props) {
 				className={`home ${currentRoute === HOME ? 'active' : ''}`}
 				onClick={(e) => updateCurrentRoute(e, HOME)}
 			>
-				<Link>
-					<HomeIcon />
-					<Typography variant='subtitle1' className='home-hover'>
-						<HomeHoverIcon />
-					</Typography>
-				</Link>
+				<Link>{t('home')}</Link>
 			</MenuItem>
-			{isModulePermission(1, 'MyGoal', 'View MyGoal') && (
-				<MenuItem className={currentRoute === MY_GOAL ? 'active' : ''} onClick={(e) => updateCurrentRoute(e, MY_GOAL)}>
-					<Link>{t('myGoals')}</Link>
-				</MenuItem>
-			)}
 			<MenuItem
 				className={currentRoute === ALIGNMENTMAPS ? 'active' : ''}
-				onClick={(e) => updateCurrentRoute(e, ALIGNMENTMAPS)}
+				onClick={(e) => {
+					props.switchUser(e, 'user', ALIGNMENTMAPS);
+				}}
 			>
 				<Link>{t('alignmentMaps')}</Link>
 			</MenuItem>
-			<MenuItem className={currentRoute === INSIGHT ? 'active' : ''} onClick={(e) => updateCurrentRoute(e, INSIGHT)}>
+			<MenuItem
+				className={currentRoute === INSIGHT ? 'active' : ''}
+				onClick={(e) => {
+					props.switchUser(e, 'user', INSIGHT);
+				}}
+			>
 				<Link>{t('insights')}</Link>
+			</MenuItem>
+			<MenuItem
+				className={currentRoute === ADMIN ? 'active' : ''}
+				onClick={(e) => {
+					props.switchUser(e, 'admin', ADMIN);
+				}}
+			>
+				<Link>{t('admin')}</Link>
 			</MenuItem>
 		</MenuList>
 	);
