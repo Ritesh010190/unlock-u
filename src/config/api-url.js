@@ -7,6 +7,7 @@ import {
 	Tenant,
 	GuideTour,
 	Onboarding,
+	AdminRoles,
 } from './url';
 
 export const NOTIFICATION = `${NOTIFICATION_BASE_URL}/Notifications`;
@@ -176,3 +177,6 @@ export const ONBOARDING_COUNT = `${Onboarding}/OnBoardingControlDetailById`;
 
 export const ARCHIVE_LIST = `${OkrManagement}/Dashboard/Archive`;
 export const OBJECTIVE_DETAILS = `${OkrManagement}/MyGoals/GetObjectiveDetails`;
+
+//Add role and permission
+export const ADD_ROLES_PERMISSION = `${AdminRoles}/roles`;

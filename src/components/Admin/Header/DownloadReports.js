@@ -1,8 +1,8 @@
 import React, { useRef, useState } from 'react';
 import { Box, MenuItem, Typography } from '@material-ui/core';
-import { getQuarterStartEnd } from '../../config/utils';
-import { getLocalStorageItem } from '../../services/StorageService';
-import { DownloadIcon } from '../../config/svg/CommonSvg';
+import { getQuarterStartEnd } from '../../../config/utils';
+import { getLocalStorageItem } from '../../../services/StorageService';
+import { DownloadIcon } from '../../../config/svg/CommonSvg';
 import { CSVLink } from 'react-csv';
 import { Fragment } from 'react';
 

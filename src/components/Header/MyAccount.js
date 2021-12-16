@@ -116,24 +116,7 @@ export default function MyAccount(props) {
 											</MaterialLink>
 										</MenuItem>
 									)}
-									{userDetail &&
-										userDetail.loggedInAs &&
-										userDetail.loggedInAs === 'Admin' &&
-										(getLocalStorageItem('LoginAs') === 'admin' ? (
-											<MenuItem className='user-btn' onClick={handleClose}>
-												<Link to={'#'} onClick={(e) => props.switchUser(e, 'user')}>
-													<SwitchToAdmin />
-													<Typography>{t('switchUser')}</Typography>
-												</Link>
-											</MenuItem>
-										) : (
-											<MenuItem className='admin-btn' onClick={handleClose}>
-												<Link to={'#'} onClick={(e) => props.switchUser(e, 'admin')}>
-													<SwitchToAdmin />
-													<Typography>{t('switchAdmin')}</Typography>
-												</Link>
-											</MenuItem>
-										))}
+
 									{getLocalStorageItem('LoginAs') === 'user' && (
 										<MenuItem className='logout-btn pfeedback-btn' onClick={openPersonalFeedback}>
 											<PersonalFeedbackIcon />
