@@ -56,7 +56,7 @@ export const AdminDrawer: React.FC<AdminDrawerProps> = (props) => {
 			transitionDuration={DrawerTransitionSetting}
 		>
 			<Box className='drawer-area'>
-				{headerTitle &&
+				{headerTitle && (
 					<Box className='drawer-head'>
 						<Box className='drawer-head-left'>
 							<Typography variant='h3'>{headerTitle}</Typography>
@@ -65,7 +65,7 @@ export const AdminDrawer: React.FC<AdminDrawerProps> = (props) => {
 							<OKRButton className={'button-close'} text={'Close'} handleClick={handleDrawerClose} />
 						</Box>
 					</Box>
-				}
+				)}
 				{loader && <LinearLoader />}
 				<Box className='drawer-content'>
 					{/* Need to render children */}

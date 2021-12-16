@@ -28,7 +28,6 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
 	const [description, setDescription] = React.useState<any>('');
 
-	
 	function a11yProps(index: number) {
 		return {
 			id: `admin-tab-${index}`,
@@ -43,8 +42,8 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 				<Tab disabled icon={<PermissionIcon />} label={t('manageUser')} value={1} {...a11yProps(1)} />
 			</Tabs>
 
-			{tabSelected === 0 &&
-				<Fragment>				
+			{tabSelected === 0 && (
+				<Fragment>
 					<Box className=''>
 						<Typography>Role Name</Typography>
 						<TextField
@@ -73,15 +72,15 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 											handleDescription(value);
 										}}
 									/>*/}
-										<SfEditor
-											/*name='roleDescription'
+									<SfEditor
+									/*name='roleDescription'
 											label={t('objectiveName')}
 											value={description}
 											onEditorContentChange={(value: any) => {
 												console.log(' is called');
 												setDescription(value);
 												}}*/
-										/>
+									/>
 									<Typography style={mystyle}>{formError?.roleDescription}</Typography>
 								</Box>
 							</Collapse>
@@ -103,7 +102,7 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 						</Box>
 					</Box>
 				</Fragment>
-			}
+			)}
 		</Box>
 	);
 };
