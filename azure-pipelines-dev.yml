@@ -7,7 +7,7 @@ trigger:
 - DEV
  
 pool:
-  vmImage: 'windows-latest'
+  vmImage: 'ubuntu-latest'
 
 # Set variables
 variables:
