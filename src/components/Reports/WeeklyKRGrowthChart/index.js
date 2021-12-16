@@ -300,13 +300,13 @@ const WeeklyKRGrowthChart = (props) => {
 			<HighchartsReact highcharts={Highcharts} options={splineChartData} />
 			<div className='chart-description-wrapper'>
 				<div className='chart-description'>
-					<span class='chart-description-dot big'></span>
+					<span className='chart-description-dot big'></span>
 					<Typography className='chart-description-subtitle' variant='body2'>
 						{t('multipleKRs')}
 					</Typography>
 				</div>
 				<div className='chart-description'>
-					<span class='chart-description-dot small'></span>
+					<span className='chart-description-dot small'></span>
 					<Typography className='chart-description-subtitle' variant='body2'>
 						{t('singleKR')}
 					</Typography>

@@ -378,7 +378,7 @@ export default function AdminNotification(props) {
 							)}
 
 							{notificationData && showLoadMore && (
-								<ListItem class='load-more-link'>
+								<ListItem className='load-more-link'>
 									<ListItemText
 										onClick={(e) => {
 											fetchAdminNotifications(pageIndex || 0);
@@ -428,7 +428,7 @@ export default function AdminNotification(props) {
 								</ListItem>
 							)}
 							{alertData && showLoadMore && (
-								<ListItem class='load-more-link'>
+								<ListItem className='load-more-link'>
 									<ListItemText
 										onClick={(e) => {
 											fetchAdminAlerts(pageIndex || 0);
