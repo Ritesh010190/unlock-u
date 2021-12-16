@@ -41,7 +41,7 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 		<Tabs className='admin-tabs' value={tabSelected} onChange={handleTabChange} aria-label='Admin Tabs'>
 			<Tab icon={<UserIcon />} label={t('manageUsers')} value={0} {...a11yProps(0)} />
 			<Tab icon={<PermissionIcon />} label={t('role&Permission')} value={1} {...a11yProps(1)} />
-			<Tab icon={<OrgIcon />} label={t('organizations')} value={2} {...a11yProps(2)} />
+			<Tab icon={<OrgIcon />} label={t('organizationLabel')} value={2} {...a11yProps(2)} />
 		</Tabs>
 	);
 };
