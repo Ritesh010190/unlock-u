@@ -15,7 +15,7 @@ import {
 	getAllUsers,
 	callAPI,
 } from '../../action/organization';
-import { addRolePermission } from '../../action/roles';
+import { addRolePermission, getRolesAndPermission } from '../../action/roles';
 import {
 	getUsersList,
 	addUsers,
@@ -125,6 +125,7 @@ const mapDispatchToProps = (dispatch) =>
 			callAPI,
 			getLicenseDetails,
 			addRolePermission,
+			getRolesAndPermission,
 
 			getSearchUsersList,
 			editUsers,
