@@ -77,7 +77,7 @@ body.admin-body-class {
 			svg {
 				width: 0.75em;
 				height: 0.75em;
-				// margin-right: 0.325em;
+				margin-right: 0.325em;
 				path {
 					fill: $primaryColor1;
 				}
@@ -90,10 +90,13 @@ body.admin-body-class {
 			padding: 2.5em 3.75em;
 		}
 	}
-	svg {
-		width: 14px;
-		height: 14px;
-		margin-right: 5px;
-		vertical-align: middle;
+	.MuiFormLabel-root,
+	.MuiGrid-container {
+		svg {
+			width: 14px;
+			height: 14px;
+			margin-right: 5px;
+			vertical-align: middle;
+		}
 	}
 }
