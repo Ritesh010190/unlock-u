@@ -249,7 +249,6 @@ export default function CreateChild(props) {
 					});
 				}
 			} catch (err) {
-				console.log(err);
 				setLoader(false);
 				enqueueSnackbar(t('saveChildFail'), {
 					variant: 'error',

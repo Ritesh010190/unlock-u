@@ -46,6 +46,9 @@ const mapStateToProps = (state) => {
 		addUsersStatus: state.usersReducer.addUsersStatus,
 		callApi: state.organizationReducer.callApi,
 		licenseDetails: state.usersReducer.licenseDetails,
+		fetchAllUserStatus: state.organizationReducer.fetchAllUsersSuccess,
+		allUsers: state.organizationReducer.allUsers,
+		
 
 		//Roles Dependency
 		globalSearchPage: state.commonReducer.globalSearchPage,
@@ -80,6 +83,7 @@ const mapStateToProps = (state) => {
 		editUsersPending: state.usersReducer.editUsersPending,
 		editUsersError: state.usersReducer.editUsersError,
 		editUsersStatus: state.usersReducer.editUsersStatus,
+
 	};
 };
 

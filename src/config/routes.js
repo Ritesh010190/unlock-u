@@ -290,11 +290,11 @@ export default function AppRoutes(props) {
 
 		checkForAuthorization(url);
 
-		const userTypeLogin = getLocalStorageItem('LoginAs');
+		const currentRoute = getLocalStorageItem('currentRoute');
 		return (
 			<Fragment>
-				{userTypeLogin === 'admin' ? (
-					<div className={`${url}-wrapper admin-wrapper wrapper`}>
+				{currentRoute === ADMIN ? (
+					<div className={`admin-wrapper wrapper`}>
 						<AdminHeader {...props} switchUser={switchUser} loginAs={loginAs} />
 						<main role='main' className={'main-wrapper'}>
 							{props.children}

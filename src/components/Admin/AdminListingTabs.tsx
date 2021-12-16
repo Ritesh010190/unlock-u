@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import { Box, Tab, Tabs } from '@material-ui/core';
 import { AllOkrsIcon } from '../../config/svg/MyGoalSvg';
 import { useTranslation } from 'react-i18next';
-import { OrgIcon, PermissionIcon, UserIcon } from './CommonComponent/CommonSvgIcon';
+import { OrgIcon, PermissionIcon, UserIcon } from './svg/CommonSvgIcon';
 
 export const AdminTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;

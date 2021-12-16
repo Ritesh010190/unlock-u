@@ -44,6 +44,13 @@ export default function Header(props) {
 	const { t } = useTranslation();
 
 	useEffect(() => {
+		document.body.classList.add('user-body-class');
+		return () => {
+			document.body.classList.remove('user-body-class');
+		};
+	}, [history.location]);
+
+	useEffect(() => {
 		if (listOkrSuccess === 'success') {
 			props.getGuidedTourActivity().then((res) => {
 				if (res.data.entity.toShowGuidedTour) {
@@ -79,6 +86,7 @@ export default function Header(props) {
 			props.userClosedGuidedTour(false);
 		}
 	}, [guideTourVisible]);
+
 	useEffect(() => {
 		if (open) {
 			document.body.classList.add('guide-me-check');

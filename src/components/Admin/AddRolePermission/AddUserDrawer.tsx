@@ -1,9 +1,11 @@
 import * as React from 'react';
-import { Button, Box, Typography, FormControl, InputLabel, Tabs, Tab, List, ListItem, Avatar } from '@material-ui/core';
+import { Box, Typography, FormControl, Tabs, Tab, List, ListItem, Avatar } from '@material-ui/core';
 import Select from 'react-select';
-import { CrossIcon, SortingIcon } from '../CommonComponent/CommonSvgIcon';
+import { CrossIcon, SortingIcon } from '../svg/CommonSvgIcon';
 import { OKRButton } from '../../Common/OKRButton';
 import { NoRecord } from '../CommonComponent/NoRecord';
+import '../styles/userListing.scss';
+import { InformationMessage } from '../CommonComponent/InformationMessage';
 import LinearLoader from '../../Common/Loader';
 import { getUserName } from '../../../config/utils';
 
@@ -19,15 +21,7 @@ import { getUserName } from '../../../config/utils';
 // }
 
 const AddUserDrawer: React.FC<any> = (props) => {
-	const {
-		employeeList,
-		handleAddUserNextClick,
-		userList,
-		t,
-		selectedUserList,
-		handleDeleteUser,
-		handleSortData,
-	} = props;
+	const { employeeList, handleAddUserNextClick, userList, t, selectedUserList, handleDeleteUser, handleSortData } = props;
 
 	const [loader, setLoader] = React.useState<boolean>(true);
 
@@ -42,6 +36,7 @@ const AddUserDrawer: React.FC<any> = (props) => {
 			</Tabs>
 			{loader && <LinearLoader data={userList.length > 0} />}
 			<Box className='drawer-tabs-panel'>
+				<InformationMessage {...props} messageText={'HR Admin role will be applied to the users.'} />
 				<Box className='users-select-fields'>
 					<FormControl variant='outlined'>
 						<Select

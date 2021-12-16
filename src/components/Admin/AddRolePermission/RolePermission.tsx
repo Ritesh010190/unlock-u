@@ -15,7 +15,6 @@ interface RolesnPermissonProps {
 const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	const { addRolePermission, openRolePermissionDrawer, handleMenuClick } = props;
 	const [loader, setLoader] = useState(false);
-	const [openDrawer, setOpenDrawer] = useState(false);
 	const [roleData, setRoleData] = useState<any>({
 		roleName: '',
 		roleDescription: '',
@@ -31,12 +30,28 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	const { t } = useTranslation();
 	const [modalOpen, setModalOpen] = useState(false);
 	const [tabSelected, setTabSelected] = useState<any>(0);
-	const [formEdited, setFormEdited] = useState<boolean>(false);
+	// const [formEdited, setFormEdited] = useState<boolean>(false);
 	const { enqueueSnackbar } = useSnackbar();
 	const [sortOrder, setSortOrder] = useState<any>('asc');
 
+	/** handle unmount */
+	useEffect(() => {
+		return () => {
+			setTabSelected(0);
+			setUserList([]);
+			setEmployeeList([]);
+			setSelectedUserList([]);
+			setAssignedUser([]);
+			setRoleData({
+				roleName: '',
+				roleDescription: '',
+				isActive: true,
+			});
+		}
+	}, [openRolePermissionDrawer]);
+
 	/**
-	 *
+	 * validate user form
 	 * @returns Boolean
 	 */
 	const validateForm = () => {
@@ -102,7 +117,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	 */
 	const handleChangeValue = (event: React.ChangeEvent<HTMLInputElement>) => {
 		const { value, name } = event.target;
-		setFormEdited(true);
+		// setFormEdited(true);
 		if (name === 'isActive') {
 			setRoleData({ ...roleData, [name]: event.target.checked });
 		} else {
@@ -140,7 +155,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	const handleAddUserDrawerClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
 		if (type === 'save') {
 			setAssignedUser(selectedUserList);
-			setFormEdited(true);
+			// setFormEdited(true);
 			setOpenUserDrawer(!openUserDrawer);
 		} else {
 			setSelectedUserList(assignedUser);
@@ -177,34 +192,33 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	 */
 	const fetchUsers = () => {
 		const data = `pageIndex=0&pageSize=999`;
-
-		props
-			.getAllUsers(data)
-			.then((response: any) => {
-				if (
-					response &&
-					response.data &&
-					response.data.entity &&
-					response.data.entity.records &&
-					response.data.entity.records.length > 0
-				) {
-					const { records } = response.data.entity;
-					const activeUser = records.filter((user: any) => user.isActive);
-					const updatedList = activeUser.map((item: any) => {
-						return { ...item, label: `${item.firstName} ${item.lastName}`, value: item.employeeId };
-					});
-					setOriginalList(updatedList);
-					setUserList(updatedList);
-				}
-			})
-			.catch((err: any) => {});
+		props.getAllUsers(data);
 	};
 
+	/**
+	 * fetch user if not avalable in store
+	 */
 	useEffect(() => {
-		if (openUserDrawer && !originalList.length) {
-			fetchUsers();
+		if(openUserDrawer && !props.fetchAllUserStatus){
+			if (!props.allUsers?.records?.length){
+				fetchUsers();
+			}
 		}
 	}, [openUserDrawer]);
+
+
+	/** If users avaible set data */
+	useEffect(() => {
+		if(props.allUsers?.records?.length){
+			const { records } = props.allUsers;
+			const activeUser = records.filter((user: any) => user.isActive);
+			const updatedList = activeUser.map((item: any) => {
+				return { ...item, label: `${item.firstName} ${item.lastName}`, value: item.employeeId };
+			});
+			setOriginalList(updatedList);
+			setUserList(updatedList);
+		}
+	}, [props.allUsers]);
 
 	/**
 	 * Handle when user click on any records

@@ -564,7 +564,7 @@ body {
 		background-color: $backgroundColor2;
 	}
 	&.admin-wrapper {
-		background: #fffbe9;
+		//background: #fffbe9;
 	}
 	.building-img {
 		background-image: url(../images/admin-wrapper-bg.svg);
@@ -1604,31 +1604,7 @@ body {
 		filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#E5F0FF', endColorstr='#b3eef5ff',GradientType=0 );
 	}
 }
-.admin-wrapper {
-	.navbar {
-		&.scrolled {
-			background: -moz-linear-gradient(
-				top,
-				rgba(255, 251, 233, 1) 76%,
-				rgba(255, 251, 233, 0.99) 77%,
-				rgba(255, 251, 233, 0.7) 100%
-			);
-			background: -webkit-linear-gradient(
-				top,
-				rgba(255, 251, 233, 1) 76%,
-				rgba(255, 251, 233, 0.99) 77%,
-				rgba(255, 251, 233, 0.7) 100%
-			);
-			background: linear-gradient(
-				to bottom,
-				rgba(255, 251, 233, 1) 76%,
-				rgba(255, 251, 233, 0.99) 77%,
-				rgba(255, 251, 233, 0.7) 100%
-			);
-			filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#E5F0FF', endColorstr='#b3eef5ff',GradientType=0 );
-		}
-	}
-}
+
 .contributor-details {
 	&.MuiList-padding {
 		padding: 0;

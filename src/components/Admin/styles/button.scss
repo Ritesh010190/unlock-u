@@ -1,11 +1,11 @@
 @import '../styles/globalVariable.scss';
 
-body {
+body.admin-body-class {
 	.MuiButton-root {
 		font-family: $fontFamily;
 		letter-spacing: unset;
 		font-size: $fontSize3;
-		color: $primaryColor1;
+		text-transform: unset;
 	}
 	.add-btn {
 		min-width: auto;
@@ -116,6 +116,22 @@ body {
 		&:hover {
 			background: none;
 			text-decoration: underline;
+		}
+		.MuiTouchRipple-root {
+			display: none;
+		}
+	}
+	.btn-small-text {
+		padding: 0;
+		@include transition(0.25s);
+		height: auto;
+		line-height: inherit;
+		font-size: $fontSize5;
+		font-weight: $fontBold;
+		color: $primaryColor1;
+		text-transform: uppercase!important;
+		&:hover {
+			background: none;
 		}
 		.MuiTouchRipple-root {
 			display: none;
