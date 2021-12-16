@@ -606,5 +606,10 @@ body {
 			bottom: 0;
 			border-bottom: 1px solid rgba(161, 171, 185, 0.5);
 		}
+		.admin-tabs {
+			.MuiTabs-fixed {
+				margin-left: -1.25em;
+			}
+		}
 	}
 }
