@@ -21,7 +21,15 @@ import { getUserName } from '../../../config/utils';
 // }
 
 const AddUserDrawer: React.FC<any> = (props) => {
-	const { employeeList, handleAddUserNextClick, userList, t, selectedUserList, handleDeleteUser, handleSortData } = props;
+	const {
+		employeeList,
+		handleAddUserNextClick,
+		userList,
+		t,
+		selectedUserList,
+		handleDeleteUser,
+		handleSortData,
+	} = props;
 
 	const [loader, setLoader] = React.useState<boolean>(true);
 

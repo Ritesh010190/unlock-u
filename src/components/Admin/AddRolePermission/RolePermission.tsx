@@ -47,7 +47,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 				roleDescription: '',
 				isActive: true,
 			});
-		}
+		};
 	}, [openRolePermissionDrawer]);
 
 	/**
@@ -199,17 +199,16 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	 * fetch user if not avalable in store
 	 */
 	useEffect(() => {
-		if(openUserDrawer && !props.fetchAllUserStatus){
-			if (!props.allUsers?.records?.length){
+		if (openUserDrawer && !props.fetchAllUserStatus) {
+			if (!props.allUsers?.records?.length) {
 				fetchUsers();
 			}
 		}
 	}, [openUserDrawer]);
 
-
 	/** If users avaible set data */
 	useEffect(() => {
-		if(props.allUsers?.records?.length){
+		if (props.allUsers?.records?.length) {
 			const { records } = props.allUsers;
 			const activeUser = records.filter((user: any) => user.isActive);
 			const updatedList = activeUser.map((item: any) => {

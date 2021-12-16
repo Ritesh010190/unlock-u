@@ -85,7 +85,6 @@ export const uploadLogo = (data) => {
 	};
 };
 
-
 const fetchAllUsersPending = () => ({
 	type: actionTypes.FETCH_ALL_USERS_PENDING,
 });
@@ -101,12 +100,13 @@ export const fetchAllUsersFailed = (error) => ({
 export const getAllUsers = (data) => {
 	return (dispatch) => {
 		dispatch(fetchAllUsersPending());
-		return getAllUsersAPI(data).then((response) => {
-			dispatch(fetchAllUsersCompleted(response.data));
-		})
-		.catch((error) => {
-			dispatch(fetchAllUsersFailed(error));
-		});
+		return getAllUsersAPI(data)
+			.then((response) => {
+				dispatch(fetchAllUsersCompleted(response.data));
+			})
+			.catch((error) => {
+				dispatch(fetchAllUsersFailed(error));
+			});
 	};
 };
 

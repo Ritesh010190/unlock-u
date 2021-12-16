@@ -183,7 +183,6 @@ export const FETCH_ALL_USERS_PENDING = 'FETCH_ALL_USERS_PENDING';
 export const FETCH_ALL_USERS_SUCCESS = 'FETCH_ALL_USERS_SUCCESS';
 export const FETCH_ALL_USERS_FAILED = 'FETCH_ALL_USERS_FAILED';
 
-
 /**========================== Users END ================================**/
 
 /**======================= PEOPLE ======================================= */
