@@ -30,8 +30,11 @@ steps:
   displayName: 'Install Sonar  Scanner'
   inputs:
     script: |
-      echo Installing sonarScanner tool
-      npm i sonar-scanner --save-dev 
+      mkdir /downloads/sonarqube -p
+      cd /downloads/sonarqube
+      wget https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-4.2.0.1873-linux.zip
+      unzip sonar-scanner-cli-4.2.0.1873-linux.zip
+      mv sonar-scanner-4.2.0.1873-linux /opt/sonar-scanner
 #- task: CmdLine@2
  # displayName: 'Sonar Start Scanner'
   #inputs:
