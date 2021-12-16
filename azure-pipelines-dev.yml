@@ -39,7 +39,7 @@ steps:
     script: |
       echo Start Scanner
       ls -lhtr /tmp/sonar-scanner-4.2.0.1873-linux/
-      /tmp/sonar-scanner-4.2.0.1873-linux/bin/sonar-scanner  -Dsonar.host.url="https://ci-builds.compunnel.com/sonar" -Dsonar.projectKey=ork-frontend-dev -Dsonar.sources=.  -Dsonar.login="acc7f98a49336e1a70e4e472d559e1199cf6021b"
+      /tmp/sonar-scanner-4.2.0.1873-linux/bin/sonar-scanner  -K="okr-frontend-dev" -Dsonar.host.url="https://ci-builds.compunnel.com/sonar" -Dsonar.projectKey=okr-frontend-dev -Dsonar.sources=.  -Dsonar.login="acc7f98a49336e1a70e4e472d559e1199cf6021b"
 
 #- task: CmdLine@2
   #displayName: 'Collect Sonar results and Upload'
