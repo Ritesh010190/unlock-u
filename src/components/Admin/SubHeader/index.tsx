@@ -17,12 +17,14 @@ export const SubHeader: React.FC<any> = (props) => {
 	};
 	return (
 		<Box className='adminsubHeader'>
-			<AdminListingTabs tabSelected={props.tabSelected} handleTabChange={props.handleTabChange} {...props} />
-			<Box className='adminsubHeader-right'>
-				<Button className={open ? 'add-btn active' : 'add-btn'} color='primary' onClick={handleClick}>
-					<AddIconSvg />
-				</Button>
-				<PopperMenu anchorEl={anchorEl} open={open} handleClose={handleClose} {...props} />
+			<Box className='adminsubHeaderInner'>
+				<AdminListingTabs tabSelected={props.tabSelected} handleTabChange={props.handleTabChange} {...props} />
+				<Box className='adminsubHeader-right'>
+					<Button className={open ? 'add-btn active' : 'add-btn'} color='primary' onClick={handleClick}>
+						<AddIconSvg />
+					</Button>
+					<PopperMenu anchorEl={anchorEl} open={open} handleClose={handleClose} {...props} />
+				</Box>
 			</Box>
 		</Box>
 	);

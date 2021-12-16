@@ -1,6 +1,6 @@
 @import '../styles/globalVariable.scss';
 
-body {
+body.admin-body-class {
     label + .MuiInput-formControl{
         margin:0;
     }

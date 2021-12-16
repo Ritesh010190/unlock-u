@@ -30,3 +30,6 @@ export const Onboarding = `${BaseUrl}/guidedtour/api/OnBoarding`;
 
 /**Okrtrail */
 export const OkrTrial = `${BaseUrl}/okrtrial`;
+
+/** Admin */
+export const AdminRoles = `${BaseUrl}/okrauth`;

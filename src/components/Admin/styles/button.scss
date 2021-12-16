@@ -1,11 +1,10 @@
 @import '../styles/globalVariable.scss';
 
-body {
+body.admin-body-class {
 	.MuiButton-root {
 		font-family: $fontFamily;
 		letter-spacing: unset;
 		font-size: $fontSize3;
-		color: $primaryColor1;
 		text-transform: unset;
 	}
 	.add-btn {
@@ -60,6 +59,7 @@ body {
 	.btn-primary {
 		margin-left: 1em;
 		min-width: 6.6875em;
+		min-height: 40px;
 		@include border-radius(100px);
 		color: $whiteColor;
 		background: $primaryColor1;
@@ -72,8 +72,29 @@ body {
 			box-shadow: 6px 9px 26px rgba(57, 163, 250, 0.5);
 		}
 		&.Mui-disabled {
-			background-color: $secondaryColor2;
-			color: $otherColor17;
+			background-color: $secondaryColor3;
+			color: $otherColor19;
+			box-shadow: none !important;
+		}
+	}
+	.btn-secondary {
+		margin-left: 1em;
+		min-width: 4.6875em;
+		min-height: 35px;
+		@include border-radius(100px);
+		color: $whiteColor;
+		background: $primaryColor1;
+		padding: 0.375em 1.09375em;
+		@include transition(0.5s);
+		&:hover {
+			background: $primaryColor1;
+			color: $whiteColor;
+			box-shadow: 6px 9px 26px rgba(57, 163, 250, 0.5);
+		}
+		&.Mui-disabled {
+			background-color: $secondaryColor3;
+			color: $otherColor19;
+			box-shadow: none !important;
 		}
 	}
 	.btn-success {
@@ -100,6 +121,22 @@ body {
 			display: none;
 		}
 	}
+	.btn-small-text {
+		padding: 0;
+		@include transition(0.25s);
+		height: auto;
+		line-height: inherit;
+		font-size: $fontSize5;
+		font-weight: $fontBold;
+		color: $primaryColor1;
+		text-transform: uppercase!important;
+		&:hover {
+			background: none;
+		}
+		.MuiTouchRipple-root {
+			display: none;
+		}
+	}
 	.btn-close {
 		border: 1px solid $primaryColor2;
 		width: 5em;
@@ -118,20 +155,16 @@ body {
 			opacity: 1;
 		}
 	}
-	.btn-small-text{
-		padding: 0;
-		@include transition(0.25s);
-		height: auto;
-		line-height: inherit;
-		font-size: $fontSize5;
-		font-weight: $fontBold;
-		color: $primaryColor1;
-		text-transform: uppercase;
-		&:hover {
-			background: none;
-		}
-		.MuiTouchRipple-root {
-			display: none;
+	.btn-cross {
+		width: 18px;
+		height: 18px;
+		border-radius: 50%;
+		svg {
+			width: 12px;
+			height: 12px;
+			path {
+				fill: $primaryColor1;
+			}
 		}
 	}
 }

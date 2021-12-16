@@ -109,11 +109,6 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 									}
 									handleAddUserClick={handleAssignModal}
 								/>
-
-								{assignedUser &&
-									assignedUser.length > 0 &&
-									assignedUser.map((item: any, index: number) => <Box>{item.label}</Box>)}
-								{/* <Button onClick={handleAssignModal}>Open another drawer</Button> */}
 							</Box>
 						</>
 					)}
