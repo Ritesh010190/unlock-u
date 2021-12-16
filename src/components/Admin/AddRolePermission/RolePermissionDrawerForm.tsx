@@ -28,7 +28,6 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 		handleTabChange,
 	} = props;
 	const { t } = useTranslation();
-
 	function a11yProps(index: number) {
 		return {
 			id: `admin-tab-${index}`,
