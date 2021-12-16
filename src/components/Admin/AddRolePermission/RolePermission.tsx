@@ -160,10 +160,10 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 			setAssignedUser(selectedUserList);
 			setOpenUserDrawer(!openUserDrawer);
 		} else if (type === 'close') {
-			if (userFormEdited){
+			if (userFormEdited) {
 				setModalOpen(true);
 			} else {
-				setOpenUserDrawer(!openUserDrawer);	 
+				setOpenUserDrawer(!openUserDrawer);
 			}
 		} else {
 			setSelectedUserList(assignedUser);
@@ -269,18 +269,18 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	 */
 	const handleCloseAlertModal = (e: React.ChangeEvent<HTMLInputElement>, type: number) => {
 		e.preventDefault();
-		if (openUserDrawer){
+		if (openUserDrawer) {
 			if (type === 1) {
 				setUserFormEdited(false);
 				setOpenUserDrawer(false);
 			}
 			setModalOpen(false);
-		} else{
+		} else {
 			if (type === 1) {
 				handleMenuClick();
 			}
 			setModalOpen(false);
-		} 
+		}
 	};
 
 	/**
