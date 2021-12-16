@@ -14,7 +14,7 @@ import {
 import { AddRoleIcon, AddUserIcon } from '../svg/CommonSvgIcon';
 
 export const PopperMenu: React.FC<any> = (props) => {
-	const { open, anchorEl, handleClose } = props;
+	const { open, anchorEl, handleClose, handleMenuClick } = props;
 	const { t } = useTranslation();
 
 	return (
@@ -26,13 +26,22 @@ export const PopperMenu: React.FC<any> = (props) => {
 							<Box>
 								<Box className='connnector-icon'></Box>
 								<List>
-									<ListItem onClick={(e) => {}}>
+									<ListItem
+										onClick={(e) => {
+											handleClose();
+										}}
+									>
 										<ListItemAvatar>
 											<AddUserIcon />
 										</ListItemAvatar>
 										<ListItemText primary={t('addUserLabel')} />
 									</ListItem>
-									<ListItem onClick={(e) => {}}>
+									<ListItem
+										onClick={(e) => {
+											handleClose();
+											handleMenuClick();
+										}}
+									>
 										<ListItemAvatar>
 											<AddRoleIcon />
 										</ListItemAvatar>

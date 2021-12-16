@@ -207,10 +207,6 @@ export default function AdminNotification(props) {
 		setNotificationId(0);
 	};
 
-	const resetNotificationData = () => {
-		setNotificationBy(0);
-	};
-
 	/** read single notification */
 	const readNotifications = async (e, item) => {
 		e.preventDefault();
@@ -225,6 +221,7 @@ export default function AdminNotification(props) {
 				const data = `employeeId=${userDetail.employeeId}`;
 				props.adminUnreadNotification(data);
 			});
+			/*
 			if (item.url && item.url.includes('Organization')) {
 				const itemArray = item.url.split('/');
 				const parentId = itemArray[1] ? parseInt(itemArray[1]) : 0;
@@ -239,6 +236,7 @@ export default function AdminNotification(props) {
 				history.push(ORGANIZATIONS);
 				props.updateRoute(ORGANIZATIONS);
 			}
+			*/
 		} catch (err) {}
 	};
 
@@ -380,7 +378,7 @@ export default function AdminNotification(props) {
 							)}
 
 							{notificationData && showLoadMore && (
-								<ListItem class='load-more-link'>
+								<ListItem className='load-more-link'>
 									<ListItemText
 										onClick={(e) => {
 											fetchAdminNotifications(pageIndex || 0);
@@ -430,7 +428,7 @@ export default function AdminNotification(props) {
 								</ListItem>
 							)}
 							{alertData && showLoadMore && (
-								<ListItem class='load-more-link'>
+								<ListItem className='load-more-link'>
 									<ListItemText
 										onClick={(e) => {
 											fetchAdminAlerts(pageIndex || 0);

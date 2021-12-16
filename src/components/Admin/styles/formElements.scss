@@ -63,38 +63,40 @@ body.admin-body-class {
         }
     }   
 }
-.drawer-form-fields{
-    .drawer-input-field{
-        position: relative;
-        padding: 0 3.75em 2.5em;
-        .field-col1{
-            width: calc(50% - 15px);  
-        }
-        .desc-btn-link{
-            position: absolute;
-            top: -3em;
-            z-index: 1;
-            svg {
-                width: 0.75em;
-                height: 0.75em;
-                margin-right: 0.325em;
-                path {
-                    fill: $primaryColor1;
-                }
-            }
-        }
-        .status-field{
-            
-        }
-        &.drawer-input-blug-bg{
-            background: $otherColor5;
-            padding: 2.5em 3.75em;
-        }   
-    }
-    svg{
-        width: 14px;
-        height: 14px;
-        margin-right: 5px;
-        vertical-align: middle;
-    }
+.drawer-form-fields {
+	.drawer-input-field {
+		position: relative;
+		padding: 0 3.75em 2.5em;
+		.field-col1 {
+			width: calc(50% - 15px);
+		}
+		.desc-btn-link {
+			position: absolute;
+			top: -3em;
+			z-index: 1;
+			svg {
+				width: 0.75em;
+				height: 0.75em;
+				margin-right: 0.325em;
+				path {
+					fill: $primaryColor1;
+				}
+			}
+		}
+		.status-field {
+		}
+		&.drawer-input-blug-bg {
+			background: $otherColor5;
+			padding: 2.5em 3.75em;
+		}
+	}
+	.MuiFormLabel-root,
+	.MuiGrid-container {
+		svg {
+			width: 14px;
+			height: 14px;
+			margin-right: 5px;
+			vertical-align: middle;
+		}
+	}
 }

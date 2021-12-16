@@ -7,22 +7,21 @@ import AddUserDrawer from './AddUserDrawer';
 import RolePermissionDrawerForm from './RolePermissionDrawerForm';
 import AlertDialog from '../../Common/Dialog';
 import { useSnackbar } from 'notistack';
+import _ from 'lodash';
 interface RolesnPermissonProps {
 	addRolePermission?: (event: any) => void;
 }
 
 const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
-	const { addRolePermission } = props;
-	const [loader, setloader] = useState(false);
-	const [openDrawer, setOpenDrawer] = useState(true);
-	const [roleData, setroleData] = useState<any>({
+	const { addRolePermission, openRolePermissionDrawer, handleMenuClick } = props;
+	const [loader, setLoader] = useState(false);
+	const [roleData, setRoleData] = useState<any>({
 		roleName: '',
 		roleDescription: '',
 		isActive: true,
 	});
 	const [openUserDrawer, setOpenUserDrawer] = useState<boolean>(false);
 	const [formError, setFormError] = useState<any>({});
-	const [searchTxt, setSearchTxt] = useState<any>('');
 	const [userList, setUserList] = useState<any>([]);
 	const [employeeList, setEmployeeList] = useState<any>([]);
 	const [selectedUserList, setSelectedUserList] = useState<any>([]);
@@ -31,12 +30,28 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	const { t } = useTranslation();
 	const [modalOpen, setModalOpen] = useState(false);
 	const [tabSelected, setTabSelected] = useState<any>(0);
-	const [formEdited, setFormEdited] = useState<boolean>(false);
-
+	// const [formEdited, setFormEdited] = useState<boolean>(false);
 	const { enqueueSnackbar } = useSnackbar();
+	const [sortOrder, setSortOrder] = useState<any>('asc');
+
+	/** handle unmount */
+	useEffect(() => {
+		return () => {
+			setTabSelected(0);
+			setUserList([]);
+			setEmployeeList([]);
+			setSelectedUserList([]);
+			setAssignedUser([]);
+			setRoleData({
+				roleName: '',
+				roleDescription: '',
+				isActive: true,
+			});
+		};
+	}, [openRolePermissionDrawer]);
 
 	/**
-	 *
+	 * validate user form
 	 * @returns Boolean
 	 */
 	const validateForm = () => {
@@ -67,7 +82,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 				saveNewRoleAndPermission();
 			}
 		} else if (type === 'cancel') {
-			setOpenDrawer(!openDrawer);
+			handleMenuClick();
 		} else if (type === 'close') {
 			setModalOpen(true);
 		}
@@ -92,7 +107,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		if (response.data.status === Enums.STATUS_SUCCESS) {
 			setFormError({});
 			showApiMsgs(response?.data?.messageList?.messageSuccess, 'success');
-			setOpenDrawer(!openDrawer);
+			handleMenuClick();
 		}
 	};
 
@@ -102,11 +117,11 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	 */
 	const handleChangeValue = (event: React.ChangeEvent<HTMLInputElement>) => {
 		const { value, name } = event.target;
-		setFormEdited(true);
+		// setFormEdited(true);
 		if (name === 'isActive') {
-			setroleData({ ...roleData, [name]: event.target.checked });
+			setRoleData({ ...roleData, [name]: event.target.checked });
 		} else {
-			setroleData({
+			setRoleData({
 				...roleData,
 				[name]: value,
 			});
@@ -118,7 +133,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	};
 
 	const handleDescription = (value: string) => {
-		setroleData({
+		setRoleData({
 			...roleData,
 			roleDescription: value,
 		});
@@ -140,17 +155,12 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	const handleAddUserDrawerClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
 		if (type === 'save') {
 			setAssignedUser(selectedUserList);
-			setFormEdited(true);
+			// setFormEdited(true);
 			setOpenUserDrawer(!openUserDrawer);
 		} else {
 			setSelectedUserList(assignedUser);
 			setOpenUserDrawer(!openUserDrawer);
 		}
-	};
-
-	const handleSearchTextBox = (event: React.ChangeEvent<HTMLInputElement>) => {
-		const { value } = event.target;
-		setSearchTxt(value);
 	};
 
 	/**
@@ -160,7 +170,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	const trimValueOnBlur = (event: React.ChangeEvent<HTMLInputElement>) => {
 		const { value } = event.target;
 		const trimmedVal = value.trim();
-		setroleData({
+		setRoleData({
 			...roleData,
 			roleName: trimmedVal,
 		});
@@ -171,7 +181,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		let aa = userList.filter((x: any) => {
 			return !employeeList.some((t: any) => t.value === x.value);
 		});
-		let mergeList = [...selectedUserList, ...employeeList];
+		let mergeList = [...employeeList, ...selectedUserList];
 		setSelectedUserList(mergeList);
 		setUserList(aa);
 		setEmployeeList([]);
@@ -182,34 +192,32 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	 */
 	const fetchUsers = () => {
 		const data = `pageIndex=0&pageSize=999`;
-
-		props
-			.getAllUsers(data)
-			.then((response: any) => {
-				if (
-					response &&
-					response.data &&
-					response.data.entity &&
-					response.data.entity.records &&
-					response.data.entity.records.length > 0
-				) {
-					const { records } = response.data.entity;
-					const activeUser = records.filter((user: any) => user.isActive);
-					const updatedList = activeUser.map((item: any) => {
-						return { ...item, label: `${item.firstName} ${item.lastName}`, value: item.employeeId };
-					});
-					setOriginalList(updatedList);
-					setUserList(updatedList);
-				}
-			})
-			.catch((err: any) => {});
+		props.getAllUsers(data);
 	};
 
+	/**
+	 * fetch user if not avalable in store
+	 */
 	useEffect(() => {
-		if (openUserDrawer && !originalList.length) {
-			fetchUsers();
+		if (openUserDrawer && !props.fetchAllUserStatus) {
+			if (!props.allUsers?.records?.length) {
+				fetchUsers();
+			}
 		}
 	}, [openUserDrawer]);
+
+	/** If users avaible set data */
+	useEffect(() => {
+		if (props.allUsers?.records?.length) {
+			const { records } = props.allUsers;
+			const activeUser = records.filter((user: any) => user.isActive);
+			const updatedList = activeUser.map((item: any) => {
+				return { ...item, label: `${item.firstName} ${item.lastName}`, value: item.employeeId };
+			});
+			setOriginalList(updatedList);
+			setUserList(updatedList);
+		}
+	}, [props.allUsers]);
 
 	/**
 	 * Handle when user click on any records
@@ -217,7 +225,6 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	 * @param selectedOptions Array
 	 */
 	const onSelectEmployee = (selectedOptions: any, actionMeta: any) => {
-		console.log(actionMeta);
 		setEmployeeList(selectedOptions);
 	};
 
@@ -245,7 +252,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	const handleCloseAlertModal = (e: React.ChangeEvent<HTMLInputElement>, type: number) => {
 		e.preventDefault();
 		if (type === 1) {
-			setOpenDrawer(!openDrawer);
+			handleMenuClick();
 		}
 		setModalOpen(false);
 	};
@@ -260,10 +267,20 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		setTabSelected(newValue);
 	};
 
+	/**
+	 * Handle sorting in user list drawer
+	 * @param type string
+	 */
+	const handleSortData = (type: any) => {
+		let list = _.orderBy(selectedUserList, type.toLowerCase(), sortOrder);
+		setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
+		setSelectedUserList(list);
+	};
+
 	return (
 		<Fragment>
 			<MainDrawer
-				open={openDrawer}
+				open={openRolePermissionDrawer}
 				transitionDuration={{ enter: 500, exit: 1000 }}
 				headerTitle={t('addRolePermission')}
 				loader={loader}
@@ -298,14 +315,13 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 					<Box className='drawer-inner-content'>
 						<AddUserDrawer
 							t={t}
-							searchTxt={searchTxt}
 							userList={userList}
-							handleSearchTextBox={handleSearchTextBox}
 							onSelectEmployee={onSelectEmployee}
 							handleAddUserNextClick={handleAddUserNextClick}
 							selectedUserList={selectedUserList}
 							employeeList={employeeList}
 							handleDeleteUser={handleDeleteUser}
+							handleSortData={handleSortData}
 						/>
 					</Box>
 				}
@@ -315,7 +331,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 				drawerClassName={'main-drawer-panel main-drawer-subpanel'}
 				handleDrawerClose={(event: any) => handleAddUserDrawerClose(event, 'close')}
 				handleSaveClick={(event: any) => handleAddUserDrawerClose(event, 'save')}
-				handleCancelClick={(event: any) => handleAddUserDrawerClose(event, 'close')}
+				handleCancelClick={(event: any) => handleAddUserDrawerClose(event, 'cancel')}
 			/>
 
 			{modalOpen && (

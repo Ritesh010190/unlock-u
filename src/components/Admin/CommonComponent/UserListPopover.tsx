@@ -15,7 +15,6 @@ import { getUserName } from '../../../config/utils';
 
 export const AssignedUserListPopover: React.FC<any> = (props) => {
 	const { open, anchorEl, setOpen, setAnchorEl, poperContainer, t, assignedUserDetails } = props;
-	console.log(assignedUserDetails);
 	const handleClose = () => {
 		setOpen(false);
 		setAnchorEl(null);

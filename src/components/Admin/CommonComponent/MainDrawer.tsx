@@ -56,6 +56,7 @@ export const MainDrawer: React.FC<MainDrawerProps> = (props) => {
 			anchor='right'
 			open={open || false}
 			transitionDuration={DrawerTransitionSetting}
+			keepMounted={false}
 		>
 			{rightCloseBtn && (
 				<Button className='maindrawer-close-btn' onClick={handleDrawerClose}>

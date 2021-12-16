@@ -7,6 +7,7 @@ import { NoRecord } from '../CommonComponent/NoRecord';
 import '../styles/userListing.scss';
 import { InformationMessage } from '../CommonComponent/InformationMessage';
 import LinearLoader from '../../Common/Loader';
+import { getUserName } from '../../../config/utils';
 
 // interface AddUserDrawerProps {
 //     handleDrawerClose?: (event: any) => void;
@@ -20,7 +21,15 @@ import LinearLoader from '../../Common/Loader';
 // }
 
 const AddUserDrawer: React.FC<any> = (props) => {
-	const { employeeList, handleAddUserNextClick, userList, t, selectedUserList, handleDeleteUser } = props;
+	const {
+		employeeList,
+		handleAddUserNextClick,
+		userList,
+		t,
+		selectedUserList,
+		handleDeleteUser,
+		handleSortData,
+	} = props;
 
 	const [loader, setLoader] = React.useState<boolean>(true);
 
@@ -48,7 +57,12 @@ const AddUserDrawer: React.FC<any> = (props) => {
 						/>
 					</FormControl>
 					<Box className='action-btn'>
-						<OKRButton className='btn-secondary' text={'Next'} handleClick={handleAddUserNextClick} />
+						<OKRButton
+							disabled={!employeeList.length}
+							className='btn-secondary'
+							text={'Next'}
+							handleClick={handleAddUserNextClick}
+						/>
 					</Box>
 				</Box>
 				{selectedUserList && selectedUserList.length ? (
@@ -63,7 +77,7 @@ const AddUserDrawer: React.FC<any> = (props) => {
 								<ListItem className='user-col1'>
 									<Typography variant='subtitle2' className={'sortTitle'}>
 										<span className='sortable-label'>
-											<span className='txt-wrap'>
+											<span className='txt-wrap' onClick={() => handleSortData('label')}>
 												{t('nameLabel')} <SortingIcon />
 											</span>
 										</span>
@@ -72,7 +86,7 @@ const AddUserDrawer: React.FC<any> = (props) => {
 								<ListItem className='user-col2'>
 									<Typography variant='subtitle2' className={'sortTitle'}>
 										<span className='sortable-label'>
-											<span className='txt-wrap'>
+											<span className='txt-wrap' onClick={(e) => handleSortData('emailId')}>
 												{t('emailLabel')} <SortingIcon />
 											</span>
 										</span>
@@ -86,14 +100,24 @@ const AddUserDrawer: React.FC<any> = (props) => {
 									<Box className='users-list-row' key={index}>
 										<List component='ul' disablePadding>
 											<ListItem className='user-col1'>
-												<Avatar className='avatar-default'>SG</Avatar>
+												<Avatar
+													className='avatar-default'
+													key={`user-icon-${item.employeeId}`}
+													src={item.imagePath || ''}
+												>
+													{getUserName({
+														firstName: item.firstName || '',
+														lastName: item.lastName || '',
+														fullName: item.label || '',
+													})}
+												</Avatar>
 												<Box className='user-info'>
 													<Typography variant='h4'>{item?.label}</Typography>
-													<Typography variant='subtitle2'>{'Software Tester'}</Typography>
+													<Typography variant='subtitle2'>{item.designation}</Typography>
 												</Box>
 											</ListItem>
 											<ListItem className='user-col2'>
-												<Typography variant='h4'>adekunle.fisayo@example.com</Typography>
+												<Typography variant='h4'>{item?.emailId}</Typography>
 												<OKRButton
 													icon={<CrossIcon />}
 													className={'btn-cross'}
