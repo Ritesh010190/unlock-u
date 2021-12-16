@@ -20,9 +20,10 @@
 
 /*matrial overwrite css*/
 body {
-	background: $secondaryColor2;
+	font-family: $fontFamily;
 	font-weight: $fontRegular;
 	line-height: $lineHeight2;
+	background: $secondaryColor2;
 	.MuiAvatar-colorDefault {
 		background: $otherColor15;
 		color: $primaryColor2Light2;

@@ -11,7 +11,7 @@ import {
 	ListItemText,
 	Box,
 } from '@material-ui/core';
-import { AddRoleIcon, AddUserIcon } from './CommonSvgIcon';
+import { AddRoleIcon, AddUserIcon } from '../svg/CommonSvgIcon';
 
 export const PopperMenu: React.FC<any> = (props) => {
 	const { open, anchorEl, handleClose } = props;

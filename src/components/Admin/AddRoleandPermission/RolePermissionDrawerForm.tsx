@@ -4,8 +4,9 @@ import { useTranslation } from 'react-i18next';
 import { OKRCKEditor } from '../../Common/OKRCKEditor';
 import { Button } from '@material-ui/core';
 import '../styles/formElements.scss';
-import { AddIconSvg, AddRoleIcon, UserIcon } from '../CommonComponent/CommonSvgIcon';
+import { AddIconSvg, AddRoleIcon } from '../svg/CommonSvgIcon';
 import { UserAvatarGroup } from '../CommonComponent/UserAvatarGroup';
+import { AddStatusIcon, RoleIcon } from '../svg/formElementIcons';
 
 interface RolePermissionFormProps {}
 
@@ -47,7 +48,12 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 							<Box className='drawer-input-field'>
 								<TextField
 									className='field-col1'
-									label={t('roleNameLabel')}
+									label={
+										<>
+											<RoleIcon />
+											{t('roleNameLabel')}
+										</>
+									}
 									placeholder={t('rolePlaceholder')}
 									error={formError?.roleName}
 									value={roleData.roleName}
@@ -80,8 +86,11 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 								</Collapse>
 							</Box>
 							<Box className='drawer-input-field'>
-								<Grid component='label' container alignItems='center' spacing={1}>
-									<Grid item>{t('publicLabel')}</Grid>
+								<Grid className='status-field' component='label' container alignItems='center' spacing={1}>
+									<Grid item>
+										<AddStatusIcon />
+										{t('statusLabel')}
+									</Grid>
 									<Grid item>
 										<Switch
 											name='status'
@@ -92,7 +101,7 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 									</Grid>
 								</Grid>
 							</Box>
-							<Box className='drawer-input-field'>
+							<Box className='drawer-input-field drawer-input-blug-bg'>
 								<UserAvatarGroup
 									{...props}
 									assignedUserDetails={

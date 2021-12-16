@@ -8,8 +8,8 @@ body {
         padding-bottom: 0.75em;
         position: static;
         transform: unset;
-        font-size: $fontSize3;
-        line-height: $lineHeight2;
+        font-size: $fontSize4;
+        line-height: $lineHeight4;
         color: $primaryColor2;
         &.Mui-focused{
             color: $primaryColor2;
@@ -36,15 +36,44 @@ body {
         &:after{
             display:none;
         }
+    }
+    .MuiSwitch-root {
+        width: 24px;
+        height: 14px;
+        display: flex;
+        padding: 0;
+        margin-right: 10px;
+        .MuiSwitch-track {
+            opacity: 1;
+            background: $primaryColor2;
+        }
+        .MuiSwitch-switchBase {
+            padding: 2px;
+            &.Mui-checked {
+                transform: translateX(10px);
+            }
+            &.Mui-checked + .MuiSwitch-track {
+                background: $otherColor2;
+            }
+            .MuiSwitch-thumb {
+                width: 10px;
+                height: 10px;
+                background: $whiteColor;
+            }
+        }
     }   
 }
 .drawer-form-fields{
     .drawer-input-field{
-        padding: 0 3.75em;
+        position: relative;
+        padding: 0 3.75em 2.5em;
         .field-col1{
             width: calc(50% - 15px);  
         }
         .desc-btn-link{
+            position: absolute;
+            top: -3em;
+            z-index: 1;
             svg {
                 width: 0.75em;
                 height: 0.75em;
@@ -53,6 +82,19 @@ body {
                     fill: $primaryColor1;
                 }
             }
+        }
+        .status-field{
+            
+        }
+        &.drawer-input-blug-bg{
+            background: $otherColor5;
+            padding: 2.5em 3.75em;
         }   
+    }
+    svg{
+        width: 14px;
+        height: 14px;
+        margin-right: 5px;
+        vertical-align: middle;
     }
 }
