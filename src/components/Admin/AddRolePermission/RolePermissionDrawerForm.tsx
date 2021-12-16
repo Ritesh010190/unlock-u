@@ -1,12 +1,13 @@
-import { Box, Collapse, Switch, TextField, Typography, Tabs, Tab } from '@material-ui/core';
-import React from 'react';
+import { Box, Collapse, Switch, TextField, Typography, Tabs, Tab, Grid } from '@material-ui/core';
+import React, { Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
 import { OKRCKEditor } from '../../Common/OKRCKEditor';
 import { Button } from '@material-ui/core';
 import '../styles/formElements.scss';
-import { AddIconSvg, AddRoleIcon, UserIcon } from '../CommonComponent/CommonSvgIcon';
+import { AddIconSvg, AddRoleIcon } from '../svg/CommonSvgIcon';
 import { UserAvatarGroup } from '../CommonComponent/UserAvatarGroup';
 import SfEditor from '../CommonComponent/SfEditor/SfEditor';
+import { AddStatusIcon, RoleIcon } from '../svg/formElementIcons';
 
 interface RolePermissionFormProps {}
 
@@ -48,7 +49,12 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 							<Box className='drawer-input-field'>
 								<TextField
 									className='field-col1'
-									label={t('roleNameLabel')}
+									label={
+										<>
+											<RoleIcon />
+											{t('roleNameLabel')}
+										</>
+									}
 									placeholder={t('rolePlaceholder')}
 									error={formError?.roleName}
 									value={roleData.roleName}
@@ -59,14 +65,10 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 								/>
 							</Box>
 							<Box className='drawer-input-field'>
-								<Button className='btn-link'>
+								<Button className='btn-small-text desc-btn-link'>
 									<AddIconSvg />
 									{t('objectiveDescLabel')}
 								</Button>
-							</Box>
-							<Typography> + DESCRIPTION </Typography>
-
-							<Box className='descriptionBox'>
 								<Collapse in={true}>
 									<Box className='obj-desc'>
 										<SfEditor />
@@ -75,7 +77,6 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 											className={'text-editor'}
 											toolbarClassName={'text-editor-toolbar'}
 											editorClassName={'text-editor-textarea'}
-											label={t('objectiveDescLabel')}
 											placeholder={t('objectiveDescPlaceholder')}
 											description={roleData.roleDescription}
 											handleEditorChange={(value: string) => {
@@ -86,22 +87,23 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 									</Box>
 								</Collapse>
 							</Box>
-
-							<Switch
-								name='status'
-								checked={roleData.status}
-								onChange={handleChangeValue}
-								inputProps={{ 'aria-label': 'controlled' }}
-							/>
-
-							<Switch
-								name='isActive'
-								checked={roleData.isActive}
-								onChange={handleChangeValue}
-								inputProps={{ 'aria-label': 'controlled' }}
-							/>
-
-							<Box>
+							<Box className='drawer-input-field'>
+								<Grid className='status-field' component='label' container alignItems='center' spacing={1}>
+									<Grid item>
+										<AddStatusIcon />
+										{t('statusLabel')}
+									</Grid>
+									<Grid item>
+										<Switch
+											name='status'
+											checked={roleData.status}
+											onChange={handleChangeValue}
+											inputProps={{ 'aria-label': 'controlled' }}
+										/>
+									</Grid>
+								</Grid>
+							</Box>
+							<Box className='drawer-input-field drawer-input-blug-bg'>
 								<UserAvatarGroup
 									{...props}
 									assignedUserDetails={

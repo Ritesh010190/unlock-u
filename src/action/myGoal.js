@@ -307,7 +307,6 @@ export const editMyGoals = (data) => {
 				}
 			})
 			.catch((e) => {
-				console.log('error---->', e);
 				dispatch(editGoalsFailed('failed'));
 			});
 	};

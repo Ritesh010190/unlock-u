@@ -16,7 +16,7 @@ export default function PrivacyPolicy() {
 				</Toolbar>
 			</AppBar>
 			<Box className='main-wrapper'>
-				<Box class='inner-wrapper'>
+				<Box className='inner-wrapper'>
 					<Typography variant='h2'>Privacy Policy</Typography>
 					<Typography>
 						Infopro Learning, Inc., (“Infopro”, “we”, “our” or “us”) doing business as Unlock, is committed to

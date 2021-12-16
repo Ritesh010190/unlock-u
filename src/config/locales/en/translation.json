@@ -870,5 +870,7 @@
 	"addUsersLabel":"Add Users",
 	"assigneUser":"Assign Users",
 	"assigneUserHelpText":"You can Assign this Role to multiple Users.",
-	"assignedUsers":"Assigned Users"
+	"assignedUsers":"Assigned Users",
+	"SearchText1":"You can Add Multiple Users to this Role",
+	"SearchText2":"Add users to work together"
 }

@@ -290,11 +290,11 @@ export default function AppRoutes(props) {
 
 		checkForAuthorization(url);
 
-		const userTypeLogin = getLocalStorageItem('LoginAs');
+		const currentRoute = getLocalStorageItem('currentRoute');
 		return (
 			<Fragment>
-				{userTypeLogin === 'admin' ? (
-					<div className={`${url}-wrapper admin-wrapper wrapper`}>
+				{currentRoute === ADMIN ? (
+					<div className={`admin-wrapper wrapper`}>
 						<AdminHeader {...props} switchUser={switchUser} loginAs={loginAs} />
 						<main role='main' className={'main-wrapper'}>
 							{props.children}
@@ -355,10 +355,6 @@ export default function AppRoutes(props) {
 
 			<RenderRoute>
 				<PrivateRoute path={ADMIN} exact component={Admin} />
-				{/* <PrivateRoute path={ORGANIZATIONS} exact component={Organization} />
-				<PrivateRoute path={`/${ROLES}`} exact component={Roles} />
-				<PrivateRoute path={`/${USERS}`} exact component={Users} /> */}
-
 				<Route path='/' exact component={Dashboard} />
 				<PrivateRoute path='/forbidden' exact component={Forbidden} />
 				<PrivateRoute path={HOME} exact component={Dashboard} />

@@ -60,6 +60,7 @@ export const PageHeader: React.FC<any> = (props) => {
 			document.body.classList.remove('guideme-home');
 		};
 	}, [history.location]);
+
 	const sendUnlockRequest = () => {
 		setModalProps({
 			open: true,

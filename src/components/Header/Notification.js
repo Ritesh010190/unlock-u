@@ -721,7 +721,7 @@ export default function Notification(props) {
 							)}
 
 							{notificationData && showLoadMore && (
-								<ListItem class='load-more-link'>
+								<ListItem className='load-more-link'>
 									<ListItemText
 										onClick={(e) => {
 											fetchNotifications(pageIndex || 0);
@@ -774,7 +774,7 @@ export default function Notification(props) {
 							)}
 
 							{alertData && showLoadMore && (
-								<ListItem class='load-more-link'>
+								<ListItem className='load-more-link'>
 									<ListItemText
 										onClick={(e) => {
 											fetchAlerts(pageIndex || 0);

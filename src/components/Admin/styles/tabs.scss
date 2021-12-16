@@ -5,7 +5,7 @@
 	position: relative;
 	.MuiTab-root {
 		min-width: auto;
-		min-height: 58px;
+		min-height: 60px;
 		opacity: 1;
 		font-size: $fontSize3;
 		font-weight: $fontMedium;
@@ -33,13 +33,13 @@
 		}
 	}
 	.MuiTabs-indicator {
-		height: 2px;
+		height: 3px;
 		background-color: $primaryColor1;
 	}
 }
 /**drawer sub tabs css start here**/
 .drawer-tabs {
-	padding: 0 3.75em;
+	padding: 0 3em;
 	margin: 0px;
 	&::after {
 		content: '';
@@ -49,5 +49,9 @@
 		position: absolute;
 		left: 0;
 		bottom: 0;
+	}
+
+	.MuiTabs-indicator {
+		height: 2px;
 	}
 }

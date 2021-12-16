@@ -83,7 +83,7 @@ export const MainDrawer: React.FC<MainDrawerProps> = (props) => {
 						<OKRButton
 							icon={cancelBtnIcon}
 							disabled={isCancelButtonDisabled || false}
-							className={cancelBtnClass || 'button-blue-text'}
+							className={cancelBtnClass || 'btn-link'}
 							text={cancelBtnText || 'Cancel'}
 							handleClick={handleCancelClick}
 						/>

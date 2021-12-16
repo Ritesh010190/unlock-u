@@ -59,7 +59,7 @@ export const AssignedUserListPopover: React.FC<any> = (props) => {
 												className='contributor-name'
 												primary={<Typography variant='h4'>{item.label}</Typography>}
 												secondary={
-													<Typography variant='body2' className='secondary-text'>
+													<Typography variant='subtitle2' className='secondary-text'>
 														{item.designation}
 													</Typography>
 												}
