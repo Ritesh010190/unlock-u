@@ -38,10 +38,12 @@ const AddUserDrawer: React.FC<any> = (props) => {
 		userList.length && setLoader(false);
 	}, [userList]);
 
-	const formatOptionLabel = ({value, label, emailId }: any) => (
+	const formatOptionLabel = ({ value, label, emailId }: any) => (
 		<div>
 			{console.log(value, label, emailId)}
-			<div><b>{label}</b></div>
+			<div>
+				<b>{label}</b>
+			</div>
 			<div>{emailId}</div>
 		</div>
 	);

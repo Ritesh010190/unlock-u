@@ -58,13 +58,13 @@ export const AssignedUserListPopover: React.FC<any> = (props) => {
 											<ListItemText
 												className='contributor-name'
 												primary={
-													item?.firstName && 
-													item?.lastName &&
-													(item?.firstName + item?.lastName).length > 15 ? (
+													item?.firstName && item?.lastName && (item?.firstName + item?.lastName).length > 15 ? (
 														<Tooltip title={`${item.firstName} ${item?.lastName}`} arrow>
 															<Typography variant='h4'>{`${item.firstName} ${item?.lastName}`}</Typography>
 														</Tooltip>
-													) : <Typography variant='h4'>{`${item.firstName} ${item?.lastName}`}</Typography>
+													) : (
+														<Typography variant='h4'>{`${item.firstName} ${item?.lastName}`}</Typography>
+													)
 												}
 												secondary={
 													item.designation.length > 15 ? (
@@ -73,9 +73,11 @@ export const AssignedUserListPopover: React.FC<any> = (props) => {
 																{item?.designation}
 															</Typography>
 														</Tooltip>
-													) : <Typography variant='subtitle2' className='secondary-text'>
+													) : (
+														<Typography variant='subtitle2' className='secondary-text'>
 															{item?.designation}
 														</Typography>
+													)
 												}
 											/>
 										</Box>

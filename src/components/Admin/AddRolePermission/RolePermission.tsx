@@ -272,19 +272,20 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	 * @param type string
 	 */
 	const handleSortData = (type: any) => {
-		let list = _.orderBy(selectedUserList, [(user:any) => user[type].toLowerCase()], sortOrder);
+		let list = _.orderBy(selectedUserList, [(user: any) => user[type].toLowerCase()], sortOrder);
 		setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
 		setSelectedUserList(list);
 	};
 
 	const customFilter = (option: any, searchText: any) => {
-        if (option.label.toLowerCase().includes(searchText.toLowerCase()) ||
-            option.data.emailId.toLowerCase().includes(searchText.toLowerCase()) ||
-            option.data.employeeId === parseInt(searchText)
-        ) {
-            return true;
-        }
-	}
+		if (
+			option.label.toLowerCase().includes(searchText.toLowerCase()) ||
+			option.data.emailId.toLowerCase().includes(searchText.toLowerCase()) ||
+			option.data.employeeId === parseInt(searchText)
+		) {
+			return true;
+		}
+	};
 
 	return (
 		<Fragment>
