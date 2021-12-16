@@ -5,6 +5,7 @@ import { OKRCKEditor } from '../../Common/OKRCKEditor';
 import { Drawer, Button, Tooltip } from '@material-ui/core';
 import { DrawerTransitionSetting } from '../../../config/utils';
 import { OrgIcon, PermissionIcon, UserIcon } from '../CommonComponent/CommonSvgIcon';
+import SfEditor from '../CommonComponent/SfEditor/SfEditor';
 
 interface RolePermissionFormProps {}
 
@@ -25,6 +26,8 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 		handleTabChange,
 	} = props;
 	const { t } = useTranslation();
+	const [description, setDescription] = React.useState<any>('');
+
 	
 	function a11yProps(index: number) {
 		return {
@@ -58,7 +61,7 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 						<Box className='descriptionBox'>
 							<Collapse in={true}>
 								<Box className='obj-desc'>
-									<OKRCKEditor
+									{/*<OKRCKEditor
 										name='roleDescription'
 										className={'text-editor'}
 										toolbarClassName={'text-editor-toolbar'}
@@ -69,7 +72,16 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 										handleEditorChange={(value: string) => {
 											handleDescription(value);
 										}}
-									/>
+									/>*/}
+										<SfEditor
+											/*name='roleDescription'
+											label={t('objectiveName')}
+											value={description}
+											onEditorContentChange={(value: any) => {
+												console.log(' is called');
+												setDescription(value);
+												}}*/
+										/>
 									<Typography style={mystyle}>{formError?.roleDescription}</Typography>
 								</Box>
 							</Collapse>
