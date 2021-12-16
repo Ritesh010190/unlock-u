@@ -1,8 +1,10 @@
 import { Box } from '@material-ui/core';
 import React, { useState } from 'react';
 import { AdminTabPanel } from './AdminListingTabs';
+import Organizations from './Organizations';
 import { SubHeader } from './SubHeader';
 import Users from './Users';
+import RolesnPermisson from './AddRolePermission/RolePermission';
 
 export const Admin: React.FC<any> = (props: any) => {
 	const [tabSelected, setTabSelected] = useState<Number>(0);
@@ -15,13 +17,13 @@ export const Admin: React.FC<any> = (props: any) => {
 			<SubHeader handleTabChange={handleTabChange} tabSelected={tabSelected} />
 			<Box className='admin-tabPanel'>
 				<AdminTabPanel value={tabSelected} index={0}>
-					test
+					<Users {...props} tabSelected={tabSelected} />
 				</AdminTabPanel>
 				<AdminTabPanel value={tabSelected} index={1}>
-					test11
+					<RolesnPermisson {...props} />
 				</AdminTabPanel>
 				<AdminTabPanel value={tabSelected} index={2}>
-					test22
+					<Organizations {...props} tabSelected={tabSelected} />
 				</AdminTabPanel>
 			</Box>
 		</div>

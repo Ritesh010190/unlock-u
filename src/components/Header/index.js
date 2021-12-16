@@ -22,6 +22,7 @@ import {
 import { HOME, LOGIN_INITIATOR_URL } from '../../config/app-url';
 import '../../styles/header.scss';
 import { ClientLogo } from '../Common/ClientLogo';
+import '../../styles/base.scss';
 
 export default function Header(props) {
 	const {

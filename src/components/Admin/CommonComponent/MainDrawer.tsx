@@ -1,16 +1,16 @@
 import React from 'react';
-import { Drawer, Button, Box, Typography } from '@material-ui/core';
+import { Drawer, Box, Typography, Button } from '@material-ui/core';
 import { OKRButton } from '../../Common/OKRButton';
-import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { DrawerTransitionSetting } from '../../../config/utils';
 import { useTranslation } from 'react-i18next';
 import LinearLoader from '../../Common/Loader';
+import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 
 interface TransitionDurationProps {
 	enter?: number;
 	exit?: number;
 }
-interface AdminDrawerProps {
+interface MainDrawerProps {
 	drawerClassName?: string;
 	open?: boolean;
 	transitionDuration?: TransitionDurationProps;
@@ -26,9 +26,10 @@ interface AdminDrawerProps {
 	cancelBtnClass?: string;
 	cancelBtnIcon?: React.ReactNode;
 	isCancelButtonDisabled?: boolean;
+	rightCloseBtn?: boolean;
 }
 
-export const AdminDrawer: React.FC<AdminDrawerProps> = (props) => {
+export const MainDrawer: React.FC<MainDrawerProps> = (props) => {
 	const {
 		drawerClassName,
 		open,
@@ -44,6 +45,7 @@ export const AdminDrawer: React.FC<AdminDrawerProps> = (props) => {
 		cancelBtnClass,
 		cancelBtnIcon,
 		isCancelButtonDisabled,
+		rightCloseBtn = false,
 	} = props;
 	const { t } = useTranslation();
 
@@ -55,6 +57,11 @@ export const AdminDrawer: React.FC<AdminDrawerProps> = (props) => {
 			open={open || false}
 			transitionDuration={DrawerTransitionSetting}
 		>
+			{rightCloseBtn && (
+				<Button className='maindrawer-close-btn' onClick={handleDrawerClose}>
+					<RightArrowIcon />
+				</Button>
+			)}
 			<Box className='drawer-area'>
 				{headerTitle && (
 					<Box className='drawer-head'>
@@ -62,7 +69,7 @@ export const AdminDrawer: React.FC<AdminDrawerProps> = (props) => {
 							<Typography variant='h3'>{headerTitle}</Typography>
 						</Box>
 						<Box className='drawer-head-right'>
-							<OKRButton className={'button-close'} text={'Close'} handleClick={handleDrawerClose} />
+							<OKRButton className={'btn-close'} text={'Close'} handleClick={handleDrawerClose} />
 						</Box>
 					</Box>
 				)}
@@ -84,7 +91,7 @@ export const AdminDrawer: React.FC<AdminDrawerProps> = (props) => {
 					<Box>
 						<OKRButton
 							disabled={isSaveButtonDisabled || false}
-							className='button-blue-filled'
+							className='btn-primary'
 							text={saveButtonText || 'Save'}
 							handleClick={handleSaveClick}
 						/>

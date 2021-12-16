@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { useHistory } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { MenuList, MenuItem, Link } from '@material-ui/core';
-import { HOME, ORGANIZATIONS, INSIGHT, ALIGNMENTMAPS, ROLES, USERS } from '../../../config/app-url';
+import { HOME, ORGANIZATIONS, INSIGHT, ALIGNMENTMAPS, ROLES, USERS, ADMIN } from '../../../config/app-url';
 import { removeLocalStorageItem } from '../../../services/StorageService';
 
 export default function AdminNavigation(props) {
@@ -49,37 +49,13 @@ export default function AdminNavigation(props) {
 				<Link>{t('insights')}</Link>
 			</MenuItem>
 			<MenuItem
-				className={currentRoute === ORGANIZATIONS ? 'active' : ''}
+				className={currentRoute === ADMIN ? 'active' : ''}
 				onClick={(e) => {
-					props.switchUser(e, 'admin', ORGANIZATIONS);
+					props.switchUser(e, 'admin', ADMIN);
 				}}
 			>
 				<Link>{t('admin')}</Link>
 			</MenuItem>
-			{/* <MenuItem
-				className={currentRoute === ORGANIZATIONS ? 'active' : ''}
-				onClick={(e) => {
-					props.switchUser(e, 'user', ORGANIZATIONS);
-				}}
-			>
-				<Link>{t('organizations')}</Link>
-			</MenuItem>
-			<MenuItem
-				className={currentRoute === ROLES ? 'active' : ''}
-				onClick={(e) => {
-					props.switchUser(e, 'user', ROLES);
-				}}
-			>
-				<Link>{t('roles')}</Link>
-			</MenuItem>
-			<MenuItem
-				className={currentRoute === USERS ? 'active' : ''}
-				onClick={(e) => {
-					props.switchUser(e, 'user', USERS);
-				}}
-			>
-				<Link>{t('users')}</Link>
-			</MenuItem> */}
 		</MenuList>
 	);
 }

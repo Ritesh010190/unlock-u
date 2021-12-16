@@ -71,8 +71,8 @@
 	"passwordRequired": "Password is required",
 	"passwordInvalid": "Password is not valid",
 	"roleLabel": "Role",
-	"rolePlaceholder": "Type Role name",
-	"roleNameLabel": "Role name",
+	"rolePlaceholder": "Type Role Name",
+	"roleNameLabel": "Role Name",
 	"roleNameRequired": "Please enter Role name",
 	"roleRequired": "Please select role",
 	"roleDescLabel": "Roles Description",
@@ -864,7 +864,11 @@
 	"noMemberLabel": "No Member",
 	"addRolesLabel":"Add Roles",
 	"addRolePermission": "Add Role and Permissions",
-	"roleDetail": "Role Detail",
+	"roleDetail": "Role Details",
 	"manageUser": "Manage Users",
-	"roleDescriptionRequired": "Please enter role description"
+	"roleDescriptionRequired": "Please enter role description",
+	"addUsersLabel":"Add Users",
+	"assigneUser":"Assign Users",
+	"assigneUserHelpText":"You can Assign this Role to multiple Users.",
+	"assignedUsers":"Assigned Users"
 }
