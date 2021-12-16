@@ -10,6 +10,7 @@ import {
 	MenuList,
 	Popper,
 	Typography,
+	Tooltip,
 } from '@material-ui/core';
 import { getUserName } from '../../../config/utils';
 
@@ -56,11 +57,25 @@ export const AssignedUserListPopover: React.FC<any> = (props) => {
 										<Box className='assignedUser-info'>
 											<ListItemText
 												className='contributor-name'
-												primary={<Typography variant='h4'>{item.label}</Typography>}
+												primary={
+													item?.firstName && 
+													item?.lastName &&
+													(item?.firstName + item?.lastName).length > 15 ? (
+														<Tooltip title={`${item.firstName} ${item?.lastName}`} arrow>
+															<Typography variant='h4'>{`${item.firstName} ${item?.lastName}`}</Typography>
+														</Tooltip>
+													) : <Typography variant='h4'>{`${item.firstName} ${item?.lastName}`}</Typography>
+												}
 												secondary={
-													<Typography variant='subtitle2' className='secondary-text'>
-														{item.designation}
-													</Typography>
+													item.designation.length > 15 ? (
+														<Tooltip title={item?.designation} arrow>
+															<Typography variant='subtitle2' className='secondary-text'>
+																{item?.designation}
+															</Typography>
+														</Tooltip>
+													) : <Typography variant='subtitle2' className='secondary-text'>
+															{item?.designation}
+														</Typography>
 												}
 											/>
 										</Box>

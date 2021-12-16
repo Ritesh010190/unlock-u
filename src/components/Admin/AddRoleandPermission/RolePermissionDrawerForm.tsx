@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { OKRCKEditor } from '../../Common/OKRCKEditor';
 import { Drawer, Button, Tooltip } from '@material-ui/core';
 import { DrawerTransitionSetting } from '../../../config/utils';
-import { OrgIcon, PermissionIcon, UserIcon } from '../CommonComponent/CommonSvgIcon';
+import { OrgIcon, PermissionIcon, UserIcon } from '../svg/CommonSvgIcon';
 import SfEditor from '../CommonComponent/SfEditor/SfEditor';
 
 interface RolePermissionFormProps {}

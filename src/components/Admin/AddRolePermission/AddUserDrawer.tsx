@@ -29,6 +29,7 @@ const AddUserDrawer: React.FC<any> = (props) => {
 		selectedUserList,
 		handleDeleteUser,
 		handleSortData,
+		customFilter,
 	} = props;
 
 	const [loader, setLoader] = React.useState<boolean>(true);
@@ -37,6 +38,14 @@ const AddUserDrawer: React.FC<any> = (props) => {
 		userList.length && setLoader(false);
 	}, [userList]);
 
+	const formatOptionLabel = ({value, label, emailId }: any) => (
+		<div>
+			{console.log(value, label, emailId)}
+			<div><b>{label}</b></div>
+			<div>{emailId}</div>
+		</div>
+	);
+
 	return (
 		<React.Fragment>
 			<Tabs className='admin-tabs drawer-tabs' value={0} aria-label='Admin Tabs'>
@@ -44,16 +53,19 @@ const AddUserDrawer: React.FC<any> = (props) => {
 			</Tabs>
 			{loader && <LinearLoader data={userList.length > 0} />}
 			<Box className='drawer-tabs-panel'>
-				<InformationMessage {...props} messageText={'HR Admin role will be applied to the users.'} />
+				{/* <InformationMessage {...props} messageText={t('adduserInfoText')} /> */}
 				<Box className='users-select-fields'>
 					<FormControl variant='outlined'>
 						<Select
+							key={1}
 							isMulti
 							closeMenuOnSelect={false}
 							options={userList}
 							value={employeeList}
+							formatOptionLabel={formatOptionLabel}
 							placeholder={t('selectFromList')}
 							onChange={props.onSelectEmployee}
+							filterOption={customFilter}
 						/>
 					</FormControl>
 					<Box className='action-btn'>
