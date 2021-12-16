@@ -10,17 +10,6 @@ import LinearLoader from '../../Common/Loader';
 import { getUserName } from '../../../config/utils';
 import { MultiSelect } from '../CommonComponent/MultiSelect';
 
-// interface AddUserDrawerProps {
-//     handleDrawerClose?: (event: any) => void;
-//     handleSaveClick?: (event: any) => void;
-//     handleCancelClick?: (event: any) => void;
-//     handleSearchTextBox?: (event: any) => void;
-//     handleAddUserNextClick?: (event: any) => void;
-//     searchTxt?: string;
-//     t?: any;
-//     userList?: [],
-// }
-
 const AddUserDrawer: React.FC<any> = (props) => {
 	const {
 		employeeList,
@@ -31,6 +20,7 @@ const AddUserDrawer: React.FC<any> = (props) => {
 		handleDeleteUser,
 		handleSortData,
 		onSelectEmployee,
+		customFilter,
 	} = props;
 
 	const [loader, setLoader] = React.useState<boolean>(true);
@@ -49,11 +39,25 @@ const AddUserDrawer: React.FC<any> = (props) => {
 				{/* <InformationMessage {...props} messageText={t('adduserInfoText')} /> */}
 				<Box className='users-select-fields'>
 					<FormControl variant='outlined'>
+						{/* <Select
+							key={1}
+							isMulti
+							closeMenuOnSelect={false}
+							options={userList}
+							value={employeeList}
+							formatOptionLabel={formatOptionLabel}
+							placeholder={t('selectFromList')}
+							onChange={props.onSelectEmployee}
+							filterOption={customFilter}
+						/> */}
+
 						<MultiSelect
+							key={1}
 							{...props}
-							userList={userList}
 							employeeList={employeeList}
-							onSelectEmployee={onSelectEmployee}
+							userList={userList}
+							onSelectEmployee={props.onSelectEmployee}
+							customFilter={customFilter}
 						/>
 					</FormControl>
 					<Box className='action-btn'>
