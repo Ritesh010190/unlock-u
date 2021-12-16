@@ -30,17 +30,17 @@ steps:
   displayName: 'Install Sonar  Scanner'
   inputs:
     script: |
-      mkdir /downloads/sonarqube -p
-      cd /downloads/sonarqube
+      mkdir /tmp/sonarqube -p
+      cd /tmp/sonarqube
       wget https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-4.2.0.1873-linux.zip
       unzip sonar-scanner-cli-4.2.0.1873-linux.zip
-      mv sonar-scanner-4.2.0.1873-linux /opt/sonar-scanner
+      mv sonar-scanner-4.2.0.1873-linux sonar-scanner
 - task: CmdLine@2
   displayName: 'Sonar Start Scanner'
   inputs:
     script: |
       echo Start Scanner
-      /opt/sonar-scanner  -Dsonar.host.url="https://ci-builds.compunnel.com/sonar" -Dsonar.projectKey=ork-frontend-dev -Dsonar.sources=.  -Dsonar.login="acc7f98a49336e1a70e4e472d559e1199cf6021b"
+      /tmp/sonarqube/sonar-scanner  -Dsonar.host.url="https://ci-builds.compunnel.com/sonar" -Dsonar.projectKey=ork-frontend-dev -Dsonar.sources=.  -Dsonar.login="acc7f98a49336e1a70e4e472d559e1199cf6021b"
 
 #- task: CmdLine@2
   #displayName: 'Collect Sonar results and Upload'
