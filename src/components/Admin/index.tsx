@@ -27,7 +27,7 @@ export const Admin: React.FC<any> = (props: any) => {
 		<div className='admin-area'>
 			<SubHeader handleTabChange={handleTabChange} handleMenuClick={handleMenuClick} tabSelected={tabSelected} />
 			<Box className='admin-tabPanel'>
-				<AdminTabPanel value={tabSelected} index={0}>
+				<AdminTabPanel value={tabSelected} index={0} className='admin-user-tab'>
 					<Users {...props} tabSelected={tabSelected} />
 				</AdminTabPanel>
 				<AdminTabPanel value={tabSelected} index={1}>
@@ -37,7 +37,7 @@ export const Admin: React.FC<any> = (props: any) => {
 						handleMenuClick={handleMenuClick}
 					/>
 				</AdminTabPanel>
-				<AdminTabPanel value={tabSelected} index={2}>
+				<AdminTabPanel value={tabSelected} index={2} className='admin-org-tab'>
 					<Organizations {...props} tabSelected={tabSelected} />
 				</AdminTabPanel>
 			</Box>

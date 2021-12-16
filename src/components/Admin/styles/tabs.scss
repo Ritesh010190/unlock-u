@@ -11,6 +11,7 @@
 		font-weight: $fontMedium;
 		line-height: 1.6875em;
 		margin: 0 0.5em;
+		font-family: $adminFontFamily;
 		.MuiTab-wrapper {
 			@include flex;
 			align-items: center;

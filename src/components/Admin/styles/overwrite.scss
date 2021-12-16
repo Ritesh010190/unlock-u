@@ -3,6 +3,9 @@
 	.navbar {
 		position: static;
 		padding-top: 0;
+		&.scrolled {
+			padding: 0em 3% 1.5em;
+		}
 	}
 
 	/*Global Header CSS*/
