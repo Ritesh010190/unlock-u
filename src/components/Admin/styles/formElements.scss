@@ -1,100 +1,99 @@
 @import '../styles/globalVariable.scss';
 
 body.admin-body-class {
-    label + .MuiInput-formControl{
-        margin:0;
-    }
-    .MuiFormLabel-root {
-        padding-bottom: 0.75em;
-        position: static;
-        transform: unset;
-        font-size: $fontSize4;
-        line-height: $lineHeight4;
-        color: $primaryColor2;
-        &.Mui-focused{
-            color: $primaryColor2;
-        }
-    }
-    .MuiInputBase-root,
-    .MuiInputBase-input {
-        font-family: $fontFamily;
-        font-size: $fontSize3;
-        color: $primaryColor2;
-        line-height: $lineHeight2;
-        height: auto;
-        @include border-radius(6px);
-        @include transition(0.25s);
-        &.Mui-focused{
-            border: 1.4px solid $primaryColor1;
-            box-shadow: 0px 0px 5px $primaryColor1Light2;
-        }
-    }
-    .MuiInputBase-root {
-        padding: 0 1em;
-        border: 1.4px solid $otherColor17Light1;
-        &:before,
-        &:after{
-            display:none;
-        }
-    }
-    .MuiSwitch-root {
-        width: 24px;
-        height: 14px;
-        display: flex;
-        padding: 0;
-        margin-right: 10px;
-        .MuiSwitch-track {
-            opacity: 1;
-            background: $primaryColor2;
-        }
-        .MuiSwitch-switchBase {
-            padding: 2px;
-            &.Mui-checked {
-                transform: translateX(10px);
-            }
-            &.Mui-checked + .MuiSwitch-track {
-                background: $otherColor2;
-            }
-            .MuiSwitch-thumb {
-                width: 10px;
-                height: 10px;
-                background: $whiteColor;
-            }
-        }
-    }   
+	label + .MuiInput-formControl {
+		margin: 0;
+	}
+	.MuiFormLabel-root {
+		padding-bottom: 0.75em;
+		position: static;
+		transform: unset;
+		font-size: $fontSize4;
+		line-height: $lineHeight4;
+		color: $primaryColor2;
+		&.Mui-focused {
+			color: $primaryColor2;
+		}
+	}
+	.MuiInputBase-root,
+	.MuiInputBase-input {
+		font-family: $fontFamily;
+		font-size: $fontSize3;
+		color: $primaryColor2;
+		line-height: $lineHeight2;
+		height: auto;
+		@include border-radius(6px);
+		@include transition(0.25s);
+		&.Mui-focused {
+			border: 1.4px solid $primaryColor1;
+			box-shadow: 0px 0px 5px $primaryColor1Light2;
+		}
+	}
+	.MuiInputBase-root {
+		padding: 0 1em;
+		border: 1.4px solid $otherColor17Light1;
+		&:before,
+		&:after {
+			display: none;
+		}
+	}
+	.MuiSwitch-root {
+		width: 24px;
+		height: 14px;
+		display: flex;
+		padding: 0;
+		margin-right: 10px;
+		.MuiSwitch-track {
+			opacity: 1;
+			background: $primaryColor2;
+		}
+		.MuiSwitch-switchBase {
+			padding: 2px;
+			&.Mui-checked {
+				transform: translateX(10px);
+			}
+			&.Mui-checked + .MuiSwitch-track {
+				background: $otherColor2;
+			}
+			.MuiSwitch-thumb {
+				width: 10px;
+				height: 10px;
+				background: $whiteColor;
+			}
+		}
+	}
 }
-.drawer-form-fields{
-    .drawer-input-field{
-        position: relative;
-        padding: 0 3.75em 2.5em;
-        .field-col1{
-            width: calc(50% - 15px);  
-        }
-        .desc-btn-link{
-            position: absolute;
-            top: -3em;
-            z-index: 1;
-            svg {
-                width: 0.75em;
-                height: 0.75em;
-                margin-right: 0.325em;
-                path {
-                    fill: $primaryColor1;
-                }
-            }
-        }
-        .status-field{
-            
-        }
-        &.drawer-input-blug-bg{
-            background: $otherColor5;
-            padding: 2.5em 3.75em;
-        }   
-    }
-    svg{
-        width: 14px;
-        height: 14px;
-        margin-right: 5px;
-        vertical-align: middle;
-    }
+.drawer-form-fields {
+	.drawer-input-field {
+		position: relative;
+		padding: 0 3.75em 2.5em;
+		.field-col1 {
+			width: calc(50% - 15px);
+		}
+		.desc-btn-link {
+			position: absolute;
+			top: -3em;
+			z-index: 1;
+			svg {
+				width: 0.75em;
+				height: 0.75em;
+				// margin-right: 0.325em;
+				path {
+					fill: $primaryColor1;
+				}
+			}
+		}
+		.status-field {
+		}
+		&.drawer-input-blug-bg {
+			background: $otherColor5;
+			padding: 2.5em 3.75em;
+		}
+	}
+	svg {
+		width: 14px;
+		height: 14px;
+		margin-right: 5px;
+		vertical-align: middle;
+	}
 }
