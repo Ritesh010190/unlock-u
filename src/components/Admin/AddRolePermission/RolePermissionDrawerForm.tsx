@@ -69,8 +69,7 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 							<Box className='descriptionBox'>
 								<Collapse in={true}>
 									<Box className='obj-desc'>
-											<SfEditor
-											/>
+										<SfEditor />
 										{/*<OKRCKEditor
 											name='roleDescription'
 											className={'text-editor'}
