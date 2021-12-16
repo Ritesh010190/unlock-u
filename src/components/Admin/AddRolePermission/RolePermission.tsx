@@ -258,11 +258,11 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	 * Handle sorting in user list drawer
 	 * @param type string
 	 */
-	const handleSortData = (type:any) => {
+	const handleSortData = (type: any) => {
 		let list = _.orderBy(selectedUserList, type.toLowerCase(), sortOrder);
 		setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
 		setSelectedUserList(list);
-	}
+	};
 
 	return (
 		<Fragment>

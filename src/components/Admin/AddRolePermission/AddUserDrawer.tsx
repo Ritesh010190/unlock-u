@@ -54,7 +54,12 @@ const AddUserDrawer: React.FC<any> = (props) => {
 						/>
 					</FormControl>
 					<Box className='action-btn'>
-						<OKRButton disabled={!employeeList.length} className='btn-secondary' text={'Next'} handleClick={handleAddUserNextClick} />
+						<OKRButton
+							disabled={!employeeList.length}
+							className='btn-secondary'
+							text={'Next'}
+							handleClick={handleAddUserNextClick}
+						/>
 					</Box>
 				</Box>
 				{selectedUserList && selectedUserList.length ? (
