@@ -2,7 +2,7 @@
 
 body.admin-body-class {
 	.MuiButton-root {
-		font-family: $fontFamily;
+		font-family: $adminFontFamily!important;
 		letter-spacing: unset;
 		font-size: $fontSize3;
 		text-transform: unset;

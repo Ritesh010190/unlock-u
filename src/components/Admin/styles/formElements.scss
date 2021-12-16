@@ -17,7 +17,7 @@ body.admin-body-class {
     }
     .MuiInputBase-root,
     .MuiInputBase-input {
-        font-family: $fontFamily;
+        font-family: $adminFontFamily!important;
         font-size: $fontSize3;
         color: $primaryColor2;
         line-height: $lineHeight2;
