@@ -31,7 +31,7 @@ steps:
   inputs:
     script: |
       echo Installing sonarScanner tool
-      npm i nodejs-sonar-scanner --save-dev 
+      npm i sonar-scanner --save-dev 
 - task: CmdLine@2
   displayName: 'Sonar Start Scanner'
   inputs:
