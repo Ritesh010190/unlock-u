@@ -625,8 +625,8 @@ export default function Users(props) {
 									</List>
 								</div>
 							))}
-						<Box class='user-list-details'>
-							<Box class='licenses-details'>
+						<Box className='user-list-details'>
+							<Box className='licenses-details'>
 								<Typography>
 									Licenses Purchased: <strong>{licenseDetails.purchaseLicense}</strong>
 								</Typography>

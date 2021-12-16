@@ -207,7 +207,6 @@ export const Header: React.FC<any> = (props) => {
 									{...props}
 									profileOpen={profileOpen}
 									setProfileOpen={setProfileOpen}
-									switchUser={props.switchUser}
 									loginAs={props.loginAs}
 								/>
 							</div>

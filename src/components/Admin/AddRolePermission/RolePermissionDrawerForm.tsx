@@ -6,6 +6,7 @@ import { Button } from '@material-ui/core';
 import '../styles/formElements.scss';
 import { AddIconSvg, AddRoleIcon } from '../svg/CommonSvgIcon';
 import { UserAvatarGroup } from '../CommonComponent/UserAvatarGroup';
+import SfEditor from '../CommonComponent/SfEditor/SfEditor';
 import { AddStatusIcon, RoleIcon } from '../svg/formElementIcons';
 
 interface RolePermissionFormProps {}
@@ -69,8 +70,9 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 									{t('objectiveDescLabel')}
 								</Button>
 								<Collapse in={true}>
-									<Box className='description-field'>
-										<OKRCKEditor
+									<Box className='obj-desc'>
+										<SfEditor />
+										{/*<OKRCKEditor
 											name='roleDescription'
 											className={'text-editor'}
 											toolbarClassName={'text-editor-toolbar'}
@@ -80,7 +82,7 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 											handleEditorChange={(value: string) => {
 												handleDescription(value);
 											}}
-										/>
+										/>*/}
 										<Typography style={mystyle}>{formError?.roleDescription}</Typography>
 									</Box>
 								</Collapse>

@@ -16,8 +16,23 @@ import {
 	callAPI,
 } from '../../action/organization';
 import { addRolePermission } from '../../action/roles';
-import { getLicenseDetails } from '../../action/users';
-import { getUsersList, addUsers, addAdUsers, changeUsersOrganization, getDesignation } from '../../action/users';
+import {
+	getUsersList,
+	addUsers,
+	addAdUsers,
+	changeUsersOrganization,
+	getDesignation,
+	getSearchUsersList,
+	editUsers,
+	updateStatus,
+	deleteUsers,
+	unlockUsers,
+	changeUsersRole,
+	changeUsersReportingTo,
+	uploadUser,
+	downloadUserSample,
+	getLicenseDetails,
+} from '../../action/users';
 import { bindActionCreators } from 'redux';
 import { withRouter } from 'react-router-dom';
 import { searchEmployee } from '../../action/search';
@@ -51,33 +66,28 @@ const mapStateToProps = (state) => {
 
 		//Roles Dependency
 		globalSearchPage: state.commonReducer.globalSearchPage,
-
 		listRolesPending: state.rolesReducer.listRolesPending,
 		listRolesResult: state.rolesReducer.listRolesResult,
 		listRolesSuccess: state.rolesReducer.listRolesSuccess,
 		listRolesError: state.rolesReducer.listRolesError,
-
 		addRolesSuccess: state.rolesReducer.addRolesSuccess,
 		addRolesPending: state.rolesReducer.addRolesPending,
 		addRolesError: state.rolesReducer.addRolesError,
 		addRolesStatus: state.rolesReducer.addRolesStatus,
-
 		editRolesSuccess: state.rolesReducer.editRolesSuccess,
 		editRolesPending: state.rolesReducer.editRolesPending,
 		editRolesError: state.rolesReducer.editRolesError,
 		editRolesStatus: state.rolesReducer.editRolesStatus,
-
 		assignRolesError: state.rolesReducer.assignRolesError,
 		assignRolesPending: state.rolesReducer.assignRolesPending,
 		assignRolesSuccess: state.rolesReducer.assignRolesSuccess,
 		assignRolesStatus: state.rolesReducer.assignRolesStatus,
 
-		//Users DEpendency
+		//Users Dependency
 		listUsersPending: state.usersReducer.listUsersPending,
 		listUsersResult: state.usersReducer.listUsersResult,
 		listUsersSuccess: state.usersReducer.listUsersSuccess,
 		listUsersError: state.usersReducer.listUsersError,
-
 		editUsersSuccess: state.usersReducer.editUsersSuccess,
 		editUsersPending: state.usersReducer.editUsersPending,
 		editUsersError: state.usersReducer.editUsersError,
@@ -115,6 +125,16 @@ const mapDispatchToProps = (dispatch) =>
 			callAPI,
 			getLicenseDetails,
 			addRolePermission,
+
+			getSearchUsersList,
+			editUsers,
+			updateStatus,
+			deleteUsers,
+			unlockUsers,
+			changeUsersRole,
+			changeUsersReportingTo,
+			uploadUser,
+			downloadUserSample,
 		},
 		dispatch
 	);
