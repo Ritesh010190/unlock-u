@@ -355,10 +355,6 @@ export default function AppRoutes(props) {
 
 			<RenderRoute>
 				<PrivateRoute path={ADMIN} exact component={Admin} />
-				{/* <PrivateRoute path={ORGANIZATIONS} exact component={Organization} />
-				<PrivateRoute path={`/${ROLES}`} exact component={Roles} />
-				<PrivateRoute path={`/${USERS}`} exact component={Users} /> */}
-
 				<Route path='/' exact component={Dashboard} />
 				<PrivateRoute path='/forbidden' exact component={Forbidden} />
 				<PrivateRoute path={HOME} exact component={Dashboard} />

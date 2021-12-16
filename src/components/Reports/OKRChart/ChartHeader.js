@@ -13,7 +13,7 @@ const ChartHeader = ({ showDetails, setShowDetails, objectiveDetails, selectedBu
 	const { t } = useTranslation();
 
 	return (
-		<div class='okr-report-header-wrap'>
+		<div className='okr-report-header-wrap'>
 			<Box className='okr-report-header-bg'></Box>
 			<Box className='okr-report-header'>
 				<Typography variant='h4'>{selectedButton === 0 ? t('objectives') : t('KeyResults')}</Typography>
