@@ -7,22 +7,22 @@ import AddUserDrawer from './AddUserDrawer';
 import RolePermissionDrawerForm from './RolePermissionDrawerForm';
 import AlertDialog from '../../Common/Dialog';
 import { useSnackbar } from 'notistack';
+import _ from 'lodash';
 interface RolesnPermissonProps {
 	addRolePermission?: (event: any) => void;
 }
 
 const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	const { addRolePermission, openRolePermissionDrawer, handleMenuClick } = props;
-	const [loader, setloader] = useState(false);
+	const [loader, setLoader] = useState(false);
 	const [openDrawer, setOpenDrawer] = useState(false);
-	const [roleData, setroleData] = useState<any>({
+	const [roleData, setRoleData] = useState<any>({
 		roleName: '',
 		roleDescription: '',
 		isActive: true,
 	});
 	const [openUserDrawer, setOpenUserDrawer] = useState<boolean>(false);
 	const [formError, setFormError] = useState<any>({});
-	const [searchTxt, setSearchTxt] = useState<any>('');
 	const [userList, setUserList] = useState<any>([]);
 	const [employeeList, setEmployeeList] = useState<any>([]);
 	const [selectedUserList, setSelectedUserList] = useState<any>([]);
@@ -33,6 +33,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	const [tabSelected, setTabSelected] = useState<any>(0);
 	const [formEdited, setFormEdited] = useState<boolean>(false);
 	const { enqueueSnackbar } = useSnackbar();
+	const [sortOrder, setSortOrder] = useState<any>('asc');
 
 	/**
 	 *
@@ -103,9 +104,9 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		const { value, name } = event.target;
 		setFormEdited(true);
 		if (name === 'isActive') {
-			setroleData({ ...roleData, [name]: event.target.checked });
+			setRoleData({ ...roleData, [name]: event.target.checked });
 		} else {
-			setroleData({
+			setRoleData({
 				...roleData,
 				[name]: value,
 			});
@@ -117,7 +118,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	};
 
 	const handleDescription = (value: string) => {
-		setroleData({
+		setRoleData({
 			...roleData,
 			roleDescription: value,
 		});
@@ -147,11 +148,6 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		}
 	};
 
-	const handleSearchTextBox = (event: React.ChangeEvent<HTMLInputElement>) => {
-		const { value } = event.target;
-		setSearchTxt(value);
-	};
-
 	/**
 	 *
 	 * @param event HTML Event
@@ -159,7 +155,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	const trimValueOnBlur = (event: React.ChangeEvent<HTMLInputElement>) => {
 		const { value } = event.target;
 		const trimmedVal = value.trim();
-		setroleData({
+		setRoleData({
 			...roleData,
 			roleName: trimmedVal,
 		});
@@ -170,7 +166,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		let aa = userList.filter((x: any) => {
 			return !employeeList.some((t: any) => t.value === x.value);
 		});
-		let mergeList = [...selectedUserList, ...employeeList];
+		let mergeList = [...employeeList, ...selectedUserList];
 		setSelectedUserList(mergeList);
 		setUserList(aa);
 		setEmployeeList([]);
@@ -216,7 +212,6 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	 * @param selectedOptions Array
 	 */
 	const onSelectEmployee = (selectedOptions: any, actionMeta: any) => {
-		console.log(actionMeta);
 		setEmployeeList(selectedOptions);
 	};
 
@@ -259,6 +254,16 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		setTabSelected(newValue);
 	};
 
+	/**
+	 * Handle sorting in user list drawer
+	 * @param type string
+	 */
+	const handleSortData = (type:any) => {
+		let list = _.orderBy(selectedUserList, type.toLowerCase(), sortOrder);
+		setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
+		setSelectedUserList(list);
+	}
+
 	return (
 		<Fragment>
 			<MainDrawer
@@ -297,14 +302,13 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 					<Box className='drawer-inner-content'>
 						<AddUserDrawer
 							t={t}
-							searchTxt={searchTxt}
 							userList={userList}
-							handleSearchTextBox={handleSearchTextBox}
 							onSelectEmployee={onSelectEmployee}
 							handleAddUserNextClick={handleAddUserNextClick}
 							selectedUserList={selectedUserList}
 							employeeList={employeeList}
 							handleDeleteUser={handleDeleteUser}
+							handleSortData={handleSortData}
 						/>
 					</Box>
 				}
@@ -314,7 +318,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 				drawerClassName={'main-drawer-panel main-drawer-subpanel'}
 				handleDrawerClose={(event: any) => handleAddUserDrawerClose(event, 'close')}
 				handleSaveClick={(event: any) => handleAddUserDrawerClose(event, 'save')}
-				handleCancelClick={(event: any) => handleAddUserDrawerClose(event, 'close')}
+				handleCancelClick={(event: any) => handleAddUserDrawerClose(event, 'cancel')}
 			/>
 
 			{modalOpen && (
