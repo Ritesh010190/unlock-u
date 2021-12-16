@@ -51,7 +51,7 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 							onBlur={trimValueOnBlur}
 						/>
 
-						<Typography> + DESCRIPTION </Typography>
+						<Typography> + DESCRIPTION oo</Typography>
 
 						<Box className='descriptionBox'>
 							<Collapse in={true}>
@@ -68,6 +68,7 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 											handleDescription(value);
 										}}
 									/>*/}
+									
 									<SfEditor
 										name='roleDescription'
 										label={t('objectiveName')}
@@ -89,7 +90,7 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 						/>
 
 						<Box>
-							<Typography>Assign Users</Typography>
+							<Typography>{t('assigneUser')}</Typography>
 							{assignedUser &&
 								assignedUser.length > 0 &&
 								assignedUser.map((item: any, index: number) => <Box key={index}>{item.label}</Box>)}

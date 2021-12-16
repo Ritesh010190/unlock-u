@@ -8,6 +8,7 @@ import '../styles/userListing.scss';
 import { InformationMessage } from '../CommonComponent/InformationMessage';
 import LinearLoader from '../../Common/Loader';
 import { getUserName } from '../../../config/utils';
+import { MultiSelect } from '../CommonComponent/MultiSelect';
 
 // interface AddUserDrawerProps {
 //     handleDrawerClose?: (event: any) => void;
@@ -29,7 +30,7 @@ const AddUserDrawer: React.FC<any> = (props) => {
 		selectedUserList,
 		handleDeleteUser,
 		handleSortData,
-		customFilter,
+		onSelectEmployee,
 	} = props;
 
 	const [loader, setLoader] = React.useState<boolean>(true);
@@ -37,16 +38,6 @@ const AddUserDrawer: React.FC<any> = (props) => {
 	React.useEffect(() => {
 		userList.length && setLoader(false);
 	}, [userList]);
-
-	const formatOptionLabel = ({ value, label, emailId }: any) => (
-		<div>
-			{console.log(value, label, emailId)}
-			<div>
-				<b>{label}</b>
-			</div>
-			<div>{emailId}</div>
-		</div>
-	);
 
 	return (
 		<React.Fragment>
@@ -58,16 +49,11 @@ const AddUserDrawer: React.FC<any> = (props) => {
 				{/* <InformationMessage {...props} messageText={t('adduserInfoText')} /> */}
 				<Box className='users-select-fields'>
 					<FormControl variant='outlined'>
-						<Select
-							key={1}
-							isMulti
-							closeMenuOnSelect={false}
-							options={userList}
-							value={employeeList}
-							formatOptionLabel={formatOptionLabel}
-							placeholder={t('selectFromList')}
-							onChange={props.onSelectEmployee}
-							filterOption={customFilter}
+						<MultiSelect
+							{...props}
+							userList={userList}
+							employeeList={employeeList}
+							onSelectEmployee={onSelectEmployee}
 						/>
 					</FormControl>
 					<Box className='action-btn'>

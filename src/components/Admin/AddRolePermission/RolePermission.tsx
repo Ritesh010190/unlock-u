@@ -224,7 +224,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	 *
 	 * @param selectedOptions Array
 	 */
-	const onSelectEmployee = (selectedOptions: any, actionMeta: any) => {
+	const onSelectEmployee = (selectedOptions: any) => {
 		setEmployeeList(selectedOptions);
 	};
 
