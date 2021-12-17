@@ -36,6 +36,19 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	const [sortOrder, setSortOrder] = useState<any>('asc');
 	const [userFormEdited, setUserFormEdited] = useState<boolean>(false);
 
+	/**
+	 * auto true if user assigned
+	 */
+
+	useEffect(() => {
+		if (assignedUser && assignedUser.length) {
+			setRoleData({
+				...roleData,
+				isActive: true,
+			});
+		}
+	}, [assignedUser]);
+
 	useEffect(() => {
 		return () => {
 			resetForm();
@@ -172,7 +185,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	const handleAddUserDrawerClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
 		if (type === 'save') {
 			// setFormEdited(true);
-			setAssignedUser(selectedUserList);
+			setAssignedUser([...assignedUser, ...selectedUserList]);
 			setOpenUserDrawer(!openUserDrawer);
 		} else if (type === 'close') {
 			if (userFormEdited) {
@@ -244,9 +257,8 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 			setOriginalList(updatedList);
 			setUserList(updatedList);
 		}
-		if (openUserDrawer) {
-			setSelectedUserList(assignedUser);
-		} else {
+		if (!openUserDrawer) {
+			// setSelectedUserList(assignedUser);
 			setSelectedUserList([]);
 		}
 	}, [props.allUsers, openUserDrawer]);
@@ -257,13 +269,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	 */
 	const onSelectEmployee = (selectedOptions: any, actionMeta: any) => {
 		setUserFormEdited(true);
-		let filterByEmp = userList.filter((user: any) => {
-			return !selectedOptions.some((item: any) => item.employeeId === user.employeeId);
-		});
-		let mergeList = [...selectedOptions, ...selectedUserList];
-		setSelectedUserList(mergeList);
-		setUserList(filterByEmp);
-		setEmployeeList([]);
+		setEmployeeList(selectedOptions);
 	};
 
 	/**
@@ -333,6 +339,9 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		}
 	};
 
+	/**
+	 * Handle addanother checkbox
+	 */
 	const handleAddAnother = () => {
 		setAddAnother(!addAnother);
 	};
@@ -389,9 +398,9 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 						/>
 					</Box>
 				}
-				saveButtonText={'Add'}
+				saveButtonText={t('saveBtn')}
 				rightCloseBtn={true}
-				isSaveButtonDisabled={!selectedUserList.length}
+				isSaveButtonDisabled={false}
 				drawerClassName={'main-drawer-panel main-drawer-subpanel'}
 				handleDrawerClose={(event: any) => handleAddUserDrawerClose(event, 'close')}
 				handleSaveClick={(event: any) => handleAddUserDrawerClose(event, 'save')}

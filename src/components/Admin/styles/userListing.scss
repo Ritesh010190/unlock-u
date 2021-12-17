@@ -9,21 +9,27 @@
 		@include flex;
 		justify-content: flex-end;
 		padding-top: 1.25em;
+		.action-btn-count {
+			flex: 1;
+			margin-top: -12px;
+			color: $otherColor18;
+		}
 	}
 	.css-1s2u09g-control,
 	.css-1pahdxg-control {
 		min-height: 52px;
 		@include border-radius(6px);
-		max-height: 6em;
+		// max-height: 6em;
 		.css-319lph-ValueContainer {
 			padding: 0.5em 1.25em;
 		}
 		.primary-text {
-			font-weight: $fontBold;
+			//font-weight: $fontBold;
 			line-height: $lineHeight4;
 		}
 		.secondary-text {
 			line-height: $lineHeight4;
+			display: none;
 		}
 	}
 	.css-1pahdxg-control {
@@ -142,6 +148,9 @@
 						width: 30px;
 						height: 30px;
 						margin-right: 0.9375em;
+						img {
+							@include border-radius(50%);
+						}
 					}
 					.btn-cross {
 						position: absolute;
@@ -182,4 +191,10 @@
 	object {
 		margin-top: 3.125em;
 	}
+}
+
+/** Disable for status*/
+
+.disableStatus {
+	cursor: not-allowed;
 }

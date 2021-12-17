@@ -20,6 +20,7 @@ const AddUserDrawer: React.FC<any> = (props) => {
 		handleSortData,
 		onSelectEmployee,
 		customFilter,
+		handleAddUserNextClick,
 	} = props;
 
 	const [loader, setLoader] = React.useState<boolean>(true);
@@ -47,14 +48,15 @@ const AddUserDrawer: React.FC<any> = (props) => {
 							customFilter={customFilter}
 						/>
 					</FormControl>
-					{/* <Box className='action-btn'>
+					<Box className='action-btn'>
+						<Typography variant='subtitle2' className='action-btn-count'>{`(11 Users)`}</Typography>
 						<OKRButton
 							disabled={!employeeList.length}
 							className='btn-secondary'
 							text={'Next'}
 							handleClick={handleAddUserNextClick}
 						/>
-					</Box> */}
+					</Box>
 				</Box>
 				{selectedUserList && selectedUserList.length ? (
 					<Box className='users-listing'>
@@ -67,7 +69,7 @@ const AddUserDrawer: React.FC<any> = (props) => {
 							<List component='ul' disablePadding>
 								<ListItem className='user-col1'>
 									<Typography variant='subtitle2' className={'sortTitle'}>
-										<span className='sortable-label'>
+										<span className={`sortable-label ${props.sortOrder === 'desc' ? 'desc' : ''}`}>
 											<span className='txt-wrap' onClick={() => handleSortData('label')}>
 												{t('nameLabel')} <SortingIcon />
 											</span>
@@ -76,7 +78,7 @@ const AddUserDrawer: React.FC<any> = (props) => {
 								</ListItem>
 								<ListItem className='user-col2'>
 									<Typography variant='subtitle2' className={'sortTitle'}>
-										<span className='sortable-label'>
+										<span className={`sortable-label ${props.sortOrder === 'desc' ? 'desc' : ''}`}>
 											<span className='txt-wrap' onClick={(e) => handleSortData('emailId')}>
 												{t('emailLabel')} <SortingIcon />
 											</span>
