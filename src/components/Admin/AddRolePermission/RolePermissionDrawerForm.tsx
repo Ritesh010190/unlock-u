@@ -66,6 +66,9 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 									helperText={formError?.roleName}
 									onChange={handleChangeValue}
 									onBlur={trimValueOnBlur}
+									InputLabelProps={{
+										shrink: true,
+									}}
 									InputProps={{ 'aria-label': 'Type Role Name', disableUnderline: true }}
 								/>
 							</Box>
