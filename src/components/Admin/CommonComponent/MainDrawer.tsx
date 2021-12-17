@@ -51,7 +51,7 @@ export const MainDrawer: React.FC<MainDrawerProps> = (props) => {
 		rightCloseBtn = false,
 		addAnother,
 		handleAddAnother,
-		showAddAnother
+		showAddAnother,
 	} = props;
 	const { t } = useTranslation();
 
@@ -96,17 +96,12 @@ export const MainDrawer: React.FC<MainDrawerProps> = (props) => {
 						/>
 					</Box>
 					<Box>
-						{showAddAnother &&
-							<FormControlLabel 
-								control={
-									<Checkbox 
-										checked={addAnother} 
-										onChange={handleAddAnother} 
-									/>
-								} 
-								label={t('addAnotherLabel')} 
+						{showAddAnother && (
+							<FormControlLabel
+								control={<Checkbox checked={addAnother} onChange={handleAddAnother} />}
+								label={t('addAnotherLabel')}
 							/>
-						}
+						)}
 						<OKRButton
 							disabled={isSaveButtonDisabled || false}
 							className='btn-primary'

@@ -102,7 +102,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 			roleDescription: '',
 			isActive: true,
 		});
-	}
+	};
 
 	/**
 	 * Save new role
@@ -335,7 +335,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 
 	const handleAddAnother = () => {
 		setAddAnother(!addAnother);
-	}
+	};
 
 	return (
 		<Fragment>
