@@ -77,7 +77,7 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 
 							<Box className='drawer-input-field'>
 								<Button id='toggleButton' className='btn-small-text desc-btn-link' onClick={handleDescriptionToggle}>
-									{collape ? <DashIcon/> : <AddIconSvg />}
+									{collape ? <DashIcon /> : <AddIconSvg />}
 									{t('objectiveDescLabel')}
 								</Button>
 								<Collapse in={collape}>
