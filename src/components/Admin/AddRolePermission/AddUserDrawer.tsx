@@ -50,11 +50,7 @@ const AddUserDrawer: React.FC<any> = (props) => {
 					</FormControl>
 					<Box className='action-btn'>
 						<Typography variant='subtitle2' className='action-btn-count'>
-							{
-								!selectedUserList.length && 
-								employeeList.length > 0 && 
-								`(${employeeList.length} Users)`
-							}
+							{!selectedUserList.length && employeeList.length > 0 && `(${employeeList.length} Users)`}
 						</Typography>
 						<OKRButton
 							disabled={!employeeList.length}
