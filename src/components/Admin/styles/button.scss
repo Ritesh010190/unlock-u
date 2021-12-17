@@ -2,7 +2,7 @@
 
 body.admin-body-class {
 	.MuiButton-root {
-		font-family: $adminFontFamily!important;
+		font-family: $adminFontFamily !important;
 		letter-spacing: unset;
 		font-size: $fontSize3;
 		text-transform: unset;
@@ -43,7 +43,9 @@ body.admin-body-class {
 		@include border-radius(100%);
 		box-shadow: none;
 		border: 1.6px solid $primaryColor1;
-		animation: none;
+		@include transition(all ease-in-out 0.25s);
+		@include box-shadow(5px 8px 24px $primaryColor1Light2);
+		@include animation(pulse 2s infinite);
 		&:hover {
 			background: $primaryColor1;
 			@include box-shadow(6px 9px 26px $primaryColor1Light2);
@@ -129,7 +131,7 @@ body.admin-body-class {
 		font-size: $fontSize5;
 		font-weight: $fontBold;
 		color: $primaryColor1;
-		text-transform: uppercase!important;
+		text-transform: uppercase !important;
 		&:hover {
 			background: none;
 		}

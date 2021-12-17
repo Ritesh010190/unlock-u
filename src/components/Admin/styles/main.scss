@@ -22,7 +22,7 @@
 
 /*matrial overwrite css*/
 body.admin-body-class {
-	font-family: $adminFontFamily!important;
+	font-family: $adminFontFamily !important;
 	font-weight: $fontRegular;
 	line-height: $lineHeight2;
 	background: $secondaryColor2;
@@ -30,6 +30,7 @@ body.admin-body-class {
 		background: $otherColor15;
 		color: $primaryColor2Light2;
 		font-size: $fontSize4;
+		font-family: $adminFontFamily;
 	}
 	.MuiListItemText-root {
 		margin: 0px;
@@ -44,6 +45,7 @@ body.admin-body-class {
 			font-size: $fontSize6;
 			font-weight: $fontBold;
 			line-height: $lineHeight5;
+			font-family: $adminFontFamily;
 			padding: 0px;
 			display: block;
 			text-align: center;
@@ -62,6 +64,7 @@ body.admin-body-class {
 		z-index: 1;
 		box-shadow: 0px 4px 30px rgba(0, 0, 0, 0.15);
 		font-size: $fontSize3;
+		font-family: $adminFontFamily;
 		padding: 0.5em;
 		&:hover {
 			background: $whiteColor;
@@ -208,4 +211,8 @@ body.admin-body-class {
 			}
 		}
 	}
+}
+
+.disp-flex {
+    display: flex;
 }
