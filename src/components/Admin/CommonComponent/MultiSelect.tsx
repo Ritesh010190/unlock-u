@@ -6,10 +6,8 @@ export const MultiSelect: React.FC<any> = (props) => {
 
 	const formatOptionLabel = ({ value, label, emailId }: any) => (
 		<div>
-			<div>
-				<b>{label}</b>
-			</div>
-			<div>{emailId}</div>
+			<div className='primary-text'>{label}</div>
+			<div className='secondary-text'>{emailId}</div>
 		</div>
 	);
 
