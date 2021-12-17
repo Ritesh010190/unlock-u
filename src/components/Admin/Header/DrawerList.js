@@ -104,31 +104,6 @@ export default function DrawerList(props) {
 		e.stopPropagation();
 		setAboutUsOpen(value);
 	};
-	//callout popup
-	const [callOut, setCallOut] = useState({ open: false, text: '', timer: 0 });
-	const [anchorEl, setAnchorEl] = useState(null);
-	const inputRefGuidedTourLink = useRef();
-
-	useEffect(() => {
-		if (props.listOkrSuccess !== 'success' || props.currentRoute !== '/unlock-me' || props.dashboardCurrentTab !== 0) {
-			setCallOut({
-				open: false,
-			});
-		} else {
-			const timeout = setTimeout(() => {
-				inputRefGuidedTourLink.current.focus();
-				setAnchorEl(inputRefGuidedTourLink.current);
-				setCallOut({
-					open: true,
-					timer: getReadTimer(t('guidedTourTooltip')),
-					text: `${t('guidedTourTooltip')}`,
-				});
-			}, 500);
-			return () => {
-				clearTimeout(timeout);
-			};
-		}
-	}, [props.currentRoute, props.listOkrSuccess, props.dashboardCurrentTab]);
 
 	return (
 		<Fragment>
@@ -143,43 +118,12 @@ export default function DrawerList(props) {
 				{userDetail && userDetail.loggedInAs && userDetail.loggedInAs === 'Admin' && <DownloadReports {...props} />}
 			</MenuList>
 			<MenuList className='drawer-bottom-links'>
-				<MenuItem
-					disabled={
-						props.listOkrSuccess !== 'success' || props.currentRoute !== '/unlock-me' || props.dashboardCurrentTab !== 0
-					}
-					ref={inputRefGuidedTourLink}
-				>
-					<Link
-						onClick={(e) => {
-							props.openGuidedMenu(e);
-						}}
-					>
-						<JourneyIcon />
-						<Typography>{t('guidedTour')}</Typography>
-					</Link>
-				</MenuItem>
 				<MenuItem>
 					<Link onClick={(e) => openJiraIssueCollector(e)}>
 						<OpinionIcon />
 						<Typography>{t('shareOpinion')}</Typography>
 					</Link>
 				</MenuItem>
-				{/* <MenuItem className='disable-link'>
-					<Tooltip title={t('HeaderDrawerListComingSoon')} arrow>
-						<Link onClick={(e) => handleMenuClick(e)}>
-							<JourneyIcon />
-							<Typography>{t('productTour')}</Typography>
-						</Link>
-					</Tooltip>
-				</MenuItem> */}
-				{/* <MenuItem className='disable-link'>
-					<Tooltip title={t('HeaderDrawerListComingSoon')} arrow>
-						<Link onClick={(e) => handleMenuClick(e)}>
-							<HelpIcon />
-							<Typography>{t('helpCenter')}</Typography>
-						</Link>
-					</Tooltip>
-				</MenuItem> */}
 			</MenuList>
 			<SimpleDialog aboutUsOpen={aboutUsOpen} openAboutUs={openAboutUs} handleMenuClick={handleMenuClick} />
 		</Fragment>
