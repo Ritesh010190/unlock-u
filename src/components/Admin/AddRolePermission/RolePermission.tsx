@@ -243,7 +243,13 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	 */
 	const onSelectEmployee = (selectedOptions: any, actionMeta: any) => {
 		setUserFormEdited(true);
-		setEmployeeList(selectedOptions);
+		let filterByEmp = userList.filter((user: any) => {
+			return !selectedOptions.some((item: any) => item.employeeId === user.employeeId);
+		});
+		let mergeList = [...selectedOptions, ...selectedUserList];
+		setSelectedUserList(mergeList);
+		setUserList(filterByEmp);
+		setEmployeeList([]);
 	};
 
 	/**
@@ -346,7 +352,6 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 			<MainDrawer
 				open={openUserDrawer}
 				transitionDuration={{ enter: 500, exit: 1000 }}
-				// headerTitle={t('addUserLabel')}
 				children={
 					<Box className='drawer-inner-content'>
 						<AddUserDrawer

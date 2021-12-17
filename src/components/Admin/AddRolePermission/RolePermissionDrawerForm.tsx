@@ -1,5 +1,5 @@
 import { Box, Collapse, Switch, TextField, Typography, Tabs, Tab, Grid } from '@material-ui/core';
-import React, { Fragment } from 'react';
+import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { OKRCKEditor } from '../../Common/OKRCKEditor';
 import { Button } from '@material-ui/core';
@@ -28,12 +28,17 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 		handleTabChange,
 	} = props;
 	const { t } = useTranslation();
+	const [collape, setCollapse] = useState<boolean>(false);
 	function a11yProps(index: number) {
 		return {
 			id: `admin-tab-${index}`,
 			'aria-controls': `admin-tabpanel-${index}`,
 		};
 	}
+
+	const handleDescriptionToggle = () => {
+		setCollapse(!collape);
+	} 
 
 	return (
 		<>
@@ -52,6 +57,7 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 						<>
 							<Box className='drawer-input-field'>
 								<TextField
+									id='roleName'
 									className='field-col1'
 									label={
 										<>
@@ -71,11 +77,12 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 							</Box>
 
 							<Box className='drawer-input-field'>
-								<Button className='btn-small-text desc-btn-link'>
-									<AddIconSvg />
+								<Button id='toggleButton' className='btn-small-text desc-btn-link' onClick={handleDescriptionToggle}>
+									{collape ? '' : <AddIconSvg />}
 									{t('objectiveDescLabel')}
 								</Button>
-								<Collapse in={true}>
+
+								<Collapse in={collape}>
 									<Box className='obj-desc'>
 										<SfEditor
 											placeholder={t('objectiveDescPlaceholder')}
@@ -107,6 +114,7 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 									</Grid>
 									<Grid item>
 										<Switch
+											id='roleStatus'
 											name='isActive'
 											checked={roleData.isActive}
 											onChange={handleChangeValue}

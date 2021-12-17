@@ -54,11 +54,13 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 					</Box>
 				</Box>
 			)}
-			<RolesnPermisson
-				{...props}
-				openRolePermissionDrawer={openRolePermissionDrawer}
-				handleMenuClick={handleMenuClick}
-			/>
+			{openRolePermissionDrawer &&
+				<RolesnPermisson
+					{...props}
+					openRolePermissionDrawer={openRolePermissionDrawer}
+					handleMenuClick={handleMenuClick}
+				/>
+			}
 		</Fragment>
 	);
 };
