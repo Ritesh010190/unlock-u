@@ -23,16 +23,7 @@ import { getUserDetails } from '../../../config/utils';
 import '../styles/main.scss';
 
 export const Header: React.FC<any> = (props) => {
-	const {
-		loaderStatus,
-		listOkrResult,
-		giveFeedbackStatus,
-		askFeedbackStatus,
-		resetFeedback,
-		showGuidedTour,
-		guideTourVisible,
-		listOkrSuccess,
-	} = props;
+	const { loaderStatus, listOkrResult, giveFeedbackStatus, askFeedbackStatus, resetFeedback, listOkrSuccess } = props;
 	const { enqueueSnackbar } = useSnackbar();
 
 	const history = useHistory();
@@ -47,16 +38,6 @@ export const Header: React.FC<any> = (props) => {
 			document.body.classList.remove('admin-body-class');
 		};
 	}, [history.location]);
-
-	useEffect(() => {
-		if (listOkrSuccess === 'success') {
-			props.getGuidedTourActivity().then((res: any) => {
-				if (res.data.entity.toShowGuidedTour) {
-					showGuidedTour(true);
-				}
-			});
-		}
-	}, [listOkrResult]);
 
 	if (!userDetail) {
 		//==== if clearing storage then
@@ -76,34 +57,12 @@ export const Header: React.FC<any> = (props) => {
 		window.location.href = LOGIN_INITIATOR_URL;
 	}
 
-	useEffect(() => {
-		if (guideTourVisible) {
-			setOpen(false);
-		} else if (!guideTourVisible && props.isClosedByUser) {
-			setOpen(true);
-			props.userClosedGuidedTour(false);
-		}
-	}, [guideTourVisible]);
-	useEffect(() => {
-		if (open) {
-			document.body.classList.add('guide-me-check');
-		} else {
-			document.body.classList.remove('guide-me-check');
-		}
-	}, [open]);
-
 	const handleToggle = (flag: any) => {
 		if (flag === 1) {
 			setOpen((prevOpen) => !prevOpen);
 		} else {
 			setOpen(false);
 		}
-	};
-
-	const openGuidedMenu = (e: any) => {
-		e.preventDefault();
-		setOpen(false);
-		showGuidedTour(true);
 	};
 
 	const handleDrawerClose = () => {
@@ -220,7 +179,7 @@ export const Header: React.FC<any> = (props) => {
 						onEscapeKeyDown={handleDrawerClose}
 						onBackdropClick={handleDrawerClose}
 					>
-						<DrawerList {...props} handleToggle={handleToggle} openGuidedMenu={openGuidedMenu} />
+						<DrawerList {...props} handleToggle={handleToggle} />
 					</Drawer>
 				</Fragment>
 			)}
