@@ -323,7 +323,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	const handleSortData = (type: any) => {
 		let list = _.orderBy(selectedUserList, [(user: any) => user[type].toLowerCase()], sortOrder);
 		setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
-		setCurrentSort(type === 'label' ? 'label' : 'email' );
+		setCurrentSort(type === 'label' ? 'label' : 'email');
 		setSelectedUserList(list);
 	};
 
