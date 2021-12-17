@@ -1,5 +1,5 @@
 import React from 'react';
-import { Drawer, Box, Typography, Button } from '@material-ui/core';
+import { Drawer, Box, Typography, Button, Checkbox, FormControlLabel } from '@material-ui/core';
 import { OKRButton } from '../../Common/OKRButton';
 import { DrawerTransitionSetting } from '../../../config/utils';
 import { useTranslation } from 'react-i18next';
@@ -27,6 +27,9 @@ interface MainDrawerProps {
 	cancelBtnIcon?: React.ReactNode;
 	isCancelButtonDisabled?: boolean;
 	rightCloseBtn?: boolean;
+	addAnother?: boolean;
+	showAddAnother?: boolean;
+	handleAddAnother?: (event: any) => void;
 }
 
 export const MainDrawer: React.FC<MainDrawerProps> = (props) => {
@@ -46,6 +49,9 @@ export const MainDrawer: React.FC<MainDrawerProps> = (props) => {
 		cancelBtnIcon,
 		isCancelButtonDisabled,
 		rightCloseBtn = false,
+		addAnother,
+		handleAddAnother,
+		showAddAnother,
 	} = props;
 	const { t } = useTranslation();
 
@@ -90,6 +96,12 @@ export const MainDrawer: React.FC<MainDrawerProps> = (props) => {
 						/>
 					</Box>
 					<Box>
+						{showAddAnother && (
+							<FormControlLabel
+								control={<Checkbox checked={addAnother} onChange={handleAddAnother} />}
+								label={t('addAnotherLabel')}
+							/>
+						)}
 						<OKRButton
 							disabled={isSaveButtonDisabled || false}
 							className='btn-primary'
