@@ -51,11 +51,12 @@
 						font-weight: $fontMedium;
 					}
 					&.MuiAvatar-colorDefault.removeBlue:nth-child(6) {
-						background: $otherColor15;
-						color: $primaryColor2Light2;
+						background: #ffe3e3;
+						color: #ec6363;
 						font-size: $fontSize4;
 						width: 30px;
 						height: 30px;
+						font-weight: normal;
 					}
 				}
 			}
@@ -111,6 +112,12 @@
 
 					.secondary-text {
 						line-height: $lineHeight2;
+					}
+					.tooltip-text {
+						display: block;
+						max-width: 248px;
+						overflow: hidden;
+						text-overflow: ellipsis;
 					}
 				}
 				.assignedUser-details-right {
