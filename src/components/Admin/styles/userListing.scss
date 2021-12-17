@@ -104,6 +104,12 @@
 						max-width: 1em;
 						max-height: 0.9em;
 						margin-left: 0.25em;
+						@include transition(0.5s);
+					}
+					&.desc {
+						svg {
+							@include transform(rotate(-180deg));
+						}
 					}
 				}
 			}
