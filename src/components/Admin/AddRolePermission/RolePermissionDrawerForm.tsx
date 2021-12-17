@@ -89,18 +89,6 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 												handleDescription(value);
 											}}
 										/>
-										{/*<OKRCKEditor
-											name='roleDescription'
-											className={'text-editor'}
-											toolbarClassName={'text-editor-toolbar'}
-											editorClassName={'text-editor-textarea'}
-											placeholder={t('objectiveDescPlaceholder')}
-											description={roleData.roleDescription}
-											handleEditorChange={(value: string) => {
-												handleDescription(value);
-											}}
-										/>*/}
-										<Typography className='form-error-text'>{formError?.roleDescription}</Typography>
 									</Box>
 								</Collapse>
 							</Box>

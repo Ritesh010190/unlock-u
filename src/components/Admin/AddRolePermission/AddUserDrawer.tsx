@@ -47,6 +47,7 @@ const AddUserDrawer: React.FC<any> = (props) => {
 							onSelectEmployee={props.onSelectEmployee}
 							customFilter={customFilter}
 						/>
+						{/* {employeeList.length > 0 && employeeList.length} */}
 					</FormControl>
 					<Box className='action-btn'>
 						<OKRButton
@@ -68,7 +69,7 @@ const AddUserDrawer: React.FC<any> = (props) => {
 							<List component='ul' disablePadding>
 								<ListItem className='user-col1'>
 									<Typography variant='subtitle2' className={'sortTitle'}>
-										<span className={`sortable-label ${props.sortOrder === 'desc' ? 'desc' : ''}`}>
+										<span className={`sortable-label ${props.currentSort === 'label' && props.sortOrder === 'desc' ? 'desc' : ''}`}>
 											<span className='txt-wrap' onClick={() => handleSortData('label')}>
 												{t('nameLabel')} <SortingIcon />
 											</span>
@@ -77,7 +78,7 @@ const AddUserDrawer: React.FC<any> = (props) => {
 								</ListItem>
 								<ListItem className='user-col2'>
 									<Typography variant='subtitle2' className={'sortTitle'}>
-										<span className={`sortable-label ${props.sortOrder === 'desc' ? 'desc' : ''}`}>
+										<span className={`sortable-label ${props.currentSort === 'email' && props.sortOrder === 'desc' ? 'desc' : ''}`}>
 											<span className='txt-wrap' onClick={(e) => handleSortData('emailId')}>
 												{t('emailLabel')} <SortingIcon />
 											</span>
