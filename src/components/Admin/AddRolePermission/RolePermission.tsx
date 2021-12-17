@@ -34,6 +34,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	// const [formEdited, setFormEdited] = useState<boolean>(false);
 	const { enqueueSnackbar } = useSnackbar();
 	const [sortOrder, setSortOrder] = useState<any>('asc');
+	const [currentSort, setCurrentSort] = useState<any>('');
 	const [userFormEdited, setUserFormEdited] = useState<boolean>(false);
 
 	/**
@@ -66,10 +67,6 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		if (formData.roleName === '') {
 			isValidated = false;
 			errorData.roleName = t('roleNameRequired');
-		}
-		if (formData.roleDescription === '') {
-			isValidated = false;
-			errorData.roleDescription = t('roleDescriptionRequired');
 		}
 		setFormError(errorData);
 		return isValidated;
@@ -326,6 +323,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	const handleSortData = (type: any) => {
 		let list = _.orderBy(selectedUserList, [(user: any) => user[type].toLowerCase()], sortOrder);
 		setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
+		setCurrentSort(type === 'label' ? 'label' : 'email');
 		setSelectedUserList(list);
 	};
 
@@ -395,6 +393,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 							handleSortData={handleSortData}
 							sortOrder={sortOrder}
 							customFilter={customFilter}
+							currentSort={currentSort}
 						/>
 					</Box>
 				}
