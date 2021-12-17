@@ -31,6 +31,16 @@ export const AddUserIcon = () => (
 		/>
 	</svg>
 );
+export const DashIcon = () => (
+	<svg width='18' height='18' viewBox='0 0 30 30' fill='none' xmlns='http://www.w3.org/2000/svg'>
+		<path
+			fill-rule='evenodd'
+			clip-rule='evenodd'
+			d='M0.375 15C0.375 13.9645 1.21447 13.125 2.25 13.125H27.75C28.7855 13.125 29.625 13.9645 29.625 15C29.625 16.0355 28.7855 16.875 27.75 16.875H2.25C1.21447 16.875 0.375 16.0355 0.375 15Z'
+			fill='#626262'
+		/>
+	</svg>
+);
 export const AddRoleIcon = () => (
 	<svg width='17' height='16' viewBox='0 0 17 16' fill='none' xmlns='http://www.w3.org/2000/svg'>
 		<path

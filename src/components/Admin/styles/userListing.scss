@@ -90,6 +90,11 @@
 						width: 50%;
 						position: relative;
 						padding-left: 1.25em;
+						.MuiTypography-h4 {
+							padding-right: 1em;
+							white-space: normal;
+							word-break: break-all;
+						}
 					}
 					.MuiAvatar-root {
 						width: 30px;

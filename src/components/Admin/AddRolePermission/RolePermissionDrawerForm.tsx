@@ -11,10 +11,6 @@ import { AddStatusIcon, RoleIcon } from '../svg/formElementIcons';
 
 interface RolePermissionFormProps {}
 
-const mystyle = {
-	color: 'red',
-};
-
 const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 	const {
 		handleChangeValue,
@@ -66,6 +62,9 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 									helperText={formError?.roleName}
 									onChange={handleChangeValue}
 									onBlur={trimValueOnBlur}
+									InputLabelProps={{
+										shrink: true,
+									}}
 									InputProps={{ 'aria-label': 'Type Role Name', disableUnderline: true }}
 								/>
 							</Box>
@@ -76,7 +75,7 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 									{t('objectiveDescLabel')}
 								</Button>
 								<Collapse in={true}>
-									<Box className='obj-desc'>
+									<Box className='drawer-desc-field'>
 										<SfEditor
 											placeholder={t('objectiveDescPlaceholder')}
 											value={roleData.roleDescription}
@@ -95,7 +94,7 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 												handleDescription(value);
 											}}
 										/>*/}
-										<Typography style={mystyle}>{formError?.roleDescription}</Typography>
+										<Typography className='form-error-text'>{formError?.roleDescription}</Typography>
 									</Box>
 								</Collapse>
 							</Box>
