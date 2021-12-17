@@ -112,6 +112,12 @@
 					.secondary-text {
 						line-height: $lineHeight2;
 					}
+					.tooltip-text {
+						display: block;
+						max-width: 248px;
+						overflow: hidden;
+						text-overflow: ellipsis;
+					}
 				}
 				.assignedUser-details-right {
 					padding-right: 0.625em;
