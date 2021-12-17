@@ -67,11 +67,17 @@ body.admin-body-class {
 	.admin-user-tab,
 	.admin-org-tab,
 	.okr-drawer-area {
-		.MuiTypography-root {
-			//font-family: $FontFamily;
+		.MuiTypography-root,
+		.MuiButton-root {
+			font-family: $FontFamily !important;
 		}
 		.MuiTypography-body2 {
 			color: #626262;
+		}
+		.MuiTypography-h2 {
+			font-size: $fontSize1;
+			font-weight: $fontBold;
+			line-height: 36px;
 		}
 		.MuiTypography-subtitle1 {
 			color: $primaryColor2;

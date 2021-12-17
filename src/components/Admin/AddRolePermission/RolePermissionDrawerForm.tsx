@@ -4,14 +4,12 @@ import { useTranslation } from 'react-i18next';
 import { OKRCKEditor } from '../../Common/OKRCKEditor';
 import { Button } from '@material-ui/core';
 import '../styles/formElements.scss';
-import { AddIconSvg, AddRoleIcon } from '../svg/CommonSvgIcon';
+import { AddIconSvg, DashIcon } from '../svg/CommonSvgIcon';
 import { UserAvatarGroup } from '../CommonComponent/UserAvatarGroup';
 import SfEditor from '../CommonComponent/SfEditor/SfEditor';
 import { AddStatusIcon, RoleIcon } from '../svg/formElementIcons';
 
-const mystyle = {
-	color: 'red',
-};
+interface RolePermissionFormProps {}
 
 const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 	const {
@@ -70,18 +68,20 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 									helperText={formError?.roleName}
 									onChange={handleChangeValue}
 									onBlur={trimValueOnBlur}
+									InputLabelProps={{
+										shrink: true,
+									}}
 									InputProps={{ 'aria-label': 'Type Role Name', disableUnderline: true }}
 								/>
 							</Box>
 
 							<Box className='drawer-input-field'>
 								<Button id='toggleButton' className='btn-small-text desc-btn-link' onClick={handleDescriptionToggle}>
-									{collape ? '' : <AddIconSvg />}
+									{collape ? <DashIcon/> : <AddIconSvg />}
 									{t('objectiveDescLabel')}
 								</Button>
-
 								<Collapse in={collape}>
-									<Box className='obj-desc'>
+									<Box className='drawer-desc-field'>
 										<SfEditor
 											placeholder={t('objectiveDescPlaceholder')}
 											value={roleData.roleDescription}
@@ -100,7 +100,7 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 												handleDescription(value);
 											}}
 										/>*/}
-										<Typography style={mystyle}>{formError?.roleDescription}</Typography>
+										<Typography className='form-error-text'>{formError?.roleDescription}</Typography>
 									</Box>
 								</Collapse>
 							</Box>
@@ -129,6 +129,11 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 									}
 									handleAddUserClick={handleAssignModal}
 								/>
+							</Box>
+							<Box className='note-text'>
+								<Typography variant='subtitle1'>
+									<strong>Note:</strong> {t('emailNotify')}
+								</Typography>
 							</Box>
 						</>
 					)}
