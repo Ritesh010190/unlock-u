@@ -1,4 +1,4 @@
-import { Box, Collapse, Switch, TextField, Typography, Tabs, Tab, Grid } from '@material-ui/core';
+import { Box, Collapse, Switch, TextField, Typography, Tabs, Tab, Grid, Tooltip } from '@material-ui/core';
 import React, { useState, Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
 import { OKRCKEditor } from '../../Common/OKRCKEditor';
@@ -45,7 +45,7 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 				aria-label='Admin Tabs'
 			>
 				<Tab label={t('roleDetail')} value={0} {...a11yProps(0)} />
-				<Tab disabled label={t('manageUser')} value={1} {...a11yProps(1)} />
+				{assignedUser.length > 0 && <Tab disabled label={t('manageUser')} value={1} {...a11yProps(1)} />}
 			</Tabs>
 			<Box className='drawer-tabs-panel'>
 				<form className='drawer-form-fields' noValidate autoComplete='off'>
@@ -107,17 +107,24 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 							<Box className='drawer-input-field'>
 								<Grid className='status-field' component='label' container alignItems='center' spacing={1}>
 									<Grid item>
-										<AddStatusIcon />
-										{t('statusLabel')}
+										<Tooltip title={`${assignedUser.length > 0 ? t('msgStatus') : ''}`} arrow>
+											<span>
+												<AddStatusIcon />
+												{t('statusLabel')}
+											</span>
+										</Tooltip>
 									</Grid>
 									<Grid item>
-										<Switch
-											id='roleStatus'
-											name='isActive'
-											checked={roleData.isActive}
-											onChange={handleChangeValue}
-											inputProps={{ 'aria-label': 'controlled' }}
-										/>
+										<Box className={assignedUser.length > 0 ? 'disableStatus' : ''}>
+											<Switch
+												id='roleStatus'
+												name='isActive'
+												disabled={assignedUser.length > 0}
+												checked={roleData.isActive}
+												onChange={handleChangeValue}
+												inputProps={{ 'aria-label': 'controlled' }}
+											/>
+										</Box>
 									</Grid>
 								</Grid>
 							</Box>
