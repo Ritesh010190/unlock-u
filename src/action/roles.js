@@ -8,6 +8,7 @@ import {
 	changeRolePermissionAPI,
 	addRolesPermissionAPI,
 	getRolesAndPermissionAPI,
+	getRolesAPI,
 } from '../services/RolesService';
 import { showLoader } from './common';
 
@@ -156,7 +157,11 @@ export const addRolePermission = (data) => {
 };
 
 /** action for add role and permission */
-
+export const getRoles = (data) => {
+	return () => {
+		return getRolesAPI(data);
+	};
+};
 export const getRolesAndPermission = (data) => {
 	return () => {
 		return getRolesAndPermissionAPI(data);
