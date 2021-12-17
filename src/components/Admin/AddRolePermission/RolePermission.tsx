@@ -20,6 +20,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		roleDescription: '',
 		isActive: true,
 	});
+	const [addAnother, setAddAnother] = useState<boolean>(false);
 	const [openUserDrawer, setOpenUserDrawer] = useState<boolean>(false);
 	const [formError, setFormError] = useState<any>({});
 	const [userList, setUserList] = useState<any>([]);
@@ -37,16 +38,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 
 	useEffect(() => {
 		return () => {
-			setSelectedRoleTab(0);
-			setUserList([]);
-			setEmployeeList([]);
-			setSelectedUserList([]);
-			setAssignedUser([]);
-			setRoleData({
-				roleName: '',
-				roleDescription: '',
-				isActive: true,
-			});
+			resetForm();
 		};
 	}, []);
 
@@ -96,6 +88,23 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	};
 
 	/**
+	 * Reset add new form
+	 */
+
+	const resetForm = () => {
+		setSelectedRoleTab(0);
+		setUserList([]);
+		setEmployeeList([]);
+		setSelectedUserList([]);
+		setAssignedUser([]);
+		setRoleData({
+			roleName: '',
+			roleDescription: '',
+			isActive: true,
+		});
+	}
+
+	/**
 	 * Save new role
 	 */
 	const saveNewRoleAndPermission = async () => {
@@ -109,7 +118,11 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 			setFormError({});
 			setLoader(false);
 			showApiMsgs(response?.data?.messageList?.messageSuccess, 'success');
-			handleMenuClick();
+			if (addAnother) {
+				resetForm();
+			} else {
+				handleMenuClick();
+			}
 		} else {
 			showApiMsgs(response?.data?.messageList?.messageSuccess, 'error');
 		}
@@ -320,6 +333,10 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		}
 	};
 
+	const handleAddAnother = () => {
+		setAddAnother(!addAnother);
+	}
+
 	return (
 		<Fragment>
 			<MainDrawer
@@ -348,6 +365,9 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 				handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
 				handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
 				handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
+				showAddAnother={true}
+				addAnother={addAnother}
+				handleAddAnother={handleAddAnother}
 			/>
 
 			<MainDrawer
