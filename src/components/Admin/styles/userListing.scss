@@ -9,6 +9,11 @@
 		@include flex;
 		justify-content: flex-end;
 		padding-top: 1.25em;
+		.action-btn-count {
+			flex: 1;
+			margin-top: -12px;
+			color: $otherColor18;
+		}
 	}
 	.css-1s2u09g-control,
 	.css-1pahdxg-control {
@@ -19,7 +24,7 @@
 			padding: 0.5em 1.25em;
 		}
 		.primary-text {
-			font-weight: $fontBold;
+			//font-weight: $fontBold;
 			line-height: $lineHeight4;
 		}
 		.secondary-text {
@@ -143,6 +148,9 @@
 						width: 30px;
 						height: 30px;
 						margin-right: 0.9375em;
+						img {
+							@include border-radius(50%);
+						}
 					}
 					.btn-cross {
 						position: absolute;
@@ -185,10 +193,8 @@
 	}
 }
 
-
 /** Disable for status*/
 
-.disableStatus{
-	cursor:not-allowed;
+.disableStatus {
+	cursor: not-allowed;
 }
-
