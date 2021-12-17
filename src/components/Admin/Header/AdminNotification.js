@@ -72,8 +72,6 @@ export default function AdminNotification(props) {
 
 	/** call fetch notification at initial loading */
 	useEffect(() => {
-		const data = `EmployeeId=${userDetail.employeeId}`;
-		props.adminUnreadNotification(data);
 		setAllAlertRead(false);
 		return () => {
 			setModalOpen(false);
@@ -222,6 +220,7 @@ export default function AdminNotification(props) {
 				props.adminUnreadNotification(data);
 			});
 			/*
+			commented for now till redirection is in out of scope
 			if (item.url && item.url.includes('Organization')) {
 				const itemArray = item.url.split('/');
 				const parentId = itemArray[1] ? parseInt(itemArray[1]) : 0;
