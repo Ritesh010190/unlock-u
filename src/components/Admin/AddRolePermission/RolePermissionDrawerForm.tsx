@@ -28,7 +28,6 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 		handleTabChange,
 	} = props;
 	const { t } = useTranslation();
-
 	function a11yProps(index: number) {
 		return {
 			id: `admin-tab-${index}`,
@@ -70,6 +69,7 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 									InputProps={{ 'aria-label': 'Type Role Name', disableUnderline: true }}
 								/>
 							</Box>
+
 							<Box className='drawer-input-field'>
 								<Button className='btn-small-text desc-btn-link'>
 									<AddIconSvg />
