@@ -24,11 +24,10 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 		handleAssignModal,
 		trimValueOnBlur,
 		assignedUser,
-		tabSelected,
+		selectedRoleTab,
 		handleTabChange,
 	} = props;
 	const { t } = useTranslation();
-
 	function a11yProps(index: number) {
 		return {
 			id: `admin-tab-${index}`,
@@ -38,13 +37,18 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 
 	return (
 		<>
-			<Tabs className='admin-tabs drawer-tabs' value={tabSelected} onChange={handleTabChange} aria-label='Admin Tabs'>
+			<Tabs
+				className='admin-tabs drawer-tabs'
+				value={selectedRoleTab}
+				onChange={handleTabChange}
+				aria-label='Admin Tabs'
+			>
 				<Tab label={t('roleDetail')} value={0} {...a11yProps(0)} />
 				<Tab disabled label={t('manageUser')} value={1} {...a11yProps(1)} />
 			</Tabs>
 			<Box className='drawer-tabs-panel'>
 				<form className='drawer-form-fields' noValidate autoComplete='off'>
-					{tabSelected === 0 && (
+					{selectedRoleTab === 0 && (
 						<>
 							<Box className='drawer-input-field'>
 								<TextField
@@ -65,6 +69,7 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 									InputProps={{ 'aria-label': 'Type Role Name', disableUnderline: true }}
 								/>
 							</Box>
+
 							<Box className='drawer-input-field'>
 								<Button className='btn-small-text desc-btn-link'>
 									<AddIconSvg />
@@ -72,7 +77,13 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 								</Button>
 								<Collapse in={true}>
 									<Box className='obj-desc'>
-										<SfEditor />
+										<SfEditor
+											placeholder={t('objectiveDescPlaceholder')}
+											value={roleData.roleDescription}
+											handleEditorChange={(value: string) => {
+												handleDescription(value);
+											}}
+										/>
 										{/*<OKRCKEditor
 											name='roleDescription'
 											className={'text-editor'}
@@ -112,6 +123,11 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 									}
 									handleAddUserClick={handleAssignModal}
 								/>
+							</Box>
+							<Box className='note-text'>
+								<Typography variant='subtitle1'>
+									<strong>Note:</strong> {t('emailNotify')}
+								</Typography>
 							</Box>
 						</>
 					)}

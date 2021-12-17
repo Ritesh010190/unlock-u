@@ -14,6 +14,7 @@
 					border: 1.5px dashed $primaryColor2;
 					text-align: center;
 					opacity: 0.5;
+					background-color: transparent;
 					svg {
 						max-width: 14px;
 						max-height: 14px;
@@ -110,6 +111,12 @@
 
 					.secondary-text {
 						line-height: $lineHeight2;
+					}
+					.tooltip-text {
+						display: block;
+						max-width: 248px;
+						overflow: hidden;
+						text-overflow: ellipsis;
 					}
 				}
 				.assignedUser-details-right {

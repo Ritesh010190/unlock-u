@@ -129,13 +129,13 @@ export default class SfEditor extends SampleBase {
 							toolbarSettings={toolbarDefaultSettings}
 							actionComplete={this.actionCompleteHandler.bind(this)}
 							created={this.onCreate.bind(this)}
+							value={this.props.value}
+							placeholder={this.props.placeholder}
+							blur={(data) => {
+								this.props.handleEditorChange(data.event.target.innerHTML);
+								console.log('data', data.event.target.innerHTML);
+							}}
 						>
-							<div style={{ display: 'block;' }}>
-								<p style={{ marginRight: '10px' }}>
-									The custom command "insert emoticons" is configured as the last item of the toolbar. Click on the
-									command and choose the special character you want to include from the popup.
-								</p>
-							</div>
 							<Inject services={[HtmlEditor, Toolbar, Link, Image, QuickToolbar]} />
 						</RichTextEditorComponent>
 						<DialogComponent
