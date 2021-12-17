@@ -3,7 +3,7 @@
 	"about": "This is working",
 	"internalServerError": "Internal server error, problem while fetching data from server",
 	"unSavedItemAlert": "You have unsaved items. Any unsaved changes will be lost. Are you sure you wish to cancel?",
-	"emailNotify": "Email notification will be sent to the user(s) once assigned!",
+	"emailNotify": "An email notification will be sent to Users.",
 	"saveChangesBtn": "Save Changes",
 	"saveAndExitBtn": "Save & Exit",
 	"saveAndAddBtn": "Save & Add Another",

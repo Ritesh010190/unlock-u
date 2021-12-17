@@ -98,5 +98,15 @@ body.admin-body-class {
 			margin-right: 5px;
 			vertical-align: middle;
 		}
-	}
+    }
+    .note-text{
+        padding: 3.75em;
+        .MuiTypography-subtitle1{
+            font-weight: $fontMedium;
+            font-style: italic;
+            strong{
+                font-weight: $fontBold;
+            }
+        }
+    }
 }
