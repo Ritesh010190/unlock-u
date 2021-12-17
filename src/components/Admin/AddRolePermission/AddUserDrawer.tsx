@@ -8,17 +8,7 @@ import '../styles/userListing.scss';
 import { InformationMessage } from '../CommonComponent/InformationMessage';
 import LinearLoader from '../../Common/Loader';
 import { getUserName } from '../../../config/utils';
-
-// interface AddUserDrawerProps {
-//     handleDrawerClose?: (event: any) => void;
-//     handleSaveClick?: (event: any) => void;
-//     handleCancelClick?: (event: any) => void;
-//     handleSearchTextBox?: (event: any) => void;
-//     handleAddUserNextClick?: (event: any) => void;
-//     searchTxt?: string;
-//     t?: any;
-//     userList?: [],
-// }
+import { MultiSelect } from '../CommonComponent/MultiSelect';
 
 const AddUserDrawer: React.FC<any> = (props) => {
 	const {
@@ -29,6 +19,7 @@ const AddUserDrawer: React.FC<any> = (props) => {
 		selectedUserList,
 		handleDeleteUser,
 		handleSortData,
+		onSelectEmployee,
 		customFilter,
 	} = props;
 
@@ -37,16 +28,6 @@ const AddUserDrawer: React.FC<any> = (props) => {
 	React.useEffect(() => {
 		userList.length && setLoader(false);
 	}, [userList]);
-
-	const formatOptionLabel = ({ value, label, emailId }: any) => (
-		<div>
-			{console.log(value, label, emailId)}
-			<div>
-				<b>{label}</b>
-			</div>
-			<div>{emailId}</div>
-		</div>
-	);
 
 	return (
 		<React.Fragment>
@@ -58,7 +39,7 @@ const AddUserDrawer: React.FC<any> = (props) => {
 				{/* <InformationMessage {...props} messageText={t('adduserInfoText')} /> */}
 				<Box className='users-select-fields'>
 					<FormControl variant='outlined'>
-						<Select
+						{/* <Select
 							key={1}
 							isMulti
 							closeMenuOnSelect={false}
@@ -68,6 +49,15 @@ const AddUserDrawer: React.FC<any> = (props) => {
 							placeholder={t('selectFromList')}
 							onChange={props.onSelectEmployee}
 							filterOption={customFilter}
+						/> */}
+
+						<MultiSelect
+							key={1}
+							{...props}
+							employeeList={employeeList}
+							userList={userList}
+							onSelectEmployee={props.onSelectEmployee}
+							customFilter={customFilter}
 						/>
 					</FormControl>
 					<Box className='action-btn'>

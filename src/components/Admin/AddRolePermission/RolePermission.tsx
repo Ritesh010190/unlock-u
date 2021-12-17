@@ -33,8 +33,8 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	// const [formEdited, setFormEdited] = useState<boolean>(false);
 	const { enqueueSnackbar } = useSnackbar();
 	const [sortOrder, setSortOrder] = useState<any>('asc');
+	const [userFormEdited, setUserFormEdited] = useState<boolean>(false);
 
-	/** handle unmount */
 	useEffect(() => {
 		return () => {
 			setSelectedRoleTab(0);
@@ -48,7 +48,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 				isActive: true,
 			});
 		};
-	}, [openRolePermissionDrawer]);
+	}, []);
 
 	/**
 	 * validate user form
@@ -103,9 +103,11 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		const roleObj = { ...roleData };
 		roleObj.assignEmployeeIds = assignedUser.map((item: any) => item.employeeId);
 		roleObj.permissionIds = [];
+		setLoader(true);
 		const response: any = await addRolePermission(roleObj);
 		if (response.data.status === Enums.STATUS_SUCCESS) {
 			setFormError({});
+			setLoader(false);
 			showApiMsgs(response?.data?.messageList?.messageSuccess, 'success');
 			handleMenuClick();
 		}
@@ -154,9 +156,15 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	 */
 	const handleAddUserDrawerClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
 		if (type === 'save') {
-			setAssignedUser(selectedUserList);
 			// setFormEdited(true);
+			setAssignedUser(selectedUserList);
 			setOpenUserDrawer(!openUserDrawer);
+		} else if (type === 'close') {
+			if (userFormEdited) {
+				setModalOpen(true);
+			} else {
+				setOpenUserDrawer(!openUserDrawer);
+			}
 		} else {
 			setSelectedUserList(assignedUser);
 			setOpenUserDrawer(!openUserDrawer);
@@ -178,12 +186,12 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 
 	/**Add users to list panel*/
 	const handleAddUserNextClick = () => {
-		let aa = userList.filter((x: any) => {
-			return !employeeList.some((t: any) => t.value === x.value);
+		let filterByEmp = userList.filter((user: any) => {
+			return !employeeList.some((item: any) => item.employeeId === user.employeeId);
 		});
 		let mergeList = [...employeeList, ...selectedUserList];
 		setSelectedUserList(mergeList);
-		setUserList(aa);
+		setUserList(filterByEmp);
 		setEmployeeList([]);
 	};
 
@@ -208,16 +216,25 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 
 	/** If users avaible set data */
 	useEffect(() => {
-		if (props.allUsers?.records?.length) {
-			const { records } = props.allUsers;
-			const activeUser = records.filter((user: any) => user.isActive);
-			const updatedList = activeUser.map((item: any) => {
+		if (openUserDrawer && props.allUsers?.records?.length) {
+			let allUsersClone = JSON.parse(JSON.stringify(props.allUsers));
+			// const { records } = props.allUsers;
+			const activeUser = allUsersClone.records.filter((user: any) => user.isActive);
+			let filterByEmp = activeUser.filter((user: any) => {
+				return !assignedUser.some((item: any) => item.employeeId === user.employeeId);
+			});
+			const updatedList = filterByEmp.map((item: any) => {
 				return { ...item, label: `${item.firstName} ${item.lastName}`, value: item.employeeId };
 			});
 			setOriginalList(updatedList);
 			setUserList(updatedList);
 		}
-	}, [props.allUsers]);
+		if (openUserDrawer) {
+			setSelectedUserList(assignedUser);
+		} else {
+			setSelectedUserList([]);
+		}
+	}, [props.allUsers, openUserDrawer]);
 
 	/**
 	 * Handle when user click on any records
@@ -225,6 +242,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	 * @param selectedOptions Array
 	 */
 	const onSelectEmployee = (selectedOptions: any, actionMeta: any) => {
+		setUserFormEdited(true);
 		setEmployeeList(selectedOptions);
 	};
 
@@ -251,10 +269,18 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	 */
 	const handleCloseAlertModal = (e: React.ChangeEvent<HTMLInputElement>, type: number) => {
 		e.preventDefault();
-		if (type === 1) {
-			handleMenuClick();
+		if (openUserDrawer) {
+			if (type === 1) {
+				setUserFormEdited(false);
+				setOpenUserDrawer(false);
+			}
+			setModalOpen(false);
+		} else {
+			if (type === 1) {
+				handleMenuClick();
+			}
+			setModalOpen(false);
 		}
-		setModalOpen(false);
 	};
 
 	/**
