@@ -1,10 +1,10 @@
 import { Box, Collapse, Switch, TextField, Typography, Tabs, Tab, Grid } from '@material-ui/core';
-import React, { Fragment } from 'react';
+import React, { useState, Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
 import { OKRCKEditor } from '../../Common/OKRCKEditor';
 import { Button } from '@material-ui/core';
 import '../styles/formElements.scss';
-import { AddIconSvg, AddRoleIcon } from '../svg/CommonSvgIcon';
+import { AddIconSvg, DashIcon } from '../svg/CommonSvgIcon';
 import { UserAvatarGroup } from '../CommonComponent/UserAvatarGroup';
 import SfEditor from '../CommonComponent/SfEditor/SfEditor';
 import { AddStatusIcon, RoleIcon } from '../svg/formElementIcons';
@@ -24,6 +24,7 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 		handleTabChange,
 	} = props;
 	const { t } = useTranslation();
+	const [collape, setCollapse] = useState<boolean>(false);
 	function a11yProps(index: number) {
 		return {
 			id: `admin-tab-${index}`,
@@ -31,8 +32,12 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 		};
 	}
 
+	const handleDescriptionToggle = () => {
+		setCollapse(!collape);
+	};
+
 	return (
-		<>
+		<Fragment>
 			<Tabs
 				className='admin-tabs drawer-tabs'
 				value={selectedRoleTab}
@@ -48,6 +53,7 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 						<>
 							<Box className='drawer-input-field'>
 								<TextField
+									id='roleName'
 									className='field-col1'
 									label={
 										<>
@@ -70,11 +76,11 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 							</Box>
 
 							<Box className='drawer-input-field'>
-								<Button className='btn-small-text desc-btn-link'>
-									<AddIconSvg />
+								<Button id='toggleButton' className='btn-small-text desc-btn-link' onClick={handleDescriptionToggle}>
+									{collape ? <DashIcon /> : <AddIconSvg />}
 									{t('objectiveDescLabel')}
 								</Button>
-								<Collapse in={true}>
+								<Collapse in={collape}>
 									<Box className='drawer-desc-field'>
 										<SfEditor
 											placeholder={t('objectiveDescPlaceholder')}
@@ -106,6 +112,7 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 									</Grid>
 									<Grid item>
 										<Switch
+											id='roleStatus'
 											name='isActive'
 											checked={roleData.isActive}
 											onChange={handleChangeValue}
@@ -132,7 +139,7 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 					)}
 				</form>
 			</Box>
-		</>
+		</Fragment>
 	);
 };
 
