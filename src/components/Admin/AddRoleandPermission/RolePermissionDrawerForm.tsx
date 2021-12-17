@@ -1,13 +1,9 @@
 import { Box, Collapse, Switch, TextField, Typography, Tabs, Tab } from '@material-ui/core';
-import React, { Fragment, useEffect, useState } from 'react';
+import React, { Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
-import { OKRCKEditor } from '../../Common/OKRCKEditor';
-import { Drawer, Button, Tooltip } from '@material-ui/core';
-import { DrawerTransitionSetting } from '../../../config/utils';
-import { OrgIcon, PermissionIcon, UserIcon } from '../svg/CommonSvgIcon';
+import { Button } from '@material-ui/core';
+import { PermissionIcon, UserIcon } from '../svg/CommonSvgIcon';
 import SfEditor from '../CommonComponent/SfEditor/SfEditor';
-
-interface RolePermissionFormProps {}
 
 const mystyle = {
 	color: 'red',
@@ -73,13 +69,12 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 										}}
 									/>*/}
 									<SfEditor
-									/*name='roleDescription'
-											label={t('objectiveName')}
-											value={description}
-											onEditorContentChange={(value: any) => {
-												console.log(' is called');
-												setDescription(value);
-												}}*/
+										name='roleDescription'
+										label={t('objectiveName')}
+										value={roleData.roleDescription}
+										onEditorContentChange={(e: any, value: any) => {
+											handleChangeValue(e, value);
+										}}
 									/>
 									<Typography style={mystyle}>{formError?.roleDescription}</Typography>
 								</Box>

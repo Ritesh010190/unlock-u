@@ -8,7 +8,7 @@
 		min-height: 60px;
 		opacity: 1;
 		font-size: $fontSize3;
-		font-weight: $fontMedium;
+		font-weight: $fontSemiBold;
 		line-height: 1.6875em;
 		margin: 0 0.5em;
 		font-family: $adminFontFamily;
@@ -47,6 +47,9 @@
 			position: absolute;
 			left: 0;
 			bottom: 0;
+		}
+		.MuiTab-root {
+			font-weight: $fontMedium;
 		}
 		.MuiTabs-indicator {
 			height: 2px;
