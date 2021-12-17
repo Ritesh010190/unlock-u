@@ -98,7 +98,7 @@
 					padding-right: 4px;
 				}
 				svg {
-					margin-top: -3px;
+					margin-top: 0px;
 					@include transition-rotate;
 				}
 			}
@@ -241,6 +241,7 @@
 				.users-fields {
 					@include flex;
 					justify-content: space-between;
+					font-family: $fontFamily;
 					.users-fields-col2 {
 						width: 47.5%;
 						&.deskphone {
@@ -281,9 +282,15 @@
 		overflow: inherit !important;
 		.MuiInputBase-root {
 			border-bottom: 0px;
+			border: 0;
+
+			&.Mui-focused {
+				border: 0;
+				box-shadow: none;
+			}
 		}
 		.MuiTypography-body2 {
-			color: $color3;
+			color: $color3 !important;
 			font-size: $textSize3;
 			line-height: $lineHeightSmall;
 		}

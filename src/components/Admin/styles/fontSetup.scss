@@ -67,8 +67,9 @@ body.admin-body-class {
 	.admin-user-tab,
 	.admin-org-tab,
 	.okr-drawer-area {
-		.MuiTypography-root {
-			//font-family: $FontFamily;
+		.MuiTypography-root,
+		.MuiButton-root {
+			font-family: $FontFamily !important;
 		}
 		.MuiTypography-body2 {
 			color: #626262;
