@@ -124,6 +124,11 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 									handleAddUserClick={handleAssignModal}
 								/>
 							</Box>
+							<Box className='note-text'>
+								<Typography variant='subtitle1'>
+									<strong>Note:</strong> {t('emailNotify')}
+								</Typography>
+							</Box>
 						</>
 					)}
 				</form>
