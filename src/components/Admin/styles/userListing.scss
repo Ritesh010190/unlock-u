@@ -133,11 +133,13 @@
 					padding: 0px;
 					&.user-col1 {
 						width: 49%;
+						align-items: flex-start;
 					}
 					&.user-col2 {
 						width: 50%;
 						position: relative;
 						padding-left: 1.25em;
+						align-items: flex-start;
 						.MuiTypography-h4 {
 							padding-right: 1em;
 							white-space: normal;
@@ -148,9 +150,10 @@
 						width: 30px;
 						height: 30px;
 						margin-right: 0.9375em;
+						margin-top: 6px;
 						img {
 							@include border-radius(50%);
-						}
+						}					
 					}
 					.btn-cross {
 						position: absolute;

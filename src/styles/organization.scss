@@ -18,9 +18,13 @@
 		}
 	}
 	.global-header-info {
+		position: relative;
 		justify-content: flex-end;
 		.fit-screen-action {
 			margin: 0px;
+			position: absolute;
+			right: 12px;
+			top: -55px;
 		}
 	}
 }
