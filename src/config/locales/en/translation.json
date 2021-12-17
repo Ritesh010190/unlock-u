@@ -873,5 +873,6 @@
 	"assignedUsers":"Assigned Users",
 	"SearchText1":"You can Add Multiple Users to this Role",
 	"SearchText2":"Add users to work together",
-	"adduserInfoText": "HR Admin role will be applied to the users."
+	"adduserInfoText": "HR Admin role will be applied to the users.",
+	"addAnotherLabel": "Add Another"
 }
