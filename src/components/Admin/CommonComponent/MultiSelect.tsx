@@ -22,7 +22,6 @@ export const MultiSelect: React.FC<any> = (props) => {
 			placeholder={t('selectFromList')}
 			onChange={props.onSelectEmployee}
 			filterOption={customFilter}
-			menuIsOpen={true}
 		/>
 	);
 };
