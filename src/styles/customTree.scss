@@ -135,6 +135,9 @@
 					background: $backgroundColor4;
 					margin-bottom: 3px;
 					@include border-radius(50%);
+					img {
+						@include border-radius(50%);
+					}
 					.MuiTypography-body1 {
 						color: $color6;
 						font-size: $textSize1;

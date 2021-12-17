@@ -28,6 +28,7 @@ export const AssignedUserListPopover: React.FC<any> = (props) => {
 			anchorEl={anchorEl}
 			transition
 			placement={'bottom-start'}
+			id='popoverList'
 			container={poperContainer === true ? anchorEl : document.body}
 		>
 			<ClickAwayListener onClickAway={handleClose}>

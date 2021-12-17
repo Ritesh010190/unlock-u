@@ -5,7 +5,7 @@ import { CrossIcon, SortingIcon } from '../svg/CommonSvgIcon';
 import { OKRButton } from '../../Common/OKRButton';
 import { NoRecord } from '../CommonComponent/NoRecord';
 import '../styles/userListing.scss';
-import { InformationMessage } from '../CommonComponent/InformationMessage';
+// import { InformationMessage } from '../CommonComponent/InformationMessage';
 import LinearLoader from '../../Common/Loader';
 import { getUserName } from '../../../config/utils';
 import { MultiSelect } from '../CommonComponent/MultiSelect';
@@ -13,7 +13,6 @@ import { MultiSelect } from '../CommonComponent/MultiSelect';
 const AddUserDrawer: React.FC<any> = (props) => {
 	const {
 		employeeList,
-		handleAddUserNextClick,
 		userList,
 		t,
 		selectedUserList,
@@ -39,18 +38,6 @@ const AddUserDrawer: React.FC<any> = (props) => {
 				{/* <InformationMessage {...props} messageText={t('adduserInfoText')} /> */}
 				<Box className='users-select-fields'>
 					<FormControl variant='outlined'>
-						{/* <Select
-							key={1}
-							isMulti
-							closeMenuOnSelect={false}
-							options={userList}
-							value={employeeList}
-							formatOptionLabel={formatOptionLabel}
-							placeholder={t('selectFromList')}
-							onChange={props.onSelectEmployee}
-							filterOption={customFilter}
-						/> */}
-
 						<MultiSelect
 							key={1}
 							{...props}
@@ -60,14 +47,14 @@ const AddUserDrawer: React.FC<any> = (props) => {
 							customFilter={customFilter}
 						/>
 					</FormControl>
-					<Box className='action-btn'>
+					{/* <Box className='action-btn'>
 						<OKRButton
 							disabled={!employeeList.length}
 							className='btn-secondary'
 							text={'Next'}
 							handleClick={handleAddUserNextClick}
 						/>
-					</Box>
+					</Box> */}
 				</Box>
 				{selectedUserList && selectedUserList.length ? (
 					<Box className='users-listing'>

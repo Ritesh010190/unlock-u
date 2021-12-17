@@ -126,7 +126,7 @@ export const Dashboard: React.FC<any> = (props) => {
 							</Box>
 							<Box className='progress-card-bottom'>
 								<Box className='user-progress-text'>
-									{listOkrResult?.keyCount && listOkrResult?.keyCount > 0 ? (
+									{keyCount && keyCount > 0 ? (
 										listOkrResult?.isDeltaVisible &&
 										(deltaScoreData?.lastSevenDaysProgress > 0 ? (
 											<Typography variant='body2' className='progress-started' onClick={handleProgressOpen}>

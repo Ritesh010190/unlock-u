@@ -20,6 +20,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		roleDescription: '',
 		isActive: true,
 	});
+	const [addAnother, setAddAnother] = useState<boolean>(false);
 	const [openUserDrawer, setOpenUserDrawer] = useState<boolean>(false);
 	const [formError, setFormError] = useState<any>({});
 	const [userList, setUserList] = useState<any>([]);
@@ -37,16 +38,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 
 	useEffect(() => {
 		return () => {
-			setSelectedRoleTab(0);
-			setUserList([]);
-			setEmployeeList([]);
-			setSelectedUserList([]);
-			setAssignedUser([]);
-			setRoleData({
-				roleName: '',
-				roleDescription: '',
-				isActive: true,
-			});
+			resetForm();
 		};
 	}, []);
 
@@ -88,10 +80,27 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		}
 	};
 
-	const showApiMsgs = (msg: any, variant: any) => {
+	const showApiMsgs = (msg: string, variant: any) => {
 		enqueueSnackbar(msg, {
 			variant: variant,
 			autoHideDuration: 5000,
+		});
+	};
+
+	/**
+	 * Reset add new form
+	 */
+
+	const resetForm = () => {
+		setSelectedRoleTab(0);
+		setUserList([]);
+		setEmployeeList([]);
+		setSelectedUserList([]);
+		setAssignedUser([]);
+		setRoleData({
+			roleName: '',
+			roleDescription: '',
+			isActive: true,
 		});
 	};
 
@@ -109,7 +118,13 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 			setFormError({});
 			setLoader(false);
 			showApiMsgs(response?.data?.messageList?.messageSuccess, 'success');
-			handleMenuClick();
+			if (addAnother) {
+				resetForm();
+			} else {
+				handleMenuClick();
+			}
+		} else {
+			showApiMsgs(response?.data?.messageList?.messageSuccess, 'error');
 		}
 	};
 
@@ -238,12 +253,17 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 
 	/**
 	 * Handle when user click on any records
-	 *
 	 * @param selectedOptions Array
 	 */
 	const onSelectEmployee = (selectedOptions: any, actionMeta: any) => {
 		setUserFormEdited(true);
-		setEmployeeList(selectedOptions);
+		let filterByEmp = userList.filter((user: any) => {
+			return !selectedOptions.some((item: any) => item.employeeId === user.employeeId);
+		});
+		let mergeList = [...selectedOptions, ...selectedUserList];
+		setSelectedUserList(mergeList);
+		setUserList(filterByEmp);
+		setEmployeeList([]);
 	};
 
 	/**
@@ -313,6 +333,10 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		}
 	};
 
+	const handleAddAnother = () => {
+		setAddAnother(!addAnother);
+	};
+
 	return (
 		<Fragment>
 			<MainDrawer
@@ -341,12 +365,14 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 				handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
 				handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
 				handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
+				showAddAnother={true}
+				addAnother={addAnother}
+				handleAddAnother={handleAddAnother}
 			/>
 
 			<MainDrawer
 				open={openUserDrawer}
 				transitionDuration={{ enter: 500, exit: 1000 }}
-				// headerTitle={t('addUserLabel')}
 				children={
 					<Box className='drawer-inner-content'>
 						<AddUserDrawer
