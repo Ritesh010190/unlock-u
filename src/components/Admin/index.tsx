@@ -4,7 +4,7 @@ import { AdminTabPanel } from './AdminListingTabs';
 import Organizations from './Organizations';
 import { SubHeader } from './SubHeader';
 import Users from './Users';
-import RolesnPermisson from './AddRolePermission/RolePermission';
+import { RolesPermissionList } from './AddRolePermission';
 
 export const Admin: React.FC<any> = (props: any) => {
 	const [tabSelected, setTabSelected] = useState<Number>(0);
@@ -31,8 +31,9 @@ export const Admin: React.FC<any> = (props: any) => {
 					<Users {...props} tabSelected={tabSelected} />
 				</AdminTabPanel>
 				<AdminTabPanel value={tabSelected} index={1}>
-					<RolesnPermisson
+					<RolesPermissionList
 						{...props}
+						tabSelected={tabSelected}
 						openRolePermissionDrawer={openRolePermissionDrawer}
 						handleMenuClick={handleMenuClick}
 					/>

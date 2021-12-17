@@ -7,6 +7,7 @@ import {
 	changeRoleStatusAPI,
 	changeRolePermissionAPI,
 	addRolesPermissionAPI,
+	getRolesAndPermissionAPI,
 } from '../services/RolesService';
 import { showLoader } from './common';
 
@@ -151,5 +152,13 @@ export const updateStatus = () => ({
 export const addRolePermission = (data) => {
 	return () => {
 		return addRolesPermissionAPI(data);
+	};
+};
+
+/** action for add role and permission */
+
+export const getRolesAndPermission = (data) => {
+	return () => {
+		return getRolesAndPermissionAPI(data);
 	};
 };

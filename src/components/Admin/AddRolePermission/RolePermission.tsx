@@ -29,7 +29,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	const [originalList, setOriginalList] = useState<any>([]);
 	const { t } = useTranslation();
 	const [modalOpen, setModalOpen] = useState(false);
-	const [tabSelected, setTabSelected] = useState<any>(0);
+	const [selectedRoleTab, setSelectedRoleTab] = useState<any>(0);
 	// const [formEdited, setFormEdited] = useState<boolean>(false);
 	const { enqueueSnackbar } = useSnackbar();
 	const [sortOrder, setSortOrder] = useState<any>('asc');
@@ -37,7 +37,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	/** handle unmount */
 	useEffect(() => {
 		return () => {
-			setTabSelected(0);
+			setSelectedRoleTab(0);
 			setUserList([]);
 			setEmployeeList([]);
 			setSelectedUserList([]);
@@ -264,7 +264,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	 */
 	const handleTabChange = (event: React.ChangeEvent<HTMLInputElement>, newValue: Number) => {
 		event.preventDefault();
-		setTabSelected(newValue);
+		setSelectedRoleTab(newValue);
 	};
 
 	/**
@@ -297,6 +297,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 				children={
 					<Box className='drawer-inner-content'>
 						<RolePermissionDrawerForm
+							{...props}
 							handleChangeValue={handleChangeValue}
 							handleDescription={handleDescription}
 							roleData={roleData}
@@ -304,10 +305,9 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 							handleAssignModal={handleAssignModal}
 							trimValueOnBlur={trimValueOnBlur}
 							t={t}
-							tabSelected={tabSelected}
+							selectedRoleTab={selectedRoleTab}
 							assignedUser={assignedUser}
 							handleTabChange={handleTabChange}
-							{...props}
 						/>
 					</Box>
 				}
