@@ -88,7 +88,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		}
 	};
 
-	const showApiMsgs = (msg: any, variant: any) => {
+	const showApiMsgs = (msg: string, variant: any) => {
 		enqueueSnackbar(msg, {
 			variant: variant,
 			autoHideDuration: 5000,
@@ -110,6 +110,8 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 			setLoader(false);
 			showApiMsgs(response?.data?.messageList?.messageSuccess, 'success');
 			handleMenuClick();
+		} else {
+			showApiMsgs(response?.data?.messageList?.messageSuccess, 'error');
 		}
 	};
 
@@ -238,7 +240,6 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 
 	/**
 	 * Handle when user click on any records
-	 *
 	 * @param selectedOptions Array
 	 */
 	const onSelectEmployee = (selectedOptions: any, actionMeta: any) => {

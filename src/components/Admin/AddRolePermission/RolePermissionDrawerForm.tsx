@@ -1,5 +1,5 @@
 import { Box, Collapse, Switch, TextField, Typography, Tabs, Tab, Grid } from '@material-ui/core';
-import React, { useState } from 'react';
+import React, { useState, Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
 import { OKRCKEditor } from '../../Common/OKRCKEditor';
 import { Button } from '@material-ui/core';
@@ -8,8 +8,6 @@ import { AddIconSvg, AddRoleIcon } from '../svg/CommonSvgIcon';
 import { UserAvatarGroup } from '../CommonComponent/UserAvatarGroup';
 import SfEditor from '../CommonComponent/SfEditor/SfEditor';
 import { AddStatusIcon, RoleIcon } from '../svg/formElementIcons';
-
-interface RolePermissionFormProps {}
 
 const mystyle = {
 	color: 'red',
@@ -38,10 +36,10 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 
 	const handleDescriptionToggle = () => {
 		setCollapse(!collape);
-	} 
+	};
 
 	return (
-		<>
+		<Fragment>
 			<Tabs
 				className='admin-tabs drawer-tabs'
 				value={selectedRoleTab}
@@ -136,7 +134,7 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 					)}
 				</form>
 			</Box>
-		</>
+		</Fragment>
 	);
 };
 
