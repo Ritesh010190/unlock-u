@@ -8,6 +8,7 @@ import {
 	UPDATE_ROLES_PERMISSION,
 	ADD_ROLES_PERMISSION,
 	ADMIN_ROLES_AND_PERMISSION,
+	GET_ROLES,
 } from '../config/api-url';
 
 export const getRolesListApi = (data) => getRequest(`${LIST_ROLES}?${data}`, data);
@@ -17,4 +18,5 @@ export const assignRolesAPI = (data) => postRequest(`${ASSIGN_ROLES}`, data);
 export const changeRoleStatusAPI = (data) => putRequest(`${UPDATE_ROLES_STATUS}?${data}`, data);
 export const changeRolePermissionAPI = (data) => putRequest(`${UPDATE_ROLES_PERMISSION}?${data}`, data);
 export const addRolesPermissionAPI = (data) => postRequest(`${ADD_ROLES_PERMISSION}`, data);
-export const getRolesAndPermissionAPI = (data) => getRequest(`${ADMIN_ROLES_AND_PERMISSION}?${data}`, data);
+export const getRolesAndPermissionAPI = (data) => getRequest(`${ADMIN_ROLES_AND_PERMISSION}`, data);
+export const getRolesAPI = (data) => getRequest(`${GET_ROLES}`, data);
