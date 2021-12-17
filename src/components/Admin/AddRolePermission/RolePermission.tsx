@@ -45,7 +45,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 			setRoleData({
 				...roleData,
 				isActive: true,
-			})
+			});
 		}
 	}, [assignedUser]);
 

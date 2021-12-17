@@ -45,9 +45,7 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 				aria-label='Admin Tabs'
 			>
 				<Tab label={t('roleDetail')} value={0} {...a11yProps(0)} />
-				{assignedUser.length > 0 &&
-					<Tab disabled label={t('manageUser')} value={1} {...a11yProps(1)} />
-				}
+				{assignedUser.length > 0 && <Tab disabled label={t('manageUser')} value={1} {...a11yProps(1)} />}
 			</Tabs>
 			<Box className='drawer-tabs-panel'>
 				<form className='drawer-form-fields' noValidate autoComplete='off'>
