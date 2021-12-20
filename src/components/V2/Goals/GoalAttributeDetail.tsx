@@ -347,7 +347,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			ownerImagePath: loggedInUserDetail.imagePath,
 			ownerEmployeeCode: loggedInUserDetail.employeeCode,
 		});
-		await setSelectedTeams([]);
+		setSelectedTeams([]);
 	};
 
 	useEffect(() => {
@@ -975,7 +975,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			if (modalProps.callReset === true) {
 				await resetCon();
 			}
-			await setSelectedTeams(modalProps.data);
+			setSelectedTeams(modalProps.data);
 		} else if (modalProps.type === 'coach') {
 			if (goalsAttribute.goalObjectiveId) {
 				const apiRes = await props.resetObjective(
@@ -1007,7 +1007,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				ownerImagePath: loggedInUserDetail.imagePath,
 				ownerEmployeeCode: loggedInUserDetail.employeeCode,
 			});
-			await setSelectedTeams([]);
+			setSelectedTeams([]);
 		} else {
 			setIsSaveDisabled(false);
 			if (modalProps.data) {
@@ -1046,7 +1046,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					await resetCon();
 				}
 				setShowChips(false);
-				await setSelectedTeams([]);
+				setSelectedTeams([]);
 			} else {
 				if (goalsAttribute.goalObjectiveId) {
 					const apiRes = await props.resetObjective(
