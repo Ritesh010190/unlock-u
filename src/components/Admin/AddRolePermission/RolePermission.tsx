@@ -136,7 +136,10 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 				handleMenuClick();
 			}
 		} else {
-			showApiMsgs(response?.data?.messageList?.messageSuccess, 'error');
+			if (response?.data?.messageList?.roleName) {
+				setFormError({ ...formError, roleName: response?.data?.messageList?.roleName });
+				setLoader(false);
+			}
 		}
 	};
 
