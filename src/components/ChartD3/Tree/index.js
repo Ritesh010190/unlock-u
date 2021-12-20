@@ -376,7 +376,7 @@ class Tree extends React.Component {
 								// eslint-disable-next-line react/no-direct-mutation-state
 								this.state.d3.translate = { x: translate[0], y: translate[1] };
 								root.attr('transform', `translate(${event.translate}) scale(${event.scale})`);
-								this.bindZoomListener(this.props);
+								//this.bindZoomListener(this.props); // commented to stop loop calling bindZoomListener
 							})
 							.translate(translate)
 							.scale(scale).event
