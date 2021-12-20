@@ -874,5 +874,6 @@
 	"SearchText1":"You can Add Multiple Users to this Role",
 	"SearchText2":"Add users to work together",
 	"adduserInfoText": "HR Admin role will be applied to the users.",
-	"addAnotherLabel": "Add Another"
+	"addAnotherLabel": "Add Another",
+	"msgStatus": "Role cannot be deactivated while there are users in it"
 }

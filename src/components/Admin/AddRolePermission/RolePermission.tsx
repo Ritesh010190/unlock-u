@@ -35,7 +35,21 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	// const [formEdited, setFormEdited] = useState<boolean>(false);
 	const { enqueueSnackbar } = useSnackbar();
 	const [sortOrder, setSortOrder] = useState<any>('asc');
+	const [currentSort, setCurrentSort] = useState<any>('');
 	const [userFormEdited, setUserFormEdited] = useState<boolean>(false);
+
+	/**
+	 * auto true if user assigned
+	 */
+
+	useEffect(() => {
+		if (assignedUser && assignedUser.length) {
+			setRoleData({
+				...roleData,
+				isActive: true,
+			});
+		}
+	}, [assignedUser]);
 
 	useEffect(() => {
 		return () => {
@@ -54,10 +68,6 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		if (formData.roleName === '') {
 			isValidated = false;
 			errorData.roleName = t('roleNameRequired');
-		}
-		if (formData.roleDescription === '') {
-			isValidated = false;
-			errorData.roleDescription = t('roleDescriptionRequired');
 		}
 		setFormError(errorData);
 		return isValidated;
@@ -174,7 +184,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	const handleAddUserDrawerClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
 		if (type === 'save') {
 			// setFormEdited(true);
-			setAssignedUser(selectedUserList);
+			setAssignedUser([...assignedUser, ...selectedUserList]);
 			setOpenUserDrawer(!openUserDrawer);
 		} else if (type === 'close') {
 			if (userFormEdited) {
@@ -246,9 +256,8 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 			setOriginalList(updatedList);
 			setUserList(updatedList);
 		}
-		if (openUserDrawer) {
-			setSelectedUserList(assignedUser);
-		} else {
+		if (!openUserDrawer) {
+			// setSelectedUserList(assignedUser);
 			setSelectedUserList([]);
 		}
 	}, [props.allUsers, openUserDrawer]);
@@ -259,13 +268,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	 */
 	const onSelectEmployee = (selectedOptions: any, actionMeta: any) => {
 		setUserFormEdited(true);
-		let filterByEmp = userList.filter((user: any) => {
-			return !selectedOptions.some((item: any) => item.employeeId === user.employeeId);
-		});
-		let mergeList = [...selectedOptions, ...selectedUserList];
-		setSelectedUserList(mergeList);
-		setUserList(filterByEmp);
-		setEmployeeList([]);
+		setEmployeeList(selectedOptions);
 	};
 
 	/**
@@ -322,6 +325,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	const handleSortData = (type: any) => {
 		let list = _.orderBy(selectedUserList, [(user: any) => user[type].toLowerCase()], sortOrder);
 		setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
+		setCurrentSort(type === 'label' ? 'label' : 'email');
 		setSelectedUserList(list);
 	};
 
@@ -335,6 +339,9 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		}
 	};
 
+	/**
+	 * Handle addanother checkbox
+	 */
 	const handleAddAnother = () => {
 		setAddAnother(!addAnother);
 	};
@@ -388,12 +395,13 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 							handleSortData={handleSortData}
 							sortOrder={sortOrder}
 							customFilter={customFilter}
+							currentSort={currentSort}
 						/>
 					</Box>
 				}
-				saveButtonText={'Add'}
+				saveButtonText={t('saveBtn')}
 				rightCloseBtn={true}
-				isSaveButtonDisabled={!selectedUserList.length}
+				isSaveButtonDisabled={false}
 				drawerClassName={'main-drawer-panel main-drawer-subpanel'}
 				handleDrawerClose={(event: any) => handleAddUserDrawerClose(event, 'close')}
 				handleSaveClick={(event: any) => handleAddUserDrawerClose(event, 'save')}
