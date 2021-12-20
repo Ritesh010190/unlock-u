@@ -18,6 +18,9 @@
 	.css-1s2u09g-control,
 	.css-1pahdxg-control {
 		min-height: 52px;
+		max-height: 90px;
+		overflow-y: auto;
+		@include custom-scrollbar;
 		@include border-radius(6px);
 		// max-height: 6em;
 		.css-319lph-ValueContainer {
@@ -41,7 +44,7 @@
 	}
 	.css-26l3qy-menu {
 		@include box-shadow(2px 2px 10px $primaryColor2Light1);
-		div[class*='MenuList'] {
+		> div {
 			@include custom-scrollbar;
 
 			div[class*='option'] {
@@ -133,11 +136,13 @@
 					padding: 0px;
 					&.user-col1 {
 						width: 49%;
+						align-items: flex-start;
 					}
 					&.user-col2 {
 						width: 50%;
 						position: relative;
 						padding-left: 1.25em;
+						align-items: flex-start;
 						.MuiTypography-h4 {
 							padding-right: 1em;
 							white-space: normal;
@@ -148,6 +153,7 @@
 						width: 30px;
 						height: 30px;
 						margin-right: 0.9375em;
+						margin-top: 6px;
 						img {
 							@include border-radius(50%);
 						}
