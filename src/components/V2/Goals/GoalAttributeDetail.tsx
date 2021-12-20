@@ -1021,7 +1021,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							2
 					);
 				}
-				await setCurrentGoalId(2);
+				setCurrentGoalId(2);
 				objectiveDetail.teamOkrRequests = [];
 				objectiveDetail.teamId = 0;
 				objectiveDetail.teamName = '';
