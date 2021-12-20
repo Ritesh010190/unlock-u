@@ -30,7 +30,9 @@ export default function UserNavigation(props) {
 		<MenuList>
 			<MenuItem
 				className={`home ${currentRoute === HOME ? 'active' : ''}`}
-				onClick={(e) => updateCurrentRoute(e, HOME)}
+				onClick={(e) => {
+					props.switchUser(e, 'user', HOME);
+				}}
 			>
 				<Link>{t('home')}</Link>
 			</MenuItem>

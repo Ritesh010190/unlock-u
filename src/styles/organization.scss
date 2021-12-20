@@ -10,8 +10,8 @@
 		}
 	}
 	.navbar {
-		padding-bottom: 1em;
-		padding-top: 1em;
+		padding-bottom: 1em !important;
+		padding-top: 1em !important;
 		.global-header {
 			min-height: auto;
 			align-items: center;
@@ -21,9 +21,9 @@
 		position: relative;
 		justify-content: flex-end;
 		.fit-screen-action {
-			margin: 0px;
+			margin: 0px -36px 0 0;
 			position: absolute;
-			right: 12px;
+			right: 3%;
 			top: -55px;
 		}
 	}
