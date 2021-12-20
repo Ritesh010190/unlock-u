@@ -214,7 +214,7 @@ export default class RelaxedMap extends SampleBase {
 		let nodes = diagramLayoutHelper.GetJsonNodes(diagramInstance);
 		for (let i = 0; i < nodes.length; i++) {
 			let n = nodes[i];
-			updateSizeOnTabSwitch(n, diagramInstance);
+			updateSizeOnTabSwitch(n);
 			let nodeSetState = setStateList.pop();
 			if (nodeSetState) {
 				nodeSetState(nextProps.tabFilter);
