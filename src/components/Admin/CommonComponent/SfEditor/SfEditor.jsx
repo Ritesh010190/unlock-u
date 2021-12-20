@@ -17,9 +17,9 @@ import { ButtonPropsModel, DialogComponent } from '@syncfusion/ej2-react-popups'
 import { Box } from '@material-ui/core';
 import { SampleBase } from './sample-base';
 
-import '../../../../../node_modules/@syncfusion/ej2-base/styles/material.css';
+//import '../../../../../node_modules/@syncfusion/ej2-base/styles/material.css';
 import '../../../../../node_modules/@syncfusion/ej2-icons/styles/material.css';
-import '../../../../../node_modules/@syncfusion/ej2-buttons/styles/material.css';
+//import '../../../../../node_modules/@syncfusion/ej2-buttons/styles/material.css';
 import '../../../../../node_modules/@syncfusion/ej2-splitbuttons/styles/material.css';
 import '../../../../../node_modules/@syncfusion/ej2-inputs/styles/material.css';
 import '../../../../../node_modules/@syncfusion/ej2-lists/styles/material.css';
