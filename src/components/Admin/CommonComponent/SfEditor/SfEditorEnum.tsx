@@ -11,7 +11,7 @@ export const toolbarDefaultSettings = {
 			tooltipText: 'Insert Emoticons',
 			template:
 				'<button class="e-tbar-btn e-btn" tabindex="-1" id="custom_tbar"  style="width:100%"><div class="e-tbar-btn-text" style="font-weight: 500;">&#128578;</div></button>',
-		}
+		},
 	],
 };
 export const smileys: { [key: string]: string }[] = [
