@@ -10,10 +10,11 @@ import { useSnackbar } from 'notistack';
 import _ from 'lodash';
 interface RolesnPermissonProps {
 	addRolePermission?: (event: any) => void;
+	fetchRolePermission?: (event: any) => void;
 }
 
 const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
-	const { addRolePermission, openRolePermissionDrawer, handleMenuClick } = props;
+	const { addRolePermission, openRolePermissionDrawer, handleMenuClick, fetchRolePermission } = props;
 	const [loader, setLoader] = useState(false);
 	const [roleData, setRoleData] = useState<any>({
 		roleName: '',
@@ -128,6 +129,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 			setFormError({});
 			setLoader(false);
 			showApiMsgs(response?.data?.messageList?.messageSuccess, 'success');
+			fetchRolePermission();
 			if (addAnother) {
 				resetForm();
 			} else {
