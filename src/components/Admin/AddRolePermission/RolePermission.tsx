@@ -37,7 +37,6 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	const [sortOrder, setSortOrder] = useState<any>('asc');
 	const [currentSort, setCurrentSort] = useState<any>('');
 	const [userFormEdited, setUserFormEdited] = useState<boolean>(false);
-	const [checkDuplicateRoleName, setCheckDuplicateRoleName] = useState<boolean>(false);
 
 	/**
 	 * auto true if user assigned
@@ -138,7 +137,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 			}
 		} else {
 			if (response?.data?.messageList?.roleName) {
-				setCheckDuplicateRoleName(true);
+				setFormError({ ...formError, roleName: response?.data?.messageList?.roleName });
 				setLoader(false);
 			}
 		}
@@ -162,10 +161,6 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 				...formError,
 				[name]: '',
 			});
-		}
-
-		if (name === 'roleName') {
-			setCheckDuplicateRoleName(false);
 		}
 	};
 
@@ -378,7 +373,6 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 							selectedRoleTab={selectedRoleTab}
 							assignedUser={assignedUser}
 							handleTabChange={handleTabChange}
-							checkDuplicateRoleName={checkDuplicateRoleName}
 						/>
 					</Box>
 				}

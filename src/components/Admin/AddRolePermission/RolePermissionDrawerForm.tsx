@@ -22,7 +22,6 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 		assignedUser,
 		selectedRoleTab,
 		handleTabChange,
-		checkDuplicateRoleName,
 	} = props;
 	const { t } = useTranslation();
 	const [collape, setCollapse] = useState<boolean>(true);
@@ -74,7 +73,6 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 									}}
 									InputProps={{ 'aria-label': 'Type Role Name', disableUnderline: true }}
 								/>
-								{checkDuplicateRoleName && 'show error'}
 							</Box>
 
 							<Box className='drawer-input-field'>
