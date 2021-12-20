@@ -45,7 +45,9 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 						{rolesList.map((item: any, index: any) => (
 							<List key={index} className='role-permission-data disp-flex' component='ul'>
 								<ListItem className='user-col1  role-box'>{item.roleName}</ListItem>
-								<ListItem className='user-col2 role-box'>{item.roleDescription}</ListItem>
+								<ListItem className='user-col2 role-box'>
+									<Box dangerouslySetInnerHTML={{ __html: item.roleDescription }}></Box>
+								</ListItem>
 								<ListItem className='user-col1  role-box'>{item.totalAssignedEmployees}</ListItem>
 								<ListItem className='user-col2 role-box'>{item.isActive === true ? 'Active' : 'Inactive'}</ListItem>
 							</List>
