@@ -40,7 +40,7 @@ const AddUserDrawer: React.FC<any> = (props) => {
 				<Box className='users-select-fields'>
 					<FormControl variant='outlined'>
 						<MultiSelect
-							key={1}
+							key={'employeeSelect'}
 							{...props}
 							employeeList={employeeList}
 							userList={userList}

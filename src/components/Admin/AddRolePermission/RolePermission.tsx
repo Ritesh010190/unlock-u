@@ -186,6 +186,9 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 			// setFormEdited(true);
 			setAssignedUser([...assignedUser, ...selectedUserList]);
 			setOpenUserDrawer(!openUserDrawer);
+			if (selectedUserList.length) {
+				showApiMsgs(t('wellDoneMsg', { numberOfUser: selectedUserList.length }), 'success');
+			}
 		} else if (type === 'close') {
 			if (userFormEdited) {
 				setModalOpen(true);
@@ -401,7 +404,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 				}
 				saveButtonText={t('saveBtn')}
 				rightCloseBtn={true}
-				isSaveButtonDisabled={false}
+				isSaveButtonDisabled={!selectedUserList.length}
 				drawerClassName={'main-drawer-panel main-drawer-subpanel'}
 				handleDrawerClose={(event: any) => handleAddUserDrawerClose(event, 'close')}
 				handleSaveClick={(event: any) => handleAddUserDrawerClose(event, 'save')}
