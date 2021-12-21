@@ -49,7 +49,9 @@ export default class SfEditor extends SampleBase {
 		this.dialogCtn = this.tabObj.element;
 		this.dialogCtn.onclick = (e) => {
 			let activeEle = e.target;
-			this.onInsert(activeEle);
+			if (activeEle.classList.contains('char_block')) {
+				this.onInsert(activeEle);
+			}
 		};
 	}
 	onInsert(activeEle) {
@@ -58,7 +60,6 @@ export default class SfEditor extends SampleBase {
 				this.rteObj.formatter.saveData();
 			}
 			this.saveSelection.restore();
-			console.log(activeEle);
 			this.rteObj.executeCommand('insertText', activeEle.textContent);
 			this.rteObj.formatter.saveData();
 			this.rteObj.formatter.enableUndo(this.rteObj);
