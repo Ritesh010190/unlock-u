@@ -2,7 +2,7 @@ import * as React from 'react';
 import Select from 'react-select';
 
 export const MultiSelect: React.FC<any> = (props) => {
-	const { userList, employeeList, customFilter, t, key } = props;
+	const { userList, employeeList, customFilter, t, key, onSelectEmployee } = props;
 
 	const formatOptionLabel = ({ value, label, emailId }: any) => (
 		<div>
@@ -20,7 +20,7 @@ export const MultiSelect: React.FC<any> = (props) => {
 			value={employeeList}
 			formatOptionLabel={formatOptionLabel}
 			placeholder={t('selectFromList')}
-			onChange={props.onSelectEmployee}
+			onChange={onSelectEmployee}
 			filterOption={customFilter}
 			noOptionsMessage={() => t('userNotFound')}
 		/>

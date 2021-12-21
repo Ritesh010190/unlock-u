@@ -1,11 +1,9 @@
 import * as React from 'react';
 import { Box, Typography, FormControl, Tabs, Tab, List, ListItem, Avatar } from '@material-ui/core';
-import Select from 'react-select';
 import { CrossIcon, SortingIcon } from '../svg/CommonSvgIcon';
 import { OKRButton } from '../../Common/OKRButton';
 import { NoRecord } from '../CommonComponent/NoRecord';
 import '../styles/userListing.scss';
-// import { InformationMessage } from '../CommonComponent/InformationMessage';
 import LinearLoader from '../../Common/Loader';
 import { getUserName } from '../../../config/utils';
 import { MultiSelect } from '../CommonComponent/MultiSelect';
@@ -44,7 +42,7 @@ const AddUserDrawer: React.FC<any> = (props) => {
 							{...props}
 							employeeList={employeeList}
 							userList={userList}
-							onSelectEmployee={props.onSelectEmployee}
+							onSelectEmployee={onSelectEmployee}
 							customFilter={customFilter}
 						/>
 					</FormControl>
