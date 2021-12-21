@@ -13,7 +13,7 @@ interface RolesnPermissonProps {
 	fetchRolePermission?: (event: any) => void;
 }
 
-const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
+const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	const { addRolePermission, openRolePermissionDrawer, handleMenuClick, fetchRolePermission } = props;
 	const [loader, setLoader] = useState(false);
 	const [roleData, setRoleData] = useState<any>({
@@ -130,9 +130,8 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 			setLoader(false);
 			showApiMsgs(response?.data?.messageList?.messageSuccess, 'success');
 			fetchRolePermission();
-			if (addAnother) {
-				resetForm();
-			} else {
+			resetForm();
+			if (!addAnother) {
 				handleMenuClick();
 			}
 		} else {
@@ -427,4 +426,4 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	);
 };
 
-export default RolesnPermisson;
+export default RolesAndPermisson;
