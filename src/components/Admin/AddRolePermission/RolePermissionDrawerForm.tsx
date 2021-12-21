@@ -1,15 +1,12 @@
 import { Box, Collapse, Switch, TextField, Typography, Tabs, Tab, Grid, Tooltip } from '@material-ui/core';
 import React, { useState, Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
-import { OKRCKEditor } from '../../Common/OKRCKEditor';
 import { Button } from '@material-ui/core';
 import '../styles/formElements.scss';
 import { AddIconSvg, DashIcon } from '../svg/CommonSvgIcon';
 import { UserAvatarGroup } from '../CommonComponent/UserAvatarGroup';
 import SfEditor from '../CommonComponent/SfEditor/SfEditor';
-import { AddStatusIcon, RoleIcon } from '../svg/formElementIcons';
-
-interface RolePermissionFormProps {}
+import { AddStatusIcon, ErrorIcon, RoleIcon } from '../svg/formElementIcons';
 
 const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 	const {
@@ -65,13 +62,21 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 									error={formError?.roleName}
 									value={roleData.roleName}
 									name='roleName'
-									helperText={formError?.roleName}
+									helperText={
+										formError?.roleName && (
+											<>
+												<ErrorIcon />
+
+												{formError?.roleName}
+											</>
+										)
+									}
 									onChange={handleChangeValue}
 									onBlur={trimValueOnBlur}
 									InputLabelProps={{
 										shrink: true,
 									}}
-									InputProps={{ 'aria-label': 'Type Role Name', disableUnderline: true }}
+									InputProps={{ 'aria-label': t('rolePlaceholder'), disableUnderline: true }}
 								/>
 							</Box>
 
@@ -127,7 +132,7 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 							</Box>
 							<Box className='note-text'>
 								<Typography variant='subtitle1'>
-									<strong>Note:</strong> {t('emailNotify')}
+									<strong>{t('note')}</strong> {t('emailNotify')}
 								</Typography>
 							</Box>
 						</>

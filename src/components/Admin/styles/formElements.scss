@@ -78,12 +78,15 @@ body.admin-body-class {
 			position: absolute;
 			left: calc(100% + 10px);
 			top: 2.7em;
-			width: 165px;
+			width: 185px;
 			padding: 0.417em 1em;
 			margin: 0;
+			color: $otherColor11;
+			font-weight: $fontBold;
 			background: $otherColor13;
 			border: 1px solid $otherColor12;
 			@include border-radius(6px);
+			@include box-shadow(0px 10px 25px $primaryColor2Light2);
 			&:before {
 				content: '';
 				z-index: 1;
@@ -94,7 +97,7 @@ body.admin-body-class {
 				height: 0;
 				border-top: 5px solid transparent;
 				border-bottom: 5px solid transparent;
-				border-right: 7px solid $otherColor13;
+				border-right: 10px solid $otherColor13;
 			}
 			&:after {
 				content: '';
@@ -105,7 +108,16 @@ body.admin-body-class {
 				height: 0;
 				border-top: 6px solid transparent;
 				border-bottom: 6px solid transparent;
-				border-right: 9px solid $otherColor12;
+				border-right: 12px solid $otherColor12;
+			}
+			svg{
+				width: 1em;
+				height: 1em;
+				margin-right: 0.5em;
+				vertical-align: middle;
+				path{
+					fill: $otherColor11;
+				}
 			}
 		}
 	}
