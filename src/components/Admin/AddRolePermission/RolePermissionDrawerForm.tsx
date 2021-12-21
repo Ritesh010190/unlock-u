@@ -66,10 +66,13 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 									value={roleData.roleName}
 									name='roleName'
 									helperText={
-										<>
-											{formError?.roleName ? <ErrorIcon /> : ''}
-											{formError?.roleName}
-										</>
+										formError?.roleName && (
+											<>
+												<ErrorIcon />
+
+												{formError?.roleName}
+											</>
+										)
 									}
 									onChange={handleChangeValue}
 									onBlur={trimValueOnBlur}
