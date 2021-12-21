@@ -6,7 +6,7 @@ import '../styles/formElements.scss';
 import { AddIconSvg, DashIcon } from '../svg/CommonSvgIcon';
 import { UserAvatarGroup } from '../CommonComponent/UserAvatarGroup';
 import SfEditor from '../CommonComponent/SfEditor/SfEditor';
-import { AddStatusIcon, RoleIcon } from '../svg/formElementIcons';
+import { AddStatusIcon, ErrorIcon, RoleIcon } from '../svg/formElementIcons';
 
 const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 	const {
@@ -19,7 +19,6 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 		assignedUser,
 		selectedRoleTab,
 		handleTabChange,
-		checkDuplicateRoleName,
 	} = props;
 	const { t } = useTranslation();
 	const [collape, setCollapse] = useState<boolean>(true);
@@ -63,15 +62,22 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 									error={formError?.roleName}
 									value={roleData.roleName}
 									name='roleName'
-									helperText={formError?.roleName}
+									helperText={
+										formError?.roleName && (
+											<>
+												<ErrorIcon />
+
+												{formError?.roleName}
+											</>
+										)
+									}
 									onChange={handleChangeValue}
 									onBlur={trimValueOnBlur}
 									InputLabelProps={{
 										shrink: true,
 									}}
-									InputProps={{ 'aria-label': 'Type Role Name', disableUnderline: true }}
+									InputProps={{ 'aria-label': t('rolePlaceholder'), disableUnderline: true }}
 								/>
-								{checkDuplicateRoleName && 'show error'}
 							</Box>
 
 							<Box className='drawer-input-field'>
