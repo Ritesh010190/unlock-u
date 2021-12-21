@@ -11,7 +11,7 @@ import {
 } from '@syncfusion/ej2-react-richtexteditor';
 import { toolbarDefaultSettings, smileys, animals } from './SfEditorEnum';
 import { TabComponent, TabItemDirective, TabItemsDirective } from '@syncfusion/ej2-react-navigations';
-import {  DialogComponent } from '@syncfusion/ej2-react-popups';
+import { DialogComponent } from '@syncfusion/ej2-react-popups';
 import { SampleBase } from './sample-base';
 import '../../../../../node_modules/@syncfusion/ej2-icons/styles/material.css';
 import '../../../../../node_modules/@syncfusion/ej2-splitbuttons/styles/material.css';
@@ -49,7 +49,6 @@ export default class SfEditor extends SampleBase {
 		this.dialogCtn = this.tabObj.element;
 		this.dialogCtn.onclick = (e) => {
 			let activeEle = e.target;
-			console.log('activeEle',activeEle)
 			this.onInsert(activeEle);
 		};
 	}
