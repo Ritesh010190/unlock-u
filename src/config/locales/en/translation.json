@@ -877,5 +877,6 @@
 	"addAnotherLabel": "Add Another",
 	"msgStatus": "Role cannot be deactivated while there are users in it",
 	"userNotFound": "User Not Found",
-	"wellDoneMsg": "Well Done! {{numberOfUser}} Users Added"
+	"wellDoneMsg": "Well Done! {{numberOfUser}} User(s) Added",
+	"note": "Note:"
 }

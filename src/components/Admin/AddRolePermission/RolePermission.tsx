@@ -195,6 +195,7 @@ const RolesnPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 			setAssignedUser([...assignedUser, ...selectedUserList]);
 			setOpenUserDrawer(!openUserDrawer);
 			if (selectedUserList.length) {
+				setUserFormEdited(false);
 				showApiMsgs(t('wellDoneMsg', { numberOfUser: selectedUserList.length }), 'success');
 			}
 		} else if (type === 'close') {
