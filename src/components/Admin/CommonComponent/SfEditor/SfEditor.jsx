@@ -3,23 +3,17 @@ import {
 	HtmlEditor,
 	Image,
 	Inject,
-	IToolbarItems,
 	Link,
 	NodeSelection,
 	QuickToolbar,
 	RichTextEditorComponent,
 	Toolbar,
-	ToolbarSettingsModel,
 } from '@syncfusion/ej2-react-richtexteditor';
 import { toolbarDefaultSettings, smileys, animals } from './SfEditorEnum';
 import { TabComponent, TabItemDirective, TabItemsDirective } from '@syncfusion/ej2-react-navigations';
-import { ButtonPropsModel, DialogComponent } from '@syncfusion/ej2-react-popups';
-import { Box } from '@material-ui/core';
+import {  DialogComponent } from '@syncfusion/ej2-react-popups';
 import { SampleBase } from './sample-base';
-
-//import '../../../../../node_modules/@syncfusion/ej2-base/styles/material.css';
 import '../../../../../node_modules/@syncfusion/ej2-icons/styles/material.css';
-//import '../../../../../node_modules/@syncfusion/ej2-buttons/styles/material.css';
 import '../../../../../node_modules/@syncfusion/ej2-splitbuttons/styles/material.css';
 import '../../../../../node_modules/@syncfusion/ej2-inputs/styles/material.css';
 import '../../../../../node_modules/@syncfusion/ej2-lists/styles/material.css';
@@ -31,10 +25,6 @@ export default class SfEditor extends SampleBase {
 	constructor(props) {
 		super(props);
 		this.selection = new NodeSelection();
-		this.dlgButtons = [
-			{ buttonModel: { content: 'Insert', isPrimary: true }, click: this.onInsert.bind(this) },
-			{ buttonModel: { content: 'Cancel' }, click: this.onCancel },
-		];
 		this.header = 'Insert Emoticons';
 		this.target = this.rteSectionEle;
 		this.height = 'auto';
@@ -58,23 +48,18 @@ export default class SfEditor extends SampleBase {
 	dialogCreate() {
 		this.dialogCtn = this.tabObj.element;
 		this.dialogCtn.onclick = (e) => {
-			let target = e.target;
-			let activeEle = this.dialogObj.element.querySelector('.char_block.e-active');
-			if (target.classList.contains('char_block')) {
-				target.classList.add('e-active');
-				if (activeEle) {
-					activeEle.classList.remove('e-active');
-				}
-			}
+			let activeEle = e.target;
+			console.log('activeEle',activeEle)
+			this.onInsert(activeEle);
 		};
 	}
-	onInsert() {
-		let activeEle = this.dialogObj.element.querySelector('.char_block.e-active');
+	onInsert(activeEle) {
 		if (activeEle) {
 			if (this.rteObj.formatter.getUndoRedoStack().length === 0) {
 				this.rteObj.formatter.saveData();
 			}
 			this.saveSelection.restore();
+			console.log(activeEle);
 			this.rteObj.executeCommand('insertText', activeEle.textContent);
 			this.rteObj.formatter.saveData();
 			this.rteObj.formatter.enableUndo(this.rteObj);
@@ -133,7 +118,6 @@ export default class SfEditor extends SampleBase {
 							placeholder={this.props.placeholder}
 							blur={(data) => {
 								this.props.handleEditorChange(data.event.target.innerHTML);
-								console.log('data', data.event.target.innerHTML);
 							}}
 						>
 							<Inject services={[HtmlEditor, Toolbar, Link, Image, QuickToolbar]} />
@@ -143,7 +127,6 @@ export default class SfEditor extends SampleBase {
 							ref={(scope) => {
 								this.dialogObj = scope;
 							}}
-							buttons={this.dlgButtons}
 							overlayClick={this.dialogOverlay.bind(this)}
 							header={this.header}
 							visible={false}
