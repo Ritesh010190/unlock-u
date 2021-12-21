@@ -1305,7 +1305,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								)}
 							</Box>
 						)}
-						{nature !== 0 && (
+						{(nature !== 0 || loggedInUserDetail.isTeamLeader || isCoachAccess) && (
 							<Box className='assignment-type-div'>
 								{/* Creation flow and if its user okr */}
 								{(loggedInUserDetail.isTeamLeader || isCoachAccess) &&
