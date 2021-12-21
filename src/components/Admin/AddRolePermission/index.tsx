@@ -5,7 +5,7 @@ import { useSnackbar } from 'notistack';
 import _ from 'lodash';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { useTranslation } from 'react-i18next';
-import RolesnPermisson from './RolePermission';
+import RolesAndPermisson from './RolePermission';
 
 export const RolesPermissionList: React.FC<any> = (props) => {
 	const { tabSelected, openRolePermissionDrawer, handleMenuClick } = props;
@@ -56,7 +56,7 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 				</Box>
 			)}
 			{openRolePermissionDrawer && (
-				<RolesnPermisson
+				<RolesAndPermisson
 					{...props}
 					openRolePermissionDrawer={openRolePermissionDrawer}
 					handleMenuClick={handleMenuClick}
