@@ -20,7 +20,6 @@ import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from
 import { Fragment } from 'react';
 import AlertDialog from '../Common/Dialog';
 import { LOGIN_INITIATOR_URL } from '../../config/app-url';
-import { isModulePermission } from '../../config/utils';
 
 const TenureStepper = (props) => {
 	const { stepper, handleTenureList } = props || [];
@@ -341,14 +340,8 @@ export default function TenureNavigation(props) {
 		setLocalStorageItem('cycleEndDate', quarterData.endDate);
 		setLocalStorageItem('cycleStartDate', quarterData.startDate);
 
-		if (isModulePermission(1, 'MyGoal', 'View MyGoal')) {
-			history.push(MY_GOAL);
-			props.updateRoute(MY_GOAL);
-		} else {
-			history.push(HOME);
-			props.updateRoute(HOME);
-		}
-
+		history.push(HOME);
+		props.updateRoute(HOME);
 		props.handleToggle(2);
 	};
 
