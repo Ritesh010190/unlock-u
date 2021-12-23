@@ -1,5 +1,5 @@
+import React, { Fragment, useState } from 'react';
 import { Box } from '@material-ui/core';
-import React, { useState } from 'react';
 import { AdminTabPanel } from './AdminListingTabs';
 import Organizations from './Organizations';
 import { SubHeader } from './SubHeader';
@@ -24,13 +24,13 @@ export const Admin: React.FC<any> = (props: any) => {
 	};
 
 	return (
-		<div className='admin-area'>
+		<Fragment>
 			<SubHeader handleTabChange={handleTabChange} handleMenuClick={handleMenuClick} tabSelected={tabSelected} />
-			<Box className='admin-tabPanel'>
+			<Box className='page-content-wrapper'>
 				<AdminTabPanel value={tabSelected} index={0} className='admin-user-tab'>
 					<Users {...props} tabSelected={tabSelected} />
 				</AdminTabPanel>
-				<AdminTabPanel value={tabSelected} index={1}>
+				<AdminTabPanel value={tabSelected} index={1} className='admin-role-tab'>
 					<RolesPermissionList
 						{...props}
 						tabSelected={tabSelected}
@@ -42,6 +42,6 @@ export const Admin: React.FC<any> = (props: any) => {
 					<Organizations {...props} tabSelected={tabSelected} />
 				</AdminTabPanel>
 			</Box>
-		</div>
+		</Fragment>
 	);
 };

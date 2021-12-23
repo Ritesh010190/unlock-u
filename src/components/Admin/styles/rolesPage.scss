@@ -1,8 +1,7 @@
 @import '../styles/globalVariable.scss';
-.admin-tabPanel-inner {
-	padding: 0 3%;
-	.admin-tabPanel-head {
-		padding: 0px 0 20px;
+.admin-tabpanel-inner {
+	.admin-tabpanel-head {
+		padding: 0 0 1.5em;
 		.MuiTypography-h2 {
 			font-weight: $fontExtraBold;
 		}
