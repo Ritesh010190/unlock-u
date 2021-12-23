@@ -67,7 +67,7 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		let isValidated = true;
 		if (formData.roleName === '') {
 			isValidated = false;
-			errorData.roleName = t('roleNameRequired');
+			errorData.roleName = t('roleNameValidation');
 		}
 		setFormError(errorData);
 		return isValidated;

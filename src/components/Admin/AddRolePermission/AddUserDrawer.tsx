@@ -53,7 +53,7 @@ const AddUserDrawer: React.FC<any> = (props) => {
 						<OKRButton
 							disabled={!employeeList.length}
 							className='btn-secondary'
-							text={'Next'}
+							text={t('addBtn')}
 							handleClick={handleAddUserNextClick}
 						/>
 					</Box>
