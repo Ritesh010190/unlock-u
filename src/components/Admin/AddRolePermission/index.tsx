@@ -1,11 +1,17 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { Fragment, useState, useEffect } from 'react';
-import { List, ListItem, Box } from '@material-ui/core';
+import { List, ListItem, Box, Checkbox, Typography } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
 import _ from 'lodash';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { useTranslation } from 'react-i18next';
 import RolesAndPermisson from './RolePermission';
+import { Table } from '@material-ui/core';
+import { TableBody } from '@material-ui/core';
+import { TableCell } from '@material-ui/core';
+import { TableContainer } from '@material-ui/core';
+import { TableHead } from '@material-ui/core';
+import { TableRow } from '@material-ui/core';
 
 export const RolesPermissionList: React.FC<any> = (props) => {
 	const { tabSelected, openRolePermissionDrawer, handleMenuClick } = props;
@@ -25,36 +31,52 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 		}
 	};
 
+	const [permissonList, setPermissionList] = useState<any>([
+		{ id: 0, name: 'General' },
+		{ id: 1, name: 'Organisaton' },
+		{ id: 2, name: 'Role management' },
+		{ id: 3, name: 'Communication setting' },
+		{ id: 4, name: 'Account setting' },
+		{ id: 5, name: 'Report &amp; dashboard' }
+	]);
+
+	const handlePermissionChange = () => {
+
+	}
+
 	return (
 		<Fragment>
 			{rolesList && rolesList.length > 0 && (
 				<Box>
-					{/* <Box className='role-listing-head  role-box-head'>
-						<List component='ul'>
-							<ListItem className='user-col1  role-box'></ListItem>
-							<ListItem className='user-col2 role-box'>{rolesList.roleName}</ListItem>
-						</List>
-					</Box> */}
-					<Box className='role-listing-data'>
-						<List className='role-permission-head disp-flex' component='ul'>
-							<ListItem className='user-col1  role-box'>Name</ListItem>
-							<ListItem className='user-col2 role-box'>Description</ListItem>
-							<ListItem className='user-col1  role-box'>Assigned Employees</ListItem>
-							<ListItem className='user-col2 role-box'>Active</ListItem>
-						</List>
-						{rolesList.map((item: any, index: any) => (
-							<List key={index} className='role-permission-data disp-flex' component='ul'>
-								<ListItem className='user-col1  role-box'>{item.roleName}</ListItem>
-								<ListItem className='user-col2 role-box'>
-									<Box dangerouslySetInnerHTML={{ __html: item.roleDescription }}></Box>
-								</ListItem>
-								<ListItem className='user-col1  role-box'>{item.totalAssignedEmployees}</ListItem>
-								<ListItem className='user-col2 role-box'>{item.isActive === true ? 'Active' : 'Inactive'}</ListItem>
-							</List>
-						))}
-					</Box>
+					{rolesList && rolesList.length > 0 && (
+						<TableContainer>
+							<Table>
+								<TableHead>
+									<TableRow>
+										<TableCell align='center'></TableCell>
+										{rolesList.map((row: any, index: any) => (
+											<TableCell align='center' key={index}>{row.roleName}</TableCell>
+										))}
+									</TableRow>
+								</TableHead>
+								<TableBody>
+									{permissonList.map((list:any, index:any) => (
+										<TableRow key={index}>
+											<TableCell>{list.name}</TableCell>
+											{rolesList.map((permissions: any, index: any) => (
+												<TableCell align='center' key={index}>
+													<Checkbox onClick={handlePermissionChange} />
+												</TableCell>
+											))}
+										</TableRow>
+									))}
+								</TableBody>
+							</Table>
+						</TableContainer>
+					)}
 				</Box>
 			)}
+			
 			{openRolePermissionDrawer && (
 				<RolesAndPermisson
 					{...props}
