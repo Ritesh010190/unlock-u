@@ -318,9 +318,7 @@ export const OkrCard: React.FC<any> = (props) => {
 					setTeamsOKR(teamDetails);
 					setOriginalGoalList(setRecentData(originalTeamGoalList));
 
-					props.getTeamsOkrProgress(
-						`teamId=${teamId}&empId=${userDetail.employeeId}&cycle=${cycleId}&year=${year}`
-					);
+					props.getTeamsOkrProgress(`teamId=${teamId}&empId=${userDetail.employeeId}&cycle=${cycleId}&year=${year}`);
 
 					if (data && data?.status === Enums.STATUS_SUCCESS && data?.entity) {
 						setTeamsOKRDetails(setRecentData(data?.entity));
