@@ -90,7 +90,7 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 				<TeamsDashboard
 					{...props}
 					handleMenuAction={handleMenuAction}
-					// teamsOKRDetails={teamsOKRDetails}
+					teamsOKRData={teamsOKRDetails}
 					teamsOKRDetails={props.teamsOkrProgressData}
 					setAnchorEl={setAnchorEl}
 					setOpen={setOpen}
