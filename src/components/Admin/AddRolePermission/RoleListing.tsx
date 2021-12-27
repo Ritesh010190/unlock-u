@@ -88,7 +88,9 @@ export const RoleListing: React.FC<any> = (props) => {
 											<TableBody>
 												<TableRow>
 													<TableCell>
-														<Box className='cell-wrap'>Date</Box>
+														<Box className='cell-wrap'>
+															<Typography variant='body1'>Date</Typography>
+														</Box>
 													</TableCell>
 													<TableCell>
 														<Box className='cell-wrap'>
@@ -114,7 +116,9 @@ export const RoleListing: React.FC<any> = (props) => {
 
 												<TableRow>
 													<TableCell>
-														<Box className='cell-wrap'>date</Box>
+														<Box className='cell-wrap'>
+															<Typography variant='body1'>Date</Typography>
+														</Box>
 													</TableCell>
 													<TableCell>
 														<Box className='cell-wrap'>

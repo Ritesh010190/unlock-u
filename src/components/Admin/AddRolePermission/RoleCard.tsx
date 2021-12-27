@@ -1,10 +1,11 @@
 import React, { Fragment, useState } from 'react';
-import { Box, ListItem, ListItemAvatar, ListItemText, Tooltip, Typography } from '@material-ui/core';
+import { Avatar, Box, ListItem, ListItemAvatar, ListItemText, Tooltip, Typography } from '@material-ui/core';
 import '../styles/rolesPage.scss';
 import { OKRButton } from '../../Common/OKRButton';
-import { KababIcon, EditIcon, ManageUserIcon, CloneIcon, DeleteIcon } from '../svg/CommonSvgIcon';
+import { KababIcon, EditIcon, ManageUserIcon, CloneIcon, DeleteIcon, UserAvtarIcon } from '../svg/CommonSvgIcon';
 import { useTranslation } from 'react-i18next';
 import { PopperMenu } from '../CommonComponent/PopperMenu';
+import { AvatarGroup } from '@material-ui/lab';
 
 export const RoleCard: React.FC<any> = (props) => {
 	const [anchorEl, setAnchorEl] = useState(null);
@@ -29,7 +30,7 @@ export const RoleCard: React.FC<any> = (props) => {
 						</Tooltip>
 					</Typography>
 				</Box>
-				<Box className='role-head-right'>
+				<Box className={`role-head-right ${open ? 'active' : ''}`}>
 					<OKRButton icon={<EditIcon />} title={t('editDetailsTooltipText')} />
 					<OKRButton handleClick={handleClick} icon={<KababIcon />} />
 					<PopperMenu
@@ -63,7 +64,20 @@ export const RoleCard: React.FC<any> = (props) => {
 					></PopperMenu>
 				</Box>
 			</Box>
-			<Box className='role-content'></Box>
+			<Box className='role-content'>
+				<Box className='user-avatar-count'>
+					<AvatarGroup max={1}>
+						<Avatar alt='User Avtar'>
+							<UserAvtarIcon />
+						</Avatar>
+						<Avatar alt='Remy Sharp'>B</Avatar>
+					</AvatarGroup>
+				</Box>
+				<Box className='role-status'>
+					{/*className='inactive'*/}
+					<Typography variant='subtitle2'>Active</Typography>
+				</Box>
+			</Box>
 		</Box>
 	);
 };
