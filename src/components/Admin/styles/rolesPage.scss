@@ -16,36 +16,91 @@
 		border-spacing: 0;
 		.MuiTableHead-root {
 			.MuiTableCell-head {
+				@include border-radius(6px);
+				&.MuiTableCell-stickyHeader{
+					background: transparent;
+				}
 				.cell-wrap {
+					padding: 1.25em 1.25em 0.625em 1.25em;
+					margin-bottom: 0.5em;
 					flex-direction: column;
 					align-items: flex-start;
+					justify-content: flex-start;
+					@include border-radius(6px);
+					border-bottom: 1.4px solid $otherColor7;
+					.description-arrow {
+						background: url(../../../images/arrow-125.svg) no-repeat center 0;
+						cursor: pointer;
+						font-size: 0px;
+						width: 15px;
+						height: 15px;
+						display: inline-block;
+						margin-left: 5px;
+						svg {
+							transform: rotate(-145deg);
+							path {
+								fill: $primaryColor1;
+							}
+						}
+						.MuiTouchRipple-root {
+							display: none;
+						}
+					}
+				}
+				&:first-child {
+					.cell-wrap {
+						@include flex;
+						justify-content: flex-end;
+						padding: 0.5em 2em 0;
+						border: none;
+						text-transform: uppercase;
+						color: $secondaryColor1;
+						border-right: 1.4px solid $otherColor7;
+						background: transparent;
+					}
 				}
 			}
 		}
 		.MuiTableRow-hover {
 			transition: 0.3s;
 			&:hover {
-				background: none;
-				transform: translateY(-1px);
-				box-shadow: 0px 10px 5px rgba(41, 41, 41, 0.03);
+				// 	background: none;
+				// 	transform: translateY(-1px);
+				// 	box-shadow: 0px 10px 5px rgba(41, 41, 41, 0.03);
+				// 	.MuiTableCell-root {
+				// 		box-shadow: 0px 10px 5px rgba(41, 41, 41, 0.03);
+				// 		&::after {
+				// 			content: '';
+				// 			position: absolute;
+				// 			left: 0;
+				// 			width: 100%;
+				// 			box-shadow: 0px 10px 5px rgba(41, 41, 41, 0.03);
+				// 			bottom: 0;
+				// 		}
+				// 	}
+				transform: scale(1, 1);
+				-webkit-transform: scale(1, 1);
+				-moz-transform: scale(1, 1);
+				box-shadow: 2px 2px 10px $primaryColor2Light1;
+				-webkit-box-shadow: 2px 2px 10px $primaryColor2Light1;
+				-moz-box-shadow: 2px 2px 10px $primaryColor2Light1;
 				.MuiTableCell-root {
-					box-shadow: 0px 10px 5px rgba(41, 41, 41, 0.03);
-					&::after {
-						content: '';
-						position: absolute;
-						left: 0;
-						width: 100%;
-						box-shadow: 0px 10px 5px rgba(41, 41, 41, 0.03);
-						bottom: 0;
+					&:first-child {
+						transform: scale(1, 1);
+						-webkit-transform: scale(1, 1);
+						-moz-transform: scale(1, 1);
+						box-shadow: 2px 2px 10px $primaryColor2Light1;
+						-webkit-box-shadow: 2px 2px 10px $primaryColor2Light1;
+						-moz-box-shadow: 2px 2px 10px $primaryColor2Light1;
 					}
 				}
 			}
 			.MuiTableCell-root {
 				&:first-child {
-					border-radius: 6px 0px 0px 6px;
+					@include border-radius(6px 0px 0px 6px);
 					.cell-wrap {
-						border-left: 1.4px solid #cee3ff;
-						border-radius: 6px 0px 0px 6px;
+						border-left: 1.4px solid $otherColor7;
+						@include border-radius(6px 0px 0px 6px);
 						flex-direction: column;
 						align-items: flex-start;
 					}
@@ -56,7 +111,7 @@
 			.MuiTableCell-root {
 				.MuiTableRow-root {
 					.MuiTableCell-root {
-						background: #d5e7fd;
+						background: $otherColor6;
 						&:first-child {
 							.cell-wrap {
 								flex-direction: column;
@@ -74,20 +129,20 @@
 		position: sticky;
 	}
 	.cell-wrap {
-		padding: 20px 30px;
-		border: 1.4px solid #cee3ff;
+		padding: 1.25em 2em;
+		border: 1.4px solid $otherColor7;
 		min-height: 90px;
 		border-bottom: 0px;
 		border-left: 0px;
 		@include flex;
 		justify-content: center;
 		align-items: center;
+		background: $whiteColor;
 	}
 	.MuiTableCell-root {
 		min-width: 240px;
 		padding: 0px;
 		border: 0px;
-		background: white;
 		&:first-child {
 			min-width: 320px;
 			left: 0;
@@ -95,7 +150,7 @@
 			//border-radius: 6px 0px 0px 6px;
 			z-index: 1;
 			.cell-wrap {
-				//border-left: 1.4px solid #cee3ff;
+				//border-left: 1.4px solid $otherColor7;
 				//border-radius: 6px 0px 0px 6px;
 			}
 		}

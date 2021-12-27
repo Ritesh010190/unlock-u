@@ -1,15 +1,16 @@
 import * as React from 'react';
+import { Fragment } from 'react';
 import {
 	Box,
+	Checkbox,
 	Collapse,
-	IconButton,
-	Paper,
 	Table,
 	TableBody,
 	TableCell,
 	TableContainer,
 	TableHead,
 	TableRow,
+	Tooltip,
 	Typography,
 } from '@material-ui/core';
 import '../styles/rolesPage.scss';
@@ -17,25 +18,55 @@ export const RoleListing: React.FC<any> = (props) => {
 	const [open, setOpen] = React.useState(false);
 
 	return (
-		<React.Fragment>
+		<Fragment>
 			<TableContainer className='roles-listing'>
-				<Table aria-label='collapsible table'>
+				<Table stickyHeader aria-label='collapsible table'>
 					<TableHead>
 						<TableRow>
 							<TableCell>
 								<Box className='cell-wrap'>Permission</Box>
 							</TableCell>
 							<TableCell>
-								<Box className='cell-wrap'>Admin</Box>
+								<Box className='cell-wrap'>
+									<Box className='role-title'>
+										<Typography variant='h3'>
+											Admin
+											<Tooltip title={'Description'} arrow>
+												<span className='description-arrow'></span>
+											</Tooltip>
+										</Typography>
+									</Box>
+								</Box>
 							</TableCell>
 							<TableCell>
-								<Box className='cell-wrap'>CEO</Box>
+								<Box className='cell-wrap'>
+									<Typography variant='h3'>
+										CEO
+										<Tooltip title={'Description'} arrow>
+											<span className='description-arrow'></span>
+										</Tooltip>
+									</Typography>
+								</Box>
 							</TableCell>
 							<TableCell>
-								<Box className='cell-wrap'>Team Leader</Box>
+								<Box className='cell-wrap'>
+									<Typography variant='h3'>
+										Team Leader
+										<Tooltip title={'Description'} arrow>
+											<span className='description-arrow'></span>
+										</Tooltip>
+									</Typography>
+								</Box>
 							</TableCell>
 							<TableCell>
-								<Box className='cell-wrap'>USER</Box>
+								<Box className='cell-wrap'>
+									<Typography variant='h3'>
+										User
+										<Tooltip title={'Description'} arrow>
+											<span className='description-arrow'></span>
+										</Tooltip>
+									</Typography>
+								</Box>
 							</TableCell>
 						</TableRow>
 					</TableHead>
@@ -50,16 +81,24 @@ export const RoleListing: React.FC<any> = (props) => {
 								</Box>
 							</TableCell>
 							<TableCell>
-								<Box className='cell-wrap'>name</Box>
+								<Box className='cell-wrap'>
+									<Checkbox aria-label='Permission Checkbox' />
+								</Box>
 							</TableCell>
 							<TableCell>
-								<Box className='cell-wrap'>calories</Box>
+								<Box className='cell-wrap'>
+									<Checkbox aria-label='Permission Checkbox' />
+								</Box>
 							</TableCell>
 							<TableCell>
-								<Box className='cell-wrap'>fat</Box>
+								<Box className='cell-wrap'>
+									<Checkbox aria-label='Permission Checkbox' />
+								</Box>
 							</TableCell>
 							<TableCell>
-								<Box className='cell-wrap'>carbs</Box>
+								<Box className='cell-wrap'>
+									<Checkbox aria-label='Permission Checkbox' />
+								</Box>
 							</TableCell>
 						</TableRow>
 						<TableRow>
@@ -73,16 +112,24 @@ export const RoleListing: React.FC<any> = (props) => {
 														<Box className='cell-wrap'>Date</Box>
 													</TableCell>
 													<TableCell>
-														<Box className='cell-wrap'>Customer</Box>
+														<Box className='cell-wrap'>
+															<Checkbox aria-label='Permission Checkbox' />
+														</Box>
 													</TableCell>
 													<TableCell>
-														<Box className='cell-wrap'>Amount</Box>
+														<Box className='cell-wrap'>
+															<Checkbox aria-label='Permission Checkbox' />
+														</Box>
 													</TableCell>
 													<TableCell>
-														<Box className='cell-wrap'>Total price ($)</Box>
+														<Box className='cell-wrap'>
+															<Checkbox aria-label='Permission Checkbox' />
+														</Box>
 													</TableCell>
 													<TableCell>
-														<Box className='cell-wrap'>Total price ($)</Box>
+														<Box className='cell-wrap'>
+															<Checkbox aria-label='Permission Checkbox' />
+														</Box>
 													</TableCell>
 												</TableRow>
 
@@ -91,16 +138,24 @@ export const RoleListing: React.FC<any> = (props) => {
 														<Box className='cell-wrap'>date</Box>
 													</TableCell>
 													<TableCell>
-														<Box className='cell-wrap'>customerId</Box>
+														<Box className='cell-wrap'>
+															<Checkbox aria-label='Permission Checkbox' />
+														</Box>
 													</TableCell>
 													<TableCell>
-														<Box className='cell-wrap'>amount</Box>
+														<Box className='cell-wrap'>
+															<Checkbox aria-label='Permission Checkbox' />
+														</Box>
 													</TableCell>
 													<TableCell>
-														<Box className='cell-wrap'>price</Box>
+														<Box className='cell-wrap'>
+															<Checkbox aria-label='Permission Checkbox' />
+														</Box>
 													</TableCell>
 													<TableCell>
-														<Box className='cell-wrap'>price</Box>
+														<Box className='cell-wrap'>
+															<Checkbox aria-label='Permission Checkbox' />
+														</Box>
 													</TableCell>
 												</TableRow>
 											</TableBody>
@@ -119,21 +174,29 @@ export const RoleListing: React.FC<any> = (props) => {
 								</Box>
 							</TableCell>
 							<TableCell>
-								<Box className='cell-wrap'>name</Box>
+								<Box className='cell-wrap'>
+									<Checkbox aria-label='Permission Checkbox' />
+								</Box>
 							</TableCell>
 							<TableCell>
-								<Box className='cell-wrap'>calories</Box>
+								<Box className='cell-wrap'>
+									<Checkbox aria-label='Permission Checkbox' />
+								</Box>
 							</TableCell>
 							<TableCell>
-								<Box className='cell-wrap'>fat</Box>
+								<Box className='cell-wrap'>
+									<Checkbox aria-label='Permission Checkbox' />
+								</Box>
 							</TableCell>
 							<TableCell>
-								<Box className='cell-wrap'>carbs</Box>
+								<Box className='cell-wrap'>
+									<Checkbox aria-label='Permission Checkbox' />
+								</Box>
 							</TableCell>
 						</TableRow>
 					</TableBody>
 				</Table>
 			</TableContainer>
-		</React.Fragment>
+		</Fragment>
 	);
 };
