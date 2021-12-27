@@ -1,5 +1,5 @@
 import React, { Fragment, useState } from 'react';
-import { Box, ListItem, ListItemAvatar, ListItemText, Typography } from '@material-ui/core';
+import { Box, ListItem, ListItemAvatar, ListItemText, Tooltip, Typography } from '@material-ui/core';
 import '../styles/rolesPage.scss';
 import { OKRButton } from '../../Common/OKRButton';
 import { KababIcon, EditIcon, ManageUserIcon, CloneIcon, DeleteIcon } from '../svg/CommonSvgIcon';
@@ -23,7 +23,10 @@ export const RoleCard: React.FC<any> = (props) => {
 			<Box className='role-head'>
 				<Box className='role-head-left'>
 					<Typography variant='h3' className='extra-bold-font'>
-						Admin
+						{props.roleName}
+						<Tooltip title={'Description'} arrow>
+							<span className='description-arrow'></span>
+						</Tooltip>
 					</Typography>
 				</Box>
 				<Box className='role-head-right'>

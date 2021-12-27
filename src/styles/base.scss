@@ -577,9 +577,8 @@ body {
 }
 
 .main-wrapper {
-	max-width: 98%;
+	max-width: 100%;
 	min-height: calc(100vh + 3em);
-	margin: 0 auto;
 	padding: $headerHeight 0 3em;
 	position: relative;
 	z-index: 1;

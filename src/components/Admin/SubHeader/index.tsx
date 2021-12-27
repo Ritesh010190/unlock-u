@@ -20,12 +20,12 @@ export const SubHeader: React.FC<any> = (props) => {
 	};
 	const { t } = useTranslation();
 	return (
-		<Box className='adminsubHeader'>
-			<Box className='adminsubHeaderInner'>
+		<Box className='page-subheader'>
+			<Box className='page-subheader-inner'>
 				<AdminListingTabs tabSelected={props.tabSelected} handleTabChange={props.handleTabChange} {...props} />
 
 				{tabSelected === 1 && (
-					<Box className='adminsubHeader-right'>
+					<Box className='page-subheader-right'>
 						<Button className={open ? 'add-btn active' : 'add-btn'} color='primary' onClick={handleClick}>
 							<AddIconSvg />
 						</Button>

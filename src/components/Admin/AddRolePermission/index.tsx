@@ -10,6 +10,7 @@ import { RoleListing } from './RoleListing';
 
 export const RolesPermissionList: React.FC<any> = (props) => {
 	const { tabSelected, openRolePermissionDrawer, handleMenuClick } = props;
+	const { t } = useTranslation();
 	const loginUser = JSON.parse(getLocalStorageItem('userDetail') || '');
 	const [rolesList, setRolesList] = React.useState<any>({});
 
@@ -28,9 +29,9 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 
 	return (
 		<Fragment>
-			<Box className='admin-tabPanel-inner'>
-				<Box className='admin-tabPanel-head'>
-					<Typography variant='h2'>Manage Roles & Permissions</Typography>
+			<Box className='admin-tabpanel-inner'>
+				<Box className='admin-tabpanel-head'>
+					<Typography variant='h2'>{t('manageRolePermission')}</Typography>
 				</Box>
 				<RoleListing {...props} />
 			</Box>
