@@ -13,11 +13,13 @@ import {
 	Typography,
 } from '@material-ui/core';
 import '../styles/rolesPage.scss';
+import { RoleCard } from './RoleCard';
 export const RoleListing: React.FC<any> = (props) => {
 	const [open, setOpen] = React.useState(false);
 
 	return (
 		<React.Fragment>
+			<RoleCard />
 			<TableContainer className='roles-listing'>
 				<Table aria-label='collapsible table'>
 					<TableHead>
@@ -26,7 +28,7 @@ export const RoleListing: React.FC<any> = (props) => {
 								<Box className='cell-wrap'>Permission</Box>
 							</TableCell>
 							<TableCell>
-								<Box className='cell-wrap'>Admin</Box>
+								<Box className='cell-wrap'>admin</Box>
 							</TableCell>
 							<TableCell>
 								<Box className='cell-wrap'>CEO</Box>

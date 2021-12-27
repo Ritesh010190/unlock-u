@@ -1,11 +1,13 @@
-import { Box, Button } from '@material-ui/core';
+import { Box, Button, ListItem, ListItemAvatar, ListItemText } from '@material-ui/core';
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { AddIconSvg } from '../../../config/svg/CommonSvg';
 import { AdminListingTabs } from '../AdminListingTabs';
 import { PopperMenu } from '../CommonComponent/PopperMenu';
+import { AddRoleIcon, AddUserIcon } from '../svg/CommonSvgIcon';
 
 export const SubHeader: React.FC<any> = (props) => {
-	const { tabSelected } = props;
+	const { tabSelected, handleMenuClick } = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
 	const handleClick = (event: any) => {
@@ -16,6 +18,7 @@ export const SubHeader: React.FC<any> = (props) => {
 		setAnchorEl(null);
 		setOpen(false);
 	};
+	const { t } = useTranslation();
 	return (
 		<Box className='adminsubHeader'>
 			<Box className='adminsubHeaderInner'>
@@ -26,7 +29,38 @@ export const SubHeader: React.FC<any> = (props) => {
 						<Button className={open ? 'add-btn active' : 'add-btn'} color='primary' onClick={handleClick}>
 							<AddIconSvg />
 						</Button>
-						<PopperMenu anchorEl={anchorEl} open={open} handleClose={handleClose} {...props} />
+						<PopperMenu
+							{...props}
+							anchorEl={anchorEl}
+							open={open}
+							handleClose={handleClose}
+							children={
+								<>
+									<ListItem
+										onClick={(e: any) => {
+											handleClose(e);
+										}}
+									>
+										<ListItemAvatar>
+											<AddUserIcon />
+										</ListItemAvatar>
+										<ListItemText primary={t('addUserLabel')} />
+									</ListItem>
+									<ListItem
+										onClick={(e: any) => {
+											handleClose(e);
+											handleMenuClick(e);
+										}}
+									>
+										<ListItemAvatar>
+											<AddRoleIcon />
+										</ListItemAvatar>
+										<ListItemText primary={t('addRolesLabel')} />
+									</ListItem>
+								</>
+							}
+							connectorIcon={true}
+						></PopperMenu>
 					</Box>
 				)}
 			</Box>

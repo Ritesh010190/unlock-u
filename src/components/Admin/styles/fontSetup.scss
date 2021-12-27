@@ -72,6 +72,9 @@ body.admin-body-class {
 	em {
 		font-style: italic;
 	}
+	.extra-bold-font {
+		font-weight: $fontExtraBold;
+	}
 	.admin-user-tab,
 	.admin-org-tab,
 	.okr-drawer-area {

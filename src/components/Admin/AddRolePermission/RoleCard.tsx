@@ -1,0 +1,66 @@
+import React, { Fragment, useState } from 'react';
+import { Box, ListItem, ListItemAvatar, ListItemText, Typography } from '@material-ui/core';
+import '../styles/rolesPage.scss';
+import { OKRButton } from '../../Common/OKRButton';
+import { KababIcon, EditIcon, ManageUserIcon, CloneIcon, DeleteIcon } from '../svg/CommonSvgIcon';
+import { useTranslation } from 'react-i18next';
+import { PopperMenu } from '../CommonComponent/PopperMenu';
+
+export const RoleCard: React.FC<any> = (props) => {
+	const [anchorEl, setAnchorEl] = useState(null);
+	const [open, setOpen] = useState<boolean>(false);
+	const handleClick = (event: any) => {
+		setAnchorEl(anchorEl ? null : event.currentTarget);
+		setOpen(true);
+	};
+	const handleClose = (e: any) => {
+		setAnchorEl(null);
+		setOpen(false);
+	};
+	const { t } = useTranslation();
+	return (
+		<Box className='role-card'>
+			<Box className='role-head'>
+				<Box className='role-head-left'>
+					<Typography variant='h3' className='extra-bold-font'>
+						Admin
+					</Typography>
+				</Box>
+				<Box className='role-head-right'>
+					<OKRButton icon={<EditIcon />} title={t('editDetailsTooltipText')} />
+					<OKRButton handleClick={handleClick} icon={<KababIcon />} />
+					<PopperMenu
+						anchorEl={anchorEl}
+						open={open}
+						handleClose={handleClose}
+						{...props}
+						children={
+							<>
+								<ListItem>
+									<ListItemAvatar>
+										<ManageUserIcon />
+									</ListItemAvatar>
+									<ListItemText primary={t('addManageUsers')} />
+								</ListItem>
+								<ListItem>
+									<ListItemAvatar>
+										<CloneIcon />
+									</ListItemAvatar>
+
+									<ListItemText primary={t('cloneThisRole')} />
+								</ListItem>
+								<ListItem>
+									<ListItemAvatar>
+										<DeleteIcon />
+									</ListItemAvatar>
+									<ListItemText primary={t('delete')} />
+								</ListItem>
+							</>
+						}
+					></PopperMenu>
+				</Box>
+			</Box>
+			<Box className='role-content'></Box>
+		</Box>
+	);
+};

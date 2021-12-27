@@ -880,5 +880,9 @@
 	"wellDoneMsg": "Well Done! {{numberOfUser}} User(s) Added",
 	"alreadyInUse": "Already in use!",
 	"note": "Note:",
-	"roleNameValidation": "Please enter role name"
+	"roleNameValidation": "Please enter role name",
+	"editDetailsTooltipText":"Edit Details",
+	"addManageUsers":"Add & Manage Users",
+	"cloneThisRole":"Clone this Role"
+
 }

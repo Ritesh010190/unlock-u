@@ -102,3 +102,46 @@
 		}
 	}
 }
+
+/**role card css here**/
+.role-card {
+	width: 15em;
+	background: $whiteColor;
+	border: 1.4px solid $otherColor7;
+	@include border-radius(6px);
+	padding: 1.25em 0.8125em 1.25em 1.25em;
+	&:hover {
+		@include box-shadow(0px 10px 30px rgba(41, 41, 41, 0.2));
+	}
+	.role-head {
+		@include flex;
+		justify-content: space-between;
+		margin-bottom: 1.25em;
+		.role-head-right {
+			@include flex;
+			align-items: center;
+			padding-left: 0.625em;
+			.MuiButton-root {
+				padding: 0px;
+				margin: 0 0 0 0.9375em;
+				&:first-child {
+					margin-left: 0;
+				}
+				&:hover {
+					background: none;
+				}
+				.MuiTouchRipple-root {
+					display: none;
+				}
+				svg {
+					max-width: 14px;
+					max-height: 14px;
+					path {
+						//fill: $primaryColor1;
+						stroke: $primaryColor1;
+					}
+				}
+			}
+		}
+	}
+}
