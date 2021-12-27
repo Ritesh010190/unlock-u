@@ -775,14 +775,14 @@ export const CreateObjective: React.FC<any> = (props) => {
 	const debouncedNoAutoSave = useCallback(
 		debounce(async (objectiveDetails: any) => {
 			const { myGoalsDetails } = objectiveDetails;
-			if(myGoalsDetails && myGoalsDetails.length > 0) {
+			if (myGoalsDetails && myGoalsDetails.length > 0) {
 				let hasBlank = false;
 				myGoalsDetails.forEach((element: any, index: number) => {
-						if(element.keyDescription.trim() === '' || !element.keyDescription) {
-							hasBlank = true;
-						}
+					if (element.keyDescription.trim() === '' || !element.keyDescription) {
+						hasBlank = true;
+					}
 				});
-				if(hasBlank === false) {
+				if (hasBlank === false) {
 					let myGoalsDetailsList = Object.assign([], myGoalsDetails);
 					myGoalsDetailsList.push({
 						...keyDetailObject,
@@ -790,7 +790,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 						dueDate: objectiveDetails.endDate,
 						startDate: objectiveDetails.startDate,
 						isNewKey: true,
-					})
+					});
 					setObjectiveDetail({
 						...objectiveDetails,
 						myGoalsDetails: myGoalsDetailsList,
