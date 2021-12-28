@@ -18,7 +18,7 @@
 			.MuiTableCell-head {
 				@include border-radius(6px);
 				&.MuiTableCell-stickyHeader {
-					background: transparent;
+					background: $secondaryColor2;
 				}
 				.cell-wrap {
 					padding: 1.25em 1.25em 1.25em 1.25em;
@@ -159,8 +159,8 @@
 			min-width: 320px;
 			left: 0;
 			position: sticky;
-			//border-radius: 6px 0px 0px 6px;
 			z-index: 1;
+			width: 100%;
 			.cell-wrap {
 				//border-left: 1.4px solid $otherColor7;
 				//border-radius: 6px 0px 0px 6px;
@@ -176,6 +176,12 @@
 		@include flex;
 		justify-content: space-between;
 		margin-bottom: 0.9375em;
+		.role-head-left{
+			.MuiTypography-h3{
+				@include flex;
+				align-items: flex-end;
+			}
+		}
 		.role-head-right {
 			@include flex;
 			align-items: center;
@@ -216,7 +222,7 @@
 		align-items: center;
 		.role-status {
 			.MuiTypography-subtitle2 {
-				padding: 0 0.4375em;
+				padding: 0 0.7em;
 				background: $otherColor2;
 				color: $whiteColor;
 				line-height: 16px;

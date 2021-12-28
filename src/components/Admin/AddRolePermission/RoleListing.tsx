@@ -10,7 +10,6 @@ import {
 	TableContainer,
 	TableHead,
 	TableRow,
-	Tooltip,
 	Typography,
 } from '@material-ui/core';
 import '../styles/rolesPage.scss';
@@ -89,7 +88,7 @@ export const RoleListing: React.FC<any> = (props) => {
 												<TableRow>
 													<TableCell>
 														<Box className='cell-wrap'>
-															<Typography variant='body1'>Date</Typography>
+															<Typography variant='body1'>View Organization Mgmt page</Typography>
 														</Box>
 													</TableCell>
 													<TableCell>
@@ -117,7 +116,7 @@ export const RoleListing: React.FC<any> = (props) => {
 												<TableRow>
 													<TableCell>
 														<Box className='cell-wrap'>
-															<Typography variant='body1'>Date</Typography>
+															<Typography variant='body1'>Create New Org (L0) </Typography>
 														</Box>
 													</TableCell>
 													<TableCell>
