@@ -18,6 +18,8 @@ const INITIAL_STATE = {
 	assignRolesError: {},
 	assignRolesStatus: '',
 	permissions: [],
+	getPermissionStatus: '',
+	getPermissionResult: [],
 };
 
 export default function rolesReducer(state = INITIAL_STATE, action) {
@@ -115,27 +117,27 @@ export default function rolesReducer(state = INITIAL_STATE, action) {
 				assignRolesSuccess: false,
 				assignRolesStatus: 'error',
 			};
-
-		case actionTypes.UPDATE_STATUS: {
+		case actionTypes.GET_PERMISSION_PENDING:
 			return {
 				...state,
-				listRolesPending: false,
-				listRolesSuccess: false,
-				listRolesResult: [],
-				listRolesError: '',
-				addRolesSuccess: false,
-				addRolesPending: false,
-				addRolesError: [],
-				addRolesStatus: '',
-				editRolesSuccess: false,
-				editRolesPending: false,
-				editRolesError: {},
-				editRolesStatus: '',
-				assignRolesSuccess: false,
-				assignRolesPending: false,
-				assignRolesError: {},
-				assignRolesStatus: '',
+				getPermissionStatus: 'pending',
+				getPermissionResult: [],
 			};
+		case actionTypes.GET_PERMISSION_SUCCESS:
+			return {
+				...state,
+				getPermissionStatus: 'success',
+				getPermissionResult: action.payload.entity,
+			};
+		case actionTypes.GET_PERMISSION_FAILED:
+			return {
+				...state,
+				getPermissionStatus: 'error',
+				getPermissionResult: [],
+			};
+
+		case actionTypes.UPDATE_STATUS: {
+			return INITIAL_STATE;
 		}
 		case actionTypes.ASSIGN_ROLES_PENDING: {
 			return {

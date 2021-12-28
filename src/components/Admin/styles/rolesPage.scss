@@ -1,0 +1,275 @@
+@import '../styles/globalVariable.scss';
+.admin-tabpanel-inner {
+	.admin-tabpanel-head {
+		padding: 0 0 1.5em;
+		.MuiTypography-h2 {
+			font-weight: $fontExtraBold;
+		}
+	}
+}
+.roles-listing {
+	box-shadow: none;
+	background: none;
+	@include custom-scrollbar;
+	table {
+		position: relative;
+		border-collapse: separate; /* Don't collapse */
+		border-spacing: 0;
+		.MuiTableHead-root {
+			.MuiTableCell-head {
+				@include border-radius(6px);
+				&.MuiTableCell-stickyHeader {
+					background: transparent;
+				}
+				.cell-wrap {
+					padding: 1.25em 1.25em 1.25em 1.25em;
+					margin-bottom: 0.5em;
+					flex-direction: column;
+					align-items: flex-start;
+					justify-content: flex-start;
+					@include border-radius(6px);
+					border-bottom: 1.4px solid $otherColor7;
+					.description-arrow {
+						background: url(../../../images/arrow-125.svg) no-repeat center 0;
+						cursor: pointer;
+						font-size: 0px;
+						width: 15px;
+						height: 15px;
+						display: inline-block;
+						margin-left: 5px;
+						svg {
+							transform: rotate(-145deg);
+							path {
+								fill: $primaryColor1;
+							}
+						}
+						.MuiTouchRipple-root {
+							display: none;
+						}
+					}
+					&:hover {
+						@include box-shadow(0px 10px 30px rgba(41, 41, 41, 0.2));
+						.role-head-right {
+							opacity: 1;
+						}
+					}
+				}
+				&:first-child {
+					.cell-wrap {
+						@include flex;
+						justify-content: flex-end;
+						padding: 0.5em 2em 0;
+						border: none;
+						text-transform: uppercase;
+						color: $secondaryColor1;
+						border-right: 1.4px solid $otherColor7;
+						background: transparent;
+						&:hover {
+							box-shadow: none;
+						}
+					}
+				}
+			}
+		}
+		.MuiTableRow-hover {
+			transition: 0.3s;
+			&:hover {
+				// 	background: none;
+				// 	transform: translateY(-1px);
+				// 	box-shadow: 0px 10px 5px rgba(41, 41, 41, 0.03);
+				// 	.MuiTableCell-root {
+				// 		box-shadow: 0px 10px 5px rgba(41, 41, 41, 0.03);
+				// 		&::after {
+				// 			content: '';
+				// 			position: absolute;
+				// 			left: 0;
+				// 			width: 100%;
+				// 			box-shadow: 0px 10px 5px rgba(41, 41, 41, 0.03);
+				// 			bottom: 0;
+				// 		}
+				// 	}
+				transform: scale(1, 1);
+				-webkit-transform: scale(1, 1);
+				-moz-transform: scale(1, 1);
+				box-shadow: 2px 2px 10px $primaryColor2Light1;
+				-webkit-box-shadow: 2px 2px 10px $primaryColor2Light1;
+				-moz-box-shadow: 2px 2px 10px $primaryColor2Light1;
+				.MuiTableCell-root {
+					&:first-child {
+						transform: scale(1, 1);
+						-webkit-transform: scale(1, 1);
+						-moz-transform: scale(1, 1);
+						box-shadow: 2px 2px 10px $primaryColor2Light1;
+						-webkit-box-shadow: 2px 2px 10px $primaryColor2Light1;
+						-moz-box-shadow: 2px 2px 10px $primaryColor2Light1;
+					}
+				}
+			}
+			.MuiTableCell-root {
+				&:first-child {
+					@include border-radius(6px 0px 0px 6px);
+					.cell-wrap {
+						border-left: 1.4px solid $otherColor7;
+						@include border-radius(6px 0px 0px 6px);
+						flex-direction: column;
+						align-items: flex-start;
+					}
+				}
+			}
+		}
+		.MuiTableRow-root {
+			.MuiTableCell-root {
+				.MuiTableRow-root {
+					.MuiTableCell-root {
+						.cell-wrap {
+							background: $otherColor6;
+						}
+
+						&:first-child {
+							.cell-wrap {
+								flex-direction: column;
+								align-items: flex-start;
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	.MuiTableCell-head {
+		padding: 0px;
+		left: 0;
+		position: sticky;
+	}
+	.cell-wrap {
+		padding: 1.25em 2em;
+		border: 1.4px solid $otherColor7;
+		min-height: 90px;
+		border-bottom: 0px;
+		border-left: 0px;
+		@include flex;
+		justify-content: center;
+		align-items: center;
+		background: $whiteColor;
+	}
+	.MuiTableCell-root {
+		min-width: 240px;
+		padding: 0px;
+		border: 0px;
+		&:first-child {
+			min-width: 320px;
+			left: 0;
+			position: sticky;
+			//border-radius: 6px 0px 0px 6px;
+			z-index: 1;
+			.cell-wrap {
+				//border-left: 1.4px solid $otherColor7;
+				//border-radius: 6px 0px 0px 6px;
+			}
+		}
+	}
+}
+
+/**role card css here**/
+.role-card {
+	width: 100%;
+	.role-head {
+		@include flex;
+		justify-content: space-between;
+		margin-bottom: 0.9375em;
+		.role-head-right {
+			@include flex;
+			align-items: center;
+			padding-left: 0.625em;
+			opacity: 0;
+			@include transition(0.3s);
+			.MuiButton-root {
+				padding: 0px;
+				margin: 0 0 0 0.3125em;
+				width: 24px;
+				height: 24px;
+				@include border-radius(50px);
+				&:first-child {
+					margin-left: 0;
+				}
+				&:hover {
+					background: rgba(200, 219, 245, 0.4);
+				}
+				.MuiTouchRipple-root {
+					display: none;
+				}
+				svg {
+					max-width: 14px;
+					max-height: 14px;
+					path {
+						stroke: $primaryColor1;
+					}
+				}
+			}
+			&.active {
+				opacity: 1;
+			}
+		}
+	}
+	.role-content {
+		@include flex;
+		justify-content: space-between;
+		align-items: center;
+		.role-status {
+			.MuiTypography-subtitle2 {
+				padding: 0 0.4375em;
+				background: $otherColor2;
+				color: $whiteColor;
+				line-height: 16px;
+				@include border-radius(10px);
+				text-transform: uppercase;
+				&.inactive {
+					background: $otherColor14;
+					color: $primaryColor2;
+				}
+			}
+		}
+	}
+}
+/**user avatar count **/
+.user-avatar-count {
+	.MuiAvatar-colorDefault {
+		background: $otherColor14;
+		border: 1px solid $whiteColor;
+		min-width: 30px;
+		min-height: 30px;
+		width: auto;
+		height: 30px;
+
+		svg {
+			max-width: 14px;
+			max-height: 14px;
+			opacity: 0.5;
+		}
+		&:nth-child(2) {
+			background: $primaryColor1;
+			color: $whiteColor;
+			width: auto;
+			min-width: 16px;
+			min-height: 16px;
+			height: 16px;
+			padding: 0 2px;
+			font-size: $fontSize6;
+			line-height: $lineHeight5;
+			margin-top: 7px;
+			z-index: 99 !important;
+			position: relative;
+			@include border-radius(100px);
+			&.remove-blue {
+				background: $otherColor14;
+				border: 1px solid $whiteColor;
+				min-width: 30px;
+				min-height: 30px;
+				width: auto;
+				height: 30px;
+				margin-top: 0;
+				color: $primaryColor2Light5;
+			}
+		}
+	}
+}

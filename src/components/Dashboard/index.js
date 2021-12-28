@@ -4,7 +4,6 @@ import { Typography, Button } from '@material-ui/core';
 import { GoToButton } from '../../config/svg/Action';
 import { PieChart } from 'react-minimal-pie-chart';
 import '../../styles/dashboard.scss';
-import { isModulePermission } from '../../config/utils';
 import { MY_GOAL } from '../../config/app-url';
 import { removeLocalStorageItem } from '../../services/StorageService';
 import { useHistory } from 'react-router-dom';
@@ -109,9 +108,6 @@ export default function Dashboard(props) {
 								{t('objectives')}
 								<span className='point'>{details.objectiveCount}</span>
 							</Typography>
-							{/* <Typography variant='body2' className=''>
-								Key Result(s)<span className='point'>{details.keyResultCount}</span>
-							</Typography> */}
 						</div>
 					</div>
 				);
@@ -171,19 +167,9 @@ export default function Dashboard(props) {
 					<Typography variant='h3' className='home-title'>
 						{t('myGoals')}
 					</Typography>
-					{isModulePermission(1, 'MyGoal', 'View MyGoal') && (
-						<Button className='go-to-link' onClick={(e) => updateCurrentRoute(e, MY_GOAL)}>
-							<GoToButton />
-						</Button>
-					)}
-
-					{/* 
-					// Commented for - OP-1974
-					 {isClicked > 0 && (
-						<Button className='clear-filter-btn ' color='primary' onClick={clearFilter}>
-							{t('clearFilterLabel')}
-						</Button>
-					)} */}
+					<Button className='go-to-link' onClick={(e) => updateCurrentRoute(e, MY_GOAL)}>
+						<GoToButton />
+					</Button>
 				</div>
 			</div>
 		</Fragment>

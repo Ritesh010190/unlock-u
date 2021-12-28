@@ -41,6 +41,7 @@ import {
 } from '../../action/personalFeedback';
 import { getObjectiveList, resetOkr, checkAlignStatus } from '../../action/myGoal';
 import { getOrganization } from '../../action/organization';
+import { getEmployeePermission } from '../../action/roles';
 import {
 	updateProfileDetail,
 	updateProfilePassword,
@@ -108,6 +109,9 @@ const mapStateToProps = (state) => {
 		cycleDetailsAction: state.commonReducer.cycleObj,
 		onboardingCount: state.onboardingReducer.onboardingCount,
 		activeOnboardingPanel: state.onboardingReducer.activeOnboardingPanel,
+
+		getPermissionStatus: state.rolesReducer.getPermissionStatus,
+		getPermissionResult: state.rolesReducer.getPermissionResult,
 	};
 };
 
@@ -171,6 +175,7 @@ const mapDispatchToProps = (dispatch) =>
 			getGuidedTourActivity,
 			userUnreadNotification,
 			adminUnreadNotification,
+			getEmployeePermission,
 		},
 		dispatch
 	);

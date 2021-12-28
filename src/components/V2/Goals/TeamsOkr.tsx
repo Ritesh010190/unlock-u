@@ -188,7 +188,7 @@ export const TeamsOkr: React.FC<any> = (props) => {
 									</Box>
 								) : teamsLoading ? (
 									<div className='teams-loader'>
-										<span>Loading...</span>
+										<span>{t('loading')}</span>
 									</div>
 								) : teamDetails && teamDetails.length === 0 ? (
 									<Box className='search-no-record owner-search' display='flex' justifyContent='center'>

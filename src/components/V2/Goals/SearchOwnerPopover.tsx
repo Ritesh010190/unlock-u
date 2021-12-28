@@ -1,29 +1,15 @@
-import React, { useState, useEffect, Fragment, useCallback } from 'react';
-import { OKRPopover } from '../../Common/OKRPopover';
-import { SearchUsers } from '../../Common/SearchUsers';
-import { InputBase, Tabs, Tab, ClickAwayListener, Box, Typography, Avatar, Chip } from '@material-ui/core';
+import React, { useState, useEffect, Fragment } from 'react';
+import { InputBase, ClickAwayListener, Box, Typography, Avatar, Chip } from '@material-ui/core';
 import noRecordFound from '../../../images/search-placeholder.svg';
-import {
-	SearchIcon,
-	LinkDeleteIcon,
-	VirtualLinkCrossIcon,
-	SearchBlueIcon,
-	LinkTeamIcon,
-} from '../../../config/svg/CommonSvg';
+import { SearchIcon, LinkDeleteIcon, SearchBlueIcon } from '../../../config/svg/CommonSvg';
 import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../../config/utils';
 
 export const SearchOwnerPopover: React.FC<any> = (props) => {
 	const {
-		addContributorAnchorEl,
 		addContributorOpen,
 		setAddContributorOpen,
-		setAddContributorAnchorEl,
-		isCustomStyle,
-		onSelectedUser,
-		handleSearchUserInputChange,
 		searchPlaceHolderText,
 		linkObjectiveData,
-		showTeamsUsersOnly,
 		linkSelectedOwner,
 		t,
 		linkOwnerLoading,
@@ -42,8 +28,6 @@ export const SearchOwnerPopover: React.FC<any> = (props) => {
 	}, [linkObjectiveData]);
 
 	const NoRecordFound = (detail: any) => {
-		const { text } = detail;
-
 		return (
 			<Box className='no-record-message' textAlign='center'>
 				<Typography variant='h2' component='h2'>
@@ -134,14 +118,7 @@ export const SearchOwnerPopover: React.FC<any> = (props) => {
 															{option.imagePath ? (
 																<Avatar alt={`${option?.firstName} ${option?.lastName}`} src={option.imagePath} />
 															) : (
-																<Avatar
-																// style={{
-																// 	backgroundColor: getRandomBackgroundColor(option?.backGroundColorCode),
-																// 	color: getRandomColor(option?.colorCode),
-																// }}
-																>
-																	{getUserName(option)}
-																</Avatar>
+																<Avatar>{getUserName(option)}</Avatar>
 															)}
 														</Box>
 														<Box className='search-user-info'>
@@ -175,7 +152,7 @@ export const SearchOwnerPopover: React.FC<any> = (props) => {
 											<NoRecordFound />
 										</Box>
 									) : linkOwnerLoading === true ? (
-										<span className='loader-owner'> Loading...</span>
+										<span className='loader-owner'>{t('loading')}</span>
 									) : (
 										'Type to search'
 									)}

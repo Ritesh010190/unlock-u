@@ -156,6 +156,10 @@ export const EDIT_ROLES_FAILED = 'EDIT_ROLES_FAILED';
 export const ASSIGN_ROLES_PENDING = 'ASSIGN_ROLES_PENDING';
 export const ASSIGN_ROLES_SUCCESS = 'ASSIGN_ROLES_SUCCESS';
 export const ASSIGN_ROLES_FAILED = 'ASSIGN_ROLES_FAILED';
+
+export const GET_PERMISSION_PENDING = 'GET_PERMISSION_PENDING';
+export const GET_PERMISSION_SUCCESS = 'GET_PERMISSION_SUCCESS';
+export const GET_PERMISSION_FAILED = 'GET_PERMISSION_FAILED';
 /**========================== Roles END ================================**/
 
 /**========================== Users ====================================**/

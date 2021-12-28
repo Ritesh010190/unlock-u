@@ -6,6 +6,7 @@ import _ from 'lodash';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { useTranslation } from 'react-i18next';
 import RolesAndPermisson from './RolePermission';
+import { RoleListing } from './RoleListing';
 import { Table } from '@material-ui/core';
 import { TableBody } from '@material-ui/core';
 import { TableCell } from '@material-ui/core';
@@ -15,6 +16,7 @@ import { TableRow } from '@material-ui/core';
 
 export const RolesPermissionList: React.FC<any> = (props) => {
 	const { tabSelected, openRolePermissionDrawer, handleMenuClick, permissions, getPermissions } = props;
+	const { t } = useTranslation();
 	const loginUser = JSON.parse(getLocalStorageItem('userDetail') || '');
 	const [rolesList, setRolesList] = React.useState<any>({});
 	const [allPermissions, setAllPermission] = useState<any>([]);
@@ -104,7 +106,14 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 
 	return (
 		<Fragment>
-			{allPermissions.length && rolesList && rolesList.length > 0 && (
+			<Box className='admin-tabpanel-inner'>
+				<Box className='admin-tabpanel-head'>
+					<Typography variant='h2'>{t('manageRolePermission')}</Typography>
+				</Box>
+				<RoleListing {...props} />
+			</Box>
+
+			{rolesList && rolesList.length > 0 && (
 				<Box>
 					{rolesList && rolesList.length > 0 && (
 						<TableContainer>
