@@ -37,17 +37,19 @@ export const RoleCard: React.FC<any> = (props) => {
 					<Box className='role-title'>
 						<Typography variant='h3' className='extra-bold-font'>
 							{props.roleName}
-							<TextField
-								placeholder=''
-								fullWidth
-								InputLabelProps={{
-									shrink: true,
-								}}
-								value={props.roleName}
-								className='role-title-text-field'
-							/>
+							<Tooltip title={`${t('clickEditText')}`} placement='top-end' arrow>
+								<TextField
+									placeholder=''
+									fullWidth
+									InputLabelProps={{
+										shrink: true,
+									}}
+									value={props.roleName}
+									className='role-title-text-field'
+								/>
+							</Tooltip>
 						</Typography>
-						<Tooltip title={'Description'} arrow>
+						<Tooltip title={`${t('descriptionLabel')}`} arrow>
 							<span className='description-arrow'></span>
 						</Tooltip>
 					</Box>

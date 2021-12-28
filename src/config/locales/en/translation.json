@@ -885,5 +885,6 @@
 	"editDetailsTooltipText":"Edit Details",
 	"addManageUsers":"Add & Manage Users",
 	"cloneThisRole":"Clone this Role",
-	"manageRolePermission": "Manage Roles & Permissions"
+	"manageRolePermission": "Manage Roles & Permissions",
+	"clickEditText":"Click to edit"
 }
