@@ -336,7 +336,7 @@ export default function TenureNavigation(props) {
 		setLocalStorageItem('navigationId', id);
 		setLocalStorageItem('year', year);
 		setLocalStorageItem('cycleId', quarterData.organisationCycleId);
-		setLocalStorageItem('currentCycleId', quarterData.organisationCycleId);
+		// setLocalStorageItem('currentCycleId', quarterData.organisationCycleId);
 		setLocalStorageItem('cycleEndDate', quarterData.endDate);
 		setLocalStorageItem('cycleStartDate', quarterData.startDate);
 
