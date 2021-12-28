@@ -14,15 +14,30 @@ import { TableHead } from '@material-ui/core';
 import { TableRow } from '@material-ui/core';
 
 export const RolesPermissionList: React.FC<any> = (props) => {
-	const { tabSelected, openRolePermissionDrawer, handleMenuClick } = props;
+	const { tabSelected, openRolePermissionDrawer, handleMenuClick, permissions, getPermissions } = props;
 	const loginUser = JSON.parse(getLocalStorageItem('userDetail') || '');
 	const [rolesList, setRolesList] = React.useState<any>({});
+	const [allPermissions, setAllPermission] = useState<any>([]);
 
 	useEffect(() => {
 		if (tabSelected === 1) {
 			fetchRolePermission();
 		}
 	}, [tabSelected]);
+
+	useEffect(() => {
+		allPermissions && setAllPermission(permissions);
+	}, [permissions]);
+
+
+	/**
+	 * Fetch all permissions
+	 */
+	useEffect(() => {
+		if (!permissions.length) {
+			getPermissions();
+		}
+	}, []);
 
 	const fetchRolePermission = async () => {
 		const apiRes = await props.getRoles();
@@ -37,16 +52,59 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 		{ id: 2, name: 'Role management' },
 		{ id: 3, name: 'Communication setting' },
 		{ id: 4, name: 'Account setting' },
-		{ id: 5, name: 'Report &amp; dashboard' }
+		{ id: 5, name: 'Report &amp; dashboard' },
 	]);
 
-	const handlePermissionChange = () => {
+	const handlePermissionChange = (roles:any, list:any, permissionIndex:any, roleIndex:any) => {
+		debugger;
+		let allRoles = [...rolesList];
+		let items = [...allPermissions];
+		
+		let moduleId = items[permissionIndex].moduleId; //permission module id
+		items[permissionIndex].permissions.map((item:any) => item.isActive = false);
 
+		let updateRoles = allRoles.map((role) => {
+			role.length && role.permissions.map((item:any) => {
+				if(item.moduleId === moduleId){
+					return{
+						...item,
+						isActive: false
+					}
+				}
+				return item;
+			});
+		})
+		setRolesList(updateRoles);
+		setAllPermission(items);
+	};
+
+	const checkModuleSelection = (permissions:any, rolesList:any) => {
+		// console.log(permissions, rolesList);
+		let isAllChecked = true;
+		let rolesLists = rolesList.length ? rolesList.filter((item:any) => !item.isActive) : []; 
+		if(rolesLists.length){
+			isAllChecked = false;
+		}
+		return isAllChecked;
+	}
+	
+	const findPermission = (roles:any, permissionid:any) => {
+		if(roles.permissions.length){
+			let isTrue = roles.permissions.find((role:any) => role.permissionId === permissionid);
+			return isTrue !== null ? true : false;
+		}
+		return false;
+	}
+
+	const changePermission = (role:any, permission:any, roleIndex:number, checkStatus:boolean) => {
+		let allRoles = [...rolesList];
+		allRoles[roleIndex].permissionChanged = !checkStatus;
+		setRolesList(allRoles);
 	}
 
 	return (
 		<Fragment>
-			{rolesList && rolesList.length > 0 && (
+			{allPermissions.length && rolesList && rolesList.length > 0 && (
 				<Box>
 					{rolesList && rolesList.length > 0 && (
 						<TableContainer>
@@ -55,20 +113,43 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 									<TableRow>
 										<TableCell align='center'></TableCell>
 										{rolesList.map((row: any, index: any) => (
-											<TableCell align='center' key={index}>{row.roleName}</TableCell>
+											<TableCell align='center' key={index}>
+												{row.roleName}
+											</TableCell>
 										))}
 									</TableRow>
 								</TableHead>
 								<TableBody>
-									{permissonList.map((list:any, index:any) => (
-										<TableRow key={index}>
-											<TableCell>{list.name}</TableCell>
-											{rolesList.map((permissions: any, index: any) => (
-												<TableCell align='center' key={index}>
-													<Checkbox onClick={handlePermissionChange} />
-												</TableCell>
+									{allPermissions.map((permission: any, permissionIndex: any) => (
+										<Fragment key={permissionIndex}>
+											<TableRow key={permissionIndex}>
+												<TableCell>{permission.moduleName}</TableCell>
+												{rolesList.map((roles: any, roleIndex: any) => (
+													<TableCell align='center' key={roleIndex}>
+														<Checkbox
+															key={permission.moduleId}
+															checked={checkModuleSelection(roles, permission)}
+															// indeterminate={checkModuleSelection(roles, list)}
+															// onChange={(e) => handlePermissionChange(roles, permission, permissionIndex, roleIndex)}
+															/>
+													</TableCell>
+												))}
+											</TableRow>
+
+											
+											{permission.permissions.length && permission.permissions.map((subPermission:any, subPermissionIndex:any) => (
+												<TableRow key={subPermissionIndex}>
+													<TableCell>{subPermission.permissionName}</TableCell>
+													{rolesList.map((role: any, index: any) => (
+														<TableCell align='center' key={index}>
+															<Checkbox disabled={role.isEditable} checked={findPermission(role, subPermission.permissionId) || role.permissionChanged} 
+																onChange={(e) => changePermission(role, subPermission, index, findPermission(role, subPermission.permissionId))} 
+															/>
+														</TableCell>
+													))}
+												</TableRow>	
 											))}
-										</TableRow>
+										</Fragment>
 									))}
 								</TableBody>
 							</Table>
@@ -76,7 +157,55 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 					)}
 				</Box>
 			)}
-			
+
+			{/* {allPermissions.length && rolesList && rolesList.length > 0 && ( 
+				<Box>
+					{rolesList && rolesList.length > 0 && (
+						<TableContainer>
+							<Table>
+								{allPermissions.map((permission: any, permissionIndex: any) => (
+									<Fragment>
+									<TableRow>
+										{rolesList.map((row: any, index: any) => (
+											<Fragment>
+
+												{permissionIndex === 0 && index === 0 &&
+													<TableCell align='center'></TableCell> 
+												}
+												
+												{permissionIndex !== 0 && index === 0 &&
+													<Fragment>
+														<TableCell align='center'>
+															{permissionIndex}, {index}
+															{permission.moduleName}
+														</TableCell>
+													</Fragment>
+												}
+												{permissionIndex === 0 ?
+													<Fragment>
+														<TableCell align='center'>
+															{row.roleName}
+														</TableCell>
+													</Fragment>
+												: <TableCell align='center' key={index}>
+														<Checkbox checked={row.isActive} 
+															// onChange={(e) => handlePermissionChange(role, list, index)} 
+														/>
+													</TableCell>
+												}
+											</Fragment>
+										))}
+									</TableRow>	
+
+									</Fragment>
+								))}
+							</Table>
+						</TableContainer>
+					)}
+				</Box>
+			)} */}
+
+
 			{openRolePermissionDrawer && (
 				<RolesAndPermisson
 					{...props}

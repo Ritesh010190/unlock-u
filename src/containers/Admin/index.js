@@ -15,7 +15,7 @@ import {
 	getAllUsers,
 	callAPI,
 } from '../../action/organization';
-import { addRolePermission, getRolesAndPermission, getRoles } from '../../action/roles';
+import { addRolePermission, getRolesAndPermission, getRoles, getPermissions } from '../../action/roles';
 import {
 	getUsersList,
 	addUsers,
@@ -92,6 +92,7 @@ const mapStateToProps = (state) => {
 		editUsersPending: state.usersReducer.editUsersPending,
 		editUsersError: state.usersReducer.editUsersError,
 		editUsersStatus: state.usersReducer.editUsersStatus,
+		permissions: state.rolesReducer.permissions,
 	};
 };
 
@@ -137,6 +138,7 @@ const mapDispatchToProps = (dispatch) =>
 			changeUsersReportingTo,
 			uploadUser,
 			downloadUserSample,
+			getPermissions,
 		},
 		dispatch
 	);
