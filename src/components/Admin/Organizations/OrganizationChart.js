@@ -3,9 +3,10 @@ import { Typography, Card, CardContent, CardHeader, IconButton, Avatar, CardActi
 import { KebabIcon, DeleteIcon, OrganizationIcon } from '../../../config/svg/CommonSvg';
 import { getUserName } from '../../../config/utils';
 import { useTranslation } from 'react-i18next';
+import { checkPermission } from '../../../config/rolePermission';
 
 const OrganizationChart = (props) => {
-	const { nodeData, handleToggle, handleDeleteOrganization } = props;
+	const { nodeData, handleToggle, handleDeleteOrganization, getPermissionResult } = props;
 	const { t } = useTranslation();
 
 	return (
@@ -59,9 +60,13 @@ const OrganizationChart = (props) => {
 						<Typography className='org-people-count'>{nodeData.employeeCount}</Typography>
 					</CardContent>
 					<CardActions>
-						<div className='map-delete-icon' onClick={(e) => handleDeleteOrganization(e, nodeData)}>
-							<DeleteIcon />
-						</div>
+						{checkPermission(getPermissionResult.employeePermissions, 2, 10) ? (
+							<div className='map-delete-icon' onClick={(e) => handleDeleteOrganization(e, nodeData)}>
+								<DeleteIcon />
+							</div>
+						) : (
+							<></>
+						)}
 					</CardActions>
 				</Card>
 			</div>
