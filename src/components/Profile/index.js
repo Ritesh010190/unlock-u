@@ -8,7 +8,6 @@ import '../../styles/profile.scss';
 import LinearLoader from '../Common/Loader';
 import AlertDialog from '../Common/Dialog';
 import { ImageEditor } from './ImageEditor';
-import { isModulePermission } from '../../config/utils';
 import { getLocalStorageItem } from '../../services/StorageService';
 import { AZURE_Created_domains } from '../../config/constant';
 
@@ -85,7 +84,7 @@ export default function Profile(props) {
 				onBackdropClick={handleDrawerConfirmation}
 			>
 				{loader && <LinearLoader />}
-				{isImageEditor && isModulePermission(6, 'Profile', 'Edit Profile') ? (
+				{isImageEditor ? (
 					<div className='okr-drawer-area'>
 						<ImageEditor
 							{...props}
@@ -114,12 +113,7 @@ export default function Profile(props) {
 									centered
 								>
 									<Tab key={'UpdateProfile'} label={t('updateProfile')} />
-									{isModulePermission(6, 'Profile', 'Edit Profile') && (
-										<Tab key={'ChangePassword'} label={t('changePassword')} />
-									)}
-									{/* {isModulePermission(6, 'Profile', 'Edit Profile') && isChangePwdVisible && (
-										<Tab key={'ChangePassword'} label={t('changePassword')} />
-									)} */}
+									<Tab key={'ChangePassword'} label={t('changePassword')} />
 								</Tabs>
 							</div>
 							<div className='okr-drawer-content' id='custom-scroll'>

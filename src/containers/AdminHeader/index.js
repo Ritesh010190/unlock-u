@@ -60,6 +60,7 @@ import {
 } from '../../action/feedback';
 import { resetAlignment, setAlignmentMapAction } from '../../action/alignment';
 import { Header } from '../../components/Admin/Header';
+import { getEmployeePermission } from '../../action/roles';
 
 const mapStateToProps = (state) => {
 	return {
@@ -107,6 +108,9 @@ const mapStateToProps = (state) => {
 		cycleDetailsAction: state.commonReducer.cycleObj,
 		onboardingCount: state.onboardingReducer.onboardingCount,
 		activeOnboardingPanel: state.onboardingReducer.activeOnboardingPanel,
+
+		getPermissionStatus: state.rolesReducer.getPermissionStatus,
+		getPermissionResult: state.rolesReducer.getPermissionResult,
 	};
 };
 
@@ -170,6 +174,7 @@ const mapDispatchToProps = (dispatch) =>
 			getGuidedTourActivity,
 			userUnreadNotification,
 			adminUnreadNotification,
+			getEmployeePermission,
 		},
 		dispatch
 	);
