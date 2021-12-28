@@ -78,8 +78,6 @@ export default function Users(props) {
 	};
 
 	const [userDetail, setUserDetail] = useState({});
-	// Commented Code - Not in Use
-	// const [anchorEl, setAnchorEl] = useState(null);
 	const [drawer, setDrawer] = useState({
 		createUser: false,
 		editUser: false,

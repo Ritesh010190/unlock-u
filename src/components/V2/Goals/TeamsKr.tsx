@@ -533,7 +533,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 										</Box>
 									) : teamsLoading ? (
 										<div className='teams-loader'>
-											<span>Loading...</span>
+											<span>{t('loading')}</span>
 										</div>
 									) : (
 										<Box className='search-no-record ' display='flex' justifyContent='center'>

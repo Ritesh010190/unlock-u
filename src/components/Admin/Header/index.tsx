@@ -1,7 +1,6 @@
 import React, { Fragment, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useHistory } from 'react-router-dom';
-import { useSnackbar } from 'notistack';
 import { Logo } from '../../../config/svg/GlobalSvg';
 import { MenuIcon } from '../../../config/svg/HeaderActionSvg';
 import { LeftArrow } from '../../../config/svg/ArrowSvg';
@@ -17,14 +16,13 @@ import {
 	setLocalStorageItem,
 	removeLocalStorageItem,
 } from '../../../services/StorageService';
-import { ORGANIZATIONS, LOGIN_INITIATOR_URL } from '../../../config/app-url';
+import { LOGIN_INITIATOR_URL, ADMIN } from '../../../config/app-url';
 import { ClientLogo } from '../../Common/ClientLogo';
 import { getUserDetails } from '../../../config/utils';
 import '../styles/main.scss';
 
 export const Header: React.FC<any> = (props) => {
-	const { loaderStatus, listOkrResult, giveFeedbackStatus, askFeedbackStatus, resetFeedback, listOkrSuccess } = props;
-	const { enqueueSnackbar } = useSnackbar();
+	const { loaderStatus, listOkrSuccess } = props;
 
 	const history = useHistory();
 	const [profileOpen, setProfileOpen] = useState(false);
@@ -33,6 +31,10 @@ export const Header: React.FC<any> = (props) => {
 	const { t } = useTranslation();
 
 	useEffect(() => {
+		if (props.getPermissionStatus === '') {
+			//==== Get Employee profile related permission
+			props.getEmployeePermission();
+		}
 		document.body.classList.add('admin-body-class');
 		return () => {
 			document.body.classList.remove('admin-body-class');
@@ -73,8 +75,8 @@ export const Header: React.FC<any> = (props) => {
 		removeLocalStorageItem('currentUser');
 		props.resetOkr();
 
-		history.push(ORGANIZATIONS);
-		props.updateRoute(ORGANIZATIONS);
+		history.push(ADMIN);
+		props.updateRoute(ADMIN);
 	};
 
 	const checkDrawer = () => {
@@ -93,44 +95,6 @@ export const Header: React.FC<any> = (props) => {
 		};
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [props]);
-
-	useEffect(() => {
-		if (giveFeedbackStatus === 'success') {
-			enqueueSnackbar(t('givenFeedback'), {
-				variant: 'success',
-			});
-		} else if (giveFeedbackStatus === 'error') {
-			enqueueSnackbar(t('givingFeedbackError'), { variant: 'error' });
-		}
-
-		return () => {
-			try {
-				resetFeedback();
-			} catch (err) {}
-		};
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [giveFeedbackStatus]);
-
-	useEffect(() => {
-		if (askFeedbackStatus === 'success') {
-			enqueueSnackbar(t('feedbackRequest'), {
-				variant: 'success',
-				autoHideDuration: 3000,
-			});
-		} else if (askFeedbackStatus === 'error') {
-			enqueueSnackbar(t('feedbackRequestError'), {
-				variant: 'error',
-				autoHideDuration: 3000,
-			});
-		}
-
-		return () => {
-			try {
-				resetFeedback();
-			} catch (err) {}
-		};
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [askFeedbackStatus]);
 
 	return (
 		<Fragment>

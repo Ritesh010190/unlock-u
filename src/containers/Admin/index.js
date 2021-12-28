@@ -38,6 +38,7 @@ import { withRouter } from 'react-router-dom';
 import { searchEmployee } from '../../action/search';
 import { updatePage, updateRoute, getUserById, getMasterData, showLoader } from '../../action/common';
 import { Admin } from '../../components/Admin';
+import { getEmployeePermission } from '../../action/roles';
 
 const mapStateToProps = (state) => {
 	return {
@@ -92,6 +93,9 @@ const mapStateToProps = (state) => {
 		editUsersPending: state.usersReducer.editUsersPending,
 		editUsersError: state.usersReducer.editUsersError,
 		editUsersStatus: state.usersReducer.editUsersStatus,
+
+		getPermissionStatus: state.rolesReducer.getPermissionStatus,
+		getPermissionResult: state.rolesReducer.getPermissionResult,
 	};
 };
 
@@ -124,6 +128,7 @@ const mapDispatchToProps = (dispatch) =>
 			changeUsersOrganization,
 			callAPI,
 			getLicenseDetails,
+
 			addRolePermission,
 			getRolesAndPermission,
 			getRoles,
@@ -137,6 +142,8 @@ const mapDispatchToProps = (dispatch) =>
 			changeUsersReportingTo,
 			uploadUser,
 			downloadUserSample,
+
+			getEmployeePermission,
 		},
 		dispatch
 	);
