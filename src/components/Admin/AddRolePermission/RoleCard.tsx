@@ -1,5 +1,5 @@
 import React, { Fragment, useState } from 'react';
-import { Avatar, Box, ListItem, ListItemAvatar, ListItemText, Tooltip, Typography } from '@material-ui/core';
+import { Avatar, Box, ListItem, ListItemAvatar, ListItemText, TextField, Tooltip, Typography } from '@material-ui/core';
 import '../styles/rolesPage.scss';
 import { OKRButton } from '../../Common/OKRButton';
 import { KababIcon, EditIcon, ManageUserIcon, CloneIcon, DeleteIcon, UserAvtarIcon } from '../svg/CommonSvgIcon';
@@ -29,6 +29,16 @@ export const RoleCard: React.FC<any> = (props) => {
 							<span className='description-arrow'></span>
 						</Tooltip>
 					</Typography>
+					<Box className='role-title-inline-editing'>
+						<TextField
+							placeholder=''
+							fullWidth
+							InputLabelProps={{
+								shrink: true,
+							}}
+							value={props.roleName}
+						/>
+					</Box>
 				</Box>
 				<Box className={`role-head-right ${open ? 'active' : ''}`}>
 					<OKRButton icon={<EditIcon />} title={t('editDetailsTooltipText')} />
