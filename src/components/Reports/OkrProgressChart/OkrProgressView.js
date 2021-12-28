@@ -1,15 +1,13 @@
 import React, { Fragment } from 'react';
-import { Card, CardHeader, Avatar, IconButton, CardContent, Typography, Menu, MenuItem } from '@material-ui/core';
-import { KebabIcon } from '../../../config/svg/CommonSvg';
-import { getUserName, getFullName, isModulePermission } from '../../../config/utils';
-// import OkrProgress from '../../MyGoal/OkrProgress';
+import { Card, CardHeader, Avatar, CardContent, Typography, Menu, MenuItem } from '@material-ui/core';
+import { getUserName, getFullName } from '../../../config/utils';
 import { ALIGNMENT_MAP, USER_VIEW } from '../../../config/app-url';
 import { setLocalStorageItem } from '../../../services/StorageService';
 import { useHistory } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
 const OkrProgressView = (props) => {
-	const { contributorDetails, handleMenuClickHandler, isProgress, handlePeopleRequestOneOnOne } = props;
+	const { contributorDetails, handleMenuClickHandler, handlePeopleRequestOneOnOne } = props;
 	const history = useHistory();
 	const [anchorEl, setAnchorEl] = React.useState(null);
 
@@ -32,9 +30,7 @@ const OkrProgressView = (props) => {
 			handlePeopleRequestOneOnOne(e, 'okr', contributorDetails, contributorDetails);
 		}
 	};
-	const handleToggle = (e, currentTarget) => {
-		handleClick(e);
-	};
+
 	const changeRoute = (e, option, type) => {
 		e.preventDefault();
 		e.stopPropagation();
@@ -70,21 +66,10 @@ const OkrProgressView = (props) => {
 					}
 					action={
 						<Fragment>
-							{/* <IconButton
-								aria-label='settings'
-								className='more-action-btn'
-								onClick={(e) => handleToggle(e, e.currentTarget)}
-							>
-								<KebabIcon />
-							</IconButton> */}
 							<Menu id='menu-list-grow' anchorEl={anchorEl} keepMounted open={open} onClose={handleClose}>
-								{isModulePermission(4, 'AlignmentMap', 'View Other Person Alignment Map') && (
-									<MenuItem onClick={(e) => handleMenuClick(e, 1)}>{t('viewGoalsMap')}</MenuItem>
-								)}
+								<MenuItem onClick={(e) => handleMenuClick(e, 1)}>{t('viewGoalsMap')}</MenuItem>
 								<MenuItem onClick={(e) => handleMenuClick(e, 2)}>{t('ViewProfile')}</MenuItem>
-								{isModulePermission(1, 'MyGoal', 'MyGoal Request 1:1') && (
-									<MenuItem onClick={(e) => handleMenuClick(e, 3)}>{t('viewrequestOnetoOne')}</MenuItem>
-								)}
+								<MenuItem onClick={(e) => handleMenuClick(e, 3)}>{t('viewrequestOnetoOne')}</MenuItem>
 							</Menu>
 						</Fragment>
 					}

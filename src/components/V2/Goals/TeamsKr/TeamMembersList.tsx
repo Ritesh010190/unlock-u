@@ -420,7 +420,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 								</Fragment>
 							) : teamsLoading ? (
 								<Box className='teams-loader'>
-									<span>Loading...</span>
+									<span>{t('loading')}</span>
 								</Box>
 							) : (
 								<Box className='search-no-record ' display='flex' justifyContent='center'>

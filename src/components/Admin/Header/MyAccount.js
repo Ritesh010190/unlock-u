@@ -15,7 +15,7 @@ import {
 import Profile from '../../Profile';
 import { LogoutIcon } from '../../../config/svg/ProfileSvg';
 import { clearLocalStorage, getLocalStorageItem } from '../../../services/StorageService';
-import { getUserName, isModulePermission } from '../../../config/utils';
+import { getUserName } from '../../../config/utils';
 import { ProfileIcon } from '../../../config/svg/CommonSvg';
 import { AZURE_LOGOUTURI } from '../../../config/constant';
 
@@ -25,7 +25,6 @@ export default function MyAccount(props) {
 	const anchorRef = useRef(null);
 	const { t } = useTranslation();
 	const [open, setOpen] = useState(false);
-	const [feedbackRedirection, setFeedbackRedirection] = useState(false);
 
 	const handleToggle = () => {
 		setOpen((prev) => !prev);
@@ -71,14 +70,12 @@ export default function MyAccount(props) {
 						<Paper className=''>
 							<ClickAwayListener onClickAway={handleClose}>
 								<MenuList id='menu-list-grow'>
-									{isModulePermission(6, 'Profile', 'Edit Profile') && (
-										<MenuItem className='profile-btn' onClick={handleClose}>
-											<MaterialLink underline='none' to={'#'} onClick={() => setProfileOpen(true)}>
-												<ProfileIcon />
-												<Typography>{t('profile')}</Typography>
-											</MaterialLink>
-										</MenuItem>
-									)}
+									<MenuItem className='profile-btn' onClick={handleClose}>
+										<MaterialLink underline='none' to={'#'} onClick={() => setProfileOpen(true)}>
+											<ProfileIcon />
+											<Typography>{t('profile')}</Typography>
+										</MaterialLink>
+									</MenuItem>
 
 									<MenuItem className='logout-btn' onClick={logoutUser}>
 										<LogoutIcon />

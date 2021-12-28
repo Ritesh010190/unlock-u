@@ -43,6 +43,11 @@ export default function Header(props) {
 	const { t } = useTranslation();
 
 	useEffect(() => {
+		if (props.getPermissionStatus === '') {
+			//==== Get Employee profile related permission
+			props.getEmployeePermission();
+		}
+
 		document.body.classList.add('user-body-class');
 		return () => {
 			document.body.classList.remove('user-body-class');
