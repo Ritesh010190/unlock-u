@@ -335,7 +335,7 @@ export const getCurrentUserDetails = () => {
 	return _.isEmpty(currentUsers) ? null : currentUsers;
 };
 
-export const isPermission = (moduleId, moduleName) => {
+/*export const isPermission = (moduleId, moduleName) => {
 	const userDetails = getUserDetails();
 	if (Boolean(userDetails)) {
 		const rolePermissions = userDetails.rolePermissions;
@@ -371,7 +371,7 @@ export const isModulePermission = (moduleId, moduleName, permissionName) => {
 		return false;
 	}
 };
-
+*/
 export function find(array, name) {
 	const result = array.filter(function search(a) {
 		let children;

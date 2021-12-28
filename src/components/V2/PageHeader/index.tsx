@@ -12,10 +12,19 @@ import { PersonalFeedbackAction } from '../../PersonalFeedback/PersonalFeedbackA
 import './style.scss';
 import { OnBoardingPopup } from '../../Common/OnBoardingPopup';
 import { HOME } from '../../../config/app-url';
+import { checkPermission } from '../../../config/rolePermission';
 
 export const PageHeader: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
-	const { showAddGoalForm, listOkrResult, t, currentCycleId, listOkrSuccess, currentRoute } = props;
+	const {
+		showAddGoalForm,
+		listOkrResult,
+		t,
+		currentCycleId,
+		listOkrSuccess,
+		currentRoute,
+		getPermissionResult,
+	} = props;
 
 	const [isUnLockRequested, setIsUnLockRequested] = useState<Boolean>(false);
 	const [modalProps, setModalProps] = useState<any>({ open: false, message: '' });
@@ -158,8 +167,11 @@ export const PageHeader: React.FC<any> = (props) => {
 						) : (
 							<PersonalFeedbackAction {...props} loggedInUser={!currentUser} userDetail={userDetail} />
 						)}
-						<CreateAlignOkr {...props} showAddGoalForm={showAddGoalForm} panelOpenFrom={HOME} />
-
+						{checkPermission(getPermissionResult.employeePermissions, 1, 1) ? (
+							<CreateAlignOkr {...props} showAddGoalForm={showAddGoalForm} panelOpenFrom={HOME} />
+						) : (
+							<></>
+						)}
 						{modalProps.open && (
 							<AlertDialog
 								module='myGoal'
