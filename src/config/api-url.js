@@ -181,6 +181,7 @@ export const OBJECTIVE_DETAILS = `${OkrManagement}/MyGoals/GetObjectiveDetails`;
 //Add role and permission
 export const ADD_ROLES_PERMISSION = `${AdminRoles}/roles`;
 export const ADMIN_ROLES_AND_PERMISSION = `${AdminRoles}/employeeRolePermissions`;
+// export const GET_ROLES = `${AdminRoles}/roles/permissions`;
 export const GET_PERMISSIONS = `${AdminRoles}/permissions`;
-export const GET_ROLES = `${AdminRoles}/roles`;
+export const GET_ROLES = `${AdminRoles}/roles/permissions`;
 export const EMPLOYEE_PERMISSION = `${AdminRoles}/employeeRole/permissions`;

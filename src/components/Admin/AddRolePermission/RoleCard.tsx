@@ -1,5 +1,15 @@
 import React, { Fragment, useState } from 'react';
-import { Avatar, Box, ListItem, ListItemAvatar, ListItemText, Tooltip, Typography } from '@material-ui/core';
+import {
+	Avatar,
+	Box,
+	ClickAwayListener,
+	ListItem,
+	ListItemAvatar,
+	ListItemText,
+	Popper,
+	Tooltip,
+	Typography,
+} from '@material-ui/core';
 import '../styles/rolesPage.scss';
 import { OKRButton } from '../../Common/OKRButton';
 import { KababIcon, EditIcon, ManageUserIcon, CloneIcon, DeleteIcon, UserAvtarIcon } from '../svg/CommonSvgIcon';
@@ -29,10 +39,30 @@ export const RoleCard: React.FC<any> = (props) => {
 							<span className='description-arrow'></span>
 						</Tooltip>
 					</Typography>
+					<Popper
+						className='role-description-popup'
+						open={open}
+						anchorEl={anchorEl}
+						placement='bottom-start'
+						modifiers={{
+							preventOverflow: {
+								enabled: false,
+								boundariesElement: window,
+							},
+							applyStyle: {
+								enabled: true,
+								gpuAcceleration: false,
+							},
+						}}
+					>
+						<ClickAwayListener onClickAway={handleClose}>
+							<Box className='textarea-expand' dangerouslySetInnerHTML={{ __html: 'test' }}></Box>
+						</ClickAwayListener>
+					</Popper>
 				</Box>
 				<Box className={`role-head-right ${open ? 'active' : ''}`}>
-					<OKRButton icon={<EditIcon />} title={t('editDetailsTooltipText')} />
-					<OKRButton handleClick={handleClick} icon={<KababIcon />} />
+					<OKRButton className='edit-role-btn' icon={<EditIcon />} title={t('editDetailsTooltipText')} />
+					<OKRButton className='role-menu-btn' handleClick={handleClick} icon={<KababIcon />} />
 					<PopperMenu
 						anchorEl={anchorEl}
 						open={open}
@@ -71,9 +101,7 @@ export const RoleCard: React.FC<any> = (props) => {
 						<Avatar alt='User Avtar'>
 							<UserAvtarIcon />
 						</Avatar>
-						<Avatar alt='Remy Sharp' className='remove-blue'>
-							B
-						</Avatar>
+						<Avatar alt='Remy Sharp'>6</Avatar>
 					</AvatarGroup>
 				</Box>
 				<Box className='role-status'>

@@ -195,8 +195,8 @@ export const getPermissions = (data) => {
 					dispatch(getPermissionsFailed(response.data));
 				}
 			})
-			.catch(() => {
-				dispatch(assignRolesFailed('failed'));
+			.catch((err) => {
+				dispatch(getPermissionsFailed(err));
 			});
 	};
 };
