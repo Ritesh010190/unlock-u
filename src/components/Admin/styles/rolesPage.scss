@@ -10,7 +10,8 @@
 .roles-listing {
 	box-shadow: none;
 	background: none;
-	@include custom-scrollbar;
+	@include custom-scrollbar-small-height;
+	padding-bottom: 2.5em;
 	table {
 		position: relative;
 		border-collapse: separate; /* Don't collapse */
