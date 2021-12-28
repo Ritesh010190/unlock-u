@@ -1,5 +1,5 @@
 import { Box, Button, ListItem, ListItemAvatar, ListItemText } from '@material-ui/core';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AddIconSvg } from '../../../config/svg/CommonSvg';
 import { AdminListingTabs } from '../AdminListingTabs';
@@ -10,6 +10,15 @@ export const SubHeader: React.FC<any> = (props) => {
 	const { tabSelected, handleMenuClick } = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
+	const { t } = useTranslation();
+
+	useEffect(() => {
+		if (tabSelected) {
+			setAnchorEl(null);
+			setOpen(false);
+		}
+	}, [tabSelected]);
+
 	const handleClick = (event: any) => {
 		setAnchorEl(anchorEl ? null : event.currentTarget);
 		setOpen(true);
@@ -18,7 +27,6 @@ export const SubHeader: React.FC<any> = (props) => {
 		setAnchorEl(null);
 		setOpen(false);
 	};
-	const { t } = useTranslation();
 	return (
 		<Box className='page-subheader'>
 			<Box className='page-subheader-inner'>

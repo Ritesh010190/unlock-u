@@ -20,6 +20,7 @@ import { AvatarGroup } from '@material-ui/lab';
 export const RoleCard: React.FC<any> = (props) => {
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
+	const [scaleValue, setScaleValue] = useState<any>(1);
 	const handleClick = (event: any) => {
 		setAnchorEl(anchorEl ? null : event.currentTarget);
 		setOpen(true);
@@ -27,6 +28,12 @@ export const RoleCard: React.FC<any> = (props) => {
 	const handleClose = (e: any) => {
 		setAnchorEl(null);
 		setOpen(false);
+	};
+	const handleDescClick = (e: any) => {
+		setAnchorEl(anchorEl ? null : e.currentTarget);
+		if (props.diagramInstance) {
+			setScaleValue(scaleValue ? props.diagramInstance.scrollSettings.currentZoom : 1);
+		}
 	};
 	const { t } = useTranslation();
 	return (
@@ -36,7 +43,7 @@ export const RoleCard: React.FC<any> = (props) => {
 					<Typography variant='h3' className='extra-bold-font'>
 						{props.roleName}
 						<Tooltip title={'Description'} arrow>
-							<span className='description-arrow'></span>
+							<span className='description-arrow' onClick={handleDescClick}></span>
 						</Tooltip>
 					</Typography>
 					<Popper
@@ -96,6 +103,7 @@ export const RoleCard: React.FC<any> = (props) => {
 			</Box>
 			<Box className='role-content'>
 				<Box className='user-avatar-count'>
+					{/*add remove-blue class when user count is not more then 1 */}
 					<AvatarGroup max={1}>
 						<Avatar alt='User Avtar'>
 							<UserAvtarIcon />
