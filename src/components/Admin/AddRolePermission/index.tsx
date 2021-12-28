@@ -7,12 +7,6 @@ import { getLocalStorageItem } from '../../../services/StorageService';
 import { useTranslation } from 'react-i18next';
 import RolesAndPermisson from './RolePermission';
 import { RoleListing } from './RoleListing';
-import { Table } from '@material-ui/core';
-import { TableBody } from '@material-ui/core';
-import { TableCell } from '@material-ui/core';
-import { TableContainer } from '@material-ui/core';
-import { TableHead } from '@material-ui/core';
-import { TableRow } from '@material-ui/core';
 
 export const RolesPermissionList: React.FC<any> = (props) => {
 	const { tabSelected, openRolePermissionDrawer, handleMenuClick, permissions, getPermissions } = props;
@@ -48,7 +42,6 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 	};
 
 	const handlePermissionChange = (roles: any, list: any, permissionIndex: any, roleIndex: any) => {
-		debugger;
 		let allRoles = [...rolesList];
 		let items = [...allPermissions];
 
@@ -161,53 +154,6 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 							</TableBody>
 						</Table>
 					</TableContainer>
-				</Box>
-			)} */}
-
-			{/* {allPermissions.length && rolesList && rolesList.length > 0 && ( 
-				<Box>
-					{rolesList && rolesList.length > 0 && (
-						<TableContainer>
-							<Table>
-								{allPermissions.map((permission: any, permissionIndex: any) => (
-									<Fragment>
-									<TableRow>
-										{rolesList.map((row: any, index: any) => (
-											<Fragment>
-
-												{permissionIndex === 0 && index === 0 &&
-													<TableCell align='center'></TableCell> 
-												}
-												
-												{permissionIndex !== 0 && index === 0 &&
-													<Fragment>
-														<TableCell align='center'>
-															{permissionIndex}, {index}
-															{permission.moduleName}
-														</TableCell>
-													</Fragment>
-												}
-												{permissionIndex === 0 ?
-													<Fragment>
-														<TableCell align='center'>
-															{row.roleName}
-														</TableCell>
-													</Fragment>
-												: <TableCell align='center' key={index}>
-														<Checkbox checked={row.isActive} 
-															// onChange={(e) => handlePermissionChange(role, list, index)} 
-														/>
-													</TableCell>
-												}
-											</Fragment>
-										))}
-									</TableRow>	
-
-									</Fragment>
-								))}
-							</Table>
-						</TableContainer>
-					)}
 				</Box>
 			)} */}
 
