@@ -30,7 +30,7 @@
 					@include border-radius(6px);
 					border-bottom: 1.4px solid $otherColor7;
 					.description-arrow {
-						background: url(../../../images/arrow-125.svg) no-repeat center 0;
+						background: url(../../../images/arrow-125.svg) no-repeat center center;
 						cursor: pointer;
 						font-size: 0px;
 						width: 15px;
@@ -210,6 +210,19 @@
 				opacity: 1;
 			}
 		}
+
+		.role-title {
+			@include flex;
+			align-items: center;
+			.MuiTypography-h3 {
+				&:hover {
+					.MuiFormControl-root.role-title-text-field {
+						opacity: 1;
+						pointer-events: initial;
+					}
+				}
+			}
+		}
 	}
 	.role-content {
 		@include flex;
@@ -274,5 +287,47 @@
 	}
 }
 /**role inline editing css start here**/
-.role-title-inline-editing {
+
+.MuiFormControl-root.role-title-text-field {
+	position: absolute;
+	top: 12px;
+	left: 0;
+	padding: 0 6px;
+	z-index: 99;
+	opacity: 0;
+	pointer-events: none;
+	.MuiInput-root {
+		border: 1.4px solid $otherColor17Light1;
+		background: #e5e5e5;
+		@include border-radius(6px);
+		padding: 0 10px;
+		&:before,
+		&:after {
+			display: none;
+		}
+		.MuiInputBase-input {
+			font-size: $fontSize2;
+			font-weight: $fontExtraBold;
+			line-height: $lineHeight3;
+			font-family: $adminFontFamily;
+			padding: 3px 0;
+		}
+		&.Mui-focused {
+			border: 1.4px solid $primaryColor1;
+			@include box-shadow(0px 0px 5px $primaryColor1Light2);
+			cursor: text;
+		}
+		&:hover {
+			cursor: pointer;
+			.MuiInputBase-input {
+				cursor: pointer;
+			}
+			&.Mui-focused {
+				cursor: text;
+				.MuiInputBase-input {
+					cursor: text;
+				}
+			}
+		}
+	}
 }

@@ -7,6 +7,7 @@ import {
 	ListItemAvatar,
 	ListItemText,
 	Popper,
+	TextField,
 	Tooltip,
 	Typography,
 } from '@material-ui/core';
@@ -33,12 +34,24 @@ export const RoleCard: React.FC<any> = (props) => {
 		<Box className='role-card'>
 			<Box className='role-head'>
 				<Box className='role-head-left'>
-					<Typography variant='h3' className='extra-bold-font'>
-						{props.roleName}
+					<Box className='role-title'>
+						<Typography variant='h3' className='extra-bold-font'>
+							{props.roleName}
+							<TextField
+								placeholder=''
+								fullWidth
+								InputLabelProps={{
+									shrink: true,
+								}}
+								value={props.roleName}
+								className='role-title-text-field'
+							/>
+						</Typography>
 						<Tooltip title={'Description'} arrow>
 							<span className='description-arrow'></span>
 						</Tooltip>
-					</Typography>
+					</Box>
+
 					<Popper
 						className='role-description-popup'
 						open={open}
