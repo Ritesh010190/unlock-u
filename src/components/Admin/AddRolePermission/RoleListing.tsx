@@ -15,7 +15,7 @@ import {
 import '../styles/rolesPage.scss';
 import { RoleCard } from './RoleCard';
 export const RoleListing: React.FC<any> = (props) => {
-	const {permissions, rolesList, checkModuleSelection, findPermission} = props;
+	const { permissions, rolesList, checkModuleSelection, findPermission } = props;
 	const [open, setOpen] = React.useState(false);
 
 	return (
@@ -38,55 +38,57 @@ export const RoleListing: React.FC<any> = (props) => {
 							</TableRow>
 						</TableHead>
 						<TableBody>
-						{permissions.map((permission: any, permissionIndex: any) => (
-							<Fragment key={permissionIndex}>
-								<TableRow hover onClick={() => setOpen(!open)}>
-									<TableCell>
-										<Box className='cell-wrap'>
-											<Typography variant='body1'>{permission.moduleName}</Typography>
-											<Typography variant='subtitle2' className='subtitle3'>
-												{permission.description}
-											</Typography>
-										</Box>
-									</TableCell>
-									{rolesList.map((roles: any, roleIndex: any) => (
-										<TableCell key={roleIndex}>
+							{permissions.map((permission: any, permissionIndex: any) => (
+								<Fragment key={permissionIndex}>
+									<TableRow hover onClick={() => setOpen(!open)}>
+										<TableCell>
 											<Box className='cell-wrap'>
-												<Checkbox
-													aria-label='Permission Checkbox'
-													key={permission.moduleId}
-													checked={true}
-													// indeterminate={checkModuleSelection(roles, list)}
-													// onChange={(e) => handlePermissionChange(roles, permission, permissionIndex, roleIndex)}
-													/>
+												<Typography variant='body1'>{permission.moduleName}</Typography>
+												<Typography variant='subtitle2' className='subtitle3'>
+													{permission.description}
+												</Typography>
 											</Box>
 										</TableCell>
-									))}
-								</TableRow>
-
-								<Collapse in={open} timeout='auto' unmountOnExit>
-									{permission.permissions.length && permission.permissions.map((subPermission:any, subPermissionIndex:any) => (
-										<TableRow key={subPermissionIndex}>
-											<TableCell>
+										{rolesList.map((roles: any, roleIndex: any) => (
+											<TableCell key={roleIndex}>
 												<Box className='cell-wrap'>
-													<Typography variant='body1'>{subPermission.permissionName}</Typography>
+													<Checkbox
+														aria-label='Permission Checkbox'
+														key={permission.moduleId}
+														checked={true}
+														// indeterminate={checkModuleSelection(roles, list)}
+														// onChange={(e) => handlePermissionChange(roles, permission, permissionIndex, roleIndex)}
+													/>
 												</Box>
 											</TableCell>
-											{rolesList.map((role: any, index: any) => (
-												<TableCell align='center' key={index}>
-													<Box className='cell-wrap'>
-														<Checkbox disabled={role.isEditable} 
-															checked={findPermission(role, subPermission.permissionId) || role.permissionChanged} 
-															// onChange={(e) => changePermission(role, subPermission, index, findPermission(role, subPermission.permissionId))} 
-														/>
-													</Box>
-												</TableCell>
+										))}
+									</TableRow>
+
+									<Collapse in={open} timeout='auto' unmountOnExit>
+										{permission.permissions.length &&
+											permission.permissions.map((subPermission: any, subPermissionIndex: any) => (
+												<TableRow key={subPermissionIndex}>
+													<TableCell>
+														<Box className='cell-wrap'>
+															<Typography variant='body1'>{subPermission.permissionName}</Typography>
+														</Box>
+													</TableCell>
+													{rolesList.map((role: any, index: any) => (
+														<TableCell align='center' key={index}>
+															<Box className='cell-wrap'>
+																<Checkbox
+																	disabled={role.isEditable}
+																	checked={findPermission(role, subPermission.permissionId) || role.permissionChanged}
+																	// onChange={(e) => changePermission(role, subPermission, index, findPermission(role, subPermission.permissionId))}
+																/>
+															</Box>
+														</TableCell>
+													))}
+												</TableRow>
 											))}
-										</TableRow>	
-									))}
-								</Collapse>
-							</Fragment>
-						))}
+									</Collapse>
+								</Fragment>
+							))}
 						</TableBody>
 					</Table>
 				</TableContainer>

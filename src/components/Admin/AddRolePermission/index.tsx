@@ -101,13 +101,13 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 				<Box className='admin-tabpanel-head'>
 					<Typography variant='h2'>{t('manageRolePermission')}</Typography>
 				</Box>
-				<RoleListing 
-					{...props} 
-					permissions={allPermissions} 
-					rolesList={rolesList} 
-					checkModuleSelection={checkModuleSelection} 
+				<RoleListing
+					{...props}
+					permissions={allPermissions}
+					rolesList={rolesList}
+					checkModuleSelection={checkModuleSelection}
 					findPermission={findPermission}
-					/>
+				/>
 			</Box>
 
 			{/* {allPermissions.length && rolesList && rolesList.length > 0 && (
