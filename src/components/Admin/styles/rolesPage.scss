@@ -19,7 +19,7 @@
 			.MuiTableCell-head {
 				@include border-radius(6px);
 				&.MuiTableCell-stickyHeader {
-					background: $secondaryColor2;
+					background: transparent;
 				}
 				.cell-wrap {
 					padding: 1.25em 1.25em 1.25em 1.25em;
@@ -30,7 +30,7 @@
 					@include border-radius(6px);
 					border-bottom: 1.4px solid $otherColor7;
 					.description-arrow {
-						background: url(../../../images/arrow-125.svg) no-repeat center 0;
+						background: url(../../../images/arrow-125.svg) no-repeat center center;
 						cursor: pointer;
 						font-size: 0px;
 						width: 15px;
@@ -160,8 +160,8 @@
 			min-width: 320px;
 			left: 0;
 			position: sticky;
+			//border-radius: 6px 0px 0px 6px;
 			z-index: 1;
-			width: 100%;
 			.cell-wrap {
 				//border-left: 1.4px solid $otherColor7;
 				//border-radius: 6px 0px 0px 6px;
@@ -177,12 +177,6 @@
 		@include flex;
 		justify-content: space-between;
 		margin-bottom: 0.9375em;
-		.role-head-left{
-			.MuiTypography-h3{
-				@include flex;
-				align-items: flex-end;
-			}
-		}
 		.role-head-right {
 			@include flex;
 			align-items: center;
@@ -216,6 +210,19 @@
 				opacity: 1;
 			}
 		}
+
+		.role-title {
+			@include flex;
+			align-items: center;
+			.MuiTypography-h3 {
+				&:hover {
+					.MuiFormControl-root.role-title-text-field {
+						opacity: 1;
+						pointer-events: initial;
+					}
+				}
+			}
+		}
 	}
 	.role-content {
 		@include flex;
@@ -223,7 +230,7 @@
 		align-items: center;
 		.role-status {
 			.MuiTypography-subtitle2 {
-				padding: 0 0.7em;
+				padding: 0 0.4375em;
 				background: $otherColor2;
 				color: $whiteColor;
 				line-height: 16px;
@@ -275,6 +282,51 @@
 				height: 30px;
 				margin-top: 0;
 				color: $primaryColor2Light5;
+			}
+		}
+	}
+}
+/**role inline editing css start here**/
+
+.MuiFormControl-root.role-title-text-field {
+	position: absolute;
+	top: 12px;
+	left: 0;
+	padding: 0 6px;
+	z-index: 99;
+	opacity: 0;
+	pointer-events: none;
+	.MuiInput-root {
+		border: 1.4px solid $otherColor17Light1;
+		background: #e5e5e5;
+		@include border-radius(6px);
+		padding: 0 10px;
+		&:before,
+		&:after {
+			display: none;
+		}
+		.MuiInputBase-input {
+			font-size: $fontSize2;
+			font-weight: $fontExtraBold;
+			line-height: $lineHeight3;
+			font-family: $adminFontFamily;
+			padding: 3px 0;
+		}
+		&.Mui-focused {
+			border: 1.4px solid $primaryColor1;
+			@include box-shadow(0px 0px 5px $primaryColor1Light2);
+			cursor: text;
+		}
+		&:hover {
+			cursor: pointer;
+			.MuiInputBase-input {
+				cursor: pointer;
+			}
+			&.Mui-focused {
+				cursor: text;
+				.MuiInputBase-input {
+					cursor: text;
+				}
 			}
 		}
 	}
