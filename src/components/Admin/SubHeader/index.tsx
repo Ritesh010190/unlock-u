@@ -1,13 +1,24 @@
-import { Box, Button } from '@material-ui/core';
-import React, { useState } from 'react';
+import { Box, Button, ListItem, ListItemAvatar, ListItemText } from '@material-ui/core';
+import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { AddIconSvg } from '../../../config/svg/CommonSvg';
 import { AdminListingTabs } from '../AdminListingTabs';
 import { PopperMenu } from '../CommonComponent/PopperMenu';
+import { AddRoleIcon, AddUserIcon } from '../svg/CommonSvgIcon';
 
 export const SubHeader: React.FC<any> = (props) => {
-	const { tabSelected } = props;
+	const { tabSelected, handleMenuClick } = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
+	const { t } = useTranslation();
+
+	useEffect(() => {
+		if (tabSelected) {
+			setAnchorEl(null);
+			setOpen(false);
+		}
+	}, [tabSelected]);
+
 	const handleClick = (event: any) => {
 		setAnchorEl(anchorEl ? null : event.currentTarget);
 		setOpen(true);
@@ -17,16 +28,47 @@ export const SubHeader: React.FC<any> = (props) => {
 		setOpen(false);
 	};
 	return (
-		<Box className='adminsubHeader'>
-			<Box className='adminsubHeaderInner'>
+		<Box className='page-subheader'>
+			<Box className='page-subheader-inner'>
 				<AdminListingTabs tabSelected={props.tabSelected} handleTabChange={props.handleTabChange} {...props} />
 
 				{tabSelected === 1 && (
-					<Box className='adminsubHeader-right'>
+					<Box className='page-subheader-right'>
 						<Button className={open ? 'add-btn active' : 'add-btn'} color='primary' onClick={handleClick}>
 							<AddIconSvg />
 						</Button>
-						<PopperMenu anchorEl={anchorEl} open={open} handleClose={handleClose} {...props} />
+						<PopperMenu
+							{...props}
+							anchorEl={anchorEl}
+							open={open}
+							handleClose={handleClose}
+							children={
+								<>
+									<ListItem
+										onClick={(e: any) => {
+											handleClose(e);
+										}}
+									>
+										<ListItemAvatar>
+											<AddUserIcon />
+										</ListItemAvatar>
+										<ListItemText primary={t('addUserLabel')} />
+									</ListItem>
+									<ListItem
+										onClick={(e: any) => {
+											handleClose(e);
+											handleMenuClick(e);
+										}}
+									>
+										<ListItemAvatar>
+											<AddRoleIcon />
+										</ListItemAvatar>
+										<ListItemText primary={t('addRolesLabel')} />
+									</ListItem>
+								</>
+							}
+							connectorIcon={true}
+						></PopperMenu>
 					</Box>
 				)}
 			</Box>

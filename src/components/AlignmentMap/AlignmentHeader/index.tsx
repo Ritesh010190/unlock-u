@@ -16,7 +16,6 @@ import {
 	getEndDateForEveryMonthForQuarter,
 	getUserDetails,
 	GAmodalView,
-	GAevent,
 } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
 import { KrAcceptAttributes } from '../../OkrAction/KrAcceptAttributes';
@@ -32,8 +31,6 @@ import { AlignmentMapFilter } from '../AlignmentMapFilter';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
 import { ALIGNMENTMAPS, HOME } from '../../../config/app-url';
 import Feedback from '../../Feedback';
-import { CreateAlignOkr } from '../../OkrAction/CreateAlignOkr';
-import { AlignmentMap } from '../../../config/url';
 
 export const AlignmentHeader: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
