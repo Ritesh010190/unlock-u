@@ -64,7 +64,7 @@ export const RoleListing: React.FC<any> = (props) => {
 										))}
 									</TableRow>
 
-									{/* <Collapse in={open} timeout='auto' unmountOnExit> */}
+									<Collapse in={open} timeout='auto' unmountOnExit>
 										{permission.permissions.length &&
 											permission.permissions.map((subPermission: any, subPermissionIndex: any) => (
 												<TableRow key={subPermissionIndex}>
@@ -86,7 +86,7 @@ export const RoleListing: React.FC<any> = (props) => {
 													))}
 												</TableRow>
 											))}
-									{/* </Collapse> */}
+									</Collapse>
 								</Fragment>
 							))}
 						</TableBody>
