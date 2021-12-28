@@ -18,6 +18,7 @@ import { PopperMenu } from '../CommonComponent/PopperMenu';
 import { AvatarGroup } from '@material-ui/lab';
 
 export const RoleCard: React.FC<any> = (props) => {
+	const {handleManageUsersTab, handleEditRole, role} = props; 
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
 	const handleClick = (event: any) => {
@@ -61,7 +62,7 @@ export const RoleCard: React.FC<any> = (props) => {
 					</Popper>
 				</Box>
 				<Box className={`role-head-right ${open ? 'active' : ''}`}>
-					<OKRButton className='edit-role-btn' icon={<EditIcon />} title={t('editDetailsTooltipText')} />
+					<OKRButton className='edit-role-btn' handleClick={() => handleEditRole(role)} icon={<EditIcon />} title={t('editDetailsTooltipText')} />
 					<OKRButton className='role-menu-btn' handleClick={handleClick} icon={<KababIcon />} />
 					<PopperMenu
 						anchorEl={anchorEl}
@@ -95,7 +96,7 @@ export const RoleCard: React.FC<any> = (props) => {
 				</Box>
 			</Box>
 			<Box className='role-content'>
-				<Box className='user-avatar-count'>
+				<Box className='user-avatar-count' onClick={() => handleManageUsersTab(role)}>
 					{/*add remove-blue class when user count is not more then 1 */}
 					<AvatarGroup max={1}>
 						<Avatar alt='User Avtar'>

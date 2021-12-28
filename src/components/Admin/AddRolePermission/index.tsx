@@ -7,19 +7,14 @@ import { getLocalStorageItem } from '../../../services/StorageService';
 import { useTranslation } from 'react-i18next';
 import RolesAndPermisson from './RolePermission';
 import { RoleListing } from './RoleListing';
-import { Table } from '@material-ui/core';
-import { TableBody } from '@material-ui/core';
-import { TableCell } from '@material-ui/core';
-import { TableContainer } from '@material-ui/core';
-import { TableHead } from '@material-ui/core';
-import { TableRow } from '@material-ui/core';
 
 export const RolesPermissionList: React.FC<any> = (props) => {
-	const { tabSelected, openRolePermissionDrawer, handleMenuClick, permissions, getPermissions } = props;
+	const { tabSelected, openRolePermissionDrawer, handleMenuClick, permissions, getPermissions, getRole } = props;
 	const { t } = useTranslation();
 	const loginUser = JSON.parse(getLocalStorageItem('userDetail') || '');
 	const [rolesList, setRolesList] = React.useState<any>({});
 	const [allPermissions, setAllPermission] = useState<any>([]);
+	const [manageUsers, setManageUsers] = useState<boolean>(false);
 
 	useEffect(() => {
 		if (tabSelected === 1) {
@@ -48,7 +43,6 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 	};
 
 	const handlePermissionChange = (roles: any, list: any, permissionIndex: any, roleIndex: any) => {
-		debugger;
 		let allRoles = [...rolesList];
 		let items = [...allPermissions];
 
@@ -95,6 +89,26 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 		setRolesList(allRoles);
 	};
 
+	/**
+	 * Handle edit click
+	 */
+
+	const handleEditRole = (role:any) => {
+		let data = `${role.roleId}`;
+		setManageUsers(false);
+		handleMenuClick();
+		getRole(data).then((response:any) => {
+			
+		}).catch((err:any) => {
+
+		});
+	}
+
+	const handleManageUsersTab = (role:any) => {
+		setManageUsers(true);
+		handleMenuClick();
+	}
+
 	return (
 		<Fragment>
 			<Box className='admin-tabpanel-inner'>
@@ -107,116 +121,18 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 					rolesList={rolesList}
 					checkModuleSelection={checkModuleSelection}
 					findPermission={findPermission}
+					handleEditRole={handleEditRole}
+					handleManageUsersTab={handleManageUsersTab}
 				/>
 			</Box>
-
-			{/* {allPermissions.length && rolesList && rolesList.length > 0 && (
-				<Box>
-					<TableContainer>
-						<Table>
-							<TableHead>
-								<TableRow>
-									<TableCell align='center'>Permission</TableCell>
-									{rolesList.map((row: any, index: any) => (
-										<TableCell align='center' key={index}>
-											{row.roleName}
-										</TableCell>
-									))}
-								</TableRow>
-							</TableHead>
-							<TableBody>
-								{allPermissions.map((permission: any, permissionIndex: any) => (
-									<Fragment key={permissionIndex}>
-										<TableRow>
-											<TableCell>
-												{permission.moduleName}
-											</TableCell>
-											{rolesList.map((roles: any, roleIndex: any) => (
-												<TableCell align='center' key={roleIndex}>
-													<Checkbox
-														key={permission.moduleId}
-														checked={checkModuleSelection(roles, permission)}
-														// indeterminate={checkModuleSelection(roles, list)}
-														// onChange={(e) => handlePermissionChange(roles, permission, permissionIndex, roleIndex)}
-														/>
-												</TableCell>
-											))}
-										</TableRow>
-
-										
-										{permission.permissions.length && permission.permissions.map((subPermission:any, subPermissionIndex:any) => (
-											<TableRow key={subPermissionIndex}>
-												<TableCell>{subPermission.permissionName}</TableCell>
-												{rolesList.map((role: any, index: any) => (
-													<TableCell align='center' key={index}>
-														<Checkbox disabled={role.isEditable} checked={findPermission(role, subPermission.permissionId) || role.permissionChanged} 
-															onChange={(e) => changePermission(role, subPermission, index, findPermission(role, subPermission.permissionId))} 
-														/>
-													</TableCell>
-												))}
-											</TableRow>	
-										))}
-									</Fragment>
-								))}
-							</TableBody>
-						</Table>
-					</TableContainer>
-				</Box>
-			)} */}
-
-			{/* {allPermissions.length && rolesList && rolesList.length > 0 && ( 
-				<Box>
-					{rolesList && rolesList.length > 0 && (
-						<TableContainer>
-							<Table>
-								{allPermissions.map((permission: any, permissionIndex: any) => (
-									<Fragment>
-									<TableRow>
-										{rolesList.map((row: any, index: any) => (
-											<Fragment>
-
-												{permissionIndex === 0 && index === 0 &&
-													<TableCell align='center'></TableCell> 
-												}
-												
-												{permissionIndex !== 0 && index === 0 &&
-													<Fragment>
-														<TableCell align='center'>
-															{permissionIndex}, {index}
-															{permission.moduleName}
-														</TableCell>
-													</Fragment>
-												}
-												{permissionIndex === 0 ?
-													<Fragment>
-														<TableCell align='center'>
-															{row.roleName}
-														</TableCell>
-													</Fragment>
-												: <TableCell align='center' key={index}>
-														<Checkbox checked={row.isActive} 
-															// onChange={(e) => handlePermissionChange(role, list, index)} 
-														/>
-													</TableCell>
-												}
-											</Fragment>
-										))}
-									</TableRow>	
-
-									</Fragment>
-								))}
-							</Table>
-						</TableContainer>
-					)}
-				</Box>
-			)} */}
-
 			{openRolePermissionDrawer && (
 				<RolesAndPermisson
 					{...props}
 					openRolePermissionDrawer={openRolePermissionDrawer}
 					handleMenuClick={handleMenuClick}
 					fetchRolePermission={fetchRolePermission}
+					manageUsers={manageUsers}
+					setManageUsers={setManageUsers}
 				/>
 			)}
 		</Fragment>
