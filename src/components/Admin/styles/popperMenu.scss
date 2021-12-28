@@ -1,7 +1,7 @@
 @import '../styles/globalVariable.scss';
 
-.create-popper-menu {
-	max-width: 235px;
+.popper-menu {
+	max-width: 14.6875em;
 	width: 100%;
 	z-index: 999;
 	.MuiPaper-root {
@@ -58,6 +58,10 @@
 					@include flex;
 					align-items: center;
 					margin-right: 0.625em;
+					svg {
+						max-width: 17px;
+						max-height: 17px;
+					}
 				}
 				&:last-child {
 					border-bottom: none;
@@ -65,6 +69,25 @@
 				}
 				&:hover {
 					background: $otherColor14;
+				}
+			}
+		}
+	}
+
+	/**popper-menu-type1**/
+	&.popper-menu-type1 {
+		max-width: 13.75em;
+		.MuiPaper-root {
+			ul {
+				li {
+					padding-top: 0.625em;
+					padding-bottom: 0.625em;
+					.MuiListItemAvatar-root {
+						svg {
+							max-width: 0.875em;
+							max-height: 0.875em;
+						}
+					}
 				}
 			}
 		}

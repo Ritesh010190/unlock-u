@@ -12,8 +12,8 @@ export const AdminTabPanel: React.FC<any> = (props: any) => {
 		<Box
 			role='tabpanel'
 			hidden={value !== index}
-			id={`notification-tabpanel-${index}`}
-			aria-labelledby={`notification-tab-${index}`}
+			id={`admin-tab-${index}`}
+			aria-labelledby={`admin-tab-${index}`}
 			{...other}
 		>
 			{value === index && <Box p={0}>{children}</Box>}
@@ -29,7 +29,7 @@ AdminTabPanel.propTypes = {
 
 function a11yProps(index: number) {
 	return {
-		id: `admin-tab-${index}`,
+		id: `admin-tabpanel-${index}`,
 		'aria-controls': `admin-tabpanel-${index}`,
 	};
 }
