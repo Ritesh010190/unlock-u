@@ -140,7 +140,7 @@ export default function rolesReducer(state = INITIAL_STATE, action) {
 		case actionTypes.ASSIGN_ROLES_PENDING: {
 			return {
 				...state,
-				permissions: []
+				permissions: [],
 			};
 		}
 		case actionTypes.GET_PERMISSIONS_SUCCESS: {

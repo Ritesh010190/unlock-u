@@ -29,7 +29,6 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 		allPermissions && setAllPermission(permissions);
 	}, [permissions]);
 
-
 	/**
 	 * Fetch all permissions
 	 */
@@ -55,52 +54,53 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 		{ id: 5, name: 'Report &amp; dashboard' },
 	]);
 
-	const handlePermissionChange = (roles:any, list:any, permissionIndex:any, roleIndex:any) => {
+	const handlePermissionChange = (roles: any, list: any, permissionIndex: any, roleIndex: any) => {
 		debugger;
 		let allRoles = [...rolesList];
 		let items = [...allPermissions];
-		
+
 		let moduleId = items[permissionIndex].moduleId; //permission module id
-		items[permissionIndex].permissions.map((item:any) => item.isActive = false);
+		items[permissionIndex].permissions.map((item: any) => (item.isActive = false));
 
 		let updateRoles = allRoles.map((role) => {
-			role.length && role.permissions.map((item:any) => {
-				if(item.moduleId === moduleId){
-					return{
-						...item,
-						isActive: false
+			role.length &&
+				role.permissions.map((item: any) => {
+					if (item.moduleId === moduleId) {
+						return {
+							...item,
+							isActive: false,
+						};
 					}
-				}
-				return item;
-			});
-		})
+					return item;
+				});
+		});
 		setRolesList(updateRoles);
 		setAllPermission(items);
 	};
 
-	const checkModuleSelection = (permissions:any, rolesList:any) => {
+	const checkModuleSelection = (permissions: any, rolesList: any) => {
 		// console.log(permissions, rolesList);
 		let isAllChecked = true;
-		let rolesLists = rolesList.length ? rolesList.filter((item:any) => !item.isActive) : []; 
-		if(rolesLists.length){
+		let rolesLists = rolesList.length ? rolesList.filter((item: any) => !item.isActive) : [];
+		if (rolesLists.length) {
 			isAllChecked = false;
 		}
 		return isAllChecked;
-	}
-	
-	const findPermission = (roles:any, permissionid:any) => {
-		if(roles.permissions.length){
-			let isTrue = roles.permissions.find((role:any) => role.permissionId === permissionid);
+	};
+
+	const findPermission = (roles: any, permissionid: any) => {
+		if (roles.permissions.length) {
+			let isTrue = roles.permissions.find((role: any) => role.permissionId === permissionid);
 			return isTrue !== null ? true : false;
 		}
 		return false;
-	}
+	};
 
-	const changePermission = (role:any, permission:any, roleIndex:number, checkStatus:boolean) => {
+	const changePermission = (role: any, permission: any, roleIndex: number, checkStatus: boolean) => {
 		let allRoles = [...rolesList];
 		allRoles[roleIndex].permissionChanged = !checkStatus;
 		setRolesList(allRoles);
-	}
+	};
 
 	return (
 		<Fragment>
@@ -131,24 +131,33 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 															checked={checkModuleSelection(roles, permission)}
 															// indeterminate={checkModuleSelection(roles, list)}
 															// onChange={(e) => handlePermissionChange(roles, permission, permissionIndex, roleIndex)}
-															/>
+														/>
 													</TableCell>
 												))}
 											</TableRow>
 
-											
-											{permission.permissions.length && permission.permissions.map((subPermission:any, subPermissionIndex:any) => (
-												<TableRow key={subPermissionIndex}>
-													<TableCell>{subPermission.permissionName}</TableCell>
-													{rolesList.map((role: any, index: any) => (
-														<TableCell align='center' key={index}>
-															<Checkbox disabled={role.isEditable} checked={findPermission(role, subPermission.permissionId) || role.permissionChanged} 
-																onChange={(e) => changePermission(role, subPermission, index, findPermission(role, subPermission.permissionId))} 
-															/>
-														</TableCell>
-													))}
-												</TableRow>	
-											))}
+											{permission.permissions.length &&
+												permission.permissions.map((subPermission: any, subPermissionIndex: any) => (
+													<TableRow key={subPermissionIndex}>
+														<TableCell>{subPermission.permissionName}</TableCell>
+														{rolesList.map((role: any, index: any) => (
+															<TableCell align='center' key={index}>
+																<Checkbox
+																	disabled={role.isEditable}
+																	checked={findPermission(role, subPermission.permissionId) || role.permissionChanged}
+																	onChange={(e) =>
+																		changePermission(
+																			role,
+																			subPermission,
+																			index,
+																			findPermission(role, subPermission.permissionId)
+																		)
+																	}
+																/>
+															</TableCell>
+														))}
+													</TableRow>
+												))}
 										</Fragment>
 									))}
 								</TableBody>
@@ -204,7 +213,6 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 					)}
 				</Box>
 			)} */}
-
 
 			{openRolePermissionDrawer && (
 				<RolesAndPermisson
