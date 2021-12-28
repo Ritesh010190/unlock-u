@@ -25,7 +25,12 @@ export const Admin: React.FC<any> = (props: any) => {
 
 	return (
 		<div className='admin-area'>
-			<SubHeader handleTabChange={handleTabChange} handleMenuClick={handleMenuClick} tabSelected={tabSelected} />
+			<SubHeader
+				handleTabChange={handleTabChange}
+				handleMenuClick={handleMenuClick}
+				tabSelected={tabSelected}
+				{...props}
+			/>
 			<Box className='admin-tabPanel'>
 				<AdminTabPanel value={tabSelected} index={0} className='admin-user-tab'>
 					<Users {...props} tabSelected={tabSelected} />

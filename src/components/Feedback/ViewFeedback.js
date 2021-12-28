@@ -16,7 +16,7 @@ import {
 import { useSnackbar } from 'notistack';
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 import LinearLoader from '../Common/Loader';
-import { getTime, getUserDetails, getUserName, isModulePermission } from '../../config/utils';
+import { getTime, getUserDetails, getUserName } from '../../config/utils';
 import { REQUEST_TYPE_FEEDBACK } from '../../config/constant';
 import { useTranslation } from 'react-i18next';
 
@@ -370,24 +370,23 @@ export default function ViewFeedback(props) {
 													</form>
 												) : (
 													<div className='okr-form-action'>
-														{isModulePermission(2, 'Feedback', 'Feedback Request 1:1') && (
-															<Button
-																className='request-btn btn4'
-																color='primary'
-																onClick={(e) =>
-																	props.handleRequestOnToOne(
-																		e,
-																		REQUEST_TYPE_FEEDBACK,
-																		feedback.feedbackDetailId,
-																		feedback.employeeId,
-																		'',
-																		1
-																	)
-																}
-															>
-																{t('viewrequestOnetoOne')}
-															</Button>
-														)}
+														<Button
+															className='request-btn btn4'
+															color='primary'
+															onClick={(e) =>
+																props.handleRequestOnToOne(
+																	e,
+																	REQUEST_TYPE_FEEDBACK,
+																	feedback.feedbackDetailId,
+																	feedback.employeeId,
+																	'',
+																	1
+																)
+															}
+														>
+															{t('viewrequestOnetoOne')}
+														</Button>
+
 														<Button className='submitBtn btn1' onClick={(e) => showForm(e)}>
 															{t('reply')}
 														</Button>

@@ -9,6 +9,7 @@ import {
 	addRolesPermissionAPI,
 	getRolesAndPermissionAPI,
 	getRolesAPI,
+	getEmployeePermissionAPI,
 } from '../services/RolesService';
 import { showLoader } from './common';
 
@@ -165,5 +166,30 @@ export const getRoles = (data) => {
 export const getRolesAndPermission = (data) => {
 	return () => {
 		return getRolesAndPermissionAPI(data);
+	};
+};
+
+const getPermissionPending = () => ({
+	type: actionTypes.GET_PERMISSION_PENDING,
+});
+const getPermissionCompleted = (payload) => ({
+	type: actionTypes.GET_PERMISSION_SUCCESS,
+	payload,
+});
+const getPermissionFailed = (error) => ({
+	type: actionTypes.GET_PERMISSION_FAILED,
+	error,
+});
+
+export const getEmployeePermission = (data) => {
+	return (dispatch) => {
+		dispatch(getPermissionPending());
+		return getEmployeePermissionAPI(data)
+			.then((response) => {
+				dispatch(getPermissionCompleted(response.data));
+			})
+			.catch((error) => {
+				dispatch(getPermissionFailed(error));
+			});
 	};
 };

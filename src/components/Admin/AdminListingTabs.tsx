@@ -1,9 +1,9 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { Box, Tab, Tabs } from '@material-ui/core';
-import { AllOkrsIcon } from '../../config/svg/MyGoalSvg';
 import { useTranslation } from 'react-i18next';
 import { OrgIcon, PermissionIcon, UserIcon } from './svg/CommonSvgIcon';
+import { checkPermission } from '../../config/rolePermission';
 
 export const AdminTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;
@@ -35,13 +35,19 @@ function a11yProps(index: number) {
 }
 
 export const AdminListingTabs: React.FC<any> = (props) => {
-	const { handleTabChange = {}, tabSelected = 0 } = props;
+	const { handleTabChange = {}, tabSelected = 0, getPermissionResult } = props;
 	const { t } = useTranslation();
 	return (
 		<Tabs className='admin-tabs' value={tabSelected} onChange={handleTabChange} aria-label='Admin Tabs'>
-			<Tab icon={<UserIcon />} label={t('manageUsers')} value={0} {...a11yProps(0)} />
-			<Tab icon={<PermissionIcon />} label={t('role&Permission')} value={1} {...a11yProps(1)} />
-			<Tab icon={<OrgIcon />} label={t('organizationLabel')} value={2} {...a11yProps(2)} />
+			{checkPermission(getPermissionResult.employeePermissions, 3, 11) && (
+				<Tab icon={<UserIcon />} label={t('manageUsers')} value={0} {...a11yProps(0)} />
+			)}
+			{checkPermission(getPermissionResult.employeePermissions, 4, 15) && (
+				<Tab icon={<PermissionIcon />} label={t('role&Permission')} value={1} {...a11yProps(1)} />
+			)}
+			{checkPermission(getPermissionResult.employeePermissions, 2, 6) && (
+				<Tab icon={<OrgIcon />} label={t('organizationLabel')} value={2} {...a11yProps(2)} />
+			)}
 		</Tabs>
 	);
 };

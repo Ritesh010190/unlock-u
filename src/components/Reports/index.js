@@ -138,7 +138,6 @@ const Reports = (props) => {
 		setWeeklyKrKey(-1);
 	};
 	const { t } = useTranslation();
-	const krweek = `${KRWeek}`;
 	return (
 		<div key={`${chartIndex}_main`}>
 			<Box>

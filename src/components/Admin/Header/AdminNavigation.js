@@ -1,13 +1,10 @@
 import React, { useEffect } from 'react';
-import { useHistory } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { MenuList, MenuItem, Link } from '@material-ui/core';
-import { HOME, ORGANIZATIONS, INSIGHT, ALIGNMENTMAPS, ROLES, USERS, ADMIN } from '../../../config/app-url';
-import { removeLocalStorageItem } from '../../../services/StorageService';
+import { HOME, INSIGHT, ALIGNMENTMAPS, ADMIN } from '../../../config/app-url';
 
 export default function AdminNavigation(props) {
 	const { currentRoute, updateRoute, location } = props;
-	const history = useHistory();
 	const { t } = useTranslation();
 
 	useEffect(() => {
@@ -15,14 +12,6 @@ export default function AdminNavigation(props) {
 		updateRoute(path);
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
-
-	/** update current route */
-	const updateCurrentRoute = (e, route) => {
-		removeLocalStorageItem('currentUser');
-		e.preventDefault();
-		updateRoute(route);
-		history.push(route);
-	};
 
 	return (
 		<MenuList>

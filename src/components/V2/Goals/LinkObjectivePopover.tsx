@@ -318,7 +318,7 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 											</ul>
 										) : linkObjectiveLoading ? (
 											<div className='teams-loader'>
-												<span>Loading...</span>
+												<span>{t('loading')}</span>
 											</div>
 										) : (
 											<NoRecordFound />
