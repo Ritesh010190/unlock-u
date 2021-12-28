@@ -197,9 +197,9 @@ export const getPermissions = (data) => {
 			})
 			.catch(() => {
 				dispatch(assignRolesFailed('failed'));
-			})
+			});
 	};
-}
+};
 
 const getPermissionPending = () => ({
 	type: actionTypes.GET_PERMISSION_PENDING,
