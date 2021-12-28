@@ -66,11 +66,14 @@ export const RoleCard: React.FC<any> = (props) => {
 			</Box>
 			<Box className='role-content'>
 				<Box className='user-avatar-count'>
+					{/*add remove-blue class when user count is not more then 1 */}
 					<AvatarGroup max={1}>
 						<Avatar alt='User Avtar'>
 							<UserAvtarIcon />
 						</Avatar>
-						<Avatar alt='Remy Sharp'>B</Avatar>
+						<Avatar alt='Remy Sharp' className='remove-blue'>
+							B
+						</Avatar>
 					</AvatarGroup>
 				</Box>
 				<Box className='role-status'>

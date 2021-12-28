@@ -10,6 +10,7 @@
 .roles-listing {
 	box-shadow: none;
 	background: none;
+	@include custom-scrollbar;
 	table {
 		position: relative;
 		border-collapse: separate; /* Don't collapse */
@@ -239,6 +240,7 @@
 		min-height: 30px;
 		width: auto;
 		height: 30px;
+
 		svg {
 			max-width: 14px;
 			max-height: 14px;
@@ -258,6 +260,16 @@
 			z-index: 99 !important;
 			position: relative;
 			@include border-radius(100px);
+			&.remove-blue {
+				background: $otherColor14;
+				border: 1px solid $whiteColor;
+				min-width: 30px;
+				min-height: 30px;
+				width: auto;
+				height: 30px;
+				margin-top: 0;
+				color: $primaryColor2Light5;
+			}
 		}
 	}
 }
