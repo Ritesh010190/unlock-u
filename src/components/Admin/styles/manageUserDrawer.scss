@@ -1,0 +1,50 @@
+@import '../styles/globalVariable.scss';
+/**manage user drawer**/
+.add-user-field {
+	@include flex;
+	align-items: center;
+	.MuiButton-root {
+		margin-right: 7px;
+	}
+	.MuiTypography-subtitle1 {
+		color: $otherColor18;
+	}
+}
+.manage-user-drawer {
+	padding: 0 60px;
+	.drawer-input-field {
+		padding-left: 0px;
+		padding-right: 0px;
+		padding-bottom: 30px;
+	}
+	.drawer-user-search-field {
+		svg {
+			width: 18px;
+			height: 14px;
+		}
+		.MuiInputBase-root {
+			padding: 0 18px !important;
+			.MuiInputBase-input {
+				padding: 13px 0;
+			}
+		}
+	}
+	.users-listing {
+		margin: 8px -10px 0;
+		.chip-group {
+			@include flex;
+			flex-wrap: wrap;
+		}
+		.users-list-content {
+			.users-list-row {
+				.MuiList-root {
+					.MuiListItem-gutters {
+						.btn-cross {
+							right: -5px;
+						}
+					}
+				}
+			}
+		}
+	}
+}

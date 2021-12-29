@@ -85,26 +85,29 @@
 			align-items: center;
 
 			.MuiListItem-gutters {
-				padding: 0;
+				padding: 0 0 0 1.25em;
+				position: relative;
 				&.user-col1 {
 					width: 49%;
+					padding-left: 0;
+					&::before {
+						display: none;
+					}
 				}
 				&.user-col2 {
 					width: 50%;
-					position: relative;
-					padding-left: 1.25em;
-					&:before {
-						content: '';
-						width: 2px;
-						height: 0.8125em;
-
-						background: linear-gradient(to bottom, rgba(41, 41, 41, 0.2) 0%, #292929 100%);
-						opacity: 0.2;
-						position: absolute;
-						left: 0;
-					}
+					//padding-left: 1.25em;
 				}
+				&:before {
+					content: '';
+					width: 2px;
+					height: 0.8125em;
 
+					background: linear-gradient(to bottom, rgba(41, 41, 41, 0.2) 0%, #292929 100%);
+					opacity: 0.2;
+					position: absolute;
+					left: 0;
+				}
 				.sortable-label {
 					@include flex;
 					align-items: center;
@@ -132,17 +135,18 @@
 			.MuiList-root {
 				@include flex;
 				align-items: flex-start;
+
 				.MuiListItem-gutters {
-					padding: 0px;
+					padding: 0px 0 0 1.25em;
+					position: relative;
+					align-items: flex-start;
 					&.user-col1 {
 						width: 49%;
-						align-items: flex-start;
+						padding-left: 0;
 					}
 					&.user-col2 {
 						width: 50%;
-						position: relative;
-						padding-left: 1.25em;
-						align-items: flex-start;
+
 						.MuiTypography-h4 {
 							padding-right: 1em;
 							white-space: normal;
@@ -180,6 +184,55 @@
 						.btn-cross {
 							opacity: 1;
 							pointer-events: initial;
+						}
+					}
+				}
+			}
+		}
+	}
+
+	/**user listing 3 column**/
+	&.users-listing-three-col {
+		.users-list-head {
+			.MuiList-root {
+				.MuiListItem-gutters {
+					&.user-col1 {
+						width: 40%;
+						padding-left: 0;
+						&::before {
+							display: none;
+						}
+					}
+					&.user-col2 {
+						width: 40%;
+					}
+					&.user-col3 {
+						width: 20%;
+					}
+					&.user-col4 {
+						width: 10px;
+						&::before {
+							display: none;
+						}
+					}
+				}
+			}
+		}
+		.users-list-content {
+			.users-list-row {
+				.MuiList-root {
+					.MuiListItem-gutters {
+						&.user-col1 {
+							width: 40%;
+						}
+						&.user-col2 {
+							width: 40%;
+						}
+						&.user-col3 {
+							width: 20%;
+						}
+						&.user-col4 {
+							width: 10px;
 						}
 					}
 				}
