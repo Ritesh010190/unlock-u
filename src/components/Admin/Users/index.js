@@ -409,7 +409,7 @@ export default function Users(props) {
 				drawer={drawer}
 				userDetail={userDetail}
 				organizationList={organizationList}
-				roleList={props.listMasterDataResult.roleMasterDetails}
+				roleList={props.listRolesResult}
 				userList={props.listUsersResult.records}
 				checkUserSelected={checkUserSelected}
 				checkedUser={checkedUser}
