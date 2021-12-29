@@ -18,6 +18,11 @@ import { RightArrowIcon } from '../svg/CommonSvgIcon';
 export const RoleListing: React.FC<any> = (props) => {
 	const { permissions, rolesList, checkModuleSelection, findPermission } = props;
 	const [open, setOpen] = React.useState(false);
+	const handleTableRowClick = (e: any) => {
+		e.preventDefault();
+		e.stopPropagation();
+		setOpen(!open);
+	};
 
 	return (
 		<Fragment>
@@ -41,7 +46,7 @@ export const RoleListing: React.FC<any> = (props) => {
 						<TableBody>
 							{permissions.map((permission: any, permissionIndex: any) => (
 								<Fragment key={permissionIndex}>
-									<TableRow hover onClick={() => setOpen(!open)} className={`${open ? 'expandRow' : ''}`}>
+									<TableRow hover onClick={handleTableRowClick} className={`${open ? 'expandRow' : ''}`}>
 										<TableCell>
 											<Box className='cell-wrap'>
 												<Typography variant='body1'>{permission.moduleName}</Typography>

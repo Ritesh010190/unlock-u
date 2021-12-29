@@ -20,7 +20,7 @@
 			.MuiTableCell-head {
 				@include border-radius(6px);
 				&.MuiTableCell-stickyHeader {
-					background: transparent;
+					background: $secondaryColor2;
 				}
 				.cell-wrap {
 					padding: 1.25em 1.25em 1.25em 1.25em;
