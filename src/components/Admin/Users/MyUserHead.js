@@ -28,6 +28,7 @@ import { DownArrowIcon } from '../../../config/svg/ArrowSvg';
 import { useTranslation } from 'react-i18next';
 import { UserSearchListPopover } from '../../Common/UserSearchListPopover';
 import { checkPermission } from '../../../config/rolePermission';
+import { addNewUsers, deleteUsers } from '../AdminConstant';
 
 export default function MyUserHead(props) {
 	const { t } = useTranslation();
@@ -220,7 +221,7 @@ export default function MyUserHead(props) {
 									</Tooltip>
 								)}
 							</div>
-							{checkPermission(getPermissionResult.employeePermissions, 3, 14) ? (
+							{checkPermission(getPermissionResult.employeePermissions, deleteUsers) ? (
 								<div className='user-delete'>
 									{checkedUser.length > 0 ? (
 										<Button
@@ -276,7 +277,7 @@ export default function MyUserHead(props) {
 								text={text}
 							/>
 						)} */}
-						{checkPermission(getPermissionResult.employeePermissions, 3, 12) ? (
+						{checkPermission(getPermissionResult.employeePermissions, addNewUsers) ? (
 							<Button className='add-btn' color='primary' onClick={(e) => handleAddNewUser(e)}>
 								<AddIconSvg />
 							</Button>

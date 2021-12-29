@@ -26,6 +26,7 @@ import { LockIconPurple } from '../../../config/svg/Action';
 import { useTranslation } from 'react-i18next';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import { checkPermission } from '../../../config/rolePermission';
+import { editUsers } from '../AdminConstant';
 
 export default function Users(props) {
 	const { licenseDetails, tabSelected, getPermissionResult } = props;
@@ -584,7 +585,7 @@ export default function Users(props) {
 											<Typography variant='subtitle1'>{user.roleName}</Typography>
 										</ListItem>
 										<ListItem className='user-col7'>
-											{checkPermission(getPermissionResult.employeePermissions, 3, 13) ? (
+											{checkPermission(getPermissionResult.employeePermissions, editUsers) ? (
 												<Button onClick={(e) => handleMenuClick(e, 'editUser', user)}>
 													<EditIcon />
 												</Button>

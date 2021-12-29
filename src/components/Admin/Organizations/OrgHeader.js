@@ -3,6 +3,7 @@ import { Button, Typography, InputBase } from '@material-ui/core';
 import { AddIconSvg, SearchIcon } from '../../../config/svg/CommonSvg';
 import { useTranslation } from 'react-i18next';
 import { checkPermission } from '../../../config/rolePermission';
+import { createTeams } from '../AdminConstant';
 
 export default function OrgHeader(props) {
 	const { filterSearchValue, getPermissionResult } = props;
@@ -61,7 +62,7 @@ export default function OrgHeader(props) {
 							inputProps={{ 'aria-label': t('OrgHeaderSearch') }}
 						/>
 					</div>
-					{checkPermission(getPermissionResult.employeePermissions, 2, 7) ? (
+					{checkPermission(getPermissionResult.employeePermissions, createTeams) ? (
 						<Button
 							className='add-btn'
 							color='primary'

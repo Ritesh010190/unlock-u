@@ -37,6 +37,8 @@ import _ from 'lodash';
 import { AvatarGroup, Skeleton } from '@material-ui/lab';
 import DatePicker from '../../../Common/DatePicker';
 import { useSnackbar } from 'notistack';
+import { checkPermission } from '../../../../config/rolePermission';
+import { createOkrs } from '../../../Admin/AdminConstant';
 
 export const ObjectiveList: React.FC<any> = (props) => {
 	const {
@@ -1415,22 +1417,26 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									</Box>
 								</Box>
 							))}
-						<Box className='key-result-action'>
-							{!showArchiveList &&
-								!isLocked &&
-								!currentUser &&
-								!isCollaboratorOkr(okr) &&
-								checkCanAddKr(okr, null, true) && (
-									<Fragment>
-										<OKRButton
-											className='add-key-btn'
-											handleClick={(e: any) => addNewKeyResult(e, okr)}
-											icon={<AddIconSvg />}
-											text={'Add Key Result'}
-										/>
-									</Fragment>
-								)}
-						</Box>
+						{checkPermission(props.getPermissionResult?.employeePermissions, createOkrs) ? (
+							<Box className='key-result-action'>
+								{!showArchiveList &&
+									!isLocked &&
+									!currentUser &&
+									!isCollaboratorOkr(okr) &&
+									checkCanAddKr(okr, null, true) && (
+										<Fragment>
+											<OKRButton
+												className='add-key-btn'
+												handleClick={(e: any) => addNewKeyResult(e, okr)}
+												icon={<AddIconSvg />}
+												text={'Add Key Result'}
+											/>
+										</Fragment>
+									)}
+							</Box>
+						) : (
+							<></>
+						)}
 					</Collapse>
 					{okr.expand && (
 						<Box className='drafted-okr-actions' onClick={handleUserClickOnCard}>
