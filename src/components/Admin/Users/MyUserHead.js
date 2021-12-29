@@ -27,6 +27,7 @@ import { AddIconSvg, SearchIcon, EditIcon, DeleteIcon } from '../../../config/sv
 import { DownArrowIcon } from '../../../config/svg/ArrowSvg';
 import { useTranslation } from 'react-i18next';
 import { UserSearchListPopover } from '../../Common/UserSearchListPopover';
+import { checkPermission } from '../../../config/rolePermission';
 
 export default function MyUserHead(props) {
 	const { t } = useTranslation();
@@ -44,6 +45,7 @@ export default function MyUserHead(props) {
 		handleSearch,
 		clearSearch,
 		isOnHoverVisible = true,
+		getPermissionResult,
 	} = props;
 
 	/*=========== Search User ==============*/
@@ -218,28 +220,32 @@ export default function MyUserHead(props) {
 									</Tooltip>
 								)}
 							</div>
-							<div className='user-delete'>
-								{checkedUser.length > 0 ? (
-									<Button
-										className='delete-btn'
-										onClick={() =>
-											setModalProps({
-												open: true,
-												type: 'deleteUser',
-												message: t('confirmDeleteUser'),
-											})
-										}
-									>
-										<DeleteIcon />
-									</Button>
-								) : (
-									<Tooltip title={t('noUserSelected')} arrow>
-										<Button className='delete-btn disabled'>
+							{checkPermission(getPermissionResult.employeePermissions, 3, 14) ? (
+								<div className='user-delete'>
+									{checkedUser.length > 0 ? (
+										<Button
+											className='delete-btn'
+											onClick={() =>
+												setModalProps({
+													open: true,
+													type: 'deleteUser',
+													message: t('confirmDeleteUser'),
+												})
+											}
+										>
 											<DeleteIcon />
 										</Button>
-									</Tooltip>
-								)}
-							</div>
+									) : (
+										<Tooltip title={t('noUserSelected')} arrow>
+											<Button className='delete-btn disabled'>
+												<DeleteIcon />
+											</Button>
+										</Tooltip>
+									)}
+								</div>
+							) : (
+								<></>
+							)}
 						</div>
 					</Fragment>
 				</div>
@@ -270,10 +276,12 @@ export default function MyUserHead(props) {
 								text={text}
 							/>
 						)} */}
-						{organizationList && organizationList.length > 0 && roleList && roleList.length > 0 && (
+						{checkPermission(getPermissionResult.employeePermissions, 3, 12) ? (
 							<Button className='add-btn' color='primary' onClick={(e) => handleAddNewUser(e)}>
 								<AddIconSvg />
 							</Button>
+						) : (
+							<></>
 						)}
 					</div>
 

@@ -15,7 +15,14 @@ import {
 	getAllUsers,
 	callAPI,
 } from '../../action/organization';
-import { addRolePermission, getRolesAndPermission, getRoles, getPermissions, updateRole, getRole } from '../../action/roles';
+import {
+	addRolePermission,
+	getRolesAndPermission,
+	getRoles,
+	getPermissions,
+	getRoleListing,
+	getEmployeePermission,
+} from '../../action/roles';
 import {
 	getUsersList,
 	addUsers,
@@ -38,7 +45,6 @@ import { withRouter } from 'react-router-dom';
 import { searchEmployee } from '../../action/search';
 import { updatePage, updateRoute, getUserById, getMasterData, showLoader } from '../../action/common';
 import { Admin } from '../../components/Admin';
-import { getEmployeePermission } from '../../action/roles';
 
 const mapStateToProps = (state) => {
 	return {
@@ -67,7 +73,6 @@ const mapStateToProps = (state) => {
 
 		//Roles Dependency
 		globalSearchPage: state.commonReducer.globalSearchPage,
-		listRolesPending: state.rolesReducer.listRolesPending,
 		listRolesResult: state.rolesReducer.listRolesResult,
 		listRolesSuccess: state.rolesReducer.listRolesSuccess,
 		listRolesError: state.rolesReducer.listRolesError,
@@ -132,6 +137,7 @@ const mapDispatchToProps = (dispatch) =>
 			addRolePermission,
 			getRolesAndPermission,
 			getRoles,
+			getRoleListing,
 
 			getSearchUsersList,
 			editUsers,

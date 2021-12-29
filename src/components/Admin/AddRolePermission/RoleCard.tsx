@@ -19,7 +19,7 @@ import { PopperMenu } from '../CommonComponent/PopperMenu';
 import { AvatarGroup } from '@material-ui/lab';
 
 export const RoleCard: React.FC<any> = (props) => {
-	const {handleManageUsersTab, handleEditRole, role} = props; 
+	const { handleManageUsersTab, handleEditRole, role } = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
 	const [scaleValue, setScaleValue] = useState<any>(1);
@@ -45,17 +45,19 @@ export const RoleCard: React.FC<any> = (props) => {
 					<Box className='role-title'>
 						<Typography variant='h3' className='extra-bold-font'>
 							{props.roleName}
-							<TextField
-								placeholder=''
-								fullWidth
-								InputLabelProps={{
-									shrink: true,
-								}}
-								value={props.roleName}
-								className='role-title-text-field'
-							/>
+							<Tooltip title={`${t('clickEditText')}`} placement='top-end' arrow>
+								<TextField
+									placeholder=''
+									fullWidth
+									InputLabelProps={{
+										shrink: true,
+									}}
+									value={props.roleName}
+									className='role-title-text-field'
+								/>
+							</Tooltip>
 						</Typography>
-						<Tooltip title={'Description'} arrow>
+						<Tooltip title={`${t('descriptionLabel')}`} arrow>
 							<span className='description-arrow' onClick={handleDescClick}></span>
 						</Tooltip>
 					</Box>
@@ -82,7 +84,12 @@ export const RoleCard: React.FC<any> = (props) => {
 					</Popper>
 				</Box>
 				<Box className={`role-head-right ${open ? 'active' : ''}`}>
-					<OKRButton className='edit-role-btn' handleClick={() => handleEditRole(role)} icon={<EditIcon />} title={t('editDetailsTooltipText')} />
+					<OKRButton
+						className='edit-role-btn'
+						handleClick={() => handleEditRole(role)}
+						icon={<EditIcon />}
+						title={t('editDetailsTooltipText')}
+					/>
 					<OKRButton className='role-menu-btn' handleClick={handleClick} icon={<KababIcon />} />
 					<PopperMenu
 						anchorEl={anchorEl}

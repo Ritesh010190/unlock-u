@@ -853,7 +853,7 @@ class Tree extends React.Component {
 											key={nodeData.id}
 											nodeSvgShape={{ ...nodeSvgShape, ...nodeData.nodeSvgShape }}
 											nodeLabelComponent={{
-												render: <OrganizationChart />,
+												render: <OrganizationChart {...this.props} />,
 											}}
 											nodeSize={nodeSize}
 											orientation={orientation}
