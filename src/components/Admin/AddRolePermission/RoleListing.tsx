@@ -33,6 +33,7 @@ export const RoleListing: React.FC<any> = (props) => {
 									<TableCell align='center' key={index}>
 										<Box className='cell-wrap'>
 											<RoleCard
+												{...props}
 												role={row}
 												roleName={row.roleName}
 												isDefault={row.isDefault}

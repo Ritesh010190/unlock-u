@@ -2,11 +2,9 @@ import React, { Fragment, useState } from 'react';
 import {
 	Avatar,
 	Box,
-	ClickAwayListener,
 	ListItem,
 	ListItemAvatar,
 	ListItemText,
-	Popper,
 	TextField,
 	Tooltip,
 	Typography,
