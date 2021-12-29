@@ -13,7 +13,15 @@ import {
 } from '@material-ui/core';
 import '../styles/rolesPage.scss';
 import { OKRButton } from '../../Common/OKRButton';
-import { KababIcon, EditIcon, ManageUserIcon, CloneIcon, DeleteIcon, UserAvtarIcon } from '../svg/CommonSvgIcon';
+import {
+	KababIcon,
+	EditIcon,
+	ManageUserIcon,
+	CloneIcon,
+	DeleteIcon,
+	UserAvtarIcon,
+	SettingIcon,
+} from '../svg/CommonSvgIcon';
 import { useTranslation } from 'react-i18next';
 import { PopperMenu } from '../CommonComponent/PopperMenu';
 import { AvatarGroup } from '@material-ui/lab';
@@ -98,6 +106,12 @@ export const RoleCard: React.FC<any> = (props) => {
 						{...props}
 						children={
 							<>
+								<ListItem>
+									<ListItemAvatar>
+										<SettingIcon />
+									</ListItemAvatar>
+									<ListItemText primary={t('editDetailsTooltipText')} />
+								</ListItem>
 								<ListItem>
 									<ListItemAvatar>
 										<ManageUserIcon />
