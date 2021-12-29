@@ -17,6 +17,7 @@ import { KababIcon, EditIcon, ManageUserIcon, CloneIcon, DeleteIcon, UserAvtarIc
 import { useTranslation } from 'react-i18next';
 import { PopperMenu } from '../CommonComponent/PopperMenu';
 import { AvatarGroup } from '@material-ui/lab';
+import { DescriptionTooltip } from '../CommonComponent/DescriptionTooltip';
 
 export const RoleCard: React.FC<any> = (props) => {
 	const { handleManageUsersTab, handleEditRole, role } = props;
@@ -30,12 +31,6 @@ export const RoleCard: React.FC<any> = (props) => {
 	const handleClose = (e: any) => {
 		setAnchorEl(null);
 		setOpen(false);
-	};
-	const handleDescClick = (e: any) => {
-		setAnchorEl(anchorEl ? null : e.currentTarget);
-		if (props.diagramInstance) {
-			setScaleValue(scaleValue ? props.diagramInstance.scrollSettings.currentZoom : 1);
-		}
 	};
 	const { t } = useTranslation();
 	return (
@@ -57,31 +52,8 @@ export const RoleCard: React.FC<any> = (props) => {
 								/>
 							</Tooltip>
 						</Typography>
-						<Tooltip title={`${t('descriptionLabel')}`} arrow>
-							<span className='description-arrow' onClick={handleDescClick}></span>
-						</Tooltip>
+						<DescriptionTooltip name={props.roleName || ''} description={props.roleDescription || ''} />
 					</Box>
-
-					<Popper
-						className='role-description-popup'
-						open={open}
-						anchorEl={anchorEl}
-						placement='bottom-start'
-						modifiers={{
-							preventOverflow: {
-								enabled: false,
-								boundariesElement: window,
-							},
-							applyStyle: {
-								enabled: true,
-								gpuAcceleration: false,
-							},
-						}}
-					>
-						<ClickAwayListener onClickAway={handleClose}>
-							<Box className='textarea-expand' dangerouslySetInnerHTML={{ __html: 'test' }}></Box>
-						</ClickAwayListener>
-					</Popper>
 				</Box>
 				<Box className={`role-head-right ${open ? 'active' : ''}`}>
 					<OKRButton
