@@ -4,6 +4,7 @@ import { KebabIcon, DeleteIcon, OrganizationIcon } from '../../../config/svg/Com
 import { getUserName } from '../../../config/utils';
 import { useTranslation } from 'react-i18next';
 import { checkPermission } from '../../../config/rolePermission';
+import { deleteTeams, teamsPermissionModule } from '../AdminConstant';
 
 const OrganizationChart = (props) => {
 	const { nodeData, handleToggle, handleDeleteOrganization, getPermissionResult } = props;
@@ -60,7 +61,7 @@ const OrganizationChart = (props) => {
 						<Typography className='org-people-count'>{nodeData.employeeCount}</Typography>
 					</CardContent>
 					<CardActions>
-						{checkPermission(getPermissionResult.employeePermissions, 2, 10) ? (
+						{checkPermission(getPermissionResult.employeePermissions, deleteTeams) ? (
 							<div className='map-delete-icon' onClick={(e) => handleDeleteOrganization(e, nodeData)}>
 								<DeleteIcon />
 							</div>

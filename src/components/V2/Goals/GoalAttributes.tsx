@@ -7,6 +7,7 @@ import AlertDialog from '../../Common/Dialog';
 import { formatDate, getUserDetails } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
 import { checkPermission } from '../../../config/rolePermission';
+import { coachPermissionModule } from '../../Admin/AdminConstant';
 interface GoalAttributeModalProps {
 	open: boolean;
 	type: String;
@@ -271,7 +272,7 @@ export const GoalAttributes: React.FC<any> = (props) => {
 				loader={loader}
 				showToggle={
 					(!goalsAttribute.goalStatusId || goalsAttribute.goalStatusId === Enums.GOAL_STATUS_DRAFT) &&
-					checkPermission(getPermissionResult.employeePermissions, 5, 19)
+					checkPermission(getPermissionResult.employeePermissions, coachPermissionModule)
 				}
 				toggleText={{
 					mainLabel: t('okrCreation'),
@@ -305,7 +306,7 @@ export const GoalAttributes: React.FC<any> = (props) => {
 						showPrevForSubmitCallouts={showPrevForSubmitCallouts}
 						setShowPrevForSubmitCallouts={setShowPrevForSubmitCallouts}
 						{...props}
-						isCoachAccess={checkPermission(getPermissionResult.employeePermissions, 5, 19)}
+						isCoachAccess={checkPermission(getPermissionResult.employeePermissions, coachPermissionModule)}
 					/>
 				}
 				moreButton={<></>}
