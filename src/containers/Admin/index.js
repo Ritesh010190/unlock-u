@@ -67,7 +67,6 @@ const mapStateToProps = (state) => {
 
 		//Roles Dependency
 		globalSearchPage: state.commonReducer.globalSearchPage,
-		listRolesPending: state.rolesReducer.listRolesPending,
 		listRolesResult: state.rolesReducer.listRolesResult,
 		listRolesSuccess: state.rolesReducer.listRolesSuccess,
 		listRolesError: state.rolesReducer.listRolesError,

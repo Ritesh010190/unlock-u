@@ -50,7 +50,7 @@ export default function UserNavigation(props) {
 			>
 				<Link>{t('insights')}</Link>
 			</MenuItem>
-			{adminTabPermission(employeePermissions) && (
+			{adminTabPermission(employeePermissions) ? (
 				<MenuItem
 					className={currentRoute === ADMIN ? 'active' : ''}
 					onClick={(e) => {
@@ -59,6 +59,8 @@ export default function UserNavigation(props) {
 				>
 					<Link>{t('admin')}</Link>
 				</MenuItem>
+			) : (
+				<></>
 			)}
 		</MenuList>
 	);

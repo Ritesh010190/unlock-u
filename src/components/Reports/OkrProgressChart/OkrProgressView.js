@@ -13,10 +13,6 @@ const OkrProgressView = (props) => {
 
 	const open = Boolean(anchorEl);
 
-	const handleClick = (event) => {
-		setAnchorEl(event.currentTarget);
-	};
-
 	const handleClose = () => {
 		setAnchorEl(null);
 	};
@@ -82,22 +78,7 @@ const OkrProgressView = (props) => {
 					}
 				/>
 				<CardContent>
-					{/* {isProgress && (
-						<div className='okr-progress'>
-							<OkrProgress
-								type='okr'
-								id={contributorDetails.goalObjectiveId}
-								okr={contributorDetails}
-								value={contributorDetails.score}
-								dueDate={contributorDetails ? contributorDetails.dueDate : null}
-							/>
-						</div>
-					)} */}
-					{/* <div className='people-okrs'> */}
-					<div>
-						{/* {contributorDetails.objCount || 0} {t('objectives')},  */}
-						{contributorDetails.keyDescription || ''}
-					</div>
+					<div>{contributorDetails.keyDescription || ''}</div>
 				</CardContent>
 			</Card>
 		</Fragment>
