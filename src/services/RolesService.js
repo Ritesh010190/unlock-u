@@ -13,6 +13,7 @@ import {
 	EMPLOYEE_PERMISSION,
 	UPDATE_ROLE,
 	GET_ROLE,
+	UPDATE_ROLENAME,
 } from '../config/api-url';
 
 export const getRolesListApi = (data) => getRequest(`${LIST_ROLES}?${data}`, data);
@@ -28,3 +29,4 @@ export const getAllPermissionAPI = (data) => getRequest(`${GET_PERMISSIONS}`, da
 export const getEmployeePermissionAPI = (data) => getRequest(`${EMPLOYEE_PERMISSION}`, data);
 export const updateRoleAPI = (data) => postRequest(`${UPDATE_ROLE}`, data);
 export const getRoleByIdAPI = (data) => getRequest(`${GET_ROLE}/${data}`, data);
+export const updateRoleNameAPI = (data) => putRequest(`${UPDATE_ROLENAME}`, data);

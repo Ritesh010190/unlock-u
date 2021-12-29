@@ -13,6 +13,7 @@ import {
 	getEmployeePermissionAPI,
 	updateRoleAPI,
 	getRoleByIdAPI,
+	updateRoleNameAPI,
 } from '../services/RolesService';
 import { showLoader } from './common';
 
@@ -310,6 +311,37 @@ export const updateRole = (data) => {
 			})
 			.catch((err) => {
 				dispatch(updateRoleFailed(err));
+			});
+	};
+};
+
+/** Update Role Name */
+
+const updateRoleNamePending = () => ({
+	type: actionTypes.UPDATE_ROLENAME_PENDING,
+});
+const updateRoleNameCompleted = (payload) => ({
+	type: actionTypes.UPDATE_ROLENAME_SUCCESS,
+	payload,
+});
+const updateRoleNameFailed = (error) => ({
+	type: actionTypes.UPDATE_ROLENAME_FAILED,
+	error,
+});
+
+export const updateRoleName = (data) => {
+	return (dispatch) => {
+		dispatch(updateRoleNamePending());
+		return updateRoleNameAPI(data)
+			.then((response) => {
+				if (response.data.status === 200) {
+					dispatch(updateRoleNameCompleted(response.data));
+				} else {
+					dispatch(updateRoleNameFailed(response.data));
+				}
+			})
+			.catch((err) => {
+				dispatch(updateRoleNameFailed(err));
 			});
 	};
 };
