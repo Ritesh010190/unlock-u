@@ -1,7 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { Fragment, useState, useEffect } from 'react';
-import { List, ListItem, Box, Checkbox, Typography } from '@material-ui/core';
-import { useSnackbar } from 'notistack';
+import { Box, Typography } from '@material-ui/core';
 import _ from 'lodash';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { useTranslation } from 'react-i18next';
@@ -9,11 +8,12 @@ import RolesAndPermisson from './RolePermission';
 import { RoleListing } from './RoleListing';
 
 export const RolesPermissionList: React.FC<any> = (props) => {
-	const { tabSelected, openRolePermissionDrawer, handleMenuClick, permissions, getPermissions } = props;
+	const { tabSelected, openRolePermissionDrawer, handleMenuClick, permissions, getPermissions, getRole } = props;
 	const { t } = useTranslation();
 	const loginUser = JSON.parse(getLocalStorageItem('userDetail') || '');
 	const [rolesList, setRolesList] = React.useState<any>({});
 	const [allPermissions, setAllPermission] = useState<any>([]);
+	const [manageUsers, setManageUsers] = useState<boolean>(false);
 
 	useEffect(() => {
 		if (tabSelected === 1) {
@@ -88,6 +88,24 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 		setRolesList(allRoles);
 	};
 
+	/**
+	 * Handle edit click
+	 */
+
+	const handleEditRole = (role: any) => {
+		let data = `${role.roleId}`;
+		setManageUsers(false);
+		handleMenuClick();
+		getRole(data)
+			.then((response: any) => {})
+			.catch((err: any) => {});
+	};
+
+	const handleManageUsersTab = (role: any) => {
+		setManageUsers(true);
+		handleMenuClick();
+	};
+
 	return (
 		<Fragment>
 			<Box className='admin-tabpanel-inner'>
@@ -100,6 +118,8 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 					rolesList={rolesList}
 					checkModuleSelection={checkModuleSelection}
 					findPermission={findPermission}
+					handleEditRole={handleEditRole}
+					handleManageUsersTab={handleManageUsersTab}
 				/>
 			</Box>
 
@@ -163,6 +183,8 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 					openRolePermissionDrawer={openRolePermissionDrawer}
 					handleMenuClick={handleMenuClick}
 					fetchRolePermission={fetchRolePermission}
+					manageUsers={manageUsers}
+					setManageUsers={setManageUsers}
 				/>
 			)}
 		</Fragment>

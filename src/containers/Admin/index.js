@@ -20,6 +20,8 @@ import {
 	getRolesAndPermission,
 	getRoles,
 	getPermissions,
+	updateRole,
+	getRole,
 	getRoleListing,
 	getEmployeePermission,
 } from '../../action/roles';
@@ -150,6 +152,8 @@ const mapDispatchToProps = (dispatch) =>
 			downloadUserSample,
 			getPermissions,
 			getEmployeePermission,
+			updateRole,
+			getRole,
 		},
 		dispatch
 	);

@@ -32,7 +32,7 @@ export const RoleListing: React.FC<any> = (props) => {
 								{rolesList.map((row: any, index: any) => (
 									<TableCell align='center' key={index}>
 										<Box className='cell-wrap'>
-											<RoleCard role={row} roleName={row.roleName} />
+											<RoleCard {...props} role={row} roleName={row.roleName} />
 										</Box>
 									</TableCell>
 								))}
@@ -67,30 +67,35 @@ export const RoleListing: React.FC<any> = (props) => {
 											</TableCell>
 										))}
 									</TableRow>
-
-									<Collapse in={open} timeout='auto' unmountOnExit>
-										{permission.permissions.length &&
-											permission.permissions.map((subPermission: any, subPermissionIndex: any) => (
-												<TableRow key={subPermissionIndex}>
-													<TableCell>
-														<Box className='cell-wrap'>
-															<Typography variant='body1'>{subPermission.permissionName}</Typography>
-														</Box>
-													</TableCell>
-													{rolesList.map((role: any, index: any) => (
-														<TableCell align='center' key={index}>
-															<Box className='cell-wrap'>
-																<Checkbox
-																	disabled={role.isEditable}
-																	checked={findPermission(role, subPermission.permissionId) || role.permissionChanged}
-																	// onChange={(e) => changePermission(role, subPermission, index, findPermission(role, subPermission.permissionId))}
-																/>
-															</Box>
-														</TableCell>
-													))}
-												</TableRow>
-											))}
-									</Collapse>
+									<TableRow>
+										<TableCell colSpan={rolesList.length + 1}>
+											<Table>
+												<Collapse in={open} timeout='auto' unmountOnExit>
+													{permission.permissions.length &&
+														permission.permissions.map((subPermission: any, subPermissionIndex: any) => (
+															<TableRow key={subPermissionIndex}>
+																<TableCell>
+																	<Box className='cell-wrap'>
+																		<Typography variant='body1'>{subPermission.permissionName}</Typography>
+																	</Box>
+																</TableCell>
+																{rolesList.map((role: any, index: any) => (
+																	<TableCell align='center' key={index}>
+																		<Box className='cell-wrap'>
+																			<Checkbox
+																				disabled={role.isEditable}
+																				checked={findPermission(role, subPermission.permissionId) || role.permissionChanged}
+																				// onChange={(e) => changePermission(role, subPermission, index, findPermission(role, subPermission.permissionId))}
+																			/>
+																		</Box>
+																	</TableCell>
+																))}
+															</TableRow>
+														))}
+												</Collapse>
+											</Table>
+										</TableCell>
+									</TableRow>
 								</Fragment>
 							))}
 						</TableBody>
