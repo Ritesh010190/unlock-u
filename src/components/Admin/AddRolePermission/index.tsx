@@ -64,7 +64,7 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 		}
 	}, []);
 
-	const fetchRolePermission = async (roleId:number = 0) => {
+	const fetchRolePermission = async (roleId: number = 0) => {
 		const apiRes = await props.getRoleListing();
 		if (apiRes && apiRes.data.status === 200) {
 			setRolesList(apiRes.data.entityList);
@@ -72,21 +72,20 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 			setActiveRoleId(11);
 			setTimeout(function () {
 				setActiveRoleId(0);
-			}, 3000);
-			if(roleId !== 0){
+			}, 5000);
+			if (roleId !== 0) {
 				scrollTo('role-card-' + roleId);
-
 			}
 		}
 	};
-	
+
 	const scrollTo = (elementId: string) => {
 		setTimeout(function () {
 			let element = document.getElementById(elementId);
 			let topPos = element?.offsetTop;
 			topPos = topPos ? topPos - 50 : 0;
 			if (element) {
-				element.scrollIntoView({ behavior: 'smooth'});
+				element.scrollIntoView({ behavior: 'smooth' });
 				window.scroll({ top: topPos, behavior: 'smooth' });
 			}
 		}, 500);
