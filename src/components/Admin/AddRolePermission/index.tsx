@@ -1,7 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { Fragment, useState, useEffect } from 'react';
-import { List, ListItem, Box, Checkbox, Typography } from '@material-ui/core';
-import { useSnackbar } from 'notistack';
+import { Box, Typography } from '@material-ui/core';
 import _ from 'lodash';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { useTranslation } from 'react-i18next';
