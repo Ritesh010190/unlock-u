@@ -25,6 +25,7 @@ import {
 	getRoleListing,
 	getEmployeePermission,
 	resetRole,
+	updateRoleName,
 } from '../../action/roles';
 import {
 	getUsersList,
@@ -91,6 +92,11 @@ const mapStateToProps = (state) => {
 		assignRolesPending: state.rolesReducer.assignRolesPending,
 		assignRolesSuccess: state.rolesReducer.assignRolesSuccess,
 		assignRolesStatus: state.rolesReducer.assignRolesStatus,
+		updateRoleNameError: state.rolesReducer.updateRoleNameError,
+		updateRoleNamePending: state.rolesReducer.updateRoleNamePending,
+		updateRoleNameSuccess: state.rolesReducer.updateRoleNameSuccess,
+		updateRoleNameFailed: state.rolesReducer.updateRoleNameFailed,
+		roleNameData: state.rolesReducer.roleNameData,
 
 		//Users Dependency
 		listUsersPending: state.usersReducer.listUsersPending,
@@ -158,6 +164,7 @@ const mapDispatchToProps = (dispatch) =>
 			updateRole,
 			getRole,
 			resetRole,
+			updateRoleName,
 		},
 		dispatch
 	);

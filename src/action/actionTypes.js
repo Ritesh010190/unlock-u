@@ -160,6 +160,10 @@ export const ASSIGN_ROLES_FAILED = 'ASSIGN_ROLES_FAILED';
 export const GET_PERMISSION_PENDING = 'GET_PERMISSION_PENDING';
 export const GET_PERMISSION_SUCCESS = 'GET_PERMISSION_SUCCESS';
 export const GET_PERMISSION_FAILED = 'GET_PERMISSION_FAILED';
+
+export const UPDATE_ROLENAME_PENDING = 'UPDATE_ROLENAME_PENDING';
+export const UPDATE_ROLENAME_SUCCESS = 'UPDATE_ROLENAME_SUCCESS';
+export const UPDATE_ROLENAME_FAILED = 'UPDATE_ROLENAME_FAILED';
 /**========================== Roles END ================================**/
 
 /**========================== Users ====================================**/

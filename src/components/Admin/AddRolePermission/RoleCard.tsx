@@ -1,16 +1,5 @@
 import React, { Fragment, useState } from 'react';
-import {
-	Avatar,
-	Box,
-	ClickAwayListener,
-	ListItem,
-	ListItemAvatar,
-	ListItemText,
-	Popper,
-	TextField,
-	Tooltip,
-	Typography,
-} from '@material-ui/core';
+import { Avatar, Box, ListItem, ListItemAvatar, ListItemText, TextField, Tooltip, Typography } from '@material-ui/core';
 import '../styles/rolesPage.scss';
 import { OKRButton } from '../../Common/OKRButton';
 import {
@@ -25,12 +14,15 @@ import {
 import { useTranslation } from 'react-i18next';
 import { PopperMenu } from '../CommonComponent/PopperMenu';
 import { AvatarGroup } from '@material-ui/lab';
+import { Enums } from '../../../config/enums';
+import { DescriptionTooltip } from '../CommonComponent/DescriptionTooltip';
 
 export const RoleCard: React.FC<any> = (props) => {
 	const { handleManageUsersTab, handleEditRole, role } = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
 	const [scaleValue, setScaleValue] = useState<any>(1);
+	const [roleName, setRoleName] = useState<string>(props.roleName);
 	const handleClick = (event: any) => {
 		setAnchorEl(anchorEl ? null : event.currentTarget);
 		setOpen(true);
@@ -38,12 +30,6 @@ export const RoleCard: React.FC<any> = (props) => {
 	const handleClose = (e: any) => {
 		setAnchorEl(null);
 		setOpen(false);
-	};
-	const handleDescClick = (e: any) => {
-		setAnchorEl(anchorEl ? null : e.currentTarget);
-		if (props.diagramInstance) {
-			setScaleValue(scaleValue ? props.diagramInstance.scrollSettings.currentZoom : 1);
-		}
 	};
 	const { t } = useTranslation();
 	return (
@@ -57,39 +43,30 @@ export const RoleCard: React.FC<any> = (props) => {
 								<TextField
 									placeholder=''
 									fullWidth
+									inputProps={{ maxLength: Enums.MAX_LENGTH_ROLE_NAME }}
 									InputLabelProps={{
 										shrink: true,
 									}}
-									value={props.roleName}
+									disabled={props.isDefault === true}
+									defaultValue={props.roleName}
 									className='role-title-text-field'
+									onChange={(e: any) => {
+										setRoleName(e.target.value);
+									}}
+									onBlur={(e: any) => {
+										if (
+											roleName.trim() !== '' &&
+											roleName.length <= Enums.MAX_LENGTH_ROLE_NAME &&
+											roleName.trim() !== props.roleName.trim()
+										) {
+											props.updateRoleName({ roleId: props.role.roleId, roleName: roleName });
+										}
+									}}
 								/>
 							</Tooltip>
 						</Typography>
-						<Tooltip title={`${t('descriptionLabel')}`} arrow>
-							<span className='description-arrow' onClick={handleDescClick}></span>
-						</Tooltip>
+						<DescriptionTooltip name={props.roleName || ''} description={props.roleDescription || ''} />
 					</Box>
-
-					<Popper
-						className='role-description-popup'
-						open={open}
-						anchorEl={anchorEl}
-						placement='bottom-start'
-						modifiers={{
-							preventOverflow: {
-								enabled: false,
-								boundariesElement: window,
-							},
-							applyStyle: {
-								enabled: true,
-								gpuAcceleration: false,
-							},
-						}}
-					>
-						<ClickAwayListener onClickAway={handleClose}>
-							<Box className='textarea-expand' dangerouslySetInnerHTML={{ __html: 'test' }}></Box>
-						</ClickAwayListener>
-					</Popper>
 				</Box>
 				<Box className={`role-head-right ${open ? 'active' : ''}`}>
 					<OKRButton

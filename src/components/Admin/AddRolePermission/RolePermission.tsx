@@ -141,9 +141,7 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 					let array_1_ids = assignedUser.map((i:any) => i.employeeId);
 					let array_2_ids = currentRole.getAssignUsers.map((i:any) => i.employeeId);
 					let array_0_ids = [ ...array_1_ids, ...array_2_ids ].filter((v, i, s) => s.indexOf(v) === i);
-
 					let non_matching = array_2_ids.filter((id:any) => array_1_ids.includes(id));
-
 					array3 = array_0_ids.map((emplyeeId:any) => {
 						return {
 							emplyeeId,
@@ -426,7 +424,7 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 			<MainDrawer
 				open={openRolePermissionDrawer}
 				transitionDuration={{ enter: 500, exit: 1000 }}
-				headerTitle={t('addRolePermission')}
+				headerTitle={ isEditRole ? t('manageRolesAndUsers') : t('addRolePermission')}
 				loader={loader}
 				children={
 					<Box className='drawer-inner-content'>
