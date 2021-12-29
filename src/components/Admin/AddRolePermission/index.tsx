@@ -6,6 +6,7 @@ import { getLocalStorageItem } from '../../../services/StorageService';
 import { useTranslation } from 'react-i18next';
 import RolesAndPermisson from './RolePermission';
 import { RoleListing } from './RoleListing';
+import { useSnackbar } from 'notistack';
 
 export const RolesPermissionList: React.FC<any> = (props) => {
 	const { tabSelected, openRolePermissionDrawer, handleMenuClick, permissions, getPermissions, getRole } = props;
@@ -14,6 +15,7 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 	const [rolesList, setRolesList] = React.useState<any>({});
 	const [allPermissions, setAllPermission] = useState<any>([]);
 	const [manageUsers, setManageUsers] = useState<boolean>(false);
+	const { enqueueSnackbar } = useSnackbar();
 
 	useEffect(() => {
 		if (tabSelected === 1) {
@@ -24,6 +26,33 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 	useEffect(() => {
 		permissions.length && setAllPermission(permissions);
 	}, [permissions]);
+
+	useEffect(() => {
+		if (props.updateRoleNameSuccess === true) {
+			let rolesListData = Object.assign([], rolesList);
+			if (rolesListData && rolesListData.length > 0) {
+				rolesListData.forEach((element: any) => {
+					if (element.roleId === props.roleNameData.roleId) {
+						element.roleName = props.roleNameData.roleName;
+					}
+				});
+				setRolesList(rolesListData);
+				enqueueSnackbar(t('roleNameUpdateSuccess'), {
+					variant: 'success',
+					autoHideDuration: 2000,
+				});
+			}
+		}
+	}, [props.updateRoleNameSuccess]);
+
+	useEffect(() => {
+		if (props.updateRoleNameFailed === true && props?.updateRoleNameError?.roleName) {
+			enqueueSnackbar(props?.updateRoleNameError?.roleName, {
+				variant: 'error',
+				autoHideDuration: 2000,
+			});
+		}
+	}, [props.updateRoleNameFailed]);
 
 	/**
 	 * Fetch all permissions
@@ -122,61 +151,6 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 					handleManageUsersTab={handleManageUsersTab}
 				/>
 			</Box>
-
-			{/* {allPermissions.length && rolesList && rolesList.length > 0 && (
-				<Box>
-					<TableContainer>
-						<Table>
-							<TableHead>
-								<TableRow>
-									<TableCell align='center'>Permission</TableCell>
-									{rolesList.map((row: any, index: any) => (
-										<TableCell align='center' key={index}>
-											{row.roleName}
-										</TableCell>
-									))}
-								</TableRow>
-							</TableHead>
-							<TableBody>
-								{allPermissions.map((permission: any, permissionIndex: any) => (
-									<Fragment key={permissionIndex}>
-										<TableRow>
-											<TableCell>
-												{permission.moduleName}
-											</TableCell>
-											{rolesList.map((roles: any, roleIndex: any) => (
-												<TableCell align='center' key={roleIndex}>
-													<Checkbox
-														key={permission.moduleId}
-														checked={checkModuleSelection(roles, permission)}
-														// indeterminate={checkModuleSelection(roles, list)}
-														// onChange={(e) => handlePermissionChange(roles, permission, permissionIndex, roleIndex)}
-														/>
-												</TableCell>
-											))}
-										</TableRow>
-
-										
-										{permission.permissions.length && permission.permissions.map((subPermission:any, subPermissionIndex:any) => (
-											<TableRow key={subPermissionIndex}>
-												<TableCell>{subPermission.permissionName}</TableCell>
-												{rolesList.map((role: any, index: any) => (
-													<TableCell align='center' key={index}>
-														<Checkbox disabled={role.isEditable} checked={findPermission(role, subPermission.permissionId) || role.permissionChanged} 
-															onChange={(e) => changePermission(role, subPermission, index, findPermission(role, subPermission.permissionId))} 
-														/>
-													</TableCell>
-												))}
-											</TableRow>	
-										))}
-									</Fragment>
-								))}
-							</TableBody>
-						</Table>
-					</TableContainer>
-				</Box>
-			)} */}
-
 			{openRolePermissionDrawer && (
 				<RolesAndPermisson
 					{...props}
