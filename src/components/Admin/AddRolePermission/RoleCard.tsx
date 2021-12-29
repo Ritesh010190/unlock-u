@@ -20,10 +20,9 @@ import { AvatarGroup } from '@material-ui/lab';
 import { DescriptionTooltip } from '../CommonComponent/DescriptionTooltip';
 
 export const RoleCard: React.FC<any> = (props) => {
-	const { handleManageUsersTab, handleEditRole, role } = props;
+	const { handleManageUsersTab, handleEditRole, role, roleDetail } = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
-	const [scaleValue, setScaleValue] = useState<any>(1);
 	const handleClick = (event: any) => {
 		setAnchorEl(anchorEl ? null : event.currentTarget);
 		setOpen(true);
@@ -39,7 +38,7 @@ export const RoleCard: React.FC<any> = (props) => {
 				<Box className='role-head-left'>
 					<Box className='role-title'>
 						<Typography variant='h3' className='extra-bold-font'>
-							{props.roleName}
+							{roleDetail.roleName}
 							<Tooltip title={`${t('clickEditText')}`} placement='top-end' arrow>
 								<TextField
 									placeholder=''
@@ -47,12 +46,16 @@ export const RoleCard: React.FC<any> = (props) => {
 									InputLabelProps={{
 										shrink: true,
 									}}
-									value={props.roleName}
+									value={roleDetail.roleName}
 									className='role-title-text-field'
 								/>
 							</Tooltip>
 						</Typography>
-						<DescriptionTooltip name={props.roleName || ''} description={props.roleDescription || ''} />
+						<DescriptionTooltip
+							{...props}
+							name={roleDetail.roleName || ''}
+							description={roleDetail.roleDescription || ''}
+						/>
 					</Box>
 				</Box>
 				<Box className={`role-head-right ${open ? 'active' : ''}`}>

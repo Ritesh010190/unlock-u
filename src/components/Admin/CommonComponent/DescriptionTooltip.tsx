@@ -1,5 +1,5 @@
 import React, { Fragment, useEffect, useRef, useState } from 'react';
-import { Box, ClickAwayListener, Popper, Tooltip, Typography } from '@material-ui/core';
+import { Box, ClickAwayListener, Popper, Tooltip } from '@material-ui/core';
 
 export const DescriptionTooltip: React.FC<any> = (props) => {
 	const { name, description } = props;
@@ -8,27 +8,27 @@ export const DescriptionTooltip: React.FC<any> = (props) => {
 	const divRef = useRef<any>(null);
 	const divToolRef = useRef<any>(null);
 	const [allowTooltip, setAllowTooltip] = useState(false);
-	const [scaleValue, setScaleValue] = useState<any>(1);
 	useEffect(() => {
-		if (description) {
-			const className = 'description-arrow';
-			const elem = document.createElement('span');
-			elem.className = className;
-			elem.innerHTML = 'arrow';
-			elem.onclick = function (event: any) {
-				setAnchorEl(anchorEl ? null : event.currentTarget);
-			};
-			if (divToolRef?.current?.childElementCount === 0) {
-				divToolRef?.current?.appendChild(elem);
+		if (!allowTooltip && divRef.current.scrollHeight > divRef.current.offsetHeight) {
+			setAllowTooltip(true);
+		} else {
+			if (description) {
+				const className = 'description-arrow';
+				const elem = document.createElement('span');
+				elem.className = className;
+				elem.innerHTML = 'arrow';
+				elem.onclick = function (event: any) {
+					setAnchorEl(anchorEl ? null : event.currentTarget);
+				};
+				if (divToolRef?.current?.childElementCount === 0) {
+					divToolRef?.current?.appendChild(elem);
+				}
 			}
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [description, name]);
 	const handleClick = (event: any) => {
 		setAnchorEl(anchorEl ? null : event.currentTarget);
-		if (props.diagramInstance) {
-			setScaleValue(scaleValue ? props.diagramInstance.scrollSettings.currentZoom : 1);
-		}
 	};
 	const handleClose = () => {
 		setAnchorEl(null);
@@ -36,7 +36,7 @@ export const DescriptionTooltip: React.FC<any> = (props) => {
 	return (
 		<>
 			{description && (
-				<Tooltip title={name} arrow>
+				<Tooltip title={'Description'} arrow>
 					<span className='description-arrow' onClick={handleClick}></span>
 				</Tooltip>
 			)}
@@ -58,7 +58,7 @@ export const DescriptionTooltip: React.FC<any> = (props) => {
 				}}
 			>
 				<ClickAwayListener onClickAway={handleClose}>
-					<Box className='textarea-expand' dangerouslySetInnerHTML={{ __html: 'test' }}></Box>
+					<Box className='textarea-expand' dangerouslySetInnerHTML={{ __html: description }}></Box>
 				</ClickAwayListener>
 			</Popper>
 		</>
