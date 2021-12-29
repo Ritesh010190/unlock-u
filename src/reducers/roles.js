@@ -17,6 +17,7 @@ const INITIAL_STATE = {
 	assignRolesPending: false,
 	assignRolesError: {},
 	assignRolesStatus: '',
+	permissions: [],
 	getPermissionStatus: '',
 	getPermissionResult: [],
 };
@@ -137,6 +138,24 @@ export default function rolesReducer(state = INITIAL_STATE, action) {
 
 		case actionTypes.UPDATE_STATUS: {
 			return INITIAL_STATE;
+		}
+		case actionTypes.ASSIGN_ROLES_PENDING: {
+			return {
+				...state,
+				permissions: [],
+			};
+		}
+		case actionTypes.GET_PERMISSIONS_SUCCESS: {
+			return {
+				...state,
+				permissions: action.payload.entityList,
+			};
+		}
+		case actionTypes.GET_PERMISSIONS_FAILED: {
+			return {
+				...state,
+				permissions: action.payload.entityList,
+			};
 		}
 		default:
 			return state;
