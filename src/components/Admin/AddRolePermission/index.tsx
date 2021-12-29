@@ -15,6 +15,7 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 	const [rolesList, setRolesList] = React.useState<any>({});
 	const [allPermissions, setAllPermission] = useState<any>([]);
 	const [manageUsers, setManageUsers] = useState<boolean>(false);
+	const [activeRoleId, setActiveRoleId] = useState<number>(0);
 	const { enqueueSnackbar } = useSnackbar();
 
 	useEffect(() => {
@@ -63,11 +64,32 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 		}
 	}, []);
 
-	const fetchRolePermission = async () => {
+	const fetchRolePermission = async (roleId:number = 0) => {
 		const apiRes = await props.getRoleListing();
 		if (apiRes && apiRes.data.status === 200) {
 			setRolesList(apiRes.data.entityList);
+			scrollTo('role-card-11');
+			setActiveRoleId(11);
+			setTimeout(function () {
+				setActiveRoleId(0);
+			}, 3000);
+			if(roleId !== 0){
+				scrollTo('role-card-' + roleId);
+
+			}
 		}
+	};
+	
+	const scrollTo = (elementId: string) => {
+		setTimeout(function () {
+			let element = document.getElementById(elementId);
+			let topPos = element?.offsetTop;
+			topPos = topPos ? topPos - 50 : 0;
+			if (element) {
+				element.scrollIntoView({ behavior: 'smooth'});
+				window.scroll({ top: topPos, behavior: 'smooth' });
+			}
+		}, 500);
 	};
 
 	const handlePermissionChange = (roles: any, list: any, permissionIndex: any, roleIndex: any) => {
@@ -149,6 +171,7 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 					findPermission={findPermission}
 					handleEditRole={handleEditRole}
 					handleManageUsersTab={handleManageUsersTab}
+					activeRoleId={activeRoleId}
 				/>
 			</Box>
 			{openRolePermissionDrawer && (
