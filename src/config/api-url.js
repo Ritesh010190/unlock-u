@@ -186,4 +186,4 @@ export const GET_PERMISSIONS = `${AdminRoles}/permissions`;
 export const GET_ROLES = `${AdminRoles}/roles/rolepermissions`;
 export const EMPLOYEE_PERMISSION = `${AdminRoles}/employeeRole/permissions`;
 export const UPDATE_ROLE = `${AdminRoles}/roles`;
-export const GET_ROLE = `${AdminRoles}/roles/Role`;
+export const GET_ROLE = `${AdminRoles}/roles`;

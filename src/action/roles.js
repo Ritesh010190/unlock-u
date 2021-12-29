@@ -266,6 +266,10 @@ const getRoleFailed = (error) => ({
 	error,
 });
 
+export const resetRole = () => ({
+	type: actionTypes.RESET_CURRENT_ROLE,
+});
+
 export const getRole = (data) => {
 	return (dispatch) => {
 		dispatch(getRolePending());
@@ -285,31 +289,8 @@ export const getRole = (data) => {
 
 /** Update role */
 
-const updateRolePending = () => ({
-	type: actionTypes.UPDATE_ROLE_PENDING,
-});
-const updateRoleCompleted = (payload) => ({
-	type: actionTypes.UPDATE_ROLE_SUCCESS,
-	payload,
-});
-const updateRoleFailed = (error) => ({
-	type: actionTypes.UPDATE_ROLE_FAILED,
-	error,
-});
-
 export const updateRole = (data) => {
-	return (dispatch) => {
-		dispatch(updateRolePending());
-		return updateRoleAPI(data)
-			.then((response) => {
-				if (response.data.status === 200) {
-					dispatch(updateRoleCompleted(response.data));
-				} else {
-					dispatch(updateRoleFailed(response.data));
-				}
-			})
-			.catch((err) => {
-				dispatch(updateRoleFailed(err));
-			});
+	return () => {
+		updateRoleAPI(data);
 	};
 };

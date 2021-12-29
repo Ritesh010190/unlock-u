@@ -174,7 +174,11 @@ export default function rolesReducer(state = INITIAL_STATE, action) {
 				currentRoleStatus: 'failed',
 				currentRole: [],
 			};
-
+		case actionTypes.RESET_CURRENT_ROLE:
+			return {
+				...state,
+				currentRole: [],
+			};
 		default:
 			return state;
 	}

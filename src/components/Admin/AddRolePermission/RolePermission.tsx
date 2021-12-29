@@ -6,7 +6,6 @@ import { MainDrawer } from '../CommonComponent/MainDrawer';
 import AddUserDrawer from './AddUserDrawer';
 import RolePermissionDrawerForm from './RolePermissionDrawerForm';
 import AlertDialog from '../../Common/Dialog';
-
 import _ from 'lodash';
 interface RolesnPermissonProps {
 	addRolePermission?: (event: any) => void;
@@ -14,7 +13,16 @@ interface RolesnPermissonProps {
 }
 
 const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
-	const { addRolePermission, openRolePermissionDrawer, handleMenuClick, fetchRolePermission, manageUsers, showApiMsgs, currentRole } = props;
+	const {
+		addRolePermission,
+		openRolePermissionDrawer,
+		handleMenuClick,
+		fetchRolePermission,
+		manageUsers,
+		showApiMsgs,
+		currentRole,
+		isEditRole,
+	} = props;
 	const [loader, setLoader] = useState(false);
 	const [roleData, setRoleData] = useState<any>({
 		roleName: '',
@@ -29,6 +37,7 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	const [selectedUserList, setSelectedUserList] = useState<any>([]);
 	const [assignedUser, setAssignedUser] = useState<any>([]);
 	const [originalList, setOriginalList] = useState<any>([]);
+	const [assignedUsersCopy, setAssignedUsersCopy] = useState<any>([]);
 	const { t } = useTranslation();
 	const [modalOpen, setModalOpen] = useState(false);
 	const [selectedRoleTab, setSelectedRoleTab] = useState<any>(0);
@@ -53,6 +62,7 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	useEffect(() => {
 		return () => {
 			resetForm();
+			props.resetRole();
 		};
 	}, []);
 
@@ -68,10 +78,11 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	useEffect(() => {
 		if (props.currentRoleStatus === 'pending') {
 			setLoader(true);
-		} else if (props.currentRoleStatus === 'success' && currentRole?.roleId > 0){
+		} else if (props.currentRoleStatus === 'success' && currentRole?.roleId > 0) {
 			setLoader(false);
 			setRoleData(currentRole);
 			setAssignedUser(currentRole.getAssignUsers);
+			setAssignedUsersCopy(currentRole.getAssignUsers);
 		}
 	}, [props.currentRoleStatus, currentRole]);
 
@@ -120,26 +131,53 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		setSelectedUserList([]);
 		setAssignedUser([]);
 		props.setManageUsers(false);
-		setRoleData({
-			roleName: '',
-			roleDescription: '',
-			isActive: true,
-		});
+		setRoleData({});
+	};
+
+	const updateRole = async () => {
+			let array3;
+			if (assignedUser.length) {
+				if (currentRole.getAssignUsers) {
+					let array_1_ids = assignedUser.map((i:any) => i.employeeId);
+					let array_2_ids = currentRole.getAssignUsers.map((i:any) => i.employeeId);
+					let array_0_ids = [ ...array_1_ids, ...array_2_ids ].filter((v, i, s) => s.indexOf(v) === i);
+
+					let non_matching = array_2_ids.filter((id:any) => array_1_ids.includes(id));
+
+					array3 = array_0_ids.map((emplyeeId:any) => {
+						return {
+							emplyeeId,
+							isActive: non_matching.includes(emplyeeId)
+						};
+					});
+				}
+			}
+			let postData = {
+				"roleId": roleData.roleId,
+				"roleName": roleData.roleName,
+				"roleDescription": roleData.roleDescription,
+				"isActive": roleData.isActive,
+				"assignUsers": array3
+			}
+			const apiRes = await props.updateRole(postData); 
+			if (apiRes && apiRes.data.status === 200) {
+				showApiMsgs(t('roleUpdatedMsg'), 'success');
+				handleMenuClick();
+			}
 	};
 
 	/**
-	 * Save new role
+	 * Save or update role
 	 */
 	const saveNewRoleAndPermission = async () => {
-		// roleData, setroleData
 		const roleObj = { ...roleData };
 		roleObj.assignEmployeeIds = assignedUser.map((item: any) => item.employeeId);
 		roleObj.permissionIds = [];
 		setLoader(true);
 		const response: any = await addRolePermission(roleObj);
-		if(roleObj.roleId > 0) {
-			alert('test');
-			// props.updateRole();
+		if (roleObj.roleId > 0) { /** if updating a role */
+			updateRole();
+			return;
 		}
 		if (response.data.status === Enums.STATUS_SUCCESS) {
 			setFormError({});
@@ -203,10 +241,15 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		if (type === 'save') {
 			// setFormEdited(true);
 			setAssignedUser([...assignedUser, ...selectedUserList]);
+			setAssignedUsersCopy(assignedUser);
 			setOpenUserDrawer(!openUserDrawer);
 			if (selectedUserList.length) {
 				setUserFormEdited(false);
-				showApiMsgs(t('wellDoneMsg', { numberOfUser: selectedUserList.length }), 'success');
+				if (isEditRole) {
+					showApiMsgs(t('roleApplied', { roleName: roleData.roleName }), 'success');
+				} else {
+					showApiMsgs(t('wellDoneMsg', { numberOfUser: selectedUserList.length }), 'success');
+				}
 			}
 		} else if (type === 'close') {
 			if (userFormEdited) {
@@ -299,14 +342,10 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	 * @param index Number
 	 */
 	const handleDeleteUser = (event: React.ChangeEvent<HTMLInputElement>, index: number) => {
-		const allSelectedEmployee = [...selectedUserList];
-		const originalListCopy = [...originalList];
-		allSelectedEmployee.splice(index, 1);
-		let removeSelectedRecords = originalListCopy.filter((x: any) => {
-			return !allSelectedEmployee.some((t: any) => t.value === x.value);
-		});
-		setUserList(removeSelectedRecords);
-		setSelectedUserList(allSelectedEmployee);
+		const assignedUserList = [...assignedUser];
+		assignedUserList[index].isRemoved = true; 
+		assignedUserList.splice(index, 1);
+		setAssignedUser(assignedUserList);
 	};
 
 	/**
@@ -368,6 +407,20 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		setAddAnother(!addAnother);
 	};
 
+	const [searchEmployeeText, setSearchEmployeeText] = useState<any>('');
+
+	const searchUser = (e:React.ChangeEvent<HTMLInputElement>) => {
+		const {value} = e.target;
+		let originalAssignedUserList = [...assignedUsersCopy];
+		setSearchEmployeeText(value);
+		let filtered = originalAssignedUserList.filter((item:any) => {
+			if(item.lastName.toLowerCase().includes(value.toLowerCase()) || item.firstName.toLowerCase().includes(value.toLowerCase())){
+				return item;
+			}
+		});
+		setAssignedUser(filtered);
+	}
+
 	return (
 		<Fragment>
 			<MainDrawer
@@ -390,14 +443,18 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 							selectedRoleTab={selectedRoleTab}
 							assignedUser={assignedUser}
 							handleTabChange={handleTabChange}
+							searchUser={searchUser}
+							searchEmployeeText={searchEmployeeText}
+							handleDeleteUser={handleDeleteUser}
+							isEditRole={isEditRole}
 						/>
 					</Box>
 				}
-				saveButtonText={selectedRoleTab === 0 ? t('addBtn') : t('saveBtn')}
+				saveButtonText={isEditRole ? t('update') : selectedRoleTab === 0 ? t('addBtn') : t('saveBtn')}
 				handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
 				handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
 				handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
-				showAddAnother={selectedRoleTab === 0 && roleData?.roleId > 0}
+				showAddAnother={!isEditRole}
 				addAnother={addAnother}
 				handleAddAnother={handleAddAnother}
 			/>

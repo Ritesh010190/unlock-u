@@ -1,4 +1,4 @@
-import { Box, Collapse, Switch, TextField, Typography, Tabs, Tab, Grid, Tooltip } from '@material-ui/core';
+import { Box, Collapse, Switch, TextField, Typography, Tabs, Tab, Grid, Tooltip, List, ListItem, Avatar } from '@material-ui/core';
 import React, { useState, Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@material-ui/core';
@@ -7,6 +7,9 @@ import { AddIconSvg, DashIcon } from '../svg/CommonSvgIcon';
 import { UserAvatarGroup } from '../CommonComponent/UserAvatarGroup';
 import SfEditor from '../CommonComponent/SfEditor/SfEditor';
 import { AddStatusIcon, ErrorIcon, RoleIcon } from '../svg/formElementIcons';
+import { OKRButton } from '../../Common/OKRButton';
+import { CrossIcon, SortingIcon } from '../svg/CommonSvgIcon';
+import { getUserName } from '../../../config/utils';
 
 const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 	const {
@@ -20,6 +23,11 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 		selectedRoleTab,
 		handleTabChange,
 		currentRole,
+		handleDeleteUser,
+		handleSortData,
+		searchUser,
+		searchEmployeeText,
+		isEditRole,
 	} = props;
 	const { t } = useTranslation();
 	const [collape, setCollapse] = useState<boolean>(true);
@@ -42,10 +50,11 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 				onChange={handleTabChange}
 				aria-label='Admin Tabs'
 			>
-				<Tab label={t('roleDetail')} value={0} {...a11yProps(0)} />
-				{assignedUser.length > 0 && (
+				<Tab label={isEditRole ? t('editRoleDetails') : t('roleDetail')} value={0} {...a11yProps(0)} />
+				{(assignedUser.length > 0 || props.isEditRole) && (
 					<Tab
-						label={`${t('manageUser')} (${assignedUser.length ? assignedUser.length : ''})`}
+						label={`${t('manageUser')} 
+							${assignedUser.length > 0 ? '(' : ''}${assignedUser.length > 0 ? assignedUser.length : ''}${assignedUser.length > 0 ? ')' : ''}`}
 						value={1}
 						{...a11yProps(1)}
 					/>
@@ -148,6 +157,81 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 					{selectedRoleTab === 1 && (
 						<Fragment>
 							<h2>Manage User</h2>
+							<OKRButton
+								className='btn-primary'
+								text={t('addBtn')}
+								handleClick={handleAssignModal}
+							/>
+
+							<Box className='users-listing'>
+								<Box className='users-list-head'>
+									<List component='ul' disablePadding>
+										<ListItem className='user-col1'>
+											<Typography variant='subtitle2' className={'sortTitle'}>
+												{/* <span
+													className={`sortable-label ${
+														props.currentSort === 'label' && props.sortOrder === 'desc' ? 'desc' : ''
+													}`}
+												>
+													<span className='txt-wrap' onClick={() => handleSortData('label')}>
+														{t('nameLabel')} <SortingIcon />
+													</span>
+												</span> */}
+											</Typography>
+										</ListItem>
+										<ListItem className='user-col2'>
+											{/* <Typography variant='subtitle2' className={'sortTitle'}>
+												<span
+													className={`sortable-label ${
+														props.currentSort === 'email' && props.sortOrder === 'desc' ? 'desc' : ''
+													}`}
+												>
+													<span className='txt-wrap' onClick={(e) => handleSortData('emailId')}>
+														{t('emailLabel')} <SortingIcon />
+													</span>
+												</span>
+											</Typography> */}
+										</ListItem>
+									</List>
+								</Box>
+
+								<TextField onChange={searchUser} value={searchEmployeeText}/>
+
+								<Box className='users-list-content'>
+									{assignedUser.length > 0 && 
+										assignedUser.map((item: any, index: number) => (
+											<Box className='users-list-row' key={index}>
+												<List component='ul' disablePadding>
+													<ListItem className='user-col1'>
+														<Avatar
+															className='avatar-default'
+															key={`user-icon-${item.employeeId}`}
+															src={item.imagePath || ''}
+														>
+															{getUserName({
+																firstName: item.firstName || '',
+																lastName: item.lastName || '',
+																fullName: item.label || '',
+															})}
+														</Avatar>
+														<Box className='user-info'>
+															<Typography variant='h4'>{item.firstName} {item.lastName}</Typography>
+															<Typography variant='subtitle2'>{item.designation}</Typography>
+														</Box>
+													</ListItem>
+													<ListItem className='user-col2'>
+														<Typography variant='h4'>{item?.emailId}</Typography>
+														<OKRButton
+															icon={<CrossIcon />}
+															className={'btn-cross'}
+															handleClick={(e) => handleDeleteUser(e, index)}
+														/>
+													</ListItem>
+												</List>
+											</Box>
+										))}
+								</Box>
+							</Box>
 						</Fragment>
 					)}
 				</form>

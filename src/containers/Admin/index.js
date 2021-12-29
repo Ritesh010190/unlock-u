@@ -24,6 +24,7 @@ import {
 	getRole,
 	getRoleListing,
 	getEmployeePermission,
+	resetRole,
 } from '../../action/roles';
 import {
 	getUsersList,
@@ -156,6 +157,7 @@ const mapDispatchToProps = (dispatch) =>
 			getEmployeePermission,
 			updateRole,
 			getRole,
+			resetRole,
 		},
 		dispatch
 	);

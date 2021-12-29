@@ -886,5 +886,9 @@
 	"addManageUsers":"Add & Manage Users",
 	"cloneThisRole":"Clone this Role",
 	"manageRolePermission": "Manage Roles & Permissions",
-	"clickEditText":"Click to edit"
+	"clickEditText":"Click to edit",
+	"update": "Update",
+	"editRoleDetails": "Edit Role Details",
+	"roleApplied": "{{roleName}} role will be applied to the user(s)",
+	"roleUpdatedMsg": "Role Updated Successfully"
 }

@@ -15,6 +15,7 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 	const [rolesList, setRolesList] = React.useState<any>({});
 	const [allPermissions, setAllPermission] = useState<any>([]);
 	const [manageUsers, setManageUsers] = useState<boolean>(false);
+	const [isEditRole, setIsEditRole] = useState<boolean>(false);
 	const { enqueueSnackbar } = useSnackbar();
 
 	useEffect(() => {
@@ -102,15 +103,21 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 	 */
 
 	const handleEditRole = (role: any) => {
-		let data = `${role.roleId}`;
 		setManageUsers(false);
 		handleMenuClick();
-		getRole(data);
-	}
+		getRole(role.roleId);
+		setIsEditRole(true);
+	};
 
+	/**
+	 * Handle manage user redrection
+	 * @param role Object
+	 */
 	const handleManageUsersTab = (role: any) => {
 		setManageUsers(true);
+		setIsEditRole(true);
 		handleMenuClick();
+		getRole(role.roleId);
 	};
 
 	return (
@@ -138,6 +145,7 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 					fetchRolePermission={fetchRolePermission}
 					manageUsers={manageUsers}
 					setManageUsers={setManageUsers}
+					isEditRole={isEditRole}
 				/>
 			)}
 		</Fragment>
