@@ -23,9 +23,18 @@ import '../../styles/personalFeedback.scss';
 import { getLocalStorageItem } from '../../services/StorageService';
 import PersonalFeedbackDrawer from './PersonalFeedbackDrawer';
 import AlertDialog from '../Common/Dialog';
+import { checkPermission } from '../../config/rolePermission';
+import { feedbackModule } from '../Admin/AdminConstant';
 
 const PersonalFeedbackMenu = (props) => {
-	const { loggedInUser, feedbackRedirection, showPersonalFeedback, resetPFData, setFeedbackData } = props;
+	const {
+		loggedInUser,
+		feedbackRedirection,
+		showPersonalFeedback,
+		resetPFData,
+		setFeedbackData,
+		getPermissionResult,
+	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
 	// const transitionFrom = loggedInUser ? 'bottom-end' : 'bottom-start';
@@ -152,9 +161,13 @@ const PersonalFeedbackMenu = (props) => {
 		<Fragment>
 			{!feedbackRedirection && (
 				<Fragment>
-					<Button onClick={handlePopoverOpen} className='personal-feedback-btn'>
-						<PersonalFeedbackIcon />
-					</Button>
+					{checkPermission(getPermissionResult.employeePermissions, feedbackModule) ? (
+						<Button onClick={handlePopoverOpen} className='personal-feedback-btn'>
+							<PersonalFeedbackIcon />
+						</Button>
+					) : (
+						<></>
+					)}
 					<Popper
 						className='popper-menu-list personal-feedback-menu'
 						open={open}

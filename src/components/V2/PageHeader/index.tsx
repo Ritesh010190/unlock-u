@@ -13,6 +13,7 @@ import './style.scss';
 import { OnBoardingPopup } from '../../Common/OnBoardingPopup';
 import { HOME } from '../../../config/app-url';
 import { checkPermission } from '../../../config/rolePermission';
+import { createOkrs } from '../../Admin/AdminConstant';
 
 export const PageHeader: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
@@ -167,11 +168,13 @@ export const PageHeader: React.FC<any> = (props) => {
 						) : (
 							<PersonalFeedbackAction {...props} loggedInUser={!currentUser} userDetail={userDetail} />
 						)}
-						{checkPermission(getPermissionResult.employeePermissions, 1, 1) ? (
+
+						{checkPermission(getPermissionResult.employeePermissions, createOkrs) ? (
 							<CreateAlignOkr {...props} showAddGoalForm={showAddGoalForm} panelOpenFrom={HOME} />
 						) : (
 							<></>
 						)}
+
 						{modalProps.open && (
 							<AlertDialog
 								module='myGoal'
