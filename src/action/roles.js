@@ -158,9 +158,27 @@ export const addRolePermission = (data) => {
 };
 
 /** action for add role and permission */
+const fetchRolePending = () => ({
+	type: actionTypes.FETCH_ROLES_PENDING,
+});
+const fetchRoleCompleted = (payload) => ({
+	type: actionTypes.FETCH_ROLES_SUCCESS,
+	payload,
+});
+const fetchRoleFailed = (error) => ({
+	type: actionTypes.FETCH_ROLES_FAILED,
+	error,
+});
 export const getRoles = (data) => {
-	return () => {
-		return getRolesAPI(data);
+	return (dispatch) => {
+		dispatch(fetchRolePending());
+		return getRolesAPI(data)
+			.then((response) => {
+				dispatch(fetchRoleCompleted(response.data));
+			})
+			.catch((error) => {
+				dispatch(fetchRoleFailed(error));
+			});
 	};
 };
 export const getRolesAndPermission = (data) => {

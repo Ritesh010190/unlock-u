@@ -31,10 +31,15 @@ export const Header: React.FC<any> = (props) => {
 	const { t } = useTranslation();
 
 	useEffect(() => {
-		if (props.getPermissionStatus === '') {
-			//==== Get Employee profile related permission
+		if (props.getPermissionStatus !== 'success') {
+			//==== Get employee profile related permission
 			props.getEmployeePermission();
 		}
+		if (props.listRolesSuccess !== 'success') {
+			//==== Fetch roles listing
+			props.getRoles();
+		}
+
 		document.body.classList.add('admin-body-class');
 		return () => {
 			document.body.classList.remove('admin-body-class');
