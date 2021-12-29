@@ -5,6 +5,7 @@ import { Button } from '@material-ui/core';
 import '../styles/formElements.scss';
 import { AddIconSvg, DashIcon } from '../svg/CommonSvgIcon';
 import { UserAvatarGroup } from '../CommonComponent/UserAvatarGroup';
+import { ManageUserDrawerForm } from './ManageUserDrawerForm';
 import SfEditor from '../CommonComponent/SfEditor/SfEditor';
 import { AddStatusIcon, ErrorIcon, RoleIcon } from '../svg/formElementIcons';
 
@@ -144,11 +145,7 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 						</>
 					)}
 
-					{selectedRoleTab === 1 && (
-						<Fragment>
-							<h2>Manage User</h2>
-						</Fragment>
-					)}
+					{selectedRoleTab === 1 && <ManageUserDrawerForm t={t} {...props} />}
 				</form>
 			</Box>
 		</Fragment>
