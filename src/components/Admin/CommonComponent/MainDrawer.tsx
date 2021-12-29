@@ -76,7 +76,7 @@ export const MainDrawer: React.FC<MainDrawerProps> = (props) => {
 							<Typography variant='h3'>{headerTitle}</Typography>
 						</Box>
 						<Box className='drawer-head-right'>
-							<OKRButton className={'btn-close'} text={'Close'} handleClick={handleDrawerClose} />
+							<OKRButton className={'btn-close'} text={t('closeLabel')} handleClick={handleDrawerClose} />
 						</Box>
 					</Box>
 				)}
@@ -91,7 +91,7 @@ export const MainDrawer: React.FC<MainDrawerProps> = (props) => {
 							icon={cancelBtnIcon}
 							disabled={isCancelButtonDisabled || false}
 							className={cancelBtnClass || 'btn-link'}
-							text={cancelBtnText || 'Cancel'}
+							text={cancelBtnText || t('cancelBtn')}
 							handleClick={handleCancelClick}
 						/>
 					</Box>
@@ -105,7 +105,7 @@ export const MainDrawer: React.FC<MainDrawerProps> = (props) => {
 						<OKRButton
 							disabled={isSaveButtonDisabled || false}
 							className='btn-primary'
-							text={saveButtonText || 'Save'}
+							text={saveButtonText || t('saveBtn')}
 							handleClick={handleSaveClick}
 						/>
 					</Box>

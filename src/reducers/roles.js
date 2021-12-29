@@ -29,21 +29,18 @@ export default function rolesReducer(state = INITIAL_STATE, action) {
 		case actionTypes.FETCH_ROLES_PENDING:
 			return {
 				...state,
-				listRolesPending: true,
-				listRolesSuccess: false,
+				listRolesSuccess: 'pending',
 			};
 		case actionTypes.FETCH_ROLES_SUCCESS:
 			return {
 				...state,
-				listRolesPending: false,
-				listRolesSuccess: true,
+				listRolesSuccess: 'success',
 				listRolesResult: action.payload.entityList,
 			};
 		case actionTypes.FETCH_ROLES_FAILED:
 			return {
 				...state,
-				listRolesPending: false,
-				listRolesSuccess: false,
+				listRolesSuccess: 'failed',
 				listRolesError: action.error,
 			};
 		case actionTypes.ADD_ROLES_PENDING:

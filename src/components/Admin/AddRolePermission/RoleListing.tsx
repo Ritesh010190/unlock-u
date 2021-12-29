@@ -14,6 +14,7 @@ import {
 } from '@material-ui/core';
 import '../styles/rolesPage.scss';
 import { RoleCard } from './RoleCard';
+import { RightArrowIcon } from '../svg/CommonSvgIcon';
 export const RoleListing: React.FC<any> = (props) => {
 	const { permissions, rolesList, checkModuleSelection, findPermission } = props;
 	const [open, setOpen] = React.useState(false);
@@ -40,13 +41,16 @@ export const RoleListing: React.FC<any> = (props) => {
 						<TableBody>
 							{permissions.map((permission: any, permissionIndex: any) => (
 								<Fragment key={permissionIndex}>
-									<TableRow hover onClick={() => setOpen(!open)}>
+									<TableRow hover onClick={() => setOpen(!open)} className={`${open ? 'expandRow' : ''}`}>
 										<TableCell>
 											<Box className='cell-wrap'>
 												<Typography variant='body1'>{permission.moduleName}</Typography>
 												<Typography variant='subtitle2' className='subtitle3'>
 													{permission.description}
 												</Typography>
+												<Box className={'rotate-arrow'}>
+													<RightArrowIcon />
+												</Box>
 											</Box>
 										</TableCell>
 										{rolesList.map((roles: any, roleIndex: any) => (
@@ -80,7 +84,9 @@ export const RoleListing: React.FC<any> = (props) => {
 																		<Box className='cell-wrap'>
 																			<Checkbox
 																				disabled={role.isEditable}
-																				checked={findPermission(role, subPermission.permissionId) || role.permissionChanged}
+																				checked={
+																					findPermission(role, subPermission.permissionId) || role.permissionChanged
+																				}
 																				// onChange={(e) => changePermission(role, subPermission, index, findPermission(role, subPermission.permissionId))}
 																			/>
 																		</Box>

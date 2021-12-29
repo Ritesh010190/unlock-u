@@ -1,6 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { Fragment, useState, useEffect } from 'react';
-import { List, ListItem, Box, Checkbox, Typography } from '@material-ui/core';
+import { Box, Typography } from '@material-ui/core';
 import _ from 'lodash';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { useTranslation } from 'react-i18next';
@@ -37,7 +37,7 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 	}, []);
 
 	const fetchRolePermission = async () => {
-		const apiRes = await props.getRoles();
+		const apiRes = await props.getRoleListing();
 		if (apiRes && apiRes.data.status === 200) {
 			setRolesList(apiRes.data.entityList);
 		}
@@ -101,17 +101,17 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 	 * Handle edit click
 	 */
 
-	const handleEditRole = (role:any) => {
+	const handleEditRole = (role: any) => {
 		let data = `${role.roleId}`;
 		setManageUsers(false);
 		handleMenuClick();
 		getRole(data);
 	}
 
-	const handleManageUsersTab = (role:any) => {
+	const handleManageUsersTab = (role: any) => {
 		setManageUsers(true);
 		handleMenuClick();
-	}
+	};
 
 	return (
 		<Fragment>

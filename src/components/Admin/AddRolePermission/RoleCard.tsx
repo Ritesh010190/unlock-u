@@ -7,20 +7,30 @@ import {
 	ListItemAvatar,
 	ListItemText,
 	Popper,
+	TextField,
 	Tooltip,
 	Typography,
 } from '@material-ui/core';
 import '../styles/rolesPage.scss';
 import { OKRButton } from '../../Common/OKRButton';
-import { KababIcon, EditIcon, ManageUserIcon, CloneIcon, DeleteIcon, UserAvtarIcon } from '../svg/CommonSvgIcon';
+import {
+	KababIcon,
+	EditIcon,
+	ManageUserIcon,
+	CloneIcon,
+	DeleteIcon,
+	UserAvtarIcon,
+	SettingIcon,
+} from '../svg/CommonSvgIcon';
 import { useTranslation } from 'react-i18next';
 import { PopperMenu } from '../CommonComponent/PopperMenu';
 import { AvatarGroup } from '@material-ui/lab';
 
 export const RoleCard: React.FC<any> = (props) => {
-	const {handleManageUsersTab, handleEditRole, role} = props; 
+	const { handleManageUsersTab, handleEditRole, role } = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
+	const [scaleValue, setScaleValue] = useState<any>(1);
 	const handleClick = (event: any) => {
 		setAnchorEl(anchorEl ? null : event.currentTarget);
 		setOpen(true);
@@ -29,17 +39,37 @@ export const RoleCard: React.FC<any> = (props) => {
 		setAnchorEl(null);
 		setOpen(false);
 	};
+	const handleDescClick = (e: any) => {
+		setAnchorEl(anchorEl ? null : e.currentTarget);
+		if (props.diagramInstance) {
+			setScaleValue(scaleValue ? props.diagramInstance.scrollSettings.currentZoom : 1);
+		}
+	};
 	const { t } = useTranslation();
 	return (
 		<Box className='role-card'>
 			<Box className='role-head'>
 				<Box className='role-head-left'>
-					<Typography variant='h3' className='extra-bold-font'>
-						{props.roleName}
-						<Tooltip title={'Description'} arrow>
-							<span className='description-arrow'></span>
+					<Box className='role-title'>
+						<Typography variant='h3' className='extra-bold-font'>
+							{props.roleName}
+							<Tooltip title={`${t('clickEditText')}`} placement='top-end' arrow>
+								<TextField
+									placeholder=''
+									fullWidth
+									InputLabelProps={{
+										shrink: true,
+									}}
+									value={props.roleName}
+									className='role-title-text-field'
+								/>
+							</Tooltip>
+						</Typography>
+						<Tooltip title={`${t('descriptionLabel')}`} arrow>
+							<span className='description-arrow' onClick={handleDescClick}></span>
 						</Tooltip>
-					</Typography>
+					</Box>
+
 					<Popper
 						className='role-description-popup'
 						open={open}
@@ -62,7 +92,12 @@ export const RoleCard: React.FC<any> = (props) => {
 					</Popper>
 				</Box>
 				<Box className={`role-head-right ${open ? 'active' : ''}`}>
-					<OKRButton className='edit-role-btn' handleClick={() => handleEditRole(role)} icon={<EditIcon />} title={t('editDetailsTooltipText')} />
+					<OKRButton
+						className='edit-role-btn'
+						handleClick={() => handleEditRole(role)}
+						icon={<EditIcon />}
+						title={t('editDetailsTooltipText')}
+					/>
 					<OKRButton className='role-menu-btn' handleClick={handleClick} icon={<KababIcon />} />
 					<PopperMenu
 						anchorEl={anchorEl}
@@ -71,6 +106,12 @@ export const RoleCard: React.FC<any> = (props) => {
 						{...props}
 						children={
 							<>
+								<ListItem>
+									<ListItemAvatar>
+										<SettingIcon />
+									</ListItemAvatar>
+									<ListItemText primary={t('editDetailsTooltipText')} />
+								</ListItem>
 								<ListItem>
 									<ListItemAvatar>
 										<ManageUserIcon />

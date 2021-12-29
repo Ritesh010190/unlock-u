@@ -57,7 +57,7 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	}, []);
 
 	useEffect(() => {
-		if(manageUsers){
+		if (manageUsers) {
 			setSelectedRoleTab(1);
 		}
 	}, [manageUsers]);
@@ -367,7 +367,6 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	const handleAddAnother = () => {
 		setAddAnother(!addAnother);
 	};
-
 
 	return (
 		<Fragment>

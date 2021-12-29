@@ -140,6 +140,9 @@ const mapStateToProps = (state) => {
 
 		dashboardProgressStatus: state.okrReducer.dashboardProgressStatus,
 		dashboardProgressData: state.okrReducer.dashboardProgressData,
+
+		getPermissionStatus: state.rolesReducer.getPermissionStatus,
+		getPermissionResult: state.rolesReducer.getPermissionResult,
 	};
 };
 
