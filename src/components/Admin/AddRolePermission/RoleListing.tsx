@@ -14,171 +14,94 @@ import {
 } from '@material-ui/core';
 import '../styles/rolesPage.scss';
 import { RoleCard } from './RoleCard';
+import { RightArrowIcon } from '../svg/CommonSvgIcon';
 export const RoleListing: React.FC<any> = (props) => {
+	const { permissions, rolesList, checkModuleSelection, findPermission } = props;
 	const [open, setOpen] = React.useState(false);
 
 	return (
 		<Fragment>
-			<TableContainer className='roles-listing'>
-				<Table stickyHeader aria-label='collapsible table'>
-					<TableHead>
-						<TableRow>
-							<TableCell>
-								<Box className='cell-wrap'>Permission</Box>
-							</TableCell>
-							<TableCell>
-								<Box className='cell-wrap'>
-									<RoleCard roleName='Admin' />
-								</Box>
-							</TableCell>
-							<TableCell>
-								<Box className='cell-wrap'>
-									<RoleCard roleName='CEO' />
-								</Box>
-							</TableCell>
-							<TableCell>
-								<Box className='cell-wrap'>
-									<RoleCard roleName='Team Leader' />
-								</Box>
-							</TableCell>
-							<TableCell>
-								<Box className='cell-wrap'>
-									<RoleCard roleName='User' />
-								</Box>
-							</TableCell>
-						</TableRow>
-					</TableHead>
-					<TableBody>
-						<TableRow hover onClick={() => setOpen(!open)}>
-							<TableCell>
-								<Box className='cell-wrap'>
-									<Typography variant='body1'>General</Typography>
-									<Typography variant='subtitle2' className='subtitle3'>
-										Impersonate Users, Create/Assign OKRs, Create OKRs on behalf of another, Add Contributor etc.
-									</Typography>
-								</Box>
-							</TableCell>
-							<TableCell>
-								<Box className='cell-wrap'>
-									<Checkbox aria-label='Permission Checkbox' />
-								</Box>
-							</TableCell>
-							<TableCell>
-								<Box className='cell-wrap'>
-									<Checkbox aria-label='Permission Checkbox' />
-								</Box>
-							</TableCell>
-							<TableCell>
-								<Box className='cell-wrap'>
-									<Checkbox aria-label='Permission Checkbox' />
-								</Box>
-							</TableCell>
-							<TableCell>
-								<Box className='cell-wrap'>
-									<Checkbox aria-label='Permission Checkbox' />
-								</Box>
-							</TableCell>
-						</TableRow>
-						<TableRow>
-							<TableCell style={{ padding: 0 }} colSpan={5}>
-								<Collapse in={open} timeout='auto' unmountOnExit>
-									<Box>
-										<Table>
-											<TableBody>
-												<TableRow>
-													<TableCell>
-														<Box className='cell-wrap'>
-															<Typography variant='body1'>View Organization Mgmt page</Typography>
-														</Box>
-													</TableCell>
-													<TableCell>
-														<Box className='cell-wrap'>
-															<Checkbox aria-label='Permission Checkbox' />
-														</Box>
-													</TableCell>
-													<TableCell>
-														<Box className='cell-wrap'>
-															<Checkbox aria-label='Permission Checkbox' />
-														</Box>
-													</TableCell>
-													<TableCell>
-														<Box className='cell-wrap'>
-															<Checkbox aria-label='Permission Checkbox' />
-														</Box>
-													</TableCell>
-													<TableCell>
-														<Box className='cell-wrap'>
-															<Checkbox aria-label='Permission Checkbox' />
-														</Box>
-													</TableCell>
-												</TableRow>
-
-												<TableRow>
-													<TableCell>
-														<Box className='cell-wrap'>
-															<Typography variant='body1'>Create New Org (L0) </Typography>
-														</Box>
-													</TableCell>
-													<TableCell>
-														<Box className='cell-wrap'>
-															<Checkbox aria-label='Permission Checkbox' />
-														</Box>
-													</TableCell>
-													<TableCell>
-														<Box className='cell-wrap'>
-															<Checkbox aria-label='Permission Checkbox' />
-														</Box>
-													</TableCell>
-													<TableCell>
-														<Box className='cell-wrap'>
-															<Checkbox aria-label='Permission Checkbox' />
-														</Box>
-													</TableCell>
-													<TableCell>
-														<Box className='cell-wrap'>
-															<Checkbox aria-label='Permission Checkbox' />
-														</Box>
-													</TableCell>
-												</TableRow>
-											</TableBody>
-										</Table>
-									</Box>
-								</Collapse>
-							</TableCell>
-						</TableRow>
-						<TableRow hover onClick={() => setOpen(!open)}>
-							<TableCell>
-								<Box className='cell-wrap'>
-									<Typography variant='body1'>Organization</Typography>
-									<Typography variant='subtitle2' className='subtitle3'>
-										View Organization Mgmt page, Create/Edit/Delete New Org (L0) & New Child Org (L2, L3… Lnth), etc
-									</Typography>
-								</Box>
-							</TableCell>
-							<TableCell>
-								<Box className='cell-wrap'>
-									<Checkbox aria-label='Permission Checkbox' />
-								</Box>
-							</TableCell>
-							<TableCell>
-								<Box className='cell-wrap'>
-									<Checkbox aria-label='Permission Checkbox' />
-								</Box>
-							</TableCell>
-							<TableCell>
-								<Box className='cell-wrap'>
-									<Checkbox aria-label='Permission Checkbox' />
-								</Box>
-							</TableCell>
-							<TableCell>
-								<Box className='cell-wrap'>
-									<Checkbox aria-label='Permission Checkbox' />
-								</Box>
-							</TableCell>
-						</TableRow>
-					</TableBody>
-				</Table>
-			</TableContainer>
+			{permissions.length > 0 && rolesList && rolesList.length > 0 && (
+				<TableContainer className='roles-listing'>
+					<Table stickyHeader aria-label='collapsible table'>
+						<TableHead>
+							<TableRow>
+								<TableCell align='center'>
+									<Box className='cell-wrap'>Permission</Box>
+								</TableCell>
+								{rolesList.map((row: any, index: any) => (
+									<TableCell align='center' key={index}>
+										<Box className='cell-wrap'>
+											<RoleCard {...props} role={row} roleName={row.roleName} />
+										</Box>
+									</TableCell>
+								))}
+							</TableRow>
+						</TableHead>
+						<TableBody>
+							{permissions.map((permission: any, permissionIndex: any) => (
+								<Fragment key={permissionIndex}>
+									<TableRow hover onClick={() => setOpen(!open)} className={`${open ? 'expandRow' : ''}`}>
+										<TableCell>
+											<Box className='cell-wrap'>
+												<Typography variant='body1'>{permission.moduleName}</Typography>
+												<Typography variant='subtitle2' className='subtitle3'>
+													{permission.description}
+												</Typography>
+												<Box className={'rotate-arrow'}>
+													<RightArrowIcon />
+												</Box>
+											</Box>
+										</TableCell>
+										{rolesList.map((roles: any, roleIndex: any) => (
+											<TableCell key={roleIndex}>
+												<Box className='cell-wrap'>
+													<Checkbox
+														aria-label='Permission Checkbox'
+														key={permission.moduleId}
+														checked={true}
+														// indeterminate={checkModuleSelection(roles, list)}
+														// onChange={(e) => handlePermissionChange(roles, permission, permissionIndex, roleIndex)}
+													/>
+												</Box>
+											</TableCell>
+										))}
+									</TableRow>
+									<TableRow>
+										<TableCell colSpan={rolesList.length + 1}>
+											<Table>
+												<Collapse in={open} timeout='auto' unmountOnExit>
+													{permission.permissions.length &&
+														permission.permissions.map((subPermission: any, subPermissionIndex: any) => (
+															<TableRow key={subPermissionIndex}>
+																<TableCell>
+																	<Box className='cell-wrap'>
+																		<Typography variant='body1'>{subPermission.permissionName}</Typography>
+																	</Box>
+																</TableCell>
+																{rolesList.map((role: any, index: any) => (
+																	<TableCell align='center' key={index}>
+																		<Box className='cell-wrap'>
+																			<Checkbox
+																				disabled={role.isEditable}
+																				checked={findPermission(role, subPermission.permissionId) || role.permissionChanged}
+																				// onChange={(e) => changePermission(role, subPermission, index, findPermission(role, subPermission.permissionId))}
+																			/>
+																		</Box>
+																	</TableCell>
+																))}
+															</TableRow>
+														))}
+												</Collapse>
+											</Table>
+										</TableCell>
+									</TableRow>
+								</Fragment>
+							))}
+						</TableBody>
+					</Table>
+				</TableContainer>
+			)}
 		</Fragment>
 	);
 };

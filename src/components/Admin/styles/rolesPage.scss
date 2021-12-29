@@ -10,7 +10,8 @@
 .roles-listing {
 	box-shadow: none;
 	background: none;
-	@include custom-scrollbar;
+	@include custom-scrollbar-small-height;
+	padding-bottom: 2.5em;
 	table {
 		position: relative;
 		border-collapse: separate; /* Don't collapse */
@@ -102,6 +103,9 @@
 						box-shadow: 2px 2px 10px $primaryColor2Light1;
 						-webkit-box-shadow: 2px 2px 10px $primaryColor2Light1;
 						-moz-box-shadow: 2px 2px 10px $primaryColor2Light1;
+						.rotate-arrow {
+							opacity: 1;
+						}
 					}
 				}
 			}
@@ -113,6 +117,14 @@
 						@include border-radius(6px 0px 0px 6px);
 						flex-direction: column;
 						align-items: flex-start;
+					}
+				}
+			}
+			&.expandRow {
+				.rotate-arrow {
+					opacity: 1;
+					svg {
+						@include transform(rotate(90deg));
 					}
 				}
 			}
@@ -166,6 +178,19 @@
 				//border-left: 1.4px solid $otherColor7;
 				//border-radius: 6px 0px 0px 6px;
 			}
+		}
+		.rotate-arrow {
+			position: absolute;
+			width: 1.375em;
+			height: 6.36em;
+			left: 1px;
+			top: 1px;
+			background: rgba(226, 238, 255, 0.4);
+			opacity: 0;
+			@include flex;
+			align-items: center;
+			justify-content: center;
+			@include border-radius(6px 0px 0px 6px);
 		}
 	}
 }

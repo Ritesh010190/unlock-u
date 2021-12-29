@@ -14,7 +14,7 @@ interface RolesnPermissonProps {
 }
 
 const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
-	const { addRolePermission, openRolePermissionDrawer, handleMenuClick, fetchRolePermission } = props;
+	const { addRolePermission, openRolePermissionDrawer, handleMenuClick, fetchRolePermission, manageUsers } = props;
 	const [loader, setLoader] = useState(false);
 	const [roleData, setRoleData] = useState<any>({
 		roleName: '',
@@ -56,6 +56,12 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 			resetForm();
 		};
 	}, []);
+
+	useEffect(() => {
+		if(manageUsers){
+			setSelectedRoleTab(1);
+		}
+	}, [manageUsers]);
 
 	/**
 	 * validate user form
@@ -108,6 +114,7 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		setEmployeeList([]);
 		setSelectedUserList([]);
 		setAssignedUser([]);
+		props.setManageUsers(false);
 		setRoleData({
 			roleName: '',
 			roleDescription: '',
@@ -352,6 +359,7 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		setAddAnother(!addAnother);
 	};
 
+
 	return (
 		<Fragment>
 			<MainDrawer
@@ -376,11 +384,11 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 						/>
 					</Box>
 				}
-				saveButtonText={'Add'}
+				saveButtonText={selectedRoleTab === 0 ? t('addBtn') : t('saveBtn')}
 				handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
 				handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
 				handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
-				showAddAnother={true}
+				showAddAnother={selectedRoleTab === 0}
 				addAnother={addAnother}
 				handleAddAnother={handleAddAnother}
 			/>
