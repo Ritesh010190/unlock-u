@@ -21,7 +21,7 @@ export const RoleListing: React.FC<any> = (props) => {
 	const handleTableRowClick = (e: any, id: any) => {
 		e.preventDefault();
 		e.stopPropagation();
-		setOpen({ permissionOpen: !open.permissionOpen, id: id });
+		setOpen({ permissionOpen: id === open.id ? !open.permissionOpen : true, id: id });
 	};
 	return (
 		<Fragment>
@@ -52,7 +52,7 @@ export const RoleListing: React.FC<any> = (props) => {
 								<Fragment key={permissionIndex}>
 									<TableRow
 										hover
-										onClick={(e) => handleTableRowClick(e, permission.permissionId)}
+										onClick={(e) => handleTableRowClick(e, permission.moduleId)}
 										className={`${open ? 'expandRow' : ''}`}
 									>
 										<TableCell>
@@ -83,7 +83,11 @@ export const RoleListing: React.FC<any> = (props) => {
 									<TableRow>
 										<TableCell colSpan={rolesList.length + 1}>
 											<Table>
-												<Collapse in={open.permissionOpen} timeout='auto' unmountOnExit>
+												<Collapse
+													in={open.permissionOpen && open.id === permission.moduleId}
+													timeout='auto'
+													unmountOnExit
+												>
 													{permission.permissions.length &&
 														permission.permissions.map((subPermission: any, subPermissionIndex: any) => (
 															<TableRow key={subPermissionIndex}>
