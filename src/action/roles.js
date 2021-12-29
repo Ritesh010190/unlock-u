@@ -188,6 +188,12 @@ export const getRolesAndPermission = (data) => {
 	};
 };
 
+export const getRoleListing = (data) => {
+	return () => {
+		return getRolesAPI(data);
+	};
+};
+
 /** Get permissions */
 
 const getPermissionsPending = () => ({

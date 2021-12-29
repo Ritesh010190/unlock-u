@@ -35,7 +35,7 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 	}, []);
 
 	const fetchRolePermission = async () => {
-		const apiRes = await props.getRoles();
+		const apiRes = await props.getRoleListing();
 		if (apiRes && apiRes.data.status === 200) {
 			setRolesList(apiRes.data.entityList);
 		}
