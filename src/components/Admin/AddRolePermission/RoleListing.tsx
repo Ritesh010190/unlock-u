@@ -84,7 +84,9 @@ export const RoleListing: React.FC<any> = (props) => {
 																		<Box className='cell-wrap'>
 																			<Checkbox
 																				disabled={role.isEditable}
-																				checked={findPermission(role, subPermission.permissionId) || role.permissionChanged}
+																				checked={
+																					findPermission(role, subPermission.permissionId) || role.permissionChanged
+																				}
 																				// onChange={(e) => changePermission(role, subPermission, index, findPermission(role, subPermission.permissionId))}
 																			/>
 																		</Box>

@@ -122,61 +122,6 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 					handleManageUsersTab={handleManageUsersTab}
 				/>
 			</Box>
-
-			{/* {allPermissions.length && rolesList && rolesList.length > 0 && (
-				<Box>
-					<TableContainer>
-						<Table>
-							<TableHead>
-								<TableRow>
-									<TableCell align='center'>Permission</TableCell>
-									{rolesList.map((row: any, index: any) => (
-										<TableCell align='center' key={index}>
-											{row.roleName}
-										</TableCell>
-									))}
-								</TableRow>
-							</TableHead>
-							<TableBody>
-								{allPermissions.map((permission: any, permissionIndex: any) => (
-									<Fragment key={permissionIndex}>
-										<TableRow>
-											<TableCell>
-												{permission.moduleName}
-											</TableCell>
-											{rolesList.map((roles: any, roleIndex: any) => (
-												<TableCell align='center' key={roleIndex}>
-													<Checkbox
-														key={permission.moduleId}
-														checked={checkModuleSelection(roles, permission)}
-														// indeterminate={checkModuleSelection(roles, list)}
-														// onChange={(e) => handlePermissionChange(roles, permission, permissionIndex, roleIndex)}
-														/>
-												</TableCell>
-											))}
-										</TableRow>
-
-										
-										{permission.permissions.length && permission.permissions.map((subPermission:any, subPermissionIndex:any) => (
-											<TableRow key={subPermissionIndex}>
-												<TableCell>{subPermission.permissionName}</TableCell>
-												{rolesList.map((role: any, index: any) => (
-													<TableCell align='center' key={index}>
-														<Checkbox disabled={role.isEditable} checked={findPermission(role, subPermission.permissionId) || role.permissionChanged} 
-															onChange={(e) => changePermission(role, subPermission, index, findPermission(role, subPermission.permissionId))} 
-														/>
-													</TableCell>
-												))}
-											</TableRow>	
-										))}
-									</Fragment>
-								))}
-							</TableBody>
-						</Table>
-					</TableContainer>
-				</Box>
-			)} */}
-
 			{openRolePermissionDrawer && (
 				<RolesAndPermisson
 					{...props}

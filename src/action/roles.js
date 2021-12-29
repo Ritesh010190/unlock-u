@@ -283,7 +283,6 @@ export const getRole = (data) => {
 	};
 };
 
-
 /** Update role */
 
 const updateRolePending = () => ({
@@ -314,4 +313,3 @@ export const updateRole = (data) => {
 			});
 	};
 };
-
