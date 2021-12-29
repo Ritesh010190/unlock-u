@@ -66,15 +66,18 @@ export const RoleCard: React.FC<any> = (props) => {
 									disabled={props.isDefault === true}
 									defaultValue={props.roleName}
 									className='role-title-text-field'
-									onChange={(e:any) => {
+									onChange={(e: any) => {
 										setRoleName(e.target.value);
 									}}
-									onBlur={(e:any) =>{
-										if(roleName.trim() !== '' && roleName.length <= Enums.MAX_LENGTH_ROLE_NAME && roleName.trim() !== props.roleName.trim()){
-											props.updateRoleName({roleId:props.role.roleId, roleName:roleName});
+									onBlur={(e: any) => {
+										if (
+											roleName.trim() !== '' &&
+											roleName.length <= Enums.MAX_LENGTH_ROLE_NAME &&
+											roleName.trim() !== props.roleName.trim()
+										) {
+											props.updateRoleName({ roleId: props.role.roleId, roleName: roleName });
 										}
-									}
-									}
+									}}
 								/>
 							</Tooltip>
 						</Typography>

@@ -94,7 +94,7 @@ const mapStateToProps = (state) => {
 		updateRoleNameError: state.rolesReducer.updateRoleNameError,
 		updateRoleNamePending: state.rolesReducer.updateRoleNamePending,
 		updateRoleNameSuccess: state.rolesReducer.updateRoleNameSuccess,
-		updateRoleNameFailed:state.rolesReducer.updateRoleNameFailed,
+		updateRoleNameFailed: state.rolesReducer.updateRoleNameFailed,
 		roleNameData: state.rolesReducer.roleNameData,
 
 		//Users Dependency

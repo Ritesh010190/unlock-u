@@ -26,18 +26,18 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 	useEffect(() => {
 		permissions.length && setAllPermission(permissions);
 	}, [permissions]);
-	
+
 	useEffect(() => {
 		if (props.updateRoleNameSuccess === true) {
 			let rolesListData = Object.assign([], rolesList);
-			if(rolesListData && rolesListData.length > 0) {
+			if (rolesListData && rolesListData.length > 0) {
 				rolesListData.forEach((element: any) => {
-					if(element.roleId === props.roleNameData.roleId) {
+					if (element.roleId === props.roleNameData.roleId) {
 						element.roleName = props.roleNameData.roleName;
 					}
 				});
 				setRolesList(rolesListData);
-				enqueueSnackbar( t('roleNameUpdateSuccess'), {
+				enqueueSnackbar(t('roleNameUpdateSuccess'), {
 					variant: 'success',
 					autoHideDuration: 2000,
 				});
@@ -47,7 +47,7 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		if (props.updateRoleNameFailed === true && props?.updateRoleNameError?.roleName) {
-			enqueueSnackbar( props?.updateRoleNameError?.roleName, {
+			enqueueSnackbar(props?.updateRoleNameError?.roleName, {
 				variant: 'error',
 				autoHideDuration: 2000,
 			});
