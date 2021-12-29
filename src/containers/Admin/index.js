@@ -20,6 +20,8 @@ import {
 	getRolesAndPermission,
 	getRoles,
 	getPermissions,
+	updateRole,
+	getRole,
 	getRoleListing,
 	getEmployeePermission,
 } from '../../action/roles';
