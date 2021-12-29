@@ -6,7 +6,7 @@ import { MainDrawer } from '../CommonComponent/MainDrawer';
 import AddUserDrawer from './AddUserDrawer';
 import RolePermissionDrawerForm from './RolePermissionDrawerForm';
 import AlertDialog from '../../Common/Dialog';
-import { useSnackbar } from 'notistack';
+
 import _ from 'lodash';
 interface RolesnPermissonProps {
 	addRolePermission?: (event: any) => void;
@@ -14,7 +14,7 @@ interface RolesnPermissonProps {
 }
 
 const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
-	const { addRolePermission, openRolePermissionDrawer, handleMenuClick, fetchRolePermission, manageUsers } = props;
+	const { addRolePermission, openRolePermissionDrawer, handleMenuClick, fetchRolePermission, manageUsers, showApiMsgs, currentRole } = props;
 	const [loader, setLoader] = useState(false);
 	const [roleData, setRoleData] = useState<any>({
 		roleName: '',
@@ -33,7 +33,6 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	const [modalOpen, setModalOpen] = useState(false);
 	const [selectedRoleTab, setSelectedRoleTab] = useState<any>(0);
 	// const [formEdited, setFormEdited] = useState<boolean>(false);
-	const { enqueueSnackbar } = useSnackbar();
 	const [sortOrder, setSortOrder] = useState<any>('asc');
 	const [currentSort, setCurrentSort] = useState<any>('');
 	const [userFormEdited, setUserFormEdited] = useState<boolean>(false);
@@ -62,6 +61,19 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 			setSelectedRoleTab(1);
 		}
 	}, [manageUsers]);
+
+	/**
+	 * If Current role
+	 */
+	useEffect(() => {
+		if (props.currentRoleStatus === 'pending') {
+			setLoader(true);
+		} else if (props.currentRoleStatus === 'success' && currentRole?.roleId > 0){
+			setLoader(false);
+			setRoleData(currentRole);
+			setAssignedUser(currentRole.getAssignUsers);
+		}
+	}, [props.currentRoleStatus, currentRole]);
 
 	/**
 	 * validate user form
@@ -97,13 +109,6 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		}
 	};
 
-	const showApiMsgs = (msg: string, variant: any) => {
-		enqueueSnackbar(msg, {
-			variant: variant,
-			autoHideDuration: 5000,
-		});
-	};
-
 	/**
 	 * Reset add new form
 	 */
@@ -132,6 +137,10 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		roleObj.permissionIds = [];
 		setLoader(true);
 		const response: any = await addRolePermission(roleObj);
+		if(roleObj.roleId > 0) {
+			alert('test');
+			// props.updateRole();
+		}
 		if (response.data.status === Enums.STATUS_SUCCESS) {
 			setFormError({});
 			setLoader(false);
@@ -378,6 +387,7 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 							handleAssignModal={handleAssignModal}
 							trimValueOnBlur={trimValueOnBlur}
 							t={t}
+							currentRole={currentRole}
 							selectedRoleTab={selectedRoleTab}
 							assignedUser={assignedUser}
 							handleTabChange={handleTabChange}
@@ -388,7 +398,7 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 				handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
 				handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
 				handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
-				showAddAnother={selectedRoleTab === 0}
+				showAddAnother={selectedRoleTab === 0 && roleData?.roleId > 0}
 				addAnother={addAnother}
 				handleAddAnother={handleAddAnother}
 			/>

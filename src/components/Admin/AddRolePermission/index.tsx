@@ -1,12 +1,12 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { Fragment, useState, useEffect } from 'react';
 import { List, ListItem, Box, Checkbox, Typography } from '@material-ui/core';
-import { useSnackbar } from 'notistack';
 import _ from 'lodash';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { useTranslation } from 'react-i18next';
 import RolesAndPermisson from './RolePermission';
 import { RoleListing } from './RoleListing';
+import { useSnackbar } from 'notistack';
 
 export const RolesPermissionList: React.FC<any> = (props) => {
 	const { tabSelected, openRolePermissionDrawer, handleMenuClick, permissions, getPermissions, getRole } = props;
@@ -15,6 +15,7 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 	const [rolesList, setRolesList] = React.useState<any>({});
 	const [allPermissions, setAllPermission] = useState<any>([]);
 	const [manageUsers, setManageUsers] = useState<boolean>(false);
+	const { enqueueSnackbar } = useSnackbar();
 
 	useEffect(() => {
 		if (tabSelected === 1) {
@@ -40,6 +41,13 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 		if (apiRes && apiRes.data.status === 200) {
 			setRolesList(apiRes.data.entityList);
 		}
+	};
+
+	const showApiMsgs = (msg: string, variant: any) => {
+		enqueueSnackbar(msg, {
+			variant: variant,
+			autoHideDuration: 5000,
+		});
 	};
 
 	const handlePermissionChange = (roles: any, list: any, permissionIndex: any, roleIndex: any) => {
@@ -97,11 +105,7 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 		let data = `${role.roleId}`;
 		setManageUsers(false);
 		handleMenuClick();
-		getRole(data).then((response:any) => {
-			
-		}).catch((err:any) => {
-
-		});
+		getRole(data);
 	}
 
 	const handleManageUsersTab = (role:any) => {
@@ -128,6 +132,7 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 			{openRolePermissionDrawer && (
 				<RolesAndPermisson
 					{...props}
+					showApiMsgs={showApiMsgs}
 					openRolePermissionDrawer={openRolePermissionDrawer}
 					handleMenuClick={handleMenuClick}
 					fetchRolePermission={fetchRolePermission}

@@ -19,6 +19,7 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 		assignedUser,
 		selectedRoleTab,
 		handleTabChange,
+		currentRole,
 	} = props;
 	const { t } = useTranslation();
 	const [collape, setCollapse] = useState<boolean>(true);
