@@ -15,7 +15,14 @@ import {
 	getAllUsers,
 	callAPI,
 } from '../../action/organization';
-import { addRolePermission, getRolesAndPermission, getRoles } from '../../action/roles';
+import {
+	addRolePermission,
+	getRolesAndPermission,
+	getRoles,
+	getPermissions,
+	getRoleListing,
+	getEmployeePermission,
+} from '../../action/roles';
 import {
 	getUsersList,
 	addUsers,
@@ -38,7 +45,6 @@ import { withRouter } from 'react-router-dom';
 import { searchEmployee } from '../../action/search';
 import { updatePage, updateRoute, getUserById, getMasterData, showLoader } from '../../action/common';
 import { Admin } from '../../components/Admin';
-import { getEmployeePermission } from '../../action/roles';
 
 const mapStateToProps = (state) => {
 	return {
@@ -92,7 +98,7 @@ const mapStateToProps = (state) => {
 		editUsersPending: state.usersReducer.editUsersPending,
 		editUsersError: state.usersReducer.editUsersError,
 		editUsersStatus: state.usersReducer.editUsersStatus,
-
+		permissions: state.rolesReducer.permissions,
 		getPermissionStatus: state.rolesReducer.getPermissionStatus,
 		getPermissionResult: state.rolesReducer.getPermissionResult,
 	};
@@ -131,6 +137,7 @@ const mapDispatchToProps = (dispatch) =>
 			addRolePermission,
 			getRolesAndPermission,
 			getRoles,
+			getRoleListing,
 
 			getSearchUsersList,
 			editUsers,
@@ -141,7 +148,7 @@ const mapDispatchToProps = (dispatch) =>
 			changeUsersReportingTo,
 			uploadUser,
 			downloadUserSample,
-
+			getPermissions,
 			getEmployeePermission,
 		},
 		dispatch
