@@ -50,6 +50,10 @@
 		}
 		.MuiTab-root {
 			font-weight: $fontMedium;
+			color: $secondaryColor1;
+			&.Mui-selected {
+				color: $primaryColor1;
+			}
 		}
 		.MuiTabs-indicator {
 			height: 2px;
