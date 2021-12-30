@@ -427,6 +427,15 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		setAssignedUser(filtered);
 	};
 
+	/**
+	 * 
+	 */
+	const handleSortManageUsers = () => {
+		let list = _.orderBy(assignedUser, [(user: any) => user.firstName.toLowerCase()], sortOrder);
+		setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
+		setAssignedUser(list);
+	}
+
 	return (
 		<Fragment>
 			<MainDrawer
@@ -445,6 +454,7 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 							handleAssignModal={handleAssignModal}
 							trimValueOnBlur={trimValueOnBlur}
 							t={t}
+							sortOrder={sortOrder}
 							currentRole={currentRole}
 							selectedRoleTab={selectedRoleTab}
 							assignedUser={assignedUser}
@@ -453,6 +463,7 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 							searchEmployeeText={searchEmployeeText}
 							handleDeleteUser={handleDeleteUser}
 							isEditRole={isEditRole}
+							handleSortManageUsers={handleSortManageUsers}
 						/>
 					</Box>
 				}
