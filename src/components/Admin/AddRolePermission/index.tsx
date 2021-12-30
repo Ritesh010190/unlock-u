@@ -76,27 +76,48 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 		});
 	};
 
-	const handlePermissionChange = (roles: any, list: any, permissionIndex: any, roleIndex: any) => {
+	const updatePermission = (permissions: any, roleId: any, checked: any) => {
+		const data = permissions.map((item: any) => {
+			return {
+				roleId: roleId,
+				permissionId: item.permissionId,
+				isActive: checked,
+			};
+		});
+
+		props.updatePermission(data);
+	};
+	const handleModulePermissionChange = (e: any, roles: any, list: any, permissionIndex: any, roleIndex: any) => {
+		const { checked } = e.target;
 		let allRoles = [...rolesList];
 		let items = [...allPermissions];
 
-		let moduleId = items[permissionIndex].moduleId; //permission module id
-		items[permissionIndex].permissions.map((item: any) => (item.isActive = false));
+		// let moduleId = items[permissionIndex].moduleId; //permission module id
+		// items[permissionIndex].permissions.map((item: any) => (item.isActive = false));
+		// let updateRoles = allRoles.map((role) => {
+		// 	role.length &&
+		// 		role.permissions.map((item: any) => {
+		// 			if (item.moduleId === moduleId) {
+		// 				return {
+		// 					...item,
+		// 					isActive: false,
+		// 				};
+		// 			}
+		// 			return item;
+		// 		});
+		// });
+		// setRolesList(updateRoles);
+		// setAllPermission(items);
 
-		let updateRoles = allRoles.map((role) => {
-			role.length &&
-				role.permissions.map((item: any) => {
-					if (item.moduleId === moduleId) {
-						return {
-							...item,
-							isActive: false,
-						};
-					}
-					return item;
-				});
-		});
-		setRolesList(updateRoles);
-		setAllPermission(items);
+		updatePermission(items[permissionIndex].permissions, roles.roleId, checked);
+	};
+	const changePermission = (e: any, role: any, permission: any, roleIndex: number, checkStatus: boolean) => {
+		const { name, checked } = e.target;
+		let allRoles = [...rolesList];
+		allRoles[roleIndex][name] = checked;
+		setRolesList(allRoles);
+
+		updatePermission([permission], role.roleId, checked);
 	};
 
 	const checkModuleSelection = (permissions: any, rolesList: any) => {
@@ -115,19 +136,6 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 			return isTrue !== null ? true : false;
 		}
 		return false;
-	};
-
-	const changePermission = (e: any, role: any, permission: any, roleIndex: number, checkStatus: boolean) => {
-		const { name, checked } = e.target;
-		let allRoles = [...rolesList];
-		allRoles[roleIndex][name] = checked;
-		setRolesList(allRoles);
-
-		props.updatePermission({
-			roleId: role.roleId,
-			permissionId: permission.permissionId,
-			isActive: checked,
-		});
 	};
 
 	/**
@@ -167,6 +175,7 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 					handleEditRole={handleEditRole}
 					handleManageUsersTab={handleManageUsersTab}
 					changePermission={changePermission}
+					handleModulePermissionChange={handleModulePermissionChange}
 				/>
 			</Box>
 			{openRolePermissionDrawer && (

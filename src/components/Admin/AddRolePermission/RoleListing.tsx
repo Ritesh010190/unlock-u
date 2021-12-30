@@ -16,7 +16,7 @@ import '../styles/rolesPage.scss';
 import { RoleCard } from './RoleCard';
 import { RightArrowIcon } from '../svg/CommonSvgIcon';
 export const RoleListing: React.FC<any> = (props) => {
-	const { permissions, rolesList, checkModuleSelection, findPermission, changePermission } = props;
+	const { permissions, rolesList, handleModulePermissionChange, findPermission, changePermission } = props;
 	const [open, setOpen] = React.useState({ permissionOpen: false, id: 0 });
 	const handleTableRowClick = (e: any, id: any) => {
 		e.preventDefault();
@@ -75,7 +75,12 @@ export const RoleListing: React.FC<any> = (props) => {
 														key={permission.moduleId}
 														checked={true}
 														// indeterminate={checkModuleSelection(roles, list)}
-														// onChange={(e) => handlePermissionChange(roles, permission, permissionIndex, roleIndex)}
+														onChange={(e) => {
+															e.preventDefault();
+															e.stopPropagation();
+															alert('sjsjsj');
+															handleModulePermissionChange(e, roles, permission, permissionIndex, roleIndex);
+														}}
 													/>
 												</Box>
 											</TableCell>
@@ -106,7 +111,15 @@ export const RoleListing: React.FC<any> = (props) => {
 																					findPermission(role, subPermission.permissionId) || role.permissionChanged
 																				}
 																				name={`${subPermissionIndex.permissionId}-${role.roleId}`}
-																				onChange={(e) => changePermission(e, role, subPermission, index, findPermission(role, subPermission.permissionId) )}
+																				onChange={(e) =>
+																					changePermission(
+																						e,
+																						role,
+																						subPermission,
+																						index,
+																						findPermission(role, subPermission.permissionId)
+																					)
+																				}
 																			/>
 																		</Box>
 																	</TableCell>
