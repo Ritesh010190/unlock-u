@@ -112,6 +112,8 @@ const mapStateToProps = (state) => {
 		getPermissionResult: state.rolesReducer.getPermissionResult,
 		currentRole: state.rolesReducer.currentRole,
 		currentRoleStatus: state.rolesReducer.currentRoleStatus,
+		updatedRoleStatus: state.rolesReducer.updateRoleStatus,
+		updateRoleResponse: state.rolesReducer.updateRoleResponse,
 	};
 };
 

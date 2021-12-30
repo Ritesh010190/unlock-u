@@ -8,6 +8,7 @@ import { UserAvatarGroup } from '../CommonComponent/UserAvatarGroup';
 import { ManageUserDrawerForm } from './ManageUserDrawerForm';
 import SfEditor from '../CommonComponent/SfEditor/SfEditor';
 import { AddStatusIcon, ErrorIcon, RoleIcon } from '../svg/formElementIcons';
+import { Enums } from '../../../config/enums';
 
 const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 	const {
@@ -61,28 +62,28 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 			<Box className='drawer-tabs-panel'>
 				<form className='drawer-form-fields' noValidate autoComplete='off'>
 					{selectedRoleTab === 0 && (
-						<>
+						<Fragment>
 							<Box className='drawer-input-field'>
 								<TextField
 									id='roleName'
 									className='field-col1'
 									label={
-										<>
+										<Fragment>
 											<RoleIcon />
 											{t('roleNameLabel')}
-										</>
+										</Fragment>
 									}
+									disabled={!roleData.isEditable}
 									placeholder={t('rolePlaceholder')}
 									error={formError?.roleName}
 									value={roleData.roleName}
 									name='roleName'
 									helperText={
 										formError?.roleName && (
-											<>
+											<Fragment>
 												<ErrorIcon />
-
 												{formError?.roleName}
-											</>
+											</Fragment>
 										)
 									}
 									onChange={handleChangeValue}
@@ -90,6 +91,7 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 									InputLabelProps={{
 										shrink: true,
 									}}
+									inputProps={{ maxLength: Enums.MAX_LENGTH_ROLE_NAME }}
 									InputProps={{ 'aria-label': t('rolePlaceholder'), disableUnderline: true }}
 								/>
 							</Box>
@@ -114,7 +116,12 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 							<Box className='drawer-input-field'>
 								<Grid className='status-field' component='label' container alignItems='center' spacing={1}>
 									<Grid item>
-										<Tooltip title={`${assignedUser.length > 0 ? t('msgStatus') : ''}`} arrow>
+										<Tooltip
+											title={`${
+												roleData.isDefault ? t('defaultRoleMessage') : assignedUser.length > 0 ? t('msgStatus') : ''
+											}`}
+											arrow
+										>
 											<span>
 												<AddStatusIcon />
 												{t('statusLabel')}
@@ -126,7 +133,7 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 											<Switch
 												id='roleStatus'
 												name='isActive'
-												disabled={assignedUser.length > 0}
+												disabled={assignedUser.length > 0 || roleData.isDefault}
 												checked={roleData.isActive}
 												onChange={handleChangeValue}
 												inputProps={{ 'aria-label': 'controlled' }}
@@ -138,9 +145,7 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 							<Box className='drawer-input-field drawer-input-blug-bg'>
 								<UserAvatarGroup
 									{...props}
-									assignedUserDetails={
-										assignedUser && assignedUser.length > 0 && assignedUser.map((item: any, index: number) => item)
-									}
+									assignedUserDetails={assignedUser.length > 0 && assignedUser.map((item: any, index: number) => item)}
 									handleAddUserClick={handleAssignModal}
 								/>
 							</Box>
@@ -149,7 +154,7 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 									<strong>{t('note')}</strong> {t('emailNotify')}
 								</Typography>
 							</Box>
-						</>
+						</Fragment>
 					)}
 
 					{selectedRoleTab === 1 && (
