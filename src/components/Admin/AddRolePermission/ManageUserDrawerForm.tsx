@@ -1,5 +1,6 @@
-import { Avatar, Box, Chip, InputAdornment, List, ListItem, TextField, Typography } from '@material-ui/core';
+import { Avatar, Box, Chip, InputAdornment, List, ListItem, TextField, Tooltip, Typography } from '@material-ui/core';
 import React, { Fragment } from 'react';
+import { Enums } from '../../../config/enums';
 import { getUserName } from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
 import { NoRecord } from '../CommonComponent/NoRecord';
@@ -14,6 +15,7 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 		assignedUser,
 		handleDeleteUser,
 		handleSortManageUsers,
+		roleData,
 	} = props;
 	const { t } = props;
 	return (
@@ -120,11 +122,14 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 														</Box>
 													</ListItem>
 													<ListItem className='user-col4'>
-														<OKRButton
-															handleClick={(e) => handleDeleteUser(e, index)}
-															icon={<CrossIcon />}
-															className={'btn-cross'}
-														/>
+														<Tooltip arrow title={roleData.roleId === Enums.USER_ROLE_ID ? t('disabledRemovePermission') : ''}>
+															<OKRButton
+																handleClick={(e) => handleDeleteUser(e, index)}
+																icon={<CrossIcon />}
+																disabled={roleData.roleId === Enums.USER_ROLE_ID}
+																className={'btn-cross'}
+															/>
+														</Tooltip>
 													</ListItem>
 												</List>
 											</Box>
