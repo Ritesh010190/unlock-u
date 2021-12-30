@@ -27,6 +27,6 @@ export const getRolesAndPermissionAPI = (data) => getRequest(`${ADMIN_ROLES_AND_
 export const getRolesAPI = (data) => getRequest(`${GET_ROLES}`, data);
 export const getAllPermissionAPI = (data) => getRequest(`${GET_PERMISSIONS}`, data);
 export const getEmployeePermissionAPI = (data) => getRequest(`${EMPLOYEE_PERMISSION}`, data);
-export const updateRoleAPI = (data) => postRequest(`${UPDATE_ROLE}`, data);
+export const updateRoleAPI = (data) => putRequest(`${UPDATE_ROLE}`, data);
 export const getRoleByIdAPI = (data) => getRequest(`${GET_ROLE}/${data}`, data);
 export const updateRoleNameAPI = (data) => putRequest(`${UPDATE_ROLENAME}`, data);

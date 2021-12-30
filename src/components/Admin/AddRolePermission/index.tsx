@@ -16,6 +16,7 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 	const [allPermissions, setAllPermission] = useState<any>([]);
 	const [manageUsers, setManageUsers] = useState<boolean>(false);
 	const [activeRoleId, setActiveRoleId] = useState<number>(0);
+	const [isEditRole, setIsEditRole] = useState<boolean>(false);
 	const { enqueueSnackbar } = useSnackbar();
 
 	useEffect(() => {
@@ -90,6 +91,12 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 			}
 		}, 500);
 	};
+	const showApiMsgs = (msg: string, variant: any) => {
+		enqueueSnackbar(msg, {
+			variant: variant,
+			autoHideDuration: 5000,
+		});
+	};
 
 	const handlePermissionChange = (roles: any, list: any, permissionIndex: any, roleIndex: any) => {
 		let allRoles = [...rolesList];
@@ -143,17 +150,21 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 	 */
 
 	const handleEditRole = (role: any) => {
-		let data = `${role.roleId}`;
 		setManageUsers(false);
 		handleMenuClick();
-		getRole(data)
-			.then((response: any) => {})
-			.catch((err: any) => {});
+		getRole(role.roleId);
+		setIsEditRole(true);
 	};
 
+	/**
+	 * Handle manage user redrection
+	 * @param role Object
+	 */
 	const handleManageUsersTab = (role: any) => {
 		setManageUsers(true);
+		setIsEditRole(true);
 		handleMenuClick();
+		getRole(role.roleId);
 	};
 
 	return (
@@ -176,11 +187,14 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 			{openRolePermissionDrawer && (
 				<RolesAndPermisson
 					{...props}
+					showApiMsgs={showApiMsgs}
 					openRolePermissionDrawer={openRolePermissionDrawer}
 					handleMenuClick={handleMenuClick}
 					fetchRolePermission={fetchRolePermission}
 					manageUsers={manageUsers}
 					setManageUsers={setManageUsers}
+					isEditRole={isEditRole}
+					setIsEditRole={setIsEditRole}
 				/>
 			)}
 		</Fragment>

@@ -20,6 +20,10 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 		assignedUser,
 		selectedRoleTab,
 		handleTabChange,
+		handleDeleteUser,
+		searchUser,
+		searchEmployeeText,
+		isEditRole,
 	} = props;
 	const { t } = useTranslation();
 	const [collape, setCollapse] = useState<boolean>(true);
@@ -42,10 +46,13 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 				onChange={handleTabChange}
 				aria-label='Admin Tabs'
 			>
-				<Tab label={t('roleDetail')} value={0} {...a11yProps(0)} />
-				{assignedUser.length > 0 && (
+				<Tab label={isEditRole ? t('editRoleDetails') : t('roleDetail')} value={0} {...a11yProps(0)} />
+				{(assignedUser.length > 0 || props.isEditRole) && (
 					<Tab
-						label={`${t('manageUser')} (${assignedUser.length ? assignedUser.length : ''})`}
+						label={`${t('manageUser')} 
+							${assignedUser.length > 0 ? '(' : ''}${assignedUser.length > 0 ? assignedUser.length : ''}${
+							assignedUser.length > 0 ? ')' : ''
+						}`}
 						value={1}
 						{...a11yProps(1)}
 					/>
@@ -145,7 +152,16 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 						</>
 					)}
 
-					{selectedRoleTab === 1 && <ManageUserDrawerForm t={t} {...props} />}
+					{selectedRoleTab === 1 && (
+						<ManageUserDrawerForm
+							t={t}
+							{...props}
+							searchEmployeeText={searchEmployeeText}
+							searchUser={searchUser}
+							handleAssignModal={handleAssignModal}
+							handleDeleteUser={handleDeleteUser}
+						/>
+					)}
 				</form>
 			</Box>
 		</Fragment>
