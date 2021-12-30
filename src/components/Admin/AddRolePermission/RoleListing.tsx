@@ -114,7 +114,15 @@ export const RoleListing: React.FC<any> = (props) => {
 																					findPermission(role, subPermission.permissionId) || role.permissionChanged
 																				}
 																				name={`${subPermissionIndex.permissionId}-${role.roleId}`}
-																				onChange={(e) => changePermission(e, role, subPermission, index, findPermission(role, subPermission.permissionId) )}
+																				onChange={(e) =>
+																					changePermission(
+																						e,
+																						role,
+																						subPermission,
+																						index,
+																						findPermission(role, subPermission.permissionId)
+																					)
+																				}
 																			/>
 																		</Box>
 																	</TableCell>

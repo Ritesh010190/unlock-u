@@ -88,10 +88,12 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 			setRoleData(currentRole);
 			let updateList = [];
 
-			updateList = currentRole.getAssignUsers.length > 0 ?
-				currentRole.getAssignUsers.map((item: any) => {
-					return { ...item, alreadyAssigned: true };
-				}) : [];
+			updateList =
+				currentRole.getAssignUsers.length > 0
+					? currentRole.getAssignUsers.map((item: any) => {
+							return { ...item, alreadyAssigned: true };
+					  })
+					: [];
 			setAssignedUser(updateList);
 			setAssignedUsersCopy(updateList);
 		}
@@ -174,7 +176,7 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 			showApiMsgs(t('roleUpdatedMsg'), 'success');
 			handleMenuClick();
 			fetchRolePermission();
-		} else if (props.updatedRoleStatus === 'failed'){
+		} else if (props.updatedRoleStatus === 'failed') {
 			setLoader(false);
 			showApiMsgs(updateRoleResponse.roleName, 'error');
 		}

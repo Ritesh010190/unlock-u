@@ -116,7 +116,12 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 							<Box className='drawer-input-field'>
 								<Grid className='status-field' component='label' container alignItems='center' spacing={1}>
 									<Grid item>
-										<Tooltip title={`${roleData.isDefault ? t('defaultRoleMessage') : assignedUser.length > 0 ? t('msgStatus') : ''}`} arrow>
+										<Tooltip
+											title={`${
+												roleData.isDefault ? t('defaultRoleMessage') : assignedUser.length > 0 ? t('msgStatus') : ''
+											}`}
+											arrow
+										>
 											<span>
 												<AddStatusIcon />
 												{t('statusLabel')}
