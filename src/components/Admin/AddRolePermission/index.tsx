@@ -130,6 +130,15 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 		});
 	};
 
+	const handleModulePermissionChange = (e:any, permissionIndex:any, roleIndex:any, permission:any) => {
+		e.preventDefault();
+		e.stopPropagation();
+		const { name, checked } = e.target;
+		let allRoles = [...rolesList];
+		allRoles[roleIndex][name] = checked;
+		setRolesList(allRoles);
+	}
+
 	/**
 	 * Handle edit click
 	 */
@@ -167,6 +176,7 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 					handleEditRole={handleEditRole}
 					handleManageUsersTab={handleManageUsersTab}
 					changePermission={changePermission}
+					handleModulePermissionChange={handleModulePermissionChange}
 				/>
 			</Box>
 			{openRolePermissionDrawer && (
