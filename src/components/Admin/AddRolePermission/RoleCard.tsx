@@ -1,16 +1,5 @@
 import React, { Fragment, useState } from 'react';
-import {
-	Avatar,
-	Box,
-	ClickAwayListener,
-	ListItem,
-	ListItemAvatar,
-	ListItemText,
-	Popper,
-	TextField,
-	Tooltip,
-	Typography,
-} from '@material-ui/core';
+import { Avatar, Box, ListItem, ListItemAvatar, ListItemText, TextField, Tooltip, Typography } from '@material-ui/core';
 import '../styles/rolesPage.scss';
 import { OKRButton } from '../../Common/OKRButton';
 import {
@@ -140,7 +129,7 @@ export const RoleCard: React.FC<any> = (props) => {
 				</Box>
 				<Box className='role-status'>
 					{/*className='inactive'*/}
-					<Typography variant='subtitle2'>Active</Typography>
+					<Typography variant='subtitle2'>{t('activeLabel')}</Typography>
 				</Box>
 			</Box>
 		</Box>

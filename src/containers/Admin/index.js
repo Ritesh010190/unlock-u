@@ -24,6 +24,7 @@ import {
 	getRole,
 	getRoleListing,
 	getEmployeePermission,
+	resetRole,
 	updateRoleName,
 } from '../../action/roles';
 import {
@@ -109,6 +110,8 @@ const mapStateToProps = (state) => {
 		permissions: state.rolesReducer.permissions,
 		getPermissionStatus: state.rolesReducer.getPermissionStatus,
 		getPermissionResult: state.rolesReducer.getPermissionResult,
+		currentRole: state.rolesReducer.currentRole,
+		currentRoleStatus: state.rolesReducer.currentRoleStatus,
 	};
 };
 
@@ -160,6 +163,7 @@ const mapDispatchToProps = (dispatch) =>
 			getEmployeePermission,
 			updateRole,
 			getRole,
+			resetRole,
 			updateRoleName,
 		},
 		dispatch
