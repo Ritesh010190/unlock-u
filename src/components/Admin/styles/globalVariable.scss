@@ -55,6 +55,7 @@ $fontSize4: 14px;
 $fontSize5: 12px;
 $fontSize6: 10px;
 
+$fontExtraBold: 900;
 $fontBold: 700;
 $fontSemiBold: 600;
 $fontMedium: 500;
@@ -65,6 +66,8 @@ $lineHeight2: 22px;
 $lineHeight3: 20px;
 $lineHeight4: 18px;
 $lineHeight5: 16px;
+$lineHeight6: 12px;
+$lineHeight7: 10px;
 
 $fullWidth: 100%;
 
@@ -172,5 +175,24 @@ $fullWidth: 100%;
 	&::-webkit-scrollbar-thumb {
 		background-color: transparent;
 		border-radius: 30px;
+	}
+}
+@mixin custom-scrollbar-small-height {
+	&::-webkit-scrollbar-track {
+		background-color: rgba(216, 227, 241, 1);
+		border-radius: 17px;
+		opacity: 0.11;
+	}
+	&::-webkit-scrollbar {
+		width: 8px;
+		height: 6px;
+		background-color: rgba(216, 227, 241, 1);
+		border-radius: 17px;
+		opacity: 0.11;
+	}
+	&::-webkit-scrollbar-thumb {
+		background-color: #bcbcbc;
+		border-radius: 8px;
+		opacity: 0.11;
 	}
 }

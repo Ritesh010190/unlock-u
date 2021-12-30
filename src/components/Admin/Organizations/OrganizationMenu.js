@@ -2,8 +2,10 @@ import React, { useState } from 'react';
 import { MenuItem, Popper, Grow, Paper, ClickAwayListener, MenuList } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import AlertDialog from '../../Common/Dialog';
+import { checkPermission } from '../../../config/rolePermission';
+import { createTeams, editMainOrganization, editTeams, teamsPermissionModule } from '../AdminConstant';
 export default function OrganizationMenu(props) {
-	const { open, handleClose, anchorEl, currentOrg, openDrawer } = props;
+	const { open, handleClose, anchorEl, currentOrg, openDrawer, getPermissionResult } = props;
 	const { t } = useTranslation();
 	const openOrgDrawer = (type, header, item) => {
 		handleClose();
@@ -44,19 +46,26 @@ export default function OrganizationMenu(props) {
 						<ClickAwayListener onClickAway={handleClose}>
 							<Paper>
 								<MenuList autoFocusItem={open} id='menu-list-grow'>
-									{currentOrg.parentId === 0 ? (
+									{checkPermission(getPermissionResult.employeePermissions, editMainOrganization) &&
+									currentOrg.parentId === 0 ? (
 										<MenuItem onClick={() => openOrgDrawer('editOrg', 'Edit Organization', currentOrg)}>
 											{t('editLabel')}
 										</MenuItem>
-									) : (
+									) : checkPermission(getPermissionResult.employeePermissions, editTeams) &&
+									  currentOrg.parentId !== 0 ? (
 										<MenuItem onClick={() => openOrgDrawer('editChild', 'Edit Child', currentOrg)}>
 											{t('editLabel')}
 										</MenuItem>
+									) : (
+										<></>
 									)}
-									{/** <MenuItem onClick={() => openOrgDrawer('addParent', 'Add Parent', currentOrg)}>Add Parent</MenuItem> **/}
-									<MenuItem onClick={() => openOrgDrawer('addChild', 'Add Child', currentOrg)}>
-										{t('addChildLabel')}
-									</MenuItem>
+									{checkPermission(getPermissionResult.employeePermissions, createTeams) ? (
+										<MenuItem onClick={() => openOrgDrawer('addChild', 'Add Child', currentOrg)}>
+											{t('addChildLabel')}
+										</MenuItem>
+									) : (
+										<></>
+									)}
 									<MenuItem onClick={(e) => handleAddNewUser(e)}>{t('addUsers')}</MenuItem>
 								</MenuList>
 							</Paper>

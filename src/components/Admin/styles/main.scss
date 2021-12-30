@@ -12,12 +12,16 @@
 @import '../styles/overwrite.scss';
 
 .main-wrapper {
-	max-width: 98%;
+	max-width: 100%;
 	min-height: calc(100vh + 3em);
-	margin: 0 auto;
 	padding: $headerHeight 0 3em;
 	position: relative;
 	z-index: 1;
+	.page-content-wrapper {
+		.admin-role-tab {
+			padding: 0 60px; /* Temproraly added this css on admin-role-tab later it will move globally on page-content wrapper */
+		}
+	}
 }
 
 /*matrial overwrite css*/
@@ -31,14 +35,15 @@ body.admin-body-class {
 	}
 	.MuiChip-root {
 		background: $otherColor16;
-		height: 1em;
+		min-height: 16px;
 		min-width: 3.0625em;
 		@include border-radius(10px);
-		padding: 0 0.4375em;
+		padding: 2px 7px 2px;
+		height: auto;
 		.MuiChip-label {
 			font-size: $fontSize6;
 			font-weight: $fontBold;
-			line-height: $lineHeight5;
+			line-height: $lineHeight7;
 			font-family: $adminFontFamily;
 			padding: 0px;
 			display: block;
@@ -207,6 +212,26 @@ body.admin-body-class {
 			svg {
 				margin-right: 0.25em;
 			}
+		}
+	}
+	/**tooltip css**/
+	.MuiTooltip-tooltip {
+		background: $primaryColor2;
+		font-family: $adminFontFamily;
+	}
+	.MuiTooltip-arrow {
+		color: $primaryColor2;
+	}
+	.MuiTooltip-popperArrow[x-placement*='top'] {
+		.MuiTooltip-arrow {
+			bottom: 1px !important;
+			left: 50% !important;
+			margin-left: -6px;
+		}
+	}
+	.MuiTooltip-popperArrow[x-placement*='bottom'] {
+		.MuiTooltip-arrow {
+			margin-top: -0.68em;
 		}
 	}
 }

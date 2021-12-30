@@ -1,0 +1,148 @@
+import React, { Fragment, useState } from 'react';
+import {
+	Avatar,
+	Box,
+	ClickAwayListener,
+	ListItem,
+	ListItemAvatar,
+	ListItemText,
+	Popper,
+	TextField,
+	Tooltip,
+	Typography,
+} from '@material-ui/core';
+import '../styles/rolesPage.scss';
+import { OKRButton } from '../../Common/OKRButton';
+import {
+	KababIcon,
+	EditIcon,
+	ManageUserIcon,
+	CloneIcon,
+	DeleteIcon,
+	UserAvtarIcon,
+	SettingIcon,
+} from '../svg/CommonSvgIcon';
+import { useTranslation } from 'react-i18next';
+import { PopperMenu } from '../CommonComponent/PopperMenu';
+import { AvatarGroup } from '@material-ui/lab';
+import { Enums } from '../../../config/enums';
+import { DescriptionTooltip } from '../CommonComponent/DescriptionTooltip';
+
+export const RoleCard: React.FC<any> = (props) => {
+	const { handleManageUsersTab, handleEditRole, role, roleDetail } = props;
+	const [anchorEl, setAnchorEl] = useState(null);
+	const [open, setOpen] = useState<boolean>(false);
+	const [roleName, setRoleName] = useState<string>(props.roleName);
+	const handleClick = (event: any) => {
+		setAnchorEl(anchorEl ? null : event.currentTarget);
+		setOpen(true);
+	};
+	const handleClose = (e: any) => {
+		setAnchorEl(null);
+		setOpen(false);
+	};
+	const { t } = useTranslation();
+	return (
+		<Box className='role-card'>
+			<Box className='role-head'>
+				<Box className='role-head-left'>
+					<Box className='role-title'>
+						<Typography variant='h3' className='extra-bold-font'>
+							{roleDetail.roleName}
+							<Tooltip title={`${t('clickEditText')}`} placement='top-end' arrow>
+								<TextField
+									placeholder=''
+									fullWidth
+									inputProps={{ maxLength: Enums.MAX_LENGTH_ROLE_NAME }}
+									InputLabelProps={{
+										shrink: true,
+									}}
+									value={roleDetail.roleName}
+									className='role-title-text-field'
+									disabled={props.isDefault === true}
+									defaultValue={roleDetail.roleName}
+									onChange={(e: any) => {
+										setRoleName(e.target.value);
+									}}
+									onBlur={(e: any) => {
+										if (
+											roleName.trim() !== '' &&
+											roleName.length <= Enums.MAX_LENGTH_ROLE_NAME &&
+											roleName.trim() !== props.roleName.trim()
+										) {
+											props.updateRoleName({ roleId: props.role.roleId, roleName: roleName });
+										}
+									}}
+								/>
+							</Tooltip>
+						</Typography>
+						<DescriptionTooltip
+							{...props}
+							name={roleDetail.roleName || ''}
+							description={roleDetail.roleDescription || ''}
+						/>
+					</Box>
+				</Box>
+				<Box className={`role-head-right ${open ? 'active' : ''}`}>
+					<OKRButton
+						className='edit-role-btn'
+						handleClick={() => handleEditRole(role)}
+						icon={<EditIcon />}
+						title={t('editDetailsTooltipText')}
+					/>
+					<OKRButton className='role-menu-btn' handleClick={handleClick} icon={<KababIcon />} />
+					<PopperMenu
+						anchorEl={anchorEl}
+						open={open}
+						handleClose={handleClose}
+						{...props}
+						children={
+							<>
+								<ListItem>
+									<ListItemAvatar>
+										<SettingIcon />
+									</ListItemAvatar>
+									<ListItemText primary={t('editDetailsTooltipText')} />
+								</ListItem>
+								<ListItem>
+									<ListItemAvatar>
+										<ManageUserIcon />
+									</ListItemAvatar>
+									<ListItemText primary={t('addManageUsers')} />
+								</ListItem>
+								<ListItem>
+									<ListItemAvatar>
+										<CloneIcon />
+									</ListItemAvatar>
+
+									<ListItemText primary={t('cloneThisRole')} />
+								</ListItem>
+								<ListItem>
+									<ListItemAvatar>
+										<DeleteIcon />
+									</ListItemAvatar>
+									<ListItemText primary={t('delete')} />
+								</ListItem>
+							</>
+						}
+					></PopperMenu>
+				</Box>
+			</Box>
+			<Box className='role-content'>
+				<Box className='user-avatar-count' onClick={() => handleManageUsersTab(role)}>
+					{/*add remove-blue class when user count is not more then 1 */}
+					<AvatarGroup max={1}>
+						<Avatar alt='User Avtar'>
+							<UserAvtarIcon />
+						</Avatar>
+						<Avatar alt='Remy Sharp'>6</Avatar>
+					</AvatarGroup>
+				</Box>
+				<Box className='role-status'>
+					{/*className='inactive'*/}
+					<Typography variant='subtitle2'>Active</Typography>
+				</Box>
+			</Box>
+		</Box>
+	);
+};

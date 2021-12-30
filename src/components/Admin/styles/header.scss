@@ -590,9 +590,9 @@ body {
 	}
 }
 /**subheader**/
-.adminsubHeader {
-	padding: 1.5em 3%;
-	.adminsubHeaderInner {
+.page-subheader {
+	padding: 1.5em 60px 1em;
+	.page-subheader-inner {
 		@include flex;
 		align-items: center;
 		justify-content: space-between;

@@ -17,6 +17,14 @@ const INITIAL_STATE = {
 	assignRolesPending: false,
 	assignRolesError: {},
 	assignRolesStatus: '',
+	permissions: [],
+	getPermissionStatus: '',
+	getPermissionResult: [],
+	updateRoleNameError: {},
+	updateRoleNamePending: false,
+	updateRoleNameSuccess: false,
+	updateRoleNameFailed: false,
+	roleNameData: {},
 };
 
 export default function rolesReducer(state = INITIAL_STATE, action) {
@@ -24,21 +32,18 @@ export default function rolesReducer(state = INITIAL_STATE, action) {
 		case actionTypes.FETCH_ROLES_PENDING:
 			return {
 				...state,
-				listRolesPending: true,
-				listRolesSuccess: false,
+				listRolesSuccess: 'pending',
 			};
 		case actionTypes.FETCH_ROLES_SUCCESS:
 			return {
 				...state,
-				listRolesPending: false,
-				listRolesSuccess: true,
+				listRolesSuccess: 'success',
 				listRolesResult: action.payload.entityList,
 			};
 		case actionTypes.FETCH_ROLES_FAILED:
 			return {
 				...state,
-				listRolesPending: false,
-				listRolesSuccess: false,
+				listRolesSuccess: 'failed',
 				listRolesError: action.error,
 			};
 		case actionTypes.ADD_ROLES_PENDING:
@@ -114,28 +119,71 @@ export default function rolesReducer(state = INITIAL_STATE, action) {
 				assignRolesSuccess: false,
 				assignRolesStatus: 'error',
 			};
-
-		case actionTypes.UPDATE_STATUS: {
+		case actionTypes.GET_PERMISSION_PENDING:
 			return {
 				...state,
-				listRolesPending: false,
-				listRolesSuccess: false,
-				listRolesResult: [],
-				listRolesError: '',
-				addRolesSuccess: false,
-				addRolesPending: false,
-				addRolesError: [],
-				addRolesStatus: '',
-				editRolesSuccess: false,
-				editRolesPending: false,
-				editRolesError: {},
-				editRolesStatus: '',
-				assignRolesSuccess: false,
-				assignRolesPending: false,
-				assignRolesError: {},
-				assignRolesStatus: '',
+				getPermissionStatus: 'pending',
+				getPermissionResult: [],
+			};
+		case actionTypes.GET_PERMISSION_SUCCESS:
+			return {
+				...state,
+				getPermissionStatus: 'success',
+				getPermissionResult: action.payload.entity,
+			};
+		case actionTypes.GET_PERMISSION_FAILED:
+			return {
+				...state,
+				getPermissionStatus: 'error',
+				getPermissionResult: [],
+			};
+
+		case actionTypes.UPDATE_STATUS: {
+			return INITIAL_STATE;
+		}
+		case actionTypes.ASSIGN_ROLES_PENDING: {
+			return {
+				...state,
+				permissions: [],
 			};
 		}
+		case actionTypes.GET_PERMISSIONS_SUCCESS: {
+			return {
+				...state,
+				permissions: action.payload.entityList,
+			};
+		}
+		case actionTypes.GET_PERMISSIONS_FAILED: {
+			return {
+				...state,
+				permissions: action.payload.entityList,
+			};
+		}
+		case actionTypes.UPDATE_ROLENAME_PENDING:
+			return {
+				...state,
+				updateRoleNameError: {},
+				updateRoleNamePending: true,
+				updateRoleNameSuccess: false,
+				updateRoleNameFailed: false,
+			};
+		case actionTypes.UPDATE_ROLENAME_SUCCESS:
+			return {
+				...state,
+				updateRoleNameError: {},
+				updateRoleNamePending: false,
+				updateRoleNameSuccess: true,
+				updateRoleNameFailed: false,
+				roleNameData: action.payload.entity,
+			};
+		case actionTypes.UPDATE_ROLENAME_FAILED:
+			return {
+				...state,
+				updateRoleNameError: action.error.messageList ? action.error.messageList : {},
+				updateRoleNamePending: false,
+				updateRoleNameSuccess: false,
+				updateRoleNameFailed: true,
+			};
 		default:
 			return state;
 	}

@@ -14,10 +14,6 @@ import {
 	Select,
 	MenuItem,
 	FormHelperText,
-	FormControlLabel,
-	Radio,
-	RadioGroup,
-	InputAdornment,
 } from '@material-ui/core';
 import _ from 'lodash';
 import LinearLoader from '../../Common/Loader';
@@ -27,7 +23,6 @@ import { UploadIcon } from '../../../config/svg/Action';
 import GlobalSearch from '../../Common/GlobalSearch';
 import { getAPIErrorResponseMessages, isValidEmail } from '../../../config/utils';
 import { useTranslation } from 'react-i18next';
-import { AdUserDomain } from '../../../config/constant';
 
 export const AddUser = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
@@ -231,18 +226,6 @@ export const AddUser = (props) => {
 
 				<div className='okr-drawer-area'>
 					<div className='drawer-head'>
-						{/* <RadioGroup
-							row
-							aria-label='addAdInviteUser'
-							name='addAdInviteUser'
-							value={`${formData.addAdInviteUser}`}
-							onChange={(e) => handleRadioChange(e, 'addAdInviteUser')}
-						>
-							{process.env.REACT_APP_ISADDUSER_HIDE === 'false' && (
-								<FormControlLabel value={'1'} control={<Radio />} label={t('addUserLabel')} />
-							)}
-							<FormControlLabel value={'2'} control={<Radio />} label={t('inviteUserLabel')} />
-						</RadioGroup> */}
 						<Typography className='title' variant='h3'>
 							{t('addUserLabel')}
 						</Typography>
@@ -338,7 +321,6 @@ export const AddUser = (props) => {
 														: ''
 												}
 											/>
-											{/* {`${formData.addAdInviteUser}` === '1' && <label>{AdUserDomain}</label>} */}
 										</div>
 
 										<div className='users-fields'>

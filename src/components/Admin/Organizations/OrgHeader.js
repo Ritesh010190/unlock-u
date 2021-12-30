@@ -1,11 +1,12 @@
 import React, { Fragment, useState, useEffect } from 'react';
 import { Button, Typography, InputBase } from '@material-ui/core';
-// import { FitToScreenIcon } from '../../../config/svg/ActionSvg';
 import { AddIconSvg, SearchIcon } from '../../../config/svg/CommonSvg';
 import { useTranslation } from 'react-i18next';
+import { checkPermission } from '../../../config/rolePermission';
+import { createTeams } from '../AdminConstant';
 
 export default function OrgHeader(props) {
-	const { filterSearchValue } = props;
+	const { filterSearchValue, getPermissionResult } = props;
 	const { t } = useTranslation();
 	const [searchValue, setSearchValue] = useState('');
 	const handleChange = (e) => {
@@ -61,16 +62,17 @@ export default function OrgHeader(props) {
 							inputProps={{ 'aria-label': t('OrgHeaderSearch') }}
 						/>
 					</div>
-					{/* <Button className='download-btn' color='primary'>
-							<DownloadIcon />
-						</Button> */}
-					<Button
-						className='add-btn'
-						color='primary'
-						onClick={() => props.openDrawer('addOrg', t('createOrganization'))}
-					>
-						<AddIconSvg />
-					</Button>
+					{checkPermission(getPermissionResult.employeePermissions, createTeams) ? (
+						<Button
+							className='add-btn'
+							color='primary'
+							onClick={() => props.openDrawer('addOrg', t('createOrganization'))}
+						>
+							<AddIconSvg />
+						</Button>
+					) : (
+						<></>
+					)}
 				</div>
 			</div>
 		</div>

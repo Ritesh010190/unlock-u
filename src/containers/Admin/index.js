@@ -15,7 +15,17 @@ import {
 	getAllUsers,
 	callAPI,
 } from '../../action/organization';
-import { addRolePermission, getRolesAndPermission, getRoles } from '../../action/roles';
+import {
+	addRolePermission,
+	getRolesAndPermission,
+	getRoles,
+	getPermissions,
+	updateRole,
+	getRole,
+	getRoleListing,
+	getEmployeePermission,
+	updateRoleName,
+} from '../../action/roles';
 import {
 	getUsersList,
 	addUsers,
@@ -66,7 +76,6 @@ const mapStateToProps = (state) => {
 
 		//Roles Dependency
 		globalSearchPage: state.commonReducer.globalSearchPage,
-		listRolesPending: state.rolesReducer.listRolesPending,
 		listRolesResult: state.rolesReducer.listRolesResult,
 		listRolesSuccess: state.rolesReducer.listRolesSuccess,
 		listRolesError: state.rolesReducer.listRolesError,
@@ -82,6 +91,11 @@ const mapStateToProps = (state) => {
 		assignRolesPending: state.rolesReducer.assignRolesPending,
 		assignRolesSuccess: state.rolesReducer.assignRolesSuccess,
 		assignRolesStatus: state.rolesReducer.assignRolesStatus,
+		updateRoleNameError: state.rolesReducer.updateRoleNameError,
+		updateRoleNamePending: state.rolesReducer.updateRoleNamePending,
+		updateRoleNameSuccess: state.rolesReducer.updateRoleNameSuccess,
+		updateRoleNameFailed: state.rolesReducer.updateRoleNameFailed,
+		roleNameData: state.rolesReducer.roleNameData,
 
 		//Users Dependency
 		listUsersPending: state.usersReducer.listUsersPending,
@@ -92,6 +106,9 @@ const mapStateToProps = (state) => {
 		editUsersPending: state.usersReducer.editUsersPending,
 		editUsersError: state.usersReducer.editUsersError,
 		editUsersStatus: state.usersReducer.editUsersStatus,
+		permissions: state.rolesReducer.permissions,
+		getPermissionStatus: state.rolesReducer.getPermissionStatus,
+		getPermissionResult: state.rolesReducer.getPermissionResult,
 	};
 };
 
@@ -124,9 +141,11 @@ const mapDispatchToProps = (dispatch) =>
 			changeUsersOrganization,
 			callAPI,
 			getLicenseDetails,
+
 			addRolePermission,
 			getRolesAndPermission,
 			getRoles,
+			getRoleListing,
 
 			getSearchUsersList,
 			editUsers,
@@ -137,6 +156,11 @@ const mapDispatchToProps = (dispatch) =>
 			changeUsersReportingTo,
 			uploadUser,
 			downloadUserSample,
+			getPermissions,
+			getEmployeePermission,
+			updateRole,
+			getRole,
+			updateRoleName,
 		},
 		dispatch
 	);

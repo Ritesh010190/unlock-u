@@ -33,6 +33,8 @@ import { DirectReportCard } from '../DirectReportCard';
 import { HOME } from '../../../../config/app-url';
 import { AlignmentMapFilter } from '../../../AlignmentMap/AlignmentMapFilter';
 import { BecomeContributor } from '../../../Common/assignment/BecomeContributor';
+import { checkPermission } from '../../../../config/rolePermission';
+import { createOkrs } from '../../../Admin/AdminConstant';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -74,6 +76,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		currentRoute,
 		tabZeroOnTeamCreateObjecive,
 		setTabZeroOnTeamCreateObjecive,
+		getPermissionResult,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const contributorObject = {
@@ -2168,7 +2171,11 @@ export const OkrListing: React.FC<any> = (props) => {
 						)}
 
 						<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
-						<CreateAlignOkr {...props} showAddGoalForm={showAddGoalFormAndUpdateList} panelOpenFrom={HOME} />
+						{checkPermission(getPermissionResult.employeePermissions, createOkrs) ? (
+							<CreateAlignOkr {...props} showAddGoalForm={showAddGoalFormAndUpdateList} panelOpenFrom={HOME} />
+						) : (
+							<></>
+						)}
 					</Box>
 				</Fragment>
 			</Box>

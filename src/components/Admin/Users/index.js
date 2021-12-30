@@ -25,9 +25,11 @@ import { getLocalStorageItem } from '../../../services/StorageService';
 import { LockIconPurple } from '../../../config/svg/Action';
 import { useTranslation } from 'react-i18next';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
+import { checkPermission } from '../../../config/rolePermission';
+import { editUsers } from '../AdminConstant';
 
 export default function Users(props) {
-	const { licenseDetails, tabSelected } = props;
+	const { licenseDetails, tabSelected, getPermissionResult } = props;
 	const loginUser = JSON.parse(getLocalStorageItem('userDetail'));
 	const { enqueueSnackbar } = useSnackbar();
 	const { t } = useTranslation();
@@ -78,8 +80,6 @@ export default function Users(props) {
 	};
 
 	const [userDetail, setUserDetail] = useState({});
-	// Commented Code - Not in Use
-	// const [anchorEl, setAnchorEl] = useState(null);
 	const [drawer, setDrawer] = useState({
 		createUser: false,
 		editUser: false,
@@ -410,7 +410,7 @@ export default function Users(props) {
 				drawer={drawer}
 				userDetail={userDetail}
 				organizationList={organizationList}
-				roleList={props.listMasterDataResult.roleMasterDetails}
+				roleList={props.listRolesResult}
 				userList={props.listUsersResult.records}
 				checkUserSelected={checkUserSelected}
 				checkedUser={checkedUser}
@@ -585,14 +585,13 @@ export default function Users(props) {
 											<Typography variant='subtitle1'>{user.roleName}</Typography>
 										</ListItem>
 										<ListItem className='user-col7'>
-											{organizationList &&
-												organizationList.length > 0 &&
-												props.listMasterDataResult.roleMasterDetails &&
-												props.listMasterDataResult.roleMasterDetails.length > 0 && (
-													<Button onClick={(e) => handleMenuClick(e, 'editUser', user)}>
-														<EditIcon />
-													</Button>
-												)}
+											{checkPermission(getPermissionResult.employeePermissions, editUsers) ? (
+												<Button onClick={(e) => handleMenuClick(e, 'editUser', user)}>
+													<EditIcon />
+												</Button>
+											) : (
+												<></>
+											)}
 											{user && user.lockStatus === -1 && (
 												//lockStatus = -1 - for first 15 day of quatrer start - We are using lock gray ICON with confirmation msg
 												<Tooltip title={t('userAlreadyUnlocked')} arrow>

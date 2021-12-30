@@ -33,7 +33,6 @@
 
 	"profile": "Profile",
 	"admin": "Admin",
-	"home": "OKRs",
 	"logout": "Logout",
 
 	"myGoals": "My OKRs",
@@ -763,7 +762,6 @@
 	"myContributors": "MY CONTRIBUTORS",
 	"mostContribution": "Most Contribution",
 	"leastContribution": "Least Contribution",
-	"alignmentMaps": "Alignment Maps",
 	"parentsLabel": "PARENTS",
 	"sentOn": "Sent On",
 	"receivedOn": "Received On",
@@ -865,6 +863,9 @@
 	"addRolesLabel":"Add Roles",
 	"addRolePermission": "Add Role and Permissions",
 	"roleDetail": "Role Details",
+
+	"home": "OKRs",
+	"alignmentMaps": "Alignment Maps",
 	"manageUser": "Manage Users",
 	"roleDescriptionRequired": "Please enter role description",
 	"addUsersLabel":"Add Users",
@@ -880,5 +881,11 @@
 	"wellDoneMsg": "Well Done! {{numberOfUser}} User(s) Added",
 	"alreadyInUse": "Already in use!",
 	"note": "Note:",
-	"roleNameValidation": "Please enter role name"
+	"roleNameValidation": "Please enter role name",
+	"editDetailsTooltipText":"Edit Details",
+	"addManageUsers":"Add & Manage Users",
+	"cloneThisRole":"Clone this Role",
+	"manageRolePermission": "Manage Roles & Permissions",
+	"clickEditText":"Click to edit",
+	"roleNameUpdateSuccess": "Role Name updated successfully"
 }

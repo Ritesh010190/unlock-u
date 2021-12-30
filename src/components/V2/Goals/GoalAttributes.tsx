@@ -4,8 +4,10 @@ import './style.scss';
 import { OKRDrawer } from '../../Common/OKRDrawer';
 import { GoalAttributeDetail } from './GoalAttributeDetail';
 import AlertDialog from '../../Common/Dialog';
-import { formatDate, getUserDetails, isModulePermission } from '../../../config/utils';
+import { formatDate, getUserDetails } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
+import { checkPermission } from '../../../config/rolePermission';
+import { coachPermissionModule } from '../../Admin/AdminConstant';
 interface GoalAttributeModalProps {
 	open: boolean;
 	type: String;
@@ -35,6 +37,7 @@ export const GoalAttributes: React.FC<any> = (props) => {
 		goalDetail,
 		keyData,
 		parentKeyAttribute,
+		getPermissionResult,
 	} = props;
 	const [goalAttributeModalProps, setGoalAttributeModalProps] = useState<GoalAttributeModalProps>({
 		open: false,
@@ -269,7 +272,7 @@ export const GoalAttributes: React.FC<any> = (props) => {
 				loader={loader}
 				showToggle={
 					(!goalsAttribute.goalStatusId || goalsAttribute.goalStatusId === Enums.GOAL_STATUS_DRAFT) &&
-					isModulePermission(1, 'MyGoal', 'Coach')
+					checkPermission(getPermissionResult.employeePermissions, coachPermissionModule)
 				}
 				toggleText={{
 					mainLabel: t('okrCreation'),
@@ -303,7 +306,7 @@ export const GoalAttributes: React.FC<any> = (props) => {
 						showPrevForSubmitCallouts={showPrevForSubmitCallouts}
 						setShowPrevForSubmitCallouts={setShowPrevForSubmitCallouts}
 						{...props}
-						isCoachAccess={isModulePermission(1, 'MyGoal', 'Coach')}
+						isCoachAccess={checkPermission(getPermissionResult.employeePermissions, coachPermissionModule)}
 					/>
 				}
 				moreButton={<></>}

@@ -60,6 +60,7 @@ import {
 } from '../../action/feedback';
 import { resetAlignment, setAlignmentMapAction } from '../../action/alignment';
 import { Header } from '../../components/Admin/Header';
+import { getEmployeePermission, getRoles } from '../../action/roles';
 
 const mapStateToProps = (state) => {
 	return {
@@ -68,38 +69,19 @@ const mapStateToProps = (state) => {
 		globalSearchPage: state.commonReducer.globalSearchPage,
 		showNotifier: state.commonReducer.showNotifier,
 
-		listOkrPending: state.okrReducer.listOkrPending,
-		listOkrResult: state.okrReducer.listOkrResult,
-		listOkrSuccess: state.okrReducer.listOkrSuccess,
-		listOkrError: state.okrReducer.listOkrError,
-
 		searchPending: state.searchReducer.searchPending,
 		searchResult: state.searchReducer.searchResult,
 		searchSuccess: state.searchReducer.searchSuccess,
 		searchError: state.searchReducer.searchError,
 
-		userUnreadNotificationStatus: state.notificationReducer.userUnreadNotificationStatus,
-		userUnreadNotificationResult: state.notificationReducer.userUnreadNotificationResult,
 		adminUnreadNotificationStatus: state.notificationReducer.adminUnreadNotificationStatus,
 		adminUnreadNotificationResult: state.notificationReducer.adminUnreadNotificationResult,
 
-		listNotificationPending: state.notificationReducer.listNotificationPending,
-		listNotificationResult: state.notificationReducer.listNotificationResult,
-		listNotificationSuccess: state.notificationReducer.listNotificationSuccess,
 		listNotificationForAdminPending: state.notificationReducer.listNotificationForAdminPending,
 		listNotificationForAdminResult: state.notificationReducer.listNotificationForAdminResult,
 		listNotificationForAdminSuccess: state.notificationReducer.listNotificationForAdminSuccess,
 		readNotificationSuccess: state.notificationReducer.readNotificationSuccess,
 		deleteNotificationSuccess: state.notificationReducer.deleteNotificationSuccess,
-		giveFeedbackStatus: state.feedbackReducer.giveFeedbackStatus,
-		askFeedbackStatus: state.feedbackReducer.askFeedbackStatus,
-		feedbackOneOnOneStatus: state.feedbackReducer.feedback1To1Status,
-
-		commentFeedbackStatus: state.feedbackReducer.commentFeedbackStatus,
-		fetchFeedbackPending: state.feedbackReducer.fetchFeedbackPending,
-		fetchFeedbackSuccess: state.feedbackReducer.fetchFeedbackSuccess,
-		fetchFeedbackResult: state.feedbackReducer.fetchFeedbackResult,
-		fetchFeedbackError: state.feedbackReducer.fetchFeedbackError,
 
 		guideTourVisible: state.commonReducer.guideTourVisible,
 		dashboardCurrentTab: state.commonReducer.dashboardCurrentTab,
@@ -107,6 +89,9 @@ const mapStateToProps = (state) => {
 		cycleDetailsAction: state.commonReducer.cycleObj,
 		onboardingCount: state.onboardingReducer.onboardingCount,
 		activeOnboardingPanel: state.onboardingReducer.activeOnboardingPanel,
+
+		getPermissionStatus: state.rolesReducer.getPermissionStatus,
+		getPermissionResult: state.rolesReducer.getPermissionResult,
 	};
 };
 
@@ -170,6 +155,8 @@ const mapDispatchToProps = (dispatch) =>
 			getGuidedTourActivity,
 			userUnreadNotification,
 			adminUnreadNotification,
+			getEmployeePermission,
+			getRoles,
 		},
 		dispatch
 	);
