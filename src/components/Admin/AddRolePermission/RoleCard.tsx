@@ -53,13 +53,9 @@ export const RoleCard: React.FC<any> = (props) => {
 										setRoleName(e.target.value);
 									}}
 									onBlur={(e: any) => {
-										if (
-											roleName && 
-											roleName.trim() !== '' &&
-											roleName.trim() !== roleDetail.roleName.trim()
-										) {
+										if (roleName && roleName.trim() !== '' && roleName.trim() !== roleDetail.roleName.trim()) {
 											props.updateRoleName({ roleId: roleDetail.roleId, roleName: roleName });
-										} else if(roleName.trim() === '') {
+										} else if (roleName.trim() === '') {
 											setRoleName(roleDetail.roleName);
 										}
 									}}
