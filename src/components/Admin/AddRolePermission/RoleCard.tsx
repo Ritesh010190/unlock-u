@@ -87,13 +87,13 @@ export const RoleCard: React.FC<any> = (props) => {
 						{...props}
 						children={
 							<>
-								<ListItem>
+								<ListItem onClick={() => handleEditRole(role)}>
 									<ListItemAvatar>
 										<SettingIcon />
 									</ListItemAvatar>
 									<ListItemText primary={t('editDetailsTooltipText')} />
 								</ListItem>
-								<ListItem>
+								<ListItem onClick={() => handleManageUsersTab(role)}>
 									<ListItemAvatar>
 										<ManageUserIcon />
 									</ListItemAvatar>
@@ -103,7 +103,6 @@ export const RoleCard: React.FC<any> = (props) => {
 									<ListItemAvatar>
 										<CloneIcon />
 									</ListItemAvatar>
-
 									<ListItemText primary={t('cloneThisRole')} />
 								</ListItem>
 								<ListItem>
@@ -124,7 +123,7 @@ export const RoleCard: React.FC<any> = (props) => {
 						<Avatar alt='User Avtar'>
 							<UserAvtarIcon />
 						</Avatar>
-						<Avatar alt='Remy Sharp'>6</Avatar>
+						<Avatar alt='Remy Sharp'>{role.totalAssignedEmployees}</Avatar>
 					</AvatarGroup>
 				</Box>
 				<Box className='role-status'>

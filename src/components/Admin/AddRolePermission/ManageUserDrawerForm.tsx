@@ -6,7 +6,14 @@ import '../styles/manageUserDrawer.scss';
 import { AddIconSvg, CrossIcon, SortingIcon, SearchIcon } from '../svg/CommonSvgIcon';
 
 export const ManageUserDrawerForm: React.FC<any> = (props) => {
-	const { searchUser, searchEmployeeText, handleAssignModal, assignedUser, handleDeleteUser } = props;
+	const {
+		searchUser,
+		searchEmployeeText,
+		handleAssignModal,
+		assignedUser,
+		handleDeleteUser,
+		handleSortManageUsers,
+	} = props;
 	const { t } = props;
 	return (
 		<Box className='manage-user-drawer'>
@@ -42,11 +49,20 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 
 				{assignedUser.length > 0 && (
 					<Fragment>
+						<Box className='userCount'>
+							<Typography variant='subtitle2'>
+								{assignedUser.length} {t('users')}
+							</Typography>
+						</Box>
+
 						<Box className='users-list-head'>
 							<List component='ul' disablePadding>
 								<ListItem className='user-col1'>
 									<Typography variant='subtitle2' className={'sortTitle'}>
-										<span className={`sortable-label`}>
+										<span
+											className={`sortable-label ${props.sortOrder === 'asc' ? 'desc' : ''}`}
+											onClick={handleSortManageUsers}
+										>
 											<span className='txt-wrap'>
 												{t('nameLabel')} <SortingIcon />
 											</span>

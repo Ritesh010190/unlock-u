@@ -161,6 +161,7 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 					findPermission={findPermission}
 					handleEditRole={handleEditRole}
 					handleManageUsersTab={handleManageUsersTab}
+					changePermission={changePermission}
 				/>
 			</Box>
 			{openRolePermissionDrawer && (
