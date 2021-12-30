@@ -21,7 +21,7 @@ export const RoleCard: React.FC<any> = (props) => {
 	const { handleManageUsersTab, handleEditRole, role, roleDetail } = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
-	const [roleName, setRoleName] = useState<string>(props.roleName);
+	const [roleName, setRoleName] = useState<string>(roleDetail.roleName);
 	const handleClick = (event: any) => {
 		setAnchorEl(anchorEl ? null : event.currentTarget);
 		setOpen(true);
@@ -46,20 +46,21 @@ export const RoleCard: React.FC<any> = (props) => {
 									InputLabelProps={{
 										shrink: true,
 									}}
-									value={roleDetail.roleName}
 									className='role-title-text-field'
 									disabled={props.isDefault === true}
-									defaultValue={roleDetail.roleName}
+									value={roleName}
 									onChange={(e: any) => {
 										setRoleName(e.target.value);
 									}}
 									onBlur={(e: any) => {
 										if (
+											roleName && 
 											roleName.trim() !== '' &&
-											roleName.length <= Enums.MAX_LENGTH_ROLE_NAME &&
-											roleName.trim() !== props.roleName.trim()
+											roleName.trim() !== roleDetail.roleName.trim()
 										) {
-											props.updateRoleName({ roleId: props.role.roleId, roleName: roleName });
+											props.updateRoleName({ roleId: roleDetail.roleId, roleName: roleName });
+										} else if(roleName.trim() === '') {
+											setRoleName(roleDetail.roleName);
 										}
 									}}
 								/>
