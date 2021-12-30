@@ -69,13 +69,12 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 		const apiRes = await props.getRoleListing();
 		if (apiRes && apiRes.data.status === 200) {
 			setRolesList(apiRes.data.entityList);
-			scrollTo('role-card-11');
-			setActiveRoleId(11);
-			setTimeout(function () {
-				setActiveRoleId(0);
-			}, 5000);
+			setActiveRoleId(roleId);
 			if (roleId !== 0) {
 				scrollTo('role-card-' + roleId);
+				setTimeout(function () {
+					setActiveRoleId(0);
+				}, 5000);
 			}
 		}
 	};
@@ -87,9 +86,10 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 			topPos = topPos ? topPos - 50 : 0;
 			if (element) {
 				element.scrollIntoView({ behavior: 'smooth' });
-				window.scroll({ top: topPos, behavior: 'smooth' });
+					window.scroll({ top: topPos, behavior: 'smooth' });
+
 			}
-		}, 500);
+		}, 300);
 	};
 	const showApiMsgs = (msg: string, variant: any) => {
 		enqueueSnackbar(msg, {
