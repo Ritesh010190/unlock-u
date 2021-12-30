@@ -54,7 +54,7 @@ export const RoleListing: React.FC<any> = (props) => {
 									<TableRow
 										hover
 										onClick={(e) => handleTableRowClick(e, permission.moduleId)}
-										className={`${open ? 'expandRow' : ''}`}
+										className={`${open.permissionOpen && open.id === permission.moduleId ? 'expandRow' : ''}`}
 									>
 										<TableCell>
 											<Box className='cell-wrap'>
