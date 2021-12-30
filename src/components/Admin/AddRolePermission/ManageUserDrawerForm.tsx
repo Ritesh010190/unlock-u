@@ -36,9 +36,7 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 			<Box className='users-listing users-listing-three-col'>
 				{assignedUser.length > 0 && (
 					<Box className='userCount'>
-						<Typography variant='subtitle2'>
-							{assignedUser.length} {t('users')}
-						</Typography>
+						<Typography variant='subtitle2'>{`(${assignedUser.length} ${t('users')})`}</Typography>
 					</Box>
 				)}
 
