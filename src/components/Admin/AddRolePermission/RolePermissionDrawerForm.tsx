@@ -73,6 +73,7 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 											{t('roleNameLabel')}
 										</Fragment>
 									}
+									disabled={!roleData.isEditable}
 									placeholder={t('rolePlaceholder')}
 									error={formError?.roleName}
 									value={roleData.roleName}

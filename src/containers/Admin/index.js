@@ -113,6 +113,7 @@ const mapStateToProps = (state) => {
 		currentRole: state.rolesReducer.currentRole,
 		currentRoleStatus: state.rolesReducer.currentRoleStatus,
 		updatedRoleStatus: state.rolesReducer.updateRoleStatus,
+		updateRoleResponse: state.rolesReducer.updateRoleResponse,
 	};
 };
 

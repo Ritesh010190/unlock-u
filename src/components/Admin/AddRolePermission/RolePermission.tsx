@@ -24,6 +24,7 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		isEditRole,
 		currentRoleStatus,
 		updateRole,
+		updateRoleResponse,
 	} = props;
 
 	const [loader, setLoader] = useState(false);
@@ -173,6 +174,9 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 			showApiMsgs(t('roleUpdatedMsg'), 'success');
 			handleMenuClick();
 			fetchRolePermission();
+		} else if (props.updatedRoleStatus === 'failed'){
+			setLoader(false);
+			showApiMsgs(updateRoleResponse.roleName, 'error');
 		}
 	}, [props.updatedRoleStatus]);
 
