@@ -122,7 +122,10 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 														</Box>
 													</ListItem>
 													<ListItem className='user-col4'>
-														<Tooltip arrow title={roleData.roleId === Enums.USER_ROLE_ID ? t('disabledRemovePermission') : ''}>
+														<Tooltip
+															arrow
+															title={roleData.roleId === Enums.USER_ROLE_ID ? t('disabledRemovePermission') : ''}
+														>
 															<OKRButton
 																handleClick={(e) => handleDeleteUser(e, index)}
 																icon={<CrossIcon />}
