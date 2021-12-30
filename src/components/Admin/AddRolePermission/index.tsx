@@ -119,9 +119,10 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 		return false;
 	};
 
-	const changePermission = (role: any, permission: any, roleIndex: number, checkStatus: boolean) => {
+	const changePermission = (e:any, role: any, permission: any, roleIndex: number, checkStatus: boolean) => {
+		const { name, checked } = e.target;
 		let allRoles = [...rolesList];
-		allRoles[roleIndex].permissionChanged = !checkStatus;
+		allRoles[roleIndex][name] = checked;
 		setRolesList(allRoles);
 	};
 
