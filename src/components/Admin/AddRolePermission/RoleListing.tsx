@@ -23,6 +23,19 @@ export const RoleListing: React.FC<any> = (props) => {
 		e.stopPropagation();
 		setOpen({ permissionOpen: id === open.id ? !open.permissionOpen : true, id: id });
 	};
+
+	const findModuleClass = (roles: any, moduleId: any) => {
+		const modulePermission =
+			roles && roles.permissions && roles.permissions.filter((item: any) => item.moduleId === moduleId);
+		const permissionCount = modulePermission && modulePermission.length;
+
+		if (permissionCount > 0) {
+			const checked = modulePermission && modulePermission.filter((item: any) => item.isActive);
+			return checked.length === permissionCount ? 'checked' : checked.length > 0 ? 'notChecked' : 'partiallyChecked';
+		}
+
+		return `notChecked`;
+	};
 	return (
 		<Fragment>
 			{permissions.length > 0 && rolesList && rolesList.length > 0 && (
@@ -73,6 +86,7 @@ export const RoleListing: React.FC<any> = (props) => {
 													<Checkbox
 														aria-label='Permission Checkbox'
 														key={permission.moduleId}
+														className={findModuleClass(roles, permission.moduleId)}
 														checked={roles[`module-${permission.moduleId}-${roles.roleId}`]}
 														name={`module-${permission.moduleId}-${roles.roleId}`}
 														// indeterminate={checkModuleSelection(roles, list)}
@@ -115,6 +129,11 @@ export const RoleListing: React.FC<any> = (props) => {
 																						index,
 																						findPermission(role, subPermission.permissionId)
 																					)
+																				}
+																				className={
+																					findPermission(role, subPermission.permissionId) || role.permissionChanged
+																						? 'checked'
+																						: 'notChecked'
 																				}
 																			/>
 																		</Box>
