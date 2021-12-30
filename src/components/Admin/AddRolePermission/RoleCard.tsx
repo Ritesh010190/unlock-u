@@ -129,7 +129,7 @@ export const RoleCard: React.FC<any> = (props) => {
 				</Box>
 				<Box className='role-status'>
 					{/*className='inactive'*/}
-					<Typography variant='subtitle2'>Active</Typography>
+					<Typography variant='subtitle2'>{t('activeLabel')}</Typography>
 				</Box>
 			</Box>
 		</Box>

@@ -6,7 +6,6 @@ import { MainDrawer } from '../CommonComponent/MainDrawer';
 import AddUserDrawer from './AddUserDrawer';
 import RolePermissionDrawerForm from './RolePermissionDrawerForm';
 import AlertDialog from '../../Common/Dialog';
-import { useSnackbar } from 'notistack';
 import _ from 'lodash';
 interface RolesnPermissonProps {
 	addRolePermission?: (event: any) => void;
@@ -14,7 +13,16 @@ interface RolesnPermissonProps {
 }
 
 const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
-	const { addRolePermission, openRolePermissionDrawer, handleMenuClick, fetchRolePermission, manageUsers } = props;
+	const {
+		addRolePermission,
+		openRolePermissionDrawer,
+		handleMenuClick,
+		fetchRolePermission,
+		manageUsers,
+		showApiMsgs,
+		currentRole,
+		isEditRole,
+	} = props;
 	const [loader, setLoader] = useState(false);
 	const [roleData, setRoleData] = useState<any>({
 		roleName: '',
@@ -29,11 +37,11 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	const [selectedUserList, setSelectedUserList] = useState<any>([]);
 	const [assignedUser, setAssignedUser] = useState<any>([]);
 	const [originalList, setOriginalList] = useState<any>([]);
+	const [assignedUsersCopy, setAssignedUsersCopy] = useState<any>([]);
 	const { t } = useTranslation();
 	const [modalOpen, setModalOpen] = useState(false);
 	const [selectedRoleTab, setSelectedRoleTab] = useState<any>(0);
 	// const [formEdited, setFormEdited] = useState<boolean>(false);
-	const { enqueueSnackbar } = useSnackbar();
 	const [sortOrder, setSortOrder] = useState<any>('asc');
 	const [currentSort, setCurrentSort] = useState<any>('');
 	const [userFormEdited, setUserFormEdited] = useState<boolean>(false);
@@ -54,6 +62,8 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	useEffect(() => {
 		return () => {
 			resetForm();
+			props.resetRole();
+			props.setIsEditRole(false);
 		};
 	}, []);
 
@@ -62,6 +72,25 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 			setSelectedRoleTab(1);
 		}
 	}, [manageUsers]);
+
+	/**
+	 * If Current role
+	 */
+	useEffect(() => {
+		if (props.currentRoleStatus === 'pending') {
+			setLoader(true);
+		} else if (props.currentRoleStatus === 'success' && currentRole?.roleId > 0) {
+			setLoader(false);
+			setRoleData(currentRole);
+			let updateList =
+				currentRole.getAssignUsers.length &&
+				currentRole.getAssignUsers.map((item: any) => {
+					return { ...item, alreadyAssigned: true };
+				});
+			setAssignedUser(updateList);
+			setAssignedUsersCopy(updateList);
+		}
+	}, [props.currentRoleStatus, currentRole]);
 
 	/**
 	 * validate user form
@@ -88,20 +117,17 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		event.preventDefault();
 		if (type === 'save') {
 			if (validateForm()) {
-				saveNewRoleAndPermission();
+				if (isEditRole) {
+					updateExistingRole();
+				} else {
+					saveNewRoleAndPermission();
+				}
 			}
 		} else if (type === 'cancel') {
 			handleMenuClick();
 		} else if (type === 'close') {
 			setModalOpen(true);
 		}
-	};
-
-	const showApiMsgs = (msg: string, variant: any) => {
-		enqueueSnackbar(msg, {
-			variant: variant,
-			autoHideDuration: 5000,
-		});
 	};
 
 	/**
@@ -115,18 +141,37 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		setSelectedUserList([]);
 		setAssignedUser([]);
 		props.setManageUsers(false);
-		setRoleData({
-			roleName: '',
-			roleDescription: '',
-			isActive: true,
-		});
+		setRoleData({});
+	};
+
+	const updateExistingRole = async () => {
+		let usersList = [];
+		if (assignedUser.length) {
+			usersList = assignedUser.map((item: any) => {
+				return { employeeId: item.employeeId, isActive: item.isRemoved ? false : true };
+			});
+		}
+
+		let postData = {
+			roleId: roleData.roleId,
+			roleName: roleData.roleName,
+			roleDescription: roleData.roleDescription,
+			isActive: roleData.isActive,
+			assignUsers: usersList,
+		};
+		setLoader(true);
+		const apiRes = await props.updateRole(postData);
+		if (apiRes && apiRes.data.status === 200) {
+			setLoader(false);
+			showApiMsgs(t('roleUpdatedMsg'), 'success');
+			handleMenuClick();
+		}
 	};
 
 	/**
-	 * Save new role
+	 * Save or update role
 	 */
 	const saveNewRoleAndPermission = async () => {
-		// roleData, setroleData
 		const roleObj = { ...roleData };
 		roleObj.assignEmployeeIds = assignedUser.map((item: any) => item.employeeId);
 		roleObj.permissionIds = [];
@@ -194,10 +239,15 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		if (type === 'save') {
 			// setFormEdited(true);
 			setAssignedUser([...assignedUser, ...selectedUserList]);
+			setAssignedUsersCopy(assignedUser);
 			setOpenUserDrawer(!openUserDrawer);
 			if (selectedUserList.length) {
 				setUserFormEdited(false);
-				showApiMsgs(t('wellDoneMsg', { numberOfUser: selectedUserList.length }), 'success');
+				if (isEditRole) {
+					showApiMsgs(t('roleApplied', { roleName: roleData.roleName }), 'success');
+				} else {
+					showApiMsgs(t('wellDoneMsg', { numberOfUser: selectedUserList.length }), 'success');
+				}
 			}
 		} else if (type === 'close') {
 			if (userFormEdited) {
@@ -290,14 +340,15 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	 * @param index Number
 	 */
 	const handleDeleteUser = (event: React.ChangeEvent<HTMLInputElement>, index: number) => {
-		const allSelectedEmployee = [...selectedUserList];
-		const originalListCopy = [...originalList];
-		allSelectedEmployee.splice(index, 1);
-		let removeSelectedRecords = originalListCopy.filter((x: any) => {
-			return !allSelectedEmployee.some((t: any) => t.value === x.value);
-		});
-		setUserList(removeSelectedRecords);
-		setSelectedUserList(allSelectedEmployee);
+		const assignedUserList = [...assignedUser];
+		if (isEditRole) {
+			if (assignedUserList[index].alreadyAssigned) {
+				assignedUserList[index].isRemoved = true;
+			}
+		} else {
+			assignedUserList.splice(index, 1);
+		}
+		setAssignedUser(assignedUserList);
 	};
 
 	/**
@@ -359,12 +410,29 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		setAddAnother(!addAnother);
 	};
 
+	const [searchEmployeeText, setSearchEmployeeText] = useState<any>('');
+
+	const searchUser = (e: React.ChangeEvent<HTMLInputElement>) => {
+		const { value } = e.target;
+		let originalAssignedUserList = [...assignedUsersCopy];
+		setSearchEmployeeText(value);
+		let filtered = originalAssignedUserList.filter((item: any) => {
+			if (
+				item.lastName.toLowerCase().includes(value.toLowerCase()) ||
+				item.firstName.toLowerCase().includes(value.toLowerCase())
+			) {
+				return item;
+			}
+		});
+		setAssignedUser(filtered);
+	};
+
 	return (
 		<Fragment>
 			<MainDrawer
 				open={openRolePermissionDrawer}
 				transitionDuration={{ enter: 500, exit: 1000 }}
-				headerTitle={t('addRolePermission')}
+				headerTitle={isEditRole ? t('manageRolesAndUsers') : t('addRolePermission')}
 				loader={loader}
 				children={
 					<Box className='drawer-inner-content'>
@@ -377,17 +445,22 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 							handleAssignModal={handleAssignModal}
 							trimValueOnBlur={trimValueOnBlur}
 							t={t}
+							currentRole={currentRole}
 							selectedRoleTab={selectedRoleTab}
 							assignedUser={assignedUser}
 							handleTabChange={handleTabChange}
+							searchUser={searchUser}
+							searchEmployeeText={searchEmployeeText}
+							handleDeleteUser={handleDeleteUser}
+							isEditRole={isEditRole}
 						/>
 					</Box>
 				}
-				saveButtonText={selectedRoleTab === 0 ? t('addBtn') : t('saveBtn')}
+				saveButtonText={isEditRole ? t('update') : selectedRoleTab === 0 ? t('addBtn') : t('saveBtn')}
 				handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
 				handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
 				handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
-				showAddAnother={selectedRoleTab === 0}
+				showAddAnother={!isEditRole}
 				addAnother={addAnother}
 				handleAddAnother={handleAddAnother}
 			/>
