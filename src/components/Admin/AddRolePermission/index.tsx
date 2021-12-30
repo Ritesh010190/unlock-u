@@ -86,8 +86,7 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 			topPos = topPos ? topPos - 50 : 0;
 			if (element) {
 				element.scrollIntoView({ behavior: 'smooth' });
-					window.scroll({ top: topPos, behavior: 'smooth' });
-
+				window.scroll({ top: topPos, behavior: 'smooth' });
 			}
 		}, 300);
 	};
