@@ -894,5 +894,6 @@
 	"roleNameUpdateSuccess": "Role Name updated successfully",
 	"manageRolesAndUsers": "Manage Roles and Users",
 	"defaultRoleMessage": "This is a default role and cannot be made inactive",
-	"PermissionsText":"Permissions"
+	"PermissionsText":"Permissions",
+	"disabledRemovePermission": "Users cannot be removed from the default User role. Assign this user a different role and the user would be removed from User role"
 }

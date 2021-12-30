@@ -44,11 +44,9 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 						/>
 					</Box>
 					<Box className='users-listing users-listing-three-col'>
-
 						<Box className='userCount'>
 							<Typography variant='subtitle2'>{`(${assignedUser.length} ${t('users')})`}</Typography>
 						</Box>
-
 
 						<Fragment>
 							<Box className='userCount'>
@@ -137,9 +135,9 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 						</Fragment>
 					</Box>
 				</Fragment>
-			)
-				: <NoRecord />
-			}
+			) : (
+				<NoRecord />
+			)}
 		</Box>
 	);
 };
