@@ -15,6 +15,7 @@ import {
 import '../styles/rolesPage.scss';
 import { RoleCard } from './RoleCard';
 import { RightArrowIcon } from '../svg/CommonSvgIcon';
+import { useTranslation } from 'react-i18next';
 export const RoleListing: React.FC<any> = (props) => {
 	const { permissions, rolesList, checkModuleSelection, findPermission } = props;
 	const [open, setOpen] = React.useState({ permissionOpen: false, id: 0 });
@@ -23,6 +24,7 @@ export const RoleListing: React.FC<any> = (props) => {
 		e.stopPropagation();
 		setOpen({ permissionOpen: id === open.id ? !open.permissionOpen : true, id: id });
 	};
+	const { t } = useTranslation();
 	return (
 		<Fragment>
 			{permissions.length > 0 && rolesList && rolesList.length > 0 && (
@@ -31,7 +33,9 @@ export const RoleListing: React.FC<any> = (props) => {
 						<TableHead>
 							<TableRow>
 								<TableCell align='center'>
-									<Box className='cell-wrap'>Permission</Box>
+									<Box className='cell-wrap'>
+										<Typography variant='subtitle2'>{t('PermissionsText')}</Typography>
+									</Box>
 								</TableCell>
 								{rolesList.map((row: any, index: any) => (
 									<TableCell align='center' key={index}>
