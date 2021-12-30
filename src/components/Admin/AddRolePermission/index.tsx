@@ -173,6 +173,7 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 					manageUsers={manageUsers}
 					setManageUsers={setManageUsers}
 					isEditRole={isEditRole}
+					setIsEditRole={setIsEditRole}
 				/>
 			)}
 		</Fragment>

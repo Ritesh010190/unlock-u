@@ -63,6 +63,7 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		return () => {
 			resetForm();
 			props.resetRole();
+			props.setIsEditRole(false);
 		};
 	}, []);
 
@@ -81,8 +82,11 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		} else if (props.currentRoleStatus === 'success' && currentRole?.roleId > 0) {
 			setLoader(false);
 			setRoleData(currentRole);
-			setAssignedUser(currentRole.getAssignUsers);
-			setAssignedUsersCopy(currentRole.getAssignUsers);
+			let updateList = currentRole.getAssignUsers.length && currentRole.getAssignUsers.map((item:any) => {
+				return {...item, alreadyAssigned: true}
+			});
+			setAssignedUser(updateList);
+			setAssignedUsersCopy(updateList);
 		}
 	}, [props.currentRoleStatus, currentRole]);
 
@@ -111,7 +115,11 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		event.preventDefault();
 		if (type === 'save') {
 			if (validateForm()) {
-				saveNewRoleAndPermission();
+				if (isEditRole) {
+					updateExistingRole();
+				} else {
+					saveNewRoleAndPermission();
+				}
 			}
 		} else if (type === 'cancel') {
 			handleMenuClick();
@@ -134,34 +142,28 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		setRoleData({});
 	};
 
-	const updateRole = async () => {
-			let array3;
-			if (assignedUser.length) {
-				if (currentRole.getAssignUsers) {
-					let array_1_ids = assignedUser.map((i:any) => i.employeeId);
-					let array_2_ids = currentRole.getAssignUsers.map((i:any) => i.employeeId);
-					let array_0_ids = [ ...array_1_ids, ...array_2_ids ].filter((v, i, s) => s.indexOf(v) === i);
-					let non_matching = array_2_ids.filter((id:any) => array_1_ids.includes(id));
-					array3 = array_0_ids.map((emplyeeId:any) => {
-						return {
-							emplyeeId,
-							isActive: non_matching.includes(emplyeeId)
-						};
-					});
-				}
-			}
-			let postData = {
-				"roleId": roleData.roleId,
-				"roleName": roleData.roleName,
-				"roleDescription": roleData.roleDescription,
-				"isActive": roleData.isActive,
-				"assignUsers": array3
-			}
-			const apiRes = await props.updateRole(postData); 
-			if (apiRes && apiRes.data.status === 200) {
-				showApiMsgs(t('roleUpdatedMsg'), 'success');
-				handleMenuClick();
-			}
+	const updateExistingRole = async () => {
+		let usersList = [];
+		if (assignedUser.length) {
+			usersList = assignedUser.map((item: any) => {
+				return { employeeId: item.employeeId, isActive: item.isRemoved ? false : true };
+			});
+		}
+
+		let postData = {
+			roleId: roleData.roleId,
+			roleName: roleData.roleName,
+			roleDescription: roleData.roleDescription,
+			isActive: roleData.isActive,
+			assignUsers: usersList,
+		};
+		setLoader(true);
+		const apiRes = await props.updateRole(postData);
+		if (apiRes && apiRes.data.status === 200) {
+			setLoader(false);
+			showApiMsgs(t('roleUpdatedMsg'), 'success');
+			handleMenuClick();
+		}
 	};
 
 	/**
@@ -173,10 +175,6 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		roleObj.permissionIds = [];
 		setLoader(true);
 		const response: any = await addRolePermission(roleObj);
-		if (roleObj.roleId > 0) { /** if updating a role */
-			updateRole();
-			return;
-		}
 		if (response.data.status === Enums.STATUS_SUCCESS) {
 			setFormError({});
 			setLoader(false);
@@ -341,8 +339,13 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	 */
 	const handleDeleteUser = (event: React.ChangeEvent<HTMLInputElement>, index: number) => {
 		const assignedUserList = [...assignedUser];
-		assignedUserList[index].isRemoved = true; 
-		assignedUserList.splice(index, 1);
+		if (isEditRole) { 
+			if (assignedUserList[index].alreadyAssigned) {
+				assignedUserList[index].isRemoved = true;
+			}
+		} else {
+			assignedUserList.splice(index, 1);
+		}
 		setAssignedUser(assignedUserList);
 	};
 
@@ -407,24 +410,27 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 
 	const [searchEmployeeText, setSearchEmployeeText] = useState<any>('');
 
-	const searchUser = (e:React.ChangeEvent<HTMLInputElement>) => {
-		const {value} = e.target;
+	const searchUser = (e: React.ChangeEvent<HTMLInputElement>) => {
+		const { value } = e.target;
 		let originalAssignedUserList = [...assignedUsersCopy];
 		setSearchEmployeeText(value);
-		let filtered = originalAssignedUserList.filter((item:any) => {
-			if(item.lastName.toLowerCase().includes(value.toLowerCase()) || item.firstName.toLowerCase().includes(value.toLowerCase())){
+		let filtered = originalAssignedUserList.filter((item: any) => {
+			if (
+				item.lastName.toLowerCase().includes(value.toLowerCase()) ||
+				item.firstName.toLowerCase().includes(value.toLowerCase())
+			) {
 				return item;
 			}
 		});
 		setAssignedUser(filtered);
-	}
+	};
 
 	return (
 		<Fragment>
 			<MainDrawer
 				open={openRolePermissionDrawer}
 				transitionDuration={{ enter: 500, exit: 1000 }}
-				headerTitle={ isEditRole ? t('manageRolesAndUsers') : t('addRolePermission')}
+				headerTitle={isEditRole ? t('manageRolesAndUsers') : t('addRolePermission')}
 				loader={loader}
 				children={
 					<Box className='drawer-inner-content'>

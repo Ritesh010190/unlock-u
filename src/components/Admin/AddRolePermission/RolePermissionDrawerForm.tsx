@@ -1,4 +1,14 @@
-import { Box, Collapse, Switch, TextField, Typography, Tabs, Tab, Grid, Tooltip, List, ListItem, Avatar } from '@material-ui/core';
+import {
+	Box,
+	Collapse,
+	Switch,
+	TextField,
+	Typography,
+	Tabs,
+	Tab,
+	Grid,
+	Tooltip,
+} from '@material-ui/core';
 import React, { useState, Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@material-ui/core';
@@ -8,9 +18,6 @@ import { UserAvatarGroup } from '../CommonComponent/UserAvatarGroup';
 import { ManageUserDrawerForm } from './ManageUserDrawerForm';
 import SfEditor from '../CommonComponent/SfEditor/SfEditor';
 import { AddStatusIcon, ErrorIcon, RoleIcon } from '../svg/formElementIcons';
-import { OKRButton } from '../../Common/OKRButton';
-import { CrossIcon, SortingIcon } from '../svg/CommonSvgIcon';
-import { getUserName } from '../../../config/utils';
 
 const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 	const {
@@ -23,9 +30,7 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 		assignedUser,
 		selectedRoleTab,
 		handleTabChange,
-		currentRole,
 		handleDeleteUser,
-		handleSortData,
 		searchUser,
 		searchEmployeeText,
 		isEditRole,
@@ -55,7 +60,9 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 				{(assignedUser.length > 0 || props.isEditRole) && (
 					<Tab
 						label={`${t('manageUser')} 
-							${assignedUser.length > 0 ? '(' : ''}${assignedUser.length > 0 ? assignedUser.length : ''}${assignedUser.length > 0 ? ')' : ''}`}
+							${assignedUser.length > 0 ? '(' : ''}${assignedUser.length > 0 ? assignedUser.length : ''}${
+							assignedUser.length > 0 ? ')' : ''
+						}`}
 						value={1}
 						{...a11yProps(1)}
 					/>
@@ -155,16 +162,16 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 						</>
 					)}
 
-					{selectedRoleTab === 1 && 
-						<ManageUserDrawerForm 
-							t={t} 
-							{...props} 
+					{selectedRoleTab === 1 && (
+						<ManageUserDrawerForm
+							t={t}
+							{...props}
 							searchEmployeeText={searchEmployeeText}
 							searchUser={searchUser}
 							handleAssignModal={handleAssignModal}
 							handleDeleteUser={handleDeleteUser}
 						/>
-					}
+					)}
 				</form>
 			</Box>
 		</Fragment>

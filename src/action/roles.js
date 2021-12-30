@@ -292,7 +292,7 @@ export const getRole = (data) => {
 
 export const updateRole = (data) => {
 	return () => {
-		updateRoleAPI(data);
+		return updateRoleAPI(data);
 	};
 };
 

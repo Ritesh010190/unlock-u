@@ -1,5 +1,5 @@
 import { Avatar, Box, Chip, InputAdornment, List, ListItem, TextField, Typography } from '@material-ui/core';
-import React from 'react';
+import React, { Fragment } from 'react';
 import { getUserName } from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
 import '../styles/manageUserDrawer.scss';
@@ -21,7 +21,7 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 					className='user-search-field'
 					placeholder={'Search User'}
 					fullWidth
-					onChange={searchUser} 
+					onChange={searchUser}
 					value={searchEmployeeText}
 					InputProps={{
 						startAdornment: (
@@ -33,76 +33,87 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 				/>
 			</Box>
 			<Box className='users-listing users-listing-three-col'>
-				{assignedUser.length > 0 &&
+				{assignedUser.length > 0 && (
 					<Box className='userCount'>
-						<Typography variant='subtitle2'>{assignedUser.length} {t('users')}</Typography>
+						<Typography variant='subtitle2'>
+							{assignedUser.length} {t('users')}
+						</Typography>
 					</Box>
-				}
-				<Box className='users-list-head'>
-					<List component='ul' disablePadding>
-						<ListItem className='user-col1'>
-							<Typography variant='subtitle2' className={'sortTitle'}>
-								<span className={`sortable-label`}>
-									<span className='txt-wrap'>
-										{t('nameLabel')} <SortingIcon />
-									</span>
-								</span>
-							</Typography>
-						</ListItem>
-						<ListItem className='user-col2'>
-							<Typography variant='subtitle2' className={'sortTitle'}>
-								<span className={`sortable-label `}>
-									<span className='txt-wrap'>{t('emailLabel')}</span>
-								</span>
-							</Typography>
-						</ListItem>
-						<ListItem className='user-col3'>
-							<Typography variant='subtitle2' className={'sortTitle'}>
-								<span className={`sortable-label `}>
-									<span className='txt-wrap'>{t('roleLabel')}</span>
-								</span>
-							</Typography>
-						</ListItem>
-						<ListItem className='user-col4'></ListItem>
-					</List>
-				</Box>
-				<Box className='users-list-content'>
-					{assignedUser.length > 0 && 
-						assignedUser.map((item: any, index: number) => (
-							<Box className='users-list-row' key={index}>
-								<List component='ul' disablePadding>
-									<ListItem className='user-col1'>
-										<Avatar 
-											className='avatar-default'
-											key={`user-icon-${item.employeeId}`}
-											src={item.imagePath || ''}
-										>
-											{getUserName({
-												firstName: item.firstName || '',
-												lastName: item.lastName || '',
-												fullName: item.label || '',
-											})}
-										</Avatar>
-										<Box className='user-info'>
-											<Typography variant='h4'>{item.firstName} {item.lastName}</Typography>
-											<Typography variant='subtitle2'>{item.designation}</Typography>
-										</Box>
-									</ListItem>
-									<ListItem className='user-col2'>
-										<Typography variant='h4'>{item?.emailId}</Typography>
-									</ListItem>
-									<ListItem className='user-col3'>
-										<Box className='chip-group'>
-											<Chip className='chip' label={'Admin'} />
-										</Box>
-									</ListItem>
-									<ListItem className='user-col4'>
-										<OKRButton handleClick={(e) => handleDeleteUser(e, index)} icon={<CrossIcon />} className={'btn-cross'} />
-									</ListItem>
-								</List>
-							</Box>
-						))}
-				</Box>
+				)}
+				{assignedUser.length > 0 && (
+					<Fragment>
+						<Box className='users-list-head'>
+							<List component='ul' disablePadding>
+								<ListItem className='user-col1'>
+									<Typography variant='subtitle2' className={'sortTitle'}>
+										<span className={`sortable-label`}>
+											<span className='txt-wrap'>
+												{t('nameLabel')} <SortingIcon />
+											</span>
+										</span>
+									</Typography>
+								</ListItem>
+								<ListItem className='user-col2'>
+									<Typography variant='subtitle2' className={'sortTitle'}>
+										<span className={`sortable-label `}>
+											<span className='txt-wrap'>{t('emailLabel')}</span>
+										</span>
+									</Typography>
+								</ListItem>
+								<ListItem className='user-col3'>
+									<Typography variant='subtitle2' className={'sortTitle'}>
+										<span className={`sortable-label `}>
+											<span className='txt-wrap'>{t('roleLabel')}</span>
+										</span>
+									</Typography>
+								</ListItem>
+								<ListItem className='user-col4'></ListItem>
+							</List>
+						</Box>
+						<Box className='users-list-content'>
+								{assignedUser.map((item: any, index: number) => (
+									<Fragment>
+										{!item.isRemoved && 
+											<Box className='users-list-row' key={index}>
+												<List component='ul' disablePadding>
+													<ListItem className='user-col1'>
+														<Avatar className='avatar-default' key={`user-icon-${item.employeeId}`} src={item.imagePath || ''}>
+															{getUserName({
+																firstName: item.firstName || '',
+																lastName: item.lastName || '',
+																fullName: item.label || '',
+															})}
+														</Avatar>
+														<Box className='user-info'>
+															<Typography variant='h4'>
+																{item.firstName} {item.lastName}
+															</Typography>
+															<Typography variant='subtitle2'>{item.designation}</Typography>
+														</Box>
+													</ListItem>
+													<ListItem className='user-col2'>
+														<Typography variant='h4'>{item?.emailId}</Typography>
+													</ListItem>
+													<ListItem className='user-col3'>
+														<Box className='chip-group'>
+															<Chip className='chip' label={'Admin'} />
+														</Box>
+													</ListItem>
+													<ListItem className='user-col4'>
+														<OKRButton
+															handleClick={(e) => handleDeleteUser(e, index)}
+															icon={<CrossIcon />}
+															className={'btn-cross'}
+														/>
+													</ListItem>
+												</List>
+											</Box>
+										}
+									</Fragment>
+								))}
+						</Box>
+					</Fragment>
+				)}
 			</Box>
 		</Box>
 	);
