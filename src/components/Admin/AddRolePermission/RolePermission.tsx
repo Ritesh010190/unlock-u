@@ -82,9 +82,11 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		} else if (props.currentRoleStatus === 'success' && currentRole?.roleId > 0) {
 			setLoader(false);
 			setRoleData(currentRole);
-			let updateList = currentRole.getAssignUsers.length && currentRole.getAssignUsers.map((item:any) => {
-				return {...item, alreadyAssigned: true}
-			});
+			let updateList =
+				currentRole.getAssignUsers.length &&
+				currentRole.getAssignUsers.map((item: any) => {
+					return { ...item, alreadyAssigned: true };
+				});
 			setAssignedUser(updateList);
 			setAssignedUsersCopy(updateList);
 		}
@@ -339,7 +341,7 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	 */
 	const handleDeleteUser = (event: React.ChangeEvent<HTMLInputElement>, index: number) => {
 		const assignedUserList = [...assignedUser];
-		if (isEditRole) { 
+		if (isEditRole) {
 			if (assignedUserList[index].alreadyAssigned) {
 				assignedUserList[index].isRemoved = true;
 			}

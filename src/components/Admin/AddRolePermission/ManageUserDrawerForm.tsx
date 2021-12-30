@@ -41,7 +41,7 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 						</Typography>
 					</Box>
 				)}
-				
+
 				{assignedUser.length > 0 && (
 					<Fragment>
 						<Box className='users-list-head'>
@@ -73,46 +73,50 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 							</List>
 						</Box>
 						<Box className='users-list-content'>
-								{assignedUser.map((item: any, index: number) => (
-									<Fragment>
-										{!item.isRemoved && 
-											<Box className='users-list-row' key={index}>
-												<List component='ul' disablePadding>
-													<ListItem className='user-col1'>
-														<Avatar className='avatar-default' key={`user-icon-${item.employeeId}`} src={item.imagePath || ''}>
-															{getUserName({
-																firstName: item.firstName || '',
-																lastName: item.lastName || '',
-																fullName: item.label || '',
-															})}
-														</Avatar>
-														<Box className='user-info'>
-															<Typography variant='h4'>
-																{item.firstName} {item.lastName}
-															</Typography>
-															<Typography variant='subtitle2'>{item.designation}</Typography>
-														</Box>
-													</ListItem>
-													<ListItem className='user-col2'>
-														<Typography variant='h4'>{item?.emailId}</Typography>
-													</ListItem>
-													<ListItem className='user-col3'>
-														<Box className='chip-group'>
-															<Chip className='chip' label={'Admin'} />
-														</Box>
-													</ListItem>
-													<ListItem className='user-col4'>
-														<OKRButton
-															handleClick={(e) => handleDeleteUser(e, index)}
-															icon={<CrossIcon />}
-															className={'btn-cross'}
-														/>
-													</ListItem>
-												</List>
-											</Box>
-										}
-									</Fragment>
-								))}
+							{assignedUser.map((item: any, index: number) => (
+								<Fragment>
+									{!item.isRemoved && (
+										<Box className='users-list-row' key={index}>
+											<List component='ul' disablePadding>
+												<ListItem className='user-col1'>
+													<Avatar
+														className='avatar-default'
+														key={`user-icon-${item.employeeId}`}
+														src={item.imagePath || ''}
+													>
+														{getUserName({
+															firstName: item.firstName || '',
+															lastName: item.lastName || '',
+															fullName: item.label || '',
+														})}
+													</Avatar>
+													<Box className='user-info'>
+														<Typography variant='h4'>
+															{item.firstName} {item.lastName}
+														</Typography>
+														<Typography variant='subtitle2'>{item.designation}</Typography>
+													</Box>
+												</ListItem>
+												<ListItem className='user-col2'>
+													<Typography variant='h4'>{item?.emailId}</Typography>
+												</ListItem>
+												<ListItem className='user-col3'>
+													<Box className='chip-group'>
+														<Chip className='chip' label={'Admin'} />
+													</Box>
+												</ListItem>
+												<ListItem className='user-col4'>
+													<OKRButton
+														handleClick={(e) => handleDeleteUser(e, index)}
+														icon={<CrossIcon />}
+														className={'btn-cross'}
+													/>
+												</ListItem>
+											</List>
+										</Box>
+									)}
+								</Fragment>
+							))}
 						</Box>
 					</Fragment>
 				)}
