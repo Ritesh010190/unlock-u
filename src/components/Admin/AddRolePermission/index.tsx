@@ -15,6 +15,7 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 	const [rolesList, setRolesList] = React.useState<any>({});
 	const [allPermissions, setAllPermission] = useState<any>([]);
 	const [manageUsers, setManageUsers] = useState<boolean>(false);
+	const [activeRoleId, setActiveRoleId] = useState<number>(0);
 	const [isEditRole, setIsEditRole] = useState<boolean>(false);
 	const { enqueueSnackbar } = useSnackbar();
 
@@ -64,13 +65,31 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 		}
 	}, []);
 
-	const fetchRolePermission = async () => {
+	const fetchRolePermission = async (roleId: number = 0) => {
 		const apiRes = await props.getRoleListing();
 		if (apiRes && apiRes.data.status === 200) {
 			setRolesList(apiRes.data.entityList);
+			setActiveRoleId(roleId);
+			if (roleId !== 0) {
+				scrollTo('role-card-' + roleId);
+				setTimeout(function () {
+					setActiveRoleId(0);
+				}, 5000);
+			}
 		}
 	};
 
+	const scrollTo = (elementId: string) => {
+		setTimeout(function () {
+			let element = document.getElementById(elementId);
+			let topPos = element?.offsetTop;
+			topPos = topPos ? topPos - 50 : 0;
+			if (element) {
+				element.scrollIntoView({ behavior: 'smooth' });
+				window.scroll({ top: topPos, behavior: 'smooth' });
+			}
+		}, 300);
+	};
 	const showApiMsgs = (msg: string, variant: any) => {
 		enqueueSnackbar(msg, {
 			variant: variant,
@@ -163,6 +182,7 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 					handleEditRole={handleEditRole}
 					handleManageUsersTab={handleManageUsersTab}
 					changePermission={changePermission}
+					activeRoleId={activeRoleId}
 				/>
 			</Box>
 			{openRolePermissionDrawer && (

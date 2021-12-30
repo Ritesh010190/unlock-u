@@ -193,7 +193,7 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 			setFormError({});
 			setLoader(false);
 			showApiMsgs(response?.data?.messageList?.messageSuccess, 'success');
-			fetchRolePermission();
+			fetchRolePermission(response?.data?.entity?.roleId);
 			resetForm();
 			if (!addAnother) {
 				handleMenuClick();

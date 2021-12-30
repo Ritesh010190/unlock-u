@@ -15,14 +15,16 @@ import {
 import '../styles/rolesPage.scss';
 import { RoleCard } from './RoleCard';
 import { RightArrowIcon } from '../svg/CommonSvgIcon';
+import { useTranslation } from 'react-i18next';
 export const RoleListing: React.FC<any> = (props) => {
-	const { permissions, rolesList, checkModuleSelection, findPermission, changePermission } = props;
+	const { permissions, rolesList, findPermission, changePermission, activeRoleId } = props;
 	const [open, setOpen] = React.useState({ permissionOpen: false, id: 0 });
 	const handleTableRowClick = (e: any, id: any) => {
 		e.preventDefault();
 		e.stopPropagation();
 		setOpen({ permissionOpen: id === open.id ? !open.permissionOpen : true, id: id });
 	};
+	const { t } = useTranslation();
 	return (
 		<Fragment>
 			{permissions.length > 0 && rolesList && rolesList.length > 0 && (
@@ -31,11 +33,17 @@ export const RoleListing: React.FC<any> = (props) => {
 						<TableHead>
 							<TableRow>
 								<TableCell align='center'>
-									<Box className='cell-wrap'>Permission</Box>
+									<Box className='cell-wrap'>
+										<Typography variant='subtitle2'>{t('PermissionsText')}</Typography>
+									</Box>
 								</TableCell>
 								{rolesList.map((row: any, index: any) => (
-									<TableCell align='center' key={index}>
-										<Box className='cell-wrap'>
+									<TableCell
+										align='center'
+										key={index}
+										className={`${row.roleId === activeRoleId ? 'activerole' : ''}`}
+									>
+										<Box className='cell-wrap' id={`role-card-${row.roleId}`}>
 											<RoleCard
 												{...props}
 												role={row}
@@ -68,7 +76,7 @@ export const RoleListing: React.FC<any> = (props) => {
 											</Box>
 										</TableCell>
 										{rolesList.map((roles: any, roleIndex: any) => (
-											<TableCell key={roleIndex}>
+											<TableCell key={roleIndex} className={`${roles.roleId === activeRoleId ? 'activerole' : ''}`}>
 												<Box className='cell-wrap'>
 													<Checkbox
 														aria-label='Permission Checkbox'
