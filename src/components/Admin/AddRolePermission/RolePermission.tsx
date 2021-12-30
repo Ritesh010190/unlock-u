@@ -431,13 +431,13 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	};
 
 	/**
-	 * 
+	 *
 	 */
 	const handleSortManageUsers = () => {
 		let list = _.orderBy(assignedUser, [(user: any) => user.firstName.toLowerCase()], sortOrder);
 		setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
 		setAssignedUser(list);
-	}
+	};
 
 	return (
 		<Fragment>

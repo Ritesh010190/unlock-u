@@ -138,9 +138,7 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 							<Box className='drawer-input-field drawer-input-blug-bg'>
 								<UserAvatarGroup
 									{...props}
-									assignedUserDetails={
-										assignedUser.length > 0 && assignedUser.map((item: any, index: number) => item)
-									}
+									assignedUserDetails={assignedUser.length > 0 && assignedUser.map((item: any, index: number) => item)}
 									handleAddUserClick={handleAssignModal}
 								/>
 							</Box>
