@@ -17,8 +17,12 @@ import { RoleCard } from './RoleCard';
 import { RightArrowIcon } from '../svg/CommonSvgIcon';
 export const RoleListing: React.FC<any> = (props) => {
 	const { permissions, rolesList, checkModuleSelection, findPermission } = props;
-	const [open, setOpen] = React.useState(false);
-
+	const [open, setOpen] = React.useState({ permissionOpen: false, id: 0 });
+	const handleTableRowClick = (e: any, id: any) => {
+		e.preventDefault();
+		e.stopPropagation();
+		setOpen({ permissionOpen: id === open.id ? !open.permissionOpen : true, id: id });
+	};
 	return (
 		<Fragment>
 			{permissions.length > 0 && rolesList && rolesList.length > 0 && (
@@ -47,7 +51,11 @@ export const RoleListing: React.FC<any> = (props) => {
 						<TableBody>
 							{permissions.map((permission: any, permissionIndex: any) => (
 								<Fragment key={permissionIndex}>
-									<TableRow hover onClick={() => setOpen(!open)} className={`${open ? 'expandRow' : ''}`}>
+									<TableRow
+										hover
+										onClick={(e) => handleTableRowClick(e, permission.moduleId)}
+										className={`${open.permissionOpen && open.id === permission.moduleId ? 'expandRow' : ''}`}
+									>
 										<TableCell>
 											<Box className='cell-wrap'>
 												<Typography variant='body1'>{permission.moduleName}</Typography>
@@ -76,7 +84,11 @@ export const RoleListing: React.FC<any> = (props) => {
 									<TableRow>
 										<TableCell colSpan={rolesList.length + 1}>
 											<Table>
-												<Collapse in={open} timeout='auto' unmountOnExit>
+												<Collapse
+													in={open.permissionOpen && open.id === permission.moduleId}
+													timeout='auto'
+													unmountOnExit
+												>
 													{permission.permissions.length &&
 														permission.permissions.map((subPermission: any, subPermissionIndex: any) => (
 															<TableRow key={subPermissionIndex}>

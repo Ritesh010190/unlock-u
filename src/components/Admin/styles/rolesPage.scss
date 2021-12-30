@@ -20,11 +20,11 @@
 			.MuiTableCell-head {
 				@include border-radius(6px);
 				&.MuiTableCell-stickyHeader {
-					background: transparent;
+					background: $secondaryColor2;
 				}
 				.cell-wrap {
 					padding: 1.25em 1.25em 1.25em 1.25em;
-					margin-bottom: 0;
+					margin-bottom: 0.5em;
 					flex-direction: column;
 					align-items: flex-start;
 					justify-content: flex-start;
@@ -56,6 +56,7 @@
 					}
 				}
 				&:first-child {
+					@include border-radius(0px);
 					.cell-wrap {
 						@include flex;
 						justify-content: flex-end;
@@ -128,6 +129,13 @@
 					}
 				}
 			}
+			&:nth-last-child(2) {
+				.MuiTableCell-root {
+					.cell-wrap {
+						border-bottom: 1.4px solid $otherColor7;
+					}
+				}
+			}
 		}
 		.MuiTableRow-root {
 			.MuiTableCell-root {
@@ -135,12 +143,14 @@
 					.MuiTableCell-root {
 						.cell-wrap {
 							background: $otherColor6;
+							border: 0px;
 						}
 
 						&:first-child {
 							.cell-wrap {
 								flex-direction: column;
 								align-items: flex-start;
+								border-right: 1px solid #cee3ff;
 							}
 						}
 					}
@@ -172,8 +182,8 @@
 			min-width: 320px;
 			left: 0;
 			position: sticky;
-			//border-radius: 6px 0px 0px 6px;
-			z-index: 1;
+			z-index: 9;
+			width: 100%;
 			.cell-wrap {
 				//border-left: 1.4px solid $otherColor7;
 				//border-radius: 6px 0px 0px 6px;
@@ -278,7 +288,7 @@
 		min-height: 30px;
 		width: auto;
 		height: 30px;
-
+		cursor: pointer;
 		svg {
 			max-width: 14px;
 			max-height: 14px;

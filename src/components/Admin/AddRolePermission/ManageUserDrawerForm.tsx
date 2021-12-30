@@ -10,6 +10,7 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 	const { t } = props;
 	return (
 		<Box className='manage-user-drawer'>
+			{/** if no record <NoRecord /> **/}
 			<Box className='drawer-input-field add-user-field'>
 				<OKRButton className='add-btn2' handleClick={handleAssignModal} icon={<AddIconSvg />} color='primary' />
 				<Typography variant='subtitle1'>
@@ -40,6 +41,7 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 						</Typography>
 					</Box>
 				)}
+				
 				{assignedUser.length > 0 && (
 					<Fragment>
 						<Box className='users-list-head'>
