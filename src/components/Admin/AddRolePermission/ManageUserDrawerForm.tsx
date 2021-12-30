@@ -30,7 +30,7 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 			</Box>
 			<Box className='users-listing users-listing-three-col'>
 				<Box className='userCount'>
-					<Typography variant='subtitle2'>6 {t('users')}</Typography>
+					<Typography variant='subtitle2'>{`(8 ${t('users')})`}</Typography>
 				</Box>
 				<Box className='users-list-head'>
 					<List component='ul' disablePadding>
