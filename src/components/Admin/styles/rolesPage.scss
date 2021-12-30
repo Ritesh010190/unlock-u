@@ -79,6 +79,11 @@
 						border-left: 1.4px solid $otherColor7;
 					}
 				}
+				&.activerole {
+					.cell-wrap {
+						background-color: $otherColor10 !important;
+					}
+				}
 			}
 		}
 		.MuiTableRow-hover {
@@ -113,6 +118,11 @@
 						@include border-radius(6px 0px 0px 6px);
 						flex-direction: column;
 						align-items: flex-start;
+					}
+				}
+				&.activerole {
+					.cell-wrap {
+						background-color: $otherColor10 !important;
 					}
 				}
 			}
@@ -431,11 +441,8 @@
 		}
 	}
 }
- .roles-listing table .MuiTableHead-root .MuiTableCell-head.activerole.MuiTableCell-stickyHeader
- {
-	background-color: lightyellow!important;
-}
-.roles-listing table .MuiTableHead-root .MuiTableCell-head.activerole .cell-wrap, .activerole .cell-wrap
-{
-	background: lightyellow!important;
-}
+
+// .roles-listing table .MuiTableHead-root .MuiTableCell-head.activerole .cell-wrap,
+// .activerole .cell-wrap {
+// 	background: $otherColor10 !important;
+// }
