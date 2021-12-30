@@ -886,5 +886,6 @@
 	"addManageUsers":"Add & Manage Users",
 	"cloneThisRole":"Clone this Role",
 	"manageRolePermission": "Manage Roles & Permissions",
-	"clickEditText":"Click to edit"
+	"clickEditText":"Click to edit",
+	"roleNameUpdateSuccess": "Role Name updated successfully"
 }

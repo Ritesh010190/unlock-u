@@ -20,6 +20,11 @@ const INITIAL_STATE = {
 	permissions: [],
 	getPermissionStatus: '',
 	getPermissionResult: [],
+	updateRoleNameError: {},
+	updateRoleNamePending: false,
+	updateRoleNameSuccess: false,
+	updateRoleNameFailed: false,
+	roleNameData: {},
 };
 
 export default function rolesReducer(state = INITIAL_STATE, action) {
@@ -154,6 +159,31 @@ export default function rolesReducer(state = INITIAL_STATE, action) {
 				permissions: action.payload.entityList,
 			};
 		}
+		case actionTypes.UPDATE_ROLENAME_PENDING:
+			return {
+				...state,
+				updateRoleNameError: {},
+				updateRoleNamePending: true,
+				updateRoleNameSuccess: false,
+				updateRoleNameFailed: false,
+			};
+		case actionTypes.UPDATE_ROLENAME_SUCCESS:
+			return {
+				...state,
+				updateRoleNameError: {},
+				updateRoleNamePending: false,
+				updateRoleNameSuccess: true,
+				updateRoleNameFailed: false,
+				roleNameData: action.payload.entity,
+			};
+		case actionTypes.UPDATE_ROLENAME_FAILED:
+			return {
+				...state,
+				updateRoleNameError: action.error.messageList ? action.error.messageList : {},
+				updateRoleNamePending: false,
+				updateRoleNameSuccess: false,
+				updateRoleNameFailed: true,
+			};
 		default:
 			return state;
 	}

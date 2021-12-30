@@ -13,16 +13,26 @@ import {
 } from '@material-ui/core';
 import '../styles/rolesPage.scss';
 import { OKRButton } from '../../Common/OKRButton';
-import { KababIcon, EditIcon, ManageUserIcon, CloneIcon, DeleteIcon, UserAvtarIcon } from '../svg/CommonSvgIcon';
+import {
+	KababIcon,
+	EditIcon,
+	ManageUserIcon,
+	CloneIcon,
+	DeleteIcon,
+	UserAvtarIcon,
+	SettingIcon,
+} from '../svg/CommonSvgIcon';
 import { useTranslation } from 'react-i18next';
 import { PopperMenu } from '../CommonComponent/PopperMenu';
 import { AvatarGroup } from '@material-ui/lab';
+import { Enums } from '../../../config/enums';
 import { DescriptionTooltip } from '../CommonComponent/DescriptionTooltip';
 
 export const RoleCard: React.FC<any> = (props) => {
 	const { handleManageUsersTab, handleEditRole, role, roleDetail } = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
+	const [roleName, setRoleName] = useState<string>(props.roleName);
 	const handleClick = (event: any) => {
 		setAnchorEl(anchorEl ? null : event.currentTarget);
 		setOpen(true);
@@ -43,11 +53,26 @@ export const RoleCard: React.FC<any> = (props) => {
 								<TextField
 									placeholder=''
 									fullWidth
+									inputProps={{ maxLength: Enums.MAX_LENGTH_ROLE_NAME }}
 									InputLabelProps={{
 										shrink: true,
 									}}
 									value={roleDetail.roleName}
 									className='role-title-text-field'
+									disabled={props.isDefault === true}
+									defaultValue={roleDetail.roleName}
+									onChange={(e: any) => {
+										setRoleName(e.target.value);
+									}}
+									onBlur={(e: any) => {
+										if (
+											roleName.trim() !== '' &&
+											roleName.length <= Enums.MAX_LENGTH_ROLE_NAME &&
+											roleName.trim() !== props.roleName.trim()
+										) {
+											props.updateRoleName({ roleId: props.role.roleId, roleName: roleName });
+										}
+									}}
 								/>
 							</Tooltip>
 						</Typography>
@@ -73,6 +98,12 @@ export const RoleCard: React.FC<any> = (props) => {
 						{...props}
 						children={
 							<>
+								<ListItem>
+									<ListItemAvatar>
+										<SettingIcon />
+									</ListItemAvatar>
+									<ListItemText primary={t('editDetailsTooltipText')} />
+								</ListItem>
 								<ListItem>
 									<ListItemAvatar>
 										<ManageUserIcon />
