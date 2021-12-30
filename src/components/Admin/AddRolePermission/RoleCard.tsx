@@ -13,17 +13,26 @@ import {
 } from '@material-ui/core';
 import '../styles/rolesPage.scss';
 import { OKRButton } from '../../Common/OKRButton';
-import { KababIcon, EditIcon, ManageUserIcon, CloneIcon, DeleteIcon, UserAvtarIcon } from '../svg/CommonSvgIcon';
+import {
+	KababIcon,
+	EditIcon,
+	ManageUserIcon,
+	CloneIcon,
+	DeleteIcon,
+	UserAvtarIcon,
+	SettingIcon,
+} from '../svg/CommonSvgIcon';
 import { useTranslation } from 'react-i18next';
 import { PopperMenu } from '../CommonComponent/PopperMenu';
 import { AvatarGroup } from '@material-ui/lab';
+import { Enums } from '../../../config/enums';
 import { DescriptionTooltip } from '../CommonComponent/DescriptionTooltip';
 
 export const RoleCard: React.FC<any> = (props) => {
-	const { handleManageUsersTab, handleEditRole, role } = props;
+	const { handleManageUsersTab, handleEditRole, role, roleDetail } = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
-	const [scaleValue, setScaleValue] = useState<any>(1);
+	const [roleName, setRoleName] = useState<string>(props.roleName);
 	const handleClick = (event: any) => {
 		setAnchorEl(anchorEl ? null : event.currentTarget);
 		setOpen(true);
@@ -39,20 +48,39 @@ export const RoleCard: React.FC<any> = (props) => {
 				<Box className='role-head-left'>
 					<Box className='role-title'>
 						<Typography variant='h3' className='extra-bold-font'>
-							{props.roleName}
+							{roleDetail.roleName}
 							<Tooltip title={`${t('clickEditText')}`} placement='top-end' arrow>
 								<TextField
 									placeholder=''
 									fullWidth
+									inputProps={{ maxLength: Enums.MAX_LENGTH_ROLE_NAME }}
 									InputLabelProps={{
 										shrink: true,
 									}}
-									value={props.roleName}
+									value={roleDetail.roleName}
 									className='role-title-text-field'
+									disabled={props.isDefault === true}
+									defaultValue={roleDetail.roleName}
+									onChange={(e: any) => {
+										setRoleName(e.target.value);
+									}}
+									onBlur={(e: any) => {
+										if (
+											roleName.trim() !== '' &&
+											roleName.length <= Enums.MAX_LENGTH_ROLE_NAME &&
+											roleName.trim() !== props.roleName.trim()
+										) {
+											props.updateRoleName({ roleId: props.role.roleId, roleName: roleName });
+										}
+									}}
 								/>
 							</Tooltip>
 						</Typography>
-						<DescriptionTooltip name={props.roleName || ''} description={props.roleDescription || ''} />
+						<DescriptionTooltip
+							{...props}
+							name={roleDetail.roleName || ''}
+							description={roleDetail.roleDescription || ''}
+						/>
 					</Box>
 				</Box>
 				<Box className={`role-head-right ${open ? 'active' : ''}`}>
@@ -70,6 +98,12 @@ export const RoleCard: React.FC<any> = (props) => {
 						{...props}
 						children={
 							<>
+								<ListItem>
+									<ListItemAvatar>
+										<SettingIcon />
+									</ListItemAvatar>
+									<ListItemText primary={t('editDetailsTooltipText')} />
+								</ListItem>
 								<ListItem>
 									<ListItemAvatar>
 										<ManageUserIcon />

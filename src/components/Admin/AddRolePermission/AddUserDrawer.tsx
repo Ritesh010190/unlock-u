@@ -62,7 +62,7 @@ const AddUserDrawer: React.FC<any> = (props) => {
 					<Box className='users-listing'>
 						<Box className='userCount'>
 							<Typography variant='subtitle2'>
-								{selectedUserList.length > 0 && `(${selectedUserList.length} Users)`}
+								{selectedUserList.length > 0 && `(${selectedUserList.length} ${t('users')})`}
 							</Typography>
 						</Box>
 						<Box className='users-list-head'>

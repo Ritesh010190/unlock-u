@@ -40,6 +40,7 @@ export const EDIT_ROLES = `${UserManagement}/Role/EditRole`;
 export const ASSIGN_ROLES = `${UserManagement}/Role/AssignUsers`;
 export const UPDATE_ROLES_STATUS = `${UserManagement}/Role/ActiveInactiveRole`;
 export const UPDATE_ROLES_PERMISSION = `${UserManagement}/Permission/EditRolePermission`;
+export const UPDATE_ROLENAME = `${AdminRoles}/roles/UpdateRoleName`;
 export const UNLOCK_USER = `${OkrManagement}/MyGoals/BulkUnlockApprove`;
 export const CHANGE_ROLE = `${UserManagement}/User/ChangeRole`;
 export const CHANGE_REPORTING = `${UserManagement}/User/ChangeUserReporting`;
