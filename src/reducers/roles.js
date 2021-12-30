@@ -20,6 +20,8 @@ const INITIAL_STATE = {
 	permissions: [],
 	getPermissionStatus: '',
 	getPermissionResult: [],
+	currentRole: {},
+	currentRoleStatus: '',
 	updateRoleNameError: {},
 	updateRoleNamePending: false,
 	updateRoleNameSuccess: false,
@@ -159,6 +161,29 @@ export default function rolesReducer(state = INITIAL_STATE, action) {
 				permissions: action.payload.entityList,
 			};
 		}
+		case actionTypes.GET_ROLE_PENDING:
+			return {
+				...state,
+				currentRoleStatus: 'pending',
+				currentRole: [],
+			};
+		case actionTypes.GET_ROLE_SUCCESS:
+			return {
+				...state,
+				currentRoleStatus: 'success',
+				currentRole: action.payload.entity,
+			};
+		case actionTypes.GET_ROLE_FAILED:
+			return {
+				...state,
+				currentRoleStatus: 'failed',
+				currentRole: [],
+			};
+		case actionTypes.RESET_CURRENT_ROLE:
+			return {
+				...state,
+				currentRole: [],
+			};
 		case actionTypes.UPDATE_ROLENAME_PENDING:
 			return {
 				...state,

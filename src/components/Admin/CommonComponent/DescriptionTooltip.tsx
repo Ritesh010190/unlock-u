@@ -30,7 +30,7 @@ export const DescriptionTooltip: React.FC<any> = (props) => {
 	};
 	const handleClose = () => {
 		setAnchorEl(null);
-		setOpen(true);
+		setOpen(false);
 	};
 	return (
 		<>

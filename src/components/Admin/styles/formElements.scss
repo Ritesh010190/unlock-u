@@ -121,6 +121,12 @@ body.admin-body-class {
 			}
 		}
 	}
+	.MuiCheckbox-root{
+		svg{
+			width: 18px;
+			height: 18px;
+		}
+	}
 }
 .drawer-form-fields {
 	.drawer-input-field {
