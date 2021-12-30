@@ -85,7 +85,7 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 			};
 		});
 
-		props.updatePermission(data);
+		props.updatePermission({ assignRolePermissions: data });
 	};
 	const handleModulePermissionChange = (e: any, permissionIndex: any, roleIndex: any, roleId: any) => {
 		e.preventDefault();
