@@ -139,7 +139,7 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 								<UserAvatarGroup
 									{...props}
 									assignedUserDetails={
-										assignedUser && assignedUser.length > 0 && assignedUser.map((item: any, index: number) => item)
+										assignedUser.length > 0 && assignedUser.map((item: any, index: number) => item)
 									}
 									handleAddUserClick={handleAssignModal}
 								/>

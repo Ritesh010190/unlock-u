@@ -39,7 +39,7 @@ export const RoleListing: React.FC<any> = (props) => {
 											<RoleCard
 												{...props}
 												role={row}
-												roleName={row.roleName}
+												roleDetail={row}
 												isDefault={row.isDefault}
 												updateRoleName={props.updateRoleName}
 											/>

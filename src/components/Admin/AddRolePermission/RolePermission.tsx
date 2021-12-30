@@ -307,20 +307,23 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	/** If users avaible set data */
 	useEffect(() => {
 		if (openUserDrawer && props.allUsers?.records?.length) {
+			debugger;
 			let allUsersClone = JSON.parse(JSON.stringify(props.allUsers));
-			// const { records } = props.allUsers;
 			const activeUser = allUsersClone.records.filter((user: any) => user.isActive);
-			let filterByEmp = activeUser.filter((user: any) => {
-				return !assignedUser.some((item: any) => item.employeeId === user.employeeId);
+			let filterByEmp = [];
+			let updatedList = [];
+
+			filterByEmp = activeUser.filter((user: any) => {
+				return assignedUser.length ? !assignedUser.some((item: any) => item.employeeId === user.employeeId) : [];
 			});
-			const updatedList = filterByEmp.map((item: any) => {
+			updatedList = filterByEmp.map((item: any) => {
 				return { ...item, label: `${item.firstName} ${item.lastName}`, value: item.employeeId };
 			});
+
 			setOriginalList(updatedList);
 			setUserList(updatedList);
 		}
 		if (!openUserDrawer) {
-			// setSelectedUserList(assignedUser);
 			setSelectedUserList([]);
 		}
 	}, [props.allUsers, openUserDrawer]);

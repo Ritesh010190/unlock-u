@@ -1,17 +1,15 @@
 import React, { Fragment, useEffect, useRef, useState } from 'react';
-import { Box, ClickAwayListener, Popper, Tooltip, Typography } from '@material-ui/core';
+import { Box, ClickAwayListener, Popper, Tooltip } from '@material-ui/core';
 
 export const DescriptionTooltip: React.FC<any> = (props) => {
 	const { name, description } = props;
 	const [anchorEl, setAnchorEl] = React.useState(null);
-	const open = Boolean(anchorEl);
-	const divRef = useRef<any>(null);
+	const [open, setOpen] = useState(false);
 	const divToolRef = useRef<any>(null);
 	const [allowTooltip, setAllowTooltip] = useState(false);
-	const [scaleValue, setScaleValue] = useState<any>(1);
 	useEffect(() => {
 		if (description) {
-			const className = 'description-arrow';
+			const className = 'description-arrow 2';
 			const elem = document.createElement('span');
 			elem.className = className;
 			elem.innerHTML = 'arrow';
@@ -22,45 +20,48 @@ export const DescriptionTooltip: React.FC<any> = (props) => {
 				divToolRef?.current?.appendChild(elem);
 			}
 		}
+
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [description, name]);
 	const handleClick = (event: any) => {
+		console.log(event.currentTarget);
 		setAnchorEl(anchorEl ? null : event.currentTarget);
-		if (props.diagramInstance) {
-			setScaleValue(scaleValue ? props.diagramInstance.scrollSettings.currentZoom : 1);
-		}
+		setOpen(true);
 	};
 	const handleClose = () => {
 		setAnchorEl(null);
+		setOpen(false);
 	};
 	return (
 		<>
 			{description && (
-				<Tooltip title={name} arrow>
-					<span className='description-arrow' onClick={handleClick}></span>
-				</Tooltip>
-			)}
+				<>
+					<Tooltip title={'Description'} arrow>
+						<span className='description-arrow 1' onClick={handleClick}></span>
+					</Tooltip>
 
-			<Popper
-				className='role-description-popup'
-				open={open}
-				anchorEl={anchorEl}
-				placement='bottom-start'
-				modifiers={{
-					preventOverflow: {
-						enabled: false,
-						boundariesElement: window,
-					},
-					applyStyle: {
-						enabled: true,
-						gpuAcceleration: false,
-					},
-				}}
-			>
-				<ClickAwayListener onClickAway={handleClose}>
-					<Box className='textarea-expand' dangerouslySetInnerHTML={{ __html: 'test' }}></Box>
-				</ClickAwayListener>
-			</Popper>
+					<Popper
+						className='role-description-popup'
+						open={open}
+						anchorEl={anchorEl}
+						placement='bottom-start'
+						modifiers={{
+							preventOverflow: {
+								enabled: false,
+								boundariesElement: window,
+							},
+							applyStyle: {
+								enabled: true,
+								gpuAcceleration: false,
+							},
+						}}
+					>
+						<ClickAwayListener onClickAway={handleClose}>
+							<Box className='textarea-expand' dangerouslySetInnerHTML={{ __html: description }}></Box>
+						</ClickAwayListener>
+					</Popper>
+				</>
+			)}
 		</>
 	);
 };
