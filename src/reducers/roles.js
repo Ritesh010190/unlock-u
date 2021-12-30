@@ -27,6 +27,8 @@ const INITIAL_STATE = {
 	updateRoleNameSuccess: false,
 	updateRoleNameFailed: false,
 	roleNameData: {},
+	updateRole: {},
+	updateRoleStatus: false,
 };
 
 export default function rolesReducer(state = INITIAL_STATE, action) {
@@ -166,6 +168,7 @@ export default function rolesReducer(state = INITIAL_STATE, action) {
 				...state,
 				currentRoleStatus: 'pending',
 				currentRole: [],
+				updateRoleStatus: false,
 			};
 		case actionTypes.GET_ROLE_SUCCESS:
 			return {
@@ -208,6 +211,24 @@ export default function rolesReducer(state = INITIAL_STATE, action) {
 				updateRoleNamePending: false,
 				updateRoleNameSuccess: false,
 				updateRoleNameFailed: true,
+			};
+		case actionTypes.UPDATE_ROLE_PENDING:
+			return {
+				...state,
+				updateRoleStatus: 'pending',
+				updateRole: [],
+			};
+		case actionTypes.UPDATE_ROLE_SUCCESS:
+			return {
+				...state,
+				updateRoleStatus: 'success',
+				updateRole: action.payload.entity,
+			};
+		case actionTypes.UPDATE_ROLE_FAILED:
+			return {
+				...state,
+				updateRoleStatus: 'failed',
+				updateRole: [],
 			};
 		default:
 			return state;

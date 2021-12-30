@@ -22,7 +22,10 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		showApiMsgs,
 		currentRole,
 		isEditRole,
+		currentRoleStatus,
+		updateRole,
 	} = props;
+
 	const [loader, setLoader] = useState(false);
 	const [roleData, setRoleData] = useState<any>({
 		roleName: '',
@@ -74,23 +77,24 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	}, [manageUsers]);
 
 	/**
-	 * If Current role
+	 * If role edit
 	 */
 	useEffect(() => {
-		if (props.currentRoleStatus === 'pending') {
+		if (currentRoleStatus === 'pending') {
 			setLoader(true);
-		} else if (props.currentRoleStatus === 'success' && currentRole?.roleId > 0) {
+		} else if (currentRoleStatus === 'success' && currentRole?.roleId > 0) {
 			setLoader(false);
 			setRoleData(currentRole);
-			let updateList =
-				currentRole.getAssignUsers.length &&
+			let updateList = [];
+
+			updateList = currentRole.getAssignUsers.length > 0 ?
 				currentRole.getAssignUsers.map((item: any) => {
 					return { ...item, alreadyAssigned: true };
-				});
+				}) : [];
 			setAssignedUser(updateList);
 			setAssignedUsersCopy(updateList);
 		}
-	}, [props.currentRoleStatus, currentRole]);
+	}, [currentRoleStatus, currentRole]);
 
 	/**
 	 * validate user form
@@ -144,7 +148,7 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		setRoleData({});
 	};
 
-	const updateExistingRole = async () => {
+	const updateExistingRole = () => {
 		let usersList = [];
 		if (assignedUser.length) {
 			usersList = assignedUser.map((item: any) => {
@@ -160,13 +164,17 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 			assignUsers: usersList,
 		};
 		setLoader(true);
-		const apiRes = await props.updateRole(postData);
-		if (apiRes && apiRes.data.status === 200) {
+		updateRole(postData);
+	};
+
+	useEffect(() => {
+		if (props.updatedRoleStatus === 'success') {
 			setLoader(false);
 			showApiMsgs(t('roleUpdatedMsg'), 'success');
 			handleMenuClick();
+			fetchRolePermission();
 		}
-	};
+	}, [props.updatedRoleStatus]);
 
 	/**
 	 * Save or update role

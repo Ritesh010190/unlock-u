@@ -16,7 +16,7 @@ import '../styles/rolesPage.scss';
 import { RoleCard } from './RoleCard';
 import { RightArrowIcon } from '../svg/CommonSvgIcon';
 export const RoleListing: React.FC<any> = (props) => {
-	const { permissions, rolesList, checkModuleSelection, findPermission } = props;
+	const { permissions, rolesList, checkModuleSelection, findPermission, changePermission } = props;
 	const [open, setOpen] = React.useState({ permissionOpen: false, id: 0 });
 	const handleTableRowClick = (e: any, id: any) => {
 		e.preventDefault();
@@ -101,11 +101,11 @@ export const RoleListing: React.FC<any> = (props) => {
 																	<TableCell align='center' key={index}>
 																		<Box className='cell-wrap'>
 																			<Checkbox
-																				disabled={role.isEditable}
+																				// disabled={role.isEditable}
 																				checked={
 																					findPermission(role, subPermission.permissionId) || role.permissionChanged
 																				}
-																				// onChange={(e) => changePermission(role, subPermission, index, findPermission(role, subPermission.permissionId))}
+																				onChange={(e) => changePermission(role, subPermission, index, findPermission(role, subPermission.permissionId))}
 																			/>
 																		</Box>
 																	</TableCell>
