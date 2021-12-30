@@ -227,6 +227,7 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	 * Toggle assign user drawer
 	 */
 	const handleAssignModal = () => {
+		setSortOrder('asc');
 		setOpenUserDrawer(!openUserDrawer);
 	};
 
@@ -307,19 +308,16 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	/** If users avaible set data */
 	useEffect(() => {
 		if (openUserDrawer && props.allUsers?.records?.length) {
-			debugger;
 			let allUsersClone = JSON.parse(JSON.stringify(props.allUsers));
 			const activeUser = allUsersClone.records.filter((user: any) => user.isActive);
 			let filterByEmp = [];
 			let updatedList = [];
-
 			filterByEmp = activeUser.filter((user: any) => {
 				return assignedUser.length ? !assignedUser.some((item: any) => item.employeeId === user.employeeId) : [];
 			});
 			updatedList = filterByEmp.map((item: any) => {
 				return { ...item, label: `${item.firstName} ${item.lastName}`, value: item.employeeId };
 			});
-
 			setOriginalList(updatedList);
 			setUserList(updatedList);
 		}
@@ -434,9 +432,9 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	 *
 	 */
 	const handleSortManageUsers = () => {
-		let list = _.orderBy(assignedUser, [(user: any) => user.firstName.toLowerCase()], sortOrder);
+		let sortManageUserByFirstName = _.orderBy(assignedUser, [(user: any) => user.firstName.toLowerCase()], sortOrder);
 		setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
-		setAssignedUser(list);
+		setAssignedUser(sortManageUserByFirstName);
 	};
 
 	return (
