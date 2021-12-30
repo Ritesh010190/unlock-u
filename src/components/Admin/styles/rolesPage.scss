@@ -431,3 +431,11 @@
 		}
 	}
 }
+ .roles-listing table .MuiTableHead-root .MuiTableCell-head.activerole.MuiTableCell-stickyHeader
+ {
+	background-color: lightyellow!important;
+}
+.roles-listing table .MuiTableHead-root .MuiTableCell-head.activerole .cell-wrap, .activerole .cell-wrap
+{
+	background: lightyellow!important;
+}

@@ -17,7 +17,7 @@ import { RoleCard } from './RoleCard';
 import { RightArrowIcon } from '../svg/CommonSvgIcon';
 import { useTranslation } from 'react-i18next';
 export const RoleListing: React.FC<any> = (props) => {
-	const { permissions, rolesList, checkModuleSelection, findPermission } = props;
+	const { permissions, rolesList, checkModuleSelection, findPermission, activeRoleId } = props;
 	const [open, setOpen] = React.useState({ permissionOpen: false, id: 0 });
 	const handleTableRowClick = (e: any, id: any) => {
 		e.preventDefault();
@@ -38,8 +38,12 @@ export const RoleListing: React.FC<any> = (props) => {
 									</Box>
 								</TableCell>
 								{rolesList.map((row: any, index: any) => (
-									<TableCell align='center' key={index}>
-										<Box className='cell-wrap'>
+									<TableCell
+										align='center'
+										key={index}
+										className={`${row.roleId === activeRoleId ? 'activerole' : ''}`}
+									>
+										<Box className='cell-wrap' id={`role-card-${row.roleId}`}>
 											<RoleCard
 												{...props}
 												role={row}
@@ -72,7 +76,7 @@ export const RoleListing: React.FC<any> = (props) => {
 											</Box>
 										</TableCell>
 										{rolesList.map((roles: any, roleIndex: any) => (
-											<TableCell key={roleIndex}>
+											<TableCell key={roleIndex} className={`${roles.roleId === activeRoleId ? 'activerole' : ''}`}>
 												<Box className='cell-wrap'>
 													<Checkbox
 														aria-label='Permission Checkbox'
