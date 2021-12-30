@@ -116,6 +116,13 @@
 					}
 				}
 			}
+			&:nth-last-child(2) {
+				.MuiTableCell-root {
+					.cell-wrap {
+						border-bottom: 1.4px solid $otherColor7;
+					}
+				}
+			}
 		}
 		.MuiTableRow-root {
 			.MuiTableCell-root {
@@ -123,12 +130,14 @@
 					.MuiTableCell-root {
 						.cell-wrap {
 							background: $otherColor6;
+							border: 0px;
 						}
 
 						&:first-child {
 							.cell-wrap {
 								flex-direction: column;
 								align-items: flex-start;
+								border-right: 1px solid #cee3ff;
 							}
 						}
 					}
