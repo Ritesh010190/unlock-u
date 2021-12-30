@@ -4,33 +4,33 @@
 	@include flex;
 	align-items: center;
 	.MuiButton-root {
-		margin-right: 7px;
+		margin-right: 0.4375em;
 	}
 	.MuiTypography-subtitle1 {
 		color: $otherColor18;
 	}
 }
 .manage-user-drawer {
-	padding: 0 60px;
+	padding: 0 3.75em 1.875em;
 	.drawer-input-field {
 		padding-left: 0px;
 		padding-right: 0px;
-		padding-bottom: 30px;
+		padding-bottom: 1.875em;
 	}
 	.drawer-user-search-field {
 		svg {
-			width: 18px;
-			height: 14px;
+			width: 1.125em;
+			height: 0.875em;
 		}
 		.MuiInputBase-root {
-			padding: 0 18px !important;
+			padding: 0 1.125em !important;
 			.MuiInputBase-input {
-				padding: 13px 0;
+				padding: 0.8125em 0;
 			}
 		}
 	}
 	.users-listing {
-		margin: 8px -10px 0;
+		margin: 0.5em -0.625em 0;
 		.chip-group {
 			@include flex;
 			flex-wrap: wrap;
