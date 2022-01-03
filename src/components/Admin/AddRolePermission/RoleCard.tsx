@@ -124,8 +124,9 @@ export const RoleCard: React.FC<any> = (props) => {
 					</AvatarGroup>
 				</Box>
 				<Box className='role-status'>
-					{/*className='inactive'*/}
-					<Typography variant='subtitle2'>{t('activeLabel')}</Typography>
+					<Typography variant='subtitle2' className={role.isActive ? '' : 'inactive'}>
+						{role.isActive ? t('activeLabel') : t('inactiveLabel')}
+					</Typography>
 				</Box>
 			</Box>
 		</Box>
