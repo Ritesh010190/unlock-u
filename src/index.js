@@ -10,7 +10,7 @@ import App from './App.js';
 import { SnackbarProvider } from 'notistack';
 import { CancelIcon } from './config/svg/Action';
 import { Button } from '@material-ui/core';
-import NewRelic from 'new-relic-agent-react';
+// import NewRelic from 'new-relic-agent-react';
 
 const customHistory = createBrowserHistory(); //This maintains custom history
 const notiStackRef = React.createRef();
@@ -22,7 +22,7 @@ render(
 	<Provider store={store}>
 		<I18nextProvider i18n={i18n}>
 			<Router history={customHistory}>
-				{<NewRelic licenseKey='0e7f46013c7a61d4d7d9f3f8285023eab375NRAL' applicationID='1771027834' />}
+				{/* <NewRelic licenseKey='0e7f46013c7a61d4d7d9f3f8285023eab375NRAL' applicationID='unlockokr-dev' /> */}
 				<SnackbarProvider
 					hideIconVariant
 					className='custom-snackbar'
