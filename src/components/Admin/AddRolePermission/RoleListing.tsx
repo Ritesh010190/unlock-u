@@ -24,6 +24,7 @@ export const RoleListing: React.FC<any> = (props) => {
 		changePermission,
 		handleModulePermissionChange,
 		activeRoleId,
+		checkModuleSelection,
 	} = props;
 	const [open, setOpen] = React.useState({ permissionOpen: false, id: 0 });
 	const handleTableRowClick = (e: any, id: any) => {
@@ -98,15 +99,15 @@ export const RoleListing: React.FC<any> = (props) => {
 										{rolesList.map((roles: any, roleIndex: any) => (
 											<TableCell key={roleIndex} className={`${roles.roleId === activeRoleId ? 'activerole' : ''}`}>
 												<Box className='cell-wrap'>
-													{/* <Checkbox
+													<Checkbox
 														aria-label='Permission Checkbox'
 														key={permission.moduleId}
 														className={findModuleClass(roles, permission.moduleId)}
-														checked={roles[`module-${permission.moduleId}-${roles.roleId}`]}
-														name={`module-${permission.moduleId}-${roles.roleId}`}
-														// indeterminate={checkModuleSelection(roles, list)}
-														onChange={(e) => handleModulePermissionChange(e, permissionIndex, roleIndex, roles.roleId)}
-													/> */}
+														// name={`module-${permission.moduleId}-${roles.roleId}`}
+														indeterminate={checkModuleSelection(roles, permission.moduleId, permission) === null}
+														checked={checkModuleSelection(roles, permission.moduleId, permission)}
+														onChange={(e) => handleModulePermissionChange(e, roles, permission.moduleId, permission)}
+													/>
 												</Box>
 											</TableCell>
 										))}

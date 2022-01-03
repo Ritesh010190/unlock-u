@@ -109,17 +109,12 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 			fetchRolePermission();
 		});
 	};
-	const handleModulePermissionChange = (e: any, permissionIndex: any, roleIndex: any, roleId: any) => {
+
+	const handleModulePermissionChange = (e: any, role: any, moduleId: any, permission: any) => {
 		e.preventDefault();
 		e.stopPropagation();
-		const { name, checked } = e.target;
-		let allRoles = [...rolesList];
-		let items = [...allPermissions];
-		allRoles[roleIndex][name] = checked;
-		setRolesList(allRoles);
-
-		updatePermission(items[permissionIndex].permissions, roleId, checked);
 	};
+	
 	const changePermission = (e: any, role: any, permission: any, roleIndex: number, checkStatus: boolean) => {
 		const { name, checked } = e.target;
 		let allRoles = [...rolesList];
@@ -129,14 +124,17 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 		updatePermission([permission], role.roleId, checked);
 	};
 
-	const checkModuleSelection = (permissions: any, rolesList: any) => {
-		// console.log(permissions, rolesList);
-		let isAllChecked = true;
-		let rolesLists = rolesList.length ? rolesList.filter((item: any) => !item.isActive) : [];
-		if (rolesLists.length) {
-			isAllChecked = false;
+	const checkModuleSelection = (roles:any, moduleId:any, permission:any) => {
+		console.log(roles, permission, moduleId);
+		let isTrue = roles.permissions.filter((role: any) => role.moduleId === moduleId).length;
+		if(isTrue === 0 ){
+			return false;
+		}else if(isTrue < permission.permissions.length){
+			return null;
+			//'partial'
+		} else if (permission.permissions.length === isTrue) {
+			return true;
 		}
-		return isAllChecked;
 	};
 
 	const findPermission = (roles: any, permissionid: any) => {
@@ -168,6 +166,19 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 		handleMenuClick();
 		getRole(role.roleId);
 	};
+
+	const findModuleCheck = (roles:any, moduleId:any, permission:any) => {
+		console.log(roles, permission, moduleId);
+		let isTrue = roles.permissions.filter((role: any) => role.moduleId === moduleId).length;
+		if(isTrue === 0 ){
+			return false;
+		}else if(isTrue < permission.permissions.length){
+			return true;
+			//'partial'
+		} else if (permission.permissions.length === isTrue) {
+			return true;
+		}
+	}
 
 	return (
 		<Fragment>
