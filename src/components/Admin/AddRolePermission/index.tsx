@@ -110,11 +110,24 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 		});
 	};
 
-	const handleModulePermissionChange = (e: any, role: any, moduleId: any, permission: any) => {
+	const handleModulePermissionChange = (e: any, roleId: any, permission: any) => {
 		e.preventDefault();
 		e.stopPropagation();
+		const { checked } = e.target;
+		let permissionObj = permission.permissions.map((permission:any) => {
+			return {
+				roleId: roleId,
+				isActive: checked,
+				permissionId: permission.permissionId,
+			}
+		})
+		const response = props.updatePermission({ assignRolePermissions: permissionObj });
+		response.then((res: any) => {
+			fetchRolePermission();
+			showApiMsgs(t('roleUpdatedMsg'), 'success');
+		});
 	};
-	
+
 	const changePermission = (e: any, role: any, permission: any, roleIndex: number, checkStatus: boolean) => {
 		const { name, checked } = e.target;
 		let allRoles = [...rolesList];
@@ -124,12 +137,11 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 		updatePermission([permission], role.roleId, checked);
 	};
 
-	const checkModuleSelection = (roles:any, moduleId:any, permission:any) => {
-		console.log(roles, permission, moduleId);
+	const checkModuleSelection = (roles: any, moduleId: any, permission: any) => {
 		let isTrue = roles.permissions.filter((role: any) => role.moduleId === moduleId).length;
-		if(isTrue === 0 ){
+		if (isTrue === 0) {
 			return false;
-		}else if(isTrue < permission.permissions.length){
+		} else if (isTrue < permission.permissions.length) {
 			return null;
 			//'partial'
 		} else if (permission.permissions.length === isTrue) {
@@ -167,18 +179,17 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 		getRole(role.roleId);
 	};
 
-	const findModuleCheck = (roles:any, moduleId:any, permission:any) => {
-		console.log(roles, permission, moduleId);
+	const findModuleCheck = (roles: any, moduleId: any, permission: any) => {
 		let isTrue = roles.permissions.filter((role: any) => role.moduleId === moduleId).length;
-		if(isTrue === 0 ){
+		if (isTrue === 0) {
 			return false;
-		}else if(isTrue < permission.permissions.length){
+		} else if (isTrue < permission.permissions.length) {
 			return true;
 			//'partial'
 		} else if (permission.permissions.length === isTrue) {
 			return true;
 		}
-	}
+	};
 
 	return (
 		<Fragment>

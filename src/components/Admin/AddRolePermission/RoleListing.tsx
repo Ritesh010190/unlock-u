@@ -106,7 +106,7 @@ export const RoleListing: React.FC<any> = (props) => {
 														// name={`module-${permission.moduleId}-${roles.roleId}`}
 														indeterminate={checkModuleSelection(roles, permission.moduleId, permission) === null}
 														checked={checkModuleSelection(roles, permission.moduleId, permission)}
-														onChange={(e) => handleModulePermissionChange(e, roles, permission.moduleId, permission)}
+														onChange={(e) => handleModulePermissionChange(e, roles.roleId, permission)}
 													/>
 												</Box>
 											</TableCell>
