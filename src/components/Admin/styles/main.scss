@@ -240,8 +240,23 @@ body.admin-body-class {
 	display: flex;
 }
 
-.admin-user-tab,
+.admin-user-tab {
+	.user-listing-head,
+	.navbar,
+	.wrapper-container {
+		padding-left: 60px !important;
+		padding-right: 60px !important;
+	}
+}
 .admin-org-tab {
-	padding-left: 20px;
-	padding-right: 20px;
+	.organization-wrapper {
+		.navbar {
+			padding-left: 60px !important;
+			padding-right: 60px !important;
+		}
+		.rd3t-tree-container.rd3t-grabbable {
+			padding-left: 20px !important;
+			padding-right: 20px !important;
+		}
+	}
 }
