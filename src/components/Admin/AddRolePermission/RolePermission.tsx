@@ -352,14 +352,14 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 
 	const handleAddUserDelete = (event: React.ChangeEvent<HTMLInputElement>, index: number) => {
 		const allSelectedEmployee = [...selectedUserList];
-        const originalListCopy = [...originalList];
-        allSelectedEmployee.splice(index, 1);
-        let removeSelectedRecords = originalListCopy.filter((x: any) => {
-            return !allSelectedEmployee.some((t: any) => t.value === x.value);
-        });
-        setUserList(removeSelectedRecords);
-        setSelectedUserList(allSelectedEmployee);
-	}
+		const originalListCopy = [...originalList];
+		allSelectedEmployee.splice(index, 1);
+		let removeSelectedRecords = originalListCopy.filter((x: any) => {
+			return !allSelectedEmployee.some((t: any) => t.value === x.value);
+		});
+		setUserList(removeSelectedRecords);
+		setSelectedUserList(allSelectedEmployee);
+	};
 
 	/**
 	 * Handle user delete
