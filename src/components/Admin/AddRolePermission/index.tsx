@@ -104,7 +104,10 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 			};
 		});
 
-		props.updatePermission({ assignRolePermissions: data });
+		const response = props.updatePermission({ assignRolePermissions: data });
+		response.then((res: any) => {
+			fetchRolePermission();
+		});
 	};
 	const handleModulePermissionChange = (e: any, permissionIndex: any, roleIndex: any, roleId: any) => {
 		e.preventDefault();
@@ -139,7 +142,7 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 	const findPermission = (roles: any, permissionid: any) => {
 		if (roles.permissions.length) {
 			let isTrue = roles.permissions.find((role: any) => role.permissionId === permissionid);
-			return isTrue !== null ? true : false;
+			return isTrue !== undefined ? true : false;
 		}
 		return false;
 	};
