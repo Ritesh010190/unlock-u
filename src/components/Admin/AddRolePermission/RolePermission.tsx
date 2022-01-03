@@ -32,6 +32,7 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		roleName: '',
 		roleDescription: '',
 		isActive: true,
+		isEditable: true,
 	});
 	const [addAnother, setAddAnother] = useState<boolean>(false);
 	const [openUserDrawer, setOpenUserDrawer] = useState<boolean>(false);
@@ -39,8 +40,8 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	const [userList, setUserList] = useState<any>([]);
 	const [employeeList, setEmployeeList] = useState<any>([]);
 	const [selectedUserList, setSelectedUserList] = useState<any>([]);
-	const [assignedUser, setAssignedUser] = useState<any>([]);
 	const [originalList, setOriginalList] = useState<any>([]);
+	const [assignedUser, setAssignedUser] = useState<any>([]);
 	const [assignedUsersCopy, setAssignedUsersCopy] = useState<any>([]);
 	const { t } = useTranslation();
 	const [modalOpen, setModalOpen] = useState(false);
@@ -349,6 +350,17 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		setEmployeeList(selectedOptions);
 	};
 
+	const handleAddUserDelete = (event: React.ChangeEvent<HTMLInputElement>, index: number) => {
+		const allSelectedEmployee = [...selectedUserList];
+        const originalListCopy = [...originalList];
+        allSelectedEmployee.splice(index, 1);
+        let removeSelectedRecords = originalListCopy.filter((x: any) => {
+            return !allSelectedEmployee.some((t: any) => t.value === x.value);
+        });
+        setUserList(removeSelectedRecords);
+        setSelectedUserList(allSelectedEmployee);
+	}
+
 	/**
 	 * Handle user delete
 	 * @param event HTML Event
@@ -503,7 +515,7 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 							handleAddUserNextClick={handleAddUserNextClick}
 							selectedUserList={selectedUserList}
 							employeeList={employeeList}
-							handleDeleteUser={handleDeleteUser}
+							handleAddUserDelete={handleAddUserDelete}
 							handleSortData={handleSortData}
 							sortOrder={sortOrder}
 							customFilter={customFilter}

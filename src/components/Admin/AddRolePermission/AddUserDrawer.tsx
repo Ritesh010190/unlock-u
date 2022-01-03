@@ -14,7 +14,7 @@ const AddUserDrawer: React.FC<any> = (props) => {
 		userList,
 		t,
 		selectedUserList,
-		handleDeleteUser,
+		handleAddUserDelete,
 		handleSortData,
 		onSelectEmployee,
 		customFilter,
@@ -122,7 +122,7 @@ const AddUserDrawer: React.FC<any> = (props) => {
 												<OKRButton
 													icon={<CrossIcon />}
 													className={'btn-cross'}
-													handleClick={(e) => handleDeleteUser(e, index)}
+													handleClick={(e) => handleAddUserDelete(e, index)}
 												/>
 											</ListItem>
 										</List>
