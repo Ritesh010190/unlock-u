@@ -188,9 +188,7 @@ export const RoleListing: React.FC<any> = (props) => {
 																	<Box className='cell-wrap'>
 																		<Checkbox
 																			checkedIcon={<CheckedIcon />}
-																			icon={<UnCheckedIcon />}
-																			// indeterminateIcon={<PartialCheckedIcon />}
-																			// disabled={role.isEditable}
+																			icon={<PartialCheckedIcon />}
 																			checked={findPermission(role, subPermission.permissionId)}
 																			name={`${subPermissionIndex.permissionId}-${role.roleId}`}
 																			onChange={(e) =>
@@ -203,7 +201,7 @@ export const RoleListing: React.FC<any> = (props) => {
 																				)
 																			}
 																			className={
-																				findPermission(role, subPermission.permissionId) ? 'checked' : 'notChecked'
+																				findPermission(role, subPermission.permissionId) ? 'checked' : 'not-checked'
 																			}
 																		/>
 																	</Box>
