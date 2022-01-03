@@ -397,7 +397,13 @@
 	}
 }
 /**role inline editing css start here**/
-
+#role-card-1 {
+	.MuiFormControl-root.role-title-text-field {
+		.MuiInput-root {
+			padding-left: 14px;
+		}
+	}
+}
 .MuiFormControl-root.role-title-text-field {
 	position: absolute;
 	top: 14px;
@@ -410,7 +416,7 @@
 		border: 1.4px solid $otherColor17Light1;
 		background: #e5e5e5;
 		@include border-radius(6px);
-		padding: 0 13px;
+		padding: 0 13px 0 12.5px;
 		&:before,
 		&:after {
 			display: none;
@@ -441,8 +447,3 @@
 		}
 	}
 }
-
-// .roles-listing table .MuiTableHead-root .MuiTableCell-head.activerole .cell-wrap,
-// .activerole .cell-wrap {
-// 	background: $otherColor10 !important;
-// }
