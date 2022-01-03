@@ -152,6 +152,9 @@ export const RoleListing: React.FC<any> = (props) => {
 													}}
 												>
 													<Checkbox
+														checkedIcon={<CheckedIcon />}
+														icon={<PartialCheckedIcon />}
+														indeterminateIcon={<UnCheckedIcon />}
 														aria-label='Permission Checkbox'
 														key={permission.moduleId}
 														className={findModuleClass(roles, permission.moduleId)}
