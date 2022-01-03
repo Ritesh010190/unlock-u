@@ -51,12 +51,6 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 						</Box>
 
 						<Fragment>
-							<Box className='userCount'>
-								<Typography variant='subtitle2'>
-									{assignedUser.length} {t('users')}
-								</Typography>
-							</Box>
-
 							<Box className='users-list-head'>
 								<List component='ul' disablePadding>
 									<ListItem className='user-col1'>
