@@ -75,3 +75,33 @@ export const ErrorIcon = () => (
 		/>
 	</svg>
 );
+export const CheckedIcon = () => (
+	<svg width='16' height='16' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'>
+		<path
+			fill-rule='evenodd'
+			clip-rule='evenodd'
+			d='M4 0C1.79086 0 0 1.79086 0 4V12C0 14.2091 1.79086 16 4 16H12C14.2091 16 16 14.2091 16 12V4C16 1.79086 14.2091 0 12 0H4ZM3.1571 8.35628L6.6437 11.8429C6.85317 12.0524 7.1928 12.0524 7.40229 11.8429L13.5709 5.67428C13.7804 5.46479 13.7804 5.12516 13.5709 4.91569L12.8123 4.1571C12.6029 3.94763 12.2632 3.94763 12.0537 4.1571L7.023 9.18782L4.67426 6.8391C4.46479 6.62961 4.12514 6.62961 3.91567 6.8391L3.1571 7.59769C2.94763 7.80718 2.94763 8.14681 3.1571 8.35628Z'
+			fill='#39A3FA'
+		></path>
+	</svg>
+);
+export const UnCheckedIcon = () => (
+	<svg width='16' height='16' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'>
+		<path
+			fill-rule='evenodd'
+			clip-rule='evenodd'
+			d='M4 0C1.79086 0 0 1.79086 0 4V12C0 14.2091 1.79086 16 4 16H12C14.2091 16 16 14.2091 16 12V4C16 1.79086 14.2091 0 12 0H4ZM3 8.5C3 9.05228 3.44772 9.5 4 9.5H12C12.5523 9.5 13 9.05229 13 8.5V7.5C13 6.94772 12.5523 6.5 12 6.5H4C3.44772 6.5 3 6.94772 3 7.5V8.5Z'
+			fill='#39A3FA'
+		></path>
+	</svg>
+);
+export const PartialCheckedIcon = () => (
+	<svg width='16' height='16' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'>
+		<path
+			fill-rule='evenodd'
+			clip-rule='evenodd'
+			d='M4 0C1.79086 0 0 1.79086 0 4V12C0 14.2091 1.79086 16 4 16H12C14.2091 16 16 14.2091 16 12V4C16 1.79086 14.2091 0 12 0H4ZM3 8.5C3 9.05228 3.44772 9.5 4 9.5H12C12.5523 9.5 13 9.05229 13 8.5V7.5C13 6.94772 12.5523 6.5 12 6.5H4C3.44772 6.5 3 6.94772 3 7.5V8.5Z'
+			fill='#39A3FA'
+		></path>
+	</svg>
+);
