@@ -169,28 +169,36 @@ export const RoleListing: React.FC<any> = (props) => {
 														<TableRow key={`subPermission${subPermission.permissionId}`}>
 															<TableCell>
 																<Box className='cell-wrap'>
-																	<Checkbox
-																		checkedIcon={<CheckedIcon />}
-																		icon={<UnCheckedIcon />}
-																		indeterminateIcon={<PartialCheckedIcon />}
-																		// disabled={role.isEditable}
-																		checked={findPermission(role, subPermission.permissionId)}
-																		name={`${subPermissionIndex.permissionId}-${role.roleId}`}
-																		onChange={(e) =>
-																			changePermission(
-																				e,
-																				role,
-																				subPermission,
-																				index,
-																				findPermission(role, subPermission.permissionId)
-																			)
-																		}
-																		className={
-																			findPermission(role, subPermission.permissionId) ? 'checked' : 'notChecked'
-																		}
-																	/>
+																	<Typography variant='body1'>{subPermission.permissionName}</Typography>
 																</Box>
 															</TableCell>
+
+															{rolesList.map((role: any, index: any) => (
+																<TableCell align='center' key={index}>
+																	<Box className='cell-wrap'>
+																		<Checkbox
+																			checkedIcon={<CheckedIcon />}
+																			icon={<UnCheckedIcon />}
+																			indeterminateIcon={<PartialCheckedIcon />}
+																			// disabled={role.isEditable}
+																			checked={findPermission(role, subPermission.permissionId)}
+																			name={`${subPermissionIndex.permissionId}-${role.roleId}`}
+																			onChange={(e) =>
+																				changePermission(
+																					e,
+																					role,
+																					subPermission,
+																					index,
+																					findPermission(role, subPermission.permissionId)
+																				)
+																			}
+																			className={
+																				findPermission(role, subPermission.permissionId) ? 'checked' : 'notChecked'
+																			}
+																		/>
+																	</Box>
+																</TableCell>
+															))}
 														</TableRow>
 													))}
 											</Collapse>
