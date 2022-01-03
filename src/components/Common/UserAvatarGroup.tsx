@@ -5,6 +5,8 @@ import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../con
 import { OKRButton } from './OKRButton';
 import { AvatarGroup } from '@material-ui/lab';
 import { ContributorsListPopover } from './ContributorsListPopover';
+import { checkPermission } from '../../config/rolePermission';
+import { assignOkr } from '../Admin/AdminConstant';
 
 interface ContributorDetailsProps {
 	employeeId: String | Number;
@@ -49,6 +51,7 @@ interface UserAvatarGroupProps {
 	showTarget?: any;
 	popoverNoModifiers?: any;
 	actionLevel?: any;
+	getPermissionResult?: any;
 }
 
 export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
@@ -81,6 +84,7 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 		showTarget,
 		popoverNoModifiers,
 		actionLevel,
+		getPermissionResult,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -231,7 +235,7 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 					/>
 				)}
 			</Box>
-			{isButtonVisible && !currentUser ? (
+			{checkPermission(getPermissionResult?.employeePermissions, assignOkr) && isButtonVisible && !currentUser ? (
 				<OKRButton
 					className='add-btn2'
 					icon={<AddIconSvg />}
