@@ -96,7 +96,7 @@ export const RoleCard: React.FC<any> = (props) => {
 									</ListItemAvatar>
 									<ListItemText primary={t('addManageUsers')} />
 								</ListItem>
-								<ListItem>
+								{/* <ListItem>
 									<ListItemAvatar>
 										<CloneIcon />
 									</ListItemAvatar>
@@ -107,7 +107,7 @@ export const RoleCard: React.FC<any> = (props) => {
 										<DeleteIcon />
 									</ListItemAvatar>
 									<ListItemText primary={t('delete')} />
-								</ListItem>
+								</ListItem> */}
 							</>
 						}
 					></PopperMenu>
