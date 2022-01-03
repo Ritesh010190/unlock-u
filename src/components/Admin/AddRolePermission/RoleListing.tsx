@@ -65,6 +65,7 @@ export const RoleListing: React.FC<any> = (props) => {
 		changePermission,
 		handleModulePermissionChange,
 		activeRoleId,
+		checkModuleSelection,
 	} = props;
 	const styles = useStyles();
 	const { t } = useTranslation();
@@ -143,15 +144,24 @@ export const RoleListing: React.FC<any> = (props) => {
 												key={`module-${permission.moduleId}-${roles.roleId}`}
 												className={`${roles.roleId === activeRoleId ? 'activerole' : ''}`}
 											>
-												<Box className='cell-wrap'>
+												<Box
+													className='cell-wrap'
+													onClick={(e) => {
+														e.preventDefault();
+														e.stopPropagation();
+													}}
+												>
 													<Checkbox
+														checkedIcon={<CheckedIcon />}
+														icon={<PartialCheckedIcon />}
+														indeterminateIcon={<UnCheckedIcon />}
 														aria-label='Permission Checkbox'
 														key={permission.moduleId}
 														className={findModuleClass(roles, permission.moduleId)}
-														checked={roles[`module-${permission.moduleId}-${roles.roleId}`]}
-														name={`module-${permission.moduleId}-${roles.roleId}`}
-														// indeterminate={checkModuleSelection(roles, list)}
-														onChange={(e) => handleModulePermissionChange(e, permissionIndex, roleIndex, roles.roleId)}
+														// name={`module-${permission.moduleId}-${roles.roleId}`}
+														indeterminate={checkModuleSelection(roles, permission.moduleId, permission) === null}
+														checked={checkModuleSelection(roles, permission.moduleId, permission)}
+														onChange={(e) => handleModulePermissionChange(e, roles.roleId, permission)}
 													/>
 												</Box>
 											</TableCell>
@@ -178,9 +188,7 @@ export const RoleListing: React.FC<any> = (props) => {
 																	<Box className='cell-wrap'>
 																		<Checkbox
 																			checkedIcon={<CheckedIcon />}
-																			icon={<UnCheckedIcon />}
-																			indeterminateIcon={<PartialCheckedIcon />}
-																			// disabled={role.isEditable}
+																			icon={<PartialCheckedIcon />}
 																			checked={findPermission(role, subPermission.permissionId)}
 																			name={`${subPermissionIndex.permissionId}-${role.roleId}`}
 																			onChange={(e) =>
@@ -193,7 +201,7 @@ export const RoleListing: React.FC<any> = (props) => {
 																				)
 																			}
 																			className={
-																				findPermission(role, subPermission.permissionId) ? 'checked' : 'notChecked'
+																				findPermission(role, subPermission.permissionId) ? 'checked' : 'not-checked'
 																			}
 																		/>
 																	</Box>

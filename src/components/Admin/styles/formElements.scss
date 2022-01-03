@@ -134,6 +134,14 @@ body.admin-body-class {
 					fill: $primaryColor1;
 				}
 			}
+			&.MuiCheckbox-indeterminate,
+			&.not-checked{
+				svg{
+					path{
+						fill: $whiteColor;
+					}
+				}
+			}
 		}
 	}
 }
