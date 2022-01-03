@@ -24,6 +24,7 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		isEditRole,
 		currentRoleStatus,
 		updateRole,
+		updateRoleResponse,
 	} = props;
 
 	const [loader, setLoader] = useState(false);
@@ -31,6 +32,7 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		roleName: '',
 		roleDescription: '',
 		isActive: true,
+		isEditable: true,
 	});
 	const [addAnother, setAddAnother] = useState<boolean>(false);
 	const [openUserDrawer, setOpenUserDrawer] = useState<boolean>(false);
@@ -38,8 +40,8 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	const [userList, setUserList] = useState<any>([]);
 	const [employeeList, setEmployeeList] = useState<any>([]);
 	const [selectedUserList, setSelectedUserList] = useState<any>([]);
-	const [assignedUser, setAssignedUser] = useState<any>([]);
 	const [originalList, setOriginalList] = useState<any>([]);
+	const [assignedUser, setAssignedUser] = useState<any>([]);
 	const [assignedUsersCopy, setAssignedUsersCopy] = useState<any>([]);
 	const { t } = useTranslation();
 	const [modalOpen, setModalOpen] = useState(false);
@@ -87,10 +89,12 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 			setRoleData(currentRole);
 			let updateList = [];
 
-			updateList = currentRole.getAssignUsers.length > 0 ?
-				currentRole.getAssignUsers.map((item: any) => {
-					return { ...item, alreadyAssigned: true };
-				}) : [];
+			updateList =
+				currentRole.getAssignUsers.length > 0
+					? currentRole.getAssignUsers.map((item: any) => {
+							return { ...item, alreadyAssigned: true };
+					  })
+					: [];
 			setAssignedUser(updateList);
 			setAssignedUsersCopy(updateList);
 		}
@@ -173,6 +177,9 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 			showApiMsgs(t('roleUpdatedMsg'), 'success');
 			handleMenuClick();
 			fetchRolePermission();
+		} else if (props.updatedRoleStatus === 'failed') {
+			setLoader(false);
+			showApiMsgs(updateRoleResponse.roleName, 'error');
 		}
 	}, [props.updatedRoleStatus]);
 
@@ -189,7 +196,7 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 			setFormError({});
 			setLoader(false);
 			showApiMsgs(response?.data?.messageList?.messageSuccess, 'success');
-			fetchRolePermission();
+			fetchRolePermission(response?.data?.entity?.roleId);
 			resetForm();
 			if (!addAnother) {
 				handleMenuClick();
@@ -341,6 +348,17 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	const onSelectEmployee = (selectedOptions: any, actionMeta: any) => {
 		setUserFormEdited(true);
 		setEmployeeList(selectedOptions);
+	};
+
+	const handleAddUserDelete = (event: React.ChangeEvent<HTMLInputElement>, index: number) => {
+		const allSelectedEmployee = [...selectedUserList];
+		const originalListCopy = [...originalList];
+		allSelectedEmployee.splice(index, 1);
+		let removeSelectedRecords = originalListCopy.filter((x: any) => {
+			return !allSelectedEmployee.some((t: any) => t.value === x.value);
+		});
+		setUserList(removeSelectedRecords);
+		setSelectedUserList(allSelectedEmployee);
 	};
 
 	/**
@@ -497,7 +515,7 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 							handleAddUserNextClick={handleAddUserNextClick}
 							selectedUserList={selectedUserList}
 							employeeList={employeeList}
-							handleDeleteUser={handleDeleteUser}
+							handleAddUserDelete={handleAddUserDelete}
 							handleSortData={handleSortData}
 							sortOrder={sortOrder}
 							customFilter={customFilter}
