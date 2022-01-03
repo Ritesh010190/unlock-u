@@ -14,6 +14,7 @@ import {
 	updateRoleAPI,
 	getRoleByIdAPI,
 	updateRoleNameAPI,
+	updatePermissionAPI,
 } from '../services/RolesService';
 import { showLoader } from './common';
 
@@ -347,5 +348,11 @@ export const updateRoleName = (data) => {
 			.catch((err) => {
 				dispatch(updateRoleNameFailed(err));
 			});
+	};
+};
+
+export const updatePermission = (data) => {
+	return () => {
+		return updatePermissionAPI(data);
 	};
 };
