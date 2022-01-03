@@ -67,9 +67,7 @@ export const RoleListing: React.FC<any> = (props) => {
 										<TableCell>
 											<Box className='cell-wrap'>
 												<Typography variant='body1'>{permission.moduleName}</Typography>
-												<Typography variant='subtitle2' className='subtitle3'>
-													{permission.description}
-												</Typography>
+												<Typography variant='subtitle2'>{permission.description}</Typography>
 												<Box className={'rotate-arrow'}>
 													<RightArrowIcon />
 												</Box>
