@@ -37,7 +37,7 @@ export const RoleCard: React.FC<any> = (props) => {
 				<Box className='role-head-left'>
 					<Box className='role-title'>
 						<Typography variant='h3' className='extra-bold-font'>
-							{roleDetail.roleName}
+							{roleDetail.roleName.substring(0, Enums.MAX_LENGTH_ROLE_NAME)}
 							<Tooltip title={`${t('clickEditText')}`} placement='top-end' arrow>
 								<TextField
 									placeholder=''
