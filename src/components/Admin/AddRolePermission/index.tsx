@@ -2,7 +2,6 @@
 import React, { Fragment, useState, useEffect } from 'react';
 import { Box, Typography } from '@material-ui/core';
 import _ from 'lodash';
-import { getLocalStorageItem } from '../../../services/StorageService';
 import { useTranslation } from 'react-i18next';
 import RolesAndPermisson from './RolePermission';
 import { RoleListing } from './RoleListing';
@@ -11,7 +10,6 @@ import { useSnackbar } from 'notistack';
 export const RolesPermissionList: React.FC<any> = (props) => {
 	const { tabSelected, openRolePermissionDrawer, handleMenuClick, permissions, getPermissions, getRole } = props;
 	const { t } = useTranslation();
-	const loginUser = JSON.parse(getLocalStorageItem('userDetail') || '');
 	const [rolesList, setRolesList] = React.useState<any>({});
 	const [allPermissions, setAllPermission] = useState<any>([]);
 	const [manageUsers, setManageUsers] = useState<boolean>(false);
@@ -97,27 +95,38 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 		});
 	};
 
-	const handlePermissionChange = (roles: any, list: any, permissionIndex: any, roleIndex: any) => {
+	const updatePermission = (permissions: any, roleId: any, checked: any) => {
+		const data = permissions.map((item: any) => {
+			return {
+				roleId: roleId,
+				permissionId: item.permissionId,
+				isActive: checked,
+			};
+		});
+
+		const response = props.updatePermission({ assignRolePermissions: data });
+		response.then((res: any) => {
+			fetchRolePermission();
+		});
+	};
+	const handleModulePermissionChange = (e: any, permissionIndex: any, roleIndex: any, roleId: any) => {
+		e.preventDefault();
+		e.stopPropagation();
+		const { name, checked } = e.target;
 		let allRoles = [...rolesList];
 		let items = [...allPermissions];
+		allRoles[roleIndex][name] = checked;
+		setRolesList(allRoles);
 
-		let moduleId = items[permissionIndex].moduleId; //permission module id
-		items[permissionIndex].permissions.map((item: any) => (item.isActive = false));
+		updatePermission(items[permissionIndex].permissions, roleId, checked);
+	};
+	const changePermission = (e: any, role: any, permission: any, roleIndex: number, checkStatus: boolean) => {
+		const { name, checked } = e.target;
+		let allRoles = [...rolesList];
+		allRoles[roleIndex][name] = checked;
+		setRolesList(allRoles);
 
-		let updateRoles = allRoles.map((role) => {
-			role.length &&
-				role.permissions.map((item: any) => {
-					if (item.moduleId === moduleId) {
-						return {
-							...item,
-							isActive: false,
-						};
-					}
-					return item;
-				});
-		});
-		setRolesList(updateRoles);
-		setAllPermission(items);
+		updatePermission([permission], role.roleId, checked);
 	};
 
 	const checkModuleSelection = (permissions: any, rolesList: any) => {
@@ -133,16 +142,9 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 	const findPermission = (roles: any, permissionid: any) => {
 		if (roles.permissions.length) {
 			let isTrue = roles.permissions.find((role: any) => role.permissionId === permissionid);
-			return isTrue !== null ? true : false;
+			return isTrue !== undefined ? true : false;
 		}
 		return false;
-	};
-
-	const changePermission = (e: any, role: any, permission: any, roleIndex: number, checkStatus: boolean) => {
-		const { name, checked } = e.target;
-		let allRoles = [...rolesList];
-		allRoles[roleIndex][name] = checked;
-		setRolesList(allRoles);
 	};
 
 	/**
@@ -182,6 +184,7 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 					handleEditRole={handleEditRole}
 					handleManageUsersTab={handleManageUsersTab}
 					changePermission={changePermission}
+					handleModulePermissionChange={handleModulePermissionChange}
 					activeRoleId={activeRoleId}
 				/>
 			</Box>
