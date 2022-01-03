@@ -104,7 +104,10 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 			};
 		});
 
-		props.updatePermission({ assignRolePermissions: data });
+		const response = props.updatePermission({ assignRolePermissions: data });
+		response.then((res:any) => {
+			fetchRolePermission();
+		});
 	};
 	const handleModulePermissionChange = (e: any, permissionIndex: any, roleIndex: any, roleId: any) => {
 		e.preventDefault();
@@ -144,13 +147,6 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 		return false;
 	};
 
-	// const changePermission = (e: any, role: any, permission: any, roleIndex: number, checkStatus: boolean) => {
-	// 	const { name, checked } = e.target;
-	// 	let allRoles = [...rolesList];
-	// 	allRoles[roleIndex][name] = checked;
-	// 	setRolesList(allRoles);
-	// };
-
 	/**
 	 * Handle edit click
 	 */
@@ -188,8 +184,8 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 					handleEditRole={handleEditRole}
 					handleManageUsersTab={handleManageUsersTab}
 					changePermission={changePermission}
-					activeRoleId={activeRoleId}
 					handleModulePermissionChange={handleModulePermissionChange}
+					activeRoleId={activeRoleId}
 				/>
 			</Box>
 			{openRolePermissionDrawer && (

@@ -25,7 +25,6 @@ export const RoleListing: React.FC<any> = (props) => {
 		setOpen({ permissionOpen: id === open.id ? !open.permissionOpen : true, id: id });
 	};
 	const { t } = useTranslation();
-
 	const findModuleClass = (roles: any, moduleId: any) => {
 		const modulePermission =
 			roles && roles.permissions && roles.permissions.filter((item: any) => item.moduleId === moduleId);
@@ -38,6 +37,7 @@ export const RoleListing: React.FC<any> = (props) => {
 
 		return `notChecked`;
 	};
+
 	return (
 		<Fragment>
 			{permissions.length > 0 && rolesList && rolesList.length > 0 && (
@@ -91,7 +91,7 @@ export const RoleListing: React.FC<any> = (props) => {
 										{rolesList.map((roles: any, roleIndex: any) => (
 											<TableCell key={roleIndex} className={`${roles.roleId === activeRoleId ? 'activerole' : ''}`}>
 												<Box className='cell-wrap'>
-													<Checkbox
+													{/* <Checkbox
 														aria-label='Permission Checkbox'
 														key={permission.moduleId}
 														className={findModuleClass(roles, permission.moduleId)}
@@ -99,7 +99,7 @@ export const RoleListing: React.FC<any> = (props) => {
 														name={`module-${permission.moduleId}-${roles.roleId}`}
 														// indeterminate={checkModuleSelection(roles, list)}
 														onChange={(e) => handleModulePermissionChange(e, permissionIndex, roleIndex, roles.roleId)}
-													/>
+													/> */}
 												</Box>
 											</TableCell>
 										))}
@@ -125,9 +125,7 @@ export const RoleListing: React.FC<any> = (props) => {
 																		<Box className='cell-wrap'>
 																			<Checkbox
 																				// disabled={role.isEditable}
-																				checked={
-																					findPermission(role, subPermission.permissionId) || role.permissionChanged
-																				}
+																				checked={findPermission(role, subPermission.permissionId)}
 																				name={`${subPermissionIndex.permissionId}-${role.roleId}`}
 																				onChange={(e) =>
 																					changePermission(
