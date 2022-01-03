@@ -143,7 +143,13 @@ export const RoleListing: React.FC<any> = (props) => {
 												key={`module-${permission.moduleId}-${roles.roleId}`}
 												className={`${roles.roleId === activeRoleId ? 'activerole' : ''}`}
 											>
-												<Box className='cell-wrap'>
+												<Box
+													className='cell-wrap'
+													onClick={(e) => {
+														e.preventDefault();
+														e.stopPropagation();
+													}}
+												>
 													<Checkbox
 														aria-label='Permission Checkbox'
 														key={permission.moduleId}
