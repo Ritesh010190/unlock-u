@@ -141,7 +141,6 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 
 	const findPermission = (roles: any, permissionid: any) => {
 		if (roles.permissions.length) {
-			debugger;
 			let isTrue = roles.permissions.find((role: any) => role.permissionId === permissionid);
 			return isTrue !== undefined ? true : false;
 		}
