@@ -17,7 +17,14 @@ import { RoleCard } from './RoleCard';
 import { RightArrowIcon } from '../svg/CommonSvgIcon';
 import { useTranslation } from 'react-i18next';
 export const RoleListing: React.FC<any> = (props) => {
-	const { permissions, rolesList, findPermission, changePermission, handleModulePermissionChange, activeRoleId } = props;
+	const {
+		permissions,
+		rolesList,
+		findPermission,
+		changePermission,
+		handleModulePermissionChange,
+		activeRoleId,
+	} = props;
 	const [open, setOpen] = React.useState({ permissionOpen: false, id: 0 });
 	const handleTableRowClick = (e: any, id: any) => {
 		e.preventDefault();

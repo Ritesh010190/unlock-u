@@ -105,7 +105,7 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 		});
 
 		const response = props.updatePermission({ assignRolePermissions: data });
-		response.then((res:any) => {
+		response.then((res: any) => {
 			fetchRolePermission();
 		});
 	};
