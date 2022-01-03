@@ -65,6 +65,7 @@ export const RoleListing: React.FC<any> = (props) => {
 		changePermission,
 		handleModulePermissionChange,
 		activeRoleId,
+		checkModuleSelection,
 	} = props;
 	const styles = useStyles();
 	const { t } = useTranslation();
@@ -154,10 +155,10 @@ export const RoleListing: React.FC<any> = (props) => {
 														aria-label='Permission Checkbox'
 														key={permission.moduleId}
 														className={findModuleClass(roles, permission.moduleId)}
-														checked={roles[`module-${permission.moduleId}-${roles.roleId}`]}
-														name={`module-${permission.moduleId}-${roles.roleId}`}
-														// indeterminate={checkModuleSelection(roles, list)}
-														onChange={(e) => handleModulePermissionChange(e, permissionIndex, roleIndex, roles.roleId)}
+														// name={`module-${permission.moduleId}-${roles.roleId}`}
+														indeterminate={checkModuleSelection(roles, permission.moduleId, permission) === null}
+														checked={checkModuleSelection(roles, permission.moduleId, permission)}
+														onChange={(e) => handleModulePermissionChange(e, roles.roleId, permission)}
 													/>
 												</Box>
 											</TableCell>
@@ -185,7 +186,7 @@ export const RoleListing: React.FC<any> = (props) => {
 																		<Checkbox
 																			checkedIcon={<CheckedIcon />}
 																			icon={<UnCheckedIcon />}
-																			indeterminateIcon={<PartialCheckedIcon />}
+																			// indeterminateIcon={<PartialCheckedIcon />}
 																			// disabled={role.isEditable}
 																			checked={findPermission(role, subPermission.permissionId)}
 																			name={`${subPermissionIndex.permissionId}-${role.roleId}`}
