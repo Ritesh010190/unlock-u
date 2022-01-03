@@ -86,7 +86,7 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 								{assignedUser.map((item: any, index: number) => (
 									<Fragment>
 										{!item.isRemoved && (
-											<Box className='users-list-row' key={index}>
+											<Box className='users-list-row' key={`selectedUser${item.employeeId}`}>
 												<List component='ul' disablePadding>
 													<ListItem className='user-col1'>
 														<Avatar

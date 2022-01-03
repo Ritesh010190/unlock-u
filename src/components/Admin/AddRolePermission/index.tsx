@@ -1,7 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { Fragment, useState, useEffect } from 'react';
 import { Box, Typography } from '@material-ui/core';
-import _ from 'lodash';
 import { useTranslation } from 'react-i18next';
 import RolesAndPermisson from './RolePermission';
 import { RoleListing } from './RoleListing';
@@ -139,9 +138,9 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 		return isAllChecked;
 	};
 
-	const findPermission = (roles: any, permissionid: any) => {
+	const findPermission = (roles: any, permissionId: any) => {
 		if (roles.permissions.length) {
-			let isTrue = roles.permissions.find((role: any) => role.permissionId === permissionid);
+			let isTrue = roles.permissions.find((role: any) => role.permissionId === permissionId);
 			return isTrue !== undefined ? true : false;
 		}
 		return false;
@@ -150,7 +149,6 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 	/**
 	 * Handle edit click
 	 */
-
 	const handleEditRole = (role: any) => {
 		setManageUsers(false);
 		handleMenuClick();

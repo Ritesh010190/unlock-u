@@ -34,7 +34,6 @@ const AddUserDrawer: React.FC<any> = (props) => {
 			</Tabs>
 			{loader && <LinearLoader data={userList.length > 0} />}
 			<Box className='drawer-tabs-panel'>
-				{/* <InformationMessage {...props} messageText={t('adduserInfoText')} /> */}
 				<Box className='users-select-fields'>
 					<FormControl variant='outlined'>
 						<MultiSelect
@@ -98,7 +97,7 @@ const AddUserDrawer: React.FC<any> = (props) => {
 						<Box className='users-list-content'>
 							{selectedUserList.length > 0 &&
 								selectedUserList.map((item: any, index: number) => (
-									<Box className='users-list-row' key={index}>
+									<Box className='users-list-row' key={`selectedUser${item.employeeId}`}>
 										<List component='ul' disablePadding>
 											<ListItem className='user-col1'>
 												<Avatar
