@@ -17,6 +17,7 @@ import { RoleCard } from './RoleCard';
 import { RightArrowIcon } from '../svg/CommonSvgIcon';
 import { useTranslation } from 'react-i18next';
 import { makeStyles } from '@material-ui/core/styles';
+import { CheckedIcon, PartialCheckedIcon, UnCheckedIcon } from '../svg/formElementIcons';
 
 const useStyles = makeStyles(() => ({
 	root: {
@@ -73,7 +74,6 @@ export const RoleListing: React.FC<any> = (props) => {
 		e.stopPropagation();
 		setOpen({ permissionOpen: id === open.id ? !open.permissionOpen : true, id: id });
 	};
-
 	const findModuleClass = (roles: any, moduleId: any) => {
 		const modulePermission =
 			roles && roles.permissions && roles.permissions.filter((item: any) => item.moduleId === moduleId);
@@ -132,9 +132,7 @@ export const RoleListing: React.FC<any> = (props) => {
 										<TableCell>
 											<Box className='cell-wrap'>
 												<Typography variant='body1'>{permission.moduleName}</Typography>
-												<Typography variant='subtitle2' className='subtitle3'>
-													{permission.description}
-												</Typography>
+												<Typography variant='subtitle2'>{permission.description}</Typography>
 												<Box className={'rotate-arrow'}>
 													<RightArrowIcon />
 												</Box>
@@ -143,7 +141,7 @@ export const RoleListing: React.FC<any> = (props) => {
 										{rolesList.map((roles: any, roleIndex: any) => (
 											<TableCell key={roleIndex} className={`${roles.roleId === activeRoleId ? 'activerole' : ''}`}>
 												<Box className='cell-wrap'>
-													<Checkbox
+													{/* <Checkbox
 														aria-label='Permission Checkbox'
 														key={permission.moduleId}
 														className={findModuleClass(roles, permission.moduleId)}
@@ -152,58 +150,56 @@ export const RoleListing: React.FC<any> = (props) => {
 														// indeterminate={checkModuleSelection(roles, list)}
 														style={styles.root}
 														onChange={(e) => handleModulePermissionChange(e, permissionIndex, roleIndex, roles.roleId)}
-													/>
+													/> */}
 												</Box>
 											</TableCell>
 										))}
 									</TableRow>
 									<TableRow>
 										<TableCell colSpan={rolesList.length + 1}>
-											<Table>
-												<Collapse
-													in={open.permissionOpen && open.id === permission.moduleId}
-													timeout='auto'
-													unmountOnExit
-												>
-													{permission.permissions.length &&
-														permission.permissions.map((subPermission: any, subPermissionIndex: any) => (
-															<TableRow key={subPermissionIndex}>
-																<TableCell>
+											<Collapse
+												in={open.permissionOpen && open.id === permission.moduleId}
+												timeout='auto'
+												unmountOnExit
+											>
+												{permission.permissions.length &&
+													permission.permissions.map((subPermission: any, subPermissionIndex: any) => (
+														<TableRow key={subPermissionIndex}>
+															<TableCell>
+																<Box className='cell-wrap'>
+																	<Typography variant='body1'>{subPermission.permissionName}</Typography>
+																</Box>
+															</TableCell>
+															{rolesList.map((role: any, index: any) => (
+																<TableCell align='center' key={index}>
 																	<Box className='cell-wrap'>
-																		<Typography variant='body1'>{subPermission.permissionName}</Typography>
+																		<Checkbox
+																			checkedIcon={<CheckedIcon />}
+																			icon={<UnCheckedIcon />}
+																			indeterminateIcon={<PartialCheckedIcon />}
+																			// disabled={role.isEditable}
+																			checked={findPermission(role, subPermission.permissionId)}
+																			name={`${subPermissionIndex.permissionId}-${role.roleId}`}
+																			onChange={(e) =>
+																				changePermission(
+																					e,
+																					role,
+																					subPermission,
+																					index,
+																					findPermission(role, subPermission.permissionId)
+																				)
+																			}
+																			className={
+																				findPermission(role, subPermission.permissionId) ? 'checked' : 'notChecked'
+																			}
+																			//style={styles.root}
+																		/>
 																	</Box>
 																</TableCell>
-																{rolesList.map((role: any, index: any) => (
-																	<TableCell align='center' key={index}>
-																		<Box className='cell-wrap'>
-																			<Checkbox
-																				// disabled={role.isEditable}
-																				checked={
-																					findPermission(role, subPermission.permissionId) || role.permissionChanged
-																				}
-																				name={`${subPermissionIndex.permissionId}-${role.roleId}`}
-																				onChange={(e) =>
-																					changePermission(
-																						e,
-																						role,
-																						subPermission,
-																						index,
-																						findPermission(role, subPermission.permissionId)
-																					)
-																				}
-																				className={
-																					findPermission(role, subPermission.permissionId) || role.permissionChanged
-																						? 'checked'
-																						: 'notChecked'
-																				}
-																			/>
-																		</Box>
-																	</TableCell>
-																))}
-															</TableRow>
-														))}
-												</Collapse>
-											</Table>
+															))}
+														</TableRow>
+													))}
+											</Collapse>
 										</TableCell>
 									</TableRow>
 								</Fragment>

@@ -239,3 +239,24 @@ body.admin-body-class {
 .disp-flex {
 	display: flex;
 }
+
+.admin-user-tab {
+	.user-listing-head,
+	.navbar,
+	.wrapper-container {
+		padding-left: 60px !important;
+		padding-right: 60px !important;
+	}
+}
+.admin-org-tab {
+	.organization-wrapper {
+		.navbar {
+			padding-left: 60px !important;
+			padding-right: 60px !important;
+		}
+		.rd3t-tree-container.rd3t-grabbable {
+			padding-left: 20px !important;
+			padding-right: 20px !important;
+		}
+	}
+}

@@ -127,6 +127,15 @@ body.admin-body-class {
 			height: 18px;
 		}
 	}
+	.roles-listing{
+		.MuiCheckbox-root {
+			svg {
+				path{
+					fill: $primaryColor1;
+				}
+			}
+		}
+	}
 }
 .drawer-form-fields {
 	.drawer-input-field {
