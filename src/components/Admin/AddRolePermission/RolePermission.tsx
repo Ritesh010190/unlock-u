@@ -62,6 +62,7 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 				isActive: true,
 			});
 		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [assignedUser]);
 
 	useEffect(() => {
@@ -317,6 +318,7 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 				fetchUsers();
 			}
 		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [openUserDrawer]);
 
 	/** If users avaible set data */
@@ -338,6 +340,7 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		if (!openUserDrawer) {
 			setSelectedUserList([]);
 		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [props.allUsers, openUserDrawer]);
 
 	/**
