@@ -114,7 +114,7 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 								</Collapse>
 							</Box>
 							<Box className='drawer-input-field'>
-								<Grid className='status-field' component='label' container alignItems='center' spacing={1}>
+								<Grid className='role-status-field' component='label' container alignItems='center' spacing={1}>
 									<Grid item>
 										<Tooltip
 											title={`${
