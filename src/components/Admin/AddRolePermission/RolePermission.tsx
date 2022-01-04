@@ -133,9 +133,17 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 				}
 			}
 		} else if (type === 'cancel') {
-			handleMenuClick();
+			if (userFormEdited) {
+				setModalOpen(true);	
+			} else {
+				handleMenuClick();
+			}
 		} else if (type === 'close') {
-			setModalOpen(true);
+			if (userFormEdited) {
+				setModalOpen(true);
+			} else {
+				handleMenuClick();
+			}
 		}
 	};
 
@@ -218,6 +226,7 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		// setFormEdited(true);
 		if (name === 'isActive') {
 			setRoleData({ ...roleData, [name]: event.target.checked });
+			setUserFormEdited(true);
 		} else {
 			setRoleData({
 				...roleData,
@@ -227,6 +236,7 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 				...formError,
 				[name]: '',
 			});
+			setUserFormEdited(true);
 		}
 	};
 
@@ -252,13 +262,14 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	 * @param type string
 	 */
 	const handleAddUserDrawerClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
+		debugger;
 		if (type === 'save') {
 			// setFormEdited(true);
 			setAssignedUser([...assignedUser, ...selectedUserList]);
 			setAssignedUsersCopy(assignedUser);
 			setOpenUserDrawer(!openUserDrawer);
+			setUserFormEdited(true);
 			if (selectedUserList.length) {
-				setUserFormEdited(false);
 				if (isEditRole) {
 					showApiMsgs(t('roleApplied', { roleName: roleData.roleName }), 'success');
 				} else {
@@ -305,7 +316,7 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	 * Fetch all users
 	 */
 	const fetchUsers = () => {
-		const data = `pageIndex=0&pageSize=999`;
+		const data = `pageIndex=0&pageSize=${Enums.MAX_USER_SIZE}`;
 		props.getAllUsers(data);
 	};
 
@@ -380,6 +391,7 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 			assignedUserList.splice(index, 1);
 		}
 		setAssignedUser(assignedUserList);
+		setUserFormEdited(true);
 	};
 
 	/**

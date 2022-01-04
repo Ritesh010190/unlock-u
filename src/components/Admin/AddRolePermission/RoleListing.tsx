@@ -187,8 +187,8 @@ export const RoleListing: React.FC<any> = (props) => {
 																<TableCell align='center' key={index}>
 																	<Box className='cell-wrap'>
 																		<Checkbox
-																			checkedIcon={<CheckedIcon />}
-																			icon={<PartialCheckedIcon />}
+																			// checkedIcon={<CheckedIcon />}
+																			// icon={<PartialCheckedIcon />}
 																			checked={findPermission(role, subPermission.permissionId)}
 																			name={`${subPermissionIndex.permissionId}-${role.roleId}`}
 																			onChange={(e) =>
