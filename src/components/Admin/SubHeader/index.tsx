@@ -1,13 +1,15 @@
 import { Box, Button, ListItem, ListItemAvatar, ListItemText } from '@material-ui/core';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { checkPermission } from '../../../config/rolePermission';
 import { AddIconSvg } from '../../../config/svg/CommonSvg';
+import { addNewRole, addNewUsers } from '../AdminConstant';
 import { AdminListingTabs } from '../AdminListingTabs';
 import { PopperMenu } from '../CommonComponent/PopperMenu';
 import { AddRoleIcon, AddUserIcon } from '../svg/CommonSvgIcon';
 
 export const SubHeader: React.FC<any> = (props) => {
-	const { tabSelected, handleMenuClick } = props;
+	const { tabSelected, handleMenuClick, getPermissionResult } = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
 	const { t } = useTranslation();
@@ -44,27 +46,36 @@ export const SubHeader: React.FC<any> = (props) => {
 							handleClose={handleClose}
 							children={
 								<>
-									<ListItem
-										onClick={(e: any) => {
-											handleClose(e);
-										}}
-									>
-										<ListItemAvatar>
-											<AddUserIcon />
-										</ListItemAvatar>
-										<ListItemText primary={t('addUserLabel')} />
-									</ListItem>
-									<ListItem
-										onClick={(e: any) => {
-											handleClose(e);
-											handleMenuClick(e);
-										}}
-									>
-										<ListItemAvatar>
-											<AddRoleIcon />
-										</ListItemAvatar>
-										<ListItemText primary={t('addRolesLabel')} />
-									</ListItem>
+									{checkPermission(getPermissionResult?.employeePermissions, addNewUsers) ? (
+										<ListItem
+											onClick={(e: any) => {
+												handleClose(e);
+											}}
+										>
+											<ListItemAvatar>
+												<AddUserIcon />
+											</ListItemAvatar>
+											<ListItemText primary={t('addUserLabel')} />
+										</ListItem>
+									) : (
+										<></>
+									)}
+
+									{checkPermission(getPermissionResult?.employeePermissions, addNewRole) ? (
+										<ListItem
+											onClick={(e: any) => {
+												handleClose(e);
+												handleMenuClick(e);
+											}}
+										>
+											<ListItemAvatar>
+												<AddRoleIcon />
+											</ListItemAvatar>
+											<ListItemText primary={t('addRolesLabel')} />
+										</ListItem>
+									) : (
+										<></>
+									)}
 								</>
 							}
 							connectorIcon={true}
