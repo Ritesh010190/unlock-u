@@ -51,6 +51,7 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	const [currentSort, setCurrentSort] = useState<any>('');
 	const [userFormEdited, setUserFormEdited] = useState<boolean>(false);
 	const [searchEmployeeText, setSearchEmployeeText] = useState<any>('');
+	const [showStatusModal, setShowStatusModal] = useState<boolean>(false);
 
 	/**
 	 * auto status true if any user assigned
@@ -76,7 +77,7 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		};
 	}, []);
 
-	/** 
+	/**
 	 * Auto redirection to manage user
 	 */
 	useEffect(() => {
@@ -190,7 +191,7 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	};
 
 	/**
-	 * update role status callback 
+	 * update role status callback
 	 */
 	useEffect(() => {
 		if (props.updatedRoleStatus === 'success') {
@@ -238,8 +239,12 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		const { value, name } = event.target;
 		// setFormEdited(true);
 		if (name === 'isActive') {
-			setRoleData({ ...roleData, [name]: event.target.checked });
-			setUserFormEdited(true);
+			if (assignedUser.length) {
+				setShowStatusModal(true);
+			} else {
+				setRoleData({ ...roleData, [name]: event.target.checked });
+				setUserFormEdited(true);
+			}
 		} else {
 			setRoleData({
 				...roleData,
@@ -461,7 +466,7 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	/**
 	 * Handle filter in add user drawer
 	 * @param option Object
-	 * @param searchText string 
+	 * @param searchText string
 	 * @returns boolean
 	 */
 	const customFilter = (option: any, searchText: any) => {
@@ -481,6 +486,13 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		setAddAnother(!addAnother);
 	};
 
+	const handleStatusAlertModal = (e: React.ChangeEvent<HTMLInputElement>, type: number) => {
+		e.preventDefault();
+		if (type === 2) {
+			setShowStatusModal(false);
+		}
+	};
+
 	/**
 	 * Handle user input in manage user drawer
 	 * @param e HTML Event
@@ -492,8 +504,8 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		let filtered = originalAssignedUserList.filter((item: any) => {
 			if (
 				item.lastName.toLowerCase().includes(value.toLowerCase()) ||
-				item.firstName.toLowerCase().includes(value.toLowerCase()) || 
-				item.firstName.toLowerCase().includes(value.toLowerCase()) || 
+				item.firstName.toLowerCase().includes(value.toLowerCase()) ||
+				item.firstName.toLowerCase().includes(value.toLowerCase()) ||
 				item.firstName.employeeId === parseInt(value)
 			) {
 				return item;
@@ -586,6 +598,16 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 					message={t('unSavedItemAlert')}
 					handleCloseModal={handleCloseAlertModal}
 					modalOpen={modalOpen}
+				/>
+			)}
+
+			{showStatusModal && (
+				<AlertDialog
+					isCancel={true}
+					module='organization'
+					message={t('activeMemberMsg')}
+					handleCloseModal={handleStatusAlertModal}
+					modalOpen={showStatusModal}
 				/>
 			)}
 		</Fragment>
