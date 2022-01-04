@@ -134,7 +134,7 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 			}
 		} else if (type === 'cancel') {
 			if (userFormEdited) {
-				setModalOpen(true);	
+				setModalOpen(true);
 			} else {
 				handleMenuClick();
 			}

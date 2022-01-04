@@ -18,7 +18,7 @@ export enum Enums {
 	/** Default goalStatus Status Type */
 	PUBLIC = 'Public',
 	/** ---------- Objective ENUMS ENDS ----- */
-	
+
 	MAX_USER_SIZE = 999999,
 
 	/**  */
