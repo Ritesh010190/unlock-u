@@ -21,6 +21,11 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 			fetchRolePermission();
 		}
 	}, [tabSelected]);
+	// useEffect(() => {
+	// 	if (tabSelected === 1) {
+	// 		fetchRolePermission();
+	// 	}
+	// }, []);
 
 	useEffect(() => {
 		permissions.length && setAllPermission(permissions);
