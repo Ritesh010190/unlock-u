@@ -38,7 +38,7 @@ import { useSnackbar } from 'notistack';
 import PersonalFeedbackDrawer from '../PersonalFeedback/PersonalFeedbackDrawer';
 import { BecomeContributor } from '../Common/assignment/BecomeContributor';
 import { checkPermission } from '../../config/rolePermission';
-import { feedbackModule, OneToOneModule } from '../Admin/AdminConstant';
+import { editOkrs, feedbackModule, OneToOneModule } from '../Admin/AdminConstant';
 
 export const OkrPopperMenu: React.FC<any> = (props) => {
 	const {
@@ -841,46 +841,25 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 													(kr.teamId && tabValue !== 1) ||
 													(!kr.teamId && userDetail.employeeId === kr.employeeId)) &&
 												keyData?.krStatusId !== Enums.KR_STATUS_PENDING && [
-													<MenuItem
-														key={'req-feedback-okr2'}
-														onClick={() => {
-															setAnchorEl(null);
-															if (handleKRClick) {
-																handleKRClick(kr, okr);
-															}
-															setOpenMenu(false);
-														}}
-													>
-														<ListItemIcon>
-															<SettingsIcon />
-														</ListItemIcon>
-														<ListItemText primary={t('KrAttributeText')} />
-													</MenuItem>,
-												],
-
-											goalType === 'okr' &&
-												KRType === 'Standalone' &&
-												!isLocked &&
-												// !kr?.isLastStatusDraft &&
-												!currentUser &&
-												((okr?.teamId && okr?.owner === userDetail.employeeId) ||
-													(!okr?.teamId && userDetail.employeeId === okr?.employeeId)) &&
-												keyData?.krStatusId !== Enums.KR_STATUS_PENDING && [
-													<MenuItem
-														key={'req-feedback-okr2'}
-														onClick={() => {
-															setAnchorEl(null);
-															if (handleKRClick) {
-																handleKRClick(okr);
-															}
-															setOpenMenu(false);
-														}}
-													>
-														<ListItemIcon>
-															<SettingsIcon />
-														</ListItemIcon>
-														<ListItemText primary={t('KrAttributeText')} />
-													</MenuItem>,
+													checkPermission(props.getPermissionResult?.employeePermissions, editOkrs) ? (
+														<MenuItem
+															key={'req-feedback-okr2'}
+															onClick={() => {
+																setAnchorEl(null);
+																if (handleKRClick) {
+																	handleKRClick(kr, okr);
+																}
+																setOpenMenu(false);
+															}}
+														>
+															<ListItemIcon>
+																<SettingsIcon />
+															</ListItemIcon>
+															<ListItemText primary={t('KrAttributeText')} />
+														</MenuItem>
+													) : (
+														<></>
+													),
 												],
 
 											((goalType === 'okr' && !okr?.isLastStatusDraft) ||
