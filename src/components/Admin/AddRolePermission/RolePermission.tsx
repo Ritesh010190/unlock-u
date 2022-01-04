@@ -254,6 +254,8 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	 */
 	const handleAssignModal = () => {
 		setSortOrder('asc');
+		setSearchEmployeeText('');
+		setAssignedUser(assignedUsersCopy);
 		setOpenUserDrawer(!openUserDrawer);
 	};
 
