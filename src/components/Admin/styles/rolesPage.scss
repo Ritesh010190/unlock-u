@@ -305,7 +305,7 @@
 	border-radius: 0.375em;
 	padding: 0.625em;
 	margin-top: 10px;
-	margin-left: -55px;
+	margin-right: -55px;
 	&::before {
 		content: '';
 		width: 0px;
@@ -315,12 +315,13 @@
 		border-bottom: 10px solid $whiteColor;
 		position: absolute;
 		top: -10px;
-		left: 67px;
-		margin-left: -11px;
+		right: 50px;
+		//margin-left: -55px;
 	}
-	&[x-placement~='top-start'] {
+	&[x-placement~='top-end'] {
 		margin-top: 0px;
 		margin-bottom: 10px;
+		//margin-left: 55px;
 		&:before {
 			display: none;
 		}
@@ -333,7 +334,7 @@
 			border-top: 10px solid $whiteColor;
 			position: absolute;
 			bottom: -10px;
-			left: 64px;
+			right: 50px;
 			margin-left: -11px;
 		}
 	}
