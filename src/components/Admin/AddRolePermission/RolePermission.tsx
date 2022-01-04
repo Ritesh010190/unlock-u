@@ -77,7 +77,7 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		};
 	}, []);
 
-	/** 
+	/**
 	 * Auto redirection to manage user
 	 */
 	useEffect(() => {
@@ -191,7 +191,7 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	};
 
 	/**
-	 * update role status callback 
+	 * update role status callback
 	 */
 	useEffect(() => {
 		if (props.updatedRoleStatus === 'success') {
@@ -466,7 +466,7 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	/**
 	 * Handle filter in add user drawer
 	 * @param option Object
-	 * @param searchText string 
+	 * @param searchText string
 	 * @returns boolean
 	 */
 	const customFilter = (option: any, searchText: any) => {
@@ -491,7 +491,7 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		if (type === 2) {
 			setShowStatusModal(false);
 		}
-	}
+	};
 
 	/**
 	 * Handle user input in manage user drawer
@@ -504,8 +504,8 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		let filtered = originalAssignedUserList.filter((item: any) => {
 			if (
 				item.lastName.toLowerCase().includes(value.toLowerCase()) ||
-				item.firstName.toLowerCase().includes(value.toLowerCase()) || 
-				item.firstName.toLowerCase().includes(value.toLowerCase()) || 
+				item.firstName.toLowerCase().includes(value.toLowerCase()) ||
+				item.firstName.toLowerCase().includes(value.toLowerCase()) ||
 				item.firstName.employeeId === parseInt(value)
 			) {
 				return item;
