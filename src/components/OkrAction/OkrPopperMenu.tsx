@@ -539,7 +539,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 											</ListItemIcon>
 											<ListItemText primary={t('alignmentMap')} />
 										</MenuItem>,
-										checkPermission(getPermissionResult.employeePermissions, OneToOneModule) && (
+										checkPermission(getPermissionResult.employeePermissions, OneToOneModule) ? (
 											<MenuItem
 												onClick={(e) => {
 													e.preventDefault();
@@ -552,6 +552,8 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 												</ListItemIcon>
 												<ListItemText primary={t('requestOnetoOnePF')} />
 											</MenuItem>
+										) : (
+											<></>
 										),
 										okr.actionLevel > 0 && (
 											<MenuItem
@@ -630,35 +632,39 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 											</ListItemIcon>
 											<ListItemText primary={t('nudgePerson')} />
 										</MenuItem>,
-										checkPermission(getPermissionResult.employeePermissions, feedbackModule) && [
-											<MenuItem
-												key={`askDirectReport`}
-												onClick={(e) => {
-													e.preventDefault();
-													e.stopPropagation();
-													openDrawer(e, 'askPersonalFeedback', okr.employeeId);
-												}}
-											>
-												<ListItemIcon>
-													<AskFeedbackIcon />
-												</ListItemIcon>
-												<ListItemText primary={t('askFeedbackPF')} />
-											</MenuItem>,
-											<MenuItem
-												key={`giveDirectReport`}
-												onClick={(e) => {
-													e.preventDefault();
-													e.stopPropagation();
-													openDrawer(e, 'givePersonalFeedback', okr.employeeId);
-												}}
-											>
-												<ListItemIcon>
-													<GiveFeedbackIcon />
-												</ListItemIcon>
-												<ListItemText primary={t('giveFeedbackPF')} />
-											</MenuItem>,
-										],
-										checkPermission(getPermissionResult.employeePermissions, OneToOneModule) && (
+										checkPermission(getPermissionResult.employeePermissions, feedbackModule) ? (
+											[
+												<MenuItem
+													key={`askDirectReport`}
+													onClick={(e) => {
+														e.preventDefault();
+														e.stopPropagation();
+														openDrawer(e, 'askPersonalFeedback', okr.employeeId);
+													}}
+												>
+													<ListItemIcon>
+														<AskFeedbackIcon />
+													</ListItemIcon>
+													<ListItemText primary={t('askFeedbackPF')} />
+												</MenuItem>,
+												<MenuItem
+													key={`giveDirectReport`}
+													onClick={(e) => {
+														e.preventDefault();
+														e.stopPropagation();
+														openDrawer(e, 'givePersonalFeedback', okr.employeeId);
+													}}
+												>
+													<ListItemIcon>
+														<GiveFeedbackIcon />
+													</ListItemIcon>
+													<ListItemText primary={t('giveFeedbackPF')} />
+												</MenuItem>,
+											]
+										) : (
+											<></>
+										),
+										checkPermission(getPermissionResult.employeePermissions, OneToOneModule) ? (
 											<MenuItem
 												key={`requestDirectReport`}
 												onClick={(e) => {
@@ -672,13 +678,15 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 												</ListItemIcon>
 												<ListItemText primary={t('requestOnetoOnePF')} />
 											</MenuItem>
+										) : (
+											<></>
 										),
 									]}
 
 									{alignmentMap &&
 										okr.employeeId &&
 										userDetail.employeeId !== okr.employeeId && [
-											checkPermission(getPermissionResult.employeePermissions, feedbackModule) && (
+											checkPermission(getPermissionResult.employeePermissions, feedbackModule) ? (
 												<MenuItem
 													key='menuItemGiveFeedback'
 													onClick={() => {
@@ -692,32 +700,36 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 													</ListItemIcon>
 													<ListItemText primary={t('menuItemGiveFeedback')} />
 												</MenuItem>
+											) : (
+												<></>
 											),
 											getPermissionResult &&
-												getPermissionResult.employeePermissions &&
-												checkPermission(getPermissionResult.employeePermissions, OneToOneModule) && (
-													<MenuItem
-														key={'req-one-on-one-okr'}
-														onClick={() => {
-															setAnchorEl(null);
-															setOpenMenu(false);
-															setFeedback({
-																open: true,
-																reqType: 4,
-																okr,
-																kr,
-																goalType,
-																goalId,
-																sourceDetails: { employeeId: kr ? kr.employeeId : okr.employeeId },
-															});
-														}}
-													>
-														<ListItemIcon>
-															<RequestOneOnOneIcon />
-														</ListItemIcon>
-														<ListItemText primary={t('requestOnetoOne')} />
-													</MenuItem>
-												),
+											getPermissionResult.employeePermissions &&
+											checkPermission(getPermissionResult.employeePermissions, OneToOneModule) ? (
+												<MenuItem
+													key={'req-one-on-one-okr'}
+													onClick={() => {
+														setAnchorEl(null);
+														setOpenMenu(false);
+														setFeedback({
+															open: true,
+															reqType: 4,
+															okr,
+															kr,
+															goalType,
+															goalId,
+															sourceDetails: { employeeId: kr ? kr.employeeId : okr.employeeId },
+														});
+													}}
+												>
+													<ListItemIcon>
+														<RequestOneOnOneIcon />
+													</ListItemIcon>
+													<ListItemText primary={t('requestOnetoOne')} />
+												</MenuItem>
+											) : (
+												<></>
+											),
 											(okr.isVirtualLink || okr.isParentVirtualLink) && !okr.isMyOkr && (
 												<MenuItem
 													onClick={() => {
@@ -866,8 +878,9 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 
 											((goalType === 'okr' && !okr?.isLastStatusDraft) ||
 												(goalType === 'kr' && !kr?.isLastStatusDraft)) &&
-												keyData?.krStatusId !== Enums.KR_STATUS_PENDING &&
-												checkPermission(getPermissionResult.employeePermissions, feedbackModule) && [
+											keyData?.krStatusId !== Enums.KR_STATUS_PENDING &&
+											checkPermission(getPermissionResult.employeePermissions, feedbackModule) ? (
+												[
 													<MenuItem
 														key={'req-feedback-okr'}
 														onClick={() => {
@@ -881,9 +894,12 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 														</ListItemIcon>
 														<ListItemText primary={t('requestFeedback')} />
 													</MenuItem>,
-												],
+												]
+											) : (
+												<></>
+											),
 											((goalType === 'okr' && okr?.isAnyFeedback) || (goalType === 'kr' && kr?.isAnyFeedback)) && [
-												checkPermission(getPermissionResult.employeePermissions, feedbackModule) && (
+												checkPermission(getPermissionResult.employeePermissions, feedbackModule) ? (
 													<MenuItem
 														key={'read-feedback-okr'}
 														onClick={() => {
@@ -907,25 +923,28 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 															<ListItemText primary={t('menuItemReadFeedback')} />
 														</Badge>
 													</MenuItem>
+												) : (
+													<></>
 												),
 											],
-											getPermissionResult &&
-												getPermissionResult.employeePermissions &&
-												checkPermission(getPermissionResult.employeePermissions, OneToOneModule) && (
-													<MenuItem
-														key={'req-one-on-one-okr'}
-														onClick={() => {
-															setAnchorEl(null);
-															setOpenMenu(false);
-															setFeedback({ open: true, reqType: 3, okr, kr, goalType, goalId });
-														}}
-													>
-														<ListItemIcon>
-															<RequestOneOnOneIcon />
-														</ListItemIcon>
-														<ListItemText primary={t('requestOnetoOne')} />
-													</MenuItem>
-												),
+
+											checkPermission(getPermissionResult.employeePermissions, OneToOneModule) ? (
+												<MenuItem
+													key={'req-one-on-one-okr'}
+													onClick={() => {
+														setAnchorEl(null);
+														setOpenMenu(false);
+														setFeedback({ open: true, reqType: 3, okr, kr, goalType, goalId });
+													}}
+												>
+													<ListItemIcon>
+														<RequestOneOnOneIcon />
+													</ListItemIcon>
+													<ListItemText primary={t('requestOnetoOne')} />
+												</MenuItem>
+											) : (
+												<></>
+											),
 											!isLocked &&
 												keyData?.krStatusId !== Enums.KR_STATUS_PENDING && [
 													<MenuItem
@@ -949,7 +968,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 										!peopleMap &&
 										!alignmentMap &&
 										userDetail.employeeId !== currentUser.employeeId && [
-											checkPermission(getPermissionResult.employeePermissions, feedbackModule) && (
+											checkPermission(getPermissionResult.employeePermissions, feedbackModule) ? (
 												<MenuItem
 													onClick={() => {
 														setAnchorEl(null);
@@ -962,23 +981,25 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 													</ListItemIcon>
 													<ListItemText primary={t('menuItemGiveFeedback')} />
 												</MenuItem>
+											) : (
+												<></>
 											),
-											getPermissionResult &&
-												getPermissionResult.employeePermissions &&
-												checkPermission(getPermissionResult.employeePermissions, OneToOneModule) && (
-													<MenuItem
-														onClick={() => {
-															setAnchorEl(null);
-															setOpenMenu(false);
-															setFeedback({ open: true, reqType: 4, okr, kr, goalType, goalId });
-														}}
-													>
-														<ListItemIcon>
-															<RequestOneOnOneIcon />
-														</ListItemIcon>
-														<ListItemText primary={t('requestOnetoOne')} />
-													</MenuItem>
-												),
+											checkPermission(getPermissionResult.employeePermissions, OneToOneModule) ? (
+												<MenuItem
+													onClick={() => {
+														setAnchorEl(null);
+														setOpenMenu(false);
+														setFeedback({ open: true, reqType: 4, okr, kr, goalType, goalId });
+													}}
+												>
+													<ListItemIcon>
+														<RequestOneOnOneIcon />
+													</ListItemIcon>
+													<ListItemText primary={t('requestOnetoOne')} />
+												</MenuItem>
+											) : (
+												<></>
+											),
 										]}
 
 									{!isLocked &&
@@ -1013,23 +1034,23 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 													</ListItemIcon>
 													<ListItemText primary={t('decline')} />
 												</MenuItem>,
-												getPermissionResult &&
-													getPermissionResult.employeePermissions &&
-													checkPermission(getPermissionResult.employeePermissions, OneToOneModule) && (
-														<MenuItem
-															key={'req-one-on-one-okr'}
-															onClick={() => {
-																setAnchorEl(null);
-																setOpenMenu(false);
-																setFeedback({ open: true, reqType: 3, okr, kr, goalType, goalId });
-															}}
-														>
-															<ListItemIcon>
-																<RequestOneOnOneIcon />
-															</ListItemIcon>
-															<ListItemText primary={t('requestOnetoOne')} />
-														</MenuItem>
-													),
+												checkPermission(getPermissionResult.employeePermissions, OneToOneModule) ? (
+													<MenuItem
+														key={'req-one-on-one-okr'}
+														onClick={() => {
+															setAnchorEl(null);
+															setOpenMenu(false);
+															setFeedback({ open: true, reqType: 3, okr, kr, goalType, goalId });
+														}}
+													>
+														<ListItemIcon>
+															<RequestOneOnOneIcon />
+														</ListItemIcon>
+														<ListItemText primary={t('requestOnetoOne')} />
+													</MenuItem>
+												) : (
+													<></>
+												),
 										  ]
 										: !directReports &&
 										  !currentUser &&
@@ -1039,58 +1060,63 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 										? [
 												((goalType === 'okr' && !okr?.isLastStatusDraft) ||
 													(goalType === 'kr' && !kr?.isLastStatusDraft)) &&
-													((goalType === 'kr' && !kr?.isCollaborator) ||
-														(goalType === 'okr' && !okr?.isCollaborator)) &&
-													checkPermission(getPermissionResult.employeePermissions, feedbackModule) && (
-														<MenuItem
-															key={'req-feedback-okr'}
-															onClick={() => {
-																setAnchorEl(null);
-																setOpenMenu(false);
-																setFeedback({ open: true, reqType: 1, okr, kr, goalType, goalId });
-															}}
-														>
-															<ListItemIcon>
-																<AskFeedbackIcon />
-															</ListItemIcon>
-															<ListItemText primary={t('requestFeedback')} />
-														</MenuItem>
-													),
+												((goalType === 'kr' && !kr?.isCollaborator) || (goalType === 'okr' && !okr?.isCollaborator)) &&
+												checkPermission(getPermissionResult.employeePermissions, feedbackModule) ? (
+													<MenuItem
+														key={'req-feedback-okr'}
+														onClick={() => {
+															setAnchorEl(null);
+															setOpenMenu(false);
+															setFeedback({ open: true, reqType: 1, okr, kr, goalType, goalId });
+														}}
+													>
+														<ListItemIcon>
+															<AskFeedbackIcon />
+														</ListItemIcon>
+														<ListItemText primary={t('requestFeedback')} />
+													</MenuItem>
+												) : (
+													<></>
+												),
 												((goalType === 'okr' && okr?.isAnyFeedback) || (goalType === 'kr' && kr.isAnyFeedback)) &&
-													checkPermission(getPermissionResult.employeePermissions, feedbackModule) && (
-														<MenuItem
-															key={'read-feedback-okr'}
-															onClick={() => {
-																setAnchorEl(null);
-																setOpenMenu(false);
-																setFeedback({ open: true, reqType: 2, okr, kr, goalType, goalId });
-															}}
-														>
-															<ListItemIcon>
-																<ViewFeedback />
-															</ListItemIcon>
-															<ListItemText primary={t('menuItemReadFeedback')} />
-														</MenuItem>
-													),
+												checkPermission(getPermissionResult.employeePermissions, feedbackModule) ? (
+													<MenuItem
+														key={'read-feedback-okr'}
+														onClick={() => {
+															setAnchorEl(null);
+															setOpenMenu(false);
+															setFeedback({ open: true, reqType: 2, okr, kr, goalType, goalId });
+														}}
+													>
+														<ListItemIcon>
+															<ViewFeedback />
+														</ListItemIcon>
+														<ListItemText primary={t('menuItemReadFeedback')} />
+													</MenuItem>
+												) : (
+													<></>
+												),
 												((goalType === 'okr' && !okr?.isLastStatusDraft) ||
 													(goalType === 'kr' && !kr?.isLastStatusDraft)) &&
-													getPermissionResult &&
-													getPermissionResult.employeePermissions &&
-													checkPermission(getPermissionResult.employeePermissions, OneToOneModule) && (
-														<MenuItem
-															key={'req-one-on-one-kr-okr'}
-															onClick={() => {
-																setAnchorEl(null);
-																setOpenMenu(false);
-																setFeedback({ open: true, reqType: 3, okr, kr, goalType, goalId });
-															}}
-														>
-															<ListItemIcon>
-																<RequestOneOnOneIcon />
-															</ListItemIcon>
-															<ListItemText primary={t('requestOnetoOne')} />
-														</MenuItem>
-													),
+												getPermissionResult &&
+												getPermissionResult.employeePermissions &&
+												checkPermission(getPermissionResult.employeePermissions, OneToOneModule) ? (
+													<MenuItem
+														key={'req-one-on-one-kr-okr'}
+														onClick={() => {
+															setAnchorEl(null);
+															setOpenMenu(false);
+															setFeedback({ open: true, reqType: 3, okr, kr, goalType, goalId });
+														}}
+													>
+														<ListItemIcon>
+															<RequestOneOnOneIcon />
+														</ListItemIcon>
+														<ListItemText primary={t('requestOnetoOne')} />
+													</MenuItem>
+												) : (
+													<></>
+												),
 												!isLocked && okr.teamId < 1 && (
 													<MenuItem
 														key={'delete-okr'}
