@@ -61,8 +61,8 @@ export const RoleCard: React.FC<any> = (props) => {
 									onChange={(e: any) => {
 										setRoleName(e.target.value);
 									}}
-									onKeyDown={(e:any) => {
-										if(e.key === 'Enter') {
+									onKeyDown={(e: any) => {
+										if (e.key === 'Enter') {
 											saveRoleName();
 										}
 									}}
@@ -72,14 +72,13 @@ export const RoleCard: React.FC<any> = (props) => {
 								/>
 							</Tooltip>
 						</Typography>
-						{
-							roleDetail.roleDescription !== '' && 
+						{roleDetail.roleDescription !== '' && (
 							<DescriptionTooltip
 								{...props}
 								name={roleDetail.roleName || ''}
 								description={roleDetail.roleDescription || ''}
 							/>
-						}
+						)}
 					</Box>
 				</Box>
 				<Box className={`role-head-right ${open ? 'active' : ''}`}>

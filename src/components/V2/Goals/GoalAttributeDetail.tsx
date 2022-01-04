@@ -771,8 +771,10 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		if (apiRes && apiRes.status === Enums.STATUS_SUCCESS) {
 			setTeamsLoading(false);
 			const filteredDataset = apiRes?.data?.entityList;
-			const otherTeams = filteredDataset && filteredDataset.length ? filteredDataset.filter((item: any) => !item.isMyTeam) : [];
-			const myTeams = filteredDataset && filteredDataset.length ? filteredDataset.filter((item: any) => item.isMyTeam) : [];
+			const otherTeams =
+				filteredDataset && filteredDataset.length ? filteredDataset.filter((item: any) => !item.isMyTeam) : [];
+			const myTeams =
+				filteredDataset && filteredDataset.length ? filteredDataset.filter((item: any) => item.isMyTeam) : [];
 			setTeamDetails(filteredDataset || []);
 			prepareTeamData(filteredDataset || []);
 			setOtherTeams(otherTeams);

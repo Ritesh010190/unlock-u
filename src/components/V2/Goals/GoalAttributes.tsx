@@ -306,7 +306,10 @@ export const GoalAttributes: React.FC<any> = (props) => {
 						showPrevForSubmitCallouts={showPrevForSubmitCallouts}
 						setShowPrevForSubmitCallouts={setShowPrevForSubmitCallouts}
 						{...props}
-						isCoachAccess={checkPermission(getPermissionResult.employeePermissions, allowCreateOkrsOnBehalfOfAnotherPerson)}
+						isCoachAccess={checkPermission(
+							getPermissionResult.employeePermissions,
+							allowCreateOkrsOnBehalfOfAnotherPerson
+						)}
 					/>
 				}
 				moreButton={<></>}
