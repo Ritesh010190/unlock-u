@@ -109,7 +109,7 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 		});
 	};
 
-	const handleModulePermissionChange = (e: any, roleId: any, permission: any) => {
+	const handleModulePermissionChange = (e: React.ChangeEvent<HTMLInputElement>, roleId: any, permission: any) => {
 		e.preventDefault();
 		e.stopPropagation();
 		const { checked } = e.target;
@@ -127,7 +127,13 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 		});
 	};
 
-	const changePermission = (e: any, role: any, permission: any, roleIndex: number, checkStatus: boolean) => {
+	const changePermission = (
+		e: React.ChangeEvent<HTMLInputElement>,
+		role: any,
+		permission: any,
+		roleIndex: number,
+		checkStatus: boolean
+	) => {
 		const { name, checked } = e.target;
 		let allRoles = [...rolesList];
 		allRoles[roleIndex][name] = checked;
@@ -136,19 +142,19 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 		updatePermission([permission], role.roleId, checked);
 	};
 
-	const checkModuleSelection = (roles: any, moduleId: any, permission: any) => {
-		let isTrue = roles.permissions.filter((role: any) => role.moduleId === moduleId).length;
-		if (isTrue === 0) {
+	const checkModuleSelection = (roles: any, moduleId: number, permission: any) => {
+		let findModuleLength = roles.permissions.filter((role: any) => role.moduleId === moduleId).length;
+		if (findModuleLength === 0) {
 			return false;
-		} else if (isTrue < permission.permissions.length) {
+		} else if (findModuleLength < permission.permissions.length) {
 			return null;
 			//'partial'
-		} else if (permission.permissions.length === isTrue) {
+		} else if (permission.permissions.length === findModuleLength) {
 			return true;
 		}
 	};
 
-	const findPermission = (roles: any, permissionId: any) => {
+	const findPermission = (roles: any, permissionId: number) => {
 		if (roles.permissions.length) {
 			let isTrue = roles.permissions.find((role: any) => role.permissionId === permissionId);
 			return isTrue !== undefined ? true : false;
@@ -157,7 +163,8 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 	};
 
 	/**
-	 * Handle edit click
+	 * Handle role edit click
+	 * role Object
 	 */
 	const handleEditRole = (role: any) => {
 		setManageUsers(false);
@@ -175,18 +182,6 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 		setIsEditRole(true);
 		handleMenuClick();
 		getRole(role.roleId);
-	};
-
-	const findModuleCheck = (roles: any, moduleId: any, permission: any) => {
-		let isTrue = roles.permissions.filter((role: any) => role.moduleId === moduleId).length;
-		if (isTrue === 0) {
-			return false;
-		} else if (isTrue < permission.permissions.length) {
-			return true;
-			//'partial'
-		} else if (permission.permissions.length === isTrue) {
-			return true;
-		}
 	};
 
 	return (

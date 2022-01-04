@@ -19,6 +19,8 @@ export enum Enums {
 	PUBLIC = 'Public',
 	/** ---------- Objective ENUMS ENDS ----- */
 
+	MAX_USER_SIZE = 999999,
+
 	/**  */
 	ACTIVE = 'active',
 
