@@ -16,9 +16,11 @@ import { PopperMenu } from '../CommonComponent/PopperMenu';
 import { AvatarGroup } from '@material-ui/lab';
 import { Enums } from '../../../config/enums';
 import { DescriptionTooltip } from '../CommonComponent/DescriptionTooltip';
+import { checkPermission } from '../../../config/rolePermission';
+import { editExistingRole } from './../AdminConstant';
 
 export const RoleCard: React.FC<any> = (props) => {
-	const { handleManageUsersTab, handleEditRole, role, roleDetail } = props;
+	const { handleManageUsersTab, handleEditRole, role, roleDetail, getPermissionResult } = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
 	const [roleName, setRoleName] = useState<string>(roleDetail.roleName);
@@ -70,13 +72,18 @@ export const RoleCard: React.FC<any> = (props) => {
 					</Box>
 				</Box>
 				<Box className={`role-head-right ${open ? 'active' : ''}`}>
-					<OKRButton
-						className='edit-role-btn'
-						handleClick={() => handleEditRole(role)}
-						icon={<EditIcon />}
-						title={t('editDetailsTooltipText')}
-					/>
+					{checkPermission(getPermissionResult?.employeePermissions, editExistingRole) ? (
+						<OKRButton
+							className='edit-role-btn'
+							handleClick={() => handleEditRole(role)}
+							icon={<EditIcon />}
+							title={t('editDetailsTooltipText')}
+						/>
+					) : (
+						<></>
+					)}
 					<OKRButton className='role-menu-btn' handleClick={handleClick} icon={<KababIcon />} />
+
 					<PopperMenu
 						anchorEl={anchorEl}
 						open={open}
@@ -84,18 +91,25 @@ export const RoleCard: React.FC<any> = (props) => {
 						{...props}
 						children={
 							<>
-								<ListItem onClick={() => handleEditRole(role)}>
-									<ListItemAvatar>
-										<SettingIcon />
-									</ListItemAvatar>
-									<ListItemText primary={t('editDetailsTooltipText')} />
-								</ListItem>
-								<ListItem onClick={() => handleManageUsersTab(role)}>
-									<ListItemAvatar>
-										<ManageUserIcon />
-									</ListItemAvatar>
-									<ListItemText primary={t('addManageUsers')} />
-								</ListItem>
+								{checkPermission(getPermissionResult?.employeePermissions, editExistingRole) ? (
+									<>
+										<ListItem onClick={() => handleEditRole(role)}>
+											<ListItemAvatar>
+												<SettingIcon />
+											</ListItemAvatar>
+											<ListItemText primary={t('editDetailsTooltipText')} />
+										</ListItem>
+										<ListItem onClick={() => handleManageUsersTab(role)}>
+											<ListItemAvatar>
+												<ManageUserIcon />
+											</ListItemAvatar>
+											<ListItemText primary={t('addManageUsers')} />
+										</ListItem>
+									</>
+								) : (
+									<></>
+								)}
+
 								{/* <ListItem>
 									<ListItemAvatar>
 										<CloneIcon />

@@ -44,7 +44,7 @@ export const DescriptionTooltip: React.FC<any> = (props) => {
 						className='role-description-popup'
 						open={open}
 						anchorEl={anchorEl}
-						placement='bottom-start'
+						placement='bottom-end'
 						modifiers={{
 							preventOverflow: {
 								enabled: false,
