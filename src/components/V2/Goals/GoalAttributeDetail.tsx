@@ -765,7 +765,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		setApiCalled(true);
 		// let isCoach = goalsAttribute.isCoach ? goalsAttribute.isCoach : false;
 		const apiRes = await props.getUserTeamsData(
-			'?goalType=1&empId=' + loggedInUserDetail?.employeeId + '&isCoach=' + isCoachAccess
+			'?goalType=1&empId=' + loggedInUserDetail?.employeeId + '&isCoach=' + Boolean(isCoachAccess)
 		);
 		setTreeNodesData(null);
 		setApiCalled(false);

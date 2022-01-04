@@ -201,7 +201,9 @@ export const RoleListing: React.FC<any> = (props) => {
 																				)
 																			}
 																			className={
-																				findPermission(role, subPermission.permissionId) ? 'checked' : 'not-checked'
+																				findPermission(role, subPermission.permissionId)
+																					? 'custom-checked'
+																					: 'not-checked'
 																			}
 																		/>
 																	</Box>
