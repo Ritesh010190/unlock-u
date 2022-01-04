@@ -17,7 +17,7 @@ import UserImage from '../../../images/my-user-bg.svg';
 import AlertDialog from '../../Common/Dialog';
 import { useSnackbar } from 'notistack';
 import { getUserName } from '../../../config/utils';
-import '../../../styles/users.scss';
+import '../../Admin/styles/users.scss';
 import { UnLockIconUser } from '../../../config/svg/Action';
 import { EditIcon, LockIcon, SortIcon } from '../../../config/svg/CommonSvg';
 import _ from 'lodash';
