@@ -177,19 +177,20 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 			assignUsers: usersList,
 		};
 		setLoader(true);
-		const response = updateRole(postData);
-		response
-			.then((res: any) => {
-				setLoader(false);
-				showApiMsgs(t('roleUpdatedMsg'), 'success');
-				handleMenuClick();
-				fetchRolePermission();
-			})
-			.catch((err: any) => {
-				setLoader(false);
-				showApiMsgs(updateRoleResponse.roleName, 'error');
-			});
+		updateRole(postData);
 	};
+
+	useEffect(() => {
+		if (props.updatedRoleStatus === 'success') {
+			setLoader(false);
+			showApiMsgs(t('roleUpdatedMsg'), 'success');
+			handleMenuClick();
+			fetchRolePermission();
+		} else if (props.updatedRoleStatus === 'failed') {
+			setLoader(false);
+			showApiMsgs(updateRoleResponse.roleName, 'error');
+		}
+	}, [props.updatedRoleStatus]);
 
 	/**
 	 * Save or update role
@@ -262,7 +263,6 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	 * @param type string
 	 */
 	const handleAddUserDrawerClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
-		debugger;
 		if (type === 'save') {
 			// setFormEdited(true);
 			setAssignedUser([...assignedUser, ...selectedUserList]);
