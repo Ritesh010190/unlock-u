@@ -14,6 +14,8 @@ import { UserAvatarGroup } from '../UserAvatarGroup';
 import moment from 'moment';
 import AlertDialog from '../Dialog';
 import { IndividualKr } from '../../V2/Goals/IndividualKr/IndividualKr';
+import { assignOkr } from '../../Admin/AdminConstant';
+import { checkPermission } from '../../../config/rolePermission';
 
 export const AssignContributors: React.FC<any> = (props) => {
 	const {
@@ -49,6 +51,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 		setShowAssignKrTitleCallouts,
 		showAssignKrTitleCallouts,
 		calloutsData,
+		getPermissionResult,
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
@@ -832,14 +835,20 @@ export const AssignContributors: React.FC<any> = (props) => {
 								}}
 							/>
 						</Box>
-						<OKRButton
-							className={`add-btn2 ${addContributorOpen === true || showTeamsOkr === true ? 'no-pointer' : ''}`}
-							icon={<AddIconSvg />}
-							color='primary'
-							title={!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? t('AddMoreContributors') : ''}
-							handleClick={onHandleAddUserClick}
-							disabled={false}
-						/>
+						{checkPermission(getPermissionResult?.employeePermissions, assignOkr) ? (
+							<OKRButton
+								className={`add-btn2 ${addContributorOpen === true || showTeamsOkr === true ? 'no-pointer' : ''}`}
+								icon={<AddIconSvg />}
+								color='primary'
+								title={
+									!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? t('AddMoreContributors') : ''
+								}
+								handleClick={onHandleAddUserClick}
+								disabled={false}
+							/>
+						) : (
+							<></>
+						)}
 					</Box>
 					{goalTypeId === 2 && showKrAddMessage === true && (
 						<FormControl fullWidth>
