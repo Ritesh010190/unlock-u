@@ -4,14 +4,7 @@ import { Box, Tab, Tabs } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { OrgIcon, PermissionIcon, UserIcon } from './svg/CommonSvgIcon';
 import { checkPermission } from '../../config/rolePermission';
-import {
-	rolePermissionModule,
-	teamsPermissionModule,
-	userPermissionModule,
-	viewOrganizationManagementPage,
-	viewRoleManagement,
-	viewUserManagementPage,
-} from './AdminConstant';
+import { viewOrganizationManagementPage, viewRoleManagement, viewUserManagementPage } from './AdminConstant';
 
 export const AdminTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;

@@ -97,7 +97,7 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 					  })
 					: [];
 			setAssignedUser(updateList);
-			setAssignedUsersCopy(updateList);
+			setAssignedUsersCopy(JSON.parse(JSON.stringify(updateList)));
 		}
 	}, [currentRoleStatus, currentRole]);
 
@@ -373,6 +373,8 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		if (isEditRole) {
 			if (assignedUserList[index].alreadyAssigned) {
 				assignedUserList[index].isRemoved = true;
+			} else {
+				assignedUserList.splice(index, 1);
 			}
 		} else {
 			assignedUserList.splice(index, 1);
