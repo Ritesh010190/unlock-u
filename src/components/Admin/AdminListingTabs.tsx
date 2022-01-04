@@ -40,20 +40,14 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 	const { t } = useTranslation();
 	return (
 		<Tabs className='admin-tabs' value={tabSelected} onChange={handleTabChange} aria-label='Admin Tabs'>
-			{checkPermission(getPermissionResult?.employeePermissions, viewUserManagementPage) ? (
+			{checkPermission(getPermissionResult?.employeePermissions, viewUserManagementPage) && (
 				<Tab icon={<UserIcon />} label={t('manageUsers')} value={0} {...a11yProps(0)} />
-			) : (
-				<></>
 			)}
-			{checkPermission(getPermissionResult?.employeePermissions, viewRoleManagement) ? (
+			{checkPermission(getPermissionResult?.employeePermissions, viewRoleManagement) && (
 				<Tab icon={<PermissionIcon />} label={t('role&Permission')} value={1} {...a11yProps(1)} />
-			) : (
-				<></>
 			)}
-			{checkPermission(getPermissionResult?.employeePermissions, viewOrganizationManagementPage) ? (
+			{checkPermission(getPermissionResult?.employeePermissions, viewOrganizationManagementPage) && (
 				<Tab icon={<OrgIcon />} label={t('organizationLabel')} value={2} {...a11yProps(2)} />
-			) : (
-				<></>
 			)}
 		</Tabs>
 	);
