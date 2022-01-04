@@ -73,16 +73,18 @@ export const RoleCard: React.FC<any> = (props) => {
 				</Box>
 				<Box className={`role-head-right ${open ? 'active' : ''}`}>
 					{checkPermission(getPermissionResult?.employeePermissions, editExistingRole) ? (
-						<OKRButton
-							className='edit-role-btn'
-							handleClick={() => handleEditRole(role)}
-							icon={<EditIcon />}
-							title={t('editDetailsTooltipText')}
-						/>
+						<>
+							<OKRButton
+								className='edit-role-btn'
+								handleClick={() => handleEditRole(role)}
+								icon={<EditIcon />}
+								title={t('editDetailsTooltipText')}
+							/>
+							<OKRButton className='role-menu-btn' handleClick={handleClick} icon={<KababIcon />} />
+						</>
 					) : (
 						<></>
 					)}
-					<OKRButton className='role-menu-btn' handleClick={handleClick} icon={<KababIcon />} />
 
 					<PopperMenu
 						anchorEl={anchorEl}
