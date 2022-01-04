@@ -33,6 +33,13 @@ export const RoleCard: React.FC<any> = (props) => {
 		setOpen(false);
 	};
 	const { t } = useTranslation();
+	const saveRoleName = () => {
+		if (roleName && roleName.trim() !== '' && roleName.trim() !== roleDetail.roleName.trim()) {
+			props.updateRoleName({ roleId: roleDetail.roleId, roleName: roleName });
+		} else if (roleName.trim() === '') {
+			setRoleName(roleDetail.roleName);
+		}
+	};
 	return (
 		<Box className='role-card'>
 			<Box className='role-head'>
@@ -54,21 +61,25 @@ export const RoleCard: React.FC<any> = (props) => {
 									onChange={(e: any) => {
 										setRoleName(e.target.value);
 									}}
-									onBlur={(e: any) => {
-										if (roleName && roleName.trim() !== '' && roleName.trim() !== roleDetail.roleName.trim()) {
-											props.updateRoleName({ roleId: roleDetail.roleId, roleName: roleName });
-										} else if (roleName.trim() === '') {
-											setRoleName(roleDetail.roleName);
+									onKeyDown={(e:any) => {
+										if(e.key === 'Enter') {
+											saveRoleName();
 										}
+									}}
+									onBlur={(e: any) => {
+										saveRoleName();
 									}}
 								/>
 							</Tooltip>
 						</Typography>
-						<DescriptionTooltip
-							{...props}
-							name={roleDetail.roleName || ''}
-							description={roleDetail.roleDescription || ''}
-						/>
+						{
+							roleDetail.roleDescription !== '' && 
+							<DescriptionTooltip
+								{...props}
+								name={roleDetail.roleName || ''}
+								description={roleDetail.roleDescription || ''}
+							/>
+						}
 					</Box>
 				</Box>
 				<Box className={`role-head-right ${open ? 'active' : ''}`}>
