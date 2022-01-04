@@ -118,7 +118,13 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 									<Grid item>
 										<Tooltip
 											title={`${
-												roleData.isDefault ? t('defaultRoleMessage') : (isEditRole && assignedUser.length > 0) ? t('activeMemberMsg') :  assignedUser.length > 0 ? t('msgStatus') : ''
+												roleData.isDefault
+													? t('defaultRoleMessage')
+													: isEditRole && assignedUser.length > 0
+													? t('activeMemberMsg')
+													: assignedUser.length > 0
+													? t('msgStatus')
+													: ''
 											}`}
 											arrow
 										>
