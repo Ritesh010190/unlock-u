@@ -486,6 +486,13 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 				>
 					<OKRButton className='kebab-icon' icon={<KebabIcon />} handleClick={handleToggle} />
 				</Badge>
+			) : currentUser && userDetail.employeeId !== currentUser.employeeId ? (
+				checkPermission(getPermissionResult.employeePermissions, feedbackModule) ||
+				checkPermission(getPermissionResult.employeePermissions, OneToOneModule) ? (
+					<OKRButton className='kebab-icon' icon={<KebabIcon />} handleClick={handleToggle} />
+				) : (
+					<></>
+				)
 			) : (
 				<OKRButton className='kebab-icon' icon={<KebabIcon />} handleClick={handleToggle} />
 			)}
