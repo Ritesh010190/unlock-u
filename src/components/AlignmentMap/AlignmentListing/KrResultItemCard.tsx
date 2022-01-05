@@ -72,7 +72,6 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 						let isContributor = false;
 						if (
 							getKRDetail &&
-							getKRDetail.length > 0 &&
 							getKRDetail.contributors &&
 							getKRDetail.contributors.length > 0
 						) {
