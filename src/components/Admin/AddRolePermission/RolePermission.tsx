@@ -167,6 +167,8 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		setSelectedUserList([]);
 		setAssignedUser([]);
 		props.setManageUsers(false);
+		setAddAnother(false);
+		setUserFormEdited(false);
 		setRoleData({
 			roleName: '',
 			roleDescription: '',
@@ -195,7 +197,6 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		};
 		setLoader(true);
 		updateRole(postData);
-		props.resetRoleStatus();
 	};
 
 	/**
@@ -207,6 +208,7 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 			showApiMsgs(t('roleUpdatedMsg'), 'success');
 			handleMenuClick();
 			fetchRolePermission();
+			props.resetRoleStatus('');
 		} else if (props.updatedRoleStatus === 'failed') {
 			setLoader(false);
 			showApiMsgs(updateRoleResponse.roleName, 'error');
@@ -500,10 +502,9 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		setSearchEmployeeText(value);
 		let filtered = originalAssignedUserList.filter((item: any) => {
 			if (
-				item.lastName.toLowerCase().includes(value.toLowerCase()) ||
-				item.firstName.toLowerCase().includes(value.toLowerCase()) ||
-				item.firstName.toLowerCase().includes(value.toLowerCase()) ||
-				item.firstName.employeeId === parseInt(value)
+				`${item.firstName} ${item.lastName}`.toLowerCase().includes(value.toLowerCase()) ||
+				item.emailId.toLowerCase().includes(value.toLowerCase()) ||
+				item.employeeId === parseInt(value)
 			) {
 				return item;
 			}
