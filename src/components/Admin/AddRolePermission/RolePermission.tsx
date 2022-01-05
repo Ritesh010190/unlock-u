@@ -132,7 +132,7 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		event.preventDefault();
 		if (type === 'save') {
 			if (validateForm()) {
-				if(roleData.roleDescription === '<p><br></p>'){
+				if (roleData.roleDescription === '<p><br></p>') {
 					roleData.roleDescription = '';
 				}
 				if (isEditRole) {
