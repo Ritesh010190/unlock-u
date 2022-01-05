@@ -230,11 +230,11 @@ export default function rolesReducer(state = INITIAL_STATE, action) {
 				updateRoleStatus: 'failed',
 				updateRoleResponse: action.error.messageList ? action.error.messageList : {},
 			};
-		case actionTypes.UPDATE_ROLE_RESET: 
+		case actionTypes.UPDATE_ROLE_RESET:
 			return {
 				...state,
 				updateRoleStatus: '',
-			}
+			};
 		default:
 			return state;
 	}
