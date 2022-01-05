@@ -478,7 +478,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	}, []);
 
 	const checkObjectiveIsPrivate = () => {
-		if(!checkPermission(getPermissionResult?.employeePermissions, assignOkr)) {
+		if (!checkPermission(getPermissionResult?.employeePermissions, assignOkr)) {
 			return true;
 		}
 		if (goalDetail.actionType === 'editKR' && goalDetail?.okr.isPrivate) {
