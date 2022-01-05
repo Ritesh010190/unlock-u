@@ -786,19 +786,23 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 													(okr.teamId && tabValue !== 1) ||
 													(!okr.teamId && userDetail.employeeId === okr.employeeId)) &&
 												keyData?.krStatusId !== Enums.KR_STATUS_PENDING && [
-													<MenuItem
-														key={'key-result-attribute'}
-														onClick={() => {
-															setAnchorEl(null);
-															setOpenMenu(false);
-															openSettingsDrawer(okr);
-														}}
-													>
-														<ListItemIcon>
-															<SettingsIcon />
-														</ListItemIcon>
-														<ListItemText primary={t('goalAttributeText')} />
-													</MenuItem>,
+													checkPermission(props.getPermissionResult?.employeePermissions, editOkrs) ? (
+														<MenuItem
+															key={'key-result-attribute'}
+															onClick={() => {
+																setAnchorEl(null);
+																setOpenMenu(false);
+																openSettingsDrawer(okr);
+															}}
+														>
+															<ListItemIcon>
+																<SettingsIcon />
+															</ListItemIcon>
+															<ListItemText primary={t('goalAttributeText')} />
+														</MenuItem>
+													) : (
+														<></>
+													),
 												],
 											((!currentUser && okr?.krStatusId === Enums.KR_STATUS_PENDING) ||
 												keyData?.krStatusId === Enums.KR_STATUS_PENDING) && [
