@@ -164,7 +164,12 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		setSelectedUserList([]);
 		setAssignedUser([]);
 		props.setManageUsers(false);
-		setRoleData({});
+		setRoleData({
+			roleName: '',
+			roleDescription: '',
+			isActive: true,
+			isEditable: true,
+		});
 	};
 
 	/**
@@ -187,6 +192,7 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		};
 		setLoader(true);
 		updateRole(postData);
+		props.resetRoleStatus();
 	};
 
 	/**
@@ -205,7 +211,7 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	}, [props.updatedRoleStatus]);
 
 	/**
-	 * Save or update role
+	 * Save role
 	 */
 	const saveNewRoleAndPermission = async () => {
 		const roleObj = { ...roleData };
