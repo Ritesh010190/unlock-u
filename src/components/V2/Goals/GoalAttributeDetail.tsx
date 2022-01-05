@@ -1306,7 +1306,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								)}
 							</Box>
 						)}
-						{(nature !== 0 || loggedInUserDetail.isTeamLeader || isCoachAccess) && (
+						{(nature !== 0 || loggedInUserDetail.isTeamLeader || isCoachAccess) ? (
 							<Box className='assignment-type-div'>
 								{/* Creation flow and if its user okr */}
 								{(loggedInUserDetail.isTeamLeader || isCoachAccess) &&
@@ -1314,7 +1314,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 										goalsAttribute.goalStatusId === 1 ||
 										goalsAttribute.owner === loggedInUserDetail.employeeId ||
 										goalsAttribute.isCoach) &&
-									(!goalsAttribute.importedId || goalsAttribute.importedId === Enums.ZERO) && (
+									(!goalsAttribute.importedId || goalsAttribute.importedId === Enums.ZERO) ? (
 										<Box>
 											{
 												/*!objectiveDetail.isPrivate && (*/
@@ -1379,6 +1379,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 												/*)*/
 											}
 										</Box>
+									):(
+										<></>
 									)}
 
 								{/* if Contributor */}
@@ -1474,6 +1476,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 									myTeams={myTeams}
 								></TeamsOkr>
 							</Box>
+						) : (
+							<></>
 						)}
 
 						<Box>
