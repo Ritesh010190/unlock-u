@@ -497,10 +497,9 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		setSearchEmployeeText(value);
 		let filtered = originalAssignedUserList.filter((item: any) => {
 			if (
-				item.lastName.toLowerCase().includes(value.toLowerCase()) ||
-				item.firstName.toLowerCase().includes(value.toLowerCase()) ||
-				item.firstName.toLowerCase().includes(value.toLowerCase()) ||
-				item.firstName.employeeId === parseInt(value)
+				(`${item.firstName} ${item.lastName}`).toLowerCase().includes(value.toLowerCase()) ||
+				item.emailId.toLowerCase().includes(value.toLowerCase()) ||
+				item.employeeId === parseInt(value)
 			) {
 				return item;
 			}
