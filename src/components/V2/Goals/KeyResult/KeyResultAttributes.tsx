@@ -49,6 +49,8 @@ import { CallOutTooltip } from '../../../OkrAction/CallOutTooltip';
 import { AssignContributors } from '../../../Common/assignment/AssignContributors';
 import { getLocalStorageItem } from '../../../../services/StorageService';
 import { calloutsDataForKeyResult, defaultCalloutProps } from '../../../../config/constant';
+import { checkPermission } from '../../../../config/rolePermission';
+import { assignOkr } from '../../../Admin/AdminConstant';
 
 export const KeyResultAttributes: React.FC<any> = (props) => {
 	const {
@@ -72,6 +74,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		goalDetail,
 		year,
 		activeOnboardingPanel,
+		getPermissionResult,
 	} = props;
 	const [metricData, setMetricData] = useState<any>([]);
 	const [openCalender, setOpenCalender] = useState<boolean>(false);
@@ -475,6 +478,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	}, []);
 
 	const checkObjectiveIsPrivate = () => {
+		if(!checkPermission(getPermissionResult?.employeePermissions, assignOkr)) {
+			return true;
+		}
 		if (goalDetail.actionType === 'editKR' && goalDetail?.okr.isPrivate) {
 			return true;
 		}
