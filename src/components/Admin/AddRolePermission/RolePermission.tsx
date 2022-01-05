@@ -164,6 +164,7 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		setSelectedUserList([]);
 		setAssignedUser([]);
 		props.setManageUsers(false);
+		setAddAnother(false);
 		setRoleData({
 			roleName: '',
 			roleDescription: '',
@@ -192,7 +193,6 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		};
 		setLoader(true);
 		updateRole(postData);
-		props.resetRoleStatus();
 	};
 
 	/**
@@ -204,6 +204,7 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 			showApiMsgs(t('roleUpdatedMsg'), 'success');
 			handleMenuClick();
 			fetchRolePermission();
+			props.resetRoleStatus('');
 		} else if (props.updatedRoleStatus === 'failed') {
 			setLoader(false);
 			showApiMsgs(updateRoleResponse.roleName, 'error');
