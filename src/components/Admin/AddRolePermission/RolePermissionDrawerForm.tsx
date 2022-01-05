@@ -114,33 +114,40 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 								</Collapse>
 							</Box>
 							<Box className='drawer-input-field'>
-								<Grid className='status-field' component='label' container alignItems='center' spacing={1}>
-									<Grid item>
-										<Tooltip
-											title={`${
-												roleData.isDefault ? t('defaultRoleMessage') : assignedUser.length > 0 ? t('msgStatus') : ''
-											}`}
-											arrow
-										>
-											<span>
+								<Box className='role-status-field'>
+									<Tooltip
+										title={`${
+											roleData.isDefault
+												? t('defaultRoleMessage')
+												: isEditRole && assignedUser.length
+												? t('activeMemberMsg')
+												: assignedUser.length > 0
+												? t('msgStatus')
+												: ''
+										}`}
+										arrow
+										className='role-status-tooltip'
+									>
+										<Grid component='label' container alignItems='center' spacing={1}>
+											<Grid item>
 												<AddStatusIcon />
 												{t('statusLabel')}
-											</span>
-										</Tooltip>
-									</Grid>
-									<Grid item>
-										<Box className={assignedUser.length > 0 ? 'disableStatus' : ''}>
-											<Switch
-												id='roleStatus'
-												name='isActive'
-												disabled={assignedUser.length > 0 || roleData.isDefault}
-												checked={roleData.isActive}
-												onChange={handleChangeValue}
-												inputProps={{ 'aria-label': 'controlled' }}
-											/>
-										</Box>
-									</Grid>
-								</Grid>
+											</Grid>
+											<Grid item>
+												<Box className={assignedUser.length > 0 ? 'disableStatus' : ''}>
+													<Switch
+														id='roleStatus'
+														name='isActive'
+														disabled={assignedUser.length > 0 || roleData.isDefault}
+														checked={roleData.isActive}
+														onChange={handleChangeValue}
+														inputProps={{ 'aria-label': 'controlled' }}
+													/>
+												</Box>
+											</Grid>
+										</Grid>
+									</Tooltip>
+								</Box>
 							</Box>
 							<Box className='drawer-input-field drawer-input-blug-bg'>
 								<UserAvatarGroup

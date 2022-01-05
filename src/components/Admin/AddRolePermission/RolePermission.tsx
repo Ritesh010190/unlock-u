@@ -76,7 +76,7 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		};
 	}, []);
 
-	/** 
+	/**
 	 * Auto redirection to manage user
 	 */
 	useEffect(() => {
@@ -164,7 +164,14 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		setSelectedUserList([]);
 		setAssignedUser([]);
 		props.setManageUsers(false);
-		setRoleData({});
+		setAddAnother(false);
+		setUserFormEdited(false);
+		setRoleData({
+			roleName: '',
+			roleDescription: '',
+			isActive: true,
+			isEditable: true,
+		});
 	};
 
 	/**
@@ -190,7 +197,7 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	};
 
 	/**
-	 * update role status callback 
+	 * update role status callback
 	 */
 	useEffect(() => {
 		if (props.updatedRoleStatus === 'success') {
@@ -198,6 +205,7 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 			showApiMsgs(t('roleUpdatedMsg'), 'success');
 			handleMenuClick();
 			fetchRolePermission();
+			props.resetRoleStatus('');
 		} else if (props.updatedRoleStatus === 'failed') {
 			setLoader(false);
 			showApiMsgs(updateRoleResponse.roleName, 'error');
@@ -205,7 +213,7 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	}, [props.updatedRoleStatus]);
 
 	/**
-	 * Save or update role
+	 * Save role
 	 */
 	const saveNewRoleAndPermission = async () => {
 		const roleObj = { ...roleData };
@@ -461,7 +469,7 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	/**
 	 * Handle filter in add user drawer
 	 * @param option Object
-	 * @param searchText string 
+	 * @param searchText string
 	 * @returns boolean
 	 */
 	const customFilter = (option: any, searchText: any) => {
@@ -491,10 +499,9 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		setSearchEmployeeText(value);
 		let filtered = originalAssignedUserList.filter((item: any) => {
 			if (
-				item.lastName.toLowerCase().includes(value.toLowerCase()) ||
-				item.firstName.toLowerCase().includes(value.toLowerCase()) || 
-				item.firstName.toLowerCase().includes(value.toLowerCase()) || 
-				item.firstName.employeeId === parseInt(value)
+				`${item.firstName} ${item.lastName}`.toLowerCase().includes(value.toLowerCase()) ||
+				item.emailId.toLowerCase().includes(value.toLowerCase()) ||
+				item.employeeId === parseInt(value)
 			) {
 				return item;
 			}

@@ -497,7 +497,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				return true;
 			}
 		}
-		if (objectiveDetail?.isPrivate) {
+		if (objectiveDetail?.isPrivate === true) {
 			return true;
 		}
 		return false;
