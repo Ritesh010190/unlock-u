@@ -168,7 +168,7 @@ export default function rolesReducer(state = INITIAL_STATE, action) {
 				...state,
 				currentRoleStatus: 'pending',
 				currentRole: [],
-				updateRoleStatus: false,
+				updateRoleStatus: '',
 			};
 		case actionTypes.GET_ROLE_SUCCESS:
 			return {
@@ -229,6 +229,11 @@ export default function rolesReducer(state = INITIAL_STATE, action) {
 				...state,
 				updateRoleStatus: 'failed',
 				updateRoleResponse: action.error.messageList ? action.error.messageList : {},
+			};
+		case actionTypes.UPDATE_ROLE_RESET:
+			return {
+				...state,
+				updateRoleStatus: '',
 			};
 		default:
 			return state;
