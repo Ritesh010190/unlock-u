@@ -1124,6 +1124,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 													calloutsData={calloutsData}
 													updateCalloutPanel={props.updateCalloutPanel}
 													activeOnboardingPanel={activeOnboardingPanel}
+													getPermissionResult={getPermissionResult}
 												/>
 											) : (
 												<Box className='kr-assign-contributor assignee-data'>
