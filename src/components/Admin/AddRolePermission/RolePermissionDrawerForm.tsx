@@ -117,7 +117,7 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 								<Box className='role-status-field'>
 									<Tooltip
 										title={`${
-											roleData.isDefault ? t('defaultRoleMessage') : assignedUser.length > 0 ? t('msgStatus') : ''
+											roleData.isDefault ? t('defaultRoleMessage') : (isEditRole && assignedUser.length) ? t('activeMemberMsg') : assignedUser.length > 0 ? t('msgStatus') : ''
 										}`}
 										arrow
 										className='role-status-tooltip'
