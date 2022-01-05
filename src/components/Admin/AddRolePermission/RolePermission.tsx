@@ -165,6 +165,7 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		setAssignedUser([]);
 		props.setManageUsers(false);
 		setAddAnother(false);
+		setUserFormEdited(false);
 		setRoleData({
 			roleName: '',
 			roleDescription: '',
@@ -498,7 +499,7 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		setSearchEmployeeText(value);
 		let filtered = originalAssignedUserList.filter((item: any) => {
 			if (
-				(`${item.firstName} ${item.lastName}`).toLowerCase().includes(value.toLowerCase()) ||
+				`${item.firstName} ${item.lastName}`.toLowerCase().includes(value.toLowerCase()) ||
 				item.emailId.toLowerCase().includes(value.toLowerCase()) ||
 				item.employeeId === parseInt(value)
 			) {

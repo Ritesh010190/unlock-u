@@ -28,7 +28,7 @@ const INITIAL_STATE = {
 	updateRoleNameFailed: false,
 	roleNameData: {},
 	updateRoleResponse: {},
-	updateRoleStatus: false,
+	updateRoleStatus: '',
 };
 
 export default function rolesReducer(state = INITIAL_STATE, action) {
