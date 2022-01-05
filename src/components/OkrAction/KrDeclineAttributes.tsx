@@ -3,6 +3,8 @@ import './../V2/Goals/OkrListing/style.scss';
 import { OKRDrawer } from '../Common/OKRDrawer';
 import { KrDeclineAttributesDetail } from './KrDeclineAttributesDetail';
 import clone from 'clone';
+import { OneToOneModule } from '../Admin/AdminConstant';
+import { checkPermission } from '../../config/rolePermission';
 
 export const KrDeclineAttributes: React.FC<any> = (props) => {
 	const { open, handleDeclineDrawerClose, okr, loader, kr, KRType } = props;
@@ -103,7 +105,9 @@ export const KrDeclineAttributes: React.FC<any> = (props) => {
 				cancelBtnIcon={''}
 				loader={loader}
 				isSaveButtonDisabled={!declineMessage ? true : false}
-				isCancelButtonDisabled={false}
+				isCancelButtonDisabled={
+					checkPermission(props.getPermissionResult?.employeePermissions, OneToOneModule) ? false : true
+				}
 			/>
 		</Fragment>
 	);
