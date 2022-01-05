@@ -140,8 +140,14 @@ export const RoleCard: React.FC<any> = (props) => {
 				</Box>
 			</Box>
 			<Box className='role-content'>
-				<Box className='user-avatar-count' onClick={() => handleManageUsersTab(role)}>
-					{/*add remove-blue class when user count is not more then 1 */}
+				<Box
+					className='user-avatar-count'
+					onClick={() =>
+						checkPermission(getPermissionResult?.employeePermissions, editExistingRole)
+							? handleManageUsersTab(role)
+							: {}
+					}
+				>
 					<AvatarGroup max={1}>
 						<Avatar alt='User Avtar'>
 							<UserAvtarIcon />
