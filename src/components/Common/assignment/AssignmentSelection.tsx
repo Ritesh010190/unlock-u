@@ -65,11 +65,8 @@ export const AssignmentSelection: React.FC<any> = (props) => {
 					</span>
 				</Box>
 			)}
-			{
-				(
-					checkPermission(getPermissionResult?.employeePermissions, assignOkr) && 
-					(currentGoalId === 2 || (currentGoalId === 1 && selectedTeams.length > 0))
-				) ? (
+			{checkPermission(getPermissionResult?.employeePermissions, assignOkr) &&
+			(currentGoalId === 2 || (currentGoalId === 1 && selectedTeams.length > 0)) ? (
 				<AssignContributors
 					updatePage={props.updatePage}
 					getOwnerTeamsData={props.getOwnerTeamsData}
@@ -107,7 +104,7 @@ export const AssignmentSelection: React.FC<any> = (props) => {
 					updateCalloutPanel={() => {}}
 					getPermissionResult={getPermissionResult}
 				/>
-			):(
+			) : (
 				<></>
 			)}
 		</Box>
