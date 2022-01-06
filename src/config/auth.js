@@ -1,14 +1,13 @@
 import axios from 'axios';
 import { clearLocalStorage, getLocalStorageItem, setLocalStorageItem } from '../services/StorageService';
 import store from '../store/configureStore';
-import { fetchNotification, fetchNotificationForAdmin } from '../action/notification';
+import { userUnreadNotification, adminUnreadNotification } from '../action/notification';
 import jwtDecode from 'jwt-decode';
 import { loginRequest, msalConfig } from '../config/azureAuthConfig';
 import { PublicClientApplication } from '@azure/msal-browser';
-import { LOGOUT_INITIATOR_URL } from '../config/app-url';
 import { DefaultOrigin, AZURE_LOGOUTURI } from '../config/constant';
 import { userIdentity, currentCycle } from '../config/utils';
-
+import { AuthenticatedTemplate, UnauthenticatedTemplate, useMsal, useIsAuthenticated } from '@azure/msal-react';
 const msalInstance = new PublicClientApplication(msalConfig);
 
 axios.interceptors.request.use((req) => {
@@ -24,7 +23,7 @@ axios.interceptors.request.use((req) => {
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 
 	var tokenExpTime = toDate(token.exp); // get current date
-	tokenExpTime.setHours(tokenExpTime.getHours(), tokenExpTime.getMinutes() - 5, 0, 0); //set token exp time to 5 min before
+	tokenExpTime.setHours(tokenExpTime.getHours(), tokenExpTime.getMinutes() - 10, 0, 0); //set token exp time to 5 min before
 
 	if (loginRequired && userDetail) {
 		if (token === null || tokenExpTime <= toDate(Date.now())) {
@@ -37,11 +36,11 @@ axios.interceptors.request.use((req) => {
 		((req && req.method === 'post') || req.method === 'put' || req.method === 'delete')
 	) {
 		setTimeout(() => {
-			const data = `employeeId=${userDetail.employeeId}`;
+			const data = `EmployeeId=${userDetail.employeeId}`;
 			if (getLocalStorageItem('LoginAs') === 'admin') {
-				store.dispatch(fetchNotificationForAdmin(data));
+				store.dispatch(adminUnreadNotification(data));
 			} else {
-				store.dispatch(fetchNotification(data));
+				store.dispatch(userUnreadNotification(data));
 			}
 		}, 2000);
 	}
@@ -55,6 +54,8 @@ axios.interceptors.request.use((req) => {
 // for multiple requests
 let isRefreshing = false;
 let failedQueue = [];
+let isRefreshed = false;
+let newToken = {};
 
 const processQueue = (error, token = null) => {
 	failedQueue.forEach((prom) => {
@@ -79,6 +80,10 @@ axios.interceptors.response.use(
 		} else if (error.response.status === 403) {
 			window.location = '/forbidden';
 		} else if (error.response.status === 401 && !originalRequest._retry) {
+			if (isRefreshed) {
+				originalRequest.headers['Authorization'] = 'Bearer ' + newToken;
+				return axios(originalRequest);
+			}
 			if (isRefreshing) {
 				return new Promise(function (resolve, reject) {
 					failedQueue.push({ resolve, reject });
@@ -88,7 +93,11 @@ axios.interceptors.response.use(
 						return axios(originalRequest);
 					})
 					.catch((err) => {
-						logoutUser();
+						//logoutUser();
+						clearLocalStorage();
+						sessionStorage.clear();
+						//handleLogin('redirect');
+						window.location.href = window.location.origin;
 						return Promise.reject(err);
 					});
 			}
@@ -103,17 +112,47 @@ axios.interceptors.response.use(
 						account: msalAccounts,
 					})
 					.then((response) => {
-						setLocalStorageItem('tokenId', JSON.stringify(response.idToken));
-						setLocalStorageItem('accessTokenId', JSON.stringify(response.accessToken));
-						axios.defaults.headers.common['Authorization'] = 'Bearer ' + response.idToken;
-						originalRequest.headers['Authorization'] = 'Bearer ' + response.idToken;
-						processQueue(null, response.idToken);
-						resolve(axios(originalRequest));
+						const token = jwtDecode(response.idToken);
+						if (token === null || token == null) {
+							//logoutUser();
+							console.log('401-token-null');
+							clearLocalStorage();
+							sessionStorage.clear();
+							//handleLogin('redirect');
+							window.location.href = window.location.origin;
+						} else {
+							var tokenExpTime = toDate(token.exp); // get current date
+							if (tokenExpTime <= toDate(Date.now())) {
+								console.log('401-token-sametoken-tokenExpTime', tokenExpTime);
+								console.log('401-token-sametoken-currentdateTime', toDate(Date.now()));
+								//logoutUser();
+								clearLocalStorage();
+								sessionStorage.clear();
+								//handleLogin('redirect');
+								window.location.href = window.location.origin;
+							} else {
+								setLocalStorageItem('tokenId', JSON.stringify(response.idToken));
+								setLocalStorageItem('accessTokenId', JSON.stringify(response.accessToken));
+								axios.defaults.headers.common['Authorization'] = 'Bearer ' + response.idToken;
+								originalRequest.headers['Authorization'] = 'Bearer ' + response.idToken;
+								isRefreshed = true;
+								newToken = response.idToken;
+								console.log('401-token-newtoken-tokenExpTime', tokenExpTime);
+								console.log('401-token-newtoken-currentdateTime', toDate(Date.now()));
+								processQueue(null, response.idToken);
+								resolve(axios(originalRequest));
+							}
+						}
 					})
 					.catch((err) => {
+						console.log('401-token-error', error);
 						processQueue(err, null);
 						reject(err);
-						logoutUser();
+						//logoutUser();
+						clearLocalStorage();
+						sessionStorage.clear();
+						//handleLogin('redirect');
+						window.location.href = window.location.origin;
 					})
 					.finally(() => {
 						isRefreshing = false;
@@ -124,7 +163,29 @@ axios.interceptors.response.use(
 		return Promise.reject(error);
 	}
 );
-
+//AAD login
+const handleLogin = (loginType) => {
+	if (loginType === 'redirect') {
+		// handle auth redired/do all initial setup for msal
+		msalInstance
+			.handleRedirectPromise()
+			.then((authResult) => {
+				// Check if user signed in
+				const accounts = JSON.parse(getLocalStorageItem('msalAccounts'));
+				const isAuthenticated = getLocalStorageItem('isAuthenticated');
+				if (!accounts || !isAuthenticated) {
+					// redirect anonymous user to login page
+					msalInstance.loginRedirect(loginRequest).catch((error) => {
+						console.log(error);
+					});
+				}
+			})
+			.catch((err) => {
+				// TODO: Handle errors
+				console.log(err);
+			});
+	}
+};
 const refreshToken = () => {
 	const msalAccounts = JSON.parse(getLocalStorageItem('msalAccounts'));
 	msalInstance
@@ -133,34 +194,44 @@ const refreshToken = () => {
 			account: msalAccounts,
 		})
 		.then((response) => {
-			setLocalStorageItem('tokenId', JSON.stringify(response.idToken));
-			setLocalStorageItem('accessTokenId', JSON.stringify(response.accessToken));
+			const token = jwtDecode(response.idToken);
+			if (token === null) {
+				console.log('refreshToken-token-null');
+				clearLocalStorage();
+				sessionStorage.clear();
+				window.location.href = window.location.origin;
+				//logoutUser();
+			} else {
+				var tokenExpTime = toDate(token.exp); // get current date
+				if (tokenExpTime <= toDate(Date.now())) {
+					console.log('refreshToken-token-sametoken-tokenExpTime', tokenExpTime);
+					console.log('refreshToken-token-sametoken-currentdateTime', toDate(Date.now()));
+					//logoutUser();
+					clearLocalStorage();
+					sessionStorage.clear();
+					window.location.href = window.location.origin;
+				} else {
+					setLocalStorageItem('tokenId', JSON.stringify(response.idToken));
+					setLocalStorageItem('accessTokenId', JSON.stringify(response.accessToken));
+					console.log('refreshToken-token-newtoken-tokenExpTime', tokenExpTime);
+					console.log('refreshToken-token-newtoken-currentdateTime', toDate(Date.now()));
+				}
+			}
 		})
 		.catch((error) => {
+			console.log('refreshToken-token-error', error);
 			console.log(error);
-			logoutUser();
+			//logoutUser();
+			clearLocalStorage();
+			sessionStorage.clear();
+			window.location.href = window.location.origin;
 		});
 };
 const logoutUser = () => {
-	const msalAccounts = JSON.parse(getLocalStorageItem('msalAccounts'));
-	if (msalAccounts) {
-		msalInstance
-			.logoutRedirect({
-				account: msalAccounts,
-				postLogoutRedirectUri: LOGOUT_INITIATOR_URL,
-			})
-			.catch((err) => {
-				clearLocalStorage();
-				sessionStorage.clear();
-				window.location.href = AZURE_LOGOUTURI;
-			});
-	} else {
-		clearLocalStorage();
-		sessionStorage.clear();
-		window.location.href = AZURE_LOGOUTURI;
-	}
+	clearLocalStorage();
+	sessionStorage.clear();
+	window.location.href = AZURE_LOGOUTURI;
 };
-
 const toDate = (eObj) => {
 	var currentDate = new Date();
 	var mEpoch = eObj;

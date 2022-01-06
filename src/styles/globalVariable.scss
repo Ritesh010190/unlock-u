@@ -33,9 +33,9 @@ $color9Light3: rgba(98, 98, 98, 0.3);
 $color9Light4: rgba(98, 98, 98, 0.7);
 $color9Light5: rgba(98, 98, 98, 0.2);
 
-
 $color10: #efefef;
-$color10Light1: rgba(239, 239,239, 0.2);
+$color10Light1: rgba(239, 239, 239, 0.2);
+$color10Light2: rgba(239, 239, 239, 0.7);
 
 $color11: #0cbc74;
 $color12: #cee3ff;
@@ -46,6 +46,8 @@ $color15: #fda4a0;
 $color16: #fff1f0;
 $color17: #df6321;
 $color18: #798819;
+$color19: #ff2200;
+$color20: #ffc200;
 
 $backgroundColor1: #ffffff;
 $backgroundColor2: #e5f0ff;
@@ -401,5 +403,34 @@ $lineHeightSmall2: 14px;
 	}
 	100% {
 		opacity: 1;
+	}
+}
+
+@keyframes rotation {
+	0% {
+		transform: rotateZ(0deg);
+	}
+	100% {
+		transform: rotateZ(360deg);
+	}
+}
+@-webkit-keyframes rotation {
+	0% {
+		opacity: 0;
+		@include transform(translateY(-100px));
+	}
+	100% {
+		opacity: 1;
+		@include transform(translateY(0));
+	}
+}
+@-moz-keyframes rotation {
+	0% {
+		opacity: 0;
+		@include transform(translateY(-100px));
+	}
+	100% {
+		opacity: 1;
+		@include transform(translateY(0));
 	}
 }

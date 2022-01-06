@@ -79,13 +79,13 @@ const UltraCompactObjectiveCard: React.FC<any> = (props: any) => {
 	const isTeamArraySame = (goal: any, objective: any) => {
 		//This check is here for only 1 team as of now;
 		let isSame = true;
-		if (goal.teamOkrRequests.length != objective.teamOkrRequests.length) {
+		if (goal.teamOkrRequests.length !== objective.teamOkrRequests.length) {
 			isSame = false;
 		} else if (goal.teamOkrRequests.length === 0 && objective.teamOkrRequests.length === 0) {
 			isSame = true;
 		} else if (!goal.teamOkrRequests[0].id && objective.teamOkrRequests[0].id) {
 			isSame = false;
-		} else if (goal.teamOkrRequests[0].id != objective.teamOkrRequests[0].id) {
+		} else if (goal.teamOkrRequests[0].id !== objective.teamOkrRequests[0].id) {
 			isSame = false;
 		}
 		return isSame;
@@ -96,7 +96,7 @@ const UltraCompactObjectiveCard: React.FC<any> = (props: any) => {
 		let goalNew = objectiveDetail;
 		if (isPopup === true) {
 			goalNew = dataUpdated.okr;
-			if (goalNew.goalTypeId == 1 && goalPrev.teamOkrRequests && goalPrev.teamOkrRequests.length > 0) {
+			if (goalNew.goalTypeId === 1 && goalNew.teamOkrRequests && goalNew.teamOkrRequests.length > 0) {
 				goalNew.teamOkrRequests[0].id = goalNew.teamOkrRequests[0].teamId;
 			}
 		}
@@ -119,7 +119,7 @@ const UltraCompactObjectiveCard: React.FC<any> = (props: any) => {
 					(goalPrev.endDate && goalNew.endDate !== goalPrev.endDate);
 			}
 		}
-		if (!isUpdated && goalPrev.goalTypeId && goalPrev.goalTypeId != goalNew.goalTypeId) {
+		if (!isUpdated && goalPrev.goalTypeId && goalPrev.goalTypeId !== goalNew.goalTypeId) {
 			isUpdated =
 				goalPrev.goalTypeId !== 1 ||
 				(goalPrev.teamOkrRequests !== undefined &&
@@ -128,8 +128,8 @@ const UltraCompactObjectiveCard: React.FC<any> = (props: any) => {
 					!isTeamArraySame(goalPrev, goalNew));
 		} else if (
 			!isUpdated &&
-			goalPrev.goalTypeId == 1 &&
-			goalNew.goalTypeId == 1 &&
+			goalPrev.goalTypeId === 1 &&
+			goalNew.goalTypeId === 1 &&
 			goalPrev.teamOkrRequests !== undefined &&
 			goalNew.teamOkrRequests !== undefined
 		) {
@@ -138,7 +138,7 @@ const UltraCompactObjectiveCard: React.FC<any> = (props: any) => {
 		if (
 			(isUpdated || isUpdated === undefined) &&
 			!isPopup &&
-			(goalPrev.goalTypeId == 2 || (goalPrev.goalTypeId == undefined && goalNew.goalTypeId == 2))
+			(goalPrev.goalTypeId === 2 || (goalPrev.goalTypeId === undefined && goalNew.goalTypeId === 2))
 		) {
 			isUpdated = true;
 		}
@@ -255,33 +255,48 @@ const UltraCompactObjectiveCard: React.FC<any> = (props: any) => {
 	};
 
 	const openSettingsDrawer = async (okrObj: any) => {
-		let okrs = JSON.parse(JSON.stringify(listOkrResult));
-		let currentORK = okrs.myGoalOkrResponses.filter((item: any) => item.goalObjectiveId === okrObj.objectiveId);
-		let getKR = currentORK[0].myGoalsDetails;
-		currentORK[0] = {
-			...currentORK[0],
-			myGoalsDetails: currentORK[0].myGoalsDetails.map((i: any) => ({
-				...i,
-				contributors: i.contributors.filter((item: any) => !item.isSource && item.employeeId !== userDetail.employeeId),
-			})),
-		};
-		let obj = {
-			kr: getKR,
-			okr: currentORK[0],
-			actionType: 'editGoal',
-			goalDetail: {},
-			showAttributeDrawer: true,
-		};
-		// getKR[0] = {
-		// 	...getKR[0],
-		// 	contributors: getKR[0].contributors.filter(
-		// 		(item: any) => !item.isSource && item.employeeId !== userDetail.employeeId
-		// 	),
+		Promise.allSettled([props.getOkrDetail(okrObj.objectiveId)]).then((response: any) => {
+			const okrData = response[0].value.data.entity;
+			let obj = {
+				kr: okrData.myGoalsDetails,
+				okr: okrData,
+				actionType: 'editGoal',
+				goalDetail: {},
+				showAttributeDrawer: true,
+			};
+			setObjectiveDetail({ ...objectiveDetail, owner: okrData.owner });
+			setGoalsAttribute(okrData);
+			setOpenObjectAttribute(true);
+			setdataUpdated(obj);
+		});
+		// let okrs = JSON.parse(JSON.stringify(listOkrResult));
+		// setObjectiveDetail({ ...objectiveDetail, owner: okrObj.owner });
+		// let currentORK = okrs.myGoalOkrResponses.filter((item: any) => item.goalObjectiveId === okrObj.objectiveId);
+		// let getKR = currentORK[0].myGoalsDetails;
+		// currentORK[0] = {
+		// 	...currentORK[0],
+		// 	myGoalsDetails: currentORK[0].myGoalsDetails.map((i: any) => ({
+		// 		...i,
+		// 		contributors: i.contributors.filter((item: any) => !item.isSource && item.employeeId !== userDetail.employeeId),
+		// 	})),
 		// };
-		// console.log(getKR, currentORK)
-		setGoalsAttribute(currentORK[0]);
-		setOpenObjectAttribute(true);
-		setdataUpdated(obj);
+		// let obj = {
+		// 	kr: getKR,
+		// 	okr: currentORK[0],
+		// 	actionType: 'editGoal',
+		// 	goalDetail: {},
+		// 	showAttributeDrawer: true,
+		// };
+		// // getKR[0] = {
+		// // 	...getKR[0],
+		// // 	contributors: getKR[0].contributors.filter(
+		// // 		(item: any) => !item.isSource && item.employeeId !== userDetail.employeeId
+		// // 	),
+		// // };
+		// // console.log(getKR, currentORK)
+		// setGoalsAttribute(currentORK[0]);
+		// setOpenObjectAttribute(true);
+		// setdataUpdated(obj);
 		// setGoalDetail(obj);
 	};
 
@@ -298,18 +313,27 @@ const UltraCompactObjectiveCard: React.FC<any> = (props: any) => {
 						}`}
 					>
 						<Box className='cardHeader-col1'>
-							<Box className='cardFlag'>
-								<img src={OKRFlag} alt='Okr flag' />
+							<Box className='okr-nature-type-tag'>
+								{okr?.goalNatureId === 1 ? (
+									<Typography className='operational'>{t('aspirationalLevel')}</Typography>
+								) : (
+									<Typography className='aspirational'>{t('operationalLevel')}</Typography>
+								)}
 							</Box>
-							<Box className='okr-after-edit'>
-								<ListTooltip
-									objName={okr?.name || ''}
-									description={okr?.objectiveDescription || ''}
-									alignmentMapDescription={true}
-									characterCount={18}
-									titleClassName={'cardTitle'}
-									diagramInstance={props.diagramInstance}
-								/>
+							<Box display='flex'>
+								<Box className='cardFlag'>
+									<img src={OKRFlag} alt='Okr flag' />
+								</Box>
+								<Box className='okr-after-edit'>
+									<ListTooltip
+										objName={okr?.name || ''}
+										description={okr?.objectiveDescription || ''}
+										alignmentMapDescription={true}
+										characterCount={18}
+										titleClassName={'cardTitle'}
+										diagramInstance={props.diagramInstance}
+									/>
+								</Box>
 							</Box>
 						</Box>
 						<Box className='cardHeader-col2'>

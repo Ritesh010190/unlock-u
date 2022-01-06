@@ -77,7 +77,7 @@ export default function Login(props) {
 								}
 								setLocalStorageItem(
 									'TenantId',
-									resp != null && resp.data != null && resp.data.entity != null ? resp.data.entity.tenant : ''
+									resp !== null && resp.data !== null && resp.data.entity !== null ? resp.data.entity.tenant : ''
 								);
 							})
 							.catch((e) => {
@@ -149,9 +149,10 @@ export default function Login(props) {
 		let id = queryString[1] ? queryString[1] : '';
 
 		const isAuthenticated = getLocalStorageItem('isAuthenticated');
+		console.log('isAuthenticated=', isAuthenticated);
 		if (id !== '') {
 			callLoginPostAPI(id).then((response) => {
-				if (response.status == 401) {
+				if (response.status === 401) {
 					clearLocalStorage();
 					sessionStorage.clear();
 					window.location.href = LOGOUT_INITIATOR_URL;
@@ -168,7 +169,7 @@ export default function Login(props) {
 							.then((resp) => {
 								setLocalStorageItem(
 									'TenantId',
-									resp != null && resp.data != null && resp.data.entity != null ? resp.data.entity.tenant : ''
+									resp !== null && resp.data !== null && resp.data.entity !== null ? resp.data.entity.tenant : ''
 								);
 								//avoid multiple calls
 								if (resp.data.status === 200) {
@@ -188,7 +189,7 @@ export default function Login(props) {
 								}
 								setLocalStorageItem(
 									'TenantId',
-									resp != null && resp.data != null && resp.data.entity != null ? resp.data.entity.tenant : ''
+									resp !== null && resp.data !== null && resp.data.entity !== null ? resp.data.entity.tenant : ''
 								);
 							})
 							.catch((e) => {

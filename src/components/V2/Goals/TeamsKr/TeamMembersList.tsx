@@ -1,4 +1,4 @@
-import React, { Fragment, useState, useCallback, useEffect, useRef } from 'react';
+import React, { Fragment, useState, useEffect, useRef } from 'react';
 import noRecordFound from '../../../../images/search-placeholder.svg';
 import {
 	Avatar,
@@ -14,11 +14,11 @@ import {
 import { getUserName, getRandomBackgroundColor, getRandomColor } from '../../../../config/utils';
 import _ from 'lodash';
 import { OKRDrawer } from '../../../Common/OKRDrawer';
-import { SearchUsers } from '../../../Common/SearchUsers';
 import GlobalSearch from '../../../Common/GlobalSearch';
 import { LinkDeleteIcon, ExternalContributorIcon } from '../../../../config/svg/CommonSvg';
 import { useSnackbar } from 'notistack';
-import { getLocalStorageItem } from '../../../../services/StorageService';
+import { getLocalStorageItem, removeLocalStorageItem } from '../../../../services/StorageService';
+import AlertDialog from '../../../Common/Dialog';
 
 export const TeamMembersList: React.FC<any> = (props) => {
 	const {
@@ -46,6 +46,8 @@ export const TeamMembersList: React.FC<any> = (props) => {
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const [intermediateList, setIntermediateList] = useState<any[]>([]);
+	const [subModalProps, setSubModalProps] = useState<any>(null);
+	const [defaultSelectedTeamsData, setDefaultSelectedTeamsData] = useState(null);
 
 	useEffect(() => {
 		if (
@@ -56,6 +58,9 @@ export const TeamMembersList: React.FC<any> = (props) => {
 		) {
 			setSelectedTeamIds(selectedTeamIds);
 			setParentSelection(selectedTeamIds);
+			if (defaultSelectedTeamsData === null && selectedTeamIds.length > 0) {
+				setDefaultSelectedTeamsData(selectedTeamIds);
+			}
 		}
 	}, [selectedTeamIds]);
 
@@ -163,8 +168,9 @@ export const TeamMembersList: React.FC<any> = (props) => {
 			teamName: childData.organisationName,
 			teambackGroundColorCode: childData.backGroundColorCode,
 			teamcolorCode: childData.colorCode,
-			startValue: 0,
-			targetValue: 0,
+			startValue: keyAttribute.startValue ? keyAttribute.startValue : keyData.startValue,
+			targetValue: keyAttribute.targetValue ? keyAttribute.targetValue : keyData.targetValue,
+			isAddedNew: true,
 		};
 	};
 	const removeChild = (user: any) => {
@@ -197,6 +203,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 				if (element.id === parent.id + '_' + user.employeeId) {
 					childExists = true;
 					user = element;
+					user.isAddedNew = true;
 				}
 			});
 			if (parent.id === 'external') {
@@ -250,11 +257,21 @@ export const TeamMembersList: React.FC<any> = (props) => {
 	//callouts
 	const letsAssignContributorTitle: any = useRef();
 	useEffect(() => {
+		props.updateCalloutPanel && props.updateCalloutPanel('');
+		setTimeout(() => {
+			props.updateCalloutPanel('memberListDrawer');
+		}, 500);
+		return () => {
+			props.updateCalloutPanel && props.updateCalloutPanel('');
+		};
+	}, []);
+
+	useEffect(() => {
 		if (
-			treeNodesData != null &&
-			treeNodesData.length > 0 &&
-			getLocalStorageItem('showCallouts') &&
-			letsAssignContributorTitle
+			open &&
+			props.activeOnboardingPanel === 'memberListDrawer' &&
+			getLocalStorageItem('memberListDrawercalloutDone') === null &&
+			getLocalStorageItem('showCallouts')
 		) {
 			setTimeout(() => {
 				setAnchorElCallouts && setAnchorElCallouts(letsAssignContributorTitle.current);
@@ -264,7 +281,34 @@ export const TeamMembersList: React.FC<any> = (props) => {
 			setAnchorElCallouts && setAnchorElCallouts(null);
 			setCallOut && setCallOut(initialCallout);
 		}
-	}, [treeNodesData]);
+	}, [props.activeOnboardingPanel, open]);
+
+	const checkCloseForUnsavedData = (e: any) => {
+		if (_.isEqual(defaultSelectedTeamsData, selectedTeamIds)) {
+			handleCancel(e);
+			props.updateCalloutPanel && props.updateCalloutPanel('');
+			setTimeout(() => {
+				props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
+			}, 500);
+		} else {
+			setSubModalProps(true);
+		}
+	};
+	const handleCloseSubModal = (event: any, type: number) => {
+		event.preventDefault();
+		event.stopPropagation();
+		if (type === 1) {
+			setAnchorElCallouts && setAnchorElCallouts(null);
+			setCallOut && setCallOut(initialCallout);
+			handleCancel(event);
+			props.updateCalloutPanel && props.updateCalloutPanel('');
+			setTimeout(() => {
+				props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
+			}, 500);
+		}
+		setSubModalProps(false);
+	};
+
 	return (
 		<Fragment>
 			<OKRDrawer
@@ -274,7 +318,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 				children={
 					<Box className='okr-drawer-content'>
 						<Box className='assign-contributor-panel' {...({ ref: letsAssignContributorTitle } as any)}>
-							{treeNodesData != null && treeNodesData.length > 0 ? (
+							{treeNodesData !== null && treeNodesData.length > 0 ? (
 								<Fragment>
 									<Box className='contributor-search'>
 										<GlobalSearch
@@ -287,16 +331,22 @@ export const TeamMembersList: React.FC<any> = (props) => {
 									</Box>
 									<Box className='teams-nested-list'>
 										<List component='div' disablePadding className='assigned-team-list'>
-											{treeNodesData != null && treeNodesData.length > 0 ? (
+											{treeNodesData !== null && treeNodesData.length > 0 ? (
 												treeNodesData.map((item: any) =>
-													item.children.length > 0 ? (
+													item.id !== 'external' || item.children.length > 0 ? (
 														<Fragment>
 															{item.id === 'external' ? (
 																<span className='external-user'>
 																	<ExternalContributorIcon /> {t('externalContributor')}
 																</span>
 															) : (
-																<ListItem button className='assigned-team' id={`custom-scroll-id-${item.id}`}>
+																<ListItem
+																	button
+																	className={`${
+																		item.children.length === 0 ? 'teamCountZero assigned-team' : 'assigned-team'
+																	}`}
+																	id={`custom-scroll-id-${item.id}`}
+																>
 																	<ListItemIcon>
 																		<Checkbox
 																			inputProps={{ 'aria-label': 'uncontrolled-checkbox' }}
@@ -304,6 +354,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 																				parentSelected(item, e);
 																			}}
 																			checked={selectedParents.indexOf(item.id) !== -1}
+																			disabled={item.children.length === 0}
 																			indeterminate={
 																				selectedTeamIds.length === 0
 																					? false
@@ -317,7 +368,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 																		/>
 																	</ListItemIcon>
 																	<ListItemText className='teams-select-all'>
-																		<UserInfo userInfo={item} chartProps={props} />
+																		<UserInfo {...props} userInfo={item} chartProps={props} />
 																	</ListItemText>
 																</ListItem>
 															)}
@@ -340,7 +391,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 																				/>
 																			</ListItemIcon>
 																			<ListItemText>
-																				<UserInfo userInfo={child} chartProps={props} />
+																				<UserInfo {...props} userInfo={child} chartProps={props} />
 																				{child.isExternal === true && (
 																					<Box
 																						className='search-user-close-icon'
@@ -388,9 +439,16 @@ export const TeamMembersList: React.FC<any> = (props) => {
 					</Box>
 				}
 				moreButton={false}
-				handleDrawerClose={handleCancel}
+				handleDrawerClose={(e: any) => {
+					checkCloseForUnsavedData(e);
+				}}
 				handleSaveClick={(event: any) => {
-					if (completeOrgData && completeOrgData.length > 0 && completeOrgData[0].children.length > 0) {
+					if (
+						completeOrgData &&
+						completeOrgData.length > 0 &&
+						selectedTeamIds.length > 0 &&
+						!(disabledNodes.length !== 0 && selectedTeamIds.length === disabledNodes.length)
+					) {
 						let externalIndex = selectedParents.indexOf('external');
 						externalIndex !== -1 && selectedParents.splice(externalIndex, 1);
 						let isAllTeamSelected = true;
@@ -408,26 +466,50 @@ export const TeamMembersList: React.FC<any> = (props) => {
 						}
 					}
 				}}
-				handleCancelClick={handleCancel}
+				handleCancelClick={(e: any) => {
+					checkCloseForUnsavedData(e);
+				}}
 				hideDefaultButton={false}
-				isSaveButtonDisabled={
+				nextButtonTooltip={
 					!(
 						completeOrgData &&
 						completeOrgData.length > 0 &&
 						selectedTeamIds.length > 0 &&
 						!(disabledNodes.length !== 0 && selectedTeamIds.length === disabledNodes.length)
+					) && t('disabledNextButton')
+				}
+				isSaveButtonDisabled={
+					!(
+						completeOrgData &&
+						completeOrgData.length > 0 &&
+						selectedTeamIds.length > 0 &&
+						!(
+							(
+								disabledNodes.length !== 0 && _.isEqual(disabledNodes, selectedTeamIds)
+							) /* selectedTeamIds.length === disabledNodes.length*/
+						)
 					)
 				}
 				saveButtonText={'Next'}
 				showBackButton={false}
 				drawerClassName={'okr-right-panel kr-sub-panel'}
-				hideCloseIcon={true}
+				activeOnboardingPanel={props.activeOnboardingPanel}
+				// hideCloseIcon={true}
 			/>
+			{subModalProps && (
+				<AlertDialog
+					module='myGoal'
+					message={t('unSavedItemAlert')}
+					handleCloseModal={handleCloseSubModal}
+					modalOpen={subModalProps}
+				/>
+			)}
 		</Fragment>
 	);
 };
 
 export const UserInfo = (props: any) => {
+	const { t } = props;
 	let kr = props.userInfo;
 	return (
 		<Box className='assigned-team-info'>
@@ -451,7 +533,14 @@ export const UserInfo = (props: any) => {
 			</Box>
 			<Box className='contributor-info'>
 				<ListItemText className={`contributor-name`}>
-					<Typography variant='body1'>{kr.fullName}</Typography>
+					<Box display='flex' alignItems='center'>
+						<Typography variant='body1'>{kr.fullName}</Typography>
+						{kr.isAlreadyAligned === true && (
+							<Typography className='already-aligned-tag' variant='body2'>
+								{t('alreadyAssignedLabel')}
+							</Typography>
+						)}
+					</Box>
 					{kr.isParent && (
 						<Typography
 							variant='body2'
@@ -472,10 +561,10 @@ export const UserInfo = (props: any) => {
 						) : (
 							''
 						)}
-						{kr.membersCount !== undefined ? (
+						{kr.membersCount !== undefined && kr.membersCount !== 0 ? (
 							<span className='secondary-text-span'>{kr.membersCount} Members</span>
 						) : (
-							''
+							<span className='secondary-text-span'>{t('noMemberLabel')}</span>
 						)}
 					</Typography>
 				) : (

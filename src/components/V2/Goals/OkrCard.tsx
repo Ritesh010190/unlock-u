@@ -54,7 +54,6 @@ export const OkrCard: React.FC<any> = (props) => {
 		openTeamDetails,
 		saveActionType,
 		setSaveActionType,
-		isListOkrResult,
 		alignmentFilterData,
 		tabValue,
 		cardDashboard,
@@ -101,6 +100,16 @@ export const OkrCard: React.FC<any> = (props) => {
 			viewSelectedTeamsOkr('', openTeamDetails, '');
 		}
 	}, []);
+	useEffect(() => {
+		const notificationRedirection = JSON.parse(getLocalStorageItem('notificationRedirection') || '{}');
+		if (
+			notificationRedirection &&
+			notificationRedirection.tabToOpen &&
+			notificationRedirection.tabToOpen === 'TEAMSOKR'
+		) {
+			getTeamDetails();
+		}
+	}, [props.location]);
 
 	// based on saveActionType teamokrdetail reloaded
 	// [todo] add check of type e.g. teams tab / all tab
@@ -112,10 +121,8 @@ export const OkrCard: React.FC<any> = (props) => {
 		}
 		if ((saveActionType === Enums.ONE || saveActionType === Enums.TWO) && teamData && teamData.teamId) {
 			getMyTeamOKR(teamData);
-		} else if (isListOkrResult) {
-			getMyTeamOKR(teamData);
 		}
-	}, [saveActionType, isListOkrResult]);
+	}, [saveActionType]);
 
 	useEffect(() => {
 		if (tabValue === 1) {
@@ -172,17 +179,18 @@ export const OkrCard: React.FC<any> = (props) => {
 					: { ...originalGoalList, myGoalOkrResponses: filteredArray }
 			);
 		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [cardDashboard]);
 
 	const getSelectedTeam = (data: any) => {
 		const currentSearchedTeamId = getLocalStorageItem('currentSearchedTeamId');
 		let crSrTeam: any = null;
-		if (data.length > 0 && currentSearchedTeamId && currentSearchedTeamId != '') {
+		if (data.length > 0 && currentSearchedTeamId && currentSearchedTeamId !== '') {
 			setLocalStorageItem('currentSearchedTeamId', '');
 			const currentSearchedTeam = JSON.parse(getLocalStorageItem('currentSearchedTeamData') || '{}');
 			setLocalStorageItem('currentSearchedTeamData', '{}');
 			data.forEach((teamD: any) => {
-				if (teamD.teamId == currentSearchedTeamId) {
+				if (teamD.teamId === currentSearchedTeamId) {
 					crSrTeam = teamD;
 				}
 			});
@@ -197,7 +205,6 @@ export const OkrCard: React.FC<any> = (props) => {
 			} else {
 				crSrTeam.teamFound = 'yes';
 			}
-			setAlreadyAlignedShown(true);
 		}
 		return crSrTeam;
 	};
@@ -213,13 +220,37 @@ export const OkrCard: React.FC<any> = (props) => {
 					response?.data?.entityList.length > 0
 				) {
 					let crSrTeam: any = getSelectedTeam(response?.data?.entityList || []);
-					response.data.entityList = response?.data?.entityList.filter((xx: any) => xx.membersCount > 0);
 					response?.data?.entityList?.sort((a: any, b: any) => a.teamName.localeCompare(b.teamName));
 					const { entityList } = response?.data;
 					setLocalStorageItem('teamId', JSON.stringify(entityList));
 					setTeamDetails(entityList);
 					const teamData: any = JSON.parse(getLocalStorageItem('teamId') || '{}');
-					if (crSrTeam !== null) {
+
+					// load teams details first if redirected from Notification
+					const notificationRedirection = JSON.parse(getLocalStorageItem('notificationRedirection') || '{}');
+					if (
+						notificationRedirection &&
+						notificationRedirection.tabToOpen &&
+						notificationRedirection.tabToOpen === 'TEAMSOKR'
+					) {
+						const itemArray = notificationRedirection.data && notificationRedirection.data.split('/');
+						const notificationTeamId = itemArray[1] ? parseInt(itemArray[1].trim()) : 0;
+						const selectedTeamDetail = entityList.filter((teamD: any) => {
+							return teamD.teamId === notificationTeamId;
+						});
+
+						if (selectedTeamDetail && selectedTeamDetail.length > 0) {
+							viewSelectedTeamsOkr('', selectedTeamDetail[0], selectedTeamDetail[0]?.teamName);
+							const copy = [...entityList];
+							const index = entityList.findIndex((item: any) => item.teamId === selectedTeamDetail[0].teamId);
+							const selected = entityList[index];
+							copy.splice(index, 1);
+							copy.unshift(selected);
+							setTeamDetails(copy);
+						} else {
+							viewSelectedTeamsOkr('', entityList[0], entityList[0]?.teamName);
+						}
+					} else if (crSrTeam !== null) {
 						viewSelectedTeamsOkr('', crSrTeam, crSrTeam?.teamName);
 					} else {
 						if (teamData?.teamId !== undefined) {
@@ -238,8 +269,6 @@ export const OkrCard: React.FC<any> = (props) => {
 				props.showLoader(false);
 			});
 	};
-
-	const [alreadyAlignedShown, setAlreadyAlignedShown] = useState(false);
 
 	const setRecentData = (list: any) => {
 		let recentL = Object.assign([], list);
@@ -287,6 +316,11 @@ export const OkrCard: React.FC<any> = (props) => {
 					});
 					setTeamsOKR(teamDetails);
 					setOriginalGoalList(setRecentData(originalTeamGoalList));
+
+					props.getTeamsOkrProgress(
+						`teamId=${teamId}&empId=${userDetail.employeeId}&cycle=${currentCycleId}&year=${year}`
+					);
+
 					if (data && data?.status === Enums.STATUS_SUCCESS && data?.entity) {
 						setTeamsOKRDetails(setRecentData(data?.entity));
 					} else {
@@ -323,8 +357,7 @@ export const OkrCard: React.FC<any> = (props) => {
 							}
 						}
 						delete teamDetails.teamFound;
-						setAlreadyAlignedShown(false);
-						localStorage.setItem('teamId', JSON.stringify(teamDetails));
+						setLocalStorageItem('teamId', JSON.stringify(teamDetails));
 					}
 					setApiLoading(false);
 				})
@@ -346,7 +379,6 @@ export const OkrCard: React.FC<any> = (props) => {
 					response?.data?.entityList &&
 					response?.data?.entityList.length > 0
 				) {
-					response.data.entityList = response?.data?.entityList.filter((xx: any) => xx.membersCount > 0);
 					response?.data?.entityList?.sort((a: any, b: any) => a.teamName.localeCompare(b.teamName));
 					const { entityList } = response?.data;
 					if (isProgressUpdate) {
@@ -426,14 +458,19 @@ export const OkrCard: React.FC<any> = (props) => {
 			getMyTeamOKR(selectedTeamDetails);
 			localStorage.setItem('teamId', JSON.stringify(selectedTeamDetails));
 		}
+
 		if (teamDetails && teamDetails.length) {
-			const copy = [...teamDetails];
-			const index = teamDetails.indexOf(selectedTeamDetails);
-			const selected = teamDetails[index];
-			copy.splice(index, 1);
-			copy.unshift(selected);
-			setTeamDetails(copy);
+			setTeamDetailsSequence(selectedTeamDetails);
 		}
+	};
+
+	const setTeamDetailsSequence = (selectedTeamDetails: any) => {
+		const copy = [...teamDetails];
+		const index = teamDetails.findIndex((item: any) => item.teamId === selectedTeamDetails.teamId);
+		const selected = teamDetails[index];
+		copy.splice(index, 1);
+		copy.unshift(selected);
+		setTeamDetails(copy);
 	};
 	const handleMenuAction = (menuName: string, selectedTeamDetails: any, type: string) => {
 		if (menuName === 'viewOKR') {
@@ -462,9 +499,6 @@ export const OkrCard: React.FC<any> = (props) => {
 							getMyTeamOKR(modalProps?.details);
 							localStorage.setItem('teamId', JSON.stringify(modalProps?.details));
 						}
-						// else {
-						// 	getTeamDetails();
-						// }
 					} else {
 						const { messageList } = response?.data;
 						if (messageList) {

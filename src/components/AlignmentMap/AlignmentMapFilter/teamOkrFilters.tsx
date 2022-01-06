@@ -70,7 +70,6 @@ const TeamOkrFilters: React.FC<any> = (props) => {
 					response?.data?.entityList &&
 					response?.data?.entityList.length > 0
 				) {
-					response.data.entityList = response?.data?.entityList.filter((i: any) => i.membersCount > 0);
 					// response?.data?.entityList?.sort((a: any, b: any) => a.teamName.localeCompare(b.teamName));
 					response?.data?.entityList?.sort(
 						(a: any, b: any) =>

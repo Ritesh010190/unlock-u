@@ -218,7 +218,7 @@ export default function DrawerList(props) {
 				anchorEl={anchorEl}
 				setAnchorEl={setAnchorEl}
 				setCallOut={setCallOut}
-				text={callOut.text}
+				text={t(callOut.text)}
 				timer={callOut.timer}
 				iconForText={true}
 				classname={'guided-tour-callout'}

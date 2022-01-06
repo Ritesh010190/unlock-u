@@ -154,6 +154,27 @@ body {
 		font-size: $textSize2;
 		padding: 0.75em;
 	}
+	.tooltip-layout1 {
+		.MuiTooltip-tooltip {
+			max-width: 195px;
+		}
+	}
+	.tooltip-layout2 {
+		.MuiTooltip-tooltip {
+			max-width: 209px;
+		}
+	}
+	.tooltip-layout3 {
+		.MuiTooltip-tooltip {
+			max-width: 187px;
+		}
+	}
+	.tooltip-layout-button {
+		margin-top: -15px;
+		&[x-placement='top'] {
+			margin-bottom: -15px;
+		}
+	}
 	.MuiPickersCalendarHeader-dayLabel {
 		color: $color2;
 		font-weight: $fontWeightMed;
@@ -1145,13 +1166,13 @@ body {
 					font-weight: 700;
 				}
 			}
-			&.errorMsg{
+			&.errorMsg {
 				background-color: rgb(255, 237, 237);
 				padding: 0.5em 9.5%;
-				p{
+				p {
 					font-size: 13px;
 					color: rgb(255, 24, 24);
-    				font-weight: 500;
+					font-weight: 500;
 					font-style: normal;
 				}
 			}
@@ -2476,11 +2497,52 @@ body {
 				max-width: 10px;
 				margin-right: 0px;
 				max-height: 17px;
+				margin-top: -1px;
+				display: inline-block;
 			}
 		}
 		.contributordetails-right {
 			width: 25%;
 			padding-left: 0.3125em;
+			.pending-text,
+			.declined-text {
+				display: initial;
+			}
+			p {
+				svg {
+					max-width: 10px;
+					max-height: 16px;
+					display: inline-block;
+					vertical-align: top;
+				}
+				&.dollarCurrency {
+					svg {
+						margin-right: -1px;
+						margin-left: -2px;
+					}
+				}
+				&.onTrack {
+					svg {
+						path {
+							fill: $backgroundColor8;
+						}
+					}
+				}
+				&.atRisk {
+					svg {
+						path {
+							fill: $color19;
+						}
+					}
+				}
+				&.lagging {
+					svg {
+						path {
+							fill: $color20;
+						}
+					}
+				}
+			}
 		}
 	}
 }
@@ -2709,5 +2771,41 @@ body {
 				}
 			}
 		}
+	}
+}
+.loading-container {
+	position: fixed;
+	left: 0;
+	top: 0;
+	z-index: 99999;
+	width: 100%;
+	height: 100vh;
+	//background: #292929;
+	.pulse {
+		border: 3px solid #cb00ff;
+		height: 30px;
+		width: 30px;
+		position: absolute;
+		margin-left: -15px;
+		margin-top: -15px;
+		animation: pulsate 1s ease-out;
+		animation-iteration-count: infinite;
+		border-radius: 30px;
+		opacity: 0;
+		left: 50%;
+		top: 50%;
+	}
+}
+@keyframes pulsate {
+	0% {
+		transform: scale(0.1, 0.1);
+		opacity: 0;
+	}
+	50% {
+		opacity: 1;
+	}
+	100% {
+		transform: scale(1.2, 1.2);
+		opacity: 0;
 	}
 }

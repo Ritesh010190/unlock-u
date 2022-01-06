@@ -167,7 +167,7 @@ export default class UltraCompactViewTeamMap extends SampleBase {
 		// if (nextProps.tabFilter !== this.props.tabFilter) {
 		// 	let nodes = diagramLayoutHelper.GetJsonNodes(diagramInstance);
 		// 	this.setMapType(nextProps.tabFilter);
-		// 	if (this.props.tabFilter == 'relaxed') {
+		// 	if (this.props.tabFilter === 'relaxed') {
 		// 		diagramSelectionHelper.SetHelpers(diagramInstance, diagramLayoutHelper, diagramOkrHelper);
 		// 		diagramSelectionHelper.RemoveAllSelection();
 		// 		diagramSelectionHelper.RemoveVirualLink();
@@ -411,7 +411,7 @@ export default class UltraCompactViewTeamMap extends SampleBase {
 					);
 				}
 			}
-			if (node.data.templateType == TemplateType.Okr) {
+			if (node.data.templateType === TemplateType.Okr) {
 				const [tabFilter, setTabFiter] = React.useState(this.props.tabFilter);
 				setStateList.push(setTabFiter);
 				const [nodeObj, setOkrData] = React.useState(node);

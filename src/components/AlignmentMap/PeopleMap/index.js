@@ -296,7 +296,7 @@ export default class PeopleMap extends SampleBase {
 	}
 	MakeCenterPosition() {
 		let di = diagramInstance;
-		var rootnode = di.nodes.find((x) => x.data.actionLevel == 0);
+		var rootnode = di.nodes.find((x) => x.data.actionLevel === 0);
 		var layerbound = di.diagramLayer.getBoundingClientRect();
 		let vw = di.scrollSettings.viewPortWidth;
 		let tx = di.scroller.transform.tx * di.scroller.transform.scale;

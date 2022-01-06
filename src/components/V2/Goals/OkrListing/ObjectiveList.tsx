@@ -68,6 +68,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		handleBecomeAContributorClick,
 		okrMasterData,
 		highlightGoalId,
+		highlightTeamsOkrId,
 		listOkrResult,
 		virtualAlignment,
 		currentCycleEndDate,
@@ -91,6 +92,19 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
 	const [modalPropsOKR, setModalPropsOKR] = useState<any>({ open: false, type: '', message: '' });
 	const loginUserAvatar = getUserDetails();
+	const [finalSubmitted, setFinalSubmitted] = useState<boolean>(false);
+
+	useEffect(() => {
+		if (props.teamsOkrProgressStatus === 'success') {
+			setTimeout(() => {
+				const element = document.getElementById(`myGoal${highlightTeamsOkrId}`);
+
+				if (element) {
+					element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
+				}
+			}, 1000);
+		}
+	}, [highlightTeamsOkrId, props.teamsOkrProgressStatus]);
 
 	useEffect(() => {
 		const { saved } = goalDetail;
@@ -115,6 +129,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	);
 
 	const addNewKeyResult = (e: any, okr: any) => {
+		setFinalSubmitted(false);
 		handleUserClickOnCard(e);
 		setIsAddClicked(true);
 		setNewKeyList([
@@ -179,6 +194,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	};
 
 	const checkNewKrChanges = (event: any, okr: any, saveType: number) => {
+		if (saveType !== 3) {
+			setFinalSubmitted(true);
+		}
 		if (newKeyList && newKeyList.length > 0) {
 			let isError: boolean = false;
 			if (okr.myGoalsDetails && okr.myGoalsDetails.length > 0) {
@@ -186,9 +204,39 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			} else if (newKeyList.find((ele: any) => ele.keyDescription === '' || ele.keyDescription?.trim() === '')) {
 				isError = true;
 			}
+			let isInvalid = false;
+			if (!checkMandatoryFieldforObjective(okr) && saveType !== 3) {
+				isInvalid = true;
+				setModalPropsOKR({
+					open: true,
+					type: 'validateForm',
+					message: t('confirmMandatoryObjectiveField'),
+					module: 'validateForm',
+					data: {},
+				});
+			} else if (
+				saveType !== 3 &&
+				(newKeyList.find(
+					(ele: any) => !checkMandatoryFieldforKR(ele) && ele.keyDescription !== '' && ele.keyDescription?.trim() !== ''
+				) ||
+					okr.myGoalsDetails.find(
+						(ele: any) =>
+							!checkMandatoryFieldforKR(ele) && ele.keyDescription !== '' && ele.keyDescription?.trim() !== ''
+					))
+			) {
+				isInvalid = true;
+				setModalPropsOKR({
+					open: true,
+					type: 'validateForm',
+					message: t('confirmMandatoryOkrField'),
+					module: 'validateForm',
+					data: {},
+				});
+			}
+
 			if (isError === true) {
 				showApiMsgs(t('Please enter Key Result description'), 'error');
-			} else {
+			} else if (!isInvalid) {
 				let newKeyListFiltered = newKeyList.filter((keyL: any) => keyL.keyDescription?.trim() !== '');
 				const newList =
 					newKeyListFiltered && newKeyListFiltered.length > 0
@@ -211,6 +259,14 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				saveChanges(event, updatedDetails, saveType);
 				setNewKeyList([]);
 				setIsAddClicked(false);
+			} else if (saveType !== 3) {
+				setModalPropsOKR({
+					open: true,
+					type: 'validateForm',
+					message: t('confirmMandatoryOkrField'),
+					module: 'validateForm',
+					data: {},
+				});
 			}
 		} else {
 			if (okr.goalStatusId === Enums.GOAL_STATUS_ARCHIVE) {
@@ -219,9 +275,36 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			if (okr.linkedObjective && okr.linkedObjective.objectiveId && !okr.linkedObjectiveId) {
 				okr.linkedObjectiveId = okr.linkedObjective.objectiveId;
 			}
-			saveChanges(event, okr, saveType);
-			setNewKeyList([]);
-			setIsAddClicked(false);
+			let isInvalid = false;
+			if (saveType !== 3 && !checkMandatoryFieldforObjective(okr)) {
+				isInvalid = true;
+				setModalPropsOKR({
+					open: true,
+					type: 'validateForm',
+					message: t('confirmMandatoryObjectiveField'),
+					module: 'validateForm',
+					data: {},
+				});
+			} else if (
+				saveType !== 3 &&
+				okr.myGoalsDetails.find(
+					(ele: any) => !checkMandatoryFieldforKR(ele) && ele.keyDescription !== '' && ele.keyDescription?.trim() !== ''
+				)
+			) {
+				isInvalid = true;
+				setModalPropsOKR({
+					open: true,
+					type: 'validateForm',
+					message: t('confirmMandatoryOkrField'),
+					module: 'validateForm',
+					data: {},
+				});
+			}
+			if (!isInvalid) {
+				saveChanges(event, okr, saveType);
+				setNewKeyList([]);
+				setIsAddClicked(false);
+			}
 		}
 	};
 
@@ -262,7 +345,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			expandKeyResult(null, goal, 'expand');
 			return true;
 		} else if (props.lastProgressUpdate && props.lastProgressUpdate.goalObjectiveId === goal.goalObjectiveId) {
-			expandKeyResult(null, goal, 'expand');
+			// this is handled form showActionButton function in parent file
+			//expandKeyResult(null, goal, 'expand');
 			return true;
 		} else if (localStorage.getItem('lastSavedGoal') !== null) {
 			let currentOpened = JSON.parse(localStorage.getItem('lastSavedGoal') || '{}');
@@ -276,7 +360,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		} else if (
 			//checking if request 1:1
 			parseInt(hightLghtKr) === okr.goalObjectiveId ||
-			goal.myGoalsDetails.find((item: any) => item.goalKeyId === parseInt(hightLghtKr))
+			(goal.myGoalsDetails.find((item: any) => item.goalKeyId === parseInt(hightLghtKr)) &&
+				props.listOkrSuccess === 'success')
 		) {
 			expandKeyResult(null, goal, 'expand');
 			return true;
@@ -307,14 +392,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				</Tooltip>
 			</Box>
 		);
-	};
-
-	const getClass = (goalKeyId: any) => {
-		if (getLocalStorageItem('goalType') && getLocalStorageItem('goalType') === '1' && goalKeyId === highlightGoalId) {
-			return 'my-obj-listing-content drafted-okr-content newly-highlighted';
-		} else {
-			return 'my-obj-listing-content drafted-okr-content';
-		}
 	};
 
 	/**
@@ -503,15 +580,35 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		}
 	};
 
+	const checkMandatoryFieldforKR = (krData: any) => {
+		if (krData?.metricId === Enums.ONE || krData?.metricId === Enums.TWO || krData?.metricId === Enums.THREE) {
+			krData.startValue = !krData.startValue ? 0 : krData.startValue;
+			krData.targetValue = !krData.targetValue ? 0 : krData.targetValue;
+			if (krData.startValue === krData.targetValue) {
+				return true;
+			}
+		}
+		return Boolean(krData) && krData.keyDescription.length >= Enums.DEFAULT_TYPE_CHAR && krData.metricId;
+	};
+
+	const checkMandatoryFieldforObjective = (okr: any) => {
+		return (
+			Boolean(okr) &&
+			okr?.objectiveName &&
+			okr?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR &&
+			okr?.goalNatureId &&
+			okr?.goalTypeId
+		);
+	};
 	return (
 		<Fragment>
 			<Box
 				ref={provided.innerRef}
 				{...provided.draggableProps}
 				{...provided.dragHandleProps}
-				// className={getClass(okr.goalObjectiveId)}
 				className={
-					getLocalStorageItem('goalType') && okr.goalObjectiveId === highlightGoalId
+					(getLocalStorageItem('goalType') && okr.goalObjectiveId === highlightGoalId) ||
+					okr.goalObjectiveId === highlightTeamsOkrId
 						? 'my-obj-listing-content drafted-okr-content newly-highlighted'
 						: maxObjectiveId && okr.goalObjectiveId > maxObjectiveId
 						? 'newly-highlighted my-obj-listing-content drafted-okr-content'
@@ -525,8 +622,19 @@ export const ObjectiveList: React.FC<any> = (props) => {
 					<Box className='okr-head'>
 						<DragIndicator />
 						<List component='ul'>
-							<ListItem className='okr-col1 okr-drag-wrap' onClick={(e) => handleUserClickOnCard(e, okr)}>
-								<Box className='okr-objective'>
+							<ListItem className='okr-col1 okr-drag-wrap'>
+								{okrMasterData &&
+									okrMasterData?.okrNature &&
+									okrMasterData?.okrNature.length &&
+									okrMasterData?.okrNature.map((item: any, index: number) => (
+										<Box className='okr-nature-type-tag' key={index}>
+											{okr?.goalNatureId === item.okrNatureId && (
+												<Typography className='operational'>{item.name}</Typography>
+											)}
+										</Box>
+									))}
+
+								<Box className='okr-objective' onClick={(e) => handleUserClickOnCard(e, okr)}>
 									<Box
 										onClick={(e) => {
 											e.stopPropagation();
@@ -633,6 +741,11 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											showEditLoader={showEditLoader}
 											okr={okr}
 											type={1}
+											settingBtnclassName={
+												!checkMandatoryFieldforObjective(okr) && finalSubmitted
+													? 'settings-btn settings-btn-error'
+													: 'settings-btn'
+											}
 											{...props}
 										/>
 									) : (
@@ -654,6 +767,11 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												showEditLoader={showEditLoader}
 												okr={okr}
 												type={1}
+												settingBtnclassName={
+													!checkMandatoryFieldforObjective(okr) && finalSubmitted
+														? 'settings-btn settings-btn-error'
+														: 'settings-btn'
+												}
 												{...props}
 											/>
 										)
@@ -938,6 +1056,11 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																kr={kr}
 																type={2}
 																{...props}
+																settingBtnclassName={
+																	!checkMandatoryFieldforKR(kr) && finalSubmitted
+																		? 'settings-btn settings-btn-error'
+																		: 'settings-btn'
+																}
 															/>
 														)
 													)}
@@ -949,9 +1072,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														{...props}
 														contributorDetails={
 															kr.contributors && kr.contributors.length
-																? kr.contributors.filter(
-																		(itemKR: any) => itemKR.krStatusId === Enums.KR_STATUS_ACCEPTED && !itemKR.isSource
-																  )
+																? kr.contributors.filter((itemKR: any) => !itemKR.isSource)
 																: []
 														}
 														addButtonClassName='add-btn'
@@ -973,15 +1094,14 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														}
 														currentUser={currentUser}
 														contributorDetailsType={true}
+														showTarget={true}
 													/>
 												) : (
 													<UserAvatarGroup
 														{...props}
 														contributorDetails={
 															kr.contributors && kr.contributors.length && okr.goalStatusId === Enums.GOAL_STATUS_PUBLIC
-																? kr.contributors.filter(
-																		(itemKR: any) => itemKR.krStatusId === Enums.KR_STATUS_ACCEPTED && !itemKR.isSource
-																  )
+																? kr.contributors.filter((itemKR: any) => !itemKR.isSource)
 																: okr.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
 																  okr.goalStatusId === Enums.GOAL_STATUS_ARCHIVE
 																? kr.contributors.filter((itemKR: any) => !itemKR.isSource)
@@ -1007,6 +1127,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														}
 														currentUser={currentUser}
 														contributorDetailsType={true}
+														showTarget={true}
 													/>
 												)}
 											</ListItem>
@@ -1140,7 +1261,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																className='add-kr'
 																multiline
 																rows={1}
-																placeholder='Add Key Result'
+																placeholder={t('addKeyRes')}
 																InputProps={{ 'aria-label': 'Add Key Result', disableUnderline: true }}
 																onChange={(e: any) => handleNewKeyResultChange(e.target.value, 'keyDescription', item)}
 																error={isAddClicked && !Boolean(item.keyDescription)}
@@ -1153,7 +1274,11 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															<Box className='okr-field-actions'>
 																<OKRButton
 																	title={t('KrAttributeText')}
-																	className='settings-btn'
+																	className={
+																		!checkMandatoryFieldforKR(item) && finalSubmitted
+																			? 'settings-btn settings-btn-error'
+																			: 'settings-btn'
+																	}
 																	handleClick={(e: any) => {
 																		props.updateCalloutPanel && props.updateCalloutPanel('');
 																		setTimeout(() => {
@@ -1289,37 +1414,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										</Box>
 									</Box>
 								</Box>
-
-								// <Box className='add-kr-textfield' key={`newly_added_key_${item.id}`} onClick={handleUserClickOnCard}>
-								// 	<Box className='kr-field' display='flex' alignItems='center' justifyContent='space-between'>
-								// 		<TextField
-								// 			value={item.keyDescription}
-								// 			className='add-kr'
-								// 			multiline
-								// 			rows={1}
-								// 			placeholder='Add Key Result'
-								// 			InputProps={{ 'aria-label': 'Add Key Result', disableUnderline: true }}
-								// 			onChange={(e: any) => handleNewKeyResultChange(e, okr, item)}
-								// 			error={isAddClicked && !Boolean(item.keyDescription)}
-								// 			autoFocus
-								// 		/>
-								// 		<OKRButton
-								// 			handleClick={() => deleteNewKeyResult(okr, item)}
-								// 			className='delete-btn'
-								// 			icon={<DeleteIcon />}
-								// 		/>
-								// 	</Box>
-								// 	{item.keyDescription && item.keyDescription.trim() !== '' && (
-								// 		<Box className='okr-field-actions'>
-								// 			<OKRButton
-								// 				title={t('KrAttributeText')}
-								// 				className='settings-btn'
-								// 				handleClick={(e: any) => showGoalAndKrAttribute(e, okr, item, 2, 1, setNewKeyList)}
-								// 				icon={<SettingsIcon />}
-								// 			/>
-								// 		</Box>
-								// 	)}
-								// </Box>
 							))}
 						<Box className='key-result-action'>
 							{!showArchiveList &&
@@ -1438,6 +1532,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 					message={modalPropsOKR.message}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalPropsOKR.open}
+					isCancel={modalPropsOKR.module === 'validateForm' ? true : false}
 				/>
 			)}
 		</Fragment>

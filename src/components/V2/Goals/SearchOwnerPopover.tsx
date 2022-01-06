@@ -170,7 +170,7 @@ export const SearchOwnerPopover: React.FC<any> = (props) => {
 												</Fragment>
 											);
 										})
-									) : searchValue != '' ? (
+									) : searchValue !== '' ? (
 										<Box className='search-no-record' display='flex' justifyContent='center'>
 											<NoRecordFound />
 										</Box>

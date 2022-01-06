@@ -104,6 +104,16 @@ export default class TeamMap extends SampleBase {
 					outValue: krObj[kr.krId] ? krObj[kr.krId].outValue : kr.outValue,
 					currencyInValue: krObj[kr.krId] ? krObj[kr.krId].currencyInValue : kr.currencyInValue,
 					currencyOutValue: krObj[kr.krId] ? krObj[kr.krId].currencyOutValue : kr.currencyOutValue,
+					okrViewKeyContributors: kr.okrViewKeyContributors.map((item) => {
+						if (item.employeeId === this.props.userDetail.employeeId) {
+							item.contributorsContribution = krObj[kr.krId] ? krObj[kr.krId].krScore : item.contributorsContribution;
+							item.updatedOn = krObj[kr.krId] ? krObj[kr.krId].updatedOn : item.updatedOn;
+							item.currentValue = krObj[kr.krId] ? krObj[kr.krId].currentValue : item.currentValue;
+							item.metricId = krObj[kr.krId] ? krObj[kr.krId].metricId : item.metricId;
+							item.currencyId = krObj[kr.krId] ? krObj[kr.krId].currencyId : item.currencyId;
+						}
+						return item;
+					}),
 				})),
 			}));
 
@@ -188,7 +198,7 @@ export default class TeamMap extends SampleBase {
 		// if (nextProps.tabFilter !== this.props.tabFilter) {
 		// 	let nodes = diagramLayoutHelper.GetJsonNodes(diagramInstance);
 		// 	this.setMapType(nextProps.tabFilter);
-		// 	if (this.props.tabFilter == 'relaxed') {
+		// 	if (this.props.tabFilter === 'relaxed') {
 		// 		diagramSelectionHelper.SetHelpers(diagramInstance, diagramLayoutHelper, diagramOkrHelper);
 		// 		diagramSelectionHelper.RemoveAllSelection();
 		// 		diagramSelectionHelper.RemoveVirualLink();
@@ -436,7 +446,7 @@ export default class TeamMap extends SampleBase {
 					);
 				}
 			}
-			if (node.data.templateType == TemplateType.Okr) {
+			if (node.data.templateType === TemplateType.Okr) {
 				const [tabFilter, setTabFiter] = React.useState(this.props.tabFilter);
 				setStateList.push(setTabFiter);
 				const [nodeObj, setOkrData] = React.useState(node);

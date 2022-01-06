@@ -43,6 +43,9 @@ import {
 	recentContributorAPI,
 	virtualAlignmentAPI,
 	archieveAPI,
+	dashboardProgressAPI,
+	teamOkrProgressAPI,
+	getObjectiveDetailsAPI,
 } from '../services/OkrService';
 import { showLoader } from './common';
 
@@ -619,6 +622,12 @@ export const virtualAlignment = (data) => {
 	};
 };
 
+export const getObjectiveDetails = (data) => {
+	return () => {
+		return getObjectiveDetailsAPI(data);
+	};
+};
+
 //Archive list actions
 
 const fetchArchivePending = () => ({
@@ -630,6 +639,34 @@ const fetchArchiveCompleted = (payload) => ({
 });
 const fetchArchiveFailed = (error) => ({
 	type: actionTypes.ARCHIVE_OKR_FAILED,
+	error,
+});
+
+// Dashboard Progress actions
+
+const fetchDaboardProgressPending = () => ({
+	type: actionTypes.DASHBOARD_PROGRESS_PENDING,
+});
+const fetchDaboardProgressCompleted = (payload) => ({
+	type: actionTypes.DASHBOARD_PROGRESS_SUCCESS,
+	payload,
+});
+const fetchDaboardProgressFailed = (error) => ({
+	type: actionTypes.DASHBOARD_PROGRESS_FAILED,
+	error,
+});
+
+// Dashboard Progress actions FOR TEAMS OKR TAB
+
+const fetchTeamsOkrProgressPending = () => ({
+	type: actionTypes.TEAMSOKR_PROGRESS_PENDING,
+});
+const fetchTeamsOkrProgressCompleted = (payload) => ({
+	type: actionTypes.TEAMSOKR_PROGRESS_SUCCESS,
+	payload,
+});
+const fetchTeamsOkrProgressFailed = (error) => ({
+	type: actionTypes.TEAMSOKR_PROGRESS_FAILED,
 	error,
 });
 
@@ -655,6 +692,60 @@ export const getArchiveDetail = (data) => {
 			.catch((error) => {
 				dispatch(fetchArchiveFailed(error));
 				dispatch(showLoader(false));
+			});
+	};
+};
+
+/**
+ * Get Dashboard Progress api call
+ * @param {Object} data
+ * @returns promise
+ */
+
+export const getDashboardProgress = (data, showProgress = false) => {
+	return (dispatch) => {
+		showProgress && dispatch(showLoader(true));
+		dispatch(fetchDaboardProgressPending());
+		return dashboardProgressAPI(data)
+			.then((response) => {
+				if (response.status === 200) {
+					dispatch(fetchDaboardProgressCompleted(response.data));
+				} else {
+					dispatch(fetchDaboardProgressFailed('error'));
+				}
+
+				showProgress && dispatch(showLoader(false));
+			})
+			.catch((error) => {
+				dispatch(fetchDaboardProgressFailed(error));
+				showProgress && dispatch(showLoader(false));
+			});
+	};
+};
+
+/**
+ * Get Dashboard Progress FOR TEAMS OKR TAB api call
+ * @param {Object} data
+ * @returns promise
+ */
+
+export const getTeamsOkrProgress = (data, showLoader = false) => {
+	return (dispatch) => {
+		showLoader && dispatch(showLoader(true));
+		dispatch(fetchTeamsOkrProgressPending());
+		return teamOkrProgressAPI(data)
+			.then((response) => {
+				if (response.status === 200) {
+					dispatch(fetchTeamsOkrProgressCompleted(response.data));
+				} else {
+					dispatch(fetchTeamsOkrProgressFailed('error'));
+				}
+
+				showLoader && dispatch(showLoader(false));
+			})
+			.catch((error) => {
+				dispatch(fetchTeamsOkrProgressFailed(error));
+				showLoader && dispatch(showLoader(false));
 			});
 	};
 };

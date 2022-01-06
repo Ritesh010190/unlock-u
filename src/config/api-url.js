@@ -1,6 +1,5 @@
 import {
 	NOTIFICATION_BASE_URL,
-	NOTIFICATION_BASE_V2_URL,
 	UserManagement,
 	OkrManagement,
 	FEEDBACK_BASE_URL,
@@ -11,8 +10,9 @@ import {
 } from './url';
 
 export const NOTIFICATION = `${NOTIFICATION_BASE_URL}/Notifications`;
-export const NOTIFICATION_V2 = `${NOTIFICATION_BASE_V2_URL}/Notifications`;
-export const READ_ALERTS = `${NOTIFICATION_BASE_V2_URL}/ReadAlerts`;
+export const UNREAD_NOTIFICATION = `${NOTIFICATION_BASE_URL}/IsUnreadNotification`;
+export const NOTIFICATION_LISTING = `${NOTIFICATION_BASE_URL}/NotificationsAsync`;
+export const READ_ALERTS = `${NOTIFICATION_BASE_URL}/ReadAlerts`;
 
 /** ------UserManagement------- */
 export const AZURE_SIGN_IN = `${UserManagement}/User/UserByToken`;
@@ -101,6 +101,9 @@ export const NUDGE_PERSON = `${OkrManagement}/Dashboard/NudgeDirectReporting`;
 export const MY_TEAM_OKR_DETAILS_VIEW = `${OkrManagement}/Dashboard/TeamOkrGoalDetailsById`;
 export const DELTA_SCORE = `${OkrManagement}/Dashboard/DeltaScore`;
 export const RECENT_CONTRIBUTION_LIST = `${OkrManagement}/Dashboard/RecentContribution`;
+// Dashboard Progress summary
+export const DASHBOARD_PROGRESS = `${OkrManagement}/Dashboard/AllOkrProgressCard`;
+export const TEAMSOKR_PROGRESS = `${OkrManagement}/Dashboard/TeamOkrProgressCard`;
 
 /** ---------- alignment --------------- */
 export const ALIGNMENT_LIST = `${AlignmentMap}/Alignment/OkrView`;
@@ -172,3 +175,4 @@ export const ONBOARDING_COUNT = `${Onboarding}/OnBoardingControlDetailById`;
 // Archive
 
 export const ARCHIVE_LIST = `${OkrManagement}/Dashboard/Archive`;
+export const OBJECTIVE_DETAILS = `${OkrManagement}/MyGoals/GetObjectiveDetails`;

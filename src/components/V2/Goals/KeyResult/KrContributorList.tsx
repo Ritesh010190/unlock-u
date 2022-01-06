@@ -52,6 +52,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 		setAnchorElCallouts,
 		initialCallout,
 		calloutsData,
+		anchorElCallouts,
 	} = props;
 	const [expandContributor, setExpandContributor] = useState<any>(null);
 	const [addAnchorEl, setAddAnchorEl] = useState<HTMLElement | null>(null);
@@ -285,11 +286,21 @@ export const KrContributorList: React.FC<any> = (props) => {
 	//callouts
 	const refcontributorList: any = useRef();
 	useEffect(() => {
+		props.updateCalloutPanel && props.updateCalloutPanel('');
+		setTimeout(() => {
+			props.updateCalloutPanel('krContributorDrawer');
+		}, 500);
+
+		return () => {
+			props.updateCalloutPanel && props.updateCalloutPanel('');
+		};
+	}, []);
+	useEffect(() => {
 		if (
-			filteredConList &&
-			filteredConList.length &&
 			getLocalStorageItem('showCallouts') &&
-			refcontributorList.current
+			refcontributorList.current &&
+			props.activeOnboardingPanel === 'krContributorDrawer' &&
+			getLocalStorageItem('krContributorDrawercalloutDone') === null
 		) {
 			setTimeout(() => {
 				setAnchorElCallouts && setAnchorElCallouts(refcontributorList.current);
@@ -299,7 +310,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 			setAnchorElCallouts && setAnchorElCallouts(null);
 			setCallOut && setCallOut(initialCallout);
 		}
-	}, [filteredConList]);
+	}, [props.activeOnboardingPanel]);
 	return (
 		<Box className='contributors-list-panel' {...({ ref: refcontributorList } as any)}>
 			{filteredConList && filteredConList.length ? (
@@ -342,10 +353,16 @@ export const KrContributorList: React.FC<any> = (props) => {
 								</Typography>
 							</ListItem>
 							<ListItem className='user-col4'>
-								<Typography variant='body2' className=''>
-									{t('acceptance')}
+								<Typography
+									variant='body2'
+									className={sortingColumn === 'krStatusName' ? `sortTitle ${sortOrder}` : 'sortTitle asc'}
+									onClick={(e) => sortContributorsList(e, 'krStatusName')}
+								>
+									<span className='sortable-label'>
+										<span className='txt-wrap'>{t('acceptance')}</span> <SortIcon />
+									</span>
 								</Typography>
-								<OKRButton className='kebab-icon' icon={<KebabIcon />} handleClick={handleToggle} />
+								{/* <OKRButton className='kebab-icon' icon={<KebabIcon />} handleClick={handleToggle} />
 								<OKRPopper
 									{...props}
 									openPopper={openPopper}
@@ -354,7 +371,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 									setAnchorEl={setAnchorEl}
 									popperClassName='popper-menu-list acceptance-menu-list'
 									children={getStatusList()}
-								/>
+								/> */}
 							</ListItem>
 						</List>
 					</Box>
@@ -387,14 +404,28 @@ export const KrContributorList: React.FC<any> = (props) => {
 														{item && item.teamName && (
 															<Box className='teams-chips'>
 																{item?.isExternal && (
-																	<Tooltip title={t('externalContributorTooltip')} arrow>
+																	<Tooltip
+																		title={
+																			!getLocalStorageItem('showCallouts') || anchorElCallouts === null
+																				? t('externalContributorTooltip')
+																				: ''
+																		}
+																		arrow
+																	>
 																		<span className='external-link'>
 																			{' '}
 																			<ExternalContributorIcon />{' '}
 																		</span>
 																	</Tooltip>
 																)}
-																<Tooltip title={item.teamName} arrow>
+																<Tooltip
+																	title={
+																		!getLocalStorageItem('showCallouts') || anchorElCallouts === null
+																			? item.teamName
+																			: ''
+																	}
+																	arrow
+																>
 																	<Chip
 																		className='chip'
 																		style={{
@@ -410,7 +441,16 @@ export const KrContributorList: React.FC<any> = (props) => {
 												</Box>
 											</ListItem>
 											<ListItem className='user-col2'>
-												<Typography variant='body1'>{getMetricCurrencyIcon(item)}</Typography>
+												<Tooltip
+													title={
+														!getLocalStorageItem('showCallouts') || anchorElCallouts === null
+															? t('metricNotChangeMessage')
+															: ''
+													}
+													arrow
+												>
+													<Typography variant='body1'>{getMetricCurrencyIcon(item)}</Typography>
+												</Tooltip>
 											</ListItem>
 											<ListItem className='user-col3'>
 												<Typography variant='body1'>{getMonthDate(item?.dueDate || objectiveEndDate)}</Typography>
@@ -438,14 +478,17 @@ export const KrContributorList: React.FC<any> = (props) => {
 														disabled={false}
 														icon={<EditIcon />}
 														handleClick={(event: any) => onEditContributor(event, item, 'Edit')}
+														title={
+															!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? t('editLabel') : ''
+														}
 													/>
-													{expandContributor && expandContributor.employeeId === item.employeeId && (
-														<OKRButton
-															disabled={false}
-															icon={<DeleteIcon />}
-															handleClick={(event: any) => onDeleteContributor(event, item, 'Delete')}
-														/>
-													)}
+													<OKRButton
+														className='delete-btn'
+														disabled={false}
+														icon={<DeleteIcon />}
+														handleClick={(event: any) => onDeleteContributor(event, item, 'Delete')}
+														title={!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? t('delete') : ''}
+													/>
 												</Box>
 											</ListItem>
 										</List>

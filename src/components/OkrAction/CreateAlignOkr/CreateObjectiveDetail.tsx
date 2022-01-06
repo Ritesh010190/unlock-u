@@ -3,15 +3,16 @@ import { Box, Collapse, Slider, TextField, Typography } from '@material-ui/core'
 import { CancelIcon } from '../../../config/svg/Action';
 import { Enums } from '../../../config/enums';
 import DatePicker from '../../Common/DatePicker';
-import { SaveAsDraft, SettingsIcon } from '../../../config/svg/MyGoalSvg';
+import { SettingsIcon } from '../../../config/svg/MyGoalSvg';
 import { CreateKeyResult } from './../../V2/Goals/KeyResult/CreateKeyResult';
 import { OKRButton } from '../../Common/OKRButton';
 import { getUserDetails } from '../../../config/utils';
-import { AddIconSvg } from '../../../config/svg/CommonSvg';
+import { AddIconSvg, DeleteIcon } from '../../../config/svg/CommonSvg';
 import { CallOutTooltip } from '../CallOutTooltip';
-import { getLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
+import { getLocalStorageItem } from '../../../services/StorageService';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import AlertDialog from '../../Common/Dialog';
+import { calloutsDataForOKR, defaultCalloutProps } from '../../../config/constant';
 
 export const CreateObjectiveDetail: React.FC<any> = (props) => {
 	const {
@@ -39,10 +40,11 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 		setShowKr,
 		autoSaveData,
 		isAutoSaving,
-		listOkrResult,
 		isDataSaved,
 		setIsDataSaved,
 		activeOnboardingPanel,
+		finalSubmitted,
+		setFinalSubmitted,
 	} = props;
 
 	const loginUserAvatar = getUserDetails();
@@ -76,46 +78,47 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 			: true;
 	};
 
-	/**
-	 * This method adds placeholder based on its index
-	 * @param key Number
-	 */
-	const getPlaceHolderText = (key: Number) => {
-		//Checking if first time user
-		if (listOkrResult?.isFirstTimeUser) {
-			switch (key) {
-				case 0:
-					return t('letsAddFirstKR');
-				case 1:
-					return t('letsAddAnotherKR');
-				case 2:
-					return t('wantAddAnother');
-				case 3:
-					return t('addFourthKey');
-				case 4:
-					return t('addFifthKey');
-				case 5:
-					return t('specialObjectiveKey');
-				default:
-					return t('specialObjectiveKey');
-			}
+	const checkMandatoryFieldforObjective = () => {
+		return (
+			Boolean(objectiveDetail) &&
+			objectiveDetail?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR &&
+			objectiveDetail?.goalNatureId &&
+			objectiveDetail?.goalTypeId
+		);
+	};
+	const checkMandatoryFieldforKR = () => {
+		let isValid = Boolean(objectiveDetail) && Boolean(objectiveDetail.myGoalsDetails);
+		if (isValid && objectiveDetail.myGoalsDetails.length) {
+			let validKrs = objectiveDetail.myGoalsDetails.find((item: any) => {
+				if (item?.metricId === Enums.ONE || item?.metricId === Enums.TWO || item?.metricId === Enums.THREE) {
+					item.startValue = !item.startValue ? 0 : item.startValue;
+					item.targetValue = !item.targetValue ? 0 : item.targetValue;
+					if (item.startValue === item.targetValue) {
+						return true;
+					}
+				}
+				return (
+					item.keyDescription.length >= Enums.DEFAULT_TYPE_CHAR && (item.metricId === 0 || item.metricId === undefined)
+				);
+			});
+			isValid = !Boolean(validKrs);
+		}
+		return isValid;
+	};
+
+	const validateOkrData = (e: any, type: number) => {
+		setFinalSubmitted(true);
+		if (checkMandatoryFieldforObjective() && checkMandatoryFieldforKR()) {
+			setFinalSubmitted(false);
+			handleSaveObjective(e, type);
 		} else {
-			switch (key) {
-				case 0:
-					return t('addKeyRes');
-				case 1:
-					return t('AddAnotherKeyRes');
-				case 2:
-					return t('wantAddAnother');
-				case 3:
-					return t('addFourthKey');
-				case 4:
-					return t('addFifthKey');
-				case 5:
-					return t('specialObjectiveKey');
-				default:
-					return t('specialObjectiveKey');
-			}
+			setModalPropsOKR({
+				open: true,
+				type: 'validateForm',
+				message: t('confirmMandatoryOkrField'),
+				module: 'validateForm',
+				data: {},
+			});
 		}
 	};
 
@@ -127,69 +130,12 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 		}
 	}, []);
 
-	const initialCallout = {
-		open: false,
-		text: '',
-		placement: '',
-		classname: '',
-		currentCallout: '',
-		currentCalloutIndex: 0,
-		prev: false,
-		next: false,
-		done: false,
-	};
-
-	const calloutsData = [
-		{
-			open: true,
-			text: `${t('createokrTitleGuidedText')}`,
-			placement: '',
-			classname: '',
-			currentCallout: 'okrTitle',
-			currentCalloutIndex: 0,
-			prev: false,
-			next: true,
-			done: false,
-		},
-		{
-			open: true,
-			text: `${t('settingGuidedText')}`,
-			placement: '',
-			classname: '',
-			currentCallout: 'okrSetting',
-			currentCalloutIndex: 1,
-			prev: true,
-			next: true,
-			done: false,
-		},
-		{
-			open: true,
-			text: '',
-			placement: '',
-			classname: 'create-title-guidedtext',
-			currentCallout: 'krTitle',
-			currentCalloutIndex: 2,
-			prev: true,
-			next: true,
-			done: false,
-		},
-		{
-			open: true,
-			text: `${t('settingKrGuidedText')}`,
-			placement: '',
-			classname: 'setting-kr-guidedtext',
-			currentCallout: 'krSetting',
-			currentCalloutIndex: 3,
-			prev: true,
-			next: false,
-			done: true,
-		},
-	];
+	const initialCallout = defaultCalloutProps;
+	const calloutsData = calloutsDataForOKR;
 	const [callOut, setCallOut] = useState(initialCallout);
 	const [anchorElCallouts, setAnchorElCallouts] = useState(null);
 	const [showKrCallouts, setShowKrCallouts] = useState(false);
 	const [showKrSettingCallouts, setShowKrSettingCallouts] = useState(false);
-
 	const inputRefOkrTitle: any = useRef();
 	const inputRefOkrSetting: any = useRef();
 	const nextCallout = (currentCalloutIndex: Number) => {
@@ -209,6 +155,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 			setCallOut(initialCallout);
 		}
 	};
+
 	const prevCallout = (currentCalloutIndex: Number) => {
 		setShowKrCallouts(false);
 		setShowKrSettingCallouts(false);
@@ -229,23 +176,40 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 		}
 	};
 
+	const [handIconShowed, setHandIconShowed] = useState(false);
+	//black tooltip for seeting icon
 	useEffect(() => {
-		if (showAddGoal) {
-			const timeout = setTimeout(() => {
-				inputRefOkrTitle.current.focus();
-				//Callout for OKR Title Field
-				setAnchorElCallouts(inputRefOkrTitle.current);
-				setCallOut(calloutsData[0]);
-			}, 500);
-			return () => {
-				clearTimeout(timeout);
-			};
+		//Callout for Setting OKR Icon
+		if (
+			(!getLocalStorageItem('showCallouts') || anchorElCallouts === null) &&
+			Boolean(objectiveDetail) &&
+			objectiveDetail.objectiveName.length >= 1
+		) {
+			if (!handIconShowed) {
+				setHandIconShowed(true);
+				setShowCallouts(true);
+				setAnchorElCallouts(inputRefOkrSetting.current);
+				setCallOut(calloutsData[4]);
+				setTimeout(() => {
+					setAnchorElCallouts(null);
+					setCallOut(initialCallout);
+				}, 5000);
+			}
+		}
+		if (Boolean(objectiveDetail) && objectiveDetail.objectiveName.length <= 0) {
+			setAnchorElCallouts(null);
+			setCallOut(initialCallout);
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [inputRefOkrTitle]);
+	}, [objectiveDetail.objectiveName]);
 
 	useEffect(() => {
-		if (showAddGoal && activeOnboardingPanel === 'createOkr') {
+		if (
+			showAddGoal &&
+			activeOnboardingPanel === 'createOkr' &&
+			getLocalStorageItem('createOkrcalloutDone') === null &&
+			getLocalStorageItem('showCallouts') === 'true'
+		) {
 			setShowCallouts(true);
 			const timeout = setTimeout(() => {
 				inputRefOkrTitle.current.focus();
@@ -259,11 +223,15 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [activeOnboardingPanel]);
-
 	return (
 		<Collapse in={showAddGoal}>
-			<Box className='create-okr-card'>
-				<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={handleCloseCreateGoal} />
+			<Box className='create-okr-card' id='create-okr-card'>
+				<OKRButton
+					className='cancel-btn'
+					title={!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? t('saveAndClose') : ''}
+					icon={<CancelIcon />}
+					handleClick={(e) => handleCloseCreateGoal(e, 'cancel')}
+				/>
 				<Box className='create-obj'>
 					<Box className='create-obj-col'>
 						<Box className='okr-col1'>
@@ -275,7 +243,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 								error={(goalFormError.type === 'objectiveName' && goalFormError?.error) || ''}
 								helperText={(goalFormError.type === 'objectiveName' && goalFormError?.helperText) || ''}
 								rows={2}
-								placeholder={listOkrResult?.isFirstTimeUser ? t('AddFirstObjective') : t('AddAnobjective')}
+								placeholder={t('AddAnobjective')} //listOkrResult?.isFirstTimeUser ? t('AddFirstObjective')
 								InputProps={{ 'aria-label': 'Add Objective', disableUnderline: true }}
 								inputRef={inputRefOkrTitle}
 							/>
@@ -336,6 +304,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 												durationCycleDetail={durationCycleDetail}
 												handleEndOfMonthDateSelection={handleEndOfMonthDateSelection}
 												module='goal'
+												type={!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? 'createGoal' : ''}
 											/>
 										</Box>
 										<Typography variant='body2'>{`${t('cycle')} ${quarterSymbol}, ${year}`}</Typography>
@@ -344,7 +313,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 								<Box className='okr-col4'>
 									<Box className='obj-progress'>
 										<Slider aria-label={t('MyGoalProgressSlider')} valueLabelDisplay='off' marks={false} disabled />
-										<Typography variant='body2'>{t('MyGoalPdfNotStarted')}</Typography>
+										<Typography variant='body2'>{t('notSubmitted')}</Typography>
 									</Box>
 								</Box>
 							</Fragment>
@@ -355,7 +324,11 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 					{Boolean(objectiveDetail) && objectiveDetail?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR ? (
 						<Typography component='div' className='okr-field-actions' ref={inputRefOkrSetting}>
 							<OKRButton
-								className='settings-btn'
+								className={
+									!checkMandatoryFieldforObjective() && finalSubmitted
+										? 'settings-btn settings-btn-error'
+										: 'settings-btn'
+								}
 								icon={<SettingsIcon />}
 								handleClick={(e) => {
 									props.updateCalloutPanel('');
@@ -365,7 +338,23 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 									setCallOut(initialCallout);
 									handleDrawerOpen(e);
 								}}
+								handleOver={(e) => {
+									if (!getLocalStorageItem('showCallouts')) {
+										props.updateCalloutPanel('');
+										setCallOut(initialCallout);
+									}
+								}}
 								text={t('attributesLabel')}
+								title={!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? t('okrHoverText') : ''}
+								tooltipClassName='tooltip-layout1'
+							/>
+							<OKRButton
+								className='delete-btn'
+								icon={<DeleteIcon />}
+								handleClick={(e) => handleCloseCreateGoal(e, 'delete')}
+								handleOver={(e) => {}}
+								text={t('deleteObjective')}
+								title={!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? t('okrDeleteHoverText') : ''}
 							/>
 							{objectiveDetail?.isTyped && isAutoSaving ? (
 								<Box className='spinner'>
@@ -374,7 +363,8 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 									<Box className='bounce3'></Box>
 								</Box>
 							) : (
-								objectiveDetail?.isTyped && isAutoSaving === false && <Typography variant='body2'>Saved</Typography>
+								objectiveDetail?.isTyped &&
+								isAutoSaving === false && <Typography variant='body2'>{t('saved')}</Typography>
 							)}
 						</Typography>
 					) : getLocalStorageItem('showCallouts') ? (
@@ -394,7 +384,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 				{Boolean(objectiveDetail?.myGoalsDetails) && objectiveDetail?.myGoalsDetails.length ? (
 					objectiveDetail.myGoalsDetails.map((item: Number, index: Number) => (
 						<CreateKeyResult
-							placeHolderTxt={getPlaceHolderText(index)}
+							placeHolderTxt={t('addKeyRes')} //getPlaceHolderText(index)
 							currentCycleEndDate={currentCycleEndDate}
 							objectiveEndDate={objectiveDetail.endDate || new Date()}
 							objectiveStartDate={objectiveDetail.startDate || new Date()}
@@ -414,6 +404,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 							isAutoSaving={isAutoSaving}
 							setIsDataSaved={setIsDataSaved}
 							setCallOut={setCallOut}
+							anchorElCallouts={anchorElCallouts}
 							setAnchorElCallouts={setAnchorElCallouts}
 							initialCallout={initialCallout}
 							showKrCallouts={showKrCallouts}
@@ -422,6 +413,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 							setShowKrCallouts={setShowKrCallouts}
 							index={index}
 							calloutsData={calloutsData}
+							finalSubmitted={finalSubmitted}
 							{...props}
 						/>
 					))
@@ -429,23 +421,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 					<></>
 				)}
 
-				{/* {Boolean(objectiveDetail) && objectiveDetail?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR ? ( */}
-				<Box display='flex' justifyContent='space-between'>
-					<Box
-						className={`create-okr-actions ${
-							Boolean(objectiveDetail) && objectiveDetail?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR
-								? ''
-								: 'hidden-actions'
-						}`}
-					>
-						<OKRButton
-							className='button-blue-text draft-btn'
-							icon={<SaveAsDraft />}
-							text={t('saveAsDraft')}
-							disabled={isAutoSaving || formSubmit || objectiveDetail?.objectiveName?.trim() === ''}
-							handleClick={(event: any) => handleSaveObjective(event, 3)}
-						/>
-					</Box>
+				<Box display='flex' justifyContent='flex-end'>
 					<Box
 						className={`create-okr-actions ${
 							Boolean(objectiveDetail) && objectiveDetail?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR
@@ -460,7 +436,16 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 							icon={<AddIconSvg />}
 							text={t('createAddAnother')}
 							disabled={isDisabled() || isAutoSaving || formSubmit || objectiveDetail?.objectiveName?.trim() === ''}
-							handleClick={(event: any) => handleSaveObjective(event, 1)}
+							handleClick={(event: any) => validateOkrData(event, 1)} //handleSaveObjective(event, 1)
+							title={
+								!getLocalStorageItem('showCallouts') || anchorElCallouts === null
+									? isDisabled()
+										? t('okrButtonDisableTooltip')
+										: t('okrSubmitAnotherButtonTooltip')
+									: ''
+							}
+							tooltipClassName='tooltip-layout1 tooltip-layout-button'
+							buttonType='createOkr'
 						/>
 						<OKRButton
 							className='button-blue-filled'
@@ -472,7 +457,16 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 								formSubmit ||
 								objectiveDetail?.objectiveName?.trim() === ''
 							}
-							handleClick={(event: any) => handleSaveObjective(event, 2)}
+							handleClick={(event: any) => validateOkrData(event, 2)} //handleSaveObjective(event, 2)
+							title={
+								!getLocalStorageItem('showCallouts') || anchorElCallouts === null
+									? isDisabled()
+										? t('okrButtonDisableTooltip')
+										: t('okrSubmitButtonTooltip')
+									: ''
+							}
+							tooltipClassName='tooltip-layout1'
+							buttonType='createOkr'
 						/>
 					</Box>
 				</Box>
@@ -482,7 +476,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 						anchorEl={anchorElCallouts}
 						setAnchorEl={setAnchorElCallouts}
 						setCallOut={setCallOut}
-						text={callOut.text}
+						text={t(callOut.text)}
 						placement={callOut.placement}
 						classname={callOut.classname}
 						handlePrev={() => prevCallout(callOut.currentCalloutIndex)}
@@ -490,6 +484,9 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 						showNext={callOut.next}
 						showPrevious={callOut.prev}
 						showDone={callOut.done}
+						initialCallout={initialCallout}
+						tooltipIcon={callOut.tooltipIcon}
+						activeOnboardingPanel={activeOnboardingPanel}
 					/>
 				)}
 				{modalPropsOKR.open && (
@@ -498,6 +495,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 						message={modalPropsOKR.message}
 						handleCloseModal={handleDateCloseModal}
 						modalOpen={modalPropsOKR.open}
+						isCancel={modalPropsOKR.module === 'validateForm' ? true : false}
 					/>
 				)}
 			</Box>

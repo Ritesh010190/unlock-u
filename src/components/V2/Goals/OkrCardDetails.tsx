@@ -86,14 +86,19 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 
 	return (
 		<Fragment>
-			<TeamsDashboard
-				{...props}
-				handleMenuAction={handleMenuAction}
-				teamsOKRDetails={teamsOKRDetails}
-				setAnchorEl={setAnchorEl}
-				setOpen={setOpen}
-				teamsOKR={teamsOKR}
-			/>
+			{props.teamsOkrProgressData && props.teamsOkrProgressData.hasOwnProperty('teamAvgScore') ? (
+				<TeamsDashboard
+					{...props}
+					handleMenuAction={handleMenuAction}
+					// teamsOKRDetails={teamsOKRDetails}
+					teamsOKRDetails={props.teamsOkrProgressData}
+					setAnchorEl={setAnchorEl}
+					setOpen={setOpen}
+					teamsOKR={teamsOKR}
+				/>
+			) : (
+				''
+			)}
 
 			{!goalDetail.showAttributeDrawer && props.listOkrSuccess !== 'pending' && showAddGoal && (
 				<Fragment>

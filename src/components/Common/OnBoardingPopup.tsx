@@ -24,7 +24,7 @@ import { getUserDetails } from '../../config/utils';
 import { VideoViewer } from './VideoViwer';
 import { Enums } from '../../config/enums';
 import { TourBand } from './TourBand';
-import { setLocalStorageItem } from '../../services/StorageService';
+import { removeLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 
 export const OnBoardingPopup: React.FC<any> = (props) => {
 	const [openOnboarding, setOpenOnboarding] = useState<boolean>(false);
@@ -72,6 +72,12 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 		const activePanel = props.activeOnboardingPanel;
 		setLocalStorageItem('showCallouts', true);
 		props.updateCalloutPanel('');
+		removeLocalStorageItem('krDrawercalloutDone');
+		removeLocalStorageItem('memberListDrawercalloutDone');
+		removeLocalStorageItem('assignTargetDrawercalloutDone');
+		removeLocalStorageItem('krContributorDrawercalloutDone');
+		removeLocalStorageItem('okrDrawercalloutDone');
+		removeLocalStorageItem('createOkrcalloutDone');
 
 		setTimeout(() => {
 			if (activePanel) {

@@ -617,6 +617,7 @@
 		.cardHeader-col1 {
 			@include flex;
 			align-items: flex-start;
+			flex-direction: column;
 			padding-right: 1.3em;
 			.cardFlag {
 				min-width: 1.3125em;
@@ -624,6 +625,9 @@
 			}
 			.cardTitle {
 				overflow: hidden;
+			}
+			.okr-nature-type-tag {
+				margin-left: 1.95em;
 			}
 		}
 		.kebab-icon {
@@ -738,7 +742,7 @@
 			.kr-item-col1 {
 				@include flex;
 				align-items: flex-start;
-				padding-right: 15px; //1.25em;
+				padding-right: 13px; //1.25em;
 				.kr-details {
 					overflow: hidden;
 					padding-left: 0.4375em;
@@ -749,7 +753,7 @@
 				@include flex;
 				align-items: center;
 				.kr-percentage {
-					min-width: 3.1875em;
+					min-width: 3.625em;
 					background: #f8f9fa;
 					border: 1px solid #e1e1e2;
 					box-sizing: border-box;
@@ -773,8 +777,16 @@
 						width: 26px;
 						height: 26px;
 						font-size: $textSize2;
+						&.contributor-owner {
+							margin-right: 0;
+						}
 					}
 					.contributor-list {
+						.MuiAvatar-root {
+							&:first-child {
+								margin-left: 0.5em;
+							}
+						}
 						.MuiAvatarGroup-avatar {
 							width: 22px;
 							height: 22px;
@@ -986,7 +998,7 @@
 			left: 0;
 		}
 		.card-key-result {
-			margin-top: -1.5em;
+			margin-top: -0.5em;
 			width: 30%;
 		}
 		.action-message-wrap {
@@ -1686,7 +1698,7 @@
 		// }
 		&.relaxed-card {
 			.objective-section {
-				min-height: 165px;
+				min-height: 177px;
 			}
 		}
 		&.orphan-card {
@@ -1887,6 +1899,15 @@
 		&[x-placement='top-end'] {
 			.contributor-details-inner {
 				transform-origin: bottom right;
+			}
+		}
+		.show-target {
+			.contributordetails-right {
+				p {
+					svg {
+						line-height: 15px;
+					}
+				}
 			}
 		}
 	}

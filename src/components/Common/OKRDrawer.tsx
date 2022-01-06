@@ -1,12 +1,14 @@
 import React, { Fragment, useEffect, useRef, useState } from 'react';
-import { Drawer, Button, Box, Typography, Grid, Switch } from '@material-ui/core';
+import { Drawer, Button, Box, Typography, Grid, Switch, Tooltip } from '@material-ui/core';
 import { OKRButton } from './OKRButton';
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 import LinearLoader from './Loader';
-import { DrawerTransitionSetting, getReadTimer } from '../../config/utils';
+import { DrawerTransitionSetting } from '../../config/utils';
 import { CallOutTooltip } from '../OkrAction/CallOutTooltip';
 import { useTranslation } from 'react-i18next';
 import { getLocalStorageItem } from '../../services/StorageService';
+import { defaultCalloutProps } from '../../config/constant';
+import { DefaultIcon } from '../../config/svg/CommonSvg';
 
 interface TransitionDurationProps {
 	enter?: number;
@@ -42,6 +44,7 @@ interface OKRDrawerProps {
 	activeOnboardingPanel?: any;
 	handlePrevForSubmit?: () => void;
 	setShowSubmitCallouts?: (value: boolean) => void;
+	nextButtonTooltip?: any;
 }
 
 export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
@@ -59,6 +62,7 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 		loader,
 		cancelBtnText,
 		saveButtonText,
+		nextButtonTooltip,
 		cancelBtnClass,
 		cancelBtnIcon,
 		isCancelButtonDisabled,
@@ -77,17 +81,7 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 	} = props;
 	const { t } = useTranslation();
 	//callout popup
-	const initialCallout = {
-		open: false,
-		text: '',
-		timer: 0,
-		placement: '',
-		classname: '',
-		currentCallout: '',
-		prev: false,
-		next: false,
-		done: false,
-	};
+	const initialCallout = defaultCalloutProps;
 	const [callOut, setCallOut] = useState(initialCallout);
 	const [anchorElCallouts, setAnchorElCallouts] = useState(null);
 	const saveButtonRef: any = useRef();
@@ -96,14 +90,15 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 			setAnchorElCallouts(saveButtonRef.current);
 			setCallOut({
 				open: true,
-				timer: 5000,
 				text: `${t('submitGuidedText')}`,
 				placement: 'top-start',
 				classname: 'submitGuidedText',
 				currentCallout: 'okrSubmit',
+				currentCalloutIndex: 0,
 				prev: true,
 				next: false,
 				done: true,
+				tooltipIcon: <DefaultIcon />,
 			});
 		} else {
 			setAnchorElCallouts(null);
@@ -129,11 +124,11 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 			open={open || false}
 			transitionDuration={DrawerTransitionSetting}
 		>
-			{!hideCloseIcon && (
-				<Button className='drawer-close-btn' onClick={handleDrawerClose}>
-					<RightArrowIcon />
-				</Button>
-			)}
+			{/* {!hideCloseIcon && ( */}
+			<Button className='drawer-close-btn' onClick={handleDrawerClose}>
+				<RightArrowIcon />
+			</Button>
+			{/* )} */}
 			<Box className='drawer-area'>
 				<Box className='drawer-head'>
 					<Box className='drawer-title'>
@@ -148,14 +143,14 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 						</Typography>
 					</Box>
 
-					{showToggle && (
+					{/* {showToggle && (
 						<Typography className='coach-toggle'>
 							<Grid component='label' container alignItems='center' spacing={1}>
 								<Grid item>{toggleText.mainLabel}:</Grid>
 								<Grid item>
 									<Switch
 										name='checkedToggle'
-										checked={toggleValue == true}
+										checked={toggleValue === true}
 										onChange={(event) => {
 											toggleClicked && toggleClicked(event);
 										}}
@@ -164,7 +159,7 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 								<Grid item>{toggleText.label}</Grid>
 							</Grid>
 						</Typography>
-					)}
+					)} */}
 				</Box>
 				{loader && <LinearLoader />}
 				<Box className='drawer-content'>
@@ -185,11 +180,21 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 							/>
 							<OKRButton
 								disabled={isSaveButtonDisabled || false}
+								title={
+									activeOnboardingPanel === 'memberListDrawer' && isSaveButtonDisabled && saveButtonText === 'Next'
+										? nextButtonTooltip
+										: ''
+								}
 								className='button-blue-filled'
 								text={saveButtonText || 'Save'}
 								handleClick={handleSaveClick}
 								//handleOver={callOutSaveButton}
 								//handleLeave={callOutClose}
+								buttonType={
+									activeOnboardingPanel === 'memberListDrawer' && isSaveButtonDisabled && saveButtonText === 'Next'
+										? 'disableButtonTooltip'
+										: ''
+								}
 							/>
 						</Typography>
 					) : (
@@ -205,8 +210,7 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 				anchorEl={anchorElCallouts}
 				setAnchorEl={setAnchorElCallouts}
 				setCallOut={setCallOut}
-				text={callOut.text}
-				timer={callOut.timer}
+				text={t(callOut.text)}
 				placement={callOut.placement}
 				classname={callOut.classname}
 				handlePrev={() => {
@@ -219,6 +223,7 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 				showNext={callOut.next}
 				showPrevious={callOut.prev}
 				showDone={callOut.done}
+				activeOnboardingPanel={activeOnboardingPanel}
 			/>
 		</Drawer>
 	);

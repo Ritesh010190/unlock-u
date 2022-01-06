@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
 	Paper,
@@ -16,8 +16,7 @@ import { AlignObjectiveIcon, SetGoalIcon } from '../../../config/svg/MyGoalSvg';
 import { SearchUserPopover } from '../../V2/Goals/SearchUserPopover';
 import { USER_VIEW, HOME } from '../../../config/app-url';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
-import { getCurrentUserDetails, isCurrentCycle } from '../../../config/utils';
-import { Enums } from '../../../config/enums';
+import { getCurrentUserDetails, isCurrentCycle, GAevent } from '../../../config/utils';
 
 export interface CreateAlignOkrProps {
 	showAddGoalForm?: (hideShowFlag: Boolean) => void;
@@ -27,7 +26,7 @@ export interface CreateAlignOkrProps {
 	listOkrResult?: any;
 }
 export const CreateAlignOkr: React.FC<any> = (props) => {
-	const { showAddGoalForm, isTeamSearch, currentCycleId, getMyTeamDetails } = props;
+	const { showAddGoalForm, isTeamSearch } = props;
 	const { t } = useTranslation();
 
 	const [addContributorOpen, setAddContributorOpen] = useState<boolean>(false);
@@ -41,7 +40,6 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 	const currentYear = getLocalStorageItem('currentYear') || null;
 	const year: any = getLocalStorageItem('year') || null;
 	const anchorRef = useRef<HTMLButtonElement>(null);
-	const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
 
 	const onHandleAddUserClick = (event: any) => {
 		setCustomStyle(false);
@@ -104,8 +102,10 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 			setAnchorEl(anchorEl ? null : event.currentTarget);
 			setOpen(anchorEl ? false : true);
 		}
+		removeLocalStorageItem('showCallouts');
 	};
 	const closePopup = () => {
+		GAevent('OKRCreation', 'Clicked Create OKR', 'Create a new Objective');
 		setAnchorEl(null);
 		setOpen(false);
 	};
@@ -147,7 +147,6 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 											closePopup();
 											showAddGoalForm(true);
 											scrollTo(e);
-											removeLocalStorageItem('showCallouts');
 										}}
 									>
 										<ListItemAvatar>
@@ -174,9 +173,9 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 					vertical: 'bottom',
 					horizontal: 'right',
 				}}
-				searchPlaceHolderText={isTeamSearch ? t('SearchTeamColleague') : t('SearchEmployee')}
+				searchPlaceHolderText={t('SearchTeamColleague')}
 				handleSearchUserInputChange={handleSearchUserInputChange}
-				isTeamSearch={isTeamSearch ? isTeamSearch : false}
+				isTeamSearch={true}
 			/>
 		</React.Fragment>
 	);

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Button, Tooltip } from '@material-ui/core';
+import { Button, Tooltip, withStyles } from '@material-ui/core';
 import { minTwoDigits } from '../../config/utils';
 
 type Color = 'inherit' | 'primary' | 'secondary' | 'default';
@@ -16,28 +16,67 @@ interface OKRButtonProps {
 	style?: any;
 	handleOver?: (event: any) => void;
 	handleLeave?: (event: any) => void;
+	tooltipClassName?: string;
+	buttonType?: any;
+	id?: string;
 }
 
 export const OKRButton: React.FC<OKRButtonProps> = (props) => {
-	const { className, percentage, text, handleClick, disabled, icon, title, style, handleOver, handleLeave } = props;
+	const {
+		className,
+		percentage,
+		text,
+		handleClick,
+		disabled,
+		icon,
+		title,
+		style,
+		handleOver,
+		handleLeave,
+		tooltipClassName,
+		buttonType,
+		id,
+	} = props;
 
 	return (
-		<Tooltip title={title || ''} arrow>
-			<Button
-				className={className || ''}
-				onClick={handleClick}
-				disabled={disabled || false}
-				style={style || {}}
-				onMouseOver={handleOver}
-				onMouseLeave={handleLeave}
-			>
-				<span className='icon'>{icon}</span> {text || ''}
-				{percentage && !isNaN(percentage?.teamScore) && (
-					<span style={{ background: `#${percentage.progressCode}` }} className='percentage'>
-						{minTwoDigits(percentage.teamScore)}%
-					</span>
-				)}
-			</Button>
+		<Tooltip title={title || ''} arrow classes={{ popper: tooltipClassName || '' }}>
+			{buttonType === 'createOkr' || buttonType === 'disableButtonTooltip' ? (
+				<span>
+					<Button
+						className={className || ''}
+						onClick={handleClick}
+						disabled={disabled || false}
+						style={style || {}}
+						onMouseOver={handleOver}
+						onMouseLeave={handleLeave}
+						id={id ? id : ''}
+					>
+						<span className='icon'>{icon}</span> {text || ''}
+						{percentage && !isNaN(percentage?.teamScore) && (
+							<span style={{ background: `#${percentage.progressCode}` }} className='percentage'>
+								{minTwoDigits(percentage.teamScore)}%
+							</span>
+						)}
+					</Button>
+				</span>
+			) : (
+				<Button
+					className={className || ''}
+					onClick={handleClick}
+					disabled={disabled || false}
+					style={style || {}}
+					onMouseOver={handleOver}
+					onMouseLeave={handleLeave}
+					id={id ? id : ''}
+				>
+					<span className='icon'>{icon}</span> {text || ''}
+					{percentage && !isNaN(percentage?.teamScore) && (
+						<span style={{ background: `#${percentage.progressCode}` }} className='percentage'>
+							{minTwoDigits(percentage.teamScore)}%
+						</span>
+					)}
+				</Button>
+			)}
 		</Tooltip>
 	);
 };

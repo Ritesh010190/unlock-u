@@ -69,9 +69,11 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 	const [scaleValue, setScaleValue] = useState<any>(1);
 
 	useEffect(() => {
-		if (showEditLoader.id === 0 && type === 'krAlignmentMap') {
+		// if (showEditLoader.id === 0 && type === 'krAlignmentMap') {
+		setTimeout(() => {
 			handleClose('');
-		}
+		}, 1000);
+		// }
 	}, [showEditLoader]);
 
 	useEffect(() => {
@@ -538,18 +540,19 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 				) : okr.metricId === 5 ? (
 					//=== No Unit
 					<Fragment>
-						<Typography>{okr.score}%</Typography>
+						<Typography>{progressValue}%</Typography>
 						<Box className='no-unit-progress'>
 							<Slider
 								aria-label={t('MyGoalProgressSlider')}
 								style={{ color }}
-								value={okr.currentValue}
+								value={progressValue}
 								min={0}
 								max={100}
 								valueLabelDisplay='off'
 								marks={false}
 								step={10}
 								onChangeCommitted={handleSliderChange}
+								onChange={(e, val) => setProgressValue(val)}
 							/>
 						</Box>
 

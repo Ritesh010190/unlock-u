@@ -376,7 +376,7 @@ class Tree extends React.Component {
 								// eslint-disable-next-line react/no-direct-mutation-state
 								this.state.d3.translate = { x: translate[0], y: translate[1] };
 								root.attr('transform', `translate(${event.translate}) scale(${event.scale})`);
-								this.bindZoomListener(this.props);
+								//this.bindZoomListener(this.props); // commented to stop loop calling bindZoomListener
 							})
 							.translate(translate)
 							.scale(scale).event
@@ -413,7 +413,7 @@ class Tree extends React.Component {
 
 						if (typeof onUpdate === 'function') {
 							// This callback is magically called not only on "zoom", but on "drag", as well,
-							// even though event.type == "zoom".
+							// even though event.type === "zoom".
 							// Taking advantage of this and not writing a "drag" handler.
 							onUpdate({
 								node: null,
@@ -962,6 +962,7 @@ class Tree extends React.Component {
 							currentOrg={this.state.currentOrg}
 							closeSlider={this.closeDrawer}
 							openDrawer={this.openDrawer}
+							{...this.props}
 						/>
 					)}
 					{this.state.modalProps.open && (

@@ -15,6 +15,8 @@ import {
 	getCurrentUserDetails,
 	getEndDateForEveryMonthForQuarter,
 	getUserDetails,
+	GAmodalView,
+	GAevent,
 } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
 import { KrAcceptAttributes } from '../../OkrAction/KrAcceptAttributes';
@@ -30,6 +32,8 @@ import { AlignmentMapFilter } from '../AlignmentMapFilter';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
 import { ALIGNMENTMAPS, HOME } from '../../../config/app-url';
 import Feedback from '../../Feedback';
+import { CreateAlignOkr } from '../../OkrAction/CreateAlignOkr';
+import { AlignmentMap } from '../../../config/url';
 
 export const AlignmentHeader: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
@@ -185,7 +189,14 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 		return () => clearTimeout();
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [props.listOkrSuccess, props.listOkrResult]);
-
+	useEffect(() => {
+		console.log('tabValue', tabValue);
+		var pageName = 'alignment-maps/';
+		if (tabValue == 0) pageName = pageName + 'all';
+		else if (tabValue == 1) pageName = pageName + 'teamokrs';
+		else pageName = pageName + 'directreports';
+		GAmodalView(pageName);
+	}, [tabValue]);
 	const handleTabChange = (event: any, newValue: Number) => {
 		setTabButtonFilter('');
 		setTabValue(newValue);

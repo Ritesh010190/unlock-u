@@ -1,5 +1,5 @@
 import React, { Fragment, useEffect, useRef, useState } from 'react';
-import { Avatar, Box, Slider, TextField, Typography } from '@material-ui/core';
+import { Avatar, Box, Slider, TextField, Tooltip, Typography } from '@material-ui/core';
 import moment from 'moment';
 import { DurationCycleDetailProps } from '../dataTypes';
 import DatePicker from '../../../Common/DatePicker';
@@ -18,7 +18,7 @@ import { OKRButton } from '../../../Common/OKRButton';
 import AlertDialog from '../../../Common/Dialog';
 import { CommonMessages } from '../CommonMessages';
 import { Enums } from '../../../../config/enums';
-import { getLocalStorageItem, setLocalStorageItem } from '../../../../services/StorageService';
+import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../../services/StorageService';
 import { AvatarGroup, Skeleton } from '@material-ui/lab';
 import { OkrProgressBar } from '../../../OkrAction/OkrProgressBar';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
@@ -60,6 +60,7 @@ interface CreateKeyResultProps {
 	setParentKeyAttribute?: (item: any) => void;
 	onboardingCount?: any;
 	setCallOut?: (item: any) => void;
+	anchorElCallouts?: any;
 	setAnchorElCallouts?: (item: any) => void;
 	initialCallout?: any;
 	calloutsData?: any;
@@ -70,6 +71,7 @@ interface CreateKeyResultProps {
 	index?: any;
 	updateCalloutPanel?: (panel: any) => void;
 	activeOnboardingPanel: any;
+	finalSubmitted?: Boolean;
 }
 
 export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
@@ -92,6 +94,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		quarterSymbol,
 		setIsDataSaved,
 		setCallOut,
+		anchorElCallouts,
 		setAnchorElCallouts,
 		initialCallout,
 		showKrCallouts,
@@ -100,7 +103,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		setShowKrCallouts,
 		index,
 		calloutsData,
-		activeOnboardingPanel,
+		finalSubmitted,
 	} = props;
 	const defaultKRDateError = { error: '', helperText: '', type: '' };
 	const loginUserAvatar = getUserDetails();
@@ -192,6 +195,10 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 	};
 
 	const handleDrawerOpen = (event: any) => {
+		const { actionType } = goalDetail || {};
+		if (actionType !== 'editKR' && actionType !== 'addNewKr') {
+			setKeyAttribute({ ...keyAttribute, ...keyData });
+		}
 		setOpenDrawer(true);
 	};
 
@@ -219,9 +226,17 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 	};
 
 	const validateAddKRForm = (formData: any) => {
+		if (!formData?.metricId) {
+			setKRAttrDateError({
+				error: t('noMetricSelected'),
+				helperText: t('noMetricSelected'),
+				type: 'krUnit',
+			});
+			return false;
+		}
 		if (formData?.metricId === Enums.ONE || formData?.metricId === Enums.TWO || formData?.metricId === Enums.THREE) {
-			formData.startValue = !formData.startValue ? 0 : formData.startValue;
-			formData.targetValue = !formData.targetValue ? 0 : formData.targetValue;
+			formData.startValue = !formData.startValue ? 0 : parseInt(formData.startValue);
+			formData.targetValue = !formData.targetValue ? 0 : parseInt(formData.targetValue);
 			if (formData.startValue === formData.targetValue) {
 				setKRAttrDateError({
 					error: t('startCurrentSameError'),
@@ -293,6 +308,8 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 					}
 				} else {
 					if (validateAddKRForm(keyAttribute)) {
+						setSnackbarProps({ show: true, message: t('krAddedSuccessMsg'), variant: 'success' });
+						props.updateCalloutPanel && props.updateCalloutPanel('createOkr');
 						if (showAttributeDrawer && actionType === 'addNewKr') {
 							setGoalDetail({ ...goalDetail, kr: { ...goalDetail.kr, ...keyAttribute }, saved: true });
 							setKRAttrDateError(defaultKRDateError);
@@ -313,11 +330,12 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 			}
 		} else if (type === 'close') {
 			if (!isKRAttributeUpdated()) {
-				setModalProps({ open: true, type: 'KRAttr', message: t('unSavedItemAlert'), module: 'user' });
+				setModalProps({ open: true, type: 'KRAttr', message: t('unSavedItemAlert'), module: 'nudgeTeam' });
 			} else {
 				setOpenDrawer(false);
 				setShowKr(false);
 				setGoalDetail({});
+				props.updateCalloutPanel && props.updateCalloutPanel('createOkr');
 			}
 		}
 	};
@@ -331,6 +349,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 				setKeyAttribute({});
 				setShowKr(false);
 				setGoalDetail({});
+				props.updateCalloutPanel && props.updateCalloutPanel('createOkr');
 			}
 		}
 		setModalProps({ open: false, type: '', message: '', module: '' });
@@ -362,12 +381,30 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [showKrSettingCallouts]);
 	useEffect(() => {
-		if (keyData?.isTyped && isAutoSaving === true) {
+		if (Boolean(keyData) && keyData.keyDescription.length >= 1 && objectiveDetail?.myGoalsDetails?.length === 1) {
 			setShowKrSettingCallouts && setShowKrSettingCallouts(false);
 			setShowKrCallouts && setShowKrCallouts(false);
+			if (!getLocalStorageItem('showCallouts')) {
+				if (setAnchorElCallouts && inputRefkrSetting && inputRefkrSetting.current) {
+					setAnchorElCallouts(inputRefkrSetting.current);
+				}
+				setCallOut && calloutsData && setCallOut(calloutsData[5]);
+				setShowKrSettingCallouts && setShowKrSettingCallouts(true);
+				setTimeout(() => {
+					setShowKrSettingCallouts && setShowKrSettingCallouts(false);
+					setShowKrCallouts && setShowKrCallouts(false);
+					setCallOut && setCallOut(initialCallout);
+				}, 5000);
+			}
+		} else {
+			if (!getLocalStorageItem('showCallouts')) {
+				setShowKrSettingCallouts && setShowKrSettingCallouts(false);
+				setShowKrCallouts && setShowKrCallouts(false);
+				setCallOut && setCallOut(initialCallout);
+			}
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [isAutoSaving, keyData.isTyped]);
+	}, [keyData.keyDescription, getLocalStorageItem('showCallouts')]);
 
 	const calloutsKrSetting = () => {
 		if (setAnchorElCallouts && inputRefkrSetting && inputRefkrSetting.current) {
@@ -389,6 +426,17 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 						: `${t('createkrTitleAnotherGuidedText')}`
 				}`,
 			});
+	};
+
+	const checkMandatoryFieldforKR = () => {
+		if (keyData?.metricId === Enums.ONE || keyData?.metricId === Enums.TWO || keyData?.metricId === Enums.THREE) {
+			keyData.startValue = !keyData.startValue ? 0 : keyData.startValue;
+			keyData.targetValue = !keyData.targetValue ? 0 : keyData.targetValue;
+			if (keyData.startValue === keyData.targetValue) {
+				return true;
+			}
+		}
+		return Boolean(keyData) && keyData.keyDescription.length >= Enums.DEFAULT_TYPE_CHAR && keyData.metricId;
 	};
 
 	return (
@@ -495,6 +543,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 															durationCycleDetail={durationCycleDetail}
 															handleEndOfMonthDateSelection={handleKREndOfMonthDateSelection}
 															module='add-key'
+															type={!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? 'createKr' : ''}
 														/>
 													) : (
 														getMonthDate(keyData.dueDate)
@@ -537,7 +586,11 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 								{Boolean(keyData.keyDescription) && keyData.keyDescription.length >= defaultTypeChar ? (
 									<Typography component='div' className='okr-field-actions'>
 										<OKRButton
-											className='settings-btn'
+											className={
+												!checkMandatoryFieldforKR() && finalSubmitted
+													? 'settings-btn settings-btn-error'
+													: 'settings-btn'
+											}
 											handleClick={(e) => {
 												props.updateCalloutPanel && props.updateCalloutPanel('');
 												setTimeout(() => {
@@ -549,12 +602,22 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 											}}
 											icon={<SettingsIcon />}
 											text={t('attributesLabel')}
+											title={!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? t('krHoverText') : ''}
+											handleOver={(e) => {
+												if (!getLocalStorageItem('showCallouts')) {
+													setCallOut && setCallOut(initialCallout);
+												}
+											}}
+											tooltipClassName='tooltip-layout2'
 										/>
 										<OKRButton
 											className='delete-btn'
 											handleClick={(event) => deleteAddedKR(event, keyData)}
 											icon={<DeleteIcon />}
 											text={t('delete')}
+											title={
+												!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? t('deleteKeyResult') : ''
+											}
 										/>
 										{/* <OKRButton className='add-notes-btn' icon={<AddNotesIcon />} /> */}
 										{keyData?.isTyped && isAutoSaving ? (
