@@ -28,6 +28,12 @@ body.admin-body-class {
 		line-height: $lineHeight2;
 		padding: 0;
 	}
+	.MuiTypography-h5 {
+		font-size: $fontSize4;
+		font-weight: $fontMedium;
+		line-height: $lineHeight3;
+		padding: 0;
+	}
 	.MuiTypography-h6 {
 		color: $secondaryColor1;
 		font-size: $fontSize5;
