@@ -196,21 +196,18 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 
 	const handleDialogCancelClick = () => {
 		setOpenDeleteDialog(false);
-	}
+	};
 
-	const handleDeleteRole = () => {
-
-	}
+	const handleDeleteRole = () => {};
 
 	const deleteRole = (role: any) => {
 		setOpenDeleteDialog(true);
-	}
+	};
 
 	const handleConfirmClick = () => {
 		setOpenDeleteDialog(false);
 		//call api
-	}
-
+	};
 
 	return (
 		<Fragment>

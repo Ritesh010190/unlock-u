@@ -117,10 +117,12 @@ export const RoleCard: React.FC<any> = (props) => {
 											</ListItemAvatar>
 											<ListItemText primary={t('addManageUsers')} />
 										</ListItem>
-										<ListItem onClick={() => {
-												props.deleteRole(role)
+										<ListItem
+											onClick={() => {
+												props.deleteRole(role);
 												setAnchorEl(null);
-											}}>
+											}}
+										>
 											<ListItemAvatar>
 												<DeleteIcon />
 											</ListItemAvatar>
