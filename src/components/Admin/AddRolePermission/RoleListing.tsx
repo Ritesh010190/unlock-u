@@ -14,10 +14,10 @@ import {
 } from '@material-ui/core';
 import '../styles/rolesPage.scss';
 import { RoleCard } from './RoleCard';
-import { RightArrowIcon } from '../svg/CommonSvgIcon';
+import { RightArrowIcon } from './../svg/CommonSvgIcon';
 import { useTranslation } from 'react-i18next';
 import { makeStyles } from '@material-ui/core/styles';
-import { CheckedIcon, PartialCheckedIcon, UnCheckedIcon } from '../svg/formElementIcons';
+import { CheckedIcon, PartialCheckedIcon, UnCheckedIcon } from './../svg/formElementIcons';
 
 const useStyles = makeStyles(() => ({
 	root: {

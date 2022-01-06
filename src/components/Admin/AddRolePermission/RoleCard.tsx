@@ -10,7 +10,7 @@ import {
 	DeleteIcon,
 	UserAvtarIcon,
 	SettingIcon,
-} from '../svg/CommonSvgIcon';
+} from './../svg/CommonSvgIcon';
 import { useTranslation } from 'react-i18next';
 import { PopperMenu } from '../CommonComponent/PopperMenu';
 import { AvatarGroup } from '@material-ui/lab';
