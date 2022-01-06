@@ -24,7 +24,6 @@ export const RoleCard: React.FC<any> = (props) => {
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
 	const [roleName, setRoleName] = useState<string>(roleDetail.roleName);
-	const { t } = useTranslation();
 
 	const handleClick = (event: any) => {
 		setAnchorEl(anchorEl ? null : event.currentTarget);
@@ -47,6 +46,14 @@ export const RoleCard: React.FC<any> = (props) => {
 		});
 	};
 
+	const { t } = useTranslation();
+	const saveRoleName = () => {
+		if (roleName && roleName.trim() !== '' && roleName.trim() !== roleDetail.roleName.trim()) {
+			props.updateRoleName({ roleId: roleDetail.roleId, roleName: roleName });
+		} else if (roleName.trim() === '') {
+			setRoleName(roleDetail.roleName);
+		}
+	};
 	return (
 		<Box className='role-card'>
 			<Box className='role-head'>
@@ -68,21 +75,24 @@ export const RoleCard: React.FC<any> = (props) => {
 									onChange={(e: any) => {
 										setRoleName(e.target.value);
 									}}
-									onBlur={(e: any) => {
-										if (roleName && roleName.trim() !== '' && roleName.trim() !== roleDetail.roleName.trim()) {
-											props.updateRoleName({ roleId: roleDetail.roleId, roleName: roleName });
-										} else if (roleName.trim() === '') {
-											setRoleName(roleDetail.roleName);
+									onKeyDown={(e: any) => {
+										if (e.key === 'Enter') {
+											saveRoleName();
 										}
+									}}
+									onBlur={(e: any) => {
+										saveRoleName();
 									}}
 								/>
 							</Tooltip>
 						</Typography>
-						<DescriptionTooltip
-							{...props}
-							name={roleDetail.roleName || ''}
-							description={roleDetail.roleDescription || ''}
-						/>
+						{roleDetail.roleDescription !== '' && (
+							<DescriptionTooltip
+								{...props}
+								name={roleDetail.roleName || ''}
+								description={roleDetail.roleDescription || ''}
+							/>
+						)}
 					</Box>
 				</Box>
 				<Box className={`role-head-right ${open ? 'active' : ''}`}>
@@ -152,7 +162,14 @@ export const RoleCard: React.FC<any> = (props) => {
 				</Box>
 			</Box>
 			<Box className='role-content'>
-				<Box className='user-avatar-count' onClick={() => handleManageUsersTab(roleDetail)}>
+				<Box
+					className='user-avatar-count'
+					onClick={() =>
+						checkPermission(getPermissionResult?.employeePermissions, editExistingRole)
+							? handleManageUsersTab(roleDetail)
+							: {}
+					}
+				>
 					<AvatarGroup max={1}>
 						<Avatar alt='User Avtar'>
 							<UserAvtarIcon />

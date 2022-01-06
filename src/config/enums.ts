@@ -46,6 +46,6 @@ export enum Enums {
 
 	skipOnboardingAction = 1,
 	readyOnboardingAction = 2,
-	MAX_LENGTH_ROLE_NAME = 10,
+	MAX_LENGTH_ROLE_NAME = 12,
 	USER_ROLE_ID = 4,
 }

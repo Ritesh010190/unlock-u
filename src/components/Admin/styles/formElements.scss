@@ -54,7 +54,6 @@ body.admin-body-class {
 			height: 14px;
 			display: flex;
 			padding: 0;
-			margin-right: 10px;
 			.MuiSwitch-track {
 				opacity: 1;
 				background: $primaryColor2;
@@ -165,7 +164,9 @@ body.admin-body-class {
 				}
 			}
 		}
-		.status-field {
+		.role-status-field {
+			position: relative;
+			width: 104px;
 		}
 		&.drawer-input-blug-bg {
 			background: $otherColor5;

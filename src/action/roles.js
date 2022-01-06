@@ -309,6 +309,11 @@ const updateRoleFailed = (error) => ({
 	error,
 });
 
+export const resetRoleStatus = (data) => ({
+	type: actionTypes.UPDATE_ROLE_RESET,
+	data,
+});
+
 export const updateRole = (data) => {
 	return (dispatch) => {
 		dispatch(updateRolePending());
