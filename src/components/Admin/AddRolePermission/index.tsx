@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import RolesAndPermisson from './RolePermission';
 import { RoleListing } from './RoleListing';
 import { useSnackbar } from 'notistack';
+import { DialogComponent } from '../../Common/DialogComponent';
 
 export const RolesPermissionList: React.FC<any> = (props) => {
 	const { tabSelected, openRolePermissionDrawer, handleMenuClick, permissions, getPermissions, getRole } = props;
@@ -14,7 +15,10 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 	const [manageUsers, setManageUsers] = useState<boolean>(false);
 	const [activeRoleId, setActiveRoleId] = useState<number>(0);
 	const [isEditRole, setIsEditRole] = useState<boolean>(false);
+	const [confirmDialogInput, setConfirmDialogInput] = useState<any>('');
+	const [openDeleteDialog, setOpenDeleteDialog] = useState<boolean>(false);
 	const { enqueueSnackbar } = useSnackbar();
+	const deleteString = 'DELETE';
 
 	useEffect(() => {
 		if (tabSelected === 1) {
@@ -190,6 +194,24 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 		getRole(role.roleId);
 	};
 
+	const handleDialogCancelClick = () => {
+		setOpenDeleteDialog(false);
+	}
+
+	const handleDeleteRole = () => {
+
+	}
+
+	const deleteRole = (role: any) => {
+		setOpenDeleteDialog(true);
+	}
+
+	const handleConfirmClick = () => {
+		setOpenDeleteDialog(false);
+		//call api
+	}
+
+
 	return (
 		<Fragment>
 			<Box className='admin-tabpanel-inner'>
@@ -207,6 +229,7 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 					changePermission={changePermission}
 					handleModulePermissionChange={handleModulePermissionChange}
 					activeRoleId={activeRoleId}
+					deleteRole={deleteRole}
 				/>
 			</Box>
 			{openRolePermissionDrawer && (
@@ -222,6 +245,15 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 					setIsEditRole={setIsEditRole}
 				/>
 			)}
+
+			<DialogComponent
+				module='confirmation'
+				modalOpen={openDeleteDialog}
+				handleDelete={handleDeleteRole}
+				handleCloseModal={handleDialogCancelClick}
+				matchString={deleteString}
+				handleConfirmClick={handleConfirmClick}
+			/>
 		</Fragment>
 	);
 };

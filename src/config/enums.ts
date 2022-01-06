@@ -20,6 +20,10 @@ export enum Enums {
 	/** ---------- Objective ENUMS ENDS ----- */
 
 	MAX_USER_SIZE = 999999,
+	
+	/** Confirm  dialog values*/
+	DELETE_TEXT = 'DELETE',
+	CONFIRM_TEXT = 'CONFIRM',
 
 	/**  */
 	ACTIVE = 'active',
