@@ -898,5 +898,11 @@
 	"disabledRemovePermission": "Users cannot be removed from the default User role. Assign this user a different role and the user would be removed from User role",
 	"activeMemberMsg": "There are active members in this role, please assign those members a different role before deactivating the role.",
 	"noUsersLabel": "Create & Manage Users",
-	"noUserMessage": "Perform advanced admin actions like bulk management & configure settings."
+	"noUserMessage": "Perform advanced admin actions like bulk management & configure settings.",
+	"createUserLabel":"Create user",
+	"uploadMultipleUserLabel":"Upload multiple users",
+	"emailAddressLabel":"Email Address",
+	"emailAddressPlaceholder":"example@domainname.com",
+	"userEmployeeIDPlaceholder":"xxxxx (Optional)",
+	"AssignJobMgrTeamLabel":"Assign a job title, manager & team"
 }

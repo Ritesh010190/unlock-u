@@ -3,11 +3,11 @@ import React, { useState, Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@material-ui/core';
 import '../styles/formElements.scss';
-import { AddIconSvg, DashIcon } from '../svg/CommonSvgIcon';
+import { AddIconSvg, DashIcon } from './../svg/CommonSvgIcon';
 import { UserAvatarGroup } from '../CommonComponent/UserAvatarGroup';
 import { ManageUserDrawerForm } from './ManageUserDrawerForm';
 import SfEditor from '../CommonComponent/SfEditor/SfEditor';
-import { AddStatusIcon, ErrorIcon, RoleIcon } from '../svg/formElementIcons';
+import { AddStatusIcon, ErrorIcon, RoleIcon } from './../svg/formElementIcons';
 import { Enums } from '../../../config/enums';
 
 const RolePermissionDrawerForm: React.FC<any> = (props: any) => {

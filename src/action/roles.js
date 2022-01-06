@@ -15,6 +15,7 @@ import {
 	getRoleByIdAPI,
 	updateRoleNameAPI,
 	updatePermissionAPI,
+	deleteRoleAPI,
 } from '../services/RolesService';
 import { showLoader } from './common';
 
@@ -198,8 +199,13 @@ export const getRoleListing = (data) => {
 	};
 };
 
-/** Get permissions */
+export const deleteRole = (data) => {
+	return () => {
+		return deleteRoleAPI(data);
+	};
+};
 
+/** Get permissions */
 const getPermissionsPending = () => ({
 	type: actionTypes.GET_PERMISSIONS_PENDING,
 });
