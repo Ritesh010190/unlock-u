@@ -194,6 +194,7 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 					{...props}
 					permissions={allPermissions}
 					rolesList={rolesList}
+					setRolesList={setRolesList}
 					checkModuleSelection={checkModuleSelection}
 					findPermission={findPermission}
 					handleEditRole={handleEditRole}
