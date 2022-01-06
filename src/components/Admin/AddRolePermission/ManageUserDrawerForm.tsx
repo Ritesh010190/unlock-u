@@ -5,7 +5,7 @@ import { getUserName } from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
 import { NoRecord } from '../CommonComponent/NoRecord';
 import '../styles/manageUserDrawer.scss';
-import { AddIconSvg, CrossIcon, SortingIcon, SearchIcon } from '../svg/CommonSvgIcon';
+import { AddIconSvg, CrossIcon, SortingIcon, SearchIcon } from './../svg/CommonSvgIcon';
 
 export const ManageUserDrawerForm: React.FC<any> = (props) => {
 	const {

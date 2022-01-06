@@ -1,7 +1,7 @@
 import React from 'react';
 import { mount } from 'enzyme';
 import { SnackbarProvider } from 'notistack';
-import { AddUser } from '../../../../components/Admin/Users/AddUser';
+import { AddUser } from '../../../../components/Admin/Users_backup/AddUser';
 
 describe('<AddUser />', () => {
 	const props = {

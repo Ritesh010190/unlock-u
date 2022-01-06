@@ -14,10 +14,10 @@ import {
 } from '@material-ui/core';
 import '../styles/rolesPage.scss';
 import { RoleCard } from './RoleCard';
-import { RightArrowIcon } from '../svg/CommonSvgIcon';
+import { RightArrowIcon } from './../svg/CommonSvgIcon';
 import { useTranslation } from 'react-i18next';
 import { makeStyles } from '@material-ui/core/styles';
-import { CheckedIcon, PartialCheckedIcon, UnCheckedIcon } from '../svg/formElementIcons';
+import { CheckedIcon, PartialCheckedIcon, UnCheckedIcon } from './../svg/formElementIcons';
 
 const useStyles = makeStyles(() => ({
 	root: {
@@ -67,14 +67,15 @@ export const RoleListing: React.FC<any> = (props) => {
 		activeRoleId,
 		checkModuleSelection,
 	} = props;
-	const styles = useStyles();
 	const { t } = useTranslation();
 	const [open, setOpen] = React.useState({ permissionOpen: false, id: 0 });
+
 	const handleTableRowClick = (e: any, id: any) => {
 		e.preventDefault();
 		e.stopPropagation();
 		setOpen({ permissionOpen: id === open.id ? !open.permissionOpen : true, id: id });
 	};
+
 	const findModuleClass = (roles: any, moduleId: any) => {
 		const modulePermission =
 			roles && roles.permissions && roles.permissions.filter((item: any) => item.moduleId === moduleId);
@@ -91,6 +92,7 @@ export const RoleListing: React.FC<any> = (props) => {
 
 		return `not-checked`;
 	};
+
 	return (
 		<Fragment>
 			{permissions.length > 0 && rolesList && rolesList.length > 0 && (
@@ -112,10 +114,11 @@ export const RoleListing: React.FC<any> = (props) => {
 										<Box className='cell-wrap' id={`role-card-${row.roleId}`}>
 											<RoleCard
 												{...props}
-												role={row}
 												roleDetail={row}
 												isDefault={row.isDefault}
 												updateRoleName={props.updateRoleName}
+												rolesList={rolesList}
+												setRolesList={props.setRolesList}
 											/>
 										</Box>
 									</TableCell>

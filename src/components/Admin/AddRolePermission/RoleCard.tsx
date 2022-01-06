@@ -10,28 +10,42 @@ import {
 	DeleteIcon,
 	UserAvtarIcon,
 	SettingIcon,
-} from '../svg/CommonSvgIcon';
+} from './../svg/CommonSvgIcon';
 import { useTranslation } from 'react-i18next';
 import { PopperMenu } from '../CommonComponent/PopperMenu';
 import { AvatarGroup } from '@material-ui/lab';
 import { Enums } from '../../../config/enums';
 import { DescriptionTooltip } from '../CommonComponent/DescriptionTooltip';
 import { checkPermission } from '../../../config/rolePermission';
-import { editExistingRole } from './../AdminConstant';
+import { deleteRole, editExistingRole } from './../AdminConstant';
 
 export const RoleCard: React.FC<any> = (props) => {
-	const { handleManageUsersTab, handleEditRole, role, roleDetail, getPermissionResult } = props;
+	const { handleManageUsersTab, handleEditRole, roleDetail, getPermissionResult } = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
 	const [roleName, setRoleName] = useState<string>(roleDetail.roleName);
+
 	const handleClick = (event: any) => {
 		setAnchorEl(anchorEl ? null : event.currentTarget);
 		setOpen(true);
 	};
-	const handleClose = (e: any) => {
+
+	const handleClose = () => {
 		setAnchorEl(null);
 		setOpen(false);
 	};
+
+	const handleDeleteRole = (roleDetail: any) => {
+		handleClose();
+
+		const newRoleList = props.rolesList && props.rolesList.filter((item: any) => item.roleId !== roleDetail.roleId);
+		props.setRolesList(newRoleList);
+		const response = props.deleteRole();
+		response.then((res: any) => {
+			//After Delete Role
+		});
+	};
+
 	const { t } = useTranslation();
 	const saveRoleName = () => {
 		if (roleName && roleName.trim() !== '' && roleName.trim() !== roleDetail.roleName.trim()) {
@@ -83,15 +97,19 @@ export const RoleCard: React.FC<any> = (props) => {
 				</Box>
 				<Box className={`role-head-right ${open ? 'active' : ''}`}>
 					{checkPermission(getPermissionResult?.employeePermissions, editExistingRole) ? (
-						<>
-							<OKRButton
-								className='edit-role-btn'
-								handleClick={() => handleEditRole(role)}
-								icon={<EditIcon />}
-								title={t('editDetailsTooltipText')}
-							/>
-							<OKRButton className='role-menu-btn' handleClick={handleClick} icon={<KababIcon />} />
-						</>
+						<OKRButton
+							className='edit-role-btn'
+							handleClick={() => handleEditRole(roleDetail)}
+							icon={<EditIcon />}
+							title={t('editDetailsTooltipText')}
+						/>
+					) : (
+						<></>
+					)}
+
+					{checkPermission(getPermissionResult?.employeePermissions, editExistingRole) ||
+					checkPermission(getPermissionResult?.employeePermissions, deleteRole) ? (
+						<OKRButton className='role-menu-btn' handleClick={handleClick} icon={<KababIcon />} />
 					) : (
 						<></>
 					)}
@@ -105,13 +123,13 @@ export const RoleCard: React.FC<any> = (props) => {
 							<>
 								{checkPermission(getPermissionResult?.employeePermissions, editExistingRole) ? (
 									<>
-										<ListItem onClick={() => handleEditRole(role)}>
+										<ListItem onClick={() => handleEditRole(roleDetail)}>
 											<ListItemAvatar>
 												<SettingIcon />
 											</ListItemAvatar>
 											<ListItemText primary={t('editDetailsTooltipText')} />
 										</ListItem>
-										<ListItem onClick={() => handleManageUsersTab(role)}>
+										<ListItem onClick={() => handleManageUsersTab(roleDetail)}>
 											<ListItemAvatar>
 												<ManageUserIcon />
 											</ListItemAvatar>
@@ -138,13 +156,17 @@ export const RoleCard: React.FC<any> = (props) => {
 										<CloneIcon />
 									</ListItemAvatar>
 									<ListItemText primary={t('cloneThisRole')} />
-								</ListItem>
-								<ListItem>
-									<ListItemAvatar>
-										<DeleteIcon />
-									</ListItemAvatar>
-									<ListItemText primary={t('delete')} />
-								</ListItem> */}
+								</ListItem>*/}
+								{checkPermission(getPermissionResult?.employeePermissions, deleteRole) ? (
+									<ListItem onClick={() => handleDeleteRole(roleDetail)}>
+										<ListItemAvatar>
+											<DeleteIcon />
+										</ListItemAvatar>
+										<ListItemText primary={t('delete')} />
+									</ListItem>
+								) : (
+									<></>
+								)}
 							</>
 						}
 					></PopperMenu>
@@ -155,7 +177,7 @@ export const RoleCard: React.FC<any> = (props) => {
 					className='user-avatar-count'
 					onClick={() =>
 						checkPermission(getPermissionResult?.employeePermissions, editExistingRole)
-							? handleManageUsersTab(role)
+							? handleManageUsersTab(roleDetail)
 							: {}
 					}
 				>
@@ -163,12 +185,12 @@ export const RoleCard: React.FC<any> = (props) => {
 						<Avatar alt='User Avtar'>
 							<UserAvtarIcon />
 						</Avatar>
-						<Avatar alt='Remy Sharp'>{role.totalAssignedEmployees}</Avatar>
+						<Avatar alt='Remy Sharp'>{roleDetail.totalAssignedEmployees}</Avatar>
 					</AvatarGroup>
 				</Box>
 				<Box className='role-status'>
-					<Typography variant='subtitle2' className={role.isActive ? '' : 'inactive'}>
-						{role.isActive ? t('activeLabel') : t('inactiveLabel')}
+					<Typography variant='subtitle2' className={roleDetail.isActive ? '' : 'inactive'}>
+						{roleDetail.isActive ? t('activeLabel') : t('inactiveLabel')}
 					</Typography>
 				</Box>
 			</Box>
