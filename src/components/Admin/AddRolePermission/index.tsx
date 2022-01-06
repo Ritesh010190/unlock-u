@@ -21,6 +21,11 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 			fetchRolePermission();
 		}
 	}, [tabSelected]);
+	// useEffect(() => {
+	// 	if (tabSelected === 1) {
+	// 		fetchRolePermission();
+	// 	}
+	// }, []);
 
 	useEffect(() => {
 		permissions.length && setAllPermission(permissions);
@@ -106,6 +111,7 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 		const response = props.updatePermission({ assignRolePermissions: data });
 		response.then((res: any) => {
 			fetchRolePermission();
+			showApiMsgs(t('roleUpdatedMsg'), 'success');
 		});
 	};
 

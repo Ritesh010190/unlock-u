@@ -24,7 +24,7 @@ import { getLocalStorageItem } from '../../services/StorageService';
 import PersonalFeedbackDrawer from './PersonalFeedbackDrawer';
 import AlertDialog from '../Common/Dialog';
 import { checkPermission } from '../../config/rolePermission';
-import { feedbackModule } from '../Admin/AdminConstant';
+import { feedbackModule, OneToOneModule } from '../Admin/AdminConstant';
 
 const PersonalFeedbackMenu = (props) => {
 	const {
@@ -161,7 +161,8 @@ const PersonalFeedbackMenu = (props) => {
 		<Fragment>
 			{!feedbackRedirection && (
 				<Fragment>
-					{checkPermission(getPermissionResult.employeePermissions, feedbackModule) ? (
+					{checkPermission(getPermissionResult.employeePermissions, feedbackModule) ||
+					checkPermission(getPermissionResult.employeePermissions, OneToOneModule) ? (
 						<Button onClick={handlePopoverOpen} className='personal-feedback-btn'>
 							<PersonalFeedbackIcon />
 						</Button>
@@ -184,32 +185,43 @@ const PersonalFeedbackMenu = (props) => {
 								<Paper>
 									<ClickAwayListener onClickAway={handlePopoverClose}>
 										<MenuList openDrawer={openDrawer}>
-											{loggedInUser && (
-												<MenuItem onClick={(e) => openDrawer(e, 'viewPersonalFeedback')}>
-													<ListItemIcon>
-														<ViewFeedback />
-													</ListItemIcon>
-													<ListItemText primary={t('viewFeedbackPF')} />
-												</MenuItem>
+											{checkPermission(getPermissionResult.employeePermissions, feedbackModule) ? (
+												<>
+													{loggedInUser && (
+														<MenuItem onClick={(e) => openDrawer(e, 'viewPersonalFeedback')}>
+															<ListItemIcon>
+																<ViewFeedback />
+															</ListItemIcon>
+															<ListItemText primary={t('viewFeedbackPF')} />
+														</MenuItem>
+													)}
+													<MenuItem onClick={(e) => openDrawer(e, 'askPersonalFeedback')}>
+														<ListItemIcon>
+															<AskFeedbackIcon />
+														</ListItemIcon>
+														<ListItemText primary={t('askFeedbackPF')} />
+													</MenuItem>
+													<MenuItem onClick={(e) => openDrawer(e, 'givePersonalFeedback')}>
+														<ListItemIcon>
+															<GiveFeedbackIcon />
+														</ListItemIcon>
+														<ListItemText primary={t('giveFeedbackPF')} />
+													</MenuItem>
+												</>
+											) : (
+												<></>
 											)}
-											<MenuItem onClick={(e) => openDrawer(e, 'askPersonalFeedback')}>
-												<ListItemIcon>
-													<AskFeedbackIcon />
-												</ListItemIcon>
-												<ListItemText primary={t('askFeedbackPF')} />
-											</MenuItem>
-											<MenuItem onClick={(e) => openDrawer(e, 'givePersonalFeedback')}>
-												<ListItemIcon>
-													<GiveFeedbackIcon />
-												</ListItemIcon>
-												<ListItemText primary={t('giveFeedbackPF')} />
-											</MenuItem>
-											<MenuItem onClick={(e) => openDrawer(e, 'requestOneOnOne')}>
-												<ListItemIcon>
-													<RequestOneOnOneIcon />
-												</ListItemIcon>
-												<ListItemText primary={t('1to1FeedbackPF')} />
-											</MenuItem>
+
+											{checkPermission(getPermissionResult.employeePermissions, OneToOneModule) ? (
+												<MenuItem onClick={(e) => openDrawer(e, 'requestOneOnOne')}>
+													<ListItemIcon>
+														<RequestOneOnOneIcon />
+													</ListItemIcon>
+													<ListItemText primary={t('1to1FeedbackPF')} />
+												</MenuItem>
+											) : (
+												<></>
+											)}
 										</MenuList>
 									</ClickAwayListener>
 								</Paper>
@@ -218,7 +230,7 @@ const PersonalFeedbackMenu = (props) => {
 					</Popper>
 				</Fragment>
 			)}
-			{/* {drawer.viewPersonalFeedback && ( */}
+
 			<PersonalFeedbackDrawer
 				{...props}
 				type={'viewPersonalFeedback'}
@@ -229,8 +241,7 @@ const PersonalFeedbackMenu = (props) => {
 				showPersonalFeedback={showPersonalFeedback}
 				setFeedbackData={setFeedbackData}
 			/>
-			{/* )} */}
-			{/* {drawer.askPersonalFeedback && ( */}
+
 			<PersonalFeedbackDrawer
 				{...props}
 				type={'askPersonalFeedback'}
@@ -242,8 +253,7 @@ const PersonalFeedbackMenu = (props) => {
 				showPersonalFeedback={showPersonalFeedback}
 				setFeedbackData={setFeedbackData}
 			/>
-			{/* )} */}
-			{/* {drawer.givePersonalFeedback && ( */}
+
 			<PersonalFeedbackDrawer
 				{...props}
 				type={'givePersonalFeedback'}
@@ -255,8 +265,7 @@ const PersonalFeedbackMenu = (props) => {
 				showPersonalFeedback={showPersonalFeedback}
 				setFeedbackData={setFeedbackData}
 			/>
-			{/* )} */}
-			{/* {drawer.requestOneOnOne && !Boolean(currentUser) && ( */}
+
 			<PersonalFeedbackDrawer
 				{...props}
 				type={'requestOneOnOne'}
@@ -267,7 +276,7 @@ const PersonalFeedbackMenu = (props) => {
 				showPersonalFeedback={showPersonalFeedback}
 				setFeedbackData={setFeedbackData}
 			/>
-			{/* )} */}
+
 			{Boolean(currentUser) && currentUser.employeeId && drawer.requestOneOnOne && modalOpen && (
 				<AlertDialog
 					module='oneToOne'

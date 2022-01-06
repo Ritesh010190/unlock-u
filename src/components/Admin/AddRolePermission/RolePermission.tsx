@@ -50,11 +50,11 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	const [sortOrder, setSortOrder] = useState<any>('asc');
 	const [currentSort, setCurrentSort] = useState<any>('');
 	const [userFormEdited, setUserFormEdited] = useState<boolean>(false);
+	const [searchEmployeeText, setSearchEmployeeText] = useState<any>('');
 
 	/**
-	 * auto true if user assigned
+	 * auto status true if any user assigned
 	 */
-
 	useEffect(() => {
 		if (assignedUser && assignedUser.length) {
 			setRoleData({
@@ -65,6 +65,9 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [assignedUser]);
 
+	/**
+	 * On unmount reset form
+	 */
 	useEffect(() => {
 		return () => {
 			resetForm();
@@ -73,6 +76,9 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		};
 	}, []);
 
+	/**
+	 * Auto redirection to manage user
+	 */
 	useEffect(() => {
 		if (manageUsers) {
 			setSelectedRoleTab(1);
@@ -126,6 +132,9 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		event.preventDefault();
 		if (type === 'save') {
 			if (validateForm()) {
+				if (roleData.roleDescription === '<p><br></p>') {
+					roleData.roleDescription = '';
+				}
 				if (isEditRole) {
 					updateExistingRole();
 				} else {
@@ -158,9 +167,19 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		setSelectedUserList([]);
 		setAssignedUser([]);
 		props.setManageUsers(false);
-		setRoleData({});
+		setAddAnother(false);
+		setUserFormEdited(false);
+		setRoleData({
+			roleName: '',
+			roleDescription: '',
+			isActive: true,
+			isEditable: true,
+		});
 	};
 
+	/**
+	 * Update role
+	 */
 	const updateExistingRole = () => {
 		let usersList = [];
 		if (assignedUser.length) {
@@ -180,12 +199,16 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		updateRole(postData);
 	};
 
+	/**
+	 * update role status callback
+	 */
 	useEffect(() => {
 		if (props.updatedRoleStatus === 'success') {
 			setLoader(false);
 			showApiMsgs(t('roleUpdatedMsg'), 'success');
 			handleMenuClick();
 			fetchRolePermission();
+			props.resetRoleStatus('');
 		} else if (props.updatedRoleStatus === 'failed') {
 			setLoader(false);
 			showApiMsgs(updateRoleResponse.roleName, 'error');
@@ -193,7 +216,7 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	}, [props.updatedRoleStatus]);
 
 	/**
-	 * Save or update role
+	 * Save role
 	 */
 	const saveNewRoleAndPermission = async () => {
 		const roleObj = { ...roleData };
@@ -241,6 +264,9 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		}
 	};
 
+	/**
+	 * Handle Role description (ck edtor)
+	 */
 	const handleDescription = (value: string) => {
 		setRoleData({
 			...roleData,
@@ -254,6 +280,8 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	 */
 	const handleAssignModal = () => {
 		setSortOrder('asc');
+		setSearchEmployeeText('');
+		setAssignedUser(assignedUsersCopy);
 		setOpenUserDrawer(!openUserDrawer);
 	};
 
@@ -363,6 +391,11 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		setEmployeeList(selectedOptions);
 	};
 
+	/**
+	 * Handle delete from add user drawer
+	 * @param event HTML Event
+	 * @param index Number
+	 */
 	const handleAddUserDelete = (event: React.ChangeEvent<HTMLInputElement>, index: number) => {
 		const allSelectedEmployee = [...selectedUserList];
 		const originalListCopy = [...originalList];
@@ -436,6 +469,12 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		setSelectedUserList(list);
 	};
 
+	/**
+	 * Handle filter in add user drawer
+	 * @param option Object
+	 * @param searchText string
+	 * @returns boolean
+	 */
 	const customFilter = (option: any, searchText: any) => {
 		if (
 			option.label.toLowerCase().includes(searchText.toLowerCase()) ||
@@ -453,16 +492,19 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		setAddAnother(!addAnother);
 	};
 
-	const [searchEmployeeText, setSearchEmployeeText] = useState<any>('');
-
+	/**
+	 * Handle user input in manage user drawer
+	 * @param e HTML Event
+	 */
 	const searchUser = (e: React.ChangeEvent<HTMLInputElement>) => {
 		const { value } = e.target;
 		let originalAssignedUserList = [...assignedUsersCopy];
 		setSearchEmployeeText(value);
 		let filtered = originalAssignedUserList.filter((item: any) => {
 			if (
-				item.lastName.toLowerCase().includes(value.toLowerCase()) ||
-				item.firstName.toLowerCase().includes(value.toLowerCase())
+				`${item.firstName} ${item.lastName}`.toLowerCase().includes(value.toLowerCase()) ||
+				item.emailId.toLowerCase().includes(value.toLowerCase()) ||
+				item.employeeId === parseInt(value)
 			) {
 				return item;
 			}
@@ -471,7 +513,7 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	};
 
 	/**
-	 *
+	 * Handle sorting for users in manage user listing
 	 */
 	const handleSortManageUsers = () => {
 		let sortManageUserByFirstName = _.orderBy(assignedUser, [(user: any) => user.firstName.toLowerCase()], sortOrder);

@@ -75,9 +75,9 @@ export const MainDrawer: React.FC<MainDrawerProps> = (props) => {
 						<Box className='drawer-head-left'>
 							<Typography variant='h3'>{headerTitle}</Typography>
 						</Box>
-						<Box className='drawer-head-right'>
+						{/* <Box className='drawer-head-right'>
 							<OKRButton className={'btn-close'} text={t('closeLabel')} handleClick={handleDrawerClose} />
-						</Box>
+						</Box> */}
 					</Box>
 				)}
 				{loader && <LinearLoader />}

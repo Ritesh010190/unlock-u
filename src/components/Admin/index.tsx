@@ -1,14 +1,27 @@
-import React, { Fragment, useState } from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 import { Box } from '@material-ui/core';
 import { AdminTabPanel } from './AdminListingTabs';
 import Organizations from './Organizations';
 import { SubHeader } from './SubHeader';
 import Users from './Users';
 import { RolesPermissionList } from './AddRolePermission';
+import { checkPermission } from '../../config/rolePermission';
+import { viewOrganizationManagementPage, viewRoleManagement, viewUserManagementPage } from './AdminConstant';
 
 export const Admin: React.FC<any> = (props: any) => {
 	const [tabSelected, setTabSelected] = useState<Number>(0);
 	const [openRolePermissionDrawer, setOpenRolePermissionDrawer] = useState<boolean>(false);
+
+	useEffect(() => {
+		const tabValue = checkPermission(props.getPermissionResult?.employeePermissions, viewUserManagementPage)
+			? 0
+			: checkPermission(props.getPermissionResult?.employeePermissions, viewRoleManagement)
+			? 1
+			: checkPermission(props.getPermissionResult?.employeePermissions, viewOrganizationManagementPage)
+			? 2
+			: 3;
+		setTabSelected(tabValue);
+	}, [props.getPermissionResult?.employeePermissions]);
 
 	const handleTabChange = (event: any, newValue: Number) => {
 		setTabSelected(newValue);
