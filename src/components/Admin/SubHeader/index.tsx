@@ -6,10 +6,11 @@ import { AddIconSvg } from '../../../config/svg/CommonSvg';
 import { addNewRole, addNewUsers } from '../AdminConstant';
 import { AdminListingTabs } from '../AdminListingTabs';
 import { PopperMenu } from '../CommonComponent/PopperMenu';
+import { CreateUser } from '../CreateUser/CreateUser';
 import { AddRoleIcon, AddUserIcon } from '../svg/CommonSvgIcon';
 
 export const SubHeader: React.FC<any> = (props) => {
-	const { tabSelected, handleMenuClick, getPermissionResult } = props;
+	const { tabSelected, handleMenuClick, getPermissionResult, openCreateUserDrawer } = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
 	const { t } = useTranslation();
@@ -53,6 +54,7 @@ export const SubHeader: React.FC<any> = (props) => {
 												<ListItem
 													onClick={(e: any) => {
 														handleClose(e);
+														handleMenuClick(e, 'addNewUsers');
 													}}
 												>
 													<ListItemAvatar>
@@ -68,7 +70,7 @@ export const SubHeader: React.FC<any> = (props) => {
 												<ListItem
 													onClick={(e: any) => {
 														handleClose(e);
-														handleMenuClick(e);
+														handleMenuClick(e, 'addNewRole');
 													}}
 												>
 													<ListItemAvatar>
@@ -90,6 +92,7 @@ export const SubHeader: React.FC<any> = (props) => {
 					</Box>
 				)}
 			</Box>
+			{openCreateUserDrawer && <CreateUser {...props} handleMenuClick={handleMenuClick} />}
 		</Box>
 	);
 };
