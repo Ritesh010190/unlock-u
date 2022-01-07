@@ -110,6 +110,12 @@ export const getAllUsers = (data) => {
 	};
 };
 
+export const getAllUsersList = (data) => {
+	return () => {
+        return getAllUsersAPI(data);
+	}
+};
+
 export const callAPI = (payload) => ({
 	type: actionTypes.ADD_ORG_SUCCESS,
 	payload,

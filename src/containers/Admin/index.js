@@ -14,6 +14,7 @@ import {
 	uploadLogo,
 	getAllUsers,
 	callAPI,
+	getAllUsersList,
 } from '../../action/organization';
 import {
 	addRolePermission,
@@ -174,6 +175,7 @@ const mapDispatchToProps = (dispatch) =>
 			updatePermission,
 			deleteRole,
 			resetRoleStatus,
+			getAllUsersList,
 		},
 		dispatch
 	);
