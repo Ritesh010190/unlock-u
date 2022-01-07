@@ -31,7 +31,7 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 	const deleteString = 'DELETE';
 	const [openCloneDialog, setOpenCloneDialog] = useState<any>({
 		open: false,
-		roleDetails: {}
+		roleDetails: {},
 	});
 
 	useEffect(() => {
@@ -227,24 +227,24 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 		}
 	};
 
-	const handleCloneRole = (role:any) => {
+	const handleCloneRole = (role: any) => {
 		setOpenCloneDialog({
 			...openCloneDialog,
 			open: !openCloneDialog.open,
-			roleDetails: role
+			roleDetails: role,
 		});
-	}
+	};
 
-	const handleCloneSubmit = (e:any, cloneObj:any, role:any) => {
+	const handleCloneSubmit = (e: any, cloneObj: any, role: any) => {
 		console.log(cloneObj, role);
-		const cloneRoleObj = {...cloneObj, roleId: role.roleDetails.roleId};
+		const cloneRoleObj = { ...cloneObj, roleId: role.roleDetails.roleId };
 		console.log(cloneRoleObj);
 		setOpenCloneDialog({
 			...openCloneDialog,
 			open: false,
 			roleDetails: {},
 		});
-	}
+	};
 
 	return (
 		<Fragment>
