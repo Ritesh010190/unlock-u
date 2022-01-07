@@ -907,5 +907,7 @@
 	"emailAddressLabel":"Email Address",
 	"emailAddressPlaceholder":"example@domainname.com",
 	"userEmployeeIDPlaceholder":"xxxxx (Optional)",
-	"AssignJobMgrTeamLabel":"Assign a job title, manager & team"
+	"AssignJobMgrTeamLabel":"Assign a job title, manager & team",
+	"managePermissionsLabel":"Manage Permissions",
+	"managePermissionsHelpText":"Manage specific Permissions for this User"
 }

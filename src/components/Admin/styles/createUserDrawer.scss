@@ -1,0 +1,88 @@
+@import '../styles/globalVariable.scss';
+/**assign role select box**/
+.assign-role-select-box {
+	background: $otherColor5;
+	padding: 0 1.375em;
+	.MuiSelect-selectMenu.MuiSelect-select.MuiSelect-select {
+		background: none !important;
+		padding: 0.75em 3.75em 0.75em 0.3125em;
+		&[aria-expanded='true'] + input + svg {
+			@include transform(rotate(270deg));
+		}
+		.MuiTypography-body2 {
+			color: $secondaryColor1;
+			font-weight: $fontBold;
+			white-space: normal;
+		}
+	}
+
+	svg {
+		@include transform(rotate(90deg));
+		@include transition(0.3s);
+		margin-right: 5px;
+		path {
+			stroke: $primaryColor2;
+		}
+	}
+}
+.assign-role-menu.MuiPopover-paper {
+	@include box-shadow(0px 0px 5px $primaryColor1Light2);
+	@include border-radius(6px);
+	border: 1.4px solid $primaryColor1;
+	background: $whiteColor;
+	width: 26.25em;
+	max-height: 25.5em;
+	margin-left: -17px;
+	ul {
+		padding: 0;
+		li {
+			border-bottom: 1.4px solid $otherColor14;
+			padding: 0.8125em 4.0625em 0.8125em 1.25em;
+			display: block;
+			&:last-child {
+				border-bottom: 0px;
+			}
+			.MuiTypography-body2 {
+				color: $secondaryColor1;
+				font-weight: $fontBold;
+				white-space: normal;
+			}
+			&.Mui-selected,
+			&.MuiListItem-root.Mui-selected:hover {
+				background: $secondaryColor2;
+			}
+			&.Mui-selected {
+				.MuiTypography-h4 {
+					color: $primaryColor1;
+				}
+			}
+
+			&:hover {
+				background: $otherColor14;
+			}
+		}
+	}
+}
+/**manage permission link**/
+.mng-permission-link {
+	.MuiButton-root.btn-link {
+		height: auto;
+		font-size: $fontSize5;
+		font-weight: $fontBold;
+		line-height: 14px;
+		text-transform: uppercase !important;
+		text-decoration: none;
+		svg {
+			width: 14px;
+			margin-right: 4px;
+			height: 14px;
+			path {
+				fill: $primaryColor1;
+			}
+		}
+	}
+	.MuiTypography-subtitle1 {
+		font-style: italic;
+		font-weight: $fontMedium !important;
+	}
+}
