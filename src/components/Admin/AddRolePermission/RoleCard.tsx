@@ -140,12 +140,17 @@ export const RoleCard: React.FC<any> = (props) => {
 									<></>
 								)}
 
-								{/* <ListItem>
-									<ListItemAvatar>
-										<CloneIcon />
-									</ListItemAvatar>
-									<ListItemText primary={t('cloneThisRole')} />
-								</ListItem>*/}
+								{/* {checkPermission(getPermissionResult?.employeePermissions, deleteRole) ? ( */}
+									<ListItem onClick={() => props.handleCloneRole(roleDetail)}>
+										<ListItemAvatar>
+											<CloneIcon />
+										</ListItemAvatar>
+										<ListItemText primary={t('cloneThisRole')} />
+									</ListItem>
+								{/* ) : (
+										<></>
+								)} */}
+
 								{checkPermission(getPermissionResult?.employeePermissions, deleteRole) ? (
 									<ListItem onClick={() => props.handleDeleteRole(roleDetail)}>
 										<ListItemAvatar>
