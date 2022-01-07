@@ -3,11 +3,11 @@ import { Box } from '@material-ui/core';
 import { AdminTabPanel } from './AdminListingTabs';
 import Organizations from './Organizations';
 import { SubHeader } from './SubHeader';
-import { User } from './User';
 import { RolesPermissionList } from './AddRolePermission';
 import { checkPermission } from '../../config/rolePermission';
 import { viewOrganizationManagementPage, viewRoleManagement, viewUserManagementPage } from './AdminConstant';
 import { NoAdminRecords } from './CommonComponent/NoAdminRecords';
+import Users from './Users_backup';
 
 export const Admin: React.FC<any> = (props: any) => {
 	const [tabSelected, setTabSelected] = useState<Number>(0);
@@ -53,7 +53,7 @@ export const Admin: React.FC<any> = (props: any) => {
 			/>
 			<Box className='page-content-wrapper'>
 				<AdminTabPanel value={tabSelected} index={0} className='admin-user-tab'>
-					{/* <Users {...props} tabSelected={tabSelected} /> */}
+					<Users {...props} tabSelected={tabSelected} />
 					<NoAdminRecords />
 				</AdminTabPanel>
 				<AdminTabPanel value={tabSelected} index={1} className='admin-role-tab'>
