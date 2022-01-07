@@ -20,7 +20,6 @@ import {
 	abbreviateNumber,
 	getCurrencyIcon,
 	getOkrProgressDetails,
-	getQuarterStartEnd,
 	getTime,
 	getUserDetails,
 	formatNumberWithCommas,
@@ -45,6 +44,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		createKr,
 		tabValue,
 		showArchiveList,
+		isScoreLocked = false,
 	} = props;
 	okr.krId = okr.krId ? okr.krId : okr.objectiveId;
 	let scoreValue = okr.objectiveType === 1 ? okr.krScore : okr.score;
@@ -109,6 +109,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 			setScaleValue(scaleValue ? props.diagramInstance.scrollSettings.currentZoom : 1);
 		}
 	};
+
 	const handleClose = (event: any) => {
 		if (event) {
 			event.preventDefault();
@@ -118,6 +119,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		setAnchorEl(null);
 		setOpenProgressDetail(false);
 	};
+
 	const getCurrencyName = (metricId: any, currencyId: any) => {
 		const defaultName = 'Dollar';
 		if (metricId === Enums.TWO && okrMasterData && okrMasterData?.metricMasters) {
@@ -155,6 +157,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		setProgressValue(newValue);
 		updateProgress(okr.goalKeyId || okr.krId, assignmentTypeId, newValue, currentYear, parentOkr);
 	};
+
 	const handleFieldChange = (newValue: any) => {
 		let assignmentTypeId = okr.assignmentTypeId;
 		if (Boolean(parentOkr) && Boolean(parentOkr.goalObjectiveId)) {
@@ -1113,7 +1116,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								{({ TransitionProps }) => (
 									<Grow {...TransitionProps}>
 										<ClickAwayListener onClickAway={handleClose}>
-											{okr.krStatusId === Enums.KR_STATUS_PENDING
+											{okr.krStatusId === Enums.KR_STATUS_PENDING || isScoreLocked
 												? getNonActionableProgressBar()
 												: getActionableProgressBar()}
 										</ClickAwayListener>
@@ -1128,7 +1131,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								{({ TransitionProps }) => (
 									<Grow {...TransitionProps}>
 										<ClickAwayListener onClickAway={handleClose}>
-											{okr.krStatusId === Enums.KR_STATUS_PENDING
+											{okr.krStatusId === Enums.KR_STATUS_PENDING || isScoreLocked
 												? getNonActionableProgressBar()
 												: getActionableProgressBar()}
 										</ClickAwayListener>
@@ -1182,7 +1185,9 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							>
 								{({ TransitionProps }) => (
 									<Grow {...TransitionProps}>
-										<ClickAwayListener onClickAway={handleClose}>{getActionableProgressBar()}</ClickAwayListener>
+										<ClickAwayListener onClickAway={handleClose}>
+											{isScoreLocked ? getNonActionableProgressBar() : getActionableProgressBar()}
+										</ClickAwayListener>
 									</Grow>
 								)}
 							</Popper>
@@ -1230,7 +1235,9 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							>
 								{({ TransitionProps }) => (
 									<Grow {...TransitionProps}>
-										<ClickAwayListener onClickAway={handleClose}>{getActionableProgressBar()}</ClickAwayListener>
+										<ClickAwayListener onClickAway={handleClose}>
+											{isScoreLocked ? getNonActionableProgressBar() : getActionableProgressBar()}
+										</ClickAwayListener>
 									</Grow>
 								)}
 							</Popper>

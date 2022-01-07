@@ -503,6 +503,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 													currentUser={currentUser}
 													okrMasterData={props.okrMasterData}
 													diagramInstance={props.diagramInstance}
+													isScoreLocked={props.listOkrResult.isScoreLocked}
 												/>
 											</Box>
 										)}
@@ -724,6 +725,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 													currentUser={currentUser}
 													okrMasterData={props.okrMasterData}
 													diagramInstance={props.diagramInstance}
+													isScoreLocked={props.listOkrResult.isScoreLocked}
 												/>
 											</Box>
 										</Box>
