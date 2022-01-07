@@ -75,7 +75,7 @@ export const DialogComponent: React.FC<any> = (props: any) => {
 							<Box>
 								<Typography>{t('deletingRole')}</Typography>
 								<Typography>{t('UserNotLogin')}</Typography>
-								<Typography>{t('toConfirmEnter', {stringToMatch: matchString})}</Typography>
+								<Typography>{t('toConfirmEnter', { stringToMatch: matchString })}</Typography>
 							</Box>
 							<TextField value={userInputValue} onChange={(e) => setInputValue(e.target.value)} />
 							<Typography>{error}</Typography>

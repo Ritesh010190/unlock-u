@@ -112,8 +112,8 @@ export const getAllUsers = (data) => {
 
 export const getAllUsersList = (data) => {
 	return () => {
-        return getAllUsersAPI(data);
-	}
+		return getAllUsersAPI(data);
+	};
 };
 
 export const callAPI = (payload) => ({

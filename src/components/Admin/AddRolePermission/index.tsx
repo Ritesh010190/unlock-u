@@ -8,7 +8,15 @@ import { useSnackbar } from 'notistack';
 import { DialogComponent } from '../../Common/DialogComponent';
 
 export const RolesPermissionList: React.FC<any> = (props) => {
-	const { tabSelected, openRolePermissionDrawer, handleMenuClick, permissions, getPermissions, getRole, deleteRole } = props;
+	const {
+		tabSelected,
+		openRolePermissionDrawer,
+		handleMenuClick,
+		permissions,
+		getPermissions,
+		getRole,
+		deleteRole,
+	} = props;
 	const { t } = useTranslation();
 	const [rolesList, setRolesList] = React.useState<any>({});
 	const [allPermissions, setAllPermission] = useState<any>([]);
