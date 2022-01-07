@@ -3,6 +3,7 @@ import React, { Fragment, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { MainDrawer } from '../CommonComponent/MainDrawer';
 import { CreateUserDrawerForm } from './CreateUserDrawerForm';
+import '../styles/createUserDrawer.scss';
 
 export const CreateUser: React.FC<any> = (props) => {
 	const { openCreateUserDrawer, handleMenuClick } = props;
