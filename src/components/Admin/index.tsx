@@ -3,14 +3,16 @@ import { Box } from '@material-ui/core';
 import { AdminTabPanel } from './AdminListingTabs';
 import Organizations from './Organizations';
 import { SubHeader } from './SubHeader';
-import Users from './Users';
 import { RolesPermissionList } from './AddRolePermission';
 import { checkPermission } from '../../config/rolePermission';
 import { viewOrganizationManagementPage, viewRoleManagement, viewUserManagementPage } from './AdminConstant';
+import { NoAdminRecords } from './CommonComponent/NoAdminRecords';
+import Users from './Users_backup';
 
 export const Admin: React.FC<any> = (props: any) => {
 	const [tabSelected, setTabSelected] = useState<Number>(0);
 	const [openRolePermissionDrawer, setOpenRolePermissionDrawer] = useState<boolean>(false);
+	const [openCreateUserDrawer, setOpenCreateUserDrawer] = useState<boolean>(false);
 
 	useEffect(() => {
 		const tabValue = checkPermission(props.getPermissionResult?.employeePermissions, viewUserManagementPage)
@@ -32,8 +34,12 @@ export const Admin: React.FC<any> = (props: any) => {
 	 * @param event HTMLEvent
 	 * @param newValue number
 	 */
-	const handleMenuClick = () => {
-		setOpenRolePermissionDrawer(!openRolePermissionDrawer);
+	const handleMenuClick = (e: any, type: any) => {
+		if (type === 'addNewUsers') {
+			setOpenCreateUserDrawer(!openCreateUserDrawer);
+		} else {
+			setOpenRolePermissionDrawer(!openRolePermissionDrawer);
+		}
 	};
 
 	return (
@@ -42,11 +48,13 @@ export const Admin: React.FC<any> = (props: any) => {
 				handleTabChange={handleTabChange}
 				handleMenuClick={handleMenuClick}
 				tabSelected={tabSelected}
+				openCreateUserDrawer={openCreateUserDrawer}
 				{...props}
 			/>
 			<Box className='page-content-wrapper'>
 				<AdminTabPanel value={tabSelected} index={0} className='admin-user-tab'>
 					<Users {...props} tabSelected={tabSelected} />
+					<NoAdminRecords />
 				</AdminTabPanel>
 				<AdminTabPanel value={tabSelected} index={1} className='admin-role-tab'>
 					<RolesPermissionList

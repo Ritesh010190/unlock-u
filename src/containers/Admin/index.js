@@ -27,6 +27,7 @@ import {
 	resetRole,
 	updateRoleName,
 	updatePermission,
+	deleteRole,
 	resetRoleStatus,
 } from '../../action/roles';
 import {
@@ -171,6 +172,7 @@ const mapDispatchToProps = (dispatch) =>
 			updateRoleName,
 
 			updatePermission,
+			deleteRole,
 			resetRoleStatus,
 		},
 		dispatch
