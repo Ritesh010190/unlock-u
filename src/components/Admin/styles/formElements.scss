@@ -169,6 +169,7 @@ body.admin-body-class {
 			@include flex;
 			justify-content: space-between;
 			align-items: center;
+			padding-bottom: 0;
 			.field-col1 {
 				width: calc(60% - 20px);
 			}
