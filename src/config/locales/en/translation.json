@@ -907,7 +907,10 @@
 	"emailAddressLabel":"Email Address",
 	"emailAddressPlaceholder":"example@domainname.com",
 	"userEmployeeIDPlaceholder":"xxxxx (Optional)",
-	"AssignJobMgrTeamLabel":"Assign a job title, manager & team",
 	"managePermissionsLabel":"Manage Permissions",
-	"managePermissionsHelpText":"Manage specific Permissions for this User"
+	"managePermissionsHelpText":"Manage specific Permissions for this User",
+	"assignJobMgrTeamLabel":"Assign a job title, manager & team",
+	"deletingRole": "Deleting Role?",
+	"userNotLogin": "Users will not be able to login into Unlock:OKR platform.",
+	"toConfirmEnter": "To confirm, please enter {{stringToMatch}}!"
 }

@@ -7,6 +7,7 @@ import AddUserDrawer from './AddUserDrawer';
 import RolePermissionDrawerForm from './RolePermissionDrawerForm';
 import AlertDialog from '../../Common/Dialog';
 import _ from 'lodash';
+import { DialogComponent } from '../../Common/DialogComponent';
 interface RolesnPermissonProps {
 	addRolePermission?: (event: any) => void;
 	fetchRolePermission?: (event: any) => void;
@@ -591,8 +592,8 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 			/>
 
 			{modalOpen && (
-				<AlertDialog
-					module='organization'
+				<DialogComponent
+					module='information'
 					message={t('unSavedItemAlert')}
 					handleCloseModal={handleCloseAlertModal}
 					modalOpen={modalOpen}

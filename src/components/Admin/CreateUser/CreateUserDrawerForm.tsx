@@ -134,7 +134,7 @@ export const CreateUserDrawerForm: React.FC<any> = (props) => {
 							</Box>
 							<Box className='drawer-form-fields-group'>
 								<Box className='field-head'>
-									<Typography variant='h4'>{t('AssignJobMgrTeamLabel')}</Typography>
+									<Typography variant='h4'>{t('assignJobMgrTeamLabel')}</Typography>
 								</Box>
 								<Box className='drawer-input-field drawer-input-field-col2'>
 									<Autocomplete
