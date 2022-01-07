@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import RolesAndPermisson from './RolePermission';
 import { RoleListing } from './RoleListing';
 import { useSnackbar } from 'notistack';
-import { DialogComponent } from '../../Common/DialogComponent';
+import { DialogComponent } from '../CommonComponent/DialogComponent';
 import CloneRoleComponent from '../CommonComponent/CloneRoleDialog';
 
 export const RolesPermissionList: React.FC<any> = (props) => {
