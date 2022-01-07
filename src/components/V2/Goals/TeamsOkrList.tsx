@@ -200,6 +200,7 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 		year: number,
 		okr?: any
 	) => {
+		const selectedYear = getLocalStorageItem('year') || year;
 		setShowEditLoader({ status: 'pending', id: goalKeyId });
 		const data = { goalKeyId: goalKeyId, currentValue: value, year: year };
 		const resp = await props.updateKrProgressValue(data);
@@ -277,7 +278,7 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 
 			setMyGoalList(updatedList);
 			setShowEditLoader({ status: '', id: 0 });
-			const data = `teamId=${teamData?.teamId}&empId=${userDetail.employeeId}&cycle=${currentCycleId}&year=${year}`;
+			const data = `teamId=${teamData?.teamId}&empId=${userDetail.employeeId}&cycle=${currentCycleId}&year=${selectedYear}`;
 			props.getTeamsOkrProgress(data, true);
 		} else {
 			setShowEditLoader({ status: '', id: 0 });
