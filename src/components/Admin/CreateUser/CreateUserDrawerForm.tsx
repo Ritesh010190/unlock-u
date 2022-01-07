@@ -228,6 +228,11 @@ export const CreateUserDrawerForm: React.FC<any> = (props) => {
 									</Box>
 								</Box>
 							</Box>
+							<Box className='note-text'>
+								<Typography variant='subtitle1'>
+									<strong>{t('note')}</strong> {t('emailNotify')}
+								</Typography>
+							</Box>
 						</>
 					)}
 
