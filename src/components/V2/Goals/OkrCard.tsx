@@ -79,6 +79,7 @@ export const OkrCard: React.FC<any> = (props) => {
 	const [isProgressUpdate, setIsProgressUpdate] = useState<boolean>(false);
 	const { enqueueSnackbar } = useSnackbar();
 	const cycleId = getLocalStorageItem('cycleId') || 0;
+	const selectedYear = getLocalStorageItem('year') || year;
 
 	const handleToggle = (e: any) => {
 		e.preventDefault();
@@ -211,7 +212,7 @@ export const OkrCard: React.FC<any> = (props) => {
 	};
 	const getTeamDetails = () => {
 		props.showLoader(true);
-		getMyTeamDetails(`empId=${userDetail.employeeId}&cycle=${cycleId}&year=${year}`)
+		getMyTeamDetails(`empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`)
 			.then((response: any) => {
 				props.showLoader(false);
 				if (
@@ -297,7 +298,7 @@ export const OkrCard: React.FC<any> = (props) => {
 		if (teamId && !apiLoading) {
 			props.showLoader(true);
 			setApiLoading(true);
-			getMyTeamOKRDetails(`teamId=${teamId}&empId=${userDetail.employeeId}&cycle=${cycleId}&year=${year}`)
+			getMyTeamOKRDetails(`teamId=${teamId}&empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`)
 				.then((response: any) => {
 					props.showLoader(false);
 					if (!teamDetails || isProgressUpdate) {
@@ -318,7 +319,9 @@ export const OkrCard: React.FC<any> = (props) => {
 					setTeamsOKR(teamDetails);
 					setOriginalGoalList(setRecentData(originalTeamGoalList));
 
-					props.getTeamsOkrProgress(`teamId=${teamId}&empId=${userDetail.employeeId}&cycle=${cycleId}&year=${year}`);
+					props.getTeamsOkrProgress(
+						`teamId=${teamId}&empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`
+					);
 
 					if (data && data?.status === Enums.STATUS_SUCCESS && data?.entity) {
 						setTeamsOKRDetails(setRecentData(data?.entity));
@@ -370,7 +373,7 @@ export const OkrCard: React.FC<any> = (props) => {
 
 	const updateTeamData = () => {
 		props.showLoader(true);
-		getMyTeamDetails(`empId=${userDetail.employeeId}&cycle=${cycleId}&year=${year}`)
+		getMyTeamDetails(`empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`)
 			.then((response: any) => {
 				if (
 					response?.data &&
