@@ -1,4 +1,4 @@
-import { getRequest, postRequest, putRequest } from '../config/auth';
+import { getRequest, postRequest, putRequest, deleteRequest } from '../config/auth';
 import {
 	LIST_ROLES,
 	ADD_ROLES,
@@ -33,4 +33,4 @@ export const updateRoleAPI = (data) => putRequest(`${UPDATE_ROLE}`, data);
 export const getRoleByIdAPI = (data) => getRequest(`${GET_ROLE}/${data}`, data);
 export const updateRoleNameAPI = (data) => putRequest(`${UPDATE_ROLENAME}`, data);
 export const updatePermissionAPI = (data) => postRequest(`${UPDATE_PERMISSION}`, data);
-export const deleteRoleAPI = (data) => postRequest(`${DELETE_ROLE}?roleId=${data}`);
+export const deleteRoleAPI = (data) => deleteRequest(`${DELETE_ROLE}?roleId=${data}`);
