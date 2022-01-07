@@ -398,7 +398,7 @@ export default function TenureNavigation(props) {
 																.map(
 																	(quarter, qid) =>
 																		quarter.organisationCycleId <= currentCycleId && (
-																			<ListItem button key={`tenure${quarter.symbol}${keys.year}`}>
+																			<ListItem button key={`tenure${quarter.symbol}${keys.year}${qid}`}>
 																				<ListItemText
 																					primary={`${quarter.symbol} ${keys.year}`}
 																					onClick={() => redirectTo(`${qid + 1}${keys.year}`, quarter, keys.year)}
