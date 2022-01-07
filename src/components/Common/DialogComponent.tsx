@@ -7,6 +7,7 @@ import {
 	DialogContentText,
 	Typography,
 	Button,
+	Box,
 } from '@material-ui/core';
 import * as React from 'react';
 import { OKRButton } from './OKRButton';
@@ -39,7 +40,7 @@ export const DialogComponent: React.FC<any> = (props: any) => {
 	}, [modalOpen]);
 
 	const handleUserConfirmation = () => {
-		if (userInputValue === matchString) {
+		if (userInputValue.toLowerCase() === matchString.toLowerCase()) {
 			handleConfirmClick();
 		} else {
 			setError('Try again');
@@ -71,6 +72,11 @@ export const DialogComponent: React.FC<any> = (props: any) => {
 						></DialogContentText>
 					) : (
 						<React.Fragment>
+							<Box>
+								<Typography>{t('deletingRole')}</Typography>
+								<Typography>{t('UserNotLogin')}</Typography>
+								<Typography>{t('toConfirmEnter', {stringToMatch: matchString})}</Typography>
+							</Box>
 							<TextField value={userInputValue} onChange={(e) => setInputValue(e.target.value)} />
 							<Typography>{error}</Typography>
 						</React.Fragment>
