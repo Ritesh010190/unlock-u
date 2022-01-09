@@ -11,17 +11,17 @@ import { getLocalStorageItem } from '../../../services/StorageService';
 import { Enums } from '../../../config/enums';
 
 export const CreateUserForm: React.FC<any> = (props) => {
-	const { 
-		getDesignation, 
-		searchEmployee, 
+	const {
+		getDesignation,
+		searchEmployee,
 		getActiveRoles,
-		rolesDataResult, 
-		userDetails, 
+		rolesDataResult,
+		userDetails,
 		isEditForm,
-		defaultUserDetails
+		defaultUserDetails,
 	} = props;
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
-	const regex = /(<([^>]+)>)/ig;
+	const regex = /(<([^>]+)>)/gi;
 	const [designationList, setDesignationList] = useState<string[]>([]);
 	const [reportingToOptions, setReportingToOptions] = useState<any>([]);
 	const [reportingTo, setReportingTo] = useState<any>([]);
@@ -33,14 +33,14 @@ export const CreateUserForm: React.FC<any> = (props) => {
 		getActiveRoles();
 	}, []);
 	useEffect(() => {
-		if(!isEditForm && rolesDataResult.length>0) {
+		if (!isEditForm && rolesDataResult.length > 0) {
 		}
 	}, [rolesDataResult]);
 	/**
 	 * Designation on change funtion to initiate throttle call
 	 * @param e event
 	 */
-	const handleDesignationThrottled = (e:any) => {
+	const handleDesignationThrottled = (e: any) => {
 		e.preventDefault();
 		const { value } = e.target;
 		delayedQuery(value);
@@ -58,34 +58,34 @@ export const CreateUserForm: React.FC<any> = (props) => {
 	 * @param value string
 	 */
 	const onDesignationChange = async (value: string) => {
-		if(value) {
+		if (value) {
 			let resp = await getDesignation(`designation=${value}`);
 			if (resp.data.status === 200) {
 				setDesignationList(resp.data.entityList);
 			}
 		}
-	}
+	};
 
 	const searchReportingTo = async (value: string) => {
-		if(value.length >= 3) {
+		if (value.length >= 3) {
 			const resp = await searchEmployee(value, 1, 6, 1);
 			let list = resp.data.entityList;
 			list = list && list.filter((item: any) => item.employeeId !== userDetail.employeeId);
-			if(list){
+			if (list) {
 				setReportingToOptions(
-					list.map((userData:any) => {
+					list.map((userData: any) => {
 						return {
 							id: userData.employeeId,
 							label: userData.firstName + ' ' + userData.lastName,
-							otherData: userData
-						}
+							otherData: userData,
+						};
 					})
 				);
 			} else {
 				setReportingToOptions([]);
 			}
 		}
-	}
+	};
 
 	return (
 		<Fragment>
@@ -216,7 +216,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 							<AutoCompleteChips
 								label={t('reportingToLabel')}
 								placeHolder={t('reportingToLabel')}
-								maxSelection = {1}
+								maxSelection={1}
 								selectedValue={reportingTo}
 								setSelectedValue={setReportingTo}
 								optionsList={reportingToOptions}
@@ -226,7 +226,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 							<AutoCompleteChips
 								label={t('teamLabel')}
 								placeHolder={t('teamLabel')}
-								maxSelection = {1}
+								maxSelection={1}
 								selectedValue={userTeam}
 								setSelectedValue={setUserTeam}
 								optionsList={teamsOptions}
@@ -255,20 +255,18 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									PopoverClasses: { paper: 'assign-role-menu' },
 									getContentAnchorEl: null,
 								}}
-								onChange={(e:any) => {
+								onChange={(e: any) => {
 									setSelectedRole(e.target.value);
 								}}
 								IconComponent={() => <RightArrowIcon />}
 								className='field-col1 assign-role-select-box'
 							>
-								{rolesDataResult.map((roleData:any) =>
+								{rolesDataResult.map((roleData: any) => (
 									<MenuItem value={roleData.roleId}>
 										<Typography variant='h4'>{roleData.roleName}</Typography>
-										<Typography variant='body2'>
-											{roleData.roleDescription.replace(regex, '')}
-										</Typography>
+										<Typography variant='body2'>{roleData.roleDescription.replace(regex, '')}</Typography>
 									</MenuItem>
-								)}
+								))}
 							</Select>
 							<Box className='field-col2 mng-permission-link'>
 								<OKRButton

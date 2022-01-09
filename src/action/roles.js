@@ -189,7 +189,6 @@ export const getRoles = (data) => {
 	};
 };
 
-
 /** action for add role and permission */
 const getRolesListPending = () => ({
 	type: actionTypes.FETCH_ROLES_LIST_PENDING,
