@@ -9,6 +9,16 @@ export const CreateUser: React.FC<any> = (props) => {
 	const { openCreateUserDrawer, handleMenuClick } = props;
 	const { t } = useTranslation();
 	const [selectedAddNewUserTab, setselectedAddNewUserTab] = useState<any>(0);
+	const defaultUserDetails = {
+		'firstName': '',
+		'lastName': '',
+		'emailId': '',
+		'employeeCode': 0,
+		'designation': '',
+		'reportingTo': 0,
+		'roleId': 0,
+		'organizationId': 0
+		}
 	/**
 	 * Handle drawer actions
 	 */
