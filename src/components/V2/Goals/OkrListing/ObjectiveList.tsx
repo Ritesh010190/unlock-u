@@ -873,6 +873,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									showEditLoader={showEditLoader}
 									currentUser={currentUser}
 									okrMasterData={okrMasterData}
+									isScoreLocked={listOkrResult.isScoreLocked}
 								/>
 								<Box onClick={handleUserClickOnCard}>
 									{(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
@@ -1209,6 +1210,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													okrMasterData={okrMasterData}
 													teamsOkr={props.teamsOkr}
 													showArchiveList={showArchiveList}
+													isScoreLocked={listOkrResult.isScoreLocked}
 												/>
 												{!isLocked &&
 													(kr.krStatusId === Enums.KR_STATUS_PENDING ? (
@@ -1406,6 +1408,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																teamsOkr={props.teamsOkr}
 																showArchiveList={showArchiveList}
 																newKr={true}
+																isScoreLocked={listOkrResult.isScoreLocked}
 															/>
 														</ListItem>
 													</Fragment>

@@ -116,13 +116,6 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 					<DragIndicator />
 					<List component='ul'>
 						<ListItem className='okr-col1 okr-drag-wrap'>
-							{/* <Box className='okr-nature-type-tag'>
-								{okr?.goalNatureId === 1 ? (
-									<Typography className='operational'>{t('aspirationalLevel')}</Typography>
-								) : (
-									<Typography className='aspirational'>{t('operationalLevel')}</Typography>
-								)}
-							</Box> */}
 							<Box
 								className='okr-objective'
 								onClick={(e) => {
@@ -212,22 +205,6 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 											text={t('becomeAContributor')}
 											handleClick={(event: any) => handleBecomeAContributorClick(event, null, okr)}
 										/>
-
-										{/*	<Box className='people-action-message-wrap'>
-																<Box className='action-message'>
-																	<InfoIcon />
-																	<Typography variant='body2'>Awaiting response from User</Typography>
-																</Box>
-																<Box className='action-message'>
-																	<CircleCheckIcon />
-																	<Typography variant='body2'>Aligned as Contributor</Typography>
-																</Box>
-																<Box className='action-message'>
-																	<Typography variant='body2' className='declined-text'>
-																		Declined
-																	</Typography>
-																</Box>
-													</Box>*/}
 									</Fragment>
 								) : currentUser && okr.isContributor ? (
 									<Fragment>
@@ -376,6 +353,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 								showEditLoader={showEditLoader}
 								currentUser={currentUser}
 								okrMasterData={okrMasterData}
+								isScoreLocked={props.listOkrResult.isScoreLocked}
 							/>
 							{!isLocked && (
 								<OkrPopperMenu
