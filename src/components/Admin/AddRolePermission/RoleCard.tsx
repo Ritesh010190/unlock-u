@@ -61,7 +61,8 @@ export const RoleCard: React.FC<any> = (props) => {
 							<Tooltip
 								{...(roleDetail.roleId === clonedRoleId ? { open: true } : {})}
 								title={roleDetail.roleId === clonedRoleId ? `${t('manageDetailAndUsers')}` : `${t('clickEditText')}`}
-								placement='top-end'
+								placement={roleDetail.roleId === clonedRoleId ? 'top-start' : 'top-end'}
+								classes={{ popper: roleDetail.roleId === clonedRoleId ? 'tooltip-admin-layout1' : '' }}
 								arrow
 							>
 								<TextField

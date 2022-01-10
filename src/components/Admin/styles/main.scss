@@ -355,6 +355,48 @@ body.admin-body-class {
 			}
 		}
 	}
+
+	/**tooltip css start here**/
+	.MuiTooltip-popper {
+		.MuiTypography-root {
+			color: $whiteColor;
+			font-size: $fontSize5;
+			font-weight: $fontMedium;
+			line-height: 14px;
+			font-family: $adminFontFamily;
+		}
+		&.tooltip-layout-with-icon {
+			.MuiTooltip-tooltip {
+				max-width: 191px;
+				margin: 13px 0 0 0;
+			}
+			.tooltip-text {
+				@include flex;
+				align-items: flex-start;
+				svg {
+					height: 14px;
+					margin-right: 10px;
+				}
+			}
+			&.MuiTooltip-popperArrow[x-placement*='top'] {
+				.MuiTooltip-arrow {
+					left: 42px !important;
+				}
+			}
+
+			&.MuiTooltip-popperArrow[x-placement*='bottom'] {
+				.MuiTooltip-arrow {
+					left: 38px !important;
+				}
+			}
+		}
+		&.tooltip-admin-layout1 {
+			max-width: 123px;
+			.MuiTooltip-arrow {
+				left: 42px !important;
+			}
+		}
+	}
 }
 
 .disp-flex {
