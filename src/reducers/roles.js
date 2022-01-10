@@ -142,7 +142,7 @@ export default function rolesReducer(state = INITIAL_STATE, action) {
 				getPermissionResult: [],
 			};
 
-		case actionTypes.UPDATE_STATUS: {
+		case actionTypes.UPDATE_ROLE_STATUS: {
 			return INITIAL_STATE;
 		}
 		case actionTypes.ASSIGN_ROLES_PENDING: {

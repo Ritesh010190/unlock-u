@@ -152,7 +152,7 @@ export const changeRolePermission = (data) => {
 };
 
 export const updateStatus = () => ({
-	type: actionTypes.UPDATE_STATUS,
+	type: actionTypes.UPDATE_ROLE_STATUS,
 });
 
 /** action for add role and permission */
