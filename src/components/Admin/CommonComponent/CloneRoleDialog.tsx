@@ -37,7 +37,7 @@ const CloneRoleComponent: React.FC<any> = (props: any) => {
 	 * Reset form
 	 */
 	React.useEffect(() => {
-		if(modalOpen.open){
+		if (modalOpen.open) {
 			setCloneObj({
 				isRoleName: true,
 				isRoleDescription: true,
@@ -61,7 +61,9 @@ const CloneRoleComponent: React.FC<any> = (props: any) => {
 					label='Role Name'
 				/>
 				<FormControlLabel
-					control={<Checkbox name='isRoleDescription' checked={cloneObj.isRoleDescription} onChange={handleCloneForm} />}
+					control={
+						<Checkbox name='isRoleDescription' checked={cloneObj.isRoleDescription} onChange={handleCloneForm} />
+					}
 					label='Role Discription'
 				/>
 				<FormControlLabel

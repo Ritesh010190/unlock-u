@@ -20,7 +20,14 @@ import { checkPermission } from '../../../config/rolePermission';
 import { deleteRole, editExistingRole } from './../AdminConstant';
 
 export const RoleCard: React.FC<any> = (props) => {
-	const { handleManageUsersTab, handleEditRole, roleDetail, getPermissionResult, clonedRoleId, setClonedRoleId } = props;
+	const {
+		handleManageUsersTab,
+		handleEditRole,
+		roleDetail,
+		getPermissionResult,
+		clonedRoleId,
+		setClonedRoleId,
+	} = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
 	const [roleName, setRoleName] = useState<string>(roleDetail.roleName);
@@ -60,7 +67,9 @@ export const RoleCard: React.FC<any> = (props) => {
 									InputLabelProps={{
 										shrink: true,
 									}}
-									className={clonedRoleId === roleDetail.roleId ? 'role-title-text-field opacity1' : 'role-title-text-field'}
+									className={
+										clonedRoleId === roleDetail.roleId ? 'role-title-text-field opacity1' : 'role-title-text-field'
+									}
 									disabled={props.isDefault === true}
 									value={roleName}
 									onChange={(e: any) => {

@@ -245,7 +245,7 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 	};
 
 	/**
-	 * Handle cloning save 
+	 * Handle cloning save
 	 * @param e HTMLInputElement
 	 * @param cloneObj Object
 	 * @param role Object
@@ -254,11 +254,11 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 	const handleCloneSubmit = async (e: React.ChangeEvent<HTMLInputElement>, cloneObj: any, role: any) => {
 		const cloneRoleObj = { ...cloneObj, roleId: role.roleDetails.roleId };
 		const response = await cloneRole(cloneRoleObj);
-		if(Boolean(response) && response.data && response.data){
+		if (Boolean(response) && response.data && response.data) {
 			const responseAPI = response.data.messageList;
 			const keys = Object.keys(responseAPI);
 			const messages = keys.map((item) => responseAPI[item]);
-			if(response.data.status === 200){
+			if (response.data.status === 200) {
 				showApiMsgs(`${messages} `, 'success');
 				setOpenCloneDialog({
 					...openCloneDialog,
@@ -266,7 +266,7 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 					roleDetails: {},
 				});
 				setActiveRoleId(response.data.entity);
-				setClonedRoleId(response.data.entity)
+				setClonedRoleId(response.data.entity);
 				if (cloneRoleObj.roleId !== 0) {
 					scrollTo('role-card-' + response.data.entity);
 					setTimeout(function () {

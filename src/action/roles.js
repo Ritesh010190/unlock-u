@@ -369,7 +369,6 @@ export const updatePermission = (data) => {
 	};
 };
 
-
 /**
  * Clone role
  */
