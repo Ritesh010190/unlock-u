@@ -11,8 +11,9 @@ import {
 } from '@material-ui/core';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
-import { AlertUnsavedIcon } from '../../../config/svg/GlobalSvg';
 import { DrawerTransitionSetting } from '../../../config/utils';
+import { AdminAlertUnsavedIcon } from '../svg/CommonSvgIcon';
+import { ErrorIcon } from '../svg/formElementIcons';
 
 interface ConfirmDialogProps {
 	className?: string;
@@ -57,13 +58,13 @@ export const DialogComponent: React.FC<any> = (props: any) => {
 	return (
 		<React.Fragment>
 			<Dialog
-				className='default-dialog'
+				className={`default-dialog ${module === 'confirmation' ? 'delete-dialog-box' : ''}`}
 				open={modalOpen}
 				transitionDuration={DrawerTransitionSetting}
 				onClose={handleCloseModal}
 			>
 				<DialogContent>
-					<AlertUnsavedIcon />
+					<AdminAlertUnsavedIcon />
 					{module === 'information' ? (
 						<DialogContentText
 							id='alert-dialog-slide-description'
@@ -71,13 +72,32 @@ export const DialogComponent: React.FC<any> = (props: any) => {
 						></DialogContentText>
 					) : (
 						<React.Fragment>
-							<Box>
-								<Typography>{t('deletingRole')}</Typography>
-								<Typography>{t('UserNotLogin')}</Typography>
-								<Typography>{t('toConfirmEnter', { stringToMatch: matchString })}</Typography>
+							<Box className='delete-dialog-inner'>
+								<Box className='delete-confirm-text'>
+									<Typography>{t('deletingRole')}</Typography>
+									<Typography>{t('roleDeletedPermanentlyText')}</Typography>
+								</Box>
+								<Box className='delete-confirm-text-field'>
+									<Typography>
+										{t('toConfirmEnter')}
+										<strong> {matchString}!</strong>
+									</Typography>
+									<TextField
+										value={userInputValue}
+										onChange={(e) => setInputValue(e.target.value)}
+										//error={error && error}
+										helperText={
+											error && (
+												<React.Fragment>
+													<ErrorIcon />
+													{error}
+												</React.Fragment>
+											)
+										}
+										className='helperText-bottom'
+									/>
+								</Box>
 							</Box>
-							<TextField value={userInputValue} onChange={(e) => setInputValue(e.target.value)} />
-							<Typography>{error}</Typography>
 						</React.Fragment>
 					)}
 				</DialogContent>
@@ -86,19 +106,19 @@ export const DialogComponent: React.FC<any> = (props: any) => {
 						<React.Fragment>
 							{module === 'confirmation' ? (
 								<React.Fragment>
-									<Button className='button-blue-text' onClick={handleUserConfirmation} color='primary'>
+									<Button className='btn-link' onClick={handleUserConfirmation} color='primary'>
 										{getButtonText(1)}
 									</Button>
-									<Button className='button-blue-filled' onClick={(e) => handleCloseModal(e, 1)} color='primary'>
+									<Button className='btn-primary' onClick={(e) => handleCloseModal(e, 1)} color='primary'>
 										{getButtonText(2)}
 									</Button>
 								</React.Fragment>
 							) : (
 								<React.Fragment>
-									<Button className='button-blue-text' onClick={(e) => handleCloseModal(e, 2)} color='primary'>
+									<Button className='btn-link' onClick={(e) => handleCloseModal(e, 2)} color='primary'>
 										{getButtonText(1)}
 									</Button>
-									<Button className='button-blue-filled' onClick={(e) => handleCloseModal(e, 1)} color='primary'>
+									<Button className='btn-primary' onClick={(e) => handleCloseModal(e, 1)} color='primary'>
 										{getButtonText(2)}
 									</Button>
 								</React.Fragment>

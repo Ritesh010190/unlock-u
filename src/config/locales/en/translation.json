@@ -910,9 +910,10 @@
 	"managePermissionsLabel":"Manage Permissions",
 	"managePermissionsHelpText":"Manage specific Permissions for this User",
 	"assignJobMgrTeamLabel":"Assign a job title, manager & team",
-	"deletingRole": "Deleting Role?",
+	"deletingRole": "Delete Role?",
 	"userNotLogin": "Users will not be able to login into Unlock:OKR platform.",
-	"toConfirmEnter": "To confirm, please enter {{stringToMatch}}!",
+	"toConfirmEnter": "To confirm, please enter",
 	"whatShouldBeCloned": "What should be cloned?",
-	"clone": "Clone"
+	"clone": "Clone",
+	"roleDeletedPermanentlyText":"The role would be deleted permanently. "
 }

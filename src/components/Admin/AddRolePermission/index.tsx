@@ -28,7 +28,7 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 	const [openDeleteDialog, setOpenDeleteDialog] = useState<boolean>(false);
 	const [selectedRole, setSelectedRole] = useState<any>({});
 	const { enqueueSnackbar } = useSnackbar();
-	const deleteString = 'DELETE';
+	const deleteString = 'Delete';
 	const [openCloneDialog, setOpenCloneDialog] = useState<any>({
 		open: false,
 		roleDetails: {},

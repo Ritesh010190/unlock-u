@@ -35,7 +35,7 @@ const CloneRoleComponent: React.FC<any> = (props: any) => {
 
 	return (
 		<Dialog
-			className='default-dialog'
+			className='clone-role-dialog'
 			open={modalOpen.open}
 			transitionDuration={DrawerTransitionSetting}
 			onClose={handleCloseModal}
