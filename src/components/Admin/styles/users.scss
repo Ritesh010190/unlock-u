@@ -1,82 +1,7 @@
 @import '../../Admin/styles/globalVariable.scss';
 .admin-body-class {
-	.admin-user-header {
-		.global-head-action {
-			justify-content: flex-end;
-		}
-		.user-head-action {
-			position: relative;
-			width: 50%;
-			.download-btn {
-				text-indent: -9999px;
-				background: $whiteColor url(../../../images/download-icon.svg) center no-repeat;
-				background-size: 18px;
-			}
-			.contributors-chip {
-				position: absolute;
-				right: 8em;
-				.cancel-btn {
-					svg {
-						width: 0.875em;
-						height: 0.875em;
-					}
-				}
-			}
-		}
-		.user-list-actions {
-			display: flex;
-			margin: 0 0 0.75em;
-			button {
-				min-width: 2.75em;
-				background: $primaryColor1;
-				height: 2.15em;
-				margin-right: 0.25em;
-				&.edit-icon {
-					svg {
-						&:first-child {
-							margin-right: 0.5em;
-						}
-						&:last-child {
-							width: 0.75em;
-						}
-					}
-				}
-				&.user-lock-btn {
-					svg {
-						width: 1.2em;
-						height: 1.2em;
-					}
-				}
-				&.delete-btn {
-					svg {
-						path {
-							stroke: $whiteColor;
-						}
-					}
-				}
-				svg {
-					path {
-						fill: $whiteColor;
-					}
-				}
-				&.disabled {
-					background: $whiteColor;
-					svg {
-						path {
-							fill: $primaryColor2;
-							stroke: none;
-						}
-					}
-				}
-			}
-		}
-	}
-
-	.user-inner-wrapper {
-		padding: 0 3%;
-	}
 	.user-listing-head {
-		padding: 0.25em 3%;
+		padding: 0.25em 0;
 		ul {
 			padding: 0;
 			display: flex;
@@ -202,86 +127,33 @@
 	.user-listing-content {
 		ul {
 			li {
+				padding-left: 0.5em;
+				padding-right: 0.5em;
 				&.user-col1 {
 					@include flex;
-					width: 25%;
-					padding: 0 0.5em 0 1.5em;
+					width: 29.53%;
+					padding-left: 1.5em;
 					.MuiFormControlLabel-root {
 						margin-right: 0;
 					}
 				}
-				&.user-col2 {
-					width: 8%;
-					padding-right: 0.5em;
-				}
+				&.user-col2,
 				&.user-col3 {
-					width: 21%;
-					padding: 0 0.5em 0 0;
+					width: 9.32%;
 				}
 				&.user-col4 {
-					width: 15%;
-					padding-right: 0.5em;
+					width: 17.36%;
 				}
 				&.user-col5 {
-					width: 15%;
-					padding-right: 0.5em;
+					width: 20.48%;
 				}
 				&.user-col6 {
-					width: 10%;
-					padding-right: 0.5em;
-				}
-				&.user-col7 {
-					width: 6%;
+					width: 9.32%;
 				}
 			}
 		}
 	}
-	.okr-drawer-area {
-		.okr-drawer-content {
-			.okr-form-fields {
-				.users-fields {
-					@include flex;
-					justify-content: space-between;
-					font-family: $adminFontFamily;
-					.users-fields-col2 {
-						width: 47.5%;
-						&.deskphone {
-							svg {
-								margin-top: 5px;
-								path {
-									fill: #39a3fa;
-								}
-							}
-						}
-					}
-					.MuiSelect-selectMenu {
-						padding-left: 1.5em;
-						border-bottom: 1px solid rgba(161, 171, 185, 0.5);
-						&:focus {
-							background-color: transparent;
-						}
-						em {
-							font-style: normal;
-						}
-					}
-				}
-			}
-		}
-		.drawer-head {
-			.add-user-btn,
-			.bulk-upload-btn {
-				@include flex;
-				align-items: center;
-				color: $primaryColor2;
-				svg {
-					margin-right: 0.5em;
-				}
-				&:hover {
-					text-decoration: none;
-				}
-			}
-		}
-	}
+	/* User List pagination CSS*/
 	.user-list-pagination {
 		overflow: inherit !important;
 		.MuiInputBase-root {
@@ -347,6 +219,7 @@
 			padding-top: 20px;
 		}
 	}
+	/* User listing license details CSS*/
 	.user-list-details {
 		@include flex;
 		justify-content: space-between;
