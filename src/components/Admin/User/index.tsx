@@ -24,6 +24,8 @@ import { useTranslation } from 'react-i18next';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import { checkPermission } from '../../../config/rolePermission';
 import { editUsers } from '../AdminConstant';
+import { NoAdminRecords } from '../CommonComponent/NoAdminRecords';
+import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../svg/formElementIcons';
 
 export const User: React.FC<any> = (props) => {
 	const { getPermissionResult, licenseDetails, tabSelected } = props;
@@ -194,11 +196,19 @@ export const User: React.FC<any> = (props) => {
 	return (
 		<Fragment>
 			{props.listUsersResult.records && props.listUsersResult.records.length > 0 && (
-				<div className='user-listing-head'>
+				<Box className='user-listing-head'>
 					<List component='ul'>
 						<ListItem className='user-col1'>
 							<FormControlLabel
-								control={<Checkbox checked={checkedAll} onChange={(e) => handleAllChecked(e)} />}
+								control={
+									<Checkbox
+										checked={checkedAll}
+										onChange={(e) => handleAllChecked(e)}
+										icon={<BorderCheckboxIcon />}
+										checkedIcon={<CheckedIcon />}
+										indeterminateIcon={<UnCheckedIcon />}
+									/>
+								}
 								label=''
 							/>
 							<Typography
@@ -266,21 +276,16 @@ export const User: React.FC<any> = (props) => {
 								</span>
 							</Typography>
 						</ListItem>
-						<ListItem className='user-col7'>
-							<Typography variant='body2'>
-								<span className='txt-wrap'>{t('UsersActions')}</span>
-							</Typography>
-						</ListItem>
 					</List>
-				</div>
+				</Box>
 			)}
 
-			<div className='wrapper-container' id='custom-scroll'>
+			<Box className='wrapper-container' id='custom-scroll'>
 				{props.listUsersResult.records && props.listUsersResult.records.length > 0 ? (
-					<div className='user-listing-area'>
+					<Box className='user-listing-area'>
 						{userList &&
 							userList.map((user: any) => (
-								<div key={`userList${user.employeeId}`} className='user-listing-content'>
+								<Box key={`userList${user.employeeId}`} className='user-listing-content'>
 									<List component='ul'>
 										<ListItem className='user-col1'>
 											{loginUser && loginUser.employeeId === user.employeeId ? (
@@ -293,6 +298,9 @@ export const User: React.FC<any> = (props) => {
 																'undefined'
 															}
 															value={user.employeeId}
+															icon={<BorderCheckboxIcon />}
+															checkedIcon={<CheckedIcon />}
+															indeterminateIcon={<UnCheckedIcon />}
 														/>
 													}
 													label=''
@@ -309,12 +317,15 @@ export const User: React.FC<any> = (props) => {
 															}
 															onChange={(e) => handleChecked(e, user)}
 															value={user.employeeId}
+															icon={<BorderCheckboxIcon />}
+															checkedIcon={<CheckedIcon />}
+															indeterminateIcon={<UnCheckedIcon />}
 														/>
 													}
 													label=''
 												/>
 											)}
-											<div className='user-details'>
+											<Box className='user-details'>
 												{user && user.imagePath && user.imagePath.trim() !== '' ? (
 													<Avatar src={user.imagePath} />
 												) : user && user.firstName ? (
@@ -322,43 +333,14 @@ export const User: React.FC<any> = (props) => {
 												) : (
 													<Avatar></Avatar>
 												)}
-												<div className='user-details-content'>
+												<Box className='user-details-content'>
 													<Typography variant='h4'>
 														{user.firstName} {user.lastName}
 													</Typography>
 													<Typography variant='body2'>{user.designation}</Typography>
 													<Typography variant='body2'>{user.emailId}</Typography>
-												</div>
-											</div>
-										</ListItem>
-										<ListItem className='user-col2'>
-											<Typography variant='subtitle1'>{user.employeeCode}</Typography>
-										</ListItem>
-										<ListItem className='user-col3'>
-											{user && user.reportingToImagePath && user.reportingToImagePath.trim() !== '' ? (
-												<Avatar src={user.reportingToImagePath} />
-											) : user && user.reportingToFirstName ? (
-												<Avatar>{`${user.reportingToFirstName.charAt(0)}${user.reportingToLastName.charAt(0)}`}</Avatar>
-											) : (
-												<Avatar></Avatar>
-											)}
-											<div>
-												<Typography variant='h4'>
-													{user.reportingToFirstName} {user.reportingToLastName}
-												</Typography>
-												<Typography variant='body2'>{user.reportingToDesignation}</Typography>
-											</div>
-										</ListItem>
-										<ListItem className='user-col4'>
-											<Typography variant='subtitle1'>{user.organisationName}</Typography>
-										</ListItem>
-										<ListItem className='user-col5'>
-											<Typography variant='subtitle1'>{user.headOrganisationName}</Typography>
-										</ListItem>
-										<ListItem className='user-col6'>
-											<Typography variant='subtitle1'>{user.roleName}</Typography>
-										</ListItem>
-										<ListItem className='user-col7'>
+												</Box>
+											</Box>
 											{checkPermission(getPermissionResult.employeePermissions, editUsers) ? (
 												<Button onClick={(e) => handleMenuClick(e, 'editUser', user)}>
 													<EditIcon />
@@ -395,8 +377,35 @@ export const User: React.FC<any> = (props) => {
 												// </Tooltip>
 											)}
 										</ListItem>
+										<ListItem className='user-col2'>
+											<Typography variant='subtitle1'>{user.employeeCode}</Typography>
+										</ListItem>
+										<ListItem className='user-col3'>
+											{user && user.reportingToImagePath && user.reportingToImagePath.trim() !== '' ? (
+												<Avatar src={user.reportingToImagePath} />
+											) : user && user.reportingToFirstName ? (
+												<Avatar>{`${user.reportingToFirstName.charAt(0)}${user.reportingToLastName.charAt(0)}`}</Avatar>
+											) : (
+												<Avatar></Avatar>
+											)}
+											<Box>
+												<Typography variant='h4'>
+													{user.reportingToFirstName} {user.reportingToLastName}
+												</Typography>
+												<Typography variant='body2'>{user.reportingToDesignation}</Typography>
+											</Box>
+										</ListItem>
+										<ListItem className='user-col4'>
+											<Typography variant='subtitle1'>{user.organisationName}</Typography>
+										</ListItem>
+										<ListItem className='user-col5'>
+											<Typography variant='subtitle1'>{user.headOrganisationName}</Typography>
+										</ListItem>
+										<ListItem className='user-col6'>
+											<Typography variant='subtitle1'>{user.roleName}</Typography>
+										</ListItem>
 									</List>
-								</div>
+								</Box>
 							))}
 						<Box className='user-list-details'>
 							<Box className='licenses-details'>
@@ -420,19 +429,11 @@ export const User: React.FC<any> = (props) => {
 								onChangeRowsPerPage={handleChangeRowsPerPage}
 							/>
 						</Box>
-					</div>
-				) : props.listUsersSuccess ? (
-					<div className='welcome-content'>
-						<div>
-							{/* align='center' */}
-							<AnimatedIcon className='' width='369' type='image/svg+xml' alt='UserImage' imagePath={UserImage} />
-							<Typography variant='h2'>{t('noUserFound')}</Typography>
-						</div>
-					</div>
+					</Box>
 				) : (
-					<Typography></Typography>
+					props.listUsersSuccess && <NoAdminRecords />
 				)}
-			</div>
+			</Box>
 		</Fragment>
 	);
 };

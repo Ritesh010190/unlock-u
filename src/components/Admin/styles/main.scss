@@ -242,7 +242,7 @@ body.admin-body-class {
 		background-image: url(../images/blank-screen-bg2.svg), url(../images/blank-screen-bg.svg);
 		background-position: left bottom, center bottom;
 		background-repeat: no-repeat, no-repeat;
-		.no-record-message{
+		.no-record-message {
 			@include flex;
 			flex-direction: column;
 			align-items: center;
@@ -258,10 +258,10 @@ body.admin-body-class {
 				background: $whiteColor;
 				border: 1.4px solid $otherColor7;
 				@include border-radius(6px);
-				.add-user-img{
+				.add-user-img {
 					margin: 0 14px -22px -50px;
 				}
-				.MuiTypography-h4{
+				.MuiTypography-h4 {
 					padding-bottom: 0.375em;
 					color: $primaryColor2Light6;
 				}
@@ -273,18 +273,18 @@ body.admin-body-class {
 					font-size: $fontSize5;
 					font-weight: $fontBold;
 					text-decoration: none;
-					svg{
+					svg {
 						margin-right: 0.25em;
 					}
 				}
 			}
-			.or-separator{
+			.or-separator {
 				margin: 1.875em 0;
 				padding: 0 50px;
-				position:relative;
+				position: relative;
 				opacity: 0.5;
 				&:before,
-				&:after{
+				&:after {
 					content: '';
 					position: absolute;
 					top: 10px;
@@ -292,11 +292,65 @@ body.admin-body-class {
 					height: 2px;
 					background: $secondaryColor1;
 				}
-				&:before{
+				&:before {
 					left: 0;
 				}
-				&:after{
+				&:after {
 					right: 0;
+				}
+			}
+		}
+	}
+
+	/**default dialog box css start here**/
+	.default-dialog {
+		z-index: 9991 !important;
+		.MuiDialog-paper {
+			@include box-shadow(0px 0px 50px $primaryColor2Light2);
+			@include border-radius(6px);
+			padding: 1.5em 1.25em 1.25em;
+			min-width: 432px;
+			max-width: 432px;
+			.MuiDialogContent-root {
+				padding: 0;
+				text-align: left;
+				max-width: 75%;
+				@include animation(fade-in 1.8s);
+				svg {
+					margin-bottom: 0.625em;
+				}
+				p {
+					padding-bottom: 2em;
+					margin: 0;
+				}
+			}
+		}
+		/** dialog box css start here**/
+		&.delete-dialog-box {
+			.MuiDialog-paper {
+				.MuiDialogContent-root {
+					max-width: 100%;
+					overflow-y: initial;
+					.delete-dialog-inner {
+						padding-bottom: 2.5em;
+						p {
+							margin: 0px;
+							padding-bottom: 0;
+							strong {
+								font-weight: $fontBold;
+							}
+						}
+						.delete-confirm-text {
+							padding-bottom: 2.5em;
+							padding-right: 0.625em;
+						}
+						.delete-confirm-text-field {
+							.MuiTextField-root {
+								width: 100%;
+								margin-top: 0.75em;
+							}
+						}
+					}
 				}
 			}
 		}

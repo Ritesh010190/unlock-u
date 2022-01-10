@@ -7,7 +7,7 @@ import { RolesPermissionList } from './AddRolePermission';
 import { checkPermission } from '../../config/rolePermission';
 import { viewOrganizationManagementPage, viewRoleManagement, viewUserManagementPage } from './AdminConstant';
 import { NoAdminRecords } from './CommonComponent/NoAdminRecords';
-import Users from './Users_backup';
+import { User } from './User';
 
 export const Admin: React.FC<any> = (props: any) => {
 	const [tabSelected, setTabSelected] = useState<Number>(0);
@@ -53,8 +53,7 @@ export const Admin: React.FC<any> = (props: any) => {
 			/>
 			<Box className='page-content-wrapper'>
 				<AdminTabPanel value={tabSelected} index={0} className='admin-user-tab'>
-					<Users {...props} tabSelected={tabSelected} />
-					<NoAdminRecords />
+					<User {...props} tabSelected={tabSelected} />
 				</AdminTabPanel>
 				<AdminTabPanel value={tabSelected} index={1} className='admin-role-tab'>
 					<RolesPermissionList

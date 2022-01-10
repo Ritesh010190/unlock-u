@@ -168,6 +168,8 @@ export const UPDATE_ROLENAME_FAILED = 'UPDATE_ROLENAME_FAILED';
 export const FETCH_ROLES_LIST_PENDING = 'FETCH_ROLES_LIST_PENDING';
 export const FETCH_ROLES_LIST_SUCCESS = 'FETCH_ROLES_LIST_SUCCESS';
 export const FETCH_ROLES_LIST_FAILED = 'FETCH_ROLES_LIST_FAILED';
+export const UPDATE_ROLE_STATUS = 'UPDATE_ROLE_STATUS';
+
 /**========================== Roles END ================================**/
 
 /**========================== Users ====================================**/
