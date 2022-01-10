@@ -10,10 +10,9 @@ import {
 	Box,
 } from '@material-ui/core';
 import * as React from 'react';
-import { OKRButton } from './OKRButton';
-import { DrawerTransitionSetting } from '../../config/utils';
 import { useTranslation } from 'react-i18next';
-import { AlertUnsavedIcon } from '../../config/svg/GlobalSvg';
+import { AlertUnsavedIcon } from '../../../config/svg/GlobalSvg';
+import { DrawerTransitionSetting } from '../../../config/utils';
 
 interface ConfirmDialogProps {
 	className?: string;

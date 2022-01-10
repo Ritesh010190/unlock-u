@@ -7,7 +7,7 @@ import AddUserDrawer from './AddUserDrawer';
 import RolePermissionDrawerForm from './RolePermissionDrawerForm';
 import AlertDialog from '../../Common/Dialog';
 import _ from 'lodash';
-import { DialogComponent } from '../../Common/DialogComponent';
+import { DialogComponent } from '../CommonComponent/DialogComponent';
 interface RolesnPermissonProps {
 	addRolePermission?: (event: any) => void;
 	fetchRolePermission?: (event: any) => void;

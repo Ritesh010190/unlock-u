@@ -912,5 +912,7 @@
 	"assignJobMgrTeamLabel":"Assign a job title, manager & team",
 	"deletingRole": "Deleting Role?",
 	"userNotLogin": "Users will not be able to login into Unlock:OKR platform.",
-	"toConfirmEnter": "To confirm, please enter {{stringToMatch}}!"
+	"toConfirmEnter": "To confirm, please enter {{stringToMatch}}!",
+	"whatShouldBeCloned": "What should be cloned?",
+	"clone": "Clone"
 }
