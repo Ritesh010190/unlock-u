@@ -915,5 +915,6 @@
 	"toConfirmEnter": "To confirm, please enter",
 	"whatShouldBeCloned": "What should be cloned?",
 	"clone": "Clone",
-	"roleDeletedPermanentlyText":"The role would be deleted permanently. "
+	"roleDeletedPermanentlyText":"The role would be deleted permanently. ",
+	"CeoCloneMsg": "CEO role cannot be cloned"
 }

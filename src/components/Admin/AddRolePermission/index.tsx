@@ -17,6 +17,7 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 		getPermissions,
 		getRole,
 		deleteRole,
+		cloneRole,
 	} = props;
 	const { t } = useTranslation();
 	const [rolesList, setRolesList] = React.useState<any>({});
@@ -243,15 +244,25 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 		});
 	};
 
-	const handleCloneSubmit = (e: any, cloneObj: any, role: any) => {
+	/**
+	 * Handle cloning save 
+	 * @param e HTMLInputElement
+	 * @param cloneObj Object
+	 * @param role Object
+	 */
+
+	const handleCloneSubmit = async (e: React.ChangeEvent<HTMLInputElement>, cloneObj: any, role: any) => {
 		console.log(cloneObj, role);
 		const cloneRoleObj = { ...cloneObj, roleId: role.roleDetails.roleId };
 		console.log(cloneRoleObj);
-		setOpenCloneDialog({
-			...openCloneDialog,
-			open: false,
-			roleDetails: {},
-		});
+		const response = await cloneRole(cloneRoleObj);
+		if(Boolean(response) && response.data && response.data){
+			setOpenCloneDialog({
+				...openCloneDialog,
+				open: false,
+				roleDetails: {},
+			});
+		}
 	};
 
 	return (

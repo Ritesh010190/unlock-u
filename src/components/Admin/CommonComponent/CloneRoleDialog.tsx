@@ -65,7 +65,7 @@ const CloneRoleComponent: React.FC<any> = (props: any) => {
 					inputProps={{ 'aria-label': 'controlled' }}
 				/>
 
-				<Button className='button-blue-filled' color='primary'>
+				<Button className='button-blue-filled' color='primary' onClick={handleCloseModal}>
 					{t('cancelBtn')}
 				</Button>
 
