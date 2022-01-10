@@ -1,4 +1,4 @@
-@import '../../../styles/globalVariable.scss';
+@import '../../Admin/styles/globalVariable.scss';
 .admin-body-class {
 	.admin-user-header {
 		.global-head-action {
@@ -9,7 +9,7 @@
 			width: 50%;
 			.download-btn {
 				text-indent: -9999px;
-				background: #fff url(../../../images/download-icon.svg) center no-repeat;
+				background: $whiteColor url(../../../images/download-icon.svg) center no-repeat;
 				background-size: 18px;
 			}
 			.contributors-chip {
@@ -28,7 +28,7 @@
 			margin: 0 0 0.75em;
 			button {
 				min-width: 2.75em;
-				background: $color1;
+				background: $primaryColor1;
 				height: 2.15em;
 				margin-right: 0.25em;
 				&.edit-icon {
@@ -37,7 +37,7 @@
 							margin-right: 0.5em;
 						}
 						&:last-child {
-							width: $textSize2;
+							width: 0.75em;
 						}
 					}
 				}
@@ -50,20 +50,20 @@
 				&.delete-btn {
 					svg {
 						path {
-							stroke: $backgroundColor1;
+							stroke: $whiteColor;
 						}
 					}
 				}
 				svg {
 					path {
-						fill: $backgroundColor1;
+						fill: $whiteColor;
 					}
 				}
 				&.disabled {
-					background: $backgroundColor1;
+					background: $whiteColor;
 					svg {
 						path {
-							fill: $color9;
+							fill: $primaryColor2;
 							stroke: none;
 						}
 					}
@@ -76,7 +76,7 @@
 		padding: 0 3%;
 	}
 	.user-listing-head {
-		padding: 0.5em 3%;
+		padding: 0.25em 3%;
 		ul {
 			padding: 0;
 			display: flex;
@@ -122,19 +122,20 @@
 			}
 		}
 		.txt-wrap {
-			color: $color3;
+			font-weight: $fontBold;
+			color: $secondaryColor1;
 		}
 	}
 	.user-listing-content {
-		background-color: #ffffff;
-		padding: 1em 0;
-		border-radius: 6px;
-		margin-bottom: 0.75em;
 		position: relative;
+		padding: 1em 0;
+		margin-bottom: -1px;
 		transition: transform 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
 		transition: transform 0.2s, filter 0.2s, box-shadow 0.4s;
 		transition: transform 0.2s, filter 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
-		z-index: 1;
+		background-color: $whiteColor;
+		border: 1.4px solid $otherColor7;
+		@include border-radius(6px);
 		.user-details {
 			@include flex;
 			overflow: hidden;
@@ -174,7 +175,7 @@
 						&.unlock-purple-btn {
 							svg {
 								path {
-									fill: #cb00ff;
+									fill: $otherColor8;
 								}
 							}
 						}
@@ -183,11 +184,11 @@
 			}
 		}
 		&:hover {
-			box-shadow: 0 0 12px 0 rgba(0, 0, 0, 0.05);
-			transform: translateY(-4px);
+			box-shadow: 2px 2px 10px $primaryColor2Light1;
+			z-index: 1;
 		}
 		&.virtualAlignmentList {
-			border-bottom: 1px solid $color2Light1;
+			border-bottom: 1px solid $otherColor17Light1;
 			&:hover {
 				@include box-shadow(none);
 				transform: none;
@@ -241,7 +242,7 @@
 				.users-fields {
 					@include flex;
 					justify-content: space-between;
-					font-family: $fontFamily;
+					font-family: $adminFontFamily;
 					.users-fields-col2 {
 						width: 47.5%;
 						&.deskphone {
@@ -271,7 +272,7 @@
 			.bulk-upload-btn {
 				@include flex;
 				align-items: center;
-				color: $color3;
+				color: $primaryColor2;
 				svg {
 					margin-right: 0.5em;
 				}
@@ -293,19 +294,19 @@
 			}
 		}
 		.MuiTypography-body2 {
-			color: $color3 !important;
-			font-size: $textSize3;
-			line-height: $lineHeightSmall;
+			color: $primaryColor2 !important;
+			font-size: $fontSize4;
+			line-height: $lineHeight5;
 		}
 		.MuiSelect-select {
 			min-height: auto;
-			color: $color3;
+			color: $primaryColor2;
 			&:focus {
 				background-color: transparent;
 			}
 		}
 		.MuiSelect-icon {
-			color: $color3;
+			color: $primaryColor2;
 			&.MuiTablePagination-selectIcon {
 				background: url(../../../images/arrow-2-dark.svg) no-repeat center center;
 				path {
@@ -356,7 +357,7 @@
 			.MuiTypography-body1 {
 				padding-right: 1em;
 				margin-right: 1em;
-				border-right: 1px solid $color9;
+				border-right: 1px solid $primaryColor2;
 				line-height: 1;
 				strong {
 					font-weight: 700;
@@ -378,7 +379,7 @@
 		}
 		.info-content {
 			.red {
-				color: $backgroundColor6;
+				color: $otherColor11;
 				margin-left: -0.2em;
 				opacity: 0.7;
 			}
@@ -390,7 +391,7 @@
 			justify-content: center;
 			align-items: center;
 			background-size: cover;
-			border: 1px solid $color5;
+			border: 1px solid $otherColor17;
 			@include border-radius(10px);
 			@include flex;
 
@@ -407,7 +408,7 @@
 					padding-bottom: 2.938em;
 
 					a {
-						color: $color1;
+						color: $primaryColor1;
 						text-decoration: none;
 					}
 				}
@@ -420,7 +421,7 @@
 
 			a {
 				margin-left: 0.3em;
-				color: $color1;
+				color: $primaryColor1;
 				text-decoration: underline;
 			}
 		}
@@ -428,7 +429,7 @@
 			@include flex;
 			justify-content: flex-end;
 			.error-log-btn {
-				color: $backgroundColor6;
+				color: $otherColor11;
 				background: none;
 				border: none;
 				text-decoration: underline;
@@ -437,7 +438,7 @@
 		}
 		.note-content {
 			margin-top: 1em;
-			font-size: $textSize2;
+			font-size: $fontSize5;
 			font-style: italic;
 			color: rgba(98, 98, 98, 0.8);
 
@@ -448,7 +449,7 @@
 	}
 	.uploading-bar {
 		.bar {
-			background-color: #eceef1;
+			background-color: $otherColor17;
 			width: 100%;
 			height: 4.5em;
 			position: relative;
@@ -461,11 +462,11 @@
 				height: 4.5em;
 				width: 100%;
 				justify-content: space-between;
-				border: 1px solid $color7;
+				border: 1px solid $otherColor8;
 				@include border-radius(5px);
 				@include flex;
 				p {
-					color: $backgroundColor1;
+					color: $whiteColor;
 					padding: 0.2em;
 					z-index: 99;
 				}
@@ -473,13 +474,13 @@
 					padding: 0;
 					min-width: auto;
 					z-index: 99;
-					font-size: $textSize1;
+					font-size: $fontSize3;
 					width: 2.15em;
 					height: 2.15em;
 					@include border-radius(100%);
 					svg {
 						path {
-							fill: #fff;
+							fill: $whiteColor;
 						}
 					}
 				}
@@ -501,7 +502,7 @@
 				@include border-radius(5px 0 0 5px);
 
 				p {
-					color: $backgroundColor1;
+					color: $whiteColor;
 					position: absolute;
 					right: 0.5em;
 					bottom: 0.3em;
