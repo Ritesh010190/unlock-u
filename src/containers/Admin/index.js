@@ -30,6 +30,7 @@ import {
 	updatePermission,
 	deleteRole,
 	resetRoleStatus,
+	cloneRole,
 } from '../../action/roles';
 import {
 	getUsersList,
@@ -176,6 +177,7 @@ const mapDispatchToProps = (dispatch) =>
 			deleteRole,
 			resetRoleStatus,
 			getAllUsersList,
+			cloneRole,
 		},
 		dispatch
 	);

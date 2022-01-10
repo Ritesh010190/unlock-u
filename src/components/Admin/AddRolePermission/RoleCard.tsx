@@ -1,4 +1,4 @@
-import React, { Fragment, useState } from 'react';
+import React, { Fragment, useState, useRef, useEffect } from 'react';
 import { Avatar, Box, ListItem, ListItemAvatar, ListItemText, TextField, Tooltip, Typography } from '@material-ui/core';
 import '../styles/rolesPage.scss';
 import { OKRButton } from '../../Common/OKRButton';
@@ -20,7 +20,7 @@ import { checkPermission } from '../../../config/rolePermission';
 import { deleteRole, editExistingRole } from './../AdminConstant';
 
 export const RoleCard: React.FC<any> = (props) => {
-	const { handleManageUsersTab, handleEditRole, roleDetail, getPermissionResult } = props;
+	const { handleManageUsersTab, handleEditRole, roleDetail, getPermissionResult, clonedRoleId, setClonedRoleId } = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
 	const [roleName, setRoleName] = useState<string>(roleDetail.roleName);
@@ -43,6 +43,7 @@ export const RoleCard: React.FC<any> = (props) => {
 			setRoleName(roleDetail.roleName);
 		}
 	};
+
 	return (
 		<Box className='role-card'>
 			<Box className='role-head'>
@@ -52,13 +53,14 @@ export const RoleCard: React.FC<any> = (props) => {
 							{roleDetail.roleName.substring(0, Enums.MAX_LENGTH_ROLE_NAME)}
 							<Tooltip title={`${t('clickEditText')}`} placement='top-end' arrow>
 								<TextField
+									key={roleDetail.roleId}
 									placeholder=''
 									fullWidth
 									inputProps={{ maxLength: Enums.MAX_LENGTH_ROLE_NAME }}
 									InputLabelProps={{
 										shrink: true,
 									}}
-									className='role-title-text-field'
+									className={clonedRoleId === roleDetail.roleId ? 'role-title-text-field opacity1' : 'role-title-text-field'}
 									disabled={props.isDefault === true}
 									value={roleName}
 									onChange={(e: any) => {
@@ -71,7 +73,9 @@ export const RoleCard: React.FC<any> = (props) => {
 									}}
 									onBlur={(e: any) => {
 										saveRoleName();
+										setClonedRoleId(0);
 									}}
+									autoFocus={roleDetail.roleId === clonedRoleId}
 								/>
 							</Tooltip>
 						</Typography>
@@ -130,11 +134,17 @@ export const RoleCard: React.FC<any> = (props) => {
 								)}
 
 								{/* {checkPermission(getPermissionResult?.employeePermissions, deleteRole) ? ( */}
-								<ListItem onClick={() => props.handleCloneRole(roleDetail)}>
+								<ListItem disabled={!roleDetail.isEditable} onClick={() => props.handleCloneRole(roleDetail)}>
 									<ListItemAvatar>
 										<CloneIcon />
 									</ListItemAvatar>
-									<ListItemText primary={t('cloneThisRole')} />
+									{!roleDetail.isEditable ? (
+										<Tooltip title={`${t('CeoCloneMsg')}`} placement='top-end' arrow>
+											<ListItemText primary={t('cloneThisRole')} />
+										</Tooltip>
+									) : (
+										<ListItemText primary={t('cloneThisRole')} />
+									)}
 								</ListItem>
 								{/* ) : (
 										<></>

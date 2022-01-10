@@ -746,3 +746,12 @@ export const GAtiming = (categoryName, variableName, valueNum) => {
 export const GAexception = (detail) => {
 	ReactGA.exception({ description: detail });
 };
+
+//String space check
+export const checkSpace = (value) => {
+	var regex = /\s/g;
+	if (value) {
+		return regex.test(value);
+	}
+	return value;
+}  
