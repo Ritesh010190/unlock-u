@@ -913,8 +913,10 @@
 	"deletingRole": "Delete Role?",
 	"userNotLogin": "Users will not be able to login into Unlock:OKR platform.",
 	"toConfirmEnter": "To confirm, please enter",
-	"whatShouldBeCloned": "What should be cloned?",
+	"whatShouldBeCloned": "What Should be Cloned?",
 	"clone": "Clone",
 	"roleDeletedPermanentlyText":"The role would be deleted permanently. ",
-	"CeoCloneMsg": "CEO role cannot be cloned"
+	"CeoCloneMsg": "CEO role cannot be cloned",
+	"roleDescriptionLabel":"Role Description"
+	
 }

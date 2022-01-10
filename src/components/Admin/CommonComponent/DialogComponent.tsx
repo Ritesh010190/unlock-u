@@ -108,26 +108,26 @@ export const DialogComponent: React.FC<any> = (props: any) => {
 						<React.Fragment>
 							{module === 'confirmation' ? (
 								<React.Fragment>
-									<Button className='btn-link' onClick={handleUserConfirmation} color='primary'>
+									<Button className='btn-link' onClick={handleUserConfirmation}>
 										{getButtonText(1)}
 									</Button>
-									<Button className='btn-primary' onClick={(e) => handleCloseModal(e, 1)} color='primary'>
+									<Button className='btn-primary' onClick={(e) => handleCloseModal(e, 1)}>
 										{getButtonText(2)}
 									</Button>
 								</React.Fragment>
 							) : (
 								<React.Fragment>
-									<Button className='btn-link' onClick={(e) => handleCloseModal(e, 2)} color='primary'>
+									<Button className='btn-link' onClick={(e) => handleCloseModal(e, 2)}>
 										{getButtonText(1)}
 									</Button>
-									<Button className='btn-primary' onClick={(e) => handleCloseModal(e, 1)} color='primary'>
+									<Button className='btn-primary' onClick={(e) => handleCloseModal(e, 1)}>
 										{getButtonText(2)}
 									</Button>
 								</React.Fragment>
 							)}
 						</React.Fragment>
 					) : (
-						<Button className='button-blue-filled' onClick={(e) => handleCloseModal(e, 2)} color='primary'>
+						<Button className='button-blue-filled' onClick={(e) => handleCloseModal(e, 2)}>
 							{t('okLabel')}
 						</Button>
 					)}
