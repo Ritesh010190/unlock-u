@@ -754,4 +754,4 @@ export const checkSpace = (value) => {
 		return regex.test(value);
 	}
 	return value;
-}  
+};

@@ -24,8 +24,8 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 	const [allPermissions, setAllPermission] = useState<any>([]);
 	const [manageUsers, setManageUsers] = useState<boolean>(false);
 	const [activeRoleId, setActiveRoleId] = useState<number>(0);
+	const [clonedRoleId, setClonedRoleId] = useState<number>(0);
 	const [isEditRole, setIsEditRole] = useState<boolean>(false);
-	const [confirmDialogInput, setConfirmDialogInput] = useState<any>('');
 	const [openDeleteDialog, setOpenDeleteDialog] = useState<boolean>(false);
 	const [selectedRole, setSelectedRole] = useState<any>({});
 	const { enqueueSnackbar } = useSnackbar();
@@ -245,23 +245,38 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 	};
 
 	/**
-	 * Handle cloning save 
+	 * Handle cloning save
 	 * @param e HTMLInputElement
 	 * @param cloneObj Object
 	 * @param role Object
 	 */
 
 	const handleCloneSubmit = async (e: React.ChangeEvent<HTMLInputElement>, cloneObj: any, role: any) => {
-		console.log(cloneObj, role);
 		const cloneRoleObj = { ...cloneObj, roleId: role.roleDetails.roleId };
-		console.log(cloneRoleObj);
 		const response = await cloneRole(cloneRoleObj);
-		if(Boolean(response) && response.data && response.data){
-			setOpenCloneDialog({
-				...openCloneDialog,
-				open: false,
-				roleDetails: {},
-			});
+		if (Boolean(response) && response.data && response.data) {
+			const responseAPI = response.data.messageList;
+			const keys = Object.keys(responseAPI);
+			const messages = keys.map((item) => responseAPI[item]);
+			if (response.data.status === 200) {
+				showApiMsgs(`${messages} `, 'success');
+				setOpenCloneDialog({
+					...openCloneDialog,
+					open: false,
+					roleDetails: {},
+				});
+				setActiveRoleId(response.data.entity);
+				setClonedRoleId(response.data.entity);
+				if (cloneRoleObj.roleId !== 0) {
+					scrollTo('role-card-' + response.data.entity);
+					setTimeout(function () {
+						setActiveRoleId(0);
+					}, 5000);
+				}
+				fetchRolePermission(response.data.entity);
+			} else {
+				showApiMsgs(`${messages} `, 'error');
+			}
 		}
 	};
 
@@ -283,6 +298,8 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 					changePermission={changePermission}
 					handleModulePermissionChange={handleModulePermissionChange}
 					activeRoleId={activeRoleId}
+					clonedRoleId={clonedRoleId}
+					setClonedRoleId={setClonedRoleId}
 					handleDeleteRole={handleDeleteRole}
 					handleCloneRole={handleCloneRole}
 				/>

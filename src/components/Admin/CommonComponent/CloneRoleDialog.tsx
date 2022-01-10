@@ -7,15 +7,19 @@ import CloneImg from '../../Admin/images/clone-img.svg';
 import '../styles/cloneDialog.scss';
 import { AddStatusIcon, BorderCheckboxIcon, CheckedIcon } from '../svg/formElementIcons';
 
-interface CloneRoleComponentProps {}
+interface CloneRoleComponentProps {
+	handleCloseModal: (event: any) => void;
+	handleCloneSubmit: (event: any, cloneObj: any, modalOpen: any) => void;
+	modalOpen: any;
+}
 
-const CloneRoleComponent: React.FC<any> = (props: any) => {
+const CloneRoleComponent: React.FC<CloneRoleComponentProps> = (props) => {
 	const { modalOpen, handleCloseModal, handleCloneSubmit } = props;
 	const { t } = useTranslation();
 	const [cloneObj, setCloneObj] = React.useState<any>({
-		roleName: true,
-		roleDescription: true,
-		permission: true,
+		isRoleName: true,
+		isRoleDescription: true,
+		isPermission: true,
 		isActive: true,
 	});
 
@@ -26,6 +30,20 @@ const CloneRoleComponent: React.FC<any> = (props: any) => {
 			[name]: checked,
 		});
 	};
+
+	/**
+	 * Reset form
+	 */
+	React.useEffect(() => {
+		if (modalOpen.open) {
+			setCloneObj({
+				isRoleName: true,
+				isRoleDescription: true,
+				isPermission: true,
+				isActive: true,
+			});
+		}
+	}, [modalOpen]);
 
 	return (
 		<Dialog
@@ -41,8 +59,8 @@ const CloneRoleComponent: React.FC<any> = (props: any) => {
 						<FormControlLabel
 							control={
 								<Checkbox
-									name='roleName'
-									checked={cloneObj.roleName}
+									name='isRoleName'
+									checked={cloneObj.isRoleName}
 									onChange={handleCloneForm}
 									icon={<BorderCheckboxIcon />}
 									checkedIcon={<CheckedIcon />}
@@ -54,8 +72,8 @@ const CloneRoleComponent: React.FC<any> = (props: any) => {
 						<FormControlLabel
 							control={
 								<Checkbox
-									name='roleDescription'
-									checked={cloneObj.roleDescription}
+									name='isRoleDescription'
+									checked={cloneObj.isRoleDescription}
 									onChange={handleCloneForm}
 									icon={<BorderCheckboxIcon />}
 									checkedIcon={<CheckedIcon />}
@@ -66,8 +84,8 @@ const CloneRoleComponent: React.FC<any> = (props: any) => {
 						<FormControlLabel
 							control={
 								<Checkbox
-									name='permission'
-									checked={cloneObj.permission}
+									name='isPermission'
+									checked={cloneObj.isPermission}
 									onChange={handleCloneForm}
 									icon={<BorderCheckboxIcon />}
 									checkedIcon={<CheckedIcon />}
