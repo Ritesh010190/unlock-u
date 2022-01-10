@@ -164,6 +164,8 @@ export const GET_PERMISSION_FAILED = 'GET_PERMISSION_FAILED';
 export const UPDATE_ROLENAME_PENDING = 'UPDATE_ROLENAME_PENDING';
 export const UPDATE_ROLENAME_SUCCESS = 'UPDATE_ROLENAME_SUCCESS';
 export const UPDATE_ROLENAME_FAILED = 'UPDATE_ROLENAME_FAILED';
+export const UPDATE_ROLE_STATUS = 'UPDATE_ROLE_STATUS';
+
 /**========================== Roles END ================================**/
 
 /**========================== Users ====================================**/
