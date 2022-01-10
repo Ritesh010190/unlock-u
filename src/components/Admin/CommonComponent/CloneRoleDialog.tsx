@@ -1,21 +1,15 @@
-import { Checkbox, FormControlLabel, Switch, Typography } from '@material-ui/core';
+import { Checkbox, FormControlLabel, Grid, Switch, Typography } from '@material-ui/core';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
-import {
-	Dialog,
-	TextField,
-	Slide,
-	DialogContent,
-	DialogActions,
-	DialogContentText,
-	Button,
-	Box,
-} from '@material-ui/core';
+import { Dialog, DialogContent, DialogActions, Button, Box } from '@material-ui/core';
 import { DrawerTransitionSetting } from '../../../config/utils';
+import CloneImg from '../../Admin/images/clone-img.svg';
+import '../styles/cloneDialog.scss';
+import { AddStatusIcon, BorderCheckboxIcon, CheckedIcon } from '../svg/formElementIcons';
 
 interface CloneRoleComponentProps {
 	handleCloseModal: (event: any) => void;
-	handleCloneSubmit: (event: any, cloneObj:any, modalOpen:any) => void;
+	handleCloneSubmit: (event: any, cloneObj: any, modalOpen: any) => void;
 	modalOpen: any;
 }
 
@@ -59,43 +53,81 @@ const CloneRoleComponent: React.FC<CloneRoleComponentProps> = (props) => {
 			onClose={handleCloseModal}
 		>
 			<DialogContent>
-				<Typography>{t('whatShouldBeCloned')}</Typography>
-				<FormControlLabel
-					control={<Checkbox name='isRoleName' checked={cloneObj.isRoleName} onChange={handleCloneForm} />}
-					label='Role Name'
-				/>
-				<FormControlLabel
-					control={
-						<Checkbox name='isRoleDescription' checked={cloneObj.isRoleDescription} onChange={handleCloneForm} />
-					}
-					label='Role Discription'
-				/>
-				<FormControlLabel
-					control={<Checkbox name='isPermission' checked={cloneObj.isPermission} onChange={handleCloneForm} />}
-					label='Permissions'
-				/>
+				<Typography variant='h2'>{t('whatShouldBeCloned')}</Typography>
+				<Box className='clone-dialog-inner'>
+					<Box className='clone-checkbox'>
+						<FormControlLabel
+							control={
+								<Checkbox
+									name='isRoleName'
+									checked={cloneObj.isRoleName}
+									onChange={handleCloneForm}
+									icon={<BorderCheckboxIcon />}
+									checkedIcon={<CheckedIcon />}
+								/>
+							}
+							label={t('roleNameLabel')}
+						/>
+
+						<FormControlLabel
+							control={
+								<Checkbox
+									name='isRoleDescription'
+									checked={cloneObj.isRoleDescription}
+									onChange={handleCloneForm}
+									icon={<BorderCheckboxIcon />}
+									checkedIcon={<CheckedIcon />}
+								/>
+							}
+							label={t('roleDescriptionLabel')}
+						/>
+						<FormControlLabel
+							control={
+								<Checkbox
+									name='isPermission'
+									checked={cloneObj.isPermission}
+									onChange={handleCloneForm}
+									icon={<BorderCheckboxIcon />}
+									checkedIcon={<CheckedIcon />}
+								/>
+							}
+							label={t('PermissionsText')}
+						/>
+					</Box>
+					<Box className='clone-image'>
+						<img src={CloneImg} alt={t('clone')} />
+					</Box>
+				</Box>
 			</DialogContent>
 
 			<DialogActions>
-				<Switch
-					id='roleStatus'
-					name='isActive'
-					checked={cloneObj.isActive}
-					onChange={handleCloneForm}
-					inputProps={{ 'aria-label': 'controlled' }}
-				/>
-
-				<Button className='button-blue-filled' color='primary' onClick={handleCloseModal}>
-					{t('cancelBtn')}
-				</Button>
-
-				<Button
-					className='button-blue-filled'
-					color='primary'
-					onClick={(e) => handleCloneSubmit(e, cloneObj, modalOpen)}
-				>
-					{t('clone')}
-				</Button>
+				<Box className='role-status-field'>
+					<Grid component='label' container alignItems='center' spacing={1}>
+						<Grid item>
+							<AddStatusIcon />
+							{t('statusLabel')}
+						</Grid>
+						<Grid item>
+							<Box>
+								<Switch
+									id='roleStatus'
+									name='isActive'
+									checked={cloneObj.isActive}
+									onChange={handleCloneForm}
+									inputProps={{ 'aria-label': 'controlled' }}
+								/>
+							</Box>
+						</Grid>
+					</Grid>
+				</Box>
+				<Box className='action-btn'>
+					<Button className='btn-link' onClick={handleCloseModal}>
+						{t('cancelBtn')}
+					</Button>
+					<Button className='btn-primary' onClick={(e) => handleCloneSubmit(e, cloneObj, modalOpen)}>
+						{t('clone')}
+					</Button>
+				</Box>
 			</DialogActions>
 		</Dialog>
 	);
