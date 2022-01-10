@@ -35,17 +35,6 @@ export const RoleCard: React.FC<any> = (props) => {
 		setOpen(false);
 	};
 
-	const handleDeleteRole = (roleDetail: any) => {
-		handleClose();
-
-		const newRoleList = props.rolesList && props.rolesList.filter((item: any) => item.roleId !== roleDetail.roleId);
-		props.setRolesList(newRoleList);
-		const response = props.deleteRole();
-		response.then((res: any) => {
-			//After Delete Role
-		});
-	};
-
 	const { t } = useTranslation();
 	const saveRoleName = () => {
 		if (roleName && roleName.trim() !== '' && roleName.trim() !== roleDetail.roleName.trim()) {
