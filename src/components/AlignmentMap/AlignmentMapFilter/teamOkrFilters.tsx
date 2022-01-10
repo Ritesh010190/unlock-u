@@ -37,7 +37,7 @@ const TeamOkrFilters: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		const year = getLocalStorageItem('currentYear' || 'year') || null;
-		const cycle = getLocalStorageItem('currentCycleId' || 'cycleId') || 0;
+		const cycle = getLocalStorageItem('cycleId') || 0;
 		const selectedYear = getLocalStorageItem('year') || year;
 		setCycleId(cycle);
 		sstSelectedYear(selectedYear);
