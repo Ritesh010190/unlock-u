@@ -800,7 +800,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	) => {
 		const selectedYear = getLocalStorageItem('year') || year;
 		setShowEditLoader({ status: 'pending', id: goalKeyId });
-		const data = { goalKeyId: goalKeyId, currentValue: value, year: year };
+		const data = { goalKeyId: goalKeyId, currentValue: value, year: selectedYear };
 		const resp = await props.updateKrProgressValue(data);
 		if (resp && resp.data.status === Enums.STATUS_SUCCESS) {
 			// if (okr?.expand) {
