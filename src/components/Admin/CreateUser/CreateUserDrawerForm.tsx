@@ -34,11 +34,9 @@ export const CreateUserDrawerForm: React.FC<any> = (props) => {
 				<Tab label={t('uploadMultipleUserLabel')} value={1} {...a11yProps(1)} />
 			</Tabs>
 			<Box className='drawer-tabs-panel'>
-				{selectedAddNewUserTab === 0 && <CreateUserForm 
-													{...props}
-													userFormData={userFormData}
-													setUserFormData={setUserFormData} 
-													/>}
+				{selectedAddNewUserTab === 0 && (
+					<CreateUserForm {...props} userFormData={userFormData} setUserFormData={setUserFormData} />
+				)}
 				{selectedAddNewUserTab === 1 && <CreateBulkUserForm />}
 			</Box>
 		</Fragment>

@@ -82,7 +82,7 @@ export const MultiSelect: React.FC<any> = (props) => {
 					return customFilter(option, searchText);
 				}
 			}}
-			noOptionsMessage={() => showNoOptions === true ? noOptionsMessage : null}
+			noOptionsMessage={() => (showNoOptions === true ? noOptionsMessage : null)}
 		/>
 	);
 };
