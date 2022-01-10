@@ -107,6 +107,11 @@ export const PartialCheckedIcon = () => (
 		/>
 	</svg>
 );
+export const BorderCheckboxIcon = () => (
+	<svg width='18' height='18' viewBox='0 0 18 18' fill='none' xmlns='http://www.w3.org/2000/svg'>
+		<rect x='1.19531' y='1' width='16' height='16' rx='4' stroke='#292929' stroke-width='1.4' />
+	</svg>
+);
 export const EmailIdIcon = () => (
 	<svg width='30' height='30' viewBox='0 0 30 30' fill='none' xmlns='http://www.w3.org/2000/svg'>
 		<path
