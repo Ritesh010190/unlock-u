@@ -196,7 +196,7 @@ export const User: React.FC<any> = (props) => {
 	return (
 		<Box className='admin-tabpanel-inner'>
 			<Box className='admin-tabpanel-head'>
-				<Typography variant='h2'>{t('manageRolePermission')}</Typography>
+				<Typography variant='h2'>{t('managePeopleLable')}</Typography>
 			</Box>
 			{props.listUsersResult.records && props.listUsersResult.records.length > 0 && (
 				<Box className='user-listing-head'>
@@ -216,7 +216,7 @@ export const User: React.FC<any> = (props) => {
 							/>
 							<Typography
 								variant='body2'
-								className={sortingColumn === 'firstName' ? `sortTitle ${sortOrder}` : 'sortTitle asc'}
+								className={sortingColumn === 'firstName' ? `sort-title ${sortOrder}` : 'sort-title asc'}
 								onClick={(e) => sortUserList(e, 'firstName')}
 							>
 								<span className='sortable-label'>
@@ -227,7 +227,62 @@ export const User: React.FC<any> = (props) => {
 						<ListItem className='user-col2'>
 							<Typography
 								variant='body2'
-								className={sortingColumn === 'employeeCode' ? `sortTitle ${sortOrder}` : 'sortTitle asc'}
+								className={sortingColumn === 'roleName' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+								onClick={(e) => sortUserList(e, 'roleName')}
+							>
+								<span className='sortable-label'>
+									<span className='txt-wrap'>{t('roleLabel')}</span> <SortIcon />
+								</span>
+							</Typography>
+						</ListItem>
+						<ListItem className='user-col3'>
+							<Typography
+								variant='body2'
+								className={sortingColumn === 'employeeCode' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+								onClick={(e) => sortUserList(e, 'employeeCode')}
+							>
+								<span className='sortable-label'>
+									<span className='txt-wrap'>{t('employeeId')}</span> <SortIcon />
+								</span>
+							</Typography>
+						</ListItem>
+						<ListItem className='user-col4'>
+							<Typography
+								variant='body2'
+								className={sortingColumn === 'reportingToFirstName' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+								onClick={(e) => sortUserList(e, 'reportingToFirstName')}
+							>
+								<span className='sortable-label'>
+									<span className='txt-wrap'>{t('reportingToLabel')}</span> <SortIcon />
+								</span>
+							</Typography>
+						</ListItem>
+						<ListItem className='user-col5'>
+							<Typography
+								variant='body2'
+								className={sortingColumn === 'organisationName' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+								onClick={(e) => sortUserList(e, 'organisationName')}
+							>
+								<span className='sortable-label'>
+									<span className='txt-wrap'>{t('teamLabel')}</span> <SortIcon />
+								</span>
+							</Typography>
+						</ListItem>
+						<ListItem className='user-col6'>
+							<Typography
+								variant='body2'
+								className={sortingColumn === 'recentSession' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+								onClick={(e) => sortUserList(e, 'recentSession')}
+							>
+								<span className='sortable-label'>
+									<span className='txt-wrap'>{t('recentSession')}</span> <SortIcon />
+								</span>
+							</Typography>
+						</ListItem>
+						{/* <ListItem className='user-col2'>
+							<Typography
+								variant='body2'
+								className={sortingColumn === 'employeeCode' ? `sort-title ${sortOrder}` : 'sort-title asc'}
 								onClick={(e) => sortUserList(e, 'employeeCode')}
 							>
 								<span className='sortable-label'>
@@ -238,7 +293,7 @@ export const User: React.FC<any> = (props) => {
 						<ListItem className='user-col3'>
 							<Typography
 								variant='body2'
-								className={sortingColumn === 'reportingToFirstName' ? `sortTitle ${sortOrder}` : 'sortTitle asc'}
+								className={sortingColumn === 'reportingToFirstName' ? `sort-title ${sortOrder}` : 'sort-title asc'}
 								onClick={(e) => sortUserList(e, 'reportingToFirstName')}
 							>
 								<span className='sortable-label'>
@@ -249,7 +304,7 @@ export const User: React.FC<any> = (props) => {
 						<ListItem className='user-col4'>
 							<Typography
 								variant='body2'
-								className={sortingColumn === 'organisationName' ? `sortTitle ${sortOrder}` : 'sortTitle asc'}
+								className={sortingColumn === 'organisationName' ? `sort-title ${sortOrder}` : 'sort-title asc'}
 								onClick={(e) => sortUserList(e, 'organisationName')}
 							>
 								<span className='sortable-label'>
@@ -260,7 +315,7 @@ export const User: React.FC<any> = (props) => {
 						<ListItem className='user-col5'>
 							<Typography
 								variant='body2'
-								className={sortingColumn === 'headOrganisationName' ? `sortTitle ${sortOrder}` : 'sortTitle asc'}
+								className={sortingColumn === 'headOrganisationName' ? `sort-title ${sortOrder}` : 'sort-title asc'}
 								onClick={(e) => sortUserList(e, 'headOrganisationName')}
 							>
 								<span className='sortable-label'>
@@ -271,14 +326,14 @@ export const User: React.FC<any> = (props) => {
 						<ListItem className='user-col6'>
 							<Typography
 								variant='body2'
-								className={sortingColumn === 'roleName' ? `sortTitle ${sortOrder}` : 'sortTitle asc'}
+								className={sortingColumn === 'roleName' ? `sort-title ${sortOrder}` : 'sort-title asc'}
 								onClick={(e) => sortUserList(e, 'roleName')}
 							>
 								<span className='sortable-label'>
 									<span className='txt-wrap'>{t('roleLabel')}</span> <SortIcon />
 								</span>
 							</Typography>
-						</ListItem>
+						</ListItem> */}
 					</List>
 				</Box>
 			)}
@@ -380,9 +435,12 @@ export const User: React.FC<any> = (props) => {
 										)}
 									</ListItem>
 									<ListItem className='user-col2'>
-										<Typography variant='subtitle1'>{user.employeeCode}</Typography>
+										<Typography variant='subtitle1'>{user.roleName}</Typography>
 									</ListItem>
 									<ListItem className='user-col3'>
+										<Typography variant='subtitle1'>{user.employeeCode}</Typography>
+									</ListItem>
+									<ListItem className='user-col4'>
 										{user && user.reportingToImagePath && user.reportingToImagePath.trim() !== '' ? (
 											<Avatar src={user.reportingToImagePath} />
 										) : user && user.reportingToFirstName ? (
@@ -397,14 +455,13 @@ export const User: React.FC<any> = (props) => {
 											<Typography variant='body2'>{user.reportingToDesignation}</Typography>
 										</Box>
 									</ListItem>
-									<ListItem className='user-col4'>
+									<ListItem className='user-col5'>
 										<Typography variant='subtitle1'>{user.organisationName}</Typography>
 									</ListItem>
-									<ListItem className='user-col5'>
-										<Typography variant='subtitle1'>{user.headOrganisationName}</Typography>
-									</ListItem>
 									<ListItem className='user-col6'>
-										<Typography variant='subtitle1'>{user.roleName}</Typography>
+										<Typography variant='body2'>Oct 3, 2021</Typography>
+										<Typography variant='subtitle1'>20:45:47 | EST (UTC -5)</Typography>
+										<Typography variant='subtitle1'>NY, USA</Typography>
 									</ListItem>
 								</List>
 							</Box>

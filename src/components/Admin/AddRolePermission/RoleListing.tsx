@@ -119,6 +119,7 @@ export const RoleListing: React.FC<any> = (props) => {
 												updateRoleName={props.updateRoleName}
 												rolesList={rolesList}
 												setRolesList={props.setRolesList}
+												activeRoleId={activeRoleId}
 											/>
 										</Box>
 									</TableCell>

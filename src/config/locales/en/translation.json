@@ -416,7 +416,6 @@
 	"progress": "Progress",
 	"percentScore": "% Score",
 	"enterObjective": "Please enter Objective",
-	"empID": "Emp ID",
 	"privateGoalLabel": "Please select this only if you want to enable the \"Private Objectives\" feature",
 
 	"usersGoalNoDataMsg1": "No data could be fetched for this request",
@@ -913,7 +912,14 @@
 	"deletingRole": "Delete Role?",
 	"userNotLogin": "Users will not be able to login into Unlock:OKR platform.",
 	"toConfirmEnter": "To confirm, please enter",
-	"whatShouldBeCloned": "What should be cloned?",
+	"whatShouldBeCloned": "What Should be Cloned?",
 	"clone": "Clone",
-	"roleDeletedPermanentlyText":"The role would be deleted permanently. "
+	"roleDeletedPermanentlyText":"The role would be deleted permanently. ",
+	"CeoCloneMsg": "CEO role cannot be cloned",
+	"roleDescriptionLabel":"Role Description",
+	"managePeopleLable": "Manage People",
+	"employeeId":"Empl. Id",
+	"reportingTo": "Reporting To",
+	"teamLabel": "Team",
+	"recentSession":"Recent Session"
 }
