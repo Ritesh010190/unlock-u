@@ -19,9 +19,9 @@ const CloneRoleComponent: React.FC<any> = (props: any) => {
 	const { modalOpen, handleCloseModal, handleCloneSubmit } = props;
 	const { t } = useTranslation();
 	const [cloneObj, setCloneObj] = React.useState<any>({
-		roleName: true,
-		roleDescription: true,
-		permission: true,
+		isRoleName: true,
+		isRoleDescription: true,
+		isPermission: true,
 		isActive: true,
 	});
 
@@ -33,6 +33,20 @@ const CloneRoleComponent: React.FC<any> = (props: any) => {
 		});
 	};
 
+	/**
+	 * Reset form
+	 */
+	React.useEffect(() => {
+		if(modalOpen.open){
+			setCloneObj({
+				isRoleName: true,
+				isRoleDescription: true,
+				isPermission: true,
+				isActive: true,
+			});
+		}
+	}, [modalOpen]);
+
 	return (
 		<Dialog
 			className='default-dialog'
@@ -43,15 +57,15 @@ const CloneRoleComponent: React.FC<any> = (props: any) => {
 			<DialogContent>
 				<Typography>{t('whatShouldBeCloned')}</Typography>
 				<FormControlLabel
-					control={<Checkbox name='roleName' checked={cloneObj.roleName} onChange={handleCloneForm} />}
+					control={<Checkbox name='isRoleName' checked={cloneObj.isRoleName} onChange={handleCloneForm} />}
 					label='Role Name'
 				/>
 				<FormControlLabel
-					control={<Checkbox name='roleDescription' checked={cloneObj.roleDescription} onChange={handleCloneForm} />}
+					control={<Checkbox name='isRoleDescription' checked={cloneObj.isRoleDescription} onChange={handleCloneForm} />}
 					label='Role Discription'
 				/>
 				<FormControlLabel
-					control={<Checkbox name='permission' checked={cloneObj.permission} onChange={handleCloneForm} />}
+					control={<Checkbox name='isPermission' checked={cloneObj.isPermission} onChange={handleCloneForm} />}
 					label='Permissions'
 				/>
 			</DialogContent>
