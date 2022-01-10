@@ -13,9 +13,13 @@ import {
 } from '@material-ui/core';
 import { DrawerTransitionSetting } from '../../../config/utils';
 
-interface CloneRoleComponentProps {}
+interface CloneRoleComponentProps {
+	handleCloseModal: (event: any) => void;
+	handleCloneSubmit: (event: any, cloneObj:any, modalOpen:any) => void;
+	modalOpen: any;
+}
 
-const CloneRoleComponent: React.FC<any> = (props: any) => {
+const CloneRoleComponent: React.FC<CloneRoleComponentProps> = (props) => {
 	const { modalOpen, handleCloseModal, handleCloneSubmit } = props;
 	const { t } = useTranslation();
 	const [cloneObj, setCloneObj] = React.useState<any>({
