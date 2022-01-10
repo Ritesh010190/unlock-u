@@ -15,7 +15,7 @@ import { DrawerTransitionSetting } from '../../../config/utils';
 
 interface CloneRoleComponentProps {
 	handleCloseModal: (event: any) => void;
-	handleCloneSubmit: (event: any, cloneObj:any, modalOpen:any) => void;
+	handleCloneSubmit: (event: any, cloneObj: any, modalOpen: any) => void;
 	modalOpen: any;
 }
 

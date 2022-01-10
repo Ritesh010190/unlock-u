@@ -58,7 +58,12 @@ export const RoleCard: React.FC<any> = (props) => {
 					<Box className='role-title'>
 						<Typography variant='h3' className='extra-bold-font'>
 							{roleDetail.roleName.substring(0, Enums.MAX_LENGTH_ROLE_NAME)}
-							<Tooltip {...(roleDetail.roleId === clonedRoleId ? { open : true} : {})} title={ roleDetail.roleId === clonedRoleId ? `${t('manageDetailAndUsers')}` : `${t('clickEditText')}`} placement='top-end' arrow>
+							<Tooltip
+								{...(roleDetail.roleId === clonedRoleId ? { open: true } : {})}
+								title={roleDetail.roleId === clonedRoleId ? `${t('manageDetailAndUsers')}` : `${t('clickEditText')}`}
+								placement='top-end'
+								arrow
+							>
 								<TextField
 									key={roleDetail.roleId}
 									placeholder=''
