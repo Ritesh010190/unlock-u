@@ -799,6 +799,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		okr?: any
 	) => {
 		const selectedYear = getLocalStorageItem('year') || year;
+		const cycleId = getLocalStorageItem('cycleId') || currentCycleId;
 		setShowEditLoader({ status: 'pending', id: goalKeyId });
 		const data = { goalKeyId: goalKeyId, currentValue: value, year: selectedYear };
 		const resp = await props.updateKrProgressValue(data);
@@ -888,7 +889,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			props.filterMyOkr(updatedList);
 			setShowEditLoader({ status: '', id: 0 });
 
-			const data = `empId=${userDetail.employeeId}&cycle=${currentCycleId}&year=${selectedYear}`;
+			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			props.getDashboardProgress(data, true);
 			props.getDeltaScore(data, false);
 		} else {
