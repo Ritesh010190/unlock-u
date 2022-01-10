@@ -1,4 +1,4 @@
-import { Box, TextField, Typography, MenuItem, Select } from '@material-ui/core';
+import { Box, TextField, Typography, MenuItem, Select, FormLabel } from '@material-ui/core';
 import { Autocomplete } from '@material-ui/lab';
 import React, { Fragment, useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -6,9 +6,9 @@ import { OKRButton } from '../../Common/OKRButton';
 import { RightArrowIcon } from '../svg/CommonSvgIcon';
 import { EmailIdIcon, EmployeeIDIcon, JobTitleIcon, NameIcon, RolePermissionIcon } from '../svg/formElementIcons';
 import _ from 'lodash';
-import { AutoCompleteChips } from './AutoCompleteChips';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { Enums } from '../../../config/enums';
+import { MultiSelect } from '../CommonComponent/MultiSelect';
 
 export const CreateUserForm: React.FC<any> = (props) => {
 	const {
@@ -74,6 +74,11 @@ export const CreateUserForm: React.FC<any> = (props) => {
 			if (list) {
 				setReportingToOptions(
 					list.map((userData: any) => {
+						return {
+							...userData,
+							label: userData.firstName + ' ' + userData.lastName,
+							value: userData.employeeId
+						}
 						return {
 							id: userData.employeeId,
 							label: userData.firstName + ' ' + userData.lastName,
@@ -213,26 +218,48 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									/>
 								)}
 							/>
-							<AutoCompleteChips
-								label={t('reportingToLabel')}
-								placeHolder={t('reportingToLabel')}
-								maxSelection={1}
-								selectedValue={reportingTo}
-								setSelectedValue={setReportingTo}
-								optionsList={reportingToOptions}
-								fetchAsyncData={true}
-								performSearch={searchReportingTo}
-							/>
-							<AutoCompleteChips
-								label={t('teamLabel')}
-								placeHolder={t('teamLabel')}
-								maxSelection={1}
-								selectedValue={userTeam}
-								setSelectedValue={setUserTeam}
-								optionsList={teamsOptions}
-								fetchAsyncData={false}
-								performSearch={() => {}}
-							/>
+							<Box>
+								<FormLabel>
+									{t('reportingToLabel')}
+								</FormLabel>
+								<MultiSelect
+									key={'employeeSelect'}
+									{...props}
+									selectedOptions={reportingTo}
+									optionsList={reportingToOptions}
+									onSelectOption={setReportingTo}
+									customFilter={() => {}}
+									placeHolder={t('searchAndSelectFromList')}
+									noOptionsMessage={t('NoRecord')}
+									fetchAsyncData={true}
+									isSingleSelection={true}
+									performSearch={searchReportingTo}
+									closeMenuOnSelect={true}
+									onlyLabelTemplate={true}
+								/>
+							</Box>
+						</Box>
+						<Box className='drawer-input-field drawer-input-field-col2'>
+							<Box>
+								<FormLabel>
+									{t('teamLabel')}
+								</FormLabel>
+								<MultiSelect
+									key={'employeeSelect'}
+									{...props}
+									selectedOptions={reportingTo}
+									optionsList={reportingToOptions}
+									onSelectOption={setReportingTo}
+									customFilter={() => {}}
+									placeHolder={t('searchAndSelectFromList')}
+									noOptionsMessage={t('NoRecord')}
+									fetchAsyncData={true}
+									isSingleSelection={true}
+									performSearch={searchReportingTo}
+									closeMenuOnSelect={true}
+									onlyLabelTemplate={true}
+								/>
+							</Box>
 						</Box>
 					</Box>
 					<Box className='drawer-form-fields-group'>
