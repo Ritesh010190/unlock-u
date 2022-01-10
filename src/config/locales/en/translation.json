@@ -915,9 +915,9 @@
 	"toConfirmEnter": "To confirm, please enter",
 	"whatShouldBeCloned": "What Should be Cloned?",
 	"clone": "Clone",
-	"roleDeletedPermanentlyText":"The role would be deleted permanently. ",
-	"CeoCloneMsg": "CEO role cannot be cloned",
-	"roleDescriptionLabel":"Role Description"
-	
-	
+	"roleDescriptionLabel":"Role Description",	
+	"roleDeletedPermanentlyText":"The role would be deleted permanently.",
+	"ceoCloneMsg": "CEO role cannot be cloned",
+	"manageDetailAndUsers": "Manage Details and Users Here!",
+	"managePermissionMessage": "Good Job! Manage Permissions and other properties here!"
 }

@@ -58,7 +58,12 @@ export const RoleCard: React.FC<any> = (props) => {
 					<Box className='role-title'>
 						<Typography variant='h3' className='extra-bold-font'>
 							{roleDetail.roleName.substring(0, Enums.MAX_LENGTH_ROLE_NAME)}
-							<Tooltip title={`${t('clickEditText')}`} placement='top-end' arrow>
+							<Tooltip
+								{...(roleDetail.roleId === clonedRoleId ? { open: true } : {})}
+								title={roleDetail.roleId === clonedRoleId ? `${t('manageDetailAndUsers')}` : `${t('clickEditText')}`}
+								placement='top-end'
+								arrow
+							>
 								<TextField
 									key={roleDetail.roleId}
 									placeholder=''
@@ -148,7 +153,7 @@ export const RoleCard: React.FC<any> = (props) => {
 										<CloneIcon />
 									</ListItemAvatar>
 									{!roleDetail.isEditable ? (
-										<Tooltip title={`${t('CeoCloneMsg')}`} placement='top-end' arrow>
+										<Tooltip title={`${t('ceoCloneMsg')}`} placement='top-end' arrow>
 											<ListItemText primary={t('cloneThisRole')} />
 										</Tooltip>
 									) : (
