@@ -115,7 +115,6 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 		enqueueSnackbar(msg, {
 			variant: variant,
 			autoHideDuration: 5000,
-			TransitionComponent: Collapse,
 		});
 	};
 

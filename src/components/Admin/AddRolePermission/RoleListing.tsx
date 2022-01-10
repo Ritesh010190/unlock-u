@@ -10,11 +10,12 @@ import {
 	TableContainer,
 	TableHead,
 	TableRow,
+	Tooltip,
 	Typography,
 } from '@material-ui/core';
 import '../styles/rolesPage.scss';
 import { RoleCard } from './RoleCard';
-import { RightArrowIcon } from './../svg/CommonSvgIcon';
+import { EmojiDoneIcon, RightArrowIcon } from './../svg/CommonSvgIcon';
 import { useTranslation } from 'react-i18next';
 import { makeStyles } from '@material-ui/core/styles';
 import { CheckedIcon, PartialCheckedIcon, UnCheckedIcon } from './../svg/formElementIcons';
@@ -103,6 +104,24 @@ export const RoleListing: React.FC<any> = (props) => {
 								<TableCell align='center'>
 									<Box className='cell-wrap'>
 										<Typography variant='subtitle2'>{t('PermissionsText')}</Typography>
+										<Tooltip
+											open={activeRoleId > 0 && props.clonedRoleId > 0}
+											title={
+												<Box className='tooltip-text'>
+													<EmojiDoneIcon />
+													<Typography>
+														{t('goodJob')}
+														<br />
+														{t('managePermissionMessage')}
+													</Typography>
+												</Box>
+											}
+											placement='top'
+											arrow
+											classes={{ popper: 'tooltip-layout-with-icon' }}
+										>
+											<Typography variant='overline'> </Typography>
+										</Tooltip>
 									</Box>
 								</TableCell>
 								{rolesList.map((row: any, index: any) => (
