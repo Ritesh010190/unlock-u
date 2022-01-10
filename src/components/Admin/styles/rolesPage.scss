@@ -72,6 +72,11 @@
 						&:hover {
 							box-shadow: none;
 						}
+						.MuiTypography-overline {
+							position: absolute;
+							right: 78px;
+							bottom: 0px;
+						}
 					}
 				}
 				&:nth-child(2) {
@@ -415,7 +420,7 @@
 	}
 }
 
-.opacity1{
+.opacity1 {
 	opacity: 1 !important;
 }
 
