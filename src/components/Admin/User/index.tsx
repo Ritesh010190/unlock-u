@@ -28,7 +28,7 @@ import { NoAdminRecords } from '../CommonComponent/NoAdminRecords';
 import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../svg/formElementIcons';
 
 export const User: React.FC<any> = (props) => {
-	const { getPermissionResult, licenseDetails, tabSelected } = props;
+	const { getPermissionResult, licenseDetails, tabSelected, addUserClick } = props;
 
 	console.log(props.listUsersResult);
 
@@ -431,7 +431,7 @@ export const User: React.FC<any> = (props) => {
 						</Box>
 					</Box>
 				) : (
-					props.listUsersSuccess && <NoAdminRecords />
+					props.listUsersSuccess && <NoAdminRecords addUserClick={addUserClick} {...props} />
 				)}
 			</Box>
 		</Fragment>
