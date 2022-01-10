@@ -10,6 +10,7 @@ import {
 	TableContainer,
 	TableHead,
 	TableRow,
+	Tooltip,
 	Typography,
 } from '@material-ui/core';
 import '../styles/rolesPage.scss';
@@ -103,6 +104,9 @@ export const RoleListing: React.FC<any> = (props) => {
 								<TableCell align='center'>
 									<Box className='cell-wrap'>
 										<Typography variant='subtitle2'>{t('PermissionsText')}</Typography>
+										<Tooltip open={activeRoleId > 0 && props.clonedRoleId > 0} title={`${t('managePermissionMessage')}`} placement="top" arrow classes={{ popper: 'tooltip-layout1' }}>
+											<Typography variant='overline'> </Typography>
+										</Tooltip>
 									</Box>
 								</TableCell>
 								{rolesList.map((row: any, index: any) => (

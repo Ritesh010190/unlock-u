@@ -916,5 +916,7 @@
 	"whatShouldBeCloned": "What should be cloned?",
 	"clone": "Clone",
 	"roleDeletedPermanentlyText":"The role would be deleted permanently.",
-	"CeoCloneMsg": "CEO role cannot be cloned"
+	"ceoCloneMsg": "CEO role cannot be cloned",
+	"manageDetailAndUsers": "Manage Details and Users Here!",
+	"managePermissionMessage": "Good Job! Manage Permissions and other properties here!"
 }
