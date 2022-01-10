@@ -914,5 +914,6 @@
 	"userNotLogin": "Users will not be able to login into Unlock:OKR platform.",
 	"toConfirmEnter": "To confirm, please enter {{stringToMatch}}!",
 	"whatShouldBeCloned": "What should be cloned?",
-	"clone": "Clone"
+	"clone": "Clone",
+	"CeoCloneMsg": "CEO role cannot be cloned"
 }
