@@ -32,14 +32,15 @@ const TeamOkrFilters: React.FC<any> = (props) => {
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const [openTeamMenu, setOpenTeamMenu] = useState<boolean>(false);
 	const [organisations, setOrganisations] = useState<any[]>([]);
-	const [year, setYear] = useState<any>(null);
+	const [selectedYear, sstSelectedYear] = useState<any>(null);
 	const [cycleId, setCycleId] = useState<any>(null);
 
 	useEffect(() => {
 		const year = getLocalStorageItem('currentYear' || 'year') || null;
 		const cycle = getLocalStorageItem('currentCycleId' || 'cycleId') || 0;
-		setYear(year);
+		const selectedYear = getLocalStorageItem('year') || year;
 		setCycleId(cycle);
+		sstSelectedYear(selectedYear);
 	}, []);
 
 	useEffect(() => {
@@ -62,7 +63,7 @@ const TeamOkrFilters: React.FC<any> = (props) => {
 	// };
 
 	const getTeamDetails = () => {
-		getMyTeamDetails(`empId=${userDetail.employeeId}&cycle=${cycleId}&year=${year}`)
+		getMyTeamDetails(`empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`)
 			.then((response: any) => {
 				if (
 					response?.data &&
