@@ -9,6 +9,7 @@ import _ from 'lodash';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { Enums } from '../../../config/enums';
 import { MultiSelect } from '../CommonComponent/MultiSelect';
+import { userDataFields, USER_ROLE_ID } from '../../../config/users';
 
 export const CreateUserForm: React.FC<any> = (props) => {
 	const {
@@ -16,18 +17,21 @@ export const CreateUserForm: React.FC<any> = (props) => {
 		searchEmployee,
 		getActiveRoles,
 		rolesDataResult,
-		userDetails,
-		isEditForm,
-		defaultUserDetails,
+		userFormData,
+		setUserFormData,
+		isEditForm
 	} = props;
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
 	const regex = /(<([^>]+)>)/gi;
 	const [designationList, setDesignationList] = useState<string[]>([]);
 	const [reportingToOptions, setReportingToOptions] = useState<any>([]);
 	const [reportingTo, setReportingTo] = useState<any>([]);
-	const [selectedRole, setSelectedRole] = useState<number>(Enums.USER_ROLE_ID);
 	const [teamsOptions, setTeamsOptions] = useState<any>([]);
 	const [userTeam, setUserTeam] = useState<any>([]);
+	const [emptyRecords, setEmptyRecords] = useState<any>({
+		reportingTo: false,
+		team: false
+	});
 	const { t } = useTranslation();
 	useEffect(() => {
 		getActiveRoles();
@@ -71,26 +75,29 @@ export const CreateUserForm: React.FC<any> = (props) => {
 			const resp = await searchEmployee(value, 1, 6, 1);
 			let list = resp.data.entityList;
 			list = list && list.filter((item: any) => item.employeeId !== userDetail.employeeId);
-			if (list) {
+			if (list && list.length>0) {
 				setReportingToOptions(
 					list.map((userData: any) => {
 						return {
 							...userData,
 							label: userData.firstName + ' ' + userData.lastName,
-							value: userData.employeeId
-						}
-						return {
-							id: userData.employeeId,
-							label: userData.firstName + ' ' + userData.lastName,
-							otherData: userData,
+							value: userData.employeeId,
 						};
 					})
 				);
 			} else {
+				setEmptyRecords({...emptyRecords, reportingTo: true})
 				setReportingToOptions([]);
 			}
 		}
 	};
+
+	const setUserFieldData  = (field: string, value: any) => {
+		setUserFormData({ ...userFormData, [field]: value });
+	}
+	const getUserFieldData  = (field: string) => {
+		return userFormData[field];
+	}
 
 	return (
 		<Fragment>
@@ -110,10 +117,12 @@ export const CreateUserForm: React.FC<any> = (props) => {
 								}
 								placeholder={t('firstNameLabel')}
 								//error={''}
-								value={''}
+								value={getUserFieldData(userDataFields.firstName)}
 								name={t('firstNameLabel')}
 								helperText={''}
-								//onChange={''}
+								onChange={(e) => {
+									setUserFieldData (userDataFields.firstName, e.target.value);
+								}}
 								//onBlur={''}
 								InputLabelProps={{
 									shrink: true,
@@ -132,10 +141,12 @@ export const CreateUserForm: React.FC<any> = (props) => {
 								}
 								placeholder={t('lastNameLabel')}
 								//error={''}
-								value={''}
+								value={getUserFieldData(userDataFields.lastName)}
 								name={t('lastNameLabel')}
 								helperText={''}
-								//onChange={''}
+								onChange={(e) => {
+									setUserFieldData (userDataFields.lastName, e.target.value);
+								}}
 								//onBlur={''}
 								InputLabelProps={{
 									shrink: true,
@@ -159,7 +170,9 @@ export const CreateUserForm: React.FC<any> = (props) => {
 								value={''}
 								name={t('emailAddressLabel')}
 								helperText={''}
-								//onChange={''}
+								onChange={(e) => {
+									setUserFieldData (userDataFields.emailId, e.target.value);
+								}}
 								//onBlur={''}
 								InputLabelProps={{
 									shrink: true,
@@ -180,7 +193,9 @@ export const CreateUserForm: React.FC<any> = (props) => {
 								value={''}
 								name={t('employeeIDLabel')}
 								helperText={''}
-								//onChange={''}
+								onChange={(e) => {
+									setUserFieldData (userDataFields.employeeCode, e.target.value);
+								}}
 								//onBlur={''}
 								InputLabelProps={{
 									shrink: true,
@@ -219,18 +234,21 @@ export const CreateUserForm: React.FC<any> = (props) => {
 								)}
 							/>
 							<Box>
-								<FormLabel>
-									{t('reportingToLabel')}
-								</FormLabel>
+								<FormLabel>{t('reportingToLabel')}</FormLabel>
 								<MultiSelect
-									key={'employeeSelect'}
+									key={'reportingTo'}
 									{...props}
 									selectedOptions={reportingTo}
 									optionsList={reportingToOptions}
-									onSelectOption={setReportingTo}
+									onSelectOption={(value: any) => {
+										setReportingTo(value);
+										setReportingToOptions([]);
+										setEmptyRecords({...emptyRecords, reportingTo: false})
+									}}
 									customFilter={() => {}}
 									placeHolder={t('searchAndSelectFromList')}
 									noOptionsMessage={t('NoRecord')}
+									showNoOptions={emptyRecords.reportingTo === true}
 									fetchAsyncData={true}
 									isSingleSelection={true}
 									performSearch={searchReportingTo}
@@ -241,18 +259,21 @@ export const CreateUserForm: React.FC<any> = (props) => {
 						</Box>
 						<Box className='drawer-input-field drawer-input-field-col2'>
 							<Box>
-								<FormLabel>
-									{t('teamLabel')}
-								</FormLabel>
+								<FormLabel>{t('teamLabel')}</FormLabel>
 								<MultiSelect
-									key={'employeeSelect'}
+									key={'teamId'}
 									{...props}
 									selectedOptions={reportingTo}
 									optionsList={reportingToOptions}
-									onSelectOption={setReportingTo}
+									onSelectOption={(value: any) => {
+										setReportingTo(value);
+										setReportingToOptions([]);
+										setEmptyRecords({...emptyRecords, team: false})
+									}}
 									customFilter={() => {}}
 									placeHolder={t('searchAndSelectFromList')}
 									noOptionsMessage={t('NoRecord')}
+									showNoOptions={emptyRecords.team === true}
 									fetchAsyncData={true}
 									isSingleSelection={true}
 									performSearch={searchReportingTo}
@@ -268,7 +289,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 						</Box>
 						<Box className='drawer-input-field drawer-field-col1-bigsize'>
 							<Select
-								value={selectedRole}
+								value={userFormData.roleId}
 								displayEmpty
 								MenuProps={{
 									anchorOrigin: {
@@ -283,7 +304,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									getContentAnchorEl: null,
 								}}
 								onChange={(e: any) => {
-									setSelectedRole(e.target.value);
+									setUserFieldData (userDataFields.roleId, e.target.value);
 								}}
 								IconComponent={() => <RightArrowIcon />}
 								className='field-col1 assign-role-select-box'
@@ -295,14 +316,14 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									</MenuItem>
 								))}
 							</Select>
-							<Box className='field-col2 mng-permission-link'>
+							{/* <Box className='field-col2 mng-permission-link'>
 								<OKRButton
 									icon={<RolePermissionIcon />}
 									text={t('managePermissionsLabel')}
 									className='btn-link'
 								></OKRButton>
 								<Typography variant='subtitle1'>{t('managePermissionsHelpText')}</Typography>
-							</Box>
+							</Box> */}
 						</Box>
 					</Box>
 					<Box className='note-text'>

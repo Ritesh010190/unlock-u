@@ -4,28 +4,31 @@ import Select from 'react-select';
 import _ from 'lodash';
 
 export const MultiSelect: React.FC<any> = (props) => {
-	const { 
-		optionsList, 
-		selectedOptions, 
-		customFilter, 
-		key, 
-		onSelectOption, 
-		fetchAsyncData, 
-		performSearch, 
+	const {
+		optionsList,
+		selectedOptions,
+		customFilter,
+		key,
+		onSelectOption,
+		fetchAsyncData,
+		performSearch,
 		placeHolder,
-		noOptionsMessage, 
-		isSingleSelection, 
+		noOptionsMessage,
+		isSingleSelection,
 		closeMenuOnSelect,
 		onlyLabelTemplate,
+		showNoOptions,
 	} = props;
 
 	const formatOptionLabel = ({ value, label, emailId }: any) => {
-		if(onlyLabelTemplate) {
-			return (<div>
-				<div className='primary-text'>{label}</div>
-			</div>);
+		if (onlyLabelTemplate) {
+			return (
+				<div>
+					<div className='primary-text'>{label}</div>
+				</div>
+			);
 		} else {
-			return (	
+			return (
 				<div>
 					<div className='primary-text'>{label}</div>
 					<div className='secondary-text'>{emailId}</div>
@@ -45,15 +48,15 @@ export const MultiSelect: React.FC<any> = (props) => {
 			performSearch(value);
 		}
 	};
-	
+
 	const updateSelection = (selectedVal: any) => {
-		if(isSingleSelection === true) {
+		if (isSingleSelection === true) {
 			if (selectedOptions.length > 0) {
 				onSelectOption(selectedVal.filter((value: any) => value.value !== selectedOptions[0].value));
 			} else {
 				onSelectOption(selectedVal);
 			}
-		} else{
+		} else {
 			onSelectOption(selectedVal);
 		}
 	};
@@ -67,16 +70,19 @@ export const MultiSelect: React.FC<any> = (props) => {
 			formatOptionLabel={formatOptionLabel}
 			placeholder={placeHolder}
 			onChange={updateSelection}
-			onInputChange={(value) => {if(fetchAsyncData === true) { handleSearchThrottled(value)}}}
-			filterOption={(option: any, searchText: any) => {
-					if(fetchAsyncData === true) {
-						return true;
-					} else {
-						return customFilter(option, searchText);
-					}
+			onInputChange={(value) => {
+				if (fetchAsyncData === true) {
+					handleSearchThrottled(value);
 				}
-			}
-			noOptionsMessage={() => noOptionsMessage}
+			}}
+			filterOption={(option: any, searchText: any) => {
+				if (fetchAsyncData === true) {
+					return true;
+				} else {
+					return customFilter(option, searchText);
+				}
+			}}
+			noOptionsMessage={() => showNoOptions === true ? noOptionsMessage : null}
 		/>
 	);
 };

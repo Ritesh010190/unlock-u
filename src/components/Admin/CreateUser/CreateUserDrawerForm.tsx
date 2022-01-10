@@ -9,7 +9,7 @@ import { CreateBulkUserForm } from './CreateBulkUserForm';
 import { CreateUserForm } from './CreateUserForm';
 
 export const CreateUserDrawerForm: React.FC<any> = (props) => {
-	const { selectedAddNewUserTab, handleTabChange } = props;
+	const { selectedAddNewUserTab, handleTabChange, userFormData, setUserFormData } = props;
 	const { t } = useTranslation();
 	const handleChange = (e: any) => {
 		e.preventDefault();
@@ -34,7 +34,11 @@ export const CreateUserDrawerForm: React.FC<any> = (props) => {
 				<Tab label={t('uploadMultipleUserLabel')} value={1} {...a11yProps(1)} />
 			</Tabs>
 			<Box className='drawer-tabs-panel'>
-				{selectedAddNewUserTab === 0 && <CreateUserForm {...props} />}
+				{selectedAddNewUserTab === 0 && <CreateUserForm 
+													{...props}
+													userFormData={userFormData}
+													setUserFormData={setUserFormData} 
+													/>}
 				{selectedAddNewUserTab === 1 && <CreateBulkUserForm />}
 			</Box>
 		</Fragment>

@@ -45,6 +45,7 @@ const AddUserDrawer: React.FC<any> = (props) => {
 							customFilter={customFilter}
 							placeHolder={t('selectFromList')}
 							noOptionsMessage={t('userNotFound')}
+							showNoOptions={true}
 						/>
 					</FormControl>
 					<Box className='action-btn'>
