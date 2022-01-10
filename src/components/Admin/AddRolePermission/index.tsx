@@ -5,16 +5,29 @@ import { useTranslation } from 'react-i18next';
 import RolesAndPermisson from './RolePermission';
 import { RoleListing } from './RoleListing';
 import { useSnackbar } from 'notistack';
+import { DialogComponent } from '../../Common/DialogComponent';
 
 export const RolesPermissionList: React.FC<any> = (props) => {
-	const { tabSelected, openRolePermissionDrawer, handleMenuClick, permissions, getPermissions, getRole } = props;
+	const {
+		tabSelected,
+		openRolePermissionDrawer,
+		handleMenuClick,
+		permissions,
+		getPermissions,
+		getRole,
+		deleteRole,
+	} = props;
 	const { t } = useTranslation();
 	const [rolesList, setRolesList] = React.useState<any>({});
 	const [allPermissions, setAllPermission] = useState<any>([]);
 	const [manageUsers, setManageUsers] = useState<boolean>(false);
 	const [activeRoleId, setActiveRoleId] = useState<number>(0);
 	const [isEditRole, setIsEditRole] = useState<boolean>(false);
+	const [confirmDialogInput, setConfirmDialogInput] = useState<any>('');
+	const [openDeleteDialog, setOpenDeleteDialog] = useState<boolean>(false);
+	const [selectedRole, setSelectedRole] = useState<any>({});
 	const { enqueueSnackbar } = useSnackbar();
+	const deleteString = 'DELETE';
 
 	useEffect(() => {
 		if (tabSelected === 1) {
@@ -190,6 +203,25 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 		getRole(role.roleId);
 	};
 
+	const handleDialogCancelClick = () => {
+		setOpenDeleteDialog(false);
+		setSelectedRole({});
+	};
+
+	const handleDeleteRole = (roleDetail?: any) => {
+		setOpenDeleteDialog(true);
+		setSelectedRole(roleDetail);
+	};
+
+	const handleConfirmClick = async () => {
+		setOpenDeleteDialog(false);
+		const response = await deleteRole(selectedRole.roleId);
+		if (response.data.status === 200) {
+			showApiMsgs(t('roleUpdatedMsg'), 'success');
+			setSelectedRole({});
+		}
+	};
+
 	return (
 		<Fragment>
 			<Box className='admin-tabpanel-inner'>
@@ -208,6 +240,7 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 					changePermission={changePermission}
 					handleModulePermissionChange={handleModulePermissionChange}
 					activeRoleId={activeRoleId}
+					handleDeleteRole={handleDeleteRole}
 				/>
 			</Box>
 			{openRolePermissionDrawer && (
@@ -223,6 +256,14 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 					setIsEditRole={setIsEditRole}
 				/>
 			)}
+
+			<DialogComponent
+				module='confirmation'
+				modalOpen={openDeleteDialog}
+				handleCloseModal={handleDialogCancelClick}
+				matchString={deleteString}
+				handleConfirmClick={handleConfirmClick}
+			/>
 		</Fragment>
 	);
 };
