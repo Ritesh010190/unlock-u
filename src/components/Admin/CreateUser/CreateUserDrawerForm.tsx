@@ -1,8 +1,10 @@
-import { Box, Tabs, Tab, Grid, Tooltip, TextField, Typography } from '@material-ui/core';
+import { Box, Tabs, Tab, TextField, Typography, MenuItem, Select } from '@material-ui/core';
 import { Autocomplete } from '@material-ui/lab';
 import React, { Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
-import { EmailIdIcon, EmployeeIDIcon, JobTitleIcon, NameIcon } from '../svg/formElementIcons';
+import { OKRButton } from '../../Common/OKRButton';
+import { RightArrowIcon } from '../svg/CommonSvgIcon';
+import { EmailIdIcon, EmployeeIDIcon, JobTitleIcon, NameIcon, RolePermissionIcon } from '../svg/formElementIcons';
 
 export const CreateUserDrawerForm: React.FC<any> = (props) => {
 	const { selectedAddNewUserTab, handleTabChange } = props;
@@ -132,7 +134,7 @@ export const CreateUserDrawerForm: React.FC<any> = (props) => {
 							</Box>
 							<Box className='drawer-form-fields-group'>
 								<Box className='field-head'>
-									<Typography variant='h4'>{t('AssignJobMgrTeamLabel')}</Typography>
+									<Typography variant='h4'>{t('assignJobMgrTeamLabel')}</Typography>
 								</Box>
 								<Box className='drawer-input-field drawer-input-field-col2'>
 									<Autocomplete
@@ -160,6 +162,76 @@ export const CreateUserDrawerForm: React.FC<any> = (props) => {
 										)}
 									/>
 								</Box>
+							</Box>
+							<Box className='drawer-form-fields-group'>
+								<Box className='field-head'>
+									<Typography variant='h4'>{t('assignRoleLabel')}</Typography>
+								</Box>
+								<Box className='drawer-input-field drawer-field-col1-bigsize'>
+									<Select
+										defaultValue={50}
+										displayEmpty
+										MenuProps={{
+											anchorOrigin: {
+												vertical: 'top',
+												horizontal: 'left',
+											},
+											transformOrigin: {
+												vertical: 'top',
+												horizontal: 'left',
+											},
+											PopoverClasses: { paper: 'assign-role-menu' },
+											getContentAnchorEl: null,
+										}}
+										IconComponent={() => <RightArrowIcon />}
+										className='field-col1 assign-role-select-box'
+									>
+										<MenuItem value={10}>
+											<Typography variant='h4'>Admin</Typography>
+											<Typography variant='body2'>
+												Manage everything on all parts of account. Inviting/creating/managing roles, teams,
+												integrations, etc.
+											</Typography>
+										</MenuItem>
+										<MenuItem value={20}>
+											<Typography variant='h4'>CEO</Typography>
+											<Typography variant='body2'>
+												Including user role and can access/manage limited set of permission in admin..
+											</Typography>
+										</MenuItem>
+										<MenuItem value={30}>
+											<Typography variant='h4'>Custom Role</Typography>
+											<Typography variant='body2'>
+												Including user role and can manage insight board. Also, invite the user only.
+											</Typography>
+										</MenuItem>
+										<MenuItem value={40}>
+											<Typography variant='h4'>Team Leader</Typography>
+											<Typography variant='body2'>
+												Including user role, but, in addition, it can manage the People module
+											</Typography>
+										</MenuItem>
+										<MenuItem value={50}>
+											<Typography variant='h4'>User</Typography>
+											<Typography variant='body2'>
+												View/manage objectives and insight boards & view the People module.
+											</Typography>
+										</MenuItem>
+									</Select>
+									<Box className='field-col2 mng-permission-link'>
+										<OKRButton
+											icon={<RolePermissionIcon />}
+											text={t('managePermissionsLabel')}
+											className='btn-link'
+										></OKRButton>
+										<Typography variant='subtitle1'>{t('managePermissionsHelpText')}</Typography>
+									</Box>
+								</Box>
+							</Box>
+							<Box className='note-text'>
+								<Typography variant='subtitle1'>
+									<strong>{t('note')}</strong> {t('emailNotify')}
+								</Typography>
 							</Box>
 						</>
 					)}
