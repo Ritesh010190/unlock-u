@@ -5,7 +5,8 @@ import { useTranslation } from 'react-i18next';
 import RolesAndPermisson from './RolePermission';
 import { RoleListing } from './RoleListing';
 import { useSnackbar } from 'notistack';
-import { DialogComponent } from '../../Common/DialogComponent';
+import { DialogComponent } from '../CommonComponent/DialogComponent';
+import CloneRoleComponent from '../CommonComponent/CloneRoleDialog';
 
 export const RolesPermissionList: React.FC<any> = (props) => {
 	const {
@@ -27,7 +28,11 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 	const [openDeleteDialog, setOpenDeleteDialog] = useState<boolean>(false);
 	const [selectedRole, setSelectedRole] = useState<any>({});
 	const { enqueueSnackbar } = useSnackbar();
-	const deleteString = 'DELETE';
+	const deleteString = 'Delete';
+	const [openCloneDialog, setOpenCloneDialog] = useState<any>({
+		open: false,
+		roleDetails: {},
+	});
 
 	useEffect(() => {
 		if (tabSelected === 1) {
@@ -230,6 +235,25 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 		}
 	};
 
+	const handleCloneRole = (role: any) => {
+		setOpenCloneDialog({
+			...openCloneDialog,
+			open: !openCloneDialog.open,
+			roleDetails: role,
+		});
+	};
+
+	const handleCloneSubmit = (e: any, cloneObj: any, role: any) => {
+		console.log(cloneObj, role);
+		const cloneRoleObj = { ...cloneObj, roleId: role.roleDetails.roleId };
+		console.log(cloneRoleObj);
+		setOpenCloneDialog({
+			...openCloneDialog,
+			open: false,
+			roleDetails: {},
+		});
+	};
+
 	return (
 		<Fragment>
 			<Box className='admin-tabpanel-inner'>
@@ -249,6 +273,7 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 					handleModulePermissionChange={handleModulePermissionChange}
 					activeRoleId={activeRoleId}
 					handleDeleteRole={handleDeleteRole}
+					handleCloneRole={handleCloneRole}
 				/>
 			</Box>
 			{openRolePermissionDrawer && (
@@ -265,12 +290,21 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 				/>
 			)}
 
+			{/* Confirm delete dialog box */}
 			<DialogComponent
 				module='confirmation'
 				modalOpen={openDeleteDialog}
 				handleCloseModal={handleDialogCancelClick}
 				matchString={deleteString}
 				handleConfirmClick={handleConfirmClick}
+			/>
+
+			{/* Clone Role Dialog */}
+
+			<CloneRoleComponent
+				modalOpen={openCloneDialog}
+				handleCloseModal={handleCloneRole}
+				handleCloneSubmit={handleCloneSubmit}
 			/>
 		</Fragment>
 	);
