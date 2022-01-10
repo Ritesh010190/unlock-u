@@ -1,7 +1,8 @@
 @import '../styles/globalVariable.scss';
 
 body.admin-body-class {
-	.main-drawer-panel {
+	.main-drawer-panel,
+	.delete-dialog-box {
 		label + .MuiInput-formControl {
 			margin: 0;
 		}
@@ -118,6 +119,34 @@ body.admin-body-class {
 				vertical-align: middle;
 				path {
 					fill: $otherColor11;
+				}
+			}
+		}
+		.helperText-bottom {
+			.MuiFormHelperText-root {
+				left: 0;
+				top: auto;
+				bottom: -40px;
+				padding: 0.417em 1em !important;
+				width: auto;
+
+				&::before,
+				&::after {
+					right: auto;
+					top: auto;
+					left: 50%;
+					bottom: 97%;
+					margin-left: -5px;
+					@include transform(rotate(90deg));
+				}
+				&::before {
+					border-right: 8px solid $otherColor13;
+				}
+				&::after {
+					border-right: 8px solid $otherColor12;
+				}
+				svg {
+					margin-bottom: 0px;
 				}
 			}
 		}
