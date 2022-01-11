@@ -15,7 +15,7 @@ import {
 } from '@material-ui/core';
 import UserImage from '../../../images/my-user-bg.svg';
 import { useSnackbar } from 'notistack';
-import { getUserDetails, getUserName } from '../../../config/utils';
+import { getRandomBackgroundColor, getRandomColor, getUserDetails, getUserName } from '../../../config/utils';
 import '../../Admin/styles/users.scss';
 import { UnLockIconUser } from '../../../config/svg/Action';
 import { EditIcon, LockIcon, SortIcon } from '../../../config/svg/CommonSvg';
@@ -404,7 +404,33 @@ export const User: React.FC<any> = (props) => {
 										</Box>
 									</ListItem>
 									<ListItem className='user-col5'>
-										<Typography variant='subtitle1'>{user.organisationName}</Typography>
+										<Chip
+											className='user-team-chip'
+											style={{
+												backgroundColor: getRandomBackgroundColor(user?.backGroundColorCode),
+												color: getRandomColor(user?.colorCode),
+											}}
+											avatar={
+												user.organisationImagePath ? (
+													<Avatar
+														className='avatar-default'
+														alt={user.organisationName}
+														src={user.organisationImagePath}
+													/>
+												) : (
+													<Avatar
+														style={{
+															backgroundColor: getRandomBackgroundColor(user.backGroundColorCode),
+															color: getRandomColor(user.colorCode),
+														}}
+														src={user?.organisationImagePath}
+													>
+														{getUserName({ firstName: '', lastName: '', fullName: user.organisationName })}
+													</Avatar>
+												)
+											}
+											label={user.organisationName}
+										/>
 									</ListItem>
 									<ListItem className='user-col6'>
 										{/* <Typography variant='body2'>Oct 3, 2021</Typography>

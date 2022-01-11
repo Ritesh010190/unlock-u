@@ -110,6 +110,16 @@
 				&.user-col1{
 					justify-content: space-between;
 				}
+				&.user-col5{
+					.user-team-chip{
+						padding: 0;
+						.MuiAvatar-root{
+							width: 34px;
+							height: 24px;
+							margin-left: 0;
+						}
+					}
+				}
 				&.user-col7 {
 					button {
 						min-width: auto;
