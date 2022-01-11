@@ -37,6 +37,8 @@ import _ from 'lodash';
 import { AvatarGroup, Skeleton } from '@material-ui/lab';
 import DatePicker from '../../../Common/DatePicker';
 import { useSnackbar } from 'notistack';
+import { checkPermission } from '../../../../config/rolePermission';
+import { createOkrs } from '../../../Admin/AdminConstant';
 
 export const ObjectiveList: React.FC<any> = (props) => {
 	const {
@@ -871,6 +873,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									showEditLoader={showEditLoader}
 									currentUser={currentUser}
 									okrMasterData={okrMasterData}
+									isScoreLocked={listOkrResult.isScoreLocked}
 								/>
 								<Box onClick={handleUserClickOnCard}>
 									{(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
@@ -1207,6 +1210,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													okrMasterData={okrMasterData}
 													teamsOkr={props.teamsOkr}
 													showArchiveList={showArchiveList}
+													isScoreLocked={listOkrResult.isScoreLocked}
 												/>
 												{!isLocked &&
 													(kr.krStatusId === Enums.KR_STATUS_PENDING ? (
@@ -1404,6 +1408,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																teamsOkr={props.teamsOkr}
 																showArchiveList={showArchiveList}
 																newKr={true}
+																isScoreLocked={listOkrResult.isScoreLocked}
 															/>
 														</ListItem>
 													</Fragment>
@@ -1415,22 +1420,26 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									</Box>
 								</Box>
 							))}
-						<Box className='key-result-action'>
-							{!showArchiveList &&
-								!isLocked &&
-								!currentUser &&
-								!isCollaboratorOkr(okr) &&
-								checkCanAddKr(okr, null, true) && (
-									<Fragment>
-										<OKRButton
-											className='add-key-btn'
-											handleClick={(e: any) => addNewKeyResult(e, okr)}
-											icon={<AddIconSvg />}
-											text={'Add Key Result'}
-										/>
-									</Fragment>
-								)}
-						</Box>
+						{checkPermission(props.getPermissionResult?.employeePermissions, createOkrs) ? (
+							<Box className='key-result-action'>
+								{!showArchiveList &&
+									!isLocked &&
+									!currentUser &&
+									!isCollaboratorOkr(okr) &&
+									checkCanAddKr(okr, null, true) && (
+										<Fragment>
+											<OKRButton
+												className='add-key-btn'
+												handleClick={(e: any) => addNewKeyResult(e, okr)}
+												icon={<AddIconSvg />}
+												text={'Add Key Result'}
+											/>
+										</Fragment>
+									)}
+							</Box>
+						) : (
+							<></>
+						)}
 					</Collapse>
 					{okr.expand && (
 						<Box className='drafted-okr-actions' onClick={handleUserClickOnCard}>

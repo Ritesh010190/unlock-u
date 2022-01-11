@@ -10,6 +10,8 @@ const INITIAL_STATE = {
 	addOrgError: false,
 	addUpdateOrgStatus: '',
 	callApi: false,
+	allUsers: [],
+	fetchAllUsersSuccess: false,
 };
 
 export default function organizationReducer(state = INITIAL_STATE, action) {
@@ -62,6 +64,27 @@ export default function organizationReducer(state = INITIAL_STATE, action) {
 			return {
 				...state,
 				callApi: action.payload,
+			};
+		}
+		case actionTypes.FETCH_ALL_USERS_PENDING: {
+			return {
+				...state,
+				allUsers: [],
+				allUsersSuccess: false,
+			};
+		}
+		case actionTypes.FETCH_ALL_USERS_SUCCESS: {
+			return {
+				...state,
+				allUsers: action.payload.entity,
+				allUsersSuccess: true,
+			};
+		}
+		case actionTypes.FETCH_ALL_USERS_FAILED: {
+			return {
+				...state,
+				allUsers: action.error,
+				allUsersSuccess: false,
 			};
 		}
 		default:

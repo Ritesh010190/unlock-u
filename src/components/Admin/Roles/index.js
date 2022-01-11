@@ -113,7 +113,7 @@ export default function Organization(props) {
 		setFilteredList(updatedList);
 	};
 	useEffect(() => {
-		if (props.listRolesSuccess) {
+		if (props.listRolesSuccess === 'success') {
 			setFilteredList(props.listRolesResult);
 		}
 	}, [props.listRolesSuccess]);
@@ -157,7 +157,7 @@ export default function Organization(props) {
 					sortOrder={sortOrder}
 					{...props}
 				/>
-			) : props.listMasterDataSuccess && props.listRolesSuccess ? (
+			) : props.listMasterDataSuccess && props.listRolesSuccess === 'success' ? (
 				<div className='welcome-content'>
 					<div align='center'>
 						<AnimatedIcon className='' width='334' type='image/svg+xml' alt='RoleImage' imagePath={RoleImage} />

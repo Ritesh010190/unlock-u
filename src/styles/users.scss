@@ -1,6 +1,5 @@
 @import '../styles/globalVariable.scss';
-
-.users-wrapper {
+.admin-user-header {
 	.global-head-action {
 		justify-content: flex-end;
 	}
@@ -93,11 +92,31 @@
 		.sortable-label {
 			display: flex;
 			align-items: center;
+			cursor: pointer;
 			span {
 				padding-right: 4px;
 			}
 			svg {
-				margin-top: -3px;
+				margin-top: 0px;
+				@include transition-rotate;
+			}
+		}
+		&.asc {
+			svg {
+				-webkit-transform: rotate(0deg);
+				-moz-transform: rotate(0deg);
+				-o-transform: rotate(0deg);
+				-ms-transform: rotate(0deg);
+				transform: rotate(0deg);
+			}
+		}
+		&.desc {
+			svg {
+				-webkit-transform: rotate(-180deg);
+				-moz-transform: rotate(-180deg);
+				-o-transform: rotate(-180deg);
+				-ms-transform: rotate(-180deg);
+				transform: rotate(-180deg);
 			}
 		}
 	}
@@ -166,13 +185,13 @@
 		box-shadow: 0 0 12px 0 rgba(0, 0, 0, 0.05);
 		transform: translateY(-4px);
 	}
-	&.virtualAlignmentList{
+	&.virtualAlignmentList {
 		border-bottom: 1px solid $color2Light1;
-		&:hover{
+		&:hover {
 			@include box-shadow(none);
 			transform: none;
 		}
-		&:last-child{
+		&:last-child {
 			border-bottom: 0 none;
 		}
 	}
@@ -221,6 +240,7 @@
 			.users-fields {
 				@include flex;
 				justify-content: space-between;
+				font-family: $fontFamily;
 				.users-fields-col2 {
 					width: 47.5%;
 					&.deskphone {
@@ -237,6 +257,9 @@
 					border-bottom: 1px solid rgba(161, 171, 185, 0.5);
 					&:focus {
 						background-color: transparent;
+					}
+					em {
+						font-style: normal;
 					}
 				}
 			}
@@ -261,9 +284,15 @@
 	overflow: inherit !important;
 	.MuiInputBase-root {
 		border-bottom: 0px;
+		border: 0;
+
+		&.Mui-focused {
+			border: 0;
+			box-shadow: none;
+		}
 	}
 	.MuiTypography-body2 {
-		color: $color3;
+		color: $color3 !important;
 		font-size: $textSize3;
 		line-height: $lineHeightSmall;
 	}
@@ -328,16 +357,15 @@
 			margin-right: 1em;
 			border-right: 1px solid $color9;
 			line-height: 1;
-			strong{
+			strong {
 				font-weight: 700;
 			}
-			&:last-child{
+			&:last-child {
 				border-right: none;
 			}
 		}
 	}
 }
-
 
 /* Bulk user Upload  CSS*/
 .bulk-user-content {
@@ -485,3 +513,4 @@
 		margin-left: 1.5em;
 	}
 }
+

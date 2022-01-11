@@ -6,6 +6,8 @@ import { DollarIcon, EuroIcon, NumbersIcon, PercentageIcon, PoundIcon, RupeeIcon
 import CryptoJS from 'crypto-js'; //imports
 import { Enums } from './enums';
 import ReactGA from 'react-ga';
+import store from './../store/configureStore';
+
 export const userIdentity = () => {
 	const userDetailsString = getLocalStorageItem('userDetail');
 	if (userDetailsString) {
@@ -19,7 +21,9 @@ export const userIdentity = () => {
 			EmployeeCode: userDetail.employeeCode,
 			OrganisationId: userDetail.organisationId,
 			LastLoginDateTime: userDetail.lastLoginTime,
-			RolePermissions: userDetail.rolePermissions,
+			RolePermissions:
+				store.getState().rolesReducer.getPermissionResult &&
+				store.getState().rolesReducer.getPermissionResult.employeePermissions,
 		};
 		var stringifyJson = JSON.stringify(userModel);
 		var encryptData = getEncryptString(stringifyJson);
@@ -335,7 +339,7 @@ export const getCurrentUserDetails = () => {
 	return _.isEmpty(currentUsers) ? null : currentUsers;
 };
 
-export const isPermission = (moduleId, moduleName) => {
+/*export const isPermission = (moduleId, moduleName) => {
 	const userDetails = getUserDetails();
 	if (Boolean(userDetails)) {
 		const rolePermissions = userDetails.rolePermissions;
@@ -371,7 +375,7 @@ export const isModulePermission = (moduleId, moduleName, permissionName) => {
 		return false;
 	}
 };
-
+*/
 export function find(array, name) {
 	const result = array.filter(function search(a) {
 		let children;

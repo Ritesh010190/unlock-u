@@ -6,6 +6,15 @@ import {
 	ASSIGN_ROLES,
 	UPDATE_ROLES_STATUS,
 	UPDATE_ROLES_PERMISSION,
+	ADD_ROLES_PERMISSION,
+	ADMIN_ROLES_AND_PERMISSION,
+	GET_ROLES,
+	GET_PERMISSIONS,
+	EMPLOYEE_PERMISSION,
+	UPDATE_ROLE,
+	GET_ROLE,
+	UPDATE_ROLENAME,
+	UPDATE_PERMISSION,
 } from '../config/api-url';
 
 export const getRolesListApi = (data) => getRequest(`${LIST_ROLES}?${data}`, data);
@@ -14,3 +23,12 @@ export const editRolesAPI = (data) => putRequest(`${EDIT_ROLES}`, data);
 export const assignRolesAPI = (data) => postRequest(`${ASSIGN_ROLES}`, data);
 export const changeRoleStatusAPI = (data) => putRequest(`${UPDATE_ROLES_STATUS}?${data}`, data);
 export const changeRolePermissionAPI = (data) => putRequest(`${UPDATE_ROLES_PERMISSION}?${data}`, data);
+export const addRolesPermissionAPI = (data) => postRequest(`${ADD_ROLES_PERMISSION}`, data);
+export const getRolesAndPermissionAPI = (data) => getRequest(`${ADMIN_ROLES_AND_PERMISSION}`, data);
+export const getRolesAPI = (data) => getRequest(`${GET_ROLES}`, data);
+export const getAllPermissionAPI = (data) => getRequest(`${GET_PERMISSIONS}`, data);
+export const getEmployeePermissionAPI = (data) => getRequest(`${EMPLOYEE_PERMISSION}`, data);
+export const updateRoleAPI = (data) => putRequest(`${UPDATE_ROLE}`, data);
+export const getRoleByIdAPI = (data) => getRequest(`${GET_ROLE}/${data}`, data);
+export const updateRoleNameAPI = (data) => putRequest(`${UPDATE_ROLENAME}`, data);
+export const updatePermissionAPI = (data) => postRequest(`${UPDATE_PERMISSION}`, data);

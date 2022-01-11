@@ -49,6 +49,8 @@ import { CallOutTooltip } from '../../../OkrAction/CallOutTooltip';
 import { AssignContributors } from '../../../Common/assignment/AssignContributors';
 import { getLocalStorageItem } from '../../../../services/StorageService';
 import { calloutsDataForKeyResult, defaultCalloutProps } from '../../../../config/constant';
+import { checkPermission } from '../../../../config/rolePermission';
+import { assignOkr } from '../../../Admin/AdminConstant';
 
 export const KeyResultAttributes: React.FC<any> = (props) => {
 	const {
@@ -72,6 +74,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		goalDetail,
 		year,
 		activeOnboardingPanel,
+		getPermissionResult,
 	} = props;
 	const [metricData, setMetricData] = useState<any>([]);
 	const [openCalender, setOpenCalender] = useState<boolean>(false);
@@ -292,23 +295,23 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 						return item;
 				  })
 				: [];
-
 		if (data.metricId === 2) {
 			type === 1 ? setAnchorEl(event.currentTarget) : setAnchorEl(event);
 			setOpenMenu(anchorEl ? false : true);
 			const currencyList = Boolean(data) && data.metricDataMaster;
 			const selectedCurrencyDetails = currencyList && currencyList.length > 0 ? currencyList[0] : null;
-			setSelectedCurrency(selectedCurrencyDetails);
-			setIsNoUnitOrBoolean(selectedCurrencyDetails);
+			//setSelectedCurrency(selectedCurrencyDetails);
+			//setIsNoUnitOrBoolean(selectedCurrencyDetails);
 			setIsBoolean(null);
-			updateKeyAttrDetail('currencyId', selectedCurrencyDetails?.dataId);
+			//updateKeyAttrDetail('currencyId', selectedCurrencyDetails?.dataId);
 		} else {
 			setAnchorEl(null);
 			setOpenMenu(false);
+			setKeyAttribute({ ...keyAttribute, currencyId: 0 });
 		}
 		setMetricData(updatedData);
 		updateKeyAttrDetail('metricId', data.metricId);
-		setSelectedCurrency(null);
+		setSelectedCurrency(selectedCurrency || null);
 		if ([Enums.ONE, Enums.THREE].includes(data.metricId)) {
 			setIsNoUnitOrBoolean(data);
 			setIsBoolean(null);
@@ -475,6 +478,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	}, []);
 
 	const checkObjectiveIsPrivate = () => {
+		if (!checkPermission(getPermissionResult?.employeePermissions, assignOkr)) {
+			return true;
+		}
 		if (goalDetail.actionType === 'editKR' && goalDetail?.okr.isPrivate) {
 			return true;
 		}
@@ -497,7 +503,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				return true;
 			}
 		}
-		if (objectiveDetail?.isPrivate) {
+		if (objectiveDetail?.isPrivate === true) {
 			return true;
 		}
 		return false;
@@ -1118,6 +1124,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 													calloutsData={calloutsData}
 													updateCalloutPanel={props.updateCalloutPanel}
 													activeOnboardingPanel={activeOnboardingPanel}
+													getPermissionResult={getPermissionResult}
 												/>
 											) : (
 												<Box className='kr-assign-contributor assignee-data'>

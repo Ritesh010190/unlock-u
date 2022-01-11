@@ -19,7 +19,7 @@ export default function TermsOfUse() {
 				</Toolbar>
 			</AppBar>
 			<Box className='main-wrapper'>
-				<Box class='inner-wrapper'>
+				<Box className='inner-wrapper'>
 					<Typography variant='h2'>Terms Of Use</Typography>
 					<Typography variant='h3'>Agreement to Terms</Typography>
 					<Typography>

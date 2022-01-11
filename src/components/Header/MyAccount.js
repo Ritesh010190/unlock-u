@@ -1,5 +1,4 @@
 import React, { useState, useRef } from 'react';
-import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
 	Avatar,
@@ -14,24 +13,13 @@ import {
 	Link as MaterialLink,
 } from '@material-ui/core';
 import Profile from '../Profile';
-import { LogoutIcon, SwitchToAdmin } from '../../config/svg/ProfileSvg';
+import { LogoutIcon } from '../../config/svg/ProfileSvg';
 import { clearLocalStorage, getLocalStorageItem } from '../../services/StorageService';
-import { getUserName, isModulePermission } from '../../config/utils';
-import { LOGOUT_INITIATOR_URL } from '../../config/app-url';
+import { getUserName } from '../../config/utils';
 import PersonalFeedbackMenu from '../PersonalFeedback';
 import { PersonalFeedbackIcon } from '../../config/svg/PersonalFeedbackSvg';
 import { ProfileIcon } from '../../config/svg/CommonSvg';
-import { useMsal, useIsAuthenticated } from '@azure/msal-react';
 import { AZURE_LOGOUTURI } from '../../config/constant';
-
-import {
-	PublicClientApplication,
-	AuthenticationResult,
-	AccountInfo,
-	EndSessionRequest,
-	RedirectRequest,
-	PopupRequest,
-} from '@azure/msal-browser';
 
 export default function MyAccount(props) {
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
@@ -58,19 +46,7 @@ export default function MyAccount(props) {
 		setShowPersonalFeedback('view');
 	};
 
-	const { instance } = useMsal();
 	const logoutUser = () => {
-		// const accounts = JSON.parse(getLocalStorageItem('msalAccounts'));
-		// if (accounts) {
-		// 	instance.logoutRedirect({
-		// 		account: accounts,
-		// 		postLogoutRedirectUri: LOGOUT_INITIATOR_URL,
-		// 	});
-		// } else {
-		// 	instance.logoutRedirect({
-		// 		postLogoutRedirectUri: LOGOUT_INITIATOR_URL,
-		// 	});
-		// }
 		props.logoutAction();
 		clearLocalStorage();
 		sessionStorage.clear();
@@ -108,32 +84,13 @@ export default function MyAccount(props) {
 						<Paper className=''>
 							<ClickAwayListener onClickAway={handleClose}>
 								<MenuList id='menu-list-grow'>
-									{isModulePermission(6, 'Profile', 'Edit Profile') && (
-										<MenuItem className='profile-btn' onClick={handleClose}>
-											<MaterialLink underline='none' to={'#'} onClick={() => setProfileOpen(true)}>
-												<ProfileIcon />
-												<Typography>{t('profile')}</Typography>
-											</MaterialLink>
-										</MenuItem>
-									)}
-									{userDetail &&
-										userDetail.loggedInAs &&
-										userDetail.loggedInAs === 'Admin' &&
-										(getLocalStorageItem('LoginAs') === 'admin' ? (
-											<MenuItem className='user-btn' onClick={handleClose}>
-												<Link to={'#'} onClick={(e) => props.switchUser(e, 'user')}>
-													<SwitchToAdmin />
-													<Typography>{t('switchUser')}</Typography>
-												</Link>
-											</MenuItem>
-										) : (
-											<MenuItem className='admin-btn' onClick={handleClose}>
-												<Link to={'#'} onClick={(e) => props.switchUser(e, 'admin')}>
-													<SwitchToAdmin />
-													<Typography>{t('switchAdmin')}</Typography>
-												</Link>
-											</MenuItem>
-										))}
+									<MenuItem className='profile-btn' onClick={handleClose}>
+										<MaterialLink underline='none' to={'#'} onClick={() => setProfileOpen(true)}>
+											<ProfileIcon />
+											<Typography>{t('profile')}</Typography>
+										</MaterialLink>
+									</MenuItem>
+
 									{getLocalStorageItem('LoginAs') === 'user' && (
 										<MenuItem className='logout-btn pfeedback-btn' onClick={openPersonalFeedback}>
 											<PersonalFeedbackIcon />

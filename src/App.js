@@ -4,13 +4,13 @@ import { useTranslation } from 'react-i18next';
 import { ThemeProvider, createMuiTheme } from '@material-ui/core/styles';
 import AppRoutes from './config/routes';
 import ResponsiveImg from '../src/images/responsive-img.svg';
-import './styles/base.scss';
 import './styles/syncfusion.css';
 import { PublicClientApplication } from '@azure/msal-browser';
 import { MsalProvider } from '@azure/msal-react';
 import { msalConfig } from './config/azureAuthConfig';
-import ReactGA from 'react-ga';
 import { GAinitialize, GApageView } from './config/utils';
+import './styles/base.scss';
+import ReactGA from 'react-ga';
 /**
  * Initialize a PublicClientApplication instance which is provided to the MsalProvider component
  * We recommend initializing this outside of your root component to ensure it is not re-initialized on re-renders

@@ -6,6 +6,15 @@ import {
 	assignRolesAPI,
 	changeRoleStatusAPI,
 	changeRolePermissionAPI,
+	addRolesPermissionAPI,
+	getRolesAndPermissionAPI,
+	getRolesAPI,
+	getAllPermissionAPI,
+	getEmployeePermissionAPI,
+	updateRoleAPI,
+	getRoleByIdAPI,
+	updateRoleNameAPI,
+	updatePermissionAPI,
 } from '../services/RolesService';
 import { showLoader } from './common';
 
@@ -142,5 +151,213 @@ export const changeRolePermission = (data) => {
 };
 
 export const updateStatus = () => ({
-	type: actionTypes.UPDATE_STATUS,
+	type: actionTypes.UPDATE_ROLE_STATUS,
 });
+
+/** action for add role and permission */
+
+export const addRolePermission = (data) => {
+	return () => {
+		return addRolesPermissionAPI(data);
+	};
+};
+
+/** action for add role and permission */
+const fetchRolePending = () => ({
+	type: actionTypes.FETCH_ROLES_PENDING,
+});
+const fetchRoleCompleted = (payload) => ({
+	type: actionTypes.FETCH_ROLES_SUCCESS,
+	payload,
+});
+const fetchRoleFailed = (error) => ({
+	type: actionTypes.FETCH_ROLES_FAILED,
+	error,
+});
+export const getRoles = (data) => {
+	return (dispatch) => {
+		dispatch(fetchRolePending());
+		return getRolesAPI(data)
+			.then((response) => {
+				dispatch(fetchRoleCompleted(response.data));
+			})
+			.catch((error) => {
+				dispatch(fetchRoleFailed(error));
+			});
+	};
+};
+export const getRolesAndPermission = (data) => {
+	return () => {
+		return getRolesAndPermissionAPI(data);
+	};
+};
+
+export const getRoleListing = (data) => {
+	return () => {
+		return getRolesAPI(data);
+	};
+};
+
+/** Get permissions */
+
+const getPermissionsPending = () => ({
+	type: actionTypes.GET_PERMISSIONS_PENDING,
+});
+const getPermissionsCompleted = (payload) => ({
+	type: actionTypes.GET_PERMISSIONS_SUCCESS,
+	payload,
+});
+const getPermissionsFailed = (error) => ({
+	type: actionTypes.GET_PERMISSIONS_FAILED,
+	error,
+});
+
+export const getPermissions = (data) => {
+	return (dispatch) => {
+		dispatch(getPermissionsPending());
+		return getAllPermissionAPI(data)
+			.then((response) => {
+				if (response.data.status === 200) {
+					dispatch(getPermissionsCompleted(response.data));
+				} else {
+					dispatch(getPermissionsFailed(response.data));
+				}
+			})
+			.catch((err) => {
+				dispatch(getPermissionsFailed(err));
+			});
+	};
+};
+
+const getPermissionPending = () => ({
+	type: actionTypes.GET_PERMISSION_PENDING,
+});
+const getPermissionCompleted = (payload) => ({
+	type: actionTypes.GET_PERMISSION_SUCCESS,
+	payload,
+});
+const getPermissionFailed = (error) => ({
+	type: actionTypes.GET_PERMISSION_FAILED,
+	error,
+});
+
+export const getEmployeePermission = (data) => {
+	return (dispatch) => {
+		dispatch(getPermissionPending());
+		return getEmployeePermissionAPI(data)
+			.then((response) => {
+				dispatch(getPermissionCompleted(response.data));
+			})
+			.catch((error) => {
+				dispatch(getPermissionFailed(error));
+			});
+	};
+};
+
+/** Get Role by ID */
+
+const getRolePending = () => ({
+	type: actionTypes.GET_ROLE_PENDING,
+});
+const getRoleCompleted = (payload) => ({
+	type: actionTypes.GET_ROLE_SUCCESS,
+	payload,
+});
+const getRoleFailed = (error) => ({
+	type: actionTypes.GET_ROLE_FAILED,
+	error,
+});
+
+export const resetRole = () => ({
+	type: actionTypes.RESET_CURRENT_ROLE,
+});
+
+export const getRole = (data) => {
+	return (dispatch) => {
+		dispatch(getRolePending());
+		return getRoleByIdAPI(data)
+			.then((response) => {
+				if (response.data.status === 200) {
+					dispatch(getRoleCompleted(response.data));
+				} else {
+					dispatch(getRoleFailed(response.data));
+				}
+			})
+			.catch((err) => {
+				dispatch(getRoleFailed(err));
+			});
+	};
+};
+
+/** Update role */
+
+const updateRolePending = () => ({
+	type: actionTypes.UPDATE_ROLE_PENDING,
+});
+const updateRoleCompleted = (payload) => ({
+	type: actionTypes.UPDATE_ROLE_SUCCESS,
+	payload,
+});
+const updateRoleFailed = (error) => ({
+	type: actionTypes.UPDATE_ROLE_FAILED,
+	error,
+});
+
+export const resetRoleStatus = (data) => ({
+	type: actionTypes.UPDATE_ROLE_RESET,
+	data,
+});
+
+export const updateRole = (data) => {
+	return (dispatch) => {
+		dispatch(updateRolePending());
+		return updateRoleAPI(data)
+			.then((response) => {
+				if (response.data.status === 200) {
+					dispatch(updateRoleCompleted(response.data));
+				} else {
+					dispatch(updateRoleFailed(response.data));
+				}
+			})
+			.catch((err) => {
+				dispatch(updateRoleFailed(err));
+			});
+	};
+};
+
+/** Update Role Name */
+
+const updateRoleNamePending = () => ({
+	type: actionTypes.UPDATE_ROLENAME_PENDING,
+});
+const updateRoleNameCompleted = (payload) => ({
+	type: actionTypes.UPDATE_ROLENAME_SUCCESS,
+	payload,
+});
+const updateRoleNameFailed = (error) => ({
+	type: actionTypes.UPDATE_ROLENAME_FAILED,
+	error,
+});
+
+export const updateRoleName = (data) => {
+	return (dispatch) => {
+		dispatch(updateRoleNamePending());
+		return updateRoleNameAPI(data)
+			.then((response) => {
+				if (response.data.status === 200) {
+					dispatch(updateRoleNameCompleted(response.data));
+				} else {
+					dispatch(updateRoleNameFailed(response.data));
+				}
+			})
+			.catch((err) => {
+				dispatch(updateRoleNameFailed(err));
+			});
+	};
+};
+
+export const updatePermission = (data) => {
+	return () => {
+		return updatePermissionAPI(data);
+	};
+};

@@ -1,0 +1,144 @@
+import { Avatar, Box, Chip, InputAdornment, List, ListItem, TextField, Tooltip, Typography } from '@material-ui/core';
+import React, { Fragment } from 'react';
+import { Enums } from '../../../config/enums';
+import { getUserName } from '../../../config/utils';
+import { OKRButton } from '../../Common/OKRButton';
+import { NoRecord } from '../CommonComponent/NoRecord';
+import '../styles/manageUserDrawer.scss';
+import { AddIconSvg, CrossIcon, SortingIcon, SearchIcon } from '../svg/CommonSvgIcon';
+
+export const ManageUserDrawerForm: React.FC<any> = (props) => {
+	const {
+		searchUser,
+		searchEmployeeText,
+		handleAssignModal,
+		assignedUser,
+		handleDeleteUser,
+		handleSortManageUsers,
+		roleData,
+	} = props;
+	const { t } = props;
+	return (
+		<Box className='manage-user-drawer'>
+			<Box className='drawer-input-field add-user-field'>
+				<OKRButton className='add-btn2' handleClick={handleAssignModal} icon={<AddIconSvg />} color='primary' />
+				<Typography variant='subtitle1'>
+					<em>{t('addUserLabel')}</em>
+				</Typography>
+			</Box>
+			<Fragment>
+				<Box className='drawer-input-field drawer-user-search-field'>
+					<TextField
+						className='user-search-field'
+						placeholder={'Search User'}
+						fullWidth
+						onChange={searchUser}
+						value={searchEmployeeText}
+						InputProps={{
+							startAdornment: (
+								<InputAdornment position='start'>
+									<SearchIcon />
+								</InputAdornment>
+							),
+						}}
+					/>
+				</Box>
+				{assignedUser.length > 0 ? (
+					<Box className='users-listing users-listing-three-col'>
+						<Box className='userCount'>
+							<Typography variant='subtitle2'>{`(${assignedUser.length} ${t('users')})`}</Typography>
+						</Box>
+
+						<Fragment>
+							<Box className='users-list-head'>
+								<List component='ul' disablePadding>
+									<ListItem className='user-col1'>
+										<Typography variant='subtitle2' className={'sortTitle'}>
+											<span
+												className={`sortable-label ${props.sortOrder === 'asc' ? 'desc' : ''}`}
+												onClick={handleSortManageUsers}
+											>
+												<span className='txt-wrap'>
+													{t('nameLabel')} <SortingIcon />
+												</span>
+											</span>
+										</Typography>
+									</ListItem>
+									<ListItem className='user-col2'>
+										<Typography variant='subtitle2' className={'sortTitle'}>
+											<span className={`sortable-label `}>
+												<span className='txt-wrap'>{t('emailLabel')}</span>
+											</span>
+										</Typography>
+									</ListItem>
+									<ListItem className='user-col3'>
+										<Typography variant='subtitle2' className={'sortTitle'}>
+											<span className={`sortable-label `}>
+												<span className='txt-wrap'>{t('roleLabel')}</span>
+											</span>
+										</Typography>
+									</ListItem>
+									<ListItem className='user-col4'></ListItem>
+								</List>
+							</Box>
+							<Box className='users-list-content'>
+								{assignedUser.map((item: any, index: number) => (
+									<Fragment>
+										{!item.isRemoved && (
+											<Box className='users-list-row' key={`selectedUser${item.employeeId}`}>
+												<List component='ul' disablePadding>
+													<ListItem className='user-col1'>
+														<Avatar
+															className='avatar-default'
+															key={`user-icon-${item.employeeId}`}
+															src={item.imagePath || ''}
+														>
+															{getUserName({
+																firstName: item.firstName || '',
+																lastName: item.lastName || '',
+																fullName: item.label || '',
+															})}
+														</Avatar>
+														<Box className='user-info'>
+															<Typography variant='h4'>
+																{item.firstName} {item.lastName}
+															</Typography>
+															<Typography variant='subtitle2'>{item.designation}</Typography>
+														</Box>
+													</ListItem>
+													<ListItem className='user-col2'>
+														<Typography variant='h4'>{item?.emailId}</Typography>
+													</ListItem>
+													<ListItem className='user-col3'>
+														<Box className='chip-group'>
+															<Chip className='chip' label={roleData?.roleName} />
+														</Box>
+													</ListItem>
+													<ListItem className='user-col4'>
+														<Tooltip
+															arrow
+															title={roleData.roleId === Enums.USER_ROLE_ID ? t('disabledRemovePermission') : ''}
+														>
+															<OKRButton
+																handleClick={(e) => handleDeleteUser(e, index)}
+																icon={<CrossIcon />}
+																disabled={roleData.roleId === Enums.USER_ROLE_ID}
+																className={'btn-cross'}
+															/>
+														</Tooltip>
+													</ListItem>
+												</List>
+											</Box>
+										)}
+									</Fragment>
+								))}
+							</Box>
+						</Fragment>
+					</Box>
+				) : (
+					<NoRecord />
+				)}
+			</Fragment>
+		</Box>
+	);
+};

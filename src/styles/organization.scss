@@ -2,6 +2,7 @@
 .organization-wrapper {
 	max-height: 105vh;
 	overflow: hidden;
+	margin-top: -1em;
 	.welcome-content {
 		svg,
 		object {
@@ -9,16 +10,21 @@
 		}
 	}
 	.navbar {
-		padding-bottom: 1em;
+		padding-bottom: 1em !important;
+		padding-top: 1em !important;
 		.global-header {
 			min-height: auto;
 			align-items: center;
 		}
 	}
 	.global-header-info {
+		position: relative;
 		justify-content: flex-end;
 		.fit-screen-action {
-			margin: 0px;
+			margin: 0px -36px 0 0;
+			position: absolute;
+			right: 60px;
+			top: -55px;
 		}
 	}
 }

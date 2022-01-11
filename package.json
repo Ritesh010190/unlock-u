@@ -1,6 +1,6 @@
 {
 	"name": "okr-portal",
-	"version": "2.9.10",
+	"version": "2.9.11",
 	"private": true,
 	"devDependencies": {
 		"@azure/msal-browser": "^2.14.2",
@@ -50,6 +50,8 @@
 		"@syncfusion/ej2-react-buttons": "^19.1.54",
 		"@syncfusion/ej2-react-diagrams": "^19.1.54",
 		"@syncfusion/ej2-react-navigations": "^19.1.54",
+		"@syncfusion/ej2-react-richtexteditor": "^19.1.54",
+		"@syncfusion/ej2-react-popups": "^19.1.54",
 		"@types/enzyme": "^3.10.8",
 		"@types/node": "^14.14.20",
 		"@types/react": "^17.0.0",
@@ -107,7 +109,7 @@
 		"react-router-dom": "^5.2.0",
 		"react-rte": "^0.16.3",
 		"react-scripts": "^3.4.4",
-		"react-select": "^3.1.0",
+		"react-select": "^5.2.1",
 		"react-slick": "^0.28.1",
 		"react-sticky": "^6.0.3",
 		"react-to-pdf": "0.0.11",
@@ -121,7 +123,7 @@
 		"uuid": "^7.0.2"
 	},
 	"scripts": {
-		"start": "react-scripts start",
+		"start": "set HTTPS=true&&react-scripts start",
 		"build": "react-scripts --max_old_space_size=4096 build",
 		"build:dev": "env-cmd -f ./.env.dev npm run-script build",
 		"build:qa": "env-cmd -f ./.env.qa npm run-script build",

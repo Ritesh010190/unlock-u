@@ -33,6 +33,8 @@ import { DirectReportCard } from '../DirectReportCard';
 import { HOME } from '../../../../config/app-url';
 import { AlignmentMapFilter } from '../../../AlignmentMap/AlignmentMapFilter';
 import { BecomeContributor } from '../../../Common/assignment/BecomeContributor';
+import { checkPermission } from '../../../../config/rolePermission';
+import { createOkrs } from '../../../Admin/AdminConstant';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -74,6 +76,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		currentRoute,
 		tabZeroOnTeamCreateObjecive,
 		setTabZeroOnTeamCreateObjecive,
+		getPermissionResult,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const contributorObject = {
@@ -798,8 +801,10 @@ export const OkrListing: React.FC<any> = (props) => {
 		year: number,
 		okr?: any
 	) => {
+		const selectedYear = getLocalStorageItem('year') || year;
+		const cycleId = getLocalStorageItem('cycleId') || currentCycleId;
 		setShowEditLoader({ status: 'pending', id: goalKeyId });
-		const data = { goalKeyId: goalKeyId, currentValue: value, year: year };
+		const data = { goalKeyId: goalKeyId, currentValue: value, year: selectedYear };
 		const resp = await props.updateKrProgressValue(data);
 		if (resp && resp.data.status === Enums.STATUS_SUCCESS) {
 			// if (okr?.expand) {
@@ -887,7 +892,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			props.filterMyOkr(updatedList);
 			setShowEditLoader({ status: '', id: 0 });
 
-			const data = `empId=${userDetail.employeeId}&cycle=${currentCycleId}&year=${year}`;
+			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			props.getDashboardProgress(data, true);
 			props.getDeltaScore(data, false);
 		} else {
@@ -1734,7 +1739,7 @@ export const OkrListing: React.FC<any> = (props) => {
 					// fetchOkr();
 
 					// get objetiveId of kr which is being deleted
-					let okr = myGoalList
+					let cokr = myGoalList
 						.map((okr: any) => {
 							return {
 								...okr,
@@ -1745,7 +1750,7 @@ export const OkrListing: React.FC<any> = (props) => {
 
 					// createing object for okr / kr to extract new scores from
 					let okrObj: any = {};
-					const qstring = `goalObjectiveId=${okr[0].goalObjectiveId}&goalType=1`;
+					const qstring = `goalObjectiveId=${cokr[0].goalObjectiveId}&goalType=1`;
 					props.getObjectiveDetails(qstring).then((res: any) => {
 						if (res.data.entity) {
 							okrObj[res.data.entity.goalObjectiveId] = {
@@ -1761,25 +1766,31 @@ export const OkrListing: React.FC<any> = (props) => {
 							// console.log('___final__', okrObj);
 							// update new score in existing data and rerender
 							let updatedOkr = myGoalList.map((okr: any) => {
-								return {
-									...okr,
-									score: okrObj[okr.goalObjectiveId]?.score || okr.score,
-									progress: okrObj[okr.goalObjectiveId]?.progress || okr.progress,
-									myGoalsDetails: okr.myGoalsDetails.filter((kr: any) => {
-										if (okrObj[okr.goalObjectiveId] && okrObj[okr.goalObjectiveId].krData[kr.goalKeyId]) {
-											return {
-												...kr,
-												score: okrObj[okr.goalObjectiveId].krData[kr.goalKeyId]?.score,
-												progress: okrObj[okr.goalObjectiveId].krData[kr.goalKeyId]?.score,
-											};
-										}
-									}),
-								};
+								if (okrObj[okr.goalObjectiveId]) {
+									return {
+										...okr,
+										score: okrObj[okr.goalObjectiveId]?.score || okr.score,
+										progress: okrObj[okr.goalObjectiveId]?.progress || okr.progress,
+										myGoalsDetails: okr.myGoalsDetails.filter((kr: any) => {
+											if (okrObj[okr.goalObjectiveId] && okrObj[okr.goalObjectiveId].krData[kr.goalKeyId]) {
+												return {
+													...kr,
+													score: okrObj[okr.goalObjectiveId].krData[kr.goalKeyId]?.score,
+													progress: okrObj[okr.goalObjectiveId].krData[kr.goalKeyId]?.score,
+												};
+											}
+										}),
+									};
+								} else {
+									return {
+										...okr,
+									};
+								}
 							});
 							setMyGoalList(updatedOkr);
 						} else {
 							// case : when there is only single kr to delete
-							let updatedOkr = myGoalList.filter((okrData: any) => okrData.goalObjectiveId !== okr[0].goalObjectiveId);
+							let updatedOkr = myGoalList.filter((okrData: any) => okrData.goalObjectiveId !== cokr[0].goalObjectiveId);
 							setMyGoalList(updatedOkr);
 						}
 						const data = `empId=${userDetail.employeeId}&cycle=${currentCycleId}&year=${currentYear}`;
@@ -2162,7 +2173,11 @@ export const OkrListing: React.FC<any> = (props) => {
 						)}
 
 						<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
-						<CreateAlignOkr {...props} showAddGoalForm={showAddGoalFormAndUpdateList} panelOpenFrom={HOME} />
+						{checkPermission(getPermissionResult.employeePermissions, createOkrs) ? (
+							<CreateAlignOkr {...props} showAddGoalForm={showAddGoalFormAndUpdateList} panelOpenFrom={HOME} />
+						) : (
+							<></>
+						)}
 					</Box>
 				</Fragment>
 			</Box>

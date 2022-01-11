@@ -27,6 +27,8 @@ import DatePicker from '../../Common/DatePicker';
 import { useSnackbar } from 'notistack';
 import KrResultItemCard from './KrResultItemCard';
 import UltraCompactObjectiveCard from './UltraCompactObjectiveCard';
+import { checkPermission } from '../../../config/rolePermission';
+import { editOkrs } from '../../Admin/AdminConstant';
 
 export interface RelaxedCardProps {}
 
@@ -312,7 +314,6 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 				goalDetail: {},
 				showAttributeDrawer: true,
 			};
-			setObjectiveDetail({ ...objectiveDetail, owner: okrData.owner });
 			setGoalsAttribute(okrData);
 			setOpenObjectAttribute(true);
 			setdataUpdated(obj);
@@ -552,11 +553,14 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 												(!okr.teamId && userDetail.employeeId === okr.employeeId)) &&
 											okr.okrViewKeyResults &&
 											okr.isMyOkr &&
-											okr.okrViewKeyResults.find((item: any) => item.krStatusId === 0 || item.krStatusId === 2) && (
+											okr.okrViewKeyResults.find((item: any) => item.krStatusId === 0 || item.krStatusId === 2) &&
+											(checkPermission(props.getPermissionResult?.employeePermissions, editOkrs) ? (
 												<Box className='okr-field-actions' onClick={() => openSettingsDrawer(okr)}>
 													<OKRButton className='settings-btn' icon={<SettingsIcon />} title={t('attributesLabel')} />
 												</Box>
-											)}
+											) : (
+												<></>
+											))}
 									</Box>
 								</Box>
 								<Box className='alignedRow'>

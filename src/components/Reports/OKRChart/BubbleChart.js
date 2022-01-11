@@ -235,9 +235,9 @@ const BubbleChart = ({
 							textOutline: 0,
 						},
 						formatter: function () {
-							return `<div class='bubble-wrapper bubble-wrapper-firstlvl'>
-							<p class="bubble-label-1">${this.point.y ? this.point.y : 0} ${t('percentage')}</p>
-							<p class="bubble-label-2"><span>${this.point.z ? this.point.z : 0}</span></p>
+							return `<div className='bubble-wrapper bubble-wrapper-firstlvl'>
+							<p className="bubble-label-1">${this.point.y ? this.point.y : 0} ${t('percentage')}</p>
+							<p className="bubble-label-2"><span>${this.point.z ? this.point.z : 0}</span></p>
 							<div/>`;
 						},
 					},
@@ -333,13 +333,13 @@ const BubbleChart = ({
 										if (secContributor[i].imagePath) {
 											img =
 												img +
-												`<li><div class='avatar-chart'><img src=${
+												`<li><div className='avatar-chart'><img src=${
 													secContributor[i].imagePath
 												}/></div><div>${getFullName(secContributor[i])}</div></li>`;
 										} else {
 											img =
 												img +
-												`<li><div class='avatar-chart'>${getUserName(secContributor[i])}</div><div>${getFullName(
+												`<li><div className='avatar-chart'>${getUserName(secContributor[i])}</div><div>${getFullName(
 													secContributor[i]
 												)}</div></li>`;
 										}
@@ -347,11 +347,11 @@ const BubbleChart = ({
 								}
 							}
 							img = img
-								? `<div class="contributor-details" id="custom-scroll"><div class="contributor-child"><ul>${img}</ul></div></div></div>`
+								? `<div className="contributor-details" id="custom-scroll"><div className="contributor-child"><ul>${img}</ul></div></div></div>`
 								: '';
-							return `<div class="bubble-wrapper">
-							<p class="bubble-label-1">${this.point.y}${t('percentage')}</p>
-							<p class="bubble-label-2">${this.point.contributorsName}</p>
+							return `<div className="bubble-wrapper">
+							<p className="bubble-label-1">${this.point.y}${t('percentage')}</p>
+							<p className="bubble-label-2">${this.point.contributorsName}</p>
 							${img}`;
 						},
 					},

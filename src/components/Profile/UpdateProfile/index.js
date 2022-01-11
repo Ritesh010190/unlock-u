@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { TextField, Typography, Button, Avatar, Chip, InputAdornment, InputLabel } from '@material-ui/core';
 import { DeskPhone, TwitterIcon, SkypeIcon, LinkedInIcon } from '../../../config/svg/GlobalSvg';
 import { CameraIcon } from '../../../config/svg/CommonSvg';
-import { getUserName, isModulePermission } from '../../../config/utils';
+import { getUserName } from '../../../config/utils';
 import { useSnackbar } from 'notistack';
 
 import 'react-phone-number-input/style.css';
@@ -180,12 +180,10 @@ export default function UpdateProfile(props) {
 					<Typography className='title' variant='h3'>
 						{t('contactDetails')}
 					</Typography>
-					{isModulePermission(6, 'Profile', 'Edit Profile') && (
-						<div onClick={() => changeReadOnlyMode(false)} className='edit-details-wrapper'>
-							<EditIcon />
-							<span className='underlined-text'>{t('editDetails')}</span>
-						</div>
-					)}
+					<div onClick={() => changeReadOnlyMode(false)} className='edit-details-wrapper'>
+						<EditIcon />
+						<span className='underlined-text'>{t('editDetails')}</span>
+					</div>
 				</div>
 				<div className='users-fields profile-contact-details'>
 					<div className='users-fields-col2'>
@@ -266,16 +264,15 @@ export default function UpdateProfile(props) {
 						onChange={(e) => handleChange(e, 'linkedInUrl')}
 					/>
 				</div>
-				{isModulePermission(6, 'Profile', 'Edit Profile') && (
-					<div className='okr-form-action'>
-						<Button className='cancel-btn btn2' color='primary' onClick={handleDrawerConfirmation}>
-							{t('cancelBtn')}
-						</Button>
-						<Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 2)}>
-							{t('saveAndExitBtn')}
-						</Button>
-					</div>
-				)}
+
+				<div className='okr-form-action'>
+					<Button className='cancel-btn btn2' color='primary' onClick={handleDrawerConfirmation}>
+						{t('cancelBtn')}
+					</Button>
+					<Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 2)}>
+						{t('saveAndExitBtn')}
+					</Button>
+				</div>
 			</form>
 		</Fragment>
 	);

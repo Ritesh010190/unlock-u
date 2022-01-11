@@ -347,7 +347,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			ownerImagePath: loggedInUserDetail.imagePath,
 			ownerEmployeeCode: loggedInUserDetail.employeeCode,
 		});
-		await setSelectedTeams([]);
+		setSelectedTeams([]);
 	};
 
 	useEffect(() => {
@@ -624,7 +624,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	}, [isNewOkr]);
 
 	const onHandleAssignmentTypeClick = (event: any, item: any) => {
-		console.log(goalsAttribute.goalTypeId, item.goalTypeId);
 		if (
 			isReset === false &&
 			goalsAttribute.goalTypeId !== 0 &&
@@ -765,15 +764,17 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		setApiCalled(true);
 		// let isCoach = goalsAttribute.isCoach ? goalsAttribute.isCoach : false;
 		const apiRes = await props.getUserTeamsData(
-			'?goalType=1&empId=' + loggedInUserDetail?.employeeId + '&isCoach=' + isCoachAccess
+			'?goalType=1&empId=' + loggedInUserDetail?.employeeId + '&isCoach=' + Boolean(isCoachAccess)
 		);
 		setTreeNodesData(null);
 		setApiCalled(false);
 		if (apiRes && apiRes.status === Enums.STATUS_SUCCESS) {
 			setTeamsLoading(false);
 			const filteredDataset = apiRes?.data?.entityList;
-			const otherTeams = filteredDataset.length ? filteredDataset.filter((item: any) => !item.isMyTeam) : [];
-			const myTeams = filteredDataset.length ? filteredDataset.filter((item: any) => item.isMyTeam) : [];
+			const otherTeams =
+				filteredDataset && filteredDataset.length ? filteredDataset.filter((item: any) => !item.isMyTeam) : [];
+			const myTeams =
+				filteredDataset && filteredDataset.length ? filteredDataset.filter((item: any) => item.isMyTeam) : [];
 			setTeamDetails(filteredDataset || []);
 			prepareTeamData(filteredDataset || []);
 			setOtherTeams(otherTeams);
@@ -975,7 +976,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			if (modalProps.callReset === true) {
 				await resetCon();
 			}
-			await setSelectedTeams(modalProps.data);
+			setSelectedTeams(modalProps.data);
 		} else if (modalProps.type === 'coach') {
 			if (goalsAttribute.goalObjectiveId) {
 				const apiRes = await props.resetObjective(
@@ -1007,7 +1008,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				ownerImagePath: loggedInUserDetail.imagePath,
 				ownerEmployeeCode: loggedInUserDetail.employeeCode,
 			});
-			await setSelectedTeams([]);
+			setSelectedTeams([]);
 		} else {
 			setIsSaveDisabled(false);
 			if (modalProps.data) {
@@ -1021,7 +1022,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							2
 					);
 				}
-				await setCurrentGoalId(2);
+				setCurrentGoalId(2);
 				objectiveDetail.teamOkrRequests = [];
 				objectiveDetail.teamId = 0;
 				objectiveDetail.teamName = '';
@@ -1046,7 +1047,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					await resetCon();
 				}
 				setShowChips(false);
-				await setSelectedTeams([]);
+				setSelectedTeams([]);
 			} else {
 				if (goalsAttribute.goalObjectiveId) {
 					const apiRes = await props.resetObjective(
@@ -1305,80 +1306,81 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								)}
 							</Box>
 						)}
-						{nature !== 0 && (
+						{nature !== 0 || loggedInUserDetail.isTeamLeader || isCoachAccess ? (
 							<Box className='assignment-type-div'>
 								{/* Creation flow and if its user okr */}
 								{(loggedInUserDetail.isTeamLeader || isCoachAccess) &&
-									(isNewOkr ||
-										goalsAttribute.goalStatusId === 1 ||
-										goalsAttribute.owner === loggedInUserDetail.employeeId ||
-										goalsAttribute.isCoach) &&
-									(!goalsAttribute.importedId || goalsAttribute.importedId === Enums.ZERO) && (
-										<Box>
-											{
-												/*!objectiveDetail.isPrivate && (*/
-												<Box className='okr-assign-btn-grp kr-assign-contributor-attr'>
-													<Box className='kr-field-row assigned-btn'>
-														<FormLabel component='legend' ref={inputRefOkrGoalType}>
-															{t('ObjectiveFor')}
-														</FormLabel>
-														{goalTypes && goalTypes.length ? (
-															<Fragment>
-																<ButtonGroup
-																	className='kr-btn-group'
-																	disableElevation
-																	variant='contained'
-																	color='primary'
-																>
-																	{goalTypes.map((item: any) => (
-																		<OKRButton
-																			className={`teams-btn assign-${item?.name?.toLowerCase()} ${
-																				item.goalTypeId === currentGoalId ? 'active' : ''
-																			}`}
-																			handleClick={(event: any) => {
-																				onHandleAssignmentTypeClick(event, item);
-																			}}
-																			text={item.name}
-																			id={item.goalTypeId === Enums.ONE ? 'teamBtn' : 'individualBtn'}
-																			icon={item.goalTypeId === Enums.ONE ? <TeamIcon /> : <IndividualIcon />}
-																			title={
-																				!getLocalStorageItem('showCallouts') || anchorElCallouts === null
-																					? item.goalTypeId === Enums.ONE
-																						? t('teamsToggleBtn')
-																						: t('indvToggleBtn')
-																					: ''
-																			}
-																			disabled={
-																				!goalsAttribute.isCoachCreated
-																					? !(
-																							!goalsAttribute?.goalObjectiveId ||
-																							(goalsAttribute.createdBy === loggedInUserDetail.employeeId &&
-																								!goalsAttribute.importedId)
-																					  )
-																					: item.goalTypeId !== Enums.ONE
-																			}
-																		/>
-																	))}
-																</ButtonGroup>
-																{goalAttrDateError.type === 'objectiveTypeError' && (
-																	<span className='error-span'>{goalAttrDateError.error}</span>
-																)}
-															</Fragment>
-														) : (
-															<></>
-														)}
-														{goalsAttribute.goalTypeId === 1 &&
-														(selectedTeams === null || selectedTeams.length === 0) ? (
-															<span className='error-span'>Please select a team</span>
-														) : (
-															<></>
-														)}
-													</Box>
+								(isNewOkr ||
+									goalsAttribute.goalStatusId === 1 ||
+									goalsAttribute.owner === loggedInUserDetail.employeeId ||
+									goalsAttribute.isCoach) &&
+								(!goalsAttribute.importedId || goalsAttribute.importedId === Enums.ZERO) ? (
+									<Box>
+										{
+											/*!objectiveDetail.isPrivate && (*/
+											<Box className='okr-assign-btn-grp kr-assign-contributor-attr'>
+												<Box className='kr-field-row assigned-btn'>
+													<FormLabel component='legend' ref={inputRefOkrGoalType}>
+														{t('ObjectiveFor')}
+													</FormLabel>
+													{goalTypes && goalTypes.length ? (
+														<Fragment>
+															<ButtonGroup
+																className='kr-btn-group'
+																disableElevation
+																variant='contained'
+																color='primary'
+															>
+																{goalTypes.map((item: any) => (
+																	<OKRButton
+																		className={`teams-btn assign-${item?.name?.toLowerCase()} ${
+																			item.goalTypeId === currentGoalId ? 'active' : ''
+																		}`}
+																		handleClick={(event: any) => {
+																			onHandleAssignmentTypeClick(event, item);
+																		}}
+																		text={item.name}
+																		id={item.goalTypeId === Enums.ONE ? 'teamBtn' : 'individualBtn'}
+																		icon={item.goalTypeId === Enums.ONE ? <TeamIcon /> : <IndividualIcon />}
+																		title={
+																			!getLocalStorageItem('showCallouts') || anchorElCallouts === null
+																				? item.goalTypeId === Enums.ONE
+																					? t('teamsToggleBtn')
+																					: t('indvToggleBtn')
+																				: ''
+																		}
+																		disabled={
+																			!goalsAttribute.isCoachCreated
+																				? !(
+																						!goalsAttribute?.goalObjectiveId ||
+																						(goalsAttribute.createdBy === loggedInUserDetail.employeeId &&
+																							!goalsAttribute.importedId)
+																				  )
+																				: item.goalTypeId !== Enums.ONE
+																		}
+																	/>
+																))}
+															</ButtonGroup>
+															{goalAttrDateError.type === 'objectiveTypeError' && (
+																<span className='error-span'>{goalAttrDateError.error}</span>
+															)}
+														</Fragment>
+													) : (
+														<></>
+													)}
+													{goalsAttribute.goalTypeId === 1 && (selectedTeams === null || selectedTeams.length === 0) ? (
+														<span className='error-span'>Please select a team</span>
+													) : (
+														<></>
+													)}
 												</Box>
-												/*)*/
-											}
-										</Box>
-									)}
+											</Box>
+											/*)*/
+										}
+									</Box>
+								) : (
+									<></>
+								)}
 
 								{/* if Contributor */}
 								{goalDetail?.actionType === 'editGoal' &&
@@ -1473,6 +1475,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 									myTeams={myTeams}
 								></TeamsOkr>
 							</Box>
+						) : (
+							<></>
 						)}
 
 						<Box>

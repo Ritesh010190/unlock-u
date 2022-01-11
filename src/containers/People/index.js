@@ -25,6 +25,9 @@ const mapStateToProps = (state) => {
 		onboardingCount: state.onboardingReducer.onboardingCount,
 		activeOnboardingPanel: state.onboardingReducer.activeOnboardingPanel,
 		dashboardCurrentTab: state.commonReducer.dashboardCurrentTab,
+
+		getPermissionStatus: state.rolesReducer.getPermissionStatus,
+		getPermissionResult: state.rolesReducer.getPermissionResult,
 	};
 };
 

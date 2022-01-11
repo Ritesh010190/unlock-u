@@ -7,6 +7,7 @@ import {
 	Tenant,
 	GuideTour,
 	Onboarding,
+	AdminRoles,
 } from './url';
 
 export const NOTIFICATION = `${NOTIFICATION_BASE_URL}/Notifications`;
@@ -39,6 +40,7 @@ export const EDIT_ROLES = `${UserManagement}/Role/EditRole`;
 export const ASSIGN_ROLES = `${UserManagement}/Role/AssignUsers`;
 export const UPDATE_ROLES_STATUS = `${UserManagement}/Role/ActiveInactiveRole`;
 export const UPDATE_ROLES_PERMISSION = `${UserManagement}/Permission/EditRolePermission`;
+export const UPDATE_ROLENAME = `${AdminRoles}/roles/UpdateRoleName`;
 export const UNLOCK_USER = `${OkrManagement}/MyGoals/BulkUnlockApprove`;
 export const CHANGE_ROLE = `${UserManagement}/User/ChangeRole`;
 export const CHANGE_REPORTING = `${UserManagement}/User/ChangeUserReporting`;
@@ -176,3 +178,13 @@ export const ONBOARDING_COUNT = `${Onboarding}/OnBoardingControlDetailById`;
 
 export const ARCHIVE_LIST = `${OkrManagement}/Dashboard/Archive`;
 export const OBJECTIVE_DETAILS = `${OkrManagement}/MyGoals/GetObjectiveDetails`;
+
+//Add role and permission
+export const ADD_ROLES_PERMISSION = `${AdminRoles}/roles`;
+export const ADMIN_ROLES_AND_PERMISSION = `${AdminRoles}/employeeRolePermissions`;
+export const GET_PERMISSIONS = `${AdminRoles}/permissions`;
+export const GET_ROLES = `${AdminRoles}/roles/rolepermissions`;
+export const EMPLOYEE_PERMISSION = `${AdminRoles}/employeeRole/permissions`;
+export const UPDATE_ROLE = `${AdminRoles}/roles`;
+export const GET_ROLE = `${AdminRoles}/roles`;
+export const UPDATE_PERMISSION = `${AdminRoles}/permissions/assignRolePermission`;
