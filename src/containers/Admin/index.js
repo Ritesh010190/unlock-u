@@ -31,6 +31,7 @@ import {
 	deleteRole,
 	resetRoleStatus,
 	cloneRole,
+	getActiveRoles,
 } from '../../action/roles';
 import {
 	getUsersList,
@@ -119,6 +120,10 @@ const mapStateToProps = (state) => {
 		currentRoleStatus: state.rolesReducer.currentRoleStatus,
 		updatedRoleStatus: state.rolesReducer.updateRoleStatus,
 		updateRoleResponse: state.rolesReducer.updateRoleResponse,
+		rolesDataPending: state.rolesReducer.rolesDataPending,
+		rolesDataSuccess: state.rolesReducer.rolesDataSuccess,
+		rolesDataResult: state.rolesReducer.rolesDataResult,
+		rolesDataError: state.rolesReducer.rolesDataError,
 	};
 };
 
@@ -178,6 +183,7 @@ const mapDispatchToProps = (dispatch) =>
 			resetRoleStatus,
 			getAllUsersList,
 			cloneRole,
+			getActiveRoles,
 		},
 		dispatch
 	);
