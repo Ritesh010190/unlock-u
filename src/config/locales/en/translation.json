@@ -416,7 +416,6 @@
 	"progress": "Progress",
 	"percentScore": "% Score",
 	"enterObjective": "Please enter Objective",
-	"empID": "Emp ID",
 	"privateGoalLabel": "Please select this only if you want to enable the \"Private Objectives\" feature",
 
 	"usersGoalNoDataMsg1": "No data could be fetched for this request",
@@ -926,5 +925,9 @@
 	"managePermissionMessage": "Manage Permissions and other properties here!",
 	"searchAddJobTitleText":"Search or Add job title",
 	"searchReportingTo":"Search reporting to",
-	"assignTeam":"Assign a team"
+	"assignTeam":"Assign a team",
+	"managePeopleLable": "Manage People",
+	"employeeId":"Empl. Id",
+	"reportingTo": "Reporting To",
+	"recentSession":"Recent Session"
 }
