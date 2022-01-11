@@ -123,6 +123,8 @@ export const SearchUsers: React.FC<any> = (props) => {
 			//resp = await props.searchTeamEmpAPI(query, props.currentObjective?.teamId, 1, 5);
 		} else if (isTeamSearch) {
 			resp = await globalSearchAPIWithTeam(query, page, 6, 0);
+		} else if (props.addUserInRole){
+			resp = await searchEmployee(query, page, 6);
 		} else {
 			//resp = await searchEmployee(query, page, 6);
 			resp = await globalSearchAPIWithTeam(query, page, 6, 1);

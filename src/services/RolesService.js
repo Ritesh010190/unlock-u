@@ -17,6 +17,7 @@ import {
 	UPDATE_PERMISSION,
 	DELETE_ROLE,
 	CLONE_ROLE,
+	ASSIGN_USER_TO_ROLE,
 } from '../config/api-url';
 
 export const getRolesListApi = (data) => getRequest(`${LIST_ROLES}?${data}`, data);
@@ -37,3 +38,4 @@ export const updatePermissionAPI = (data) => postRequest(`${UPDATE_PERMISSION}`,
 export const deleteRoleAPI = (data) => deleteRequest(`${DELETE_ROLE}?roleId=${data}`);
 export const cloneRoleAPI = (data) => postRequest(`${CLONE_ROLE}`, data);
 export const getRolesListAPI = (data) => getRequest(`${ADD_ROLES_PERMISSION}`, data);
+export const assignRoleAPI = (data) => postRequest(`${ASSIGN_USER_TO_ROLE}`, data);

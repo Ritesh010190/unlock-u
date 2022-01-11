@@ -190,3 +190,4 @@ export const GET_ROLE = `${AdminRoles}/roles`;
 export const UPDATE_PERMISSION = `${AdminRoles}/permissions/assignRolePermission`;
 export const DELETE_ROLE = `${AdminRoles}/roles`;
 export const CLONE_ROLE = `${AdminRoles}/roles/clone`;
+export const ASSIGN_USER_TO_ROLE = `${AdminRoles}/employeeRole/assignRole`;
