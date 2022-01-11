@@ -3,6 +3,7 @@
 .assign-role-select-box {
 	background: $otherColor5;
 	padding: 0 1.375em;
+	min-height: 81px;
 	.MuiSelect-selectMenu.MuiSelect-select.MuiSelect-select {
 		background: none !important;
 		padding: 0.75em 3.75em 0.75em 0.3125em;
@@ -184,11 +185,12 @@
 		}
 	}
 	.react-select__menu {
-		@include box-shadow(0px 2px 5px -1px $primaryColor1Light2);
+		@include box-shadow(0px 3px 5px -1px $primaryColor1Light2);
 		border-radius: 0 0 6px 6px;
 		border: 1.4px solid $primaryColor1;
 		border-top: 0px;
 		margin: -5px 0 0 0;
+		padding-top: 5px;
 		z-index: 99;
 		> div {
 			@include custom-scrollbar;
@@ -200,7 +202,7 @@
 
 			.react-select__option {
 				background: transparent;
-				padding: 11px 13px;
+				padding: 5px 13px;
 				cursor: pointer;
 				.user-list-dropdown {
 					@include flex;
