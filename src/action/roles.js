@@ -396,5 +396,5 @@ export const updatePermission = (data) => {
 };
 
 export const updatedRolesList = () => ({
-	type: actionTypes.UPDATE_ROLES_LIST
+	type: actionTypes.UPDATE_ROLES_LIST,
 });

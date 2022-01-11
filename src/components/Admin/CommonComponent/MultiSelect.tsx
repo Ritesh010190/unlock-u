@@ -33,7 +33,7 @@ export const MultiSelect: React.FC<any> = (props) => {
 						<div className='primary-text'>{label}</div>
 					</div>
 				);
-			default: 
+			default:
 				return (
 					<div>
 						<div className='primary-text'>{label}</div>

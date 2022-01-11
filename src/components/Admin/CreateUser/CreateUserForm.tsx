@@ -36,15 +36,15 @@ export const CreateUserForm: React.FC<any> = (props) => {
 	});
 	const { t } = useTranslation();
 	useEffect(() => {
-		if(!rolesDataResult || rolesDataResult.length === 0) {
+		if (!rolesDataResult || rolesDataResult.length === 0) {
 			getActiveRoles();
 		}
 	}, [rolesDataResult]);
 	useEffect(() => {
-		if(!listOrgResult || listOrgResult.length === 0) {
+		if (!listOrgResult || listOrgResult.length === 0) {
 			fetchOrganizationsList();
 		}
-		if(listOrgResult) {
+		if (listOrgResult) {
 			if (listOrgResult.entityList && listOrgResult.entityList.length > 0) {
 				setTeamsOptions(
 					listOrgResult.entityList.map((orgData: any) => {
@@ -287,9 +287,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 										setUserTeam(value);
 									}}
 									customFilter={(option: any, searchText: any) => {
-										if (
-											option.label.toLowerCase().includes(searchText.toLowerCase())
-										) {
+										if (option.label.toLowerCase().includes(searchText.toLowerCase())) {
 											return true;
 										}
 									}}
@@ -331,14 +329,14 @@ export const CreateUserForm: React.FC<any> = (props) => {
 								IconComponent={() => <RightArrowIcon />}
 								className='field-col1 assign-role-select-box'
 							>
-								{
-									rolesDataResult.map((roleData: any) => {
-										return <MenuItem value={roleData.roleId}>
+								{rolesDataResult.map((roleData: any) => {
+									return (
+										<MenuItem value={roleData.roleId}>
 											<Typography variant='h4'>{roleData.roleName}</Typography>
 											<Typography variant='body2'>{roleData.roleDescription.replace(regex, '')}</Typography>
 										</MenuItem>
-									})
-								}
+									);
+								})}
 							</Select>
 							{/* <Box className='field-col2 mng-permission-link'>
 								<OKRButton

@@ -30,7 +30,6 @@ export const getOrgList = () => {
 	};
 };
 
-
 export const fetchOrganizationsList = () => {
 	return (dispatch) => {
 		dispatch(fetchOrgPending());
@@ -42,7 +41,6 @@ export const fetchOrganizationsList = () => {
 				dispatch(fetchOrgFailed(error));
 			});
 	};
-
 };
 
 const addOrgPending = () => ({
@@ -141,5 +139,5 @@ export const callAPI = (payload) => ({
 });
 
 export const updatedOrganizationList = () => ({
-	type: actionTypes.UPDATE_ORG_LIST
+	type: actionTypes.UPDATE_ORG_LIST,
 });
