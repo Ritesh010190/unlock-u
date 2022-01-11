@@ -31,6 +31,7 @@ import {
 	deleteRole,
 	resetRoleStatus,
 	cloneRole,
+	assignRole,
 } from '../../action/roles';
 import {
 	getUsersList,
@@ -54,7 +55,7 @@ import { withRouter } from 'react-router-dom';
 import { searchEmployee } from '../../action/search';
 import { updatePage, updateRoute, getUserById, getMasterData, showLoader } from '../../action/common';
 import { Admin } from '../../components/Admin';
-
+import { globalSearchAPIWithTeam, searchTeamEmpAPI } from '../../action/search';
 const mapStateToProps = (state) => {
 	return {
 		listOrgPending: state.organizationReducer.listOrgPending,
@@ -178,6 +179,9 @@ const mapDispatchToProps = (dispatch) =>
 			resetRoleStatus,
 			getAllUsersList,
 			cloneRole,
+			globalSearchAPIWithTeam, 
+			searchTeamEmpAPI,
+			assignRole,
 		},
 		dispatch
 	);

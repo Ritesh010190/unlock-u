@@ -301,6 +301,8 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 					setClonedRoleId={setClonedRoleId}
 					handleDeleteRole={handleDeleteRole}
 					handleCloneRole={handleCloneRole}
+					showApiMsgs={showApiMsgs}
+					fetchRolePermission={fetchRolePermission}
 				/>
 			</Box>
 			{openRolePermissionDrawer && (

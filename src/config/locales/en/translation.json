@@ -924,5 +924,6 @@
 	"employeeId":"Empl. Id",
 	"reportingTo": "Reporting To",
 	"teamLabel": "Team",
-	"recentSession":"Recent Session"
+	"recentSession":"Recent Session",
+	"userAdded":"User added as '{{roleName}}' Successfully!"
 }
