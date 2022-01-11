@@ -1,11 +1,12 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { Fragment, useState, useEffect } from 'react';
-import { Box, Typography } from '@material-ui/core';
+import { Box, Typography, Collapse } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import RolesAndPermisson from './RolePermission';
 import { RoleListing } from './RoleListing';
 import { useSnackbar } from 'notistack';
-import { DialogComponent } from '../../Common/DialogComponent';
+import { DialogComponent } from '../CommonComponent/DialogComponent';
+import CloneRoleComponent from '../CommonComponent/CloneRoleDialog';
 
 export const RolesPermissionList: React.FC<any> = (props) => {
 	const {
@@ -16,18 +17,23 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 		getPermissions,
 		getRole,
 		deleteRole,
+		cloneRole,
 	} = props;
 	const { t } = useTranslation();
 	const [rolesList, setRolesList] = React.useState<any>({});
 	const [allPermissions, setAllPermission] = useState<any>([]);
 	const [manageUsers, setManageUsers] = useState<boolean>(false);
 	const [activeRoleId, setActiveRoleId] = useState<number>(0);
+	const [clonedRoleId, setClonedRoleId] = useState<number>(0);
 	const [isEditRole, setIsEditRole] = useState<boolean>(false);
-	const [confirmDialogInput, setConfirmDialogInput] = useState<any>('');
 	const [openDeleteDialog, setOpenDeleteDialog] = useState<boolean>(false);
 	const [selectedRole, setSelectedRole] = useState<any>({});
 	const { enqueueSnackbar } = useSnackbar();
-	const deleteString = 'DELETE';
+	const deleteString = 'Delete';
+	const [openCloneDialog, setOpenCloneDialog] = useState<any>({
+		open: false,
+		roleDetails: {},
+	});
 
 	useEffect(() => {
 		if (tabSelected === 1) {
@@ -217,8 +223,59 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 		setOpenDeleteDialog(false);
 		const response = await deleteRole(selectedRole.roleId);
 		if (response.data.status === 200) {
+			const rolesListData = rolesList.filter((item: any) => item.roleId !== selectedRole.roleId);
+			setRolesList(rolesListData);
 			showApiMsgs(t('roleUpdatedMsg'), 'success');
 			setSelectedRole({});
+		} else if (response.data.status === 400) {
+			const responseAPI = response.data.messageList;
+			const keys = Object.keys(responseAPI);
+			const messages = keys.map((item) => responseAPI[item]);
+			showApiMsgs(`${messages} `, 'error');
+		}
+	};
+
+	const handleCloneRole = (role: any) => {
+		setOpenCloneDialog({
+			...openCloneDialog,
+			open: !openCloneDialog.open,
+			roleDetails: role,
+		});
+	};
+
+	/**
+	 * Handle cloning save
+	 * @param e HTMLInputElement
+	 * @param cloneObj Object
+	 * @param role Object
+	 */
+
+	const handleCloneSubmit = async (e: React.ChangeEvent<HTMLInputElement>, cloneObj: any, role: any) => {
+		const cloneRoleObj = { ...cloneObj, roleId: role.roleDetails.roleId };
+		const response = await cloneRole(cloneRoleObj);
+		if (Boolean(response) && response.data && response.data) {
+			const responseAPI = response.data.messageList;
+			const keys = Object.keys(responseAPI);
+			const messages = keys.map((item) => responseAPI[item]);
+			if (response.data.status === 200) {
+				showApiMsgs(`${messages} `, 'success');
+				setOpenCloneDialog({
+					...openCloneDialog,
+					open: false,
+					roleDetails: {},
+				});
+				setActiveRoleId(response.data.entity);
+				setClonedRoleId(response.data.entity);
+				if (cloneRoleObj.roleId !== 0) {
+					scrollTo('role-card-' + response.data.entity);
+					setTimeout(function () {
+						setActiveRoleId(0);
+					}, 5000);
+				}
+				fetchRolePermission(response.data.entity);
+			} else {
+				showApiMsgs(`${messages} `, 'error');
+			}
 		}
 	};
 
@@ -240,7 +297,10 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 					changePermission={changePermission}
 					handleModulePermissionChange={handleModulePermissionChange}
 					activeRoleId={activeRoleId}
+					clonedRoleId={clonedRoleId}
+					setClonedRoleId={setClonedRoleId}
 					handleDeleteRole={handleDeleteRole}
+					handleCloneRole={handleCloneRole}
 				/>
 			</Box>
 			{openRolePermissionDrawer && (
@@ -257,12 +317,21 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 				/>
 			)}
 
+			{/* Confirm delete dialog box */}
 			<DialogComponent
 				module='confirmation'
 				modalOpen={openDeleteDialog}
 				handleCloseModal={handleDialogCancelClick}
 				matchString={deleteString}
 				handleConfirmClick={handleConfirmClick}
+			/>
+
+			{/* Clone Role Dialog */}
+
+			<CloneRoleComponent
+				modalOpen={openCloneDialog}
+				handleCloseModal={handleCloneRole}
+				handleCloneSubmit={handleCloneSubmit}
 			/>
 		</Fragment>
 	);

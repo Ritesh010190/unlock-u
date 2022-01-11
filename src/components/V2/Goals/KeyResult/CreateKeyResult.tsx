@@ -1,5 +1,5 @@
 import React, { Fragment, useEffect, useRef, useState } from 'react';
-import { Avatar, Box, Slider, TextField, Tooltip, Typography } from '@material-ui/core';
+import { Avatar, Box, Slider, TextField, Typography } from '@material-ui/core';
 import moment from 'moment';
 import { DurationCycleDetailProps } from '../dataTypes';
 import DatePicker from '../../../Common/DatePicker';
@@ -11,14 +11,13 @@ import {
 	getCurrentUserDetails,
 	getDifferenceBetweenDates,
 	getMonthDate,
-	getReadTimer,
 	getUserDetails,
 } from '../../../../config/utils';
 import { OKRButton } from '../../../Common/OKRButton';
 import AlertDialog from '../../../Common/Dialog';
 import { CommonMessages } from '../CommonMessages';
 import { Enums } from '../../../../config/enums';
-import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../../services/StorageService';
+import { getLocalStorageItem, setLocalStorageItem } from '../../../../services/StorageService';
 import { AvatarGroup, Skeleton } from '@material-ui/lab';
 import { OkrProgressBar } from '../../../OkrAction/OkrProgressBar';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
@@ -72,6 +71,7 @@ interface CreateKeyResultProps {
 	updateCalloutPanel?: (panel: any) => void;
 	activeOnboardingPanel: any;
 	finalSubmitted?: Boolean;
+	listOkrResult?: any;
 }
 
 export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
@@ -564,6 +564,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 													showEditLoader={() => {}}
 													currentUser={currentUser}
 													okrMasterData={props.okrMasterData}
+													isScoreLocked={props.listOkrResult.isScoreLocked}
 												/>
 											) : (
 												<Box className='obj-progress'>

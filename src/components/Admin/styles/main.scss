@@ -18,7 +18,8 @@
 	position: relative;
 	z-index: 1;
 	.page-content-wrapper {
-		.admin-role-tab {
+		.admin-role-tab,
+		.admin-user-tab {
 			padding: 0 60px; /* Temproraly added this css on admin-role-tab later it will move globally on page-content wrapper */
 		}
 	}
@@ -214,26 +215,7 @@ body.admin-body-class {
 			}
 		}
 	}
-	/**tooltip css**/
-	.MuiTooltip-tooltip {
-		background: $primaryColor2;
-		font-family: $adminFontFamily;
-	}
-	.MuiTooltip-arrow {
-		color: $primaryColor2;
-	}
-	.MuiTooltip-popperArrow[x-placement*='top'] {
-		.MuiTooltip-arrow {
-			bottom: 1px !important;
-			left: 50% !important;
-			margin-left: -6px;
-		}
-	}
-	.MuiTooltip-popperArrow[x-placement*='bottom'] {
-		.MuiTooltip-arrow {
-			margin-top: -0.68em;
-		}
-	}
+
 	.no-records-area {
 		@include flex;
 		justify-content: center;
@@ -242,7 +224,7 @@ body.admin-body-class {
 		background-image: url(../images/blank-screen-bg2.svg), url(../images/blank-screen-bg.svg);
 		background-position: left bottom, center bottom;
 		background-repeat: no-repeat, no-repeat;
-		.no-record-message{
+		.no-record-message {
 			@include flex;
 			flex-direction: column;
 			align-items: center;
@@ -258,10 +240,10 @@ body.admin-body-class {
 				background: $whiteColor;
 				border: 1.4px solid $otherColor7;
 				@include border-radius(6px);
-				.add-user-img{
+				.add-user-img {
 					margin: 0 14px -22px -50px;
 				}
-				.MuiTypography-h4{
+				.MuiTypography-h4 {
 					padding-bottom: 0.375em;
 					color: $primaryColor2Light6;
 				}
@@ -273,18 +255,18 @@ body.admin-body-class {
 					font-size: $fontSize5;
 					font-weight: $fontBold;
 					text-decoration: none;
-					svg{
+					svg {
 						margin-right: 0.25em;
 					}
 				}
 			}
-			.or-separator{
+			.or-separator {
 				margin: 1.875em 0;
 				padding: 0 50px;
-				position:relative;
+				position: relative;
 				opacity: 0.5;
 				&:before,
-				&:after{
+				&:after {
 					content: '';
 					position: absolute;
 					top: 10px;
@@ -292,12 +274,128 @@ body.admin-body-class {
 					height: 2px;
 					background: $secondaryColor1;
 				}
-				&:before{
+				&:before {
 					left: 0;
 				}
-				&:after{
+				&:after {
 					right: 0;
 				}
+			}
+		}
+	}
+
+	/**default dialog box css start here**/
+	.default-dialog {
+		z-index: 9991 !important;
+		.MuiDialog-paper {
+			@include box-shadow(0px 0px 50px $primaryColor2Light2);
+			@include border-radius(6px);
+			padding: 1.5em 1.25em 1.25em;
+			min-width: 432px;
+			max-width: 432px;
+			.MuiDialogContent-root {
+				padding: 0;
+				text-align: left;
+				max-width: 75%;
+				@include animation(fade-in 1.8s);
+				svg {
+					margin-bottom: 0.625em;
+				}
+				p {
+					padding-bottom: 2em;
+					margin: 0;
+				}
+			}
+		}
+		/** dialog box css start here**/
+		&.delete-dialog-box {
+			.MuiDialog-paper {
+				.MuiDialogContent-root {
+					max-width: 100%;
+					overflow-y: initial;
+					.delete-dialog-inner {
+						padding-bottom: 2.5em;
+						p {
+							margin: 0px;
+							padding-bottom: 0;
+							strong {
+								font-weight: $fontBold;
+							}
+						}
+						.delete-confirm-text {
+							padding-bottom: 2.5em;
+							padding-right: 0.625em;
+						}
+						.delete-confirm-text-field {
+							.MuiTextField-root {
+								width: 100%;
+								margin-top: 0.75em;
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	/**tooltip css**/
+	.MuiTooltip-popper {
+		.MuiTooltip-tooltip {
+			background: $primaryColor2;
+			font-family: $adminFontFamily;
+			@include box-shadow(0px 5px 10px $primaryColor2Light7);
+		}
+		.MuiTooltip-arrow {
+			color: $primaryColor2;
+		}
+		&.MuiTooltip-popperArrow[x-placement*='top'] {
+			.MuiTooltip-arrow {
+				bottom: 1px !important;
+				left: 50% !important;
+				margin-left: -6px;
+			}
+		}
+		&.MuiTooltip-popperArrow[x-placement*='bottom'] {
+			.MuiTooltip-arrow {
+				margin-top: -0.68em;
+			}
+		}
+		.MuiTypography-root {
+			color: $whiteColor;
+			font-size: $fontSize5;
+			font-weight: $fontMedium;
+			line-height: 14px;
+			font-family: $adminFontFamily;
+		}
+		&.tooltip-layout-with-icon {
+			.MuiTooltip-tooltip {
+				max-width: 191px;
+				margin: 13px 0 0 0;
+			}
+			.tooltip-text {
+				@include flex;
+				align-items: flex-start;
+				svg {
+					height: 14px;
+					margin-right: 10px;
+				}
+			}
+			&.MuiTooltip-popperArrow[x-placement*='top'] {
+				.MuiTooltip-arrow {
+					left: 42px !important;
+				}
+			}
+
+			&.MuiTooltip-popperArrow[x-placement*='bottom'] {
+				.MuiTooltip-arrow {
+					left: 38px !important;
+				}
+			}
+		}
+		&.tooltip-admin-layout1 {
+			max-width: 123px;
+			.MuiTooltip-arrow {
+				left: 42px !important;
 			}
 		}
 	}

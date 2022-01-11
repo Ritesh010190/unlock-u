@@ -1,7 +1,9 @@
 @import '../styles/globalVariable.scss';
 
 body.admin-body-class {
-	.main-drawer-panel {
+	.main-drawer-panel,
+	.delete-dialog-box,
+	.clone-role-dialog {
 		label + .MuiInput-formControl {
 			margin: 0;
 		}
@@ -121,6 +123,34 @@ body.admin-body-class {
 				}
 			}
 		}
+		.helperText-bottom {
+			.MuiFormHelperText-root {
+				left: 0;
+				top: auto;
+				bottom: -40px;
+				padding: 0.417em 1em !important;
+				width: auto;
+
+				&::before,
+				&::after {
+					right: auto;
+					top: auto;
+					left: 50%;
+					bottom: 97%;
+					margin-left: -5px;
+					@include transform(rotate(90deg));
+				}
+				&::before {
+					border-right: 8px solid $otherColor13;
+				}
+				&::after {
+					border-right: 8px solid $otherColor12;
+				}
+				svg {
+					margin-bottom: 0px;
+				}
+			}
+		}
 	}
 	.MuiCheckbox-root {
 		svg {
@@ -148,19 +178,14 @@ body.admin-body-class {
 }
 .drawer-form-fields {
 	.drawer-form-fields-group {
-		padding-top: 2em;
-		border-top: 1px solid rgba(41, 41, 41, 0.2);
+		padding-top: 1.875em;
+		border-top: 1px solid $primaryColor2Light3;
 		.field-head {
-			padding: 0 3.75em 2.5em;
+			padding: 0 3.75em 1.875em;
 		}
 		&:first-child {
 			border: 0px;
 			padding-top: 0px;
-		}
-		.drawer-input-field {
-			&:last-child {
-				padding-bottom: 1.875em;
-			}
 		}
 	}
 	.drawer-input-field {
@@ -169,6 +194,18 @@ body.admin-body-class {
 		&.drawer-input-field-col2 {
 			@include flex;
 			justify-content: space-between;
+		}
+		&.drawer-field-col1-bigsize {
+			@include flex;
+			justify-content: space-between;
+			align-items: center;
+			padding-bottom: 0;
+			.field-col1 {
+				width: calc(60% - 20px);
+			}
+			.field-col2 {
+				width: 40%;
+			}
 		}
 		.field-col1 {
 			width: calc(50% - 15px);
@@ -247,8 +284,9 @@ body.admin-body-class {
 				&.MuiAutocomplete-option[aria-selected='true'] {
 					background: $secondaryColor2 !important;
 				}
+
 				&.MuiAutocomplete-option[data-focus='true'] {
-					background: none;
+					background: $otherColor14;
 				}
 			}
 		}
