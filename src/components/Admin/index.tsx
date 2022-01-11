@@ -29,6 +29,10 @@ export const Admin: React.FC<any> = (props: any) => {
 		setTabSelected(newValue);
 	};
 
+	useEffect(() => {
+		window.scrollTo(0, 0);
+	}, [tabSelected]);
+
 	/**
 	 *
 	 * @param event HTMLEvent
