@@ -101,7 +101,6 @@ export const MultiSelect: React.FC<any> = (props) => {
 			noOptionsMessage={() => (showNoOptions === true ? noOptionsMessage : null)}
 			className={selectClassName}
 			classNamePrefix={selectClassNamePrefix}
-			menuIsOpen={true}
 		/>
 	);
 };
