@@ -70,12 +70,7 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 							: '';
 					if (getOKRDetail && getKRDetail) {
 						let isContributor = false;
-						if (
-							getKRDetail &&
-							getKRDetail.length > 0 &&
-							getKRDetail.contributors &&
-							getKRDetail.contributors.length > 0
-						) {
+						if (getKRDetail && getKRDetail.contributors && getKRDetail.contributors.length > 0) {
 							getKRDetail.contributors.forEach((item: any) => {
 								if (item.employeeId === userDetail?.employeeId) {
 									isContributor = true;
