@@ -27,6 +27,7 @@ export const RoleCard: React.FC<any> = (props) => {
 		getPermissionResult,
 		clonedRoleId,
 		setClonedRoleId,
+		activeRoleId,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -59,7 +60,7 @@ export const RoleCard: React.FC<any> = (props) => {
 						<Typography variant='h3' className='extra-bold-font'>
 							{roleDetail.roleName.substring(0, Enums.MAX_LENGTH_ROLE_NAME)}
 							<Tooltip
-								{...(roleDetail.roleId === clonedRoleId ? { open: true } : {})}
+								{...(roleDetail.roleId === activeRoleId ? { open: true } : {})}
 								title={roleDetail.roleId === clonedRoleId ? `${t('manageDetailAndUsers')}` : `${t('clickEditText')}`}
 								placement={roleDetail.roleId === clonedRoleId ? 'top-start' : 'top-end'}
 								classes={{ popper: roleDetail.roleId === clonedRoleId ? 'tooltip-admin-layout1' : '' }}
