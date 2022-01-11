@@ -18,7 +18,8 @@
 	position: relative;
 	z-index: 1;
 	.page-content-wrapper {
-		.admin-role-tab {
+		.admin-role-tab,
+		.admin-user-tab {
 			padding: 0 60px; /* Temproraly added this css on admin-role-tab later it will move globally on page-content wrapper */
 		}
 	}

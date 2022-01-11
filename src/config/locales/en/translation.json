@@ -416,7 +416,6 @@
 	"progress": "Progress",
 	"percentScore": "% Score",
 	"enterObjective": "Please enter Objective",
-	"empID": "Emp ID",
 	"privateGoalLabel": "Please select this only if you want to enable the \"Private Objectives\" feature",
 
 	"usersGoalNoDataMsg1": "No data could be fetched for this request",
@@ -920,5 +919,10 @@
 	"ceoCloneMsg": "CEO role cannot be cloned",
 	"manageDetailAndUsers": "Manage Details and Users Here!",
 	"goodJob":"Good Job!",
-	"managePermissionMessage": "Manage Permissions and other properties here!"
+	"managePermissionMessage": "Manage Permissions and other properties here!",
+	"managePeopleLable": "Manage People",
+	"employeeId":"Empl. Id",
+	"reportingTo": "Reporting To",
+	"teamLabel": "Team",
+	"recentSession":"Recent Session"
 }
