@@ -294,7 +294,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									performSearch={searchReportingTo}
 									closeMenuOnSelect={true}
 									avtarLabelTemplate={true}
-									selectClassName={'select-search-dropdown'}
+									selectClassName={'select-search-dropdown select-search-team-dropdown'}
 									selectClassNamePrefix={'react-select'}
 								/>
 							</Box>
