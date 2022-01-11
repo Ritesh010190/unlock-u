@@ -28,7 +28,7 @@ import { NoAdminRecords } from '../CommonComponent/NoAdminRecords';
 import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../svg/formElementIcons';
 
 export const User: React.FC<any> = (props) => {
-	const { getPermissionResult, licenseDetails, tabSelected } = props;
+	const { getPermissionResult, licenseDetails, tabSelected, addUserClick } = props;
 
 	const [isApiCalled, setIsApiCalled] = useState(false);
 	const [userList, setUserList] = useState([]);
@@ -124,7 +124,7 @@ export const User: React.FC<any> = (props) => {
 						reportingTo: user.reportingTo,
 					}
 			);
-			//setCheckedUser(newList.concat(checkedUser) || []);
+			setCheckedUser(newList.concat(checkedUser) || []);
 		} else {
 			setCheckedAll(false);
 			setCheckedUser([]);
@@ -192,7 +192,14 @@ export const User: React.FC<any> = (props) => {
 	/***** ==========  Searching end =========== *****/
 
 	return (
-		<Fragment>
+		<Box className='admin-tabpanel-inner'>
+			<Box className='admin-tabpanel-head'>
+				<Typography variant='h2'>{t('managePeopleLable')}</Typography>
+				{licenseDetails && licenseDetails.availableLicense && (
+					<Typography>{`SEATS ${licenseDetails.availableLicense} OF ${licenseDetails.purchaseLicense}`}</Typography>
+				)}
+				<Typography>Selected User(s): {checkedUser && checkedUser.length}</Typography>
+			</Box>
 			{props.listUsersResult.records && props.listUsersResult.records.length > 0 && (
 				<Box className='user-listing-head'>
 					<List component='ul'>
@@ -211,7 +218,7 @@ export const User: React.FC<any> = (props) => {
 							/>
 							<Typography
 								variant='body2'
-								className={sortingColumn === 'firstName' ? `sortTitle ${sortOrder}` : 'sortTitle asc'}
+								className={sortingColumn === 'firstName' ? `sort-title ${sortOrder}` : 'sort-title asc'}
 								onClick={(e) => sortUserList(e, 'firstName')}
 							>
 								<span className='sortable-label'>
@@ -222,51 +229,7 @@ export const User: React.FC<any> = (props) => {
 						<ListItem className='user-col2'>
 							<Typography
 								variant='body2'
-								className={sortingColumn === 'employeeCode' ? `sortTitle ${sortOrder}` : 'sortTitle asc'}
-								onClick={(e) => sortUserList(e, 'employeeCode')}
-							>
-								<span className='sortable-label'>
-									<span className='txt-wrap'>{t('empID')}</span> <SortIcon />
-								</span>
-							</Typography>
-						</ListItem>
-						<ListItem className='user-col3'>
-							<Typography
-								variant='body2'
-								className={sortingColumn === 'reportingToFirstName' ? `sortTitle ${sortOrder}` : 'sortTitle asc'}
-								onClick={(e) => sortUserList(e, 'reportingToFirstName')}
-							>
-								<span className='sortable-label'>
-									<span className='txt-wrap'>{t('reportingToLabel')}</span> <SortIcon />
-								</span>
-							</Typography>
-						</ListItem>
-						<ListItem className='user-col4'>
-							<Typography
-								variant='body2'
-								className={sortingColumn === 'organisationName' ? `sortTitle ${sortOrder}` : 'sortTitle asc'}
-								onClick={(e) => sortUserList(e, 'organisationName')}
-							>
-								<span className='sortable-label'>
-									<span className='txt-wrap'>{t('organizationLabel')}</span> <SortIcon />
-								</span>
-							</Typography>
-						</ListItem>
-						<ListItem className='user-col5'>
-							<Typography
-								variant='body2'
-								className={sortingColumn === 'headOrganisationName' ? `sortTitle ${sortOrder}` : 'sortTitle asc'}
-								onClick={(e) => sortUserList(e, 'headOrganisationName')}
-							>
-								<span className='sortable-label'>
-									<span className='txt-wrap'>{t('parentOrganizationLabel')}</span> <SortIcon />
-								</span>
-							</Typography>
-						</ListItem>
-						<ListItem className='user-col6'>
-							<Typography
-								variant='body2'
-								className={sortingColumn === 'roleName' ? `sortTitle ${sortOrder}` : 'sortTitle asc'}
+								className={sortingColumn === 'roleName' ? `sort-title ${sortOrder}` : 'sort-title asc'}
 								onClick={(e) => sortUserList(e, 'roleName')}
 							>
 								<span className='sortable-label'>
@@ -274,164 +237,197 @@ export const User: React.FC<any> = (props) => {
 								</span>
 							</Typography>
 						</ListItem>
+						<ListItem className='user-col3'>
+							<Typography
+								variant='body2'
+								className={sortingColumn === 'employeeCode' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+								onClick={(e) => sortUserList(e, 'employeeCode')}
+							>
+								<span className='sortable-label'>
+									<span className='txt-wrap'>{t('employeeId')}</span> <SortIcon />
+								</span>
+							</Typography>
+						</ListItem>
+						<ListItem className='user-col4'>
+							<Typography
+								variant='body2'
+								className={sortingColumn === 'reportingToFirstName' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+								onClick={(e) => sortUserList(e, 'reportingToFirstName')}
+							>
+								<span className='sortable-label'>
+									<span className='txt-wrap'>{t('reportingToLabel')}</span> <SortIcon />
+								</span>
+							</Typography>
+						</ListItem>
+						<ListItem className='user-col5'>
+							<Typography
+								variant='body2'
+								className={sortingColumn === 'organisationName' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+								onClick={(e) => sortUserList(e, 'organisationName')}
+							>
+								<span className='sortable-label'>
+									<span className='txt-wrap'>{t('teamLabel')}</span> <SortIcon />
+								</span>
+							</Typography>
+						</ListItem>
+						<ListItem className='user-col6'>
+							<Typography
+								variant='body2'
+								className={sortingColumn === 'recentSession' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+								onClick={(e) => sortUserList(e, 'recentSession')}
+							>
+								<span className='sortable-label'>
+									<span className='txt-wrap'>{t('recentSession')}</span> <SortIcon />
+								</span>
+							</Typography>
+						</ListItem>
 					</List>
 				</Box>
 			)}
 
-			<Box className='wrapper-container' id='custom-scroll'>
-				{props.listUsersResult.records && props.listUsersResult.records.length > 0 ? (
-					<Box className='user-listing-area'>
-						{userList &&
-							userList.map((user: any) => (
-								<Box key={`userList${user.employeeId}`} className='user-listing-content'>
-									<List component='ul'>
-										<ListItem className='user-col1'>
-											{loginUser && loginUser.employeeId === user.employeeId ? (
-												<FormControlLabel
-													control={
-														<Checkbox
-															id={`userChk${user.employeeId}`}
-															checked={
-																typeof checkedUser.find((item: any) => item.employeeId === user.employeeId) !==
-																'undefined'
-															}
-															value={user.employeeId}
-															icon={<BorderCheckboxIcon />}
-															checkedIcon={<CheckedIcon />}
-															indeterminateIcon={<UnCheckedIcon />}
-														/>
-													}
-													label=''
-													disabled={isApiCalled}
-												/>
-											) : (
-												<FormControlLabel
-													control={
-														<Checkbox
-															id={`userChk${user.employeeId}`}
-															checked={
-																typeof checkedUser.find((item: any) => item.employeeId === user.employeeId) !==
-																'undefined'
-															}
-															onChange={(e) => handleChecked(e, user)}
-															value={user.employeeId}
-															icon={<BorderCheckboxIcon />}
-															checkedIcon={<CheckedIcon />}
-															indeterminateIcon={<UnCheckedIcon />}
-														/>
-													}
-													label=''
-												/>
-											)}
-											<Box className='user-details'>
-												{user && user.imagePath && user.imagePath.trim() !== '' ? (
-													<Avatar src={user.imagePath} />
-												) : user && user.firstName ? (
-													<Avatar>{getUserName(user)}</Avatar>
-												) : (
-													<Avatar></Avatar>
-												)}
-												<Box className='user-details-content'>
-													<Typography variant='h4'>
-														{user.firstName} {user.lastName}
-													</Typography>
-													<Typography variant='body2'>{user.designation}</Typography>
-													<Typography variant='body2'>{user.emailId}</Typography>
-												</Box>
-											</Box>
-											{checkPermission(getPermissionResult.employeePermissions, editUsers) ? (
-												<Button onClick={(e) => handleMenuClick(e, 'editUser', user)}>
-													<EditIcon />
-												</Button>
-											) : (
-												<></>
-											)}
-											{user && user.lockStatus === -1 && (
-												//lockStatus = -1 - for first 15 day of quatrer start - We are using lock gray ICON with confirmation msg
-												// <Tooltip title={t('userAlreadyUnlocked')} arrow>
-												<Button className='unlock-purple-btn'>
-													<UnLockIconUser />
-												</Button>
-												// </Tooltip>
-											)}
-											{user && user.lockStatus === 0 && (
-												//lockStatus = 0 (default) - action btn manual unlock - We are using lock gray ICON
-												<Button onClick={(e) => handleMenuClick(e, 'unlockOkr', user)}>
-													<LockIcon />
-												</Button>
-											)}
-											{user && user.lockStatus === 1 && (
-												//lockStatus = 1 - action btn approve users unlock request - We are using lock purple ICON
-												<Button onClick={(e) => handleMenuClick(e, 'unlockOkr', user)}>
-													<LockIconPurple />
-												</Button>
-											)}
-											{user && user.lockStatus === 2 && (
-												//lockStatus = 2 - user request Approved or manually unlocked - We are using unlock purple ICON
-												// <Tooltip title={t('userAlreadyUnlocked')} arrow>
-												<Button className='unlock-purple-btn'>
-													<UnLockIconUser />
-												</Button>
-												// </Tooltip>
-											)}
-										</ListItem>
-										<ListItem className='user-col2'>
-											<Typography variant='subtitle1'>{user.employeeCode}</Typography>
-										</ListItem>
-										<ListItem className='user-col3'>
-											{user && user.reportingToImagePath && user.reportingToImagePath.trim() !== '' ? (
-												<Avatar src={user.reportingToImagePath} />
-											) : user && user.reportingToFirstName ? (
-												<Avatar>{`${user.reportingToFirstName.charAt(0)}${user.reportingToLastName.charAt(0)}`}</Avatar>
+			{props.listUsersResult.records && props.listUsersResult.records.length > 0 ? (
+				<Box className='user-listing-area'>
+					{userList &&
+						userList.map((user: any) => (
+							<Box key={`userList${user.employeeId}`} className='user-listing-content'>
+								<List component='ul'>
+									<ListItem className='user-col1'>
+										{loginUser && loginUser.employeeId === user.employeeId ? (
+											<FormControlLabel
+												control={
+													<Checkbox
+														id={`userChk${user.employeeId}`}
+														checked={
+															typeof checkedUser.find((item: any) => item.employeeId === user.employeeId) !==
+															'undefined'
+														}
+														value={user.employeeId}
+														icon={<BorderCheckboxIcon />}
+														checkedIcon={<CheckedIcon />}
+														indeterminateIcon={<UnCheckedIcon />}
+													/>
+												}
+												label=''
+												disabled={isApiCalled}
+											/>
+										) : (
+											<FormControlLabel
+												control={
+													<Checkbox
+														id={`userChk${user.employeeId}`}
+														checked={
+															typeof checkedUser.find((item: any) => item.employeeId === user.employeeId) !==
+															'undefined'
+														}
+														onChange={(e) => handleChecked(e, user)}
+														value={user.employeeId}
+														icon={<BorderCheckboxIcon />}
+														checkedIcon={<CheckedIcon />}
+														indeterminateIcon={<UnCheckedIcon />}
+													/>
+												}
+												label=''
+											/>
+										)}
+										<Box className='user-details'>
+											{user && user.imagePath && user.imagePath.trim() !== '' ? (
+												<Avatar src={user.imagePath} />
+											) : user && user.firstName ? (
+												<Avatar>{getUserName(user)}</Avatar>
 											) : (
 												<Avatar></Avatar>
 											)}
-											<Box>
+											<Box className='user-details-content'>
 												<Typography variant='h4'>
-													{user.reportingToFirstName} {user.reportingToLastName}
+													{user.firstName} {user.lastName}
 												</Typography>
-												<Typography variant='body2'>{user.reportingToDesignation}</Typography>
+												<Typography variant='body2'>{user.designation}</Typography>
+												<Typography variant='body2'>{user.emailId}</Typography>
 											</Box>
-										</ListItem>
-										<ListItem className='user-col4'>
-											<Typography variant='subtitle1'>{user.organisationName}</Typography>
-										</ListItem>
-										<ListItem className='user-col5'>
-											<Typography variant='subtitle1'>{user.headOrganisationName}</Typography>
-										</ListItem>
-										<ListItem className='user-col6'>
-											<Typography variant='subtitle1'>{user.roleName}</Typography>
-										</ListItem>
-									</List>
-								</Box>
-							))}
-						<Box className='user-list-details'>
-							<Box className='licenses-details'>
-								<Typography>
-									Licenses Purchased: <strong>{licenseDetails.purchaseLicense}</strong>
-								</Typography>
-								<Typography>
-									License(s) Used: <strong>{licenseDetails.activeUser}</strong>
-								</Typography>
-								<Typography>
-									Available License(s): <strong>{licenseDetails.availableLicense}</strong>
-								</Typography>
+										</Box>
+										{checkPermission(getPermissionResult.employeePermissions, editUsers) ? (
+											<Button onClick={(e) => handleMenuClick(e, 'editUser', user)}>
+												<EditIcon />
+											</Button>
+										) : (
+											<></>
+										)}
+										{user && user.lockStatus === -1 && (
+											//lockStatus = -1 - for first 15 day of quatrer start - We are using lock gray ICON with confirmation msg
+											// <Tooltip title={t('userAlreadyUnlocked')} arrow>
+											<Button className='unlock-purple-btn'>
+												<UnLockIconUser />
+											</Button>
+											// </Tooltip>
+										)}
+										{user && user.lockStatus === 0 && (
+											//lockStatus = 0 (default) - action btn manual unlock - We are using lock gray ICON
+											<Button onClick={(e) => handleMenuClick(e, 'unlockOkr', user)}>
+												<LockIcon />
+											</Button>
+										)}
+										{user && user.lockStatus === 1 && (
+											//lockStatus = 1 - action btn approve users unlock request - We are using lock purple ICON
+											<Button onClick={(e) => handleMenuClick(e, 'unlockOkr', user)}>
+												<LockIconPurple />
+											</Button>
+										)}
+										{user && user.lockStatus === 2 && (
+											//lockStatus = 2 - user request Approved or manually unlocked - We are using unlock purple ICON
+											// <Tooltip title={t('userAlreadyUnlocked')} arrow>
+											<Button className='unlock-purple-btn'>
+												<UnLockIconUser />
+											</Button>
+											// </Tooltip>
+										)}
+									</ListItem>
+									<ListItem className='user-col2'>
+										<Typography variant='subtitle1'>{user.roleName}</Typography>
+									</ListItem>
+									<ListItem className='user-col3'>
+										<Typography variant='subtitle1'>{user.employeeCode}</Typography>
+									</ListItem>
+									<ListItem className='user-col4'>
+										{user && user.reportingToImagePath && user.reportingToImagePath.trim() !== '' ? (
+											<Avatar src={user.reportingToImagePath} />
+										) : user && user.reportingToFirstName ? (
+											<Avatar>{`${user.reportingToFirstName.charAt(0)}${user.reportingToLastName.charAt(0)}`}</Avatar>
+										) : (
+											<Avatar></Avatar>
+										)}
+										<Box>
+											<Typography variant='h4'>
+												{user.reportingToFirstName} {user.reportingToLastName}
+											</Typography>
+											<Typography variant='body2'>{user.reportingToDesignation}</Typography>
+										</Box>
+									</ListItem>
+									<ListItem className='user-col5'>
+										<Typography variant='subtitle1'>{user.organisationName}</Typography>
+									</ListItem>
+									<ListItem className='user-col6'>
+										<Typography variant='body2'>Oct 3, 2021</Typography>
+										<Typography variant='subtitle1'>20:45:47 | EST (UTC -5)</Typography>
+										<Typography variant='subtitle1'>NY, USA</Typography>
+									</ListItem>
+								</List>
 							</Box>
-							<TablePagination
-								component='div'
-								className='user-list-pagination'
-								count={props.listUsersResult.totalRecords}
-								page={pageIndex > 1 ? pageIndex - 1 : 0}
-								onChangePage={handleChangePage}
-								rowsPerPage={pageSize}
-								onChangeRowsPerPage={handleChangeRowsPerPage}
-							/>
-						</Box>
+						))}
+					<Box className='user-list-details'>
+						<TablePagination
+							component='div'
+							className='user-list-pagination'
+							count={props.listUsersResult.totalRecords}
+							page={pageIndex > 1 ? pageIndex - 1 : 0}
+							onChangePage={handleChangePage}
+							rowsPerPage={pageSize}
+							onChangeRowsPerPage={handleChangeRowsPerPage}
+						/>
 					</Box>
-				) : (
-					props.listUsersSuccess && <NoAdminRecords />
-				)}
-			</Box>
-		</Fragment>
+				</Box>
+			) : (
+				props.listUsersSuccess && <NoAdminRecords addUserClick={addUserClick} {...props} />
+			)}
+		</Box>
 	);
 };

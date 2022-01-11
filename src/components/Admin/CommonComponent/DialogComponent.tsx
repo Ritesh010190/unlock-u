@@ -30,11 +30,11 @@ export const DialogComponent: React.FC<any> = (props: any) => {
 
 	const [userInputValue, setInputValue] = React.useState<string>('');
 	const { t } = useTranslation();
-	const [error, setError] = React.useState<string>('');
+	const [errorMessage, setErrorMessage] = React.useState<any>('');
 
 	React.useEffect(() => {
 		return () => {
-			setError('');
+			setErrorMessage('');
 			setInputValue('');
 		};
 	}, [modalOpen]);
@@ -43,7 +43,7 @@ export const DialogComponent: React.FC<any> = (props: any) => {
 		if (userInputValue.toLowerCase() === matchString.toLowerCase()) {
 			handleConfirmClick();
 		} else {
-			setError('Try again');
+			setErrorMessage('Try again');
 		}
 	};
 
@@ -82,18 +82,20 @@ export const DialogComponent: React.FC<any> = (props: any) => {
 										{t('toConfirmEnter')}
 										<strong> {matchString}!</strong>
 									</Typography>
+
 									<TextField
 										value={userInputValue}
-										onChange={(e) => setInputValue(e.target.value)}
-										//error={error && error}
+										name='deleteInput'
+										error={errorMessage}
 										helperText={
-											error && (
+											errorMessage && (
 												<React.Fragment>
 													<ErrorIcon />
-													{error}
+													{errorMessage}
 												</React.Fragment>
 											)
 										}
+										onChange={(e) => setInputValue(e.target.value)}
 										className='helperText-bottom'
 									/>
 								</Box>
@@ -106,26 +108,26 @@ export const DialogComponent: React.FC<any> = (props: any) => {
 						<React.Fragment>
 							{module === 'confirmation' ? (
 								<React.Fragment>
-									<Button className='btn-link' onClick={handleUserConfirmation} color='primary'>
+									<Button className='btn-link' onClick={handleUserConfirmation}>
 										{getButtonText(1)}
 									</Button>
-									<Button className='btn-primary' onClick={(e) => handleCloseModal(e, 1)} color='primary'>
+									<Button className='btn-primary' onClick={(e) => handleCloseModal(e, 1)}>
 										{getButtonText(2)}
 									</Button>
 								</React.Fragment>
 							) : (
 								<React.Fragment>
-									<Button className='btn-link' onClick={(e) => handleCloseModal(e, 2)} color='primary'>
+									<Button className='btn-link' onClick={(e) => handleCloseModal(e, 2)}>
 										{getButtonText(1)}
 									</Button>
-									<Button className='btn-primary' onClick={(e) => handleCloseModal(e, 1)} color='primary'>
+									<Button className='btn-primary' onClick={(e) => handleCloseModal(e, 1)}>
 										{getButtonText(2)}
 									</Button>
 								</React.Fragment>
 							)}
 						</React.Fragment>
 					) : (
-						<Button className='button-blue-filled' onClick={(e) => handleCloseModal(e, 2)} color='primary'>
+						<Button className='button-blue-filled' onClick={(e) => handleCloseModal(e, 2)}>
 							{t('okLabel')}
 						</Button>
 					)}

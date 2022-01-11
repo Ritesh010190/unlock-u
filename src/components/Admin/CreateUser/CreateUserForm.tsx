@@ -4,7 +4,14 @@ import React, { Fragment, useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../../Common/OKRButton';
 import { RightArrowIcon } from '../svg/CommonSvgIcon';
-import { EmailIdIcon, EmployeeIDIcon, JobTitleIcon, NameIcon, RolePermissionIcon } from '../svg/formElementIcons';
+import {
+	EmailIdIcon,
+	EmployeeIDIcon,
+	JobTitleIcon,
+	NameIcon,
+	ReportingToIcon,
+	RolePermissionIcon,
+} from '../svg/formElementIcons';
 import _ from 'lodash';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { Enums } from '../../../config/enums';
@@ -245,7 +252,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 											</Fragment>
 										}
 										onChange={(e) => handleDesignationThrottled(e)}
-										placeholder={t('designationLabel')}
+										placeholder={t('searchAddJobTitleText')}
 										//error={}
 										InputLabelProps={{
 											shrink: true,
@@ -253,8 +260,11 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									/>
 								)}
 							/>
-							<Box>
-								<FormLabel>{t('reportingToLabel')}</FormLabel>
+							<Box className='field-col2'>
+								<FormLabel>
+									<ReportingToIcon />
+									{t('reportingToLabel')}
+								</FormLabel>
 								<MultiSelect
 									key={'reportingTo'}
 									selectedOptions={reportingTo}
@@ -265,7 +275,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 										setEmptyRecords({ ...emptyRecords, reportingTo: false });
 									}}
 									customFilter={() => {}}
-									placeHolder={t('searchAndSelectFromList')}
+									placeHolder={t('searchReportingTo')}
 									noOptionsMessage={t('NoRecord')}
 									showNoOptions={emptyRecords.reportingTo === true}
 									fetchAsyncData={true}
@@ -273,12 +283,18 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									performSearch={searchReportingTo}
 									closeMenuOnSelect={true}
 									labelTemplate={'avatarLabel'}
+									avtarLabelTemplate={true}
+									selectClassName={'select-search-dropdown'}
+									selectClassNamePrefix={'react-select'}
 								/>
 							</Box>
 						</Box>
 						<Box className='drawer-input-field drawer-input-field-col2'>
-							<Box>
-								<FormLabel>{t('teamLabel')}</FormLabel>
+							<Box className='field-col2'>
+								<FormLabel>
+									<NameIcon />
+									{t('teamLabel')}
+								</FormLabel>
 								<MultiSelect
 									key={'teamId'}
 									selectedOptions={userTeam}
@@ -291,7 +307,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 											return true;
 										}
 									}}
-									placeHolder={t('searchAndSelectFromList')}
+									placeHolder={t('assignTeam')}
 									noOptionsMessage={t('NoRecord')}
 									showNoOptions={emptyRecords.team === true}
 									fetchAsyncData={false}
@@ -299,6 +315,9 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									performSearch={() => {}}
 									closeMenuOnSelect={true}
 									labelTemplate={'onlyLabel'}
+									avtarLabelTemplate={true}
+									selectClassName={'select-search-dropdown'}
+									selectClassNamePrefix={'react-select'}
 								/>
 							</Box>
 						</Box>

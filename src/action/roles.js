@@ -16,6 +16,7 @@ import {
 	updateRoleNameAPI,
 	updatePermissionAPI,
 	deleteRoleAPI,
+	cloneRoleAPI,
 	getRolesListAPI,
 } from '../services/RolesService';
 import { showLoader } from './common';
@@ -398,3 +399,11 @@ export const updatePermission = (data) => {
 export const updatedRolesList = () => ({
 	type: actionTypes.UPDATE_ROLES_LIST,
 });
+/**
+ * Clone role
+ */
+export const cloneRole = (data) => {
+	return () => {
+		return cloneRoleAPI(data);
+	};
+};

@@ -2,7 +2,8 @@
 
 body.admin-body-class {
 	.main-drawer-panel,
-	.delete-dialog-box {
+	.delete-dialog-box,
+	.clone-role-dialog {
 		label + .MuiInput-formControl {
 			margin: 0;
 		}
@@ -13,6 +14,7 @@ body.admin-body-class {
 			font-size: $fontSize4;
 			line-height: $lineHeight4;
 			color: $primaryColor2;
+			display: block;
 			&.Mui-focused {
 				color: $primaryColor2;
 			}

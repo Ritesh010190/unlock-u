@@ -2,6 +2,7 @@ import * as React from 'react';
 import { useCallback } from 'react';
 import Select from 'react-select';
 import _ from 'lodash';
+import { Avatar, Box, Typography } from '@material-ui/core';
 
 export const MultiSelect: React.FC<any> = (props) => {
 	const {
@@ -18,20 +19,26 @@ export const MultiSelect: React.FC<any> = (props) => {
 		closeMenuOnSelect,
 		labelTemplate,
 		showNoOptions,
+		selectClassName,
+		selectClassNamePrefix,
 	} = props;
 	const formatOptionLabel = ({ value, label, emailId }: any) => {
 		switch (labelTemplate) {
 			case 'onlyLabel':
 				return (
-					<div>
-						<div className='primary-text'>{label}</div>
-					</div>
+					<Box>
+						<Box className='primary-text'>{label}</Box>
+					</Box>
 				);
 			case 'avatarLabel':
 				return (
-					<div>
-						<div className='primary-text'>{label}</div>
-					</div>
+					<Box className='user-list-dropdown'>
+						<Avatar>{'SG'}</Avatar>
+						<Box className='user-details-content'>
+							<Typography variant='h4'>{label}</Typography>
+							<Typography variant='subtitle2'>{'SG'}</Typography>
+						</Box>
+					</Box>
 				);
 			default:
 				return (
@@ -89,6 +96,8 @@ export const MultiSelect: React.FC<any> = (props) => {
 				}
 			}}
 			noOptionsMessage={() => (showNoOptions === true ? noOptionsMessage : null)}
+			className={selectClassName}
+			classNamePrefix={selectClassNamePrefix}
 		/>
 	);
 };
