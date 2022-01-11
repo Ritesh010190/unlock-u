@@ -30,8 +30,6 @@ import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../svg/formEleme
 export const User: React.FC<any> = (props) => {
 	const { getPermissionResult, licenseDetails, tabSelected } = props;
 
-	console.log(props.listUsersResult);
-
 	const [isApiCalled, setIsApiCalled] = useState(false);
 	const [userList, setUserList] = useState([]);
 	const [checkedUser, setCheckedUser] = useState<any>([]);

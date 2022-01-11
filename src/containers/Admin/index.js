@@ -15,6 +15,8 @@ import {
 	getAllUsers,
 	callAPI,
 	getAllUsersList,
+	fetchOrganizationsList,
+	updatedOrganizationList,
 } from '../../action/organization';
 import {
 	addRolePermission,
@@ -31,6 +33,7 @@ import {
 	deleteRole,
 	resetRoleStatus,
 	getActiveRoles,
+	updatedRolesList,
 } from '../../action/roles';
 import {
 	getUsersList,
@@ -182,6 +185,9 @@ const mapDispatchToProps = (dispatch) =>
 			resetRoleStatus,
 			getAllUsersList,
 			getActiveRoles,
+			fetchOrganizationsList,
+			updatedOrganizationList,
+			updatedRolesList,
 		},
 		dispatch
 	);

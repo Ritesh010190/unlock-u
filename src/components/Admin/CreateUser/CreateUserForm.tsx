@@ -17,6 +17,8 @@ export const CreateUserForm: React.FC<any> = (props) => {
 		searchEmployee,
 		getActiveRoles,
 		rolesDataResult,
+		fetchOrganizationsList,
+		listOrgResult,
 		userFormData,
 		setUserFormData,
 		isEditForm,
@@ -34,12 +36,30 @@ export const CreateUserForm: React.FC<any> = (props) => {
 	});
 	const { t } = useTranslation();
 	useEffect(() => {
-		getActiveRoles();
-	}, []);
-	useEffect(() => {
-		if (!isEditForm && rolesDataResult.length > 0) {
+		if(!rolesDataResult || rolesDataResult.length === 0) {
+			getActiveRoles();
 		}
 	}, [rolesDataResult]);
+	useEffect(() => {
+		if(!listOrgResult || listOrgResult.length === 0) {
+			fetchOrganizationsList();
+		}
+		if(listOrgResult) {
+			if (listOrgResult.entityList && listOrgResult.entityList.length > 0) {
+				setTeamsOptions(
+					listOrgResult.entityList.map((orgData: any) => {
+						return {
+							...orgData,
+							label: orgData.organisationName,
+							value: orgData.organisationId,
+						};
+					})
+				);
+			} else {
+				setEmptyRecords({ ...emptyRecords, team: true });
+			}
+		}
+	}, [listOrgResult]);
 	/**
 	 * Designation on change funtion to initiate throttle call
 	 * @param e event
@@ -237,7 +257,6 @@ export const CreateUserForm: React.FC<any> = (props) => {
 								<FormLabel>{t('reportingToLabel')}</FormLabel>
 								<MultiSelect
 									key={'reportingTo'}
-									{...props}
 									selectedOptions={reportingTo}
 									optionsList={reportingToOptions}
 									onSelectOption={(value: any) => {
@@ -253,7 +272,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									isSingleSelection={true}
 									performSearch={searchReportingTo}
 									closeMenuOnSelect={true}
-									onlyLabelTemplate={true}
+									labelTemplate={'avatarLabel'}
 								/>
 							</Box>
 						</Box>
@@ -262,23 +281,26 @@ export const CreateUserForm: React.FC<any> = (props) => {
 								<FormLabel>{t('teamLabel')}</FormLabel>
 								<MultiSelect
 									key={'teamId'}
-									{...props}
-									selectedOptions={reportingTo}
-									optionsList={reportingToOptions}
+									selectedOptions={userTeam}
+									optionsList={teamsOptions}
 									onSelectOption={(value: any) => {
-										setReportingTo(value);
-										setReportingToOptions([]);
-										setEmptyRecords({ ...emptyRecords, team: false });
+										setUserTeam(value);
 									}}
-									customFilter={() => {}}
+									customFilter={(option: any, searchText: any) => {
+										if (
+											option.label.toLowerCase().includes(searchText.toLowerCase())
+										) {
+											return true;
+										}
+									}}
 									placeHolder={t('searchAndSelectFromList')}
 									noOptionsMessage={t('NoRecord')}
 									showNoOptions={emptyRecords.team === true}
-									fetchAsyncData={true}
+									fetchAsyncData={false}
 									isSingleSelection={true}
-									performSearch={searchReportingTo}
+									performSearch={() => {}}
 									closeMenuOnSelect={true}
-									onlyLabelTemplate={true}
+									labelTemplate={'onlyLabel'}
 								/>
 							</Box>
 						</Box>
@@ -309,12 +331,14 @@ export const CreateUserForm: React.FC<any> = (props) => {
 								IconComponent={() => <RightArrowIcon />}
 								className='field-col1 assign-role-select-box'
 							>
-								{rolesDataResult.map((roleData: any) => (
-									<MenuItem value={roleData.roleId}>
-										<Typography variant='h4'>{roleData.roleName}</Typography>
-										<Typography variant='body2'>{roleData.roleDescription.replace(regex, '')}</Typography>
-									</MenuItem>
-								))}
+								{
+									rolesDataResult.map((roleData: any) => {
+										return <MenuItem value={roleData.roleId}>
+											<Typography variant='h4'>{roleData.roleName}</Typography>
+											<Typography variant='body2'>{roleData.roleDescription.replace(regex, '')}</Typography>
+										</MenuItem>
+									})
+								}
 							</Select>
 							{/* <Box className='field-col2 mng-permission-link'>
 								<OKRButton

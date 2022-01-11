@@ -87,6 +87,13 @@ export default function organizationReducer(state = INITIAL_STATE, action) {
 				allUsersSuccess: false,
 			};
 		}
+		case actionTypes.UPDATE_ORG_LIST:
+			return {
+				...state,
+				listOrgPending: false,
+				listOrgSuccess: false,
+				listOrgResult: [],
+			};
 		default:
 			return state;
 	}

@@ -30,6 +30,21 @@ export const getOrgList = () => {
 	};
 };
 
+
+export const fetchOrganizationsList = () => {
+	return (dispatch) => {
+		dispatch(fetchOrgPending());
+		return getOrgListApi()
+			.then((response) => {
+				dispatch(fetchOrgCompleted(response.data));
+			})
+			.catch((error) => {
+				dispatch(fetchOrgFailed(error));
+			});
+	};
+
+};
+
 const addOrgPending = () => ({
 	type: actionTypes.ADD_ORG_PENDING,
 });
@@ -50,13 +65,15 @@ export const addOrg = (data) => {
 
 export const addParent = (data) => {
 	return (dispatch) => {
+		dispatch(updatedOrganizationList());
 		dispatch(addOrgPending());
 		return addParentAPI(data);
 	};
 };
 
 export const addChild = (data, type) => {
-	return () => {
+	return (dispatch) => {
+		dispatch(updatedOrganizationList());
 		return type === 'editChild' ? updateChildAPI(data) : addChildAPI(data);
 	};
 };
@@ -68,13 +85,15 @@ export const getOrganization = (data) => {
 };
 
 export const updateOrganization = (data) => {
-	return () => {
+	return (dispatch) => {
+		dispatch(updatedOrganizationList());
 		return updateOrganizationAPI(data);
 	};
 };
 
 export const deleteOrganization = (data) => {
-	return () => {
+	return (dispatch) => {
+		dispatch(updatedOrganizationList());
 		return deleteOrganizationAPI(data);
 	};
 };
@@ -119,4 +138,8 @@ export const getAllUsersList = (data) => {
 export const callAPI = (payload) => ({
 	type: actionTypes.ADD_ORG_SUCCESS,
 	payload,
+});
+
+export const updatedOrganizationList = () => ({
+	type: actionTypes.UPDATE_ORG_LIST
 });

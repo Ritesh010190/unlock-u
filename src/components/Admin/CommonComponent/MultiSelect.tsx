@@ -16,24 +16,30 @@ export const MultiSelect: React.FC<any> = (props) => {
 		noOptionsMessage,
 		isSingleSelection,
 		closeMenuOnSelect,
-		onlyLabelTemplate,
+		labelTemplate,
 		showNoOptions,
 	} = props;
-
 	const formatOptionLabel = ({ value, label, emailId }: any) => {
-		if (onlyLabelTemplate) {
-			return (
-				<div>
-					<div className='primary-text'>{label}</div>
-				</div>
-			);
-		} else {
-			return (
-				<div>
-					<div className='primary-text'>{label}</div>
-					<div className='secondary-text'>{emailId}</div>
-				</div>
-			);
+		switch (labelTemplate) {
+			case 'onlyLabel':
+				return (
+					<div>
+						<div className='primary-text'>{label}</div>
+					</div>
+				);
+			case 'avatarLabel':
+				return (
+					<div>
+						<div className='primary-text'>{label}</div>
+					</div>
+				);
+			default: 
+				return (
+					<div>
+						<div className='primary-text'>{label}</div>
+						<div className='secondary-text'>{emailId}</div>
+					</div>
+				);
 		}
 	};
 	const handleSearchThrottled = (value: any) => {
