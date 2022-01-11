@@ -60,16 +60,16 @@ export const RoleCard: React.FC<any> = (props) => {
 	const handleAddUsersClick = (event: any) => {
 		setAddUserAnchorEl(addUserAnchorEl ? null : event.currentTarget);
 		setAddUserOpen(true);
-	}
+	};
 
 	const onSelectedUser = async (selected: any) => {
 		let data = {
-			"roleId": roleDetail.roleId,
-			"employeeIds": [selected[0].employeeId],
-		}
+			roleId: roleDetail.roleId,
+			employeeIds: [selected[0].employeeId],
+		};
 		const response = await props.assignRole(data);
 		if (response && response.data.status === 200) {
-			props.showApiMsgs(t('userAdded', {roleName: roleDetail.roleName}), 'success');
+			props.showApiMsgs(t('userAdded', { roleName: roleDetail.roleName }), 'success');
 			setAddUserOpen(false);
 			setAddUserAnchorEl(null);
 			props.fetchRolePermission();
@@ -236,10 +236,7 @@ export const RoleCard: React.FC<any> = (props) => {
 						<Avatar alt='Remy Sharp'>{roleDetail.totalAssignedEmployees}</Avatar>
 					</AvatarGroup>
 				</Box>
-				<OKRButton 
-					icon={<AddIconFilled />} 
-					handleClick={(e) => handleAddUsersClick(e)} 
-				/>
+				<OKRButton icon={<AddIconFilled />} handleClick={(e) => handleAddUsersClick(e)} />
 				<SearchUserPopover
 					{...props}
 					addContributorAnchorEl={addUserAnchorEl}

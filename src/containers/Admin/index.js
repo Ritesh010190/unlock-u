@@ -191,7 +191,7 @@ const mapDispatchToProps = (dispatch) =>
 			fetchOrganizationsList,
 			updatedOrganizationList,
 			updatedRolesList,
-			globalSearchAPIWithTeam, 
+			globalSearchAPIWithTeam,
 			searchTeamEmpAPI,
 			assignRole,
 		},

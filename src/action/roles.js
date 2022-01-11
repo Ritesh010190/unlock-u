@@ -409,7 +409,6 @@ export const cloneRole = (data) => {
 	};
 };
 
-
 /**
  * Assign Role
  */
@@ -418,5 +417,4 @@ export const assignRole = (data) => {
 	return () => {
 		return assignRoleAPI(data);
 	};
-}
-
+};
