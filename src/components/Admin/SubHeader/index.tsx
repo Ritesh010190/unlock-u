@@ -35,7 +35,7 @@ export const SubHeader: React.FC<any> = (props) => {
 			<Box className='page-subheader-inner'>
 				<AdminListingTabs tabSelected={props.tabSelected} handleTabChange={props.handleTabChange} {...props} />
 
-				{tabSelected === 1 && (
+				{(tabSelected === 1 || tabSelected === 0) && (
 					<Box className='page-subheader-right'>
 						{checkPermission(getPermissionResult?.employeePermissions, addNewUsers) ||
 						checkPermission(getPermissionResult?.employeePermissions, addNewRole) ? (

@@ -29,6 +29,10 @@ const INITIAL_STATE = {
 	roleNameData: {},
 	updateRoleResponse: {},
 	updateRoleStatus: '',
+	rolesDataPending: false,
+	rolesDataSuccess: false,
+	rolesDataResult: [],
+	rolesDataError: '',
 };
 
 export default function rolesReducer(state = INITIAL_STATE, action) {
@@ -142,7 +146,7 @@ export default function rolesReducer(state = INITIAL_STATE, action) {
 				getPermissionResult: [],
 			};
 
-		case actionTypes.UPDATE_STATUS: {
+		case actionTypes.UPDATE_ROLE_STATUS: {
 			return INITIAL_STATE;
 		}
 		case actionTypes.ASSIGN_ROLES_PENDING: {
@@ -234,6 +238,30 @@ export default function rolesReducer(state = INITIAL_STATE, action) {
 			return {
 				...state,
 				updateRoleStatus: '',
+			};
+		case actionTypes.FETCH_ROLES_LIST_PENDING:
+			return {
+				...state,
+				rolesDataPending: true,
+				rolesDataSuccess: false,
+				rolesDataResult: [],
+				rolesDataError: '',
+			};
+		case actionTypes.FETCH_ROLES_LIST_SUCCESS:
+			return {
+				...state,
+				rolesDataPending: false,
+				rolesDataSuccess: true,
+				rolesDataResult: action.payload.entityList,
+				rolesDataError: '',
+			};
+		case actionTypes.FETCH_ROLES_LIST_FAILED:
+			return {
+				...state,
+				rolesDataPending: false,
+				rolesDataSuccess: false,
+				rolesDataResult: [],
+				rolesDataError: action.error.messageList ? action.error.messageList : {},
 			};
 		default:
 			return state;

@@ -36,3 +36,4 @@ export const updateRoleNameAPI = (data) => putRequest(`${UPDATE_ROLENAME}`, data
 export const updatePermissionAPI = (data) => postRequest(`${UPDATE_PERMISSION}`, data);
 export const deleteRoleAPI = (data) => deleteRequest(`${DELETE_ROLE}?roleId=${data}`);
 export const cloneRoleAPI = (data) => postRequest(`${CLONE_ROLE}`, data);
+export const getRolesListAPI = (data) => getRequest(`${ADD_ROLES_PERMISSION}`, data);

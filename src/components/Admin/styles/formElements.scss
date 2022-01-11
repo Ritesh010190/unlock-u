@@ -14,6 +14,7 @@ body.admin-body-class {
 			font-size: $fontSize4;
 			line-height: $lineHeight4;
 			color: $primaryColor2;
+			display: block;
 			&.Mui-focused {
 				color: $primaryColor2;
 			}

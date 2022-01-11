@@ -17,6 +17,7 @@ import {
 	updatePermissionAPI,
 	deleteRoleAPI,
 	cloneRoleAPI,
+	getRolesListAPI,
 } from '../services/RolesService';
 import { showLoader } from './common';
 
@@ -153,7 +154,7 @@ export const changeRolePermission = (data) => {
 };
 
 export const updateStatus = () => ({
-	type: actionTypes.UPDATE_STATUS,
+	type: actionTypes.UPDATE_ROLE_STATUS,
 });
 
 /** action for add role and permission */
@@ -185,6 +186,31 @@ export const getRoles = (data) => {
 			})
 			.catch((error) => {
 				dispatch(fetchRoleFailed(error));
+			});
+	};
+};
+
+/** action for add role and permission */
+const getRolesListPending = () => ({
+	type: actionTypes.FETCH_ROLES_LIST_PENDING,
+});
+const getRolesListCompleted = (payload) => ({
+	type: actionTypes.FETCH_ROLES_LIST_SUCCESS,
+	payload,
+});
+const getRolesListFailed = (error) => ({
+	type: actionTypes.FETCH_ROLES_LIST_FAILED,
+	error,
+});
+export const getActiveRoles = (data) => {
+	return (dispatch) => {
+		dispatch(getRolesListPending());
+		return getRolesListAPI(data)
+			.then((response) => {
+				dispatch(getRolesListCompleted(response.data));
+			})
+			.catch((error) => {
+				dispatch(getRolesListFailed(error));
 			});
 	};
 };
