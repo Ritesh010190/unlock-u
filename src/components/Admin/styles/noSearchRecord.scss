@@ -1,0 +1,24 @@
+@import '../../Admin/styles/globalVariable.scss';
+body.admin-body-class {
+	.admin-search-no-record {
+		padding: 10px 10px;
+		.no-record-message {
+			.MuiTypography-h2 {
+				font-size: 18px;
+				line-height: 36px;
+				color: $primaryColor2;
+				text-transform: capitalize;
+				font-family: $adminFontFamily;
+			}
+			.MuiTypography-body2 {
+				text-transform: uppercase;
+				color: $secondaryColor1;
+				font-weight: $fontBold;
+				font-family: $adminFontFamily;
+			}
+			object {
+				margin-top: 25px;
+			}
+		}
+	}
+}

@@ -2,7 +2,6 @@ import { Box, TextField, Typography, MenuItem, Select, FormLabel } from '@materi
 import { Autocomplete } from '@material-ui/lab';
 import React, { Fragment, useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { OKRButton } from '../../Common/OKRButton';
 import { RightArrowIcon } from '../svg/CommonSvgIcon';
 import {
 	EmailIdIcon,
@@ -10,13 +9,14 @@ import {
 	JobTitleIcon,
 	NameIcon,
 	ReportingToIcon,
-	RolePermissionIcon,
+	TeamsIcon,
 } from '../svg/formElementIcons';
 import _ from 'lodash';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { Enums } from '../../../config/enums';
 import { MultiSelect } from '../CommonComponent/MultiSelect';
 import { userDataFields, USER_ROLE_ID } from '../../../config/users';
+import { NoSearchRecord } from '../CommonComponent/NoSearchRecord';
 
 export const CreateUserForm: React.FC<any> = (props) => {
 	const {
@@ -257,7 +257,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									}}
 									customFilter={() => {}}
 									placeHolder={t('searchReportingTo')}
-									noOptionsMessage={t('NoRecord')}
+									noOptionsMessage={<NoSearchRecord />}
 									showNoOptions={emptyRecords.reportingTo === true}
 									fetchAsyncData={true}
 									isSingleSelection={true}
@@ -272,7 +272,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 						<Box className='drawer-input-field drawer-input-field-col2'>
 							<Box className='field-col2'>
 								<FormLabel>
-									<NameIcon />
+									<TeamsIcon />
 									{t('teamLabel')}
 								</FormLabel>
 								<MultiSelect
@@ -287,7 +287,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									}}
 									customFilter={() => {}}
 									placeHolder={t('assignTeam')}
-									noOptionsMessage={t('NoRecord')}
+									noOptionsMessage={<NoSearchRecord />}
 									showNoOptions={emptyRecords.team === true}
 									fetchAsyncData={true}
 									isSingleSelection={true}
