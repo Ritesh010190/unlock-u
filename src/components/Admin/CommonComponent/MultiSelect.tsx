@@ -34,10 +34,16 @@ export const MultiSelect: React.FC<any> = (props) => {
 			case 'avatarLabel':
 				return (
 					<Box className='user-list-dropdown'>
-						{imagePath ? <Avatar src={imagePath} /> : <Avatar>{getUserName({'fullName': label,'firstName': '', 'lastName': ''})}</Avatar>}
+						{imagePath ? (
+							<Avatar src={imagePath} />
+						) : (
+							<Avatar>{getUserName({ fullName: label, firstName: '', lastName: '' })}</Avatar>
+						)}
 						<Box className='user-details-content'>
 							<Typography variant='h4'>{label}</Typography>
-							<Typography variant='subtitle2'>{getUserName({'fullName': label,'firstName': '', 'lastName': ''})}</Typography>
+							<Typography variant='subtitle2'>
+								{getUserName({ fullName: label, firstName: '', lastName: '' })}
+							</Typography>
 						</Box>
 					</Box>
 				);
