@@ -3,6 +3,7 @@ import { useCallback } from 'react';
 import Select from 'react-select';
 import _ from 'lodash';
 import { Avatar, Box, Typography } from '@material-ui/core';
+import { getUserName } from '../../../config/utils';
 
 export const MultiSelect: React.FC<any> = (props) => {
 	const {
@@ -22,7 +23,7 @@ export const MultiSelect: React.FC<any> = (props) => {
 		selectClassName,
 		selectClassNamePrefix,
 	} = props;
-	const formatOptionLabel = ({ value, label, emailId }: any) => {
+	const formatOptionLabel = ({ value, label, emailId, imagePath }: any) => {
 		switch (labelTemplate) {
 			case 'onlyLabel':
 				return (
@@ -33,10 +34,10 @@ export const MultiSelect: React.FC<any> = (props) => {
 			case 'avatarLabel':
 				return (
 					<Box className='user-list-dropdown'>
-						<Avatar>{'SG'}</Avatar>
+						{imagePath ? <Avatar src={imagePath} /> : <Avatar>{getUserName({'fullName': label,'firstName': '', 'lastName': ''})}</Avatar>}
 						<Box className='user-details-content'>
 							<Typography variant='h4'>{label}</Typography>
-							<Typography variant='subtitle2'>{'SG'}</Typography>
+							<Typography variant='subtitle2'>{getUserName({'fullName': label,'firstName': '', 'lastName': ''})}</Typography>
 						</Box>
 					</Box>
 				);

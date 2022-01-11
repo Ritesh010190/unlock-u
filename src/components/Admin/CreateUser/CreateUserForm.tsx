@@ -283,7 +283,6 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									performSearch={searchReportingTo}
 									closeMenuOnSelect={true}
 									labelTemplate={'avatarLabel'}
-									avtarLabelTemplate={true}
 									selectClassName={'select-search-dropdown'}
 									selectClassNamePrefix={'react-select'}
 								/>
@@ -314,8 +313,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									isSingleSelection={true}
 									performSearch={() => {}}
 									closeMenuOnSelect={true}
-									labelTemplate={'onlyLabel'}
-									avtarLabelTemplate={true}
+									labelTemplate={'avatarLabel'}
 									selectClassName={'select-search-dropdown'}
 									selectClassNamePrefix={'react-select'}
 								/>
