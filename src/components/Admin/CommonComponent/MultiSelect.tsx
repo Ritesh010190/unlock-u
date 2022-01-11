@@ -33,13 +33,15 @@ export const MultiSelect: React.FC<any> = (props) => {
 				);
 			case 'avatarLabel':
 				return (
-					<Box className='user-list-dropdown'>
-						{imagePath ? (
-							<Avatar src={imagePath} />
-						) : (
-							<Avatar>{getUserName({ fullName: label, firstName: '', lastName: '' })}</Avatar>
-						)}
-						<Box className='user-details-content'>
+					<Box className='search-user-result'>
+						<Box className='search-user-img'>
+							{imagePath ? (
+								<Avatar src={imagePath} />
+							) : (
+								<Avatar>{getUserName({ fullName: label, firstName: '', lastName: '' })}</Avatar>
+							)}
+						</Box>
+						<Box className='search-user-info'>
 							<Typography variant='h4'>{label}</Typography>
 							<Typography variant='subtitle2'>
 								{getUserName({ fullName: label, firstName: '', lastName: '' })}

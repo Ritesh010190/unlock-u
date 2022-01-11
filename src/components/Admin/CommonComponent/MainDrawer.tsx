@@ -5,6 +5,7 @@ import { DrawerTransitionSetting } from '../../../config/utils';
 import { useTranslation } from 'react-i18next';
 import LinearLoader from '../../Common/Loader';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
+import { BorderCheckboxIcon, CheckedIcon } from '../svg/formElementIcons';
 
 interface TransitionDurationProps {
 	enter?: number;
@@ -98,8 +99,16 @@ export const MainDrawer: React.FC<MainDrawerProps> = (props) => {
 					<Box>
 						{showAddAnother && (
 							<FormControlLabel
-								control={<Checkbox checked={addAnother} onChange={handleAddAnother} />}
+								control={
+									<Checkbox
+										checked={addAnother}
+										onChange={handleAddAnother}
+										icon={<BorderCheckboxIcon />}
+										checkedIcon={<CheckedIcon />}
+									/>
+								}
 								label={t('addAnotherLabel')}
+								className='add-another-option'
 							/>
 						)}
 						<OKRButton

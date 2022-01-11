@@ -11,10 +11,11 @@ import {
 	TablePagination,
 	Tooltip,
 	Box,
+	Chip,
 } from '@material-ui/core';
 import UserImage from '../../../images/my-user-bg.svg';
 import { useSnackbar } from 'notistack';
-import { getUserDetails, getUserName } from '../../../config/utils';
+import { getRandomBackgroundColor, getRandomColor, getUserDetails, getUserName } from '../../../config/utils';
 import '../../Admin/styles/users.scss';
 import { UnLockIconUser } from '../../../config/svg/Action';
 import { EditIcon, LockIcon, SortIcon } from '../../../config/svg/CommonSvg';
@@ -292,123 +293,147 @@ export const User: React.FC<any> = (props) => {
 							<Box key={`userList${user.employeeId}`} className='user-listing-content'>
 								<List component='ul'>
 									<ListItem className='user-col1'>
-										{loginUser && loginUser.employeeId === user.employeeId ? (
-											<FormControlLabel
-												control={
-													<Checkbox
-														id={`userChk${user.employeeId}`}
-														checked={
-															typeof checkedUser.find((item: any) => item.employeeId === user.employeeId) !==
-															'undefined'
-														}
-														value={user.employeeId}
-														icon={<BorderCheckboxIcon />}
-														checkedIcon={<CheckedIcon />}
-														indeterminateIcon={<UnCheckedIcon />}
-													/>
-												}
-												label=''
-												disabled={isApiCalled}
-											/>
-										) : (
-											<FormControlLabel
-												control={
-													<Checkbox
-														id={`userChk${user.employeeId}`}
-														checked={
-															typeof checkedUser.find((item: any) => item.employeeId === user.employeeId) !==
-															'undefined'
-														}
-														onChange={(e) => handleChecked(e, user)}
-														value={user.employeeId}
-														icon={<BorderCheckboxIcon />}
-														checkedIcon={<CheckedIcon />}
-														indeterminateIcon={<UnCheckedIcon />}
-													/>
-												}
-												label=''
-											/>
-										)}
-										<Box className='user-details'>
-											{user && user.imagePath && user.imagePath.trim() !== '' ? (
-												<Avatar src={user.imagePath} />
-											) : user && user.firstName ? (
-												<Avatar>{getUserName(user)}</Avatar>
+										<Box display='flex' alignItems='center'>
+											{loginUser && loginUser.employeeId === user.employeeId ? (
+												<FormControlLabel
+													control={
+														<Checkbox
+															id={`userChk${user.employeeId}`}
+															checked={
+																typeof checkedUser.find((item: any) => item.employeeId === user.employeeId) !==
+																'undefined'
+															}
+															value={user.employeeId}
+															icon={<BorderCheckboxIcon />}
+															checkedIcon={<CheckedIcon />}
+															indeterminateIcon={<UnCheckedIcon />}
+														/>
+													}
+													label=''
+													disabled={isApiCalled}
+												/>
 											) : (
-												<Avatar></Avatar>
+												<FormControlLabel
+													control={
+														<Checkbox
+															id={`userChk${user.employeeId}`}
+															checked={
+																typeof checkedUser.find((item: any) => item.employeeId === user.employeeId) !==
+																'undefined'
+															}
+															onChange={(e) => handleChecked(e, user)}
+															value={user.employeeId}
+															icon={<BorderCheckboxIcon />}
+															checkedIcon={<CheckedIcon />}
+															indeterminateIcon={<UnCheckedIcon />}
+														/>
+													}
+													label=''
+												/>
 											)}
-											<Box className='user-details-content'>
-												<Typography variant='h4'>
-													{user.firstName} {user.lastName}
-												</Typography>
-												<Typography variant='body2'>{user.designation}</Typography>
-												<Typography variant='body2'>{user.emailId}</Typography>
+											<Box className='user-details'>
+												{user && user.imagePath && user.imagePath.trim() !== '' ? (
+													<Avatar src={user.imagePath} />
+												) : user && user.firstName ? (
+													<Avatar>{getUserName(user)}</Avatar>
+												) : (
+													<Avatar></Avatar>
+												)}
+												<Box className='user-details-content'>
+													<Typography variant='h4'>
+														{user.firstName} {user.lastName}
+													</Typography>
+													<Typography variant='subtitle2'>{user.designation}</Typography>
+													<Typography className='subtitle3'>{user.emailId}</Typography>
+												</Box>
 											</Box>
 										</Box>
-										{checkPermission(getPermissionResult.employeePermissions, editUsers) ? (
-											<Button onClick={(e) => handleMenuClick(e, 'editUser', user)}>
-												<EditIcon />
-											</Button>
-										) : (
-											<></>
-										)}
-										{user && user.lockStatus === -1 && (
-											//lockStatus = -1 - for first 15 day of quatrer start - We are using lock gray ICON with confirmation msg
-											// <Tooltip title={t('userAlreadyUnlocked')} arrow>
-											<Button className='unlock-purple-btn'>
-												<UnLockIconUser />
-											</Button>
-											// </Tooltip>
-										)}
-										{user && user.lockStatus === 0 && (
-											//lockStatus = 0 (default) - action btn manual unlock - We are using lock gray ICON
-											<Button onClick={(e) => handleMenuClick(e, 'unlockOkr', user)}>
-												<LockIcon />
-											</Button>
-										)}
-										{user && user.lockStatus === 1 && (
-											//lockStatus = 1 - action btn approve users unlock request - We are using lock purple ICON
-											<Button onClick={(e) => handleMenuClick(e, 'unlockOkr', user)}>
-												<LockIconPurple />
-											</Button>
-										)}
-										{user && user.lockStatus === 2 && (
-											//lockStatus = 2 - user request Approved or manually unlocked - We are using unlock purple ICON
-											// <Tooltip title={t('userAlreadyUnlocked')} arrow>
-											<Button className='unlock-purple-btn'>
-												<UnLockIconUser />
-											</Button>
-											// </Tooltip>
-										)}
+										<Box className='user-actions'>
+											{checkPermission(getPermissionResult.employeePermissions, editUsers) ? (
+												<Button onClick={(e) => handleMenuClick(e, 'editUser', user)}>
+													<EditIcon />
+												</Button>
+											) : (
+												<></>
+											)}
+											{user && user.lockStatus === -1 && (
+												//lockStatus = -1 - for first 15 day of quatrer start - We are using lock gray ICON with confirmation msg
+												// <Tooltip title={t('userAlreadyUnlocked')} arrow>
+												<Button className='unlock-purple-btn'>
+													<UnLockIconUser />
+												</Button>
+												// </Tooltip>
+											)}
+											{user && user.lockStatus === 0 && (
+												//lockStatus = 0 (default) - action btn manual unlock - We are using lock gray ICON
+												<Button onClick={(e) => handleMenuClick(e, 'unlockOkr', user)}>
+													<LockIcon />
+												</Button>
+											)}
+											{user && user.lockStatus === 1 && (
+												//lockStatus = 1 - action btn approve users unlock request - We are using lock purple ICON
+												<Button onClick={(e) => handleMenuClick(e, 'unlockOkr', user)}>
+													<LockIconPurple />
+												</Button>
+											)}
+											{user && user.lockStatus === 2 && (
+												//lockStatus = 2 - user request Approved or manually unlocked - We are using unlock purple ICON
+												// <Tooltip title={t('userAlreadyUnlocked')} arrow>
+												<Button className='unlock-purple-btn'>
+													<UnLockIconUser />
+												</Button>
+												// </Tooltip>
+											)}
+										</Box>
 									</ListItem>
 									<ListItem className='user-col2'>
-										<Typography variant='subtitle1'>{user.roleName}</Typography>
+										<Chip label={user.roleName} />
 									</ListItem>
 									<ListItem className='user-col3'>
-										<Typography variant='subtitle1'>{user.employeeCode}</Typography>
+										<Typography variant='h4'>{user.employeeCode}</Typography>
 									</ListItem>
 									<ListItem className='user-col4'>
-										{user && user.reportingToImagePath && user.reportingToImagePath.trim() !== '' ? (
-											<Avatar src={user.reportingToImagePath} />
-										) : user && user.reportingToFirstName ? (
-											<Avatar>{`${user.reportingToFirstName.charAt(0)}${user.reportingToLastName.charAt(0)}`}</Avatar>
-										) : (
-											<Avatar></Avatar>
-										)}
 										<Box>
 											<Typography variant='h4'>
 												{user.reportingToFirstName} {user.reportingToLastName}
 											</Typography>
-											<Typography variant='body2'>{user.reportingToDesignation}</Typography>
+											<Typography variant='subtitle2'>{user.reportingToDesignation}</Typography>
+											<Typography className='subtitle3'>Elena.Wilkins@infoprolearning.com</Typography>
 										</Box>
 									</ListItem>
 									<ListItem className='user-col5'>
-										<Typography variant='subtitle1'>{user.organisationName}</Typography>
+										<Chip
+											className='user-team-chip'
+											style={{
+												backgroundColor: getRandomBackgroundColor(user?.backGroundColorCode),
+												color: getRandomColor(user?.colorCode),
+											}}
+											avatar={
+												user.organisationImagePath ? (
+													<Avatar
+														className='avatar-default'
+														alt={user.organisationName}
+														src={user.organisationImagePath}
+													/>
+												) : (
+													<Avatar
+														style={{
+															backgroundColor: getRandomBackgroundColor(user.backGroundColorCode),
+															color: getRandomColor(user.colorCode),
+														}}
+														src={user?.organisationImagePath}
+													>
+														{getUserName({ firstName: '', lastName: '', fullName: user.organisationName })}
+													</Avatar>
+												)
+											}
+											label={user.organisationName}
+										/>
 									</ListItem>
 									<ListItem className='user-col6'>
-										<Typography variant='body2'>Oct 3, 2021</Typography>
+										{/* <Typography variant='body2'>Oct 3, 2021</Typography>
 										<Typography variant='subtitle1'>20:45:47 | EST (UTC -5)</Typography>
-										<Typography variant='subtitle1'>NY, USA</Typography>
+										<Typography variant='subtitle1'>NY, USA</Typography> */}
 									</ListItem>
 								</List>
 							</Box>

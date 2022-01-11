@@ -18,6 +18,7 @@ import {
 	deleteRoleAPI,
 	cloneRoleAPI,
 	getRolesListAPI,
+	assignRoleAPI,
 } from '../services/RolesService';
 import { showLoader } from './common';
 
@@ -407,3 +408,15 @@ export const cloneRole = (data) => {
 		return cloneRoleAPI(data);
 	};
 };
+
+
+/**
+ * Assign Role
+ */
+
+export const assignRole = (data) => {
+	return () => {
+		return assignRoleAPI(data);
+	};
+}
+

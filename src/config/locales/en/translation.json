@@ -929,5 +929,7 @@
 	"managePeopleLable": "Manage People",
 	"employeeId":"Empl. Id",
 	"reportingTo": "Reporting To",
-	"recentSession":"Recent Session"
+	"teamLabel": "Team",
+	"recentSession":"Recent Session",
+	"userAdded":"User added as '{{roleName}}' Successfully!"
 }
