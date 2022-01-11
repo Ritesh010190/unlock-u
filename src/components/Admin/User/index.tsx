@@ -29,7 +29,7 @@ import { NoAdminRecords } from '../CommonComponent/NoAdminRecords';
 import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../svg/formElementIcons';
 
 export const User: React.FC<any> = (props) => {
-	const { getPermissionResult, licenseDetails, tabSelected } = props;
+	const { getPermissionResult, licenseDetails, tabSelected, addUserClick } = props;
 
 	console.log(props.listUsersResult);
 
@@ -127,7 +127,7 @@ export const User: React.FC<any> = (props) => {
 						reportingTo: user.reportingTo,
 					}
 			);
-			//setCheckedUser(newList.concat(checkedUser) || []);
+			setCheckedUser(newList.concat(checkedUser) || []);
 		} else {
 			setCheckedAll(false);
 			setCheckedUser([]);
@@ -198,6 +198,10 @@ export const User: React.FC<any> = (props) => {
 		<Box className='admin-tabpanel-inner'>
 			<Box className='admin-tabpanel-head'>
 				<Typography variant='h2'>{t('managePeopleLable')}</Typography>
+				{licenseDetails && licenseDetails.availableLicense && (
+					<Typography>{`SEATS ${licenseDetails.availableLicense} OF ${licenseDetails.purchaseLicense}`}</Typography>
+				)}
+				<Typography>Selected User(s): {checkedUser && checkedUser.length}</Typography>
 			</Box>
 			{props.listUsersResult.records && props.listUsersResult.records.length > 0 && (
 				<Box className='user-listing-head'>
@@ -280,61 +284,6 @@ export const User: React.FC<any> = (props) => {
 								</span>
 							</Typography>
 						</ListItem>
-						{/* <ListItem className='user-col2'>
-							<Typography
-								variant='body2'
-								className={sortingColumn === 'employeeCode' ? `sort-title ${sortOrder}` : 'sort-title asc'}
-								onClick={(e) => sortUserList(e, 'employeeCode')}
-							>
-								<span className='sortable-label'>
-									<span className='txt-wrap'>{t('empID')}</span> <SortIcon />
-								</span>
-							</Typography>
-						</ListItem>
-						<ListItem className='user-col3'>
-							<Typography
-								variant='body2'
-								className={sortingColumn === 'reportingToFirstName' ? `sort-title ${sortOrder}` : 'sort-title asc'}
-								onClick={(e) => sortUserList(e, 'reportingToFirstName')}
-							>
-								<span className='sortable-label'>
-									<span className='txt-wrap'>{t('reportingToLabel')}</span> <SortIcon />
-								</span>
-							</Typography>
-						</ListItem>
-						<ListItem className='user-col4'>
-							<Typography
-								variant='body2'
-								className={sortingColumn === 'organisationName' ? `sort-title ${sortOrder}` : 'sort-title asc'}
-								onClick={(e) => sortUserList(e, 'organisationName')}
-							>
-								<span className='sortable-label'>
-									<span className='txt-wrap'>{t('organizationLabel')}</span> <SortIcon />
-								</span>
-							</Typography>
-						</ListItem>
-						<ListItem className='user-col5'>
-							<Typography
-								variant='body2'
-								className={sortingColumn === 'headOrganisationName' ? `sort-title ${sortOrder}` : 'sort-title asc'}
-								onClick={(e) => sortUserList(e, 'headOrganisationName')}
-							>
-								<span className='sortable-label'>
-									<span className='txt-wrap'>{t('parentOrganizationLabel')}</span> <SortIcon />
-								</span>
-							</Typography>
-						</ListItem>
-						<ListItem className='user-col6'>
-							<Typography
-								variant='body2'
-								className={sortingColumn === 'roleName' ? `sort-title ${sortOrder}` : 'sort-title asc'}
-								onClick={(e) => sortUserList(e, 'roleName')}
-							>
-								<span className='sortable-label'>
-									<span className='txt-wrap'>{t('roleLabel')}</span> <SortIcon />
-								</span>
-							</Typography>
-						</ListItem> */}
 					</List>
 				</Box>
 			)}
@@ -466,17 +415,6 @@ export const User: React.FC<any> = (props) => {
 							</Box>
 						))}
 					<Box className='user-list-details'>
-						<Box className='licenses-details'>
-							<Typography>
-								Licenses Purchased: <strong>{licenseDetails.purchaseLicense}</strong>
-							</Typography>
-							<Typography>
-								License(s) Used: <strong>{licenseDetails.activeUser}</strong>
-							</Typography>
-							<Typography>
-								Available License(s): <strong>{licenseDetails.availableLicense}</strong>
-							</Typography>
-						</Box>
 						<TablePagination
 							component='div'
 							className='user-list-pagination'
@@ -489,7 +427,7 @@ export const User: React.FC<any> = (props) => {
 					</Box>
 				</Box>
 			) : (
-				props.listUsersSuccess && <NoAdminRecords />
+				props.listUsersSuccess && <NoAdminRecords addUserClick={addUserClick} {...props} />
 			)}
 		</Box>
 	);

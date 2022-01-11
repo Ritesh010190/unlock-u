@@ -911,6 +911,9 @@
 	"assignJobMgrTeamLabel":"Assign a job title, manager & team",
 	"deletingRole": "Delete Role?",
 	"userNotLogin": "Users will not be able to login into Unlock:OKR platform.",
+	"maxSelectionError": "You can select max {{maxSelection}} options",
+	"teamLabel": "Teams",
+	"searchAndSelectFromList": "Search and Select from the list",
 	"toConfirmEnter": "To confirm, please enter",
 	"whatShouldBeCloned": "What Should be Cloned?",
 	"clone": "Clone",
@@ -920,9 +923,11 @@
 	"manageDetailAndUsers": "Manage Details and Users Here!",
 	"goodJob":"Good Job!",
 	"managePermissionMessage": "Manage Permissions and other properties here!",
+	"searchAddJobTitleText":"Search or Add job title",
+	"searchReportingTo":"Search reporting to",
+	"assignTeam":"Assign a team",
 	"managePeopleLable": "Manage People",
 	"employeeId":"Empl. Id",
 	"reportingTo": "Reporting To",
-	"teamLabel": "Team",
 	"recentSession":"Recent Session"
 }

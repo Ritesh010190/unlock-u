@@ -37,8 +37,8 @@
 			padding-top: 0.625em;
 			.drawer-inner-content {
 				.drawer-tabs-panel {
-					max-height: calc(100vh - 225px);
-					min-height: calc(100vh - 225px);
+					max-height: calc(100vh - 220px);
+					min-height: calc(100vh - 220px);
 					overflow-y: auto;
 					@include custom-scrollbar;
 					padding: 3.75em 0;

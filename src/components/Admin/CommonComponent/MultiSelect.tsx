@@ -1,28 +1,104 @@
 import * as React from 'react';
+import { useCallback } from 'react';
 import Select from 'react-select';
+import _ from 'lodash';
+import { Avatar, Box, Typography } from '@material-ui/core';
 
 export const MultiSelect: React.FC<any> = (props) => {
-	const { userList, employeeList, customFilter, t, key, onSelectEmployee } = props;
+	const {
+		optionsList,
+		selectedOptions,
+		customFilter,
+		key,
+		onSelectOption,
+		fetchAsyncData,
+		performSearch,
+		placeHolder,
+		noOptionsMessage,
+		isSingleSelection,
+		closeMenuOnSelect,
+		onlyLabelTemplate,
+		avtarLabelTemplate,
+		showNoOptions,
+		selectClassName,
+		selectClassNamePrefix,
+	} = props;
 
-	const formatOptionLabel = ({ value, label, emailId }: any) => (
-		<div>
-			<div className='primary-text'>{label}</div>
-			<div className='secondary-text'>{emailId}</div>
-		</div>
+	const formatOptionLabel = ({ value, label, emailId }: any) => {
+		if (onlyLabelTemplate) {
+			return (
+				<div>
+					<div className='primary-text'>{label}</div>
+				</div>
+			);
+		} else if (avtarLabelTemplate) {
+			return (
+				<Box className='user-list-dropdown'>
+					<Avatar>{'SG'}</Avatar>
+					<Box className='user-details-content'>
+						<Typography variant='h4'>{label}</Typography>
+						<Typography variant='subtitle2'>{'SG'}</Typography>
+					</Box>
+				</Box>
+			);
+		} else {
+			return (
+				<div>
+					<div className='primary-text'>{label}</div>
+					<div className='secondary-text'>{emailId}</div>
+				</div>
+			);
+		}
+	};
+	const handleSearchThrottled = (value: any) => {
+		delayedQuery(value);
+	};
+	const delayedQuery = useCallback(
+		_.debounce((q) => _handleSearch(q), 800),
+		[]
 	);
+	const _handleSearch = async (value: string) => {
+		if (value.trim() !== '') {
+			performSearch(value);
+		}
+	};
 
+	const updateSelection = (selectedVal: any) => {
+		if (isSingleSelection === true) {
+			if (selectedOptions.length > 0) {
+				onSelectOption(selectedVal.filter((value: any) => value.value !== selectedOptions[0].value));
+			} else {
+				onSelectOption(selectedVal);
+			}
+		} else {
+			onSelectOption(selectedVal);
+		}
+	};
 	return (
 		<Select
 			key={key}
 			isMulti
-			closeMenuOnSelect={false}
-			options={userList}
-			value={employeeList}
+			closeMenuOnSelect={closeMenuOnSelect === true}
+			options={optionsList}
+			value={selectedOptions}
 			formatOptionLabel={formatOptionLabel}
-			placeholder={t('selectFromList')}
-			onChange={onSelectEmployee}
-			filterOption={customFilter}
-			noOptionsMessage={() => t('userNotFound')}
+			placeholder={placeHolder}
+			onChange={updateSelection}
+			onInputChange={(value) => {
+				if (fetchAsyncData === true) {
+					handleSearchThrottled(value);
+				}
+			}}
+			filterOption={(option: any, searchText: any) => {
+				if (fetchAsyncData === true) {
+					return true;
+				} else {
+					return customFilter(option, searchText);
+				}
+			}}
+			noOptionsMessage={() => (showNoOptions === true ? noOptionsMessage : null)}
+			className={selectClassName}
+			classNamePrefix={selectClassNamePrefix}
 		/>
 	);
 };

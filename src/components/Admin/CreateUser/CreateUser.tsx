@@ -4,11 +4,15 @@ import { useTranslation } from 'react-i18next';
 import { MainDrawer } from '../CommonComponent/MainDrawer';
 import { CreateUserDrawerForm } from './CreateUserDrawerForm';
 import '../styles/createUserDrawer.scss';
+import { Enums } from '../../../config/enums';
+import { defaultUserData } from '../../../config/users';
 
 export const CreateUser: React.FC<any> = (props) => {
 	const { openCreateUserDrawer, handleMenuClick } = props;
 	const { t } = useTranslation();
 	const [selectedAddNewUserTab, setselectedAddNewUserTab] = useState<any>(0);
+
+	const [userFormData, setUserFormData] = useState<any>(defaultUserData);
 	/**
 	 * Handle drawer actions
 	 */
@@ -43,6 +47,8 @@ export const CreateUser: React.FC<any> = (props) => {
 							{...props}
 							selectedAddNewUserTab={selectedAddNewUserTab}
 							handleTabChange={handleTabChange}
+							userFormData={userFormData}
+							setUserFormData={setUserFormData}
 						/>
 					</Box>
 				}
