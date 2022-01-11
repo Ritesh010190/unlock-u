@@ -56,6 +56,7 @@ export const CreateUser: React.FC<any> = (props) => {
 				handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
 				handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
 				handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
+				showAddAnother={true}
 			/>
 		</Fragment>
 	);
