@@ -113,7 +113,7 @@
 		}
 
 		.react-select__value-container {
-			padding: 0.5em 12px;
+			padding: 0.5em 14px;
 			.react-select__multi-value {
 				background: $otherColor20;
 				@include border-radius(24px);
@@ -121,7 +121,7 @@
 				padding-right: 0.125em;
 				.react-select__multi-value__label {
 					padding: 0px;
-					.user-list-dropdown {
+					.search-user-result {
 						@include flex;
 						align-items: center;
 						.MuiAvatar-root {
@@ -135,7 +135,7 @@
 							text-transform: uppercase;
 							background: $otherColor20;
 						}
-						.user-details-content {
+						.search-user-info {
 							padding-left: 0.625em;
 							.MuiTypography-subtitle2 {
 								display: none;
@@ -199,13 +199,13 @@
 			.react-select__value-container {
 				.react-select__multi-value {
 					.react-select__multi-value__label {
-						.user-list-dropdown {
+						.search-user-result {
 							.MuiAvatar-root {
 								width: 34px;
 								height: 24px;
 								@include border-radius(168px);
 							}
-							.user-details-content {
+							.search-user-info {
 								.MuiTypography-h4 {
 									text-transform: uppercase;
 								}
@@ -234,9 +234,9 @@
 
 			.react-select__option {
 				background: transparent;
-				padding: 0.3125em 0.8125em;
+				padding: 0.625em 0.8125em;
 				cursor: pointer;
-				.user-list-dropdown {
+				.search-user-result {
 					@include flex;
 					.MuiAvatar-root {
 						margin-right: 0.8125em;

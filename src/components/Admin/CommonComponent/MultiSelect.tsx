@@ -33,9 +33,11 @@ export const MultiSelect: React.FC<any> = (props) => {
 			);
 		} else if (avtarLabelTemplate) {
 			return (
-				<Box className='user-list-dropdown'>
-					<Avatar>{'SG'}</Avatar>
-					<Box className='user-details-content'>
+				<Box className='search-user-result'>
+					<Box className='search-user-img'>
+						<Avatar>{'SG'}</Avatar>
+					</Box>
+					<Box className='search-user-info'>
 						<Typography variant='h4'>{label}</Typography>
 						<Typography variant='subtitle2'>{'SG'}</Typography>
 					</Box>
