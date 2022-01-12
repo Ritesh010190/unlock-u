@@ -28,6 +28,17 @@
 						display:none;
 					}
 				}
+				&.user-col5{
+					.team-filter-btn{
+						padding: 0.25em;
+						.MuiTouchRipple-root{
+							display:none;
+						}
+						&:hover{
+							background-color: transparent;
+						}
+					}
+				}
 			}
 		}
 		.sort-title {
@@ -35,7 +46,7 @@
 				display: flex;
 				align-items: center;
 				cursor: pointer;
-				span {
+				 > span {
 					padding-right: 4px;
 				}
 				svg {
@@ -107,11 +118,13 @@
 					margin-right: 0.5em;
 					width: 2.14em;
 					height: 2.14em;
-					font-size: $fontSize4;
-					font-weight: $fontBold;
 				}
 				&.user-col1{
 					justify-content: space-between;
+					.MuiAvatar-root {
+						font-size: $fontSize4;
+						font-weight: $fontBold;
+					}
 					button {
 						padding: 0;
 						min-width: auto;
@@ -458,6 +471,42 @@
 	.okr-form-action {
 		.btn5 {
 			margin-left: 1.5em;
+		}
+	}
+}
+/*User Teams Search Filter*/
+.user-list-search-filter{
+	width: 360px;
+	margin-top: 0.5em;
+	margin-left: -0.5em;
+	z-index: 9;
+	.MuiPaper-elevation1 {
+		@include box-shadow(2px 2px 10px $primaryColor2Light1);
+		@include border-radius(6px);
+		&:before {
+			width: 0.75em;
+			height: 0.75em;
+			content: '';
+			position: absolute;
+			left: 0.6em;
+			top: -0.3em;
+			background: $whiteColor;
+			transform: rotate(45deg);
+		}
+	}
+	.sorting-options{
+		border-bottom: 1.4px solid $primaryColor2Light1;
+		.MuiListItem-root{
+			@include flex;
+			align-items: center;
+			.MuiListItemIcon-root{
+				min-width: auto;
+				svg{
+					width: 16px;
+					height: 16px;
+					margin-right: 1em;
+				}
+			}
 		}
 	}
 }

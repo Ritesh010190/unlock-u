@@ -16,6 +16,10 @@
 				top: 0.375em;
 				-webkit-animation: none;
 				animation: none;
+				width: 30px;
+				height: 26px;
+				transition: none;
+				line-height: 26px;
 				svg {
 					max-width: 14px;
 					max-height: 14px;
@@ -37,7 +41,7 @@
 				color: $primaryColor2;
 			}
 			/**dropdown menu**/
-			.rbt-menu.dropdown-menu {
+			.rbt-menu.dropdown-menu#async-pagination {
 				width: 360px !important;
 				max-height: 260px !important;
 				background-color: transparent;
