@@ -8,9 +8,9 @@ import {
 	defaultUserData,
 	UserDataProps,
 	userDataRequiredFields,
-	userDataFields,
 	prepareApiPayload,
 	prepareAddAnotherFormData,
+	isFieldValid
 } from '../UsersHelper';
 import { isValidEmail } from '../../../../config/utils';
 import { Enums } from '../../../../config/enums';
@@ -53,37 +53,14 @@ export const CreateUser: React.FC<any> = (props) => {
 		let isValid = true;
 		let errorList: any = {};
 		userDataRequiredFields.forEach((fieldName: string) => {
-			let validField = isFieldValid(fieldName);
-			if (validField === false) {
-				errorList[fieldName] = 'Error';
+			let fieldError = isFieldValid(fieldName, userFormData[fieldName], t);
+			if (fieldError !== '') {
+				errorList[fieldName] = fieldError;
 			}
-			isValid = isValid && validField;
+			isValid = isValid && fieldError !== '';
 		});
 		setFormError(errorList);
 		return isValid;
-	};
-
-	/**
-	 * validate a field
-	 * @param field string fieldname
-	 * @returns boolean
-	 */
-	const isFieldValid = (field: string): boolean => {
-		switch (field) {
-			case userDataFields.firstName:
-			case userDataFields.lastName:
-			case userDataFields.designation:
-				return userFormData[field].trim() !== '';
-			case userDataFields.emailId:
-				return !(userFormData.emailId.trim() === '' || !isValidEmail(userFormData.emailId));
-			case userDataFields.designation:
-				return userFormData[field].trim() !== '';
-			case userDataFields.teamId:
-			case userDataFields.roleId:
-				return !(userFormData[field] === 0 || userFormData[field].length === 0);
-			default:
-				return true;
-		}
 	};
 
 	/**

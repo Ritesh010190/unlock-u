@@ -1,6 +1,7 @@
 /** users section props */
 
 import { USER_ROLE_ID } from '../../../config/users';
+import { isValidEmail } from '../../../config/utils';
 
 export const userDataFields = {
 	firstName: 'firstName',
@@ -24,7 +25,7 @@ export interface UserDataProps {
 	teamId: number;
 }
 
-/** users section const / default values */
+/** users section default values */
 export const defaultUserData: UserDataProps = {
 	firstName: '',
 	lastName: '',
@@ -37,7 +38,43 @@ export const defaultUserData: UserDataProps = {
 };
 
 export const userDataRequiredFields = ['firstName', 'lastName', 'emailId', 'designation', 'roleId', 'teamId'];
+export const userDataRequiredFieldsErrorMsg: any = {
+	'firstName': 'firstNameRequired',
+	'lastName': 'lastNameRequired',
+	'emailIdInvalid': 'emailInvalid',
+	'emailId': 'emailRequired',
+	'designation': 'designationRequired',
+	'teamId': 'organizationRequired',
+};
 
+/**
+ * To check if a field is valid 
+ * @param field field to be checked
+ * @param fieldValue field value
+ * @param t translation function to fetch translation string
+ * @returns blank string in case of no error else return error text
+ */
+export const isFieldValid = (field: string, fieldValue: any, t: any): string => {
+	switch (field) {
+		case userDataFields.firstName:
+		case userDataFields.lastName:
+		case userDataFields.designation:
+			return fieldValue.trim() === '' ? t(userDataRequiredFieldsErrorMsg[field]) : '';
+		case userDataFields.emailId:
+			if(fieldValue.trim() === '') {
+				return t(userDataRequiredFieldsErrorMsg[field]);
+			} else if(!isValidEmail(fieldValue)) {
+				return t(userDataRequiredFieldsErrorMsg[field + 'Invalid']);
+			}
+			return '';
+		case userDataFields.teamId:
+		case userDataFields.roleId:
+			return (fieldValue === 0 || fieldValue.length === 0) ? t(userDataRequiredFieldsErrorMsg[field]) : '';
+			break;
+		default:
+			return '';
+	}
+};
 export const prepareApiPayload = (payload: any): UserDataProps => {
 	let createUserPayload: UserDataProps = defaultUserData;
 	createUserPayload.firstName = payload.firstName;
