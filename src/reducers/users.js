@@ -110,7 +110,7 @@ export default function usersReducer(state = INITIAL_STATE, action) {
 				editUsersStatus: 'error',
 			};
 
-		case actionTypes.UPDATE_STATUS: {
+		case actionTypes.UPDATE_USERS_STATUS: {
 			return {
 				...state,
 				listUserPending: false,

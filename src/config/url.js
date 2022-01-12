@@ -33,3 +33,6 @@ export const OkrTrial = `${BaseUrl}/okrtrial`;
 
 /** Admin */
 export const AdminRoles = `${BaseUrl}/okrauth`;
+
+/** User */
+export const AdminUser = `${BaseUrl}/user`;

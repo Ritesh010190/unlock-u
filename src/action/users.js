@@ -130,7 +130,7 @@ export const editUsers = (data) => {
 };
 
 export const updateStatus = () => ({
-	type: actionTypes.UPDATE_STATUS,
+	type: actionTypes.UPDATE_USERS_STATUS,
 });
 
 export const deleteUsers = (data) => {

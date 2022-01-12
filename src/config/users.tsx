@@ -8,28 +8,54 @@ export const userDataFields = {
 	designation: 'designation',
 	reportingTo: 'reportingTo',
 	roleId: 'roleId',
-	organizationId: 'organizationId',
+	teamId: 'teamId',
 };
-interface userDataProps {
+export interface UserDataProps {
 	firstName: string;
 	lastName: string;
 	emailId: string;
-	employeeCode: number;
+	employeeCode: string;
 	designation: string;
 	reportingTo: number;
 	roleId: number;
-	organizationId: number;
+	teamId: number;
 }
 
 /** users section const / default values */
 export const USER_ROLE_ID = 4;
-export const defaultUserData: userDataProps = {
+export const defaultUserData: UserDataProps = {
 	firstName: '',
 	lastName: '',
 	emailId: '',
-	employeeCode: 0,
+	employeeCode: '',
 	designation: '',
 	reportingTo: 0,
 	roleId: USER_ROLE_ID,
-	organizationId: 0,
+	teamId: 0,
 };
+
+export const userDataRequiredFields = [
+	'firstName',
+	'lastName',
+	'emailId',
+	'designation',
+	'roleId',
+	'teamId',
+];
+
+export const prepareApiPayload = (payload:any): UserDataProps => {
+	let createUserPayload: UserDataProps = defaultUserData;
+	createUserPayload.firstName = payload.firstName;
+	createUserPayload.lastName = payload.lastName;
+	createUserPayload.emailId = payload.emailId;
+	createUserPayload.employeeCode = payload.employeeCode;
+	createUserPayload.designation = payload.designation;
+	createUserPayload.roleId = payload.roleId;
+	if (payload.reportingTo && payload.reportingTo.length > 0){
+		createUserPayload.reportingTo = payload.reportingTo[0].value;
+	}
+	if (payload.teamId && payload.teamId.length > 0){
+		createUserPayload.teamId = payload.teamId[0].value;
+	}
+	return createUserPayload;
+}

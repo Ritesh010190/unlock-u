@@ -22,6 +22,8 @@ export const MultiSelect: React.FC<any> = (props) => {
 		showNoOptions,
 		selectClassName,
 		selectClassNamePrefix,
+		helperText,
+		error,
 	} = props;
 	const formatOptionLabel = ({ value, label, emailId, imagePath }: any) => {
 		switch (labelTemplate) {
@@ -107,6 +109,9 @@ export const MultiSelect: React.FC<any> = (props) => {
 			noOptionsMessage={() => (showNoOptions === true ? noOptionsMessage : null)}
 			className={selectClassName}
 			classNamePrefix={selectClassNamePrefix}
+			aria-errormessage={error}
+			aria-invalid={error !== ''}
+			aria-label={error}
 		/>
 	);
 };
