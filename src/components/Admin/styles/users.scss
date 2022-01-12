@@ -475,7 +475,7 @@
 	}
 }
 /*User Teams Search Filter*/
-.user-list-search-filter{
+.user-search-filter-popover{
 	width: 360px;
 	margin-top: 0.5em;
 	margin-left: -0.5em;
@@ -493,6 +493,43 @@
 			background: $whiteColor;
 			transform: rotate(45deg);
 		}
+		.user-team-lists{
+			.MuiListItemIcon-root{
+				margin-left: -0.5em;
+			}
+			.team-details {
+				@include flex;
+				padding: 0.25em 0 0.25em 0em;
+				.MuiListItemAvatar-root{
+					min-width: auto;
+					margin-top: 5px;
+					.MuiAvatar-root{
+						width: 36px;
+						height: 30px;
+						@include border-radius(168px);
+					}
+				}
+				.team-info{
+					margin-left: 0.5em;
+					.MuiTypography-h4{
+						padding-bottom: 0.25em;
+					}
+					.MuiTypography-subtitle2{
+						margin-right: 0.5em;
+						@include flex;
+						align-items: center;
+					}
+					svg{
+						margin-right: 0.25em;
+						width: 14px;
+						height: 14px;
+						path{
+							fill: $secondaryColor1;
+						}
+					}
+				}
+			}
+		}
 	}
 	.sorting-options{
 		border-bottom: 1.4px solid $primaryColor2Light1;
@@ -500,7 +537,6 @@
 			@include flex;
 			align-items: center;
 			.MuiListItemIcon-root{
-				min-width: auto;
 				svg{
 					width: 16px;
 					height: 16px;
