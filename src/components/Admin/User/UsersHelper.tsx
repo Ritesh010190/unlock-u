@@ -39,16 +39,16 @@ export const defaultUserData: UserDataProps = {
 
 export const userDataRequiredFields = ['firstName', 'lastName', 'emailId', 'designation', 'roleId', 'teamId'];
 export const userDataRequiredFieldsErrorMsg: any = {
-	'firstName': 'firstNameRequired',
-	'lastName': 'lastNameRequired',
-	'emailIdInvalid': 'emailInvalid',
-	'emailId': 'emailRequired',
-	'designation': 'designationRequired',
-	'teamId': 'organizationRequired',
+	firstName: 'firstNameRequired',
+	lastName: 'lastNameRequired',
+	emailIdInvalid: 'emailInvalid',
+	emailId: 'emailRequired',
+	designation: 'designationRequired',
+	teamId: 'organizationRequired',
 };
 
 /**
- * To check if a field is valid 
+ * To check if a field is valid
  * @param field field to be checked
  * @param fieldValue field value
  * @param t translation function to fetch translation string
@@ -61,15 +61,15 @@ export const isFieldValid = (field: string, fieldValue: any, t: any): string => 
 		case userDataFields.designation:
 			return fieldValue.trim() === '' ? t(userDataRequiredFieldsErrorMsg[field]) : '';
 		case userDataFields.emailId:
-			if(fieldValue.trim() === '') {
+			if (fieldValue.trim() === '') {
 				return t(userDataRequiredFieldsErrorMsg[field]);
-			} else if(!isValidEmail(fieldValue)) {
+			} else if (!isValidEmail(fieldValue)) {
 				return t(userDataRequiredFieldsErrorMsg[field + 'Invalid']);
 			}
 			return '';
 		case userDataFields.teamId:
 		case userDataFields.roleId:
-			return (fieldValue === 0 || fieldValue.length === 0) ? t(userDataRequiredFieldsErrorMsg[field]) : '';
+			return fieldValue === 0 || fieldValue.length === 0 ? t(userDataRequiredFieldsErrorMsg[field]) : '';
 			break;
 		default:
 			return '';

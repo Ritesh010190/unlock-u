@@ -10,7 +10,7 @@ import {
 	userDataRequiredFields,
 	prepareApiPayload,
 	prepareAddAnotherFormData,
-	isFieldValid
+	isFieldValid,
 } from '../UsersHelper';
 import { isValidEmail } from '../../../../config/utils';
 import { Enums } from '../../../../config/enums';
