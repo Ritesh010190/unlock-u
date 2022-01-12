@@ -30,7 +30,8 @@ import { editUsers } from '../AdminConstant';
 import { NoAdminRecords } from '../CommonComponent/NoAdminRecords';
 import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../svg/formElementIcons';
 import { OKRButton } from '../../Common/OKRButton';
-import { KababIcon, UnLockIcon, LockIcon, EditUserIcon, SortingIcon } from '../svg/CommonSvgIcon';
+import { KababIcon, UnLockIcon, LockIcon, SortingIcon, EditIcon, BottomArrowIcon } from '../svg/CommonSvgIcon';
+import { UserTeamSearchFilter } from './UserTeamsSearchFilter';
 
 export const User: React.FC<any> = (props) => {
 	const { getPermissionResult, licenseDetails, tabSelected, addUserClick } = props;
@@ -273,10 +274,9 @@ export const User: React.FC<any> = (props) => {
 							<Typography
 								variant='body2'
 								className={sortingColumn === 'organisationName' ? `sort-title ${sortOrder}` : 'sort-title asc'}
-								onClick={(e) => sortUserList(e, 'organisationName')}
 							>
 								<span className='sortable-label'>
-									<span className='txt-wrap'>{t('teamLabel')}</span> <SortingIcon />
+									<span className='txt-wrap'>{t('teamLabel')}</span> <UserTeamSearchFilter />
 								</span>
 							</Typography>
 						</ListItem>
@@ -384,7 +384,7 @@ export const User: React.FC<any> = (props) => {
 												<OKRButton
 													className='user-edit-icon'
 													handleClick={(e) => handleMenuClick(e, 'editUser', user)}
-													icon={<EditUserIcon />}
+													icon={<EditIcon />}
 												/>
 											)} */}
 											<OKRButton className='user-menu-btn' icon={<KababIcon />} />
