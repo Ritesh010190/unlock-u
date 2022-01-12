@@ -798,8 +798,10 @@ export const OkrListing: React.FC<any> = (props) => {
 		year: number,
 		okr?: any
 	) => {
+		const selectedYear = getLocalStorageItem('year') || year;
+		const cycleId = getLocalStorageItem('cycleId') || currentCycleId;
 		setShowEditLoader({ status: 'pending', id: goalKeyId });
-		const data = { goalKeyId: goalKeyId, currentValue: value, year: year };
+		const data = { goalKeyId: goalKeyId, currentValue: value, year: selectedYear };
 		const resp = await props.updateKrProgressValue(data);
 		if (resp && resp.data.status === Enums.STATUS_SUCCESS) {
 			// if (okr?.expand) {
@@ -887,7 +889,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			props.filterMyOkr(updatedList);
 			setShowEditLoader({ status: '', id: 0 });
 
-			const data = `empId=${userDetail.employeeId}&cycle=${currentCycleId}&year=${year}`;
+			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			props.getDashboardProgress(data, true);
 			props.getDeltaScore(data, false);
 		} else {

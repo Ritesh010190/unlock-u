@@ -589,6 +589,7 @@ function getKrItemTemplate(data: any, relaxMapContext: any) {
 							showEditLoader={props.showEditLoader}
 							currentUser={currentUser}
 							okrMasterData={props.okrMasterData}
+							isScoreLocked={props.listOkrResult.isScoreLocked}
 						/>
 
 						{kr.krStatusId === Enums.KR_STATUS_PENDING ? (

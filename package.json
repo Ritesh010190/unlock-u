@@ -1,6 +1,6 @@
 {
 	"name": "okr-portal",
-	"version": "2.9.10",
+	"version": "2.9.11",
 	"private": true,
 	"devDependencies": {
 		"@azure/msal-browser": "^2.14.2",
