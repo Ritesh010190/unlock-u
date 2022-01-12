@@ -1,6 +1,7 @@
 @import '../../Admin/styles/globalVariable.scss';
 body.admin-body-class {
-	.admin-search-no-record {
+	.admin-search-no-record,
+	.user-quick-search-popover .MuiPopover-paper .search-user-inner .search-no-record {
 		padding: 10px 10px;
 		.no-record-message {
 			.MuiTypography-h2 {
@@ -10,11 +11,15 @@ body.admin-body-class {
 				text-transform: capitalize;
 				font-family: $adminFontFamily;
 			}
-			.MuiTypography-body2 {
+			.MuiTypography-body2,
+			.MuiTypography-h3 {
 				text-transform: uppercase;
 				color: $secondaryColor1;
 				font-weight: $fontBold;
 				font-family: $adminFontFamily;
+				font-size: $fontSize5;
+				line-height: $lineHeight5;
+				text-align: center;
 			}
 			object {
 				margin-top: 25px;
