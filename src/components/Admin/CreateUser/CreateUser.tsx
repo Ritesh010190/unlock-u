@@ -6,19 +6,41 @@ import { CreateUserDrawerForm } from './CreateUserDrawerForm';
 import '../styles/createUserDrawer.scss';
 import { Enums } from '../../../config/enums';
 import { defaultUserData } from '../../../config/users';
+import { checkForSpace, isValidEmail } from '../../../config/utils';
 
 export const CreateUser: React.FC<any> = (props) => {
 	const { openCreateUserDrawer, handleMenuClick } = props;
 	const { t } = useTranslation();
 	const [selectedAddNewUserTab, setselectedAddNewUserTab] = useState<any>(0);
+	const [userForm, setUserForm] = useState<any>({
+		firstName: '',
+		emailAddress: ''
+	})
 
 	const [userFormData, setUserFormData] = useState<any>(defaultUserData);
 	/**
 	 * Handle drawer actions
 	 */
+
+	const validateUserForm = () => {
+		const userObj = { ...userForm };
+		let isValidForm = true;
+		if(userObj.firstName !== ''){
+			if (checkForSpace(userObj.firstName)) {
+				isValidForm = false;
+			}
+		} else if ( userObj.emailAddress !== '' ){
+			if (!isValidEmail(userObj.emailAddress)) {
+				isValidForm = false;
+			}
+		}
+		return isValidForm;
+	}
+
 	const handleDrawerClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
 		event.preventDefault();
 		if (type === 'save') {
+			validateUserForm();
 			handleMenuClick(event, 'addNewUsers');
 		} else if (type === 'cancel') {
 			handleMenuClick(event, 'addNewUsers');
