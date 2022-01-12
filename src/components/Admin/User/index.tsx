@@ -17,16 +17,14 @@ import UserImage from '../../../images/my-user-bg.svg';
 import { useSnackbar } from 'notistack';
 import { getRandomBackgroundColor, getRandomColor, getUserDetails, getUserName } from '../../../config/utils';
 import '../../Admin/styles/users.scss';
-import { UnLockIconUser } from '../../../config/svg/Action';
-import { EditIcon, LockIcon, SortIcon } from '../../../config/svg/CommonSvg';
 import _ from 'lodash';
-import { LockIconPurple } from '../../../config/svg/Action';
 import { useTranslation } from 'react-i18next';
-import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import { checkPermission } from '../../../config/rolePermission';
 import { editUsers } from '../AdminConstant';
 import { NoAdminRecords } from '../CommonComponent/NoAdminRecords';
 import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../svg/formElementIcons';
+import { OKRButton } from '../../Common/OKRButton';
+import { KababIcon, UnLockIcon, LockIcon, EditUserIcon, SortingIcon } from '../svg/CommonSvgIcon';
 
 export const User: React.FC<any> = (props) => {
 	const { getPermissionResult, licenseDetails, tabSelected, addUserClick } = props;
@@ -225,7 +223,7 @@ export const User: React.FC<any> = (props) => {
 								onClick={(e) => sortUserList(e, 'firstName')}
 							>
 								<span className='sortable-label'>
-									<span className='txt-wrap'>{t('nameLabel')}</span> <SortIcon />
+									<span className='txt-wrap'>{t('nameLabel')}</span> <SortingIcon />
 								</span>
 							</Typography>
 						</ListItem>
@@ -236,7 +234,7 @@ export const User: React.FC<any> = (props) => {
 								onClick={(e) => sortUserList(e, 'roleName')}
 							>
 								<span className='sortable-label'>
-									<span className='txt-wrap'>{t('roleLabel')}</span> <SortIcon />
+									<span className='txt-wrap'>{t('roleLabel')}</span> <SortingIcon />
 								</span>
 							</Typography>
 						</ListItem>
@@ -247,7 +245,7 @@ export const User: React.FC<any> = (props) => {
 								onClick={(e) => sortUserList(e, 'employeeCode')}
 							>
 								<span className='sortable-label'>
-									<span className='txt-wrap'>{t('employeeId')}</span> <SortIcon />
+									<span className='txt-wrap'>{t('employeeId')}</span> <SortingIcon />
 								</span>
 							</Typography>
 						</ListItem>
@@ -258,7 +256,7 @@ export const User: React.FC<any> = (props) => {
 								onClick={(e) => sortUserList(e, 'reportingToFirstName')}
 							>
 								<span className='sortable-label'>
-									<span className='txt-wrap'>{t('reportingToLabel')}</span> <SortIcon />
+									<span className='txt-wrap'>{t('reportingToLabel')}</span> <SortingIcon />
 								</span>
 							</Typography>
 						</ListItem>
@@ -269,7 +267,7 @@ export const User: React.FC<any> = (props) => {
 								onClick={(e) => sortUserList(e, 'organisationName')}
 							>
 								<span className='sortable-label'>
-									<span className='txt-wrap'>{t('teamLabel')}</span> <SortIcon />
+									<span className='txt-wrap'>{t('teamLabel')}</span> <SortingIcon />
 								</span>
 							</Typography>
 						</ListItem>
@@ -280,7 +278,7 @@ export const User: React.FC<any> = (props) => {
 								onClick={(e) => sortUserList(e, 'recentSession')}
 							>
 								<span className='sortable-label'>
-									<span className='txt-wrap'>{t('recentSession')}</span> <SortIcon />
+									<span className='txt-wrap'>{t('recentSession')}</span> <SortingIcon />
 								</span>
 							</Typography>
 						</ListItem>
@@ -295,7 +293,7 @@ export const User: React.FC<any> = (props) => {
 							<Box key={`userList${user.employeeId}`} className='user-listing-content'>
 								<List component='ul'>
 									<ListItem className='user-col1'>
-										<Box display='flex' alignItems='center'>
+										<Box className='user-col1-left' display='flex' alignItems='center'>
 											{loginUser && loginUser.employeeId === user.employeeId ? (
 												<FormControlLabel
 													control={
@@ -351,40 +349,35 @@ export const User: React.FC<any> = (props) => {
 											</Box>
 										</Box>
 										<Box className='user-actions'>
-											{checkPermission(getPermissionResult.employeePermissions, editUsers) ? (
-												<Button onClick={(e) => handleMenuClick(e, 'editUser', user)}>
-													<EditIcon />
-												</Button>
-											) : (
-												<></>
-											)}
 											{user && user.lockStatus === -1 && (
 												//lockStatus = -1 - for first 15 day of quatrer start - We are using lock gray ICON with confirmation msg
 												// <Tooltip title={t('userAlreadyUnlocked')} arrow>
-												<Button className='unlock-purple-btn'>
-													<UnLockIconUser />
-												</Button>
+												<OKRButton className='unlock-purple-btn' icon={<UnLockIcon />} />
 												// </Tooltip>
 											)}
 											{user && user.lockStatus === 0 && (
 												//lockStatus = 0 (default) - action btn manual unlock - We are using lock gray ICON
-												<Button onClick={(e) => handleMenuClick(e, 'unlockOkr', user)}>
-													<LockIcon />
-												</Button>
+												<OKRButton handleClick={(e) => handleMenuClick(e, 'unlockOkr', user)} icon={<LockIcon />} />
 											)}
 											{user && user.lockStatus === 1 && (
 												//lockStatus = 1 - action btn approve users unlock request - We are using lock purple ICON
-												<Button onClick={(e) => handleMenuClick(e, 'unlockOkr', user)}>
-													<LockIconPurple />
-												</Button>
+												<OKRButton handleClick={(e) => handleMenuClick(e, 'unlockOkr', user)} icon={<LockIcon />} />
 											)}
 											{user && user.lockStatus === 2 && (
 												//lockStatus = 2 - user request Approved or manually unlocked - We are using unlock purple ICON
 												// <Tooltip title={t('userAlreadyUnlocked')} arrow>
-												<Button className='unlock-purple-btn'>
-													<UnLockIconUser />
-												</Button>
+												<OKRButton className='unlock-purple-btn' icon={<UnLockIcon />} />
 												// </Tooltip>
+											)}
+											{checkPermission(getPermissionResult.employeePermissions, editUsers) && (
+												<OKRButton
+													className='user-edit-icon'
+													handleClick={(e) => handleMenuClick(e, 'editUser', user)}
+													icon={<EditUserIcon />}
+												/>
+											)}
+											{checkPermission(getPermissionResult.employeePermissions, editUsers) && (
+												<OKRButton className='user-menu-btn' icon={<KababIcon />} />
 											)}
 										</Box>
 									</ListItem>
