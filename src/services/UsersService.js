@@ -21,7 +21,7 @@ import {
 	LICENSE_DETAILS,
 } from '../config/api-url';
 
-export const getUsersListAPI = (data, queryString) => postRequest(`${LIST_USER}?${queryString}`, data);
+export const getUsersListAPI = (data, queryString) => getRequest(`${LIST_USER}?${queryString}`, data);
 export const getSearchUsersListAPI = (data) => getRequest(`${SEARCH_USER}?${data}`, data);
 export const addUsersAPI = (data) => postRequest(`${ADD_USER}`, data);
 export const addAdUsersAPI = (data) => postRequest(`${ADD_AD_USER}`, data);

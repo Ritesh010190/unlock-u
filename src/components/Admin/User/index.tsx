@@ -15,7 +15,13 @@ import {
 } from '@material-ui/core';
 import UserImage from '../../../images/my-user-bg.svg';
 import { useSnackbar } from 'notistack';
-import { getRandomBackgroundColor, getRandomColor, getUserDetails, getUserName } from '../../../config/utils';
+import {
+	getRandomBackgroundColor,
+	getRandomColor,
+	getTeamFilterQueryString,
+	getUserDetails,
+	getUserName,
+} from '../../../config/utils';
 import '../../Admin/styles/users.scss';
 import _ from 'lodash';
 import { useTranslation } from 'react-i18next';
@@ -28,8 +34,6 @@ import { KababIcon, UnLockIcon, LockIcon, EditUserIcon, SortingIcon } from '../s
 
 export const User: React.FC<any> = (props) => {
 	const { getPermissionResult, licenseDetails, tabSelected, addUserClick } = props;
-
-	console.log(props.listUsersResult);
 
 	const [isApiCalled, setIsApiCalled] = useState(false);
 	const [userList, setUserList] = useState([]);
@@ -192,12 +196,17 @@ export const User: React.FC<any> = (props) => {
 	};
 	/***** ==========  Searching end =========== *****/
 
+	const getTitle = (txt: string) => {
+		return t(txt);
+	};
 	return (
 		<Box className='admin-tabpanel-inner'>
 			<Box className='admin-tabpanel-head'>
 				<Typography variant='h2'>{t('managePeopleLable')}</Typography>
-				{licenseDetails && licenseDetails.availableLicense && (
+				{licenseDetails && licenseDetails.availableLicense ? (
 					<Typography>{`SEATS ${licenseDetails.availableLicense} OF ${licenseDetails.purchaseLicense}`}</Typography>
+				) : (
+					<></>
 				)}
 				<Typography>Selected User(s): {checkedUser && checkedUser.length}</Typography>
 			</Box>
@@ -351,9 +360,9 @@ export const User: React.FC<any> = (props) => {
 										<Box className='user-actions'>
 											{user && user.lockStatus === -1 && (
 												//lockStatus = -1 - for first 15 day of quatrer start - We are using lock gray ICON with confirmation msg
-												// <Tooltip title={t('userAlreadyUnlocked')} arrow>
-												<OKRButton className='unlock-purple-btn' icon={<UnLockIcon />} />
-												// </Tooltip>
+												<Tooltip title={getTitle('userAlreadyUnlocked')} arrow>
+													<OKRButton className='unlock-purple-btn' icon={<UnLockIcon />} />
+												</Tooltip>
 											)}
 											{user && user.lockStatus === 0 && (
 												//lockStatus = 0 (default) - action btn manual unlock - We are using lock gray ICON
@@ -365,20 +374,20 @@ export const User: React.FC<any> = (props) => {
 											)}
 											{user && user.lockStatus === 2 && (
 												//lockStatus = 2 - user request Approved or manually unlocked - We are using unlock purple ICON
-												// <Tooltip title={t('userAlreadyUnlocked')} arrow>
-												<OKRButton className='unlock-purple-btn' icon={<UnLockIcon />} />
-												// </Tooltip>
+												<Tooltip title={getTitle('userAlreadyUnlocked')} arrow>
+													<OKRButton className='unlock-purple-btn' icon={<UnLockIcon />} />
+												</Tooltip>
 											)}
-											{checkPermission(getPermissionResult.employeePermissions, editUsers) && (
+
+											{/* Not in scope 2.9.12 */}
+											{/* {checkPermission(getPermissionResult.employeePermissions, editUsers) && (
 												<OKRButton
 													className='user-edit-icon'
 													handleClick={(e) => handleMenuClick(e, 'editUser', user)}
 													icon={<EditUserIcon />}
 												/>
-											)}
-											{checkPermission(getPermissionResult.employeePermissions, editUsers) && (
-												<OKRButton className='user-menu-btn' icon={<KababIcon />} />
-											)}
+											)} */}
+											<OKRButton className='user-menu-btn' icon={<KababIcon />} />
 										</Box>
 									</ListItem>
 									<ListItem className='user-col2'>
@@ -437,7 +446,7 @@ export const User: React.FC<any> = (props) => {
 						<TablePagination
 							component='div'
 							className='user-list-pagination'
-							count={props.listUsersResult.totalRecords}
+							count={props.listUsersResult.pagingInfo && props.listUsersResult.pagingInfo.totalRecords}
 							page={pageIndex > 1 ? pageIndex - 1 : 0}
 							onChangePage={handleChangePage}
 							rowsPerPage={pageSize}
