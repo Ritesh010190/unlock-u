@@ -39,6 +39,8 @@
 					padding-right: 4px;
 				}
 				svg {
+					width: 10px;
+					height: 10px;
 					margin-top: 0px;
 					@include transition-rotate;
 				}
@@ -103,29 +105,25 @@
 				}
 				.MuiAvatar-root {
 					margin-right: 0.5em;
-					width: 2.15em;
-					height: 2.15em;
-					font-size: 1em;
+					width: 2.14em;
+					height: 2.14em;
+					font-size: $fontSize4;
+					font-weight: $fontBold;
 				}
 				&.user-col1{
 					justify-content: space-between;
-				}
-				&.user-col5{
-					.user-team-chip{
-						padding: 0;
-						.MuiAvatar-root{
-							width: 34px;
-							height: 24px;
-							margin-left: 0;
-						}
-					}
-				}
-				&.user-col7 {
 					button {
+						padding: 0;
 						min-width: auto;
-						width: 2.25em;
-						height: 2.25em;
+						width: 24px;
+						height: 24px;
 						@include border-radius(100%);
+						margin-left: 0.5em;
+						@include transition(0.25s);
+						svg{
+							width: 14px;
+							height: 14px;
+						}
 						&.unlock-purple-btn {
 							svg {
 								path {
@@ -133,7 +131,46 @@
 								}
 							}
 						}
+						&.user-edit-icon{
+							opacity: 0;
+						}
+						&.user-menu-btn{
+							opacity: 0;
+							margin-left:0;
+							svg{
+								path{
+									fill: $primaryColor1;
+								}
+							}
+						}
 					}
+				}
+				&.user-col5{
+					.user-team-chip{
+						padding: 0 10px 0 0;
+						@include border-radius(12px);
+						font-size: $fontSize5;
+						.MuiAvatar-root{
+							width: 34px;
+							height: 24px;
+							margin-left: 0;
+							@include border-radius(12px);
+							position: relative;
+							border: 1.4px solid $whiteColor;
+						}
+					}
+				}
+			}
+			&:hover{
+				li{
+					&.user-col1{
+						button{
+							&.user-edit-icon,
+							&.user-menu-btn{
+								opacity: 1;
+							}
+						}
+					}	
 				}
 			}
 		}
@@ -160,9 +197,15 @@
 				padding-right: 0.75em;
 				&.user-col1 {
 					@include flex;
-					width: 29%;
+					width: 28%;
 					padding-left: 1.5em;
-					padding-right: 3em;
+					.user-col1-left{
+						min-width: calc(100% - 90px);
+						max-width: calc(100% - 90px);
+					}
+					.MuiFormControlLabel-root{
+						margin-right: 0.5em;
+					}
 				}
 				&.user-col2{
 					width: 11%;
@@ -171,13 +214,13 @@
 					width: 10%;
 				}
 				&.user-col4 {
-					width: 20%;
+					width: 19%;
 				}
 				&.user-col5 {
 					width: 20%;
 				}
 				&.user-col6 {
-					width: 10%;
+					width: 12%;
 				}
 			}
 		}
