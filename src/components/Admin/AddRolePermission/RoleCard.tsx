@@ -1,4 +1,4 @@
-import React, { Fragment, useState, useRef, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Avatar, Box, ListItem, ListItemAvatar, ListItemText, TextField, Tooltip, Typography } from '@material-ui/core';
 import '../styles/rolesPage.scss';
 import { OKRButton } from '../../Common/OKRButton';
@@ -18,6 +18,8 @@ import { Enums } from '../../../config/enums';
 import { DescriptionTooltip } from '../CommonComponent/DescriptionTooltip';
 import { checkPermission } from '../../../config/rolePermission';
 import { deleteRole, editExistingRole } from './../AdminConstant';
+import { AddIconFilled } from '../../../config/svg/Action';
+import { SearchUserPopover } from '../../V2/Goals/SearchUserPopover';
 
 export const RoleCard: React.FC<any> = (props) => {
 	const {
@@ -32,6 +34,9 @@ export const RoleCard: React.FC<any> = (props) => {
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
 	const [roleName, setRoleName] = useState<string>(roleDetail.roleName);
+	const [addUserAnchorEl, setAddUserAnchorEl] = useState<HTMLElement | null>(null);
+	const [addUserOpen, setAddUserOpen] = useState<boolean>(false);
+	const [customStyle, setCustomStyle] = useState<Boolean>(false);
 
 	const handleClick = (event: any) => {
 		setAnchorEl(anchorEl ? null : event.currentTarget);
@@ -49,6 +54,40 @@ export const RoleCard: React.FC<any> = (props) => {
 			props.updateRoleName({ roleId: roleDetail.roleId, roleName: roleName });
 		} else if (roleName.trim() === '') {
 			setRoleName(roleDetail.roleName);
+		}
+	};
+
+	const handleAddUsersClick = (event: any) => {
+		setAddUserAnchorEl(addUserAnchorEl ? null : event.currentTarget);
+		setAddUserOpen(true);
+	}
+
+	const onSelectedUser = async (selected: any) => {
+		let data = {
+			"roleId": roleDetail.roleId,
+			"employeeIds": [selected[0].employeeId],
+		}
+		const response = await props.assignRole(data);
+		if (response && response.data.status === 200) {
+			props.showApiMsgs(t('userAdded', {roleName: roleDetail.roleName}), 'success');
+			setAddUserOpen(false);
+			setAddUserAnchorEl(null);
+			props.fetchRolePermission();
+		} else {
+			const responseAPI = response.data.messageList;
+			const keys = Object.keys(responseAPI);
+			const messages = keys.map((item) => responseAPI[item]);
+			setAddUserOpen(false);
+			setAddUserAnchorEl(null);
+			props.showApiMsgs(`${messages}`, 'error');
+		}
+	};
+
+	const handleSearchUserInputChange = (input: any, _searchUserRef: any) => {
+		if (input === '') {
+			setCustomStyle(false);
+		} else {
+			setCustomStyle(true);
 		}
 	};
 
@@ -197,6 +236,21 @@ export const RoleCard: React.FC<any> = (props) => {
 						<Avatar alt='Remy Sharp'>{roleDetail.totalAssignedEmployees}</Avatar>
 					</AvatarGroup>
 				</Box>
+				<OKRButton 
+					icon={<AddIconFilled />} 
+					handleClick={(e) => handleAddUsersClick(e)} 
+				/>
+				<SearchUserPopover
+					{...props}
+					addContributorAnchorEl={addUserAnchorEl}
+					addContributorOpen={addUserOpen}
+					setAddContributorOpen={setAddUserOpen}
+					setAddContributorAnchorEl={setAddUserAnchorEl}
+					isCustomStyle={customStyle}
+					onSelectedUser={onSelectedUser}
+					handleSearchUserInputChange={handleSearchUserInputChange}
+					addUserInRole={true} //Flag to role only
+				/>
 				<Box className='role-status'>
 					<Typography variant='subtitle2' className={roleDetail.isActive ? '' : 'inactive'}>
 						{roleDetail.isActive ? t('activeLabel') : t('inactiveLabel')}
