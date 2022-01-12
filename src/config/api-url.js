@@ -8,6 +8,7 @@ import {
 	GuideTour,
 	Onboarding,
 	AdminRoles,
+	OkrUserManagement,
 } from './url';
 
 export const NOTIFICATION = `${NOTIFICATION_BASE_URL}/Notifications`;
@@ -26,7 +27,7 @@ export const RESET_PASSWORD = `${UserManagement}/User/ResetPassword`;
 export const RESET_PASSWORD_MAIL = `${UserManagement}/User/ReSendResetPasswordMail`;
 export const OKR_STATUS = `${UserManagement}/Master/GetAllOkrFilters`;
 export const MASTER_DATA = `${UserManagement}/Master/GetAllMaster`;
-export const LIST_USER = `${UserManagement}/User/MultiSearchUserList`;
+export const LIST_USER = `${OkrUserManagement}/users`;
 export const ADD_USER = `${UserManagement}/User/AddUser`;
 export const ADD_AD_USER = `${UserManagement}/User/AddAdUser`;
 export const EDIT_USER = `${UserManagement}/User/EditUser`;
