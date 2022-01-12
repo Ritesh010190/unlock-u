@@ -301,6 +301,13 @@
 				}
 			}
 		}
+		.user-role-info {
+			@include flex;
+			align-items: center;
+			.user-quick-search {
+				margin-left: 5px;
+			}
+		}
 	}
 }
 .role-description-popup {
