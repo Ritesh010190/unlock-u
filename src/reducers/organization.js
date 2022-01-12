@@ -12,6 +12,9 @@ const INITIAL_STATE = {
 	callApi: false,
 	allUsers: [],
 	fetchAllUsersSuccess: false,
+	fetchAllOrganisationsStatus: false,
+	organisations: [],
+
 };
 
 export default function organizationReducer(state = INITIAL_STATE, action) {
@@ -85,6 +88,28 @@ export default function organizationReducer(state = INITIAL_STATE, action) {
 				...state,
 				allUsers: action.error,
 				allUsersSuccess: false,
+			};
+		}
+
+		case actionTypes.FETCH_ALL_ORGANISATIONS_PENDING: {
+			return {
+				...state,
+				fetchAllOrganisationsStatus: 'pending',
+				organisations: [],
+			};
+		}
+		case actionTypes.FETCH_ALL_ORGANISATIONS_SUCCESS: {
+			return {
+				...state,
+				fetchAllOrganisationsStatus: 'success',
+				organisations: action.payload.entity,
+			};
+		}
+		case actionTypes.FETCH_ALL_ORGANISATIONS_FAILED: {
+			return {
+				...state,
+				fetchAllOrganisationsStatus: 'failed',
+				organisations: action.error,
 			};
 		}
 		default:

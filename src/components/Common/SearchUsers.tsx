@@ -131,7 +131,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 		}
 		const { entityList, paggingInfo } = resp.data;
 		let list = entityList;
-		if (module === 'myGoal') {
+		if (module === 'myGoal' && !props.addUserInRole) {
 			list =
 				entityList &&
 				entityList.filter((item: any) => item.searchType === 2 || item.employeeId !== userDetail.employeeId);
@@ -281,8 +281,14 @@ export const SearchUsers: React.FC<any> = (props) => {
 				if (
 					!selected.find(
 						(item: any) => (item.searchType === 1 || !item.searchType) && item.employeeId === userDetail.employeeId
-					)
+					) && !props.addUserInRole
 				) {
+					if (isLeaderClicked === true) {
+						selected.isLeaderClicked = true;
+						setIsLeaderClicked(false);
+					}
+					onSelectedUser(selected, ref);
+				} else if(props.addUserInRole) {
 					if (isLeaderClicked === true) {
 						selected.isLeaderClicked = true;
 						setIsLeaderClicked(false);
