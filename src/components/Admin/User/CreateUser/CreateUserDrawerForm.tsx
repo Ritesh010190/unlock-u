@@ -35,7 +35,7 @@ export const CreateUserDrawerForm: React.FC<any> = (props) => {
 				aria-label='Admin Tabs'
 			>
 				<Tab label={t('createUserLabel')} value={0} {...a11yProps(0)} />
-				<Tab label={t('uploadMultipleUserLabel')} value={1} {...a11yProps(1)} />
+				{/* <Tab label={t('uploadMultipleUserLabel')} value={1} {...a11yProps(1)} /> */}
 			</Tabs>
 			<Box className='drawer-tabs-panel'>
 				{selectedAddNewUserTab === 0 && (
