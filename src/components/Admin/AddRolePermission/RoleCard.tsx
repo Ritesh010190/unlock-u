@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Avatar, Box, ListItem, ListItemAvatar, ListItemText, TextField, Tooltip, Typography } from '@material-ui/core';
 import '../styles/rolesPage.scss';
+import '../styles/userSearchPopover.scss';
 import { OKRButton } from '../../Common/OKRButton';
 import {
 	KababIcon,
@@ -10,6 +11,7 @@ import {
 	DeleteIcon,
 	UserAvtarIcon,
 	SettingIcon,
+	AddIconSvg,
 } from './../svg/CommonSvgIcon';
 import { useTranslation } from 'react-i18next';
 import { PopperMenu } from '../CommonComponent/PopperMenu';
@@ -18,7 +20,6 @@ import { Enums } from '../../../config/enums';
 import { DescriptionTooltip } from '../CommonComponent/DescriptionTooltip';
 import { checkPermission } from '../../../config/rolePermission';
 import { deleteRole, editExistingRole } from './../AdminConstant';
-import { AddIconFilled } from '../../../config/svg/Action';
 import { SearchUserPopover } from '../../V2/Goals/SearchUserPopover';
 
 export const RoleCard: React.FC<any> = (props) => {
@@ -60,16 +61,16 @@ export const RoleCard: React.FC<any> = (props) => {
 	const handleAddUsersClick = (event: any) => {
 		setAddUserAnchorEl(addUserAnchorEl ? null : event.currentTarget);
 		setAddUserOpen(true);
-	}
+	};
 
 	const onSelectedUser = async (selected: any) => {
 		let data = {
-			"roleId": roleDetail.roleId,
-			"employeeIds": [selected[0].employeeId],
-		}
+			roleId: roleDetail.roleId,
+			employeeIds: [selected[0].employeeId],
+		};
 		const response = await props.assignRole(data);
 		if (response && response.data.status === 200) {
-			props.showApiMsgs(t('userAdded', {roleName: roleDetail.roleName}), 'success');
+			props.showApiMsgs(t('userAdded', { roleName: roleDetail.roleName }), 'success');
 			setAddUserOpen(false);
 			setAddUserAnchorEl(null);
 			props.fetchRolePermission();
@@ -221,36 +222,39 @@ export const RoleCard: React.FC<any> = (props) => {
 				</Box>
 			</Box>
 			<Box className='role-content'>
-				<Box
-					className='user-avatar-count'
-					onClick={() =>
-						checkPermission(getPermissionResult?.employeePermissions, editExistingRole)
-							? handleManageUsersTab(roleDetail)
-							: {}
-					}
-				>
-					<AvatarGroup max={1}>
-						<Avatar alt='User Avtar'>
-							<UserAvtarIcon />
-						</Avatar>
-						<Avatar alt='Remy Sharp'>{roleDetail.totalAssignedEmployees}</Avatar>
-					</AvatarGroup>
+				<Box className='user-role-info'>
+					<Box
+						className='user-avatar-count'
+						onClick={() =>
+							checkPermission(getPermissionResult?.employeePermissions, editExistingRole)
+								? handleManageUsersTab(roleDetail)
+								: {}
+						}
+					>
+						<AvatarGroup max={1}>
+							<Avatar alt='User Avtar'>
+								<UserAvtarIcon />
+							</Avatar>
+							<Avatar alt='Remy Sharp'>{roleDetail.totalAssignedEmployees}</Avatar>
+						</AvatarGroup>
+					</Box>
+					<Box className='user-quick-search'>
+						<OKRButton className='add-btn2' icon={<AddIconSvg />} handleClick={(e) => handleAddUsersClick(e)} />
+						<SearchUserPopover
+							{...props}
+							addContributorAnchorEl={addUserAnchorEl}
+							addContributorOpen={addUserOpen}
+							setAddContributorOpen={setAddUserOpen}
+							setAddContributorAnchorEl={setAddUserAnchorEl}
+							isCustomStyle={customStyle}
+							onSelectedUser={onSelectedUser}
+							handleSearchUserInputChange={handleSearchUserInputChange}
+							addUserInRole={true} //Flag to role only
+							popperAddClassName={'user-quick-search-popover'}
+						/>
+					</Box>
 				</Box>
-				<OKRButton 
-					icon={<AddIconFilled />} 
-					handleClick={(e) => handleAddUsersClick(e)} 
-				/>
-				<SearchUserPopover
-					{...props}
-					addContributorAnchorEl={addUserAnchorEl}
-					addContributorOpen={addUserOpen}
-					setAddContributorOpen={setAddUserOpen}
-					setAddContributorAnchorEl={setAddUserAnchorEl}
-					isCustomStyle={customStyle}
-					onSelectedUser={onSelectedUser}
-					handleSearchUserInputChange={handleSearchUserInputChange}
-					addUserInRole={true} //Flag to role only
-				/>
+
 				<Box className='role-status'>
 					<Typography variant='subtitle2' className={roleDetail.isActive ? '' : 'inactive'}>
 						{roleDetail.isActive ? t('activeLabel') : t('inactiveLabel')}
