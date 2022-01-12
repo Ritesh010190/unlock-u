@@ -1,10 +1,6 @@
-import { Box, Tabs, Tab, TextField, Typography, MenuItem, Select } from '@material-ui/core';
-import { Autocomplete } from '@material-ui/lab';
+import { Box, Tabs, Tab } from '@material-ui/core';
 import React, { Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
-import { OKRButton } from '../../Common/OKRButton';
-import { RightArrowIcon } from '../svg/CommonSvgIcon';
-import { EmailIdIcon, EmployeeIDIcon, JobTitleIcon, NameIcon, RolePermissionIcon } from '../svg/formElementIcons';
 import { CreateBulkUserForm } from './CreateBulkUserForm';
 import { CreateUserForm } from './CreateUserForm';
 

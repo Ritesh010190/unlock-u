@@ -2,7 +2,7 @@ import { Box, TextField, Typography, MenuItem, Select, FormLabel } from '@materi
 import { Autocomplete } from '@material-ui/lab';
 import React, { Fragment, useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { RightArrowIcon } from '../svg/CommonSvgIcon';
+import { RightArrowIcon } from '../../svg/CommonSvgIcon';
 import {
 	EmailIdIcon,
 	EmployeeIDIcon,
@@ -10,13 +10,12 @@ import {
 	NameIcon,
 	ReportingToIcon,
 	TeamsIcon,
-} from '../svg/formElementIcons';
+} from '../../svg/formElementIcons';
 import _ from 'lodash';
-import { getLocalStorageItem } from '../../../services/StorageService';
-import { Enums } from '../../../config/enums';
-import { MultiSelect } from '../CommonComponent/MultiSelect';
-import { userDataFields, USER_ROLE_ID } from '../../../config/users';
-import { NoSearchRecord } from '../CommonComponent/NoSearchRecord';
+import { getLocalStorageItem } from '../../../../services/StorageService';
+import { MultiSelect } from '../../CommonComponent/MultiSelect';
+import { userDataFields } from '../UsersHelper';
+import { NoSearchRecord } from '../../CommonComponent/NoSearchRecord';
 
 export const CreateUserForm: React.FC<any> = (props) => {
 	const {

@@ -1,27 +1,26 @@
 import { Box } from '@material-ui/core';
 import React, { Fragment, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { MainDrawer } from '../CommonComponent/MainDrawer';
+import { MainDrawer } from '../../CommonComponent/MainDrawer';
 import { CreateUserDrawerForm } from './CreateUserDrawerForm';
-import '../styles/createUserDrawer.scss';
+import '../../styles/createUserDrawer.scss';
 import {
 	defaultUserData,
 	UserDataProps,
 	userDataRequiredFields,
 	userDataFields,
 	prepareApiPayload,
-} from '../../../config/users';
-import { isValidEmail } from '../../../config/utils';
-import { Enums } from '../../../config/enums';
+} from '../UsersHelper';
+import { isValidEmail } from '../../../../config/utils';
+import { Enums } from '../../../../config/enums';
 import { useSnackbar } from 'notistack';
-import { DialogComponent } from '../CommonComponent/DialogComponent';
+import { DialogComponent } from '../../CommonComponent/DialogComponent';
 
 export const CreateUser: React.FC<any> = (props) => {
-	const { openCreateUserDrawer, handleMenuClick, addUsers, showApiMsgs, updateStatus } = props;
+	const { openCreateUserDrawer, handleMenuClick, addUsers, updateStatus } = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
 	const [selectedAddNewUserTab, setselectedAddNewUserTab] = useState<any>(0);
-
 	const [userFormData, setUserFormData] = useState<any>(defaultUserData);
 	const [formError, setFormError] = useState<any>({});
 	const [formEdited, setFormEdited] = useState<boolean>(false);
