@@ -10,7 +10,7 @@ import {
 	userDataRequiredFields,
 	userDataFields,
 	prepareApiPayload,
-	prepareAddAnotherFormData
+	prepareAddAnotherFormData,
 } from '../UsersHelper';
 import { isValidEmail } from '../../../../config/utils';
 import { Enums } from '../../../../config/enums';
@@ -28,7 +28,6 @@ export const CreateUser: React.FC<any> = (props) => {
 	const [modalOpen, setModalOpen] = useState(false);
 
 	const [addAnother, setAddAnother] = useState<boolean>(false);
-
 
 	/**
 	 * Handle drawer actions
@@ -89,7 +88,7 @@ export const CreateUser: React.FC<any> = (props) => {
 
 	/**
 	 * perform create user api call and show message on error / success
-	 * @param event 
+	 * @param event
 	 */
 	const createUser = async (event: any) => {
 		if (validateUserForm() === true) {
@@ -103,8 +102,8 @@ export const CreateUser: React.FC<any> = (props) => {
 					autoHideDuration: 5000,
 				});
 
-				if(addAnother === true) {
-					setUserFormData(prepareAddAnotherFormData(userFormData)); 
+				if (addAnother === true) {
+					setUserFormData(prepareAddAnotherFormData(userFormData));
 				} else {
 					handleMenuClick(event, 'addNewUsers');
 				}
@@ -122,8 +121,8 @@ export const CreateUser: React.FC<any> = (props) => {
 
 	/**
 	 * alert box button click event
-	 * @param e 
-	 * @param type 
+	 * @param e
+	 * @param type
 	 */
 	const handleCloseAlertModal = (e: React.ChangeEvent<HTMLInputElement>, type: number) => {
 		e.preventDefault();
