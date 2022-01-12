@@ -29,7 +29,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 		userFormData,
 		setUserFormData,
 		isEditForm,
-		formError, 
+		formError,
 		setFormError,
 		setFormEdited,
 	} = props;

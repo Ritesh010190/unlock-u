@@ -4,13 +4,17 @@ import { useTranslation } from 'react-i18next';
 import { MainDrawer } from '../CommonComponent/MainDrawer';
 import { CreateUserDrawerForm } from './CreateUserDrawerForm';
 import '../styles/createUserDrawer.scss';
-import { defaultUserData, UserDataProps, userDataRequiredFields, userDataFields, prepareApiPayload } from '../../../config/users';
+import {
+	defaultUserData,
+	UserDataProps,
+	userDataRequiredFields,
+	userDataFields,
+	prepareApiPayload,
+} from '../../../config/users';
 import { isValidEmail } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
 import { useSnackbar } from 'notistack';
 import { DialogComponent } from '../CommonComponent/DialogComponent';
-
-
 
 export const CreateUser: React.FC<any> = (props) => {
 	const { openCreateUserDrawer, handleMenuClick, addUsers, showApiMsgs, updateStatus } = props;
@@ -42,18 +46,18 @@ export const CreateUser: React.FC<any> = (props) => {
 	const validateUserForm = (): boolean => {
 		let isValid = true;
 		let errorList: any = {};
-		userDataRequiredFields.forEach( (fieldName: string) => {
+		userDataRequiredFields.forEach((fieldName: string) => {
 			let validField = isFieldValid(fieldName);
-			if(validField === false) {
+			if (validField === false) {
 				errorList[fieldName] = 'Error';
 			}
 			isValid = isValid && validField;
 		});
 		setFormError(errorList);
 		return isValid;
-	}
-	const isFieldValid = (field:string): boolean => {
-		switch(field) {
+	};
+	const isFieldValid = (field: string): boolean => {
+		switch (field) {
 			case userDataFields.firstName:
 			case userDataFields.lastName:
 			case userDataFields.designation:
@@ -64,12 +68,12 @@ export const CreateUser: React.FC<any> = (props) => {
 				return userFormData[field].trim() !== '';
 			case userDataFields.teamId:
 			case userDataFields.roleId:
-				return !(userFormData[field] === 0  || userFormData[field].length === 0);
+				return !(userFormData[field] === 0 || userFormData[field].length === 0);
 			default:
 				return true;
 		}
-	}
-	
+	};
+
 	const createUser = async (event: any) => {
 		if (validateUserForm() === true) {
 			let createUserPayload: UserDataProps = prepareApiPayload(userFormData);
@@ -80,7 +84,7 @@ export const CreateUser: React.FC<any> = (props) => {
 				enqueueSnackbar(response?.data?.messageList?.messageSuccess, {
 					variant: 'success',
 					autoHideDuration: 5000,
-				});			
+				});
 				handleMenuClick(event, 'addNewUsers');
 			} else {
 				enqueueSnackbar(t('errorWhileAddingUser'), {
@@ -93,7 +97,7 @@ export const CreateUser: React.FC<any> = (props) => {
 			}
 		}
 	};
-	
+
 	const handleCloseAlertModal = (e: React.ChangeEvent<HTMLInputElement>, type: number) => {
 		e.preventDefault();
 		if (type === 1) {

@@ -9,7 +9,15 @@ import { CreateBulkUserForm } from './CreateBulkUserForm';
 import { CreateUserForm } from './CreateUserForm';
 
 export const CreateUserDrawerForm: React.FC<any> = (props) => {
-	const { selectedAddNewUserTab, handleTabChange, userFormData, setUserFormData, formError, setFormError, setFormEdited } = props;
+	const {
+		selectedAddNewUserTab,
+		handleTabChange,
+		userFormData,
+		setUserFormData,
+		formError,
+		setFormError,
+		setFormEdited,
+	} = props;
 	const { t } = useTranslation();
 	const handleChange = (e: any) => {
 		e.preventDefault();
@@ -35,9 +43,9 @@ export const CreateUserDrawerForm: React.FC<any> = (props) => {
 			</Tabs>
 			<Box className='drawer-tabs-panel'>
 				{selectedAddNewUserTab === 0 && (
-					<CreateUserForm 
-						{...props} 
-						userFormData={userFormData} 
+					<CreateUserForm
+						{...props}
+						userFormData={userFormData}
 						setUserFormData={setUserFormData}
 						formError={formError}
 						setFormError={setFormError}

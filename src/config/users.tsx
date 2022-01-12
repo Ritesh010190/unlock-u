@@ -34,16 +34,9 @@ export const defaultUserData: UserDataProps = {
 	teamId: 0,
 };
 
-export const userDataRequiredFields = [
-	'firstName',
-	'lastName',
-	'emailId',
-	'designation',
-	'roleId',
-	'teamId',
-];
+export const userDataRequiredFields = ['firstName', 'lastName', 'emailId', 'designation', 'roleId', 'teamId'];
 
-export const prepareApiPayload = (payload:any): UserDataProps => {
+export const prepareApiPayload = (payload: any): UserDataProps => {
 	let createUserPayload: UserDataProps = defaultUserData;
 	createUserPayload.firstName = payload.firstName;
 	createUserPayload.lastName = payload.lastName;
@@ -51,11 +44,11 @@ export const prepareApiPayload = (payload:any): UserDataProps => {
 	createUserPayload.employeeCode = payload.employeeCode;
 	createUserPayload.designation = payload.designation;
 	createUserPayload.roleId = payload.roleId;
-	if (payload.reportingTo && payload.reportingTo.length > 0){
+	if (payload.reportingTo && payload.reportingTo.length > 0) {
 		createUserPayload.reportingTo = payload.reportingTo[0].value;
 	}
-	if (payload.teamId && payload.teamId.length > 0){
+	if (payload.teamId && payload.teamId.length > 0) {
 		createUserPayload.teamId = payload.teamId[0].value;
 	}
 	return createUserPayload;
-}
+};
