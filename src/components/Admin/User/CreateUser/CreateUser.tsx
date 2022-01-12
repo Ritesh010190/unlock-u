@@ -10,6 +10,7 @@ import {
 	userDataRequiredFields,
 	userDataFields,
 	prepareApiPayload,
+	prepareAddAnotherFormData
 } from '../UsersHelper';
 import { isValidEmail } from '../../../../config/utils';
 import { Enums } from '../../../../config/enums';
@@ -17,7 +18,7 @@ import { useSnackbar } from 'notistack';
 import { DialogComponent } from '../../CommonComponent/DialogComponent';
 
 export const CreateUser: React.FC<any> = (props) => {
-	const { openCreateUserDrawer, handleMenuClick, addUsers, updateStatus } = props;
+	const { openCreateUserDrawer, handleMenuClick, addUsers, updateStatus, isEditForm } = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
 	const [selectedAddNewUserTab, setselectedAddNewUserTab] = useState<any>(0);
@@ -25,6 +26,9 @@ export const CreateUser: React.FC<any> = (props) => {
 	const [formError, setFormError] = useState<any>({});
 	const [formEdited, setFormEdited] = useState<boolean>(false);
 	const [modalOpen, setModalOpen] = useState(false);
+
+	const [addAnother, setAddAnother] = useState<boolean>(false);
+
 
 	/**
 	 * Handle drawer actions
@@ -42,6 +46,10 @@ export const CreateUser: React.FC<any> = (props) => {
 		}
 	};
 
+	/**
+	 * validate user form
+	 * @returns boolean
+	 */
 	const validateUserForm = (): boolean => {
 		let isValid = true;
 		let errorList: any = {};
@@ -55,6 +63,12 @@ export const CreateUser: React.FC<any> = (props) => {
 		setFormError(errorList);
 		return isValid;
 	};
+
+	/**
+	 * validate a field
+	 * @param field string fieldname
+	 * @returns boolean
+	 */
 	const isFieldValid = (field: string): boolean => {
 		switch (field) {
 			case userDataFields.firstName:
@@ -73,6 +87,10 @@ export const CreateUser: React.FC<any> = (props) => {
 		}
 	};
 
+	/**
+	 * perform create user api call and show message on error / success
+	 * @param event 
+	 */
 	const createUser = async (event: any) => {
 		if (validateUserForm() === true) {
 			let createUserPayload: UserDataProps = prepareApiPayload(userFormData);
@@ -84,7 +102,12 @@ export const CreateUser: React.FC<any> = (props) => {
 					variant: 'success',
 					autoHideDuration: 5000,
 				});
-				handleMenuClick(event, 'addNewUsers');
+
+				if(addAnother === true) {
+					setUserFormData(prepareAddAnotherFormData(userFormData)); 
+				} else {
+					handleMenuClick(event, 'addNewUsers');
+				}
 			} else {
 				enqueueSnackbar(t('errorWhileAddingUser'), {
 					variant: 'error',
@@ -97,6 +120,11 @@ export const CreateUser: React.FC<any> = (props) => {
 		}
 	};
 
+	/**
+	 * alert box button click event
+	 * @param e 
+	 * @param type 
+	 */
 	const handleCloseAlertModal = (e: React.ChangeEvent<HTMLInputElement>, type: number) => {
 		e.preventDefault();
 		if (type === 1) {
@@ -114,6 +142,7 @@ export const CreateUser: React.FC<any> = (props) => {
 		event.preventDefault();
 		setselectedAddNewUserTab(newValue);
 	};
+
 	return (
 		<Fragment>
 			<MainDrawer
@@ -135,11 +164,15 @@ export const CreateUser: React.FC<any> = (props) => {
 						/>
 					</Box>
 				}
-				saveButtonText={t('addBtn')}
+				saveButtonText={isEditForm ? t('update') : t('addBtn')}
 				handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
 				handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
 				handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
-				showAddAnother={true}
+				showAddAnother={!isEditForm}
+				addAnother={addAnother}
+				handleAddAnother={() => {
+					setAddAnother(!addAnother);
+				}}
 			/>
 			{modalOpen && (
 				<DialogComponent

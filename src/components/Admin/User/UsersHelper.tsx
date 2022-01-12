@@ -1,6 +1,6 @@
 /** users section props */
 
-import { USER_ROLE_ID } from "../../../config/users";
+import { USER_ROLE_ID } from '../../../config/users';
 
 export const userDataFields = {
 	firstName: 'firstName',
@@ -53,4 +53,12 @@ export const prepareApiPayload = (payload: any): UserDataProps => {
 		createUserPayload.teamId = payload.teamId[0].value;
 	}
 	return createUserPayload;
+};
+
+export const prepareAddAnotherFormData = (formData: any) => {
+	let formDefaultData = defaultUserData;
+	formDefaultData.designation = formData.designation;
+	formDefaultData.teamId = formData.teamId;
+	formDefaultData.roleId = formData.roleId;
+	return formDefaultData;
 };
