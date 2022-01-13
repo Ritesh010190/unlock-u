@@ -157,6 +157,7 @@ export const User: React.FC<any> = (props) => {
 	/***** ==========  Pagination =========== *****/
 	const [pageIndex, setPageIndex] = useState(1);
 	const [pageSize, setPageSize] = useState(10);
+
 	const handleChangePage = (event: any, newPage: number) => {
 		setCheckedAll(false);
 		newPage = newPage + 1;
@@ -196,19 +197,55 @@ export const User: React.FC<any> = (props) => {
 		}
 	};
 	/***** ==========  Searching end =========== *****/
-
+	/***** ==========  LicenseDetails =========== *****/
+	const getTooltipLicense = (availableLicense: any, bufferLicense: any) => {
+		let titleText = '';
+		if (availableLicense === 0 && bufferLicense === 0) {
+			titleText = `${t('upgradeBufferLicenses')}`;
+		} else if (availableLicense === 0) {
+			titleText = `${t('exceptBufferLicenses')}`;
+		} else if (availableLicense > 5) {
+			titleText = `${t('moreThenFiveLicenses', { availableLicense: availableLicense })}`;
+		} else {
+			titleText = `${t('lessThenFiveLicenses', { availableLicense: availableLicense })}`;
+		}
+		return titleText;
+	};
+	/***** ==========  LicenseDetails end =========== *****/
 	const getTitle = (txt: string) => {
 		return t(txt);
 	};
 	return (
 		<Box className='admin-tabpanel-inner'>
 			<Box className='admin-tabpanel-head'>
-				<Typography variant='h2'>{t('managePeopleLable')}</Typography>
-				{licenseDetails && licenseDetails.availableLicense ? (
-					<Typography>{`SEATS ${licenseDetails.availableLicense} OF ${licenseDetails.purchaseLicense}`}</Typography>
-				) : (
-					<></>
-				)}
+				<Box className='admin-tabpanel-head-left'>
+					<Typography variant='h2'>{t('managePeopleLable')}</Typography>
+					{licenseDetails && licenseDetails.availableLicense && (
+						<Box className='user-licenses-details'>
+							<Typography variant='subtitle2'>{t('seatsLabel')}</Typography>
+							<Tooltip
+								classes={{
+									popper:
+										licenseDetails.availableLicense === 0 ||
+										(licenseDetails.availableLicense === 0 && licenseDetails.bufferLicense === 0)
+											? 'tooltip-admin-layout3'
+											: 'tooltip-admin-layout2',
+								}}
+								title={`${getTooltipLicense(licenseDetails.availableLicense, licenseDetails.bufferLicense)}`}
+								arrow
+							>
+								<Typography
+									variant='subtitle2'
+									className={licenseDetails.availableLicense > 5 ? 'green-color' : 'red-color'}
+								>
+									{licenseDetails.availableLicense}
+								</Typography>
+							</Tooltip>
+							<Typography variant='subtitle2'>{`${t('ofLabel')} ${licenseDetails.purchaseLicense}`}</Typography>
+						</Box>
+					)}
+				</Box>
+
 				<Typography>Selected User(s): {checkedUser && checkedUser.length}</Typography>
 			</Box>
 			{props.listUsersResult.records && props.listUsersResult.records.length > 0 && (
