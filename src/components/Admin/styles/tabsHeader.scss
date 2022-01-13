@@ -1,0 +1,28 @@
+.admin-tabpanel-inner {
+	.admin-tabpanel-head {
+		padding: 0 0 1.5em;
+		.MuiTypography-h2 {
+			font-weight: $fontExtraBold;
+		}
+		.admin-tabpanel-head-left {
+			@include flex;
+		}
+	}
+}
+
+/**user licenses details css start here**/
+.user-licenses-details {
+	margin-left: 8px;
+	@include flex;
+	align-items: flex-end;
+	.MuiTypography-root {
+		margin-right: 2px;
+		line-height: 15px !important;
+		&.green-color {
+			color: $otherColor2;
+		}
+		&.red-color {
+			color: $otherColor11;
+		}
+	}
+}

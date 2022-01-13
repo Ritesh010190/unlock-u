@@ -2,21 +2,21 @@ import { Box, TextField, Typography, MenuItem, Select, FormLabel } from '@materi
 import { Autocomplete } from '@material-ui/lab';
 import React, { Fragment, useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { RightArrowIcon } from '../svg/CommonSvgIcon';
+import { RightArrowIcon } from '../../svg/CommonSvgIcon';
 import {
 	EmailIdIcon,
 	EmployeeIDIcon,
+	ErrorIcon,
 	JobTitleIcon,
 	NameIcon,
 	ReportingToIcon,
 	TeamsIcon,
-} from '../svg/formElementIcons';
+} from '../../svg/formElementIcons';
 import _ from 'lodash';
-import { getLocalStorageItem } from '../../../services/StorageService';
-import { Enums } from '../../../config/enums';
-import { MultiSelect } from '../CommonComponent/MultiSelect';
-import { userDataFields, USER_ROLE_ID } from '../../../config/users';
-import { NoSearchRecord } from '../CommonComponent/NoSearchRecord';
+import { getLocalStorageItem } from '../../../../services/StorageService';
+import { MultiSelect } from '../../CommonComponent/MultiSelect';
+import { userDataFields } from '../UsersHelper';
+import { NoSearchRecord } from '../../CommonComponent/NoSearchRecord';
 
 export const CreateUserForm: React.FC<any> = (props) => {
 	const {
@@ -24,29 +24,50 @@ export const CreateUserForm: React.FC<any> = (props) => {
 		searchEmployee,
 		getActiveRoles,
 		rolesDataResult,
+		fetchOrganizationsList,
+		listOrgResult,
 		userFormData,
 		setUserFormData,
 		isEditForm,
+		formError,
+		setFormError,
+		setFormEdited,
 	} = props;
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
 	const regex = /(<([^>]+)>)/gi;
 	const [designationList, setDesignationList] = useState<string[]>([]);
 	const [reportingToOptions, setReportingToOptions] = useState<any>([]);
-	const [reportingTo, setReportingTo] = useState<any>([]);
 	const [teamsOptions, setTeamsOptions] = useState<any>([]);
-	const [userTeam, setUserTeam] = useState<any>([]);
 	const [emptyRecords, setEmptyRecords] = useState<any>({
 		reportingTo: false,
 		team: false,
 	});
 	const { t } = useTranslation();
 	useEffect(() => {
-		getActiveRoles();
-	}, []);
-	useEffect(() => {
-		if (!isEditForm && rolesDataResult.length > 0) {
+		if (!rolesDataResult || rolesDataResult.length === 0) {
+			getActiveRoles();
 		}
 	}, [rolesDataResult]);
+	useEffect(() => {
+		if (!listOrgResult || listOrgResult.length === 0) {
+			fetchOrganizationsList();
+		}
+		if (listOrgResult) {
+			if (listOrgResult.entityList && listOrgResult.entityList.length > 0) {
+				setTeamsOptions(
+					listOrgResult.entityList.map((orgData: any) => {
+						return {
+							...orgData,
+							label: orgData.organisationName,
+							value: orgData.organisationId,
+						};
+					})
+				);
+			} else {
+				setEmptyRecords({ ...emptyRecords, team: true });
+			}
+		}
+	}, [listOrgResult]);
 	/**
 	 * Designation on change funtion to initiate throttle call
 	 * @param e event
@@ -101,6 +122,8 @@ export const CreateUserForm: React.FC<any> = (props) => {
 
 	const setUserFieldData = (field: string, value: any) => {
 		setUserFormData({ ...userFormData, [field]: value });
+		setFormError({ ...formError, [field]: '' });
+		setFormEdited(true);
 	};
 	const getUserFieldData = (field: string) => {
 		return userFormData[field];
@@ -114,7 +137,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 						<Box className='drawer-input-field drawer-input-field-col2'>
 							<TextField
 								id='firstName'
-								className='field-col2'
+								className='field-col2 helperText-bottom'
 								required
 								label={
 									<Fragment>
@@ -123,14 +146,20 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									</Fragment>
 								}
 								placeholder={t('firstNameLabel')}
-								//error={''}
 								value={getUserFieldData(userDataFields.firstName)}
 								name={t('firstNameLabel')}
-								helperText={''}
+								error={(formError[userDataFields.firstName] && formError[userDataFields.firstName]) || ''}
+								helperText={
+									formError[userDataFields.firstName] &&
+									formError[userDataFields.firstName] && (
+										<>
+											<ErrorIcon /> {(formError[userDataFields.firstName] && formError[userDataFields.firstName]) || ''}
+										</>
+									)
+								}
 								onChange={(e) => {
 									setUserFieldData(userDataFields.firstName, e.target.value);
 								}}
-								//onBlur={''}
 								InputLabelProps={{
 									shrink: true,
 								}}
@@ -138,7 +167,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 							/>
 							<TextField
 								id='lastName'
-								className='field-col2'
+								className='field-col2 helperText-bottom'
 								required
 								label={
 									<Fragment>
@@ -147,14 +176,20 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									</Fragment>
 								}
 								placeholder={t('lastNameLabel')}
-								//error={''}
 								value={getUserFieldData(userDataFields.lastName)}
 								name={t('lastNameLabel')}
-								helperText={''}
 								onChange={(e) => {
 									setUserFieldData(userDataFields.lastName, e.target.value);
 								}}
-								//onBlur={''}
+								error={(formError[userDataFields.lastName] && formError[userDataFields.lastName]) || ''}
+								helperText={
+									formError[userDataFields.lastName] &&
+									formError[userDataFields.lastName] && (
+										<>
+											<ErrorIcon /> {(formError[userDataFields.lastName] && formError[userDataFields.lastName]) || ''}
+										</>
+									)
+								}
 								InputLabelProps={{
 									shrink: true,
 								}}
@@ -164,7 +199,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 						<Box className='drawer-input-field drawer-input-field-col2'>
 							<TextField
 								id='emailAddress'
-								className='field-col2'
+								className='field-col2 helperText-bottom'
 								required
 								label={
 									<Fragment>
@@ -173,14 +208,20 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									</Fragment>
 								}
 								placeholder={t('emailAddressPlaceholder')}
-								//error={''}
-								value={''}
+								error={(formError[userDataFields.emailId] && formError[userDataFields.emailId]) || ''}
+								helperText={
+									formError[userDataFields.emailId] &&
+									formError[userDataFields.emailId] && (
+										<>
+											<ErrorIcon /> {(formError[userDataFields.emailId] && formError[userDataFields.emailId]) || ''}
+										</>
+									)
+								}
+								value={getUserFieldData(userDataFields.emailId)}
 								name={t('emailAddressLabel')}
-								helperText={''}
 								onChange={(e) => {
 									setUserFieldData(userDataFields.emailId, e.target.value);
 								}}
-								//onBlur={''}
 								InputLabelProps={{
 									shrink: true,
 								}}
@@ -196,14 +237,11 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									</Fragment>
 								}
 								placeholder={t('userEmployeeIDPlaceholder')}
-								//error={''}
-								value={''}
+								value={getUserFieldData(userDataFields.employeeCode)}
 								name={t('employeeIDLabel')}
-								helperText={''}
 								onChange={(e) => {
 									setUserFieldData(userDataFields.employeeCode, e.target.value);
 								}}
-								//onBlur={''}
 								InputLabelProps={{
 									shrink: true,
 								}}
@@ -218,10 +256,14 @@ export const CreateUserForm: React.FC<any> = (props) => {
 						<Box className='drawer-input-field drawer-input-field-col2'>
 							<Autocomplete
 								freeSolo
-								className='field-col2'
+								className='field-col2 helperText-bottom'
 								classes={{ popper: 'autocomplete-popper' }}
 								disableClearable
 								options={designationList}
+								value={getUserFieldData(userDataFields.designation)}
+								onChange={(e, newValue) => {
+									setUserFieldData(userDataFields.designation, newValue);
+								}}
 								renderInput={(params: any) => (
 									<TextField
 										{...params}
@@ -231,9 +273,21 @@ export const CreateUserForm: React.FC<any> = (props) => {
 												{t('designationLabel')}
 											</Fragment>
 										}
-										onChange={(e) => handleDesignationThrottled(e)}
+										onChange={(e) => {
+											handleDesignationThrottled(e);
+											setUserFieldData(userDataFields.designation, e.target.value);
+										}}
+										error={(formError[userDataFields.designation] && formError[userDataFields.designation]) || ''}
+										helperText={
+											formError[userDataFields.designation] &&
+											formError[userDataFields.designation] && (
+												<>
+													<ErrorIcon />{' '}
+													{(formError[userDataFields.designation] && formError[userDataFields.designation]) || ''}
+												</>
+											)
+										}
 										placeholder={t('searchAddJobTitleText')}
-										//error={}
 										InputLabelProps={{
 											shrink: true,
 										}}
@@ -247,11 +301,10 @@ export const CreateUserForm: React.FC<any> = (props) => {
 								</FormLabel>
 								<MultiSelect
 									key={'reportingTo'}
-									{...props}
-									selectedOptions={reportingTo}
+									selectedOptions={getUserFieldData(userDataFields.reportingTo)}
 									optionsList={reportingToOptions}
 									onSelectOption={(value: any) => {
-										setReportingTo(value);
+										setUserFieldData(userDataFields.reportingTo, value);
 										setReportingToOptions([]);
 										setEmptyRecords({ ...emptyRecords, reportingTo: false });
 									}}
@@ -263,9 +316,11 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									isSingleSelection={true}
 									performSearch={searchReportingTo}
 									closeMenuOnSelect={true}
-									avtarLabelTemplate={true}
+									labelTemplate={'avatarLabel'}
 									selectClassName={'select-search-dropdown'}
 									selectClassNamePrefix={'react-select'}
+									error={(formError[userDataFields.reportingTo] && formError[userDataFields.reportingTo]) || ''}
+									helperText={(formError[userDataFields.reportingTo] && formError[userDataFields.reportingTo]) || ''}
 								/>
 							</Box>
 						</Box>
@@ -277,25 +332,28 @@ export const CreateUserForm: React.FC<any> = (props) => {
 								</FormLabel>
 								<MultiSelect
 									key={'teamId'}
-									{...props}
-									selectedOptions={reportingTo}
-									optionsList={reportingToOptions}
+									selectedOptions={getUserFieldData(userDataFields.teamId)}
+									optionsList={teamsOptions}
 									onSelectOption={(value: any) => {
-										setReportingTo(value);
-										setReportingToOptions([]);
-										setEmptyRecords({ ...emptyRecords, team: false });
+										setUserFieldData(userDataFields.teamId, value);
 									}}
-									customFilter={() => {}}
+									customFilter={(option: any, searchText: any) => {
+										if (option.label.toLowerCase().includes(searchText.toLowerCase())) {
+											return true;
+										}
+									}}
 									placeHolder={t('assignTeam')}
 									noOptionsMessage={<NoSearchRecord />}
 									showNoOptions={emptyRecords.team === true}
-									fetchAsyncData={true}
+									fetchAsyncData={false}
 									isSingleSelection={true}
-									performSearch={searchReportingTo}
+									performSearch={() => {}}
 									closeMenuOnSelect={true}
-									avtarLabelTemplate={true}
+									labelTemplate={'avatarLabel'}
 									selectClassName={'select-search-dropdown select-search-team-dropdown'}
 									selectClassNamePrefix={'react-select'}
+									error={(formError[userDataFields.teamId] && formError[userDataFields.teamId]) || ''}
+									helperText={(formError[userDataFields.teamId] && formError[userDataFields.teamId]) || ''}
 								/>
 							</Box>
 						</Box>
@@ -326,12 +384,14 @@ export const CreateUserForm: React.FC<any> = (props) => {
 								IconComponent={() => <RightArrowIcon />}
 								className='field-col1 assign-role-select-box'
 							>
-								{rolesDataResult.map((roleData: any) => (
-									<MenuItem value={roleData.roleId}>
-										<Typography variant='h4'>{roleData.roleName}</Typography>
-										<Typography variant='body2'>{roleData.roleDescription.replace(regex, '')}</Typography>
-									</MenuItem>
-								))}
+								{rolesDataResult.map((roleData: any) => {
+									return (
+										<MenuItem value={roleData.roleId}>
+											<Typography variant='h4'>{roleData.roleName}</Typography>
+											<Typography variant='body2'>{roleData.roleDescription.replace(regex, '')}</Typography>
+										</MenuItem>
+									);
+								})}
 							</Select>
 							{/* <Box className='field-col2 mng-permission-link'>
 								<OKRButton
