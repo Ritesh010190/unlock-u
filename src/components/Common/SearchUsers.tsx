@@ -124,7 +124,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 			//resp = await props.searchTeamEmpAPI(query, props.currentObjective?.teamId, 1, 5);
 		} else if (isTeamSearch) {
 			resp = await globalSearchAPIWithTeam(query, page, 6, 0);
-		} else if (props.addUserInRole){
+		} else if (props.addUserInRole) {
 			resp = await searchEmployeeInRole(query, page, 6);
 		} else {
 			//resp = await searchEmployee(query, page, 6);
@@ -282,14 +282,15 @@ export const SearchUsers: React.FC<any> = (props) => {
 				if (
 					!selected.find(
 						(item: any) => (item.searchType === 1 || !item.searchType) && item.employeeId === userDetail.employeeId
-					) && !props.addUserInRole
+					) &&
+					!props.addUserInRole
 				) {
 					if (isLeaderClicked === true) {
 						selected.isLeaderClicked = true;
 						setIsLeaderClicked(false);
 					}
 					onSelectedUser(selected, ref);
-				} else if(props.addUserInRole) {
+				} else if (props.addUserInRole) {
 					if (isLeaderClicked === true) {
 						selected.isLeaderClicked = true;
 						setIsLeaderClicked(false);

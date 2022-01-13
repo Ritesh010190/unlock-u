@@ -1,5 +1,10 @@
 import * as actionTypes from './actionTypes';
-import { globalSearchAPI, globalSearchAPIWithTeamAPI, searchEmployeeRoleAPI, searchTeamEmployeeAPI } from '../services/GlobalSearchService';
+import {
+	globalSearchAPI,
+	globalSearchAPIWithTeamAPI,
+	searchEmployeeRoleAPI,
+	searchTeamEmployeeAPI,
+} from '../services/GlobalSearchService';
 
 const searchPending = () => ({
 	type: actionTypes.SEARCH_PENDING,

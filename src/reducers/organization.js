@@ -14,7 +14,6 @@ const INITIAL_STATE = {
 	fetchAllUsersSuccess: false,
 	fetchAllOrganisationsStatus: false,
 	organisations: [],
-
 };
 
 export default function organizationReducer(state = INITIAL_STATE, action) {
