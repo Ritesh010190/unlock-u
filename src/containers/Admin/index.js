@@ -15,6 +15,8 @@ import {
 	getAllUsers,
 	callAPI,
 	getAllUsersList,
+	fetchOrganizationsList,
+	updatedOrganizationList,
 } from '../../action/organization';
 import {
 	addRolePermission,
@@ -32,6 +34,7 @@ import {
 	resetRoleStatus,
 	cloneRole,
 	getActiveRoles,
+	updatedRolesList,
 	assignRole,
 } from '../../action/roles';
 import {
@@ -185,7 +188,10 @@ const mapDispatchToProps = (dispatch) =>
 			getAllUsersList,
 			cloneRole,
 			getActiveRoles,
-			globalSearchAPIWithTeam, 
+			fetchOrganizationsList,
+			updatedOrganizationList,
+			updatedRolesList,
+			globalSearchAPIWithTeam,
 			searchTeamEmpAPI,
 			assignRole,
 			searchEmployeeInRole,

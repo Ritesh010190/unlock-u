@@ -137,6 +137,7 @@ export const ADD_ORG_PENDING = 'ADD_ORG_PENDING';
 export const ADD_ORG_SUCCESS = 'ADD_ORG_SUCCESS';
 export const ADD_ORG_FAILED = 'ADD_ORG_FAILED';
 export const CALL_API = 'CALL_API';
+export const UPDATE_ORG_LIST = 'UPDATE_ORG_LIST';
 
 /**========================== Organization END ================================**/
 
@@ -169,6 +170,7 @@ export const FETCH_ROLES_LIST_PENDING = 'FETCH_ROLES_LIST_PENDING';
 export const FETCH_ROLES_LIST_SUCCESS = 'FETCH_ROLES_LIST_SUCCESS';
 export const FETCH_ROLES_LIST_FAILED = 'FETCH_ROLES_LIST_FAILED';
 export const UPDATE_ROLE_STATUS = 'UPDATE_ROLE_STATUS';
+export const UPDATE_ROLES_LIST = 'UPDATE_ROLES_LIST';
 
 /**========================== Roles END ================================**/
 
@@ -196,6 +198,8 @@ export const FETCH_LICENCE_DETAIL_FAILED = 'FETCH_LICENCE_DETAIL_FAILED';
 export const FETCH_ALL_USERS_PENDING = 'FETCH_ALL_USERS_PENDING';
 export const FETCH_ALL_USERS_SUCCESS = 'FETCH_ALL_USERS_SUCCESS';
 export const FETCH_ALL_USERS_FAILED = 'FETCH_ALL_USERS_FAILED';
+
+export const UPDATE_USERS_STATUS = 'UPDATE_USERS_STATUS';
 
 /**========================== Users END ================================**/
 
