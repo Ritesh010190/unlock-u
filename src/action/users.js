@@ -34,11 +34,11 @@ const fetchUsersFailed = (error) => ({
 	error,
 });
 
-export const getUsersList = (data, queryString) => {
+export const getUsersList = (data) => {
 	return (dispatch) => {
 		dispatch(showLoader(true));
 		dispatch(fetchUsersPending());
-		return getUsersListAPI(data, queryString)
+		return getUsersListAPI(data)
 			.then((response) => {
 				if (response.status === 200) {
 					dispatch(fetchUsersCompleted(response.data));
