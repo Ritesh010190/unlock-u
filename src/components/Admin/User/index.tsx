@@ -68,7 +68,7 @@ export const User: React.FC<any> = (props) => {
 
 	const fetchUsers = (users = [], pi: any, ps: any) => {
 		pi = pi > 0 ? pi : 1;
-		props.getUsersList({ pageIndex: pi, pageSize: ps });
+		props.getUsersList({ pageIndex: pi, pageSize: ps, sortingText: '', order: '', finder: [] });
 	};
 
 	const fetchOrganization = () => {
