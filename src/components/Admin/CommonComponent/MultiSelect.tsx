@@ -3,6 +3,7 @@ import { useCallback } from 'react';
 import Select from 'react-select';
 import _ from 'lodash';
 import { Avatar, Box, Typography } from '@material-ui/core';
+import { getUserName } from '../../../config/utils';
 
 export const MultiSelect: React.FC<any> = (props) => {
 	const {
@@ -17,39 +18,46 @@ export const MultiSelect: React.FC<any> = (props) => {
 		noOptionsMessage,
 		isSingleSelection,
 		closeMenuOnSelect,
-		onlyLabelTemplate,
-		avtarLabelTemplate,
+		labelTemplate,
 		showNoOptions,
 		selectClassName,
 		selectClassNamePrefix,
+		helperText,
+		error,
 	} = props;
-
-	const formatOptionLabel = ({ value, label, emailId }: any) => {
-		if (onlyLabelTemplate) {
-			return (
-				<div>
-					<div className='primary-text'>{label}</div>
-				</div>
-			);
-		} else if (avtarLabelTemplate) {
-			return (
-				<Box className='search-user-result'>
-					<Box className='search-user-img'>
-						<Avatar>{'SG'}</Avatar>
+	const formatOptionLabel = ({ value, label, emailId, imagePath }: any) => {
+		switch (labelTemplate) {
+			case 'onlyLabel':
+				return (
+					<Box>
+						<Box className='primary-text'>{label}</Box>
 					</Box>
-					<Box className='search-user-info'>
-						<Typography variant='h4'>{label}</Typography>
-						<Typography variant='subtitle2'>{'SG'}</Typography>
+				);
+			case 'avatarLabel':
+				return (
+					<Box className='search-user-result'>
+						<Box className='search-user-img'>
+							{imagePath ? (
+								<Avatar src={imagePath} />
+							) : (
+								<Avatar>{getUserName({ fullName: label, firstName: '', lastName: '' })}</Avatar>
+							)}
+						</Box>
+						<Box className='search-user-info'>
+							<Typography variant='h4'>{label}</Typography>
+							<Typography variant='subtitle2'>
+								{getUserName({ fullName: label, firstName: '', lastName: '' })}
+							</Typography>
+						</Box>
 					</Box>
-				</Box>
-			);
-		} else {
-			return (
-				<div>
-					<div className='primary-text'>{label}</div>
-					<div className='secondary-text'>{emailId}</div>
-				</div>
-			);
+				);
+			default:
+				return (
+					<div>
+						<div className='primary-text'>{label}</div>
+						<div className='secondary-text'>{emailId}</div>
+					</div>
+				);
 		}
 	};
 	const handleSearchThrottled = (value: any) => {
@@ -101,6 +109,9 @@ export const MultiSelect: React.FC<any> = (props) => {
 			noOptionsMessage={() => (showNoOptions === true ? noOptionsMessage : null)}
 			className={selectClassName}
 			classNamePrefix={selectClassNamePrefix}
+			aria-errormessage={error}
+			aria-invalid={error !== ''}
+			aria-label={error}
 		/>
 	);
 };

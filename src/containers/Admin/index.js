@@ -15,6 +15,8 @@ import {
 	getAllUsers,
 	callAPI,
 	getAllUsersList,
+	fetchOrganizationsList,
+	updatedOrganizationList,
 } from '../../action/organization';
 import {
 	addRolePermission,
@@ -32,6 +34,7 @@ import {
 	resetRoleStatus,
 	cloneRole,
 	getActiveRoles,
+	updatedRolesList,
 	assignRole,
 } from '../../action/roles';
 import {
@@ -56,7 +59,7 @@ import { withRouter } from 'react-router-dom';
 import { searchEmployee } from '../../action/search';
 import { updatePage, updateRoute, getUserById, getMasterData, showLoader } from '../../action/common';
 import { Admin } from '../../components/Admin';
-import { globalSearchAPIWithTeam, searchTeamEmpAPI } from '../../action/search';
+import { globalSearchAPIWithTeam, searchTeamEmpAPI, searchEmployeeInRole } from '../../action/search';
 const mapStateToProps = (state) => {
 	return {
 		listOrgPending: state.organizationReducer.listOrgPending,
@@ -185,9 +188,13 @@ const mapDispatchToProps = (dispatch) =>
 			getAllUsersList,
 			cloneRole,
 			getActiveRoles,
-			globalSearchAPIWithTeam, 
+			fetchOrganizationsList,
+			updatedOrganizationList,
+			updatedRolesList,
+			globalSearchAPIWithTeam,
 			searchTeamEmpAPI,
 			assignRole,
+			searchEmployeeInRole,
 		},
 		dispatch
 	);
