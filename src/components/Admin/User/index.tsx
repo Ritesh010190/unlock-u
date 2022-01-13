@@ -67,13 +67,29 @@ export const User: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		if (!props.listUsersResult || props.listUsersResult.length === 0) {
-			fetchUsers(searchTextArray, pageIndex, pageSize);
+			fetchUsers({ listingPageIndex: pageIndex, lisingPageSize: pageSize, sortingColumn: '', sortOrder: '' });
 		}
 	}, [props.listUsersResult]);
 
-	const fetchUsers = (users = [], pi: any, ps: any) => {
-		pi = pi > 0 ? pi : 1;
-		props.getUsersList({ pageIndex: pi, pageSize: ps, sortingText: '', order: '', finder: [] });
+	const fetchUsers = ({
+		listingPageIndex,
+		lisingPageSize,
+		sortingColumn = '',
+		sortOrder = '',
+	}: {
+		listingPageIndex: number;
+		lisingPageSize: number;
+		sortingColumn: string;
+		sortOrder: string;
+	}) => {
+		listingPageIndex = listingPageIndex > 0 ? listingPageIndex : 1;
+		props.getUsersList({
+			pageIndex: listingPageIndex,
+			pageSize: lisingPageSize,
+			sortingText: sortingColumn,
+			type: sortOrder,
+			finder: [],
+		});
 	};
 
 	const fetchOrganization = () => {
@@ -143,18 +159,20 @@ export const User: React.FC<any> = (props) => {
 	};
 
 	/*========= Sorting ============*/
-	const [sortOrder, setSortOrder] = useState('asc');
+	const [sortOrder, setSortOrder] = useState('ASC');
 	const [sortingColumn, setSortingColumn] = useState('');
 	const sortUserList = (e: any, column: any) => {
-		let list = [];
+		let newSortOrder = 'DESC';
 		if (column === sortingColumn) {
-			list = _.orderBy(userList, column, sortOrder === 'asc' ? 'desc' : 'asc');
-			setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
+			//list = _.orderBy(userList, column, sortOrder === 'asc' ? 'desc' : 'asc');
+			setSortOrder(sortOrder === 'ASC' ? 'DESC' : 'ASC');
+			newSortOrder = sortOrder === 'ASC' ? 'DESC' : 'ASC';
 		} else {
-			list = _.orderBy(userList, column, 'desc');
-			setSortOrder('desc');
+			//list = _.orderBy(userList, column, 'desc');
+			setSortOrder('DESC');
 		}
-		setUserList(list);
+		fetchUsers({ listingPageIndex: 1, lisingPageSize: pageSize, sortingColumn: column, sortOrder: newSortOrder });
+		//setUserList(list);
 		setSortingColumn(column);
 	};
 	/*========= Sorting End ============*/
@@ -167,7 +185,7 @@ export const User: React.FC<any> = (props) => {
 		setCheckedAll(false);
 		newPage = newPage + 1;
 		setPageIndex(newPage);
-		fetchUsers(searchTextArray, newPage, pageSize);
+		fetchUsers({ listingPageIndex: newPage, lisingPageSize: pageSize, sortingColumn: '', sortOrder: '' });
 	};
 
 	const handleChangeRowsPerPage = async (event: any) => {
@@ -175,7 +193,7 @@ export const User: React.FC<any> = (props) => {
 		let pSize = event.target.value;
 		setPageSize(pSize);
 		setPageIndex(1);
-		fetchUsers(searchTextArray, 1, pSize);
+		fetchUsers({ listingPageIndex: 1, lisingPageSize: pSize, sortingColumn: '', sortOrder: '' });
 	};
 	/***** ==========  Pagination end =========== *****/
 
@@ -186,19 +204,19 @@ export const User: React.FC<any> = (props) => {
 		const updatedValue: any = [...searchTextArray, value];
 		setPageIndex(1);
 		setSearchTextArray(updatedValue);
-		fetchUsers(updatedValue, 1, pageSize);
+		fetchUsers({ listingPageIndex: 1, lisingPageSize: pageSize, sortingColumn: '', sortOrder: '' });
 	};
 	const clearSearch = (searchText: any) => {
 		setCheckedAll(false);
 		if (searchText === 'all') {
 			setPageIndex(1);
 			setSearchTextArray([]);
-			fetchUsers([], 1, pageSize);
+			fetchUsers({ listingPageIndex: 1, lisingPageSize: pageSize, sortingColumn: '', sortOrder: '' });
 		} else {
 			const newArray = searchTextArray.filter((item) => item !== searchText);
 			setPageIndex(1);
 			setSearchTextArray(newArray);
-			fetchUsers(newArray, 1, pageSize);
+			fetchUsers({ listingPageIndex: 1, lisingPageSize: pageSize, sortingColumn: '', sortOrder: '' });
 		}
 	};
 	/***** ==========  Searching end =========== *****/
@@ -271,8 +289,8 @@ export const User: React.FC<any> = (props) => {
 							/>
 							<Typography
 								variant='body2'
-								className={sortingColumn === 'firstName' ? `sort-title ${sortOrder}` : 'sort-title asc'}
-								onClick={(e) => sortUserList(e, 'firstName')}
+								className={sortingColumn === 'name' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+								onClick={(e) => sortUserList(e, 'name')}
 							>
 								<span className='sortable-label'>
 									<span className='txt-wrap'>{t('nameLabel')}</span> <SortingIcon />
@@ -282,8 +300,8 @@ export const User: React.FC<any> = (props) => {
 						<ListItem className='user-col2'>
 							<Typography
 								variant='body2'
-								className={sortingColumn === 'roleName' ? `sort-title ${sortOrder}` : 'sort-title asc'}
-								onClick={(e) => sortUserList(e, 'roleName')}
+								className={sortingColumn === 'role' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+								onClick={(e) => sortUserList(e, 'role')}
 							>
 								<span className='sortable-label'>
 									<span className='txt-wrap'>{t('roleLabel')}</span> <SortingIcon />
@@ -304,8 +322,8 @@ export const User: React.FC<any> = (props) => {
 						<ListItem className='user-col4'>
 							<Typography
 								variant='body2'
-								className={sortingColumn === 'reportingToFirstName' ? `sort-title ${sortOrder}` : 'sort-title asc'}
-								onClick={(e) => sortUserList(e, 'reportingToFirstName')}
+								className={sortingColumn === 'reportingTo' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+								onClick={(e) => sortUserList(e, 'reportingTo')}
 							>
 								<span className='sortable-label'>
 									<span className='txt-wrap'>{t('reportingToLabel')}</span> <SortingIcon />
@@ -315,14 +333,16 @@ export const User: React.FC<any> = (props) => {
 						<ListItem className='user-col5'>
 							<Typography
 								variant='body2'
-								className={sortingColumn === 'organisationName' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+								className={sortingColumn === 'team' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+								onClick={(e) => sortUserList(e, 'reportingToFirstName')}
 							>
 								<span className='sortable-label'>
 									<span className='txt-wrap'>{t('teamLabel')}</span> <UserTeamSearchFilter />
 								</span>
 							</Typography>
 						</ListItem>
-						<ListItem className='user-col6'>
+						{/* Out of scope for 2.9.12 */}
+						{/* <ListItem className='user-col6'>
 							<Typography
 								variant='body2'
 								className={sortingColumn === 'recentSession' ? `sort-title ${sortOrder}` : 'sort-title asc'}
@@ -332,7 +352,7 @@ export const User: React.FC<any> = (props) => {
 									<span className='txt-wrap'>{t('recentSession')}</span> <SortingIcon />
 								</span>
 							</Typography>
-						</ListItem>
+						</ListItem> */}
 					</List>
 				</Box>
 			)}
@@ -341,20 +361,20 @@ export const User: React.FC<any> = (props) => {
 				<Box className='user-listing-area'>
 					{userList &&
 						userList.map((user: any) => (
-							<Box key={`userList${user.employeeId}`} className='user-listing-content'>
+							<Box key={`userList${user?.employeeId}`} className='user-listing-content'>
 								<List component='ul'>
 									<ListItem className='user-col1'>
 										<Box className='user-col1-left' display='flex' alignItems='center'>
-											{loginUser && loginUser.employeeId === user.employeeId ? (
+											{loginUser && loginUser.employeeId === user?.employeeId ? (
 												<FormControlLabel
 													control={
 														<Checkbox
-															id={`userChk${user.employeeId}`}
+															id={`userChk${user?.employeeId}`}
 															checked={
-																typeof checkedUser.find((item: any) => item.employeeId === user.employeeId) !==
+																typeof checkedUser.find((item: any) => item.employeeId === user?.employeeId) !==
 																'undefined'
 															}
-															value={user.employeeId}
+															value={user?.employeeId}
 															icon={<BorderCheckboxIcon />}
 															checkedIcon={<CheckedIcon />}
 															indeterminateIcon={<UnCheckedIcon />}
@@ -367,13 +387,13 @@ export const User: React.FC<any> = (props) => {
 												<FormControlLabel
 													control={
 														<Checkbox
-															id={`userChk${user.employeeId}`}
+															id={`userChk${user?.employeeId}`}
 															checked={
-																typeof checkedUser.find((item: any) => item.employeeId === user.employeeId) !==
+																typeof checkedUser.find((item: any) => item.employeeId === user?.employeeId) !==
 																'undefined'
 															}
 															onChange={(e) => handleChecked(e, user)}
-															value={user.employeeId}
+															value={user?.employeeId}
 															icon={<BorderCheckboxIcon />}
 															checkedIcon={<CheckedIcon />}
 															indeterminateIcon={<UnCheckedIcon />}
@@ -436,51 +456,58 @@ export const User: React.FC<any> = (props) => {
 										<Chip label={user.roleName} />
 									</ListItem>
 									<ListItem className='user-col3'>
-										<Typography variant='h4'>{user.employeeCode}</Typography>
+										<Typography variant='h4'>{user?.employeeCode}</Typography>
 									</ListItem>
 									<ListItem className='user-col4'>
 										<Box>
 											<Typography variant='h4'>
-												{user.reportingToFirstName} {user.reportingToLastName}
+												{user?.reportingManagerResponse?.firstName} {user?.reportingManagerResponse?.lastName}
 											</Typography>
-											<Typography variant='subtitle2'>{user.reportingToDesignation}</Typography>
-											<Typography className='subtitle3'>Elena.Wilkins@infoprolearning.com</Typography>
+											<Typography variant='subtitle2'>{user?.reportingManagerResponse?.designation}</Typography>
+											<Typography className='subtitle3'>{user?.reportingManagerResponse?.emailId}</Typography>
 										</Box>
 									</ListItem>
 									<ListItem className='user-col5'>
 										<Chip
 											className='user-team-chip'
 											style={{
-												backgroundColor: getRandomBackgroundColor(user?.backGroundColorCode),
-												color: getRandomColor(user?.colorCode),
+												backgroundColor: getRandomBackgroundColor(user?.employeeTeamResponses?.backGroundColorCode),
+												color: getRandomColor(user?.employeeTeamResponses?.colorCode),
 											}}
 											avatar={
-												user.organisationImagePath ? (
+												user?.employeeTeamResponses?.imagePath ? (
 													<Avatar
 														className='avatar-default'
-														alt={user.organisationName}
-														src={user.organisationImagePath}
+														alt={user?.employeeTeamResponses?.teamName}
+														src={user?.employeeTeamResponses?.imagePath}
 													/>
 												) : (
 													<Avatar
 														style={{
-															backgroundColor: getRandomBackgroundColor(user.backGroundColorCode),
-															color: getRandomColor(user.colorCode),
+															backgroundColor: getRandomBackgroundColor(
+																user?.employeeTeamResponses?.backGroundColorCode
+															),
+															color: getRandomColor(user?.employeeTeamResponses?.colorCode),
 														}}
-														src={user?.organisationImagePath}
+														src={user?.employeeTeamResponses?.imagePath}
 													>
-														{getUserName({ firstName: '', lastName: '', fullName: user.organisationName })}
+														{getUserName({
+															firstName: '',
+															lastName: '',
+															fullName: user?.employeeTeamResponses?.teamName,
+														})}
 													</Avatar>
 												)
 											}
-											label={user.organisationName}
+											label={user?.employeeTeamResponses?.teamName}
 										/>
 									</ListItem>
-									<ListItem className='user-col6'>
-										{/* <Typography variant='body2'>Oct 3, 2021</Typography>
+									{/* Out of scope for 2.9.12 */}
+									{/* <ListItem className='user-col6'>
+										<Typography variant='body2'>Oct 3, 2021</Typography>
 										<Typography variant='subtitle1'>20:45:47 | EST (UTC -5)</Typography>
-										<Typography variant='subtitle1'>NY, USA</Typography> */}
-									</ListItem>
+										<Typography variant='subtitle1'>NY, USA</Typography>
+									</ListItem> */}
 								</List>
 							</Box>
 						))}
