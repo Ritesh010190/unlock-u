@@ -22,7 +22,7 @@ export enum Enums {
 	MAX_USER_SIZE = 999999,
 
 	/** Confirm  dialog values*/
-	DELETE_TEXT = 'DELETE',
+	DELETE_TEXT = 'Delete',
 	CONFIRM_TEXT = 'CONFIRM',
 
 	/**  */

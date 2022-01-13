@@ -22,7 +22,7 @@ import { BorderCheckboxIcon, CheckedIcon } from '../svg/formElementIcons';
 import { getRandomBackgroundColor, getRandomColor } from '../../../config/utils';
 export const UserTeamSearchFilter: React.FC<any> = (props) => {
 
-	const { allOrganisations } = props;
+	const { allOrganisations, sortUserList } = props;
 	const [openFilter, setOpenFilter] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const [organisations, setOrganisations] = useState<any>([]);
@@ -30,6 +30,7 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 	const [searchTeamText, setSearchTeamText] = useState<any>([]);
 
 	const handleToggleFilter = (event: any) => {
+		event.stopPropagation();
 		setAnchorEl(event.currentTarget);
 		setOpenFilter((prev) => !prev);
 	};
@@ -134,7 +135,7 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 	 * @param event HTML event
 	 */
 	const searchUserByOrganisation = (event?: React.MouseEvent) => {
-		
+
 	}
 
 	const handleOrganisationSearch = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -167,7 +168,7 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 							<Paper>
 								<Box className='sorting-options'>
 									<List disablePadding>
-										<ListItem onClick={(e) => handleTeamSorting(e, 'asc')}>
+										<ListItem onClick={(e) => sortUserList(e, 'team', 'asc')}>
 											<ListItemIcon>
 												<AtoZSortIcon />
 											</ListItemIcon>
@@ -175,7 +176,7 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 												<Typography variant='h4'>Sort A to Z</Typography>
 											</ListItemText>
 										</ListItem>
-										<ListItem onClick={(e) => handleTeamSorting(e, 'desc')}>
+										<ListItem onClick={(e) => sortUserList(e, 'team', 'desc')}>
 											<ListItemIcon>
 												<ZtoASortIcon />
 											</ListItemIcon>
