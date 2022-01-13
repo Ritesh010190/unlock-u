@@ -299,6 +299,11 @@
 			align-items: center;
 			.user-quick-search {
 				margin-left: 5px;
+				.MuiButton-root {
+					.MuiTouchRipple-root {
+						display: none;
+					}
+				}
 			}
 		}
 	}

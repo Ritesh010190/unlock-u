@@ -71,6 +71,8 @@
 								width: 30px;
 								height: 30px;
 								margin-top: 0.3125em;
+								font-family: $adminFontFamily;
+								font-weight: $fontBold;
 							}
 						}
 						.search-user-info {
@@ -85,7 +87,7 @@
 								line-height: $lineHeight3;
 								color: $secondaryColor1;
 								text-transform: uppercase;
-								font-weight: $fontSemiBold;
+								font-weight: $fontBold;
 							}
 						}
 					}
