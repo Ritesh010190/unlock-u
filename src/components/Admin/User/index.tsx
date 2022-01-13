@@ -87,7 +87,7 @@ export const User: React.FC<any> = (props) => {
 			pageIndex: listingPageIndex,
 			pageSize: lisingPageSize,
 			sortingText: sortingColumn,
-			type: sortOrder,
+			order: sortOrder,
 			finder: [],
 		});
 	};
