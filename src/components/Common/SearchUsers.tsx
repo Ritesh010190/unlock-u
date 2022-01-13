@@ -31,6 +31,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 		linkSelectedOwner,
 		isTeamSearch,
 		globalSearchAPIWithTeam,
+		searchEmployeeInRole,
 	} = props;
 	const { t } = useTranslation();
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
@@ -124,7 +125,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 		} else if (isTeamSearch) {
 			resp = await globalSearchAPIWithTeam(query, page, 6, 0);
 		} else if (props.addUserInRole){
-			resp = await searchEmployee(query, page, 6);
+			resp = await searchEmployeeInRole(query, page, 6);
 		} else {
 			//resp = await searchEmployee(query, page, 6);
 			resp = await globalSearchAPIWithTeam(query, page, 6, 1);
@@ -140,7 +141,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 		setSearchTyped(false);
 		if (list) {
 			const options = list;
-			return { options, totalCount: paggingInfo.totalRecords };
+			return { options, totalCount: paggingInfo?.totalRecords || 0 };
 		} else {
 			return { options: [], totalCount: 0 };
 		}
