@@ -32,21 +32,23 @@ import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../svg/formEleme
 import { OKRButton } from '../../Common/OKRButton';
 import { KababIcon, UnLockIcon, LockIcon, SortingIcon, EditIcon, BottomArrowIcon } from '../svg/CommonSvgIcon';
 import { UserTeamSearchFilter } from './UserTeamsSearchFilter';
+import AlertDialog from '../../Common/Dialog';
 
 export const User: React.FC<any> = (props) => {
 	const { getPermissionResult, licenseDetails, tabSelected, addUserClick } = props;
+	const loginUser = getUserDetails();
 
+	const initialUserDetail = { employeeId: 0, year: 0, cycle: 0 };
 	const [isApiCalled, setIsApiCalled] = useState(false);
 	const [userList, setUserList] = useState([]);
 	const [checkedUser, setCheckedUser] = useState<any>([]);
 	const [checkedAll, setCheckedAll] = useState(false);
 	const [doNotUnlock, setDoNotUnlock] = useState(false);
-	const [userDetail, setUserDetail] = useState({});
+	const [userDetail, setUserDetail] = useState(initialUserDetail);
 	const [modalProps, setModalProps] = useState({ open: false, message: '', type: '' });
 	const [organizationList, setOrganizationList] = useState({});
 	const { enqueueSnackbar } = useSnackbar();
 	const { t } = useTranslation();
-	const loginUser = getUserDetails();
 
 	useEffect(() => {
 		if (tabSelected === 0) {
@@ -87,7 +89,7 @@ export const User: React.FC<any> = (props) => {
 			pageIndex: listingPageIndex,
 			pageSize: lisingPageSize,
 			sortingText: sortingColumn,
-			type: sortOrder,
+			order: sortOrder,
 			finder: [],
 		});
 	};
@@ -102,13 +104,13 @@ export const User: React.FC<any> = (props) => {
 		});
 	};
 
+	/*=========== bulk update ================*/
 	const handleMenuClick = (e: any, type: any, userDetail: any) => {
 		if (type === 'unlockOkr') {
 			setUserDetail(userDetail);
 			setModalProps({ open: true, message: t('confirmUnlock'), type: 'unlockOkr' });
 		}
 	};
-
 	const handleChecked = (e: any, user: any) => {
 		if (user.lockStatus === -1) {
 			setDoNotUnlock(true);
@@ -129,7 +131,6 @@ export const User: React.FC<any> = (props) => {
 			setCheckedUser(newCheckedUser);
 		}
 	};
-
 	const handleAllChecked = (e: any) => {
 		if (e.target.checked) {
 			setCheckedAll(true);
@@ -158,6 +159,36 @@ export const User: React.FC<any> = (props) => {
 		}
 	};
 
+	const handleCloseModal = async (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 1) {
+			if (modalProps.type === 'unlockOkr') {
+				let data = [
+					{
+						employeeId: userDetail.employeeId,
+						year: userDetail.year,
+						cycle: userDetail.cycle,
+					},
+				];
+				const response = await props.unlockUsers(data);
+				if (response.data.status === 200) {
+					enqueueSnackbar('User unlocked successfully', { variant: 'success', autoHideDuration: 3000 });
+					setCheckedAll(false);
+					setCheckedUser([]);
+					//fetchUsers(searchTextArray, 1, pageSize);
+				} else if (response.data.status === 400) {
+					const responseAPI = response.data.messageList;
+					const keys = Object.keys(responseAPI);
+					const messages = keys.map((item) => responseAPI[item]);
+					enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 3000 });
+				}
+			}
+		}
+		setUserDetail(initialUserDetail);
+		setModalProps({ open: false, message: '', type: '' });
+	};
+	/*=========== bulk update End ================*/
+
 	/*========= Sorting ============*/
 	const [sortOrder, setSortOrder] = useState('ASC');
 	const [sortingColumn, setSortingColumn] = useState('');
@@ -180,14 +211,12 @@ export const User: React.FC<any> = (props) => {
 	/***** ==========  Pagination =========== *****/
 	const [pageIndex, setPageIndex] = useState(1);
 	const [pageSize, setPageSize] = useState(10);
-
 	const handleChangePage = (event: any, newPage: number) => {
 		setCheckedAll(false);
 		newPage = newPage + 1;
 		setPageIndex(newPage);
 		fetchUsers({ listingPageIndex: newPage, lisingPageSize: pageSize, sortingColumn: '', sortOrder: '' });
 	};
-
 	const handleChangeRowsPerPage = async (event: any) => {
 		setCheckedAll(false);
 		let pSize = event.target.value;
@@ -195,7 +224,7 @@ export const User: React.FC<any> = (props) => {
 		setPageIndex(1);
 		fetchUsers({ listingPageIndex: 1, lisingPageSize: pSize, sortingColumn: '', sortOrder: '' });
 	};
-	/***** ==========  Pagination end =========== *****/
+	/***** ==========  Pagination End =========== *****/
 
 	/***** ==========  Searching =========== *****/
 	const [searchTextArray, setSearchTextArray] = useState([]);
@@ -219,7 +248,8 @@ export const User: React.FC<any> = (props) => {
 			fetchUsers({ listingPageIndex: 1, lisingPageSize: pageSize, sortingColumn: '', sortOrder: '' });
 		}
 	};
-	/***** ==========  Searching end =========== *****/
+	/***** ==========  Searching End =========== *****/
+
 	/***** ==========  LicenseDetails =========== *****/
 	const getTooltipLicense = (availableLicense: any, bufferLicense: any) => {
 		let titleText = '';
@@ -234,10 +264,12 @@ export const User: React.FC<any> = (props) => {
 		}
 		return titleText;
 	};
-	/***** ==========  LicenseDetails end =========== *****/
+	/***** ==========  LicenseDetails End =========== *****/
+
 	const getTitle = (txt: string) => {
 		return t(txt);
 	};
+
 	return (
 		<Box className='admin-tabpanel-inner'>
 			<Box className='admin-tabpanel-head'>
@@ -525,6 +557,16 @@ export const User: React.FC<any> = (props) => {
 				</Box>
 			) : (
 				props.listUsersSuccess && <NoAdminRecords addUserClick={addUserClick} {...props} />
+			)}
+
+			{modalProps.open && (
+				<AlertDialog
+					module='user'
+					isCancel={modalProps.type === 'unlockOkr' ? false : true}
+					message={modalProps.message}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalProps.open}
+				/>
 			)}
 		</Box>
 	);
