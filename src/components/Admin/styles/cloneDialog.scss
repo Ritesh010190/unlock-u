@@ -6,6 +6,7 @@
 		@include border-radius(6px);
 		min-width: 564px;
 		max-width: 564px;
+		overflow: hidden;
 	}
 	.MuiDialogContent-root {
 		padding: 2.8125em 1.75em 1.75em 2.5em !important;
