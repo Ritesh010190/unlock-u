@@ -748,10 +748,6 @@ export const GAexception = (detail) => {
 };
 
 //String space check
-export const checkSpace = (value) => {
-	var regex = /\s/g;
-	if (value) {
-		return regex.test(value);
-	}
-	return value;
+export const checkForSpace = (value) => {
+	return value.match(/\s/g);
 };
