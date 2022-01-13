@@ -276,14 +276,14 @@ export default function MyUserHead(props) {
 								style={style}
 								text={text}
 							/>
-						)} */}
+						)}}
 						{checkPermission(getPermissionResult.employeePermissions, addNewUsers) ? (
 							<Button className='add-btn' color='primary' onClick={(e) => handleAddNewUser(e)}>
 								<AddIconSvg />
 							</Button>
 						) : (
 							<></>
-						)}
+						) */}
 					</div>
 
 					{searchTextArray && searchTextArray.length > 0 && (

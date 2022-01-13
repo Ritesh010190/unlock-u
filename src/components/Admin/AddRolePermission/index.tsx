@@ -7,6 +7,7 @@ import { RoleListing } from './RoleListing';
 import { useSnackbar } from 'notistack';
 import { DialogComponent } from '../CommonComponent/DialogComponent';
 import CloneRoleComponent from '../CommonComponent/CloneRoleDialog';
+import { Enums } from '../../../config/enums';
 
 export const RolesPermissionList: React.FC<any> = (props) => {
 	const {
@@ -29,7 +30,6 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 	const [openDeleteDialog, setOpenDeleteDialog] = useState<boolean>(false);
 	const [selectedRole, setSelectedRole] = useState<any>({});
 	const { enqueueSnackbar } = useSnackbar();
-	const deleteString = 'Delete';
 	const [openCloneDialog, setOpenCloneDialog] = useState<any>({
 		open: false,
 		roleDetails: {},
@@ -301,6 +301,8 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 					setClonedRoleId={setClonedRoleId}
 					handleDeleteRole={handleDeleteRole}
 					handleCloneRole={handleCloneRole}
+					showApiMsgs={showApiMsgs}
+					fetchRolePermission={fetchRolePermission}
 				/>
 			</Box>
 			{openRolePermissionDrawer && (
@@ -322,8 +324,10 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 				module='confirmation'
 				modalOpen={openDeleteDialog}
 				handleCloseModal={handleDialogCancelClick}
-				matchString={deleteString}
+				matchString={Enums.DELETE_TEXT}
 				handleConfirmClick={handleConfirmClick}
+				headingText={t('deletingRole')}
+				subHeading={t('userNotLogin')}
 			/>
 
 			{/* Clone Role Dialog */}

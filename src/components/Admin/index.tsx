@@ -57,7 +57,12 @@ export const Admin: React.FC<any> = (props: any) => {
 			/>
 			<Box className='page-content-wrapper'>
 				<AdminTabPanel value={tabSelected} index={0} className='admin-user-tab'>
-					<User {...props} tabSelected={tabSelected} />
+					<User
+						{...props}
+						tabSelected={tabSelected}
+						addUserClick={handleMenuClick}
+						openCreateUserDrawer={openCreateUserDrawer}
+					/>
 				</AdminTabPanel>
 				<AdminTabPanel value={tabSelected} index={1} className='admin-role-tab'>
 					<RolesPermissionList

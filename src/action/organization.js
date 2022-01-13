@@ -30,6 +30,19 @@ export const getOrgList = () => {
 	};
 };
 
+export const fetchOrganizationsList = () => {
+	return (dispatch) => {
+		dispatch(fetchOrgPending());
+		return getOrgListApi()
+			.then((response) => {
+				dispatch(fetchOrgCompleted(response.data));
+			})
+			.catch((error) => {
+				dispatch(fetchOrgFailed(error));
+			});
+	};
+};
+
 const addOrgPending = () => ({
 	type: actionTypes.ADD_ORG_PENDING,
 });
@@ -50,13 +63,15 @@ export const addOrg = (data) => {
 
 export const addParent = (data) => {
 	return (dispatch) => {
+		dispatch(updatedOrganizationList());
 		dispatch(addOrgPending());
 		return addParentAPI(data);
 	};
 };
 
 export const addChild = (data, type) => {
-	return () => {
+	return (dispatch) => {
+		dispatch(updatedOrganizationList());
 		return type === 'editChild' ? updateChildAPI(data) : addChildAPI(data);
 	};
 };
@@ -68,13 +83,15 @@ export const getOrganization = (data) => {
 };
 
 export const updateOrganization = (data) => {
-	return () => {
+	return (dispatch) => {
+		dispatch(updatedOrganizationList());
 		return updateOrganizationAPI(data);
 	};
 };
 
 export const deleteOrganization = (data) => {
-	return () => {
+	return (dispatch) => {
+		dispatch(updatedOrganizationList());
 		return deleteOrganizationAPI(data);
 	};
 };
@@ -88,11 +105,13 @@ export const uploadLogo = (data) => {
 const fetchAllUsersPending = () => ({
 	type: actionTypes.FETCH_ALL_USERS_PENDING,
 });
-export const fetchAllUsersCompleted = (payload) => ({
+
+const fetchAllUsersCompleted = (payload) => ({
 	type: actionTypes.FETCH_ALL_USERS_SUCCESS,
 	payload,
 });
-export const fetchAllUsersFailed = (error) => ({
+
+const fetchAllUsersFailed = (error) => ({
 	type: actionTypes.FETCH_ALL_USERS_FAILED,
 	error,
 });
@@ -119,4 +138,41 @@ export const getAllUsersList = (data) => {
 export const callAPI = (payload) => ({
 	type: actionTypes.ADD_ORG_SUCCESS,
 	payload,
+});
+
+/** Fetch All Organisations */
+
+const fetchAllOrganisationsPending = () => ({
+	type: actionTypes.FETCH_ALL_ORGANISATIONS_PENDING,
+});
+
+const fetchAllOrganisationsCompleted = (payload) => ({
+	type: actionTypes.FETCH_ALL_ORGANISATIONS_SUCCESS,
+	payload,
+});
+
+const fetchAllOrganisationsFailed = (error) => ({
+	type: actionTypes.FETCH_ALL_ORGANISATIONS_FAILED,
+	error,
+});
+
+export const getAllOrganisations = (data) => {
+	return (dispatch) => {
+		dispatch(fetchAllOrganisationsPending());
+		return getOrgListApi(data)
+			.then((response) => {
+				if (response.status === 200) {
+					dispatch(fetchAllOrganisationsCompleted(response.data));
+				} else {
+					dispatch(fetchAllOrganisationsFailed('error'));
+				}
+			})
+			.catch((error) => {
+				dispatch(fetchAllOrganisationsFailed(error));
+			});
+	};
+};
+
+export const updatedOrganizationList = () => ({
+	type: actionTypes.UPDATE_ORG_LIST,
 });

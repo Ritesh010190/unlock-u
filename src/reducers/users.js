@@ -30,7 +30,7 @@ export default function usersReducer(state = INITIAL_STATE, action) {
 				...state,
 				listUsersPending: false,
 				listUsersSuccess: true,
-				listUsersResult: action.payload.entity,
+				listUsersResult: { records: action.payload.entityList, pagingInfo: action.payload.paggingInfo },
 			};
 		case actionTypes.FETCH_USERS_FAILED:
 			return {
@@ -110,7 +110,7 @@ export default function usersReducer(state = INITIAL_STATE, action) {
 				editUsersStatus: 'error',
 			};
 
-		case actionTypes.UPDATE_STATUS: {
+		case actionTypes.UPDATE_USERS_STATUS: {
 			return {
 				...state,
 				listUserPending: false,

@@ -22,7 +22,7 @@ export enum Enums {
 	MAX_USER_SIZE = 999999,
 
 	/** Confirm  dialog values*/
-	DELETE_TEXT = 'DELETE',
+	DELETE_TEXT = 'Delete',
 	CONFIRM_TEXT = 'CONFIRM',
 
 	/**  */
@@ -51,5 +51,4 @@ export enum Enums {
 	skipOnboardingAction = 1,
 	readyOnboardingAction = 2,
 	MAX_LENGTH_ROLE_NAME = 12,
-	USER_ROLE_ID = 4,
 }

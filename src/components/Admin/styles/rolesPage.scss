@@ -1,12 +1,5 @@
 @import '../styles/globalVariable.scss';
-.admin-tabpanel-inner {
-	.admin-tabpanel-head {
-		padding: 0 0 1.5em;
-		.MuiTypography-h2 {
-			font-weight: $fontExtraBold;
-		}
-	}
-}
+
 .roles-listing {
 	box-shadow: none;
 	background: none;
@@ -260,7 +253,7 @@
 					max-width: 14px;
 					max-height: 14px;
 					path {
-						stroke: $primaryColor1;
+						fill: $primaryColor1;
 					}
 				}
 			}
@@ -298,6 +291,18 @@
 				&.inactive {
 					background: $otherColor14;
 					color: $primaryColor2Light5;
+				}
+			}
+		}
+		.user-role-info {
+			@include flex;
+			align-items: center;
+			.user-quick-search {
+				margin-left: 5px;
+				.MuiButton-root {
+					.MuiTouchRipple-root {
+						display: none;
+					}
 				}
 			}
 		}
