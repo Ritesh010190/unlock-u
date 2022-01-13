@@ -141,7 +141,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 		setSearchTyped(false);
 		if (list) {
 			const options = list;
-			return { options, totalCount: paggingInfo?.totalRecords || 0 };
+			return { options, totalCount: paggingInfo?.totalRecords };
 		} else {
 			return { options: [], totalCount: 0 };
 		}

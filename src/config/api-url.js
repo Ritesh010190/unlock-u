@@ -8,7 +8,6 @@ import {
 	GuideTour,
 	Onboarding,
 	AdminRoles,
-	AdminUserManagement,
 	OkrUserManagement,
 } from './url';
 
@@ -133,7 +132,7 @@ export const GET_TEAMS_PERFORMANCE = `${OkrManagement}/Report/TeamPerformance`;
 export const GLOBAL_SEARCH = `${UserManagement}/User/Search`;
 export const GLOBAL_SEARCH_WITH_TEAM = `${UserManagement}/User/GlobalSearch`;
 export const SEARCH_IN_TEAM = `${UserManagement}/User/SearchTeamEmployee`;
-export const SEARCH_IN_ROLE = `${AdminUserManagement}/users/search`;
+export const SEARCH_IN_ROLE = `${OkrUserManagement}/users/search`;
 
 /** Feedback */
 export const GIVE_FEEDBACK = `${FEEDBACK_BASE_URL}/Feedback/Provide`;

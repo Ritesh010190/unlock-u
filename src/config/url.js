@@ -34,6 +34,3 @@ export const OkrTrial = `${BaseUrl}/okrtrial`;
 
 /** Admin */
 export const AdminRoles = `${BaseUrl}/okrauth`;
-
-/**Admin User */
-export const AdminUserManagement = `${BaseUrl}/user`; //'https://management-dev.compunnel.com/api';
