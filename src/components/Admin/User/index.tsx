@@ -15,7 +15,13 @@ import {
 } from '@material-ui/core';
 import UserImage from '../../../images/my-user-bg.svg';
 import { useSnackbar } from 'notistack';
-import { getRandomBackgroundColor, getRandomColor, getUserDetails, getUserName } from '../../../config/utils';
+import {
+	getRandomBackgroundColor,
+	getRandomColor,
+	getTeamFilterQueryString,
+	getUserDetails,
+	getUserName,
+} from '../../../config/utils';
 import '../../Admin/styles/users.scss';
 import _ from 'lodash';
 import { useTranslation } from 'react-i18next';
@@ -24,7 +30,8 @@ import { editUsers } from '../AdminConstant';
 import { NoAdminRecords } from '../CommonComponent/NoAdminRecords';
 import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../svg/formElementIcons';
 import { OKRButton } from '../../Common/OKRButton';
-import { KababIcon, UnLockIcon, LockIcon, EditUserIcon, SortingIcon } from '../svg/CommonSvgIcon';
+import { KababIcon, UnLockIcon, LockIcon, SortingIcon, EditIcon, BottomArrowIcon } from '../svg/CommonSvgIcon';
+import { UserTeamSearchFilter } from './UserTeamsSearchFilter';
 
 export const User: React.FC<any> = (props) => {
 	const { getPermissionResult, licenseDetails, tabSelected, addUserClick } = props;
@@ -205,6 +212,9 @@ export const User: React.FC<any> = (props) => {
 		return titleText;
 	};
 	/***** ==========  LicenseDetails end =========== *****/
+	const getTitle = (txt: string) => {
+		return t(txt);
+	};
 	return (
 		<Box className='admin-tabpanel-inner'>
 			<Box className='admin-tabpanel-head'>
@@ -301,10 +311,9 @@ export const User: React.FC<any> = (props) => {
 							<Typography
 								variant='body2'
 								className={sortingColumn === 'organisationName' ? `sort-title ${sortOrder}` : 'sort-title asc'}
-								onClick={(e) => sortUserList(e, 'organisationName')}
 							>
 								<span className='sortable-label'>
-									<span className='txt-wrap'>{t('teamLabel')}</span> <SortingIcon />
+									<span className='txt-wrap'>{t('teamLabel')}</span> <UserTeamSearchFilter />
 								</span>
 							</Typography>
 						</ListItem>
@@ -388,9 +397,9 @@ export const User: React.FC<any> = (props) => {
 										<Box className='user-actions'>
 											{user && user.lockStatus === -1 && (
 												//lockStatus = -1 - for first 15 day of quatrer start - We are using lock gray ICON with confirmation msg
-												// <Tooltip title={t('userAlreadyUnlocked')} arrow>
-												<OKRButton className='unlock-purple-btn' icon={<UnLockIcon />} />
-												// </Tooltip>
+												<Tooltip title={getTitle('userAlreadyUnlocked')} arrow>
+													<OKRButton className='unlock-purple-btn' icon={<UnLockIcon />} />
+												</Tooltip>
 											)}
 											{user && user.lockStatus === 0 && (
 												//lockStatus = 0 (default) - action btn manual unlock - We are using lock gray ICON
@@ -402,20 +411,20 @@ export const User: React.FC<any> = (props) => {
 											)}
 											{user && user.lockStatus === 2 && (
 												//lockStatus = 2 - user request Approved or manually unlocked - We are using unlock purple ICON
-												// <Tooltip title={t('userAlreadyUnlocked')} arrow>
-												<OKRButton className='unlock-purple-btn' icon={<UnLockIcon />} />
-												// </Tooltip>
+												<Tooltip title={getTitle('userAlreadyUnlocked')} arrow>
+													<OKRButton className='unlock-purple-btn' icon={<UnLockIcon />} />
+												</Tooltip>
 											)}
-											{checkPermission(getPermissionResult.employeePermissions, editUsers) && (
+
+											{/* Not in scope 2.9.12 */}
+											{/* {checkPermission(getPermissionResult.employeePermissions, editUsers) && (
 												<OKRButton
 													className='user-edit-icon'
 													handleClick={(e) => handleMenuClick(e, 'editUser', user)}
-													icon={<EditUserIcon />}
+													icon={<EditIcon />}
 												/>
-											)}
-											{checkPermission(getPermissionResult.employeePermissions, editUsers) && (
-												<OKRButton className='user-menu-btn' icon={<KababIcon />} />
-											)}
+											)} */}
+											<OKRButton className='user-menu-btn' icon={<KababIcon />} />
 										</Box>
 									</ListItem>
 									<ListItem className='user-col2'>
@@ -474,7 +483,7 @@ export const User: React.FC<any> = (props) => {
 						<TablePagination
 							component='div'
 							className='user-list-pagination'
-							count={props.listUsersResult.totalRecords}
+							count={props.listUsersResult.pagingInfo && props.listUsersResult.pagingInfo.totalRecords}
 							page={pageIndex > 1 ? pageIndex - 1 : 0}
 							onChangePage={handleChangePage}
 							rowsPerPage={pageSize}
