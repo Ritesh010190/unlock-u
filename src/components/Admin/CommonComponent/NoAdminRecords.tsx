@@ -5,6 +5,8 @@ import { useTranslation } from 'react-i18next';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import { AddIconBlue, AddUserIcon } from '../../Admin/svg/CommonSvgIcon';
 import AddUserImg from '../../Admin/images/add-user-img.svg';
+import { checkPermission } from '../../../config/rolePermission';
+import { addNewUsers } from '../AdminConstant';
 
 export const NoAdminRecords: React.FC<any> = (props) => {
 	const { t } = useTranslation();
@@ -23,17 +25,21 @@ export const NoAdminRecords: React.FC<any> = (props) => {
 						alt='No user'
 						imagePath={AddUserImg}
 					/>
-					<Box>
-						<Typography variant='h4'>{t('addUserMessage')}</Typography>
-						<Link href='#'>
-							<AddIconBlue />
-							{t('getStartedLabel')}
-						</Link>
-					</Box>
+					{checkPermission(props.getPermissionResult?.employeePermissions, addNewUsers) ? (
+						<Box>
+							<Typography variant='h4'>{t('addUserMessage')}</Typography>
+							<Link onClick={(e: any) => props.addUserClick(e, 'addNewUsers')}>
+								<AddIconBlue />
+								{t('getStartedLabel')}
+							</Link>
+						</Box>
+					) : (
+						<></>
+					)}
 				</Box>
-				<Box className='or-separator'>
+				{/* <Box className='or-separator'>
 					<Typography variant='subtitle2'>{t('orLabel')}</Typography>
-				</Box>
+				</Box> */}
 			</Box>
 		</Box>
 	);

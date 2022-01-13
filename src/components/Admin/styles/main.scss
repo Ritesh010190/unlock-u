@@ -7,6 +7,7 @@
 @import '../styles/button.scss';
 @import '../styles/popperMenu.scss';
 @import '../styles/header.scss';
+@import '../styles/tabsHeader.scss';
 @import '../styles/drawer.scss';
 @import '../styles/editor.scss';
 @import '../styles/overwrite.scss';
@@ -31,6 +32,9 @@ body.admin-body-class {
 	font-weight: $fontRegular;
 	line-height: $lineHeight2;
 	background: $secondaryColor2;
+	.MuiListItemIcon-root{
+		min-width: auto;
+	}
 	.MuiListItemText-root {
 		margin: 0px;
 	}
@@ -396,6 +400,38 @@ body.admin-body-class {
 			max-width: 123px;
 			.MuiTooltip-arrow {
 				left: 42px !important;
+			}
+		}
+		&.tooltip-admin-layout2 {
+			max-width: 156px;
+			margin-left: 36px;
+			.MuiTooltip-tooltip {
+				margin: 4px 0;
+				max-width: 100%;
+			}
+			.MuiTooltip-arrow {
+				left: 49px !important;
+			}
+			&.MuiTooltip-popperArrow[x-placement*='top'] {
+				.MuiTooltip-arrow {
+					left: 60px !important;
+				}
+			}
+		}
+		&.tooltip-admin-layout3 {
+			max-width: 200px;
+			margin-left: 78px;
+			.MuiTooltip-tooltip {
+				margin: 4px 0;
+				max-width: 100%;
+			}
+			.MuiTooltip-arrow {
+				left: 50px !important;
+			}
+			&.MuiTooltip-popperArrow[x-placement*='top'] {
+				.MuiTooltip-arrow {
+					left: 61px !important;
+				}
 			}
 		}
 	}

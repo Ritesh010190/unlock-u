@@ -44,6 +44,8 @@ $otherColor17Light3: rgba(161, 171, 185, 0.3);
 $otherColor17Light4: rgba(161, 171, 185, 0.2);
 $otherColor18: #849ec1;
 $otherColor19: #898888;
+$otherColor20: #ffdbdb;
+$otherColor21: #5e4343;
 
 $adminFontFamily: 'Lato', sans-serif;
 $FontFamily: 'DM Sans', sans-serif;
@@ -196,5 +198,20 @@ $fullWidth: 100%;
 		background-color: #bcbcbc;
 		border-radius: 8px;
 		opacity: 0.11;
+	}
+}
+@mixin custom-scrollbar-small-width {
+	&::-webkit-scrollbar-track {
+		background-color: $otherColor14;
+		border-radius: 6px;
+	}
+	&::-webkit-scrollbar {
+		width: 6px;
+		background-color: $otherColor14;
+		border-radius: 30px;
+	}
+	&::-webkit-scrollbar-thumb {
+		background-color: $primaryColor2Light4;
+		border-radius: 30px;
 	}
 }

@@ -17,6 +17,8 @@ import {
 	updatePermissionAPI,
 	deleteRoleAPI,
 	cloneRoleAPI,
+	getRolesListAPI,
+	assignRoleAPI,
 } from '../services/RolesService';
 import { showLoader } from './common';
 
@@ -188,6 +190,30 @@ export const getRoles = (data) => {
 			});
 	};
 };
+
+/** action for add role and permission */
+const getRolesListPending = () => ({
+	type: actionTypes.FETCH_ROLES_LIST_PENDING,
+});
+const getRolesListCompleted = (payload) => ({
+	type: actionTypes.FETCH_ROLES_LIST_SUCCESS,
+	payload,
+});
+const getRolesListFailed = (error) => ({
+	type: actionTypes.FETCH_ROLES_LIST_FAILED,
+	error,
+});
+export const getActiveRoles = (data) => {
+	return (dispatch) => {
+		return getRolesListAPI(data)
+			.then((response) => {
+				dispatch(getRolesListCompleted(response.data));
+			})
+			.catch((error) => {
+				dispatch(getRolesListFailed(error));
+			});
+	};
+};
 export const getRolesAndPermission = (data) => {
 	return () => {
 		return getRolesAndPermissionAPI(data);
@@ -318,6 +344,7 @@ export const resetRoleStatus = (data) => ({
 export const updateRole = (data) => {
 	return (dispatch) => {
 		dispatch(updateRolePending());
+		dispatch(updatedRolesList());
 		return updateRoleAPI(data)
 			.then((response) => {
 				if (response.data.status === 200) {
@@ -349,6 +376,7 @@ const updateRoleNameFailed = (error) => ({
 export const updateRoleName = (data) => {
 	return (dispatch) => {
 		dispatch(updateRoleNamePending());
+		dispatch(updatedRolesList());
 		return updateRoleNameAPI(data)
 			.then((response) => {
 				if (response.data.status === 200) {
@@ -369,11 +397,24 @@ export const updatePermission = (data) => {
 	};
 };
 
+export const updatedRolesList = () => ({
+	type: actionTypes.UPDATE_ROLES_LIST,
+});
 /**
  * Clone role
  */
 export const cloneRole = (data) => {
 	return () => {
 		return cloneRoleAPI(data);
+	};
+};
+
+/**
+ * Assign Role
+ */
+
+export const assignRole = (data) => {
+	return () => {
+		return assignRoleAPI(data);
 	};
 };

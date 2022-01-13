@@ -6,7 +6,7 @@ import { AddIconSvg } from '../../../config/svg/CommonSvg';
 import { addNewRole, addNewUsers } from '../AdminConstant';
 import { AdminListingTabs } from '../AdminListingTabs';
 import { PopperMenu } from '../CommonComponent/PopperMenu';
-import { CreateUser } from '../CreateUser/CreateUser';
+import { CreateUser } from '../User/CreateUser/CreateUser';
 import { AddRoleIcon, AddUserIcon } from '../svg/CommonSvgIcon';
 
 export const SubHeader: React.FC<any> = (props) => {
@@ -35,7 +35,7 @@ export const SubHeader: React.FC<any> = (props) => {
 			<Box className='page-subheader-inner'>
 				<AdminListingTabs tabSelected={props.tabSelected} handleTabChange={props.handleTabChange} {...props} />
 
-				{tabSelected === 1 && (
+				{(tabSelected === 1 || tabSelected === 0) && (
 					<Box className='page-subheader-right'>
 						{checkPermission(getPermissionResult?.employeePermissions, addNewUsers) ||
 						checkPermission(getPermissionResult?.employeePermissions, addNewRole) ? (

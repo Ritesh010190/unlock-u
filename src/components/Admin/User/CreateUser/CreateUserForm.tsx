@@ -1,0 +1,385 @@
+import { Box, TextField, Typography, MenuItem, Select, FormLabel } from '@material-ui/core';
+import { Autocomplete } from '@material-ui/lab';
+import React, { Fragment, useCallback, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { RightArrowIcon } from '../../svg/CommonSvgIcon';
+import {
+	EmailIdIcon,
+	EmployeeIDIcon,
+	JobTitleIcon,
+	NameIcon,
+	ReportingToIcon,
+	TeamsIcon,
+} from '../../svg/formElementIcons';
+import _ from 'lodash';
+import { getLocalStorageItem } from '../../../../services/StorageService';
+import { MultiSelect } from '../../CommonComponent/MultiSelect';
+import { userDataFields } from '../UsersHelper';
+import { NoSearchRecord } from '../../CommonComponent/NoSearchRecord';
+
+export const CreateUserForm: React.FC<any> = (props) => {
+	const {
+		getDesignation,
+		searchEmployee,
+		getActiveRoles,
+		rolesDataResult,
+		fetchOrganizationsList,
+		listOrgResult,
+		userFormData,
+		setUserFormData,
+		isEditForm,
+		formError,
+		setFormError,
+		setFormEdited,
+	} = props;
+	const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
+	const regex = /(<([^>]+)>)/gi;
+	const [designationList, setDesignationList] = useState<string[]>([]);
+	const [reportingToOptions, setReportingToOptions] = useState<any>([]);
+	const [teamsOptions, setTeamsOptions] = useState<any>([]);
+	const [emptyRecords, setEmptyRecords] = useState<any>({
+		reportingTo: false,
+		team: false,
+	});
+	const { t } = useTranslation();
+	useEffect(() => {
+		if (!rolesDataResult || rolesDataResult.length === 0) {
+			getActiveRoles();
+		}
+	}, [rolesDataResult]);
+	useEffect(() => {
+		if (!listOrgResult || listOrgResult.length === 0) {
+			fetchOrganizationsList();
+		}
+		if (listOrgResult) {
+			if (listOrgResult.entityList && listOrgResult.entityList.length > 0) {
+				setTeamsOptions(
+					listOrgResult.entityList.map((orgData: any) => {
+						return {
+							...orgData,
+							label: orgData.organisationName,
+							value: orgData.organisationId,
+						};
+					})
+				);
+			} else {
+				setEmptyRecords({ ...emptyRecords, team: true });
+			}
+		}
+	}, [listOrgResult]);
+	/**
+	 * Designation on change funtion to initiate throttle call
+	 * @param e event
+	 */
+	const handleDesignationThrottled = (e: any) => {
+		e.preventDefault();
+		const { value } = e.target;
+		delayedQuery(value);
+	};
+	/**
+	 * delay user typing and call api when user stops typing
+	 */
+	const delayedQuery = useCallback(
+		_.debounce((q) => onDesignationChange(q), 800),
+		[]
+	);
+
+	/**
+	 * call designation api to fetch listing
+	 * @param value string
+	 */
+	const onDesignationChange = async (value: string) => {
+		if (value) {
+			let resp = await getDesignation(`designation=${value}`);
+			if (resp.data.status === 200) {
+				setDesignationList(resp.data.entityList);
+			}
+		}
+	};
+
+	const searchReportingTo = async (value: string) => {
+		if (value.length >= 3) {
+			const resp = await searchEmployee(value, 1, 6, 1);
+			let list = resp.data.entityList;
+			list = list && list.filter((item: any) => item.employeeId !== userDetail.employeeId);
+			if (list && list.length > 0) {
+				setReportingToOptions(
+					list.map((userData: any) => {
+						return {
+							...userData,
+							label: userData.firstName + ' ' + userData.lastName,
+							value: userData.employeeId,
+						};
+					})
+				);
+			} else {
+				setEmptyRecords({ ...emptyRecords, reportingTo: true });
+				setReportingToOptions([]);
+			}
+		}
+	};
+
+	const setUserFieldData = (field: string, value: any) => {
+		setUserFormData({ ...userFormData, [field]: value });
+		setFormError({ ...formError, [field]: '' });
+		setFormEdited(true);
+	};
+	const getUserFieldData = (field: string) => {
+		return userFormData[field];
+	};
+
+	return (
+		<Fragment>
+			<form className='drawer-form-fields' noValidate autoComplete='off'>
+				<>
+					<Box className='drawer-form-fields-group'>
+						<Box className='drawer-input-field drawer-input-field-col2'>
+							<TextField
+								id='firstName'
+								className='field-col2'
+								required
+								label={
+									<Fragment>
+										<NameIcon />
+										{t('firstNameLabel')}
+									</Fragment>
+								}
+								placeholder={t('firstNameLabel')}
+								value={getUserFieldData(userDataFields.firstName)}
+								name={t('firstNameLabel')}
+								error={(formError[userDataFields.firstName] && formError[userDataFields.firstName]) || ''}
+								helperText={(formError[userDataFields.firstName] && formError[userDataFields.firstName]) || ''}
+								onChange={(e) => {
+									setUserFieldData(userDataFields.firstName, e.target.value);
+								}}
+								InputLabelProps={{
+									shrink: true,
+								}}
+								InputProps={{ 'aria-label': t('firstNameLabel'), disableUnderline: true }}
+							/>
+							<TextField
+								id='lastName'
+								className='field-col2'
+								required
+								label={
+									<Fragment>
+										<NameIcon />
+										{t('lastNameLabel')}
+									</Fragment>
+								}
+								placeholder={t('lastNameLabel')}
+								value={getUserFieldData(userDataFields.lastName)}
+								name={t('lastNameLabel')}
+								onChange={(e) => {
+									setUserFieldData(userDataFields.lastName, e.target.value);
+								}}
+								error={(formError[userDataFields.lastName] && formError[userDataFields.lastName]) || ''}
+								helperText={(formError[userDataFields.lastName] && formError[userDataFields.lastName]) || ''}
+								InputLabelProps={{
+									shrink: true,
+								}}
+								InputProps={{ 'aria-label': t('lastNameLabel'), disableUnderline: true }}
+							/>
+						</Box>
+						<Box className='drawer-input-field drawer-input-field-col2'>
+							<TextField
+								id='emailAddress'
+								className='field-col2'
+								required
+								label={
+									<Fragment>
+										<EmailIdIcon />
+										{t('emailAddressLabel')}
+									</Fragment>
+								}
+								placeholder={t('emailAddressPlaceholder')}
+								error={(formError[userDataFields.emailId] && formError[userDataFields.emailId]) || ''}
+								helperText={(formError[userDataFields.emailId] && formError[userDataFields.emailId]) || ''}
+								value={getUserFieldData(userDataFields.emailId)}
+								name={t('emailAddressLabel')}
+								onChange={(e) => {
+									setUserFieldData(userDataFields.emailId, e.target.value);
+								}}
+								InputLabelProps={{
+									shrink: true,
+								}}
+								InputProps={{ 'aria-label': t('emailAddressPlaceholder'), disableUnderline: true }}
+							/>
+							<TextField
+								id='employeeID'
+								className='field-col2'
+								label={
+									<Fragment>
+										<EmployeeIDIcon />
+										{t('employeeIDLabel')}
+									</Fragment>
+								}
+								placeholder={t('userEmployeeIDPlaceholder')}
+								value={getUserFieldData(userDataFields.employeeCode)}
+								name={t('employeeIDLabel')}
+								onChange={(e) => {
+									setUserFieldData(userDataFields.employeeCode, e.target.value);
+								}}
+								InputLabelProps={{
+									shrink: true,
+								}}
+								InputProps={{ 'aria-label': t('userEmployeeIDPlaceholder'), disableUnderline: true }}
+							/>
+						</Box>
+					</Box>
+					<Box className='drawer-form-fields-group'>
+						<Box className='field-head'>
+							<Typography variant='h4'>{t('assignJobMgrTeamLabel')}</Typography>
+						</Box>
+						<Box className='drawer-input-field drawer-input-field-col2'>
+							<Autocomplete
+								freeSolo
+								className='field-col2'
+								classes={{ popper: 'autocomplete-popper' }}
+								disableClearable
+								options={designationList}
+								value={getUserFieldData(userDataFields.designation)}
+								onChange={(e, newValue) => {
+									setUserFieldData(userDataFields.designation, newValue);
+								}}
+								renderInput={(params: any) => (
+									<TextField
+										{...params}
+										label={
+											<Fragment>
+												<JobTitleIcon />
+												{t('designationLabel')}
+											</Fragment>
+										}
+										onChange={(e) => {
+											handleDesignationThrottled(e);
+											setUserFieldData(userDataFields.designation, e.target.value);
+										}}
+										error={(formError[userDataFields.designation] && formError[userDataFields.designation]) || ''}
+										helperText={(formError[userDataFields.designation] && formError[userDataFields.designation]) || ''}
+										placeholder={t('searchAddJobTitleText')}
+										InputLabelProps={{
+											shrink: true,
+										}}
+									/>
+								)}
+							/>
+							<Box className='field-col2'>
+								<FormLabel>
+									<ReportingToIcon />
+									{t('reportingToLabel')}
+								</FormLabel>
+								<MultiSelect
+									key={'reportingTo'}
+									selectedOptions={getUserFieldData(userDataFields.reportingTo)}
+									optionsList={reportingToOptions}
+									onSelectOption={(value: any) => {
+										setUserFieldData(userDataFields.reportingTo, value);
+										setReportingToOptions([]);
+										setEmptyRecords({ ...emptyRecords, reportingTo: false });
+									}}
+									customFilter={() => {}}
+									placeHolder={t('searchReportingTo')}
+									noOptionsMessage={<NoSearchRecord />}
+									showNoOptions={emptyRecords.reportingTo === true}
+									fetchAsyncData={true}
+									isSingleSelection={true}
+									performSearch={searchReportingTo}
+									closeMenuOnSelect={true}
+									labelTemplate={'avatarLabel'}
+									selectClassName={'select-search-dropdown'}
+									selectClassNamePrefix={'react-select'}
+									error={(formError[userDataFields.reportingTo] && formError[userDataFields.reportingTo]) || ''}
+									helperText={(formError[userDataFields.reportingTo] && formError[userDataFields.reportingTo]) || ''}
+								/>
+							</Box>
+						</Box>
+						<Box className='drawer-input-field drawer-input-field-col2'>
+							<Box className='field-col2'>
+								<FormLabel>
+									<TeamsIcon />
+									{t('teamLabel')}
+								</FormLabel>
+								<MultiSelect
+									key={'teamId'}
+									selectedOptions={getUserFieldData(userDataFields.teamId)}
+									optionsList={teamsOptions}
+									onSelectOption={(value: any) => {
+										setUserFieldData(userDataFields.teamId, value);
+									}}
+									customFilter={(option: any, searchText: any) => {
+										if (option.label.toLowerCase().includes(searchText.toLowerCase())) {
+											return true;
+										}
+									}}
+									placeHolder={t('assignTeam')}
+									noOptionsMessage={<NoSearchRecord />}
+									showNoOptions={emptyRecords.team === true}
+									fetchAsyncData={false}
+									isSingleSelection={true}
+									performSearch={() => {}}
+									closeMenuOnSelect={true}
+									labelTemplate={'avatarLabel'}
+									selectClassName={'select-search-dropdown select-search-team-dropdown'}
+									selectClassNamePrefix={'react-select'}
+									error={(formError[userDataFields.teamId] && formError[userDataFields.teamId]) || ''}
+									helperText={(formError[userDataFields.teamId] && formError[userDataFields.teamId]) || ''}
+								/>
+							</Box>
+						</Box>
+					</Box>
+					<Box className='drawer-form-fields-group'>
+						<Box className='field-head'>
+							<Typography variant='h4'>{t('assignRoleLabel')}</Typography>
+						</Box>
+						<Box className='drawer-input-field drawer-field-col1-bigsize'>
+							<Select
+								value={userFormData.roleId}
+								displayEmpty
+								MenuProps={{
+									anchorOrigin: {
+										vertical: 'top',
+										horizontal: 'left',
+									},
+									transformOrigin: {
+										vertical: 'top',
+										horizontal: 'left',
+									},
+									PopoverClasses: { paper: 'assign-role-menu' },
+									getContentAnchorEl: null,
+								}}
+								onChange={(e: any) => {
+									setUserFieldData(userDataFields.roleId, e.target.value);
+								}}
+								IconComponent={() => <RightArrowIcon />}
+								className='field-col1 assign-role-select-box'
+							>
+								{rolesDataResult.map((roleData: any) => {
+									return (
+										<MenuItem value={roleData.roleId}>
+											<Typography variant='h4'>{roleData.roleName}</Typography>
+											<Typography variant='body2'>{roleData.roleDescription.replace(regex, '')}</Typography>
+										</MenuItem>
+									);
+								})}
+							</Select>
+							{/* <Box className='field-col2 mng-permission-link'>
+								<OKRButton
+									icon={<RolePermissionIcon />}
+									text={t('managePermissionsLabel')}
+									className='btn-link'
+								></OKRButton>
+								<Typography variant='subtitle1'>{t('managePermissionsHelpText')}</Typography>
+							</Box> */}
+						</Box>
+					</Box>
+					<Box className='note-text'>
+						<Typography variant='subtitle1'>
+							<strong>{t('note')}</strong> {t('emailNotify')}
+						</Typography>
+					</Box>
+				</>
+			</form>
+		</Fragment>
+	);
+};

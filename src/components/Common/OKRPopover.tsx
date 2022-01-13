@@ -4,14 +4,20 @@ import { Box, makeStyles, createStyles } from '@material-ui/core';
 import { OKRButton } from './OKRButton';
 import { SearchIcon } from '../../config/svg/CommonSvg';
 import { CancelIcon } from '../../config/svg/Action';
-const useStyles = makeStyles(() =>
+const okrStyles = makeStyles(() =>
 	createStyles({
 		root: {
 			'&& .MuiPopover-paper': { height: 296 },
 		},
 	})
 );
-
+const adminStyles = makeStyles(() =>
+	createStyles({
+		root: {
+			'&& .MuiPopover-paper': { height: 348 },
+		},
+	})
+);
 interface OKRPopoverProps {
 	popperClassName?: string;
 	popperInnerClass?: string;
@@ -27,10 +33,12 @@ interface OKRPopoverProps {
 	useCustomStyle?: Boolean;
 	popperAnchorOrigin?: any;
 	popperTransformOrigin?: any;
+	addUserInRole: any;
+	popperHeight: any;
 }
 
 export const OKRPopover: React.FC<OKRPopoverProps> = (props) => {
-	const classes = useStyles();
+	const classes = props.addUserInRole ? adminStyles() : okrStyles();
 	const {
 		popperClassName,
 		addButtonClassName,

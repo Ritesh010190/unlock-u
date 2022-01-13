@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { Box, Tab, Tabs } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import { OrgIcon, PermissionIcon, UserIcon } from './svg/CommonSvgIcon';
+import { OrgIcon, EditUserIcon, TeamUserIcon } from './svg/CommonSvgIcon';
 import { checkPermission } from '../../config/rolePermission';
 import { viewOrganizationManagementPage, viewRoleManagement, viewUserManagementPage } from './AdminConstant';
 
@@ -41,10 +41,10 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 	return (
 		<Tabs className='admin-tabs' value={tabSelected} onChange={handleTabChange} aria-label='Admin Tabs'>
 			{checkPermission(getPermissionResult?.employeePermissions, viewUserManagementPage) && (
-				<Tab icon={<UserIcon />} label={t('manageUsers')} value={0} {...a11yProps(0)} />
+				<Tab icon={<TeamUserIcon />} label={t('manageUsers')} value={0} {...a11yProps(0)} />
 			)}
 			{checkPermission(getPermissionResult?.employeePermissions, viewRoleManagement) && (
-				<Tab icon={<PermissionIcon />} label={t('role&Permission')} value={1} {...a11yProps(1)} />
+				<Tab icon={<EditUserIcon />} label={t('role&Permission')} value={1} {...a11yProps(1)} />
 			)}
 			{checkPermission(getPermissionResult?.employeePermissions, viewOrganizationManagementPage) && (
 				<Tab icon={<OrgIcon />} label={t('organizationLabel')} value={2} {...a11yProps(2)} />
