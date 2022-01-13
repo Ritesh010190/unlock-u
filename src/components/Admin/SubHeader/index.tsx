@@ -6,7 +6,7 @@ import { AddIconSvg } from '../../../config/svg/CommonSvg';
 import { addNewRole, addNewUsers } from '../AdminConstant';
 import { AdminListingTabs } from '../AdminListingTabs';
 import { PopperMenu } from '../CommonComponent/PopperMenu';
-import { CreateUser } from '../CreateUser/CreateUser';
+import { CreateUser } from '../User/CreateUser/CreateUser';
 import { AddRoleIcon, AddUserIcon } from '../svg/CommonSvgIcon';
 
 export const SubHeader: React.FC<any> = (props) => {

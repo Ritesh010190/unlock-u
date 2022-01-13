@@ -52,7 +52,6 @@ export const User: React.FC<any> = (props) => {
 		if (tabSelected === 0) {
 			props.getMasterData();
 			fetchOrganization();
-			fetchUsers(searchTextArray, pageIndex, pageSize);
 			props.getLicenseDetails();
 		}
 	}, [tabSelected]);
@@ -66,9 +65,15 @@ export const User: React.FC<any> = (props) => {
 		}
 	}, [props.listUsersSuccess]);
 
+	useEffect(() => {
+		if (!props.listUsersResult || props.listUsersResult.length === 0) {
+			fetchUsers(searchTextArray, pageIndex, pageSize);
+		}
+	}, [props.listUsersResult]);
+
 	const fetchUsers = (users = [], pi: any, ps: any) => {
 		pi = pi > 0 ? pi : 1;
-		props.getUsersList(users, `pageIndex=${pi}&pageSize=${ps}`);
+		props.getUsersList({ pageIndex: pi, pageSize: ps, sortingText: '', order: '', finder: [] });
 	};
 
 	const fetchOrganization = () => {

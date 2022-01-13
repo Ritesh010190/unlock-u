@@ -27,8 +27,8 @@ export const RESET_PASSWORD = `${UserManagement}/User/ResetPassword`;
 export const RESET_PASSWORD_MAIL = `${UserManagement}/User/ReSendResetPasswordMail`;
 export const OKR_STATUS = `${UserManagement}/Master/GetAllOkrFilters`;
 export const MASTER_DATA = `${UserManagement}/Master/GetAllMaster`;
-export const LIST_USER = `${OkrUserManagement}/users`;
-export const ADD_USER = `${UserManagement}/User/AddUser`;
+export const LIST_USER = `${OkrUserManagement}/users/getAll`;
+export const ADD_USER = `${OkrUserManagement}/users`;
 export const ADD_AD_USER = `${UserManagement}/User/AddAdUser`;
 export const EDIT_USER = `${UserManagement}/User/EditUser`;
 export const SEARCH_USER = `${UserManagement}/User/Search`;
@@ -132,6 +132,7 @@ export const GET_TEAMS_PERFORMANCE = `${OkrManagement}/Report/TeamPerformance`;
 export const GLOBAL_SEARCH = `${UserManagement}/User/Search`;
 export const GLOBAL_SEARCH_WITH_TEAM = `${UserManagement}/User/GlobalSearch`;
 export const SEARCH_IN_TEAM = `${UserManagement}/User/SearchTeamEmployee`;
+export const SEARCH_IN_ROLE = `${OkrUserManagement}/users/search`;
 
 /** Feedback */
 export const GIVE_FEEDBACK = `${FEEDBACK_BASE_URL}/Feedback/Provide`;
