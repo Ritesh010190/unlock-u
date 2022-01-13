@@ -6,6 +6,7 @@ import { RightArrowIcon } from '../../svg/CommonSvgIcon';
 import {
 	EmailIdIcon,
 	EmployeeIDIcon,
+	ErrorIcon,
 	JobTitleIcon,
 	NameIcon,
 	ReportingToIcon,
@@ -136,7 +137,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 						<Box className='drawer-input-field drawer-input-field-col2'>
 							<TextField
 								id='firstName'
-								className='field-col2'
+								className='field-col2 helperText-bottom'
 								required
 								label={
 									<Fragment>
@@ -148,7 +149,14 @@ export const CreateUserForm: React.FC<any> = (props) => {
 								value={getUserFieldData(userDataFields.firstName)}
 								name={t('firstNameLabel')}
 								error={(formError[userDataFields.firstName] && formError[userDataFields.firstName]) || ''}
-								helperText={(formError[userDataFields.firstName] && formError[userDataFields.firstName]) || ''}
+								helperText={
+									formError[userDataFields.firstName] &&
+									formError[userDataFields.firstName] && (
+										<>
+											<ErrorIcon /> {(formError[userDataFields.firstName] && formError[userDataFields.firstName]) || ''}
+										</>
+									)
+								}
 								onChange={(e) => {
 									setUserFieldData(userDataFields.firstName, e.target.value);
 								}}
@@ -159,7 +167,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 							/>
 							<TextField
 								id='lastName'
-								className='field-col2'
+								className='field-col2 helperText-bottom'
 								required
 								label={
 									<Fragment>
@@ -174,7 +182,14 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									setUserFieldData(userDataFields.lastName, e.target.value);
 								}}
 								error={(formError[userDataFields.lastName] && formError[userDataFields.lastName]) || ''}
-								helperText={(formError[userDataFields.lastName] && formError[userDataFields.lastName]) || ''}
+								helperText={
+									formError[userDataFields.lastName] &&
+									formError[userDataFields.lastName] && (
+										<>
+											<ErrorIcon /> {(formError[userDataFields.lastName] && formError[userDataFields.lastName]) || ''}
+										</>
+									)
+								}
 								InputLabelProps={{
 									shrink: true,
 								}}
@@ -184,7 +199,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 						<Box className='drawer-input-field drawer-input-field-col2'>
 							<TextField
 								id='emailAddress'
-								className='field-col2'
+								className='field-col2 helperText-bottom'
 								required
 								label={
 									<Fragment>
@@ -194,7 +209,14 @@ export const CreateUserForm: React.FC<any> = (props) => {
 								}
 								placeholder={t('emailAddressPlaceholder')}
 								error={(formError[userDataFields.emailId] && formError[userDataFields.emailId]) || ''}
-								helperText={(formError[userDataFields.emailId] && formError[userDataFields.emailId]) || ''}
+								helperText={
+									formError[userDataFields.emailId] &&
+									formError[userDataFields.emailId] && (
+										<>
+											<ErrorIcon /> {(formError[userDataFields.emailId] && formError[userDataFields.emailId]) || ''}
+										</>
+									)
+								}
 								value={getUserFieldData(userDataFields.emailId)}
 								name={t('emailAddressLabel')}
 								onChange={(e) => {
@@ -234,7 +256,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 						<Box className='drawer-input-field drawer-input-field-col2'>
 							<Autocomplete
 								freeSolo
-								className='field-col2'
+								className='field-col2 helperText-bottom'
 								classes={{ popper: 'autocomplete-popper' }}
 								disableClearable
 								options={designationList}
@@ -256,7 +278,15 @@ export const CreateUserForm: React.FC<any> = (props) => {
 											setUserFieldData(userDataFields.designation, e.target.value);
 										}}
 										error={(formError[userDataFields.designation] && formError[userDataFields.designation]) || ''}
-										helperText={(formError[userDataFields.designation] && formError[userDataFields.designation]) || ''}
+										helperText={
+											formError[userDataFields.designation] &&
+											formError[userDataFields.designation] && (
+												<>
+													<ErrorIcon />{' '}
+													{(formError[userDataFields.designation] && formError[userDataFields.designation]) || ''}
+												</>
+											)
+										}
 										placeholder={t('searchAddJobTitleText')}
 										InputLabelProps={{
 											shrink: true,
