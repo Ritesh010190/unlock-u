@@ -220,6 +220,7 @@ export const User: React.FC<any> = (props) => {
 	const getTitle = (txt: string) => {
 		return t(txt);
 	};
+
 	return (
 		<Box className='admin-tabpanel-inner'>
 			<Box className='admin-tabpanel-head'>
@@ -318,7 +319,8 @@ export const User: React.FC<any> = (props) => {
 								className={sortingColumn === 'organisationName' ? `sort-title ${sortOrder}` : 'sort-title asc'}
 							>
 								<span className='sortable-label'>
-									<span className='txt-wrap'>{t('teamLabel')}</span> <UserTeamSearchFilter />
+									<span className='txt-wrap'>{t('teamLabel')}</span> 
+									<UserTeamSearchFilter {...props} />
 								</span>
 							</Typography>
 						</ListItem>
