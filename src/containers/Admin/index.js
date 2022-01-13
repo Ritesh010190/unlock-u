@@ -17,6 +17,7 @@ import {
 	getAllUsersList,
 	fetchOrganizationsList,
 	updatedOrganizationList,
+	getAllOrganisations,
 } from '../../action/organization';
 import {
 	addRolePermission,
@@ -128,6 +129,7 @@ const mapStateToProps = (state) => {
 		rolesDataSuccess: state.rolesReducer.rolesDataSuccess,
 		rolesDataResult: state.rolesReducer.rolesDataResult,
 		rolesDataError: state.rolesReducer.rolesDataError,
+		allOrganisations: state.organizationReducer.organisations,
 	};
 };
 
@@ -195,6 +197,7 @@ const mapDispatchToProps = (dispatch) =>
 			searchTeamEmpAPI,
 			assignRole,
 			searchEmployeeInRole,
+			getAllOrganisations,
 		},
 		dispatch
 	);
