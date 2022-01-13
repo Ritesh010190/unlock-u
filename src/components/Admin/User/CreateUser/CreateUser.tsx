@@ -57,7 +57,7 @@ export const CreateUser: React.FC<any> = (props) => {
 			if (fieldError !== '') {
 				errorList[fieldName] = fieldError;
 			}
-			isValid = isValid && fieldError !== '';
+			isValid = isValid && fieldError === '';
 		});
 		setFormError(errorList);
 		return isValid;

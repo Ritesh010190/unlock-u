@@ -76,7 +76,7 @@ export const isFieldValid = (field: string, fieldValue: any, t: any): string => 
 	}
 };
 export const prepareApiPayload = (payload: any): UserDataProps => {
-	let createUserPayload: UserDataProps = defaultUserData;
+	let createUserPayload: UserDataProps = Object.assign({}, defaultUserData);
 	createUserPayload.firstName = payload.firstName;
 	createUserPayload.lastName = payload.lastName;
 	createUserPayload.emailId = payload.emailId;
@@ -93,9 +93,10 @@ export const prepareApiPayload = (payload: any): UserDataProps => {
 };
 
 export const prepareAddAnotherFormData = (formData: any) => {
-	let formDefaultData = defaultUserData;
+	let formDefaultData = Object.assign({}, defaultUserData);
 	formDefaultData.designation = formData.designation;
 	formDefaultData.teamId = formData.teamId;
 	formDefaultData.roleId = formData.roleId;
+	console.log(formDefaultData);
 	return formDefaultData;
 };
