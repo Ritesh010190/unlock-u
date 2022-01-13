@@ -366,11 +366,15 @@ export const User: React.FC<any> = (props) => {
 											)}
 											{user && user.lockStatus === 0 && (
 												//lockStatus = 0 (default) - action btn manual unlock - We are using lock gray ICON
-												<OKRButton handleClick={(e) => handleMenuClick(e, 'unlockOkr', user)} icon={<LockIcon />} />
+												<Tooltip title={getTitle('userUnclokedLabel')} arrow>
+													<OKRButton handleClick={(e) => handleMenuClick(e, 'unlockOkr', user)} icon={<LockIcon />} />
+												</Tooltip>
 											)}
 											{user && user.lockStatus === 1 && (
 												//lockStatus = 1 - action btn approve users unlock request - We are using lock purple ICON
-												<OKRButton handleClick={(e) => handleMenuClick(e, 'unlockOkr', user)} icon={<LockIcon />} />
+												<Tooltip title={getTitle('userUnclokedLabel')} arrow>
+													<OKRButton handleClick={(e) => handleMenuClick(e, 'unlockOkr', user)} icon={<LockIcon />} />
+												</Tooltip>
 											)}
 											{user && user.lockStatus === 2 && (
 												//lockStatus = 2 - user request Approved or manually unlocked - We are using unlock purple ICON
