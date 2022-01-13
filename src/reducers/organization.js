@@ -101,7 +101,7 @@ export default function organizationReducer(state = INITIAL_STATE, action) {
 			return {
 				...state,
 				fetchAllOrganisationsStatus: 'success',
-				organisations: action.payload.entity,
+				organisations: action.payload.entityList,
 			};
 		}
 		case actionTypes.FETCH_ALL_ORGANISATIONS_FAILED: {

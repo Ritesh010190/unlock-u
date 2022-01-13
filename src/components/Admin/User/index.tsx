@@ -33,6 +33,9 @@ import { OKRButton } from '../../Common/OKRButton';
 import { KababIcon, UnLockIcon, LockIcon, SortingIcon, EditIcon, BottomArrowIcon } from '../svg/CommonSvgIcon';
 import { UserTeamSearchFilter } from './UserTeamsSearchFilter';
 import AlertDialog from '../../Common/Dialog';
+import CloneRoleComponent from '../CommonComponent/CloneRoleDialog';
+import { DialogComponent } from '../CommonComponent/DialogComponent';
+import { Enums } from '../../../config/enums';
 
 export const User: React.FC<any> = (props) => {
 	const { getPermissionResult, licenseDetails, tabSelected, addUserClick } = props;
@@ -49,6 +52,8 @@ export const User: React.FC<any> = (props) => {
 	const [organizationList, setOrganizationList] = useState({});
 	const { enqueueSnackbar } = useSnackbar();
 	const { t } = useTranslation();
+	const [openDeleteDialog, setOpenDeleteDialog] = useState<boolean>(false);
+	const [selectedUser, setSelectedUser] = useState<any>({});
 
 	useEffect(() => {
 		if (tabSelected === 0) {
@@ -192,21 +197,28 @@ export const User: React.FC<any> = (props) => {
 	/*========= Sorting ============*/
 	const [sortOrder, setSortOrder] = useState('ASC');
 	const [sortingColumn, setSortingColumn] = useState('');
-	const sortUserList = (e: any, column: any) => {
+	const sortUserList = (e: any, column: any, team?: any) => {
 		let newSortOrder = 'DESC';
-		if (column === sortingColumn) {
-			//list = _.orderBy(userList, column, sortOrder === 'asc' ? 'desc' : 'asc');
-			setSortOrder(sortOrder === 'ASC' ? 'DESC' : 'ASC');
-			newSortOrder = sortOrder === 'ASC' ? 'DESC' : 'ASC';
+		if (team) {
+			newSortOrder = team;
 		} else {
-			//list = _.orderBy(userList, column, 'desc');
-			setSortOrder('DESC');
+			if (column === sortingColumn) {
+				//list = _.orderBy(userList, column, sortOrder === 'asc' ? 'desc' : 'asc');
+				setSortOrder(sortOrder === 'ASC' ? 'DESC' : 'ASC');
+				newSortOrder = sortOrder === 'ASC' ? 'DESC' : 'ASC';
+			} else {
+				//list = _.orderBy(userList, column, 'desc');
+				setSortOrder('DESC');
+			}
 		}
+
 		fetchUsers({ listingPageIndex: 1, lisingPageSize: pageSize, sortingColumn: column, sortOrder: newSortOrder });
 		//setUserList(list);
 		setSortingColumn(column);
 	};
 	/*========= Sorting End ============*/
+
+
 
 	/***** ==========  Pagination =========== *****/
 	const [pageIndex, setPageIndex] = useState(1);
@@ -270,6 +282,31 @@ export const User: React.FC<any> = (props) => {
 		return t(txt);
 	};
 
+	const handleDeleteUser = (e: any, user: any) => {
+		setOpenDeleteDialog(true);
+		setSelectedUser(user);
+	}
+
+	const handleDialogCancelClick = () => {
+		setOpenDeleteDialog(false);
+	}
+
+	const handleConfirmClick = async() => {
+		const response = await props.deleteUsers([selectedUser.employeeId]);
+		if (response && response.data && response.status === 200) {
+			setOpenDeleteDialog(false);
+			enqueueSnackbar(t('userDeletedSuccess'), { variant: 'success', autoHideDuration: 3000 });
+			fetchUsers({ listingPageIndex: pageIndex, lisingPageSize: pageSize, sortingColumn: '', sortOrder: '' });
+			setSelectedUser({});
+		} else {
+			const responseAPI = response.data.messageList;
+			const keys = Object.keys(responseAPI);
+			const messages = keys.map((item) => responseAPI[item]);
+			enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 3000 });
+			setSelectedUser({});
+		}
+	}
+
 	return (
 		<Box className='admin-tabpanel-inner'>
 			<Box className='admin-tabpanel-head'>
@@ -282,7 +319,7 @@ export const User: React.FC<any> = (props) => {
 								classes={{
 									popper:
 										licenseDetails.availableLicense === 0 ||
-										(licenseDetails.availableLicense === 0 && licenseDetails.bufferLicense === 0)
+											(licenseDetails.availableLicense === 0 && licenseDetails.bufferLicense === 0)
 											? 'tooltip-admin-layout3'
 											: 'tooltip-admin-layout2',
 								}}
@@ -366,10 +403,11 @@ export const User: React.FC<any> = (props) => {
 							<Typography
 								variant='body2'
 								className={sortingColumn === 'team' ? `sort-title ${sortOrder}` : 'sort-title asc'}
-								onClick={(e) => sortUserList(e, 'reportingToFirstName')}
+							// onClick={(e) => sortUserList(e, 'reportingToFirstName')}
 							>
 								<span className='sortable-label'>
-									<span className='txt-wrap'>{t('teamLabel')}</span> <UserTeamSearchFilter />
+									<span className='txt-wrap'>{t('teamLabel')}</span>
+									<UserTeamSearchFilter sortUserList={sortUserList} {...props} />
 								</span>
 							</Typography>
 						</ListItem>
@@ -460,11 +498,15 @@ export const User: React.FC<any> = (props) => {
 											)}
 											{user && user.lockStatus === 0 && (
 												//lockStatus = 0 (default) - action btn manual unlock - We are using lock gray ICON
-												<OKRButton handleClick={(e) => handleMenuClick(e, 'unlockOkr', user)} icon={<LockIcon />} />
+												<Tooltip title={getTitle('userUnclokedLabel')} arrow>
+													<OKRButton handleClick={(e) => handleMenuClick(e, 'unlockOkr', user)} icon={<LockIcon />} />
+												</Tooltip>
 											)}
 											{user && user.lockStatus === 1 && (
 												//lockStatus = 1 - action btn approve users unlock request - We are using lock purple ICON
-												<OKRButton handleClick={(e) => handleMenuClick(e, 'unlockOkr', user)} icon={<LockIcon />} />
+												<Tooltip title={getTitle('userUnclokedLabel')} arrow>
+													<OKRButton handleClick={(e) => handleMenuClick(e, 'unlockOkr', user)} icon={<LockIcon />} />
+												</Tooltip>
 											)}
 											{user && user.lockStatus === 2 && (
 												//lockStatus = 2 - user request Approved or manually unlocked - We are using unlock purple ICON
@@ -482,6 +524,7 @@ export const User: React.FC<any> = (props) => {
 												/>
 											)} */}
 											<OKRButton className='user-menu-btn' icon={<KababIcon />} />
+											<button onClick={(e) => handleDeleteUser(e, user)}>Delete User</button>
 										</Box>
 									</ListItem>
 									<ListItem className='user-col2'>
@@ -568,6 +611,17 @@ export const User: React.FC<any> = (props) => {
 					modalOpen={modalProps.open}
 				/>
 			)}
+
+			{/* Delete user dialog */}
+			<DialogComponent
+				module='confirmation'
+				modalOpen={openDeleteDialog}
+				handleCloseModal={handleDialogCancelClick}
+				matchString={Enums.DELETE_TEXT}
+				handleConfirmClick={handleConfirmClick}
+				headingText={t('deleteUser')}
+				subHeading={t('deleteUserSubHead')}
+			/>
 		</Box>
 	);
 };

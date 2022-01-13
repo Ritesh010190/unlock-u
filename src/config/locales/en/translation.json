@@ -163,6 +163,7 @@
 	"changeReportingSuccess": "User’s Reporting To updated successfully!",
 	"userDeletedSuccess": "User deleted successfully!",
 	"userUnlockedSuccess": "User unlocked successfully!",
+	"userUnclokedLabel" : "Unlock User",
 	"userAlreadyUnlocked": "User is already unlocked",
 	"BulkUserSuccess": "Bulk users are uploaded successfully",
 	"confirmUnlock": "Are you sure you want to unlock user?",
@@ -912,7 +913,7 @@
 	"deletingRole": "Delete Role?",
 	"userNotLogin": "Users will not be able to login into Unlock:OKR platform.",
 	"maxSelectionError": "You can select max {{maxSelection}} options",
-	"teamLabel": "Teams",
+	"teamsLabel": "Teams",
 	"searchAndSelectFromList": "Search and Select from the list",
 	"toConfirmEnter": "To confirm, please enter",
 	"whatShouldBeCloned": "What Should be Cloned?",
@@ -937,5 +938,7 @@
 	"moreThenFiveLicenses":"You’ve {{availableLicense}} available licenses on your instance",
 	"lessThenFiveLicenses":"Only {{availableLicense}} available licenses on your instance",
 	"exceptBufferLicenses":"You’ve consumed all your licenses, however we have offered you few additional licenses",
-	"upgradeBufferLicenses":"You've consumed all of your available licenses, please upgrade your account to add more users"
+	"upgradeBufferLicenses":"You've consumed all of your available licenses, please upgrade your account to add more users",
+	"deleteUser":"Deleting Users?",
+	"deleteUserSubHead":"Users will not be able to login into Unlock:OKR platform."
 }
