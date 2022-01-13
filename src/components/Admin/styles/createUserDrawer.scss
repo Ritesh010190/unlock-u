@@ -215,6 +215,19 @@
 				}
 			}
 		}
+		.react-select__menu {
+			.react-select__menu-list {
+				.react-select__option {
+					.search-user-result {
+						.MuiAvatar-root {
+							width: 36px;
+							height: 30px;
+							@include border-radius(168px);
+						}
+					}
+				}
+			}
+		}
 	}
 	.react-select__menu {
 		@include box-shadow(0px 3px 5px -1px $primaryColor1Light2);
@@ -243,7 +256,8 @@
 						width: 30px;
 						height: 30px;
 						font-family: $adminFontFamily;
-						font-size: $fontSize5;
+						font-size: $fontSize4;
+						font-weight: $fontBold;
 						margin-top: 0.3125em;
 					}
 				}
