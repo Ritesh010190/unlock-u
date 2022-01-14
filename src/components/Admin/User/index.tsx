@@ -12,6 +12,8 @@ import {
 	Tooltip,
 	Box,
 	Chip,
+	ListItemAvatar,
+	ListItemText,
 } from '@material-ui/core';
 import UserImage from '../../../images/my-user-bg.svg';
 import { useSnackbar } from 'notistack';
@@ -30,13 +32,27 @@ import { editUsers } from '../AdminConstant';
 import { NoAdminRecords } from '../CommonComponent/NoAdminRecords';
 import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../svg/formElementIcons';
 import { OKRButton } from '../../Common/OKRButton';
-import { KababIcon, UnLockIcon, LockIcon, SortingIcon, EditIcon, BottomArrowIcon } from '../svg/CommonSvgIcon';
+import {
+	KababIcon,
+	UnLockIcon,
+	LockIcon,
+	SortingIcon,
+	EditIcon,
+	BottomArrowIcon,
+	ManageUserIcon,
+} from '../svg/CommonSvgIcon';
 import { UserTeamSearchFilter } from './UserTeamsSearchFilter';
 import AlertDialog from '../../Common/Dialog';
+import CloneRoleComponent from '../CommonComponent/CloneRoleDialog';
+import { DialogComponent } from '../CommonComponent/DialogComponent';
+import { Enums } from '../../../config/enums';
+import { PopperMenu } from '../CommonComponent/PopperMenu';
+import { deleteRole, editExistingRole } from './../AdminConstant';
+import { DeleteIcon } from '../../../config/svg/CommonSvg';
 import { BulkUserEdit } from './BulkUserEdit';
 
 export const User: React.FC<any> = (props) => {
-	const { getPermissionResult, licenseDetails, tabSelected, addUserClick } = props;
+	const { licenseDetails, tabSelected, addUserClick } = props;
 	const loginUser = getUserDetails();
 
 	const initialUserDetail = { employeeId: 0, year: 0, cycle: 0 };
@@ -47,14 +63,26 @@ export const User: React.FC<any> = (props) => {
 	const [doNotUnlock, setDoNotUnlock] = useState(false);
 	const [userDetail, setUserDetail] = useState(initialUserDetail);
 	const [modalProps, setModalProps] = useState({ open: false, message: '', type: '' });
-	const [organizationList, setOrganizationList] = useState({});
 	const { enqueueSnackbar } = useSnackbar();
 	const { t } = useTranslation();
+	const [openDeleteDialog, setOpenDeleteDialog] = useState<boolean>(false);
+	const [selectedUser, setSelectedUser] = useState<any>({});
+	const [anchorEl, setAnchorEl] = useState(null);
+	const [open, setOpen] = useState<boolean>(false);
+
+	const handleClose = () => {
+		setAnchorEl(null);
+		setOpen(false);
+	};
+
+	const handleKebabClick = (event: any) => {
+		setAnchorEl(anchorEl ? null : event.currentTarget);
+		setOpen(true);
+	};
 
 	useEffect(() => {
 		if (tabSelected === 0) {
 			props.getMasterData();
-			fetchOrganization();
 			props.getLicenseDetails();
 		}
 	}, [tabSelected]);
@@ -70,7 +98,13 @@ export const User: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		if (!props.listUsersResult || props.listUsersResult.length === 0) {
-			fetchUsers({ listingPageIndex: pageIndex, lisingPageSize: pageSize, sortingColumn: '', sortOrder: '' });
+			fetchUsers({
+				listingPageIndex: pageIndex,
+				lisingPageSize: pageSize,
+				sortingColumn: '',
+				sortOrder: '',
+				teamToFilter: [],
+			});
 		}
 	}, [props.listUsersResult]);
 
@@ -79,11 +113,13 @@ export const User: React.FC<any> = (props) => {
 		lisingPageSize,
 		sortingColumn = '',
 		sortOrder = '',
+		teamToFilter = [],
 	}: {
 		listingPageIndex: number;
 		lisingPageSize: number;
 		sortingColumn: string;
 		sortOrder: string;
+		teamToFilter: any;
 	}) => {
 		listingPageIndex = listingPageIndex > 0 ? listingPageIndex : 1;
 		props.getUsersList({
@@ -92,16 +128,7 @@ export const User: React.FC<any> = (props) => {
 			sortingText: sortingColumn,
 			order: sortOrder,
 			finder: [],
-		});
-	};
-
-	const fetchOrganization = () => {
-		props.getOrgList().then((response: any) => {
-			if (response.status === 200) {
-				if (response.data && response.data.entityList) {
-					setOrganizationList(response.data.entityList);
-				}
-			}
+			teamToFilter: teamToFilter,
 		});
 	};
 
@@ -193,17 +220,26 @@ export const User: React.FC<any> = (props) => {
 	/*========= Sorting ============*/
 	const [sortOrder, setSortOrder] = useState('ASC');
 	const [sortingColumn, setSortingColumn] = useState('');
-	const sortUserList = (e: any, column: any) => {
-		let newSortOrder = 'DESC';
-		if (column === sortingColumn) {
-			//list = _.orderBy(userList, column, sortOrder === 'asc' ? 'desc' : 'asc');
-			setSortOrder(sortOrder === 'ASC' ? 'DESC' : 'ASC');
-			newSortOrder = sortOrder === 'ASC' ? 'DESC' : 'ASC';
+	const sortUserList = (e: any, column: any, team?: any) => {
+		let newSortOrder = 'desc';
+		if (team) {
+			newSortOrder = team;
 		} else {
-			//list = _.orderBy(userList, column, 'desc');
-			setSortOrder('DESC');
+			if (column === sortingColumn) {
+				setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
+				newSortOrder = sortOrder === 'asc' ? 'desc' : 'asc';
+			} else {
+				setSortOrder('desc');
+			}
 		}
-		fetchUsers({ listingPageIndex: 1, lisingPageSize: pageSize, sortingColumn: column, sortOrder: newSortOrder });
+
+		fetchUsers({
+			listingPageIndex: 1,
+			lisingPageSize: pageSize,
+			sortingColumn: column,
+			sortOrder: newSortOrder,
+			teamToFilter: [],
+		});
 		//setUserList(list);
 		setSortingColumn(column);
 	};
@@ -216,14 +252,20 @@ export const User: React.FC<any> = (props) => {
 		setCheckedAll(false);
 		newPage = newPage + 1;
 		setPageIndex(newPage);
-		fetchUsers({ listingPageIndex: newPage, lisingPageSize: pageSize, sortingColumn: '', sortOrder: '' });
+		fetchUsers({
+			listingPageIndex: newPage,
+			lisingPageSize: pageSize,
+			sortingColumn: '',
+			sortOrder: '',
+			teamToFilter: [],
+		});
 	};
 	const handleChangeRowsPerPage = async (event: any) => {
 		setCheckedAll(false);
 		let pSize = event.target.value;
 		setPageSize(pSize);
 		setPageIndex(1);
-		fetchUsers({ listingPageIndex: 1, lisingPageSize: pSize, sortingColumn: '', sortOrder: '' });
+		fetchUsers({ listingPageIndex: 1, lisingPageSize: pSize, sortingColumn: '', sortOrder: '', teamToFilter: [] });
 	};
 	/***** ==========  Pagination End =========== *****/
 
@@ -234,19 +276,19 @@ export const User: React.FC<any> = (props) => {
 		const updatedValue: any = [...searchTextArray, value];
 		setPageIndex(1);
 		setSearchTextArray(updatedValue);
-		fetchUsers({ listingPageIndex: 1, lisingPageSize: pageSize, sortingColumn: '', sortOrder: '' });
+		fetchUsers({ listingPageIndex: 1, lisingPageSize: pageSize, sortingColumn: '', sortOrder: '', teamToFilter: [] });
 	};
 	const clearSearch = (searchText: any) => {
 		setCheckedAll(false);
 		if (searchText === 'all') {
 			setPageIndex(1);
 			setSearchTextArray([]);
-			fetchUsers({ listingPageIndex: 1, lisingPageSize: pageSize, sortingColumn: '', sortOrder: '' });
+			fetchUsers({ listingPageIndex: 1, lisingPageSize: pageSize, sortingColumn: '', sortOrder: '', teamToFilter: [] });
 		} else {
 			const newArray = searchTextArray.filter((item) => item !== searchText);
 			setPageIndex(1);
 			setSearchTextArray(newArray);
-			fetchUsers({ listingPageIndex: 1, lisingPageSize: pageSize, sortingColumn: '', sortOrder: '' });
+			fetchUsers({ listingPageIndex: 1, lisingPageSize: pageSize, sortingColumn: '', sortOrder: '', teamToFilter: [] });
 		}
 	};
 	/***** ==========  Searching End =========== *****/
@@ -269,6 +311,37 @@ export const User: React.FC<any> = (props) => {
 
 	const getTitle = (txt: string) => {
 		return t(txt);
+	};
+
+	const handleDeleteUser = (e: any, user: any) => {
+		setOpenDeleteDialog(true);
+		setSelectedUser(user);
+	};
+
+	const handleDialogCancelClick = () => {
+		setOpenDeleteDialog(false);
+	};
+
+	const handleConfirmClick = async () => {
+		const response = await props.deleteUsers([selectedUser.employeeId]);
+		if (response && response.data && response.status === 200) {
+			setOpenDeleteDialog(false);
+			enqueueSnackbar(t('userDeletedSuccess'), { variant: 'success', autoHideDuration: 3000 });
+			fetchUsers({
+				listingPageIndex: pageIndex,
+				lisingPageSize: pageSize,
+				sortingColumn: '',
+				sortOrder: '',
+				teamToFilter: [],
+			});
+			setSelectedUser({});
+		} else {
+			const responseAPI = response.data.messageList;
+			const keys = Object.keys(responseAPI);
+			const messages = keys.map((item) => responseAPI[item]);
+			enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 3000 });
+			setSelectedUser({});
+		}
 	};
 
 	return (
@@ -366,10 +439,11 @@ export const User: React.FC<any> = (props) => {
 							<Typography
 								variant='body2'
 								className={sortingColumn === 'team' ? `sort-title ${sortOrder}` : 'sort-title asc'}
-								onClick={(e) => sortUserList(e, 'reportingToFirstName')}
+								// onClick={(e) => sortUserList(e, 'reportingToFirstName')}
 							>
 								<span className='sortable-label'>
-									<span className='txt-wrap'>{t('teamLabel')}</span> <UserTeamSearchFilter />
+									<span className='txt-wrap'>{t('teamLabel')}</span>
+									<UserTeamSearchFilter sortUserList={sortUserList} {...props} />
 								</span>
 							</Typography>
 						</ListItem>
@@ -460,11 +534,15 @@ export const User: React.FC<any> = (props) => {
 											)}
 											{user && user.lockStatus === 0 && (
 												//lockStatus = 0 (default) - action btn manual unlock - We are using lock gray ICON
-												<OKRButton handleClick={(e) => handleMenuClick(e, 'unlockOkr', user)} icon={<LockIcon />} />
+												<Tooltip title={getTitle('userUnclokedLabel')} arrow>
+													<OKRButton handleClick={(e) => handleMenuClick(e, 'unlockOkr', user)} icon={<LockIcon />} />
+												</Tooltip>
 											)}
 											{user && user.lockStatus === 1 && (
 												//lockStatus = 1 - action btn approve users unlock request - We are using lock purple ICON
-												<OKRButton handleClick={(e) => handleMenuClick(e, 'unlockOkr', user)} icon={<LockIcon />} />
+												<Tooltip title={getTitle('userUnclokedLabel')} arrow>
+													<OKRButton handleClick={(e) => handleMenuClick(e, 'unlockOkr', user)} icon={<LockIcon />} />
+												</Tooltip>
 											)}
 											{user && user.lockStatus === 2 && (
 												//lockStatus = 2 - user request Approved or manually unlocked - We are using unlock purple ICON
@@ -481,7 +559,29 @@ export const User: React.FC<any> = (props) => {
 													icon={<EditIcon />}
 												/>
 											)} */}
-											<OKRButton className='user-menu-btn' icon={<KababIcon />} />
+											<OKRButton className='user-menu-btn' handleClick={handleKebabClick} icon={<KababIcon />} />
+											<PopperMenu
+												anchorEl={anchorEl}
+												open={open}
+												handleClose={handleClose}
+												{...props}
+												children={
+													<>
+														<ListItem>
+															<ListItemAvatar>
+																<ManageUserIcon />
+															</ListItemAvatar>
+															<ListItemText primary={t('managePermissionsLabel')} />
+														</ListItem>
+														<ListItem onClick={(e) => handleDeleteUser(e, user)}>
+															<ListItemAvatar>
+																<DeleteIcon />
+															</ListItemAvatar>
+															<ListItemText primary={t('delete')} />
+														</ListItem>
+													</>
+												}
+											></PopperMenu>
 										</Box>
 									</ListItem>
 									<ListItem className='user-col2'>
@@ -568,6 +668,17 @@ export const User: React.FC<any> = (props) => {
 					modalOpen={modalProps.open}
 				/>
 			)}
+
+			{/* Delete user dialog */}
+			<DialogComponent
+				module='confirmation'
+				modalOpen={openDeleteDialog}
+				handleCloseModal={handleDialogCancelClick}
+				matchString={Enums.DELETE_TEXT}
+				handleConfirmClick={handleConfirmClick}
+				headingText={t('deleteUser')}
+				subHeading={t('deleteUserSubHead')}
+			/>
 		</Box>
 	);
 };

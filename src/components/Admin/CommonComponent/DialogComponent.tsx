@@ -26,8 +26,17 @@ interface ConfirmDialogProps {
 }
 
 export const DialogComponent: React.FC<any> = (props: any) => {
-	const { message, handleConfirmClick, matchString, handleCloseModal, modalOpen, module, isCancel } = props;
-
+	const {
+		message,
+		handleConfirmClick,
+		matchString,
+		handleCloseModal,
+		modalOpen,
+		module,
+		isCancel,
+		headingText,
+		subHeading,
+	} = props;
 	const [userInputValue, setInputValue] = React.useState<string>('');
 	const { t } = useTranslation();
 	const [errorMessage, setErrorMessage] = React.useState<any>('');
@@ -43,7 +52,7 @@ export const DialogComponent: React.FC<any> = (props: any) => {
 		if (userInputValue.toLowerCase() === matchString.toLowerCase()) {
 			handleConfirmClick();
 		} else {
-			setErrorMessage('Try again');
+			setErrorMessage('Incorrect input! Please type Delete.');
 		}
 	};
 
@@ -74,8 +83,8 @@ export const DialogComponent: React.FC<any> = (props: any) => {
 						<React.Fragment>
 							<Box className='delete-dialog-inner'>
 								<Box className='delete-confirm-text'>
-									<Typography>{t('deletingRole')}</Typography>
-									<Typography>{t('roleDeletedPermanentlyText')}</Typography>
+									<Typography>{headingText}</Typography>
+									<Typography>{subHeading}</Typography>
 								</Box>
 								<Box className='delete-confirm-text-field'>
 									<Typography>
@@ -95,7 +104,10 @@ export const DialogComponent: React.FC<any> = (props: any) => {
 												</React.Fragment>
 											)
 										}
-										onChange={(e) => setInputValue(e.target.value)}
+										onChange={(e) => {
+											setInputValue(e.target.value);
+											setErrorMessage('');
+										}}
 										className='helperText-bottom'
 									/>
 								</Box>
