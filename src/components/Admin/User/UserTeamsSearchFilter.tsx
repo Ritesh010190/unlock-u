@@ -19,7 +19,10 @@ import {
 import { AtoZSortIcon, BottomArrowIcon, TeamUserIcon, UserIcon, ZtoASortIcon } from '../svg/CommonSvgIcon';
 import { OKRButton } from '../../Common/OKRButton';
 import { BorderCheckboxIcon, CheckedIcon } from '../svg/formElementIcons';
+import _ from 'lodash';
 import { getRandomBackgroundColor, getRandomColor } from '../../../config/utils';
+import { useTranslation } from 'react-i18next';
+
 export const UserTeamSearchFilter: React.FC<any> = (props) => {
 
 	const { allOrganisations, sortUserList } = props;
@@ -28,6 +31,8 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 	const [organisations, setOrganisations] = useState<any>([]);
 	const [organisationsCopy, setOrganisationsCopy] = useState<any>([]);
 	const [searchTeamText, setSearchTeamText] = useState<any>([]);
+	const [teamError, setTeamError] = useState<any>('');
+	const { t } = useTranslation();
 
 	const handleToggleFilter = (event: any) => {
 		event.stopPropagation();
@@ -68,8 +73,19 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 	const handleOrganisationCheck = (event: React.ChangeEvent<HTMLInputElement>, organisationId: number) => {
 		const { checked } = event.target;
 		let org = [...organisations];
-		let filterOrganisationById = org.map((item:any) => {
-			if(item.organisationId === organisationId){
+		let filterOrganisationById = org.map((item: any) => {
+			if (item.organisationId === organisationId) {
+				return {
+					...item,
+					isChecked: checked,
+				}
+			}
+			return item;
+		});
+		
+		//Update copy object
+		let copyArr = organisationsCopy.map((item: any) => {
+			if (item.organisationId === organisationId) {
 				return {
 					...item,
 					isChecked: checked,
@@ -78,18 +94,8 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 			return item;
 		});
 		setOrganisations(filterOrganisationById);
-
-		//Update copy object
-		let copyArr = organisationsCopy.map((item:any) => {
-			if(item.organisationId === organisationId){
-				return {
-					...item,
-					isChecked: checked,
-				}
-			}
-			return item;
-		});
 		setOrganisationsCopy(copyArr);
+		setTeamError('');
 	}
 
 	/**
@@ -128,6 +134,7 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 		}
 		setOrganisations(newOrgs);
 		setOrganisationsCopy(newOrgs);
+		setTeamError('');
 	}
 
 	/**
@@ -135,7 +142,17 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 	 * @param event HTML event
 	 */
 	const searchUserByOrganisation = (event?: React.MouseEvent) => {
+		let org = [...organisationsCopy];
+		let setOrder = _.orderBy(org, 'isChecked', 'desc');
+		let getFilterList = _.filter(org, 'isChecked');
 		setSearchTeamText('');
+		if (getFilterList.length > 0) {
+			let getAllSelectedIds = _.map(getFilterList, 'organisationId');
+			setOrganisations(setOrder);
+			props.fetchUsers({ listingPageIndex: 1, lisingPageSize: props.pageSize, sortingColumn: '', sortOrder: '', teamToFilter: getAllSelectedIds });
+		} else {
+			setTeamError(t('selectOrg'));
+		}
 	}
 
 	const handleOrganisationSearch = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -217,10 +234,14 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 											}
 										</Fragment>
 									))}
+
+									<Typography>{teamError}</Typography>
 								</List>
 								<button onClick={(e) => selectOrganisations(e, 'select')}>Select All</button>
 								<button onClick={(e) => selectOrganisations(e, 'deselect')}>Deselect All</button>
-								<button onClick={(e) => searchUserByOrganisation(e)}>Search</button>
+								<button
+									onClick={(e) => searchUserByOrganisation(e)}
+								>Search</button>
 							</Paper>
 						</ClickAwayListener>
 					</Grow>
