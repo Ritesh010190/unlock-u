@@ -50,6 +50,7 @@ import { Enums } from '../../../config/enums';
 import { PopperMenu } from '../CommonComponent/PopperMenu';
 import { deleteRole, editExistingRole } from './../AdminConstant';
 import { DeleteIcon } from '../../../config/svg/CommonSvg';
+import { BulkUserEdit } from './BulkUserEdit';
 
 export const User: React.FC<any> = (props) => {
 	const { licenseDetails, tabSelected, addUserClick } = props;
@@ -358,8 +359,7 @@ export const User: React.FC<any> = (props) => {
 						</Box>
 					)}
 				</Box>
-
-				<Typography>Selected User(s): {checkedUser && checkedUser.length}</Typography>
+				{checkedUser && checkedUser.length > 0 && <BulkUserEdit {...props} checkedUser={checkedUser} />}
 			</Box>
 			{props.listUsersResult.records && props.listUsersResult.records.length > 0 && (
 				<Box className='user-listing-head'>
@@ -373,6 +373,7 @@ export const User: React.FC<any> = (props) => {
 										icon={<BorderCheckboxIcon />}
 										checkedIcon={<CheckedIcon />}
 										indeterminateIcon={<UnCheckedIcon />}
+										indeterminate={checkedUser && checkedUser.length > 0}
 									/>
 								}
 								label=''
