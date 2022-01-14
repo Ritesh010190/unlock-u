@@ -752,7 +752,6 @@ export const checkForSpace = (value) => {
 	return value.match(/\s/g);
 };
 
-
 export const getTooltipLicense = (availableLicense, bufferLicense, t) => {
 	let titleText = '';
 	if (availableLicense === 0 && bufferLicense === 0) {

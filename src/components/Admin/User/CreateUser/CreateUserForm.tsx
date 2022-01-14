@@ -69,7 +69,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 							label: orgData.organisationName,
 							value: orgData.organisationId,
 							imagePath: orgData.orgLogo,
-							secondaryText: orgData.organisationHead
+							secondaryText: orgData.organisationHead,
 						};
 					})
 				);
@@ -120,7 +120,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 							...userData,
 							label: userData.firstName + ' ' + userData.lastName,
 							value: userData.employeeId,
-							secondaryText: userData.designation
+							secondaryText: userData.designation,
 						};
 					})
 				);
@@ -142,30 +142,27 @@ export const CreateUserForm: React.FC<any> = (props) => {
 
 	return (
 		<Fragment>
-			{
-				licenseDetails && licenseDetails.availableLicense <= 100 ?
-					<Box className='alert-text'>
-						<Tooltip
-							classes={{
-								popper:
-									licenseDetails.availableLicense === 0 ||
-										(licenseDetails.availableLicense === 0 && licenseDetails.bufferLicense === 0)
-										? 'tooltip-admin-layout3'
-										: 'tooltip-admin-layout2',
-							}}
-							title={`${getTooltipLicense(licenseDetails.availableLicense, licenseDetails.bufferLicense, t)}`}
-							arrow
-						>
-							<Typography
-								variant='subtitle2'
-								className={'red-color'}
-							>
-								{t('lessThenFiveSeatsAvailable', { availableLicense: licenseDetails.availableLicense })}
-							</Typography>
-						</Tooltip>
-					</Box>
-					: <></>
-			}
+			{licenseDetails && licenseDetails.availableLicense <= 100 ? (
+				<Box className='alert-text'>
+					<Tooltip
+						classes={{
+							popper:
+								licenseDetails.availableLicense === 0 ||
+								(licenseDetails.availableLicense === 0 && licenseDetails.bufferLicense === 0)
+									? 'tooltip-admin-layout3'
+									: 'tooltip-admin-layout2',
+						}}
+						title={`${getTooltipLicense(licenseDetails.availableLicense, licenseDetails.bufferLicense, t)}`}
+						arrow
+					>
+						<Typography variant='subtitle2' className={'red-color'}>
+							{t('lessThenFiveSeatsAvailable', { availableLicense: licenseDetails.availableLicense })}
+						</Typography>
+					</Tooltip>
+				</Box>
+			) : (
+				<></>
+			)}
 			<form className='drawer-form-fields' noValidate autoComplete='off'>
 				<>
 					<Box className='drawer-form-fields-group'>
@@ -343,7 +340,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 										setReportingToOptions([]);
 										setEmptyRecords({ ...emptyRecords, reportingTo: false });
 									}}
-									customFilter={() => { }}
+									customFilter={() => {}}
 									placeHolder={t('searchReportingTo')}
 									noOptionsMessage={<NoSearchRecord />}
 									showNoOptions={emptyRecords.reportingTo === true}
@@ -382,7 +379,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									showNoOptions={emptyRecords.team === true}
 									fetchAsyncData={false}
 									isSingleSelection={true}
-									performSearch={() => { }}
+									performSearch={() => {}}
 									closeMenuOnSelect={true}
 									labelTemplate={'avatarLabel'}
 									selectClassName={'select-search-dropdown select-search-team-dropdown'}

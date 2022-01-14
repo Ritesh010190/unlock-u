@@ -56,10 +56,13 @@ export const SubHeader: React.FC<any> = (props) => {
 												<ListItem
 													onClick={(e: any) => {
 														handleClose(e);
-														if (!licenseDetails || (licenseDetails.availableLicense === 0 && licenseDetails.bufferLicense === 0)){
+														if (
+															!licenseDetails ||
+															(licenseDetails.availableLicense === 0 && licenseDetails.bufferLicense === 0)
+														) {
 															setModalOpen(true);
 														} else {
-														    handleMenuClick(e, 'addNewUsers');
+															handleMenuClick(e, 'addNewUsers');
 														}
 													}}
 												>
@@ -98,7 +101,7 @@ export const SubHeader: React.FC<any> = (props) => {
 					</Box>
 				)}
 			</Box>
-			
+
 			{modalOpen && (
 				<DialogComponent
 					module='information'

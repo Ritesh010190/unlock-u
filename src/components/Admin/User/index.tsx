@@ -97,7 +97,7 @@ export const User: React.FC<any> = (props) => {
 			sortingText: sortingColumn,
 			order: sortOrder,
 			finder: [],
-			source:''
+			source: '',
 		});
 	};
 
@@ -220,8 +220,6 @@ export const User: React.FC<any> = (props) => {
 	};
 	/*========= Sorting End ============*/
 
-
-
 	/***** ==========  Pagination =========== *****/
 	const [pageIndex, setPageIndex] = useState(1);
 	const [pageSize, setPageSize] = useState(10);
@@ -271,13 +269,13 @@ export const User: React.FC<any> = (props) => {
 	const handleDeleteUser = (e: any, user: any) => {
 		setOpenDeleteDialog(true);
 		setSelectedUser(user);
-	}
+	};
 
 	const handleDialogCancelClick = () => {
 		setOpenDeleteDialog(false);
-	}
+	};
 
-	const handleConfirmClick = async() => {
+	const handleConfirmClick = async () => {
 		const response = await props.deleteUsers([selectedUser.employeeId]);
 		if (response && response.data && response.status === 200) {
 			setOpenDeleteDialog(false);
@@ -291,7 +289,7 @@ export const User: React.FC<any> = (props) => {
 			enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 3000 });
 			setSelectedUser({});
 		}
-	}
+	};
 
 	return (
 		<Box className='admin-tabpanel-inner'>
@@ -305,7 +303,7 @@ export const User: React.FC<any> = (props) => {
 								classes={{
 									popper:
 										licenseDetails.availableLicense === 0 ||
-											(licenseDetails.availableLicense === 0 && licenseDetails.bufferLicense === 0)
+										(licenseDetails.availableLicense === 0 && licenseDetails.bufferLicense === 0)
 											? 'tooltip-admin-layout3'
 											: 'tooltip-admin-layout2',
 								}}
@@ -389,7 +387,7 @@ export const User: React.FC<any> = (props) => {
 							<Typography
 								variant='body2'
 								className={sortingColumn === 'team' ? `sort-title ${sortOrder}` : 'sort-title asc'}
-							// onClick={(e) => sortUserList(e, 'reportingToFirstName')}
+								// onClick={(e) => sortUserList(e, 'reportingToFirstName')}
 							>
 								<span className='sortable-label'>
 									<span className='txt-wrap'>{t('teamLabel')}</span>
