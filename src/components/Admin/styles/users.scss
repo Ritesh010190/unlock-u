@@ -585,10 +585,22 @@
 						margin-left: 0.5em;
 						overflow: hidden;
 						.MuiTypography-h4 {
-							padding-bottom: 0.25em;
+							position: relative;
+							padding-right: 0.325em;
+							padding-bottom: 0.325em;
 							white-space: nowrap;
 							overflow: hidden;
 							text-overflow: ellipsis;
+							&:after{
+								content: '';
+								position: absolute;
+								top: 5px;
+								right: 0;
+								width: 3px;
+								height: 3px;
+								@include border-radius(3px);
+								background-color: $otherColor18Light1;
+							}
 						}
 						.MuiTypography-subtitle2 {
 							margin-right: 0.5em;
