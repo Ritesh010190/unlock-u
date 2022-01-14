@@ -32,7 +32,15 @@ import { editUsers } from '../AdminConstant';
 import { NoAdminRecords } from '../CommonComponent/NoAdminRecords';
 import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../svg/formElementIcons';
 import { OKRButton } from '../../Common/OKRButton';
-import { KababIcon, UnLockIcon, LockIcon, SortingIcon, EditIcon, BottomArrowIcon, ManageUserIcon } from '../svg/CommonSvgIcon';
+import {
+	KababIcon,
+	UnLockIcon,
+	LockIcon,
+	SortingIcon,
+	EditIcon,
+	BottomArrowIcon,
+	ManageUserIcon,
+} from '../svg/CommonSvgIcon';
 import { UserTeamSearchFilter } from './UserTeamsSearchFilter';
 import AlertDialog from '../../Common/Dialog';
 import CloneRoleComponent from '../CommonComponent/CloneRoleDialog';
@@ -41,6 +49,7 @@ import { Enums } from '../../../config/enums';
 import { PopperMenu } from '../CommonComponent/PopperMenu';
 import { deleteRole, editExistingRole } from './../AdminConstant';
 import { DeleteIcon } from '../../../config/svg/CommonSvg';
+import { BulkUserEdit } from './BulkUserEdit';
 
 export const User: React.FC<any> = (props) => {
 	const { licenseDetails, tabSelected, addUserClick } = props;
@@ -89,7 +98,13 @@ export const User: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		if (!props.listUsersResult || props.listUsersResult.length === 0) {
-			fetchUsers({ listingPageIndex: pageIndex, lisingPageSize: pageSize, sortingColumn: '', sortOrder: '', teamToFilter: [] });
+			fetchUsers({
+				listingPageIndex: pageIndex,
+				lisingPageSize: pageSize,
+				sortingColumn: '',
+				sortOrder: '',
+				teamToFilter: [],
+			});
 		}
 	}, [props.listUsersResult]);
 
@@ -104,7 +119,7 @@ export const User: React.FC<any> = (props) => {
 		lisingPageSize: number;
 		sortingColumn: string;
 		sortOrder: string;
-		teamToFilter: any,
+		teamToFilter: any;
 	}) => {
 		listingPageIndex = listingPageIndex > 0 ? listingPageIndex : 1;
 		props.getUsersList({
@@ -218,7 +233,13 @@ export const User: React.FC<any> = (props) => {
 			}
 		}
 
-		fetchUsers({ listingPageIndex: 1, lisingPageSize: pageSize, sortingColumn: column, sortOrder: newSortOrder, teamToFilter: [] });
+		fetchUsers({
+			listingPageIndex: 1,
+			lisingPageSize: pageSize,
+			sortingColumn: column,
+			sortOrder: newSortOrder,
+			teamToFilter: [],
+		});
 		//setUserList(list);
 		setSortingColumn(column);
 	};
@@ -231,7 +252,13 @@ export const User: React.FC<any> = (props) => {
 		setCheckedAll(false);
 		newPage = newPage + 1;
 		setPageIndex(newPage);
-		fetchUsers({ listingPageIndex: newPage, lisingPageSize: pageSize, sortingColumn: '', sortOrder: '', teamToFilter: [] });
+		fetchUsers({
+			listingPageIndex: newPage,
+			lisingPageSize: pageSize,
+			sortingColumn: '',
+			sortOrder: '',
+			teamToFilter: [],
+		});
 	};
 	const handleChangeRowsPerPage = async (event: any) => {
 		setCheckedAll(false);
@@ -300,7 +327,13 @@ export const User: React.FC<any> = (props) => {
 		if (response && response.data && response.status === 200) {
 			setOpenDeleteDialog(false);
 			enqueueSnackbar(t('userDeletedSuccess'), { variant: 'success', autoHideDuration: 3000 });
-			fetchUsers({ listingPageIndex: pageIndex, lisingPageSize: pageSize, sortingColumn: '', sortOrder: '', teamToFilter: [] });
+			fetchUsers({
+				listingPageIndex: pageIndex,
+				lisingPageSize: pageSize,
+				sortingColumn: '',
+				sortOrder: '',
+				teamToFilter: [],
+			});
 			setSelectedUser({});
 		} else {
 			const responseAPI = response.data.messageList;
@@ -342,8 +375,7 @@ export const User: React.FC<any> = (props) => {
 						</Box>
 					)}
 				</Box>
-
-				<Typography>Selected User(s): {checkedUser && checkedUser.length}</Typography>
+				{checkedUser && checkedUser.length > 0 && <BulkUserEdit {...props} checkedUser={checkedUser} />}
 			</Box>
 			{props.listUsersResult.records && props.listUsersResult.records.length > 0 && (
 				<Box className='user-listing-head'>
@@ -357,6 +389,7 @@ export const User: React.FC<any> = (props) => {
 										icon={<BorderCheckboxIcon />}
 										checkedIcon={<CheckedIcon />}
 										indeterminateIcon={<UnCheckedIcon />}
+										indeterminate={checkedUser && checkedUser.length > 0}
 									/>
 								}
 								label=''
