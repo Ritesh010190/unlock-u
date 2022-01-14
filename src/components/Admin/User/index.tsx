@@ -32,7 +32,15 @@ import { editUsers } from '../AdminConstant';
 import { NoAdminRecords } from '../CommonComponent/NoAdminRecords';
 import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../svg/formElementIcons';
 import { OKRButton } from '../../Common/OKRButton';
-import { KababIcon, UnLockIcon, LockIcon, SortingIcon, EditIcon, BottomArrowIcon, ManageUserIcon } from '../svg/CommonSvgIcon';
+import {
+	KababIcon,
+	UnLockIcon,
+	LockIcon,
+	SortingIcon,
+	EditIcon,
+	BottomArrowIcon,
+	ManageUserIcon,
+} from '../svg/CommonSvgIcon';
 import { UserTeamSearchFilter } from './UserTeamsSearchFilter';
 import AlertDialog from '../../Common/Dialog';
 import CloneRoleComponent from '../CommonComponent/CloneRoleDialog';
@@ -66,10 +74,10 @@ export const User: React.FC<any> = (props) => {
 		setOpen({});
 	};
 
-	const handleKebabClick = (event: any, user:any) => {
+	const handleKebabClick = (event: any, user: any) => {
 		setAnchorEl(anchorEl ? null : event.currentTarget);
 		let key = `user${user.employeeId}`;
-		setOpen({[key]: true});
+		setOpen({ [key]: true });
 	};
 
 	useEffect(() => {
@@ -90,7 +98,13 @@ export const User: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		if (!props.listUsersResult || props.listUsersResult.length === 0) {
-			fetchUsers({ listingPageIndex: pageIndex, lisingPageSize: pageSize, sortingColumn: '', sortOrder: '', teamToFilter: [] });
+			fetchUsers({
+				listingPageIndex: pageIndex,
+				lisingPageSize: pageSize,
+				sortingColumn: '',
+				sortOrder: '',
+				teamToFilter: [],
+			});
 		}
 	}, [props.listUsersResult]);
 
@@ -105,7 +119,7 @@ export const User: React.FC<any> = (props) => {
 		lisingPageSize: number;
 		sortingColumn: string;
 		sortOrder: string;
-		teamToFilter: any,
+		teamToFilter: any;
 	}) => {
 		listingPageIndex = listingPageIndex > 0 ? listingPageIndex : 1;
 		props.getUsersList({
@@ -219,7 +233,13 @@ export const User: React.FC<any> = (props) => {
 			}
 		}
 
-		fetchUsers({ listingPageIndex: 1, lisingPageSize: pageSize, sortingColumn: column, sortOrder: newSortOrder, teamToFilter: [] });
+		fetchUsers({
+			listingPageIndex: 1,
+			lisingPageSize: pageSize,
+			sortingColumn: column,
+			sortOrder: newSortOrder,
+			teamToFilter: [],
+		});
 		//setUserList(list);
 		setSortingColumn(column);
 	};
@@ -232,7 +252,13 @@ export const User: React.FC<any> = (props) => {
 		setCheckedAll(false);
 		newPage = newPage + 1;
 		setPageIndex(newPage);
-		fetchUsers({ listingPageIndex: newPage, lisingPageSize: pageSize, sortingColumn: '', sortOrder: '', teamToFilter: [] });
+		fetchUsers({
+			listingPageIndex: newPage,
+			lisingPageSize: pageSize,
+			sortingColumn: '',
+			sortOrder: '',
+			teamToFilter: [],
+		});
 	};
 	const handleChangeRowsPerPage = async (event: any) => {
 		setCheckedAll(false);
@@ -301,7 +327,13 @@ export const User: React.FC<any> = (props) => {
 		if (response && response.data && response.status === 200) {
 			setOpenDeleteDialog(false);
 			enqueueSnackbar(t('userDeletedSuccess'), { variant: 'success', autoHideDuration: 3000 });
-			fetchUsers({ listingPageIndex: pageIndex, lisingPageSize: pageSize, sortingColumn: '', sortOrder: '', teamToFilter: [] });
+			fetchUsers({
+				listingPageIndex: pageIndex,
+				lisingPageSize: pageSize,
+				sortingColumn: '',
+				sortOrder: '',
+				teamToFilter: [],
+			});
 			setSelectedUser({});
 		} else {
 			const responseAPI = response.data.messageList;
@@ -528,7 +560,11 @@ export const User: React.FC<any> = (props) => {
 													icon={<EditIcon />}
 												/>
 											)} */}
-											<OKRButton className='user-menu-btn' handleClick={(e) => handleKebabClick(e, user)} icon={<KababIcon />} />
+											<OKRButton
+												className='user-menu-btn'
+												handleClick={(e) => handleKebabClick(e, user)}
+												icon={<KababIcon />}
+											/>
 											<PopperMenu
 												anchorEl={anchorEl}
 												open={open[`user${user.employeeId}`]}
