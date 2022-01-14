@@ -19,15 +19,19 @@ import {
 import { AtoZSortIcon, BottomArrowIcon, TeamUserIcon, UserIcon, ZtoASortIcon } from '../svg/CommonSvgIcon';
 import { OKRButton } from '../../Common/OKRButton';
 import { BorderCheckboxIcon, CheckedIcon } from '../svg/formElementIcons';
+import _ from 'lodash';
 import { getRandomBackgroundColor, getRandomColor } from '../../../config/utils';
-export const UserTeamSearchFilter: React.FC<any> = (props) => {
+import { useTranslation } from 'react-i18next';
 
+export const UserTeamSearchFilter: React.FC<any> = (props) => {
 	const { allOrganisations, sortUserList } = props;
 	const [openFilter, setOpenFilter] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const [organisations, setOrganisations] = useState<any>([]);
 	const [organisationsCopy, setOrganisationsCopy] = useState<any>([]);
 	const [searchTeamText, setSearchTeamText] = useState<any>([]);
+	const [teamError, setTeamError] = useState<any>('');
+	const { t } = useTranslation();
 
 	const handleToggleFilter = (event: any) => {
 		event.stopPropagation();
@@ -51,8 +55,8 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 			let addCheck = allOrganisations.map((item: any) => {
 				return {
 					...item,
-					isChecked: true
-				}
+					isChecked: true,
+				};
 			});
 
 			setOrganisations(addCheck);
@@ -62,35 +66,36 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 
 	const getOrganisations = () => {
 		props.getAllOrganisations();
-	}
+	};
 
 	/** Handle teams checkbox */
 	const handleOrganisationCheck = (event: React.ChangeEvent<HTMLInputElement>, organisationId: number) => {
 		const { checked } = event.target;
 		let org = [...organisations];
-		let filterOrganisationById = org.map((item:any) => {
-			if(item.organisationId === organisationId){
+		let filterOrganisationById = org.map((item: any) => {
+			if (item.organisationId === organisationId) {
 				return {
 					...item,
 					isChecked: checked,
-				}
+				};
+			}
+			return item;
+		});
+
+		//Update copy object
+		let copyArr = organisationsCopy.map((item: any) => {
+			if (item.organisationId === organisationId) {
+				return {
+					...item,
+					isChecked: checked,
+				};
 			}
 			return item;
 		});
 		setOrganisations(filterOrganisationById);
-
-		//Update copy object
-		let copyArr = organisationsCopy.map((item:any) => {
-			if(item.organisationId === organisationId){
-				return {
-					...item,
-					isChecked: checked,
-				}
-			}
-			return item;
-		});
 		setOrganisationsCopy(copyArr);
-	}
+		setTeamError('');
+	};
 
 	/**
 	 * Handle Team sorting
@@ -99,7 +104,7 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 	 */
 	const handleTeamSorting = (e: React.MouseEvent, sortType: string) => {
 		e.preventDefault();
-	}
+	};
 
 	/**
 	 * Handle select all and deselect all
@@ -116,41 +121,56 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 				return {
 					...item,
 					isChecked: true,
-				}
+				};
 			});
 		} else if (selectType === 'deselect') {
 			newOrgs = org.map((item: any) => {
 				return {
 					...item,
 					isChecked: false,
-				}
+				};
 			});
 		}
 		setOrganisations(newOrgs);
 		setOrganisationsCopy(newOrgs);
-	}
+		setTeamError('');
+	};
 
 	/**
 	 * Handle search button click
 	 * @param event HTML event
 	 */
 	const searchUserByOrganisation = (event?: React.MouseEvent) => {
-
-	}
+		let org = [...organisationsCopy];
+		let setOrder = _.orderBy(org, 'isChecked', 'desc');
+		let getFilterList = _.filter(org, 'isChecked');
+		setSearchTeamText('');
+		if (getFilterList.length > 0) {
+			let getAllSelectedIds = _.map(getFilterList, 'organisationId');
+			setOrganisations(setOrder);
+			props.fetchUsers({
+				listingPageIndex: 1,
+				lisingPageSize: props.pageSize,
+				sortingColumn: 'teams',
+				sortOrder: '',
+				teamToFilter: getAllSelectedIds,
+			});
+		} else {
+			setTeamError(t('selectOrg'));
+		}
+	};
 
 	const handleOrganisationSearch = (event: React.ChangeEvent<HTMLInputElement>) => {
 		const { value } = event.target;
 		setSearchTeamText(value);
 		let org = [...organisationsCopy];
 		let filteredOrganisation = org.filter((item: any) => {
-			if (
-				`${item.organisationName}`.toLowerCase().includes(value.toLowerCase())
-			) {
+			if (`${item.organisationName}`.toLowerCase().includes(value.toLowerCase())) {
 				return item;
 			}
 		});
 		setOrganisations(filteredOrganisation);
-	}
+	};
 
 	return (
 		<Fragment>
@@ -189,35 +209,43 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 								<List className='user-team-lists' component='div' disablePadding>
 									<TextField value={searchTeamText} onChange={handleOrganisationSearch} />
 
-									{organisations && organisations.length > 0 && organisations.map((organisation: any, index: any) => (
-										<Fragment>
-											{index < 3 &&
-												<ListItem component='div' key={index}>
-													<ListItemIcon>
-														<Checkbox onChange={(e) => handleOrganisationCheck(e, organisation.organisationId)} checked={organisation.isChecked} icon={<BorderCheckboxIcon />} checkedIcon={<CheckedIcon />} />
-													</ListItemIcon>
-													<ListItemText className='team-details' disableTypography>
-														<ListItemAvatar>
-															<Avatar>{organisation.organisationName}</Avatar>
-														</ListItemAvatar>
-														<Box className='team-info'>
-															<Typography variant='h4'>{organisation.organisationName}</Typography>
-															<Box display='flex'>
-																<Typography variant='subtitle2'>
-																	<TeamUserIcon /> {organisation.employeeCount}
-																</Typography>
-																<Typography variant='subtitle2'>
-																	<UserIcon />
-																	{organisation.organisationHead}
-																</Typography>
+									{organisations &&
+										organisations.length > 0 &&
+										organisations.map((organisation: any, index: any) => (
+											<Fragment>
+												{index < 3 && (
+													<ListItem component='div' key={index}>
+														<ListItemIcon>
+															<Checkbox
+																onChange={(e) => handleOrganisationCheck(e, organisation.organisationId)}
+																checked={organisation.isChecked}
+																icon={<BorderCheckboxIcon />}
+																checkedIcon={<CheckedIcon />}
+															/>
+														</ListItemIcon>
+														<ListItemText className='team-details' disableTypography>
+															<ListItemAvatar>
+																<Avatar>{organisation.organisationName}</Avatar>
+															</ListItemAvatar>
+															<Box className='team-info'>
+																<Typography variant='h4'>{organisation.organisationName}</Typography>
+																<Box display='flex'>
+																	<Typography variant='subtitle2'>
+																		<TeamUserIcon /> {organisation.employeeCount}
+																	</Typography>
+																	<Typography variant='subtitle2'>
+																		<UserIcon />
+																		{organisation.organisationHead}
+																	</Typography>
+																</Box>
 															</Box>
-														</Box>
-													</ListItemText>
-												</ListItem>
-											}
-										</Fragment>
-									))}
+														</ListItemText>
+													</ListItem>
+												)}
+											</Fragment>
+										))}
 								</List>
+								<Typography>{teamError}</Typography>
 								<button onClick={(e) => selectOrganisations(e, 'select')}>Select All</button>
 								<button onClick={(e) => selectOrganisations(e, 'deselect')}>Deselect All</button>
 								<button onClick={(e) => searchUserByOrganisation(e)}>Search</button>
