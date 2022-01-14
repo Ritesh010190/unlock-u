@@ -40,7 +40,8 @@ import {
 	SortingIcon,
 	EditIcon,
 	BottomArrowIcon,
-	ManageUserIcon,
+	DeleteIcon,
+	EditUserIcon,
 } from '../svg/CommonSvgIcon';
 import { UserTeamSearchFilter } from './UserTeamsSearchFilter';
 import AlertDialog from '../../Common/Dialog';
@@ -49,7 +50,7 @@ import { DialogComponent } from '../CommonComponent/DialogComponent';
 import { Enums } from '../../../config/enums';
 import { PopperMenu } from '../CommonComponent/PopperMenu';
 import { deleteRole, editExistingRole } from './../AdminConstant';
-import { DeleteIcon } from '../../../config/svg/CommonSvg';
+
 import { BulkUserEdit } from './BulkUserEdit';
 
 export const User: React.FC<any> = (props) => {
@@ -563,7 +564,7 @@ export const User: React.FC<any> = (props) => {
 													<>
 														<ListItem>
 															<ListItemAvatar>
-																<ManageUserIcon />
+																<EditUserIcon />
 															</ListItemAvatar>
 															<ListItemText primary={t('managePermissionsLabel')} />
 														</ListItem>
