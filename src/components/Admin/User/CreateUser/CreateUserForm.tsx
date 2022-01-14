@@ -328,7 +328,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 							<Box className='field-col2'>
 								<FormLabel>
 									<TeamsIcon />
-									{t('teamLabel')}
+									{t('teamsLabel')}
 								</FormLabel>
 								<MultiSelect
 									key={'teamId'}
