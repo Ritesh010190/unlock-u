@@ -142,6 +142,7 @@ export const User: React.FC<any> = (props) => {
 		}
 	};
 	const handleChecked = (e: any, user: any) => {
+		console.log('user===========>', user);
 		if (user.lockStatus === -1) {
 			setDoNotUnlock(true);
 		}
@@ -196,8 +197,8 @@ export const User: React.FC<any> = (props) => {
 				let data = [
 					{
 						employeeId: userDetail.employeeId,
-						year: userDetail.year,
-						cycle: userDetail.cycle,
+						year: userDetail.currentCycleYear,
+						cycle: userDetail.currentCycleId,
 					},
 				];
 				const response = await props.unlockUsers(data);
