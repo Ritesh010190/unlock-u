@@ -1,4 +1,4 @@
-import { Box, TextField, Typography, MenuItem, Select, FormLabel } from '@material-ui/core';
+import { Box, TextField, Typography, MenuItem, Select, FormLabel, Tooltip } from '@material-ui/core';
 import { Autocomplete } from '@material-ui/lab';
 import React, { Fragment, useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -17,6 +17,7 @@ import { getLocalStorageItem } from '../../../../services/StorageService';
 import { MultiSelect } from '../../CommonComponent/MultiSelect';
 import { userDataFields } from '../UsersHelper';
 import { NoSearchRecord } from '../../CommonComponent/NoSearchRecord';
+import { getTooltipLicense } from '../../../../config/utils';
 
 export const CreateUserForm: React.FC<any> = (props) => {
 	const {
@@ -32,6 +33,8 @@ export const CreateUserForm: React.FC<any> = (props) => {
 		formError,
 		setFormError,
 		setFormEdited,
+		licenseDetails,
+		getLicenseDetails,
 	} = props;
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
 	const regex = /(<([^>]+)>)/gi;
@@ -43,6 +46,11 @@ export const CreateUserForm: React.FC<any> = (props) => {
 		team: false,
 	});
 	const { t } = useTranslation();
+	useEffect(() => {
+		if (!licenseDetails || Object.keys(licenseDetails).length === 0) {
+			getLicenseDetails();
+		}
+	}, [licenseDetails]);
 	useEffect(() => {
 		if (!rolesDataResult || rolesDataResult.length === 0) {
 			getActiveRoles();
@@ -60,6 +68,8 @@ export const CreateUserForm: React.FC<any> = (props) => {
 							...orgData,
 							label: orgData.organisationName,
 							value: orgData.organisationId,
+							imagePath: orgData.orgLogo,
+							secondaryText: orgData.organisationHead,
 						};
 					})
 				);
@@ -110,6 +120,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 							...userData,
 							label: userData.firstName + ' ' + userData.lastName,
 							value: userData.employeeId,
+							secondaryText: userData.designation,
 						};
 					})
 				);
@@ -131,6 +142,27 @@ export const CreateUserForm: React.FC<any> = (props) => {
 
 	return (
 		<Fragment>
+			{licenseDetails && licenseDetails.availableLicense <= 100 ? (
+				<Box className='alert-text'>
+					<Tooltip
+						classes={{
+							popper:
+								licenseDetails.availableLicense === 0 ||
+								(licenseDetails.availableLicense === 0 && licenseDetails.bufferLicense === 0)
+									? 'tooltip-admin-layout3'
+									: 'tooltip-admin-layout2',
+						}}
+						title={`${getTooltipLicense(licenseDetails.availableLicense, licenseDetails.bufferLicense, t)}`}
+						arrow
+					>
+						<Typography variant='subtitle2' className={'red-color'}>
+							{t('lessThenFiveSeatsAvailable', { availableLicense: licenseDetails.availableLicense })}
+						</Typography>
+					</Tooltip>
+				</Box>
+			) : (
+				<></>
+			)}
 			<form className='drawer-form-fields' noValidate autoComplete='off'>
 				<>
 					<Box className='drawer-form-fields-group'>

@@ -943,5 +943,6 @@
 	"moreAction":"More Action",
 	"selectedLabel":"Selected",
 	"deleteUser":"Deleting Users?",
-	"deleteUserSubHead":"Users will not be able to login into Unlock:OKR platform."
+	"deleteUserSubHead":"Users will not be able to login into Unlock:OKR platform.",
+	"lessThenFiveSeatsAvailable":"{{availableLicense}} Seat(s) available"
 }
