@@ -2,8 +2,9 @@ import * as React from 'react';
 import { useCallback } from 'react';
 import Select from 'react-select';
 import _ from 'lodash';
-import { Avatar, Box, Typography } from '@material-ui/core';
+import { Avatar, Box, List, ListItem, Typography } from '@material-ui/core';
 import { getUserName } from '../../../config/utils';
+import { LeaderIcon, TeamCountIcon } from '../svg/formElementIcons';
 
 export const MultiSelect: React.FC<any> = (props) => {
 	const {
@@ -46,6 +47,24 @@ export const MultiSelect: React.FC<any> = (props) => {
 						<Box className='search-user-info'>
 							<Typography variant='h4'>{label}</Typography>
 							{secondaryText ? <Typography variant='subtitle2'>{secondaryText}</Typography> : <></>}
+							{secondaryText ? (
+								<List component='ul' disablePadding>
+									<ListItem>
+										<Typography variant='subtitle2'>
+											<TeamCountIcon />
+											{100}
+										</Typography>
+									</ListItem>
+									<ListItem>
+										<Typography variant='subtitle2'>
+											<LeaderIcon />
+											{secondaryText}
+										</Typography>
+									</ListItem>
+								</List>
+							) : (
+								<></>
+							)}
 						</Box>
 					</Box>
 				);
