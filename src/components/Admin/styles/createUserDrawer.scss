@@ -4,7 +4,7 @@
 	background: $otherColor5;
 	padding: 0 1.375em;
 	min-height: 81px;
-	.MuiSelect-selectMenu.MuiSelect-select.MuiSelect-select {
+	.MuiSelect-selectMenu.MuiSelect-root.MuiSelect-select {
 		background: none !important;
 		padding: 0.75em 3.75em 0.75em 0.3125em;
 		&[aria-expanded='true'] + input + svg {
@@ -123,7 +123,7 @@
 					padding: 0px;
 					.search-user-result {
 						@include flex;
-						align-items: center;
+						@include align-items-center;
 						.MuiAvatar-root {
 							width: 24px;
 							height: 24px;
@@ -266,14 +266,14 @@
 					.search-user-info {
 						ul {
 							@include flex;
-							align-items: center;
+							@include align-items-center;
 							li {
 								padding: 0 7px;
 								position: relative;
 								width: auto;
 								.MuiTypography-subtitle2 {
 									@include flex;
-									align-items: center;
+									@include align-items-center;
 									svg {
 										width: 14px;
 										height: 14px;
