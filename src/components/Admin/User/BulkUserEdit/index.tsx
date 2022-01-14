@@ -11,7 +11,7 @@ export const BulkUserEdit: React.FC<any> = (props) => {
 	const { checkedUser } = props;
 	return (
 		<Fragment>
-			<Box className={`bulk-user-edit-bar ${checkedUser && checkedUser.length > 0 ? 'active' : ''}`}>
+			<Box className={`bulk-user-edit-bar`}>
 				<Box className='bulk-user-selected'>
 					<Typography variant='body1'>
 						<TickIcon />

@@ -76,15 +76,14 @@
 							}
 						}
 						.search-user-info {
-							display: flex;
-
-							align-items: center;
+							@include flex;
+							@include align-items-center;
 							.MuiTypography-body1 {
 								font-weight: $fontMedium;
 							}
 							.MuiTypography-body2 {
 								font-size: $fontSize6;
-								line-height: $lineHeight3;
+								line-height: $lineHeight5;
 								color: $secondaryColor1;
 								text-transform: uppercase;
 								font-weight: $fontBold;
