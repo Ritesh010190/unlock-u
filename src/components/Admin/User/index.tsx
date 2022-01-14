@@ -329,6 +329,7 @@ export const User: React.FC<any> = (props) => {
 		}
 	};
 
+
 	return (
 		<Box className='admin-tabpanel-inner'>
 			<Box className='admin-tabpanel-head'>
@@ -429,7 +430,13 @@ export const User: React.FC<any> = (props) => {
 							>
 								<span className='sortable-label'>
 									<span className='txt-wrap'>{t('teamLabel')}</span>
-									<UserTeamSearchFilter sortUserList={sortUserList} {...props} />
+									<UserTeamSearchFilter 
+										fetchUsers={fetchUsers} 
+										sortUserList={sortUserList} 
+										{...props} 
+										pageSize={pageSize}
+										sortingColumn='team'
+									/>
 								</span>
 							</Typography>
 						</ListItem>
