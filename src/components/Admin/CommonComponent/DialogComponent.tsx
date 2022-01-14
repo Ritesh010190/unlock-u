@@ -52,7 +52,7 @@ export const DialogComponent: React.FC<any> = (props: any) => {
 		if (userInputValue.toLowerCase() === matchString.toLowerCase()) {
 			handleConfirmClick();
 		} else {
-			setErrorMessage('Try again');
+			setErrorMessage('Incorrect input! Please type Delete.');
 		}
 	};
 
