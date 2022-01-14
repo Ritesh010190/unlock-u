@@ -158,9 +158,9 @@ export const CreateUserForm: React.FC<any> = (props) => {
 						arrow
 					>
 						<Typography variant='subtitle2' className={'red-color'}>
-						<InformationMessage
-						messageText= {t('lessThenFiveSeatsAvailable', { availableLicense: licenseDetails.availableLicense })}/>
-							
+							<InformationMessage
+								messageText={t('lessThenFiveSeatsAvailable', { availableLicense: licenseDetails.availableLicense })}
+							/>
 						</Typography>
 					</Tooltip>
 				</Box>
