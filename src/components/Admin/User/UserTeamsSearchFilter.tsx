@@ -159,7 +159,7 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 			props.fetchUsers({
 				listingPageIndex: 1,
 				lisingPageSize: props.pageSize,
-				sortingColumn: '',
+				sortingColumn: 'teams',
 				sortOrder: '',
 				teamToFilter: getAllSelectedIds,
 			});

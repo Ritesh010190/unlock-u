@@ -21,6 +21,7 @@ import {
 	getRandomBackgroundColor,
 	getRandomColor,
 	getTeamFilterQueryString,
+	getTooltipLicense,
 	getUserDetails,
 	getUserName,
 } from '../../../config/utils';
@@ -39,7 +40,9 @@ import {
 	SortingIcon,
 	EditIcon,
 	BottomArrowIcon,
-	ManageUserIcon,
+	DeleteIcon,
+	EditUserIcon,
+	// ManageUserIcon,
 } from '../svg/CommonSvgIcon';
 import { UserTeamSearchFilter } from './UserTeamsSearchFilter';
 import AlertDialog from '../../Common/Dialog';
@@ -48,14 +51,14 @@ import { DialogComponent } from '../CommonComponent/DialogComponent';
 import { Enums } from '../../../config/enums';
 import { PopperMenu } from '../CommonComponent/PopperMenu';
 import { deleteRole, editExistingRole } from './../AdminConstant';
-import { DeleteIcon } from '../../../config/svg/CommonSvg';
+
 import { BulkUserEdit } from './BulkUserEdit';
 
 export const User: React.FC<any> = (props) => {
 	const { licenseDetails, tabSelected, addUserClick } = props;
 	const loginUser = getUserDetails();
 
-	const initialUserDetail = { employeeId: 0, year: 0, cycle: 0 };
+	const initialUserDetail = { employeeId: 0, currentCycleYear: 0, currentCycleId: 0 };
 	const [isApiCalled, setIsApiCalled] = useState(false);
 	const [userList, setUserList] = useState([]);
 	const [checkedUser, setCheckedUser] = useState<any>([]);
@@ -68,16 +71,17 @@ export const User: React.FC<any> = (props) => {
 	const [openDeleteDialog, setOpenDeleteDialog] = useState<boolean>(false);
 	const [selectedUser, setSelectedUser] = useState<any>({});
 	const [anchorEl, setAnchorEl] = useState(null);
-	const [open, setOpen] = useState<boolean>(false);
+	const [open, setOpen] = useState<any>({});
 
 	const handleClose = () => {
 		setAnchorEl(null);
-		setOpen(false);
+		setOpen({});
 	};
 
-	const handleKebabClick = (event: any) => {
+	const handleKebabClick = (event: any, user: any) => {
 		setAnchorEl(anchorEl ? null : event.currentTarget);
-		setOpen(true);
+		let key = `user${user.employeeId}`;
+		setOpen({ [key]: true });
 	};
 
 	useEffect(() => {
@@ -140,6 +144,7 @@ export const User: React.FC<any> = (props) => {
 		}
 	};
 	const handleChecked = (e: any, user: any) => {
+		console.log('user===========>', user);
 		if (user.lockStatus === -1) {
 			setDoNotUnlock(true);
 		}
@@ -194,8 +199,8 @@ export const User: React.FC<any> = (props) => {
 				let data = [
 					{
 						employeeId: userDetail.employeeId,
-						year: userDetail.year,
-						cycle: userDetail.cycle,
+						year: userDetail.currentCycleYear,
+						cycle: userDetail.currentCycleId,
 					},
 				];
 				const response = await props.unlockUsers(data);
@@ -293,22 +298,6 @@ export const User: React.FC<any> = (props) => {
 	};
 	/***** ==========  Searching End =========== *****/
 
-	/***** ==========  LicenseDetails =========== *****/
-	const getTooltipLicense = (availableLicense: any, bufferLicense: any) => {
-		let titleText = '';
-		if (availableLicense === 0 && bufferLicense === 0) {
-			titleText = `${t('upgradeBufferLicenses')}`;
-		} else if (availableLicense === 0) {
-			titleText = `${t('exceptBufferLicenses')}`;
-		} else if (availableLicense > 5) {
-			titleText = `${t('moreThenFiveLicenses', { availableLicense: availableLicense })}`;
-		} else {
-			titleText = `${t('lessThenFiveLicenses', { availableLicense: availableLicense })}`;
-		}
-		return titleText;
-	};
-	/***** ==========  LicenseDetails End =========== *****/
-
 	const getTitle = (txt: string) => {
 		return t(txt);
 	};
@@ -350,28 +339,30 @@ export const User: React.FC<any> = (props) => {
 				<Box className='admin-tabpanel-head-left'>
 					<Typography variant='h2'>{t('managePeopleLable')}</Typography>
 					{licenseDetails && licenseDetails.availableLicense && (
-						<Box className='user-licenses-details'>
-							<Typography variant='subtitle2'>{t('seatsLabel')}</Typography>
-							<Tooltip
-								classes={{
-									popper:
-										licenseDetails.availableLicense === 0 ||
-										(licenseDetails.availableLicense === 0 && licenseDetails.bufferLicense === 0)
-											? 'tooltip-admin-layout3'
-											: 'tooltip-admin-layout2',
-								}}
-								title={`${getTooltipLicense(licenseDetails.availableLicense, licenseDetails.bufferLicense)}`}
-								arrow
-							>
+						<Tooltip
+							classes={{
+								popper:
+									licenseDetails.availableLicense === 0 ||
+									(licenseDetails.availableLicense === 0 && licenseDetails.bufferLicense === 0)
+										? 'tooltip-admin-layout3'
+										: 'tooltip-admin-layout2',
+							}}
+							title={`${getTooltipLicense(licenseDetails.availableLicense, licenseDetails.bufferLicense, t)}`}
+							arrow
+						>
+							<Box className='user-licenses-details'>
+								<Typography variant='subtitle2'>{t('seatsLabel')}</Typography>
+
 								<Typography
 									variant='subtitle2'
 									className={licenseDetails.availableLicense > 5 ? 'green-color' : 'red-color'}
 								>
 									{licenseDetails.availableLicense}
 								</Typography>
-							</Tooltip>
-							<Typography variant='subtitle2'>{`${t('ofLabel')} ${licenseDetails.purchaseLicense}`}</Typography>
-						</Box>
+
+								<Typography variant='subtitle2'>{`${t('ofLabel')} ${licenseDetails.purchaseLicense}`}</Typography>
+							</Box>
+						</Tooltip>
 					)}
 				</Box>
 				{checkedUser && checkedUser.length > 0 && <BulkUserEdit {...props} checkedUser={checkedUser} />}
@@ -566,17 +557,18 @@ export const User: React.FC<any> = (props) => {
 													icon={<EditIcon />}
 												/>
 											)} */}
-											<OKRButton className='user-menu-btn' handleClick={handleKebabClick} icon={<KababIcon />} />
 											<PopperMenu
+												className={'user-menu-btn'}
 												anchorEl={anchorEl}
-												open={open}
+												open={open[`user${user.employeeId}`]}
 												handleClose={handleClose}
+												includeKebabMenu={true}
 												{...props}
 												children={
 													<>
 														<ListItem>
 															<ListItemAvatar>
-																<ManageUserIcon />
+																<EditUserIcon />
 															</ListItemAvatar>
 															<ListItemText primary={t('managePermissionsLabel')} />
 														</ListItem>

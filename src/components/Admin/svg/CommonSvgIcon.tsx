@@ -307,7 +307,7 @@ export const KababIcon = () => (
 	</svg>
 );
 
-export const ManageUserIcon = () => (
+export const AddManageUserIcon = () => (
 	<svg width='30' height='30' viewBox='0 0 30 30' fill='none' xmlns='http://www.w3.org/2000/svg'>
 		<path
 			fill-rule='evenodd'
@@ -559,12 +559,12 @@ export const UnLockIcon = () => (
 );
 
 export const TickIcon = () => (
-	<svg width='22' height='16' viewBox='0 0 22 16' fill='none' xmlns='http://www.w3.org/2000/svg'>
+	<svg width='30' height='30' viewBox='0 0 30 30' fill='none' xmlns='http://www.w3.org/2000/svg'>
 		<path
 			fill-rule='evenodd'
 			clip-rule='evenodd'
-			d='M21.0907 0.620919C21.9731 1.47108 21.9992 2.87557 21.1491 3.75794L10.172 15.1509C9.12094 16.2419 7.38891 16.2875 6.28186 15.2534L0.704147 10.0432C-0.191268 9.20678 -0.239099 7.80286 0.597312 6.90745C1.43372 6.01203 2.83764 5.9642 3.73306 6.80061L8.11347 10.8924L17.9537 0.679251C18.8039 -0.203122 20.2084 -0.229239 21.0907 0.620919Z'
-			fill='white'
+			d='M25.0907 7.62092C25.9731 8.47108 25.9992 9.87557 25.1491 10.7579L14.172 22.1509C13.1209 23.2419 11.3889 23.2875 10.2819 22.2534L4.70415 17.0432C3.80873 16.2068 3.7609 14.8029 4.59731 13.9074C5.43372 13.012 6.83764 12.9642 7.73306 13.8006L12.1135 17.8924L21.9537 7.67925C22.8039 6.79688 24.2084 6.77076 25.0907 7.62092Z'
+			fill='#292929'
 		/>
 	</svg>
 );

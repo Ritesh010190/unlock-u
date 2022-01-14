@@ -8,11 +8,13 @@ import { AdminListingTabs } from '../AdminListingTabs';
 import { PopperMenu } from '../CommonComponent/PopperMenu';
 import { CreateUser } from '../User/CreateUser/CreateUser';
 import { AddRoleIcon, AddUserIcon } from '../svg/CommonSvgIcon';
+import { DialogComponent } from '../CommonComponent/DialogComponent';
 
 export const SubHeader: React.FC<any> = (props) => {
-	const { tabSelected, handleMenuClick, getPermissionResult, openCreateUserDrawer } = props;
+	const { tabSelected, handleMenuClick, getPermissionResult, openCreateUserDrawer, licenseDetails } = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
+	const [modalOpen, setModalOpen] = useState(false);
 	const { t } = useTranslation();
 
 	useEffect(() => {
@@ -54,7 +56,14 @@ export const SubHeader: React.FC<any> = (props) => {
 												<ListItem
 													onClick={(e: any) => {
 														handleClose(e);
-														handleMenuClick(e, 'addNewUsers');
+														if (
+															!licenseDetails ||
+															(licenseDetails.availableLicense === 0 && licenseDetails.bufferLicense === 0)
+														) {
+															setModalOpen(true);
+														} else {
+															handleMenuClick(e, 'addNewUsers');
+														}
 													}}
 												>
 													<ListItemAvatar>
@@ -92,6 +101,18 @@ export const SubHeader: React.FC<any> = (props) => {
 					</Box>
 				)}
 			</Box>
+
+			{modalOpen && (
+				<DialogComponent
+					module='information'
+					message={t('upgradeBufferLicenses')}
+					handleCloseModal={() => {
+						setModalOpen(false);
+					}}
+					isCancel={true}
+					modalOpen={modalOpen}
+				/>
+			)}
 			{openCreateUserDrawer && <CreateUser {...props} handleMenuClick={handleMenuClick} />}
 		</Box>
 	);

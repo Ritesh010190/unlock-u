@@ -9,8 +9,10 @@
 		overflow: hidden;
 	}
 	.MuiDialogContent-root {
-		padding: 2.8125em 1.75em 1.75em 2.5em !important;
-		@include custom-scrollbar;
+		&:first-child {
+			padding: 2.8125em 1.75em 1.75em 2.5em;
+			@include custom-scrollbar;
+		}
 		.clone-dialog-inner {
 			@include flex;
 			justify-content: space-between;
@@ -35,7 +37,7 @@
 		border-top: 1.4px solid $otherColor14;
 		@include flex;
 		justify-content: space-between;
-		align-items: center;
+		@include align-items-center;
 		.MuiGrid-container {
 			svg {
 				width: 14px;
@@ -52,7 +54,7 @@
 				font-weight: normal;
 				color: $primaryColor2;
 				@include flex;
-				align-items: center;
+				@include align-items-center;
 			}
 		}
 	}

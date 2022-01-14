@@ -6,12 +6,12 @@ import { OKRButton } from '../../Common/OKRButton';
 import {
 	KababIcon,
 	EditIcon,
-	ManageUserIcon,
 	CloneIcon,
 	DeleteIcon,
 	UserAvtarIcon,
 	SettingIcon,
 	AddIconSvg,
+	AddManageUserIcon,
 } from './../svg/CommonSvgIcon';
 import { useTranslation } from 'react-i18next';
 import { PopperMenu } from '../CommonComponent/PopperMenu';
@@ -180,7 +180,7 @@ export const RoleCard: React.FC<any> = (props) => {
 										</ListItem>
 										<ListItem onClick={() => handleManageUsersTab(roleDetail)}>
 											<ListItemAvatar>
-												<ManageUserIcon />
+												<AddManageUserIcon />
 											</ListItemAvatar>
 											<ListItemText primary={t('addManageUsers')} />
 										</ListItem>

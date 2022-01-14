@@ -2,18 +2,18 @@
 .user-quick-search-popover {
 	.MuiPopover-paper {
 		width: 360px;
-		min-height: 87px;
+		min-height: 88px;
 		max-height: unset;
 		padding: 1.5625em 0 0 0;
 		@include box-shadow(2px 2px 10px $primaryColor2Light1);
 		@include border-radius(6px);
 		overflow: hidden;
+		position: relative;
 		.search-user-inner {
-			position: relative;
 			.MuiButton-root {
 				position: absolute;
-				left: 0.75em;
-				top: 0.375em;
+				left: 0.875em;
+				top: 1.875em;
 				-webkit-animation: none;
 				animation: none;
 				width: 30px;
@@ -30,12 +30,11 @@
 				}
 			}
 			.rbt-input-main {
-				border: 0px;
 				font-family: $adminFontFamily;
 				font-size: $fontSize4;
 				line-height: 2.5em;
 				padding-left: 3.857em;
-				border: none;
+				border: 0;
 				background-color: initial;
 				width: calc(100% - 1em);
 				color: $primaryColor2;
@@ -76,15 +75,14 @@
 							}
 						}
 						.search-user-info {
-							display: flex;
-
-							align-items: center;
+							@include flex;
+							@include align-items-center;
 							.MuiTypography-body1 {
 								font-weight: $fontMedium;
 							}
 							.MuiTypography-body2 {
 								font-size: $fontSize6;
-								line-height: $lineHeight3;
+								line-height: $lineHeight5;
 								color: $secondaryColor1;
 								text-transform: uppercase;
 								font-weight: $fontBold;
