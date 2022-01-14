@@ -179,7 +179,7 @@
 		border-left: 0px;
 		@include flex;
 		justify-content: center;
-		align-items: center;
+		@include align-items-center;
 		background: $whiteColor;
 		.MuiTypography-body1 {
 			font-weight: $fontMedium;
@@ -210,7 +210,7 @@
 			background: rgba(226, 238, 255, 0.4);
 			opacity: 0;
 			@include flex;
-			align-items: center;
+			@include align-items-center;
 			justify-content: center;
 			@include border-radius(6px 0px 0px 6px);
 			svg {
@@ -229,7 +229,7 @@
 		margin-bottom: 0.9375em;
 		.role-head-right {
 			@include flex;
-			align-items: center;
+			@include align-items-center;
 			padding-left: 0.625em;
 			opacity: 0;
 			@include transition(0.3s);
@@ -264,7 +264,7 @@
 
 		.role-title {
 			@include flex;
-			align-items: center;
+			@include align-items-center;
 			.MuiTypography-h3 {
 				&:hover {
 					.MuiFormControl-root.role-title-text-field {
@@ -278,7 +278,7 @@
 	.role-content {
 		@include flex;
 		justify-content: space-between;
-		align-items: center;
+		@include align-items-center;
 		.role-status {
 			.MuiTypography-subtitle2 {
 				padding: 0 0.4375em;
@@ -296,7 +296,7 @@
 		}
 		.user-role-info {
 			@include flex;
-			align-items: center;
+			@include align-items-center;
 			.user-quick-search {
 				margin-left: 5px;
 				.MuiButton-root {

@@ -209,8 +209,8 @@ body.admin-body-class {
 		background: $otherColor13;
 		@include animation(slideUp 0.8s);
 		.MuiTypography-h6 {
-			display: inline-flex;
-			align-items: center;
+			@include inline-flex;
+			@include align-items-center;
 			color: $otherColor11;
 			text-transform: initial;
 			line-height: 14px;
@@ -231,7 +231,7 @@ body.admin-body-class {
 		.no-record-message {
 			@include flex;
 			flex-direction: column;
-			align-items: center;
+			@include align-items-center;
 			.MuiTypography-h2 {
 				padding-bottom: 0.25em;
 			}
@@ -240,7 +240,7 @@ body.admin-body-class {
 				margin-top: 2.25em;
 				max-width: 450px;
 				@include flex;
-				align-items: center;
+				@include align-items-center;
 				background: $whiteColor;
 				border: 1.4px solid $otherColor7;
 				@include border-radius(6px);
@@ -253,7 +253,7 @@ body.admin-body-class {
 				}
 				.MuiLink-root {
 					@include flex;
-					align-items: center;
+					@include align-items-center;
 					text-transform: uppercase;
 					color: $primaryColor1;
 					font-size: $fontSize5;
