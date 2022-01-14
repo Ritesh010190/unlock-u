@@ -145,25 +145,17 @@ export const CreateUserForm: React.FC<any> = (props) => {
 	return (
 		<Fragment>
 			{licenseDetails && licenseDetails.availableLicense <= Enums.LICENSE_THRESHOLD ? (
-				<Box className='alert-text'>
-					<Tooltip
-						classes={{
-							popper:
-								licenseDetails.availableLicense === 0 ||
-								(licenseDetails.availableLicense === 0 && licenseDetails.bufferLicense === 0)
-									? 'tooltip-admin-layout3'
-									: 'tooltip-admin-layout2',
-						}}
-						title={`${getTooltipLicense(licenseDetails.availableLicense, licenseDetails.bufferLicense, t)}`}
-						arrow
-					>
-						<Typography variant='subtitle2' className={'red-color'}>
-							<InformationMessage
-								messageText={t('lessThenFiveSeatsAvailable', { availableLicense: licenseDetails.availableLicense })}
-							/>
-						</Typography>
-					</Tooltip>
-				</Box>
+				<InformationMessage
+					messageText={t('lessThenFiveSeatsAvailable', { availableLicense: licenseDetails.availableLicense })}
+					title={`${getTooltipLicense(licenseDetails.availableLicense, licenseDetails.bufferLicense, t)}`}
+					icon={false}
+					toolTipClassName={
+						licenseDetails.availableLicense === 0 ||
+						(licenseDetails.availableLicense === 0 && licenseDetails.bufferLicense === 0)
+							? 'tooltip-admin-layout3'
+							: 'tooltip-admin-layout2'
+					}
+				/>
 			) : (
 				<></>
 			)}

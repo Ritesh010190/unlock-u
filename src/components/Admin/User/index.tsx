@@ -335,28 +335,30 @@ export const User: React.FC<any> = (props) => {
 				<Box className='admin-tabpanel-head-left'>
 					<Typography variant='h2'>{t('managePeopleLable')}</Typography>
 					{licenseDetails && licenseDetails.availableLicense && (
-						<Box className='user-licenses-details'>
-							<Typography variant='subtitle2'>{t('seatsLabel')}</Typography>
-							<Tooltip
-								classes={{
-									popper:
-										licenseDetails.availableLicense === 0 ||
-										(licenseDetails.availableLicense === 0 && licenseDetails.bufferLicense === 0)
-											? 'tooltip-admin-layout3'
-											: 'tooltip-admin-layout2',
-								}}
-								title={`${getTooltipLicense(licenseDetails.availableLicense, licenseDetails.bufferLicense, t)}`}
-								arrow
-							>
+						<Tooltip
+							classes={{
+								popper:
+									licenseDetails.availableLicense === 0 ||
+									(licenseDetails.availableLicense === 0 && licenseDetails.bufferLicense === 0)
+										? 'tooltip-admin-layout3'
+										: 'tooltip-admin-layout2',
+							}}
+							title={`${getTooltipLicense(licenseDetails.availableLicense, licenseDetails.bufferLicense, t)}`}
+							arrow
+						>
+							<Box className='user-licenses-details'>
+								<Typography variant='subtitle2'>{t('seatsLabel')}</Typography>
+
 								<Typography
 									variant='subtitle2'
 									className={licenseDetails.availableLicense > 5 ? 'green-color' : 'red-color'}
 								>
 									{licenseDetails.availableLicense}
 								</Typography>
-							</Tooltip>
-							<Typography variant='subtitle2'>{`${t('ofLabel')} ${licenseDetails.purchaseLicense}`}</Typography>
-						</Box>
+
+								<Typography variant='subtitle2'>{`${t('ofLabel')} ${licenseDetails.purchaseLicense}`}</Typography>
+							</Box>
+						</Tooltip>
 					)}
 				</Box>
 				{checkedUser && checkedUser.length > 0 && <BulkUserEdit {...props} checkedUser={checkedUser} />}
@@ -429,7 +431,13 @@ export const User: React.FC<any> = (props) => {
 							>
 								<span className='sortable-label'>
 									<span className='txt-wrap'>{t('teamLabel')}</span>
-									<UserTeamSearchFilter sortUserList={sortUserList} {...props} />
+									<UserTeamSearchFilter
+										fetchUsers={fetchUsers}
+										sortUserList={sortUserList}
+										{...props}
+										pageSize={pageSize}
+										sortingColumn='team'
+									/>
 								</span>
 							</Typography>
 						</ListItem>

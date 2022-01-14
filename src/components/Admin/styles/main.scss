@@ -209,7 +209,7 @@ body.admin-body-class {
 		background: $otherColor13;
 		@include animation(slideUp 0.8s);
 		.MuiTypography-h6 {
-			@include flex;
+			display: inline-flex;
 			align-items: center;
 			color: $otherColor11;
 			text-transform: initial;
@@ -353,6 +353,7 @@ body.admin-body-class {
 			background: $primaryColor2;
 			font-family: $adminFontFamily;
 			@include box-shadow(0px 5px 10px $primaryColor2Light7);
+			margin: 10px 0;
 		}
 		.MuiTooltip-arrow {
 			color: $primaryColor2;
@@ -403,41 +404,44 @@ body.admin-body-class {
 		}
 		&.tooltip-admin-layout1 {
 			max-width: 123px;
+			min-width: 123px;
 			.MuiTooltip-arrow {
 				left: 42px !important;
 			}
 		}
 		&.tooltip-admin-layout2 {
 			max-width: 156px;
+			min-width: 156px;
 			margin-left: 36px;
 			.MuiTooltip-tooltip {
-				margin: 4px 0;
+				margin: 6px 0;
 				max-width: 100%;
 			}
-			.MuiTooltip-arrow {
-				left: 49px !important;
-			}
-			&.MuiTooltip-popperArrow[x-placement*='top'] {
-				.MuiTooltip-arrow {
-					left: 60px !important;
-				}
-			}
+			// .MuiTooltip-arrow {
+			// 	left: 49px !important;
+			// }
+			// &.MuiTooltip-popperArrow[x-placement*='top'] {
+			// 	.MuiTooltip-arrow {
+			// 		left: 60px !important;
+			// 	}
+			// }
 		}
 		&.tooltip-admin-layout3 {
 			max-width: 200px;
+			min-width: 200px;
 			margin-left: 78px;
 			.MuiTooltip-tooltip {
-				margin: 4px 0;
+				margin: 6px 0;
 				max-width: 100%;
 			}
-			.MuiTooltip-arrow {
-				left: 50px !important;
-			}
-			&.MuiTooltip-popperArrow[x-placement*='top'] {
-				.MuiTooltip-arrow {
-					left: 61px !important;
-				}
-			}
+			// .MuiTooltip-arrow {
+			// 	left: 50px !important;
+			// }
+			// &.MuiTooltip-popperArrow[x-placement*='top'] {
+			// 	.MuiTooltip-arrow {
+			// 		left: 61px !important;
+			// 	}
+			// }
 		}
 	}
 }
