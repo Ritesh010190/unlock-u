@@ -1,4 +1,5 @@
 export const BaseUrl = process.env.REACT_APP_API_BASEURL;
+export const BaseBlobUrl = process.env.REACT_APP_BLOB_BASEURL;
 
 /** notification */
 export const NOTIFICATION_BASE_URL = `${BaseUrl}/notification/api/v2/OkrNotifications`; //'https://okrnotifications-dev.compunnel.com/api/OkrNotifications';
@@ -30,3 +31,6 @@ export const Onboarding = `${BaseUrl}/guidedtour/api/OnBoarding`;
 
 /**Okrtrail */
 export const OkrTrial = `${BaseUrl}/okrtrial`;
+
+/**Bulk CSV Template url */
+export const BulkCsvTemplateUrl = `${BaseBlobUrl}/common/BulkUploadEmployeeTemplate.csv`;
