@@ -26,7 +26,17 @@ interface ConfirmDialogProps {
 }
 
 export const DialogComponent: React.FC<any> = (props: any) => {
-	const { message, handleConfirmClick, matchString, handleCloseModal, modalOpen, module, isCancel, headingText, subHeading } = props;
+	const {
+		message,
+		handleConfirmClick,
+		matchString,
+		handleCloseModal,
+		modalOpen,
+		module,
+		isCancel,
+		headingText,
+		subHeading,
+	} = props;
 	const [userInputValue, setInputValue] = React.useState<string>('');
 	const { t } = useTranslation();
 	const [errorMessage, setErrorMessage] = React.useState<any>('');
@@ -42,7 +52,7 @@ export const DialogComponent: React.FC<any> = (props: any) => {
 		if (userInputValue.toLowerCase() === matchString.toLowerCase()) {
 			handleConfirmClick();
 		} else {
-			setErrorMessage('Try again');
+			setErrorMessage('Incorrect input! Please type Delete.');
 		}
 	};
 
@@ -94,12 +104,10 @@ export const DialogComponent: React.FC<any> = (props: any) => {
 												</React.Fragment>
 											)
 										}
-										onChange={(e) => 
-											{
-												setInputValue(e.target.value);
-												setErrorMessage('');
-											}
-										}
+										onChange={(e) => {
+											setInputValue(e.target.value);
+											setErrorMessage('');
+										}}
 										className='helperText-bottom'
 									/>
 								</Box>
