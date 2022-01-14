@@ -144,7 +144,6 @@ export const User: React.FC<any> = (props) => {
 		}
 	};
 	const handleChecked = (e: any, user: any) => {
-		console.log('user===========>', user);
 		if (user.lockStatus === -1) {
 			setDoNotUnlock(true);
 		}
@@ -208,7 +207,13 @@ export const User: React.FC<any> = (props) => {
 					enqueueSnackbar('User unlocked successfully', { variant: 'success', autoHideDuration: 3000 });
 					setCheckedAll(false);
 					setCheckedUser([]);
-					//fetchUsers(searchTextArray, 1, pageSize);
+					fetchUsers({
+						listingPageIndex: pageIndex,
+						lisingPageSize: pageSize,
+						sortingColumn: '',
+						sortOrder: '',
+						teamToFilter: [],
+					});
 				} else if (response.data.status === 400) {
 					const responseAPI = response.data.messageList;
 					const keys = Object.keys(responseAPI);
