@@ -23,7 +23,7 @@
 			}
 			.assign-user-list {
 				@include flex;
-				align-items: center;
+				@include align-items-center;
 				.MuiAvatarGroup-avatar {
 					border: none;
 					width: 30px;

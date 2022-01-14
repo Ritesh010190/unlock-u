@@ -1,32 +1,52 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Paper, Popper, Grow, ClickAwayListener, List, Box } from '@material-ui/core';
+import { OKRButton } from '../../Common/OKRButton';
+import { KababIcon } from '../svg/CommonSvgIcon';
 
 export const PopperMenu: React.FC<any> = (props) => {
-	const { open, anchorEl, handleClose, children, connectorIcon = false } = props;
+	const { anchorEl, handleClose, open, children, connectorIcon = false, className, includeKebabMenu } = props;
+	
+	const [anchorKebabEl, setAnchorKebabEl] = useState(null);
+	const [openKebabMenu, setOpenKebabMenu] = useState<boolean>(false);
+	
+	const handleClick = (event: any) => {
+		setAnchorKebabEl(anchorKebabEl ? null : event.currentTarget);
+		setOpenKebabMenu(true);
+	};
+
+	const handleKebabMenuClose = () => {
+		setAnchorKebabEl(null);
+		setOpenKebabMenu(false);
+	};
 
 	return (
-		<Popper
-			className={`popper-menu ${connectorIcon ? '' : 'popper-menu-type1'}`}
-			open={open}
-			anchorEl={anchorEl}
-			placement={'bottom-end'}
-			transition
-		>
-			{({ TransitionProps }) => (
-				<Grow {...TransitionProps}>
-					<Paper>
-						<ClickAwayListener onClickAway={() => handleClose()}>
-							<Box>
-								{connectorIcon && <Box className='connnector-icon'></Box>}
-								<List>
-									{/* Need to render children */}
-									{children}
-								</List>
-							</Box>
-						</ClickAwayListener>
-					</Paper>
-				</Grow>
-			)}
-		</Popper>
+		<>	
+			{includeKebabMenu &&
+				<OKRButton className={className} handleClick={handleClick} icon={<KababIcon />} />
+			}
+			<Popper
+				className={`popper-menu ${connectorIcon ? '' : 'popper-menu-type1'}`}
+				open={includeKebabMenu ? openKebabMenu : open}
+				anchorEl={includeKebabMenu ? anchorKebabEl : anchorEl}
+				placement={'bottom-end'}
+				transition
+			>
+				{({ TransitionProps }) => (
+					<Grow {...TransitionProps}>
+						<Paper>
+							<ClickAwayListener onClickAway={() => {includeKebabMenu ? handleKebabMenuClose() : handleClose()}}>
+								<Box>
+									{connectorIcon && <Box className='connnector-icon'></Box>}
+									<List>
+										{/* Need to render children */}
+										{children}
+									</List>
+								</Box>
+							</ClickAwayListener>
+						</Paper>
+					</Grow>
+				)}
+			</Popper>
+		</>
 	);
 };
