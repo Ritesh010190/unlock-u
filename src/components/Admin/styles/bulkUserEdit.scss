@@ -4,7 +4,7 @@
 	background: $primaryColor2Light8;
 	@include box-shadow(6px 6px 16px $primaryColor2Light9);
 	@include border-radius(6px);
-	padding: 1.125em 1.125em;
+	padding: 1.0625em 0.625em;
 	@include flex;
 	justify-content: space-between;
 	position: fixed;
@@ -12,13 +12,14 @@
 	margin-left: -237px;
 	z-index: 9999;
 	transition: 1s;
-	@include animation(slideUp 0.8s);
+	@include animation(slideIn 0.8s);
+	bottom: 30px;
 
 	.bulk-user-selected {
 		padding-right: 1.25em;
-		padding-left: 0.625em;
+		padding-left: 1.25em;
 		border-right: 1.4px solid $whiteColorLight1;
-		min-height: 2.25em;
+		min-height: 2.3125em;
 		@include flex;
 		align-items: center;
 		p {
@@ -35,9 +36,10 @@
 		ul {
 			@include flex;
 			align-items: center;
-			min-height: 2.25em;
+			min-height: 2.3125em;
+			margin-right: 8px;
 			li {
-				padding: 0 0.375em;
+				padding: 0 0.625em;
 				svg {
 					width: 16px;
 					height: 16px;
@@ -53,11 +55,10 @@
 						background-color: $whiteColorLight3;
 					}
 				}
+				&:last-child {
+					padding: 0;
+				}
 			}
 		}
-	}
-	&.active {
-		@include animation(slideIn 0.8s);
-		bottom: 40px;
 	}
 }
