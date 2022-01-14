@@ -18,6 +18,8 @@ import { MultiSelect } from '../../CommonComponent/MultiSelect';
 import { userDataFields } from '../UsersHelper';
 import { NoSearchRecord } from '../../CommonComponent/NoSearchRecord';
 import { getTooltipLicense } from '../../../../config/utils';
+import { InformationMessage } from '../../CommonComponent/InformationMessage';
+import { Enums } from '../../../../config/enums';
 
 export const CreateUserForm: React.FC<any> = (props) => {
 	const {
@@ -142,7 +144,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 
 	return (
 		<Fragment>
-			{licenseDetails && licenseDetails.availableLicense <= 100 ? (
+			{licenseDetails && licenseDetails.availableLicense <= Enums.LICENSE_THRESHOLD ? (
 				<Box className='alert-text'>
 					<Tooltip
 						classes={{
@@ -156,7 +158,9 @@ export const CreateUserForm: React.FC<any> = (props) => {
 						arrow
 					>
 						<Typography variant='subtitle2' className={'red-color'}>
-							{t('lessThenFiveSeatsAvailable', { availableLicense: licenseDetails.availableLicense })}
+						<InformationMessage
+						messageText= {t('lessThenFiveSeatsAvailable', { availableLicense: licenseDetails.availableLicense })}/>
+							
 						</Typography>
 					</Tooltip>
 				</Box>
