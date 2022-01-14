@@ -151,7 +151,7 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 			props.fetchUsers({
 				listingPageIndex: 1,
 				lisingPageSize: props.pageSize,
-				sortingColumn: '',
+				sortingColumn: 'teams',
 				sortOrder: '',
 				teamToFilter: getAllSelectedIds,
 			});
@@ -244,9 +244,8 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 												)}
 											</Fragment>
 										))}
-
-									<Typography>{teamError}</Typography>
 								</List>
+								<Typography>{teamError}</Typography>
 								<button onClick={(e) => selectOrganisations(e, 'select')}>Select All</button>
 								<button onClick={(e) => selectOrganisations(e, 'deselect')}>Deselect All</button>
 								<button onClick={(e) => searchUserByOrganisation(e)}>Search</button>

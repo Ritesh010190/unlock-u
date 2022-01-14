@@ -42,6 +42,7 @@ import {
 	BottomArrowIcon,
 	DeleteIcon,
 	EditUserIcon,
+	// ManageUserIcon,
 } from '../svg/CommonSvgIcon';
 import { UserTeamSearchFilter } from './UserTeamsSearchFilter';
 import AlertDialog from '../../Common/Dialog';
@@ -70,16 +71,17 @@ export const User: React.FC<any> = (props) => {
 	const [openDeleteDialog, setOpenDeleteDialog] = useState<boolean>(false);
 	const [selectedUser, setSelectedUser] = useState<any>({});
 	const [anchorEl, setAnchorEl] = useState(null);
-	const [open, setOpen] = useState<boolean>(false);
+	const [open, setOpen] = useState<any>({});
 
 	const handleClose = () => {
 		setAnchorEl(null);
-		setOpen(false);
+		setOpen({});
 	};
 
-	const handleKebabClick = (event: any) => {
+	const handleKebabClick = (event: any, user: any) => {
 		setAnchorEl(anchorEl ? null : event.currentTarget);
-		setOpen(true);
+		let key = `user${user.employeeId}`;
+		setOpen({ [key]: true });
 	};
 
 	useEffect(() => {
@@ -554,11 +556,12 @@ export const User: React.FC<any> = (props) => {
 													icon={<EditIcon />}
 												/>
 											)} */}
-											<OKRButton className='user-menu-btn' handleClick={handleKebabClick} icon={<KababIcon />} />
 											<PopperMenu
+												className={'user-menu-btn'}
 												anchorEl={anchorEl}
-												open={open}
+												open={open[`user${user.employeeId}`]}
 												handleClose={handleClose}
+												includeKebabMenu={true}
 												{...props}
 												children={
 													<>
