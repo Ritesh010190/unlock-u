@@ -937,5 +937,8 @@
 	"moreThenFiveLicenses":"You’ve {{availableLicense}} available licenses on your instance",
 	"lessThenFiveLicenses":"Only {{availableLicense}} available licenses on your instance",
 	"exceptBufferLicenses":"You’ve consumed all your licenses, however we have offered you few additional licenses",
-	"upgradeBufferLicenses":"You've consumed all of your available licenses, please upgrade your account to add more users"
+	"upgradeBufferLicenses":"You've consumed all of your available licenses, please upgrade your account to add more users",
+	"unlockLabel":"Unlock",
+	"moreAction":"More Action",
+	"selectedLabel":"Selected"
 }

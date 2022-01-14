@@ -33,6 +33,7 @@ import { OKRButton } from '../../Common/OKRButton';
 import { KababIcon, UnLockIcon, LockIcon, SortingIcon, EditIcon, BottomArrowIcon } from '../svg/CommonSvgIcon';
 import { UserTeamSearchFilter } from './UserTeamsSearchFilter';
 import AlertDialog from '../../Common/Dialog';
+import { BulkUserEdit } from './BulkUserEdit';
 
 export const User: React.FC<any> = (props) => {
 	const { getPermissionResult, licenseDetails, tabSelected, addUserClick } = props;
@@ -300,8 +301,7 @@ export const User: React.FC<any> = (props) => {
 						</Box>
 					)}
 				</Box>
-
-				<Typography>Selected User(s): {checkedUser && checkedUser.length}</Typography>
+				{checkedUser && checkedUser.length > 0 && <BulkUserEdit {...props} checkedUser={checkedUser} />}
 			</Box>
 			{props.listUsersResult.records && props.listUsersResult.records.length > 0 && (
 				<Box className='user-listing-head'>

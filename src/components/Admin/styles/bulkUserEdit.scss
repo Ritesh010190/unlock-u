@@ -1,0 +1,63 @@
+@import '../../Admin/styles/globalVariable.scss';
+.bulk-user-edit-bar {
+	width: 475px;
+	background: $primaryColor2Light8;
+	@include box-shadow(6px 6px 16px $primaryColor2Light9);
+	@include border-radius(6px);
+	padding: 1.125em 1.125em;
+	@include flex;
+	justify-content: space-between;
+	position: fixed;
+	left: 50%;
+	margin-left: -237px;
+	z-index: 9999;
+	transition: 1s;
+	@include animation(slideUp 0.8s);
+
+	.bulk-user-selected {
+		padding-right: 1.25em;
+		padding-left: 0.625em;
+		border-right: 1.4px solid $whiteColorLight1;
+		min-height: 2.25em;
+		@include flex;
+		align-items: center;
+		p {
+			color: $whiteColorLight2;
+			font-size: 18px;
+			line-height: 20px;
+			font-weight: $fontBold;
+			svg {
+				margin-right: 0.625em;
+			}
+		}
+	}
+	.bulk-user-action {
+		ul {
+			@include flex;
+			align-items: center;
+			min-height: 2.25em;
+			li {
+				padding: 0 0.375em;
+				svg {
+					width: 16px;
+					height: 16px;
+					path {
+						fill: $whiteColor;
+					}
+				}
+				.MuiButton-root {
+					width: 30px;
+					height: 30px;
+					border-radius: 50%;
+					&:hover {
+						background-color: $whiteColorLight3;
+					}
+				}
+			}
+		}
+	}
+	&.active {
+		@include animation(slideIn 0.8s);
+		bottom: 40px;
+	}
+}
