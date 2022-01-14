@@ -10,6 +10,7 @@ import '../../../styles/users.scss';
 import { AddIconFilled } from '../../../config/svg/Action';
 import { useTranslation } from 'react-i18next';
 import { DeleteIcon } from '../../../config/svg/CommonSvg';
+import { BulkCsvTemplateUrl } from '../../../config/url';
 
 export const BulkUserUpload = (props) => {
 	const { uploadUser, handleDrawerClose, openDrawer, open, licenseDetails, getLicenseDetails } = props;
@@ -178,7 +179,7 @@ export const BulkUserUpload = (props) => {
 									<a
 										target='_blank'
 										rel='noopener noreferrer'
-										href='https://d1c4w4cknd36sb.cloudfront.net/SampleFile/BulkUploadEmployeeTemplate.csv'
+										href={BulkCsvTemplateUrl}
 									>
 										{t('UsersBulkUploadTemplate')}
 									</a>
