@@ -133,7 +133,9 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 	 * Handle search button click
 	 * @param event HTML event
 	 */
-	const searchUserByOrganisation = (event?: React.MouseEvent) => {};
+	const searchUserByOrganisation = (event?: React.MouseEvent) => {
+		setSearchTeamText('');
+	}
 
 	const handleOrganisationSearch = (event: React.ChangeEvent<HTMLInputElement>) => {
 		const { value } = event.target;
