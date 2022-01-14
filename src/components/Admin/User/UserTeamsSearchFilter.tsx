@@ -31,6 +31,7 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 	const [organisationsCopy, setOrganisationsCopy] = useState<any>([]);
 	const [searchTeamText, setSearchTeamText] = useState<any>([]);
 	const [teamError, setTeamError] = useState<any>('');
+	const [selectAllOrganisation, setSelectAllOrganisation] = useState<any>(true);
 	const { t } = useTranslation();
 
 	const handleToggleFilter = (event: any) => {
@@ -82,6 +83,9 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 			return item;
 		});
 
+		/** get checked length */
+		let getCheckedOrgs = _.filter(filterOrganisationById, ['isChecked', false])
+
 		//Update copy object
 		let copyArr = organisationsCopy.map((item: any) => {
 			if (item.organisationId === organisationId) {
@@ -92,6 +96,9 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 			}
 			return item;
 		});
+		if (getCheckedOrgs.length) {
+			setSelectAllOrganisation(null);
+		}
 		setOrganisations(filterOrganisationById);
 		setOrganisationsCopy(copyArr);
 		setTeamError('');
@@ -172,6 +179,32 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 		setOrganisations(filteredOrganisation);
 	};
 
+	const handleSelectAllOrg = (event:any) => {
+		const { checked } = event.target;
+		setSelectAllOrganisation(checked);
+		let org = [...organisationsCopy];
+
+		let newOrgs = [];
+		setSearchTeamText('');
+		if (checked) {
+			newOrgs = org.map((item: any) => {
+				return {
+					...item,
+					isChecked: true,
+				};
+			});
+		} else {
+			newOrgs = org.map((item: any) => {
+				return {
+					...item,
+					isChecked: false,
+				};
+			});
+		}
+		setOrganisations(newOrgs);
+		setOrganisationsCopy(newOrgs);
+	}
+
 	return (
 		<Fragment>
 			<OKRButton handleClick={handleToggleFilter} className='team-filter-btn' icon={<BottomArrowIcon />} />
@@ -205,6 +238,8 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 											</ListItemText>
 										</ListItem>
 									</List>
+									<Typography>Select All</Typography>
+									<Checkbox indeterminate={selectAllOrganisation === null} checked={selectAllOrganisation} onChange={(e) => handleSelectAllOrg(e)} />
 								</Box>
 								<List className='user-team-lists' component='div' disablePadding>
 									<TextField value={searchTeamText} onChange={handleOrganisationSearch} />
