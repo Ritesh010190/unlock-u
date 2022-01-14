@@ -751,3 +751,18 @@ export const GAexception = (detail) => {
 export const checkForSpace = (value) => {
 	return value.match(/\s/g);
 };
+
+
+export const getTooltipLicense = (availableLicense, bufferLicense, t) => {
+	let titleText = '';
+	if (availableLicense === 0 && bufferLicense === 0) {
+		titleText = `${t('upgradeBufferLicenses')}`;
+	} else if (availableLicense === 0) {
+		titleText = `${t('exceptBufferLicenses')}`;
+	} else if (availableLicense > 5) {
+		titleText = `${t('moreThenFiveLicenses', { availableLicense: availableLicense })}`;
+	} else {
+		titleText = `${t('lessThenFiveLicenses', { availableLicense: availableLicense })}`;
+	}
+	return titleText;
+};

@@ -19,6 +19,7 @@ import {
 	getRandomBackgroundColor,
 	getRandomColor,
 	getTeamFilterQueryString,
+	getTooltipLicense,
 	getUserDetails,
 	getUserName,
 } from '../../../config/utils';
@@ -96,6 +97,7 @@ export const User: React.FC<any> = (props) => {
 			sortingText: sortingColumn,
 			order: sortOrder,
 			finder: [],
+			source:''
 		});
 	};
 
@@ -262,22 +264,6 @@ export const User: React.FC<any> = (props) => {
 	};
 	/***** ==========  Searching End =========== *****/
 
-	/***** ==========  LicenseDetails =========== *****/
-	const getTooltipLicense = (availableLicense: any, bufferLicense: any) => {
-		let titleText = '';
-		if (availableLicense === 0 && bufferLicense === 0) {
-			titleText = `${t('upgradeBufferLicenses')}`;
-		} else if (availableLicense === 0) {
-			titleText = `${t('exceptBufferLicenses')}`;
-		} else if (availableLicense > 5) {
-			titleText = `${t('moreThenFiveLicenses', { availableLicense: availableLicense })}`;
-		} else {
-			titleText = `${t('lessThenFiveLicenses', { availableLicense: availableLicense })}`;
-		}
-		return titleText;
-	};
-	/***** ==========  LicenseDetails End =========== *****/
-
 	const getTitle = (txt: string) => {
 		return t(txt);
 	};
@@ -323,7 +309,7 @@ export const User: React.FC<any> = (props) => {
 											? 'tooltip-admin-layout3'
 											: 'tooltip-admin-layout2',
 								}}
-								title={`${getTooltipLicense(licenseDetails.availableLicense, licenseDetails.bufferLicense)}`}
+								title={`${getTooltipLicense(licenseDetails.availableLicense, licenseDetails.bufferLicense, t)}`}
 								arrow
 							>
 								<Typography
