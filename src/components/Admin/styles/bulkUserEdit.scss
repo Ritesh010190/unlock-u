@@ -17,7 +17,7 @@
 
 	.bulk-user-selected {
 		padding-right: 1.25em;
-		padding-left: 1.25em;
+		padding-left: 0.9375em;
 		border-right: 1.4px solid $whiteColorLight1;
 		min-height: 2.3125em;
 		@include flex;
@@ -25,10 +25,16 @@
 		p {
 			color: $whiteColorLight2;
 			font-size: 18px;
-			line-height: 20px;
+			line-height: 37px;
 			font-weight: $fontBold;
+			@include flex;
+			align-items: center;
 			svg {
-				margin-right: 0.625em;
+				margin-right: 5px;
+
+				path {
+					fill: $whiteColor;
+				}
 			}
 		}
 	}

@@ -21,6 +21,7 @@ import {
 	getRandomBackgroundColor,
 	getRandomColor,
 	getTeamFilterQueryString,
+	getTooltipLicense,
 	getUserDetails,
 	getUserName,
 } from '../../../config/utils';
@@ -39,7 +40,8 @@ import {
 	SortingIcon,
 	EditIcon,
 	BottomArrowIcon,
-	ManageUserIcon,
+	DeleteIcon,
+	EditUserIcon,
 } from '../svg/CommonSvgIcon';
 import { UserTeamSearchFilter } from './UserTeamsSearchFilter';
 import AlertDialog from '../../Common/Dialog';
@@ -48,7 +50,7 @@ import { DialogComponent } from '../CommonComponent/DialogComponent';
 import { Enums } from '../../../config/enums';
 import { PopperMenu } from '../CommonComponent/PopperMenu';
 import { deleteRole, editExistingRole } from './../AdminConstant';
-import { DeleteIcon } from '../../../config/svg/CommonSvg';
+
 import { BulkUserEdit } from './BulkUserEdit';
 
 export const User: React.FC<any> = (props) => {
@@ -293,22 +295,6 @@ export const User: React.FC<any> = (props) => {
 	};
 	/***** ==========  Searching End =========== *****/
 
-	/***** ==========  LicenseDetails =========== *****/
-	const getTooltipLicense = (availableLicense: any, bufferLicense: any) => {
-		let titleText = '';
-		if (availableLicense === 0 && bufferLicense === 0) {
-			titleText = `${t('upgradeBufferLicenses')}`;
-		} else if (availableLicense === 0) {
-			titleText = `${t('exceptBufferLicenses')}`;
-		} else if (availableLicense > 5) {
-			titleText = `${t('moreThenFiveLicenses', { availableLicense: availableLicense })}`;
-		} else {
-			titleText = `${t('lessThenFiveLicenses', { availableLicense: availableLicense })}`;
-		}
-		return titleText;
-	};
-	/***** ==========  LicenseDetails End =========== *****/
-
 	const getTitle = (txt: string) => {
 		return t(txt);
 	};
@@ -344,35 +330,36 @@ export const User: React.FC<any> = (props) => {
 		}
 	};
 
-
 	return (
 		<Box className='admin-tabpanel-inner'>
 			<Box className='admin-tabpanel-head'>
 				<Box className='admin-tabpanel-head-left'>
 					<Typography variant='h2'>{t('managePeopleLable')}</Typography>
 					{licenseDetails && licenseDetails.availableLicense && (
-						<Box className='user-licenses-details'>
-							<Typography variant='subtitle2'>{t('seatsLabel')}</Typography>
-							<Tooltip
-								classes={{
-									popper:
-										licenseDetails.availableLicense === 0 ||
-										(licenseDetails.availableLicense === 0 && licenseDetails.bufferLicense === 0)
-											? 'tooltip-admin-layout3'
-											: 'tooltip-admin-layout2',
-								}}
-								title={`${getTooltipLicense(licenseDetails.availableLicense, licenseDetails.bufferLicense)}`}
-								arrow
-							>
+						<Tooltip
+							classes={{
+								popper:
+									licenseDetails.availableLicense === 0 ||
+									(licenseDetails.availableLicense === 0 && licenseDetails.bufferLicense === 0)
+										? 'tooltip-admin-layout3'
+										: 'tooltip-admin-layout2',
+							}}
+							title={`${getTooltipLicense(licenseDetails.availableLicense, licenseDetails.bufferLicense, t)}`}
+							arrow
+						>
+							<Box className='user-licenses-details'>
+								<Typography variant='subtitle2'>{t('seatsLabel')}</Typography>
+
 								<Typography
 									variant='subtitle2'
 									className={licenseDetails.availableLicense > 5 ? 'green-color' : 'red-color'}
 								>
 									{licenseDetails.availableLicense}
 								</Typography>
-							</Tooltip>
-							<Typography variant='subtitle2'>{`${t('ofLabel')} ${licenseDetails.purchaseLicense}`}</Typography>
-						</Box>
+
+								<Typography variant='subtitle2'>{`${t('ofLabel')} ${licenseDetails.purchaseLicense}`}</Typography>
+							</Box>
+						</Tooltip>
 					)}
 				</Box>
 				{checkedUser && checkedUser.length > 0 && <BulkUserEdit {...props} checkedUser={checkedUser} />}
@@ -445,10 +432,10 @@ export const User: React.FC<any> = (props) => {
 							>
 								<span className='sortable-label'>
 									<span className='txt-wrap'>{t('teamLabel')}</span>
-									<UserTeamSearchFilter 
-										fetchUsers={fetchUsers} 
-										sortUserList={sortUserList} 
-										{...props} 
+									<UserTeamSearchFilter
+										fetchUsers={fetchUsers}
+										sortUserList={sortUserList}
+										{...props}
 										pageSize={pageSize}
 										sortingColumn='team'
 									/>
@@ -577,7 +564,7 @@ export const User: React.FC<any> = (props) => {
 													<>
 														<ListItem>
 															<ListItemAvatar>
-																<ManageUserIcon />
+																<EditUserIcon />
 															</ListItemAvatar>
 															<ListItemText primary={t('managePermissionsLabel')} />
 														</ListItem>
