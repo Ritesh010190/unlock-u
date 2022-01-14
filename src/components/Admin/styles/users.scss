@@ -13,7 +13,7 @@
 				text-transform: uppercase;
 				padding: 0;
 				flex: auto;
-				&:before{
+				&:before {
 					content: '';
 					width: 2px;
 					height: 0.8125em;
@@ -23,19 +23,26 @@
 					left: 0;
 					bottom: 0;
 				}
-				&:first-child{
-					&:before{
-						display:none;
+				&:first-child {
+					&:before {
+						display: none;
 					}
 				}
-				&.user-col5{
-					.team-filter-btn{
+				&.user-col5 {
+					.team-filter-btn {
 						padding: 0.25em;
-						.MuiTouchRipple-root{
-							display:none;
+						.MuiTouchRipple-root {
+							display: none;
 						}
-						&:hover{
+						&:hover {
 							background-color: transparent;
+						}
+					}
+				}
+				.MuiCheckbox-indeterminate {
+					svg {
+						path {
+							fill: $whiteColor;
 						}
 					}
 				}
@@ -46,7 +53,7 @@
 				display: flex;
 				align-items: center;
 				cursor: pointer;
-				 > span {
+				> span {
 					padding-right: 4px;
 				}
 				svg {
@@ -119,7 +126,7 @@
 					width: 2.14em;
 					height: 2.14em;
 				}
-				&.user-col1{
+				&.user-col1 {
 					justify-content: space-between;
 					.MuiAvatar-root {
 						font-size: $fontSize4;
@@ -133,7 +140,7 @@
 						@include border-radius(100%);
 						margin-left: 0.5em;
 						@include transition(0.25s);
-						svg{
+						svg {
 							width: 14px;
 							height: 14px;
 						}
@@ -144,26 +151,27 @@
 								}
 							}
 						}
-						&.user-edit-icon{
+						&.user-edit-icon {
 							opacity: 0;
 						}
-						&.user-menu-btn{
+						&.user-menu-btn {
 							opacity: 0;
-							margin-left:0;
-							svg{
-								path{
+							margin-left: 0;
+							svg {
+								path {
 									fill: $primaryColor1;
 								}
 							}
 						}
 					}
 				}
-				&.user-col5{
-					.user-team-chip{
+				&.user-col5 {
+					.user-team-chip {
+						max-width: 12em;
 						padding: 0 10px 0 0;
 						@include border-radius(12px);
 						font-size: $fontSize5;
-						.MuiAvatar-root{
+						.MuiAvatar-root {
 							width: 34px;
 							height: 24px;
 							margin-left: 0;
@@ -174,16 +182,16 @@
 					}
 				}
 			}
-			&:hover{
-				li{
-					&.user-col1{
-						button{
+			&:hover {
+				li {
+					&.user-col1 {
+						button {
 							&.user-edit-icon,
-							&.user-menu-btn{
+							&.user-menu-btn {
 								opacity: 1;
 							}
 						}
-					}	
+					}
 				}
 			}
 		}
@@ -212,15 +220,15 @@
 					@include flex;
 					width: 28%;
 					padding-left: 1.5em;
-					.user-col1-left{
+					.user-col1-left {
 						min-width: calc(100% - 90px);
 						max-width: calc(100% - 90px);
 					}
-					.MuiFormControlLabel-root{
+					.MuiFormControlLabel-root {
 						margin-right: 0.5em;
 					}
 				}
-				&.user-col2{
+				&.user-col2 {
 					width: 11%;
 				}
 				&.user-col3 {
@@ -344,7 +352,8 @@
 		}
 		.upload-file {
 			margin: 0.5em 0;
-			background-image: url('../../../images/mask-group-upload.svg'), url('../../../images/base-rectangle-upload-img.svg');
+			background-image: url('../../../images/mask-group-upload.svg'),
+				url('../../../images/base-rectangle-upload-img.svg');
 			background-repeat: no-repeat;
 			justify-content: center;
 			align-items: center;
@@ -475,7 +484,7 @@
 	}
 }
 /*User Teams Search Filter*/
-.user-search-filter-popover{
+.user-search-filter-popover {
 	width: 360px;
 	margin-top: 0.5em;
 	margin-left: -0.5em;
@@ -493,51 +502,123 @@
 			background: $whiteColor;
 			transform: rotate(45deg);
 		}
-		.user-team-lists{
-			.MuiListItemIcon-root{
-				margin-left: -0.5em;
-			}
-			.team-details {
-				@include flex;
-				padding: 0.25em 0 0.25em 0em;
-				.MuiListItemAvatar-root{
-					min-width: auto;
-					margin-top: 5px;
-					.MuiAvatar-root{
-						width: 36px;
-						height: 30px;
-						@include border-radius(168px);
+		.team-search-bar {
+			padding: 0.875em 0;
+			position: relative;
+			border-bottom: 1.4px solid $primaryColor2Light1;
+			.MuiInputAdornment-root {
+				svg {
+					max-width: 14px;
+					max-height: 14px;
+					path {
+						fill: $primaryColor1;
+						stroke: $primaryColor1;
 					}
 				}
-				.team-info{
-					margin-left: 0.5em;
-					.MuiTypography-h4{
-						padding-bottom: 0.25em;
+			}
+			.team-search-field {
+				width: 100%;
+				.MuiInputBase-root {
+					border: none;
+					&:before,
+					&:after {
+						display: none;
 					}
-					.MuiTypography-subtitle2{
-						margin-right: 0.5em;
-						@include flex;
-						align-items: center;
+					.MuiInputBase-input {
+						padding: 0;
+						font-family: $adminFontFamily;
+						font-size: $fontSize4;
+						line-height: 2;
+						border: none;
+						background-color: transparent;
+						color: $primaryColor2;
 					}
-					svg{
-						margin-right: 0.25em;
-						width: 14px;
-						height: 14px;
-						path{
-							fill: $secondaryColor1;
+				}
+			}
+		}
+		.team-list-actions{
+			padding: 0 1em;
+			@include flex;
+			@include align-items-center;
+			@include justify-space-between;
+			.MuiCheckbox-root{
+				margin-left: -0.5em;
+			}
+			.search-btn-dummy{
+				padding: 0 0.75em;
+				font-size: $fontSize6;
+				line-height: $lineHeight3;
+				font-weight: $fontBold;
+				color: $whiteColor;
+				background-color: $primaryColor1;
+				@include border-radius(6px);
+				text-transform: uppercase!important;
+			}
+		}
+		.user-team-lists {
+			margin-bottom: 0.5em;
+			height: 260px;
+			.user-team-lists-inner{
+				max-height: 252px;
+				overflow-y: auto;
+				margin-right: 0.25em;
+				@include custom-scrollbar;
+				.MuiListItem-root{
+					padding: 0.325em 1em;
+				}
+				.MuiListItemIcon-root {
+					margin-left: -0.5em;
+				}
+				.team-details {
+					@include flex;
+					padding: 0.25em 0 0.25em 0em;
+					.MuiListItemAvatar-root {
+						min-width: auto;
+						margin-top: 5px;
+						.MuiAvatar-root {
+							width: 36px;
+							height: 30px;
+							@include border-radius(168px);
+						}
+					}
+					.team-info {
+						margin-left: 0.5em;
+						overflow: hidden;
+						.MuiTypography-h4 {
+							padding-bottom: 0.25em;
+							white-space: nowrap;
+							overflow: hidden;
+							text-overflow: ellipsis;
+						}
+						.MuiTypography-subtitle2 {
+							margin-right: 0.5em;
+							@include flex;
+							align-items: center;
+						}
+						svg {
+							margin-right: 0.25em;
+							width: 16px;
+							height: 16px;
+							path {
+								fill: $secondaryColor1;
+							}
 						}
 					}
 				}
 			}
 		}
 	}
-	.sorting-options{
+	.sorting-options {
+		padding-top: 0.5em;
 		border-bottom: 1.4px solid $primaryColor2Light1;
-		.MuiListItem-root{
+		.MuiListItem-root {
 			@include flex;
 			align-items: center;
-			.MuiListItemIcon-root{
-				svg{
+			.MuiTypography-body1{
+				font-size: $fontSize4;
+			}
+			.MuiListItemIcon-root {
+				svg {
 					width: 16px;
 					height: 16px;
 					margin-right: 1em;
