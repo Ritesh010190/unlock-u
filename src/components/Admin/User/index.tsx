@@ -379,7 +379,7 @@ export const User: React.FC<any> = (props) => {
 										icon={<BorderCheckboxIcon />}
 										checkedIcon={<CheckedIcon />}
 										indeterminateIcon={<UnCheckedIcon />}
-										indeterminate={checkedUser && checkedUser.length > 0}
+										indeterminate={checkedUser && checkedUser.length > 0 && checkedUser.length < pageSize}
 									/>
 								}
 								label=''
