@@ -57,7 +57,7 @@ export const User: React.FC<any> = (props) => {
 	const { licenseDetails, tabSelected, addUserClick } = props;
 	const loginUser = getUserDetails();
 
-	const initialUserDetail = { employeeId: 0, year: 0, cycle: 0 };
+	const initialUserDetail = { employeeId: 0, currentCycleYear: 0, currentCycleId: 0 };
 	const [isApiCalled, setIsApiCalled] = useState(false);
 	const [userList, setUserList] = useState([]);
 	const [checkedUser, setCheckedUser] = useState<any>([]);
