@@ -95,8 +95,8 @@ export const User: React.FC<any> = (props) => {
 		if (props.listUsersSuccess) {
 			setUserList(props.listUsersResult.records);
 			setIsApiCalled(false);
-			setCheckedAll(false);
-			setCheckedUser([]);
+			//setCheckedAll(false);
+			//setCheckedUser([]);
 		}
 	}, [props.listUsersSuccess]);
 
@@ -187,7 +187,15 @@ export const User: React.FC<any> = (props) => {
 			setCheckedUser(newList.concat(checkedUser) || []);
 		} else {
 			setCheckedAll(false);
-			setCheckedUser([]);
+
+			const filterUnselected = checkedUser.filter((chkUser: any) => {
+				if (typeof userList.find((item: any) => item.employeeId === chkUser.employeeId) === 'undefined') {
+					return true;
+				} else {
+					return false;
+				}
+			});
+			setCheckedUser(filterUnselected);
 		}
 	};
 
@@ -250,7 +258,6 @@ export const User: React.FC<any> = (props) => {
 			sortOrder: newSortOrder,
 			teamToFilter: [],
 		});
-		//setUserList(list);
 		setSortingColumn(column);
 	};
 	/*========= Sorting End ============*/
