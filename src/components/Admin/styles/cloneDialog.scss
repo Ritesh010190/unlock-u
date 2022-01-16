@@ -18,6 +18,7 @@
 			justify-content: space-between;
 			align-items: flex-start;
 			padding-top: 0px;
+			min-height: 156px;
 			.clone-checkbox {
 				@include flex;
 				flex-direction: column;
