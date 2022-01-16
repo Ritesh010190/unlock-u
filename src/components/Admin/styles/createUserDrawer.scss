@@ -2,11 +2,15 @@
 /**assign role select box**/
 .assign-role-select-box {
 	background: $otherColor5;
-	padding: 0 1.375em;
-	min-height: 81px;
+	padding: 0 !important;
+
 	.MuiSelect-selectMenu.MuiSelect-root.MuiSelect-select {
 		background: none !important;
-		padding: 0.75em 3.75em 0.75em 0.3125em;
+		padding: 0.75em 3.75em 0.75em 1.3125em;
+		min-height: 55px;
+		@include flex;
+		flex-direction: column;
+		justify-content: center;
 		&[aria-expanded='true'] + input + svg {
 			@include transform(rotate(270deg));
 		}
@@ -21,6 +25,9 @@
 		@include transform(rotate(90deg));
 		@include transition(0.3s);
 		margin-right: 5px;
+		position: absolute;
+		right: 14px;
+		height: 11px;
 		path {
 			stroke: $primaryColor2;
 		}
@@ -33,7 +40,8 @@
 	background: $whiteColor;
 	width: 26.25em;
 	max-height: 25.625em;
-	margin-left: -17px;
+	margin-left: -1px;
+	margin-top: -1px;
 	ul {
 		padding: 0;
 		li {
@@ -240,6 +248,7 @@
 		margin: -0.3125em 0 0 0;
 		padding-top: 0.3125em;
 		z-index: 99;
+		overflow: hidden;
 		> div {
 			@include custom-scrollbar;
 		}
