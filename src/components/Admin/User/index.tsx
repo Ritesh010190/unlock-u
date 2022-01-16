@@ -4,7 +4,6 @@ import {
 	Typography,
 	List,
 	ListItem,
-	Button,
 	Avatar,
 	FormControlLabel,
 	Checkbox,
@@ -15,7 +14,6 @@ import {
 	ListItemAvatar,
 	ListItemText,
 } from '@material-ui/core';
-import UserImage from '../../../images/my-user-bg.svg';
 import { useSnackbar } from 'notistack';
 import {
 	getRandomBackgroundColor,
@@ -345,6 +343,17 @@ export const User: React.FC<any> = (props) => {
 		}
 	};
 
+	const getSelectedUserLength = () => {
+		const selectedUserCount = userList.filter((chkUser: any) => {
+			if (typeof checkedUser.find((item: any) => item.employeeId === chkUser.employeeId) === 'undefined') {
+				return false;
+			} else {
+				return true;
+			}
+		});
+		return selectedUserCount.length;
+	};
+
 	return (
 		<Box className='admin-tabpanel-inner'>
 			<Box className='admin-tabpanel-head'>
@@ -391,7 +400,12 @@ export const User: React.FC<any> = (props) => {
 										icon={<BorderCheckboxIcon />}
 										checkedIcon={<CheckedIcon />}
 										indeterminateIcon={<UnCheckedIcon />}
-										indeterminate={checkedUser && checkedUser.length > 0 && checkedUser.length < pageSize}
+										indeterminate={
+											checkedUser &&
+											checkedUser.length > 0 &&
+											getSelectedUserLength() > 0 &&
+											userList.length > getSelectedUserLength()
+										}
 									/>
 								}
 								label=''
