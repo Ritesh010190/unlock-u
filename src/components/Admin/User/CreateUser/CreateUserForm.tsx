@@ -20,6 +20,7 @@ import { NoSearchRecord } from '../../CommonComponent/NoSearchRecord';
 import { getTooltipLicense } from '../../../../config/utils';
 import { InformationMessage } from '../../CommonComponent/InformationMessage';
 import { Enums } from '../../../../config/enums';
+import { USerRoleDropDown } from '../../CommonComponent/UserRoleDropdown';
 
 export const CreateUserForm: React.FC<any> = (props) => {
 	const {
@@ -424,6 +425,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									);
 								})}
 							</Select>
+
 							{/* <Box className='field-col2 mng-permission-link'>
 								<OKRButton
 									icon={<RolePermissionIcon />}
@@ -433,6 +435,9 @@ export const CreateUserForm: React.FC<any> = (props) => {
 								<Typography variant='subtitle1'>{t('managePermissionsHelpText')}</Typography>
 							</Box> */}
 						</Box>
+						{/* <Box className='drawer-input-field drawer-field-col1-bigsize'>
+							<USerRoleDropDown />
+						</Box> */}
 					</Box>
 					<Box className='note-text'>
 						<Typography variant='subtitle1'>
