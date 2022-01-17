@@ -951,5 +951,6 @@
 	"selectAllLabel" : "Select All",
 	"DeselectAllLabel" : "Deselect All",
 	"lessThenFiveSeatsAvailable":"{{availableLicense}} Seat(s) available",
+	"addAnotherTooltipText":"Enable to save Title, Team, Role, Permissions & Add New User",
 	"clearSelectedItems": "Clear selected items"
 }
