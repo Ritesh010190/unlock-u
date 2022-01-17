@@ -5,10 +5,10 @@ import { KababIcon } from '../svg/CommonSvgIcon';
 
 export const PopperMenu: React.FC<any> = (props) => {
 	const { anchorEl, handleClose, open, children, connectorIcon = false, className, includeKebabMenu } = props;
-	
+
 	const [anchorKebabEl, setAnchorKebabEl] = useState(null);
 	const [openKebabMenu, setOpenKebabMenu] = useState<boolean>(false);
-	
+
 	const handleClick = (event: any) => {
 		setAnchorKebabEl(anchorKebabEl ? null : event.currentTarget);
 		setOpenKebabMenu(true);
@@ -20,10 +20,8 @@ export const PopperMenu: React.FC<any> = (props) => {
 	};
 
 	return (
-		<>	
-			{includeKebabMenu &&
-				<OKRButton className={className} handleClick={handleClick} icon={<KababIcon />} />
-			}
+		<>
+			{includeKebabMenu && <OKRButton className={className} handleClick={handleClick} icon={<KababIcon />} />}
 			<Popper
 				className={`popper-menu ${connectorIcon ? '' : 'popper-menu-type1'}`}
 				open={includeKebabMenu ? openKebabMenu : open}
@@ -34,7 +32,11 @@ export const PopperMenu: React.FC<any> = (props) => {
 				{({ TransitionProps }) => (
 					<Grow {...TransitionProps}>
 						<Paper>
-							<ClickAwayListener onClickAway={() => {includeKebabMenu ? handleKebabMenuClose() : handleClose()}}>
+							<ClickAwayListener
+								onClickAway={() => {
+									includeKebabMenu ? handleKebabMenuClose() : handleClose();
+								}}
+							>
 								<Box>
 									{connectorIcon && <Box className='connnector-icon'></Box>}
 									<List>

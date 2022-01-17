@@ -82,7 +82,7 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 
 		setOrganisations(addCheck);
 		setOrganisationsCopy(JSON.parse(JSON.stringify(addCheck)));
-	}
+	};
 
 	const getOrganisations = () => {
 		props.getAllOrganisations();
@@ -164,7 +164,7 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 			sortOrder: sortType,
 			teamToFilter: getAllSelectedIds || [],
 		});
-	}
+	};
 
 	const handleOrganisationSearch = (event: React.ChangeEvent<HTMLInputElement>) => {
 		const { value } = event.target;
@@ -197,7 +197,7 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 		setSearchTeamText('');
 		setOrganisations(newOrgs);
 		setOrganisationsCopy(newOrgs);
-	}
+	};
 
 	return (
 		<Fragment>
@@ -215,11 +215,13 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 							<Paper>
 								<Box className='sorting-options'>
 									<List disablePadding>
-										<ListItem onClick={(e) => {
-											// sortUserList(e, 'team', 'asc')
-											sortTeams(e, 'team', 'asc')
-											setSortOrder('asc')
-										}}>
+										<ListItem
+											onClick={(e) => {
+												// sortUserList(e, 'team', 'asc')
+												sortTeams(e, 'team', 'asc');
+												setSortOrder('asc');
+											}}
+										>
 											<ListItemIcon>
 												<AtoZSortIcon />
 											</ListItemIcon>
@@ -227,11 +229,13 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 												<Typography>{t('sortAtoZLabel')}</Typography>
 											</ListItemText>
 										</ListItem>
-										<ListItem onClick={(e) => {
-											sortTeams(e, 'team', 'desc')
-											// sortUserList(e, 'team', 'desc')
-											setSortOrder('desc')
-										}}>
+										<ListItem
+											onClick={(e) => {
+												sortTeams(e, 'team', 'desc');
+												// sortUserList(e, 'team', 'desc')
+												setSortOrder('desc');
+											}}
+										>
 											<ListItemIcon>
 												<ZtoASortIcon />
 											</ListItemIcon>
@@ -269,9 +273,11 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 												indeterminateIcon={<UnCheckedIcon />}
 												indeterminate={selectAllOrganisation === null}
 											/> */}
-											{selectedOrganisation.length > 0 &&
-												<Typography variant='subtitle2' onClick={(e) => handleSelectAllOrg(e)}>{t('clearSelectedItems')}</Typography>
-											}
+											{selectedOrganisation.length > 0 && (
+												<Typography variant='subtitle2' onClick={(e) => handleSelectAllOrg(e)}>
+													{t('clearSelectedItems')}
+												</Typography>
+											)}
 										</Box>
 										<OKRButton
 											className='search-btn-dummy'

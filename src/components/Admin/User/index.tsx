@@ -265,7 +265,7 @@ export const User: React.FC<any> = (props) => {
 	/***** ==========  Pagination =========== *****/
 	const [pageIndex, setPageIndex] = useState(1);
 	const [pageSize, setPageSize] = useState(10);
-	
+
 	const handleChangePage = (event: any, newPage: number) => {
 		setCheckedAll(false);
 		newPage = newPage + 1;
@@ -278,7 +278,7 @@ export const User: React.FC<any> = (props) => {
 			teamToFilter: selectedTeams,
 		});
 	};
-	
+
 	const handleChangeRowsPerPage = async (event: any) => {
 		setCheckedAll(false);
 		let pSize = event.target.value;
