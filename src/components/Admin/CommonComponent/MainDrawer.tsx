@@ -1,5 +1,5 @@
 import React from 'react';
-import { Drawer, Box, Typography, Button, Checkbox, FormControlLabel } from '@material-ui/core';
+import { Drawer, Box, Typography, Button, Checkbox, FormControlLabel, Tooltip } from '@material-ui/core';
 import { OKRButton } from '../../Common/OKRButton';
 import { DrawerTransitionSetting } from '../../../config/utils';
 import { useTranslation } from 'react-i18next';
@@ -30,6 +30,7 @@ interface MainDrawerProps {
 	rightCloseBtn?: boolean;
 	addAnother?: boolean;
 	showAddAnother?: boolean;
+	addAnotherTooltipText?: any;
 	handleAddAnother?: (event: any) => void;
 }
 
@@ -53,6 +54,7 @@ export const MainDrawer: React.FC<MainDrawerProps> = (props) => {
 		addAnother,
 		handleAddAnother,
 		showAddAnother,
+		addAnotherTooltipText,
 	} = props;
 	const { t } = useTranslation();
 
@@ -98,18 +100,20 @@ export const MainDrawer: React.FC<MainDrawerProps> = (props) => {
 					</Box>
 					<Box>
 						{showAddAnother && (
-							<FormControlLabel
-								control={
-									<Checkbox
-										checked={addAnother}
-										onChange={handleAddAnother}
-										icon={<BorderCheckboxIcon />}
-										checkedIcon={<CheckedIcon />}
-									/>
-								}
-								label={t('addAnotherLabel')}
-								className='add-another-option'
-							/>
+							<Tooltip title={addAnotherTooltipText || ''} arrow classes={{ popper: 'add-another-tooltip' }}>
+								<FormControlLabel
+									control={
+										<Checkbox
+											checked={addAnother}
+											onChange={handleAddAnother}
+											icon={<BorderCheckboxIcon />}
+											checkedIcon={<CheckedIcon />}
+										/>
+									}
+									label={t('addAnotherLabel')}
+									className='add-another-option'
+								/>
+							</Tooltip>
 						)}
 						<OKRButton
 							disabled={isSaveButtonDisabled || false}
