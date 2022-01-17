@@ -26,7 +26,7 @@ export const MultiSelect: React.FC<any> = (props) => {
 		helperText,
 		error,
 	} = props;
-	const formatOptionLabel = ({ value, label, emailId, imagePath, secondaryText }: any) => {
+	const formatOptionLabel = ({ value, label, emailId, imagePath, secondaryText, count }: any) => {
 		switch (labelTemplate) {
 			case 'onlyLabel':
 				return (
@@ -47,12 +47,27 @@ export const MultiSelect: React.FC<any> = (props) => {
 						<Box className='search-user-info'>
 							<Typography variant='h4'>{label}</Typography>
 							{secondaryText ? <Typography variant='subtitle2'>{secondaryText}</Typography> : <></>}
+						</Box>
+					</Box>
+				);
+			case 'teamAvatarLabel':
+				return (
+					<Box className='search-user-result'>
+						<Box className='search-user-img'>
+							{imagePath ? (
+								<Avatar src={imagePath} />
+							) : (
+								<Avatar>{getUserName({ fullName: label, firstName: '', lastName: '' })}</Avatar>
+							)}
+						</Box>
+						<Box className='search-user-info'>
+							<Typography variant='h4'>{label}</Typography>
 							{secondaryText ? (
 								<List component='ul' disablePadding>
 									<ListItem>
 										<Typography variant='subtitle2'>
 											<TeamCountIcon />
-											{100}
+											{count}
 										</Typography>
 									</ListItem>
 									<ListItem>
