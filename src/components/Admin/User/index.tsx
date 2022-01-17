@@ -44,11 +44,9 @@ import {
 } from '../svg/CommonSvgIcon';
 import { UserTeamSearchFilter } from './UserTeamsSearchFilter';
 import AlertDialog from '../../Common/Dialog';
-import CloneRoleComponent from '../CommonComponent/CloneRoleDialog';
 import { DialogComponent } from '../CommonComponent/DialogComponent';
 import { Enums } from '../../../config/enums';
 import { PopperMenu } from '../CommonComponent/PopperMenu';
-import { deleteRole, editExistingRole } from './../AdminConstant';
 
 import { BulkUserEdit } from './BulkUserEdit';
 
@@ -70,6 +68,7 @@ export const User: React.FC<any> = (props) => {
 	const [selectedUser, setSelectedUser] = useState<any>({});
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<any>({});
+	const [selectedTeams, setSelectedTeams] = useState<any>([]);
 
 	const handleClose = () => {
 		setAnchorEl(null);
@@ -264,6 +263,7 @@ export const User: React.FC<any> = (props) => {
 	/***** ==========  Pagination =========== *****/
 	const [pageIndex, setPageIndex] = useState(1);
 	const [pageSize, setPageSize] = useState(10);
+
 	const handleChangePage = (event: any, newPage: number) => {
 		setCheckedAll(false);
 		newPage = newPage + 1;
@@ -273,9 +273,10 @@ export const User: React.FC<any> = (props) => {
 			lisingPageSize: pageSize,
 			sortingColumn: '',
 			sortOrder: '',
-			teamToFilter: [],
+			teamToFilter: selectedTeams,
 		});
 	};
+
 	const handleChangeRowsPerPage = async (event: any) => {
 		setCheckedAll(false);
 		let pSize = event.target.value;
@@ -335,6 +336,7 @@ export const User: React.FC<any> = (props) => {
 				teamToFilter: [],
 			});
 			setSelectedUser({});
+			props.getLicenseDetails();
 		} else {
 			const responseAPI = response.data.messageList;
 			const keys = Object.keys(responseAPI);
@@ -470,6 +472,7 @@ export const User: React.FC<any> = (props) => {
 										sortingColumn={sortingColumn}
 										setSortingColumn={setSortingColumn}
 										setSortOrder={setSortOrder}
+										setSelectedTeams={setSelectedTeams}
 									/>
 								</span>
 							</Typography>
