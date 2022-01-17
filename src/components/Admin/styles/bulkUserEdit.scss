@@ -14,28 +14,31 @@
 	transition: 1s;
 	@include animation(slideIn 0.8s);
 	bottom: 30px;
-
 	.bulk-user-selected {
 		padding-right: 1.25em;
-		padding-left: 1.25em;
+		padding-left: 0.9375em;
 		border-right: 1.4px solid $whiteColorLight1;
 		min-height: 2.3125em;
 		@include flex;
-		align-items: center;
+		@include align-items-center;
 		p {
-			color: $whiteColorLight2;
-			font-size: 18px;
-			line-height: 20px;
+			color: $whiteColorLight3;
+			line-height: $lineHeight8;
 			font-weight: $fontBold;
+			@include flex;
+			@include align-items-center;
 			svg {
-				margin-right: 0.625em;
+				margin-right: 5px;
+				path {
+					fill: $whiteColor;
+				}
 			}
 		}
 	}
 	.bulk-user-action {
 		ul {
 			@include flex;
-			align-items: center;
+			@include align-items-center;
 			min-height: 2.3125em;
 			margin-right: 8px;
 			li {
@@ -52,7 +55,7 @@
 					height: 30px;
 					border-radius: 50%;
 					&:hover {
-						background-color: $whiteColorLight3;
+						background-color: $whiteColorLight2;
 					}
 				}
 				&:last-child {

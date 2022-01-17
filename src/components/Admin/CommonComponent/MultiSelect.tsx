@@ -2,8 +2,9 @@ import * as React from 'react';
 import { useCallback } from 'react';
 import Select from 'react-select';
 import _ from 'lodash';
-import { Avatar, Box, Typography } from '@material-ui/core';
+import { Avatar, Box, List, ListItem, Typography } from '@material-ui/core';
 import { getUserName } from '../../../config/utils';
+import { LeaderIcon, TeamCountIcon } from '../svg/formElementIcons';
 
 export const MultiSelect: React.FC<any> = (props) => {
 	const {
@@ -25,7 +26,7 @@ export const MultiSelect: React.FC<any> = (props) => {
 		helperText,
 		error,
 	} = props;
-	const formatOptionLabel = ({ value, label, emailId, imagePath }: any) => {
+	const formatOptionLabel = ({ value, label, emailId, imagePath, secondaryText, count }: any) => {
 		switch (labelTemplate) {
 			case 'onlyLabel':
 				return (
@@ -45,9 +46,40 @@ export const MultiSelect: React.FC<any> = (props) => {
 						</Box>
 						<Box className='search-user-info'>
 							<Typography variant='h4'>{label}</Typography>
-							<Typography variant='subtitle2'>
-								{getUserName({ fullName: label, firstName: '', lastName: '' })}
-							</Typography>
+							{secondaryText ? <Typography variant='subtitle2'>{secondaryText}</Typography> : <></>}
+						</Box>
+					</Box>
+				);
+			case 'teamAvatarLabel':
+				return (
+					<Box className='search-user-result'>
+						<Box className='search-user-img'>
+							{imagePath ? (
+								<Avatar src={imagePath} />
+							) : (
+								<Avatar>{getUserName({ fullName: label, firstName: '', lastName: '' })}</Avatar>
+							)}
+						</Box>
+						<Box className='search-user-info'>
+							<Typography variant='h4'>{label}</Typography>
+							{secondaryText ? (
+								<List component='ul' disablePadding>
+									<ListItem>
+										<Typography variant='subtitle2'>
+											<TeamCountIcon />
+											{count}
+										</Typography>
+									</ListItem>
+									<ListItem>
+										<Typography variant='subtitle2'>
+											<LeaderIcon />
+											{secondaryText}
+										</Typography>
+									</ListItem>
+								</List>
+							) : (
+								<></>
+							)}
 						</Box>
 					</Box>
 				);
@@ -112,6 +144,7 @@ export const MultiSelect: React.FC<any> = (props) => {
 			aria-errormessage={error}
 			aria-invalid={error !== ''}
 			aria-label={error}
+			isClearable={false}
 		/>
 	);
 };

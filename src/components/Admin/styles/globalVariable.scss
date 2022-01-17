@@ -24,8 +24,8 @@ $secondaryColor3: #dedfe0;
 /*Other Colors*/
 $whiteColor: #ffffff;
 $whiteColorLight1: rgba(255, 255, 255, 0.2);
-$whiteColorLight2: rgba(255, 255, 255, 0.5);
-$whiteColorLight3: rgba(255, 255, 255, 0.1);
+$whiteColorLight2: rgba(255, 255, 255, 0.1);
+$whiteColorLight3: rgba(255, 255, 255, 0.5);
 $otherColor1: #cb6228;
 $otherColor2: #0cbc74;
 $otherColor3: #416390;
@@ -48,6 +48,7 @@ $otherColor17Light2: rgba(161, 171, 185, 0.4);
 $otherColor17Light3: rgba(161, 171, 185, 0.3);
 $otherColor17Light4: rgba(161, 171, 185, 0.2);
 $otherColor18: #849ec1;
+$otherColor18Light1: rgba(132, 158, 193, 0.5);
 $otherColor19: #898888;
 $otherColor20: #ffdbdb;
 $otherColor21: #5e4343;
@@ -77,6 +78,7 @@ $lineHeight4: 18px;
 $lineHeight5: 16px;
 $lineHeight6: 12px;
 $lineHeight7: 10px;
+$lineHeight8: 36px;
 
 $fullWidth: 100%;
 
@@ -106,6 +108,12 @@ $fullWidth: 100%;
 	-webkit-box-align: center;
 	-ms-flex-align: center;
 	align-items: center;
+}
+
+@mixin justify-space-between {
+	-webkit-box-justify-content: space-between;
+	-ms-flex-justify-content: space-between;
+	justify-content: space-between;
 }
 
 @mixin transition($value) {

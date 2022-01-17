@@ -4,7 +4,6 @@ import {
 	Typography,
 	List,
 	ListItem,
-	Button,
 	Avatar,
 	FormControlLabel,
 	Checkbox,
@@ -15,12 +14,12 @@ import {
 	ListItemAvatar,
 	ListItemText,
 } from '@material-ui/core';
-import UserImage from '../../../images/my-user-bg.svg';
 import { useSnackbar } from 'notistack';
 import {
 	getRandomBackgroundColor,
 	getRandomColor,
 	getTeamFilterQueryString,
+	getTooltipLicense,
 	getUserDetails,
 	getUserName,
 } from '../../../config/utils';
@@ -28,7 +27,7 @@ import '../../Admin/styles/users.scss';
 import _ from 'lodash';
 import { useTranslation } from 'react-i18next';
 import { checkPermission } from '../../../config/rolePermission';
-import { editUsers } from '../AdminConstant';
+import { deleteUsers, editUsers } from '../AdminConstant';
 import { NoAdminRecords } from '../CommonComponent/NoAdminRecords';
 import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../svg/formElementIcons';
 import { OKRButton } from '../../Common/OKRButton';
@@ -39,23 +38,23 @@ import {
 	SortingIcon,
 	EditIcon,
 	BottomArrowIcon,
-	ManageUserIcon,
+	DeleteIcon,
+	EditUserIcon,
+	// ManageUserIcon,
 } from '../svg/CommonSvgIcon';
 import { UserTeamSearchFilter } from './UserTeamsSearchFilter';
 import AlertDialog from '../../Common/Dialog';
-import CloneRoleComponent from '../CommonComponent/CloneRoleDialog';
 import { DialogComponent } from '../CommonComponent/DialogComponent';
 import { Enums } from '../../../config/enums';
 import { PopperMenu } from '../CommonComponent/PopperMenu';
-import { deleteRole, editExistingRole } from './../AdminConstant';
-import { DeleteIcon } from '../../../config/svg/CommonSvg';
+
 import { BulkUserEdit } from './BulkUserEdit';
 
 export const User: React.FC<any> = (props) => {
-	const { licenseDetails, tabSelected, addUserClick } = props;
+	const { licenseDetails, tabSelected, addUserClick, getPermissionResult } = props;
 	const loginUser = getUserDetails();
 
-	const initialUserDetail = { employeeId: 0, year: 0, cycle: 0 };
+	const initialUserDetail = { employeeId: 0, currentCycleYear: 0, currentCycleId: 0 };
 	const [isApiCalled, setIsApiCalled] = useState(false);
 	const [userList, setUserList] = useState([]);
 	const [checkedUser, setCheckedUser] = useState<any>([]);
@@ -68,16 +67,18 @@ export const User: React.FC<any> = (props) => {
 	const [openDeleteDialog, setOpenDeleteDialog] = useState<boolean>(false);
 	const [selectedUser, setSelectedUser] = useState<any>({});
 	const [anchorEl, setAnchorEl] = useState(null);
-	const [open, setOpen] = useState<boolean>(false);
+	const [open, setOpen] = useState<any>({});
+	const [selectedTeams, setSelectedTeams] = useState<any>([]);
 
 	const handleClose = () => {
 		setAnchorEl(null);
-		setOpen(false);
+		setOpen({});
 	};
 
-	const handleKebabClick = (event: any) => {
+	const handleKebabClick = (event: any, user: any) => {
 		setAnchorEl(anchorEl ? null : event.currentTarget);
-		setOpen(true);
+		let key = `user${user.employeeId}`;
+		setOpen({ [key]: true });
 	};
 
 	useEffect(() => {
@@ -91,8 +92,8 @@ export const User: React.FC<any> = (props) => {
 		if (props.listUsersSuccess) {
 			setUserList(props.listUsersResult.records);
 			setIsApiCalled(false);
-			setCheckedAll(false);
-			setCheckedUser([]);
+			//setCheckedAll(false);
+			//setCheckedUser([]);
 		}
 	}, [props.listUsersSuccess]);
 
@@ -183,7 +184,15 @@ export const User: React.FC<any> = (props) => {
 			setCheckedUser(newList.concat(checkedUser) || []);
 		} else {
 			setCheckedAll(false);
-			setCheckedUser([]);
+
+			const filterUnselected = checkedUser.filter((chkUser: any) => {
+				if (typeof userList.find((item: any) => item.employeeId === chkUser.employeeId) === 'undefined') {
+					return true;
+				} else {
+					return false;
+				}
+			});
+			setCheckedUser(filterUnselected);
 		}
 	};
 
@@ -194,8 +203,8 @@ export const User: React.FC<any> = (props) => {
 				let data = [
 					{
 						employeeId: userDetail.employeeId,
-						year: userDetail.year,
-						cycle: userDetail.cycle,
+						year: userDetail.currentCycleYear,
+						cycle: userDetail.currentCycleId,
 					},
 				];
 				const response = await props.unlockUsers(data);
@@ -203,7 +212,13 @@ export const User: React.FC<any> = (props) => {
 					enqueueSnackbar('User unlocked successfully', { variant: 'success', autoHideDuration: 3000 });
 					setCheckedAll(false);
 					setCheckedUser([]);
-					//fetchUsers(searchTextArray, 1, pageSize);
+					fetchUsers({
+						listingPageIndex: pageIndex,
+						lisingPageSize: pageSize,
+						sortingColumn: '',
+						sortOrder: '',
+						teamToFilter: [],
+					});
 				} else if (response.data.status === 400) {
 					const responseAPI = response.data.messageList;
 					const keys = Object.keys(responseAPI);
@@ -224,6 +239,7 @@ export const User: React.FC<any> = (props) => {
 		let newSortOrder = 'desc';
 		if (team) {
 			newSortOrder = team;
+			setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
 		} else {
 			if (column === sortingColumn) {
 				setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
@@ -240,7 +256,6 @@ export const User: React.FC<any> = (props) => {
 			sortOrder: newSortOrder,
 			teamToFilter: [],
 		});
-		//setUserList(list);
 		setSortingColumn(column);
 	};
 	/*========= Sorting End ============*/
@@ -248,6 +263,7 @@ export const User: React.FC<any> = (props) => {
 	/***** ==========  Pagination =========== *****/
 	const [pageIndex, setPageIndex] = useState(1);
 	const [pageSize, setPageSize] = useState(10);
+
 	const handleChangePage = (event: any, newPage: number) => {
 		setCheckedAll(false);
 		newPage = newPage + 1;
@@ -257,9 +273,10 @@ export const User: React.FC<any> = (props) => {
 			lisingPageSize: pageSize,
 			sortingColumn: '',
 			sortOrder: '',
-			teamToFilter: [],
+			teamToFilter: selectedTeams,
 		});
 	};
+
 	const handleChangeRowsPerPage = async (event: any) => {
 		setCheckedAll(false);
 		let pSize = event.target.value;
@@ -293,22 +310,6 @@ export const User: React.FC<any> = (props) => {
 	};
 	/***** ==========  Searching End =========== *****/
 
-	/***** ==========  LicenseDetails =========== *****/
-	const getTooltipLicense = (availableLicense: any, bufferLicense: any) => {
-		let titleText = '';
-		if (availableLicense === 0 && bufferLicense === 0) {
-			titleText = `${t('upgradeBufferLicenses')}`;
-		} else if (availableLicense === 0) {
-			titleText = `${t('exceptBufferLicenses')}`;
-		} else if (availableLicense > 5) {
-			titleText = `${t('moreThenFiveLicenses', { availableLicense: availableLicense })}`;
-		} else {
-			titleText = `${t('lessThenFiveLicenses', { availableLicense: availableLicense })}`;
-		}
-		return titleText;
-	};
-	/***** ==========  LicenseDetails End =========== *****/
-
 	const getTitle = (txt: string) => {
 		return t(txt);
 	};
@@ -335,6 +336,7 @@ export const User: React.FC<any> = (props) => {
 				teamToFilter: [],
 			});
 			setSelectedUser({});
+			props.getLicenseDetails();
 		} else {
 			const responseAPI = response.data.messageList;
 			const keys = Object.keys(responseAPI);
@@ -344,6 +346,16 @@ export const User: React.FC<any> = (props) => {
 		}
 	};
 
+	const getSelectedUserLength = () => {
+		const selectedUserCount = userList.filter((chkUser: any) => {
+			if (typeof checkedUser.find((item: any) => item.employeeId === chkUser.employeeId) === 'undefined') {
+				return false;
+			} else {
+				return true;
+			}
+		});
+		return selectedUserCount.length;
+	};
 
 	return (
 		<Box className='admin-tabpanel-inner'>
@@ -351,28 +363,30 @@ export const User: React.FC<any> = (props) => {
 				<Box className='admin-tabpanel-head-left'>
 					<Typography variant='h2'>{t('managePeopleLable')}</Typography>
 					{licenseDetails && licenseDetails.availableLicense && (
-						<Box className='user-licenses-details'>
-							<Typography variant='subtitle2'>{t('seatsLabel')}</Typography>
-							<Tooltip
-								classes={{
-									popper:
-										licenseDetails.availableLicense === 0 ||
-										(licenseDetails.availableLicense === 0 && licenseDetails.bufferLicense === 0)
-											? 'tooltip-admin-layout3'
-											: 'tooltip-admin-layout2',
-								}}
-								title={`${getTooltipLicense(licenseDetails.availableLicense, licenseDetails.bufferLicense)}`}
-								arrow
-							>
+						<Tooltip
+							classes={{
+								popper:
+									licenseDetails.availableLicense === 0 ||
+									(licenseDetails.availableLicense === 0 && licenseDetails.bufferLicense === 0)
+										? 'tooltip-admin-layout3'
+										: 'tooltip-admin-layout2',
+							}}
+							title={`${getTooltipLicense(licenseDetails.availableLicense, licenseDetails.bufferLicense, t)}`}
+							arrow
+						>
+							<Box className='user-licenses-details'>
+								<Typography variant='subtitle2'>{t('seatsLabel')}</Typography>
+
 								<Typography
 									variant='subtitle2'
 									className={licenseDetails.availableLicense > 5 ? 'green-color' : 'red-color'}
 								>
 									{licenseDetails.availableLicense}
 								</Typography>
-							</Tooltip>
-							<Typography variant='subtitle2'>{`${t('ofLabel')} ${licenseDetails.purchaseLicense}`}</Typography>
-						</Box>
+
+								<Typography variant='subtitle2'>{`${t('ofLabel')} ${licenseDetails.purchaseLicense}`}</Typography>
+							</Box>
+						</Tooltip>
 					)}
 				</Box>
 				{checkedUser && checkedUser.length > 0 && <BulkUserEdit {...props} checkedUser={checkedUser} />}
@@ -389,7 +403,12 @@ export const User: React.FC<any> = (props) => {
 										icon={<BorderCheckboxIcon />}
 										checkedIcon={<CheckedIcon />}
 										indeterminateIcon={<UnCheckedIcon />}
-										indeterminate={checkedUser && checkedUser.length > 0}
+										indeterminate={
+											checkedUser &&
+											checkedUser.length > 0 &&
+											getSelectedUserLength() > 0 &&
+											userList.length > getSelectedUserLength()
+										}
 									/>
 								}
 								label=''
@@ -445,12 +464,15 @@ export const User: React.FC<any> = (props) => {
 							>
 								<span className='sortable-label'>
 									<span className='txt-wrap'>{t('teamLabel')}</span>
-									<UserTeamSearchFilter 
-										fetchUsers={fetchUsers} 
-										sortUserList={sortUserList} 
-										{...props} 
+									<UserTeamSearchFilter
+										fetchUsers={fetchUsers}
+										sortUserList={sortUserList}
+										{...props}
 										pageSize={pageSize}
-										sortingColumn='team'
+										sortingColumn={sortingColumn}
+										setSortingColumn={setSortingColumn}
+										setSortOrder={setSortOrder}
+										setSelectedTeams={setSelectedTeams}
 									/>
 								</span>
 							</Typography>
@@ -567,26 +589,31 @@ export const User: React.FC<any> = (props) => {
 													icon={<EditIcon />}
 												/>
 											)} */}
-											<OKRButton className='user-menu-btn' handleClick={handleKebabClick} icon={<KababIcon />} />
 											<PopperMenu
+												className={'user-menu-btn'}
 												anchorEl={anchorEl}
-												open={open}
+												open={open[`user${user.employeeId}`]}
 												handleClose={handleClose}
+												includeKebabMenu={true}
 												{...props}
 												children={
 													<>
 														<ListItem>
 															<ListItemAvatar>
-																<ManageUserIcon />
+																<EditUserIcon />
 															</ListItemAvatar>
 															<ListItemText primary={t('managePermissionsLabel')} />
 														</ListItem>
-														<ListItem onClick={(e) => handleDeleteUser(e, user)}>
-															<ListItemAvatar>
-																<DeleteIcon />
-															</ListItemAvatar>
-															<ListItemText primary={t('delete')} />
-														</ListItem>
+														{checkPermission(getPermissionResult?.employeePermissions, deleteUsers) ? (
+															<ListItem onClick={(e) => handleDeleteUser(e, user)}>
+																<ListItemAvatar>
+																	<DeleteIcon />
+																</ListItemAvatar>
+																<ListItemText primary={t('delete')} />
+															</ListItem>
+														) : (
+															<></>
+														)}
 													</>
 												}
 											></PopperMenu>

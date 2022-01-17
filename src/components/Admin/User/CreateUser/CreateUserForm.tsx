@@ -1,4 +1,4 @@
-import { Box, TextField, Typography, MenuItem, Select, FormLabel } from '@material-ui/core';
+import { Box, TextField, Typography, MenuItem, Select, FormLabel, Tooltip } from '@material-ui/core';
 import { Autocomplete } from '@material-ui/lab';
 import React, { Fragment, useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -17,6 +17,9 @@ import { getLocalStorageItem } from '../../../../services/StorageService';
 import { MultiSelect } from '../../CommonComponent/MultiSelect';
 import { userDataFields } from '../UsersHelper';
 import { NoSearchRecord } from '../../CommonComponent/NoSearchRecord';
+import { getTooltipLicense } from '../../../../config/utils';
+import { InformationMessage } from '../../CommonComponent/InformationMessage';
+import { Enums } from '../../../../config/enums';
 
 export const CreateUserForm: React.FC<any> = (props) => {
 	const {
@@ -32,6 +35,8 @@ export const CreateUserForm: React.FC<any> = (props) => {
 		formError,
 		setFormError,
 		setFormEdited,
+		licenseDetails,
+		getLicenseDetails,
 	} = props;
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
 	const regex = /(<([^>]+)>)/gi;
@@ -43,6 +48,11 @@ export const CreateUserForm: React.FC<any> = (props) => {
 		team: false,
 	});
 	const { t } = useTranslation();
+	useEffect(() => {
+		if (!licenseDetails || Object.keys(licenseDetails).length === 0) {
+			getLicenseDetails();
+		}
+	}, [licenseDetails]);
 	useEffect(() => {
 		if (!rolesDataResult || rolesDataResult.length === 0) {
 			getActiveRoles();
@@ -60,6 +70,9 @@ export const CreateUserForm: React.FC<any> = (props) => {
 							...orgData,
 							label: orgData.organisationName,
 							value: orgData.organisationId,
+							imagePath: orgData.orgLogo,
+							secondaryText: orgData.organisationHead,
+							count: orgData.employeeCount,
 						};
 					})
 				);
@@ -102,7 +115,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 		if (value.length >= 3) {
 			const resp = await searchEmployee(value, 1, 6, 1);
 			let list = resp.data.entityList;
-			list = list && list.filter((item: any) => item.employeeId !== userDetail.employeeId);
+			//list = list && list.filter((item: any) => item.employeeId !== userDetail.employeeId);
 			if (list && list.length > 0) {
 				setReportingToOptions(
 					list.map((userData: any) => {
@@ -110,6 +123,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 							...userData,
 							label: userData.firstName + ' ' + userData.lastName,
 							value: userData.employeeId,
+							secondaryText: userData.designation,
 						};
 					})
 				);
@@ -131,6 +145,21 @@ export const CreateUserForm: React.FC<any> = (props) => {
 
 	return (
 		<Fragment>
+			{licenseDetails && licenseDetails.availableLicense <= Enums.LICENSE_THRESHOLD ? (
+				<InformationMessage
+					messageText={t('lessThenFiveSeatsAvailable', { availableLicense: licenseDetails.availableLicense })}
+					title={`${getTooltipLicense(licenseDetails.availableLicense, licenseDetails.bufferLicense, t)}`}
+					icon={false}
+					toolTipClassName={
+						licenseDetails.availableLicense === 0 ||
+						(licenseDetails.availableLicense === 0 && licenseDetails.bufferLicense === 0)
+							? 'tooltip-admin-layout3'
+							: 'tooltip-admin-layout2'
+					}
+				/>
+			) : (
+				<></>
+			)}
 			<form className='drawer-form-fields' noValidate autoComplete='off'>
 				<>
 					<Box className='drawer-form-fields-group'>
@@ -349,7 +378,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									isSingleSelection={true}
 									performSearch={() => {}}
 									closeMenuOnSelect={true}
-									labelTemplate={'avatarLabel'}
+									labelTemplate={'teamAvatarLabel'}
 									selectClassName={'select-search-dropdown select-search-team-dropdown'}
 									selectClassNamePrefix={'react-select'}
 									error={(formError[userDataFields.teamId] && formError[userDataFields.teamId]) || ''}
@@ -387,8 +416,10 @@ export const CreateUserForm: React.FC<any> = (props) => {
 								{rolesDataResult.map((roleData: any) => {
 									return (
 										<MenuItem value={roleData.roleId}>
-											<Typography variant='h4'>{roleData.roleName}</Typography>
-											<Typography variant='body2'>{roleData.roleDescription.replace(regex, '')}</Typography>
+											<Box className='role-info'>
+												<Typography variant='h4'>{roleData.roleName}</Typography>
+												<Typography variant='body2'>{roleData.roleDescription.replace(regex, '')}</Typography>
+											</Box>
 										</MenuItem>
 									);
 								})}
