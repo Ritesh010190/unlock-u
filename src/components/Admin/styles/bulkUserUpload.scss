@@ -1,0 +1,142 @@
+@import '../../Admin/styles/globalVariable.scss';
+/* Bulk user Upload  CSS*/
+.bulk-user-content {
+	padding: 0 60px;
+	.upload-head {
+		@include flex;
+		justify-content: space-between;
+		align-items: center;
+	}
+	.info-content {
+		.red {
+			color: $otherColor11;
+			margin-left: -0.2em;
+			opacity: 0.7;
+		}
+	}
+	.upload-file {
+		margin: 0.5em 0;
+		background-image: url('../../../images/mask-group-upload.svg'), url('../../../images/base-rectangle-upload-img.svg');
+		background-repeat: no-repeat;
+		justify-content: center;
+		align-items: center;
+		background-size: cover;
+		border: 1px solid $otherColor17;
+		@include border-radius(10px);
+		@include flex;
+
+		&-inner {
+			text-align: center;
+			.upload-img {
+				@include flex;
+				margin: auto;
+				padding-top: 7em;
+				padding-bottom: 0.875em;
+			}
+
+			h4 {
+				padding-bottom: 2.938em;
+
+				a {
+					color: $primaryColor1;
+					text-decoration: none;
+				}
+			}
+		}
+	}
+	.download-link {
+		em {
+			font-style: italic;
+		}
+
+		a {
+			margin-left: 0.3em;
+			color: $primaryColor1;
+			text-decoration: underline;
+		}
+	}
+	.error-log-link {
+		@include flex;
+		justify-content: flex-end;
+		.error-log-btn {
+			color: $otherColor11;
+			background: none;
+			border: none;
+			text-decoration: underline;
+			padding: 0;
+		}
+	}
+	.note-content {
+		margin-top: 1em;
+		font-size: $fontSize5;
+		font-style: italic;
+		color: rgba(98, 98, 98, 0.8);
+
+		.bold {
+			font-weight: 500;
+		}
+	}
+}
+.uploading-bar {
+	.bar {
+		background-color: $otherColor17;
+		width: 100%;
+		height: 4.5em;
+		position: relative;
+		margin: 0.625em 0;
+		@include border-radius(5px);
+
+		.inner-bar {
+			padding: 1.3em;
+			position: absolute;
+			height: 4.5em;
+			width: 100%;
+			justify-content: space-between;
+			border: 1px solid $otherColor8;
+			@include border-radius(5px);
+			@include flex;
+			p {
+				color: $whiteColor;
+				padding: 0.2em;
+				z-index: 99;
+			}
+			.delete-icon {
+				padding: 0;
+				min-width: auto;
+				z-index: 99;
+				font-size: $fontSize3;
+				width: 2.15em;
+				height: 2.15em;
+				@include border-radius(100%);
+				svg {
+					path {
+						fill: $whiteColor;
+					}
+				}
+			}
+		}
+		.success {
+			background-color: #3dd37a;
+			position: absolute;
+			width: 100%;
+			height: 4.5em;
+			z-index: 99;
+			@include border-radius(5px);
+		}
+		.uploading {
+			background-color: #3ea2e5;
+			position: absolute;
+			width: 89%;
+			height: 4.5em;
+			z-index: 99;
+			@include border-radius(5px 0 0 5px);
+
+			p {
+				color: $whiteColor;
+				position: absolute;
+				right: 0.5em;
+				bottom: 0.3em;
+			}
+		}
+	}
+}
