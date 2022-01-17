@@ -44,11 +44,9 @@ import {
 } from '../svg/CommonSvgIcon';
 import { UserTeamSearchFilter } from './UserTeamsSearchFilter';
 import AlertDialog from '../../Common/Dialog';
-import CloneRoleComponent from '../CommonComponent/CloneRoleDialog';
 import { DialogComponent } from '../CommonComponent/DialogComponent';
 import { Enums } from '../../../config/enums';
 import { PopperMenu } from '../CommonComponent/PopperMenu';
-import { deleteRole, editExistingRole } from './../AdminConstant';
 
 import { BulkUserEdit } from './BulkUserEdit';
 
