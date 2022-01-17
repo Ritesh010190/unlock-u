@@ -146,6 +146,7 @@ export const CreateUser: React.FC<any> = (props) => {
 				handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
 				showAddAnother={!isEditForm}
 				addAnother={addAnother}
+				addAnotherTooltipText={t('addAnotherTooltipText')}
 				handleAddAnother={() => {
 					setAddAnother(!addAnother);
 				}}
