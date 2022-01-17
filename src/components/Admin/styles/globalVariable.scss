@@ -48,6 +48,7 @@ $otherColor17Light2: rgba(161, 171, 185, 0.4);
 $otherColor17Light3: rgba(161, 171, 185, 0.3);
 $otherColor17Light4: rgba(161, 171, 185, 0.2);
 $otherColor18: #849ec1;
+$otherColor18Light1: rgba(132, 158, 193, 0.5);
 $otherColor19: #898888;
 $otherColor20: #ffdbdb;
 $otherColor21: #5e4343;
@@ -107,6 +108,12 @@ $fullWidth: 100%;
 	-webkit-box-align: center;
 	-ms-flex-align: center;
 	align-items: center;
+}
+
+@mixin justify-space-between {
+	-webkit-box-justify-content: space-between;
+	-ms-flex-justify-content: space-between;
+	justify-content: space-between;
 }
 
 @mixin transition($value) {
