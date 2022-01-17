@@ -115,7 +115,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 		if (value.length >= 3) {
 			const resp = await searchEmployee(value, 1, 6, 1);
 			let list = resp.data.entityList;
-			list = list && list.filter((item: any) => item.employeeId !== userDetail.employeeId);
+			//list = list && list.filter((item: any) => item.employeeId !== userDetail.employeeId);
 			if (list && list.length > 0) {
 				setReportingToOptions(
 					list.map((userData: any) => {
