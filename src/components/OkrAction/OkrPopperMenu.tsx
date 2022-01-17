@@ -475,7 +475,6 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 	const scaleStyle = {
 		transform: `scale(${scaleValue})`,
 	};
-	console.log('getPermissionResult?.employeePermissions', getPermissionResult?.employeePermissions);
 	return (
 		<Fragment key={props.key}>
 			{alignmentMap && okr.isMyOkr && okr.employeeId && userDetail.employeeId === okr.employeeId ? (
