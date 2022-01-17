@@ -185,7 +185,8 @@
 			font-weight: normal;
 		}
 		.react-select__indicators {
-			.react-select__indicator-separator {
+			.react-select__indicator-separator,
+			.react-select__clear-indicator {
 				display: none;
 			}
 			.react-select__dropdown-indicator {
