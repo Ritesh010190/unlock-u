@@ -225,7 +225,7 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 		if (response.data.status === 200) {
 			const rolesListData = rolesList.filter((item: any) => item.roleId !== selectedRole.roleId);
 			setRolesList(rolesListData);
-			showApiMsgs(t('roleUpdatedMsg'), 'success');
+			showApiMsgs(t('roleDeletedMsg'), 'success');
 			setSelectedRole({});
 		} else if (response.data.status === 400) {
 			const responseAPI = response.data.messageList;
