@@ -3,7 +3,6 @@ import {
 	Avatar,
 	Box,
 	Checkbox,
-	Chip,
 	ClickAwayListener,
 	Grow,
 	List,
@@ -32,7 +31,7 @@ import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../../
 import { useTranslation } from 'react-i18next';
 
 export const UserTeamSearchFilter: React.FC<any> = (props) => {
-	const { allOrganisations, sortUserList, setSortingColumn, sortingColumn, setSortOrder } = props;
+	const { allOrganisations, sortUserList, sortingColumn, setSortOrder, setSelectedTeams, setSortingColumn } = props;
 	const [openFilter, setOpenFilter] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const [organisations, setOrganisations] = useState<any>([]);
@@ -41,17 +40,18 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 	const [teamError, setTeamError] = useState<any>('');
 	const [selectAllOrganisation, setSelectAllOrganisation] = useState<any>(true);
 	const { t } = useTranslation();
+	const [selectedOrganisation, setSelectedOrganisation] = useState<any>([]);
 
 	const handleToggleFilter = (event: any) => {
 		event.stopPropagation();
 		setAnchorEl(event.currentTarget);
 		setOpenFilter((prev) => !prev);
-		// setSortingColumn('team')
 	};
 
 	useEffect(() => {
 		if (sortingColumn !== 'team') {
 			updateOrganisation();
+			setSelectedTeams([]);
 		}
 	}, [sortingColumn]);
 
@@ -76,13 +76,12 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 		let addCheck = allOrganisations.map((item: any) => {
 			return {
 				...item,
-				isChecked: true,
+				isChecked: false,
 			};
 		});
 
 		setOrganisations(addCheck);
 		setOrganisationsCopy(JSON.parse(JSON.stringify(addCheck)));
-		setSelectAllOrganisation(true);
 	}
 
 	const getOrganisations = () => {
@@ -103,8 +102,6 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 			return item;
 		});
 
-		/** get checked length */
-
 		//Update copy object
 		let copyArr = organisationsCopy.map((item: any) => {
 			if (item.organisationId === organisationId) {
@@ -115,51 +112,13 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 			}
 			return item;
 		});
-		let getCheckedOrgs = _.filter(copyArr, ['isChecked', false]);
+		let getCheckedOrgs = _.filter(copyArr, ['isChecked', true]);
 		if (getCheckedOrgs.length) {
-			setSelectAllOrganisation(null);
+			setSelectedOrganisation(getCheckedOrgs);
 		}
-		setOrganisations(filterOrganisationById);
+		let sortByChecked = _.orderBy(filterOrganisationById, 'isChecked', ['desc']);
+		setOrganisations(sortByChecked);
 		setOrganisationsCopy(copyArr);
-		setTeamError('');
-	};
-
-	/**
-	 * Handle Team sorting
-	 * @param e HTML Event
-	 * @param sortType String
-	 */
-	const handleTeamSorting = (e: React.MouseEvent, sortType: string) => {
-		e.preventDefault();
-	};
-
-	/**
-	 * Handle select all and deselect all
-	 * e HTML event
-	 * selectType string
-	 */
-	const selectOrganisations = (event: any, selectType: string) => {
-		event.preventDefault();
-		let org = [...organisationsCopy];
-		let newOrgs = [];
-		setSearchTeamText('');
-		if (selectType === 'select') {
-			newOrgs = org.map((item: any) => {
-				return {
-					...item,
-					isChecked: true,
-				};
-			});
-		} else if (selectType === 'deselect') {
-			newOrgs = org.map((item: any) => {
-				return {
-					...item,
-					isChecked: false,
-				};
-			});
-		}
-		setOrganisations(newOrgs);
-		setOrganisationsCopy(newOrgs);
 		setTeamError('');
 	};
 
@@ -169,7 +128,7 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 	 */
 	const searchUserByOrganisation = (event?: React.MouseEvent) => {
 		let org = [...organisationsCopy];
-		let setOrder = _.orderBy(org, 'isChecked', 'desc');
+		let setOrder = _.orderBy(org, 'isChecked', ['desc']);
 		let getFilterList = _.filter(org, 'isChecked');
 		setSearchTeamText('');
 		if (getFilterList.length > 0) {
@@ -178,17 +137,43 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 			props.fetchUsers({
 				listingPageIndex: 1,
 				lisingPageSize: props.pageSize,
-				sortingColumn: 'teams',
+				sortingColumn: 'team',
 				sortOrder: '',
 				teamToFilter: getAllSelectedIds,
 			});
+			setSelectedTeams(getAllSelectedIds);
 		} else {
 			setTeamError(t('selectOrg'));
 		}
 	};
 
+	const sortTeams = (e: any, team: any, sortType: string) => {
+		let org = [...organisationsCopy];
+		let setOrder = _.orderBy(org, 'isChecked', ['desc']);
+		let getFilterList = _.filter(org, 'isChecked');
+		setSearchTeamText('');
+
+		let getAllSelectedIds = _.map(getFilterList, 'organisationId');
+		setOrganisations(setOrder);
+		setSortingColumn('team');
+		setSortOrder(sortType);
+		props.fetchUsers({
+			listingPageIndex: 1,
+			lisingPageSize: props.pageSize,
+			sortingColumn: 'team',
+			sortOrder: sortType,
+			teamToFilter: getAllSelectedIds || [],
+		});
+	}
+
 	const handleOrganisationSearch = (event: React.ChangeEvent<HTMLInputElement>) => {
 		const { value } = event.target;
+		if (value === '') {
+			let sortByChecked = _.sortBy(organisationsCopy, 'isChecked', 'asc');
+			setOrganisations(sortByChecked);
+			setSearchTeamText(value);
+			return;
+		}
 		setSearchTeamText(value);
 		let org = [...organisationsCopy];
 		let filteredOrganisation = org.filter((item: any) => {
@@ -197,39 +182,19 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 			}
 		});
 		setOrganisations(filteredOrganisation);
-		let getCheckedOrgs = _.filter(organisationsCopy, ['isChecked', false]);
-
-		if (getCheckedOrgs.length && getCheckedOrgs.length !== organisationsCopy.length) {
-			setSelectAllOrganisation(null);
-		} else if (getCheckedOrgs.length === organisationsCopy.length) {
-			setSelectAllOrganisation(false);
-		} else {
-			setSelectAllOrganisation(true);
-		}
 	};
 
 	const handleSelectAllOrg = (event: any) => {
-		const { checked } = event.target;
-		setSelectAllOrganisation(checked);
 		let org = [...organisationsCopy];
-
 		let newOrgs = [];
+		newOrgs = organisationsCopy.map((item: any) => {
+			return {
+				...item,
+				isChecked: false,
+			};
+		});
+		setSelectedOrganisation([]);
 		setSearchTeamText('');
-		if (checked) {
-			newOrgs = org.map((item: any) => {
-				return {
-					...item,
-					isChecked: true,
-				};
-			});
-		} else {
-			newOrgs = org.map((item: any) => {
-				return {
-					...item,
-					isChecked: false,
-				};
-			});
-		}
 		setOrganisations(newOrgs);
 		setOrganisationsCopy(newOrgs);
 	}
@@ -251,7 +216,8 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 								<Box className='sorting-options'>
 									<List disablePadding>
 										<ListItem onClick={(e) => {
-											sortUserList(e, 'team', 'asc')
+											// sortUserList(e, 'team', 'asc')
+											sortTeams(e, 'team', 'asc')
 											setSortOrder('asc')
 										}}>
 											<ListItemIcon>
@@ -262,7 +228,8 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 											</ListItemText>
 										</ListItem>
 										<ListItem onClick={(e) => {
-											sortUserList(e, 'team', 'desc')
+											sortTeams(e, 'team', 'desc')
+											// sortUserList(e, 'team', 'desc')
 											setSortOrder('desc')
 										}}>
 											<ListItemIcon>
@@ -294,15 +261,17 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 								{organisations && organisations.length > 0 && (
 									<Box className='team-list-actions'>
 										<Box display='flex' alignItems='center'>
-											<Checkbox
+											{/* <Checkbox
 												onChange={(e) => handleSelectAllOrg(e)}
 												checked={selectAllOrganisation}
 												icon={<BorderCheckboxIcon />}
 												checkedIcon={<CheckedIcon />}
 												indeterminateIcon={<UnCheckedIcon />}
 												indeterminate={selectAllOrganisation === null}
-											/>
-											<Typography variant='subtitle2'>{t('selectAllLabel')}</Typography>
+											/> */}
+											{selectedOrganisation.length > 0 &&
+												<Typography variant='subtitle2' onClick={(e) => handleSelectAllOrg(e)}>{t('clearSelectedItems')}</Typography>
+											}
 										</Box>
 										<OKRButton
 											className='search-btn-dummy'
@@ -320,7 +289,7 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 													<ListItemIcon>
 														<Checkbox
 															onChange={(e) => handleOrganisationCheck(e, organisation.organisationId)}
-															checked={organisation.isChecked}
+															checked={organisation.isChecked || false}
 															icon={<BorderCheckboxIcon />}
 															checkedIcon={<CheckedIcon />}
 														/>
@@ -361,8 +330,6 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 										<Typography>{teamError}</Typography>
 									</List>
 								</Box>
-								{/* <OKRButton handleClick={(e) => selectOrganisations(e, 'select')} text={t('selectAllLabel')} />
-								<OKRButton handleClick={(e) => selectOrganisations(e, 'deselect')} text={t('DeselectAllLabel')} /> */}
 							</Paper>
 						</ClickAwayListener>
 					</Grow>

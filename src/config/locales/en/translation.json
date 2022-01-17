@@ -949,5 +949,6 @@
 	"sortZtoALabel": "Sort Z to A",
 	"selectAllLabel" : "Select All",
 	"DeselectAllLabel" : "Deselect All",
-	"lessThenFiveSeatsAvailable":"{{availableLicense}} Seat(s) available"
+	"lessThenFiveSeatsAvailable":"{{availableLicense}} Seat(s) available",
+	"clearSelectedItems": "Clear selected items"
 }

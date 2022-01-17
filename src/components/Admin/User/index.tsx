@@ -70,6 +70,7 @@ export const User: React.FC<any> = (props) => {
 	const [selectedUser, setSelectedUser] = useState<any>({});
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<any>({});
+	const [selectedTeams, setSelectedTeams] = useState<any>([]);
 
 	const handleClose = () => {
 		setAnchorEl(null);
@@ -264,6 +265,7 @@ export const User: React.FC<any> = (props) => {
 	/***** ==========  Pagination =========== *****/
 	const [pageIndex, setPageIndex] = useState(1);
 	const [pageSize, setPageSize] = useState(10);
+	
 	const handleChangePage = (event: any, newPage: number) => {
 		setCheckedAll(false);
 		newPage = newPage + 1;
@@ -273,9 +275,10 @@ export const User: React.FC<any> = (props) => {
 			lisingPageSize: pageSize,
 			sortingColumn: '',
 			sortOrder: '',
-			teamToFilter: [],
+			teamToFilter: selectedTeams,
 		});
 	};
+	
 	const handleChangeRowsPerPage = async (event: any) => {
 		setCheckedAll(false);
 		let pSize = event.target.value;
@@ -470,6 +473,7 @@ export const User: React.FC<any> = (props) => {
 										sortingColumn={sortingColumn}
 										setSortingColumn={setSortingColumn}
 										setSortOrder={setSortOrder}
+										setSelectedTeams={setSelectedTeams}
 									/>
 								</span>
 							</Typography>
