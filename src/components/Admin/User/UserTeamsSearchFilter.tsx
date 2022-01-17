@@ -29,6 +29,7 @@ import { BorderCheckboxIcon, CheckedIcon } from '../svg/formElementIcons';
 import _ from 'lodash';
 import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../../config/utils';
 import { useTranslation } from 'react-i18next';
+import { Enums } from '../../../config/enums';
 
 export const UserTeamSearchFilter: React.FC<any> = (props) => {
 	const { allOrganisations, sortingColumn, setSortOrder, setSelectedTeams, setSortingColumn } = props;
@@ -140,7 +141,7 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 			props.fetchUsers({
 				listingPageIndex: 1,
 				lisingPageSize: props.pageSize,
-				sortingColumn: 'team',
+				sortingColumn: Enums.USER_TEAM_SORTING,
 				sortOrder: '',
 				teamToFilter: getAllSelectedIds,
 			});
@@ -164,7 +165,7 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 		props.fetchUsers({
 			listingPageIndex: 1,
 			lisingPageSize: props.pageSize,
-			sortingColumn: 'team',
+			sortingColumn: Enums.USER_TEAM_SORTING,
 			sortOrder: sortType,
 			teamToFilter: getAllSelectedIds || [],
 		});
