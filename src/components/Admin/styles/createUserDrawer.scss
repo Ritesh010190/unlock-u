@@ -47,7 +47,9 @@
 		li {
 			border-bottom: 1.4px solid $otherColor14;
 			padding: 0.8125em 4.0625em 0.8125em 1.25em;
-			display: block;
+			@include flex;
+			align-items: center;
+			min-height: 81px;
 			&:last-child {
 				border-bottom: 0px;
 			}
