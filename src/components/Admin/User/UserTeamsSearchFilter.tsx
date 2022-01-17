@@ -268,27 +268,28 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 										onChange={handleOrganisationSearch}
 									/>
 								</Box>
-								{organisations && organisations.length > 0 && (
+								{organisations && organisations.length > 0 && selectedOrganisation.length > 0 && (
 									<Box className='team-list-actions'>
 										<Box display='flex' alignItems='center'>
 											{/* <Checkbox
-												onChange={(e) => handleSelectAllOrg(e)}
-												checked={selectAllOrganisation}
-												icon={<BorderCheckboxIcon />}
-												checkedIcon={<CheckedIcon />}
-												indeterminateIcon={<UnCheckedIcon />}
-												indeterminate={selectAllOrganisation === null}
-											/> */}
-											{selectedOrganisation.length > 0 && (
-												<Typography variant='subtitle2' onClick={(e) => handleSelectAllOrg(e)}>
-													{t('clearSelectedItems')}
-												</Typography>
-											)}
+													onChange={(e) => handleSelectAllOrg(e)}
+													checked={selectAllOrganisation}
+													icon={<BorderCheckboxIcon />}
+													checkedIcon={<CheckedIcon />}
+													indeterminateIcon={<UnCheckedIcon />}
+													indeterminate={selectAllOrganisation === null}
+													/> */}
+
+											<OKRButton
+												className='cancle-btn'
+												text={t('clearSelectedItems')}
+												handleClick={(e) => handleSelectAllOrg(e)}
+											/>
 										</Box>
 										<OKRButton
 											className='search-btn-dummy'
 											handleClick={(e) => searchUserByOrganisation(e)}
-											text={t('searchPeople')}
+											text={'Apply'}
 										/>
 									</Box>
 								)}
