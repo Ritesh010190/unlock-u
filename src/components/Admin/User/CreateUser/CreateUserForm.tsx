@@ -72,6 +72,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 							value: orgData.organisationId,
 							imagePath: orgData.orgLogo,
 							secondaryText: orgData.organisationHead,
+							count: orgData.employeeCount,
 						};
 					})
 				);
@@ -377,7 +378,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									isSingleSelection={true}
 									performSearch={() => {}}
 									closeMenuOnSelect={true}
-									labelTemplate={'avatarLabel'}
+									labelTemplate={'teamAvatarLabel'}
 									selectClassName={'select-search-dropdown select-search-team-dropdown'}
 									selectClassNamePrefix={'react-select'}
 									error={(formError[userDataFields.teamId] && formError[userDataFields.teamId]) || ''}
@@ -415,8 +416,10 @@ export const CreateUserForm: React.FC<any> = (props) => {
 								{rolesDataResult.map((roleData: any) => {
 									return (
 										<MenuItem value={roleData.roleId}>
-											<Typography variant='h4'>{roleData.roleName}</Typography>
-											<Typography variant='body2'>{roleData.roleDescription.replace(regex, '')}</Typography>
+											<Box className='role-info'>
+												<Typography variant='h4'>{roleData.roleName}</Typography>
+												<Typography variant='body2'>{roleData.roleDescription.replace(regex, '')}</Typography>
+											</Box>
 										</MenuItem>
 									);
 								})}
