@@ -29,6 +29,7 @@ import { BorderCheckboxIcon, CheckedIcon } from '../svg/formElementIcons';
 import _ from 'lodash';
 import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../../config/utils';
 import { useTranslation } from 'react-i18next';
+import { Enums } from '../../../config/enums';
 
 export const UserTeamSearchFilter: React.FC<any> = (props) => {
 	const { allOrganisations, sortingColumn, setSortOrder, setSelectedTeams, setSortingColumn } = props;
@@ -114,10 +115,8 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 			}
 			return item;
 		});
-		let getCheckedOrgs = _.filter(copyArr, ['isChecked', true]);
-		if (getCheckedOrgs.length) {
-			setSelectedOrganisation(getCheckedOrgs);
-		}
+		let getCheckedOrgs = _.filter(filterOrganisationById, ['isChecked', true]);
+		setSelectedOrganisation(getCheckedOrgs);
 		let sortByChecked = _.orderBy(filterOrganisationById, 'isChecked', ['desc']);
 		setOrganisations(sortByChecked);
 		setOrganisationsCopy(copyArr);
@@ -140,12 +139,12 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 			props.fetchUsers({
 				listingPageIndex: 1,
 				lisingPageSize: props.pageSize,
-				sortingColumn: 'team',
+				sortingColumn: Enums.USER_TEAM_SORTING,
 				sortOrder: '',
 				teamToFilter: getAllSelectedIds,
 			});
 			setSelectedTeams(getAllSelectedIds);
-			handleToggleFilter();	
+			handleToggleFilter();
 		} else {
 			setTeamError(t('selectOrg'));
 		}
@@ -164,7 +163,7 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 		props.fetchUsers({
 			listingPageIndex: 1,
 			lisingPageSize: props.pageSize,
-			sortingColumn: 'team',
+			sortingColumn: Enums.USER_TEAM_SORTING,
 			sortOrder: sortType,
 			teamToFilter: getAllSelectedIds || [],
 		});
@@ -188,8 +187,7 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 		setOrganisations(filteredOrganisation);
 	};
 
-	const handleSelectAllOrg = (event: any) => {
-		let org = [...organisationsCopy];
+	const handleClearAllOrg = (event: any) => {
 		let newOrgs = [];
 		newOrgs = organisationsCopy.map((item: any) => {
 			return {
@@ -281,7 +279,7 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 											<OKRButton
 												className='cancle-btn'
 												text={t('clearSelectedItems')}
-												handleClick={(e) => handleSelectAllOrg(e)}
+												handleClick={(e) => handleClearAllOrg(e)}
 											/>
 										</Box>
 										<OKRButton
