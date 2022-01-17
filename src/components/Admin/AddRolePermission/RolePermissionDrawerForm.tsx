@@ -115,25 +115,25 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 							</Box>
 							<Box className='drawer-input-field'>
 								<Box className='role-status-field'>
-									<Tooltip
-										title={`${
-											roleData.isDefault
-												? t('defaultRoleMessage')
-												: isEditRole && assignedUser.length
-												? t('activeMemberMsg')
-												: assignedUser.length > 0
-												? t('msgStatus')
-												: ''
-										}`}
-										arrow
-										className='role-status-tooltip'
-									>
-										<Grid component='label' container alignItems='center' spacing={1}>
-											<Grid item>
-												<AddStatusIcon />
-												{t('statusLabel')}
-											</Grid>
-											<Grid item>
+									<Grid component='label' container alignItems='center' spacing={1}>
+										<Grid item>
+											<AddStatusIcon />
+											{t('statusLabel')}
+										</Grid>
+										<Grid item>
+											<Tooltip
+												title={`${
+													roleData.isDefault
+														? t('defaultRoleMessage')
+														: isEditRole && assignedUser.length
+														? t('activeMemberMsg')
+														: assignedUser.length > 0
+														? t('msgStatus')
+														: ''
+												}`}
+												arrow
+												className='role-status-tooltip'
+											>
 												<Box className={assignedUser.length > 0 ? 'disableStatus' : ''}>
 													<Switch
 														id='roleStatus'
@@ -144,9 +144,9 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 														inputProps={{ 'aria-label': 'controlled' }}
 													/>
 												</Box>
-											</Grid>
+											</Tooltip>
 										</Grid>
-									</Tooltip>
+									</Grid>
 								</Box>
 							</Box>
 							<Box className='drawer-input-field drawer-input-blug-bg'>
