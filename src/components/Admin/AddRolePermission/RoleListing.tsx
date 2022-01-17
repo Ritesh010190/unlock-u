@@ -228,6 +228,7 @@ export const RoleListing: React.FC<any> = (props) => {
 																					? 'custom-checked'
 																					: 'not-checked'
 																			}
+																			disabled={!subPermission.isEditable}
 																		/>
 																	</Box>
 																</TableCell>

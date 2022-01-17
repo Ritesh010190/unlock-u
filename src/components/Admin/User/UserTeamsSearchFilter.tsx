@@ -25,27 +25,28 @@ import {
 	ZtoASortIcon,
 } from '../svg/CommonSvgIcon';
 import { OKRButton } from '../../Common/OKRButton';
-import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../svg/formElementIcons';
+import { BorderCheckboxIcon, CheckedIcon } from '../svg/formElementIcons';
 import _ from 'lodash';
 import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../../config/utils';
 import { useTranslation } from 'react-i18next';
 
 export const UserTeamSearchFilter: React.FC<any> = (props) => {
-	const { allOrganisations, sortUserList, sortingColumn, setSortOrder, setSelectedTeams, setSortingColumn } = props;
+	const { allOrganisations, sortingColumn, setSortOrder, setSelectedTeams, setSortingColumn } = props;
 	const [openFilter, setOpenFilter] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const [organisations, setOrganisations] = useState<any>([]);
 	const [organisationsCopy, setOrganisationsCopy] = useState<any>([]);
 	const [searchTeamText, setSearchTeamText] = useState<any>('');
 	const [teamError, setTeamError] = useState<any>('');
-	const [selectAllOrganisation, setSelectAllOrganisation] = useState<any>(true);
 	const { t } = useTranslation();
 	const [selectedOrganisation, setSelectedOrganisation] = useState<any>([]);
 	const myRef = useRef<any>(null || {});
 
-	const handleToggleFilter = (event: any) => {
-		event.stopPropagation();
-		setAnchorEl(event.currentTarget);
+	const handleToggleFilter = (event?: any) => {
+		if (event) {
+			event.stopPropagation();
+			setAnchorEl(event.currentTarget);
+		}
 		setOpenFilter((prev) => !prev);
 	};
 
@@ -144,6 +145,7 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 				teamToFilter: getAllSelectedIds,
 			});
 			setSelectedTeams(getAllSelectedIds);
+			handleToggleFilter();	
 		} else {
 			setTeamError(t('selectOrg'));
 		}
@@ -219,9 +221,9 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 									<List disablePadding>
 										<ListItem
 											onClick={(e) => {
-												// sortUserList(e, 'team', 'asc')
 												sortTeams(e, 'team', 'asc');
 												setSortOrder('asc');
+												handleToggleFilter(e);
 											}}
 										>
 											<ListItemIcon>
@@ -234,8 +236,8 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 										<ListItem
 											onClick={(e) => {
 												sortTeams(e, 'team', 'desc');
-												// sortUserList(e, 'team', 'desc')
 												setSortOrder('desc');
+												handleToggleFilter(e);
 											}}
 										>
 											<ListItemIcon>
