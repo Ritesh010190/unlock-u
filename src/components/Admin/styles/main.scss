@@ -443,6 +443,14 @@ body.admin-body-class {
 			// 	}
 			// }
 		}
+		&.add-another-tooltip {
+			max-width: 190px;
+			min-width: 190px;
+			.MuiTooltip-tooltip {
+				margin: 0px 0 0px -46px;
+				max-width: 100%;
+			}
+		}
 	}
 }
 
