@@ -221,7 +221,6 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 									<List disablePadding>
 										<ListItem
 											onClick={(e) => {
-												// sortUserList(e, 'team', 'asc')
 												sortTeams(e, 'team', 'asc');
 												setSortOrder('asc');
 												handleToggleFilter(e);
@@ -237,7 +236,6 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 										<ListItem
 											onClick={(e) => {
 												sortTeams(e, 'team', 'desc');
-												// sortUserList(e, 'team', 'desc')
 												setSortOrder('desc');
 												handleToggleFilter(e);
 											}}
