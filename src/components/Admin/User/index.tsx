@@ -240,6 +240,7 @@ export const User: React.FC<any> = (props) => {
 		let newSortOrder = 'desc';
 		if (team) {
 			newSortOrder = team;
+			setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
 		} else {
 			if (column === sortingColumn) {
 				setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
@@ -466,7 +467,9 @@ export const User: React.FC<any> = (props) => {
 										sortUserList={sortUserList}
 										{...props}
 										pageSize={pageSize}
-										sortingColumn='team'
+										sortingColumn={sortingColumn}
+										setSortingColumn={setSortingColumn}
+										setSortOrder={setSortOrder}
 									/>
 								</span>
 							</Typography>
