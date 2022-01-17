@@ -72,7 +72,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 							value: orgData.organisationId,
 							imagePath: orgData.orgLogo,
 							secondaryText: orgData.organisationHead,
-							count:orgData.employeeCount,
+							count: orgData.employeeCount,
 						};
 					})
 				);

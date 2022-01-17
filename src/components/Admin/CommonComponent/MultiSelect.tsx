@@ -50,39 +50,39 @@ export const MultiSelect: React.FC<any> = (props) => {
 						</Box>
 					</Box>
 				);
-				case 'teamAvatarLabel':
-					return (
-						<Box className='search-user-result'>
-							<Box className='search-user-img'>
-								{imagePath ? (
-									<Avatar src={imagePath} />
-								) : (
-									<Avatar>{getUserName({ fullName: label, firstName: '', lastName: '' })}</Avatar>
-								)}
-							</Box>
-							<Box className='search-user-info'>
-								<Typography variant='h4'>{label}</Typography>
-								{secondaryText ? (
-									<List component='ul' disablePadding>
-										<ListItem>
-											<Typography variant='subtitle2'>
-												<TeamCountIcon />
-												{count}
-											</Typography>
-										</ListItem>
-										<ListItem>
-											<Typography variant='subtitle2'>
-												<LeaderIcon />
-												{secondaryText}
-											</Typography>
-										</ListItem>
-									</List>
-								) : (
-									<></>
-								)}
-							</Box>
+			case 'teamAvatarLabel':
+				return (
+					<Box className='search-user-result'>
+						<Box className='search-user-img'>
+							{imagePath ? (
+								<Avatar src={imagePath} />
+							) : (
+								<Avatar>{getUserName({ fullName: label, firstName: '', lastName: '' })}</Avatar>
+							)}
 						</Box>
-					);	
+						<Box className='search-user-info'>
+							<Typography variant='h4'>{label}</Typography>
+							{secondaryText ? (
+								<List component='ul' disablePadding>
+									<ListItem>
+										<Typography variant='subtitle2'>
+											<TeamCountIcon />
+											{count}
+										</Typography>
+									</ListItem>
+									<ListItem>
+										<Typography variant='subtitle2'>
+											<LeaderIcon />
+											{secondaryText}
+										</Typography>
+									</ListItem>
+								</List>
+							) : (
+								<></>
+							)}
+						</Box>
+					</Box>
+				);
 			default:
 				return (
 					<div>
