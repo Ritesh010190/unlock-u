@@ -4,7 +4,6 @@ import {
 	Typography,
 	List,
 	ListItem,
-	Button,
 	Avatar,
 	FormControlLabel,
 	Checkbox,
@@ -15,7 +14,6 @@ import {
 	ListItemAvatar,
 	ListItemText,
 } from '@material-ui/core';
-import UserImage from '../../../images/my-user-bg.svg';
 import { useSnackbar } from 'notistack';
 import {
 	getRandomBackgroundColor,
@@ -29,7 +27,7 @@ import '../../Admin/styles/users.scss';
 import _ from 'lodash';
 import { useTranslation } from 'react-i18next';
 import { checkPermission } from '../../../config/rolePermission';
-import { editUsers } from '../AdminConstant';
+import { deleteUsers, editUsers } from '../AdminConstant';
 import { NoAdminRecords } from '../CommonComponent/NoAdminRecords';
 import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../svg/formElementIcons';
 import { OKRButton } from '../../Common/OKRButton';
@@ -55,7 +53,7 @@ import { deleteRole, editExistingRole } from './../AdminConstant';
 import { BulkUserEdit } from './BulkUserEdit';
 
 export const User: React.FC<any> = (props) => {
-	const { licenseDetails, tabSelected, addUserClick } = props;
+	const { licenseDetails, tabSelected, addUserClick, getPermissionResult } = props;
 	const loginUser = getUserDetails();
 
 	const initialUserDetail = { employeeId: 0, currentCycleYear: 0, currentCycleId: 0 };
@@ -95,8 +93,8 @@ export const User: React.FC<any> = (props) => {
 		if (props.listUsersSuccess) {
 			setUserList(props.listUsersResult.records);
 			setIsApiCalled(false);
-			setCheckedAll(false);
-			setCheckedUser([]);
+			//setCheckedAll(false);
+			//setCheckedUser([]);
 		}
 	}, [props.listUsersSuccess]);
 
@@ -144,7 +142,6 @@ export const User: React.FC<any> = (props) => {
 		}
 	};
 	const handleChecked = (e: any, user: any) => {
-		console.log('user===========>', user);
 		if (user.lockStatus === -1) {
 			setDoNotUnlock(true);
 		}
@@ -188,7 +185,15 @@ export const User: React.FC<any> = (props) => {
 			setCheckedUser(newList.concat(checkedUser) || []);
 		} else {
 			setCheckedAll(false);
-			setCheckedUser([]);
+
+			const filterUnselected = checkedUser.filter((chkUser: any) => {
+				if (typeof userList.find((item: any) => item.employeeId === chkUser.employeeId) === 'undefined') {
+					return true;
+				} else {
+					return false;
+				}
+			});
+			setCheckedUser(filterUnselected);
 		}
 	};
 
@@ -208,7 +213,13 @@ export const User: React.FC<any> = (props) => {
 					enqueueSnackbar('User unlocked successfully', { variant: 'success', autoHideDuration: 3000 });
 					setCheckedAll(false);
 					setCheckedUser([]);
-					//fetchUsers(searchTextArray, 1, pageSize);
+					fetchUsers({
+						listingPageIndex: pageIndex,
+						lisingPageSize: pageSize,
+						sortingColumn: '',
+						sortOrder: '',
+						teamToFilter: [],
+					});
 				} else if (response.data.status === 400) {
 					const responseAPI = response.data.messageList;
 					const keys = Object.keys(responseAPI);
@@ -246,7 +257,6 @@ export const User: React.FC<any> = (props) => {
 			sortOrder: newSortOrder,
 			teamToFilter: [],
 		});
-		//setUserList(list);
 		setSortingColumn(column);
 	};
 	/*========= Sorting End ============*/
@@ -334,6 +344,17 @@ export const User: React.FC<any> = (props) => {
 		}
 	};
 
+	const getSelectedUserLength = () => {
+		const selectedUserCount = userList.filter((chkUser: any) => {
+			if (typeof checkedUser.find((item: any) => item.employeeId === chkUser.employeeId) === 'undefined') {
+				return false;
+			} else {
+				return true;
+			}
+		});
+		return selectedUserCount.length;
+	};
+
 	return (
 		<Box className='admin-tabpanel-inner'>
 			<Box className='admin-tabpanel-head'>
@@ -380,7 +401,12 @@ export const User: React.FC<any> = (props) => {
 										icon={<BorderCheckboxIcon />}
 										checkedIcon={<CheckedIcon />}
 										indeterminateIcon={<UnCheckedIcon />}
-										indeterminate={checkedUser && checkedUser.length > 0 && checkedUser.length < pageSize}
+										indeterminate={
+											checkedUser &&
+											checkedUser.length > 0 &&
+											getSelectedUserLength() > 0 &&
+											userList.length > getSelectedUserLength()
+										}
 									/>
 								}
 								label=''
@@ -575,12 +601,16 @@ export const User: React.FC<any> = (props) => {
 															</ListItemAvatar>
 															<ListItemText primary={t('managePermissionsLabel')} />
 														</ListItem>
-														<ListItem onClick={(e) => handleDeleteUser(e, user)}>
-															<ListItemAvatar>
-																<DeleteIcon />
-															</ListItemAvatar>
-															<ListItemText primary={t('delete')} />
-														</ListItem>
+														{checkPermission(getPermissionResult?.employeePermissions, deleteUsers) ? (
+															<ListItem onClick={(e) => handleDeleteUser(e, user)}>
+																<ListItemAvatar>
+																	<DeleteIcon />
+																</ListItemAvatar>
+																<ListItemText primary={t('delete')} />
+															</ListItem>
+														) : (
+															<></>
+														)}
 													</>
 												}
 											></PopperMenu>
