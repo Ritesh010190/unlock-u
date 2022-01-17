@@ -82,6 +82,7 @@
 		min-height: 80px;
 		border: 1.4px solid $otherColor17Light1;
 		@include border-radius(6px);
+		cursor: pointer;
 		&:hover {
 			border: 1.4px solid $otherColor17Light1;
 		}
@@ -295,7 +296,7 @@
 				background: url(../images/down-arrow.svg) no-repeat center center;
 				width: 13px;
 				height: 13px;
-				margin-right: 0.375em;
+				margin-right: 10px;
 				@include transition(0.3s);
 				svg {
 					display: none;
@@ -312,6 +313,14 @@
 	}
 	&.select-search-team-dropdown {
 		.react-select__control {
+			cursor: pointer;
+			&.react-select__control--menu-is-open {
+				cursor: initial;
+				.react-select__dropdown-indicator {
+					@include transform(rotate(180deg));
+				}
+			}
+
 			.react-select__value-container {
 				.react-select__multi-value {
 					.react-select__multi-value__label {
