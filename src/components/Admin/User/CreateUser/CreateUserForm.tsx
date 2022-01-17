@@ -435,9 +435,9 @@ export const CreateUserForm: React.FC<any> = (props) => {
 								<Typography variant='subtitle1'>{t('managePermissionsHelpText')}</Typography>
 							</Box> */}
 						</Box>
-						{/* <Box className='drawer-input-field drawer-field-col1-bigsize'>
+						<Box className='drawer-input-field drawer-field-col1-bigsize'>
 							<USerRoleDropDown />
-						</Box> */}
+						</Box>
 					</Box>
 					<Box className='note-text'>
 						<Typography variant='subtitle1'>
