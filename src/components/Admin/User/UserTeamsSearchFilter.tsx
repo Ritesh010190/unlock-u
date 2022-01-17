@@ -32,12 +32,12 @@ import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../../
 import { useTranslation } from 'react-i18next';
 
 export const UserTeamSearchFilter: React.FC<any> = (props) => {
-	const { allOrganisations, sortUserList } = props;
+	const { allOrganisations, sortUserList, setSortingColumn, sortingColumn, setSortOrder } = props;
 	const [openFilter, setOpenFilter] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const [organisations, setOrganisations] = useState<any>([]);
 	const [organisationsCopy, setOrganisationsCopy] = useState<any>([]);
-	const [searchTeamText, setSearchTeamText] = useState<any>([]);
+	const [searchTeamText, setSearchTeamText] = useState<any>('');
 	const [teamError, setTeamError] = useState<any>('');
 	const [selectAllOrganisation, setSelectAllOrganisation] = useState<any>(true);
 	const { t } = useTranslation();
@@ -46,7 +46,14 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 		event.stopPropagation();
 		setAnchorEl(event.currentTarget);
 		setOpenFilter((prev) => !prev);
+		// setSortingColumn('team')
 	};
+
+	useEffect(() => {
+		if (sortingColumn !== 'team') {
+			updateOrganisation();
+		}
+	}, [sortingColumn]);
 
 	const handleClose = (event: any) => {
 		setAnchorEl(null);
@@ -61,17 +68,22 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		if (allOrganisations.length) {
-			let addCheck = allOrganisations.map((item: any) => {
-				return {
-					...item,
-					isChecked: true,
-				};
-			});
-
-			setOrganisations(addCheck);
-			setOrganisationsCopy(JSON.parse(JSON.stringify(addCheck)));
+			updateOrganisation();
 		}
 	}, [allOrganisations]);
+
+	const updateOrganisation = () => {
+		let addCheck = allOrganisations.map((item: any) => {
+			return {
+				...item,
+				isChecked: true,
+			};
+		});
+
+		setOrganisations(addCheck);
+		setOrganisationsCopy(JSON.parse(JSON.stringify(addCheck)));
+		setSelectAllOrganisation(true);
+	}
 
 	const getOrganisations = () => {
 		props.getAllOrganisations();
@@ -92,7 +104,6 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 		});
 
 		/** get checked length */
-		let getCheckedOrgs = _.filter(filterOrganisationById, ['isChecked', false])
 
 		//Update copy object
 		let copyArr = organisationsCopy.map((item: any) => {
@@ -104,6 +115,7 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 			}
 			return item;
 		});
+		let getCheckedOrgs = _.filter(copyArr, ['isChecked', false]);
 		if (getCheckedOrgs.length) {
 			setSelectAllOrganisation(null);
 		}
@@ -185,9 +197,18 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 			}
 		});
 		setOrganisations(filteredOrganisation);
+		let getCheckedOrgs = _.filter(organisationsCopy, ['isChecked', false]);
+
+		if (getCheckedOrgs.length && getCheckedOrgs.length !== organisationsCopy.length) {
+			setSelectAllOrganisation(null);
+		} else if (getCheckedOrgs.length === organisationsCopy.length) {
+			setSelectAllOrganisation(false);
+		} else {
+			setSelectAllOrganisation(true);
+		}
 	};
 
-	const handleSelectAllOrg = (event:any) => {
+	const handleSelectAllOrg = (event: any) => {
 		const { checked } = event.target;
 		setSelectAllOrganisation(checked);
 		let org = [...organisationsCopy];
@@ -229,7 +250,10 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 							<Paper>
 								<Box className='sorting-options'>
 									<List disablePadding>
-										<ListItem onClick={(e) => sortUserList(e, 'team', 'asc')}>
+										<ListItem onClick={(e) => {
+											sortUserList(e, 'team', 'asc')
+											setSortOrder('asc')
+										}}>
 											<ListItemIcon>
 												<AtoZSortIcon />
 											</ListItemIcon>
@@ -237,7 +261,10 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 												<Typography>{t('sortAtoZLabel')}</Typography>
 											</ListItemText>
 										</ListItem>
-										<ListItem onClick={(e) => sortUserList(e, 'team', 'desc')}>
+										<ListItem onClick={(e) => {
+											sortUserList(e, 'team', 'desc')
+											setSortOrder('desc')
+										}}>
 											<ListItemIcon>
 												<ZtoASortIcon />
 											</ListItemIcon>
@@ -246,8 +273,8 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 											</ListItemText>
 										</ListItem>
 									</List>
-									<Typography>Select All</Typography>
-									<Checkbox indeterminate={selectAllOrganisation === null} checked={selectAllOrganisation} onChange={(e) => handleSelectAllOrg(e)} />
+									{/* <Typography>Select All</Typography>
+									<Checkbox indeterminate={selectAllOrganisation === null} checked={selectAllOrganisation} onChange={(e) => handleSelectAllOrg(e)} /> */}
 								</Box>
 								<Box className='team-search-bar'>
 									<TextField
@@ -268,11 +295,12 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 									<Box className='team-list-actions'>
 										<Box display='flex' alignItems='center'>
 											<Checkbox
-												onChange={(e) => selectOrganisations(e, 'select')}
-												//checked={organisation.isChecked}
+												onChange={(e) => handleSelectAllOrg(e)}
+												checked={selectAllOrganisation}
 												icon={<BorderCheckboxIcon />}
 												checkedIcon={<CheckedIcon />}
 												indeterminateIcon={<UnCheckedIcon />}
+												indeterminate={selectAllOrganisation === null}
 											/>
 											<Typography variant='subtitle2'>{t('selectAllLabel')}</Typography>
 										</Box>
