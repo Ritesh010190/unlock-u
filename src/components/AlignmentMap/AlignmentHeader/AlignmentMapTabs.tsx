@@ -2,6 +2,8 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { Box, Tab, Tabs, Badge } from '@material-ui/core';
 import { AllOkrsIcon, DirectReportsIcon, TeamIcon } from '../../../config/svg/MyGoalSvg';
+import { checkPermission } from '../../../config/rolePermission';
+import { feedbackModule } from '../../Admin/AdminConstant';
 
 export const AlignmentMapTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;
@@ -44,10 +46,11 @@ export const AlignmentMapTabs: React.FC<any> = (props) => {
 		addOrganisationFilter,
 		addTeamOkrFilter,
 		isUnreadFeedback,
+		getPermissionResult,
 	} = props;
 
 	const getTabText = (text: string, isUnread: Number) => {
-		return isUnread ? (
+		return isUnread && checkPermission(getPermissionResult?.employeePermissions, feedbackModule) ? (
 			<Badge variant='dot' className='chat-bubble' color='secondary'>
 				{text}
 			</Badge>

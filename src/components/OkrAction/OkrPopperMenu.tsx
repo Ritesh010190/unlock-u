@@ -475,17 +475,22 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 	const scaleStyle = {
 		transform: `scale(${scaleValue})`,
 	};
+	console.log('getPermissionResult?.employeePermissions', getPermissionResult?.employeePermissions);
 	return (
 		<Fragment key={props.key}>
 			{alignmentMap && okr.isMyOkr && okr.employeeId && userDetail.employeeId === okr.employeeId ? (
-				<Badge
-					variant='dot'
-					className='chat-bubble'
-					color='secondary'
-					invisible={(goalType === 'okr' && !okr?.isUnreadFeedback) || (goalType === 'kr' && !kr?.isUnreadFeedback)}
-				>
+				checkPermission(getPermissionResult?.employeePermissions, feedbackModule) ? (
+					<Badge
+						variant='dot'
+						className='chat-bubble'
+						color='secondary'
+						invisible={(goalType === 'okr' && !okr?.isUnreadFeedback) || (goalType === 'kr' && !kr?.isUnreadFeedback)}
+					>
+						<OKRButton className='kebab-icon' icon={<KebabIcon />} handleClick={handleToggle} />
+					</Badge>
+				) : (
 					<OKRButton className='kebab-icon' icon={<KebabIcon />} handleClick={handleToggle} />
-				</Badge>
+				)
 			) : currentUser && userDetail.employeeId !== currentUser.employeeId ? (
 				checkPermission(getPermissionResult.employeePermissions, feedbackModule) ||
 				checkPermission(getPermissionResult.employeePermissions, OneToOneModule) ? (
