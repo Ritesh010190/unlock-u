@@ -49,7 +49,7 @@
 			padding: 0.8125em 4.0625em 0.8125em 1.25em;
 			@include flex;
 			align-items: center;
-			min-height: 81px;
+			min-height: 50px;
 			&:last-child {
 				border-bottom: 0px;
 			}
@@ -79,8 +79,8 @@
 	.user-role__control {
 		background: $otherColor5;
 		padding: 0.75em 3.75em 0.75em 1.3125em;
-		min-height: 81px;
-		border: 1.4px solid rgba(161, 171, 185, 0.5);
+		min-height: 80px;
+		border: 1.4px solid $otherColor17Light1;
 		@include border-radius(6px);
 		&:hover {
 			border: 1.4px solid $otherColor17Light1;
@@ -149,13 +149,13 @@
 		.user-role__menu-list {
 			padding: 0;
 			margin: 0;
-			max-height: 405px;
+			max-height: 250px;
 			.user-role__option {
 				border-bottom: 1.4px solid $otherColor14;
 				padding: 0.8125em 4.0625em 0.8125em 1.25em;
 				@include flex;
 				align-items: center;
-				min-height: 81px;
+				min-height: 50px;
 				cursor: pointer;
 				&:last-child {
 					border-bottom: 0px;

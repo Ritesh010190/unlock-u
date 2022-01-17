@@ -18,7 +18,7 @@ export const USerRoleDropDown: React.FC<any> = (props) => {
 				return (
 					<Box className='role-info'>
 						<Typography variant='h4'>{value}</Typography>
-						<Typography variant='body2'>{label}</Typography>
+						{/* <Typography variant='body2'>{label}</Typography> */}
 					</Box>
 				);
 		}
