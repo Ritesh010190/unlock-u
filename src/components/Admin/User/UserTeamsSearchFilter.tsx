@@ -1,4 +1,4 @@
-import React, { Fragment, useState, useEffect } from 'react';
+import React, { Fragment, useState, useEffect, useRef } from 'react';
 import {
 	Avatar,
 	Box,
@@ -41,6 +41,7 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 	const [selectAllOrganisation, setSelectAllOrganisation] = useState<any>(true);
 	const { t } = useTranslation();
 	const [selectedOrganisation, setSelectedOrganisation] = useState<any>([]);
+	const myRef = useRef<any>(null || {});
 
 	const handleToggleFilter = (event: any) => {
 		event.stopPropagation();
@@ -120,6 +121,7 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 		setOrganisations(sortByChecked);
 		setOrganisationsCopy(copyArr);
 		setTeamError('');
+		myRef.current.scrollTo(0, 0);
 	};
 
 	/**
@@ -169,7 +171,7 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 	const handleOrganisationSearch = (event: React.ChangeEvent<HTMLInputElement>) => {
 		const { value } = event.target;
 		if (value === '') {
-			let sortByChecked = _.sortBy(organisationsCopy, 'isChecked', 'asc');
+			let sortByChecked = _.orderBy(organisationsCopy, 'isChecked', ['desc']);
 			setOrganisations(sortByChecked);
 			setSearchTeamText(value);
 			return;
@@ -287,7 +289,7 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 									</Box>
 								)}
 								<Box className='user-team-lists'>
-									<List className='user-team-lists-inner' component='div' disablePadding>
+									<List ref={myRef} className='user-team-lists-inner' component='div' disablePadding>
 										{organisations &&
 											organisations.length > 0 &&
 											organisations.map((organisation: any, index: any) => (

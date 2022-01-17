@@ -336,6 +336,7 @@ export const User: React.FC<any> = (props) => {
 				teamToFilter: [],
 			});
 			setSelectedUser({});
+			props.getLicenseDetails();
 		} else {
 			const responseAPI = response.data.messageList;
 			const keys = Object.keys(responseAPI);
