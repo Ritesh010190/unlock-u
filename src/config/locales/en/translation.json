@@ -945,6 +945,10 @@
 	"selectedLabel":"Selected",
 	"deleteUser":"Deleting Users?",
 	"deleteUserSubHead":"Users will not be able to login into Unlock:OKR platform.",
-	"lessThenFiveSeatsAvailable":"{{availableLicense}} Seat(s) available",
-	"selectOrg": "Please select atleast one organization"
+	"selectOrg": "Please select atleast one organization",
+	"sortAtoZLabel": "Sort A to Z",
+	"sortZtoALabel": "Sort Z to A",
+	"selectAllLabel" : "Select All",
+	"DeselectAllLabel" : "Deselect All",
+	"lessThenFiveSeatsAvailable":"{{availableLicense}} Seat(s) available"
 }
