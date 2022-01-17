@@ -891,6 +891,7 @@
 	"editRoleDetails": "Edit Role Details",
 	"roleApplied": "{{roleName}} role will be applied to the user(s)",
 	"roleUpdatedMsg": "Role Updated Successfully",
+	"roleDeletedMsg": "Role Deleted Successfully",
 	"roleNameUpdateSuccess": "Role Name updated successfully",
 	"manageRolesAndUsers": "Manage Roles and Users",
 	"defaultRoleMessage": "This is a default role and cannot be made inactive",
