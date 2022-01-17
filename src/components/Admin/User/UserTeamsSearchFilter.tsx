@@ -83,7 +83,7 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 		setOrganisations(addCheck);
 		setOrganisationsCopy(JSON.parse(JSON.stringify(addCheck)));
 		setSelectAllOrganisation(true);
-	}
+	};
 
 	const getOrganisations = () => {
 		props.getAllOrganisations();
@@ -232,7 +232,7 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 		}
 		setOrganisations(newOrgs);
 		setOrganisationsCopy(newOrgs);
-	}
+	};
 
 	return (
 		<Fragment>
@@ -250,10 +250,12 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 							<Paper>
 								<Box className='sorting-options'>
 									<List disablePadding>
-										<ListItem onClick={(e) => {
-											sortUserList(e, 'team', 'asc')
-											setSortOrder('asc')
-										}}>
+										<ListItem
+											onClick={(e) => {
+												sortUserList(e, 'team', 'asc');
+												setSortOrder('asc');
+											}}
+										>
 											<ListItemIcon>
 												<AtoZSortIcon />
 											</ListItemIcon>
@@ -261,10 +263,12 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 												<Typography>{t('sortAtoZLabel')}</Typography>
 											</ListItemText>
 										</ListItem>
-										<ListItem onClick={(e) => {
-											sortUserList(e, 'team', 'desc')
-											setSortOrder('desc')
-										}}>
+										<ListItem
+											onClick={(e) => {
+												sortUserList(e, 'team', 'desc');
+												setSortOrder('desc');
+											}}
+										>
 											<ListItemIcon>
 												<ZtoASortIcon />
 											</ListItemIcon>

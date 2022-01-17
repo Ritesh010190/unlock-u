@@ -144,6 +144,7 @@ export const MultiSelect: React.FC<any> = (props) => {
 			aria-errormessage={error}
 			aria-invalid={error !== ''}
 			aria-label={error}
+			isClearable={false}
 		/>
 	);
 };
