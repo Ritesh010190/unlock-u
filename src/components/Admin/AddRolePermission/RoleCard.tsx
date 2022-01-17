@@ -19,7 +19,7 @@ import { AvatarGroup } from '@material-ui/lab';
 import { Enums } from '../../../config/enums';
 import { DescriptionTooltip } from '../CommonComponent/DescriptionTooltip';
 import { checkPermission } from '../../../config/rolePermission';
-import { deleteRole, editExistingRole } from './../AdminConstant';
+import { addNewRole, deleteRole, editExistingRole } from './../AdminConstant';
 import { SearchUserPopover } from '../../V2/Goals/SearchUserPopover';
 
 export const RoleCard: React.FC<any> = (props) => {
@@ -189,24 +189,24 @@ export const RoleCard: React.FC<any> = (props) => {
 									<></>
 								)}
 
-								{/* {checkPermission(getPermissionResult?.employeePermissions, deleteRole) ? ( */}
-								<ListItem disabled={!roleDetail.isEditable} onClick={() => props.handleCloneRole(roleDetail)}>
-									<ListItemAvatar>
-										<CloneIcon />
-									</ListItemAvatar>
-									{!roleDetail.isEditable ? (
-										<Tooltip title={`${t('ceoCloneMsg')}`} placement='top-end' arrow>
+								{checkPermission(getPermissionResult?.employeePermissions, addNewRole) ? (
+									<ListItem disabled={!roleDetail.isEditable} onClick={() => props.handleCloneRole(roleDetail)}>
+										<ListItemAvatar>
+											<CloneIcon />
+										</ListItemAvatar>
+										{!roleDetail.isEditable ? (
+											<Tooltip title={`${t('ceoCloneMsg')}`} placement='top-end' arrow>
+												<ListItemText primary={t('cloneThisRole')} />
+											</Tooltip>
+										) : (
 											<ListItemText primary={t('cloneThisRole')} />
-										</Tooltip>
-									) : (
-										<ListItemText primary={t('cloneThisRole')} />
-									)}
-								</ListItem>
-								{/* ) : (
-										<></>
-								)} */}
+										)}
+									</ListItem>
+								) : (
+									<></>
+								)}
 
-								{checkPermission(getPermissionResult?.employeePermissions, deleteRole) ? (
+								{checkPermission(getPermissionResult?.employeePermissions, deleteRole) && !roleDetail.isDefault ? (
 									<ListItem onClick={() => props.handleDeleteRole(roleDetail)}>
 										<ListItemAvatar>
 											<DeleteIcon />

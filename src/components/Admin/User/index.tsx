@@ -27,7 +27,7 @@ import '../../Admin/styles/users.scss';
 import _ from 'lodash';
 import { useTranslation } from 'react-i18next';
 import { checkPermission } from '../../../config/rolePermission';
-import { editUsers } from '../AdminConstant';
+import { deleteUsers, editUsers } from '../AdminConstant';
 import { NoAdminRecords } from '../CommonComponent/NoAdminRecords';
 import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../svg/formElementIcons';
 import { OKRButton } from '../../Common/OKRButton';
@@ -53,7 +53,7 @@ import { deleteRole, editExistingRole } from './../AdminConstant';
 import { BulkUserEdit } from './BulkUserEdit';
 
 export const User: React.FC<any> = (props) => {
-	const { licenseDetails, tabSelected, addUserClick } = props;
+	const { licenseDetails, tabSelected, addUserClick, getPermissionResult } = props;
 	const loginUser = getUserDetails();
 
 	const initialUserDetail = { employeeId: 0, currentCycleYear: 0, currentCycleId: 0 };
@@ -598,12 +598,16 @@ export const User: React.FC<any> = (props) => {
 															</ListItemAvatar>
 															<ListItemText primary={t('managePermissionsLabel')} />
 														</ListItem>
-														<ListItem onClick={(e) => handleDeleteUser(e, user)}>
-															<ListItemAvatar>
-																<DeleteIcon />
-															</ListItemAvatar>
-															<ListItemText primary={t('delete')} />
-														</ListItem>
+														{checkPermission(getPermissionResult?.employeePermissions, deleteUsers) ? (
+															<ListItem onClick={(e) => handleDeleteUser(e, user)}>
+																<ListItemAvatar>
+																	<DeleteIcon />
+																</ListItemAvatar>
+																<ListItemText primary={t('delete')} />
+															</ListItem>
+														) : (
+															<></>
+														)}
 													</>
 												}
 											></PopperMenu>
