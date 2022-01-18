@@ -99,44 +99,47 @@ export const RoleCard: React.FC<any> = (props) => {
 					<Box className='role-title'>
 						<Typography variant='h3' className='extra-bold-font'>
 							{roleDetail.roleName.substring(0, Enums.MAX_LENGTH_ROLE_NAME)}
-							<Tooltip
-								{...(roleDetail.roleId === activeRoleId ? { open: true } : {})}
-								title={roleDetail.roleId === clonedRoleId ? `${t('manageDetailAndUsers')}` : `${t('clickEditText')}`}
-								placement={roleDetail.roleId === clonedRoleId ? 'top-start' : 'top-end'}
-								classes={{ popper: roleDetail.roleId === clonedRoleId ? 'tooltip-admin-layout1' : '' }}
-								arrow
-							>
-								<TextField
-									key={roleDetail.roleId}
-									placeholder=''
-									fullWidth
-									inputProps={{ maxLength: Enums.MAX_LENGTH_ROLE_NAME }}
-									InputLabelProps={{
-										shrink: true,
-									}}
-									className={
-										clonedRoleId === roleDetail.roleId ? 'role-title-text-field opacity1' : 'role-title-text-field'
-									}
-									disabled={
-										props.isDefault === true ||
-										!checkPermission(getPermissionResult?.employeePermissions, editExistingRole)
-									}
-									value={roleName}
-									onChange={(e: any) => {
-										setRoleName(e.target.value);
-									}}
-									onKeyDown={(e: any) => {
-										if (e.key === 'Enter') {
-											saveRoleName();
+
+							{checkPermission(getPermissionResult?.employeePermissions, editExistingRole) &&
+								<Tooltip
+									{...(roleDetail.roleId === activeRoleId ? { open: true } : {})}
+									title={roleDetail.roleId === clonedRoleId ? `${t('manageDetailAndUsers')}` : `${t('clickEditText')}`}
+									placement={roleDetail.roleId === clonedRoleId ? 'top-start' : 'top-end'}
+									classes={{ popper: roleDetail.roleId === clonedRoleId ? 'tooltip-admin-layout1' : '' }}
+									arrow
+								>
+									<TextField
+										key={roleDetail.roleId}
+										placeholder=''
+										fullWidth
+										inputProps={{ maxLength: Enums.MAX_LENGTH_ROLE_NAME }}
+										InputLabelProps={{
+											shrink: true,
+										}}
+										className={
+											clonedRoleId === roleDetail.roleId ? 'role-title-text-field opacity1' : 'role-title-text-field'
 										}
-									}}
-									onBlur={(e: any) => {
-										saveRoleName();
-										setClonedRoleId(0);
-									}}
-									autoFocus={roleDetail.roleId === clonedRoleId}
-								/>
-							</Tooltip>
+										disabled={
+											props.isDefault === true ||
+											!checkPermission(getPermissionResult?.employeePermissions, editExistingRole)
+										}
+										value={roleName}
+										onChange={(e: any) => {
+											setRoleName(e.target.value);
+										}}
+										onKeyDown={(e: any) => {
+											if (e.key === 'Enter') {
+												saveRoleName();
+											}
+										}}
+										onBlur={(e: any) => {
+											saveRoleName();
+											setClonedRoleId(0);
+										}}
+										autoFocus={roleDetail.roleId === clonedRoleId}
+									/>
+								</Tooltip>
+							}
 						</Typography>
 						{roleDetail.roleDescription !== '' && (
 							<DescriptionTooltip
