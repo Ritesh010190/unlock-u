@@ -36,7 +36,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 		setFormEdited,
 		licenseDetails,
 		getLicenseDetails,
-		licenseDetailsStatus
+		licenseDetailsStatus,
 	} = props;
 	const [designationList, setDesignationList] = useState<string[]>([]);
 	const [reportingToOptions, setReportingToOptions] = useState<any>([]);
@@ -178,8 +178,14 @@ export const CreateUserForm: React.FC<any> = (props) => {
 		<Fragment>
 			{licenseDetails && licenseDetails.availableLicense <= Enums.LICENSE_THRESHOLD ? (
 				<InformationMessage
-					messageText={t('lessThenFiveSeatsAvailable', { availableLicense: licenseDetails.availableLicense > 0 ? licenseDetails.availableLicense : 0 })}
-					title={`${getTooltipLicense(licenseDetails.availableLicense > 0 ? licenseDetails.availableLicense : 0, licenseDetails.bufferLicense, t)}`}
+					messageText={t('lessThenFiveSeatsAvailable', {
+						availableLicense: licenseDetails.availableLicense > 0 ? licenseDetails.availableLicense : 0,
+					})}
+					title={`${getTooltipLicense(
+						licenseDetails.availableLicense > 0 ? licenseDetails.availableLicense : 0,
+						licenseDetails.bufferLicense,
+						t
+					)}`}
 					icon={false}
 					toolTipClassName={
 						licenseDetails.availableLicense <= 0 ||

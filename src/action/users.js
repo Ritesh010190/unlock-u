@@ -245,9 +245,7 @@ export const getLicenseDetails = (data) => {
 	};
 };
 
-
 export const refetchLicenceDetails = (error) => ({
 	type: actionTypes.REFETCH_LICENCE_DETAIL,
 	error,
 });
-
