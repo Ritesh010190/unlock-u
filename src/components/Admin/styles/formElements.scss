@@ -165,9 +165,11 @@ body.admin-body-class {
 					}
 				}
 			}
-			.select-search-dropdown {
-				.react-select__control {
-					border-color: $otherColor11;
+			&.select-error {
+				.select-search-dropdown {
+					.react-select__control {
+						border-color: $otherColor11;
+					}
 				}
 			}
 		}
