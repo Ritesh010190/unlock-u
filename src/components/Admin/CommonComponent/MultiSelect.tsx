@@ -32,8 +32,8 @@ export const MultiSelect: React.FC<any> = (props) => {
 		switch (labelTemplate) {
 			case 'onlyLabel':
 				return (
-					<Box>
-						<Box className='primary-text'>{label}</Box>
+					<Box className='role-info'>
+						<Typography variant='h4'>{label}</Typography>
 					</Box>
 				);
 			case 'avatarLabel':
@@ -153,6 +153,7 @@ export const MultiSelect: React.FC<any> = (props) => {
 				aria-invalid={error !== ''}
 				aria-label={error}
 				isClearable={false}
+				//menuIsOpen={true}
 			/>
 			{helperText && helperText !== '' ? <p className='MuiFormHelperText-root Mui-error'>{helperText}</p> : <></>}
 		</Box>
