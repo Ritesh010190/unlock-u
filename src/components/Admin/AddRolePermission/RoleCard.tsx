@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Avatar, Box, ListItem, ListItemAvatar, ListItemText, TextField, Tooltip, Typography } from '@material-ui/core';
 import '../styles/rolesPage.scss';
 import '../styles/userSearchPopover.scss';
@@ -39,6 +39,12 @@ export const RoleCard: React.FC<any> = (props) => {
 	const [addUserOpen, setAddUserOpen] = useState<boolean>(false);
 	const [customStyle, setCustomStyle] = useState<Boolean>(false);
 
+	useEffect(() => {
+		if (props.updateRoleNameFailed === true && props?.updateRoleNameError?.roleName) {
+			setRoleName(roleDetail.roleName);
+		}
+	}, [props.updateRoleNameFailed]);
+	
 	const handleClick = (event: any) => {
 		setAnchorEl(anchorEl ? null : event.currentTarget);
 		setOpen(true);
@@ -100,7 +106,7 @@ export const RoleCard: React.FC<any> = (props) => {
 						<Typography variant='h3' className='extra-bold-font'>
 							{roleDetail.roleName.substring(0, Enums.MAX_LENGTH_ROLE_NAME)}
 
-							{checkPermission(getPermissionResult?.employeePermissions, editExistingRole) && (
+							{(props.isDefault !== true && checkPermission(getPermissionResult?.employeePermissions, editExistingRole)) && (
 								<Tooltip
 									{...(roleDetail.roleId === activeRoleId ? { open: true } : {})}
 									title={roleDetail.roleId === clonedRoleId ? `${t('manageDetailAndUsers')}` : `${t('clickEditText')}`}

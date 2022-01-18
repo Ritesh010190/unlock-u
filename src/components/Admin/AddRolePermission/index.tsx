@@ -70,6 +70,8 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		if (props.updateRoleNameFailed === true && props?.updateRoleNameError?.roleName) {
+			let rolesListData = Object.assign([], rolesList);
+			setRolesList(rolesListData);
 			enqueueSnackbar(props?.updateRoleNameError?.roleName, {
 				variant: 'error',
 				autoHideDuration: 2000,
