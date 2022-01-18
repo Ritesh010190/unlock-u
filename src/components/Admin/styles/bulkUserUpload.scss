@@ -7,7 +7,7 @@
 		@include flex;
 		@include align-items-center;
 		@include justify-space-between;
-		.MuiLink-root{
+		.MuiLink-root {
 			color: $primaryColor1;
 			text-decoration: underline;
 		}
@@ -57,18 +57,18 @@
 			text-decoration: underline;
 		}
 	}
-	.upload-result{
+	.upload-result {
 		margin-top: 2em;
 		padding: 1em 0;
 		@include flex;
 		@include justify-space-between;
 		border-top: 1.4px solid $primaryColor2Light7;
-		svg{
+		svg {
 			width: 14px;
 			height: 14px;
 			margin-right: 0.325em;
 		}
-		.no-error-mssg{
+		.no-error-mssg {
 			@include flex;
 			@include align-items-center;
 			svg {
@@ -76,11 +76,11 @@
 					fill: $otherColor11;
 				}
 			}
-			.MuiTypography-h6{
+			.MuiTypography-h6 {
 				color: $otherColor11;
 			}
 		}
-		.download-error-link{
+		.download-error-link {
 			@include flex;
 			@include align-items-center;
 			svg {
@@ -88,13 +88,13 @@
 					fill: $primaryColor1;
 				}
 			}
-			.MuiLink-root{
+			.MuiLink-root {
 				color: $primaryColor1;
 				font-weight: $fontMedium;
 			}
 		}
 	}
-	.note-content {
+	.note-text {
 		margin-top: 1em;
 		font-size: $fontSize5;
 		font-style: italic;
