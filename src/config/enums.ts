@@ -27,7 +27,7 @@ export enum Enums {
 
 	/**  */
 	ACTIVE = 'active',
-	
+
 	/** User team */
 	USER_TEAM_SORTING = 'employeeTeamResponses.teamName',
 

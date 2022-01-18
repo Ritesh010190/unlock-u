@@ -14,15 +14,16 @@ import { OKRButton } from '../../Common/OKRButton';
 import Feedback from '../../Feedback';
 import { getUserDetails } from '../../../config/utils';
 import { AskFeedbackIcon, GiveFeedbackIcon } from '../../../config/svg/PersonalFeedbackSvg';
+import { checkPermission } from '../../../config/rolePermission';
+import { feedbackModule } from '../../Admin/AdminConstant';
 
 export const TeamsPopperMenu: React.FC<any> = (props) => {
-	const { t, isLocked, currentUser, handleMenuAction, team, type, isTeamsDashboard } = props;
+	const { t, currentUser, handleMenuAction, team, type, isTeamsDashboard, getPermissionResult } = props;
+	console.log('props', props);
 	const [openMenu, setOpenMenu] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const [feedback, setFeedback] = useState<any>({ type: 0, open: false });
 	const userDetail: any = getUserDetails();
-
-	const [giveFeedback, setGiveFeedback] = useState<any>({ type: 0, open: false });
 
 	const handleToggle = (e: any) => {
 		e.preventDefault();
@@ -40,7 +41,12 @@ export const TeamsPopperMenu: React.FC<any> = (props) => {
 
 	return (
 		<Fragment>
-			<OKRButton className='kebab-icon' icon={<KebabIcon />} handleClick={handleToggle} />
+			{checkPermission(getPermissionResult?.employeePermissions, feedbackModule) ||
+			(!currentUser && team?.keyCount && team?.keyCount > 0) ? (
+				<OKRButton className='kebab-icon' icon={<KebabIcon />} handleClick={handleToggle} />
+			) : (
+				<></>
+			)}
 			<Popper
 				className='popper-menu-list okr-list-popper-menu'
 				open={openMenu}
@@ -55,21 +61,25 @@ export const TeamsPopperMenu: React.FC<any> = (props) => {
 								<MenuList id='menu-list-grow'>
 									{!currentUser &&
 										type === 'teams' && [
-											<MenuItem
-												key={'view-okr'}
-												onClick={(event: any) => {
-													event.preventDefault();
-													event.stopPropagation();
-													setAnchorEl(null);
-													setOpenMenu(false);
-													handleMenuAction('viewOKR', team, type);
-												}}
-											>
-												<ListItemIcon>
-													<ViewOkrIcon />
-												</ListItemIcon>
-												<ListItemText primary={t('viewOkr')} />
-											</MenuItem>,
+											checkPermission(getPermissionResult?.employeePermissions, feedbackModule) ? (
+												<MenuItem
+													key={'view-okr'}
+													onClick={(event: any) => {
+														event.preventDefault();
+														event.stopPropagation();
+														setAnchorEl(null);
+														setOpenMenu(false);
+														handleMenuAction('viewOKR', team, type);
+													}}
+												>
+													<ListItemIcon>
+														<ViewOkrIcon />
+													</ListItemIcon>
+													<ListItemText primary={t('viewOkr')} />
+												</MenuItem>
+											) : (
+												<></>
+											),
 										]}
 									{!currentUser && team?.keyCount && team?.keyCount > 0
 										? [
@@ -92,38 +102,46 @@ export const TeamsPopperMenu: React.FC<any> = (props) => {
 										: []}
 									{!currentUser &&
 										isTeamsDashboard && [
+											checkPermission(getPermissionResult?.employeePermissions, feedbackModule) ? (
+												<MenuItem
+													key={'req-feedback-okr'}
+													onClick={(event) => {
+														event.preventDefault();
+														event.stopPropagation();
+														setAnchorEl(null);
+														setOpenMenu(false);
+														setFeedback({ open: true, openGiveFeedback: false, reqType: 1 });
+													}}
+												>
+													<ListItemIcon>
+														<AskFeedbackIcon />
+													</ListItemIcon>
+													<ListItemText primary={t('requestFeedback')} />
+												</MenuItem>
+											) : (
+												<></>
+											),
+										]}
+									{team.leaderEmployeeId === userDetail.employeeId && [
+										checkPermission(getPermissionResult?.employeePermissions, feedbackModule) ? (
 											<MenuItem
-												key={'req-feedback-okr'}
+												key={'giveFeedBack-teams'}
 												onClick={(event) => {
 													event.preventDefault();
 													event.stopPropagation();
 													setAnchorEl(null);
 													setOpenMenu(false);
-													setFeedback({ open: true, openGiveFeedback: false, reqType: 1 });
+													setFeedback({ openGiveFeedback: true, open: false, reqType: 1 });
 												}}
 											>
 												<ListItemIcon>
-													<AskFeedbackIcon />
+													<GiveFeedbackIcon />
 												</ListItemIcon>
-												<ListItemText primary={t('requestFeedback')} />
-											</MenuItem>,
-										]}
-									{team.leaderEmployeeId === userDetail.employeeId && [
-										<MenuItem
-											key={'giveFeedBack-teams'}
-											onClick={(event) => {
-												event.preventDefault();
-												event.stopPropagation();
-												setAnchorEl(null);
-												setOpenMenu(false);
-												setFeedback({ openGiveFeedback: true, open: false, reqType: 1 });
-											}}
-										>
-											<ListItemIcon>
-												<GiveFeedbackIcon />
-											</ListItemIcon>
-											<ListItemText primary={t('giveFeedback')} />
-										</MenuItem>,
+												<ListItemText primary={t('giveFeedback')} />
+											</MenuItem>
+										) : (
+											<></>
+										),
 									]}
 								</MenuList>
 							</ClickAwayListener>
@@ -142,7 +160,6 @@ export const TeamsPopperMenu: React.FC<any> = (props) => {
 					userDetail={userDetail}
 					type={'teamsOkrCard'}
 					currentUser={currentUser}
-					// resetNotificationData={resetFeedback}
 					{...props}
 				/>
 			)}
@@ -159,7 +176,6 @@ export const TeamsPopperMenu: React.FC<any> = (props) => {
 					userDetail={userDetail}
 					type={'teamsOkrCardGiveFeedBack'}
 					teamsGiveFeedBack={true}
-					// resetNotificationData={resetFeedback}
 					{...props}
 				/>
 			)}

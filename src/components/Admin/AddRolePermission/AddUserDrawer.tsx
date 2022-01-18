@@ -39,6 +39,7 @@ const AddUserDrawer: React.FC<any> = (props) => {
 						<MultiSelect
 							key={'employeeSelect'}
 							{...props}
+							isMulti={true}
 							selectedOptions={employeeList}
 							optionsList={userList}
 							onSelectOption={onSelectEmployee}
@@ -46,6 +47,7 @@ const AddUserDrawer: React.FC<any> = (props) => {
 							placeHolder={t('selectFromList')}
 							noOptionsMessage={t('userNotFound')}
 							showNoOptions={true}
+							performSearch={() => {}}
 						/>
 					</FormControl>
 					<Box className='action-btn'>
