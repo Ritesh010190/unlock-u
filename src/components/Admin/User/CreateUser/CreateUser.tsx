@@ -87,12 +87,15 @@ export const CreateUser: React.FC<any> = (props) => {
 					handleMenuClick(event, 'addNewUsers');
 				}
 			} else {
-				/*enqueueSnackbar(t('errorWhileAddingUser'), {
-					variant: 'error',
-					autoHideDuration: 5000,
-				});*/
 				if (response?.data?.messageList) {
-					setFormError(response?.data?.messageList);
+					if(response?.data?.messageList.message) {
+						enqueueSnackbar(response?.data?.messageList.message, {
+							variant: 'error',
+							autoHideDuration: 5000,
+						});
+					} else{
+						setFormError(response?.data?.messageList);
+					}
 				}
 			}
 		}
