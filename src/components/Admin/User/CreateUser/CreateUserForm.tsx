@@ -300,7 +300,8 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									formError[userDataFields.employeeCode] &&
 									formError[userDataFields.employeeCode] && (
 										<>
-											<ErrorIcon /> {(formError[userDataFields.employeeCode] && formError[userDataFields.employeeCode]) || ''}
+											<ErrorIcon />{' '}
+											{(formError[userDataFields.employeeCode] && formError[userDataFields.employeeCode]) || ''}
 										</>
 									)
 								}
