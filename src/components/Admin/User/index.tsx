@@ -473,14 +473,16 @@ export const User: React.FC<any> = (props) => {
 								<span className='sortable-label'>
 									<span className='txt-wrap'>{t('teamLabel')}</span>
 									<UserTeamSearchFilter
+										{...props}
 										fetchUsers={fetchUsers}
 										sortUserList={sortUserList}
-										{...props}
 										pageSize={pageSize}
 										sortingColumn={sortingColumn}
 										setSortingColumn={setSortingColumn}
 										setSortOrder={setSortOrder}
 										setSelectedTeams={setSelectedTeams}
+										pageIndex={pageIndex}
+										setPageIndex={setPageIndex}
 									/>
 								</span>
 							</Typography>

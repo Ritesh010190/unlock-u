@@ -32,7 +32,7 @@ import { useTranslation } from 'react-i18next';
 import { Enums } from '../../../config/enums';
 
 export const UserTeamSearchFilter: React.FC<any> = (props) => {
-	const { allOrganisations, sortingColumn, setSortOrder, setSelectedTeams, setSortingColumn } = props;
+	const { allOrganisations, sortingColumn, setSortOrder, setSelectedTeams, setSortingColumn, setPageIndex } = props;
 	const [openFilter, setOpenFilter] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const [organisations, setOrganisations] = useState<any>([]);
@@ -52,7 +52,7 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 	};
 
 	useEffect(() => {
-		if (sortingColumn !== 'team') {
+		if (sortingColumn !== Enums.USER_TEAM_SORTING) {
 			updateOrganisation();
 			setSelectedTeams([]);
 		}
@@ -144,6 +144,7 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 				teamToFilter: getAllSelectedIds,
 			});
 			setSelectedTeams(getAllSelectedIds);
+			setPageIndex(1);
 			handleToggleFilter();
 		} else {
 			setTeamError(t('selectOrg'));
@@ -158,7 +159,7 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 
 		let getAllSelectedIds = _.map(getFilterList, 'organisationId');
 		setOrganisations(setOrder);
-		setSortingColumn('team');
+		setSortingColumn(Enums.USER_TEAM_SORTING);
 		setSortOrder(sortType);
 		props.fetchUsers({
 			listingPageIndex: 1,
@@ -167,6 +168,8 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 			sortOrder: sortType,
 			teamToFilter: getAllSelectedIds || [],
 		});
+		setSelectedTeams(getAllSelectedIds);
+		setPageIndex(1);
 	};
 
 	const handleOrganisationSearch = (event: React.ChangeEvent<HTMLInputElement>) => {
