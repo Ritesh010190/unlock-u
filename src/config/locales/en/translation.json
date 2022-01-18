@@ -58,6 +58,8 @@
 	"lastNamePlaceholder": "Type Last Name",
 	"firstNameRequired": "Please enter First Name",
 	"lastNameRequired": "Please enter Last Name",
+	"firstNameInvalid": "First Name is not valid",
+	"lastNameInvalid": "Last Name is not valid",
 	"emailLabel": "Email",
 	"emailPlaceholder": "Type email ID...",
 	"emailRequired": "Email is required",

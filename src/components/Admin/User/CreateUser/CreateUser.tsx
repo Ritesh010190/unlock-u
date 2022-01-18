@@ -80,6 +80,7 @@ export const CreateUser: React.FC<any> = (props) => {
 				});
 
 				if (addAnother === true) {
+					setAddAnother(!addAnother);
 					setUserFormData(prepareAddAnotherFormData(userFormData));
 				} else {
 					handleMenuClick(event, 'addNewUsers');
