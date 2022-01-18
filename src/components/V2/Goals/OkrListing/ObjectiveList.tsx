@@ -993,7 +993,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															)}
 														</Box>
 													)}
-													{(currentUser || kr.isCollaborator) && !kr.isContributor ? (
+													{(currentUser || kr.isCollaborator) && !kr.isContributor && !isLocked ? (
 														<Fragment>
 															<OKRButton
 																className='button-gray-border'
