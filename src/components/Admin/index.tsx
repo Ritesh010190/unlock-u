@@ -42,7 +42,7 @@ export const Admin: React.FC<any> = (props: any) => {
 		if (type === 'addNewUsers') {
 			setOpenCreateUserDrawer(!openCreateUserDrawer);
 		} else {
-			setOpenRolePermissionDrawer(!openRolePermissionDrawer);
+			setOpenRolePermissionDrawer((prevState) => !prevState);
 		}
 	};
 
@@ -75,6 +75,15 @@ export const Admin: React.FC<any> = (props: any) => {
 				<AdminTabPanel value={tabSelected} index={2} className='admin-org-tab'>
 					<Organizations {...props} tabSelected={tabSelected} />
 				</AdminTabPanel>
+				
+				{openRolePermissionDrawer && tabSelected === 0 &&
+					<RolesPermissionList
+						{...props}
+						tabSelected={tabSelected}
+						openRolePermissionDrawer={openRolePermissionDrawer}
+						handleMenuClick={handleMenuClick}
+					/>
+				}
 			</Box>
 		</Fragment>
 	);
