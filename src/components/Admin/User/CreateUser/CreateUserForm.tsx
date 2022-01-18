@@ -1,8 +1,7 @@
-import { Box, TextField, Typography, MenuItem, Select, FormLabel, Tooltip } from '@material-ui/core';
+import { Box, TextField, Typography, FormLabel } from '@material-ui/core';
 import { Autocomplete } from '@material-ui/lab';
 import React, { Fragment, useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { RightArrowIcon } from '../../svg/CommonSvgIcon';
 import {
 	EmailIdIcon,
 	EmployeeIDIcon,
@@ -13,14 +12,13 @@ import {
 	TeamsIcon,
 } from '../../svg/formElementIcons';
 import _ from 'lodash';
-import { getLocalStorageItem } from '../../../../services/StorageService';
 import { MultiSelect } from '../../CommonComponent/MultiSelect';
 import { userDataFields } from '../UsersHelper';
 import { NoSearchRecord } from '../../CommonComponent/NoSearchRecord';
 import { getTooltipLicense } from '../../../../config/utils';
 import { InformationMessage } from '../../CommonComponent/InformationMessage';
 import { Enums } from '../../../../config/enums';
-import { USerRoleDropDown } from '../../CommonComponent/UserRoleDropdown';
+import { USER_ROLE_ID } from '../../../../config/users';
 
 export const CreateUserForm: React.FC<any> = (props) => {
 	const {
@@ -39,14 +37,14 @@ export const CreateUserForm: React.FC<any> = (props) => {
 		licenseDetails,
 		getLicenseDetails,
 	} = props;
-	const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
-	const regex = /(<([^>]+)>)/gi;
 	const [designationList, setDesignationList] = useState<string[]>([]);
 	const [reportingToOptions, setReportingToOptions] = useState<any>([]);
 	const [teamsOptions, setTeamsOptions] = useState<any>([]);
+	const [rolesOptions, setRolesOptions] = useState<any>([]);
 	const [emptyRecords, setEmptyRecords] = useState<any>({
 		reportingTo: false,
 		team: false,
+		roleId: false,
 	});
 	const { t } = useTranslation();
 	useEffect(() => {
@@ -57,8 +55,29 @@ export const CreateUserForm: React.FC<any> = (props) => {
 	useEffect(() => {
 		if (!rolesDataResult || rolesDataResult.length === 0) {
 			getActiveRoles();
+		} else {
+			let defaultRole: any = [];
+			let rolesOptionsList = rolesDataResult.map((rolesData: any) => {
+				if (rolesData.roleId === USER_ROLE_ID) {
+					defaultRole.push({
+						...rolesData,
+						label: rolesData.roleName,
+						value: rolesData.roleId,
+					});
+				}
+				return {
+					...rolesData,
+					label: rolesData.roleName,
+					value: rolesData.roleId,
+				};
+			});
+			if (!isEditForm && rolesOptionsList.length > 0) {
+				setUserFieldData(userDataFields.roleId, defaultRole);
+			}
+			setRolesOptions(rolesOptionsList);
 		}
 	}, [rolesDataResult]);
+
 	useEffect(() => {
 		if (!listOrgResult || listOrgResult.length === 0) {
 			fetchOrganizationsList();
@@ -77,11 +96,10 @@ export const CreateUserForm: React.FC<any> = (props) => {
 						};
 					})
 				);
-			} else {
-				setEmptyRecords({ ...emptyRecords, team: true });
 			}
 		}
 	}, [listOrgResult]);
+
 	/**
 	 * Designation on change funtion to initiate throttle call
 	 * @param e event
@@ -91,6 +109,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 		const { value } = e.target;
 		delayedQuery(value);
 	};
+
 	/**
 	 * delay user typing and call api when user stops typing
 	 */
@@ -338,6 +357,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 										setReportingToOptions([]);
 										setEmptyRecords({ ...emptyRecords, reportingTo: false });
 									}}
+									isMulti={true}
 									customFilter={() => {}}
 									placeHolder={t('searchReportingTo')}
 									noOptionsMessage={<NoSearchRecord />}
@@ -368,16 +388,26 @@ export const CreateUserForm: React.FC<any> = (props) => {
 										setUserFieldData(userDataFields.teamId, value);
 									}}
 									customFilter={(option: any, searchText: any) => {
-										if (option.label.toLowerCase().includes(searchText.toLowerCase())) {
+										if (searchText.length >= 3 && option.label.toLowerCase().includes(searchText.toLowerCase())) {
 											return true;
 										}
 									}}
 									placeHolder={t('assignTeam')}
+									isMulti={true}
 									noOptionsMessage={<NoSearchRecord />}
 									showNoOptions={emptyRecords.team === true}
 									fetchAsyncData={false}
 									isSingleSelection={true}
-									performSearch={() => {}}
+									performSearch={(searchText: string) => {
+										if (searchText.length > 3) {
+											setEmptyRecords({ ...emptyRecords, team: true });
+										} else {
+											setEmptyRecords({ ...emptyRecords, team: false });
+										}
+									}}
+									blurCalled={() => {
+										setEmptyRecords({ ...emptyRecords, team: false });
+									}}
 									closeMenuOnSelect={true}
 									labelTemplate={'teamAvatarLabel'}
 									selectClassName={'select-search-dropdown select-search-team-dropdown'}
@@ -393,38 +423,32 @@ export const CreateUserForm: React.FC<any> = (props) => {
 							<Typography variant='h4'>{t('assignRoleLabel')}</Typography>
 						</Box>
 						<Box className='drawer-input-field drawer-field-col1-bigsize'>
-							<Select
-								value={userFormData.roleId}
-								displayEmpty
-								MenuProps={{
-									anchorOrigin: {
-										vertical: 'top',
-										horizontal: 'left',
-									},
-									transformOrigin: {
-										vertical: 'top',
-										horizontal: 'left',
-									},
-									PopoverClasses: { paper: 'assign-role-menu' },
-									getContentAnchorEl: null,
+							<MultiSelect
+								key={'rolesIdDropdown'}
+								selectedOptions={getUserFieldData(userDataFields.roleId)}
+								optionsList={rolesOptions}
+								onSelectOption={(value: any) => {
+									setUserFieldData(userDataFields.roleId, value);
 								}}
-								onChange={(e: any) => {
-									setUserFieldData(userDataFields.roleId, e.target.value);
+								customFilter={(option: any, searchText: any) => {
+									if (option.label.toLowerCase().includes(searchText.toLowerCase())) {
+										return true;
+									}
 								}}
-								IconComponent={() => <RightArrowIcon />}
-								className='field-col1 assign-role-select-box'
-							>
-								{rolesDataResult.map((roleData: any) => {
-									return (
-										<MenuItem value={roleData.roleId}>
-											<Box className='role-info'>
-												<Typography variant='h4'>{roleData.roleName}</Typography>
-												<Typography variant='body2'>{roleData.roleDescription.replace(regex, '')}</Typography>
-											</Box>
-										</MenuItem>
-									);
-								})}
-							</Select>
+								placeHolder={t('assignRoleLabel')}
+								noOptionsMessage={<NoSearchRecord />}
+								showNoOptions={emptyRecords.roleId === true}
+								fetchAsyncData={false}
+								isSingleSelection={false}
+								performSearch={() => {}}
+								closeMenuOnSelect={true}
+								labelTemplate={'onlyLabel'}
+								isMulti={false}
+								selectClassName={'user-role-dropdown field-col1'}
+								selectClassNamePrefix={'user-role'}
+								error={(formError[userDataFields.roleId] && formError[userDataFields.roleId]) || ''}
+								helperText={(formError[userDataFields.roleId] && formError[userDataFields.roleId]) || ''}
+							/>
 
 							{/* <Box className='field-col2 mng-permission-link'>
 								<OKRButton
@@ -435,9 +459,6 @@ export const CreateUserForm: React.FC<any> = (props) => {
 								<Typography variant='subtitle1'>{t('managePermissionsHelpText')}</Typography>
 							</Box> */}
 						</Box>
-						{/* <Box className='drawer-input-field drawer-field-col1-bigsize'>
-							<USerRoleDropDown />
-						</Box> */}
 					</Box>
 					<Box className='note-text'>
 						<Typography variant='subtitle1'>

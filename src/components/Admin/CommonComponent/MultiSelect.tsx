@@ -23,8 +23,10 @@ export const MultiSelect: React.FC<any> = (props) => {
 		showNoOptions,
 		selectClassName,
 		selectClassNamePrefix,
+		isMulti,
 		helperText,
 		error,
+		blurCalled,
 	} = props;
 	const formatOptionLabel = ({ value, label, emailId, imagePath, secondaryText, count }: any) => {
 		switch (labelTemplate) {
@@ -113,38 +115,46 @@ export const MultiSelect: React.FC<any> = (props) => {
 				onSelectOption(selectedVal);
 			}
 		} else {
-			onSelectOption(selectedVal);
+			if (isMulti === false) {
+				onSelectOption([selectedVal]);
+			} else {
+				onSelectOption(selectedVal);
+			}
 		}
 	};
 	return (
-		<Select
-			key={key}
-			isMulti
-			closeMenuOnSelect={closeMenuOnSelect === true}
-			options={optionsList}
-			value={selectedOptions}
-			formatOptionLabel={formatOptionLabel}
-			placeholder={placeHolder}
-			onChange={updateSelection}
-			onInputChange={(value) => {
-				if (fetchAsyncData === true) {
+		<Box className={`width-100 ${helperText && helperText !== '' ? 'helperText-bottom' : ''}`}>
+			<Select
+				key={key}
+				isMulti={isMulti}
+				closeMenuOnSelect={closeMenuOnSelect === true}
+				options={optionsList}
+				value={selectedOptions}
+				formatOptionLabel={formatOptionLabel}
+				placeholder={placeHolder}
+				onChange={updateSelection}
+				onInputChange={(value) => {
 					handleSearchThrottled(value);
-				}
-			}}
-			filterOption={(option: any, searchText: any) => {
-				if (fetchAsyncData === true) {
-					return true;
-				} else {
-					return customFilter(option, searchText);
-				}
-			}}
-			noOptionsMessage={() => (showNoOptions === true ? noOptionsMessage : null)}
-			className={selectClassName}
-			classNamePrefix={selectClassNamePrefix}
-			aria-errormessage={error}
-			aria-invalid={error !== ''}
-			aria-label={error}
-			isClearable={false}
-		/>
+				}}
+				filterOption={(option: any, searchText: any) => {
+					if (fetchAsyncData === true) {
+						return true;
+					} else {
+						return customFilter(option, searchText);
+					}
+				}}
+				onBlur={() => {
+					blurCalled && blurCalled();
+				}}
+				noOptionsMessage={() => (showNoOptions === true ? noOptionsMessage : null)}
+				className={selectClassName}
+				classNamePrefix={selectClassNamePrefix}
+				aria-errormessage={error}
+				aria-invalid={error !== ''}
+				aria-label={error}
+				isClearable={false}
+			/>
+			{helperText && helperText !== '' ? <p className='MuiFormHelperText-root Mui-error'>{helperText}</p> : <></>}
+		</Box>
 	);
 };
