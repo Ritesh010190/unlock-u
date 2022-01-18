@@ -36,6 +36,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 		setFormEdited,
 		licenseDetails,
 		getLicenseDetails,
+		licenseDetailsStatus,
 	} = props;
 	const [designationList, setDesignationList] = useState<string[]>([]);
 	const [reportingToOptions, setReportingToOptions] = useState<any>([]);
@@ -48,10 +49,10 @@ export const CreateUserForm: React.FC<any> = (props) => {
 	});
 	const { t } = useTranslation();
 	useEffect(() => {
-		if (!licenseDetails || Object.keys(licenseDetails).length === 0) {
+		if (licenseDetailsStatus === '' && (!licenseDetails || Object.keys(licenseDetails).length === 0)) {
 			getLicenseDetails();
 		}
-	}, [licenseDetails]);
+	}, [licenseDetails, licenseDetailsStatus]);
 	useEffect(() => {
 		if (!rolesDataResult || rolesDataResult.length === 0) {
 			getActiveRoles();
@@ -177,11 +178,17 @@ export const CreateUserForm: React.FC<any> = (props) => {
 		<Fragment>
 			{licenseDetails && licenseDetails.availableLicense <= Enums.LICENSE_THRESHOLD ? (
 				<InformationMessage
-					messageText={t('lessThenFiveSeatsAvailable', { availableLicense: licenseDetails.availableLicense })}
-					title={`${getTooltipLicense(licenseDetails.availableLicense, licenseDetails.bufferLicense, t)}`}
+					messageText={t('lessThenFiveSeatsAvailable', {
+						availableLicense: licenseDetails.availableLicense > 0 ? licenseDetails.availableLicense : 0,
+					})}
+					title={`${getTooltipLicense(
+						licenseDetails.availableLicense > 0 ? licenseDetails.availableLicense : 0,
+						licenseDetails.bufferLicense,
+						t
+					)}`}
 					icon={false}
 					toolTipClassName={
-						licenseDetails.availableLicense === 0 ||
+						licenseDetails.availableLicense <= 0 ||
 						(licenseDetails.availableLicense === 0 && licenseDetails.bufferLicense === 0)
 							? 'tooltip-admin-layout3'
 							: 'tooltip-admin-layout2'

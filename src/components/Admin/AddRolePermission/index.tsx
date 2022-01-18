@@ -285,9 +285,7 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 		<Fragment>
 			<Box className='admin-tabpanel-inner'>
 				<Box className='admin-tabpanel-head'>
-					{tabSelected === 1 &&
-						<Typography variant='h2'>{t('manageRolePermission')}</Typography>
-					}
+					{tabSelected === 1 && <Typography variant='h2'>{t('manageRolePermission')}</Typography>}
 				</Box>
 				<RoleListing
 					{...props}
