@@ -88,12 +88,12 @@ export const CreateUser: React.FC<any> = (props) => {
 				}
 			} else {
 				if (response?.data?.messageList) {
-					if(response?.data?.messageList.message) {
+					if (response?.data?.messageList.message) {
 						enqueueSnackbar(response?.data?.messageList.message, {
 							variant: 'error',
 							autoHideDuration: 5000,
 						});
-					} else{
+					} else {
 						setFormError(response?.data?.messageList);
 					}
 				}
