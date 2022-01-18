@@ -212,15 +212,15 @@ export const AlignmentListing: React.FC<any> = (props) => {
 		// setGoalDetail({});
 		if (!currentUser && userDetail && userDetail.employeeId && !isDashboard && cycleId !== 0) {
 			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
-			props.getDashboardDetail(data, isLoader);
+			props.getDashboardDetail && props.getDashboardDetail(data, isLoader);
 		} else if (currentUser && currentUser.employeeId && cycleId !== 0) {
 			const data = `empId=${currentUser.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
-			props.getEmployeeViewGoals(data);
+			props.getEmployeeViewGoals && props.getEmployeeViewGoals(data);
 		} else if (isDashboard && cycleId !== 0 && !currentUser) {
 			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			// added CASE: team - so that api can triggered when team-okr progress updated.
 			if (props.okrType === 'goal' || props.okrType === 'team') {
-				props.getDashboardDetail(data, isLoader);
+				props.getDashboardDetail && props.getDashboardDetail(data, isLoader);
 			}
 		}
 	};
