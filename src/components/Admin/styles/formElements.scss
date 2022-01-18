@@ -155,12 +155,19 @@ body.admin-body-class {
 					margin-bottom: 0px;
 				}
 			}
-			.MuiFormLabel-root.Mui-error {
+			.MuiFormLabel-root.Mui-error,
+			&.select-error .MuiFormLabel-root {
+				color: $otherColor11;
 				svg {
 					path {
 						fill: $otherColor11;
 						stroke: none;
 					}
+				}
+			}
+			.select-search-dropdown {
+				.react-select__control {
+					border-color: $otherColor11;
 				}
 			}
 		}
@@ -210,6 +217,7 @@ body.admin-body-class {
 			.helperText-bottom {
 				.MuiFormHelperText-root {
 					bottom: -26px !important;
+					z-index: 9;
 				}
 			}
 		}
