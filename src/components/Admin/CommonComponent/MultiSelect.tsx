@@ -98,7 +98,7 @@ export const MultiSelect: React.FC<any> = (props) => {
 		delayedQuery(value);
 	};
 	const delayedQuery = useCallback(
-		_.debounce((q) => _handleSearch(q), 800),
+		_.debounce((q) => _handleSearch(q), 500),
 		[]
 	);
 	const _handleSearch = async (value: string) => {
