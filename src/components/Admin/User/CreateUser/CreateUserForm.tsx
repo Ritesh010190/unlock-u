@@ -376,8 +376,8 @@ export const CreateUserForm: React.FC<any> = (props) => {
 						</Box>
 						<Box className={`drawer-input-field drawer-input-field-col2`}>
 							<Box
-								className={`field-col2 helperText-bottom  ${
-									formError[userDataFields.teamId] && formError[userDataFields.teamId] ? 'select-error' : ''
+								className={`field-col2 ${
+									(formError[userDataFields.teamId] && formError[userDataFields.teamId]) ? 'select-error helperText-bottom ' : ''
 								}`}
 							>
 								<FormLabel>
@@ -458,8 +458,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 								isMulti={false}
 								selectClassName={'user-role-dropdown field-col1'}
 								selectClassNamePrefix={'user-role'}
-								error={(formError[userDataFields.roleId] && formError[userDataFields.roleId]) || ''}
-								helperText={(formError[userDataFields.roleId] && formError[userDataFields.roleId]) || ''}
+								disableSearch={true}
 							/>
 
 							{/* <Box className='field-col2 mng-permission-link'>

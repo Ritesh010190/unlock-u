@@ -25,8 +25,8 @@ export const MultiSelect: React.FC<any> = (props) => {
 		selectClassNamePrefix,
 		isMulti,
 		helperText,
-		error,
 		blurCalled,
+		disableSearch,
 	} = props;
 	const formatOptionLabel = ({ value, label, emailId, imagePath, secondaryText, count }: any) => {
 		switch (labelTemplate) {
@@ -149,11 +149,9 @@ export const MultiSelect: React.FC<any> = (props) => {
 				noOptionsMessage={() => (showNoOptions === true ? noOptionsMessage : null)}
 				className={selectClassName}
 				classNamePrefix={selectClassNamePrefix}
-				aria-errormessage={error}
-				aria-invalid={error !== ''}
-				aria-label={error}
 				isClearable={false}
 				//menuIsOpen={true}
+				isSearchable={!disableSearch}
 			/>
 			{helperText && helperText !== '' ? <p className='MuiFormHelperText-root Mui-error'>{helperText}</p> : <></>}
 		</Box>
