@@ -57,15 +57,41 @@
 			text-decoration: underline;
 		}
 	}
-	.error-log-link {
+	.upload-result{
+		margin-top: 2em;
+		padding: 1em 0;
 		@include flex;
-		justify-content: flex-end;
-		.error-log-btn {
-			color: $otherColor11;
-			background: none;
-			border: none;
-			text-decoration: underline;
-			padding: 0;
+		@include justify-space-between;
+		border-top: 1.4px solid $primaryColor2Light7;
+		svg{
+			width: 14px;
+			height: 14px;
+			margin-right: 0.325em;
+		}
+		.no-error-mssg{
+			@include flex;
+			@include align-items-center;
+			svg {
+				path {
+					fill: $otherColor11;
+				}
+			}
+			.MuiTypography-h6{
+				color: $otherColor11;
+			}
+		}
+		.download-error-link{
+			@include flex;
+			@include align-items-center;
+			svg {
+				path {
+					fill: $primaryColor1;
+				}
+			}
+			.MuiLink-root{
+				color: $primaryColor1;
+				font-weight: $fontMedium;
+			}
 		}
 	}
 	.note-content {
@@ -97,6 +123,7 @@
 			border: 1px solid $otherColor8;
 			@include border-radius(5px);
 			@include flex;
+			@include align-items-center;
 			p {
 				color: $whiteColor;
 				padding: 0.2em;
@@ -107,8 +134,8 @@
 				min-width: auto;
 				z-index: 99;
 				font-size: $fontSize3;
-				width: 2.15em;
-				height: 2.15em;
+				width: 14px;
+				height: 14px;
 				@include border-radius(100%);
 				svg {
 					path {
