@@ -173,10 +173,16 @@
 					white-space: normal;
 				}
 				&:hover {
-					background: $otherColor14;
+					background: $otherColor14 !important;
 				}
 				&.user-role__option--is-selected {
-					background: $secondaryColor2;
+					background: $secondaryColor2 !important;
+					&:hover {
+						background: $secondaryColor2 !important;
+					}
+				}
+				&.user-role__option--is-focused {
+					background: none;
 				}
 			}
 		}
@@ -232,7 +238,11 @@
 		}
 
 		.react-select__value-container {
-			padding: 0.5em 14px;
+			padding: 0.5em 1em;
+			margin: 0px;
+			.react-select__input-container {
+				margin: 0px;
+			}
 			.react-select__multi-value {
 				background: $otherColor20;
 				@include border-radius(24px);
@@ -292,6 +302,7 @@
 		.react-select__placeholder {
 			color: $primaryColor2Light5;
 			font-weight: normal;
+			margin: 0px;
 		}
 		.react-select__indicators {
 			.react-select__indicator-separator,
@@ -319,11 +330,11 @@
 	}
 	&.select-search-team-dropdown {
 		.react-select__control {
-			cursor: pointer;
+			//cursor: pointer;
 			&.react-select__control--menu-is-open {
-				cursor: initial;
+				//cursor: initial;
 				.react-select__dropdown-indicator {
-					@include transform(rotate(180deg));
+					//@include transform(rotate(180deg));
 				}
 			}
 

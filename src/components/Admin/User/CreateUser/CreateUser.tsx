@@ -80,15 +80,16 @@ export const CreateUser: React.FC<any> = (props) => {
 				});
 
 				if (addAnother === true) {
+					setAddAnother(!addAnother);
 					setUserFormData(prepareAddAnotherFormData(userFormData));
 				} else {
 					handleMenuClick(event, 'addNewUsers');
 				}
 			} else {
-				enqueueSnackbar(t('errorWhileAddingUser'), {
+				/*enqueueSnackbar(t('errorWhileAddingUser'), {
 					variant: 'error',
 					autoHideDuration: 5000,
-				});
+				});*/
 				if (response?.data?.messageList) {
 					setFormError(response?.data?.messageList);
 				}
