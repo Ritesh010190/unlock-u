@@ -394,8 +394,8 @@
 				}
 			}
 		}
-		.team-list-actions {
-			padding: 0 1em;
+		.team-list-actions{
+			padding: 0.5em 1em;
 			@include flex;
 			@include align-items-center;
 			@include justify-space-between;
@@ -411,6 +411,21 @@
 				background-color: $primaryColor1;
 				@include border-radius(6px);
 				text-transform: uppercase !important;
+			}
+			.cancle-btn{
+				padding: 0;
+				color: $secondaryColor1;
+				font-size: $fontSize6;
+				line-height: $lineHeight3;
+				font-weight: $fontBold;
+				text-transform: uppercase!important;
+				.MuiTouchRipple-root{
+					display: none;
+				}
+				&:hover{
+					text-decoration: underline;
+					background: transparent;
+				}
 			}
 		}
 		.user-team-lists {
@@ -486,6 +501,7 @@
 			align-items: center;
 			.MuiTypography-body1 {
 				font-size: $fontSize4;
+				cursor: pointer;
 			}
 			.MuiListItemIcon-root {
 				svg {

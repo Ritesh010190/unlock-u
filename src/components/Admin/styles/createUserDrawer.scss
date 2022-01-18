@@ -49,7 +49,7 @@
 			padding: 0.8125em 4.0625em 0.8125em 1.25em;
 			@include flex;
 			align-items: center;
-			min-height: 81px;
+			min-height: 50px;
 			&:last-child {
 				border-bottom: 0px;
 			}
@@ -79,9 +79,10 @@
 	.user-role__control {
 		background: $otherColor5;
 		padding: 0.75em 3.75em 0.75em 1.3125em;
-		min-height: 81px;
-		border: 1.4px solid rgba(161, 171, 185, 0.5);
+		min-height: 80px;
+		border: 1.4px solid $otherColor17Light1;
 		@include border-radius(6px);
+		cursor: pointer;
 		&:hover {
 			border: 1.4px solid $otherColor17Light1;
 		}
@@ -93,6 +94,7 @@
 			z-index: 9;
 			@include border-radius(6px 6px 0 0);
 			border-bottom: 0px;
+			box-shadow: none;
 			.user-role__dropdown-indicator {
 				@include transform(rotate(180deg));
 			}
@@ -133,8 +135,9 @@
 	}
 
 	.user-role__menu {
-		@include box-shadow(0px 3px 5px -1px $primaryColor1Light2);
-		@include border-radius(0 0 6px 6px);
+		@include box-shadow(0px 0px 5px $primaryColor1Light2);
+		//box-shadow: -2px 2px 5px -2px $primaryColor1Light2, 2px 2px 5px -2px $primaryColor1Light2;
+		@include border-radius(6px);
 		border: 1.4px solid $primaryColor1;
 		border-top: 0px;
 		background: $whiteColor;
@@ -142,20 +145,22 @@
 		margin: 0 0 0 0;
 		padding-top: 0;
 		overflow: hidden;
-		z-index: 99;
+		//z-index: 99;
+		top: 0px;
+		padding-top: 80px;
 		> div {
 			@include custom-scrollbar;
 		}
 		.user-role__menu-list {
 			padding: 0;
 			margin: 0;
-			max-height: 405px;
+			max-height: 250px;
 			.user-role__option {
 				border-bottom: 1.4px solid $otherColor14;
 				padding: 0.8125em 4.0625em 0.8125em 1.25em;
 				@include flex;
 				align-items: center;
-				min-height: 81px;
+				min-height: 50px;
 				cursor: pointer;
 				&:last-child {
 					border-bottom: 0px;
@@ -295,7 +300,7 @@
 				background: url(../images/down-arrow.svg) no-repeat center center;
 				width: 13px;
 				height: 13px;
-				margin-right: 0.375em;
+				margin-right: 10px;
 				@include transition(0.3s);
 				svg {
 					display: none;
@@ -312,6 +317,14 @@
 	}
 	&.select-search-team-dropdown {
 		.react-select__control {
+			cursor: pointer;
+			&.react-select__control--menu-is-open {
+				cursor: initial;
+				.react-select__dropdown-indicator {
+					@include transform(rotate(180deg));
+				}
+			}
+
 			.react-select__value-container {
 				.react-select__multi-value {
 					.react-select__multi-value__label {
