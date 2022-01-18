@@ -126,6 +126,7 @@ body.admin-body-class {
 			}
 		}
 		.helperText-bottom {
+			position: relative;
 			.MuiFormHelperText-root {
 				left: 0;
 				top: auto;
@@ -222,6 +223,9 @@ body.admin-body-class {
 			}
 			.field-col2 {
 				width: 40%;
+			}
+			.width-100 {
+				width: 100%;
 			}
 		}
 		.field-col1 {
