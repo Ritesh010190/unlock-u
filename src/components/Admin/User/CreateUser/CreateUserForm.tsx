@@ -457,7 +457,11 @@ export const CreateUserForm: React.FC<any> = (props) => {
 						<Box className='field-head'>
 							<Typography variant='h4'>{t('assignRoleLabel')}</Typography>
 						</Box>
-						<Box className='drawer-input-field drawer-field-col1-bigsize'>
+						<Box className={`drawer-input-field drawer-field-col1-bigsize ${
+									formError[userDataFields.roleId] && formError[userDataFields.roleId]
+										? 'select-error helperText-bottom '
+										: ''
+								}`}>
 							<MultiSelect
 								key={'rolesIdDropdown'}
 								selectedOptions={getUserFieldData(userDataFields.roleId)}
@@ -482,6 +486,16 @@ export const CreateUserForm: React.FC<any> = (props) => {
 								selectClassName={'user-role-dropdown field-col1'}
 								selectClassNamePrefix={'user-role'}
 								disableSearch={true}
+								error={(formError[userDataFields.roleId] && formError[userDataFields.roleId]) || ''}
+								helperText={
+									formError[userDataFields.roleId] &&
+									formError[userDataFields.roleId] && (
+										<>
+											<ErrorIcon />{' '}
+											{(formError[userDataFields.roleId] && formError[userDataFields.roleId]) || ''}
+										</>
+									)
+								}
 							/>
 
 							{/* <Box className='field-col2 mng-permission-link'>
