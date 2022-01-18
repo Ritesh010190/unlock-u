@@ -124,7 +124,7 @@ body.admin-body-class {
 				height: 14px;
 				margin-right: 0.5em;
 				vertical-align: middle;
-				margin-top: 4px;
+				margin-top: 3px;
 				path {
 					fill: $otherColor11;
 				}
@@ -251,6 +251,9 @@ body.admin-body-class {
 				.MuiFormHelperText-root {
 					bottom: -52px !important;
 					max-width: 300px;
+					svg {
+						margin-top: 4px !important;
+					}
 				}
 			}
 		}
