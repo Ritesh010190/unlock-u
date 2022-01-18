@@ -444,6 +444,17 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 			const response = await props.becomeContributor(krDetails);
 			if (response && response.data && response.data.status === Enums.STATUS_SUCCESS) {
 				// setSnackbarProps({ show: true, message: t('addedAsContributor'), variant: 'success' });
+				props.fetchOkr();
+				if (props.tabValue === 0) {
+					props.getAlignmentData();
+				}
+				// else if (props.tabValue === 1) {
+				// 	const teamFilter = getTeamFilterQueryString(teamOkrFilterData);
+				// 	const data = `empId=${
+				// 		userDetail && userDetail.employeeId
+				// 	}&cycle=${currentCycleId}&year=${selectedYear}${teamFilter}`;
+				// 	props.fetchTeamsAlignmentMap(data);
+				// }
 				setLoader(false);
 				setOpenAddContributorDrawer(false);
 				setObjectiveKRDetails({ krDetails: null, okrDetails: null });

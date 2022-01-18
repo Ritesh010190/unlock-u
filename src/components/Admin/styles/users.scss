@@ -65,20 +65,20 @@
 			}
 			&.asc {
 				svg {
-					-webkit-transform: rotate(0deg);
-					-moz-transform: rotate(0deg);
-					-o-transform: rotate(0deg);
-					-ms-transform: rotate(0deg);
-					transform: rotate(0deg);
-				}
-			}
-			&.desc {
-				svg {
 					-webkit-transform: rotate(-180deg);
 					-moz-transform: rotate(-180deg);
 					-o-transform: rotate(-180deg);
 					-ms-transform: rotate(-180deg);
 					transform: rotate(-180deg);
+				}
+			}
+			&.desc {
+				svg {
+					-webkit-transform: rotate(0deg);
+					-moz-transform: rotate(0deg);
+					-o-transform: rotate(0deg);
+					-ms-transform: rotate(0deg);
+					transform: rotate(0deg);
 				}
 			}
 		}
@@ -394,7 +394,7 @@
 				}
 			}
 		}
-		.team-list-actions{
+		.team-list-actions {
 			padding: 0.5em 1em;
 			@include flex;
 			@include align-items-center;
@@ -412,17 +412,17 @@
 				@include border-radius(6px);
 				text-transform: uppercase !important;
 			}
-			.cancle-btn{
+			.cancle-btn {
 				padding: 0;
 				color: $secondaryColor1;
 				font-size: $fontSize6;
 				line-height: $lineHeight3;
 				font-weight: $fontBold;
-				text-transform: uppercase!important;
-				.MuiTouchRipple-root{
+				text-transform: uppercase !important;
+				.MuiTouchRipple-root {
 					display: none;
 				}
-				&:hover{
+				&:hover {
 					text-decoration: underline;
 					background: transparent;
 				}
@@ -499,9 +499,9 @@
 		.MuiListItem-root {
 			@include flex;
 			align-items: center;
+			cursor: pointer;
 			.MuiTypography-body1 {
 				font-size: $fontSize4;
-				cursor: pointer;
 			}
 			.MuiListItemIcon-root {
 				svg {
