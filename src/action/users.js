@@ -221,7 +221,7 @@ const fetchLicenseCompleted = (payload) => ({
 	payload,
 });
 const fetchLicenseFailed = (error) => ({
-	type: actionTypes.FETCH_LICENCE_DETAIL_FAILED,
+	type: actionTypes.REFETCH_LICENCE_DETAIL,
 	error,
 });
 
@@ -244,3 +244,10 @@ export const getLicenseDetails = (data) => {
 			});
 	};
 };
+
+
+export const refetchLicenceDetails = (error) => ({
+	type: actionTypes.REFETCH_LICENCE_DETAIL,
+	error,
+});
+

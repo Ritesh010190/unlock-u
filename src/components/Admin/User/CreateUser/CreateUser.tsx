@@ -72,6 +72,7 @@ export const CreateUser: React.FC<any> = (props) => {
 			let createUserPayload: UserDataProps = prepareApiPayload(userFormData);
 			const response = await addUsers(createUserPayload);
 			if (response.data.status === Enums.STATUS_SUCCESS) {
+				props.refetchLicenceDetails();
 				setFormError({});
 				updateStatus();
 				enqueueSnackbar(response?.data?.messageList?.messageSuccess, {
