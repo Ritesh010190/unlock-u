@@ -26,7 +26,7 @@ export const MultiSelect: React.FC<any> = (props) => {
 		isMulti,
 		helperText,
 		error,
-		blurCalled
+		blurCalled,
 	} = props;
 	const formatOptionLabel = ({ value, label, emailId, imagePath, secondaryText, count }: any) => {
 		switch (labelTemplate) {
@@ -123,7 +123,7 @@ export const MultiSelect: React.FC<any> = (props) => {
 		}
 	};
 	return (
-		<Box className={`width-100 ${(helperText && helperText !== '') ? 'helperText-bottom' : '' }`}>
+		<Box className={`width-100 ${helperText && helperText !== '' ? 'helperText-bottom' : ''}`}>
 			<Select
 				key={key}
 				isMulti={isMulti}
@@ -134,7 +134,7 @@ export const MultiSelect: React.FC<any> = (props) => {
 				placeholder={placeHolder}
 				onChange={updateSelection}
 				onInputChange={(value) => {
-						handleSearchThrottled(value);
+					handleSearchThrottled(value);
 				}}
 				filterOption={(option: any, searchText: any) => {
 					if (fetchAsyncData === true) {
@@ -143,7 +143,9 @@ export const MultiSelect: React.FC<any> = (props) => {
 						return customFilter(option, searchText);
 					}
 				}}
-				onBlur={() =>{blurCalled && blurCalled()}}
+				onBlur={() => {
+					blurCalled && blurCalled();
+				}}
 				noOptionsMessage={() => (showNoOptions === true ? noOptionsMessage : null)}
 				className={selectClassName}
 				classNamePrefix={selectClassNamePrefix}
@@ -152,7 +154,7 @@ export const MultiSelect: React.FC<any> = (props) => {
 				aria-label={error}
 				isClearable={false}
 			/>
-			{(helperText && helperText !== '') ? <p className='MuiFormHelperText-root Mui-error'>{helperText}</p> : <></>}
+			{helperText && helperText !== '' ? <p className='MuiFormHelperText-root Mui-error'>{helperText}</p> : <></>}
 		</Box>
 	);
 };

@@ -58,7 +58,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 		} else {
 			let defaultRole: any = [];
 			let rolesOptionsList = rolesDataResult.map((rolesData: any) => {
-				if(rolesData.roleId === USER_ROLE_ID) {
+				if (rolesData.roleId === USER_ROLE_ID) {
 					defaultRole.push({
 						...rolesData,
 						label: rolesData.roleName,
@@ -71,7 +71,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 					value: rolesData.roleId,
 				};
 			});
-			if(!isEditForm && rolesOptionsList.length > 0) {
+			if (!isEditForm && rolesOptionsList.length > 0) {
 				setUserFieldData(userDataFields.roleId, defaultRole);
 			}
 			setRolesOptions(rolesOptionsList);
@@ -399,7 +399,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									fetchAsyncData={false}
 									isSingleSelection={true}
 									performSearch={(searchText: string) => {
-										if(searchText.length > 3){
+										if (searchText.length > 3) {
 											setEmptyRecords({ ...emptyRecords, team: true });
 										} else {
 											setEmptyRecords({ ...emptyRecords, team: false });
