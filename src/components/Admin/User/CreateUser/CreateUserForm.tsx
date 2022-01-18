@@ -114,7 +114,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 	 * delay user typing and call api when user stops typing
 	 */
 	const delayedQuery = useCallback(
-		_.debounce((q) => onDesignationChange(q), 800),
+		_.debounce((q) => onDesignationChange(q), 500),
 		[]
 	);
 
@@ -278,7 +278,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 							/>
 							<TextField
 								id='employeeID'
-								className='field-col2'
+								className='field-col2 helperText-bottom'
 								label={
 									<Fragment>
 										<EmployeeIDIcon />
@@ -295,6 +295,15 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									shrink: true,
 								}}
 								InputProps={{ 'aria-label': t('userEmployeeIDPlaceholder'), disableUnderline: true }}
+								error={(formError[userDataFields.employeeCode] && formError[userDataFields.employeeCode]) || ''}
+								helperText={
+									formError[userDataFields.employeeCode] &&
+									formError[userDataFields.employeeCode] && (
+										<>
+											<ErrorIcon /> {(formError[userDataFields.employeeCode] && formError[userDataFields.employeeCode]) || ''}
+										</>
+									)
+								}
 							/>
 						</Box>
 					</Box>

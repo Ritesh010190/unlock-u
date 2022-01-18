@@ -86,10 +86,10 @@ export const CreateUser: React.FC<any> = (props) => {
 					handleMenuClick(event, 'addNewUsers');
 				}
 			} else {
-				enqueueSnackbar(t('errorWhileAddingUser'), {
+				/*enqueueSnackbar(t('errorWhileAddingUser'), {
 					variant: 'error',
 					autoHideDuration: 5000,
-				});
+				});*/
 				if (response?.data?.messageList) {
 					setFormError(response?.data?.messageList);
 				}
