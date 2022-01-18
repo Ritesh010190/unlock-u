@@ -271,8 +271,8 @@ export const User: React.FC<any> = (props) => {
 		fetchUsers({
 			listingPageIndex: newPage,
 			lisingPageSize: pageSize,
-			sortingColumn: '',
-			sortOrder: '',
+			sortingColumn: sortingColumn,
+			sortOrder: sortOrder,
 			teamToFilter: selectedTeams,
 		});
 	};
@@ -282,7 +282,13 @@ export const User: React.FC<any> = (props) => {
 		let pSize = event.target.value;
 		setPageSize(pSize);
 		setPageIndex(1);
-		fetchUsers({ listingPageIndex: 1, lisingPageSize: pSize, sortingColumn: '', sortOrder: '', teamToFilter: [] });
+		fetchUsers({
+			listingPageIndex: 1,
+			lisingPageSize: pSize,
+			sortingColumn: sortingColumn,
+			sortOrder: sortOrder,
+			teamToFilter: selectedTeams,
+		});
 	};
 	/***** ==========  Pagination End =========== *****/
 
