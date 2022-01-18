@@ -374,7 +374,13 @@ export const CreateUserForm: React.FC<any> = (props) => {
 								/>
 							</Box>
 						</Box>
-						<Box className='drawer-input-field drawer-input-field-col2'>
+						<Box
+							className={`drawer-input-field drawer-input-field-col2 ${
+								formError[userDataFields.teamId] && formError[userDataFields.teamId]
+									? 'helperText-bottom team-error'
+									: ''
+							}`}
+						>
 							<Box className='field-col2'>
 								<FormLabel>
 									<TeamsIcon />

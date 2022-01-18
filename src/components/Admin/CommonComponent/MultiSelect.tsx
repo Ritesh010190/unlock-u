@@ -123,7 +123,7 @@ export const MultiSelect: React.FC<any> = (props) => {
 		}
 	};
 	return (
-		<Box className={`width-100 ${helperText && helperText !== '' ? 'helperText-bottom' : ''}`}>
+		<Box className={`width-100`}>
 			<Select
 				key={key}
 				isMulti={isMulti}
