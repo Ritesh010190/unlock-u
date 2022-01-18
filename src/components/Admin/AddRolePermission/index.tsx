@@ -138,13 +138,15 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 		e.preventDefault();
 		e.stopPropagation();
 		const { checked } = e.target;
-		let permissionObj = permission.permissions.map((permission: any) => {
-			return {
-				roleId: roleId,
-				isActive: checked,
-				permissionId: permission.permissionId,
-			};
-		});
+		let permissionObj = permission.permissions
+			.filter((item: any) => item.isEditable)
+			.map((permission: any) => {
+				return {
+					roleId: roleId,
+					isActive: checked,
+					permissionId: permission.permissionId,
+				};
+			});
 		const response = props.updatePermission({ assignRolePermissions: permissionObj });
 		response.then((res: any) => {
 			fetchRolePermission();
