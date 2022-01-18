@@ -3,20 +3,22 @@
 .bulk-user-content {
 	padding: 0 60px;
 	.upload-head {
+		padding-bottom: 0.5em;
 		@include flex;
-		justify-content: space-between;
-		align-items: center;
-	}
-	.info-content {
-		.red {
-			color: $otherColor11;
-			margin-left: -0.2em;
-			opacity: 0.7;
+		@include align-items-center;
+		@include justify-space-between;
+		.MuiLink-root{
+			color: $primaryColor1;
+			text-decoration: underline;
+		}
+		strong {
+			font-weight: $fontBold;
+			font-style: italic;
 		}
 	}
 	.upload-file {
 		margin: 0.5em 0;
-		background-image: url('../../../images/mask-group-upload.svg'), url('../../../images/base-rectangle-upload-img.svg');
+		background-image: url('../images/mask-group-upload.svg'), url('../images/base-rectangle-upload-img.svg');
 		background-repeat: no-repeat;
 		justify-content: center;
 		align-items: center;
@@ -30,7 +32,7 @@
 			.upload-img {
 				@include flex;
 				margin: auto;
-				padding-top: 7em;
+				padding-top: 3em;
 				padding-bottom: 0.875em;
 			}
 

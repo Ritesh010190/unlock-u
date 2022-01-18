@@ -1,7 +1,7 @@
-import { Box, Button, Link, Typography } from '@material-ui/core';
 import React, { Fragment } from 'react';
+import { Box, Button, Link, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import UploadIcon from '../../../../images/upload-icon.svg';
+import UploadIcon from '../../images/upload-img-new.svg';
 import { DeleteIcon } from '../../svg/CommonSvgIcon';
 import '../../styles/bulkUserUpload.scss';
 
@@ -11,7 +11,10 @@ export const CreateBulkUserForm: React.FC<any> = (props) => {
 	return (
 		<Box className='bulk-user-content'>
 			<Box className='upload-head'>
-				<Typography className='info-content'>
+				<Typography variant='h5'>
+					<Link>{t('downloadTemplate')}</Link> to <strong>include the users you would like to add</strong> then upload.
+				</Typography>
+				{/* <Typography className='info-content'>
 					{t('UserBulkUploadFormat')} <span className='red'>*</span>
 				</Typography>
 				<Typography className='download-link'>
@@ -19,13 +22,13 @@ export const CreateBulkUserForm: React.FC<any> = (props) => {
 					<a target='_blank' rel='noopener noreferrer' href='#'>
 						{t('UsersBulkUploadTemplate')}
 					</a>
-				</Typography>
+				</Typography> */}
 			</Box>
 			<Box className='upload-file'>
 				<Box className='upload-file-inner'>
 					<img src={UploadIcon} alt='Upload File' className='upload-img' />
 					<Typography variant='h4'>
-						<Link href='#'>{t('UsersBulkUploadBrowseFile')}</Link>
+						Drag & Drop template to Upload, or <Link href='#'>{t('UsersBulkUploadBrowseFile')}</Link>
 					</Typography>
 				</Box>
 			</Box>
