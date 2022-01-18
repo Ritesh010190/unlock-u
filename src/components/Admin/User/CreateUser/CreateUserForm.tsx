@@ -457,33 +457,49 @@ export const CreateUserForm: React.FC<any> = (props) => {
 						<Box className='field-head'>
 							<Typography variant='h4'>{t('assignRoleLabel')}</Typography>
 						</Box>
-						<Box className='drawer-input-field drawer-field-col1-bigsize'>
-							<MultiSelect
-								key={'rolesIdDropdown'}
-								selectedOptions={getUserFieldData(userDataFields.roleId)}
-								optionsList={rolesOptions}
-								onSelectOption={(value: any) => {
-									setUserFieldData(userDataFields.roleId, value);
-								}}
-								customFilter={(option: any, searchText: any) => {
-									if (option.label.toLowerCase().includes(searchText.toLowerCase())) {
-										return true;
+						<Box className={`drawer-input-field drawer-field-col1-bigsize`}>
+							<Box
+								className={`field-col1  ${
+									formError[userDataFields.roleId] && formError[userDataFields.roleId]
+										? 'select-error helperText-bottom '
+										: ''
+								}`}
+							>
+								<MultiSelect
+									key={'rolesIdDropdown'}
+									selectedOptions={getUserFieldData(userDataFields.roleId)}
+									optionsList={rolesOptions}
+									onSelectOption={(value: any) => {
+										setUserFieldData(userDataFields.roleId, value);
+									}}
+									customFilter={(option: any, searchText: any) => {
+										if (option.label.toLowerCase().includes(searchText.toLowerCase())) {
+											return true;
+										}
+									}}
+									placeHolder={t('assignRoleLabel')}
+									noOptionsMessage={<NoSearchRecord />}
+									showNoOptions={emptyRecords.roleId === true}
+									fetchAsyncData={false}
+									isSingleSelection={false}
+									performSearch={() => {}}
+									closeMenuOnSelect={true}
+									labelTemplate={'onlyLabel'}
+									isMulti={false}
+									selectClassName={`user-role-dropdown`}
+									selectClassNamePrefix={'user-role'}
+									disableSearch={true}
+									error={(formError[userDataFields.roleId] && formError[userDataFields.roleId]) || ''}
+									helperText={
+										formError[userDataFields.roleId] &&
+										formError[userDataFields.roleId] && (
+											<>
+												<ErrorIcon /> {(formError[userDataFields.roleId] && formError[userDataFields.roleId]) || ''}
+											</>
+										)
 									}
-								}}
-								placeHolder={t('assignRoleLabel')}
-								noOptionsMessage={<NoSearchRecord />}
-								showNoOptions={emptyRecords.roleId === true}
-								fetchAsyncData={false}
-								isSingleSelection={false}
-								performSearch={() => {}}
-								closeMenuOnSelect={true}
-								labelTemplate={'onlyLabel'}
-								isMulti={false}
-								selectClassName={'user-role-dropdown field-col1'}
-								selectClassNamePrefix={'user-role'}
-								disableSearch={true}
-							/>
-
+								/>
+							</Box>
 							{/* <Box className='field-col2 mng-permission-link'>
 								<OKRButton
 									icon={<RolePermissionIcon />}
