@@ -410,6 +410,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 										} else {
 											setEmptyRecords({ ...emptyRecords, team: false });
 										}
+										setFormError({ ...formError, teamId: '' });
 									}}
 									blurCalled={() => {
 										setEmptyRecords({ ...emptyRecords, team: false });
