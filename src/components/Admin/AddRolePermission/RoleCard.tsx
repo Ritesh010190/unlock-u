@@ -44,7 +44,7 @@ export const RoleCard: React.FC<any> = (props) => {
 			setRoleName(roleDetail.roleName);
 		}
 	}, [props.updateRoleNameFailed]);
-	
+
 	const handleClick = (event: any) => {
 		setAnchorEl(anchorEl ? null : event.currentTarget);
 		setOpen(true);
@@ -106,7 +106,7 @@ export const RoleCard: React.FC<any> = (props) => {
 						<Typography variant='h3' className='extra-bold-font'>
 							{roleDetail.roleName.substring(0, Enums.MAX_LENGTH_ROLE_NAME)}
 
-							{(props.isDefault !== true && checkPermission(getPermissionResult?.employeePermissions, editExistingRole)) && (
+							{props.isDefault !== true && checkPermission(getPermissionResult?.employeePermissions, editExistingRole) && (
 								<Tooltip
 									{...(roleDetail.roleId === activeRoleId ? { open: true } : {})}
 									title={roleDetail.roleId === clonedRoleId ? `${t('manageDetailAndUsers')}` : `${t('clickEditText')}`}
