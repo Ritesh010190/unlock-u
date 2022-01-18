@@ -163,6 +163,16 @@ export const CreateUserForm: React.FC<any> = (props) => {
 		return userFormData[field];
 	};
 
+	const handleChange = (e: any, name: any) => {
+		e.preventDefault();
+		const { target } = e;
+		if (target.value.trim().length > 35) {
+			return false;
+		} else {
+			setUserFieldData(name, target.value);
+		}
+	};
+
 	return (
 		<Fragment>
 			{licenseDetails && licenseDetails.availableLicense <= Enums.LICENSE_THRESHOLD ? (
@@ -207,7 +217,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									)
 								}
 								onChange={(e) => {
-									setUserFieldData(userDataFields.firstName, e.target.value);
+									handleChange(e, userDataFields.firstName);
 								}}
 								InputLabelProps={{
 									shrink: true,
@@ -228,7 +238,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 								value={getUserFieldData(userDataFields.lastName)}
 								name={t('lastNameLabel')}
 								onChange={(e) => {
-									setUserFieldData(userDataFields.lastName, e.target.value);
+									handleChange(e, userDataFields.lastName);
 								}}
 								error={(formError[userDataFields.lastName] && formError[userDataFields.lastName]) || ''}
 								helperText={
@@ -269,7 +279,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 								value={getUserFieldData(userDataFields.emailId)}
 								name={t('emailAddressLabel')}
 								onChange={(e) => {
-									setUserFieldData(userDataFields.emailId, e.target.value);
+									handleChange(e, userDataFields.emailId);
 								}}
 								InputLabelProps={{
 									shrink: true,
