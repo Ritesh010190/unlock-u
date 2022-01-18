@@ -11,6 +11,8 @@
 		@include flex;
 		flex-direction: column;
 		justify-content: center;
+		position: relative;
+		z-index: 99;
 		&[aria-expanded='true'] + input + svg {
 			@include transform(rotate(270deg));
 		}
