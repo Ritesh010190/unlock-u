@@ -444,6 +444,10 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 			const response = await props.becomeContributor(krDetails);
 			if (response && response.data && response.data.status === Enums.STATUS_SUCCESS) {
 				// setSnackbarProps({ show: true, message: t('addedAsContributor'), variant: 'success' });
+				props.fetchOkr();
+				if (props.tabValue === 0) {
+					props.getAlignmentData();
+				}
 				setLoader(false);
 				setOpenAddContributorDrawer(false);
 				setObjectiveKRDetails({ krDetails: null, okrDetails: null });
