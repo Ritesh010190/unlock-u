@@ -56,7 +56,7 @@
 				.MuiListItemAvatar-root {
 					min-width: 1.625em;
 					@include flex;
-					@include align-items-center;
+					@include align-items(center);
 					margin-right: 0.625em;
 					svg {
 						max-width: 17px;

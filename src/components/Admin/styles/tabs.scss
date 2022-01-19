@@ -14,7 +14,7 @@
 		font-family: $adminFontFamily;
 		.MuiTab-wrapper {
 			@include flex;
-			@include align-items-center;
+			@include align-items(center);
 			flex-direction: unset;
 			svg {
 				width: 1em;
