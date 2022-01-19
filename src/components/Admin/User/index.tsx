@@ -92,22 +92,33 @@ export const User: React.FC<any> = (props) => {
 		if (props.listUsersSuccess) {
 			setUserList(props.listUsersResult.records);
 			setIsApiCalled(false);
-			//setCheckedAll(false);
-			//setCheckedUser([]);
 		}
 	}, [props.listUsersSuccess]);
 
 	useEffect(() => {
 		if (!props.listUsersResult || props.listUsersResult.length === 0) {
-			fetchUsers({
-				listingPageIndex: pageIndex,
-				lisingPageSize: pageSize,
-				sortingColumn: '',
-				sortOrder: '',
-				teamToFilter: [],
-			});
+			resetListing();
 		}
 	}, [props.listUsersResult]);
+
+	useEffect(() => {
+		resetListing();
+	}, [props.location]);
+
+	const resetListing = () => {
+		setUserList([]);
+		setCheckedAll(false);
+		setCheckedUser([]);
+		setPageIndex(1);
+		setPageSize(10);
+		fetchUsers({
+			listingPageIndex: 1,
+			lisingPageSize: 10,
+			sortingColumn: '',
+			sortOrder: '',
+			teamToFilter: [],
+		});
+	};
 
 	const fetchUsers = ({
 		listingPageIndex,
@@ -368,7 +379,7 @@ export const User: React.FC<any> = (props) => {
 			<Box className='admin-tabpanel-head'>
 				<Box className='admin-tabpanel-head-left'>
 					<Typography variant='h2'>{t('managePeopleLable')}</Typography>
-					{licenseDetails && licenseDetails.availableLicense && (
+					{licenseDetails ? (
 						<Tooltip
 							classes={{
 								popper:
@@ -393,6 +404,8 @@ export const User: React.FC<any> = (props) => {
 								<Typography variant='subtitle2'>{`${t('ofLabel')} ${licenseDetails.purchaseLicense}`}</Typography>
 							</Box>
 						</Tooltip>
+					) : (
+						<></>
 					)}
 				</Box>
 				{checkedUser && checkedUser.length > 0 && <BulkUserEdit {...props} checkedUser={checkedUser} />}
@@ -689,17 +702,20 @@ export const User: React.FC<any> = (props) => {
 								</List>
 							</Box>
 						))}
-					<Box className='user-list-details'>
-						<TablePagination
-							component='div'
-							className='user-list-pagination'
-							count={props.listUsersResult.pagingInfo && props.listUsersResult.pagingInfo.totalRecords}
-							page={pageIndex > 1 ? pageIndex - 1 : 0}
-							onChangePage={handleChangePage}
-							rowsPerPage={pageSize}
-							onChangeRowsPerPage={handleChangeRowsPerPage}
-						/>
-					</Box>
+
+					{props.listUsersSuccess && (
+						<Box className='user-list-details'>
+							<TablePagination
+								component='div'
+								className='user-list-pagination'
+								count={props.listUsersResult.pagingInfo && props.listUsersResult.pagingInfo.totalRecords}
+								page={pageIndex > 1 ? pageIndex - 1 : 0}
+								onChangePage={handleChangePage}
+								rowsPerPage={pageSize}
+								onChangeRowsPerPage={handleChangeRowsPerPage}
+							/>
+						</Box>
+					)}
 				</Box>
 			) : (
 				props.listUsersSuccess && <NoAdminRecords addUserClick={addUserClick} {...props} />
