@@ -379,7 +379,7 @@ export const User: React.FC<any> = (props) => {
 			<Box className='admin-tabpanel-head'>
 				<Box className='admin-tabpanel-head-left'>
 					<Typography variant='h2'>{t('managePeopleLable')}</Typography>
-					{licenseDetails && licenseDetails.availableLicense && (
+					{licenseDetails ? (
 						<Tooltip
 							classes={{
 								popper:
@@ -404,6 +404,8 @@ export const User: React.FC<any> = (props) => {
 								<Typography variant='subtitle2'>{`${t('ofLabel')} ${licenseDetails.purchaseLicense}`}</Typography>
 							</Box>
 						</Tooltip>
+					) : (
+						<></>
 					)}
 				</Box>
 				{checkedUser && checkedUser.length > 0 && <BulkUserEdit {...props} checkedUser={checkedUser} />}
