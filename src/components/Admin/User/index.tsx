@@ -701,17 +701,20 @@ export const User: React.FC<any> = (props) => {
 								</List>
 							</Box>
 						))}
-					<Box className='user-list-details'>
-						<TablePagination
-							component='div'
-							className='user-list-pagination'
-							count={props.listUsersResult.pagingInfo && props.listUsersResult.pagingInfo.totalRecords}
-							page={pageIndex > 1 ? pageIndex - 1 : 0}
-							onChangePage={handleChangePage}
-							rowsPerPage={pageSize}
-							onChangeRowsPerPage={handleChangeRowsPerPage}
-						/>
-					</Box>
+
+					{props.listUsersSuccess && (
+						<Box className='user-list-details'>
+							<TablePagination
+								component='div'
+								className='user-list-pagination'
+								count={props.listUsersResult.pagingInfo && props.listUsersResult.pagingInfo.totalRecords}
+								page={pageIndex > 1 ? pageIndex - 1 : 0}
+								onChangePage={handleChangePage}
+								rowsPerPage={pageSize}
+								onChangeRowsPerPage={handleChangeRowsPerPage}
+							/>
+						</Box>
+					)}
 				</Box>
 			) : (
 				props.listUsersSuccess && <NoAdminRecords addUserClick={addUserClick} {...props} />
