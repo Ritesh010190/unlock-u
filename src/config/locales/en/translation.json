@@ -950,10 +950,12 @@
 	"selectOrg": "Please select atleast one organization",
 	"sortAtoZLabel": "Sort A to Z",
 	"sortZtoALabel": "Sort Z to A",
+	"searcTeamLabel": "Search Team",
 	"selectAllLabel" : "Select All",
 	"DeselectAllLabel" : "Deselect All",
 	"lessThenFiveSeatsAvailable":"{{availableLicense}} Seat(s) available",
 	"addAnotherTooltipText":"Enable to save Title, Team, Role, Permissions & Add New User",
 	"clearSelectedItems": "Clear selected items",
-	"downloadTemplate": "Download Template"
+	"downloadTemplate": "Download Template",
+	"selectedUsersMessage" : "New role will be applied to the selected users."
 }

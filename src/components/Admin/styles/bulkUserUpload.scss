@@ -5,8 +5,8 @@
 	.upload-head {
 		padding-bottom: 0.5em;
 		@include flex;
-		@include align-items-center;
-		@include justify-space-between;
+		@include align-items(center);
+		@include justify-content(space-between);
 		.MuiLink-root {
 			color: $primaryColor1;
 			text-decoration: underline;
@@ -61,7 +61,7 @@
 		margin-top: 2em;
 		padding: 1em 0;
 		@include flex;
-		@include justify-space-between;
+		@include justify-content(space-between);
 		border-top: 1.4px solid $primaryColor2Light7;
 		svg {
 			width: 14px;
@@ -70,7 +70,7 @@
 		}
 		.no-error-mssg {
 			@include flex;
-			@include align-items-center;
+			@include align-items(center);
 			svg {
 				path {
 					fill: $otherColor11;
@@ -82,7 +82,7 @@
 		}
 		.download-error-link {
 			@include flex;
-			@include align-items-center;
+			@include align-items(center);
 			svg {
 				path {
 					fill: $primaryColor1;
@@ -123,7 +123,7 @@
 			border: 1px solid $otherColor8;
 			@include border-radius(5px);
 			@include flex;
-			@include align-items-center;
+			@include align-items(center);
 			p {
 				color: $whiteColor;
 				padding: 0.2em;
