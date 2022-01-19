@@ -106,7 +106,7 @@ export const RoleCard: React.FC<any> = (props) => {
 						<Typography variant='h3' className='extra-bold-font'>
 							{roleDetail.roleName.substring(0, Enums.MAX_LENGTH_ROLE_NAME)}
 
-							{props.isDefault !== true && checkPermission(getPermissionResult?.employeePermissions, editExistingRole) && (
+							{checkPermission(getPermissionResult?.employeePermissions, editExistingRole) && (
 								<Tooltip
 									{...(roleDetail.roleId === activeRoleId ? { open: true } : {})}
 									title={roleDetail.roleId === clonedRoleId ? `${t('manageDetailAndUsers')}` : `${t('clickEditText')}`}
@@ -126,7 +126,6 @@ export const RoleCard: React.FC<any> = (props) => {
 											clonedRoleId === roleDetail.roleId ? 'role-title-text-field opacity1' : 'role-title-text-field'
 										}
 										disabled={
-											props.isDefault === true ||
 											!checkPermission(getPermissionResult?.employeePermissions, editExistingRole)
 										}
 										value={roleName}
