@@ -56,10 +56,7 @@ export const SubHeader: React.FC<any> = (props) => {
 												<ListItem
 													onClick={(e: any) => {
 														handleClose(e);
-														if (
-															!licenseDetails ||
-															(licenseDetails.isAddUserAllow === false)
-														) {
+														if (!licenseDetails || licenseDetails.isAddUserAllow === false) {
 															setModalOpen(true);
 														} else {
 															handleMenuClick(e, 'addNewUsers');
