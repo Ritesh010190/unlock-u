@@ -210,7 +210,7 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 				return item;
 			}
 		});
-		if(!filteredOrganisation.length){
+		if (!filteredOrganisation.length) {
 			setNoRecord(true);
 		} else {
 			setNoRecord(false);
@@ -316,12 +316,13 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 									) : (
 										<Box></Box>
 									)}
-									{!noRecord && (<OKRButton
+									{!noRecord && (
+										<OKRButton
 											className='search-btn-dummy'
 											handleClick={(e) => searchUserByOrganisation(e)}
 											text={'Apply'}
-										/>)
-									}
+										/>
+									)}
 								</Box>
 								<Box className='user-team-lists'>
 									<List ref={myRef} className='user-team-lists-inner' component='div' disablePadding>
@@ -370,7 +371,7 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 												</ListItem>
 											))}
 
-											{noRecord && <NoSearchRecord/>}
+										{noRecord && <NoSearchRecord />}
 
 										<Typography>{teamError}</Typography>
 									</List>
