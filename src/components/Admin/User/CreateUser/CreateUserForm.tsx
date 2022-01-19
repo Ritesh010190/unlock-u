@@ -1,8 +1,7 @@
-import { Box, TextField, Typography, MenuItem, Select, FormLabel, Tooltip } from '@material-ui/core';
+import { Box, TextField, Typography, FormLabel } from '@material-ui/core';
 import { Autocomplete } from '@material-ui/lab';
 import React, { Fragment, useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { RightArrowIcon } from '../../svg/CommonSvgIcon';
 import {
 	EmailIdIcon,
 	EmployeeIDIcon,
@@ -13,14 +12,13 @@ import {
 	TeamsIcon,
 } from '../../svg/formElementIcons';
 import _ from 'lodash';
-import { getLocalStorageItem } from '../../../../services/StorageService';
 import { MultiSelect } from '../../CommonComponent/MultiSelect';
 import { userDataFields } from '../UsersHelper';
 import { NoSearchRecord } from '../../CommonComponent/NoSearchRecord';
 import { getTooltipLicense } from '../../../../config/utils';
 import { InformationMessage } from '../../CommonComponent/InformationMessage';
 import { Enums } from '../../../../config/enums';
-import { USerRoleDropDown } from '../../CommonComponent/UserRoleDropdown';
+import { USER_ROLE_ID } from '../../../../config/users';
 
 export const CreateUserForm: React.FC<any> = (props) => {
 	const {
@@ -38,27 +36,49 @@ export const CreateUserForm: React.FC<any> = (props) => {
 		setFormEdited,
 		licenseDetails,
 		getLicenseDetails,
+		licenseDetailsStatus,
 	} = props;
-	const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
-	const regex = /(<([^>]+)>)/gi;
 	const [designationList, setDesignationList] = useState<string[]>([]);
 	const [reportingToOptions, setReportingToOptions] = useState<any>([]);
 	const [teamsOptions, setTeamsOptions] = useState<any>([]);
+	const [rolesOptions, setRolesOptions] = useState<any>([]);
 	const [emptyRecords, setEmptyRecords] = useState<any>({
 		reportingTo: false,
 		team: false,
+		roleId: false,
 	});
 	const { t } = useTranslation();
 	useEffect(() => {
-		if (!licenseDetails || Object.keys(licenseDetails).length === 0) {
+		if (licenseDetailsStatus === '' && (!licenseDetails || Object.keys(licenseDetails).length === 0)) {
 			getLicenseDetails();
 		}
-	}, [licenseDetails]);
+	}, [licenseDetails, licenseDetailsStatus]);
 	useEffect(() => {
 		if (!rolesDataResult || rolesDataResult.length === 0) {
 			getActiveRoles();
+		} else {
+			let defaultRole: any = [];
+			let rolesOptionsList = rolesDataResult.map((rolesData: any) => {
+				if (rolesData.roleId === USER_ROLE_ID) {
+					defaultRole.push({
+						...rolesData,
+						label: rolesData.roleName,
+						value: rolesData.roleId,
+					});
+				}
+				return {
+					...rolesData,
+					label: rolesData.roleName,
+					value: rolesData.roleId,
+				};
+			});
+			if (!isEditForm && rolesOptionsList.length > 0) {
+				setUserFieldData(userDataFields.roleId, defaultRole);
+			}
+			setRolesOptions(rolesOptionsList);
 		}
 	}, [rolesDataResult]);
+
 	useEffect(() => {
 		if (!listOrgResult || listOrgResult.length === 0) {
 			fetchOrganizationsList();
@@ -77,11 +97,10 @@ export const CreateUserForm: React.FC<any> = (props) => {
 						};
 					})
 				);
-			} else {
-				setEmptyRecords({ ...emptyRecords, team: true });
 			}
 		}
 	}, [listOrgResult]);
+
 	/**
 	 * Designation on change funtion to initiate throttle call
 	 * @param e event
@@ -91,11 +110,12 @@ export const CreateUserForm: React.FC<any> = (props) => {
 		const { value } = e.target;
 		delayedQuery(value);
 	};
+
 	/**
 	 * delay user typing and call api when user stops typing
 	 */
 	const delayedQuery = useCallback(
-		_.debounce((q) => onDesignationChange(q), 800),
+		_.debounce((q) => onDesignationChange(q), 500),
 		[]
 	);
 
@@ -144,15 +164,31 @@ export const CreateUserForm: React.FC<any> = (props) => {
 		return userFormData[field];
 	};
 
+	const handleChange = (e: any, name: any) => {
+		e.preventDefault();
+		const { target } = e;
+		if (target.value.trim().length > 35) {
+			return false;
+		} else {
+			setUserFieldData(name, target.value);
+		}
+	};
+
 	return (
 		<Fragment>
 			{licenseDetails && licenseDetails.availableLicense <= Enums.LICENSE_THRESHOLD ? (
 				<InformationMessage
-					messageText={t('lessThenFiveSeatsAvailable', { availableLicense: licenseDetails.availableLicense })}
-					title={`${getTooltipLicense(licenseDetails.availableLicense, licenseDetails.bufferLicense, t)}`}
+					messageText={t('lessThenFiveSeatsAvailable', {
+						availableLicense: licenseDetails.availableLicense > 0 ? licenseDetails.availableLicense : 0,
+					})}
+					title={`${getTooltipLicense(
+						licenseDetails.availableLicense > 0 ? licenseDetails.availableLicense : 0,
+						licenseDetails.bufferLicense,
+						t
+					)}`}
 					icon={false}
 					toolTipClassName={
-						licenseDetails.availableLicense === 0 ||
+						licenseDetails.availableLicense <= 0 ||
 						(licenseDetails.availableLicense === 0 && licenseDetails.bufferLicense === 0)
 							? 'tooltip-admin-layout3'
 							: 'tooltip-admin-layout2'
@@ -188,7 +224,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									)
 								}
 								onChange={(e) => {
-									setUserFieldData(userDataFields.firstName, e.target.value);
+									handleChange(e, userDataFields.firstName);
 								}}
 								InputLabelProps={{
 									shrink: true,
@@ -209,7 +245,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 								value={getUserFieldData(userDataFields.lastName)}
 								name={t('lastNameLabel')}
 								onChange={(e) => {
-									setUserFieldData(userDataFields.lastName, e.target.value);
+									handleChange(e, userDataFields.lastName);
 								}}
 								error={(formError[userDataFields.lastName] && formError[userDataFields.lastName]) || ''}
 								helperText={
@@ -250,7 +286,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 								value={getUserFieldData(userDataFields.emailId)}
 								name={t('emailAddressLabel')}
 								onChange={(e) => {
-									setUserFieldData(userDataFields.emailId, e.target.value);
+									handleChange(e, userDataFields.emailId);
 								}}
 								InputLabelProps={{
 									shrink: true,
@@ -259,7 +295,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 							/>
 							<TextField
 								id='employeeID'
-								className='field-col2'
+								className='field-col2 helperText-bottom'
 								label={
 									<Fragment>
 										<EmployeeIDIcon />
@@ -276,6 +312,16 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									shrink: true,
 								}}
 								InputProps={{ 'aria-label': t('userEmployeeIDPlaceholder'), disableUnderline: true }}
+								error={(formError[userDataFields.employeeCode] && formError[userDataFields.employeeCode]) || ''}
+								helperText={
+									formError[userDataFields.employeeCode] &&
+									formError[userDataFields.employeeCode] && (
+										<>
+											<ErrorIcon />{' '}
+											{(formError[userDataFields.employeeCode] && formError[userDataFields.employeeCode]) || ''}
+										</>
+									)
+								}
 							/>
 						</Box>
 					</Box>
@@ -312,7 +358,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 											formError[userDataFields.designation] &&
 											formError[userDataFields.designation] && (
 												<>
-													<ErrorIcon />{' '}
+													<ErrorIcon />
 													{(formError[userDataFields.designation] && formError[userDataFields.designation]) || ''}
 												</>
 											)
@@ -338,6 +384,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 										setReportingToOptions([]);
 										setEmptyRecords({ ...emptyRecords, reportingTo: false });
 									}}
+									isMulti={true}
 									customFilter={() => {}}
 									placeHolder={t('searchReportingTo')}
 									noOptionsMessage={<NoSearchRecord />}
@@ -354,8 +401,14 @@ export const CreateUserForm: React.FC<any> = (props) => {
 								/>
 							</Box>
 						</Box>
-						<Box className='drawer-input-field drawer-input-field-col2'>
-							<Box className='field-col2'>
+						<Box className={`drawer-input-field drawer-input-field-col2`}>
+							<Box
+								className={`field-col2 ${
+									formError[userDataFields.teamId] && formError[userDataFields.teamId]
+										? 'select-error helperText-bottom '
+										: ''
+								}`}
+							>
 								<FormLabel>
 									<TeamsIcon />
 									{t('teamsLabel')}
@@ -368,22 +421,41 @@ export const CreateUserForm: React.FC<any> = (props) => {
 										setUserFieldData(userDataFields.teamId, value);
 									}}
 									customFilter={(option: any, searchText: any) => {
-										if (option.label.toLowerCase().includes(searchText.toLowerCase())) {
+										if (searchText.length >= 3 && option.label.toLowerCase().includes(searchText.toLowerCase())) {
 											return true;
 										}
 									}}
 									placeHolder={t('assignTeam')}
+									isMulti={true}
 									noOptionsMessage={<NoSearchRecord />}
 									showNoOptions={emptyRecords.team === true}
 									fetchAsyncData={false}
 									isSingleSelection={true}
-									performSearch={() => {}}
+									performSearch={(searchText: string) => {
+										if (searchText.length > 3) {
+											setEmptyRecords({ ...emptyRecords, team: true });
+										} else {
+											setEmptyRecords({ ...emptyRecords, team: false });
+										}
+										setFormError({ ...formError, teamId: '' });
+									}}
+									blurCalled={() => {
+										setEmptyRecords({ ...emptyRecords, team: false });
+									}}
 									closeMenuOnSelect={true}
 									labelTemplate={'teamAvatarLabel'}
 									selectClassName={'select-search-dropdown select-search-team-dropdown'}
 									selectClassNamePrefix={'react-select'}
 									error={(formError[userDataFields.teamId] && formError[userDataFields.teamId]) || ''}
-									helperText={(formError[userDataFields.teamId] && formError[userDataFields.teamId]) || ''}
+									helperText={
+										formError[userDataFields.teamId] &&
+										formError[userDataFields.teamId] && (
+											<>
+												<ErrorIcon />
+												{(formError[userDataFields.teamId] && formError[userDataFields.teamId]) || ''}
+											</>
+										)
+									}
 								/>
 							</Box>
 						</Box>
@@ -392,40 +464,49 @@ export const CreateUserForm: React.FC<any> = (props) => {
 						<Box className='field-head'>
 							<Typography variant='h4'>{t('assignRoleLabel')}</Typography>
 						</Box>
-						<Box className='drawer-input-field drawer-field-col1-bigsize'>
-							<Select
-								value={userFormData.roleId}
-								displayEmpty
-								MenuProps={{
-									anchorOrigin: {
-										vertical: 'top',
-										horizontal: 'left',
-									},
-									transformOrigin: {
-										vertical: 'top',
-										horizontal: 'left',
-									},
-									PopoverClasses: { paper: 'assign-role-menu' },
-									getContentAnchorEl: null,
-								}}
-								onChange={(e: any) => {
-									setUserFieldData(userDataFields.roleId, e.target.value);
-								}}
-								IconComponent={() => <RightArrowIcon />}
-								className='field-col1 assign-role-select-box'
+						<Box className={`drawer-input-field drawer-field-col1-bigsize`}>
+							<Box
+								className={`field-col1  ${
+									formError[userDataFields.roleId] && formError[userDataFields.roleId]
+										? 'select-error helperText-bottom '
+										: ''
+								}`}
 							>
-								{rolesDataResult.map((roleData: any) => {
-									return (
-										<MenuItem value={roleData.roleId}>
-											<Box className='role-info'>
-												<Typography variant='h4'>{roleData.roleName}</Typography>
-												<Typography variant='body2'>{roleData.roleDescription.replace(regex, '')}</Typography>
-											</Box>
-										</MenuItem>
-									);
-								})}
-							</Select>
-
+								<MultiSelect
+									key={'rolesIdDropdown'}
+									selectedOptions={getUserFieldData(userDataFields.roleId)}
+									optionsList={rolesOptions}
+									onSelectOption={(value: any) => {
+										setUserFieldData(userDataFields.roleId, value);
+									}}
+									customFilter={(option: any, searchText: any) => {
+										if (option.label.toLowerCase().includes(searchText.toLowerCase())) {
+											return true;
+										}
+									}}
+									placeHolder={t('assignRoleLabel')}
+									noOptionsMessage={<NoSearchRecord />}
+									showNoOptions={emptyRecords.roleId === true}
+									fetchAsyncData={false}
+									isSingleSelection={false}
+									performSearch={() => {}}
+									closeMenuOnSelect={true}
+									labelTemplate={'onlyLabel'}
+									isMulti={false}
+									selectClassName={`user-role-dropdown`}
+									selectClassNamePrefix={'user-role'}
+									disableSearch={true}
+									error={(formError[userDataFields.roleId] && formError[userDataFields.roleId]) || ''}
+									helperText={
+										formError[userDataFields.roleId] &&
+										formError[userDataFields.roleId] && (
+											<>
+												<ErrorIcon /> {(formError[userDataFields.roleId] && formError[userDataFields.roleId]) || ''}
+											</>
+										)
+									}
+								/>
+							</Box>
 							{/* <Box className='field-col2 mng-permission-link'>
 								<OKRButton
 									icon={<RolePermissionIcon />}
@@ -435,9 +516,6 @@ export const CreateUserForm: React.FC<any> = (props) => {
 								<Typography variant='subtitle1'>{t('managePermissionsHelpText')}</Typography>
 							</Box> */}
 						</Box>
-						{/* <Box className='drawer-input-field drawer-field-col1-bigsize'>
-							<USerRoleDropDown />
-						</Box> */}
 					</Box>
 					<Box className='note-text'>
 						<Typography variant='subtitle1'>

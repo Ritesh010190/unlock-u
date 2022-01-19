@@ -499,9 +499,9 @@
 		.MuiListItem-root {
 			@include flex;
 			align-items: center;
+			cursor: pointer;
 			.MuiTypography-body1 {
 				font-size: $fontSize4;
-				cursor: pointer;
 			}
 			.MuiListItemIcon-root {
 				svg {

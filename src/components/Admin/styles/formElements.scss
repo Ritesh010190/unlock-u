@@ -92,6 +92,9 @@ body.admin-body-class {
 			border: 1px solid $otherColor12;
 			@include border-radius(6px);
 			@include box-shadow(0px 10px 25px $primaryColor2Light2);
+			font-size: $fontSize5;
+			font-family: $adminFontFamily;
+			@include flex;
 			&:before {
 				content: '';
 				z-index: 1;
@@ -116,16 +119,19 @@ body.admin-body-class {
 				border-right: 12px solid $otherColor12;
 			}
 			svg {
-				width: 1em;
-				height: 1em;
+				width: 14px;
+				min-width: 14px;
+				height: 14px;
 				margin-right: 0.5em;
 				vertical-align: middle;
+				margin-top: 3px;
 				path {
 					fill: $otherColor11;
 				}
 			}
 		}
 		.helperText-bottom {
+			position: relative;
 			.MuiFormHelperText-root {
 				left: 0;
 				top: auto;
@@ -133,7 +139,6 @@ body.admin-body-class {
 				padding: 0.417em 1em !important;
 				width: auto;
 				@include flex;
-				@include align-items-center;
 
 				&::before,
 				&::after {
@@ -154,11 +159,26 @@ body.admin-body-class {
 					margin-bottom: 0px;
 				}
 			}
-			.MuiFormLabel-root.Mui-error {
+			.MuiFormLabel-root.Mui-error,
+			&.select-error .MuiFormLabel-root {
+				color: $otherColor11;
 				svg {
 					path {
 						fill: $otherColor11;
 						stroke: none;
+					}
+				}
+			}
+			&.select-error {
+				.select-search-dropdown {
+					.react-select__control {
+						border-color: $otherColor11;
+					}
+				}
+				.user-role-dropdown {
+					.user-role__control,
+					.user-role__menu {
+						border-color: $otherColor11;
 					}
 				}
 			}
@@ -209,6 +229,7 @@ body.admin-body-class {
 			.helperText-bottom {
 				.MuiFormHelperText-root {
 					bottom: -26px !important;
+					z-index: 9;
 				}
 			}
 		}
@@ -222,6 +243,18 @@ body.admin-body-class {
 			}
 			.field-col2 {
 				width: 40%;
+			}
+			.width-100 {
+				width: 100%;
+			}
+			.helperText-bottom {
+				.MuiFormHelperText-root {
+					bottom: -52px !important;
+					max-width: 300px;
+					svg {
+						margin-top: 4px !important;
+					}
+				}
 			}
 		}
 		.field-col1 {
