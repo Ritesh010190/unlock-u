@@ -23,6 +23,7 @@ export const Admin: React.FC<any> = (props: any) => {
 			? 2
 			: 3;
 		setTabSelected(tabValue);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [props.getPermissionResult?.employeePermissions]);
 
 	const handleTabChange = (event: any, newValue: Number) => {
@@ -75,15 +76,15 @@ export const Admin: React.FC<any> = (props: any) => {
 				<AdminTabPanel value={tabSelected} index={2} className='admin-org-tab'>
 					<Organizations {...props} tabSelected={tabSelected} />
 				</AdminTabPanel>
-				
-				{openRolePermissionDrawer && tabSelected === 0 &&
+
+				{openRolePermissionDrawer && tabSelected === 0 && (
 					<RolesPermissionList
 						{...props}
 						tabSelected={tabSelected}
 						openRolePermissionDrawer={openRolePermissionDrawer}
 						handleMenuClick={handleMenuClick}
 					/>
-				}
+				)}
 			</Box>
 		</Fragment>
 	);

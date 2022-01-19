@@ -92,22 +92,33 @@ export const User: React.FC<any> = (props) => {
 		if (props.listUsersSuccess) {
 			setUserList(props.listUsersResult.records);
 			setIsApiCalled(false);
-			//setCheckedAll(false);
-			//setCheckedUser([]);
 		}
 	}, [props.listUsersSuccess]);
 
 	useEffect(() => {
 		if (!props.listUsersResult || props.listUsersResult.length === 0) {
-			fetchUsers({
-				listingPageIndex: pageIndex,
-				lisingPageSize: pageSize,
-				sortingColumn: '',
-				sortOrder: '',
-				teamToFilter: [],
-			});
+			resetListing();
 		}
 	}, [props.listUsersResult]);
+
+	useEffect(() => {
+		resetListing();
+	}, [props.location]);
+
+	const resetListing = () => {
+		setUserList([]);
+		setCheckedAll(false);
+		setCheckedUser([]);
+		setPageIndex(1);
+		setPageSize(10);
+		fetchUsers({
+			listingPageIndex: 1,
+			lisingPageSize: 10,
+			sortingColumn: '',
+			sortOrder: '',
+			teamToFilter: [],
+		});
+	};
 
 	const fetchUsers = ({
 		listingPageIndex,
