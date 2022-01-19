@@ -36,6 +36,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 		setFormEdited,
 		licenseDetails,
 		getLicenseDetails,
+		licenseDetailsStatus,
 	} = props;
 	const [designationList, setDesignationList] = useState<string[]>([]);
 	const [reportingToOptions, setReportingToOptions] = useState<any>([]);
@@ -48,10 +49,10 @@ export const CreateUserForm: React.FC<any> = (props) => {
 	});
 	const { t } = useTranslation();
 	useEffect(() => {
-		if (!licenseDetails || Object.keys(licenseDetails).length === 0) {
+		if (licenseDetailsStatus === '' && (!licenseDetails || Object.keys(licenseDetails).length === 0)) {
 			getLicenseDetails();
 		}
-	}, [licenseDetails]);
+	}, [licenseDetails, licenseDetailsStatus]);
 	useEffect(() => {
 		if (!rolesDataResult || rolesDataResult.length === 0) {
 			getActiveRoles();
@@ -163,15 +164,31 @@ export const CreateUserForm: React.FC<any> = (props) => {
 		return userFormData[field];
 	};
 
+	const handleChange = (e: any, name: any) => {
+		e.preventDefault();
+		const { target } = e;
+		if (target.value.trim().length > 35) {
+			return false;
+		} else {
+			setUserFieldData(name, target.value);
+		}
+	};
+
 	return (
 		<Fragment>
 			{licenseDetails && licenseDetails.availableLicense <= Enums.LICENSE_THRESHOLD ? (
 				<InformationMessage
-					messageText={t('lessThenFiveSeatsAvailable', { availableLicense: licenseDetails.availableLicense })}
-					title={`${getTooltipLicense(licenseDetails.availableLicense, licenseDetails.bufferLicense, t)}`}
+					messageText={t('lessThenFiveSeatsAvailable', {
+						availableLicense: licenseDetails.availableLicense > 0 ? licenseDetails.availableLicense : 0,
+					})}
+					title={`${getTooltipLicense(
+						licenseDetails.availableLicense > 0 ? licenseDetails.availableLicense : 0,
+						licenseDetails.bufferLicense,
+						t
+					)}`}
 					icon={false}
 					toolTipClassName={
-						licenseDetails.availableLicense === 0 ||
+						licenseDetails.availableLicense <= 0 ||
 						(licenseDetails.availableLicense === 0 && licenseDetails.bufferLicense === 0)
 							? 'tooltip-admin-layout3'
 							: 'tooltip-admin-layout2'
@@ -207,7 +224,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									)
 								}
 								onChange={(e) => {
-									setUserFieldData(userDataFields.firstName, e.target.value);
+									handleChange(e, userDataFields.firstName);
 								}}
 								InputLabelProps={{
 									shrink: true,
@@ -228,7 +245,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 								value={getUserFieldData(userDataFields.lastName)}
 								name={t('lastNameLabel')}
 								onChange={(e) => {
-									setUserFieldData(userDataFields.lastName, e.target.value);
+									handleChange(e, userDataFields.lastName);
 								}}
 								error={(formError[userDataFields.lastName] && formError[userDataFields.lastName]) || ''}
 								helperText={
@@ -269,7 +286,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 								value={getUserFieldData(userDataFields.emailId)}
 								name={t('emailAddressLabel')}
 								onChange={(e) => {
-									setUserFieldData(userDataFields.emailId, e.target.value);
+									handleChange(e, userDataFields.emailId);
 								}}
 								InputLabelProps={{
 									shrink: true,
@@ -447,33 +464,49 @@ export const CreateUserForm: React.FC<any> = (props) => {
 						<Box className='field-head'>
 							<Typography variant='h4'>{t('assignRoleLabel')}</Typography>
 						</Box>
-						<Box className='drawer-input-field drawer-field-col1-bigsize'>
-							<MultiSelect
-								key={'rolesIdDropdown'}
-								selectedOptions={getUserFieldData(userDataFields.roleId)}
-								optionsList={rolesOptions}
-								onSelectOption={(value: any) => {
-									setUserFieldData(userDataFields.roleId, value);
-								}}
-								customFilter={(option: any, searchText: any) => {
-									if (option.label.toLowerCase().includes(searchText.toLowerCase())) {
-										return true;
+						<Box className={`drawer-input-field drawer-field-col1-bigsize`}>
+							<Box
+								className={`field-col1  ${
+									formError[userDataFields.roleId] && formError[userDataFields.roleId]
+										? 'select-error helperText-bottom '
+										: ''
+								}`}
+							>
+								<MultiSelect
+									key={'rolesIdDropdown'}
+									selectedOptions={getUserFieldData(userDataFields.roleId)}
+									optionsList={rolesOptions}
+									onSelectOption={(value: any) => {
+										setUserFieldData(userDataFields.roleId, value);
+									}}
+									customFilter={(option: any, searchText: any) => {
+										if (option.label.toLowerCase().includes(searchText.toLowerCase())) {
+											return true;
+										}
+									}}
+									placeHolder={t('assignRoleLabel')}
+									noOptionsMessage={<NoSearchRecord />}
+									showNoOptions={emptyRecords.roleId === true}
+									fetchAsyncData={false}
+									isSingleSelection={false}
+									performSearch={() => {}}
+									closeMenuOnSelect={true}
+									labelTemplate={'onlyLabel'}
+									isMulti={false}
+									selectClassName={`user-role-dropdown`}
+									selectClassNamePrefix={'user-role'}
+									disableSearch={true}
+									error={(formError[userDataFields.roleId] && formError[userDataFields.roleId]) || ''}
+									helperText={
+										formError[userDataFields.roleId] &&
+										formError[userDataFields.roleId] && (
+											<>
+												<ErrorIcon /> {(formError[userDataFields.roleId] && formError[userDataFields.roleId]) || ''}
+											</>
+										)
 									}
-								}}
-								placeHolder={t('assignRoleLabel')}
-								noOptionsMessage={<NoSearchRecord />}
-								showNoOptions={emptyRecords.roleId === true}
-								fetchAsyncData={false}
-								isSingleSelection={false}
-								performSearch={() => {}}
-								closeMenuOnSelect={true}
-								labelTemplate={'onlyLabel'}
-								isMulti={false}
-								selectClassName={'user-role-dropdown field-col1'}
-								selectClassNamePrefix={'user-role'}
-								disableSearch={true}
-							/>
-
+								/>
+							</Box>
 							{/* <Box className='field-col2 mng-permission-link'>
 								<OKRButton
 									icon={<RolePermissionIcon />}

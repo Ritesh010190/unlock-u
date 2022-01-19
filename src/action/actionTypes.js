@@ -201,6 +201,8 @@ export const FETCH_ALL_USERS_FAILED = 'FETCH_ALL_USERS_FAILED';
 
 export const UPDATE_USERS_STATUS = 'UPDATE_USERS_STATUS';
 
+export const REFETCH_LICENCE_DETAIL = 'REFETCH_LICENCE_DETAIL';
+
 /**========================== Users END ================================**/
 
 /**======================= PEOPLE ======================================= */
