@@ -58,7 +58,7 @@ export const SubHeader: React.FC<any> = (props) => {
 														handleClose(e);
 														if (
 															!licenseDetails ||
-															(licenseDetails.availableLicense === 0 && licenseDetails.bufferLicense === 0)
+															(licenseDetails.isAddUserAllow === false)
 														) {
 															setModalOpen(true);
 														} else {
