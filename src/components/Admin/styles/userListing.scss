@@ -82,7 +82,7 @@
 		padding: 1em 0.75em 1.25em;
 		.MuiList-root {
 			@include flex;
-			@include align-items-center;
+			@include align-items(center);
 
 			.MuiListItem-gutters {
 				padding: 0 0 0 1.25em;
@@ -110,7 +110,7 @@
 				}
 				.sortable-label {
 					@include flex;
-					@include align-items-center;
+					@include align-items(center);
 					cursor: pointer;
 					svg {
 						max-width: 1em;

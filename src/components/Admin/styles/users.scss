@@ -3,12 +3,12 @@
 	.user-listing-head {
 		ul {
 			padding: 0;
-			display: flex;
-			justify-content: space-between;
-			align-items: center;
+			@include flex;
+			@include justify-content(space-between);
+			@include align-items(center);
 			li {
 				@include flex;
-				align-items: center;
+				@include align-items(center);
 				height: 36px;
 				text-transform: uppercase;
 				padding: 0;
@@ -50,8 +50,8 @@
 		}
 		.sort-title {
 			.sortable-label {
-				display: flex;
-				align-items: center;
+				@include flex;
+				@include align-items(center);
 				cursor: pointer;
 				> span {
 					padding-right: 4px;
@@ -127,6 +127,7 @@
 					height: 2.14em;
 				}
 				&.user-col1 {
+					@include flex;
 					justify-content: space-between;
 					.MuiAvatar-root {
 						font-size: $fontSize4;
@@ -397,8 +398,8 @@
 		.team-list-actions {
 			padding: 0.5em 1em;
 			@include flex;
-			@include align-items-center;
-			@include justify-space-between;
+			@include align-items(center);
+			@include justify-content(space-between);
 			.MuiCheckbox-root {
 				margin-left: -0.5em;
 			}
@@ -490,6 +491,11 @@
 						}
 					}
 				}
+				.admin-search-no-record{
+					object{
+						width: 205px!important;
+					}
+				}
 			}
 		}
 	}
@@ -513,3 +519,4 @@
 		}
 	}
 }
+

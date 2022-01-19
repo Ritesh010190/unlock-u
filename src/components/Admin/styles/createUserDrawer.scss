@@ -252,7 +252,7 @@
 					padding: 0px;
 					.search-user-result {
 						@include flex;
-						@include align-items-center;
+						@include align-items(center);
 						.MuiAvatar-root {
 							width: 24px;
 							height: 24px;
@@ -409,14 +409,14 @@
 					.search-user-info {
 						ul {
 							@include flex;
-							@include align-items-center;
+							@include align-items(center);
 							li {
 								padding: 0 7px;
 								position: relative;
 								width: auto;
 								.MuiTypography-subtitle2 {
 									@include flex;
-									@include align-items-center;
+									@include align-items(center);
 									svg {
 										width: 14px;
 										height: 14px;
