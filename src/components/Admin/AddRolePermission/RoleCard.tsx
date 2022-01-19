@@ -125,9 +125,7 @@ export const RoleCard: React.FC<any> = (props) => {
 										className={
 											clonedRoleId === roleDetail.roleId ? 'role-title-text-field opacity1' : 'role-title-text-field'
 										}
-										disabled={
-											!checkPermission(getPermissionResult?.employeePermissions, editExistingRole)
-										}
+										disabled={!checkPermission(getPermissionResult?.employeePermissions, editExistingRole)}
 										value={roleName}
 										onChange={(e: any) => {
 											setRoleName(e.target.value);
