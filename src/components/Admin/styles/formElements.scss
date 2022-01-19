@@ -15,7 +15,7 @@ body.admin-body-class {
 			line-height: $lineHeight4;
 			color: $primaryColor2;
 			@include flex;
-			@include align-items-center;
+			@include align-items(center);
 			&.Mui-focused {
 				color: $primaryColor2;
 			}
@@ -139,6 +139,7 @@ body.admin-body-class {
 				padding: 0.417em 1em !important;
 				width: auto;
 				@include flex;
+				@include align-items(center);
 
 				&::before,
 				&::after {
@@ -236,7 +237,7 @@ body.admin-body-class {
 		&.drawer-field-col1-bigsize {
 			@include flex;
 			justify-content: space-between;
-			@include align-items-center;
+			@include align-items(center);
 			padding-bottom: 0;
 			.field-col1 {
 				width: calc(60% - 20px);
