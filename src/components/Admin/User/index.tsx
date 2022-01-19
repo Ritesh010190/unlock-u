@@ -480,6 +480,7 @@ export const User: React.FC<any> = (props) => {
 										sortingColumn={sortingColumn}
 										setSortingColumn={setSortingColumn}
 										setSortOrder={setSortOrder}
+										sortOrder={sortOrder}
 										setSelectedTeams={setSelectedTeams}
 										pageIndex={pageIndex}
 										setPageIndex={setPageIndex}
