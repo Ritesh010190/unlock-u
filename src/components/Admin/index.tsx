@@ -23,6 +23,7 @@ export const Admin: React.FC<any> = (props: any) => {
 			? 2
 			: 3;
 		setTabSelected(tabValue);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [props.getPermissionResult?.employeePermissions]);
 
 	const handleTabChange = (event: any, newValue: Number) => {
