@@ -30,6 +30,7 @@ import _ from 'lodash';
 import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../../config/utils';
 import { useTranslation } from 'react-i18next';
 import { Enums } from '../../../config/enums';
+import { NoSearchRecord } from '../CommonComponent/NoSearchRecord';
 
 export const UserTeamSearchFilter: React.FC<any> = (props) => {
 	const {
@@ -42,6 +43,7 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 		setPageIndex,
 	} = props;
 	const [openFilter, setOpenFilter] = useState<boolean>(false);
+	const [noRecord, setNoRecord] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const [organisations, setOrganisations] = useState<any>([]);
 	const [organisationsCopy, setOrganisationsCopy] = useState<any>([]);
@@ -198,6 +200,7 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 			let sortByChecked = _.orderBy(organisationsCopy, 'isChecked', ['desc']);
 			setOrganisations(sortByChecked);
 			setSearchTeamText(value);
+			setNoRecord(false);
 			return;
 		}
 		setSearchTeamText(value);
@@ -207,6 +210,11 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 				return item;
 			}
 		});
+		if (!filteredOrganisation.length) {
+			setNoRecord(true);
+		} else {
+			setNoRecord(false);
+		}
 		setOrganisations(filteredOrganisation);
 	};
 
@@ -308,11 +316,13 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 									) : (
 										<Box></Box>
 									)}
-									<OKRButton
-										className='search-btn-dummy'
-										handleClick={(e) => searchUserByOrganisation(e)}
-										text={'Apply'}
-									/>
+									{!noRecord && (
+										<OKRButton
+											className='search-btn-dummy'
+											handleClick={(e) => searchUserByOrganisation(e)}
+											text={'Apply'}
+										/>
+									)}
 								</Box>
 								<Box className='user-team-lists'>
 									<List ref={myRef} className='user-team-lists-inner' component='div' disablePadding>
@@ -360,6 +370,8 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 													</ListItemText>
 												</ListItem>
 											))}
+
+										{noRecord && <NoSearchRecord />}
 
 										<Typography>{teamError}</Typography>
 									</List>
