@@ -32,7 +32,15 @@ import { useTranslation } from 'react-i18next';
 import { Enums } from '../../../config/enums';
 
 export const UserTeamSearchFilter: React.FC<any> = (props) => {
-	const { allOrganisations, sortingColumn, sortOrder, setSortOrder, setSelectedTeams, setSortingColumn, setPageIndex } = props;
+	const {
+		allOrganisations,
+		sortingColumn,
+		sortOrder,
+		setSortOrder,
+		setSelectedTeams,
+		setSortingColumn,
+		setPageIndex,
+	} = props;
 	const [openFilter, setOpenFilter] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const [organisations, setOrganisations] = useState<any>([]);
@@ -297,7 +305,9 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 												handleClick={(e) => handleClearAllOrg(e)}
 											/>
 										</Box>
-									) : <Box></Box>}
+									) : (
+										<Box></Box>
+									)}
 									<OKRButton
 										className='search-btn-dummy'
 										handleClick={(e) => searchUserByOrganisation(e)}
