@@ -316,11 +316,12 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 									) : (
 										<Box></Box>
 									)}
-									<OKRButton
-										className='search-btn-dummy'
-										handleClick={(e) => searchUserByOrganisation(e)}
-										text={'Apply'}
-									/>
+									{!noRecord && (<OKRButton
+											className='search-btn-dummy'
+											handleClick={(e) => searchUserByOrganisation(e)}
+											text={'Apply'}
+										/>)
+									}
 								</Box>
 								<Box className='user-team-lists'>
 									<List ref={myRef} className='user-team-lists-inner' component='div' disablePadding>
