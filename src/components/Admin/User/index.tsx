@@ -51,6 +51,7 @@ import { Enums } from '../../../config/enums';
 import { PopperMenu } from '../CommonComponent/PopperMenu';
 
 import { BulkUserEdit } from './BulkUserEdit';
+import { ManageUserPermission } from './ManageUserPermission';
 
 export const User: React.FC<any> = (props) => {
 	const { licenseDetails, tabSelected, addUserClick, getPermissionResult } = props;
@@ -71,6 +72,7 @@ export const User: React.FC<any> = (props) => {
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<any>({});
 	const [selectedTeams, setSelectedTeams] = useState<any>([]);
+	const [openManageUserPermDrawer, setOpenManageUserPermDrawer] = useState<boolean>(false);
 
 	const handleClose = () => {
 		setAnchorEl(null);
@@ -636,7 +638,7 @@ export const User: React.FC<any> = (props) => {
 												{...props}
 												children={
 													<>
-														<ListItem>
+														<ListItem onClick={(e) => setOpenManageUserPermDrawer(true)}>
 															<ListItemAvatar>
 																<EditUserIcon />
 															</ListItemAvatar>
@@ -755,6 +757,10 @@ export const User: React.FC<any> = (props) => {
 				headingText={t('deleteUser')}
 				subHeading={t('deleteUserSubHead')}
 			/>
+
+			{openManageUserPermDrawer && (
+				<ManageUserPermission {...props} openManageUserPermDrawer={openManageUserPermDrawer} />
+			)}
 		</Box>
 	);
 };
