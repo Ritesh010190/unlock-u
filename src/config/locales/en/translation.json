@@ -957,5 +957,9 @@
 	"addAnotherTooltipText":"Enable to save Title, Team, Role, Permissions & Add New User",
 	"clearSelectedItems": "Clear selected items",
 	"downloadTemplate": "Download Template",
-	"selectedUsersMessage" : "New role will be applied to the selected users."
+	"selectedUsersMessage" : "New role will be applied to the selected users.",
+	"noRecordsAdded":"No Records Added",
+	"downloadErrorReportsText":"Download Error Reports",
+	"bulkUploadDragText":"Drag & Drop template to Upload, or",
+	"bulkUploadHeading":"to <strong>include the users you would like to add</strong> then upload."
 }
