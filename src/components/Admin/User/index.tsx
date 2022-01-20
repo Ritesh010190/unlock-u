@@ -13,12 +13,12 @@ import {
 	Chip,
 	ListItemAvatar,
 	ListItemText,
+	InputBase,
 } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
 import {
 	getRandomBackgroundColor,
 	getRandomColor,
-	getTeamFilterQueryString,
 	getTooltipLicense,
 	getUserDetails,
 	getUserName,
@@ -40,6 +40,7 @@ import {
 	BottomArrowIcon,
 	DeleteIcon,
 	EditUserIcon,
+	SearchIcon,
 	// ManageUserIcon,
 } from '../svg/CommonSvgIcon';
 import { UserTeamSearchFilter } from './UserTeamsSearchFilter';
@@ -49,9 +50,11 @@ import { Enums } from '../../../config/enums';
 import { PopperMenu } from '../CommonComponent/PopperMenu';
 
 import { BulkUserEdit } from './BulkUserEdit';
+import { ManageUserPermission } from './ManageUserPermission';
+import { CreateUser } from './CreateUser/CreateUser';
 
 export const User: React.FC<any> = (props) => {
-	const { licenseDetails, tabSelected, addUserClick, getPermissionResult } = props;
+	const { licenseDetails, tabSelected, addUserClick, getPermissionResult, openCreateUserDrawer } = props;
 	const loginUser = getUserDetails();
 
 	const initialUserDetail = { employeeId: 0, currentCycleYear: 0, currentCycleId: 0 };
@@ -69,6 +72,7 @@ export const User: React.FC<any> = (props) => {
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<any>({});
 	const [selectedTeams, setSelectedTeams] = useState<any>([]);
+	const [openManageUserPermDrawer, setOpenManageUserPermDrawer] = useState<boolean>(false);
 
 	const handleClose = () => {
 		setAnchorEl(null);
@@ -89,14 +93,14 @@ export const User: React.FC<any> = (props) => {
 	}, [tabSelected]);
 
 	useEffect(() => {
-		if (props.listUsersSuccess) {
+		if (props.listUsersSuccess && tabSelected === 0) {
 			setUserList(props.listUsersResult.records);
 			setIsApiCalled(false);
 		}
 	}, [props.listUsersSuccess]);
 
 	useEffect(() => {
-		if (!props.listUsersResult || props.listUsersResult.length === 0) {
+		if (tabSelected === 0 && (!props.listUsersResult || props.listUsersResult.length === 0)) {
 			resetListing();
 		}
 	}, [props.listUsersResult]);
@@ -265,7 +269,7 @@ export const User: React.FC<any> = (props) => {
 			lisingPageSize: pageSize,
 			sortingColumn: column,
 			sortOrder: newSortOrder,
-			teamToFilter: [],
+			teamToFilter: selectedTeams,
 		});
 		setSortingColumn(column);
 	};
@@ -303,7 +307,7 @@ export const User: React.FC<any> = (props) => {
 	};
 	/***** ==========  Pagination End =========== *****/
 
-	/***** ==========  Searching =========== *****/
+	/***** ========== Top User Searching =========== *****/
 	const [searchTextArray, setSearchTextArray] = useState([]);
 	const handleSearch = (value: any) => {
 		setCheckedAll(false);
@@ -325,21 +329,16 @@ export const User: React.FC<any> = (props) => {
 			fetchUsers({ listingPageIndex: 1, lisingPageSize: pageSize, sortingColumn: '', sortOrder: '', teamToFilter: [] });
 		}
 	};
-	/***** ==========  Searching End =========== *****/
+	/***** ========== Top User Searching End =========== *****/
 
-	const getTitle = (txt: string) => {
-		return t(txt);
-	};
-
+	/***** ========== User Delete =========== *****/
 	const handleDeleteUser = (e: any, user: any) => {
 		setOpenDeleteDialog(true);
 		setSelectedUser(user);
 	};
-
 	const handleDialogCancelClick = () => {
 		setOpenDeleteDialog(false);
 	};
-
 	const handleConfirmClick = async () => {
 		const response = await props.deleteUsers([selectedUser.employeeId]);
 		if (response && response.data && response.status === 200) {
@@ -362,6 +361,11 @@ export const User: React.FC<any> = (props) => {
 			setSelectedUser({});
 		}
 	};
+	/***** ========== User Delete End =========== *****/
+
+	const getTranslationText = (txt: string) => {
+		return t(txt);
+	};
 
 	const getSelectedUserLength = () => {
 		const selectedUserCount = userList.filter((chkUser: any) => {
@@ -378,7 +382,7 @@ export const User: React.FC<any> = (props) => {
 		<Box className='admin-tabpanel-inner'>
 			<Box className='admin-tabpanel-head'>
 				<Box className='admin-tabpanel-head-left'>
-					<Typography variant='h2'>{t('managePeopleLable')}</Typography>
+					<Typography variant='h2'>{t('manageUsers')}</Typography>
 					{licenseDetails ? (
 						<Tooltip
 							classes={{
@@ -407,6 +411,18 @@ export const User: React.FC<any> = (props) => {
 					) : (
 						<></>
 					)}
+				</Box>
+				<Box className='admin-tabpanel-head-right'>
+					{/* <Box className='search-field'>
+						<Box className='search-icon'>
+							<SearchIcon />
+						</Box>
+						<InputBase
+							placeholder={`${t('OrgHeaderSearch')}…`}
+							value={''}
+							inputProps={{ 'aria-label': t('OrgHeaderSearch') }}
+						/>
+					</Box> */}
 				</Box>
 				{checkedUser && checkedUser.length > 0 && <BulkUserEdit {...props} checkedUser={checkedUser} />}
 			</Box>
@@ -484,7 +500,6 @@ export const User: React.FC<any> = (props) => {
 								// onClick={(e) => sortUserList(e, 'reportingToFirstName')}
 							>
 								<span className='sortable-label'>
-									<span className='txt-wrap'>{t('teamLabel')}</span>
 									<UserTeamSearchFilter
 										{...props}
 										fetchUsers={fetchUsers}
@@ -582,25 +597,25 @@ export const User: React.FC<any> = (props) => {
 										<Box className='user-actions'>
 											{user && user.lockStatus === -1 && (
 												//lockStatus = -1 - for first 15 day of quatrer start - We are using lock gray ICON with confirmation msg
-												<Tooltip title={getTitle('userAlreadyUnlocked')} arrow>
+												<Tooltip title={getTranslationText('userAlreadyUnlocked')} arrow>
 													<OKRButton className='unlock-purple-btn' icon={<UnLockIcon />} />
 												</Tooltip>
 											)}
 											{user && user.lockStatus === 0 && (
 												//lockStatus = 0 (default) - action btn manual unlock - We are using lock gray ICON
-												<Tooltip title={getTitle('userUnclokedLabel')} arrow>
+												<Tooltip title={getTranslationText('userUnclokedLabel')} arrow>
 													<OKRButton handleClick={(e) => handleMenuClick(e, 'unlockOkr', user)} icon={<LockIcon />} />
 												</Tooltip>
 											)}
 											{user && user.lockStatus === 1 && (
 												//lockStatus = 1 - action btn approve users unlock request - We are using lock purple ICON
-												<Tooltip title={getTitle('userUnclokedLabel')} arrow>
+												<Tooltip title={getTranslationText('userUnclokedLabel')} arrow>
 													<OKRButton handleClick={(e) => handleMenuClick(e, 'unlockOkr', user)} icon={<LockIcon />} />
 												</Tooltip>
 											)}
 											{user && user.lockStatus === 2 && (
 												//lockStatus = 2 - user request Approved or manually unlocked - We are using unlock purple ICON
-												<Tooltip title={getTitle('userAlreadyUnlocked')} arrow>
+												<Tooltip title={getTranslationText('userAlreadyUnlocked')} arrow>
 													<OKRButton className='unlock-purple-btn' icon={<UnLockIcon />} />
 												</Tooltip>
 											)}
@@ -622,7 +637,7 @@ export const User: React.FC<any> = (props) => {
 												{...props}
 												children={
 													<>
-														<ListItem>
+														<ListItem onClick={(e) => setOpenManageUserPermDrawer(true)}>
 															<ListItemAvatar>
 																<EditUserIcon />
 															</ListItemAvatar>
@@ -741,6 +756,11 @@ export const User: React.FC<any> = (props) => {
 				headingText={t('deleteUser')}
 				subHeading={t('deleteUserSubHead')}
 			/>
+
+			{openManageUserPermDrawer && (
+				<ManageUserPermission {...props} openManageUserPermDrawer={openManageUserPermDrawer} />
+			)}
+			{openCreateUserDrawer && <CreateUser {...props} handleMenuClick={addUserClick} />}
 		</Box>
 	);
 };
