@@ -902,7 +902,6 @@
 	"activeMemberMsg": "There are active members in this role, please assign those members a different role before deactivating the role.",
 	"noUsersLabel": "Create & Manage Users",
 	"noUserMessage": "Perform advanced admin actions like bulk management & configure settings.",
-<<<<<<< HEAD
 	"addUserMessage": "Let's start adding users to Unlock:OKR  platform and assign specific roles to them.",
 	"getStartedLabel": "Get Started",
 	"orLabel": "OR",
@@ -914,19 +913,6 @@
 	"managePermissionsLabel": "Manage Permissions",
 	"managePermissionsHelpText": "Manage specific Permissions for this User",
 	"assignJobMgrTeamLabel": "Assign a job title, manager & team",
-=======
-	"addUserMessage" : "Let's start adding users to Unlock:OKR  platform and assign specific roles to them.",
-	"getStartedLabel":"Get Started",
-	"orLabel":"OR",
-	"createUserLabel":"Add user",
-	"addBulkUserLabel":"Add Bulk users",
-	"emailAddressLabel":"Email Address",
-	"emailAddressPlaceholder":"example@domainname.com",
-	"userEmployeeIDPlaceholder":"xxxxx (Optional)",
-	"managePermissionsLabel":"Manage Permissions",
-	"managePermissionsHelpText":"Manage specific Permissions for this User",
-	"assignJobMgrTeamLabel":"Assign a job title, manager & team",
->>>>>>> a616c231f9d6948768dabdbbedcf361f68795f2a
 	"deletingRole": "Delete Role?",
 	"userNotLogin": "Users will not be able to login into Unlock:OKR platform.",
 	"maxSelectionError": "You can select max {{maxSelection}} options",
