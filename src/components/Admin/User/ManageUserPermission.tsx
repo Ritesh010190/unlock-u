@@ -5,12 +5,11 @@ import { MainDrawer } from '../CommonComponent/MainDrawer';
 import { MaangeUserPermissionForm } from './MaangeUserPermissionForm';
 
 export const ManageUserPermission: React.FC<any> = (props) => {
-	const { openManageUserPermDrawer } = props;
-	const [openDrawer, setOpenDrawer] = useState<boolean>(false);
+	const { openManageUserPermDrawer, setOpenManageUserPermDrawer } = props;
 	const { t } = useTranslation();
 
 	const handleDrawerClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
-		setOpenDrawer(!openManageUserPermDrawer);
+		setOpenManageUserPermDrawer(!openManageUserPermDrawer);
 	};
 	return (
 		<Fragment>

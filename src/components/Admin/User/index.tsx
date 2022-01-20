@@ -759,7 +759,11 @@ export const User: React.FC<any> = (props) => {
 			/>
 
 			{openManageUserPermDrawer && (
-				<ManageUserPermission {...props} openManageUserPermDrawer={openManageUserPermDrawer} />
+				<ManageUserPermission
+					{...props}
+					openManageUserPermDrawer={openManageUserPermDrawer}
+					setOpenManageUserPermDrawer={setOpenManageUserPermDrawer}
+				/>
 			)}
 			{openCreateUserDrawer && <CreateUser {...props} handleMenuClick={addUserClick} />}
 		</Box>
