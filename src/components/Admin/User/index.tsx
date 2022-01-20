@@ -13,6 +13,7 @@ import {
 	Chip,
 	ListItemAvatar,
 	ListItemText,
+	InputBase,
 } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
 import {
@@ -40,6 +41,7 @@ import {
 	BottomArrowIcon,
 	DeleteIcon,
 	EditUserIcon,
+	SearchIcon,
 	// ManageUserIcon,
 } from '../svg/CommonSvgIcon';
 import { UserTeamSearchFilter } from './UserTeamsSearchFilter';
@@ -407,6 +409,18 @@ export const User: React.FC<any> = (props) => {
 					) : (
 						<></>
 					)}
+				</Box>
+				<Box className='admin-tabpanel-head-right'>
+					{/* <Box className='search-field'>
+						<Box className='search-icon'>
+							<SearchIcon />
+						</Box>
+						<InputBase
+							placeholder={`${t('OrgHeaderSearch')}…`}
+							value={''}
+							inputProps={{ 'aria-label': t('OrgHeaderSearch') }}
+						/>
+					</Box> */}
 				</Box>
 				{checkedUser && checkedUser.length > 0 && <BulkUserEdit {...props} checkedUser={checkedUser} />}
 			</Box>
