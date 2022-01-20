@@ -15,15 +15,15 @@ export const CreateBulkUserForm: React.FC<any> = (props) => {
 			<Box className='bulk-user-content'>
 				<Box className='upload-head'>
 					<Typography variant='h5'>
-						<Link>{t('downloadTemplate')}</Link> to <strong>include the users you would like to add</strong> then
-						upload.
+						<Link>{t('downloadTemplate')}</Link>{' '}
+						<span dangerouslySetInnerHTML={{ __html: t('bulkUploadHeading') }}></span>
 					</Typography>
 				</Box>
 				<Box className='upload-file'>
 					<Box className='upload-file-inner'>
 						<img src={UploadIcon} alt='Upload File' className='upload-img' />
 						<Typography variant='h4'>
-							Drag & Drop template to Upload, or <Link href='#'>{t('UsersBulkUploadBrowseFile')}</Link>
+							{t('bulkUploadDragText')} <Link href='#'>{t('UsersBulkUploadBrowseFile')}</Link>
 						</Typography>
 					</Box>
 				</Box>
@@ -43,11 +43,11 @@ export const CreateBulkUserForm: React.FC<any> = (props) => {
 				<Box className='upload-result'>
 					<Box className='no-error-mssg'>
 						<ErrorIcon />
-						<Typography variant='h6'>No Records Added</Typography>
+						<Typography variant='h5'>{t('noRecordsAdded')}</Typography>
 					</Box>
 					<Box className='download-error-link'>
 						<DownloadIcon />
-						<Link>Download Error Reports</Link>
+						<Link>{t('downloadErrorReportsText')}</Link>
 					</Box>
 				</Box>
 				<Box className='note-text'>
