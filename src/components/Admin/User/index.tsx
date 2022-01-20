@@ -49,6 +49,7 @@ import { Enums } from '../../../config/enums';
 import { PopperMenu } from '../CommonComponent/PopperMenu';
 
 import { BulkUserEdit } from './BulkUserEdit';
+import UserPermission from './UserPermission';
 
 export const User: React.FC<any> = (props) => {
 	const { licenseDetails, tabSelected, addUserClick, getPermissionResult } = props;
@@ -69,6 +70,7 @@ export const User: React.FC<any> = (props) => {
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<any>({});
 	const [selectedTeams, setSelectedTeams] = useState<any>([]);
+	const [openPermissionDrawer, setOpenPermissionDrawer] = useState<boolean>(false);
 
 	const handleClose = () => {
 		setAnchorEl(null);
@@ -374,6 +376,11 @@ export const User: React.FC<any> = (props) => {
 		return selectedUserCount.length;
 	};
 
+	const handleManagePermission = (e:any, user:any) => {
+		setOpenPermissionDrawer(true);
+		setSelectedUser(user);
+	}
+
 	return (
 		<Box className='admin-tabpanel-inner'>
 			<Box className='admin-tabpanel-head'>
@@ -615,13 +622,12 @@ export const User: React.FC<any> = (props) => {
 											<PopperMenu
 												className={'user-menu-btn'}
 												anchorEl={anchorEl}
-												open={open[`user${user.employeeId}`]}
 												handleClose={handleClose}
 												includeKebabMenu={true}
 												{...props}
 												children={
 													<>
-														<ListItem>
+														<ListItem onClick={(e) => handleManagePermission(e, user)}>
 															<ListItemAvatar>
 																<EditUserIcon />
 															</ListItemAvatar>
@@ -739,6 +745,13 @@ export const User: React.FC<any> = (props) => {
 				handleConfirmClick={handleConfirmClick}
 				headingText={t('deleteUser')}
 				subHeading={t('deleteUserSubHead')}
+			/>
+
+			{/* Permissions */}
+			<UserPermission
+				{...props}
+				openPermissionDrawer={openPermissionDrawer}
+				selectedUser={selectedUser}
 			/>
 		</Box>
 	);
