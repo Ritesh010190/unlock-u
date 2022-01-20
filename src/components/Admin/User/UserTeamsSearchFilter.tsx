@@ -61,13 +61,6 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 		setOpenFilter((prev) => !prev);
 	};
 
-	useEffect(() => {
-		if (sortingColumn !== Enums.USER_TEAM_SORTING) {
-			updateOrganisation();
-			setSelectedTeams([]);
-		}
-	}, [sortingColumn]);
-
 	const handleClose = (event: any) => {
 		setAnchorEl(null);
 		setOpenFilter(false);
@@ -234,7 +227,10 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 
 	return (
 		<Fragment>
-			<OKRButton handleClick={handleToggleFilter} className='team-filter-btn' icon={<BottomArrowIcon />} />
+			<span onClick={handleToggleFilter}>
+				<span className='txt-wrap'>{t('teamLabel')}</span>
+				<OKRButton className='team-filter-btn' icon={<BottomArrowIcon />} />
+			</span>
 			<Popper
 				className='user-search-filter-popover'
 				open={openFilter}
