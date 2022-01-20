@@ -61,9 +61,14 @@
 				}
 				&:last-child {
 					padding: 0;
+					&.active {
+						.MuiButton-root {
+							background-color: $whiteColorLight2;
+						}
+					}
 				}
 			}
-		}	
+		}
 		.bulk-user-popover {
 			padding: 1.25em;
 			margin-bottom: 0.5em;
@@ -102,7 +107,7 @@
 					left: -1em;
 				}
 			}
-			.user-selected-info{
+			.user-selected-info {
 				@include flex;
 				@include align-items(center);
 				padding-bottom: 2em;
@@ -112,11 +117,11 @@
 						fill: $primaryColor2;
 					}
 				}
-				.MuiTypography-body1{
+				.MuiTypography-body1 {
 					font-weight: $fontBold;
 				}
 			}
-			.MuiTypography-h3{
+			.MuiTypography-h3 {
 				padding-bottom: 4em;
 			}
 			.selected-user-message {
@@ -129,32 +134,32 @@
 				@include flex;
 				@include align-items(center);
 				@include animation(slideUp 0.8s);
-				svg{
+				svg {
 					margin-right: 0.25em;
-					path{
+					path {
 						fill: $otherColor11;
 					}
 				}
-				.MuiTypography-body2{
+				.MuiTypography-body2 {
 					font-weight: $fontBold;
 					color: $otherColor11;
 				}
 			}
-			.user-role-dropdown{
+			.user-role-dropdown {
 				margin-bottom: 2em;
-				.select-user-role{
+				.select-user-role {
 					padding-bottom: 0.75em;
 					@include flex;
 					@include align-items(center);
-					svg{
+					svg {
 						margin-right: 0.25em;
-						path{
+						path {
 							fill: $primaryColor2;
 						}
 					}
 				}
 			}
-			.bulk-user-popup-actions{
+			.bulk-user-popup-actions {
 				@include flex;
 				@include justify-content(flex-end);
 			}

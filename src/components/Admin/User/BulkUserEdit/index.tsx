@@ -195,20 +195,26 @@ export const BulkUserEdit: React.FC<any> = (props) => {
 								handleClick={() => handleUnlockUser()}
 							></OKRButton>
 						</ListItem>
-						<ListItem>
+						<ListItem className={open ? 'active' : ''}>
 							<OKRButton icon={<KababIcon />} title={t('moreAction')} handleClick={handleClick}></OKRButton>
 						</ListItem>
 					</List>
 					<PopperMenu
 						anchorEl={anchorEl}
 						open={open}
+						popperPlacement={'right'}
 						handleClose={handleClose}
 						{...props}
 						children={
 							<>
 								{checkPermission(getPermissionResult?.employeePermissions, deleteUsers) ? (
 									<>
-										<ListItem onClick={() => setOpenDeleteDialog(true)}>
+										<ListItem
+											onClick={() => {
+												setOpenDeleteDialog(true);
+												handleClose();
+											}}
+										>
 											<ListItemAvatar>
 												<DeleteIcon />
 											</ListItemAvatar>
