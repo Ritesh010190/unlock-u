@@ -30,10 +30,20 @@ import _ from 'lodash';
 import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../../config/utils';
 import { useTranslation } from 'react-i18next';
 import { Enums } from '../../../config/enums';
+import { NoSearchRecord } from '../CommonComponent/NoSearchRecord';
 
 export const UserTeamSearchFilter: React.FC<any> = (props) => {
-	const { allOrganisations, sortingColumn, setSortOrder, setSelectedTeams, setSortingColumn } = props;
+	const {
+		allOrganisations,
+		sortingColumn,
+		sortOrder,
+		setSortOrder,
+		setSelectedTeams,
+		setSortingColumn,
+		setPageIndex,
+	} = props;
 	const [openFilter, setOpenFilter] = useState<boolean>(false);
+	const [noRecord, setNoRecord] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const [organisations, setOrganisations] = useState<any>([]);
 	const [organisationsCopy, setOrganisationsCopy] = useState<any>([]);
@@ -52,7 +62,7 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 	};
 
 	useEffect(() => {
-		if (sortingColumn !== 'team') {
+		if (sortingColumn !== Enums.USER_TEAM_SORTING) {
 			updateOrganisation();
 			setSelectedTeams([]);
 		}
@@ -133,6 +143,8 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 		let setOrder = _.orderBy(org, 'isChecked', ['desc']);
 		let getFilterList = _.filter(org, 'isChecked');
 		setSearchTeamText('');
+		setSortingColumn(Enums.USER_TEAM_SORTING);
+		setSortOrder('ASC');
 		if (getFilterList.length > 0) {
 			let getAllSelectedIds = _.map(getFilterList, 'organisationId');
 			setOrganisations(setOrder);
@@ -140,13 +152,24 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 				listingPageIndex: 1,
 				lisingPageSize: props.pageSize,
 				sortingColumn: Enums.USER_TEAM_SORTING,
-				sortOrder: '',
+				sortOrder: sortOrder,
 				teamToFilter: getAllSelectedIds,
 			});
 			setSelectedTeams(getAllSelectedIds);
+			setPageIndex(1);
 			handleToggleFilter();
 		} else {
-			setTeamError(t('selectOrg'));
+			props.fetchUsers({
+				listingPageIndex: 1,
+				lisingPageSize: props.pageSize,
+				sortingColumn: Enums.USER_TEAM_SORTING,
+				sortOrder: sortOrder,
+				teamToFilter: [],
+			});
+			setPageIndex(1);
+			handleToggleFilter();
+			setSelectedTeams([]);
+			// setTeamError(t('selectOrg'));
 		}
 	};
 
@@ -158,7 +181,7 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 
 		let getAllSelectedIds = _.map(getFilterList, 'organisationId');
 		setOrganisations(setOrder);
-		setSortingColumn('team');
+		setSortingColumn(Enums.USER_TEAM_SORTING);
 		setSortOrder(sortType);
 		props.fetchUsers({
 			listingPageIndex: 1,
@@ -167,6 +190,8 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 			sortOrder: sortType,
 			teamToFilter: getAllSelectedIds || [],
 		});
+		setSelectedTeams(getAllSelectedIds);
+		setPageIndex(1);
 	};
 
 	const handleOrganisationSearch = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -175,6 +200,7 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 			let sortByChecked = _.orderBy(organisationsCopy, 'isChecked', ['desc']);
 			setOrganisations(sortByChecked);
 			setSearchTeamText(value);
+			setNoRecord(false);
 			return;
 		}
 		setSearchTeamText(value);
@@ -184,6 +210,11 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 				return item;
 			}
 		});
+		if (!filteredOrganisation.length) {
+			setNoRecord(true);
+		} else {
+			setNoRecord(false);
+		}
 		setOrganisations(filteredOrganisation);
 	};
 
@@ -264,8 +295,8 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 										onChange={handleOrganisationSearch}
 									/>
 								</Box>
-								{organisations && organisations.length > 0 && selectedOrganisation.length > 0 && (
-									<Box className='team-list-actions'>
+								<Box className='team-list-actions'>
+									{organisations && organisations.length > 0 && selectedOrganisation.length > 0 ? (
 										<Box display='flex' alignItems='center'>
 											{/* <Checkbox
 													onChange={(e) => handleSelectAllOrg(e)}
@@ -282,13 +313,17 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 												handleClick={(e) => handleClearAllOrg(e)}
 											/>
 										</Box>
+									) : (
+										<Box></Box>
+									)}
+									{!noRecord && (
 										<OKRButton
 											className='search-btn-dummy'
 											handleClick={(e) => searchUserByOrganisation(e)}
 											text={'Apply'}
 										/>
-									</Box>
-								)}
+									)}
+								</Box>
 								<Box className='user-team-lists'>
 									<List ref={myRef} className='user-team-lists-inner' component='div' disablePadding>
 										{organisations &&
@@ -335,6 +370,8 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 													</ListItemText>
 												</ListItem>
 											))}
+
+										{noRecord && <NoSearchRecord />}
 
 										<Typography>{teamError}</Typography>
 									</List>

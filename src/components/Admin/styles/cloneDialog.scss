@@ -38,7 +38,7 @@
 		border-top: 1.4px solid $otherColor14;
 		@include flex;
 		justify-content: space-between;
-		@include align-items-center;
+		@include align-items(center);
 		.MuiGrid-container {
 			svg {
 				width: 14px;
@@ -55,7 +55,7 @@
 				font-weight: normal;
 				color: $primaryColor2;
 				@include flex;
-				@include align-items-center;
+				@include align-items(center);
 			}
 		}
 	}

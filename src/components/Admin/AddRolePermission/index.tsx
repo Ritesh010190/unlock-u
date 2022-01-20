@@ -70,6 +70,8 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		if (props.updateRoleNameFailed === true && props?.updateRoleNameError?.roleName) {
+			let rolesListData = Object.assign([], rolesList);
+			setRolesList(rolesListData);
 			enqueueSnackbar(props?.updateRoleNameError?.roleName, {
 				variant: 'error',
 				autoHideDuration: 2000,
@@ -285,7 +287,7 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 		<Fragment>
 			<Box className='admin-tabpanel-inner'>
 				<Box className='admin-tabpanel-head'>
-					<Typography variant='h2'>{t('manageRolePermission')}</Typography>
+					{tabSelected === 1 && <Typography variant='h2'>{t('manageRolePermission')}</Typography>}
 				</Box>
 				<RoleListing
 					{...props}

@@ -11,6 +11,8 @@
 		@include flex;
 		flex-direction: column;
 		justify-content: center;
+		position: relative;
+		z-index: 99;
 		&[aria-expanded='true'] + input + svg {
 			@include transform(rotate(270deg));
 		}
@@ -171,10 +173,16 @@
 					white-space: normal;
 				}
 				&:hover {
-					background: $otherColor14;
+					background: $otherColor14 !important;
 				}
 				&.user-role__option--is-selected {
-					background: $secondaryColor2;
+					background: $secondaryColor2 !important;
+					&:hover {
+						background: $secondaryColor2 !important;
+					}
+				}
+				&.user-role__option--is-focused {
+					background: none;
 				}
 			}
 		}
@@ -230,7 +238,11 @@
 		}
 
 		.react-select__value-container {
-			padding: 0.5em 14px;
+			padding: 0.5em 1em;
+			margin: 0px;
+			.react-select__input-container {
+				margin: 0px;
+			}
 			.react-select__multi-value {
 				background: $otherColor20;
 				@include border-radius(24px);
@@ -240,7 +252,7 @@
 					padding: 0px;
 					.search-user-result {
 						@include flex;
-						@include align-items-center;
+						@include align-items(center);
 						.MuiAvatar-root {
 							width: 24px;
 							height: 24px;
@@ -290,6 +302,7 @@
 		.react-select__placeholder {
 			color: $primaryColor2Light5;
 			font-weight: normal;
+			margin: 0px;
 		}
 		.react-select__indicators {
 			.react-select__indicator-separator,
@@ -317,11 +330,11 @@
 	}
 	&.select-search-team-dropdown {
 		.react-select__control {
-			cursor: pointer;
+			//cursor: pointer;
 			&.react-select__control--menu-is-open {
-				cursor: initial;
+				//cursor: initial;
 				.react-select__dropdown-indicator {
-					@include transform(rotate(180deg));
+					//@include transform(rotate(180deg));
 				}
 			}
 
@@ -359,7 +372,10 @@
 		}
 	}
 	.react-select__menu {
-		@include box-shadow(0px 3px 5px -1px $primaryColor1Light2);
+		//@include box-shadow(0px 3px 5px -1px $primaryColor1Light2);
+		-moz-box-shadow: -2px 3px 5px -2px $primaryColor1Light2, 2px 3px 5px -2px $primaryColor1Light2;
+		-webkit-box-shadow: -2px 3px 5px -2px $primaryColor1Light2, 2px 3px 5px -2px $primaryColor1Light2;
+		box-shadow: -2px 3px 5px -2px $primaryColor1Light2, 2px 3px 5px -2px $primaryColor1Light2;
 		@include border-radius(0 0 6px 6px);
 		border: 1.4px solid $primaryColor1;
 		border-top: 0px;
@@ -393,14 +409,14 @@
 					.search-user-info {
 						ul {
 							@include flex;
-							@include align-items-center;
+							@include align-items(center);
 							li {
 								padding: 0 7px;
 								position: relative;
 								width: auto;
 								.MuiTypography-subtitle2 {
 									@include flex;
-									@include align-items-center;
+									@include align-items(center);
 									svg {
 										width: 14px;
 										height: 14px;

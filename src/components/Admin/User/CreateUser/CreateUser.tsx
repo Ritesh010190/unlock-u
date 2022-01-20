@@ -72,6 +72,7 @@ export const CreateUser: React.FC<any> = (props) => {
 			let createUserPayload: UserDataProps = prepareApiPayload(userFormData);
 			const response = await addUsers(createUserPayload);
 			if (response.data.status === Enums.STATUS_SUCCESS) {
+				props.refetchLicenceDetails();
 				setFormError({});
 				updateStatus();
 				enqueueSnackbar(response?.data?.messageList?.messageSuccess, {
@@ -80,17 +81,21 @@ export const CreateUser: React.FC<any> = (props) => {
 				});
 
 				if (addAnother === true) {
+					setAddAnother(!addAnother);
 					setUserFormData(prepareAddAnotherFormData(userFormData));
 				} else {
 					handleMenuClick(event, 'addNewUsers');
 				}
 			} else {
-				enqueueSnackbar(t('errorWhileAddingUser'), {
-					variant: 'error',
-					autoHideDuration: 5000,
-				});
 				if (response?.data?.messageList) {
-					setFormError(response?.data?.messageList);
+					if (response?.data?.messageList.message) {
+						enqueueSnackbar(response?.data?.messageList.message, {
+							variant: 'error',
+							autoHideDuration: 5000,
+						});
+					} else {
+						setFormError(response?.data?.messageList);
+					}
 				}
 			}
 		}

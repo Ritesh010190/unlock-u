@@ -104,16 +104,16 @@ $fullWidth: 100%;
 	display: inline-flex;
 }
 
-@mixin align-items-center {
-	-webkit-box-align: center;
-	-ms-flex-align: center;
-	align-items: center;
+@mixin align-items($value) {
+	-webkit-box-align: $value;
+	-ms-flex-align: $value;
+	align-items: $value;
 }
 
-@mixin justify-space-between {
-	-webkit-box-justify-content: space-between;
-	-ms-flex-justify-content: space-between;
-	justify-content: space-between;
+@mixin justify-content($value) {
+	-webkit-box-justify-content: $value;
+	-ms-flex-justify-content: $value;
+	justify-content: $value;
 }
 
 @mixin transition($value) {

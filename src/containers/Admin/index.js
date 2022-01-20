@@ -54,6 +54,7 @@ import {
 	uploadUser,
 	downloadUserSample,
 	getLicenseDetails,
+	refetchLicenceDetails,
 } from '../../action/users';
 import { bindActionCreators } from 'redux';
 import { withRouter } from 'react-router-dom';
@@ -83,6 +84,7 @@ const mapStateToProps = (state) => {
 		addUsersStatus: state.usersReducer.addUsersStatus,
 		callApi: state.organizationReducer.callApi,
 		licenseDetails: state.usersReducer.licenseDetails,
+		licenseDetailsStatus: state.usersReducer.licenseDetailsStatus,
 		fetchAllUserStatus: state.organizationReducer.fetchAllUsersSuccess,
 		allUsers: state.organizationReducer.allUsers,
 
@@ -198,6 +200,7 @@ const mapDispatchToProps = (dispatch) =>
 			assignRole,
 			searchEmployeeInRole,
 			getAllOrganisations,
+			refetchLicenceDetails,
 		},
 		dispatch
 	);

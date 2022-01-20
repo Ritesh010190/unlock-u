@@ -76,7 +76,7 @@
 						}
 						.search-user-info {
 							@include flex;
-							@include align-items-center;
+							@include align-items(center);
 							.MuiTypography-body1 {
 								font-weight: $fontMedium;
 							}
