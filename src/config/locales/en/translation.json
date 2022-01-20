@@ -868,7 +868,6 @@
 
 	"home": "OKRs",
 	"alignmentMaps": "Alignment Maps",
-	"manageUser": "Manage Users",
 	"roleDescriptionRequired": "Please enter role description",
 	"addUsersLabel":"Add Users",
 	"assigneUser":"Assign Users",
@@ -930,7 +929,6 @@
 	"searchAddJobTitleText":"Search or Add job title",
 	"searchReportingTo":"Search reporting to",
 	"assignTeam":"Assign a team",
-	"manageUserLabel": "Manage Users",
 	"employeeId":"Empl. Id",
 	"reportingTo": "Reporting To",
 	"teamLabel": "Team",

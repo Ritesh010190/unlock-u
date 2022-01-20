@@ -2,7 +2,7 @@ import { Box } from '@material-ui/core';
 import React, { Fragment, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { MainDrawer } from '../CommonComponent/MainDrawer';
-import { MaangeUserPermissionForm } from './MaangeUserPermissionForm';
+import { ManageUserPermissionForm } from './ManageUserPermissionForm';
 
 export const ManageUserPermission: React.FC<any> = (props) => {
 	const { openManageUserPermDrawer } = props;
@@ -20,7 +20,7 @@ export const ManageUserPermission: React.FC<any> = (props) => {
 				transitionDuration={{ enter: 500, exit: 1000 }}
 				children={
 					<Box className='drawer-inner-content'>
-						<MaangeUserPermissionForm {...props} />
+						<ManageUserPermissionForm {...props} />
 					</Box>
 				}
 				saveButtonText={t('saveBtn')}
