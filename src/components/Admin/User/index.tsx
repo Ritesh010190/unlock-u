@@ -48,9 +48,10 @@ import { Enums } from '../../../config/enums';
 import { PopperMenu } from '../CommonComponent/PopperMenu';
 
 import { BulkUserEdit } from './BulkUserEdit';
+import { CreateUser } from './CreateUser/CreateUser';
 
 export const User: React.FC<any> = (props) => {
-	const { licenseDetails, tabSelected, addUserClick, getPermissionResult } = props;
+	const { licenseDetails, tabSelected, addUserClick, getPermissionResult, openCreateUserDrawer } = props;
 	const loginUser = getUserDetails();
 
 	const initialUserDetail = { employeeId: 0, currentCycleYear: 0, currentCycleId: 0 };
@@ -88,14 +89,14 @@ export const User: React.FC<any> = (props) => {
 	}, [tabSelected]);
 
 	useEffect(() => {
-		if (props.listUsersSuccess) {
+		if (props.listUsersSuccess && tabSelected === 0) {
 			setUserList(props.listUsersResult.records);
 			setIsApiCalled(false);
 		}
 	}, [props.listUsersSuccess]);
 
 	useEffect(() => {
-		if (!props.listUsersResult || props.listUsersResult.length === 0) {
+		if (tabSelected === 0 && (!props.listUsersResult || props.listUsersResult.length === 0)) {
 			resetListing();
 		}
 	}, [props.listUsersResult]);
@@ -377,7 +378,7 @@ export const User: React.FC<any> = (props) => {
 		<Box className='admin-tabpanel-inner'>
 			<Box className='admin-tabpanel-head'>
 				<Box className='admin-tabpanel-head-left'>
-					<Typography variant='h2'>{t('managePeopleLable')}</Typography>
+					<Typography variant='h2'>{t('manageUsers')}</Typography>
 					{licenseDetails ? (
 						<Tooltip
 							classes={{
@@ -740,6 +741,7 @@ export const User: React.FC<any> = (props) => {
 				headingText={t('deleteUser')}
 				subHeading={t('deleteUserSubHead')}
 			/>
+			{openCreateUserDrawer && <CreateUser {...props} handleMenuClick={addUserClick} />}
 		</Box>
 	);
 };
