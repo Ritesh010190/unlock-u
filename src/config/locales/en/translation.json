@@ -958,5 +958,8 @@
 	"clearSelectedItems": "Clear selected items",
 	"downloadTemplate": "Download Template",
 	"selectedUsersMessage": "New role will be applied to the selected users.",
-	"deletingUser": "Delete Users?"
+	"deletingUser": "Delete Users?",
+	"sureToProceed": "Are you sure you want to proceed?",
+	"previousPermissionOverwritten": "All previous permissions will be over written.",
+	"unlockUsersFor48H": "Unlock Users? <br />For next 48hours Users will be able to create and manage OKRs."
 }

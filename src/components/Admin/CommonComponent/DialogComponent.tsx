@@ -1,7 +1,6 @@
 import {
 	Dialog,
 	TextField,
-	Slide,
 	DialogContent,
 	DialogActions,
 	DialogContentText,
