@@ -265,7 +265,7 @@ export const User: React.FC<any> = (props) => {
 			lisingPageSize: pageSize,
 			sortingColumn: column,
 			sortOrder: newSortOrder,
-			teamToFilter: [],
+			teamToFilter: selectedTeams,
 		});
 		setSortingColumn(column);
 	};
@@ -484,7 +484,6 @@ export const User: React.FC<any> = (props) => {
 								// onClick={(e) => sortUserList(e, 'reportingToFirstName')}
 							>
 								<span className='sortable-label'>
-									<span className='txt-wrap'>{t('teamLabel')}</span>
 									<UserTeamSearchFilter
 										{...props}
 										fetchUsers={fetchUsers}

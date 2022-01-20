@@ -1,9 +1,10 @@
 import { Avatar, Box, Chip, InputAdornment, List, ListItem, TextField, Tooltip, Typography } from '@material-ui/core';
 import React, { Fragment } from 'react';
-import { Enums } from '../../../config/enums';
+import { checkPermission } from '../../../config/rolePermission';
 import { USER_ROLE_ID } from '../../../config/users';
 import { getUserName } from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
+import { editExistingRole } from '../AdminConstant';
 import { NoRecord } from '../CommonComponent/NoRecord';
 import '../styles/manageUserDrawer.scss';
 import { AddIconSvg, CrossIcon, SortingIcon, SearchIcon } from './../svg/CommonSvgIcon';
@@ -17,12 +18,19 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 		handleDeleteUser,
 		handleSortManageUsers,
 		roleData,
+		getPermissionResult,
 	} = props;
 	const { t } = props;
 	return (
 		<Box className='manage-user-drawer'>
 			<Box className='drawer-input-field add-user-field'>
-				<OKRButton className='add-btn2' handleClick={handleAssignModal} icon={<AddIconSvg />} color='primary' />
+				<OKRButton 
+					className='add-btn2' 
+					handleClick={handleAssignModal} 
+					icon={<AddIconSvg />} 
+					color='primary' 
+					disabled={!checkPermission(getPermissionResult?.employeePermissions, editExistingRole)} 
+				/>
 				<Typography variant='subtitle1'>
 					<em>{t('addUserLabel')}</em>
 				</Typography>
@@ -116,17 +124,20 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 														</Box>
 													</ListItem>
 													<ListItem className='user-col4'>
-														<Tooltip
-															arrow
-															title={roleData.roleId === USER_ROLE_ID ? t('disabledRemovePermission') : ''}
-														>
-															<OKRButton
-																handleClick={(e) => handleDeleteUser(e, index)}
-																icon={<CrossIcon />}
-																disabled={roleData.roleId === USER_ROLE_ID}
-																className={'btn-cross'}
-															/>
-														</Tooltip>
+														{checkPermission(getPermissionResult?.employeePermissions, editExistingRole) ? (
+																<Tooltip
+																	arrow
+																	title={roleData.roleId === USER_ROLE_ID ? t('disabledRemovePermission') : ''}
+																>
+																	<OKRButton
+																		handleClick={(e) => handleDeleteUser(e, index)}
+																		icon={<CrossIcon />}
+																		disabled={roleData.roleId === USER_ROLE_ID}
+																		className={'btn-cross'}
+																	/>
+																</Tooltip>
+															) : <></>
+														}
 													</ListItem>
 												</List>
 											</Box>

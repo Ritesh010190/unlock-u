@@ -9,6 +9,8 @@ import { ManageUserDrawerForm } from './ManageUserDrawerForm';
 import SfEditor from '../CommonComponent/SfEditor/SfEditor';
 import { AddStatusIcon, ErrorIcon, RoleIcon } from './../svg/formElementIcons';
 import { Enums } from '../../../config/enums';
+import { checkPermission } from '../../../config/rolePermission';
+import { editExistingRole } from '../AdminConstant';
 
 const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 	const {
@@ -25,6 +27,7 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 		searchUser,
 		searchEmployeeText,
 		isEditRole,
+		getPermissionResult,
 	} = props;
 	const { t } = useTranslation();
 	const [collape, setCollapse] = useState<boolean>(true);
@@ -73,7 +76,7 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 											{t('roleNameLabel')}
 										</Fragment>
 									}
-									disabled={!roleData.isEditable}
+									disabled={!roleData.isEditable || !checkPermission(getPermissionResult?.employeePermissions, editExistingRole)}
 									placeholder={t('rolePlaceholder')}
 									error={formError?.roleName}
 									value={roleData.roleName}
@@ -104,6 +107,7 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 								<Collapse in={collape}>
 									<Box className='drawer-desc-field'>
 										<SfEditor
+											isDisabled={!checkPermission(getPermissionResult?.employeePermissions, editExistingRole)}
 											placeholder={t('objectiveDescPlaceholder')}
 											value={roleData.roleDescription}
 											handleEditorChange={(value: string) => {
@@ -138,7 +142,7 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 													<Switch
 														id='roleStatus'
 														name='isActive'
-														disabled={assignedUser.length > 0 || roleData.isDefault}
+														disabled={assignedUser.length > 0 || roleData.isDefault || !checkPermission(getPermissionResult?.employeePermissions, editExistingRole)}
 														checked={roleData.isActive}
 														onChange={handleChangeValue}
 														inputProps={{ 'aria-label': 'controlled' }}
@@ -152,6 +156,7 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 							<Box className='drawer-input-field drawer-input-blug-bg'>
 								<UserAvatarGroup
 									{...props}
+									isDisabled={!checkPermission(getPermissionResult?.employeePermissions, editExistingRole)}
 									assignedUserDetails={assignedUser.length > 0 && assignedUser.map((item: any, index: number) => item)}
 									handleAddUserClick={handleAssignModal}
 								/>

@@ -235,9 +235,7 @@ export const RoleCard: React.FC<any> = (props) => {
 					<Box
 						className='user-avatar-count'
 						onClick={() =>
-							checkPermission(getPermissionResult?.employeePermissions, editExistingRole)
-								? handleManageUsersTab(roleDetail)
-								: {}
+							handleManageUsersTab(roleDetail)
 						}
 					>
 						<AvatarGroup max={1}>
