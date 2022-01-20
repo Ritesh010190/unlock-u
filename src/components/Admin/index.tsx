@@ -85,6 +85,15 @@ export const Admin: React.FC<any> = (props: any) => {
 						handleMenuClick={handleMenuClick}
 					/>
 				)}
+
+				{openCreateUserDrawer && tabSelected === 1 && (
+					<User
+						{...props}
+						tabSelected={tabSelected}
+						addUserClick={handleMenuClick}
+						openCreateUserDrawer={openCreateUserDrawer}
+					/>
+				)}
 			</Box>
 		</Fragment>
 	);
