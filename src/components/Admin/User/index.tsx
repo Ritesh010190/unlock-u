@@ -19,7 +19,6 @@ import { useSnackbar } from 'notistack';
 import {
 	getRandomBackgroundColor,
 	getRandomColor,
-	getTeamFilterQueryString,
 	getTooltipLicense,
 	getUserDetails,
 	getUserName,
@@ -308,7 +307,7 @@ export const User: React.FC<any> = (props) => {
 	};
 	/***** ==========  Pagination End =========== *****/
 
-	/***** ==========  Searching =========== *****/
+	/***** ========== Top User Searching =========== *****/
 	const [searchTextArray, setSearchTextArray] = useState([]);
 	const handleSearch = (value: any) => {
 		setCheckedAll(false);
@@ -330,21 +329,16 @@ export const User: React.FC<any> = (props) => {
 			fetchUsers({ listingPageIndex: 1, lisingPageSize: pageSize, sortingColumn: '', sortOrder: '', teamToFilter: [] });
 		}
 	};
-	/***** ==========  Searching End =========== *****/
+	/***** ========== Top User Searching End =========== *****/
 
-	const getTitle = (txt: string) => {
-		return t(txt);
-	};
-
+	/***** ========== User Delete =========== *****/
 	const handleDeleteUser = (e: any, user: any) => {
 		setOpenDeleteDialog(true);
 		setSelectedUser(user);
 	};
-
 	const handleDialogCancelClick = () => {
 		setOpenDeleteDialog(false);
 	};
-
 	const handleConfirmClick = async () => {
 		const response = await props.deleteUsers([selectedUser.employeeId]);
 		if (response && response.data && response.status === 200) {
@@ -367,6 +361,11 @@ export const User: React.FC<any> = (props) => {
 			setSelectedUser({});
 		}
 	};
+	/***** ========== User Delete End =========== *****/
+
+	const getTranslationText = (txt: string) => {
+		return t(txt);
+	};
 
 	const getSelectedUserLength = () => {
 		const selectedUserCount = userList.filter((chkUser: any) => {
@@ -383,7 +382,7 @@ export const User: React.FC<any> = (props) => {
 		<Box className='admin-tabpanel-inner'>
 			<Box className='admin-tabpanel-head'>
 				<Box className='admin-tabpanel-head-left'>
-					<Typography variant='h2'>{t('manageUserLabel')}</Typography>
+					<Typography variant='h2'>{t('manageUsers')}</Typography>
 					{licenseDetails ? (
 						<Tooltip
 							classes={{
@@ -599,25 +598,25 @@ export const User: React.FC<any> = (props) => {
 										<Box className='user-actions'>
 											{user && user.lockStatus === -1 && (
 												//lockStatus = -1 - for first 15 day of quatrer start - We are using lock gray ICON with confirmation msg
-												<Tooltip title={getTitle('userAlreadyUnlocked')} arrow>
+												<Tooltip title={getTranslationText('userAlreadyUnlocked')} arrow>
 													<OKRButton className='unlock-purple-btn' icon={<UnLockIcon />} />
 												</Tooltip>
 											)}
 											{user && user.lockStatus === 0 && (
 												//lockStatus = 0 (default) - action btn manual unlock - We are using lock gray ICON
-												<Tooltip title={getTitle('userUnclokedLabel')} arrow>
+												<Tooltip title={getTranslationText('userUnclokedLabel')} arrow>
 													<OKRButton handleClick={(e) => handleMenuClick(e, 'unlockOkr', user)} icon={<LockIcon />} />
 												</Tooltip>
 											)}
 											{user && user.lockStatus === 1 && (
 												//lockStatus = 1 - action btn approve users unlock request - We are using lock purple ICON
-												<Tooltip title={getTitle('userUnclokedLabel')} arrow>
+												<Tooltip title={getTranslationText('userUnclokedLabel')} arrow>
 													<OKRButton handleClick={(e) => handleMenuClick(e, 'unlockOkr', user)} icon={<LockIcon />} />
 												</Tooltip>
 											)}
 											{user && user.lockStatus === 2 && (
 												//lockStatus = 2 - user request Approved or manually unlocked - We are using unlock purple ICON
-												<Tooltip title={getTitle('userAlreadyUnlocked')} arrow>
+												<Tooltip title={getTranslationText('userAlreadyUnlocked')} arrow>
 													<OKRButton className='unlock-purple-btn' icon={<UnLockIcon />} />
 												</Tooltip>
 											)}

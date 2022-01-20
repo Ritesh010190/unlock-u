@@ -1,5 +1,5 @@
-import { Box, ClickAwayListener, List, ListItem, Typography } from '@material-ui/core';
-import React, { Fragment, useState } from 'react';
+import { Box, ClickAwayListener, List, ListItem, ListItemAvatar, ListItemText, Typography } from '@material-ui/core';
+import React, { Fragment, useEffect, useState } from 'react';
 import { OKRButton } from '../../../Common/OKRButton';
 import { KababIcon, TickIcon, UnLockIcon, UserIcon } from '../../svg/CommonSvgIcon';
 import { ErrorIcon, ReportingToIcon, RoleIcon } from '../../svg/formElementIcons';
@@ -7,17 +7,106 @@ import { useTranslation } from 'react-i18next';
 import '../../styles/bulkUserEdit.scss';
 import { NoSearchRecord } from '../../CommonComponent/NoSearchRecord';
 import { MultiSelect } from '../../CommonComponent/MultiSelect';
+import { USER_ROLE_ID } from '../../../../config/users';
+import { Enums } from '../../../../config/enums';
+import { useSnackbar } from 'notistack';
+import { PopperMenu } from '../../CommonComponent/PopperMenu';
+import { checkPermission } from '../../../../config/rolePermission';
+import { DeleteIcon } from '../../../../config/svg/CommonSvg';
+import { deleteUsers } from '../../AdminConstant';
+import { DialogComponent } from '../../CommonComponent/DialogComponent';
 
 export const BulkUserEdit: React.FC<any> = (props) => {
+	const { checkedUser, rolesDataResult, getActiveRoles, getPermissionResult } = props;
 	const { t } = useTranslation();
 	const [open, setOpen] = useState<boolean>(false);
-	const { checkedUser } = props;
-	const handleChangeRole = () => {
+	const [anchorEl, setAnchorEl] = useState(null);
+	const [openChangeRole, setOpenChangeRole] = useState<boolean>(false);
+	const [rolesOptions, setRolesOptions] = useState<any>([]);
+	const [selectedRole, setSelectedRole] = useState(0);
+	const [openDeleteDialog, setOpenDeleteDialog] = useState<boolean>(false);
+	const { enqueueSnackbar } = useSnackbar();
+
+	const handleClick = (event: any) => {
+		setAnchorEl(anchorEl ? null : event.currentTarget);
 		setOpen(true);
 	};
+
 	const handleClose = () => {
+		setAnchorEl(null);
 		setOpen(false);
 	};
+
+	const showApiMsgs = (msg: string, variant: any) => {
+		enqueueSnackbar(msg, {
+			variant: variant,
+			autoHideDuration: 5000,
+		});
+	};
+
+	useEffect(() => {
+		if (!rolesDataResult || rolesDataResult.length === 0) {
+			getActiveRoles();
+		} else {
+			let defaultRole: any = [];
+			let rolesOptionsList = rolesDataResult.map((rolesData: any) => {
+				if (rolesData.roleId === USER_ROLE_ID) {
+					defaultRole.push({
+						...rolesData,
+						label: rolesData.roleName,
+						value: rolesData.roleId,
+					});
+				}
+				return {
+					...rolesData,
+					label: rolesData.roleName,
+					value: rolesData.roleId,
+				};
+			});
+			setRolesOptions(rolesOptionsList);
+		}
+	}, [rolesDataResult]);
+
+	const handleUpdateRole = async () => {
+		const response = await props.changeUsersRole(checkedUser);
+		if (response.data.status === Enums.STATUS_SUCCESS) {
+			// Handle Success
+		} else if (response.data.status === Enums.STATUS_BAD_REQUEST) {
+			const responseAPI = response.data.messageList;
+			const keys = Object.keys(responseAPI);
+			const messages = keys.map((item) => responseAPI[item]);
+			showApiMsgs(`${messages} `, 'error');
+		}
+	};
+
+	const handleUnlockUser = async () => {
+		const response = await props.unlockUsers(checkedUser);
+		if (response.data.status === Enums.STATUS_SUCCESS) {
+			// Handle Success
+		} else if (response.data.status === Enums.STATUS_BAD_REQUEST) {
+			const responseAPI = response.data.messageList;
+			const keys = Object.keys(responseAPI);
+			const messages = keys.map((item) => responseAPI[item]);
+			showApiMsgs(`${messages} `, 'error');
+		}
+	};
+	const handleDeleteUser = async () => {
+		setOpenDeleteDialog(false);
+		const response = await props.deleteUsers(checkedUser);
+		if (response.data.status === Enums.STATUS_SUCCESS) {
+			// Handle Success
+		} else if (response.data.status === Enums.STATUS_BAD_REQUEST) {
+			const responseAPI = response.data.messageList;
+			const keys = Object.keys(responseAPI);
+			const messages = keys.map((item) => responseAPI[item]);
+			showApiMsgs(`${messages} `, 'error');
+		}
+	};
+
+	const handleDialogCancelClick = () => {
+		setOpenDeleteDialog(false);
+	};
+
 	return (
 		<Fragment>
 			<Box className='bulk-user-edit-bar'>
@@ -30,13 +119,17 @@ export const BulkUserEdit: React.FC<any> = (props) => {
 				<Box className='bulk-user-action'>
 					<List component='ul' disablePadding>
 						<ListItem>
-							<OKRButton icon={<RoleIcon />} title={t('changeRoleLabel')} handleClick={handleChangeRole}></OKRButton>
-							{/* {open ? (
+							<OKRButton
+								icon={<RoleIcon />}
+								title={t('changeRoleLabel')}
+								handleClick={() => setOpenChangeRole(true)}
+							></OKRButton>
+							{openChangeRole ? (
 								<Box className='bulk-user-popover'>
 									<Box className='connnector-icon'></Box>
-									<ClickAwayListener onClickAway={handleClose}>
+									<ClickAwayListener onClickAway={() => setOpenChangeRole(false)}>
 										<Box className='change-role-popup'>
-											<Typography variant='h3'>Change Role</Typography>
+											<Typography variant='h3'>{t('changeRoleLabel')}</Typography>
 											<Box className='selected-user-message'>
 												<ErrorIcon />
 												<Typography variant='body2'>{t('selectedUsersMessage')}</Typography>
@@ -44,18 +137,21 @@ export const BulkUserEdit: React.FC<any> = (props) => {
 											<Box className='user-selected-info'>
 												<UserIcon />
 												<Typography>
-													{checkedUser && checkedUser.length} {t('RoleListUsers')}&nbsp;{t('selectedLabel')}
+													{checkedUser && checkedUser.length} {`${t('RoleListUsers')} ${t('selectedLabel')}`}
 												</Typography>
 											</Box>
 											<Box className='user-role-dropdown'>
 												<Box className='select-user-role'>
 													<RoleIcon />
-													<Typography>Select New Role</Typography>
+													<Typography>{t('newRoleLabel')}</Typography>
 												</Box>
 												<MultiSelect
 													key={'rolesIdDropdown'}
-													//selectedOptions={getUserFieldData(userDataFields.roleId)}
-													//optionsList={rolesOptions}
+													selectedOptions={selectedRole}
+													onSelectOption={(value: any) => {
+														setSelectedRole(value);
+													}}
+													optionsList={rolesOptions}
 													customFilter={(option: any, searchText: any) => {
 														if (option.label.toLowerCase().includes(searchText.toLowerCase())) {
 															return true;
@@ -75,28 +171,69 @@ export const BulkUserEdit: React.FC<any> = (props) => {
 												/>
 											</Box>
 											<Box className='bulk-user-popup-actions'>
-												<OKRButton className='btn-link' text='Cancel' />
-												<OKRButton className='btn-primary' text='Update' />
+												<OKRButton
+													className='btn-link'
+													text={t('cancel')}
+													handleClick={() => setOpenChangeRole(false)}
+												/>
+												<OKRButton className='btn-primary' text={t('update')} handleClick={() => handleUpdateRole()} />
 											</Box>
 										</Box>
 									</ClickAwayListener>
 								</Box>
 							) : (
 								<></>
-							)} */}
+							)}
 						</ListItem>
-						<ListItem>
+						{/* <ListItem>
 							<OKRButton icon={<ReportingToIcon />} title={t('changeReportingLabel')}></OKRButton>
+						</ListItem> */}
+						<ListItem>
+							<OKRButton
+								icon={<UnLockIcon />}
+								title={t('unlockLabel')}
+								handleClick={() => handleUnlockUser()}
+							></OKRButton>
 						</ListItem>
 						<ListItem>
-							<OKRButton icon={<UnLockIcon />} title={t('unlockLabel')}></OKRButton>
-						</ListItem>
-						<ListItem>
-							<OKRButton icon={<KababIcon />} title={t('moreAction')}></OKRButton>
+							<OKRButton icon={<KababIcon />} title={t('moreAction')} handleClick={handleClick}></OKRButton>
 						</ListItem>
 					</List>
+					<PopperMenu
+						anchorEl={anchorEl}
+						open={open}
+						handleClose={handleClose}
+						{...props}
+						children={
+							<>
+								{checkPermission(getPermissionResult?.employeePermissions, deleteUsers) ? (
+									<>
+										<ListItem onClick={() => setOpenDeleteDialog(true)}>
+											<ListItemAvatar>
+												<DeleteIcon />
+											</ListItemAvatar>
+											<ListItemText primary={t('delete')} />
+										</ListItem>
+									</>
+								) : (
+									<></>
+								)}
+							</>
+						}
+					></PopperMenu>
 				</Box>
 			</Box>
+
+			{/* Confirm delete dialog box */}
+			<DialogComponent
+				module='confirmation'
+				modalOpen={openDeleteDialog}
+				handleCloseModal={handleDialogCancelClick}
+				matchString={Enums.DELETE_TEXT}
+				handleConfirmClick={handleDeleteUser}
+				headingText={t('deletingUser')}
+				subHeading={t('userNotLogin')}
+			/>
 		</Fragment>
 	);
 };
