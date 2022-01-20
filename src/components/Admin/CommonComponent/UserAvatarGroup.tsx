@@ -30,7 +30,15 @@ interface UserAvatarGroupProps {
 }
 
 export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
-	const { handleAddUserClick, max, subTitle, helpText, assignedUserDetails, isOnHoverVisible = true, isDisabled } = props;
+	const {
+		handleAddUserClick,
+		max,
+		subTitle,
+		helpText,
+		assignedUserDetails,
+		isOnHoverVisible = true,
+		isDisabled,
+	} = props;
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
 	const handleOpen = (event: any) => {

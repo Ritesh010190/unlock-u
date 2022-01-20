@@ -76,7 +76,9 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 											{t('roleNameLabel')}
 										</Fragment>
 									}
-									disabled={!roleData.isEditable || !checkPermission(getPermissionResult?.employeePermissions, editExistingRole)}
+									disabled={
+										!roleData.isEditable || !checkPermission(getPermissionResult?.employeePermissions, editExistingRole)
+									}
 									placeholder={t('rolePlaceholder')}
 									error={formError?.roleName}
 									value={roleData.roleName}
@@ -142,7 +144,11 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 													<Switch
 														id='roleStatus'
 														name='isActive'
-														disabled={assignedUser.length > 0 || roleData.isDefault || !checkPermission(getPermissionResult?.employeePermissions, editExistingRole)}
+														disabled={
+															assignedUser.length > 0 ||
+															roleData.isDefault ||
+															!checkPermission(getPermissionResult?.employeePermissions, editExistingRole)
+														}
 														checked={roleData.isActive}
 														onChange={handleChangeValue}
 														inputProps={{ 'aria-label': 'controlled' }}
