@@ -73,7 +73,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 				};
 			});
 			if (!isEditForm && rolesOptionsList.length > 0) {
-				setUserFieldData(userDataFields.roleId, defaultRole);
+				setUserFormData({ ...userFormData, [userDataFields.roleId]: defaultRole });
 			}
 			setRolesOptions(rolesOptionsList);
 		}
