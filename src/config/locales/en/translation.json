@@ -906,7 +906,7 @@
 	"addUserMessage": "Let's start adding users to Unlock:OKR  platform and assign specific roles to them.",
 	"getStartedLabel": "Get Started",
 	"orLabel": "OR",
-	"createUserLabel": "Create user",
+	"addUserTabLabelText": "Add User",
 	"addBulkUserLabel": "Add Bulk users",
 	"emailAddressLabel": "Email Address",
 	"emailAddressPlaceholder": "example@domainname.com",
