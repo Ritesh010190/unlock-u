@@ -342,7 +342,7 @@ export const User: React.FC<any> = (props) => {
 
 	const handleConfirmClick = async () => {
 		const response = await props.deleteUsers([selectedUser.employeeId]);
-		if (response && response.data && response.status === 200) {
+		if (response && response.data && response.data.status === 200) {
 			setOpenDeleteDialog(false);
 			enqueueSnackbar(t('userDeletedSuccess'), { variant: 'success', autoHideDuration: 3000 });
 			fetchUsers({
@@ -360,6 +360,7 @@ export const User: React.FC<any> = (props) => {
 			const messages = keys.map((item) => responseAPI[item]);
 			enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 3000 });
 			setSelectedUser({});
+			setOpenDeleteDialog(false);
 		}
 	};
 
