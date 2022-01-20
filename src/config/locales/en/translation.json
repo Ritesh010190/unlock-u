@@ -149,6 +149,7 @@
 	"addUserLabel": "Add Users",
 	"inviteUserLabel": "Invite User",
 	"changeRoleLabel": "Change Role",
+	"newRoleLabel": "Select New Role",
 	"changeReportingLabel": "Change Reporting",
 	"changeOrganizationLabel": "Change Organization",
 	"bulkUserUploadLabel": "Bulk user upload",
@@ -868,6 +869,7 @@
 
 	"home": "OKRs",
 	"alignmentMaps": "Alignment Maps",
+	"manageUser": "Manage Users",
 	"roleDescriptionRequired": "Please enter role description",
 	"addUsersLabel":"Add Users",
 	"assigneUser":"Assign Users",
@@ -959,5 +961,6 @@
 	"noRecordsAdded":"No Records Added",
 	"downloadErrorReportsText":"Download Error Reports",
 	"bulkUploadDragText":"Drag & Drop template to Upload, or",
-	"bulkUploadHeading":"to <strong>include the users you would like to add</strong> then upload."
+	"bulkUploadHeading":"to <strong>include the users you would like to add</strong> then upload.",
+	"deletingUser": "Delete Users?"
 }

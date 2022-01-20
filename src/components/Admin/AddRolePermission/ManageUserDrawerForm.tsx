@@ -89,22 +89,24 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 											<Box className='users-list-row' key={`selectedUser${item.employeeId}`}>
 												<List component='ul' disablePadding>
 													<ListItem className='user-col1'>
-														<Avatar
-															className='avatar-default'
-															key={`user-icon-${item.employeeId}`}
-															src={item.imagePath || ''}
-														>
-															{getUserName({
-																firstName: item.firstName || '',
-																lastName: item.lastName || '',
-																fullName: item.label || '',
-															})}
-														</Avatar>
-														<Box className='user-info'>
-															<Typography variant='h4'>
-																{item.firstName} {item.lastName}
-															</Typography>
-															<Typography variant='subtitle2'>{item.designation}</Typography>
+														<Box className='user-detail'>
+															<Avatar
+																className='avatar-default'
+																key={`user-icon-${item.employeeId}`}
+																src={item.imagePath || ''}
+															>
+																{getUserName({
+																	firstName: item.firstName || '',
+																	lastName: item.lastName || '',
+																	fullName: item.label || '',
+																})}
+															</Avatar>
+															<Box className='user-info'>
+																<Typography variant='h4'>
+																	{item.firstName} {item.lastName}
+																</Typography>
+																<Typography variant='subtitle2'>{item.designation}</Typography>
+															</Box>
 														</Box>
 													</ListItem>
 													<ListItem className='user-col2'>

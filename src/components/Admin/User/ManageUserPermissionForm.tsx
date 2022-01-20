@@ -15,11 +15,13 @@ export const ManageUserPermissionForm: React.FC<any> = (props) => {
 
 			<Box className='drawer-tabs-panel'>
 				<Box className='permission-expand-collapse-list'>
-					<Collapse in={open} timeout='auto' unmountOnExit>
-						<List>
-							<Checkbox checkedIcon={<CheckedIcon />} icon={<PartialCheckedIcon />} />
-						</List>
-					</Collapse>
+					<Box className='permission-lists'>
+						<Collapse in={open} timeout='auto' unmountOnExit>
+							<List>
+								<Checkbox checkedIcon={<CheckedIcon />} icon={<PartialCheckedIcon />} />
+							</List>
+						</Collapse>
+					</Box>
 				</Box>
 			</Box>
 		</Fragment>

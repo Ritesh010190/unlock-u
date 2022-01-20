@@ -10,7 +10,7 @@ export const ManageUserPermission: React.FC<any> = (props) => {
 	const { t } = useTranslation();
 
 	const handleDrawerClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
-		setOpenDrawer(false);
+		setOpenDrawer(!openManageUserPermDrawer);
 	};
 	return (
 		<Fragment>
@@ -28,7 +28,6 @@ export const ManageUserPermission: React.FC<any> = (props) => {
 				handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
 				handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
 			/>
-			;
 		</Fragment>
 	);
 };
