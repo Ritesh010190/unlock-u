@@ -17,9 +17,9 @@ import { GAinitialize, GApageView } from './config/utils';
  */
 
 const msalInstance = new PublicClientApplication(msalConfig);
+GAinitialize(process.env.REACT_APP_GOOGLE_ANALYTICS);
 const App = (props) => {
 	useEffect(() => {
-		GAinitialize(process.env.REACT_APP_GOOGLE_ANALYTICS);
 		GApageView(window.location.pathname + window.location.search);
 	}, []);
 	const theme = createMuiTheme({
