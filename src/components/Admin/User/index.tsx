@@ -748,11 +748,14 @@ export const User: React.FC<any> = (props) => {
 			/>
 
 			{/* Permissions */}
-			<UserPermission
-				{...props}
-				openPermissionDrawer={openPermissionDrawer}
-				selectedUser={selectedUser}
-			/>
+			{openPermissionDrawer &&
+				<UserPermission
+					{...props}
+					openPermissionDrawer={openPermissionDrawer}
+					setOpenPermissionDrawer={setOpenPermissionDrawer}
+					selectedUser={selectedUser}
+				/>
+			}
 		</Box>
 	);
 };

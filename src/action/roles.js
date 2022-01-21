@@ -19,6 +19,7 @@ import {
 	cloneRoleAPI,
 	getRolesListAPI,
 	assignRoleAPI,
+	getEmployeePermissionByIdAPI,
 } from '../services/RolesService';
 import { showLoader } from './common';
 
@@ -417,5 +418,36 @@ export const cloneRole = (data) => {
 export const assignRole = (data) => {
 	return () => {
 		return assignRoleAPI(data);
+	};
+};
+
+// get employeePermission
+
+const getEmployeePermissionByIdPending = () => ({
+	type: actionTypes.GET_USER_PERMISSION_PENDING,
+});
+const getEmployeePermissionByIdCompleted = (payload) => ({
+	type: actionTypes.GET_USER_PERMISSION_SUCCESS,
+	payload,
+});
+const getEmployeePermissionByIdFailed = (error) => ({
+	type: actionTypes.GET_USER_PERMISSION_FAILED,
+	error,
+});
+
+export const getEmployeePermissionsById = (data) => {
+	return (dispatch) => {
+		dispatch(getEmployeePermissionByIdPending());
+		return getEmployeePermissionByIdAPI(data)
+			.then((response) => {
+				if (response.data.status === 200) {
+					dispatch(getEmployeePermissionByIdCompleted(response.data));
+				} else {
+					dispatch(getEmployeePermissionByIdFailed(response.data));
+				}
+			})
+			.catch((error) => {
+				dispatch(getEmployeePermissionByIdFailed(error));
+			});
 	};
 };
