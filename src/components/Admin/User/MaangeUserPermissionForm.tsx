@@ -36,7 +36,7 @@ export const MaangeUserPermissionForm: React.FC<any> = (props) => {
 	return (
 		<React.Fragment>
 			<Tabs className='admin-tabs drawer-tabs' value={0} aria-label='Admin Tabs'>
-				<Tab label={'Permissions'} value={0} />
+				<Tab label={t('PermissionsText')} value={0} />
 			</Tabs>
 
 			<Box className='drawer-tabs-panel'>
