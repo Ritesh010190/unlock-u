@@ -205,6 +205,7 @@ const getRolesListFailed = (error) => ({
 });
 export const getActiveRoles = (data) => {
 	return (dispatch) => {
+		dispatch(getRolesListPending());
 		return getRolesListAPI(data)
 			.then((response) => {
 				dispatch(getRolesListCompleted(response.data));

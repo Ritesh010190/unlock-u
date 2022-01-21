@@ -1,7 +1,7 @@
 import React, { Fragment, useEffect, useState } from 'react';
 import { MainDrawer } from '../CommonComponent/MainDrawer';
 import { useTranslation } from 'react-i18next';
-import UserPermissionForm from './UserPerissionForm';
+import UserPermissionForm from './UserPermissionForm';
 
 interface UserPermissionProps {
 
