@@ -62,11 +62,11 @@
 				}
 				&:last-child {
 					//padding: 0;
-					&.active {
-						.MuiButton-root {
-							background-color: $whiteColorLight2;
-						}
-					}
+					// &.active {
+					// 	.MuiButton-root {
+					// 		background-color: $whiteColorLight2;
+					// 	}
+					// }
 				}
 				&.active-whiteColor {
 					.action-btn.MuiButton-root {

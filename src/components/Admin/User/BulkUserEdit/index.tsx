@@ -201,7 +201,7 @@ export const BulkUserEdit: React.FC<any> = (props) => {
 								className='action-btn'
 							></OKRButton>
 						</ListItem>
-						<ListItem className={open ? 'active' : ''}>
+						<ListItem className={open ? 'active-whiteColor' : ''}>
 							<OKRButton
 								icon={<KababIcon />}
 								title={t('moreAction')}
