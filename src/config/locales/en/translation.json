@@ -869,6 +869,7 @@
 
 	"home": "OKRs",
 	"alignmentMaps": "Alignment Maps",
+	"manageUser": "Manage Users",
 	"roleDescriptionRequired": "Please enter role description",
 	"addUsersLabel": "Add Users",
 	"assigneUser": "Assign Users",
@@ -905,7 +906,7 @@
 	"addUserMessage": "Let's start adding users to Unlock:OKR  platform and assign specific roles to them.",
 	"getStartedLabel": "Get Started",
 	"orLabel": "OR",
-	"createUserLabel": "Create user",
+	"addUserTabLabelText": "Add User",
 	"addBulkUserLabel": "Add Bulk users",
 	"emailAddressLabel": "Email Address",
 	"emailAddressPlaceholder": "example@domainname.com",
@@ -930,7 +931,7 @@
 	"searchAddJobTitleText": "Search or Add job title",
 	"searchReportingTo": "Search reporting to",
 	"assignTeam": "Assign a team",
-	"managePeopleLable": "Manage People",
+	"manageUserLabel": "Manage Users",
 	"employeeId": "Empl. Id",
 	"reportingTo": "Reporting To",
 	"teamLabel": "Team",
@@ -961,5 +962,9 @@
 	"deletingUser": "Delete Users?",
 	"sureToProceed": "Are you sure you want to proceed?",
 	"previousPermissionOverwritten": "All previous permissions will be over written.",
-	"unlockUsersFor48H": "Unlock Users? <br />For next 48hours Users will be able to create and manage OKRs."
+	"unlockUsersFor48H": "Unlock Users? <br />For next 48hours Users will be able to create and manage OKRs.",
+	"noRecordsAdded": "No Records Added",
+	"downloadErrorReportsText": "Download Error Reports",
+	"bulkUploadDragText": "Drag & Drop template to Upload, or",
+	"bulkUploadHeading": "to <strong>include the users you would like to add</strong> then upload."
 }

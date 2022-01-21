@@ -13,6 +13,7 @@ import {
 	Chip,
 	ListItemAvatar,
 	ListItemText,
+	InputBase,
 } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
 import {
@@ -39,6 +40,7 @@ import {
 	BottomArrowIcon,
 	DeleteIcon,
 	EditUserIcon,
+	SearchIcon,
 	// ManageUserIcon,
 } from '../svg/CommonSvgIcon';
 import { UserTeamSearchFilter } from './UserTeamsSearchFilter';
@@ -48,6 +50,7 @@ import { Enums } from '../../../config/enums';
 import { PopperMenu } from '../CommonComponent/PopperMenu';
 
 import { BulkUserEdit } from './BulkUserEdit';
+import { ManageUserPermission } from './ManageUserPermission';
 import { CreateUser } from './CreateUser/CreateUser';
 
 export const User: React.FC<any> = (props) => {
@@ -69,6 +72,7 @@ export const User: React.FC<any> = (props) => {
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<any>({});
 	const [selectedTeams, setSelectedTeams] = useState<any>([]);
+	const [openManageUserPermDrawer, setOpenManageUserPermDrawer] = useState<boolean>(false);
 
 	const handleClose = () => {
 		setAnchorEl(null);
@@ -265,7 +269,7 @@ export const User: React.FC<any> = (props) => {
 			lisingPageSize: pageSize,
 			sortingColumn: column,
 			sortOrder: newSortOrder,
-			teamToFilter: [],
+			teamToFilter: selectedTeams,
 		});
 		setSortingColumn(column);
 	};
@@ -337,7 +341,7 @@ export const User: React.FC<any> = (props) => {
 	};
 	const handleConfirmClick = async () => {
 		const response = await props.deleteUsers([selectedUser.employeeId]);
-		if (response && response.data && response.status === 200) {
+		if (response && response.data && response.data.status === 200) {
 			setOpenDeleteDialog(false);
 			enqueueSnackbar(t('userDeletedSuccess'), { variant: 'success', autoHideDuration: 3000 });
 			fetchUsers({
@@ -355,6 +359,7 @@ export const User: React.FC<any> = (props) => {
 			const messages = keys.map((item) => responseAPI[item]);
 			enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 3000 });
 			setSelectedUser({});
+			setOpenDeleteDialog(false);
 		}
 	};
 	/***** ========== User Delete End =========== *****/
@@ -407,6 +412,18 @@ export const User: React.FC<any> = (props) => {
 					) : (
 						<></>
 					)}
+				</Box>
+				<Box className='admin-tabpanel-head-right'>
+					{/* <Box className='search-field'>
+						<Box className='search-icon'>
+							<SearchIcon />
+						</Box>
+						<InputBase
+							placeholder={`${t('OrgHeaderSearch')}…`}
+							value={''}
+							inputProps={{ 'aria-label': t('OrgHeaderSearch') }}
+						/>
+					</Box> */}
 				</Box>
 				{checkedUser && checkedUser.length > 0 && <BulkUserEdit {...props} checkedUser={checkedUser} />}
 			</Box>
@@ -484,7 +501,6 @@ export const User: React.FC<any> = (props) => {
 								// onClick={(e) => sortUserList(e, 'reportingToFirstName')}
 							>
 								<span className='sortable-label'>
-									<span className='txt-wrap'>{t('teamLabel')}</span>
 									<UserTeamSearchFilter
 										{...props}
 										fetchUsers={fetchUsers}
@@ -622,7 +638,7 @@ export const User: React.FC<any> = (props) => {
 												{...props}
 												children={
 													<>
-														<ListItem>
+														<ListItem onClick={(e) => setOpenManageUserPermDrawer(true)}>
 															<ListItemAvatar>
 																<EditUserIcon />
 															</ListItemAvatar>
@@ -741,6 +757,10 @@ export const User: React.FC<any> = (props) => {
 				headingText={t('deleteUser')}
 				subHeading={t('deleteUserSubHead')}
 			/>
+
+			{openManageUserPermDrawer && (
+				<ManageUserPermission {...props} openManageUserPermDrawer={openManageUserPermDrawer} />
+			)}
 			{openCreateUserDrawer && <CreateUser {...props} handleMenuClick={addUserClick} />}
 		</Box>
 	);

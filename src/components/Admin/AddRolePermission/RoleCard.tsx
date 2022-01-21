@@ -232,14 +232,7 @@ export const RoleCard: React.FC<any> = (props) => {
 			</Box>
 			<Box className='role-content'>
 				<Box className='user-role-info'>
-					<Box
-						className='user-avatar-count'
-						onClick={() =>
-							checkPermission(getPermissionResult?.employeePermissions, editExistingRole)
-								? handleManageUsersTab(roleDetail)
-								: {}
-						}
-					>
+					<Box className='user-avatar-count' onClick={() => handleManageUsersTab(roleDetail)}>
 						<AvatarGroup max={1}>
 							<Avatar alt='User Avtar'>
 								<UserAvtarIcon />
