@@ -109,7 +109,7 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 								<Collapse in={collape}>
 									<Box className='drawer-desc-field'>
 										<SfEditor
-											isDisabled={!checkPermission(getPermissionResult?.employeePermissions, editExistingRole)}
+											isDisabled={!checkPermission(getPermissionResult?.employeePermissions, editExistingRole) || (isEditRole && !roleData.isActive) }
 											placeholder={t('objectiveDescPlaceholder')}
 											value={roleData.roleDescription}
 											handleEditorChange={(value: string) => {

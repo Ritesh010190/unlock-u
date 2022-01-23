@@ -963,5 +963,6 @@
 	"downloadErrorReportsText":"Download Error Reports",
 	"bulkUploadDragText":"Drag & Drop template to Upload, or",
 	"bulkUploadHeading":"to <strong>include the users you would like to add</strong> then upload.",
-	"deletingUser": "Delete Users?"
+	"deletingUser": "Delete Users?",
+	"selectionTypeError": "Please select key result type"
 }

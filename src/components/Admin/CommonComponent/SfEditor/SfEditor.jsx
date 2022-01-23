@@ -35,15 +35,17 @@ export default class SfEditor extends SampleBase {
 	}
 	onCreate() {
 		this.customBtn = document.getElementById('custom_tbar');
-		this.customBtn.onclick = (e) => {
-			e.preventDefault();
-			this.rteObj.contentModule.getEditPanel().focus();
-			this.dialogObj.element.style.display = '';
-			this.range = this.selection.getRange(document);
-			this.saveSelection = this.selection.save(this.range, document);
-			this.dialogObj.content = this.tabObj.element;
-			this.dialogObj.show();
-		};
+		if(this.customBtn) {
+			this.customBtn.onclick = (e) => {
+				e.preventDefault();
+				this.rteObj.contentModule.getEditPanel().focus();
+				this.dialogObj.element.style.display = '';
+				this.range = this.selection.getRange(document);
+				this.saveSelection = this.selection.save(this.range, document);
+				this.dialogObj.content = this.tabObj.element;
+				this.dialogObj.show();
+			};
+		}
 	}
 	dialogCreate() {
 		this.dialogCtn = this.tabObj.element;
@@ -108,6 +110,7 @@ export default class SfEditor extends SampleBase {
 					<div className='rte-control-section' ref={this.rteSectionRef} id='rteSection'>
 						<RichTextEditorComponent
 							id='EmotionIconstRTE'
+							enabled={!this.props.isDisabled}
 							ref={(scope) => {
 								this.rteObj = scope;
 							}}

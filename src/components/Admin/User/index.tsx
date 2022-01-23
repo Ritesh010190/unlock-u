@@ -100,7 +100,7 @@ export const User: React.FC<any> = (props) => {
 	}, [props.listUsersSuccess]);
 
 	useEffect(() => {
-		if (tabSelected === 0 && (!props.listUsersResult || props.listUsersResult.length === 0)) {
+		if (tabSelected === 0 && !props.listUsersPending &&  (!props.listUsersResult || props.listUsersResult.length === 0)) {
 			resetListing();
 		}
 	}, [props.listUsersResult]);
