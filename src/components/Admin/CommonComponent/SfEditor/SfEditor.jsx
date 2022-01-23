@@ -35,7 +35,7 @@ export default class SfEditor extends SampleBase {
 	}
 	onCreate() {
 		this.customBtn = document.getElementById('custom_tbar');
-		if(this.customBtn) {
+		if (this.customBtn) {
 			this.customBtn.onclick = (e) => {
 				e.preventDefault();
 				this.rteObj.contentModule.getEditPanel().focus();

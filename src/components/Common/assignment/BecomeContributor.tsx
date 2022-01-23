@@ -116,7 +116,7 @@ export const BecomeContributor: React.FC<any> = (props) => {
 				return false;
 			}
 		}
-		
+
 		if (goalTypeId() === Enums.ONE && !formData.GoalTypeId) {
 			setKRAttrDateError({
 				error: t('selectionTypeError'),
