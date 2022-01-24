@@ -482,7 +482,7 @@ body.admin-body-class {
 /** user detail css start here**/
 .user-detail {
 	@include flex;
-
 	.user-avatar {
+		margin-right: 1.25em;
 	}
 }

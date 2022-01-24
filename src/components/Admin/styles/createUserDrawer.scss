@@ -180,6 +180,9 @@
 					&:hover {
 						background: $secondaryColor2 !important;
 					}
+					.MuiTypography-h4 {
+						color: $primaryColor1;
+					}
 				}
 				&.user-role__option--is-focused {
 					background: none;
