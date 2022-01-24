@@ -14,6 +14,8 @@ import {
 	ListItemAvatar,
 	ListItemText,
 	InputBase,
+	TextField,
+	InputAdornment,
 } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
 import {
@@ -41,6 +43,7 @@ import {
 	DeleteIcon,
 	EditUserIcon,
 	SearchIcon,
+	CrossIcon,
 	// ManageUserIcon,
 } from '../svg/CommonSvgIcon';
 import { UserTeamSearchFilter } from './UserTeamsSearchFilter';
@@ -52,9 +55,17 @@ import { PopperMenu } from '../CommonComponent/PopperMenu';
 import { BulkUserEdit } from './BulkUserEdit';
 import { ManageUserPermission } from './ManageUserPermission';
 import { CreateUser } from './CreateUser/CreateUser';
+import { UserSearchListPopover } from '../CommonComponent/UserSearchListPopover';
 
 export const User: React.FC<any> = (props) => {
-	const { licenseDetails, tabSelected, addUserClick, getPermissionResult, openCreateUserDrawer } = props;
+	const {
+		licenseDetails,
+		tabSelected,
+		addUserClick,
+		getPermissionResult,
+		openCreateUserDrawer,
+		isOnHoverVisible = true,
+	} = props;
 	const loginUser = getUserDetails();
 
 	const initialUserDetail = { employeeId: 0, currentCycleYear: 0, currentCycleId: 0 };
@@ -100,7 +111,11 @@ export const User: React.FC<any> = (props) => {
 	}, [props.listUsersSuccess]);
 
 	useEffect(() => {
-		if (tabSelected === 0 && (!props.listUsersResult || props.listUsersResult.length === 0)) {
+		if (
+			tabSelected === 0 &&
+			!props.listUsersPending &&
+			(!props.listUsersResult || props.listUsersResult.length === 0)
+		) {
 			resetListing();
 		}
 	}, [props.listUsersResult]);
@@ -378,7 +393,18 @@ export const User: React.FC<any> = (props) => {
 		});
 		return selectedUserCount.length;
 	};
-
+	/***** ========== Search List User Popover Start =========== *****/
+	const [anchorElUserSearch, setAnchorElUserSearch] = useState(null);
+	const [openUserSearch, setOpenUserSearch] = useState<any>(false);
+	const handleUserOpen = (event: any) => {
+		setAnchorElUserSearch(event.currentTarget);
+		setOpenUserSearch(true);
+	};
+	const handleUserClose = () => {
+		setOpenUserSearch(false);
+		setAnchorElUserSearch(null);
+	};
+	/***** ========== Search List User Popover End =========== *****/
 	return (
 		<Box className='admin-tabpanel-inner'>
 			<Box className='admin-tabpanel-head'>
@@ -414,16 +440,84 @@ export const User: React.FC<any> = (props) => {
 					)}
 				</Box>
 				<Box className='admin-tabpanel-head-right'>
-					{/* <Box className='search-field'>
-						<Box className='search-icon'>
-							<SearchIcon />
-						</Box>
-						<InputBase
-							placeholder={`${t('OrgHeaderSearch')}…`}
+					<Box className='user-search'>
+						<TextField
+							className='search-text-field'
+							placeholder={t('searchPeople')}
 							value={''}
-							inputProps={{ 'aria-label': t('OrgHeaderSearch') }}
+							fullWidth
+							onChange={(e) => {}}
+							InputProps={{
+								startAdornment: (
+									<InputAdornment position='start'>
+										<SearchIcon />
+									</InputAdornment>
+								),
+							}}
 						/>
-					</Box> */}
+						<Box className='user-search-chip'>
+							<List>
+								<ListItem>
+									<Tooltip title='Clickable Deletable Clickable Deletable' arrow>
+										<Chip
+											label={'Clickable Deletable' + '...'}
+											onDelete={(e) => {}}
+											deleteIcon={
+												<span>
+													<CrossIcon />
+												</span>
+											}
+										/>
+									</Tooltip>
+								</ListItem>
+								<ListItem>
+									<Tooltip title='' arrow>
+										<Chip
+											label='Clickable Deletable'
+											onDelete={(e) => {}}
+											deleteIcon={
+												<span>
+													<CrossIcon />
+												</span>
+											}
+										/>
+									</Tooltip>
+								</ListItem>
+								<ListItem>
+									<Tooltip title='' arrow>
+										<Chip
+											label='Clickable Deletable'
+											onDelete={(e) => {}}
+											deleteIcon={
+												<span>
+													<CrossIcon />
+												</span>
+											}
+										/>
+									</Tooltip>
+								</ListItem>
+								<ListItem
+									className='search-more'
+									aria-owns={openUserSearch ? 'mouse-over-popover' : undefined}
+									aria-haspopup='true'
+									onMouseOver={isOnHoverVisible && handleUserOpen}
+									onMouseLeave={isOnHoverVisible && handleUserClose}
+								>
+									<Typography>{2}+</Typography>
+									<UserSearchListPopover
+										{...props}
+										open={openUserSearch}
+										setOpen={setOpenUserSearch}
+										anchorEl={anchorElUserSearch}
+										setAnchorEl={setAnchorElUserSearch}
+									/>
+								</ListItem>
+								<ListItem className='clear-all'>
+									<OKRButton className='btn-link' text={'Clear All'}></OKRButton>
+								</ListItem>
+							</List>
+						</Box>
+					</Box>
 				</Box>
 				{checkedUser && checkedUser.length > 0 && <BulkUserEdit {...props} checkedUser={checkedUser} />}
 			</Box>
@@ -759,7 +853,11 @@ export const User: React.FC<any> = (props) => {
 			/>
 
 			{openManageUserPermDrawer && (
-				<ManageUserPermission {...props} openManageUserPermDrawer={openManageUserPermDrawer} />
+				<ManageUserPermission
+					{...props}
+					openManageUserPermDrawer={openManageUserPermDrawer}
+					setOpenManageUserPermDrawer={setOpenManageUserPermDrawer}
+				/>
 			)}
 			{openCreateUserDrawer && <CreateUser {...props} handleMenuClick={addUserClick} />}
 		</Box>
