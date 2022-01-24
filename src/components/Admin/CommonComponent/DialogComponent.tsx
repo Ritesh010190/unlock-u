@@ -14,16 +14,6 @@ import { DrawerTransitionSetting } from '../../../config/utils';
 import { AdminAlertUnsavedIcon } from '../svg/CommonSvgIcon';
 import { ErrorIcon } from '../svg/formElementIcons';
 
-interface ConfirmDialogProps {
-	className?: string;
-	handleCancelClick: (event: any) => void;
-	handleConfirmClick: () => void;
-	handleDelete: (event: any) => void;
-	// inputValue: string;
-	openDialog: boolean;
-	matchString: string;
-}
-
 export const DialogComponent: React.FC<any> = (props: any) => {
 	const {
 		message,
@@ -35,7 +25,9 @@ export const DialogComponent: React.FC<any> = (props: any) => {
 		isCancel,
 		headingText,
 		subHeading,
+		dialogFor = '',
 	} = props;
+	console.log('dialogFor', dialogFor);
 	const [userInputValue, setInputValue] = React.useState<string>('');
 	const { t } = useTranslation();
 	const [errorMessage, setErrorMessage] = React.useState<any>('');
@@ -51,12 +43,14 @@ export const DialogComponent: React.FC<any> = (props: any) => {
 		if (userInputValue.toLowerCase() === matchString.toLowerCase()) {
 			handleConfirmClick();
 		} else {
-			setErrorMessage('Incorrect input! Please type Delete.');
+			setErrorMessage(`Incorrect input! Please type ${matchString}.`);
 		}
 	};
 
 	const getButtonText = (type: any) => {
-		if (module === 'information') {
+		if (dialogFor === 'unlockUsers') {
+			return type === 1 ? t('unlockLabel') : t('Cancel');
+		} else if (module === 'information') {
 			return type === 1 ? t('cancelBtn') : t('yesLabel');
 		} else if (module === 'confirmation') {
 			return type === 1 ? t('delete') : t('Cancel');

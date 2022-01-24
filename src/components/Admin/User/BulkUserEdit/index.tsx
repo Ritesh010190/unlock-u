@@ -88,6 +88,7 @@ export const BulkUserEdit: React.FC<any> = (props) => {
 	};
 
 	const handleUnlockUser = async () => {
+		setOpenDialog({ type: '', open: false, id: 0 });
 		const response = await props.unlockUsers(checkedUser);
 		if (response.data.status === Enums.STATUS_SUCCESS) {
 			// Handle Success
@@ -121,6 +122,7 @@ export const BulkUserEdit: React.FC<any> = (props) => {
 	const handleConfirmClick = () => {
 		if (openDialog.type === 'delete') {
 		} else if (openDialog.type === 'unlockUsers') {
+			handleUnlockUser();
 		}
 	};
 
@@ -219,18 +221,25 @@ export const BulkUserEdit: React.FC<any> = (props) => {
 			</Box>
 
 			{/* Confirm delete dialog box */}
-			<DialogComponent
-				module={openDialog.type === 'changeRole' ? 'information' : 'confirmation'}
-				message={openDialog.type === 'changeRole' ? t('changeRoleAlert') : ''}
-				modalOpen={openDialog.open}
-				handleCloseModal={handleDialogCancelClick}
-				matchString={
-					openDialog.type === 'delete' ? Enums.DELETE_TEXT : openDialog.type === 'unlockUsers' ? Enums.UNLOCK_TEXT : ''
-				}
-				handleConfirmClick={handleConfirmClick}
-				headingText={getDialogHeading(openDialog.type, true)}
-				subHeading={getDialogHeading(openDialog.type, false)}
-			/>
+			{openDialog.open && (
+				<DialogComponent
+					dialogFor={openDialog.type}
+					module={openDialog.type === 'changeRole' ? 'information' : 'confirmation'}
+					message={openDialog.type === 'changeRole' ? t('changeRoleAlert') : ''}
+					modalOpen={openDialog.open}
+					handleCloseModal={handleDialogCancelClick}
+					matchString={
+						openDialog.type === 'delete'
+							? Enums.DELETE_TEXT
+							: openDialog.type === 'unlockUsers'
+							? Enums.UNLOCK_TEXT
+							: ''
+					}
+					handleConfirmClick={handleConfirmClick}
+					headingText={getDialogHeading(openDialog.type, true)}
+					subHeading={getDialogHeading(openDialog.type, false)}
+				/>
+			)}
 		</Fragment>
 	);
 };
