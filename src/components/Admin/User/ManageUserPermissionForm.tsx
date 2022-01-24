@@ -102,7 +102,7 @@ export const ManageUserPermissionForm: React.FC<any> = (props) => {
 							</Link>
 						</Box>
 						<Box className='permission-collapsible'>
-							<Box className='permission-collapsible-body'>
+							<Box className={`permission-collapsible-body ${open ? 'expand-row' : ''}`}>
 								<Box className='permission-collapsible-head' onClick={handleManagePermission}>
 									<Box className='permission-collapsible-head-content'>
 										<Box className='rotating-arrow'>
@@ -120,28 +120,28 @@ export const ManageUserPermissionForm: React.FC<any> = (props) => {
 									<List>
 										<ListItem>
 											<Checkbox checkedIcon={<CheckedIcon />} icon={<UnCheckedIcon />} />
-											<Typography variant='subtitle1'> View Organization Management page</Typography>
+											<Typography> View Organization Management page</Typography>
 										</ListItem>
 										<ListItem>
 											<Checkbox checkedIcon={<CheckedIcon />} icon={<UnCheckedIcon />} />
-											<Typography variant='subtitle1'> View Organization Management page</Typography>
+											<Typography> View Organization Management page</Typography>
 										</ListItem>
 										<ListItem>
 											<Checkbox checkedIcon={<CheckedIcon />} icon={<UnCheckedIcon />} />
-											<Typography variant='subtitle1'> View Organization Management page</Typography>
+											<Typography> View Organization Management page</Typography>
 										</ListItem>
 										<ListItem>
 											<Checkbox checkedIcon={<CheckedIcon />} icon={<UnCheckedIcon />} />
-											<Typography variant='subtitle1'> View Organization Management page</Typography>
+											<Typography> View Organization Management page</Typography>
 										</ListItem>
 										<ListItem>
 											<Checkbox checkedIcon={<CheckedIcon />} icon={<UnCheckedIcon />} />
-											<Typography variant='subtitle1'> View Organization Management page</Typography>
+											<Typography> View Organization Management page</Typography>
 										</ListItem>
 									</List>
 								</Collapse>
 							</Box>
-							<Box className='permission-collapsible-body'>
+							<Box className={`permission-collapsible-body ${open ? 'expand-row' : ''}`}>
 								<Box className='permission-collapsible-head' onClick={handleManagePermission}>
 									<Box className='permission-collapsible-head-content'>
 										<Box className='rotating-arrow'>
@@ -159,28 +159,28 @@ export const ManageUserPermissionForm: React.FC<any> = (props) => {
 									<List>
 										<ListItem>
 											<Checkbox checkedIcon={<CheckedIcon />} icon={<UnCheckedIcon />} />
-											<Typography variant='subtitle1'> View Organization Management page</Typography>
+											<Typography> View Organization Management page</Typography>
 										</ListItem>
 										<ListItem>
 											<Checkbox checkedIcon={<CheckedIcon />} icon={<UnCheckedIcon />} />
-											<Typography variant='subtitle1'> View Organization Management page</Typography>
+											<Typography> View Organization Management page</Typography>
 										</ListItem>
 										<ListItem>
 											<Checkbox checkedIcon={<CheckedIcon />} icon={<UnCheckedIcon />} />
-											<Typography variant='subtitle1'> View Organization Management page</Typography>
+											<Typography> View Organization Management page</Typography>
 										</ListItem>
 										<ListItem>
 											<Checkbox checkedIcon={<CheckedIcon />} icon={<UnCheckedIcon />} />
-											<Typography variant='subtitle1'> View Organization Management page</Typography>
+											<Typography> View Organization Management page</Typography>
 										</ListItem>
 										<ListItem>
 											<Checkbox checkedIcon={<CheckedIcon />} icon={<UnCheckedIcon />} />
-											<Typography variant='subtitle1'> View Organization Management page</Typography>
+											<Typography> View Organization Management page</Typography>
 										</ListItem>
 									</List>
 								</Collapse>
 							</Box>
-							<Box className='permission-collapsible-body'>
+							<Box className={`permission-collapsible-body ${open ? 'expand-row' : ''}`}>
 								<Box className='permission-collapsible-head' onClick={handleManagePermission}>
 									<Box className='permission-collapsible-head-content'>
 										<Box className='rotating-arrow'>
@@ -198,23 +198,23 @@ export const ManageUserPermissionForm: React.FC<any> = (props) => {
 									<List>
 										<ListItem>
 											<Checkbox checkedIcon={<CheckedIcon />} icon={<UnCheckedIcon />} />
-											<Typography variant='subtitle1'> View Organization Management page</Typography>
+											<Typography> View Organization Management page</Typography>
 										</ListItem>
 										<ListItem>
 											<Checkbox checkedIcon={<CheckedIcon />} icon={<UnCheckedIcon />} />
-											<Typography variant='subtitle1'> View Organization Management page</Typography>
+											<Typography> View Organization Management page</Typography>
 										</ListItem>
 										<ListItem>
 											<Checkbox checkedIcon={<CheckedIcon />} icon={<UnCheckedIcon />} />
-											<Typography variant='subtitle1'> View Organization Management page</Typography>
+											<Typography> View Organization Management page</Typography>
 										</ListItem>
 										<ListItem>
 											<Checkbox checkedIcon={<CheckedIcon />} icon={<UnCheckedIcon />} />
-											<Typography variant='subtitle1'> View Organization Management page</Typography>
+											<Typography> View Organization Management page</Typography>
 										</ListItem>
 										<ListItem>
 											<Checkbox checkedIcon={<CheckedIcon />} icon={<UnCheckedIcon />} />
-											<Typography variant='subtitle1'> View Organization Management page</Typography>
+											<Typography> View Organization Management page</Typography>
 										</ListItem>
 									</List>
 								</Collapse>
