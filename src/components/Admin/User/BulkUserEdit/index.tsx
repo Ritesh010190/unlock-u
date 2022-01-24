@@ -70,6 +70,7 @@ export const BulkUserEdit: React.FC<any> = (props) => {
 				};
 			});
 			setRolesOptions(rolesOptionsList);
+			setSelectedRole(defaultRole);
 		}
 	}, [rolesDataResult]);
 
