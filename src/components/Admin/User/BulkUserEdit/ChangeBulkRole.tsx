@@ -5,6 +5,7 @@ import { Box, ClickAwayListener, Typography } from '@material-ui/core';
 import { UserIcon } from '../../svg/CommonSvgIcon';
 import { ErrorIcon, RoleIcon } from '../../svg/formElementIcons';
 import { OKRButton } from '../../../Common/OKRButton';
+import '../../styles/bulkUserEdit.scss';
 
 export const ChangeBulkRole: React.FC<any> = (props) => {
 	const { setOpenChangeRole, checkedUser, t, selectedRole, setSelectedRole, rolesOptions, confirmUpdate } = props;
@@ -13,46 +14,50 @@ export const ChangeBulkRole: React.FC<any> = (props) => {
 			<Box className='connnector-icon'></Box>
 			<ClickAwayListener onClickAway={() => {}}>
 				<Box className='change-role-popup'>
-					<Typography variant='h3'>{t('changeRoleLabel')}</Typography>
-					<Box className='selected-user-message'>
-						<ErrorIcon />
-						<Typography variant='body2'>{t('selectedUsersMessage')}</Typography>
+					<Box className='bulk-user-popup-head'>
+						<Typography variant='h3'>{t('changeRoleLabel')}</Typography>
 					</Box>
-					<Box className='user-selected-info'>
-						<UserIcon />
-						<Typography>
-							{checkedUser && checkedUser.length} {`${t('RoleListUsers')} ${t('selectedLabel')}`}
-						</Typography>
-					</Box>
-					<Box className='user-role-dropdown'>
-						<Box className='select-user-role'>
-							<RoleIcon />
-							<Typography>{t('newRoleLabel')}</Typography>
+					<Box className='bulk-user-popup-content'>
+						<Box className='selected-user-message'>
+							<ErrorIcon />
+							<Typography variant='body2'>{t('selectedUsersMessage')}</Typography>
 						</Box>
-						<MultiSelect
-							key={'rolesIdDropdown'}
-							selectedOptions={selectedRole}
-							onSelectOption={(value: any) => {
-								setSelectedRole(value);
-							}}
-							optionsList={rolesOptions}
-							customFilter={(option: any, searchText: any) => {
-								if (option.label.toLowerCase().includes(searchText.toLowerCase())) {
-									return true;
-								}
-							}}
-							placeHolder={t('assignRoleLabel')}
-							noOptionsMessage={<NoSearchRecord />}
-							fetchAsyncData={false}
-							isSingleSelection={false}
-							performSearch={() => {}}
-							closeMenuOnSelect={true}
-							labelTemplate={'onlyLabel'}
-							isMulti={false}
-							selectClassName={'user-role-dropdown field-col1'}
-							selectClassNamePrefix={'user-role'}
-							disableSearch={true}
-						/>
+						<Box className='user-selected-info'>
+							<UserIcon />
+							<Typography>
+								{checkedUser && checkedUser.length} {`${t('RoleListUsers')} ${t('selectedLabel')}`}
+							</Typography>
+						</Box>
+						<Box className='user-role-dropdown'>
+							<Box className='select-user-role'>
+								<RoleIcon />
+								<Typography>{t('newRoleLabel')}</Typography>
+							</Box>
+							<MultiSelect
+								key={'rolesIdDropdown'}
+								selectedOptions={selectedRole}
+								onSelectOption={(value: any) => {
+									setSelectedRole(value);
+								}}
+								optionsList={rolesOptions}
+								customFilter={(option: any, searchText: any) => {
+									if (option.label.toLowerCase().includes(searchText.toLowerCase())) {
+										return true;
+									}
+								}}
+								placeHolder={t('assignRoleLabel')}
+								noOptionsMessage={<NoSearchRecord />}
+								fetchAsyncData={false}
+								isSingleSelection={false}
+								performSearch={() => {}}
+								closeMenuOnSelect={true}
+								labelTemplate={'onlyLabel'}
+								isMulti={false}
+								selectClassName={'user-role-dropdown'}
+								selectClassNamePrefix={'user-role'}
+								disableSearch={true}
+							/>
+						</Box>
 					</Box>
 					<Box className='bulk-user-popup-actions'>
 						<OKRButton className='btn-link' text={t('cancel')} handleClick={() => setOpenChangeRole(false)} />
