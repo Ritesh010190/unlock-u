@@ -16,7 +16,7 @@ import { DialogComponent } from '../../CommonComponent/DialogComponent';
 import { ChangeBulkRole } from './ChangeBulkRole';
 
 export const BulkUserEdit: React.FC<any> = (props) => {
-	const { checkedUser, rolesDataResult, getActiveRoles, getPermissionResult } = props;
+	const { checkedUser, rolesDataResult, getActiveRoles, getPermissionResult, resetListing } = props;
 	const { t } = useTranslation();
 	const [open, setOpen] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState(null);
@@ -70,6 +70,7 @@ export const BulkUserEdit: React.FC<any> = (props) => {
 				};
 			});
 			setRolesOptions(rolesOptionsList);
+			setSelectedRole(defaultRole);
 		}
 	}, [rolesDataResult]);
 
@@ -82,26 +83,33 @@ export const BulkUserEdit: React.FC<any> = (props) => {
 		if (response.data.status === Enums.STATUS_SUCCESS) {
 			setOpenChangeRole(false);
 			handleAPImessages(response.data.messageList, 'success');
+			resetListing();
 		} else if (response.data.status === Enums.STATUS_BAD_REQUEST) {
 			handleAPImessages(response.data.messageList, 'error');
 		}
 	};
 
 	const handleUnlockUser = async () => {
+		setOpenDialog({ type: '', open: false, id: 0 });
 		const response = await props.unlockUsers(checkedUser);
 		if (response.data.status === Enums.STATUS_SUCCESS) {
 			// Handle Success
 			handleAPImessages(response.data.messageList, 'success');
+			resetListing();
 		} else if (response.data.status === Enums.STATUS_BAD_REQUEST) {
 			handleAPImessages(response.data.messageList, 'error');
 		}
 	};
 	const handleDeleteUser = async () => {
 		setOpenDialog({ type: '', open: false, id: 0 });
-		const response = await props.deleteUsers(checkedUser);
+		const employeeIds = checkedUser.map((item: any) => {
+			return item.employeeId;
+		});
+		const response = await props.deleteUsers(employeeIds);
 		if (response.data.status === Enums.STATUS_SUCCESS) {
 			// Handle Success
 			handleAPImessages(response.data.messageList, 'success');
+			resetListing();
 		} else if (response.data.status === Enums.STATUS_BAD_REQUEST) {
 			handleAPImessages(response.data.messageList, 'error');
 		}
@@ -113,14 +121,17 @@ export const BulkUserEdit: React.FC<any> = (props) => {
 		if (response.data.status === Enums.STATUS_SUCCESS) {
 			// Handle Success
 			handleAPImessages(response.data.messageList, 'success');
+			resetListing();
 		} else if (response.data.status === Enums.STATUS_BAD_REQUEST) {
 			handleAPImessages(response.data.messageList, 'error');
 		}
 	};
 
-	const handleConfirmClick = () => {
+	const handleBulkConfirmClick = () => {
 		if (openDialog.type === 'delete') {
-		} else if (openDialog.type === 'unlock') {
+			//handleDeleteUser();
+		} else if (openDialog.type === 'unlockUsers') {
+			handleUnlockUser();
 		}
 	};
 
@@ -135,7 +146,7 @@ export const BulkUserEdit: React.FC<any> = (props) => {
 	const getDialogHeading = (type: any, head: boolean = true) => {
 		if (type === 'delete') {
 			return head ? t('deletingUser') : t('userNotLogin');
-		} else if (type === 'unlock') {
+		} else if (type === 'unlockUsers') {
 			return head ? t('unlockUsersLabel') : t('unlockUsersFor48H');
 		}
 	};
@@ -179,8 +190,8 @@ export const BulkUserEdit: React.FC<any> = (props) => {
 							<OKRButton
 								icon={<UnLockIcon />}
 								title={t('unlockLabel')}
-								handleClick={() => handleUnlockUser()}
 								className='action-btn'
+								handleClick={() => setOpenDialog({ type: 'unlockUsers', open: true, id: 0 })}
 							></OKRButton>
 						</ListItem>
 						<ListItem className={open ? 'active-whiteColor' : ''}>
@@ -219,18 +230,25 @@ export const BulkUserEdit: React.FC<any> = (props) => {
 			</Box>
 
 			{/* Confirm delete dialog box */}
-			<DialogComponent
-				module={openDialog.type === 'changeRole' ? 'information' : 'confirmation'}
-				message={openDialog.type === 'changeRole' ? t('changeRoleAlert') : ''}
-				modalOpen={openDialog.open}
-				handleCloseModal={handleDialogCancelClick}
-				matchString={
-					openDialog.type === 'delete' ? Enums.DELETE_TEXT : openDialog.type === 'unlock' ? Enums.UNLOCK_TEXT : ''
-				}
-				handleConfirmClick={handleConfirmClick}
-				headingText={getDialogHeading(openDialog.type, true)}
-				subHeading={getDialogHeading(openDialog.type, false)}
-			/>
+			{openDialog.open && (
+				<DialogComponent
+					dialogFor={openDialog.type}
+					module={openDialog.type === 'changeRole' ? 'information' : 'confirmation'}
+					message={openDialog.type === 'changeRole' ? t('changeRoleAlert') : ''}
+					modalOpen={openDialog.open}
+					handleCloseModal={handleDialogCancelClick}
+					matchString={
+						openDialog.type === 'delete'
+							? Enums.DELETE_TEXT
+							: openDialog.type === 'unlockUsers'
+							? Enums.UNLOCK_TEXT
+							: ''
+					}
+					handleConfirmClick={handleBulkConfirmClick}
+					headingText={getDialogHeading(openDialog.type, true)}
+					subHeading={getDialogHeading(openDialog.type, false)}
+				/>
+			)}
 		</Fragment>
 	);
 };
