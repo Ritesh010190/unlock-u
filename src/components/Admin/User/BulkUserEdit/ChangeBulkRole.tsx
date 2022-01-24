@@ -12,7 +12,7 @@ export const ChangeBulkRole: React.FC<any> = (props) => {
 	return (
 		<Box className='bulk-user-popover'>
 			<Box className='connnector-icon'></Box>
-			<ClickAwayListener onClickAway={() => {}}>
+			<ClickAwayListener onClickAway={() => setOpenChangeRole(false)}>
 				<Box className='change-role-popup'>
 					<Box className='bulk-user-popup-head'>
 						<Typography variant='h3'>{t('changeRoleLabel')}</Typography>
