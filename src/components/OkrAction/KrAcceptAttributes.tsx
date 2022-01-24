@@ -73,6 +73,14 @@ export const KrAcceptAttributes: React.FC<any> = (props) => {
 			});
 			return false;
 		}
+		if (okr.goalTypeId === Enums.ONE && !formData.GoalTypeId) {
+			setKRAttrDateError({
+				error: t('selectionTypeError'),
+				helperText: t('selectionTypeError'),
+				type: 'assignment_error',
+			});
+			return false;
+		}
 		if (formData.GoalTypeId === 1 && !formData.TeamId) {
 			setKRAttrDateError({
 				error: t('errorTeamRequired'),

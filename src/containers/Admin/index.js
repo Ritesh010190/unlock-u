@@ -115,6 +115,7 @@ const mapStateToProps = (state) => {
 		listUsersPending: state.usersReducer.listUsersPending,
 		listUsersResult: state.usersReducer.listUsersResult,
 		listUsersSuccess: state.usersReducer.listUsersSuccess,
+		listUsersPending: state.usersReducer.listUsersPending,
 		listUsersError: state.usersReducer.listUsersError,
 		editUsersSuccess: state.usersReducer.editUsersSuccess,
 		editUsersPending: state.usersReducer.editUsersPending,
