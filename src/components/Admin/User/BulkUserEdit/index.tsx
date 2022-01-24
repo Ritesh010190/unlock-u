@@ -120,7 +120,7 @@ export const BulkUserEdit: React.FC<any> = (props) => {
 
 	const handleConfirmClick = () => {
 		if (openDialog.type === 'delete') {
-		} else if (openDialog.type === 'unlock') {
+		} else if (openDialog.type === 'unlockUsers') {
 		}
 	};
 
@@ -135,7 +135,7 @@ export const BulkUserEdit: React.FC<any> = (props) => {
 	const getDialogHeading = (type: any, head: boolean = true) => {
 		if (type === 'delete') {
 			return head ? t('deletingUser') : t('userNotLogin');
-		} else if (type === 'unlock') {
+		} else if (type === 'unlockUsers') {
 			return head ? t('unlockUsersLabel') : t('unlockUsersFor48H');
 		}
 	};
@@ -178,7 +178,7 @@ export const BulkUserEdit: React.FC<any> = (props) => {
 							<OKRButton
 								icon={<UnLockIcon />}
 								title={t('unlockLabel')}
-								handleClick={() => handleUnlockUser()}
+								handleClick={() => setOpenDialog({ type: 'unlockUsers', open: true, id: 0 })}
 							></OKRButton>
 						</ListItem>
 						<ListItem>
@@ -217,7 +217,7 @@ export const BulkUserEdit: React.FC<any> = (props) => {
 				modalOpen={openDialog.open}
 				handleCloseModal={handleDialogCancelClick}
 				matchString={
-					openDialog.type === 'delete' ? Enums.DELETE_TEXT : openDialog.type === 'unlock' ? Enums.UNLOCK_TEXT : ''
+					openDialog.type === 'delete' ? Enums.DELETE_TEXT : openDialog.type === 'unlockUsers' ? Enums.UNLOCK_TEXT : ''
 				}
 				handleConfirmClick={handleConfirmClick}
 				headingText={getDialogHeading(openDialog.type, true)}
