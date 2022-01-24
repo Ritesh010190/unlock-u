@@ -11,7 +11,7 @@ import { AddRoleIcon, AddUserIcon } from '../svg/CommonSvgIcon';
 import { DialogComponent } from '../CommonComponent/DialogComponent';
 
 export const SubHeader: React.FC<any> = (props) => {
-	const { tabSelected, handleMenuClick, getPermissionResult, openCreateUserDrawer, licenseDetails } = props;
+	const { tabSelected, handleMenuClick, getPermissionResult, licenseDetails } = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
 	const [modalOpen, setModalOpen] = useState(false);
@@ -110,7 +110,6 @@ export const SubHeader: React.FC<any> = (props) => {
 					modalOpen={modalOpen}
 				/>
 			)}
-			{openCreateUserDrawer && <CreateUser {...props} handleMenuClick={handleMenuClick} />}
 		</Box>
 	);
 };

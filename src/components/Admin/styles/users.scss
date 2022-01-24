@@ -519,4 +519,89 @@
 		}
 	}
 }
+/*manage permission accordian*/
+.user-permissions-panel{
+	padding: 0 3.75em;
+}
+.user-permissions-list {
+	.user-permissions-head {	
+		@include flex;
+		@include justify-content(space-between);
+		padding: 2.5em 0 0;
+		border-top: 1.4px solid $primaryColor2Light7;
+		.MuiLink-root{
+			@include flex;
+			@include align-items(center);
+			font-size: $fontSize4;
+			color: $primaryColor1;
+			svg{
+				margin-right: 0.25em;
+				width: 14px;
+				height: 14px;
+				path{
+					fill: $primaryColor1;
+				}
+			}
+		}
+	}
+	.permission-collapsible{
+		padding: 1.5em 0;
+		.permission-collapsible-head{
+			padding: 1em 0 1em 1.5em;
+			position:relative;
+			@include flex;
+			@include justify-content(space-between);
+			@include align-items(flex-start);
+			.rotating-arrow {
+				position: absolute;
+				width: 1.375em;
+				height: 4.5em;
+				left: 0;
+				top: 0;
+				background: $otherColor15;
+				opacity: 0;
+				@include flex;
+				@include align-items(center);
+				@include justify-content(center);
+				@include border-radius(6px 0px 0px 6px);
+				svg {
+					@include transition(0.5s);
+				}
+			}
+			.reset-btn{
+				svg{
+					width: 14px;
+					height: 14px;
+					path{
+						fill: $primaryColor1;
+					}
+				}
+			}
+			&:hover{
+				background: $otherColor14;
+				.rotating-arrow {
+					opacity: 1;
+				}
+			}
+			.permission-collapsible-head-content{
+				@include flex;
+				.MuiCheckbox-root {
+					svg{
+						path{
+							fill: $whiteColor;
+						}
+					}
+					&.Mui-checked{
+						svg{
+							path{
+								fill: $primaryColor1;
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
 

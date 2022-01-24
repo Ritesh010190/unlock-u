@@ -9,6 +9,7 @@ import {
 	JobTitleIcon,
 	NameIcon,
 	ReportingToIcon,
+	RolePermissionIcon,
 	TeamsIcon,
 } from '../../svg/formElementIcons';
 import _ from 'lodash';
@@ -19,6 +20,7 @@ import { getTooltipLicense } from '../../../../config/utils';
 import { InformationMessage } from '../../CommonComponent/InformationMessage';
 import { Enums } from '../../../../config/enums';
 import { USER_ROLE_ID } from '../../../../config/users';
+import { OKRButton } from '../../../Common/OKRButton';
 
 export const CreateUserForm: React.FC<any> = (props) => {
 	const {
@@ -73,7 +75,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 				};
 			});
 			if (!isEditForm && rolesOptionsList.length > 0) {
-				setUserFieldData(userDataFields.roleId, defaultRole);
+				setUserFormData({ ...userFormData, [userDataFields.roleId]: defaultRole });
 			}
 			setRolesOptions(rolesOptionsList);
 		}
@@ -507,14 +509,14 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									}
 								/>
 							</Box>
-							{/* <Box className='field-col2 mng-permission-link'>
+							<Box className='field-col2 mng-permission-link'>
 								<OKRButton
 									icon={<RolePermissionIcon />}
 									text={t('managePermissionsLabel')}
 									className='btn-link'
 								></OKRButton>
 								<Typography variant='subtitle1'>{t('managePermissionsHelpText')}</Typography>
-							</Box> */}
+							</Box>
 						</Box>
 					</Box>
 					<Box className='note-text'>

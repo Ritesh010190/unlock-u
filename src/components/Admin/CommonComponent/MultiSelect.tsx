@@ -151,6 +151,7 @@ export const MultiSelect: React.FC<any> = (props) => {
 				classNamePrefix={selectClassNamePrefix}
 				isClearable={false}
 				isSearchable={!disableSearch}
+				//menuIsOpen={true}
 			/>
 			{helperText && helperText !== '' ? <p className='MuiFormHelperText-root Mui-error'>{helperText}</p> : <></>}
 		</Box>
