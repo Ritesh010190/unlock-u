@@ -4,7 +4,16 @@ import { OKRButton } from '../../Common/OKRButton';
 import { KababIcon } from '../svg/CommonSvgIcon';
 
 export const PopperMenu: React.FC<any> = (props) => {
-	const { anchorEl, handleClose, open, children, connectorIcon = false, className, includeKebabMenu } = props;
+	const {
+		anchorEl,
+		handleClose,
+		open,
+		children,
+		connectorIcon = false,
+		className,
+		includeKebabMenu,
+		popperPlacement,
+	} = props;
 
 	const [anchorKebabEl, setAnchorKebabEl] = useState(null);
 	const [openKebabMenu, setOpenKebabMenu] = useState<boolean>(false);
@@ -26,7 +35,7 @@ export const PopperMenu: React.FC<any> = (props) => {
 				className={`popper-menu ${connectorIcon ? '' : 'popper-menu-type1'}`}
 				open={includeKebabMenu ? openKebabMenu : open}
 				anchorEl={includeKebabMenu ? anchorKebabEl : anchorEl}
-				placement={'bottom-end'}
+				placement={popperPlacement || 'bottom-end'}
 				transition
 			>
 				{({ TransitionProps }) => (
@@ -37,7 +46,7 @@ export const PopperMenu: React.FC<any> = (props) => {
 									includeKebabMenu ? handleKebabMenuClose() : handleClose();
 								}}
 							>
-								<Box>
+								<Box className='popper-menu-inner'>
 									{connectorIcon && <Box className='connnector-icon'></Box>}
 									<List>
 										{/* Need to render children */}
