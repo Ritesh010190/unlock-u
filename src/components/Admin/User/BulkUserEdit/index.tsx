@@ -16,7 +16,7 @@ import { DialogComponent } from '../../CommonComponent/DialogComponent';
 import { ChangeBulkRole } from './ChangeBulkRole';
 
 export const BulkUserEdit: React.FC<any> = (props) => {
-	const { checkedUser, rolesDataResult, getActiveRoles, getPermissionResult } = props;
+	const { checkedUser, rolesDataResult, getActiveRoles, getPermissionResult, resetListing } = props;
 	const { t } = useTranslation();
 	const [open, setOpen] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState(null);
@@ -82,6 +82,7 @@ export const BulkUserEdit: React.FC<any> = (props) => {
 		if (response.data.status === Enums.STATUS_SUCCESS) {
 			setOpenChangeRole(false);
 			handleAPImessages(response.data.messageList, 'success');
+			resetListing();
 		} else if (response.data.status === Enums.STATUS_BAD_REQUEST) {
 			handleAPImessages(response.data.messageList, 'error');
 		}
@@ -93,6 +94,7 @@ export const BulkUserEdit: React.FC<any> = (props) => {
 		if (response.data.status === Enums.STATUS_SUCCESS) {
 			// Handle Success
 			handleAPImessages(response.data.messageList, 'success');
+			resetListing();
 		} else if (response.data.status === Enums.STATUS_BAD_REQUEST) {
 			handleAPImessages(response.data.messageList, 'error');
 		}
@@ -103,6 +105,7 @@ export const BulkUserEdit: React.FC<any> = (props) => {
 		if (response.data.status === Enums.STATUS_SUCCESS) {
 			// Handle Success
 			handleAPImessages(response.data.messageList, 'success');
+			resetListing();
 		} else if (response.data.status === Enums.STATUS_BAD_REQUEST) {
 			handleAPImessages(response.data.messageList, 'error');
 		}
@@ -114,6 +117,7 @@ export const BulkUserEdit: React.FC<any> = (props) => {
 		if (response.data.status === Enums.STATUS_SUCCESS) {
 			// Handle Success
 			handleAPImessages(response.data.messageList, 'success');
+			resetListing();
 		} else if (response.data.status === Enums.STATUS_BAD_REQUEST) {
 			handleAPImessages(response.data.messageList, 'error');
 		}

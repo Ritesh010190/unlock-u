@@ -515,7 +515,9 @@ export const User: React.FC<any> = (props) => {
 						</Box>
 					</Box>
 				</Box>
-				{checkedUser && checkedUser.length > 0 && <BulkUserEdit {...props} checkedUser={checkedUser} />}
+				{checkedUser && checkedUser.length > 0 && (
+					<BulkUserEdit {...props} checkedUser={checkedUser} resetListing={resetListing} />
+				)}
 			</Box>
 			{props.listUsersResult.records && props.listUsersResult.records.length > 0 && (
 				<Box className='user-listing-head'>
