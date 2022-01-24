@@ -23,6 +23,7 @@ export enum Enums {
 
 	/** Confirm  dialog values*/
 	DELETE_TEXT = 'Delete',
+	UNLOCK_TEXT = 'Unlock',
 	CONFIRM_TEXT = 'CONFIRM',
 
 	/**  */
