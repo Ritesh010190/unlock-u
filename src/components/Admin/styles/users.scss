@@ -546,57 +546,94 @@
 	}
 	.permission-collapsible{
 		padding: 1.5em 0;
-		.permission-collapsible-head{
-			padding: 1em 0 1em 1.5em;
-			position:relative;
-			@include flex;
-			@include justify-content(space-between);
-			@include align-items(flex-start);
-			.rotating-arrow {
-				position: absolute;
-				width: 1.375em;
-				height: 4.5em;
-				left: 0;
-				top: 0;
-				background: $otherColor15;
-				opacity: 0;
-				@include flex;
-				@include align-items(center);
-				@include justify-content(center);
-				@include border-radius(6px 0px 0px 6px);
+		.permission-collapsible-body{
+			.MuiCheckbox-root {
 				svg {
-					@include transition(0.5s);
+					path {
+						fill: $whiteColor;
+					}
 				}
-			}
-			.reset-btn{
-				svg{
-					width: 14px;
-					height: 14px;
-					path{
-						fill: $primaryColor1;
+				&.Mui-checked {
+					svg {
+						path {
+							fill: $primaryColor1;
+						}
 					}
 				}
 			}
-			&:hover{
-				background: $otherColor14;
+			.permission-collapsible-head{
+				padding: 1.125em 0 1.125em 1.5em;
+				position:relative;
+				@include flex;
+				@include justify-content(space-between);
+				@include align-items(flex-start);
+				.rotating-arrow {
+					position: absolute;
+					width: 1.375em;
+					height: 4.5em;
+					left: 0;
+					top: 0;
+					background: $otherColor15;
+					opacity: 0;
+					@include flex;
+					@include align-items(center);
+					@include justify-content(center);
+					@include border-radius(6px 0px 0px 6px);
+					@include transition(0.5s);
+					svg {
+						@include transition(0.5s);
+					}
+				}
+				.reset-btn{
+					opacity: 0;
+					svg{
+						width: 14px;
+						height: 14px;
+						path{
+							fill: $primaryColor1;
+						}
+					}
+				}
+				&:hover{
+					background: $otherColor14;
+					.rotating-arrow {
+						opacity: 1;
+					}
+					.reset-btn {
+						opacity: 1;
+					}
+
+				}
+				.permission-collapsible-head-content{
+					@include flex;
+				}
+			}
+			.permission-collapsible-content {
+				padding: 0 3.5em;
+				.MuiList-root {
+					grid-template-columns: repeat(2, 1fr);
+					grid-column-gap: 0.625em;
+					display: grid;
+					.MuiListItem-root{
+						padding: 0.75em 0.625em;
+						background: $otherColor5;
+						@include border-radius(6px);
+						margin-bottom: 0.625em;
+						.MuiIconButton-root{
+							padding: 0;
+							margin-right: 0.375em;
+						}
+						.MuiTypography-body1{
+							font-size: 0.875em;
+						}
+					}
+				}
+			}
+			&.expand-row {
 				.rotating-arrow {
 					opacity: 1;
-				}
-			}
-			.permission-collapsible-head-content{
-				@include flex;
-				.MuiCheckbox-root {
-					svg{
-						path{
-							fill: $whiteColor;
-						}
-					}
-					&.Mui-checked{
-						svg{
-							path{
-								fill: $primaryColor1;
-							}
-						}
+					svg {
+						@include transform(rotate(90deg));
 					}
 				}
 			}

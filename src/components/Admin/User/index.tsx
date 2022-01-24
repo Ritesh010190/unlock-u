@@ -112,7 +112,11 @@ export const User: React.FC<any> = (props) => {
 	}, [props.listUsersSuccess]);
 
 	useEffect(() => {
-		if (tabSelected === 0 && (!props.listUsersResult || props.listUsersResult.length === 0)) {
+		if (
+			tabSelected === 0 &&
+			!props.listUsersPending &&
+			(!props.listUsersResult || props.listUsersResult.length === 0)
+		) {
 			resetListing();
 		}
 	}, [props.listUsersResult]);
@@ -522,7 +526,9 @@ export const User: React.FC<any> = (props) => {
 						</Box>
 					</Box>
 				</Box>
-				{checkedUser && checkedUser.length > 0 && <BulkUserEdit {...props} checkedUser={checkedUser} />}
+				{checkedUser && checkedUser.length > 0 && (
+					<BulkUserEdit {...props} checkedUser={checkedUser} resetListing={resetListing} />
+				)}
 			</Box>
 			{props.listUsersResult.records && props.listUsersResult.records.length > 0 && (
 				<Box className='user-listing-head'>
