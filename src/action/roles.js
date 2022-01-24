@@ -20,6 +20,7 @@ import {
 	getRolesListAPI,
 	assignRoleAPI,
 	getEmployeePermissionByIdAPI,
+	employeePermissionsAPI,
 } from '../services/RolesService';
 import { showLoader } from './common';
 
@@ -451,3 +452,11 @@ export const getEmployeePermissionsById = (data) => {
 			});
 	};
 };
+
+/** Save user permissions */
+
+export const saveEmployeePermissions = (data) => {
+	return () => {
+		return employeePermissionsAPI(data);
+	};
+}; 

@@ -8,6 +8,7 @@ const UserPermissionForm: React.FC<any> = (props) => {
     const { selectedRole, selectedUser, handleRoleChange, 
         rolesDataResult, userPermissions, handleChangePermissions, 
         handleModuleReset, handleChangeModule, permissionsTree } = props;
+        
     const { t } = useTranslation();
 
     const handleResetAll = () => {

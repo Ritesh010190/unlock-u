@@ -29,7 +29,7 @@ const UserPermission: React.FC<any> = (props) => {
 
     useEffect(() => {
         if (!rolesDataResult.length) {
-            getActiveRoles();
+            // getActiveRoles();
         } else {
             setSelectedRole(selectedUser.roleId);
         }

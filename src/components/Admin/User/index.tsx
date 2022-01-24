@@ -84,7 +84,6 @@ export const User: React.FC<any> = (props) => {
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<any>({});
 	const [selectedTeams, setSelectedTeams] = useState<any>([]);
-	const [openPermissionDrawer, setOpenPermissionDrawer] = useState<boolean>(false);
 	const [openManageUserPermDrawer, setOpenManageUserPermDrawer] = useState<boolean>(false);
 
 	const handleClose = () => {
@@ -404,9 +403,9 @@ export const User: React.FC<any> = (props) => {
 	};
 
 	const handleManagePermission = (e:any, user:any) => {
-		setOpenPermissionDrawer(true);
-		setSelectedUser(user);
-	}
+        setOpenManageUserPermDrawer(!openManageUserPermDrawer);
+        setSelectedUser(user);
+    }
 
 	/***** ========== Search List User Popover End =========== *****/
 	return (
@@ -735,11 +734,7 @@ export const User: React.FC<any> = (props) => {
 												{...props}
 												children={
 													<>
-<<<<<<< HEAD
 														<ListItem onClick={(e) => handleManagePermission(e, user)}>
-=======
-														<ListItem onClick={(e) => setOpenManageUserPermDrawer(true)}>
->>>>>>> b8938396bb40d7db85994bd3c7440feacdf5b9d3
 															<ListItemAvatar>
 																<EditUserIcon />
 															</ListItemAvatar>
@@ -859,26 +854,15 @@ export const User: React.FC<any> = (props) => {
 				subHeading={t('deleteUserSubHead')}
 			/>
 
-<<<<<<< HEAD
-			{/* Permissions */}
-			{openPermissionDrawer &&
-				<UserPermission
-					{...props}
-					openPermissionDrawer={openPermissionDrawer}
-					setOpenPermissionDrawer={setOpenPermissionDrawer}
-					selectedUser={selectedUser}
-				/>
-			}
-=======
 			{openManageUserPermDrawer && (
 				<ManageUserPermission
 					{...props}
+					selectedUser={selectedUser}
 					openManageUserPermDrawer={openManageUserPermDrawer}
 					setOpenManageUserPermDrawer={setOpenManageUserPermDrawer}
 				/>
 			)}
 			{openCreateUserDrawer && <CreateUser {...props} handleMenuClick={addUserClick} />}
->>>>>>> b8938396bb40d7db85994bd3c7440feacdf5b9d3
 		</Box>
 	);
 };

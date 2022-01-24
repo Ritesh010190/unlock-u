@@ -38,6 +38,7 @@ import {
 	updatedRolesList,
 	assignRole,
 	getEmployeePermissionsById,
+	saveEmployeePermissions,
 } from '../../action/roles';
 import {
 	getUsersList,
@@ -205,6 +206,7 @@ const mapDispatchToProps = (dispatch) =>
 			getAllOrganisations,
 			refetchLicenceDetails,
 			getEmployeePermissionsById,
+			saveEmployeePermissions,
 		},
 		dispatch
 	);
