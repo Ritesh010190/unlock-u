@@ -22,7 +22,7 @@ export const BulkUserEdit: React.FC<any> = (props) => {
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [openChangeRole, setOpenChangeRole] = useState<boolean>(false);
 	const [rolesOptions, setRolesOptions] = useState<any>([]);
-	const [selectedRole, setSelectedRole] = useState(0);
+	const [selectedRole, setSelectedRole] = useState([{ roleId: 0 }]);
 	const [openDialog, setOpenDialog] = useState({ type: '', open: false, id: 0 });
 	const { enqueueSnackbar } = useSnackbar();
 
@@ -41,6 +41,13 @@ export const BulkUserEdit: React.FC<any> = (props) => {
 			variant: variant,
 			autoHideDuration: 5000,
 		});
+	};
+
+	const handleAPImessages = (messageList: any, variant: any) => {
+		const responseAPI = messageList;
+		const keys = Object.keys(responseAPI);
+		const messages = keys.map((item) => responseAPI[item]);
+		showApiMsgs(`${messages} `, variant);
 	};
 
 	useEffect(() => {
@@ -68,17 +75,15 @@ export const BulkUserEdit: React.FC<any> = (props) => {
 
 	const handleUpdateRole = async (roleId: number) => {
 		const employeeIds = checkedUser.map((item: any) => {
-			return item.empployeeId;
+			return item.employeeId;
 		});
 		const data = { roleId: roleId, employeeIds: employeeIds };
 		const response = await props.changeUsersRole(data);
 		if (response.data.status === Enums.STATUS_SUCCESS) {
-			// Handle Success
+			setOpenChangeRole(false);
+			handleAPImessages(response.data.messageList, 'success');
 		} else if (response.data.status === Enums.STATUS_BAD_REQUEST) {
-			const responseAPI = response.data.messageList;
-			const keys = Object.keys(responseAPI);
-			const messages = keys.map((item) => responseAPI[item]);
-			showApiMsgs(`${messages} `, 'error');
+			handleAPImessages(response.data.messageList, 'error');
 		}
 	};
 
@@ -86,11 +91,9 @@ export const BulkUserEdit: React.FC<any> = (props) => {
 		const response = await props.unlockUsers(checkedUser);
 		if (response.data.status === Enums.STATUS_SUCCESS) {
 			// Handle Success
+			handleAPImessages(response.data.messageList, 'success');
 		} else if (response.data.status === Enums.STATUS_BAD_REQUEST) {
-			const responseAPI = response.data.messageList;
-			const keys = Object.keys(responseAPI);
-			const messages = keys.map((item) => responseAPI[item]);
-			showApiMsgs(`${messages} `, 'error');
+			handleAPImessages(response.data.messageList, 'error');
 		}
 	};
 	const handleDeleteUser = async () => {
@@ -98,24 +101,32 @@ export const BulkUserEdit: React.FC<any> = (props) => {
 		const response = await props.deleteUsers(checkedUser);
 		if (response.data.status === Enums.STATUS_SUCCESS) {
 			// Handle Success
+			handleAPImessages(response.data.messageList, 'success');
 		} else if (response.data.status === Enums.STATUS_BAD_REQUEST) {
-			const responseAPI = response.data.messageList;
-			const keys = Object.keys(responseAPI);
-			const messages = keys.map((item) => responseAPI[item]);
-			showApiMsgs(`${messages} `, 'error');
+			handleAPImessages(response.data.messageList, 'error');
+		}
+	};
+
+	const handleUpdateReportingTo = async () => {
+		setOpenDialog({ type: '', open: false, id: 0 });
+		const response = await props.changeUsersReportingTo(checkedUser);
+		if (response.data.status === Enums.STATUS_SUCCESS) {
+			// Handle Success
+			handleAPImessages(response.data.messageList, 'success');
+		} else if (response.data.status === Enums.STATUS_BAD_REQUEST) {
+			handleAPImessages(response.data.messageList, 'error');
 		}
 	};
 
 	const handleConfirmClick = () => {
 		if (openDialog.type === 'delete') {
 		} else if (openDialog.type === 'unlock') {
-		} else if (openDialog.type === 'changeRole') {
-			handleUpdateRole(openDialog.id);
 		}
 	};
 
-	const handleDialogCancelClick = () => {
-		if (openDialog.type === 'changeRole') {
+	const handleDialogCancelClick = async (e: React.ChangeEvent<HTMLInputElement>, type: number) => {
+		if (type === 1 && openDialog.type === 'changeRole') {
+			handleUpdateRole(selectedRole[0].roleId);
 		}
 		setOpenDialog({ type: '', open: false, id: 0 });
 	};
@@ -125,7 +136,7 @@ export const BulkUserEdit: React.FC<any> = (props) => {
 		if (type === 'delete') {
 			return head ? t('deletingUser') : t('userNotLogin');
 		} else if (type === 'unlock') {
-			return head ? t('unlockUsersLabel') : t('lockUsersFor48H');
+			return head ? t('unlockUsersLabel') : t('unlockUsersFor48H');
 		}
 	};
 
@@ -202,7 +213,7 @@ export const BulkUserEdit: React.FC<any> = (props) => {
 			{/* Confirm delete dialog box */}
 			<DialogComponent
 				module={openDialog.type === 'changeRole' ? 'information' : 'confirmation'}
-				message={openDialog.type === 'changeRole' ? t('unlockUsersFor48H') : ''}
+				message={openDialog.type === 'changeRole' ? t('changeRoleAlert') : ''}
 				modalOpen={openDialog.open}
 				handleCloseModal={handleDialogCancelClick}
 				matchString={
