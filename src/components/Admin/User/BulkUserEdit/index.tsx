@@ -131,7 +131,7 @@ export const BulkUserEdit: React.FC<any> = (props) => {
 		if (openDialog.type === 'delete') {
 			//handleDeleteUser();
 		} else if (openDialog.type === 'unlockUsers') {
-			//handleUnlockUser();
+			handleUnlockUser();
 		}
 	};
 
