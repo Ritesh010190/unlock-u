@@ -151,11 +151,12 @@ export const BulkUserEdit: React.FC<any> = (props) => {
 				</Box>
 				<Box className='bulk-user-action'>
 					<List component='ul' disablePadding>
-						<ListItem>
+						<ListItem className={openChangeRole ? 'active-whiteColor' : ''}>
 							<OKRButton
 								icon={<RoleIcon />}
 								title={t('changeRoleLabel')}
 								handleClick={() => setOpenChangeRole(true)}
+								className='action-btn'
 							></OKRButton>
 							{openChangeRole ? (
 								<ChangeBulkRole
@@ -172,22 +173,29 @@ export const BulkUserEdit: React.FC<any> = (props) => {
 							)}
 						</ListItem>
 						{/* <ListItem>
-							<OKRButton icon={<ReportingToIcon />} title={t('changeReportingLabel')}></OKRButton>
+							<OKRButton icon={<ReportingToIcon />} title={t('changeReportingLabel')} className='action-btn'></OKRButton>
 						</ListItem> */}
 						<ListItem>
 							<OKRButton
 								icon={<UnLockIcon />}
 								title={t('unlockLabel')}
+								className='action-btn'
 								handleClick={() => setOpenDialog({ type: 'unlockUsers', open: true, id: 0 })}
 							></OKRButton>
 						</ListItem>
-						<ListItem>
-							<OKRButton icon={<KababIcon />} title={t('moreAction')} handleClick={handleClick}></OKRButton>
+						<ListItem className={open ? 'active-whiteColor' : ''}>
+							<OKRButton
+								icon={<KababIcon />}
+								title={t('moreAction')}
+								handleClick={handleClick}
+								className='action-btn'
+							></OKRButton>
 						</ListItem>
 					</List>
 					<PopperMenu
 						anchorEl={anchorEl}
 						open={open}
+						popperPlacement={'right'}
 						handleClose={handleClose}
 						{...props}
 						children={
