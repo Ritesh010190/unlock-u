@@ -24,7 +24,6 @@ export const DescriptionTooltip: React.FC<any> = (props) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [description, name]);
 	const handleClick = (event: any) => {
-		console.log(event.currentTarget);
 		setAnchorEl(anchorEl ? null : event.currentTarget);
 		setOpen(true);
 	};

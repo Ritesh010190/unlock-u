@@ -958,7 +958,7 @@
 	"addAnotherTooltipText": "Enable to save Title, Team, Role, Permissions & Add New User",
 	"clearSelectedItems": "Clear selected items",
 	"downloadTemplate": "Download Template",
-	"selectedUsersMessage" : "New role will be applied to the selected users.",
+	"selectedUsersMessage" : "New role would be applied to the selected users.",
 	"deletingUser": "Delete Users?",
 	"selectionTypeError": "Please select key result type",
 	"sureToProceed": "Are you sure you want to proceed?",
