@@ -101,7 +101,10 @@ export const BulkUserEdit: React.FC<any> = (props) => {
 	};
 	const handleDeleteUser = async () => {
 		setOpenDialog({ type: '', open: false, id: 0 });
-		const response = await props.deleteUsers(checkedUser);
+		const employeeIds = checkedUser.map((item: any) => {
+			return item.employeeId;
+		});
+		const response = await props.deleteUsers(employeeIds);
 		if (response.data.status === Enums.STATUS_SUCCESS) {
 			// Handle Success
 			handleAPImessages(response.data.messageList, 'success');
@@ -123,8 +126,9 @@ export const BulkUserEdit: React.FC<any> = (props) => {
 		}
 	};
 
-	const handleConfirmClick = () => {
+	const handleBulkConfirmClick = () => {
 		if (openDialog.type === 'delete') {
+			handleDeleteUser();
 		} else if (openDialog.type === 'unlockUsers') {
 			handleUnlockUser();
 		}
@@ -239,7 +243,7 @@ export const BulkUserEdit: React.FC<any> = (props) => {
 							? Enums.UNLOCK_TEXT
 							: ''
 					}
-					handleConfirmClick={handleConfirmClick}
+					handleConfirmClick={handleBulkConfirmClick}
 					headingText={getDialogHeading(openDialog.type, true)}
 					subHeading={getDialogHeading(openDialog.type, false)}
 				/>
