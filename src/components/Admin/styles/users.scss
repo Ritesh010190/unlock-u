@@ -154,6 +154,11 @@
 						}
 						&.user-edit-icon {
 							opacity: 0;
+							svg {
+								path {
+									fill: $primaryColor1;
+								}
+							}
 						}
 						&.user-menu-btn {
 							opacity: 0;
@@ -491,9 +496,9 @@
 						}
 					}
 				}
-				.admin-search-no-record{
-					object{
-						width: 205px!important;
+				.admin-search-no-record {
+					object {
+						width: 205px !important;
 					}
 				}
 			}
@@ -520,33 +525,33 @@
 	}
 }
 /*manage permission accordian*/
-.user-permissions-panel{
+.user-permissions-panel {
 	padding: 0 3.75em;
 }
 .user-permissions-list {
-	.user-permissions-head {	
+	.user-permissions-head {
 		@include flex;
 		@include justify-content(space-between);
 		padding: 2.5em 0 0;
 		border-top: 1.4px solid $primaryColor2Light7;
-		.MuiLink-root{
+		.MuiLink-root {
 			@include flex;
 			@include align-items(center);
 			font-size: $fontSize4;
 			color: $primaryColor1;
-			svg{
+			svg {
 				margin-right: 0.25em;
 				width: 14px;
 				height: 14px;
-				path{
+				path {
 					fill: $primaryColor1;
 				}
 			}
 		}
 	}
-	.permission-collapsible{
+	.permission-collapsible {
 		padding: 1.5em 0;
-		.permission-collapsible-body{
+		.permission-collapsible-body {
 			.MuiCheckbox-root {
 				svg {
 					path {
@@ -561,9 +566,9 @@
 					}
 				}
 			}
-			.permission-collapsible-head{
+			.permission-collapsible-head {
 				padding: 1.125em 0 1.125em 1.5em;
-				position:relative;
+				position: relative;
 				@include flex;
 				@include justify-content(space-between);
 				@include align-items(flex-start);
@@ -584,17 +589,17 @@
 						@include transition(0.5s);
 					}
 				}
-				.reset-btn{
+				.reset-btn {
 					opacity: 0;
-					svg{
+					svg {
 						width: 14px;
 						height: 14px;
-						path{
+						path {
 							fill: $primaryColor1;
 						}
 					}
 				}
-				&:hover{
+				&:hover {
 					background: $otherColor14;
 					.rotating-arrow {
 						opacity: 1;
@@ -602,9 +607,8 @@
 					.reset-btn {
 						opacity: 1;
 					}
-
 				}
-				.permission-collapsible-head-content{
+				.permission-collapsible-head-content {
 					@include flex;
 				}
 			}
@@ -614,16 +618,16 @@
 					grid-template-columns: repeat(2, 1fr);
 					grid-column-gap: 0.625em;
 					display: grid;
-					.MuiListItem-root{
+					.MuiListItem-root {
 						padding: 0.75em 0.625em;
 						background: $otherColor5;
 						@include border-radius(6px);
 						margin-bottom: 0.625em;
-						.MuiIconButton-root{
+						.MuiIconButton-root {
 							padding: 0;
 							margin-right: 0.375em;
 						}
-						.MuiTypography-body1{
+						.MuiTypography-body1 {
 							font-size: 0.875em;
 						}
 					}
@@ -640,5 +644,3 @@
 		}
 	}
 }
-
-
