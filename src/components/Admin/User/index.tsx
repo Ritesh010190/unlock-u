@@ -742,6 +742,7 @@ export const User: React.FC<any> = (props) => {
 												handleClose={handleClose}
 												includeKebabMenu={true}
 												menuClicked={popperMenuClicked}
+												setPopperMenuClicked={setPopperMenuClicked}
 												{...props}
 												children={
 													<>

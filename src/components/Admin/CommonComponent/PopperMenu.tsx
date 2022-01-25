@@ -31,6 +31,7 @@ export const PopperMenu: React.FC<any> = (props) => {
 	useEffect(() => {
 		if (props.menuClicked) {
 			handleKebabMenuClose();
+			props.setPopperMenuClicked(false);
 		}
 	}, [props.menuClicked]);
 
