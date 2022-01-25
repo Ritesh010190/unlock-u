@@ -53,7 +53,6 @@ import { Enums } from '../../../config/enums';
 import { PopperMenu } from '../CommonComponent/PopperMenu';
 
 import { BulkUserEdit } from './BulkUserEdit';
-import UserPermission from './UserPermission';
 import { ManageUserPermission } from './ManageUserPermission';
 import { CreateUser } from './CreateUser/CreateUser';
 import { UserSearchListPopover } from '../CommonComponent/UserSearchListPopover';
@@ -70,6 +69,7 @@ export const User: React.FC<any> = (props) => {
 	const loginUser = getUserDetails();
 
 	const initialUserDetail = { employeeId: 0, currentCycleYear: 0, currentCycleId: 0 };
+	const [totalUser, setTotalUser] = useState(0);
 	const [isApiCalled, setIsApiCalled] = useState(false);
 	const [userList, setUserList] = useState([]);
 	const [checkedUser, setCheckedUser] = useState<any>([]);
@@ -109,6 +109,7 @@ export const User: React.FC<any> = (props) => {
 		if (props.listUsersSuccess && tabSelected === 0) {
 			setUserList(props.listUsersResult.records);
 			setIsApiCalled(false);
+			setTotalUser(props.listUsersResult.pagingInfo && props.listUsersResult.pagingInfo.totalRecords);
 		}
 	}, [props.listUsersSuccess]);
 
@@ -444,6 +445,19 @@ export const User: React.FC<any> = (props) => {
 					)}
 				</Box>
 				<Box className='admin-tabpanel-head-right'>
+					{totalUser ? (
+						<TablePagination
+							component='div'
+							className='user-list-pagination'
+							count={totalUser}
+							page={pageIndex > 1 ? pageIndex - 1 : 0}
+							onChangePage={handleChangePage}
+							rowsPerPage={pageSize}
+							onChangeRowsPerPage={handleChangeRowsPerPage}
+						/>
+					) : (
+						<></>
+					)}
 					<Box className='user-search'>
 						<TextField
 							className='search-text-field'
@@ -832,20 +846,6 @@ export const User: React.FC<any> = (props) => {
 								</List>
 							</Box>
 						))}
-
-					{props.listUsersSuccess && (
-						<Box className='user-list-details'>
-							<TablePagination
-								component='div'
-								className='user-list-pagination'
-								count={props.listUsersResult.pagingInfo && props.listUsersResult.pagingInfo.totalRecords}
-								page={pageIndex > 1 ? pageIndex - 1 : 0}
-								onChangePage={handleChangePage}
-								rowsPerPage={pageSize}
-								onChangeRowsPerPage={handleChangeRowsPerPage}
-							/>
-						</Box>
-					)}
 				</Box>
 			) : (
 				props.listUsersSuccess && <NoAdminRecords addUserClick={addUserClick} {...props} />
