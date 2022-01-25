@@ -132,7 +132,7 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 																className='chip' // add class when star tehre 'chip-star'
 																label={
 																	<>
-																		{roleData?.roleName} {/* <sup>
+																		{item?.roleName} {/* <sup>
 																			<StarIcon />
 																		</sup> */}
 																	</>

@@ -53,6 +53,7 @@ import { Enums } from '../../../config/enums';
 import { PopperMenu } from '../CommonComponent/PopperMenu';
 
 import { BulkUserEdit } from './BulkUserEdit';
+import UserPermission from './UserPermission';
 import { ManageUserPermission } from './ManageUserPermission';
 import { CreateUser } from './CreateUser/CreateUser';
 import { UserSearchListPopover } from '../CommonComponent/UserSearchListPopover';
@@ -84,6 +85,7 @@ export const User: React.FC<any> = (props) => {
 	const [open, setOpen] = useState<any>({});
 	const [selectedTeams, setSelectedTeams] = useState<any>([]);
 	const [openManageUserPermDrawer, setOpenManageUserPermDrawer] = useState<boolean>(false);
+	const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
 
 	const handleClose = () => {
 		setAnchorEl(null);
@@ -111,11 +113,7 @@ export const User: React.FC<any> = (props) => {
 	}, [props.listUsersSuccess]);
 
 	useEffect(() => {
-		if (
-			tabSelected === 0 &&
-			!props.listUsersPending &&
-			(!props.listUsersResult || props.listUsersResult.length === 0)
-		) {
+		if (tabSelected === 0 && (!props.listUsersResult || props.listUsersResult.length === 0)) {
 			resetListing();
 		}
 	}, [props.listUsersResult]);
@@ -404,6 +402,12 @@ export const User: React.FC<any> = (props) => {
 		setOpenUserSearch(false);
 		setAnchorElUserSearch(null);
 	};
+
+	const handleManagePermission = (e: any, user: any) => {
+		setOpenManageUserPermDrawer(!openManageUserPermDrawer);
+		setSelectedUser(user);
+	};
+
 	/***** ========== Search List User Popover End =========== *****/
 	return (
 		<Box className='admin-tabpanel-inner'>
@@ -519,9 +523,7 @@ export const User: React.FC<any> = (props) => {
 						</Box>
 					</Box>
 				</Box>
-				{checkedUser && checkedUser.length > 0 && (
-					<BulkUserEdit {...props} checkedUser={checkedUser} resetListing={resetListing} />
-				)}
+				{checkedUser && checkedUser.length > 0 && <BulkUserEdit {...props} checkedUser={checkedUser} />}
 			</Box>
 			{props.listUsersResult.records && props.listUsersResult.records.length > 0 && (
 				<Box className='user-listing-head'>
@@ -737,13 +739,18 @@ export const User: React.FC<any> = (props) => {
 											<PopperMenu
 												className={'user-menu-btn'}
 												anchorEl={anchorEl}
-												open={open[`user${user.employeeId}`]}
 												handleClose={handleClose}
 												includeKebabMenu={true}
+												menuClicked={popperMenuClicked}
 												{...props}
 												children={
 													<>
-														<ListItem onClick={(e) => setOpenManageUserPermDrawer(true)}>
+														<ListItem
+															onClick={(e) => {
+																handleManagePermission(e, user);
+																setPopperMenuClicked(!popperMenuClicked);
+															}}
+														>
 															<ListItemAvatar>
 																<EditUserIcon />
 															</ListItemAvatar>
@@ -866,6 +873,7 @@ export const User: React.FC<any> = (props) => {
 			{openManageUserPermDrawer && (
 				<ManageUserPermission
 					{...props}
+					selectedUser={selectedUser}
 					openManageUserPermDrawer={openManageUserPermDrawer}
 					setOpenManageUserPermDrawer={setOpenManageUserPermDrawer}
 				/>
