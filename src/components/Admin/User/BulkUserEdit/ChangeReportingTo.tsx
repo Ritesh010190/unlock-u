@@ -12,9 +12,9 @@ export const ChangeReportingTo: React.FC<any> = (props) => {
 		setOpenChangeReportingTo,
 		checkedUser,
 		t,
-		selectedRole,
-		setSelectedRole,
-		rolesOptions,
+		selectedReportingTo,
+		setSelectedReportingTo,
+		reportingToOptions,
 		confirmUpdate,
 	} = props;
 	return (
@@ -43,17 +43,16 @@ export const ChangeReportingTo: React.FC<any> = (props) => {
 							</Box>
 							<MultiSelect
 								key={'rolesIdDropdown'}
-								selectedOptions={selectedRole}
+								selectedOptions={selectedReportingTo}
 								onSelectOption={(value: any) => {
-									setSelectedRole(value);
+									setSelectedReportingTo(value);
 								}}
-								optionsList={rolesOptions}
+								optionsList={reportingToOptions}
 								customFilter={(option: any, searchText: any) => {
 									if (option.label.toLowerCase().includes(searchText.toLowerCase())) {
 										return true;
 									}
 								}}
-								placeHolder={t('assignRoleLabel')}
 								noOptionsMessage={<NoSearchRecord />}
 								fetchAsyncData={false}
 								isSingleSelection={false}
@@ -70,10 +69,10 @@ export const ChangeReportingTo: React.FC<any> = (props) => {
 					<Box className='bulk-user-popup-actions'>
 						<OKRButton className='btn-link' text={t('cancel')} handleClick={() => setOpenChangeReportingTo(false)} />
 						<OKRButton
-							disabled={selectedRole[0].roleId <= 0}
+							disabled={selectedReportingTo[0].employeeId <= 0}
 							className='btn-primary'
 							text={t('update')}
-							handleClick={() => (selectedRole ? confirmUpdate(selectedRole) : {})}
+							handleClick={() => (selectedReportingTo ? confirmUpdate(selectedReportingTo) : {})}
 						/>
 					</Box>
 				</Box>
