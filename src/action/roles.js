@@ -479,17 +479,17 @@ const getRolePermissionByRoleIdFailed = (error) => ({
 
 export const getRolePermissionByRoleId = (data) => {
 	return (dispatch) => {
-		dispatch(getRolePermissionByRoleIdPending());
+		dispatch(getEmployeePermissionByIdPending());
 		return getRolePermissionByRoleIdAPI(data)
 			.then((response) => {
 				if (response.data.status === 200) {
-					dispatch(getRolePermissionByRoleIdCompleted(response.data));
+					dispatch(getEmployeePermissionByIdCompleted(response.data));
 				} else {
-					dispatch(getRolePermissionByRoleIdFailed(response.data));
+					dispatch(getEmployeePermissionByIdFailed(response.data));
 				}
 			})
 			.catch((error) => {
-				dispatch(getRolePermissionByRoleIdFailed(error));
+				dispatch(getEmployeePermissionByIdFailed(error));
 			});
 	};
 };

@@ -42,6 +42,7 @@ export const ManageUserPermission: React.FC<any> = (props) => {
 		props.getEmployeePermissionsById(selectedUser.employeeId);
 	}, []);
 
+	//Set roles dropdown 
 	useEffect(() => {
 		if (rolesDataResult.length && selectedUser) {
 			let rolesOptionsList = rolesDataResult.map((rolesData: any) => {
@@ -166,7 +167,9 @@ export const ManageUserPermission: React.FC<any> = (props) => {
 					item.permissions.map((permission: any) => {
 						if (permission.isIndividual) {
 							permission.isActive = permission.individualPermissionType === 0 ? true : false;
+							permission.isIndividual = false;
 						} else {
+							permission.isIndividual = false;
 							permission.isActive = permission.isActive;
 						}
 					});
@@ -202,6 +205,9 @@ export const ManageUserPermission: React.FC<any> = (props) => {
 		} else if (isFormEdited && type !== 'save') {
 			setShowAlertDialog((prev) => !prev);
 			return;
+		} else if (!isFormEdited && type === 'save'){
+			setOpenManageUserPermDrawer(!openManageUserPermDrawer);
+			return;
 		}
 
 		if (type === 'save') {
@@ -216,6 +222,8 @@ export const ManageUserPermission: React.FC<any> = (props) => {
 	const handleRoleChangeDropDown = (value: any) => {
 		setSelectedRole(value);
 		setIsFormEdited(true);
+		setLoader(true);
+		props.getRolePermissionByRoleId(value[0].roleId);
 	};
 
 	const handleDialogCancelClick = (e: any, type: any) => {
