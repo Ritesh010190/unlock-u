@@ -962,7 +962,7 @@
 	"selectedUsersReportingMessage": "New Reporting To Manager would be applied to the selected users",
 	"userPermissionSuccessMsg": "User permissions updated successfully",
 	"deletingUser": "Delete Users?",
-	"selectionTypeError": "Please select key result type",
+	"selectionTypeError": "Please select key result for",
 	"sureToProceed": "Are you sure you want to proceed?",
 	"previousPermissionOverwritten": "All previous permissions will be over written.",
 	"unlockUsersLabel": "Unlock Users?",
