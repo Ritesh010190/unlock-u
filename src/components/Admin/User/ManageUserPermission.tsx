@@ -215,7 +215,6 @@ export const ManageUserPermission: React.FC<any> = (props) => {
 	 */
 	const handleRoleChangeDropDown = (value: any) => {
 		setSelectedRole(value);
-		console.log(value);
 		setIsFormEdited(true);
 	};
 
