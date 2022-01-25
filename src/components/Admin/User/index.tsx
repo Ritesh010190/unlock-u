@@ -444,6 +444,17 @@ export const User: React.FC<any> = (props) => {
 					)}
 				</Box>
 				<Box className='admin-tabpanel-head-right'>
+					{props.listUsersSuccess && (
+						<TablePagination
+							component='div'
+							className='user-list-pagination'
+							count={props.listUsersResult.pagingInfo && props.listUsersResult.pagingInfo.totalRecords}
+							page={pageIndex > 1 ? pageIndex - 1 : 0}
+							onChangePage={handleChangePage}
+							rowsPerPage={pageSize}
+							onChangeRowsPerPage={handleChangeRowsPerPage}
+						/>
+					)}
 					<Box className='user-search'>
 						<TextField
 							className='search-text-field'
@@ -830,20 +841,6 @@ export const User: React.FC<any> = (props) => {
 								</List>
 							</Box>
 						))}
-
-					{props.listUsersSuccess && (
-						<Box className='user-list-details'>
-							<TablePagination
-								component='div'
-								className='user-list-pagination'
-								count={props.listUsersResult.pagingInfo && props.listUsersResult.pagingInfo.totalRecords}
-								page={pageIndex > 1 ? pageIndex - 1 : 0}
-								onChangePage={handleChangePage}
-								rowsPerPage={pageSize}
-								onChangeRowsPerPage={handleChangeRowsPerPage}
-							/>
-						</Box>
-					)}
 				</Box>
 			) : (
 				props.listUsersSuccess && <NoAdminRecords addUserClick={addUserClick} {...props} />
