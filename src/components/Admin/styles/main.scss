@@ -56,6 +56,15 @@ body.admin-body-class {
 			margin-top: -0.01em;
 			text-transform: uppercase;
 		}
+		&.chip-star {
+			position: relative;
+			padding-right: 14px;
+			sup {
+				position: absolute;
+				right: 7px;
+				top: 0;
+			}
+		}
 	}
 	.MuiBackdrop-root {
 		background: $primaryColor2Light3;
