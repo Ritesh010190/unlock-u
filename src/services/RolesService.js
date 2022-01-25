@@ -18,6 +18,8 @@ import {
 	DELETE_ROLE,
 	CLONE_ROLE,
 	ASSIGN_USER_TO_ROLE,
+	GET_EMPLOYEE_PERMISSION,
+	SAVE_EMPLOYEE_PERMISSIONS,
 } from '../config/api-url';
 
 export const getRolesListApi = (data) => getRequest(`${LIST_ROLES}?${data}`, data);
@@ -39,3 +41,5 @@ export const deleteRoleAPI = (data) => deleteRequest(`${DELETE_ROLE}?roleId=${da
 export const cloneRoleAPI = (data) => postRequest(`${CLONE_ROLE}`, data);
 export const getRolesListAPI = (data) => getRequest(`${ADD_ROLES_PERMISSION}`, data);
 export const assignRoleAPI = (data) => postRequest(`${ASSIGN_USER_TO_ROLE}`, data);
+export const employeePermissionsAPI = (data) => postRequest(`${SAVE_EMPLOYEE_PERMISSIONS}`, data);
+export const getEmployeePermissionByIdAPI = (data) => getRequest(`${GET_EMPLOYEE_PERMISSION}/${data}`, data);

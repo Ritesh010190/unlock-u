@@ -960,6 +960,7 @@
 	"downloadTemplate": "Download Template",
 	"selectedUsersMessage" : "New role would be applied to the selected users.",
 	"selectedUsersReportingMessage" : "New reporting would be applied to the selected users.",
+	"userPermissionSuccessMsg" : "User permissions updated successfully",
 	"deletingUser": "Delete Users?",
 	"selectionTypeError": "Please select key result type",
 	"sureToProceed": "Are you sure you want to proceed?",
