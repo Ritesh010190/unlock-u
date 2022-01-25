@@ -2,7 +2,7 @@ import { Box, List, ListItem, ListItemAvatar, ListItemText, Typography } from '@
 import React, { Fragment, useEffect, useState } from 'react';
 import { OKRButton } from '../../../Common/OKRButton';
 import { KababIcon, TickIcon, UnLockIcon } from '../../svg/CommonSvgIcon';
-import { RoleIcon } from '../../svg/formElementIcons';
+import { ReportingToIcon, RoleIcon } from '../../svg/formElementIcons';
 import { useTranslation } from 'react-i18next';
 import '../../styles/bulkUserEdit.scss';
 import { USER_ROLE_ID } from '../../../../config/users';
@@ -14,6 +14,7 @@ import { DeleteIcon } from '../../../../config/svg/CommonSvg';
 import { deleteUsers } from '../../AdminConstant';
 import { DialogComponent } from '../../CommonComponent/DialogComponent';
 import { ChangeBulkRole } from './ChangeBulkRole';
+import { ChangeReportingTo } from './ChangeReportingTo';
 
 export const BulkUserEdit: React.FC<any> = (props) => {
 	const { checkedUser, rolesDataResult, getActiveRoles, getPermissionResult, resetListing } = props;
@@ -21,6 +22,7 @@ export const BulkUserEdit: React.FC<any> = (props) => {
 	const [open, setOpen] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [openChangeRole, setOpenChangeRole] = useState<boolean>(false);
+	const [openChangeReportingTo, setOpenChangeReportingTo] = useState<boolean>(false);
 	const [rolesOptions, setRolesOptions] = useState<any>([]);
 	const [selectedRole, setSelectedRole] = useState([{ roleId: 0 }]);
 	const [openDialog, setOpenDialog] = useState({ type: '', open: false, id: 0 });
@@ -119,6 +121,7 @@ export const BulkUserEdit: React.FC<any> = (props) => {
 		setOpenDialog({ type: '', open: false, id: 0 });
 		const response = await props.changeUsersReportingTo(checkedUser);
 		if (response.data.status === Enums.STATUS_SUCCESS) {
+			setOpenChangeReportingTo(false);
 			// Handle Success
 			handleAPImessages(response.data.messageList, 'success');
 			resetListing();
@@ -183,9 +186,27 @@ export const BulkUserEdit: React.FC<any> = (props) => {
 								<></>
 							)}
 						</ListItem>
-						{/* <ListItem>
-							<OKRButton icon={<ReportingToIcon />} title={t('changeReportingLabel')} className='action-btn'></OKRButton>
-						</ListItem> */}
+						<ListItem className={openChangeReportingTo ? 'active-whiteColor' : ''}>
+							<OKRButton
+								icon={<ReportingToIcon />}
+								title={t('changeReportingLabel')}
+								handleClick={() => setOpenChangeReportingTo(true)}
+								className='action-btn'
+							></OKRButton>
+							{openChangeReportingTo ? (
+								<ChangeReportingTo
+									{...props}
+									t={t}
+									rolesOptions={rolesOptions}
+									selectedRole={selectedRole}
+									setSelectedRole={setSelectedRole}
+									confirmUpdate={(value: any) => setOpenDialog({ type: 'changeRole', open: true, id: value })}
+									setOpenChangeReportingTo={setOpenChangeReportingTo}
+								/>
+							) : (
+								<></>
+							)}
+						</ListItem>
 						<ListItem>
 							<OKRButton
 								icon={<UnLockIcon />}
