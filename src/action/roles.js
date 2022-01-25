@@ -459,4 +459,4 @@ export const saveEmployeePermissions = (data) => {
 	return () => {
 		return employeePermissionsAPI(data);
 	};
-}; 
+};

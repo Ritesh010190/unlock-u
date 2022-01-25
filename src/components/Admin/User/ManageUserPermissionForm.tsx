@@ -1,5 +1,17 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { Box, Tabs, Tab, Collapse, List, Checkbox, Typography, Link, ListItem, Avatar, Button } from '@material-ui/core';
+import {
+	Box,
+	Tabs,
+	Tab,
+	Collapse,
+	List,
+	Checkbox,
+	Typography,
+	Link,
+	ListItem,
+	Avatar,
+	Button,
+} from '@material-ui/core';
 import { CheckedIcon, UnCheckedIcon } from '../svg/formElementIcons';
 import { useTranslation } from 'react-i18next';
 import { ResetIcon, RightArrowIcon } from '../svg/CommonSvgIcon';
@@ -22,13 +34,16 @@ export const ManageUserPermissionForm: React.FC<any> = (props) => {
 		handleRoleChangeDropDown,
 	} = props;
 
-	console.log(permissionsTree);
-
 	const { t } = useTranslation();
 	const [open, setOpen] = useState(false);
 
-	const handleManagePermission = () => {
+	const handleManagePermission = (e: any) => {
 		setOpen((prev) => !prev);
+	};
+
+	const stopBubbling = (e: any) => {
+		e.preventDefault();
+		e.stopPropagation();
 	};
 
 	return (
@@ -52,7 +67,9 @@ export const ManageUserPermissionForm: React.FC<any> = (props) => {
 							})}
 						</Avatar>
 						<Box className='user-info'>
-							<Typography variant='h4'>{selectedUser.firstName} {selectedUser.lastName}</Typography>
+							<Typography variant='h4'>
+								{selectedUser.firstName} {selectedUser.lastName}
+							</Typography>
 							<Typography variant='subtitle2'>{selectedUser.designation}</Typography>
 						</Box>
 					</Box>
@@ -74,7 +91,7 @@ export const ManageUserPermissionForm: React.FC<any> = (props) => {
 								noOptionsMessage={<NoSearchRecord />}
 								fetchAsyncData={false}
 								isSingleSelection={false}
-								performSearch={() => { }}
+								performSearch={() => {}}
 								closeMenuOnSelect={true}
 								labelTemplate={'onlyLabel'}
 								isMulti={false}
@@ -84,9 +101,7 @@ export const ManageUserPermissionForm: React.FC<any> = (props) => {
 							/>
 						</Box>
 						<Box className='role-description'>
-							<Typography>
-								{selectedRole.roleDescription}
-							</Typography>
+							<Box dangerouslySetInnerHTML={{ __html: selectedRole[0]?.roleDescription }}></Box>
 						</Box>
 					</Box>
 				</Box>
@@ -99,60 +114,64 @@ export const ManageUserPermissionForm: React.FC<any> = (props) => {
 								{t('resetAllLabel')}
 							</Link>
 						</Box>
-						{permissionsTree && permissionsTree.length > 0 &&
-							permissionsTree.map((role: any, roleIndex: number) => (
-								<Box className='permission-collapsible' key={role.moduleId}>
-									<Box className={`permission-collapsible-body ${open ? 'expand-row' : ''}`}>
-										<Box className='permission-collapsible-head' onClick={handleManagePermission}>
+						<Box className='permission-collapsible'>
+							{permissionsTree &&
+								permissionsTree.length > 0 &&
+								permissionsTree.map((role: any, roleIndex: number) => (
+									<Box key={roleIndex} className={`permission-collapsible-body ${open ? 'expand-row' : ''}`}>
+										<Box className='permission-collapsible-head'>
 											<Box className='permission-collapsible-head-content'>
-												<Box className='rotating-arrow'>
+												<Box className='rotating-arrow' onClick={handleManagePermission}>
 													<RightArrowIcon />
 												</Box>
-												{console.log(role)}
 												<Checkbox
 													key={role.moduleId}
 													checkedIcon={<CheckedIcon />}
-													// icon={<UnCheckedIcon />}
 													aria-label='Permission Checkbox'
 													indeterminate={role.isActive === null}
 													indeterminateIcon={<UnCheckedIcon />}
 													checked={role.isActive}
 													onChange={(e) => handleChangeModule(e, roleIndex)}
-													onClick={(e) => {
-														e.preventDefault();
-														e.stopPropagation();
-													}}
 												/>
 												<Box>
-													<Typography variant='body1'>{role.moduleName} {role.isIndividual && '*'}</Typography>
+													<Typography variant='body1'>
+														{role.moduleName} {role.isIndividual && '*'}
+													</Typography>
 													<Typography className='subtitle3'>{role.description}</Typography>
 												</Box>
 											</Box>
-											{role.isIndividual &&
-												<OKRButton className='reset-btn' handleClick={() => handleModuleReset(role.moduleId)} icon={<ResetIcon />} />
-											}
+											<Box onClick={(e) => stopBubbling(e)}>
+												{role.isIndividual && (
+													<OKRButton
+														className='reset-btn'
+														handleClick={(e) => handleModuleReset(e, role.moduleId)}
+														icon={<ResetIcon />}
+													/>
+												)}
+											</Box>
 										</Box>
 										<Collapse className='permission-collapsible-content' in={open} timeout='auto' unmountOnExit>
 											<List>
-												{role.permissions.length > 0 && role.permissions.map((permission: any, permissionIndex: number) => (
-													<ListItem>
-														<Checkbox
-															key={permission.permissionId}
-															checkedIcon={<CheckedIcon />}
-															// icon={<UnCheckedIcon />}
-															aria-label='Permission Checkbox'
-															checked={permission.isActive}
-															disabled={!permission.isEditable}
-															onChange={(e) => handleChangePermissions(e, roleIndex, permissionIndex)}
-														/>
-														<Typography variant='subtitle1'>{permission.permissionName}</Typography>
-													</ListItem>
-												))}
+												{role.permissions.length > 0 &&
+													role.permissions.map((permission: any, permissionIndex: number) => (
+														<ListItem>
+															<Checkbox
+																key={permission.permissionId}
+																checkedIcon={<CheckedIcon />}
+																// icon={<UnCheckedIcon />}
+																aria-label='Permission Checkbox'
+																checked={permission.isActive}
+																disabled={!permission.isEditable}
+																onChange={(e) => handleChangePermissions(e, roleIndex, permissionIndex)}
+															/>
+															<Typography>{permission.permissionName}</Typography>
+														</ListItem>
+													))}
 											</List>
 										</Collapse>
 									</Box>
-								</Box>
-							))}
+								))}
+						</Box>
 					</Box>
 				</Box>
 			</Box>

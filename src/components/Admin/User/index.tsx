@@ -85,6 +85,7 @@ export const User: React.FC<any> = (props) => {
 	const [open, setOpen] = useState<any>({});
 	const [selectedTeams, setSelectedTeams] = useState<any>([]);
 	const [openManageUserPermDrawer, setOpenManageUserPermDrawer] = useState<boolean>(false);
+	const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
 
 	const handleClose = () => {
 		setAnchorEl(null);
@@ -112,11 +113,7 @@ export const User: React.FC<any> = (props) => {
 	}, [props.listUsersSuccess]);
 
 	useEffect(() => {
-		if (
-			tabSelected === 0 &&
-			!props.listUsersPending &&
-			(!props.listUsersResult || props.listUsersResult.length === 0)
-		) {
+		if (tabSelected === 0 && (!props.listUsersResult || props.listUsersResult.length === 0)) {
 			resetListing();
 		}
 	}, [props.listUsersResult]);
@@ -406,10 +403,10 @@ export const User: React.FC<any> = (props) => {
 		setAnchorElUserSearch(null);
 	};
 
-	const handleManagePermission = (e:any, user:any) => {
-        setOpenManageUserPermDrawer(!openManageUserPermDrawer);
-        setSelectedUser(user);
-    }
+	const handleManagePermission = (e: any, user: any) => {
+		setOpenManageUserPermDrawer(!openManageUserPermDrawer);
+		setSelectedUser(user);
+	};
 
 	/***** ========== Search List User Popover End =========== *****/
 	return (
@@ -526,9 +523,7 @@ export const User: React.FC<any> = (props) => {
 						</Box>
 					</Box>
 				</Box>
-				{checkedUser && checkedUser.length > 0 && (
-					<BulkUserEdit {...props} checkedUser={checkedUser} resetListing={resetListing} />
-				)}
+				{checkedUser && checkedUser.length > 0 && <BulkUserEdit {...props} checkedUser={checkedUser} />}
 			</Box>
 			{props.listUsersResult.records && props.listUsersResult.records.length > 0 && (
 				<Box className='user-listing-head'>
@@ -737,10 +732,16 @@ export const User: React.FC<any> = (props) => {
 												anchorEl={anchorEl}
 												handleClose={handleClose}
 												includeKebabMenu={true}
+												menuClicked={popperMenuClicked}
 												{...props}
 												children={
 													<>
-														<ListItem onClick={(e) => handleManagePermission(e, user)}>
+														<ListItem
+															onClick={(e) => {
+																handleManagePermission(e, user);
+																setPopperMenuClicked(!popperMenuClicked);
+															}}
+														>
 															<ListItemAvatar>
 																<EditUserIcon />
 															</ListItemAvatar>

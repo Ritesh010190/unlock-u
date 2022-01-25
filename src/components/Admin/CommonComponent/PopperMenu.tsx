@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Paper, Popper, Grow, ClickAwayListener, List, Box } from '@material-ui/core';
 import { OKRButton } from '../../Common/OKRButton';
 import { KababIcon } from '../svg/CommonSvgIcon';
@@ -27,6 +27,12 @@ export const PopperMenu: React.FC<any> = (props) => {
 		setAnchorKebabEl(null);
 		setOpenKebabMenu(false);
 	};
+
+	useEffect(() => {
+		if (props.menuClicked) {
+			handleKebabMenuClose();
+		}
+	}, [props.menuClicked]);
 
 	return (
 		<>

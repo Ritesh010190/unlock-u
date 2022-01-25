@@ -4,20 +4,28 @@ import { useTranslation } from 'react-i18next';
 import { MainDrawer } from '../CommonComponent/MainDrawer';
 import { ManageUserPermissionForm } from './ManageUserPermissionForm';
 import { useSnackbar } from 'notistack';
-import { getUserDetails } from '../../../config/utils';
+import _ from 'lodash';
+import { DialogComponent } from '../CommonComponent/DialogComponent';
 
 export const ManageUserPermission: React.FC<any> = (props) => {
-	const { openManageUserPermDrawer, setOpenManageUserPermDrawer, selectedUser, getActiveRoles, rolesDataResult, getUserPermissionsStatus, userPermissions } = props;
+	const {
+		openManageUserPermDrawer,
+		setOpenManageUserPermDrawer,
+		selectedUser,
+		getActiveRoles,
+		rolesDataResult,
+		getUserPermissionsStatus,
+		userPermissions,
+	} = props;
 	const { t } = useTranslation();
-	const [loader, setLoader] = useState(false);
-	const [isFormEdited, setIsFormEdited] = useState(false);
+	const [loader, setLoader] = useState<boolean>(false);
+	const [isFormEdited, setIsFormEdited] = useState<boolean>(false);
+	const [showAlertDialog, setShowAlertDialog] = useState<boolean>(false);
 	const [permissionsTree, setPermissionsTree] = useState<any>([]);
 	const [selectedRole, setSelectedRole] = useState<any>([]);
 	const [permissionsCopy, setPermissionsCopy] = useState<any>([]);
 	const [rolesOptions, setRolesOptions] = useState<any>([]);
 	const { enqueueSnackbar } = useSnackbar();
-
-	let userDetail = getUserDetails();
 
 	useEffect(() => {
 		if (getUserPermissionsStatus !== 'success') {
@@ -25,7 +33,7 @@ export const ManageUserPermission: React.FC<any> = (props) => {
 		} else {
 			setLoader(false);
 		}
-	}, [getUserPermissionsStatus])
+	}, [getUserPermissionsStatus]);
 
 	useEffect(() => {
 		if (!rolesDataResult.length) {
@@ -71,40 +79,58 @@ export const ManageUserPermission: React.FC<any> = (props) => {
 				return {
 					...items,
 					isActive: true,
-					isIndividual: findCustomPermissions > 0 ? true : false
-				}
+					isIndividual: findCustomPermissions > 0 ? true : false,
+				};
 			} else if (findLength < 1) {
 				return {
 					...items,
 					isActive: false,
 					isIndividual: findCustomPermissions > 0 ? true : false,
-				}
+				};
 			} else {
 				return {
 					...items,
 					isActive: null,
 					isIndividual: findCustomPermissions > 0 ? true : false,
-				}
+				};
 			}
 		});
 		return permissions;
-	}
+	};
+
+	const getAllPermissionsStatus = () => {
+		let permissionsData = [...permissionsTree];
+		let newPermission = permissionsData.map((item: any) => {
+			let allPer = item.permissions.map((per: any) => {
+				return {
+					permissionId: per.permissionId,
+					isActive: per.isActive,
+				};
+			});
+			return allPer;
+		});
+
+		let newPermissionObj = _.flatMap(newPermission);
+		return newPermissionObj;
+	};
 
 	const handleSavePermission = async () => {
 		let savePermissionObj = {
-			employeeId: userDetail.employeeId,
-			permissionRequest: []
-		}
-		const response = await props.saveEmployeePermissions(permissionsTree);
+			employeeId: selectedUser.employeeId,
+			permissionRequest: getAllPermissionsStatus(),
+		};
+		setLoader(true);
+		const response = await props.saveEmployeePermissions(savePermissionObj);
 		if (response && response.data && response.data.status === 200) {
 			enqueueSnackbar(t('userPermissionSuccessMsg'), { variant: 'success', autoHideDuration: 3000 });
+			setOpenManageUserPermDrawer(!openManageUserPermDrawer);
 		} else {
 			const responseAPI = response.data.messageList;
 			const keys = Object.keys(responseAPI);
 			const messages = keys.map((item) => responseAPI[item]);
 			enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 3000 });
 		}
-	}
+	};
 
 	const handleChangePermissions = (event: any, moduleIndex: number, permissionIndex: number) => {
 		const { checked } = event?.target;
@@ -114,26 +140,27 @@ export const ManageUserPermission: React.FC<any> = (props) => {
 		let updatedTree = maintainPermissionTree(permissionItems);
 		setPermissionsTree(updatedTree);
 		setIsFormEdited(true);
-	}
+	};
 
 	const handleChangeModule = (e: any, moduleIndex: number) => {
-		e.preventDefault();
-		e.stopPropagation();
 		const { checked } = e.target;
 		let permissionItems = [...permissionsTree];
-		permissionItems[moduleIndex].permissions.forEach((permissions:any) => {
-			if(permissions.isEditable){
+		permissionItems[moduleIndex].permissions.forEach((permissions: any) => {
+			if (permissions.isEditable) {
 				permissions.isActive = checked;
 			}
 		});
-		setIsFormEdited(true);
 		let updatedTree = maintainPermissionTree(permissionItems);
 		setPermissionsTree(updatedTree);
-	}
+		setIsFormEdited(true);
+	};
 
-	const handleModuleReset = (moduleId?: Number) => {
+	/** Handle single module */
+	const handleModuleReset = (e: any, moduleId?: Number) => {
 		let userPermissionsclone = JSON.parse(JSON.stringify(permissionsCopy));
-		let updateModule = userPermissionsclone.map((item: any) => {
+		let permissionItems = [...permissionsTree];
+		let findIndex = 0;
+		let updateModule = userPermissionsclone.map((item: any, index: number) => {
 			if (moduleId) {
 				if (item.moduleId === moduleId) {
 					item.permissions.map((permission: any) => {
@@ -143,6 +170,7 @@ export const ManageUserPermission: React.FC<any> = (props) => {
 							permission.isActive = permission.isActive;
 						}
 					});
+					findIndex = index;
 				}
 				return item;
 			} else {
@@ -156,14 +184,23 @@ export const ManageUserPermission: React.FC<any> = (props) => {
 				return item;
 			}
 		});
-
-		let updatedData = maintainPermissionTree(updateModule);
-		setPermissionsTree(updatedData);
-	}
+		setIsFormEdited(true);
+		if (moduleId) {
+			permissionItems[findIndex] = updateModule[findIndex];
+			let updatedData = maintainPermissionTree(permissionItems);
+			setPermissionsTree(updatedData);
+		} else {
+			let updatedData = maintainPermissionTree(updateModule);
+			setPermissionsTree(updatedData);
+		}
+	};
 
 	const handleDrawerClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
-		if (type === 'cancel' || type === 'close' || !isFormEdited) {
+		if ((type === 'cancel' || type === 'close') && !isFormEdited) {
 			setOpenManageUserPermDrawer(!openManageUserPermDrawer);
+			return;
+		} else if (isFormEdited && type !== 'save') {
+			setShowAlertDialog((prev) => !prev);
 			return;
 		}
 
@@ -174,11 +211,22 @@ export const ManageUserPermission: React.FC<any> = (props) => {
 
 	/**
 	 * Handle role drop down menu change
-	 * @param value 
+	 * @param value
 	 */
 	const handleRoleChangeDropDown = (value: any) => {
 		setSelectedRole(value);
-	}
+		console.log(value);
+		setIsFormEdited(true);
+	};
+
+	const handleDialogCancelClick = (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 1) {
+			setOpenManageUserPermDrawer(!openManageUserPermDrawer);
+		} else {
+			setShowAlertDialog((prev) => !prev);
+		}
+	};
 
 	return (
 		<Fragment>
@@ -206,6 +254,13 @@ export const ManageUserPermission: React.FC<any> = (props) => {
 				handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
 				handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
 				handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
+			/>
+
+			<DialogComponent
+				module='information'
+				message={t('unSavedItemAlert')}
+				modalOpen={showAlertDialog}
+				handleCloseModal={handleDialogCancelClick}
 			/>
 		</Fragment>
 	);
