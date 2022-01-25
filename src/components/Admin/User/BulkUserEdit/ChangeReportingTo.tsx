@@ -65,7 +65,6 @@ export const ChangeReportingTo: React.FC<any> = (props) => {
 								<RoleIcon />
 								<Typography>{t('reportingToLabel')}</Typography>
 							</Box>
-							{console.log(selectedReportingTo)}
 							<MultiSelect
 								key={'reportingTo'}
 								selectedOptions={selectedReportingTo[0].employeeId ? selectedReportingTo : ''}
