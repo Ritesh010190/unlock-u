@@ -1,5 +1,17 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { Box, Tabs, Tab, Collapse, List, Checkbox, Typography, Link, ListItem, Avatar } from '@material-ui/core';
+import {
+	Box,
+	Tabs,
+	Tab,
+	Collapse,
+	List,
+	Checkbox,
+	Typography,
+	Link,
+	ListItem,
+	Avatar,
+	Button,
+} from '@material-ui/core';
 import { CheckedIcon, UnCheckedIcon } from '../svg/formElementIcons';
 import { useTranslation } from 'react-i18next';
 import { ResetIcon, RightArrowIcon } from '../svg/CommonSvgIcon';
@@ -8,38 +20,32 @@ import { MultiSelect } from '../CommonComponent/MultiSelect';
 import { NoSearchRecord } from '../CommonComponent/NoSearchRecord';
 import { USER_ROLE_ID } from '../../../config/users';
 import '../styles/manageUserPermissionDrawer.scss';
+import { getUserName } from '../../../config/utils';
 
 export const ManageUserPermissionForm: React.FC<any> = (props) => {
-	const { rolesDataResult, getActiveRoles } = props;
-	const [selectedRole, setSelectedRole] = useState(0);
-	const [rolesOptions, setRolesOptions] = useState<any>([]);
+	const {
+		selectedRole,
+		selectedUser,
+		handleChangePermissions,
+		handleModuleReset,
+		handleChangeModule,
+		permissionsTree,
+		rolesOptions,
+		handleRoleChangeDropDown,
+	} = props;
+
 	const { t } = useTranslation();
 	const [open, setOpen] = useState(false);
-	useEffect(() => {
-		if (!rolesDataResult || rolesDataResult.length === 0) {
-			getActiveRoles();
-		} else {
-			let defaultRole: any = [];
-			let rolesOptionsList = rolesDataResult.map((rolesData: any) => {
-				if (rolesData.roleId === USER_ROLE_ID) {
-					defaultRole.push({
-						...rolesData,
-						label: rolesData.roleName,
-						value: rolesData.roleId,
-					});
-				}
-				return {
-					...rolesData,
-					label: rolesData.roleName,
-					value: rolesData.roleId,
-				};
-			});
-			setRolesOptions(rolesOptionsList);
-		}
-	}, [rolesDataResult]);
-	const handleManagePermission = () => {
+
+	const handleManagePermission = (e: any) => {
 		setOpen((prev) => !prev);
 	};
+
+	const stopBubbling = (e: any) => {
+		e.preventDefault();
+		e.stopPropagation();
+	};
+
 	return (
 		<Fragment>
 			<Tabs className='admin-tabs drawer-tabs' value={0} aria-label='Admin Tabs'>
@@ -49,28 +55,38 @@ export const ManageUserPermissionForm: React.FC<any> = (props) => {
 			<Box className='drawer-tabs-panel'>
 				<Box className='mng-perm-top'>
 					<Box className='user-detail'>
-						<Avatar className='user-avatar' key={`user-icon-`}>
-							{'GM'}
+						<Avatar
+							className='user-avatar'
+							key={`user-icon-${selectedUser.employeeId}`}
+							src={selectedUser.imagePath || ''}
+						>
+							{getUserName({
+								firstName: selectedUser.firstName || '',
+								lastName: selectedUser.lastName || '',
+								fullName: `${selectedUser.firstName} ${selectedUser.lastName}`,
+							})}
 						</Avatar>
 						<Box className='user-info'>
-							<Typography variant='h4'>Isaac Oluwatemilorun</Typography>
-							<Typography variant='subtitle2'>Nursing Assistant</Typography>
+							<Typography variant='h4'>
+								{selectedUser.firstName} {selectedUser.lastName}
+							</Typography>
+							<Typography variant='subtitle2'>{selectedUser.designation}</Typography>
 						</Box>
 					</Box>
 					<Box className='user-role-detail'>
 						<Box className='user-role-dropdown'>
 							<MultiSelect
-								key={'rolesIdDropdown'}
+								key={'selectedRole.roleId'}
 								selectedOptions={selectedRole}
 								onSelectOption={(value: any) => {
-									setSelectedRole(value);
+									handleRoleChangeDropDown(value);
 								}}
-								optionsList={rolesOptions}
 								customFilter={(option: any, searchText: any) => {
 									if (option.label.toLowerCase().includes(searchText.toLowerCase())) {
 										return true;
 									}
 								}}
+								optionsList={rolesOptions}
 								placeHolder={t('assignRoleLabel')}
 								noOptionsMessage={<NoSearchRecord />}
 								fetchAsyncData={false}
@@ -85,10 +101,7 @@ export const ManageUserPermissionForm: React.FC<any> = (props) => {
 							/>
 						</Box>
 						<Box className='role-description'>
-							<Typography>
-								The CEO role has the same permission level as the User role & can access and manage limited set of
-								permission in admin.
-							</Typography>
+							<Box dangerouslySetInnerHTML={{ __html: selectedRole[0]?.roleDescription }}></Box>
 						</Box>
 					</Box>
 				</Box>
@@ -96,129 +109,68 @@ export const ManageUserPermissionForm: React.FC<any> = (props) => {
 					<Box className='user-permissions-list'>
 						<Box className='user-permissions-head'>
 							<Typography variant='h5'>{t('userPermissionsLabel')}</Typography>
-							<Link>
+							<Link onClick={() => handleModuleReset()}>
 								<ResetIcon />
 								{t('resetAllLabel')}
 							</Link>
 						</Box>
 						<Box className='permission-collapsible'>
-							<Box className={`permission-collapsible-body ${open ? 'expand-row' : ''}`}>
-								<Box className='permission-collapsible-head' onClick={handleManagePermission}>
-									<Box className='permission-collapsible-head-content'>
-										<Box className='rotating-arrow'>
-											<RightArrowIcon />
+							{permissionsTree &&
+								permissionsTree.length > 0 &&
+								permissionsTree.map((role: any, roleIndex: number) => (
+									<Box key={roleIndex} className={`permission-collapsible-body ${open ? 'expand-row' : ''}`}>
+										<Box className='permission-collapsible-head'>
+											<Box className='permission-collapsible-head-content'>
+												<Box className='rotating-arrow' onClick={handleManagePermission}>
+													<RightArrowIcon />
+												</Box>
+												<Checkbox
+													key={role.moduleId}
+													checkedIcon={<CheckedIcon />}
+													aria-label='Permission Checkbox'
+													indeterminate={role.isActive === null}
+													indeterminateIcon={<UnCheckedIcon />}
+													checked={role.isActive}
+													onChange={(e) => handleChangeModule(e, roleIndex)}
+												/>
+												<Box>
+													<Typography variant='body1'>
+														{role.moduleName} {role.isIndividual && '*'}
+													</Typography>
+													<Typography className='subtitle3'>{role.description}</Typography>
+												</Box>
+											</Box>
+											<Box onClick={(e) => stopBubbling(e)}>
+												{role.isIndividual && (
+													<OKRButton
+														className='reset-btn'
+														handleClick={(e) => handleModuleReset(e, role.moduleId)}
+														icon={<ResetIcon />}
+													/>
+												)}
+											</Box>
 										</Box>
-										<Checkbox checkedIcon={<CheckedIcon />} icon={<UnCheckedIcon />} />
-										<Box>
-											<Typography variant='body1'>General</Typography>
-											<Typography className='subtitle3'>General description here</Typography>
-										</Box>
+										<Collapse className='permission-collapsible-content' in={open} timeout='auto' unmountOnExit>
+											<List>
+												{role.permissions.length > 0 &&
+													role.permissions.map((permission: any, permissionIndex: number) => (
+														<ListItem>
+															<Checkbox
+																key={permission.permissionId}
+																checkedIcon={<CheckedIcon />}
+																// icon={<UnCheckedIcon />}
+																aria-label='Permission Checkbox'
+																checked={permission.isActive}
+																disabled={!permission.isEditable}
+																onChange={(e) => handleChangePermissions(e, roleIndex, permissionIndex)}
+															/>
+															<Typography>{permission.permissionName}</Typography>
+														</ListItem>
+													))}
+											</List>
+										</Collapse>
 									</Box>
-									<OKRButton className='reset-btn' icon={<ResetIcon />} />
-								</Box>
-								<Collapse className='permission-collapsible-content' in={open} timeout='auto' unmountOnExit>
-									<List>
-										<ListItem>
-											<Checkbox checkedIcon={<CheckedIcon />} icon={<UnCheckedIcon />} />
-											<Typography> View Organization Management page</Typography>
-										</ListItem>
-										<ListItem>
-											<Checkbox checkedIcon={<CheckedIcon />} icon={<UnCheckedIcon />} />
-											<Typography> View Organization Management page</Typography>
-										</ListItem>
-										<ListItem>
-											<Checkbox checkedIcon={<CheckedIcon />} icon={<UnCheckedIcon />} />
-											<Typography> View Organization Management page</Typography>
-										</ListItem>
-										<ListItem>
-											<Checkbox checkedIcon={<CheckedIcon />} icon={<UnCheckedIcon />} />
-											<Typography> View Organization Management page</Typography>
-										</ListItem>
-										<ListItem>
-											<Checkbox checkedIcon={<CheckedIcon />} icon={<UnCheckedIcon />} />
-											<Typography> View Organization Management page</Typography>
-										</ListItem>
-									</List>
-								</Collapse>
-							</Box>
-							<Box className={`permission-collapsible-body ${open ? 'expand-row' : ''}`}>
-								<Box className='permission-collapsible-head' onClick={handleManagePermission}>
-									<Box className='permission-collapsible-head-content'>
-										<Box className='rotating-arrow'>
-											<RightArrowIcon />
-										</Box>
-										<Checkbox checkedIcon={<CheckedIcon />} icon={<UnCheckedIcon />} />
-										<Box>
-											<Typography variant='body1'>General</Typography>
-											<Typography className='subtitle3'>General description here</Typography>
-										</Box>
-									</Box>
-									<OKRButton className='reset-btn' icon={<ResetIcon />} />
-								</Box>
-								<Collapse className='permission-collapsible-content' in={open} timeout='auto' unmountOnExit>
-									<List>
-										<ListItem>
-											<Checkbox checkedIcon={<CheckedIcon />} icon={<UnCheckedIcon />} />
-											<Typography> View Organization Management page</Typography>
-										</ListItem>
-										<ListItem>
-											<Checkbox checkedIcon={<CheckedIcon />} icon={<UnCheckedIcon />} />
-											<Typography> View Organization Management page</Typography>
-										</ListItem>
-										<ListItem>
-											<Checkbox checkedIcon={<CheckedIcon />} icon={<UnCheckedIcon />} />
-											<Typography> View Organization Management page</Typography>
-										</ListItem>
-										<ListItem>
-											<Checkbox checkedIcon={<CheckedIcon />} icon={<UnCheckedIcon />} />
-											<Typography> View Organization Management page</Typography>
-										</ListItem>
-										<ListItem>
-											<Checkbox checkedIcon={<CheckedIcon />} icon={<UnCheckedIcon />} />
-											<Typography> View Organization Management page</Typography>
-										</ListItem>
-									</List>
-								</Collapse>
-							</Box>
-							<Box className={`permission-collapsible-body ${open ? 'expand-row' : ''}`}>
-								<Box className='permission-collapsible-head' onClick={handleManagePermission}>
-									<Box className='permission-collapsible-head-content'>
-										<Box className='rotating-arrow'>
-											<RightArrowIcon />
-										</Box>
-										<Checkbox checkedIcon={<CheckedIcon />} icon={<UnCheckedIcon />} />
-										<Box>
-											<Typography variant='body1'>General</Typography>
-											<Typography className='subtitle3'>General description here</Typography>
-										</Box>
-									</Box>
-									<OKRButton className='reset-btn' icon={<ResetIcon />} />
-								</Box>
-								<Collapse className='permission-collapsible-content' in={open} timeout='auto' unmountOnExit>
-									<List>
-										<ListItem>
-											<Checkbox checkedIcon={<CheckedIcon />} icon={<UnCheckedIcon />} />
-											<Typography> View Organization Management page</Typography>
-										</ListItem>
-										<ListItem>
-											<Checkbox checkedIcon={<CheckedIcon />} icon={<UnCheckedIcon />} />
-											<Typography> View Organization Management page</Typography>
-										</ListItem>
-										<ListItem>
-											<Checkbox checkedIcon={<CheckedIcon />} icon={<UnCheckedIcon />} />
-											<Typography> View Organization Management page</Typography>
-										</ListItem>
-										<ListItem>
-											<Checkbox checkedIcon={<CheckedIcon />} icon={<UnCheckedIcon />} />
-											<Typography> View Organization Management page</Typography>
-										</ListItem>
-										<ListItem>
-											<Checkbox checkedIcon={<CheckedIcon />} icon={<UnCheckedIcon />} />
-											<Typography> View Organization Management page</Typography>
-										</ListItem>
-									</List>
-								</Collapse>
-							</Box>
+								))}
 						</Box>
 					</Box>
 				</Box>
