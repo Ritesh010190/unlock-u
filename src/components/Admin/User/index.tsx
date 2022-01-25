@@ -69,6 +69,7 @@ export const User: React.FC<any> = (props) => {
 	const loginUser = getUserDetails();
 
 	const initialUserDetail = { employeeId: 0, currentCycleYear: 0, currentCycleId: 0 };
+	const [totalUser, setTotalUser] = useState(0);
 	const [isApiCalled, setIsApiCalled] = useState(false);
 	const [userList, setUserList] = useState([]);
 	const [checkedUser, setCheckedUser] = useState<any>([]);
@@ -84,6 +85,7 @@ export const User: React.FC<any> = (props) => {
 	const [open, setOpen] = useState<any>({});
 	const [selectedTeams, setSelectedTeams] = useState<any>([]);
 	const [openManageUserPermDrawer, setOpenManageUserPermDrawer] = useState<boolean>(false);
+	const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
 
 	const handleClose = () => {
 		setAnchorEl(null);
@@ -107,15 +109,12 @@ export const User: React.FC<any> = (props) => {
 		if (props.listUsersSuccess && tabSelected === 0) {
 			setUserList(props.listUsersResult.records);
 			setIsApiCalled(false);
+			setTotalUser(props.listUsersResult.pagingInfo && props.listUsersResult.pagingInfo.totalRecords);
 		}
 	}, [props.listUsersSuccess]);
 
 	useEffect(() => {
-		if (
-			tabSelected === 0 &&
-			!props.listUsersPending &&
-			(!props.listUsersResult || props.listUsersResult.length === 0)
-		) {
+		if (tabSelected === 0 && (!props.listUsersResult || props.listUsersResult.length === 0)) {
 			resetListing();
 		}
 	}, [props.listUsersResult]);
@@ -404,6 +403,12 @@ export const User: React.FC<any> = (props) => {
 		setOpenUserSearch(false);
 		setAnchorElUserSearch(null);
 	};
+
+	const handleManagePermission = (e: any, user: any) => {
+		setOpenManageUserPermDrawer(!openManageUserPermDrawer);
+		setSelectedUser(user);
+	};
+
 	/***** ========== Search List User Popover End =========== *****/
 	return (
 		<Box className='admin-tabpanel-inner'>
@@ -440,6 +445,19 @@ export const User: React.FC<any> = (props) => {
 					)}
 				</Box>
 				<Box className='admin-tabpanel-head-right'>
+					{totalUser ? (
+						<TablePagination
+							component='div'
+							className='user-list-pagination'
+							count={totalUser}
+							page={pageIndex > 1 ? pageIndex - 1 : 0}
+							onChangePage={handleChangePage}
+							rowsPerPage={pageSize}
+							onChangeRowsPerPage={handleChangeRowsPerPage}
+						/>
+					) : (
+						<></>
+					)}
 					<Box className='user-search'>
 						<TextField
 							className='search-text-field'
@@ -694,9 +712,12 @@ export const User: React.FC<any> = (props) => {
 										<Box className='user-actions'>
 											{user && user.lockStatus === -1 && (
 												//lockStatus = -1 - for first 15 day of quatrer start - We are using lock gray ICON with confirmation msg
-												<Tooltip title={getTranslationText('userAlreadyUnlocked')} arrow>
-													<OKRButton className='unlock-purple-btn' icon={<UnLockIcon />} />
-												</Tooltip>
+
+												<OKRButton
+													title={getTranslationText('userAlreadyUnlocked')}
+													className='unlock-purple-btn'
+													icon={<UnLockIcon />}
+												/>
 											)}
 											{user && user.lockStatus === 0 && (
 												//lockStatus = 0 (default) - action btn manual unlock - We are using lock gray ICON
@@ -706,35 +727,46 @@ export const User: React.FC<any> = (props) => {
 											)}
 											{user && user.lockStatus === 1 && (
 												//lockStatus = 1 - action btn approve users unlock request - We are using lock purple ICON
-												<Tooltip title={getTranslationText('userUnclokedLabel')} arrow>
-													<OKRButton handleClick={(e) => handleMenuClick(e, 'unlockOkr', user)} icon={<LockIcon />} />
-												</Tooltip>
+
+												<OKRButton
+													title={getTranslationText('userUnclokedLabel')}
+													handleClick={(e) => handleMenuClick(e, 'unlockOkr', user)}
+													icon={<LockIcon />}
+												/>
 											)}
 											{user && user.lockStatus === 2 && (
 												//lockStatus = 2 - user request Approved or manually unlocked - We are using unlock purple ICON
-												<Tooltip title={getTranslationText('userAlreadyUnlocked')} arrow>
-													<OKRButton className='unlock-purple-btn' icon={<UnLockIcon />} />
-												</Tooltip>
+
+												<OKRButton
+													title={getTranslationText('userAlreadyUnlocked')}
+													className='unlock-purple-btn'
+													icon={<UnLockIcon />}
+												/>
 											)}
 
-											{/* Not in scope 2.9.12 */}
-											{/* {checkPermission(getPermissionResult.employeePermissions, editUsers) && (
+											{checkPermission(getPermissionResult.employeePermissions, editUsers) && (
 												<OKRButton
 													className='user-edit-icon'
 													handleClick={(e) => handleMenuClick(e, 'editUser', user)}
 													icon={<EditIcon />}
+													title={t('editUserDetailsText')}
 												/>
-											)} */}
+											)}
 											<PopperMenu
 												className={'user-menu-btn'}
 												anchorEl={anchorEl}
-												open={open[`user${user.employeeId}`]}
 												handleClose={handleClose}
 												includeKebabMenu={true}
+												menuClicked={popperMenuClicked}
 												{...props}
 												children={
 													<>
-														<ListItem onClick={(e) => setOpenManageUserPermDrawer(true)}>
+														<ListItem
+															onClick={(e) => {
+																handleManagePermission(e, user);
+																setPopperMenuClicked(!popperMenuClicked);
+															}}
+														>
 															<ListItemAvatar>
 																<EditUserIcon />
 															</ListItemAvatar>
@@ -814,20 +846,6 @@ export const User: React.FC<any> = (props) => {
 								</List>
 							</Box>
 						))}
-
-					{props.listUsersSuccess && (
-						<Box className='user-list-details'>
-							<TablePagination
-								component='div'
-								className='user-list-pagination'
-								count={props.listUsersResult.pagingInfo && props.listUsersResult.pagingInfo.totalRecords}
-								page={pageIndex > 1 ? pageIndex - 1 : 0}
-								onChangePage={handleChangePage}
-								rowsPerPage={pageSize}
-								onChangeRowsPerPage={handleChangeRowsPerPage}
-							/>
-						</Box>
-					)}
 				</Box>
 			) : (
 				props.listUsersSuccess && <NoAdminRecords addUserClick={addUserClick} {...props} />
@@ -857,6 +875,7 @@ export const User: React.FC<any> = (props) => {
 			{openManageUserPermDrawer && (
 				<ManageUserPermission
 					{...props}
+					selectedUser={selectedUser}
 					openManageUserPermDrawer={openManageUserPermDrawer}
 					setOpenManageUserPermDrawer={setOpenManageUserPermDrawer}
 				/>

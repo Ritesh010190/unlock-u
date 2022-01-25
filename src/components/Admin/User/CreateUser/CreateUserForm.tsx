@@ -56,7 +56,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 		}
 	}, [licenseDetails, licenseDetailsStatus]);
 	useEffect(() => {
-		if (!rolesDataResult || rolesDataResult.length === 0) {
+		if (rolesDataResult.length === 0) {
 			getActiveRoles();
 		} else {
 			let defaultRole: any = [];
@@ -79,7 +79,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 			}
 			setRolesOptions(rolesOptionsList);
 		}
-	}, [rolesDataResult]);
+	}, []);
 
 	useEffect(() => {
 		if (!listOrgResult || listOrgResult.length === 0) {

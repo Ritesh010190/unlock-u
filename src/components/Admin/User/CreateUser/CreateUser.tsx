@@ -129,7 +129,7 @@ export const CreateUser: React.FC<any> = (props) => {
 			<MainDrawer
 				open={openCreateUserDrawer}
 				transitionDuration={{ enter: 500, exit: 1000 }}
-				headerTitle={t('addUserLabel')}
+				headerTitle={t('addUserTabLabelText')}
 				children={
 					<Box className='drawer-inner-content'>
 						<CreateUserDrawerForm

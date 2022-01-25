@@ -132,6 +132,11 @@
 			padding: 0.6875em 0.75em;
 			cursor: pointer;
 			@include transition(0.3s);
+			.user-info {
+				.MuiTypography-h4 {
+					word-break: break-all;
+				}
+			}
 			.MuiList-root {
 				@include flex;
 				align-items: flex-start;
@@ -148,9 +153,8 @@
 						width: 50%;
 
 						.MuiTypography-h4 {
-							padding-right: 1em;
-							white-space: normal;
-							word-break: break-all;
+							padding-right: 1px;
+							white-space: nowrap;
 						}
 					}
 					.MuiAvatar-root {
@@ -198,6 +202,7 @@
 				.MuiListItem-gutters {
 					&.user-col1 {
 						width: 40%;
+						min-width: 40%;
 						padding-left: 0;
 						&::before {
 							display: none;
@@ -205,12 +210,14 @@
 					}
 					&.user-col2 {
 						width: 40%;
+						min-width: 40%;
 					}
 					&.user-col3 {
 						width: 20%;
 					}
 					&.user-col4 {
 						width: 10px;
+						min-width: 10px;
 						&::before {
 							display: none;
 						}
@@ -224,16 +231,24 @@
 					.MuiListItem-gutters {
 						&.user-col1 {
 							width: 40%;
+							min-width: 40%;
 						}
 						&.user-col2 {
 							width: 40%;
+							min-width: 40%;
 						}
 						&.user-col3 {
 							width: 20%;
 						}
 						&.user-col4 {
 							width: 10px;
+							min-width: 10px;
 						}
+					}
+				}
+				.chip-group {
+					.MuiChip-label {
+						max-width: 90px;
 					}
 				}
 			}
