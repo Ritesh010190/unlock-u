@@ -7,7 +7,7 @@ import { OKRButton } from '../../Common/OKRButton';
 import { editExistingRole } from '../AdminConstant';
 import { NoRecord } from '../CommonComponent/NoRecord';
 import '../styles/manageUserDrawer.scss';
-import { AddIconSvg, CrossIcon, SortingIcon, SearchIcon } from './../svg/CommonSvgIcon';
+import { AddIconSvg, CrossIcon, SortingIcon, SearchIcon, StarIcon } from './../svg/CommonSvgIcon';
 
 export const ManageUserDrawerForm: React.FC<any> = (props) => {
 	const {
@@ -118,11 +118,27 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 														</Box>
 													</ListItem>
 													<ListItem className='user-col2'>
-														<Typography variant='h4'>{item?.emailId}</Typography>
+														{item?.emailId && item?.emailId.length > 32 ? (
+															<Tooltip arrow title={item?.emailId} aria-label='Email'>
+																<Typography variant='h4'>{item?.emailId.substring(0, 32)}...</Typography>
+															</Tooltip>
+														) : (
+															<Typography variant='h4'>{item?.emailId}</Typography>
+														)}
 													</ListItem>
 													<ListItem className='user-col3'>
 														<Box className='chip-group'>
-															<Chip className='chip' label={item?.roleName} />
+															<Chip
+																className='chip' // add class when star there 'chip-star'
+																label={
+																	<>
+																		{roleData?.roleName} {/* <sup>
+																			<StarIcon />
+																		</sup> */}
+																	</>
+																}
+																component='h2'
+															/>
 														</Box>
 													</ListItem>
 													<ListItem className='user-col4'>

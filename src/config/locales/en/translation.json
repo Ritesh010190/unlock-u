@@ -907,7 +907,7 @@
 	"getStartedLabel": "Get Started",
 	"orLabel": "OR",
 	"addUserTabLabelText": "Add User",
-	"addBulkUserLabel": "Add Bulk users",
+	"addBulkUserLabel": "Upload Bulk Users",
 	"emailAddressLabel": "Email Address",
 	"emailAddressPlaceholder": "example@domainname.com",
 	"userEmployeeIDPlaceholder": "xxxxx (Optional)",
@@ -973,5 +973,6 @@
 	"bulkUploadDragText": "Drag & Drop template to Upload, or",
 	"bulkUploadHeading": "to <strong>include the users you would like to add</strong> then upload.",
 	"userPermissionsLabel": "User Permissions",
-	"resetAllLabel": "Reset All"
+	"resetAllLabel": "Reset All",
+	"editUserDetailsText":"Edit User Details"
 }
