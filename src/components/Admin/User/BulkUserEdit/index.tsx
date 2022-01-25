@@ -2,7 +2,7 @@ import { Box, List, ListItem, ListItemAvatar, ListItemText, Typography } from '@
 import React, { Fragment, useEffect, useState } from 'react';
 import { OKRButton } from '../../../Common/OKRButton';
 import { KababIcon, TickIcon, UnLockIcon } from '../../svg/CommonSvgIcon';
-import { RoleIcon } from '../../svg/formElementIcons';
+import { ReportingToIcon, RoleIcon } from '../../svg/formElementIcons';
 import { useTranslation } from 'react-i18next';
 import '../../styles/bulkUserEdit.scss';
 import { USER_ROLE_ID } from '../../../../config/users';
@@ -14,6 +14,7 @@ import { DeleteIcon } from '../../../../config/svg/CommonSvg';
 import { deleteUsers } from '../../AdminConstant';
 import { DialogComponent } from '../../CommonComponent/DialogComponent';
 import { ChangeBulkRole } from './ChangeBulkRole';
+import { ChangeReportingTo } from './ChangeReportingTo';
 
 export const BulkUserEdit: React.FC<any> = (props) => {
 	const { checkedUser, rolesDataResult, getActiveRoles, getPermissionResult, resetListing } = props;
@@ -21,8 +22,13 @@ export const BulkUserEdit: React.FC<any> = (props) => {
 	const [open, setOpen] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [openChangeRole, setOpenChangeRole] = useState<boolean>(false);
+	const [openChangeReportingTo, setOpenChangeReportingTo] = useState<boolean>(false);
 	const [rolesOptions, setRolesOptions] = useState<any>([]);
 	const [selectedRole, setSelectedRole] = useState([{ roleId: 0 }]);
+
+	const [reportingToOptions, setReportingToOptions] = useState<any>([]);
+	const [selectedReportingTo, setSelectedReportingTo] = useState([{ employeeId: 0 }]);
+
 	const [openDialog, setOpenDialog] = useState({ type: '', open: false, id: 0 });
 	const { enqueueSnackbar } = useSnackbar();
 
@@ -51,7 +57,7 @@ export const BulkUserEdit: React.FC<any> = (props) => {
 	};
 
 	useEffect(() => {
-		if (!rolesDataResult || rolesDataResult.length === 0) {
+		if (rolesDataResult.length === 0) {
 			getActiveRoles();
 		} else {
 			let defaultRole: any = [];
@@ -72,7 +78,7 @@ export const BulkUserEdit: React.FC<any> = (props) => {
 			setRolesOptions(rolesOptionsList);
 			setSelectedRole(defaultRole);
 		}
-	}, [rolesDataResult]);
+	}, []);
 
 	const handleUpdateRole = async (roleId: number) => {
 		const employeeIds = checkedUser.map((item: any) => {
@@ -119,6 +125,7 @@ export const BulkUserEdit: React.FC<any> = (props) => {
 		setOpenDialog({ type: '', open: false, id: 0 });
 		const response = await props.changeUsersReportingTo(checkedUser);
 		if (response.data.status === Enums.STATUS_SUCCESS) {
+			setOpenChangeReportingTo(false);
 			// Handle Success
 			handleAPImessages(response.data.messageList, 'success');
 			resetListing();
@@ -183,9 +190,27 @@ export const BulkUserEdit: React.FC<any> = (props) => {
 								<></>
 							)}
 						</ListItem>
-						{/* <ListItem>
-							<OKRButton icon={<ReportingToIcon />} title={t('changeReportingLabel')} className='action-btn'></OKRButton>
-						</ListItem> */}
+						<ListItem className={openChangeReportingTo ? 'active-whiteColor' : ''}>
+							<OKRButton
+								icon={<ReportingToIcon />}
+								title={t('changeReportingLabel')}
+								handleClick={() => setOpenChangeReportingTo(true)}
+								className='action-btn'
+							></OKRButton>
+							{openChangeReportingTo ? (
+								<ChangeReportingTo
+									{...props}
+									t={t}
+									selectedReportingTo={selectedReportingTo}
+									setSelectedReportingTo={setSelectedReportingTo}
+									reportingToOptions={reportingToOptions}
+									confirmUpdate={(value: any) => setOpenDialog({ type: 'changeRole', open: true, id: value })}
+									setOpenChangeReportingTo={setOpenChangeReportingTo}
+								/>
+							) : (
+								<></>
+							)}
+						</ListItem>
 						<ListItem>
 							<OKRButton
 								icon={<UnLockIcon />}
