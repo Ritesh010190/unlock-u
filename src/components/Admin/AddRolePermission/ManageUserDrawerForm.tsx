@@ -122,7 +122,7 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 													</ListItem>
 													<ListItem className='user-col3'>
 														<Box className='chip-group'>
-															<Chip className='chip' label={roleData?.roleName} />
+															<Chip className='chip' label={item?.roleName} />
 														</Box>
 													</ListItem>
 													<ListItem className='user-col4'>
