@@ -57,7 +57,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 	}, [licenseDetails, licenseDetailsStatus]);
 	useEffect(() => {
 		if (!rolesDataResult || rolesDataResult.length === 0) {
-			getActiveRoles();
+			//getActiveRoles();
 		} else {
 			let defaultRole: any = [];
 			let rolesOptionsList = rolesDataResult.map((rolesData: any) => {

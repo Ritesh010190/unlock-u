@@ -58,7 +58,7 @@ export const BulkUserEdit: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		if (!rolesDataResult || rolesDataResult.length === 0) {
-			getActiveRoles();
+			//getActiveRoles();
 		} else {
 			let defaultRole: any = [];
 			let rolesOptionsList = rolesDataResult.map((rolesData: any) => {
