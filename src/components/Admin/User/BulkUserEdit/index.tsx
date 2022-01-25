@@ -57,8 +57,8 @@ export const BulkUserEdit: React.FC<any> = (props) => {
 	};
 
 	useEffect(() => {
-		if (!rolesDataResult || rolesDataResult.length === 0) {
-			//getActiveRoles();
+		if (rolesDataResult.length === 0) {
+			getActiveRoles();
 		} else {
 			let defaultRole: any = [];
 			let rolesOptionsList = rolesDataResult.map((rolesData: any) => {
@@ -78,7 +78,7 @@ export const BulkUserEdit: React.FC<any> = (props) => {
 			setRolesOptions(rolesOptionsList);
 			setSelectedRole(defaultRole);
 		}
-	}, [rolesDataResult]);
+	}, []);
 
 	const handleUpdateRole = async (roleId: number) => {
 		const employeeIds = checkedUser.map((item: any) => {
