@@ -129,10 +129,10 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 													<ListItem className='user-col3'>
 														<Box className='chip-group'>
 															<Chip
-																className='chip' // add class when star tehre 'chip-star'
+																className='chip' // add class when star there 'chip-star'
 																label={
 																	<>
-																		{item?.roleName} {/* <sup>
+																		{roleData?.roleName} {/* <sup>
 																			<StarIcon />
 																		</sup> */}
 																	</>
