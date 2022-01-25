@@ -35,6 +35,7 @@ const INITIAL_STATE = {
 	rolesDataError: '',
 	userPermissions: [],
 	getUserPermissionsStatus: [],
+	getRolePermission: [],
 };
 
 export default function rolesReducer(state = INITIAL_STATE, action) {
@@ -290,6 +291,21 @@ export default function rolesReducer(state = INITIAL_STATE, action) {
 				...state,
 				userPermissions: [],
 				getUserPermissionsStatus: 'failed',
+			};
+		case actionTypes.GET_USER_PERMISSION_PENDING:
+			return {
+				...state,
+				getRolePermission: [],
+			};
+		case actionTypes.GET_USER_PERMISSION_SUCCESS:
+			return {
+				...state,
+				getRolePermission: action.payload.entityList,
+			};
+		case actionTypes.GET_USER_PERMISSION_FAILED:
+			return {
+				...state,
+				getRolePermission: [],
 			};
 		default:
 			return state;

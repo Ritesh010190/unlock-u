@@ -20,6 +20,7 @@ import {
 	ASSIGN_USER_TO_ROLE,
 	GET_EMPLOYEE_PERMISSION,
 	SAVE_EMPLOYEE_PERMISSIONS,
+	GET_ROLE_PERMISSION_BY_ROLE_ID,
 } from '../config/api-url';
 
 export const getRolesListApi = (data) => getRequest(`${LIST_ROLES}?${data}`, data);
@@ -43,3 +44,4 @@ export const getRolesListAPI = (data) => getRequest(`${ADD_ROLES_PERMISSION}`, d
 export const assignRoleAPI = (data) => postRequest(`${ASSIGN_USER_TO_ROLE}`, data);
 export const employeePermissionsAPI = (data) => postRequest(`${SAVE_EMPLOYEE_PERMISSIONS}`, data);
 export const getEmployeePermissionByIdAPI = (data) => getRequest(`${GET_EMPLOYEE_PERMISSION}/${data}`, data);
+export const getRolePermissionByRoleIdAPI = (data) => getRequest(`${GET_ROLE_PERMISSION_BY_ROLE_ID}/${data}`, data);

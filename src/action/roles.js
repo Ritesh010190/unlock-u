@@ -21,6 +21,7 @@ import {
 	assignRoleAPI,
 	getEmployeePermissionByIdAPI,
 	employeePermissionsAPI,
+	getRolePermissionByRoleIdAPI,
 } from '../services/RolesService';
 import { showLoader } from './common';
 
@@ -458,5 +459,37 @@ export const getEmployeePermissionsById = (data) => {
 export const saveEmployeePermissions = (data) => {
 	return () => {
 		return employeePermissionsAPI(data);
+	};
+};
+
+/**
+ * get role permission by Role Id
+ */
+ const getRolePermissionByRoleIdPending = () => ({
+	type: actionTypes.GET_ROLES_BY_ROLE_ID_PENDING,
+});
+const getRolePermissionByRoleIdCompleted = (payload) => ({
+	type: actionTypes.GET_ROLES_BY_ROLE_ID_SUCCESS,
+	payload,
+});
+const getRolePermissionByRoleIdFailed = (error) => ({
+	type: actionTypes.GET_ROLES_BY_ROLE_ID_FAILED,
+	error,
+});
+
+export const getRolePermissionByRoleId = (data) => {
+	return (dispatch) => {
+		dispatch(getRolePermissionByRoleIdPending());
+		return getRolePermissionByRoleIdAPI(data)
+			.then((response) => {
+				if (response.data.status === 200) {
+					dispatch(getRolePermissionByRoleIdCompleted(response.data));
+				} else {
+					dispatch(getRolePermissionByRoleIdFailed(response.data));
+				}
+			})
+			.catch((error) => {
+				dispatch(getRolePermissionByRoleIdFailed(error));
+			});
 	};
 };
