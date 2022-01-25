@@ -19,7 +19,6 @@ import { feedbackModule } from '../../Admin/AdminConstant';
 
 export const TeamsPopperMenu: React.FC<any> = (props) => {
 	const { t, currentUser, handleMenuAction, team, type, isTeamsDashboard, getPermissionResult } = props;
-	console.log('props', props);
 	const [openMenu, setOpenMenu] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const [feedback, setFeedback] = useState<any>({ type: 0, open: false });

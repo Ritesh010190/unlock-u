@@ -27,7 +27,6 @@ export const DialogComponent: React.FC<any> = (props: any) => {
 		subHeading,
 		dialogFor = '',
 	} = props;
-	console.log('dialogFor', dialogFor);
 	const [userInputValue, setInputValue] = React.useState<string>('');
 	const { t } = useTranslation();
 	const [errorMessage, setErrorMessage] = React.useState<any>('');

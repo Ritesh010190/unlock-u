@@ -95,6 +95,22 @@ export const BulkUserEdit: React.FC<any> = (props) => {
 		}
 	};
 
+	const handleUpdateReportingTo = async (employeeId: number) => {
+		const employeeIds = checkedUser.map((item: any) => {
+			return item.employeeId;
+		});
+		const data = { newReportingToId: employeeId, employeeIds: employeeIds };
+		const response = await props.changeUsersReportingTo(data);
+		if (response.data.status === Enums.STATUS_SUCCESS) {
+			setOpenChangeReportingTo(false);
+			// Handle Success
+			handleAPImessages(response.data.messageList, 'success');
+			resetListing();
+		} else if (response.data.status === Enums.STATUS_BAD_REQUEST) {
+			handleAPImessages(response.data.messageList, 'error');
+		}
+	};
+
 	const handleUnlockUser = async () => {
 		setOpenDialog({ type: '', open: false, id: 0 });
 		const response = await props.unlockUsers(checkedUser);
@@ -106,6 +122,7 @@ export const BulkUserEdit: React.FC<any> = (props) => {
 			handleAPImessages(response.data.messageList, 'error');
 		}
 	};
+
 	const handleDeleteUser = async () => {
 		setOpenDialog({ type: '', open: false, id: 0 });
 		const employeeIds = checkedUser.map((item: any) => {
@@ -121,22 +138,9 @@ export const BulkUserEdit: React.FC<any> = (props) => {
 		}
 	};
 
-	const handleUpdateReportingTo = async () => {
-		setOpenDialog({ type: '', open: false, id: 0 });
-		const response = await props.changeUsersReportingTo(checkedUser);
-		if (response.data.status === Enums.STATUS_SUCCESS) {
-			setOpenChangeReportingTo(false);
-			// Handle Success
-			handleAPImessages(response.data.messageList, 'success');
-			resetListing();
-		} else if (response.data.status === Enums.STATUS_BAD_REQUEST) {
-			handleAPImessages(response.data.messageList, 'error');
-		}
-	};
-
 	const handleBulkConfirmClick = () => {
 		if (openDialog.type === 'delete') {
-			//handleDeleteUser();
+			// handleDeleteUser();
 		} else if (openDialog.type === 'unlockUsers') {
 			handleUnlockUser();
 		}
@@ -145,6 +149,8 @@ export const BulkUserEdit: React.FC<any> = (props) => {
 	const handleDialogCancelClick = async (e: React.ChangeEvent<HTMLInputElement>, type: number) => {
 		if (type === 1 && openDialog.type === 'changeRole') {
 			handleUpdateRole(selectedRole[0].roleId);
+		} else if (type === 1 && openDialog.type === 'changeReportingTo') {
+			//handleUpdateReportingTo(selectedReportingTo[0].employeeId);
 		}
 		setOpenDialog({ type: '', open: false, id: 0 });
 	};
@@ -204,7 +210,8 @@ export const BulkUserEdit: React.FC<any> = (props) => {
 									selectedReportingTo={selectedReportingTo}
 									setSelectedReportingTo={setSelectedReportingTo}
 									reportingToOptions={reportingToOptions}
-									confirmUpdate={(value: any) => setOpenDialog({ type: 'changeRole', open: true, id: value })}
+									setReportingToOptions={setReportingToOptions}
+									confirmUpdate={(value: any) => setOpenDialog({ type: 'changeReportingTo', open: true, id: value })}
 									setOpenChangeReportingTo={setOpenChangeReportingTo}
 								/>
 							) : (
@@ -258,8 +265,16 @@ export const BulkUserEdit: React.FC<any> = (props) => {
 			{openDialog.open && (
 				<DialogComponent
 					dialogFor={openDialog.type}
-					module={openDialog.type === 'changeRole' ? 'information' : 'confirmation'}
-					message={openDialog.type === 'changeRole' ? t('changeRoleAlert') : ''}
+					module={
+						openDialog.type === 'changeRole' || openDialog.type === 'changeReportingTo' ? 'information' : 'confirmation'
+					}
+					message={
+						openDialog.type === 'changeRole'
+							? t('changeRoleAlert')
+							: openDialog.type === 'changeReportingTo'
+							? t('changeReportingToAlert')
+							: ''
+					}
 					modalOpen={openDialog.open}
 					handleCloseModal={handleDialogCancelClick}
 					matchString={
