@@ -149,7 +149,6 @@ export default function Login(props) {
 		let id = queryString[1] ? queryString[1] : '';
 
 		const isAuthenticated = getLocalStorageItem('isAuthenticated');
-		console.log('isAuthenticated=', isAuthenticated);
 		if (id !== '') {
 			callLoginPostAPI(id).then((response) => {
 				if (response.status === 401) {
