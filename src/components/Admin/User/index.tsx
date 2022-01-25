@@ -694,9 +694,12 @@ export const User: React.FC<any> = (props) => {
 										<Box className='user-actions'>
 											{user && user.lockStatus === -1 && (
 												//lockStatus = -1 - for first 15 day of quatrer start - We are using lock gray ICON with confirmation msg
-												<Tooltip title={getTranslationText('userAlreadyUnlocked')} arrow>
-													<OKRButton className='unlock-purple-btn' icon={<UnLockIcon />} />
-												</Tooltip>
+
+												<OKRButton
+													title={getTranslationText('userAlreadyUnlocked')}
+													className='unlock-purple-btn'
+													icon={<UnLockIcon />}
+												/>
 											)}
 											{user && user.lockStatus === 0 && (
 												//lockStatus = 0 (default) - action btn manual unlock - We are using lock gray ICON
@@ -706,25 +709,31 @@ export const User: React.FC<any> = (props) => {
 											)}
 											{user && user.lockStatus === 1 && (
 												//lockStatus = 1 - action btn approve users unlock request - We are using lock purple ICON
-												<Tooltip title={getTranslationText('userUnclokedLabel')} arrow>
-													<OKRButton handleClick={(e) => handleMenuClick(e, 'unlockOkr', user)} icon={<LockIcon />} />
-												</Tooltip>
+
+												<OKRButton
+													title={getTranslationText('userUnclokedLabel')}
+													handleClick={(e) => handleMenuClick(e, 'unlockOkr', user)}
+													icon={<LockIcon />}
+												/>
 											)}
 											{user && user.lockStatus === 2 && (
 												//lockStatus = 2 - user request Approved or manually unlocked - We are using unlock purple ICON
-												<Tooltip title={getTranslationText('userAlreadyUnlocked')} arrow>
-													<OKRButton className='unlock-purple-btn' icon={<UnLockIcon />} />
-												</Tooltip>
+
+												<OKRButton
+													title={getTranslationText('userAlreadyUnlocked')}
+													className='unlock-purple-btn'
+													icon={<UnLockIcon />}
+												/>
 											)}
 
-											{/* Not in scope 2.9.12 */}
-											{/* {checkPermission(getPermissionResult.employeePermissions, editUsers) && (
+											{checkPermission(getPermissionResult.employeePermissions, editUsers) && (
 												<OKRButton
 													className='user-edit-icon'
 													handleClick={(e) => handleMenuClick(e, 'editUser', user)}
 													icon={<EditIcon />}
+													title={t('editUserDetailsText')}
 												/>
-											)} */}
+											)}
 											<PopperMenu
 												className={'user-menu-btn'}
 												anchorEl={anchorEl}
