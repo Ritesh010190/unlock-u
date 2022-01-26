@@ -975,5 +975,6 @@
 	"bulkUploadHeading": "to <strong>include the users you would like to add</strong> then upload.",
 	"userPermissionsLabel": "User Permissions",
 	"resetAllLabel": "Reset All",
-	"editUserDetailsText":"Edit User Details"
+	"editUserDetailsText":"Edit User Details",
+	"editUserHeader": "Manage User"
 }
