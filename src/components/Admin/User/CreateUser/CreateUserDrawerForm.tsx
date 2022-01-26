@@ -13,6 +13,7 @@ export const CreateUserDrawerForm: React.FC<any> = (props) => {
 		formError,
 		setFormError,
 		setFormEdited,
+		isEditForm
 	} = props;
 	const { t } = useTranslation();
 	const handleChange = (e: any) => {
@@ -33,9 +34,17 @@ export const CreateUserDrawerForm: React.FC<any> = (props) => {
 				value={selectedAddNewUserTab}
 				onChange={handleTabChange}
 				aria-label='Admin Tabs'
+				
 			>
-				<Tab label={t('addUserTabLabelText')} value={0} {...a11yProps(0)} />
-				<Tab label={t('addBulkUserLabel')} value={1} {...a11yProps(1)} />
+				{isEditForm === true ? (
+					<Tab label={t('editUserDetailsText')} value={0} {...a11yProps(0)} />
+				):(
+					<Box>
+						<Tab label={t('addUserTabLabelText')} value={0} {...a11yProps(0)} />
+						<Tab label={t('addBulkUserLabel')} value={1} {...a11yProps(1)} />
+					</Box>
+				)}
+				
 			</Tabs>
 			<Box className='drawer-tabs-panel'>
 				{selectedAddNewUserTab === 0 && (
@@ -46,6 +55,7 @@ export const CreateUserDrawerForm: React.FC<any> = (props) => {
 						formError={formError}
 						setFormError={setFormError}
 						setFormEdited={setFormEdited}
+						isEditForm={isEditForm}
 					/>
 				)}
 				{selectedAddNewUserTab === 1 && <CreateBulkUserForm />}

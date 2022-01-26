@@ -65,6 +65,7 @@ export const User: React.FC<any> = (props) => {
 		addUserClick,
 		getPermissionResult,
 		openCreateUserDrawer,
+		setOpenCreateUserDrawer,
 		isOnHoverVisible = true,
 	} = props;
 	const loginUser = getUserDetails();
@@ -86,7 +87,16 @@ export const User: React.FC<any> = (props) => {
 	const [selectedTeams, setSelectedTeams] = useState<any>([]);
 	const [openManageUserPermDrawer, setOpenManageUserPermDrawer] = useState<boolean>(false);
 	const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
+	const [editUserDetails, setEditUserDetail] = useState<any>({});
+	const [isUserEdited, setIsUserEdited] = useState(false);
+	useEffect(() => {
+		if(openCreateUserDrawer === false){
+			
+			setIsUserEdited(false);
+			setEditUserDetail({})
 
+		}
+	}, [openCreateUserDrawer]);
 	const handleClose = () => {
 		setAnchorEl(null);
 		setOpen({});
@@ -113,7 +123,11 @@ export const User: React.FC<any> = (props) => {
 	}, [props.listUsersSuccess]);
 
 	useEffect(() => {
-		if (tabSelected === 0 && (!props.listUsersResult || props.listUsersResult.length === 0)) {
+		if (
+			tabSelected === 0 &&
+			!props.listUsersPending &&
+			(!props.listUsersResult || props.listUsersResult.length === 0)
+		) {
 			resetListing();
 		}
 	}, [props.listUsersResult]);
@@ -166,6 +180,12 @@ export const User: React.FC<any> = (props) => {
 		if (type === 'unlockOkr') {
 			setUserDetail(userDetail);
 			setModalProps({ open: true, message: t('confirmUnlock'), type: 'unlockOkr' });
+		}
+		if (type === 'editUser') {
+			setOpenCreateUserDrawer(true);
+			setEditUserDetail(userDetail);
+			setIsUserEdited(true);
+
 		}
 	};
 	const handleChecked = (e: any, user: any) => {
@@ -728,6 +748,7 @@ export const User: React.FC<any> = (props) => {
 												/>
 											)}
 
+											{/* Not in scope 2.9.12 */}
 											{checkPermission(getPermissionResult.employeePermissions, editUsers) && (
 												<OKRButton
 													className='user-edit-icon'
@@ -878,7 +899,13 @@ export const User: React.FC<any> = (props) => {
 					setOpenManageUserPermDrawer={setOpenManageUserPermDrawer}
 				/>
 			)}
-			{openCreateUserDrawer && <CreateUser {...props} handleMenuClick={addUserClick} />}
+			{openCreateUserDrawer && <CreateUser 
+			{...props}
+			 handleMenuClick={addUserClick}
+			 editUserDetails={editUserDetails}
+			 isEditForm={isUserEdited}
+
+			  />}
 		</Box>
 	);
 };
