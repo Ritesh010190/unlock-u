@@ -90,11 +90,9 @@ export const User: React.FC<any> = (props) => {
 	const [editUserDetails, setEditUserDetail] = useState<any>({});
 	const [isUserEdited, setIsUserEdited] = useState(false);
 	useEffect(() => {
-		if(openCreateUserDrawer === false){
-			
+		if (openCreateUserDrawer === false) {
 			setIsUserEdited(false);
-			setEditUserDetail({})
-
+			setEditUserDetail({});
 		}
 	}, [openCreateUserDrawer]);
 	const handleClose = () => {
@@ -185,7 +183,6 @@ export const User: React.FC<any> = (props) => {
 			setOpenCreateUserDrawer(true);
 			setEditUserDetail(userDetail);
 			setIsUserEdited(true);
-
 		}
 	};
 	const handleChecked = (e: any, user: any) => {
@@ -899,13 +896,14 @@ export const User: React.FC<any> = (props) => {
 					setOpenManageUserPermDrawer={setOpenManageUserPermDrawer}
 				/>
 			)}
-			{openCreateUserDrawer && <CreateUser 
-			{...props}
-			 handleMenuClick={addUserClick}
-			 editUserDetails={editUserDetails}
-			 isEditForm={isUserEdited}
-
-			  />}
+			{openCreateUserDrawer && (
+				<CreateUser
+					{...props}
+					handleMenuClick={addUserClick}
+					editUserDetails={editUserDetails}
+					isEditForm={isUserEdited}
+				/>
+			)}
 		</Box>
 	);
 };

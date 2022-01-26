@@ -221,7 +221,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									formError &&
 									formError[userDataFields.firstName] && (
 										<>
-											<ErrorIcon /> {(formError[userDataFields.firstName]) || ''}
+											<ErrorIcon /> {formError[userDataFields.firstName] || ''}
 										</>
 									)
 								}
@@ -254,7 +254,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									formError &&
 									formError[userDataFields.lastName] && (
 										<>
-											<ErrorIcon /> {(formError[userDataFields.lastName]) || ''}
+											<ErrorIcon /> {formError[userDataFields.lastName] || ''}
 										</>
 									)
 								}
@@ -282,7 +282,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									formError &&
 									formError[userDataFields.emailId] && (
 										<>
-											<ErrorIcon /> {(formError[userDataFields.emailId]) || ''}
+											<ErrorIcon /> {formError[userDataFields.emailId] || ''}
 										</>
 									)
 								}
@@ -321,8 +321,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									formError &&
 									formError[userDataFields.employeeCode] && (
 										<>
-											<ErrorIcon />{' '}
-											{(formError[userDataFields.employeeCode]) || ''}
+											<ErrorIcon /> {formError[userDataFields.employeeCode] || ''}
 										</>
 									)
 								}
@@ -511,17 +510,19 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									}
 								/>
 							</Box>
-							{isEditForm === true ? 
-							<Box className='field-col2 mng-permission-link'>
-								<OKRButton
-									icon={<RolePermissionIcon />}
-									text={t('managePermissionsLabel')}
-									className='btn-link'
-								></OKRButton>
-								<Typography variant='subtitle1'>{t('managePermissionsHelpText')}</Typography>
-							</Box>:<></>}
+							{isEditForm === true ? (
+								<Box className='field-col2 mng-permission-link'>
+									<OKRButton
+										icon={<RolePermissionIcon />}
+										text={t('managePermissionsLabel')}
+										className='btn-link'
+									></OKRButton>
+									<Typography variant='subtitle1'>{t('managePermissionsHelpText')}</Typography>
+								</Box>
+							) : (
+								<></>
+							)}
 						</Box>
-						
 					</Box>
 					<Box className='note-text'>
 						<Typography variant='subtitle1'>

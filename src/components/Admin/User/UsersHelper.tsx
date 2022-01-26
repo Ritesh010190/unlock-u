@@ -114,31 +114,35 @@ export const prepareAddAnotherFormData = (formData: any) => {
 };
 
 export const prepareEditUserFormData = (userData: any) => {
-	let formDefaultData:any = {};
+	let formDefaultData: any = {};
 	formDefaultData.firstName = userData.firstName;
 	formDefaultData.lastName = userData.lastName;
 	formDefaultData.emailId = userData.emailId;
 	formDefaultData.employeeCode = userData.employeeCode;
 	formDefaultData.designation = userData.designation;
-	formDefaultData.reportingTo = [{
-		label: userData.reportingManagerResponse.firstName + ' ' + userData.reportingManagerResponse.lastName,
-		value: userData.reportingManagerResponse.reportingManagerId,
-		imagePath: userData.reportingManagerResponse.imagePath,
-		secondaryText: userData.reportingManagerResponse.designation,
-	}]
-	formDefaultData.teamId =  [{
-	
-		label: userData.employeeTeamResponses.teamName,
-		value:userData.employeeTeamResponses.teamId,
-		imagePath: userData.employeeTeamResponses.imagePath,
-		secondaryText: userData.employeeTeamResponses.organisationHead,
-		count: userData.employeeTeamResponses.employeeCount,
-	}];
-	formDefaultData.roleId = [{
-		label: userData.roleName,
-		value: userData.roleId,
-	}]
+	formDefaultData.reportingTo = [
+		{
+			label: userData.reportingManagerResponse.firstName + ' ' + userData.reportingManagerResponse.lastName,
+			value: userData.reportingManagerResponse.reportingManagerId,
+			imagePath: userData.reportingManagerResponse.imagePath,
+			secondaryText: userData.reportingManagerResponse.designation,
+		},
+	];
+	formDefaultData.teamId = [
+		{
+			label: userData.employeeTeamResponses.teamName,
+			value: userData.employeeTeamResponses.teamId,
+			imagePath: userData.employeeTeamResponses.imagePath,
+			secondaryText: userData.employeeTeamResponses.organisationHead,
+			count: userData.employeeTeamResponses.employeeCount,
+		},
+	];
+	formDefaultData.roleId = [
+		{
+			label: userData.roleName,
+			value: userData.roleId,
+		},
+	];
 
 	return formDefaultData;
 };
-
