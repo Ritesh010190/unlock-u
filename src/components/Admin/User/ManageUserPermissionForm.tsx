@@ -1,16 +1,5 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import {
-	Box,
-	Tabs,
-	Tab,
-	Collapse,
-	List,
-	Checkbox,
-	Typography,
-	Link,
-	ListItem,
-	Avatar,
-} from '@material-ui/core';
+import { Box, Tabs, Tab, Collapse, List, Checkbox, Typography, Link, ListItem, Avatar } from '@material-ui/core';
 import { CheckedIcon, UnCheckedIcon } from '../svg/formElementIcons';
 import { useTranslation } from 'react-i18next';
 import { ResetIcon, RightArrowIcon } from '../svg/CommonSvgIcon';
@@ -37,7 +26,7 @@ export const ManageUserPermissionForm: React.FC<any> = (props) => {
 	const [open, setOpen] = React.useState({ permissionOpen: false, id: 0 });
 	const [userPermissionCollapseObj, setUserPermissionCollapseObj] = useState<any>({});
 
-	const handleManagePermission = (e: any, roleId:number) => {
+	const handleManagePermission = (e: any, roleId: number) => {
 		// setOpen((prev) => !prev);
 		setOpen({ permissionOpen: roleId === open.id ? !open.permissionOpen : true, id: roleId });
 	};
@@ -119,8 +108,14 @@ export const ManageUserPermissionForm: React.FC<any> = (props) => {
 							{permissionsTree &&
 								permissionsTree.length > 0 &&
 								permissionsTree.map((role: any, roleIndex: number) => (
-									<Box key={roleIndex} className={
-										`${open.permissionOpen && open.id === role.moduleId ? 'permission-collapsible-body' : 'permission-collapsible-body'}`}>
+									<Box
+										key={roleIndex}
+										className={`${
+											open.permissionOpen && open.id === role.moduleId
+												? 'permission-collapsible-body'
+												: 'permission-collapsible-body'
+										}`}
+									>
 										<Box className='permission-collapsible-head'>
 											<Box className='permission-collapsible-head-content'>
 												<Box className='rotating-arrow' onClick={(e) => handleManagePermission(e, role.moduleId)}>
@@ -152,9 +147,12 @@ export const ManageUserPermissionForm: React.FC<any> = (props) => {
 												)}
 											</Box>
 										</Box>
-										<Collapse className='permission-collapsible-content' 
-										in={open.permissionOpen && open.id === role.moduleId}
-										timeout='auto' unmountOnExit>
+										<Collapse
+											className='permission-collapsible-content'
+											in={open.permissionOpen && open.id === role.moduleId}
+											timeout='auto'
+											unmountOnExit
+										>
 											<List>
 												{role.permissions.length > 0 &&
 													role.permissions.map((permission: any, permissionIndex: number) => (

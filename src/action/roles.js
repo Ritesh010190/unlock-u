@@ -465,7 +465,7 @@ export const saveEmployeePermissions = (data) => {
 /**
  * get role permission by Role Id
  */
- const getRolePermissionByRoleIdPending = () => ({
+const getRolePermissionByRoleIdPending = () => ({
 	type: actionTypes.GET_ROLES_BY_ROLE_ID_PENDING,
 });
 const getRolePermissionByRoleIdCompleted = (payload) => ({

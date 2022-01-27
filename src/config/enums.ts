@@ -57,6 +57,5 @@ export enum Enums {
 	MAX_LENGTH_ROLE_NAME = 12,
 	LICENSE_THRESHOLD = 5,
 
-
 	GLOBAL_SEARCH_PAGE_SIZE = 6,
 }
