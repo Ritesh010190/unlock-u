@@ -89,7 +89,6 @@ export const TeamSelection: React.FC<any> = (props) => {
 				}
 			});
 		});
-		console.log('completeOrgData', completeOrgData);
 		setTreeNodesData(completeOrgData);
 		setCompleteOrgData(completeOrgData);
 		setSelectedValues(selVal);

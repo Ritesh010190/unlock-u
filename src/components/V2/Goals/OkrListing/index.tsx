@@ -1762,7 +1762,6 @@ export const OkrListing: React.FC<any> = (props) => {
 								okrObj[res.data.entity.goalObjectiveId].krData[kr.goalKeyId] = kr;
 							});
 
-							// console.log('___final__', okrObj);
 							// update new score in existing data and rerender
 							let updatedOkr = myGoalList.map((okr: any) => {
 								if (okrObj[okr.goalObjectiveId]) {
