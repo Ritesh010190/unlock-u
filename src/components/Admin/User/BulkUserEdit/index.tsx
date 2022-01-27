@@ -1,7 +1,7 @@
 import { Box, List, ListItem, ListItemAvatar, ListItemText, Typography } from '@material-ui/core';
 import React, { Fragment, useEffect, useState } from 'react';
 import { OKRButton } from '../../../Common/OKRButton';
-import { KababIcon, TickIcon, UnLockIcon } from '../../svg/CommonSvgIcon';
+import { DeleteIcon, KababIcon, TickIcon, UnLockIcon } from '../../svg/CommonSvgIcon';
 import { ReportingToIcon, RoleIcon } from '../../svg/formElementIcons';
 import { useTranslation } from 'react-i18next';
 import '../../styles/bulkUserEdit.scss';
@@ -10,7 +10,7 @@ import { Enums } from '../../../../config/enums';
 import { useSnackbar } from 'notistack';
 import { PopperMenu } from '../../CommonComponent/PopperMenu';
 import { checkPermission } from '../../../../config/rolePermission';
-import { DeleteIcon } from '../../../../config/svg/CommonSvg';
+
 import { deleteUsers } from '../../AdminConstant';
 import { DialogComponent } from '../../CommonComponent/DialogComponent';
 import { ChangeBulkRole } from './ChangeBulkRole';
@@ -241,6 +241,7 @@ export const BulkUserEdit: React.FC<any> = (props) => {
 						popperPlacement={'right'}
 						handleClose={handleClose}
 						{...props}
+						popperClassName={'popper-menu popper-menu-type2'}
 						children={
 							<>
 								{checkPermission(getPermissionResult?.employeePermissions, deleteUsers) ? (
