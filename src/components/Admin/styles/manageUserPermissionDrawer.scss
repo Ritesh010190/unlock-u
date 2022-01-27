@@ -14,6 +14,14 @@
 			}
 		}
 	}
+	.role-description {
+		p {
+			font-size: $fontSize3;
+			line-height: $lineHeight2;
+			color: $primaryColor2;
+			font-family: $adminFontFamily;
+		}
+	}
 }
 .user-role-detail {
 	max-width: 82%;
