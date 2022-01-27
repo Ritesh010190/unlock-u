@@ -201,16 +201,16 @@
 			.MuiList-root {
 				.MuiListItem-gutters {
 					&.user-col1 {
-						width: 40%;
-						min-width: 40%;
+						width: 38%;
+						min-width: 38%;
 						padding-left: 0;
 						&::before {
 							display: none;
 						}
 					}
 					&.user-col2 {
-						width: 40%;
-						min-width: 40%;
+						width: 42%;
+						min-width: 42%;
 					}
 					&.user-col3 {
 						width: 20%;
@@ -230,12 +230,12 @@
 				.MuiList-root {
 					.MuiListItem-gutters {
 						&.user-col1 {
-							width: 40%;
-							min-width: 40%;
+							width: 38%;
+							min-width: 38%;
 						}
 						&.user-col2 {
-							width: 40%;
-							min-width: 40%;
+							width: 42%;
+							min-width: 42%;
 						}
 						&.user-col3 {
 							width: 20%;
