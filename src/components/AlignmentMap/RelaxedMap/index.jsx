@@ -28,7 +28,7 @@ import { DiagramLayoutHelper } from '../DiagramHelper/diagram-layout-helper';
 import { DiagramSelectionHelper } from '../DiagramHelper/diagram-selection-helper';
 import { DiagramOkrHelper } from '../DiagramHelper/diagram-okr-helper';
 import { DiagramJsonHelper, TemplateType } from '../DiagramHelper/diagram-json-helper';
-import okrJsonData from '../DiagramHelper/okr_data_1';
+import okrJsonData from '../DiagramHelper/okr_data';
 import DiagramOverview from '../DiagramHelper/diagram-overview-component';
 import { DiagramHelperUtil, MapTypes } from '../DiagramHelper/diagram-helper-util';
 import { getUserDetails } from '../../../config/utils';
@@ -90,8 +90,8 @@ export default class RelaxedMap extends SampleBase {
 							? okrObj[j.objectiveId].okrScore
 							: j.score
 						: krObj[j.objectiveId]
-						? krObj[j.objectiveId].krScore
-						: j.score,
+							? krObj[j.objectiveId].krScore
+							: j.score,
 				krCurrentValue: krObj[j.objectiveId] ? krObj[j.objectiveId].krCurrentValue : j.krCurrentValue,
 				inValue: krObj[j.objectiveId] ? krObj[j.objectiveId].inValue : j.inValue,
 				outValue: krObj[j.objectiveId] ? krObj[j.objectiveId].outValue : j.outValue,
@@ -205,7 +205,6 @@ export default class RelaxedMap extends SampleBase {
 			diagramLayoutHelper.DoCustomOkrLayout(diagramInstance, diagramOkrHelper, false, isUpdateTopLabels);
 			DiagramHelperUtil.TimerEnd('DoCustomOkrLayout End');
 			this.updateOverview();
-
 			return false;
 		}
 	}
@@ -219,7 +218,14 @@ export default class RelaxedMap extends SampleBase {
 			if (nodeSetState) {
 				nodeSetState(nextProps.tabFilter);
 			}
+			if (n && n.reactProps && n.reactProps["setAsRelaxedCard"]) {
+				let prop = n.reactProps["setAsRelaxedCard"];
+				if (prop && prop[0]) {
+					prop[0](false);
+				}
+			}
 		}
+		diagramSelectionHelper.dynamicKrInfo.parentNode = null;
 		while (setStateList && setStateList.length > 0) {
 			let nodeSetState = setStateList.pop();
 			if (nodeSetState) {
@@ -486,11 +492,16 @@ export default class RelaxedMap extends SampleBase {
 				setStateList.push(setTabFiter);
 				const [nodeObj, setOkrData] = React.useState(node);
 				this.setReactProps(node.id, 'setOkrData', setOkrData);
+
+				const [relaxedCard, setAsRelaxedCard] = React.useState(false);
+				this.setReactProps(node.id, 'setAsRelaxedCard', setAsRelaxedCard);
+
 				return (
 					<ObjectiveCard
 						{...this.props}
 						setCount={this.props.setCount}
 						tabFilter={tabFilter}
+						isRelaxedCard={relaxedCard}
 						data={nodeObj}
 						userDetail={this.props.userDetail}
 						handleDeleteOkr={this.props.handleDeleteOkr}
