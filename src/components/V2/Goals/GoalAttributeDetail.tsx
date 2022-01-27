@@ -22,7 +22,7 @@ import {
 	AspirationalIcon,
 	DashIcon,
 	IndividualIcon,
-	OperationalIcon,
+	CommittedIcon,
 	TeamIcon,
 	VirtualDeleteIcon,
 	VirtualLinkContributorIcon,
@@ -1250,7 +1250,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 						</Collapse>
 
 						{/* Select Nature field */}
-						{okrMasterData && okrMasterData.okrNature && okrMasterData.okrNature.length > 0 && (
+						{/* {okrMasterData && okrMasterData.okrNature && okrMasterData.okrNature.length > 0 && (
 							<Box className='okr-nature-field'>
 								<FormLabel component='legend'>{t('natureOfOkr')}</FormLabel>
 								<Select
@@ -1290,9 +1290,9 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 											{item.okrNatureId === 1 ? (
 												<AspirationalIcon />
 											) : item.okrNatureId === 2 ? (
-												<OperationalIcon />
+												<CommittedIcon />
 											) : (
-												<OperationalIcon />
+												<CommittedIcon />
 											)}
 											<Box>
 												<Typography>{item.name}</Typography>
@@ -1304,6 +1304,24 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								{goalAttrDateError.type === 'natureError' && (
 									<span className='error-span'>{goalAttrDateError.error}</span>
 								)}
+							</Box>
+						)} */}
+						{okrMasterData && okrMasterData.okrNature && okrMasterData.okrNature.length > 0 && (
+							<Box className='assignment-type-div'>
+								<Box className='okr-assign-btn-grp kr-assign-contributor-attr'>
+									<Box className='kr-field-row assigned-btn'>
+										<FormLabel component='legend'>{t('natureOfOkr')}</FormLabel>
+									</Box>
+									<ButtonGroup className='kr-btn-group' disableElevation variant='contained' color='primary'>
+										{okrMasterData.okrNature.map((item: any, index: any) => (
+											<OKRButton
+												icon={item.okrNatureId === 1 ? <AspirationalIcon /> : <CommittedIcon />}
+												text={item.name}
+												title={item.description}
+											/>
+										))}
+									</ButtonGroup>
+								</Box>
 							</Box>
 						)}
 						{nature !== 0 || loggedInUserDetail.isTeamLeader || isCoachAccess ? (
