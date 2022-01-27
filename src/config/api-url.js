@@ -36,6 +36,7 @@ export const SEARCH_USER = `${UserManagement}/User/Search`;
 export const GET_USER_BY_ID = `${UserManagement}/User/GetUsersById`;
 export const DELETE_USER = `${OkrUserManagement}/users`;
 export const CHANGE_ROLE = `${OkrAuth}/employeeRole/assignRole`;
+export const CHANGE_REPORTING = `${OkrUserManagement}/users/Reporting`;
 
 export const GET_ALL_USERS = `${UserManagement}/User/GetAllusers`;
 export const LIST_ROLES = `${UserManagement}/Permission/GetAllRolePermission`;
@@ -46,7 +47,6 @@ export const UPDATE_ROLES_STATUS = `${UserManagement}/Role/ActiveInactiveRole`;
 export const UPDATE_ROLES_PERMISSION = `${UserManagement}/Permission/EditRolePermission`;
 export const UPDATE_ROLENAME = `${AdminRoles}/roles/UpdateRoleName`;
 export const UNLOCK_USER = `${OkrManagement}/MyGoals/BulkUnlockApprove`;
-export const CHANGE_REPORTING = `${UserManagement}/User/ChangeUserReporting`;
 export const CHANGE_ORGANIZATION = `${UserManagement}/User/ChangeUserOrganisation`;
 export const DOWNLOAD_USER_SAMPLE = `${UserManagement}/User/DownloadCSV`;
 export const UPLOAD_BULK_USER = `${UserManagement}/User/UploadBulkUser`;
