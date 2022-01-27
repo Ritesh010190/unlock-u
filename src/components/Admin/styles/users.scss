@@ -592,6 +592,7 @@
 				@include justify-content(space-between);
 				@include align-items(flex-start);
 				.rotating-arrow {
+					cursor: pointer;
 					position: absolute;
 					width: 1.375em;
 					height: 4.5em;
@@ -602,7 +603,6 @@
 					@include flex;
 					@include align-items(center);
 					@include justify-content(center);
-					@include border-radius(6px 0px 0px 6px);
 					@include transition(0.5s);
 					svg {
 						@include transition(0.5s);
@@ -653,6 +653,9 @@
 				}
 			}
 			&.expand-row {
+				.permission-collapsible-head{
+					background: $otherColor14;
+				}
 				.rotating-arrow {
 					opacity: 1;
 					svg {
