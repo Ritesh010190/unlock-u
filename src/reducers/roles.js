@@ -247,7 +247,7 @@ export default function rolesReducer(state = INITIAL_STATE, action) {
 				...state,
 				rolesDataPending: true,
 				rolesDataSuccess: false,
-				rolesDataResult: [],
+				//rolesDataResult: [],
 				rolesDataError: '',
 			};
 		case actionTypes.FETCH_ROLES_LIST_SUCCESS:

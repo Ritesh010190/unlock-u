@@ -6,6 +6,7 @@ import { UserIcon } from '../../svg/CommonSvgIcon';
 import { ErrorIcon, RoleIcon } from '../../svg/formElementIcons';
 import { OKRButton } from '../../../Common/OKRButton';
 import '../../styles/bulkUserEdit.scss';
+import { Enums } from '../../../../config/enums';
 
 export const ChangeReportingTo: React.FC<any> = (props) => {
 	const {
@@ -15,8 +16,31 @@ export const ChangeReportingTo: React.FC<any> = (props) => {
 		selectedReportingTo,
 		setSelectedReportingTo,
 		reportingToOptions,
+		setReportingToOptions,
 		confirmUpdate,
+		searchEmployee,
 	} = props;
+
+	const searchReportingTo = async (value: string) => {
+		if (value.length >= 3) {
+			const resp = await searchEmployee(value, 1, Enums.GLOBAL_SEARCH_PAGE_SIZE);
+			let list = resp.data.entityList;
+			if (list && list.length > 0) {
+				setReportingToOptions(
+					list.map((userData: any) => {
+						return {
+							...userData,
+							label: `${userData.firstName}  ${userData.lastName}`,
+							value: userData.employeeId,
+							secondaryText: userData.designation,
+						};
+					})
+				);
+			} else {
+				setReportingToOptions([]);
+			}
+		}
+	};
 	return (
 		<Box className='bulk-user-popover'>
 			<Box className='connnector-icon'></Box>
@@ -42,27 +66,22 @@ export const ChangeReportingTo: React.FC<any> = (props) => {
 								<Typography>{t('reportingToLabel')}</Typography>
 							</Box>
 							<MultiSelect
-								key={'rolesIdDropdown'}
-								selectedOptions={selectedReportingTo}
+								key={'reportingTo'}
+								selectedOptions={selectedReportingTo[0].employeeId ? selectedReportingTo : ''}
+								optionsList={reportingToOptions}
 								onSelectOption={(value: any) => {
 									setSelectedReportingTo(value);
 								}}
-								optionsList={reportingToOptions}
-								customFilter={(option: any, searchText: any) => {
-									if (option.label.toLowerCase().includes(searchText.toLowerCase())) {
-										return true;
-									}
-								}}
+								isMulti={true}
+								placeHolder={t('searchReportingTo')}
 								noOptionsMessage={<NoSearchRecord />}
-								fetchAsyncData={false}
-								isSingleSelection={false}
-								performSearch={() => {}}
+								fetchAsyncData={true}
+								isSingleSelection={true}
+								performSearch={searchReportingTo}
 								closeMenuOnSelect={true}
-								labelTemplate={'onlyLabel'}
-								isMulti={false}
-								selectClassName={'user-role-dropdown'}
-								selectClassNamePrefix={'user-role'}
-								disableSearch={true}
+								labelTemplate={'avatarLabel'}
+								selectClassName={'select-search-dropdown'}
+								selectClassNamePrefix={'react-select'}
 							/>
 						</Box>
 					</Box>

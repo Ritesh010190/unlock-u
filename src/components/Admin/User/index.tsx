@@ -53,7 +53,6 @@ import { Enums } from '../../../config/enums';
 import { PopperMenu } from '../CommonComponent/PopperMenu';
 
 import { BulkUserEdit } from './BulkUserEdit';
-import UserPermission from './UserPermission';
 import { ManageUserPermission } from './ManageUserPermission';
 import { CreateUser } from './CreateUser/CreateUser';
 import { UserSearchListPopover } from '../CommonComponent/UserSearchListPopover';
@@ -65,11 +64,13 @@ export const User: React.FC<any> = (props) => {
 		addUserClick,
 		getPermissionResult,
 		openCreateUserDrawer,
+		setOpenCreateUserDrawer,
 		isOnHoverVisible = true,
 	} = props;
 	const loginUser = getUserDetails();
 
 	const initialUserDetail = { employeeId: 0, currentCycleYear: 0, currentCycleId: 0 };
+	const [totalUser, setTotalUser] = useState(0);
 	const [isApiCalled, setIsApiCalled] = useState(false);
 	const [userList, setUserList] = useState([]);
 	const [checkedUser, setCheckedUser] = useState<any>([]);
@@ -88,6 +89,14 @@ export const User: React.FC<any> = (props) => {
 	const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
 	const [userRoleUpdated, setUserRoleUpdated] = useState<boolean>(false);
 
+	const [editUserDetails, setEditUserDetail] = useState<any>({});
+	const [isUserEdited, setIsUserEdited] = useState(false);
+	useEffect(() => {
+		if (openCreateUserDrawer === false) {
+			setIsUserEdited(false);
+			setEditUserDetail({});
+		}
+	}, [openCreateUserDrawer]);
 	const handleClose = () => {
 		setAnchorEl(null);
 		setOpen({});
@@ -110,11 +119,16 @@ export const User: React.FC<any> = (props) => {
 		if (props.listUsersSuccess && tabSelected === 0) {
 			setUserList(props.listUsersResult.records);
 			setIsApiCalled(false);
+			setTotalUser(props.listUsersResult.pagingInfo && props.listUsersResult.pagingInfo.totalRecords);
 		}
 	}, [props.listUsersSuccess]);
 
 	useEffect(() => {
-		if (tabSelected === 0 && (!props.listUsersResult || props.listUsersResult.length === 0)) {
+		if (
+			tabSelected === 0 &&
+			!props.listUsersPending &&
+			(!props.listUsersResult || props.listUsersResult.length === 0)
+		) {
 			resetListing();
 		}
 	}, [props.listUsersResult]);
@@ -174,6 +188,11 @@ export const User: React.FC<any> = (props) => {
 		if (type === 'unlockOkr') {
 			setUserDetail(userDetail);
 			setModalProps({ open: true, message: t('confirmUnlock'), type: 'unlockOkr' });
+		}
+		if (type === 'editUser') {
+			setOpenCreateUserDrawer(true);
+			setEditUserDetail(userDetail);
+			setIsUserEdited(true);
 		}
 	};
 	const handleChecked = (e: any, user: any) => {
@@ -427,7 +446,7 @@ export const User: React.FC<any> = (props) => {
 							classes={{
 								popper:
 									licenseDetails.availableLicense === 0 ||
-										(licenseDetails.availableLicense === 0 && licenseDetails.bufferLicense === 0)
+									(licenseDetails.availableLicense === 0 && licenseDetails.bufferLicense === 0)
 										? 'tooltip-admin-layout3'
 										: 'tooltip-admin-layout2',
 							}}
@@ -452,13 +471,26 @@ export const User: React.FC<any> = (props) => {
 					)}
 				</Box>
 				<Box className='admin-tabpanel-head-right'>
+					{totalUser ? (
+						<TablePagination
+							component='div'
+							className='user-list-pagination'
+							count={totalUser}
+							page={pageIndex > 1 ? pageIndex - 1 : 0}
+							onChangePage={handleChangePage}
+							rowsPerPage={pageSize}
+							onChangeRowsPerPage={handleChangeRowsPerPage}
+						/>
+					) : (
+						<></>
+					)}
 					<Box className='user-search'>
 						<TextField
 							className='search-text-field'
 							placeholder={t('searchPeople')}
 							value={''}
 							fullWidth
-							onChange={(e) => { }}
+							onChange={(e) => {}}
 							InputProps={{
 								startAdornment: (
 									<InputAdornment position='start'>
@@ -473,7 +505,7 @@ export const User: React.FC<any> = (props) => {
 									<Tooltip title='Clickable Deletable Clickable Deletable' arrow>
 										<Chip
 											label={'Clickable Deletable' + '...'}
-											onDelete={(e) => { }}
+											onDelete={(e) => {}}
 											deleteIcon={
 												<span>
 													<CrossIcon />
@@ -486,7 +518,7 @@ export const User: React.FC<any> = (props) => {
 									<Tooltip title='' arrow>
 										<Chip
 											label='Clickable Deletable'
-											onDelete={(e) => { }}
+											onDelete={(e) => {}}
 											deleteIcon={
 												<span>
 													<CrossIcon />
@@ -499,7 +531,7 @@ export const User: React.FC<any> = (props) => {
 									<Tooltip title='' arrow>
 										<Chip
 											label='Clickable Deletable'
-											onDelete={(e) => { }}
+											onDelete={(e) => {}}
 											deleteIcon={
 												<span>
 													<CrossIcon />
@@ -531,7 +563,9 @@ export const User: React.FC<any> = (props) => {
 						</Box>
 					</Box>
 				</Box>
-				{checkedUser && checkedUser.length > 0 && <BulkUserEdit {...props} checkedUser={checkedUser} />}
+				{checkedUser && checkedUser.length > 0 && (
+					<BulkUserEdit {...props} checkedUser={checkedUser} resetListing={resetListing} />
+				)}
 			</Box>
 			{props.listUsersResult.records && props.listUsersResult.records.length > 0 && (
 				<Box className='user-listing-head'>
@@ -604,7 +638,7 @@ export const User: React.FC<any> = (props) => {
 							<Typography
 								variant='body2'
 								className={sortingColumn === 'team' ? `sort-title ${sortOrder}` : 'sort-title asc'}
-							// onClick={(e) => sortUserList(e, 'reportingToFirstName')}
+								// onClick={(e) => sortUserList(e, 'reportingToFirstName')}
 							>
 								<span className='sortable-label'>
 									<UserTeamSearchFilter
@@ -736,6 +770,7 @@ export const User: React.FC<any> = (props) => {
 												/>
 											)}
 
+											{/* Not in scope 2.9.12 */}
 											{checkPermission(getPermissionResult.employeePermissions, editUsers) && (
 												<OKRButton
 													className='user-edit-icon'
@@ -839,20 +874,6 @@ export const User: React.FC<any> = (props) => {
 								</List>
 							</Box>
 						))}
-
-					{props.listUsersSuccess && (
-						<Box className='user-list-details'>
-							<TablePagination
-								component='div'
-								className='user-list-pagination'
-								count={props.listUsersResult.pagingInfo && props.listUsersResult.pagingInfo.totalRecords}
-								page={pageIndex > 1 ? pageIndex - 1 : 0}
-								onChangePage={handleChangePage}
-								rowsPerPage={pageSize}
-								onChangeRowsPerPage={handleChangeRowsPerPage}
-							/>
-						</Box>
-					)}
 				</Box>
 			) : (
 				props.listUsersSuccess && <NoAdminRecords addUserClick={addUserClick} {...props} />
@@ -888,7 +909,14 @@ export const User: React.FC<any> = (props) => {
 					setUserRoleUpdated={setUserRoleUpdated}
 				/>
 			)}
-			{openCreateUserDrawer && <CreateUser {...props} handleMenuClick={addUserClick} />}
+			{openCreateUserDrawer && (
+				<CreateUser
+					{...props}
+					handleMenuClick={addUserClick}
+					editUserDetails={editUserDetails}
+					isEditForm={isUserEdited}
+				/>
+			)}
 		</Box>
 	);
 };
