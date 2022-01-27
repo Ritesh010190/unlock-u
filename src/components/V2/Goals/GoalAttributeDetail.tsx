@@ -1320,6 +1320,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 												title={item.description}
 												handleClick={() => handleNatureOfOkr(item.okrNatureId)}
 												className={`${item.okrNatureId === nature ? 'active' : ''}`}
+												id={item.okrNatureId === 1 ? 'aspirational-btn' : 'committed-btn'}
 											/>
 										))}
 									</ButtonGroup>
