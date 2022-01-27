@@ -27,7 +27,7 @@ export const BulkUserEdit: React.FC<any> = (props) => {
 	const [selectedRole, setSelectedRole] = useState([{ roleId: 0 }]);
 
 	const [reportingToOptions, setReportingToOptions] = useState<any>([]);
-	const [selectedReportingTo, setSelectedReportingTo] = useState([{ employeeId: 0 }]);
+	const [selectedReportingTo, setSelectedReportingTo] = useState<any>([]);
 
 	const [openDialog, setOpenDialog] = useState({ type: '', open: false, id: 0 });
 	const { enqueueSnackbar } = useSnackbar();
@@ -150,7 +150,9 @@ export const BulkUserEdit: React.FC<any> = (props) => {
 		if (type === 1 && openDialog.type === 'changeRole') {
 			handleUpdateRole(selectedRole[0].roleId);
 		} else if (type === 1 && openDialog.type === 'changeReportingTo') {
-			//handleUpdateReportingTo(selectedReportingTo[0].employeeId);
+			if (selectedReportingTo.length > 0) {
+				handleUpdateReportingTo(selectedReportingTo[0].employeeId);
+			}
 		}
 		setOpenDialog({ type: '', open: false, id: 0 });
 	};
