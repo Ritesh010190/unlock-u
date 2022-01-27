@@ -446,8 +446,6 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 			krDetails.GoalTypeId = contributorDetail.goalTypeId ? contributorDetail.goalTypeId : 2;
 			const response = await props.becomeContributor(krDetails);
 			if (response && response.data && response.data.status === Enums.STATUS_SUCCESS) {
-				// setSnackbarProps({ show: true, message: t('addedAsContributor'), variant: 'success' });
-				console.log('props==========>', props);
 				props.fetchOkr();
 				if (props.tabValue === 0) {
 					props.getAlignmentData();

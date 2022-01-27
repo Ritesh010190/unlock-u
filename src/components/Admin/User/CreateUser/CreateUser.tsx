@@ -1,5 +1,5 @@
 import { Box } from '@material-ui/core';
-import React, { Fragment, useState } from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { MainDrawer } from '../../CommonComponent/MainDrawer';
 import { CreateUserDrawerForm } from './CreateUserDrawerForm';
@@ -11,6 +11,7 @@ import {
 	prepareApiPayload,
 	prepareAddAnotherFormData,
 	isFieldValid,
+	prepareEditUserFormData,
 } from '../UsersHelper';
 import { isValidEmail } from '../../../../config/utils';
 import { Enums } from '../../../../config/enums';
@@ -18,7 +19,15 @@ import { useSnackbar } from 'notistack';
 import { DialogComponent } from '../../CommonComponent/DialogComponent';
 
 export const CreateUser: React.FC<any> = (props) => {
-	const { openCreateUserDrawer, handleMenuClick, addUsers, updateStatus, isEditForm } = props;
+	const {
+		openCreateUserDrawer,
+		handleMenuClick,
+		addUsers,
+		updateStatus,
+		isEditForm,
+		editUserDetails,
+		editUsers,
+	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
 	const [selectedAddNewUserTab, setselectedAddNewUserTab] = useState<any>(0);
@@ -28,6 +37,12 @@ export const CreateUser: React.FC<any> = (props) => {
 	const [modalOpen, setModalOpen] = useState(false);
 
 	const [addAnother, setAddAnother] = useState<boolean>(false);
+
+	useEffect(() => {
+		if (isEditForm === true && editUserDetails) {
+			setUserFormData(prepareEditUserFormData(editUserDetails));
+		}
+	}, [editUserDetails]);
 
 	/**
 	 * Handle drawer actions
@@ -69,10 +84,18 @@ export const CreateUser: React.FC<any> = (props) => {
 	 */
 	const createUser = async (event: any) => {
 		if (validateUserForm() === true) {
-			let createUserPayload: UserDataProps = prepareApiPayload(userFormData);
-			const response = await addUsers(createUserPayload);
+			let createUserPayload: any = prepareApiPayload(userFormData);
+			let response: any = {};
+			if (isEditForm === true) {
+				createUserPayload.employeeId = editUserDetails.employeeId;
+				response = await editUsers(createUserPayload);
+			} else {
+				response = await addUsers(createUserPayload);
+			}
 			if (response.data.status === Enums.STATUS_SUCCESS) {
-				props.refetchLicenceDetails();
+				if (!isEditForm) {
+					props.refetchLicenceDetails();
+				}
 				setFormError({});
 				updateStatus();
 				enqueueSnackbar(response?.data?.messageList?.messageSuccess, {
@@ -129,7 +152,7 @@ export const CreateUser: React.FC<any> = (props) => {
 			<MainDrawer
 				open={openCreateUserDrawer}
 				transitionDuration={{ enter: 500, exit: 1000 }}
-				headerTitle={t('addUserLabel')}
+				headerTitle={isEditForm === true ? t('editUserHeader') : t('addUserTabLabelText')}
 				children={
 					<Box className='drawer-inner-content'>
 						<CreateUserDrawerForm

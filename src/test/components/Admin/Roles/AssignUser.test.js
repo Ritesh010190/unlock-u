@@ -1,6 +1,6 @@
 import React from 'react';
 import { mount } from 'enzyme';
-import AssignUser from '../../../../components/Admin/Roles/AssignUser';
+import AssignUser from '../../../../components/Admin/Roles_backup/AssignUser';
 
 describe('<AssignUser />', () => {
 	const props = { open: false };

@@ -154,6 +154,11 @@
 						}
 						&.user-edit-icon {
 							opacity: 0;
+							svg {
+								path {
+									fill: $primaryColor1;
+								}
+							}
 						}
 						&.user-menu-btn {
 							opacity: 0;
@@ -250,23 +255,32 @@
 	/* User List pagination CSS*/
 	.user-list-pagination {
 		overflow: inherit !important;
+		@include flex;
+		align-items: center;
+		margin-right: 20px;
 		.MuiInputBase-root {
 			border-bottom: 0px;
 			border: 0;
-
+			margin-right: 5px;
+			padding: 0;
 			&.Mui-focused {
 				border: 0;
 				box-shadow: none;
 			}
 		}
 		.MuiTypography-body2 {
-			color: $primaryColor2 !important;
-			font-size: $fontSize4;
-			line-height: $lineHeight5;
+			color: $secondaryColor1 !important;
+			font-size: $fontSize5;
+			line-height: $lineHeight2;
+			font-weight: $fontBold;
 		}
 		.MuiSelect-select {
-			min-height: auto;
-			color: $primaryColor2;
+			min-height: 20px;
+			padding: 0 23px 0 0px;
+			color: $secondaryColor1;
+			font-size: $fontSize5;
+			line-height: $lineHeight2;
+			font-weight: $fontBold;
 			&:focus {
 				background-color: transparent;
 			}
@@ -274,43 +288,53 @@
 		.MuiSelect-icon {
 			color: $primaryColor2;
 			&.MuiTablePagination-selectIcon {
-				background: url(../../../images/arrow-2-dark.svg) no-repeat center center;
+				background: url(../images/down-arrow.svg) no-repeat center center;
 				path {
 					display: none;
 				}
 			}
 		}
-		button[aria-label='Previous page'] {
-			margin-right: 15px;
-			.MuiIconButton-label {
-				background: url(../../../images/pagination-prev.svg) no-repeat center center;
-				width: 24px;
-				height: 24px;
+		.MuiTablePagination-actions {
+			@include flex;
+			margin-left: 3px;
+			button {
+				padding: 0px;
+				.MuiIconButton-label {
+					width: 18px;
+					height: 18px;
+				}
+				&.Mui-disabled {
+					opacity: 0.5;
+					.MuiIconButton-label {
+						background: url(../images/down-arrow.svg) no-repeat center center;
+						@include transform(rotate(90deg));
+					}
+				}
 				svg {
 					display: none;
 				}
+				&:hover {
+					background: $whiteColor;
+					@include box-shadow(2px 4px 7px $primaryColor2Light2);
+				}
 			}
-			&:hover {
-				background: #fff;
-				box-shadow: 2px 4px 7px rgba(0, 0, 0, 0.15);
+		}
+		button[aria-label='Previous page'] {
+			margin-right: 2px;
+			color: $primaryColor1;
+			.MuiIconButton-label {
+				background: url(../images/down-arrow-blue.svg) no-repeat 6px center;
+				@include transform(rotate(180deg));
 			}
 		}
 		button[aria-label='Next page'] {
+			color: $primaryColor1;
 			.MuiIconButton-label {
-				background: url(../../../images/pagination-next.svg) no-repeat center center;
-				width: 24px;
-				height: 24px;
-				svg {
-					display: none;
-				}
-			}
-			&:hover {
-				background: #fff;
-				box-shadow: 2px 4px 7px rgba(0, 0, 0, 0.15);
+				background: url(../images/down-arrow-blue.svg) no-repeat 6px center;
 			}
 		}
 		.MuiTablePagination-toolbar {
-			padding-top: 20px;
+			min-height: auto;
 		}
 	}
 	/* User listing license details CSS*/
@@ -491,9 +515,9 @@
 						}
 					}
 				}
-				.admin-search-no-record{
-					object{
-						width: 205px!important;
+				.admin-search-no-record {
+					object {
+						width: 205px !important;
 					}
 				}
 			}
@@ -519,4 +543,126 @@
 		}
 	}
 }
-
+/*manage permission accordian*/
+.user-permissions-panel {
+	padding: 0 3.75em;
+}
+.user-permissions-list {
+	.user-permissions-head {
+		@include flex;
+		@include justify-content(space-between);
+		padding: 2.5em 0 0;
+		border-top: 1.4px solid $primaryColor2Light7;
+		.MuiLink-root {
+			@include flex;
+			@include align-items(center);
+			font-size: $fontSize4;
+			color: $primaryColor1;
+			svg {
+				margin-right: 0.25em;
+				width: 14px;
+				height: 14px;
+				path {
+					fill: $primaryColor1;
+				}
+			}
+		}
+	}
+	.permission-collapsible {
+		padding: 1.5em 0;
+		.permission-collapsible-body {
+			.MuiCheckbox-root {
+				svg {
+					path {
+						fill: $whiteColor;
+					}
+				}
+				&.Mui-checked {
+					svg {
+						path {
+							fill: $primaryColor1;
+						}
+					}
+				}
+			}
+			.permission-collapsible-head {
+				padding: 1.125em 0 1.125em 1.5em;
+				position: relative;
+				@include flex;
+				@include justify-content(space-between);
+				@include align-items(flex-start);
+				.rotating-arrow {
+					cursor: pointer;
+					position: absolute;
+					width: 1.375em;
+					height: 4.5em;
+					left: 0;
+					top: 0;
+					background: $otherColor15;
+					opacity: 0;
+					@include flex;
+					@include align-items(center);
+					@include justify-content(center);
+					@include transition(0.5s);
+					svg {
+						@include transition(0.5s);
+					}
+				}
+				.reset-btn {
+					opacity: 0;
+					svg {
+						width: 14px;
+						height: 14px;
+						path {
+							fill: $primaryColor1;
+						}
+					}
+				}
+				&:hover {
+					background: $otherColor14;
+					.rotating-arrow {
+						opacity: 1;
+					}
+					.reset-btn {
+						opacity: 1;
+					}
+				}
+				.permission-collapsible-head-content {
+					@include flex;
+				}
+			}
+			.permission-collapsible-content {
+				padding: 0 3.5em;
+				.MuiList-root {
+					grid-template-columns: repeat(2, 1fr);
+					grid-column-gap: 0.625em;
+					display: grid;
+					.MuiListItem-root {
+						padding: 0.75em 0.625em;
+						background: $otherColor5;
+						@include border-radius(6px);
+						margin-bottom: 0.625em;
+						.MuiIconButton-root {
+							padding: 0;
+							margin-right: 0.375em;
+						}
+						.MuiTypography-body1 {
+							font-size: 0.875em;
+						}
+					}
+				}
+			}
+			&.expand-row {
+				.permission-collapsible-head{
+					background: $otherColor14;
+				}
+				.rotating-arrow {
+					opacity: 1;
+					svg {
+						@include transform(rotate(90deg));
+					}
+				}
+			}
+		}
+	}
+}

@@ -14,6 +14,8 @@ import {
 	ListItemAvatar,
 	ListItemText,
 	InputBase,
+	TextField,
+	InputAdornment,
 } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
 import {
@@ -41,6 +43,7 @@ import {
 	DeleteIcon,
 	EditUserIcon,
 	SearchIcon,
+	CrossIcon,
 	// ManageUserIcon,
 } from '../svg/CommonSvgIcon';
 import { UserTeamSearchFilter } from './UserTeamsSearchFilter';
@@ -52,12 +55,22 @@ import { PopperMenu } from '../CommonComponent/PopperMenu';
 import { BulkUserEdit } from './BulkUserEdit';
 import { ManageUserPermission } from './ManageUserPermission';
 import { CreateUser } from './CreateUser/CreateUser';
+import { UserSearchListPopover } from '../CommonComponent/UserSearchListPopover';
 
 export const User: React.FC<any> = (props) => {
-	const { licenseDetails, tabSelected, addUserClick, getPermissionResult, openCreateUserDrawer } = props;
+	const {
+		licenseDetails,
+		tabSelected,
+		addUserClick,
+		getPermissionResult,
+		openCreateUserDrawer,
+		setOpenCreateUserDrawer,
+		isOnHoverVisible = true,
+	} = props;
 	const loginUser = getUserDetails();
 
 	const initialUserDetail = { employeeId: 0, currentCycleYear: 0, currentCycleId: 0 };
+	const [totalUser, setTotalUser] = useState(0);
 	const [isApiCalled, setIsApiCalled] = useState(false);
 	const [userList, setUserList] = useState([]);
 	const [checkedUser, setCheckedUser] = useState<any>([]);
@@ -73,7 +86,17 @@ export const User: React.FC<any> = (props) => {
 	const [open, setOpen] = useState<any>({});
 	const [selectedTeams, setSelectedTeams] = useState<any>([]);
 	const [openManageUserPermDrawer, setOpenManageUserPermDrawer] = useState<boolean>(false);
+	const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
+	const [userRoleUpdated, setUserRoleUpdated] = useState<boolean>(false);
 
+	const [editUserDetails, setEditUserDetail] = useState<any>({});
+	const [isUserEdited, setIsUserEdited] = useState(false);
+	useEffect(() => {
+		if (openCreateUserDrawer === false) {
+			setIsUserEdited(false);
+			setEditUserDetail({});
+		}
+	}, [openCreateUserDrawer]);
 	const handleClose = () => {
 		setAnchorEl(null);
 		setOpen({});
@@ -96,11 +119,16 @@ export const User: React.FC<any> = (props) => {
 		if (props.listUsersSuccess && tabSelected === 0) {
 			setUserList(props.listUsersResult.records);
 			setIsApiCalled(false);
+			setTotalUser(props.listUsersResult.pagingInfo && props.listUsersResult.pagingInfo.totalRecords);
 		}
 	}, [props.listUsersSuccess]);
 
 	useEffect(() => {
-		if (tabSelected === 0 && (!props.listUsersResult || props.listUsersResult.length === 0)) {
+		if (
+			tabSelected === 0 &&
+			!props.listUsersPending &&
+			(!props.listUsersResult || props.listUsersResult.length === 0)
+		) {
 			resetListing();
 		}
 	}, [props.listUsersResult]);
@@ -108,6 +136,13 @@ export const User: React.FC<any> = (props) => {
 	useEffect(() => {
 		resetListing();
 	}, [props.location]);
+
+	useEffect(() => {
+		if (userRoleUpdated) {
+			resetListing();
+			setUserRoleUpdated(false);
+		}
+	}, [userRoleUpdated]);
 
 	const resetListing = () => {
 		setUserList([]);
@@ -153,6 +188,11 @@ export const User: React.FC<any> = (props) => {
 		if (type === 'unlockOkr') {
 			setUserDetail(userDetail);
 			setModalProps({ open: true, message: t('confirmUnlock'), type: 'unlockOkr' });
+		}
+		if (type === 'editUser') {
+			setOpenCreateUserDrawer(true);
+			setEditUserDetail(userDetail);
+			setIsUserEdited(true);
 		}
 	};
 	const handleChecked = (e: any, user: any) => {
@@ -378,7 +418,24 @@ export const User: React.FC<any> = (props) => {
 		});
 		return selectedUserCount.length;
 	};
+	/***** ========== Search List User Popover Start =========== *****/
+	const [anchorElUserSearch, setAnchorElUserSearch] = useState(null);
+	const [openUserSearch, setOpenUserSearch] = useState<any>(false);
+	const handleUserOpen = (event: any) => {
+		setAnchorElUserSearch(event.currentTarget);
+		setOpenUserSearch(true);
+	};
+	const handleUserClose = () => {
+		setOpenUserSearch(false);
+		setAnchorElUserSearch(null);
+	};
 
+	const handleManagePermission = (e: any, user: any) => {
+		setOpenManageUserPermDrawer(!openManageUserPermDrawer);
+		setSelectedUser(user);
+	};
+
+	/***** ========== Search List User Popover End =========== *****/
 	return (
 		<Box className='admin-tabpanel-inner'>
 			<Box className='admin-tabpanel-head'>
@@ -414,18 +471,101 @@ export const User: React.FC<any> = (props) => {
 					)}
 				</Box>
 				<Box className='admin-tabpanel-head-right'>
-					{/* <Box className='search-field'>
-						<Box className='search-icon'>
-							<SearchIcon />
-						</Box>
-						<InputBase
-							placeholder={`${t('OrgHeaderSearch')}…`}
-							value={''}
-							inputProps={{ 'aria-label': t('OrgHeaderSearch') }}
+					{totalUser ? (
+						<TablePagination
+							component='div'
+							className='user-list-pagination'
+							count={totalUser}
+							page={pageIndex > 1 ? pageIndex - 1 : 0}
+							onChangePage={handleChangePage}
+							rowsPerPage={pageSize}
+							onChangeRowsPerPage={handleChangeRowsPerPage}
 						/>
-					</Box> */}
+					) : (
+						<></>
+					)}
+					<Box className='user-search'>
+						<TextField
+							className='search-text-field'
+							placeholder={t('searchPeople')}
+							value={''}
+							fullWidth
+							onChange={(e) => {}}
+							InputProps={{
+								startAdornment: (
+									<InputAdornment position='start'>
+										<SearchIcon />
+									</InputAdornment>
+								),
+							}}
+						/>
+						<Box className='user-search-chip'>
+							<List>
+								<ListItem>
+									<Tooltip title='Clickable Deletable Clickable Deletable' arrow>
+										<Chip
+											label={'Clickable Deletable' + '...'}
+											onDelete={(e) => {}}
+											deleteIcon={
+												<span>
+													<CrossIcon />
+												</span>
+											}
+										/>
+									</Tooltip>
+								</ListItem>
+								<ListItem>
+									<Tooltip title='' arrow>
+										<Chip
+											label='Clickable Deletable'
+											onDelete={(e) => {}}
+											deleteIcon={
+												<span>
+													<CrossIcon />
+												</span>
+											}
+										/>
+									</Tooltip>
+								</ListItem>
+								<ListItem>
+									<Tooltip title='' arrow>
+										<Chip
+											label='Clickable Deletable'
+											onDelete={(e) => {}}
+											deleteIcon={
+												<span>
+													<CrossIcon />
+												</span>
+											}
+										/>
+									</Tooltip>
+								</ListItem>
+								<ListItem
+									className='search-more'
+									aria-owns={openUserSearch ? 'mouse-over-popover' : undefined}
+									aria-haspopup='true'
+									onMouseOver={isOnHoverVisible && handleUserOpen}
+									onMouseLeave={isOnHoverVisible && handleUserClose}
+								>
+									<Typography>{2}+</Typography>
+									<UserSearchListPopover
+										{...props}
+										open={openUserSearch}
+										setOpen={setOpenUserSearch}
+										anchorEl={anchorElUserSearch}
+										setAnchorEl={setAnchorElUserSearch}
+									/>
+								</ListItem>
+								<ListItem className='clear-all'>
+									<OKRButton className='btn-link' text={'Clear All'}></OKRButton>
+								</ListItem>
+							</List>
+						</Box>
+					</Box>
 				</Box>
-				{checkedUser && checkedUser.length > 0 && <BulkUserEdit {...props} checkedUser={checkedUser} />}
+				{checkedUser && checkedUser.length > 0 && (
+					<BulkUserEdit {...props} checkedUser={checkedUser} resetListing={resetListing} />
+				)}
 			</Box>
 			{props.listUsersResult.records && props.listUsersResult.records.length > 0 && (
 				<Box className='user-listing-head'>
@@ -598,9 +738,12 @@ export const User: React.FC<any> = (props) => {
 										<Box className='user-actions'>
 											{user && user.lockStatus === -1 && (
 												//lockStatus = -1 - for first 15 day of quatrer start - We are using lock gray ICON with confirmation msg
-												<Tooltip title={getTranslationText('userAlreadyUnlocked')} arrow>
-													<OKRButton className='unlock-purple-btn' icon={<UnLockIcon />} />
-												</Tooltip>
+
+												<OKRButton
+													title={getTranslationText('userAlreadyUnlocked')}
+													className='unlock-purple-btn'
+													icon={<UnLockIcon />}
+												/>
 											)}
 											{user && user.lockStatus === 0 && (
 												//lockStatus = 0 (default) - action btn manual unlock - We are using lock gray ICON
@@ -610,35 +753,48 @@ export const User: React.FC<any> = (props) => {
 											)}
 											{user && user.lockStatus === 1 && (
 												//lockStatus = 1 - action btn approve users unlock request - We are using lock purple ICON
-												<Tooltip title={getTranslationText('userUnclokedLabel')} arrow>
-													<OKRButton handleClick={(e) => handleMenuClick(e, 'unlockOkr', user)} icon={<LockIcon />} />
-												</Tooltip>
+
+												<OKRButton
+													title={getTranslationText('userUnclokedLabel')}
+													handleClick={(e) => handleMenuClick(e, 'unlockOkr', user)}
+													icon={<LockIcon />}
+												/>
 											)}
 											{user && user.lockStatus === 2 && (
 												//lockStatus = 2 - user request Approved or manually unlocked - We are using unlock purple ICON
-												<Tooltip title={getTranslationText('userAlreadyUnlocked')} arrow>
-													<OKRButton className='unlock-purple-btn' icon={<UnLockIcon />} />
-												</Tooltip>
+
+												<OKRButton
+													title={getTranslationText('userAlreadyUnlocked')}
+													className='unlock-purple-btn'
+													icon={<UnLockIcon />}
+												/>
 											)}
 
 											{/* Not in scope 2.9.12 */}
-											{/* {checkPermission(getPermissionResult.employeePermissions, editUsers) && (
+											{checkPermission(getPermissionResult.employeePermissions, editUsers) && (
 												<OKRButton
 													className='user-edit-icon'
 													handleClick={(e) => handleMenuClick(e, 'editUser', user)}
 													icon={<EditIcon />}
+													title={t('editUserDetailsText')}
 												/>
-											)} */}
+											)}
 											<PopperMenu
 												className={'user-menu-btn'}
 												anchorEl={anchorEl}
-												open={open[`user${user.employeeId}`]}
 												handleClose={handleClose}
 												includeKebabMenu={true}
+												menuClicked={popperMenuClicked}
+												setPopperMenuClicked={setPopperMenuClicked}
 												{...props}
 												children={
 													<>
-														<ListItem onClick={(e) => setOpenManageUserPermDrawer(true)}>
+														<ListItem
+															onClick={(e) => {
+																handleManagePermission(e, user);
+																setPopperMenuClicked(!popperMenuClicked);
+															}}
+														>
 															<ListItemAvatar>
 																<EditUserIcon />
 															</ListItemAvatar>
@@ -718,20 +874,6 @@ export const User: React.FC<any> = (props) => {
 								</List>
 							</Box>
 						))}
-
-					{props.listUsersSuccess && (
-						<Box className='user-list-details'>
-							<TablePagination
-								component='div'
-								className='user-list-pagination'
-								count={props.listUsersResult.pagingInfo && props.listUsersResult.pagingInfo.totalRecords}
-								page={pageIndex > 1 ? pageIndex - 1 : 0}
-								onChangePage={handleChangePage}
-								rowsPerPage={pageSize}
-								onChangeRowsPerPage={handleChangeRowsPerPage}
-							/>
-						</Box>
-					)}
 				</Box>
 			) : (
 				props.listUsersSuccess && <NoAdminRecords addUserClick={addUserClick} {...props} />
@@ -759,9 +901,22 @@ export const User: React.FC<any> = (props) => {
 			/>
 
 			{openManageUserPermDrawer && (
-				<ManageUserPermission {...props} openManageUserPermDrawer={openManageUserPermDrawer} />
+				<ManageUserPermission
+					{...props}
+					selectedUser={selectedUser}
+					openManageUserPermDrawer={openManageUserPermDrawer}
+					setOpenManageUserPermDrawer={setOpenManageUserPermDrawer}
+					setUserRoleUpdated={setUserRoleUpdated}
+				/>
 			)}
-			{openCreateUserDrawer && <CreateUser {...props} handleMenuClick={addUserClick} />}
+			{openCreateUserDrawer && (
+				<CreateUser
+					{...props}
+					handleMenuClick={addUserClick}
+					editUserDetails={editUserDetails}
+					isEditForm={isUserEdited}
+				/>
+			)}
 		</Box>
 	);
 };

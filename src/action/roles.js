@@ -19,6 +19,9 @@ import {
 	cloneRoleAPI,
 	getRolesListAPI,
 	assignRoleAPI,
+	getEmployeePermissionByIdAPI,
+	employeePermissionsAPI,
+	getRolePermissionByRoleIdAPI,
 } from '../services/RolesService';
 import { showLoader } from './common';
 
@@ -205,6 +208,7 @@ const getRolesListFailed = (error) => ({
 });
 export const getActiveRoles = (data) => {
 	return (dispatch) => {
+		dispatch(getRolesListPending());
 		return getRolesListAPI(data)
 			.then((response) => {
 				dispatch(getRolesListCompleted(response.data));
@@ -416,5 +420,76 @@ export const cloneRole = (data) => {
 export const assignRole = (data) => {
 	return () => {
 		return assignRoleAPI(data);
+	};
+};
+
+// get employeePermission
+
+const getEmployeePermissionByIdPending = () => ({
+	type: actionTypes.GET_USER_PERMISSION_PENDING,
+});
+const getEmployeePermissionByIdCompleted = (payload) => ({
+	type: actionTypes.GET_USER_PERMISSION_SUCCESS,
+	payload,
+});
+const getEmployeePermissionByIdFailed = (error) => ({
+	type: actionTypes.GET_USER_PERMISSION_FAILED,
+	error,
+});
+
+export const getEmployeePermissionsById = (data) => {
+	return (dispatch) => {
+		dispatch(getEmployeePermissionByIdPending());
+		return getEmployeePermissionByIdAPI(data)
+			.then((response) => {
+				if (response.data.status === 200) {
+					dispatch(getEmployeePermissionByIdCompleted(response.data));
+				} else {
+					dispatch(getEmployeePermissionByIdFailed(response.data));
+				}
+			})
+			.catch((error) => {
+				dispatch(getEmployeePermissionByIdFailed(error));
+			});
+	};
+};
+
+/** Save user permissions */
+
+export const saveEmployeePermissions = (data) => {
+	return () => {
+		return employeePermissionsAPI(data);
+	};
+};
+
+/**
+ * get role permission by Role Id
+ */
+const getRolePermissionByRoleIdPending = () => ({
+	type: actionTypes.GET_ROLES_BY_ROLE_ID_PENDING,
+});
+const getRolePermissionByRoleIdCompleted = (payload) => ({
+	type: actionTypes.GET_ROLES_BY_ROLE_ID_SUCCESS,
+	payload,
+});
+const getRolePermissionByRoleIdFailed = (error) => ({
+	type: actionTypes.GET_ROLES_BY_ROLE_ID_FAILED,
+	error,
+});
+
+export const getRolePermissionByRoleId = (data) => {
+	return (dispatch) => {
+		dispatch(getEmployeePermissionByIdPending());
+		return getRolePermissionByRoleIdAPI(data)
+			.then((response) => {
+				if (response.data.status === 200) {
+					dispatch(getEmployeePermissionByIdCompleted(response.data));
+				} else {
+					dispatch(getEmployeePermissionByIdFailed(response.data));
+				}
+			})
+			.catch((error) => {
+				dispatch(getEmployeePermissionByIdFailed(error));
+			});
 	};
 };

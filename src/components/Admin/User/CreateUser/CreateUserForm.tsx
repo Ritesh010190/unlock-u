@@ -9,6 +9,7 @@ import {
 	JobTitleIcon,
 	NameIcon,
 	ReportingToIcon,
+	RolePermissionIcon,
 	TeamsIcon,
 } from '../../svg/formElementIcons';
 import _ from 'lodash';
@@ -19,6 +20,7 @@ import { getTooltipLicense } from '../../../../config/utils';
 import { InformationMessage } from '../../CommonComponent/InformationMessage';
 import { Enums } from '../../../../config/enums';
 import { USER_ROLE_ID } from '../../../../config/users';
+import { OKRButton } from '../../../Common/OKRButton';
 
 export const CreateUserForm: React.FC<any> = (props) => {
 	const {
@@ -54,7 +56,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 		}
 	}, [licenseDetails, licenseDetailsStatus]);
 	useEffect(() => {
-		if (!rolesDataResult || rolesDataResult.length === 0) {
+		if (rolesDataResult.length === 0) {
 			getActiveRoles();
 		} else {
 			let defaultRole: any = [];
@@ -214,12 +216,12 @@ export const CreateUserForm: React.FC<any> = (props) => {
 								placeholder={t('firstNameLabel')}
 								value={getUserFieldData(userDataFields.firstName)}
 								name={t('firstNameLabel')}
-								error={(formError[userDataFields.firstName] && formError[userDataFields.firstName]) || ''}
+								error={(formError && formError[userDataFields.firstName]) || ''}
 								helperText={
-									formError[userDataFields.firstName] &&
+									formError &&
 									formError[userDataFields.firstName] && (
 										<>
-											<ErrorIcon /> {(formError[userDataFields.firstName] && formError[userDataFields.firstName]) || ''}
+											<ErrorIcon /> {formError[userDataFields.firstName] || ''}
 										</>
 									)
 								}
@@ -247,12 +249,12 @@ export const CreateUserForm: React.FC<any> = (props) => {
 								onChange={(e) => {
 									handleChange(e, userDataFields.lastName);
 								}}
-								error={(formError[userDataFields.lastName] && formError[userDataFields.lastName]) || ''}
+								error={(formError && formError[userDataFields.lastName]) || ''}
 								helperText={
-									formError[userDataFields.lastName] &&
+									formError &&
 									formError[userDataFields.lastName] && (
 										<>
-											<ErrorIcon /> {(formError[userDataFields.lastName] && formError[userDataFields.lastName]) || ''}
+											<ErrorIcon /> {formError[userDataFields.lastName] || ''}
 										</>
 									)
 								}
@@ -274,12 +276,13 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									</Fragment>
 								}
 								placeholder={t('emailAddressPlaceholder')}
-								error={(formError[userDataFields.emailId] && formError[userDataFields.emailId]) || ''}
+								error={(formError && formError[userDataFields.emailId]) || ''}
+								disabled={isEditForm === true}
 								helperText={
-									formError[userDataFields.emailId] &&
+									formError &&
 									formError[userDataFields.emailId] && (
 										<>
-											<ErrorIcon /> {(formError[userDataFields.emailId] && formError[userDataFields.emailId]) || ''}
+											<ErrorIcon /> {formError[userDataFields.emailId] || ''}
 										</>
 									)
 								}
@@ -305,6 +308,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 								placeholder={t('userEmployeeIDPlaceholder')}
 								value={getUserFieldData(userDataFields.employeeCode)}
 								name={t('employeeIDLabel')}
+								disabled={isEditForm === true}
 								onChange={(e) => {
 									setUserFieldData(userDataFields.employeeCode, e.target.value);
 								}}
@@ -312,13 +316,12 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									shrink: true,
 								}}
 								InputProps={{ 'aria-label': t('userEmployeeIDPlaceholder'), disableUnderline: true }}
-								error={(formError[userDataFields.employeeCode] && formError[userDataFields.employeeCode]) || ''}
+								error={(formError && formError[userDataFields.employeeCode]) || ''}
 								helperText={
-									formError[userDataFields.employeeCode] &&
+									formError &&
 									formError[userDataFields.employeeCode] && (
 										<>
-											<ErrorIcon />{' '}
-											{(formError[userDataFields.employeeCode] && formError[userDataFields.employeeCode]) || ''}
+											<ErrorIcon /> {formError[userDataFields.employeeCode] || ''}
 										</>
 									)
 								}
@@ -507,14 +510,18 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									}
 								/>
 							</Box>
-							{/* <Box className='field-col2 mng-permission-link'>
-								<OKRButton
-									icon={<RolePermissionIcon />}
-									text={t('managePermissionsLabel')}
-									className='btn-link'
-								></OKRButton>
-								<Typography variant='subtitle1'>{t('managePermissionsHelpText')}</Typography>
-							</Box> */}
+							{isEditForm === true ? (
+								<Box className='field-col2 mng-permission-link'>
+									<OKRButton
+										icon={<RolePermissionIcon />}
+										text={t('managePermissionsLabel')}
+										className='btn-link'
+									></OKRButton>
+									<Typography variant='subtitle1'>{t('managePermissionsHelpText')}</Typography>
+								</Box>
+							) : (
+								<></>
+							)}
 						</Box>
 					</Box>
 					<Box className='note-text'>

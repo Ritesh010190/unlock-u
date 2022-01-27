@@ -86,11 +86,11 @@
 			@include align-items(center);
 			svg {
 				path {
-					fill: $primaryColor1;
+					fill: $otherColor11;
 				}
 			}
 			.MuiLink-root {
-				color: $primaryColor1;
+				color: $otherColor11;
 				font-weight: $fontMedium;
 				font-size: $fontSize4;
 				line-height: $lineHeight2;

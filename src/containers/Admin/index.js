@@ -37,6 +37,9 @@ import {
 	getActiveRoles,
 	updatedRolesList,
 	assignRole,
+	getEmployeePermissionsById,
+	saveEmployeePermissions,
+	getRolePermissionByRoleId,
 } from '../../action/roles';
 import {
 	getUsersList,
@@ -115,6 +118,7 @@ const mapStateToProps = (state) => {
 		listUsersPending: state.usersReducer.listUsersPending,
 		listUsersResult: state.usersReducer.listUsersResult,
 		listUsersSuccess: state.usersReducer.listUsersSuccess,
+		listUsersPending: state.usersReducer.listUsersPending,
 		listUsersError: state.usersReducer.listUsersError,
 		editUsersSuccess: state.usersReducer.editUsersSuccess,
 		editUsersPending: state.usersReducer.editUsersPending,
@@ -132,6 +136,9 @@ const mapStateToProps = (state) => {
 		rolesDataResult: state.rolesReducer.rolesDataResult,
 		rolesDataError: state.rolesReducer.rolesDataError,
 		allOrganisations: state.organizationReducer.organisations,
+		getUserPermissionsStatus: state.rolesReducer.getUserPermissionsStatus,
+		userPermissions: state.rolesReducer.userPermissions,
+		getRolePermission: state.rolesReducer.getRolePermission,
 	};
 };
 
@@ -201,6 +208,9 @@ const mapDispatchToProps = (dispatch) =>
 			searchEmployeeInRole,
 			getAllOrganisations,
 			refetchLicenceDetails,
+			getEmployeePermissionsById,
+			saveEmployeePermissions,
+			getRolePermissionByRoleId,
 		},
 		dispatch
 	);

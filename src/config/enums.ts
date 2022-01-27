@@ -23,6 +23,7 @@ export enum Enums {
 
 	/** Confirm  dialog values*/
 	DELETE_TEXT = 'Delete',
+	UNLOCK_TEXT = 'Unlock',
 	CONFIRM_TEXT = 'CONFIRM',
 
 	/**  */
@@ -55,4 +56,6 @@ export enum Enums {
 	readyOnboardingAction = 2,
 	MAX_LENGTH_ROLE_NAME = 12,
 	LICENSE_THRESHOLD = 5,
+
+	GLOBAL_SEARCH_PAGE_SIZE = 6,
 }
