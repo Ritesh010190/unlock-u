@@ -118,6 +118,7 @@ export const ManageUserPermission: React.FC<any> = (props) => {
 	const handleSavePermission = async () => {
 		let savePermissionObj = {
 			employeeId: selectedUser.employeeId,
+			roleId: selectedRole[0].roleId,
 			permissionRequest: getAllPermissionsStatus(),
 		};
 		setLoader(true);
@@ -125,6 +126,7 @@ export const ManageUserPermission: React.FC<any> = (props) => {
 		if (response && response.data && response.data.status === 200) {
 			enqueueSnackbar(t('userPermissionSuccessMsg'), { variant: 'success', autoHideDuration: 3000 });
 			setOpenManageUserPermDrawer(!openManageUserPermDrawer);
+			props.setUserRoleUpdated(true);
 		} else {
 			const responseAPI = response.data.messageList;
 			const keys = Object.keys(responseAPI);

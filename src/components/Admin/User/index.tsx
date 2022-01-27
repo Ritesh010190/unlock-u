@@ -86,6 +86,7 @@ export const User: React.FC<any> = (props) => {
 	const [selectedTeams, setSelectedTeams] = useState<any>([]);
 	const [openManageUserPermDrawer, setOpenManageUserPermDrawer] = useState<boolean>(false);
 	const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
+	const [userRoleUpdated, setUserRoleUpdated] = useState<boolean>(false);
 
 	const handleClose = () => {
 		setAnchorEl(null);
@@ -121,6 +122,12 @@ export const User: React.FC<any> = (props) => {
 	useEffect(() => {
 		resetListing();
 	}, [props.location]);
+
+	useEffect(() => {
+		if (userRoleUpdated) {
+			resetListing();
+		}
+	}, [userRoleUpdated]);
 
 	const resetListing = () => {
 		setUserList([]);
@@ -419,7 +426,7 @@ export const User: React.FC<any> = (props) => {
 							classes={{
 								popper:
 									licenseDetails.availableLicense === 0 ||
-									(licenseDetails.availableLicense === 0 && licenseDetails.bufferLicense === 0)
+										(licenseDetails.availableLicense === 0 && licenseDetails.bufferLicense === 0)
 										? 'tooltip-admin-layout3'
 										: 'tooltip-admin-layout2',
 							}}
@@ -450,7 +457,7 @@ export const User: React.FC<any> = (props) => {
 							placeholder={t('searchPeople')}
 							value={''}
 							fullWidth
-							onChange={(e) => {}}
+							onChange={(e) => { }}
 							InputProps={{
 								startAdornment: (
 									<InputAdornment position='start'>
@@ -465,7 +472,7 @@ export const User: React.FC<any> = (props) => {
 									<Tooltip title='Clickable Deletable Clickable Deletable' arrow>
 										<Chip
 											label={'Clickable Deletable' + '...'}
-											onDelete={(e) => {}}
+											onDelete={(e) => { }}
 											deleteIcon={
 												<span>
 													<CrossIcon />
@@ -478,7 +485,7 @@ export const User: React.FC<any> = (props) => {
 									<Tooltip title='' arrow>
 										<Chip
 											label='Clickable Deletable'
-											onDelete={(e) => {}}
+											onDelete={(e) => { }}
 											deleteIcon={
 												<span>
 													<CrossIcon />
@@ -491,7 +498,7 @@ export const User: React.FC<any> = (props) => {
 									<Tooltip title='' arrow>
 										<Chip
 											label='Clickable Deletable'
-											onDelete={(e) => {}}
+											onDelete={(e) => { }}
 											deleteIcon={
 												<span>
 													<CrossIcon />
@@ -596,7 +603,7 @@ export const User: React.FC<any> = (props) => {
 							<Typography
 								variant='body2'
 								className={sortingColumn === 'team' ? `sort-title ${sortOrder}` : 'sort-title asc'}
-								// onClick={(e) => sortUserList(e, 'reportingToFirstName')}
+							// onClick={(e) => sortUserList(e, 'reportingToFirstName')}
 							>
 								<span className='sortable-label'>
 									<UserTeamSearchFilter
@@ -877,6 +884,7 @@ export const User: React.FC<any> = (props) => {
 					selectedUser={selectedUser}
 					openManageUserPermDrawer={openManageUserPermDrawer}
 					setOpenManageUserPermDrawer={setOpenManageUserPermDrawer}
+					setUserRoleUpdated={setUserRoleUpdated}
 				/>
 			)}
 			{openCreateUserDrawer && <CreateUser {...props} handleMenuClick={addUserClick} />}
