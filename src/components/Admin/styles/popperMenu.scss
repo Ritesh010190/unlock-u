@@ -15,7 +15,7 @@
 		background: $whiteColor;
 		@include box-shadow(2px 2px 10px $primaryColor2Light1);
 		position: relative;
-		overflow: hidden;
+		//overflow: hidden;
 		.connnector-icon {
 			width: 0.6875em;
 			height: 7px;

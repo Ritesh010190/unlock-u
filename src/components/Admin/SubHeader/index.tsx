@@ -7,7 +7,7 @@ import { addNewRole, addNewUsers } from '../AdminConstant';
 import { AdminListingTabs } from '../AdminListingTabs';
 import { PopperMenu } from '../CommonComponent/PopperMenu';
 import { CreateUser } from '../User/CreateUser/CreateUser';
-import { AddRoleIcon, AddUserIcon } from '../svg/CommonSvgIcon';
+import { AddRoleIcon, AddTeamsIcon, AddUserIcon } from '../svg/CommonSvgIcon';
 import { DialogComponent } from '../CommonComponent/DialogComponent';
 
 export const SubHeader: React.FC<any> = (props) => {
@@ -71,7 +71,17 @@ export const SubHeader: React.FC<any> = (props) => {
 											) : (
 												<></>
 											)}
-
+											<ListItem
+												onClick={(e: any) => {
+													handleClose(e);
+													handleMenuClick(e, 'addNewTeam');
+												}}
+											>
+												<ListItemAvatar>
+													<AddTeamsIcon />
+												</ListItemAvatar>
+												<ListItemText primary={t('addTeamsLabel')} />
+											</ListItem>
 											{checkPermission(getPermissionResult?.employeePermissions, addNewRole) ? (
 												<ListItem
 													onClick={(e: any) => {

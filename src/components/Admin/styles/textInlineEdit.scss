@@ -1,0 +1,85 @@
+@import '../styles/globalVariable.scss';
+
+.user-team-detail {
+	.user-info {
+		width: 60%;
+	}
+}
+.title-inline-field {
+	position: relative;
+}
+.title-field {
+	min-height: 30px;
+	@include flex;
+	align-items: center;
+	.MuiTypography-h4 {
+		//min-height: 30px;
+	}
+}
+body.admin-body-class {
+	.editIcon {
+		width: 20px;
+		height: 20px;
+		margin-left: 5px !important;
+		padding: 0px !important;
+		@include border-radius(100%);
+		svg {
+			width: 14px;
+			height: 14px;
+			path {
+				fill: $primaryColor1;
+			}
+		}
+	}
+	.edit-text-field {
+		position: absolute;
+		top: 0px;
+		left: -11px;
+		width: 100%;
+		.MuiTextField-root {
+			.MuiInputBase-root {
+				padding: 0 10px;
+				background: #efefef;
+				border-radius: 6px 6px 0px 6px;
+				.MuiInputBase-input {
+					padding: 2px 0px 3px;
+				}
+			}
+		}
+		.edit-actions {
+			position: absolute;
+			right: 0;
+			bottom: -24px;
+			button {
+			}
+			.edit-save {
+				background: $primaryColor1;
+				border-radius: 0px 0 3px 3px;
+				padding: 4px 2px;
+				width: 24px;
+				height: 24px;
+				svg {
+					width: 20px;
+					height: 20px;
+					path {
+						fill: $whiteColor;
+					}
+				}
+			}
+			.edit-cancel {
+				padding: 4px 2px;
+				width: 24px;
+				height: 24px;
+				svg {
+					width: 12px;
+					height: 12px;
+					path {
+						fill: $primaryColor1;
+						stroke: $primaryColor1;
+						stroke-width: 3px;
+					}
+				}
+			}
+		}
+	}
+}
