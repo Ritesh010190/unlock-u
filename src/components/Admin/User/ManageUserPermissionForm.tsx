@@ -110,10 +110,8 @@ export const ManageUserPermissionForm: React.FC<any> = (props) => {
 								permissionsTree.map((role: any, roleIndex: number) => (
 									<Box
 										key={roleIndex}
-										className={`${
-											open.permissionOpen && open.id === role.moduleId
-												? 'permission-collapsible-body'
-												: 'permission-collapsible-body'
+										className={`permission-collapsible-body ${
+											open.permissionOpen && open.id === role.moduleId ? 'expand-row' : ''
 										}`}
 									>
 										<Box className='permission-collapsible-head'>
