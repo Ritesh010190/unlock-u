@@ -1,18 +1,6 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import {
-	Box,
-	Tabs,
-	Tab,
-	Collapse,
-	List,
-	Checkbox,
-	Typography,
-	Link,
-	ListItem,
-	Avatar,
-	Button,
-} from '@material-ui/core';
-import { BorderCheckboxIcon, CheckedIcon, PartialCheckedIcon, UnCheckedIcon } from '../svg/formElementIcons';
+import { Box, Tabs, Tab, Collapse, List, Checkbox, Typography, Link, ListItem, Avatar } from '@material-ui/core';
+import { CheckedIcon, PartialCheckedIcon, UnCheckedIcon } from '../svg/formElementIcons';
 import { useTranslation } from 'react-i18next';
 import { ResetIcon, RightArrowIcon } from '../svg/CommonSvgIcon';
 import { OKRButton } from '../../Common/OKRButton';
@@ -35,10 +23,12 @@ export const ManageUserPermissionForm: React.FC<any> = (props) => {
 	} = props;
 
 	const { t } = useTranslation();
-	const [open, setOpen] = useState(false);
+	const [open, setOpen] = React.useState({ permissionOpen: false, id: 0 });
+	const [userPermissionCollapseObj, setUserPermissionCollapseObj] = useState<any>({});
 
-	const handleManagePermission = (e: any) => {
-		setOpen((prev) => !prev);
+	const handleManagePermission = (e: any, roleId: number) => {
+		// setOpen((prev) => !prev);
+		setOpen({ permissionOpen: roleId === open.id ? !open.permissionOpen : true, id: roleId });
 	};
 
 	const stopBubbling = (e: any) => {
@@ -118,10 +108,17 @@ export const ManageUserPermissionForm: React.FC<any> = (props) => {
 							{permissionsTree &&
 								permissionsTree.length > 0 &&
 								permissionsTree.map((role: any, roleIndex: number) => (
-									<Box key={roleIndex} className={`permission-collapsible-body ${open ? 'expand-row' : ''}`}>
+									<Box
+										key={roleIndex}
+										className={`${
+											open.permissionOpen && open.id === role.moduleId
+												? 'permission-collapsible-body'
+												: 'permission-collapsible-body'
+										}`}
+									>
 										<Box className='permission-collapsible-head'>
 											<Box className='permission-collapsible-head-content'>
-												<Box className='rotating-arrow' onClick={handleManagePermission}>
+												<Box className='rotating-arrow' onClick={(e) => handleManagePermission(e, role.moduleId)}>
 													<RightArrowIcon />
 												</Box>
 												<Checkbox
@@ -151,7 +148,12 @@ export const ManageUserPermissionForm: React.FC<any> = (props) => {
 												)}
 											</Box>
 										</Box>
-										<Collapse className='permission-collapsible-content' in={open} timeout='auto' unmountOnExit>
+										<Collapse
+											className='permission-collapsible-content'
+											in={open.permissionOpen && open.id === role.moduleId}
+											timeout='auto'
+											unmountOnExit
+										>
 											<List>
 												{role.permissions.length > 0 &&
 													role.permissions.map((permission: any, permissionIndex: number) => (

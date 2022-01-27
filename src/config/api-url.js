@@ -197,3 +197,4 @@ export const CLONE_ROLE = `${AdminRoles}/roles/clone`;
 export const ASSIGN_USER_TO_ROLE = `${AdminRoles}/employeeRole/assignRole`;
 export const GET_EMPLOYEE_PERMISSION = `${AdminRoles}/employeePermissions`;
 export const SAVE_EMPLOYEE_PERMISSIONS = `${AdminRoles}/employeePermissions`;
+export const GET_ROLE_PERMISSION = `${AdminRoles}/roles/permissions`;
