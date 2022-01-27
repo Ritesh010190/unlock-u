@@ -71,6 +71,7 @@ export const ChangeReportingTo: React.FC<any> = (props) => {
 								optionsList={reportingToOptions}
 								onSelectOption={(value: any) => {
 									setSelectedReportingTo(value);
+									setReportingToOptions([]);
 								}}
 								isMulti={true}
 								placeHolder={t('searchReportingTo')}
