@@ -1,6 +1,6 @@
 import React, { Fragment, useEffect, useState } from 'react';
 import { Box, Tabs, Tab, Collapse, List, Checkbox, Typography, Link, ListItem, Avatar } from '@material-ui/core';
-import { CheckedIcon, UnCheckedIcon } from '../svg/formElementIcons';
+import { CheckedIcon, PartialCheckedIcon, UnCheckedIcon } from '../svg/formElementIcons';
 import { useTranslation } from 'react-i18next';
 import { ResetIcon, RightArrowIcon } from '../svg/CommonSvgIcon';
 import { OKRButton } from '../../Common/OKRButton';
@@ -39,7 +39,7 @@ export const ManageUserPermissionForm: React.FC<any> = (props) => {
 	return (
 		<Fragment>
 			<Tabs className='admin-tabs drawer-tabs' value={0} aria-label='Admin Tabs'>
-				<Tab label={'Permission'} value={0} />
+				<Tab label={t('PermissionsText')} value={0} />
 			</Tabs>
 
 			<Box className='drawer-tabs-panel'>
@@ -129,6 +129,7 @@ export const ManageUserPermissionForm: React.FC<any> = (props) => {
 													indeterminateIcon={<UnCheckedIcon />}
 													checked={role.isActive}
 													onChange={(e) => handleChangeModule(e, roleIndex)}
+													icon={<PartialCheckedIcon />}
 												/>
 												<Box>
 													<Typography variant='body1'>
@@ -160,7 +161,7 @@ export const ManageUserPermissionForm: React.FC<any> = (props) => {
 															<Checkbox
 																key={permission.permissionId}
 																checkedIcon={<CheckedIcon />}
-																// icon={<UnCheckedIcon />}
+																icon={<PartialCheckedIcon />}
 																aria-label='Permission Checkbox'
 																checked={permission.isActive}
 																disabled={!permission.isEditable}
