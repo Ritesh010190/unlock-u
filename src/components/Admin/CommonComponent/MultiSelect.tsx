@@ -123,7 +123,7 @@ export const MultiSelect: React.FC<any> = (props) => {
 		}
 	};
 	return (
-		<Box className={`width-100`}>
+		<Box className={`width-100 `}>
 			<Select
 				key={key}
 				isMulti={isMulti}
@@ -147,7 +147,7 @@ export const MultiSelect: React.FC<any> = (props) => {
 					blurCalled && blurCalled();
 				}}
 				noOptionsMessage={() => (showNoOptions === true ? noOptionsMessage : null)}
-				className={selectClassName}
+				className={`${selectClassName} ${optionsList.length > 0 ? 'menu-open' : ''}`}
 				classNamePrefix={selectClassNamePrefix}
 				isClearable={false}
 				isSearchable={!disableSearch}
