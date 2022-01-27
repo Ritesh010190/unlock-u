@@ -1184,12 +1184,12 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		return false;
 	};
 
-	const handleNatureOfOkr = (e: any) => {
-		setNature(e.target.value);
+	const handleNatureOfOkr = (value: any) => {
+		setNature(value);
 		setGaolAttrDateError({});
 		setGoalsAttribute({
 			...goalsAttribute,
-			goalNatureId: e.target.value,
+			goalNatureId: value,
 		});
 	};
 
@@ -1318,6 +1318,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 												icon={item.okrNatureId === 1 ? <AspirationalIcon /> : <CommittedIcon />}
 												text={item.name}
 												title={item.description}
+												handleClick={() => handleNatureOfOkr(item.okrNatureId)}
+												className={`${item.okrNatureId === nature ? 'active' : ''}`}
 											/>
 										))}
 									</ButtonGroup>
