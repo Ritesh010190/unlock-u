@@ -81,7 +81,7 @@
 			}
 		}
 		.bulk-user-popover {
-			padding-bottom: 1.25em;
+			padding-bottom: 60px;
 			margin-left: -3px;
 			margin-bottom: 5px;
 			position: absolute;
@@ -92,6 +92,9 @@
 			background: $whiteColor;
 			@include border-radius(6px);
 			@include box-shadow(0px 0px 30px $primaryColor2Light2);
+			.change-role-popup {
+				height: 378px;
+			}
 			.connnector-icon {
 				width: 0.6875em;
 				height: 6px;
@@ -187,20 +190,79 @@
 					border-bottom: 0px;
 					bottom: 0px;
 					width: 420px;
+					z-index: 99;
 				}
 			}
 			.bulk-user-popup-actions {
 				@include flex;
 				@include justify-content(flex-end);
 				padding: 0 1.25em;
+				position: absolute;
+				bottom: 25px;
+				width: 100%;
 			}
 			.bulk-user-popup-head {
 				padding: 1em 1.25em;
 				background: $whiteColor;
 				position: relative;
+				z-index: 9;
+				@include border-radius(6px 6px 0 0);
 			}
 			.bulk-user-popup-content {
 				padding: 3.625em 1.25em 2.5em 1.25em;
+			}
+			.select-search-dropdown {
+				&.select-search-dropdown-top {
+					&.menu-open {
+						.react-select__control {
+							@include border-radius(0 0 6px 6px);
+							position: relative;
+							box-shadow: none;
+							border-top: 0px;
+							z-index: 99;
+							.react-select__indicators {
+								.react-select__dropdown-indicator {
+									@include transform(rotate(180deg));
+								}
+							}
+						}
+					}
+					.react-select__value-container {
+						.react-select__multi-value__remove {
+							svg {
+								path {
+									fill: $primaryColor2;
+								}
+							}
+							&:hover {
+								svg {
+									path {
+										fill: $otherColor11;
+									}
+								}
+							}
+						}
+					}
+					.react-select__menu {
+						top: auto;
+						padding-top: 0;
+						padding-bottom: 52px;
+						border: 1.4px solid $primaryColor1;
+						bottom: 0px;
+						@include border-radius(6px);
+						margin: 0;
+						z-index: 9;
+						box-shadow: 0px 0px 5px $primaryColor1Light2;
+						.react-select__menu-list {
+							border-bottom: 1.4px solid $otherColor14;
+							border-top: 0px;
+							max-height: 15.2em;
+							.react-select__option:last-child {
+								border-radius: 0px;
+							}
+						}
+					}
+				}
 			}
 		}
 	}

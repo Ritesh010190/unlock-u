@@ -71,6 +71,7 @@ export const ChangeReportingTo: React.FC<any> = (props) => {
 								optionsList={reportingToOptions}
 								onSelectOption={(value: any) => {
 									setSelectedReportingTo(value);
+									setReportingToOptions([]);
 								}}
 								isMulti={true}
 								placeHolder={t('searchReportingTo')}
@@ -80,8 +81,11 @@ export const ChangeReportingTo: React.FC<any> = (props) => {
 								performSearch={searchReportingTo}
 								closeMenuOnSelect={true}
 								labelTemplate={'avatarLabel'}
-								selectClassName={'select-search-dropdown'}
+								selectClassName={'select-search-dropdown select-search-dropdown-top'}
 								selectClassNamePrefix={'react-select'}
+								blurCalled={() => {
+									setReportingToOptions([]);
+								}}
 							/>
 						</Box>
 					</Box>
