@@ -87,6 +87,8 @@ export const User: React.FC<any> = (props) => {
 	const [selectedTeams, setSelectedTeams] = useState<any>([]);
 	const [openManageUserPermDrawer, setOpenManageUserPermDrawer] = useState<boolean>(false);
 	const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
+	const [userRoleUpdated, setUserRoleUpdated] = useState<boolean>(false);
+
 	const [editUserDetails, setEditUserDetail] = useState<any>({});
 	const [isUserEdited, setIsUserEdited] = useState(false);
 	useEffect(() => {
@@ -134,6 +136,12 @@ export const User: React.FC<any> = (props) => {
 	useEffect(() => {
 		resetListing();
 	}, [props.location]);
+
+	useEffect(() => {
+		if (userRoleUpdated) {
+			resetListing();
+		}
+	}, [userRoleUpdated]);
 
 	const resetListing = () => {
 		setUserList([]);
@@ -776,6 +784,7 @@ export const User: React.FC<any> = (props) => {
 												handleClose={handleClose}
 												includeKebabMenu={true}
 												menuClicked={popperMenuClicked}
+												setPopperMenuClicked={setPopperMenuClicked}
 												{...props}
 												children={
 													<>
@@ -896,6 +905,7 @@ export const User: React.FC<any> = (props) => {
 					selectedUser={selectedUser}
 					openManageUserPermDrawer={openManageUserPermDrawer}
 					setOpenManageUserPermDrawer={setOpenManageUserPermDrawer}
+					setUserRoleUpdated={setUserRoleUpdated}
 				/>
 			)}
 			{openCreateUserDrawer && (
