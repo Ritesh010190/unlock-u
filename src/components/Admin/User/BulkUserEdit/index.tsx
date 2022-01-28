@@ -1,7 +1,7 @@
 import { Box, List, ListItem, ListItemAvatar, ListItemText, Typography } from '@material-ui/core';
 import React, { Fragment, useEffect, useState } from 'react';
 import { OKRButton } from '../../../Common/OKRButton';
-import { KababIcon, TickIcon, UnLockIcon } from '../../svg/CommonSvgIcon';
+import { DeleteIcon, KababIcon, TickIcon, UnLockIcon } from '../../svg/CommonSvgIcon';
 import { ReportingToIcon, RoleIcon } from '../../svg/formElementIcons';
 import { useTranslation } from 'react-i18next';
 import '../../styles/bulkUserEdit.scss';
@@ -10,7 +10,7 @@ import { Enums } from '../../../../config/enums';
 import { useSnackbar } from 'notistack';
 import { PopperMenu } from '../../CommonComponent/PopperMenu';
 import { checkPermission } from '../../../../config/rolePermission';
-import { DeleteIcon } from '../../../../config/svg/CommonSvg';
+
 import { deleteUsers } from '../../AdminConstant';
 import { DialogComponent } from '../../CommonComponent/DialogComponent';
 import { ChangeBulkRole } from './ChangeBulkRole';
@@ -27,7 +27,7 @@ export const BulkUserEdit: React.FC<any> = (props) => {
 	const [selectedRole, setSelectedRole] = useState([{ roleId: 0 }]);
 
 	const [reportingToOptions, setReportingToOptions] = useState<any>([]);
-	const [selectedReportingTo, setSelectedReportingTo] = useState([{ employeeId: 0 }]);
+	const [selectedReportingTo, setSelectedReportingTo] = useState<any>([]);
 
 	const [openDialog, setOpenDialog] = useState({ type: '', open: false, id: 0 });
 	const { enqueueSnackbar } = useSnackbar();
@@ -150,7 +150,9 @@ export const BulkUserEdit: React.FC<any> = (props) => {
 		if (type === 1 && openDialog.type === 'changeRole') {
 			handleUpdateRole(selectedRole[0].roleId);
 		} else if (type === 1 && openDialog.type === 'changeReportingTo') {
-			//handleUpdateReportingTo(selectedReportingTo[0].employeeId);
+			if (selectedReportingTo.length > 0) {
+				handleUpdateReportingTo(selectedReportingTo[0].employeeId);
+			}
 		}
 		setOpenDialog({ type: '', open: false, id: 0 });
 	};
@@ -241,6 +243,7 @@ export const BulkUserEdit: React.FC<any> = (props) => {
 						popperPlacement={'right'}
 						handleClose={handleClose}
 						{...props}
+						popperClassName={'popper-menu popper-menu-type2'}
 						children={
 							<>
 								{checkPermission(getPermissionResult?.employeePermissions, deleteUsers) ? (

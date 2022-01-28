@@ -101,4 +101,26 @@
 			}
 		}
 	}
+	&.popper-menu-type2 {
+		max-width: 205px;
+		.popper-menu-inner {
+			max-height: 205px;
+		}
+		.MuiPaper-root {
+			overflow: hidden;
+			ul {
+				li {
+					padding-top: 0.625em;
+					padding-bottom: 0.625em;
+					min-height: 44px;
+					.MuiListItemAvatar-root {
+						svg {
+							max-width: 0.875em;
+							max-height: 0.875em;
+						}
+					}
+				}
+			}
+		}
+	}
 }

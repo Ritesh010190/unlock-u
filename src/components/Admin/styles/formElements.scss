@@ -232,6 +232,11 @@ body.admin-body-class {
 					bottom: -26px !important;
 					z-index: 9;
 				}
+				.Mui-disabled{
+					input{
+						opacity:0.6;
+					}
+				}
 			}
 		}
 		&.drawer-field-col1-bigsize {

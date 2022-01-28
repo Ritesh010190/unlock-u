@@ -968,7 +968,7 @@
 	"unlockUsersLabel": "Unlock Users?",
 	"unlockUsersFor48H": "For next 48hours Users will be able to create and manage OKRs.",
 	"changeRoleAlert": "Are you sure you want to proceed? <br />All previous permissions will be over written.",
-	"changeReportingToAlert": "Are you sure you want to proceed? <br />All previous Reporting To will be over written.",
+	"changeReportingToAlert": "Are you sure you want to proceed? <br />The reporting-to field will be updated for all the selected users?",
 	"noRecordsAdded": "No Records Added",
 	"downloadErrorReportsText": "Download Error Reports",
 	"bulkUploadDragText": "Drag & Drop template to Upload, or",
@@ -976,5 +976,6 @@
 	"userPermissionsLabel": "User Permissions",
 	"resetAllLabel": "Reset All",
 	"editUserDetailsText":"Edit User Details",
+	"editUserHeader": "Manage User",
 	"addTeamsLabel":"Add Teams"
 }

@@ -67,10 +67,11 @@ export const ChangeReportingTo: React.FC<any> = (props) => {
 							</Box>
 							<MultiSelect
 								key={'reportingTo'}
-								selectedOptions={selectedReportingTo[0].employeeId ? selectedReportingTo : ''}
+								selectedOptions={selectedReportingTo}
 								optionsList={reportingToOptions}
 								onSelectOption={(value: any) => {
 									setSelectedReportingTo(value);
+									setReportingToOptions([]);
 								}}
 								isMulti={true}
 								placeHolder={t('searchReportingTo')}
@@ -80,18 +81,21 @@ export const ChangeReportingTo: React.FC<any> = (props) => {
 								performSearch={searchReportingTo}
 								closeMenuOnSelect={true}
 								labelTemplate={'avatarLabel'}
-								selectClassName={'select-search-dropdown'}
+								selectClassName={'select-search-dropdown select-search-dropdown-top'}
 								selectClassNamePrefix={'react-select'}
+								blurCalled={() => {
+									setReportingToOptions([]);
+								}}
 							/>
 						</Box>
 					</Box>
 					<Box className='bulk-user-popup-actions'>
 						<OKRButton className='btn-link' text={t('cancel')} handleClick={() => setOpenChangeReportingTo(false)} />
 						<OKRButton
-							disabled={selectedReportingTo[0].employeeId <= 0}
+							disabled={selectedReportingTo.length <= 0}
 							className='btn-primary'
 							text={t('update')}
-							handleClick={() => (selectedReportingTo ? confirmUpdate(selectedReportingTo) : {})}
+							handleClick={() => (selectedReportingTo.length > 0 ? confirmUpdate(selectedReportingTo) : {})}
 						/>
 					</Box>
 				</Box>

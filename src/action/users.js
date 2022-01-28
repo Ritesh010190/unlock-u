@@ -100,32 +100,9 @@ export const addAdUsers = (data) => {
 	};
 };
 
-const editUsersPending = () => ({
-	type: actionTypes.EDIT_USERS_PENDING,
-});
-const editUsersCompleted = (payload) => ({
-	type: actionTypes.EDIT_USERS_SUCCESS,
-	payload,
-});
-const editUsersFailed = (error) => ({
-	type: actionTypes.EDIT_USERS_FAILED,
-	error,
-});
-
 export const editUsers = (data) => {
-	return (dispatch) => {
-		dispatch(editUsersPending());
-		return editUsersAPI(data)
-			.then((response) => {
-				if (response.data.status === 200) {
-					dispatch(editUsersCompleted(response.data));
-				} else {
-					dispatch(editUsersFailed(response.data));
-				}
-			})
-			.catch(() => {
-				dispatch(editUsersFailed('failed'));
-			});
+	return () => {
+		return editUsersAPI(data);
 	};
 };
 

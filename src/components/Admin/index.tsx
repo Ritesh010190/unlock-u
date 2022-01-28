@@ -67,6 +67,7 @@ export const Admin: React.FC<any> = (props: any) => {
 						tabSelected={tabSelected}
 						addUserClick={handleMenuClick}
 						openCreateUserDrawer={openCreateUserDrawer}
+						setOpenCreateUserDrawer={setOpenCreateUserDrawer}
 					/>
 				</AdminTabPanel>
 				<AdminTabPanel value={tabSelected} index={1} className='admin-role-tab'>
