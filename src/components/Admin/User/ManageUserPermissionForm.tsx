@@ -2,7 +2,7 @@ import React, { Fragment, useEffect, useState } from 'react';
 import { Box, Tabs, Tab, Collapse, List, Checkbox, Typography, Link, ListItem, Avatar } from '@material-ui/core';
 import { CheckedIcon, PartialCheckedIcon, UnCheckedIcon } from '../svg/formElementIcons';
 import { useTranslation } from 'react-i18next';
-import { ResetIcon, RightArrowIcon } from '../svg/CommonSvgIcon';
+import { ResetIcon, RightArrowIcon, StarIcon } from '../svg/CommonSvgIcon';
 import { OKRButton } from '../../Common/OKRButton';
 import { MultiSelect } from '../CommonComponent/MultiSelect';
 import { NoSearchRecord } from '../CommonComponent/NoSearchRecord';
@@ -132,6 +132,9 @@ export const ManageUserPermissionForm: React.FC<any> = (props) => {
 												<Box>
 													<Typography variant='body1'>
 														{role.moduleName} {role.isIndividual && '*'}
+														{/* <sup>
+															<StarIcon />
+														</sup> */}
 													</Typography>
 													<Typography className='subtitle3'>{role.description}</Typography>
 												</Box>

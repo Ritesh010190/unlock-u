@@ -40,6 +40,7 @@ import {
 	EditUserIcon,
 	SearchIcon,
 	CrossIcon,
+	StarIcon,
 } from '../svg/CommonSvgIcon';
 import { UserTeamSearchFilter } from './UserTeamsSearchFilter';
 import AlertDialog from '../../Common/Dialog';
@@ -833,7 +834,17 @@ export const User: React.FC<any> = (props) => {
 										</Box>
 									</ListItem>
 									<ListItem className='user-col2'>
-										<Chip label={user.roleName} />
+										<Chip
+											//add class when starIcon is visable className='chip-star'
+											label={
+												<>
+													{user.roleName}
+													{/* <sup>
+														<StarIcon />
+													</sup> */}
+												</>
+											}
+										/>
 									</ListItem>
 									<ListItem className='user-col3'>
 										<Typography variant='h4'>{user?.employeeCode}</Typography>

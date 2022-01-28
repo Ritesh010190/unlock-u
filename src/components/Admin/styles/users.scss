@@ -332,6 +332,11 @@
 			.MuiIconButton-label {
 				background: url(../images/down-arrow-blue.svg) no-repeat 6px center;
 			}
+			&.Mui-disabled {
+				.MuiIconButton-label {
+					@include transform(rotate(-90deg));
+				}
+			}
 		}
 		.MuiTablePagination-toolbar {
 			min-height: auto;
@@ -629,6 +634,13 @@
 				}
 				.permission-collapsible-head-content {
 					@include flex;
+					.MuiTypography-body1 {
+						sup {
+							line-height: 8px;
+							display: inline-block;
+							vertical-align: top;
+						}
+					}
 				}
 			}
 			.permission-collapsible-content {
@@ -653,7 +665,7 @@
 				}
 			}
 			&.expand-row {
-				.permission-collapsible-head{
+				.permission-collapsible-head {
 					background: $otherColor14;
 				}
 				.rotating-arrow {
