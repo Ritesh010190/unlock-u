@@ -17,7 +17,7 @@ import { ChangeBulkRole } from './ChangeBulkRole';
 import { ChangeReportingTo } from './ChangeReportingTo';
 
 export const BulkUserEdit: React.FC<any> = (props) => {
-	const { checkedUser, rolesDataResult, getActiveRoles, getPermissionResult, resetListing } = props;
+	const { checkedUser, rolesDataSuccess, rolesDataResult, getActiveRoles, getPermissionResult, resetListing } = props;
 	const { t } = useTranslation();
 	const [open, setOpen] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState(null);
@@ -78,7 +78,7 @@ export const BulkUserEdit: React.FC<any> = (props) => {
 			setRolesOptions(rolesOptionsList);
 			setSelectedRole(defaultRole);
 		}
-	}, []);
+	}, [rolesDataSuccess]);
 
 	const handleUpdateRole = async (roleId: number) => {
 		const employeeIds = checkedUser.map((item: any) => {

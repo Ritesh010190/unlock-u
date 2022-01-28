@@ -152,9 +152,9 @@ export const User: React.FC<any> = (props) => {
 		setPageSize(10);
 		fetchUsers({
 			listingPageIndex: 1,
-			lisingPageSize: 10,
-			sortingColumn: '',
-			sortOrder: '',
+			lisingPageSize: pageSize,
+			sortingColumn: sortingColumn,
+			sortOrder: sortOrder,
 			teamToFilter: [],
 		});
 	};
