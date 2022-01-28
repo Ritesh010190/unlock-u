@@ -537,8 +537,8 @@ export const User: React.FC<any> = (props) => {
 														</Tooltip>
 													) : (
 														<Chip
-															label={user.substring(0, 20) + '...'}
-															onDelete={(e) => {}}
+															label={user}
+															onDelete={(e) => clearSearch(user)}
 															deleteIcon={
 																<span>
 																	<CrossIcon />
@@ -565,6 +565,8 @@ export const User: React.FC<any> = (props) => {
 													setOpen={setOpenUserSearch}
 													anchorEl={anchorElUserSearch}
 													setAnchorEl={setAnchorElUserSearch}
+													searchTextArray={searchTextArray}
+													clearSearch={clearSearch}
 												/>
 											</ListItem>
 											<ListItem className='clear-all'>
