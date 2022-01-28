@@ -180,6 +180,7 @@
 						border-top: 0px;
 						border-bottom: 1.4px solid $primaryColor1;
 						@include border-radius(0 0 6px 6px);
+						z-index: 999;
 					}
 				}
 				.user-role__menu {
@@ -191,6 +192,13 @@
 					bottom: 0px;
 					width: 420px;
 					z-index: 99;
+					.user-role__menu-list {
+						max-height: 246px;
+						.user-role__option {
+							padding-top: 0.81em;
+							padding-bottom: 0.81em;
+						}
+					}
 				}
 			}
 			.bulk-user-popup-actions {
