@@ -1,5 +1,5 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import React, { Fragment, useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
 	Typography,
 	List,
@@ -13,7 +13,6 @@ import {
 	Chip,
 	ListItemAvatar,
 	ListItemText,
-	InputBase,
 	TextField,
 	InputAdornment,
 } from '@material-ui/core';
@@ -26,7 +25,6 @@ import {
 	getUserName,
 } from '../../../config/utils';
 import '../../Admin/styles/users.scss';
-import _ from 'lodash';
 import { useTranslation } from 'react-i18next';
 import { checkPermission } from '../../../config/rolePermission';
 import { deleteUsers, editUsers } from '../AdminConstant';
@@ -34,18 +32,15 @@ import { NoAdminRecords } from '../CommonComponent/NoAdminRecords';
 import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../svg/formElementIcons';
 import { OKRButton } from '../../Common/OKRButton';
 import {
-	KababIcon,
 	UnLockIcon,
 	LockIcon,
 	SortingIcon,
 	EditIcon,
-	BottomArrowIcon,
 	DeleteIcon,
 	EditUserIcon,
 	SearchIcon,
 	CrossIcon,
 	StarIcon,
-	// ManageUserIcon,
 } from '../svg/CommonSvgIcon';
 import { UserTeamSearchFilter } from './UserTeamsSearchFilter';
 import AlertDialog from '../../Common/Dialog';
@@ -76,7 +71,6 @@ export const User: React.FC<any> = (props) => {
 	const [userList, setUserList] = useState([]);
 	const [checkedUser, setCheckedUser] = useState<any>([]);
 	const [checkedAll, setCheckedAll] = useState(false);
-	const [doNotUnlock, setDoNotUnlock] = useState(false);
 	const [userDetail, setUserDetail] = useState(initialUserDetail);
 	const [modalProps, setModalProps] = useState({ open: false, message: '', type: '' });
 	const { enqueueSnackbar } = useSnackbar();
@@ -84,7 +78,6 @@ export const User: React.FC<any> = (props) => {
 	const [openDeleteDialog, setOpenDeleteDialog] = useState<boolean>(false);
 	const [selectedUser, setSelectedUser] = useState<any>({});
 	const [anchorEl, setAnchorEl] = useState(null);
-	const [open, setOpen] = useState<any>({});
 	const [selectedTeams, setSelectedTeams] = useState<any>([]);
 	const [openManageUserPermDrawer, setOpenManageUserPermDrawer] = useState<boolean>(false);
 	const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
@@ -100,13 +93,6 @@ export const User: React.FC<any> = (props) => {
 	}, [openCreateUserDrawer]);
 	const handleClose = () => {
 		setAnchorEl(null);
-		setOpen({});
-	};
-
-	const handleKebabClick = (event: any, user: any) => {
-		setAnchorEl(anchorEl ? null : event.currentTarget);
-		let key = `user${user.employeeId}`;
-		setOpen({ [key]: true });
 	};
 
 	useEffect(() => {
@@ -150,13 +136,13 @@ export const User: React.FC<any> = (props) => {
 		setCheckedAll(false);
 		setCheckedUser([]);
 		setPageIndex(1);
-		setPageSize(10);
 		fetchUsers({
 			listingPageIndex: 1,
 			lisingPageSize: pageSize,
 			sortingColumn: sortingColumn,
 			sortOrder: sortOrder,
 			teamToFilter: [],
+			finder: [],
 		});
 	};
 
@@ -166,12 +152,14 @@ export const User: React.FC<any> = (props) => {
 		sortingColumn = '',
 		sortOrder = '',
 		teamToFilter = [],
+		finder = [],
 	}: {
 		listingPageIndex: number;
 		lisingPageSize: number;
 		sortingColumn: string;
 		sortOrder: string;
 		teamToFilter: any;
+		finder: any;
 	}) => {
 		listingPageIndex = listingPageIndex > 0 ? listingPageIndex : 1;
 		props.getUsersList({
@@ -179,7 +167,7 @@ export const User: React.FC<any> = (props) => {
 			pageSize: lisingPageSize,
 			sortingText: sortingColumn,
 			order: sortOrder,
-			finder: [],
+			finder: finder,
 			teamToFilter: teamToFilter,
 		});
 	};
@@ -197,10 +185,6 @@ export const User: React.FC<any> = (props) => {
 		}
 	};
 	const handleChecked = (e: any, user: any) => {
-		if (user.lockStatus === -1) {
-			setDoNotUnlock(true);
-		}
-
 		if (e.target.checked) {
 			setCheckedUser([
 				...checkedUser,
@@ -268,13 +252,7 @@ export const User: React.FC<any> = (props) => {
 					enqueueSnackbar('User unlocked successfully', { variant: 'success', autoHideDuration: 3000 });
 					setCheckedAll(false);
 					setCheckedUser([]);
-					fetchUsers({
-						listingPageIndex: pageIndex,
-						lisingPageSize: pageSize,
-						sortingColumn: '',
-						sortOrder: '',
-						teamToFilter: [],
-					});
+					resetListing();
 				} else if (response.data.status === 400) {
 					const responseAPI = response.data.messageList;
 					const keys = Object.keys(responseAPI);
@@ -311,6 +289,7 @@ export const User: React.FC<any> = (props) => {
 			sortingColumn: column,
 			sortOrder: newSortOrder,
 			teamToFilter: selectedTeams,
+			finder: searchTextArray,
 		});
 		setSortingColumn(column);
 	};
@@ -330,6 +309,7 @@ export const User: React.FC<any> = (props) => {
 			sortingColumn: sortingColumn,
 			sortOrder: sortOrder,
 			teamToFilter: selectedTeams,
+			finder: searchTextArray,
 		});
 	};
 
@@ -344,30 +324,64 @@ export const User: React.FC<any> = (props) => {
 			sortingColumn: sortingColumn,
 			sortOrder: sortOrder,
 			teamToFilter: selectedTeams,
+			finder: searchTextArray,
 		});
 	};
 	/***** ==========  Pagination End =========== *****/
 
 	/***** ========== Top User Searching =========== *****/
 	const [searchTextArray, setSearchTextArray] = useState([]);
+	const [searchValue, setSearchValue] = useState('');
+	const handleChange = (e: any) => {
+		setSearchValue(e.target.value);
+	};
+	const searchClicked = (e: any) => {
+		if (e.key === 'Enter') {
+			if (e.target.value && e.target.value.trim() !== '') {
+				handleSearch(e.target.value);
+			}
+			setSearchValue('');
+		}
+	};
 	const handleSearch = (value: any) => {
 		setCheckedAll(false);
 		const updatedValue: any = [...searchTextArray, value];
 		setPageIndex(1);
 		setSearchTextArray(updatedValue);
-		fetchUsers({ listingPageIndex: 1, lisingPageSize: pageSize, sortingColumn: '', sortOrder: '', teamToFilter: [] });
+		fetchUsers({
+			listingPageIndex: 1,
+			lisingPageSize: pageSize,
+			sortingColumn: '',
+			sortOrder: '',
+			teamToFilter: [],
+			finder: updatedValue,
+		});
 	};
 	const clearSearch = (searchText: any) => {
 		setCheckedAll(false);
 		if (searchText === 'all') {
 			setPageIndex(1);
 			setSearchTextArray([]);
-			fetchUsers({ listingPageIndex: 1, lisingPageSize: pageSize, sortingColumn: '', sortOrder: '', teamToFilter: [] });
+			fetchUsers({
+				listingPageIndex: 1,
+				lisingPageSize: pageSize,
+				sortingColumn: '',
+				sortOrder: '',
+				teamToFilter: [],
+				finder: [],
+			});
 		} else {
 			const newArray = searchTextArray.filter((item) => item !== searchText);
 			setPageIndex(1);
 			setSearchTextArray(newArray);
-			fetchUsers({ listingPageIndex: 1, lisingPageSize: pageSize, sortingColumn: '', sortOrder: '', teamToFilter: [] });
+			fetchUsers({
+				listingPageIndex: 1,
+				lisingPageSize: pageSize,
+				sortingColumn: '',
+				sortOrder: '',
+				teamToFilter: [],
+				finder: newArray,
+			});
 		}
 	};
 	/***** ========== Top User Searching End =========== *****/
@@ -391,6 +405,7 @@ export const User: React.FC<any> = (props) => {
 				sortingColumn: '',
 				sortOrder: '',
 				teamToFilter: [],
+				finder: [],
 			});
 			setSelectedUser({});
 			props.getLicenseDetails();
@@ -489,9 +504,10 @@ export const User: React.FC<any> = (props) => {
 						<TextField
 							className='search-text-field'
 							placeholder={t('searchPeople')}
-							value={''}
 							fullWidth
-							onChange={(e) => {}}
+							value={searchValue}
+							onChange={(e) => handleChange(e)}
+							onKeyDown={(e) => searchClicked(e)}
 							InputProps={{
 								startAdornment: (
 									<InputAdornment position='start'>
@@ -500,68 +516,69 @@ export const User: React.FC<any> = (props) => {
 								),
 							}}
 						/>
-						<Box className='user-search-chip'>
-							<List>
-								<ListItem>
-									<Tooltip title='Clickable Deletable Clickable Deletable' arrow>
-										<Chip
-											label={'Clickable Deletable' + '...'}
-											onDelete={(e) => {}}
-											deleteIcon={
-												<span>
-													<CrossIcon />
-												</span>
-											}
-										/>
-									</Tooltip>
-								</ListItem>
-								<ListItem>
-									<Tooltip title='' arrow>
-										<Chip
-											label='Clickable Deletable'
-											onDelete={(e) => {}}
-											deleteIcon={
-												<span>
-													<CrossIcon />
-												</span>
-											}
-										/>
-									</Tooltip>
-								</ListItem>
-								<ListItem>
-									<Tooltip title='' arrow>
-										<Chip
-											label='Clickable Deletable'
-											onDelete={(e) => {}}
-											deleteIcon={
-												<span>
-													<CrossIcon />
-												</span>
-											}
-										/>
-									</Tooltip>
-								</ListItem>
-								<ListItem
-									className='search-more'
-									aria-owns={openUserSearch ? 'mouse-over-popover' : undefined}
-									aria-haspopup='true'
-									onMouseOver={isOnHoverVisible && handleUserOpen}
-									onMouseLeave={isOnHoverVisible && handleUserClose}
-								>
-									<Typography>{2}+</Typography>
-									<UserSearchListPopover
-										{...props}
-										open={openUserSearch}
-										setOpen={setOpenUserSearch}
-										anchorEl={anchorElUserSearch}
-										setAnchorEl={setAnchorElUserSearch}
-									/>
-								</ListItem>
-								<ListItem className='clear-all'>
-									<OKRButton className='btn-link' text={'Clear All'}></OKRButton>
-								</ListItem>
-							</List>
-						</Box>
+						{searchTextArray && searchTextArray.length > 0 && (
+							<Box className='user-search-chip'>
+								<List>
+									{searchTextArray.map((user: any, idx) => {
+										if (idx < 3)
+											return (
+												<ListItem key={`user${user}${idx}`}>
+													{user.length > 20 ? (
+														<Tooltip title={user} arrow>
+															<Chip
+																label={user.substring(0, 20) + '...'}
+																onDelete={(e) => clearSearch(user)}
+																deleteIcon={
+																	<span>
+																		<CrossIcon />
+																	</span>
+																}
+															/>
+														</Tooltip>
+													) : (
+														<Chip
+															label={user.substring(0, 20) + '...'}
+															onDelete={(e) => {}}
+															deleteIcon={
+																<span>
+																	<CrossIcon />
+																</span>
+															}
+														/>
+													)}
+												</ListItem>
+											);
+									})}
+									{searchTextArray && searchTextArray.length > 3 && (
+										<>
+											<ListItem
+												className='search-more'
+												aria-owns={openUserSearch ? 'mouse-over-popover' : undefined}
+												aria-haspopup='true'
+												onMouseOver={isOnHoverVisible && handleUserOpen}
+												onMouseLeave={isOnHoverVisible && handleUserClose}
+											>
+												<Typography>{searchTextArray.length - 3}+</Typography>
+												<UserSearchListPopover
+													{...props}
+													open={openUserSearch}
+													setOpen={setOpenUserSearch}
+													anchorEl={anchorElUserSearch}
+													setAnchorEl={setAnchorElUserSearch}
+												/>
+											</ListItem>
+											<ListItem className='clear-all'>
+												<OKRButton
+													className='btn-link'
+													handleClick={() => clearSearch('all')}
+													text={'Clear All'}
+												></OKRButton>
+											</ListItem>
+										</>
+									)}
+								</List>
+							</Box>
+						)}
 					</Box>
 				</Box>
 				{checkedUser && checkedUser.length > 0 && (
