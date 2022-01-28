@@ -44,7 +44,7 @@
 			min-height: 2.3125em;
 			margin-right: 2px;
 			li {
-				padding: 0 6px;
+				padding: 0 10px;
 				svg {
 					width: 16px;
 					height: 16px;
@@ -61,12 +61,10 @@
 					}
 				}
 				&:last-child {
-					//padding: 0;
-					// &.active {
-					// 	.MuiButton-root {
-					// 		background-color: $whiteColorLight2;
-					// 	}
-					// }
+					padding: 0 6px;
+				}
+				&:nth-last-child(2) {
+					padding: 0 6px;
 				}
 				&.active-whiteColor {
 					.action-btn.MuiButton-root {
@@ -101,7 +99,7 @@
 				background: $whiteColor;
 				position: absolute;
 				bottom: -6px;
-				left: 19px;
+				left: 23px;
 				//@include box-shadow(31px 42px 25px 0px $primaryColor2Light1);
 				&::before,
 				&:after {
@@ -180,6 +178,7 @@
 						border-top: 0px;
 						border-bottom: 1.4px solid $primaryColor1;
 						@include border-radius(0 0 6px 6px);
+						z-index: 999;
 					}
 				}
 				.user-role__menu {
@@ -191,6 +190,13 @@
 					bottom: 0px;
 					width: 420px;
 					z-index: 99;
+					.user-role__menu-list {
+						max-height: 246px;
+						.user-role__option {
+							padding-top: 0.81em;
+							padding-bottom: 0.81em;
+						}
+					}
 				}
 			}
 			.bulk-user-popup-actions {

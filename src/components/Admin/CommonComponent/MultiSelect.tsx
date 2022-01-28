@@ -5,6 +5,7 @@ import _ from 'lodash';
 import { Avatar, Box, List, ListItem, Typography } from '@material-ui/core';
 import { getUserName } from '../../../config/utils';
 import { LeaderIcon, TeamCountIcon } from '../svg/formElementIcons';
+import { StarIcon } from '../svg/CommonSvgIcon';
 
 export const MultiSelect: React.FC<any> = (props) => {
 	const {
@@ -32,8 +33,12 @@ export const MultiSelect: React.FC<any> = (props) => {
 		switch (labelTemplate) {
 			case 'onlyLabel':
 				return (
+					// add class here 'chip-star when star icon will be show'
 					<Box className='role-info'>
 						<Typography variant='h4'>{label}</Typography>
+						{/* <sup>
+							<StarIcon />
+						</sup> */}
 					</Box>
 				);
 			case 'avatarLabel':
