@@ -332,6 +332,11 @@
 			.MuiIconButton-label {
 				background: url(../images/down-arrow-blue.svg) no-repeat 6px center;
 			}
+			&.Mui-disabled {
+				.MuiIconButton-label {
+					@include transform(rotate(-90deg));
+				}
+			}
 		}
 		.MuiTablePagination-toolbar {
 			min-height: auto;
