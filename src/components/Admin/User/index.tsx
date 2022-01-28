@@ -149,7 +149,6 @@ export const User: React.FC<any> = (props) => {
 		setCheckedAll(false);
 		setCheckedUser([]);
 		setPageIndex(1);
-		setPageSize(10);
 		fetchUsers({
 			listingPageIndex: 1,
 			lisingPageSize: pageSize,
