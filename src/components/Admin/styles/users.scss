@@ -629,6 +629,13 @@
 				}
 				.permission-collapsible-head-content {
 					@include flex;
+					.MuiTypography-body1 {
+						sup {
+							line-height: 10px;
+							display: inline-block;
+							vertical-align: top;
+						}
+					}
 				}
 			}
 			.permission-collapsible-content {
@@ -653,7 +660,7 @@
 				}
 			}
 			&.expand-row {
-				.permission-collapsible-head{
+				.permission-collapsible-head {
 					background: $otherColor14;
 				}
 				.rotating-arrow {
