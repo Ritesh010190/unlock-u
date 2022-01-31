@@ -3,7 +3,7 @@ import { Box, Button, ClickAwayListener, ListItemText, MenuItem, MenuList, Poppe
 import { CrossIcon } from '../svg/CommonSvgIcon';
 
 export const UserSearchListPopover: React.FC<any> = (props) => {
-	const { open, anchorEl, setOpen, setAnchorEl } = props;
+	const { open, anchorEl, setOpen, setAnchorEl, searchTextArray, clearSearch } = props;
 	const handleClose = () => {
 		setOpen(false);
 		setAnchorEl(null);
@@ -19,38 +19,26 @@ export const UserSearchListPopover: React.FC<any> = (props) => {
 		<Popper className='user-search-list-popover' open={open} anchorEl={anchorEl} transition placement='bottom-end'>
 			<ClickAwayListener onClickAway={handleClose}>
 				<Box className='' onKeyDown={handleListKeyDown}>
-					<MenuList className='search-details-list'>
-						<MenuItem key={`filter`}>
-							<ListItemText>{'user'}</ListItemText>
-							<Button
-								onClick={() => {
-									handleClose();
-								}}
-							>
-								<CrossIcon />
-							</Button>
-						</MenuItem>
-						<MenuItem key={`filter`}>
-							<ListItemText>{'user'}</ListItemText>
-							<Button
-								onClick={() => {
-									handleClose();
-								}}
-							>
-								<CrossIcon />
-							</Button>
-						</MenuItem>
-						<MenuItem key={`filter`}>
-							<ListItemText>{'user'}</ListItemText>
-							<Button
-								onClick={() => {
-									handleClose();
-								}}
-							>
-								<CrossIcon />
-							</Button>
-						</MenuItem>
-					</MenuList>
+					{searchTextArray &&
+						searchTextArray.map((user: any, idx: any) => {
+							if (idx >= 3) {
+								return (
+									<MenuList className='search-details-list'>
+										<MenuItem key={`filter`}>
+											<ListItemText>{user}</ListItemText>
+											<Button
+												onClick={() => {
+													handleClose();
+													clearSearch(user);
+												}}
+											>
+												<CrossIcon />
+											</Button>
+										</MenuItem>
+									</MenuList>
+								);
+							}
+						})}
 				</Box>
 			</ClickAwayListener>
 		</Popper>
