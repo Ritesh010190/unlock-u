@@ -33,15 +33,26 @@ export const CreateUserDrawerForm: React.FC<any> = (props) => {
 
 	return (
 		<Fragment>
-			<Tabs
-				className='admin-tabs drawer-tabs'
-				value={selectedAddNewUserTab}
-				onChange={handleTabChange}
-				aria-label='Admin Tabs'
-			>
-				<Tab label={t('addUserTabLabelText')} value={0} {...a11yProps(0)} />
-				<Tab label={t('addBulkUserLabel')} value={1} {...a11yProps(1)} />
-			</Tabs>
+			{isEditForm === true ? (
+				<Tabs
+					className='admin-tabs drawer-tabs'
+					value={selectedAddNewUserTab}
+					onChange={handleTabChange}
+					aria-label='Admin Tabs'
+				>
+					<Tab label={t('editUserDetailsText')} value={0} {...a11yProps(0)} />
+				</Tabs>
+			) : (
+				<Tabs
+					className='admin-tabs drawer-tabs'
+					value={selectedAddNewUserTab}
+					onChange={handleTabChange}
+					aria-label='Admin Tabs'
+				>
+					<Tab label={t('addUserTabLabelText')} value={0} {...a11yProps(0)} />
+					<Tab label={t('addBulkUserLabel')} value={1} {...a11yProps(1)} />
+				</Tabs>
+			)}
 			<Box className='drawer-tabs-panel'>
 				{selectedAddNewUserTab === 0 && (
 					<CreateUserForm
