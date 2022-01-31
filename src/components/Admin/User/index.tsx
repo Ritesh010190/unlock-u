@@ -871,6 +871,7 @@ export const User: React.FC<any> = (props) => {
 									<ListItem className='user-col2'>
 										<Chip
 											//add class when starIcon is visable className='chip-star'
+											className={user?.isIndividualPermission ? 'chip-star' : ''}
 											label={
 												<>
 													{user.roleName}
