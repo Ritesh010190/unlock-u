@@ -40,6 +40,7 @@ import {
 	EditUserIcon,
 	SearchIcon,
 	CrossIcon,
+	StarIcon,
 } from '../svg/CommonSvgIcon';
 import { UserTeamSearchFilter } from './UserTeamsSearchFilter';
 import AlertDialog from '../../Common/Dialog';
