@@ -827,6 +827,44 @@ export const User: React.FC<any> = (props) => {
 											) : (
 												<></>
 											)}
+											<PopperMenu
+												className={'user-menu-btn'}
+												anchorEl={anchorEl}
+												handleClose={handleClose}
+												includeKebabMenu={true}
+												menuClicked={popperMenuClicked}
+												setPopperMenuClicked={setPopperMenuClicked}
+												{...props}
+												children={
+													<>
+														{checkPermission(getPermissionResult?.employeePermissions, editUsers) ? (
+															<ListItem
+																onClick={(e) => {
+																	handleManagePermission(e, user);
+																	setPopperMenuClicked(!popperMenuClicked);
+																}}
+															>
+																<ListItemAvatar>
+																	<EditUserIcon />
+																</ListItemAvatar>
+																<ListItemText primary={t('managePermissionsLabel')} />
+															</ListItem>
+														) : (
+															<></>
+														)}
+														{checkPermission(getPermissionResult?.employeePermissions, deleteUsers) ? (
+															<ListItem onClick={(e) => handleDeleteUser(e, user)}>
+																<ListItemAvatar>
+																	<DeleteIcon />
+																</ListItemAvatar>
+																<ListItemText primary={t('delete')} />
+															</ListItem>
+														) : (
+															<></>
+														)}
+													</>
+												}
+											></PopperMenu>
 										</Box>
 									</ListItem>
 
