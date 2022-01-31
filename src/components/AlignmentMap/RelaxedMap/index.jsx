@@ -90,8 +90,8 @@ export default class RelaxedMap extends SampleBase {
 							? okrObj[j.objectiveId].okrScore
 							: j.score
 						: krObj[j.objectiveId]
-							? krObj[j.objectiveId].krScore
-							: j.score,
+						? krObj[j.objectiveId].krScore
+						: j.score,
 				krCurrentValue: krObj[j.objectiveId] ? krObj[j.objectiveId].krCurrentValue : j.krCurrentValue,
 				inValue: krObj[j.objectiveId] ? krObj[j.objectiveId].inValue : j.inValue,
 				outValue: krObj[j.objectiveId] ? krObj[j.objectiveId].outValue : j.outValue,
@@ -218,8 +218,8 @@ export default class RelaxedMap extends SampleBase {
 			if (nodeSetState) {
 				nodeSetState(nextProps.tabFilter);
 			}
-			if (n && n.reactProps && n.reactProps["setAsRelaxedCard"]) {
-				let prop = n.reactProps["setAsRelaxedCard"];
+			if (n && n.reactProps && n.reactProps['setAsRelaxedCard']) {
+				let prop = n.reactProps['setAsRelaxedCard'];
 				if (prop && prop[0]) {
 					prop[0](false);
 				}
