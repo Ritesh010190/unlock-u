@@ -308,7 +308,6 @@ export const CreateUserForm: React.FC<any> = (props) => {
 								placeholder={t('userEmployeeIDPlaceholder')}
 								value={getUserFieldData(userDataFields.employeeCode)}
 								name={t('employeeIDLabel')}
-								disabled={isEditForm === true}
 								onChange={(e) => {
 									setUserFieldData(userDataFields.employeeCode, e.target.value);
 								}}
