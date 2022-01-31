@@ -227,74 +227,69 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 
 	return (
 		<Fragment>
-			<span onClick={handleToggleFilter}>
-				<span className='txt-wrap'>{t('teamLabel')}</span>
-				<OKRButton className='team-filter-btn' icon={<BottomArrowIcon />} />
+			<span className='sortable-label'>
+				<span onClick={handleToggleFilter}>
+					<span className='txt-wrap'>{t('teamLabel')}</span>
+					<OKRButton className='team-filter-btn' icon={<BottomArrowIcon />} />
+				</span>
 			</span>
-			<Popper
-				className='user-search-filter-popover'
-				open={openFilter}
-				anchorEl={anchorEl}
-				id='filtersPopper'
-				placement='bottom-start'
-			>
-				{({ TransitionProps }) => (
-					<Grow {...TransitionProps}>
-						<ClickAwayListener onClickAway={handleClose}>
-							<Paper>
-								<Box className='sorting-options'>
-									<List disablePadding>
-										<ListItem
-											onClick={(e) => {
-												sortTeams(e, 'team', 'asc');
-												setSortOrder('asc');
-												handleToggleFilter(e);
-											}}
-										>
-											<ListItemIcon>
-												<AtoZSortIcon />
-											</ListItemIcon>
-											<ListItemText disableTypography>
-												<Typography>{t('sortAtoZLabel')}</Typography>
-											</ListItemText>
-										</ListItem>
-										<ListItem
-											onClick={(e) => {
-												sortTeams(e, 'team', 'desc');
-												setSortOrder('desc');
-												handleToggleFilter(e);
-											}}
-										>
-											<ListItemIcon>
-												<ZtoASortIcon />
-											</ListItemIcon>
-											<ListItemText disableTypography>
-												<Typography>{t('sortZtoALabel')}</Typography>
-											</ListItemText>
-										</ListItem>
-									</List>
-									{/* <Typography>Select All</Typography>
-									<Checkbox indeterminate={selectAllOrganisation === null} checked={selectAllOrganisation} onChange={(e) => handleSelectAllOrg(e)} /> */}
-								</Box>
-								<Box className='team-search-bar'>
-									<TextField
-										className='team-search-field'
-										fullWidth
-										InputProps={{
-											startAdornment: (
-												<InputAdornment position='start'>
-													<SearchIcon />
-												</InputAdornment>
-											),
+			{openFilter ? (
+				<Box className='user-search-filter-popover' id='filtersPopper'>
+					<ClickAwayListener onClickAway={handleClose}>
+						<Paper>
+							<Box className='sorting-options'>
+								<List disablePadding>
+									<ListItem
+										onClick={(e) => {
+											sortTeams(e, 'team', 'asc');
+											setSortOrder('asc');
+											handleToggleFilter(e);
 										}}
-										value={searchTeamText}
-										onChange={handleOrganisationSearch}
-									/>
-								</Box>
-								<Box className='team-list-actions'>
-									{organisations && organisations.length > 0 && selectedOrganisation.length > 0 ? (
-										<Box display='flex' alignItems='center'>
-											{/* <Checkbox
+									>
+										<ListItemIcon>
+											<AtoZSortIcon />
+										</ListItemIcon>
+										<ListItemText disableTypography>
+											<Typography>{t('sortAtoZLabel')}</Typography>
+										</ListItemText>
+									</ListItem>
+									<ListItem
+										onClick={(e) => {
+											sortTeams(e, 'team', 'desc');
+											setSortOrder('desc');
+											handleToggleFilter(e);
+										}}
+									>
+										<ListItemIcon>
+											<ZtoASortIcon />
+										</ListItemIcon>
+										<ListItemText disableTypography>
+											<Typography>{t('sortZtoALabel')}</Typography>
+										</ListItemText>
+									</ListItem>
+								</List>
+								{/* <Typography>Select All</Typography>
+									<Checkbox indeterminate={selectAllOrganisation === null} checked={selectAllOrganisation} onChange={(e) => handleSelectAllOrg(e)} /> */}
+							</Box>
+							<Box className='team-search-bar'>
+								<TextField
+									className='team-search-field'
+									fullWidth
+									InputProps={{
+										startAdornment: (
+											<InputAdornment position='start'>
+												<SearchIcon />
+											</InputAdornment>
+										),
+									}}
+									value={searchTeamText}
+									onChange={handleOrganisationSearch}
+								/>
+							</Box>
+							<Box className='team-list-actions'>
+								{organisations && organisations.length > 0 && selectedOrganisation.length > 0 ? (
+									<Box display='flex' alignItems='center'>
+										{/* <Checkbox
 													onChange={(e) => handleSelectAllOrg(e)}
 													checked={selectAllOrganisation}
 													icon={<BorderCheckboxIcon />}
@@ -303,80 +298,81 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 													indeterminate={selectAllOrganisation === null}
 													/> */}
 
-											<OKRButton
-												className='cancle-btn'
-												text={t('clearSelectedItems')}
-												handleClick={(e) => handleClearAllOrg(e)}
-											/>
-										</Box>
-									) : (
-										<Box></Box>
-									)}
-									{!noRecord && (
 										<OKRButton
-											className='search-btn-dummy'
-											handleClick={(e) => searchUserByOrganisation(e)}
-											text={'Apply'}
+											className='cancle-btn'
+											text={t('clearSelectedItems')}
+											handleClick={(e) => handleClearAllOrg(e)}
 										/>
-									)}
-								</Box>
-								<Box className='user-team-lists'>
-									<List ref={myRef} className='user-team-lists-inner' component='div' disablePadding>
-										{organisations &&
-											organisations.length > 0 &&
-											organisations.map((organisation: any, index: any) => (
-												<ListItem component='div' key={index}>
-													<ListItemIcon>
-														<Checkbox
-															onChange={(e) => handleOrganisationCheck(e, organisation.organisationId)}
-															checked={organisation.isChecked || false}
-															icon={<BorderCheckboxIcon />}
-															checkedIcon={<CheckedIcon />}
-														/>
-													</ListItemIcon>
-													<ListItemText className='team-details' disableTypography>
-														<ListItemAvatar>
-															<Avatar
-																style={{
-																	backgroundColor: getRandomBackgroundColor(
-																		organisation.employeeTeamResponses?.backGroundColorCode
-																	),
-																	color: getRandomColor(organisation.employeeTeamResponses?.colorCode),
-																}}
-															>
-																{getUserName({
-																	firstName: '',
-																	lastName: '',
-																	fullName: organisation.organisationName,
-																})}
-															</Avatar>
-														</ListItemAvatar>
-														<Box className='team-info'>
-															<Typography variant='h4'>{organisation.organisationName}</Typography>
-															<Box display='flex'>
-																<Typography variant='subtitle2'>
-																	<TeamUserIcon /> {organisation.employeeCount}
-																</Typography>
-																<Typography variant='subtitle2'>
-																	<UserReportingToIcon />
-																	{organisation.organisationHead}
-																</Typography>
-															</Box>
+									</Box>
+								) : (
+									<Box></Box>
+								)}
+								{!noRecord && (
+									<OKRButton
+										className='search-btn-dummy'
+										handleClick={(e) => searchUserByOrganisation(e)}
+										text={'Apply'}
+									/>
+								)}
+							</Box>
+							<Box className='user-team-lists'>
+								<List ref={myRef} className='user-team-lists-inner' component='div' disablePadding>
+									{organisations &&
+										organisations.length > 0 &&
+										organisations.map((organisation: any, index: any) => (
+											<ListItem component='div' key={index}>
+												<ListItemIcon>
+													<Checkbox
+														onChange={(e) => handleOrganisationCheck(e, organisation.organisationId)}
+														checked={organisation.isChecked || false}
+														icon={<BorderCheckboxIcon />}
+														checkedIcon={<CheckedIcon />}
+													/>
+												</ListItemIcon>
+												<ListItemText className='team-details' disableTypography>
+													<ListItemAvatar>
+														<Avatar
+															style={{
+																backgroundColor: getRandomBackgroundColor(
+																	organisation.employeeTeamResponses?.backGroundColorCode
+																),
+																color: getRandomColor(organisation.employeeTeamResponses?.colorCode),
+															}}
+														>
+															{getUserName({
+																firstName: '',
+																lastName: '',
+																fullName: organisation.organisationName,
+															})}
+														</Avatar>
+													</ListItemAvatar>
+													<Box className='team-info'>
+														<Typography variant='h4'>{organisation.organisationName}</Typography>
+														<Box display='flex'>
+															<Typography variant='subtitle2'>
+																<TeamUserIcon /> {organisation.employeeCount}
+															</Typography>
+															<Typography variant='subtitle2'>
+																<UserReportingToIcon />
+																{organisation.organisationHead}
+															</Typography>
 														</Box>
-													</ListItemText>
-												</ListItem>
-											))}
+													</Box>
+												</ListItemText>
+											</ListItem>
+										))}
 
-										{noRecord && <NoSearchRecord />}
+									{noRecord && <NoSearchRecord />}
 
-										<Typography>{teamError}</Typography>
-									</List>
-								</Box>
-							</Paper>
-						</ClickAwayListener>
-					</Grow>
-				)}
-			</Popper>
+									<Typography>{teamError}</Typography>
+								</List>
+							</Box>
+						</Paper>
+					</ClickAwayListener>
+				</Box>
+			) : (
+				<></>
+			)}
 		</Fragment>
 	);
 };

@@ -660,21 +660,19 @@ export const User: React.FC<any> = (props) => {
 								className={sortingColumn === 'team' ? `sort-title ${sortOrder}` : 'sort-title asc'}
 								// onClick={(e) => sortUserList(e, 'reportingToFirstName')}
 							>
-								<span className='sortable-label'>
-									<UserTeamSearchFilter
-										{...props}
-										fetchUsers={fetchUsers}
-										sortUserList={sortUserList}
-										pageSize={pageSize}
-										sortingColumn={sortingColumn}
-										setSortingColumn={setSortingColumn}
-										setSortOrder={setSortOrder}
-										sortOrder={sortOrder}
-										setSelectedTeams={setSelectedTeams}
-										pageIndex={pageIndex}
-										setPageIndex={setPageIndex}
-									/>
-								</span>
+								<UserTeamSearchFilter
+									{...props}
+									fetchUsers={fetchUsers}
+									sortUserList={sortUserList}
+									pageSize={pageSize}
+									sortingColumn={sortingColumn}
+									setSortingColumn={setSortingColumn}
+									setSortOrder={setSortOrder}
+									sortOrder={sortOrder}
+									setSelectedTeams={setSelectedTeams}
+									pageIndex={pageIndex}
+									setPageIndex={setPageIndex}
+								/>
 							</Typography>
 						</ListItem>
 						{/* Out of scope for 2.9.12 */}
