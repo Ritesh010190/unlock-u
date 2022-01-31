@@ -54,9 +54,9 @@ export const CreateUser: React.FC<any> = (props) => {
 	const handleDrawerClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
 		event.preventDefault();
 		if (type === 'save') {
-			if(selectedAddNewUserTab === 0) {
+			if (selectedAddNewUserTab === 0) {
 				createUser(event);
-			} else if(selectedAddNewUserTab === 1) {
+			} else if (selectedAddNewUserTab === 1) {
 				submitRequest(event);
 			}
 		} else if (type === 'cancel' || type === 'close') {
@@ -66,7 +66,7 @@ export const CreateUser: React.FC<any> = (props) => {
 					module: 'information',
 					type: 'addUser',
 					message: t('unSavedItemAlert'),
-				})
+				});
 			} else {
 				handleMenuClick(event, 'addNewUsers');
 			}
@@ -170,7 +170,6 @@ export const CreateUser: React.FC<any> = (props) => {
 		});
 	};
 
-
 	const uploadFileHandler = async () => {
 		if (uploadFileData.filePath) {
 			const formData = new FormData();
@@ -240,7 +239,7 @@ export const CreateUser: React.FC<any> = (props) => {
 				handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
 				showAddAnother={!isEditForm && selectedAddNewUserTab !== 1}
 				addAnother={addAnother}
-				isSaveButtonDisabled = {isEditForm && !formEdited}
+				isSaveButtonDisabled={isEditForm && !formEdited}
 				addAnotherTooltipText={t('addAnotherTooltipText')}
 				handleAddAnother={() => {
 					setAddAnother(!addAnother);

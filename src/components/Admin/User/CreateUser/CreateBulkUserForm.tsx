@@ -54,9 +54,9 @@ export const CreateBulkUserForm: React.FC<any> = (props) => {
 		setModalProps({ open: false, type: '', message: '', module: '' });
 	};
 
-	const exportToExcel = () => {  
-		exportFromJSON({ data: errorLogMessage, fileName: 'error_report', exportType : 'csv' })  
-	}
+	const exportToExcel = () => {
+		exportFromJSON({ data: errorLogMessage, fileName: 'error_report', exportType: 'csv' });
+	};
 
 	return (
 		<>
