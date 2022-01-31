@@ -1,12 +1,12 @@
 @import '../../Admin/styles/globalVariable.scss';
 .admin-body-class {
 	.user-listing-head {
-		ul {
+		> ul {
 			padding: 0;
 			@include flex;
 			@include justify-content(space-between);
 			@include align-items(center);
-			li {
+			> li {
 				@include flex;
 				@include align-items(center);
 				height: 36px;
@@ -64,21 +64,25 @@
 				}
 			}
 			&.asc {
-				svg {
-					-webkit-transform: rotate(-180deg);
-					-moz-transform: rotate(-180deg);
-					-o-transform: rotate(-180deg);
-					-ms-transform: rotate(-180deg);
-					transform: rotate(-180deg);
+				.sortable-label {
+					svg {
+						-webkit-transform: rotate(-180deg);
+						-moz-transform: rotate(-180deg);
+						-o-transform: rotate(-180deg);
+						-ms-transform: rotate(-180deg);
+						transform: rotate(-180deg);
+					}
 				}
 			}
 			&.desc {
-				svg {
-					-webkit-transform: rotate(0deg);
-					-moz-transform: rotate(0deg);
-					-o-transform: rotate(0deg);
-					-ms-transform: rotate(0deg);
-					transform: rotate(0deg);
+				.sortable-label {
+					svg {
+						-webkit-transform: rotate(0deg);
+						-moz-transform: rotate(0deg);
+						-o-transform: rotate(0deg);
+						-ms-transform: rotate(0deg);
+						transform: rotate(0deg);
+					}
 				}
 			}
 		}
@@ -374,9 +378,12 @@
 /*User Teams Search Filter*/
 .user-search-filter-popover {
 	width: 360px;
-	margin-top: 0.5em;
-	margin-left: -0.5em;
-	z-index: 9;
+    margin-top: 0.5em;
+    margin-left: -0.5em;
+    z-index: 9;
+    position: absolute;
+    left: -3em;
+    top: 2em;
 	.MuiPaper-elevation1 {
 		@include box-shadow(2px 2px 10px $primaryColor2Light1);
 		@include border-radius(6px);
@@ -385,7 +392,7 @@
 			height: 0.75em;
 			content: '';
 			position: absolute;
-			left: 0.6em;
+			left: 6em;
 			top: -0.3em;
 			background: $whiteColor;
 			transform: rotate(45deg);
@@ -494,6 +501,7 @@
 							white-space: nowrap;
 							overflow: hidden;
 							text-overflow: ellipsis;
+							text-transform: none;
 							&:after {
 								content: '';
 								position: absolute;
