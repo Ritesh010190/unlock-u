@@ -4,13 +4,14 @@ import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../../../Common/OKRButton';
 import { TextInlineEdit } from '../../CommonComponent/TextInlineEdit';
 import '../../styles/textInlineEdit.scss';
-import { CameraIcon, CrossIcon, EditIcon, NoOrgImgIcon } from '../../svg/CommonSvgIcon';
+import { CameraIcon, CrossIcon, EditIcon, NoOrgImgIcon, SearchIcon } from '../../svg/CommonSvgIcon';
 import { DropDownTreeComponent } from '@syncfusion/ej2-react-dropdowns';
 import '../../../../../node_modules/@syncfusion/ej2-react-dropdowns/styles/material.css';
 
-import { ErrorIcon, LeaderIcon, TeamsIcon } from '../../svg/formElementIcons';
+import { CheckInReminderIcon, ErrorIcon, LeaderIcon, TeamsIcon } from '../../svg/formElementIcons';
 import { MultiSelect } from '../../CommonComponent/MultiSelect';
 import { NoSearchRecord } from '../../CommonComponent/NoSearchRecord';
+import { UserAvatarGroup } from '../../CommonComponent/UserAvatarGroup';
 
 export const AddTeamForm: React.FC<any> = (props) => {
 	const { selectedAddNewUserTab, handleTabChange } = props;
@@ -92,6 +93,10 @@ export const AddTeamForm: React.FC<any> = (props) => {
 	};
 	const treeSettings: any = { expandON: true };
 	const handleDelete = () => {};
+	const teamsOptions = [
+		{ label: 'Albania', value: 355 },
+		{ label: 'Argentina', value: 54 },
+	];
 	return (
 		<Fragment>
 			<Tabs
@@ -100,7 +105,7 @@ export const AddTeamForm: React.FC<any> = (props) => {
 				onChange={handleTabChange}
 				aria-label='Admin Tabs'
 			>
-				<Tab label={'Team Details'} value={0} {...a11yProps(0)} />
+				<Tab label={t('teamDetailsLabel')} value={0} {...a11yProps(0)} />
 			</Tabs>
 			<Box className='drawer-tabs-panel'>
 				<form className='drawer-form-fields' noValidate autoComplete='off'>
@@ -124,7 +129,12 @@ export const AddTeamForm: React.FC<any> = (props) => {
 										<Box className='title-field'>
 											<Typography variant='h4'>
 												Accounts and Finance
-												<OKRButton handleClick={(e) => handleClick()} className='editIcon' icon={<EditIcon />} />
+												<OKRButton
+													handleClick={(e) => handleClick()}
+													className='editIcon'
+													icon={<EditIcon />}
+													title={t('editTitleLabel')}
+												/>
 											</Typography>
 										</Box>
 									)}
@@ -147,7 +157,7 @@ export const AddTeamForm: React.FC<any> = (props) => {
 							</Box>
 						</Box>
 					</Box>
-					<Box className='drawer-input-field'>
+					{/* <Box className='drawer-input-field'>
 						<DropDownTreeComponent
 							id='dropdowntree'
 							cssClass='cusom-tree-item'
@@ -157,38 +167,78 @@ export const AddTeamForm: React.FC<any> = (props) => {
 							itemTemplate={fields.child ? itemTemplate : ''}
 							treeSettings={treeSettings}
 						/>
-					</Box>
+					</Box> */}
 					<Box className='drawer-input-field drawer-input-field-col2'>
 						<Box className={`field-col2 `}>
 							<FormLabel>
 								<TeamsIcon />
-								{t('teamsLabel')}
+								{t('parentTeamLabel')}
 							</FormLabel>
 							<MultiSelect
 								key={'teamId'}
-								id='team-id-dropdown'
-								selectedOptions={getUserFieldData(userDataFields.teamId)}
+								id='parent-team-dropdown'
+								//	selectedOptions={getUserFieldData(userDataFields.teamId)}
 								optionsList={teamsOptions}
-								onSelectOption={(value: any) => {
-									setUserFieldData(userDataFields.teamId, value);
-								}}
 								customFilter={(option: any, searchText: any) => {
 									if (searchText.length >= 3 && option.label.toLowerCase().includes(searchText.toLowerCase())) {
 										return true;
 									}
 								}}
-								placeHolder={t('assignTeam')}
+								placeHolder={<>Search Team</>}
 								isMulti={true}
 								noOptionsMessage={<NoSearchRecord />}
-								showNoOptions={emptyRecords.team === true}
 								fetchAsyncData={false}
 								isSingleSelection={true}
+								performSearch={(searchText: string) => {}}
 								closeMenuOnSelect={true}
 								labelTemplate={'teamAvatarLabel'}
 								selectClassName={'select-search-dropdown select-search-team-dropdown'}
 								selectClassNamePrefix={'react-select'}
-								error={}
-								helperText={}
+								error={''}
+								helperText={''}
+							/>
+							<Typography className='short-des-text'>{t('parentTeamShortText')}</Typography>
+						</Box>
+					</Box>
+					<Box className='drawer-blue-bg-full'>
+						<Box className='drawer-input-field drawer-input-field-col2'>
+							<Box className={`field-col2 `}>
+								<FormLabel>
+									<CheckInReminderIcon />
+									{t('cadencsNotificationLabel')}
+								</FormLabel>
+								<MultiSelect
+									key={'teamId'}
+									id='cadence-dropdown'
+									//	selectedOptions={getUserFieldData(userDataFields.teamId)}
+									optionsList={teamsOptions}
+									customFilter={(option: any, searchText: any) => {
+										if (searchText.length >= 3 && option.label.toLowerCase().includes(searchText.toLowerCase())) {
+											return true;
+										}
+									}}
+									placeHolder={<>Search Team</>}
+									isMulti={true}
+									noOptionsMessage={<NoSearchRecord />}
+									fetchAsyncData={false}
+									isSingleSelection={true}
+									performSearch={(searchText: string) => {}}
+									closeMenuOnSelect={true}
+									labelTemplate={'teamAvatarLabel'}
+									selectClassName={'select-search-dropdown select-search-team-dropdown'}
+									selectClassNamePrefix={'react-select'}
+									error={''}
+									helperText={''}
+								/>
+								<Typography className='short-des-text'>{t('cadencsNotificationShortText')}</Typography>
+							</Box>
+						</Box>
+						<Box className='drawer-input-field'>
+							<UserAvatarGroup
+								{...props}
+								subTitle={t('addMembersLabel')}
+								helpText={t('addMembersShortText')}
+								addMember={true}
 							/>
 						</Box>
 					</Box>

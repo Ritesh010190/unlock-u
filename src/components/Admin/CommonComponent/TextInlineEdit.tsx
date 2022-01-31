@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { ClickAwayListener, TextField, Box } from '@material-ui/core';
 import { OKRButton } from '../../Common/OKRButton';
-import { CrossIcon, TickIcon, TickThinIcon } from '../svg/CommonSvgIcon';
+import { CrossIcon, TickThinIcon } from '../svg/CommonSvgIcon';
 
 export const TextInlineEdit: React.FC<any> = (props) => {
 	const { inlineEdit, setInlineEdit } = props;

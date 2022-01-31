@@ -32,13 +32,13 @@ export const AddTeam: React.FC<any> = (props) => {
 			<MainDrawer
 				open={openAddTeamDrawer}
 				transitionDuration={{ enter: 500, exit: 1000 }}
-				headerTitle={'Add Team'}
+				headerTitle={t('addTeamLabel')}
 				children={
 					<Box className='drawer-inner-content'>
 						<AddTeamForm {...props} selectedAddNewUserTab={selectedAddNewUserTab} handleTabChange={handleTabChange} />
 					</Box>
 				}
-				saveButtonText={t('addBtn')}
+				saveButtonText={t('saveBtn')}
 				handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
 				handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
 				handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
