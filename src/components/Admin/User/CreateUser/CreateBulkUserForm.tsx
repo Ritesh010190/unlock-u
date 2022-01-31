@@ -57,7 +57,7 @@ export const CreateBulkUserForm: React.FC<any> = (props) => {
 	const exportToExcel = () => {
 		exportFromJSON({ data: errorLogMessage, fileName: 'error_report', exportType: 'csv' });
 	};
-
+	const preventDefault = (event: any) => event.preventDefault();
 	return (
 		<>
 			<input ref={inputFileRef} type='file' style={{ display: 'none' }} onChange={handleFileChange} />
@@ -83,7 +83,9 @@ export const CreateBulkUserForm: React.FC<any> = (props) => {
 					>
 						<img src={UploadIcon} alt='Upload File' className='upload-img' />
 						<Typography variant='h4'>
-							{t('bulkUploadDragText')} {t('UsersBulkUploadBrowseFile')}
+							<Link href='#' onClick={preventDefault}>
+								{t('UsersBulkUploadBrowseFile')}
+							</Link>
 						</Typography>
 					</Box>
 				</Box>
