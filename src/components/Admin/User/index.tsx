@@ -593,24 +593,29 @@ export const User: React.FC<any> = (props) => {
 				<Box className='user-listing-head'>
 					<List component='ul'>
 						<ListItem className='user-col1'>
-							<FormControlLabel
-								control={
-									<Checkbox
-										checked={checkedAll}
-										onChange={(e) => handleAllChecked(e)}
-										icon={<BorderCheckboxIcon />}
-										checkedIcon={<CheckedIcon />}
-										indeterminateIcon={<UnCheckedIcon />}
-										indeterminate={
-											checkedUser &&
-											checkedUser.length > 0 &&
-											getSelectedUserLength() > 0 &&
-											userList.length > getSelectedUserLength()
-										}
-									/>
-								}
-								label=''
-							/>
+							{checkPermission(getPermissionResult?.employeePermissions, editUsers) ||
+							checkPermission(getPermissionResult?.employeePermissions, deleteUsers) ? (
+								<FormControlLabel
+									control={
+										<Checkbox
+											checked={checkedAll}
+											onChange={(e) => handleAllChecked(e)}
+											icon={<BorderCheckboxIcon />}
+											checkedIcon={<CheckedIcon />}
+											indeterminateIcon={<UnCheckedIcon />}
+											indeterminate={
+												checkedUser &&
+												checkedUser.length > 0 &&
+												getSelectedUserLength() > 0 &&
+												userList.length > getSelectedUserLength()
+											}
+										/>
+									}
+									label=''
+								/>
+							) : (
+								<></>
+							)}
 							<Typography
 								variant='body2'
 								className={sortingColumn === 'firstName' ? `sort-title ${sortOrder}` : 'sort-title asc'}
@@ -621,6 +626,7 @@ export const User: React.FC<any> = (props) => {
 								</span>
 							</Typography>
 						</ListItem>
+
 						<ListItem className='user-col2'>
 							<Typography
 								variant='body2'
@@ -701,43 +707,51 @@ export const User: React.FC<any> = (props) => {
 								<List component='ul'>
 									<ListItem className='user-col1'>
 										<Box className='user-col1-left' display='flex' alignItems='center'>
-											{loginUser && loginUser.employeeId === user?.employeeId ? (
-												<FormControlLabel
-													control={
-														<Checkbox
-															id={`userChk${user?.employeeId}`}
-															checked={
-																typeof checkedUser.find((item: any) => item.employeeId === user?.employeeId) !==
-																'undefined'
+											{checkPermission(getPermissionResult?.employeePermissions, editUsers) ||
+											checkPermission(getPermissionResult?.employeePermissions, deleteUsers) ? (
+												<>
+													{loginUser && loginUser.employeeId === user?.employeeId ? (
+														<FormControlLabel
+															control={
+																<Checkbox
+																	id={`userChk${user?.employeeId}`}
+																	checked={
+																		typeof checkedUser.find((item: any) => item.employeeId === user?.employeeId) !==
+																		'undefined'
+																	}
+																	value={user?.employeeId}
+																	icon={<BorderCheckboxIcon />}
+																	checkedIcon={<CheckedIcon />}
+																	indeterminateIcon={<UnCheckedIcon />}
+																/>
 															}
-															value={user?.employeeId}
-															icon={<BorderCheckboxIcon />}
-															checkedIcon={<CheckedIcon />}
-															indeterminateIcon={<UnCheckedIcon />}
+															label=''
+															disabled={isApiCalled}
 														/>
-													}
-													label=''
-													disabled={isApiCalled}
-												/>
+													) : (
+														<FormControlLabel
+															control={
+																<Checkbox
+																	id={`userChk${user?.employeeId}`}
+																	checked={
+																		typeof checkedUser.find((item: any) => item.employeeId === user?.employeeId) !==
+																		'undefined'
+																	}
+																	onChange={(e) => handleChecked(e, user)}
+																	value={user?.employeeId}
+																	icon={<BorderCheckboxIcon />}
+																	checkedIcon={<CheckedIcon />}
+																	indeterminateIcon={<UnCheckedIcon />}
+																/>
+															}
+															label=''
+														/>
+													)}
+												</>
 											) : (
-												<FormControlLabel
-													control={
-														<Checkbox
-															id={`userChk${user?.employeeId}`}
-															checked={
-																typeof checkedUser.find((item: any) => item.employeeId === user?.employeeId) !==
-																'undefined'
-															}
-															onChange={(e) => handleChecked(e, user)}
-															value={user?.employeeId}
-															icon={<BorderCheckboxIcon />}
-															checkedIcon={<CheckedIcon />}
-															indeterminateIcon={<UnCheckedIcon />}
-														/>
-													}
-													label=''
-												/>
+												<></>
 											)}
+
 											<Box className='user-details'>
 												{user && user.imagePath && user.imagePath.trim() !== '' ? (
 													<Avatar src={user.imagePath} />
@@ -790,14 +804,15 @@ export const User: React.FC<any> = (props) => {
 												/>
 											)}
 
-											{/* Not in scope 2.9.12 */}
-											{checkPermission(getPermissionResult.employeePermissions, editUsers) && (
+											{checkPermission(getPermissionResult.employeePermissions, editUsers) ? (
 												<OKRButton
 													className='user-edit-icon'
 													handleClick={(e) => handleMenuClick(e, 'editUser', user)}
 													icon={<EditIcon />}
 													title={t('editUserDetailsText')}
 												/>
+											) : (
+												<></>
 											)}
 											<PopperMenu
 												className={'user-menu-btn'}
@@ -835,6 +850,7 @@ export const User: React.FC<any> = (props) => {
 											></PopperMenu>
 										</Box>
 									</ListItem>
+
 									<ListItem className='user-col2'>
 										<Chip
 											//add class when starIcon is visable className='chip-star'
