@@ -32,6 +32,9 @@ body.admin-body-class {
 	font-weight: $fontRegular;
 	line-height: $lineHeight2;
 	background: $secondaryColor2;
+	.MuiAvatar-colorDefault {
+		font-family: $adminFontFamily;
+	}
 	.MuiListItemIcon-root {
 		min-width: auto;
 	}
@@ -66,17 +69,22 @@ body.admin-body-class {
 			}
 		}
 		&.chip-avatar {
-			padding: 0px 2px 0 0;
+			padding: 0px 7px 0 0;
 			border-radius: 100px;
+			max-width: 200px;
 			.MuiChip-avatar {
 				margin: 0px 9px 0 0px;
 				border: 1.4px solid #ffffff;
+				color: #ec6363;
+				font-weight: $fontBold;
+				font-size: $fontSize6;
+				line-height: 24px;
 			}
 			.MuiChip-deleteIcon {
 				display: flex;
 				align-items: center;
 				justify-content: center;
-				margin: 0 0 0 5px;
+				margin: 0 0 0 7px;
 				width: 16px;
 				height: 16px;
 				svg {
@@ -89,10 +97,15 @@ body.admin-body-class {
 				}
 				&:hover {
 					svg {
-						fill: $otherColor11;
-						stroke: $otherColor11;
+						path {
+							fill: $otherColor11;
+							stroke: $otherColor11;
+						}
 					}
 				}
+			}
+			.MuiChip-label {
+				font-size: 12px;
 			}
 		}
 	}
