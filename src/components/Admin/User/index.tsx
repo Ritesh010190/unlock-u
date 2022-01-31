@@ -126,7 +126,14 @@ export const User: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		if (userRoleUpdated) {
-			resetListing();
+			fetchUsers({
+				listingPageIndex: pageIndex,
+				lisingPageSize: pageSize,
+				sortingColumn: sortingColumn,
+				sortOrder: sortOrder,
+				teamToFilter: selectedTeams,
+				finder: searchTextArray,
+			});
 			setUserRoleUpdated(false);
 		}
 	}, [userRoleUpdated]);
@@ -780,59 +787,71 @@ export const User: React.FC<any> = (props) => {
 													icon={<LockIcon />}
 												/>
 											)}
-											{user && user.lockStatus === 2 && (
-												//lockStatus = 2 - user request Approved or manually unlocked - We are using unlock purple ICON
-
-												<OKRButton
-													title={getTranslationText('userAlreadyUnlocked')}
-													className='unlock-purple-btn'
-													icon={<UnLockIcon />}
-												/>
-											)}
+											{/* lockStatus = 2 - user request Approved or manually unlocked - We are using unlock purple ICON */}
+											{checkPermission(getPermissionResult?.employeePermissions, editUsers) ? (
+												<>
+													{user && user.lockStatus === 2 && (
+														<OKRButton
+															title={getTranslationText('userAlreadyUnlocked')}
+															className='unlock-purple-btn'
+															icon={<UnLockIcon />}
+														/>
+													)}
+												</>
+												)  : <></>
+											}
 
 											{/* Not in scope 2.9.12 */}
-											{checkPermission(getPermissionResult.employeePermissions, editUsers) && (
+											{checkPermission(getPermissionResult.employeePermissions, editUsers) ? (
 												<OKRButton
 													className='user-edit-icon'
 													handleClick={(e) => handleMenuClick(e, 'editUser', user)}
 													icon={<EditIcon />}
 													title={t('editUserDetailsText')}
 												/>
-											)}
-											<PopperMenu
-												className={'user-menu-btn'}
-												anchorEl={anchorEl}
-												handleClose={handleClose}
-												includeKebabMenu={true}
-												menuClicked={popperMenuClicked}
-												setPopperMenuClicked={setPopperMenuClicked}
-												{...props}
-												children={
-													<>
-														<ListItem
-															onClick={(e) => {
-																handleManagePermission(e, user);
-																setPopperMenuClicked(!popperMenuClicked);
-															}}
-														>
-															<ListItemAvatar>
-																<EditUserIcon />
-															</ListItemAvatar>
-															<ListItemText primary={t('managePermissionsLabel')} />
-														</ListItem>
-														{checkPermission(getPermissionResult?.employeePermissions, deleteUsers) ? (
-															<ListItem onClick={(e) => handleDeleteUser(e, user)}>
-																<ListItemAvatar>
-																	<DeleteIcon />
-																</ListItemAvatar>
-																<ListItemText primary={t('delete')} />
-															</ListItem>
-														) : (
-															<></>
-														)}
-													</>
-												}
-											></PopperMenu>
+											): <></>}
+
+											{checkPermission(getPermissionResult?.employeePermissions, editUsers) && 
+												checkPermission(getPermissionResult?.employeePermissions, deleteUsers) ?
+												<PopperMenu
+													className={'user-menu-btn'}
+													anchorEl={anchorEl}
+													handleClose={handleClose}
+													includeKebabMenu={true}
+													menuClicked={popperMenuClicked}
+													setPopperMenuClicked={setPopperMenuClicked}
+													{...props}
+													children={
+														<>
+															{checkPermission(getPermissionResult?.employeePermissions, editUsers) ? (
+																<ListItem
+																	onClick={(e) => {
+																		handleManagePermission(e, user);
+																		setPopperMenuClicked(!popperMenuClicked);
+																	}}
+																>
+																	<ListItemAvatar>
+																		<EditUserIcon />
+																	</ListItemAvatar>
+																	<ListItemText primary={t('managePermissionsLabel')} />
+																</ListItem>
+															) : (
+																<></>
+															)}
+															{checkPermission(getPermissionResult?.employeePermissions, deleteUsers) ? (
+																<ListItem onClick={(e) => handleDeleteUser(e, user)}>
+																	<ListItemAvatar>
+																		<DeleteIcon />
+																	</ListItemAvatar>
+																	<ListItemText primary={t('delete')} />
+																</ListItem>
+															) : (
+																<></>
+															)}
+														</>
+													}
+												></PopperMenu> : <></>
+											}
 										</Box>
 									</ListItem>
 									<ListItem className='user-col2'>
@@ -840,10 +859,12 @@ export const User: React.FC<any> = (props) => {
 											//add class when starIcon is visable className='chip-star'
 											label={
 												<>
-													{user.roleName}
-													{/* <sup>
-														<StarIcon />
-													</sup> */}
+													{user.roleName} 
+													{user?.isIndividualPermission && 
+														<sup>
+															<StarIcon />
+														</sup>
+													}
 												</>
 											}
 										/>

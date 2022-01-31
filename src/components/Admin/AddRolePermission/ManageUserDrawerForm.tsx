@@ -132,9 +132,11 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 																className='chip' // add class when star there 'chip-star'
 																label={
 																	<>
-																		{roleData?.roleName} {/* <sup>
-																			<StarIcon />
-																		</sup> */}
+																		{roleData?.roleName} {item.isIndividualPermission && 
+																			<sup>
+																				<StarIcon />
+																			</sup>
+																		}
 																	</>
 																}
 																component='h2'
