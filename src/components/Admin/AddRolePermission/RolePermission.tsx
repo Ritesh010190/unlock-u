@@ -564,9 +564,9 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 				addAnother={addAnother}
 				handleAddAnother={handleAddAnother}
 				isSaveButtonDisabled={
-					(roleData.roleId > 0 ? !checkPermission(getPermissionResult?.employeePermissions, editExistingRole)
+					roleData.roleId > 0
+						? !checkPermission(getPermissionResult?.employeePermissions, editExistingRole)
 						: !checkPermission(getPermissionResult?.employeePermissions, addNewRole)
-					)
 				}
 			/>
 

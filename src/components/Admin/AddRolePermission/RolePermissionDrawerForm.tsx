@@ -78,9 +78,9 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 									}
 									disabled={
 										!roleData.isEditable ||
-										(roleData.roleId > 0 ? !checkPermission(getPermissionResult?.employeePermissions, editExistingRole)
-										: !checkPermission(getPermissionResult?.employeePermissions, addNewRole)
-										)
+										(roleData.roleId > 0
+											? !checkPermission(getPermissionResult?.employeePermissions, editExistingRole)
+											: !checkPermission(getPermissionResult?.employeePermissions, addNewRole))
 									}
 									placeholder={t('rolePlaceholder')}
 									error={formError?.roleName}
@@ -113,9 +113,9 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 									<Box className='drawer-desc-field'>
 										<SfEditor
 											isDisabled={
-												(roleData.roleId > 0 ? !checkPermission(getPermissionResult?.employeePermissions, editExistingRole)
-												: !checkPermission(getPermissionResult?.employeePermissions, addNewRole)
-												)
+												roleData.roleId > 0
+													? !checkPermission(getPermissionResult?.employeePermissions, editExistingRole)
+													: !checkPermission(getPermissionResult?.employeePermissions, addNewRole)
 												// !checkPermission(getPermissionResult?.employeePermissions, editExistingRole) ||
 												// (isEditRole && !roleData.isActive)
 											}
@@ -156,9 +156,9 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 														disabled={
 															assignedUser.length > 0 ||
 															roleData.isDefault ||
-															(roleData.roleId > 0 ? !checkPermission(getPermissionResult?.employeePermissions, editExistingRole)
-															: !checkPermission(getPermissionResult?.employeePermissions, addNewRole)
-															)
+															(roleData.roleId > 0
+																? !checkPermission(getPermissionResult?.employeePermissions, editExistingRole)
+																: !checkPermission(getPermissionResult?.employeePermissions, addNewRole))
 														}
 														checked={roleData.isActive}
 														onChange={handleChangeValue}
@@ -174,9 +174,9 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 								<UserAvatarGroup
 									{...props}
 									isDisabled={
-										(roleData.roleId > 0 ? !checkPermission(getPermissionResult?.employeePermissions, editExistingRole)
-										: !checkPermission(getPermissionResult?.employeePermissions, addNewRole)
-										)
+										roleData.roleId > 0
+											? !checkPermission(getPermissionResult?.employeePermissions, editExistingRole)
+											: !checkPermission(getPermissionResult?.employeePermissions, addNewRole)
 									}
 									assignedUserDetails={assignedUser.length > 0 && assignedUser.map((item: any, index: number) => item)}
 									handleAddUserClick={handleAssignModal}

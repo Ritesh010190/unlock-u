@@ -24,7 +24,6 @@ export const ManageUserPermissionForm: React.FC<any> = (props) => {
 
 	const { t } = useTranslation();
 	const [open, setOpen] = React.useState({ permissionOpen: false, id: 0 });
-	const [userPermissionCollapseObj, setUserPermissionCollapseObj] = useState<any>({});
 
 	const handleManagePermission = (e: any, roleId: number) => {
 		// setOpen((prev) => !prev);
@@ -131,10 +130,12 @@ export const ManageUserPermissionForm: React.FC<any> = (props) => {
 												/>
 												<Box>
 													<Typography variant='body1'>
-														{role.moduleName} {role.isIndividual && '*'}
-														{/* <sup>
-															<StarIcon />
-														</sup> */}
+														{role.moduleName}
+														{role.isIndividual && 
+															<sup>
+																<StarIcon />
+															</sup>
+														}
 													</Typography>
 													<Typography className='subtitle3'>{role.description}</Typography>
 												</Box>
