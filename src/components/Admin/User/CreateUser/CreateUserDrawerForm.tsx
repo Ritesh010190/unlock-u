@@ -14,6 +14,10 @@ export const CreateUserDrawerForm: React.FC<any> = (props) => {
 		setFormError,
 		setFormEdited,
 		isEditForm,
+		errorLogMessage,
+		setErrorLogMessage,
+		uploadFileData,
+		setUploadFileData,
 	} = props;
 	const { t } = useTranslation();
 	const handleChange = (e: any) => {
@@ -29,21 +33,26 @@ export const CreateUserDrawerForm: React.FC<any> = (props) => {
 
 	return (
 		<Fragment>
-			<Tabs
-				className='admin-tabs drawer-tabs'
-				value={selectedAddNewUserTab}
-				onChange={handleTabChange}
-				aria-label='Admin Tabs'
-			>
-				{isEditForm === true ? (
+			{isEditForm === true ? (
+				<Tabs
+					className='admin-tabs drawer-tabs'
+					value={selectedAddNewUserTab}
+					onChange={handleTabChange}
+					aria-label='Admin Tabs'
+				>
 					<Tab label={t('editUserDetailsText')} value={0} {...a11yProps(0)} />
-				) : (
-					<Box>
-						<Tab label={t('addUserTabLabelText')} value={0} {...a11yProps(0)} />
-						<Tab label={t('addBulkUserLabel')} value={1} {...a11yProps(1)} />
-					</Box>
-				)}
-			</Tabs>
+				</Tabs>
+			) : (
+				<Tabs
+					className='admin-tabs drawer-tabs'
+					value={selectedAddNewUserTab}
+					onChange={handleTabChange}
+					aria-label='Admin Tabs'
+				>
+					<Tab label={t('addUserTabLabelText')} value={0} {...a11yProps(0)} />
+					<Tab label={t('addBulkUserLabel')} value={1} {...a11yProps(1)} />
+				</Tabs>
+			)}
 			<Box className='drawer-tabs-panel'>
 				{selectedAddNewUserTab === 0 && (
 					<CreateUserForm
@@ -56,7 +65,14 @@ export const CreateUserDrawerForm: React.FC<any> = (props) => {
 						isEditForm={isEditForm}
 					/>
 				)}
-				{selectedAddNewUserTab === 1 && <CreateBulkUserForm />}
+				{selectedAddNewUserTab === 1 && (
+					<CreateBulkUserForm
+						uploadFileData={uploadFileData}
+						setUploadFileData={setUploadFileData}
+						errorLogMessage={errorLogMessage}
+						setErrorLogMessage={setErrorLogMessage}
+					/>
+				)}
 			</Box>
 		</Fragment>
 	);

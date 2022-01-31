@@ -269,7 +269,7 @@ export default function rolesReducer(state = INITIAL_STATE, action) {
 				...state,
 				rolesDataPending: false,
 				rolesDataSuccess: false,
-				rolesDataResult: [],
+				//rolesDataResult: [],
 				rolesDataError: action.error.messageList ? action.error.messageList : {},
 			};
 		case actionTypes.UPDATE_ROLES_LIST:

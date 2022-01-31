@@ -178,7 +178,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 
 	return (
 		<Fragment>
-			{licenseDetails && licenseDetails.availableLicense <= Enums.LICENSE_THRESHOLD ? (
+			{!isEditForm && licenseDetails && licenseDetails.availableLicense <= Enums.LICENSE_THRESHOLD ? (
 				<InformationMessage
 					messageText={t('lessThenFiveSeatsAvailable', {
 						availableLicense: licenseDetails.availableLicense > 0 ? licenseDetails.availableLicense : 0,
@@ -308,7 +308,6 @@ export const CreateUserForm: React.FC<any> = (props) => {
 								placeholder={t('userEmployeeIDPlaceholder')}
 								value={getUserFieldData(userDataFields.employeeCode)}
 								name={t('employeeIDLabel')}
-								disabled={isEditForm === true}
 								onChange={(e) => {
 									setUserFieldData(userDataFields.employeeCode, e.target.value);
 								}}
