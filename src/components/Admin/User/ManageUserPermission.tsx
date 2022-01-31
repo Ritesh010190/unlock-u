@@ -48,7 +48,7 @@ export const ManageUserPermission: React.FC<any> = (props) => {
 			let rolesOptionsList = rolesDataResult.map((rolesData: any) => {
 				return {
 					...rolesData,
-					label: rolesData.roleName,
+					label: `${rolesData.roleName}${(rolesData.roleId === selectedUser.roleId  && selectedUser.isIndividualPermission) ? ' *' : ''}`,
 					value: rolesData.roleId,
 				};
 			});
