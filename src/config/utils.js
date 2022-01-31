@@ -21,12 +21,11 @@ export const userIdentity = () => {
 			EmployeeCode: userDetail.employeeCode,
 			OrganisationId: userDetail.organisationId,
 			LastLoginDateTime: userDetail.lastLoginTime,
-			RolePermissions:
-				store.getState().rolesReducer.getPermissionResult &&
-				store.getState().rolesReducer.getPermissionResult.employeePermissions,
+			RolePermissions: JSON.parse(getDecryptString(getLocalStorageItem('employeePermissions'))),
 		};
 		var stringifyJson = JSON.stringify(userModel);
 		var encryptData = getEncryptString(stringifyJson);
+
 		return encryptData;
 	} else {
 		return userDetailsString;
@@ -70,6 +69,7 @@ export const getDecryptString = (ciphertextB64) => {
 	var iv = CryptoJS.enc.Utf8.parse(process.env.REACT_APP_AES_IV);
 
 	var decrypted = CryptoJS.AES.decrypt(ciphertextB64, key, { iv: iv });
+	//debugger;
 	return decrypted.toString(CryptoJS.enc.Utf8);
 };
 
