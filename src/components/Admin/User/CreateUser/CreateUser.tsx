@@ -57,7 +57,7 @@ export const CreateUser: React.FC<any> = (props) => {
 			if (selectedAddNewUserTab === 0) {
 				createUser(event);
 			} else if (selectedAddNewUserTab === 1) {
-				submitRequest(event);
+				uploadBulkUser(event);
 			}
 		} else if (type === 'cancel' || type === 'close') {
 			if (formEdited) {
@@ -146,7 +146,7 @@ export const CreateUser: React.FC<any> = (props) => {
 		e.preventDefault();
 		if (type === 1) {
 			if (modalProps.type === 'bulkUserUpload' && uploadFileData.fileName != '') {
-				submitRequest(e);
+				uploadBulkUser(e);
 			} else {
 				handleMenuClick(e, 'addNewUsers');
 			}
@@ -182,7 +182,7 @@ export const CreateUser: React.FC<any> = (props) => {
 		}
 	};
 
-	const submitRequest = async (e: any) => {
+	const uploadBulkUser = async (e: any) => {
 		if (uploadFileData.fileName && uploadFileData.fileUploaded) {
 			try {
 				const fileUploadDetails = await uploadFileHandler();
