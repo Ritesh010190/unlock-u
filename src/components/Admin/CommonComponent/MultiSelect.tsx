@@ -114,7 +114,7 @@ export const MultiSelect: React.FC<any> = (props) => {
 
 	const updateSelection = (selectedVal: any) => {
 		if (isSingleSelection === true) {
-			if (selectedOptions.length > 0) {
+			if (selectedOptions && selectedOptions.length > 0) {
 				onSelectOption(selectedVal.filter((value: any) => value.value !== selectedOptions[0].value));
 			} else {
 				onSelectOption(selectedVal);
