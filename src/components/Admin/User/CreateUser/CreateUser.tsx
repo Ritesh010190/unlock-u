@@ -6,14 +6,12 @@ import { CreateUserDrawerForm } from './CreateUserDrawerForm';
 import '../../styles/createUserDrawer.scss';
 import {
 	defaultUserData,
-	UserDataProps,
 	userDataRequiredFields,
 	prepareApiPayload,
 	prepareAddAnotherFormData,
 	isFieldValid,
 	prepareEditUserFormData,
 } from '../UsersHelper';
-import { isValidEmail } from '../../../../config/utils';
 import { Enums } from '../../../../config/enums';
 import { useSnackbar } from 'notistack';
 import { DialogComponent } from '../../CommonComponent/DialogComponent';
@@ -34,9 +32,15 @@ export const CreateUser: React.FC<any> = (props) => {
 	const [userFormData, setUserFormData] = useState<any>(defaultUserData);
 	const [formError, setFormError] = useState<any>({});
 	const [formEdited, setFormEdited] = useState<boolean>(false);
-	const [modalOpen, setModalOpen] = useState(false);
+	const [modalProps, setModalProps] = useState({ open: false, type: '', message: '', module: '' });
 
 	const [addAnother, setAddAnother] = useState<boolean>(false);
+	const [uploadFileData, setUploadFileData] = useState({
+		filePath: '',
+		fileName: '',
+		fileUploaded: false,
+	});
+	const [errorLogMessage, setErrorLogMessage] = useState([]);
 
 	useEffect(() => {
 		if (isEditForm === true && editUserDetails) {
@@ -50,10 +54,19 @@ export const CreateUser: React.FC<any> = (props) => {
 	const handleDrawerClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
 		event.preventDefault();
 		if (type === 'save') {
-			createUser(event);
+			if (selectedAddNewUserTab === 0) {
+				createUser(event);
+			} else if (selectedAddNewUserTab === 1) {
+				uploadBulkUser(event);
+			}
 		} else if (type === 'cancel' || type === 'close') {
 			if (formEdited) {
-				setModalOpen(true);
+				setModalProps({
+					open: true,
+					module: 'information',
+					type: 'addUser',
+					message: t('unSavedItemAlert'),
+				});
 			} else {
 				handleMenuClick(event, 'addNewUsers');
 			}
@@ -132,9 +145,13 @@ export const CreateUser: React.FC<any> = (props) => {
 	const handleCloseAlertModal = (e: React.ChangeEvent<HTMLInputElement>, type: number) => {
 		e.preventDefault();
 		if (type === 1) {
-			handleMenuClick(e, 'addNewUsers');
+			if (modalProps.type === 'bulkUserUpload' && uploadFileData.fileName != '') {
+				uploadBulkUser(e);
+			} else {
+				handleMenuClick(e, 'addNewUsers');
+			}
 		}
-		setModalOpen(false);
+		setModalProps({ open: false, type: '', message: '', module: '' });
 	};
 
 	/**
@@ -145,8 +162,52 @@ export const CreateUser: React.FC<any> = (props) => {
 	const handleTabChange = (event: React.ChangeEvent<HTMLInputElement>, newValue: Number) => {
 		event.preventDefault();
 		setselectedAddNewUserTab(newValue);
+		setErrorLogMessage([]);
+		setUploadFileData({
+			filePath: '',
+			fileName: '',
+			fileUploaded: false,
+		});
 	};
 
+	const uploadFileHandler = async () => {
+		if (uploadFileData.filePath) {
+			const formData = new FormData();
+			formData.append('formFile', uploadFileData.filePath);
+			const response = await props.uploadUser(formData);
+			if (Boolean(response) && response.data && response.data) {
+				setUploadFileData({ ...uploadFileData, filePath: '', fileName: '', fileUploaded: false });
+				return response.data;
+			}
+		}
+	};
+
+	const uploadBulkUser = async (e: any) => {
+		if (uploadFileData.fileName && uploadFileData.fileUploaded) {
+			try {
+				const fileUploadDetails = await uploadFileHandler();
+
+				const responseAPI = fileUploadDetails?.messageList;
+				const keys = Object.keys(responseAPI);
+				const messages = keys.map((item) => responseAPI[item]);
+				if (fileUploadDetails.status === 200) {
+					enqueueSnackbar(`${messages} `, { variant: 'success', autoHideDuration: 5000 });
+					props.refetchLicenceDetails();
+					handleMenuClick(e, 'addNewUsers');
+				} else {
+					enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
+				}
+				if (fileUploadDetails.entity && fileUploadDetails.entity.bulkErrors.length > 0) {
+					const errorDetail = fileUploadDetails.entity.bulkErrors;
+					setErrorLogMessage(errorDetail);
+				}
+			} catch (err) {
+				enqueueSnackbar(t('errorUploadingFile'), { variant: 'error', autoHideDuration: 5000 });
+			}
+		} else {
+			enqueueSnackbar(`${t('UsersBulkUpload')}`, { variant: 'error', autoHideDuration: 5000 });
+		}
+	};
 	return (
 		<Fragment>
 			<MainDrawer
@@ -165,6 +226,10 @@ export const CreateUser: React.FC<any> = (props) => {
 							formError={formError}
 							setFormError={setFormError}
 							setFormEdited={setFormEdited}
+							uploadFileData={uploadFileData}
+							setUploadFileData={setUploadFileData}
+							errorLogMessage={errorLogMessage}
+							setErrorLogMessage={setErrorLogMessage}
 						/>
 					</Box>
 				}
@@ -172,19 +237,20 @@ export const CreateUser: React.FC<any> = (props) => {
 				handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
 				handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
 				handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
-				showAddAnother={!isEditForm}
+				showAddAnother={!isEditForm && selectedAddNewUserTab !== 1}
 				addAnother={addAnother}
+				isSaveButtonDisabled={isEditForm && !formEdited}
 				addAnotherTooltipText={t('addAnotherTooltipText')}
 				handleAddAnother={() => {
 					setAddAnother(!addAnother);
 				}}
 			/>
-			{modalOpen && (
+			{modalProps.open && (
 				<DialogComponent
-					module='information'
-					message={t('unSavedItemAlert')}
+					module={modalProps.module}
+					message={modalProps.message}
 					handleCloseModal={handleCloseAlertModal}
-					modalOpen={modalOpen}
+					modalOpen={modalProps.open}
 				/>
 			)}
 		</Fragment>
