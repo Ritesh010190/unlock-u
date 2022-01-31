@@ -1,10 +1,10 @@
-import { Box, Tabs, Tab, Typography, Avatar, Collapse } from '@material-ui/core';
+import { Box, Tabs, Tab, Typography, Avatar, Collapse, Chip } from '@material-ui/core';
 import React, { Fragment, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../../../Common/OKRButton';
 import { TextInlineEdit } from '../../CommonComponent/TextInlineEdit';
 import '../../styles/textInlineEdit.scss';
-import { CameraIcon, EditIcon, NoOrgImgIcon } from '../../svg/CommonSvgIcon';
+import { CameraIcon, CrossIcon, EditIcon, NoOrgImgIcon } from '../../svg/CommonSvgIcon';
 import { DropDownTreeComponent } from '@syncfusion/ej2-react-dropdowns';
 import '../../../../../node_modules/@syncfusion/ej2-react-dropdowns/styles/material.css';
 
@@ -89,7 +89,7 @@ export const AddTeamForm: React.FC<any> = (props) => {
 		);
 	};
 	const treeSettings: any = { expandON: true };
-
+	const handleDelete = () => {};
 	return (
 		<Fragment>
 			<Tabs
@@ -102,37 +102,64 @@ export const AddTeamForm: React.FC<any> = (props) => {
 			</Tabs>
 			<Box className='drawer-tabs-panel'>
 				<form className='drawer-form-fields' noValidate autoComplete='off'>
-					<Box className='drawer-input-field'>
-						<Box className='user-team-detail'>
-							<div className='team-logo-wrapper'>
-								<Avatar className='team-logo no-org-image' key={`user-icon-`} src={''}>
-									{/* <NoOrgImgIcon /> */}
-									GM
-								</Avatar>
+					<Box className='user-team-detail'>
+						<div className='team-logo-wrapper'>
+							<Avatar className='team-logo ' key={`user-icon-`} src={''}>
+								{/*'no-org-image' for no image <NoOrgImgIcon /> */}
+								GM
+							</Avatar>
 
-								<div className='camera-icon'>
-									<label htmlFor='file-input' className='upload-image-label'>
-										<CameraIcon />
-									</label>
-								</div>
+							<div className='camera-icon'>
+								<label htmlFor='file-input' className='upload-image-label'>
+									<CameraIcon />
+								</label>
 							</div>
-							<Box className='team-info'>
-								<Box className='title-inline-field'>
-									{!inlineEdit && (
-										<Box className='title-field'>
-											<Typography variant='h4'>
-												Accounts and Finance
-												<OKRButton handleClick={(e) => handleClick()} className='editIcon' icon={<EditIcon />} />
-											</Typography>
-										</Box>
-									)}
-									{inlineEdit && <TextInlineEdit {...props} inlineEdit={inlineEdit} setInlineEdit={setInlineEdit} />}
-								</Box>
-								<Box className='leader-detail'>
-									<OKRButton className='btn-link' icon={<LeaderIcon />} text={'Leader'} />
-								</Box>
+						</div>
+						<Box className='team-info'>
+							<Box className='title-inline-field'>
+								{!inlineEdit && (
+									<Box className='title-field'>
+										<Typography variant='h4'>
+											Accounts and Finance
+											<OKRButton handleClick={(e) => handleClick()} className='editIcon' icon={<EditIcon />} />
+										</Typography>
+									</Box>
+								)}
+								{inlineEdit && <TextInlineEdit {...props} inlineEdit={inlineEdit} setInlineEdit={setInlineEdit} />}
+							</Box>
+							<Box className='leader-detail'>
+								<OKRButton className='btn-link' icon={<LeaderIcon />} text={'Leader'} />
+								<Chip
+									avatar={<Avatar>M</Avatar>}
+									label='Kristin Watson'
+									className='chip-avatar'
+									deleteIcon={
+										<span>
+											<CrossIcon />
+										</span>
+									}
+									onDelete={handleDelete}
+								/>
+								<Chip
+									avatar={
+										<Avatar
+											alt='Natacha'
+											src='https://unlockokrblobcdnqa.azureedge.net/e648628f-f65c-40cc-8a28-c601daf26a89/OrganisationLogo/02e2dab9-f1e0-4b7b-876e-5f4fdbdc4d49.jpg'
+										/>
+									}
+									label='Kristin Watson'
+									className='chip-avatar'
+									deleteIcon={
+										<span>
+											<CrossIcon />
+										</span>
+									}
+									onDelete={handleDelete}
+								/>
 							</Box>
 						</Box>
+					</Box>
+					<Box className='drawer-input-field'>
 						<DropDownTreeComponent
 							id='dropdowntree'
 							cssClass='cusom-tree-item'

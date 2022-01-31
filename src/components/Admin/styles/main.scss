@@ -65,6 +65,36 @@ body.admin-body-class {
 				top: 0;
 			}
 		}
+		&.chip-avatar {
+			padding: 0px 2px 0 0;
+			border-radius: 100px;
+			.MuiChip-avatar {
+				margin: 0px 9px 0 0px;
+				border: 1.4px solid #ffffff;
+			}
+			.MuiChip-deleteIcon {
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				margin: 0 0 0 5px;
+				width: 16px;
+				height: 16px;
+				svg {
+					width: 8px;
+					height: 8px;
+					path {
+						stroke: $primaryColor2;
+						stroke-width: 2px;
+					}
+				}
+				&:hover {
+					svg {
+						fill: $otherColor11;
+						stroke: $otherColor11;
+					}
+				}
+			}
+		}
 	}
 	.MuiBackdrop-root {
 		background: $primaryColor2Light3;

@@ -41,7 +41,7 @@ export const TextInlineEdit: React.FC<any> = (props) => {
 					/>
 					<OKRButton
 						className='edit-save'
-						icon={<TickIcon />}
+						icon={<TickThinIcon />}
 						handleClick={(e) => {
 							e.preventDefault();
 							e.stopPropagation();
