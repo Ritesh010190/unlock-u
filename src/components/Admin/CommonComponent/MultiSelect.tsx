@@ -28,6 +28,7 @@ export const MultiSelect: React.FC<any> = (props) => {
 		helperText,
 		blurCalled,
 		disableSearch,
+		id,
 	} = props;
 	const formatOptionLabel = ({ value, label, emailId, imagePath, secondaryText, count }: any) => {
 		switch (labelTemplate) {
@@ -131,6 +132,7 @@ export const MultiSelect: React.FC<any> = (props) => {
 		<Box className={`width-100 `}>
 			<Select
 				key={key}
+				id={id || ''}
 				isMulti={isMulti}
 				closeMenuOnSelect={closeMenuOnSelect === true}
 				options={optionsList}

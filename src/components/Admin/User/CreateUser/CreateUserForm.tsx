@@ -380,6 +380,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 								</FormLabel>
 								<MultiSelect
 									key={'reportingTo'}
+									id='reporting-to-dropdown'
 									selectedOptions={getUserFieldData(userDataFields.reportingTo)}
 									optionsList={reportingToOptions}
 									onSelectOption={(value: any) => {
@@ -418,6 +419,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 								</FormLabel>
 								<MultiSelect
 									key={'teamId'}
+									id='team-id-dropdown'
 									selectedOptions={getUserFieldData(userDataFields.teamId)}
 									optionsList={teamsOptions}
 									onSelectOption={(value: any) => {
@@ -477,6 +479,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 							>
 								<MultiSelect
 									key={'rolesIdDropdown'}
+									id='roles-id-dropdown'
 									selectedOptions={getUserFieldData(userDataFields.roleId)}
 									optionsList={rolesOptions}
 									onSelectOption={(value: any) => {
