@@ -1,4 +1,6 @@
 import * as actionTypes from '../action/actionTypes';
+import { getEncryptString } from '../config/utils';
+import { setLocalStorageItem } from '../services/StorageService';
 
 const INITIAL_STATE = {
 	listRolesPending: false,
@@ -137,6 +139,10 @@ export default function rolesReducer(state = INITIAL_STATE, action) {
 				getPermissionResult: [],
 			};
 		case actionTypes.GET_PERMISSION_SUCCESS:
+			setLocalStorageItem(
+				'employeePermissions',
+				getEncryptString(JSON.stringify(action.payload.entity.employeePermissions))
+			);
 			return {
 				...state,
 				getPermissionStatus: 'success',

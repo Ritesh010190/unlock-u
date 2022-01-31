@@ -40,7 +40,6 @@ import {
 	EditUserIcon,
 	SearchIcon,
 	CrossIcon,
-	StarIcon,
 } from '../svg/CommonSvgIcon';
 import { UserTeamSearchFilter } from './UserTeamsSearchFilter';
 import AlertDialog from '../../Common/Dialog';
@@ -52,6 +51,8 @@ import { BulkUserEdit } from './BulkUserEdit';
 import { ManageUserPermission } from './ManageUserPermission';
 import { CreateUser } from './CreateUser/CreateUser';
 import { UserSearchListPopover } from '../CommonComponent/UserSearchListPopover';
+import { AnimatedIcon } from '../../Common/AnimatedIcon';
+import UserImage from '../../../images/my-user-bg.svg';
 
 export const User: React.FC<any> = (props) => {
 	const {
@@ -136,6 +137,7 @@ export const User: React.FC<any> = (props) => {
 		setCheckedAll(false);
 		setCheckedUser([]);
 		setPageIndex(1);
+		setSearchTextArray([]);
 		fetchUsers({
 			listingPageIndex: 1,
 			lisingPageSize: pageSize,
@@ -660,21 +662,19 @@ export const User: React.FC<any> = (props) => {
 								className={sortingColumn === 'team' ? `sort-title ${sortOrder}` : 'sort-title asc'}
 								// onClick={(e) => sortUserList(e, 'reportingToFirstName')}
 							>
-								<span className='sortable-label'>
-									<UserTeamSearchFilter
-										{...props}
-										fetchUsers={fetchUsers}
-										sortUserList={sortUserList}
-										pageSize={pageSize}
-										sortingColumn={sortingColumn}
-										setSortingColumn={setSortingColumn}
-										setSortOrder={setSortOrder}
-										sortOrder={sortOrder}
-										setSelectedTeams={setSelectedTeams}
-										pageIndex={pageIndex}
-										setPageIndex={setPageIndex}
-									/>
-								</span>
+								<UserTeamSearchFilter
+									{...props}
+									fetchUsers={fetchUsers}
+									sortUserList={sortUserList}
+									pageSize={pageSize}
+									sortingColumn={sortingColumn}
+									setSortingColumn={setSortingColumn}
+									setSortOrder={setSortOrder}
+									sortOrder={sortOrder}
+									setSelectedTeams={setSelectedTeams}
+									pageIndex={pageIndex}
+									setPageIndex={setPageIndex}
+								/>
 							</Typography>
 						</ListItem>
 						{/* Out of scope for 2.9.12 */}
@@ -905,8 +905,15 @@ export const User: React.FC<any> = (props) => {
 							</Box>
 						))}
 				</Box>
-			) : (
+			) : props.listUsersSuccess === true && searchTextArray && searchTextArray.length === 0 ? (
 				props.listUsersSuccess && <NoAdminRecords addUserClick={addUserClick} {...props} />
+			) : props.listUsersSuccess === true ? (
+				<Box className='search-not-found'>
+					<AnimatedIcon className='' width='369' type='image/svg+xml' alt='UserImage' imagePath={UserImage} />
+					<Typography variant='h2'>{t('noUserFound')}</Typography>
+				</Box>
+			) : (
+				<></>
 			)}
 
 			{modalProps.open && (
