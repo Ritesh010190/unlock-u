@@ -30,18 +30,26 @@ export const MultiSelect: React.FC<any> = (props) => {
 		disableSearch,
 		id,
 	} = props;
-	const formatOptionLabel = ({ value, label, emailId, imagePath, secondaryText, count, isIndividualPermission }: any) => {
+	const formatOptionLabel = ({
+		value,
+		label,
+		emailId,
+		imagePath,
+		secondaryText,
+		count,
+		isIndividualPermission,
+	}: any) => {
 		switch (labelTemplate) {
 			case 'onlyLabel':
 				return (
 					// add class here 'chip-star when star icon will be show'
 					<Box className={isIndividualPermission ? 'chip-star role-info' : ''}>
 						<Typography variant='h4'>{label}</Typography>
-						{isIndividualPermission &&
+						{isIndividualPermission && (
 							<sup>
 								<StarIcon />
 							</sup>
-						}
+						)}
 					</Box>
 				);
 			case 'avatarLabel':

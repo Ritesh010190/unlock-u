@@ -131,11 +131,11 @@ export const ManageUserPermissionForm: React.FC<any> = (props) => {
 												<Box>
 													<Typography variant='body1'>
 														{role.moduleName}
-														{role.isIndividual && 
+														{role.isIndividual && (
 															<sup>
 																<StarIcon />
 															</sup>
-														}
+														)}
 													</Typography>
 													<Typography className='subtitle3'>{role.description}</Typography>
 												</Box>
