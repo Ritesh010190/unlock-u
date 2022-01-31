@@ -656,3 +656,49 @@ export const TickThinIcon = () => (
 		/>
 	</svg>
 );
+
+export const NoOrgImgIcon = () => (
+	<svg width='34' height='24' viewBox='0 0 34 24' fill='none' xmlns='http://www.w3.org/2000/svg'>
+		<path
+			d='M33.1034 24.0002H0V18.6209L11.5862 4.13818L23.1724 18.2071L33.1034 9.51749V24.0002Z'
+			fill='url(#paint0_linear_6720_271746)'
+			fill-opacity='0.5'
+		/>
+		<circle cx='24.8261' cy='4.96551' r='4.96551' fill='url(#paint1_linear_6720_271746)' />
+		<defs>
+			<linearGradient
+				id='paint0_linear_6720_271746'
+				x1='16.9655'
+				y1='4.13818'
+				x2='16.9655'
+				y2='24.0002'
+				gradientUnits='userSpaceOnUse'
+			>
+				<stop stop-color='#B9C9E3' stop-opacity='0.97' />
+				<stop offset='1' stop-color='#BECED7' stop-opacity='0.6' />
+			</linearGradient>
+			<linearGradient
+				id='paint1_linear_6720_271746'
+				x1='24.8261'
+				y1='0'
+				x2='24.8261'
+				y2='9.93102'
+				gradientUnits='userSpaceOnUse'
+			>
+				<stop stop-color='#CCD2DC' stop-opacity='0.97' />
+				<stop offset='1' stop-color='#B0DDF5' stop-opacity='0.2' />
+			</linearGradient>
+		</defs>
+	</svg>
+);
+
+export const CameraIcon = () => (
+	<svg width='30' height='30' viewBox='0 0 30 30' fill='none' xmlns='http://www.w3.org/2000/svg'>
+		<path
+			d='M18.074 4.85L20.7275 7.75H26.6V25.15H3.4V7.75H9.2725L11.926 4.85H18.074ZM19.35 1.95H10.65L7.9965 4.85H3.4C1.805 4.85 0.5 6.155 0.5 7.75V25.15C0.5 26.745 1.805 28.05 3.4 28.05H26.6C28.195 28.05 29.5 26.745 29.5 25.15V7.75C29.5 6.155 28.195 4.85 26.6 4.85H22.0035L19.35 1.95ZM15 12.1C17.3925 12.1 19.35 14.0575 19.35 16.45C19.35 18.8425 17.3925 20.8 15 20.8C12.6075 20.8 10.65 18.8425 10.65 16.45C10.65 14.0575 12.6075 12.1 15 12.1ZM15 9.2C10.998 9.2 7.75 12.448 7.75 16.45C7.75 20.452 10.998 23.7 15 23.7C19.002 23.7 22.25 20.452 22.25 16.45C22.25 12.448 19.002 9.2 15 9.2Z'
+			fill='#292929'
+			stroke='#292929'
+			stroke-width='0.25'
+		/>
+	</svg>
+);

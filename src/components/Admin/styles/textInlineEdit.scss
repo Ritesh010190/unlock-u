@@ -1,12 +1,83 @@
 @import '../styles/globalVariable.scss';
 
 .user-team-detail {
-	.user-info {
-		width: 60%;
+	@include flex;
+	.team-info {
+		width: 69.8%;
+		.leader-detail {
+			margin-left: -20px;
+			.btn-link {
+				font-size: $fontSize5;
+				line-height: $lineHeight2;
+				font-weight: $fontBold;
+				text-transform: uppercase !important;
+				height: auto;
+				margin: 0;
+				padding: 4px 20px;
+				background: $whiteColor;
+
+				border-radius: 36px;
+				text-decoration: none;
+				&.btn-link.active {
+					box-shadow: 2px 2px 10px rgba(41, 41, 41, 0.12);
+				}
+			}
+		}
+	}
+	.team-logo-wrapper {
+		position: relative;
+		width: 53px;
+		height: 44px;
+		margin-right: 20px;
+		margin-top: 9px;
+		.team-logo {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			width: 53px;
+			height: 44px;
+			overflow: hidden;
+			position: relative;
+			border-radius: 168px;
+			font-size: $fontSize2;
+			line-height: 44px;
+			font-weight: $fontBold;
+			&.no-org-image {
+				background: #f7f7f7;
+			}
+		}
+		.camera-icon {
+			position: absolute;
+			left: -12px;
+			width: 26px;
+			top: 18px;
+			height: 26px;
+			background: #39a3fa;
+			text-align: center;
+			border-radius: 50%;
+			border: 1.4px solid #fff;
+			label {
+				width: 100%;
+				height: 100%;
+				display: block;
+				text-align: center;
+				line-height: 26px;
+				cursor: initial;
+				svg {
+					width: 14px;
+					height: 14px;
+					path {
+						fill: #fff;
+						stroke: #fff;
+					}
+				}
+			}
+		}
 	}
 }
 .title-inline-field {
 	position: relative;
+	min-height: 30px;
 }
 .title-field {
 	min-height: 30px;
@@ -14,12 +85,20 @@
 	align-items: center;
 	.MuiTypography-h4 {
 		//min-height: 30px;
+		.editIcon {
+			opacity: 0;
+		}
+		&:hover {
+			.editIcon {
+				opacity: 1;
+			}
+		}
 	}
 }
 body.admin-body-class {
 	.editIcon {
-		width: 20px;
-		height: 20px;
+		width: 24px;
+		height: 24px;
 		margin-left: 5px !important;
 		padding: 0px !important;
 		@include border-radius(100%);
@@ -39,10 +118,14 @@ body.admin-body-class {
 		.MuiTextField-root {
 			.MuiInputBase-root {
 				padding: 0 10px;
-				background: #efefef;
+				background: rgba(239, 239, 239, 0.5);
 				border-radius: 6px 6px 0px 6px;
+
 				.MuiInputBase-input {
 					padding: 2px 0px 3px;
+				}
+				&.Mui-focused {
+					box-shadow: 0px 0px 5px $primaryColor1Light2, inset 0px 0px 6px $primaryColor1Light2;
 				}
 			}
 		}
@@ -78,6 +161,9 @@ body.admin-body-class {
 						stroke: $primaryColor1;
 						stroke-width: 3px;
 					}
+				}
+				&:hover {
+					background: none;
 				}
 			}
 		}

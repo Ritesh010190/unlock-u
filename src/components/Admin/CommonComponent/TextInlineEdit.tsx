@@ -28,6 +28,7 @@ export const TextInlineEdit: React.FC<any> = (props) => {
 					onChange={(e) => setTextValue(e.target.value)}
 					inputRef={inputRef}
 					onFocus={(e) => enterFocus(e)}
+					placeholder='Team Name'
 				/>
 				<Box className='edit-actions'>
 					<OKRButton
