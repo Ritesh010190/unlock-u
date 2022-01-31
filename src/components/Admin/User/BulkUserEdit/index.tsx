@@ -11,7 +11,7 @@ import { useSnackbar } from 'notistack';
 import { PopperMenu } from '../../CommonComponent/PopperMenu';
 import { checkPermission } from '../../../../config/rolePermission';
 
-import { deleteUsers } from '../../AdminConstant';
+import { deleteUsers, editUsers } from '../../AdminConstant';
 import { DialogComponent } from '../../CommonComponent/DialogComponent';
 import { ChangeBulkRole } from './ChangeBulkRole';
 import { ChangeReportingTo } from './ChangeReportingTo';
@@ -177,65 +177,78 @@ export const BulkUserEdit: React.FC<any> = (props) => {
 				</Box>
 				<Box className='bulk-user-action'>
 					<List component='ul' disablePadding>
-						<ListItem className={openChangeRole ? 'active-whiteColor' : ''}>
-							<OKRButton
-								icon={<RoleIcon />}
-								title={t('changeRoleLabel')}
-								handleClick={() => setOpenChangeRole(true)}
-								className='action-btn'
-							></OKRButton>
-							{openChangeRole ? (
-								<ChangeBulkRole
-									{...props}
-									t={t}
-									rolesOptions={rolesOptions}
-									selectedRole={selectedRole}
-									setSelectedRole={setSelectedRole}
-									confirmUpdate={(value: any) => setOpenDialog({ type: 'changeRole', open: true, id: value })}
-									setOpenChangeRole={setOpenChangeRole}
-								/>
-							) : (
-								<></>
-							)}
-						</ListItem>
-						<ListItem className={openChangeReportingTo ? 'active-whiteColor' : ''}>
-							<OKRButton
-								icon={<ReportingToIcon />}
-								title={t('changeReportingLabel')}
-								handleClick={() => setOpenChangeReportingTo(true)}
-								className='action-btn'
-							></OKRButton>
-							{openChangeReportingTo ? (
-								<ChangeReportingTo
-									{...props}
-									t={t}
-									selectedReportingTo={selectedReportingTo}
-									setSelectedReportingTo={setSelectedReportingTo}
-									reportingToOptions={reportingToOptions}
-									setReportingToOptions={setReportingToOptions}
-									confirmUpdate={(value: any) => setOpenDialog({ type: 'changeReportingTo', open: true, id: value })}
-									setOpenChangeReportingTo={setOpenChangeReportingTo}
-								/>
-							) : (
-								<></>
-							)}
-						</ListItem>
-						<ListItem>
-							<OKRButton
-								icon={<UnLockIcon />}
-								title={t('unlockLabel')}
-								className='action-btn'
-								handleClick={() => setOpenDialog({ type: 'unlockUsers', open: true, id: 0 })}
-							></OKRButton>
-						</ListItem>
-						<ListItem className={open ? 'active-whiteColor' : ''}>
-							<OKRButton
-								icon={<KababIcon />}
-								title={t('moreAction')}
-								handleClick={handleClick}
-								className='action-btn'
-							></OKRButton>
-						</ListItem>
+						{checkPermission(getPermissionResult?.employeePermissions, editUsers) ? (
+							<>
+								<ListItem className={openChangeRole ? 'active-whiteColor' : ''}>
+									<OKRButton
+										icon={<RoleIcon />}
+										title={t('changeRoleLabel')}
+										handleClick={() => setOpenChangeRole(true)}
+										className='action-btn'
+									></OKRButton>
+									{openChangeRole ? (
+										<ChangeBulkRole
+											{...props}
+											t={t}
+											rolesOptions={rolesOptions}
+											selectedRole={selectedRole}
+											setSelectedRole={setSelectedRole}
+											confirmUpdate={(value: any) => setOpenDialog({ type: 'changeRole', open: true, id: value })}
+											setOpenChangeRole={setOpenChangeRole}
+										/>
+									) : (
+										<></>
+									)}
+								</ListItem>
+								<ListItem className={openChangeReportingTo ? 'active-whiteColor' : ''}>
+									<OKRButton
+										icon={<ReportingToIcon />}
+										title={t('changeReportingLabel')}
+										handleClick={() => setOpenChangeReportingTo(true)}
+										className='action-btn'
+									></OKRButton>
+									{openChangeReportingTo ? (
+										<ChangeReportingTo
+											{...props}
+											t={t}
+											selectedReportingTo={selectedReportingTo}
+											setSelectedReportingTo={setSelectedReportingTo}
+											reportingToOptions={reportingToOptions}
+											setReportingToOptions={setReportingToOptions}
+											confirmUpdate={(value: any) =>
+												setOpenDialog({ type: 'changeReportingTo', open: true, id: value })
+											}
+											setOpenChangeReportingTo={setOpenChangeReportingTo}
+										/>
+									) : (
+										<></>
+									)}
+								</ListItem>
+								<ListItem>
+									<OKRButton
+										icon={<UnLockIcon />}
+										title={t('unlockLabel')}
+										className='action-btn'
+										handleClick={() => setOpenDialog({ type: 'unlockUsers', open: true, id: 0 })}
+									></OKRButton>
+								</ListItem>
+							</>
+						) : (
+							<></>
+						)}
+
+						{checkPermission(getPermissionResult?.employeePermissions, deleteUsers) ? (
+							<ListItem className={open ? 'active-whiteColor' : ''}>
+								<OKRButton
+									icon={<KababIcon />}
+									title={t('moreAction')}
+									handleClick={handleClick}
+									className='action-btn'
+								></OKRButton>
+							</ListItem>
+						) : (
+							<></>
+						)}
 					</List>
 					<PopperMenu
 						anchorEl={anchorEl}
