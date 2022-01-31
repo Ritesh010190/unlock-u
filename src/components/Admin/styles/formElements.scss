@@ -290,6 +290,14 @@ body.admin-body-class {
 			background: $otherColor5;
 			padding: 2.5em 3.75em;
 		}
+		.Mui-disabled{
+			opacity: 0.5!important;
+		}
+		.disableStatus{
+			.Mui-disabled{
+				opacity: 1!important;
+			}
+		}
 	}
 	.MuiFormLabel-root,
 	.MuiGrid-container {
