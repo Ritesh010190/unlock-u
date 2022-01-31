@@ -241,7 +241,11 @@ export const RoleCard: React.FC<any> = (props) => {
 						</AvatarGroup>
 					</Box>
 					<Box className='user-quick-search'>
-						<OKRButton className='add-btn2' icon={<AddIconSvg />} handleClick={(e) => handleAddUsersClick(e)} />
+						{checkPermission(getPermissionResult?.employeePermissions, editExistingRole) ? (
+							<OKRButton className='add-btn2' icon={<AddIconSvg />} handleClick={(e) => handleAddUsersClick(e)} />
+						) : (
+							<></>
+						)}
 						<SearchUserPopover
 							{...props}
 							addContributorAnchorEl={addUserAnchorEl}

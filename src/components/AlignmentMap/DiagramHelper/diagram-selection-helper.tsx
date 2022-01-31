@@ -483,7 +483,7 @@ export class DiagramSelectionHelper {
 		DiagramHelperUtil.RefreshDiagram(this.diagramIns);
 	}
 
-	SwapVirtualAndContributor() { }
+	SwapVirtualAndContributor() {}
 
 	SetChildsVisibility(node: any, visibility: boolean, isClearExpandProp: boolean = false) {
 		//if (node.data) {
@@ -1053,7 +1053,7 @@ export class DiagramSelectionHelper {
 
 	//#region - Dynamic Kr Toggling
 	ShowDynamicKrResults(actualObject: any, diagramIns: any, diagramOkrHelper: any) {
-		let parentNode = actualObject;//this.GetNode(actualObject.id.substring(0, actualObject.id.indexOf('_')), diagramIns);
+		let parentNode = actualObject; //this.GetNode(actualObject.id.substring(0, actualObject.id.indexOf('_')), diagramIns);
 		if (parentNode && parentNode !== this.dynamicKrInfo.parentNode) {
 			this.ClearDynamicKrResults(false);
 			this.dynamicKrInfo.parentNode = parentNode;
@@ -1073,7 +1073,7 @@ export class DiagramSelectionHelper {
 	}
 	SetAsRelaxedCard(node: any, value: boolean) {
 		if (node && node.reactProps) {
-			let prop = node.reactProps["setAsRelaxedCard"];
+			let prop = node.reactProps['setAsRelaxedCard'];
 			if (prop && prop[0]) {
 				prop[0](value);
 			}

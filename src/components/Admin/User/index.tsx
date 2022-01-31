@@ -40,6 +40,7 @@ import {
 	EditUserIcon,
 	SearchIcon,
 	CrossIcon,
+	StarIcon,
 } from '../svg/CommonSvgIcon';
 import { UserTeamSearchFilter } from './UserTeamsSearchFilter';
 import AlertDialog from '../../Common/Dialog';
@@ -127,7 +128,14 @@ export const User: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		if (userRoleUpdated) {
-			resetListing();
+			fetchUsers({
+				listingPageIndex: pageIndex,
+				lisingPageSize: pageSize,
+				sortingColumn: sortingColumn,
+				sortOrder: sortOrder,
+				teamToFilter: selectedTeams,
+				finder: searchTextArray,
+			});
 			setUserRoleUpdated(false);
 		}
 	}, [userRoleUpdated]);
@@ -593,24 +601,29 @@ export const User: React.FC<any> = (props) => {
 				<Box className='user-listing-head'>
 					<List component='ul'>
 						<ListItem className='user-col1'>
-							<FormControlLabel
-								control={
-									<Checkbox
-										checked={checkedAll}
-										onChange={(e) => handleAllChecked(e)}
-										icon={<BorderCheckboxIcon />}
-										checkedIcon={<CheckedIcon />}
-										indeterminateIcon={<UnCheckedIcon />}
-										indeterminate={
-											checkedUser &&
-											checkedUser.length > 0 &&
-											getSelectedUserLength() > 0 &&
-											userList.length > getSelectedUserLength()
-										}
-									/>
-								}
-								label=''
-							/>
+							{checkPermission(getPermissionResult?.employeePermissions, editUsers) ||
+							checkPermission(getPermissionResult?.employeePermissions, deleteUsers) ? (
+								<FormControlLabel
+									control={
+										<Checkbox
+											checked={checkedAll}
+											onChange={(e) => handleAllChecked(e)}
+											icon={<BorderCheckboxIcon />}
+											checkedIcon={<CheckedIcon />}
+											indeterminateIcon={<UnCheckedIcon />}
+											indeterminate={
+												checkedUser &&
+												checkedUser.length > 0 &&
+												getSelectedUserLength() > 0 &&
+												userList.length > getSelectedUserLength()
+											}
+										/>
+									}
+									label=''
+								/>
+							) : (
+								<></>
+							)}
 							<Typography
 								variant='body2'
 								className={sortingColumn === 'firstName' ? `sort-title ${sortOrder}` : 'sort-title asc'}
@@ -621,6 +634,7 @@ export const User: React.FC<any> = (props) => {
 								</span>
 							</Typography>
 						</ListItem>
+
 						<ListItem className='user-col2'>
 							<Typography
 								variant='body2'
@@ -701,43 +715,51 @@ export const User: React.FC<any> = (props) => {
 								<List component='ul'>
 									<ListItem className='user-col1'>
 										<Box className='user-col1-left' display='flex' alignItems='center'>
-											{loginUser && loginUser.employeeId === user?.employeeId ? (
-												<FormControlLabel
-													control={
-														<Checkbox
-															id={`userChk${user?.employeeId}`}
-															checked={
-																typeof checkedUser.find((item: any) => item.employeeId === user?.employeeId) !==
-																'undefined'
+											{checkPermission(getPermissionResult?.employeePermissions, editUsers) ||
+											checkPermission(getPermissionResult?.employeePermissions, deleteUsers) ? (
+												<>
+													{loginUser && loginUser.employeeId === user?.employeeId ? (
+														<FormControlLabel
+															control={
+																<Checkbox
+																	id={`userChk${user?.employeeId}`}
+																	checked={
+																		typeof checkedUser.find((item: any) => item.employeeId === user?.employeeId) !==
+																		'undefined'
+																	}
+																	value={user?.employeeId}
+																	icon={<BorderCheckboxIcon />}
+																	checkedIcon={<CheckedIcon />}
+																	indeterminateIcon={<UnCheckedIcon />}
+																/>
 															}
-															value={user?.employeeId}
-															icon={<BorderCheckboxIcon />}
-															checkedIcon={<CheckedIcon />}
-															indeterminateIcon={<UnCheckedIcon />}
+															label=''
+															disabled={isApiCalled}
 														/>
-													}
-													label=''
-													disabled={isApiCalled}
-												/>
+													) : (
+														<FormControlLabel
+															control={
+																<Checkbox
+																	id={`userChk${user?.employeeId}`}
+																	checked={
+																		typeof checkedUser.find((item: any) => item.employeeId === user?.employeeId) !==
+																		'undefined'
+																	}
+																	onChange={(e) => handleChecked(e, user)}
+																	value={user?.employeeId}
+																	icon={<BorderCheckboxIcon />}
+																	checkedIcon={<CheckedIcon />}
+																	indeterminateIcon={<UnCheckedIcon />}
+																/>
+															}
+															label=''
+														/>
+													)}
+												</>
 											) : (
-												<FormControlLabel
-													control={
-														<Checkbox
-															id={`userChk${user?.employeeId}`}
-															checked={
-																typeof checkedUser.find((item: any) => item.employeeId === user?.employeeId) !==
-																'undefined'
-															}
-															onChange={(e) => handleChecked(e, user)}
-															value={user?.employeeId}
-															icon={<BorderCheckboxIcon />}
-															checkedIcon={<CheckedIcon />}
-															indeterminateIcon={<UnCheckedIcon />}
-														/>
-													}
-													label=''
-												/>
+												<></>
 											)}
+
 											<Box className='user-details'>
 												{user && user.imagePath && user.imagePath.trim() !== '' ? (
 													<Avatar src={user.imagePath} />
@@ -780,70 +802,45 @@ export const User: React.FC<any> = (props) => {
 													icon={<LockIcon />}
 												/>
 											)}
-											{user && user.lockStatus === 2 && (
-												//lockStatus = 2 - user request Approved or manually unlocked - We are using unlock purple ICON
-
-												<OKRButton
-													title={getTranslationText('userAlreadyUnlocked')}
-													className='unlock-purple-btn'
-													icon={<UnLockIcon />}
-												/>
+											{/* lockStatus = 2 - user request Approved or manually unlocked - We are using unlock purple ICON */}
+											{checkPermission(getPermissionResult?.employeePermissions, editUsers) ? (
+												<>
+													{user && user.lockStatus === 2 && (
+														<OKRButton
+															title={getTranslationText('userAlreadyUnlocked')}
+															className='unlock-purple-btn'
+															icon={<UnLockIcon />}
+														/>
+													)}
+												</>
+											) : (
+												<></>
 											)}
 
-											{/* Not in scope 2.9.12 */}
-											{checkPermission(getPermissionResult.employeePermissions, editUsers) && (
+											{checkPermission(getPermissionResult.employeePermissions, editUsers) ? (
 												<OKRButton
 													className='user-edit-icon'
 													handleClick={(e) => handleMenuClick(e, 'editUser', user)}
 													icon={<EditIcon />}
 													title={t('editUserDetailsText')}
 												/>
+											) : (
+												<></>
 											)}
-											<PopperMenu
-												className={'user-menu-btn'}
-												anchorEl={anchorEl}
-												handleClose={handleClose}
-												includeKebabMenu={true}
-												menuClicked={popperMenuClicked}
-												setPopperMenuClicked={setPopperMenuClicked}
-												{...props}
-												children={
-													<>
-														<ListItem
-															onClick={(e) => {
-																handleManagePermission(e, user);
-																setPopperMenuClicked(!popperMenuClicked);
-															}}
-														>
-															<ListItemAvatar>
-																<EditUserIcon />
-															</ListItemAvatar>
-															<ListItemText primary={t('managePermissionsLabel')} />
-														</ListItem>
-														{checkPermission(getPermissionResult?.employeePermissions, deleteUsers) ? (
-															<ListItem onClick={(e) => handleDeleteUser(e, user)}>
-																<ListItemAvatar>
-																	<DeleteIcon />
-																</ListItemAvatar>
-																<ListItemText primary={t('delete')} />
-															</ListItem>
-														) : (
-															<></>
-														)}
-													</>
-												}
-											></PopperMenu>
 										</Box>
 									</ListItem>
+
 									<ListItem className='user-col2'>
 										<Chip
 											//add class when starIcon is visable className='chip-star'
 											label={
 												<>
 													{user.roleName}
-													{/* <sup>
-														<StarIcon />
-													</sup> */}
+													{user?.isIndividualPermission && (
+														<sup>
+															<StarIcon />
+														</sup>
+													)}
 												</>
 											}
 										/>
