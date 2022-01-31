@@ -798,8 +798,9 @@ export const User: React.FC<any> = (props) => {
 														/>
 													)}
 												</>
-												)  : <></>
-											}
+											) : (
+												<></>
+											)}
 
 											{/* Not in scope 2.9.12 */}
 											{checkPermission(getPermissionResult.employeePermissions, editUsers) ? (
@@ -809,10 +810,12 @@ export const User: React.FC<any> = (props) => {
 													icon={<EditIcon />}
 													title={t('editUserDetailsText')}
 												/>
-											): <></>}
+											) : (
+												<></>
+											)}
 
-											{checkPermission(getPermissionResult?.employeePermissions, editUsers) && 
-												checkPermission(getPermissionResult?.employeePermissions, deleteUsers) ?
+											{checkPermission(getPermissionResult?.employeePermissions, editUsers) &&
+											checkPermission(getPermissionResult?.employeePermissions, deleteUsers) ? (
 												<PopperMenu
 													className={'user-menu-btn'}
 													anchorEl={anchorEl}
@@ -850,8 +853,10 @@ export const User: React.FC<any> = (props) => {
 															)}
 														</>
 													}
-												></PopperMenu> : <></>
-											}
+												></PopperMenu>
+											) : (
+												<></>
+											)}
 										</Box>
 									</ListItem>
 									<ListItem className='user-col2'>
@@ -859,12 +864,12 @@ export const User: React.FC<any> = (props) => {
 											//add class when starIcon is visable className='chip-star'
 											label={
 												<>
-													{user.roleName} 
-													{user?.isIndividualPermission && 
+													{user.roleName}
+													{user?.isIndividualPermission && (
 														<sup>
 															<StarIcon />
 														</sup>
-													}
+													)}
 												</>
 											}
 										/>
