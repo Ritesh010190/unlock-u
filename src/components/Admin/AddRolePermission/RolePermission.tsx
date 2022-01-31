@@ -9,7 +9,7 @@ import AlertDialog from '../../Common/Dialog';
 import _ from 'lodash';
 import { DialogComponent } from '../CommonComponent/DialogComponent';
 import { checkPermission } from '../../../config/rolePermission';
-import { editExistingRole } from './../AdminConstant';
+import { addNewRole, editExistingRole } from './../AdminConstant';
 interface RolesnPermissonProps {
 	addRolePermission?: (event: any) => void;
 	fetchRolePermission?: (event: any) => void;
@@ -563,7 +563,11 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 				showAddAnother={!isEditRole}
 				addAnother={addAnother}
 				handleAddAnother={handleAddAnother}
-				isSaveButtonDisabled={!checkPermission(getPermissionResult?.employeePermissions, editExistingRole)}
+				isSaveButtonDisabled={
+					roleData.roleId > 0
+						? !checkPermission(getPermissionResult?.employeePermissions, editExistingRole)
+						: !checkPermission(getPermissionResult?.employeePermissions, addNewRole)
+				}
 			/>
 
 			<MainDrawer
