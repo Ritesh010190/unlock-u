@@ -106,7 +106,7 @@ export const RoleCard: React.FC<any> = (props) => {
 						<Typography variant='h3' className='extra-bold-font'>
 							{roleDetail.roleName.substring(0, Enums.MAX_LENGTH_ROLE_NAME)}
 
-							{checkPermission(getPermissionResult?.employeePermissions, editExistingRole) && (
+							{checkPermission(getPermissionResult?.employeePermissions, editExistingRole) ? (
 								<Tooltip
 									{...(roleDetail.roleId === activeRoleId ? { open: true } : {})}
 									title={roleDetail.roleId === clonedRoleId ? `${t('manageDetailAndUsers')}` : `${t('clickEditText')}`}
@@ -142,6 +142,8 @@ export const RoleCard: React.FC<any> = (props) => {
 										autoFocus={roleDetail.roleId === clonedRoleId}
 									/>
 								</Tooltip>
+							) : (
+								<></>
 							)}
 						</Typography>
 						{roleDetail.roleDescription !== '' && (
@@ -241,7 +243,11 @@ export const RoleCard: React.FC<any> = (props) => {
 						</AvatarGroup>
 					</Box>
 					<Box className='user-quick-search'>
-						<OKRButton className='add-btn2' icon={<AddIconSvg />} handleClick={(e) => handleAddUsersClick(e)} />
+						{checkPermission(getPermissionResult?.employeePermissions, editExistingRole) ? (
+							<OKRButton className='add-btn2' icon={<AddIconSvg />} handleClick={(e) => handleAddUsersClick(e)} />
+						) : (
+							<></>
+						)}
 						<SearchUserPopover
 							{...props}
 							addContributorAnchorEl={addUserAnchorEl}

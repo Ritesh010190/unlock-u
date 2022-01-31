@@ -49,6 +49,7 @@ export const ManageUserPermission: React.FC<any> = (props) => {
 				return {
 					...rolesData,
 					label: rolesData.roleName,
+					isIndividualPermission: selectedUser.isIndividualPermission,
 					value: rolesData.roleId,
 				};
 			});
