@@ -1,4 +1,4 @@
-import { Box, Tabs, Tab, Typography, Avatar, Collapse, Chip } from '@material-ui/core';
+import { Box, Tabs, Tab, Typography, Avatar, Collapse, Chip, TextField, FormLabel } from '@material-ui/core';
 import React, { Fragment, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../../../Common/OKRButton';
@@ -8,7 +8,9 @@ import { CameraIcon, CrossIcon, EditIcon, NoOrgImgIcon } from '../../svg/CommonS
 import { DropDownTreeComponent } from '@syncfusion/ej2-react-dropdowns';
 import '../../../../../node_modules/@syncfusion/ej2-react-dropdowns/styles/material.css';
 
-import { LeaderIcon } from '../../svg/formElementIcons';
+import { ErrorIcon, LeaderIcon, TeamsIcon } from '../../svg/formElementIcons';
+import { MultiSelect } from '../../CommonComponent/MultiSelect';
+import { NoSearchRecord } from '../../CommonComponent/NoSearchRecord';
 
 export const AddTeamForm: React.FC<any> = (props) => {
 	const { selectedAddNewUserTab, handleTabChange } = props;
@@ -144,6 +146,8 @@ export const AddTeamForm: React.FC<any> = (props) => {
 								</Box>
 							</Box>
 						</Box>
+					</Box>
+					<Box className='drawer-input-field'>
 						<DropDownTreeComponent
 							id='dropdowntree'
 							cssClass='cusom-tree-item'
@@ -153,7 +157,40 @@ export const AddTeamForm: React.FC<any> = (props) => {
 							itemTemplate={fields.child ? itemTemplate : ''}
 							treeSettings={treeSettings}
 						/>
-						{/* <AddSelect /> */}
+					</Box>
+					<Box className='drawer-input-field drawer-input-field-col2'>
+						<Box className={`field-col2 `}>
+							<FormLabel>
+								<TeamsIcon />
+								{t('teamsLabel')}
+							</FormLabel>
+							<MultiSelect
+								key={'teamId'}
+								id='team-id-dropdown'
+								selectedOptions={getUserFieldData(userDataFields.teamId)}
+								optionsList={teamsOptions}
+								onSelectOption={(value: any) => {
+									setUserFieldData(userDataFields.teamId, value);
+								}}
+								customFilter={(option: any, searchText: any) => {
+									if (searchText.length >= 3 && option.label.toLowerCase().includes(searchText.toLowerCase())) {
+										return true;
+									}
+								}}
+								placeHolder={t('assignTeam')}
+								isMulti={true}
+								noOptionsMessage={<NoSearchRecord />}
+								showNoOptions={emptyRecords.team === true}
+								fetchAsyncData={false}
+								isSingleSelection={true}
+								closeMenuOnSelect={true}
+								labelTemplate={'teamAvatarLabel'}
+								selectClassName={'select-search-dropdown select-search-team-dropdown'}
+								selectClassNamePrefix={'react-select'}
+								error={}
+								helperText={}
+							/>
+						</Box>
 					</Box>
 				</form>
 			</Box>
