@@ -12,6 +12,9 @@ export const userIdentity = () => {
 	const userDetailsString = getLocalStorageItem('userDetail');
 	if (userDetailsString) {
 		var userDetail = JSON.parse(userDetailsString);
+		//JSON.parse(getDecryptString(getLocalStorageItem('employeePermissions') || '') || {}),
+		const permission =
+			getLocalStorageItem('employeePermissions') && getDecryptString(getLocalStorageItem('employeePermissions'));
 		var userModel = {
 			EmployeeId: userDetail.employeeId,
 			FirstName: userDetail.firstName,
@@ -21,12 +24,11 @@ export const userIdentity = () => {
 			EmployeeCode: userDetail.employeeCode,
 			OrganisationId: userDetail.organisationId,
 			LastLoginDateTime: userDetail.lastLoginTime,
-			RolePermissions:
-				store.getState().rolesReducer.getPermissionResult &&
-				store.getState().rolesReducer.getPermissionResult.employeePermissions,
+			RolePermissions: permission ? JSON.parse(permission) : '',
 		};
 		var stringifyJson = JSON.stringify(userModel);
 		var encryptData = getEncryptString(stringifyJson);
+
 		return encryptData;
 	} else {
 		return userDetailsString;
@@ -65,7 +67,7 @@ export const getEncryptString = (plainText) => {
 	return result;
 };
 
-export const getDecryptString = (ciphertextB64) => {
+export const getDecryptString = (ciphertextB64 = '') => {
 	var key = CryptoJS.enc.Utf8.parse(process.env.REACT_APP_AES_Key);
 	var iv = CryptoJS.enc.Utf8.parse(process.env.REACT_APP_AES_IV);
 
