@@ -74,13 +74,13 @@ export const CreateBulkUserForm: React.FC<any> = (props) => {
 						<span dangerouslySetInnerHTML={{ __html: t('bulkUploadHeading') }}></span>
 					</Typography>
 				</Box>
-				<Box className='upload-file'
-				onClick={(event: any) => {
-					uploadFile(event);
-				}}>
-					<Box
-						className='upload-file-inner'
-					>
+				<Box
+					className='upload-file'
+					onClick={(event: any) => {
+						uploadFile(event);
+					}}
+				>
+					<Box className='upload-file-inner'>
 						<img src={UploadIcon} alt='Upload File' className='upload-img' />
 						<Typography variant='h4'>
 							<Link href='#' onClick={preventDefault}>
