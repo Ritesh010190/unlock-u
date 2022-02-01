@@ -65,11 +65,7 @@ export const CreateBulkUserForm: React.FC<any> = (props) => {
 			<Box className='bulk-user-content'>
 				<Box className='upload-head'>
 					<Typography variant='h5'>
-						<Link
-							target='_blank'
-							rel='noopener noreferrer'
-							href={BulkCsvTemplateUrl}
-						>
+						<Link target='_blank' rel='noopener noreferrer' href={BulkCsvTemplateUrl}>
 							{t('downloadTemplate')}
 						</Link>{' '}
 						<span dangerouslySetInnerHTML={{ __html: t('bulkUploadHeading') }}></span>
