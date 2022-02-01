@@ -907,7 +907,7 @@
 	"getStartedLabel": "Get Started",
 	"orLabel": "OR",
 	"addUserTabLabelText": "Add User",
-	"addBulkUserLabel": "Upload Bulk Users",
+	"addBulkUserLabel": "Add Bulk Users",
 	"emailAddressLabel": "Email Address",
 	"emailAddressPlaceholder": "example@domainname.com",
 	"userEmployeeIDPlaceholder": "xxxxx (Optional)",
