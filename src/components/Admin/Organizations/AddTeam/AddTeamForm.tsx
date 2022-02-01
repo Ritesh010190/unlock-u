@@ -79,6 +79,7 @@ export const AddTeamForm: React.FC<any> = (props) => {
 		{ label: 'Albania', value: 355 },
 		{ label: 'Argentina', value: 54 },
 	];
+
 	return (
 		<Fragment>
 			<Tabs
@@ -185,7 +186,7 @@ export const AddTeamForm: React.FC<any> = (props) => {
 					</Box>
 					<Box className='drawer-blue-bg-full'>
 						<Box className='drawer-input-field drawer-input-field-col2'>
-							<Box className={`field-col2 `}>
+							<Box className={`field-col2 `} id='test'>
 								<FormLabel>
 									<CheckInReminderIcon />
 
@@ -195,9 +196,10 @@ export const AddTeamForm: React.FC<any> = (props) => {
 									id='dropdowntree'
 									cssClass='dropdown-tree'
 									fields={fields}
-									width={'350px'}
 									footerTemplate={footerTemplate}
 									enabled={true}
+									showDropDownIcon={true}
+									//target={}
 								/>
 								<Typography className='short-des-text'>{t('cadencsNotificationShortText')}</Typography>
 							</Box>
