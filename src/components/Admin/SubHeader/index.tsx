@@ -53,7 +53,8 @@ export const SubHeader: React.FC<any> = (props) => {
 									children={
 										<>
 											{checkPermission(getPermissionResult?.employeePermissions, addNewUsers) ? (
-												<ListItem id='add-user-tab'
+												<ListItem
+													id='add-user-tab'
 													onClick={(e: any) => {
 														handleClose(e);
 														if (!licenseDetails || licenseDetails.isAddUserAllow === false) {
@@ -73,7 +74,8 @@ export const SubHeader: React.FC<any> = (props) => {
 											)}
 
 											{checkPermission(getPermissionResult?.employeePermissions, addNewRole) ? (
-												<ListItem id='add-role-tab'
+												<ListItem
+													id='add-role-tab'
 													onClick={(e: any) => {
 														handleClose(e);
 														handleMenuClick(e, 'addNewRole');
