@@ -143,7 +143,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	const [feedback, setFeedback] = useState<any>({ type: 0, open: false });
 	const [isTabChanged, setIsTabChanged] = useState<boolean>(false);
 
-	const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
+	const userDetail: any = getUserDetails();
 	const currentYear: any = getLocalStorageItem('year') || null;
 	const [tabValue, setTabValue] = useState<Number>(0);
 	const [openTeamDetails, setOpenTeamDetails] = useState<any>(null);
@@ -1870,7 +1870,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	const sendUnlockRequest = () => {
 		setModalProps({
 			open: true,
-			message: isUnLockRequested ? t('request4AlreadyRaised') : t('request4Editing'),
+			message: isUnLockRequested ? t('request4AlreadyRaised') : t('request4Editing', { name: userDetail.emailId }),
 			unlockRequest: true,
 			module: 'myGoal',
 		});
