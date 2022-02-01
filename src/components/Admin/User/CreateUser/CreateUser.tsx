@@ -197,7 +197,7 @@ export const CreateUser: React.FC<any> = (props) => {
 					setFormError({});
 				} else {
 					enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
-					setFormError({bulkUserError: messages});
+					setFormError({ bulkUserError: messages });
 				}
 				if (fileUploadDetails.entity && fileUploadDetails.entity.bulkErrors.length > 0) {
 					const errorDetail = fileUploadDetails.entity.bulkErrors;
