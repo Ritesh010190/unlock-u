@@ -1721,6 +1721,14 @@ export const OkrListing: React.FC<any> = (props) => {
 		});
 	};
 
+	const fetchDashboardProgress = () => {
+		const selectedYear = getLocalStorageItem('year') || year;
+		if (userDetail.employeeId && currentCycleId && selectedYear) {
+			const data = `empId=${userDetail.employeeId}&cycle=${currentCycleId}&year=${selectedYear}`;
+			props.getDashboardProgress(data);
+		}
+	};
+
 	/** Delete objective and kr api call */
 	const handleCloseObjectiveModal = async (event: any, type: Number) => {
 		const userDetail: any = getUserDetails();
@@ -1804,7 +1812,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				const data = `employeeId=${employeeId}&goalObjectiveId=${id}&goalType=${dataProps.type}`;
 				const response = await props.deleteObjective(data);
 				if (response.data.status === 200) {
-					// fetchOkr();
+					fetchDashboardProgress();
 					let updatedOkr = myGoalList.filter((okr: any) => okr.goalObjectiveId !== id);
 					setMyGoalList(updatedOkr);
 					showApiMsgs(response?.data?.messageList?.Result, 'success');
