@@ -6,8 +6,7 @@ import { TextInlineEdit } from '../../CommonComponent/TextInlineEdit';
 import '../../styles/textInlineEdit.scss';
 import { CameraIcon, CrossIcon, EditIcon, NoOrgImgIcon, SearchIcon } from '../../svg/CommonSvgIcon';
 import { DropDownTreeComponent } from '@syncfusion/ej2-react-dropdowns';
-import '../../../../../node_modules/@syncfusion/ej2-react-dropdowns/styles/material.css';
-
+// import '../../../../../node_modules/@syncfusion/ej2-react-dropdowns/styles/material.css';
 import { CheckInReminderIcon, ErrorIcon, LeaderIcon, TeamsIcon } from '../../svg/formElementIcons';
 import { MultiSelect } from '../../CommonComponent/MultiSelect';
 import { NoSearchRecord } from '../../CommonComponent/NoSearchRecord';
@@ -43,37 +42,21 @@ export const AddTeamForm: React.FC<any> = (props) => {
 		{
 			nodeId: '01',
 			nodeText: 'Music',
-			nodeChild: [{ nodeId: '01-01', nodeText: 'Gouttes.mp3' }],
 		},
 		{
 			nodeId: '02',
 			nodeText: 'Videos',
-			expanded: true,
-			nodeChild: [
-				{ nodeId: '02-01', nodeText: 'Naturals.mp4' },
-				{ nodeId: '02-02', nodeText: 'Wild.mpeg' },
-			],
 		},
 		{
 			nodeId: '03',
 			nodeText: 'Documents',
-			nodeChild: [
-				{ nodeId: '03-01', nodeText: 'Environment Pollution.docx' },
-				{ nodeId: '03-02', nodeText: 'Global Water, Sanitation, & Hygiene.docx' },
-				{ nodeId: '03-03', nodeText: 'Global Warming.ppt' },
-				{ nodeId: '03-04', nodeText: 'Social Network.pdf' },
-				{ nodeId: '03-05', nodeText: 'Youth Empowerment.pdf' },
-			],
 		},
 	];
-
-	//let data = dataSource.defaultData as any;
 
 	let fields: any = {
 		dataSource: data,
 		value: 'nodeId',
 		text: 'nodeText',
-		child: 'nodeChild',
 	};
 
 	const footerTemplate = () => {
@@ -85,13 +68,12 @@ export const AddTeamForm: React.FC<any> = (props) => {
 	};
 	const itemTemplate = (data: any) => {
 		return (
-			<span className='item'>
-				<span className='name'>Name</span>
-				<span className='city'>City</span>
-			</span>
+			<Box className='item'>
+				<Typography variant='h4'>test</Typography>
+			</Box>
 		);
 	};
-	const treeSettings: any = { expandON: true };
+
 	const handleDelete = () => {};
 	const teamsOptions = [
 		{ label: 'Albania', value: 355 },
@@ -157,6 +139,7 @@ export const AddTeamForm: React.FC<any> = (props) => {
 							</Box>
 						</Box>
 					</Box>
+
 					{/* <Box className='drawer-input-field'>
 						<DropDownTreeComponent
 							id='dropdowntree'
@@ -165,7 +148,7 @@ export const AddTeamForm: React.FC<any> = (props) => {
 							width={'350px'}
 							footerTemplate={footerTemplate}
 							itemTemplate={fields.child ? itemTemplate : ''}
-							treeSettings={treeSettings}
+						
 						/>
 					</Box> */}
 					<Box className='drawer-input-field drawer-input-field-col2'>
@@ -205,30 +188,16 @@ export const AddTeamForm: React.FC<any> = (props) => {
 							<Box className={`field-col2 `}>
 								<FormLabel>
 									<CheckInReminderIcon />
+
 									{t('cadencsNotificationLabel')}
 								</FormLabel>
-								<MultiSelect
-									key={'teamId'}
-									id='cadence-dropdown'
-									//	selectedOptions={getUserFieldData(userDataFields.teamId)}
-									optionsList={teamsOptions}
-									customFilter={(option: any, searchText: any) => {
-										if (searchText.length >= 3 && option.label.toLowerCase().includes(searchText.toLowerCase())) {
-											return true;
-										}
-									}}
-									placeHolder={<>Search Team</>}
-									isMulti={true}
-									noOptionsMessage={<NoSearchRecord />}
-									fetchAsyncData={false}
-									isSingleSelection={true}
-									performSearch={(searchText: string) => {}}
-									closeMenuOnSelect={true}
-									labelTemplate={'teamAvatarLabel'}
-									selectClassName={'select-search-dropdown select-search-team-dropdown'}
-									selectClassNamePrefix={'react-select'}
-									error={''}
-									helperText={''}
+								<DropDownTreeComponent
+									id='dropdowntree'
+									cssClass='dropdown-tree'
+									fields={fields}
+									width={'350px'}
+									footerTemplate={footerTemplate}
+									enabled={true}
 								/>
 								<Typography className='short-des-text'>{t('cadencsNotificationShortText')}</Typography>
 							</Box>
