@@ -129,7 +129,7 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 													<ListItem className='user-col3'>
 														<Box className='chip-group'>
 															<Chip
-																className='chip' // add class when star there 'chip-star'
+																className={item.isIndividualPermission ? 'chip chip-star' : 'chip'}
 																label={
 																	<>
 																		{roleData?.roleName}{' '}
