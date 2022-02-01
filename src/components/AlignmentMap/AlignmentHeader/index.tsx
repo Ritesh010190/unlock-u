@@ -697,7 +697,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 	const sendUnlockRequest = () => {
 		setModalProps({
 			open: true,
-			message: isUnLockRequested ? t('request4AlreadyRaised') : t('request4Editing', { name: userDetail.emailId }),
+			message: isUnLockRequested ? t('request4AlreadyRaised') : t('request4Editing', { emailID: userDetail.emailId }),
 			unlockRequest: true,
 			type: 'myGoal',
 			module: 'myGoal',
