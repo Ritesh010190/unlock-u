@@ -350,7 +350,7 @@
 	"goalAddedSuccess": "Objective added successfully!",
 	"goalAddedFail": "Error while adding Objective",
 	"orgCycleInvalid": "Organizational Cycle ID is incorrect",
-	"request4Editing": "Are you sure you want to send a request for editing your Objectives to your manager?",
+	"request4Editing": "{{emailID}} has requested for unlock to modify their OKRs",
 	"request4AlreadyRaised": "You have already raised an unlock request sometime back. Would you still want to proceed?",
 	"onlyKrMsg": "This is the only key result aligned to this Objective. If you delete it, the Objective will also be deleted. Do you still want to delete this key result?",
 	"unlockRequestRaised": "Unlock request raised successfully!",

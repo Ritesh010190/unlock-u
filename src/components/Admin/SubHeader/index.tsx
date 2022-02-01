@@ -38,7 +38,7 @@ export const SubHeader: React.FC<any> = (props) => {
 				<AdminListingTabs tabSelected={props.tabSelected} handleTabChange={props.handleTabChange} {...props} />
 
 				{(tabSelected === 1 || tabSelected === 0) && (
-					<Box className='page-subheader-right'>
+					<Box className='page-subheader-right' id='admin-plus-icon'>
 						{checkPermission(getPermissionResult?.employeePermissions, addNewUsers) ||
 						checkPermission(getPermissionResult?.employeePermissions, addNewRole) ? (
 							<>
@@ -54,6 +54,7 @@ export const SubHeader: React.FC<any> = (props) => {
 										<>
 											{checkPermission(getPermissionResult?.employeePermissions, addNewUsers) ? (
 												<ListItem
+													id='add-user-tab'
 													onClick={(e: any) => {
 														handleClose(e);
 														if (!licenseDetails || licenseDetails.isAddUserAllow === false) {
@@ -84,6 +85,7 @@ export const SubHeader: React.FC<any> = (props) => {
 											</ListItem>
 											{checkPermission(getPermissionResult?.employeePermissions, addNewRole) ? (
 												<ListItem
+													id='add-role-tab'
 													onClick={(e: any) => {
 														handleClose(e);
 														handleMenuClick(e, 'addNewRole');

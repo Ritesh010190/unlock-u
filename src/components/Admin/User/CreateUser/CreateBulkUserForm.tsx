@@ -8,6 +8,7 @@ import { ErrorIcon } from '../../svg/formElementIcons';
 import { useSnackbar } from 'notistack';
 import { DialogComponent } from '../../CommonComponent/DialogComponent';
 import exportFromJSON from 'export-from-json';
+import { BulkCsvTemplateUrl } from '../../../../config/url';
 
 export const CreateBulkUserForm: React.FC<any> = (props) => {
 	const { errorLogMessage, setErrorLogMessage, uploadFileData, setUploadFileData } = props;
@@ -64,11 +65,7 @@ export const CreateBulkUserForm: React.FC<any> = (props) => {
 			<Box className='bulk-user-content'>
 				<Box className='upload-head'>
 					<Typography variant='h5'>
-						<Link
-							target='_blank'
-							rel='noopener noreferrer'
-							href='https://d1c4w4cknd36sb.cloudfront.net/SampleFile/BulkUploadEmployeeTemplate.csv'
-						>
+						<Link target='_blank' rel='noopener noreferrer' href={BulkCsvTemplateUrl}>
 							{t('downloadTemplate')}
 						</Link>{' '}
 						<span dangerouslySetInnerHTML={{ __html: t('bulkUploadHeading') }}></span>
