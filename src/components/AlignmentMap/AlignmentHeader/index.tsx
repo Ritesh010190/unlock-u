@@ -47,7 +47,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 		module: '',
 	};
 	const [modalProps, setModalProps] = useState<any>(defaultModalProps);
-	const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
+	const userDetail: any = getUserDetails();
 	const year = getLocalStorageItem('currentYear') || null;
 	const selectedYear = getLocalStorageItem('year') || getLocalStorageItem('currentYear');
 	const cycleId = getLocalStorageItem('cycleId') || 0;
@@ -697,7 +697,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 	const sendUnlockRequest = () => {
 		setModalProps({
 			open: true,
-			message: isUnLockRequested ? t('request4AlreadyRaised') : t('request4Editing'),
+			message: isUnLockRequested ? t('request4AlreadyRaised') : t('request4Editing', { name: userDetail.emailId }),
 			unlockRequest: true,
 			type: 'myGoal',
 			module: 'myGoal',
