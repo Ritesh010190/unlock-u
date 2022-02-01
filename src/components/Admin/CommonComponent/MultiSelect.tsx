@@ -30,16 +30,26 @@ export const MultiSelect: React.FC<any> = (props) => {
 		disableSearch,
 		id,
 	} = props;
-	const formatOptionLabel = ({ value, label, emailId, imagePath, secondaryText, count }: any) => {
+	const formatOptionLabel = ({
+		value,
+		label,
+		emailId,
+		imagePath,
+		secondaryText,
+		count,
+		isIndividualPermission,
+	}: any) => {
 		switch (labelTemplate) {
 			case 'onlyLabel':
 				return (
 					// add class here 'chip-star when star icon will be show'
-					<Box className='role-info'>
+					<Box className={isIndividualPermission ? 'chip-star role-info' : ''}>
 						<Typography variant='h4'>{label}</Typography>
-						{/* <sup>
-							<StarIcon />
-						</sup> */}
+						{isIndividualPermission && (
+							<sup>
+								<StarIcon />
+							</sup>
+						)}
 					</Box>
 				);
 			case 'avatarLabel':
@@ -115,7 +125,7 @@ export const MultiSelect: React.FC<any> = (props) => {
 
 	const updateSelection = (selectedVal: any) => {
 		if (isSingleSelection === true) {
-			if (selectedOptions.length > 0) {
+			if (selectedOptions && selectedOptions.length > 0) {
 				onSelectOption(selectedVal.filter((value: any) => value.value !== selectedOptions[0].value));
 			} else {
 				onSelectOption(selectedVal);

@@ -1,61 +1,149 @@
-import React, { Fragment, useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import { Box, Button, Link, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import UploadIcon from '../../images/upload-img-new.svg';
 import { DeleteIcon, DownloadIcon } from '../../svg/CommonSvgIcon';
 import '../../styles/bulkUserUpload.scss';
 import { ErrorIcon } from '../../svg/formElementIcons';
+import { useSnackbar } from 'notistack';
+import { DialogComponent } from '../../CommonComponent/DialogComponent';
+import exportFromJSON from 'export-from-json';
 
 export const CreateBulkUserForm: React.FC<any> = (props) => {
+	const { errorLogMessage, setErrorLogMessage, uploadFileData, setUploadFileData } = props;
 	const { t } = useTranslation();
-	const inputFileRef = useRef(null);
+	const { enqueueSnackbar } = useSnackbar();
+	const inputFileRef = useRef<HTMLInputElement>(null);
+	const [modalProps, setModalProps] = useState({ open: false, type: '', message: '', module: '' });
+
+	const uploadFile = (e: any) => {
+		if (inputFileRef) {
+			inputFileRef?.current?.click();
+		}
+	};
+
+	const handleFileChange = async (e: any) => {
+		const file = e.target.files[0];
+		e.target.value = '';
+		const fSize = file.size;
+		const size = Math.round(fSize / 1024);
+		const fileType = file.type;
+		const format = ['application/vnd.ms-excel', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'];
+		if (size >= 1024) {
+			enqueueSnackbar(t('fileSize1MB'), { variant: 'error', autoHideDuration: 5000 });
+		} else if (!format.includes(fileType.toLowerCase())) {
+			enqueueSnackbar(t('fileType4BulkUpload'), { variant: 'error', autoHideDuration: 5000 });
+		} else {
+			setUploadFileData({ ...uploadFileData, filePath: file, fileName: file.name, fileUploaded: true });
+		}
+
+		setErrorLogMessage([]);
+	};
+
+	const removeFile = () => {
+		setUploadFileData({ ...uploadFileData, filePath: '', fileName: '', fileUploaded: false });
+	};
+
+	const handleCloseModal = (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 1) {
+			if (modalProps.type === 'deleteFile') {
+				removeFile();
+			}
+		}
+		setModalProps({ open: false, type: '', message: '', module: '' });
+	};
+
+	const exportToExcel = () => {
+		exportFromJSON({ data: errorLogMessage, fileName: 'error_report', exportType: 'csv' });
+	};
+	const preventDefault = (event: any) => event.preventDefault();
 	return (
 		<>
-			<input ref={inputFileRef} type='file' style={{ display: 'none' }} />
+			<input ref={inputFileRef} type='file' style={{ display: 'none' }} onChange={handleFileChange} />
 			<Box className='bulk-user-content'>
 				<Box className='upload-head'>
 					<Typography variant='h5'>
-						<Link>{t('downloadTemplate')}</Link>{' '}
+						<Link
+							target='_blank'
+							rel='noopener noreferrer'
+							href='https://d1c4w4cknd36sb.cloudfront.net/SampleFile/BulkUploadEmployeeTemplate.csv'
+						>
+							{t('downloadTemplate')}
+						</Link>{' '}
 						<span dangerouslySetInnerHTML={{ __html: t('bulkUploadHeading') }}></span>
 					</Typography>
 				</Box>
-				<Box className='upload-file'>
+				<Box
+					className='upload-file'
+					onClick={(event: any) => {
+						uploadFile(event);
+					}}
+				>
 					<Box className='upload-file-inner'>
 						<img src={UploadIcon} alt='Upload File' className='upload-img' />
 						<Typography variant='h4'>
-							{t('bulkUploadDragText')} <Link href='#'>{t('UsersBulkUploadBrowseFile')}</Link>
+							<Link href='#' onClick={preventDefault}>
+								{t('UsersBulkUploadBrowseFile')}
+							</Link>
 						</Typography>
 					</Box>
 				</Box>
-				<Box className='uploading-content'>
-					<Box className='uploading-bar'>
-						<Box className='bar'>
-							<Box className='success'></Box>
-							<Box className='inner-bar'>
-								<Typography>{t('UsersBulkUploadFileName')}</Typography>
-								<Button className='delete-icon'>
-									<DeleteIcon />
-								</Button>
+				{uploadFileData.fileName !== '' ? (
+					<Box className='uploading-content'>
+						<Box className='uploading-bar'>
+							<Box className='bar'>
+								<Box className='success'></Box>
+								<Box className='inner-bar'>
+									<Typography>
+										{t('UsersBulkUploadFileName')} : {uploadFileData.fileName ? uploadFileData.fileName : ''}
+									</Typography>
+									<Button
+										className='delete-icon'
+										onClick={() =>
+											setModalProps({
+												open: true,
+												module: 'delete',
+												type: 'deleteFile',
+												message: t('UsersBulkUploadDeleteFile'),
+											})
+										}
+									>
+										<DeleteIcon />
+									</Button>
+								</Box>
 							</Box>
 						</Box>
 					</Box>
-				</Box>
-				<Box className='upload-result'>
-					<Box className='no-error-mssg'>
-						<ErrorIcon />
-						<Typography variant='h5'>{t('noRecordsAdded')}</Typography>
+				) : (
+					<></>
+				)}
+				{errorLogMessage && errorLogMessage.length > 0 && (
+					<Box className='upload-result'>
+						<Box className='no-error-mssg'>
+							<ErrorIcon />
+							<Typography variant='h5'>{t('noRecordsAdded')}</Typography>
+						</Box>
+						<Box className='download-error-link' onClick={exportToExcel}>
+							<DownloadIcon />
+							<Link>{t('downloadErrorReportsText')}</Link>
+						</Box>
 					</Box>
-					<Box className='download-error-link'>
-						<DownloadIcon />
-						<Link>{t('downloadErrorReportsText')}</Link>
-					</Box>
-				</Box>
+				)}
 				<Box className='note-text'>
 					<Typography variant='subtitle1'>
 						{t('RoleEditNote')}: {t('bulkUploadEmailNotify')}
 					</Typography>
 				</Box>
 			</Box>
+			{modalProps.open && (
+				<DialogComponent
+					module='information'
+					message={modalProps.message}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalProps.open}
+				/>
+			)}
 		</>
 	);
 };

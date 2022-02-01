@@ -120,14 +120,18 @@ export const prepareEditUserFormData = (userData: any) => {
 	formDefaultData.emailId = userData.emailId;
 	formDefaultData.employeeCode = userData.employeeCode;
 	formDefaultData.designation = userData.designation;
-	formDefaultData.reportingTo = [
-		{
-			label: userData.reportingManagerResponse.firstName + ' ' + userData.reportingManagerResponse.lastName,
-			value: userData.reportingManagerResponse.reportingManagerId,
-			imagePath: userData.reportingManagerResponse.imagePath,
-			secondaryText: userData.reportingManagerResponse.designation,
-		},
-	];
+	if (userData.reportingManagerResponse.reportingManagerId) {
+		formDefaultData.reportingTo = [
+			{
+				label: userData.reportingManagerResponse.firstName + ' ' + userData.reportingManagerResponse.lastName,
+				value: userData.reportingManagerResponse.reportingManagerId,
+				imagePath: userData.reportingManagerResponse.imagePath,
+				secondaryText: userData.reportingManagerResponse.designation,
+			},
+		];
+	} else {
+		formDefaultData.reportingTo = 0;
+	}
 	formDefaultData.teamId = [
 		{
 			label: userData.employeeTeamResponses.teamName,

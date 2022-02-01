@@ -26,7 +26,7 @@
 		border: 1px solid $otherColor17;
 		@include border-radius(6px);
 		@include flex;
-
+		cursor: pointer;
 		&-inner {
 			text-align: center;
 			.upload-img {
