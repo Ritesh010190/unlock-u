@@ -48,7 +48,7 @@ export const PageHeader: React.FC<any> = (props) => {
 		if (listOkrResult && listOkrResult.isLocked && unlockUser) {
 			setModalProps({
 				open: true,
-				message: isUnLockRequested ? t('request4AlreadyRaised') : t('request4Editing', { name: userDetail.emailId }),
+				message: isUnLockRequested ? t('request4AlreadyRaised') : t('request4Editing', { emailID: userDetail.emailId }),
 				unlockRequest: true,
 			});
 			removeLocalStorageItem('unlockUser');
@@ -75,7 +75,7 @@ export const PageHeader: React.FC<any> = (props) => {
 	const sendUnlockRequest = () => {
 		setModalProps({
 			open: true,
-			message: isUnLockRequested ? t('request4AlreadyRaised') : t('request4Editing', { name: userDetail.emailId }),
+			message: isUnLockRequested ? t('request4AlreadyRaised') : t('request4Editing', { emailID: userDetail.emailId }),
 			unlockRequest: true,
 		});
 	};
