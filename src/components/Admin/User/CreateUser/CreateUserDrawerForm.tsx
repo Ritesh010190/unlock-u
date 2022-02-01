@@ -71,6 +71,7 @@ export const CreateUserDrawerForm: React.FC<any> = (props) => {
 						setUploadFileData={setUploadFileData}
 						errorLogMessage={errorLogMessage}
 						setErrorLogMessage={setErrorLogMessage}
+						formError={formError}
 					/>
 				)}
 			</Box>
