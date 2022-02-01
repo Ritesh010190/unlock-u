@@ -120,11 +120,7 @@ export const User: React.FC<any> = (props) => {
 		) {
 			resetListing();
 		}
-	}, [props.listUsersResult]);
-
-	useEffect(() => {
-		resetListing();
-	}, [props.location]);
+	}, [props.listUsersResult, props.location]);
 
 	useEffect(() => {
 		if (userRoleUpdated) {
