@@ -192,7 +192,7 @@ export const CreateUser: React.FC<any> = (props) => {
 				const messages = keys.map((item) => responseAPI[item]);
 				if (fileUploadDetails.status === 200) {
 					enqueueSnackbar(`${messages} `, { variant: 'success', autoHideDuration: 5000 });
-					props.refetchLicenceDetails();
+					props.getLicenseDetails();
 					handleMenuClick(e, 'addNewUsers');
 					setFormError({});
 				} else {
