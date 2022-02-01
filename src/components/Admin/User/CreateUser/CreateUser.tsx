@@ -194,8 +194,10 @@ export const CreateUser: React.FC<any> = (props) => {
 					enqueueSnackbar(`${messages} `, { variant: 'success', autoHideDuration: 5000 });
 					props.refetchLicenceDetails();
 					handleMenuClick(e, 'addNewUsers');
+					setFormError({});
 				} else {
 					enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
+					setFormError({ bulkUserError: messages });
 				}
 				if (fileUploadDetails.entity && fileUploadDetails.entity.bulkErrors.length > 0) {
 					const errorDetail = fileUploadDetails.entity.bulkErrors;
