@@ -238,42 +238,16 @@ export const BulkUserEdit: React.FC<any> = (props) => {
 						)}
 
 						{checkPermission(getPermissionResult?.employeePermissions, deleteUsers) ? (
-							<ListItem className={open ? 'active-whiteColor' : ''}>
-								<OKRButton
-									icon={<KababIcon />}
-									title={t('moreAction')}
-									handleClick={handleClick}
-									className='action-btn'
-								></OKRButton>
+							<ListItem onClick={() => setOpenDialog({ type: 'delete', open: true, id: 0 })}>
+								<ListItemAvatar>
+									<DeleteIcon />
+								</ListItemAvatar>
+								<ListItemText primary={t('delete')} />
 							</ListItem>
 						) : (
 							<></>
 						)}
 					</List>
-					<PopperMenu
-						anchorEl={anchorEl}
-						open={open}
-						popperPlacement={'right'}
-						handleClose={handleClose}
-						{...props}
-						popperClassName={'popper-menu popper-menu-type2'}
-						children={
-							<>
-								{checkPermission(getPermissionResult?.employeePermissions, deleteUsers) ? (
-									<>
-										<ListItem onClick={() => setOpenDialog({ type: 'delete', open: true, id: 0 })}>
-											<ListItemAvatar>
-												<DeleteIcon />
-											</ListItemAvatar>
-											<ListItemText primary={t('delete')} />
-										</ListItem>
-									</>
-								) : (
-									<></>
-								)}
-							</>
-						}
-					></PopperMenu>
 				</Box>
 			</Box>
 
