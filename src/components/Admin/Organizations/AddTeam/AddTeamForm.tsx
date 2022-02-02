@@ -70,7 +70,28 @@ export const AddTeamForm: React.FC<any> = (props) => {
 	const footerTemplate = () => {
 		return (
 			<div ref={footerref} className='gfhg'>
-				<Typography onClick={handleExClick}>Footer Template</Typography>
+				<Box className='dropdown-footer'>
+					<Box className='add-custom-item'>
+						<OKRButton className={'btn-link'} text={'Custom cadence'} icon={<AddIconSvg />}></OKRButton>
+						<Box className='custom-item-toggle'>
+							<OKRButton className={'btn-link'} icon={<AddIconSvg />}></OKRButton>
+							<TextField
+								id=''
+								className=''
+								placeholder={t('userEmployeeIDPlaceholder')}
+								value={''}
+								name={''}
+								//onChange={(e) => e.target.value}
+							/>
+
+							<Typography>Days</Typography>
+						</Box>
+					</Box>
+
+					<Typography className='short-des-text'>
+						Define your own cadence cycle. Cadence cycle cannot be more than OKR time frame.
+					</Typography>
+				</Box>
 			</div>
 		);
 	};
@@ -90,7 +111,7 @@ export const AddTeamForm: React.FC<any> = (props) => {
 	const MenuList = (props: any) => {
 		return (
 			<components.MenuList {...props}>
-				<Box className=''>{props.children}</Box>
+				<Box className='menu-list'>{props.children}</Box>
 				<Box className='dropdown-footer'>
 					<Box className='add-custom-item'>
 						<OKRButton className={'btn-link'} text={'Custom cadence'} icon={<AddIconSvg />}></OKRButton>
@@ -99,15 +120,12 @@ export const AddTeamForm: React.FC<any> = (props) => {
 							<TextField
 								id=''
 								className=''
+								//type='number'
 								placeholder={t('userEmployeeIDPlaceholder')}
-								value={''}
-								name={''}
-								onChange={(e) => e.target.value}
-								InputLabelProps={{
-									shrink: true,
-								}}
-								InputProps={{ 'aria-label': t('userEmployeeIDPlaceholder'), disableUnderline: true }}
+
+								//onChange={(e) => e.target.value}
 							/>
+
 							<Typography>Days</Typography>
 						</Box>
 					</Box>
@@ -135,99 +153,7 @@ export const AddTeamForm: React.FC<any> = (props) => {
 				<Tab label={t('teamDetailsLabel')} value={0} {...a11yProps(0)} />
 			</Tabs>
 			<Box className='drawer-tabs-panel'>
-				<form className='drawer-form-fields' noValidate autoComplete='off'>
-					<Box className='drawer-input-field'>
-						<Box className='user-team-detail'>
-							<div className='team-logo-wrapper'>
-								<Avatar className='team-logo ' key={`user-icon-`} src={''}>
-									{/*'no-org-image' for no image <NoOrgImgIcon /> */}
-									GM
-								</Avatar>
-
-								<div className='camera-icon'>
-									<label htmlFor='file-input' className='upload-image-label'>
-										<CameraIcon />
-									</label>
-								</div>
-							</div>
-							<Box className='team-info'>
-								<Box className='title-inline-field'>
-									{!inlineEdit && (
-										<Box className='title-field'>
-											<Typography variant='h4'>
-												Accounts and Finance
-												<OKRButton
-													handleClick={(e) => handleClick()}
-													className='editIcon'
-													icon={<EditIcon />}
-													title={t('editTitleLabel')}
-												/>
-											</Typography>
-										</Box>
-									)}
-									{inlineEdit && <TextInlineEdit {...props} inlineEdit={inlineEdit} setInlineEdit={setInlineEdit} />}
-								</Box>
-								<Box className='leader-detail'>
-									<OKRButton className='btn-link' icon={<LeaderIcon />} text={'Leader'} />
-									<Chip
-										avatar={<Avatar>MN</Avatar>}
-										label='Kristin Watson'
-										className='chip-avatar'
-										deleteIcon={
-											<span>
-												<CrossIcon />
-											</span>
-										}
-										onDelete={handleDelete}
-									/>
-								</Box>
-							</Box>
-						</Box>
-					</Box>
-
-					{/* <Box className='drawer-input-field'>
-						<DropDownTreeComponent
-							id='dropdowntree'
-							cssClass='cusom-tree-item'
-							fields={fields}
-							width={'350px'}
-							footerTemplate={footerTemplate}
-							itemTemplate={fields.child ? itemTemplate : ''}
-						
-						/>
-					</Box> */}
-					<Box className='drawer-input-field drawer-input-field-col2'>
-						<Box className={`field-col2 `}>
-							<FormLabel>
-								<TeamsIcon />
-								{t('parentTeamLabel')}
-							</FormLabel>
-							<MultiSelect
-								key={'teamId'}
-								id='parent-team-dropdown'
-								//	selectedOptions={getUserFieldData(userDataFields.teamId)}
-								optionsList={teamsOptions}
-								customFilter={(option: any, searchText: any) => {
-									if (searchText.length >= 3 && option.label.toLowerCase().includes(searchText.toLowerCase())) {
-										return true;
-									}
-								}}
-								placeHolder={<>Search Team</>}
-								isMulti={true}
-								noOptionsMessage={<NoSearchRecord />}
-								fetchAsyncData={false}
-								isSingleSelection={true}
-								performSearch={(searchText: string) => {}}
-								closeMenuOnSelect={true}
-								labelTemplate={'teamAvatarLabel'}
-								selectClassName={'select-search-dropdown select-search-team-dropdown'}
-								selectClassNamePrefix={'react-select'}
-								error={''}
-								helperText={''}
-							/>
-							<Typography className='short-des-text'>{t('parentTeamShortText')}</Typography>
-						</Box>
-					</Box>
+				<form className='drawer-form-fields team-drawer' noValidate autoComplete='off'>
 					<Box className='drawer-blue-bg-full'>
 						<Box className='drawer-input-field drawer-input-field-col2'>
 							<Box className={`field-col2 `} id='test'>
@@ -245,26 +171,17 @@ export const AddTeamForm: React.FC<any> = (props) => {
 									showDropDownIcon={true}
 									showClearButton={false}
 									placeholder={'select'}
-									popupHeight='220px'
 								/>
 								<Select
 									components={{ MenuList }}
 									options={options}
-									menuIsOpen={true}
+									//menuIsOpen={true}
 									className={'user-role-dropdown dropdown-with-footer'}
 									classNamePrefix={'user-role'}
 									isSearchable={false}
 								/>
 								<Typography className='short-des-text'>{t('cadencsNotificationShortText')}</Typography>
 							</Box>
-						</Box>
-						<Box className='drawer-input-field'>
-							<UserAvatarGroup
-								{...props}
-								subTitle={t('addMembersLabel')}
-								helpText={t('addMembersShortText')}
-								addMember={true}
-							/>
 						</Box>
 					</Box>
 				</form>

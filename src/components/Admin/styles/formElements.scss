@@ -501,11 +501,17 @@ body.admin-body-class {
 		width: 356px;
 		padding-top: 56px;
 		.user-role__menu-list {
+			max-height: initial;
+			overflow: initial;
 			.user-role__option {
 				&:first-child {
 					border-top: 1.4px solid #efefef;
 				}
 			}
+		}
+		.menu-list {
+			max-height: 110px;
+			overflow-y: auto;
 		}
 	}
 }
