@@ -153,7 +153,134 @@ export const AddTeamForm: React.FC<any> = (props) => {
 				<Tab label={t('teamDetailsLabel')} value={0} {...a11yProps(0)} />
 			</Tabs>
 			<Box className='drawer-tabs-panel'>
-				<form className='drawer-form-fields team-drawer' noValidate autoComplete='off'>
+				<form className='drawer-form-fields' noValidate autoComplete='off'>
+					<Box className='drawer-input-field'>
+						<Box className='user-team-detail'>
+							<div className='team-logo-wrapper'>
+								{/*'no-org-image' for no image <NoOrgImgIcon /> */}
+								{/* <Avatar className='team-logo no-org-image' key={`user-icon-`} src={''}>
+								
+									<NoOrgImgIcon />
+								</Avatar> */}
+								<Avatar className='team-logo ' key={`user-icon-`} src={''}>
+									GM
+								</Avatar>
+								<div className='camera-icon'>
+									<label htmlFor='file-input' className='upload-image-label'>
+										<CameraIcon />
+									</label>
+									<input
+										className='upload-image-file-input'
+										accept='image/x-png,image/gif,image/jpeg'
+										type='file'
+										id='file-input'
+									></input>
+								</div>
+							</div>
+							<Box className='team-info'>
+								<Box className='title-inline-field'>
+									{!inlineEdit && (
+										<Box className='title-field'>
+											<Typography variant='h4'>
+												Accounts and Finance
+												<OKRButton
+													handleClick={(e) => handleClick()}
+													className='editIcon'
+													icon={<EditIcon />}
+													title={t('editTitleLabel')}
+												/>
+											</Typography>
+										</Box>
+									)}
+									{inlineEdit && <TextInlineEdit {...props} inlineEdit={inlineEdit} setInlineEdit={setInlineEdit} />}
+								</Box>
+								<Box className='leader-detail'>
+									<OKRButton className='btn-link' icon={<LeaderIcon />} text={'Leader'} />
+									<Chip
+										avatar={<Avatar>MN</Avatar>}
+										label='Kristin Watson'
+										className='chip-avatar'
+										deleteIcon={
+											<span>
+												<CrossIcon />
+											</span>
+										}
+										onDelete={handleDelete}
+									/>
+								</Box>
+							</Box>
+						</Box>
+					</Box>
+
+					{/* <Box className='drawer-input-field'>
+						<DropDownTreeComponent
+							id='dropdowntree'
+							cssClass='cusom-tree-item'
+							fields={fields}
+							width={'350px'}
+							footerTemplate={footerTemplate}
+							itemTemplate={fields.child ? itemTemplate : ''}
+						
+						/>
+					</Box> */}
+					<Box className='drawer-input-field drawer-input-field-col2'>
+						<Box className={`field-col2 `}>
+							<FormLabel>
+								<TeamsIcon />
+								{t('parentTeamLabel')}
+							</FormLabel>
+							<MultiSelect
+								key={'teamId'}
+								id='parent-team-dropdown'
+								//	selectedOptions={getUserFieldData(userDataFields.teamId)}
+								optionsList={teamsOptions}
+								customFilter={(option: any, searchText: any) => {
+									if (searchText.length >= 3 && option.label.toLowerCase().includes(searchText.toLowerCase())) {
+										return true;
+									}
+								}}
+								placeHolder={<>Search Team</>}
+								isMulti={true}
+								noOptionsMessage={<NoSearchRecord />}
+								fetchAsyncData={false}
+								isSingleSelection={true}
+								performSearch={(searchText: string) => {}}
+								closeMenuOnSelect={true}
+								labelTemplate={'teamAvatarLabel'}
+								selectClassName={'select-search-dropdown select-search-team-dropdown'}
+								selectClassNamePrefix={'react-select'}
+								error={''}
+								helperText={''}
+								disableSearch={true}
+							/>
+							<MultiSelect
+								key={'rolesIdDropdownxfdf'}
+								id='roles-id-dropdown'
+								//selectedOptions={getUserFieldData(userDataFields.roleId)}
+								optionsList={teamsOptions}
+								//onSelectOption={(value: any) => {}}
+								customFilter={(option: any, searchText: any) => {
+									if (option.label.toLowerCase().includes(searchText.toLowerCase())) {
+										return true;
+									}
+								}}
+								placeHolder={t('assignRoleLabel')}
+								noOptionsMessage={<NoSearchRecord />}
+								fetchAsyncData={false}
+								isSingleSelection={false}
+								performSearch={() => {}}
+								closeMenuOnSelect={true}
+								labelTemplate={'teamAvatarLabel'}
+								isMulti={false}
+								selectClassName={'select-search-dropdown select-search-team-dropdown'}
+								selectClassNamePrefix={'react-select'}
+								//disableSearch={true}
+								error={''}
+								helperText={''}
+							/>
+							<Typography className='short-des-text'>{t('parentTeamShortText')}</Typography>
+						</Box>
+					</Box>
 					<Box className='drawer-blue-bg-full'>
 						<Box className='drawer-input-field drawer-input-field-col2'>
 							<Box className={`field-col2 `} id='test'>
@@ -171,17 +298,26 @@ export const AddTeamForm: React.FC<any> = (props) => {
 									showDropDownIcon={true}
 									showClearButton={false}
 									placeholder={'select'}
+									popupHeight='220px'
 								/>
 								<Select
 									components={{ MenuList }}
 									options={options}
-									//menuIsOpen={true}
+									menuIsOpen={true}
 									className={'user-role-dropdown dropdown-with-footer'}
 									classNamePrefix={'user-role'}
 									isSearchable={false}
 								/>
 								<Typography className='short-des-text'>{t('cadencsNotificationShortText')}</Typography>
 							</Box>
+						</Box>
+						<Box className='drawer-input-field'>
+							<UserAvatarGroup
+								{...props}
+								subTitle={t('addMembersLabel')}
+								helpText={t('addMembersShortText')}
+								addMember={true}
+							/>
 						</Box>
 					</Box>
 				</form>

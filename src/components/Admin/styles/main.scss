@@ -72,6 +72,7 @@ body.admin-body-class {
 			padding: 0px 7px 0 0;
 			border-radius: 100px;
 			max-width: 200px;
+			background: #e8f2ff;
 			.MuiChip-avatar {
 				margin: 0px 9px 0 0px;
 				border: 1.4px solid #ffffff;
@@ -92,7 +93,7 @@ body.admin-body-class {
 					height: 8px;
 					path {
 						stroke: $primaryColor2;
-						stroke-width: 2px;
+						stroke-width: 3px;
 					}
 				}
 				&:hover {
@@ -107,6 +108,8 @@ body.admin-body-class {
 			.MuiChip-label {
 				font-size: $fontSize5;
 				line-height: $lineHeight6;
+				color: #425f87;
+				margin: 0;
 			}
 		}
 	}
