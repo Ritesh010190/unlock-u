@@ -43,7 +43,7 @@ export const MultiSelect: React.FC<any> = (props) => {
 			case 'onlyLabel':
 				return (
 					// add class here 'chip-star when star icon will be show'
-					<Box className={isIndividualPermission ? 'chip-star role-info' : ''}>
+					<Box className={isIndividualPermission ? 'chip-star role-info' : 'role-info'}>
 						<Typography variant='h4'>{label}</Typography>
 						{isIndividualPermission && (
 							<sup>
