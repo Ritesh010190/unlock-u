@@ -512,7 +512,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									}
 								/>
 							</Box>
-							{isEditForm === true ? (
+							{/*isEditForm === true ? (
 								<Box className='field-col2 mng-permission-link'>
 									<OKRButton
 										icon={<RolePermissionIcon />}
@@ -523,7 +523,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 								</Box>
 							) : (
 								<></>
-							)}
+							)*/}
 						</Box>
 					</Box>
 					<Box className='note-text'>
