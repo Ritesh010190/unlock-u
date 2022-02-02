@@ -4,14 +4,22 @@ import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../../../Common/OKRButton';
 import { TextInlineEdit } from '../../CommonComponent/TextInlineEdit';
 import '../../styles/textInlineEdit.scss';
-import { CameraIcon, CrossIcon, EditIcon, NoOrgImgIcon, SearchIcon } from '../../svg/CommonSvgIcon';
+import {
+	AddIconSvg,
+	AddUserIcon,
+	CameraIcon,
+	CrossIcon,
+	EditIcon,
+	NoOrgImgIcon,
+	SearchIcon,
+} from '../../svg/CommonSvgIcon';
 import { DropDownTreeComponent } from '@syncfusion/ej2-react-dropdowns';
 // import '../../../../../node_modules/@syncfusion/ej2-react-dropdowns/styles/material.css';
 import { CheckInReminderIcon, ErrorIcon, LeaderIcon, TeamsIcon } from '../../svg/formElementIcons';
 import { MultiSelect } from '../../CommonComponent/MultiSelect';
 import { NoSearchRecord } from '../../CommonComponent/NoSearchRecord';
 import { UserAvatarGroup } from '../../CommonComponent/UserAvatarGroup';
-
+import Select, { components } from 'react-select';
 export const AddTeamForm: React.FC<any> = (props) => {
 	const { selectedAddNewUserTab, handleTabChange } = props;
 	const { t } = useTranslation();
@@ -79,7 +87,43 @@ export const AddTeamForm: React.FC<any> = (props) => {
 		{ label: 'Albania', value: 355 },
 		{ label: 'Argentina', value: 54 },
 	];
+	const MenuList = (props: any) => {
+		return (
+			<components.MenuList {...props}>
+				<Box className=''>{props.children}</Box>
+				<Box className='dropdown-footer'>
+					<Box className='add-custom-item'>
+						<OKRButton className={'btn-link'} text={'Custom cadence'} icon={<AddIconSvg />}></OKRButton>
+						<Box className='custom-item-toggle'>
+							<OKRButton className={'btn-link'} icon={<AddIconSvg />}></OKRButton>
+							<TextField
+								id=''
+								className=''
+								placeholder={t('userEmployeeIDPlaceholder')}
+								value={''}
+								name={''}
+								onChange={(e) => e.target.value}
+								InputLabelProps={{
+									shrink: true,
+								}}
+								InputProps={{ 'aria-label': t('userEmployeeIDPlaceholder'), disableUnderline: true }}
+							/>
+							<Typography>Days</Typography>
+						</Box>
+					</Box>
 
+					<Typography className='short-des-text'>
+						Define your own cadence cycle. Cadence cycle cannot be more than OKR time frame.
+					</Typography>
+				</Box>
+			</components.MenuList>
+		);
+	};
+	const options = [
+		{ value: 'chocolate', label: 'Chocolate' },
+		{ value: 'strawberry', label: 'Strawberry' },
+		{ value: 'vanilla', label: 'Vanilla' },
+	];
 	return (
 		<Fragment>
 			<Tabs
@@ -197,9 +241,19 @@ export const AddTeamForm: React.FC<any> = (props) => {
 									cssClass='dropdown-tree'
 									fields={fields}
 									footerTemplate={footerTemplate}
-									enabled={true}
+									//enabled={true}
 									showDropDownIcon={true}
-									//target={}
+									showClearButton={false}
+									placeholder={'select'}
+									popupHeight='220px'
+								/>
+								<Select
+									components={{ MenuList }}
+									options={options}
+									menuIsOpen={true}
+									className={'user-role-dropdown dropdown-with-footer'}
+									classNamePrefix={'user-role'}
+									isSearchable={false}
 								/>
 								<Typography className='short-des-text'>{t('cadencsNotificationShortText')}</Typography>
 							</Box>

@@ -374,7 +374,7 @@ body.admin-body-class {
 /**dropdown tree css start here**/
 
 .e-input-group.dropdown-tree {
-	padding: 0 1em !important;
+	padding: 0 20px !important;
 	border: 1.4px solid $otherColor17Light1 !important;
 	border-radius: 6px !important;
 
@@ -394,6 +394,31 @@ body.admin-body-class {
 		visibility: hidden;
 		width: 0;
 	}
+	.e-ddt-icon::before {
+		content: '';
+		background: url(../images/down-arrow.svg) no-repeat center center;
+		width: 18px;
+		height: 18px;
+		transform: rotate(0deg);
+		transition: transform 300ms ease;
+	}
+	.e-ddt {
+		cursor: pointer;
+		outline: none;
+	}
+	.e-ddt-icon {
+		margin: 0 -11px 0 0 !important;
+	}
+	&.e-icon-anim {
+		.e-ddt-icon::before {
+			transform: rotate(180deg);
+			transition: transform 300ms ease;
+		}
+	}
+	// .e-ddt.e-icon-anim .e-ddt-icon::before {
+	// 	transform: rotate(180deg);
+	// 	transition: transform 300ms ease;
+	// }
 	&::before,
 	&::after {
 		display: none !important;
@@ -406,7 +431,10 @@ body.admin-body-class {
 	}
 }
 .e-popup.dropdown-tree {
-	@include box-shadow(0px 0px 5px $primaryColor1Light2);
+	//@include box-shadow(0px 0px 5px $primaryColor1Light2);
+	-moz-box-shadow: -2px 3px 5px -2px $primaryColor1Light2, 4px 0px 5px -4px $primaryColor1Light2;
+	-webkit-box-shadow: -2px 3px 5px -2px $primaryColor1Light2, 4px 0px 5px -4px $primaryColor1Light2;
+	box-shadow: -2px 3px 5px -2px $primaryColor1Light2, 4px 0px 5px -4px $primaryColor1Light2;
 	@include border-radius(6px);
 	border: 1.4px solid $primaryColor1;
 	background: $whiteColor;
@@ -420,8 +448,14 @@ body.admin-body-class {
 		li.e-list-item {
 			padding: 0;
 			border-bottom: 1.4px solid $otherColor14;
+			&:first-child {
+				border-top: 1.4px solid $otherColor14;
+			}
+			&:last-child {
+				border-bottom: 0px;
+			}
 			.e-text-content {
-				padding: 0.8125em 4.0625em 0.8125em 1.25em;
+				padding: 10px 20px;
 				@include flex;
 				align-items: center;
 				min-height: 50px;
@@ -435,7 +469,7 @@ body.admin-body-class {
 				}
 			}
 			.e-fullrow {
-				height: 58px;
+				height: 50px;
 				border: 0px;
 			}
 			&.e-active {
@@ -446,6 +480,74 @@ body.admin-body-class {
 					.e-list-text {
 						color: $primaryColor1;
 					}
+				}
+			}
+		}
+	}
+}
+
+/**dropdown with footer css start here**/
+.user-role-dropdown.dropdown-with-footer {
+	.user-role__control {
+		min-height: 52px;
+		background: $whiteColor;
+		.user-role__indicators {
+			.user-role__dropdown-indicator {
+				right: 3px;
+			}
+		}
+	}
+	.user-role__menu {
+		width: 356px;
+		padding-top: 56px;
+		.user-role__menu-list {
+			.user-role__option {
+				&:first-child {
+					border-top: 1.4px solid #efefef;
+				}
+			}
+		}
+	}
+}
+.dropdown-footer {
+	background: #efefef;
+	width: 100%;
+	padding: 10px 20px;
+	.MuiButton-root {
+		margin: 0px !important;
+		font-size: 12px !important;
+		font-weight: $fontBold;
+		line-height: 14px !important;
+		text-transform: uppercase !important;
+		height: auto !important;
+		svg {
+			width: 10px;
+			height: 10px;
+			path {
+				stroke: $primaryColor1;
+				stroke-width: 2px;
+			}
+		}
+	}
+	.MuiTextField-root {
+		margin-right: 5px;
+		.MuiInputBase-root {
+			background: $whiteColor;
+			padding: 0 5px !important;
+			.MuiInputBase-input {
+				padding: 5px 0 !important;
+				line-height: 18px;
+			}
+		}
+	}
+	.custom-item-toggle {
+		@include flex;
+		align-items: center;
+		.MuiButton-root {
+			svg {
+				path {
+					fill: $primaryColor2;
+					stroke: $primaryColor2;
 				}
 			}
 		}
