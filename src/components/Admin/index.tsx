@@ -82,7 +82,7 @@ export const Admin: React.FC<any> = (props: any) => {
 					<Organizations {...props} tabSelected={tabSelected} />
 				</AdminTabPanel>
 
-				{openRolePermissionDrawer && tabSelected === 0 && (
+				{openRolePermissionDrawer && (tabSelected === 0 || tabSelected === 2) && (
 					<RolesPermissionList
 						{...props}
 						tabSelected={tabSelected}
@@ -91,7 +91,7 @@ export const Admin: React.FC<any> = (props: any) => {
 					/>
 				)}
 
-				{openCreateUserDrawer && tabSelected === 1 && (
+				{openCreateUserDrawer && (tabSelected === 1 || tabSelected === 2) && (
 					<User
 						{...props}
 						tabSelected={tabSelected}
