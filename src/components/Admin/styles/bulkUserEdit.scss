@@ -45,6 +45,7 @@
 			margin-right: 2px;
 			li {
 				padding: 0 10px;
+				width: auto;
 				svg {
 					width: 16px;
 					height: 16px;
@@ -61,11 +62,11 @@
 					}
 				}
 				&:last-child {
-					padding: 0 6px;
+					padding-right: 0;
 				}
-				&:nth-last-child(2) {
-					padding: 0 6px;
-				}
+				// &:nth-last-child(2) {
+				// 	padding: 0 6px;
+				// }
 				&.active-whiteColor {
 					.action-btn.MuiButton-root {
 						background-color: $whiteColor;
