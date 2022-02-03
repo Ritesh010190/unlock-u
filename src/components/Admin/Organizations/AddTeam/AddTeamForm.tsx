@@ -44,7 +44,16 @@ export const AddTeamForm: React.FC<any> = (props) => {
 			</Tabs>
 			<Box className='drawer-tabs-panel'>
 				<form className='drawer-form-fields' noValidate autoComplete='off'>
-					sdsa
+					<Box className='drawer-blue-bg-full'>
+						<Box className='drawer-input-field'>
+							<UserAvatarGroup
+								{...props}
+								subTitle={t('addMembersLabel')}
+								helpText={t('addMembersShortText')}
+								addMember={true}
+							/>
+						</Box>
+					</Box>
 				</form>
 			</Box>
 		</Fragment>
