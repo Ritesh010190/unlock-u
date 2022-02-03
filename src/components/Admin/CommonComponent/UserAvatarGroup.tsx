@@ -4,7 +4,7 @@ import { AvatarGroup } from '@material-ui/lab';
 import { AddIconSvg } from '../../../config/svg/CommonSvg';
 import { OKRButton } from '../../Common/OKRButton';
 import '../styles/assignUser.scss';
-import { AvtarPlaceholderIcon } from '../svg/CommonSvgIcon';
+import { AvtarPlaceholderIcon, TeamUserIcon } from '../svg/CommonSvgIcon';
 import { getUserName } from '../../../config/utils';
 import { AssignedUserListPopover } from './UserListPopover';
 import { useTranslation } from 'react-i18next';
@@ -27,6 +27,7 @@ interface UserAvatarGroupProps {
 	helpText?: any;
 	isOnHoverVisible?: Boolean;
 	isDisabled?: boolean;
+	addMember?: any;
 }
 
 export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
@@ -38,6 +39,7 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 		assignedUserDetails,
 		isOnHoverVisible = true,
 		isDisabled,
+		addMember,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -79,7 +81,7 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 						</AvatarGroup>
 					) : (
 						<Avatar className='user-avatar user-avatar-placeholder' key={`user-icon`}>
-							<AvtarPlaceholderIcon />
+							{addMember ? <TeamUserIcon /> : <AvtarPlaceholderIcon />}
 						</Avatar>
 					)}
 					{assignedUserDetails && (
@@ -100,9 +102,7 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 				</Typography>
 			</Box>
 			<Box className='help-text'>
-				<Typography variant='subtitle1'>
-					<em>{helpText || t('assigneUserHelpText')}</em>
-				</Typography>
+				<Typography className='short-des-text'>{helpText || t('assigneUserHelpText')}</Typography>
 			</Box>
 		</Box>
 	);

@@ -1325,6 +1325,9 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 										))}
 									</ButtonGroup>
 								</Box>
+								{goalAttrDateError.type === 'natureError' && (
+									<span className='error-span'>{goalAttrDateError.error}</span>
+								)}
 							</Box>
 						)}
 						{nature !== 0 || loggedInUserDetail.isTeamLeader || isCoachAccess ? (
