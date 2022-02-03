@@ -238,11 +238,13 @@ export const BulkUserEdit: React.FC<any> = (props) => {
 						)}
 
 						{checkPermission(getPermissionResult?.employeePermissions, deleteUsers) ? (
-							<ListItem onClick={() => setOpenDialog({ type: 'delete', open: true, id: 0 })}>
-								<ListItemAvatar>
-									<DeleteIcon />
-								</ListItemAvatar>
-								<ListItemText primary={t('delete')} />
+							<ListItem>
+								<OKRButton
+									icon={<DeleteIcon />}
+									title={t('delete')}
+									className='action-btn'
+									handleClick={() => setOpenDialog({ type: 'delete', open: true, id: 0 })}
+								></OKRButton>
 							</ListItem>
 						) : (
 							<></>
