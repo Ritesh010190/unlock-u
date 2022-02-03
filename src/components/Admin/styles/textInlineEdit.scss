@@ -134,6 +134,7 @@ body.admin-body-class {
 				padding: 0 10px;
 				background: rgba(239, 239, 239, 0.5);
 				@include border-radius(6px 6px 0px 6px);
+
 				.MuiInputBase-input {
 					padding: 2px 0px 3px;
 				}
@@ -145,7 +146,7 @@ body.admin-body-class {
 		.edit-actions {
 			position: absolute;
 			right: 0;
-			bottom: -24px;
+			bottom: -23px;
 			.edit-save {
 				background: $primaryColor1;
 				@include border-radius(0px 0 3px 3px);
@@ -153,7 +154,6 @@ body.admin-body-class {
 				width: 24px;
 				height: 24px;
 				svg {
-					width: 13px;
 					height: 13px;
 					path {
 						fill: $whiteColor;

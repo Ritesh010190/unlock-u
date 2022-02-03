@@ -6,8 +6,9 @@ import AvatarEditor from 'react-avatar-editor';
 import { useTranslation } from 'react-i18next';
 import AlertDialog from '../../Common/Dialog';
 import { DeleteIcon } from '../../../config/svg/CommonSvg';
+import { createUUID } from '../../../config/utils';
 
-const LogoEditor = (props) => {
+export const LogoEditor: React.FC<any> = (props) => {
 	const { handleFileChange, orgData, showImageEditor, removeLogo, updateOrgDataImagePath } = props;
 	const { imagePath } = orgData;
 	const { t } = useTranslation();
@@ -18,9 +19,9 @@ const LogoEditor = (props) => {
 	const [sliderValue, setSliderValue] = React.useState(1);
 	const [straightenValue, setStraightenValue] = useState(0);
 	const [uploadingPic, setUploadingPic] = useState(false);
-	const avatarEditorRef = useRef();
+	const avatarEditorRef = useRef<AvatarEditor>(null);
 
-	const uploadImage = (event) => {
+	const uploadImage = (event: any) => {
 		const file = event.target.files[0];
 		const allowedExtensions = ['jpg', 'jpeg', 'png', 'svg'];
 		try {
@@ -50,17 +51,17 @@ const LogoEditor = (props) => {
 			console.log(err);
 		}
 	};
-	const handleSliderChange = (event, newValue) => {
+	const handleSliderChange = (event: any, newValue: any) => {
 		setSliderValue(newValue);
 	};
-	const handleStraightenSliderChange = (event, newValue) => {
+	const handleStraightenSliderChange = (event: any, newValue: any) => {
 		setStraightenValue(newValue);
 	};
 	const onRefreshIconClick = () => {
 		setSliderValue(1);
 		setStraightenValue(0);
 	};
-	const DataURIToBlob = (dataURI) => {
+	const DataURIToBlob = (dataURI: any) => {
 		const splitDataURI = dataURI.split(',');
 		const byteString = splitDataURI[0].indexOf('base64') >= 0 ? atob(splitDataURI[1]) : decodeURI(splitDataURI[1]);
 		const mimeString = splitDataURI[0].split(':')[1].split(';')[0];
@@ -74,7 +75,7 @@ const LogoEditor = (props) => {
 		setUploadingPic(true);
 		try {
 			if (image && avatarEditorRef && avatarEditorRef.current) {
-				const imageBase64 = avatarEditorRef.current.getImageScaledToCanvas().toDataURL(image.type || 'image/png');
+				const imageBase64 = avatarEditorRef.current?.getImageScaledToCanvas().toDataURL(image.type || 'image/png');
 				const file = DataURIToBlob(imageBase64);
 				updateImage(file, imageBase64);
 			} else {
@@ -85,10 +86,10 @@ const LogoEditor = (props) => {
 			console.log(err);
 		}
 	};
-	const updateImage = async (file, imageBase64) => {
+	const updateImage = async (file: any, imageBase64: any) => {
 		if (file && imageBase64) {
 			const formData = new FormData();
-			const name = imageName && !imageName.includes('svg') ? imageName : `${Math.random(0, 10)}.png`;
+			const name = imageName && !imageName.includes('svg') ? imageName : `${createUUID}.png`;
 			formData.append('file', file, name);
 			updateOrgDataImagePath(formData, imageBase64);
 		} else {
@@ -97,7 +98,7 @@ const LogoEditor = (props) => {
 		showImageEditor({}, false);
 	};
 
-	const onDeleteIconClick = (e) => {
+	const onDeleteIconClick = (e: any) => {
 		setImage(null);
 		removeLogo(e);
 		enqueueSnackbar(t('OrgLogoDelete'), {
@@ -105,7 +106,7 @@ const LogoEditor = (props) => {
 			autoHideDuration: 5000,
 		});
 	};
-	const handleCloseModal = (e, type) => {
+	const handleCloseModal = (e: any, type: any) => {
 		e.preventDefault();
 		if (type === 1) {
 			onDeleteIconClick(e);
@@ -151,7 +152,7 @@ const LogoEditor = (props) => {
 								<DeleteIcon />
 							</IconButton>
 						) : (
-							<Icon size='small' className='deleteIcon'>
+							<Icon className='deleteIcon'>
 								<DeleteIcon />
 							</Icon>
 						)}
@@ -169,7 +170,7 @@ const LogoEditor = (props) => {
 							scale={sliderValue}
 							rotate={straightenValue}
 							disableBoundaryChecks={false}
-							disableHiDPIScaling={false}
+							// disableHiDPIScaling={false}
 							crossOrigin={'anonymous'}
 							className='image-section'
 						/>

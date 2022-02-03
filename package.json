@@ -8,6 +8,7 @@
 		"@types/clone": "^2.1.0",
 		"@types/jest": "^26.0.20",
 		"@types/lodash": "^4.14.168",
+		"@types/react-avatar-editor": "^10.3.6",
 		"@types/react-router-dom": "^5.1.7",
 		"@types/react-slick": "^0.23.5",
 		"enzyme": "^3.11.0",

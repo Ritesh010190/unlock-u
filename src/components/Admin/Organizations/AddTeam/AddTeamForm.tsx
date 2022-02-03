@@ -1,23 +1,12 @@
-import { Box, Tabs, Tab, Typography, Avatar, Chip, FormLabel } from '@material-ui/core';
+import { Box, Tabs, Tab } from '@material-ui/core';
 import React, { Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
-import { OKRButton } from '../../../Common/OKRButton';
-import { TextInlineEdit } from '../../CommonComponent/TextInlineEdit';
-import '../../styles/textInlineEdit.scss';
-import { CameraIcon, CrossIcon, EditIcon } from '../../svg/CommonSvgIcon';
-import { LeaderIcon, TeamsIcon } from '../../svg/formElementIcons';
-import { MultiSelect } from '../../CommonComponent/MultiSelect';
-import { NoSearchRecord } from '../../CommonComponent/NoSearchRecord';
+
 import { UserAvatarGroup } from '../../CommonComponent/UserAvatarGroup';
 
 export const AddTeamForm: React.FC<any> = (props) => {
 	const { selectedAddNewUserTab, handleTabChange } = props;
 	const { t } = useTranslation();
-	const [inlineEdit, setInlineEdit] = React.useState(false);
-
-	const handleClick = () => {
-		setInlineEdit(true);
-	};
 
 	function a11yProps(index: number) {
 		return {
@@ -25,12 +14,6 @@ export const AddTeamForm: React.FC<any> = (props) => {
 			'aria-controls': `admin-tabpanel-${index}`,
 		};
 	}
-
-	const handleDelete = () => {};
-	const teamsOptions = [
-		{ label: 'Albania', value: 355 },
-		{ label: 'Argentina', value: 54 },
-	];
 
 	return (
 		<Fragment>
@@ -44,7 +27,16 @@ export const AddTeamForm: React.FC<any> = (props) => {
 			</Tabs>
 			<Box className='drawer-tabs-panel'>
 				<form className='drawer-form-fields' noValidate autoComplete='off'>
-					sdsa
+					<Box className='drawer-blue-bg-full'>
+						<Box className='drawer-input-field'>
+							<UserAvatarGroup
+								{...props}
+								subTitle={t('addMembersLabel')}
+								helpText={t('addMembersShortText')}
+								addMember={true}
+							/>
+						</Box>
+					</Box>
 				</form>
 			</Box>
 		</Fragment>
