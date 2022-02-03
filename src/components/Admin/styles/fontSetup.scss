@@ -76,6 +76,14 @@ body.admin-body-class {
 		text-transform: none;
 		padding: 0;
 	}
+	.short-des-text {
+		color: $secondaryColor1;
+		font-size: $fontSize4;
+		line-height: $lineHeight2;
+		font-weight: $fontMedium;
+		padding: 0;
+		font-style: italic;
+	}
 	em {
 		font-style: italic;
 	}

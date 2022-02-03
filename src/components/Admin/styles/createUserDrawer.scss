@@ -177,6 +177,7 @@
 				}
 				&.user-role__option--is-selected {
 					background: $secondaryColor2 !important;
+					color: $primaryColor1;
 					&:hover {
 						background: $secondaryColor2 !important;
 					}

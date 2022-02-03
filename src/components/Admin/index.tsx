@@ -8,11 +8,13 @@ import { checkPermission } from '../../config/rolePermission';
 import { viewOrganizationManagementPage, viewRoleManagement, viewUserManagementPage } from './AdminConstant';
 import { NoAdminRecords } from './CommonComponent/NoAdminRecords';
 import { User } from './User';
+import { AddTeam } from './Organizations/AddTeam/AddTeam';
 
 export const Admin: React.FC<any> = (props: any) => {
 	const [tabSelected, setTabSelected] = useState<Number>(0);
 	const [openRolePermissionDrawer, setOpenRolePermissionDrawer] = useState<boolean>(false);
 	const [openCreateUserDrawer, setOpenCreateUserDrawer] = useState<boolean>(false);
+	const [openAddTeamDrawer, setOpenAddTeamDrawer] = useState<boolean>(false);
 
 	useEffect(() => {
 		const tabValue = checkPermission(props.getPermissionResult?.employeePermissions, viewUserManagementPage)
@@ -42,6 +44,8 @@ export const Admin: React.FC<any> = (props: any) => {
 	const handleMenuClick = (e: any, type: any) => {
 		if (type === 'addNewUsers') {
 			setOpenCreateUserDrawer(!openCreateUserDrawer);
+		} else if (type === 'addNewTeam') {
+			setOpenAddTeamDrawer(!openAddTeamDrawer);
 		} else {
 			setOpenRolePermissionDrawer((prevState) => !prevState);
 		}
@@ -94,6 +98,9 @@ export const Admin: React.FC<any> = (props: any) => {
 						addUserClick={handleMenuClick}
 						openCreateUserDrawer={openCreateUserDrawer}
 					/>
+				)}
+				{openAddTeamDrawer && (
+					<AddTeam {...props} handleMenuClick={handleMenuClick} openAddTeamDrawer={openAddTeamDrawer} />
 				)}
 			</Box>
 		</Fragment>
