@@ -1,23 +1,23 @@
-import { Box, Tabs, Tab, Typography, Avatar, Chip, FormLabel } from '@material-ui/core';
-import React, { Fragment } from 'react';
+import { Box, Tabs, Tab, Typography, FormLabel } from '@material-ui/core';
+import React, { Fragment, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { OKRButton } from '../../../Common/OKRButton';
-import { TextInlineEdit } from '../../CommonComponent/TextInlineEdit';
-import '../../styles/textInlineEdit.scss';
-import { CameraIcon, CrossIcon, EditIcon } from '../../svg/CommonSvgIcon';
-import { ErrorIcon, LeaderIcon, TeamsIcon } from '../../svg/formElementIcons';
 import { MultiSelect } from '../../CommonComponent/MultiSelect';
 import { NoSearchRecord } from '../../CommonComponent/NoSearchRecord';
+
 import { UserAvatarGroup } from '../../CommonComponent/UserAvatarGroup';
+import { TeamsIcon } from '../../svg/formElementIcons';
 
 export const AddTeamForm: React.FC<any> = (props) => {
-	const { selectedAddNewUserTab, handleTabChange } = props;
+	const {
+		selectedAddNewUserTab,
+		handleTabChange,
+		listOrgResult,
+		fetchOrganizationsList,
+		teamFormData,
+		setTeamFormData,
+	} = props;
 	const { t } = useTranslation();
-	const [inlineEdit, setInlineEdit] = React.useState(false);
-
-	const handleClick = () => {
-		setInlineEdit(true);
-	};
+	const [teamsOptions, setTeamsOptions] = useState<any>([]);
 
 	function a11yProps(index: number) {
 		return {
@@ -25,13 +25,32 @@ export const AddTeamForm: React.FC<any> = (props) => {
 			'aria-controls': `admin-tabpanel-${index}`,
 		};
 	}
-
-	const handleDelete = () => {};
-	const teamsOptions = [
-		{ label: 'Albania', value: 355 },
-		{ label: 'Argentina', value: 54 },
-	];
-
+	useEffect(() => {
+		if (!listOrgResult || listOrgResult.length === 0) {
+			fetchOrganizationsList();
+		}
+		if (listOrgResult) {
+			if (listOrgResult.entityList && listOrgResult.entityList.length > 0) {
+				setTeamsOptions(
+					listOrgResult.entityList.map((orgData: any) => {
+						return {
+							...orgData,
+							label: orgData.organisationName,
+							value: orgData.organisationId,
+							imagePath: orgData.orgLogo,
+							secondaryText: orgData.organisationHead,
+							count: orgData.employeeCount,
+						};
+					})
+				);
+			}
+		}
+	}, [listOrgResult]);
+	const setTeamFieldData = (field: string, value: any) => {
+		setTeamFormData({ ...teamFormData, [field]: value });
+		//setFormError({ ...formError, [field]: '' });
+		//setFormEdited(true);
+	};
 	return (
 		<Fragment>
 			<Tabs
@@ -42,93 +61,32 @@ export const AddTeamForm: React.FC<any> = (props) => {
 			>
 				<Tab label={t('teamDetailsLabel')} value={0} {...a11yProps(0)} />
 			</Tabs>
+
 			<Box className='drawer-tabs-panel'>
 				<form className='drawer-form-fields' noValidate autoComplete='off'>
-					<Box className='drawer-input-field'>
-						<Box className='user-team-detail'>
-							<div className='team-logo-wrapper' id='team-avatar'>
-								{/*'no-org-image' for no image <NoOrgImgIcon /> */}
-								{/* <Avatar id='team-logo' className='team-logo no-org-image' key={`user-icon-`} src={''}>
-								
-									<NoOrgImgIcon />
-								</Avatar> */}
-								<Avatar id='team-logo' className='team-logo ' key={`user-icon-`} src={''}>
-									GM
-								</Avatar>
-								<div className='camera-icon'>
-									<label htmlFor='file-input' className='upload-image-label'>
-										<CameraIcon />
-									</label>
-									<input
-										className='upload-image-file-input'
-										accept='image/x-png,image/gif,image/jpeg'
-										type='file'
-										id='file-input'
-									></input>
-								</div>
-							</div>
-							<Box className='team-info'>
-								<Box className='title-inline-field'>
-									{!inlineEdit && (
-										<Box className='title-field' id='title-field'>
-											<Typography variant='h4'>
-												Strategy Execution Management Inc Strategy Strategy Execution hz
-												<OKRButton
-													handleClick={(e) => handleClick()}
-													className='editIcon'
-													icon={<EditIcon />}
-													title={t('editTitleLabel')}
-													tooltipPlacement={'top'}
-												/>
-											</Typography>
-										</Box>
-									)}
-									{inlineEdit && (
-										<TextInlineEdit
-											id='team-name-inline'
-											{...props}
-											inlineEdit={inlineEdit}
-											setInlineEdit={setInlineEdit}
-										/>
-									)}
-								</Box>
-								<Box className='leader-detail'>
-									<OKRButton id='leader-btn' className='btn-link' icon={<LeaderIcon />} text={'Leader'} />
-									<Chip
-										avatar={<Avatar>MN</Avatar>}
-										label='Kristin Watson'
-										className='chip-avatar'
-										deleteIcon={
-											<span>
-												<CrossIcon />
-											</span>
-										}
-										onDelete={handleDelete}
-									/>
-								</Box>
-							</Box>
-						</Box>
-					</Box>
-
-					<Box className='drawer-input-field drawer-input-field-col2'>
+					<Box className={`drawer-input-field drawer-input-field-col2`}>
 						<Box className={`field-col2 `}>
 							<FormLabel>
 								<TeamsIcon />
-								{t('parentTeamLabel')}
+								{t('teamsLabel')}
 							</FormLabel>
 							<MultiSelect
 								key={'teamId'}
-								id='parent-team-dropdown'
-								//	selectedOptions={getUserFieldData(userDataFields.teamId)}
+								id='team-id-dropdown'
+								selectedOptions={teamFormData.teamId}
 								optionsList={teamsOptions}
+								onSelectOption={(value: any) => {
+									setTeamFieldData('teamId', value);
+								}}
 								customFilter={(option: any, searchText: any) => {
 									if (searchText.length >= 3 && option.label.toLowerCase().includes(searchText.toLowerCase())) {
 										return true;
 									}
 								}}
-								placeHolder={<>Search Team</>}
+								placeHolder={t('assignTeam')}
 								isMulti={true}
 								noOptionsMessage={<NoSearchRecord />}
+								//showNoOptions={emptyRecords.team === true}
 								fetchAsyncData={false}
 								isSingleSelection={true}
 								performSearch={(searchText: string) => {}}
@@ -136,11 +94,17 @@ export const AddTeamForm: React.FC<any> = (props) => {
 								labelTemplate={'teamAvatarLabel'}
 								selectClassName={'select-search-dropdown select-search-team-dropdown'}
 								selectClassNamePrefix={'react-select'}
-								error={''}
-								helperText={''}
-								disableSearch={true}
+								//error={(formError[userDataFields.teamId] && formError[userDataFields.teamId]) || ''}
+								/*helperText={
+										formError[userDataFields.teamId] &&
+										formError[userDataFields.teamId] && (
+											<>
+												<ErrorIcon />
+												{(formError[userDataFields.teamId] && formError[userDataFields.teamId]) || ''}
+											</>
+										)
+									}*/
 							/>
-							<Typography className='short-des-text'>{t('parentTeamShortText')}</Typography>
 						</Box>
 					</Box>
 					<Box className='drawer-blue-bg-full'>

@@ -8,6 +8,9 @@ export const AddTeam: React.FC<any> = (props) => {
 	const { openAddTeamDrawer, handleMenuClick } = props;
 	const { t } = useTranslation();
 	const [selectedAddNewUserTab, setselectedAddNewUserTab] = useState<any>(0);
+	const [teamFormData, setTeamFormData] = useState<any>({});
+	const [formError, setFormError] = useState<any>({});
+	const [formEdited, setFormEdited] = useState<boolean>(false);
 	/**
 	 * Handle drawer actions
 	 */
@@ -35,7 +38,13 @@ export const AddTeam: React.FC<any> = (props) => {
 				headerTitle={t('addTeamLabel')}
 				children={
 					<Box className='drawer-inner-content'>
-						<AddTeamForm {...props} selectedAddNewUserTab={selectedAddNewUserTab} handleTabChange={handleTabChange} />
+						<AddTeamForm
+							{...props}
+							selectedAddNewUserTab={selectedAddNewUserTab}
+							handleTabChange={handleTabChange}
+							setTeamFormData={setTeamFormData}
+							teamFormData={teamFormData}
+						/>
 					</Box>
 				}
 				saveButtonText={t('saveBtn')}
