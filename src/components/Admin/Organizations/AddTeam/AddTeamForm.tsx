@@ -7,11 +7,9 @@ import { ManageUserDrawerForm } from '../../AddRolePermission/ManageUserDrawerFo
 import { UserAvatarGroup } from '../../CommonComponent/UserAvatarGroup';
 import { OKRButton } from '../../../Common/OKRButton';
 import { TextInlineEdit } from '../../CommonComponent/TextInlineEdit';
-
 import { CameraIcon, CrossIcon, EditIcon, NoOrgImgIcon } from '../../svg/CommonSvgIcon';
 import { ErrorIcon, LeaderIcon, TeamsIcon } from '../../svg/formElementIcons';
 import '../../styles/textInlineEdit.scss';
-import { ImageEditor } from './../ImageEditor';
 
 export const AddTeamForm: React.FC<any> = (props) => {
 	const {
@@ -26,11 +24,10 @@ export const AddTeamForm: React.FC<any> = (props) => {
 		handleAssignModal,
 		searchEmployeeText,
 		assignedUser,
+		showImageEditor,
 	} = props;
 	const { t } = useTranslation();
 	const [teamsOptions, setTeamsOptions] = useState<any>([]);
-	const [isImageEditor, setIsImageEditor] = useState(false);
-
 	const [inlineEdit, setInlineEdit] = React.useState(false);
 
 	function a11yProps(index: number) {
@@ -70,10 +67,6 @@ export const AddTeamForm: React.FC<any> = (props) => {
 		//setFormEdited(true);
 	};
 
-	const showImageEditor = (open: any) => {
-		setIsImageEditor(open);
-	};
-
 	return (
 		<Fragment>
 			<Tabs
@@ -89,74 +82,63 @@ export const AddTeamForm: React.FC<any> = (props) => {
 			<Box className='drawer-tabs-panel'>
 				<form className='drawer-form-fields' noValidate autoComplete='off'>
 					{selectedAddNewUserTab === 0 && (
-						<Fragment>
-							{isImageEditor ? (
-								<ImageEditor
-									{...props}
-									imagePath={``}
-									showImageEditor={showImageEditor}
-									updateImageDataImagePath={() => {}}
-									handleFileChange={() => {}}
-									removeLogo={() => {}}
-								/>
-							) : (
-								<>
-									<Box className='drawer-input-field'>
-										<Box className='user-team-detail'>
-											<div className='team-logo-wrapper' id='team-avatar'>
-												{/*'no-org-image' for no image <NoOrgImgIcon /> */}
-												{/* <Avatar id='team-logo' className='team-logo no-org-image' key={`user-icon-`} src={''}>
+						<>
+							<Box className='drawer-input-field'>
+								<Box className='user-team-detail'>
+									<div className='team-logo-wrapper' id='team-avatar'>
+										{/*'no-org-image' for no image <NoOrgImgIcon /> */}
+										{/* <Avatar id='team-logo' className='team-logo no-org-image' key={`user-icon-`} src={''}>
 								
 									<NoOrgImgIcon />
 								</Avatar> */}
-												<Avatar id='team-logo' className='team-logo ' key={`user-icon-`} src={''}>
-													GM
-												</Avatar>
-												<div className='camera-icon' onClick={() => showImageEditor(true)}>
-													<label htmlFor='file-input' className='upload-image-label'>
-														<CameraIcon />
-													</label>
-												</div>
-											</div>
-											<Box className='team-info'>
-												<Box className='title-inline-field'>
-													{!inlineEdit && (
-														<Box className='title-field' id='title-field'>
-															<Typography variant='h4'>
-																Strategy Execution Management Inc Strategy Strategy Execution hz
-																<OKRButton
-																	handleClick={(e) => handleClick()}
-																	className='editIcon'
-																	icon={<EditIcon />}
-																	title={t('editTitleLabel')}
-																	tooltipPlacement={'top'}
-																/>
-															</Typography>
-														</Box>
-													)}
-													{inlineEdit && (
-														<TextInlineEdit
-															id='team-name-inline'
-															{...props}
-															inlineEdit={inlineEdit}
-															setInlineEdit={setInlineEdit}
-															errorText={t('teamFieldValidationText')}
+										<Avatar id='team-logo' className='team-logo ' key={`user-icon-`} src={''}>
+											GM
+										</Avatar>
+										<div className='camera-icon' onClick={() => showImageEditor(true)}>
+											<label htmlFor='file-input' className='upload-image-label'>
+												<CameraIcon />
+											</label>
+										</div>
+									</div>
+									<Box className='team-info'>
+										<Box className='title-inline-field'>
+											{!inlineEdit && (
+												<Box className='title-field' id='title-field'>
+													<Typography variant='h4'>
+														Strategy Execution Management Inc Strategy Strategy Execution hz
+														<OKRButton
+															handleClick={(e) => handleClick()}
+															className='editIcon'
+															icon={<EditIcon />}
+															title={t('editTitleLabel')}
+															tooltipPlacement={'top'}
 														/>
-													)}
+													</Typography>
 												</Box>
-												<Box className='leader-detail'>
-													<OKRButton id='leader-btn' className='btn-link' icon={<LeaderIcon />} text={'Leader'} />
-												</Box>
-											</Box>
+											)}
+											{inlineEdit && (
+												<TextInlineEdit
+													id='team-name-inline'
+													{...props}
+													inlineEdit={inlineEdit}
+													setInlineEdit={setInlineEdit}
+													errorText={t('teamFieldValidationText')}
+												/>
+											)}
+										</Box>
+										<Box className='leader-detail'>
+											<OKRButton id='leader-btn' className='btn-link' icon={<LeaderIcon />} text={'Leader'} />
 										</Box>
 									</Box>
-									<Box className={`drawer-input-field drawer-input-field-col2`}>
-										<Box className={`field-col2 `}>
-											<FormLabel>
-												<TeamsIcon />
-												{t('parentTeamLabel')}
-											</FormLabel>
-											{/* <MultiSelect
+								</Box>
+							</Box>
+							<Box className={`drawer-input-field drawer-input-field-col2`}>
+								<Box className={`field-col2 `}>
+									<FormLabel>
+										<TeamsIcon />
+										{t('parentTeamLabel')}
+									</FormLabel>
+									{/* <MultiSelect
 									key={'teamId'}
 									id='team-id-dropdown'
 									selectedOptions={teamFormData.teamId}
@@ -191,26 +173,24 @@ export const AddTeamForm: React.FC<any> = (props) => {
 										)
 									}
 								/> */}
-											<Typography className='short-des-text'>{t('parentTeamShortText')}</Typography>
-										</Box>
-									</Box>
+									<Typography className='short-des-text'>{t('parentTeamShortText')}</Typography>
+								</Box>
+							</Box>
 
-									<Box className='drawer-blue-bg-full'>
-										<Box className='drawer-input-field'>
-											<UserAvatarGroup
-												{...props}
-												subTitle={t('addMembersLabel')}
-												helpText={t('addMembersShortText')}
-												handleAddUserClick={handleAssignModal}
-												assignedUserDetails={
-													assignedUser.length > 0 && assignedUser.map((item: any, index: number) => item)
-												}
-											/>
-										</Box>
-									</Box>
-								</>
-							)}
-						</Fragment>
+							<Box className='drawer-blue-bg-full'>
+								<Box className='drawer-input-field'>
+									<UserAvatarGroup
+										{...props}
+										subTitle={t('addMembersLabel')}
+										helpText={t('addMembersShortText')}
+										handleAddUserClick={handleAssignModal}
+										assignedUserDetails={
+											assignedUser.length > 0 && assignedUser.map((item: any, index: number) => item)
+										}
+									/>
+								</Box>
+							</Box>
+						</>
 					)}
 					{selectedAddNewUserTab === 1 && (
 						<ManageUserDrawerForm
