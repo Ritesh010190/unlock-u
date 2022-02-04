@@ -1,11 +1,15 @@
-import { Box, Tabs, Tab, Typography, FormLabel } from '@material-ui/core';
+import { Box, Tabs, Tab, Typography, FormLabel, Avatar, Chip } from '@material-ui/core';
 import React, { Fragment, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { MultiSelect } from '../../CommonComponent/MultiSelect';
 import { NoSearchRecord } from '../../CommonComponent/NoSearchRecord';
-
 import { UserAvatarGroup } from '../../CommonComponent/UserAvatarGroup';
-import { TeamsIcon } from '../../svg/formElementIcons';
+import { OKRButton } from '../../../Common/OKRButton';
+import { TextInlineEdit } from '../../CommonComponent/TextInlineEdit';
+
+import { CameraIcon, CrossIcon, EditIcon, NoOrgImgIcon } from '../../svg/CommonSvgIcon';
+import { ErrorIcon, LeaderIcon, TeamsIcon } from '../../svg/formElementIcons';
+import '../../styles/textInlineEdit.scss';
 
 export const AddTeamForm: React.FC<any> = (props) => {
 	const {
@@ -19,12 +23,18 @@ export const AddTeamForm: React.FC<any> = (props) => {
 	const { t } = useTranslation();
 	const [teamsOptions, setTeamsOptions] = useState<any>([]);
 
+	const [inlineEdit, setInlineEdit] = React.useState(false);
+
 	function a11yProps(index: number) {
 		return {
 			id: `admin-tab-${index}`,
 			'aria-controls': `admin-tabpanel-${index}`,
 		};
 	}
+	const handleDelete = () => {};
+	const handleClick = () => {
+		setInlineEdit(true);
+	};
 	useEffect(() => {
 		if (!listOrgResult || listOrgResult.length === 0) {
 			fetchOrganizationsList();
@@ -64,11 +74,66 @@ export const AddTeamForm: React.FC<any> = (props) => {
 
 			<Box className='drawer-tabs-panel'>
 				<form className='drawer-form-fields' noValidate autoComplete='off'>
+					<Box className='drawer-input-field'>
+						<Box className='user-team-detail'>
+							<div className='team-logo-wrapper' id='team-avatar'>
+								{/*'no-org-image' for no image <NoOrgImgIcon /> */}
+								{/* <Avatar id='team-logo' className='team-logo no-org-image' key={`user-icon-`} src={''}>
+								
+									<NoOrgImgIcon />
+								</Avatar> */}
+								<Avatar id='team-logo' className='team-logo ' key={`user-icon-`} src={''}>
+									GM
+								</Avatar>
+								<div className='camera-icon'>
+									<label htmlFor='file-input' className='upload-image-label'>
+										<CameraIcon />
+									</label>
+									<input
+										className='upload-image-file-input'
+										accept='image/x-png,image/gif,image/jpeg'
+										type='file'
+										id='file-input'
+									></input>
+								</div>
+							</div>
+							<Box className='team-info'>
+								<Box className='title-inline-field'>
+									{!inlineEdit && (
+										<Box className='title-field' id='title-field'>
+											<Typography variant='h4'>
+												Strategy Execution Management Inc Strategy Strategy Execution hz
+												<OKRButton
+													handleClick={(e) => handleClick()}
+													className='editIcon'
+													icon={<EditIcon />}
+													title={t('editTitleLabel')}
+													tooltipPlacement={'top'}
+												/>
+											</Typography>
+										</Box>
+									)}
+									{inlineEdit && (
+										<TextInlineEdit
+											id='team-name-inline'
+											{...props}
+											inlineEdit={inlineEdit}
+											setInlineEdit={setInlineEdit}
+											errorText={t('teamFieldValidationText')}
+										/>
+									)}
+								</Box>
+								<Box className='leader-detail'>
+									<OKRButton id='leader-btn' className='btn-link' icon={<LeaderIcon />} text={'Leader'} />
+								</Box>
+							</Box>
+						</Box>
+					</Box>
 					<Box className={`drawer-input-field drawer-input-field-col2`}>
 						<Box className={`field-col2 `}>
 							<FormLabel>
 								<TeamsIcon />
-								{t('teamsLabel')}
+								{t('parentTeamLabel')}
 							</FormLabel>
 							<MultiSelect
 								key={'teamId'}
@@ -105,16 +170,12 @@ export const AddTeamForm: React.FC<any> = (props) => {
 										)
 									}*/
 							/>
+							<Typography className='short-des-text'>{t('parentTeamShortText')}</Typography>
 						</Box>
 					</Box>
 					<Box className='drawer-blue-bg-full'>
 						<Box className='drawer-input-field'>
-							<UserAvatarGroup
-								{...props}
-								subTitle={t('addMembersLabel')}
-								helpText={t('addMembersShortText')}
-								addMember={true}
-							/>
+							<UserAvatarGroup {...props} subTitle={t('addMembersLabel')} helpText={t('addMembersShortText')} />
 						</Box>
 					</Box>
 				</form>

@@ -2,37 +2,15 @@
 /** team detail css start here**/
 .user-team-detail {
 	@include flex;
-	.team-info {
-		width: 70%;
-		.leader-detail {
-			.btn-link {
-				font-size: $fontSize5;
-				line-height: $lineHeight2;
-				font-weight: $fontBold;
-				text-transform: uppercase !important;
-				height: auto;
-				margin: 0;
-				padding: 4px 12px;
-				background: $whiteColor;
-
-				@include border-radius(36px);
-				text-decoration: none;
-				&.btn-link.active {
-					box-shadow: 2px 2px 10px $primaryColor2Light1;
-				}
-			}
-		}
-	}
 	.team-logo-wrapper {
 		position: relative;
 		width: 53px;
 		height: 44px;
-		margin-right: 8px;
-		margin-top: 9px;
-
+		margin-right: 0.5em;
+		margin-top: 0.5625em;
 		.team-logo {
-			display: flex;
-			align-items: center;
+			@include flex;
+			@include align-items(center);
 			justify-content: center;
 			width: 53px;
 			height: 44px;
@@ -42,21 +20,22 @@
 			font-size: $fontSize2;
 			line-height: 44px;
 			font-weight: $fontBold;
+			background: $otherColor22;
+			color: $otherColor23;
 			&.no-org-image {
 				background: $otherColor15;
 			}
 		}
 		.camera-icon {
 			position: absolute;
-			left: -12px;
 			width: 26px;
 			top: 18px;
+			left: -12px;
 			height: 26px;
 			background: $primaryColor1;
 			text-align: center;
 			border-radius: 50%;
 			border: 1.4px solid $whiteColor;
-
 			label {
 				width: 100%;
 				height: 100%;
@@ -82,13 +61,33 @@
 			}
 		}
 	}
+	.team-info {
+		width: 70%;
+		.leader-detail {
+			.btn-link {
+				font-size: $fontSize5;
+				line-height: $lineHeight2;
+				font-weight: $fontBold;
+				text-transform: uppercase !important;
+				height: auto;
+				margin: 0;
+				padding: 0.25em 1em;
+				background: $whiteColor;
+				@include border-radius(36px);
+				text-decoration: none;
+				&.btn-link.active {
+					@include border-radius(2px 2px 10px $primaryColor2Light1);
+				}
+			}
+		}
+	}
 }
 
 /**title field css start here**/
 .title-inline-field {
 	position: relative;
 	min-height: 30px;
-	padding-left: 12px;
+	padding-left: 0.75em;
 	.title-field {
 		min-height: 30px;
 		@include flex;
@@ -134,13 +133,24 @@ body.admin-body-class {
 				padding: 0 10px;
 				background: rgba(239, 239, 239, 0.5);
 				@include border-radius(6px 6px 0px 6px);
-
+				border: 1.4px solid $primaryColor1;
+				-moz-box-shadow: 0px 0px 5px $primaryColor1Light2, inset 0px 0px 5px $primaryColor1Light3;
+				-webkit-box-shadow: 0px 0px 5px $primaryColor1Light2, inset 0px 0px 5px $primaryColor1Light3;
+				box-shadow: 0px 0px 5px $primaryColor1Light2, inset 0px 0px 5px $primaryColor1Light3;
 				.MuiInputBase-input {
 					padding: 2px 0px 3px;
 				}
 				&.Mui-focused {
+					border: 1.4px solid $primaryColor1;
+					-moz-box-shadow: 0px 0px 5px $primaryColor1Light2, inset 0px 0px 5px $primaryColor1Light3;
+					-webkit-box-shadow: 0px 0px 5px $primaryColor1Light2, inset 0px 0px 5px $primaryColor1Light3;
 					box-shadow: 0px 0px 5px $primaryColor1Light2, inset 0px 0px 5px $primaryColor1Light3;
 				}
+			}
+			.MuiFormHelperText-root {
+				top: 0px;
+				padding-left: 5px;
+				padding-right: 5px;
 			}
 		}
 		.edit-actions {

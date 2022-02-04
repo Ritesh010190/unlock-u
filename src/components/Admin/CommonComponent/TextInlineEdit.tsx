@@ -3,9 +3,10 @@ import { ClickAwayListener, TextField, Box } from '@material-ui/core';
 import { OKRButton } from '../../Common/OKRButton';
 import { CrossIcon, TickThinIcon } from '../svg/CommonSvgIcon';
 import { useTranslation } from 'react-i18next';
+import { ErrorIcon } from '../svg/formElementIcons';
 
 export const TextInlineEdit: React.FC<any> = (props) => {
-	const { inlineEdit, setInlineEdit } = props;
+	const { inlineEdit, setInlineEdit, errorText } = props;
 	const [textValue, setTextValue] = useState<String>();
 	const [open, setOpen] = React.useState(false);
 	const inputRef = React.useRef<any>();
@@ -21,8 +22,6 @@ export const TextInlineEdit: React.FC<any> = (props) => {
 		<ClickAwayListener onClickAway={(e) => handleClickAway()}>
 			<Box className='edit-text-field'>
 				<TextField
-					//rows={1}
-					//multiline
 					value={textValue}
 					autoFocus
 					fullWidth
@@ -30,6 +29,13 @@ export const TextInlineEdit: React.FC<any> = (props) => {
 					inputRef={inputRef}
 					onFocus={(e) => enterFocus(e)}
 					placeholder={t('teamNameLabel')}
+					//error={''}
+					helperText={
+						<>
+							<ErrorIcon />
+							{errorText}
+						</>
+					}
 				/>
 				<Box className='edit-actions'>
 					<OKRButton
