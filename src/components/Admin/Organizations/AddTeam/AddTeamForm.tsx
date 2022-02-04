@@ -5,7 +5,15 @@ import { ManageUserDrawerForm } from '../../AddRolePermission/ManageUserDrawerFo
 import { UserAvatarGroup } from '../../CommonComponent/UserAvatarGroup';
 
 export const AddTeamForm: React.FC<any> = (props) => {
-	const { handleDeleteUser, searchUser, selectedAddNewUserTab, handleTabChange, handleAssignModal, searchEmployeeText, assignedUser } = props;
+	const {
+		handleDeleteUser,
+		searchUser,
+		selectedAddNewUserTab,
+		handleTabChange,
+		handleAssignModal,
+		searchEmployeeText,
+		assignedUser,
+	} = props;
 	const { t } = useTranslation();
 
 	function a11yProps(index: number) {
@@ -24,13 +32,7 @@ export const AddTeamForm: React.FC<any> = (props) => {
 				aria-label='Admin Tabs'
 			>
 				<Tab label={t('teamDetailsLabel')} value={0} {...a11yProps(0)} />
-				{(assignedUser.length > -1) && (
-					<Tab
-						label={`${t('manageMembers')}`}
-						value={1}
-						{...a11yProps(1)}
-					/>
-				)}
+				{assignedUser.length > -1 && <Tab label={`${t('manageMembers')}`} value={1} {...a11yProps(1)} />}
 			</Tabs>
 			{selectedAddNewUserTab === 0 && (
 				<Box className='drawer-tabs-panel'>

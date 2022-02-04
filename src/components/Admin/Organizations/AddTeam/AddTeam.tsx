@@ -82,7 +82,7 @@ export const AddTeam: React.FC<any> = (props) => {
 	 * Handle when user click on any records
 	 * @param selectedOptions Array
 	 */
-	 const onSelectEmployee = (selectedOptions: any, actionMeta: any) => {
+	const onSelectEmployee = (selectedOptions: any, actionMeta: any) => {
 		setUserFormEdited(true);
 		setEmployeeList(selectedOptions);
 	};
@@ -103,7 +103,7 @@ export const AddTeam: React.FC<any> = (props) => {
 	 * @param event HTML Event
 	 * @param index Number
 	 */
-	 const handleAddUserDelete = (event: React.ChangeEvent<HTMLInputElement>, index: number) => {
+	const handleAddUserDelete = (event: React.ChangeEvent<HTMLInputElement>, index: number) => {
 		const allSelectedEmployee = [...selectedUserList];
 		const originalListCopy = [...originalList];
 		allSelectedEmployee.splice(index, 1);
@@ -114,12 +114,11 @@ export const AddTeam: React.FC<any> = (props) => {
 		setSelectedUserList(allSelectedEmployee);
 	};
 
-
 	/**
 	 * Handle sorting in user list drawer
 	 * @param type string
 	 */
-	 const handleSortData = (type: any) => {
+	const handleSortData = (type: any) => {
 		let list = _.orderBy(selectedUserList, [(user: any) => user[type].toLowerCase()], sortOrder);
 		setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
 		setCurrentSort(type === 'label' ? 'label' : 'email');
@@ -132,7 +131,7 @@ export const AddTeam: React.FC<any> = (props) => {
 	 * @param searchText string
 	 * @returns boolean
 	 */
-	 const customFilter = (option: any, searchText: any) => {
+	const customFilter = (option: any, searchText: any) => {
 		if (
 			option.label.toLowerCase().includes(searchText.toLowerCase()) ||
 			option.data.emailId.toLowerCase().includes(searchText.toLowerCase()) ||
@@ -145,7 +144,7 @@ export const AddTeam: React.FC<any> = (props) => {
 	/**
 	 * Toggle assign user drawer
 	 */
-	 const handleAssignModal = () => {
+	const handleAssignModal = () => {
 		setSortOrder('asc');
 		setSearchEmployeeText('');
 		setAssignedUser(assignedUsersCopy);
@@ -156,7 +155,7 @@ export const AddTeam: React.FC<any> = (props) => {
 	 * Handle user input in manage user drawer
 	 * @param e HTML Event
 	 */
-	 const searchUser = (e: React.ChangeEvent<HTMLInputElement>) => {
+	const searchUser = (e: React.ChangeEvent<HTMLInputElement>) => {
 		const { value } = e.target;
 		let originalAssignedUserList = [...assignedUsersCopy];
 		setSearchEmployeeText(value);
@@ -177,7 +176,7 @@ export const AddTeam: React.FC<any> = (props) => {
 	 * @param event HTML Event
 	 * @param index Number
 	 */
-	 const handleDeleteUser = (event: React.ChangeEvent<HTMLInputElement>, index: number) => {
+	const handleDeleteUser = (event: React.ChangeEvent<HTMLInputElement>, index: number) => {
 		const assignedUserList = [...assignedUser];
 		if (isEditRole) {
 			if (assignedUserList[index].alreadyAssigned) {
@@ -200,15 +199,16 @@ export const AddTeam: React.FC<any> = (props) => {
 				headerTitle={t('addTeamLabel')}
 				children={
 					<Box className='drawer-inner-content'>
-						<AddTeamForm 
-							{...props} 
+						<AddTeamForm
+							{...props}
 							assignedUser={assignedUser}
-							selectedAddNewUserTab={selectedAddNewUserTab} 
-							handleTabChange={handleTabChange} 
+							selectedAddNewUserTab={selectedAddNewUserTab}
+							handleTabChange={handleTabChange}
 							searchEmployeeText={searchEmployeeText}
 							searchUser={searchUser}
 							handleDeleteUser={handleDeleteUser}
-							handleAssignModal={handleAssignModal}/>
+							handleAssignModal={handleAssignModal}
+						/>
 					</Box>
 				}
 				saveButtonText={t('saveBtn')}
