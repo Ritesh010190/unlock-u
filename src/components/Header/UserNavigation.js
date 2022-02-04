@@ -27,6 +27,7 @@ export default function UserNavigation(props) {
 	return (
 		<MenuList>
 			<MenuItem
+				id='okrs'
 				className={`home ${currentRoute === HOME ? 'active' : ''}`}
 				onClick={(e) => {
 					props.switchUser(e, 'user', HOME);
@@ -35,6 +36,7 @@ export default function UserNavigation(props) {
 				<Link>{t('home')}</Link>
 			</MenuItem>
 			<MenuItem
+				id='alignmentMaps'
 				className={currentRoute === ALIGNMENTMAPS ? 'active' : ''}
 				onClick={(e) => {
 					props.switchUser(e, 'user', ALIGNMENTMAPS);
@@ -43,6 +45,7 @@ export default function UserNavigation(props) {
 				<Link>{t('alignmentMaps')}</Link>
 			</MenuItem>
 			<MenuItem
+				id='insight'
 				className={currentRoute === INSIGHT ? 'active' : ''}
 				onClick={(e) => {
 					props.switchUser(e, 'user', INSIGHT);

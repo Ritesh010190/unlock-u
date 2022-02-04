@@ -122,6 +122,14 @@ body.admin-body-class {
 		.MuiTouchRipple-root {
 			display: none;
 		}
+		svg {
+			width: 14px;
+			height: 14px;
+			margin-right: 8px;
+			path {
+				fill: $primaryColor1;
+			}
+		}
 	}
 	.btn-small-text {
 		padding: 0;

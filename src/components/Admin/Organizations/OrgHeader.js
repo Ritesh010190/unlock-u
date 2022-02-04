@@ -62,17 +62,6 @@ export default function OrgHeader(props) {
 							inputProps={{ 'aria-label': t('OrgHeaderSearch') }}
 						/>
 					</div>
-					{checkPermission(getPermissionResult.employeePermissions, createTeams) ? (
-						<Button
-							className='add-btn'
-							color='primary'
-							onClick={() => props.openDrawer('addOrg', t('createOrganization'))}
-						>
-							<AddIconSvg />
-						</Button>
-					) : (
-						<></>
-					)}
 				</div>
 			</div>
 		</div>

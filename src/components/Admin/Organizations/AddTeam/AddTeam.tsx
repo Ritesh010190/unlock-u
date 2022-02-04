@@ -1,0 +1,250 @@
+import { Box } from '@material-ui/core';
+import React, { Fragment, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import AddUserDrawer from '../../AddRolePermission/AddUserDrawer';
+import { MainDrawer } from '../../CommonComponent/MainDrawer';
+import { AddTeamForm } from './AddTeamForm';
+import { useSnackbar } from 'notistack';
+import _ from 'lodash';
+
+export const AddTeam: React.FC<any> = (props) => {
+	const { openAddTeamDrawer, handleMenuClick, isEditRole } = props;
+	const { t } = useTranslation();
+	const [selectedAddNewUserTab, setselectedAddNewUserTab] = useState<any>(0);
+	const [openUserDrawer, setOpenUserDrawer] = useState<boolean>(false);
+	const [assignedUser, setAssignedUser] = useState<any>([]);
+	const [assignedUsersCopy, setAssignedUsersCopy] = useState<any>([]);
+	const [selectedUserList, setSelectedUserList] = useState<any>([]);
+	const [modalOpen, setModalOpen] = useState(false);
+	const [userFormEdited, setUserFormEdited] = useState<boolean>(false);
+	const [userList, setUserList] = useState<any>([]);
+	const { enqueueSnackbar } = useSnackbar();
+	const [employeeList, setEmployeeList] = useState<any>([]);
+	const [sortOrder, setSortOrder] = useState<any>('asc');
+	const [currentSort, setCurrentSort] = useState<any>('');
+	const [originalList, setOriginalList] = useState<any>([]);
+	const [searchEmployeeText, setSearchEmployeeText] = useState<any>('');
+
+	/**
+	 * Handle drawer actions
+	 */
+	const handleDrawerClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
+		event.preventDefault();
+		if (type === 'save') {
+		} else if (type === 'cancel' || type === 'close') {
+			handleMenuClick(event, 'addNewTeam');
+		}
+	};
+	/**
+	 * Handle Role detail and Manage User tab change
+	 * @param event HTML Event
+	 * @param newValue Number
+	 */
+	const handleTabChange = (event: React.ChangeEvent<HTMLInputElement>, newValue: Number) => {
+		event.preventDefault();
+		setselectedAddNewUserTab(newValue);
+	};
+
+	const showApiMsgs = (msg: string, variant: any) => {
+		enqueueSnackbar(msg, {
+			variant: variant,
+			autoHideDuration: 5000,
+		});
+	};
+
+	const handleAddUserDrawerClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
+		if (type === 'save') {
+			// setFormEdited(true);
+			setAssignedUser([...assignedUser, ...selectedUserList]);
+			setAssignedUsersCopy(assignedUser);
+			setOpenUserDrawer(!openUserDrawer);
+			setUserFormEdited(true);
+			if (selectedUserList.length) {
+				// if (isEditRole) {
+				// 	showApiMsgs(t('roleApplied', { roleName: roleData.roleName }), 'success');
+				// } else {
+				// 	showApiMsgs(t('wellDoneMsg', { numberOfUser: selectedUserList.length }), 'success');
+				// }
+			}
+		} else if (type === 'close') {
+			if (userFormEdited) {
+				setModalOpen(true);
+			} else {
+				setOpenUserDrawer(!openUserDrawer);
+			}
+		} else {
+			setSelectedUserList(assignedUser);
+			setOpenUserDrawer(!openUserDrawer);
+		}
+	};
+
+	/**
+	 * Handle when user click on any records
+	 * @param selectedOptions Array
+	 */
+	const onSelectEmployee = (selectedOptions: any, actionMeta: any) => {
+		setUserFormEdited(true);
+		setEmployeeList(selectedOptions);
+	};
+
+	/**Add users to list panel*/
+	const handleAddUserNextClick = () => {
+		let filterByEmp = userList.filter((user: any) => {
+			return !employeeList.some((item: any) => item.employeeId === user.employeeId);
+		});
+		let mergeList = [...employeeList, ...selectedUserList];
+		setSelectedUserList(mergeList);
+		setUserList(filterByEmp);
+		setEmployeeList([]);
+	};
+
+	/**
+	 * Handle delete from add user drawer
+	 * @param event HTML Event
+	 * @param index Number
+	 */
+	const handleAddUserDelete = (event: React.ChangeEvent<HTMLInputElement>, index: number) => {
+		const allSelectedEmployee = [...selectedUserList];
+		const originalListCopy = [...originalList];
+		allSelectedEmployee.splice(index, 1);
+		let removeSelectedRecords = originalListCopy.filter((x: any) => {
+			return !allSelectedEmployee.some((t: any) => t.value === x.value);
+		});
+		setUserList(removeSelectedRecords);
+		setSelectedUserList(allSelectedEmployee);
+	};
+
+	/**
+	 * Handle sorting in user list drawer
+	 * @param type string
+	 */
+	const handleSortData = (type: any) => {
+		let list = _.orderBy(selectedUserList, [(user: any) => user[type].toLowerCase()], sortOrder);
+		setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
+		setCurrentSort(type === 'label' ? 'label' : 'email');
+		setSelectedUserList(list);
+	};
+
+	/**
+	 * Handle filter in add user drawer
+	 * @param option Object
+	 * @param searchText string
+	 * @returns boolean
+	 */
+	const customFilter = (option: any, searchText: any) => {
+		if (
+			option.label.toLowerCase().includes(searchText.toLowerCase()) ||
+			option.data.emailId.toLowerCase().includes(searchText.toLowerCase()) ||
+			option.data.employeeId === parseInt(searchText)
+		) {
+			return true;
+		}
+	};
+
+	/**
+	 * Toggle assign user drawer
+	 */
+	const handleAssignModal = () => {
+		setSortOrder('asc');
+		setSearchEmployeeText('');
+		setAssignedUser(assignedUsersCopy);
+		setOpenUserDrawer(!openUserDrawer);
+	};
+
+	/**
+	 * Handle user input in manage user drawer
+	 * @param e HTML Event
+	 */
+	const searchUser = (e: React.ChangeEvent<HTMLInputElement>) => {
+		const { value } = e.target;
+		let originalAssignedUserList = [...assignedUsersCopy];
+		setSearchEmployeeText(value);
+		let filtered = originalAssignedUserList.filter((item: any) => {
+			if (
+				`${item.firstName} ${item.lastName}`.toLowerCase().includes(value.toLowerCase()) ||
+				item.emailId.toLowerCase().includes(value.toLowerCase()) ||
+				item.employeeId === parseInt(value)
+			) {
+				return item;
+			}
+		});
+		setAssignedUser(filtered);
+	};
+
+	/**
+	 * Handle user delete
+	 * @param event HTML Event
+	 * @param index Number
+	 */
+	const handleDeleteUser = (event: React.ChangeEvent<HTMLInputElement>, index: number) => {
+		const assignedUserList = [...assignedUser];
+		if (isEditRole) {
+			if (assignedUserList[index].alreadyAssigned) {
+				assignedUserList[index].isRemoved = true;
+			} else {
+				assignedUserList.splice(index, 1);
+			}
+		} else {
+			assignedUserList.splice(index, 1);
+		}
+		setAssignedUser(assignedUserList);
+		setUserFormEdited(true);
+	};
+
+	return (
+		<Fragment>
+			<MainDrawer
+				open={openAddTeamDrawer}
+				transitionDuration={{ enter: 500, exit: 1000 }}
+				headerTitle={t('addTeamLabel')}
+				children={
+					<Box className='drawer-inner-content'>
+						<AddTeamForm
+							{...props}
+							assignedUser={assignedUser}
+							selectedAddNewUserTab={selectedAddNewUserTab}
+							handleTabChange={handleTabChange}
+							searchEmployeeText={searchEmployeeText}
+							searchUser={searchUser}
+							handleDeleteUser={handleDeleteUser}
+							handleAssignModal={handleAssignModal}
+						/>
+					</Box>
+				}
+				saveButtonText={t('saveBtn')}
+				handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
+				handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
+				handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
+			/>
+
+			<MainDrawer
+				open={openUserDrawer}
+				transitionDuration={{ enter: 500, exit: 1000 }}
+				children={
+					<Box className='drawer-inner-content'>
+						<AddUserDrawer
+							t={t}
+							userList={userList}
+							onSelectEmployee={onSelectEmployee}
+							handleAddUserNextClick={handleAddUserNextClick}
+							selectedUserList={selectedUserList}
+							employeeList={employeeList}
+							handleAddUserDelete={handleAddUserDelete}
+							handleSortData={handleSortData}
+							sortOrder={sortOrder}
+							customFilter={customFilter}
+							currentSort={currentSort}
+						/>
+					</Box>
+				}
+				saveButtonText={t('saveBtn')}
+				rightCloseBtn={true}
+				isSaveButtonDisabled={!selectedUserList.length}
+				drawerClassName={'main-drawer-panel main-drawer-subpanel'}
+				handleDrawerClose={(event: any) => handleAddUserDrawerClose(event, 'close')}
+				handleSaveClick={(event: any) => handleAddUserDrawerClose(event, 'save')}
+				handleCancelClick={(event: any) => handleAddUserDrawerClose(event, 'cancel')}
+			/>
+		</Fragment>
+	);
+};
