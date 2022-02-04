@@ -3,9 +3,8 @@
 .user-team-detail {
 	@include flex;
 	.team-info {
-		width: 69.8%;
+		width: 70%;
 		.leader-detail {
-			overflow: hidden;
 			.btn-link {
 				font-size: $fontSize5;
 				line-height: $lineHeight2;
@@ -13,9 +12,9 @@
 				text-transform: uppercase !important;
 				height: auto;
 				margin: 0;
-				padding: 4px 20px;
+				padding: 4px 12px;
 				background: $whiteColor;
-				margin-left: -20px;
+
 				@include border-radius(36px);
 				text-decoration: none;
 				&.btn-link.active {
@@ -28,9 +27,9 @@
 		position: relative;
 		width: 53px;
 		height: 44px;
-		margin-right: 20px;
+		margin-right: 8px;
 		margin-top: 9px;
-		cursor: pointer;
+
 		.team-logo {
 			display: flex;
 			align-items: center;
@@ -89,6 +88,7 @@
 .title-inline-field {
 	position: relative;
 	min-height: 30px;
+	padding-left: 12px;
 	.title-field {
 		min-height: 30px;
 		@include flex;
@@ -126,7 +126,7 @@ body.admin-body-class {
 	.edit-text-field {
 		position: absolute;
 		top: 0px;
-		left: -11px;
+		left: 0px;
 		width: 100%;
 		z-index: 9;
 		.MuiTextField-root {

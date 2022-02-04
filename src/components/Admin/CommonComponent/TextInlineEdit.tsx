@@ -2,13 +2,14 @@ import React, { useState } from 'react';
 import { ClickAwayListener, TextField, Box } from '@material-ui/core';
 import { OKRButton } from '../../Common/OKRButton';
 import { CrossIcon, TickThinIcon } from '../svg/CommonSvgIcon';
+import { useTranslation } from 'react-i18next';
 
 export const TextInlineEdit: React.FC<any> = (props) => {
 	const { inlineEdit, setInlineEdit } = props;
 	const [textValue, setTextValue] = useState<String>();
 	const [open, setOpen] = React.useState(false);
 	const inputRef = React.useRef<any>();
-
+	const { t } = useTranslation();
 	const enterFocus = (e: any) => {
 		e.currentTarget.setSelectionRange(e.currentTarget.value.length, e.currentTarget.value.length);
 	};
@@ -28,7 +29,7 @@ export const TextInlineEdit: React.FC<any> = (props) => {
 					onChange={(e) => setTextValue(e.target.value)}
 					inputRef={inputRef}
 					onFocus={(e) => enterFocus(e)}
-					placeholder='Team Name'
+					placeholder={t('teamNameLabel')}
 				/>
 				<Box className='edit-actions'>
 					<OKRButton

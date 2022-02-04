@@ -986,5 +986,6 @@
 	"addMembersLabel":"Add Members",
 	"addMembersShortText":"You can add mutiple members to this team",
 	"cadencsNotificationLabel":"Cadence for Check-in Notification",
-	"cadencsNotificationShortText":"Users will be alerted for updates based on this cadence"
+	"cadencsNotificationShortText":"Users will be alerted for updates based on this cadence",
+	"teamNameLabel":"Team Name"
 }

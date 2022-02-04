@@ -73,6 +73,7 @@ export const SubHeader: React.FC<any> = (props) => {
 											<></>
 										)}
 										<ListItem
+											id='add-team-tab'
 											onClick={(e: any) => {
 												handleClose(e);
 												handleMenuClick(e, 'addNewTeam');
