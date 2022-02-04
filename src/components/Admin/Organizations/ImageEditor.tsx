@@ -8,13 +8,13 @@ import AlertDialog from '../../Common/Dialog';
 import { DeleteIcon } from '../../../config/svg/CommonSvg';
 import { createUUID } from '../../../config/utils';
 
-export const LogoEditor: React.FC<any> = (props) => {
-	const { handleFileChange, orgData, showImageEditor, removeLogo, updateOrgDataImagePath } = props;
-	const { imagePath } = orgData;
+export const ImageEditor: React.FC<any> = (props) => {
+	const { handleFileChange, imagePath, showImageEditor, removeLogo, updateImageDataImagePath } = props;
+
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
 	const [modalOpen, setModalOpen] = useState(false);
-	const [image, setImage] = useState(orgData.imagePath);
+	const [image, setImage] = useState(imagePath);
 	const [imageName, setImageName] = useState('');
 	const [sliderValue, setSliderValue] = React.useState(1);
 	const [straightenValue, setStraightenValue] = useState(0);
@@ -91,11 +91,12 @@ export const LogoEditor: React.FC<any> = (props) => {
 			const formData = new FormData();
 			const name = imageName && !imageName.includes('svg') ? imageName : `${createUUID}.png`;
 			formData.append('file', file, name);
-			updateOrgDataImagePath(formData, imageBase64);
+			updateImageDataImagePath(formData, imageBase64);
+			console.log('imageBase64======>', imageBase64);
 		} else {
-			updateOrgDataImagePath('', '');
+			updateImageDataImagePath('', '');
 		}
-		showImageEditor({}, false);
+		showImageEditor(false);
 	};
 
 	const onDeleteIconClick = (e: any) => {
@@ -207,7 +208,7 @@ export const LogoEditor: React.FC<any> = (props) => {
 			</Box>
 			<Box className='image-edit-action'>
 				<div className='okr-form-action'>
-					<Button className='cancel-btn btn2' color='primary' onClick={() => showImageEditor({}, false)}>
+					<Button className='cancel-btn btn2' color='primary' onClick={() => showImageEditor(false)}>
 						{t('cancelBtn')}
 					</Button>
 					<Button className='submitBtn btn1' color='primary' onClick={onClickSave} disabled={uploadingPic}>
@@ -227,4 +228,4 @@ export const LogoEditor: React.FC<any> = (props) => {
 	);
 };
 
-export default LogoEditor;
+export default ImageEditor;
