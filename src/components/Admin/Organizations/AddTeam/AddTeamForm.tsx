@@ -1,11 +1,19 @@
 import { Box, Tabs, Tab } from '@material-ui/core';
 import React, { Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
-
+import { ManageUserDrawerForm } from '../../AddRolePermission/ManageUserDrawerForm';
 import { UserAvatarGroup } from '../../CommonComponent/UserAvatarGroup';
 
 export const AddTeamForm: React.FC<any> = (props) => {
-	const { selectedAddNewUserTab, handleTabChange } = props;
+	const {
+		handleDeleteUser,
+		searchUser,
+		selectedAddNewUserTab,
+		handleTabChange,
+		handleAssignModal,
+		searchEmployeeText,
+		assignedUser,
+	} = props;
 	const { t } = useTranslation();
 
 	function a11yProps(index: number) {
@@ -24,21 +32,35 @@ export const AddTeamForm: React.FC<any> = (props) => {
 				aria-label='Admin Tabs'
 			>
 				<Tab label={t('teamDetailsLabel')} value={0} {...a11yProps(0)} />
+				{assignedUser.length > -1 && <Tab label={`${t('manageMembers')}`} value={1} {...a11yProps(1)} />}
 			</Tabs>
-			<Box className='drawer-tabs-panel'>
-				<form className='drawer-form-fields' noValidate autoComplete='off'>
-					<Box className='drawer-blue-bg-full'>
-						<Box className='drawer-input-field'>
-							<UserAvatarGroup
-								{...props}
-								subTitle={t('addMembersLabel')}
-								helpText={t('addMembersShortText')}
-								addMember={true}
-							/>
+			{selectedAddNewUserTab === 0 && (
+				<Box className='drawer-tabs-panel'>
+					<form className='drawer-form-fields' noValidate autoComplete='off'>
+						<Box className='drawer-blue-bg-full'>
+							<Box className='drawer-input-field'>
+								<UserAvatarGroup
+									{...props}
+									subTitle={t('addMembersLabel')}
+									helpText={t('addMembersShortText')}
+									addMember={true}
+									handleAddUserClick={handleAssignModal}
+								/>
+							</Box>
 						</Box>
-					</Box>
-				</form>
-			</Box>
+					</form>
+				</Box>
+			)}
+			{selectedAddNewUserTab === 1 && (
+				<ManageUserDrawerForm
+					t={t}
+					{...props}
+					searchEmployeeText={searchEmployeeText}
+					searchUser={searchUser}
+					handleAssignModal={handleAssignModal}
+					handleDeleteUser={handleDeleteUser}
+				/>
+			)}
 		</Fragment>
 	);
 };
