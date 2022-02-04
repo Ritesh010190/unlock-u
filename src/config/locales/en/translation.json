@@ -988,5 +988,6 @@
 	"cadencsNotificationLabel":"Cadence for Check-in Notification",
 	"cadencsNotificationShortText":"Users will be alerted for updates based on this cadence",
 	"teamNameLabel":"Team Name",
-	"teamFieldValidationText":"Team Name cannot be blank"
+	"teamFieldValidationText":"Team Name cannot be blank",
+	"manageMembers": "Manage Members"
 }
