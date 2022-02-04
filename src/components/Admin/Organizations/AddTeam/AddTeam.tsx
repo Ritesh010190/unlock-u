@@ -7,6 +7,7 @@ import { AddTeamForm } from './AddTeamForm';
 import { useSnackbar } from 'notistack';
 import _ from 'lodash';
 import { Enums } from '../../../../config/enums';
+import ImageEditor from '../ImageEditor';
 
 export const AddTeam: React.FC<any> = (props) => {
 	const { openAddTeamDrawer, handleMenuClick, isEditRole } = props;
@@ -25,6 +26,7 @@ export const AddTeam: React.FC<any> = (props) => {
 	const [currentSort, setCurrentSort] = useState<any>('');
 	const [originalList, setOriginalList] = useState<any>([]);
 	const [searchEmployeeText, setSearchEmployeeText] = useState<any>('');
+	const [isImageEditor, setIsImageEditor] = useState(false);
 
 	/**
 	 * Handle drawer actions
@@ -64,8 +66,8 @@ export const AddTeam: React.FC<any> = (props) => {
 				// if (isEditRole) {
 				// 	showApiMsgs(t('roleApplied', { roleName: roleData.roleName }), 'success');
 				// } else {
-					// }
-					showApiMsgs(t('wellDoneMsg', { numberOfUser: selectedUserList.length }), 'success');
+				// }
+				showApiMsgs(t('wellDoneMsg', { numberOfUser: selectedUserList.length }), 'success');
 			}
 		} else if (type === 'close') {
 			if (userFormEdited) {
@@ -78,7 +80,14 @@ export const AddTeam: React.FC<any> = (props) => {
 			setOpenUserDrawer(!openUserDrawer);
 		}
 	};
-
+	const handleImageEditiorClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
+		if (type === 'save') {
+		} else if (type === 'close') {
+			showImageEditor(false);
+		} else {
+			showImageEditor(false);
+		}
+	};
 	/**
 	 * Handle when user click on any records
 	 * @param selectedOptions Array
@@ -203,7 +212,7 @@ export const AddTeam: React.FC<any> = (props) => {
 	/**
 	 * fetch user if not avalable in store
 	 */
-	 useEffect(() => {
+	useEffect(() => {
 		if (openUserDrawer && !props.fetchAllUserStatus) {
 			if (!props.allUsers?.records?.length) {
 				fetchUsers();
@@ -232,7 +241,9 @@ export const AddTeam: React.FC<any> = (props) => {
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [props.allUsers, openUserDrawer]);
-
+	const showImageEditor = (open: any) => {
+		setIsImageEditor(open);
+	};
 	return (
 		<Fragment>
 			<MainDrawer
@@ -250,6 +261,7 @@ export const AddTeam: React.FC<any> = (props) => {
 							searchUser={searchUser}
 							handleDeleteUser={handleDeleteUser}
 							handleAssignModal={handleAssignModal}
+							showImageEditor={showImageEditor}
 						/>
 					</Box>
 				}
@@ -286,6 +298,27 @@ export const AddTeam: React.FC<any> = (props) => {
 				handleDrawerClose={(event: any) => handleAddUserDrawerClose(event, 'close')}
 				handleSaveClick={(event: any) => handleAddUserDrawerClose(event, 'save')}
 				handleCancelClick={(event: any) => handleAddUserDrawerClose(event, 'cancel')}
+			/>
+			<MainDrawer
+				open={isImageEditor}
+				transitionDuration={{ enter: 500, exit: 1000 }}
+				children={
+					<Box className='drawer-inner-content'>
+						<ImageEditor
+							{...props}
+							imagePath={``}
+							updateImageDataImagePath={() => {}}
+							handleFileChange={() => {}}
+							removeLogo={() => {}}
+						/>
+					</Box>
+				}
+				saveButtonText={t('saveBtn')}
+				rightCloseBtn={true}
+				drawerClassName={'main-drawer-panel main-drawer-subpanel'}
+				handleDrawerClose={(event: any) => handleImageEditiorClose(event, 'close')}
+				handleSaveClick={(event: any) => handleImageEditiorClose(event, 'save')}
+				handleCancelClick={(event: any) => handleImageEditiorClose(event, 'cancel')}
 			/>
 		</Fragment>
 	);
