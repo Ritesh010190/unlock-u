@@ -148,12 +148,12 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 														{checkPermission(getPermissionResult?.employeePermissions, editExistingRole) ? (
 															<Tooltip
 																arrow
-																title={roleData.roleId === USER_ROLE_ID ? t('disabledRemovePermission') : ''}
+																title={roleData?.roleId === USER_ROLE_ID ? t('disabledRemovePermission') : ''}
 															>
 																<OKRButton
 																	handleClick={(e) => handleDeleteUser(e, index)}
 																	icon={<CrossIcon />}
-																	disabled={roleData.roleId === USER_ROLE_ID}
+																	disabled={roleData?.roleId === USER_ROLE_ID}
 																	className={'btn-cross'}
 																/>
 															</Tooltip>

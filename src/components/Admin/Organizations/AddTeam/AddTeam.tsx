@@ -1,11 +1,12 @@
 import { Box } from '@material-ui/core';
-import React, { Fragment, useState } from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import AddUserDrawer from '../../AddRolePermission/AddUserDrawer';
 import { MainDrawer } from '../../CommonComponent/MainDrawer';
 import { AddTeamForm } from './AddTeamForm';
 import { useSnackbar } from 'notistack';
 import _ from 'lodash';
+import { Enums } from '../../../../config/enums';
 
 export const AddTeam: React.FC<any> = (props) => {
 	const { openAddTeamDrawer, handleMenuClick, isEditRole } = props;
@@ -63,8 +64,8 @@ export const AddTeam: React.FC<any> = (props) => {
 				// if (isEditRole) {
 				// 	showApiMsgs(t('roleApplied', { roleName: roleData.roleName }), 'success');
 				// } else {
-				// 	showApiMsgs(t('wellDoneMsg', { numberOfUser: selectedUserList.length }), 'success');
-				// }
+					// }
+					showApiMsgs(t('wellDoneMsg', { numberOfUser: selectedUserList.length }), 'success');
 			}
 		} else if (type === 'close') {
 			if (userFormEdited) {
@@ -190,6 +191,47 @@ export const AddTeam: React.FC<any> = (props) => {
 		setAssignedUser(assignedUserList);
 		setUserFormEdited(true);
 	};
+
+	/**
+	 * Fetch all users
+	 */
+	const fetchUsers = () => {
+		const data = `pageIndex=0&pageSize=${Enums.MAX_USER_SIZE}`;
+		props.getAllUsers(data);
+	};
+
+	/**
+	 * fetch user if not avalable in store
+	 */
+	 useEffect(() => {
+		if (openUserDrawer && !props.fetchAllUserStatus) {
+			if (!props.allUsers?.records?.length) {
+				fetchUsers();
+			}
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [openUserDrawer]);
+
+	useEffect(() => {
+		if (openUserDrawer && props.allUsers?.records?.length) {
+			let allUsersClone = JSON.parse(JSON.stringify(props.allUsers));
+			const activeUser = allUsersClone.records.filter((user: any) => user.isActive);
+			let filterByEmp = [];
+			let updatedList = [];
+			filterByEmp = activeUser.filter((user: any) => {
+				return assignedUser.length ? !assignedUser.some((item: any) => item.employeeId === user.employeeId) : [];
+			});
+			updatedList = filterByEmp.map((item: any) => {
+				return { ...item, label: `${item.firstName} ${item.lastName}`, value: item.employeeId };
+			});
+			setOriginalList(updatedList);
+			setUserList(updatedList);
+		}
+		if (!openUserDrawer) {
+			setSelectedUserList([]);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [props.allUsers, openUserDrawer]);
 
 	return (
 		<Fragment>

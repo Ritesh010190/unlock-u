@@ -189,6 +189,7 @@ export const AddTeamForm: React.FC<any> = (props) => {
 										{...props}
 										subTitle={t('addMembersLabel')}
 										helpText={t('addMembersShortText')}
+										assignedUserDetails={assignedUser.length > 0 && assignedUser.map((item: any, index: number) => item)}
 										handleAddUserClick={handleAssignModal}
 									/>
 								</Box>
