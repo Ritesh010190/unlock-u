@@ -103,7 +103,7 @@
 	"orgNameLabel": "Organization Name",
 	"orgNamePlaceholder": "Type Organization Name",
 	"orgNameRequired": "Please enter Organization Name",
-	"leaderLable": "Leader",
+	"leaderLabelText": "Leader",
 	"uploadLogoLabel": "Organization Logo",
 	"startDateLabel": "Start Date",
 	"startDateRequired": "Please enter Start Date",
@@ -975,6 +975,16 @@
 	"bulkUploadHeading": "to <strong>include the users you would like to add</strong> then upload.",
 	"userPermissionsLabel": "User Permissions",
 	"resetAllLabel": "Reset All",
-	"editUserDetailsText": "Edit User Details",
-	"editUserHeader": "Manage User"
+	"editUserDetailsText":"Edit User Details",
+	"editUserHeader": "Manage User",
+	"addTeamsLabel":"Add Teams",
+	"addTeamLabel":"Add Team",
+	"teamDetailsLabel":"Team Details",
+	"editTitleLabel":"Edit Title",
+	"parentTeamLabel":"Parent Team",
+	"parentTeamShortText":"Sub-team has clear goals to contribute to the parents' OKRs",
+	"addMembersLabel":"Add Members",
+	"addMembersShortText":"You can add mutiple members to this team",
+	"cadencsNotificationLabel":"Cadence for Check-in Notification",
+	"cadencsNotificationShortText":"Users will be alerted for updates based on this cadence"
 }

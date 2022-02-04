@@ -232,9 +232,9 @@ body.admin-body-class {
 					bottom: -26px !important;
 					z-index: 9;
 				}
-				.Mui-disabled{
-					input{
-						opacity:0.6;
+				.Mui-disabled {
+					input {
+						opacity: 0.6;
 					}
 				}
 			}
@@ -290,12 +290,26 @@ body.admin-body-class {
 			background: $otherColor5;
 			padding: 2.5em 3.75em;
 		}
-		.Mui-disabled{
-			opacity: 0.5!important;
+		.Mui-disabled {
+			opacity: 0.5 !important;
 		}
-		.disableStatus{
-			.Mui-disabled{
-				opacity: 1!important;
+		.disableStatus {
+			.Mui-disabled {
+				opacity: 1 !important;
+			}
+		}
+	}
+	.drawer-blue-bg-full {
+		background: $otherColor5;
+		padding: 0 3.75em;
+		//padding-top: 2.5em;
+		.drawer-input-field {
+			border-top: 1.4px solid #d5e7fd;
+			padding-top: 2.5em;
+			padding-left: 0;
+			padding-right: 0;
+			&:first-child {
+				border-top: 0px;
 			}
 		}
 	}
