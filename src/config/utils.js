@@ -6,12 +6,14 @@ import { DollarIcon, EuroIcon, NumbersIcon, PercentageIcon, PoundIcon, RupeeIcon
 import CryptoJS from 'crypto-js'; //imports
 import { Enums } from './enums';
 import ReactGA from 'react-ga';
-import store from './../store/configureStore';
 
 export const userIdentity = () => {
 	const userDetailsString = getLocalStorageItem('userDetail');
 	if (userDetailsString) {
 		var userDetail = JSON.parse(userDetailsString);
+		//JSON.parse(getDecryptString(getLocalStorageItem('employeePermissions') || '') || {}),
+		const permission =
+			getLocalStorageItem('employeePermissions') && getDecryptString(getLocalStorageItem('employeePermissions'));
 		var userModel = {
 			EmployeeId: userDetail.employeeId,
 			FirstName: userDetail.firstName,
@@ -21,12 +23,11 @@ export const userIdentity = () => {
 			EmployeeCode: userDetail.employeeCode,
 			OrganisationId: userDetail.organisationId,
 			LastLoginDateTime: userDetail.lastLoginTime,
-			RolePermissions:
-				store.getState().rolesReducer.getPermissionResult &&
-				store.getState().rolesReducer.getPermissionResult.employeePermissions,
+			RolePermissions: permission ? JSON.parse(permission) : '',
 		};
 		var stringifyJson = JSON.stringify(userModel);
 		var encryptData = getEncryptString(stringifyJson);
+
 		return encryptData;
 	} else {
 		return userDetailsString;
@@ -65,7 +66,7 @@ export const getEncryptString = (plainText) => {
 	return result;
 };
 
-export const getDecryptString = (ciphertextB64) => {
+export const getDecryptString = (ciphertextB64 = '') => {
 	var key = CryptoJS.enc.Utf8.parse(process.env.REACT_APP_AES_Key);
 	var iv = CryptoJS.enc.Utf8.parse(process.env.REACT_APP_AES_IV);
 
@@ -745,4 +746,23 @@ export const GAtiming = (categoryName, variableName, valueNum) => {
 //This Method is used to track exception
 export const GAexception = (detail) => {
 	ReactGA.exception({ description: detail });
+};
+
+//String space check
+export const checkForSpace = (value) => {
+	return value.match(/\s/g);
+};
+
+export const getTooltipLicense = (availableLicense, bufferLicense, t) => {
+	let titleText = '';
+	if (availableLicense === 0 && bufferLicense === 0) {
+		titleText = `${t('upgradeBufferLicenses')}`;
+	} else if (availableLicense === 0) {
+		titleText = `${t('exceptBufferLicenses')}`;
+	} else if (availableLicense > 5) {
+		titleText = `${t('moreThenFiveLicenses', { availableLicense: availableLicense })}`;
+	} else {
+		titleText = `${t('lessThenFiveLicenses', { availableLicense: availableLicense })}`;
+	}
+	return titleText;
 };

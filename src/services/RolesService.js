@@ -1,4 +1,4 @@
-import { getRequest, postRequest, putRequest } from '../config/auth';
+import { getRequest, postRequest, putRequest, deleteRequest } from '../config/auth';
 import {
 	LIST_ROLES,
 	ADD_ROLES,
@@ -15,6 +15,12 @@ import {
 	GET_ROLE,
 	UPDATE_ROLENAME,
 	UPDATE_PERMISSION,
+	DELETE_ROLE,
+	CLONE_ROLE,
+	ASSIGN_USER_TO_ROLE,
+	GET_EMPLOYEE_PERMISSION,
+	SAVE_EMPLOYEE_PERMISSIONS,
+	GET_ROLE_PERMISSION,
 } from '../config/api-url';
 
 export const getRolesListApi = (data) => getRequest(`${LIST_ROLES}?${data}`, data);
@@ -32,3 +38,10 @@ export const updateRoleAPI = (data) => putRequest(`${UPDATE_ROLE}`, data);
 export const getRoleByIdAPI = (data) => getRequest(`${GET_ROLE}/${data}`, data);
 export const updateRoleNameAPI = (data) => putRequest(`${UPDATE_ROLENAME}`, data);
 export const updatePermissionAPI = (data) => postRequest(`${UPDATE_PERMISSION}`, data);
+export const deleteRoleAPI = (data) => deleteRequest(`${DELETE_ROLE}?roleId=${data}`);
+export const cloneRoleAPI = (data) => postRequest(`${CLONE_ROLE}`, data);
+export const getRolesListAPI = (data) => getRequest(`${ADD_ROLES_PERMISSION}`, data);
+export const assignRoleAPI = (data) => postRequest(`${ASSIGN_USER_TO_ROLE}`, data);
+export const employeePermissionsAPI = (data) => postRequest(`${SAVE_EMPLOYEE_PERMISSIONS}`, data);
+export const getEmployeePermissionByIdAPI = (data) => getRequest(`${GET_EMPLOYEE_PERMISSION}/${data}`, data);
+export const getRolePermissionByRoleIdAPI = (data) => getRequest(`${GET_ROLE_PERMISSION}/${data}`, data);

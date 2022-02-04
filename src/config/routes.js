@@ -57,7 +57,6 @@ export default function AppRoutes(props) {
 	useEffect(() => {
 		GApageView(window.location.pathname + window.location.search);
 	}, [location.pathname]);
-
 	const switchUser = (e, type, url) => {
 		e.preventDefault();
 		removeLocalStorageItem('currentUser');

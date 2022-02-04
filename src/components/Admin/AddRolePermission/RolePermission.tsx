@@ -5,8 +5,10 @@ import { Enums } from '../../../config/enums';
 import { MainDrawer } from '../CommonComponent/MainDrawer';
 import AddUserDrawer from './AddUserDrawer';
 import RolePermissionDrawerForm from './RolePermissionDrawerForm';
-import AlertDialog from '../../Common/Dialog';
 import _ from 'lodash';
+import { DialogComponent } from '../CommonComponent/DialogComponent';
+import { checkPermission } from '../../../config/rolePermission';
+import { addNewRole, editExistingRole } from './../AdminConstant';
 interface RolesnPermissonProps {
 	addRolePermission?: (event: any) => void;
 	fetchRolePermission?: (event: any) => void;
@@ -25,6 +27,7 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		currentRoleStatus,
 		updateRole,
 		updateRoleResponse,
+		getPermissionResult,
 	} = props;
 
 	const [loader, setLoader] = useState(false);
@@ -559,6 +562,11 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 				showAddAnother={!isEditRole}
 				addAnother={addAnother}
 				handleAddAnother={handleAddAnother}
+				isSaveButtonDisabled={
+					roleData.roleId > 0
+						? !checkPermission(getPermissionResult?.employeePermissions, editExistingRole)
+						: !checkPermission(getPermissionResult?.employeePermissions, addNewRole)
+				}
 			/>
 
 			<MainDrawer
@@ -591,8 +599,8 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 			/>
 
 			{modalOpen && (
-				<AlertDialog
-					module='organization'
+				<DialogComponent
+					module='information'
 					message={t('unSavedItemAlert')}
 					handleCloseModal={handleCloseAlertModal}
 					modalOpen={modalOpen}

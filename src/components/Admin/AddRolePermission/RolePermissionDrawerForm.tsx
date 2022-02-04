@@ -3,12 +3,14 @@ import React, { useState, Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@material-ui/core';
 import '../styles/formElements.scss';
-import { AddIconSvg, DashIcon } from '../svg/CommonSvgIcon';
+import { AddIconSvg, DashIcon } from './../svg/CommonSvgIcon';
 import { UserAvatarGroup } from '../CommonComponent/UserAvatarGroup';
 import { ManageUserDrawerForm } from './ManageUserDrawerForm';
 import SfEditor from '../CommonComponent/SfEditor/SfEditor';
-import { AddStatusIcon, ErrorIcon, RoleIcon } from '../svg/formElementIcons';
+import { AddStatusIcon, ErrorIcon, RoleIcon } from './../svg/formElementIcons';
 import { Enums } from '../../../config/enums';
+import { checkPermission } from '../../../config/rolePermission';
+import { addNewRole, editExistingRole } from '../AdminConstant';
 
 const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 	const {
@@ -25,6 +27,7 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 		searchUser,
 		searchEmployeeText,
 		isEditRole,
+		getPermissionResult,
 	} = props;
 	const { t } = useTranslation();
 	const [collape, setCollapse] = useState<boolean>(true);
@@ -50,7 +53,7 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 				<Tab label={isEditRole ? t('editRoleDetails') : t('roleDetail')} value={0} {...a11yProps(0)} />
 				{(assignedUser.length > 0 || props.isEditRole) && (
 					<Tab
-						label={`${t('manageUser')} 
+						label={`${t('manageUsers')} 
 							${roleData?.getAssignUsers?.length > 0 ? '(' : ''}${
 							roleData?.getAssignUsers?.length > 0 ? roleData?.getAssignUsers?.length : ''
 						}${roleData?.getAssignUsers?.length > 0 ? ')' : ''}`}
@@ -73,7 +76,12 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 											{t('roleNameLabel')}
 										</Fragment>
 									}
-									disabled={!roleData.isEditable}
+									disabled={
+										!roleData.isEditable ||
+										(roleData.roleId > 0
+											? !checkPermission(getPermissionResult?.employeePermissions, editExistingRole)
+											: !checkPermission(getPermissionResult?.employeePermissions, addNewRole))
+									}
 									placeholder={t('rolePlaceholder')}
 									error={formError?.roleName}
 									value={roleData.roleName}
@@ -104,6 +112,13 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 								<Collapse in={collape}>
 									<Box className='drawer-desc-field'>
 										<SfEditor
+											isDisabled={
+												roleData.roleId > 0
+													? !checkPermission(getPermissionResult?.employeePermissions, editExistingRole)
+													: !checkPermission(getPermissionResult?.employeePermissions, addNewRole)
+												// !checkPermission(getPermissionResult?.employeePermissions, editExistingRole) ||
+												// (isEditRole && !roleData.isActive)
+											}
 											placeholder={t('objectiveDescPlaceholder')}
 											value={roleData.roleDescription}
 											handleEditorChange={(value: string) => {
@@ -115,43 +130,54 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 							</Box>
 							<Box className='drawer-input-field'>
 								<Box className='role-status-field'>
-									<Tooltip
-										title={`${
-											roleData.isDefault
-												? t('defaultRoleMessage')
-												: isEditRole && assignedUser.length
-												? t('activeMemberMsg')
-												: assignedUser.length > 0
-												? t('msgStatus')
-												: ''
-										}`}
-										arrow
-										className='role-status-tooltip'
-									>
-										<Grid component='label' container alignItems='center' spacing={1}>
-											<Grid item>
-												<AddStatusIcon />
-												{t('statusLabel')}
-											</Grid>
-											<Grid item>
+									<Grid component='label' container alignItems='center' spacing={1}>
+										<Grid item>
+											<AddStatusIcon />
+											{t('statusLabel')}
+										</Grid>
+										<Grid item>
+											<Tooltip
+												title={`${
+													roleData.isDefault
+														? t('defaultRoleMessage')
+														: isEditRole && assignedUser.length
+														? t('activeMemberMsg')
+														: assignedUser.length > 0
+														? t('msgStatus')
+														: ''
+												}`}
+												arrow
+												className='role-status-tooltip'
+											>
 												<Box className={assignedUser.length > 0 ? 'disableStatus' : ''}>
 													<Switch
 														id='roleStatus'
 														name='isActive'
-														disabled={assignedUser.length > 0 || roleData.isDefault}
+														disabled={
+															assignedUser.length > 0 ||
+															roleData.isDefault ||
+															(roleData.roleId > 0
+																? !checkPermission(getPermissionResult?.employeePermissions, editExistingRole)
+																: !checkPermission(getPermissionResult?.employeePermissions, addNewRole))
+														}
 														checked={roleData.isActive}
 														onChange={handleChangeValue}
 														inputProps={{ 'aria-label': 'controlled' }}
 													/>
 												</Box>
-											</Grid>
+											</Tooltip>
 										</Grid>
-									</Tooltip>
+									</Grid>
 								</Box>
 							</Box>
 							<Box className='drawer-input-field drawer-input-blug-bg'>
 								<UserAvatarGroup
 									{...props}
+									isDisabled={
+										roleData.roleId > 0
+											? !checkPermission(getPermissionResult?.employeePermissions, editExistingRole)
+											: !checkPermission(getPermissionResult?.employeePermissions, addNewRole)
+									}
 									assignedUserDetails={assignedUser.length > 0 && assignedUser.map((item: any, index: number) => item)}
 									handleAddUserClick={handleAssignModal}
 								/>

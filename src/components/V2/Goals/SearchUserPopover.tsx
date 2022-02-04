@@ -14,12 +14,13 @@ export const SearchUserPopover: React.FC<any> = (props) => {
 		popperAddClassName,
 		popperAnchorOrigin,
 		searchPlaceHolderText,
+		addUserInRole,
 	} = props;
 	return (
 		<OKRPopover
-			popperClassName={`search-contributor-popup ${popperAddClassName}`}
-			popperInnerClass={'search-contributor-inner'}
-			addButtonClassName='add-btn3'
+			popperClassName={addUserInRole ? popperAddClassName : `search-contributor-popup ${popperAddClassName}`}
+			popperInnerClass={addUserInRole ? 'search-user-inner' : 'search-contributor-inner'}
+			addButtonClassName={addUserInRole ? '' : 'add-btn3'}
 			isButtonVisible={true}
 			anchorEl={addContributorAnchorEl}
 			open={addContributorOpen}
@@ -28,6 +29,7 @@ export const SearchUserPopover: React.FC<any> = (props) => {
 			handlePopperClose={() => {}}
 			useCustomStyle={isCustomStyle}
 			popperAnchorOrigin={popperAnchorOrigin}
+			{...props}
 		>
 			<SearchUsers
 				module={'myGoal'}

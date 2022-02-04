@@ -6,12 +6,15 @@ import { AddIconSvg } from '../../../config/svg/CommonSvg';
 import { addNewRole, addNewUsers } from '../AdminConstant';
 import { AdminListingTabs } from '../AdminListingTabs';
 import { PopperMenu } from '../CommonComponent/PopperMenu';
+import { CreateUser } from '../User/CreateUser/CreateUser';
 import { AddRoleIcon, AddUserIcon } from '../svg/CommonSvgIcon';
+import { DialogComponent } from '../CommonComponent/DialogComponent';
 
 export const SubHeader: React.FC<any> = (props) => {
-	const { tabSelected, handleMenuClick, getPermissionResult } = props;
+	const { tabSelected, handleMenuClick, getPermissionResult, licenseDetails } = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
+	const [modalOpen, setModalOpen] = useState(false);
 	const { t } = useTranslation();
 
 	useEffect(() => {
@@ -34,8 +37,8 @@ export const SubHeader: React.FC<any> = (props) => {
 			<Box className='page-subheader-inner'>
 				<AdminListingTabs tabSelected={props.tabSelected} handleTabChange={props.handleTabChange} {...props} />
 
-				{tabSelected === 1 && (
-					<Box className='page-subheader-right'>
+				{(tabSelected === 1 || tabSelected === 0) && (
+					<Box className='page-subheader-right' id='admin-plus-icon'>
 						{checkPermission(getPermissionResult?.employeePermissions, addNewUsers) ||
 						checkPermission(getPermissionResult?.employeePermissions, addNewRole) ? (
 							<>
@@ -51,8 +54,14 @@ export const SubHeader: React.FC<any> = (props) => {
 										<>
 											{checkPermission(getPermissionResult?.employeePermissions, addNewUsers) ? (
 												<ListItem
+													id='add-user-tab'
 													onClick={(e: any) => {
 														handleClose(e);
+														if (!licenseDetails || licenseDetails.isAddUserAllow === false) {
+															setModalOpen(true);
+														} else {
+															handleMenuClick(e, 'addNewUsers');
+														}
 													}}
 												>
 													<ListItemAvatar>
@@ -66,9 +75,10 @@ export const SubHeader: React.FC<any> = (props) => {
 
 											{checkPermission(getPermissionResult?.employeePermissions, addNewRole) ? (
 												<ListItem
+													id='add-role-tab'
 													onClick={(e: any) => {
 														handleClose(e);
-														handleMenuClick(e);
+														handleMenuClick(e, 'addNewRole');
 													}}
 												>
 													<ListItemAvatar>
@@ -90,6 +100,18 @@ export const SubHeader: React.FC<any> = (props) => {
 					</Box>
 				)}
 			</Box>
+
+			{modalOpen && (
+				<DialogComponent
+					module='information'
+					message={t('upgradeBufferLicenses')}
+					handleCloseModal={() => {
+						setModalOpen(false);
+					}}
+					isCancel={true}
+					modalOpen={modalOpen}
+				/>
+			)}
 		</Box>
 	);
 };

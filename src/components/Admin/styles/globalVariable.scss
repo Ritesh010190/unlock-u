@@ -10,6 +10,10 @@ $primaryColor2Light2: rgba(41, 41, 41, 0.1);
 $primaryColor2Light3: rgba(41, 41, 41, 0.2);
 $primaryColor2Light4: rgba(41, 41, 41, 0.3);
 $primaryColor2Light5: rgba(41, 41, 41, 0.5);
+$primaryColor2Light6: rgba(41, 41, 41, 0.7);
+$primaryColor2Light7: rgba(41, 41, 41, 0.15);
+$primaryColor2Light8: rgba(41, 41, 41, 0.9);
+$primaryColor2Light9: rgba(41, 41, 41, 0.42);
 
 /*Secondary Colors*/
 $secondaryColor1: #738fb5;
@@ -19,6 +23,9 @@ $secondaryColor3: #dedfe0;
 
 /*Other Colors*/
 $whiteColor: #ffffff;
+$whiteColorLight1: rgba(255, 255, 255, 0.2);
+$whiteColorLight2: rgba(255, 255, 255, 0.1);
+$whiteColorLight3: rgba(255, 255, 255, 0.5);
 $otherColor1: #cb6228;
 $otherColor2: #0cbc74;
 $otherColor3: #416390;
@@ -41,7 +48,10 @@ $otherColor17Light2: rgba(161, 171, 185, 0.4);
 $otherColor17Light3: rgba(161, 171, 185, 0.3);
 $otherColor17Light4: rgba(161, 171, 185, 0.2);
 $otherColor18: #849ec1;
+$otherColor18Light1: rgba(132, 158, 193, 0.5);
 $otherColor19: #898888;
+$otherColor20: #ffdbdb;
+$otherColor21: #5e4343;
 
 $adminFontFamily: 'Lato', sans-serif;
 $FontFamily: 'DM Sans', sans-serif;
@@ -68,6 +78,7 @@ $lineHeight4: 18px;
 $lineHeight5: 16px;
 $lineHeight6: 12px;
 $lineHeight7: 10px;
+$lineHeight8: 36px;
 
 $fullWidth: 100%;
 
@@ -93,10 +104,16 @@ $fullWidth: 100%;
 	display: inline-flex;
 }
 
-@mixin align-items-center {
-	-webkit-box-align: center;
-	-ms-flex-align: center;
-	align-items: center;
+@mixin align-items($value) {
+	-webkit-box-align: $value;
+	-ms-flex-align: $value;
+	align-items: $value;
+}
+
+@mixin justify-content($value) {
+	-webkit-box-justify-content: $value;
+	-ms-flex-justify-content: $value;
+	justify-content: $value;
 }
 
 @mixin transition($value) {
@@ -194,5 +211,20 @@ $fullWidth: 100%;
 		background-color: #bcbcbc;
 		border-radius: 8px;
 		opacity: 0.11;
+	}
+}
+@mixin custom-scrollbar-small-width {
+	&::-webkit-scrollbar-track {
+		background-color: $otherColor14;
+		border-radius: 6px;
+	}
+	&::-webkit-scrollbar {
+		width: 6px;
+		background-color: $otherColor14;
+		border-radius: 30px;
+	}
+	&::-webkit-scrollbar-thumb {
+		background-color: $primaryColor2Light4;
+		border-radius: 30px;
 	}
 }

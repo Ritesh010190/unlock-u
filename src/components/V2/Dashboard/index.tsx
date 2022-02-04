@@ -182,6 +182,7 @@ export const Dashboard: React.FC<any> = (props) => {
 							contributorDetails={contributorDetails}
 							loginUserAvatar={false}
 							poperContainer={false}
+							popupView={popupView}
 						/>
 					)}
 				</Box>

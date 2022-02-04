@@ -15,6 +15,9 @@ import {
 	getAllUsers,
 	callAPI,
 	getAllUsersList,
+	fetchOrganizationsList,
+	updatedOrganizationList,
+	getAllOrganisations,
 } from '../../action/organization';
 import {
 	addRolePermission,
@@ -28,7 +31,15 @@ import {
 	resetRole,
 	updateRoleName,
 	updatePermission,
+	deleteRole,
 	resetRoleStatus,
+	cloneRole,
+	getActiveRoles,
+	updatedRolesList,
+	assignRole,
+	getEmployeePermissionsById,
+	saveEmployeePermissions,
+	getRolePermissionByRoleId,
 } from '../../action/roles';
 import {
 	getUsersList,
@@ -46,13 +57,14 @@ import {
 	uploadUser,
 	downloadUserSample,
 	getLicenseDetails,
+	refetchLicenceDetails,
 } from '../../action/users';
 import { bindActionCreators } from 'redux';
 import { withRouter } from 'react-router-dom';
 import { searchEmployee } from '../../action/search';
 import { updatePage, updateRoute, getUserById, getMasterData, showLoader } from '../../action/common';
 import { Admin } from '../../components/Admin';
-
+import { globalSearchAPIWithTeam, searchTeamEmpAPI, searchEmployeeInRole } from '../../action/search';
 const mapStateToProps = (state) => {
 	return {
 		listOrgPending: state.organizationReducer.listOrgPending,
@@ -75,6 +87,7 @@ const mapStateToProps = (state) => {
 		addUsersStatus: state.usersReducer.addUsersStatus,
 		callApi: state.organizationReducer.callApi,
 		licenseDetails: state.usersReducer.licenseDetails,
+		licenseDetailsStatus: state.usersReducer.licenseDetailsStatus,
 		fetchAllUserStatus: state.organizationReducer.fetchAllUsersSuccess,
 		allUsers: state.organizationReducer.allUsers,
 
@@ -105,6 +118,7 @@ const mapStateToProps = (state) => {
 		listUsersPending: state.usersReducer.listUsersPending,
 		listUsersResult: state.usersReducer.listUsersResult,
 		listUsersSuccess: state.usersReducer.listUsersSuccess,
+		listUsersPending: state.usersReducer.listUsersPending,
 		listUsersError: state.usersReducer.listUsersError,
 		editUsersSuccess: state.usersReducer.editUsersSuccess,
 		editUsersPending: state.usersReducer.editUsersPending,
@@ -117,6 +131,14 @@ const mapStateToProps = (state) => {
 		currentRoleStatus: state.rolesReducer.currentRoleStatus,
 		updatedRoleStatus: state.rolesReducer.updateRoleStatus,
 		updateRoleResponse: state.rolesReducer.updateRoleResponse,
+		rolesDataPending: state.rolesReducer.rolesDataPending,
+		rolesDataSuccess: state.rolesReducer.rolesDataSuccess,
+		rolesDataResult: state.rolesReducer.rolesDataResult,
+		rolesDataError: state.rolesReducer.rolesDataError,
+		allOrganisations: state.organizationReducer.organisations,
+		getUserPermissionsStatus: state.rolesReducer.getUserPermissionsStatus,
+		userPermissions: state.rolesReducer.userPermissions,
+		getRolePermission: state.rolesReducer.getRolePermission,
 	};
 };
 
@@ -172,8 +194,23 @@ const mapDispatchToProps = (dispatch) =>
 			updateRoleName,
 
 			updatePermission,
+			deleteRole,
 			resetRoleStatus,
 			getAllUsersList,
+			cloneRole,
+			getActiveRoles,
+			fetchOrganizationsList,
+			updatedOrganizationList,
+			updatedRolesList,
+			globalSearchAPIWithTeam,
+			searchTeamEmpAPI,
+			assignRole,
+			searchEmployeeInRole,
+			getAllOrganisations,
+			refetchLicenceDetails,
+			getEmployeePermissionsById,
+			saveEmployeePermissions,
+			getRolePermissionByRoleId,
 		},
 		dispatch
 	);

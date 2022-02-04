@@ -1,11 +1,13 @@
 import { Avatar, Box, Chip, InputAdornment, List, ListItem, TextField, Tooltip, Typography } from '@material-ui/core';
 import React, { Fragment } from 'react';
-import { Enums } from '../../../config/enums';
+import { checkPermission } from '../../../config/rolePermission';
+import { USER_ROLE_ID } from '../../../config/users';
 import { getUserName } from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
+import { editExistingRole } from '../AdminConstant';
 import { NoRecord } from '../CommonComponent/NoRecord';
 import '../styles/manageUserDrawer.scss';
-import { AddIconSvg, CrossIcon, SortingIcon, SearchIcon } from '../svg/CommonSvgIcon';
+import { AddIconSvg, CrossIcon, SortingIcon, SearchIcon, StarIcon } from './../svg/CommonSvgIcon';
 
 export const ManageUserDrawerForm: React.FC<any> = (props) => {
 	const {
@@ -16,12 +18,19 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 		handleDeleteUser,
 		handleSortManageUsers,
 		roleData,
+		getPermissionResult,
 	} = props;
 	const { t } = props;
 	return (
 		<Box className='manage-user-drawer'>
 			<Box className='drawer-input-field add-user-field'>
-				<OKRButton className='add-btn2' handleClick={handleAssignModal} icon={<AddIconSvg />} color='primary' />
+				<OKRButton
+					className='add-btn2'
+					handleClick={handleAssignModal}
+					icon={<AddIconSvg />}
+					color='primary'
+					disabled={!checkPermission(getPermissionResult?.employeePermissions, editExistingRole)}
+				/>
 				<Typography variant='subtitle1'>
 					<em>{t('addUserLabel')}</em>
 				</Typography>
@@ -88,44 +97,69 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 											<Box className='users-list-row' key={`selectedUser${item.employeeId}`}>
 												<List component='ul' disablePadding>
 													<ListItem className='user-col1'>
-														<Avatar
-															className='avatar-default'
-															key={`user-icon-${item.employeeId}`}
-															src={item.imagePath || ''}
-														>
-															{getUserName({
-																firstName: item.firstName || '',
-																lastName: item.lastName || '',
-																fullName: item.label || '',
-															})}
-														</Avatar>
-														<Box className='user-info'>
-															<Typography variant='h4'>
-																{item.firstName} {item.lastName}
-															</Typography>
-															<Typography variant='subtitle2'>{item.designation}</Typography>
+														<Box className='user-detail'>
+															<Avatar
+																className='avatar-default'
+																key={`user-icon-${item.employeeId}`}
+																src={item.imagePath || ''}
+															>
+																{getUserName({
+																	firstName: item.firstName || '',
+																	lastName: item.lastName || '',
+																	fullName: item.label || '',
+																})}
+															</Avatar>
+															<Box className='user-info'>
+																<Typography variant='h4'>
+																	{item.firstName} {item.lastName}
+																</Typography>
+																<Typography variant='subtitle2'>{item.designation}</Typography>
+															</Box>
 														</Box>
 													</ListItem>
 													<ListItem className='user-col2'>
-														<Typography variant='h4'>{item?.emailId}</Typography>
+														{item?.emailId && item?.emailId.length > 32 ? (
+															<Tooltip arrow title={item?.emailId} aria-label='Email'>
+																<Typography variant='h4'>{item?.emailId.substring(0, 32)}...</Typography>
+															</Tooltip>
+														) : (
+															<Typography variant='h4'>{item?.emailId}</Typography>
+														)}
 													</ListItem>
 													<ListItem className='user-col3'>
 														<Box className='chip-group'>
-															<Chip className='chip' label={roleData?.roleName} />
+															<Chip
+																className={item.isIndividualPermission ? 'chip chip-star' : 'chip'}
+																label={
+																	<>
+																		{roleData?.roleName}{' '}
+																		{item.isIndividualPermission && (
+																			<sup>
+																				<StarIcon />
+																			</sup>
+																		)}
+																	</>
+																}
+																component='h2'
+															/>
 														</Box>
 													</ListItem>
 													<ListItem className='user-col4'>
-														<Tooltip
-															arrow
-															title={roleData.roleId === Enums.USER_ROLE_ID ? t('disabledRemovePermission') : ''}
-														>
-															<OKRButton
-																handleClick={(e) => handleDeleteUser(e, index)}
-																icon={<CrossIcon />}
-																disabled={roleData.roleId === Enums.USER_ROLE_ID}
-																className={'btn-cross'}
-															/>
-														</Tooltip>
+														{checkPermission(getPermissionResult?.employeePermissions, editExistingRole) ? (
+															<Tooltip
+																arrow
+																title={roleData.roleId === USER_ROLE_ID ? t('disabledRemovePermission') : ''}
+															>
+																<OKRButton
+																	handleClick={(e) => handleDeleteUser(e, index)}
+																	icon={<CrossIcon />}
+																	disabled={roleData.roleId === USER_ROLE_ID}
+																	className={'btn-cross'}
+																/>
+															</Tooltip>
+														) : (
+															<></>
+														)}
 													</ListItem>
 												</List>
 											</Box>

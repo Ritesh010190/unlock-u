@@ -10,16 +10,15 @@ import { MsalProvider } from '@azure/msal-react';
 import { msalConfig } from './config/azureAuthConfig';
 import { GAinitialize, GApageView } from './config/utils';
 import './styles/base.scss';
-import ReactGA from 'react-ga';
 /**
  * Initialize a PublicClientApplication instance which is provided to the MsalProvider component
  * We recommend initializing this outside of your root component to ensure it is not re-initialized on re-renders
  */
 
 const msalInstance = new PublicClientApplication(msalConfig);
+GAinitialize(process.env.REACT_APP_GOOGLE_ANALYTICS);
 const App = (props) => {
 	useEffect(() => {
-		GAinitialize(process.env.REACT_APP_GOOGLE_ANALYTICS);
 		GApageView(window.location.pathname + window.location.search);
 	}, []);
 	const theme = createMuiTheme({

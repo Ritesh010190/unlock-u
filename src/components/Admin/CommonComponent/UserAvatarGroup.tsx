@@ -26,10 +26,19 @@ interface UserAvatarGroupProps {
 	subTitle?: any;
 	helpText?: any;
 	isOnHoverVisible?: Boolean;
+	isDisabled?: boolean;
 }
 
 export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
-	const { handleAddUserClick, max, subTitle, helpText, assignedUserDetails, isOnHoverVisible = true } = props;
+	const {
+		handleAddUserClick,
+		max,
+		subTitle,
+		helpText,
+		assignedUserDetails,
+		isOnHoverVisible = true,
+		isDisabled,
+	} = props;
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
 	const handleOpen = (event: any) => {
@@ -85,7 +94,7 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 						/>
 					)}
 				</Box>
-				<OKRButton className='add-btn2' icon={<AddIconSvg />} color='primary' handleClick={handleAddUserClick} />
+				<OKRButton className='add-btn2' icon={<AddIconSvg />} handleClick={handleAddUserClick} disabled={isDisabled} />
 				<Typography variant='subtitle1'>
 					<em>{subTitle || t('assigneUser')}</em>
 				</Typography>

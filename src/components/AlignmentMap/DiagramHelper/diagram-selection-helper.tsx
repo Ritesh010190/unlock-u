@@ -3,7 +3,7 @@ import { Enums } from '../../../config/enums';
 import { abbreviateNumber } from '../../../config/utils';
 import TermsOfUse from '../../TermsOfUse';
 import { DiagramHelperUtil, MapTypes } from './diagram-helper-util';
-import { DiagramJsonHelper } from './diagram-json-helper';
+import { DiagramJsonHelper, TemplateType } from './diagram-json-helper';
 let nodeSelectedStyle = {
 	strokeColor: 'rgba(57,158,247,255)',
 	fill: 'white',
@@ -224,7 +224,7 @@ export class DiagramSelectionHelper {
 		}
 	}
 	IsOkrNode(node: any) {
-		if (node && node.id && node.id.indexOf('_okrItem') >= 0) {
+		if (node && node.id && (node.data.templateType === TemplateType.Okr || node.id.indexOf('_okrItem') >= 0)) {
 			return true;
 		}
 		return false;
@@ -1053,11 +1053,10 @@ export class DiagramSelectionHelper {
 
 	//#region - Dynamic Kr Toggling
 	ShowDynamicKrResults(actualObject: any, diagramIns: any, diagramOkrHelper: any) {
-		let parentNode = this.GetNode(actualObject.id.substring(0, actualObject.id.indexOf('_')), diagramIns);
-		if (parentNode !== this.dynamicKrInfo.parentNode) {
+		let parentNode = actualObject; //this.GetNode(actualObject.id.substring(0, actualObject.id.indexOf('_')), diagramIns);
+		if (parentNode && parentNode !== this.dynamicKrInfo.parentNode) {
 			this.ClearDynamicKrResults(false);
 			this.dynamicKrInfo.parentNode = parentNode;
-
 			this.dynamicKrInfo.krNodes = diagramOkrHelper.CreateKrResultItems(parentNode, diagramIns);
 			this.dynamicKrInfo.firstRowHeight = this.diagramOkrHelper.firstRowHeight;
 			this.dynamicKrInfo.parentHeight = parentNode.height;
@@ -1067,8 +1066,17 @@ export class DiagramSelectionHelper {
 			krFullHeight += 89;
 			parentNode.height += krFullHeight;
 			diagramOkrHelper.UpdatePorts(parentNode);
-			DiagramHelperUtil.RefreshUI(parentNode);
+			this.SetAsRelaxedCard(parentNode, true);
+			DiagramHelperUtil.RefreshDiagram(diagramIns);
 			this.diagramLayoutHelper.DoCustomOkrLayout(diagramIns, diagramOkrHelper, true);
+		}
+	}
+	SetAsRelaxedCard(node: any, value: boolean) {
+		if (node && node.reactProps) {
+			let prop = node.reactProps['setAsRelaxedCard'];
+			if (prop && prop[0]) {
+				prop[0](value);
+			}
 		}
 	}
 	ClearDynamicKrResults(isLayout: boolean = true) {
@@ -1078,12 +1086,13 @@ export class DiagramSelectionHelper {
 			parentNode.offsetY = this.dynamicKrInfo.parentOffsetY;
 			let dynamicKrNodes = this.dynamicKrInfo.krNodes;
 			if (dynamicKrNodes && dynamicKrNodes.length > 0) {
-				parentNode.reactProps['setKrData'] = null;
+				//parentNode.reactProps['setKrData'] = null;
 				for (let i = 0; i < dynamicKrNodes.length; i++) {
 					this.diagramIns.remove(dynamicKrNodes[i]);
 				}
 			}
 			this.diagramOkrHelper.UpdatePorts(parentNode);
+			this.SetAsRelaxedCard(parentNode, false);
 			DiagramHelperUtil.RefreshUI(parentNode);
 			if (isLayout) {
 				this.diagramLayoutHelper.DoCustomOkrLayout(this.diagramIns, this.diagramOkrHelper, true);

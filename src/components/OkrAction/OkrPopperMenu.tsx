@@ -22,7 +22,7 @@ import {
 import { OKRButton } from '../Common/OKRButton';
 import { Enums } from '../../config/enums';
 import Feedback from '../Feedback';
-import { getCurrentUserDetails, getFullName, getUserDetails } from '../../config/utils';
+import { getCurrentUserDetails, getFullName, getTeamFilterQueryString, getUserDetails } from '../../config/utils';
 import {
 	AskFeedbackIcon,
 	GiveFeedbackIcon,
@@ -65,9 +65,12 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 		openSettingsDrawer,
 		tabValue,
 		getPermissionResult,
+		teamOkrFilterData,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const currentCycleId = getLocalStorageItem('currentCycleId') || 0;
+	const year = getLocalStorageItem('currentYear') || null;
+	const selectedYear = getLocalStorageItem('year') || year;
 	const [openMenu, setOpenMenu] = useState<boolean>(false);
 	const [feedback, setFeedback] = useState<any>({ type: 0, open: false });
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
@@ -443,7 +446,16 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 			krDetails.GoalTypeId = contributorDetail.goalTypeId ? contributorDetail.goalTypeId : 2;
 			const response = await props.becomeContributor(krDetails);
 			if (response && response.data && response.data.status === Enums.STATUS_SUCCESS) {
-				// setSnackbarProps({ show: true, message: t('addedAsContributor'), variant: 'success' });
+				props.fetchOkr();
+				if (props.tabValue === 0) {
+					props.getAlignmentData();
+				} else if (props.tabValue === 1) {
+					const teamFilter = getTeamFilterQueryString(teamOkrFilterData);
+					const data = `empId=${
+						userDetail && userDetail.employeeId
+					}&cycle=${currentCycleId}&year=${selectedYear}${teamFilter}`;
+					props.fetchTeamsAlignmentMap(data);
+				}
 				setLoader(false);
 				setOpenAddContributorDrawer(false);
 				setObjectiveKRDetails({ krDetails: null, okrDetails: null });
@@ -478,14 +490,18 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 	return (
 		<Fragment key={props.key}>
 			{alignmentMap && okr.isMyOkr && okr.employeeId && userDetail.employeeId === okr.employeeId ? (
-				<Badge
-					variant='dot'
-					className='chat-bubble'
-					color='secondary'
-					invisible={(goalType === 'okr' && !okr?.isUnreadFeedback) || (goalType === 'kr' && !kr?.isUnreadFeedback)}
-				>
+				checkPermission(getPermissionResult?.employeePermissions, feedbackModule) ? (
+					<Badge
+						variant='dot'
+						className='chat-bubble'
+						color='secondary'
+						invisible={(goalType === 'okr' && !okr?.isUnreadFeedback) || (goalType === 'kr' && !kr?.isUnreadFeedback)}
+					>
+						<OKRButton className='kebab-icon' icon={<KebabIcon />} handleClick={handleToggle} />
+					</Badge>
+				) : (
 					<OKRButton className='kebab-icon' icon={<KebabIcon />} handleClick={handleToggle} />
-				</Badge>
+				)
 			) : currentUser && userDetail.employeeId !== currentUser.employeeId ? (
 				checkPermission(getPermissionResult.employeePermissions, feedbackModule) ||
 				checkPermission(getPermissionResult.employeePermissions, OneToOneModule) ? (

@@ -43,7 +43,7 @@ import {
 } from '../../../../config/svg/MyGoalSvg';
 import AlertDialog from '../../../Common/Dialog';
 import { OKRCKEditor } from '../../../Common/OKRCKEditor';
-import { AddIconSvg, AspirationalIcon, DashIcon, OperationalIcon, EditIcon } from '../../../../config/svg/CommonSvg';
+import { AddIconSvg, AspirationalIcon, DashIcon, CommittedIcon, EditIcon } from '../../../../config/svg/CommonSvg';
 import { NumberFormatComponent } from '../../../Common/NumberFormat';
 import { CallOutTooltip } from '../../../OkrAction/CallOutTooltip';
 import { AssignContributors } from '../../../Common/assignment/AssignContributors';
@@ -349,7 +349,6 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		} catch (e) {
 			console.error(e);
 		}
-		//console.log('data', data);
 	};
 
 	const handleClose = () => {
@@ -740,7 +739,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 							{krNatureData && krNatureData.name && (
 								<Box className='okr-nature-type-tag'>
 									<Box className='kr-nature-type'>
-										{krNatureData.okrNatureId === 1 ? <AspirationalIcon /> : <OperationalIcon />}
+										{krNatureData.okrNatureId === 1 ? <AspirationalIcon /> : <CommittedIcon />}
 										<Typography>{krNatureData.name}</Typography>
 									</Box>
 								</Box>

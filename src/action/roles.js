@@ -15,6 +15,13 @@ import {
 	getRoleByIdAPI,
 	updateRoleNameAPI,
 	updatePermissionAPI,
+	deleteRoleAPI,
+	cloneRoleAPI,
+	getRolesListAPI,
+	assignRoleAPI,
+	getEmployeePermissionByIdAPI,
+	employeePermissionsAPI,
+	getRolePermissionByRoleIdAPI,
 } from '../services/RolesService';
 import { showLoader } from './common';
 
@@ -186,6 +193,31 @@ export const getRoles = (data) => {
 			});
 	};
 };
+
+/** action for add role and permission */
+const getRolesListPending = () => ({
+	type: actionTypes.FETCH_ROLES_LIST_PENDING,
+});
+const getRolesListCompleted = (payload) => ({
+	type: actionTypes.FETCH_ROLES_LIST_SUCCESS,
+	payload,
+});
+const getRolesListFailed = (error) => ({
+	type: actionTypes.FETCH_ROLES_LIST_FAILED,
+	error,
+});
+export const getActiveRoles = (data) => {
+	return (dispatch) => {
+		dispatch(getRolesListPending());
+		return getRolesListAPI(data)
+			.then((response) => {
+				dispatch(getRolesListCompleted(response.data));
+			})
+			.catch((error) => {
+				dispatch(getRolesListFailed(error));
+			});
+	};
+};
 export const getRolesAndPermission = (data) => {
 	return () => {
 		return getRolesAndPermissionAPI(data);
@@ -198,8 +230,13 @@ export const getRoleListing = (data) => {
 	};
 };
 
-/** Get permissions */
+export const deleteRole = (data) => {
+	return () => {
+		return deleteRoleAPI(data);
+	};
+};
 
+/** Get permissions */
 const getPermissionsPending = () => ({
 	type: actionTypes.GET_PERMISSIONS_PENDING,
 });
@@ -311,6 +348,7 @@ export const resetRoleStatus = (data) => ({
 export const updateRole = (data) => {
 	return (dispatch) => {
 		dispatch(updateRolePending());
+		dispatch(updatedRolesList());
 		return updateRoleAPI(data)
 			.then((response) => {
 				if (response.data.status === 200) {
@@ -342,6 +380,7 @@ const updateRoleNameFailed = (error) => ({
 export const updateRoleName = (data) => {
 	return (dispatch) => {
 		dispatch(updateRoleNamePending());
+		dispatch(updatedRolesList());
 		return updateRoleNameAPI(data)
 			.then((response) => {
 				if (response.data.status === 200) {
@@ -359,5 +398,98 @@ export const updateRoleName = (data) => {
 export const updatePermission = (data) => {
 	return () => {
 		return updatePermissionAPI(data);
+	};
+};
+
+export const updatedRolesList = () => ({
+	type: actionTypes.UPDATE_ROLES_LIST,
+});
+/**
+ * Clone role
+ */
+export const cloneRole = (data) => {
+	return () => {
+		return cloneRoleAPI(data);
+	};
+};
+
+/**
+ * Assign Role
+ */
+
+export const assignRole = (data) => {
+	return () => {
+		return assignRoleAPI(data);
+	};
+};
+
+// get employeePermission
+
+const getEmployeePermissionByIdPending = () => ({
+	type: actionTypes.GET_USER_PERMISSION_PENDING,
+});
+const getEmployeePermissionByIdCompleted = (payload) => ({
+	type: actionTypes.GET_USER_PERMISSION_SUCCESS,
+	payload,
+});
+const getEmployeePermissionByIdFailed = (error) => ({
+	type: actionTypes.GET_USER_PERMISSION_FAILED,
+	error,
+});
+
+export const getEmployeePermissionsById = (data) => {
+	return (dispatch) => {
+		dispatch(getEmployeePermissionByIdPending());
+		return getEmployeePermissionByIdAPI(data)
+			.then((response) => {
+				if (response.data.status === 200) {
+					dispatch(getEmployeePermissionByIdCompleted(response.data));
+				} else {
+					dispatch(getEmployeePermissionByIdFailed(response.data));
+				}
+			})
+			.catch((error) => {
+				dispatch(getEmployeePermissionByIdFailed(error));
+			});
+	};
+};
+
+/** Save user permissions */
+
+export const saveEmployeePermissions = (data) => {
+	return () => {
+		return employeePermissionsAPI(data);
+	};
+};
+
+/**
+ * get role permission by Role Id
+ */
+const getRolePermissionByRoleIdPending = () => ({
+	type: actionTypes.GET_ROLES_BY_ROLE_ID_PENDING,
+});
+const getRolePermissionByRoleIdCompleted = (payload) => ({
+	type: actionTypes.GET_ROLES_BY_ROLE_ID_SUCCESS,
+	payload,
+});
+const getRolePermissionByRoleIdFailed = (error) => ({
+	type: actionTypes.GET_ROLES_BY_ROLE_ID_FAILED,
+	error,
+});
+
+export const getRolePermissionByRoleId = (data) => {
+	return (dispatch) => {
+		dispatch(getEmployeePermissionByIdPending());
+		return getRolePermissionByRoleIdAPI(data)
+			.then((response) => {
+				if (response.data.status === 200) {
+					dispatch(getEmployeePermissionByIdCompleted(response.data));
+				} else {
+					dispatch(getEmployeePermissionByIdFailed(response.data));
+				}
+			})
+			.catch((error) => {
+				dispatch(getEmployeePermissionByIdFailed(error));
+			});
 	};
 };

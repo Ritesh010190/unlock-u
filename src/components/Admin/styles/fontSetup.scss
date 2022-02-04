@@ -28,6 +28,12 @@ body.admin-body-class {
 		line-height: $lineHeight2;
 		padding: 0;
 	}
+	.MuiTypography-h5 {
+		font-size: $fontSize4;
+		font-weight: $fontMedium;
+		line-height: $lineHeight3;
+		padding: 0;
+	}
 	.MuiTypography-h6 {
 		color: $secondaryColor1;
 		font-size: $fontSize5;
@@ -66,7 +72,7 @@ body.admin-body-class {
 		color: $secondaryColor1;
 		font-size: $fontSize6;
 		line-height: $lineHeight6;
-		font-weight: normal;
+		font-weight: $fontBold;
 		text-transform: none;
 		padding: 0;
 	}
@@ -76,7 +82,6 @@ body.admin-body-class {
 	.extra-bold-font {
 		font-weight: $fontExtraBold;
 	}
-	.admin-user-tab,
 	.admin-org-tab,
 	.okr-drawer-area {
 		.MuiTypography-root,
@@ -96,7 +101,7 @@ body.admin-body-class {
 			font-size: $fontSize4;
 			line-height: $lineHeight5;
 			padding: 0;
-			font-weight: normal;
+			font-weight: $fontRegular;
 		}
 	}
 }

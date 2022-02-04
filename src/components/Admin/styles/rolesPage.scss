@@ -1,12 +1,4 @@
 @import '../styles/globalVariable.scss';
-.admin-tabpanel-inner {
-	.admin-tabpanel-head {
-		padding: 0 0 1.5em;
-		.MuiTypography-h2 {
-			font-weight: $fontExtraBold;
-		}
-	}
-}
 .roles-listing {
 	box-shadow: none;
 	background: none;
@@ -71,6 +63,11 @@
 						cursor: default;
 						&:hover {
 							box-shadow: none;
+						}
+						.MuiTypography-overline {
+							position: absolute;
+							right: 78px;
+							bottom: 0px;
 						}
 					}
 				}
@@ -181,7 +178,7 @@
 		border-left: 0px;
 		@include flex;
 		justify-content: center;
-		align-items: center;
+		@include align-items(center);
 		background: $whiteColor;
 		.MuiTypography-body1 {
 			font-weight: $fontMedium;
@@ -212,7 +209,7 @@
 			background: rgba(226, 238, 255, 0.4);
 			opacity: 0;
 			@include flex;
-			align-items: center;
+			@include align-items(center);
 			justify-content: center;
 			@include border-radius(6px 0px 0px 6px);
 			svg {
@@ -231,7 +228,7 @@
 		margin-bottom: 0.9375em;
 		.role-head-right {
 			@include flex;
-			align-items: center;
+			@include align-items(center);
 			padding-left: 0.625em;
 			opacity: 0;
 			@include transition(0.3s);
@@ -255,7 +252,7 @@
 					max-width: 14px;
 					max-height: 14px;
 					path {
-						stroke: $primaryColor1;
+						fill: $primaryColor1;
 					}
 				}
 			}
@@ -266,7 +263,7 @@
 
 		.role-title {
 			@include flex;
-			align-items: center;
+			@include align-items(center);
 			.MuiTypography-h3 {
 				&:hover {
 					.MuiFormControl-root.role-title-text-field {
@@ -280,7 +277,7 @@
 	.role-content {
 		@include flex;
 		justify-content: space-between;
-		align-items: center;
+		@include align-items(center);
 		.role-status {
 			.MuiTypography-subtitle2 {
 				padding: 0 0.4375em;
@@ -293,6 +290,18 @@
 				&.inactive {
 					background: $otherColor14;
 					color: $primaryColor2Light5;
+				}
+			}
+		}
+		.user-role-info {
+			@include flex;
+			@include align-items(center);
+			.user-quick-search {
+				margin-left: 5px;
+				.MuiButton-root {
+					.MuiTouchRipple-root {
+						display: none;
+					}
 				}
 			}
 		}
@@ -414,6 +423,11 @@
 		}
 	}
 }
+
+.opacity1 {
+	opacity: 1 !important;
+}
+
 .MuiFormControl-root.role-title-text-field {
 	position: absolute;
 	top: 14px;
@@ -456,4 +470,8 @@
 			}
 		}
 	}
+}
+
+body .MuiCheckbox-colorSecondary.Mui-disabled {
+	opacity: 0.5;
 }

@@ -1,6 +1,6 @@
 import * as React from 'react';
-import { Box, Typography, FormControl, Tabs, Tab, List, ListItem, Avatar } from '@material-ui/core';
-import { CrossIcon, SortingIcon } from '../svg/CommonSvgIcon';
+import { Box, Typography, FormControl, Tabs, Tab, List, ListItem, Avatar, Tooltip } from '@material-ui/core';
+import { CrossIcon, SortingIcon } from './../svg/CommonSvgIcon';
 import { OKRButton } from '../../Common/OKRButton';
 import { NoRecord } from '../CommonComponent/NoRecord';
 import '../styles/userListing.scss';
@@ -39,10 +39,15 @@ const AddUserDrawer: React.FC<any> = (props) => {
 						<MultiSelect
 							key={'employeeSelect'}
 							{...props}
-							employeeList={employeeList}
-							userList={userList}
-							onSelectEmployee={onSelectEmployee}
+							isMulti={true}
+							selectedOptions={employeeList}
+							optionsList={userList}
+							onSelectOption={onSelectEmployee}
 							customFilter={customFilter}
+							placeHolder={t('selectFromList')}
+							noOptionsMessage={t('userNotFound')}
+							showNoOptions={true}
+							performSearch={() => {}}
 						/>
 					</FormControl>
 					<Box className='action-btn'>
@@ -100,24 +105,32 @@ const AddUserDrawer: React.FC<any> = (props) => {
 									<Box className='users-list-row' key={`selectedUser${item.employeeId}`}>
 										<List component='ul' disablePadding>
 											<ListItem className='user-col1'>
-												<Avatar
-													className='avatar-default'
-													key={`user-icon-${item.employeeId}`}
-													src={item.imagePath || ''}
-												>
-													{getUserName({
-														firstName: item.firstName || '',
-														lastName: item.lastName || '',
-														fullName: item.label || '',
-													})}
-												</Avatar>
-												<Box className='user-info'>
-													<Typography variant='h4'>{item?.label}</Typography>
-													<Typography variant='subtitle2'>{item.designation}</Typography>
+												<Box className='user-detail'>
+													<Avatar
+														className='avatar-default'
+														key={`user-icon-${item.employeeId}`}
+														src={item.imagePath || ''}
+													>
+														{getUserName({
+															firstName: item.firstName || '',
+															lastName: item.lastName || '',
+															fullName: item.label || '',
+														})}
+													</Avatar>
+													<Box className='user-info'>
+														<Typography variant='h4'>{item?.label}</Typography>
+														<Typography variant='subtitle2'>{item.designation}</Typography>
+													</Box>
 												</Box>
 											</ListItem>
 											<ListItem className='user-col2'>
-												<Typography variant='h4'>{item?.emailId}</Typography>
+												{item?.emailId && item?.emailId.length > 35 ? (
+													<Tooltip arrow title={item?.emailId} aria-label='Email'>
+														<Typography variant='h4'>{item?.emailId.substring(0, 35)}...</Typography>
+													</Tooltip>
+												) : (
+													<Typography variant='h4'>{item?.emailId}</Typography>
+												)}
 												<OKRButton
 													icon={<CrossIcon />}
 													className={'btn-cross'}

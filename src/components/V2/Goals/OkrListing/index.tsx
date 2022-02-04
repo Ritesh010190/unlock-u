@@ -143,7 +143,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	const [feedback, setFeedback] = useState<any>({ type: 0, open: false });
 	const [isTabChanged, setIsTabChanged] = useState<boolean>(false);
 
-	const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
+	const userDetail: any = getUserDetails();
 	const currentYear: any = getLocalStorageItem('year') || null;
 	const [tabValue, setTabValue] = useState<Number>(0);
 	const [openTeamDetails, setOpenTeamDetails] = useState<any>(null);
@@ -802,7 +802,6 @@ export const OkrListing: React.FC<any> = (props) => {
 		okr?: any
 	) => {
 		const selectedYear = getLocalStorageItem('year') || year;
-		const cycleId = getLocalStorageItem('cycleId') || currentCycleId;
 		setShowEditLoader({ status: 'pending', id: goalKeyId });
 		const data = { goalKeyId: goalKeyId, currentValue: value, year: selectedYear };
 		const resp = await props.updateKrProgressValue(data);
@@ -892,7 +891,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			props.filterMyOkr(updatedList);
 			setShowEditLoader({ status: '', id: 0 });
 
-			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
+			const data = `empId=${userDetail.employeeId}&cycle=${currentCycleId}&year=${selectedYear}`;
 			props.getDashboardProgress(data, true);
 			props.getDeltaScore(data, false);
 		} else {
@@ -1722,6 +1721,14 @@ export const OkrListing: React.FC<any> = (props) => {
 		});
 	};
 
+	const fetchDashboardProgress = () => {
+		const selectedYear = getLocalStorageItem('year') || year;
+		if (userDetail.employeeId && currentCycleId && selectedYear) {
+			const data = `empId=${userDetail.employeeId}&cycle=${currentCycleId}&year=${selectedYear}`;
+			props.getDashboardProgress(data);
+		}
+	};
+
 	/** Delete objective and kr api call */
 	const handleCloseObjectiveModal = async (event: any, type: Number) => {
 		const userDetail: any = getUserDetails();
@@ -1763,7 +1770,6 @@ export const OkrListing: React.FC<any> = (props) => {
 								okrObj[res.data.entity.goalObjectiveId].krData[kr.goalKeyId] = kr;
 							});
 
-							// console.log('___final__', okrObj);
 							// update new score in existing data and rerender
 							let updatedOkr = myGoalList.map((okr: any) => {
 								if (okrObj[okr.goalObjectiveId]) {
@@ -1806,7 +1812,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				const data = `employeeId=${employeeId}&goalObjectiveId=${id}&goalType=${dataProps.type}`;
 				const response = await props.deleteObjective(data);
 				if (response.data.status === 200) {
-					// fetchOkr();
+					fetchDashboardProgress();
 					let updatedOkr = myGoalList.filter((okr: any) => okr.goalObjectiveId !== id);
 					setMyGoalList(updatedOkr);
 					showApiMsgs(response?.data?.messageList?.Result, 'success');
@@ -1872,7 +1878,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	const sendUnlockRequest = () => {
 		setModalProps({
 			open: true,
-			message: isUnLockRequested ? t('request4AlreadyRaised') : t('request4Editing'),
+			message: isUnLockRequested ? t('request4AlreadyRaised') : t('request4Editing', { emailID: userDetail.emailId }),
 			unlockRequest: true,
 			module: 'myGoal',
 		});

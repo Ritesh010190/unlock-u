@@ -7,6 +7,7 @@
 @import '../styles/button.scss';
 @import '../styles/popperMenu.scss';
 @import '../styles/header.scss';
+@import '../styles/tabsHeader.scss';
 @import '../styles/drawer.scss';
 @import '../styles/editor.scss';
 @import '../styles/overwrite.scss';
@@ -18,7 +19,8 @@
 	position: relative;
 	z-index: 1;
 	.page-content-wrapper {
-		.admin-role-tab {
+		.admin-role-tab,
+		.admin-user-tab {
 			padding: 0 60px; /* Temproraly added this css on admin-role-tab later it will move globally on page-content wrapper */
 		}
 	}
@@ -30,6 +32,9 @@ body.admin-body-class {
 	font-weight: $fontRegular;
 	line-height: $lineHeight2;
 	background: $secondaryColor2;
+	.MuiListItemIcon-root {
+		min-width: auto;
+	}
 	.MuiListItemText-root {
 		margin: 0px;
 	}
@@ -50,6 +55,15 @@ body.admin-body-class {
 			text-align: center;
 			margin-top: -0.01em;
 			text-transform: uppercase;
+		}
+		&.chip-star {
+			position: relative;
+			padding-right: 14px;
+			sup {
+				position: absolute;
+				right: 7px;
+				top: 0;
+			}
 		}
 	}
 	.MuiBackdrop-root {
@@ -204,8 +218,8 @@ body.admin-body-class {
 		background: $otherColor13;
 		@include animation(slideUp 0.8s);
 		.MuiTypography-h6 {
-			@include flex;
-			align-items: center;
+			@include inline-flex;
+			@include align-items(center);
 			color: $otherColor11;
 			text-transform: initial;
 			line-height: 14px;
@@ -214,24 +228,237 @@ body.admin-body-class {
 			}
 		}
 	}
-	/**tooltip css**/
-	.MuiTooltip-tooltip {
-		background: $primaryColor2;
-		font-family: $adminFontFamily;
-	}
-	.MuiTooltip-arrow {
-		color: $primaryColor2;
-	}
-	.MuiTooltip-popperArrow[x-placement*='top'] {
-		.MuiTooltip-arrow {
-			bottom: 1px !important;
-			left: 50% !important;
-			margin-left: -6px;
+
+	.no-records-area {
+		@include flex;
+		justify-content: center;
+		padding: 100px 60px;
+		min-height: calc(100vh - 165px);
+		background-image: url(../images/blank-screen-bg2.svg), url(../images/blank-screen-bg.svg);
+		background-position: left bottom, center bottom;
+		background-repeat: no-repeat, no-repeat;
+		.no-record-message {
+			@include flex;
+			flex-direction: column;
+			@include align-items(center);
+			.MuiTypography-h2 {
+				padding-bottom: 0.25em;
+			}
+			.get-started-card {
+				padding: 1em 1em 0.875em;
+				margin-top: 2.25em;
+				max-width: 450px;
+				@include flex;
+				@include align-items(center);
+				background: $whiteColor;
+				border: 1.4px solid $otherColor7;
+				@include border-radius(6px);
+				.add-user-img {
+					margin: 0 14px -22px -50px;
+				}
+				.MuiTypography-h4 {
+					padding-bottom: 0.375em;
+					color: $primaryColor2Light6;
+				}
+				.MuiLink-root {
+					@include flex;
+					@include align-items(center);
+					text-transform: uppercase;
+					color: $primaryColor1;
+					font-size: $fontSize5;
+					font-weight: $fontBold;
+					text-decoration: none;
+					svg {
+						margin-right: 0.25em;
+					}
+				}
+			}
+			.or-separator {
+				margin: 1.875em 0;
+				padding: 0 50px;
+				position: relative;
+				opacity: 0.5;
+				&:before,
+				&:after {
+					content: '';
+					position: absolute;
+					top: 10px;
+					width: 40px;
+					height: 2px;
+					background: $secondaryColor1;
+				}
+				&:before {
+					left: 0;
+				}
+				&:after {
+					right: 0;
+				}
+			}
 		}
 	}
-	.MuiTooltip-popperArrow[x-placement*='bottom'] {
+
+	/**default dialog box css start here**/
+	.default-dialog {
+		z-index: 9991 !important;
+		.MuiDialog-paper {
+			@include box-shadow(0px 0px 50px $primaryColor2Light2);
+			@include border-radius(6px);
+			padding: 1.5em 1.25em 1.25em;
+			min-width: 432px;
+			max-width: 432px;
+			.MuiDialogContent-root {
+				padding: 0;
+				text-align: left;
+				max-width: 75%;
+				@include animation(fade-in 1.8s);
+				svg {
+					margin-bottom: 0.625em;
+				}
+				p {
+					padding-bottom: 2em;
+					margin: 0;
+				}
+			}
+		}
+		/** dialog box css start here**/
+		&.delete-dialog-box {
+			.MuiDialog-paper {
+				@include custom-scrollbar;
+				.MuiDialogContent-root {
+					max-width: 100%;
+					overflow-y: initial;
+					.delete-dialog-inner {
+						padding-bottom: 2.5em;
+						p {
+							margin: 0px;
+							padding-bottom: 0;
+							strong {
+								font-weight: $fontBold;
+							}
+						}
+						.delete-confirm-text {
+							padding-bottom: 2.5em;
+							padding-right: 0.625em;
+						}
+						.delete-confirm-text-field {
+							.MuiTextField-root {
+								width: 100%;
+								margin-top: 0.75em;
+								.MuiInputBase-root {
+									padding-left: 10px;
+									padding-right: 10px;
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	/**tooltip css**/
+	.MuiTooltip-popper {
+		.MuiTooltip-tooltip {
+			background: $primaryColor2;
+			font-family: $adminFontFamily;
+			@include box-shadow(0px 5px 10px $primaryColor2Light7);
+			margin: 10px 0;
+		}
 		.MuiTooltip-arrow {
-			margin-top: -0.68em;
+			color: $primaryColor2;
+		}
+		&.MuiTooltip-popperArrow[x-placement*='top'] {
+			.MuiTooltip-arrow {
+				bottom: 1px !important;
+				left: 50% !important;
+				margin-left: -6px;
+			}
+		}
+		&.MuiTooltip-popperArrow[x-placement*='bottom'] {
+			.MuiTooltip-arrow {
+				margin-top: -0.68em;
+			}
+		}
+		.MuiTypography-root {
+			color: $whiteColor;
+			font-size: $fontSize5;
+			font-weight: $fontMedium;
+			line-height: 14px;
+			font-family: $adminFontFamily;
+		}
+		&.tooltip-layout-with-icon {
+			.MuiTooltip-tooltip {
+				max-width: 191px;
+				margin: 13px 0 0 0;
+			}
+			.tooltip-text {
+				@include flex;
+				@include align-items(flex-start);
+				svg {
+					height: 14px;
+					margin-right: 10px;
+				}
+			}
+			&.MuiTooltip-popperArrow[x-placement*='top'] {
+				.MuiTooltip-arrow {
+					left: 42px !important;
+				}
+			}
+
+			&.MuiTooltip-popperArrow[x-placement*='bottom'] {
+				.MuiTooltip-arrow {
+					left: 38px !important;
+				}
+			}
+		}
+		&.tooltip-admin-layout1 {
+			max-width: 123px;
+			min-width: 123px;
+			.MuiTooltip-arrow {
+				left: 42px !important;
+			}
+		}
+		&.tooltip-admin-layout2 {
+			max-width: 156px;
+			min-width: 156px;
+			//margin-left: 36px;
+			.MuiTooltip-tooltip {
+				margin: 6px 0;
+				max-width: 100%;
+			}
+			// .MuiTooltip-arrow {
+			// 	left: 49px !important;
+			// }
+			// &.MuiTooltip-popperArrow[x-placement*='top'] {
+			// 	.MuiTooltip-arrow {
+			// 		left: 60px !important;
+			// 	}
+			// }
+		}
+		&.tooltip-admin-layout3 {
+			max-width: 200px;
+			min-width: 200px;
+			//margin-left: 78px;
+			.MuiTooltip-tooltip {
+				margin: 6px 0;
+				max-width: 100%;
+			}
+			// .MuiTooltip-arrow {
+			// 	left: 50px !important;
+			// }
+			// &.MuiTooltip-popperArrow[x-placement*='top'] {
+			// 	.MuiTooltip-arrow {
+			// 		left: 61px !important;
+			// 	}
+			// }
+		}
+		&.add-another-tooltip {
+			max-width: 190px;
+			min-width: 190px;
+			.MuiTooltip-tooltip {
+				margin: 0px 0 0px -46px;
+				max-width: 100%;
+			}
 		}
 	}
 }
@@ -240,14 +467,14 @@ body.admin-body-class {
 	display: flex;
 }
 
-.admin-user-tab {
-	.user-listing-head,
-	.navbar,
-	.wrapper-container {
-		padding-left: 60px !important;
-		padding-right: 60px !important;
-	}
-}
+// .admin-user-tab {
+// 	.user-listing-head,
+// 	.navbar,
+// 	.wrapper-container {
+// 		padding-left: 60px !important;
+// 		padding-right: 60px !important;
+// 	}
+// }
 .admin-org-tab {
 	.organization-wrapper {
 		.navbar {
@@ -258,5 +485,20 @@ body.admin-body-class {
 			padding-left: 20px !important;
 			padding-right: 20px !important;
 		}
+	}
+}
+
+/** user detail css start here**/
+.user-detail {
+	@include flex;
+	.user-avatar {
+		margin-right: 1.25em;
+	}
+}
+
+.search-not-found {
+	text-align: center;
+	object {
+		margin-bottom: 2em;
 	}
 }
