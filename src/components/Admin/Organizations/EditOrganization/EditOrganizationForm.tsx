@@ -189,6 +189,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 											<TextField
 												id='gracePeriod'
 												className=''
+												fullWidth
 												label={
 													<Fragment>
 														<TimerIcon />
@@ -214,6 +215,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 										<Box className='field-col2'>
 											<TextField
 												id='cadencsNotification'
+												fullWidth
 												className=''
 												label={
 													<Fragment>
