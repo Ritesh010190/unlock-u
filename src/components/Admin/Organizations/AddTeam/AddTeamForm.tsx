@@ -7,9 +7,10 @@ import { ManageUserDrawerForm } from '../../AddRolePermission/ManageUserDrawerFo
 import { UserAvatarGroup } from '../../CommonComponent/UserAvatarGroup';
 import { OKRButton } from '../../../Common/OKRButton';
 import { TextInlineEdit } from '../../CommonComponent/TextInlineEdit';
-import { CameraIcon, CrossIcon, EditIcon, NoOrgImgIcon } from '../../svg/CommonSvgIcon';
+import { CameraIcon } from '../../svg/CommonSvgIcon';
 import { ErrorIcon, LeaderIcon, TeamsIcon } from '../../svg/formElementIcons';
 import '../../styles/textInlineEdit.scss';
+import { QuickSearchPopover } from '../../CommonComponent/QuickSearchPopover';
 
 export const AddTeamForm: React.FC<any> = (props) => {
 	const {
@@ -25,6 +26,7 @@ export const AddTeamForm: React.FC<any> = (props) => {
 		searchEmployeeText,
 		assignedUser,
 		showImageEditor,
+		editForm,
 	} = props;
 	const { t } = useTranslation();
 	const [teamsOptions, setTeamsOptions] = useState<any>([]);
@@ -37,9 +39,11 @@ export const AddTeamForm: React.FC<any> = (props) => {
 		};
 	}
 	const handleDelete = () => {};
-	const handleClick = () => {
-		setInlineEdit(true);
-	};
+
+	useEffect(() => {
+		setInlineEdit(!editForm);
+	}, [editForm]);
+
 	useEffect(() => {
 		if (!listOrgResult || listOrgResult.length === 0) {
 			fetchOrganizationsList();
@@ -101,34 +105,28 @@ export const AddTeamForm: React.FC<any> = (props) => {
 										</div>
 									</div>
 									<Box className='team-info'>
-										<Box className='title-inline-field'>
-											{!inlineEdit && (
-												<Box className='title-field' id='title-field'>
-													<Typography variant='h4'>
-														Strategy Execution Management Inc Strategy Strategy Execution hz
-														<OKRButton
-															handleClick={(e) => handleClick()}
-															className='editIcon'
-															icon={<EditIcon />}
-															title={t('editTitleLabel')}
-															tooltipPlacement={'top'}
-														/>
-													</Typography>
-												</Box>
-											)}
-											{inlineEdit && (
-												<TextInlineEdit
-													id='team-name-inline'
-													{...props}
-													inlineEdit={inlineEdit}
-													setInlineEdit={setInlineEdit}
-													errorText={t('teamFieldValidationText')}
-												/>
-											)}
-										</Box>
-										<Box className='leader-detail'>
-											<OKRButton id='leader-btn' className='btn-link' icon={<LeaderIcon />} text={'Leader'} />
-										</Box>
+										<TextInlineEdit
+											{...props}
+											inlineEdit={inlineEdit}
+											setInlineEdit={setInlineEdit}
+											parentName={teamFormData.parentName}
+											leader={teamFormData.leader}
+											updateValue={(value: any) => {
+												setTeamFieldData('parentName', value);
+											}}
+											onSelectedUser={(user: any) => {
+												setTeamFieldData('leader', user);
+											}}
+											errorText={t('teamFieldValidationText')}
+										/>
+										<QuickSearchPopover
+											{...props}
+											parentName={teamFormData.parentName}
+											leader={teamFormData.leader}
+											onSelectedUser={(user: any) => {
+												setTeamFieldData('leader', user);
+											}}
+										/>
 									</Box>
 								</Box>
 							</Box>
@@ -138,32 +136,33 @@ export const AddTeamForm: React.FC<any> = (props) => {
 										<TeamsIcon />
 										{t('parentTeamLabel')}
 									</FormLabel>
-									{/* <MultiSelect
-									key={'teamId'}
-									id='team-id-dropdown'
-									selectedOptions={teamFormData.teamId}
-									optionsList={teamsOptions}
-									onSelectOption={(value: any) => {
-										setTeamFieldData('teamId', value);
-									}}
-									customFilter={(option: any, searchText: any) => {
-										if (searchText.length >= 3 && option.label.toLowerCase().includes(searchText.toLowerCase())) {
-											return true;
-										}
-									}}
-									placeHolder={t('assignTeam')}
-									isMulti={true}
-									noOptionsMessage={<NoSearchRecord />}
-									showNoOptions={emptyRecords.team === true}
-									fetchAsyncData={false}
-									isSingleSelection={true}
-									performSearch={(searchText: string) => {}}
-									closeMenuOnSelect={true}
-									labelTemplate={'teamAvatarLabel'}
-									selectClassName={'select-search-dropdown select-search-team-dropdown'}
-									selectClassNamePrefix={'react-select'}
-									error={(formError[userDataFields.teamId] && formError[userDataFields.teamId]) || ''}
-									helperText={
+									{
+										<MultiSelect
+											key={'teamId'}
+											id='team-id-dropdown'
+											selectedOptions={teamFormData.teamId}
+											optionsList={teamsOptions}
+											onSelectOption={(value: any) => {
+												setTeamFieldData('teamId', value);
+											}}
+											customFilter={(option: any, searchText: any) => {
+												if (option.label.toLowerCase().includes(searchText.toLowerCase())) {
+													return true;
+												}
+											}}
+											placeHolder={t('assignTeam')}
+											isMulti={true}
+											noOptionsMessage={<NoSearchRecord />}
+											showNoOptions={true}
+											fetchAsyncData={false}
+											isSingleSelection={true}
+											performSearch={(searchText: string) => {}}
+											closeMenuOnSelect={true}
+											labelTemplate={'teamAvatarLabel'}
+											selectClassName={'select-search-dropdown select-search-team-dropdown'}
+											selectClassNamePrefix={'react-select'}
+											//error={(formError[userDataFields.teamId] && formError[userDataFields.teamId]) || ''}
+											/*helperText={
 										formError[userDataFields.teamId] &&
 										formError[userDataFields.teamId] && (
 											<>
@@ -171,8 +170,9 @@ export const AddTeamForm: React.FC<any> = (props) => {
 												{(formError[userDataFields.teamId] && formError[userDataFields.teamId]) || ''}
 											</>
 										)
+									}*/
+										/>
 									}
-								/> */}
 									<Typography className='short-des-text'>{t('parentTeamShortText')}</Typography>
 								</Box>
 							</Box>

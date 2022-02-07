@@ -1,4 +1,4 @@
-import { Box, Tabs, Tab, Typography, FormLabel, Avatar, Chip, TextField } from '@material-ui/core';
+import { Box, Tabs, Tab, Typography, FormLabel, Avatar, Chip, TextField, InputAdornment } from '@material-ui/core';
 import React, { Fragment, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { MultiSelect } from '../../CommonComponent/MultiSelect';
@@ -8,8 +8,16 @@ import { UserAvatarGroup } from '../../CommonComponent/UserAvatarGroup';
 import { OKRButton } from '../../../Common/OKRButton';
 import { TextInlineEdit } from '../../CommonComponent/TextInlineEdit';
 import { CameraIcon, CrossIcon, EditIcon, NoOrgImgIcon } from '../../svg/CommonSvgIcon';
-import { CalendarIcon, CheckInReminderIcon, ErrorIcon, LeaderIcon, TeamsIcon } from '../../svg/formElementIcons';
+import {
+	CalendarIcon,
+	CheckInReminderIcon,
+	ErrorIcon,
+	LeaderIcon,
+	TeamsIcon,
+	TimerIcon,
+} from '../../svg/formElementIcons';
 import '../../styles/textInlineEdit.scss';
+import { DatePickerField } from '../../CommonComponent/DatePickerField';
 
 export const EditOrganizationForm: React.FC<any> = (props) => {
 	const {
@@ -17,8 +25,6 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 		handleTabChange,
 		listOrgResult,
 		fetchOrganizationsList,
-		teamFormData,
-		setTeamFormData,
 		handleDeleteUser,
 		searchUser,
 		handleAssignModal,
@@ -27,7 +33,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 		showImageEditor,
 	} = props;
 	const { t } = useTranslation();
-	const [teamsOptions, setTeamsOptions] = useState<any>([]);
+
 	const [inlineEdit, setInlineEdit] = React.useState(false);
 
 	function a11yProps(index: number) {
@@ -44,29 +50,14 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 		if (!listOrgResult || listOrgResult.length === 0) {
 			fetchOrganizationsList();
 		}
-		if (listOrgResult) {
-			if (listOrgResult.entityList && listOrgResult.entityList.length > 0) {
-				setTeamsOptions(
-					listOrgResult.entityList.map((orgData: any) => {
-						return {
-							...orgData,
-							label: orgData.organisationName,
-							value: orgData.organisationId,
-							imagePath: orgData.orgLogo,
-							secondaryText: orgData.organisationHead,
-							count: orgData.employeeCount,
-						};
-					})
-				);
-			}
-		}
 	}, [listOrgResult]);
-	const setTeamFieldData = (field: string, value: any) => {
-		setTeamFormData({ ...teamFormData, [field]: value });
-		//setFormError({ ...formError, [field]: '' });
-		//setFormEdited(true);
-	};
 
+	const options = [
+		{ value: 'chocolate', label: 'Chocolate' },
+		{ value: 'strawberry', label: 'Strawberry' },
+		{ value: 'vanilla', label: 'Vanilla' },
+	];
+	const [selectedOption, setSelectedOption] = useState(null);
 	return (
 		<Fragment>
 			<Tabs
@@ -148,23 +139,49 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 								<Box className='drawer-form-fields-group'>
 									<Box className='drawer-input-field drawer-input-field-col2'>
 										<Box className='field-col2'>
-											<TextField
-												id='timeFrame'
-												className=''
-												label={
-													<Fragment>
-														<CalendarIcon />
-														{t('timeFrameLabel')}
-													</Fragment>
-												}
-												placeholder={t('timeFramePlaceholdar')}
-												value={'0 Days'}
-												name='gracePeriod'
-												InputLabelProps={{
-													shrink: true,
+											<FormLabel>
+												<CalendarIcon />
+												{t('timeFrameLabel')}
+											</FormLabel>
+											<MultiSelect
+												key={'rolesIdDropdown'}
+												id='roles-id-dropdown'
+												//selectedOptions={getUserFieldData(userDataFields.roleId)}
+												optionsList={options}
+												onSelectOption={(value: any) => {
+													setSelectedOption(value);
 												}}
-												InputProps={{ 'aria-label': t('timeFramePlaceholdar'), disableUnderline: true }}
+												customFilter={(option: any, searchText: any) => {
+													if (option.label.toLowerCase().includes(searchText.toLowerCase())) {
+														return true;
+													}
+												}}
+												placeHolder={t('timeFramePlaceholdar')}
+												noOptionsMessage={<NoSearchRecord />}
+												//showNoOptions={emptyRecords.roleId === true}
+												fetchAsyncData={false}
+												isSingleSelection={false}
+												performSearch={() => {}}
+												closeMenuOnSelect={true}
+												labelTemplate={'onlyLabel'}
+												isMulti={false}
+												selectClassName={`dropdown-default-wrapper`}
+												selectClassNamePrefix={'dropdown-default'}
+												disableSearch={true}
+												// error={(formError[userDataFields.roleId] && formError[userDataFields.roleId]) || ''}
+												// helperText={
+												// 	formError[userDataFields.roleId] &&
+												// 	formError[userDataFields.roleId] && (
+												// 		<>
+												// 			<ErrorIcon />{' '}
+												// 			{(formError[userDataFields.roleId] && formError[userDataFields.roleId]) || ''}
+												// 		</>
+												// 	)
+												// }
 											/>
+										</Box>
+										<Box className='field-col2'>
+											<DatePickerField {...props} label={t('okrStartFrom')} />
 										</Box>
 									</Box>
 									<Box className='drawer-input-field drawer-input-field-col2'>
@@ -174,17 +191,19 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 												className=''
 												label={
 													<Fragment>
-														<CheckInReminderIcon />
+														<TimerIcon />
 														{t('gracePeriodLabel')}
 													</Fragment>
 												}
 												placeholder={t('gracePeriodPlaceholdar')}
-												value={'0 Days'}
+												value={'0'}
 												name='gracePeriod'
 												InputLabelProps={{
 													shrink: true,
 												}}
-												InputProps={{ 'aria-label': t('gracePeriodPlaceholdar'), disableUnderline: true }}
+												InputProps={{
+													endAdornment: <InputAdornment position='end'>Days</InputAdornment>,
+												}}
 											/>
 											<Typography className='short-des-text'>{t('gracePeriodShortText')}</Typography>
 										</Box>
@@ -203,12 +222,14 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 													</Fragment>
 												}
 												placeholder={t('cadencsNotificationPlaceholdar')}
-												value={'7 days'}
+												value={'7'}
 												name='cadencsNotification'
 												InputLabelProps={{
 													shrink: true,
 												}}
-												InputProps={{ 'aria-label': t('cadencsNotificationPlaceholdar'), disableUnderline: true }}
+												InputProps={{
+													endAdornment: <InputAdornment position='end'>Days</InputAdornment>,
+												}}
 											/>
 											<Typography className='short-des-text'>{t('cadencsNotificationShortText')}</Typography>
 										</Box>

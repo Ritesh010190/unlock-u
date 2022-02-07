@@ -1,61 +1,113 @@
-import React, { useState } from 'react';
-import { ClickAwayListener, TextField, Box } from '@material-ui/core';
+import React, { useEffect, useState } from 'react';
+import { ClickAwayListener, TextField, Box, Typography } from '@material-ui/core';
 import { OKRButton } from '../../Common/OKRButton';
-import { CrossIcon, TickThinIcon } from '../svg/CommonSvgIcon';
+import { CrossIcon, EditIcon, TickThinIcon } from '../svg/CommonSvgIcon';
 import { useTranslation } from 'react-i18next';
 import { ErrorIcon } from '../svg/formElementIcons';
 
 export const TextInlineEdit: React.FC<any> = (props) => {
-	const { inlineEdit, setInlineEdit, errorText } = props;
-	const [textValue, setTextValue] = useState<String>();
-	const [open, setOpen] = React.useState(false);
+	const { inlineEdit, setInlineEdit, errorText, parentName, updateValue } = props;
+	const [textValue, setTextValue] = useState<String>('');
+	const [saveClicked, setSaveClicked] = React.useState(false);
 	const inputRef = React.useRef<any>();
+
 	const { t } = useTranslation();
 	const enterFocus = (e: any) => {
 		e.currentTarget.setSelectionRange(e.currentTarget.value.length, e.currentTarget.value.length);
 	};
+	useEffect(() => {
+		if (parentName) {
+			setTextValue(parentName);
+		}
+	}, [parentName]);
+
 	const handleClickAway = () => {
-		setOpen(false);
-		setInlineEdit(false);
+		if (textValue !== '') {
+			setInlineEdit(false);
+			updateValue(textValue);
+			setSaveClicked(false);
+		} else {
+			setSaveClicked(true);
+		}
 	};
+	const handleClick = () => {
+		setInlineEdit(true);
+	};
+
 	return (
-		<ClickAwayListener onClickAway={(e) => handleClickAway()}>
-			<Box className='edit-text-field'>
-				<TextField
-					value={textValue}
-					autoFocus
-					fullWidth
-					onChange={(e) => setTextValue(e.target.value)}
-					inputRef={inputRef}
-					onFocus={(e) => enterFocus(e)}
-					placeholder={t('teamNameLabel')}
-					//error={''}
-					helperText={
-						<>
-							<ErrorIcon />
-							{errorText}
-						</>
-					}
-				/>
-				<Box className='edit-actions'>
-					<OKRButton
-						className='edit-cancel'
-						icon={<CrossIcon />}
-						handleClick={(e) => {
-							e.preventDefault();
-							e.stopPropagation();
-						}}
-					/>
-					<OKRButton
-						className='edit-save'
-						icon={<TickThinIcon />}
-						handleClick={(e) => {
-							e.preventDefault();
-							e.stopPropagation();
-						}}
-					/>
-				</Box>
+		<>
+			<Box className='title-inline-field'>
+				{!inlineEdit ? (
+					<Box className='title-field' id='title-field'>
+						<Typography variant='h4'>
+							{parentName ? parentName : 'Please enter Parent Name'}
+							<OKRButton
+								handleClick={(e) => handleClick()}
+								className='editIcon'
+								icon={<EditIcon />}
+								title={t('editTitleLabel')}
+								tooltipPlacement={'top'}
+							/>
+						</Typography>
+					</Box>
+				) : (
+					<ClickAwayListener onClickAway={(e) => handleClickAway()}>
+						<Box className='edit-text-field'>
+							<TextField
+								id='team-name-inline'
+								value={textValue}
+								autoFocus
+								fullWidth
+								onChange={(e) => {
+									setTextValue(e.target.value);
+									setSaveClicked(true);
+								}}
+								inputRef={inputRef}
+								onFocus={(e) => enterFocus(e)}
+								placeholder={t('teamNameLabel')}
+								//error={''}
+								helperText={
+									saveClicked && textValue?.trim() === '' ? (
+										<>
+											<ErrorIcon />
+											{errorText}
+										</>
+									) : (
+										''
+									)
+								}
+							/>
+							<Box className='edit-actions'>
+								<OKRButton
+									className='edit-cancel'
+									icon={<CrossIcon />}
+									handleClick={(e) => {
+										e.preventDefault();
+										e.stopPropagation();
+										if (textValue !== '' && parentName !== '') {
+											setInlineEdit(false);
+											setTextValue(parentName);
+										} else {
+											setSaveClicked(true);
+										}
+									}}
+								/>
+								<OKRButton
+									className='edit-save'
+									icon={<TickThinIcon />}
+									handleClick={(e) => {
+										e.preventDefault();
+										e.stopPropagation();
+										updateValue(textValue);
+										handleClickAway();
+										setSaveClicked(true);
+									}}
+								/>
+							</Box>
+						</Box>
+					</ClickAwayListener>
+				)}
 			</Box>
-		</ClickAwayListener>
+		</>
 	);
 };
