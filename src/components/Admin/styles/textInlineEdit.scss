@@ -79,6 +79,9 @@
 					@include border-radius(2px 2px 10px $primaryColor2Light1);
 				}
 			}
+			.MuiChip-root.chip-avatar {
+				margin-left: 10px;
+			}
 		}
 	}
 }

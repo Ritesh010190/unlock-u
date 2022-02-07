@@ -22,6 +22,7 @@ import { getLocalStorageItem, removeLocalStorageItem } from '../../../services/S
 import { FitToScreenIcon } from '../../../config/svg/ActionSvg';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import noRecordFound from '../../../images/search-placeholder.svg';
+import { EditOrganization } from '../../Admin/Organizations/EditOrganization/EditOrganization';
 
 class Tree extends React.Component {
 	state = {
@@ -88,7 +89,13 @@ class Tree extends React.Component {
 	};
 
 	handleClose = () => {
-		this.setState({ ...this.state, anchorEl: null, open: false });
+		this.setState({ ...this.state, anchorEl: null, open: false, openEditOrgDrawer: false });
+	};
+
+	openEditOrgDrawer = (e, type) => {
+		if (type === 'editOrg') {
+			this.setState({ ...this.state, anchorEl: null, open: false, openEditOrgDrawer: true });
+		}
 	};
 
 	handleCloseModal = async (e, type) => {
@@ -962,6 +969,7 @@ class Tree extends React.Component {
 							currentOrg={this.state.currentOrg}
 							closeSlider={this.closeDrawer}
 							openDrawer={this.openDrawer}
+							openEditOrgDrawer={this.openEditOrgDrawer}
 							{...this.props}
 						/>
 					)}
@@ -972,6 +980,14 @@ class Tree extends React.Component {
 							handleCloseModal={this.handleCloseModal}
 							modalOpen={this.state.modalProps.open}
 							isCancel={this.state.modalProps.isCancel}
+						/>
+					)}
+
+					{this.state.openEditOrgDrawer && (
+						<EditOrganization
+							{...this.props}
+							handleClose={this.handleClose}
+							openEditOrgDrawer={this.state.openEditOrgDrawer}
 						/>
 					)}
 				</Fragment>
