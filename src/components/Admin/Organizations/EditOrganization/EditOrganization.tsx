@@ -11,7 +11,7 @@ import ImageEditor from '../ImageEditor';
 import { EditOrganizationForm } from './EditOrganizationForm';
 
 export const EditOrganization: React.FC<any> = (props) => {
-	const { openEditOrgDrawer, handleMenuClick, isEditRole } = props;
+	const { openEditOrgDrawer, handleClose, isEditRole } = props;
 	const { t } = useTranslation();
 	const [selectedAddNewUserTab, setselectedAddNewUserTab] = useState<any>(0);
 	const [openUserDrawer, setOpenUserDrawer] = useState<boolean>(false);
@@ -35,8 +35,9 @@ export const EditOrganization: React.FC<any> = (props) => {
 	const handleDrawerClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
 		event.preventDefault();
 		if (type === 'save') {
+			handleClose();
 		} else if (type === 'cancel' || type === 'close') {
-			handleMenuClick(event, 'editOrg');
+			handleClose();
 		}
 	};
 	/**
