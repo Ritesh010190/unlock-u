@@ -376,3 +376,120 @@ body.admin-body-class {
 		}
 	}
 }
+
+/**default dropdown css start here**/
+//new css for assign user dropdown by react select
+.dropdown-default-wrapper {
+	.dropdown-default__control {
+		background: $whiteColor;
+		padding: 0.75em 3.75em 0.75em 1.3125em;
+		min-height: 52px;
+		border: 1.4px solid $otherColor17Light1;
+		@include border-radius(6px);
+		cursor: pointer;
+		&:hover {
+			border: 1.4px solid $otherColor17Light1;
+		}
+		&.dropdown-default__control--is-focused {
+			border: 1.4px solid $primaryColor1;
+			box-shadow: 0px 0px 5px $primaryColor1Light2;
+		}
+		&.dropdown-default__control--menu-is-open {
+			z-index: 9;
+			@include border-radius(6px 6px 0 0);
+			border-bottom: 0px;
+			box-shadow: none;
+			.dropdown-default__dropdown-indicator {
+				@include transform(rotate(180deg));
+			}
+		}
+		.dropdown-default__placeholder {
+			color: $primaryColor2Light5;
+			font-weight: normal;
+		}
+		.dropdown-default__indicators {
+			.dropdown-default__indicator-separator,
+			.dropdown-default__clear-indicator {
+				display: none;
+			}
+			.dropdown-default__dropdown-indicator {
+				background: url(../images/down-arrow.svg) no-repeat center center;
+				width: 13px;
+				height: 13px;
+				margin-right: 0.375em;
+				@include transition(0.3s);
+				position: absolute;
+				right: 4px;
+				svg {
+					display: none;
+				}
+			}
+		}
+		.dropdown-default__value-container {
+			padding: 0px;
+			.dropdown-default__single-value {
+				margin: 0px;
+			}
+		}
+		.MuiTypography-body2 {
+			color: $secondaryColor1;
+			font-weight: $fontBold;
+			white-space: normal;
+		}
+	}
+
+	.dropdown-default__menu {
+		@include box-shadow(0px 0px 5px $primaryColor1Light2);
+		@include border-radius(6px);
+		border: 1.4px solid $primaryColor1;
+		border-top: 0px;
+		background: $whiteColor;
+		width: 356px;
+		margin: 0 0 0 0;
+		padding-top: 0;
+		overflow: hidden;
+		top: 0px;
+		padding-top: 52px;
+		> div {
+			@include custom-scrollbar;
+		}
+		.dropdown-default__menu-list {
+			padding: 0;
+			margin: 0;
+			max-height: 200px;
+			border-top: 1.4px solid $otherColor14;
+			.dropdown-default__option {
+				border-bottom: 1.4px solid $otherColor14;
+				padding: 0.8125em 4.0625em 0.8125em 1.25em;
+				@include flex;
+				align-items: center;
+				min-height: 50px;
+				cursor: pointer;
+				&:last-child {
+					border-bottom: 0px;
+				}
+				.MuiTypography-body2 {
+					color: $secondaryColor1;
+					font-weight: $fontBold;
+					white-space: normal;
+				}
+				&:hover {
+					background: $otherColor14 !important;
+				}
+				&.dropdown-default__option--is-selected {
+					background: $secondaryColor2 !important;
+					color: $primaryColor1;
+					&:hover {
+						background: $secondaryColor2 !important;
+					}
+					.MuiTypography-h4 {
+						color: $primaryColor1;
+					}
+				}
+				&.dropdown-default__option--is-focused {
+					background: none;
+				}
+			}
+		}
+	}
+}
