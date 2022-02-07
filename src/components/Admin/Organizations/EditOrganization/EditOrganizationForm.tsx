@@ -10,6 +10,7 @@ import { TextInlineEdit } from '../../CommonComponent/TextInlineEdit';
 import { CameraIcon, CrossIcon, EditIcon, NoOrgImgIcon } from '../../svg/CommonSvgIcon';
 import { CalendarIcon, CheckInReminderIcon, ErrorIcon, LeaderIcon, TeamsIcon } from '../../svg/formElementIcons';
 import '../../styles/textInlineEdit.scss';
+import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../../../config/utils';
 
 export const EditOrganizationForm: React.FC<any> = (props) => {
 	const {
@@ -25,6 +26,8 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 		showImageEditor,
 		cycleMasterData,
 		getCyclesData,
+		onCycleSelect,
+		currentOrg,
 	} = props;
 	const { t } = useTranslation();
 	const [inlineEdit, setInlineEdit] = React.useState(false);
@@ -110,8 +113,16 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 								
 									<NoOrgImgIcon />
 								</Avatar> */}
-										<Avatar id='team-logo' className='team-logo ' key={`user-icon-`} src={''}>
-											GM
+										<Avatar
+											id='team-logo'
+											className='team-logo'
+											key={`user-icon-${currentOrg.id}`}
+											src={currentOrg.orgLogo}>
+											{getUserName({
+												firstName: '',
+												lastName: '',
+												fullName: currentOrg.organisationName,
+											})}
 										</Avatar>
 										<div className='camera-icon' onClick={() => showImageEditor(true)}>
 											<label htmlFor='file-input' className='upload-image-label'>
@@ -124,7 +135,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 											{!inlineEdit && (
 												<Box className='title-field' id='title-field'>
 													<Typography variant='h4'>
-														Strategy Execution Management Inc Strategy Strategy Execution hz
+														{currentOrg.organisationName}
 														<OKRButton
 															handleClick={(e) => handleClick()}
 															className='editIcon'
@@ -148,8 +159,16 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 										<Box className='leader-detail'>
 											{/* <OKRButton id='leader-btn' className='btn-link' icon={<LeaderIcon />} text={'Leader'} /> */}
 											<Chip
-												avatar={<Avatar>MN</Avatar>}
-												label='Kristin Watson'
+												avatar={
+													<Avatar
+														src={currentOrg.headImage || ''}>
+														{getUserName({
+															firstName: '',
+															lastName: '',
+															fullName: currentOrg.organisationHead,
+														})}
+													</Avatar>}
+												label={currentOrg.organisationHead}
 												className='chip-avatar'
 												deleteIcon={
 													<span>
@@ -177,7 +196,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 												//selectedOptions={getUserFieldData(userDataFields.roleId)}
 												optionsList={options}
 												onSelectOption={(value: any) => {
-													setSelectedOption(value);
+													onCycleSelect(value);
 												}}
 												customFilter={(option: any, searchText: any) => {
 													if (option.label.toLowerCase().includes(searchText.toLowerCase())) {
@@ -216,6 +235,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 												InputLabelProps={{
 													shrink: true,
 												}}
+												type="number"
 												InputProps={{ 'aria-label': t('gracePeriodPlaceholdar'), disableUnderline: true }}
 											/>
 											<Typography className='short-des-text'>{t('gracePeriodShortText')}</Typography>

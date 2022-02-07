@@ -11,6 +11,7 @@ import ImageEditor from '../ImageEditor';
 import { EditOrganizationForm } from './EditOrganizationForm';
 
 export const EditOrganization: React.FC<any> = (props) => {
+	console.log(props);
 	const { openEditOrgDrawer, handleClose, isEditRole, getCyclesData, cycleMasterData } = props;
 	const { t } = useTranslation();
 	const [selectedAddNewUserTab, setselectedAddNewUserTab] = useState<any>(0);
@@ -38,8 +39,8 @@ export const EditOrganization: React.FC<any> = (props) => {
 		} else {
 			setShowLoader(false);
 		}
-	}, [cycleMasterData]);
-	
+	}, []);
+
 	/**
 	 * Handle drawer actions
 	 */
@@ -254,9 +255,25 @@ export const EditOrganization: React.FC<any> = (props) => {
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [props.allUsers, openUserDrawer]);
+
+
 	const showImageEditor = (open: any) => {
 		setIsImageEditor(open);
 	};
+
+	const validateForm = () => {
+
+	}
+
+	const handleOrganisationFieldsChange = (e: any) => {
+		const { name, value } = e.target;
+		console.log(name, value);
+	}
+
+	const onCycleSelect = () => {
+
+	}
+
 	return (
 		<Fragment>
 			<MainDrawer
@@ -276,6 +293,8 @@ export const EditOrganization: React.FC<any> = (props) => {
 							handleDeleteUser={handleDeleteUser}
 							handleAssignModal={handleAssignModal}
 							showImageEditor={showImageEditor}
+							handleOrganisationFieldsChange={handleOrganisationFieldsChange}
+							onCycleSelect={onCycleSelect}
 						/>
 					</Box>
 				}
@@ -321,9 +340,9 @@ export const EditOrganization: React.FC<any> = (props) => {
 						<ImageEditor
 							{...props}
 							imagePath={``}
-							updateImageDataImagePath={() => {}}
-							handleFileChange={() => {}}
-							removeLogo={() => {}}
+							updateImageDataImagePath={() => { }}
+							handleFileChange={() => { }}
+							removeLogo={() => { }}
 						/>
 					</Box>
 				}
