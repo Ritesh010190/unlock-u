@@ -25,6 +25,7 @@ export const DatePickerField: React.FC<any> = (props) => {
 				<KeyboardDatePicker
 					disableToolbar={true}
 					autoOk
+					fullWidth
 					variant='inline'
 					format={'MMM , yyyy'}
 					id={'startFromDatePicker'}
