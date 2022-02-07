@@ -994,5 +994,8 @@
 	"manageOrganizationLabel":"Manage Organization",
 	"editOrgDetailsLabel":"Edit Org. Details",
 	"gracePeriodLabel":"Grace Period to Update Progress",
-	"gracePeriodPlaceholdar":"Grace Period"
+	"gracePeriodPlaceholdar":"Grace Period",
+	"gracePeriodShortText":"User can update the progress of OKRs after time frame ends",
+	"timeFrameLabel":"Time Frame to Achive OKRs",
+	"timeFramePlaceholdar":"Select Time Frame"
 }

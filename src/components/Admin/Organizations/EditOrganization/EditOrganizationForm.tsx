@@ -8,7 +8,7 @@ import { UserAvatarGroup } from '../../CommonComponent/UserAvatarGroup';
 import { OKRButton } from '../../../Common/OKRButton';
 import { TextInlineEdit } from '../../CommonComponent/TextInlineEdit';
 import { CameraIcon, CrossIcon, EditIcon, NoOrgImgIcon } from '../../svg/CommonSvgIcon';
-import { CheckInReminderIcon, ErrorIcon, LeaderIcon, TeamsIcon } from '../../svg/formElementIcons';
+import { CalendarIcon, CheckInReminderIcon, ErrorIcon, LeaderIcon, TeamsIcon } from '../../svg/formElementIcons';
 import '../../styles/textInlineEdit.scss';
 
 export const EditOrganizationForm: React.FC<any> = (props) => {
@@ -127,67 +127,105 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 											)}
 										</Box>
 										<Box className='leader-detail'>
-											<OKRButton id='leader-btn' className='btn-link' icon={<LeaderIcon />} text={'Leader'} />
+											{/* <OKRButton id='leader-btn' className='btn-link' icon={<LeaderIcon />} text={'Leader'} /> */}
+											<Chip
+												avatar={<Avatar>MN</Avatar>}
+												label='Kristin Watson'
+												className='chip-avatar'
+												deleteIcon={
+													<span>
+														<CrossIcon />
+													</span>
+												}
+												onDelete={handleDelete}
+											/>
 										</Box>
 									</Box>
 								</Box>
 							</Box>
 
 							<Box className='drawer-blue-bg-full'>
-								<Box className='drawer-input-field drawer-input-field-col2'>
-									<Box className='field-col2'>
-										<TextField
-											id='gracePeriod'
-											className=''
-											label={
-												<Fragment>
-													<CheckInReminderIcon />
-													{t('gracePeriodLabel')}
-												</Fragment>
-											}
-											placeholder={t('gracePeriodPlaceholdar')}
-											value={''}
-											name='gracePeriod'
-											InputLabelProps={{
-												shrink: true,
-											}}
-											InputProps={{ 'aria-label': t('gracePeriodPlaceholdar'), disableUnderline: true }}
-										/>
-										<Typography className='short-des-text'>{t('cadencsNotificationShortText')}</Typography>
+								<Box className='drawer-form-fields-group'>
+									<Box className='drawer-input-field drawer-input-field-col2'>
+										<Box className='field-col2'>
+											<TextField
+												id='timeFrame'
+												className=''
+												label={
+													<Fragment>
+														<CalendarIcon />
+														{t('timeFrameLabel')}
+													</Fragment>
+												}
+												placeholder={t('timeFramePlaceholdar')}
+												value={'0 Days'}
+												name='gracePeriod'
+												InputLabelProps={{
+													shrink: true,
+												}}
+												InputProps={{ 'aria-label': t('timeFramePlaceholdar'), disableUnderline: true }}
+											/>
+										</Box>
+									</Box>
+									<Box className='drawer-input-field drawer-input-field-col2'>
+										<Box className='field-col2'>
+											<TextField
+												id='gracePeriod'
+												className=''
+												label={
+													<Fragment>
+														<CheckInReminderIcon />
+														{t('gracePeriodLabel')}
+													</Fragment>
+												}
+												placeholder={t('gracePeriodPlaceholdar')}
+												value={'0 Days'}
+												name='gracePeriod'
+												InputLabelProps={{
+													shrink: true,
+												}}
+												InputProps={{ 'aria-label': t('gracePeriodPlaceholdar'), disableUnderline: true }}
+											/>
+											<Typography className='short-des-text'>{t('gracePeriodShortText')}</Typography>
+										</Box>
 									</Box>
 								</Box>
-								<Box className='drawer-input-field drawer-input-field-col2'>
-									<Box className='field-col2'>
-										<TextField
-											id='cadencsNotification'
-											className=''
-											label={
-												<Fragment>
-													<CheckInReminderIcon />
-													{t('cadencsNotificationLabel')}
-												</Fragment>
-											}
-											placeholder={t('cadencsNotificationPlaceholdar')}
-											value={''}
-											name='cadencsNotification'
-											InputLabelProps={{
-												shrink: true,
-											}}
-											InputProps={{ 'aria-label': t('cadencsNotificationPlaceholdar'), disableUnderline: true }}
-										/>
-										<Typography className='short-des-text'>{t('cadencsNotificationShortText')}</Typography>
+								<Box className='drawer-form-fields-group'>
+									<Box className='drawer-input-field drawer-input-field-col2'>
+										<Box className='field-col2'>
+											<TextField
+												id='cadencsNotification'
+												className=''
+												label={
+													<Fragment>
+														<CheckInReminderIcon />
+														{t('cadencsNotificationLabel')}
+													</Fragment>
+												}
+												placeholder={t('cadencsNotificationPlaceholdar')}
+												value={'7 days'}
+												name='cadencsNotification'
+												InputLabelProps={{
+													shrink: true,
+												}}
+												InputProps={{ 'aria-label': t('cadencsNotificationPlaceholdar'), disableUnderline: true }}
+											/>
+											<Typography className='short-des-text'>{t('cadencsNotificationShortText')}</Typography>
+										</Box>
 									</Box>
 								</Box>
-								<Box className='drawer-input-field'>
-									<UserAvatarGroup
-										{...props}
-										subTitle={t('addMembersLabel')}
-										helpText={t('addMembersShortText')}
-										handleAddUserClick={handleAssignModal}
-										assignedUserDetails={
-											assignedUser.length > 0 && assignedUser.map((item: any, index: number) => item)
-										}
-									/>
+								<Box className='drawer-form-fields-group'>
+									<Box className='drawer-input-field'>
+										<UserAvatarGroup
+											{...props}
+											subTitle={t('addMembersLabel')}
+											helpText={t('addMembersShortText')}
+											handleAddUserClick={handleAssignModal}
+											assignedUserDetails={
+												assignedUser.length > 0 && assignedUser.map((item: any, index: number) => item)
+											}
+										/>
+									</Box>
 								</Box>
 							</Box>
 						</>

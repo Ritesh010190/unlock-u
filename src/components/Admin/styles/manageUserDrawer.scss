@@ -13,9 +13,9 @@
 .manage-user-drawer {
 	padding: 0 3.75em 1.875em;
 	.drawer-input-field {
-		padding-left: 0px;
-		padding-right: 0px;
-		padding-bottom: 1.875em;
+		padding-left: 0px !important;
+		padding-right: 0px !important;
+		padding-bottom: 1.875em !important;
 	}
 	.drawer-user-search-field {
 		svg {
