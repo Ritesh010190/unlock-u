@@ -227,6 +227,9 @@ body.admin-body-class {
 		&.drawer-input-field-col2 {
 			@include flex;
 			justify-content: space-between;
+			.MuiFormControl-root {
+				width: 100%;
+			}
 			.helperText-bottom {
 				.MuiFormHelperText-root {
 					bottom: -26px !important;
