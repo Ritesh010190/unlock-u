@@ -8,6 +8,7 @@ import { useSnackbar } from 'notistack';
 import _ from 'lodash';
 import { Enums } from '../../../../config/enums';
 import ImageEditor from '../ImageEditor';
+import { DialogComponent } from '../../CommonComponent/DialogComponent';
 
 export const AddTeam: React.FC<any> = (props) => {
 	const { openAddTeamDrawer, handleMenuClick, isEditRole } = props;
@@ -241,9 +242,32 @@ export const AddTeam: React.FC<any> = (props) => {
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [props.allUsers, openUserDrawer]);
+
 	const showImageEditor = (open: any) => {
 		setIsImageEditor(open);
 	};
+
+	/**
+	 * Handle alert dialog box
+	 * @param e HTMLInputElement
+	 * @param type Number
+	 */
+	 const handleCloseAlertModal = (e: React.ChangeEvent<HTMLInputElement>, type: number) => {
+		e.preventDefault();
+		if (openUserDrawer) {
+			if (type === 1) {
+				setUserFormEdited(false);
+				setOpenUserDrawer(false);
+			}
+			setModalOpen(false);
+		} else {
+			if (type === 1) {
+				handleMenuClick();
+			}
+			setModalOpen(false);
+		}
+	};
+
 	return (
 		<Fragment>
 			<MainDrawer
@@ -320,6 +344,15 @@ export const AddTeam: React.FC<any> = (props) => {
 				handleSaveClick={(event: any) => handleImageEditiorClose(event, 'save')}
 				handleCancelClick={(event: any) => handleImageEditiorClose(event, 'cancel')}
 			/>
+
+			{modalOpen && (
+				<DialogComponent
+					module='information'
+					message={t('unSavedItemAlert')}
+					handleCloseModal={handleCloseAlertModal}
+					modalOpen={modalOpen}
+				/>
+			)}
 		</Fragment>
 	);
 };
