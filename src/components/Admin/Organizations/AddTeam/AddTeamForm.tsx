@@ -7,9 +7,10 @@ import { ManageUserDrawerForm } from '../../AddRolePermission/ManageUserDrawerFo
 import { UserAvatarGroup } from '../../CommonComponent/UserAvatarGroup';
 import { OKRButton } from '../../../Common/OKRButton';
 import { TextInlineEdit } from '../../CommonComponent/TextInlineEdit';
-import { CameraIcon, CrossIcon, EditIcon, NoOrgImgIcon } from '../../svg/CommonSvgIcon';
+import { CameraIcon } from '../../svg/CommonSvgIcon';
 import { ErrorIcon, LeaderIcon, TeamsIcon } from '../../svg/formElementIcons';
 import '../../styles/textInlineEdit.scss';
+import { QuickSearchPopover } from '../../CommonComponent/QuickSearchPopover';
 
 export const AddTeamForm: React.FC<any> = (props) => {
 	const {
@@ -105,7 +106,6 @@ export const AddTeamForm: React.FC<any> = (props) => {
 									</div>
 									<Box className='team-info'>
 										<TextInlineEdit
-											id='team-name-inline'
 											{...props}
 											inlineEdit={inlineEdit}
 											setInlineEdit={setInlineEdit}
@@ -118,6 +118,14 @@ export const AddTeamForm: React.FC<any> = (props) => {
 												setTeamFieldData('leader', user);
 											}}
 											errorText={t('teamFieldValidationText')}
+										/>
+										<QuickSearchPopover
+											{...props}
+											parentName={teamFormData.parentName}
+											leader={teamFormData.leader}
+											onSelectedUser={(user: any) => {
+												setTeamFieldData('leader', user);
+											}}
 										/>
 									</Box>
 								</Box>
