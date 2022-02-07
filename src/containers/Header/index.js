@@ -26,6 +26,7 @@ import {
 	userClosedGuidedTour,
 	changeCycleId,
 	getGuidedTourActivity,
+	isFederationUser,
 } from '../../action/common';
 import {
 	requestOneToOnePersonalFeedback,
@@ -112,6 +113,9 @@ const mapStateToProps = (state) => {
 
 		getPermissionStatus: state.rolesReducer.getPermissionStatus,
 		getPermissionResult: state.rolesReducer.getPermissionResult,
+
+		isFederationUserSuccess: state.commonReducer.isFederationUserSuccess,
+		isFederationUserResult: state.commonReducer.isFederationUserResult,
 	};
 };
 
@@ -176,6 +180,7 @@ const mapDispatchToProps = (dispatch) =>
 			userUnreadNotification,
 			adminUnreadNotification,
 			getEmployeePermission,
+			isFederationUser,
 		},
 		dispatch
 	);

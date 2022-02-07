@@ -22,6 +22,7 @@ export const AZURE_SIGN_IN = `${UserManagement}/User/UserByToken`;
 export const ORG_CURRENT_CYCLE = `${UserManagement}/Organisation/GetCurrentCycle`;
 export const SIGN_IN = `${UserManagement}/User/Login`;
 export const LOGOUT = `${UserManagement}/User/LogOut`;
+export const IS_FEDERATION_USER = `${UserManagement}/User/IsFederationUser`;
 export const SSO_LOGIN = `${UserManagement}/PassportSso/SsoAuthentication`;
 export const FORGOT_PASSWORD = `${UserManagement}/User/SendResetPasswordMail`;
 export const RESET_PASSWORD = `${UserManagement}/User/ResetPassword`;
