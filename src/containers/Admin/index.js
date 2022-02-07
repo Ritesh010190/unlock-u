@@ -18,6 +18,7 @@ import {
 	fetchOrganizationsList,
 	updatedOrganizationList,
 	getAllOrganisations,
+	getCyclesData,
 } from '../../action/organization';
 import {
 	addRolePermission,
@@ -139,6 +140,7 @@ const mapStateToProps = (state) => {
 		getUserPermissionsStatus: state.rolesReducer.getUserPermissionsStatus,
 		userPermissions: state.rolesReducer.userPermissions,
 		getRolePermission: state.rolesReducer.getRolePermission,
+		cycleMasterData: state.organizationReducer.cycleMasterData,
 	};
 };
 
@@ -211,6 +213,7 @@ const mapDispatchToProps = (dispatch) =>
 			getEmployeePermissionsById,
 			saveEmployeePermissions,
 			getRolePermissionByRoleId,
+			getCyclesData,
 		},
 		dispatch
 	);

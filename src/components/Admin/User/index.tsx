@@ -114,7 +114,7 @@ export const User: React.FC<any> = (props) => {
 				fetchUsers({
 					listingPageIndex: props.listUsersResult.pagingInfo.totalPages,
 					lisingPageSize: pageSize,
-					sortingColumn: sortingColumn,
+					sortingColumn: sortingColumn, 
 					sortOrder: sortOrder,
 					teamToFilter: selectedTeams,
 					finder: searchTextArray,

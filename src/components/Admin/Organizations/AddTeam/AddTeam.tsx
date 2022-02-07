@@ -10,6 +10,7 @@ import { Enums } from '../../../../config/enums';
 import ImageEditor from '../ImageEditor';
 import { DialogComponent } from '../../CommonComponent/DialogComponent';
 
+
 export const AddTeam: React.FC<any> = (props) => {
 	const { openAddTeamDrawer, handleMenuClick, isEditRole } = props;
 	const { t } = useTranslation();
@@ -158,7 +159,7 @@ export const AddTeam: React.FC<any> = (props) => {
 	const handleAssignModal = () => {
 		setSortOrder('asc');
 		setSearchEmployeeText('');
-		setAssignedUser(assignedUser);
+		setAssignedUser(assignedUsersCopy);
 		setOpenUserDrawer(!openUserDrawer);
 	};
 

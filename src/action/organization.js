@@ -10,6 +10,7 @@ import {
 	uploadLogoAPI,
 	getAllUsersAPI,
 	updateChildAPI,
+	getCycleMasterDataAPI,
 } from '../services/OrgService';
 
 export const fetchOrgPending = () => ({
@@ -176,3 +177,32 @@ export const getAllOrganisations = (data) => {
 export const updatedOrganizationList = () => ({
 	type: actionTypes.UPDATE_ORG_LIST,
 });
+
+/** Get cycle details */
+
+const getCycleDetailsPending = () => ({
+	type: actionTypes.FETCH_CYCLES_PENDING,
+});
+
+const getCycleDetailsCompleted = (payload) => ({
+	type: actionTypes.FETCH_CYCLES_SUCCESS,
+	payload,
+});
+
+const getCycleDetailsFailed = (error) => ({
+	type: actionTypes.FETCH_CYCLES_FAILED,
+	error,
+});
+
+export const getCyclesData = (data) => {
+	return (dispatch) => {
+		dispatch(getCycleDetailsPending());
+		return getCycleMasterDataAPI(data)
+			.then((response) => {
+				dispatch(getCycleDetailsCompleted(response.data));
+			})
+			.catch((error) => {
+				dispatch(getCycleDetailsFailed(error));
+			});
+	};
+};
