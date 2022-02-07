@@ -5,16 +5,17 @@ import RefreshIcon from '@material-ui/icons/Refresh';
 import AvatarEditor from 'react-avatar-editor';
 import { useTranslation } from 'react-i18next';
 import AlertDialog from '../../Common/Dialog';
-import { DeleteIcon } from '../../../config/svg/CommonSvg';
 import { createUUID } from '../../../config/utils';
+import { DeleteIcon } from '../svg/CommonSvgIcon';
+import '../styles/imageEditor.scss';
 
-export const LogoEditor: React.FC<any> = (props) => {
-	const { handleFileChange, orgData, showImageEditor, removeLogo, updateOrgDataImagePath } = props;
-	const { imagePath } = orgData;
+export const ImageEditor: React.FC<any> = (props) => {
+	const { handleFileChange, imagePath, showImageEditor, removeLogo, updateImageDataImagePath } = props;
+
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
 	const [modalOpen, setModalOpen] = useState(false);
-	const [image, setImage] = useState(orgData.imagePath);
+	const [image, setImage] = useState(imagePath);
 	const [imageName, setImageName] = useState('');
 	const [sliderValue, setSliderValue] = React.useState(1);
 	const [straightenValue, setStraightenValue] = useState(0);
@@ -91,11 +92,12 @@ export const LogoEditor: React.FC<any> = (props) => {
 			const formData = new FormData();
 			const name = imageName && !imageName.includes('svg') ? imageName : `${createUUID}.png`;
 			formData.append('file', file, name);
-			updateOrgDataImagePath(formData, imageBase64);
+			updateImageDataImagePath(formData, imageBase64);
+			console.log('imageBase64======>', imageBase64);
 		} else {
-			updateOrgDataImagePath('', '');
+			updateImageDataImagePath('', '');
 		}
-		showImageEditor({}, false);
+		showImageEditor(false);
 	};
 
 	const onDeleteIconClick = (e: any) => {
@@ -116,104 +118,106 @@ export const LogoEditor: React.FC<any> = (props) => {
 
 	return (
 		<Fragment>
-			<Box className='image-edit-area' style={{ backgroundColor: '#292929' }}>
-				<Box className='upload-action'>
-					<div className='upload-button'>
-						<label htmlFor='file-input-for-editor' className='upload-image-label'>
-							{t('uploadPhoto')}
-						</label>
-						<input
-							className='upload-image-file-input'
-							accept='image/x-png,image/jpeg,image/jpg,image/svg+xml'
-							type='file'
-							id='file-input-for-editor'
-							onChange={uploadImage}
-						/>
+			<Box className='drawer-tabs-panel drawer-upload-image-panel'>
+				<Box className='image-edit-area'>
+					<Box className='upload-action'>
+						<div className='upload-button'>
+							<label htmlFor='file-input-for-editor' className='upload-image-label'>
+								{t('uploadPhoto')}
+							</label>
+							<input
+								className='upload-image-file-input'
+								accept='image/x-png,image/jpeg,image/jpg,image/svg+xml'
+								type='file'
+								id='file-input-for-editor'
+								onChange={uploadImage}
+							/>
+						</div>
+						<Box>
+							{Boolean(imagePath) ? (
+								<IconButton size='small' className='deleteIcon' onClick={() => setModalOpen(true)}>
+									<DeleteIcon />
+								</IconButton>
+							) : image ? (
+								<IconButton
+									size='small'
+									className='deleteIcon'
+									onClick={() => {
+										if (image) {
+											setImage(null);
+											enqueueSnackbar(t('OrgProfileLogoDelete'), {
+												variant: 'success',
+												autoHideDuration: 5000,
+											});
+										}
+									}}
+								>
+									<DeleteIcon />
+								</IconButton>
+							) : (
+								<Icon className='deleteIcon'>
+									<DeleteIcon />
+								</Icon>
+							)}
+						</Box>
+					</Box>
+					<Box className='profile-avatar-wrap'>
+						<Box className='profile-avatar'>
+							<AvatarEditor
+								ref={avatarEditorRef}
+								image={image}
+								width={320}
+								height={320}
+								border={0}
+								borderRadius={250}
+								scale={sliderValue}
+								rotate={straightenValue}
+								disableBoundaryChecks={false}
+								// disableHiDPIScaling={false}
+								crossOrigin={'anonymous'}
+								className='image-section'
+							/>
+						</Box>
+					</Box>
+					<Box className='image-setting'>
+						<Box className='zoom-box' p={2}>
+							<Typography>Zoom</Typography>
+							<Slider
+								step={0.1}
+								min={-2}
+								max={5}
+								value={typeof sliderValue === 'number' ? sliderValue : 1}
+								onChange={handleSliderChange}
+								aria-labelledby='input-slider'
+							/>
+						</Box>
+						<Box className='straighten-box' p={2}>
+							<Typography>Straighten</Typography>
+							<Slider
+								min={0}
+								max={360}
+								value={typeof straightenValue === 'number' ? straightenValue : 0}
+								onChange={handleStraightenSliderChange}
+								aria-labelledby='input-slider'
+							/>
+						</Box>
+						<Box>
+							<IconButton className='reset-btn' size='small' onClick={onRefreshIconClick} style={{ marginTop: 10 }}>
+								<RefreshIcon />
+							</IconButton>
+						</Box>
+					</Box>
+				</Box>
+				<Box className='image-edit-action'>
+					<div className='okr-form-action'>
+						<Button className='cancel-btn btn2' color='primary' onClick={() => showImageEditor(false)}>
+							{t('cancelBtn')}
+						</Button>
+						<Button className='submitBtn btn1' color='primary' onClick={onClickSave} disabled={uploadingPic}>
+							{t('saveAndExitBtn')}
+						</Button>
 					</div>
-					<Box>
-						{Boolean(imagePath) ? (
-							<IconButton size='small' className='deleteIcon' onClick={() => setModalOpen(true)}>
-								<DeleteIcon />
-							</IconButton>
-						) : image ? (
-							<IconButton
-								size='small'
-								className='deleteIcon'
-								onClick={() => {
-									if (image) {
-										setImage(null);
-										enqueueSnackbar(t('OrgProfileLogoDelete'), {
-											variant: 'success',
-											autoHideDuration: 5000,
-										});
-									}
-								}}
-							>
-								<DeleteIcon />
-							</IconButton>
-						) : (
-							<Icon className='deleteIcon'>
-								<DeleteIcon />
-							</Icon>
-						)}
-					</Box>
 				</Box>
-				<Box display='flex' alignItems='center' justifyContent='center'>
-					<Box className='profile-avatar'>
-						<AvatarEditor
-							ref={avatarEditorRef}
-							image={image}
-							width={320}
-							height={320}
-							border={0}
-							borderRadius={250}
-							scale={sliderValue}
-							rotate={straightenValue}
-							disableBoundaryChecks={false}
-							// disableHiDPIScaling={false}
-							crossOrigin={'anonymous'}
-							className='image-section'
-						/>
-					</Box>
-				</Box>
-				<Box display='flex' alignItems='center' justifyContent='space-between' className='image-setting'>
-					<Box width={'100%'} p={2}>
-						<Typography>Zoom</Typography>
-						<Slider
-							step={0.1}
-							min={-2}
-							max={5}
-							value={typeof sliderValue === 'number' ? sliderValue : 1}
-							onChange={handleSliderChange}
-							aria-labelledby='input-slider'
-						/>
-					</Box>
-					<Box width={'100%'} p={2}>
-						<Typography>Straighten</Typography>
-						<Slider
-							min={0}
-							max={360}
-							value={typeof straightenValue === 'number' ? straightenValue : 0}
-							onChange={handleStraightenSliderChange}
-							aria-labelledby='input-slider'
-						/>
-					</Box>
-					<Box>
-						<IconButton className='reset-btn' size='small' onClick={onRefreshIconClick} style={{ marginTop: 10 }}>
-							<RefreshIcon />
-						</IconButton>
-					</Box>
-				</Box>
-			</Box>
-			<Box className='image-edit-action'>
-				<div className='okr-form-action'>
-					<Button className='cancel-btn btn2' color='primary' onClick={() => showImageEditor({}, false)}>
-						{t('cancelBtn')}
-					</Button>
-					<Button className='submitBtn btn1' color='primary' onClick={onClickSave} disabled={uploadingPic}>
-						{t('saveAndExitBtn')}
-					</Button>
-				</div>
 			</Box>
 			{modalOpen && (
 				<AlertDialog
@@ -227,4 +231,4 @@ export const LogoEditor: React.FC<any> = (props) => {
 	);
 };
 
-export default LogoEditor;
+export default ImageEditor;

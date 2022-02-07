@@ -1,11 +1,14 @@
 import { Box } from '@material-ui/core';
-import React, { Fragment, useState } from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import AddUserDrawer from '../../AddRolePermission/AddUserDrawer';
 import { MainDrawer } from '../../CommonComponent/MainDrawer';
 import { AddTeamForm } from './AddTeamForm';
 import { useSnackbar } from 'notistack';
 import _ from 'lodash';
+import { Enums } from '../../../../config/enums';
+import ImageEditor from '../ImageEditor';
+import { DialogComponent } from '../../CommonComponent/DialogComponent';
 
 export const AddTeam: React.FC<any> = (props) => {
 	const { openAddTeamDrawer, handleMenuClick, isEditRole } = props;
@@ -24,6 +27,7 @@ export const AddTeam: React.FC<any> = (props) => {
 	const [currentSort, setCurrentSort] = useState<any>('');
 	const [originalList, setOriginalList] = useState<any>([]);
 	const [searchEmployeeText, setSearchEmployeeText] = useState<any>('');
+	const [isImageEditor, setIsImageEditor] = useState(false);
 
 	/**
 	 * Handle drawer actions
@@ -63,8 +67,8 @@ export const AddTeam: React.FC<any> = (props) => {
 				// if (isEditRole) {
 				// 	showApiMsgs(t('roleApplied', { roleName: roleData.roleName }), 'success');
 				// } else {
-				// 	showApiMsgs(t('wellDoneMsg', { numberOfUser: selectedUserList.length }), 'success');
 				// }
+				showApiMsgs(t('wellDoneMsg', { numberOfUser: selectedUserList.length }), 'success');
 			}
 		} else if (type === 'close') {
 			if (userFormEdited) {
@@ -77,7 +81,14 @@ export const AddTeam: React.FC<any> = (props) => {
 			setOpenUserDrawer(!openUserDrawer);
 		}
 	};
-
+	const handleImageEditiorClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
+		if (type === 'save') {
+		} else if (type === 'close') {
+			showImageEditor(false);
+		} else {
+			showImageEditor(false);
+		}
+	};
 	/**
 	 * Handle when user click on any records
 	 * @param selectedOptions Array
@@ -147,7 +158,7 @@ export const AddTeam: React.FC<any> = (props) => {
 	const handleAssignModal = () => {
 		setSortOrder('asc');
 		setSearchEmployeeText('');
-		setAssignedUser(assignedUsersCopy);
+		setAssignedUser(assignedUser);
 		setOpenUserDrawer(!openUserDrawer);
 	};
 
@@ -191,6 +202,72 @@ export const AddTeam: React.FC<any> = (props) => {
 		setUserFormEdited(true);
 	};
 
+	/**
+	 * Fetch all users
+	 */
+	const fetchUsers = () => {
+		const data = `pageIndex=0&pageSize=${Enums.MAX_USER_SIZE}`;
+		props.getAllUsers(data);
+	};
+
+	/**
+	 * fetch user if not avalable in store
+	 */
+	useEffect(() => {
+		if (openUserDrawer && !props.fetchAllUserStatus) {
+			if (!props.allUsers?.records?.length) {
+				fetchUsers();
+			}
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [openUserDrawer]);
+
+	useEffect(() => {
+		if (openUserDrawer && props.allUsers?.records?.length) {
+			let allUsersClone = JSON.parse(JSON.stringify(props.allUsers));
+			const activeUser = allUsersClone.records.filter((user: any) => user.isActive);
+			let filterByEmp = [];
+			let updatedList = [];
+			filterByEmp = activeUser.filter((user: any) => {
+				return assignedUser.length ? !assignedUser.some((item: any) => item.employeeId === user.employeeId) : [];
+			});
+			updatedList = filterByEmp.map((item: any) => {
+				return { ...item, label: `${item.firstName} ${item.lastName}`, value: item.employeeId };
+			});
+			setOriginalList(updatedList);
+			setUserList(updatedList);
+		}
+		if (!openUserDrawer) {
+			setSelectedUserList([]);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [props.allUsers, openUserDrawer]);
+
+	const showImageEditor = (open: any) => {
+		setIsImageEditor(open);
+	};
+
+	/**
+	 * Handle alert dialog box
+	 * @param e HTMLInputElement
+	 * @param type Number
+	 */
+	 const handleCloseAlertModal = (e: React.ChangeEvent<HTMLInputElement>, type: number) => {
+		e.preventDefault();
+		if (openUserDrawer) {
+			if (type === 1) {
+				setUserFormEdited(false);
+				setOpenUserDrawer(false);
+			}
+			setModalOpen(false);
+		} else {
+			if (type === 1) {
+				handleMenuClick();
+			}
+			setModalOpen(false);
+		}
+	};
+
 	return (
 		<Fragment>
 			<MainDrawer
@@ -208,6 +285,7 @@ export const AddTeam: React.FC<any> = (props) => {
 							searchUser={searchUser}
 							handleDeleteUser={handleDeleteUser}
 							handleAssignModal={handleAssignModal}
+							showImageEditor={showImageEditor}
 						/>
 					</Box>
 				}
@@ -245,6 +323,36 @@ export const AddTeam: React.FC<any> = (props) => {
 				handleSaveClick={(event: any) => handleAddUserDrawerClose(event, 'save')}
 				handleCancelClick={(event: any) => handleAddUserDrawerClose(event, 'cancel')}
 			/>
+			<MainDrawer
+				open={isImageEditor}
+				transitionDuration={{ enter: 500, exit: 1000 }}
+				children={
+					<Box className='drawer-inner-content'>
+						<ImageEditor
+							{...props}
+							imagePath={``}
+							updateImageDataImagePath={() => {}}
+							handleFileChange={() => {}}
+							removeLogo={() => {}}
+						/>
+					</Box>
+				}
+				saveButtonText={t('saveBtn')}
+				rightCloseBtn={true}
+				drawerClassName={'main-drawer-panel main-drawer-subpanel'}
+				handleDrawerClose={(event: any) => handleImageEditiorClose(event, 'close')}
+				handleSaveClick={(event: any) => handleImageEditiorClose(event, 'save')}
+				handleCancelClick={(event: any) => handleImageEditiorClose(event, 'cancel')}
+			/>
+
+			{modalOpen && (
+				<DialogComponent
+					module='information'
+					message={t('unSavedItemAlert')}
+					handleCloseModal={handleCloseAlertModal}
+					modalOpen={modalOpen}
+				/>
+			)}
 		</Fragment>
 	);
 };

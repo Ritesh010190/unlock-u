@@ -27,7 +27,6 @@ interface UserAvatarGroupProps {
 	helpText?: any;
 	isOnHoverVisible?: Boolean;
 	isDisabled?: boolean;
-	addMember?: any;
 }
 
 export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
@@ -39,7 +38,6 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 		assignedUserDetails,
 		isOnHoverVisible = true,
 		isDisabled,
-		addMember,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -81,7 +79,7 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 						</AvatarGroup>
 					) : (
 						<Avatar className='user-avatar user-avatar-placeholder' key={`user-icon`}>
-							{addMember ? <TeamUserIcon /> : <AvtarPlaceholderIcon />}
+							<AvtarPlaceholderIcon />
 						</Avatar>
 					)}
 					{assignedUserDetails && (

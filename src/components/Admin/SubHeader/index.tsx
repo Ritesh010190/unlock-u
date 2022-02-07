@@ -72,17 +72,22 @@ export const SubHeader: React.FC<any> = (props) => {
 										) : (
 											<></>
 										)}
-										<ListItem
-											onClick={(e: any) => {
-												handleClose(e);
-												handleMenuClick(e, 'addNewTeam');
-											}}
-										>
-											<ListItemAvatar>
-												<AddTeamsIcon />
-											</ListItemAvatar>
-											<ListItemText primary={t('addTeamsLabel')} />
-										</ListItem>
+										{checkPermission(getPermissionResult.employeePermissions, createTeams) ? (
+											<ListItem
+												id='add-team-tab'
+												onClick={(e: any) => {
+													handleClose(e);
+													handleMenuClick(e, 'addNewTeam');
+												}}
+											>
+												<ListItemAvatar>
+													<AddTeamsIcon />
+												</ListItemAvatar>
+												<ListItemText primary={t('addTeamsLabel')} />
+											</ListItem>
+										) : (
+											<></>
+										)}
 										{checkPermission(getPermissionResult?.employeePermissions, addNewRole) ? (
 											<ListItem
 												id='add-role-tab'

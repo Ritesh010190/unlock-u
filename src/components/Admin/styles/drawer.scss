@@ -69,6 +69,11 @@
 						max-height: calc(100vh - 153px);
 						min-height: calc(100vh - 153px);
 						padding: 2.5em 3em;
+						&.drawer-upload-image-panel {
+							padding: 0;
+							max-height: calc(100vh - 90px);
+							min-height: calc(100vh - 90px);
+						}
 					}
 				}
 			}
