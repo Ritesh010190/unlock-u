@@ -986,8 +986,16 @@
 	"addMembersLabel":"Add Members",
 	"addMembersShortText":"You can add mutiple members to this team",
 	"cadencsNotificationLabel":"Cadence for Check-in Notification",
+	"cadencsNotificationPlaceholdar":"Cadence for Check-in Notification",
 	"cadencsNotificationShortText":"Users will be alerted for updates based on this cadence",
 	"teamNameLabel":"Team Name",
 	"teamFieldValidationText":"Team Name cannot be blank",
-	"manageMembers": "Manage Members"
+	"manageMembers": "Manage Members",
+	"manageOrganizationLabel":"Manage Organization",
+	"editOrgDetailsLabel":"Edit Org. Details",
+	"gracePeriodLabel":"Grace Period to Update Progress",
+	"gracePeriodPlaceholdar":"Grace Period",
+	"gracePeriodShortText":"User can update the progress of OKRs after time frame ends",
+	"timeFrameLabel":"Time Frame to Achive OKRs",
+	"timeFramePlaceholdar":"Select Time Frame"
 }
