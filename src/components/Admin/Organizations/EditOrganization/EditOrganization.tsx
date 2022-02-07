@@ -11,8 +11,8 @@ import ImageEditor from '../ImageEditor';
 import { EditOrganizationForm } from './EditOrganizationForm';
 
 export const EditOrganization: React.FC<any> = (props) => {
-	console.log(props);
-	const { openEditOrgDrawer, handleClose, isEditRole, getCyclesData, cycleMasterData } = props;
+	console.log(props.currentOrg);
+	const { openEditOrgDrawer, handleClose, isEditRole, getCyclesData, cycleMasterData, currentOrg } = props;
 	const { t } = useTranslation();
 	const [selectedAddNewUserTab, setselectedAddNewUserTab] = useState<any>(0);
 	const [openUserDrawer, setOpenUserDrawer] = useState<boolean>(false);
@@ -30,6 +30,8 @@ export const EditOrganization: React.FC<any> = (props) => {
 	const [searchEmployeeText, setSearchEmployeeText] = useState<any>('');
 	const [isImageEditor, setIsImageEditor] = useState(false);
 	const [showLoader, setShowLoader] = useState(false);
+	const [cycleList, setCycleList] = useState([]);
+	const [selectedCycle, setSelectedCycle] = useState({});
 
 
 	useEffect(() => {
@@ -40,6 +42,23 @@ export const EditOrganization: React.FC<any> = (props) => {
 			setShowLoader(false);
 		}
 	}, []);
+
+
+
+	useEffect(() => {
+		if (cycleMasterData.length) {
+			setShowLoader(false);
+			let cycles = cycleMasterData.map((cycle:any) => {
+				return {
+					...cycle,
+					label: cycle.cycleName,
+					value: cycle.cycleId,
+				}
+			});
+			setCycleList(cycles);
+			setSelectedCycle(cycles[1]);
+		}
+	}, [cycleMasterData]);
 
 	/**
 	 * Handle drawer actions
@@ -270,8 +289,8 @@ export const EditOrganization: React.FC<any> = (props) => {
 		console.log(name, value);
 	}
 
-	const onCycleSelect = () => {
-
+	const onCycleSelect = (value:any) => {
+		console.log(value);
 	}
 
 	return (
@@ -295,6 +314,8 @@ export const EditOrganization: React.FC<any> = (props) => {
 							showImageEditor={showImageEditor}
 							handleOrganisationFieldsChange={handleOrganisationFieldsChange}
 							onCycleSelect={onCycleSelect}
+							cycleList={cycleList}
+							selectedCycle={selectedCycle}
 						/>
 					</Box>
 				}

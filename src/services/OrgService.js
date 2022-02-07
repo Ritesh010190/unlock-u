@@ -23,4 +23,4 @@ export const updateOrganizationAPI = (data) => putRequest(`${UPDATE_ORGANIZATION
 export const deleteOrganizationAPI = (data) => deleteRequest(`${DELETE_ORGANIZATION}?${data}`, data);
 export const uploadLogoAPI = (data) => postRequest(`${UPLOAD_LOGO}`, data);
 export const getAllUsersAPI = (data) => getRequest(`${GET_ALL_USERS}?${data}`);
-export const getCycleMasterDataAPI = (data) => getRequest(`${GET_CYCLE_DATA}?${data}`);
+export const getCycleMasterDataAPI = (data) => getRequest(`${GET_CYCLE_DATA}`);

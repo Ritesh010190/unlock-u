@@ -28,6 +28,8 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 		getCyclesData,
 		onCycleSelect,
 		currentOrg,
+		cycleList,
+		selectedCycle,
 	} = props;
 	const { t } = useTranslation();
 	const [inlineEdit, setInlineEdit] = React.useState(false);
@@ -47,45 +49,6 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 			fetchOrganizationsList();
 		}
 	}, [listOrgResult]);
-
-	const options = [
-		{
-			"cycleId": 1,
-			"cycleName": "Monthly",
-			"value": 1,
-			"label": "Monthly",
-		},
-		{
-			"cycleId": 2,
-			"cycleName": "ByMonthly",
-			"value": 2,
-			"label": "ByMonthly",
-		},
-		{
-			"cycleId": 3,
-			"cycleName": "Quarterly",
-			"value": 3,
-			"label": "Quarterly",
-		},
-		{
-			"cycleId": 4,
-			"cycleName": "HalfYearly",
-			"value": 4,
-			"label": "HalfYearly",
-		},
-		{
-			"cycleId": 5,
-			"cycleName": "Annually",
-			"value": 5,
-			"label": "Annually",
-		},
-		{
-			"cycleId": 6,
-			"cycleName": "ThreeYears",
-			"value": 6,
-			"label": "ThreeYears",
-		}
-	];
 
 	const [selectedOption, setSelectedOption] = useState(null);
 
@@ -190,32 +153,34 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 												<CalendarIcon />
 												{t('timeFrameLabel')}
 											</FormLabel>
-											<MultiSelect
-												key={'rolesIdDropdown'}
-												id='roles-id-dropdown'
-												//selectedOptions={getUserFieldData(userDataFields.roleId)}
-												optionsList={options}
-												onSelectOption={(value: any) => {
-													onCycleSelect(value);
-												}}
-												customFilter={(option: any, searchText: any) => {
-													if (option.label.toLowerCase().includes(searchText.toLowerCase())) {
-														return true;
-													}
-												}}
-												placeHolder={t('timeFramePlaceholdar')}
-												noOptionsMessage={<NoSearchRecord />}
-												//showNoOptions={emptyRecords.roleId === true}
-												fetchAsyncData={false}
-												isSingleSelection={false}
-												performSearch={() => { }}
-												closeMenuOnSelect={true}
-												labelTemplate={'onlyLabel'}
-												isMulti={false}
-												selectClassName={`dropdown-default-wrapper`}
-												selectClassNamePrefix={'dropdown-default'}
-												disableSearch={true}
-											/>
+											{cycleList && cycleList.length > 0 &&
+												<MultiSelect
+													key={'rolesIdDropdown'}
+													id='roles-id-dropdown'
+													selectedOptions={selectedCycle}
+													optionsList={cycleList}
+													onSelectOption={(value: any) => {
+														onCycleSelect(value);
+													}}
+													customFilter={(option: any, searchText: any) => {
+														if (option.label.toLowerCase().includes(searchText.toLowerCase())) {
+															return true;
+														}
+													}}
+													placeHolder={t('timeFramePlaceholdar')}
+													noOptionsMessage={<NoSearchRecord />}
+													//showNoOptions={emptyRecords.roleId === true}
+													fetchAsyncData={false}
+													isSingleSelection={false}
+													performSearch={() => { }}
+													closeMenuOnSelect={true}
+													labelTemplate={'onlyLabel'}
+													isMulti={false}
+													selectClassName={`dropdown-default-wrapper`}
+													selectClassNamePrefix={'dropdown-default'}
+													disableSearch={true}
+												/>
+											}
 										</Box>
 									</Box>
 									<Box className='drawer-input-field drawer-input-field-col2'>
@@ -230,7 +195,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 													</Fragment>
 												}
 												placeholder={t('gracePeriodPlaceholdar')}
-												value={'0 Days'}
+												value={currentOrg.gracePeriod}
 												name='gracePeriod'
 												InputLabelProps={{
 													shrink: true,
@@ -255,7 +220,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 													</Fragment>
 												}
 												placeholder={t('cadencsNotificationPlaceholdar')}
-												value={'7 days'}
+												value={currentOrg.cadencsNotification}
 												name='cadencsNotification'
 												InputLabelProps={{
 													shrink: true,
