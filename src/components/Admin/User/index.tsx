@@ -315,7 +315,7 @@ export const User: React.FC<any> = (props) => {
 	/*========= Sorting End ============*/
 
 	/***** ==========  Pagination =========== *****/
-	const [pageIndex, setPageIndex] = useState(76);
+	const [pageIndex, setPageIndex] = useState(0);
 	const [pageSize, setPageSize] = useState(10);
 
 	const handleChangePage = (event: any, newPage: number) => {
