@@ -17,8 +17,6 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 		handleTabChange,
 		listOrgResult,
 		fetchOrganizationsList,
-		teamFormData,
-		setTeamFormData,
 		handleDeleteUser,
 		searchUser,
 		handleAssignModal,
@@ -27,7 +25,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 		showImageEditor,
 	} = props;
 	const { t } = useTranslation();
-	const [teamsOptions, setTeamsOptions] = useState<any>([]);
+
 	const [inlineEdit, setInlineEdit] = React.useState(false);
 
 	function a11yProps(index: number) {
@@ -44,29 +42,14 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 		if (!listOrgResult || listOrgResult.length === 0) {
 			fetchOrganizationsList();
 		}
-		if (listOrgResult) {
-			if (listOrgResult.entityList && listOrgResult.entityList.length > 0) {
-				setTeamsOptions(
-					listOrgResult.entityList.map((orgData: any) => {
-						return {
-							...orgData,
-							label: orgData.organisationName,
-							value: orgData.organisationId,
-							imagePath: orgData.orgLogo,
-							secondaryText: orgData.organisationHead,
-							count: orgData.employeeCount,
-						};
-					})
-				);
-			}
-		}
 	}, [listOrgResult]);
-	const setTeamFieldData = (field: string, value: any) => {
-		setTeamFormData({ ...teamFormData, [field]: value });
-		//setFormError({ ...formError, [field]: '' });
-		//setFormEdited(true);
-	};
 
+	const options = [
+		{ value: 'chocolate', label: 'Chocolate' },
+		{ value: 'strawberry', label: 'Strawberry' },
+		{ value: 'vanilla', label: 'Vanilla' },
+	];
+	const [selectedOption, setSelectedOption] = useState(null);
 	return (
 		<Fragment>
 			<Tabs
@@ -147,23 +130,46 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 							<Box className='drawer-blue-bg-full'>
 								<Box className='drawer-form-fields-group'>
 									<Box className='drawer-input-field drawer-input-field-col2'>
-										<Box className='field-col2'>
-											<TextField
-												id='timeFrame'
-												className=''
-												label={
-													<Fragment>
-														<CalendarIcon />
-														{t('timeFrameLabel')}
-													</Fragment>
-												}
-												placeholder={t('timeFramePlaceholdar')}
-												value={'0 Days'}
-												name='gracePeriod'
-												InputLabelProps={{
-													shrink: true,
+										<Box className={`field-col2`}>
+											<FormLabel>
+												<CalendarIcon />
+												{t('timeFrameLabel')}
+											</FormLabel>
+											<MultiSelect
+												key={'rolesIdDropdown'}
+												id='roles-id-dropdown'
+												//selectedOptions={getUserFieldData(userDataFields.roleId)}
+												optionsList={options}
+												onSelectOption={(value: any) => {
+													setSelectedOption(value);
 												}}
-												InputProps={{ 'aria-label': t('timeFramePlaceholdar'), disableUnderline: true }}
+												customFilter={(option: any, searchText: any) => {
+													if (option.label.toLowerCase().includes(searchText.toLowerCase())) {
+														return true;
+													}
+												}}
+												placeHolder={t('timeFramePlaceholdar')}
+												noOptionsMessage={<NoSearchRecord />}
+												//showNoOptions={emptyRecords.roleId === true}
+												fetchAsyncData={false}
+												isSingleSelection={false}
+												performSearch={() => {}}
+												closeMenuOnSelect={true}
+												labelTemplate={'onlyLabel'}
+												isMulti={false}
+												selectClassName={`dropdown-default-wrapper`}
+												selectClassNamePrefix={'dropdown-default'}
+												disableSearch={true}
+												// error={(formError[userDataFields.roleId] && formError[userDataFields.roleId]) || ''}
+												// helperText={
+												// 	formError[userDataFields.roleId] &&
+												// 	formError[userDataFields.roleId] && (
+												// 		<>
+												// 			<ErrorIcon />{' '}
+												// 			{(formError[userDataFields.roleId] && formError[userDataFields.roleId]) || ''}
+												// 		</>
+												// 	)
+												// }
 											/>
 										</Box>
 									</Box>
