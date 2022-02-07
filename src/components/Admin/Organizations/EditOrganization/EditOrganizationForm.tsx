@@ -23,9 +23,10 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 		searchEmployeeText,
 		assignedUser,
 		showImageEditor,
+		cycleMasterData,
+		getCyclesData,
 	} = props;
 	const { t } = useTranslation();
-
 	const [inlineEdit, setInlineEdit] = React.useState(false);
 
 	function a11yProps(index: number) {
@@ -34,7 +35,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 			'aria-controls': `admin-tabpanel-${index}`,
 		};
 	}
-	const handleDelete = () => {};
+	const handleDelete = () => { };
 	const handleClick = () => {
 		setInlineEdit(true);
 	};
@@ -45,11 +46,46 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 	}, [listOrgResult]);
 
 	const options = [
-		{ value: 'chocolate', label: 'Chocolate' },
-		{ value: 'strawberry', label: 'Strawberry' },
-		{ value: 'vanilla', label: 'Vanilla' },
+		{
+			"cycleId": 1,
+			"cycleName": "Monthly",
+			"value": 1,
+			"label": "Monthly",
+		},
+		{
+			"cycleId": 2,
+			"cycleName": "ByMonthly",
+			"value": 2,
+			"label": "ByMonthly",
+		},
+		{
+			"cycleId": 3,
+			"cycleName": "Quarterly",
+			"value": 3,
+			"label": "Quarterly",
+		},
+		{
+			"cycleId": 4,
+			"cycleName": "HalfYearly",
+			"value": 4,
+			"label": "HalfYearly",
+		},
+		{
+			"cycleId": 5,
+			"cycleName": "Annually",
+			"value": 5,
+			"label": "Annually",
+		},
+		{
+			"cycleId": 6,
+			"cycleName": "ThreeYears",
+			"value": 6,
+			"label": "ThreeYears",
+		}
 	];
+
 	const [selectedOption, setSelectedOption] = useState(null);
+
 	return (
 		<Fragment>
 			<Tabs
@@ -153,23 +189,13 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 												//showNoOptions={emptyRecords.roleId === true}
 												fetchAsyncData={false}
 												isSingleSelection={false}
-												performSearch={() => {}}
+												performSearch={() => { }}
 												closeMenuOnSelect={true}
 												labelTemplate={'onlyLabel'}
 												isMulti={false}
 												selectClassName={`dropdown-default-wrapper`}
 												selectClassNamePrefix={'dropdown-default'}
 												disableSearch={true}
-												// error={(formError[userDataFields.roleId] && formError[userDataFields.roleId]) || ''}
-												// helperText={
-												// 	formError[userDataFields.roleId] &&
-												// 	formError[userDataFields.roleId] && (
-												// 		<>
-												// 			<ErrorIcon />{' '}
-												// 			{(formError[userDataFields.roleId] && formError[userDataFields.roleId]) || ''}
-												// 		</>
-												// 	)
-												// }
 											/>
 										</Box>
 									</Box>

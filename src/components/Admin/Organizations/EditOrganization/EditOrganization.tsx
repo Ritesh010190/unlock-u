@@ -11,7 +11,7 @@ import ImageEditor from '../ImageEditor';
 import { EditOrganizationForm } from './EditOrganizationForm';
 
 export const EditOrganization: React.FC<any> = (props) => {
-	const { openEditOrgDrawer, handleClose, isEditRole } = props;
+	const { openEditOrgDrawer, handleClose, isEditRole, getCyclesData, cycleMasterData } = props;
 	const { t } = useTranslation();
 	const [selectedAddNewUserTab, setselectedAddNewUserTab] = useState<any>(0);
 	const [openUserDrawer, setOpenUserDrawer] = useState<boolean>(false);
@@ -28,7 +28,18 @@ export const EditOrganization: React.FC<any> = (props) => {
 	const [originalList, setOriginalList] = useState<any>([]);
 	const [searchEmployeeText, setSearchEmployeeText] = useState<any>('');
 	const [isImageEditor, setIsImageEditor] = useState(false);
+	const [showLoader, setShowLoader] = useState(false);
 
+
+	useEffect(() => {
+		if (!cycleMasterData.length) {
+			setShowLoader(true);
+			getCyclesData();
+		} else {
+			setShowLoader(false);
+		}
+	}, [cycleMasterData]);
+	
 	/**
 	 * Handle drawer actions
 	 */
@@ -249,6 +260,7 @@ export const EditOrganization: React.FC<any> = (props) => {
 	return (
 		<Fragment>
 			<MainDrawer
+				loader={showLoader}
 				open={openEditOrgDrawer}
 				transitionDuration={{ enter: 500, exit: 1000 }}
 				headerTitle={t('manageOrganizationLabel')}
