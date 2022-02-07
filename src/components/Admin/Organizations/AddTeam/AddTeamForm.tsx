@@ -38,7 +38,7 @@ export const AddTeamForm: React.FC<any> = (props) => {
 		};
 	}
 	const handleDelete = () => {};
-	
+
 	useEffect(() => {
 		setInlineEdit(!editForm);
 	}, [editForm]);
@@ -114,7 +114,7 @@ export const AddTeamForm: React.FC<any> = (props) => {
 											updateValue={(value: any) => {
 												setTeamFieldData('parentName', value);
 											}}
-											onSelectedUser={(user:any) => {
+											onSelectedUser={(user: any) => {
 												setTeamFieldData('leader', user);
 											}}
 											errorText={t('teamFieldValidationText')}

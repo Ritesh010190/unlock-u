@@ -13,16 +13,16 @@ export const AddTeam: React.FC<any> = (props) => {
 	const { openAddTeamDrawer, handleMenuClick, isEditRole } = props;
 	const { t } = useTranslation();
 	const [teamFormData, setTeamFormData] = useState<any>({
-		parentName:'',
-		imagePath:'',
+		parentName: '',
+		imagePath: '',
 		teamName: '',
-		teamId:0,
-		leader:{
-			firstName:'',
-			lastName:'',
+		teamId: 0,
+		leader: {
+			firstName: '',
+			lastName: '',
 			employeeId: '',
-			imagePath:''
-		}
+			imagePath: '',
+		},
 	});
 	const [selectedAddNewUserTab, setselectedAddNewUserTab] = useState<any>(0);
 	const [openUserDrawer, setOpenUserDrawer] = useState<boolean>(false);

@@ -131,11 +131,11 @@ export const TextInlineEdit: React.FC<any> = (props) => {
 							component='h2'
 							onDelete={() => {
 								onSelectedUser({
-									firstName:'',
-									lastName:'',
+									firstName: '',
+									lastName: '',
 									employeeId: '',
-									imagePath:''
-								})
+									imagePath: '',
+								});
 							}}
 						/>
 					</Box>
