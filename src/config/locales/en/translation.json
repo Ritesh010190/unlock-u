@@ -996,6 +996,7 @@
 	"gracePeriodLabel":"Grace Period to Update Progress",
 	"gracePeriodPlaceholdar":"Grace Period",
 	"gracePeriodShortText":"User can update the progress of OKRs after time frame ends",
-	"timeFrameLabel":"Time Frame to Achive OKRs",
-	"timeFramePlaceholdar":"Select Time Frame"
+	"timeFrameLabel":"Duration of OKR Cycle",
+	"timeFramePlaceholdar":"Select Time Frame",
+	"okrStartFrom":"OKR start from"
 }
