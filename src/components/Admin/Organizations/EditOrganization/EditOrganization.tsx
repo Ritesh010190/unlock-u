@@ -35,6 +35,7 @@ export const EditOrganization: React.FC<any> = (props) => {
 	const [selectedCycle, setSelectedCycle] = useState({});
 	const [organisationDetails, setOrganisationDetails] = useState<any>({});
 	const [selectedDate, setDate] = useState(moment('2020-12-12'));
+	const [errors, setErrors] = useState<any>({});
 
 	useEffect(() => {
 		if (!cycleMasterData.length) {
@@ -44,6 +45,12 @@ export const EditOrganization: React.FC<any> = (props) => {
 			setShowLoader(false);
 		}
 	}, []);
+
+	useEffect(() => {
+		if (currentOrg) {
+			setOrganisationDetails(currentOrg);
+		}
+	}, [currentOrg]);
 
 	useEffect(() => {
 		if (cycleMasterData.length) {
@@ -215,6 +222,7 @@ export const EditOrganization: React.FC<any> = (props) => {
 	 * @param e HTML Event
 	 */
 	const searchUser = (e: React.ChangeEvent<HTMLInputElement>) => {
+		debugger;
 		const { value } = e.target;
 		let originalAssignedUserList = [...assignedUsersCopy];
 		setSearchEmployeeText(value);
@@ -296,12 +304,19 @@ export const EditOrganization: React.FC<any> = (props) => {
 	};
 
 	const validateForm = () => {
-		return true;
+		let formErrors = { ...errors };
+		let isValidForm = true;
+		if (organisationDetails.organisationHead === '') {
+			isValidForm = false;
+			formErrors.organisationHead = t('organisationleaderErrorMessage');
+		}
+		setErrors(formErrors);
+		return isValidForm;
 	};
 
 	const handleOrganisationFieldsChange = (e: any) => {
 		const { name, value } = e.target;
-		let organisation = { ...currentOrg };
+		let organisation = { ...organisationDetails };
 		organisation[name] = parseInt(value);
 		setOrganisationDetails(organisation);
 		setFormEdited(true);
@@ -340,6 +355,23 @@ export const EditOrganization: React.FC<any> = (props) => {
 		}
 	};
 
+	const handleRemoveOrgHead = () => {
+		let organisation = { ...organisationDetails };
+		organisation.organisationHead = '';
+		organisation.employeeId = 0;
+		setOrganisationDetails(organisation);
+		setFormEdited(true);
+	}
+
+	const handleOrgHead = (user: any) => {
+		let organisation = { ...organisationDetails };
+		organisation.organisationHead = `${user.firstName} ${user.lastName}`;
+		organisation.employeeId = user.employeeId;
+		setOrganisationDetails(organisation);
+		setErrors({});
+		setFormEdited(true);
+	}
+
 	return (
 		<Fragment>
 			<MainDrawer
@@ -365,6 +397,10 @@ export const EditOrganization: React.FC<any> = (props) => {
 							onCycleSelect={onCycleSelect}
 							cycleList={cycleList}
 							selectedCycle={selectedCycle}
+							organisationDetails={organisationDetails}
+							handleRemoveOrgHead={handleRemoveOrgHead}
+							handleOrgHead={handleOrgHead}
+							errors={errors}
 						/>
 					</Box>
 				}
@@ -410,9 +446,9 @@ export const EditOrganization: React.FC<any> = (props) => {
 						<ImageEditor
 							{...props}
 							imagePath={currentOrg.orgLogo}
-							updateImageDataImagePath={() => {}}
-							handleFileChange={() => {}}
-							removeLogo={() => {}}
+							updateImageDataImagePath={() => { }}
+							handleFileChange={() => { }}
+							removeLogo={() => { }}
 						/>
 					</Box>
 				}

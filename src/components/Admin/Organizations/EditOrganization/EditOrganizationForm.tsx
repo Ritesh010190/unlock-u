@@ -19,6 +19,7 @@ import {
 import '../../styles/textInlineEdit.scss';
 import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../../../config/utils';
 import { DatePickerField } from '../../CommonComponent/DatePickerField';
+import { QuickSearchPopover } from '../../CommonComponent/QuickSearchPopover';
 
 export const EditOrganizationForm: React.FC<any> = (props) => {
 	const {
@@ -36,9 +37,12 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 		cycleMasterData,
 		getCyclesData,
 		onCycleSelect,
-		currentOrg,
+		organisationDetails,
 		cycleList,
 		selectedCycle,
+		handleRemoveOrgHead,
+		handleOrgHead,
+		errors,
 	} = props;
 	const { t } = useTranslation();
 	const [inlineEdit, setInlineEdit] = React.useState(false);
@@ -49,7 +53,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 			'aria-controls': `admin-tabpanel-${index}`,
 		};
 	}
-	const handleDelete = () => {};
+	const handleDelete = () => { };
 	const handleClick = () => {
 		setInlineEdit(true);
 	};
@@ -88,13 +92,13 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 										<Avatar
 											id='team-logo'
 											className='team-logo'
-											key={`user-icon-${currentOrg.id}`}
-											src={currentOrg.orgLogo}
+											key={`user-icon-${organisationDetails.id}`}
+											src={organisationDetails.orgLogo}
 										>
 											{getUserName({
 												firstName: '',
 												lastName: '',
-												fullName: currentOrg.organisationName,
+												fullName: organisationDetails.organisationName,
 											})}
 										</Avatar>
 										<div className='camera-icon' onClick={() => showImageEditor(true)}>
@@ -108,7 +112,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 											{!inlineEdit && (
 												<Box className='title-field' id='title-field'>
 													<Typography variant='h4'>
-														{currentOrg.organisationName}
+														{organisationDetails.organisationName}
 														<OKRButton
 															handleClick={(e) => handleClick()}
 															className='editIcon'
@@ -130,27 +134,38 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 											)}
 										</Box>
 										<Box className='leader-detail'>
-											{/* <OKRButton id='leader-btn' className='btn-link' icon={<LeaderIcon />} text={'Leader'} /> */}
-											<Chip
-												avatar={
-													<Avatar src={currentOrg.headImage || ''}>
-														{getUserName({
-															firstName: '',
-															lastName: '',
-															fullName: currentOrg.organisationHead,
-														})}
-													</Avatar>
-												}
-												label={currentOrg.organisationHead}
-												className='chip-avatar'
-												deleteIcon={
-													<span>
-														<CrossIcon />
-													</span>
-												}
-												onDelete={handleDelete}
-											/>
+											{organisationDetails.organisationHead ? (
+												<Chip
+													avatar={
+														<Avatar src={organisationDetails.headImage || ''}>
+															{getUserName({
+																firstName: '',
+																lastName: '',
+																fullName: organisationDetails.organisationHead,
+															})}
+														</Avatar>
+													}
+													label={organisationDetails.organisationHead}
+													className='chip-avatar'
+													deleteIcon={
+														<span>
+															<CrossIcon />
+														</span>
+													}
+													onDelete={handleRemoveOrgHead}
+												/>
+											) : (
+												<QuickSearchPopover
+													{...props}
+													// parentName={teamFormData.parentName}
+													leader={organisationDetails.organisationHead}
+													onSelectedUser={(user: any) => {
+														handleOrgHead(user)
+													}}
+												/>
+											)}
 										</Box>
+										{errors.organisationHead && <Typography>{errors.organisationHead}</Typography>}
 									</Box>
 								</Box>
 							</Box>
@@ -182,7 +197,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 													//showNoOptions={emptyRecords.roleId === true}
 													fetchAsyncData={false}
 													isSingleSelection={false}
-													performSearch={() => {}}
+													performSearch={() => { }}
 													closeMenuOnSelect={true}
 													labelTemplate={'onlyLabel'}
 													isMulti={false}
@@ -209,7 +224,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 													</Fragment>
 												}
 												placeholder={t('gracePeriodPlaceholdar')}
-												value={currentOrg.gracePeriod}
+												value={organisationDetails.gracePeriod}
 												name='gracePeriod'
 												InputLabelProps={{
 													shrink: true,
@@ -217,7 +232,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 												type='number'
 												InputProps={{
 													endAdornment: <InputAdornment position='end'>Days</InputAdornment>,
-													inputProps: { min: 0 },
+													inputProps: { min: 0, max: 90 },
 												}}
 												onChange={(e) => handleOrganisationFieldsChange(e)}
 											/>
@@ -239,7 +254,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 													</Fragment>
 												}
 												placeholder={t('cadencsNotificationPlaceholdar')}
-												value={currentOrg.cadencsNotification}
+												value={organisationDetails.cadencsNotification}
 												name='cadencsNotification'
 												InputLabelProps={{
 													shrink: true,
@@ -247,7 +262,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 												type='number'
 												InputProps={{
 													endAdornment: <InputAdornment position='end'>Days</InputAdornment>,
-													inputProps: { min: 0 },
+													inputProps: { min: 0, max: 30 },
 												}}
 												onChange={(e) => handleOrganisationFieldsChange(e)}
 											/>

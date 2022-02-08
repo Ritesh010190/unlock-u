@@ -137,6 +137,7 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 	};
 
 	const handleModulePermissionChange = (e: React.ChangeEvent<HTMLInputElement>, roleId: any, permission: any) => {
+		debugger;
 		e.preventDefault();
 		e.stopPropagation();
 		const { checked } = e.target;
@@ -146,6 +147,7 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 				return {
 					roleId: roleId,
 					isActive: checked,
+					
 					permissionId: permission.permissionId,
 				};
 			});
