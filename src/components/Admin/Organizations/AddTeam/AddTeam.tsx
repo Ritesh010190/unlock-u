@@ -97,7 +97,7 @@ export const AddTeam: React.FC<any> = (props) => {
 	};
 
 	//== ====Upload Logo Functions==== ==//
-	const imagePath = null;
+	const imagePath: any = null;
 	const [uploadingPic, setUploadingPic] = useState(false);
 	const avatarEditorRef = useRef<AvatarEditor>(null);
 	const [imageName, setImageName] = useState('');
@@ -131,7 +131,7 @@ export const AddTeam: React.FC<any> = (props) => {
 			setUploadingPic(true);
 			try {
 				if (image && avatarEditorRef && avatarEditorRef.current) {
-					const imageBase64 = avatarEditorRef.current?.getImageScaledToCanvas().toDataURL(image?.type || 'image/png');
+					const imageBase64 = avatarEditorRef.current?.getImageScaledToCanvas().toDataURL(image.type || 'image/png');
 					const file = DataURIToBlob(imageBase64);
 					updateImage(file, imageBase64);
 				} else {

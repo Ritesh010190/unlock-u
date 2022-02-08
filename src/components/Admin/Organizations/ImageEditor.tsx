@@ -10,7 +10,16 @@ import { DeleteIcon } from '../svg/CommonSvgIcon';
 import '../styles/imageEditor.scss';
 
 export const ImageEditor: React.FC<any> = (props) => {
-	const { handleFileChange, imagePath, showImageEditor, removeLogo, updateImageDataImagePath, image, setImage } = props;
+	const {
+		handleFileChange,
+		imagePath,
+		showImageEditor,
+		removeLogo,
+		updateImageDataImagePath,
+		image,
+		setImage,
+		avatarEditorRef,
+	} = props;
 
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
