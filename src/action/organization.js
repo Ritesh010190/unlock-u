@@ -130,7 +130,6 @@ export const getAllUsers = (data) => {
 	};
 };
 
-
 export const getParentTeam = (data) => {
 	return () => {
 		return getParentTeamsAPI(data);

@@ -41,4 +41,3 @@ export const BulkCsvTemplateUrl = `${BaseBlobUrl}/common/BulkUploadEmployeeTempl
 
 /** team management  */
 export const OkrTeamrManagement = `${BaseUrl}/team`;
-
