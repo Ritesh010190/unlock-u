@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { CalendarIcon } from '../svg/formElementIcons';
 
 export const DatePickerField: React.FC<any> = (props) => {
-	const { label, onDateChange, selectedDate } = props;
+	const { label, onDateChange, selectedDate, disabled } = props;
 	const { t } = useTranslation();
 
 	const TextFieldComponent = (props: any) => {
@@ -24,7 +24,7 @@ export const DatePickerField: React.FC<any> = (props) => {
 				<KeyboardDatePicker
 					disableToolbar={true}
 					autoOk
-					// disablePast
+					disabled={disabled}
 					fullWidth
 					minDate={moment().subtract(3, 'years')}
 					variant='inline'
