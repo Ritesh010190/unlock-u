@@ -147,7 +147,7 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 				return {
 					roleId: roleId,
 					isActive: checked,
-					
+
 					permissionId: permission.permissionId,
 				};
 			});

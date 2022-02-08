@@ -361,7 +361,7 @@ export const EditOrganization: React.FC<any> = (props) => {
 		organisation.employeeId = 0;
 		setOrganisationDetails(organisation);
 		setFormEdited(true);
-	}
+	};
 
 	const handleOrgHead = (user: any) => {
 		let organisation = { ...organisationDetails };
@@ -370,7 +370,7 @@ export const EditOrganization: React.FC<any> = (props) => {
 		setOrganisationDetails(organisation);
 		setErrors({});
 		setFormEdited(true);
-	}
+	};
 
 	return (
 		<Fragment>
@@ -446,9 +446,9 @@ export const EditOrganization: React.FC<any> = (props) => {
 						<ImageEditor
 							{...props}
 							imagePath={currentOrg.orgLogo}
-							updateImageDataImagePath={() => { }}
-							handleFileChange={() => { }}
-							removeLogo={() => { }}
+							updateImageDataImagePath={() => {}}
+							handleFileChange={() => {}}
+							removeLogo={() => {}}
 						/>
 					</Box>
 				}

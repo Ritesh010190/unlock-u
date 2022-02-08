@@ -8,16 +8,9 @@ import { UserAvatarGroup } from '../../CommonComponent/UserAvatarGroup';
 import { OKRButton } from '../../../Common/OKRButton';
 import { TextInlineEdit } from '../../CommonComponent/TextInlineEdit';
 import { CameraIcon, CrossIcon, EditIcon, NoOrgImgIcon } from '../../svg/CommonSvgIcon';
-import {
-	CalendarIcon,
-	CheckInReminderIcon,
-	ErrorIcon,
-	LeaderIcon,
-	TeamsIcon,
-	TimerIcon,
-} from '../../svg/formElementIcons';
+import { CalendarIcon, CheckInReminderIcon, TimerIcon } from '../../svg/formElementIcons';
 import '../../styles/textInlineEdit.scss';
-import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../../../config/utils';
+import { getUserName } from '../../../../config/utils';
 import { DatePickerField } from '../../CommonComponent/DatePickerField';
 import { QuickSearchPopover } from '../../CommonComponent/QuickSearchPopover';
 
@@ -34,8 +27,6 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 		assignedUser,
 		showImageEditor,
 		handleOrganisationFieldsChange,
-		cycleMasterData,
-		getCyclesData,
 		onCycleSelect,
 		organisationDetails,
 		cycleList,
@@ -53,7 +44,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 			'aria-controls': `admin-tabpanel-${index}`,
 		};
 	}
-	const handleDelete = () => { };
+	const handleDelete = () => {};
 	const handleClick = () => {
 		setInlineEdit(true);
 	};
@@ -62,8 +53,6 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 			fetchOrganizationsList();
 		}
 	}, [listOrgResult]);
-
-	const [selectedOption, setSelectedOption] = useState(null);
 
 	return (
 		<Fragment>
@@ -160,7 +149,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 													// parentName={teamFormData.parentName}
 													leader={organisationDetails.organisationHead}
 													onSelectedUser={(user: any) => {
-														handleOrgHead(user)
+														handleOrgHead(user);
 													}}
 												/>
 											)}
@@ -173,7 +162,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 							<Box className='drawer-blue-bg-full'>
 								<Box className='drawer-form-fields-group'>
 									<Box className='drawer-input-field drawer-input-field-col2'>
-										<Box className='field-col2'>
+										<Box className='field-col2 helperText-bottom'>
 											<FormLabel>
 												<CalendarIcon />
 												{t('timeFrameLabel')}
@@ -197,7 +186,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 													//showNoOptions={emptyRecords.roleId === true}
 													fetchAsyncData={false}
 													isSingleSelection={false}
-													performSearch={() => { }}
+													performSearch={() => {}}
 													closeMenuOnSelect={true}
 													labelTemplate={'onlyLabel'}
 													isMulti={false}
@@ -207,12 +196,12 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 												/>
 											)}
 										</Box>
-										<Box className='field-col2'>
+										<Box className='field-col2 helperText-bottom'>
 											<DatePickerField {...props} label={t('okrStartFrom')} />
 										</Box>
 									</Box>
 									<Box className='drawer-input-field drawer-input-field-col2'>
-										<Box className='field-col2'>
+										<Box className='field-col2 helperText-bottom'>
 											<TextField
 												id='gracePeriod'
 												className=''
@@ -242,7 +231,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 								</Box>
 								<Box className='drawer-form-fields-group'>
 									<Box className='drawer-input-field drawer-input-field-col2'>
-										<Box className='field-col2'>
+										<Box className='field-col2 helperText-bottom'>
 											<TextField
 												id='cadencsNotification'
 												fullWidth
