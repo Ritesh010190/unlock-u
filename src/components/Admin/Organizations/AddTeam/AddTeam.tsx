@@ -13,6 +13,18 @@ import { DialogComponent } from '../../CommonComponent/DialogComponent';
 export const AddTeam: React.FC<any> = (props) => {
 	const { openAddTeamDrawer, handleMenuClick, isEditRole } = props;
 	const { t } = useTranslation();
+	const [teamFormData, setTeamFormData] = useState<any>({
+		parentName: '',
+		imagePath: '',
+		teamName: '',
+		teamId: 0,
+		leader: {
+			firstName: '',
+			lastName: '',
+			employeeId: '',
+			imagePath: '',
+		},
+	});
 	const [selectedAddNewUserTab, setselectedAddNewUserTab] = useState<any>(0);
 	const [openUserDrawer, setOpenUserDrawer] = useState<boolean>(false);
 	const [assignedUser, setAssignedUser] = useState<any>([]);
@@ -286,6 +298,8 @@ export const AddTeam: React.FC<any> = (props) => {
 							handleDeleteUser={handleDeleteUser}
 							handleAssignModal={handleAssignModal}
 							showImageEditor={showImageEditor}
+							teamFormData={teamFormData}
+							setTeamFormData={setTeamFormData}
 						/>
 					</Box>
 				}

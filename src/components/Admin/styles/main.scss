@@ -72,11 +72,12 @@ body.admin-body-class {
 			padding: 0px 7px 0 0;
 			border-radius: 100px;
 			max-width: 200px;
-			background: #e8f2ff;
+			background: $otherColor24;
 			.MuiChip-avatar {
 				margin: 0px 9px 0 0px;
-				border: 1.4px solid #ffffff;
-				color: #ec6363;
+				border: 1.4px solid $whiteColor;
+				color: $otherColor25;
+				background: $otherColor24;
 				font-weight: $fontBold;
 				font-size: $fontSize6;
 				line-height: 24px;
@@ -108,7 +109,7 @@ body.admin-body-class {
 			.MuiChip-label {
 				font-size: $fontSize5;
 				line-height: $lineHeight6;
-				color: #425f87;
+				color: $otherColor25;
 				margin: 0;
 			}
 		}

@@ -60,17 +60,9 @@ export default function Profile(props) {
 	};
 
 	const isChangePasswordEnable = () => {
-		// const userDetailsString = getLocalStorageItem('userDetail');
-		// if (userDetailsString) {
-		// 	var userDetail = JSON.parse(userDetailsString);
-		// 	var domain = userDetail.emailId.substring(userDetail.emailId.lastIndexOf('@') + 1);
-		// 	AZURE_Created_domains.filter((string) => {
-		// 		if (string.toLowerCase().includes(domain)) {
-		// 			setChangePwdVisible(true);
-		// 		}
-		// 	});
-		// }
-		setChangePasswordVisible(false);
+		if (props.isFederationUserSuccess) {
+			setChangePasswordVisible(!props.isFederationUserResult);
+		}
 	};
 
 	return (
