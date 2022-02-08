@@ -338,6 +338,7 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 																),
 																color: getRandomColor(organisation.employeeTeamResponses?.colorCode),
 															}}
+															src={organisation.orgLogo || ''}
 														>
 															{getUserName({
 																firstName: '',

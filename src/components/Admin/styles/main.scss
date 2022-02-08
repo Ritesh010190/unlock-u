@@ -81,6 +81,11 @@ body.admin-body-class {
 				font-weight: $fontBold;
 				font-size: $fontSize6;
 				line-height: 24px;
+				width: 26px;
+				height: 26px;
+				.MuiAvatar-img {
+					@include border-radius(100%);
+				}
 			}
 			.MuiChip-deleteIcon {
 				display: flex;
