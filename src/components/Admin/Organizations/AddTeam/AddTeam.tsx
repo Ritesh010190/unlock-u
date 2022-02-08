@@ -10,7 +10,6 @@ import { Enums } from '../../../../config/enums';
 import ImageEditor from '../ImageEditor';
 import { DialogComponent } from '../../CommonComponent/DialogComponent';
 
-
 export const AddTeam: React.FC<any> = (props) => {
 	const { openAddTeamDrawer, handleMenuClick, isEditRole } = props;
 	const { t } = useTranslation();
@@ -265,7 +264,7 @@ export const AddTeam: React.FC<any> = (props) => {
 	 * @param e HTMLInputElement
 	 * @param type Number
 	 */
-	 const handleCloseAlertModal = (e: React.ChangeEvent<HTMLInputElement>, type: number) => {
+	const handleCloseAlertModal = (e: React.ChangeEvent<HTMLInputElement>, type: number) => {
 		e.preventDefault();
 		if (openUserDrawer) {
 			if (type === 1) {

@@ -53,7 +53,7 @@ export const EditOrganization: React.FC<any> = (props) => {
 					...cycle,
 					label: cycle.cycleName,
 					value: cycle.cycleId,
-				}
+				};
 			});
 			setCycleList(cycles);
 			setSelectedCycle(cycles[1]);
@@ -65,7 +65,7 @@ export const EditOrganization: React.FC<any> = (props) => {
 			//call save orgnisation method
 		}
 		// handleClose();
-	}
+	};
 
 	/**
 	 * Handle drawer actions
@@ -73,7 +73,7 @@ export const EditOrganization: React.FC<any> = (props) => {
 	const handleDrawerClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
 		event.preventDefault();
 		if (type === 'save') {
-			if(!formEdited){
+			if (!formEdited) {
 				handleClose();
 			} else {
 				handleOrgSave();
@@ -291,14 +291,13 @@ export const EditOrganization: React.FC<any> = (props) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [props.allUsers, openUserDrawer]);
 
-
 	const showImageEditor = (open: any) => {
 		setIsImageEditor(open);
 	};
 
 	const validateForm = () => {
 		return true;
-	}
+	};
 
 	const handleOrganisationFieldsChange = (e: any) => {
 		const { name, value } = e.target;
@@ -306,15 +305,15 @@ export const EditOrganization: React.FC<any> = (props) => {
 		organisation[name] = parseInt(value);
 		setOrganisationDetails(organisation);
 		setFormEdited(true);
-	}
+	};
 
 	useEffect(() => {
-		console.log('organisationDetails---------', organisationDetails)
+		console.log('organisationDetails---------', organisationDetails);
 	}, [organisationDetails]);
 
 	const onCycleSelect = (value: any) => {
 		setSelectedCycle(value);
-	}
+	};
 
 	const onDateChange = (date: any, value: any) => {
 		setDate(date);
@@ -411,9 +410,9 @@ export const EditOrganization: React.FC<any> = (props) => {
 						<ImageEditor
 							{...props}
 							imagePath={currentOrg.orgLogo}
-							updateImageDataImagePath={() => { }}
-							handleFileChange={() => { }}
-							removeLogo={() => { }}
+							updateImageDataImagePath={() => {}}
+							handleFileChange={() => {}}
+							removeLogo={() => {}}
 						/>
 					</Box>
 				}

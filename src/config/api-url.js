@@ -201,7 +201,5 @@ export const GET_EMPLOYEE_PERMISSION = `${AdminRoles}/employeePermissions`;
 export const SAVE_EMPLOYEE_PERMISSIONS = `${AdminRoles}/employeePermissions`;
 export const GET_ROLE_PERMISSION = `${AdminRoles}/roles/permissions`;
 
-
 // Cycle data
 export const GET_CYCLE_DATA = `${OkrTeam}/cycles`;
-

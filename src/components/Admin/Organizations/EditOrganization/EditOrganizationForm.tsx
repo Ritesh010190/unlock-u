@@ -49,7 +49,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 			'aria-controls': `admin-tabpanel-${index}`,
 		};
 	}
-	const handleDelete = () => { };
+	const handleDelete = () => {};
 	const handleClick = () => {
 		setInlineEdit(true);
 	};
@@ -89,7 +89,8 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 											id='team-logo'
 											className='team-logo'
 											key={`user-icon-${currentOrg.id}`}
-											src={currentOrg.orgLogo}>
+											src={currentOrg.orgLogo}
+										>
 											{getUserName({
 												firstName: '',
 												lastName: '',
@@ -132,14 +133,14 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 											{/* <OKRButton id='leader-btn' className='btn-link' icon={<LeaderIcon />} text={'Leader'} /> */}
 											<Chip
 												avatar={
-													<Avatar
-														src={currentOrg.headImage || ''}>
+													<Avatar src={currentOrg.headImage || ''}>
 														{getUserName({
 															firstName: '',
 															lastName: '',
 															fullName: currentOrg.organisationHead,
 														})}
-													</Avatar>}
+													</Avatar>
+												}
 												label={currentOrg.organisationHead}
 												className='chip-avatar'
 												deleteIcon={
@@ -162,7 +163,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 												<CalendarIcon />
 												{t('timeFrameLabel')}
 											</FormLabel>
-											{cycleList && cycleList.length > 0 &&
+											{cycleList && cycleList.length > 0 && (
 												<MultiSelect
 													key={'rolesIdDropdown'}
 													id='roles-id-dropdown'
@@ -181,7 +182,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 													//showNoOptions={emptyRecords.roleId === true}
 													fetchAsyncData={false}
 													isSingleSelection={false}
-													performSearch={() => { }}
+													performSearch={() => {}}
 													closeMenuOnSelect={true}
 													labelTemplate={'onlyLabel'}
 													isMulti={false}
@@ -189,7 +190,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 													selectClassNamePrefix={'dropdown-default'}
 													disableSearch={true}
 												/>
-											}
+											)}
 										</Box>
 										<Box className='field-col2'>
 											<DatePickerField {...props} label={t('okrStartFrom')} />
@@ -213,10 +214,10 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 												InputLabelProps={{
 													shrink: true,
 												}}
-												type="number"
+												type='number'
 												InputProps={{
 													endAdornment: <InputAdornment position='end'>Days</InputAdornment>,
-													inputProps: { min: 0 }
+													inputProps: { min: 0 },
 												}}
 												onChange={(e) => handleOrganisationFieldsChange(e)}
 											/>
@@ -243,10 +244,10 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 												InputLabelProps={{
 													shrink: true,
 												}}
-												type="number"
+												type='number'
 												InputProps={{
 													endAdornment: <InputAdornment position='end'>Days</InputAdornment>,
-													inputProps: { min: 0 }
+													inputProps: { min: 0 },
 												}}
 												onChange={(e) => handleOrganisationFieldsChange(e)}
 											/>
