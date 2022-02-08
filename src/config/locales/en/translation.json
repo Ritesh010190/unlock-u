@@ -999,6 +999,7 @@
 	"timeFrameLabel":"Duration of OKR Cycle",
 	"timeFramePlaceholdar":"Select Time Frame",
 	"okrStartFrom":"OKR start from",
+	"organisationleaderErrorMessage":"Please select Organisation leader",
 	"membersLabel":"Members",
 	"searchMember":"Search Member",
 	"searchLeader":"Search Leader"
