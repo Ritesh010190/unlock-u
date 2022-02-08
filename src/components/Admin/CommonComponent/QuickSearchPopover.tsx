@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { Box, Chip } from '@material-ui/core';
+import { Avatar, Box, Chip, ClickAwayListener, Paper } from '@material-ui/core';
 import { OKRButton } from '../../Common/OKRButton';
 import { useTranslation } from 'react-i18next';
 import { LeaderIcon } from '../svg/formElementIcons';
 import { SearchUserPopover } from '../../V2/Goals/SearchUserPopover';
+import { SearchUsers } from '../../Common/SearchUsers';
+import { CrossIcon } from '../svg/CommonSvgIcon';
 
 export const QuickSearchPopover: React.FC<any> = (props) => {
 	const { onSelectedUser, leader } = props;
@@ -15,6 +17,11 @@ export const QuickSearchPopover: React.FC<any> = (props) => {
 	const handleAddUsersClick = (event: any) => {
 		setAddUserAnchorEl(addUserAnchorEl ? null : event.currentTarget);
 		setAddUserOpen(true);
+		const element = document.getElementById('leader-btn');
+		console.log(element);
+		if (element) {
+			element.scrollIntoView({ behavior: 'smooth', block: 'start', inline: 'nearest' });
+		}
 	};
 	const handleSearchUserInputChange = (input: any, _searchUserRef: any) => {
 		if (input === '') {
@@ -24,15 +31,37 @@ export const QuickSearchPopover: React.FC<any> = (props) => {
 		}
 	};
 
+	const handleClose = (event: any) => {
+		setAddUserAnchorEl(null);
+		setAddUserOpen(false);
+	};
 	return (
 		<>
-			<Box className='leader-detail'>
+			<Box className='leader-detail user-quick-search-type1'>
 				{leader.firstName ? (
 					<Box>
-						<Chip
+						{/* <Chip
 							className={'chip'}
 							label={`${leader.firstName} ${leader.lastName}`}
 							component='h2'
+							onDelete={() => {
+								onSelectedUser({
+									firstName: '',
+									lastName: '',
+									employeeId: '',
+									imagePath: '',
+								});
+							}}
+						/> */}
+						<Chip
+							avatar={<Avatar src={''}>GM</Avatar>}
+							label={`${leader.firstName} ${leader.lastName}`}
+							className='chip-avatar'
+							deleteIcon={
+								<span>
+									<CrossIcon />
+								</span>
+							}
 							onDelete={() => {
 								onSelectedUser({
 									firstName: '',
@@ -46,15 +75,32 @@ export const QuickSearchPopover: React.FC<any> = (props) => {
 				) : (
 					<OKRButton
 						id='leader-btn'
-						className='btn-link'
+						className={`btn-link ${addUserOpen ? 'active' : ''}`}
 						icon={<LeaderIcon />}
 						text={'Leader'}
 						handleClick={(e) => handleAddUsersClick(e)}
 					/>
 				)}
+				{addUserOpen && (
+					<ClickAwayListener onClickAway={handleClose}>
+						<Box className='user-quick-search-popover'>
+							<Box className='connnector-icon'></Box>
+							<Box className='search-user-inner'>
+								<SearchUsers
+									module={'myGoal'}
+									{...props}
+									onSelectedUser={onSelectedUser}
+									defaultFocus={true}
+									onInputChange={handleSearchUserInputChange}
+									placeHolderText={t('searchLeader')}
+								/>
+							</Box>
+						</Box>
+					</ClickAwayListener>
+				)}
 			</Box>
-			<Box className='user-quick-search'>
-				<SearchUserPopover
+
+			{/* <SearchUserPopover
 					{...props}
 					addContributorAnchorEl={addUserAnchorEl}
 					addContributorOpen={addUserOpen}
@@ -69,8 +115,7 @@ export const QuickSearchPopover: React.FC<any> = (props) => {
 					handleSearchUserInputChange={handleSearchUserInputChange}
 					addUserInRole={true} //Flag to role only
 					popperAddClassName={'user-quick-search-popover'}
-				/>
-			</Box>
+				/> */}
 		</>
 	);
 };

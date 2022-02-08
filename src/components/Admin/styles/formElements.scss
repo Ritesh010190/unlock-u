@@ -55,6 +55,7 @@ body.admin-body-class {
 				display: none;
 			}
 			&.MuiInputBase-adornedEnd {
+				padding-right: 12px;
 				.MuiInputAdornment-positionEnd {
 					button {
 						svg {
@@ -237,9 +238,7 @@ body.admin-body-class {
 		&.drawer-input-field-col2 {
 			@include flex;
 			justify-content: space-between;
-			.MuiFormControl-root {
-				//width: 100%;
-			}
+
 			.helperText-bottom {
 				.MuiFormHelperText-root {
 					bottom: -26px !important;
@@ -315,7 +314,7 @@ body.admin-body-class {
 	.drawer-blue-bg-full {
 		background: $otherColor5;
 		padding: 0 3.75em;
-		padding-top: 2.5em;
+		//padding-top: 2.5em;
 		.drawer-input-field {
 			padding-left: 0;
 			padding-right: 0;
@@ -325,6 +324,7 @@ body.admin-body-class {
 		}
 		.drawer-form-fields-group {
 			border-color: $otherColor6;
+			padding-top: 2.5em;
 		}
 	}
 	.MuiFormLabel-root,
@@ -533,15 +533,16 @@ body.admin-body-class {
 .datepicker-popover {
 	border-radius: 6px !important;
 	box-shadow: 0px 0px 30px $primaryColor2Light2 !important;
-	width: 352px !important;
+	width: 356px !important;
 	max-height: 268px !important;
-	margin-left: 5px;
+	//margin-left: 5px;
 	@include custom-scrollbar;
 	.MuiPickersYearSelection-container {
 		display: flex;
 		flex-wrap: wrap;
 		align-content: stretch;
 		height: auto !important;
+		padding: 10px;
 		.MuiPickersYear-root {
 			flex: 1 0 25%;
 			cursor: pointer;
@@ -567,6 +568,7 @@ body.admin-body-class {
 	}
 	.MuiPickersMonthSelection-container {
 		width: 100%;
+		padding: 0 10px;
 		.MuiPickersMonth-root {
 			height: 60px !important;
 		}
@@ -575,5 +577,14 @@ body.admin-body-class {
 		min-height: 268px;
 		width: 100%;
 		max-width: 100%;
+	}
+}
+
+/**grace perid**/
+#gracePeriod-label {
+	svg {
+		path {
+			stroke: $primaryColor2;
+		}
 	}
 }

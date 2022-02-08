@@ -36,6 +36,9 @@ export const OkrTrial = `${BaseUrl}/okrtrial`;
 /** Admin */
 export const AdminRoles = `${BaseUrl}/okrauth`;
 
+/** OKR team */
+export const OkrTeam = `${BaseUrl}/team`;
+
 /**Bilk CSV Template url */
 export const BulkCsvTemplateUrl = `${BaseBlobUrl}/common/BulkUploadEmployeeTemplate.csv`;
 

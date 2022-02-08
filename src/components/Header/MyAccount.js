@@ -32,7 +32,7 @@ export default function MyAccount(props) {
 
 	useEffect(() => {
 		if (!props.isFederationUserSuccess) {
-			props.isFederationUser();
+			props.isFederationUser(userDetail.emailId);
 		}
 	}, []);
 

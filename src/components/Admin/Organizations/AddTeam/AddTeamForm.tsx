@@ -106,7 +106,7 @@ export const AddTeamForm: React.FC<any> = (props) => {
 								</Box>
 							</Box>
 							<Box className={`drawer-input-field drawer-input-field-col2`}>
-								<Box className={`field-col2 `}>
+								<Box className={`field-col2 helperText-bottom`}>
 									<FormLabel>
 										<TeamsIcon />
 										{t('parentTeamLabel')}
@@ -127,12 +127,12 @@ export const AddTeamForm: React.FC<any> = (props) => {
 												secondaryText: 'teamHeadName',
 												count: 'employeeCount',
 											}}
-											placeHolder={t('assignTeam')}
+											placeHolder={t('searcTeamLabel')}
 											isMulti={true}
 											isSingleSelection={true}
 											getOptions={getParentTeam}
 											closeMenuOnSelect={true}
-											selectClassName={'select-search-dropdown select-search-team-dropdown'}
+											selectClassName={'select-search-dropdown select-search-team-dropdown select-search-icon'}
 											selectClassNamePrefix={'react-select'}
 											//error={(formError[userDataFields.teamId] && formError[userDataFields.teamId]) || ''}
 											/*helperText={
@@ -151,16 +151,18 @@ export const AddTeamForm: React.FC<any> = (props) => {
 							</Box>
 
 							<Box className='drawer-blue-bg-full'>
-								<Box className='drawer-input-field'>
-									<UserAvatarGroup
-										{...props}
-										subTitle={t('addMembersLabel')}
-										helpText={t('addMembersShortText')}
-										handleAddUserClick={handleAssignModal}
-										assignedUserDetails={
-											assignedUser.length > 0 && assignedUser.map((item: any, index: number) => item)
-										}
-									/>
+								<Box className='drawer-form-fields-group'>
+									<Box className='drawer-input-field'>
+										<UserAvatarGroup
+											{...props}
+											subTitle={t('addMembersLabel')}
+											helpText={t('addMembersShortText')}
+											handleAddUserClick={handleAssignModal}
+											assignedUserDetails={
+												assignedUser.length > 0 && assignedUser.map((item: any, index: number) => item)
+											}
+										/>
+									</Box>
 								</Box>
 							</Box>
 						</>

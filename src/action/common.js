@@ -199,10 +199,10 @@ const isFederationUserFailed = (error) => ({
 	type: actionTypes.IS_FEDERATION_USER_FAILED,
 	error,
 });
-export const isFederationUser = (data) => {
+export const isFederationUser = (emailId) => {
 	return (dispatch) => {
 		dispatch(isFederationUserPending());
-		return isFederationUserApi()
+		return isFederationUserApi(emailId)
 			.then((response) => {
 				if (response.status === 200) {
 					dispatch(isFederationUserCompleted(response.data));

@@ -203,3 +203,5 @@ export const GET_ROLE_PERMISSION = `${AdminRoles}/roles/permissions`;
 
 //Add team
 export const GET_PARENT_TEAM = `${OkrTeamrManagement}/teams`;
+// Cycle data
+export const GET_CYCLE_DATA = `${OkrTeamrManagement}/cycles`;
