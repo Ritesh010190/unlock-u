@@ -29,68 +29,106 @@
 					}
 				}
 			}
-			.rbt-input-main {
-				font-family: $adminFontFamily;
-				font-size: $fontSize4;
-				line-height: 2.5em;
-				padding-left: 3.857em;
-				border: 0;
-				background-color: initial;
-				width: calc(100% - 1em);
-				color: $primaryColor2;
-			}
-			/**dropdown menu**/
-			.rbt-menu.dropdown-menu#async-pagination {
-				width: 360px !important;
-				max-height: 260px !important;
-				background-color: transparent;
-				box-shadow: none;
-				border-top: 1.4px solid $otherColor14;
-				margin-top: 1.5em;
-				@include custom-scrollbar-small-width;
-				&:before {
-					position: absolute;
-					top: 0;
-					left: 5em;
-					width: calc(100% - 5em);
-					height: 1.4px;
-					content: '';
+		}
+	}
+	.rbt-input-main {
+		font-family: $adminFontFamily;
+		font-size: $fontSize4;
+		line-height: 2.5em;
+		padding-left: 3.857em;
+		border: 0;
+		background-color: initial;
+		width: calc(100% - 1em);
+		color: $primaryColor2;
+	}
+	/**dropdown menu**/
+	.rbt-menu.dropdown-menu#async-pagination {
+		width: 360px !important;
+		max-height: 260px !important;
+		background-color: transparent;
+		box-shadow: none;
+		border-top: 1.4px solid $otherColor14;
+		margin-top: 1.5em;
+		@include custom-scrollbar-small-width;
+		&:before {
+			position: absolute;
+			top: 0;
+			left: 5em;
+			width: calc(100% - 5em);
+			height: 1.4px;
+			content: '';
+		}
+		.dropdown-item {
+			.search-result {
+				padding: 0.625em 1.25em;
+				border: none;
+				@include flex;
+				&:hover {
+					background: $otherColor14;
 				}
-				.dropdown-item {
-					.search-result {
-						padding: 0.625em 1.25em;
-						border: none;
-						@include flex;
-						&:hover {
-							background: $otherColor14;
-						}
-						.search-user-img {
-							margin-right: 0.625em;
-							.MuiAvatar-root {
-								width: 30px;
-								height: 30px;
-								margin-top: 0.3125em;
-								font-family: $adminFontFamily;
-								font-weight: $fontBold;
-							}
-						}
-						.search-user-info {
-							@include flex;
-							@include align-items(center);
-							.MuiTypography-body1 {
-								font-weight: $fontMedium;
-							}
-							.MuiTypography-body2 {
-								font-size: $fontSize6;
-								line-height: $lineHeight5;
-								color: $secondaryColor1;
-								text-transform: uppercase;
-								font-weight: $fontBold;
-							}
-						}
+				.search-user-img {
+					margin-right: 0.625em;
+					.MuiAvatar-root {
+						width: 30px;
+						height: 30px;
+						margin-top: 0.3125em;
+						font-family: $adminFontFamily;
+						font-weight: $fontBold;
+					}
+				}
+				.search-user-info {
+					@include flex;
+					@include align-items(center);
+					.MuiTypography-body1 {
+						font-weight: $fontMedium;
+					}
+					.MuiTypography-body2 {
+						font-size: $fontSize6;
+						line-height: $lineHeight5;
+						color: $secondaryColor1;
+						text-transform: uppercase;
+						font-weight: $fontBold;
 					}
 				}
 			}
+		}
+	}
+}
+.user-quick-search-type1 {
+	position: relative;
+	.user-quick-search-popover {
+		background: #fff;
+		@include box-shadow(2px 2px 30px $primaryColor2Light1);
+		@include border-radius(6px);
+		position: absolute !important;
+		width: 360px;
+		min-height: 52px;
+		padding: 15px 0 0 0;
+		z-index: 9999;
+	}
+	.search-user-inner {
+		.rbt {
+			> div {
+				&:first-child {
+					padding: 0 20px;
+					z-index: 9;
+					background: #fff;
+				}
+			}
+		}
+		.rbt-input-main {
+			background: url(../images/search-icon-blue.svg) no-repeat 0 center;
+			width: 100%;
+			padding-left: 24px;
+			font-size: 16px;
+			line-height: 22px;
+			margin-bottom: 13px;
+		}
+		.rbt-menu.dropdown-menu#async-pagination {
+			background: #fff !important;
+			@include box-shadow(2px 2px 30px $primaryColor2Light1);
+			margin-top: 13px !important;
+			margin-left: -20px;
 		}
 	}
 }

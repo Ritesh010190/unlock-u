@@ -995,10 +995,11 @@
 	"editOrgDetailsLabel":"Edit Org. Details",
 	"gracePeriodLabel":"Grace Period to Update Progress",
 	"gracePeriodPlaceholdar":"Grace Period",
-	"gracePeriodShortText":"User can update the progress of OKR after the OKR cycle is over",
+	"gracePeriodShortText":"User can update the progress of OKR after the OKR cycle ends",
 	"timeFrameLabel":"Duration of OKR Cycle",
 	"timeFramePlaceholdar":"Select Time Frame",
 	"okrStartFrom":"OKR start from",
 	"membersLabel":"Members",
-	"searchMember":"Search Member"
+	"searchMember":"Search Member",
+	"searchLeader":"Search Leader"
 }
