@@ -1,5 +1,5 @@
 import { Box } from '@material-ui/core';
-import React, { Fragment, useEffect, useState } from 'react';
+import React, { Fragment, useEffect, useState, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import AddUserDrawer from '../../AddRolePermission/AddUserDrawer';
 import { MainDrawer } from '../../CommonComponent/MainDrawer';
@@ -9,6 +9,8 @@ import _ from 'lodash';
 import { Enums } from '../../../../config/enums';
 import ImageEditor from '../ImageEditor';
 import { DialogComponent } from '../../CommonComponent/DialogComponent';
+import AvatarEditor from 'react-avatar-editor';
+import { createUUID } from '../../../../config/utils';
 
 export const AddTeam: React.FC<any> = (props) => {
 	const { openAddTeamDrawer, handleMenuClick, isEditRole } = props;
@@ -93,14 +95,59 @@ export const AddTeam: React.FC<any> = (props) => {
 			setOpenUserDrawer(!openUserDrawer);
 		}
 	};
+
+	//== ====Upload Logo Functions==== ==//
+	const imagePath = null;
+	const [uploadingPic, setUploadingPic] = useState(false);
+	const avatarEditorRef = useRef<AvatarEditor>(null);
+	const [imageName, setImageName] = useState('');
+	const [image, setImage] = useState(imagePath);
+	const updateImageDataImagePath = (formData: any, imageBase64: any) => {};
+
+	const updateImage = async (file: any, imageBase64: any) => {
+		if (file && imageBase64) {
+			const formData = new FormData();
+			const name = imageName && !imageName.includes('svg') ? imageName : `${createUUID}.png`;
+			formData.append('file', file, name);
+			updateImageDataImagePath(formData, imageBase64);
+		} else {
+			updateImageDataImagePath('', '');
+		}
+		showImageEditor(false);
+	};
+	const DataURIToBlob = (dataURI: any) => {
+		const splitDataURI = dataURI.split(',');
+		const byteString = splitDataURI[0].indexOf('base64') >= 0 ? atob(splitDataURI[1]) : decodeURI(splitDataURI[1]);
+		const mimeString = splitDataURI[0].split(':')[1].split(';')[0];
+
+		const ia = new Uint8Array(byteString.length);
+		for (let i = 0; i < byteString.length; i++) ia[i] = byteString.charCodeAt(i);
+
+		return new Blob([ia], { type: mimeString });
+	};
+
 	const handleImageEditiorClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
 		if (type === 'save') {
-		} else if (type === 'close') {
-			showImageEditor(false);
+			setUploadingPic(true);
+			try {
+				if (image && avatarEditorRef && avatarEditorRef.current) {
+					const imageBase64 = avatarEditorRef.current?.getImageScaledToCanvas().toDataURL(image?.type || 'image/png');
+					const file = DataURIToBlob(imageBase64);
+					updateImage(file, imageBase64);
+				} else {
+					updateImage('', '');
+				}
+			} catch (err) {
+				setUploadingPic(false);
+				console.log(err);
+			}
 		} else {
 			showImageEditor(false);
 		}
 	};
+
+	//=================================//
+
 	/**
 	 * Handle when user click on any records
 	 * @param selectedOptions Array
@@ -264,7 +311,7 @@ export const AddTeam: React.FC<any> = (props) => {
 	 * @param e HTMLInputElement
 	 * @param type Number
 	 */
-	 const handleCloseAlertModal = (e: React.ChangeEvent<HTMLInputElement>, type: number) => {
+	const handleCloseAlertModal = (e: React.ChangeEvent<HTMLInputElement>, type: number) => {
 		e.preventDefault();
 		if (openUserDrawer) {
 			if (type === 1) {
@@ -342,19 +389,15 @@ export const AddTeam: React.FC<any> = (props) => {
 				transitionDuration={{ enter: 500, exit: 1000 }}
 				children={
 					<Box className='drawer-inner-content'>
-						<ImageEditor
-							{...props}
-							imagePath={``}
-							updateImageDataImagePath={() => {}}
-							handleFileChange={() => {}}
-							removeLogo={() => {}}
-						/>
+						<ImageEditor {...props} imagePath handleFileChange={() => {}} removeLogo={() => {}} />
 					</Box>
 				}
 				saveButtonText={t('saveBtn')}
 				rightCloseBtn={true}
 				drawerClassName={'main-drawer-panel main-drawer-subpanel'}
 				handleDrawerClose={(event: any) => handleImageEditiorClose(event, 'close')}
+				// isSaveButtonDisabled={uploadingPic}
+				// onClick={onClickSave} disabled={uploadingPic}
 				handleSaveClick={(event: any) => handleImageEditiorClose(event, 'save')}
 				handleCancelClick={(event: any) => handleImageEditiorClose(event, 'cancel')}
 			/>
