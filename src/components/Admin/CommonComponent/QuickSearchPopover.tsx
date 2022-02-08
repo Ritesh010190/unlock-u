@@ -17,6 +17,11 @@ export const QuickSearchPopover: React.FC<any> = (props) => {
 	const handleAddUsersClick = (event: any) => {
 		setAddUserAnchorEl(addUserAnchorEl ? null : event.currentTarget);
 		setAddUserOpen(true);
+		const element = document.getElementById('leader-btn');
+		console.log(element);
+		if (element) {
+			element.scrollIntoView({ behavior: 'smooth', block: 'start', inline: 'nearest' });
+		}
 	};
 	const handleSearchUserInputChange = (input: any, _searchUserRef: any) => {
 		if (input === '') {

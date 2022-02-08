@@ -150,12 +150,12 @@
 				padding-left: 1.5em;
 				font-size: $fontSize3;
 				line-height: $lineHeight2;
-				margin-bottom: 0.9375em;
+				margin-bottom: 0.8125em;
 			}
 			.rbt-menu.dropdown-menu#async-pagination {
 				background: $whiteColor !important;
 				@include box-shadow(2px 2px 30px $primaryColor2Light1);
-				margin-top: 0.9375em !important;
+				margin-top: 0.8125em !important;
 				margin-left: -1.25em;
 			}
 		}
