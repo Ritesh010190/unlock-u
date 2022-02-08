@@ -1,14 +1,12 @@
 import { Box, Tabs, Tab, Typography, FormLabel, Avatar, Chip } from '@material-ui/core';
 import React, { Fragment, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { MultiSelect } from '../../CommonComponent/MultiSelect';
-import { NoSearchRecord } from '../../CommonComponent/NoSearchRecord';
+import { MultiSelectLoadMore } from '../../CommonComponent/MultiSelectLoadMore';
 import { ManageUserDrawerForm } from '../../AddRolePermission/ManageUserDrawerForm';
 import { UserAvatarGroup } from '../../CommonComponent/UserAvatarGroup';
-import { OKRButton } from '../../../Common/OKRButton';
 import { TextInlineEdit } from '../../CommonComponent/TextInlineEdit';
 import { CameraIcon } from '../../svg/CommonSvgIcon';
-import { ErrorIcon, LeaderIcon, TeamsIcon } from '../../svg/formElementIcons';
+import { TeamsIcon } from '../../svg/formElementIcons';
 import '../../styles/textInlineEdit.scss';
 import { QuickSearchPopover } from '../../CommonComponent/QuickSearchPopover';
 
@@ -16,8 +14,7 @@ export const AddTeamForm: React.FC<any> = (props) => {
 	const {
 		selectedAddNewUserTab,
 		handleTabChange,
-		listOrgResult,
-		fetchOrganizationsList,
+		getParentTeam,
 		teamFormData,
 		setTeamFormData,
 		handleDeleteUser,
@@ -38,33 +35,11 @@ export const AddTeamForm: React.FC<any> = (props) => {
 			'aria-controls': `admin-tabpanel-${index}`,
 		};
 	}
-	const handleDelete = () => {};
 
 	useEffect(() => {
 		setInlineEdit(!editForm);
 	}, [editForm]);
 
-	useEffect(() => {
-		if (!listOrgResult || listOrgResult.length === 0) {
-			fetchOrganizationsList();
-		}
-		if (listOrgResult) {
-			if (listOrgResult.entityList && listOrgResult.entityList.length > 0) {
-				setTeamsOptions(
-					listOrgResult.entityList.map((orgData: any) => {
-						return {
-							...orgData,
-							label: orgData.organisationName,
-							value: orgData.organisationId,
-							imagePath: orgData.orgLogo,
-							secondaryText: orgData.organisationHead,
-							count: orgData.employeeCount,
-						};
-					})
-				);
-			}
-		}
-	}, [listOrgResult]);
 	const setTeamFieldData = (field: string, value: any) => {
 		setTeamFormData({ ...teamFormData, [field]: value });
 		//setFormError({ ...formError, [field]: '' });
@@ -137,7 +112,7 @@ export const AddTeamForm: React.FC<any> = (props) => {
 										{t('parentTeamLabel')}
 									</FormLabel>
 									{
-										<MultiSelect
+										<MultiSelectLoadMore
 											key={'teamId'}
 											id='team-id-dropdown'
 											selectedOptions={teamFormData.teamId}
@@ -145,20 +120,18 @@ export const AddTeamForm: React.FC<any> = (props) => {
 											onSelectOption={(value: any) => {
 												setTeamFieldData('teamId', value);
 											}}
-											customFilter={(option: any, searchText: any) => {
-												if (option.label.toLowerCase().includes(searchText.toLowerCase())) {
-													return true;
-												}
+											fieldMap={{
+												label: 'teamName',
+												value: 'teamId',
+												imagePath: 'logoImagePath',
+												secondaryText: 'teamHeadName',
+												count: 'employeeCount',
 											}}
 											placeHolder={t('assignTeam')}
 											isMulti={true}
-											noOptionsMessage={<NoSearchRecord />}
-											showNoOptions={true}
-											fetchAsyncData={false}
 											isSingleSelection={true}
-											performSearch={(searchText: string) => {}}
+											getOptions={getParentTeam}
 											closeMenuOnSelect={true}
-											labelTemplate={'teamAvatarLabel'}
 											selectClassName={'select-search-dropdown select-search-team-dropdown'}
 											selectClassNamePrefix={'react-select'}
 											//error={(formError[userDataFields.teamId] && formError[userDataFields.teamId]) || ''}

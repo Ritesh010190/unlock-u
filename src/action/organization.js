@@ -10,6 +10,7 @@ import {
 	uploadLogoAPI,
 	getAllUsersAPI,
 	updateChildAPI,
+	getParentTeamsAPI,
 } from '../services/OrgService';
 
 export const fetchOrgPending = () => ({
@@ -126,6 +127,13 @@ export const getAllUsers = (data) => {
 			.catch((error) => {
 				dispatch(fetchAllUsersFailed(error));
 			});
+	};
+};
+
+
+export const getParentTeam = (data) => {
+	return () => {
+		return getParentTeamsAPI(data);
 	};
 };
 

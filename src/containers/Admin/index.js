@@ -18,6 +18,7 @@ import {
 	fetchOrganizationsList,
 	updatedOrganizationList,
 	getAllOrganisations,
+	getParentTeam,
 } from '../../action/organization';
 import {
 	addRolePermission,
@@ -210,6 +211,7 @@ const mapDispatchToProps = (dispatch) =>
 			getEmployeePermissionsById,
 			saveEmployeePermissions,
 			getRolePermissionByRoleId,
+			getParentTeam,
 		},
 		dispatch
 	);

@@ -998,5 +998,6 @@
 	"gracePeriodShortText":"User can update the progress of OKRs after time frame ends",
 	"timeFrameLabel":"Duration of OKR Cycle",
 	"timeFramePlaceholdar":"Select Time Frame",
-	"okrStartFrom":"OKR start from"
+	"okrStartFrom":"OKR start from",
+	"loadMore": "Load More"
 }

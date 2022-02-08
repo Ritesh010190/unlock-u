@@ -10,6 +10,7 @@ import {
 	AdminRoles,
 	OkrUserManagement,
 	OkrAuth,
+	OkrTeamrManagement
 } from './url';
 
 export const NOTIFICATION = `${NOTIFICATION_BASE_URL}/Notifications`;
@@ -199,3 +200,8 @@ export const ASSIGN_USER_TO_ROLE = `${AdminRoles}/employeeRole/assignRole`;
 export const GET_EMPLOYEE_PERMISSION = `${AdminRoles}/employeePermissions`;
 export const SAVE_EMPLOYEE_PERMISSIONS = `${AdminRoles}/employeePermissions`;
 export const GET_ROLE_PERMISSION = `${AdminRoles}/roles/permissions`;
+
+//Add team
+export const GET_PARENT_TEAM = `${OkrTeamrManagement}/teams`;
+
+
