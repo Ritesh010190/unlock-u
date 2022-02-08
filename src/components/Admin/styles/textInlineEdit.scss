@@ -71,12 +71,12 @@
 				text-transform: uppercase !important;
 				height: auto;
 				margin: 0;
-				padding: 0.25em 1em;
+				padding: 0.35em 1em;
 				background: $whiteColor;
 				@include border-radius(36px);
 				text-decoration: none;
-				&.btn-link.active {
-					@include border-radius(2px 2px 10px $primaryColor2Light1);
+				&.active {
+					@include box-shadow(2px 2px 10px $primaryColor2Light1);
 				}
 			}
 			.MuiChip-root.chip-avatar {

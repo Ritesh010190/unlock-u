@@ -70,7 +70,7 @@ export const QuickSearchPopover: React.FC<any> = (props) => {
 				) : (
 					<OKRButton
 						id='leader-btn'
-						className='btn-link'
+						className={`btn-link ${addUserOpen ? 'active' : ''}`}
 						icon={<LeaderIcon />}
 						text={'Leader'}
 						handleClick={(e) => handleAddUsersClick(e)}
@@ -79,6 +79,7 @@ export const QuickSearchPopover: React.FC<any> = (props) => {
 				{addUserOpen && (
 					<ClickAwayListener onClickAway={handleClose}>
 						<Box className='user-quick-search-popover'>
+							<Box className='connnector-icon'></Box>
 							<Box className='search-user-inner'>
 								<SearchUsers
 									module={'myGoal'}
