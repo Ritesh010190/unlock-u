@@ -3,12 +3,13 @@ import React, { Fragment, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import AddUserDrawer from '../../AddRolePermission/AddUserDrawer';
 import { MainDrawer } from '../../CommonComponent/MainDrawer';
-
+import moment from 'moment';
 import { useSnackbar } from 'notistack';
 import _ from 'lodash';
 import { Enums } from '../../../../config/enums';
 import ImageEditor from '../ImageEditor';
 import { EditOrganizationForm } from './EditOrganizationForm';
+import { DialogComponent } from '../../CommonComponent/DialogComponent';
 
 export const EditOrganization: React.FC<any> = (props) => {
 	console.log(props.currentOrg);
@@ -20,7 +21,7 @@ export const EditOrganization: React.FC<any> = (props) => {
 	const [assignedUsersCopy, setAssignedUsersCopy] = useState<any>([]);
 	const [selectedUserList, setSelectedUserList] = useState<any>([]);
 	const [modalOpen, setModalOpen] = useState(false);
-	const [userFormEdited, setUserFormEdited] = useState<boolean>(false);
+	const [formEdited, setFormEdited] = useState<boolean>(false);
 	const [userList, setUserList] = useState<any>([]);
 	const { enqueueSnackbar } = useSnackbar();
 	const [employeeList, setEmployeeList] = useState<any>([]);
@@ -32,7 +33,8 @@ export const EditOrganization: React.FC<any> = (props) => {
 	const [showLoader, setShowLoader] = useState(false);
 	const [cycleList, setCycleList] = useState([]);
 	const [selectedCycle, setSelectedCycle] = useState({});
-
+	const [organisationDetails, setOrganisationDetails] = useState<any>({});
+	const [selectedDate, setDate] = useState(moment('2020-12-12'));
 
 	useEffect(() => {
 		if (!cycleMasterData.length) {
@@ -43,12 +45,10 @@ export const EditOrganization: React.FC<any> = (props) => {
 		}
 	}, []);
 
-
-
 	useEffect(() => {
 		if (cycleMasterData.length) {
 			setShowLoader(false);
-			let cycles = cycleMasterData.map((cycle:any) => {
+			let cycles = cycleMasterData.map((cycle: any) => {
 				return {
 					...cycle,
 					label: cycle.cycleName,
@@ -60,15 +60,30 @@ export const EditOrganization: React.FC<any> = (props) => {
 		}
 	}, [cycleMasterData]);
 
+	const handleOrgSave = () => {
+		if (validateForm()) {
+			//call save orgnisation method
+		}
+		// handleClose();
+	}
+
 	/**
 	 * Handle drawer actions
 	 */
 	const handleDrawerClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
 		event.preventDefault();
 		if (type === 'save') {
-			handleClose();
+			if(!formEdited){
+				handleClose();
+			} else {
+				handleOrgSave();
+			}
 		} else if (type === 'cancel' || type === 'close') {
-			handleClose();
+			if (!formEdited) {
+				handleClose();
+			} else {
+				setModalOpen(true);
+			}
 		}
 	};
 	/**
@@ -94,7 +109,7 @@ export const EditOrganization: React.FC<any> = (props) => {
 			setAssignedUser([...assignedUser, ...selectedUserList]);
 			setAssignedUsersCopy(assignedUser);
 			setOpenUserDrawer(!openUserDrawer);
-			setUserFormEdited(true);
+			setFormEdited(true);
 			if (selectedUserList.length) {
 				// if (isEditRole) {
 				// 	showApiMsgs(t('roleApplied', { roleName: roleData.roleName }), 'success');
@@ -103,7 +118,7 @@ export const EditOrganization: React.FC<any> = (props) => {
 				showApiMsgs(t('wellDoneMsg', { numberOfUser: selectedUserList.length }), 'success');
 			}
 		} else if (type === 'close') {
-			if (userFormEdited) {
+			if (formEdited) {
 				setModalOpen(true);
 			} else {
 				setOpenUserDrawer(!openUserDrawer);
@@ -113,6 +128,7 @@ export const EditOrganization: React.FC<any> = (props) => {
 			setOpenUserDrawer(!openUserDrawer);
 		}
 	};
+
 	const handleImageEditiorClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
 		if (type === 'save') {
 		} else if (type === 'close') {
@@ -126,7 +142,7 @@ export const EditOrganization: React.FC<any> = (props) => {
 	 * @param selectedOptions Array
 	 */
 	const onSelectEmployee = (selectedOptions: any, actionMeta: any) => {
-		setUserFormEdited(true);
+		setFormEdited(true);
 		setEmployeeList(selectedOptions);
 	};
 
@@ -231,7 +247,7 @@ export const EditOrganization: React.FC<any> = (props) => {
 			assignedUserList.splice(index, 1);
 		}
 		setAssignedUser(assignedUserList);
-		setUserFormEdited(true);
+		setFormEdited(true);
 	};
 
 	/**
@@ -281,17 +297,49 @@ export const EditOrganization: React.FC<any> = (props) => {
 	};
 
 	const validateForm = () => {
-
+		return true;
 	}
 
 	const handleOrganisationFieldsChange = (e: any) => {
 		const { name, value } = e.target;
-		console.log(name, value);
+		let organisation = { ...currentOrg };
+		organisation[name] = parseInt(value);
+		setOrganisationDetails(organisation);
+		setFormEdited(true);
 	}
 
-	const onCycleSelect = (value:any) => {
-		console.log(value);
+	useEffect(() => {
+		console.log('organisationDetails---------', organisationDetails)
+	}, [organisationDetails]);
+
+	const onCycleSelect = (value: any) => {
+		setSelectedCycle(value);
 	}
+
+	const onDateChange = (date: any, value: any) => {
+		setDate(date);
+	};
+
+	/**
+	 * Handle alert dialog box
+	 * @param e HTMLInputElement
+	 * @param type Number
+	 */
+	const handleCloseAlertModal = (e: React.ChangeEvent<HTMLInputElement>, type: number) => {
+		e.preventDefault();
+		if (openUserDrawer) {
+			if (type === 1) {
+				setFormEdited(false);
+				setOpenUserDrawer(false);
+			}
+			setModalOpen(false);
+		} else {
+			if (type === 1) {
+				handleClose();
+			}
+			setModalOpen(false);
+		}
+	};
 
 	return (
 		<Fragment>
@@ -304,6 +352,8 @@ export const EditOrganization: React.FC<any> = (props) => {
 					<Box className='drawer-inner-content'>
 						<EditOrganizationForm
 							{...props}
+							selectedDate={selectedDate}
+							onDateChange={onDateChange}
 							assignedUser={assignedUser}
 							selectedAddNewUserTab={selectedAddNewUserTab}
 							handleTabChange={handleTabChange}
@@ -360,7 +410,7 @@ export const EditOrganization: React.FC<any> = (props) => {
 					<Box className='drawer-inner-content'>
 						<ImageEditor
 							{...props}
-							imagePath={``}
+							imagePath={currentOrg.orgLogo}
 							updateImageDataImagePath={() => { }}
 							handleFileChange={() => { }}
 							removeLogo={() => { }}
@@ -374,6 +424,15 @@ export const EditOrganization: React.FC<any> = (props) => {
 				handleSaveClick={(event: any) => handleImageEditiorClose(event, 'save')}
 				handleCancelClick={(event: any) => handleImageEditiorClose(event, 'cancel')}
 			/>
+
+			{modalOpen && (
+				<DialogComponent
+					module='information'
+					message={t('unSavedItemAlert')}
+					handleCloseModal={handleCloseAlertModal}
+					modalOpen={modalOpen}
+				/>
+			)}
 		</Fragment>
 	);
 };

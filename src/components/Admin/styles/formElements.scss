@@ -54,6 +54,16 @@ body.admin-body-class {
 			&:after {
 				display: none;
 			}
+			&.MuiInputBase-adornedEnd {
+				.MuiInputAdornment-positionEnd {
+					button {
+						svg {
+							width: 14px;
+							height: 14px;
+						}
+					}
+				}
+			}
 		}
 		.MuiSwitch-root {
 			width: 24px;
@@ -212,7 +222,7 @@ body.admin-body-class {
 .drawer-form-fields {
 	.drawer-form-fields-group {
 		padding-top: 1.875em;
-		border-top: 1px solid $primaryColor2Light3;
+		border-top: 1.4px solid $primaryColor2Light3;
 		.field-head {
 			padding: 0 3.75em 1.875em;
 		}
@@ -228,7 +238,7 @@ body.admin-body-class {
 			@include flex;
 			justify-content: space-between;
 			.MuiFormControl-root {
-				width: 100%;
+				//width: 100%;
 			}
 			.helperText-bottom {
 				.MuiFormHelperText-root {
@@ -307,16 +317,14 @@ body.admin-body-class {
 		padding: 0 3.75em;
 		padding-top: 2.5em;
 		.drawer-input-field {
-			// border-top: 1.4px solid #d5e7fd;
-			// padding-top: 2.5em;
 			padding-left: 0;
 			padding-right: 0;
-			&:first-child {
-				//border-top: 0px;
-			}
 			.MuiInputBase-root {
 				background: $whiteColor;
 			}
+		}
+		.drawer-form-fields-group {
+			border-color: $otherColor6;
 		}
 	}
 	.MuiFormLabel-root,
@@ -491,5 +499,81 @@ body.admin-body-class {
 				}
 			}
 		}
+	}
+}
+
+/**datepicker css start here**/
+.datepicker-text-field {
+	.MuiInputAdornment-positionEnd {
+		button {
+			position: absolute;
+			left: 0;
+			top: 0;
+			width: 100%;
+			height: 52px;
+			align-items: center;
+			padding: 0;
+			.MuiIconButton-label {
+				align-items: center;
+				justify-content: flex-end;
+				height: 100%;
+				svg {
+					margin-right: 11px;
+				}
+			}
+			.MuiTouchRipple-root {
+				display: none;
+			}
+			&:hover {
+				background: none;
+			}
+		}
+	}
+}
+.datepicker-popover {
+	border-radius: 6px !important;
+	box-shadow: 0px 0px 30px $primaryColor2Light2 !important;
+	width: 352px !important;
+	max-height: 268px !important;
+	margin-left: 5px;
+	@include custom-scrollbar;
+	.MuiPickersYearSelection-container {
+		display: flex;
+		flex-wrap: wrap;
+		align-content: stretch;
+		height: auto !important;
+		.MuiPickersYear-root {
+			flex: 1 0 25%;
+			cursor: pointer;
+			height: 50px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			margin: 0px !important;
+		}
+	}
+	.MuiTypography-subtitle1 {
+		color: $primaryColor2 !important;
+		font-weight: normal !important;
+		margin: 0px !important;
+	}
+	.MuiPickersMonth-monthSelected {
+		color: $primaryColor2 !important;
+		background: $otherColor9 !important;
+	}
+	.MuiPickersYear-yearSelected {
+		color: $primaryColor2 !important;
+		background: $otherColor9 !important;
+	}
+	.MuiPickersMonthSelection-container {
+		width: 100%;
+		.MuiPickersMonth-root {
+			height: 60px !important;
+		}
+	}
+	.MuiPickersBasePicker-pickerView {
+		min-height: 268px;
+		width: 100%;
+		max-width: 100%;
 	}
 }

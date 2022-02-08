@@ -1,4 +1,4 @@
-import { Box, Tabs, Tab, Typography, FormLabel, Avatar, Chip, TextField } from '@material-ui/core';
+import { Box, Tabs, Tab, Typography, FormLabel, Avatar, Chip, TextField, InputAdornment } from '@material-ui/core';
 import React, { Fragment, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { MultiSelect } from '../../CommonComponent/MultiSelect';
@@ -8,9 +8,17 @@ import { UserAvatarGroup } from '../../CommonComponent/UserAvatarGroup';
 import { OKRButton } from '../../../Common/OKRButton';
 import { TextInlineEdit } from '../../CommonComponent/TextInlineEdit';
 import { CameraIcon, CrossIcon, EditIcon, NoOrgImgIcon } from '../../svg/CommonSvgIcon';
-import { CalendarIcon, CheckInReminderIcon, ErrorIcon, LeaderIcon, TeamsIcon } from '../../svg/formElementIcons';
+import {
+	CalendarIcon,
+	CheckInReminderIcon,
+	ErrorIcon,
+	LeaderIcon,
+	TeamsIcon,
+	TimerIcon,
+} from '../../svg/formElementIcons';
 import '../../styles/textInlineEdit.scss';
 import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../../../config/utils';
+import { DatePickerField } from '../../CommonComponent/DatePickerField';
 
 export const EditOrganizationForm: React.FC<any> = (props) => {
 	const {
@@ -24,6 +32,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 		searchEmployeeText,
 		assignedUser,
 		showImageEditor,
+		handleOrganisationFieldsChange,
 		cycleMasterData,
 		getCyclesData,
 		onCycleSelect,
@@ -148,7 +157,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 							<Box className='drawer-blue-bg-full'>
 								<Box className='drawer-form-fields-group'>
 									<Box className='drawer-input-field drawer-input-field-col2'>
-										<Box className={`field-col2`}>
+										<Box className='field-col2'>
 											<FormLabel>
 												<CalendarIcon />
 												{t('timeFrameLabel')}
@@ -182,15 +191,19 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 												/>
 											}
 										</Box>
+										<Box className='field-col2'>
+											<DatePickerField {...props} label={t('okrStartFrom')} />
+										</Box>
 									</Box>
 									<Box className='drawer-input-field drawer-input-field-col2'>
 										<Box className='field-col2'>
 											<TextField
 												id='gracePeriod'
 												className=''
+												fullWidth
 												label={
 													<Fragment>
-														<CheckInReminderIcon />
+														<TimerIcon />
 														{t('gracePeriodLabel')}
 													</Fragment>
 												}
@@ -201,7 +214,11 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 													shrink: true,
 												}}
 												type="number"
-												InputProps={{ 'aria-label': t('gracePeriodPlaceholdar'), disableUnderline: true }}
+												InputProps={{
+													endAdornment: <InputAdornment position='end'>Days</InputAdornment>,
+													inputProps: { min: 0 }
+												}}
+												onChange={(e) => handleOrganisationFieldsChange(e)}
 											/>
 											<Typography className='short-des-text'>{t('gracePeriodShortText')}</Typography>
 										</Box>
@@ -212,6 +229,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 										<Box className='field-col2'>
 											<TextField
 												id='cadencsNotification'
+												fullWidth
 												className=''
 												label={
 													<Fragment>
@@ -225,7 +243,12 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 												InputLabelProps={{
 													shrink: true,
 												}}
-												InputProps={{ 'aria-label': t('cadencsNotificationPlaceholdar'), disableUnderline: true }}
+												type="number"
+												InputProps={{
+													endAdornment: <InputAdornment position='end'>Days</InputAdornment>,
+													inputProps: { min: 0 }
+												}}
+												onChange={(e) => handleOrganisationFieldsChange(e)}
 											/>
 											<Typography className='short-des-text'>{t('cadencsNotificationShortText')}</Typography>
 										</Box>
