@@ -542,7 +542,7 @@ body.admin-body-class {
 		flex-wrap: wrap;
 		align-content: stretch;
 		height: auto !important;
-		padding: 0 10px;
+		padding: 10px;
 		.MuiPickersYear-root {
 			flex: 1 0 25%;
 			cursor: pointer;
@@ -577,5 +577,14 @@ body.admin-body-class {
 		min-height: 268px;
 		width: 100%;
 		max-width: 100%;
+	}
+}
+
+/**grace perid**/
+#gracePeriod-label {
+	svg {
+		path {
+			stroke: $primaryColor2;
+		}
 	}
 }

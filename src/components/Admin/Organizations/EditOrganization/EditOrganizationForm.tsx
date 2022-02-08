@@ -158,7 +158,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 							<Box className='drawer-blue-bg-full'>
 								<Box className='drawer-form-fields-group'>
 									<Box className='drawer-input-field drawer-input-field-col2'>
-										<Box className='field-col2'>
+										<Box className='field-col2 helperText-bottom'>
 											<FormLabel>
 												<CalendarIcon />
 												{t('timeFrameLabel')}
@@ -192,12 +192,12 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 												/>
 											)}
 										</Box>
-										<Box className='field-col2'>
+										<Box className='field-col2 helperText-bottom'>
 											<DatePickerField {...props} label={t('okrStartFrom')} />
 										</Box>
 									</Box>
 									<Box className='drawer-input-field drawer-input-field-col2'>
-										<Box className='field-col2'>
+										<Box className='field-col2 helperText-bottom'>
 											<TextField
 												id='gracePeriod'
 												className=''
@@ -227,7 +227,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 								</Box>
 								<Box className='drawer-form-fields-group'>
 									<Box className='drawer-input-field drawer-input-field-col2'>
-										<Box className='field-col2'>
+										<Box className='field-col2 helperText-bottom'>
 											<TextField
 												id='cadencsNotification'
 												fullWidth

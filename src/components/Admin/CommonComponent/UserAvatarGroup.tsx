@@ -96,7 +96,7 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 				</Box>
 				<OKRButton className='add-btn2' icon={<AddIconSvg />} handleClick={handleAddUserClick} disabled={isDisabled} />
 				<Typography variant='subtitle1'>
-					<em>{subTitle || t('assigneUser')}</em>
+					<em>{subTitle || t('addMembersLabel')}</em>
 				</Typography>
 			</Box>
 			<Box className='help-text'>
