@@ -102,6 +102,8 @@ export const AddTeam: React.FC<any> = (props) => {
 	const avatarEditorRef = useRef<AvatarEditor>(null);
 	const [imageName, setImageName] = useState('');
 	const [image, setImage] = useState(imagePath);
+	const [formError, setFormError] = useState({});
+	const [orgData, setOrgData] = useState({ imagePath: '', imageName: '' });
 	const updateImageDataImagePath = (formData: any, imageBase64: any) => {};
 
 	const updateImage = async (file: any, imageBase64: any) => {
@@ -143,6 +145,25 @@ export const AddTeam: React.FC<any> = (props) => {
 			}
 		} else {
 			showImageEditor(false);
+		}
+	};
+
+	const handleFileChange = async (e: any, files: any) => {
+		setFormError({});
+		const file = files ? files : e.target.files[0];
+		const fSize = file.size;
+		const size = Math.round(fSize / 1024);
+		const fileType = file.type;
+		const format = ['image/jpg', 'image/svg+xml', 'image/png', 'image/jpeg'];
+		if (size >= 1024) {
+			setFormError({ fileSize: true });
+		} else if (!format.includes(fileType.toLowerCase())) {
+			setFormError({ fileType: true });
+		} else {
+			let fileData = { ...orgData, imageName: file.name, imagePath: file };
+			fileData = files ? fileData : { ...orgData, imagePath: file };
+			setFormError({});
+			setOrgData(fileData);
 		}
 	};
 
@@ -389,7 +410,14 @@ export const AddTeam: React.FC<any> = (props) => {
 				transitionDuration={{ enter: 500, exit: 1000 }}
 				children={
 					<Box className='drawer-inner-content'>
-						<ImageEditor {...props} imagePath handleFileChange={() => {}} removeLogo={() => {}} />
+						<ImageEditor
+							{...props}
+							imagePath
+							handleFileChange={handleFileChange}
+							removeLogo={() => {}}
+							setImage={setImage}
+							image={image}
+						/>
 					</Box>
 				}
 				saveButtonText={t('saveBtn')}
