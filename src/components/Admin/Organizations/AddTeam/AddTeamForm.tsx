@@ -5,10 +5,9 @@ import { MultiSelect } from '../../CommonComponent/MultiSelect';
 import { NoSearchRecord } from '../../CommonComponent/NoSearchRecord';
 import { ManageUserDrawerForm } from '../../AddRolePermission/ManageUserDrawerForm';
 import { UserAvatarGroup } from '../../CommonComponent/UserAvatarGroup';
-import { OKRButton } from '../../../Common/OKRButton';
 import { TextInlineEdit } from '../../CommonComponent/TextInlineEdit';
-import { CameraIcon } from '../../svg/CommonSvgIcon';
-import { ErrorIcon, LeaderIcon, TeamsIcon } from '../../svg/formElementIcons';
+import { CameraIcon, SearchIcon } from '../../svg/CommonSvgIcon';
+import { ErrorIcon, TeamsIcon } from '../../svg/formElementIcons';
 import '../../styles/textInlineEdit.scss';
 import { QuickSearchPopover } from '../../CommonComponent/QuickSearchPopover';
 
@@ -159,7 +158,7 @@ export const AddTeamForm: React.FC<any> = (props) => {
 											performSearch={(searchText: string) => {}}
 											closeMenuOnSelect={true}
 											labelTemplate={'teamAvatarLabel'}
-											selectClassName={'select-search-dropdown select-search-team-dropdown'}
+											selectClassName={'select-search-dropdown select-search-team-dropdown select-search-icon'}
 											selectClassNamePrefix={'react-select'}
 											//error={(formError[userDataFields.teamId] && formError[userDataFields.teamId]) || ''}
 											/*helperText={
