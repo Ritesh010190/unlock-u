@@ -21,4 +21,4 @@ export const getOrganizationObjectiveApi = (data) => getRequest(`${GET_ORGANIZAT
 export const getGuidedTourDataApi = (data) => getRequest(`${GUIDED_TOUR}`, data);
 export const getGuidedTourActivityDataApi = (data) => getRequest(`${GUIDED_TOUR_ANY_ACTIVITY}`);
 
-export const isFederationUserApi = () => getRequest(`${IS_FEDERATION_USER}`);
+export const isFederationUserApi = (emailId) => getRequest(`${IS_FEDERATION_USER}?emailId=${emailId}`);
