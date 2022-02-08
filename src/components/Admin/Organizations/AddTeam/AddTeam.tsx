@@ -217,7 +217,7 @@ export const AddTeam: React.FC<any> = (props) => {
 	const handleAssignModal = () => {
 		setSortOrder('asc');
 		setSearchEmployeeText('');
-		setAssignedUser(assignedUser);
+		setAssignedUser(assignedUsersCopy);
 		setOpenUserDrawer(!openUserDrawer);
 	};
 

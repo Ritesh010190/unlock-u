@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { CalendarIcon } from '../svg/formElementIcons';
 
 export const DatePickerField: React.FC<any> = (props) => {
-	const { label } = props;
+	const { label, onDateChange, selectedDate } = props;
 	const { t } = useTranslation();
 
 	const TextFieldComponent = (props: any) => {
@@ -18,14 +18,15 @@ export const DatePickerField: React.FC<any> = (props) => {
 		);
 	};
 
-	const [value, setValue] = useState(moment());
 	return (
 		<>
 			<MuiPickersUtilsProvider utils={DateFnsUtils}>
 				<KeyboardDatePicker
 					disableToolbar={true}
 					autoOk
+					// disablePast
 					fullWidth
+					minDate={moment().subtract(3, 'years')}
 					variant='inline'
 					format={'MMM , yyyy'}
 					id={'startFromDatePicker'}
@@ -36,8 +37,8 @@ export const DatePickerField: React.FC<any> = (props) => {
 							{label}
 						</>
 					}
-					value={value}
-					onChange={(e) => setValue}
+					value={selectedDate}
+					onChange={onDateChange}
 					keyboardIcon={<CalendarIcon />}
 					KeyboardButtonProps={{
 						'aria-label': t('CommonChangeDate'),

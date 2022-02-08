@@ -131,7 +131,7 @@ export const AddTeamForm: React.FC<any> = (props) => {
 								</Box>
 							</Box>
 							<Box className={`drawer-input-field drawer-input-field-col2`}>
-								<Box className={`field-col2 `}>
+								<Box className={`field-col2 helperText-bottom`}>
 									<FormLabel>
 										<TeamsIcon />
 										{t('parentTeamLabel')}
@@ -150,7 +150,7 @@ export const AddTeamForm: React.FC<any> = (props) => {
 													return true;
 												}
 											}}
-											placeHolder={t('assignTeam')}
+											placeHolder={t('searcTeamLabel')}
 											isMulti={true}
 											noOptionsMessage={<NoSearchRecord />}
 											showNoOptions={true}
@@ -178,16 +178,18 @@ export const AddTeamForm: React.FC<any> = (props) => {
 							</Box>
 
 							<Box className='drawer-blue-bg-full'>
-								<Box className='drawer-input-field'>
-									<UserAvatarGroup
-										{...props}
-										subTitle={t('addMembersLabel')}
-										helpText={t('addMembersShortText')}
-										handleAddUserClick={handleAssignModal}
-										assignedUserDetails={
-											assignedUser.length > 0 && assignedUser.map((item: any, index: number) => item)
-										}
-									/>
+								<Box className='drawer-form-fields-group'>
+									<Box className='drawer-input-field'>
+										<UserAvatarGroup
+											{...props}
+											subTitle={t('addMembersLabel')}
+											helpText={t('addMembersShortText')}
+											handleAddUserClick={handleAssignModal}
+											assignedUserDetails={
+												assignedUser.length > 0 && assignedUser.map((item: any, index: number) => item)
+											}
+										/>
+									</Box>
 								</Box>
 							</Box>
 						</>

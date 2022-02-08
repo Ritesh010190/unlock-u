@@ -988,6 +988,7 @@ class Tree extends React.Component {
 							{...this.props}
 							handleClose={this.handleClose}
 							openEditOrgDrawer={this.state.openEditOrgDrawer}
+							currentOrg={this.state.currentOrg}
 						/>
 					)}
 				</Fragment>

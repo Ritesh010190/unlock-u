@@ -32,14 +32,14 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 					disabled={!checkPermission(getPermissionResult?.employeePermissions, editExistingRole)}
 				/>
 				<Typography variant='subtitle1'>
-					<em>{t('addUserLabel')}</em>
+					<em>{t('addMembersLabel')}</em>
 				</Typography>
 			</Box>
 			<Fragment>
 				<Box className='drawer-input-field drawer-user-search-field'>
 					<TextField
 						className='user-search-field'
-						placeholder={'Search User'}
+						placeholder={t('searchMember')}
 						fullWidth
 						onChange={searchUser}
 						value={searchEmployeeText}
@@ -55,7 +55,7 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 				{assignedUser.length > 0 ? (
 					<Box className='users-listing users-listing-three-col'>
 						<Box className='userCount'>
-							<Typography variant='subtitle2'>{`(${assignedUser.length} ${t('users')})`}</Typography>
+							<Typography variant='subtitle2'>{`(${assignedUser.length} ${t('membersLabel')})`}</Typography>
 						</Box>
 
 						<Fragment>
