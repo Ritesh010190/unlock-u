@@ -46,9 +46,20 @@ export const AddTeam: React.FC<any> = (props) => {
 	/**
 	 * Handle drawer actions
 	 */
+	const uploadLogoHandler = async () => {
+		if (teamData.imagePath) {
+			const response = await props.uploadLogo(teamData.imagePath);
+			if (Boolean(response) && response.data && response.data.entity) {
+				setTeamData({ ...teamData, imagePath: response.data.entity });
+				console.log('response.data.entity;', response.data.entity);
+				return response.data.entity;
+			}
+		}
+	};
 	const handleDrawerClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
 		event.preventDefault();
 		if (type === 'save') {
+			uploadLogoHandler();
 		} else if (type === 'cancel' || type === 'close') {
 			handleMenuClick(event, 'addNewTeam');
 		}
@@ -97,18 +108,30 @@ export const AddTeam: React.FC<any> = (props) => {
 	};
 
 	//== ====Upload Logo Functions==== ==//
-	const imagePath: any = null;
+	const imagePath: any =
+		'https://unlockokrblobcdndev.azureedge.net/e648628f-f65c-40cc-8a28-c601daf26a89/OrganisationLogo/421ade31-0d77-4b46-b3d1-bcb705a98651.png';
 	const [uploadingPic, setUploadingPic] = useState(false);
 	const avatarEditorRef = useRef<AvatarEditor>(null);
 	const [imageName, setImageName] = useState('');
 	const [image, setImage] = useState(imagePath);
-	const updateImageDataImagePath = (formData: any, imageBase64: any) => {};
+	const [formError, setFormError] = useState({});
+	const [teamData, setTeamData] = useState({ imagePath: '', imageName: '' });
+	const [uploadedImage, setUploadedImage] = useState('');
+	const updateImageDataImagePath = (formData: any, imageBase64: any) => {
+		if (formData && imageBase64) {
+			formData && setTeamData({ ...teamData, imagePath: formData });
+			imageBase64 && setUploadedImage(imageBase64);
+		} else {
+			setTeamData({ ...teamData, imagePath: '' });
+			setUploadedImage('');
+		}
+	};
 
 	const updateImage = async (file: any, imageBase64: any) => {
 		if (file && imageBase64) {
 			const formData = new FormData();
-			const name = imageName && !imageName.includes('svg') ? imageName : `${createUUID}.png`;
-			formData.append('file', file, name);
+			const name = imageName && !imageName.includes('svg') ? imageName : createUUID() + '.png';
+			formData.append('formFile', file, name);
 			updateImageDataImagePath(formData, imageBase64);
 		} else {
 			updateImageDataImagePath('', '');
@@ -143,6 +166,25 @@ export const AddTeam: React.FC<any> = (props) => {
 			}
 		} else {
 			showImageEditor(false);
+		}
+	};
+
+	const handleFileChange = async (e: any, files: any) => {
+		setFormError({});
+		const file = files ? files : e.target.files[0];
+		const fSize = file.size;
+		const size = Math.round(fSize / 1024);
+		const fileType = file.type;
+		const format = ['image/jpg', 'image/svg+xml', 'image/png', 'image/jpeg'];
+		if (size >= 1024) {
+			setFormError({ fileSize: true });
+		} else if (!format.includes(fileType.toLowerCase())) {
+			setFormError({ fileType: true });
+		} else {
+			let fileData = { ...teamData, imageName: file.name, imagePath: file };
+			fileData = files ? fileData : { ...teamData, imagePath: file };
+			setFormError({});
+			setTeamData(fileData);
 		}
 	};
 
@@ -389,7 +431,15 @@ export const AddTeam: React.FC<any> = (props) => {
 				transitionDuration={{ enter: 500, exit: 1000 }}
 				children={
 					<Box className='drawer-inner-content'>
-						<ImageEditor {...props} imagePath handleFileChange={() => {}} removeLogo={() => {}} />
+						<ImageEditor
+							{...props}
+							imagePath={imagePath}
+							handleFileChange={handleFileChange}
+							removeLogo={() => {}}
+							setImage={setImage}
+							image={image}
+							avatarEditorRef={avatarEditorRef}
+						/>
 					</Box>
 				}
 				saveButtonText={t('saveBtn')}

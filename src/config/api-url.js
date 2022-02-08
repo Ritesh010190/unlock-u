@@ -11,6 +11,7 @@ import {
 	OkrUserManagement,
 	OkrAuth,
 	OkrTeamManagement,
+	TeamManagement,
 } from './url';
 
 export const NOTIFICATION = `${NOTIFICATION_BASE_URL}/Notifications`;
@@ -69,7 +70,7 @@ export const ADD_CHILD = `${UserManagement}/Organisation/AddChildOrganisation`;
 export const EDIT_CHILD = `${UserManagement}/Organisation/EditChildOrganisation`;
 
 export const DELETE_ORGANIZATION = `${UserManagement}/Organisation/DeleteOrganisation`;
-export const UPLOAD_LOGO = `${UserManagement}/Organisation/UploadLogo`;
+export const UPLOAD_LOGO = `${TeamManagement}/teams/UploadLogo`;
 export const OKR_MASTER_DATA = `${UserManagement}/Master/OkrMasterData`;
 
 /** ------OkrManagement------- */

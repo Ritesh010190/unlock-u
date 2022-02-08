@@ -8,6 +8,7 @@ export const NOTIFICATION_BASE_URL = `${BaseUrl}/notification/api/v2/OkrNotifica
 export const OkrUserManagement = `${BaseUrl}/user`;
 export const OkrAuth = `${BaseUrl}/okrauth`;
 export const UserManagement = `${BaseUrl}/admin/api`;
+export const TeamManagement = `${BaseUrl}/team`;
 
 /** okr management  */
 export const OkrManagement = `${BaseUrl}/okr/api`;

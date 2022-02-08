@@ -9,6 +9,7 @@ import { CameraIcon } from '../../svg/CommonSvgIcon';
 import { TeamsIcon } from '../../svg/formElementIcons';
 import '../../styles/textInlineEdit.scss';
 import { QuickSearchPopover } from '../../CommonComponent/QuickSearchPopover';
+import { getUserName } from '../../../../config/utils';
 
 export const AddTeamForm: React.FC<any> = (props) => {
 	const {
@@ -71,7 +72,13 @@ export const AddTeamForm: React.FC<any> = (props) => {
 									<NoOrgImgIcon />
 								</Avatar> */}
 										<Avatar id='team-logo' className='team-logo ' key={`user-icon-`} src={''}>
-											GM
+											{teamFormData.parentName
+												? getUserName({
+														firstName: '',
+														lastName: '',
+														fullName: teamFormData.parentName || '',
+												  })
+												: ''}
 										</Avatar>
 										<div className='camera-icon' onClick={() => showImageEditor(true)}>
 											<label htmlFor='file-input' className='upload-image-label'>
