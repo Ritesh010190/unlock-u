@@ -167,37 +167,36 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 												<CalendarIcon />
 												{t('timeFrameLabel')}
 											</FormLabel>
-											{cycleList && cycleList.length > 0 && (
-												<MultiSelect
-													key={'rolesIdDropdown'}
-													id='roles-id-dropdown'
-													selectedOptions={selectedCycle}
-													optionsList={cycleList}
-													onSelectOption={(value: any) => {
-														onCycleSelect(value);
-													}}
-													customFilter={(option: any, searchText: any) => {
-														if (option.label.toLowerCase().includes(searchText.toLowerCase())) {
-															return true;
-														}
-													}}
-													placeHolder={t('timeFramePlaceholdar')}
-													noOptionsMessage={<NoSearchRecord />}
-													//showNoOptions={emptyRecords.roleId === true}
-													fetchAsyncData={false}
-													isSingleSelection={false}
-													performSearch={() => {}}
-													closeMenuOnSelect={true}
-													labelTemplate={'onlyLabel'}
-													isMulti={false}
-													selectClassName={`dropdown-default-wrapper`}
-													selectClassNamePrefix={'dropdown-default'}
-													disableSearch={true}
-												/>
-											)}
+											<MultiSelect
+												key={'rolesIdDropdown'}
+												disabled={true}
+												id='roles-id-dropdown'
+												selectedOptions={selectedCycle}
+												optionsList={cycleList}
+												onSelectOption={(value: any) => {
+													onCycleSelect(value);
+												}}
+												customFilter={(option: any, searchText: any) => {
+													if (option.label.toLowerCase().includes(searchText.toLowerCase())) {
+														return true;
+													}
+												}}
+												placeHolder={t('timeFramePlaceholdar')}
+												noOptionsMessage={<NoSearchRecord />}
+												//showNoOptions={emptyRecords.roleId === true}
+												fetchAsyncData={false}
+												isSingleSelection={false}
+												performSearch={() => {}}
+												closeMenuOnSelect={true}
+												labelTemplate={'onlyLabel'}
+												isMulti={false}
+												selectClassName={`dropdown-default-wrapper`}
+												selectClassNamePrefix={'dropdown-default'}
+												disableSearch={true}
+											/>
 										</Box>
 										<Box className='field-col2 helperText-bottom'>
-											<DatePickerField {...props} label={t('okrStartFrom')} />
+											<DatePickerField {...props} label={t('okrStartFrom')} disabled={true}/>
 										</Box>
 									</Box>
 									<Box className='drawer-input-field drawer-input-field-col2'>
