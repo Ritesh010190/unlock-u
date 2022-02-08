@@ -53,7 +53,7 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 				<Tab label={isEditRole ? t('editRoleDetails') : t('roleDetail')} value={0} {...a11yProps(0)} />
 				{(assignedUser.length > 0 || props.isEditRole) && (
 					<Tab
-						label={`${t('manageUsers')} 
+						label={`${t('manageMembers')} 
 							${roleData?.getAssignUsers?.length > 0 ? '(' : ''}${
 							roleData?.getAssignUsers?.length > 0 ? roleData?.getAssignUsers?.length : ''
 						}${roleData?.getAssignUsers?.length > 0 ? ')' : ''}`}
