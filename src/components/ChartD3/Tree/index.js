@@ -23,6 +23,7 @@ import { FitToScreenIcon } from '../../../config/svg/ActionSvg';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import noRecordFound from '../../../images/search-placeholder.svg';
 import { EditOrganization } from '../../Admin/Organizations/EditOrganization/EditOrganization';
+import { AddTeam } from '../../Admin/Organizations/AddTeam/AddTeam';
 
 class Tree extends React.Component {
 	state = {
@@ -939,14 +940,14 @@ class Tree extends React.Component {
 					)}
 
 					{drawerProps.createType === 'editChild' && (
-						<CreateChild
+						<AddTeam
 							{...this.props}
-							{...drawerProps}
-							closeSlider={this.closeDrawer}
-							open={drawerProps.createType === 'editChild'}
+							isEditForm={true}
+							teamDetails={drawerProps.currentItem}
+							handleMenuClick={this.closeDrawer}
+							openAddTeamDrawer={drawerProps.createType === 'editChild'}
 						/>
 					)}
-
 					{drawerProps.createType === 'addUser' && (
 						<AddUser
 							handleDrawerClose={this.closeDrawer}

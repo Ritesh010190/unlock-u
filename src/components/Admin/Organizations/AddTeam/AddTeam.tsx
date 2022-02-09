@@ -13,7 +13,7 @@ import AvatarEditor from 'react-avatar-editor';
 import { createUUID } from '../../../../config/utils';
 
 export const AddTeam: React.FC<any> = (props) => {
-	const { openAddTeamDrawer, handleMenuClick, isEditRole, isEditForm } = props;
+	const { openAddTeamDrawer, handleMenuClick, isEditRole, isEditForm, teamDetails } = props;
 	const { t } = useTranslation();
 	const [teamFormData, setTeamFormData] = useState<any>({
 		imagePath: '',
@@ -43,8 +43,7 @@ export const AddTeam: React.FC<any> = (props) => {
 	const [isImageEditor, setIsImageEditor] = useState(false);
 
 	//== ====Upload Logo Functions==== ==//
-	const imagePath: any =
-		'https://unlockokrblobcdndev.azureedge.net/e648628f-f65c-40cc-8a28-c601daf26a89/OrganisationLogo/421ade31-0d77-4b46-b3d1-bcb705a98651.png';
+	const imagePath: any = '';
 	const [uploadingPic, setUploadingPic] = useState(false);
 	const avatarEditorRef = useRef<AvatarEditor>(null);
 	const [imageName, setImageName] = useState('');
@@ -52,6 +51,34 @@ export const AddTeam: React.FC<any> = (props) => {
 	const [formError, setFormError] = useState({});
 	const [teamData, setTeamData] = useState({ imagePath: '', imageName: '' });
 	const [uploadedImage, setUploadedImage] = useState('');
+	const [formEdited, setFormEdited] = useState<boolean>(false);
+
+	useEffect(() => {
+		if (isEditForm === true && teamDetails) {
+			let teamFormDetails = Object.assign({}, teamFormData);
+			teamFormDetails.teamName = teamDetails.teamName;
+			teamFormDetails.imagePath = teamDetails.logoImagePath;
+			setImage(teamDetails.logoImagePath);
+			teamFormDetails.teamLeaderId = {
+				fullName: teamDetails.teamHeadName,
+				imagePath: teamDetails.teamHeadImage,
+				employeeId: teamDetails.teamHeadId,
+			};
+			if (teamDetails.parent && teamDetails.parent.teamName) {
+				teamFormDetails.parentId = [
+					{
+						label: teamDetails.parent.teamName,
+						value: teamDetails.parent.teamId,
+						imagePath: teamDetails.parent.logoImagePath,
+						secondaryText: teamDetails.parent.teamHeadName,
+						count: teamDetails.parent.employeeCount,
+					},
+				];
+			}
+			setTeamFormData(teamFormDetails);
+			console.log(teamDetails, teamFormDetails);
+		}
+	}, [teamDetails]);
 
 	const showImageEditor = (open: any) => {
 		setIsImageEditor(open);
@@ -94,6 +121,7 @@ export const AddTeam: React.FC<any> = (props) => {
 			setUploadingPic(true);
 			try {
 				if (image && avatarEditorRef && avatarEditorRef.current) {
+					setFormEdited(true);
 					const imageBase64 = avatarEditorRef.current?.getImageScaledToCanvas().toDataURL(image.type || 'image/png');
 					const file = DataURIToBlob(imageBase64);
 					updateImage(file, imageBase64);
@@ -106,6 +134,7 @@ export const AddTeam: React.FC<any> = (props) => {
 			}
 		} else {
 			showImageEditor(false);
+			setImage(uploadedImage);
 		}
 	};
 
@@ -136,6 +165,7 @@ export const AddTeam: React.FC<any> = (props) => {
 				return response.data.entity;
 			}
 		}
+		return '';
 	};
 
 	const validateForm = () => {
@@ -145,10 +175,10 @@ export const AddTeam: React.FC<any> = (props) => {
 			errorList['teamName'] = 'Please enter Team Name';
 			isValid = false;
 		}
-		if (!teamFormData.teamLeaderId || !teamFormData.teamLeaderId.employeeId) {
+		/*if (!teamFormData.teamLeaderId || !teamFormData.teamLeaderId.employeeId) {
 			errorList['teamLeaderId'] = 'Please select Team Leader';
 			isValid = false;
-		}
+		}*/
 		if (!teamFormData.parentId || teamFormData.parentId.length === 0) {
 			errorList['parentId'] = 'Please select Parent Team';
 			isValid = false;
@@ -157,8 +187,8 @@ export const AddTeam: React.FC<any> = (props) => {
 		return isValid;
 	};
 	const createTeam = async (event: any) => {
-		//console.log(assignedUser);
 		if (validateForm()) {
+			let teamImagePath = await uploadLogoHandler();
 			let createPayload: any = {};
 			createPayload.teamName = teamFormData.teamName;
 			if (teamFormData.teamLeaderId && teamFormData.teamLeaderId.employeeId) {
@@ -176,10 +206,10 @@ export const AddTeam: React.FC<any> = (props) => {
 					};
 				});
 			}
+			createPayload.imagePath = teamImagePath;
 			let response: any = {};
-			//console.log(teamFormData, createPayload)
 			if (isEditForm === true) {
-				//createPayload.teamId = 1;
+				createPayload.teamId = teamDetails.teamId;
 				response = await props.updateTeam(createPayload);
 			} else {
 				response = await props.addTeam(createPayload);
@@ -208,9 +238,12 @@ export const AddTeam: React.FC<any> = (props) => {
 		event.preventDefault();
 		if (type === 'save') {
 			createTeam(event);
-			//uploadLogoHandler();
 		} else if (type === 'cancel' || type === 'close') {
-			handleMenuClick(event, 'addNewTeam');
+			if (formEdited) {
+				setModalOpen(true);
+			} else {
+				handleMenuClick(event, 'addNewTeam');
+			}
 		}
 	};
 	/**
@@ -232,7 +265,7 @@ export const AddTeam: React.FC<any> = (props) => {
 
 	const handleAddUserDrawerClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
 		if (type === 'save') {
-			// setFormEdited(true);
+			setFormEdited(true);
 			setAssignedUser([...assignedUser, ...selectedUserList]);
 			setAssignedUsersCopy(assignedUser);
 			setOpenUserDrawer(!openUserDrawer);
@@ -423,6 +456,11 @@ export const AddTeam: React.FC<any> = (props) => {
 				setOpenUserDrawer(false);
 			}
 			setModalOpen(false);
+		} else if (openAddTeamDrawer) {
+			if (type === 1) {
+				handleMenuClick(e, 'addNewTeam');
+			}
+			setModalOpen(false);
 		} else {
 			if (type === 1) {
 				handleMenuClick();
@@ -436,7 +474,7 @@ export const AddTeam: React.FC<any> = (props) => {
 			<MainDrawer
 				open={openAddTeamDrawer}
 				transitionDuration={{ enter: 500, exit: 1000 }}
-				headerTitle={t('addTeamLabel')}
+				headerTitle={isEditForm ? t('editTeamLabel') : t('addTeamLabel')}
 				children={
 					<Box className='drawer-inner-content'>
 						<AddTeamForm
@@ -453,10 +491,13 @@ export const AddTeam: React.FC<any> = (props) => {
 							setTeamFormData={setTeamFormData}
 							formError={formError}
 							setFormError={setFormError}
+							image={image}
+							setFormEdited={setFormEdited}
+							isEditForm={isEditForm}
 						/>
 					</Box>
 				}
-				saveButtonText={t('saveBtn')}
+				saveButtonText={isEditForm ? t('update') : t('saveBtn')}
 				handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
 				handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
 				handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}

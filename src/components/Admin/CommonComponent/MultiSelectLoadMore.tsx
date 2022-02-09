@@ -24,6 +24,8 @@ export const MultiSelectLoadMore: React.FC<any> = (props) => {
 		id,
 		fieldMap,
 		getOptions,
+		disabled,
+		isMenuOpen
 	} = props;
 	const { t } = useTranslation();
 
@@ -192,7 +194,12 @@ export const MultiSelectLoadMore: React.FC<any> = (props) => {
 				}}
 				onMenuOpen={() => {
 					performSearch();
+					isMenuOpen(true);
 				}}
+				onMenuClose={() => {
+					isMenuOpen(false);
+				}}
+				isDisabled={disabled === true}
 			/>
 			{helperText && helperText !== '' ? <p className='MuiFormHelperText-root Mui-error'>{helperText}</p> : <></>}
 		</Box>

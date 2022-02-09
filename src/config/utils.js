@@ -381,7 +381,7 @@ export const isModulePermission = (moduleId, moduleName, permissionName) => {
 export function find(array, name) {
 	const result = array.filter(function search(a) {
 		let children;
-		if (a.organisationName.toLowerCase().includes(name.toLowerCase())) {
+		if (a.teamName.toLowerCase().includes(name.toLowerCase())) {
 			a._collapsed = false;
 			a.highlight = true;
 			return true;

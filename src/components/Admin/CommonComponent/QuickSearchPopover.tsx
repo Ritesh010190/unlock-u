@@ -38,7 +38,7 @@ export const QuickSearchPopover: React.FC<any> = (props) => {
 	return (
 		<>
 			<Box className='leader-detail user-quick-search-type1'>
-				{leader.firstName ? (
+				{leader && (leader.firstName || leader.fullName) ? (
 					<Box>
 						<Chip
 							avatar={
@@ -46,11 +46,11 @@ export const QuickSearchPopover: React.FC<any> = (props) => {
 									{getUserName({
 										firstName: leader.firstName || '',
 										lastName: leader.lastName || '',
-										fullName: leader.label || '',
+										fullName: leader.label || leader.fullName || '',
 									})}
 								</Avatar>
 							}
-							label={`${leader.firstName} ${leader.lastName}`}
+							label={leader.fullName ? leader.fullName : `${leader.firstName} ${leader.lastName}`}
 							className='chip-avatar'
 							deleteIcon={
 								<span>
@@ -88,6 +88,7 @@ export const QuickSearchPopover: React.FC<any> = (props) => {
 										onSelectedUser(user[0]);
 										setAddUserOpen(false);
 									}}
+									addUserInRole={true}
 									defaultFocus={true}
 									onInputChange={handleSearchUserInputChange}
 									placeHolderText={t('searchLeader')}

@@ -10,6 +10,7 @@ import { ErrorIcon, TeamsIcon } from '../../svg/formElementIcons';
 import '../../styles/textInlineEdit.scss';
 import { QuickSearchPopover } from '../../CommonComponent/QuickSearchPopover';
 import { getUserName } from '../../../../config/utils';
+import AvatarEditor from 'react-avatar-editor';
 
 export const AddTeamForm: React.FC<any> = (props) => {
 	const {
@@ -28,10 +29,12 @@ export const AddTeamForm: React.FC<any> = (props) => {
 		formError,
 		setFormError,
 		setFormEdited,
+		image,
+		isEditForm,
 	} = props;
 	const { t } = useTranslation();
-	const [teamsOptions, setTeamsOptions] = useState<any>([]);
 	const [inlineEdit, setInlineEdit] = React.useState(false);
+	const [isMenuOpen, setIsMenuOpen] = React.useState(false);
 
 	function a11yProps(index: number) {
 		return {
@@ -47,7 +50,7 @@ export const AddTeamForm: React.FC<any> = (props) => {
 	const setTeamFieldData = (field: string, value: any) => {
 		setTeamFormData({ ...teamFormData, [field]: value });
 		setFormError({ ...formError, [field]: '' });
-		//setFormEdited(true);
+		setFormEdited(true);
 	};
 
 	return (
@@ -59,7 +62,7 @@ export const AddTeamForm: React.FC<any> = (props) => {
 				aria-label='Admin Tabs'
 			>
 				<Tab label={t('teamDetailsLabel')} value={0} {...a11yProps(0)} />
-				{assignedUser.length > -1 && <Tab label={`${t('manageMembers')}`} value={1} {...a11yProps(1)} />}
+				{assignedUser.length > 0 && <Tab label={`${t('manageMembers')}`} value={1} {...a11yProps(1)} />}
 			</Tabs>
 
 			<Box className='drawer-tabs-panel'>
@@ -69,7 +72,7 @@ export const AddTeamForm: React.FC<any> = (props) => {
 							<Box className='drawer-input-field'>
 								<Box className='user-team-detail'>
 									<div className='team-logo-wrapper' id='team-avatar' onClick={() => showImageEditor(true)}>
-										{teamFormData.teamName ? (
+										{teamFormData.teamName && !image ? (
 											<Avatar id='team-logo' className='team-logo ' key={`user-icon-`} src={''}>
 												{teamFormData.teamName
 													? getUserName({
@@ -79,6 +82,22 @@ export const AddTeamForm: React.FC<any> = (props) => {
 													  })
 													: ''}
 											</Avatar>
+										): image ? (
+											<Box className='profile-avatar'>
+												<AvatarEditor
+													image={image}
+													width={45}
+													height={50}
+													border={0}
+													borderRadius={250}
+													rotate={0}
+													disableBoundaryChecks={false}
+													// @ts-expect-error
+													disableHiDPIScaling={false}
+													id='team-logo'
+													className='team-logo image-section'
+												/>
+											</Box>
 										) : (
 											<Avatar id='team-logo' className='team-logo no-org-image' key={`user-icon-`} src={''}>
 												<NoOrgImgIcon />
@@ -111,7 +130,7 @@ export const AddTeamForm: React.FC<any> = (props) => {
 									</Box>
 								</Box>
 							</Box>
-							<Box className={`drawer-input-field drawer-input-field-col2`}>
+							<Box className={`drawer-input-field drawer-input-field-col2 ${isMenuOpen ? 'label-active': ''}`}>
 								<Box className={`field-col2 helperText-bottom`}>
 									<FormLabel>
 										<TeamsIcon />
@@ -122,7 +141,6 @@ export const AddTeamForm: React.FC<any> = (props) => {
 											key={'parentId'}
 											id='team-id-dropdown'
 											selectedOptions={teamFormData.parentId}
-											optionsList={teamsOptions}
 											onSelectOption={(value: any) => {
 												setTeamFieldData('parentId', value);
 											}}
@@ -149,6 +167,8 @@ export const AddTeamForm: React.FC<any> = (props) => {
 													</>
 												)
 											}
+											disabled={isEditForm === true}
+											isMenuOpen={setIsMenuOpen}
 										/>
 									}
 									<Typography className='short-des-text'>{t('parentTeamShortText')}</Typography>
