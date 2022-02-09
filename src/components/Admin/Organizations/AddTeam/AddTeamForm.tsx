@@ -90,7 +90,7 @@ export const AddTeamForm: React.FC<any> = (props) => {
 						<>
 							<Box className='drawer-input-field'>
 								<Box className='user-team-detail'>
-									<div className='team-logo-wrapper' id='team-avatar'>
+									<div className='team-logo-wrapper' id='team-avatar' onClick={() => showImageEditor(true)}>
 										{teamFormData.parentName ? (
 											<Avatar id='team-logo' className='team-logo ' key={`user-icon-`} src={''}>
 												{teamFormData.parentName
@@ -106,7 +106,7 @@ export const AddTeamForm: React.FC<any> = (props) => {
 												<NoOrgImgIcon />
 											</Avatar>
 										)}
-										<div className='camera-icon' onClick={() => showImageEditor(true)}>
+										<div className='camera-icon'>
 											<label htmlFor='file-input' className='upload-image-label'>
 												<CameraIcon />
 											</label>
