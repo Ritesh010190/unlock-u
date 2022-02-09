@@ -138,7 +138,6 @@ export const AddTeam: React.FC<any> = (props) => {
 		}
 	};
 
-	
 	const validateForm = () => {
 		let errorList: any = {};
 		let isValid = true;

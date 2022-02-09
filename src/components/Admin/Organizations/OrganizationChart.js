@@ -72,7 +72,9 @@ const OrganizationChart = (props) => {
 									<></>
 								)}
 							</Fragment>
-						) : <Box style={{height: 38}} className='map-delete-icon'></Box>}
+						) : (
+							<Box style={{ height: 38 }} className='map-delete-icon'></Box>
+						)}
 					</CardActions>
 				</Card>
 			</div>
