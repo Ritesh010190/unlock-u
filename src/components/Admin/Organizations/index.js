@@ -52,9 +52,9 @@ export default function Organizations(props) {
 		setSearchClear(false);
 		getOrgList()
 			.then((response) => {
+				console.log('response========>', response);
 				if (response.status === 200) {
 					showLoader(false);
-					// props.callAPI(false);
 					if (response.data && response.data.entityList) {
 						setOrganizationList(response.data.entityList);
 						const data = response.data.entityList;
