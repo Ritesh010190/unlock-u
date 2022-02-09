@@ -8,7 +8,7 @@ import { UserAvatarGroup } from '../../CommonComponent/UserAvatarGroup';
 import { OKRButton } from '../../../Common/OKRButton';
 import { TextInlineEdit } from '../../CommonComponent/TextInlineEdit';
 import { CameraIcon, CrossIcon, EditIcon, NoOrgImgIcon } from '../../svg/CommonSvgIcon';
-import { CalendarIcon, CheckInReminderIcon, TimerIcon } from '../../svg/formElementIcons';
+import { CalendarIcon, CheckInReminderIcon, ErrorIcon, TimerIcon } from '../../svg/formElementIcons';
 import '../../styles/textInlineEdit.scss';
 import { getUserName } from '../../../../config/utils';
 import { DatePickerField } from '../../CommonComponent/DatePickerField';
@@ -153,8 +153,13 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 													}}
 												/>
 											)}
+											{errors.organisationHead && (
+												<Typography className='search-error'>
+													<ErrorIcon />
+													{errors.organisationHead}
+												</Typography>
+											)}
 										</Box>
-										{errors.organisationHead && <Typography>{errors.organisationHead}</Typography>}
 									</Box>
 								</Box>
 							</Box>
@@ -196,7 +201,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 											/>
 										</Box>
 										<Box className='field-col2 helperText-bottom'>
-											<DatePickerField {...props} label={t('okrStartFrom')} disabled={true}/>
+											<DatePickerField {...props} label={t('okrStartFrom')} disabled={true} />
 										</Box>
 									</Box>
 									<Box className='drawer-input-field drawer-input-field-col2'>
