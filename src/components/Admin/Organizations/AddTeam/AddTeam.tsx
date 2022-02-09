@@ -76,7 +76,6 @@ export const AddTeam: React.FC<any> = (props) => {
 				];
 			}
 			setTeamFormData(teamFormDetails);
-			console.log(teamDetails, teamFormDetails);
 		}
 	}, [teamDetails]);
 

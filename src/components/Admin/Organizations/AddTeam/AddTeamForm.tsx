@@ -82,7 +82,7 @@ export const AddTeamForm: React.FC<any> = (props) => {
 													  })
 													: ''}
 											</Avatar>
-										): image ? (
+										) : image ? (
 											<Box className='profile-avatar'>
 												<AvatarEditor
 													image={image}
@@ -130,7 +130,7 @@ export const AddTeamForm: React.FC<any> = (props) => {
 									</Box>
 								</Box>
 							</Box>
-							<Box className={`drawer-input-field drawer-input-field-col2 ${isMenuOpen ? 'label-active': ''}`}>
+							<Box className={`drawer-input-field drawer-input-field-col2 ${isMenuOpen ? 'label-active' : ''}`}>
 								<Box className={`field-col2 helperText-bottom`}>
 									<FormLabel>
 										<TeamsIcon />

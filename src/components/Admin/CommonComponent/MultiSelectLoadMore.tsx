@@ -25,7 +25,7 @@ export const MultiSelectLoadMore: React.FC<any> = (props) => {
 		fieldMap,
 		getOptions,
 		disabled,
-		isMenuOpen
+		isMenuOpen,
 	} = props;
 	const { t } = useTranslation();
 

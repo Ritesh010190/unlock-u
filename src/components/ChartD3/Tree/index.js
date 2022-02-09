@@ -931,11 +931,10 @@ class Tree extends React.Component {
 					)}
 
 					{drawerProps.createType === 'addChild' && (
-						<CreateChild
+						<AddTeam
 							{...this.props}
-							{...drawerProps}
-							closeSlider={this.closeDrawer}
-							open={drawerProps.createType === 'addChild'}
+							handleMenuClick={this.closeDrawer}
+							openAddTeamDrawer={drawerProps.createType === 'addChild'}
 						/>
 					)}
 
