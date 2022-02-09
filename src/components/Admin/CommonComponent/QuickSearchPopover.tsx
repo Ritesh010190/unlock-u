@@ -33,7 +33,7 @@ export const QuickSearchPopover: React.FC<any> = (props) => {
 	return (
 		<>
 			<Box className='leader-detail user-quick-search-type1'>
-				{leader.firstName ? (
+				{leader?.firstName ? (
 					<Box>
 						{/* <Chip
 							className={'chip'}

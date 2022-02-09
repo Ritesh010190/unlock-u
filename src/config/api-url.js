@@ -204,3 +204,5 @@ export const GET_ROLE_PERMISSION = `${AdminRoles}/roles/permissions`;
 
 // Cycle data
 export const GET_CYCLE_DATA = `${OkrTeam}/cycles`;
+export const GET_PARENT_ORGANSATION = `${OkrTeam}/organization/parent`;
+export const UPDATE_PARENT_ORGANSATION = `${OkrTeam}/organization`;

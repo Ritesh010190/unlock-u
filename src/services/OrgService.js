@@ -11,6 +11,8 @@ import {
 	GET_ALL_USERS,
 	EDIT_CHILD,
 	GET_CYCLE_DATA,
+	GET_PARENT_ORGANSATION,
+	UPDATE_PARENT_ORGANSATION,
 } from '../config/api-url';
 
 export const getOrgListApi = (data) => getRequest(`${LIST_ORG}`, data);
@@ -24,3 +26,5 @@ export const deleteOrganizationAPI = (data) => deleteRequest(`${DELETE_ORGANIZAT
 export const uploadLogoAPI = (data) => postRequest(`${UPLOAD_LOGO}`, data);
 export const getAllUsersAPI = (data) => getRequest(`${GET_ALL_USERS}?${data}`);
 export const getCycleMasterDataAPI = (data) => getRequest(`${GET_CYCLE_DATA}`);
+export const getParentOrganizationAPI = (data) => getRequest(`${GET_PARENT_ORGANSATION}`, data);
+export const updateParentOrganizationAPI = (data) => putRequest(`${UPDATE_PARENT_ORGANSATION}`, data);

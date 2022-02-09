@@ -11,6 +11,8 @@ import {
 	getAllUsersAPI,
 	updateChildAPI,
 	getCycleMasterDataAPI,
+	getParentOrganizationAPI,
+	updateParentOrganizationAPI,
 } from '../services/OrgService';
 
 export const fetchOrgPending = () => ({
@@ -204,5 +206,41 @@ export const getCyclesData = (data) => {
 			.catch((error) => {
 				dispatch(getCycleDetailsFailed(error));
 			});
+	};
+};
+
+/** Get parent organisation */
+
+const getParentOrgPending = () => ({
+	type: actionTypes.GET_PARENT_ORGANISATION_PENDING,
+});
+
+const getParentOrgCompleted = (payload) => ({
+	type: actionTypes.GET_PARENT_ORGANISATION_SUCCESS,
+	payload,
+});
+
+const getParentOrgFailed = (error) => ({
+	type: actionTypes.GET_PARENT_ORGANISATION_FAILED,
+	error,
+});
+
+export const getParentOrganization = (data) => {
+	return (dispatch) => {
+		dispatch(getParentOrgPending());
+		return getParentOrganizationAPI(data)
+			.then((response) => {
+				dispatch(getParentOrgCompleted(response.data));
+			})
+			.catch((error) => {
+				dispatch(getParentOrgFailed(error));
+			});
+	};
+};
+
+/** Save Parent organisation */
+export const updateParentOrganisation = (data) => {
+	return () => {
+		return updateParentOrganizationAPI(data);
 	};
 };
