@@ -36,6 +36,7 @@ export const EditOrganization: React.FC<any> = (props) => {
 	const [organisationDetails, setOrganisationDetails] = useState<any>({});
 	const [selectedDate, setDate] = useState(moment('2020-12-12'));
 	const [errors, setErrors] = useState<any>({});
+	const [userFormEdited, setUserFormEdited] = useState<boolean>(false);
 
 	useEffect(() => {
 		if (!cycleMasterData.length) {
@@ -117,6 +118,7 @@ export const EditOrganization: React.FC<any> = (props) => {
 			setAssignedUsersCopy(assignedUser);
 			setOpenUserDrawer(!openUserDrawer);
 			setFormEdited(true);
+			setUserFormEdited(false);
 			if (selectedUserList.length) {
 				// if (isEditRole) {
 				// 	showApiMsgs(t('roleApplied', { roleName: roleData.roleName }), 'success');
@@ -125,7 +127,7 @@ export const EditOrganization: React.FC<any> = (props) => {
 				showApiMsgs(t('wellDoneMsg', { numberOfUser: selectedUserList.length }), 'success');
 			}
 		} else if (type === 'close') {
-			if (formEdited) {
+			if (userFormEdited) {
 				setModalOpen(true);
 			} else {
 				setOpenUserDrawer(!openUserDrawer);
@@ -149,15 +151,15 @@ export const EditOrganization: React.FC<any> = (props) => {
 	 * @param selectedOptions Array
 	 */
 	const onSelectEmployee = (selectedOptions: any, actionMeta: any) => {
-		setFormEdited(true);
 		setEmployeeList(selectedOptions);
 	};
-
+	
 	/**Add users to list panel*/
 	const handleAddUserNextClick = () => {
 		let filterByEmp = userList.filter((user: any) => {
 			return !employeeList.some((item: any) => item.employeeId === user.employeeId);
 		});
+		setUserFormEdited(true);
 		let mergeList = [...employeeList, ...selectedUserList];
 		setSelectedUserList(mergeList);
 		setUserList(filterByEmp);
