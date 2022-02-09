@@ -13,17 +13,16 @@ import AvatarEditor from 'react-avatar-editor';
 import { createUUID } from '../../../../config/utils';
 
 export const AddTeam: React.FC<any> = (props) => {
-	const { openAddTeamDrawer, handleMenuClick, isEditRole } = props;
+	const { openAddTeamDrawer, handleMenuClick, isEditRole, isEditForm } = props;
 	const { t } = useTranslation();
 	const [teamFormData, setTeamFormData] = useState<any>({
-		parentName: '',
 		imagePath: '',
 		teamName: '',
-		teamId: 0,
-		leader: {
+		parentId: 0,
+		teamLeaderId: {
 			firstName: '',
 			lastName: '',
-			employeeId: '',
+			employeeId: 0,
 			imagePath: '',
 		},
 	});
@@ -59,11 +58,77 @@ export const AddTeam: React.FC<any> = (props) => {
 	const handleDrawerClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
 		event.preventDefault();
 		if (type === 'save') {
-			uploadLogoHandler();
+			createTeam(event);
+			//uploadLogoHandler();
 		} else if (type === 'cancel' || type === 'close') {
 			handleMenuClick(event, 'addNewTeam');
 		}
 	};
+	const validateForm = () => {
+		let errorList: any = {};
+		let isValid = true;
+		if(teamFormData.teamName.trim() === '') {
+			errorList['teamName'] = 'Please enter Team Name';
+			isValid = false;
+		}
+		if(!teamFormData.teamLeaderId || !teamFormData.teamLeaderId.employeeId) {
+			errorList['teamLeaderId'] = 'Please select Team Leader';
+			isValid = false;
+		}
+		if(!teamFormData.parentId || teamFormData.parentId.length === 0) {
+			errorList['parentId'] = 'Please select Parent Team';
+			isValid = false;
+		}
+		if(!assignedUser || assignedUser.length === 0) {
+			errorList['assignedUser'] = 'Please Assign Users';
+			isValid = false;
+		}
+		setFormError(errorList);
+		return isValid;
+	}
+	const createTeam = async (event: any) => {
+		//console.log(assignedUser);
+		if(validateForm()) {
+			let createPayload: any = {}
+			createPayload.teamName = teamFormData.teamName;
+			if(teamFormData.teamLeaderId && teamFormData.teamLeaderId.employeeId) {
+				createPayload.teamLeaderId = teamFormData.teamLeaderId.employeeId;
+			}
+			if(teamFormData.parentId && teamFormData.parentId.length>0) {
+				createPayload.parentId = teamFormData.parentId[0].value;
+			}
+			createPayload.assignedUsers = [];
+			if(assignedUser && assignedUser.length>0){
+				createPayload.assignedUsers = assignedUser.map((user: any) => {
+				 return {
+					"employeeId": user.employeeId,
+					"isActive": true
+				  }
+				});
+			}
+			let response: any = {};
+			//console.log(teamFormData, createPayload)
+			if (isEditForm === true) {
+				//createPayload.teamId = 1;
+				response = await props.updateTeam(createPayload);
+			} else {
+				response = await props.addTeam(createPayload);
+			}
+			if (response.data.status === Enums.STATUS_SUCCESS) {
+				setFormError({});
+				showApiMsgs(response?.data?.messageList?.messageSuccess, 'success');
+				handleMenuClick(event, 'addNewTeam');
+			} else {
+				if (response?.data?.messageList) {
+					if (response?.data?.messageList.message) {
+						showApiMsgs(response?.data?.messageList.message, 'error');
+					} else {
+						setFormError(response?.data?.messageList);
+					}
+				}
+			}
+		}
+	}
 	/**
 	 * Handle Role detail and Manage User tab change
 	 * @param event HTML Event

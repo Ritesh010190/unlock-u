@@ -72,11 +72,11 @@ export const AddTeamForm: React.FC<any> = (props) => {
 									<NoOrgImgIcon />
 								</Avatar> */}
 										<Avatar id='team-logo' className='team-logo ' key={`user-icon-`} src={''}>
-											{teamFormData.parentName
+											{teamFormData.teamName
 												? getUserName({
 														firstName: '',
 														lastName: '',
-														fullName: teamFormData.parentName || '',
+														fullName: teamFormData.teamName || '',
 												  })
 												: ''}
 										</Avatar>
@@ -91,22 +91,17 @@ export const AddTeamForm: React.FC<any> = (props) => {
 											{...props}
 											inlineEdit={inlineEdit}
 											setInlineEdit={setInlineEdit}
-											parentName={teamFormData.parentName}
-											leader={teamFormData.leader}
+											parentName={teamFormData.teamName}
 											updateValue={(value: any) => {
-												setTeamFieldData('parentName', value);
-											}}
-											onSelectedUser={(user: any) => {
-												setTeamFieldData('leader', user);
+												setTeamFieldData('teamName', value);
 											}}
 											errorText={t('teamFieldValidationText')}
 										/>
 										<QuickSearchPopover
 											{...props}
-											parentName={teamFormData.parentName}
-											leader={teamFormData.leader}
+											leader={teamFormData.teamLeaderId}
 											onSelectedUser={(user: any) => {
-												setTeamFieldData('leader', user);
+												setTeamFieldData('teamLeaderId', user);
 											}}
 										/>
 									</Box>
@@ -120,12 +115,12 @@ export const AddTeamForm: React.FC<any> = (props) => {
 									</FormLabel>
 									{
 										<MultiSelectLoadMore
-											key={'teamId'}
+											key={'parentId'}
 											id='team-id-dropdown'
-											selectedOptions={teamFormData.teamId}
+											selectedOptions={teamFormData.parentId}
 											optionsList={teamsOptions}
 											onSelectOption={(value: any) => {
-												setTeamFieldData('teamId', value);
+												setTeamFieldData('parentId', value);
 											}}
 											fieldMap={{
 												label: 'teamName',
@@ -141,13 +136,13 @@ export const AddTeamForm: React.FC<any> = (props) => {
 											closeMenuOnSelect={true}
 											selectClassName={'select-search-dropdown select-search-team-dropdown select-search-icon'}
 											selectClassNamePrefix={'react-select'}
-											//error={(formError[userDataFields.teamId] && formError[userDataFields.teamId]) || ''}
+											//error={(formError[userDataFields.parentId] && formError[userDataFields.parentId]) || ''}
 											/*helperText={
-										formError[userDataFields.teamId] &&
-										formError[userDataFields.teamId] && (
+										formError[userDataFields.parentId] &&
+										formError[userDataFields.parentId] && (
 											<>
 												<ErrorIcon />
-												{(formError[userDataFields.teamId] && formError[userDataFields.teamId]) || ''}
+												{(formError[userDataFields.parentId] && formError[userDataFields.parentId]) || ''}
 											</>
 										)
 									}*/

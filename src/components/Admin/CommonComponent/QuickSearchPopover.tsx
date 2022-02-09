@@ -6,6 +6,7 @@ import { LeaderIcon } from '../svg/formElementIcons';
 import { SearchUserPopover } from '../../V2/Goals/SearchUserPopover';
 import { SearchUsers } from '../../Common/SearchUsers';
 import { CrossIcon } from '../svg/CommonSvgIcon';
+import { getUserName } from '../../../config/utils';
 
 export const QuickSearchPopover: React.FC<any> = (props) => {
 	const { onSelectedUser, leader } = props;
@@ -18,9 +19,8 @@ export const QuickSearchPopover: React.FC<any> = (props) => {
 		setAddUserAnchorEl(addUserAnchorEl ? null : event.currentTarget);
 		setAddUserOpen(true);
 		const element = document.getElementById('leader-btn');
-		console.log(element);
 		if (element) {
-			element.scrollIntoView({ behavior: 'smooth', block: 'start', inline: 'nearest' });
+			//element.scrollIntoView({ behavior: 'smooth', block: 'start', inline: 'nearest' });
 		}
 	};
 	const handleSearchUserInputChange = (input: any, _searchUserRef: any) => {
@@ -40,21 +40,16 @@ export const QuickSearchPopover: React.FC<any> = (props) => {
 			<Box className='leader-detail user-quick-search-type1'>
 				{leader.firstName ? (
 					<Box>
-						{/* <Chip
-							className={'chip'}
-							label={`${leader.firstName} ${leader.lastName}`}
-							component='h2'
-							onDelete={() => {
-								onSelectedUser({
-									firstName: '',
-									lastName: '',
-									employeeId: '',
-									imagePath: '',
-								});
-							}}
-						/> */}
 						<Chip
-							avatar={<Avatar src={''}>GM</Avatar>}
+							avatar={
+								<Avatar src={leader.imagePath}>
+									{getUserName({
+										firstName: leader.firstName || '',
+										lastName: leader.lastName || '',
+										fullName: leader.label || '',
+									})}
+								</Avatar>
+							}
 							label={`${leader.firstName} ${leader.lastName}`}
 							className='chip-avatar'
 							deleteIcon={
@@ -89,7 +84,10 @@ export const QuickSearchPopover: React.FC<any> = (props) => {
 								<SearchUsers
 									module={'myGoal'}
 									{...props}
-									onSelectedUser={onSelectedUser}
+									onSelectedUser={(user: any) => {
+										onSelectedUser(user[0]);
+										setAddUserOpen(false);
+									}}
 									defaultFocus={true}
 									onInputChange={handleSearchUserInputChange}
 									placeHolderText={t('searchLeader')}
@@ -99,23 +97,6 @@ export const QuickSearchPopover: React.FC<any> = (props) => {
 					</ClickAwayListener>
 				)}
 			</Box>
-
-			{/* <SearchUserPopover
-					{...props}
-					addContributorAnchorEl={addUserAnchorEl}
-					addContributorOpen={addUserOpen}
-					setAddContributorOpen={setAddUserOpen}
-					setAddContributorAnchorEl={setAddUserAnchorEl}
-					isCustomStyle={customStyle}
-					onSelectedUser={(user: any) => {
-						onSelectedUser(user[0]);
-						setAddUserAnchorEl(null);
-						setAddUserOpen(false);
-					}}
-					handleSearchUserInputChange={handleSearchUserInputChange}
-					addUserInRole={true} //Flag to role only
-					popperAddClassName={'user-quick-search-popover'}
-				/> */}
 		</>
 	);
 };
