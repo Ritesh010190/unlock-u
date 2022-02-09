@@ -72,12 +72,13 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 						<>
 							<Box className='drawer-input-field'>
 								<Box className='user-team-detail'>
-									<div className='team-logo-wrapper' id='team-avatar'>
-										{/*'no-org-image' for no image <NoOrgImgIcon /> */}
-										{/* <Avatar id='team-logo' className='team-logo no-org-image' key={`user-icon-`} src={''}>
-								
-									<NoOrgImgIcon />
-								</Avatar> */}
+									<div className='team-logo-wrapper' id='team-avatar' onClick={() => showImageEditor(true)}>
+										{organisationDetails.orgLogo ? (
+											<NoOrgImgIcon />
+										) : (
+											<Avatar id='team-logo' className='team-logo no-org-image' key={`user-icon-`} src={''}></Avatar>
+										)}
+
 										<Avatar
 											id='team-logo'
 											className='team-logo'
