@@ -1,5 +1,5 @@
 import { Box } from '@material-ui/core';
-import React, { Fragment, useEffect, useState } from 'react';
+import React, { Fragment, useEffect, useState, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import AddUserDrawer from '../../AddRolePermission/AddUserDrawer';
 import { MainDrawer } from '../../CommonComponent/MainDrawer';
@@ -10,6 +10,8 @@ import { Enums } from '../../../../config/enums';
 import ImageEditor from '../ImageEditor';
 import { EditOrganizationForm } from './EditOrganizationForm';
 import { DialogComponent } from '../../CommonComponent/DialogComponent';
+import AvatarEditor from 'react-avatar-editor';
+import { createUUID } from '../../../../config/utils';
 
 export const EditOrganization: React.FC<any> = (props) => {
 	console.log(props.currentOrg);
@@ -36,6 +38,103 @@ export const EditOrganization: React.FC<any> = (props) => {
 	const [organisationDetails, setOrganisationDetails] = useState<any>({});
 	const [selectedDate, setDate] = useState(moment('2020-12-12'));
 	const [errors, setErrors] = useState<any>({});
+
+	//== ====Upload Logo Functions==== ==//
+	const imagePath: any =
+		'https://unlockokrblobcdndev.azureedge.net/e648628f-f65c-40cc-8a28-c601daf26a89/OrganisationLogo/421ade31-0d77-4b46-b3d1-bcb705a98651.png';
+	const [uploadingPic, setUploadingPic] = useState(false);
+	const avatarEditorRef = useRef<AvatarEditor>(null);
+	const [imageName, setImageName] = useState('');
+	const [image, setImage] = useState(imagePath);
+	const [formError, setFormError] = useState({});
+	const [teamData, setTeamData] = useState({ imagePath: '', imageName: '' });
+	const [uploadedImage, setUploadedImage] = useState('');
+
+	const showImageEditor = (open: any) => {
+		setIsImageEditor(open);
+	};
+
+	const updateImageDataImagePath = (formData: any, imageBase64: any) => {
+		if (formData && imageBase64) {
+			formData && setTeamData({ ...teamData, imagePath: formData });
+			imageBase64 && setUploadedImage(imageBase64);
+		} else {
+			setTeamData({ ...teamData, imagePath: '' });
+			setUploadedImage('');
+		}
+	};
+
+	const updateImage = async (file: any, imageBase64: any) => {
+		if (file && imageBase64) {
+			const formData = new FormData();
+			const name = imageName && !imageName.includes('svg') ? imageName : createUUID() + '.png';
+			formData.append('formFile', file, name);
+			updateImageDataImagePath(formData, imageBase64);
+		} else {
+			updateImageDataImagePath('', '');
+		}
+		showImageEditor(false);
+	};
+	const DataURIToBlob = (dataURI: any) => {
+		const splitDataURI = dataURI.split(',');
+		const byteString = splitDataURI[0].indexOf('base64') >= 0 ? atob(splitDataURI[1]) : decodeURI(splitDataURI[1]);
+		const mimeString = splitDataURI[0].split(':')[1].split(';')[0];
+
+		const ia = new Uint8Array(byteString.length);
+		for (let i = 0; i < byteString.length; i++) ia[i] = byteString.charCodeAt(i);
+
+		return new Blob([ia], { type: mimeString });
+	};
+
+	const handleImageEditiorClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
+		if (type === 'save') {
+			setUploadingPic(true);
+			try {
+				if (image && avatarEditorRef && avatarEditorRef.current) {
+					const imageBase64 = avatarEditorRef.current?.getImageScaledToCanvas().toDataURL(image.type || 'image/png');
+					const file = DataURIToBlob(imageBase64);
+					updateImage(file, imageBase64);
+				} else {
+					updateImage('', '');
+				}
+			} catch (err) {
+				setUploadingPic(false);
+				console.log(err);
+			}
+		} else {
+			showImageEditor(false);
+		}
+	};
+
+	const handleFileChange = async (e: any, files: any) => {
+		setFormError({});
+		const file = files ? files : e.target.files[0];
+		const fSize = file.size;
+		const size = Math.round(fSize / 1024);
+		const fileType = file.type;
+		const format = ['image/jpg', 'image/svg+xml', 'image/png', 'image/jpeg'];
+		if (size >= 1024) {
+			setFormError({ fileSize: true });
+		} else if (!format.includes(fileType.toLowerCase())) {
+			setFormError({ fileType: true });
+		} else {
+			let fileData = { ...teamData, imageName: file.name, imagePath: file };
+			fileData = files ? fileData : { ...teamData, imagePath: file };
+			setFormError({});
+			setTeamData(fileData);
+		}
+	};
+	const uploadLogoHandler = async () => {
+		if (teamData.imagePath) {
+			const response = await props.uploadLogo(teamData.imagePath);
+			if (Boolean(response) && response.data && response.data.entity) {
+				setTeamData({ ...teamData, imagePath: response.data.entity });
+				console.log('response.data.entity;', response.data.entity);
+				return response.data.entity;
+			}
+		}
+	};
+	//=================================//
 
 	useEffect(() => {
 		if (!cycleMasterData.length) {
@@ -136,14 +235,6 @@ export const EditOrganization: React.FC<any> = (props) => {
 		}
 	};
 
-	const handleImageEditiorClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
-		if (type === 'save') {
-		} else if (type === 'close') {
-			showImageEditor(false);
-		} else {
-			showImageEditor(false);
-		}
-	};
 	/**
 	 * Handle when user click on any records
 	 * @param selectedOptions Array
@@ -299,10 +390,6 @@ export const EditOrganization: React.FC<any> = (props) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [props.allUsers, openUserDrawer]);
 
-	const showImageEditor = (open: any) => {
-		setIsImageEditor(open);
-	};
-
 	const validateForm = () => {
 		let formErrors = { ...errors };
 		let isValidForm = true;
@@ -445,10 +532,12 @@ export const EditOrganization: React.FC<any> = (props) => {
 					<Box className='drawer-inner-content'>
 						<ImageEditor
 							{...props}
-							imagePath={currentOrg.orgLogo}
-							updateImageDataImagePath={() => {}}
-							handleFileChange={() => {}}
+							imagePath={imagePath}
+							handleFileChange={handleFileChange}
 							removeLogo={() => {}}
+							setImage={setImage}
+							image={image}
+							avatarEditorRef={avatarEditorRef}
 						/>
 					</Box>
 				}

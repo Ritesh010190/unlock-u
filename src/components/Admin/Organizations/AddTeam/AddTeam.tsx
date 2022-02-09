@@ -43,70 +43,6 @@ export const AddTeam: React.FC<any> = (props) => {
 	const [searchEmployeeText, setSearchEmployeeText] = useState<any>('');
 	const [isImageEditor, setIsImageEditor] = useState(false);
 
-	/**
-	 * Handle drawer actions
-	 */
-	const uploadLogoHandler = async () => {
-		if (teamData.imagePath) {
-			const response = await props.uploadLogo(teamData.imagePath);
-			if (Boolean(response) && response.data && response.data.entity) {
-				setTeamData({ ...teamData, imagePath: response.data.entity });
-				console.log('response.data.entity;', response.data.entity);
-				return response.data.entity;
-			}
-		}
-	};
-	const handleDrawerClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
-		event.preventDefault();
-		if (type === 'save') {
-			uploadLogoHandler();
-		} else if (type === 'cancel' || type === 'close') {
-			handleMenuClick(event, 'addNewTeam');
-		}
-	};
-	/**
-	 * Handle Role detail and Manage User tab change
-	 * @param event HTML Event
-	 * @param newValue Number
-	 */
-	const handleTabChange = (event: React.ChangeEvent<HTMLInputElement>, newValue: Number) => {
-		event.preventDefault();
-		setselectedAddNewUserTab(newValue);
-	};
-
-	const showApiMsgs = (msg: string, variant: any) => {
-		enqueueSnackbar(msg, {
-			variant: variant,
-			autoHideDuration: 5000,
-		});
-	};
-
-	const handleAddUserDrawerClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
-		if (type === 'save') {
-			// setFormEdited(true);
-			setAssignedUser([...assignedUser, ...selectedUserList]);
-			setAssignedUsersCopy(assignedUser);
-			setOpenUserDrawer(!openUserDrawer);
-			setUserFormEdited(true);
-			if (selectedUserList.length) {
-				// if (isEditRole) {
-				// 	showApiMsgs(t('roleApplied', { roleName: roleData.roleName }), 'success');
-				// } else {
-				// }
-				showApiMsgs(t('wellDoneMsg', { numberOfUser: selectedUserList.length }), 'success');
-			}
-		} else if (type === 'close') {
-			if (userFormEdited) {
-				setModalOpen(true);
-			} else {
-				setOpenUserDrawer(!openUserDrawer);
-			}
-		} else {
-			setSelectedUserList(assignedUser);
-			setOpenUserDrawer(!openUserDrawer);
-		}
-	};
-
 	//== ====Upload Logo Functions==== ==//
 	const imagePath: any =
 		'https://unlockokrblobcdndev.azureedge.net/e648628f-f65c-40cc-8a28-c601daf26a89/OrganisationLogo/421ade31-0d77-4b46-b3d1-bcb705a98651.png';
@@ -117,6 +53,11 @@ export const AddTeam: React.FC<any> = (props) => {
 	const [formError, setFormError] = useState({});
 	const [teamData, setTeamData] = useState({ imagePath: '', imageName: '' });
 	const [uploadedImage, setUploadedImage] = useState('');
+
+	const showImageEditor = (open: any) => {
+		setIsImageEditor(open);
+	};
+
 	const updateImageDataImagePath = (formData: any, imageBase64: any) => {
 		if (formData && imageBase64) {
 			formData && setTeamData({ ...teamData, imagePath: formData });
@@ -187,8 +128,71 @@ export const AddTeam: React.FC<any> = (props) => {
 			setTeamData(fileData);
 		}
 	};
-
+	const uploadLogoHandler = async () => {
+		if (teamData.imagePath) {
+			const response = await props.uploadLogo(teamData.imagePath);
+			if (Boolean(response) && response.data && response.data.entity) {
+				setTeamData({ ...teamData, imagePath: response.data.entity });
+				console.log('response.data.entity;', response.data.entity);
+				return response.data.entity;
+			}
+		}
+	};
 	//=================================//
+
+	/**
+	 * Handle drawer actions
+	 */
+	const handleDrawerClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
+		event.preventDefault();
+		if (type === 'save') {
+			uploadLogoHandler();
+		} else if (type === 'cancel' || type === 'close') {
+			handleMenuClick(event, 'addNewTeam');
+		}
+	};
+	/**
+	 * Handle Role detail and Manage User tab change
+	 * @param event HTML Event
+	 * @param newValue Number
+	 */
+	const handleTabChange = (event: React.ChangeEvent<HTMLInputElement>, newValue: Number) => {
+		event.preventDefault();
+		setselectedAddNewUserTab(newValue);
+	};
+
+	const showApiMsgs = (msg: string, variant: any) => {
+		enqueueSnackbar(msg, {
+			variant: variant,
+			autoHideDuration: 5000,
+		});
+	};
+
+	const handleAddUserDrawerClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
+		if (type === 'save') {
+			// setFormEdited(true);
+			setAssignedUser([...assignedUser, ...selectedUserList]);
+			setAssignedUsersCopy(assignedUser);
+			setOpenUserDrawer(!openUserDrawer);
+			setUserFormEdited(true);
+			if (selectedUserList.length) {
+				// if (isEditRole) {
+				// 	showApiMsgs(t('roleApplied', { roleName: roleData.roleName }), 'success');
+				// } else {
+				// }
+				showApiMsgs(t('wellDoneMsg', { numberOfUser: selectedUserList.length }), 'success');
+			}
+		} else if (type === 'close') {
+			if (userFormEdited) {
+				setModalOpen(true);
+			} else {
+				setOpenUserDrawer(!openUserDrawer);
+			}
+		} else {
+			setSelectedUserList(assignedUser);
+			setOpenUserDrawer(!openUserDrawer);
+		}
+	};
 
 	/**
 	 * Handle when user click on any records
@@ -343,10 +347,6 @@ export const AddTeam: React.FC<any> = (props) => {
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [props.allUsers, openUserDrawer]);
-
-	const showImageEditor = (open: any) => {
-		setIsImageEditor(open);
-	};
 
 	/**
 	 * Handle alert dialog box
