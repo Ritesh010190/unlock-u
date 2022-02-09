@@ -40,8 +40,7 @@ export const EditOrganization: React.FC<any> = (props) => {
 	const [errors, setErrors] = useState<any>({});
 
 	//== ====Upload Logo Functions==== ==//
-	const imagePath: any =
-		'https://unlockokrblobcdndev.azureedge.net/e648628f-f65c-40cc-8a28-c601daf26a89/OrganisationLogo/421ade31-0d77-4b46-b3d1-bcb705a98651.png';
+	const imagePath: any = organisationDetails.orgLogo || '';
 	const [uploadingPic, setUploadingPic] = useState(false);
 	const avatarEditorRef = useRef<AvatarEditor>(null);
 	const [imageName, setImageName] = useState('');
