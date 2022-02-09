@@ -40,11 +40,11 @@ export const EditOrganization: React.FC<any> = (props) => {
 	const [errors, setErrors] = useState<any>({});
 
 	//== ====Upload Logo Functions==== ==//
-	const imagePath: any = organisationDetails.orgLogo || '';
+
 	const [uploadingPic, setUploadingPic] = useState(false);
 	const avatarEditorRef = useRef<AvatarEditor>(null);
 	const [imageName, setImageName] = useState('');
-	const [image, setImage] = useState(imagePath);
+	const [image, setImage] = useState<any>(null);
 	const [formError, setFormError] = useState({});
 	const [teamData, setTeamData] = useState({ imagePath: '', imageName: '' });
 	const [uploadedImage, setUploadedImage] = useState('');
@@ -147,6 +147,7 @@ export const EditOrganization: React.FC<any> = (props) => {
 	useEffect(() => {
 		if (currentOrg) {
 			setOrganisationDetails(currentOrg);
+			setImage(currentOrg.orgLogo);
 		}
 	}, [currentOrg]);
 
@@ -531,7 +532,6 @@ export const EditOrganization: React.FC<any> = (props) => {
 					<Box className='drawer-inner-content'>
 						<ImageEditor
 							{...props}
-							imagePath={imagePath}
 							handleFileChange={handleFileChange}
 							removeLogo={() => {}}
 							setImage={setImage}

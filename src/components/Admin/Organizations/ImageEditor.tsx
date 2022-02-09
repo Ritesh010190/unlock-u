@@ -12,7 +12,6 @@ import '../styles/imageEditor.scss';
 export const ImageEditor: React.FC<any> = (props) => {
 	const {
 		handleFileChange,
-		imagePath,
 		showImageEditor,
 		removeLogo,
 		updateImageDataImagePath,
@@ -142,7 +141,7 @@ export const ImageEditor: React.FC<any> = (props) => {
 							/>
 						</div>
 						<Box>
-							{Boolean(imagePath) ? (
+							{Boolean(image) ? (
 								<IconButton size='small' className='deleteIcon' onClick={() => setModalOpen(true)}>
 									<DeleteIcon />
 								</IconButton>
@@ -173,7 +172,7 @@ export const ImageEditor: React.FC<any> = (props) => {
 						<Box className='profile-avatar'>
 							<AvatarEditor
 								ref={avatarEditorRef}
-								image={imagePath}
+								image={image}
 								width={320}
 								height={320}
 								border={0}
