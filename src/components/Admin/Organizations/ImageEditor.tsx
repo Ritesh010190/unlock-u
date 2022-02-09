@@ -173,7 +173,7 @@ export const ImageEditor: React.FC<any> = (props) => {
 						<Box className='profile-avatar'>
 							<AvatarEditor
 								ref={avatarEditorRef}
-								image={`https://unlockokrblobcdndev.azureedge.net/e648628f-f65c-40cc-8a28-c601daf26a89/OrganisationLogo/421ade31-0d77-4b46-b3d1-bcb705a98651.png`}
+								image={imagePath}
 								width={320}
 								height={320}
 								border={0}
@@ -181,8 +181,9 @@ export const ImageEditor: React.FC<any> = (props) => {
 								scale={sliderValue}
 								rotate={straightenValue}
 								disableBoundaryChecks={false}
-								// disableHiDPIScaling={false}
-								crossOrigin={'anonymous'}
+								// @ts-expect-error
+								disableHiDPIScaling={false}
+								// crossOrigin={'anonymous'}
 								className='image-section'
 							/>
 						</Box>

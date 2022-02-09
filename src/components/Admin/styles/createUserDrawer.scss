@@ -411,4 +411,13 @@
 			}
 		}
 	}
+	.dropdown-footer {
+		text-align: center;
+		padding: 12px 0;
+		button {
+			margin: 0;
+			height: auto;
+			line-height: 26px;
+		}
+	}
 }

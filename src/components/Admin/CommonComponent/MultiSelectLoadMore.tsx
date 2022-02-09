@@ -7,6 +7,7 @@ import { getUserName } from '../../../config/utils';
 import { LeaderIcon, TeamCountIcon } from '../svg/formElementIcons';
 import { NoSearchRecord } from './NoSearchRecord';
 import { useTranslation } from 'react-i18next';
+import { OKRButton } from '../../Common/OKRButton';
 
 export const MultiSelectLoadMore: React.FC<any> = (props) => {
 	const {
@@ -158,9 +159,7 @@ export const MultiSelectLoadMore: React.FC<any> = (props) => {
 				<Box className='menu-list'>{props.children}</Box>
 				{paggingInfo.totalPages > 1 && paggingInfo.pageIndex !== paggingInfo.totalPages ? (
 					<Box className='dropdown-footer'>
-						<Typography className='short-des-text' onClick={loadMore}>
-							{t('loadMore')}
-						</Typography>
+						<OKRButton className='btn-link' handleClick={loadMore} text={t('loadMore')}></OKRButton>
 					</Box>
 				) : (
 					<></>
