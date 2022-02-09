@@ -12,7 +12,7 @@ import {
 	EDIT_CHILD,
 	GET_PARENT_TEAM,
 	GET_CYCLE_DATA,
-	ADD_TEAM
+	ADD_TEAM,
 } from '../config/api-url';
 
 export const getOrgListApi = (data) => getRequest(`${LIST_ORG}`, data);

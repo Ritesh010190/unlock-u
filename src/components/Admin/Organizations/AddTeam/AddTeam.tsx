@@ -67,43 +67,43 @@ export const AddTeam: React.FC<any> = (props) => {
 	const validateForm = () => {
 		let errorList: any = {};
 		let isValid = true;
-		if(teamFormData.teamName.trim() === '') {
+		if (teamFormData.teamName.trim() === '') {
 			errorList['teamName'] = 'Please enter Team Name';
 			isValid = false;
 		}
-		if(!teamFormData.teamLeaderId || !teamFormData.teamLeaderId.employeeId) {
+		if (!teamFormData.teamLeaderId || !teamFormData.teamLeaderId.employeeId) {
 			errorList['teamLeaderId'] = 'Please select Team Leader';
 			isValid = false;
 		}
-		if(!teamFormData.parentId || teamFormData.parentId.length === 0) {
+		if (!teamFormData.parentId || teamFormData.parentId.length === 0) {
 			errorList['parentId'] = 'Please select Parent Team';
 			isValid = false;
 		}
-		if(!assignedUser || assignedUser.length === 0) {
+		if (!assignedUser || assignedUser.length === 0) {
 			errorList['assignedUser'] = 'Please Assign Users';
 			isValid = false;
 		}
 		setFormError(errorList);
 		return isValid;
-	}
+	};
 	const createTeam = async (event: any) => {
 		//console.log(assignedUser);
-		if(validateForm()) {
-			let createPayload: any = {}
+		if (validateForm()) {
+			let createPayload: any = {};
 			createPayload.teamName = teamFormData.teamName;
-			if(teamFormData.teamLeaderId && teamFormData.teamLeaderId.employeeId) {
+			if (teamFormData.teamLeaderId && teamFormData.teamLeaderId.employeeId) {
 				createPayload.teamLeaderId = teamFormData.teamLeaderId.employeeId;
 			}
-			if(teamFormData.parentId && teamFormData.parentId.length>0) {
+			if (teamFormData.parentId && teamFormData.parentId.length > 0) {
 				createPayload.parentId = teamFormData.parentId[0].value;
 			}
 			createPayload.assignedUsers = [];
-			if(assignedUser && assignedUser.length>0){
+			if (assignedUser && assignedUser.length > 0) {
 				createPayload.assignedUsers = assignedUser.map((user: any) => {
-				 return {
-					"employeeId": user.employeeId,
-					"isActive": true
-				  }
+					return {
+						employeeId: user.employeeId,
+						isActive: true,
+					};
 				});
 			}
 			let response: any = {};
@@ -128,7 +128,7 @@ export const AddTeam: React.FC<any> = (props) => {
 				}
 			}
 		}
-	}
+	};
 	/**
 	 * Handle Role detail and Manage User tab change
 	 * @param event HTML Event
