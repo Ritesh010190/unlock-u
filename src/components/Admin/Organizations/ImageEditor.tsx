@@ -12,7 +12,6 @@ import '../styles/imageEditor.scss';
 export const ImageEditor: React.FC<any> = (props) => {
 	const {
 		handleFileChange,
-		imagePath,
 		showImageEditor,
 		removeLogo,
 		updateImageDataImagePath,
@@ -142,7 +141,7 @@ export const ImageEditor: React.FC<any> = (props) => {
 							/>
 						</div>
 						<Box>
-							{Boolean(imagePath) ? (
+							{Boolean(image) ? (
 								<IconButton size='small' className='deleteIcon' onClick={() => setModalOpen(true)}>
 									<DeleteIcon />
 								</IconButton>
@@ -181,8 +180,9 @@ export const ImageEditor: React.FC<any> = (props) => {
 								scale={sliderValue}
 								rotate={straightenValue}
 								disableBoundaryChecks={false}
-								// disableHiDPIScaling={false}
-								crossOrigin={'anonymous'}
+								// @ts-expect-error
+								disableHiDPIScaling={false}
+								// crossOrigin={'anonymous'}
 								className='image-section'
 							/>
 						</Box>

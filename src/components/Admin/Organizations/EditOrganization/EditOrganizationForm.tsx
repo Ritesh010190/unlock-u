@@ -72,24 +72,26 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 						<>
 							<Box className='drawer-input-field'>
 								<Box className='user-team-detail'>
-									<div className='team-logo-wrapper' id='team-avatar'>
-										{/*'no-org-image' for no image <NoOrgImgIcon /> */}
-										{/* <Avatar id='team-logo' className='team-logo no-org-image' key={`user-icon-`} src={''}>
-								
-									<NoOrgImgIcon />
-								</Avatar> */}
-										<Avatar
-											id='team-logo'
-											className='team-logo'
-											key={`user-icon-${organisationDetails.id}`}
-											src={organisationDetails.orgLogo}
-										>
-											{getUserName({
-												firstName: '',
-												lastName: '',
-												fullName: organisationDetails.organisationName,
-											})}
-										</Avatar>
+									<div className='team-logo-wrapper' id='team-avatar' onClick={() => showImageEditor(true)}>
+										{organisationDetails.orgLogo ? (
+											<Avatar
+												id='team-logo'
+												className='team-logo'
+												key={`user-icon-${organisationDetails.id}`}
+												src={organisationDetails.orgLogo}
+											>
+												{getUserName({
+													firstName: '',
+													lastName: '',
+													fullName: organisationDetails.organisationName,
+												})}
+											</Avatar>
+										) : (
+											<Avatar id='team-logo' className='team-logo no-org-image' key={`user-icon-`} src={''}>
+												<NoOrgImgIcon />
+											</Avatar>
+										)}
+
 										<div className='camera-icon' onClick={() => showImageEditor(true)}>
 											<label htmlFor='file-input' className='upload-image-label'>
 												<CameraIcon />
