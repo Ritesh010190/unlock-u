@@ -25,6 +25,9 @@ export const AddTeamForm: React.FC<any> = (props) => {
 		assignedUser,
 		showImageEditor,
 		editForm,
+		formError,
+		setFormError,
+		setFormEdited,
 	} = props;
 	const { t } = useTranslation();
 	const [teamsOptions, setTeamsOptions] = useState<any>([]);
@@ -43,7 +46,7 @@ export const AddTeamForm: React.FC<any> = (props) => {
 
 	const setTeamFieldData = (field: string, value: any) => {
 		setTeamFormData({ ...teamFormData, [field]: value });
-		//setFormError({ ...formError, [field]: '' });
+		setFormError({ ...formError, [field]: '' });
 		//setFormEdited(true);
 	};
 
@@ -137,16 +140,15 @@ export const AddTeamForm: React.FC<any> = (props) => {
 											closeMenuOnSelect={true}
 											selectClassName={'select-search-dropdown select-search-team-dropdown select-search-icon'}
 											selectClassNamePrefix={'react-select'}
-											//error={(formError[userDataFields.parentId] && formError[userDataFields.parentId]) || ''}
-											/*helperText={
-										formError[userDataFields.parentId] &&
-										formError[userDataFields.parentId] && (
-											<>
-												<ErrorIcon />
-												{(formError[userDataFields.parentId] && formError[userDataFields.parentId]) || ''}
-											</>
-										)
-									}*/
+											error={formError['parentId'] || ''}
+											helperText={
+												formError['parentId'] && (
+													<>
+														<ErrorIcon />
+														{(formError['parentId'] && formError['parentId']) || ''}
+													</>
+												)
+											}
 										/>
 									}
 									<Typography className='short-des-text'>{t('parentTeamShortText')}</Typography>

@@ -153,10 +153,6 @@ export const AddTeam: React.FC<any> = (props) => {
 			errorList['parentId'] = 'Please select Parent Team';
 			isValid = false;
 		}
-		if (!assignedUser || assignedUser.length === 0) {
-			errorList['assignedUser'] = 'Please Assign Users';
-			isValid = false;
-		}
 		setFormError(errorList);
 		return isValid;
 	};
@@ -455,6 +451,8 @@ export const AddTeam: React.FC<any> = (props) => {
 							showImageEditor={showImageEditor}
 							teamFormData={teamFormData}
 							setTeamFormData={setTeamFormData}
+							formError={formError}
+							setFormError={setFormError}
 						/>
 					</Box>
 				}

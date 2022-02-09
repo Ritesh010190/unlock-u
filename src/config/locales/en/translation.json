@@ -1003,5 +1003,8 @@
 	"organisationleaderErrorMessage":"Please select Organisation leader",
 	"membersLabel":"Members",
 	"searchMember":"Search Member",
-	"searchLeader":"Search Leader"
+	"searchLeader":"Search Leader",
+	"Required": "Please enter the designation",
+	"designationRequired": "Please enter the designation"
+	
 }
