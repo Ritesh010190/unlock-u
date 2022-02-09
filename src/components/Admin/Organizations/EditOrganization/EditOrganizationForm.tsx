@@ -168,7 +168,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 								<Box className='drawer-form-fields-group'>
 									<Box className='drawer-input-field drawer-input-field-col2'>
 										<Box className='field-col2 helperText-bottom'>
-											<FormLabel>
+											<FormLabel className='label-disabled'>
 												<CalendarIcon />
 												{t('timeFrameLabel')}
 											</FormLabel>

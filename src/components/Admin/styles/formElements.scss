@@ -8,6 +8,9 @@ body.admin-body-class {
 		label + .MuiInput-formControl {
 			margin: 0;
 		}
+		.label-disabled {
+			opacity: 0.5;
+		}
 		.MuiFormLabel-root {
 			padding-bottom: 0.75em;
 			position: static;
@@ -499,6 +502,14 @@ body.admin-body-class {
 				&.dropdown-default__option--is-focused {
 					background: none;
 				}
+			}
+		}
+	}
+	&.dropdown-default--is-disabled {
+		opacity: 0.5;
+		.dropdown-default__single-value--is-disabled {
+			h4 {
+				opacity: 0.5;
 			}
 		}
 	}
