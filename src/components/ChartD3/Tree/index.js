@@ -828,6 +828,7 @@ class Tree extends React.Component {
 						</Tooltip>
 					</div>
 				</div>
+				{console.log('org data====>', orgData)}
 				{orgData && orgData.length > 0 ? (
 					<div className={`rd3t-tree-container ${zoomable ? 'rd3t-grabbable' : undefined}`} style={{ height: '100vh' }}>
 						<svg className={rd3tSvgClassName} width='100%' height='calc(100% - 210px)'>
