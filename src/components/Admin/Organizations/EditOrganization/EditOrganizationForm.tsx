@@ -68,9 +68,8 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 				{(assignedUser?.length > 0 || (parentOrganisation?.assignedUsers && parentOrganisation?.assignedUsers?.length > 0)) && (
 					<Tab
 						label={`${t('manageMembers')} 
-							${parentOrganisation?.assignedUsers?.length > 0 ? '(' : ''}${
-							parentOrganisation?.assignedUsers?.length > 0 ? parentOrganisation?.assignedUsers?.length : ''
-						}${parentOrganisation?.assignedUsers?.length > 0 ? ')' : ''}`}
+							${parentOrganisation?.assignedUsers?.length > 0 ? '(' : ''}${parentOrganisation?.assignedUsers?.length > 0 ? parentOrganisation?.assignedUsers?.length : ''
+							}${parentOrganisation?.assignedUsers?.length > 0 ? ')' : ''}`}
 						value={1}
 						{...a11yProps(1)}
 					/>
@@ -83,24 +82,35 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 						<>
 							<Box className='drawer-input-field'>
 								<Box className='user-team-detail'>
-									<div className='team-logo-wrapper' id='team-avatar'>
-										{/*'no-org-image' for no image <NoOrgImgIcon /> */}
-										{/* <Avatar id='team-logo' className='team-logo no-org-image' key={`user-icon-`} src={''}>
-								
-									<NoOrgImgIcon />
-								</Avatar> */}
-										<Avatar
-											id='team-logo'
-											className='team-logo'
-											key={`user-icon-${organisationDetails.teamId}`}
-											src={organisationDetails.logoImagePath}
-										>
-											{getUserName({
-												firstName: '',
-												lastName: '',
-												fullName: organisationDetails.teamName,
-											})}
-										</Avatar>
+									<div className='team-logo-wrapper' id='team-avatar' onClick={() => showImageEditor(true)}>
+										{organisationDetails.logoImagePath === 'sstring' ? (
+											<Avatar
+												id='team-logo'
+												className='team-logo'
+												key={`user-icon-${organisationDetails.teamId}`}
+												src={organisationDetails.logoImagePath}
+											>
+												{getUserName({
+													firstName: '',
+													lastName: '',
+													fullName: organisationDetails.organisationName,
+												})}
+											</Avatar>
+										) : (
+											<>
+												{props.teamData ?
+													<img
+														className='org-logo'
+														src={props.teamData.imagePath ? props.teamData.imagePath : ''}
+														// alt={orgData.logoName ? orgData.logoName : ''}
+													/>
+													: <Avatar id='team-logo' className='team-logo no-org-image' key={`user-icon-`} src={''}>
+														<NoOrgImgIcon />
+													</Avatar>
+												}
+											</>
+										)}
+
 										<div className='camera-icon' onClick={() => showImageEditor(true)}>
 											<label htmlFor='file-input' className='upload-image-label'>
 												<CameraIcon />

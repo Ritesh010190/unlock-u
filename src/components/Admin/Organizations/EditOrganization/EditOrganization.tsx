@@ -40,11 +40,10 @@ export const EditOrganization: React.FC<any> = (props) => {
 	const [userFormEdited, setUserFormEdited] = useState<boolean>(false);
 
 	//== ====Upload Logo Functions==== ==//
-	const imagePath: any = organisationDetails.logoImagePath || '';
 	const [uploadingPic, setUploadingPic] = useState(false);
 	const avatarEditorRef = useRef<AvatarEditor>(null);
 	const [imageName, setImageName] = useState('');
-	const [image, setImage] = useState(imagePath);
+	const [image, setImage] = useState<any>(null);
 	const [formError, setFormError] = useState({});
 	const [teamData, setTeamData] = useState({ imagePath: '', imageName: '' });
 	const [uploadedImage, setUploadedImage] = useState('');
@@ -78,6 +77,7 @@ export const EditOrganization: React.FC<any> = (props) => {
 		}
 		showImageEditor(false);
 	};
+
 	const DataURIToBlob = (dataURI: any) => {
 		const splitDataURI = dataURI.split(',');
 		const byteString = splitDataURI[0].indexOf('base64') >= 0 ? atob(splitDataURI[1]) : decodeURI(splitDataURI[1]);
@@ -91,6 +91,7 @@ export const EditOrganization: React.FC<any> = (props) => {
 
 	const handleImageEditiorClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
 		if (type === 'save') {
+			debugger;
 			setUploadingPic(true);
 			try {
 				if (image && avatarEditorRef && avatarEditorRef.current) {
@@ -590,7 +591,6 @@ export const EditOrganization: React.FC<any> = (props) => {
 					<Box className='drawer-inner-content'>
 						<ImageEditor
 							{...props}
-							imagePath={imagePath}
 							handleFileChange={handleFileChange}
 							removeLogo={() => {}}
 							setImage={setImage}

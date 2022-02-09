@@ -446,8 +446,6 @@ export const AddTeam: React.FC<any> = (props) => {
 				rightCloseBtn={true}
 				drawerClassName={'main-drawer-panel main-drawer-subpanel'}
 				handleDrawerClose={(event: any) => handleImageEditiorClose(event, 'close')}
-				// isSaveButtonDisabled={uploadingPic}
-				// onClick={onClickSave} disabled={uploadingPic}
 				handleSaveClick={(event: any) => handleImageEditiorClose(event, 'save')}
 				handleCancelClick={(event: any) => handleImageEditiorClose(event, 'cancel')}
 			/>
