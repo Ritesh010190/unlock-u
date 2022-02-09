@@ -547,6 +547,7 @@ export const EditOrganization: React.FC<any> = (props) => {
 							handleRemoveOrgHead={handleRemoveOrgHead}
 							handleOrgHead={handleOrgHead}
 							errors={errors}
+							uploadedImage={uploadedImage}
 						/>
 					</Box>
 				}

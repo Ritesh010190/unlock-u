@@ -83,7 +83,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 							<Box className='drawer-input-field'>
 								<Box className='user-team-detail'>
 									<div className='team-logo-wrapper' id='team-avatar' onClick={() => showImageEditor(true)}>
-										{organisationDetails.logoImagePath === 'sstring' ? (
+										{organisationDetails.logoImagePath ? (
 											<Avatar
 												id='team-logo'
 												className='team-logo'
@@ -98,10 +98,10 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 											</Avatar>
 										) : (
 											<>
-												{props.teamData ?
+												{props.uploadedImage ?
 													<img
 														className='org-logo'
-														src={props.teamData.imagePath ? props.teamData.imagePath : ''}
+														src={props.uploadedImage ? props.uploadedImage : ''}
 														// alt={orgData.logoName ? orgData.logoName : ''}
 													/>
 													: <Avatar id='team-logo' className='team-logo no-org-image' key={`user-icon-`} src={''}>
