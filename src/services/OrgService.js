@@ -10,6 +10,7 @@ import {
 	UPLOAD_LOGO,
 	GET_ALL_USERS,
 	EDIT_CHILD,
+	GET_PARENT_TEAM,
 	GET_CYCLE_DATA,
 } from '../config/api-url';
 
@@ -23,4 +24,5 @@ export const updateOrganizationAPI = (data) => putRequest(`${UPDATE_ORGANIZATION
 export const deleteOrganizationAPI = (data) => deleteRequest(`${DELETE_ORGANIZATION}?${data}`, data);
 export const uploadLogoAPI = (data) => postRequest(`${UPLOAD_LOGO}`, data);
 export const getAllUsersAPI = (data) => getRequest(`${GET_ALL_USERS}?${data}`);
+export const getParentTeamsAPI = (data) => getRequest(`${GET_PARENT_TEAM}?${data}`);
 export const getCycleMasterDataAPI = (data) => getRequest(`${GET_CYCLE_DATA}`);

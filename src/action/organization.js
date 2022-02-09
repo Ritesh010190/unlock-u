@@ -10,6 +10,7 @@ import {
 	uploadLogoAPI,
 	getAllUsersAPI,
 	updateChildAPI,
+	getParentTeamsAPI,
 	getCycleMasterDataAPI,
 } from '../services/OrgService';
 
@@ -127,6 +128,12 @@ export const getAllUsers = (data) => {
 			.catch((error) => {
 				dispatch(fetchAllUsersFailed(error));
 			});
+	};
+};
+
+export const getParentTeam = (data) => {
+	return () => {
+		return getParentTeamsAPI(data);
 	};
 };
 
