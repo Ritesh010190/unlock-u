@@ -6,7 +6,7 @@ import { NoSearchRecord } from '../../CommonComponent/NoSearchRecord';
 import { ManageUserDrawerForm } from '../../AddRolePermission/ManageUserDrawerForm';
 import { UserAvatarGroup } from '../../CommonComponent/UserAvatarGroup';
 import { TextInlineEdit } from '../../CommonComponent/TextInlineEdit';
-import { CameraIcon, SearchIcon } from '../../svg/CommonSvgIcon';
+import { CameraIcon, NoOrgImgIcon } from '../../svg/CommonSvgIcon';
 import { ErrorIcon, TeamsIcon } from '../../svg/formElementIcons';
 import '../../styles/textInlineEdit.scss';
 import { QuickSearchPopover } from '../../CommonComponent/QuickSearchPopover';
@@ -90,20 +90,21 @@ export const AddTeamForm: React.FC<any> = (props) => {
 							<Box className='drawer-input-field'>
 								<Box className='user-team-detail'>
 									<div className='team-logo-wrapper' id='team-avatar'>
-										{/*'no-org-image' for no image <NoOrgImgIcon /> */}
-										{/* <Avatar id='team-logo' className='team-logo no-org-image' key={`user-icon-`} src={''}>
-								
-									<NoOrgImgIcon />
-								</Avatar> */}
-										<Avatar id='team-logo' className='team-logo ' key={`user-icon-`} src={''}>
-											{teamFormData.parentName
-												? getUserName({
-														firstName: '',
-														lastName: '',
-														fullName: teamFormData.parentName || '',
-												  })
-												: ''}
-										</Avatar>
+										{teamFormData.parentName ? (
+											<Avatar id='team-logo' className='team-logo ' key={`user-icon-`} src={''}>
+												{teamFormData.parentName
+													? getUserName({
+															firstName: '',
+															lastName: '',
+															fullName: teamFormData.parentName || '',
+													  })
+													: ''}
+											</Avatar>
+										) : (
+											<Avatar id='team-logo' className='team-logo no-org-image' key={`user-icon-`} src={''}>
+												<NoOrgImgIcon />
+											</Avatar>
+										)}
 										<div className='camera-icon' onClick={() => showImageEditor(true)}>
 											<label htmlFor='file-input' className='upload-image-label'>
 												<CameraIcon />
