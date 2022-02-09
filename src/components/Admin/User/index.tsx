@@ -476,7 +476,7 @@ export const User: React.FC<any> = (props) => {
 			<Box className='admin-tabpanel-head'>
 				<Box className='admin-tabpanel-head-left'>
 					<Typography variant='h2'>{t('manageUsers')}</Typography>
-					{licenseDetails ? (
+					{licenseDetails && licenseDetails.availableLicense ? (
 						<Tooltip
 							classes={{
 								popper:
