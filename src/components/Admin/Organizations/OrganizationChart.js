@@ -27,8 +27,8 @@ const OrganizationChart = (props) => {
 					{nodeData.parentId === 0 ? (
 						<CardHeader
 							avatar={
-								nodeData.orgLogo ? (
-									<Avatar alt={nodeData.organisationName} className='' src={nodeData.orgLogo} />
+								nodeData.logoImagePath ? (
+									<Avatar alt={nodeData.teamName} className='' src={nodeData.logoImagePath} />
 								) : (
 									<div className='no-org-image'>
 										<OrganizationIcon />
@@ -37,26 +37,24 @@ const OrganizationChart = (props) => {
 							}
 							title={
 								<Typography variant='h3' align='center'>
-									{nodeData.organisationName}
+									{nodeData.teamName}
 								</Typography>
 							}
 						/>
 					) : (
-						<CardHeader title={<Typography variant='h3'>{nodeData.organisationName}</Typography>} />
+						<CardHeader title={<Typography variant='h3'>{nodeData.teamName}</Typography>} />
 					)}
 					<CardContent>
-						{nodeData.headImage ? (
+						{nodeData.teamHeadImage ? (
 							<div className='map-user-avatar'>
-								<img alt={nodeData.organisationHead} src={nodeData.headImage ? nodeData.headImage : null} />
+								<img alt={nodeData.teamHeadName} src={nodeData.teamHeadImage ? nodeData.teamHeadImage : null} />
 							</div>
 						) : (
 							<div className='map-user-avatar'>
-								<Typography>{getUserName({ fullName: nodeData.organisationHead })}</Typography>
+								<Typography>{getUserName({ fullName: nodeData.teamHeadName })}</Typography>
 							</div>
 						)}
-						<Typography variant='h4'>
-							{nodeData.organisationHead ? nodeData.organisationHead : t('OrgLeader')}
-						</Typography>
+						<Typography variant='h4'>{nodeData.teamHeadName ? nodeData.teamHeadName : t('OrgLeader')}</Typography>
 						<Typography variant='body2'>{'Leader'}</Typography>
 						<Typography className='org-people-count'>{nodeData.employeeCount}</Typography>
 					</CardContent>

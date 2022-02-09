@@ -10,7 +10,6 @@ import {
 	AdminRoles,
 	OkrUserManagement,
 	OkrAuth,
-	OkrTeam,
 	TeamManagement,
 } from './url';
 
@@ -61,7 +60,7 @@ export const DELETE_PROFILE_PIC = `${UserManagement}/User/DeleteImage`;
 export const UPDATE_PROFILE_PASSWORD = `${UserManagement}/User/ChangePassword`;
 
 export const LICENSE_DETAILS = `${OkrUserManagement}/users/licence`;
-export const LIST_ORG = `${UserManagement}/Organisation/GetAllActiveOrganisations`;
+export const LIST_ORG = `${TeamManagement}/organization`;
 export const ADD_ORG = `${UserManagement}/Organisation/AddOrganisation`;
 export const ADD_PARENT = `${UserManagement}/Organisation/AddParentToParent`;
 export const GET_ORGANIZATION = `${UserManagement}/Organisation/GetOrganisationById`;
@@ -203,4 +202,4 @@ export const SAVE_EMPLOYEE_PERMISSIONS = `${AdminRoles}/employeePermissions`;
 export const GET_ROLE_PERMISSION = `${AdminRoles}/roles/permissions`;
 
 // Cycle data
-export const GET_CYCLE_DATA = `${OkrTeam}/cycles`;
+export const GET_CYCLE_DATA = `${TeamManagement}/cycles`;
