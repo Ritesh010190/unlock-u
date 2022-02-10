@@ -979,6 +979,7 @@
 	"editUserHeader": "Manage User",
 	"addTeamsLabel":"Add Teams",
 	"addTeamLabel":"Add Team",
+	"editTeamLabel":"Edit Team",
 	"teamDetailsLabel":"Team Details",
 	"editTitleLabel":"Edit Title",
 	"parentTeamLabel":"Parent Team",
@@ -999,8 +1000,12 @@
 	"timeFrameLabel":"Duration of OKR Cycle",
 	"timeFramePlaceholdar":"Select Time Frame",
 	"okrStartFrom":"OKR start from",
+	"loadMore": "Load More",
 	"organisationleaderErrorMessage":"Please select Organisation leader",
 	"membersLabel":"Members",
 	"searchMember":"Search Member",
-	"searchLeader":"Search Leader"
+	"searchLeader":"Search Leader",
+	"Required": "Please enter the designation",
+	"designationRequired": "Please enter the designation"
+	
 }

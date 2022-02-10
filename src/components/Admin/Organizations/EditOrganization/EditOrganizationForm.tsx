@@ -8,7 +8,7 @@ import { UserAvatarGroup } from '../../CommonComponent/UserAvatarGroup';
 import { OKRButton } from '../../../Common/OKRButton';
 import { TextInlineEdit } from '../../CommonComponent/TextInlineEdit';
 import { CameraIcon, CrossIcon, EditIcon, NoOrgImgIcon } from '../../svg/CommonSvgIcon';
-import { CalendarIcon, CheckInReminderIcon, TimerIcon } from '../../svg/formElementIcons';
+import { CalendarIcon, CheckInReminderIcon, ErrorIcon, TimerIcon } from '../../svg/formElementIcons';
 import '../../styles/textInlineEdit.scss';
 import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../../../config/utils';
 import { DatePickerField } from '../../CommonComponent/DatePickerField';
@@ -93,7 +93,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 												{getUserName({
 													firstName: '',
 													lastName: '',
-													fullName: organisationDetails.organisationName,
+													fullName: organisationDetails.teamName,
 												})}
 											</Avatar>
 										) : (
@@ -147,8 +147,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 											{organisationDetails.teamHeadName ? (
 												<Chip
 													avatar={
-														<Avatar
-															src={organisationDetails.teamHeadImage || ''}>
+														<Avatar src={organisationDetails.teamHeadImage || ''}>
 															{getUserName({
 																firstName: '',
 																lastName: '',
@@ -168,15 +167,20 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 											) : (
 												<QuickSearchPopover
 													{...props}
-													// parentName={teamFormData.parentName}
-													leader={organisationDetails?.teamHeadName}
+													leader={organisationDetails.teamHeadName}
 													onSelectedUser={(user: any) => {
 														handleOrgHead(user);
 													}}
 												/>
 											)}
+											{errors.organisationHead && (
+												<Typography className='search-error'>
+													<ErrorIcon />
+													{errors.organisationHead}
+												</Typography>
+											)}
 										</Box>
-										{errors.organisationHead && <Typography>{errors.organisationHead}</Typography>}
+										{errors.teamHeadName && <Typography>{errors.teamHeadName}</Typography>}
 									</Box>
 								</Box>
 							</Box>
@@ -185,7 +189,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 								<Box className='drawer-form-fields-group'>
 									<Box className='drawer-input-field drawer-input-field-col2'>
 										<Box className='field-col2 helperText-bottom'>
-											<FormLabel>
+											<FormLabel className='label-disabled'>
 												<CalendarIcon />
 												{t('timeFrameLabel')}
 											</FormLabel>

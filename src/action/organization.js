@@ -10,9 +10,12 @@ import {
 	uploadLogoAPI,
 	getAllUsersAPI,
 	updateChildAPI,
+	getParentTeamsAPI,
 	getCycleMasterDataAPI,
 	getParentOrganizationAPI,
 	updateParentOrganizationAPI,
+	addTeamAPI,
+	updateTeamAPI,
 } from '../services/OrgService';
 
 export const fetchOrgPending = () => ({
@@ -129,6 +132,12 @@ export const getAllUsers = (data) => {
 			.catch((error) => {
 				dispatch(fetchAllUsersFailed(error));
 			});
+	};
+};
+
+export const getParentTeam = (data) => {
+	return () => {
+		return getParentTeamsAPI(data);
 	};
 };
 
@@ -252,5 +261,17 @@ export const resetParentOrganisation = () => {
 export const updateParentOrganisation = (data) => {
 	return () => {
 		return updateParentOrganizationAPI(data);
+	}
+}
+
+export const addTeam = (data) => {
+	return () => {
+		return addTeamAPI(data);
+	};
+};
+
+export const updateTeam = (data) => {
+	return () => {
+		return updateTeamAPI(data);
 	};
 };

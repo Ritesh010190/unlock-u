@@ -1,25 +1,24 @@
 import { Box, Tabs, Tab, Typography, FormLabel, Avatar, Chip } from '@material-ui/core';
 import React, { Fragment, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { MultiSelect } from '../../CommonComponent/MultiSelect';
-import { NoSearchRecord } from '../../CommonComponent/NoSearchRecord';
+import { MultiSelectLoadMore } from '../../CommonComponent/MultiSelectLoadMore';
 import { ManageUserDrawerForm } from '../../AddRolePermission/ManageUserDrawerForm';
 import { UserAvatarGroup } from '../../CommonComponent/UserAvatarGroup';
 import { TextInlineEdit } from '../../CommonComponent/TextInlineEdit';
-import { CameraIcon, SearchIcon } from '../../svg/CommonSvgIcon';
-import { ErrorIcon, TeamsIcon } from '../../svg/formElementIcons';
-import { NoOrgImgIcon } from '../../svg/CommonSvgIcon';
+import { SearchIcon } from '../../svg/CommonSvgIcon';
 import { LeaderIcon } from '../../svg/formElementIcons';
+import { CameraIcon, NoOrgImgIcon } from '../../svg/CommonSvgIcon';
+import { ErrorIcon, TeamsIcon } from '../../svg/formElementIcons';
 import '../../styles/textInlineEdit.scss';
 import { QuickSearchPopover } from '../../CommonComponent/QuickSearchPopover';
 import { getUserName } from '../../../../config/utils';
+import AvatarEditor from 'react-avatar-editor';
 
 export const AddTeamForm: React.FC<any> = (props) => {
 	const {
 		selectedAddNewUserTab,
 		handleTabChange,
-		listOrgResult,
-		fetchOrganizationsList,
+		getParentTeam,
 		teamFormData,
 		setTeamFormData,
 		handleDeleteUser,
@@ -29,10 +28,15 @@ export const AddTeamForm: React.FC<any> = (props) => {
 		assignedUser,
 		showImageEditor,
 		editForm,
+		formError,
+		setFormError,
+		setFormEdited,
+		image,
+		isEditForm,
 	} = props;
 	const { t } = useTranslation();
-	const [teamsOptions, setTeamsOptions] = useState<any>([]);
 	const [inlineEdit, setInlineEdit] = React.useState(false);
+	const [isMenuOpen, setIsMenuOpen] = React.useState(false);
 
 	function a11yProps(index: number) {
 		return {
@@ -40,37 +44,15 @@ export const AddTeamForm: React.FC<any> = (props) => {
 			'aria-controls': `admin-tabpanel-${index}`,
 		};
 	}
-	const handleDelete = () => {};
 
 	useEffect(() => {
 		setInlineEdit(!editForm);
 	}, [editForm]);
 
-	useEffect(() => {
-		if (!listOrgResult || listOrgResult.length === 0) {
-			fetchOrganizationsList();
-		}
-		if (listOrgResult) {
-			if (listOrgResult.entityList && listOrgResult.entityList.length > 0) {
-				setTeamsOptions(
-					listOrgResult.entityList.map((orgData: any) => {
-						return {
-							...orgData,
-							label: orgData.organisationName,
-							value: orgData.organisationId,
-							imagePath: orgData.orgLogo,
-							secondaryText: orgData.organisationHead,
-							count: orgData.employeeCount,
-						};
-					})
-				);
-			}
-		}
-	}, [listOrgResult]);
 	const setTeamFieldData = (field: string, value: any) => {
 		setTeamFormData({ ...teamFormData, [field]: value });
-		//setFormError({ ...formError, [field]: '' });
-		//setFormEdited(true);
+		setFormError({ ...formError, [field]: '' });
+		setFormEdited(true);
 	};
 
 	return (
@@ -82,7 +64,7 @@ export const AddTeamForm: React.FC<any> = (props) => {
 				aria-label='Admin Tabs'
 			>
 				<Tab label={t('teamDetailsLabel')} value={0} {...a11yProps(0)} />
-				{assignedUser.length > -1 && <Tab label={`${t('manageMembers')}`} value={1} {...a11yProps(1)} />}
+				{assignedUser.length > 0 && <Tab label={`${t('manageMembers')}`} value={1} {...a11yProps(1)} />}
 			</Tabs>
 
 			<Box className='drawer-tabs-panel'>
@@ -92,16 +74,32 @@ export const AddTeamForm: React.FC<any> = (props) => {
 							<Box className='drawer-input-field'>
 								<Box className='user-team-detail'>
 									<div className='team-logo-wrapper' id='team-avatar' onClick={() => showImageEditor(true)}>
-										{teamFormData.parentName ? (
+										{teamFormData.teamName && !image ? (
 											<Avatar id='team-logo' className='team-logo ' key={`user-icon-`} src={''}>
-												{teamFormData.parentName
+												{teamFormData.teamName
 													? getUserName({
 															firstName: '',
 															lastName: '',
-															fullName: teamFormData.parentName || '',
+															fullName: teamFormData.teamName || '',
 													  })
 													: ''}
 											</Avatar>
+										) : image ? (
+											<Box className='profile-avatar'>
+												<AvatarEditor
+													image={image}
+													width={45}
+													height={50}
+													border={0}
+													borderRadius={250}
+													rotate={0}
+													disableBoundaryChecks={false}
+													// @ts-expect-error
+													disableHiDPIScaling={false}
+													id='team-logo'
+													className='team-logo image-section'
+												/>
+											</Box>
 										) : (
 											<Avatar id='team-logo' className='team-logo no-org-image' key={`user-icon-`} src={''}>
 												<NoOrgImgIcon />
@@ -118,68 +116,61 @@ export const AddTeamForm: React.FC<any> = (props) => {
 											{...props}
 											inlineEdit={inlineEdit}
 											setInlineEdit={setInlineEdit}
-											parentName={teamFormData.parentName}
-											leader={teamFormData.leader}
+											parentName={teamFormData.teamName}
 											updateValue={(value: any) => {
-												setTeamFieldData('parentName', value);
-											}}
-											onSelectedUser={(user: any) => {
-												setTeamFieldData('leader', user);
+												setTeamFieldData('teamName', value);
 											}}
 											errorText={t('teamFieldValidationText')}
 										/>
 										<QuickSearchPopover
 											{...props}
-											parentName={teamFormData.parentName}
-											leader={teamFormData.leader}
+											leader={teamFormData.teamLeaderId}
 											onSelectedUser={(user: any) => {
-												setTeamFieldData('leader', user);
+												setTeamFieldData('teamLeaderId', user);
 											}}
 										/>
 									</Box>
 								</Box>
 							</Box>
-							<Box className={`drawer-input-field drawer-input-field-col2`}>
+							<Box className={`drawer-input-field drawer-input-field-col2 ${isMenuOpen ? 'label-active' : ''}`}>
 								<Box className={`field-col2 helperText-bottom`}>
 									<FormLabel>
 										<TeamsIcon />
 										{t('parentTeamLabel')}
 									</FormLabel>
 									{
-										<MultiSelect
-											key={'teamId'}
+										<MultiSelectLoadMore
+											key={'parentId'}
 											id='team-id-dropdown'
-											selectedOptions={teamFormData.teamId}
-											optionsList={teamsOptions}
+											selectedOptions={teamFormData.parentId}
 											onSelectOption={(value: any) => {
-												setTeamFieldData('teamId', value);
+												setTeamFieldData('parentId', value);
 											}}
-											customFilter={(option: any, searchText: any) => {
-												if (option.label.toLowerCase().includes(searchText.toLowerCase())) {
-													return true;
-												}
+											fieldMap={{
+												label: 'teamName',
+												value: 'teamId',
+												imagePath: 'logoImagePath',
+												secondaryText: 'teamHeadName',
+												count: 'employeeCount',
 											}}
 											placeHolder={t('searcTeamLabel')}
 											isMulti={true}
-											noOptionsMessage={<NoSearchRecord />}
-											showNoOptions={true}
-											fetchAsyncData={false}
 											isSingleSelection={true}
-											performSearch={(searchText: string) => {}}
+											getOptions={getParentTeam}
 											closeMenuOnSelect={true}
-											labelTemplate={'teamAvatarLabel'}
 											selectClassName={'select-search-dropdown select-search-team-dropdown select-search-icon'}
 											selectClassNamePrefix={'react-select'}
-											//error={(formError[userDataFields.teamId] && formError[userDataFields.teamId]) || ''}
-											/*helperText={
-										formError[userDataFields.teamId] &&
-										formError[userDataFields.teamId] && (
-											<>
-												<ErrorIcon />
-												{(formError[userDataFields.teamId] && formError[userDataFields.teamId]) || ''}
-											</>
-										)
-									}*/
+											error={formError['parentId'] || ''}
+											helperText={
+												formError['parentId'] && (
+													<>
+														<ErrorIcon />
+														{(formError['parentId'] && formError['parentId']) || ''}
+													</>
+												)
+											}
+											disabled={isEditForm === true}
+											isMenuOpen={setIsMenuOpen}
 										/>
 									}
 									<Typography className='short-des-text'>{t('parentTeamShortText')}</Typography>
