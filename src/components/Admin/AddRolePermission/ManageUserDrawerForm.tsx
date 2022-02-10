@@ -80,7 +80,7 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 											</span>
 										</Typography>
 									</ListItem>
-									{props.view !== 'editOrganisation' &&
+									{props.view !== 'editOrganisation' && (
 										<>
 											<ListItem className='user-col3'>
 												<Typography variant='subtitle2' className={'sortTitle'}>
@@ -91,7 +91,7 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 											</ListItem>
 											<ListItem className='user-col4'></ListItem>
 										</>
-									}
+									)}
 								</List>
 							</Box>
 							<Box className='users-list-content'>
@@ -130,7 +130,7 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 															<Typography variant='h4'>{item?.emailId}</Typography>
 														)}
 													</ListItem>
-													{props.view !== 'editOrganisation' &&
+													{props.view !== 'editOrganisation' && (
 														<>
 															<ListItem className='user-col3'>
 																<Box className='chip-group'>
@@ -168,7 +168,7 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 																)}
 															</ListItem>
 														</>
-													}
+													)}
 												</List>
 											</Box>
 										)}

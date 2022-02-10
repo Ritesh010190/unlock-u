@@ -43,7 +43,7 @@ class Tree extends React.Component {
 		designationList: [],
 		deleteModal: {
 			openDeleteModal: false,
-		}
+		},
 	};
 
 	openDrawer = (type, header, currentItem) => {
@@ -810,7 +810,7 @@ class Tree extends React.Component {
 				openDeleteModal: false,
 			},
 		});
-	}
+	};
 
 	handleConfirmClick = () => {
 		this.setState({
@@ -819,7 +819,7 @@ class Tree extends React.Component {
 				openDeleteModal: false,
 			},
 		});
-	}
+	};
 
 	render() {
 		const { nodes, links } = this.generateTree();
