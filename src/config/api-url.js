@@ -203,3 +203,5 @@ export const GET_ROLE_PERMISSION = `${AdminRoles}/roles/permissions`;
 
 // Cycle data
 export const GET_CYCLE_DATA = `${TeamManagement}/cycles`;
+export const GET_PARENT_ORGANSATION = `${TeamManagement}/organization/parent`;
+export const UPDATE_PARENT_ORGANSATION = `${TeamManagement}/organization`;

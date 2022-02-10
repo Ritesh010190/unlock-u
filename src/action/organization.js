@@ -225,6 +225,10 @@ const getParentOrgFailed = (error) => ({
 	error,
 });
 
+const resetParentOrg = () => ({
+	type: actionTypes.RESET_ORGANISATION
+});
+
 export const getParentOrganization = (data) => {
 	return (dispatch) => {
 		dispatch(getParentOrgPending());
@@ -237,6 +241,12 @@ export const getParentOrganization = (data) => {
 			});
 	};
 };
+
+export const resetParentOrganisation = () => {
+	return () => {
+		resetParentOrg();
+	}
+}
 
 /** Save Parent organisation */
 export const updateParentOrganisation = (data) => {

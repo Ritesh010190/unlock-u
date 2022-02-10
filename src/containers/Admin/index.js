@@ -21,6 +21,7 @@ import {
 	getCyclesData,
 	getParentOrganization,
 	updateParentOrganisation,
+	resetParentOrganisation,
 } from '../../action/organization';
 import {
 	addRolePermission,
@@ -218,6 +219,7 @@ const mapDispatchToProps = (dispatch) =>
 			getCyclesData,
 			getParentOrganization,
 			updateParentOrganisation,
+			resetParentOrganisation,
 		},
 		dispatch
 	);

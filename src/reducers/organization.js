@@ -150,6 +150,12 @@ export default function organizationReducer(state = INITIAL_STATE, action) {
 				parentOrganisation: action.error,
 			};
 		}
+		case actionTypes.RESET_ORGANISATION: {
+			return {
+				...state,
+				parentOrganisation: {},
+			};
+		}
 		case actionTypes.UPDATE_ORG_LIST:
 			return {
 				...state,

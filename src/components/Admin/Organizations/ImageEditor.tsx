@@ -18,6 +18,7 @@ export const ImageEditor: React.FC<any> = (props) => {
 		image,
 		setImage,
 		avatarEditorRef,
+		handleDeleteLogo,
 	} = props;
 
 	const { t } = useTranslation();
@@ -119,6 +120,7 @@ export const ImageEditor: React.FC<any> = (props) => {
 		e.preventDefault();
 		if (type === 1) {
 			onDeleteIconClick(e);
+			handleDeleteLogo();
 		}
 		setModalOpen(false);
 	};
