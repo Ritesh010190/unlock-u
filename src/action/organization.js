@@ -18,7 +18,6 @@ import {
 	updateTeamAPI,
 	deleteTeamAPI,
 	assignedEmployeeTeamAPI,
-
 } from '../services/OrgService';
 
 export const fetchOrgPending = () => ({
