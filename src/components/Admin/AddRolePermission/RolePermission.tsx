@@ -460,7 +460,7 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	const handleTabChange = (event: React.ChangeEvent<HTMLInputElement>, newValue: Number) => {
 		event.preventDefault();
 		setSelectedRoleTab(newValue);
-		setAssignedUser(assignedUsersCopy);
+		// setAssignedUser(assignedUsersCopy);
 	};
 
 	/**
