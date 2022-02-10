@@ -262,12 +262,14 @@ export const EditOrganization: React.FC<any> = (props) => {
 		if (type === 'save') {
 			if (!formEdited) {
 				handleClose();
+				props.resetParentOrganisation();
 			} else {
 				handleOrgSave();
 			}
 		} else if (type === 'cancel' || type === 'close') {
 			if (!formEdited) {
 				handleClose();
+				props.resetParentOrganisation();
 			} else {
 				setModalOpen(true);
 			}
@@ -491,6 +493,7 @@ export const EditOrganization: React.FC<any> = (props) => {
 		} else {
 			if (type === 1) {
 				handleClose();
+				props.resetParentOrganisation();
 			}
 			setModalOpen(false);
 		}

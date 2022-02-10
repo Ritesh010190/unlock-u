@@ -253,8 +253,8 @@ export const getParentOrganization = (data) => {
 };
 
 export const resetParentOrganisation = () => {
-	return () => {
-		resetParentOrg();
+	return (dispatch) => {
+		dispatch(resetParentOrg());
 	};
 };
 
