@@ -85,6 +85,9 @@ export const EditOrganization: React.FC<any> = (props) => {
 			updateImageDataImagePath(formData, imageBase64);
 		} else {
 			updateImageDataImagePath('', '');
+			let org = organisationDetails;
+			org.logoImagePath = '';
+			setOrganisationDetails(org);
 		}
 		showImageEditor(false);
 	};
@@ -529,9 +532,7 @@ export const EditOrganization: React.FC<any> = (props) => {
 	};
 
 	const handleDeleteLogo = () => {
-		let organisation = { ...organisationDetails };
-		organisation.logoImagePath = '';
-		setOrganisationDetails(organisation);
+		setImage('');
 	};
 
 	return (
