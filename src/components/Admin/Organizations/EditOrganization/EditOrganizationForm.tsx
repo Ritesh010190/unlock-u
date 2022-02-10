@@ -45,7 +45,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 			'aria-controls': `admin-tabpanel-${index}`,
 		};
 	}
-	const handleDelete = () => { };
+	const handleDelete = () => {};
 	const handleClick = () => {
 		setInlineEdit(true);
 	};
@@ -65,11 +65,13 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 			>
 				<Tab label={t('editOrgDetailsLabel')} value={0} {...a11yProps(0)} />
 				{/* {assignedUser.length > -1 && <Tab label={`${t('manageMembers')}`} value={1} {...a11yProps(1)} />} */}
-				{(assignedUser?.length > 0 || (parentOrganisation?.assignedUsers && parentOrganisation?.assignedUsers?.length > 0)) && (
+				{(assignedUser?.length > 0 ||
+					(parentOrganisation?.assignedUsers && parentOrganisation?.assignedUsers?.length > 0)) && (
 					<Tab
 						label={`${t('manageMembers')} 
-							${parentOrganisation?.assignedUsers?.length > 0 ? '(' : ''}${parentOrganisation?.assignedUsers?.length > 0 ? parentOrganisation?.assignedUsers?.length : ''
-							}${parentOrganisation?.assignedUsers?.length > 0 ? ')' : ''}`}
+							${parentOrganisation?.assignedUsers?.length > 0 ? '(' : ''}${
+							parentOrganisation?.assignedUsers?.length > 0 ? parentOrganisation?.assignedUsers?.length : ''
+						}${parentOrganisation?.assignedUsers?.length > 0 ? ')' : ''}`}
 						value={1}
 						{...a11yProps(1)}
 					/>
@@ -98,16 +100,17 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 											</Avatar>
 										) : (
 											<>
-												{props.uploadedImage ?
+												{props.uploadedImage ? (
 													<img
 														className='org-logo'
 														src={props.uploadedImage ? props.uploadedImage : ''}
 														// alt={orgData.logoName ? orgData.logoName : ''}
 													/>
-													: <Avatar id='team-logo' className='team-logo no-org-image' key={`user-icon-`} src={''}>
+												) : (
+													<Avatar id='team-logo' className='team-logo no-org-image' key={`user-icon-`} src={''}>
 														<NoOrgImgIcon />
 													</Avatar>
-												}
+												)}
 											</>
 										)}
 
@@ -212,7 +215,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 												//showNoOptions={emptyRecords.roleId === true}
 												fetchAsyncData={false}
 												isSingleSelection={false}
-												performSearch={() => { }}
+												performSearch={() => {}}
 												closeMenuOnSelect={true}
 												labelTemplate={'onlyLabel'}
 												isMulti={false}

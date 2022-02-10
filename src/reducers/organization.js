@@ -131,7 +131,7 @@ export default function organizationReducer(state = INITIAL_STATE, action) {
 				cycleMasterData: action.error,
 			};
 		}
-		
+
 		case actionTypes.GET_PARENT_ORGANISATION_PENDING: {
 			return {
 				...state,
@@ -163,7 +163,7 @@ export default function organizationReducer(state = INITIAL_STATE, action) {
 				listOrgSuccess: false,
 				listOrgResult: [],
 			};
-			
+
 		default:
 			return state;
 	}

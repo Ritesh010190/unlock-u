@@ -235,7 +235,7 @@ const getParentOrgFailed = (error) => ({
 });
 
 const resetParentOrg = () => ({
-	type: actionTypes.RESET_ORGANISATION
+	type: actionTypes.RESET_ORGANISATION,
 });
 
 export const getParentOrganization = (data) => {
@@ -254,15 +254,15 @@ export const getParentOrganization = (data) => {
 export const resetParentOrganisation = () => {
 	return () => {
 		resetParentOrg();
-	}
-}
+	};
+};
 
 /** Save Parent organisation */
 export const updateParentOrganisation = (data) => {
 	return () => {
 		return updateParentOrganizationAPI(data);
-	}
-}
+	};
+};
 
 export const addTeam = (data) => {
 	return () => {

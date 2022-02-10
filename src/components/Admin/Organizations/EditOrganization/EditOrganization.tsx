@@ -14,7 +14,15 @@ import AvatarEditor from 'react-avatar-editor';
 import { createUUID } from '../../../../config/utils';
 
 export const EditOrganization: React.FC<any> = (props) => {
-	const { openEditOrgDrawer, handleClose, isEditRole, getCyclesData, cycleMasterData, currentOrg, parentOrganisation } = props;
+	const {
+		openEditOrgDrawer,
+		handleClose,
+		isEditRole,
+		getCyclesData,
+		cycleMasterData,
+		currentOrg,
+		parentOrganisation,
+	} = props;
 	const { t } = useTranslation();
 	const [selectedAddNewUserTab, setselectedAddNewUserTab] = useState<any>(0);
 	const [openUserDrawer, setOpenUserDrawer] = useState<boolean>(false);
@@ -160,8 +168,8 @@ export const EditOrganization: React.FC<any> = (props) => {
 			updateList =
 				parentOrganisation.assignedUsers.length > 0
 					? parentOrganisation.assignedUsers.map((item: any) => {
-						return { ...item, alreadyAssigned: true };
-					})
+							return { ...item, alreadyAssigned: true };
+					  })
 					: [];
 			if (parentOrganisation.logoImagePath) {
 				setImage(parentOrganisation.logoImagePath);
@@ -186,7 +194,6 @@ export const EditOrganization: React.FC<any> = (props) => {
 		}
 	}, [cycleMasterData]);
 
-
 	const handleOrgSave = async () => {
 		setShowLoader(true);
 		try {
@@ -207,16 +214,16 @@ export const EditOrganization: React.FC<any> = (props) => {
 			}
 
 			let orgData = {
-				"teamId": organisationDetails.teamId,
-				"teamName": organisationDetails.teamName,
-				"teamHeadId": organisationDetails.teamHeadId,
-				"logoImagePath": organisationDetails.logoImagePath,
-				"cycleId": organisationDetails.cycleId,
-				"gracePeriod": organisationDetails.gracePeriod,
-				"cycleStartDate": organisationDetails.cycleStartDate,
-				"cadenceDays": organisationDetails.cadanceDays,
-				"assignedUsers": usersList
-			}
+				teamId: organisationDetails.teamId,
+				teamName: organisationDetails.teamName,
+				teamHeadId: organisationDetails.teamHeadId,
+				logoImagePath: organisationDetails.logoImagePath,
+				cycleId: organisationDetails.cycleId,
+				gracePeriod: organisationDetails.gracePeriod,
+				cycleStartDate: organisationDetails.cycleStartDate,
+				cadenceDays: organisationDetails.cadanceDays,
+				assignedUsers: usersList,
+			};
 
 			const response = await props.updateParentOrganisation(orgData);
 			if (response && response.data.status === 200) {
@@ -525,7 +532,7 @@ export const EditOrganization: React.FC<any> = (props) => {
 		let organisation = { ...organisationDetails };
 		organisation.logoImagePath = '';
 		setOrganisationDetails(organisation);
-	}
+	};
 
 	return (
 		<Fragment>
@@ -603,7 +610,7 @@ export const EditOrganization: React.FC<any> = (props) => {
 						<ImageEditor
 							{...props}
 							handleFileChange={handleFileChange}
-							removeLogo={() => { }}
+							removeLogo={() => {}}
 							setImage={setImage}
 							image={image}
 							avatarEditorRef={avatarEditorRef}

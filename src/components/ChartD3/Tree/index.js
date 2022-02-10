@@ -786,7 +786,7 @@ class Tree extends React.Component {
 
 	handleOrgUpdate = () => {
 		this.props.fetchOrganization();
-	}
+	};
 
 	render() {
 		const { nodes, links } = this.generateTree();
