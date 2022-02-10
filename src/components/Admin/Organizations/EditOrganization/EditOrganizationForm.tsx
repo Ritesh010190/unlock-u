@@ -10,9 +10,10 @@ import { TextInlineEdit } from '../../CommonComponent/TextInlineEdit';
 import { CameraIcon, CrossIcon, EditIcon, NoOrgImgIcon } from '../../svg/CommonSvgIcon';
 import { CalendarIcon, CheckInReminderIcon, ErrorIcon, TimerIcon } from '../../svg/formElementIcons';
 import '../../styles/textInlineEdit.scss';
-import { getUserName } from '../../../../config/utils';
+import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../../../config/utils';
 import { DatePickerField } from '../../CommonComponent/DatePickerField';
 import { QuickSearchPopover } from '../../CommonComponent/QuickSearchPopover';
+import { Enums } from '../../../../config/enums';
 
 export const EditOrganizationForm: React.FC<any> = (props) => {
 	const {
@@ -34,6 +35,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 		handleRemoveOrgHead,
 		handleOrgHead,
 		errors,
+		parentOrganisation,
 	} = props;
 	const { t } = useTranslation();
 	const [inlineEdit, setInlineEdit] = React.useState(false);
@@ -63,7 +65,18 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 				aria-label='Admin Tabs'
 			>
 				<Tab label={t('editOrgDetailsLabel')} value={0} {...a11yProps(0)} />
-				{assignedUser.length > -1 && <Tab label={`${t('manageMembers')}`} value={1} {...a11yProps(1)} />}
+				{/* {assignedUser.length > -1 && <Tab label={`${t('manageMembers')}`} value={1} {...a11yProps(1)} />} */}
+				{(assignedUser?.length > 0 ||
+					(parentOrganisation?.assignedUsers && parentOrganisation?.assignedUsers?.length > 0)) && (
+					<Tab
+						label={`${t('manageMembers')} 
+							${parentOrganisation?.assignedUsers?.length > 0 ? '(' : ''}${
+							parentOrganisation?.assignedUsers?.length > 0 ? parentOrganisation?.assignedUsers?.length : ''
+						}${parentOrganisation?.assignedUsers?.length > 0 ? ')' : ''}`}
+						value={1}
+						{...a11yProps(1)}
+					/>
+				)}
 			</Tabs>
 
 			<Box className='drawer-tabs-panel'>
@@ -77,7 +90,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 											<Avatar
 												id='team-logo'
 												className='team-logo'
-												key={`user-icon-${organisationDetails.id}`}
+												key={`user-icon-${organisationDetails.teamId}`}
 												src={organisationDetails.logoImagePath}
 											>
 												{getUserName({
@@ -87,9 +100,19 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 												})}
 											</Avatar>
 										) : (
-											<Avatar id='team-logo' className='team-logo no-org-image' key={`user-icon-`} src={''}>
-												<NoOrgImgIcon />
-											</Avatar>
+											<>
+												{props.uploadedImage ? (
+													<img
+														className='org-logo'
+														src={props.uploadedImage ? props.uploadedImage : ''}
+														// alt={orgData.logoName ? orgData.logoName : ''}
+													/>
+												) : (
+													<Avatar id='team-logo' className='team-logo no-org-image' key={`user-icon-`} src={''}>
+														<NoOrgImgIcon />
+													</Avatar>
+												)}
+											</>
 										)}
 
 										<div className='camera-icon' onClick={() => showImageEditor(true)}>
@@ -226,10 +249,17 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 												}}
 												type='number'
 												InputProps={{
+<<<<<<< HEAD
 													endAdornment: <InputAdornment position='end'>Days</InputAdornment>,
+=======
+													endAdornment: <InputAdornment position='end'>{t('daysLabel')}</InputAdornment>,
 													inputProps: { min: 0, max: 90 },
+>>>>>>> 43ce11954f175ce11a3d1f0a7f7b10a9b3e54857
 												}}
-												onChange={(e) => handleOrganisationFieldsChange(e)}
+												onChange={(e) => {
+													let value = parseInt(e.target.value) || 0;
+													value <= Enums.GRACE_PERIOD && handleOrganisationFieldsChange(e);
+												}}
 											/>
 											<Typography className='short-des-text'>{t('gracePeriodShortText')}</Typography>
 										</Box>
@@ -249,17 +279,19 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 													</Fragment>
 												}
 												placeholder={t('cadencsNotificationPlaceholdar')}
-												value={organisationDetails.cadencsNotification}
-												name='cadencsNotification'
+												value={organisationDetails.cadanceDays}
+												name='cadanceDays'
 												InputLabelProps={{
 													shrink: true,
 												}}
 												type='number'
 												InputProps={{
-													endAdornment: <InputAdornment position='end'>Days</InputAdornment>,
-													inputProps: { min: 0, max: 30 },
+													endAdornment: <InputAdornment position='end'>{t('daysLabel')}</InputAdornment>,
 												}}
-												onChange={(e) => handleOrganisationFieldsChange(e)}
+												onChange={(e) => {
+													let value = parseInt(e.target.value) || 0;
+													value <= Enums.MAX_CADENCE_FOR_CHECKIN_NOTIFICATON && handleOrganisationFieldsChange(e);
+												}}
 											/>
 											<Typography className='short-des-text'>{t('cadencsNotificationShortText')}</Typography>
 										</Box>
@@ -289,6 +321,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 							searchUser={searchUser}
 							handleAssignModal={handleAssignModal}
 							handleDeleteUser={handleDeleteUser}
+							view={'editOrganisation'}
 						/>
 					)}
 				</form>
