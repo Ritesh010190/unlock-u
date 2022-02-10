@@ -13,7 +13,6 @@ import OrganizationMenu from '../../Admin/Organizations/OrganizationMenu';
 import AlertDialog from '../../Common/Dialog';
 import CreateOrganization from '../../Admin/Organizations/CreateOrganization';
 import CreateChild from '../../Admin/Organizations/CreateChild';
-import { AddUser } from '../../Admin/Users_backup/AddUser';
 import OrgHeader from '../../Admin/Organizations/OrgHeader';
 import OrganizationChart from '../../Admin/Organizations/OrganizationChart';
 import { Button, Tooltip, Typography } from '@material-ui/core';
@@ -984,21 +983,7 @@ class Tree extends React.Component {
 							openAddTeamDrawer={drawerProps.createType === 'editChild'}
 						/>
 					)}
-					{drawerProps.createType === 'addUser' && (
-						<AddUser
-							handleDrawerClose={this.closeDrawer}
-							openDrawer={this.openDrawer}
-							{...drawerProps}
-							organizationList={organizationList}
-							roleList={listMasterDataResult ? listMasterDataResult.roleMasterDetails : []}
-							designationList={this.state.designationList}
-							fetchDesignation={this.fetchDesignation}
-							showBulkUpload={false}
-							open={drawerProps.createType === 'addUser'}
-							isOrganization={true}
-							{...this.props}
-						/>
-					)}
+
 					{this.state.open && (
 						<OrganizationMenu
 							open={this.state.open}
