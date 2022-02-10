@@ -1006,6 +1006,8 @@
 	"searchMember":"Search Member",
 	"searchLeader":"Search Leader",
 	"Required": "Please enter the designation",
-	"designationRequired": "Please enter the designation"
+	"deleteNestedOrganisation": "You cannot delete this team as there are child teams under this team. First delete the child teams before deleting this team.",
+	"deleteOrgHeading" : "Deleting Team?",
+	"deleteOrgSubHeading" : "Deleting this team will also delete all their Team OKRs as well. Individual OKRs of the these users will stay unaffected. The members from the impacted teams will be moved to immediate available parent team."
 	
 }

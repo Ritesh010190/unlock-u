@@ -24,6 +24,8 @@ import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import noRecordFound from '../../../images/search-placeholder.svg';
 import { EditOrganization } from '../../Admin/Organizations/EditOrganization/EditOrganization';
 import { AddTeam } from '../../Admin/Organizations/AddTeam/AddTeam';
+import { DialogComponent } from '../../Admin/CommonComponent/DialogComponent';
+import { Enums } from '../../../config/enums';
 
 class Tree extends React.Component {
 	state = {
@@ -39,6 +41,9 @@ class Tree extends React.Component {
 		modalProps: { open: false, message: '' },
 		drawerProps: { createType: '', header: '', callApi: false },
 		designationList: [],
+		deleteModal: {
+			openDeleteModal: false,
+		}
 	};
 
 	openDrawer = (type, header, currentItem) => {
@@ -147,26 +152,36 @@ class Tree extends React.Component {
 		let message = '';
 		if (organisation._children && organisation._children.length > 0) {
 			isCancel = true;
-			message = 'You have child organization, you can not delete this organization. First Delete the child.';
+			message = this.props.t('deleteNestedOrganisation');
+			this.setState({
+				...this.state,
+				modalProps: {
+					open: true,
+					message: message,
+					organisation,
+					isCancel,
+				},
+			});
 		} else if (organisation.parentId !== 0 && organisation.employeeCount > 0) {
-			message = 'If you will delete this Organization, All the users will be moved to parent organization';
+			this.setState({
+				...this.state,
+				deleteModal: {
+					openDeleteModal: true,
+					organisation,
+				},
+			});
+			// message = 'If you will delete this Organization, All the users will be moved to parent organization';
 		} else if (organisation.parentId === 0 && organisation.employeeCount > 0) {
 			isCancel = true;
 			message =
 				'Go and change the organization of all the user aligned to this organization first otherwise all the user aligned to organization will be deleted on the deletion of this organization.';
 		} else {
+			// this.setState({
+			// 	...this.state,
+			// 	showDeleteDialog: true,
+			// });
 			message = `Are you sure you want to delete this organization? This action can not be undone!`;
 		}
-
-		this.setState({
-			...this.state,
-			modalProps: {
-				open: true,
-				message: message,
-				organisation,
-				isCancel,
-			},
-		});
 	};
 
 	internalState = {
@@ -788,6 +803,24 @@ class Tree extends React.Component {
 		this.props.fetchOrganization();
 	};
 
+	handleDialogCancelClick = () => {
+		this.setState({
+			...this.state,
+			deleteModal: {
+				openDeleteModal: false,
+			},
+		});
+	}
+
+	handleConfirmClick = () => {
+		this.setState({
+			...this.state,
+			deleteModal: {
+				openDeleteModal: false,
+			},
+		});
+	}
+
 	render() {
 		const { nodes, links } = this.generateTree();
 		const { rd3tSvgClassName, rd3tGClassName } = this.state;
@@ -995,6 +1028,18 @@ class Tree extends React.Component {
 							openEditOrgDrawer={this.state.openEditOrgDrawer}
 							currentOrg={this.state.currentOrg}
 							handleOrgUpdate={this.handleOrgUpdate}
+						/>
+					)}
+
+					{this.state.deleteModal.openDeleteModal && (
+						<DialogComponent
+							module='confirmation'
+							modalOpen={this.state.deleteModal.openDeleteModal}
+							handleCloseModal={this.handleDialogCancelClick}
+							matchString={Enums.DELETE_TEXT}
+							handleConfirmClick={this.handleConfirmClick}
+							headingText={this.props.t('deleteOrgHeading')}
+							subHeading={this.props.t('deleteOrgSubHeading')}
 						/>
 					)}
 				</Fragment>
