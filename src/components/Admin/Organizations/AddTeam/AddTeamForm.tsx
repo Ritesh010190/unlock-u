@@ -85,13 +85,13 @@ export const AddTeamForm: React.FC<any> = (props) => {
 													: ''}
 											</Avatar>
 										) : image ? (
-											<Box className='profile-avatar'>
+											<Box className='team-logo profile-avatar'>
 												<AvatarEditor
 													image={image}
-													width={45}
-													height={50}
+													width={53}
+													height={54}
 													border={0}
-													borderRadius={250}
+													borderRadius={168}
 													rotate={0}
 													disableBoundaryChecks={false}
 													// @ts-expect-error
@@ -133,8 +133,12 @@ export const AddTeamForm: React.FC<any> = (props) => {
 								</Box>
 							</Box>
 							<Box className={`drawer-input-field drawer-input-field-col2 ${isMenuOpen ? 'label-active' : ''}`}>
-								<Box className={`field-col2 helperText-bottom`}>
-									<FormLabel>
+								<Box
+									className={`field-col2 ${
+										formError['parentId'] && formError['parentId'] ? 'select-error helperText-bottom ' : ''
+									}`}
+								>
+									<FormLabel className={isEditForm === true ? 'edit-mode-field' : ''}>
 										<TeamsIcon />
 										{t('parentTeamLabel')}
 									</FormLabel>
@@ -173,7 +177,9 @@ export const AddTeamForm: React.FC<any> = (props) => {
 											isMenuOpen={setIsMenuOpen}
 										/>
 									}
-									<Typography className='short-des-text'>{t('parentTeamShortText')}</Typography>
+									<Typography className={`short-des-text ${isEditForm === true ? 'edit-mode-field' : ''}`}>
+										{t('parentTeamShortText')}
+									</Typography>
 								</Box>
 							</Box>
 
