@@ -29,6 +29,7 @@ export const MultiSelect: React.FC<any> = (props) => {
 		blurCalled,
 		disableSearch,
 		id,
+		disabled,
 	} = props;
 	const formatOptionLabel = ({
 		value,
@@ -144,6 +145,7 @@ export const MultiSelect: React.FC<any> = (props) => {
 				key={key}
 				id={id || ''}
 				isMulti={isMulti}
+				isDisabled={disabled || false}
 				closeMenuOnSelect={closeMenuOnSelect === true}
 				options={optionsList}
 				value={selectedOptions}

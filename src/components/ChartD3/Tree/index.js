@@ -23,6 +23,7 @@ import { FitToScreenIcon } from '../../../config/svg/ActionSvg';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import noRecordFound from '../../../images/search-placeholder.svg';
 import { EditOrganization } from '../../Admin/Organizations/EditOrganization/EditOrganization';
+import { AddTeam } from '../../Admin/Organizations/AddTeam/AddTeam';
 
 class Tree extends React.Component {
 	state = {
@@ -828,6 +829,7 @@ class Tree extends React.Component {
 						</Tooltip>
 					</div>
 				</div>
+				{console.log('org data====>', orgData)}
 				{orgData && orgData.length > 0 ? (
 					<div className={`rd3t-tree-container ${zoomable ? 'rd3t-grabbable' : undefined}`} style={{ height: '100vh' }}>
 						<svg className={rd3tSvgClassName} width='100%' height='calc(100% - 210px)'>
@@ -929,23 +931,22 @@ class Tree extends React.Component {
 					)}
 
 					{drawerProps.createType === 'addChild' && (
-						<CreateChild
+						<AddTeam
 							{...this.props}
-							{...drawerProps}
-							closeSlider={this.closeDrawer}
-							open={drawerProps.createType === 'addChild'}
+							handleMenuClick={this.closeDrawer}
+							openAddTeamDrawer={drawerProps.createType === 'addChild'}
 						/>
 					)}
 
 					{drawerProps.createType === 'editChild' && (
-						<CreateChild
+						<AddTeam
 							{...this.props}
-							{...drawerProps}
-							closeSlider={this.closeDrawer}
-							open={drawerProps.createType === 'editChild'}
+							isEditForm={true}
+							teamDetails={drawerProps.currentItem}
+							handleMenuClick={this.closeDrawer}
+							openAddTeamDrawer={drawerProps.createType === 'editChild'}
 						/>
 					)}
-
 					{drawerProps.createType === 'addUser' && (
 						<AddUser
 							handleDrawerClose={this.closeDrawer}

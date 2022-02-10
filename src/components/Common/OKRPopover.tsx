@@ -14,7 +14,7 @@ const okrStyles = makeStyles(() =>
 const adminStyles = makeStyles(() =>
 	createStyles({
 		root: {
-			'&& .MuiPopover-paper': { height: 348 },
+			'&& .MuiPopover-paper': { height: 322 },
 		},
 	})
 );

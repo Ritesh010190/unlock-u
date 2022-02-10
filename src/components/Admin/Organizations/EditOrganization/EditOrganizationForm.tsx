@@ -8,7 +8,7 @@ import { UserAvatarGroup } from '../../CommonComponent/UserAvatarGroup';
 import { OKRButton } from '../../../Common/OKRButton';
 import { TextInlineEdit } from '../../CommonComponent/TextInlineEdit';
 import { CameraIcon, CrossIcon, EditIcon, NoOrgImgIcon } from '../../svg/CommonSvgIcon';
-import { CalendarIcon, CheckInReminderIcon, TimerIcon } from '../../svg/formElementIcons';
+import { CalendarIcon, CheckInReminderIcon, ErrorIcon, TimerIcon } from '../../svg/formElementIcons';
 import '../../styles/textInlineEdit.scss';
 import { getUserName } from '../../../../config/utils';
 import { DatePickerField } from '../../CommonComponent/DatePickerField';
@@ -73,17 +73,17 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 							<Box className='drawer-input-field'>
 								<Box className='user-team-detail'>
 									<div className='team-logo-wrapper' id='team-avatar' onClick={() => showImageEditor(true)}>
-										{organisationDetails.orgLogo ? (
+										{organisationDetails.logoImagePath ? (
 											<Avatar
 												id='team-logo'
 												className='team-logo'
 												key={`user-icon-${organisationDetails.id}`}
-												src={organisationDetails.orgLogo}
+												src={organisationDetails.logoImagePath}
 											>
 												{getUserName({
 													firstName: '',
 													lastName: '',
-													fullName: organisationDetails.organisationName,
+													fullName: organisationDetails.teamName,
 												})}
 											</Avatar>
 										) : (
@@ -103,7 +103,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 											{!inlineEdit && (
 												<Box className='title-field' id='title-field'>
 													<Typography variant='h4'>
-														{organisationDetails.organisationName}
+														{organisationDetails.teamName}
 														<OKRButton
 															handleClick={(e) => handleClick()}
 															className='editIcon'
@@ -125,18 +125,18 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 											)}
 										</Box>
 										<Box className='leader-detail'>
-											{organisationDetails.organisationHead ? (
+											{organisationDetails.teamHeadName ? (
 												<Chip
 													avatar={
-														<Avatar src={organisationDetails.headImage || ''}>
+														<Avatar src={organisationDetails.teamHeadImage || ''}>
 															{getUserName({
 																firstName: '',
 																lastName: '',
-																fullName: organisationDetails.organisationHead,
+																fullName: organisationDetails.teamHeadName,
 															})}
 														</Avatar>
 													}
-													label={organisationDetails.organisationHead}
+													label={organisationDetails.teamHeadName}
 													className='chip-avatar'
 													deleteIcon={
 														<span>
@@ -148,15 +148,20 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 											) : (
 												<QuickSearchPopover
 													{...props}
-													// parentName={teamFormData.parentName}
-													leader={organisationDetails.organisationHead}
+													leader={organisationDetails.teamHeadName}
 													onSelectedUser={(user: any) => {
 														handleOrgHead(user);
 													}}
 												/>
 											)}
+											{errors.organisationHead && (
+												<Typography className='search-error'>
+													<ErrorIcon />
+													{errors.organisationHead}
+												</Typography>
+											)}
 										</Box>
-										{errors.organisationHead && <Typography>{errors.organisationHead}</Typography>}
+										{errors.teamHeadName && <Typography>{errors.teamHeadName}</Typography>}
 									</Box>
 								</Box>
 							</Box>
@@ -165,41 +170,40 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 								<Box className='drawer-form-fields-group'>
 									<Box className='drawer-input-field drawer-input-field-col2'>
 										<Box className='field-col2 helperText-bottom'>
-											<FormLabel>
+											<FormLabel className='label-disabled'>
 												<CalendarIcon />
 												{t('timeFrameLabel')}
 											</FormLabel>
-											{cycleList && cycleList.length > 0 && (
-												<MultiSelect
-													key={'rolesIdDropdown'}
-													id='roles-id-dropdown'
-													selectedOptions={selectedCycle}
-													optionsList={cycleList}
-													onSelectOption={(value: any) => {
-														onCycleSelect(value);
-													}}
-													customFilter={(option: any, searchText: any) => {
-														if (option.label.toLowerCase().includes(searchText.toLowerCase())) {
-															return true;
-														}
-													}}
-													placeHolder={t('timeFramePlaceholdar')}
-													noOptionsMessage={<NoSearchRecord />}
-													//showNoOptions={emptyRecords.roleId === true}
-													fetchAsyncData={false}
-													isSingleSelection={false}
-													performSearch={() => {}}
-													closeMenuOnSelect={true}
-													labelTemplate={'onlyLabel'}
-													isMulti={false}
-													selectClassName={`dropdown-default-wrapper`}
-													selectClassNamePrefix={'dropdown-default'}
-													disableSearch={true}
-												/>
-											)}
+											<MultiSelect
+												key={'rolesIdDropdown'}
+												disabled={true}
+												id='roles-id-dropdown'
+												selectedOptions={selectedCycle}
+												optionsList={cycleList}
+												onSelectOption={(value: any) => {
+													onCycleSelect(value);
+												}}
+												customFilter={(option: any, searchText: any) => {
+													if (option.label.toLowerCase().includes(searchText.toLowerCase())) {
+														return true;
+													}
+												}}
+												placeHolder={t('timeFramePlaceholdar')}
+												noOptionsMessage={<NoSearchRecord />}
+												//showNoOptions={emptyRecords.roleId === true}
+												fetchAsyncData={false}
+												isSingleSelection={false}
+												performSearch={() => {}}
+												closeMenuOnSelect={true}
+												labelTemplate={'onlyLabel'}
+												isMulti={false}
+												selectClassName={`dropdown-default-wrapper`}
+												selectClassNamePrefix={'dropdown-default'}
+												disableSearch={true}
+											/>
 										</Box>
 										<Box className='field-col2 helperText-bottom'>
-											<DatePickerField {...props} label={t('okrStartFrom')} />
+											<DatePickerField {...props} label={t('okrStartFrom')} disabled={true} />
 										</Box>
 									</Box>
 									<Box className='drawer-input-field drawer-input-field-col2'>
