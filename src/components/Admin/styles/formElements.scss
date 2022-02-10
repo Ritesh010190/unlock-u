@@ -192,6 +192,12 @@ body.admin-body-class {
 						border-color: $otherColor11;
 					}
 				}
+				.select-search-icon {
+					+ .MuiFormHelperText-root {
+						bottom: -6px !important;
+						z-index: initial;
+					}
+				}
 				.user-role-dropdown {
 					.user-role__control,
 					.user-role__menu {
