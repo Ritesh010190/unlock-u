@@ -13,7 +13,6 @@ import OrganizationMenu from '../../Admin/Organizations/OrganizationMenu';
 import AlertDialog from '../../Common/Dialog';
 import CreateOrganization from '../../Admin/Organizations/CreateOrganization';
 import CreateChild from '../../Admin/Organizations/CreateChild';
-import { AddUser } from '../../Admin/Users_backup/AddUser';
 import OrgHeader from '../../Admin/Organizations/OrgHeader';
 import OrganizationChart from '../../Admin/Organizations/OrganizationChart';
 import { Button, Tooltip, Typography } from '@material-ui/core';
@@ -812,7 +811,23 @@ class Tree extends React.Component {
 		});
 	};
 
-	handleConfirmClick = () => {
+	handleConfirmClick = async () => {
+		let data = `teamId=${this.state.deleteModal.organisation.teamId}`;
+		let response = await this.props.deleteTeam(data);
+		if (response.data.status === 200) { 
+			this.props.enqueueSnackbar(this.props.t('orgDeleteSuccess'), {
+				variant: 'success',
+				autoHideDuration: 5000,
+			});
+			this.props.fetchOrganization();
+		} else {
+			if(response.data.messageList.teamId){
+				this.props.enqueueSnackbar( response.data.messageList.teamId, {
+					variant: 'success',
+					autoHideDuration: 5000,
+				});
+			}
+		}
 		this.setState({
 			...this.state,
 			deleteModal: {
@@ -984,21 +999,7 @@ class Tree extends React.Component {
 							openAddTeamDrawer={drawerProps.createType === 'editChild'}
 						/>
 					)}
-					{drawerProps.createType === 'addUser' && (
-						<AddUser
-							handleDrawerClose={this.closeDrawer}
-							openDrawer={this.openDrawer}
-							{...drawerProps}
-							organizationList={organizationList}
-							roleList={listMasterDataResult ? listMasterDataResult.roleMasterDetails : []}
-							designationList={this.state.designationList}
-							fetchDesignation={this.fetchDesignation}
-							showBulkUpload={false}
-							open={drawerProps.createType === 'addUser'}
-							isOrganization={true}
-							{...this.props}
-						/>
-					)}
+
 					{this.state.open && (
 						<OrganizationMenu
 							open={this.state.open}

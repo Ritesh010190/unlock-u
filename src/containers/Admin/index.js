@@ -25,6 +25,7 @@ import {
 	resetParentOrganisation,
 	addTeam,
 	updateTeam,
+	deleteTeam,
 } from '../../action/organization';
 import {
 	addRolePermission,
@@ -226,6 +227,7 @@ const mapDispatchToProps = (dispatch) =>
 			resetParentOrganisation,
 			addTeam,
 			updateTeam,
+			deleteTeam,
 		},
 		dispatch
 	);
