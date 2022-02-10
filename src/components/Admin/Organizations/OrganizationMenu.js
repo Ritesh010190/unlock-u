@@ -64,7 +64,7 @@ export default function OrganizationMenu(props) {
 									) : (
 										<></>
 									)}
-									<MenuItem onClick={(e) => handleAddNewUser(e)}>{t('addUsers')}</MenuItem>
+									{/* <MenuItem onClick={(e) => handleAddNewUser(e)}>{t('addUsers')}</MenuItem> */}
 								</MenuList>
 							</Paper>
 						</ClickAwayListener>
