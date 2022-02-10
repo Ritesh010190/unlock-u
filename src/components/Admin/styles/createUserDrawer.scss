@@ -150,7 +150,7 @@
 		@include custom-scrollbar;
 		@include border-radius(6px);
 		border: 1.4px solid $otherColor17Light1;
-
+		background: $whiteColor;
 		&:hover {
 			border: 1.4px solid $otherColor17Light1;
 		}
