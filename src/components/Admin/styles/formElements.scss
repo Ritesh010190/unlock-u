@@ -11,6 +11,17 @@ body.admin-body-class {
 		.label-disabled {
 			opacity: 0.5;
 		}
+		.label-active {
+			.MuiFormLabel-root {
+				color: $primaryColor1;
+				svg {
+					path {
+						fill: $primaryColor1;
+					}
+				}
+			}
+		}
+
 		.MuiFormLabel-root {
 			padding-bottom: 0.75em;
 			position: static;
