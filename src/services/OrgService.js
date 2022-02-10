@@ -15,6 +15,7 @@ import {
 	GET_PARENT_ORGANSATION,
 	UPDATE_PARENT_ORGANSATION,
 	ADD_TEAM,
+	DELETE_TEAM,
 } from '../config/api-url';
 
 export const getOrgListApi = (data) => getRequest(`${LIST_ORG}`, data);
@@ -33,3 +34,4 @@ export const getParentOrganizationAPI = (data) => getRequest(`${GET_PARENT_ORGAN
 export const updateParentOrganizationAPI = (data) => putRequest(`${UPDATE_PARENT_ORGANSATION}`, data);
 export const addTeamAPI = (data) => postRequest(`${ADD_TEAM}`, data);
 export const updateTeamAPI = (data) => putRequest(`${ADD_TEAM}`, data);
+export const deleteTeamAPI = (data) => deleteRequest(`${DELETE_TEAM}?${data}`, data);

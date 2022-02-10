@@ -812,7 +812,23 @@ class Tree extends React.Component {
 		});
 	};
 
-	handleConfirmClick = () => {
+	handleConfirmClick = async () => {
+		let data = `teamId=${this.state.deleteModal.organisation.teamId}`;
+		let response = await this.props.deleteTeam(data);
+		if (response.data.status === 200) { 
+			this.props.enqueueSnackbar(this.props.t('orgDeleteSuccess'), {
+				variant: 'success',
+				autoHideDuration: 5000,
+			});
+			this.props.fetchOrganization();
+		} else {
+			if(response.data.messageList.teamId){
+				this.props.enqueueSnackbar( response.data.messageList.teamId, {
+					variant: 'success',
+					autoHideDuration: 5000,
+				});
+			}
+		}
 		this.setState({
 			...this.state,
 			deleteModal: {
