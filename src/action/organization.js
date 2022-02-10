@@ -277,7 +277,6 @@ export const updateTeam = (data) => {
 	};
 };
 
-
 /** Delete organisation */
 export const deleteTeam = (data) => {
 	return () => {
