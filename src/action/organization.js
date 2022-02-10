@@ -10,7 +10,10 @@ import {
 	uploadLogoAPI,
 	getAllUsersAPI,
 	updateChildAPI,
+	getParentTeamsAPI,
 	getCycleMasterDataAPI,
+	addTeamAPI,
+	updateTeamAPI,
 } from '../services/OrgService';
 
 export const fetchOrgPending = () => ({
@@ -130,6 +133,12 @@ export const getAllUsers = (data) => {
 	};
 };
 
+export const getParentTeam = (data) => {
+	return () => {
+		return getParentTeamsAPI(data);
+	};
+};
+
 export const getAllUsersList = (data) => {
 	return () => {
 		return getAllUsersAPI(data);
@@ -204,5 +213,17 @@ export const getCyclesData = (data) => {
 			.catch((error) => {
 				dispatch(getCycleDetailsFailed(error));
 			});
+	};
+};
+
+export const addTeam = (data) => {
+	return () => {
+		return addTeamAPI(data);
+	};
+};
+
+export const updateTeam = (data) => {
+	return () => {
+		return updateTeamAPI(data);
 	};
 };

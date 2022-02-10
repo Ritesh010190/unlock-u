@@ -10,6 +10,7 @@ import {
 	AdminRoles,
 	OkrUserManagement,
 	OkrAuth,
+	OkrTeamManagement,
 	TeamManagement,
 } from './url';
 
@@ -201,5 +202,8 @@ export const GET_EMPLOYEE_PERMISSION = `${AdminRoles}/employeePermissions`;
 export const SAVE_EMPLOYEE_PERMISSIONS = `${AdminRoles}/employeePermissions`;
 export const GET_ROLE_PERMISSION = `${AdminRoles}/roles/permissions`;
 
+//Add team
+export const GET_PARENT_TEAM = `${OkrTeamManagement}/teams`;
+export const ADD_TEAM = `${OkrTeamManagement}/teams`;
 // Cycle data
-export const GET_CYCLE_DATA = `${TeamManagement}/cycles`;
+export const GET_CYCLE_DATA = `${OkrTeamManagement}/cycles`;

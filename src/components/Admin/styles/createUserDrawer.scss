@@ -258,14 +258,6 @@
 	}
 	&.select-search-team-dropdown {
 		.react-select__control {
-			//cursor: pointer;
-			&.react-select__control--menu-is-open {
-				//cursor: initial;
-				.react-select__dropdown-indicator {
-					//@include transform(rotate(180deg));
-				}
-			}
-
 			.react-select__value-container {
 				.react-select__multi-value {
 					.react-select__multi-value__label {
@@ -295,6 +287,39 @@
 							@include border-radius(168px);
 						}
 					}
+				}
+			}
+		}
+	}
+	&.select-search-icon {
+		.react-select__control {
+			cursor: pointer;
+			&.react-select__control--menu-is-open {
+				.react-select__dropdown-indicator {
+					@include transform(rotate(180deg));
+				}
+			}
+			.react-select__value-container {
+				.react-select__placeholder {
+					margin-left: 26px;
+				}
+				.react-select__input-container {
+					background: url(../images/search-icon.svg) no-repeat 0 center;
+					padding-left: 26px;
+					svg {
+						width: 14px;
+						height: 14px;
+						position: absolute;
+						left: 20px;
+						top: 14px;
+						path {
+							fill: #626262;
+						}
+					}
+				}
+				.react-select__multi-value + .react-select__input-container {
+					background: none;
+					padding-left: 0;
 				}
 			}
 		}
@@ -384,6 +409,15 @@
 					@include border-radius(0 0 6px 6px);
 				}
 			}
+		}
+	}
+	.dropdown-footer {
+		text-align: center;
+		padding: 12px 0;
+		button {
+			margin: 0;
+			height: auto;
+			line-height: 26px;
 		}
 	}
 }

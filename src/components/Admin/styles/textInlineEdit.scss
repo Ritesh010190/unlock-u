@@ -22,6 +22,7 @@
 			font-weight: $fontBold;
 			background: $otherColor22;
 			color: $otherColor23;
+			cursor: pointer;
 			&.no-org-image {
 				background: $otherColor15;
 			}
@@ -64,6 +65,16 @@
 	.team-info {
 		width: 70%;
 		.leader-detail {
+			display: inline-block;
+			position: relative;
+			.search-error {
+				top: 0;
+				width: 227px;
+				line-height: 18px;
+				svg {
+					margin-top: 2px;
+				}
+			}
 			.btn-link {
 				font-size: $fontSize5;
 				line-height: $lineHeight2;
@@ -71,12 +82,12 @@
 				text-transform: uppercase !important;
 				height: auto;
 				margin: 0;
-				padding: 0.25em 1em;
+				padding: 0.35em 1em;
 				background: $whiteColor;
 				@include border-radius(36px);
 				text-decoration: none;
-				&.btn-link.active {
-					@include border-radius(2px 2px 10px $primaryColor2Light1);
+				&.active {
+					@include box-shadow(2px 2px 10px $primaryColor2Light1);
 				}
 			}
 			.MuiChip-root.chip-avatar {
@@ -90,11 +101,12 @@
 .title-inline-field {
 	position: relative;
 	min-height: 30px;
-	padding-left: 0.75em;
+
 	.title-field {
 		min-height: 30px;
 		@include flex;
 		align-items: center;
+		padding-left: 0.75em;
 		.MuiTypography-h4 {
 			.editIcon {
 				opacity: 0;
@@ -128,7 +140,7 @@ body.admin-body-class {
 	.edit-text-field {
 		position: absolute;
 		top: 0px;
-		left: 0px;
+		left: 1px;
 		width: 100%;
 		z-index: 9;
 		.MuiTextField-root {

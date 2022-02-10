@@ -1,10 +1,11 @@
 import React from 'react';
-import { Typography, Card, CardContent, CardHeader, IconButton, Avatar, CardActions } from '@material-ui/core';
+import { Typography, Card, CardContent, CardHeader, IconButton, Avatar, CardActions, Box } from '@material-ui/core';
 import { KebabIcon, DeleteIcon, OrganizationIcon } from '../../../config/svg/CommonSvg';
 import { getUserName } from '../../../config/utils';
 import { useTranslation } from 'react-i18next';
 import { checkPermission } from '../../../config/rolePermission';
 import { deleteTeams, teamsPermissionModule } from '../AdminConstant';
+import { Fragment } from 'react';
 
 const OrganizationChart = (props) => {
 	const { nodeData, handleToggle, handleDeleteOrganization, getPermissionResult } = props;
@@ -59,12 +60,18 @@ const OrganizationChart = (props) => {
 						<Typography className='org-people-count'>{nodeData.employeeCount}</Typography>
 					</CardContent>
 					<CardActions>
-						{checkPermission(getPermissionResult.employeePermissions, deleteTeams) ? (
-							<div className='map-delete-icon' onClick={(e) => handleDeleteOrganization(e, nodeData)}>
-								<DeleteIcon />
-							</div>
+						{nodeData.parentId !== 0 ? (
+							<Fragment>
+								{checkPermission(getPermissionResult.employeePermissions, deleteTeams) ? (
+									<div className='map-delete-icon' onClick={(e) => handleDeleteOrganization(e, nodeData)}>
+										<DeleteIcon />
+									</div>
+								) : (
+									<></>
+								)}
+							</Fragment>
 						) : (
-							<></>
+							<Box style={{ height: 38 }} className='map-delete-icon'></Box>
 						)}
 					</CardActions>
 				</Card>
