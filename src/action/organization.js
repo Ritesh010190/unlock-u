@@ -12,6 +12,8 @@ import {
 	updateChildAPI,
 	getParentTeamsAPI,
 	getCycleMasterDataAPI,
+	getParentOrganizationAPI,
+	updateParentOrganizationAPI,
 	addTeamAPI,
 	updateTeamAPI,
 } from '../services/OrgService';
@@ -213,6 +215,52 @@ export const getCyclesData = (data) => {
 			.catch((error) => {
 				dispatch(getCycleDetailsFailed(error));
 			});
+	};
+};
+
+/** Get parent organisation */
+
+const getParentOrgPending = () => ({
+	type: actionTypes.GET_PARENT_ORGANISATION_PENDING,
+});
+
+const getParentOrgCompleted = (payload) => ({
+	type: actionTypes.GET_PARENT_ORGANISATION_SUCCESS,
+	payload,
+});
+
+const getParentOrgFailed = (error) => ({
+	type: actionTypes.GET_PARENT_ORGANISATION_FAILED,
+	error,
+});
+
+const resetParentOrg = () => ({
+	type: actionTypes.RESET_ORGANISATION,
+});
+
+export const getParentOrganization = (data) => {
+	return (dispatch) => {
+		dispatch(getParentOrgPending());
+		return getParentOrganizationAPI(data)
+			.then((response) => {
+				dispatch(getParentOrgCompleted(response.data));
+			})
+			.catch((error) => {
+				dispatch(getParentOrgFailed(error));
+			});
+	};
+};
+
+export const resetParentOrganisation = () => {
+	return () => {
+		resetParentOrg();
+	};
+};
+
+/** Save Parent organisation */
+export const updateParentOrganisation = (data) => {
+	return () => {
+		return updateParentOrganizationAPI(data);
 	};
 };
 

@@ -10,7 +10,7 @@ import { TextInlineEdit } from '../../CommonComponent/TextInlineEdit';
 import { CameraIcon, CrossIcon, EditIcon, NoOrgImgIcon } from '../../svg/CommonSvgIcon';
 import { CalendarIcon, CheckInReminderIcon, ErrorIcon, TimerIcon } from '../../svg/formElementIcons';
 import '../../styles/textInlineEdit.scss';
-import { getUserName } from '../../../../config/utils';
+import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../../../config/utils';
 import { DatePickerField } from '../../CommonComponent/DatePickerField';
 import { QuickSearchPopover } from '../../CommonComponent/QuickSearchPopover';
 
@@ -34,6 +34,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 		handleRemoveOrgHead,
 		handleOrgHead,
 		errors,
+		parentOrganisation,
 	} = props;
 	const { t } = useTranslation();
 	const [inlineEdit, setInlineEdit] = React.useState(false);
@@ -63,7 +64,18 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 				aria-label='Admin Tabs'
 			>
 				<Tab label={t('editOrgDetailsLabel')} value={0} {...a11yProps(0)} />
-				{assignedUser.length > -1 && <Tab label={`${t('manageMembers')}`} value={1} {...a11yProps(1)} />}
+				{/* {assignedUser.length > -1 && <Tab label={`${t('manageMembers')}`} value={1} {...a11yProps(1)} />} */}
+				{(assignedUser?.length > 0 ||
+					(parentOrganisation?.assignedUsers && parentOrganisation?.assignedUsers?.length > 0)) && (
+					<Tab
+						label={`${t('manageMembers')} 
+							${parentOrganisation?.assignedUsers?.length > 0 ? '(' : ''}${
+							parentOrganisation?.assignedUsers?.length > 0 ? parentOrganisation?.assignedUsers?.length : ''
+						}${parentOrganisation?.assignedUsers?.length > 0 ? ')' : ''}`}
+						value={1}
+						{...a11yProps(1)}
+					/>
+				)}
 			</Tabs>
 
 			<Box className='drawer-tabs-panel'>
@@ -77,7 +89,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 											<Avatar
 												id='team-logo'
 												className='team-logo'
-												key={`user-icon-${organisationDetails.id}`}
+												key={`user-icon-${organisationDetails.teamId}`}
 												src={organisationDetails.logoImagePath}
 											>
 												{getUserName({
@@ -87,9 +99,19 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 												})}
 											</Avatar>
 										) : (
-											<Avatar id='team-logo' className='team-logo no-org-image' key={`user-icon-`} src={''}>
-												<NoOrgImgIcon />
-											</Avatar>
+											<>
+												{props.uploadedImage ? (
+													<img
+														className='org-logo'
+														src={props.uploadedImage ? props.uploadedImage : ''}
+														// alt={orgData.logoName ? orgData.logoName : ''}
+													/>
+												) : (
+													<Avatar id='team-logo' className='team-logo no-org-image' key={`user-icon-`} src={''}>
+														<NoOrgImgIcon />
+													</Avatar>
+												)}
+											</>
 										)}
 
 										<div className='camera-icon' onClick={() => showImageEditor(true)}>
@@ -249,8 +271,8 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 													</Fragment>
 												}
 												placeholder={t('cadencsNotificationPlaceholdar')}
-												value={organisationDetails.cadencsNotification}
-												name='cadencsNotification'
+												value={organisationDetails.cadanceDays}
+												name='cadanceDays'
 												InputLabelProps={{
 													shrink: true,
 												}}

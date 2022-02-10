@@ -5,6 +5,8 @@ import { MultiSelectLoadMore } from '../../CommonComponent/MultiSelectLoadMore';
 import { ManageUserDrawerForm } from '../../AddRolePermission/ManageUserDrawerForm';
 import { UserAvatarGroup } from '../../CommonComponent/UserAvatarGroup';
 import { TextInlineEdit } from '../../CommonComponent/TextInlineEdit';
+import { SearchIcon } from '../../svg/CommonSvgIcon';
+import { LeaderIcon } from '../../svg/formElementIcons';
 import { CameraIcon, NoOrgImgIcon } from '../../svg/CommonSvgIcon';
 import { ErrorIcon, TeamsIcon } from '../../svg/formElementIcons';
 import '../../styles/textInlineEdit.scss';

@@ -14,8 +14,15 @@ import AvatarEditor from 'react-avatar-editor';
 import { createUUID } from '../../../../config/utils';
 
 export const EditOrganization: React.FC<any> = (props) => {
-	console.log(props.currentOrg);
-	const { openEditOrgDrawer, handleClose, isEditRole, getCyclesData, cycleMasterData, currentOrg } = props;
+	const {
+		openEditOrgDrawer,
+		handleClose,
+		isEditRole,
+		getCyclesData,
+		cycleMasterData,
+		currentOrg,
+		parentOrganisation,
+	} = props;
 	const { t } = useTranslation();
 	const [selectedAddNewUserTab, setselectedAddNewUserTab] = useState<any>(0);
 	const [openUserDrawer, setOpenUserDrawer] = useState<boolean>(false);
@@ -38,9 +45,9 @@ export const EditOrganization: React.FC<any> = (props) => {
 	const [organisationDetails, setOrganisationDetails] = useState<any>({});
 	const [selectedDate, setDate] = useState(moment('2020-12-12'));
 	const [errors, setErrors] = useState<any>({});
+	const [userFormEdited, setUserFormEdited] = useState<boolean>(false);
 
 	//== ====Upload Logo Functions==== ==//
-
 	const [uploadingPic, setUploadingPic] = useState(false);
 	const avatarEditorRef = useRef<AvatarEditor>(null);
 	const [imageName, setImageName] = useState('');
@@ -48,6 +55,10 @@ export const EditOrganization: React.FC<any> = (props) => {
 	const [formError, setFormError] = useState({});
 	const [teamData, setTeamData] = useState({ imagePath: '', imageName: '' });
 	const [uploadedImage, setUploadedImage] = useState('');
+
+	useEffect(() => {
+		props.getParentOrganization();
+	}, []);
 
 	const showImageEditor = (open: any) => {
 		setIsImageEditor(open);
@@ -57,6 +68,9 @@ export const EditOrganization: React.FC<any> = (props) => {
 		if (formData && imageBase64) {
 			formData && setTeamData({ ...teamData, imagePath: formData });
 			imageBase64 && setUploadedImage(imageBase64);
+			let data = { ...organisationDetails };
+			data.logoImagePath = imageBase64;
+			setOrganisationDetails(data);
 		} else {
 			setTeamData({ ...teamData, imagePath: '' });
 			setUploadedImage('');
@@ -74,6 +88,7 @@ export const EditOrganization: React.FC<any> = (props) => {
 		}
 		showImageEditor(false);
 	};
+
 	const DataURIToBlob = (dataURI: any) => {
 		const splitDataURI = dataURI.split(',');
 		const byteString = splitDataURI[0].indexOf('base64') >= 0 ? atob(splitDataURI[1]) : decodeURI(splitDataURI[1]);
@@ -88,6 +103,7 @@ export const EditOrganization: React.FC<any> = (props) => {
 	const handleImageEditiorClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
 		if (type === 'save') {
 			setUploadingPic(true);
+			setFormEdited(true);
 			try {
 				if (image && avatarEditorRef && avatarEditorRef.current) {
 					const imageBase64 = avatarEditorRef.current?.getImageScaledToCanvas().toDataURL(image.type || 'image/png');
@@ -102,6 +118,7 @@ export const EditOrganization: React.FC<any> = (props) => {
 			}
 		} else {
 			showImageEditor(false);
+			setImage(parentOrganisation.logoImagePath);
 		}
 	};
 
@@ -145,11 +162,22 @@ export const EditOrganization: React.FC<any> = (props) => {
 	}, []);
 
 	useEffect(() => {
-		if (currentOrg) {
-			setOrganisationDetails(currentOrg);
-			setImage(currentOrg.orgLogo);
+		if (parentOrganisation && parentOrganisation.teamId) {
+			setOrganisationDetails(parentOrganisation);
+			let updateList = [];
+			updateList =
+				parentOrganisation.assignedUsers.length > 0
+					? parentOrganisation.assignedUsers.map((item: any) => {
+							return { ...item, alreadyAssigned: true };
+					  })
+					: [];
+			if (parentOrganisation.logoImagePath) {
+				setImage(parentOrganisation.logoImagePath);
+			}
+			setAssignedUser(updateList);
+			setAssignedUsersCopy(JSON.parse(JSON.stringify(updateList)));
 		}
-	}, [currentOrg]);
+	}, [parentOrganisation]);
 
 	useEffect(() => {
 		if (cycleMasterData.length) {
@@ -166,11 +194,54 @@ export const EditOrganization: React.FC<any> = (props) => {
 		}
 	}, [cycleMasterData]);
 
-	const handleOrgSave = () => {
-		if (validateForm()) {
-			//call save orgnisation method
+	const handleOrgSave = async () => {
+		setShowLoader(true);
+		try {
+			let data = organisationDetails;
+			if (uploadedImage.length) {
+				try {
+					const logoDetails = await uploadLogoHandler();
+					data.logoImagePath = logoDetails;
+				} catch (err) {
+					showApiMsgs(t('uploadingLogoError'), 'success');
+				}
+			}
+			let usersList = [];
+			if (assignedUser.length) {
+				usersList = assignedUser.map((item: any) => {
+					return { employeeId: item.employeeId, isActive: item.isRemoved ? false : true };
+				});
+			}
+
+			let orgData = {
+				teamId: organisationDetails.teamId,
+				teamName: organisationDetails.teamName,
+				teamHeadId: organisationDetails.teamHeadId,
+				logoImagePath: organisationDetails.logoImagePath,
+				cycleId: organisationDetails.cycleId,
+				gracePeriod: organisationDetails.gracePeriod,
+				cycleStartDate: organisationDetails.cycleStartDate,
+				cadenceDays: organisationDetails.cadanceDays,
+				assignedUsers: usersList,
+			};
+
+			const response = await props.updateParentOrganisation(orgData);
+			if (response && response.data.status === 200) {
+				setShowLoader(false);
+				showApiMsgs(t('orgUpdatedSuccess'), 'success');
+				props.handleOrgUpdate();
+				props.resetParentOrganisation();
+				handleClose();
+			} else {
+				const responseAPI = response.data.messageList;
+				const keys = Object.keys(responseAPI);
+				const messages = keys.map((item) => responseAPI[item]);
+				showApiMsgs(`${messages}`, 'error');
+			}
+		} catch (err) {
+			setShowLoader(false);
+			showApiMsgs(t('saveOrgFail'), 'error');
 		}
-		// handleClose();
 	};
 
 	/**
@@ -200,6 +271,7 @@ export const EditOrganization: React.FC<any> = (props) => {
 	const handleTabChange = (event: React.ChangeEvent<HTMLInputElement>, newValue: Number) => {
 		event.preventDefault();
 		setselectedAddNewUserTab(newValue);
+		setAssignedUser(assignedUsersCopy);
 	};
 
 	const showApiMsgs = (msg: string, variant: any) => {
@@ -211,11 +283,11 @@ export const EditOrganization: React.FC<any> = (props) => {
 
 	const handleAddUserDrawerClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
 		if (type === 'save') {
-			// setFormEdited(true);
 			setAssignedUser([...assignedUser, ...selectedUserList]);
 			setAssignedUsersCopy(assignedUser);
 			setOpenUserDrawer(!openUserDrawer);
 			setFormEdited(true);
+			setUserFormEdited(false);
 			if (selectedUserList.length) {
 				// if (isEditRole) {
 				// 	showApiMsgs(t('roleApplied', { roleName: roleData.roleName }), 'success');
@@ -224,7 +296,7 @@ export const EditOrganization: React.FC<any> = (props) => {
 				showApiMsgs(t('wellDoneMsg', { numberOfUser: selectedUserList.length }), 'success');
 			}
 		} else if (type === 'close') {
-			if (formEdited) {
+			if (userFormEdited) {
 				setModalOpen(true);
 			} else {
 				setOpenUserDrawer(!openUserDrawer);
@@ -240,7 +312,6 @@ export const EditOrganization: React.FC<any> = (props) => {
 	 * @param selectedOptions Array
 	 */
 	const onSelectEmployee = (selectedOptions: any, actionMeta: any) => {
-		setFormEdited(true);
 		setEmployeeList(selectedOptions);
 	};
 
@@ -249,6 +320,7 @@ export const EditOrganization: React.FC<any> = (props) => {
 		let filterByEmp = userList.filter((user: any) => {
 			return !employeeList.some((item: any) => item.employeeId === user.employeeId);
 		});
+		setUserFormEdited(true);
 		let mergeList = [...employeeList, ...selectedUserList];
 		setSelectedUserList(mergeList);
 		setUserList(filterByEmp);
@@ -313,7 +385,6 @@ export const EditOrganization: React.FC<any> = (props) => {
 	 * @param e HTML Event
 	 */
 	const searchUser = (e: React.ChangeEvent<HTMLInputElement>) => {
-		debugger;
 		const { value } = e.target;
 		let originalAssignedUserList = [...assignedUsersCopy];
 		setSearchEmployeeText(value);
@@ -409,10 +480,6 @@ export const EditOrganization: React.FC<any> = (props) => {
 		setFormEdited(true);
 	};
 
-	useEffect(() => {
-		console.log('organisationDetails---------', organisationDetails);
-	}, [organisationDetails]);
-
 	const onCycleSelect = (value: any) => {
 		setSelectedCycle(value);
 	};
@@ -444,19 +511,27 @@ export const EditOrganization: React.FC<any> = (props) => {
 
 	const handleRemoveOrgHead = () => {
 		let organisation = { ...organisationDetails };
-		organisation.organisationHead = '';
-		organisation.employeeId = 0;
+		organisation.teamHeadName = '';
+		organisation.teamHeadId = 0;
+		organisation.teamHeadImage = '';
 		setOrganisationDetails(organisation);
 		setFormEdited(true);
 	};
 
 	const handleOrgHead = (user: any) => {
 		let organisation = { ...organisationDetails };
-		organisation.organisationHead = `${user.firstName} ${user.lastName}`;
-		organisation.employeeId = user.employeeId;
+		organisation.teamHeadName = `${user[0].firstName} ${user[0].lastName}`;
+		organisation.teamHeadId = user[0].employeeId;
+		organisation.teamHeadImage = user[0].imagePath;
 		setOrganisationDetails(organisation);
 		setErrors({});
 		setFormEdited(true);
+	};
+
+	const handleDeleteLogo = () => {
+		let organisation = { ...organisationDetails };
+		organisation.logoImagePath = '';
+		setOrganisationDetails(organisation);
 	};
 
 	return (
@@ -470,6 +545,7 @@ export const EditOrganization: React.FC<any> = (props) => {
 					<Box className='drawer-inner-content'>
 						<EditOrganizationForm
 							{...props}
+							parentOrganisation={parentOrganisation}
 							selectedDate={selectedDate}
 							onDateChange={onDateChange}
 							assignedUser={assignedUser}
@@ -488,6 +564,7 @@ export const EditOrganization: React.FC<any> = (props) => {
 							handleRemoveOrgHead={handleRemoveOrgHead}
 							handleOrgHead={handleOrgHead}
 							errors={errors}
+							uploadedImage={uploadedImage}
 						/>
 					</Box>
 				}
@@ -537,6 +614,7 @@ export const EditOrganization: React.FC<any> = (props) => {
 							setImage={setImage}
 							image={image}
 							avatarEditorRef={avatarEditorRef}
+							handleDeleteLogo={handleDeleteLogo}
 						/>
 					</Box>
 				}
