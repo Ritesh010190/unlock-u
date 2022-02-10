@@ -85,6 +85,9 @@ export const EditOrganization: React.FC<any> = (props) => {
 			updateImageDataImagePath(formData, imageBase64);
 		} else {
 			updateImageDataImagePath('', '');
+			let org = organisationDetails;
+			org.logoImagePath = '';
+			setOrganisationDetails(org);
 		}
 		showImageEditor(false);
 	};
@@ -520,18 +523,16 @@ export const EditOrganization: React.FC<any> = (props) => {
 
 	const handleOrgHead = (user: any) => {
 		let organisation = { ...organisationDetails };
-		organisation.teamHeadName = `${user[0].firstName} ${user[0].lastName}`;
-		organisation.teamHeadId = user[0].employeeId;
-		organisation.teamHeadImage = user[0].imagePath;
+		organisation.teamHeadName = `${user.firstName} ${user.lastName}`;
+		organisation.teamHeadId = user.employeeId;
+		organisation.teamHeadImage = user.imagePath;
 		setOrganisationDetails(organisation);
 		setErrors({});
 		setFormEdited(true);
 	};
 
 	const handleDeleteLogo = () => {
-		let organisation = { ...organisationDetails };
-		organisation.logoImagePath = '';
-		setOrganisationDetails(organisation);
+		setImage('');
 	};
 
 	return (

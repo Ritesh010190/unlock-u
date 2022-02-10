@@ -13,6 +13,7 @@ import '../../styles/textInlineEdit.scss';
 import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../../../config/utils';
 import { DatePickerField } from '../../CommonComponent/DatePickerField';
 import { QuickSearchPopover } from '../../CommonComponent/QuickSearchPopover';
+import { Enums } from '../../../../config/enums';
 
 export const EditOrganizationForm: React.FC<any> = (props) => {
 	const {
@@ -249,9 +250,11 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 												type='number'
 												InputProps={{
 													endAdornment: <InputAdornment position='end'>{t('daysLabel')}</InputAdornment>,
-													inputProps: { min: 0, max: 90 },
 												}}
-												onChange={(e) => handleOrganisationFieldsChange(e)}
+												onChange={(e) => {
+													let value = parseInt(e.target.value) || 0;
+													value <= Enums.GRACE_PERIOD && handleOrganisationFieldsChange(e);
+												}}
 											/>
 											<Typography className='short-des-text'>{t('gracePeriodShortText')}</Typography>
 										</Box>
@@ -279,9 +282,11 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 												type='number'
 												InputProps={{
 													endAdornment: <InputAdornment position='end'>{t('daysLabel')}</InputAdornment>,
-													inputProps: { min: 0, max: 30 },
 												}}
-												onChange={(e) => handleOrganisationFieldsChange(e)}
+												onChange={(e) => {
+													let value = parseInt(e.target.value) || 0;
+													value <= Enums.MAX_CADENCE_FOR_CHECKIN_NOTIFICATON && handleOrganisationFieldsChange(e);
+												}}
 											/>
 											<Typography className='short-des-text'>{t('cadencsNotificationShortText')}</Typography>
 										</Box>
@@ -311,6 +316,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 							searchUser={searchUser}
 							handleAssignModal={handleAssignModal}
 							handleDeleteUser={handleDeleteUser}
+							view={'editOrganisation'}
 						/>
 					)}
 				</form>
