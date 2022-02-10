@@ -224,7 +224,7 @@ export const EditOrganization: React.FC<any> = (props) => {
 				cycleId: organisationDetails.cycleId,
 				gracePeriod: organisationDetails.gracePeriod,
 				cycleStartDate: organisationDetails.cycleStartDate,
-				cadenceDays: organisationDetails.cadanceDays,
+				cadenceDays: organisationDetails.cadenceDays,
 				assignedUsers: usersList,
 			};
 
@@ -404,26 +404,6 @@ export const EditOrganization: React.FC<any> = (props) => {
 	};
 
 	/**
-	 * Handle user delete
-	 * @param event HTML Event
-	 * @param index Number
-	 */
-	const handleDeleteUser = (event: React.ChangeEvent<HTMLInputElement>, index: number) => {
-		const assignedUserList = [...assignedUser];
-		if (isEditRole) {
-			if (assignedUserList[index].alreadyAssigned) {
-				assignedUserList[index].isRemoved = true;
-			} else {
-				assignedUserList.splice(index, 1);
-			}
-		} else {
-			assignedUserList.splice(index, 1);
-		}
-		setAssignedUser(assignedUserList);
-		setFormEdited(true);
-	};
-
-	/**
 	 * Fetch all users
 	 */
 	const fetchUsers = () => {
@@ -554,7 +534,6 @@ export const EditOrganization: React.FC<any> = (props) => {
 							handleTabChange={handleTabChange}
 							searchEmployeeText={searchEmployeeText}
 							searchUser={searchUser}
-							handleDeleteUser={handleDeleteUser}
 							handleAssignModal={handleAssignModal}
 							showImageEditor={showImageEditor}
 							handleOrganisationFieldsChange={handleOrganisationFieldsChange}
