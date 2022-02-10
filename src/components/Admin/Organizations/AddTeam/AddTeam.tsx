@@ -13,7 +13,16 @@ import AvatarEditor from 'react-avatar-editor';
 import { createUUID } from '../../../../config/utils';
 
 export const AddTeam: React.FC<any> = (props) => {
-	const { openAddTeamDrawer, handleMenuClick, isEditRole, isEditForm, teamDetails } = props;
+	const {
+		openAddTeamDrawer,
+		handleMenuClick,
+		isEditRole,
+		isEditForm,
+		teamDetails,
+		refreshList,
+		parentDetails,
+		isChildTeam,
+	} = props;
 	const { t } = useTranslation();
 	const [teamFormData, setTeamFormData] = useState<any>({
 		imagePath: '',
@@ -55,15 +64,19 @@ export const AddTeam: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		if (isEditForm === true && teamDetails) {
+			getAssignedUsers(teamDetails.teamId);
 			let teamFormDetails = Object.assign({}, teamFormData);
 			teamFormDetails.teamName = teamDetails.teamName;
 			teamFormDetails.imagePath = teamDetails.logoImagePath;
 			setImage(teamDetails.logoImagePath);
-			teamFormDetails.teamLeaderId = {
-				fullName: teamDetails.teamHeadName,
-				imagePath: teamDetails.teamHeadImage,
-				employeeId: teamDetails.teamHeadId,
-			};
+			setUploadedImage(teamDetails.logoImagePath);
+			if (teamDetails.teamHeadId) {
+				teamFormDetails.teamLeaderId = {
+					fullName: teamDetails.teamHeadName,
+					imagePath: teamDetails.teamHeadImage,
+					employeeId: teamDetails.teamHeadId,
+				};
+			}
 			if (teamDetails.parent && teamDetails.parent.teamName) {
 				teamFormDetails.parentId = [
 					{
@@ -78,6 +91,33 @@ export const AddTeam: React.FC<any> = (props) => {
 			setTeamFormData(teamFormDetails);
 		}
 	}, [teamDetails]);
+
+	const getAssignedUsers = async (teamId: any) => {
+		let response = await props.assignedEmployeeTeam(teamDetails.teamId);
+		if (response.data.status === Enums.STATUS_SUCCESS) {
+			let usersList = response?.data?.entity?.getAssignUsers;
+			setAssignedUser(usersList);
+			setAssignedUsersCopy(usersList);
+		}
+	};
+
+	useEffect(() => {
+		if (parentDetails) {
+			let teamFormDetails = Object.assign({}, teamFormData);
+			if (parentDetails && parentDetails.teamName) {
+				teamFormDetails.parentId = [
+					{
+						label: parentDetails.teamName,
+						value: parentDetails.teamId,
+						imagePath: parentDetails.logoImagePath,
+						secondaryText: parentDetails.teamHeadName,
+						count: parentDetails.employeeCount,
+					},
+				];
+			}
+			setTeamFormData(teamFormDetails);
+		}
+	}, [parentDetails]);
 
 	const showImageEditor = (open: any) => {
 		setIsImageEditor(open);
@@ -164,11 +204,15 @@ export const AddTeam: React.FC<any> = (props) => {
 	};
 	const uploadLogoHandler = async () => {
 		if (teamData.imagePath) {
-			const response = await props.uploadLogo(teamData.imagePath);
-			if (Boolean(response) && response.data && response.data.entity) {
-				setTeamData({ ...teamData, imagePath: response.data.entity });
-				console.log('response.data.entity;', response.data.entity);
-				return response.data.entity;
+			if (typeof teamData.imagePath === 'string') {
+				return teamData.imagePath;
+			} else {
+				const response = await props.uploadLogo(teamData.imagePath);
+				if (Boolean(response) && response.data && response.data.entity) {
+					setTeamData({ ...teamData, imagePath: response.data.entity });
+					console.log('response.data.entity;', response.data.entity);
+					return response.data.entity;
+				}
 			}
 		}
 		return '';
@@ -212,7 +256,7 @@ export const AddTeam: React.FC<any> = (props) => {
 					};
 				});
 			}
-			createPayload.imagePath = teamImagePath;
+			createPayload.logoImagePath = teamImagePath;
 			let response: any = {};
 			if (isEditForm === true) {
 				createPayload.teamId = teamDetails.teamId;
@@ -223,7 +267,7 @@ export const AddTeam: React.FC<any> = (props) => {
 			if (response.data.status === Enums.STATUS_SUCCESS) {
 				setFormError({});
 				showApiMsgs(response?.data?.messageList?.messageSuccess, 'success');
-				if (isEditForm === true) {
+				if (refreshList === true) {
 					props.fetchOrganization();
 				}
 				handleMenuClick(event, 'addNewTeam');
@@ -280,7 +324,7 @@ export const AddTeam: React.FC<any> = (props) => {
 		if (type === 'save') {
 			setFormEdited(true);
 			setAssignedUser([...assignedUser, ...selectedUserList]);
-			setAssignedUsersCopy(assignedUser);
+			setAssignedUsersCopy([...assignedUser, ...selectedUserList]);
 			setOpenUserDrawer(!openUserDrawer);
 			setUserFormEdited(true);
 			if (selectedUserList.length) {
@@ -507,6 +551,7 @@ export const AddTeam: React.FC<any> = (props) => {
 							image={image}
 							setFormEdited={setFormEdited}
 							isEditForm={isEditForm}
+							isChildTeam={isChildTeam}
 						/>
 					</Box>
 				}
