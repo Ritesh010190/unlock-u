@@ -249,12 +249,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 												}}
 												type='number'
 												InputProps={{
-<<<<<<< HEAD
-													endAdornment: <InputAdornment position='end'>Days</InputAdornment>,
-=======
 													endAdornment: <InputAdornment position='end'>{t('daysLabel')}</InputAdornment>,
-													inputProps: { min: 0, max: 90 },
->>>>>>> 43ce11954f175ce11a3d1f0a7f7b10a9b3e54857
 												}}
 												onChange={(e) => {
 													let value = parseInt(e.target.value) || 0;
