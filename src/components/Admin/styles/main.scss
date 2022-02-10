@@ -505,6 +505,15 @@ body.admin-body-class {
 			// 	}
 			// }
 		}
+		&.tooltip-admin-layout4 {
+			max-width: 230px;
+			min-width: 230px;
+
+			.MuiTooltip-tooltip {
+				margin: 6px 0;
+				max-width: 100%;
+			}
+		}
 		&.add-another-tooltip {
 			max-width: 190px;
 			min-width: 190px;
