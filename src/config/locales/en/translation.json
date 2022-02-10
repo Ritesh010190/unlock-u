@@ -1006,6 +1006,7 @@
 	"searchMember":"Search Member",
 	"searchLeader":"Search Leader",
 	"Required": "Please enter the designation",
-	"daysLabel": "Days"
+	"daysLabel": "Days",
+	"parentTeamTooltipText":"Parent Team cannot be changed. If user needs to do any modifications, then user will need to delete the team and create a new one"
 	
 }
