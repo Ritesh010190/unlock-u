@@ -212,7 +212,7 @@
 	"deleteOrgAlert": "This action cannot be undone! Are you sure you want to delete this Organization?",
 	"orgDeleteSuccess": "Organization deleted successfully!",
 	"orgDeleteFail": "Problem while deleting Organization",
-	"addChildLabel": "Add Child",
+	"addChildLabel": "Add Team",
 
 	"generalDetails": "General Details",
 	"contactDetails": "Contact Details",
@@ -1006,6 +1006,6 @@
 	"searchMember":"Search Member",
 	"searchLeader":"Search Leader",
 	"Required": "Please enter the designation",
-	"designationRequired": "Please enter the designation"
+	"daysLabel": "Days"
 	
 }

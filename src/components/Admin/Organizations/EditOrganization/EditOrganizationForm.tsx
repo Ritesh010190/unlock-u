@@ -248,7 +248,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 												}}
 												type='number'
 												InputProps={{
-													endAdornment: <InputAdornment position='end'>Days</InputAdornment>,
+													endAdornment: <InputAdornment position='end'>{t('daysLabel')}</InputAdornment>,
 													inputProps: { min: 0, max: 90 },
 												}}
 												onChange={(e) => handleOrganisationFieldsChange(e)}
@@ -278,7 +278,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 												}}
 												type='number'
 												InputProps={{
-													endAdornment: <InputAdornment position='end'>Days</InputAdornment>,
+													endAdornment: <InputAdornment position='end'>{t('daysLabel')}</InputAdornment>,
 													inputProps: { min: 0, max: 30 },
 												}}
 												onChange={(e) => handleOrganisationFieldsChange(e)}
