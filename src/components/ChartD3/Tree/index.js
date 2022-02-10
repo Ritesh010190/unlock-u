@@ -784,6 +784,10 @@ class Tree extends React.Component {
 		};
 	}
 
+	handleOrgUpdate = () => {
+		this.props.fetchOrganization();
+	};
+
 	render() {
 		const { nodes, links } = this.generateTree();
 		const { rd3tSvgClassName, rd3tGClassName } = this.state;
@@ -990,6 +994,7 @@ class Tree extends React.Component {
 							handleClose={this.handleClose}
 							openEditOrgDrawer={this.state.openEditOrgDrawer}
 							currentOrg={this.state.currentOrg}
+							handleOrgUpdate={this.handleOrgUpdate}
 						/>
 					)}
 				</Fragment>
