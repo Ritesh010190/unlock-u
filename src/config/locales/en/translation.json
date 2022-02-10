@@ -986,7 +986,7 @@
 	"parentTeamShortText":"Sub-team has clear goals to contribute to the parents' OKRs",
 	"addMembersLabel":"Add Members",
 	"addMembersShortText":"You can add mutiple members to this team",
-	"cadencsNotificationLabel":"Cadence for Check-in Notification",
+	"cadencsNotificationLabel":"Cadence for Check-in Notification (max 30 Days)",
 	"cadencsNotificationPlaceholdar":"Cadence for Check-in Notification",
 	"cadencsNotificationShortText":"Users will be alerted for updates based on this cadence",
 	"teamNameLabel":"Team Name",
@@ -994,7 +994,7 @@
 	"manageMembers": "Manage Members",
 	"manageOrganizationLabel":"Manage Organization",
 	"editOrgDetailsLabel":"Edit Org. Details",
-	"gracePeriodLabel":"Grace Period to Update Progress",
+	"gracePeriodLabel":"Grace Period to Update Progress (max 90 Days)",
 	"gracePeriodPlaceholdar":"Grace Period",
 	"gracePeriodShortText":"User can update the progress of OKR after the OKR cycle ends",
 	"timeFrameLabel":"Duration of OKR Cycle",
@@ -1006,6 +1006,11 @@
 	"searchMember":"Search Member",
 	"searchLeader":"Search Leader",
 	"Required": "Please enter the designation",
-	"designationRequired": "Please enter the designation"
+	"daysLabel": "Days",
+	"parentTeamTooltipText":"Parent Team cannot be changed.",
+	"deleteNestedOrganisation": "You cannot delete this team as there are child teams under this team. First delete the child teams before deleting this team.",
+	"deleteOrgHeading" : "Deleting Team?",
+	"deleteOrgSubHeading" : "Deleting this team will also delete all their Team OKRs as well. Individual OKRs of the these users will stay unaffected. The members from the impacted teams will be moved to immediate available parent team."
+	
 	
 }

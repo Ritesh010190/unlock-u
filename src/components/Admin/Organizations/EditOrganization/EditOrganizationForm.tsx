@@ -13,6 +13,7 @@ import '../../styles/textInlineEdit.scss';
 import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../../../config/utils';
 import { DatePickerField } from '../../CommonComponent/DatePickerField';
 import { QuickSearchPopover } from '../../CommonComponent/QuickSearchPopover';
+import { Enums } from '../../../../config/enums';
 
 export const EditOrganizationForm: React.FC<any> = (props) => {
 	const {
@@ -143,6 +144,10 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 													inlineEdit={inlineEdit}
 													setInlineEdit={setInlineEdit}
 													errorText={t('teamFieldValidationText')}
+													parentName={organisationDetails.teamName}
+													updateValue={(value: any) => {
+														props.handleOrgNameChange(value);
+													}}
 												/>
 											)}
 										</Box>
@@ -248,10 +253,12 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 												}}
 												type='number'
 												InputProps={{
-													endAdornment: <InputAdornment position='end'>Days</InputAdornment>,
-													inputProps: { min: 0, max: 90 },
+													endAdornment: <InputAdornment position='end'>{t('daysLabel')}</InputAdornment>,
 												}}
-												onChange={(e) => handleOrganisationFieldsChange(e)}
+												onChange={(e) => {
+													let value = parseInt(e.target.value) || 0;
+													(value >= 0 && value <= Enums.GRACE_PERIOD && handleOrganisationFieldsChange(e));
+												}}
 											/>
 											<Typography className='short-des-text'>{t('gracePeriodShortText')}</Typography>
 										</Box>
@@ -271,17 +278,19 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 													</Fragment>
 												}
 												placeholder={t('cadencsNotificationPlaceholdar')}
-												value={organisationDetails.cadanceDays}
-												name='cadanceDays'
+												value={organisationDetails.cadenceDays}
+												name='cadenceDays'
 												InputLabelProps={{
 													shrink: true,
 												}}
 												type='number'
 												InputProps={{
-													endAdornment: <InputAdornment position='end'>Days</InputAdornment>,
-													inputProps: { min: 0, max: 30 },
+													endAdornment: <InputAdornment position='end'>{t('daysLabel')}</InputAdornment>,
 												}}
-												onChange={(e) => handleOrganisationFieldsChange(e)}
+												onChange={(e) => {
+													let value = parseInt(e.target.value) || 0;
+													(value >= 0 && value <= Enums.MAX_CADENCE_FOR_CHECKIN_NOTIFICATON) && handleOrganisationFieldsChange(e);
+												}}
 											/>
 											<Typography className='short-des-text'>{t('cadencsNotificationShortText')}</Typography>
 										</Box>
@@ -311,6 +320,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 							searchUser={searchUser}
 							handleAssignModal={handleAssignModal}
 							handleDeleteUser={handleDeleteUser}
+							view={'editOrganisation'}
 						/>
 					)}
 				</form>

@@ -11,6 +11,17 @@ body.admin-body-class {
 		.label-disabled {
 			opacity: 0.5;
 		}
+		.label-active {
+			.MuiFormLabel-root {
+				color: $primaryColor1;
+				svg {
+					path {
+						fill: $primaryColor1;
+					}
+				}
+			}
+		}
+
 		.MuiFormLabel-root {
 			padding-bottom: 0.75em;
 			position: static;
@@ -190,6 +201,12 @@ body.admin-body-class {
 				.select-search-dropdown {
 					.react-select__control {
 						border-color: $otherColor11;
+					}
+				}
+				.select-search-icon {
+					+ .MuiFormHelperText-root {
+						bottom: -5px !important;
+						z-index: initial;
 					}
 				}
 				.user-role-dropdown {
