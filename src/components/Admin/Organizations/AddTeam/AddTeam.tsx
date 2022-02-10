@@ -102,7 +102,6 @@ export const AddTeam: React.FC<any> = (props) => {
 		} else {
 			updateImageDataImagePath('', '');
 		}
-		showImageEditor(false);
 	};
 	const DataURIToBlob = (dataURI: any) => {
 		const splitDataURI = dataURI.split(',');
@@ -127,6 +126,7 @@ export const AddTeam: React.FC<any> = (props) => {
 				} else {
 					updateImage('', '');
 				}
+				showImageEditor(false);
 			} catch (err) {
 				setUploadingPic(false);
 				console.log(err);
@@ -135,6 +135,13 @@ export const AddTeam: React.FC<any> = (props) => {
 			showImageEditor(false);
 			setImage(uploadedImage);
 		}
+	};
+
+	const handleDeleteLogo = () => {
+		let organisation = { ...teamFormData };
+		organisation.logoImagePath = '';
+		setTeamFormData(organisation);
+		updateImage('', '');
 	};
 
 	const handleFileChange = async (e: any, files: any) => {
@@ -193,7 +200,7 @@ export const AddTeam: React.FC<any> = (props) => {
 			if (teamFormData.teamLeaderId && teamFormData.teamLeaderId.employeeId) {
 				createPayload.teamLeaderId = teamFormData.teamLeaderId.employeeId;
 			}
-			if (teamFormData.parentId && teamFormData.parentId.length > 0) {
+			if (!isEditForm && teamFormData.parentId && teamFormData.parentId.length > 0) {
 				createPayload.parentId = teamFormData.parentId[0].value;
 			}
 			createPayload.assignedUsers = [];
@@ -216,12 +223,19 @@ export const AddTeam: React.FC<any> = (props) => {
 			if (response.data.status === Enums.STATUS_SUCCESS) {
 				setFormError({});
 				showApiMsgs(response?.data?.messageList?.messageSuccess, 'success');
+				if(isEditForm === true) {
+					props.fetchOrganization();
+				}
 				handleMenuClick(event, 'addNewTeam');
 			} else {
 				if (response?.data?.messageList) {
 					if (response?.data?.messageList.message) {
 						showApiMsgs(response?.data?.messageList.message, 'error');
 					} else {
+						const responseAPI = response?.data?.messageList;
+						const keys = Object.keys(responseAPI);
+						const messages = keys.map((item) => responseAPI[item]);
+						showApiMsgs(`${messages} `, 'error');
 						setFormError(response?.data?.messageList);
 					}
 				}
@@ -543,6 +557,7 @@ export const AddTeam: React.FC<any> = (props) => {
 							setImage={setImage}
 							image={image}
 							avatarEditorRef={avatarEditorRef}
+							handleDeleteLogo={handleDeleteLogo}
 						/>
 					</Box>
 				}
