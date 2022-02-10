@@ -73,17 +73,17 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 							<Box className='drawer-input-field'>
 								<Box className='user-team-detail'>
 									<div className='team-logo-wrapper' id='team-avatar' onClick={() => showImageEditor(true)}>
-										{organisationDetails.orgLogo ? (
+										{organisationDetails.logoImagePath ? (
 											<Avatar
 												id='team-logo'
 												className='team-logo'
 												key={`user-icon-${organisationDetails.id}`}
-												src={organisationDetails.orgLogo}
+												src={organisationDetails.logoImagePath}
 											>
 												{getUserName({
 													firstName: '',
 													lastName: '',
-													fullName: organisationDetails.organisationName,
+													fullName: organisationDetails.teamName,
 												})}
 											</Avatar>
 										) : (
@@ -103,7 +103,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 											{!inlineEdit && (
 												<Box className='title-field' id='title-field'>
 													<Typography variant='h4'>
-														{organisationDetails.organisationName}
+														{organisationDetails.teamName}
 														<OKRButton
 															handleClick={(e) => handleClick()}
 															className='editIcon'
@@ -125,18 +125,18 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 											)}
 										</Box>
 										<Box className='leader-detail'>
-											{organisationDetails.organisationHead ? (
+											{organisationDetails.teamHeadName ? (
 												<Chip
 													avatar={
-														<Avatar src={organisationDetails.headImage || ''}>
+														<Avatar src={organisationDetails.teamHeadImage || ''}>
 															{getUserName({
 																firstName: '',
 																lastName: '',
-																fullName: organisationDetails.organisationHead,
+																fullName: organisationDetails.teamHeadName,
 															})}
 														</Avatar>
 													}
-													label={organisationDetails.organisationHead}
+													label={organisationDetails.teamHeadName}
 													className='chip-avatar'
 													deleteIcon={
 														<span>
@@ -148,15 +148,14 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 											) : (
 												<QuickSearchPopover
 													{...props}
-													// parentName={teamFormData.parentName}
-													leader={organisationDetails.organisationHead}
+													leader={organisationDetails.teamHeadName}
 													onSelectedUser={(user: any) => {
 														handleOrgHead(user);
 													}}
 												/>
 											)}
 										</Box>
-										{errors.organisationHead && <Typography>{errors.organisationHead}</Typography>}
+										{errors.teamHeadName && <Typography>{errors.teamHeadName}</Typography>}
 									</Box>
 								</Box>
 							</Box>
