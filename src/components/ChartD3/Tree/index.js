@@ -983,21 +983,7 @@ class Tree extends React.Component {
 							openAddTeamDrawer={drawerProps.createType === 'editChild'}
 						/>
 					)}
-					{drawerProps.createType === 'addUser' && (
-						// <AddUser
-						// 	handleDrawerClose={this.closeDrawer}
-						// 	openDrawer={this.openDrawer}
-						// 	{...drawerProps}
-						// 	organizationList={organizationList}
-						// 	roleList={listMasterDataResult ? listMasterDataResult.roleMasterDetails : []}
-						// 	designationList={this.state.designationList}
-						// 	fetchDesignation={this.fetchDesignation}
-						// 	showBulkUpload={false}
-						// 	open={drawerProps.createType === 'addUser'}
-						// 	isOrganization={true}
-						// 	{...this.props}
-						// />
-					)}
+
 					{this.state.open && (
 						<OrganizationMenu
 							open={this.state.open}
