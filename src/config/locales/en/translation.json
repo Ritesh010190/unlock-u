@@ -1007,7 +1007,7 @@
 	"searchLeader":"Search Leader",
 	"Required": "Please enter the designation",
 	"daysLabel": "Days",
-	"parentTeamTooltipText":"Parent Team cannot be changed. If user needs to do any modifications, then user will need to delete the team and create a new one",
+	"parentTeamTooltipText":"Parent Team cannot be changed.",
 	"deleteNestedOrganisation": "You cannot delete this team as there are child teams under this team. First delete the child teams before deleting this team.",
 	"deleteOrgHeading" : "Deleting Team?",
 	"deleteOrgSubHeading" : "Deleting this team will also delete all their Team OKRs as well. Individual OKRs of the these users will stay unaffected. The members from the impacted teams will be moved to immediate available parent team."
