@@ -223,7 +223,7 @@ export const AddTeam: React.FC<any> = (props) => {
 			if (response.data.status === Enums.STATUS_SUCCESS) {
 				setFormError({});
 				showApiMsgs(response?.data?.messageList?.messageSuccess, 'success');
-				if(isEditForm === true) {
+				if (isEditForm === true) {
 					props.fetchOrganization();
 				}
 				handleMenuClick(event, 'addNewTeam');
