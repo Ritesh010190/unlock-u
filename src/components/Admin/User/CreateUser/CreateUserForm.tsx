@@ -91,10 +91,10 @@ export const CreateUserForm: React.FC<any> = (props) => {
 					listOrgResult.entityList.map((orgData: any) => {
 						return {
 							...orgData,
-							label: orgData.organisationName,
-							value: orgData.organisationId,
-							imagePath: orgData.orgLogo,
-							secondaryText: orgData.organisationHead,
+							label: orgData.teamName,
+							value: orgData.teamId,
+							imagePath: orgData.logoImagePath,
+							secondaryText: orgData.teamHeadName,
 							count: orgData.employeeCount,
 						};
 					})
