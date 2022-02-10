@@ -17,6 +17,7 @@ import {
 	addTeamAPI,
 	updateTeamAPI,
 	deleteTeamAPI,
+	assignedEmployeeTeamAPI,
 } from '../services/OrgService';
 
 export const fetchOrgPending = () => ({
@@ -277,10 +278,17 @@ export const updateTeam = (data) => {
 	};
 };
 
-
 /** Delete organisation */
 export const deleteTeam = (data) => {
 	return () => {
 		return deleteTeamAPI(data);
+	};
+};
+
+/**Get assigned users */
+
+export const assignedEmployeeTeam = (data) => {
+	return () => {
+		return assignedEmployeeTeamAPI(data);
 	};
 };

@@ -26,6 +26,7 @@ import {
 	addTeam,
 	updateTeam,
 	deleteTeam,
+	assignedEmployeeTeam,
 } from '../../action/organization';
 import {
 	addRolePermission,
@@ -228,6 +229,7 @@ const mapDispatchToProps = (dispatch) =>
 			addTeam,
 			updateTeam,
 			deleteTeam,
+			assignedEmployeeTeam,
 		},
 		dispatch
 	);

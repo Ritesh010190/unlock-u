@@ -257,7 +257,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 												}}
 												onChange={(e) => {
 													let value = parseInt(e.target.value) || 0;
-													(value >= 0 && value <= Enums.GRACE_PERIOD && handleOrganisationFieldsChange(e));
+													value >= 0 && value <= Enums.GRACE_PERIOD && handleOrganisationFieldsChange(e);
 												}}
 											/>
 											<Typography className='short-des-text'>{t('gracePeriodShortText')}</Typography>
@@ -289,7 +289,9 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 												}}
 												onChange={(e) => {
 													let value = parseInt(e.target.value) || 0;
-													(value >= 0 && value <= Enums.MAX_CADENCE_FOR_CHECKIN_NOTIFICATON) && handleOrganisationFieldsChange(e);
+													value >= 0 &&
+														value <= Enums.MAX_CADENCE_FOR_CHECKIN_NOTIFICATON &&
+														handleOrganisationFieldsChange(e);
 												}}
 											/>
 											<Typography className='short-des-text'>{t('cadencsNotificationShortText')}</Typography>
