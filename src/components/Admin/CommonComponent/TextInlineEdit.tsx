@@ -45,7 +45,6 @@ export const TextInlineEdit: React.FC<any> = (props) => {
 		}
 	};
 
-
 	return (
 		<>
 			<Box className='title-inline-field'>
