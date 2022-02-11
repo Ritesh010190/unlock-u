@@ -483,7 +483,7 @@ export const EditOrganization: React.FC<any> = (props) => {
 		}
 		setOrganisationDetails(organisation);
 		setFormEdited(true);
-	}
+	};
 
 	const onCycleSelect = (value: any) => {
 		setSelectedCycle(value);
