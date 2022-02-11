@@ -145,65 +145,61 @@ export const AddTeamForm: React.FC<any> = (props) => {
 								</Box>
 							</Box>
 							<Box className={`drawer-input-field drawer-input-field-col2 ${isMenuOpen ? 'label-active' : ''}`}>
-								<Tooltip
-									arrow
-									classes={{ popper: 'tooltip-admin-layout4' }}
-									title={(isEditForm === true && t('parentTeamTooltipText')) || ''}
+								<Box
+									className={`field-col2 ${
+										formError['parentId'] && formError['parentId'] ? 'select-error helperText-bottom ' : ''
+									}`}
 								>
-									<Box
-										className={`field-col2 ${
-											formError['parentId'] && formError['parentId'] ? 'select-error helperText-bottom ' : ''
-										}`}
-									>
-										<FormLabel className={isEditForm === true ? 'edit-mode-field' : ''}>
-											<TeamsIcon />
-											{t('parentTeamLabel')}
-											<span className='asterisk'>*</span>
-										</FormLabel>
-										{
-											<MultiSelectLoadMore
-												key={'parentId'}
-												id='team-id-dropdown'
-												selectedOptions={teamFormData.parentId}
-												onSelectOption={(value: any) => {
-													setTeamFieldData('parentId', value);
-												}}
-												fieldMap={{
-													label: 'teamName',
-													value: 'teamId',
-													imagePath: 'logoImagePath',
-													secondaryText: 'teamHeadName',
-													count: 'employeeCount',
-												}}
-												placeHolder={t('searcTeamLabel')}
-												isMulti={true}
-												isSingleSelection={true}
-												getOptions={getParentTeam}
-												closeMenuOnSelect={true}
-												selectClassName={'select-search-dropdown select-search-team-dropdown select-search-icon'}
-												selectClassNamePrefix={'react-select'}
-												error={formError['parentId'] || ''}
-												helperText={
-													formError['parentId'] && (
-														<>
-															<ErrorIcon />
-															{(formError['parentId'] && formError['parentId']) || ''}
-														</>
-													)
-												}
-												disabled={isEditForm === true}
-												isMenuOpen={setIsMenuOpen}
-											/>
-										}
-										<Typography
-											className={`short-des-text ${
-												isEditForm === true || isChildTeam === true ? 'edit-mode-field' : ''
-											}`}
+									<FormLabel>
+										<TeamsIcon />
+										{t('parentTeamLabel')}
+										<span className='asterisk'>*</span>
+									</FormLabel>
+									{
+										<Tooltip
+											arrow
+											classes={{ popper: 'tooltip-admin-layout4' }}
+											title={(isEditForm === true && t('parentTeamTooltipText')) || ''}
 										>
-											{t('parentTeamShortText')}
-										</Typography>
-									</Box>
-								</Tooltip>
+											<Box>
+												<MultiSelectLoadMore
+													key={'parentId'}
+													id='team-id-dropdown'
+													selectedOptions={teamFormData.parentId}
+													onSelectOption={(value: any) => {
+														setTeamFieldData('parentId', value);
+													}}
+													fieldMap={{
+														label: 'teamName',
+														value: 'teamId',
+														imagePath: 'logoImagePath',
+														secondaryText: 'teamHeadName',
+														count: 'employeeCount',
+													}}
+													placeHolder={t('searcTeamLabel')}
+													isMulti={true}
+													isSingleSelection={true}
+													getOptions={getParentTeam}
+													closeMenuOnSelect={true}
+													selectClassName={'select-search-dropdown select-search-team-dropdown select-search-icon'}
+													selectClassNamePrefix={'react-select'}
+													error={formError['parentId'] || ''}
+													helperText={
+														formError['parentId'] && (
+															<>
+																<ErrorIcon />
+																{(formError['parentId'] && formError['parentId']) || ''}
+															</>
+														)
+													}
+													disabled={isEditForm === true}
+													isMenuOpen={setIsMenuOpen}
+												/>
+											</Box>
+										</Tooltip>
+									}
+									<Typography className={`short-des-text `}>{t('parentTeamShortText')}</Typography>
+								</Box>
 							</Box>
 
 							<Box className='drawer-blue-bg-full'>
