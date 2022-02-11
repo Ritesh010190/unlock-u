@@ -171,8 +171,8 @@ export const EditOrganization: React.FC<any> = (props) => {
 			updateList =
 				parentOrganisation.assignedUsers.length > 0
 					? parentOrganisation.assignedUsers.map((item: any) => {
-							return { ...item, alreadyAssigned: true };
-					  })
+						return { ...item, alreadyAssigned: true };
+					})
 					: [];
 			if (parentOrganisation.logoImagePath) {
 				setImage(parentOrganisation.logoImagePath);
@@ -246,8 +246,8 @@ export const EditOrganization: React.FC<any> = (props) => {
 					setShowLoader(false);
 				}
 			} catch (err) {
-				// setShowLoader(false);
-				// showApiMsgs(t('saveOrgFail'), 'error');
+				setShowLoader(false);
+				showApiMsgs(t('saveOrgFail'), 'error');
 			}
 		} else {
 			return;
@@ -457,6 +457,12 @@ export const EditOrganization: React.FC<any> = (props) => {
 		let isValidForm = true;
 		if (organisationDetails.teamName === '') {
 			isValidForm = false;
+		} else if (organisationDetails.teamName !== '' && organisationDetails.teamHeadId === 0) {
+			setErrors({
+				errors,
+				leader: t('selectTeamLeader'),
+			})
+			isValidForm = false;
 		}
 		return isValidForm;
 	};
@@ -469,10 +475,10 @@ export const EditOrganization: React.FC<any> = (props) => {
 		setFormEdited(true);
 	};
 
-	const handleOrganisationFieldsBlur = (e:any) => {
+	const handleOrganisationFieldsBlur = (e: any) => {
 		const { name, value } = e.target;
 		let organisation = { ...organisationDetails };
-		if(!value){
+		if (!value) {
 			organisation[name] = 0;
 		}
 		setOrganisationDetails(organisation);
@@ -616,7 +622,7 @@ export const EditOrganization: React.FC<any> = (props) => {
 						<ImageEditor
 							{...props}
 							handleFileChange={handleFileChange}
-							removeLogo={() => {}}
+							removeLogo={() => { }}
 							setImage={setImage}
 							image={image}
 							avatarEditorRef={avatarEditorRef}

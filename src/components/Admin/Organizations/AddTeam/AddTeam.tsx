@@ -96,8 +96,15 @@ export const AddTeam: React.FC<any> = (props) => {
 		let response = await props.assignedEmployeeTeam(teamDetails.teamId);
 		if (response.data.status === Enums.STATUS_SUCCESS) {
 			let usersList = response?.data?.entity?.getAssignUsers;
-			setAssignedUser(usersList);
-			setAssignedUsersCopy(usersList);
+			let updateList = [];
+			updateList =
+			usersList.length > 0
+					? usersList.map((item: any) => {
+							return { ...item, alreadyAssigned: true };
+					  })
+					: [];
+			setAssignedUser(updateList);
+			setAssignedUsersCopy(updateList);
 		}
 	};
 
@@ -251,7 +258,7 @@ export const AddTeam: React.FC<any> = (props) => {
 				createPayload.assignedUsers = assignedUser.map((user: any) => {
 					return {
 						employeeId: user.employeeId,
-						isActive: true,
+						isActive: user.isRemoved ? false : true,
 					};
 				});
 			}
@@ -445,7 +452,7 @@ export const AddTeam: React.FC<any> = (props) => {
 	 */
 	const handleDeleteUser = (event: React.ChangeEvent<HTMLInputElement>, index: number) => {
 		const assignedUserList = [...assignedUser];
-		if (isEditRole) {
+		if (teamDetails.teamId > 0) {
 			if (assignedUserList[index].alreadyAssigned) {
 				assignedUserList[index].isRemoved = true;
 			} else {
