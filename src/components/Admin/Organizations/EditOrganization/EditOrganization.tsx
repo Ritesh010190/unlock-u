@@ -235,9 +235,9 @@ export const EditOrganization: React.FC<any> = (props) => {
 				if (response && response.data.status === 200) {
 					setShowLoader(false);
 					showApiMsgs(t('teamUpdatedSuccess'), 'success');
+					props.handleOrgUpdate();
 					handleClose();
 					// props.resetParentOrganisation();
-					props.handleOrgUpdate();
 				} else {
 					const responseAPI = response.data.messageList;
 					const keys = Object.keys(responseAPI);
