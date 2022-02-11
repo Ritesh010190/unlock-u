@@ -261,12 +261,14 @@ export const EditOrganization: React.FC<any> = (props) => {
 		if (type === 'save') {
 			if (!formEdited) {
 				handleClose();
+				props.resetParentOrganisation();
 			} else {
 				handleOrgSave();
 			}
 		} else if (type === 'cancel' || type === 'close') {
 			if (!formEdited) {
 				handleClose();
+				props.resetParentOrganisation();
 			} else {
 				setModalOpen(true);
 			}
@@ -466,6 +468,16 @@ export const EditOrganization: React.FC<any> = (props) => {
 		setFormEdited(true);
 	};
 
+	const handleOrganisationFieldsBlur = (e:any) => {
+		const { name, value } = e.target;
+		let organisation = { ...organisationDetails };
+		if(!value){
+			organisation[name] = 0;
+		}
+		setOrganisationDetails(organisation);
+		setFormEdited(true);
+	}
+
 	const onCycleSelect = (value: any) => {
 		setSelectedCycle(value);
 	};
@@ -490,6 +502,7 @@ export const EditOrganization: React.FC<any> = (props) => {
 		} else {
 			if (type === 1) {
 				handleClose();
+				props.resetParentOrganisation();
 			}
 			setModalOpen(false);
 		}
@@ -555,6 +568,7 @@ export const EditOrganization: React.FC<any> = (props) => {
 							handleOrgHead={handleOrgHead}
 							errors={errors}
 							uploadedImage={uploadedImage}
+							handleOrganisationFieldsBlur={handleOrganisationFieldsBlur}
 							handleOrgNameChange={handleOrgNameChange}
 						/>
 					</Box>

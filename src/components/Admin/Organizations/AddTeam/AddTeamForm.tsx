@@ -137,16 +137,17 @@ export const AddTeamForm: React.FC<any> = (props) => {
 								<Tooltip
 									arrow
 									classes={{ popper: 'tooltip-admin-layout4' }}
-									title={(isEditForm === true && t('parentTeamTooltipText')) || ''}
+									title={((isEditForm === true || isChildTeam === true) && t('parentTeamTooltipText')) || ''}
 								>
 									<Box
 										className={`field-col2 ${
 											formError['parentId'] && formError['parentId'] ? 'select-error helperText-bottom ' : ''
 										}`}
 									>
-										<FormLabel className={isEditForm === true ? 'edit-mode-field' : ''}>
+										<FormLabel className={isEditForm === true || isChildTeam === true ? 'edit-mode-field' : ''}>
 											<TeamsIcon />
 											{t('parentTeamLabel')}
+											<span className='asterisk'>*</span>
 										</FormLabel>
 										{
 											<MultiSelectLoadMore
