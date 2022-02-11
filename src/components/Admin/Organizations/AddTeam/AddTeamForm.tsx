@@ -33,6 +33,7 @@ export const AddTeamForm: React.FC<any> = (props) => {
 		setFormEdited,
 		image,
 		isEditForm,
+		isChildTeam,
 	} = props;
 	const { t } = useTranslation();
 	const [inlineEdit, setInlineEdit] = React.useState(false);
@@ -178,11 +179,15 @@ export const AddTeamForm: React.FC<any> = (props) => {
 														</>
 													)
 												}
-												disabled={isEditForm === true}
+												disabled={isEditForm === true || isChildTeam === true}
 												isMenuOpen={setIsMenuOpen}
 											/>
 										}
-										<Typography className={`short-des-text ${isEditForm === true ? 'edit-mode-field' : ''}`}>
+										<Typography
+											className={`short-des-text ${
+												isEditForm === true || isChildTeam === true ? 'edit-mode-field' : ''
+											}`}
+										>
 											{t('parentTeamShortText')}
 										</Typography>
 									</Box>

@@ -811,7 +811,23 @@ class Tree extends React.Component {
 		});
 	};
 
-	handleConfirmClick = () => {
+	handleConfirmClick = async () => {
+		let data = `teamId=${this.state.deleteModal.organisation.teamId}`;
+		let response = await this.props.deleteTeam(data);
+		if (response.data.status === 200) {
+			this.props.enqueueSnackbar(this.props.t('orgDeleteSuccess'), {
+				variant: 'success',
+				autoHideDuration: 5000,
+			});
+			this.props.fetchOrganization();
+		} else {
+			if (response.data.messageList.teamId) {
+				this.props.enqueueSnackbar(response.data.messageList.teamId, {
+					variant: 'success',
+					autoHideDuration: 5000,
+				});
+			}
+		}
 		this.setState({
 			...this.state,
 			deleteModal: {
@@ -969,7 +985,16 @@ class Tree extends React.Component {
 					{drawerProps.createType === 'addChild' && (
 						<AddTeam
 							{...this.props}
+							refreshList={true}
 							handleMenuClick={this.closeDrawer}
+							parentDetails={{
+								teamName: drawerProps.currentItem.teamName,
+								teamId: drawerProps.currentItem.teamId,
+								logoImagePath: drawerProps.currentItem.logoImagePath,
+								teamHeadName: drawerProps.currentItem.teamHeadName,
+								employeeCount: drawerProps.currentItem.employeeCount,
+							}}
+							isChildTeam={true}
 							openAddTeamDrawer={drawerProps.createType === 'addChild'}
 						/>
 					)}
@@ -978,6 +1003,7 @@ class Tree extends React.Component {
 						<AddTeam
 							{...this.props}
 							isEditForm={true}
+							refreshList={true}
 							teamDetails={drawerProps.currentItem}
 							handleMenuClick={this.closeDrawer}
 							openAddTeamDrawer={drawerProps.createType === 'editChild'}
@@ -1012,7 +1038,6 @@ class Tree extends React.Component {
 							handleClose={this.handleClose}
 							openEditOrgDrawer={this.state.openEditOrgDrawer}
 							currentOrg={this.state.currentOrg}
-							handleOrgUpdate={this.handleOrgUpdate}
 						/>
 					)}
 

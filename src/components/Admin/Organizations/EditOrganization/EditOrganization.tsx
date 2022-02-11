@@ -171,8 +171,8 @@ export const EditOrganization: React.FC<any> = (props) => {
 			updateList =
 				parentOrganisation.assignedUsers.length > 0
 					? parentOrganisation.assignedUsers.map((item: any) => {
-						return { ...item, alreadyAssigned: true };
-					})
+							return { ...item, alreadyAssigned: true };
+					  })
 					: [];
 			if (parentOrganisation.logoImagePath) {
 				setImage(parentOrganisation.logoImagePath);
@@ -180,7 +180,6 @@ export const EditOrganization: React.FC<any> = (props) => {
 			setDate(parentOrganisation.cycleStartDate);
 			setAssignedUser(updateList);
 			setAssignedUsersCopy(JSON.parse(JSON.stringify(updateList)));
-
 		}
 	}, [parentOrganisation]);
 
@@ -250,7 +249,7 @@ export const EditOrganization: React.FC<any> = (props) => {
 				showApiMsgs(t('saveOrgFail'), 'error');
 			}
 		} else {
-			return
+			return;
 		}
 	};
 
@@ -524,7 +523,7 @@ export const EditOrganization: React.FC<any> = (props) => {
 		organisation.teamName = value;
 		setFormEdited(true);
 		setOrganisationDetails(organisation);
-	}
+	};
 
 	return (
 		<Fragment>
@@ -602,7 +601,7 @@ export const EditOrganization: React.FC<any> = (props) => {
 						<ImageEditor
 							{...props}
 							handleFileChange={handleFileChange}
-							removeLogo={() => { }}
+							removeLogo={() => {}}
 							setImage={setImage}
 							image={image}
 							avatarEditorRef={avatarEditorRef}
