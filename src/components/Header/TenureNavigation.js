@@ -88,6 +88,7 @@ export default function TenureNavigation(props) {
 				message: t('notStardedCycle'),
 			});
 		}
+
 	};
 
 	const handleCloseModal = () => {
