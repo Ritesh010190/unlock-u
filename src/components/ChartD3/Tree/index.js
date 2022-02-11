@@ -815,7 +815,7 @@ class Tree extends React.Component {
 		let data = `teamId=${this.state.deleteModal.organisation.teamId}`;
 		let response = await this.props.deleteTeam(data);
 		if (response.data.status === 200) {
-			this.props.enqueueSnackbar(this.props.t('orgDeleteSuccess'), {
+			this.props.enqueueSnackbar(this.props.t('teamDeleteSuccess'), {
 				variant: 'success',
 				autoHideDuration: 5000,
 			});
@@ -823,7 +823,7 @@ class Tree extends React.Component {
 		} else {
 			if (response.data.messageList.teamId) {
 				this.props.enqueueSnackbar(response.data.messageList.teamId, {
-					variant: 'success',
+					variant: 'error',
 					autoHideDuration: 5000,
 				});
 			}

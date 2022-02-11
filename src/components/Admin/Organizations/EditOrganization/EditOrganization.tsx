@@ -246,8 +246,8 @@ export const EditOrganization: React.FC<any> = (props) => {
 					setShowLoader(false);
 				}
 			} catch (err) {
-				// setShowLoader(false);
-				// showApiMsgs(t('saveOrgFail'), 'error');
+				setShowLoader(false);
+				showApiMsgs(t('saveOrgFail'), 'error');
 			}
 		} else {
 			return;
