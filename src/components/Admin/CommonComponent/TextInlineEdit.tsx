@@ -50,7 +50,7 @@ export const TextInlineEdit: React.FC<any> = (props) => {
 							/>
 						</Typography>
 						{error && (
-							<Typography className='search-error'>
+							<Typography className='search-error team-name-error'>
 								<ErrorIcon />
 								{error}
 							</Typography>
