@@ -34,6 +34,17 @@ export const TextInlineEdit: React.FC<any> = (props) => {
 		setInlineEdit(true);
 	};
 
+	const handleChange = (e: any) => {
+		e.preventDefault();
+		const { target } = e;
+		if (target.value.trim().length > 64) {
+			return false;
+		} else {
+			setTextValue(target.value);
+			setSaveClicked(true);
+		}
+	};
+
 	return (
 		<>
 			<Box className='title-inline-field'>
@@ -64,13 +75,12 @@ export const TextInlineEdit: React.FC<any> = (props) => {
 								value={textValue}
 								autoFocus
 								fullWidth
-								onChange={(e) => {
-									setTextValue(e.target.value);
-									setSaveClicked(true);
-								}}
 								inputRef={inputRef}
 								onFocus={(e) => enterFocus(e)}
 								placeholder={t('teamNameLabel')}
+								onChange={(e) => {
+									handleChange(e);
+								}}
 								//error={''}
 								helperText={
 									saveClicked && textValue?.trim() === '' ? (
