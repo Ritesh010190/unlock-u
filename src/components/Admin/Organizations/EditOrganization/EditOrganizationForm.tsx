@@ -187,11 +187,11 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 													{errors.organisationHead}
 												</Typography>
 											)}
-											{errors.teamHeadName && (
+											{errors.leader && (
 												<Typography className='search-error'>
 													{' '}
 													<ErrorIcon />
-													{errors.teamHeadName}
+													{errors.leader}
 												</Typography>
 											)}
 										</Box>
