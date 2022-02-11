@@ -147,6 +147,7 @@ export const AddTeamForm: React.FC<any> = (props) => {
 										<FormLabel className={isEditForm === true ? 'edit-mode-field' : ''}>
 											<TeamsIcon />
 											{t('parentTeamLabel')}
+											<span className='asterisk'>*</span>
 										</FormLabel>
 										{
 											<MultiSelectLoadMore

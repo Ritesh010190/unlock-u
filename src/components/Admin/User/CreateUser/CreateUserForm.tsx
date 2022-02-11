@@ -415,6 +415,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 								<FormLabel>
 									<TeamsIcon />
 									{t('teamsLabel')}
+									<span className='asterisk'>*</span>
 								</FormLabel>
 								<MultiSelect
 									key={'teamId'}
