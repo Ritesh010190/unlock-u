@@ -234,10 +234,10 @@ export const EditOrganization: React.FC<any> = (props) => {
 				const response = await props.updateParentOrganisation(orgData);
 				if (response && response.data.status === 200) {
 					setShowLoader(false);
-					showApiMsgs(t('orgUpdatedSuccess'), 'success');
-					props.handleOrgUpdate();
-					props.resetParentOrganisation();
+					showApiMsgs(t('teamUpdatedSuccess'), 'success');
 					handleClose();
+					// props.resetParentOrganisation();
+					props.handleOrgUpdate();
 				} else {
 					const responseAPI = response.data.messageList;
 					const keys = Object.keys(responseAPI);
@@ -246,8 +246,8 @@ export const EditOrganization: React.FC<any> = (props) => {
 					setShowLoader(false);
 				}
 			} catch (err) {
-				setShowLoader(false);
-				showApiMsgs(t('saveOrgFail'), 'error');
+				// setShowLoader(false);
+				// showApiMsgs(t('saveOrgFail'), 'error');
 			}
 		} else {
 			return;
