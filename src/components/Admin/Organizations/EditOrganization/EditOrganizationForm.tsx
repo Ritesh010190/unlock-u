@@ -187,8 +187,14 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 													{errors.organisationHead}
 												</Typography>
 											)}
+											{errors.teamHeadName && (
+												<Typography className='search-error'>
+													{' '}
+													<ErrorIcon />
+													{errors.teamHeadName}
+												</Typography>
+											)}
 										</Box>
-										{errors.teamHeadName && <Typography>{errors.teamHeadName}</Typography>}
 									</Box>
 								</Box>
 							</Box>
@@ -260,7 +266,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 													value >= 0 && value <= Enums.GRACE_PERIOD && handleOrganisationFieldsChange(e);
 												}}
 												onBlur={(e) => {
-													props.handleOrganisationFieldsBlur(e)
+													props.handleOrganisationFieldsBlur(e);
 												}}
 											/>
 											<Typography className='short-des-text'>{t('gracePeriodShortText')}</Typography>
@@ -297,7 +303,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 														handleOrganisationFieldsChange(e);
 												}}
 												onBlur={(e) => {
-													props.handleOrganisationFieldsBlur(e)
+													props.handleOrganisationFieldsBlur(e);
 												}}
 											/>
 											<Typography className='short-des-text'>{t('cadencsNotificationShortText')}</Typography>
