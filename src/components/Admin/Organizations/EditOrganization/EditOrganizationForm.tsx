@@ -66,8 +66,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 			>
 				<Tab label={t('editOrgDetailsLabel')} value={0} {...a11yProps(0)} />
 				{/* {assignedUser.length > -1 && <Tab label={`${t('manageMembers')}`} value={1} {...a11yProps(1)} />} */}
-				{(assignedUser?.length > 0 ||
-					(parentOrganisation?.employeeCount && parentOrganisation?.employeeCount > 0)) && (
+				{(assignedUser?.length > 0 || (parentOrganisation?.employeeCount && parentOrganisation?.employeeCount > 0)) && (
 					<Tab
 						label={`${t('manageMembers')} 
 							${parentOrganisation?.employeeCount > 0 ? '(' : ''}${

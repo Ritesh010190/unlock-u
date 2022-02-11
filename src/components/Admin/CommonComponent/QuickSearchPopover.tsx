@@ -98,11 +98,11 @@ export const QuickSearchPopover: React.FC<any> = (props) => {
 					</ClickAwayListener>
 				)}
 				{error && (
-												<Typography className='search-error'>
-													<ErrorIcon />
-													{error}
-												</Typography>
-											)}
+					<Typography className='search-error'>
+						<ErrorIcon />
+						{error}
+					</Typography>
+				)}
 			</Box>
 		</>
 	);

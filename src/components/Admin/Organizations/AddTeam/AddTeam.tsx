@@ -25,7 +25,7 @@ export const AddTeam: React.FC<any> = (props) => {
 	} = props;
 	const { t } = useTranslation();
 	const [teamFormData, setTeamFormData] = useState<any>({
-		employeeCount:0,
+		employeeCount: 0,
 		imagePath: '',
 		teamName: '',
 		parentId: 0,

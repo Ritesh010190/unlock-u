@@ -469,15 +469,15 @@ export const EditOrganization: React.FC<any> = (props) => {
 		setFormEdited(true);
 	};
 
-	const handleOrganisationFieldsBlur = (e:any) => {
+	const handleOrganisationFieldsBlur = (e: any) => {
 		const { name, value } = e.target;
 		let organisation = { ...organisationDetails };
-		if(!value){
+		if (!value) {
 			organisation[name] = 0;
 		}
 		setOrganisationDetails(organisation);
 		setFormEdited(true);
-	}
+	};
 
 	const onCycleSelect = (value: any) => {
 		setSelectedCycle(value);

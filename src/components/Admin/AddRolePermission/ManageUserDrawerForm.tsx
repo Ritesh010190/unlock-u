@@ -82,7 +82,7 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 											</span>
 										</Typography>
 									</ListItem>
-									{(props.view !== 'editOrganisation' && props.view !== 'editTeam') &&(
+									{props.view !== 'editOrganisation' && props.view !== 'editTeam' && (
 										<>
 											<ListItem className='user-col3'>
 												<Typography variant='subtitle2' className={'sortTitle'}>
@@ -134,25 +134,26 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 													</ListItem>
 													{props.view !== 'editOrganisation' && (
 														<>
-															{	props.view !== 'editTeam' && 
-															<ListItem className='user-col3'>
-																<Box className='chip-group'>
-																	<Chip
-																		className={item.isIndividualPermission ? 'chip chip-star' : 'chip'}
-																		label={
-																			<>
-																				{roleData?.roleName}{' '}
-																				{item.isIndividualPermission && (
-																					<sup>
-																						<StarIcon />
-																					</sup>
-																				)}
-																			</>
-																		}
-																		component='h2'
-																	/>
-																</Box>
-															</ListItem> }
+															{props.view !== 'editTeam' && (
+																<ListItem className='user-col3'>
+																	<Box className='chip-group'>
+																		<Chip
+																			className={item.isIndividualPermission ? 'chip chip-star' : 'chip'}
+																			label={
+																				<>
+																					{roleData?.roleName}{' '}
+																					{item.isIndividualPermission && (
+																						<sup>
+																							<StarIcon />
+																						</sup>
+																					)}
+																				</>
+																			}
+																			component='h2'
+																		/>
+																	</Box>
+																</ListItem>
+															)}
 															<ListItem className='user-col4'>
 																{checkPermission(getPermissionResult?.employeePermissions, editExistingRole) ? (
 																	<Tooltip

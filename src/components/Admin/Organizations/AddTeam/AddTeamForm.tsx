@@ -68,9 +68,9 @@ export const AddTeamForm: React.FC<any> = (props) => {
 				{assignedUser.length > 0 && (
 					<Tab
 						label={`${t('manageMembers')} 
-							${teamFormData?.employeeCount > 0 ? '(' : ''}${
-								teamFormData?.employeeCount > 0 ? teamFormData?.employeeCount : ''
-						}${teamFormData?.employeeCount > 0 ? ')' : ''}`}
+							${teamFormData?.employeeCount > 0 ? '(' : ''}${teamFormData?.employeeCount > 0 ? teamFormData?.employeeCount : ''}${
+							teamFormData?.employeeCount > 0 ? ')' : ''
+						}`}
 						value={1}
 						{...a11yProps(1)}
 					/>
