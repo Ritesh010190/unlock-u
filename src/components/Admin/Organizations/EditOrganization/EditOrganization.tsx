@@ -171,8 +171,8 @@ export const EditOrganization: React.FC<any> = (props) => {
 			updateList =
 				parentOrganisation.assignedUsers.length > 0
 					? parentOrganisation.assignedUsers.map((item: any) => {
-						return { ...item, alreadyAssigned: true };
-					})
+							return { ...item, alreadyAssigned: true };
+					  })
 					: [];
 			if (parentOrganisation.logoImagePath) {
 				setImage(parentOrganisation.logoImagePath);
@@ -180,7 +180,6 @@ export const EditOrganization: React.FC<any> = (props) => {
 			setDate(parentOrganisation.cycleStartDate);
 			setAssignedUser(updateList);
 			setAssignedUsersCopy(JSON.parse(JSON.stringify(updateList)));
-
 		}
 	}, [parentOrganisation]);
 
@@ -235,22 +234,23 @@ export const EditOrganization: React.FC<any> = (props) => {
 				const response = await props.updateParentOrganisation(orgData);
 				if (response && response.data.status === 200) {
 					setShowLoader(false);
-					showApiMsgs(t('orgUpdatedSuccess'), 'success');
-					props.handleOrgUpdate();
-					props.resetParentOrganisation();
+					showApiMsgs(t('teamUpdatedSuccess'), 'success');
 					handleClose();
+					// props.resetParentOrganisation();
+					props.handleOrgUpdate();
 				} else {
 					const responseAPI = response.data.messageList;
 					const keys = Object.keys(responseAPI);
 					const messages = keys.map((item) => responseAPI[item]);
 					showApiMsgs(`${messages}`, 'error');
+					setShowLoader(false);
 				}
 			} catch (err) {
-				setShowLoader(false);
-				showApiMsgs(t('saveOrgFail'), 'error');
+				// setShowLoader(false);
+				// showApiMsgs(t('saveOrgFail'), 'error');
 			}
 		} else {
-			return
+			return;
 		}
 	};
 
@@ -262,12 +262,14 @@ export const EditOrganization: React.FC<any> = (props) => {
 		if (type === 'save') {
 			if (!formEdited) {
 				handleClose();
+				props.resetParentOrganisation();
 			} else {
 				handleOrgSave();
 			}
 		} else if (type === 'cancel' || type === 'close') {
 			if (!formEdited) {
 				handleClose();
+				props.resetParentOrganisation();
 			} else {
 				setModalOpen(true);
 			}
@@ -467,6 +469,16 @@ export const EditOrganization: React.FC<any> = (props) => {
 		setFormEdited(true);
 	};
 
+	const handleOrganisationFieldsBlur = (e:any) => {
+		const { name, value } = e.target;
+		let organisation = { ...organisationDetails };
+		if(!value){
+			organisation[name] = 0;
+		}
+		setOrganisationDetails(organisation);
+		setFormEdited(true);
+	}
+
 	const onCycleSelect = (value: any) => {
 		setSelectedCycle(value);
 	};
@@ -491,6 +503,7 @@ export const EditOrganization: React.FC<any> = (props) => {
 		} else {
 			if (type === 1) {
 				handleClose();
+				props.resetParentOrganisation();
 			}
 			setModalOpen(false);
 		}
@@ -524,7 +537,7 @@ export const EditOrganization: React.FC<any> = (props) => {
 		organisation.teamName = value;
 		setFormEdited(true);
 		setOrganisationDetails(organisation);
-	}
+	};
 
 	return (
 		<Fragment>
@@ -556,6 +569,7 @@ export const EditOrganization: React.FC<any> = (props) => {
 							handleOrgHead={handleOrgHead}
 							errors={errors}
 							uploadedImage={uploadedImage}
+							handleOrganisationFieldsBlur={handleOrganisationFieldsBlur}
 							handleOrgNameChange={handleOrgNameChange}
 						/>
 					</Box>
@@ -602,7 +616,7 @@ export const EditOrganization: React.FC<any> = (props) => {
 						<ImageEditor
 							{...props}
 							handleFileChange={handleFileChange}
-							removeLogo={() => { }}
+							removeLogo={() => {}}
 							setImage={setImage}
 							image={image}
 							avatarEditorRef={avatarEditorRef}

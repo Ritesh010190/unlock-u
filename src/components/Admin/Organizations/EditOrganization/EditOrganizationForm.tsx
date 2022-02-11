@@ -67,12 +67,12 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 				<Tab label={t('editOrgDetailsLabel')} value={0} {...a11yProps(0)} />
 				{/* {assignedUser.length > -1 && <Tab label={`${t('manageMembers')}`} value={1} {...a11yProps(1)} />} */}
 				{(assignedUser?.length > 0 ||
-					(parentOrganisation?.assignedUsers && parentOrganisation?.assignedUsers?.length > 0)) && (
+					(parentOrganisation?.employeeCount && parentOrganisation?.employeeCount > 0)) && (
 					<Tab
 						label={`${t('manageMembers')} 
-							${parentOrganisation?.assignedUsers?.length > 0 ? '(' : ''}${
-							parentOrganisation?.assignedUsers?.length > 0 ? parentOrganisation?.assignedUsers?.length : ''
-						}${parentOrganisation?.assignedUsers?.length > 0 ? ')' : ''}`}
+							${parentOrganisation?.employeeCount > 0 ? '(' : ''}${
+							parentOrganisation?.employeeCount > 0 ? parentOrganisation?.employeeCount : ''
+						}${parentOrganisation?.employeeCount > 0 ? ')' : ''}`}
 						value={1}
 						{...a11yProps(1)}
 					/>
@@ -187,8 +187,14 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 													{errors.organisationHead}
 												</Typography>
 											)}
+											{errors.teamHeadName && (
+												<Typography className='search-error'>
+													{' '}
+													<ErrorIcon />
+													{errors.teamHeadName}
+												</Typography>
+											)}
 										</Box>
-										{errors.teamHeadName && <Typography>{errors.teamHeadName}</Typography>}
 									</Box>
 								</Box>
 							</Box>
@@ -257,7 +263,10 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 												}}
 												onChange={(e) => {
 													let value = parseInt(e.target.value) || 0;
-													(value >= 0 && value <= Enums.GRACE_PERIOD && handleOrganisationFieldsChange(e));
+													value >= 0 && value <= Enums.GRACE_PERIOD && handleOrganisationFieldsChange(e);
+												}}
+												onBlur={(e) => {
+													props.handleOrganisationFieldsBlur(e);
 												}}
 											/>
 											<Typography className='short-des-text'>{t('gracePeriodShortText')}</Typography>
@@ -289,7 +298,12 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 												}}
 												onChange={(e) => {
 													let value = parseInt(e.target.value) || 0;
-													(value >= 0 && value <= Enums.MAX_CADENCE_FOR_CHECKIN_NOTIFICATON) && handleOrganisationFieldsChange(e);
+													value >= 0 &&
+														value <= Enums.MAX_CADENCE_FOR_CHECKIN_NOTIFICATON &&
+														handleOrganisationFieldsChange(e);
+												}}
+												onBlur={(e) => {
+													props.handleOrganisationFieldsBlur(e);
 												}}
 											/>
 											<Typography className='short-des-text'>{t('cadencsNotificationShortText')}</Typography>
