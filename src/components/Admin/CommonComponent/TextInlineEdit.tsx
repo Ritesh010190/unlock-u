@@ -89,7 +89,10 @@ export const TextInlineEdit: React.FC<any> = (props) => {
 											{errorText}
 										</>
 									) : error ? (
-										error
+										<>
+											<ErrorIcon />
+											{error}
+										</>
 									) : (
 										''
 									)
