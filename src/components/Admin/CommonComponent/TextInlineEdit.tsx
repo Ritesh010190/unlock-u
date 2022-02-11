@@ -37,7 +37,7 @@ export const TextInlineEdit: React.FC<any> = (props) => {
 	const handleChange = (e: any) => {
 		e.preventDefault();
 		const { target } = e;
-		if (target.value.trim().length > 35) {
+		if (target.value.trim().length > 64) {
 			return false;
 		} else {
 			setTextValue(target.value);
