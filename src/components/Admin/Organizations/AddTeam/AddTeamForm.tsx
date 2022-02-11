@@ -47,8 +47,8 @@ export const AddTeamForm: React.FC<any> = (props) => {
 	}
 
 	useEffect(() => {
-		setInlineEdit(!editForm);
-	}, [editForm]);
+		setInlineEdit(!isEditForm);
+	}, [isEditForm]);
 
 	const setTeamFieldData = (field: string, value: any) => {
 		setTeamFormData({ ...teamFormData, [field]: value });
@@ -65,7 +65,16 @@ export const AddTeamForm: React.FC<any> = (props) => {
 				aria-label='Admin Tabs'
 			>
 				<Tab label={t('teamDetailsLabel')} value={0} {...a11yProps(0)} />
-				{assignedUser.length > 0 && <Tab label={`${t('manageMembers')}`} value={1} {...a11yProps(1)} />}
+				{assignedUser.length > 0 && (
+					<Tab
+						label={`${t('manageMembers')} 
+							${teamFormData?.employeeCount > 0 ? '(' : ''}${
+								teamFormData?.employeeCount > 0 ? teamFormData?.employeeCount : ''
+						}${teamFormData?.employeeCount > 0 ? ')' : ''}`}
+						value={1}
+						{...a11yProps(1)}
+					/>
+				)}
 			</Tabs>
 
 			<Box className='drawer-tabs-panel'>
@@ -122,6 +131,7 @@ export const AddTeamForm: React.FC<any> = (props) => {
 												setTeamFieldData('teamName', value);
 											}}
 											errorText={t('teamFieldValidationText')}
+											error={formError.teamName}
 										/>
 										<QuickSearchPopover
 											{...props}
@@ -129,6 +139,7 @@ export const AddTeamForm: React.FC<any> = (props) => {
 											onSelectedUser={(user: any) => {
 												setTeamFieldData('teamLeaderId', user);
 											}}
+											error={formError.teamLeaderId}
 										/>
 									</Box>
 								</Box>
@@ -137,14 +148,14 @@ export const AddTeamForm: React.FC<any> = (props) => {
 								<Tooltip
 									arrow
 									classes={{ popper: 'tooltip-admin-layout4' }}
-									title={((isEditForm === true || isChildTeam === true) && t('parentTeamTooltipText')) || ''}
+									title={(isEditForm === true && t('parentTeamTooltipText')) || ''}
 								>
 									<Box
 										className={`field-col2 ${
 											formError['parentId'] && formError['parentId'] ? 'select-error helperText-bottom ' : ''
 										}`}
 									>
-										<FormLabel className={isEditForm === true || isChildTeam === true ? 'edit-mode-field' : ''}>
+										<FormLabel className={isEditForm === true ? 'edit-mode-field' : ''}>
 											<TeamsIcon />
 											{t('parentTeamLabel')}
 											<span className='asterisk'>*</span>
@@ -180,7 +191,7 @@ export const AddTeamForm: React.FC<any> = (props) => {
 														</>
 													)
 												}
-												disabled={isEditForm === true || isChildTeam === true}
+												disabled={isEditForm === true}
 												isMenuOpen={setIsMenuOpen}
 											/>
 										}
@@ -220,6 +231,7 @@ export const AddTeamForm: React.FC<any> = (props) => {
 							searchUser={searchUser}
 							handleAssignModal={handleAssignModal}
 							handleDeleteUser={handleDeleteUser}
+							view={'editTeam'}
 						/>
 					)}
 				</form>

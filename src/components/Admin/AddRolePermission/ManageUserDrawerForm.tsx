@@ -82,7 +82,7 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 											</span>
 										</Typography>
 									</ListItem>
-									{props.view !== 'editOrganisation' && (
+									{(props.view !== 'editOrganisation' && props.view !== 'editTeam') &&(
 										<>
 											<ListItem className='user-col3'>
 												<Typography variant='subtitle2' className={'sortTitle'}>
@@ -134,6 +134,7 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 													</ListItem>
 													{props.view !== 'editOrganisation' && (
 														<>
+															{	props.view !== 'editTeam' && 
 															<ListItem className='user-col3'>
 																<Box className='chip-group'>
 																	<Chip
@@ -151,7 +152,7 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 																		component='h2'
 																	/>
 																</Box>
-															</ListItem>
+															</ListItem> }
 															<ListItem className='user-col4'>
 																{checkPermission(getPermissionResult?.employeePermissions, editExistingRole) ? (
 																	<Tooltip

@@ -25,6 +25,7 @@ export const AddTeam: React.FC<any> = (props) => {
 	} = props;
 	const { t } = useTranslation();
 	const [teamFormData, setTeamFormData] = useState<any>({
+		employeeCount:0,
 		imagePath: '',
 		teamName: '',
 		parentId: 0,
@@ -66,6 +67,7 @@ export const AddTeam: React.FC<any> = (props) => {
 		if (isEditForm === true && teamDetails) {
 			getAssignedUsers(teamDetails.teamId);
 			let teamFormDetails = Object.assign({}, teamFormData);
+			teamFormDetails.employeeCount = teamDetails.employeeCount;
 			teamFormDetails.teamName = teamDetails.teamName;
 			teamFormDetails.imagePath = teamDetails.logoImagePath;
 			setImage(teamDetails.logoImagePath);
@@ -278,7 +280,7 @@ export const AddTeam: React.FC<any> = (props) => {
 						const responseAPI = response?.data?.messageList;
 						const keys = Object.keys(responseAPI);
 						const messages = keys.map((item) => responseAPI[item]);
-						showApiMsgs(`${messages} `, 'error');
+						//showApiMsgs(`${messages} `, 'error');
 						setFormError(response?.data?.messageList);
 					}
 				}
@@ -323,7 +325,7 @@ export const AddTeam: React.FC<any> = (props) => {
 		if (type === 'save') {
 			setFormEdited(true);
 			setAssignedUser([...assignedUser, ...selectedUserList]);
-			setAssignedUsersCopy([...assignedUser, ...selectedUserList]);
+			setAssignedUsersCopy(assignedUser);
 			setOpenUserDrawer(!openUserDrawer);
 			setUserFormEdited(true);
 			if (selectedUserList.length) {

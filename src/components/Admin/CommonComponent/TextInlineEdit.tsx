@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { ErrorIcon } from '../svg/formElementIcons';
 
 export const TextInlineEdit: React.FC<any> = (props) => {
-	const { inlineEdit, setInlineEdit, errorText, parentName, updateValue } = props;
+	const { inlineEdit, setInlineEdit, errorText, parentName, updateValue, error } = props;
 	const [textValue, setTextValue] = useState<String>('');
 	const [saveClicked, setSaveClicked] = React.useState(false);
 	const inputRef = React.useRef<any>();
@@ -38,7 +38,7 @@ export const TextInlineEdit: React.FC<any> = (props) => {
 		<>
 			<Box className='title-inline-field'>
 				{!inlineEdit ? (
-					<Box className='title-field' id='title-field'>
+					<Box className='title-field title-field-datails' id='title-field'>
 						<Typography variant='h4'>
 							{parentName ? parentName : 'Please enter Parent Name'}
 							<OKRButton
@@ -49,6 +49,12 @@ export const TextInlineEdit: React.FC<any> = (props) => {
 								tooltipPlacement={'top'}
 							/>
 						</Typography>
+						{error && (
+							<Typography className='search-error'>
+								<ErrorIcon />
+								{error}
+							</Typography>
+						)}
 					</Box>
 				) : (
 					<ClickAwayListener onClickAway={(e) => handleClickAway()}>
@@ -73,7 +79,7 @@ export const TextInlineEdit: React.FC<any> = (props) => {
 											{errorText}
 										</>
 									) : (
-										''
+										error ? error : ''
 									)
 								}
 							/>
