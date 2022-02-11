@@ -243,6 +243,7 @@ export const EditOrganization: React.FC<any> = (props) => {
 					const keys = Object.keys(responseAPI);
 					const messages = keys.map((item) => responseAPI[item]);
 					showApiMsgs(`${messages}`, 'error');
+					setShowLoader(false);
 				}
 			} catch (err) {
 				setShowLoader(false);
