@@ -161,7 +161,7 @@ class Tree extends React.Component {
 					isCancel,
 				},
 			});
-		} else if (organisation.parentId !== 0 && organisation.employeeCount > 0) {
+		} else if (organisation.parentId !== 0) {
 			this.setState({
 				...this.state,
 				deleteModal: {
