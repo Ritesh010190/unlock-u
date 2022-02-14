@@ -124,6 +124,9 @@
 				@include flex;
 				flex-direction: column;
 				align-items: center;
+				.MuiTypography-h4 {
+					min-height: 22px;
+				}
 				.map-user-avatar {
 					@include flex;
 					align-items: center;
