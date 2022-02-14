@@ -148,7 +148,7 @@ export const COMMENT_FEEDBACK = `${FEEDBACK_BASE_URL}/Feedback/Comment`;
 export const REDIRECT_FEEDBACK = `${FEEDBACK_BASE_URL}/Feedback/MyGoalFeedbackResponse`;
 
 /** common */
-export const CYCLE_DETAILS = `${UserManagement}/Organisation/GetOrganisationCycleDetails`;
+export const CYCLE_DETAILS = `${TeamManagement}/cycles/TeamCycleDetails`;
 export const IMPORT_CYCLE_DETAILS = `${UserManagement}/Organisation/GetImportOkrCycle`;
 export const GET_ORGANIZATION_OBJECTIVE = `${UserManagement}/Organisation/GetObjectives`;
 export const GET_OWNER_TEAMS = `${OkrManagement}/Dashboard/TeamDetailsById`;

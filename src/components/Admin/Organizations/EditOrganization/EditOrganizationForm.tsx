@@ -142,7 +142,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 													{...props}
 													inlineEdit={inlineEdit}
 													setInlineEdit={setInlineEdit}
-													errorText={t('teamFieldValidationText')}
+													errorText={t('organisationFieldValidationText')}
 													parentName={organisationDetails.teamName}
 													updateValue={(value: any) => {
 														props.handleOrgNameChange(value);
@@ -258,7 +258,16 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 												}}
 												type='number'
 												InputProps={{
-													endAdornment: <InputAdornment position='end'>{t('daysLabel')}</InputAdornment>,
+													endAdornment: (
+														<InputAdornment position='end'>
+															{
+																<>
+																	{t('daysLabel')}
+																	<span className='days-short-text'>{t('max90Days')}</span>
+																</>
+															}
+														</InputAdornment>
+													),
 												}}
 												onChange={(e) => {
 													let value = parseInt(e.target.value) || 0;
@@ -293,7 +302,14 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 												}}
 												type='number'
 												InputProps={{
-													endAdornment: <InputAdornment position='end'>{t('daysLabel')}</InputAdornment>,
+													endAdornment: (
+														<InputAdornment position='end'>
+															<>
+																{t('daysLabel')}
+																<span className='days-short-text'>{t('max30Days')}</span>
+															</>
+														</InputAdornment>
+													),
 												}}
 												onChange={(e) => {
 													let value = parseInt(e.target.value) || 0;

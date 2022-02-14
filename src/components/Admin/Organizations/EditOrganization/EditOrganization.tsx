@@ -236,10 +236,9 @@ export const EditOrganization: React.FC<any> = (props) => {
 				const response = await props.updateParentOrganisation(orgData);
 				if (response && response.data.status === 200) {
 					setShowLoader(false);
-					showApiMsgs(t('teamUpdatedSuccess'), 'success');
+					showApiMsgs(t('organisationUpdatedSuccess'), 'success');
 					props.handleOrgUpdate();
 					handleClose();
-					// props.resetParentOrganisation();
 				} else {
 					const responseAPI = response.data.messageList;
 					const keys = Object.keys(responseAPI);
