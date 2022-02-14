@@ -62,6 +62,7 @@ export const AddTeam: React.FC<any> = (props) => {
 	const [teamData, setTeamData] = useState({ imagePath: '', imageName: '' });
 	const [uploadedImage, setUploadedImage] = useState('');
 	const [formEdited, setFormEdited] = useState<boolean>(false);
+	const [isSaveInProgress, setIsSaveInProgress] = useState(false);
 
 	useEffect(() => {
 		if (isEditForm === true && teamDetails) {
@@ -136,9 +137,11 @@ export const AddTeam: React.FC<any> = (props) => {
 		if (formData && imageBase64) {
 			formData && setTeamData({ ...teamData, imagePath: formData });
 			imageBase64 && setUploadedImage(imageBase64);
+			setImage(imageBase64);
 		} else {
 			setTeamData({ ...teamData, imagePath: '' });
 			setUploadedImage('');
+			setImage('');
 		}
 	};
 
@@ -266,6 +269,7 @@ export const AddTeam: React.FC<any> = (props) => {
 			}
 			createPayload.logoImagePath = teamImagePath;
 			let response: any = {};
+			setIsSaveInProgress(true);
 			if (isEditForm === true) {
 				createPayload.teamId = teamDetails.teamId;
 				response = await props.updateTeam(createPayload);
@@ -273,6 +277,7 @@ export const AddTeam: React.FC<any> = (props) => {
 				response = await props.addTeam(createPayload);
 			}
 			if (response.data.status === Enums.STATUS_SUCCESS) {
+				setIsSaveInProgress(false);
 				setFormError({});
 				showApiMsgs(response?.data?.messageList?.messageSuccess, 'success');
 				if (refreshList === true) {
@@ -280,6 +285,7 @@ export const AddTeam: React.FC<any> = (props) => {
 				}
 				handleMenuClick(event, 'addNewTeam');
 			} else {
+				setIsSaveInProgress(false);
 				if (response?.data?.messageList) {
 					if (response?.data?.messageList.message) {
 						showApiMsgs(response?.data?.messageList.message, 'error');
@@ -560,9 +566,11 @@ export const AddTeam: React.FC<any> = (props) => {
 							setFormEdited={setFormEdited}
 							isEditForm={isEditForm}
 							isChildTeam={isChildTeam}
+							uploadedImage={uploadedImage}
 						/>
 					</Box>
 				}
+				isSaveButtonDisabled={isSaveInProgress === true}
 				saveButtonText={isEditForm ? t('update') : t('saveBtn')}
 				handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
 				handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
