@@ -142,7 +142,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 													{...props}
 													inlineEdit={inlineEdit}
 													setInlineEdit={setInlineEdit}
-													errorText={t('teamFieldValidationText')}
+													errorText={t('organisationFieldValidationText')}
 													parentName={organisationDetails.teamName}
 													updateValue={(value: any) => {
 														props.handleOrgNameChange(value);
