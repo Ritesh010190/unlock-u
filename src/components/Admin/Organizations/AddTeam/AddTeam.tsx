@@ -100,7 +100,7 @@ export const AddTeam: React.FC<any> = (props) => {
 			let usersList = response?.data?.entity?.getAssignUsers;
 			let updateList = [];
 			updateList =
-			usersList.length > 0
+				usersList.length > 0
 					? usersList.map((item: any) => {
 							return { ...item, alreadyAssigned: true };
 					  })

@@ -171,8 +171,8 @@ export const EditOrganization: React.FC<any> = (props) => {
 			updateList =
 				parentOrganisation.assignedUsers.length > 0
 					? parentOrganisation.assignedUsers.map((item: any) => {
-						return { ...item, alreadyAssigned: true };
-					})
+							return { ...item, alreadyAssigned: true };
+					  })
 					: [];
 			if (parentOrganisation.logoImagePath) {
 				setImage(parentOrganisation.logoImagePath);
@@ -461,7 +461,7 @@ export const EditOrganization: React.FC<any> = (props) => {
 			setErrors({
 				errors,
 				leader: t('selectTeamLeader'),
-			})
+			});
 			isValidForm = false;
 		}
 		return isValidForm;
@@ -622,7 +622,7 @@ export const EditOrganization: React.FC<any> = (props) => {
 						<ImageEditor
 							{...props}
 							handleFileChange={handleFileChange}
-							removeLogo={() => { }}
+							removeLogo={() => {}}
 							setImage={setImage}
 							image={image}
 							avatarEditorRef={avatarEditorRef}
