@@ -2,7 +2,7 @@ import * as React from 'react';
 import { useCallback, useState } from 'react';
 import Select, { components } from 'react-select';
 import _ from 'lodash';
-import { Avatar, Box, List, ListItem, Typography } from '@material-ui/core';
+import { Avatar, Box, List, ListItem, Tooltip, Typography } from '@material-ui/core';
 import { getUserName } from '../../../config/utils';
 import { LeaderIcon, TeamCountIcon } from '../svg/formElementIcons';
 import { NoSearchRecord } from './NoSearchRecord';
@@ -91,7 +91,13 @@ export const MultiSelectLoadMore: React.FC<any> = (props) => {
 					)}
 				</Box>
 				<Box className='search-user-info'>
-					<Typography variant='h4'>{label}</Typography>
+					{label.length > 25 ? (
+						<Tooltip arrow title={label} aria-label='Team Name'>
+							<Typography variant='h4'>{label.substring(0, 25)}...</Typography>
+						</Tooltip>
+					) : (
+						<Typography variant='h4'>{label}</Typography>
+					)}
 					{secondaryText ? (
 						<List component='ul' disablePadding>
 							<ListItem>
@@ -100,7 +106,7 @@ export const MultiSelectLoadMore: React.FC<any> = (props) => {
 									{count}
 								</Typography>
 							</ListItem>
-							{secondaryText !== '' ? (
+							{secondaryText.trim() !== '' ? (
 								<ListItem>
 									<Typography variant='subtitle2'>
 										<LeaderIcon />
