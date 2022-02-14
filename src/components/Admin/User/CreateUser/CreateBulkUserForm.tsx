@@ -135,7 +135,7 @@ export const CreateBulkUserForm: React.FC<any> = (props) => {
 						</Box>
 					</Box>
 				)}
-				<Box className='note-text'  id='uploaded-file-details'>
+				<Box className='note-text' id='uploaded-file-details'>
 					<Typography variant='subtitle1'>
 						{t('RoleEditNote')}: {t('bulkUploadEmailNotify')}
 					</Typography>

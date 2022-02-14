@@ -39,8 +39,6 @@ export const AssignmentSelection: React.FC<any> = (props) => {
 		}
 	}, []);
 
-	
-
 	useEffect(() => {
 		if (krAttrDateError && krAttrDateError.type === 'assignment_error') {
 			setTimeout(() => {
