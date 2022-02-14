@@ -37,6 +37,12 @@ export const CreateBulkUserForm: React.FC<any> = (props) => {
 		} else {
 			setUploadFileData({ ...uploadFileData, filePath: file, fileName: file.name, fileUploaded: true });
 		}
+		setTimeout(() => {
+			const selectedEl = document.getElementById('uploaded-file-details');
+			if (selectedEl) {
+				selectedEl.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
+			}
+		}, 15);
 
 		setErrorLogMessage([]);
 	};
@@ -129,7 +135,7 @@ export const CreateBulkUserForm: React.FC<any> = (props) => {
 						</Box>
 					</Box>
 				)}
-				<Box className='note-text'>
+				<Box className='note-text'  id='uploaded-file-details'>
 					<Typography variant='subtitle1'>
 						{t('RoleEditNote')}: {t('bulkUploadEmailNotify')}
 					</Typography>
