@@ -986,7 +986,7 @@
 	"parentTeamShortText":"Sub-team has clear goals to contribute to the parents' OKRs",
 	"addMembersLabel":"Add Members",
 	"addMembersShortText":"You can add mutiple members to this team",
-	"cadencsNotificationLabel":"Cadence for Check-in Notification (max 30 Days)",
+	"cadencsNotificationLabel":"Cadence for Check-in Notification",
 	"cadencsNotificationPlaceholdar":"Cadence for Check-in Notification",
 	"cadencsNotificationShortText":"Users will be alerted for updates based on this cadence",
 	"teamNameLabel":"Team Name",
@@ -995,7 +995,7 @@
 	"manageMembers": "Manage Members",
 	"manageOrganizationLabel":"Manage Organization",
 	"editOrgDetailsLabel":"Edit Org. Details",
-	"gracePeriodLabel":"Grace Period to Update Progress (max 90 Days)",
+	"gracePeriodLabel":"Grace Period to Update Progress",
 	"gracePeriodPlaceholdar":"Grace Period",
 	"gracePeriodShortText":"User can update the progress of OKR after the OKR cycle ends",
 	"timeFrameLabel":"Duration of OKR Cycle",
@@ -1015,5 +1015,7 @@
 	"teamUpdatedSuccess": "Team updated successfully!",
 	"organisationUpdatedSuccess": "Organisation updated successfully!",
 	"teamDeleteSuccess": "Team deleted successfully!",
-	"selectTeamLeader": "select team leader"
+	"selectTeamLeader": "select team leader",
+	"max90Days":"(max 90 Days)",
+	"max30Days":"(max 30 Days)"
 }
