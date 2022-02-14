@@ -55,7 +55,9 @@ const OrganizationChart = (props) => {
 								<Typography>{getUserName({ fullName: nodeData.teamHeadName })}</Typography>
 							</div>
 						)}
-						<Typography variant='h4'>{nodeData?.teamHeadName?.trim() !== '' ? nodeData.teamHeadName : t('OrgLeader')}</Typography>
+						<Typography variant='h4'>
+							{nodeData?.teamHeadName?.trim() !== '' ? nodeData.teamHeadName : t('OrgLeader')}
+						</Typography>
 						<Typography variant='body2'>{'Leader'}</Typography>
 						<Typography className='org-people-count'>{nodeData.employeeCount}</Typography>
 					</CardContent>

@@ -91,9 +91,13 @@ export const MultiSelectLoadMore: React.FC<any> = (props) => {
 					)}
 				</Box>
 				<Box className='search-user-info'>
-					<Tooltip arrow title={label} aria-label='Team Name'>
-						<Typography variant='h4'>{label.substring(0, 35)}...</Typography>
-					</Tooltip>
+					{label.length > 25 ? (
+						<Tooltip arrow title={label} aria-label='Team Name'>
+							<Typography variant='h4'>{label.substring(0, 25)}...</Typography>
+						</Tooltip>
+					) : (
+						<Typography variant='h4'>{label}</Typography>
+					)}
 					{secondaryText ? (
 						<List component='ul' disablePadding>
 							<ListItem>
