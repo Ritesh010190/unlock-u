@@ -180,6 +180,8 @@ export const EditOrganization: React.FC<any> = (props) => {
 			setDate(parentOrganisation.cycleStartDate);
 			setAssignedUser(updateList);
 			setAssignedUsersCopy(JSON.parse(JSON.stringify(updateList)));
+		} else {
+			setShowLoader(true);
 		}
 	}, [parentOrganisation]);
 
