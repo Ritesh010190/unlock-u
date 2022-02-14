@@ -261,16 +261,20 @@
 		.react-select__control {
 			.react-select__value-container {
 				.react-select__multi-value {
+					background: #c6cbef;
 					.react-select__multi-value__label {
 						.search-user-result {
 							.MuiAvatar-root {
 								width: 34px;
 								height: 24px;
 								@include border-radius(12px);
+								background: #c6cbef;
+								color: #2c47d6;
 							}
 							.search-user-info {
 								.MuiTypography-h4 {
 									text-transform: uppercase;
+									color: #2c47d6;
 								}
 							}
 						}
