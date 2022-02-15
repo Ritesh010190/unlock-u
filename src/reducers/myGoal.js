@@ -242,7 +242,7 @@ export default function okrReducer(state = INITIAL_STATE, action) {
 				...state,
 				recentContributorStatus: 'success',
 				recentContibutorSuccess: true,
-				recentContributorResult: action.payload.entityList,
+				recentContributorResult: action.payload.entityList ? action.payload.entityList : [],
 			};
 		}
 		case actionTypes.FETCH_RECENT_CONTRIBUTION__FAILED: {
