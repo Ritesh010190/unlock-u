@@ -41,8 +41,8 @@ export const AddTeamForm: React.FC<any> = (props) => {
 	const [isMenuOpen, setIsMenuOpen] = React.useState(false);
 	const [modalOpenProps, setModalOpenProps] = useState({
 		open: false,
-		userData:{},
-		isPopupDisplayed: false
+		userData: {},
+		isPopupDisplayed: false,
 	});
 
 	function a11yProps(index: number) {
@@ -69,8 +69,8 @@ export const AddTeamForm: React.FC<any> = (props) => {
 		}
 		setModalOpenProps({
 			open: false,
-			userData:{},
-			isPopupDisplayed: true
+			userData: {},
+			isPopupDisplayed: true,
 		});
 	};
 
@@ -155,17 +155,17 @@ export const AddTeamForm: React.FC<any> = (props) => {
 											{...props}
 											leader={teamFormData.teamLeaderId}
 											onSelectedUser={(user: any, actionType: string) => {
-												if(
+												if (
 													isEditForm === true &&
 													actionType !== 'delete' &&
 													modalOpenProps.isPopupDisplayed === false &&
 													teamFormData.teamLeaderEmployeeId &&
 													teamFormData.teamLeaderEmployeeId !== user.employeeId
-												){
+												) {
 													setModalOpenProps({
 														open: true,
 														userData: user,
-														isPopupDisplayed:false,
+														isPopupDisplayed: false,
 													});
 												} else {
 													setTeamFieldData('teamLeaderId', user);

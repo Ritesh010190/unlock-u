@@ -58,12 +58,15 @@ export const QuickSearchPopover: React.FC<any> = (props) => {
 								</span>
 							}
 							onDelete={() => {
-								onSelectedUser({
-									firstName: '',
-									lastName: '',
-									employeeId: '',
-									imagePath: '',
-								}, 'delete');
+								onSelectedUser(
+									{
+										firstName: '',
+										lastName: '',
+										employeeId: '',
+										imagePath: '',
+									},
+									'delete'
+								);
 							}}
 						/>
 					</Box>
