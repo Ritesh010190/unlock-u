@@ -624,3 +624,13 @@ body.admin-body-class {
 		}
 	}
 }
+.days-short-text {
+	font-size: $fontSize5;
+	color: $primaryColor2Light5;
+	font-family: $adminFontFamily;
+	line-height: 12px;
+	display: inline-block;
+	margin-left: 5px;
+	vertical-align: middle;
+	margin-top: 4px;
+}
