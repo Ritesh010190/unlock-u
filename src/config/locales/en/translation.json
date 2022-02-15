@@ -1013,7 +1013,7 @@
 	"deleteOrgHeading" : "Deleting Team?",
 	"deleteOrgSubHeading" : "You cannot delete the team as there are active OKRs associated with this team. Delete the OKRs first before deleting the team.",
 	"teamUpdatedSuccess": "Team updated successfully!",
-	"organisationUpdatedSuccess": "Organisation updated successfully!",
+	"organisationUpdatedSuccess": "Organization updated successfully!",
 	"teamDeleteSuccess": "Team deleted successfully!",
 	"selectTeamLeader": "select team leader",
 	"max90Days":"(max 90 Days)",
