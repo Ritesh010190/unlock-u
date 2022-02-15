@@ -216,13 +216,13 @@
 				}
 			}
 			.react-select__multi-value__remove {
-				padding-left: 0.3125em;
+				margin-left: 0.3125em;
 				width: 24px;
 				height: 24px;
 				text-align: center;
 				justify-content: center;
 				cursor: pointer;
-				padding-right: 0.3125em;
+				//padding-right: 0.3125em;
 				&:hover {
 					background: none;
 					color: $otherColor11;
