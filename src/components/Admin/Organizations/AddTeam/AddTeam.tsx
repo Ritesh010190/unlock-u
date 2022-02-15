@@ -590,6 +590,7 @@ export const AddTeam: React.FC<any> = (props) => {
 							sortOrder={sortOrder}
 							customFilter={customFilter}
 							currentSort={currentSort}
+							noRecordMessage={t('addUserToTeamMsg')}
 						/>
 					</Box>
 				}

@@ -1017,5 +1017,7 @@
 	"teamDeleteSuccess": "Team deleted successfully!",
 	"selectTeamLeader": "select team leader",
 	"max90Days":"(max 90 Days)",
-	"max30Days":"(max 30 Days)"
+	"max30Days":"(max 30 Days)",
+	"addUserMsg":"You can add multiple members to this organization",
+	"addUserToTeamMsg":"You can add multiple members to this team"
 }

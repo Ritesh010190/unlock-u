@@ -19,6 +19,7 @@ const AddUserDrawer: React.FC<any> = (props) => {
 		onSelectEmployee,
 		customFilter,
 		handleAddUserNextClick,
+		noRecordMessage,
 	} = props;
 
 	const [loader, setLoader] = React.useState<boolean>(true);
@@ -143,7 +144,8 @@ const AddUserDrawer: React.FC<any> = (props) => {
 						</Box>
 					</Box>
 				) : (
-					<NoRecord />
+					<NoRecord 
+					noRecordMessage={noRecordMessage}/>
 				)}
 			</Box>
 		</React.Fragment>

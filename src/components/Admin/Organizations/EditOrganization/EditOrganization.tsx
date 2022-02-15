@@ -611,6 +611,7 @@ export const EditOrganization: React.FC<any> = (props) => {
 							sortOrder={sortOrder}
 							customFilter={customFilter}
 							currentSort={currentSort}
+							noRecordMessage={t('addUserMsg')}
 						/>
 					</Box>
 				}
