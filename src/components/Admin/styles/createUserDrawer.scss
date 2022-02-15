@@ -222,6 +222,7 @@
 				text-align: center;
 				justify-content: center;
 				cursor: pointer;
+				padding-right: 0.3125em;
 				&:hover {
 					background: none;
 					color: $otherColor11;
@@ -261,21 +262,21 @@
 		.react-select__control {
 			.react-select__value-container {
 				.react-select__multi-value {
-					background: #c6cbef;
+					//background: #c6cbef;
 					.react-select__multi-value__label {
 						.search-user-result {
 							.MuiAvatar-root {
 								width: 34px;
 								height: 24px;
 								@include border-radius(12px);
-								background: #c6cbef;
-								color: #2c47d6;
+								//background: #c6cbef;
+								//color: #2c47d6;
 							}
 							.search-user-info {
 								.MuiTypography-h4 {
 									text-transform: uppercase;
-									color: #2c47d6;
-									max-width:200px;
+									//color: #2c47d6;
+									max-width: 200px;
 								}
 							}
 						}
@@ -308,6 +309,24 @@
 				}
 			}
 			.react-select__value-container {
+				.react-select__multi-value {
+					background: #c6cbef;
+					.react-select__multi-value__label {
+						.search-user-result {
+							.MuiAvatar-root {
+								background: #c6cbef;
+								color: #2c47d6;
+							}
+							.search-user-info {
+								.MuiTypography-h4 {
+									text-transform: uppercase;
+									color: #2c47d6;
+									max-width: 200px;
+								}
+							}
+						}
+					}
+				}
 				.react-select__placeholder {
 					margin-left: 26px;
 				}

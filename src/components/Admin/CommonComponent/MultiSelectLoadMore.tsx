@@ -108,10 +108,24 @@ export const MultiSelectLoadMore: React.FC<any> = (props) => {
 					<Box className='search-user-info'>
 						{label.length > 25 ? (
 							<Tooltip arrow title={label} aria-label='Team Name'>
-								<Typography variant='h4'>{label.substring(0, 25)}...</Typography>
+								<Typography
+									variant='h4'
+									style={{
+										color: getRandomColor(colorCode),
+									}}
+								>
+									{label.substring(0, 25)}...
+								</Typography>
 							</Tooltip>
 						) : (
-							<Typography variant='h4'>{label}</Typography>
+							<Typography
+								variant='h4'
+								style={{
+									color: getRandomColor(colorCode),
+								}}
+							>
+								{label}
+							</Typography>
 						)}
 					</Box>
 				</Box>
@@ -222,23 +236,25 @@ export const MultiSelectLoadMore: React.FC<any> = (props) => {
 		multiValue: (styles: any, { data }: any) => {
 			return {
 				...styles,
-				borderRadius: '12px',
+				borderRadius: '24px',
 				color: getRandomColor(data.colorCode),
-				backgroundColor: getRandomBackgroundColor(data.backGroundColorCode),
+				backgroundColor: `${getRandomBackgroundColor(data.backGroundColorCode)} !important`,
 			};
 		},
 		multiValueLabel: (styles: any, { data }: any) => ({
 			...styles,
+			//	borderRadius: '24px 0px 0px 24px',
 			color: getRandomColor(data.colorCode),
-			backgroundColor: getRandomBackgroundColor(data.backGroundColorCode),
+			//backgroundColor: getRandomBackgroundColor(data.backGroundColorCode),
 		}),
 		multiValueRemove: (styles: any, { data }: any) => ({
 			...styles,
-			color: 'white',
-			backgroundColor: getRandomBackgroundColor(data.backGroundColorCode),
+			color: getRandomColor(data.colorCode),
+			//borderRadius: '0px 24px 24px 0px',
+			//backgroundColor: getRandomBackgroundColor(data.backGroundColorCode),
 			':hover': {
-				backgroundColor: getRandomBackgroundColor(data.backGroundColorCode),
-				color: 'white',
+				//	backgroundColor: getRandomBackgroundColor(data.backGroundColorCode),
+				color: `${getRandomColor(data.colorCode)} !important`,
 			},
 		}),
 	};
