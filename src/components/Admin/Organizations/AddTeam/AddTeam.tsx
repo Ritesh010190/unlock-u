@@ -29,6 +29,7 @@ export const AddTeam: React.FC<any> = (props) => {
 		imagePath: '',
 		teamName: '',
 		parentId: 0,
+		teamLeaderEmployeeId: 0,
 		teamLeaderId: {
 			firstName: '',
 			lastName: '',
@@ -74,6 +75,7 @@ export const AddTeam: React.FC<any> = (props) => {
 			setImage(teamDetails.logoImagePath);
 			setUploadedImage(teamDetails.logoImagePath);
 			if (teamDetails.teamHeadId) {
+				teamFormDetails.teamLeaderEmployeeId = teamDetails.teamHeadId;
 				teamFormDetails.teamLeaderId = {
 					fullName: teamDetails.teamHeadName,
 					imagePath: teamDetails.teamHeadImage,
@@ -458,7 +460,7 @@ export const AddTeam: React.FC<any> = (props) => {
 	 */
 	const handleDeleteUser = (event: React.ChangeEvent<HTMLInputElement>, index: number) => {
 		const assignedUserList = [...assignedUser];
-		if (teamDetails.teamId > 0) {
+		if (teamDetails && teamDetails.teamId > 0) {
 			if (assignedUserList[index].alreadyAssigned) {
 				assignedUserList[index].isRemoved = true;
 			} else {

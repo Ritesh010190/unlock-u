@@ -190,7 +190,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 		treeNodesData.forEach((treeNode: any) => {
 			treeNode.children.forEach((child: any) => {
 				if (selectedT.indexOf(child.id.toString()) !== -1 && child.isAlreadyAligned !== true) {
-				// if (selectedT.indexOf(child.id.toString()) !== -1) { // in case AlreadyAligned user not requred in list 
+					// if (selectedT.indexOf(child.id.toString()) !== -1) { // in case AlreadyAligned user not requred in list
 					selectedTeamsData.push(child);
 				}
 			});
@@ -287,7 +287,6 @@ export const TeamsKr: React.FC<any> = (props) => {
 						/>
 					) : currentScreen === 1 ? (
 						<ContributorList
-
 							{...props}
 							handleBack={handleBack}
 							handleNext={handleNext}
