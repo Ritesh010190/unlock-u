@@ -88,6 +88,8 @@ export const AddTeam: React.FC<any> = (props) => {
 						imagePath: teamDetails.parent.logoImagePath,
 						secondaryText: teamDetails.parent.teamHeadName,
 						count: teamDetails.parent.employeeCount,
+						colorCode: teamDetails.parent.colorcode,
+						backGroundColorCode: teamDetails.parent.backGroundColorCode,
 					},
 				];
 			}

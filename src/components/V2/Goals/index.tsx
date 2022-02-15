@@ -316,7 +316,7 @@ export const Goals: React.FC<any> = (props) => {
 			: JSON.parse(getLocalStorageItem('recentContributorData') || '{}');
 		if ((recentContibutorSuccess === true || getLocalStorageItem('recentCalled') === 'true') && recentData) {
 			let recentContributorList: any = {};
-			recentData.forEach((element: any) => {
+			recentData?.forEach((element: any) => {
 				recentContributorList[element.goalKeyId] = element;
 			});
 			let goalData = goalListUpdated !== null ? goalListUpdated : myGoalList;
