@@ -13,6 +13,7 @@ import '../../styles/textInlineEdit.scss';
 import { QuickSearchPopover } from '../../CommonComponent/QuickSearchPopover';
 import { getUserName } from '../../../../config/utils';
 import AvatarEditor from 'react-avatar-editor';
+import { DialogComponent } from '../../CommonComponent/DialogComponent';
 
 export const AddTeamForm: React.FC<any> = (props) => {
 	const {
@@ -38,6 +39,11 @@ export const AddTeamForm: React.FC<any> = (props) => {
 	const { t } = useTranslation();
 	const [inlineEdit, setInlineEdit] = React.useState(false);
 	const [isMenuOpen, setIsMenuOpen] = React.useState(false);
+	const [modalOpenProps, setModalOpenProps] = useState({
+		open: false,
+		userData: {},
+		isPopupDisplayed: false,
+	});
 
 	function a11yProps(index: number) {
 		return {
@@ -54,6 +60,18 @@ export const AddTeamForm: React.FC<any> = (props) => {
 		setTeamFormData({ ...teamFormData, [field]: value });
 		setFormError({ ...formError, [field]: '' });
 		setFormEdited(true);
+	};
+
+	const handleCloseAlertModal = (e: React.ChangeEvent<HTMLInputElement>, type: number) => {
+		e.preventDefault();
+		if (type === 1) {
+			setTeamFieldData('teamLeaderId', modalOpenProps.userData);
+		}
+		setModalOpenProps({
+			open: false,
+			userData: {},
+			isPopupDisplayed: true,
+		});
 	};
 
 	return (
@@ -136,8 +154,22 @@ export const AddTeamForm: React.FC<any> = (props) => {
 										<QuickSearchPopover
 											{...props}
 											leader={teamFormData.teamLeaderId}
-											onSelectedUser={(user: any) => {
-												setTeamFieldData('teamLeaderId', user);
+											onSelectedUser={(user: any, actionType: string) => {
+												if (
+													isEditForm === true &&
+													actionType !== 'delete' &&
+													modalOpenProps.isPopupDisplayed === false &&
+													teamFormData.teamLeaderEmployeeId &&
+													teamFormData.teamLeaderEmployeeId !== user.employeeId
+												) {
+													setModalOpenProps({
+														open: true,
+														userData: user,
+														isPopupDisplayed: false,
+													});
+												} else {
+													setTeamFieldData('teamLeaderId', user);
+												}
 											}}
 											error={formError.teamLeaderId}
 										/>
@@ -232,6 +264,16 @@ export const AddTeamForm: React.FC<any> = (props) => {
 					)}
 				</form>
 			</Box>
+			{modalOpenProps.open && (
+				<DialogComponent
+					module='information'
+					message={t('changeOrgLeader', {
+						teamName: teamFormData.teamName,
+					})}
+					handleCloseModal={handleCloseAlertModal}
+					modalOpen={modalOpenProps.open}
+				/>
+			)}
 		</Fragment>
 	);
 };

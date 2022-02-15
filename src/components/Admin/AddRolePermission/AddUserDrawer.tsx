@@ -144,8 +144,7 @@ const AddUserDrawer: React.FC<any> = (props) => {
 						</Box>
 					</Box>
 				) : (
-					<NoRecord 
-					noRecordMessage={noRecordMessage}/>
+					<NoRecord noRecordMessage={noRecordMessage} />
 				)}
 			</Box>
 		</React.Fragment>
