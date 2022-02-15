@@ -292,8 +292,8 @@
 							width: 36px;
 							height: 30px;
 							@include border-radius(168px);
-							background: #c6cbef;
-							color: #2c47d6;
+							//background: #c6cbef;
+							//color: #2c47d6;
 						}
 					}
 				}
@@ -347,6 +347,18 @@
 				.react-select__multi-value + .react-select__input-container {
 					background: none;
 					padding-left: 0;
+				}
+			}
+		}
+		.react-select__menu {
+			.react-select__menu-list {
+				.react-select__option {
+					.search-user-result {
+						.MuiAvatar-root {
+							background: #c6cbef;
+							color: #2c47d6;
+						}
+					}
 				}
 			}
 		}
