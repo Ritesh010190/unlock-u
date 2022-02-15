@@ -297,15 +297,11 @@ export const EditOrganization: React.FC<any> = (props) => {
 	const handleAddUserDrawerClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
 		if (type === 'save') {
 			setAssignedUser([...assignedUser, ...selectedUserList]);
-			setAssignedUsersCopy(assignedUser);
+			setAssignedUsersCopy([...assignedUser, ...selectedUserList]);
 			setOpenUserDrawer(!openUserDrawer);
 			setFormEdited(true);
 			setUserFormEdited(false);
 			if (selectedUserList.length) {
-				// if (isEditRole) {
-				// 	showApiMsgs(t('roleApplied', { roleName: roleData.roleName }), 'success');
-				// } else {
-				// }
 				showApiMsgs(t('wellDoneMsg', { numberOfUser: selectedUserList.length }), 'success');
 			}
 		} else if (type === 'close') {
@@ -615,6 +611,7 @@ export const EditOrganization: React.FC<any> = (props) => {
 							sortOrder={sortOrder}
 							customFilter={customFilter}
 							currentSort={currentSort}
+							noRecordMessage={t('addUserMsg')}
 						/>
 					</Box>
 				}
