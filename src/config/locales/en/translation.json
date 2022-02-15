@@ -1011,7 +1011,7 @@
 	"parentTeamTooltipText":"Parent Team cannot be changed.",
 	"deleteNestedOrganisation": "You cannot delete this team as there are child teams under this team. First delete the child teams before deleting this team.",
 	"deleteOrgHeading" : "Deleting Team?",
-	"deleteOrgSubHeading" : "You cannot delete the team as there are active OKRs associated with this team. Delete the OKRs first before deleting the team.",
+	"deleteOrgSubHeading" : "The members from the impacted team will be moved to the immediate parent team.",
 	"teamUpdatedSuccess": "Team updated successfully!",
 	"organisationUpdatedSuccess": "Organization updated successfully!",
 	"teamDeleteSuccess": "Team deleted successfully!",
