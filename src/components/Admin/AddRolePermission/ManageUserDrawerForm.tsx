@@ -54,7 +54,7 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 				</Box>
 				{assignedUser.length > 0 ? (
 					<Box
-						className={props.view !== 'editOrganisation' ? 'users-listing users-listing-three-col' : 'users-listing'}
+						className={props.view !== 'editOrganisation' && props.view !== 'editTeam'? 'users-listing users-listing-three-col' : 'users-listing'}
 					>
 						<Box className='userCount'>
 							<Typography variant='subtitle2'>{`(${assignedUser.length} ${t('membersLabel')})`}</Typography>
