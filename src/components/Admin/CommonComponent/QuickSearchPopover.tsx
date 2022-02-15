@@ -63,7 +63,7 @@ export const QuickSearchPopover: React.FC<any> = (props) => {
 									lastName: '',
 									employeeId: '',
 									imagePath: '',
-								});
+								}, 'delete');
 							}}
 						/>
 					</Box>
@@ -85,7 +85,7 @@ export const QuickSearchPopover: React.FC<any> = (props) => {
 									module={'myGoal'}
 									{...props}
 									onSelectedUser={(user: any) => {
-										onSelectedUser(user[0]);
+										onSelectedUser(user[0], 'update');
 										setAddUserOpen(false);
 									}}
 									addUserInRole={true}
