@@ -458,7 +458,7 @@ export const AddTeam: React.FC<any> = (props) => {
 	 */
 	const handleDeleteUser = (event: React.ChangeEvent<HTMLInputElement>, index: number) => {
 		const assignedUserList = [...assignedUser];
-		if (teamDetails.teamId > 0) {
+		if (teamDetails && teamDetails.teamId > 0) {
 			if (assignedUserList[index].alreadyAssigned) {
 				assignedUserList[index].isRemoved = true;
 			} else {
