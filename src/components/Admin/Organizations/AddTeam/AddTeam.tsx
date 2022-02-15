@@ -338,14 +338,10 @@ export const AddTeam: React.FC<any> = (props) => {
 		if (type === 'save') {
 			setFormEdited(true);
 			setAssignedUser([...assignedUser, ...selectedUserList]);
-			setAssignedUsersCopy(assignedUser);
+			setAssignedUsersCopy([...assignedUser, ...selectedUserList]);
 			setOpenUserDrawer(!openUserDrawer);
 			setUserFormEdited(true);
 			if (selectedUserList.length) {
-				// if (isEditRole) {
-				// 	showApiMsgs(t('roleApplied', { roleName: roleData.roleName }), 'success');
-				// } else {
-				// }
 				showApiMsgs(t('wellDoneMsg', { numberOfUser: selectedUserList.length }), 'success');
 			}
 		} else if (type === 'close') {
@@ -594,6 +590,7 @@ export const AddTeam: React.FC<any> = (props) => {
 							sortOrder={sortOrder}
 							customFilter={customFilter}
 							currentSort={currentSort}
+							noRecordMessage={t('addUserToTeamMsg')}
 						/>
 					</Box>
 				}
