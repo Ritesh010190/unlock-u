@@ -88,28 +88,34 @@ export const MultiSelectLoadMore: React.FC<any> = (props) => {
 
 	const formatOptionLabel = (props: any, context: any) => {
 		const { value, label, imagePath, secondaryText, count, colorCode, backGroundColorCode } = props;
-		if(context && context.context === 'value') {
-			return <Box className='search-user-result' id={`${'option-' + value}`}>
-				<Box className='search-user-img'>
-					{imagePath ? (
-						<Avatar src={imagePath} />
-					) : (
-						<Avatar style={{
-							backgroundColor: getRandomBackgroundColor(backGroundColorCode),
-							color: getRandomColor(colorCode),
-						}}>{getUserName({ fullName: label, firstName: '', lastName: '' })}</Avatar>
-					)}
+		if (context && context.context === 'value') {
+			return (
+				<Box className='search-user-result' id={`${'option-' + value}`}>
+					<Box className='search-user-img'>
+						{imagePath ? (
+							<Avatar src={imagePath} />
+						) : (
+							<Avatar
+								style={{
+									backgroundColor: getRandomBackgroundColor(backGroundColorCode),
+									color: getRandomColor(colorCode),
+								}}
+							>
+								{getUserName({ fullName: label, firstName: '', lastName: '' })}
+							</Avatar>
+						)}
+					</Box>
+					<Box className='search-user-info'>
+						{label.length > 25 ? (
+							<Tooltip arrow title={label} aria-label='Team Name'>
+								<Typography variant='h4'>{label.substring(0, 25)}...</Typography>
+							</Tooltip>
+						) : (
+							<Typography variant='h4'>{label}</Typography>
+						)}
+					</Box>
 				</Box>
-				<Box className='search-user-info'>
-					{label.length > 25 ? (
-						<Tooltip arrow title={label} aria-label='Team Name'>
-							<Typography variant='h4'>{label.substring(0, 25)}...</Typography>
-						</Tooltip>
-					) : (
-						<Typography variant='h4'>{label}</Typography>
-					)}
-				</Box>
-			</Box>
+			);
 		}
 		return (
 			<Box className='search-user-result' id={`${'option-' + value}`}>
@@ -117,10 +123,14 @@ export const MultiSelectLoadMore: React.FC<any> = (props) => {
 					{imagePath ? (
 						<Avatar src={imagePath} />
 					) : (
-						<Avatar style={{
-							backgroundColor: getRandomBackgroundColor(backGroundColorCode),
-							color: getRandomColor(colorCode),
-						}}>{getUserName({ fullName: label, firstName: '', lastName: '' })}</Avatar>
+						<Avatar
+							style={{
+								backgroundColor: getRandomBackgroundColor(backGroundColorCode),
+								color: getRandomColor(colorCode),
+							}}
+						>
+							{getUserName({ fullName: label, firstName: '', lastName: '' })}
+						</Avatar>
 					)}
 				</Box>
 				<Box className='search-user-info'>
@@ -209,33 +219,33 @@ export const MultiSelectLoadMore: React.FC<any> = (props) => {
 		);
 	};
 	const colourStyles: StylesConfig<any, true> = {
-	  multiValue: (styles: any, { data }: any) => {
-		return {
-		  ...styles,
-		  borderRadius:'12px',
-		  color: getRandomColor(data.colorCode),
-		  backgroundColor: getRandomBackgroundColor(data.backGroundColorCode)
-		};
-	  },
-	  multiValueLabel: (styles: any, { data }: any) => ({
-		...styles,
-		color: getRandomColor(data.colorCode),
-		backgroundColor: getRandomBackgroundColor(data.backGroundColorCode)
-	  }),
-	  multiValueRemove: (styles: any, { data }: any) => ({
-		...styles,
-		color: "white",
-		backgroundColor: getRandomBackgroundColor(data.backGroundColorCode),
-		":hover": {
+		multiValue: (styles: any, { data }: any) => {
+			return {
+				...styles,
+				borderRadius: '12px',
+				color: getRandomColor(data.colorCode),
+				backgroundColor: getRandomBackgroundColor(data.backGroundColorCode),
+			};
+		},
+		multiValueLabel: (styles: any, { data }: any) => ({
+			...styles,
+			color: getRandomColor(data.colorCode),
 			backgroundColor: getRandomBackgroundColor(data.backGroundColorCode),
-			color: "white"
-		  }
-	  })
+		}),
+		multiValueRemove: (styles: any, { data }: any) => ({
+			...styles,
+			color: 'white',
+			backgroundColor: getRandomBackgroundColor(data.backGroundColorCode),
+			':hover': {
+				backgroundColor: getRandomBackgroundColor(data.backGroundColorCode),
+				color: 'white',
+			},
+		}),
 	};
 	return (
 		<Box className={`width-100 `}>
 			<Select
-    			styles={colourStyles}
+				styles={colourStyles}
 				key={key}
 				id={id || ''}
 				isMulti={isMulti}
