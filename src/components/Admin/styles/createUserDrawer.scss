@@ -307,6 +307,11 @@
 				.react-select__dropdown-indicator {
 					@include transform(rotate(180deg));
 				}
+				.react-select__value-container {
+					.react-select__input-container {
+						background: url(../images/search-icon-blue.svg) no-repeat 0 center;
+					}
+				}
 			}
 			.react-select__value-container {
 				.react-select__multi-value {

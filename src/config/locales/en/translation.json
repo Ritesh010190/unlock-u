@@ -983,7 +983,7 @@
 	"teamDetailsLabel":"Team Details",
 	"editTitleLabel":"Edit Title",
 	"parentTeamLabel":"Parent Team",
-	"parentTeamShortText":"Sub-team has clear goals to contribute to the parents' OKRs",
+	"parentTeamShortText":"Sub-team has clear goals to contribute to the parent's OKRs",
 	"addMembersLabel":"Add Members",
 	"addMembersShortText":"You can add mutiple members to this team",
 	"cadencsNotificationLabel":"Cadence for Check-in Notification",
