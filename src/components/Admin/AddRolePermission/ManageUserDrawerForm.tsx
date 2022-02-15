@@ -131,36 +131,35 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 														) : (
 															<Typography variant='h4'>{item?.emailId}</Typography>
 														)}
-														{
-															(props.view === 'editTeam' && checkPermission(getPermissionResult?.employeePermissions, editExistingRole)) && (
+														{props.view === 'editTeam' &&
+															checkPermission(getPermissionResult?.employeePermissions, editExistingRole) && (
 																<OKRButton
-																			handleClick={(e) => handleDeleteUser(e, index)}
-																			icon={<CrossIcon />}
-																			disabled={roleData?.roleId === USER_ROLE_ID}
-																			className={'btn-cross'}
-																		/>
-															)
-														}
+																	handleClick={(e) => handleDeleteUser(e, index)}
+																	icon={<CrossIcon />}
+																	disabled={roleData?.roleId === USER_ROLE_ID}
+																	className={'btn-cross'}
+																/>
+															)}
 													</ListItem>
-													{(props.view !== 'editOrganisation' &&  props.view !== 'editTeam') && (
+													{props.view !== 'editOrganisation' && props.view !== 'editTeam' && (
 														<>
 															<ListItem className='user-col3'>
-																	<Box className='chip-group'>
-																		<Chip
-																			className={item.isIndividualPermission ? 'chip chip-star' : 'chip'}
-																			label={
-																				<>
-																					{roleData?.roleName}{' '}
-																					{item.isIndividualPermission && (
-																						<sup>
-																							<StarIcon />
-																						</sup>
-																					)}
-																				</>
-																			}
-																			component='h2'
-																		/>
-																	</Box>
+																<Box className='chip-group'>
+																	<Chip
+																		className={item.isIndividualPermission ? 'chip chip-star' : 'chip'}
+																		label={
+																			<>
+																				{roleData?.roleName}{' '}
+																				{item.isIndividualPermission && (
+																					<sup>
+																						<StarIcon />
+																					</sup>
+																				)}
+																			</>
+																		}
+																		component='h2'
+																	/>
+																</Box>
 															</ListItem>
 															<ListItem className='user-col4'>
 																{checkPermission(getPermissionResult?.employeePermissions, editExistingRole) ? (
