@@ -546,6 +546,15 @@ export const EditOrganization: React.FC<any> = (props) => {
 		setOrganisationDetails(organisation);
 	};
 
+	/**
+	 * Handle sorting for users in manage user listing
+	 */
+	const handleSortManageUsers = () => {
+		let sortManageUserByFirstName = _.orderBy(assignedUser, [(user: any) => user.firstName.toLowerCase()], sortOrder);
+		setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
+		setAssignedUser(sortManageUserByFirstName);
+	};
+
 	return (
 		<Fragment>
 			<MainDrawer
@@ -578,6 +587,8 @@ export const EditOrganization: React.FC<any> = (props) => {
 							uploadedImage={uploadedImage}
 							handleOrganisationFieldsBlur={handleOrganisationFieldsBlur}
 							handleOrgNameChange={handleOrgNameChange}
+							handleSortManageUsers={handleSortManageUsers}
+							sortOrder={sortOrder}
 						/>
 					</Box>
 				}
