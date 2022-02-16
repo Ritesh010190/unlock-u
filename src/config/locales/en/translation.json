@@ -158,7 +158,7 @@
 	"fileType4BulkUpload": "File type should be .xlsx or .csv",
 	"fileUploaded": "File upload successful",
 	"bulkUserUpload": "You are about to add Users. Clicking on yes will add a user to the system",
-	"bulkUploadEmailNotify": "All newly created users will be notified by email",
+	"bulkUploadEmailNotify": "All newly created users will be notified by email.",
 	"editUserSuccess": "User updated successfully!",
 	"createUserSuccess": "User created successfully!",
 	"changeRoleSuccess": "User role(s) updated successfully!",
@@ -1019,5 +1019,6 @@
 	"max90Days":"(max 90 Days)",
 	"max30Days":"(max 30 Days)",
 	"addUserMsg":"You can add multiple members to this organization",
-	"addUserToTeamMsg":"You can add multiple members to this team"
+	"addUserToTeamMsg":"You can add multiple members to this team",
+	"bulkUploadNotificationText":"Upload the file with not more than 150 records."
 }
