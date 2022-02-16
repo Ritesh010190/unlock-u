@@ -215,8 +215,8 @@ export const EditOrganization: React.FC<any> = (props) => {
 					}
 				}
 				let usersList = [];
-				if (assignedUser.length) {
-					usersList = assignedUser.map((item: any) => {
+				if (assignedUsersCopy.length) {
+					usersList = assignedUsersCopy.map((item: any) => {
 						return { employeeId: item.employeeId, isActive: item.isRemoved ? false : true };
 					});
 				}
