@@ -111,11 +111,17 @@
 		}
 		ul {
 			padding: 0;
+			margin-left: 13px;
+
 			li {
 				margin: 0;
 				padding-top: 0;
 				padding-bottom: 0;
 				position: relative;
+				display: list-item;
+				list-style-type: disc;
+				padding-left: 0;
+				color: $secondaryColor1;
 			}
 		}
 	}
