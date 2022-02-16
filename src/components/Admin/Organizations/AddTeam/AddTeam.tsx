@@ -252,6 +252,8 @@ export const AddTeam: React.FC<any> = (props) => {
 		return isValid;
 	};
 	const createTeam = async (event: any) => {
+		setSearchEmployeeText('');
+		setAssignedUser(assignedUsersCopy);
 		if (validateForm()) {
 			let teamImagePath = await uploadLogoHandler();
 			let createPayload: any = {};
@@ -263,8 +265,8 @@ export const AddTeam: React.FC<any> = (props) => {
 				createPayload.parentId = teamFormData.parentId[0].value;
 			}
 			createPayload.assignedUsers = [];
-			if (assignedUser && assignedUser.length > 0) {
-				createPayload.assignedUsers = assignedUser.map((user: any) => {
+			if (assignedUsersCopy && assignedUsersCopy.length > 0) {
+				createPayload.assignedUsers = assignedUsersCopy.map((user: any) => {
 					return {
 						employeeId: user.employeeId,
 						isActive: user.isRemoved ? false : true,
