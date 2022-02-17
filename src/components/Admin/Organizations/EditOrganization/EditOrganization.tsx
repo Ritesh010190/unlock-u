@@ -180,6 +180,8 @@ export const EditOrganization: React.FC<any> = (props) => {
 			setDate(parentOrganisation.cycleStartDate);
 			setAssignedUser(updateList);
 			setAssignedUsersCopy(JSON.parse(JSON.stringify(updateList)));
+		} else {
+			setShowLoader(true);
 		}
 	}, [parentOrganisation]);
 
@@ -213,8 +215,8 @@ export const EditOrganization: React.FC<any> = (props) => {
 					}
 				}
 				let usersList = [];
-				if (assignedUser.length) {
-					usersList = assignedUser.map((item: any) => {
+				if (assignedUsersCopy.length) {
+					usersList = assignedUsersCopy.map((item: any) => {
 						return { employeeId: item.employeeId, isActive: item.isRemoved ? false : true };
 					});
 				}
@@ -234,9 +236,8 @@ export const EditOrganization: React.FC<any> = (props) => {
 				const response = await props.updateParentOrganisation(orgData);
 				if (response && response.data.status === 200) {
 					setShowLoader(false);
-					showApiMsgs(t('orgUpdatedSuccess'), 'success');
+					showApiMsgs(t('organisationUpdatedSuccess'), 'success');
 					props.handleOrgUpdate();
-					props.resetParentOrganisation();
 					handleClose();
 				} else {
 					const responseAPI = response.data.messageList;
@@ -296,15 +297,11 @@ export const EditOrganization: React.FC<any> = (props) => {
 	const handleAddUserDrawerClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
 		if (type === 'save') {
 			setAssignedUser([...assignedUser, ...selectedUserList]);
-			setAssignedUsersCopy(assignedUser);
+			setAssignedUsersCopy([...assignedUser, ...selectedUserList]);
 			setOpenUserDrawer(!openUserDrawer);
 			setFormEdited(true);
 			setUserFormEdited(false);
 			if (selectedUserList.length) {
-				// if (isEditRole) {
-				// 	showApiMsgs(t('roleApplied', { roleName: roleData.roleName }), 'success');
-				// } else {
-				// }
 				showApiMsgs(t('wellDoneMsg', { numberOfUser: selectedUserList.length }), 'success');
 			}
 		} else if (type === 'close') {
@@ -457,6 +454,12 @@ export const EditOrganization: React.FC<any> = (props) => {
 		let isValidForm = true;
 		if (organisationDetails.teamName === '') {
 			isValidForm = false;
+		} else if (organisationDetails.teamName !== '' && organisationDetails.teamHeadId === 0) {
+			setErrors({
+				errors,
+				leader: t('selectTeamLeader'),
+			});
+			isValidForm = false;
 		}
 		return isValidForm;
 	};
@@ -469,15 +472,15 @@ export const EditOrganization: React.FC<any> = (props) => {
 		setFormEdited(true);
 	};
 
-	const handleOrganisationFieldsBlur = (e:any) => {
+	const handleOrganisationFieldsBlur = (e: any) => {
 		const { name, value } = e.target;
 		let organisation = { ...organisationDetails };
-		if(!value){
+		if (!value) {
 			organisation[name] = 0;
 		}
 		setOrganisationDetails(organisation);
 		setFormEdited(true);
-	}
+	};
 
 	const onCycleSelect = (value: any) => {
 		setSelectedCycle(value);
@@ -539,6 +542,15 @@ export const EditOrganization: React.FC<any> = (props) => {
 		setOrganisationDetails(organisation);
 	};
 
+	/**
+	 * Handle sorting for users in manage user listing
+	 */
+	const handleSortManageUsers = () => {
+		let sortManageUserByFirstName = _.orderBy(assignedUser, [(user: any) => user.firstName.toLowerCase()], sortOrder);
+		setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
+		setAssignedUser(sortManageUserByFirstName);
+	};
+
 	return (
 		<Fragment>
 			<MainDrawer
@@ -571,6 +583,8 @@ export const EditOrganization: React.FC<any> = (props) => {
 							uploadedImage={uploadedImage}
 							handleOrganisationFieldsBlur={handleOrganisationFieldsBlur}
 							handleOrgNameChange={handleOrgNameChange}
+							handleSortManageUsers={handleSortManageUsers}
+							sortOrder={sortOrder}
 						/>
 					</Box>
 				}
@@ -597,6 +611,7 @@ export const EditOrganization: React.FC<any> = (props) => {
 							sortOrder={sortOrder}
 							customFilter={customFilter}
 							currentSort={currentSort}
+							noRecordMessage={t('addUserMsg')}
 						/>
 					</Box>
 				}

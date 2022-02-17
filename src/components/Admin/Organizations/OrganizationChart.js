@@ -31,9 +31,18 @@ const OrganizationChart = (props) => {
 								nodeData.logoImagePath ? (
 									<Avatar alt={nodeData.teamName} className='' src={nodeData.logoImagePath} />
 								) : (
-									<div className='no-org-image'>
-										<OrganizationIcon />
-									</div>
+									<Avatar alt={nodeData.teamName} className=''>
+										{
+											getUserName({
+												firstName: '',
+												lastName: '',
+												fullName: nodeData.teamName || '',
+											})
+										}
+									</Avatar>
+									// <div className='no-org-image'>
+									// 	<OrganizationIcon />
+									// </div>
 								)
 							}
 							title={
@@ -55,7 +64,9 @@ const OrganizationChart = (props) => {
 								<Typography>{getUserName({ fullName: nodeData.teamHeadName })}</Typography>
 							</div>
 						)}
-						<Typography variant='h4'>{nodeData.teamHeadName ? nodeData.teamHeadName : t('OrgLeader')}</Typography>
+						<Typography variant='h4'>
+							{nodeData?.teamHeadName?.trim() !== '' ? nodeData.teamHeadName : t('OrgLeader')}
+						</Typography>
 						<Typography variant='body2'>{'Leader'}</Typography>
 						<Typography className='org-people-count'>{nodeData.employeeCount}</Typography>
 					</CardContent>

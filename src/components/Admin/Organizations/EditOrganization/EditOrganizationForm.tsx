@@ -46,7 +46,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 			'aria-controls': `admin-tabpanel-${index}`,
 		};
 	}
-	const handleDelete = () => {};
+	const handleDelete = () => { };
 	const handleClick = () => {
 		setInlineEdit(true);
 	};
@@ -66,13 +66,11 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 			>
 				<Tab label={t('editOrgDetailsLabel')} value={0} {...a11yProps(0)} />
 				{/* {assignedUser.length > -1 && <Tab label={`${t('manageMembers')}`} value={1} {...a11yProps(1)} />} */}
-				{(assignedUser?.length > 0 ||
-					(parentOrganisation?.employeeCount && parentOrganisation?.employeeCount > 0)) && (
+				{(assignedUser?.length > 0 || (parentOrganisation?.employeeCount && parentOrganisation?.employeeCount > 0)) && (
 					<Tab
 						label={`${t('manageMembers')} 
-							${parentOrganisation?.employeeCount > 0 ? '(' : ''}${
-							parentOrganisation?.employeeCount > 0 ? parentOrganisation?.employeeCount : ''
-						}${parentOrganisation?.employeeCount > 0 ? ')' : ''}`}
+							${parentOrganisation?.employeeCount > 0 ? '(' : ''}${parentOrganisation?.employeeCount > 0 ? parentOrganisation?.employeeCount : ''
+							}${parentOrganisation?.employeeCount > 0 ? ')' : ''}`}
 						value={1}
 						{...a11yProps(1)}
 					/>
@@ -86,18 +84,20 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 							<Box className='drawer-input-field'>
 								<Box className='user-team-detail'>
 									<div className='team-logo-wrapper' id='team-avatar' onClick={() => showImageEditor(true)}>
-										{organisationDetails.logoImagePath ? (
+										{organisationDetails.teamName && organisationDetails.logoImagePath ? (
 											<Avatar
 												id='team-logo'
 												className='team-logo'
 												key={`user-icon-${organisationDetails.teamId}`}
 												src={organisationDetails.logoImagePath}
 											>
-												{getUserName({
-													firstName: '',
-													lastName: '',
-													fullName: organisationDetails.teamName,
-												})}
+												{organisationDetails.teamName ?
+													getUserName({
+														firstName: '',
+														lastName: '',
+														fullName: organisationDetails.teamName,
+													}) : ''
+												}
 											</Avatar>
 										) : (
 											<>
@@ -105,11 +105,17 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 													<img
 														className='org-logo'
 														src={props.uploadedImage ? props.uploadedImage : ''}
-														// alt={orgData.logoName ? orgData.logoName : ''}
+													// alt={orgData.logoName ? orgData.logoName : ''}
 													/>
 												) : (
 													<Avatar id='team-logo' className='team-logo no-org-image' key={`user-icon-`} src={''}>
-														<NoOrgImgIcon />
+														{organisationDetails.teamName ?
+															getUserName({
+																firstName: '',
+																lastName: '',
+																fullName: organisationDetails.teamName,
+															}) : <NoOrgImgIcon />
+														}
 													</Avatar>
 												)}
 											</>
@@ -143,7 +149,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 													{...props}
 													inlineEdit={inlineEdit}
 													setInlineEdit={setInlineEdit}
-													errorText={t('teamFieldValidationText')}
+													errorText={t('organisationFieldValidationText')}
 													parentName={organisationDetails.teamName}
 													updateValue={(value: any) => {
 														props.handleOrgNameChange(value);
@@ -187,11 +193,11 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 													{errors.organisationHead}
 												</Typography>
 											)}
-											{errors.teamHeadName && (
+											{errors.leader && (
 												<Typography className='search-error'>
 													{' '}
 													<ErrorIcon />
-													{errors.teamHeadName}
+													{errors.leader}
 												</Typography>
 											)}
 										</Box>
@@ -226,7 +232,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 												//showNoOptions={emptyRecords.roleId === true}
 												fetchAsyncData={false}
 												isSingleSelection={false}
-												performSearch={() => {}}
+												performSearch={() => { }}
 												closeMenuOnSelect={true}
 												labelTemplate={'onlyLabel'}
 												isMulti={false}
@@ -259,7 +265,16 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 												}}
 												type='number'
 												InputProps={{
-													endAdornment: <InputAdornment position='end'>{t('daysLabel')}</InputAdornment>,
+													endAdornment: (
+														<InputAdornment position='end'>
+															{
+																<>
+																	{t('daysLabel')}
+																	<span className='days-short-text'>{t('max90Days')}</span>
+																</>
+															}
+														</InputAdornment>
+													),
 												}}
 												onChange={(e) => {
 													let value = parseInt(e.target.value) || 0;
@@ -294,7 +309,14 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 												}}
 												type='number'
 												InputProps={{
-													endAdornment: <InputAdornment position='end'>{t('daysLabel')}</InputAdornment>,
+													endAdornment: (
+														<InputAdornment position='end'>
+															<>
+																{t('daysLabel')}
+																<span className='days-short-text'>{t('max30Days')}</span>
+															</>
+														</InputAdornment>
+													),
 												}}
 												onChange={(e) => {
 													let value = parseInt(e.target.value) || 0;

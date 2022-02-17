@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { ErrorIcon } from '../svg/formElementIcons';
 
 export const TextInlineEdit: React.FC<any> = (props) => {
-	const { inlineEdit, setInlineEdit, errorText, parentName, updateValue } = props;
+	const { inlineEdit, setInlineEdit, errorText, parentName, updateValue, error } = props;
 	const [textValue, setTextValue] = useState<String>('');
 	const [saveClicked, setSaveClicked] = React.useState(false);
 	const inputRef = React.useRef<any>();
@@ -34,11 +34,22 @@ export const TextInlineEdit: React.FC<any> = (props) => {
 		setInlineEdit(true);
 	};
 
+	const handleChange = (e: any) => {
+		e.preventDefault();
+		const { target } = e;
+		if (target.value.trim().length > 64) {
+			return false;
+		} else {
+			setTextValue(target.value);
+			setSaveClicked(true);
+		}
+	};
+
 	return (
 		<>
 			<Box className='title-inline-field'>
 				{!inlineEdit ? (
-					<Box className='title-field' id='title-field'>
+					<Box className='title-field title-field-datails' id='title-field'>
 						<Typography variant='h4'>
 							{parentName ? parentName : 'Please enter Parent Name'}
 							<OKRButton
@@ -49,6 +60,12 @@ export const TextInlineEdit: React.FC<any> = (props) => {
 								tooltipPlacement={'top'}
 							/>
 						</Typography>
+						{error && (
+							<Typography className='search-error team-name-error'>
+								<ErrorIcon />
+								{error}
+							</Typography>
+						)}
 					</Box>
 				) : (
 					<ClickAwayListener onClickAway={(e) => handleClickAway()}>
@@ -58,19 +75,23 @@ export const TextInlineEdit: React.FC<any> = (props) => {
 								value={textValue}
 								autoFocus
 								fullWidth
-								onChange={(e) => {
-									setTextValue(e.target.value);
-									setSaveClicked(true);
-								}}
 								inputRef={inputRef}
 								onFocus={(e) => enterFocus(e)}
 								placeholder={t('teamNameLabel')}
+								onChange={(e) => {
+									handleChange(e);
+								}}
 								//error={''}
 								helperText={
 									saveClicked && textValue?.trim() === '' ? (
 										<>
 											<ErrorIcon />
 											{errorText}
+										</>
+									) : error ? (
+										<>
+											<ErrorIcon />
+											{error}
 										</>
 									) : (
 										''

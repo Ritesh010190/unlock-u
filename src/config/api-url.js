@@ -21,7 +21,7 @@ export const READ_ALERTS = `${NOTIFICATION_BASE_URL}/ReadAlerts`;
 
 /** ------UserManagement------- */
 export const AZURE_SIGN_IN = `${UserManagement}/User/UserByToken`;
-export const ORG_CURRENT_CYCLE = `${UserManagement}/Organisation/GetCurrentCycle`;
+export const ORG_CURRENT_CYCLE = `${TeamManagement}/cycles/currentcycle`;
 export const SIGN_IN = `${UserManagement}/User/Login`;
 export const LOGOUT = `${UserManagement}/User/LogOut`;
 export const IS_FEDERATION_USER = `${UserManagement}/User/IsFederationUser`;
@@ -148,10 +148,9 @@ export const COMMENT_FEEDBACK = `${FEEDBACK_BASE_URL}/Feedback/Comment`;
 export const REDIRECT_FEEDBACK = `${FEEDBACK_BASE_URL}/Feedback/MyGoalFeedbackResponse`;
 
 /** common */
-export const CYCLE_DETAILS = `${UserManagement}/Organisation/GetOrganisationCycleDetails`;
+export const CYCLE_DETAILS = `${TeamManagement}/cycles/TeamCycleDetails`;
 export const IMPORT_CYCLE_DETAILS = `${UserManagement}/Organisation/GetImportOkrCycle`;
 export const GET_ORGANIZATION_OBJECTIVE = `${UserManagement}/Organisation/GetObjectives`;
-export const GET_USER_TEAMS = `${UserManagement}/Organisation/TeamDetails`;
 export const GET_OWNER_TEAMS = `${OkrManagement}/Dashboard/TeamDetailsById`;
 
 /** Personal Feedback */
@@ -212,3 +211,4 @@ export const GET_CYCLE_DATA = `${TeamManagement}/cycles`;
 export const GET_PARENT_ORGANSATION = `${TeamManagement}/organization/parent`;
 export const UPDATE_PARENT_ORGANSATION = `${TeamManagement}/organization`;
 export const DELETE_TEAM = `${TeamManagement}/teams`;
+export const GET_USER_TEAMS = `${TeamManagement}/teams/teamdetails`;

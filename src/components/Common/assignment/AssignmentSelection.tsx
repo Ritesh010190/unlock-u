@@ -40,6 +40,17 @@ export const AssignmentSelection: React.FC<any> = (props) => {
 	}, []);
 
 	useEffect(() => {
+		if (krAttrDateError && krAttrDateError.type === 'assignment_error') {
+			setTimeout(() => {
+				const selectedEl = document.getElementById('error-txt-validation-message-label');
+				if (selectedEl) {
+					selectedEl.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
+				}
+			}, 15);
+		}
+	}, [krAttrDateError]);
+
+	useEffect(() => {
 		updateData({ currentGoalId, contributors, selectedTeams });
 	}, [currentGoalId, contributors, selectedTeams]);
 
@@ -59,7 +70,7 @@ export const AssignmentSelection: React.FC<any> = (props) => {
 						selectedTeams={selectedTeams}
 						setSelectedTeams={setSelectedTeams}
 					/>
-					<span className='error-txt-validation-message'>
+					<span className='error-txt-validation-message' id='error-txt-validation-message-label'>
 						{' '}
 						{(krAttrDateError.type === 'assignment_error' && krAttrDateError?.error) || ''}
 					</span>

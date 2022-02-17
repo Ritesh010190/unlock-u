@@ -103,8 +103,26 @@
 		font-style: italic;
 		color: rgba(98, 98, 98, 0.8);
 
-		.bold {
-			font-weight: 500;
+		.MuiTypography-subtitle1 {
+			font-weight: normal !important;
+			strong {
+				font-weight: $fontBold !important;
+			}
+		}
+		ul {
+			padding: 0;
+			margin-left: 13px;
+
+			li {
+				margin: 0;
+				padding-top: 0;
+				padding-bottom: 0;
+				position: relative;
+				display: list-item;
+				list-style-type: disc;
+				padding-left: 0;
+				color: $secondaryColor1;
+			}
 		}
 	}
 }

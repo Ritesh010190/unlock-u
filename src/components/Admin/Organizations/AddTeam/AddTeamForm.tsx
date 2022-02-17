@@ -13,6 +13,7 @@ import '../../styles/textInlineEdit.scss';
 import { QuickSearchPopover } from '../../CommonComponent/QuickSearchPopover';
 import { getUserName } from '../../../../config/utils';
 import AvatarEditor from 'react-avatar-editor';
+import { DialogComponent } from '../../CommonComponent/DialogComponent';
 
 export const AddTeamForm: React.FC<any> = (props) => {
 	const {
@@ -38,6 +39,11 @@ export const AddTeamForm: React.FC<any> = (props) => {
 	const { t } = useTranslation();
 	const [inlineEdit, setInlineEdit] = React.useState(false);
 	const [isMenuOpen, setIsMenuOpen] = React.useState(false);
+	const [modalOpenProps, setModalOpenProps] = useState({
+		open: false,
+		userData: {},
+		isPopupDisplayed: false,
+	});
 
 	function a11yProps(index: number) {
 		return {
@@ -47,13 +53,25 @@ export const AddTeamForm: React.FC<any> = (props) => {
 	}
 
 	useEffect(() => {
-		setInlineEdit(!editForm);
-	}, [editForm]);
+		setInlineEdit(!isEditForm);
+	}, [isEditForm]);
 
 	const setTeamFieldData = (field: string, value: any) => {
 		setTeamFormData({ ...teamFormData, [field]: value });
 		setFormError({ ...formError, [field]: '' });
 		setFormEdited(true);
+	};
+
+	const handleCloseAlertModal = (e: React.ChangeEvent<HTMLInputElement>, type: number) => {
+		e.preventDefault();
+		if (type === 1) {
+			setTeamFieldData('teamLeaderId', modalOpenProps.userData);
+		}
+		setModalOpenProps({
+			open: false,
+			userData: {},
+			isPopupDisplayed: true,
+		});
 	};
 
 	return (
@@ -65,7 +83,16 @@ export const AddTeamForm: React.FC<any> = (props) => {
 				aria-label='Admin Tabs'
 			>
 				<Tab label={t('teamDetailsLabel')} value={0} {...a11yProps(0)} />
-				{assignedUser.length > 0 && <Tab label={`${t('manageMembers')}`} value={1} {...a11yProps(1)} />}
+				{assignedUser.length > 0 && (
+					<Tab
+						label={`${t('manageMembers')} 
+							${teamFormData?.employeeCount > 0 ? '(' : ''}${teamFormData?.employeeCount > 0 ? teamFormData?.employeeCount : ''}${
+							teamFormData?.employeeCount > 0 ? ')' : ''
+						}`}
+						value={1}
+						{...a11yProps(1)}
+					/>
+				)}
 			</Tabs>
 
 			<Box className='drawer-tabs-panel'>
@@ -122,77 +149,89 @@ export const AddTeamForm: React.FC<any> = (props) => {
 												setTeamFieldData('teamName', value);
 											}}
 											errorText={t('teamFieldValidationText')}
+											error={formError.teamName}
 										/>
 										<QuickSearchPopover
 											{...props}
 											leader={teamFormData.teamLeaderId}
-											onSelectedUser={(user: any) => {
-												setTeamFieldData('teamLeaderId', user);
+											onSelectedUser={(user: any, actionType: string) => {
+												if (
+													isEditForm === true &&
+													actionType !== 'delete' &&
+													modalOpenProps.isPopupDisplayed === false &&
+													teamFormData.teamLeaderEmployeeId &&
+													teamFormData.teamLeaderEmployeeId !== user.employeeId
+												) {
+													setModalOpenProps({
+														open: true,
+														userData: user,
+														isPopupDisplayed: false,
+													});
+												} else {
+													setTeamFieldData('teamLeaderId', user);
+												}
 											}}
+											error={formError.teamLeaderId}
 										/>
 									</Box>
 								</Box>
 							</Box>
 							<Box className={`drawer-input-field drawer-input-field-col2 ${isMenuOpen ? 'label-active' : ''}`}>
-								<Tooltip
-									arrow
-									classes={{ popper: 'tooltip-admin-layout4' }}
-									title={((isEditForm === true || isChildTeam === true) && t('parentTeamTooltipText')) || ''}
+								<Box
+									className={`field-col2 ${
+										formError['parentId'] && formError['parentId'] ? 'select-error helperText-bottom ' : ''
+									}`}
 								>
-									<Box
-										className={`field-col2 ${
-											formError['parentId'] && formError['parentId'] ? 'select-error helperText-bottom ' : ''
-										}`}
-									>
-										<FormLabel className={isEditForm === true || isChildTeam === true ? 'edit-mode-field' : ''}>
-											<TeamsIcon />
-											{t('parentTeamLabel')}
-											<span className='asterisk'>*</span>
-										</FormLabel>
-										{
-											<MultiSelectLoadMore
-												key={'parentId'}
-												id='team-id-dropdown'
-												selectedOptions={teamFormData.parentId}
-												onSelectOption={(value: any) => {
-													setTeamFieldData('parentId', value);
-												}}
-												fieldMap={{
-													label: 'teamName',
-													value: 'teamId',
-													imagePath: 'logoImagePath',
-													secondaryText: 'teamHeadName',
-													count: 'employeeCount',
-												}}
-												placeHolder={t('searcTeamLabel')}
-												isMulti={true}
-												isSingleSelection={true}
-												getOptions={getParentTeam}
-												closeMenuOnSelect={true}
-												selectClassName={'select-search-dropdown select-search-team-dropdown select-search-icon'}
-												selectClassNamePrefix={'react-select'}
-												error={formError['parentId'] || ''}
-												helperText={
-													formError['parentId'] && (
-														<>
-															<ErrorIcon />
-															{(formError['parentId'] && formError['parentId']) || ''}
-														</>
-													)
-												}
-												disabled={isEditForm === true || isChildTeam === true}
-												isMenuOpen={setIsMenuOpen}
-											/>
-										}
-										<Typography
-											className={`short-des-text ${
-												isEditForm === true || isChildTeam === true ? 'edit-mode-field' : ''
-											}`}
+									<FormLabel>
+										<TeamsIcon />
+										{t('parentTeamLabel')}
+										<span className='asterisk'>*</span>
+									</FormLabel>
+									{
+										<Tooltip
+											arrow
+											classes={{ popper: 'tooltip-admin-layout4' }}
+											title={(isEditForm === true && t('parentTeamTooltipText')) || ''}
 										>
-											{t('parentTeamShortText')}
-										</Typography>
-									</Box>
-								</Tooltip>
+											<Box>
+												<MultiSelectLoadMore
+													key={'parentId'}
+													id='team-id-dropdown'
+													selectedOptions={teamFormData.parentId}
+													onSelectOption={(value: any) => {
+														setTeamFieldData('parentId', value);
+													}}
+													fieldMap={{
+														label: 'teamName',
+														value: 'teamId',
+														imagePath: 'logoImagePath',
+														secondaryText: 'teamHeadName',
+														count: 'employeeCount',
+													}}
+													placeHolder={t('searcTeamLabel')}
+													isMulti={true}
+													isSingleSelection={true}
+													getOptions={getParentTeam}
+													closeMenuOnSelect={true}
+													selectClassName={'select-search-dropdown select-search-team-dropdown select-search-icon'}
+													selectClassNamePrefix={'react-select'}
+													error={formError['parentId'] || ''}
+													helperText={
+														formError['parentId'] && (
+															<>
+																<ErrorIcon />
+																{(formError['parentId'] && formError['parentId']) || ''}
+															</>
+														)
+													}
+													disabled={isEditForm === true}
+													isMenuOpen={setIsMenuOpen}
+												/>
+											</Box>
+										</Tooltip>
+									}
+									<Typography className={`short-des-text `}>{t('parentTeamShortText')}</Typography>
+								</Box>
 							</Box>
 
 							<Box className='drawer-blue-bg-full'>
@@ -220,10 +259,21 @@ export const AddTeamForm: React.FC<any> = (props) => {
 							searchUser={searchUser}
 							handleAssignModal={handleAssignModal}
 							handleDeleteUser={handleDeleteUser}
+							view={'editTeam'}
 						/>
 					)}
 				</form>
 			</Box>
+			{modalOpenProps.open && (
+				<DialogComponent
+					module='information'
+					message={t('changeOrgLeader', {
+						teamName: teamFormData.teamName,
+					})}
+					handleCloseModal={handleCloseAlertModal}
+					modalOpen={modalOpenProps.open}
+				/>
+			)}
 		</Fragment>
 	);
 };

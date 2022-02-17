@@ -54,7 +54,11 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 				</Box>
 				{assignedUser.length > 0 ? (
 					<Box
-						className={props.view !== 'editOrganisation' ? 'users-listing users-listing-three-col' : 'users-listing'}
+						className={
+							props.view !== 'editOrganisation' && props.view !== 'editTeam'
+								? 'users-listing users-listing-three-col'
+								: 'users-listing'
+						}
 					>
 						<Box className='userCount'>
 							<Typography variant='subtitle2'>{`(${assignedUser.length} ${t('membersLabel')})`}</Typography>
@@ -82,7 +86,7 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 											</span>
 										</Typography>
 									</ListItem>
-									{props.view !== 'editOrganisation' && (
+									{props.view !== 'editOrganisation' && props.view !== 'editTeam' && (
 										<>
 											<ListItem className='user-col3'>
 												<Typography variant='subtitle2' className={'sortTitle'}>
@@ -131,8 +135,17 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 														) : (
 															<Typography variant='h4'>{item?.emailId}</Typography>
 														)}
+														{props.view === 'editTeam' &&
+															checkPermission(getPermissionResult?.employeePermissions, editExistingRole) && (
+																<OKRButton
+																	handleClick={(e) => handleDeleteUser(e, index)}
+																	icon={<CrossIcon />}
+																	disabled={roleData?.roleId === USER_ROLE_ID}
+																	className={'btn-cross'}
+																/>
+															)}
 													</ListItem>
-													{props.view !== 'editOrganisation' && (
+													{props.view !== 'editOrganisation' && props.view !== 'editTeam' && (
 														<>
 															<ListItem className='user-col3'>
 																<Box className='chip-group'>
