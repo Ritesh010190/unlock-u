@@ -262,6 +262,10 @@ export class AppleWatchGauge extends SampleBase {
                                             </RangeDirective>
                                         </RangesDirective>
                                         <PointersDirective>
+                                            <PointerDirective type="Marker"
+                                             value={25} markerShape="Image"
+                                              imageUrl="https://unlockokrblobcdndev.azureedge.net/e648628f-f65c-40cc-8a28-c601daf26a89/ProfileImage/2cae35e2-ba69-44bd-9d59-91875e3e3bd7.jpg" 
+                                              radius='0' markerWidth={90} markerHeight={90} />
                                             <PointerDirective animation={{ enable: true }} value={65} radius='90%' color='#fa114f' pointerWidth={40} type='RangeBar' roundedCornerRadius={25} />
                                             <PointerDirective animation={{ enable: true }} value={43} radius='68%' color='#99ff01' pointerWidth={40} type='RangeBar' roundedCornerRadius={25} />
                                             <PointerDirective animation={{ enable: true }} value={58} radius='46%' color='#00d8fe' pointerWidth={40} type='RangeBar' roundedCornerRadius={25} />
