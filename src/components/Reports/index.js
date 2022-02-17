@@ -18,17 +18,18 @@ const Reports = (props) => {
 	return (
 		<div>
 			<Typography>Reports</Typography>
-			<Box  className='reports-sync'>
-				<Box style={{
-				float: 'left'
-			}}>
-					<AppleWatchGauge/>
+			<Box className='reports-sync'>
+				<Box
+					style={{
+						float: 'left',
+					}}
+				>
+					<AppleWatchGauge />
 				</Box>
-				<Box >
-					<Line/>
+				<Box>
+					<Line />
 				</Box>
 			</Box>
-			
 		</div>
 	);
 };

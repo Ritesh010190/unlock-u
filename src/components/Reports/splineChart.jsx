@@ -145,7 +145,6 @@ export class Line extends SampleBase {
 							></SeriesDirective>
 						</SeriesCollectionDirective>
 					</ChartComponent>
-					
 				</div>
 			</div>
 		);
