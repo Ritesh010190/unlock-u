@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { MenuList, MenuItem, Link } from '@material-ui/core';
-import { HOME, INSIGHT, ALIGNMENTMAPS, ADMIN } from '../../config/app-url';
+import { HOME, INSIGHT, ALIGNMENTMAPS, ADMIN, REPORTS } from '../../config/app-url';
 import { adminTabPermission } from '../../config/rolePermission';
 
 export default function UserNavigation(props) {
@@ -44,7 +44,7 @@ export default function UserNavigation(props) {
 			>
 				<Link>{t('alignmentMaps')}</Link>
 			</MenuItem>
-			<MenuItem
+			{/* <MenuItem
 				id='insight'
 				className={currentRoute === INSIGHT ? 'active' : ''}
 				onClick={(e) => {
@@ -52,6 +52,15 @@ export default function UserNavigation(props) {
 				}}
 			>
 				<Link>{t('insights')}</Link>
+			</MenuItem> */}
+			<MenuItem
+				id='reports'
+				className={currentRoute === REPORTS ? 'active' : ''}
+				onClick={(e) => {
+					props.switchUser(e, 'user', REPORTS);
+				}}
+			>
+				<Link>{t('reports')}</Link>
 			</MenuItem>
 			{adminTabPermission(employeePermissions) ? (
 				<MenuItem
