@@ -804,7 +804,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 					setIsAutoSaving(null);
 				}, 500);
 			}
-			if(request && request.updatedKey) {
+			if (request && request.updatedKey) {
 				setKrFocus(true);
 			}
 		}

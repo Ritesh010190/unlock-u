@@ -72,7 +72,7 @@ interface CreateKeyResultProps {
 	activeOnboardingPanel: any;
 	finalSubmitted?: Boolean;
 	listOkrResult?: any;
-	krFocus ?: boolean
+	krFocus?: boolean;
 }
 
 export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
@@ -166,7 +166,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 	}, [keyAttribute]);
 
 	useEffect(() => {
-		if(krFocus){
+		if (krFocus) {
 			inputRefKrType.current?.focus();
 			inputRefKrTypeOther.current?.focus();
 		}
