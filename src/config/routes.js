@@ -30,6 +30,7 @@ import {
 	SECRET_LOGIN,
 	INSIGHT,
 	VALID_ROUTES,
+	REPORTS,
 } from './app-url';
 import { updateRoute, changeCycleId } from '../action/common';
 import store from '../store/configureStore';
@@ -362,7 +363,7 @@ export default function AppRoutes(props) {
 				<PrivateRoute path={USER_VIEW} exact component={MyGoal} />
 				<PrivateRoute path={ALIGNMENTMAPS} exact component={AlignmentMap} />
 				<PrivateRoute path={PEOPLEMAPS} exact component={PeopleMap} />
-				<PrivateRoute path={INSIGHT} exact component={Reports} />
+				<PrivateRoute path={REPORTS} exact component={Reports} />
 			</RenderRoute>
 		</Switch>
 	);
