@@ -63,7 +63,7 @@
 		}
 	}
 	.team-info {
-		width: 70%;
+		max-width: 74%;
 		.leader-detail {
 			display: inline-block;
 			position: relative;
@@ -120,6 +120,17 @@
 			}
 		}
 	}
+	.search-error {
+		svg {
+			margin-top: 2px !important;
+		}
+		&.team-name-error {
+			top: -1px !important;
+			padding: 0.417em 5px !important;
+			width: 175px !important;
+			line-height: 18px;
+		}
+	}
 }
 
 /**Inline edit text field css here**/
@@ -142,7 +153,7 @@ body.admin-body-class {
 		position: absolute;
 		top: 0px;
 		left: 0.5px;
-		width: 100%;
+		width: 524px;
 		z-index: 9;
 		.MuiTextField-root {
 			.MuiInputBase-root {
@@ -169,6 +180,7 @@ body.admin-body-class {
 				top: 0px;
 				padding-left: 5px;
 				padding-right: 5px;
+				margin-left: 1px;
 			}
 		}
 		.edit-actions {

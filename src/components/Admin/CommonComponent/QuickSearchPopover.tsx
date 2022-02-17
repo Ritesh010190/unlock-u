@@ -1,15 +1,15 @@
 import React, { useEffect, useState } from 'react';
-import { Avatar, Box, Chip, ClickAwayListener, Paper } from '@material-ui/core';
+import { Avatar, Box, Chip, ClickAwayListener, Paper, Typography } from '@material-ui/core';
 import { OKRButton } from '../../Common/OKRButton';
 import { useTranslation } from 'react-i18next';
-import { LeaderIcon } from '../svg/formElementIcons';
+import { ErrorIcon, LeaderIcon } from '../svg/formElementIcons';
 import { SearchUserPopover } from '../../V2/Goals/SearchUserPopover';
 import { SearchUsers } from '../../Common/SearchUsers';
 import { CrossIcon } from '../svg/CommonSvgIcon';
 import { getUserName } from '../../../config/utils';
 
 export const QuickSearchPopover: React.FC<any> = (props) => {
-	const { onSelectedUser, leader } = props;
+	const { onSelectedUser, leader, error } = props;
 	const [addUserAnchorEl, setAddUserAnchorEl] = useState<HTMLElement | null>(null);
 	const [addUserOpen, setAddUserOpen] = useState<boolean>(false);
 	const [customStyle, setCustomStyle] = useState<Boolean>(false);
@@ -58,12 +58,15 @@ export const QuickSearchPopover: React.FC<any> = (props) => {
 								</span>
 							}
 							onDelete={() => {
-								onSelectedUser({
-									firstName: '',
-									lastName: '',
-									employeeId: '',
-									imagePath: '',
-								});
+								onSelectedUser(
+									{
+										firstName: '',
+										lastName: '',
+										employeeId: '',
+										imagePath: '',
+									},
+									'delete'
+								);
 							}}
 						/>
 					</Box>
@@ -85,7 +88,7 @@ export const QuickSearchPopover: React.FC<any> = (props) => {
 									module={'myGoal'}
 									{...props}
 									onSelectedUser={(user: any) => {
-										onSelectedUser(user[0]);
+										onSelectedUser(user[0], 'update');
 										setAddUserOpen(false);
 									}}
 									addUserInRole={true}
@@ -96,6 +99,12 @@ export const QuickSearchPopover: React.FC<any> = (props) => {
 							</Box>
 						</Box>
 					</ClickAwayListener>
+				)}
+				{error && (
+					<Typography className='search-error'>
+						<ErrorIcon />
+						{error}
+					</Typography>
 				)}
 			</Box>
 		</>

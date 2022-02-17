@@ -10,7 +10,7 @@ import {
 	IS_FEDERATION_USER,
 } from '../config/api-url';
 
-export const getCycleDetailsApi = (data) => getRequest(`${CYCLE_DETAILS}?${data}`, data);
+export const getCycleDetailsApi = (data) => getRequest(`${CYCLE_DETAILS}`, data);
 export const getMasterDataApi = (data) => getRequest(`${MASTER_DATA}`, data);
 export const getPreviousCycleDetailsApi = (data) => getRequest(`${IMPORT_CYCLE_DETAILS}?${data}`, data);
 

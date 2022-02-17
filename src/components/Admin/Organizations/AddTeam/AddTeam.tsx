@@ -25,9 +25,11 @@ export const AddTeam: React.FC<any> = (props) => {
 	} = props;
 	const { t } = useTranslation();
 	const [teamFormData, setTeamFormData] = useState<any>({
+		employeeCount: 0,
 		imagePath: '',
 		teamName: '',
 		parentId: 0,
+		teamLeaderEmployeeId: 0,
 		teamLeaderId: {
 			firstName: '',
 			lastName: '',
@@ -61,16 +63,19 @@ export const AddTeam: React.FC<any> = (props) => {
 	const [teamData, setTeamData] = useState({ imagePath: '', imageName: '' });
 	const [uploadedImage, setUploadedImage] = useState('');
 	const [formEdited, setFormEdited] = useState<boolean>(false);
+	const [isSaveInProgress, setIsSaveInProgress] = useState(false);
 
 	useEffect(() => {
 		if (isEditForm === true && teamDetails) {
 			getAssignedUsers(teamDetails.teamId);
 			let teamFormDetails = Object.assign({}, teamFormData);
+			teamFormDetails.employeeCount = teamDetails.employeeCount;
 			teamFormDetails.teamName = teamDetails.teamName;
 			teamFormDetails.imagePath = teamDetails.logoImagePath;
 			setImage(teamDetails.logoImagePath);
 			setUploadedImage(teamDetails.logoImagePath);
 			if (teamDetails.teamHeadId) {
+				teamFormDetails.teamLeaderEmployeeId = teamDetails.teamHeadId;
 				teamFormDetails.teamLeaderId = {
 					fullName: teamDetails.teamHeadName,
 					imagePath: teamDetails.teamHeadImage,
@@ -85,6 +90,8 @@ export const AddTeam: React.FC<any> = (props) => {
 						imagePath: teamDetails.parent.logoImagePath,
 						secondaryText: teamDetails.parent.teamHeadName,
 						count: teamDetails.parent.employeeCount,
+						colorCode: teamDetails.parent.colorcode,
+						backGroundColorCode: teamDetails.parent.backGroundColorCode,
 					},
 				];
 			}
@@ -96,8 +103,15 @@ export const AddTeam: React.FC<any> = (props) => {
 		let response = await props.assignedEmployeeTeam(teamDetails.teamId);
 		if (response.data.status === Enums.STATUS_SUCCESS) {
 			let usersList = response?.data?.entity?.getAssignUsers;
-			setAssignedUser(usersList);
-			setAssignedUsersCopy(usersList);
+			let updateList = [];
+			updateList =
+				usersList.length > 0
+					? usersList.map((item: any) => {
+							return { ...item, alreadyAssigned: true };
+					  })
+					: [];
+			setAssignedUser(updateList);
+			setAssignedUsersCopy(updateList);
 		}
 	};
 
@@ -127,9 +141,11 @@ export const AddTeam: React.FC<any> = (props) => {
 		if (formData && imageBase64) {
 			formData && setTeamData({ ...teamData, imagePath: formData });
 			imageBase64 && setUploadedImage(imageBase64);
+			setImage(imageBase64);
 		} else {
 			setTeamData({ ...teamData, imagePath: '' });
 			setUploadedImage('');
+			setImage('');
 		}
 	};
 
@@ -236,6 +252,8 @@ export const AddTeam: React.FC<any> = (props) => {
 		return isValid;
 	};
 	const createTeam = async (event: any) => {
+		setSearchEmployeeText('');
+		setAssignedUser(assignedUsersCopy);
 		if (validateForm()) {
 			let teamImagePath = await uploadLogoHandler();
 			let createPayload: any = {};
@@ -247,16 +265,17 @@ export const AddTeam: React.FC<any> = (props) => {
 				createPayload.parentId = teamFormData.parentId[0].value;
 			}
 			createPayload.assignedUsers = [];
-			if (assignedUser && assignedUser.length > 0) {
-				createPayload.assignedUsers = assignedUser.map((user: any) => {
+			if (assignedUsersCopy && assignedUsersCopy.length > 0) {
+				createPayload.assignedUsers = assignedUsersCopy.map((user: any) => {
 					return {
 						employeeId: user.employeeId,
-						isActive: true,
+						isActive: user.isRemoved ? false : true,
 					};
 				});
 			}
 			createPayload.logoImagePath = teamImagePath;
 			let response: any = {};
+			setIsSaveInProgress(true);
 			if (isEditForm === true) {
 				createPayload.teamId = teamDetails.teamId;
 				response = await props.updateTeam(createPayload);
@@ -264,6 +283,7 @@ export const AddTeam: React.FC<any> = (props) => {
 				response = await props.addTeam(createPayload);
 			}
 			if (response.data.status === Enums.STATUS_SUCCESS) {
+				setIsSaveInProgress(false);
 				setFormError({});
 				showApiMsgs(response?.data?.messageList?.messageSuccess, 'success');
 				if (refreshList === true) {
@@ -271,6 +291,7 @@ export const AddTeam: React.FC<any> = (props) => {
 				}
 				handleMenuClick(event, 'addNewTeam');
 			} else {
+				setIsSaveInProgress(false);
 				if (response?.data?.messageList) {
 					if (response?.data?.messageList.message) {
 						showApiMsgs(response?.data?.messageList.message, 'error');
@@ -278,7 +299,7 @@ export const AddTeam: React.FC<any> = (props) => {
 						const responseAPI = response?.data?.messageList;
 						const keys = Object.keys(responseAPI);
 						const messages = keys.map((item) => responseAPI[item]);
-						showApiMsgs(`${messages} `, 'error');
+						//showApiMsgs(`${messages} `, 'error');
 						setFormError(response?.data?.messageList);
 					}
 				}
@@ -327,10 +348,6 @@ export const AddTeam: React.FC<any> = (props) => {
 			setOpenUserDrawer(!openUserDrawer);
 			setUserFormEdited(true);
 			if (selectedUserList.length) {
-				// if (isEditRole) {
-				// 	showApiMsgs(t('roleApplied', { roleName: roleData.roleName }), 'success');
-				// } else {
-				// }
 				showApiMsgs(t('wellDoneMsg', { numberOfUser: selectedUserList.length }), 'success');
 			}
 		} else if (type === 'close') {
@@ -445,7 +462,7 @@ export const AddTeam: React.FC<any> = (props) => {
 	 */
 	const handleDeleteUser = (event: React.ChangeEvent<HTMLInputElement>, index: number) => {
 		const assignedUserList = [...assignedUser];
-		if (isEditRole) {
+		if (teamDetails && teamDetails.teamId > 0) {
 			if (assignedUserList[index].alreadyAssigned) {
 				assignedUserList[index].isRemoved = true;
 			} else {
@@ -551,9 +568,11 @@ export const AddTeam: React.FC<any> = (props) => {
 							setFormEdited={setFormEdited}
 							isEditForm={isEditForm}
 							isChildTeam={isChildTeam}
+							uploadedImage={uploadedImage}
 						/>
 					</Box>
 				}
+				isSaveButtonDisabled={isSaveInProgress === true}
 				saveButtonText={isEditForm ? t('update') : t('saveBtn')}
 				handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
 				handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
@@ -577,6 +596,7 @@ export const AddTeam: React.FC<any> = (props) => {
 							sortOrder={sortOrder}
 							customFilter={customFilter}
 							currentSort={currentSort}
+							noRecordMessage={t('addUserToTeamMsg')}
 						/>
 					</Box>
 				}

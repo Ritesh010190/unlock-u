@@ -79,7 +79,12 @@ export const Admin: React.FC<any> = (props: any) => {
 					/>
 				</AdminTabPanel>
 				<AdminTabPanel value={tabSelected} index={2} className='admin-org-tab'>
-					<Organizations {...props} tabSelected={tabSelected} />
+					<Organizations
+						{...props}
+						tabSelected={tabSelected}
+						handleMenuClick={handleMenuClick}
+						openAddTeamDrawer={openAddTeamDrawer}
+					/>
 				</AdminTabPanel>
 
 				{openRolePermissionDrawer && (tabSelected === 0 || tabSelected === 2) && (
@@ -99,8 +104,13 @@ export const Admin: React.FC<any> = (props: any) => {
 						openCreateUserDrawer={openCreateUserDrawer}
 					/>
 				)}
-				{openAddTeamDrawer && (
-					<AddTeam {...props} handleMenuClick={handleMenuClick} openAddTeamDrawer={openAddTeamDrawer} />
+				{openAddTeamDrawer && (tabSelected === 1 || tabSelected === 0) && (
+					<Organizations
+						{...props}
+						tabSelected={tabSelected}
+						handleMenuClick={handleMenuClick}
+						openAddTeamDrawer={openAddTeamDrawer}
+					/>
 				)}
 			</Box>
 		</Fragment>
