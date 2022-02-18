@@ -47,5 +47,5 @@ export const VALID_ROUTES = [
 	'type-script-poc',
 	'alignment-maps',
 	'people-maps',
-	'reports'
+	'reports',
 ];
