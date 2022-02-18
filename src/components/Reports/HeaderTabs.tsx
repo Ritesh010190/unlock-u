@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { Box, Tab, Tabs } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import { OrgIcon, EditUserIcon, TeamUserIcon } from '../Admin/svg/CommonSvgIcon';
+import { ReportsIcon, TeamReportsIcon, OrgReportsIcon } from './svg/CommonSvgIcon';
 
 export const ReportTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;
@@ -37,10 +37,10 @@ export const HeaderTabs: React.FC<any> = (props) => {
 	const { handleTabChange = {}, tabSelected = 0 } = props;
 	const { t } = useTranslation();
 	return (
-		<Tabs className='admin-tabs' value={tabSelected} onChange={handleTabChange} aria-label='Report Tabs'>
-			<Tab icon={<TeamUserIcon />} label={t('myReportsLabel')} value={0} {...a11yProps(0)} />
-			<Tab icon={<EditUserIcon />} label={t('teamReportsLabel')} value={1} {...a11yProps(1)} />
-			<Tab icon={<OrgIcon />} label={t('orgReportLabel')} value={2} {...a11yProps(2)} />
+		<Tabs className='admin-tabs report-tabs' value={tabSelected} onChange={handleTabChange} aria-label='Report Tabs'>
+			<Tab icon={<ReportsIcon />} label={t('myReportsLabel')} value={0} {...a11yProps(0)} />
+			<Tab icon={<TeamReportsIcon />} label={t('teamReportsLabel')} value={1} {...a11yProps(1)} />
+			<Tab icon={<OrgReportsIcon />} label={t('orgReportLabel')} value={2} {...a11yProps(2)} />
 		</Tabs>
 	);
 };

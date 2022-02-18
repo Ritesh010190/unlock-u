@@ -1,11 +1,13 @@
 import { Box } from '@material-ui/core';
 import React, { useEffect, useState } from 'react';
+import { useHistory } from 'react-router-dom';
 import { HeaderTabs } from './HeaderTabs';
 
 export const Header: React.FC<any> = (props) => {
 	const { tabSelected } = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
+	const history = useHistory();
 
 	useEffect(() => {
 		if (tabSelected) {
@@ -13,6 +15,13 @@ export const Header: React.FC<any> = (props) => {
 			setOpen(false);
 		}
 	}, [tabSelected]);
+	useEffect(() => {
+		document.body.classList.add('admin-body-class');
+		document.body.classList.remove('user-body-class');
+		return () => {
+			document.body.classList.remove('admin-body-class');
+		};
+	}, [history.location]);
 
 	return (
 		<Box className='page-subheader'>
