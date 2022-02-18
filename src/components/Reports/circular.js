@@ -193,13 +193,19 @@ let sliderValue = 60;
 // }
 // `;
 export class AppleWatchGauge extends SampleBase {
+    constructor(props) {
+		super(props);
+        this.state = {
+            yellow: 111
+        }
+    }
     load1(args) {
         let selectedTheme = window.location.hash.split('/')[1];
         selectedTheme = selectedTheme ? selectedTheme : 'Material';
         args.gauge.theme = ((selectedTheme.charAt(0).toUpperCase() +
             selectedTheme.slice(1)).replace(/-dark/i, 'Dark').replace(/contrast/i, 'Contrast'));
         if (selectedTheme === 'highcontrast') {
-            args.gauge.axes[0].annotations[0].content = '<div id="annotation5"><img style="width:17px;height:17px;margin-left:1px" /></div>';
+            args.gauge.axes[0].annotations[0].content = '<div id="annota3tion5">24234</div>';
         }
     }
     load2(args) {
@@ -208,7 +214,7 @@ export class AppleWatchGauge extends SampleBase {
         args.gauge.theme = ((selectedTheme.charAt(0).toUpperCase() +
             selectedTheme.slice(1)).replace(/-dark/i, 'Dark').replace(/contrast/i, 'Contrast'));
         if (selectedTheme === 'highcontrast') {
-            args.gauge.axes[0].annotations[0].content = '<div id="annotation5"><img style="width:15px;height:15px;;margin-left:1px" /></div>';
+            args.gauge.axes[0].annotations[0].content = '<div id="ann1otation5">33434</div>';
         }
     }
     load3(args) {
@@ -217,7 +223,7 @@ export class AppleWatchGauge extends SampleBase {
         args.gauge.theme = ((selectedTheme.charAt(0).toUpperCase() +
             selectedTheme.slice(1)).replace(/-dark/i, 'Dark').replace(/contrast/i, 'Contrast'));
         if (selectedTheme === 'highcontrast') {
-            args.gauge.axes[0].annotations[0].content = '<div id="annotation5"><img style="width:17px;height:17px;;margin-top:-2px" /></div>';
+            args.gauge.axes[0].annotations[0].content = '<div id="anno2tation5">1221</div>';
         }
     }
     render() {
@@ -229,12 +235,14 @@ export class AppleWatchGauge extends SampleBase {
                 <div id="gauge" className="row">
                     <div className="cols-sample-area" style={{ align: "center" }}>
                         <div className="col-lg-9 col-md-9" style={{ marginLeft: '5%' }}>
-                            <CircularGaugeComponent id='gauge1' height={"400px"} width={"400px"} tooltip={{
+                            <CircularGaugeComponent id='gauge1' height={"400px"} width={"400px"} 
+                            tooltip={{
                                 type: ['Pointer', 'Range', 'Annotation'],
                                 enable: true,
-                                enableAnimation: false,
-                                annotationSettings: { template: '<div>CircularGauge</div>' },
-                                rangeSettings: { fill: 'yellow' }
+                                template: 'Volunteer ${value}',
+                                enableAnimation: true,
+                                annotationSettings: { template: '<div>${value}</div>' },
+                                // rangeSettings: { fill: 'yellow' }
                             }}>
                                 <Inject services={[Annotations, GaugeTooltip]} />
                                 <AxesDirective>
@@ -247,7 +255,7 @@ export class AppleWatchGauge extends SampleBase {
                                         },
                                         position: 'Inside',
                                         useRangeColor: true
-                                    }} majorTicks={{ height: 0 }} minorTicks={{ height: 0 }} tooltip='sw' >
+                                    }} majorTicks={{ height: 0 }} minorTicks={{ height: 0 }} >
                                         <AnnotationsDirective>
                                             <AnnotationDirective content='<div id="annotation1"></div>' angle={8} radius='80%' zIndex='1' />
                                             <AnnotationDirective content='<div id="annotation2"></div>' angle={11} radius='58%' zIndex='1' />
