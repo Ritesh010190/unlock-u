@@ -123,6 +123,18 @@ body.admin-body-class {
 }
 
 .okr-reports-area{
+	.col-full {
+		width: 100%;
+	}
+	.col-half {
+		width: 50%;
+	}
+	.col-one-third {
+		width: 33.3333%;
+	}
+	.col-two-thirds {
+		width: 66.6666%;
+	}
 	.reports-head{
 		@include flex;
 		@include align-items(center);

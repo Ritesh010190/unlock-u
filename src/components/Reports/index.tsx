@@ -32,11 +32,11 @@ const Reports = (props: any) => {
 								<OKRButton icon={<ReportsFilterIcon />} text='Filters' />
 							</Box>
 						</Box>
-						<Box className='reports-card'>
-							<Box>
+						<Box className='reports-card col-full'>
+							<Box className='report-col col-one-third'>
 								<AppleWatchGauge />
 							</Box>
-							<Box>
+							<Box className='report-col col-two-thirds'>
 								<Line />
 							</Box>
 						</Box>
