@@ -1,10 +1,6 @@
+import { render } from 'react-dom';
 import * as React from 'react';
 import { Box, List, ListItem, Typography } from '@material-ui/core';
-/**
- * Dynamic gauge
- */
-//tslint:disable
-
 import {
 	GaugeTooltip,
 	CircularGaugeComponent,
@@ -17,45 +13,9 @@ import {
 	PointerDirective,
 	RangesDirective,
 	RangeDirective,
-	Legend,
 } from '@syncfusion/ej2-react-circulargauge';
 import { SampleBase } from './sample-base';
-
-export class CircularChart extends SampleBase {
-	// load1(args) {
-	// 	let selectedTheme = window.location.hash.split('/')[1];
-	// 	selectedTheme = selectedTheme ? selectedTheme : 'Material';
-	// 	args.gauge.theme = (selectedTheme.charAt(0).toUpperCase() + selectedTheme.slice(1))
-	// 		.replace(/-dark/i, 'Dark')
-	// 		.replace(/contrast/i, 'Contrast');
-	// 	if (selectedTheme === 'highcontrast') {
-	// 		args.gauge.axes[0].annotations[0].content =
-	// 			'<div id="annotation5"><img style="width:17px;height:17px;margin-left:1px" /></div>';
-	// 	}
-	// }
-	// load2(args) {
-	// 	let selectedTheme = window.location.hash.split('/')[1];
-	// 	selectedTheme = selectedTheme ? selectedTheme : 'Material';
-	// 	args.gauge.theme = (selectedTheme.charAt(0).toUpperCase() + selectedTheme.slice(1))
-	// 		.replace(/-dark/i, 'Dark')
-	// 		.replace(/contrast/i, 'Contrast');
-	// 	if (selectedTheme === 'highcontrast') {
-	// 		args.gauge.axes[0].annotations[0].content =
-	// 			'<div id="annotation5"><img style="width:15px;height:15px;;margin-left:1px" /></div>';
-	// 	}
-	// }
-	// load3(args) {
-	// 	let selectedTheme = window.location.hash.split('/')[1];
-	// 	selectedTheme = selectedTheme ? selectedTheme : 'Material';
-	// 	args.gauge.theme = (selectedTheme.charAt(0).toUpperCase() + selectedTheme.slice(1))
-	// 		.replace(/-dark/i, 'Dark')
-	// 		.replace(/contrast/i, 'Contrast');
-	// 	if (selectedTheme === 'highcontrast') {
-	// 		args.gauge.axes[0].annotations[0].content =
-	// 			'<div id="annotation5"><img style="width:17px;height:17px;;margin-top:-2px" /></div>';
-	// 	}
-	// }
-
+export class RadialChart extends SampleBase {
 	render() {
 		return (
 			<Box className='circular-chart'>
@@ -64,8 +24,10 @@ export class CircularChart extends SampleBase {
 					height={'260px'}
 					width={'260px'}
 					tooltip={{
-						type: ['Pointer', 'Range', 'Annotation'],
+						type: ['Pointer', 'Annotation'],
 						enable: true,
+						showAtMousePosition: true,
+						// template: 'Value ${value}',
 						enableAnimation: false,
 						annotationSettings: { template: '<div>CircularGauge</div>' },
 						rangeSettings: { fill: 'yellow' },
