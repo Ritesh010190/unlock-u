@@ -31,7 +31,7 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
             </Box>
             <Box className='reports-card'>
                 <Box>
-                    <RadialChart />
+                    <RadialChart {...props} />
                 </Box>
                 <Box>
                     <Line />

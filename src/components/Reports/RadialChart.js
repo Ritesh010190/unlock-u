@@ -155,5 +155,3 @@ export class RadialChart extends SampleBase {
         );
     }
 }
-
-// render(<AppleWatchGauge />, document.getElementById('sample'));
