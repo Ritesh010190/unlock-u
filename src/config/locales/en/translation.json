@@ -1021,5 +1021,8 @@
 	"max30Days":"(max 30 Days)",
 	"addUserMsg":"You can add multiple members to this organization",
 	"addUserToTeamMsg":"You can add multiple members to this team",
-	"bulkUploadNotificationText":"Upload the file with not more than 150 records."
+	"bulkUploadNotificationText":"Upload the file with not more than 150 records.",
+	"myReportsLabel":"My Reports",
+	"teamReportsLabel":"Team Reports",
+	"orgReportLabel":"Org. Reports"
 }
