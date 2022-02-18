@@ -1,0 +1,20 @@
+.circular-legend {
+	ul {
+		@include flex;
+		li {
+			display: block;
+		}
+	}
+	.legend-color {
+		width: 23px;
+		height: 5px;
+		border-radius: 5px;
+	}
+	p {
+		font-weight: $fontMedium;
+	}
+	.MuiTypography-body2 {
+		font-weight: $fontSemiBold;
+		opacity: 0.6;
+	}
+}

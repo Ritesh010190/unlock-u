@@ -1,10 +1,10 @@
-import { render } from 'react-dom';
-// import './index.css';
+import * as React from 'react';
+import { Box, List, ListItem, Typography } from '@material-ui/core';
 /**
  * Dynamic gauge
  */
 //tslint:disable
-import * as React from 'react';
+
 import {
 	GaugeTooltip,
 	CircularGaugeComponent,
@@ -17,12 +17,11 @@ import {
 	PointerDirective,
 	RangesDirective,
 	RangeDirective,
-	AnnotationsDirective,
 	Legend,
 } from '@syncfusion/ej2-react-circulargauge';
 import { SampleBase } from './sample-base';
 
-export class AppleWatchGauge extends SampleBase {
+export class CircularChart extends SampleBase {
 	// load1(args) {
 	// 	let selectedTheme = window.location.hash.split('/')[1];
 	// 	selectedTheme = selectedTheme ? selectedTheme : 'Material';
@@ -56,14 +55,12 @@ export class AppleWatchGauge extends SampleBase {
 	// 			'<div id="annotation5"><img style="width:17px;height:17px;;margin-top:-2px" /></div>';
 	// 	}
 	// }
+
 	render() {
 		return (
-			<div className='control-pane'>
-				{/* <style>
-                {SAMPLE_CSS}
-            </style> */}
+			<Box className='circular-chart'>
 				<CircularGaugeComponent
-					id='gauge1'
+					id='circular'
 					height={'260px'}
 					width={'260px'}
 					tooltip={{
@@ -168,7 +165,26 @@ export class AppleWatchGauge extends SampleBase {
 						</AxisDirective>
 					</AxesDirective>
 				</CircularGaugeComponent>
-			</div>
+				<Box className='circular-legend'>
+					<List component='ul' disablePadding>
+						<ListItem>
+							<Typography className='legend-color' style={{ background: '#6C5BFA' }}></Typography>
+							<Typography>38.50%</Typography>
+							<Typography variant='body2'>{this.props.t('meLabel')}</Typography>
+						</ListItem>
+						<ListItem>
+							<Typography className='legend-color' style={{ background: '#8FC3F6' }}></Typography>
+							<Typography>33%</Typography>
+							<Typography variant='body2'>{this.props.t('myTeamsMemberLabel')}</Typography>
+						</ListItem>
+						<ListItem>
+							<Typography className='legend-color' style={{ background: '#FA989D' }}></Typography>
+							<Typography>42%</Typography>
+							<Typography variant='body2'>{this.props.t('orgMembersLabel')}</Typography>
+						</ListItem>
+					</List>
+				</Box>
+			</Box>
 		);
 	}
 }
