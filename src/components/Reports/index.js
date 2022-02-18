@@ -3,7 +3,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Box, Typography, Button, Menu, MenuItem, IconButton, makeStyles, Tooltip, Icon } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { AppleWatchGauge } from './circular';
-
+import { Line } from './splineChart';
 const Reports = (props) => {
 	const {
 		showLoader,
@@ -18,8 +18,18 @@ const Reports = (props) => {
 	return (
 		<div>
 			<Typography>Reports</Typography>
-			<AppleWatchGauge/>
-			
+			<Box className='reports-sync'>
+				<Box
+					style={{
+						float: 'left',
+					}}
+				>
+					<AppleWatchGauge />
+				</Box>
+				<Box>
+					<Line />
+				</Box>
+			</Box>
 		</div>
 	);
 };
