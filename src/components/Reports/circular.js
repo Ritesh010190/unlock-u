@@ -5,9 +5,9 @@ import { render } from 'react-dom';
  */
 //tslint:disable
 import * as React from "react";
-import { GaugeTooltip, CircularGaugeComponent, AxesDirective, AxisDirective, Inject, Annotations, AnnotationDirective, PointersDirective, PointerDirective, RangesDirective, RangeDirective, AnnotationsDirective } from '@syncfusion/ej2-react-circulargauge';
+import { GaugeTooltip, CircularGaugeComponent, AxesDirective, AxisDirective, Inject, Annotations, AnnotationDirective, PointersDirective, PointerDirective, RangesDirective, RangeDirective, AnnotationsDirective, TooltipSettings } from '@syncfusion/ej2-react-circulargauge';
 import { SampleBase } from './sample-base';
-let sliderValue = 60;
+
 // const SAMPLE_CSS = `
 // .panel {
 //     width: 105% !important;
@@ -194,36 +194,9 @@ let sliderValue = 60;
 // `;
 export class AppleWatchGauge extends SampleBase {
     constructor(props) {
-		super(props);
+        super(props);
         this.state = {
             yellow: 111
-        }
-    }
-    load1(args) {
-        let selectedTheme = window.location.hash.split('/')[1];
-        selectedTheme = selectedTheme ? selectedTheme : 'Material';
-        args.gauge.theme = ((selectedTheme.charAt(0).toUpperCase() +
-            selectedTheme.slice(1)).replace(/-dark/i, 'Dark').replace(/contrast/i, 'Contrast'));
-        if (selectedTheme === 'highcontrast') {
-            args.gauge.axes[0].annotations[0].content = '<div id="annota3tion5">24234</div>';
-        }
-    }
-    load2(args) {
-        let selectedTheme = window.location.hash.split('/')[1];
-        selectedTheme = selectedTheme ? selectedTheme : 'Material';
-        args.gauge.theme = ((selectedTheme.charAt(0).toUpperCase() +
-            selectedTheme.slice(1)).replace(/-dark/i, 'Dark').replace(/contrast/i, 'Contrast'));
-        if (selectedTheme === 'highcontrast') {
-            args.gauge.axes[0].annotations[0].content = '<div id="ann1otation5">33434</div>';
-        }
-    }
-    load3(args) {
-        let selectedTheme = window.location.hash.split('/')[1];
-        selectedTheme = selectedTheme ? selectedTheme : 'Material';
-        args.gauge.theme = ((selectedTheme.charAt(0).toUpperCase() +
-            selectedTheme.slice(1)).replace(/-dark/i, 'Dark').replace(/contrast/i, 'Contrast'));
-        if (selectedTheme === 'highcontrast') {
-            args.gauge.axes[0].annotations[0].content = '<div id="anno2tation5">1221</div>';
         }
     }
     render() {
@@ -235,15 +208,24 @@ export class AppleWatchGauge extends SampleBase {
                 <div id="gauge" className="row">
                     <div className="cols-sample-area" style={{ align: "center" }}>
                         <div className="col-lg-9 col-md-9" style={{ marginLeft: '5%' }}>
-                            <CircularGaugeComponent id='gauge1' height={"400px"} width={"400px"} 
-                            tooltip={{
-                                type: ['Pointer', 'Range', 'Annotation'],
-                                enable: true,
-                                template: 'Volunteer ${value}',
-                                enableAnimation: true,
-                                annotationSettings: { template: '<div>${value}</div>' },
-                                // rangeSettings: { fill: 'yellow' }
-                            }}>
+                            <CircularGaugeComponent 
+                                gaugeMouseMove={(e) => {
+                                    console.log(e);
+                                }}
+                                id='gauge1' height={"400px"} width={"400px"}
+                                onClick={(e) => {
+                                    console.log(e);
+                                }}
+                                tooltip={{
+                                    type: ['Pointer', 'Annotation'],
+                                    enable: true,
+                                    showAtMousePosition: true,
+                                    template: 'Volunteer ${value}',
+                                    enableAnimation: true,
+                                    // annotationSettings: { template: '<div>${value}</div>' },
+                                    // rangeSettings: { fill: 'yellow' }
+
+                                }}>
                                 <Inject services={[Annotations, GaugeTooltip]} />
                                 <AxesDirective>
                                     <AxisDirective startAngle={0} endAngle={360} minimum={0} maximum={100} lineStyle={{ width: 0 }} labelStyle={{
