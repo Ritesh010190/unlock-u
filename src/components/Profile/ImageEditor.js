@@ -211,7 +211,7 @@ export const ImageEditor = (props) => {
 							rotate={straightenValue}
 							disableBoundaryChecks={false}
 							disableHiDPIScaling={false}
-							crossOrigin={'anonymous'}
+							// crossOrigin={'anonymous'}
 							className='image-section'
 						/>
 					</Box>

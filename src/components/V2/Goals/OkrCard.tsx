@@ -78,6 +78,7 @@ export const OkrCard: React.FC<any> = (props) => {
 	const [originalGoalList, setOriginalGoalList] = useState<any>([]); //== for filter
 	const [isProgressUpdate, setIsProgressUpdate] = useState<boolean>(false);
 	const { enqueueSnackbar } = useSnackbar();
+	const cycleId = getLocalStorageItem('cycleId') || 0;
 	const selectedYear = getLocalStorageItem('year') || year;
 
 	const handleToggle = (e: any) => {
@@ -211,7 +212,7 @@ export const OkrCard: React.FC<any> = (props) => {
 	};
 	const getTeamDetails = () => {
 		props.showLoader(true);
-		getMyTeamDetails(`empId=${userDetail.employeeId}&cycle=${currentCycleId}&year=${selectedYear}`)
+		getMyTeamDetails(`empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`)
 			.then((response: any) => {
 				props.showLoader(false);
 				if (
@@ -297,9 +298,7 @@ export const OkrCard: React.FC<any> = (props) => {
 		if (teamId && !apiLoading) {
 			props.showLoader(true);
 			setApiLoading(true);
-			getMyTeamOKRDetails(
-				`teamId=${teamId}&empId=${userDetail.employeeId}&cycle=${currentCycleId}&year=${selectedYear}`
-			)
+			getMyTeamOKRDetails(`teamId=${teamId}&empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`)
 				.then((response: any) => {
 					props.showLoader(false);
 					if (!teamDetails || isProgressUpdate) {
@@ -321,7 +320,7 @@ export const OkrCard: React.FC<any> = (props) => {
 					setOriginalGoalList(setRecentData(originalTeamGoalList));
 
 					props.getTeamsOkrProgress(
-						`teamId=${teamId}&empId=${userDetail.employeeId}&cycle=${currentCycleId}&year=${selectedYear}`
+						`teamId=${teamId}&empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`
 					);
 
 					if (data && data?.status === Enums.STATUS_SUCCESS && data?.entity) {
@@ -374,7 +373,7 @@ export const OkrCard: React.FC<any> = (props) => {
 
 	const updateTeamData = () => {
 		props.showLoader(true);
-		getMyTeamDetails(`empId=${userDetail.employeeId}&cycle=${currentCycleId}&year=${selectedYear}`)
+		getMyTeamDetails(`empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`)
 			.then((response: any) => {
 				if (
 					response?.data &&
@@ -486,7 +485,7 @@ export const OkrCard: React.FC<any> = (props) => {
 			const apiRequest = {
 				teamName: teamName || '',
 				teamId: teamId || 0,
-				cycle: currentCycleId || 0,
+				cycle: cycleId || 0,
 				year: year || 0,
 			};
 			updateNudgeTeams(apiRequest)
