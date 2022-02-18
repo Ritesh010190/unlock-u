@@ -121,3 +121,50 @@ body.admin-body-class {
 		background: $primaryColor2Light3;
 	}
 }
+
+.okr-reports-area{
+	.reports-head{
+		@include flex;
+		@include align-items(center);
+		@include justify-content(space-between);
+		padding: 1em 0 0.75em;
+		.reports-head-left{
+			@include flex;
+			@include align-items(center);
+			.MuiButton-root{
+				margin: 0.25em 0 0 0.5em;
+				padding: 0;
+				svg{
+					width: 16px;
+					height: 16px;
+					path{
+						fill: $primaryColor1;
+					}
+				}
+				&:hover{
+					background: transparent;
+				}
+			}
+		}
+		.reports-head-right{
+			.MuiButton-root{
+				padding: 0.375em 1em;
+				font-size: $fontSize4;
+				background: #deecfe;
+				border: 1.4px solid $otherColor7;
+				@include border-radius(43px);
+				svg{
+					margin-right: 0.5em;	
+				}
+			}	
+		}
+	}
+	.reports-card{
+		padding: 1.5em;
+		@include flex;
+		@include justify-content('space-between');
+		background: $whiteColor;
+		border: 1.4px solid $otherColor7;
+		@include border-radius(6px);
+	}
+}

@@ -1024,5 +1024,6 @@
 	"bulkUploadNotificationText":"Upload the file with not more than 150 records.",
 	"myReportsLabel":"My Reports",
 	"teamReportsLabel":"Team Reports",
-	"orgReportLabel":"Org. Reports"
+	"orgReportLabel":"Org. Reports",
+	"myOkrProgressReportLabel":"My OKR Progress"
 }
