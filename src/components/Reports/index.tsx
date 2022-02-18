@@ -31,10 +31,10 @@ const Reports = (props: any) => {
 					</Box>
 				</ReportTabPanel>
 				<ReportTabPanel value={tabSelected} index={1}>
-					team
+					Team Report
 				</ReportTabPanel>
 				<ReportTabPanel value={tabSelected} index={2}>
-					team2
+					Org Report
 				</ReportTabPanel>
 			</Box>
 		</>
