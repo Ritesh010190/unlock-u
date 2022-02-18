@@ -5,6 +5,8 @@ import { AppleWatchGauge } from './circular';
 import { Line } from './splineChart';
 import { Header } from './Header';
 import { ReportTabPanel } from './HeaderTabs';
+import './style/main.scss';
+
 const Reports = (props: any) => {
 	const [tabSelected, setTabSelected] = useState<Number>(0);
 	const handleTabChange = (event: any, newValue: Number) => {
