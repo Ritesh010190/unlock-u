@@ -2,6 +2,7 @@
  * Sample for Spline series
  */
 import * as React from 'react';
+import { Box } from '@material-ui/core';
 import {
 	ChartComponent,
 	SeriesCollectionDirective,
@@ -71,7 +72,7 @@ const SAMPLE_CSS = `
 export class Line extends SampleBase {
 	render() {
 		return (
-			<div className='control-pane'>
+			<Box className='control-pane'>
 				<style>{SAMPLE_CSS}</style>
 				<div className='control-section'>
 					<ChartComponent
@@ -84,7 +85,8 @@ export class Line extends SampleBase {
 							majorGridLines: { width: 0 },
 							labelIntersectAction: 'Rotate90',
 						}}
-						width={Browser.isDevice ? '100%' : '60%'}
+						// width={Browser.isDevice ? '100%' : '60%'}
+						width={'100%'}
 						chartArea={{ border: { width: 0 } }}
 						load={this.load.bind(this)}
 						primaryYAxis={{
@@ -146,7 +148,7 @@ export class Line extends SampleBase {
 						</SeriesCollectionDirective>
 					</ChartComponent>
 				</div>
-			</div>
+			</Box>
 		);
 	}
 	onChartLoad(args) {

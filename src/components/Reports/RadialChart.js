@@ -43,8 +43,6 @@ export class RadialChart extends SampleBase {
 							lineStyle={{ width: 0 }}
 							labelStyle={{
 								font: {
-									fontWeight: 'Roboto',
-									fontStyle: 'Regular',
 									size: '0px',
 									color: 'white',
 								},
@@ -53,7 +51,7 @@ export class RadialChart extends SampleBase {
 							}}
 							majorTicks={{ height: 0 }}
 							minorTicks={{ height: 0 }}
-							tooltip='sw'
+							//tooltip='sw'
 						>
 							<RangesDirective>
 								<RangeDirective

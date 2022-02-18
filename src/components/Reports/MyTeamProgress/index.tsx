@@ -29,11 +29,11 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 					<ReportFilter />
 				</Box>
 			</Box>
-			<Box className='reports-card'>
-				<Box>
+			<Box className='reports-card col-full'>
+				<Box className='report-col col-one-third'>
 					<RadialChart {...props} t={t} />
 				</Box>
-				<Box>
+				<Box className='report-col col-two-thirds'>
 					<Line />
 				</Box>
 			</Box>
