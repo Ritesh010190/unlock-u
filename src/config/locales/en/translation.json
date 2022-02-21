@@ -1029,5 +1029,7 @@
 	"myOkrProgressReportLabel":"My OKR Progress",
 	"meLabel":"Me",
 	"myTeamsMemberLabel":"My Teams Members",
-	"orgMembersLabel":"Org. Members"
+	"orgMembersLabel":"Org. Members",
+	"overallPerformanceLabel":"Overall Performance",
+	"fourWeekReportLabel":"4 Weeks Report"
 }

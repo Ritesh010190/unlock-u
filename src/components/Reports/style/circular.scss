@@ -1,8 +1,10 @@
 .circular-legend {
+	margin-top: 8px;
 	ul {
 		@include flex;
 		li {
 			display: block;
+			padding: 0;
 		}
 	}
 	.legend-color {
@@ -16,5 +18,13 @@
 	.MuiTypography-body2 {
 		font-weight: $fontSemiBold;
 		opacity: 0.6;
+	}
+}
+.circular-chart {
+	//width: 100%;
+	//text-align: center;
+	.e-circulargauge {
+		@include flex;
+		@include justify-content(center);
 	}
 }

@@ -10,7 +10,7 @@
 @import '../../Admin/styles/tabsHeader.scss';
 @import '../../Admin/styles/drawer.scss';
 @import '../../Admin/styles/editor.scss';
-@import './legend.scss';
+@import './circular.scss';
 
 .main-wrapper {
 	max-width: 100%;
@@ -182,6 +182,10 @@ body.admin-body-class {
 		background: $whiteColor;
 		border: 1.4px solid $otherColor7;
 		@include border-radius(6px);
+		.MuiTypography-h4 {
+			margin-bottom: 1.125em;
+			font-weight: $fontSemiBold;
+		}
 	}
 }
 /**tabs overwrite css**/
