@@ -52,7 +52,7 @@ const ReportFilter: React.FC<any> = (props: any) => {
 												<Avatar src={''}>GM</Avatar>
 											</ListItemAvatar>
 											<Box className='team-info'>
-												<Typography variant='h4'>Team Name</Typography>
+												<Typography variant='h5'>Team Name</Typography>
 												<Box display='flex'>
 													<Typography variant='subtitle2'>
 														<TeamUserIcon /> 8
@@ -69,7 +69,7 @@ const ReportFilter: React.FC<any> = (props: any) => {
 							</Box>
 							<Box className='col'>
 								<FormControlLabel
-									label='By Team'
+									label='Nature of OKRs'
 									control={
 										<Checkbox onChange={(e) => ''} icon={<BorderCheckboxIcon />} checkedIcon={<CheckedIcon />} />
 									}
@@ -81,6 +81,14 @@ const ReportFilter: React.FC<any> = (props: any) => {
 												<Checkbox onChange={(e) => ''} icon={<BorderCheckboxIcon />} checkedIcon={<CheckedIcon />} />
 											}
 											label='Operational'
+										/>
+									</ListItem>
+									<ListItem component='div' key={'index'}>
+										<FormControlLabel
+											control={
+												<Checkbox onChange={(e) => ''} icon={<BorderCheckboxIcon />} checkedIcon={<CheckedIcon />} />
+											}
+											label='Aspirational'
 										/>
 									</ListItem>
 								</List>

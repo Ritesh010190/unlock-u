@@ -3,13 +3,43 @@
 .filter-popover {
 	background: $whiteColor;
 	@include border-radius(6px);
-	padding: 15px 20px;
+	padding: 12px;
 	min-width: 543px;
 	position: absolute;
 	top: 32px;
 	right: 0;
 	@include box-shadow(0px 4px 10px rgba(41, 41, 41, 0.15));
 	z-index: 999;
+	.filter-popover-inner {
+		@include flex;
+		.MuiFormControlLabel-root {
+			margin-left: 0;
+			.MuiTypography-body1 {
+				font-size: 12px !important;
+				font-weight: bold !important;
+				text-transform: uppercase;
+				color: #738fb5;
+			}
+		}
+
+		.col {
+			padding-right: 20px;
+			&:first-child {
+				.filter-list {
+					border-left: 0;
+					padding-left: 0;
+				}
+			}
+		}
+		.filter-list {
+			padding: 0 20px;
+			border-left: 1px solid#EFEFEF;
+			margin-top: 10px;
+			.MuiListItem-root {
+				padding: 0em;
+			}
+		}
+	}
 }
 .report-filter {
 	position: relative;
