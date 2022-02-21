@@ -93,6 +93,7 @@ export class RadialChart extends SampleBase {
 									markerWidth={60}
 									markerHeight={60}
 									roundedCornerRadius={60}
+									animation={{ enable: false }}
 								/>
 								<PointerDirective
 									animation={{ enable: true }}
