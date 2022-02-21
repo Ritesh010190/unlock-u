@@ -3,6 +3,7 @@ import {
 	Box,
 	Checkbox,
 	ClickAwayListener,
+	FormControlLabel,
 	List,
 	ListItem,
 	ListItemAvatar,
@@ -33,30 +34,57 @@ const ReportFilter: React.FC<any> = (props: any) => {
 					<Box className='filter-popover'>
 						<Box className='connnector-icon'></Box>
 						<Box className='filter-popover-inner'>
-							<List className='user-team-lists-inner' component='div' disablePadding>
-								<ListItem component='div' key={'index'}>
-									<ListItemIcon>
+							<Box className='col'>
+								<FormControlLabel
+									label='By Team'
+									control={
 										<Checkbox onChange={(e) => ''} icon={<BorderCheckboxIcon />} checkedIcon={<CheckedIcon />} />
-									</ListItemIcon>
-									<ListItemText className='team-details' disableTypography>
-										<ListItemAvatar>
-											<Avatar src={''}>GM</Avatar>
-										</ListItemAvatar>
-										<Box className='team-info'>
-											<Typography variant='h4'>Team Name</Typography>
-											<Box display='flex'>
-												<Typography variant='subtitle2'>
-													<TeamUserIcon /> 8
-												</Typography>
-												<Typography variant='subtitle2'>
-													<UserReportingToIcon />
-													hr
-												</Typography>
+									}
+								/>
+
+								<List className='filter-list' component='div' disablePadding>
+									<ListItem component='div' key={'index'}>
+										<ListItemIcon>
+											<Checkbox onChange={(e) => ''} icon={<BorderCheckboxIcon />} checkedIcon={<CheckedIcon />} />
+										</ListItemIcon>
+										<ListItemText className='team-details' disableTypography>
+											<ListItemAvatar>
+												<Avatar src={''}>GM</Avatar>
+											</ListItemAvatar>
+											<Box className='team-info'>
+												<Typography variant='h4'>Team Name</Typography>
+												<Box display='flex'>
+													<Typography variant='subtitle2'>
+														<TeamUserIcon /> 8
+													</Typography>
+													<Typography variant='subtitle2'>
+														<UserReportingToIcon />
+														hr
+													</Typography>
+												</Box>
 											</Box>
-										</Box>
-									</ListItemText>
-								</ListItem>
-							</List>
+										</ListItemText>
+									</ListItem>
+								</List>
+							</Box>
+							<Box className='col'>
+								<FormControlLabel
+									label='By Team'
+									control={
+										<Checkbox onChange={(e) => ''} icon={<BorderCheckboxIcon />} checkedIcon={<CheckedIcon />} />
+									}
+								/>
+								<List className='filter-list' component='div' disablePadding>
+									<ListItem component='div' key={'index'}>
+										<FormControlLabel
+											control={
+												<Checkbox onChange={(e) => ''} icon={<BorderCheckboxIcon />} checkedIcon={<CheckedIcon />} />
+											}
+											label='Operational'
+										/>
+									</ListItem>
+								</List>
+							</Box>
 						</Box>
 					</Box>
 				)}
