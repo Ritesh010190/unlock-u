@@ -10,6 +10,7 @@
 @import '../../Admin/styles/tabsHeader.scss';
 @import '../../Admin/styles/drawer.scss';
 @import '../../Admin/styles/editor.scss';
+@import './circular.scss';
 
 .main-wrapper {
 	max-width: 100%;
@@ -21,6 +22,9 @@
 .reports-wrapper {
 	.page-content-wrapper {
 		padding: 0 60px;
+	}
+	.page-subheader {
+		padding-bottom: 1.5em;
 	}
 }
 
@@ -122,49 +126,77 @@ body.admin-body-class {
 	}
 }
 
-.okr-reports-area{
-	.reports-head{
+.okr-reports-area {
+	.col-full {
+		width: 100%;
+	}
+	.col-half {
+		width: 50%;
+	}
+	.col-one-third {
+		width: 33.3333%;
+	}
+	.col-two-thirds {
+		width: 66.6666%;
+	}
+	.reports-head {
 		@include flex;
 		@include align-items(center);
 		@include justify-content(space-between);
 		padding: 1em 0 0.75em;
-		.reports-head-left{
+		.reports-head-left {
 			@include flex;
 			@include align-items(center);
-			.MuiButton-root{
+			.MuiButton-root {
 				margin: 0.25em 0 0 0.5em;
 				padding: 0;
-				svg{
+				svg {
 					width: 16px;
 					height: 16px;
-					path{
+					path {
 						fill: $primaryColor1;
 					}
 				}
-				&:hover{
+				&:hover {
 					background: transparent;
 				}
 			}
 		}
-		.reports-head-right{
-			.MuiButton-root{
+		.reports-head-right {
+			.MuiButton-root {
 				padding: 0.375em 1em;
 				font-size: $fontSize4;
 				background: #deecfe;
 				border: 1.4px solid $otherColor7;
 				@include border-radius(43px);
-				svg{
-					margin-right: 0.5em;	
+				svg {
+					margin-right: 0.5em;
 				}
-			}	
+			}
 		}
 	}
-	.reports-card{
+	.reports-card {
 		padding: 1.5em;
 		@include flex;
 		@include justify-content('space-between');
 		background: $whiteColor;
 		border: 1.4px solid $otherColor7;
 		@include border-radius(6px);
+		.MuiTypography-h4 {
+			margin-bottom: 1.125em;
+			font-weight: $fontSemiBold;
+		}
+	}
+}
+/**tabs overwrite css**/
+.report-tabs {
+	.MuiTab-root {
+		padding-top: 6px;
+		.MuiTab-wrapper {
+			svg {
+				width: 14px;
+				height: 14px;
+			}
+		}
 	}
 }

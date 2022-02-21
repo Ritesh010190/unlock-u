@@ -6,8 +6,6 @@ import { Header } from './Header';
 import { ReportTabPanel } from './HeaderTabs';
 import { useTranslation } from 'react-i18next';
 import './style/main.scss';
-import { OKRButton } from '../Common/OKRButton';
-import { ReportsFilterIcon, ReportsTooltipIcon } from './svg/CommonSvgIcon';
 import MyTeamsProgress from './MyTeamProgress';
 import OrgReports from './OrgReports';
 import TeamReports from './TeamReports';

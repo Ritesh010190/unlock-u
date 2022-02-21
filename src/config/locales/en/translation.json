@@ -898,6 +898,7 @@
 	"roleDeletedMsg": "Role Deleted Successfully",
 	"roleNameUpdateSuccess": "Role Name updated successfully",
 	"manageRolesAndUsers": "Manage Roles and Users",
+	"manageRolesAndMembers": "Manage Roles and Members",
 	"defaultRoleMessage": "This is a default role and cannot be made inactive",
 	"PermissionsText": "Permissions",
 	"disabledRemovePermission": "Users cannot be removed from the default User role. Assign this user a different role and the user would be removed from User role",
@@ -1025,5 +1026,10 @@
 	"myReportsLabel":"My Reports",
 	"teamReportsLabel":"Team Reports",
 	"orgReportLabel":"Org. Reports",
-	"myOkrProgressReportLabel":"My OKR Progress"
+	"myOkrProgressReportLabel":"My OKR Progress",
+	"meLabel":"Me",
+	"myTeamsMemberLabel":"My Teams Members",
+	"orgMembersLabel":"Org. Members",
+	"overallPerformanceLabel":"Overall Performance",
+	"fourWeekReportLabel":"4 Weeks Report"
 }

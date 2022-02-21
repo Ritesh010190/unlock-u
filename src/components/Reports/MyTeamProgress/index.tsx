@@ -10,7 +10,6 @@ import ReportFilter from '../Filters';
 const MyTeamsProgress: React.FC<any> = (props: any) => {
 	const { teamData } = props;
 	const { t } = useTranslation();
-
 	React.useEffect(() => {
 		//Call Team data
 	}, []);
@@ -25,15 +24,16 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 					</Tooltip>
 				</Box>
 				<Box className='reports-head-right'>
-					<OKRButton icon={<ReportsFilterIcon />} text='Filters' />
-					<ReportFilter />
+					<ReportFilter {...props} />
 				</Box>
 			</Box>
-			<Box className='reports-card'>
-				<Box>
-					<RadialChart />
+			<Box className='reports-card col-full'>
+				<Box className='report-col col-one-third'>
+					<Typography variant='h4'>{t('overallPerformanceLabel')}</Typography>
+					<RadialChart {...props} t={t} />
 				</Box>
-				<Box>
+				<Box className='report-col col-two-thirds'>
+					<Typography variant='h4'>{t('fourWeekReportLabel')}</Typography>
 					<Line />
 				</Box>
 			</Box>
