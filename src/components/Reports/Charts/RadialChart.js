@@ -109,12 +109,12 @@ export class RadialChart extends SampleBase {
                                             <PointersDirective>
                                                 <PointerDirective
                                                     type='Marker'
-                                                    value={25}
                                                     markerShape='Image'
                                                     imageUrl='https://unlockokrblobcdndev.azureedge.net/e648628f-f65c-40cc-8a28-c601daf26a89/ProfileImage/2cae35e2-ba69-44bd-9d59-91875e3e3bd7.jpg'
                                                     radius='0'
-                                                    markerWidth={90}
-                                                    markerHeight={90}
+                                                    roundedCornerRadius={20}
+                                                    markerWidth={70}
+                                                    markerHeight={70}
                                                 />
                                                 <PointerDirective
                                                     animation={{ enable: true }}
