@@ -8,12 +8,26 @@ import { useTranslation } from 'react-i18next';
 import ReportFilter from '../Filters';
 
 const MyTeamsProgress: React.FC<any> = (props: any) => {
-	const { teamData } = props;
+	const { teamData, getTeamProgressDetails } = props;
 	const { t } = useTranslation();
 
 	React.useEffect(() => {
 		//Call Team data
+		getTeamProgress();
 	}, []);
+
+	const getTeamProgress = () => {
+		const data = `id=${1}`
+		getTeamProgressDetails(data);
+	}
+
+	const handleFilterOption = (e: any, filterType: string) => {
+
+	}
+
+	const handleClearAllFilter = () => {
+
+	}
 
 	return (
 		<>
@@ -26,7 +40,11 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 				</Box>
 				<Box className='reports-head-right'>
 					<OKRButton icon={<ReportsFilterIcon />} text='Filters' />
-					<ReportFilter />
+					<ReportFilter
+						{...props} 
+						handleFilterOption={handleFilterOption}
+						handleClearAllFilter={handleClearAllFilter}
+					/>
 				</Box>
 			</Box>
 			<Box className='reports-card'>

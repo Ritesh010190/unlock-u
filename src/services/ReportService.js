@@ -7,6 +7,7 @@ import {
 	LEAST_RISK_OKR_REPORT,
 	LEAST_RISK_KR_REPORT,
 	GET_TEAMS_PERFORMANCE,
+	GET_TEAMS_PROGRESS,
 } from '../config/api-url';
 
 export const getAvgOkrReportApi = (data) => getRequest(`${AVG_OKR_REPORT}?${data}`, data);
@@ -16,3 +17,5 @@ export const getWeeklyKrGrowthReportApi = (data) => getRequest(`${WEEKLY_KR_GROW
 export const getLeastRiskOkrReportApi = (data) => getRequest(`${LEAST_RISK_OKR_REPORT}?${data}`, data);
 export const getLeastRiskKrReportApi = (data) => getRequest(`${LEAST_RISK_KR_REPORT}?${data}`, data);
 export const getTeamsPerformanceApi = (data) => getRequest(`${GET_TEAMS_PERFORMANCE}?${data}`, data);
+
+export const getTeamsProgressApi = (data) => getRequest(`${GET_TEAMS_PROGRESS}?${data}`, data);

@@ -9,6 +9,7 @@ import {
 	getLeastRiskOkrReport,
 	getLeastRiskKrReport,
 	getTeamPerformance,
+	getTeamProgressDetails,
 } from '../../action/report';
 import Reports from '../../components/Reports';
 import { updatePage, updateRoute, showLoader, updatePrevRoute } from '../../action/common';
@@ -41,6 +42,7 @@ const mapDispatchToProps = (dispatch) =>
 			showLoader,
 			updatePrevRoute,
 			getTeamPerformance,
+			getTeamProgressDetails,
 		},
 		dispatch
 	);
