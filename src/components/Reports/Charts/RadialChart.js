@@ -1,0 +1,163 @@
+import { render } from 'react-dom';
+import * as React from 'react';
+import { Box, List, ListItem, Typography } from '@material-ui/core';
+import {
+	GaugeTooltip,
+	CircularGaugeComponent,
+	AxesDirective,
+	AxisDirective,
+	Inject,
+	Annotations,
+	PointersDirective,
+	PointerDirective,
+	RangesDirective,
+	RangeDirective,
+} from '@syncfusion/ej2-react-circulargauge';
+import { SampleBase } from './sample-base';
+import { OrgIcon } from '../svg/CommonSvgIcon';
+export class RadialChart extends SampleBase {
+	render() {
+		return (
+			<Box className='radial-chart'>
+				<Box className='radial-chart-area'>
+					<Box className='radial-chart-ct-image'>
+						<img
+							src='https://unlockokrblobcdndev.azureedge.net/e648628f-f65c-40cc-8a28-c601daf26a89/ProfileImage/2cae35e2-ba69-44bd-9d59-91875e3e3bd7.jpg'
+							alt='logged-in-user'
+						/>
+						{/* for team report */}
+						{/* <OrgIcon /> */}
+					</Box>
+					<CircularGaugeComponent
+						id='circular'
+						height={'260px'}
+						width={'260px'}
+						tooltip={{
+							type: ['Pointer', 'Annotation'],
+							enable: true,
+							showAtMousePosition: true,
+							// template: 'Value ${value}',
+							enableAnimation: false,
+							//annotationSettings: { template: '<div>CircularGauge</div>' },
+							//rangeSettings: { fill: 'yellow' },
+						}}
+					>
+						<Inject services={[Annotations, GaugeTooltip]} />
+						<AxesDirective>
+							<AxisDirective
+								startAngle={0}
+								endAngle={360}
+								minimum={0}
+								maximum={100}
+								lineStyle={{ width: 0 }}
+								labelStyle={{
+									font: {
+										size: '0px',
+										color: 'white',
+									},
+									position: 'Inside',
+									useRangeColor: true,
+								}}
+								majorTicks={{ height: 0 }}
+								minorTicks={{ height: 0 }}
+								//tooltip='sw'
+							>
+								<RangesDirective>
+									<RangeDirective
+										start={0}
+										end={100}
+										radius='120%'
+										startWidth={20}
+										endWidth={20}
+										color='#F4F1F8'
+										opacity={0.5}
+									></RangeDirective>
+									<RangeDirective
+										start={0}
+										end={100}
+										radius='95%'
+										startWidth={20}
+										endWidth={20}
+										color='#F4F1F8'
+										opacity={0.5}
+									></RangeDirective>
+									<RangeDirective
+										start={0}
+										end={100}
+										radius='70%'
+										startWidth={20}
+										endWidth={20}
+										color='#F4F1F8'
+										opacity={0.5}
+									></RangeDirective>
+								</RangesDirective>
+								<PointersDirective>
+									{/* <PointerDirective
+										type='Marker'
+										value={25}
+										markerShape='Image'
+										//radius='90%'
+										imageUrl='https://unlockokrblobcdndev.azureedge.net/e648628f-f65c-40cc-8a28-c601daf26a89/ProfileImage/2cae35e2-ba69-44bd-9d59-91875e3e3bd7.jpg'
+										radius='0'
+										markerWidth={60}
+										markerHeight={60}
+										roundedCornerRadius={60}
+										animation={{ enable: false }}
+									/> */}
+									<PointerDirective
+										animation={{ enable: true }}
+										value={43}
+										radius='120%'
+										color='#FA989D'
+										pointerWidth={20}
+										type='RangeBar'
+										roundedCornerRadius={15}
+									/>
+									<PointerDirective
+										animation={{ enable: true }}
+										value={33}
+										radius='95%'
+										color='#8FC3F6'
+										pointerWidth={20}
+										type='RangeBar'
+										roundedCornerRadius={15}
+									/>
+									<PointerDirective
+										animation={{ enable: true }}
+										value={33}
+										radius='70%'
+										color='#6C5BFA'
+										pointerWidth={20}
+										type='RangeBar'
+										roundedCornerRadius={15}
+									/>
+								</PointersDirective>
+							</AxisDirective>
+						</AxesDirective>
+					</CircularGaugeComponent>
+				</Box>
+				<Box className='radial-legend'>
+					<List component='ul' disablePadding>
+						<ListItem>
+							<Typography className='legend-color' style={{ background: '#6C5BFA' }}></Typography>
+							<Typography>38.50%</Typography>
+							<Typography variant='body2'>{this.props.t('meLabel')}</Typography>
+						</ListItem>
+						<ListItem>
+							<Typography className='legend-color' style={{ background: '#8FC3F6' }}></Typography>
+							<Typography>33%</Typography>
+							<Typography variant='body2'>{this.props.t('myTeamsMemberLabel')}</Typography>
+						</ListItem>
+						<ListItem>
+							<Typography className='legend-color' style={{ background: '#FA989D' }}></Typography>
+							<Typography>42%</Typography>
+							<Typography variant='body2'>{this.props.t('orgMembersLabel')}</Typography>
+						</ListItem>
+					</List>
+				</Box>
+			</Box>
+		);
+	}
+}
+
+// render(<AppleWatchGauge />, document.getElementById('sample'));

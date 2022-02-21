@@ -1,11 +1,14 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useState, useEffect, useRef } from 'react';
-import { Box } from '@material-ui/core';
+import { Box, Tooltip, Typography } from '@material-ui/core';
+import { Line } from './Charts/splineChart';
 import { Header } from './Header';
 import { ReportTabPanel } from './HeaderTabs';
 import { useTranslation } from 'react-i18next';
 import './style/main.scss';
 import MyTeamsProgress from './MyTeamProgress';
+import OrgReports from './OrgReports';
+import TeamReports from './TeamReports';
 const Reports = (props: any) => {
 	const [tabSelected, setTabSelected] = useState<Number>(0);
 	const { t } = useTranslation();
@@ -21,10 +24,10 @@ const Reports = (props: any) => {
 						<MyTeamsProgress />
 					</ReportTabPanel>
 					<ReportTabPanel value={tabSelected} index={1}>
-						Team Report
+						<TeamReports />
 					</ReportTabPanel>
 					<ReportTabPanel value={tabSelected} index={2}>
-						Org Report
+						<OrgReports />
 					</ReportTabPanel>
 				</Box>
 			</Box>
