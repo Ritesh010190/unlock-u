@@ -4,7 +4,6 @@ import { Box, Typography, Button, Menu, MenuItem, IconButton, makeStyles, Toolti
 import { useTranslation } from 'react-i18next';
 import { CombinationChart } from '../Charts/CombinationChart';
 
-
 const TeamReports = (props: any) => {
 	const {
 		showLoader,

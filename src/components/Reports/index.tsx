@@ -23,13 +23,13 @@ const Reports = (props: any) => {
 			<Box className='page-content-wrapper'>
 				<Box className='okr-reports-area'>
 					<ReportTabPanel value={tabSelected} index={0}>
-						<MyTeamsProgress/>
+						<MyTeamsProgress />
 					</ReportTabPanel>
 					<ReportTabPanel value={tabSelected} index={1}>
 						<TeamReports />
 					</ReportTabPanel>
 					<ReportTabPanel value={tabSelected} index={2}>
-						<OrgReports/>
+						<OrgReports />
 					</ReportTabPanel>
 				</Box>
 			</Box>

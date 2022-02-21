@@ -109,8 +109,9 @@ export class HeatChart extends SampleBase {
 							},
 						}}
 						load={this.load.bind(this)}
-                        tooltipRender={this.tooltipTemplate}>
-                        <Inject services={[Legend, Tooltip, Adaptor]} />
+						tooltipRender={this.tooltipTemplate}
+					>
+						<Inject services={[Legend, Tooltip, Adaptor]} />
 					</HeatMapComponent>
 				</div>
 			</div>
@@ -122,8 +123,8 @@ export class HeatChart extends SampleBase {
 		selectedTheme = selectedTheme ? selectedTheme : 'Material';
 		args.heatmap.theme = selectedTheme.charAt(0).toUpperCase() + selectedTheme.slice(1);
 	}
-	
-    tooltipTemplate(args) {
-        args.content = [args.yLabel + ' | ' + args.xLabel + ' : ' + args.value];
-    };
+
+	tooltipTemplate(args) {
+		args.content = [args.yLabel + ' | ' + args.xLabel + ' : ' + args.value];
+	}
 }
