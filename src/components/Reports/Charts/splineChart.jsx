@@ -11,7 +11,7 @@ import {
 	DateTime,
 	Legend,
 	LineSeries,
-	Tooltip
+	Tooltip,
 } from '@syncfusion/ej2-react-charts';
 import { Browser } from '@syncfusion/ej2-base';
 import { SampleBase } from './sample-base';

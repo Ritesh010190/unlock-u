@@ -19,7 +19,6 @@ import { OrgIcon } from '../svg/CommonSvgIcon';
 export class RadialChart extends SampleBase {
 	constructor() {
 		super(...arguments);
-		
 	}
 	render() {
 		return (
