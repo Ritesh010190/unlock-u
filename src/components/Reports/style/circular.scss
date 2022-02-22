@@ -61,3 +61,21 @@
 		opacity: 0.6;
 	}
 }
+/** Default legend **/
+.chart-legend-default{
+	.MuiList-root{
+		@include flex;
+		.MuiListItem-root{
+			width: auto;
+			.legend-cirlce{
+				width: 8px;
+				height: 8px;
+				margin-right: 6px;
+				@include border-radius(8px);
+			}
+			.MuiTypography-body2{
+				font-size: $fontSize4;
+			}
+		}
+	}
+}

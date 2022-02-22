@@ -2,7 +2,7 @@
  * Sample for Area series
  */
 import * as React from 'react';
-import { Box } from '@material-ui/core';
+import { Box, List, ListItem, Typography } from '@material-ui/core';
 import {
 	ChartComponent,
 	SeriesCollectionDirective,
@@ -32,19 +32,14 @@ export let data3 = [
 	{ x: new Date(2004, 0, 1), y: 21 },
 	{ x: new Date(2005, 0, 1), y: 46 },
 ];
-const SAMPLE_CSS = `
-     .control-fluid {
-         padding: 0px !important;
-     }`;
 /**
  * Area sample
  */
 export class Line extends SampleBase {
 	render() {
 		return (
-			<Box className='control-pane'>
-				<style>{SAMPLE_CSS}</style>
-				<Box className='control-section'>
+			<Box className='spline-chart'>
+				<Box className='spline-chart-area'>
 					<ChartComponent
 						id='charts'
 						primaryXAxis={{
@@ -148,6 +143,22 @@ export class Line extends SampleBase {
 							></SeriesDirective>
 						</SeriesCollectionDirective>
 					</ChartComponent>
+				</Box>
+				<Box className='chart-legend-default'>
+					<List component='ul' disablePadding>
+						<ListItem>
+							<Typography className='legend-cirlce' style={{ background: '#6C5BFA' }}></Typography>
+							<Typography variant='body2'>Me</Typography>
+						</ListItem>
+						<ListItem>
+							<Typography className='legend-cirlce' style={{ background: '#8FC3F6' }}></Typography>
+							<Typography variant='body2'>My Team Members</Typography>
+						</ListItem>
+						<ListItem>
+							<Typography className='legend-cirlce' style={{ background: '#FA989D' }}></Typography>
+							<Typography variant='body2'>Org. Members</Typography>
+						</ListItem>
+					</List>
 				</Box>
 			</Box>
 		);
