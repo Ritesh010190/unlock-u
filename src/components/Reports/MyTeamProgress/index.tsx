@@ -67,7 +67,11 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 
 	}
 
-	const handleApplyFilter = (e) => {
+	const handleApplyFilter = () => {
+
+	}
+
+	const handleResetFilter = () => {
 		
 	}
 
@@ -86,7 +90,9 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 						secondFiltersOption={nature}
 						handleFilterOption={handleFilterOption}
 						handleClearAllFilter={handleClearAllFilter}
-						handleApplyFilter={handleApplyFilter} />
+						handleApplyFilter={handleApplyFilter}
+						handleResetFilter={handleResetFilter}
+					/>
 				</Box>
 			</Box>
 			<Box className='reports-card col-full'>
