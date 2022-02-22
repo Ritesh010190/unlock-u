@@ -15,7 +15,20 @@ import {
 } from '@syncfusion/ej2-react-circulargauge';
 import { SampleBase } from './sample-base';
 import { OrgIcon } from '../svg/CommonSvgIcon';
+
 export class RadialChart extends SampleBase {
+	constructor() {
+        super(...arguments);
+        this.tooltip = {
+            enable: true,
+            template: "<div style={{ border: '1px solid black', backgroundColor: 'red', padding: '2px', float: 'right', lineHeight: '20px', textAlign: 'center' }}> \
+			<div style={{ color: 'blue', padding: '2px', fontSize: '14px', fontStyle: 'medium', fontFamily: \
+			 'Roboto', float: 'right', lineHeight: '20px', textAlign: 'center', paddingRight: '6px' }}> \
+			  <span>Test HERE</span> \
+			</div> \
+		  </div>"
+        };
+    }
 	render() {
 		return (
 			<Box className='radial-chart'>
@@ -37,15 +50,8 @@ export class RadialChart extends SampleBase {
 						id='circular'
 						height={'260px'}
 						width={'260px'}
-						tooltip={{
-							type: ['Pointer', 'Annotation'],
-							enable: true,
-							showAtMousePosition: true,
-							// template: 'Value ${value}',
-							enableAnimation: false,
-							//annotationSettings: { template: '<div>CircularGauge</div>' },
-							//rangeSettings: { fill: 'yellow' },
-						}}
+						
+						tooltip={this.tooltip}
 					>
 						<Inject services={[Annotations, GaugeTooltip]} />
 						<AxesDirective>
@@ -164,5 +170,6 @@ export class RadialChart extends SampleBase {
 		);
 	}
 }
+
 
 // render(<AppleWatchGauge />, document.getElementById('sample'));
