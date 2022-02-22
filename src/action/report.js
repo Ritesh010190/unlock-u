@@ -6,8 +6,10 @@ import {
 	getLeastRiskOkrReportApi,
 	getLeastRiskKrReportApi,
 	getTeamsPerformanceApi,
+	getTeamsProgressApi,
 } from '../services/ReportService';
-
+import * as actionTypes from './actionTypes';
+import { showLoader } from './common';
 export const getAvgOkrReport = (data) => {
 	return () => {
 		return getAvgOkrReportApi(data);
@@ -47,5 +49,40 @@ export const getLeastRiskKrReport = (data) => {
 export const getTeamPerformance = (data) => {
 	return () => {
 		return getTeamsPerformanceApi(data);
+	};
+};
+
+
+/** Get Team Progress */
+
+const fetchTeamProgressPending = () => ({
+	type: actionTypes.FETCH_TEAM_PROGRESS_PENDING,
+});
+const fetchTeamProgressCompleted = (payload) => ({
+	type: actionTypes.FETCH_TEAM_PROGRESS_SUCCESS,
+	payload,
+});
+const fetchTeamProgressFailed = (error) => ({
+	type: actionTypes.FETCH_TEAM_PROGRESS_FAILED,
+	error,
+});
+
+export const getTeamProgressDetails = (data) => {
+	return (dispatch) => {
+		dispatch(showLoader(true));
+		dispatch(fetchTeamProgressPending());
+		return getTeamsProgressApi(data)
+			.then((response) => {
+				if (response.status === 200) {
+					dispatch(fetchTeamProgressCompleted(response.data));
+				} else {
+					dispatch(fetchTeamProgressFailed('error'));
+				}
+				dispatch(showLoader(false));
+			})
+			.catch((error) => {
+				dispatch(fetchTeamProgressFailed(error));
+				dispatch(showLoader(false));
+			});
 	};
 };
