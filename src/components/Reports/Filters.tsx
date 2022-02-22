@@ -19,6 +19,8 @@ import './style/filter.scss';
 import { ReportsFilterIcon } from './svg/CommonSvgIcon';
 
 const ReportFilter: React.FC<any> = (props: any) => {
+	const { secondFiltersOption, handleFilterOption, handleApplyFilter } = props;
+	console.log(props);
 	const [anchorEl, setAnchorEl] = React.useState<boolean>(false);
 	const handleClick = (event: any) => {
 		setAnchorEl((prev) => !prev);
@@ -71,29 +73,37 @@ const ReportFilter: React.FC<any> = (props: any) => {
 								<FormControlLabel
 									label='Nature of OKRs'
 									control={
-										<Checkbox onChange={(e) => ''} icon={<BorderCheckboxIcon />} checkedIcon={<CheckedIcon />} />
+										<Checkbox
+											onChange={(e) => handleFilterOption(e, 'selectAllNature',)}
+											icon={<BorderCheckboxIcon />}
+											checkedIcon={<CheckedIcon />}
+											checked={secondFiltersOption[0].isChecked && secondFiltersOption[1].isChecked}
+											indeterminate={secondFiltersOption[0].isChecked !== secondFiltersOption[1].isChecked}
+										/>
 									}
 								/>
 								<List className='filter-list' component='div' disablePadding>
-									<ListItem component='div' key={'index'}>
-										<FormControlLabel
-											control={
-												<Checkbox onChange={(e) => ''} icon={<BorderCheckboxIcon />} checkedIcon={<CheckedIcon />} />
-											}
-											label='Operational'
-										/>
-									</ListItem>
-									<ListItem component='div' key={'index'}>
-										<FormControlLabel
-											control={
-												<Checkbox onChange={(e) => ''} icon={<BorderCheckboxIcon />} checkedIcon={<CheckedIcon />} />
-											}
-											label='Aspirational'
-										/>
-									</ListItem>
+									{secondFiltersOption && secondFiltersOption.length > 0 &&
+										secondFiltersOption.map((item: any, index: any) => (
+											<ListItem component='div' key={index}>
+												<FormControlLabel
+													control={
+														<Checkbox
+															onChange={(e) => handleFilterOption(e, 'natureOfOkr', item.okrNatureId)}
+															checked={item.isChecked}
+															icon={<BorderCheckboxIcon />}
+															checkedIcon={<CheckedIcon />}
+														/>
+													}
+													label={item.name}
+												/>
+											</ListItem>
+										))
+									}
 								</List>
 							</Box>
 						</Box>
+						<OKRButton text='Apply' handleClick={handleApplyFilter} />
 					</Box>
 				)}
 			</Box>

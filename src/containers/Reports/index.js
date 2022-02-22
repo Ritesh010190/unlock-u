@@ -15,12 +15,13 @@ import Reports from '../../components/Reports';
 import { updatePage, updateRoute, showLoader, updatePrevRoute } from '../../action/common';
 import { resetAlignment } from '../../action/alignment';
 import { resetFeedback, requestOneToOneFeedback } from '../../action/feedback';
-import { resetOkr } from '../../action/myGoal';
+import { resetOkr, getOkrMasterData } from '../../action/myGoal';
 
 const mapStateToProps = (state) => {
 	return {
 		feedbackOneOnOneStatus: state.feedbackReducer.feedback1To1Status,
 		currentRoute: state.commonReducer.currentRoute,
+		okrNatures: state.okrReducer.okrMasterData,
 	};
 };
 
@@ -33,7 +34,7 @@ const mapDispatchToProps = (dispatch) =>
 			getWeeklyKrGrowthReport,
 			getLeastRiskOkrReport,
 			getLeastRiskKrReport,
-			resetOkr,
+			// resetOkr,
 			resetAlignment,
 			resetFeedback,
 			updatePage,
@@ -43,6 +44,7 @@ const mapDispatchToProps = (dispatch) =>
 			updatePrevRoute,
 			getTeamPerformance,
 			getTeamProgressDetails,
+			getOkrMasterData,
 		},
 		dispatch
 	);

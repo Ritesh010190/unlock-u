@@ -8,11 +8,28 @@ import { useTranslation } from 'react-i18next';
 import ReportFilter from '../Filters';
 
 const MyTeamsProgress: React.FC<any> = (props: any) => {
-	const { teamData, getTeamProgressDetails } = props;
+	const { teamData, getTeamProgressDetails, okrNatures } = props;
 	const { t } = useTranslation();
+	const [nature, setNature] = React.useState<any>([]);
 	React.useEffect(() => {
 		//Call Team data
 		getTeamProgress();
+	}, []);
+
+	React.useEffect(() => {
+		if (okrNatures?.okrNature && okrNatures?.okrNature.length) {
+			let checkItem = okrNatures.okrNature.map((item: any) => {
+				return {
+					...item,
+					isChecked: true
+				}
+			})
+			setNature(checkItem);
+		}
+	}, [okrNatures]);
+
+	React.useEffect(() => {
+		props.getOkrMasterData();
 	}, []);
 
 	const getTeamProgress = () => {
@@ -20,12 +37,38 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 		getTeamProgressDetails(data);
 	}
 
-	const handleFilterOption = (e: any, filterType: string) => {
-
+	const handleFilterOption = (e: any, filterType: string, filterId?: number) => {
+		// e.preventDefault();
+		const { checked } = e.target;
+		let natures = [...nature];
+		if (filterType === 'natureOfOkr') {
+			let updateNature = natures.map((item: any) => {
+				if (item.okrNatureId === filterId) {
+					return {
+						...item,
+						isChecked: checked,
+					};
+				}
+				return item;
+			});
+			setNature(updateNature);
+		} else if (filterType === 'selectAllNature') {
+			let updateNature = natures.map((item: any) => {
+				return {
+					...item,
+					isChecked: checked,
+				};
+			});
+			setNature(updateNature);
+		}
 	}
 
 	const handleClearAllFilter = () => {
 
+	}
+
+	const handleApplyFilter = (e) => {
+		
 	}
 
 	return (
@@ -38,9 +81,12 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 					</Tooltip>
 				</Box>
 				<Box className='reports-head-right'>
-					<ReportFilter {...props}
+					<ReportFilter
+						{...props}
+						secondFiltersOption={nature}
 						handleFilterOption={handleFilterOption}
-						handleClearAllFilter={handleClearAllFilter} />
+						handleClearAllFilter={handleClearAllFilter}
+						handleApplyFilter={handleApplyFilter} />
 				</Box>
 			</Box>
 			<Box className='reports-card col-full'>
