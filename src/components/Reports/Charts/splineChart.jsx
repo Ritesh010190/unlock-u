@@ -2,14 +2,15 @@
  * Sample for Area series
  */
 import * as React from 'react';
+import { Box } from '@material-ui/core';
 import {
 	ChartComponent,
 	SeriesCollectionDirective,
 	SeriesDirective,
 	Inject,
 	DateTime,
-	SplineAreaSeries,
 	Legend,
+	LineSeries,
 } from '@syncfusion/ej2-react-charts';
 import { Browser } from '@syncfusion/ej2-base';
 import { SampleBase } from './sample-base';
@@ -59,13 +60,13 @@ const SAMPLE_CSS = `
 export class Line extends SampleBase {
 	render() {
 		return (
-			<div className='control-pane'>
+			<Box className='control-pane'>
 				<style>{SAMPLE_CSS}</style>
-				<div className='control-section'>
+				<Box className='control-section'>
 					<ChartComponent
 						id='charts'
-						style={{ textAlign: 'center' }}
 						primaryXAxis={{
+							//title: { text: 'WEEKS' },
 							valueType: 'DateTime',
 							labelFormat: 'y',
 							majorGridLines: { width: 0 },
@@ -73,6 +74,7 @@ export class Line extends SampleBase {
 							edgeLabelPlacement: 'Shift',
 						}}
 						primaryYAxis={{
+							//title: { text: 'PROGRESS' },
 							labelFormat: '{value}%',
 							lineStyle: { width: 0 },
 							maximum: 4,
@@ -81,44 +83,48 @@ export class Line extends SampleBase {
 							minorTickLines: { width: 0 },
 						}}
 						load={this.load.bind(this)}
-						width={Browser.isDevice ? '100%' : '60%'}
+						//width={Browser.isDevice ? '100%' : '60%'}
+						width={'100%'}
 						chartArea={{ border: { width: 0 } }}
-						title='Inflation Rate in Percentage'
+						//title='4 Weeks Report'
 						loaded={this.onChartLoad.bind(this)}
 					>
-						<Inject services={[SplineAreaSeries, DateTime, Legend]} />
+						<Inject services={[LineSeries, DateTime, Legend]} />
 						<SeriesCollectionDirective>
 							<SeriesDirective
 								dataSource={data1}
 								xName='x'
 								yName='y'
-								name='US'
-								opacity={0.5}
-								type='SplineArea'
+								type='Line'
 								width={2}
+								opacity={0.6}
+								marker={{ visible: true, width: 10, height: 10 }}
+								fill='#FA989D'
 							></SeriesDirective>
 							<SeriesDirective
 								dataSource={data2}
 								xName='x'
 								yName='y'
-								name='France'
-								opacity={0.5}
-								type='SplineArea'
+								type='Line'
 								width={2}
+								opacity={0.6}
+								marker={{ visible: true, width: 10, height: 10 }}
+								fill='#8FC3F6'
 							></SeriesDirective>
 							<SeriesDirective
 								dataSource={data3}
 								xName='x'
 								yName='y'
-								name='Germany'
-								opacity={0.5}
-								type='SplineArea'
+								type='Line'
 								width={2}
+								opacity={0.6}
+								marker={{ visible: true, width: 10, height: 10 }}
+								fill='#6C5BFA'
 							></SeriesDirective>
 						</SeriesCollectionDirective>
 					</ChartComponent>
-				</div>
-			</div>
+				</Box>
+			</Box>
 		);
 	}
 	onChartLoad(args) {
