@@ -72,6 +72,7 @@ interface CreateKeyResultProps {
 	activeOnboardingPanel: any;
 	finalSubmitted?: Boolean;
 	listOkrResult?: any;
+	krFocus?: boolean;
 }
 
 export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
@@ -163,6 +164,13 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		props.setParentKeyAttribute && props.setParentKeyAttribute(keyAttribute);
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [keyAttribute]);
+
+	useEffect(() => {
+		if (krFocus) {
+			inputRefKrType.current?.focus();
+			inputRefKrTypeOther.current?.focus();
+		}
+	}, [props.krFocus]);
 
 	// const handleKRDateChange = (date: Date, _name: String) => {
 	// 	setOpenCalender(false);
