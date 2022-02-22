@@ -28,6 +28,13 @@
 				max-width: 24px;
 				max-height: 24px;
 			}
+			.MuiAvatar-root {
+				width: 69px;
+				height: 69px;
+				font-size: $fontSize2;
+				text-transform: uppercase;
+				font-weight: $fontMedium;
+			}
 		}
 	}
 }
