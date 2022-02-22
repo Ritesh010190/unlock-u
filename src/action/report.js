@@ -52,7 +52,6 @@ export const getTeamPerformance = (data) => {
 	};
 };
 
-
 /** Get Team Progress */
 
 const fetchTeamProgressPending = () => ({

@@ -21,9 +21,9 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 			let checkItem = okrNatures.okrNature.map((item: any) => {
 				return {
 					...item,
-					isChecked: true
-				}
-			})
+					isChecked: true,
+				};
+			});
 			setNature(checkItem);
 		}
 	}, [okrNatures]);
@@ -33,9 +33,9 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 	}, []);
 
 	const getTeamProgress = () => {
-		const data = `id=${1}`
+		const data = `id=${1}`;
 		getTeamProgressDetails(data);
-	}
+	};
 
 	const handleFilterOption = (e: any, filterType: string, filterId?: number) => {
 		// e.preventDefault();
@@ -61,19 +61,13 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 			});
 			setNature(updateNature);
 		}
-	}
+	};
 
-	const handleClearAllFilter = () => {
+	const handleClearAllFilter = () => {};
 
-	}
+	const handleApplyFilter = () => {};
 
-	const handleApplyFilter = () => {
-
-	}
-
-	const handleResetFilter = () => {
-		
-	}
+	const handleResetFilter = () => {};
 
 	return (
 		<>

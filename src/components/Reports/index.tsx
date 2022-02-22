@@ -21,9 +21,7 @@ const Reports = (props: any) => {
 			<Box className='page-content-wrapper'>
 				<Box className='okr-reports-area'>
 					<ReportTabPanel value={tabSelected} index={0}>
-						<MyTeamsProgress 
-							{...props}
-						/>
+						<MyTeamsProgress {...props} />
 					</ReportTabPanel>
 					<ReportTabPanel value={tabSelected} index={1}>
 						<TeamReports />

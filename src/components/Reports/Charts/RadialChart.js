@@ -18,17 +18,18 @@ import { OrgIcon } from '../svg/CommonSvgIcon';
 
 export class RadialChart extends SampleBase {
 	constructor() {
-        super(...arguments);
-        this.tooltip = {
-            enable: true,
-            template: "<div style={{ border: '1px solid black', backgroundColor: 'red', padding: '2px', float: 'right', lineHeight: '20px', textAlign: 'center' }}> \
+		super(...arguments);
+		this.tooltip = {
+			enable: true,
+			template:
+				"<div style={{ border: '1px solid black', backgroundColor: 'red', padding: '2px', float: 'right', lineHeight: '20px', textAlign: 'center' }}> \
 			<div style={{ color: 'blue', padding: '2px', fontSize: '14px', fontStyle: 'medium', fontFamily: \
 			 'Roboto', float: 'right', lineHeight: '20px', textAlign: 'center', paddingRight: '6px' }}> \
 			  <span>Test HERE</span> \
 			</div> \
-		  </div>"
-        };
-    }
+		  </div>",
+		};
+	}
 	render() {
 		return (
 			<Box className='radial-chart'>
@@ -46,13 +47,7 @@ export class RadialChart extends SampleBase {
 						{/* for team report */}
 						{/* <OrgIcon /> */}
 					</Box>
-					<CircularGaugeComponent
-						id='circular'
-						height={'260px'}
-						width={'260px'}
-						
-						tooltip={this.tooltip}
-					>
+					<CircularGaugeComponent id='circular' height={'260px'} width={'260px'} tooltip={this.tooltip}>
 						<Inject services={[Annotations, GaugeTooltip]} />
 						<AxesDirective>
 							<AxisDirective
@@ -170,6 +165,5 @@ export class RadialChart extends SampleBase {
 		);
 	}
 }
-
 
 // render(<AppleWatchGauge />, document.getElementById('sample'));
