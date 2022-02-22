@@ -9,23 +9,26 @@ import {
 	ListItemAvatar,
 	ListItemIcon,
 	ListItemText,
+	Tooltip,
 	Typography,
 } from '@material-ui/core';
 import * as React from 'react';
+import { useTranslation } from 'react-i18next';
 import { CrossIcon, TeamUserIcon, UserReportingToIcon } from '../Admin/svg/CommonSvgIcon';
-import { BorderCheckboxIcon, CheckedIcon } from '../Admin/svg/formElementIcons';
+import { BorderCheckboxIcon, CheckedIcon, ErrorIcon } from '../Admin/svg/formElementIcons';
 import { OKRButton } from '../Common/OKRButton';
 import './style/filter.scss';
 import { ReportsFilterIcon } from './svg/CommonSvgIcon';
 
 const ReportFilter: React.FC<any> = (props: any) => {
-	const [anchorEl, setAnchorEl] = React.useState<boolean>(false);
+	const [anchorEl, setAnchorEl] = React.useState<boolean>(true);
 	const handleClick = (event: any) => {
 		setAnchorEl((prev) => !prev);
 	};
 	const handleClose = (event: any) => {
 		setAnchorEl(false);
 	};
+	const { t } = useTranslation();
 	return (
 		<ClickAwayListener onClickAway={handleClose}>
 			<Box className='report-filter'>
@@ -39,22 +42,28 @@ const ReportFilter: React.FC<any> = (props: any) => {
 					<Box className='filter-popover'>
 						<Box className='connnector-icon'></Box>
 						<Box className='action-btn action-btn-top'>
-							<OKRButton className='btn-text' text={'Reset'} />
-							<OKRButton className='btn-text' icon={<CrossIcon />} />
+							<OKRButton className='btn-link' text={t('resetLabel')} />
+							<OKRButton className='btn-cross' icon={<CrossIcon />} />
 						</Box>
 						<Box className='filter-popover-inner'>
 							<Box className='col-head'>
 								<Box className='col'>
-									<FormControlLabel
-										label='By Team'
-										control={
-											<Checkbox onChange={(e) => ''} icon={<BorderCheckboxIcon />} checkedIcon={<CheckedIcon />} />
-										}
-									/>
+									<Tooltip
+										title={`${t('filterTeamTooltip')}`}
+										arrow={true}
+										classes={{ popper: 'tooltip-admin-layout3' }}
+									>
+										<FormControlLabel
+											label={t('byTeamLabel')}
+											control={
+												<Checkbox onChange={(e) => ''} icon={<BorderCheckboxIcon />} checkedIcon={<CheckedIcon />} />
+											}
+										/>
+									</Tooltip>
 								</Box>
 								<Box className='col'>
 									<FormControlLabel
-										label='Nature of OKRs'
+										label={t('natureOfOKRs')}
 										control={
 											<Checkbox onChange={(e) => ''} icon={<BorderCheckboxIcon />} checkedIcon={<CheckedIcon />} />
 										}
@@ -133,7 +142,13 @@ const ReportFilter: React.FC<any> = (props: any) => {
 							</Box>
 						</Box>
 						<Box className='action-btn'>
-							<OKRButton className='btn-secondary' text={'Apply'} />
+							<Box className='information-message'>
+								<Typography variant='h6'>
+									<ErrorIcon />
+									{t('filterInfoMessage')}
+								</Typography>
+							</Box>
+							<OKRButton className='btn-secondary' text={t('applyLabel')} />
 						</Box>
 					</Box>
 				)}

@@ -1031,5 +1031,12 @@
 	"myTeamsMemberLabel":"My Teams Members",
 	"orgMembersLabel":"Org. Members",
 	"overallPerformanceLabel":"Overall Performance",
-	"fourWeekReportLabel":"4 Weeks Report"
+	"fourWeekReportLabel":"4 Weeks Report",
+	"filterInfoMessage":"You need to select at least 1 filter option for filter, else value of this filter will be reset to Select All on closing the filter menu",
+	"filterTeamTooltip":"Selecting teams will impact the 'My team members' progress bar and line only & Team members to compare will be fetched from the selected teams.",
+	"resetLabel":"Reset",
+	"byTeamLabel":"By Team",
+	"natureOfOKRs":"Nature of OKRs",
+	"applyLabel":"Apply"
+
 }
