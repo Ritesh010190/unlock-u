@@ -22,12 +22,7 @@ export class RadialChart extends SampleBase {
 		this.tooltip = {
 			enable: true,
 			template:
-				"<div style={{ border: '1px solid black', backgroundColor: 'red', padding: '2px', float: 'right', lineHeight: '20px', textAlign: 'center' }}> \
-			<div style={{ color: 'blue', padding: '2px', fontSize: '14px', fontStyle: 'medium', fontFamily: \
-			 'Roboto', float: 'right', lineHeight: '20px', textAlign: 'center', paddingRight: '6px' }}> \
-			  <span>Test HERE</span> \
-			</div> \
-		  </div>",
+				"<span>Aashish</span> ",
 		};
 	}
 	render() {
@@ -47,7 +42,14 @@ export class RadialChart extends SampleBase {
 						{/* for team report */}
 						{/* <OrgIcon /> */}
 					</Box>
-					<CircularGaugeComponent id='circular' height={'260px'} width={'260px'} tooltip={this.tooltip}>
+					<CircularGaugeComponent id='circular' height={'260px'} width={'260px'} tooltip={{
+								 type: ['Pointer', 'Range', 'Annotation'],
+								 enable: true,
+								 enableAnimation: false,
+								 annotationSettings: { template: '<div style="color:#FA989D">CircularGauge</div>', fill: 'black' },
+								 fill: 'red',
+								 template:'<div style="color:#fff; background: rgb(250, 152, 157);">CircularGauge</div>'
+								}}>
 						<Inject services={[Annotations, GaugeTooltip]} />
 						<AxesDirective>
 							<AxisDirective
