@@ -1,6 +1,6 @@
 import { render } from 'react-dom';
 import * as React from 'react';
-import { Box, List, ListItem, Typography } from '@material-ui/core';
+import { Box, List, ListItem, Typography, Avatar } from '@material-ui/core';
 import {
 	GaugeTooltip,
 	CircularGaugeComponent,
@@ -21,10 +21,15 @@ export class RadialChart extends SampleBase {
 			<Box className='radial-chart'>
 				<Box className='radial-chart-area'>
 					<Box className='radial-chart-ct-image'>
-						<img
-							src='https://unlockokrblobcdndev.azureedge.net/e648628f-f65c-40cc-8a28-c601daf26a89/ProfileImage/2cae35e2-ba69-44bd-9d59-91875e3e3bd7.jpg'
-							alt='logged-in-user'
-						/>
+						<Avatar
+							className={''}
+							src={
+								'https://unlockokrblobcdndev.azureedge.net/e648628f-f65c-40cc-8a28-c601daf26a89/ProfileImage/2cae35e2-ba69-44bd-9d59-91875e3e3bd7.jpg'
+							}
+						>
+							Sm
+						</Avatar>
+
 						{/* for team report */}
 						{/* <OrgIcon /> */}
 					</Box>
