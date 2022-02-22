@@ -132,6 +132,7 @@ export const WEEKLY_KR_GROWTH_REPORT = `${OkrManagement}/Report/KrUpdateGrowthCy
 export const LEAST_RISK_OKR_REPORT = `${OkrManagement}/Report/MostLeastOkrRisk`;
 export const LEAST_RISK_KR_REPORT = `${OkrManagement}/Report/MostLeastOkrKeyResultRisk`;
 export const GET_TEAMS_PERFORMANCE = `${OkrManagement}/Report/TeamPerformance`;
+export const GET_TEAMS_PROGRESS = `${OkrManagement}/Report/TeamPerformance`;
 
 /** Global Search */
 export const GLOBAL_SEARCH = `${UserManagement}/User/Search`;

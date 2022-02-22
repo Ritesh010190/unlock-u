@@ -21,7 +21,8 @@ import './style/filter.scss';
 import { ReportsFilterIcon } from './svg/CommonSvgIcon';
 
 const ReportFilter: React.FC<any> = (props: any) => {
-	const [anchorEl, setAnchorEl] = React.useState<boolean>(true);
+	const { secondFiltersOption, handleFilterOption, handleApplyFilter, handleResetFilter } = props;
+	const [anchorEl, setAnchorEl] = React.useState<boolean>(false);
 	const handleClick = (event: any) => {
 		setAnchorEl((prev) => !prev);
 	};
@@ -42,7 +43,7 @@ const ReportFilter: React.FC<any> = (props: any) => {
 					<Box className='filter-popover'>
 						<Box className='connnector-icon'></Box>
 						<Box className='action-btn action-btn-top'>
-							<OKRButton className='btn-link' text={t('resetLabel')} />
+							<OKRButton className='btn-link' handleClick={handleResetFilter} text={t('resetLabel')} />
 							<OKRButton className='btn-cross' icon={<CrossIcon />} />
 						</Box>
 						<Box className='filter-popover-inner'>
@@ -65,7 +66,13 @@ const ReportFilter: React.FC<any> = (props: any) => {
 									<FormControlLabel
 										label={t('natureOfOKRs')}
 										control={
-											<Checkbox onChange={(e) => ''} icon={<BorderCheckboxIcon />} checkedIcon={<CheckedIcon />} />
+											<Checkbox
+												icon={<BorderCheckboxIcon />}
+												checkedIcon={<CheckedIcon />}
+												onChange={(e) => handleFilterOption(e, 'selectAllNature')}
+												checked={secondFiltersOption[0].isChecked && secondFiltersOption[1].isChecked}
+												indeterminate={secondFiltersOption[0].isChecked !== secondFiltersOption[1].isChecked}
+											/>
 										}
 									/>
 								</Box>
@@ -121,22 +128,23 @@ const ReportFilter: React.FC<any> = (props: any) => {
 								</Box>
 								<Box className='col'>
 									<List className='filter-list filter-list-nature' component='div' disablePadding>
-										<ListItem component='div' key={'index'}>
-											<ListItemIcon>
-												<Checkbox onChange={(e) => ''} icon={<BorderCheckboxIcon />} checkedIcon={<CheckedIcon />} />
-											</ListItemIcon>
-											<ListItemText className='team-details' disableTypography>
-												<Typography variant='h5'>Operational</Typography>
-											</ListItemText>
-										</ListItem>
-										<ListItem component='div' key={'index'}>
-											<ListItemIcon>
-												<Checkbox onChange={(e) => ''} icon={<BorderCheckboxIcon />} checkedIcon={<CheckedIcon />} />
-											</ListItemIcon>
-											<ListItemText className='team-details' disableTypography>
-												<Typography variant='h5'>Aspirational</Typography>
-											</ListItemText>
-										</ListItem>
+										{secondFiltersOption &&
+											secondFiltersOption.length > 0 &&
+											secondFiltersOption.map((item: any, index: any) => (
+												<ListItem component='div' key={index}>
+													<FormControlLabel
+														control={
+															<Checkbox
+																onChange={(e) => handleFilterOption(e, 'natureOfOkr', item.okrNatureId)}
+																checked={item.isChecked}
+																icon={<BorderCheckboxIcon />}
+																checkedIcon={<CheckedIcon />}
+															/>
+														}
+														label={item.name}
+													/>
+												</ListItem>
+											))}
 									</List>
 								</Box>
 							</Box>
@@ -148,7 +156,7 @@ const ReportFilter: React.FC<any> = (props: any) => {
 									{t('filterInfoMessage')}
 								</Typography>
 							</Box>
-							<OKRButton className='btn-secondary' text={t('applyLabel')} />
+							<OKRButton className='btn-secondary' handleClick={handleApplyFilter} text={t('applyLabel')} />
 						</Box>
 					</Box>
 				)}
