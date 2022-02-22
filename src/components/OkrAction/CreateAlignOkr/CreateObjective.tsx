@@ -847,6 +847,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 		}
 		return Enums.ZERO;
 	};
+	
 	const getCallAutoSave = (obj: any) => {
 		const { myGoalsDetails } = obj;
 		const updatedDetail =
