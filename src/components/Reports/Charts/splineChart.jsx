@@ -11,6 +11,7 @@ import {
 	DateTime,
 	Legend,
 	LineSeries,
+	Tooltip
 } from '@syncfusion/ej2-react-charts';
 import { Browser } from '@syncfusion/ej2-base';
 import { SampleBase } from './sample-base';
@@ -93,8 +94,16 @@ export class Line extends SampleBase {
 						height={'300px'}
 						chartArea={{ border: { width: 0 } }}
 						loaded={this.onChartLoad.bind(this)}
+						tooltip={{
+							type: ['Pointer', 'Range', 'Annotation'],
+							enable: true,
+							enableAnimation: false,
+							annotationSettings: { template: '<div style="color:#FA989D">CircularGauge</div>', fill: 'black' },
+							fill: 'red',
+							template: '<div style="color:#fff; background: rgb(250, 152, 157);">CircularGauge</div>',
+						}}
 					>
-						<Inject services={[LineSeries, DateTime, Legend]} />
+						<Inject services={[LineSeries, DateTime, Legend, Tooltip]} />
 						<SeriesCollectionDirective>
 							<SeriesDirective
 								dataSource={data1}
