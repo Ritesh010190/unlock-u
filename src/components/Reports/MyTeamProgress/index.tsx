@@ -72,7 +72,14 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 	}
 
 	const handleResetFilter = () => {
-		
+		let natures = [...nature];
+		let updateNature = natures.map((item: any) => {
+			return {
+				...item,
+				isChecked: true,
+			}
+		});
+		setNature(updateNature);
 	}
 
 	return (
