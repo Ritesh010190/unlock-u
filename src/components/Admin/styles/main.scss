@@ -278,6 +278,9 @@ body.admin-body-class {
 			line-height: 14px;
 			svg {
 				margin-right: 0.25em;
+				path {
+					fill: $otherColor11;
+				}
 			}
 		}
 	}
