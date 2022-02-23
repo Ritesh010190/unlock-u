@@ -99,8 +99,8 @@ export class Line extends SampleBase {
 							enable: true,
 							enableAnimation: false,
 							annotationSettings: { template: '<div style="color:#FA989D">CircularGauge</div>', fill: 'black' },
-							fill: 'red',
-							template: '<div style="color:#fff; background: rgb(250, 152, 157);">CircularGauge</div>',
+							// fill: 'red',
+							// template: '<div style="color:#fff; background: rgb(250, 152, 157);">CircularGauge</div>',
 						}}
 					>
 						<Inject services={[LineSeries, DateTime, Legend, Tooltip]} />
