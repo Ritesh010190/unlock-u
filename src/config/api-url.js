@@ -133,6 +133,7 @@ export const LEAST_RISK_OKR_REPORT = `${OkrManagement}/Report/MostLeastOkrRisk`;
 export const LEAST_RISK_KR_REPORT = `${OkrManagement}/Report/MostLeastOkrKeyResultRisk`;
 export const GET_TEAMS_PERFORMANCE = `${OkrManagement}/Report/TeamPerformance`;
 export const GET_TEAMS_PROGRESS = `${OkrManagement}/Report/TeamPerformance`;
+export const GET_LEADING_TEAMS = `${TeamManagement}/teams/LeadingTeam`;
 
 /** Global Search */
 export const GLOBAL_SEARCH = `${UserManagement}/User/Search`;

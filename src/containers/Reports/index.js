@@ -10,6 +10,7 @@ import {
 	getLeastRiskKrReport,
 	getTeamPerformance,
 	getTeamProgressDetails,
+	getLeadingTeamsDetails,
 } from '../../action/report';
 import Reports from '../../components/Reports';
 import { updatePage, updateRoute, showLoader, updatePrevRoute } from '../../action/common';
@@ -22,6 +23,7 @@ const mapStateToProps = (state) => {
 		feedbackOneOnOneStatus: state.feedbackReducer.feedback1To1Status,
 		currentRoute: state.commonReducer.currentRoute,
 		okrNatures: state.okrReducer.okrMasterData,
+		leadingTeams: state.reportsReducer.leadingTeam,
 	};
 };
 
@@ -45,6 +47,7 @@ const mapDispatchToProps = (dispatch) =>
 			getTeamPerformance,
 			getTeamProgressDetails,
 			getOkrMasterData,
+			getLeadingTeamsDetails,
 		},
 		dispatch
 	);

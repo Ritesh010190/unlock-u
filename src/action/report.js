@@ -7,6 +7,7 @@ import {
 	getLeastRiskKrReportApi,
 	getTeamsPerformanceApi,
 	getTeamsProgressApi,
+	getLeadingTeamsApi,
 } from '../services/ReportService';
 import * as actionTypes from './actionTypes';
 import { showLoader } from './common';
@@ -82,6 +83,40 @@ export const getTeamProgressDetails = (data) => {
 			})
 			.catch((error) => {
 				dispatch(fetchTeamProgressFailed(error));
+				dispatch(showLoader(false));
+			});
+	};
+};
+
+
+/** Get Leading team  */
+const fetchLeadingTeamPending = () => ({
+	type: actionTypes.FETCH_LEADING_TEAM_PENDING,
+});
+const fetchLeadingTeamCompleted = (payload) => ({
+	type: actionTypes.FETCH_LEADING_TEAM_SUCCESS,
+	payload,
+});
+const fetchLeadingTeamFailed = (error) => ({
+	type: actionTypes.FETCH_LEADING_TEAM_FAILED,
+	error,
+});
+
+export const getLeadingTeamsDetails = (data) => {
+	return (dispatch) => {
+		dispatch(showLoader(true));
+		dispatch(fetchLeadingTeamPending());
+		return getLeadingTeamsApi(data)
+			.then((response) => {
+				if (response.status === 200) {
+					dispatch(fetchLeadingTeamCompleted(response.data));
+				} else {
+					dispatch(fetchLeadingTeamFailed('error'));
+				}
+				dispatch(showLoader(false));
+			})
+			.catch((error) => {
+				dispatch(fetchLeadingTeamFailed(error));
 				dispatch(showLoader(false));
 			});
 	};
