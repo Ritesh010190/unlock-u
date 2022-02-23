@@ -2,9 +2,11 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Box, Typography, Tooltip, Icon } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import { HeatChart } from '../Charts/HeatChart';
 import { OKRButton } from '../../Common/OKRButton';
 import { ReportsTooltipIcon } from '../svg/CommonSvgIcon';
+import ProgressChart from '../Charts/ProgressChart';
+import '../style/orgreport.scss';
+import HeatChart from '../Charts/HeatChart';
 
 const OrgReports: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
@@ -20,7 +22,7 @@ const OrgReports: React.FC<any> = (props: any) => {
 			</Box>
 			<Box className='reports-card col-full'>
 				<Box className='report-col col-one-third'>
-					<Typography variant='h4'>{'Infopro Learning'}</Typography>
+					<ProgressChart />
 				</Box>
 				<Box className='report-col col-two-thirds'>
 					<HeatChart />
