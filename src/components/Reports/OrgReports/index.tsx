@@ -4,9 +4,10 @@ import { Box, Typography, Tooltip, Icon } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../../Common/OKRButton';
 import { ReportsTooltipIcon } from '../svg/CommonSvgIcon';
-import ProgressChart from '../Charts/ProgressChart';
+
 import '../style/orgreport.scss';
 import HeatChart from '../Charts/HeatChart';
+import ProgressChart from '../Charts/ProgressChart';
 
 const OrgReports: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
@@ -22,7 +23,7 @@ const OrgReports: React.FC<any> = (props: any) => {
 			</Box>
 			<Box className='reports-card col-full'>
 				<Box className='report-col col-one-third'>
-					<ProgressChart />
+					<ProgressChart t={t} />
 				</Box>
 				<Box className='report-col col-two-thirds'>
 					<HeatChart />
