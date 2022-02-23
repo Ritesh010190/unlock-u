@@ -15,7 +15,11 @@ import {
 } from '@syncfusion/ej2-react-circulargauge';
 import { SampleBase } from './sample-base';
 import { OrgIcon } from '../svg/CommonSvgIcon';
+
 export class RadialChart extends SampleBase {
+	constructor() {
+		super(...arguments);
+	}
 	render() {
 		return (
 			<Box className='radial-chart'>
@@ -38,13 +42,12 @@ export class RadialChart extends SampleBase {
 						height={'260px'}
 						width={'260px'}
 						tooltip={{
-							type: ['Pointer', 'Annotation'],
+							//type: ['Pointer', 'Range', 'Annotation'],
 							enable: true,
-							showAtMousePosition: true,
-							// template: 'Value ${value}',
 							enableAnimation: false,
-							//annotationSettings: { template: '<div>CircularGauge</div>' },
-							//rangeSettings: { fill: 'yellow' },
+							//annotationSettings: { template: '<div style="color:#FA989D">CircularGauge</div>', fill: 'black' },
+							fill: 'red',
+							template: '<div style="color:#fff; background: rgb(250, 152, 157);">{value}</div>',
 						}}
 					>
 						<Inject services={[Annotations, GaugeTooltip]} />
