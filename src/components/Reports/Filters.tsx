@@ -22,7 +22,7 @@ import './style/filter.scss';
 import { ReportsFilterIcon } from './svg/CommonSvgIcon';
 
 const ReportFilter: React.FC<any> = (props: any) => {
-	const { filterSelectionError, secondFiltersOption, handleFilterOption, handleApplyFilter, handleResetFilter, teams, handleFilterBtnClick, handleClose, anchorEl } = props;
+	const { filterSelectionError, isFilterChanged, secondFiltersOption, handleFilterOption, handleApplyFilter, handleResetFilter, teams, handleFilterBtnClick, handleClose, anchorEl } = props;
 	const { t } = useTranslation();
 	return (
 		<ClickAwayListener onClickAway={handleClose}>
@@ -37,8 +37,10 @@ const ReportFilter: React.FC<any> = (props: any) => {
 					<Box className='filter-popover'>
 						<Box className='connnector-icon'></Box>
 						<Box className='action-btn action-btn-top'>
-							<OKRButton className='btn-link' handleClick={handleResetFilter} text={t('resetLabel')} />
-							<OKRButton className='btn-cross' icon={<CrossIcon />} />
+							{isFilterChanged &&
+								<OKRButton className='btn-link' handleClick={handleResetFilter} text={t('resetLabel')} />
+							}
+							<OKRButton className='btn-cross' handleClick={handleClose} icon={<CrossIcon />} />
 						</Box>
 						<Box className='filter-popover-inner'>
 							<Box className='col-head'>

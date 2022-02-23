@@ -2,7 +2,7 @@
  * Sample for Area series
  */
 import * as React from 'react';
-import { Box } from '@material-ui/core';
+import { Box, List, ListItem, Typography } from '@material-ui/core';
 import {
 	ChartComponent,
 	SeriesCollectionDirective,
@@ -11,85 +11,99 @@ import {
 	DateTime,
 	Legend,
 	LineSeries,
+	Tooltip,
 } from '@syncfusion/ej2-react-charts';
 import { Browser } from '@syncfusion/ej2-base';
 import { SampleBase } from './sample-base';
 export let data1 = [
-	{ x: new Date(2002, 0, 1), y: 2.2 },
-	{ x: new Date(2003, 0, 1), y: 3.4 },
-	{ x: new Date(2004, 0, 1), y: 2.8 },
-	{ x: new Date(2005, 0, 1), y: 1.6 },
-	{ x: new Date(2006, 0, 1), y: 2.3 },
-	{ x: new Date(2007, 0, 1), y: 2.5 },
-	{ x: new Date(2008, 0, 1), y: 2.9 },
-	{ x: new Date(2009, 0, 1), y: 3.8 },
-	{ x: new Date(2010, 0, 1), y: 1.4 },
-	{ x: new Date(2011, 0, 1), y: 3.1 },
+	{ x: new Date(2002, 0, 1), y: 10 },
+	{ x: new Date(2003, 0, 1), y: 29 },
+	{ x: new Date(2004, 0, 1), y: 33 },
+	{ x: new Date(2005, 0, 1), y: 40 },
 ];
 export let data2 = [
-	{ x: new Date(2002, 0, 1), y: 2 },
-	{ x: new Date(2003, 0, 1), y: 1.7 },
-	{ x: new Date(2004, 0, 1), y: 1.8 },
-	{ x: new Date(2005, 0, 1), y: 2.1 },
-	{ x: new Date(2006, 0, 1), y: 2.3 },
-	{ x: new Date(2007, 0, 1), y: 1.7 },
-	{ x: new Date(2008, 0, 1), y: 1.5 },
-	{ x: new Date(2009, 0, 1), y: 2.8 },
-	{ x: new Date(2010, 0, 1), y: 1.5 },
-	{ x: new Date(2011, 0, 1), y: 2.3 },
+	{ x: new Date(2002, 0, 1), y: 15 },
+	{ x: new Date(2003, 0, 1), y: 27 },
+	{ x: new Date(2004, 0, 1), y: 38 },
+	{ x: new Date(2005, 0, 1), y: 20 },
 ];
 export let data3 = [
-	{ x: new Date(2002, 0, 1), y: 0.8 },
-	{ x: new Date(2003, 0, 1), y: 1.3 },
-	{ x: new Date(2004, 0, 1), y: 1.1 },
-	{ x: new Date(2005, 0, 1), y: 1.6 },
-	{ x: new Date(2006, 0, 1), y: 2 },
-	{ x: new Date(2007, 0, 1), y: 1.7 },
-	{ x: new Date(2008, 0, 1), y: 2.3 },
-	{ x: new Date(2009, 0, 1), y: 2.7 },
-	{ x: new Date(2010, 0, 1), y: 1.1 },
-	{ x: new Date(2011, 0, 1), y: 2.3 },
+	{ x: new Date(2002, 0, 1), y: 4 },
+	{ x: new Date(2003, 0, 1), y: 35 },
+	{ x: new Date(2004, 0, 1), y: 21 },
+	{ x: new Date(2005, 0, 1), y: 46 },
 ];
-const SAMPLE_CSS = `
-     .control-fluid {
-         padding: 0px !important;
-     }`;
 /**
  * Area sample
  */
 export class Line extends SampleBase {
 	render() {
 		return (
-			<Box className='control-pane'>
-				<style>{SAMPLE_CSS}</style>
-				<Box className='control-section'>
+			<Box className='spline-chart'>
+				<Box className='spline-chart-area'>
 					<ChartComponent
 						id='charts'
 						primaryXAxis={{
-							//title: { text: 'WEEKS' },
+							title: 'WEEKS',
 							valueType: 'DateTime',
 							labelFormat: 'y',
 							majorGridLines: { width: 0 },
 							intervalType: 'Years',
 							edgeLabelPlacement: 'Shift',
+							titleStyle: {
+								size: '10px',
+								fontWeight: '700',
+								fontStyle: 'Normal',
+								fontFamily: 'Lato',
+								color: '#738FB5',
+							},
+							labelStyle: {
+								size: '12px',
+								fontWeight: '700',
+								fontStyle: 'Normal',
+								fontFamily: 'Lato',
+								color: '#738FB5',
+							},
 						}}
 						primaryYAxis={{
-							//title: { text: 'PROGRESS' },
+							title: 'PROGRESS',
 							labelFormat: '{value}%',
 							lineStyle: { width: 0 },
-							maximum: 4,
-							interval: 1,
+							maximum: 50,
+							interval: 10,
 							majorTickLines: { width: 0 },
 							minorTickLines: { width: 0 },
+							titleStyle: {
+								size: '10px',
+								fontWeight: '700',
+								fontStyle: 'Normal',
+								fontFamily: 'Lato',
+								color: '#738FB5',
+							},
+							labelStyle: {
+								size: '12px',
+								fontWeight: '700',
+								fontStyle: 'Normal',
+								fontFamily: 'Lato',
+								color: '#738FB5',
+							},
 						}}
 						load={this.load.bind(this)}
 						//width={Browser.isDevice ? '100%' : '60%'}
 						width={'100%'}
+						height={'300px'}
 						chartArea={{ border: { width: 0 } }}
-						//title='4 Weeks Report'
 						loaded={this.onChartLoad.bind(this)}
+						tooltip={{
+							type: ['Pointer', 'Range', 'Annotation'],
+							enable: true,
+							enableAnimation: false,
+							annotationSettings: { template: '<div style="color:#FA989D">CircularGauge</div>', fill: 'black' },
+							fill: 'red',
+							template: '<div style="color:#fff; background: rgb(250, 152, 157);">CircularGauge</div>',
+						}}
 					>
-						<Inject services={[LineSeries, DateTime, Legend]} />
+						<Inject services={[LineSeries, DateTime, Legend, Tooltip]} />
 						<SeriesCollectionDirective>
 							<SeriesDirective
 								dataSource={data1}
@@ -97,8 +111,13 @@ export class Line extends SampleBase {
 								yName='y'
 								type='Line'
 								width={2}
-								opacity={0.6}
-								marker={{ visible: true, width: 10, height: 10 }}
+								marker={{
+									visible: true,
+									width: 10,
+									height: 10,
+									fill: '#FA989D',
+									border: { width: 2, color: 'rgba(255, 255, 255, 0.6)' },
+								}}
 								fill='#FA989D'
 							></SeriesDirective>
 							<SeriesDirective
@@ -107,8 +126,13 @@ export class Line extends SampleBase {
 								yName='y'
 								type='Line'
 								width={2}
-								opacity={0.6}
-								marker={{ visible: true, width: 10, height: 10 }}
+								marker={{
+									visible: true,
+									width: 10,
+									height: 10,
+									fill: '#8FC3F6',
+									border: { width: 2, color: 'rgba(255, 255, 255, 0.6)' },
+								}}
 								fill='#8FC3F6'
 							></SeriesDirective>
 							<SeriesDirective
@@ -117,12 +141,33 @@ export class Line extends SampleBase {
 								yName='y'
 								type='Line'
 								width={2}
-								opacity={0.6}
-								marker={{ visible: true, width: 10, height: 10 }}
+								marker={{
+									visible: true,
+									width: 10,
+									height: 10,
+									fill: '#6C5BFA',
+									border: { width: 2, color: 'rgba(255, 255, 255, 0.6)' },
+								}}
 								fill='#6C5BFA'
 							></SeriesDirective>
 						</SeriesCollectionDirective>
 					</ChartComponent>
+				</Box>
+				<Box className='chart-legend-default'>
+					<List component='ul' disablePadding>
+						<ListItem>
+							<Typography className='legend-cirlce' style={{ background: '#6C5BFA' }}></Typography>
+							<Typography variant='body2'>Me</Typography>
+						</ListItem>
+						<ListItem>
+							<Typography className='legend-cirlce' style={{ background: '#8FC3F6' }}></Typography>
+							<Typography variant='body2'>My Team Members</Typography>
+						</ListItem>
+						<ListItem>
+							<Typography className='legend-cirlce' style={{ background: '#FA989D' }}></Typography>
+							<Typography variant='body2'>Org. Members</Typography>
+						</ListItem>
+					</List>
 				</Box>
 			</Box>
 		);

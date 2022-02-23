@@ -28,6 +28,13 @@
 				max-width: 24px;
 				max-height: 24px;
 			}
+			.MuiAvatar-root {
+				width: 69px;
+				height: 69px;
+				font-size: $fontSize2;
+				text-transform: uppercase;
+				font-weight: $fontMedium;
+			}
 		}
 	}
 }
@@ -52,5 +59,23 @@
 	.MuiTypography-body2 {
 		font-weight: $fontSemiBold;
 		opacity: 0.6;
+	}
+}
+/** Default legend **/
+.chart-legend-default{
+	.MuiList-root{
+		@include flex;
+		.MuiListItem-root{
+			width: auto;
+			.legend-cirlce{
+				width: 8px;
+				height: 8px;
+				margin-right: 6px;
+				@include border-radius(8px);
+			}
+			.MuiTypography-body2{
+				font-size: $fontSize4;
+			}
+		}
 	}
 }

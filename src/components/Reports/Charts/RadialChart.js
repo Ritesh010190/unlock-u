@@ -1,6 +1,6 @@
 import { render } from 'react-dom';
 import * as React from 'react';
-import { Box, List, ListItem, Typography } from '@material-ui/core';
+import { Box, List, ListItem, Typography, Avatar } from '@material-ui/core';
 import {
 	GaugeTooltip,
 	CircularGaugeComponent,
@@ -15,16 +15,25 @@ import {
 } from '@syncfusion/ej2-react-circulargauge';
 import { SampleBase } from './sample-base';
 import { OrgIcon } from '../svg/CommonSvgIcon';
+
 export class RadialChart extends SampleBase {
+	constructor() {
+		super(...arguments);
+	}
 	render() {
 		return (
 			<Box className='radial-chart'>
 				<Box className='radial-chart-area'>
 					<Box className='radial-chart-ct-image'>
-						<img
-							src='https://unlockokrblobcdndev.azureedge.net/e648628f-f65c-40cc-8a28-c601daf26a89/ProfileImage/2cae35e2-ba69-44bd-9d59-91875e3e3bd7.jpg'
-							alt='logged-in-user'
-						/>
+						<Avatar
+							className={''}
+							src={
+								'https://unlockokrblobcdndev.azureedge.net/e648628f-f65c-40cc-8a28-c601daf26a89/ProfileImage/2cae35e2-ba69-44bd-9d59-91875e3e3bd7.jpg'
+							}
+						>
+							Sm
+						</Avatar>
+
 						{/* for team report */}
 						{/* <OrgIcon /> */}
 					</Box>
@@ -33,13 +42,12 @@ export class RadialChart extends SampleBase {
 						height={'260px'}
 						width={'260px'}
 						tooltip={{
-							type: ['Pointer', 'Annotation'],
+							//type: ['Pointer', 'Range', 'Annotation'],
 							enable: true,
-							showAtMousePosition: true,
-							// template: 'Value ${value}',
 							enableAnimation: false,
-							//annotationSettings: { template: '<div>CircularGauge</div>' },
-							//rangeSettings: { fill: 'yellow' },
+							//annotationSettings: { template: '<div style="color:#FA989D">CircularGauge</div>', fill: 'black' },
+							fill: 'red',
+							template: '<div style="color:#fff; background: rgb(250, 152, 157);">{value}</div>',
 						}}
 					>
 						<Inject services={[Annotations, GaugeTooltip]} />
