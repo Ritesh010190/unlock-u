@@ -1,29 +1,32 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useState, useEffect, useRef } from 'react';
-import { Box, Typography, Button, Menu, MenuItem, IconButton, makeStyles, Tooltip, Icon } from '@material-ui/core';
+import { Box, Typography, Tooltip, Icon } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { HeatChart } from '../Charts/HeatChart';
+import { OKRButton } from '../../Common/OKRButton';
+import { ReportsTooltipIcon } from '../svg/CommonSvgIcon';
 
 const OrgReports = (props) => {
-	const {
-		showLoader,
-		getAvgOkrReport,
-		getMostWeeklyKrReport,
-		getWeeklyKrGrowthReport,
-		getLeastRiskOkrReport,
-		getTeamPerformance,
-	} = props;
-
 	const { t } = useTranslation();
 	return (
-		<div>
-			<Typography>Reports</Typography>
-			<Box className='reports-sync'>
-				<Box>
+		<>
+			<Box className='reports-head'>
+				<Box className='reports-head-left'>
+					<Typography variant='h2'>{t('orgReportTitle')}</Typography>
+					<Tooltip title={'Test'} arrow>
+						<OKRButton icon={<ReportsTooltipIcon />} />
+					</Tooltip>
+				</Box>
+			</Box>
+			<Box className='reports-card col-full'>
+				<Box className='report-col col-one-third'>
+					<Typography variant='h4'>{'Infopro Learning'}</Typography>
+				</Box>
+				<Box className='report-col col-two-thirds'>
 					<HeatChart />
 				</Box>
 			</Box>
-		</div>
+		</>
 	);
 };
 
