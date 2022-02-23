@@ -34,18 +34,8 @@ export class HeatChart extends SampleBase {
 	render() {
 		return (
 			<div className='control-pane'>
-				<style>{SAMPLE_CSS}</style>
 				<div className='control-section'>
 					<HeatMapComponent
-						titleSettings={{
-							text: 'Sales Revenue per Employee (in 1000 US$)',
-							textStyle: {
-								size: '15px',
-								fontWeight: '500',
-								fontStyle: 'Normal',
-								fontFamily: 'Segoe UI',
-							},
-						}}
 						xAxis={{
 							labels: [
 								'Nancy',
@@ -61,51 +51,71 @@ export class HeatChart extends SampleBase {
 								'Karin',
 								'Mario',
 							],
+							showLabels: false,
+							textStyle: {
+								color: '#fff',
+								fontFamily: 'Lato',
+								size: '0px',
+								fontWeight: '600',
+								textAlignment: 'Far',
+								textOverflow: 'Wrap',
+							},
 						}}
 						yAxis={{
 							labels: ['Mon', 'Tues', 'Wed', 'Thurs', 'Fri', 'Sat'],
+							textStyle: {
+								color: '#fff',
+								fontFamily: 'Lato',
+								size: '0px',
+								fontWeight: '600',
+								textAlignment: 'Far',
+								textOverflow: 'Wrap',
+							},
 						}}
 						paletteSettings={{
 							palette: [
-								{ value: 0, color: '#C06C84' },
-								{ value: 50, color: '#6C5B7B' },
-								{ value: 100, color: '#355C7D' },
+								{ value: 0, color: '#F5A460' },
+								{ value: 20, color: '#D16F7B' },
+								{ value: 40, color: '#A66A7F' },
+								{ value: 60, color: '#655A74' },
+								{ value: 80, color: '#445A75' },
 							],
 							type: 'Gradient',
 						}}
 						dataSource={this.defaultTableDataSource}
 						cellSettings={{
+							width: 176,
 							textStyle: {
-								color: '#000000',
-								fontFamily: 'SegoeUI',
+								color: '#fff',
+								fontFamily: 'Lato',
 								size: '14px',
 								fontWeight: '600',
 								textAlignment: 'Far',
 								textOverflow: 'Wrap',
 							},
 							border: {
-								radius: 0,
+								radius: 6,
 								width: 1,
 								color: 'white',
 							},
 							showLabel: true,
+							format: '{value}',
 						}}
 						legendSettings={{
 							padding: 15,
 							visible: true,
-
 							position: 'Bottom',
 							alignment: 'Near',
 							textStyle: {
 								color: '#000000',
-								fontFamily: 'SegoeUI',
+								fontFamily: 'Lato',
 							},
 						}}
 						tooltipSettings={{
 							fill: '#ffffff',
 							textStyle: {
 								color: '#000000',
-								fontFamily: 'SegoeUI',
+								fontFamily: 'Lato',
 							},
 						}}
 						load={this.load.bind(this)}
