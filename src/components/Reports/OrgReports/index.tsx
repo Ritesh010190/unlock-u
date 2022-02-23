@@ -6,7 +6,7 @@ import { HeatChart } from '../Charts/HeatChart';
 import { OKRButton } from '../../Common/OKRButton';
 import { ReportsTooltipIcon } from '../svg/CommonSvgIcon';
 
-const OrgReports = (props) => {
+const OrgReports: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
 	return (
 		<>
