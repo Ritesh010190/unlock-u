@@ -23,24 +23,21 @@ export default class ProgressChart extends SampleBase {
 	}
 	render() {
 		return (
-			<Box className='org-radial-report'>
-				<Typography variant='h4'>{'Infopro Learning'}</Typography>
+			<>
 				<Box className='radial-chart'>
 					<Box className='radial-chart-area'>
-						<Box className='radial-chart-ct-image'></Box>
+						<Box className='radial-chart-ct-image'>41%</Box>
 						<CircularGaugeComponent
 							id='circular'
-							height={'260px'}
-							width={'260px'}
+							height={'158px'}
+							width={'158px'}
 							tooltip={{
 								//type: ['Pointer', 'Range', 'Annotation'],
 								enable: true,
 								showAtMousePosition: true,
 								enableAnimation: false,
-								//annotationSettings: { template: '<div style="color:#FA989D">CircularGauge</div>', fill: 'black' },
-								// fill: 'red',
-								// template: '<div style="color:#fff; background: rgb(250, 152, 157);">{value}</div>',
 							}}
+							background='transparent'
 						>
 							<Inject services={[Annotations, GaugeTooltip]} />
 							<AxesDirective>
@@ -66,9 +63,9 @@ export default class ProgressChart extends SampleBase {
 										<RangeDirective
 											start={0}
 											end={100}
-											radius='70%'
-											startWidth={20}
-											endWidth={20}
+											radius='100%'
+											startWidth={18}
+											endWidth={18}
 											color='#F4F1F8'
 											opacity={0.5}
 										></RangeDirective>
@@ -77,11 +74,11 @@ export default class ProgressChart extends SampleBase {
 										<PointerDirective
 											animation={{ enable: true }}
 											value={33}
-											radius='70%'
-											color='#6C5BFA'
-											pointerWidth={20}
+											radius='100%'
+											color='#E3E0AF'
+											pointerWidth={18}
 											type='RangeBar'
-											roundedCornerRadius={15}
+											roundedCornerRadius={10}
 										/>
 									</PointersDirective>
 								</AxisDirective>
@@ -92,23 +89,26 @@ export default class ProgressChart extends SampleBase {
 				<Box className='org-okr-count'>
 					<List className='' disablePadding>
 						<ListItem className='okr-count'>
-							<Typography variant='body2'>
-								<ObjIcon /> 5 {this.props.t('objectives')}
-							</Typography>
+							<ObjIcon />
+							<Box className='okr-info'>
+								<Typography variant='body2'>5000 {this.props.t('objectives')} </Typography>
+							</Box>
 						</ListItem>
 						<ListItem className='kr-count'>
-							<Typography variant='body2'>
-								<KrsIcon /> 18 {this.props.t('keyResults')}
-							</Typography>
+							<KrsIcon />
+							<Box className='okr-info'>
+								<Typography variant='body2'>1800 {this.props.t('keyResults')}</Typography>
+							</Box>
 						</ListItem>
 						<ListItem className='member-count'>
-							<Typography variant='body2'>
-								<IndividualIcon /> 6
-							</Typography>
+							<IndividualIcon />
+							<Box className='okr-info'>
+								<Typography variant='body2'>18</Typography>
+							</Box>
 						</ListItem>
 					</List>
 				</Box>
-			</Box>
+			</>
 		);
 	}
 }

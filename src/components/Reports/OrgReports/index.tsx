@@ -28,7 +28,10 @@ const OrgReports: React.FC<any> = (props: any) => {
 			</Box>
 			<Box className='reports-card col-full'>
 				<Box className='report-col col-one-third'>
-					<ProgressChart t={t} />
+					<Box className='org-radial-report'>
+						<Typography variant='h4'>{'Infopro Learning'}</Typography>
+						<ProgressChart t={t} />
+					</Box>
 				</Box>
 				<Box className='report-col col-two-thirds'>
 					<HeatChart t={t} />

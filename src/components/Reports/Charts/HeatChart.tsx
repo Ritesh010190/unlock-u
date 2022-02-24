@@ -3,18 +3,47 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Box, Typography, Tooltip, Icon, List, ListItem } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../../Common/OKRButton';
-import { FavoriteIcon } from '../svg/CommonSvgIcon';
+import { FavoriteIcon, FavoriteFillIcon, IndividualIcon, KrsIcon, ObjIcon } from '../svg/CommonSvgIcon';
+import { KababIcon } from '../../Admin/svg/CommonSvgIcon';
+import HeatChartTooltip from './HeatChartTooltip';
 
 const HeatChart: React.FC<any> = (props: any) => {
+	const { isOnHoverVisible = true } = props;
 	const { t } = useTranslation();
+	const [anchorEl, setAnchorEl] = useState<any>(null);
+	const [open, setOpen] = useState<boolean>(false);
+	const handleOpen = (event: any) => {
+		setAnchorEl(event.currentTarget);
+		setOpen(true);
+	};
+	const handleClose = () => {
+		setOpen(false);
+		setAnchorEl(null);
+	};
 	return (
 		<Box className='heat-chart-area'>
 			<List disablePadding>
 				<ListItem>
-					<Box className='team-report-card color-1'>
+					<Box
+						className='team-report-card color-1'
+						aria-haspopup='true'
+						aria-owns={open ? 'mouse-over-popover' : undefined}
+						//onClick={isOnHoverVisible && handleOpen}
+						onMouseOver={isOnHoverVisible && handleOpen}
+						onMouseLeave={isOnHoverVisible && handleClose}
+					>
 						<Typography variant='h3'>90%</Typography>
 						<Typography variant='h5'>Project Department Project Department</Typography>
-						<OKRButton icon={<FavoriteIcon />} className='favorite-icon'></OKRButton>
+						<OKRButton icon={<FavoriteFillIcon />} className='favorite-icon'></OKRButton>
+						{open && (
+							<HeatChartTooltip
+								{...props}
+								open={open}
+								setOpen={setOpen}
+								anchorEl={anchorEl}
+								setAnchorEl={setAnchorEl}
+							/>
+						)}
 					</Box>
 				</ListItem>
 				<ListItem>
