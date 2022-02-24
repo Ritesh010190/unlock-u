@@ -42,7 +42,7 @@ export class Line extends SampleBase {
 			<Box className='spline-chart'>
 				<Box className='spline-chart-area'>
 					<ChartComponent
-						id='charts'
+						//id='charts'
 						primaryXAxis={{
 							title: 'WEEKS',
 							valueType: 'DateTime',
@@ -222,8 +222,8 @@ export class Line extends SampleBase {
 		);
 	}
 	onChartLoad(args) {
-		let chart = document.getElementById('charts');
-		chart.setAttribute('title', '');
+		//let chart = document.getElementById('charts');
+		//chart.setAttribute('title', '');
 	}
 	load(args) {
 		let selectedTheme = window.location.hash.split('/')[1];

@@ -245,7 +245,7 @@ export class CombinationChart extends React.Component {
 	render() {
 		return (
 			<ChartComponent
-				id='charts'
+				//id='charts'
 				tooltip={{ enable: true }}
 				primaryXAxis={this.primaryxAxis}
 				series={this.series}
