@@ -35,7 +35,7 @@ const OrgReports: React.FC<any> = (props: any) => {
 			<Box className='reports-card col-full'>
 				<Box className='report-col col-one-third'>
 					<Box className='org-radial-report'>
-					<Typography variant='h4'>{t('teamsAvgProgressLabel')}</Typography>
+						<Typography variant='h4'>{t('teamsAvgProgressLabel')}</Typography>
 						<ProgressChart
 							progress={orgData?.entity?.teamProgress}
 							memberCount={orgData?.entity?.memberCount}
