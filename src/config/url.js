@@ -42,3 +42,6 @@ export const BulkCsvTemplateUrl = `${BaseBlobUrl}/common/BulkUploadEmployeeTempl
 
 /** team management  */
 export const OkrTeamManagement = `${BaseUrl}/team`;
+
+/** okr reports  */
+export const OkrReports = `${BaseUrl}/report`;

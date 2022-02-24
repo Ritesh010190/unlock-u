@@ -8,9 +8,14 @@ import { ReportsTooltipIcon } from '../svg/CommonSvgIcon';
 import '../style/orgreport.scss';
 import HeatChart from '../Charts/HeatChart';
 import ProgressChart from '../Charts/ProgressChart';
+import { getLocalStorageItem } from '../../../services/StorageService';
 
 const OrgReports: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
+	const cycleId = getLocalStorageItem('cycleId') || 0;
+	useEffect(() => {
+		props.getOrgReportsDetails('cycleId='+cycleId)
+	}, []);
 	return (
 		<>
 			<Box className='reports-head'>
@@ -26,7 +31,8 @@ const OrgReports: React.FC<any> = (props: any) => {
 					<ProgressChart t={t} />
 				</Box>
 				<Box className='report-col col-two-thirds'>
-					<HeatChart />
+					<HeatChart t={t}
+					/>
 				</Box>
 			</Box>
 		</>
