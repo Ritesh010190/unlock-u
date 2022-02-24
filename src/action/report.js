@@ -121,34 +121,34 @@ export const getLeadingTeamsDetails = (data) => {
 	};
 };
 
-/** Get Leading team  */
+/** Get Org Report  */
 const fetchOrgReportsPending = () => ({
-	type: actionTypes.FETCH_LEADING_TEAM_PENDING,
+	type: actionTypes.FETCH_ORG_REPORTS_PENDING,
 });
 const fetchOrgReportsCompleted = (payload) => ({
-	type: actionTypes.FETCH_LEADING_TEAM_SUCCESS,
+	type: actionTypes.FETCH_ORG_REPORTS_SUCCESS,
 	payload,
 });
 const fetchOrgReportsFailed = (error) => ({
-	type: actionTypes.FETCH_LEADING_TEAM_FAILED,
+	type: actionTypes.FETCH_ORG_REPORTS_FAILED,
 	error,
 });
 
 export const getOrgReportsDetails = (data) => {
 	return (dispatch) => {
 		dispatch(showLoader(true));
-		dispatch(fetchLeadingTeamPending());
+		dispatch(fetchOrgReportsPending());
 		return getOrgReportsApi(data)
 			.then((response) => {
 				if (response.status === 200) {
-					dispatch(fetchLeadingTeamCompleted(response.data));
+					dispatch(fetchOrgReportsCompleted(response.data));
 				} else {
-					dispatch(fetchLeadingTeamFailed('error'));
+					dispatch(fetchOrgReportsFailed('error'));
 				}
 				dispatch(showLoader(false));
 			})
 			.catch((error) => {
-				dispatch(fetchLeadingTeamFailed(error));
+				dispatch(fetchOrgReportsFailed(error));
 				dispatch(showLoader(false));
 			});
 	};

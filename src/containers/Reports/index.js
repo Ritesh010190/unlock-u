@@ -25,6 +25,7 @@ const mapStateToProps = (state) => {
 		currentRoute: state.commonReducer.currentRoute,
 		okrNatures: state.okrReducer.okrMasterData,
 		leadingTeams: state.reportsReducer.leadingTeam,
+		orgReport: state.reportsReducer.orgReport,
 	};
 };
 

@@ -3,6 +3,8 @@ import * as actionTypes from '../action/actionTypes';
 const INITIAL_STATE = {
 	teamProgress: [],
 	leadingTeam: [],
+	orgReport: null,
+	orgReportError: []
 };
 
 export default function reportsReducer(state = INITIAL_STATE, action) {
@@ -36,6 +38,24 @@ export default function reportsReducer(state = INITIAL_STATE, action) {
 			return {
 				...state,
 				leadingTeam: action.error,
+			};
+		case actionTypes.FETCH_ORG_REPORTS_PENDING:
+			return {
+				...state,
+				orgReport: [],
+				orgReportStatus: 'pending',
+			};
+		case actionTypes.FETCH_ORG_REPORTS_SUCCESS:
+			return {
+				...state,
+				orgReport: action.payload,
+				orgReportStatus: 'success',
+			};
+		case actionTypes.FETCH_ORG_REPORTS_FAILED:
+			return {
+				...state,
+				orgReportError: action.error,
+				orgReportStatus: 'failed',
 			};
 		default:
 			return state;

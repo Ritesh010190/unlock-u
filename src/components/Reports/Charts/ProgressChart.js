@@ -18,7 +18,8 @@ import { SampleBase } from './sample-base';
 import { IndividualIcon, KrsIcon, ObjIcon } from '../svg/CommonSvgIcon';
 
 export default class ProgressChart extends SampleBase {
-	constructor() {
+	constructor(props) {
+		super(props);
 		super(...arguments);
 	}
 	render() {
@@ -26,9 +27,9 @@ export default class ProgressChart extends SampleBase {
 			<>
 				<Box className='radial-chart'>
 					<Box className='radial-chart-area'>
-						<Box className='radial-chart-ct-image'>41%</Box>
+						<Box className='radial-chart-ct-image'>{this.props.progress}</Box>
 						<CircularGaugeComponent
-							id='circular'
+							//id='circular'
 							height={'158px'}
 							width={'158px'}
 							tooltip={{
@@ -57,7 +58,7 @@ export default class ProgressChart extends SampleBase {
 									}}
 									majorTicks={{ height: 0 }}
 									minorTicks={{ height: 0 }}
-									//tooltip='sw'
+								//tooltip='sw'
 								>
 									<RangesDirective>
 										<RangeDirective
@@ -73,9 +74,9 @@ export default class ProgressChart extends SampleBase {
 									<PointersDirective>
 										<PointerDirective
 											animation={{ enable: true }}
-											value={33}
+											value={this.props.progress}
 											radius='100%'
-											color='#E3E0AF'
+											color={this.props.progressColor}
 											pointerWidth={18}
 											type='RangeBar'
 											roundedCornerRadius={10}
@@ -91,19 +92,19 @@ export default class ProgressChart extends SampleBase {
 						<ListItem className='okr-count'>
 							<ObjIcon />
 							<Box className='okr-info'>
-								<Typography variant='body2'>5000 {this.props.t('objectives')} </Typography>
+								<Typography variant='body2'>{this.props.okrCount} {this.props.t('objectives')} </Typography>
 							</Box>
 						</ListItem>
 						<ListItem className='kr-count'>
 							<KrsIcon />
 							<Box className='okr-info'>
-								<Typography variant='body2'>1800 {this.props.t('keyResults')}</Typography>
+								<Typography variant='body2'>{this.props.krCount} {this.props.t('keyResults')}</Typography>
 							</Box>
 						</ListItem>
 						<ListItem className='member-count'>
 							<IndividualIcon />
 							<Box className='okr-info'>
-								<Typography variant='body2'>18</Typography>
+								<Typography variant='body2'>{this.props.memberCount}</Typography>
 							</Box>
 						</ListItem>
 					</List>

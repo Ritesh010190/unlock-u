@@ -9,13 +9,24 @@ import '../style/orgreport.scss';
 import HeatChart from '../Charts/HeatChart';
 import ProgressChart from '../Charts/ProgressChart';
 import { getLocalStorageItem } from '../../../services/StorageService';
+import * as orgReport from './orgData.json';
 
 const OrgReports: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
 	const cycleId = getLocalStorageItem('cycleId') || 0;
+	const [orgData, setOrgData] = useState<any>(orgReport);
+
 	useEffect(() => {
 		props.getOrgReportsDetails('cycleId=' + cycleId);
 	}, []);
+
+	useEffect(() => {
+		console.log('TEST', props.orgReport);
+		if (props.orgReport !== null) {
+			setOrgData(props.orgReport);
+		}
+	}, [props.orgReport]);
+
 	return (
 		<>
 			<Box className='reports-head'>
@@ -29,12 +40,19 @@ const OrgReports: React.FC<any> = (props: any) => {
 			<Box className='reports-card col-full'>
 				<Box className='report-col col-one-third'>
 					<Box className='org-radial-report'>
-						<Typography variant='h4'>{'Infopro Learning'}</Typography>
-						<ProgressChart t={t} />
+						<Typography variant='h4'>{orgData?.entity?.teamName}</Typography>
+						<ProgressChart
+							progress={orgData?.entity?.teamProgress}
+							memberCount={orgData?.entity?.memberCount}
+							okrCount={orgData?.entity?.okrCount}
+							krCount={orgData?.entity?.krCount}
+							progressColor={'#E3E0AF'}
+							t={t}
+						/>
 					</Box>
 				</Box>
 				<Box className='report-col col-two-thirds'>
-					<HeatChart t={t} />
+					<HeatChart t={t} heatData={orgData?.entity?.teamProgressHeats} />
 				</Box>
 			</Box>
 		</>

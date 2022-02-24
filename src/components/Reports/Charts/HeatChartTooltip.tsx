@@ -8,7 +8,7 @@ import { KababIcon } from '../../Admin/svg/CommonSvgIcon';
 import ProgressChart from './ProgressChart';
 
 const HeatChartTooltip: React.FC<any> = (props: any) => {
-	const { open, anchorEl, setOpen, setAnchorEl } = props;
+	const { open, anchorEl, setOpen, setAnchorEl, cellData, getProgressClass } = props;
 	const handleClose = () => {
 		setOpen(false);
 		setAnchorEl(null);
@@ -24,39 +24,22 @@ const HeatChartTooltip: React.FC<any> = (props: any) => {
 			container={anchorEl}
 		>
 			<ClickAwayListener onClickAway={handleClose}>
-				<Box className='heat-chart-tooltip color-1'>
+				<Box className={`${getProgressClass(cellData.teamProgress)} heat-chart-tooltip`}>
 					<Box className='tooltip-head'>
-						<Typography>Gnosis Connect</Typography>
+						<Typography>{cellData.teamName}</Typography>
 						<Box className='tooltip-head-right'>
 							<OKRButton icon={<FavoriteIcon />} className='favorite-icon'></OKRButton>
 							<OKRButton icon={<KababIcon />} className='kabab-icon'></OKRButton>
 						</Box>
 					</Box>
-					{/* <ProgressChart t={t} /> */}
-					<Box className='org-okr-count'>
-						<List className='' disablePadding>
-							<ListItem className='okr-count'>
-								<ObjIcon />
-								<Box className='okr-info'>
-									<Typography variant='body2'>5000 {t('objectives')} </Typography>
-									{/* <Typography variant='body2'>{this.props.t('objectives')}</Typography> */}
-								</Box>
-							</ListItem>
-							<ListItem className='kr-count'>
-								<KrsIcon />
-								<Box className='okr-info'>
-									<Typography variant='body2'>1800 {t('keyResults')}</Typography>
-									{/* <Typography variant='body2'>{this.props.t('keyResults')}</Typography> */}
-								</Box>
-							</ListItem>
-							<ListItem className='member-count'>
-								<IndividualIcon />
-								<Box className='okr-info'>
-									<Typography variant='body2'>1800</Typography>
-								</Box>
-							</ListItem>
-						</List>
-					</Box>
+					<ProgressChart
+						progress={cellData?.teamProgress}
+						memberCount={cellData?.memberCount}
+						okrCount={cellData?.okrCount}
+						krCount={cellData?.krCount}
+						progressColor={'#ffffff'}
+						t={t}
+					/>
 				</Box>
 			</ClickAwayListener>
 		</Popper>
