@@ -1038,6 +1038,10 @@
 	"byTeamLabel":"By Team",
 	"natureOfOKRs":"Nature of OKRs",
 	"applyLabel":"Apply",
-	"orgReportTitle":"Team-wise Progress Heat Map "
+	"orgReportTitle":"Team-wise Progress Heat Map ",
+	"avgObjLabel":"Avg Obj's",
+	"avgKrLabel":"Avg Kr's",
+	"avgMembersLabel ":"Avg members",
+	"teamsAvgProgressLabel":"All Teams Average Progress"
 
 }

@@ -91,13 +91,13 @@ export default class ProgressChart extends SampleBase {
 						<ListItem className='okr-count'>
 							<ObjIcon />
 							<Box className='okr-info'>
-								<Typography variant='body2'>5000 {this.props.t('objectives')} </Typography>
+								<Typography variant='body2'>5 {this.props.t('avgObjLabel')} </Typography>
 							</Box>
 						</ListItem>
 						<ListItem className='kr-count'>
 							<KrsIcon />
 							<Box className='okr-info'>
-								<Typography variant='body2'>1800 {this.props.t('keyResults')}</Typography>
+								<Typography variant='body2'>18 {this.props.t('avgKrLabel')}</Typography>
 							</Box>
 						</ListItem>
 						<ListItem className='member-count'>

@@ -38,14 +38,14 @@ const HeatChartTooltip: React.FC<any> = (props: any) => {
 							<ListItem className='okr-count'>
 								<ObjIcon />
 								<Box className='okr-info'>
-									<Typography variant='body2'>5000 {t('objectives')} </Typography>
+									<Typography variant='body2'>5000 {t('avgObjLabel')} </Typography>
 									{/* <Typography variant='body2'>{this.props.t('objectives')}</Typography> */}
 								</Box>
 							</ListItem>
 							<ListItem className='kr-count'>
 								<KrsIcon />
 								<Box className='okr-info'>
-									<Typography variant='body2'>1800 {t('keyResults')}</Typography>
+									<Typography variant='body2'>1800 {t('avgKrLabel')}</Typography>
 									{/* <Typography variant='body2'>{this.props.t('keyResults')}</Typography> */}
 								</Box>
 							</ListItem>
