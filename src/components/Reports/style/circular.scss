@@ -44,11 +44,18 @@
 /**radial legend**/
 .radial-legend {
 	margin-top: 0.75em;
+
 	ul {
 		@include flex;
+		@include justify-content(center);
 		li {
 			display: block;
 			padding: 0;
+			width: 110px;
+			margin-right: 20px;
+			&:last-child {
+				margin-right: 0;
+			}
 		}
 	}
 	.legend-color {

@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../../Common/OKRButton';
 import { FavoriteIcon, FavoriteFillIcon, IndividualIcon, KrsIcon, ObjIcon } from '../svg/CommonSvgIcon';
 import { KababIcon } from '../../Admin/svg/CommonSvgIcon';
+import ProgressChart from './ProgressChart';
 
 const HeatChartTooltip: React.FC<any> = (props: any) => {
 	const { open, anchorEl, setOpen, setAnchorEl } = props;
@@ -31,22 +32,28 @@ const HeatChartTooltip: React.FC<any> = (props: any) => {
 							<OKRButton icon={<KababIcon />} className='kabab-icon'></OKRButton>
 						</Box>
 					</Box>
+					{/* <ProgressChart t={t} /> */}
 					<Box className='org-okr-count'>
 						<List className='' disablePadding>
 							<ListItem className='okr-count'>
-								<Typography variant='body2'>
-									<ObjIcon /> 5 {t('objectives')}
-								</Typography>
+								<ObjIcon />
+								<Box className='okr-info'>
+									<Typography variant='body2'>5000 {t('objectives')} </Typography>
+									{/* <Typography variant='body2'>{this.props.t('objectives')}</Typography> */}
+								</Box>
 							</ListItem>
 							<ListItem className='kr-count'>
-								<Typography variant='body2'>
-									<KrsIcon /> 18 {t('keyResults')}
-								</Typography>
+								<KrsIcon />
+								<Box className='okr-info'>
+									<Typography variant='body2'>1800 {t('keyResults')}</Typography>
+									{/* <Typography variant='body2'>{this.props.t('keyResults')}</Typography> */}
+								</Box>
 							</ListItem>
 							<ListItem className='member-count'>
-								<Typography variant='body2'>
-									<IndividualIcon /> 6
-								</Typography>
+								<IndividualIcon />
+								<Box className='okr-info'>
+									<Typography variant='body2'>1800</Typography>
+								</Box>
 							</ListItem>
 						</List>
 					</Box>

@@ -14,16 +14,20 @@
 	}
 }
 .org-okr-count {
-	margin-top: 35px;
+	margin-top: 25px;
+	@include flex;
+	@include justify-content(center);
 	ul {
 		@include flex;
-		@include justify-content(center);
+		@include justify-content(flex-start);
+		flex-wrap: wrap;
 		.MuiListItem-root {
 			padding: 0;
 			margin-right: 1.25em;
-			display: inline-block;
+			@include flex;
+			align-items: center;
+			margin-top: 10px;
 			width: auto;
-
 			&.okr-count {
 				svg {
 					width: 20px;
@@ -44,13 +48,17 @@
 			.MuiTypography-body2 {
 				font-weight: $fontBold !important;
 				text-transform: uppercase;
-				@include flex;
-				@include align-items(center);
+				//@include flex;
+				//@include align-items(center);
+				text-align: left;
+				margin: 0px !important;
 			}
 
 			&:last-child {
 				margin-right: 0;
 				padding-right: 0;
+				min-width: auto;
+				flex: 1;
 				&::after {
 					display: none;
 				}
@@ -159,7 +167,7 @@
 .heat-chart-tooltip {
 	width: 352px;
 	height: 287px;
-	padding: 24px 30px;
+	padding: 24px 22px;
 	@include box-shadow(2px 2px 10px rgba(41, 41, 41, 0.12));
 	@include border-radius(6px);
 	//background: #f5a460;

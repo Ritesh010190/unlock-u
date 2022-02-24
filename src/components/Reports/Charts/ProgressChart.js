@@ -23,8 +23,7 @@ export default class ProgressChart extends SampleBase {
 	}
 	render() {
 		return (
-			<Box className='org-radial-report'>
-				<Typography variant='h4'>{'Infopro Learning'}</Typography>
+			<>
 				<Box className='radial-chart'>
 					<Box className='radial-chart-area'>
 						<Box className='radial-chart-ct-image'>41%</Box>
@@ -90,23 +89,26 @@ export default class ProgressChart extends SampleBase {
 				<Box className='org-okr-count'>
 					<List className='' disablePadding>
 						<ListItem className='okr-count'>
-							<Typography variant='body2'>
-								<ObjIcon /> 5 {this.props.t('objectives')}
-							</Typography>
+							<ObjIcon />
+							<Box className='okr-info'>
+								<Typography variant='body2'>5000 {this.props.t('objectives')} </Typography>
+							</Box>
 						</ListItem>
 						<ListItem className='kr-count'>
-							<Typography variant='body2'>
-								<KrsIcon /> 18 {this.props.t('keyResults')}
-							</Typography>
+							<KrsIcon />
+							<Box className='okr-info'>
+								<Typography variant='body2'>1800 {this.props.t('keyResults')}</Typography>
+							</Box>
 						</ListItem>
 						<ListItem className='member-count'>
-							<Typography variant='body2'>
-								<IndividualIcon /> 6
-							</Typography>
+							<IndividualIcon />
+							<Box className='okr-info'>
+								<Typography variant='body2'>18</Typography>
+							</Box>
 						</ListItem>
 					</List>
 				</Box>
-			</Box>
+			</>
 		);
 	}
 }

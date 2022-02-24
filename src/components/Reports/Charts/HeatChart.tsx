@@ -72,23 +72,10 @@ const HeatChart: React.FC<any> = (props: any) => {
 					</Box>
 				</ListItem>
 				<ListItem>
-					<Box
-						className='team-report-card color-3'
-						onMouseOver={isOnHoverVisible && handleOpen}
-						onMouseLeave={isOnHoverVisible && handleClose}
-					>
+					<Box className='team-report-card color-3'>
 						<Typography variant='h3'>50%</Typography>
 						<Typography variant='h5'>Project Department</Typography>
 						<OKRButton icon={<FavoriteIcon />} className='favorite-icon'></OKRButton>
-						{open && (
-							<HeatChartTooltip
-								{...props}
-								open={open}
-								setOpen={setOpen}
-								anchorEl={anchorEl}
-								setAnchorEl={setAnchorEl}
-							/>
-						)}
 					</Box>
 				</ListItem>
 				<ListItem>
