@@ -110,7 +110,7 @@ export class Line extends SampleBase {
 								xName='x'
 								yName='y'
 								type='Line'
-								width={2}
+								width={3}
 								marker={{
 									visible: true,
 									width: 10,
@@ -125,7 +125,7 @@ export class Line extends SampleBase {
 								xName='x'
 								yName='y'
 								type='Line'
-								width={2}
+								width={3}
 								marker={{
 									visible: true,
 									width: 10,
@@ -140,7 +140,7 @@ export class Line extends SampleBase {
 								xName='x'
 								yName='y'
 								type='Line'
-								width={2}
+								width={3}
 								marker={{
 									visible: true,
 									width: 10,

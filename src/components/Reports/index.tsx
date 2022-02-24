@@ -9,6 +9,8 @@ import './style/main.scss';
 import MyTeamsProgress from './MyTeamProgress';
 import OrgReports from './OrgReports';
 import TeamReports from './TeamReports';
+import { AnimatedIcon } from '../Common/AnimatedIcon';
+import noRecordFound from '../../images/no-reports-img.svg';
 const Reports = (props: any) => {
 	const [tabSelected, setTabSelected] = useState<Number>(0);
 	const { t } = useTranslation();
@@ -29,6 +31,23 @@ const Reports = (props: any) => {
 					<ReportTabPanel value={tabSelected} index={2}>
 						<OrgReports />
 					</ReportTabPanel>
+				</Box>
+			</Box>
+			<Box className='no-records-area'>
+				<Box className='no-record-message'>
+					<Typography variant='h2' component='h2'>
+						Oops! No Report Available
+					</Typography>
+					<Typography variant='h4'>
+						There are no reports available for Q3 2019 in the system. Please select a different timeframe.
+					</Typography>
+					<AnimatedIcon
+						className='no-record-img'
+						width='530'
+						type='image/svg+xml'
+						alt={t('globalSearchNoRecord')}
+						imagePath={noRecordFound}
+					/>
 				</Box>
 			</Box>
 		</>
