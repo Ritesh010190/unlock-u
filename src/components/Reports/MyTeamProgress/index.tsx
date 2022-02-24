@@ -52,9 +52,9 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 			let checkItem = leadingTeams.map((item: any) => {
 				return {
 					...item,
-					isChecked: true
-				}
-			})
+					isChecked: true,
+				};
+			});
 			setTeams(checkItem);
 			setTeamsPreviousState(checkItem);
 		}
@@ -66,7 +66,7 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 				return {
 					...item,
 					isChecked: true,
-				}
+				};
 			});
 			setNature(checkItem);
 			setNaturePreviousState(checkItem);
@@ -123,7 +123,7 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 			});
 			setTeams(updateTeams);
 		}
-	}
+	};
 
 	React.useEffect(() => {
 		let allTeams;
@@ -154,7 +154,7 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 		setNaturePreviousState(nature);
 		setTeamsPreviousState(teams);
 		handleFilterBtnClick();
-	}
+	};
 
 	const handleResetFilter = () => {
 		let natures = [...nature];
@@ -162,20 +162,20 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 			return {
 				...item,
 				isChecked: true,
-			}
+			};
 		});
 		let updateTeams = teams.map((item: any) => {
 			return {
 				...item,
 				isChecked: true,
-			}
+			};
 		});
 		setNature(updateNature);
 		setTeams(updateTeams);
 		handleFilterBtnClick();
-	}
+	};
 
-	const handleClearAllFilter = () => { };
+	const handleClearAllFilter = () => {};
 
 	return (
 		<>

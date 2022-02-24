@@ -88,7 +88,6 @@ export const getTeamProgressDetails = (data) => {
 	};
 };
 
-
 /** Get Leading team  */
 const fetchLeadingTeamPending = () => ({
 	type: actionTypes.FETCH_LEADING_TEAM_PENDING,
@@ -121,7 +120,6 @@ export const getLeadingTeamsDetails = (data) => {
 			});
 	};
 };
-
 
 /** Get Leading team  */
 const fetchOrgReportsPending = () => ({
