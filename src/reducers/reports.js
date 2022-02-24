@@ -4,7 +4,7 @@ const INITIAL_STATE = {
 	teamProgress: [],
 	leadingTeam: [],
 	orgReport: null,
-	orgReportError: []
+	orgReportError: [],
 };
 
 export default function reportsReducer(state = INITIAL_STATE, action) {
@@ -42,7 +42,7 @@ export default function reportsReducer(state = INITIAL_STATE, action) {
 		case actionTypes.FETCH_ORG_REPORTS_PENDING:
 			return {
 				...state,
-				orgReport: [],
+				orgReport: null,
 				orgReportStatus: 'pending',
 			};
 		case actionTypes.FETCH_ORG_REPORTS_SUCCESS:

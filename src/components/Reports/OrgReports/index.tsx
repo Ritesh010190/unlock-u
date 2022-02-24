@@ -9,22 +9,18 @@ import '../style/orgreport.scss';
 import HeatChart from '../Charts/HeatChart';
 import ProgressChart from '../Charts/ProgressChart';
 import { getLocalStorageItem } from '../../../services/StorageService';
-import * as orgReport from './orgData.json';
+import * as orgData from './orgData.json';
 
 const OrgReports: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
 	const cycleId = getLocalStorageItem('cycleId') || 0;
-	const [orgData, setOrgData] = useState<any>(orgReport);
-
+	//const [orgData, setOrgData] = useState<any>(orgReport);
 	useEffect(() => {
 		props.getOrgReportsDetails('cycleId=' + cycleId);
 	}, []);
 
 	useEffect(() => {
-		console.log('TEST', props.orgReport);
-		if (props.orgReport !== null) {
-			setOrgData(props.orgReport);
-		}
+		//setOrgData(props.orgReport);
 	}, [props.orgReport]);
 
 	return (

@@ -58,7 +58,7 @@ export default class ProgressChart extends SampleBase {
 									}}
 									majorTicks={{ height: 0 }}
 									minorTicks={{ height: 0 }}
-								//tooltip='sw'
+									//tooltip='sw'
 								>
 									<RangesDirective>
 										<RangeDirective
@@ -92,13 +92,17 @@ export default class ProgressChart extends SampleBase {
 						<ListItem className='okr-count'>
 							<ObjIcon />
 							<Box className='okr-info'>
-								<Typography variant='body2'>{this.props.okrCount} {this.props.t('objectives')} </Typography>
+								<Typography variant='body2'>
+									{this.props.okrCount} {this.props.t('objectives')}{' '}
+								</Typography>
 							</Box>
 						</ListItem>
 						<ListItem className='kr-count'>
 							<KrsIcon />
 							<Box className='okr-info'>
-								<Typography variant='body2'>{this.props.krCount} {this.props.t('keyResults')}</Typography>
+								<Typography variant='body2'>
+									{this.props.krCount} {this.props.t('keyResults')}
+								</Typography>
 							</Box>
 						</ListItem>
 						<ListItem className='member-count'>
