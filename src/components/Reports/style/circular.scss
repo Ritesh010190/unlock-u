@@ -19,7 +19,10 @@
 			@include border-radius(50%);
 			@include flex;
 			align-items: center;
-			justify-content: center;
+			@include justify-content(center);
+			font-size: $fontSize2;
+			text-transform: uppercase;
+			font-weight: $fontMedium;
 			img {
 				max-width: 69px;
 				border-radius: 50%;
@@ -62,18 +65,18 @@
 	}
 }
 /** Default legend **/
-.chart-legend-default{
-	.MuiList-root{
+.chart-legend-default {
+	.MuiList-root {
 		@include flex;
-		.MuiListItem-root{
+		.MuiListItem-root {
 			width: auto;
-			.legend-cirlce{
+			.legend-cirlce {
 				width: 8px;
 				height: 8px;
 				margin-right: 6px;
 				@include border-radius(8px);
 			}
-			.MuiTypography-body2{
+			.MuiTypography-body2 {
 				font-size: $fontSize4;
 			}
 		}
