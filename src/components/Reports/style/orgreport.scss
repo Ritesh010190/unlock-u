@@ -3,47 +3,64 @@
 .org-radial-report {
 	background: #f9fbff;
 	@include border-radius(6px);
-	padding: 0.9375em;
-	.org-okr-count {
-		ul {
+	padding: 24px;
+	.MuiTypography-h4 {
+		margin-bottom: 2px !important;
+	}
+	.radial-chart-area {
+		.radial-chart-ct-image {
+			z-index: initial;
+		}
+	}
+}
+.org-okr-count {
+	margin-top: 25px;
+	@include flex;
+	@include justify-content(center);
+	ul {
+		@include flex;
+		@include justify-content(flex-start);
+		flex-wrap: wrap;
+		.MuiListItem-root {
+			padding: 0;
+			margin-right: 1.25em;
 			@include flex;
-			justify-content: center;
-			.MuiListItem-root {
-				padding: 0;
-				margin-right: 1.25em;
-				display: inline-block;
-				width: auto;
-
-				&.okr-count {
-					svg {
-						width: 20px;
-						height: 19px;
-					}
-				}
-				&.kr-count {
-					svg {
-						width: 18px;
-						height: 18px;
-					}
-				}
+			align-items: center;
+			margin-top: 10px;
+			width: auto;
+			&.okr-count {
 				svg {
-					width: 14px;
-					height: 14px;
-					margin-right: 5px;
+					width: 20px;
+					height: 19px;
 				}
-				.MuiTypography-body2 {
-					font-weight: $fontBold !important;
-					text-transform: uppercase;
-					@include flex;
-					align-items: center;
+			}
+			&.kr-count {
+				svg {
+					width: 18px;
+					height: 18px;
 				}
+			}
+			svg {
+				width: 14px;
+				height: 14px;
+				margin-right: 5px;
+			}
+			.MuiTypography-body2 {
+				font-weight: $fontBold !important;
+				text-transform: uppercase;
+				//@include flex;
+				//@include align-items(center);
+				text-align: left;
+				margin: 0px !important;
+			}
 
-				&:last-child {
-					margin-right: 0;
-					padding-right: 0;
-					&::after {
-						display: none;
-					}
+			&:last-child {
+				margin-right: 0;
+				padding-right: 0;
+				min-width: auto;
+				flex: 1;
+				&::after {
+					display: none;
 				}
 			}
 		}
@@ -52,11 +69,12 @@
 
 /**org heat chart css start here**/
 .heat-chart-area {
-	ul {
+	> ul {
 		display: -ms-grid;
 		display: grid;
 		-ms-grid-columns: repeat(auto-fill, minmax(176px, 1fr));
 		grid-template-columns: repeat(auto-fill, minmax(176px, 1fr));
+		//repeat(6,fr)
 		grid-gap: 0px;
 		.MuiListItem-root {
 			padding: 0;
@@ -71,11 +89,15 @@
 		padding: 0.625em;
 		@include flex;
 		flex-direction: column;
-		align-items: center;
-		justify-content: center;
+		@include align-items(center);
+		@include justify-content(center);
 		position: relative;
-		overflow: hidden;
-
+		//overflow: hidden;
+		&:hover {
+			.heat-chart-tooltip {
+				//opacity: 1;
+			}
+		}
 		.MuiTypography-root {
 			color: $whiteColor;
 			text-align: center;
@@ -111,6 +133,7 @@
 		ul {
 			li {
 				margin-right: 24px;
+				padding: 0;
 				&:last-child {
 					margin-right: 0;
 				}
@@ -131,5 +154,74 @@
 	}
 	.color-5 {
 		background: #f5a460;
+	}
+}
+
+/**org tooltip css start here**/
+.heat-chart-popover {
+	z-index: 9;
+	transform: translate(-50%, -50%) !important;
+	left: 50% !important;
+	top: 50% !important;
+}
+.heat-chart-tooltip {
+	width: 352px;
+	height: 287px;
+	padding: 24px 22px;
+	@include box-shadow(2px 2px 10px rgba(41, 41, 41, 0.12));
+	@include border-radius(6px);
+	//background: #f5a460;
+	//position: absolute;
+	//opacity: 0;
+	//z-index: 9;
+
+	.tooltip-head {
+		@include flex;
+		@include justify-content(space-between);
+		.tooltip-head-right {
+			margin-right: -11px;
+		}
+		.favorite-icon {
+			padding: 5px;
+			position: static;
+			@include border-radius(50px);
+			svg {
+				width: 14px;
+				height: 14px;
+				path {
+					fill: $otherColor10;
+				}
+			}
+			.MuiTouchRipple-root {
+				display: none;
+			}
+		}
+		.kabab-icon {
+			padding: 5px;
+			@include border-radius(50px);
+			svg {
+				width: 14px;
+				height: 14px;
+				path {
+					fill: $otherColor10;
+				}
+			}
+		}
+	}
+	.MuiTypography-root {
+		color: $whiteColor !important;
+	}
+	.org-okr-count {
+		ul {
+			.MuiListItem-root {
+				&:last-child {
+					svg {
+						path {
+							fill: $whiteColor;
+						}
+					}
+				}
+			}
+		}
 	}
 }
