@@ -4,7 +4,6 @@ import { Box, Typography, Tooltip, Icon } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../../Common/OKRButton';
 import { ReportsTooltipIcon } from '../svg/CommonSvgIcon';
-
 import '../style/orgreport.scss';
 import HeatChart from '../Charts/HeatChart';
 import ProgressChart from '../Charts/ProgressChart';

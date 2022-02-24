@@ -14,7 +14,7 @@
 			left: 50%;
 			z-index: 9;
 			overflow: hidden;
-			background: $otherColor15;
+			background: #f7f6fb;
 			@include transform(translate(-50%, -50%));
 			@include border-radius(50%);
 			@include flex;
