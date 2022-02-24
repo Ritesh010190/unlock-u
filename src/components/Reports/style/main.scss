@@ -182,6 +182,7 @@ body.admin-body-class {
 	}
 	.reports-card {
 		padding: 1.5em;
+		margin-bottom: 2.25em;
 		@include flex;
 		@include justify-content('space-between');
 		background: $whiteColor;

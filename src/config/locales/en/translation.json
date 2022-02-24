@@ -1042,6 +1042,6 @@
 	"avgObjLabel":"Avg Obj's",
 	"avgKrLabel":"Avg Kr's",
 	"avgMembersLabel ":"Avg members",
-	"teamsAvgProgressLabel":"All Teams Average Progress"
-
+	"teamsAvgProgressLabel":"All Teams Average Progress",
+	"myEngagementReportLabel":"My Engagement Report"
 }

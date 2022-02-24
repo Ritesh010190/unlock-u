@@ -11,6 +11,7 @@ import OrgReports from './OrgReports';
 import TeamReports from './TeamReports';
 import { AnimatedIcon } from '../Common/AnimatedIcon';
 import noRecordFound from '../../images/no-reports-img.svg';
+import MyEngagementReport from './MyEngagementReport';
 const Reports = (props: any) => {
 	const [tabSelected, setTabSelected] = useState<Number>(0);
 	const { t } = useTranslation();
@@ -24,6 +25,7 @@ const Reports = (props: any) => {
 				<Box className='okr-reports-area'>
 					<ReportTabPanel value={tabSelected} index={0}>
 						<MyTeamsProgress {...props} />
+						<MyEngagementReport {...props} />
 					</ReportTabPanel>
 					<ReportTabPanel value={tabSelected} index={1}>
 						<TeamReports {...props} />
