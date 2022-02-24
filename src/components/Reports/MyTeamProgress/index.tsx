@@ -3,18 +3,62 @@ import * as React from 'react';
 import { OKRButton } from '../../Common/OKRButton';
 import { RadialChart } from '../Charts/RadialChart';
 import { Line } from '../Charts/splineChart';
-import { ReportsFilterIcon, ReportsTooltipIcon } from '../svg/CommonSvgIcon';
+import { ReportsTooltipIcon } from '../svg/CommonSvgIcon';
 import { useTranslation } from 'react-i18next';
 import ReportFilter from '../Filters';
+import { getLocalStorageItem } from '../../../services/StorageService';
 
 const MyTeamsProgress: React.FC<any> = (props: any) => {
-	const { teamData, getTeamProgressDetails, okrNatures } = props;
+	const { getTeamProgressDetails, okrNatures, getLeadingTeamsDetails, leadingTeams } = props;
 	const { t } = useTranslation();
 	const [nature, setNature] = React.useState<any>([]);
+	const [teams, setTeams] = React.useState<any>([]);
+	const [isFilterChanged, setIsFilterChanged] = React.useState<boolean>(false);
+
+	const [teamsPreviousState, setTeamsPreviousState] = React.useState<any>([]);
+	const [naturePreviousState, setNaturePreviousState] = React.useState<any>([]);
+	const [filterSelectionError, setFilterSelectionError] = React.useState<boolean>(false);
+	const currentCycleId = getLocalStorageItem('currentCycleId') || 0;
+
+	const [anchorEl, setAnchorEl] = React.useState<boolean>(false);
+	const handleFilterBtnClick = () => {
+		setAnchorEl((prev) => !prev);
+	};
+	const handleClose = (event: any) => {
+		setAnchorEl(false);
+		setNature(naturePreviousState);
+		setTeams(teamsPreviousState);
+	};
+
 	React.useEffect(() => {
 		//Call Team data
+		if (anchorEl) {
+			let data = `cycleId=${currentCycleId}`;
+			if (!leadingTeams.length) {
+				getLeadingTeamsDetails(data);
+			}
+			if (!okrNatures?.okrNature) {
+				props.getOkrMasterData();
+			}
+		}
+	}, [anchorEl]);
+
+	React.useEffect(() => {
 		getTeamProgress();
 	}, []);
+
+	React.useEffect(() => {
+		if (leadingTeams.length) {
+			let checkItem = leadingTeams.map((item: any) => {
+				return {
+					...item,
+					isChecked: true
+				}
+			})
+			setTeams(checkItem);
+			setTeamsPreviousState(checkItem);
+		}
+	}, [leadingTeams]);
 
 	React.useEffect(() => {
 		if (okrNatures?.okrNature && okrNatures?.okrNature.length) {
@@ -22,15 +66,12 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 				return {
 					...item,
 					isChecked: true,
-				};
+				}
 			});
 			setNature(checkItem);
+			setNaturePreviousState(checkItem);
 		}
 	}, [okrNatures]);
-
-	React.useEffect(() => {
-		props.getOkrMasterData();
-	}, []);
 
 	const getTeamProgress = () => {
 		const data = `id=${1}`;
@@ -41,6 +82,8 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 		// e.preventDefault();
 		const { checked } = e.target;
 		let natures = [...nature];
+		let allTeams = [...teams];
+		let numOfFilters = 0;
 		if (filterType === 'natureOfOkr') {
 			let updateNature = natures.map((item: any) => {
 				if (item.okrNatureId === filterId) {
@@ -60,14 +103,79 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 				};
 			});
 			setNature(updateNature);
+		} else if (filterType === 'teams') {
+			let updateTeams = allTeams.map((item: any) => {
+				if (item.teamId === filterId) {
+					return {
+						...item,
+						isChecked: checked,
+					};
+				}
+				return item;
+			});
+			setTeams(updateTeams);
+		} else if (filterType === 'selectAllTeam') {
+			let updateTeams = allTeams.map((item: any) => {
+				return {
+					...item,
+					isChecked: checked,
+				};
+			});
+			setTeams(updateTeams);
+		}
+	}
+
+	React.useEffect(() => {
+		let allTeams;
+		let allNatures;
+		if (teams.length && nature.length) {
+			validateFilter();
+			allTeams = teams.filter((item: any) => item.isChecked).length === teams.length;
+			allNatures = nature.filter((item: any) => item.isChecked).length === nature.length;
+			if (!allTeams || !allNatures) {
+				setIsFilterChanged(true);
+			} else {
+				setIsFilterChanged(false);
+			}
+		}
+	}, [teams, nature]);
+
+	const validateFilter = () => {
+		let findFilteredTeams = teams.filter((item: any) => item.isChecked);
+		let findFilteredNatures = nature.filter((item: any) => item.isChecked);
+		if (!findFilteredTeams.length && !findFilteredNatures.length) {
+			setFilterSelectionError(true);
+		} else {
+			setFilterSelectionError(false);
 		}
 	};
 
-	const handleClearAllFilter = () => {};
+	const handleApplyFilter = () => {
+		setNaturePreviousState(nature);
+		setTeamsPreviousState(teams);
+		handleFilterBtnClick();
+	}
 
-	const handleApplyFilter = () => {};
+	const handleResetFilter = () => {
+		let natures = [...nature];
+		let updateNature = natures.map((item: any) => {
+			return {
+				...item,
+				isChecked: true,
+			}
+		});
+		let updateTeams = teams.map((item: any) => {
+			return {
+				...item,
+				isChecked: true,
+			}
+		});
+		setNature(updateNature);
+		setTeams(updateTeams);
+		handleFilterBtnClick();
+	}
 
-	const handleResetFilter = () => {};
+	const handleClearAllFilter = () => { };
 
 	return (
 		<>
@@ -82,10 +190,16 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 					<ReportFilter
 						{...props}
 						secondFiltersOption={nature}
+						teams={teams}
 						handleFilterOption={handleFilterOption}
 						handleClearAllFilter={handleClearAllFilter}
 						handleApplyFilter={handleApplyFilter}
 						handleResetFilter={handleResetFilter}
+						handleFilterBtnClick={handleFilterBtnClick}
+						handleClose={handleClose}
+						filterSelectionError={filterSelectionError}
+						anchorEl={anchorEl}
+						isFilterChanged={isFilterChanged}
 					/>
 				</Box>
 			</Box>
