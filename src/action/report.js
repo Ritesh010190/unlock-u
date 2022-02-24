@@ -8,6 +8,7 @@ import {
 	getTeamsPerformanceApi,
 	getTeamsProgressApi,
 	getLeadingTeamsApi,
+	getOrgReportsApi,
 } from '../services/ReportService';
 import * as actionTypes from './actionTypes';
 import { showLoader } from './common';
@@ -87,7 +88,6 @@ export const getTeamProgressDetails = (data) => {
 	};
 };
 
-
 /** Get Leading team  */
 const fetchLeadingTeamPending = () => ({
 	type: actionTypes.FETCH_LEADING_TEAM_PENDING,
@@ -106,6 +106,39 @@ export const getLeadingTeamsDetails = (data) => {
 		dispatch(showLoader(true));
 		dispatch(fetchLeadingTeamPending());
 		return getLeadingTeamsApi(data)
+			.then((response) => {
+				if (response.status === 200) {
+					dispatch(fetchLeadingTeamCompleted(response.data));
+				} else {
+					dispatch(fetchLeadingTeamFailed('error'));
+				}
+				dispatch(showLoader(false));
+			})
+			.catch((error) => {
+				dispatch(fetchLeadingTeamFailed(error));
+				dispatch(showLoader(false));
+			});
+	};
+};
+
+/** Get Leading team  */
+const fetchOrgReportsPending = () => ({
+	type: actionTypes.FETCH_LEADING_TEAM_PENDING,
+});
+const fetchOrgReportsCompleted = (payload) => ({
+	type: actionTypes.FETCH_LEADING_TEAM_SUCCESS,
+	payload,
+});
+const fetchOrgReportsFailed = (error) => ({
+	type: actionTypes.FETCH_LEADING_TEAM_FAILED,
+	error,
+});
+
+export const getOrgReportsDetails = (data) => {
+	return (dispatch) => {
+		dispatch(showLoader(true));
+		dispatch(fetchLeadingTeamPending());
+		return getOrgReportsApi(data)
 			.then((response) => {
 				if (response.status === 200) {
 					dispatch(fetchLeadingTeamCompleted(response.data));

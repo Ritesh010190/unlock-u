@@ -4,13 +4,17 @@ import { Box, Typography, Tooltip, Icon } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../../Common/OKRButton';
 import { ReportsTooltipIcon } from '../svg/CommonSvgIcon';
-
 import '../style/orgreport.scss';
 import HeatChart from '../Charts/HeatChart';
 import ProgressChart from '../Charts/ProgressChart';
+import { getLocalStorageItem } from '../../../services/StorageService';
 
 const OrgReports: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
+	const cycleId = getLocalStorageItem('cycleId') || 0;
+	useEffect(() => {
+		props.getOrgReportsDetails('cycleId=' + cycleId);
+	}, []);
 	return (
 		<>
 			<Box className='reports-head'>
@@ -23,10 +27,13 @@ const OrgReports: React.FC<any> = (props: any) => {
 			</Box>
 			<Box className='reports-card col-full'>
 				<Box className='report-col col-one-third'>
-					<ProgressChart t={t} />
+					<Box className='org-radial-report'>
+						<Typography variant='h4'>{'Infopro Learning'}</Typography>
+						<ProgressChart t={t} />
+					</Box>
 				</Box>
 				<Box className='report-col col-two-thirds'>
-					<HeatChart />
+					<HeatChart t={t} />
 				</Box>
 			</Box>
 		</>

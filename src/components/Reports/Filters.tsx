@@ -22,7 +22,18 @@ import './style/filter.scss';
 import { ReportsFilterIcon } from './svg/CommonSvgIcon';
 
 const ReportFilter: React.FC<any> = (props: any) => {
-	const { filterSelectionError, isFilterChanged, secondFiltersOption, handleFilterOption, handleApplyFilter, handleResetFilter, teams, handleFilterBtnClick, handleClose, anchorEl } = props;
+	const {
+		filterSelectionError,
+		isFilterChanged,
+		secondFiltersOption,
+		handleFilterOption,
+		handleApplyFilter,
+		handleResetFilter,
+		teams,
+		handleFilterBtnClick,
+		handleClose,
+		anchorEl,
+	} = props;
 	const { t } = useTranslation();
 	return (
 		<ClickAwayListener onClickAway={handleClose}>
@@ -37,9 +48,9 @@ const ReportFilter: React.FC<any> = (props: any) => {
 					<Box className='filter-popover'>
 						<Box className='connnector-icon'></Box>
 						<Box className='action-btn action-btn-top'>
-							{isFilterChanged &&
+							{isFilterChanged && (
 								<OKRButton className='btn-link' handleClick={handleResetFilter} text={t('resetLabel')} />
-							}
+							)}
 							<OKRButton className='btn-cross' handleClick={handleClose} icon={<CrossIcon />} />
 						</Box>
 						<Box className='filter-popover-inner'>
@@ -75,10 +86,14 @@ const ReportFilter: React.FC<any> = (props: any) => {
 												icon={<BorderCheckboxIcon />}
 												checkedIcon={<CheckedIcon />}
 												onChange={(e) => handleFilterOption(e, 'selectAllNature')}
-												checked={secondFiltersOption.filter((item: any) => item.isChecked).length === secondFiltersOption.length}
+												checked={
+													secondFiltersOption.filter((item: any) => item.isChecked).length ===
+													secondFiltersOption.length
+												}
 												indeterminate={
 													secondFiltersOption.filter((item: any) => item.isChecked).length > 0 &&
-													secondFiltersOption.filter((item: any) => item.isChecked).length !== secondFiltersOption.length
+													secondFiltersOption.filter((item: any) => item.isChecked).length !==
+														secondFiltersOption.length
 												}
 											/>
 										}
@@ -88,7 +103,8 @@ const ReportFilter: React.FC<any> = (props: any) => {
 							<Box className='col-content'>
 								<Box className='col'>
 									<List className='filter-list' component='div' disablePadding>
-										{teams && teams.length > 0 &&
+										{teams &&
+											teams.length > 0 &&
 											teams.map((team: any, index: number) => (
 												<ListItem component='div' key={index}>
 													<ListItemIcon>
@@ -103,9 +119,7 @@ const ReportFilter: React.FC<any> = (props: any) => {
 														<ListItemAvatar>
 															<Avatar
 																style={{
-																	backgroundColor: getRandomBackgroundColor(
-																		team.backGroundColorCode
-																	),
+																	backgroundColor: getRandomBackgroundColor(team.backGroundColorCode),
 																	color: getRandomColor(team?.colorCode),
 																}}
 																src={''}
@@ -137,8 +151,7 @@ const ReportFilter: React.FC<any> = (props: any) => {
 														</Box>
 													</ListItemText>
 												</ListItem>
-											))
-										}
+											))}
 									</List>
 								</Box>
 								<Box className='col'>
@@ -165,14 +178,14 @@ const ReportFilter: React.FC<any> = (props: any) => {
 							</Box>
 						</Box>
 						<Box className='action-btn'>
-							{filterSelectionError &&
+							{filterSelectionError && (
 								<Box className='information-message'>
 									<Typography variant='h6'>
 										<ErrorIcon />
 										{t('filterInfoMessage')}
 									</Typography>
 								</Box>
-							}
+							)}
 							<OKRButton className='btn-secondary' handleClick={handleApplyFilter} text={t('applyLabel')} />
 						</Box>
 					</Box>
