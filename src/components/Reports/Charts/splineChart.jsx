@@ -10,8 +10,8 @@ import {
 	Inject,
 	DateTime,
 	Legend,
-	LineSeries,
-	Tooltip,
+	SplineAreaSeries,
+	SplineSeries,
 } from '@syncfusion/ej2-react-charts';
 import { Browser } from '@syncfusion/ej2-base';
 import { SampleBase } from './sample-base';
@@ -103,14 +103,14 @@ export class Line extends SampleBase {
 							// template: '<div style="color:#fff; background: rgb(250, 152, 157);">CircularGauge</div>',
 						}}
 					>
-						<Inject services={[LineSeries, DateTime, Legend, Tooltip]} />
+						<Inject services={[SplineAreaSeries, SplineSeries, DateTime, Legend]} />
 						<SeriesCollectionDirective>
 							<SeriesDirective
 								dataSource={data1}
 								xName='x'
 								yName='y'
-								type='Line'
-								width={3}
+								type='Spline'
+								width={2}
 								marker={{
 									visible: true,
 									width: 10,
@@ -121,11 +121,44 @@ export class Line extends SampleBase {
 								fill='#FA989D'
 							></SeriesDirective>
 							<SeriesDirective
+								dataSource={data1}
+								xName='x'
+								yName='y'
+								opacity={0.18}
+								type='SplineArea'
+								width={2}
+								marker={{
+									visible: true,
+									width: 10,
+									height: 10,
+									fill: '#FA989D',
+									border: { width: 2, color: 'rgba(255, 255, 255, 0.6)' },
+								}}
+								fill='#FA989D'
+								border={{ color: '#FA989D' }}
+							></SeriesDirective>
+							<SeriesDirective
 								dataSource={data2}
 								xName='x'
 								yName='y'
-								type='Line'
-								width={3}
+								type='Spline'
+								width={2}
+								marker={{
+									visible: true,
+									width: 10,
+									height: 10,
+									fill: '#8FC3F6',
+									border: { width: 2, color: 'rgba(255, 255, 255, 0.6)' },
+								}}
+								fill='#8FC3F6'
+							></SeriesDirective>
+							<SeriesDirective
+								dataSource={data2}
+								xName='x'
+								yName='y'
+								opacity={0.18}
+								type='SplineArea'
+								width={2}
 								marker={{
 									visible: true,
 									width: 10,
@@ -139,8 +172,24 @@ export class Line extends SampleBase {
 								dataSource={data3}
 								xName='x'
 								yName='y'
-								type='Line'
-								width={3}
+								type='Spline'
+								width={2}
+								marker={{
+									visible: true,
+									width: 10,
+									height: 10,
+									fill: '#6C5BFA',
+									border: { width: 2, color: 'rgba(255, 255, 255, 0.6)' },
+								}}
+								fill='#6C5BFA'
+							></SeriesDirective>
+							<SeriesDirective
+								dataSource={data3}
+								xName='x'
+								yName='y'
+								opacity={0.18}
+								type='SplineArea'
+								width={2}
 								marker={{
 									visible: true,
 									width: 10,

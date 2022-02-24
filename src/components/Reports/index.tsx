@@ -45,7 +45,7 @@ const Reports = (props: any) => {
 						className='no-record-img'
 						width='530'
 						type='image/svg+xml'
-						alt={t('globalSearchNoRecord')}
+						alt={'No Reports Available'}
 						imagePath={noRecordFound}
 					/>
 				</Box>
