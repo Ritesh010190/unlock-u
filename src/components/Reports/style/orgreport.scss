@@ -159,7 +159,7 @@
 	.heat-chart-tooltip {
 		width: 352px;
 		height: 287px;
-		padding: 1.5em 1.375em;
+		padding: 1.5em 1.375em 50px;
 		@include box-shadow(2px 2px 10px $primaryColor2Light1);
 		@include border-radius(6px);
 		.tooltip-head {
@@ -167,9 +167,12 @@
 			@include justify-content(space-between);
 			.MuiTypography-body1 {
 				font-weight: $fontSemiBold;
+				margin-bottom: 5px;
+				max-width: 80%;
 			}
 			.tooltip-head-right {
-				//margin-right: -0.6875em;
+				width: 54px;
+				text-align: right;
 			}
 			button {
 				padding: 0.3125em;
@@ -191,6 +194,10 @@
 			color: $whiteColor !important;
 		}
 		.org-okr-count {
+			position: absolute;
+			width: 100%;
+			left: 0;
+			bottom: 23px;
 			ul {
 				.MuiListItem-root {
 					&:last-child {
@@ -201,6 +208,14 @@
 						}
 					}
 				}
+			}
+		}
+	}
+	.radial-chart {
+		.radial-chart-area {
+			.radial-chart-ct-image {
+				background: $whiteColorLight2;
+				color: $whiteColor;
 			}
 		}
 	}

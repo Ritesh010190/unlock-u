@@ -27,7 +27,7 @@ export default class ProgressChart extends SampleBase {
 			<>
 				<Box className='radial-chart'>
 					<Box className='radial-chart-area'>
-						<Box className='radial-chart-ct-image'>{this.props.progress}</Box>
+						<Box className='radial-chart-ct-image'>{this.props.progress}%</Box>
 						<CircularGaugeComponent
 							//id='circular'
 							height={'158px'}
@@ -68,7 +68,7 @@ export default class ProgressChart extends SampleBase {
 											startWidth={18}
 											endWidth={18}
 											color='#F4F1F8'
-											opacity={0.5}
+											opacity={this.props.opacity}
 										></RangeDirective>
 									</RangesDirective>
 									<PointersDirective>
@@ -93,7 +93,7 @@ export default class ProgressChart extends SampleBase {
 							<ObjIcon />
 							<Box className='okr-info'>
 								<Typography variant='body2'>
-									{this.props.okrCount} {this.props.t('avgObjLabel')}{' '}
+									{this.props.okrCount} {this.props.t('avgObjLabel')}
 								</Typography>
 							</Box>
 						</ListItem>
