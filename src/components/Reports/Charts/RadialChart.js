@@ -25,15 +25,18 @@ export class RadialChart extends SampleBase {
 			<Box className='radial-chart'>
 				<Box className='radial-chart-area'>
 					<Box className='radial-chart-ct-image'>
-						<Avatar
-							className={''}
-							src={
-								'https://unlockokrblobcdndev.azureedge.net/e648628f-f65c-40cc-8a28-c601daf26a89/ProfileImage/2cae35e2-ba69-44bd-9d59-91875e3e3bd7.jpg'
-							}
-						>
-							Sm
-						</Avatar>
-
+						{!this.props.teamOkrProgress ? (
+							<Avatar
+								className={''}
+								src={
+									'https://unlockokrblobcdndev.azureedge.net/e648628f-f65c-40cc-8a28-c601daf26a89/ProfileImage/2cae35e2-ba69-44bd-9d59-91875e3e3bd7.jpg'
+								}
+							>
+								Sm
+							</Avatar>
+						) : (
+							<OrgIcon />
+						)}
 						{/* for team report */}
 						{/* <OrgIcon /> */}
 					</Box>
@@ -150,17 +153,25 @@ export class RadialChart extends SampleBase {
 						<ListItem>
 							<Typography className='legend-color' style={{ background: '#6C5BFA' }}></Typography>
 							<Typography>38.50%</Typography>
-							<Typography variant='body2'>{this.props.t('meLabel')}</Typography>
+							<Typography variant='body2'>
+								{!this.props.teamOkrProgress ? this.props.t('meLabel') : this.props.t('myTeamsLabel')}
+							</Typography>
 						</ListItem>
 						<ListItem>
 							<Typography className='legend-color' style={{ background: '#8FC3F6' }}></Typography>
 							<Typography>33%</Typography>
-							<Typography variant='body2'>{this.props.t('myTeamsMemberLabel')}</Typography>
+							<Typography variant='body2'>
+								{!this.props.teamOkrProgress
+									? this.props.t('myTeamsMemberLabel')
+									: this.props.t('mostProgressedTeamLabel')}
+							</Typography>
 						</ListItem>
 						<ListItem>
 							<Typography className='legend-color' style={{ background: '#FA989D' }}></Typography>
 							<Typography>42%</Typography>
-							<Typography variant='body2'>{this.props.t('orgMembersLabel')}</Typography>
+							<Typography variant='body2'>
+								{!this.props.teamOkrProgress ? this.props.t('orgMembersLabel') : this.props.t('orgLabel')}
+							</Typography>
 						</ListItem>
 					</List>
 				</Box>

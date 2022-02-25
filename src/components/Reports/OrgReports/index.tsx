@@ -9,6 +9,7 @@ import HeatChart from '../Charts/HeatChart';
 import ProgressChart from '../Charts/ProgressChart';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import * as orgData from './orgData.json';
+import { HeaderTooltip } from '../HeaderTooltip';
 
 const OrgReports: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
@@ -27,9 +28,7 @@ const OrgReports: React.FC<any> = (props: any) => {
 			<Box className='reports-head'>
 				<Box className='reports-head-left'>
 					<Typography variant='h2'>{t('orgReportTitle')}</Typography>
-					<Tooltip title={'Test'} arrow>
-						<OKRButton icon={<ReportsTooltipIcon />} />
-					</Tooltip>
+					<HeaderTooltip tooltipText={t('orgProgressReportTooltipText')} />
 				</Box>
 			</Box>
 			<Box className='reports-card col-full'>

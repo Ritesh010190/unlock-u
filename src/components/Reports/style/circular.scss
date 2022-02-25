@@ -44,7 +44,6 @@
 /**radial legend**/
 .radial-legend {
 	margin-top: 0.75em;
-
 	ul {
 		@include flex;
 		@include justify-content(center);
@@ -55,6 +54,7 @@
 			margin-right: 20px;
 			&:last-child {
 				margin-right: 0;
+				width: auto;
 			}
 		}
 	}
@@ -69,6 +69,13 @@
 	.MuiTypography-body2 {
 		font-weight: $fontSemiBold;
 		opacity: 0.6;
+	}
+	.radial-legend-team {
+		ul {
+			li {
+				width: 123px;
+			}
+		}
 	}
 }
 /** Default legend **/
