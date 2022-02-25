@@ -37,6 +37,9 @@ export let data3 = [
  * Area sample
  */
 export class Line extends SampleBase {
+	constructor(props){
+		super(props);
+	}
 	render() {
 		return (
 			<Box className='spline-chart'>

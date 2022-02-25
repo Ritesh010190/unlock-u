@@ -12,6 +12,7 @@ import {
 	getTeamProgressDetails,
 	getLeadingTeamsDetails,
 	getOrgReportsDetails,
+	getOkrProgressDetails,
 } from '../../action/report';
 import Reports from '../../components/Reports';
 import { updatePage, updateRoute, showLoader, updatePrevRoute } from '../../action/common';
@@ -51,6 +52,7 @@ const mapDispatchToProps = (dispatch) =>
 			getOkrMasterData,
 			getLeadingTeamsDetails,
 			getOrgReportsDetails,
+			getOkrProgressDetails,
 		},
 		dispatch
 	);

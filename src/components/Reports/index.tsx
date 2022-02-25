@@ -20,6 +20,7 @@ const Reports = (props: any) => {
 	const currentCycleId = getLocalStorageItem('currentCycleId') || 0;
 	const cycleId = getLocalStorageItem('cycleId') || 0;
 	const cycleEndDate = getLocalStorageItem('cycleEndDate');
+	const cycleStartDate = getLocalStorageItem('cycleStartDate') || null;
 	const [isCurrentCycle, setIsCurrentCycle] = useState<boolean>(false);
 
 	useEffect(() => {

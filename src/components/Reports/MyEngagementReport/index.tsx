@@ -1,7 +1,7 @@
 import { Box, Tooltip, Typography } from '@material-ui/core';
 import * as React from 'react';
 import { OKRButton } from '../../Common/OKRButton';
-import { RadialChart } from '../Charts/RadialChart';
+import RadialChart from '../Charts/RadialChart';
 import { Line } from '../Charts/splineChart';
 import { ReportsTooltipIcon } from '../svg/CommonSvgIcon';
 import { useTranslation } from 'react-i18next';

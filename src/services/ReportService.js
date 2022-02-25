@@ -1,4 +1,4 @@
-import { getRequest } from '../config/auth';
+import { getRequest, postRequest } from '../config/auth';
 import {
 	AVG_OKR_REPORT,
 	WEEKLY_KR_REPORT,
@@ -10,6 +10,7 @@ import {
 	GET_TEAMS_PROGRESS,
 	GET_LEADING_TEAMS,
 	ORG_REPORTS,
+	MY_PROGRESS_REPORTS,
 } from '../config/api-url';
 
 export const getAvgOkrReportApi = (data) => getRequest(`${AVG_OKR_REPORT}?${data}`, data);
@@ -25,3 +26,4 @@ export const getLeadingTeamsApi = (data) => getRequest(`${GET_LEADING_TEAMS}?${d
 
 /** New APIS */
 export const getOrgReportsApi = (data) => getRequest(`${ORG_REPORTS}?${data}`, data);
+export const getMyOkrProgressReportsApi = (data) => postRequest(`${MY_PROGRESS_REPORTS}`, data);

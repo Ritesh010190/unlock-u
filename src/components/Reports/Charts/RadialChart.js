@@ -15,23 +15,29 @@ import {
 } from '@syncfusion/ej2-react-circulargauge';
 import { SampleBase } from './sample-base';
 import { OrgIcon } from '../svg/CommonSvgIcon';
+import { getUserName } from '../../../config/utils';
 
-export class RadialChart extends SampleBase {
-	constructor() {
+export default class RadialChart extends SampleBase {
+	constructor(props) {
+		super(props);
 		super(...arguments);
 	}
+
 	render() {
+		console.log(this.props.overAllProgress);
 		return (
 			<Box className='radial-chart'>
 				<Box className='radial-chart-area'>
 					<Box className='radial-chart-ct-image'>
 						<Avatar
 							className={''}
-							src={
-								'https://unlockokrblobcdndev.azureedge.net/e648628f-f65c-40cc-8a28-c601daf26a89/ProfileImage/2cae35e2-ba69-44bd-9d59-91875e3e3bd7.jpg'
-							}
+							src={this.props.loginUser.imagePath || ''}
 						>
-							Sm
+							{getUserName({
+								firstName: '',
+								lastName: '',
+								fullName: `${this.props.loginUser.firstName} ${this.props.loginUser.lastName}`,
+							})}
 						</Avatar>
 
 						{/* for team report */}
@@ -69,7 +75,7 @@ export class RadialChart extends SampleBase {
 								}}
 								majorTicks={{ height: 0 }}
 								minorTicks={{ height: 0 }}
-								//tooltip='sw'
+							//tooltip='sw'
 							>
 								<RangesDirective>
 									<RangeDirective
@@ -101,21 +107,9 @@ export class RadialChart extends SampleBase {
 									></RangeDirective>
 								</RangesDirective>
 								<PointersDirective>
-									{/* <PointerDirective
-										type='Marker'
-										value={25}
-										markerShape='Image'
-										//radius='90%'
-										imageUrl='https://unlockokrblobcdndev.azureedge.net/e648628f-f65c-40cc-8a28-c601daf26a89/ProfileImage/2cae35e2-ba69-44bd-9d59-91875e3e3bd7.jpg'
-										radius='0'
-										markerWidth={60}
-										markerHeight={60}
-										roundedCornerRadius={60}
-										animation={{ enable: false }}
-									/> */}
 									<PointerDirective
 										animation={{ enable: true }}
-										value={43}
+										value={this.props.overAllProgress.myProgress}
 										radius='120%'
 										color='#FA989D'
 										pointerWidth={20}
@@ -124,7 +118,7 @@ export class RadialChart extends SampleBase {
 									/>
 									<PointerDirective
 										animation={{ enable: true }}
-										value={33}
+										value={this.props.overAllProgress.myTeamMemberProgress}
 										radius='95%'
 										color='#8FC3F6'
 										pointerWidth={20}
@@ -133,7 +127,7 @@ export class RadialChart extends SampleBase {
 									/>
 									<PointerDirective
 										animation={{ enable: true }}
-										value={33}
+										value={this.props.overAllProgress.myOrgMemberProgress}
 										radius='70%'
 										color='#6C5BFA'
 										pointerWidth={20}
@@ -149,17 +143,17 @@ export class RadialChart extends SampleBase {
 					<List component='ul' disablePadding>
 						<ListItem>
 							<Typography className='legend-color' style={{ background: '#6C5BFA' }}></Typography>
-							<Typography>38.50%</Typography>
+							<Typography>{this.props.overAllProgress.myProgress} %</Typography>
 							<Typography variant='body2'>{this.props.t('meLabel')}</Typography>
 						</ListItem>
 						<ListItem>
 							<Typography className='legend-color' style={{ background: '#8FC3F6' }}></Typography>
-							<Typography>33%</Typography>
+							<Typography>{this.props.overAllProgress.myTeamMemberProgress} %</Typography>
 							<Typography variant='body2'>{this.props.t('myTeamsMemberLabel')}</Typography>
 						</ListItem>
 						<ListItem>
 							<Typography className='legend-color' style={{ background: '#FA989D' }}></Typography>
-							<Typography>42%</Typography>
+							<Typography>{this.props.overAllProgress.myOrgMemberProgress}%</Typography>
 							<Typography variant='body2'>{this.props.t('orgMembersLabel')}</Typography>
 						</ListItem>
 					</List>
@@ -168,5 +162,3 @@ export class RadialChart extends SampleBase {
 		);
 	}
 }
-
-// render(<AppleWatchGauge />, document.getElementById('sample'));

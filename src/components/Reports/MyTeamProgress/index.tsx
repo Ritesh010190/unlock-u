@@ -1,15 +1,16 @@
 import { Box, Tooltip, Typography } from '@material-ui/core';
 import * as React from 'react';
 import { OKRButton } from '../../Common/OKRButton';
-import { RadialChart } from '../Charts/RadialChart';
+import RadialChart from '../Charts/RadialChart';
 import { Line } from '../Charts/splineChart';
 import { ReportsTooltipIcon } from '../svg/CommonSvgIcon';
 import { useTranslation } from 'react-i18next';
 import ReportFilter from '../Filters';
 import { getLocalStorageItem } from '../../../services/StorageService';
+import { getUserDetails } from '../../../config/utils';
 
 const MyTeamsProgress: React.FC<any> = (props: any) => {
-	const { getTeamProgressDetails, okrNatures, getLeadingTeamsDetails, leadingTeams } = props;
+	const { getOkrProgressDetails, okrNatures, getLeadingTeamsDetails, leadingTeams } = props;
 	const { t } = useTranslation();
 	const [nature, setNature] = React.useState<any>([]);
 	const [teams, setTeams] = React.useState<any>([]);
@@ -19,8 +20,14 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 	const [naturePreviousState, setNaturePreviousState] = React.useState<any>([]);
 	const [filterSelectionError, setFilterSelectionError] = React.useState<boolean>(false);
 	const currentCycleId = getLocalStorageItem('currentCycleId') || 0;
-
 	const [anchorEl, setAnchorEl] = React.useState<boolean>(false);
+	const [overAllProgress, setOverAllProgress] = React.useState<any>({});
+
+	const cycleId = getLocalStorageItem('cycleId') || 0;
+	const cycleEndDate = getLocalStorageItem('cycleEndDate') || '';
+	const cycleStartDate = getLocalStorageItem('cycleStartDate') || '';
+	const loginUser = getUserDetails();
+
 	const handleFilterBtnClick = () => {
 		setAnchorEl((prev) => !prev);
 	};
@@ -44,7 +51,9 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 	}, [anchorEl]);
 
 	React.useEffect(() => {
-		getTeamProgress();
+		if (cycleStartDate && cycleEndDate) {
+			getTeamProgress();
+		}
 	}, []);
 
 	React.useEffect(() => {
@@ -73,9 +82,18 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 		}
 	}, [okrNatures]);
 
-	const getTeamProgress = () => {
-		const data = `id=${1}`;
-		getTeamProgressDetails(data);
+	const getTeamProgress = async () => {
+		const data = {
+			cycleId: Number(cycleId) || 0,
+			cycleStartDate: new Date(cycleStartDate),
+			cycleEndDate: new Date(cycleEndDate),
+			teamIds: [],
+			okrNatureIds: [],
+		};
+		const apiRes = await getOkrProgressDetails(data);
+		if (apiRes && apiRes.data.status === 200) {
+			setOverAllProgress(apiRes.data.entity.myProgressOverall);
+		}
 	};
 
 	const handleFilterOption = (e: any, filterType: string, filterId?: number) => {
@@ -175,7 +193,7 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 		handleFilterBtnClick();
 	};
 
-	const handleClearAllFilter = () => {};
+	const handleClearAllFilter = () => { };
 
 	return (
 		<>
@@ -206,11 +224,11 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 			<Box className='reports-card col-full'>
 				<Box className='report-col col-one-third'>
 					<Typography variant='h4'>{t('overallPerformanceLabel')}</Typography>
-					<RadialChart {...props} t={t} />
+					<RadialChart {...props} t={t} overAllProgress={overAllProgress} loginUser={loginUser} />
 				</Box>
 				<Box className='report-col col-two-thirds'>
 					<Typography variant='h4'>{t('fourWeekReportLabel')}</Typography>
-					<Line />
+					<Line overAllProgress={overAllProgress}/>
 				</Box>
 			</Box>
 		</>
