@@ -1,10 +1,8 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import React, { useState, useEffect, useRef } from 'react';
-import { Box, Typography, Tooltip, Icon, List, ListItem } from '@material-ui/core';
+import React, { useState } from 'react';
+import { Box, Typography, List, ListItem } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import { OKRButton } from '../../Common/OKRButton';
-import { FavoriteIcon, FavoriteFillIcon, IndividualIcon, KrsIcon, ObjIcon } from '../svg/CommonSvgIcon';
-import { KababIcon } from '../../Admin/svg/CommonSvgIcon';
+import { FavoriteIcon, FavoriteFillIcon } from '../svg/CommonSvgIcon';
 import HeatChartTooltip from './HeatChartTooltip';
 
 const HeatChart: React.FC<any> = (props: any) => {
