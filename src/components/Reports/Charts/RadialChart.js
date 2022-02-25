@@ -139,7 +139,7 @@ export default class RadialChart extends SampleBase {
 						</AxesDirective>
 					</CircularGaugeComponent>
 				</Box>
-				<Box className='radial-legend'>
+				<Box className={`radial-legend ${this.props.teamOkrProgress ? 'radial-legend-team' : ''}`}>
 					<List component='ul' disablePadding>
 						<ListItem>
 							<Typography className='legend-color' style={{ background: '#6C5BFA' }}></Typography>

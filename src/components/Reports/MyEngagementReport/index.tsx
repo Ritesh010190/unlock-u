@@ -8,6 +8,7 @@ import { useTranslation } from 'react-i18next';
 import ReportFilter from '../Filters';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { CombinationChart } from '../Charts/CombinationChart';
+import { HeaderTooltip } from '../HeaderTooltip';
 
 const MyEngagementReport: React.FC<any> = (props: any) => {
 	const { getTeamProgressDetails, okrNatures, getLeadingTeamsDetails, leadingTeams } = props;
@@ -183,9 +184,7 @@ const MyEngagementReport: React.FC<any> = (props: any) => {
 			<Box className='reports-head'>
 				<Box className='reports-head-left'>
 					<Typography variant='h2'>{t('myEngagementReportLabel')}</Typography>
-					<Tooltip title={'Test'} arrow>
-						<OKRButton icon={<ReportsTooltipIcon />} />
-					</Tooltip>
+					<HeaderTooltip tooltipText={t('engagementProgressReportTooltipText')} />
 				</Box>
 				<Box className='reports-head-right'>
 					<ReportFilter
