@@ -120,7 +120,7 @@ export class RadialChart extends SampleBase {
 										animation={{ enable: true }}
 										value={43}
 										radius='120%'
-										color='#FA989D'
+										color={this.props.color3}
 										pointerWidth={20}
 										type='RangeBar'
 										roundedCornerRadius={15}
@@ -129,7 +129,7 @@ export class RadialChart extends SampleBase {
 										animation={{ enable: true }}
 										value={33}
 										radius='95%'
-										color='#8FC3F6'
+										color={this.props.color2}
 										pointerWidth={20}
 										type='RangeBar'
 										roundedCornerRadius={15}
@@ -138,7 +138,7 @@ export class RadialChart extends SampleBase {
 										animation={{ enable: true }}
 										value={33}
 										radius='70%'
-										color='#6C5BFA'
+										color={this.props.color1}
 										pointerWidth={20}
 										type='RangeBar'
 										roundedCornerRadius={15}
@@ -151,14 +151,14 @@ export class RadialChart extends SampleBase {
 				<Box className={`radial-legend ${this.props.teamOkrProgress ? 'radial-legend-team' : ''}`}>
 					<List component='ul' disablePadding>
 						<ListItem>
-							<Typography className='legend-color' style={{ background: '#6C5BFA' }}></Typography>
+							<Typography className='legend-color' style={{ background: this.props.color1 }}></Typography>
 							<Typography>38.50%</Typography>
 							<Typography variant='body2'>
 								{!this.props.teamOkrProgress ? this.props.t('meLabel') : this.props.t('myTeamsLabel')}
 							</Typography>
 						</ListItem>
 						<ListItem>
-							<Typography className='legend-color' style={{ background: '#8FC3F6' }}></Typography>
+							<Typography className='legend-color' style={{ background: this.props.color2 }}></Typography>
 							<Typography>33%</Typography>
 							<Typography variant='body2'>
 								{!this.props.teamOkrProgress
@@ -167,7 +167,7 @@ export class RadialChart extends SampleBase {
 							</Typography>
 						</ListItem>
 						<ListItem>
-							<Typography className='legend-color' style={{ background: '#FA989D' }}></Typography>
+							<Typography className='legend-color' style={{ background: this.props.color3 }}></Typography>
 							<Typography>42%</Typography>
 							<Typography variant='body2'>
 								{!this.props.teamOkrProgress ? this.props.t('orgMembersLabel') : this.props.t('orgLabel')}

@@ -206,11 +206,11 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 			<Box className='reports-card col-full'>
 				<Box className='report-col col-one-third'>
 					<Typography variant='h4'>{t('overallPerformanceLabel')}</Typography>
-					<RadialChart {...props} t={t} />
+					<RadialChart {...props} t={t} color1={'#6C5BFA'} color2={'#8FC3F6'} color3={'#FA989D'} />
 				</Box>
 				<Box className='report-col col-two-thirds'>
 					<Typography variant='h4'>{t('fourWeekReportLabel')}</Typography>
-					<Line />
+					<Line {...props} t={t} color1={'#6C5BFA'} color2={'#8FC3F6'} color3={'#FA989D'} />
 				</Box>
 			</Box>
 		</>

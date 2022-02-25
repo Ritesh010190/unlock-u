@@ -210,7 +210,7 @@ const MyEngagementReport: React.FC<any> = (props: any) => {
 				</Box>
 				<Box className='report-col col-two-thirds'>
 					<Typography variant='h4'>{t('fourWeekReportLabel')}</Typography>
-					<Line />
+					<Line {...props} t={t} color1={'#6C5BFA'} color2={'#8FC3F6'} color3={'#FA989D'} />
 				</Box>
 			</Box>
 		</>

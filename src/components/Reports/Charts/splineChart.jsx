@@ -91,7 +91,7 @@ export class Line extends SampleBase {
 						load={this.load.bind(this)}
 						//width={Browser.isDevice ? '100%' : '60%'}
 						width={'100%'}
-						height={'300px'}
+						height={'288px'}
 						chartArea={{ border: { width: 0 } }}
 						loaded={this.onChartLoad.bind(this)}
 						tooltip={{
@@ -115,10 +115,10 @@ export class Line extends SampleBase {
 									visible: true,
 									width: 10,
 									height: 10,
-									fill: '#FA989D',
+									fill: this.props.color3,
 									border: { width: 2, color: 'rgba(255, 255, 255, 0.6)' },
 								}}
-								fill='#FA989D'
+								fill={this.props.color3}
 							></SeriesDirective>
 							<SeriesDirective
 								dataSource={data1}
@@ -131,10 +131,10 @@ export class Line extends SampleBase {
 									visible: true,
 									width: 10,
 									height: 10,
-									fill: '#FA989D',
+									fill: this.props.color3,
 									border: { width: 2, color: 'rgba(255, 255, 255, 0.6)' },
 								}}
-								fill='#FA989D'
+								fill={this.props.color3}
 								border={{ color: '#FA989D' }}
 							></SeriesDirective>
 							<SeriesDirective
@@ -147,10 +147,10 @@ export class Line extends SampleBase {
 									visible: true,
 									width: 10,
 									height: 10,
-									fill: '#8FC3F6',
+									fill: this.props.color2,
 									border: { width: 2, color: 'rgba(255, 255, 255, 0.6)' },
 								}}
-								fill='#8FC3F6'
+								fill={this.props.color2}
 							></SeriesDirective>
 							<SeriesDirective
 								dataSource={data2}
@@ -163,10 +163,10 @@ export class Line extends SampleBase {
 									visible: true,
 									width: 10,
 									height: 10,
-									fill: '#8FC3F6',
+									fill: this.props.color2,
 									border: { width: 2, color: 'rgba(255, 255, 255, 0.6)' },
 								}}
-								fill='#8FC3F6'
+								fill={this.props.color2}
 							></SeriesDirective>
 							<SeriesDirective
 								dataSource={data3}
@@ -178,10 +178,10 @@ export class Line extends SampleBase {
 									visible: true,
 									width: 10,
 									height: 10,
-									fill: '#6C5BFA',
+									fill: this.props.color1,
 									border: { width: 2, color: 'rgba(255, 255, 255, 0.6)' },
 								}}
-								fill='#6C5BFA'
+								fill={this.props.color1}
 							></SeriesDirective>
 							<SeriesDirective
 								dataSource={data3}
@@ -194,10 +194,10 @@ export class Line extends SampleBase {
 									visible: true,
 									width: 10,
 									height: 10,
-									fill: '#6C5BFA',
+									fill: this.props.color1,
 									border: { width: 2, color: 'rgba(255, 255, 255, 0.6)' },
 								}}
-								fill='#6C5BFA'
+								fill={this.props.color1}
 							></SeriesDirective>
 						</SeriesCollectionDirective>
 					</ChartComponent>
@@ -205,16 +205,24 @@ export class Line extends SampleBase {
 				<Box className='chart-legend-default'>
 					<List component='ul' disablePadding>
 						<ListItem>
-							<Typography className='legend-cirlce' style={{ background: '#6C5BFA' }}></Typography>
-							<Typography variant='body2'>Me</Typography>
+							<Typography className='legend-cirlce' style={{ background: this.props.color1 }}></Typography>
+							<Typography variant='body2'>
+								{!this.props.teamOkrProgress ? this.props.t('meLabel') : this.props.t('myTeamsLabel')}
+							</Typography>
 						</ListItem>
 						<ListItem>
-							<Typography className='legend-cirlce' style={{ background: '#8FC3F6' }}></Typography>
-							<Typography variant='body2'>My Team Members</Typography>
+							<Typography className='legend-cirlce' style={{ background: this.props.color2 }}></Typography>
+							<Typography variant='body2'>
+								{!this.props.teamOkrProgress
+									? this.props.t('myTeamsMemberLabel')
+									: this.props.t('mostProgressedTeamLabel')}
+							</Typography>
 						</ListItem>
 						<ListItem>
-							<Typography className='legend-cirlce' style={{ background: '#FA989D' }}></Typography>
-							<Typography variant='body2'>Org. Members</Typography>
+							<Typography className='legend-cirlce' style={{ background: this.props.color3 }}></Typography>
+							<Typography variant='body2'>
+								{!this.props.teamOkrProgress ? this.props.t('orgMembersLabel') : this.props.t('orgLabel')}
+							</Typography>
 						</ListItem>
 					</List>
 				</Box>
