@@ -70,10 +70,13 @@
 		font-weight: $fontSemiBold;
 		opacity: 0.6;
 	}
-	.radial-legend-team {
+	&.radial-legend-team {
 		ul {
 			li {
 				width: 123px;
+				&:last-child {
+					width: auto;
+				}
 			}
 		}
 	}
