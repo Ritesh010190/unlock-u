@@ -1042,6 +1042,16 @@
 	"avgObjLabel":"Avg Obj's",
 	"avgKrLabel":"Avg Kr's",
 	"avgMembersLabel ":"Avg members",
-	"teamsAvgProgressLabel":"All Teams Average Progress",
-	"myEngagementReportLabel":"My Engagement Report"
+	"teamsAvgProgressLabel":"Average Data of All Teams",
+	"myEngagementReportLabel":"My Engagement Report",
+	"myTeamProgressReportLabel":"My Team's OKR Progress",
+	"okrProgressReportTooltipText":"This report helps individuals gauge their OKR progress in comparison with other individuals from their teams and organisation so that they can FOCUS and push themselves to succeed with their OKRs week over week as the cycle progresses.",
+	"teamOkrProgressReportTooltipText":"This report helps team leaders gauge their Teams OKR progress in comparison with other teams in the organisation and also shows the most progressed team, so that the leader can FOCUS and push team members to succeed with their Team OKRs week over week as the cycle progresses.",
+	"orgProgressReportTooltipText":"This report shows the performance of all the teams in the Organisation w.r.t to their OKR progress along with their detailed view, to examine teams doing great and the one’s that might need help",
+	"engagementProgressReportTooltipText":"This report helps individuals gauge the RHYTHM of their engagement with OKRs is synchronized with other individuals from their teams or organisation and if needed improve their rhythm to succeed with OKRs. ",
+	"myTeamloadDistnText":"My Team's Load Distribution",
+	"teamLoadDistributionTooltipText":"This report makes the Team leader FOCUS on how well or not are the team members doing by giving a one view of all team members OKRs count, theirs RAGs and overall progress in order to be AGILE and restructure capacity in order to mitigate risks early.",
+	"myTeamsLabel":"My Teams",
+	"mostProgressedTeamLabel":"Most Progressed Team",
+	"orgLabel":"Org."
 }
