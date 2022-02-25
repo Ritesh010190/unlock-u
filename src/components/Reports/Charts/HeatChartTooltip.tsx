@@ -38,6 +38,7 @@ const HeatChartTooltip: React.FC<any> = (props: any) => {
 						okrCount={cellData?.okrCount}
 						krCount={cellData?.krCount}
 						progressColor={'#ffffff'}
+						opacity={0.1}
 						t={t}
 					/>
 				</Box>

@@ -42,6 +42,7 @@ const OrgReports: React.FC<any> = (props: any) => {
 							okrCount={orgData?.entity?.okrCount}
 							krCount={orgData?.entity?.krCount}
 							progressColor={'#E3E0AF'}
+							opacity={0.5}
 							t={t}
 						/>
 					</Box>
