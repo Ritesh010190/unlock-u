@@ -206,21 +206,48 @@ body.admin-body-class {
 		}
 	}
 }
-
+/**No Reports css**/
 .no-records-area {
+	@include flex;
+	justify-content: center;
+	padding: 100px 60px;
+	min-height: calc(100vh - 165px);
+	background-image: url(../../Admin/images/blank-screen-bg2.svg), url(../../Admin/images/blank-screen-bg.svg);
+	background-position: left bottom, center bottom;
+	background-repeat: no-repeat, no-repeat;
+	.no-record-message {
 		@include flex;
-		justify-content: center;
-		padding: 100px 60px;
-		min-height: calc(100vh - 165px);
-		background-image: url(../../Admin/images/blank-screen-bg2.svg), url(../../Admin/images/blank-screen-bg.svg);
-		background-position: left bottom, center bottom;
-		background-repeat: no-repeat, no-repeat;
-		.no-record-message {
-			@include flex;
-			flex-direction: column;
-			@include align-items(center);
-			.MuiTypography-h2 {
-				padding-bottom: 0.25em;
-			}
+		flex-direction: column;
+		@include align-items(center);
+		.MuiTypography-h2 {
+			padding-bottom: 0.25em;
 		}
 	}
+}
+/**header tooltip css start here**/
+.report-header-tooltip {
+	margin-right: 0;
+	margin-left: -58px;
+	margin-top: 10px;
+	padding: 15px 5px 15px 20px;
+	&::before {
+		right: auto;
+		left: 56px;
+	}
+	&[x-placement~='top-start'] {
+		margin-top: 0px;
+		margin-bottom: 10px;
+		&::before {
+			bottom: -10px;
+			top: auto;
+			@include transform(rotate(180deg));
+		}
+	}
+	.textarea-expand {
+		min-width: 352px;
+		width: 352px;
+		height: 132px;
+		padding-right: 15px;
+		@include custom-scrollbar-small-width;
+	}
+}

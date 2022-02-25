@@ -93,7 +93,7 @@ export default class ProgressChart extends SampleBase {
 							<ObjIcon />
 							<Box className='okr-info'>
 								<Typography variant='body2'>
-									{this.props.okrCount} {this.props.t('avgObjLabel')}
+									{this.props.okrCount} {this.props.t('objectives')}
 								</Typography>
 							</Box>
 						</ListItem>
@@ -101,7 +101,7 @@ export default class ProgressChart extends SampleBase {
 							<KrsIcon />
 							<Box className='okr-info'>
 								<Typography variant='body2'>
-									{this.props.krCount} {this.props.t('avgKrLabel')}
+									{this.props.krCount} {this.props.t('keyResults')}
 								</Typography>
 							</Box>
 						</ListItem>
