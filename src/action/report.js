@@ -9,6 +9,7 @@ import {
 	getTeamsProgressApi,
 	getLeadingTeamsApi,
 	getOrgReportsApi,
+	getMyOkrProgressReportsApi,
 } from '../services/ReportService';
 import * as actionTypes from './actionTypes';
 import { showLoader } from './common';
@@ -151,5 +152,11 @@ export const getOrgReportsDetails = (data) => {
 				dispatch(fetchOrgReportsFailed(error));
 				dispatch(showLoader(false));
 			});
+	};
+};
+
+export const getOkrProgressDetails = (data) => {
+	return () => {
+		return getMyOkrProgressReportsApi(data);
 	};
 };

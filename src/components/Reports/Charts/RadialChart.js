@@ -15,28 +15,32 @@ import {
 } from '@syncfusion/ej2-react-circulargauge';
 import { SampleBase } from './sample-base';
 import { OrgIcon } from '../svg/CommonSvgIcon';
+import { getUserName } from '../../../config/utils';
 
-export class RadialChart extends SampleBase {
-	constructor() {
+export default class RadialChart extends SampleBase {
+	constructor(props) {
+		super(props);
 		super(...arguments);
 	}
+
 	render() {
+		console.log(this.props.overAllProgress);
 		return (
 			<Box className='radial-chart'>
 				<Box className='radial-chart-area'>
 					<Box className='radial-chart-ct-image'>
 						{!this.props.teamOkrProgress ? (
-							<Avatar
-								className={''}
-								src={
-									'https://unlockokrblobcdndev.azureedge.net/e648628f-f65c-40cc-8a28-c601daf26a89/ProfileImage/2cae35e2-ba69-44bd-9d59-91875e3e3bd7.jpg'
-								}
-							>
-								Sm
+							<Avatar className={''} src={this.props.loginUser.imagePath || ''}>
+								{getUserName({
+									firstName: '',
+									lastName: '',
+									fullName: `${this.props.loginUser.firstName} ${this.props.loginUser.lastName}`,
+								})}
 							</Avatar>
 						) : (
 							<OrgIcon />
 						)}
+
 						{/* for team report */}
 						{/* <OrgIcon /> */}
 					</Box>
@@ -104,21 +108,9 @@ export class RadialChart extends SampleBase {
 									></RangeDirective>
 								</RangesDirective>
 								<PointersDirective>
-									{/* <PointerDirective
-										type='Marker'
-										value={25}
-										markerShape='Image'
-										//radius='90%'
-										imageUrl='https://unlockokrblobcdndev.azureedge.net/e648628f-f65c-40cc-8a28-c601daf26a89/ProfileImage/2cae35e2-ba69-44bd-9d59-91875e3e3bd7.jpg'
-										radius='0'
-										markerWidth={60}
-										markerHeight={60}
-										roundedCornerRadius={60}
-										animation={{ enable: false }}
-									/> */}
 									<PointerDirective
 										animation={{ enable: true }}
-										value={43}
+										value={this.props.overAllProgress.myProgress}
 										radius='120%'
 										color={this.props.color3}
 										pointerWidth={20}
@@ -127,7 +119,7 @@ export class RadialChart extends SampleBase {
 									/>
 									<PointerDirective
 										animation={{ enable: true }}
-										value={33}
+										value={this.props.overAllProgress.myTeamMemberProgress}
 										radius='95%'
 										color={this.props.color2}
 										pointerWidth={20}
@@ -136,7 +128,7 @@ export class RadialChart extends SampleBase {
 									/>
 									<PointerDirective
 										animation={{ enable: true }}
-										value={33}
+										value={this.props.overAllProgress.myOrgMemberProgress}
 										radius='70%'
 										color={this.props.color1}
 										pointerWidth={20}
@@ -152,14 +144,14 @@ export class RadialChart extends SampleBase {
 					<List component='ul' disablePadding>
 						<ListItem>
 							<Typography className='legend-color' style={{ background: this.props.color1 }}></Typography>
-							<Typography>38.50%</Typography>
+							<Typography>{this.props.overAllProgress.myProgress} %</Typography>
 							<Typography variant='body2'>
 								{!this.props.teamOkrProgress ? this.props.t('meLabel') : this.props.t('myTeamsLabel')}
 							</Typography>
 						</ListItem>
 						<ListItem>
 							<Typography className='legend-color' style={{ background: this.props.color2 }}></Typography>
-							<Typography>33%</Typography>
+							<Typography>{this.props.overAllProgress.myTeamMemberProgress} %</Typography>
 							<Typography variant='body2'>
 								{!this.props.teamOkrProgress
 									? this.props.t('myTeamsMemberLabel')
@@ -168,7 +160,7 @@ export class RadialChart extends SampleBase {
 						</ListItem>
 						<ListItem>
 							<Typography className='legend-color' style={{ background: this.props.color3 }}></Typography>
-							<Typography>42%</Typography>
+							<Typography>{this.props.overAllProgress.myOrgMemberProgress}%</Typography>
 							<Typography variant='body2'>
 								{!this.props.teamOkrProgress ? this.props.t('orgMembersLabel') : this.props.t('orgLabel')}
 							</Typography>
@@ -179,5 +171,3 @@ export class RadialChart extends SampleBase {
 		);
 	}
 }
-
-// render(<AppleWatchGauge />, document.getElementById('sample'));

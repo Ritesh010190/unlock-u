@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { CombinationChart } from '../Charts/CombinationChart';
 import { HeaderTooltip } from '../HeaderTooltip';
 import ReportFilter from '../Filters';
-import { RadialChart } from '../Charts/RadialChart';
+import RadialChart from '../Charts/RadialChart';
 import { Line } from '../Charts/splineChart';
 
 const TeamReports = (props: any) => {
@@ -19,6 +19,7 @@ const TeamReports = (props: any) => {
 	} = props;
 
 	const { t } = useTranslation();
+	const [overAllProgress, setOverAllProgress] = React.useState<any>({});
 	return (
 		<>
 			<Box className='reports-head'>
@@ -38,6 +39,7 @@ const TeamReports = (props: any) => {
 						color1={'#8FC3F6'}
 						color2={'#45E7BA'}
 						color3={'#FA989D'}
+						overAllProgress={overAllProgress}
 					/>
 				</Box>
 				<Box className='report-col col-two-thirds'>
