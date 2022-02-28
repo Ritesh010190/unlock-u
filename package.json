@@ -129,6 +129,7 @@
 		"build": "react-scripts --max_old_space_size=4096 build",
 		"build:dev": "env-cmd -f ./.env.dev npm run-script build",
 		"build:qa": "env-cmd -f ./.env.qa npm run-script build",
+		"build:trial": "env-cmd -f ./.env.trial npm run-script build",
 		"build:uat": "env-cmd -f ./.env.uat npm run-script build",
 		"build:prod": "env-cmd -f ./.env.prod npm run-script build",
 		"eject": "react-scripts eject",
