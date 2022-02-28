@@ -223,7 +223,10 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 			</Box>
 			<Box className='reports-card col-full'>
 				<Box className='report-col col-one-third'>
-					<Typography variant='h4'>{t('overallPerformanceLabel')}</Typography>
+					<Typography variant='h4'>
+						{t('overallPerformanceLabel')}
+						<span>{t('overAllCurrentDate', { currentDate: '18th Feb 2022' })}</span>
+					</Typography>
 					<RadialChart
 						{...props}
 						t={t}

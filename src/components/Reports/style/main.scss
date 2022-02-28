@@ -191,6 +191,12 @@ body.admin-body-class {
 		.MuiTypography-h4 {
 			margin-bottom: 1.125em;
 			font-weight: $fontSemiBold;
+			span {
+				font-size: $fontSize5;
+				font-weight: $fontSemiBold;
+				margin-left: 5px;
+				opacity: 0.5;
+			}
 		}
 	}
 }

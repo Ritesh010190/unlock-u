@@ -1053,5 +1053,6 @@
 	"teamLoadDistributionTooltipText":"This report makes the Team leader FOCUS on how well or not are the team members doing by giving a one view of all team members OKRs count, theirs RAGs and overall progress in order to be AGILE and restructure capacity in order to mitigate risks early.",
 	"myTeamsLabel":"My Teams",
 	"mostProgressedTeamLabel":"Most Progressed Team",
-	"orgLabel":"Org."
+	"orgLabel":"Org.",
+	"overAllCurrentDate":"(As on {{currentDate}})"
 }
