@@ -27,10 +27,10 @@ const HeatChartTooltip: React.FC<any> = (props: any) => {
 				<Box className={`${getProgressClass(cellData.teamProgress)} heat-chart-tooltip`}>
 					<Box className='tooltip-head'>
 						<Typography>{cellData.teamName}</Typography>
-						<Box className='tooltip-head-right'>
+						{/* <Box className='tooltip-head-right'>
 							<OKRButton icon={<FavoriteIcon />} className='favorite-icon'></OKRButton>
 							<OKRButton icon={<KababIcon />} className='kabab-icon'></OKRButton>
-						</Box>
+						</Box> */}
 					</Box>
 					<ProgressChart
 						progress={cellData?.teamProgress}

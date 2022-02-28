@@ -216,5 +216,5 @@ export const UPDATE_PARENT_ORGANSATION = `${TeamManagement}/organization`;
 export const DELETE_TEAM = `${TeamManagement}/teams`;
 export const GET_USER_TEAMS = `${TeamManagement}/teams/teamdetails`;
 
-export const ORG_REPORTS = `${OkrReports}/MyOkrProgressReport/OrgReport`;
+export const ORG_REPORTS = `${OkrReports}/OrganizationReport/OrgReport`;
 export const MY_PROGRESS_REPORTS = `${OkrReports}/MyOkrProgressReport`;
