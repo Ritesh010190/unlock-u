@@ -7,8 +7,10 @@ import { ReportsTooltipIcon } from '../svg/CommonSvgIcon';
 import { useTranslation } from 'react-i18next';
 import ReportFilter from '../Filters';
 import { getLocalStorageItem } from '../../../services/StorageService';
-import { getUserDetails } from '../../../config/utils';
+import { formatDate, getUserDetails } from '../../../config/utils';
 import { HeaderTooltip } from '../HeaderTooltip';
+import _ from 'lodash';
+import moment from 'moment';
 
 const MyTeamsProgress: React.FC<any> = (props: any) => {
 	const { getOkrProgressDetails, okrNatures, getLeadingTeamsDetails, leadingTeams } = props;
@@ -22,7 +24,9 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 	const [filterSelectionError, setFilterSelectionError] = React.useState<boolean>(false);
 	const currentCycleId = getLocalStorageItem('currentCycleId') || 0;
 	const [anchorEl, setAnchorEl] = React.useState<boolean>(false);
+	const [dataLoaded, setDataLoaded] = React.useState<boolean>(false);
 	const [overAllProgress, setOverAllProgress] = React.useState<any>({});
+	const [reportsData, setReportsData] = React.useState<any>({});
 
 	const cycleId = getLocalStorageItem('cycleId') || 0;
 	const cycleEndDate = getLocalStorageItem('cycleEndDate') || '';
@@ -84,16 +88,61 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 	}, [okrNatures]);
 
 	const getTeamProgress = async () => {
-		const data = {
-			cycleId: Number(cycleId) || 0,
-			cycleStartDate: new Date(cycleStartDate),
-			cycleEndDate: new Date(cycleEndDate),
-			teamIds: [],
-			okrNatureIds: [],
-		};
+		let data = {};
+		if (anchorEl) {
+			let selectedTeams = [...teams];
+			let selectedNature = [...nature];
+			let getFilterList = _.filter(selectedTeams, 'isChecked');
+			let getFilteredNature = _.filter(selectedNature, 'isChecked');
+			data = {
+				cycleId: Number(cycleId) || 0,
+				cycleStartDate: new Date(cycleStartDate),
+				cycleEndDate: new Date(cycleEndDate),
+				teamIds: _.map(getFilterList, 'teamId'),
+				okrNatureIds: _.map(getFilteredNature, 'okrNatureId'),
+			};
+		} else {
+			data = {
+				cycleId: Number(cycleId) || 0,
+				cycleStartDate: new Date(cycleStartDate),
+				cycleEndDate: new Date(cycleEndDate),
+				teamIds: [],
+				okrNatureIds: [],
+			}
+		}
 		const apiRes = await getOkrProgressDetails(data);
 		if (apiRes && apiRes.data.status === 200) {
 			setOverAllProgress(apiRes.data.entity.myProgressOverall);
+			setReportsData(apiRes.data.entity);
+
+			let myOrgs = apiRes.data?.entity.myOrgMemberProgressDetails.map((org: any) => {
+				return {
+					...org,
+					x: new Date(org.date),
+					y: org.propgress,
+				}
+			});
+			let myProgressDetails = apiRes.data?.entity.myProgressDetails.map((myDetail: any) => {
+				return {
+					...myDetail,
+					x: new Date(myDetail.date),
+					y: myDetail.progress,
+				}
+			});
+			let myTeamMemberProgressDetails = apiRes.data?.entity.myTeamMemberProgressDetails.map((teamMember: any) => {
+				return {
+					...teamMember,
+					x: new Date(teamMember.date),
+					y: teamMember.progress,
+				}
+			});
+			setReportsData({
+				...reportsData,
+				myOrgMemberProgressDetails: myOrgs,
+				myProgressDetails: myProgressDetails,
+				myTeamMemberProgressDetails: myTeamMemberProgressDetails
+			});
+			setDataLoaded(true);
 		}
 	};
 
@@ -173,6 +222,7 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 		setNaturePreviousState(nature);
 		setTeamsPreviousState(teams);
 		handleFilterBtnClick();
+		getTeamProgress();
 	};
 
 	const handleResetFilter = () => {
@@ -192,6 +242,7 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 		setNature(updateNature);
 		setTeams(updateTeams);
 		handleFilterBtnClick();
+		getTeamProgress();
 	};
 
 	const handleClearAllFilter = () => {};
@@ -201,7 +252,6 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 			<Box className='reports-head'>
 				<Box className='reports-head-left'>
 					<Typography variant='h2'>{t('myOkrProgressReportLabel')}</Typography>
-
 					<HeaderTooltip tooltipText={t('okrProgressReportTooltipText')} />
 				</Box>
 				<Box className='reports-head-right'>
@@ -239,14 +289,18 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 				</Box>
 				<Box className='report-col col-two-thirds'>
 					<Typography variant='h4'>{t('fourWeekReportLabel')}</Typography>
-					<Line
-						{...props}
-						t={t}
-						overAllProgress={overAllProgress}
-						color1={'#6C5BFA'}
-						color2={'#8FC3F6'}
-						color3={'#FA989D'}
-					/>
+					{/* {dataLoaded &&  */}
+						<Line
+							{...props}
+							t={t}
+							dataLoaded={dataLoaded}
+							overAllProgress={overAllProgress}
+							reportsData={reportsData}
+							color1={'#6C5BFA'}
+							color2={'#8FC3F6'}
+							color3={'#FA989D'}
+						/>
+					{/* } */}
 				</Box>
 			</Box>
 		</>
