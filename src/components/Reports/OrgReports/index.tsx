@@ -2,25 +2,22 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Box, Typography, Tooltip, Icon } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import { OKRButton } from '../../Common/OKRButton';
-import { ReportsTooltipIcon } from '../svg/CommonSvgIcon';
 import '../style/orgreport.scss';
 import HeatChart from '../Charts/HeatChart';
 import ProgressChart from '../Charts/ProgressChart';
 import { getLocalStorageItem } from '../../../services/StorageService';
-import * as orgData from './orgData.json';
 import { HeaderTooltip } from '../HeaderTooltip';
 
 const OrgReports: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
 	const cycleId = getLocalStorageItem('cycleId') || 0;
-	//const [orgData, setOrgData] = useState<any>(orgReport);
+	const [orgData, setOrgData] = useState<any>(null);
 	useEffect(() => {
 		props.getOrgReportsDetails('cycleId=' + cycleId);
 	}, []);
 
 	useEffect(() => {
-		//setOrgData(props.orgReport);
+		setOrgData(props.orgReport);
 	}, [props.orgReport]);
 
 	return (
