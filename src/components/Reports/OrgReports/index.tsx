@@ -24,10 +24,10 @@ const OrgReports: React.FC<any> = (props: any) => {
 	}, [props.orgReport]);
 	useEffect(() => {
 		if (props.orgReportStatus === 'failed') {
-				enqueueSnackbar(t('internalServerError'), {
-					variant: 'error',
-					autoHideDuration: 5000,
-				});
+			enqueueSnackbar(t('internalServerError'), {
+				variant: 'error',
+				autoHideDuration: 5000,
+			});
 		}
 	}, [props.orgReportStatus]);
 
