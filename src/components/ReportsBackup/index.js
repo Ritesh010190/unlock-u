@@ -68,7 +68,7 @@ const Reports = (props) => {
 
 			Promise.allSettled([
 				// getAvgOkrReport(getUserDetails()),
-				getTeamPerformance(getUserDetails()),
+				// getTeamPerformance(getUserDetails()),
 				getMostWeeklyKrReport(getUserDetails()),
 				getWeeklyKrGrowthReport(getUserDetails()),
 			]).then((response) => {

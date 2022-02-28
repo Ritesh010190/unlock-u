@@ -7,8 +7,10 @@ import { ReportsTooltipIcon } from '../svg/CommonSvgIcon';
 import { useTranslation } from 'react-i18next';
 import ReportFilter from '../Filters';
 import { getLocalStorageItem } from '../../../services/StorageService';
-import { getUserDetails } from '../../../config/utils';
+import { formatDate, getUserDetails } from '../../../config/utils';
 import { HeaderTooltip } from '../HeaderTooltip';
+import _ from 'lodash';
+import moment from 'moment';
 
 const MyTeamsProgress: React.FC<any> = (props: any) => {
 	const { getOkrProgressDetails, okrNatures, getLeadingTeamsDetails, leadingTeams } = props;
@@ -22,12 +24,140 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 	const [filterSelectionError, setFilterSelectionError] = React.useState<boolean>(false);
 	const currentCycleId = getLocalStorageItem('currentCycleId') || 0;
 	const [anchorEl, setAnchorEl] = React.useState<boolean>(false);
+	const [dataLoaded, setDataLoaded] = React.useState<boolean>(false);
 	const [overAllProgress, setOverAllProgress] = React.useState<any>({});
+	const [reportsData, setReportsData] = React.useState<any>({});
 
 	const cycleId = getLocalStorageItem('cycleId') || 0;
 	const cycleEndDate = getLocalStorageItem('cycleEndDate') || '';
 	const cycleStartDate = getLocalStorageItem('cycleStartDate') || '';
 	const loginUser = getUserDetails();
+
+	React.useEffect(() => {
+		if (dataLoaded) {
+			let sampleData = {
+				"myProgressOverall": {
+					"myProgress": 0,
+					"myTeamMemberProgress": 0,
+					"myOrgMemberProgress": 0,
+					"progressDate": "2022-02-28T07:15:51.7400825+00:00"
+				},
+				"dateDetails": [
+					"2022-02-25T00:00:00Z",
+					"2022-02-18T00:00:00Z",
+					"2022-02-11T00:00:00Z",
+					"2022-02-04T00:00:00Z"
+				],
+				"myProgressDetails": [
+					{
+						"date": "2022-02-25T00:00:00Z",
+						"progress": 0,
+						"okrCount": 9,
+						"krCount": 9
+					},
+					{
+						"date": "2022-02-28T07:15:51.7502162+00:00",
+						"progress": 0,
+						"okrCount": 0,
+						"krCount": 0
+					},
+					{
+						"date": "2022-02-28T07:15:51.7503969+00:00",
+						"progress": 0,
+						"okrCount": 0,
+						"krCount": 0
+					},
+					{
+						"date": "2022-02-28T07:15:51.7505502+00:00",
+						"progress": 0,
+						"okrCount": 0,
+						"krCount": 0
+					}
+				],
+				"myTeamMemberProgressDetails": [
+					{
+						"date": "2022-02-25T00:00:00Z",
+						"progress": 0,
+						"okrCount": 9,
+						"krCount": 9,
+						"teamDetails": [
+							{
+								"teamId": 24,
+								"teamName": " Infopro Learning Inc. ",
+								"memberCount": 1
+							},
+							{
+								"teamId": 451,
+								"teamName": " star kid child ",
+								"memberCount": 1
+							}
+						]
+					},
+					{
+						"date": "0001-01-01T00:00:00",
+						"progress": 0,
+						"okrCount": 0,
+						"krCount": 0,
+						"teamDetails": []
+					},
+					{
+						"date": "0001-01-01T00:00:00",
+						"progress": 0,
+						"okrCount": 0,
+						"krCount": 0,
+						"teamDetails": []
+					},
+					{
+						"date": "0001-01-01T00:00:00",
+						"progress": 0,
+						"okrCount": 0,
+						"krCount": 0,
+						"teamDetails": []
+					}
+				],
+				"myOrgMemberProgressDetails": [
+					{
+						"date": "2022-02-25T00:00:00Z",
+						"progress": 0,
+						"okrCount": 73,
+						"krCount": 93
+					},
+					{
+						"date": "0001-01-01T00:00:00",
+						"progress": 0,
+						"okrCount": 0,
+						"krCount": 0
+					},
+					{
+						"date": "0001-01-01T00:00:00",
+						"progress": 0,
+						"okrCount": 0,
+						"krCount": 0
+					},
+					{
+						"date": "0001-01-01T00:00:00",
+						"progress": 0,
+						"okrCount": 0,
+						"krCount": 0
+					}
+				]
+			}
+			if(reportsData?.myOrgMemberProgressDetails?.length){
+				let myOrgs = reportsData?.myOrgMemberProgressDetails.map((org: any) => {
+					return {
+						...org,
+						x: new Date(2022, 5, 1),
+						y: 10,
+					}
+				});
+				setReportsData({
+					...reportsData,
+					myOrgMemberProgressDetails: myOrgs,
+				});
+				console.log(myOrgs);
+			}
+		}
+	}, [dataLoaded]);
 
 	const handleFilterBtnClick = () => {
 		setAnchorEl((prev) => !prev);
@@ -84,16 +214,33 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 	}, [okrNatures]);
 
 	const getTeamProgress = async () => {
-		const data = {
-			cycleId: Number(cycleId) || 0,
-			cycleStartDate: new Date(cycleStartDate),
-			cycleEndDate: new Date(cycleEndDate),
-			teamIds: [],
-			okrNatureIds: [],
-		};
+		let data = {};
+		if (anchorEl) {
+			let selectedTeams = [...teams];
+			let selectedNature = [...nature];
+			let getFilterList = _.filter(selectedTeams, 'isChecked');
+			let getFilteredNature = _.filter(selectedNature, 'isChecked');
+			data = {
+				cycleId: Number(cycleId) || 0,
+				cycleStartDate: new Date(cycleStartDate),
+				cycleEndDate: new Date(cycleEndDate),
+				teamIds: _.map(getFilterList, 'teamId'),
+				okrNatureIds: _.map(getFilteredNature, 'okrNatureId'),
+			};
+		} else {
+			data = {
+				cycleId: Number(cycleId) || 0,
+				cycleStartDate: new Date(cycleStartDate),
+				cycleEndDate: new Date(cycleEndDate),
+				teamIds: [],
+				okrNatureIds: [],
+			}
+		}
 		const apiRes = await getOkrProgressDetails(data);
 		if (apiRes && apiRes.data.status === 200) {
 			setOverAllProgress(apiRes.data.entity.myProgressOverall);
+			setReportsData(apiRes.data.entity);
+			setDataLoaded(true);
 		}
 	};
 
@@ -173,6 +320,7 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 		setNaturePreviousState(nature);
 		setTeamsPreviousState(teams);
 		handleFilterBtnClick();
+		getTeamProgress();
 	};
 
 	const handleResetFilter = () => {
@@ -192,6 +340,7 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 		setNature(updateNature);
 		setTeams(updateTeams);
 		handleFilterBtnClick();
+		getTeamProgress();
 	};
 
 	const handleClearAllFilter = () => { };
@@ -228,7 +377,13 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 				</Box>
 				<Box className='report-col col-two-thirds'>
 					<Typography variant='h4'>{t('fourWeekReportLabel')}</Typography>
-					<Line overAllProgress={overAllProgress}/>
+					<Line
+						{...props}
+						t={t}
+						dataLoaded={dataLoaded}
+						overAllProgress={overAllProgress}
+						reportsData={reportsData}
+					/>
 				</Box>
 			</Box>
 		</>
