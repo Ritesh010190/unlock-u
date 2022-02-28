@@ -39,7 +39,7 @@ const OrgReports: React.FC<any> = (props: any) => {
 					<HeaderTooltip tooltipText={t('orgProgressReportTooltipText')} />
 				</Box>
 			</Box>
-			{props.orgReportStatus === 'pending' || props.orgReportStatus === 'failed' ? (
+			{props.orgReportStatus === 'pending' || props.orgReportStatus === 'failed' || !orgData ? (
 				<Box className='reports-card col-full'>
 					<Box className='org-loading'>
 						<Box textAlign='center'>
