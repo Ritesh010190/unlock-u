@@ -257,3 +257,13 @@ body.admin-body-class {
 		@include custom-scrollbar-small-width;
 	}
 }
+
+/**loading css start here**/
+.org-loading {
+	text-align: center;
+	width: 100%;
+	min-height: 250px;
+	@include flex;
+	@include align-items(center);
+	@include justify-content(center);
+}

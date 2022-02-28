@@ -41,7 +41,11 @@ const OrgReports: React.FC<any> = (props: any) => {
 			</Box>
 			{props.orgReportStatus === 'pending' || props.orgReportStatus === 'failed' ? (
 				<Box className='reports-card col-full'>
-					<Box className='report-col col-one-third'>{t('loading')}</Box>
+					<Box className='org-loading'>
+						<Box textAlign='center'>
+							<Typography>{t('loading')}</Typography>
+						</Box>
+					</Box>
 				</Box>
 			) : (
 				<Box className='reports-card col-full'>
