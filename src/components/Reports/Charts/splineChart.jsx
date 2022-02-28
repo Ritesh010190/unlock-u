@@ -59,19 +59,18 @@ export class Line extends SampleBase {
 	}
 
 	render() {
-		console.log(this.state.data1);
-		// let data1 = [...this.props.reportsData.data1];
 		return (
 			<Box className='spline-chart'>
+
 				<Box className='spline-chart-area'>
 					<ChartComponent
-						id='charts'
+						// id='charts'
 						primaryXAxis={{
 							title: 'WEEKS',
 							valueType: 'DateTime',
 							labelFormat: 'y',
 							majorGridLines: { width: 0 },
-							intervalType: 'Years',
+							intervalType: 'Weeks',
 							edgeLabelPlacement: 'Shift',
 							titleStyle: {
 								size: '10px',
@@ -161,7 +160,7 @@ export class Line extends SampleBase {
 								border={{ color: '#FA989D' }}
 							></SeriesDirective>
 							<SeriesDirective
-								dataSource={this.state.data2}
+								dataSource={this.props.reportsData && this.props.reportsData.myTeamMemberProgressDetails}
 								xName='x'
 								yName='y'
 								type='Spline'
@@ -176,7 +175,7 @@ export class Line extends SampleBase {
 								fill={this.props.color2}
 							></SeriesDirective>
 							<SeriesDirective
-								dataSource={this.state.data2}
+								dataSource={this.props.reportsData && this.props.reportsData.myTeamMemberProgressDetails}
 								xName='x'
 								yName='y'
 								opacity={0.18}
@@ -192,7 +191,7 @@ export class Line extends SampleBase {
 								fill={this.props.color2}
 							></SeriesDirective>
 							<SeriesDirective
-								dataSource={this.state.data3}
+								dataSource={this.props.reportsData && this.props.reportsData.myProgressDetails}
 								xName='x'
 								yName='y'
 								type='Spline'
@@ -207,7 +206,7 @@ export class Line extends SampleBase {
 								fill={this.props.color1}
 							></SeriesDirective>
 							<SeriesDirective
-								dataSource={this.state.data3}
+								dataSource={this.props.reportsData && this.props.reportsData.myProgressDetails}
 								xName='x'
 								yName='y'
 								opacity={0.18}
@@ -249,6 +248,12 @@ export class Line extends SampleBase {
 						</ListItem>
 					</List>
 				</Box>
+
+				{/* <Box className='org-loading'>
+					<Box textAlign='center'>
+						<Typography>{t('loading')}</Typography>
+					</Box>
+				</Box> */}
 			</Box>
 		);
 	}

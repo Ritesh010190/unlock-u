@@ -33,132 +33,6 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 	const cycleStartDate = getLocalStorageItem('cycleStartDate') || '';
 	const loginUser = getUserDetails();
 
-	React.useEffect(() => {
-		if (dataLoaded) {
-			let sampleData = {
-				"myProgressOverall": {
-					"myProgress": 0,
-					"myTeamMemberProgress": 0,
-					"myOrgMemberProgress": 0,
-					"progressDate": "2022-02-28T07:15:51.7400825+00:00"
-				},
-				"dateDetails": [
-					"2022-02-25T00:00:00Z",
-					"2022-02-18T00:00:00Z",
-					"2022-02-11T00:00:00Z",
-					"2022-02-04T00:00:00Z"
-				],
-				"myProgressDetails": [
-					{
-						"date": "2022-02-25T00:00:00Z",
-						"progress": 0,
-						"okrCount": 9,
-						"krCount": 9
-					},
-					{
-						"date": "2022-02-28T07:15:51.7502162+00:00",
-						"progress": 0,
-						"okrCount": 0,
-						"krCount": 0
-					},
-					{
-						"date": "2022-02-28T07:15:51.7503969+00:00",
-						"progress": 0,
-						"okrCount": 0,
-						"krCount": 0
-					},
-					{
-						"date": "2022-02-28T07:15:51.7505502+00:00",
-						"progress": 0,
-						"okrCount": 0,
-						"krCount": 0
-					}
-				],
-				"myTeamMemberProgressDetails": [
-					{
-						"date": "2022-02-25T00:00:00Z",
-						"progress": 0,
-						"okrCount": 9,
-						"krCount": 9,
-						"teamDetails": [
-							{
-								"teamId": 24,
-								"teamName": " Infopro Learning Inc. ",
-								"memberCount": 1
-							},
-							{
-								"teamId": 451,
-								"teamName": " star kid child ",
-								"memberCount": 1
-							}
-						]
-					},
-					{
-						"date": "0001-01-01T00:00:00",
-						"progress": 0,
-						"okrCount": 0,
-						"krCount": 0,
-						"teamDetails": []
-					},
-					{
-						"date": "0001-01-01T00:00:00",
-						"progress": 0,
-						"okrCount": 0,
-						"krCount": 0,
-						"teamDetails": []
-					},
-					{
-						"date": "0001-01-01T00:00:00",
-						"progress": 0,
-						"okrCount": 0,
-						"krCount": 0,
-						"teamDetails": []
-					}
-				],
-				"myOrgMemberProgressDetails": [
-					{
-						"date": "2022-02-25T00:00:00Z",
-						"progress": 0,
-						"okrCount": 73,
-						"krCount": 93
-					},
-					{
-						"date": "0001-01-01T00:00:00",
-						"progress": 0,
-						"okrCount": 0,
-						"krCount": 0
-					},
-					{
-						"date": "0001-01-01T00:00:00",
-						"progress": 0,
-						"okrCount": 0,
-						"krCount": 0
-					},
-					{
-						"date": "0001-01-01T00:00:00",
-						"progress": 0,
-						"okrCount": 0,
-						"krCount": 0
-					}
-				]
-			}
-			if(reportsData?.myOrgMemberProgressDetails?.length){
-				let myOrgs = reportsData?.myOrgMemberProgressDetails.map((org: any) => {
-					return {
-						...org,
-						x: new Date(2022, 5, 1),
-						y: 10,
-					}
-				});
-				setReportsData({
-					...reportsData,
-					myOrgMemberProgressDetails: myOrgs,
-				});
-				console.log(myOrgs);
-			}
-		}
-	}, [dataLoaded]);
-
 	const handleFilterBtnClick = () => {
 		setAnchorEl((prev) => !prev);
 	};
@@ -240,6 +114,34 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 		if (apiRes && apiRes.data.status === 200) {
 			setOverAllProgress(apiRes.data.entity.myProgressOverall);
 			setReportsData(apiRes.data.entity);
+
+			let myOrgs = apiRes.data?.entity.myOrgMemberProgressDetails.map((org: any) => {
+				return {
+					...org,
+					x: new Date(org.date),
+					y: org.propgress,
+				}
+			});
+			let myProgressDetails = apiRes.data?.entity.myProgressDetails.map((myDetail: any) => {
+				return {
+					...myDetail,
+					x: new Date(myDetail.date),
+					y: myDetail.progress,
+				}
+			});
+			let myTeamMemberProgressDetails = apiRes.data?.entity.myTeamMemberProgressDetails.map((teamMember: any) => {
+				return {
+					...teamMember,
+					x: new Date(teamMember.date),
+					y: teamMember.progress,
+				}
+			});
+			setReportsData({
+				...reportsData,
+				myOrgMemberProgressDetails: myOrgs,
+				myProgressDetails: myProgressDetails,
+				myTeamMemberProgressDetails: myTeamMemberProgressDetails
+			});
 			setDataLoaded(true);
 		}
 	};
@@ -350,7 +252,6 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 			<Box className='reports-head'>
 				<Box className='reports-head-left'>
 					<Typography variant='h2'>{t('myOkrProgressReportLabel')}</Typography>
-
 					<HeaderTooltip tooltipText={t('okrProgressReportTooltipText')} />
 				</Box>
 				<Box className='reports-head-right'>
@@ -388,14 +289,18 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 				</Box>
 				<Box className='report-col col-two-thirds'>
 					<Typography variant='h4'>{t('fourWeekReportLabel')}</Typography>
-					<Line
-						{...props}
-						t={t}
-						overAllProgress={overAllProgress}
-						color1={'#6C5BFA'}
-						color2={'#8FC3F6'}
-						color3={'#FA989D'}
-					/>
+					{/* {dataLoaded &&  */}
+						<Line
+							{...props}
+							t={t}
+							dataLoaded={dataLoaded}
+							overAllProgress={overAllProgress}
+							reportsData={reportsData}
+							color1={'#6C5BFA'}
+							color2={'#8FC3F6'}
+							color3={'#FA989D'}
+						/>
+					{/* } */}
 				</Box>
 			</Box>
 		</>
