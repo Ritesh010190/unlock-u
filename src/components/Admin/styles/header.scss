@@ -46,7 +46,7 @@ body {
 						button {
 							background: transparent;
 							border: 0;
-							font-family: $adminFontFamily!important;
+							font-family: $adminFontFamily !important;
 						}
 						svg {
 							width: 18px;
@@ -605,6 +605,7 @@ body {
 			left: 0;
 			bottom: 0;
 			border-bottom: 1px solid rgba(161, 171, 185, 0.5);
+			opacity: 0.5;
 		}
 		.admin-tabs {
 			.MuiTabs-fixed {
