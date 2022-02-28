@@ -58,7 +58,6 @@ export default class ProgressChart extends SampleBase {
 									}}
 									majorTicks={{ height: 0 }}
 									minorTicks={{ height: 0 }}
-									//tooltip='sw'
 								>
 									<RangesDirective>
 										<RangeDirective
