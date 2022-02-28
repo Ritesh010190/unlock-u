@@ -24,7 +24,6 @@ export default class RadialChart extends SampleBase {
 	}
 
 	render() {
-		console.log(this.props.overAllProgress);
 		return (
 			<Box className='radial-chart'>
 				<Box className='radial-chart-area'>
@@ -110,7 +109,7 @@ export default class RadialChart extends SampleBase {
 								<PointersDirective>
 									<PointerDirective
 										animation={{ enable: true }}
-										value={this.props.overAllProgress.myProgress}
+										value={this.props.overAllProgress.myOrgMemberProgress}
 										radius='120%'
 										color={this.props.color3}
 										pointerWidth={20}
@@ -128,7 +127,7 @@ export default class RadialChart extends SampleBase {
 									/>
 									<PointerDirective
 										animation={{ enable: true }}
-										value={this.props.overAllProgress.myOrgMemberProgress}
+										value={this.props.overAllProgress.myProgress}
 										radius='70%'
 										color={this.props.color1}
 										pointerWidth={20}
@@ -146,14 +145,14 @@ export default class RadialChart extends SampleBase {
 							<Typography className='legend-color' style={{ background: this.props.color1 }}></Typography>
 							<Typography>{this.props.overAllProgress.myProgress}%</Typography>
 							<Typography variant='body2'>
-								{!this.props.teamOkrProgress ? this.props.t('meLabel') : this.props.t('myTeamsLabel')}
+								{!this.props.myProgress ? this.props.t('meLabel') : this.props.t('myTeamsLabel')}
 							</Typography>
 						</ListItem>
 						<ListItem>
 							<Typography className='legend-color' style={{ background: this.props.color2 }}></Typography>
 							<Typography>{this.props.overAllProgress.myTeamMemberProgress}%</Typography>
 							<Typography variant='body2'>
-								{!this.props.teamOkrProgress
+								{!this.props.myTeamMemberProgress
 									? this.props.t('myTeamsMemberLabel')
 									: this.props.t('mostProgressedTeamLabel')}
 							</Typography>
@@ -162,7 +161,7 @@ export default class RadialChart extends SampleBase {
 							<Typography className='legend-color' style={{ background: this.props.color3 }}></Typography>
 							<Typography>{this.props.overAllProgress.myOrgMemberProgress}%</Typography>
 							<Typography variant='body2'>
-								{!this.props.teamOkrProgress ? this.props.t('orgMembersLabel') : this.props.t('orgLabel')}
+								{!this.props.myOrgMemberProgress ? this.props.t('orgMembersLabel') : this.props.t('orgLabel')}
 							</Typography>
 						</ListItem>
 					</List>

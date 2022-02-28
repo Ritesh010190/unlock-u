@@ -13,45 +13,64 @@ import {
 	SplineAreaSeries,
 	SplineSeries,
 } from '@syncfusion/ej2-react-charts';
-import { Browser } from '@syncfusion/ej2-base';
+// import { Browser } from '@syncfusion/ej2-base';
 import { SampleBase } from './sample-base';
-export let data1 = [
-	{ x: new Date(2002, 0, 1), y: 10 },
-	{ x: new Date(2003, 0, 1), y: 29 },
-	{ x: new Date(2004, 0, 1), y: 33 },
-	{ x: new Date(2005, 0, 1), y: 40 },
-];
-export let data2 = [
-	{ x: new Date(2002, 0, 1), y: 15 },
-	{ x: new Date(2003, 0, 1), y: 27 },
-	{ x: new Date(2004, 0, 1), y: 38 },
-	{ x: new Date(2005, 0, 1), y: 20 },
-];
-export let data3 = [
-	{ x: new Date(2002, 0, 1), y: 4 },
-	{ x: new Date(2003, 0, 1), y: 35 },
-	{ x: new Date(2004, 0, 1), y: 21 },
-	{ x: new Date(2005, 0, 1), y: 46 },
-];
+
 /**
  * Area sample
  */
 export class Line extends SampleBase {
 	constructor(props) {
 		super(props);
+		super(...arguments);
+		this.state = {
+			data1: [
+				{ x: new Date(2022, 0, 1), y: 14, krCount: 0, okrCount: 0, progress: 0 },
+				{ x: new Date(2022, 2, 1), y: 21, krCount: 0, okrCount: 0, progress: 0 },
+				{ x: new Date(2022, 5, 1), y: 21, krCount: 0, okrCount: 0, progress: 0 },
+				{ x: new Date(2022, 8, 1), y: 11, krCount: 0, okrCount: 0, progress: 0 },
+			],
+			data2: [
+				{ x: new Date(2022, 0, 1), y: 33, krCount: 0, okrCount: 0, progress: 0 },
+				{ x: new Date(2022, 2, 1), y: 27, krCount: 0, okrCount: 0, progress: 0 },
+				{ x: new Date(2022, 5, 1), y: 38, krCount: 0, okrCount: 0, progress: 0 },
+				{ x: new Date(2022, 8, 1), y: 20, krCount: 0, okrCount: 0, progress: 0 },
+			],
+			data3: [
+				{ x: new Date(2022, 0, 1), y: 1 },
+				{ x: new Date(2022, 2, 1), y: 11 },
+				{ x: new Date(2022, 5, 1), y: 21 },
+				{ x: new Date(2022, 8, 1), y: 1 },
+			]
+		}
 	}
+
+	componentDidMount() {
+		if (this.props.reportsData && this.props.reportsData.data1) {
+			let createData = this.props.reportsData.data1.map((item) => {
+				return {
+					...item,
+					x: new Date(item.date),
+					y: 10
+				}
+			});
+			this.setState({ data1: createData });
+		}
+	}
+
 	render() {
 		return (
 			<Box className='spline-chart'>
+
 				<Box className='spline-chart-area'>
 					<ChartComponent
-						//id='charts'
+						// id='charts'
 						primaryXAxis={{
 							title: 'WEEKS',
 							valueType: 'DateTime',
 							labelFormat: 'y',
 							majorGridLines: { width: 0 },
-							intervalType: 'Years',
+							intervalType: 'Weeks',
 							edgeLabelPlacement: 'Shift',
 							titleStyle: {
 								size: '10px',
@@ -109,7 +128,7 @@ export class Line extends SampleBase {
 						<Inject services={[SplineAreaSeries, SplineSeries, DateTime, Legend]} />
 						<SeriesCollectionDirective>
 							<SeriesDirective
-								dataSource={data1}
+								dataSource={this.props.reportsData && this.props.reportsData.myOrgMemberProgressDetails}
 								xName='x'
 								yName='y'
 								type='Spline'
@@ -124,7 +143,7 @@ export class Line extends SampleBase {
 								fill={this.props.color3}
 							></SeriesDirective>
 							<SeriesDirective
-								dataSource={data1}
+								dataSource={this.props.reportsData && this.props.reportsData.myOrgMemberProgressDetails}
 								xName='x'
 								yName='y'
 								opacity={0.18}
@@ -141,7 +160,7 @@ export class Line extends SampleBase {
 								border={{ color: '#FA989D' }}
 							></SeriesDirective>
 							<SeriesDirective
-								dataSource={data2}
+								dataSource={this.props.reportsData && this.props.reportsData.myTeamMemberProgressDetails}
 								xName='x'
 								yName='y'
 								type='Spline'
@@ -156,7 +175,7 @@ export class Line extends SampleBase {
 								fill={this.props.color2}
 							></SeriesDirective>
 							<SeriesDirective
-								dataSource={data2}
+								dataSource={this.props.reportsData && this.props.reportsData.myTeamMemberProgressDetails}
 								xName='x'
 								yName='y'
 								opacity={0.18}
@@ -172,7 +191,7 @@ export class Line extends SampleBase {
 								fill={this.props.color2}
 							></SeriesDirective>
 							<SeriesDirective
-								dataSource={data3}
+								dataSource={this.props.reportsData && this.props.reportsData.myProgressDetails}
 								xName='x'
 								yName='y'
 								type='Spline'
@@ -187,7 +206,7 @@ export class Line extends SampleBase {
 								fill={this.props.color1}
 							></SeriesDirective>
 							<SeriesDirective
-								dataSource={data3}
+								dataSource={this.props.reportsData && this.props.reportsData.myProgressDetails}
 								xName='x'
 								yName='y'
 								opacity={0.18}
@@ -229,6 +248,12 @@ export class Line extends SampleBase {
 						</ListItem>
 					</List>
 				</Box>
+
+				{/* <Box className='org-loading'>
+					<Box textAlign='center'>
+						<Typography>{t('loading')}</Typography>
+					</Box>
+				</Box> */}
 			</Box>
 		);
 	}

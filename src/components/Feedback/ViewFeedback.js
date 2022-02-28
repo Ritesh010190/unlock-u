@@ -25,6 +25,7 @@ export default function ViewFeedback(props) {
 	const { t } = useTranslation();
 	const userDetail = getUserDetails();
 	const { objective, type, objId } = props;
+	console.log(objective, type);
 	const { objectiveName, myGoalsDetails, keyDetails, okrViewKeyResults } = objective || {
 		objectiveName: '',
 		myGoalsDetails: [],
@@ -43,7 +44,7 @@ export default function ViewFeedback(props) {
 
 	const feedbackOnTypeId = keyDetails
 		? objective.feedbackOnTypeId
-		: type === 'okr' && objective.objectiveType && objective.objectiveType === 1
+		: type === 'okr' ? 1 : type === 'okr' && objective.objectiveType && objective.objectiveType === 1
 		? 1
 		: 2;
 	// if (type === 'okr' && objective.objectiveType && objective.objectiveType === 2) {
@@ -114,6 +115,7 @@ export default function ViewFeedback(props) {
 
 	useEffect(() => {
 		setLoader(true);
+		debugger;
 		let data = `${feedbackOnTypeId}/${typeOnId}`;
 		fetchFeedback(data);
 	}, []);
