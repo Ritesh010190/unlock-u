@@ -144,14 +144,14 @@ export default class RadialChart extends SampleBase {
 					<List component='ul' disablePadding>
 						<ListItem>
 							<Typography className='legend-color' style={{ background: this.props.color1 }}></Typography>
-							<Typography>{this.props.overAllProgress.myProgress} %</Typography>
+							<Typography>{this.props.overAllProgress.myProgress}%</Typography>
 							<Typography variant='body2'>
 								{!this.props.teamOkrProgress ? this.props.t('meLabel') : this.props.t('myTeamsLabel')}
 							</Typography>
 						</ListItem>
 						<ListItem>
 							<Typography className='legend-color' style={{ background: this.props.color2 }}></Typography>
-							<Typography>{this.props.overAllProgress.myTeamMemberProgress} %</Typography>
+							<Typography>{this.props.overAllProgress.myTeamMemberProgress}%</Typography>
 							<Typography variant='body2'>
 								{!this.props.teamOkrProgress
 									? this.props.t('myTeamsMemberLabel')
