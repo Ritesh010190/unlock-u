@@ -19,6 +19,7 @@ const TeamReports = (props: any) => {
 	} = props;
 
 	const { t } = useTranslation();
+	const [overAllProgress, setOverAllProgress] = React.useState<any>({});
 	return (
 		<>
 			<Box className='reports-head'>
@@ -31,11 +32,19 @@ const TeamReports = (props: any) => {
 			<Box className='reports-card col-full'>
 				<Box className='report-col col-one-third'>
 					<Typography variant='h4'>{t('overallPerformanceLabel')}</Typography>
-					<RadialChart {...props} t={t} teamOkrProgress={true} />
+					<RadialChart
+						{...props}
+						t={t}
+						teamOkrProgress={true}
+						color1={'#8FC3F6'}
+						color2={'#45E7BA'}
+						color3={'#FA989D'}
+						overAllProgress={overAllProgress}
+					/>
 				</Box>
 				<Box className='report-col col-two-thirds'>
 					<Typography variant='h4'>{t('fourWeekReportLabel')}</Typography>
-					<Line {...props} teamOkrProgress={true} />
+					<Line {...props} t={t} teamOkrProgress={true} color1={'#8FC3F6'} color2={'#45E7BA'} color3={'#FA989D'} />
 				</Box>
 			</Box>
 			<Box className='reports-head'>

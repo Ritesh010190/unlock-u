@@ -343,7 +343,7 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 		getTeamProgress();
 	};
 
-	const handleClearAllFilter = () => { };
+	const handleClearAllFilter = () => {};
 
 	return (
 		<>
@@ -372,17 +372,29 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 			</Box>
 			<Box className='reports-card col-full'>
 				<Box className='report-col col-one-third'>
-					<Typography variant='h4'>{t('overallPerformanceLabel')}</Typography>
-					<RadialChart {...props} t={t} overAllProgress={overAllProgress} loginUser={loginUser} />
+					<Typography variant='h4'>
+						{t('overallPerformanceLabel')}
+						<span>{t('overAllCurrentDate', { currentDate: '18th Feb 2022' })}</span>
+					</Typography>
+					<RadialChart
+						{...props}
+						t={t}
+						overAllProgress={overAllProgress}
+						loginUser={loginUser}
+						color1={'#6C5BFA'}
+						color2={'#8FC3F6'}
+						color3={'#FA989D'}
+					/>
 				</Box>
 				<Box className='report-col col-two-thirds'>
 					<Typography variant='h4'>{t('fourWeekReportLabel')}</Typography>
 					<Line
 						{...props}
 						t={t}
-						dataLoaded={dataLoaded}
 						overAllProgress={overAllProgress}
-						reportsData={reportsData}
+						color1={'#6C5BFA'}
+						color2={'#8FC3F6'}
+						color3={'#FA989D'}
 					/>
 				</Box>
 			</Box>

@@ -29,16 +29,17 @@ export default class RadialChart extends SampleBase {
 			<Box className='radial-chart'>
 				<Box className='radial-chart-area'>
 					<Box className='radial-chart-ct-image'>
-						<Avatar
-							className={''}
-							src={this.props.loginUser.imagePath || ''}
-						>
-							{getUserName({
-								firstName: '',
-								lastName: '',
-								fullName: `${this.props.loginUser.firstName} ${this.props.loginUser.lastName}`,
-							})}
-						</Avatar>
+						{!this.props.teamOkrProgress ? (
+							<Avatar className={''} src={this.props.loginUser.imagePath || ''}>
+								{getUserName({
+									firstName: '',
+									lastName: '',
+									fullName: `${this.props.loginUser.firstName} ${this.props.loginUser.lastName}`,
+								})}
+							</Avatar>
+						) : (
+							<OrgIcon />
+						)}
 
 						{/* for team report */}
 						{/* <OrgIcon /> */}
@@ -75,7 +76,7 @@ export default class RadialChart extends SampleBase {
 								}}
 								majorTicks={{ height: 0 }}
 								minorTicks={{ height: 0 }}
-							//tooltip='sw'
+								//tooltip='sw'
 							>
 								<RangesDirective>
 									<RangeDirective
@@ -111,7 +112,7 @@ export default class RadialChart extends SampleBase {
 										animation={{ enable: true }}
 										value={this.props.overAllProgress.myProgress}
 										radius='120%'
-										color='#FA989D'
+										color={this.props.color3}
 										pointerWidth={20}
 										type='RangeBar'
 										roundedCornerRadius={15}
@@ -120,7 +121,7 @@ export default class RadialChart extends SampleBase {
 										animation={{ enable: true }}
 										value={this.props.overAllProgress.myTeamMemberProgress}
 										radius='95%'
-										color='#8FC3F6'
+										color={this.props.color2}
 										pointerWidth={20}
 										type='RangeBar'
 										roundedCornerRadius={15}
@@ -129,7 +130,7 @@ export default class RadialChart extends SampleBase {
 										animation={{ enable: true }}
 										value={this.props.overAllProgress.myOrgMemberProgress}
 										radius='70%'
-										color='#6C5BFA'
+										color={this.props.color1}
 										pointerWidth={20}
 										type='RangeBar'
 										roundedCornerRadius={15}
@@ -142,19 +143,27 @@ export default class RadialChart extends SampleBase {
 				<Box className={`radial-legend ${this.props.teamOkrProgress ? 'radial-legend-team' : ''}`}>
 					<List component='ul' disablePadding>
 						<ListItem>
-							<Typography className='legend-color' style={{ background: '#6C5BFA' }}></Typography>
-							<Typography>{this.props.overAllProgress.myProgress} %</Typography>
-							<Typography variant='body2'>{this.props.t('meLabel')}</Typography>
+							<Typography className='legend-color' style={{ background: this.props.color1 }}></Typography>
+							<Typography>{this.props.overAllProgress.myProgress}%</Typography>
+							<Typography variant='body2'>
+								{!this.props.teamOkrProgress ? this.props.t('meLabel') : this.props.t('myTeamsLabel')}
+							</Typography>
 						</ListItem>
 						<ListItem>
-							<Typography className='legend-color' style={{ background: '#8FC3F6' }}></Typography>
-							<Typography>{this.props.overAllProgress.myTeamMemberProgress} %</Typography>
-							<Typography variant='body2'>{this.props.t('myTeamsMemberLabel')}</Typography>
+							<Typography className='legend-color' style={{ background: this.props.color2 }}></Typography>
+							<Typography>{this.props.overAllProgress.myTeamMemberProgress}%</Typography>
+							<Typography variant='body2'>
+								{!this.props.teamOkrProgress
+									? this.props.t('myTeamsMemberLabel')
+									: this.props.t('mostProgressedTeamLabel')}
+							</Typography>
 						</ListItem>
 						<ListItem>
-							<Typography className='legend-color' style={{ background: '#FA989D' }}></Typography>
+							<Typography className='legend-color' style={{ background: this.props.color3 }}></Typography>
 							<Typography>{this.props.overAllProgress.myOrgMemberProgress}%</Typography>
-							<Typography variant='body2'>{this.props.t('orgMembersLabel')}</Typography>
+							<Typography variant='body2'>
+								{!this.props.teamOkrProgress ? this.props.t('orgMembersLabel') : this.props.t('orgLabel')}
+							</Typography>
 						</ListItem>
 					</List>
 				</Box>

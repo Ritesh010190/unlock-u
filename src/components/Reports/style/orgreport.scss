@@ -4,6 +4,9 @@
 	background: #f9fbff;
 	@include border-radius(6px);
 	padding: 1.5em;
+	position: -webkit-sticky;
+	position: sticky;
+	top: 4.5em;
 	.MuiTypography-h4 {
 		margin-bottom: 5px !important;
 	}
@@ -158,9 +161,9 @@
 	top: 50% !important;
 	.heat-chart-tooltip {
 		width: 352px;
-		height: 287px;
+		min-height: 287px;
 		padding: 1.5em 1.375em 50px;
-		@include box-shadow(2px 2px 10px $primaryColor2Light1);
+		@include box-shadow(0px 0px 30px $primaryColor2Light5);
 		@include border-radius(6px);
 		.tooltip-head {
 			@include flex;
