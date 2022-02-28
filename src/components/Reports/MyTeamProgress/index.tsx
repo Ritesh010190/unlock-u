@@ -108,7 +108,7 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 				cycleEndDate: new Date(cycleEndDate),
 				teamIds: [],
 				okrNatureIds: [],
-			}
+			};
 		}
 		const apiRes = await getOkrProgressDetails(data);
 		if (apiRes && apiRes.data.status === 200) {
@@ -120,27 +120,27 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 					...org,
 					x: new Date(org.date),
 					y: org.propgress,
-				}
+				};
 			});
 			let myProgressDetails = apiRes.data?.entity.myProgressDetails.map((myDetail: any) => {
 				return {
 					...myDetail,
 					x: new Date(myDetail.date),
 					y: myDetail.progress,
-				}
+				};
 			});
 			let myTeamMemberProgressDetails = apiRes.data?.entity.myTeamMemberProgressDetails.map((teamMember: any) => {
 				return {
 					...teamMember,
 					x: new Date(teamMember.date),
 					y: teamMember.progress,
-				}
+				};
 			});
 			setReportsData({
 				...reportsData,
 				myOrgMemberProgressDetails: myOrgs,
 				myProgressDetails: myProgressDetails,
-				myTeamMemberProgressDetails: myTeamMemberProgressDetails
+				myTeamMemberProgressDetails: myTeamMemberProgressDetails,
 			});
 			setDataLoaded(true);
 		}
@@ -290,16 +290,16 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 				<Box className='report-col col-two-thirds'>
 					<Typography variant='h4'>{t('fourWeekReportLabel')}</Typography>
 					{/* {dataLoaded &&  */}
-						<Line
-							{...props}
-							t={t}
-							dataLoaded={dataLoaded}
-							overAllProgress={overAllProgress}
-							reportsData={reportsData}
-							color1={'#6C5BFA'}
-							color2={'#8FC3F6'}
-							color3={'#FA989D'}
-						/>
+					<Line
+						{...props}
+						t={t}
+						dataLoaded={dataLoaded}
+						overAllProgress={overAllProgress}
+						reportsData={reportsData}
+						color1={'#6C5BFA'}
+						color2={'#8FC3F6'}
+						color3={'#FA989D'}
+					/>
 					{/* } */}
 				</Box>
 			</Box>

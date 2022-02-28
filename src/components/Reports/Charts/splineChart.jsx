@@ -41,8 +41,8 @@ export class Line extends SampleBase {
 				{ x: new Date(2022, 2, 1), y: 11 },
 				{ x: new Date(2022, 5, 1), y: 21 },
 				{ x: new Date(2022, 8, 1), y: 1 },
-			]
-		}
+			],
+		};
 	}
 
 	componentDidMount() {
@@ -51,8 +51,8 @@ export class Line extends SampleBase {
 				return {
 					...item,
 					x: new Date(item.date),
-					y: 10
-				}
+					y: 10,
+				};
 			});
 			this.setState({ data1: createData });
 		}
@@ -61,7 +61,6 @@ export class Line extends SampleBase {
 	render() {
 		return (
 			<Box className='spline-chart'>
-
 				<Box className='spline-chart-area'>
 					<ChartComponent
 						// id='charts'
