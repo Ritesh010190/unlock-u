@@ -46,7 +46,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 			'aria-controls': `admin-tabpanel-${index}`,
 		};
 	}
-	const handleDelete = () => { };
+	const handleDelete = () => {};
 	const handleClick = () => {
 		setInlineEdit(true);
 	};
@@ -69,8 +69,9 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 				{(assignedUser?.length > 0 || (parentOrganisation?.employeeCount && parentOrganisation?.employeeCount > 0)) && (
 					<Tab
 						label={`${t('manageMembers')} 
-							${parentOrganisation?.employeeCount > 0 ? '(' : ''}${parentOrganisation?.employeeCount > 0 ? parentOrganisation?.employeeCount : ''
-							}${parentOrganisation?.employeeCount > 0 ? ')' : ''}`}
+							${parentOrganisation?.employeeCount > 0 ? '(' : ''}${
+							parentOrganisation?.employeeCount > 0 ? parentOrganisation?.employeeCount : ''
+						}${parentOrganisation?.employeeCount > 0 ? ')' : ''}`}
 						value={1}
 						{...a11yProps(1)}
 					/>
@@ -91,13 +92,13 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 												key={`user-icon-${organisationDetails.teamId}`}
 												src={organisationDetails.logoImagePath}
 											>
-												{organisationDetails.teamName ?
-													getUserName({
-														firstName: '',
-														lastName: '',
-														fullName: organisationDetails.teamName,
-													}) : ''
-												}
+												{organisationDetails.teamName
+													? getUserName({
+															firstName: '',
+															lastName: '',
+															fullName: organisationDetails.teamName,
+													  })
+													: ''}
 											</Avatar>
 										) : (
 											<>
@@ -105,17 +106,19 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 													<img
 														className='org-logo'
 														src={props.uploadedImage ? props.uploadedImage : ''}
-													// alt={orgData.logoName ? orgData.logoName : ''}
+														// alt={orgData.logoName ? orgData.logoName : ''}
 													/>
 												) : (
 													<Avatar id='team-logo' className='team-logo no-org-image' key={`user-icon-`} src={''}>
-														{organisationDetails.teamName ?
+														{organisationDetails.teamName ? (
 															getUserName({
 																firstName: '',
 																lastName: '',
 																fullName: organisationDetails.teamName,
-															}) : <NoOrgImgIcon />
-														}
+															})
+														) : (
+															<NoOrgImgIcon />
+														)}
 													</Avatar>
 												)}
 											</>
@@ -232,7 +235,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 												//showNoOptions={emptyRecords.roleId === true}
 												fetchAsyncData={false}
 												isSingleSelection={false}
-												performSearch={() => { }}
+												performSearch={() => {}}
 												closeMenuOnSelect={true}
 												labelTemplate={'onlyLabel'}
 												isMulti={false}
