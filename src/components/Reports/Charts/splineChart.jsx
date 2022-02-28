@@ -37,7 +37,7 @@ export let data3 = [
  * Area sample
  */
 export class Line extends SampleBase {
-	constructor(props){
+	constructor(props) {
 		super(props);
 	}
 	render() {
