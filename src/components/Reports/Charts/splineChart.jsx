@@ -12,6 +12,7 @@ import {
 	Legend,
 	SplineAreaSeries,
 	SplineSeries,
+	Tooltip,
 } from '@syncfusion/ej2-react-charts';
 // import { Browser } from '@syncfusion/ej2-base';
 import { SampleBase } from './sample-base';
@@ -124,7 +125,7 @@ export class Line extends SampleBase {
 							// template: '<div style="color:#fff; background: rgb(250, 152, 157);">CircularGauge</div>',
 						}}
 					>
-						<Inject services={[SplineAreaSeries, SplineSeries, DateTime, Legend]} />
+						<Inject services={[SplineAreaSeries, SplineSeries, DateTime, Tooltip, Legend]} />
 						<SeriesCollectionDirective>
 							<SeriesDirective
 								dataSource={this.props.reportsData && this.props.reportsData.myOrgMemberProgressDetails}

@@ -77,19 +77,19 @@ const HeatChart: React.FC<any> = (props: any) => {
 					</ListItem>
 					<ListItem>
 						<Typography className='legend-cirlce color-4'></Typography>
-						<Typography variant='body2'>20% - 40%</Typography>
+						<Typography variant='body2'>21% - 40%</Typography>
 					</ListItem>
 					<ListItem>
 						<Typography className='legend-cirlce color-3'></Typography>
-						<Typography variant='body2'>40% - 60%</Typography>
+						<Typography variant='body2'>41% - 60%</Typography>
 					</ListItem>
 					<ListItem>
 						<Typography className='legend-cirlce color-2'></Typography>
-						<Typography variant='body2'>60% - 80%</Typography>
+						<Typography variant='body2'>61% - 80%</Typography>
 					</ListItem>
 					<ListItem>
 						<Typography className='legend-cirlce color-1'></Typography>
-						<Typography variant='body2'>80% - 100%</Typography>
+						<Typography variant='body2'>81% - 100%</Typography>
 					</ListItem>
 				</List>
 			</Box>
