@@ -1054,5 +1054,7 @@
 	"myTeamsLabel":"My Teams",
 	"mostProgressedTeamLabel":"Most Progressed Team",
 	"orgLabel":"Org.",
-	"overAllCurrentDate":"(As on {{currentDate}})"
+	"overAllCurrentDate":"(As on {{currentDate}})",
+	"noReportHead":"Oops! No Report Available",
+	"noReportMsg":"There are no reports available for selected quarter in the system. Please select a different timeframe."
 }
