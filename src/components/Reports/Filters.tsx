@@ -186,7 +186,12 @@ const ReportFilter: React.FC<any> = (props: any) => {
 									</Typography>
 								</Box>
 							)}
-							<OKRButton className='btn-secondary' handleClick={handleApplyFilter} text={t('applyLabel')} />
+							<OKRButton
+								disabled={filterSelectionError}
+								className='btn-secondary'
+								handleClick={handleApplyFilter}
+								text={t('applyLabel')}
+							/>
 						</Box>
 					</Box>
 				)}

@@ -4,15 +4,14 @@ import './style/main.scss';
 import { AnimatedIcon } from '../Common/AnimatedIcon';
 import noRecordFound from '../../images/no-reports-img.svg';
 const NoReports = (props: any) => {
+	const { t } = props;
 	return (
 		<Box className='no-records-area'>
 			<Box className='no-record-message'>
 				<Typography variant='h2' component='h2'>
-					Oops! No Report Available
+					{t('noReportHead')}
 				</Typography>
-				<Typography variant='h4'>
-					There are no reports available for Q3 2019 in the system. Please select a different timeframe.
-				</Typography>
+				<Typography variant='h4'>{t('noReportMsg')}</Typography>
 				<AnimatedIcon
 					className='no-record-img'
 					width='530'
