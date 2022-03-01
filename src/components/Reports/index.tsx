@@ -52,7 +52,7 @@ const Reports = (props: any) => {
 					</Box>
 				</Fragment>
 			) : (
-				<NoReports t={t}/>
+				<NoReports t={t} />
 			)}
 		</>
 	);

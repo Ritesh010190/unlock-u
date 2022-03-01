@@ -11,9 +11,7 @@ const NoReports = (props: any) => {
 				<Typography variant='h2' component='h2'>
 					{t('noReportHead')}
 				</Typography>
-				<Typography variant='h4'>
-					{t('noReportMsg')}
-				</Typography>
+				<Typography variant='h4'>{t('noReportMsg')}</Typography>
 				<AnimatedIcon
 					className='no-record-img'
 					width='530'

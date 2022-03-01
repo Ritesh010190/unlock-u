@@ -44,7 +44,9 @@ export default function ViewFeedback(props) {
 
 	const feedbackOnTypeId = keyDetails
 		? objective.feedbackOnTypeId
-		: type === 'okr' ? 1 : type === 'okr' && objective.objectiveType && objective.objectiveType === 1
+		: type === 'okr'
+		? 1
+		: type === 'okr' && objective.objectiveType && objective.objectiveType === 1
 		? 1
 		: 2;
 	// if (type === 'okr' && objective.objectiveType && objective.objectiveType === 2) {
