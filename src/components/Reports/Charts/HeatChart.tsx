@@ -56,7 +56,7 @@ const HeatChart: React.FC<any> = (props: any) => {
 					<></>
 				)}
 				{open && (
-					<Box onMouseLeave={handleClose}>
+					<Box>
 						<HeatChartTooltip
 							{...props}
 							open={open}
