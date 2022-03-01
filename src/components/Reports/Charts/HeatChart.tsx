@@ -56,7 +56,7 @@ const HeatChart: React.FC<any> = (props: any) => {
 					<></>
 				)}
 				{open && (
-					<Box >
+					<Box>
 						<HeatChartTooltip
 							{...props}
 							open={open}
