@@ -34,7 +34,10 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 
 	const handleFilterBtnClick = () => {
 		setAnchorEl((prev) => !prev);
+		setNature(naturePreviousState);
+		setTeams(teamsPreviousState);
 	};
+
 	const handleClose = (event: any) => {
 		setAnchorEl(false);
 		setNature(naturePreviousState);
@@ -217,7 +220,7 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 	const validateFilter = () => {
 		let findFilteredTeams = teams.filter((item: any) => item.isChecked);
 		let findFilteredNatures = nature.filter((item: any) => item.isChecked);
-		if (!findFilteredTeams.length && !findFilteredNatures.length) {
+		if (!findFilteredTeams.length || !findFilteredNatures.length) {
 			setFilterSelectionError(true);
 		} else {
 			setFilterSelectionError(false);
