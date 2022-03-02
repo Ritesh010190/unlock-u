@@ -45,10 +45,14 @@ export const MultiSelect: React.FC<any> = (props) => {
 		} = props;
 		if (context && context.context === 'value' && labelTemplate === 'teamAvatarLabel') {
 			return (
-				<Box className='search-user-result' style={{
-					backgroundColor: getRandomBackgroundColor(backGroundColorCode),
-					color: getRandomColor(colorCode),
-				}} id={`${'option-' + value}`}>
+				<Box
+					className='search-user-result'
+					style={{
+						backgroundColor: getRandomBackgroundColor(backGroundColorCode),
+						color: getRandomColor(colorCode),
+					}}
+					id={`${'option-' + value}`}
+				>
 					<Box className='search-user-img'>
 						{imagePath ? (
 							<Avatar src={imagePath} />

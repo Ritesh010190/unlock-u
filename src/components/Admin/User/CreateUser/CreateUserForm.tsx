@@ -94,8 +94,8 @@ export const CreateUserForm: React.FC<any> = (props) => {
 							imagePath: orgData.logoImagePath,
 							secondaryText: orgData.teamHeadName,
 							count: orgData.employeeCount,
-							colorCode:orgData.colorcode,
-							backGroundColorCode:orgData.backGroundColorCode
+							colorCode: orgData.colorcode,
+							backGroundColorCode: orgData.backGroundColorCode,
 						};
 					})
 				);
