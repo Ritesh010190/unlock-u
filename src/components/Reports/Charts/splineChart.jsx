@@ -69,6 +69,7 @@ export class Line extends SampleBase {
 							title: 'WEEKS',
 							valueType: 'DateTime',
 							labelFormat: 'y',
+							initRenderCalled: true,
 							majorGridLines: { width: 0 },
 							intervalType: 'Weeks',
 							edgeLabelPlacement: 'Shift',
