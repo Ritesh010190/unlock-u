@@ -117,7 +117,6 @@ export default function ViewFeedback(props) {
 
 	useEffect(() => {
 		setLoader(true);
-		debugger;
 		let data = `${feedbackOnTypeId}/${typeOnId}`;
 		fetchFeedback(data);
 	}, []);
@@ -193,7 +192,7 @@ export default function ViewFeedback(props) {
 					<div className='okr-objective'>
 						<Typography variant='h4' className={type === 'okr' ? 'active-obj' : ''}>
 							{/* This is for Dashboard Listing */}
-							{objective.assignmentTypeId && objective.assignmentTypeId !== 1
+							{objective.assignmentTypeId && !objective.teamId && objective.assignmentTypeId !== 1
 								? objectiveName
 								: objective.keyDescription}
 
