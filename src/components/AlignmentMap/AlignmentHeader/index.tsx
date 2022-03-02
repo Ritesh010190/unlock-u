@@ -261,7 +261,9 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 		} else if (Boolean(kr) && findKrLength === 1 && kr.contributorCount && kr.contributorCount > 0) {
 			message = t('deleteConfirmationWithKrcontributor');
 		} else if (Boolean(kr) && kr.contributorCount && kr.contributorCount > 0) {
-			message = t('deleteConfirmationWithKr');
+			message = t('deleteConfirmationForAlignment', {
+				type: t('keyResult'),
+			});
 		} else if (okr && okr.contributorCount && okr.contributorCount > 0 && okr.objectiveType === 1) {
 			message = t('deleteConfirmationWithOkr');
 		} else if (okr && okr.contributorCount && okr.contributorCount > 0 && okr.objectiveType === 2) {
