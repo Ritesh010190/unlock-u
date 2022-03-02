@@ -47,20 +47,14 @@ const TeamReports = (props: any) => {
 					<Line {...props} t={t} teamOkrProgress={true} color1={'#8FC3F6'} color2={'#45E7BA'} color3={'#FA989D'} />
 				</Box>
 			</Box>
-			<Box className='reports-head'>
-				<Box className='reports-head-left'>
-					<Typography variant='h2'>{t('myTeamloadDistnText')}</Typography>
-					<HeaderTooltip tooltipText={t('teamLoadDistributionTooltipText')} />
-				</Box>
-				<Box className='reports-head-right'></Box>
-			</Box>
-			<Box className='reports-card col-full'>
+
+			{/* <Box className='reports-card col-full'>
 				<Box className='reports-sync'>
 					<Box>
-						<CombinationChart />
+						<CombinationChart {...props} t={t} color1={'#8FC3F6'} color2={'#45E7BA'} color3={'#FA989D'} />
 					</Box>
 				</Box>
-			</Box>
+			</Box> */}
 		</>
 	);
 };
