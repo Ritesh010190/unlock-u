@@ -32,15 +32,7 @@ export const MultiSelect: React.FC<any> = (props) => {
 		disabled,
 	} = props;
 	const formatOptionLabel = (props: any, context: any) => {
-		const {
-			value,
-			label,
-			emailId,
-			imagePath,
-			secondaryText,
-			count,
-			isIndividualPermission
-		} = props;
+		const { value, label, emailId, imagePath, secondaryText, count, isIndividualPermission } = props;
 		switch (labelTemplate) {
 			case 'onlyLabel':
 				return (
@@ -77,9 +69,7 @@ export const MultiSelect: React.FC<any> = (props) => {
 							{imagePath ? (
 								<Avatar src={imagePath} />
 							) : (
-								<Avatar>
-									{getUserName({ fullName: label, firstName: '', lastName: '' })}
-								</Avatar>
+								<Avatar>{getUserName({ fullName: label, firstName: '', lastName: '' })}</Avatar>
 							)}
 						</Box>
 						<Box className='search-user-info'>
