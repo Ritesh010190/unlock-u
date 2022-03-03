@@ -18,6 +18,9 @@
 					svg {
 						max-width: 14px;
 						max-height: 14px;
+						path {
+							fill: $primaryColor2;
+						}
 					}
 				}
 			}
@@ -35,6 +38,9 @@
 					&:nth-child(2) {
 						z-index: 1 !important;
 					}
+					&:nth-child(3) {
+						z-index: 4 !important;
+					}
 					&:nth-child(4) {
 						z-index: 5 !important;
 					}
@@ -47,7 +53,8 @@
 						background-color: $primaryColor1;
 						color: $whiteColor;
 						z-index: 8 !important;
-						font-size: $fontSize5;
+						font-size: $fontSize6;
+						line-height: 24px;
 						font-weight: $fontMedium;
 					}
 					&.MuiAvatar-colorDefault.removeBlue:nth-child(6) {
@@ -85,7 +92,7 @@
 	max-width: 410px;
 	.assignedUser-details-inner {
 		.assignedUser-details-head {
-			padding: 0.875em 1.25em 0;
+			padding: 0.875em 1.25em 8px;
 		}
 		.assignedUser-details-list {
 			max-height: 300px;
@@ -96,7 +103,7 @@
 			li {
 				@include flex;
 				justify-content: space-between;
-				padding: 0.6875em 1.25em;
+				padding: 8px 1.25em;
 				cursor: pointer;
 				align-items: flex-start;
 				.assignedUser-details-left {

@@ -29,16 +29,10 @@ export const MultiSelect: React.FC<any> = (props) => {
 		blurCalled,
 		disableSearch,
 		id,
+		disabled,
 	} = props;
-	const formatOptionLabel = ({
-		value,
-		label,
-		emailId,
-		imagePath,
-		secondaryText,
-		count,
-		isIndividualPermission,
-	}: any) => {
+	const formatOptionLabel = (props: any, context: any) => {
+		const { value, label, emailId, imagePath, secondaryText, count, isIndividualPermission } = props;
 		switch (labelTemplate) {
 			case 'onlyLabel':
 				return (
@@ -144,6 +138,7 @@ export const MultiSelect: React.FC<any> = (props) => {
 				key={key}
 				id={id || ''}
 				isMulti={isMulti}
+				isDisabled={disabled || false}
 				closeMenuOnSelect={closeMenuOnSelect === true}
 				options={optionsList}
 				value={selectedOptions}

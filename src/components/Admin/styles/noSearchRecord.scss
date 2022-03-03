@@ -1,7 +1,7 @@
 @import '../../Admin/styles/globalVariable.scss';
 body.admin-body-class {
 	.admin-search-no-record,
-	.user-quick-search-popover .MuiPopover-paper .search-user-inner .search-no-record {
+	.user-quick-search-popover .search-user-inner .search-no-record {
 		padding: 10px 10px;
 		.no-record-message {
 			text-align: center;

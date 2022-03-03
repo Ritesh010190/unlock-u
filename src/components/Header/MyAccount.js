@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
 	Avatar,
@@ -29,6 +29,12 @@ export default function MyAccount(props) {
 	const [open, setOpen] = useState(false);
 	const [feedbackRedirection, setFeedbackRedirection] = useState(false);
 	const [showPersonalFeedback, setShowPersonalFeedback] = useState('');
+
+	useEffect(() => {
+		if (!props.isFederationUserSuccess) {
+			props.isFederationUser(userDetail.emailId);
+		}
+	}, []);
 
 	const handleToggle = () => {
 		setOpen((prev) => !prev);

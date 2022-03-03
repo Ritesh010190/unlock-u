@@ -316,6 +316,9 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 					}
 				} else {
 					if (validateAddKRForm(keyAttribute)) {
+						if (keyAttribute.metricId === 5) {
+							keyAttribute.targetValue = 100;
+						}
 						setSnackbarProps({ show: true, message: t('krAddedSuccessMsg'), variant: 'success' });
 						props.updateCalloutPanel && props.updateCalloutPanel('createOkr');
 						if (showAttributeDrawer && actionType === 'addNewKr') {

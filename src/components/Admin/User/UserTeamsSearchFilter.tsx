@@ -95,11 +95,11 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 	};
 
 	/** Handle teams checkbox */
-	const handleOrganisationCheck = (event: React.ChangeEvent<HTMLInputElement>, organisationId: number) => {
+	const handleOrganisationCheck = (event: React.ChangeEvent<HTMLInputElement>, teamId: number) => {
 		const { checked } = event.target;
 		let org = [...organisations];
 		let filterOrganisationById = org.map((item: any) => {
-			if (item.organisationId === organisationId) {
+			if (item.teamId === teamId) {
 				return {
 					...item,
 					isChecked: checked,
@@ -110,7 +110,7 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 
 		//Update copy object
 		let copyArr = organisationsCopy.map((item: any) => {
-			if (item.organisationId === organisationId) {
+			if (item.teamId === teamId) {
 				return {
 					...item,
 					isChecked: checked,
@@ -139,7 +139,7 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 		setSortingColumn(Enums.USER_TEAM_SORTING);
 		setSortOrder('ASC');
 		if (getFilterList.length > 0) {
-			let getAllSelectedIds = _.map(getFilterList, 'organisationId');
+			let getAllSelectedIds = _.map(getFilterList, 'teamId');
 			setOrganisations(setOrder);
 			props.fetchUsers({
 				listingPageIndex: 1,
@@ -172,7 +172,7 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 		let getFilterList = _.filter(org, 'isChecked');
 		setSearchTeamText('');
 
-		let getAllSelectedIds = _.map(getFilterList, 'organisationId');
+		let getAllSelectedIds = _.map(getFilterList, 'teamId');
 		setOrganisations(setOrder);
 		setSortingColumn(Enums.USER_TEAM_SORTING);
 		setSortOrder(sortType);
@@ -199,7 +199,7 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 		setSearchTeamText(value);
 		let org = [...organisationsCopy];
 		let filteredOrganisation = org.filter((item: any) => {
-			if (`${item.organisationName}`.toLowerCase().includes(value.toLowerCase())) {
+			if (`${item.teamName}`.toLowerCase().includes(value.toLowerCase())) {
 				return item;
 			}
 		});
@@ -323,7 +323,7 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 											<ListItem component='div' key={index}>
 												<ListItemIcon>
 													<Checkbox
-														onChange={(e) => handleOrganisationCheck(e, organisation.organisationId)}
+														onChange={(e) => handleOrganisationCheck(e, organisation.teamId)}
 														checked={organisation.isChecked || false}
 														icon={<BorderCheckboxIcon />}
 														checkedIcon={<CheckedIcon />}
@@ -338,23 +338,24 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 																),
 																color: getRandomColor(organisation.employeeTeamResponses?.colorCode),
 															}}
+															src={organisation.orgLogo || ''}
 														>
 															{getUserName({
 																firstName: '',
 																lastName: '',
-																fullName: organisation.organisationName,
+																fullName: organisation.teamName,
 															})}
 														</Avatar>
 													</ListItemAvatar>
 													<Box className='team-info'>
-														<Typography variant='h4'>{organisation.organisationName}</Typography>
+														<Typography variant='h4'>{organisation.teamName}</Typography>
 														<Box display='flex'>
 															<Typography variant='subtitle2'>
 																<TeamUserIcon /> {organisation.employeeCount}
 															</Typography>
 															<Typography variant='subtitle2'>
 																<UserReportingToIcon />
-																{organisation.organisationHead}
+																{organisation.teamHeadName}
 															</Typography>
 														</Box>
 													</Box>

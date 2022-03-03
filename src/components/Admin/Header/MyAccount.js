@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
 	Avatar,
@@ -43,6 +43,12 @@ export default function MyAccount(props) {
 		sessionStorage.clear();
 		window.location.href = AZURE_LOGOUTURI;
 	};
+
+	useEffect(() => {
+		if (!props.isFederationUserSuccess) {
+			props.isFederationUser(userDetail.emailId);
+		}
+	}, []);
 
 	return (
 		<div className='user-tab'>

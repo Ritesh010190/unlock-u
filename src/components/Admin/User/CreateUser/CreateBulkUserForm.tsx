@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { Box, Button, Link, Typography } from '@material-ui/core';
+import { Box, Button, Link, List, ListItem, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import UploadIcon from '../../images/upload-img-new.svg';
 import { DeleteIcon, DownloadIcon } from '../../svg/CommonSvgIcon';
@@ -37,6 +37,12 @@ export const CreateBulkUserForm: React.FC<any> = (props) => {
 		} else {
 			setUploadFileData({ ...uploadFileData, filePath: file, fileName: file.name, fileUploaded: true });
 		}
+		setTimeout(() => {
+			const selectedEl = document.getElementById('uploaded-file-details');
+			if (selectedEl) {
+				selectedEl.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
+			}
+		}, 15);
 
 		setErrorLogMessage([]);
 	};
@@ -129,10 +135,18 @@ export const CreateBulkUserForm: React.FC<any> = (props) => {
 						</Box>
 					</Box>
 				)}
-				<Box className='note-text'>
+				<Box className='note-text' id='uploaded-file-details'>
 					<Typography variant='subtitle1'>
-						{t('RoleEditNote')}: {t('bulkUploadEmailNotify')}
+						<strong>{t('RoleEditNote')}:</strong>
 					</Typography>
+					<List component='ul'>
+						<ListItem>
+							<Typography variant='subtitle1'>{t('bulkUploadEmailNotify')}</Typography>
+						</ListItem>
+						<ListItem>
+							<Typography variant='subtitle1'>{t('bulkUploadNotificationText')}</Typography>
+						</ListItem>
+					</List>
 				</Box>
 			</Box>
 			{modalProps.open && (

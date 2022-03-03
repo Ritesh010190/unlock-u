@@ -14,6 +14,8 @@ const INITIAL_STATE = {
 	fetchAllUsersSuccess: false,
 	fetchAllOrganisationsStatus: false,
 	organisations: [],
+	cycleMasterData: [],
+	parentOrganisation: {},
 };
 
 export default function organizationReducer(state = INITIAL_STATE, action) {
@@ -111,6 +113,49 @@ export default function organizationReducer(state = INITIAL_STATE, action) {
 				organisations: action.error,
 			};
 		}
+		case actionTypes.FETCH_CYCLES_PENDING: {
+			return {
+				...state,
+				cycleMasterData: [],
+			};
+		}
+		case actionTypes.FETCH_CYCLES_SUCCESS: {
+			return {
+				...state,
+				cycleMasterData: action.payload.entityList,
+			};
+		}
+		case actionTypes.FETCH_CYCLES_FAILED: {
+			return {
+				...state,
+				cycleMasterData: action.error,
+			};
+		}
+
+		case actionTypes.GET_PARENT_ORGANISATION_PENDING: {
+			return {
+				...state,
+				parentOrganisation: {},
+			};
+		}
+		case actionTypes.GET_PARENT_ORGANISATION_SUCCESS: {
+			return {
+				...state,
+				parentOrganisation: action.payload.entity,
+			};
+		}
+		case actionTypes.GET_PARENT_ORGANISATION_FAILED: {
+			return {
+				...state,
+				parentOrganisation: action.error,
+			};
+		}
+		case actionTypes.RESET_ORGANISATION: {
+			return {
+				...state,
+				parentOrganisation: {},
+			};
+		}
 		case actionTypes.UPDATE_ORG_LIST:
 			return {
 				...state,
@@ -118,6 +163,7 @@ export default function organizationReducer(state = INITIAL_STATE, action) {
 				listOrgSuccess: false,
 				listOrgResult: [],
 			};
+
 		default:
 			return state;
 	}

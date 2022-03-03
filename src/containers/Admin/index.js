@@ -18,6 +18,15 @@ import {
 	fetchOrganizationsList,
 	updatedOrganizationList,
 	getAllOrganisations,
+	getParentTeam,
+	getCyclesData,
+	getParentOrganization,
+	updateParentOrganisation,
+	resetParentOrganisation,
+	addTeam,
+	updateTeam,
+	deleteTeam,
+	assignedEmployeeTeam,
 } from '../../action/organization';
 import {
 	addRolePermission,
@@ -118,7 +127,6 @@ const mapStateToProps = (state) => {
 		listUsersPending: state.usersReducer.listUsersPending,
 		listUsersResult: state.usersReducer.listUsersResult,
 		listUsersSuccess: state.usersReducer.listUsersSuccess,
-		listUsersPending: state.usersReducer.listUsersPending,
 		listUsersError: state.usersReducer.listUsersError,
 		editUsersSuccess: state.usersReducer.editUsersSuccess,
 		editUsersPending: state.usersReducer.editUsersPending,
@@ -139,6 +147,8 @@ const mapStateToProps = (state) => {
 		getUserPermissionsStatus: state.rolesReducer.getUserPermissionsStatus,
 		userPermissions: state.rolesReducer.userPermissions,
 		getRolePermission: state.rolesReducer.getRolePermission,
+		cycleMasterData: state.organizationReducer.cycleMasterData,
+		parentOrganisation: state.organizationReducer.parentOrganisation,
 	};
 };
 
@@ -211,6 +221,15 @@ const mapDispatchToProps = (dispatch) =>
 			getEmployeePermissionsById,
 			saveEmployeePermissions,
 			getRolePermissionByRoleId,
+			getParentTeam,
+			getCyclesData,
+			getParentOrganization,
+			updateParentOrganisation,
+			resetParentOrganisation,
+			addTeam,
+			updateTeam,
+			deleteTeam,
+			assignedEmployeeTeam,
 		},
 		dispatch
 	);

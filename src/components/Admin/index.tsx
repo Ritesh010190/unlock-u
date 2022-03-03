@@ -8,11 +8,13 @@ import { checkPermission } from '../../config/rolePermission';
 import { viewOrganizationManagementPage, viewRoleManagement, viewUserManagementPage } from './AdminConstant';
 import { NoAdminRecords } from './CommonComponent/NoAdminRecords';
 import { User } from './User';
+import { AddTeam } from './Organizations/AddTeam/AddTeam';
 
 export const Admin: React.FC<any> = (props: any) => {
 	const [tabSelected, setTabSelected] = useState<Number>(0);
 	const [openRolePermissionDrawer, setOpenRolePermissionDrawer] = useState<boolean>(false);
 	const [openCreateUserDrawer, setOpenCreateUserDrawer] = useState<boolean>(false);
+	const [openAddTeamDrawer, setOpenAddTeamDrawer] = useState<boolean>(false);
 
 	useEffect(() => {
 		const tabValue = checkPermission(props.getPermissionResult?.employeePermissions, viewUserManagementPage)
@@ -42,6 +44,8 @@ export const Admin: React.FC<any> = (props: any) => {
 	const handleMenuClick = (e: any, type: any) => {
 		if (type === 'addNewUsers') {
 			setOpenCreateUserDrawer(!openCreateUserDrawer);
+		} else if (type === 'addNewTeam') {
+			setOpenAddTeamDrawer(!openAddTeamDrawer);
 		} else {
 			setOpenRolePermissionDrawer((prevState) => !prevState);
 		}
@@ -75,10 +79,15 @@ export const Admin: React.FC<any> = (props: any) => {
 					/>
 				</AdminTabPanel>
 				<AdminTabPanel value={tabSelected} index={2} className='admin-org-tab'>
-					<Organizations {...props} tabSelected={tabSelected} />
+					<Organizations
+						{...props}
+						tabSelected={tabSelected}
+						handleMenuClick={handleMenuClick}
+						openAddTeamDrawer={openAddTeamDrawer}
+					/>
 				</AdminTabPanel>
 
-				{openRolePermissionDrawer && tabSelected === 0 && (
+				{openRolePermissionDrawer && (tabSelected === 0 || tabSelected === 2) && (
 					<RolesPermissionList
 						{...props}
 						tabSelected={tabSelected}
@@ -87,12 +96,20 @@ export const Admin: React.FC<any> = (props: any) => {
 					/>
 				)}
 
-				{openCreateUserDrawer && tabSelected === 1 && (
+				{openCreateUserDrawer && (tabSelected === 1 || tabSelected === 2) && (
 					<User
 						{...props}
 						tabSelected={tabSelected}
 						addUserClick={handleMenuClick}
 						openCreateUserDrawer={openCreateUserDrawer}
+					/>
+				)}
+				{openAddTeamDrawer && (tabSelected === 1 || tabSelected === 0) && (
+					<Organizations
+						{...props}
+						tabSelected={tabSelected}
+						handleMenuClick={handleMenuClick}
+						openAddTeamDrawer={openAddTeamDrawer}
 					/>
 				)}
 			</Box>

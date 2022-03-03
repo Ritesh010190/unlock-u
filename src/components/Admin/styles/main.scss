@@ -32,6 +32,9 @@ body.admin-body-class {
 	font-weight: $fontRegular;
 	line-height: $lineHeight2;
 	background: $secondaryColor2;
+	.MuiAvatar-colorDefault {
+		font-family: $adminFontFamily;
+	}
 	.MuiListItemIcon-root {
 		min-width: auto;
 	}
@@ -63,6 +66,56 @@ body.admin-body-class {
 				position: absolute;
 				right: 7px;
 				top: 0;
+			}
+		}
+		&.chip-avatar {
+			padding: 0px 7px 0 0;
+			border-radius: 100px;
+			max-width: 200px;
+			background: $otherColor24;
+			.MuiChip-avatar {
+				margin: 0px 9px 0 0px;
+				border: 1.4px solid $whiteColor;
+				color: $otherColor25;
+				background: $otherColor24;
+				font-weight: $fontBold;
+				font-size: $fontSize6;
+				line-height: 24px;
+				width: 26px;
+				height: 26px;
+				.MuiAvatar-img {
+					@include border-radius(100%);
+				}
+			}
+			.MuiChip-deleteIcon {
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				margin: 0 0 0 7px;
+				width: 16px;
+				height: 16px;
+				svg {
+					width: 8px;
+					height: 8px;
+					path {
+						stroke: $primaryColor2;
+						stroke-width: 3px;
+					}
+				}
+				&:hover {
+					svg {
+						path {
+							fill: $otherColor11;
+							stroke: $otherColor11;
+						}
+					}
+				}
+			}
+			.MuiChip-label {
+				font-size: $fontSize5;
+				line-height: $lineHeight6;
+				color: $otherColor25;
+				margin: 0;
 			}
 		}
 	}
@@ -225,6 +278,9 @@ body.admin-body-class {
 			line-height: 14px;
 			svg {
 				margin-right: 0.25em;
+				path {
+					fill: $otherColor11;
+				}
 			}
 		}
 	}
@@ -451,6 +507,15 @@ body.admin-body-class {
 			// 		left: 61px !important;
 			// 	}
 			// }
+		}
+		&.tooltip-admin-layout4 {
+			max-width: 190px;
+			min-width: 190px;
+
+			.MuiTooltip-tooltip {
+				margin: 6px 0;
+				max-width: 100%;
+			}
 		}
 		&.add-another-tooltip {
 			max-width: 190px;

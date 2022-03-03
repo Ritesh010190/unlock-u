@@ -9,7 +9,6 @@ import {
 	JobTitleIcon,
 	NameIcon,
 	ReportingToIcon,
-	RolePermissionIcon,
 	TeamsIcon,
 } from '../../svg/formElementIcons';
 import _ from 'lodash';
@@ -20,7 +19,6 @@ import { getTooltipLicense } from '../../../../config/utils';
 import { InformationMessage } from '../../CommonComponent/InformationMessage';
 import { Enums } from '../../../../config/enums';
 import { USER_ROLE_ID } from '../../../../config/users';
-import { OKRButton } from '../../../Common/OKRButton';
 
 export const CreateUserForm: React.FC<any> = (props) => {
 	const {
@@ -91,11 +89,13 @@ export const CreateUserForm: React.FC<any> = (props) => {
 					listOrgResult.entityList.map((orgData: any) => {
 						return {
 							...orgData,
-							label: orgData.organisationName,
-							value: orgData.organisationId,
-							imagePath: orgData.orgLogo,
-							secondaryText: orgData.organisationHead,
+							label: orgData.teamName,
+							value: orgData.teamId,
+							imagePath: orgData.logoImagePath,
+							secondaryText: orgData.teamHeadName,
 							count: orgData.employeeCount,
+							colorCode: orgData.colorcode,
+							backGroundColorCode: orgData.backGroundColorCode,
 						};
 					})
 				);
@@ -415,6 +415,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 								<FormLabel>
 									<TeamsIcon />
 									{t('teamsLabel')}
+									<span className='asterisk'>*</span>
 								</FormLabel>
 								<MultiSelect
 									key={'teamId'}

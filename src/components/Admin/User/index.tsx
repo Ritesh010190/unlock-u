@@ -106,9 +106,24 @@ export const User: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		if (props.listUsersSuccess && tabSelected === 0) {
-			setUserList(props.listUsersResult.records);
-			setIsApiCalled(false);
-			setTotalUser(props.listUsersResult.pagingInfo && props.listUsersResult.pagingInfo.totalRecords);
+			if (
+				props.listUsersResult.pagingInfo &&
+				props.listUsersResult.pagingInfo.totalPages < pageIndex &&
+				props.listUsersResult.pagingInfo.totalPages > 0
+			) {
+				fetchUsers({
+					listingPageIndex: props.listUsersResult.pagingInfo.totalPages,
+					lisingPageSize: pageSize,
+					sortingColumn: sortingColumn,
+					sortOrder: sortOrder,
+					teamToFilter: selectedTeams,
+					finder: searchTextArray,
+				});
+			} else {
+				setUserList(props.listUsersResult.records);
+				setIsApiCalled(false);
+				setTotalUser(props.listUsersResult.pagingInfo && props.listUsersResult.pagingInfo.totalRecords);
+			}
 		}
 	}, [props.listUsersSuccess]);
 
@@ -140,15 +155,13 @@ export const User: React.FC<any> = (props) => {
 		setUserList([]);
 		setCheckedAll(false);
 		setCheckedUser([]);
-		setPageIndex(1);
-		setSearchTextArray([]);
 		fetchUsers({
-			listingPageIndex: 1,
+			listingPageIndex: pageIndex,
 			lisingPageSize: pageSize,
 			sortingColumn: sortingColumn,
 			sortOrder: sortOrder,
-			teamToFilter: [],
-			finder: [],
+			teamToFilter: selectedTeams,
+			finder: searchTextArray,
 		});
 	};
 
@@ -302,7 +315,7 @@ export const User: React.FC<any> = (props) => {
 	/*========= Sorting End ============*/
 
 	/***** ==========  Pagination =========== *****/
-	const [pageIndex, setPageIndex] = useState(1);
+	const [pageIndex, setPageIndex] = useState(0);
 	const [pageSize, setPageSize] = useState(10);
 
 	const handleChangePage = (event: any, newPage: number) => {
@@ -463,7 +476,7 @@ export const User: React.FC<any> = (props) => {
 			<Box className='admin-tabpanel-head'>
 				<Box className='admin-tabpanel-head-left'>
 					<Typography variant='h2'>{t('manageUsers')}</Typography>
-					{licenseDetails ? (
+					{licenseDetails && licenseDetails.purchaseLicense >= 0 ? (
 						<Tooltip
 							classes={{
 								popper:
