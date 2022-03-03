@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { useCallback } from 'react';
-import Select, { StylesConfig } from 'react-select';
+import Select from 'react-select';
 import _ from 'lodash';
 import { Avatar, Box, List, ListItem, Typography } from '@material-ui/core';
 import { getUserName } from '../../../config/utils';
