@@ -13,6 +13,7 @@ export const LOGIN_INITIATOR_URL = SECRET_LOGIN;
 export const LOGOUT_INITIATOR_URL = '/logout';
 // process.env.NODE_ENV === 'development' ? `${SECRET_LOGIN}` : 'https://passport.compunnel.com';
 export const INSIGHT = '/insight';
+export const REPORTS = '/reports';
 export const ALIGNMENTMAPS = '/alignment-maps';
 export const PEOPLEMAPS = '/people-maps';
 export const PRIVACY_POLICY = '/privacy-policy';
@@ -31,6 +32,7 @@ export const USER_ROUTES = [
 	'type-script-poc',
 	'alignment-maps',
 	'people-maps',
+	'reports',
 ];
 export const VALID_ROUTES = [
 	'admin',
@@ -45,4 +47,5 @@ export const VALID_ROUTES = [
 	'type-script-poc',
 	'alignment-maps',
 	'people-maps',
+	'reports',
 ];

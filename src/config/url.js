@@ -8,6 +8,7 @@ export const NOTIFICATION_BASE_URL = `${BaseUrl}/notification/api/v2/OkrNotifica
 export const OkrUserManagement = `${BaseUrl}/user`;
 export const OkrAuth = `${BaseUrl}/okrauth`;
 export const UserManagement = `${BaseUrl}/admin/api`;
+export const TeamManagement = `${BaseUrl}/team`;
 
 /** okr management  */
 export const OkrManagement = `${BaseUrl}/okr/api`;
@@ -38,3 +39,9 @@ export const AdminRoles = `${BaseUrl}/okrauth`;
 
 /**Bilk CSV Template url */
 export const BulkCsvTemplateUrl = `${BaseBlobUrl}/common/BulkUploadEmployeeTemplate.csv`;
+
+/** team management  */
+export const OkrTeamManagement = `${BaseUrl}/team`;
+
+/** okr reports  */
+export const OkrReports = `${BaseUrl}/report`;

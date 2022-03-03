@@ -25,6 +25,7 @@ export default function ViewFeedback(props) {
 	const { t } = useTranslation();
 	const userDetail = getUserDetails();
 	const { objective, type, objId } = props;
+	console.log(objective, type);
 	const { objectiveName, myGoalsDetails, keyDetails, okrViewKeyResults } = objective || {
 		objectiveName: '',
 		myGoalsDetails: [],
@@ -43,6 +44,8 @@ export default function ViewFeedback(props) {
 
 	const feedbackOnTypeId = keyDetails
 		? objective.feedbackOnTypeId
+		: type === 'okr'
+		? 1
 		: type === 'okr' && objective.objectiveType && objective.objectiveType === 1
 		? 1
 		: 2;
@@ -189,7 +192,7 @@ export default function ViewFeedback(props) {
 					<div className='okr-objective'>
 						<Typography variant='h4' className={type === 'okr' ? 'active-obj' : ''}>
 							{/* This is for Dashboard Listing */}
-							{objective.assignmentTypeId && objective.assignmentTypeId !== 1
+							{objective.assignmentTypeId && !objective.teamId && objective.assignmentTypeId !== 1
 								? objectiveName
 								: objective.keyDescription}
 

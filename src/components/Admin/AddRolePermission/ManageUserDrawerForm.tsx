@@ -32,14 +32,14 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 					disabled={!checkPermission(getPermissionResult?.employeePermissions, editExistingRole)}
 				/>
 				<Typography variant='subtitle1'>
-					<em>{t('addUserLabel')}</em>
+					<em>{t('addMembersLabel')}</em>
 				</Typography>
 			</Box>
 			<Fragment>
 				<Box className='drawer-input-field drawer-user-search-field'>
 					<TextField
 						className='user-search-field'
-						placeholder={'Search User'}
+						placeholder={t('searchMember')}
 						fullWidth
 						onChange={searchUser}
 						value={searchEmployeeText}
@@ -53,9 +53,15 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 					/>
 				</Box>
 				{assignedUser.length > 0 ? (
-					<Box className='users-listing users-listing-three-col'>
+					<Box
+						className={
+							props.view !== 'editOrganisation' && props.view !== 'editTeam'
+								? 'users-listing users-listing-three-col'
+								: 'users-listing'
+						}
+					>
 						<Box className='userCount'>
-							<Typography variant='subtitle2'>{`(${assignedUser.length} ${t('users')})`}</Typography>
+							<Typography variant='subtitle2'>{`(${assignedUser.length} ${t('membersLabel')})`}</Typography>
 						</Box>
 
 						<Fragment>
@@ -80,14 +86,18 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 											</span>
 										</Typography>
 									</ListItem>
-									<ListItem className='user-col3'>
-										<Typography variant='subtitle2' className={'sortTitle'}>
-											<span className={`sortable-label `}>
-												<span className='txt-wrap'>{t('roleLabel')}</span>
-											</span>
-										</Typography>
-									</ListItem>
-									<ListItem className='user-col4'></ListItem>
+									{props.view !== 'editOrganisation' && props.view !== 'editTeam' && (
+										<>
+											<ListItem className='user-col3'>
+												<Typography variant='subtitle2' className={'sortTitle'}>
+													<span className={`sortable-label `}>
+														<span className='txt-wrap'>{t('roleLabel')}</span>
+													</span>
+												</Typography>
+											</ListItem>
+											<ListItem className='user-col4'></ListItem>
+										</>
+									)}
 								</List>
 							</Box>
 							<Box className='users-list-content'>
@@ -125,42 +135,55 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 														) : (
 															<Typography variant='h4'>{item?.emailId}</Typography>
 														)}
-													</ListItem>
-													<ListItem className='user-col3'>
-														<Box className='chip-group'>
-															<Chip
-																className={item.isIndividualPermission ? 'chip chip-star' : 'chip'}
-																label={
-																	<>
-																		{roleData?.roleName}{' '}
-																		{item.isIndividualPermission && (
-																			<sup>
-																				<StarIcon />
-																			</sup>
-																		)}
-																	</>
-																}
-																component='h2'
-															/>
-														</Box>
-													</ListItem>
-													<ListItem className='user-col4'>
-														{checkPermission(getPermissionResult?.employeePermissions, editExistingRole) ? (
-															<Tooltip
-																arrow
-																title={roleData.roleId === USER_ROLE_ID ? t('disabledRemovePermission') : ''}
-															>
+														{props.view === 'editTeam' &&
+															checkPermission(getPermissionResult?.employeePermissions, editExistingRole) && (
 																<OKRButton
 																	handleClick={(e) => handleDeleteUser(e, index)}
 																	icon={<CrossIcon />}
-																	disabled={roleData.roleId === USER_ROLE_ID}
+																	disabled={roleData?.roleId === USER_ROLE_ID}
 																	className={'btn-cross'}
 																/>
-															</Tooltip>
-														) : (
-															<></>
-														)}
+															)}
 													</ListItem>
+													{props.view !== 'editOrganisation' && props.view !== 'editTeam' && (
+														<>
+															<ListItem className='user-col3'>
+																<Box className='chip-group'>
+																	<Chip
+																		className={item.isIndividualPermission ? 'chip chip-star' : 'chip'}
+																		label={
+																			<>
+																				{roleData?.roleName}{' '}
+																				{item.isIndividualPermission && (
+																					<sup>
+																						<StarIcon />
+																					</sup>
+																				)}
+																			</>
+																		}
+																		component='h2'
+																	/>
+																</Box>
+															</ListItem>
+															<ListItem className='user-col4'>
+																{checkPermission(getPermissionResult?.employeePermissions, editExistingRole) ? (
+																	<Tooltip
+																		arrow
+																		title={roleData?.roleId === USER_ROLE_ID ? t('disabledRemovePermission') : ''}
+																	>
+																		<OKRButton
+																			handleClick={(e) => handleDeleteUser(e, index)}
+																			icon={<CrossIcon />}
+																			disabled={roleData?.roleId === USER_ROLE_ID}
+																			className={'btn-cross'}
+																		/>
+																	</Tooltip>
+																) : (
+																	<></>
+																)}
+															</ListItem>
+														</>
+													)}
 												</List>
 											</Box>
 										)}

@@ -63,9 +63,9 @@ export const azureSignInAction = (data) => {
 	};
 };
 
-export const orgCurrentCycleAction = (data) => {
+export const orgCurrentCycleAction = () => {
 	return () => {
-		return orgCurrentCycleAPI(data);
+		return orgCurrentCycleAPI();
 	};
 };
 

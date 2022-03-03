@@ -1,10 +1,11 @@
 import React from 'react';
-import { Typography, Card, CardContent, CardHeader, IconButton, Avatar, CardActions } from '@material-ui/core';
+import { Typography, Card, CardContent, CardHeader, IconButton, Avatar, CardActions, Box } from '@material-ui/core';
 import { KebabIcon, DeleteIcon, OrganizationIcon } from '../../../config/svg/CommonSvg';
 import { getUserName } from '../../../config/utils';
 import { useTranslation } from 'react-i18next';
 import { checkPermission } from '../../../config/rolePermission';
 import { deleteTeams, teamsPermissionModule } from '../AdminConstant';
+import { Fragment } from 'react';
 
 const OrganizationChart = (props) => {
 	const { nodeData, handleToggle, handleDeleteOrganization, getPermissionResult } = props;
@@ -27,46 +28,59 @@ const OrganizationChart = (props) => {
 					{nodeData.parentId === 0 ? (
 						<CardHeader
 							avatar={
-								nodeData.orgLogo ? (
-									<Avatar alt={nodeData.organisationName} className='' src={nodeData.orgLogo} />
+								nodeData.logoImagePath ? (
+									<Avatar alt={nodeData.teamName} className='' src={nodeData.logoImagePath} />
 								) : (
-									<div className='no-org-image'>
-										<OrganizationIcon />
-									</div>
+									<Avatar alt={nodeData.teamName} className=''>
+										{getUserName({
+											firstName: '',
+											lastName: '',
+											fullName: nodeData.teamName || '',
+										})}
+									</Avatar>
+									// <div className='no-org-image'>
+									// 	<OrganizationIcon />
+									// </div>
 								)
 							}
 							title={
 								<Typography variant='h3' align='center'>
-									{nodeData.organisationName}
+									{nodeData.teamName}
 								</Typography>
 							}
 						/>
 					) : (
-						<CardHeader title={<Typography variant='h3'>{nodeData.organisationName}</Typography>} />
+						<CardHeader title={<Typography variant='h3'>{nodeData.teamName}</Typography>} />
 					)}
 					<CardContent>
-						{nodeData.headImage ? (
+						{nodeData.teamHeadImage ? (
 							<div className='map-user-avatar'>
-								<img alt={nodeData.organisationHead} src={nodeData.headImage ? nodeData.headImage : null} />
+								<img alt={nodeData.teamHeadName} src={nodeData.teamHeadImage ? nodeData.teamHeadImage : null} />
 							</div>
 						) : (
 							<div className='map-user-avatar'>
-								<Typography>{getUserName({ fullName: nodeData.organisationHead })}</Typography>
+								<Typography>{getUserName({ fullName: nodeData.teamHeadName })}</Typography>
 							</div>
 						)}
 						<Typography variant='h4'>
-							{nodeData.organisationHead ? nodeData.organisationHead : t('OrgLeader')}
+							{nodeData?.teamHeadName?.trim() !== '' ? nodeData.teamHeadName : t('OrgLeader')}
 						</Typography>
 						<Typography variant='body2'>{'Leader'}</Typography>
 						<Typography className='org-people-count'>{nodeData.employeeCount}</Typography>
 					</CardContent>
 					<CardActions>
-						{checkPermission(getPermissionResult.employeePermissions, deleteTeams) ? (
-							<div className='map-delete-icon' onClick={(e) => handleDeleteOrganization(e, nodeData)}>
-								<DeleteIcon />
-							</div>
+						{nodeData.parentId !== 0 ? (
+							<Fragment>
+								{checkPermission(getPermissionResult.employeePermissions, deleteTeams) ? (
+									<div className='map-delete-icon' onClick={(e) => handleDeleteOrganization(e, nodeData)}>
+										<DeleteIcon />
+									</div>
+								) : (
+									<></>
+								)}
+							</Fragment>
 						) : (
-							<></>
+							<Box style={{ height: 38 }} className='map-delete-icon'></Box>
 						)}
 					</CardActions>
 				</Card>

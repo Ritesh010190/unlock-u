@@ -10,6 +10,14 @@ import {
 	uploadLogoAPI,
 	getAllUsersAPI,
 	updateChildAPI,
+	getParentTeamsAPI,
+	getCycleMasterDataAPI,
+	getParentOrganizationAPI,
+	updateParentOrganizationAPI,
+	addTeamAPI,
+	updateTeamAPI,
+	deleteTeamAPI,
+	assignedEmployeeTeamAPI,
 } from '../services/OrgService';
 
 export const fetchOrgPending = () => ({
@@ -129,6 +137,12 @@ export const getAllUsers = (data) => {
 	};
 };
 
+export const getParentTeam = (data) => {
+	return () => {
+		return getParentTeamsAPI(data);
+	};
+};
+
 export const getAllUsersList = (data) => {
 	return () => {
 		return getAllUsersAPI(data);
@@ -176,3 +190,105 @@ export const getAllOrganisations = (data) => {
 export const updatedOrganizationList = () => ({
 	type: actionTypes.UPDATE_ORG_LIST,
 });
+
+/** Get cycle details */
+
+const getCycleDetailsPending = () => ({
+	type: actionTypes.FETCH_CYCLES_PENDING,
+});
+
+const getCycleDetailsCompleted = (payload) => ({
+	type: actionTypes.FETCH_CYCLES_SUCCESS,
+	payload,
+});
+
+const getCycleDetailsFailed = (error) => ({
+	type: actionTypes.FETCH_CYCLES_FAILED,
+	error,
+});
+
+export const getCyclesData = (data) => {
+	return (dispatch) => {
+		dispatch(getCycleDetailsPending());
+		return getCycleMasterDataAPI(data)
+			.then((response) => {
+				dispatch(getCycleDetailsCompleted(response.data));
+			})
+			.catch((error) => {
+				dispatch(getCycleDetailsFailed(error));
+			});
+	};
+};
+
+/** Get parent organisation */
+
+const getParentOrgPending = () => ({
+	type: actionTypes.GET_PARENT_ORGANISATION_PENDING,
+});
+
+const getParentOrgCompleted = (payload) => ({
+	type: actionTypes.GET_PARENT_ORGANISATION_SUCCESS,
+	payload,
+});
+
+const getParentOrgFailed = (error) => ({
+	type: actionTypes.GET_PARENT_ORGANISATION_FAILED,
+	error,
+});
+
+const resetParentOrg = () => ({
+	type: actionTypes.RESET_ORGANISATION,
+});
+
+export const getParentOrganization = (data) => {
+	return (dispatch) => {
+		dispatch(getParentOrgPending());
+		return getParentOrganizationAPI(data)
+			.then((response) => {
+				dispatch(getParentOrgCompleted(response.data));
+			})
+			.catch((error) => {
+				dispatch(getParentOrgFailed(error));
+			});
+	};
+};
+
+export const resetParentOrganisation = () => {
+	return (dispatch) => {
+		dispatch(resetParentOrg());
+	};
+};
+
+/** Save Parent organisation */
+export const updateParentOrganisation = (data) => {
+	return () => {
+		return updateParentOrganizationAPI(data);
+	};
+};
+
+export const addTeam = (data) => {
+	return () => {
+		return addTeamAPI(data);
+	};
+};
+
+export const updateTeam = (data) => {
+	return () => {
+		return updateTeamAPI(data);
+	};
+};
+
+/** Delete organisation */
+export const deleteTeam = (data) => {
+	return () => {
+		return deleteTeamAPI(data);
+	};
+};
+
+/**Get assigned users */
+
+export const assignedEmployeeTeam = (data) => {
+	return () => {
+		return assignedEmployeeTeamAPI(data);
+	};
+};

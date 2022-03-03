@@ -419,7 +419,7 @@ export default function CreateOrganization(props) {
 											/>
 											<FormControl className='rbt-input-single-icon' variant='outlined' style={{ width: '100%' }}>
 												<InputLabel shrink htmlFor='obj-cycle'>
-													{t('leaderLable')}
+													{t('leaderLabelText')}
 												</InputLabel>
 												<GlobalSearch
 													onSelectedUser={onSelectedUser}

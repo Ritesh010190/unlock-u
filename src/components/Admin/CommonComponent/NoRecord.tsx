@@ -6,10 +6,15 @@ import NouserImg from '../../../images/search-no-colleagues.svg';
 
 export const NoRecord: React.FC<any> = (props) => {
 	const { t } = useTranslation();
+	const { noRecordMessage } = props;
 
 	return (
 		<Box className='user-no-record'>
-			<Typography variant='h4'>{t('SearchText1')}</Typography>
+			{noRecordMessage ? (
+				<Typography variant='h4'>{noRecordMessage}</Typography>
+			) : (
+				<Typography variant='h4'>{t('SearchText1')}</Typography>
+			)}
 			<Typography variant='h6'>{t('SearchText2')}</Typography>
 			<AnimatedIcon className='' width='360' type='image/svg+xml' alt='No user' imagePath={NouserImg} />
 		</Box>

@@ -6,4 +6,4 @@ export const ssoLoginAPI = (data) => postRequest(`${SSO_LOGIN}`, data);
 export const logoutAPI = (data) => postRequest(`${LOGOUT}`, data);
 export const azureSignInAPI = (data) => postRequest(`${AZURE_SIGN_IN}`, data);
 export const tenantAPI = (data) => postRequest(`${TENANT_DATA}`, data);
-export const orgCurrentCycleAPI = (data) => getRequest(`${ORG_CURRENT_CYCLE}?${data}`, data);
+export const orgCurrentCycleAPI = (data) => getRequest(`${ORG_CURRENT_CYCLE}`, data);

@@ -9,17 +9,25 @@ import {
 	getLeastRiskOkrReport,
 	getLeastRiskKrReport,
 	getTeamPerformance,
+	getTeamProgressDetails,
+	getLeadingTeamsDetails,
+	getOrgReportsDetails,
+	getOkrProgressDetails,
 } from '../../action/report';
 import Reports from '../../components/Reports';
 import { updatePage, updateRoute, showLoader, updatePrevRoute } from '../../action/common';
 import { resetAlignment } from '../../action/alignment';
 import { resetFeedback, requestOneToOneFeedback } from '../../action/feedback';
-import { resetOkr } from '../../action/myGoal';
+import { resetOkr, getOkrMasterData } from '../../action/myGoal';
 
 const mapStateToProps = (state) => {
 	return {
 		feedbackOneOnOneStatus: state.feedbackReducer.feedback1To1Status,
 		currentRoute: state.commonReducer.currentRoute,
+		okrNatures: state.okrReducer.okrMasterData,
+		leadingTeams: state.reportsReducer.leadingTeam,
+		orgReport: state.reportsReducer.orgReport,
+		orgReportStatus: state.reportsReducer.orgReportStatus,
 	};
 };
 
@@ -32,7 +40,7 @@ const mapDispatchToProps = (dispatch) =>
 			getWeeklyKrGrowthReport,
 			getLeastRiskOkrReport,
 			getLeastRiskKrReport,
-			resetOkr,
+			// resetOkr,
 			resetAlignment,
 			resetFeedback,
 			updatePage,
@@ -41,6 +49,11 @@ const mapDispatchToProps = (dispatch) =>
 			showLoader,
 			updatePrevRoute,
 			getTeamPerformance,
+			getTeamProgressDetails,
+			getOkrMasterData,
+			getLeadingTeamsDetails,
+			getOrgReportsDetails,
+			getOkrProgressDetails,
 		},
 		dispatch
 	);

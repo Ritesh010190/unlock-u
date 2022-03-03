@@ -7,6 +7,7 @@ import {
 	getOrganizationObjectiveApi,
 	getGuidedTourDataApi,
 	getGuidedTourActivityDataApi,
+	isFederationUserApi,
 } from '../services/CommonService';
 import { setLocalStorageItem } from '../services/StorageService';
 
@@ -184,5 +185,33 @@ export const changeCycleId = (data) => {
 	return {
 		type: actionTypes.CHANGE_CYCLE,
 		data,
+	};
+};
+
+const isFederationUserPending = () => ({
+	type: actionTypes.IS_FEDERATION_USER_PENDING,
+});
+const isFederationUserCompleted = (payload) => ({
+	type: actionTypes.IS_FEDERATION_USER_SUCCESS,
+	payload,
+});
+const isFederationUserFailed = (error) => ({
+	type: actionTypes.IS_FEDERATION_USER_FAILED,
+	error,
+});
+export const isFederationUser = (emailId) => {
+	return (dispatch) => {
+		dispatch(isFederationUserPending());
+		return isFederationUserApi(emailId)
+			.then((response) => {
+				if (response.status === 200) {
+					dispatch(isFederationUserCompleted(response.data));
+				} else {
+					dispatch(isFederationUserFailed('error'));
+				}
+			})
+			.catch((error) => {
+				dispatch(isFederationUserFailed(error));
+			});
 	};
 };

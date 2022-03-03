@@ -8,8 +8,6 @@ import '../../styles/profile.scss';
 import LinearLoader from '../Common/Loader';
 import AlertDialog from '../Common/Dialog';
 import { ImageEditor } from './ImageEditor';
-import { getLocalStorageItem } from '../../services/StorageService';
-import { AZURE_Created_domains } from '../../config/constant';
 
 export default function Profile(props) {
 	const { open, setProfileOpen, userData } = props;
@@ -20,7 +18,7 @@ export default function Profile(props) {
 	const [modalProps, setModalProps] = useState({ open: false, type: '', message: '', module: '' });
 	const [isImageEditor, setIsImageEditor] = useState(false);
 	const { t } = useTranslation();
-	const [isChangePwdVisible, setChangePwdVisible] = useState(false);
+	const [changePasswordVisible, setChangePasswordVisible] = useState(false);
 
 	const handleCloseModal = (e, type) => {
 		e.preventDefault();
@@ -62,15 +60,8 @@ export default function Profile(props) {
 	};
 
 	const isChangePasswordEnable = () => {
-		const userDetailsString = getLocalStorageItem('userDetail');
-		if (userDetailsString) {
-			var userDetail = JSON.parse(userDetailsString);
-			var domain = userDetail.emailId.substring(userDetail.emailId.lastIndexOf('@') + 1);
-			AZURE_Created_domains.filter((string) => {
-				if (string.toLowerCase().includes(domain)) {
-					setChangePwdVisible(true);
-				}
-			});
+		if (props.isFederationUserSuccess) {
+			setChangePasswordVisible(!props.isFederationUserResult);
 		}
 	};
 
@@ -113,7 +104,7 @@ export default function Profile(props) {
 									centered
 								>
 									<Tab key={'UpdateProfile'} label={t('updateProfile')} />
-									<Tab key={'ChangePassword'} label={t('changePassword')} />
+									{changePasswordVisible ? <Tab key={'ChangePassword'} label={t('changePassword')} /> : <></>}
 								</Tabs>
 							</div>
 							<div className='okr-drawer-content' id='custom-scroll'>

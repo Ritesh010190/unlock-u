@@ -86,7 +86,7 @@ export default function OrganizationList(props) {
 		if (type === 1 && !modalProps.isCancel) {
 			try {
 				const { organisation } = modalProps;
-				const data = `organisationId=${organisation.organisationId}`;
+				const data = `teamId=${organisation.teamId}`;
 
 				setModalProps({ open: false, message: '' });
 				const response = await props.deleteOrganization(data);

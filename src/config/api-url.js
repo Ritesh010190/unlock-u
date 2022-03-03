@@ -10,6 +10,9 @@ import {
 	AdminRoles,
 	OkrUserManagement,
 	OkrAuth,
+	OkrTeamManagement,
+	TeamManagement,
+	OkrReports,
 } from './url';
 
 export const NOTIFICATION = `${NOTIFICATION_BASE_URL}/Notifications`;
@@ -19,9 +22,10 @@ export const READ_ALERTS = `${NOTIFICATION_BASE_URL}/ReadAlerts`;
 
 /** ------UserManagement------- */
 export const AZURE_SIGN_IN = `${UserManagement}/User/UserByToken`;
-export const ORG_CURRENT_CYCLE = `${UserManagement}/Organisation/GetCurrentCycle`;
+export const ORG_CURRENT_CYCLE = `${TeamManagement}/cycles/currentcycle`;
 export const SIGN_IN = `${UserManagement}/User/Login`;
 export const LOGOUT = `${UserManagement}/User/LogOut`;
+export const IS_FEDERATION_USER = `${UserManagement}/User/IsFederationUser`;
 export const SSO_LOGIN = `${UserManagement}/PassportSso/SsoAuthentication`;
 export const FORGOT_PASSWORD = `${UserManagement}/User/SendResetPasswordMail`;
 export const RESET_PASSWORD = `${UserManagement}/User/ResetPassword`;
@@ -58,7 +62,7 @@ export const DELETE_PROFILE_PIC = `${UserManagement}/User/DeleteImage`;
 export const UPDATE_PROFILE_PASSWORD = `${UserManagement}/User/ChangePassword`;
 
 export const LICENSE_DETAILS = `${OkrUserManagement}/users/licence`;
-export const LIST_ORG = `${UserManagement}/Organisation/GetAllActiveOrganisations`;
+export const LIST_ORG = `${TeamManagement}/organization`;
 export const ADD_ORG = `${UserManagement}/Organisation/AddOrganisation`;
 export const ADD_PARENT = `${UserManagement}/Organisation/AddParentToParent`;
 export const GET_ORGANIZATION = `${UserManagement}/Organisation/GetOrganisationById`;
@@ -67,7 +71,7 @@ export const ADD_CHILD = `${UserManagement}/Organisation/AddChildOrganisation`;
 export const EDIT_CHILD = `${UserManagement}/Organisation/EditChildOrganisation`;
 
 export const DELETE_ORGANIZATION = `${UserManagement}/Organisation/DeleteOrganisation`;
-export const UPLOAD_LOGO = `${UserManagement}/Organisation/UploadLogo`;
+export const UPLOAD_LOGO = `${TeamManagement}/teams/UploadLogo`;
 export const OKR_MASTER_DATA = `${UserManagement}/Master/OkrMasterData`;
 
 /** ------OkrManagement------- */
@@ -129,6 +133,8 @@ export const WEEKLY_KR_GROWTH_REPORT = `${OkrManagement}/Report/KrUpdateGrowthCy
 export const LEAST_RISK_OKR_REPORT = `${OkrManagement}/Report/MostLeastOkrRisk`;
 export const LEAST_RISK_KR_REPORT = `${OkrManagement}/Report/MostLeastOkrKeyResultRisk`;
 export const GET_TEAMS_PERFORMANCE = `${OkrManagement}/Report/TeamPerformance`;
+export const GET_TEAMS_PROGRESS = `${OkrManagement}/Report/TeamPerformance`;
+export const GET_LEADING_TEAMS = `${TeamManagement}/teams/LeadingTeam`;
 
 /** Global Search */
 export const GLOBAL_SEARCH = `${UserManagement}/User/Search`;
@@ -145,10 +151,9 @@ export const COMMENT_FEEDBACK = `${FEEDBACK_BASE_URL}/Feedback/Comment`;
 export const REDIRECT_FEEDBACK = `${FEEDBACK_BASE_URL}/Feedback/MyGoalFeedbackResponse`;
 
 /** common */
-export const CYCLE_DETAILS = `${UserManagement}/Organisation/GetOrganisationCycleDetails`;
+export const CYCLE_DETAILS = `${TeamManagement}/cycles/TeamCycleDetails`;
 export const IMPORT_CYCLE_DETAILS = `${UserManagement}/Organisation/GetImportOkrCycle`;
 export const GET_ORGANIZATION_OBJECTIVE = `${UserManagement}/Organisation/GetObjectives`;
-export const GET_USER_TEAMS = `${UserManagement}/Organisation/TeamDetails`;
 export const GET_OWNER_TEAMS = `${OkrManagement}/Dashboard/TeamDetailsById`;
 
 /** Personal Feedback */
@@ -198,3 +203,18 @@ export const ASSIGN_USER_TO_ROLE = `${AdminRoles}/employeeRole/assignRole`;
 export const GET_EMPLOYEE_PERMISSION = `${AdminRoles}/employeePermissions`;
 export const SAVE_EMPLOYEE_PERMISSIONS = `${AdminRoles}/employeePermissions`;
 export const GET_ROLE_PERMISSION = `${AdminRoles}/roles/permissions`;
+
+//Add team
+export const GET_PARENT_TEAM = `${OkrTeamManagement}/teams`;
+export const ADD_TEAM = `${OkrTeamManagement}/teams`;
+export const ASSIGNED_EMPLOYEE_TEAM = `${OkrTeamManagement}/Employeeteam`;
+
+// Cycle data
+export const GET_CYCLE_DATA = `${TeamManagement}/cycles`;
+export const GET_PARENT_ORGANSATION = `${TeamManagement}/organization/parent`;
+export const UPDATE_PARENT_ORGANSATION = `${TeamManagement}/organization`;
+export const DELETE_TEAM = `${TeamManagement}/teams`;
+export const GET_USER_TEAMS = `${TeamManagement}/teams/teamdetails`;
+
+export const ORG_REPORTS = `${OkrReports}/OrganizationReport`;
+export const MY_PROGRESS_REPORTS = `${OkrReports}/MyOkrProgressReport`;

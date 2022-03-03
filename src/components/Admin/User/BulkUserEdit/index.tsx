@@ -19,8 +19,6 @@ import { ChangeReportingTo } from './ChangeReportingTo';
 export const BulkUserEdit: React.FC<any> = (props) => {
 	const { checkedUser, rolesDataSuccess, rolesDataResult, getActiveRoles, getPermissionResult, resetListing } = props;
 	const { t } = useTranslation();
-	const [open, setOpen] = useState<boolean>(false);
-	const [anchorEl, setAnchorEl] = useState(null);
 	const [openChangeRole, setOpenChangeRole] = useState<boolean>(false);
 	const [openChangeReportingTo, setOpenChangeReportingTo] = useState<boolean>(false);
 	const [rolesOptions, setRolesOptions] = useState<any>([]);
@@ -31,16 +29,6 @@ export const BulkUserEdit: React.FC<any> = (props) => {
 
 	const [openDialog, setOpenDialog] = useState({ type: '', open: false, id: 0 });
 	const { enqueueSnackbar } = useSnackbar();
-
-	const handleClick = (event: any) => {
-		setAnchorEl(anchorEl ? null : event.currentTarget);
-		setOpen(true);
-	};
-
-	const handleClose = () => {
-		setAnchorEl(null);
-		setOpen(false);
-	};
 
 	const showApiMsgs = (msg: string, variant: any) => {
 		enqueueSnackbar(msg, {

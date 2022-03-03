@@ -214,7 +214,7 @@ export default function Login(props) {
 
 			//bind current cycle data
 			if (props.entity.organisationId) {
-				props.orgCurrentCycleAction(`organisationId=${props.entity.organisationId}`).then((response) => {
+				props.orgCurrentCycleAction().then((response) => {
 					setLocalStorageItem('currentCycle', JSON.stringify(response.data.entity));
 				});
 			}

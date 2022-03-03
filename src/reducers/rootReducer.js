@@ -13,6 +13,7 @@ import forgotPasswordReducer from '../reducers/forgotPassword';
 import resetPasswordReducer from '../reducers/resetPassword';
 import ssoLoginReducer from '../reducers/ssoLogin';
 import onboardingReducer from '../reducers/onboarding';
+import reportsReducer from '../reducers/reports';
 
 const mainReducer = combineReducers({
 	commonReducer,
@@ -29,6 +30,7 @@ const mainReducer = combineReducers({
 	alignReducer,
 	ssoLoginReducer,
 	onboardingReducer,
+	reportsReducer,
 });
 
 const rootReducer = (state, action) => {

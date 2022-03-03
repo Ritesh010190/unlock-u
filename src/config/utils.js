@@ -238,7 +238,7 @@ export const toTree = (flat, type) => {
 	const result = [];
 	flat.forEach((node) => {
 		if (node.parentId === 0) {
-			node.rootNodeId = node.organisationId;
+			node.rootNodeId = node.teamId;
 		}
 
 		if (type && type.rootNodeId === node.rootNodeId && type.parentId !== 0) {
@@ -250,7 +250,7 @@ export const toTree = (flat, type) => {
 		if (!node.parentId) return result.push(node);
 
 		// Insert node as child of parent in flat array
-		const parentIndex = flat.findIndex((el) => el.organisationId === node.parentId);
+		const parentIndex = flat.findIndex((el) => el.teamId === node.parentId);
 		if (flat[parentIndex].rootNodeId) {
 			node.rootNodeId = flat[parentIndex].rootNodeId;
 			if (type && type.rootNodeId === node.rootNodeId && type.parentId !== 0) {
@@ -380,7 +380,7 @@ export const isModulePermission = (moduleId, moduleName, permissionName) => {
 export function find(array, name) {
 	const result = array.filter(function search(a) {
 		let children;
-		if (a.organisationName.toLowerCase().includes(name.toLowerCase())) {
+		if (a.teamName.toLowerCase().includes(name.toLowerCase())) {
 			a._collapsed = false;
 			a.highlight = true;
 			return true;

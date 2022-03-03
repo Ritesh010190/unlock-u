@@ -19,6 +19,7 @@ const AddUserDrawer: React.FC<any> = (props) => {
 		onSelectEmployee,
 		customFilter,
 		handleAddUserNextClick,
+		noRecordMessage,
 	} = props;
 
 	const [loader, setLoader] = React.useState<boolean>(true);
@@ -52,7 +53,7 @@ const AddUserDrawer: React.FC<any> = (props) => {
 					</FormControl>
 					<Box className='action-btn'>
 						<Typography variant='subtitle2' className='action-btn-count'>
-							{!selectedUserList.length && employeeList.length > 0 && `(${employeeList.length} Users)`}
+							{!selectedUserList.length && employeeList.length > 0 && `(${employeeList.length} ${t('membersLabel')})`}
 						</Typography>
 						<OKRButton
 							disabled={!employeeList.length}
@@ -66,7 +67,7 @@ const AddUserDrawer: React.FC<any> = (props) => {
 					<Box className='users-listing'>
 						<Box className='userCount'>
 							<Typography variant='subtitle2'>
-								{selectedUserList.length > 0 && `(${selectedUserList.length} ${t('users')})`}
+								{selectedUserList.length > 0 && `(${selectedUserList.length} ${t('membersLabel')})`}
 							</Typography>
 						</Box>
 						<Box className='users-list-head'>
@@ -143,7 +144,7 @@ const AddUserDrawer: React.FC<any> = (props) => {
 						</Box>
 					</Box>
 				) : (
-					<NoRecord />
+					<NoRecord noRecordMessage={noRecordMessage} />
 				)}
 			</Box>
 		</React.Fragment>

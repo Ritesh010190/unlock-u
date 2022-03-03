@@ -3,9 +3,9 @@ import { MenuItem, Popper, Grow, Paper, ClickAwayListener, MenuList } from '@mat
 import { useTranslation } from 'react-i18next';
 import AlertDialog from '../../Common/Dialog';
 import { checkPermission } from '../../../config/rolePermission';
-import { createTeams, editMainOrganization, editTeams, teamsPermissionModule } from '../AdminConstant';
+import { createTeams, editMainOrganization, editTeams } from '../AdminConstant';
 export default function OrganizationMenu(props) {
-	const { open, handleClose, anchorEl, currentOrg, openDrawer, getPermissionResult } = props;
+	const { open, handleClose, anchorEl, currentOrg, openDrawer, getPermissionResult, openEditOrgDrawer } = props;
 	const { t } = useTranslation();
 	const openOrgDrawer = (type, header, item) => {
 		handleClose();
@@ -48,9 +48,7 @@ export default function OrganizationMenu(props) {
 								<MenuList autoFocusItem={open} id='menu-list-grow'>
 									{checkPermission(getPermissionResult.employeePermissions, editMainOrganization) &&
 									currentOrg.parentId === 0 ? (
-										<MenuItem onClick={() => openOrgDrawer('editOrg', 'Edit Organization', currentOrg)}>
-											{t('editLabel')}
-										</MenuItem>
+										<MenuItem onClick={(e) => openEditOrgDrawer(e, 'editOrg')}>{t('editLabel')}</MenuItem>
 									) : checkPermission(getPermissionResult.employeePermissions, editTeams) &&
 									  currentOrg.parentId !== 0 ? (
 										<MenuItem onClick={() => openOrgDrawer('editChild', 'Edit Child', currentOrg)}>
@@ -66,7 +64,7 @@ export default function OrganizationMenu(props) {
 									) : (
 										<></>
 									)}
-									<MenuItem onClick={(e) => handleAddNewUser(e)}>{t('addUsers')}</MenuItem>
+									{/* <MenuItem onClick={(e) => handleAddNewUser(e)}>{t('addUsers')}</MenuItem> */}
 								</MenuList>
 							</Paper>
 						</ClickAwayListener>
