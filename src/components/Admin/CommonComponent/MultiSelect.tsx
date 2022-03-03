@@ -1,9 +1,9 @@
 import * as React from 'react';
 import { useCallback } from 'react';
-import Select from 'react-select';
+import Select, { StylesConfig } from 'react-select';
 import _ from 'lodash';
 import { Avatar, Box, List, ListItem, Typography } from '@material-ui/core';
-import { getRandomBackgroundColor, getUserName, getRandomColor } from '../../../config/utils';
+import { getUserName } from '../../../config/utils';
 import { LeaderIcon, TeamCountIcon } from '../svg/formElementIcons';
 import { StarIcon } from '../svg/CommonSvgIcon';
 
@@ -39,48 +39,8 @@ export const MultiSelect: React.FC<any> = (props) => {
 			imagePath,
 			secondaryText,
 			count,
-			isIndividualPermission,
-			backGroundColorCode,
-			colorCode,
+			isIndividualPermission
 		} = props;
-		if (context && context.context === 'value' && labelTemplate === 'teamAvatarLabel') {
-			return (
-				<Box
-					className='search-user-result'
-					style={{
-						backgroundColor: getRandomBackgroundColor(backGroundColorCode),
-						color: getRandomColor(colorCode),
-					}}
-					id={`${'option-' + value}`}
-				>
-					<Box className='search-user-img'>
-						{imagePath ? (
-							<Avatar src={imagePath} />
-						) : (
-							<Avatar
-								style={{
-									backgroundColor: getRandomBackgroundColor(backGroundColorCode),
-									color: getRandomColor(colorCode),
-								}}
-							>
-								{getUserName({ fullName: label, firstName: '', lastName: '' })}
-							</Avatar>
-						)}
-					</Box>
-					<Box className='search-user-info'>
-						<Typography
-							variant='h4'
-							style={{
-								color: getRandomColor(colorCode),
-								backgroundColor: getRandomBackgroundColor(backGroundColorCode),
-							}}
-						>
-							{label}
-						</Typography>
-					</Box>
-				</Box>
-			);
-		}
 		switch (labelTemplate) {
 			case 'onlyLabel':
 				return (
@@ -117,12 +77,7 @@ export const MultiSelect: React.FC<any> = (props) => {
 							{imagePath ? (
 								<Avatar src={imagePath} />
 							) : (
-								<Avatar
-									style={{
-										backgroundColor: getRandomBackgroundColor(backGroundColorCode),
-										color: getRandomColor(colorCode),
-									}}
-								>
+								<Avatar>
 									{getUserName({ fullName: label, firstName: '', lastName: '' })}
 								</Avatar>
 							)}
