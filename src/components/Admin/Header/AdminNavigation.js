@@ -31,14 +31,14 @@ export default function AdminNavigation(props) {
 			>
 				<Link>{t('alignmentMaps')}</Link>
 			</MenuItem>
-			<MenuItem
+			{/* <MenuItem
 				className={currentRoute === REPORTS ? 'active' : ''}
 				onClick={(e) => {
 					props.switchUser(e, 'user', REPORTS);
 				}}
 			>
 				<Link>{t('reports')}</Link>
-			</MenuItem>
+			</MenuItem>*/}
 			{/* <MenuItem
 				className={currentRoute === INSIGHT ? 'active' : ''}
 				onClick={(e) => {

@@ -225,13 +225,15 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 			} else {
 				const { showAttributeDrawer, actionType } = dataUpdated || {};
 				if (showAttributeDrawer && actionType === 'editKR') {
-					let updateContributors = {...keyAttribute};
-					let contributors = updateContributors.contributors ? updateContributors.contributors.map((item:any) => {
-						return {
-							...item,
-							keyResult: keyAttribute?.keyDescription
-						}
-					}) : [];
+					let updateContributors = { ...keyAttribute };
+					let contributors = updateContributors.contributors
+						? updateContributors.contributors.map((item: any) => {
+								return {
+									...item,
+									keyResult: keyAttribute?.keyDescription,
+								};
+						  })
+						: [];
 					updateContributors.contributors = contributors;
 					const data = { ...updateContributors, year };
 					if (validateAddKRForm(data)) {
