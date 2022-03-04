@@ -234,6 +234,7 @@ body.admin-body-class {
 				.MuiTab-wrapper {
 					background: $whiteColor;
 					@include border-radius(28px);
+					@include box-shadow(0px 0px 10px -2px $primaryColor2Light1);
 				}
 			}
 			&.Mui-selected {
