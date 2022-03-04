@@ -53,7 +53,7 @@ export default function UserNavigation(props) {
 			>
 				<Link>{t('insights')}</Link>
 			</MenuItem> */}
-		<MenuItem
+			<MenuItem
 				id='reports'
 				className={currentRoute === REPORTS ? 'active' : ''}
 				onClick={(e) => {

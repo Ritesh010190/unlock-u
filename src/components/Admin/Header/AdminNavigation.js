@@ -31,7 +31,7 @@ export default function AdminNavigation(props) {
 			>
 				<Link>{t('alignmentMaps')}</Link>
 			</MenuItem>
-		 <MenuItem
+			<MenuItem
 				className={currentRoute === REPORTS ? 'active' : ''}
 				onClick={(e) => {
 					props.switchUser(e, 'user', REPORTS);
