@@ -1,9 +1,6 @@
-import { Box, Tooltip, Typography } from '@material-ui/core';
+import { Box, Typography } from '@material-ui/core';
 import * as React from 'react';
-import { OKRButton } from '../../Common/OKRButton';
-import RadialChart from '../Charts/RadialChart';
 import { Line } from '../Charts/splineChart';
-import { ReportsTooltipIcon } from '../svg/CommonSvgIcon';
 import { useTranslation } from 'react-i18next';
 import ReportFilter from '../Filters';
 import { getLocalStorageItem } from '../../../services/StorageService';
@@ -210,7 +207,7 @@ const MyEngagementReport: React.FC<any> = (props: any) => {
 				</Box>
 				<Box className='report-col col-two-thirds'>
 					<Typography variant='h4'>{t('fourWeekReportLabel')}</Typography>
-					<Line {...props} t={t} color1={'#6C5BFA'} color2={'#8FC3F6'} color3={'#FA989D'} />
+					<Line {...props} t={t} color1={'#6C5BFA'} color2={'#8FC3F6'} color3={'#FA989D'} dataLoaded={true} />
 				</Box>
 			</Box>
 		</>
