@@ -16,7 +16,7 @@ import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../config/utils';
 import { CrossIcon, TeamUserIcon, UserReportingToIcon } from '../Admin/svg/CommonSvgIcon';
-import { BorderCheckboxIcon, CheckedIcon, ErrorIcon } from '../Admin/svg/formElementIcons';
+import { BorderCheckboxIcon, CheckedIcon, ErrorIcon, UnCheckedIcon } from '../Admin/svg/formElementIcons';
 import { OKRButton } from '../Common/OKRButton';
 import './style/filter.scss';
 import { ReportsFilterIcon } from './svg/CommonSvgIcon';
@@ -87,6 +87,7 @@ const ReportFilter: React.FC<any> = (props: any) => {
 											<Checkbox
 												icon={<BorderCheckboxIcon />}
 												checkedIcon={<CheckedIcon />}
+												indeterminateIcon={<UnCheckedIcon />}
 												onChange={(e) => handleFilterOption(e, 'selectAllNature')}
 												checked={
 													secondFiltersOption.filter((item: any) => item.isChecked).length ===
