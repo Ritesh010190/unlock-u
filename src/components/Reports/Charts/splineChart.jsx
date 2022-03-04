@@ -22,19 +22,6 @@ export class Line extends SampleBase {
 		super(...arguments);
 	}
 
-	// componentDidMount() {
-	// 	if (this.props.reportsData && this.props.reportsData.data1) {
-	// 		let createData = this.props.reportsData.data1.map((item) => {
-	// 			return {
-	// 				...item,
-	// 				x: new Date(item.date),
-	// 				y: 10,
-	// 			};
-	// 		});
-	// 		this.setState({ data1: createData });
-	// 	}
-	// }
-
 	render() {
 		return (
 			<Box className='spline-chart'>

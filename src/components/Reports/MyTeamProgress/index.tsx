@@ -131,7 +131,7 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 					y: org.propgress,
 				};
 			});
-			let myProgressDetails = apiRes.data?.entity.myProgressDetails.map((myDetail: any) => {
+			let myProgressDetails = apiRes.data?.entity?.myProgressDetails.map((myDetail: any) => {
 				return {
 					...myDetail,
 					x: new Date(myDetail.date),
@@ -254,7 +254,7 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 		getTeamProgress();
 	};
 
-	const handleClearAllFilter = () => {};
+	const handleClearAllFilter = () => { };
 
 	return (
 		<>
@@ -303,16 +303,18 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 				</Box>
 				<Box className='report-col col-two-thirds'>
 					<Typography variant='h4'>{t('fourWeekReportLabel')}</Typography>
-					<Line
-						{...props}
-						t={t}
-						dataLoaded={dataLoaded}
-						overAllProgress={overAllProgress}
-						reportsData={reportsData}
-						color1={'#6C5BFA'}
-						color2={'#8FC3F6'}
-						color3={'#FA989D'}
-					/>
+					{dataLoaded &&
+						<Line
+							{...props}
+							t={t}
+							dataLoaded={dataLoaded}
+							overAllProgress={overAllProgress}
+							reportsData={reportsData}
+							color1={'#6C5BFA'}
+							color2={'#8FC3F6'}
+							color3={'#FA989D'}
+						/>
+					}
 					{/* } */}
 				</Box>
 			</Box>

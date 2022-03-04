@@ -56,7 +56,7 @@ const ReportFilter: React.FC<any> = (props: any) => {
 						<Box className='filter-popover-inner'>
 							<Box className='col-head'>
 								<Box className='col'>
-									{teams && teams.length > 0 &&
+									{teams && teams.length > 0 && (
 										<Tooltip
 											title={`${t('filterTeamTooltip')}`}
 											arrow={true}
@@ -78,7 +78,7 @@ const ReportFilter: React.FC<any> = (props: any) => {
 												}
 											/>
 										</Tooltip>
-									}
+									)}
 								</Box>
 								<Box className='col'>
 									<FormControlLabel
