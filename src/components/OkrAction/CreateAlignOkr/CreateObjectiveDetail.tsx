@@ -414,6 +414,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 							index={index}
 							calloutsData={calloutsData}
 							finalSubmitted={finalSubmitted}
+							krFocus={props.krFocus}
 							{...props}
 						/>
 					))

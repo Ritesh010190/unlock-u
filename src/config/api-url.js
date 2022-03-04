@@ -12,6 +12,7 @@ import {
 	OkrAuth,
 	OkrTeamManagement,
 	TeamManagement,
+	OkrReports,
 } from './url';
 
 export const NOTIFICATION = `${NOTIFICATION_BASE_URL}/Notifications`;
@@ -132,6 +133,8 @@ export const WEEKLY_KR_GROWTH_REPORT = `${OkrManagement}/Report/KrUpdateGrowthCy
 export const LEAST_RISK_OKR_REPORT = `${OkrManagement}/Report/MostLeastOkrRisk`;
 export const LEAST_RISK_KR_REPORT = `${OkrManagement}/Report/MostLeastOkrKeyResultRisk`;
 export const GET_TEAMS_PERFORMANCE = `${OkrManagement}/Report/TeamPerformance`;
+export const GET_TEAMS_PROGRESS = `${OkrManagement}/Report/TeamPerformance`;
+export const GET_LEADING_TEAMS = `${TeamManagement}/teams/LeadingTeam`;
 
 /** Global Search */
 export const GLOBAL_SEARCH = `${UserManagement}/User/Search`;
@@ -212,3 +215,6 @@ export const GET_PARENT_ORGANSATION = `${TeamManagement}/organization/parent`;
 export const UPDATE_PARENT_ORGANSATION = `${TeamManagement}/organization`;
 export const DELETE_TEAM = `${TeamManagement}/teams`;
 export const GET_USER_TEAMS = `${TeamManagement}/teams/teamdetails`;
+
+export const ORG_REPORTS = `${OkrReports}/OrganizationReport`;
+export const MY_PROGRESS_REPORTS = `${OkrReports}/MyOkrProgressReport`;

@@ -154,6 +154,11 @@ export const Goals: React.FC<any> = (props) => {
 		}
 		fetchDashboardProgress();
 
+		if (userDetail.employeeId && cycleId && selectedYear) {
+			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
+			props.getDashboardProgress(data);
+		}
+
 		return () => {
 			setShowAddGoal(false);
 			clearAllFilter();
@@ -316,7 +321,7 @@ export const Goals: React.FC<any> = (props) => {
 			: JSON.parse(getLocalStorageItem('recentContributorData') || '{}');
 		if ((recentContibutorSuccess === true || getLocalStorageItem('recentCalled') === 'true') && recentData) {
 			let recentContributorList: any = {};
-			recentData.forEach((element: any) => {
+			recentData?.forEach((element: any) => {
 				recentContributorList[element.goalKeyId] = element;
 			});
 			let goalData = goalListUpdated !== null ? goalListUpdated : myGoalList;

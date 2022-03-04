@@ -26,7 +26,7 @@ export const DatePickerField: React.FC<any> = (props) => {
 					autoOk
 					disabled={disabled}
 					fullWidth
-					minDate={moment().subtract(3, 'years')}
+					// minDate={moment().subtract(3, 'years')}
 					variant='inline'
 					format={'MMM , yyyy'}
 					id={'startFromDatePicker'}

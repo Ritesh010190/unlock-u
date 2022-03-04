@@ -31,9 +31,16 @@ const OrganizationChart = (props) => {
 								nodeData.logoImagePath ? (
 									<Avatar alt={nodeData.teamName} className='' src={nodeData.logoImagePath} />
 								) : (
-									<div className='no-org-image'>
-										<OrganizationIcon />
-									</div>
+									<Avatar alt={nodeData.teamName} className=''>
+										{getUserName({
+											firstName: '',
+											lastName: '',
+											fullName: nodeData.teamName || '',
+										})}
+									</Avatar>
+									// <div className='no-org-image'>
+									// 	<OrganizationIcon />
+									// </div>
 								)
 							}
 							title={

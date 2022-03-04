@@ -1,0 +1,63 @@
+import * as actionTypes from '../action/actionTypes';
+
+const INITIAL_STATE = {
+	teamProgress: [],
+	leadingTeam: [],
+	orgReport: null,
+	orgReportError: [],
+};
+
+export default function reportsReducer(state = INITIAL_STATE, action) {
+	switch (action.type) {
+		case actionTypes.FETCH_TEAM_PROGRESS_PENDING:
+			return {
+				...state,
+				teamProgress: [],
+			};
+		case actionTypes.FETCH_TEAM_PROGRESS_SUCCESS:
+			return {
+				...state,
+				teamProgress: action.payload,
+			};
+		case actionTypes.FETCH_TEAM_PROGRESS_FAILED:
+			return {
+				...state,
+				teamProgress: action.error,
+			};
+		case actionTypes.FETCH_LEADING_TEAM_PENDING:
+			return {
+				...state,
+				leadingTeam: [],
+			};
+		case actionTypes.FETCH_LEADING_TEAM_SUCCESS:
+			return {
+				...state,
+				leadingTeam: action.payload.entityList,
+			};
+		case actionTypes.FETCH_LEADING_TEAM_FAILED:
+			return {
+				...state,
+				leadingTeam: action.error,
+			};
+		case actionTypes.FETCH_ORG_REPORTS_PENDING:
+			return {
+				...state,
+				orgReport: null,
+				orgReportStatus: 'pending',
+			};
+		case actionTypes.FETCH_ORG_REPORTS_SUCCESS:
+			return {
+				...state,
+				orgReport: action.payload,
+				orgReportStatus: 'success',
+			};
+		case actionTypes.FETCH_ORG_REPORTS_FAILED:
+			return {
+				...state,
+				orgReportError: action.error,
+				orgReportStatus: 'failed',
+			};
+		default:
+			return state;
+	}
+}

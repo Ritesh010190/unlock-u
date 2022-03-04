@@ -222,6 +222,7 @@
 				text-align: center;
 				justify-content: center;
 				cursor: pointer;
+				//padding-right: 0.3125em;
 				&:hover {
 					background: none;
 					color: $otherColor11;
@@ -261,21 +262,21 @@
 		.react-select__control {
 			.react-select__value-container {
 				.react-select__multi-value {
-					background: #c6cbef;
+					//background: #c6cbef;
 					.react-select__multi-value__label {
 						.search-user-result {
 							.MuiAvatar-root {
 								width: 34px;
 								height: 24px;
 								@include border-radius(12px);
-								background: #c6cbef;
-								color: #2c47d6;
+								//background: #c6cbef;
+								//color: #2c47d6;
 							}
 							.search-user-info {
 								.MuiTypography-h4 {
 									text-transform: uppercase;
-									color: #2c47d6;
-									max-width:200px;
+									//color: #2c47d6;
+									max-width: 200px;
 								}
 							}
 						}
@@ -291,8 +292,8 @@
 							width: 36px;
 							height: 30px;
 							@include border-radius(168px);
-							background: #c6cbef;
-							color: #2c47d6;
+							//background: #c6cbef;
+							//color: #2c47d6;
 						}
 					}
 				}
@@ -306,8 +307,31 @@
 				.react-select__dropdown-indicator {
 					@include transform(rotate(180deg));
 				}
+				.react-select__value-container {
+					.react-select__input-container {
+						background: url(../images/search-icon-blue.svg) no-repeat 0 center;
+					}
+				}
 			}
 			.react-select__value-container {
+				.react-select__multi-value {
+					background: #c6cbef;
+					.react-select__multi-value__label {
+						.search-user-result {
+							.MuiAvatar-root {
+								background: #c6cbef;
+								color: #2c47d6;
+							}
+							.search-user-info {
+								.MuiTypography-h4 {
+									text-transform: uppercase;
+									color: #2c47d6;
+									max-width: 200px;
+								}
+							}
+						}
+					}
+				}
 				.react-select__placeholder {
 					margin-left: 26px;
 				}
@@ -328,6 +352,18 @@
 				.react-select__multi-value + .react-select__input-container {
 					background: none;
 					padding-left: 0;
+				}
+			}
+		}
+		.react-select__menu {
+			.react-select__menu-list {
+				.react-select__option {
+					.search-user-result {
+						.MuiAvatar-root {
+							background: #c6cbef;
+							color: #2c47d6;
+						}
+					}
 				}
 			}
 		}

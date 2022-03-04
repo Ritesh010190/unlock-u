@@ -5,7 +5,6 @@ import { Enums } from '../../../config/enums';
 import { MainDrawer } from '../CommonComponent/MainDrawer';
 import AddUserDrawer from './AddUserDrawer';
 import RolePermissionDrawerForm from './RolePermissionDrawerForm';
-import AlertDialog from '../../Common/Dialog';
 import _ from 'lodash';
 import { DialogComponent } from '../CommonComponent/DialogComponent';
 import { checkPermission } from '../../../config/rolePermission';
@@ -531,7 +530,7 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 			<MainDrawer
 				open={openRolePermissionDrawer}
 				transitionDuration={{ enter: 500, exit: 1000 }}
-				headerTitle={isEditRole ? t('manageRolesAndUsers') : t('addRolePermission')}
+				headerTitle={isEditRole ? t('manageRolesAndMembers') : t('addRolePermission')}
 				loader={loader}
 				children={
 					<Box className='drawer-inner-content'>

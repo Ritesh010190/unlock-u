@@ -9,7 +9,6 @@ import {
 	JobTitleIcon,
 	NameIcon,
 	ReportingToIcon,
-	RolePermissionIcon,
 	TeamsIcon,
 } from '../../svg/formElementIcons';
 import _ from 'lodash';
@@ -20,7 +19,6 @@ import { getTooltipLicense } from '../../../../config/utils';
 import { InformationMessage } from '../../CommonComponent/InformationMessage';
 import { Enums } from '../../../../config/enums';
 import { USER_ROLE_ID } from '../../../../config/users';
-import { OKRButton } from '../../../Common/OKRButton';
 
 export const CreateUserForm: React.FC<any> = (props) => {
 	const {
@@ -96,6 +94,8 @@ export const CreateUserForm: React.FC<any> = (props) => {
 							imagePath: orgData.logoImagePath,
 							secondaryText: orgData.teamHeadName,
 							count: orgData.employeeCount,
+							colorCode: orgData.colorcode,
+							backGroundColorCode: orgData.backGroundColorCode,
 						};
 					})
 				);

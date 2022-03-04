@@ -29,6 +29,7 @@ export const AddTeam: React.FC<any> = (props) => {
 		imagePath: '',
 		teamName: '',
 		parentId: 0,
+		teamLeaderEmployeeId: 0,
 		teamLeaderId: {
 			firstName: '',
 			lastName: '',
@@ -74,6 +75,7 @@ export const AddTeam: React.FC<any> = (props) => {
 			setImage(teamDetails.logoImagePath);
 			setUploadedImage(teamDetails.logoImagePath);
 			if (teamDetails.teamHeadId) {
+				teamFormDetails.teamLeaderEmployeeId = teamDetails.teamHeadId;
 				teamFormDetails.teamLeaderId = {
 					fullName: teamDetails.teamHeadName,
 					imagePath: teamDetails.teamHeadImage,
@@ -88,6 +90,8 @@ export const AddTeam: React.FC<any> = (props) => {
 						imagePath: teamDetails.parent.logoImagePath,
 						secondaryText: teamDetails.parent.teamHeadName,
 						count: teamDetails.parent.employeeCount,
+						colorCode: teamDetails.parent.colorcode,
+						backGroundColorCode: teamDetails.parent.backGroundColorCode,
 					},
 				];
 			}
@@ -248,6 +252,8 @@ export const AddTeam: React.FC<any> = (props) => {
 		return isValid;
 	};
 	const createTeam = async (event: any) => {
+		setSearchEmployeeText('');
+		setAssignedUser(assignedUsersCopy);
 		if (validateForm()) {
 			let teamImagePath = await uploadLogoHandler();
 			let createPayload: any = {};
@@ -259,8 +265,8 @@ export const AddTeam: React.FC<any> = (props) => {
 				createPayload.parentId = teamFormData.parentId[0].value;
 			}
 			createPayload.assignedUsers = [];
-			if (assignedUser && assignedUser.length > 0) {
-				createPayload.assignedUsers = assignedUser.map((user: any) => {
+			if (assignedUsersCopy && assignedUsersCopy.length > 0) {
+				createPayload.assignedUsers = assignedUsersCopy.map((user: any) => {
 					return {
 						employeeId: user.employeeId,
 						isActive: user.isRemoved ? false : true,
@@ -338,14 +344,10 @@ export const AddTeam: React.FC<any> = (props) => {
 		if (type === 'save') {
 			setFormEdited(true);
 			setAssignedUser([...assignedUser, ...selectedUserList]);
-			setAssignedUsersCopy(assignedUser);
+			setAssignedUsersCopy([...assignedUser, ...selectedUserList]);
 			setOpenUserDrawer(!openUserDrawer);
 			setUserFormEdited(true);
 			if (selectedUserList.length) {
-				// if (isEditRole) {
-				// 	showApiMsgs(t('roleApplied', { roleName: roleData.roleName }), 'success');
-				// } else {
-				// }
 				showApiMsgs(t('wellDoneMsg', { numberOfUser: selectedUserList.length }), 'success');
 			}
 		} else if (type === 'close') {
@@ -460,7 +462,7 @@ export const AddTeam: React.FC<any> = (props) => {
 	 */
 	const handleDeleteUser = (event: React.ChangeEvent<HTMLInputElement>, index: number) => {
 		const assignedUserList = [...assignedUser];
-		if (teamDetails.teamId > 0) {
+		if (teamDetails && teamDetails.teamId > 0) {
 			if (assignedUserList[index].alreadyAssigned) {
 				assignedUserList[index].isRemoved = true;
 			} else {
@@ -594,6 +596,7 @@ export const AddTeam: React.FC<any> = (props) => {
 							sortOrder={sortOrder}
 							customFilter={customFilter}
 							currentSort={currentSort}
+							noRecordMessage={t('addUserToTeamMsg')}
 						/>
 					</Box>
 				}

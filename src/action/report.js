@@ -6,8 +6,13 @@ import {
 	getLeastRiskOkrReportApi,
 	getLeastRiskKrReportApi,
 	getTeamsPerformanceApi,
+	getTeamsProgressApi,
+	getLeadingTeamsApi,
+	getOrgReportsApi,
+	getMyOkrProgressReportsApi,
 } from '../services/ReportService';
-
+import * as actionTypes from './actionTypes';
+import { showLoader } from './common';
 export const getAvgOkrReport = (data) => {
 	return () => {
 		return getAvgOkrReportApi(data);
@@ -47,5 +52,111 @@ export const getLeastRiskKrReport = (data) => {
 export const getTeamPerformance = (data) => {
 	return () => {
 		return getTeamsPerformanceApi(data);
+	};
+};
+
+/** Get Team Progress */
+
+const fetchTeamProgressPending = () => ({
+	type: actionTypes.FETCH_TEAM_PROGRESS_PENDING,
+});
+const fetchTeamProgressCompleted = (payload) => ({
+	type: actionTypes.FETCH_TEAM_PROGRESS_SUCCESS,
+	payload,
+});
+const fetchTeamProgressFailed = (error) => ({
+	type: actionTypes.FETCH_TEAM_PROGRESS_FAILED,
+	error,
+});
+
+export const getTeamProgressDetails = (data) => {
+	return (dispatch) => {
+		dispatch(showLoader(true));
+		dispatch(fetchTeamProgressPending());
+		return getTeamsProgressApi(data)
+			.then((response) => {
+				if (response.status === 200) {
+					dispatch(fetchTeamProgressCompleted(response.data));
+				} else {
+					dispatch(fetchTeamProgressFailed('error'));
+				}
+				dispatch(showLoader(false));
+			})
+			.catch((error) => {
+				dispatch(fetchTeamProgressFailed(error));
+				dispatch(showLoader(false));
+			});
+	};
+};
+
+/** Get Leading team  */
+const fetchLeadingTeamPending = () => ({
+	type: actionTypes.FETCH_LEADING_TEAM_PENDING,
+});
+const fetchLeadingTeamCompleted = (payload) => ({
+	type: actionTypes.FETCH_LEADING_TEAM_SUCCESS,
+	payload,
+});
+const fetchLeadingTeamFailed = (error) => ({
+	type: actionTypes.FETCH_LEADING_TEAM_FAILED,
+	error,
+});
+
+export const getLeadingTeamsDetails = (data) => {
+	return (dispatch) => {
+		dispatch(showLoader(true));
+		dispatch(fetchLeadingTeamPending());
+		return getLeadingTeamsApi(data)
+			.then((response) => {
+				if (response.status === 200) {
+					dispatch(fetchLeadingTeamCompleted(response.data));
+				} else {
+					dispatch(fetchLeadingTeamFailed('error'));
+				}
+				dispatch(showLoader(false));
+			})
+			.catch((error) => {
+				dispatch(fetchLeadingTeamFailed(error));
+				dispatch(showLoader(false));
+			});
+	};
+};
+
+/** Get Org Report  */
+const fetchOrgReportsPending = () => ({
+	type: actionTypes.FETCH_ORG_REPORTS_PENDING,
+});
+const fetchOrgReportsCompleted = (payload) => ({
+	type: actionTypes.FETCH_ORG_REPORTS_SUCCESS,
+	payload,
+});
+const fetchOrgReportsFailed = (error) => ({
+	type: actionTypes.FETCH_ORG_REPORTS_FAILED,
+	error,
+});
+
+export const getOrgReportsDetails = (data) => {
+	return (dispatch) => {
+		dispatch(showLoader(true));
+		dispatch(fetchOrgReportsPending());
+		return getOrgReportsApi(data)
+			.then((response) => {
+				if (response.status === 200) {
+					dispatch(fetchOrgReportsCompleted(response.data));
+				} else {
+					dispatch(fetchOrgReportsFailed('error'));
+				}
+				dispatch(showLoader(false));
+			})
+			.catch((error) => {
+				dispatch(fetchOrgReportsFailed(error));
+				dispatch(showLoader(false));
+			});
+	};
+};
+
+export const getOkrProgressDetails = (data) => {
+	return () => {
+		return getMyOkrProgressReportsApi(data);
 	};
 };

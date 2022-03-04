@@ -158,12 +158,6 @@ export default function rolesReducer(state = INITIAL_STATE, action) {
 		case actionTypes.UPDATE_ROLE_STATUS: {
 			return INITIAL_STATE;
 		}
-		case actionTypes.ASSIGN_ROLES_PENDING: {
-			return {
-				...state,
-				permissions: [],
-			};
-		}
 		case actionTypes.GET_PERMISSIONS_SUCCESS: {
 			return {
 				...state,
@@ -279,24 +273,6 @@ export default function rolesReducer(state = INITIAL_STATE, action) {
 				rolesDataSuccess: false,
 				rolesDataResult: [],
 				rolesDataError: {},
-			};
-		case actionTypes.GET_USER_PERMISSION_PENDING:
-			return {
-				...state,
-				userPermissions: [],
-				getUserPermissionsStatus: 'pending',
-			};
-		case actionTypes.GET_USER_PERMISSION_SUCCESS:
-			return {
-				...state,
-				userPermissions: action.payload.entityList,
-				getUserPermissionsStatus: 'success',
-			};
-		case actionTypes.GET_USER_PERMISSION_FAILED:
-			return {
-				...state,
-				userPermissions: [],
-				getUserPermissionsStatus: 'failed',
 			};
 		case actionTypes.GET_USER_PERMISSION_PENDING:
 			return {
