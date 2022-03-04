@@ -56,28 +56,29 @@ const ReportFilter: React.FC<any> = (props: any) => {
 						<Box className='filter-popover-inner'>
 							<Box className='col-head'>
 								<Box className='col'>
-									<Tooltip
-										title={`${t('filterTeamTooltip')}`}
-										arrow={true}
-										classes={{ popper: 'tooltip-admin-layout3' }}
-									>
-										<FormControlLabel
-											label={t('byTeamLabel')}
-											control={
-												<Checkbox
-													onChange={(e) => handleFilterOption(e, 'selectAllTeam')}
-													icon={<BorderCheckboxIcon />}
-													checkedIcon={<CheckedIcon />}
-													indeterminateIcon={<UnCheckedIcon />}
-													indeterminate={
-														teams.filter((item: any) => item.isChecked).length > 0 &&
-														teams.filter((item: any) => item.isChecked).length !== teams.length
-													}
-													checked={teams.filter((item: any) => item.isChecked).length === teams.length}
-												/>
-											}
-										/>
-									</Tooltip>
+									{teams && teams.length > 0 && (
+										<Tooltip
+											title={`${t('filterTeamTooltip')}`}
+											arrow={true}
+											classes={{ popper: 'tooltip-admin-layout3' }}
+										>
+											<FormControlLabel
+												label={t('byTeamLabel')}
+												control={
+													<Checkbox
+														onChange={(e) => handleFilterOption(e, 'selectAllTeam')}
+														icon={<BorderCheckboxIcon />}
+														checkedIcon={<CheckedIcon />}
+														indeterminate={
+															teams.filter((item: any) => item.isChecked).length > 0 &&
+															teams.filter((item: any) => item.isChecked).length !== teams.length
+														}
+														checked={teams.filter((item: any) => item.isChecked).length === teams.length}
+													/>
+												}
+											/>
+										</Tooltip>
+									)}
 								</Box>
 								<Box className='col'>
 									<FormControlLabel
