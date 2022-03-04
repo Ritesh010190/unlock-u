@@ -303,19 +303,16 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 				</Box>
 				<Box className='report-col col-two-thirds'>
 					<Typography variant='h4'>{t('fourWeekReportLabel')}</Typography>
-					{dataLoaded &&
-						<Line
-							{...props}
-							t={t}
-							dataLoaded={dataLoaded}
-							overAllProgress={overAllProgress}
-							reportsData={reportsData}
-							color1={'#6C5BFA'}
-							color2={'#8FC3F6'}
-							color3={'#FA989D'}
-						/>
-					}
-					{/* } */}
+					<Line
+						{...props}
+						t={t}
+						dataLoaded={dataLoaded}
+						overAllProgress={overAllProgress}
+						reportsData={reportsData}
+						color1={'#6C5BFA'}
+						color2={'#8FC3F6'}
+						color3={'#FA989D'}
+					/>
 				</Box>
 			</Box>
 		</>
