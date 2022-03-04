@@ -11,7 +11,7 @@ import _ from 'lodash';
 import moment from 'moment';
 
 const MyTeamsProgress: React.FC<any> = (props: any) => {
-	const { getOkrProgressDetails, okrNatures, getLeadingTeamsDetails, leadingTeams } = props;
+	const { getOkrProgressDetails, okrNatures, getLeadingTeamsDetails, leadingTeams, setIsReportDataAvailable } = props;
 	const { t } = useTranslation();
 	const [nature, setNature] = React.useState<any>([]);
 	const [teams, setTeams] = React.useState<any>([]);
@@ -152,6 +152,9 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 				myTeamMemberProgressDetails: myTeamMemberProgressDetails,
 			});
 			setDataLoaded(true);
+			setIsReportDataAvailable(true);
+		} else if (apiRes && apiRes.data.status === 204) {
+			setIsReportDataAvailable(false);
 		}
 	};
 
@@ -284,7 +287,6 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 				<Box className='report-col col-one-third'>
 					<Typography variant='h4'>
 						{t('overallPerformanceLabel')}
-						{/* <span>{t('overAllCurrentDate', { currentDate: '18th Feb 2022' })}</span> */}
 						<span>
 							{t('overAllCurrentDate', { currentDate: moment(overAllProgress?.progressDate).format('DD-MM-YYYY') })}
 						</span>
