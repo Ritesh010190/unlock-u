@@ -6,6 +6,7 @@ import ReportFilter from '../Filters';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { CombinationChart } from '../Charts/CombinationChart';
 import { HeaderTooltip } from '../HeaderTooltip';
+import moment from 'moment';
 
 const MyEngagementReport: React.FC<any> = (props: any) => {
 	const {
@@ -28,7 +29,7 @@ const MyEngagementReport: React.FC<any> = (props: any) => {
 	const [naturePreviousState, setNaturePreviousState] = React.useState<any>([]);
 	const [filterSelectionError, setFilterSelectionError] = React.useState<boolean>(false);
 	const currentCycleId = getLocalStorageItem('currentCycleId') || 0;
-
+	const [overAllProgress, setOverAllProgress] = React.useState<any>({});
 	const [anchorEl, setAnchorEl] = React.useState<boolean>(false);
 	const handleFilterBtnClick = () => {
 		setAnchorEl((prev) => !prev);
@@ -184,7 +185,7 @@ const MyEngagementReport: React.FC<any> = (props: any) => {
 		handleFilterBtnClick();
 	};
 
-	const handleClearAllFilter = () => {};
+	const handleClearAllFilter = () => { };
 
 	return (
 		<>
@@ -196,6 +197,7 @@ const MyEngagementReport: React.FC<any> = (props: any) => {
 				<Box className='reports-head-right'>
 					<ReportFilter
 						{...props}
+						isSencondFilters={false}
 						secondFiltersOption={nature}
 						teams={teams}
 						handleFilterOption={handleFilterOption}
@@ -212,7 +214,12 @@ const MyEngagementReport: React.FC<any> = (props: any) => {
 			</Box>
 			<Box className='reports-card col-full'>
 				<Box className='report-col col-one-third'>
-					<Typography variant='h4'>{t('overallPerformanceLabel')}</Typography>
+					<Typography variant='h4'>
+						{t('overallPerformanceLabel')}
+						<span>
+							{t('overAllCurrentDate', { currentDate: moment(new Date()).format('DD-MM-YYYY') })}
+						</span>
+					</Typography>
 					<CombinationChart {...props} t={t} color1={color1} color2={color2} color3={color3} />
 				</Box>
 				<Box className='report-col col-two-thirds'>
