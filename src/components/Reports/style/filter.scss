@@ -230,7 +230,9 @@
 					svg {
 						margin-right: 0.3125em;
 						width: 14px;
+						min-width: 14px;
 						height: 14px;
+						min-height: 14px;
 						path {
 							fill: $secondaryColor1;
 						}
@@ -241,6 +243,22 @@
 		.filter-list-nature {
 			.MuiListItem-root {
 				margin-bottom: 0.3125em;
+			}
+		}
+	}
+
+	&.filter-second-popover {
+		min-width: 380px;
+		max-width: 380px;
+		.filter-popover-inner {
+			.col {
+				width: 100%;
+				padding: 0;
+			}
+			.col-content {
+				&::after {
+					display: none;
+				}
 			}
 		}
 	}
