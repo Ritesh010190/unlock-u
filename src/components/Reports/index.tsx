@@ -17,29 +17,17 @@ const Reports = (props: any) => {
 	const handleTabChange = (event: any, newValue: Number) => {
 		setTabSelected(newValue);
 	};
-	const currentCycleId = getLocalStorageItem('currentCycleId') || 0;
-	const cycleId = getLocalStorageItem('cycleId') || 0;
-	const cycleEndDate = getLocalStorageItem('cycleEndDate');
-	const cycleStartDate = getLocalStorageItem('cycleStartDate') || null;
-	const [isCurrentCycle, setIsCurrentCycle] = useState<boolean>(false);
-
-	useEffect(() => {
-		if (cycleId !== currentCycleId) {
-			setIsCurrentCycle(false);
-		} else {
-			setIsCurrentCycle(true);
-		}
-	}, []);
-
+	const [isReportDataAvailable, setIsReportDataAvailable] = useState<boolean>(true);
+	
 	return (
 		<>
-			{isCurrentCycle ? (
+			{isReportDataAvailable ? (
 				<Fragment>
 					<Header tabSelected={tabSelected} handleTabChange={handleTabChange} {...props} />
 					<Box className='page-content-wrapper'>
 						<Box className='okr-reports-area'>
 							<ReportTabPanel value={tabSelected} index={0}>
-								<MyTeamsProgress {...props} />
+								<MyTeamsProgress {...props} setIsReportDataAvailable={setIsReportDataAvailable} />
 								<MyEngagementReport {...props} />
 							</ReportTabPanel>
 							<ReportTabPanel value={tabSelected} index={1}>

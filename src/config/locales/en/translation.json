@@ -1032,7 +1032,7 @@
 	"orgMembersLabel":"Org. Members",
 	"overallPerformanceLabel":"Overall Performance",
 	"fourWeekReportLabel":"4 Weeks Report",
-	"filterInfoMessage":"You need to select at least 1 filter option for filter, else value of this filter will be reset to Select All on closing the filter menu",
+	"filterInfoMessage":"You need to select at least 1 value in each filter field, else this field will be reset to Select All on closing the filter menu",
 	"filterTeamTooltip":"Selecting teams will impact the 'My team members' progress bar and line only & Team members to compare will be fetched from the selected teams.",
 	"resetLabel":"Reset",
 	"byTeamLabel":"By Team",

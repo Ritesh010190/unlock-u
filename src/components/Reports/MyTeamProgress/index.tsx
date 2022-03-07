@@ -11,7 +11,7 @@ import _ from 'lodash';
 import moment from 'moment';
 
 const MyTeamsProgress: React.FC<any> = (props: any) => {
-	const { getOkrProgressDetails, okrNatures, getLeadingTeamsDetails, leadingTeams } = props;
+	const { getOkrProgressDetails, okrNatures, getLeadingTeamsDetails, leadingTeams, setIsReportDataAvailable } = props;
 	const { t } = useTranslation();
 	const [nature, setNature] = React.useState<any>([]);
 	const [teams, setTeams] = React.useState<any>([]);
@@ -131,7 +131,7 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 					y: org.propgress,
 				};
 			});
-			let myProgressDetails = apiRes.data?.entity.myProgressDetails.map((myDetail: any) => {
+			let myProgressDetails = apiRes.data?.entity?.myProgressDetails.map((myDetail: any) => {
 				return {
 					...myDetail,
 					x: new Date(myDetail.date),
@@ -152,6 +152,9 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 				myTeamMemberProgressDetails: myTeamMemberProgressDetails,
 			});
 			setDataLoaded(true);
+			setIsReportDataAvailable(true);
+		} else if (apiRes && apiRes.data.status === 204) {
+			setIsReportDataAvailable(false);
 		}
 	};
 
@@ -254,7 +257,7 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 		getTeamProgress();
 	};
 
-	const handleClearAllFilter = () => {};
+	const handleClearAllFilter = () => { };
 
 	return (
 		<>
@@ -284,7 +287,6 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 				<Box className='report-col col-one-third'>
 					<Typography variant='h4'>
 						{t('overallPerformanceLabel')}
-						{/* <span>{t('overAllCurrentDate', { currentDate: '18th Feb 2022' })}</span> */}
 						<span>
 							{t('overAllCurrentDate', { currentDate: moment(overAllProgress?.progressDate).format('DD-MM-YYYY') })}
 						</span>
@@ -303,7 +305,6 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 				</Box>
 				<Box className='report-col col-two-thirds'>
 					<Typography variant='h4'>{t('fourWeekReportLabel')}</Typography>
-					{/* {dataLoaded &&  */}
 					<Line
 						{...props}
 						t={t}
@@ -314,7 +315,6 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 						color2={'#8FC3F6'}
 						color3={'#FA989D'}
 					/>
-					{/* } */}
 				</Box>
 			</Box>
 		</>
