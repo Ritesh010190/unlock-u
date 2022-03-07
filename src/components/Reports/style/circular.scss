@@ -88,6 +88,12 @@
 		@include flex;
 		.MuiListItem-root {
 			width: auto;
+
+			padding-right: 6px;
+
+			&:last-child {
+				margin-right: 0;
+			}
 			.legend-cirlce {
 				width: 8px;
 				height: 8px;
@@ -98,5 +104,11 @@
 				font-size: $fontSize4;
 			}
 		}
+	}
+}
+
+.column-chart {
+	.chart-legend-default {
+		margin-top: 13px;
 	}
 }

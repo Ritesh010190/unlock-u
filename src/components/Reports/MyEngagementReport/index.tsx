@@ -8,7 +8,17 @@ import { CombinationChart } from '../Charts/CombinationChart';
 import { HeaderTooltip } from '../HeaderTooltip';
 
 const MyEngagementReport: React.FC<any> = (props: any) => {
-	const { getTeamProgressDetails, okrNatures, getLeadingTeamsDetails, leadingTeams } = props;
+	const {
+		getTeamProgressDetails,
+		okrNatures,
+		getLeadingTeamsDetails,
+		leadingTeams,
+		headTitle,
+		headTitleTooltip,
+		color1,
+		color2,
+		color3,
+	} = props;
 	const { t } = useTranslation();
 	const [nature, setNature] = React.useState<any>([]);
 	const [teams, setTeams] = React.useState<any>([]);
@@ -180,8 +190,8 @@ const MyEngagementReport: React.FC<any> = (props: any) => {
 		<>
 			<Box className='reports-head'>
 				<Box className='reports-head-left'>
-					<Typography variant='h2'>{t('myEngagementReportLabel')}</Typography>
-					<HeaderTooltip tooltipText={t('engagementProgressReportTooltipText')} />
+					<Typography variant='h2'>{headTitle}</Typography>
+					<HeaderTooltip tooltipText={headTitleTooltip} />
 				</Box>
 				<Box className='reports-head-right'>
 					<ReportFilter
@@ -203,11 +213,11 @@ const MyEngagementReport: React.FC<any> = (props: any) => {
 			<Box className='reports-card col-full'>
 				<Box className='report-col col-one-third'>
 					<Typography variant='h4'>{t('overallPerformanceLabel')}</Typography>
-					<CombinationChart />
+					<CombinationChart {...props} t={t} color1={color1} color2={color2} color3={color3} />
 				</Box>
 				<Box className='report-col col-two-thirds'>
 					<Typography variant='h4'>{t('fourWeekReportLabel')}</Typography>
-					<Line {...props} t={t} color1={'#6C5BFA'} color2={'#8FC3F6'} color3={'#FA989D'} dataLoaded={true} />
+					<Line {...props} t={t} color1={color1} color2={color2} color3={color3} dataLoaded={true} />
 				</Box>
 			</Box>
 		</>
