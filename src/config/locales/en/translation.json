@@ -1056,5 +1056,7 @@
 	"orgLabel":"Org.",
 	"overAllCurrentDate":"(As on {{currentDate}})",
 	"noReportHead":"Oops! No Report Available",
-	"noReportMsg":"There are no reports available for selected quarter in the system. Please select a different timeframe."
+	"noReportMsg":"There are no reports available for selected quarter in the system. Please select a different timeframe.",
+	"myTeamEngagementReportLabel":"My Team's Engagement",
+    "teamEngagementReportTooltip":"This report helps team leaders gauge their Teams engagement with the teams OKRs in comparison with how engaged other teams in the organisation are and improve team members RHYTHM to succeed with their Team OKRs."
 }
