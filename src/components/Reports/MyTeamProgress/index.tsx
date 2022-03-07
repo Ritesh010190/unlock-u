@@ -254,7 +254,7 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 		getTeamProgress();
 	};
 
-	const handleClearAllFilter = () => { };
+	const handleClearAllFilter = () => {};
 
 	return (
 		<>

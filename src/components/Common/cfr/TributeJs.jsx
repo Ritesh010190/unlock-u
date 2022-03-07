@@ -14,7 +14,6 @@ import { SampleBase } from './sample-base';
 import Tribute from 'tributejs';
 
 export class TributeJs extends SampleBase {
-	
 	onCreate() {
 		var tribute = new Tribute({
 			values: (text, cb) => {
@@ -50,7 +49,7 @@ export class TributeJs extends SampleBase {
 			}
 			console.log(entityList);
 		}
-	}
+	};
 
 	actionBeginEvent(args) {
 		if (args.requestType === 'EnterAction') {
