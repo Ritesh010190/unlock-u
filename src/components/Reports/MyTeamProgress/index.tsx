@@ -128,7 +128,7 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 				return {
 					...org,
 					x: new Date(org.date),
-					y: org.propgress,
+					y: org.progress,
 				};
 			});
 			let myProgressDetails = apiRes.data?.entity?.myProgressDetails.map((myDetail: any) => {
@@ -269,6 +269,7 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 					<ReportFilter
 						{...props}
 						secondFiltersOption={nature}
+						isSencondFilters={true}
 						teams={teams}
 						handleFilterOption={handleFilterOption}
 						handleClearAllFilter={handleClearAllFilter}

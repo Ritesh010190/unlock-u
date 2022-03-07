@@ -53,9 +53,9 @@ const MyEngagementReport: React.FC<any> = (props: any) => {
 		}
 	}, [anchorEl]);
 
-	React.useEffect(() => {
-		getTeamProgress();
-	}, []);
+	// React.useEffect(() => {
+	// 	getTeamProgress();
+	// }, []);
 
 	React.useEffect(() => {
 		if (leadingTeams.length) {

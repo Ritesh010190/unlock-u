@@ -70,6 +70,7 @@ const ReportFilter: React.FC<any> = (props: any) => {
 														onChange={(e) => handleFilterOption(e, 'selectAllTeam')}
 														icon={<BorderCheckboxIcon />}
 														checkedIcon={<CheckedIcon />}
+														indeterminateIcon={<UnCheckedIcon />}
 														indeterminate={
 															teams.filter((item: any) => item.isChecked).length > 0 &&
 															teams.filter((item: any) => item.isChecked).length !== teams.length
