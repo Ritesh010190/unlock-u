@@ -280,7 +280,6 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 						filterSelectionError={filterSelectionError}
 						anchorEl={anchorEl}
 						isFilterChanged={isFilterChanged}
-						isSencondFilters={true}
 					/>
 				</Box>
 			</Box>

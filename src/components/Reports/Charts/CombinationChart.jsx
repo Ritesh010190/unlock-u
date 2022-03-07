@@ -31,6 +31,11 @@ export class CombinationChart extends React.Component {
 						valueType: 'Category',
 						visible: false,
 					}}
+					tooltip={{
+						enable: true,
+						enableAnimation: false,
+						showAtMousePosition: true,
+					}}
 					primaryYAxis={{
 						title: 'ENGAGEMENT COUNT',
 						maximum: 25,
