@@ -11,6 +11,7 @@ import TeamReports from './TeamReports';
 import MyEngagementReport from './MyEngagementReport';
 import { getLocalStorageItem } from '../../services/StorageService';
 import NoReports from './NoReports';
+import TeamLoadDistribution from './TeamLoadDistribution';
 const Reports = (props: any) => {
 	const [tabSelected, setTabSelected] = useState<Number>(0);
 	const { t } = useTranslation();
@@ -28,10 +29,27 @@ const Reports = (props: any) => {
 						<Box className='okr-reports-area'>
 							<ReportTabPanel value={tabSelected} index={0}>
 								<MyTeamsProgress {...props} setIsReportDataAvailable={setIsReportDataAvailable} />
-								<MyEngagementReport {...props} />
+								<MyEngagementReport
+									{...props}
+									headTitle={t('myEngagementReportLabel')}
+									headTitleTooltip={t('engagementProgressReportTooltipText')}
+									color1={'#6C5BFA'}
+									color2={'#8FC3F6'}
+									color3={'#FA989D'}
+								/>
 							</ReportTabPanel>
 							<ReportTabPanel value={tabSelected} index={1}>
 								<TeamReports {...props} />
+								<MyEngagementReport
+									{...props}
+									headTitle={t('myTeamEngagementReportLabel')}
+									headTitleTooltip={t('teamEngagementReportTooltip')}
+									teamOkrProgress={true}
+									color1={'#8FC3F6'}
+									color2={'#45E7BA'}
+									color3={'#FA989D'}
+								/>
+								<TeamLoadDistribution {...props} />
 							</ReportTabPanel>
 							<ReportTabPanel value={tabSelected} index={2}>
 								<OrgReports {...props} />
