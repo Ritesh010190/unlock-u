@@ -128,7 +128,7 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 				return {
 					...org,
 					x: new Date(org.date),
-					y: org.propgress,
+					y: org.progress,
 				};
 			});
 			let myProgressDetails = apiRes.data?.entity?.myProgressDetails.map((myDetail: any) => {
@@ -163,7 +163,6 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 		const { checked } = e.target;
 		let natures = [...nature];
 		let allTeams = [...teams];
-		let numOfFilters = 0;
 		if (filterType === 'natureOfOkr') {
 			let updateNature = natures.map((item: any) => {
 				if (item.okrNatureId === filterId) {
@@ -257,7 +256,7 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 		getTeamProgress();
 	};
 
-	const handleClearAllFilter = () => { };
+	const handleClearAllFilter = () => {};
 
 	return (
 		<>
@@ -270,6 +269,7 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 					<ReportFilter
 						{...props}
 						secondFiltersOption={nature}
+						isSencondFilters={true}
 						teams={teams}
 						handleFilterOption={handleFilterOption}
 						handleClearAllFilter={handleClearAllFilter}
