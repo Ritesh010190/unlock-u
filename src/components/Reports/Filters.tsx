@@ -46,7 +46,7 @@ const ReportFilter: React.FC<any> = (props: any) => {
 					handleClick={(e) => handleFilterBtnClick(e)}
 				/>
 				{anchorEl && (
-					<Box className='filter-popover'>
+					<Box className={`filter-popover  ${!isSencondFilters ? 'filter-second-popover' : ''}`}>
 						<Box className='connnector-icon'></Box>
 						<Box className='action-btn action-btn-top'>
 							{isFilterChanged && (
@@ -81,7 +81,7 @@ const ReportFilter: React.FC<any> = (props: any) => {
 										</Tooltip>
 									)}
 								</Box>
-								{isSencondFilters &&
+								{isSencondFilters && (
 									<Box className='col'>
 										{secondFiltersOption && secondFiltersOption.length > 0 && (
 											<FormControlLabel
@@ -99,14 +99,14 @@ const ReportFilter: React.FC<any> = (props: any) => {
 														indeterminate={
 															secondFiltersOption.filter((item: any) => item.isChecked).length > 0 &&
 															secondFiltersOption.filter((item: any) => item.isChecked).length !==
-															secondFiltersOption.length
+																secondFiltersOption.length
 														}
 													/>
 												}
 											/>
 										)}
 									</Box>
-								}
+								)}
 							</Box>
 							<Box className='col-content'>
 								<Box className='col'>
@@ -162,7 +162,7 @@ const ReportFilter: React.FC<any> = (props: any) => {
 											))}
 									</List>
 								</Box>
-								{isSencondFilters && 
+								{isSencondFilters && (
 									<Box className='col'>
 										<List className='filter-list filter-list-nature' component='div' disablePadding>
 											{secondFiltersOption &&
@@ -184,7 +184,7 @@ const ReportFilter: React.FC<any> = (props: any) => {
 												))}
 										</List>
 									</Box>
-								}
+								)}
 							</Box>
 						</Box>
 						<Box className='action-btn'>
