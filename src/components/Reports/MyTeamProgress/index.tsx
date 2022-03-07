@@ -256,7 +256,7 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 		getTeamProgress();
 	};
 
-	const handleClearAllFilter = () => { };
+	const handleClearAllFilter = () => {};
 
 	return (
 		<>
@@ -280,6 +280,7 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 						filterSelectionError={filterSelectionError}
 						anchorEl={anchorEl}
 						isFilterChanged={isFilterChanged}
+						isSencondFilters={true}
 					/>
 				</Box>
 			</Box>
