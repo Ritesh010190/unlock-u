@@ -185,7 +185,7 @@ const MyEngagementReport: React.FC<any> = (props: any) => {
 		handleFilterBtnClick();
 	};
 
-	const handleClearAllFilter = () => { };
+	const handleClearAllFilter = () => {};
 
 	return (
 		<>
@@ -216,9 +216,7 @@ const MyEngagementReport: React.FC<any> = (props: any) => {
 				<Box className='report-col col-one-third'>
 					<Typography variant='h4'>
 						{t('overallPerformanceLabel')}
-						<span>
-							{t('overAllCurrentDate', { currentDate: moment(new Date()).format('DD-MM-YYYY') })}
-						</span>
+						<span>{t('overAllCurrentDate', { currentDate: moment(new Date()).format('DD-MM-YYYY') })}</span>
 					</Typography>
 					<CombinationChart {...props} t={t} color1={color1} color2={color2} color3={color3} />
 				</Box>

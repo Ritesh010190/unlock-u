@@ -19,7 +19,7 @@ const Reports = (props: any) => {
 		setTabSelected(newValue);
 	};
 	const [isReportDataAvailable, setIsReportDataAvailable] = useState<boolean>(true);
-	
+
 	return (
 		<>
 			{isReportDataAvailable ? (
@@ -39,7 +39,7 @@ const Reports = (props: any) => {
 								/>
 							</ReportTabPanel>
 							<ReportTabPanel value={tabSelected} index={1}>
-								<TeamReports {...props} setIsReportDataAvailable={setIsReportDataAvailable}/>
+								<TeamReports {...props} setIsReportDataAvailable={setIsReportDataAvailable} />
 								<MyEngagementReport
 									{...props}
 									headTitle={t('myTeamEngagementReportLabel')}

@@ -192,7 +192,7 @@ const TeamReports = (props: any) => {
 					y: myDetail.progress,
 				};
 			});
-			let myTeamMemberProgressDetails =  {
+			let myTeamMemberProgressDetails = {
 				...apiRes.data?.entity.teamProgressOverall,
 				x: new Date(apiRes.data?.entity.teamProgressOverall.progressDate),
 				y: apiRes.data?.entity.teamProgressOverall.teamProgress,
