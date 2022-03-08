@@ -89,6 +89,17 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 		}
 	}, [okrNatures]);
 
+	const prepareChartData = (chartData:any) => {
+		let data = chartData.map((org: any) => {
+			return {
+				...org,
+				x: new Date(org.date),
+				y: org.progress,
+			};
+		});
+		return data;
+	}
+
 	const getTeamProgress = async () => {
 		let data = {};
 		let teamList = [];
@@ -123,33 +134,11 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 			} else {
 				setCheckedTeam([]);
 			}
-
-			let myOrgs = apiRes.data?.entity.myOrgMemberProgressDetails.map((org: any) => {
-				return {
-					...org,
-					x: new Date(org.date),
-					y: org.progress,
-				};
-			});
-			let myProgressDetails = apiRes.data?.entity?.myProgressDetails.map((myDetail: any) => {
-				return {
-					...myDetail,
-					x: new Date(myDetail.date),
-					y: myDetail.progress,
-				};
-			});
-			let myTeamMemberProgressDetails = apiRes.data?.entity.myTeamMemberProgressDetails.map((teamMember: any) => {
-				return {
-					...teamMember,
-					x: new Date(teamMember.date),
-					y: teamMember.progress,
-				};
-			});
 			setReportsData({
 				...reportsData,
-				myOrgMemberProgressDetails: myOrgs,
-				myProgressDetails: myProgressDetails,
-				myTeamMemberProgressDetails: myTeamMemberProgressDetails,
+				myOrgMemberProgressDetails: prepareChartData(apiRes.data?.entity.myOrgMemberProgressDetails),
+				myProgressDetails: prepareChartData(apiRes.data?.entity?.myProgressDetails),
+				myTeamMemberProgressDetails: prepareChartData(apiRes.data?.entity?.myTeamMemberProgressDetails),
 			});
 			setDataLoaded(true);
 			setIsReportDataAvailable(true);

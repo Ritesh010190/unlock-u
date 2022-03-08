@@ -7,6 +7,7 @@ import { getLocalStorageItem } from '../../../services/StorageService';
 import { CombinationChart } from '../Charts/CombinationChart';
 import { HeaderTooltip } from '../HeaderTooltip';
 import moment from 'moment';
+import { useSnackbar } from 'notistack';
 
 const MyEngagementReport: React.FC<any> = (props: any) => {
 	const {
@@ -19,6 +20,7 @@ const MyEngagementReport: React.FC<any> = (props: any) => {
 		color1,
 		color2,
 		color3,
+		getEngagementOverallProgress,
 	} = props;
 	const { t } = useTranslation();
 	const [nature, setNature] = React.useState<any>([]);
@@ -30,7 +32,10 @@ const MyEngagementReport: React.FC<any> = (props: any) => {
 	const [filterSelectionError, setFilterSelectionError] = React.useState<boolean>(false);
 	const currentCycleId = getLocalStorageItem('currentCycleId') || 0;
 	const [overAllProgress, setOverAllProgress] = React.useState<any>({});
+	const [engagementData, setEngagementData] = React.useState<any>({});
 	const [anchorEl, setAnchorEl] = React.useState<boolean>(false);
+	const { enqueueSnackbar } = useSnackbar();
+	
 	const handleFilterBtnClick = () => {
 		setAnchorEl((prev) => !prev);
 	};
@@ -53,9 +58,9 @@ const MyEngagementReport: React.FC<any> = (props: any) => {
 		}
 	}, [anchorEl]);
 
-	// React.useEffect(() => {
-	// 	getTeamProgress();
-	// }, []);
+	React.useEffect(() => {
+		getOverAllProgress();
+	}, []);
 
 	React.useEffect(() => {
 		if (leadingTeams.length) {
@@ -83,9 +88,17 @@ const MyEngagementReport: React.FC<any> = (props: any) => {
 		}
 	}, [okrNatures]);
 
-	const getTeamProgress = () => {
-		const data = `id=${1}`;
-		getTeamProgressDetails(data);
+	const getOverAllProgress = async () => {
+		let data = {};
+		const apiRes = await getEngagementOverallProgress(data);
+		if (apiRes && apiRes.data.status === 200) {
+			setEngagementData(apiRes.data.entity);
+		} else {
+			enqueueSnackbar(t('internalServerError'), {
+				variant: 'error',
+				autoHideDuration: 2000,
+			});
+		}
 	};
 
 	const handleFilterOption = (e: any, filterType: string, filterId?: number) => {
