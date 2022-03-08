@@ -39,7 +39,7 @@ const Reports = (props: any) => {
 								/>
 							</ReportTabPanel>
 							<ReportTabPanel value={tabSelected} index={1}>
-								<TeamReports {...props} />
+								<TeamReports {...props} setIsReportDataAvailable={setIsReportDataAvailable}/>
 								<MyEngagementReport
 									{...props}
 									headTitle={t('myTeamEngagementReportLabel')}
