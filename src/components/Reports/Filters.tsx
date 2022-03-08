@@ -34,6 +34,7 @@ const ReportFilter: React.FC<any> = (props: any) => {
 		handleClose,
 		anchorEl,
 		isSencondFilters,
+		toolTipText,
 	} = props;
 	const { t } = useTranslation();
 	return (
@@ -59,7 +60,7 @@ const ReportFilter: React.FC<any> = (props: any) => {
 								<Box className='col'>
 									{teams && teams.length > 0 && (
 										<Tooltip
-											title={`${t('filterTeamTooltip')}`}
+											title={toolTipText ? toolTipText : ''}
 											arrow={true}
 											classes={{ popper: 'tooltip-admin-layout3' }}
 										>

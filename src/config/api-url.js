@@ -218,4 +218,4 @@ export const GET_USER_TEAMS = `${TeamManagement}/teams/teamdetails`;
 
 export const ORG_REPORTS = `${OkrReports}/OrganizationReport`;
 export const MY_PROGRESS_REPORTS = `${OkrReports}/MyOkrProgressReport`;
-export const OVERALL_PERFORMANCE = `${OkrReports}/MyOkrProgressReport`;
+export const OVERALL_PERFORMANCE = `${OkrReports}/EngagementReport/MyEngagementReport`;

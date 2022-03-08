@@ -257,6 +257,7 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 				<Box className='reports-head-right'>
 					<ReportFilter
 						{...props}
+						toolTipText={t('filterTeamTooltip')}
 						secondFiltersOption={nature}
 						isSencondFilters={true}
 						teams={teams}
