@@ -57,7 +57,7 @@ export class Line extends SampleBase {
 									title: 'PROGRESS',
 									labelFormat: '{value}%',
 									lineStyle: { width: 0 },
-									maximum: 50,
+									maximum: (this.props.maxValueRecord && this.props.maxValueRecord.progress) ? (this.props.maxValueRecord.progress + 10) : 100,
 									interval: 10,
 									majorTickLines: { width: 0 },
 									minorTickLines: { width: 0 },

@@ -26,6 +26,7 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 	const [dataLoaded, setDataLoaded] = React.useState<boolean>(false);
 	const [overAllProgress, setOverAllProgress] = React.useState<any>({});
 	const [reportsData, setReportsData] = React.useState<any>({});
+	const [maxValueRecord, setMaxValueRecord] = React.useState<any>({});
 
 	const cycleId = getLocalStorageItem('cycleId') || 0;
 	const cycleEndDate = getLocalStorageItem('cycleEndDate') || '';
@@ -89,7 +90,7 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 		}
 	}, [okrNatures]);
 
-	const prepareChartData = (chartData:any) => {
+	const prepareChartData = (chartData: any) => {
 		let data = chartData.map((org: any) => {
 			return {
 				...org,
@@ -134,6 +135,9 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 			} else {
 				setCheckedTeam([]);
 			}
+			let allRecords = [...apiRes.data?.entity.myOrgMemberProgressDetails, ...apiRes.data?.entity?.myProgressDetails, ...apiRes.data?.entity?.myTeamMemberProgressDetails];
+			let maxVal = _.maxBy(allRecords, 'progress');
+			setMaxValueRecord(maxVal);
 			setReportsData({
 				...reportsData,
 				myOrgMemberProgressDetails: prepareChartData(apiRes.data?.entity.myOrgMemberProgressDetails),
@@ -245,7 +249,7 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 		getTeamProgress();
 	};
 
-	const handleClearAllFilter = () => {};
+	const handleClearAllFilter = () => { };
 
 	return (
 		<>
@@ -304,6 +308,7 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 						color1={'#6C5BFA'}
 						color2={'#8FC3F6'}
 						color3={'#FA989D'}
+						maxValueRecord={maxValueRecord}
 					/>
 				</Box>
 			</Box>
