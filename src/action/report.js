@@ -182,7 +182,6 @@ export const getTeamEngagementOverallProgress = (data) => {
 	};
 };
 
-
 /** Get Org Report  */
 const fetchLeadingTeamReportsPending = () => ({
 	type: actionTypes.FETCH_LEADING_TEAM_REPORTS_PENDING,

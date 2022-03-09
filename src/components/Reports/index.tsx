@@ -25,7 +25,12 @@ const Reports = (props: any) => {
 		<>
 			{isReportDataAvailable ? (
 				<Fragment>
-					<Header tabSelected={tabSelected} setTabSelectedTeam={setTabSelectedTeam} handleTabChange={handleTabChange} {...props} />
+					<Header
+						tabSelected={tabSelected}
+						setTabSelectedTeam={setTabSelectedTeam}
+						handleTabChange={handleTabChange}
+						{...props}
+					/>
 					<Box className='page-content-wrapper'>
 						<Box className='okr-reports-area'>
 							<ReportTabPanel value={tabSelected} index={0}>
@@ -40,7 +45,11 @@ const Reports = (props: any) => {
 								/>
 							</ReportTabPanel>
 							<ReportTabPanel value={tabSelected} index={1}>
-								<TeamReports {...props} tabSelectedTeam={tabSelectedTeam} setIsReportDataAvailable={setIsReportDataAvailable} />
+								<TeamReports
+									{...props}
+									tabSelectedTeam={tabSelectedTeam}
+									setIsReportDataAvailable={setIsReportDataAvailable}
+								/>
 							</ReportTabPanel>
 							<ReportTabPanel value={tabSelected} index={2}>
 								<OrgReports {...props} />

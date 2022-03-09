@@ -5,8 +5,8 @@ const INITIAL_STATE = {
 	leadingTeam: [],
 	orgReport: null,
 	orgReportError: [],
-	leadingTeamsReport:[],
-	leadingTeamsReportStatus:'',
+	leadingTeamsReport: [],
+	leadingTeamsReportStatus: '',
 };
 
 export default function reportsReducer(state = INITIAL_STATE, action) {

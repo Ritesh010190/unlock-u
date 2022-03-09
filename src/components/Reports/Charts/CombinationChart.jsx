@@ -55,11 +55,7 @@ export class CombinationChart extends React.Component {
 					<Inject services={[ColumnSeries, Legend, Tooltip, DataLabel, LineSeries, Category]} />
 					<SeriesCollectionDirective>
 						<SeriesDirective
-							dataSource={
-								this.props.engagementDataOverall
-									? this.props.engagementDataOverall
-									: []
-							}
+							dataSource={this.props.engagementDataOverall ? this.props.engagementDataOverall : []}
 							xName='month'
 							yName='sales'
 							type='Column'

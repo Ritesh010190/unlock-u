@@ -38,7 +38,13 @@ function a11yProps(index: number) {
 }
 
 export const HeaderTabs: React.FC<any> = (props) => {
-	const { handleTabChange = {}, tabSelected = 0, setTabSelectedTeam, getLeadingTeamsReports, leadingTeamsReport } = props;
+	const {
+		handleTabChange = {},
+		tabSelected = 0,
+		setTabSelectedTeam,
+		getLeadingTeamsReports,
+		leadingTeamsReport,
+	} = props;
 	const { t } = useTranslation();
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -47,7 +53,7 @@ export const HeaderTabs: React.FC<any> = (props) => {
 	const handleClick = (event: any) => {
 		setAnchorEl(anchorEl ? null : event.currentTarget);
 		setOpen(true);
-		if(!leadingTeamsReport || leadingTeamsReport.length === 0) {
+		if (!leadingTeamsReport || leadingTeamsReport.length === 0) {
 			prepareTeamsData();
 		}
 	};
@@ -55,9 +61,8 @@ export const HeaderTabs: React.FC<any> = (props) => {
 		const currentCycleId = getLocalStorageItem('currentCycleId') || 0;
 		let data = `cycleId=${currentCycleId}`;
 		await getLeadingTeamsReports(data);
-		
-	}
-	const handleClose = (teamId : any) => {
+	};
+	const handleClose = (teamId: any) => {
 		setAnchorEl(null);
 		setOpen(false);
 		setTabSelectedTeam(teamId);
@@ -67,24 +72,26 @@ export const HeaderTabs: React.FC<any> = (props) => {
 		<>
 			<Tabs className='admin-tabs report-tabs' value={tabSelected} onChange={handleTabChange} aria-label='Report Tabs'>
 				<Tab icon={<ReportsIcon />} label={t('myReportsLabel')} value={0} {...a11yProps(0)} />
-				{
-					(loggedInUserDetail.isTeamLeader !== false) && <Tab
-					aria-haspopup='true'
-					icon={<TeamReportsIcon />}
-					label={
-						<>
-							{t('teamReportsLabel')}
-							<span onClick={handleClick}><BottomArrowIcon /></span>
-						</>
-					}
-					value={1}
-					className={open ? 'menu-open' : ''}
-					{...a11yProps(1)}
-				/>}
-				{
-					(loggedInUserDetail.roleId === 1 || loggedInUserDetail.roleId === 2) && 
+				{loggedInUserDetail.isTeamLeader !== false && (
+					<Tab
+						aria-haspopup='true'
+						icon={<TeamReportsIcon />}
+						label={
+							<>
+								{t('teamReportsLabel')}
+								<span onClick={handleClick}>
+									<BottomArrowIcon />
+								</span>
+							</>
+						}
+						value={1}
+						className={open ? 'menu-open' : ''}
+						{...a11yProps(1)}
+					/>
+				)}
+				{(loggedInUserDetail.roleId === 1 || loggedInUserDetail.roleId === 2) && (
 					<Tab icon={<OrgReportsIcon />} label={t('orgReportLabel')} value={2} {...a11yProps(2)} />
-				}
+				)}
 			</Tabs>
 			<PopperMenu
 				anchorEl={anchorEl}
@@ -96,7 +103,11 @@ export const HeaderTabs: React.FC<any> = (props) => {
 				{...props}
 				children={
 					<>
-						<ListItem onClick={() => {handleClose('All')}}>
+						<ListItem
+							onClick={() => {
+								handleClose('All');
+							}}
+						>
 							<ListItemAvatar>
 								<Avatar className='all-team'>
 									<OrgIcon />
@@ -104,9 +115,13 @@ export const HeaderTabs: React.FC<any> = (props) => {
 							</ListItemAvatar>
 							<ListItemText primary={'All Teams'} />
 						</ListItem>
-						{
-							leadingTeamsReport.map((team: any) => {
-								return <ListItem onClick={() => {handleClose(team.teamId)}}>
+						{leadingTeamsReport.map((team: any) => {
+							return (
+								<ListItem
+									onClick={() => {
+										handleClose(team.teamId);
+									}}
+								>
 									<ListItemAvatar>
 										{team.imagePath ? (
 											<Avatar src={team.imagePath} />
@@ -116,8 +131,8 @@ export const HeaderTabs: React.FC<any> = (props) => {
 									</ListItemAvatar>
 									<ListItemText primary={team.teamName} />
 								</ListItem>
-							})
-						}
+							);
+						})}
 					</>
 				}
 			></PopperMenu>

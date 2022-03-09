@@ -26,7 +26,12 @@ export const Header: React.FC<any> = (props) => {
 	return (
 		<Box className='page-subheader'>
 			<Box className='page-subheader-inner'>
-				<HeaderTabs tabSelected={props.tabSelected} handleTabChange={props.handleTabChange} setTabSelectedTeam= {setTabSelectedTeam} {...props} />
+				<HeaderTabs
+					tabSelected={props.tabSelected}
+					handleTabChange={props.handleTabChange}
+					setTabSelectedTeam={setTabSelectedTeam}
+					{...props}
+				/>
 			</Box>
 		</Box>
 	);
