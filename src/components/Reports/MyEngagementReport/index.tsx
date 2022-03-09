@@ -171,7 +171,6 @@ const MyEngagementReport: React.FC<any> = (props: any) => {
 				...res.myTeamMemberEngagementDetails,
 			];
 			let maxVal = _.maxBy(allRecords, 'progress');
-			console.log(maxVal);
 			setMaxValueRecord(maxVal);
 			setDataLoaded(true);
 			setReportsData({
