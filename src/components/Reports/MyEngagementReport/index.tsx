@@ -291,6 +291,7 @@ const MyEngagementReport: React.FC<any> = (props: any) => {
 					</Typography>
 					<CombinationChart
 						progress={maxOverAllProgress}
+						engagementDataOverall={engagementData?.myEngagementProgressOverall}
 						engagementData={engagementData}
 						{...props}
 						t={t}

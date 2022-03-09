@@ -12,6 +12,8 @@ import {
 	getMyOkrProgressReportsApi,
 	getEngagementOverallPerformance,
 	getTeamOkrProgressReportsApi,
+	getTeamEngagementOverallProgressApi,
+	getLeadingTeamsReportsApi,
 } from '../services/ReportService';
 import * as actionTypes from './actionTypes';
 import { showLoader } from './common';
@@ -171,5 +173,41 @@ export const getEngagementOverallProgress = (data) => {
 export const getTeamOkrProgressDetails = (data) => {
 	return () => {
 		return getTeamOkrProgressReportsApi(data);
+	};
+};
+
+export const getTeamEngagementOverallProgress = (data) => {
+	return () => {
+		return getTeamEngagementOverallProgressApi(data);
+	};
+};
+
+
+/** Get Org Report  */
+const fetchLeadingTeamReportsPending = () => ({
+	type: actionTypes.FETCH_LEADING_TEAM_REPORTS_PENDING,
+});
+const fetchLeadingTeamReportsCompleted = (payload) => ({
+	type: actionTypes.FETCH_LEADING_TEAM_REPORTS_SUCCESS,
+	payload,
+});
+const fetchLeadingTeamReportsFailed = (error) => ({
+	type: actionTypes.FETCH_LEADING_TEAM_REPORTS_FAILED,
+	error,
+});
+export const getLeadingTeamsReports = (data) => {
+	return (dispatch) => {
+		dispatch(fetchLeadingTeamReportsPending());
+		return getLeadingTeamsReportsApi(data)
+			.then((response) => {
+				if (response.status === 200) {
+					dispatch(fetchLeadingTeamReportsCompleted(response.data));
+				} else {
+					dispatch(fetchLeadingTeamReportsFailed('error'));
+				}
+			})
+			.catch((error) => {
+				dispatch(fetchLeadingTeamFailed(error));
+			});
 	};
 };

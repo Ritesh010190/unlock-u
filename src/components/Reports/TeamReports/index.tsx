@@ -10,6 +10,8 @@ import { Line } from '../Charts/splineChart';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import _ from 'lodash';
 import { getUserDetails } from '../../../config/utils';
+import TeamEngagementReport from './TeamEngagementReport';
+import TeamLoadDistribution from '../TeamLoadDistribution';
 
 const TeamReports = (props: any) => {
 	const {
@@ -22,6 +24,7 @@ const TeamReports = (props: any) => {
 		getLeadingTeamsDetails,
 		leadingTeams,
 		getTeamOkrProgressDetails,
+		tabSelectedTeam,
 	} = props;
 
 	const { t } = useTranslation();
@@ -136,6 +139,12 @@ const TeamReports = (props: any) => {
 		}
 	}, []);
 
+	React.useEffect(() => {
+		if (tabSelectedTeam) {
+			getTeamProgress();
+		}
+	}, [tabSelectedTeam]);
+
 	const validateFilter = () => {
 		let findFilteredTeams = teams.filter((item: any) => item.isChecked);
 		if (!findFilteredTeams.length) {
@@ -148,6 +157,9 @@ const TeamReports = (props: any) => {
 	const getTeamProgress = async () => {
 		let data = {};
 		let teamList = [];
+		if(tabSelectedTeam != 'All'){
+			teamList.push(tabSelectedTeam);
+		}
 		if (anchorEl) {
 			let selectedTeams = [...teams];
 			let getFilterList = _.filter(selectedTeams, 'isChecked');
@@ -164,7 +176,7 @@ const TeamReports = (props: any) => {
 				cycleId: Number(cycleId) || 0,
 				cycleStartDate: new Date(cycleStartDate),
 				cycleEndDate: new Date(cycleEndDate),
-				teamIds: [],
+				teamIds: teamList,
 				okrNatureIds: [],
 			};
 		}
@@ -262,13 +274,17 @@ const TeamReports = (props: any) => {
 				</Box>
 			</Box>
 
-			{/* <Box className='reports-card col-full'>
-				<Box className='reports-sync'>
-					<Box>
-						<CombinationChart {...props} t={t} color1={'#8FC3F6'} color2={'#45E7BA'} color3={'#FA989D'} />
-					</Box>
-				</Box>
-			</Box> */}
+			<TeamEngagementReport
+				{...props}
+				tabSelectedTeam={tabSelectedTeam}
+				headTitle={t('myTeamEngagementReportLabel')}
+				headTitleTooltip={t('teamEngagementReportTooltip')}
+				teamOkrProgress={true}
+				color1={'#8FC3F6'}
+				color2={'#45E7BA'}
+				color3={'#FA989D'}
+			/>
+			<TeamLoadDistribution {...props} />
 		</>
 	);
 };

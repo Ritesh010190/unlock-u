@@ -56,8 +56,8 @@ export class CombinationChart extends React.Component {
 					<SeriesCollectionDirective>
 						<SeriesDirective
 							dataSource={
-								this.props.engagementData.myEngagementProgressOverall
-									? this.props.engagementData.myEngagementProgressOverall
+								this.props.engagementDataOverall
+									? this.props.engagementDataOverall
 									: []
 							}
 							xName='month'

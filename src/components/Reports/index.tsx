@@ -14,6 +14,7 @@ import NoReports from './NoReports';
 import TeamLoadDistribution from './TeamLoadDistribution';
 const Reports = (props: any) => {
 	const [tabSelected, setTabSelected] = useState<Number>(0);
+	const [tabSelectedTeam, setTabSelectedTeam] = useState<any>(0);
 	const { t } = useTranslation();
 	const handleTabChange = (event: any, newValue: Number) => {
 		setTabSelected(newValue);
@@ -24,7 +25,7 @@ const Reports = (props: any) => {
 		<>
 			{isReportDataAvailable ? (
 				<Fragment>
-					<Header tabSelected={tabSelected} handleTabChange={handleTabChange} {...props} />
+					<Header tabSelected={tabSelected} setTabSelectedTeam={setTabSelectedTeam} handleTabChange={handleTabChange} {...props} />
 					<Box className='page-content-wrapper'>
 						<Box className='okr-reports-area'>
 							<ReportTabPanel value={tabSelected} index={0}>
@@ -39,17 +40,7 @@ const Reports = (props: any) => {
 								/>
 							</ReportTabPanel>
 							<ReportTabPanel value={tabSelected} index={1}>
-								<TeamReports {...props} setIsReportDataAvailable={setIsReportDataAvailable} />
-								<MyEngagementReport
-									{...props}
-									headTitle={t('myTeamEngagementReportLabel')}
-									headTitleTooltip={t('teamEngagementReportTooltip')}
-									teamOkrProgress={true}
-									color1={'#8FC3F6'}
-									color2={'#45E7BA'}
-									color3={'#FA989D'}
-								/>
-								<TeamLoadDistribution {...props} />
+								<TeamReports {...props} tabSelectedTeam={tabSelectedTeam} setIsReportDataAvailable={setIsReportDataAvailable} />
 							</ReportTabPanel>
 							<ReportTabPanel value={tabSelected} index={2}>
 								<OrgReports {...props} />
