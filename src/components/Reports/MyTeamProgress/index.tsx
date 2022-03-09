@@ -11,7 +11,7 @@ import _ from 'lodash';
 import moment from 'moment';
 
 const MyTeamsProgress: React.FC<any> = (props: any) => {
-	const { getOkrProgressDetails, okrNatures, getLeadingTeamsDetails, leadingTeams, setIsReportDataAvailable } = props;
+	const { getOkrProgressDetails, okrNatures, getMyLeadingTeamsDetails, myLeadingTeams, setIsReportDataAvailable } = props;
 	const { t } = useTranslation();
 	const [nature, setNature] = React.useState<any>([]);
 	const [teams, setTeams] = React.useState<any>([]);
@@ -56,8 +56,8 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 		//Call Team data
 		if (anchorEl) {
 			let data = `cycleId=${currentCycleId}`;
-			if (!leadingTeams.length) {
-				getLeadingTeamsDetails(data);
+			if (!myLeadingTeams.length) {
+				getMyLeadingTeamsDetails(data);
 			}
 			if (!okrNatures?.okrNature) {
 				props.getOkrMasterData();
@@ -72,8 +72,8 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 	}, []);
 
 	React.useEffect(() => {
-		if (leadingTeams.length) {
-			let checkItem = leadingTeams.map((item: any) => {
+		if (myLeadingTeams.length) {
+			let checkItem = myLeadingTeams.map((item: any) => {
 				return {
 					...item,
 					isChecked: true,
@@ -82,7 +82,7 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 			setTeams(checkItem);
 			setTeamsPreviousState(checkItem);
 		}
-	}, [leadingTeams]);
+	}, [myLeadingTeams]);
 
 	React.useEffect(() => {
 		if (okrNatures?.okrNature && okrNatures?.okrNature.length) {
