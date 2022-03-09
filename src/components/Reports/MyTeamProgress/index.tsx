@@ -26,11 +26,19 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 	const [dataLoaded, setDataLoaded] = React.useState<boolean>(false);
 	const [overAllProgress, setOverAllProgress] = React.useState<any>({});
 	const [reportsData, setReportsData] = React.useState<any>({});
-
+	const [maxValueRecord, setMaxValueRecord] = React.useState<any>({});
+	const [resetClicked, setResetClicked] = React.useState<boolean>(false);
 	const cycleId = getLocalStorageItem('cycleId') || 0;
 	const cycleEndDate = getLocalStorageItem('cycleEndDate') || '';
 	const cycleStartDate = getLocalStorageItem('cycleStartDate') || '';
 	const loginUser = getUserDetails();
+
+	React.useEffect(() => {
+		if (resetClicked) {
+			handleFilterBtnClick();
+			getTeamProgress();
+		}
+	}, [resetClicked]);
 
 	const handleFilterBtnClick = () => {
 		setAnchorEl((prev) => !prev);
@@ -89,6 +97,17 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 		}
 	}, [okrNatures]);
 
+	const prepareChartData = (chartData: any) => {
+		let data = chartData.map((org: any) => {
+			return {
+				...org,
+				x: new Date(org.date),
+				y: org.progress,
+			};
+		});
+		return data;
+	};
+
 	const getTeamProgress = async () => {
 		let data = {};
 		let teamList = [];
@@ -114,6 +133,7 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 				okrNatureIds: [],
 			};
 		}
+		setResetClicked(false);
 		const apiRes = await getOkrProgressDetails(data);
 		if (apiRes && apiRes.data.status === 200) {
 			setOverAllProgress(apiRes.data.entity.myProgressOverall);
@@ -123,33 +143,18 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 			} else {
 				setCheckedTeam([]);
 			}
-
-			let myOrgs = apiRes.data?.entity.myOrgMemberProgressDetails.map((org: any) => {
-				return {
-					...org,
-					x: new Date(org.date),
-					y: org.progress,
-				};
-			});
-			let myProgressDetails = apiRes.data?.entity?.myProgressDetails.map((myDetail: any) => {
-				return {
-					...myDetail,
-					x: new Date(myDetail.date),
-					y: myDetail.progress,
-				};
-			});
-			let myTeamMemberProgressDetails = apiRes.data?.entity.myTeamMemberProgressDetails.map((teamMember: any) => {
-				return {
-					...teamMember,
-					x: new Date(teamMember.date),
-					y: teamMember.progress,
-				};
-			});
+			let allRecords = [
+				...apiRes.data?.entity.myOrgMemberProgressDetails,
+				...apiRes.data?.entity?.myProgressDetails,
+				...apiRes.data?.entity?.myTeamMemberProgressDetails,
+			];
+			let maxVal = _.maxBy(allRecords, 'progress');
+			setMaxValueRecord(maxVal);
 			setReportsData({
 				...reportsData,
-				myOrgMemberProgressDetails: myOrgs,
-				myProgressDetails: myProgressDetails,
-				myTeamMemberProgressDetails: myTeamMemberProgressDetails,
+				myOrgMemberProgressDetails: prepareChartData(apiRes.data?.entity.myOrgMemberProgressDetails),
+				myProgressDetails: prepareChartData(apiRes.data?.entity?.myProgressDetails),
+				myTeamMemberProgressDetails: prepareChartData(apiRes.data?.entity?.myTeamMemberProgressDetails),
 			});
 			setDataLoaded(true);
 			setIsReportDataAvailable(true);
@@ -252,8 +257,7 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 		});
 		setNature(updateNature);
 		setTeams(updateTeams);
-		handleFilterBtnClick();
-		getTeamProgress();
+		setResetClicked(true);
 	};
 
 	const handleClearAllFilter = () => {};
@@ -268,6 +272,7 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 				<Box className='reports-head-right'>
 					<ReportFilter
 						{...props}
+						toolTipText={t('filterTeamTooltip')}
 						secondFiltersOption={nature}
 						isSencondFilters={true}
 						teams={teams}
@@ -314,6 +319,7 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 						color1={'#6C5BFA'}
 						color2={'#8FC3F6'}
 						color3={'#FA989D'}
+						maxValueRecord={maxValueRecord}
 					/>
 				</Box>
 			</Box>

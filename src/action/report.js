@@ -10,6 +10,7 @@ import {
 	getLeadingTeamsApi,
 	getOrgReportsApi,
 	getMyOkrProgressReportsApi,
+	getEngagementOverallPerformance,
 	getTeamOkrProgressReportsApi,
 } from '../services/ReportService';
 import * as actionTypes from './actionTypes';
@@ -162,6 +163,11 @@ export const getOkrProgressDetails = (data) => {
 	};
 };
 
+export const getEngagementOverallProgress = (data) => {
+	return () => {
+		return getEngagementOverallPerformance(data);
+	};
+};
 export const getTeamOkrProgressDetails = (data) => {
 	return () => {
 		return getTeamOkrProgressReportsApi(data);

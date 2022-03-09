@@ -13,6 +13,7 @@ import {
 	getLeadingTeamsDetails,
 	getOrgReportsDetails,
 	getOkrProgressDetails,
+	getEngagementOverallProgress,
 	getTeamOkrProgressDetails,
 } from '../../action/report';
 import Reports from '../../components/Reports';
@@ -55,6 +56,7 @@ const mapDispatchToProps = (dispatch) =>
 			getLeadingTeamsDetails,
 			getOrgReportsDetails,
 			getOkrProgressDetails,
+			getEngagementOverallProgress,
 			getTeamOkrProgressDetails,
 		},
 		dispatch

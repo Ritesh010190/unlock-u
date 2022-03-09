@@ -220,6 +220,7 @@ const TeamReports = (props: any) => {
 				<Box className='reports-head-right'>
 					<ReportFilter
 						{...props}
+						toolTipText={t('filterTeamOkrTooltip')}
 						teams={teams}
 						isSencondFilters={false}
 						handleFilterOption={handleFilterOption}
