@@ -135,6 +135,7 @@ export const LEAST_RISK_KR_REPORT = `${OkrManagement}/Report/MostLeastOkrKeyResu
 export const GET_TEAMS_PERFORMANCE = `${OkrManagement}/Report/TeamPerformance`;
 export const GET_TEAMS_PROGRESS = `${OkrManagement}/Report/TeamPerformance`;
 export const GET_LEADING_TEAMS = `${TeamManagement}/teams/LeadingTeam`;
+export const GET_MY_LEADING_TEAMS = `${OkrReports}/MyOkrProgressReport/LeadingTeam`;
 
 /** Global Search */
 export const GLOBAL_SEARCH = `${UserManagement}/User/Search`;
@@ -218,3 +219,5 @@ export const GET_USER_TEAMS = `${TeamManagement}/teams/teamdetails`;
 
 export const ORG_REPORTS = `${OkrReports}/OrganizationReport`;
 export const MY_PROGRESS_REPORTS = `${OkrReports}/MyOkrProgressReport`;
+export const OVERALL_PERFORMANCE = `${OkrReports}/EngagementReport/MyEngagementReport`;
+export const MY_TEAM_PROGRESS_REPORTS = `${OkrReports}/TeamOkrProgressReport`;

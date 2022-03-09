@@ -1034,6 +1034,7 @@
 	"fourWeekReportLabel":"4 Weeks Report",
 	"filterInfoMessage":"You need to select at least 1 value in each filter field, else this field will be reset to Select All on closing the filter menu",
 	"filterTeamTooltip":"Selecting teams will impact the 'My team members' progress bar and line only & Team members to compare will be fetched from the selected teams.",
+	"filterTeamOkrTooltip":"Selecting teams will impact the 'My teams' progress bar and line only & Team data to compare will be fetched for the selected teams.",
 	"resetLabel":"Reset",
 	"byTeamLabel":"By Team",
 	"natureOfOKRs":"Nature of OKRs",
