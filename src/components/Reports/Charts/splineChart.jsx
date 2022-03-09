@@ -33,7 +33,7 @@ export class Line extends SampleBase {
 								primaryXAxis={{
 									title: 'WEEKS',
 									valueType: 'DateTime',
-									labelFormat: 'y',
+									labelFormat: 'y-M-d',
 									initRenderCalled: true,
 									majorGridLines: { width: 0 },
 									intervalType: 'Weeks',
@@ -57,7 +57,7 @@ export class Line extends SampleBase {
 									title: 'PROGRESS',
 									labelFormat: '{value}%',
 									lineStyle: { width: 0 },
-									maximum: (this.props.maxValueRecord && this.props.maxValueRecord.progress) ? (this.props.maxValueRecord.progress + 10) : 100,
+									maximum: (this.props.maxValueRecord && this.props.maxValueRecord.progress && this.props.maxValueRecord.progress < 90) ? (this.props.maxValueRecord.progress + 10) : this.props.maxValueRecord.progress < 50 ? 50 : 100,
 									interval: 10,
 									majorTickLines: { width: 0 },
 									minorTickLines: { width: 0 },

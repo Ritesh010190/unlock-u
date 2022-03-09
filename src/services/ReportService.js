@@ -12,6 +12,7 @@ import {
 	ORG_REPORTS,
 	MY_PROGRESS_REPORTS,
 	OVERALL_PERFORMANCE,
+	MY_TEAM_PROGRESS_REPORTS,
 } from '../config/api-url';
 
 export const getAvgOkrReportApi = (data) => getRequest(`${AVG_OKR_REPORT}?${data}`, data);
@@ -30,3 +31,4 @@ export const getOrgReportsApi = (data) => getRequest(`${ORG_REPORTS}?${data}`, d
 export const getMyOkrProgressReportsApi = (data) => postRequest(`${MY_PROGRESS_REPORTS}`, data);
 
 export const getEngagementOverallPerformance = (data) => postRequest(`${OVERALL_PERFORMANCE}`, data);
+export const getTeamOkrProgressReportsApi = (data) => postRequest(`${MY_TEAM_PROGRESS_REPORTS}`, data);

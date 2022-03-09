@@ -8,6 +8,7 @@ import { CombinationChart } from '../Charts/CombinationChart';
 import { HeaderTooltip } from '../HeaderTooltip';
 import moment from 'moment';
 import { useSnackbar } from 'notistack';
+import _ from 'lodash';
 
 const MyEngagementReport: React.FC<any> = (props: any) => {
 	const {
@@ -28,14 +29,20 @@ const MyEngagementReport: React.FC<any> = (props: any) => {
 	const [isFilterChanged, setIsFilterChanged] = React.useState<boolean>(false);
 
 	const [teamsPreviousState, setTeamsPreviousState] = React.useState<any>([]);
+	const [maxOverAllProgress, setMaxOverAllProgress] = React.useState<number>(0);
 	const [naturePreviousState, setNaturePreviousState] = React.useState<any>([]);
 	const [filterSelectionError, setFilterSelectionError] = React.useState<boolean>(false);
 	const currentCycleId = getLocalStorageItem('currentCycleId') || 0;
-	const [overAllProgress, setOverAllProgress] = React.useState<any>({});
+	const [reportsData, setReportsData] = React.useState<any>({});
 	const [engagementData, setEngagementData] = React.useState<any>({});
+	const [maxValueRecord, setMaxValueRecord] = React.useState<any>({});
+	const [dataLoaded, setDataLoaded] = React.useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = React.useState<boolean>(false);
 	const { enqueueSnackbar } = useSnackbar();
-	
+	const cycleEndDate = getLocalStorageItem('cycleEndDate') || '';
+	const cycleStartDate = getLocalStorageItem('cycleStartDate') || '';
+	const cycleId = getLocalStorageItem('cycleId') || 0;
+
 	const handleFilterBtnClick = () => {
 		setAnchorEl((prev) => !prev);
 	};
@@ -59,7 +66,9 @@ const MyEngagementReport: React.FC<any> = (props: any) => {
 	}, [anchorEl]);
 
 	React.useEffect(() => {
-		getOverAllProgress();
+		if (cycleStartDate && cycleEndDate) {
+			getOverAllProgress();
+		}
 	}, []);
 
 	React.useEffect(() => {
@@ -88,11 +97,55 @@ const MyEngagementReport: React.FC<any> = (props: any) => {
 		}
 	}, [okrNatures]);
 
+	const preparePerformanceData = (data: any) => {
+		let responseData = { ...data };
+		let overAllData = [];
+		for (let key in responseData.myEngagementProgressOverall) {
+			if (responseData.myEngagementProgressOverall.hasOwnProperty(key)) {
+				overAllData.push({
+					color: key === 'myEngagementProgress' ? '#6C5BFA' : key === 'myOrgMemberEngagementProgress' ? '#FA989D' : key === 'myTeamMemberEngagementProgress' ? '#8FC3F6' : '',
+					month: key === 'myEngagementProgress' ? 'My Engagement Progress' : key === 'myOrgMemberEngagementProgress' ? 'My OrgMember Engagement Progress' : key === 'myTeamMemberEngagementProgress' ? 'My Team Member Engagement Progress' : '',
+					sales: responseData.myEngagementProgressOverall[key]
+				});
+			}
+		}
+		let getMax = _(responseData.myEngagementProgressOverall).values().max();
+		setMaxOverAllProgress(getMax);
+		responseData.myEngagementProgressOverall = overAllData;
+		return responseData;
+	}
+
+	const prepareChartData = (chartData: any) => {
+		let data = chartData.map((org: any) => {
+			return {
+				...org,
+				x: new Date(org.date),
+				y: org.progress,
+			};
+		});
+		return data;
+	}
+
 	const getOverAllProgress = async () => {
 		let data = {};
+		data = {
+			cycleStartDate: new Date(cycleStartDate),
+			cycleEndDate: new Date(cycleEndDate),
+			teamIds: [],
+		};
 		const apiRes = await getEngagementOverallProgress(data);
 		if (apiRes && apiRes.data.status === 200) {
-			setEngagementData(apiRes.data.entity);
+			let res = apiRes.data?.entity;
+			setEngagementData(preparePerformanceData(apiRes.data.entity));
+			let allRecords = [...res.myOrgMemberEngagementDetails, ...res.myEngagementProgressDetails, ...res.myTeamMemberEngagementDetails];
+			let maxVal = _.maxBy(allRecords, 'progress');
+			setMaxValueRecord(maxVal);
+			setDataLoaded(true);
+			setReportsData({
+				myOrgMemberProgressDetails: prepareChartData(res.myOrgMemberEngagementDetails),
+				myProgressDetails: prepareChartData(res.myEngagementProgressDetails),
+				myTeamMemberProgressDetails: prepareChartData(res.myTeamMemberEngagementDetails),
+			});
 		} else {
 			enqueueSnackbar(t('internalServerError'), {
 				variant: 'error',
@@ -229,15 +282,22 @@ const MyEngagementReport: React.FC<any> = (props: any) => {
 				<Box className='report-col col-one-third'>
 					<Typography variant='h4'>
 						{t('overallPerformanceLabel')}
-						<span>
-							{t('overAllCurrentDate', { currentDate: moment(new Date()).format('DD-MM-YYYY') })}
-						</span>
+						<span>{t('overAllCurrentDate', { currentDate: moment(new Date()).format('DD-MM-YYYY') })}</span>
 					</Typography>
-					<CombinationChart {...props} t={t} color1={color1} color2={color2} color3={color3} />
+					<CombinationChart progress={maxOverAllProgress} engagementData={engagementData} {...props} t={t} color1={color1} color2={color2} color3={color3} />
 				</Box>
 				<Box className='report-col col-two-thirds'>
 					<Typography variant='h4'>{t('fourWeekReportLabel')}</Typography>
-					<Line {...props} t={t} color1={color1} color2={color2} color3={color3} dataLoaded={true} />
+					<Line
+						{...props}
+						t={t}
+						color1={color1}
+						color2={color2}
+						color3={color3}
+						dataLoaded={dataLoaded}
+						maxValueRecord={maxValueRecord}
+						reportsData={reportsData}
+					/>
 				</Box>
 			</Box>
 		</>
