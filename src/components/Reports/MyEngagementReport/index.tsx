@@ -15,8 +15,8 @@ const MyEngagementReport: React.FC<any> = (props: any) => {
 	const {
 		getTeamProgressDetails,
 		okrNatures,
-		getLeadingTeamsDetails,
-		leadingTeams,
+		getMyLeadingTeamsDetails,
+		myLeadingTeams,
 		headTitle,
 		headTitleTooltip,
 		color1,
@@ -75,8 +75,8 @@ const MyEngagementReport: React.FC<any> = (props: any) => {
 		//Call Team data
 		if (anchorEl) {
 			let data = `cycleId=${currentCycleId}`;
-			if (!leadingTeams.length) {
-				getLeadingTeamsDetails(data);
+			if (!myLeadingTeams.length) {
+				getMyLeadingTeamsDetails(data);
 			}
 		}
 	}, [anchorEl]);
@@ -88,8 +88,8 @@ const MyEngagementReport: React.FC<any> = (props: any) => {
 	}, []);
 
 	React.useEffect(() => {
-		if (leadingTeams.length) {
-			let checkItem = leadingTeams.map((item: any) => {
+		if (myLeadingTeams.length) {
+			let checkItem = myLeadingTeams.map((item: any) => {
 				return {
 					...item,
 					isChecked: true,
@@ -98,7 +98,7 @@ const MyEngagementReport: React.FC<any> = (props: any) => {
 			setTeams(checkItem);
 			setTeamsPreviousState(checkItem);
 		}
-	}, [leadingTeams]);
+	}, [myLeadingTeams]);
 
 	const preparePerformanceData = (data: any) => {
 		let responseData = { ...data };

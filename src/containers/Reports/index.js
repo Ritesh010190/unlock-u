@@ -17,6 +17,7 @@ import {
 	getTeamOkrProgressDetails,
 	getTeamEngagementOverallProgress,
 	getLeadingTeamsReports,
+	getMyLeadingTeamsDetails,
 } from '../../action/report';
 import Reports from '../../components/Reports';
 import { updatePage, updateRoute, showLoader, updatePrevRoute } from '../../action/common';
@@ -33,6 +34,7 @@ const mapStateToProps = (state) => {
 		orgReport: state.reportsReducer.orgReport,
 		orgReportStatus: state.reportsReducer.orgReportStatus,
 		leadingTeamsReport: state.reportsReducer.leadingTeamsReport,
+		myLeadingTeams: state.reportsReducer.myLeadingTeams,
 	};
 };
 
@@ -63,6 +65,7 @@ const mapDispatchToProps = (dispatch) =>
 			getTeamOkrProgressDetails,
 			getTeamEngagementOverallProgress,
 			getLeadingTeamsReports,
+			getMyLeadingTeamsDetails,
 		},
 		dispatch
 	);

@@ -25,15 +25,17 @@ export class CombinationChart extends React.Component {
 					primaryXAxis={{
 						valueType: 'Category',
 						visible: false,
+						columnIndex: 1
 					}}
 					tooltip={{
 						enable: true,
 						enableAnimation: false,
 						showAtMousePosition: true,
 					}}
+					
 					primaryYAxis={{
 						title: 'ENGAGEMENT COUNT',
-						maximum: this.props.progress < 90 ? this.props.progress + 10 : 100,
+						maximum: this.props.progress < 90 ? (this.props.progress + 10) : 100,
 						interval: 5,
 						titleStyle: {
 							size: '10px',

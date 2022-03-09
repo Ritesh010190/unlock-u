@@ -7,6 +7,7 @@ const INITIAL_STATE = {
 	orgReportError: [],
 	leadingTeamsReport: [],
 	leadingTeamsReportStatus: '',
+	myLeadingTeams: [],
 };
 
 export default function reportsReducer(state = INITIAL_STATE, action) {
@@ -40,6 +41,22 @@ export default function reportsReducer(state = INITIAL_STATE, action) {
 			return {
 				...state,
 				leadingTeam: action.error,
+			};
+
+		case actionTypes.FETCH_MY_LEADING_TEAM_PENDING:
+			return {
+				...state,
+				myLeadingTeams: [],
+			};
+		case actionTypes.FETCH_MY_LEADING_TEAM_SUCCESS:
+			return {
+				...state,
+				myLeadingTeams: action.payload.entityList,
+			};
+		case actionTypes.FETCH_MY_LEADING_TEAM_FAILED:
+			return {
+				...state,
+				myLeadingTeams: action.error,
 			};
 		case actionTypes.FETCH_ORG_REPORTS_PENDING:
 			return {

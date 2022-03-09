@@ -15,6 +15,7 @@ import {
 	MY_TEAM_PROGRESS_REPORTS,
 	OVERALL_TEAM_PERFORMANCE,
 	LEADING_TEAM,
+	GET_MY_LEADING_TEAMS,
 } from '../config/api-url';
 
 export const getAvgOkrReportApi = (data) => getRequest(`${AVG_OKR_REPORT}?${data}`, data);
@@ -27,6 +28,7 @@ export const getTeamsPerformanceApi = (data) => getRequest(`${GET_TEAMS_PERFORMA
 
 export const getTeamsProgressApi = (data) => getRequest(`${GET_TEAMS_PROGRESS}?${data}`, data);
 export const getLeadingTeamsApi = (data) => getRequest(`${GET_LEADING_TEAMS}?${data}`, data);
+export const getMyLeadingTeamsApi = (data) => getRequest(`${GET_MY_LEADING_TEAMS}?${data}`, data);
 
 /** New APIS */
 export const getOrgReportsApi = (data) => getRequest(`${ORG_REPORTS}?${data}`, data);
