@@ -28,7 +28,10 @@ const Reports = (props: any) => {
 					<Box className='page-content-wrapper'>
 						<Box className='okr-reports-area'>
 							<ReportTabPanel value={tabSelected} index={0}>
-								<MyTeamsProgress {...props} setIsReportDataAvailable={setIsReportDataAvailable} />
+								<MyTeamsProgress
+									{...props}
+									setIsReportDataAvailable={setIsReportDataAvailable}
+								/>
 								<MyEngagementReport
 									{...props}
 									headTitle={t('myEngagementReportLabel')}

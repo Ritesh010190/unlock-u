@@ -9,6 +9,7 @@ import { HeaderTooltip } from '../HeaderTooltip';
 import moment from 'moment';
 import { useSnackbar } from 'notistack';
 import _ from 'lodash';
+import { useEffect } from 'react';
 
 const MyEngagementReport: React.FC<any> = (props: any) => {
 	const {
@@ -27,28 +28,46 @@ const MyEngagementReport: React.FC<any> = (props: any) => {
 	const [nature, setNature] = React.useState<any>([]);
 	const [teams, setTeams] = React.useState<any>([]);
 	const [isFilterChanged, setIsFilterChanged] = React.useState<boolean>(false);
-
 	const [teamsPreviousState, setTeamsPreviousState] = React.useState<any>([]);
 	const [maxOverAllProgress, setMaxOverAllProgress] = React.useState<number>(0);
-	const [naturePreviousState, setNaturePreviousState] = React.useState<any>([]);
 	const [filterSelectionError, setFilterSelectionError] = React.useState<boolean>(false);
 	const currentCycleId = getLocalStorageItem('currentCycleId') || 0;
 	const [reportsData, setReportsData] = React.useState<any>({});
 	const [engagementData, setEngagementData] = React.useState<any>({});
 	const [maxValueRecord, setMaxValueRecord] = React.useState<any>({});
 	const [dataLoaded, setDataLoaded] = React.useState<boolean>(false);
+	const [resetClicked, setResetClicked] = React.useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = React.useState<boolean>(false);
 	const { enqueueSnackbar } = useSnackbar();
 	const cycleEndDate = getLocalStorageItem('cycleEndDate') || '';
 	const cycleStartDate = getLocalStorageItem('cycleStartDate') || '';
-	const cycleId = getLocalStorageItem('cycleId') || 0;
+
+	React.useEffect(() => {
+		let allTeams;
+		if (teams.length) {
+			validateFilter();
+			allTeams = teams.filter((item: any) => item.isChecked).length === teams.length;
+			if (!allTeams) {
+				setIsFilterChanged(true);
+			} else {
+				setIsFilterChanged(false);
+			}
+		}
+		setTeams(teams);
+	}, [teams]);
+
+	useEffect(() => {
+		if (resetClicked) {
+			getOverAllProgress();
+			handleFilterBtnClick();
+		}
+	}, [resetClicked]);
 
 	const handleFilterBtnClick = () => {
 		setAnchorEl((prev) => !prev);
 	};
 	const handleClose = (event: any) => {
 		setAnchorEl(false);
-		setNature(naturePreviousState);
 		setTeams(teamsPreviousState);
 	};
 
@@ -58,9 +77,6 @@ const MyEngagementReport: React.FC<any> = (props: any) => {
 			let data = `cycleId=${currentCycleId}`;
 			if (!leadingTeams.length) {
 				getLeadingTeamsDetails(data);
-			}
-			if (!okrNatures?.okrNature) {
-				props.getOkrMasterData();
 			}
 		}
 	}, [anchorEl]);
@@ -84,19 +100,6 @@ const MyEngagementReport: React.FC<any> = (props: any) => {
 		}
 	}, [leadingTeams]);
 
-	React.useEffect(() => {
-		if (okrNatures?.okrNature && okrNatures?.okrNature.length) {
-			let checkItem = okrNatures.okrNature.map((item: any) => {
-				return {
-					...item,
-					isChecked: true,
-				};
-			});
-			setNature(checkItem);
-			setNaturePreviousState(checkItem);
-		}
-	}, [okrNatures]);
-
 	const preparePerformanceData = (data: any) => {
 		let responseData = { ...data };
 		let overAllData = [];
@@ -107,18 +110,18 @@ const MyEngagementReport: React.FC<any> = (props: any) => {
 						key === 'myEngagementProgress'
 							? '#6C5BFA'
 							: key === 'myOrgMemberEngagementProgress'
-							? '#FA989D'
-							: key === 'myTeamMemberEngagementProgress'
-							? '#8FC3F6'
-							: '',
+								? '#FA989D'
+								: key === 'myTeamMemberEngagementProgress'
+									? '#8FC3F6'
+									: '',
 					month:
 						key === 'myEngagementProgress'
 							? 'My Engagement Progress'
 							: key === 'myOrgMemberEngagementProgress'
-							? 'My OrgMember Engagement Progress'
-							: key === 'myTeamMemberEngagementProgress'
-							? 'My Team Member Engagement Progress'
-							: '',
+								? 'My OrgMember Engagement Progress'
+								: key === 'myTeamMemberEngagementProgress'
+									? 'My Team Member Engagement Progress'
+									: '',
 					sales: responseData.myEngagementProgressOverall[key],
 				});
 			}
@@ -142,11 +145,22 @@ const MyEngagementReport: React.FC<any> = (props: any) => {
 
 	const getOverAllProgress = async () => {
 		let data = {};
-		data = {
-			cycleStartDate: new Date(cycleStartDate),
-			cycleEndDate: new Date(cycleEndDate),
-			teamIds: [],
-		};
+		if (anchorEl) {
+			let selectedTeams = [...teams];
+			let getFilterList = _.filter(selectedTeams, 'isChecked');
+			data = {
+				cycleStartDate: new Date(cycleStartDate),
+				cycleEndDate: new Date(cycleEndDate),
+				teamIds: _.map(getFilterList, 'teamId'),
+			};
+		} else {
+			data = {
+				cycleStartDate: new Date(cycleStartDate),
+				cycleEndDate: new Date(cycleEndDate),
+				teamIds: [],
+			};
+		}
+		setResetClicked(false);
 		const apiRes = await getEngagementOverallProgress(data);
 		if (apiRes && apiRes.data.status === 200) {
 			let res = apiRes.data?.entity;
@@ -219,25 +233,9 @@ const MyEngagementReport: React.FC<any> = (props: any) => {
 		}
 	};
 
-	React.useEffect(() => {
-		let allTeams;
-		let allNatures;
-		if (teams.length && nature.length) {
-			validateFilter();
-			allTeams = teams.filter((item: any) => item.isChecked).length === teams.length;
-			allNatures = nature.filter((item: any) => item.isChecked).length === nature.length;
-			if (!allTeams || !allNatures) {
-				setIsFilterChanged(true);
-			} else {
-				setIsFilterChanged(false);
-			}
-		}
-	}, [teams, nature]);
-
 	const validateFilter = () => {
 		let findFilteredTeams = teams.filter((item: any) => item.isChecked);
-		let findFilteredNatures = nature.filter((item: any) => item.isChecked);
-		if (!findFilteredTeams.length && !findFilteredNatures.length) {
+		if (!findFilteredTeams.length) {
 			setFilterSelectionError(true);
 		} else {
 			setFilterSelectionError(false);
@@ -245,31 +243,21 @@ const MyEngagementReport: React.FC<any> = (props: any) => {
 	};
 
 	const handleApplyFilter = () => {
-		setNaturePreviousState(nature);
 		setTeamsPreviousState(teams);
 		handleFilterBtnClick();
+		getOverAllProgress();
 	};
 
 	const handleResetFilter = () => {
-		let natures = [...nature];
-		let updateNature = natures.map((item: any) => {
-			return {
-				...item,
-				isChecked: true,
-			};
-		});
 		let updateTeams = teams.map((item: any) => {
 			return {
 				...item,
 				isChecked: true,
 			};
 		});
-		setNature(updateNature);
 		setTeams(updateTeams);
-		handleFilterBtnClick();
+		setResetClicked(true);
 	};
-
-	const handleClearAllFilter = () => {};
 
 	return (
 		<>
@@ -285,7 +273,6 @@ const MyEngagementReport: React.FC<any> = (props: any) => {
 						secondFiltersOption={nature}
 						teams={teams}
 						handleFilterOption={handleFilterOption}
-						handleClearAllFilter={handleClearAllFilter}
 						handleApplyFilter={handleApplyFilter}
 						handleResetFilter={handleResetFilter}
 						handleFilterBtnClick={handleFilterBtnClick}

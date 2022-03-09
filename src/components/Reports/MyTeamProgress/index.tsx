@@ -27,11 +27,18 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 	const [overAllProgress, setOverAllProgress] = React.useState<any>({});
 	const [reportsData, setReportsData] = React.useState<any>({});
 	const [maxValueRecord, setMaxValueRecord] = React.useState<any>({});
-
+	const [resetClicked, setResetClicked] = React.useState<boolean>(false);
 	const cycleId = getLocalStorageItem('cycleId') || 0;
 	const cycleEndDate = getLocalStorageItem('cycleEndDate') || '';
 	const cycleStartDate = getLocalStorageItem('cycleStartDate') || '';
 	const loginUser = getUserDetails();
+
+	React.useEffect(() => {
+		if (resetClicked) {
+			handleFilterBtnClick();
+			getTeamProgress();
+		}
+	}, [resetClicked]);
 
 	const handleFilterBtnClick = () => {
 		setAnchorEl((prev) => !prev);
@@ -126,6 +133,7 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 				okrNatureIds: [],
 			};
 		}
+		setResetClicked(false);
 		const apiRes = await getOkrProgressDetails(data);
 		if (apiRes && apiRes.data.status === 200) {
 			setOverAllProgress(apiRes.data.entity.myProgressOverall);
@@ -249,11 +257,10 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 		});
 		setNature(updateNature);
 		setTeams(updateTeams);
-		handleFilterBtnClick();
-		getTeamProgress();
+		setResetClicked(true);
 	};
 
-	const handleClearAllFilter = () => {};
+	const handleClearAllFilter = () => { };
 
 	return (
 		<>
