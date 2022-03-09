@@ -33,7 +33,7 @@ export class Line extends SampleBase {
 								primaryXAxis={{
 									title: 'WEEKS',
 									valueType: 'DateTime',
-									labelFormat: 'MMM-d',
+									labelFormat: 'MMM-dd',
 									initRenderCalled: true,
 									majorGridLines: { width: 0 },
 									intervalType: 'Weeks',
