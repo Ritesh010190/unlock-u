@@ -8,6 +8,8 @@ import ReportFilter from '../Filters';
 import RadialChart from '../Charts/RadialChart';
 import { Line } from '../Charts/splineChart';
 import { getLocalStorageItem } from '../../../services/StorageService';
+import _ from 'lodash';
+import { getUserDetails } from '../../../config/utils';
 
 const TeamReports = (props: any) => {
 	const {
@@ -19,6 +21,7 @@ const TeamReports = (props: any) => {
 		getTeamPerformance,
 		getLeadingTeamsDetails,
 		leadingTeams,
+		getTeamOkrProgressDetails,
 	} = props;
 
 	const { t } = useTranslation();
@@ -29,6 +32,14 @@ const TeamReports = (props: any) => {
 	const [filterSelectionError, setFilterSelectionError] = React.useState<boolean>(false);
 	const currentCycleId = getLocalStorageItem('currentCycleId') || 0;
 	const [teamsPreviousState, setTeamsPreviousState] = React.useState<any>([]);
+
+	const cycleId = getLocalStorageItem('cycleId') || 0;
+	const cycleEndDate = getLocalStorageItem('cycleEndDate') || '';
+	const cycleStartDate = getLocalStorageItem('cycleStartDate') || '';
+	const loginUser = getUserDetails();
+	const [reportsData, setReportsData] = React.useState<any>({});
+	const [checkedTeam, setCheckedTeam] = React.useState<any>([]);
+	const [dataLoaded, setDataLoaded] = React.useState<boolean>(false);
 
 	const handleFilterOption = (e: any, filterType: string, filterId?: number) => {
 		const { checked } = e.target;
@@ -53,11 +64,15 @@ const TeamReports = (props: any) => {
 			});
 			setTeams(updateTeams);
 		}
-	}
+	};
 
-	const handleClearAllFilter = () => { };
+	const handleClearAllFilter = () => {};
 
-	const handleApplyFilter = () => { };
+	const handleApplyFilter = () => {
+		setTeamsPreviousState(teams);
+		handleFilterBtnClick();
+		getTeamProgress();
+	};
 
 	const handleResetFilter = () => {
 		let updateTeams = teams.map((item: any) => {
@@ -115,12 +130,83 @@ const TeamReports = (props: any) => {
 		}
 	}, [teams]);
 
+	React.useEffect(() => {
+		if (cycleStartDate && cycleEndDate) {
+			getTeamProgress();
+		}
+	}, []);
+
 	const validateFilter = () => {
 		let findFilteredTeams = teams.filter((item: any) => item.isChecked);
 		if (!findFilteredTeams.length) {
 			setFilterSelectionError(true);
 		} else {
 			setFilterSelectionError(false);
+		}
+	};
+
+	const getTeamProgress = async () => {
+		let data = {};
+		let teamList = [];
+		if (anchorEl) {
+			let selectedTeams = [...teams];
+			let getFilterList = _.filter(selectedTeams, 'isChecked');
+			teamList = getFilterList.length === 1 ? getFilterList : [];
+			data = {
+				cycleId: Number(cycleId) || 0,
+				cycleStartDate: new Date(cycleStartDate),
+				cycleEndDate: new Date(cycleEndDate),
+				teamIds: _.map(getFilterList, 'teamId'),
+				okrNatureIds: [],
+			};
+		} else {
+			data = {
+				cycleId: Number(cycleId) || 0,
+				cycleStartDate: new Date(cycleStartDate),
+				cycleEndDate: new Date(cycleEndDate),
+				teamIds: [],
+				okrNatureIds: [],
+			};
+		}
+		const apiRes = await getTeamOkrProgressDetails(data);
+		if (apiRes && apiRes.data.status === 200) {
+			setOverAllProgress(apiRes.data.entity.teamProgressOverall);
+			setReportsData(apiRes.data.entity);
+			if (teamList.length && apiRes.data.entity.teamProgressOverall.teamProgress > 0) {
+				setCheckedTeam(teamList);
+			} else {
+				setCheckedTeam([]);
+			}
+
+			let myOrgs = apiRes.data?.entity.teamOrgMemberProgressDetails.map((org: any) => {
+				return {
+					...org,
+					x: new Date(org.date),
+					y: org.progress,
+				};
+			});
+			let myProgressDetails = apiRes.data?.entity?.teamProgressDetails.map((myDetail: any) => {
+				return {
+					...myDetail,
+					x: new Date(myDetail.date),
+					y: myDetail.progress,
+				};
+			});
+			let myTeamMemberProgressDetails = {
+				...apiRes.data?.entity.teamProgressOverall,
+				x: new Date(apiRes.data?.entity.teamProgressOverall.progressDate),
+				y: apiRes.data?.entity.teamProgressOverall.teamProgress,
+			};
+			setReportsData({
+				...reportsData,
+				myOrgMemberProgressDetails: myOrgs,
+				myProgressDetails: myProgressDetails,
+				myTeamMemberProgressDetails: myTeamMemberProgressDetails,
+			});
+			setDataLoaded(true);
+			//setIsReportDataAvailable(true);
+		} else if (apiRes && apiRes.data.status === 204) {
+			//setIsReportDataAvailable(false);
 		}
 	};
 
@@ -134,6 +220,7 @@ const TeamReports = (props: any) => {
 				<Box className='reports-head-right'>
 					<ReportFilter
 						{...props}
+						toolTipText={t('filterTeamOkrTooltip')}
 						teams={teams}
 						isSencondFilters={false}
 						handleFilterOption={handleFilterOption}
@@ -162,7 +249,16 @@ const TeamReports = (props: any) => {
 				</Box>
 				<Box className='report-col col-two-thirds'>
 					<Typography variant='h4'>{t('fourWeekReportLabel')}</Typography>
-					<Line {...props} t={t} teamOkrProgress={true} color1={'#8FC3F6'} color2={'#45E7BA'} color3={'#FA989D'} />
+					<Line
+						{...props}
+						t={t}
+						dataLoaded={dataLoaded}
+						overAllProgress={overAllProgress}
+						reportsData={reportsData}
+						color1={'#8FC3F6'}
+						color2={'#45E7BA'}
+						color3={'#FA989D'}
+					/>
 				</Box>
 			</Box>
 

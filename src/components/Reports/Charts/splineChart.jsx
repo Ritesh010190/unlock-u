@@ -34,7 +34,7 @@ export class Line extends SampleBase {
 									title: 'WEEKS',
 									valueType: 'DateTime',
 									labelFormat: 'MMM-dd',
-									initRenderCalled: true,
+									initRenderCalled: false,
 									majorGridLines: { width: 0 },
 									intervalType: 'Weeks',
 									edgeLabelPlacement: 'Shift',
@@ -57,7 +57,10 @@ export class Line extends SampleBase {
 									title: 'PROGRESS',
 									labelFormat: '{value}%',
 									lineStyle: { width: 0 },
-									maximum: 50,
+									maximum: 
+										this.props.maxValueRecord && this.props.maxValueRecord.progress > -1 ?
+										(this.props.maxValueRecord.progress < 90 && this.props.maxValueRecord.progress > 20 ) ? (this.props.maxValueRecord.progress + 10) : 50 
+										: 100,
 									interval: 10,
 									majorTickLines: { width: 0 },
 									minorTickLines: { width: 0 },
