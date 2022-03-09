@@ -33,7 +33,7 @@ export class CombinationChart extends React.Component {
 					}}
 					primaryYAxis={{
 						title: 'ENGAGEMENT COUNT',
-						maximum: this.props.progress < 90 ? (this.props.progress + 10) : 100,
+						maximum: this.props.progress < 90 ? this.props.progress + 10 : 100,
 						interval: 5,
 						titleStyle: {
 							size: '10px',
@@ -55,7 +55,11 @@ export class CombinationChart extends React.Component {
 					<Inject services={[ColumnSeries, Legend, Tooltip, DataLabel, LineSeries, Category]} />
 					<SeriesCollectionDirective>
 						<SeriesDirective
-							dataSource={this.props.engagementData.myEngagementProgressOverall ? this.props.engagementData.myEngagementProgressOverall : []}
+							dataSource={
+								this.props.engagementData.myEngagementProgressOverall
+									? this.props.engagementData.myEngagementProgressOverall
+									: []
+							}
 							xName='month'
 							yName='sales'
 							type='Column'

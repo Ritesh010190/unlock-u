@@ -103,9 +103,23 @@ const MyEngagementReport: React.FC<any> = (props: any) => {
 		for (let key in responseData.myEngagementProgressOverall) {
 			if (responseData.myEngagementProgressOverall.hasOwnProperty(key)) {
 				overAllData.push({
-					color: key === 'myEngagementProgress' ? '#6C5BFA' : key === 'myOrgMemberEngagementProgress' ? '#FA989D' : key === 'myTeamMemberEngagementProgress' ? '#8FC3F6' : '',
-					month: key === 'myEngagementProgress' ? 'My Engagement Progress' : key === 'myOrgMemberEngagementProgress' ? 'My OrgMember Engagement Progress' : key === 'myTeamMemberEngagementProgress' ? 'My Team Member Engagement Progress' : '',
-					sales: responseData.myEngagementProgressOverall[key]
+					color:
+						key === 'myEngagementProgress'
+							? '#6C5BFA'
+							: key === 'myOrgMemberEngagementProgress'
+							? '#FA989D'
+							: key === 'myTeamMemberEngagementProgress'
+							? '#8FC3F6'
+							: '',
+					month:
+						key === 'myEngagementProgress'
+							? 'My Engagement Progress'
+							: key === 'myOrgMemberEngagementProgress'
+							? 'My OrgMember Engagement Progress'
+							: key === 'myTeamMemberEngagementProgress'
+							? 'My Team Member Engagement Progress'
+							: '',
+					sales: responseData.myEngagementProgressOverall[key],
 				});
 			}
 		}
@@ -113,7 +127,7 @@ const MyEngagementReport: React.FC<any> = (props: any) => {
 		setMaxOverAllProgress(getMax);
 		responseData.myEngagementProgressOverall = overAllData;
 		return responseData;
-	}
+	};
 
 	const prepareChartData = (chartData: any) => {
 		let data = chartData.map((org: any) => {
@@ -124,7 +138,7 @@ const MyEngagementReport: React.FC<any> = (props: any) => {
 			};
 		});
 		return data;
-	}
+	};
 
 	const getOverAllProgress = async () => {
 		let data = {};
@@ -137,7 +151,11 @@ const MyEngagementReport: React.FC<any> = (props: any) => {
 		if (apiRes && apiRes.data.status === 200) {
 			let res = apiRes.data?.entity;
 			setEngagementData(preparePerformanceData(apiRes.data.entity));
-			let allRecords = [...res.myOrgMemberEngagementDetails, ...res.myEngagementProgressDetails, ...res.myTeamMemberEngagementDetails];
+			let allRecords = [
+				...res.myOrgMemberEngagementDetails,
+				...res.myEngagementProgressDetails,
+				...res.myTeamMemberEngagementDetails,
+			];
 			let maxVal = _.maxBy(allRecords, 'progress');
 			setMaxValueRecord(maxVal);
 			setDataLoaded(true);
@@ -251,7 +269,7 @@ const MyEngagementReport: React.FC<any> = (props: any) => {
 		handleFilterBtnClick();
 	};
 
-	const handleClearAllFilter = () => { };
+	const handleClearAllFilter = () => {};
 
 	return (
 		<>
@@ -284,7 +302,15 @@ const MyEngagementReport: React.FC<any> = (props: any) => {
 						{t('overallPerformanceLabel')}
 						<span>{t('overAllCurrentDate', { currentDate: moment(new Date()).format('DD-MM-YYYY') })}</span>
 					</Typography>
-					<CombinationChart progress={maxOverAllProgress} engagementData={engagementData} {...props} t={t} color1={color1} color2={color2} color3={color3} />
+					<CombinationChart
+						progress={maxOverAllProgress}
+						engagementData={engagementData}
+						{...props}
+						t={t}
+						color1={color1}
+						color2={color2}
+						color3={color3}
+					/>
 				</Box>
 				<Box className='report-col col-two-thirds'>
 					<Typography variant='h4'>{t('fourWeekReportLabel')}</Typography>

@@ -99,7 +99,7 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 			};
 		});
 		return data;
-	}
+	};
 
 	const getTeamProgress = async () => {
 		let data = {};
@@ -135,7 +135,11 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 			} else {
 				setCheckedTeam([]);
 			}
-			let allRecords = [...apiRes.data?.entity.myOrgMemberProgressDetails, ...apiRes.data?.entity?.myProgressDetails, ...apiRes.data?.entity?.myTeamMemberProgressDetails];
+			let allRecords = [
+				...apiRes.data?.entity.myOrgMemberProgressDetails,
+				...apiRes.data?.entity?.myProgressDetails,
+				...apiRes.data?.entity?.myTeamMemberProgressDetails,
+			];
 			let maxVal = _.maxBy(allRecords, 'progress');
 			setMaxValueRecord(maxVal);
 			setReportsData({
@@ -249,7 +253,7 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 		getTeamProgress();
 	};
 
-	const handleClearAllFilter = () => { };
+	const handleClearAllFilter = () => {};
 
 	return (
 		<>
