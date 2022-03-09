@@ -260,7 +260,7 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 		setResetClicked(true);
 	};
 
-	const handleClearAllFilter = () => { };
+	const handleClearAllFilter = () => {};
 
 	return (
 		<>

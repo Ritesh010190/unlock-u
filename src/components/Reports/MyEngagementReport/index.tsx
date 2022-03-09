@@ -110,18 +110,18 @@ const MyEngagementReport: React.FC<any> = (props: any) => {
 						key === 'myEngagementProgress'
 							? '#6C5BFA'
 							: key === 'myOrgMemberEngagementProgress'
-								? '#FA989D'
-								: key === 'myTeamMemberEngagementProgress'
-									? '#8FC3F6'
-									: '',
+							? '#FA989D'
+							: key === 'myTeamMemberEngagementProgress'
+							? '#8FC3F6'
+							: '',
 					month:
 						key === 'myEngagementProgress'
 							? 'My Engagement Progress'
 							: key === 'myOrgMemberEngagementProgress'
-								? 'My OrgMember Engagement Progress'
-								: key === 'myTeamMemberEngagementProgress'
-									? 'My Team Member Engagement Progress'
-									: '',
+							? 'My OrgMember Engagement Progress'
+							: key === 'myTeamMemberEngagementProgress'
+							? 'My Team Member Engagement Progress'
+							: '',
 					sales: responseData.myEngagementProgressOverall[key],
 				});
 			}
