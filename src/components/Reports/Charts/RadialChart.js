@@ -148,9 +148,7 @@ export default class RadialChart extends SampleBase {
 						<ListItem>
 							<Typography className='legend-color' style={{ background: this.props.color1 }}></Typography>
 							<Typography>{this.props.overAllProgress.myProgress}%</Typography>
-							<Typography variant='body2'>
-								{!this.props.myProgress ? this.props.t('meLabel') : this.props.t('myTeamsLabel')}
-							</Typography>
+							<Typography variant='body2'>{this.props.labels[0]}</Typography>
 						</ListItem>
 						<ListItem>
 							<Typography
@@ -163,18 +161,12 @@ export default class RadialChart extends SampleBase {
 								}}
 							></Typography>
 							<Typography>{this.props.overAllProgress.myTeamMemberProgress}%</Typography>
-							<Typography variant='body2'>
-								{!this.props.myTeamMemberProgress
-									? this.props.t('myTeamsMemberLabel')
-									: this.props.t('mostProgressedTeamLabel')}
-							</Typography>
+							<Typography variant='body2'>{this.props.labels[1]}</Typography>
 						</ListItem>
 						<ListItem>
 							<Typography className='legend-color' style={{ background: this.props.color3 }}></Typography>
 							<Typography>{this.props.overAllProgress.myOrgMemberProgress}%</Typography>
-							<Typography variant='body2'>
-								{!this.props.myOrgMemberProgress ? this.props.t('orgMembersLabel') : this.props.t('orgLabel')}
-							</Typography>
+							<Typography variant='body2'>{this.props.labels[2]}</Typography>
 						</ListItem>
 					</List>
 				</Box>
