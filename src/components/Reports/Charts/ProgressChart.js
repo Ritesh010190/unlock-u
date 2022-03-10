@@ -78,7 +78,7 @@ export default class ProgressChart extends SampleBase {
 											color={this.props.progressColor}
 											pointerWidth={18}
 											type='RangeBar'
-											roundedCornerRadius={10}
+											roundedCornerRadius={this.props.progress !== 100 ? 10 : 0}
 										/>
 									</PointersDirective>
 								</AxisDirective>
