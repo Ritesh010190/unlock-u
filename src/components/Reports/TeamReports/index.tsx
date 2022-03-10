@@ -11,7 +11,7 @@ import { getLocalStorageItem } from '../../../services/StorageService';
 import _ from 'lodash';
 import { getUserDetails } from '../../../config/utils';
 import TeamEngagementReport from './TeamEngagementReport';
-import TeamLoadDistribution from '../TeamLoadDistribution';
+import moment from 'moment';
 
 const TeamReports = (props: any) => {
 	const {
@@ -272,7 +272,12 @@ const TeamReports = (props: any) => {
 			</Box>
 			<Box className='reports-card col-full'>
 				<Box className='report-col col-one-third'>
-					<Typography variant='h4'>{t('overallPerformanceLabel')}</Typography>
+					<Typography variant='h4'>
+						{t('overallPerformanceLabel')}
+						<span>
+							{t('overAllCurrentDate', { currentDate: moment(overAllProgress?.progressDate).format('DD-MM-YYYY') })}
+						</span>	
+					</Typography>
 					<RadialChart
 						{...props}
 						t={t}
