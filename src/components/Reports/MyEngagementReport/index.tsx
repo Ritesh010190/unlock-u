@@ -298,13 +298,7 @@ const MyEngagementReport: React.FC<any> = (props: any) => {
 						color1={color1}
 						color2={color2}
 						color3={color3}
-						labels= {
-							[
-								t('meLabel'),
-								t('myTeamsMemberLabel'),
-								t('orgMembersLabel'),
-							]
-						}
+						labels={[t('meLabel'), t('myTeamsMemberLabel'), t('orgMembersLabel')]}
 					/>
 				</Box>
 				<Box className='report-col col-two-thirds'>
@@ -318,13 +312,7 @@ const MyEngagementReport: React.FC<any> = (props: any) => {
 						dataLoaded={dataLoaded}
 						maxValueRecord={maxValueRecord}
 						reportsData={reportsData}
-						labels= {
-							[
-								t('meLabel'),
-								t('myTeamsMemberLabel'),
-								t('orgMembersLabel'),
-							]
-						}
+						labels={[t('meLabel'), t('myTeamsMemberLabel'), t('orgMembersLabel')]}
 					/>
 				</Box>
 			</Box>

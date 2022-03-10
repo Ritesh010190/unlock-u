@@ -199,21 +199,15 @@ export class Line extends SampleBase {
 							<List component='ul' disablePadding>
 								<ListItem>
 									<Typography className='legend-cirlce' style={{ background: this.props.color1 }}></Typography>
-									<Typography variant='body2'>
-										{this.props.labels[0]}
-									</Typography>
+									<Typography variant='body2'>{this.props.labels[0]}</Typography>
 								</ListItem>
 								<ListItem>
 									<Typography className='legend-cirlce' style={{ background: this.props.color2 }}></Typography>
-									<Typography variant='body2'>
-								{this.props.labels[1]}
-									</Typography>
+									<Typography variant='body2'>{this.props.labels[1]}</Typography>
 								</ListItem>
 								<ListItem>
 									<Typography className='legend-cirlce' style={{ background: this.props.color3 }}></Typography>
-									<Typography variant='body2'>
-								{this.props.labels[2]}
-									</Typography>
+									<Typography variant='body2'>{this.props.labels[2]}</Typography>
 								</ListItem>
 							</List>
 						</Box>

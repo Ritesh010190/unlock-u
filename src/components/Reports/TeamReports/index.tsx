@@ -216,10 +216,10 @@ const TeamReports = (props: any) => {
 				myTeamMemberProgressDetails: myTeamMemberProgressDetails,
 			});
 			setDataLoaded(true);
-			
+
 			let data = Object.assign({}, apiRes.data.entity.teamProgressOverall);
-			data.myProgress =apiRes.data.entity.teamProgressOverall.myOrgMemberProgress;
-			data.myOrgMemberProgress = apiRes.data.entity.teamProgressOverall.myProgress;
+			data.myOrgMemberProgress = apiRes.data.entity.teamProgressOverall.myTeamMemberProgress;
+			data.myTeamMemberProgress = apiRes.data.entity.teamProgressOverall.myOrgMemberProgress;
 			setOverAllProgress(data);
 			//setIsReportDataAvailable(true);
 		} else if (apiRes && apiRes.data.status === 204) {
@@ -262,13 +262,7 @@ const TeamReports = (props: any) => {
 						color2={'#45E7BA'}
 						color3={'#FA989D'}
 						overAllProgress={overAllProgress}
-						labels= {
-							[
-								t('orgLabel'),
-								t('mostProgressedTeamLabel'),
-								t('myTeamsLabel'),
-							]
-						}
+						labels={[t('myTeamsLabel'), t('orgLabel'), t('mostProgressedTeamLabel')]}
 					/>
 				</Box>
 				<Box className='report-col col-two-thirds'>
@@ -282,13 +276,7 @@ const TeamReports = (props: any) => {
 						color1={'#8FC3F6'}
 						color2={'#45E7BA'}
 						color3={'#FA989D'}
-						labels= {
-							[
-								t('myTeamsLabel'),
-								t('mostProgressedTeamLabel'),
-								t('orgLabel'),
-							]
-						}
+						labels={[t('myTeamsLabel'), t('mostProgressedTeamLabel'), t('orgLabel')]}
 					/>
 				</Box>
 			</Box>

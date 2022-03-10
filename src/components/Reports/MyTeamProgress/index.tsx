@@ -312,13 +312,7 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 						color3={'#FA989D'}
 						teams={teams}
 						checkedTeam={checkedTeam}
-						labels= {
-							[
-								t('meLabel'),
-								t('myTeamsMemberLabel'),
-								t('orgMembersLabel'),
-							]
-						}
+						labels={[t('meLabel'), t('myTeamsMemberLabel'), t('orgMembersLabel')]}
 					/>
 				</Box>
 				<Box className='report-col col-two-thirds'>
@@ -333,13 +327,7 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 						color2={'#8FC3F6'}
 						color3={'#FA989D'}
 						maxValueRecord={maxValueRecord}
-						labels= {
-							[
-								t('meLabel'),
-								t('myTeamsMemberLabel'),
-								t('orgMembersLabel'),
-							]
-						}
+						labels={[t('meLabel'), t('myTeamsMemberLabel'), t('orgMembersLabel')]}
 					/>
 				</Box>
 			</Box>
