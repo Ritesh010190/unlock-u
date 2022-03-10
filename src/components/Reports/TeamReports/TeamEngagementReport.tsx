@@ -153,7 +153,7 @@ const TeamEngagementReport: React.FC<any> = (props: any) => {
 	const getOverAllProgress = async () => {
 		let data = {};
 		let teamList = [];
-		if (tabSelectedTeam != 'All') {
+		if (tabSelectedTeam != 'All' && tabSelectedTeam !== 0) {
 			teamList.push(tabSelectedTeam);
 		}
 		if (anchorEl) {
@@ -308,6 +308,7 @@ const TeamEngagementReport: React.FC<any> = (props: any) => {
 						color1={color1}
 						color2={color2}
 						color3={color3}
+						labels={[t('myTeamsLabel'), t('mostEngaggedTeamLabel'), t('orgLabel')]}
 					/>
 				</Box>
 				<Box className='report-col col-two-thirds'>
@@ -321,6 +322,7 @@ const TeamEngagementReport: React.FC<any> = (props: any) => {
 						dataLoaded={dataLoaded}
 						maxValueRecord={maxValueRecord}
 						reportsData={reportsData}
+						labels={[t('myTeamsLabel'), t('mostEngaggedTeamLabel'), t('orgLabel')]}
 					/>
 				</Box>
 			</Box>

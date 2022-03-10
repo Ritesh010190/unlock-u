@@ -61,7 +61,7 @@ export class Line extends SampleBase {
 										this.props.maxValueRecord && this.props.maxValueRecord.progress > -1
 											? this.props.maxValueRecord.progress < 90 && this.props.maxValueRecord.progress > 20
 												? this.props.maxValueRecord.progress + 10
-												: 50
+												: 100
 											: 100,
 									interval: 10,
 									majorTickLines: { width: 0 },
@@ -199,23 +199,15 @@ export class Line extends SampleBase {
 							<List component='ul' disablePadding>
 								<ListItem>
 									<Typography className='legend-cirlce' style={{ background: this.props.color1 }}></Typography>
-									<Typography variant='body2'>
-										{!this.props.teamOkrProgress ? this.props.t('meLabel') : this.props.t('myTeamsLabel')}
-									</Typography>
+									<Typography variant='body2'>{this.props.labels[0]}</Typography>
 								</ListItem>
 								<ListItem>
 									<Typography className='legend-cirlce' style={{ background: this.props.color2 }}></Typography>
-									<Typography variant='body2'>
-										{!this.props.teamOkrProgress
-											? this.props.t('myTeamsMemberLabel')
-											: this.props.t('mostProgressedTeamLabel')}
-									</Typography>
+									<Typography variant='body2'>{this.props.labels[1]}</Typography>
 								</ListItem>
 								<ListItem>
 									<Typography className='legend-cirlce' style={{ background: this.props.color3 }}></Typography>
-									<Typography variant='body2'>
-										{!this.props.teamOkrProgress ? this.props.t('orgMembersLabel') : this.props.t('orgLabel')}
-									</Typography>
+									<Typography variant='body2'>{this.props.labels[2]}</Typography>
 								</ListItem>
 							</List>
 						</Box>
