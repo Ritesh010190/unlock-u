@@ -1,0 +1,196 @@
+@import '../styles/globalVariable.scss';
+
+/**drawer outer css start here**/
+.okr-right-panel.ok-cfr-panel {
+	.MuiDrawer-paper {
+		background: $backgroundColor1;
+	}
+	.drawer-area {
+		.drawer-content {
+			max-height: 100vh;
+			.okr-drawer-content {
+				padding: 0;
+				min-height: 100vh;
+				.okr-drawer-content-inner {
+					padding: 0;
+					@include flex;
+					flex-direction: column;
+					height: 100vh;
+				}
+			}
+		}
+	}
+}
+/**cfr head css start here**/
+.cfr-head {
+	padding: 1.5em 5em 1.125em;
+	@include box-shadow(0px 0px 5px $color3Light4);
+	.comment-edit {
+		@include flex;
+		align-items: center;
+		margin-bottom: 1.25em;
+
+		.MuiInputBase-root {
+			padding: 0em 1em;
+			border: 1.4px solid $color2Light1;
+			height: auto;
+			@include border-radius(6px);
+			@include transition-value(0.25s);
+			&:before,
+			&:after {
+				display: none;
+			}
+			&.MuiInputBase-adornedStart {
+				padding-left: 5px;
+				.MuiInputAdornment-positionStart {
+					margin-right: 2px;
+					svg {
+						width: 10px;
+						height: 10px;
+						path {
+							fill: $color1;
+							stroke: $color1;
+						}
+					}
+				}
+			}
+			#comment-text-field {
+				font-size: $textSize3;
+				line-height: $lineHeightBody;
+				color: $color3;
+				padding: 6px 0;
+				min-height: 25px;
+			}
+		}
+		.MuiAvatar-root {
+			width: 30px;
+			height: 30px;
+			margin-right: 1.28em;
+		}
+	}
+	.count-head {
+		p {
+			color: $color3;
+		}
+	}
+}
+/**okr name**/
+.okr-name {
+	margin-bottom: 0.57em;
+	h4 {
+		opacity: 0.7;
+		font-weight: normal !important;
+		margin-bottom: 0.42em;
+	}
+}
+/**okr drawer inner tabs css start here**/
+.okr-drawer-tabs {
+	min-height: auto !important;
+	margin-bottom: 1.75em;
+	.MuiTab-root {
+		min-width: auto;
+		min-height: 22px;
+		opacity: 1;
+		font-size: $textSize1;
+		font-weight: normal;
+		color: $color3;
+		padding: 0;
+		margin-right: 2.5em;
+		.MuiTab-wrapper {
+			@include flex;
+			@include align-items-center;
+
+			flex-direction: unset;
+			svg {
+				width: 1em;
+				height: 1em;
+				margin: 0 0.3125em 0 0;
+			}
+			span {
+				font-size: $textSize2;
+				line-height: $lineHeightSmall;
+				font-weight: $fontWeightMed;
+				margin-left: 2px;
+			}
+		}
+		svg {
+			path,
+			rect,
+			circle {
+				fill: $color3;
+			}
+		}
+		&.Mui-selected {
+			color: $color1;
+			svg {
+				path,
+				rect,
+				circle {
+					fill: $color1;
+				}
+			}
+		}
+		&:last-child {
+			margin-right: 0;
+		}
+	}
+	.MuiTabs-indicator {
+		display: none;
+	}
+}
+.tabs-panel-content {
+	padding: 2em 5em;
+	flex: 1 1;
+	[role='tabpanel'] {
+		height: 100%;
+		> div {
+			height: 100%;
+		}
+	}
+	.tab-panel-inner {
+		&.no-record-available {
+			@include flex;
+			@include align-items-center;
+			@include justify-content(center);
+			height: 100%;
+		}
+	}
+}
+
+/**no record message css start here**/
+.cfr-no-record {
+	text-align: center;
+	.no-record-area {
+		max-width: 480px;
+		margin: 0 auto;
+		object {
+			margin-bottom: 20px;
+		}
+	}
+}
+
+/**notes list css start here**/
+.notes-list {
+	padding: 0;
+	li {
+		display: block;
+		padding: 12px 10px;
+		border-bottom: 1px solid $color2Light1;
+		background: #feede3;
+		p {
+			color: $color3;
+			font-weight: normal;
+		}
+		h5 {
+			@extend p;
+			line-height: $lineHeightH4;
+			margin-bottom: 8px;
+			a {
+				color: $color1;
+			}
+			strong {
+				font-weight: $fontWeightBold;
+			}
+		}
+	}
+}
