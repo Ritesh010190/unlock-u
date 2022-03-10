@@ -5,6 +5,8 @@ import { useTranslation } from 'react-i18next';
 import { ReportsIcon, TeamReportsIcon, OrgReportsIcon, OrgIcon } from './svg/CommonSvgIcon';
 import { PopperMenu } from '../Admin/CommonComponent/PopperMenu';
 import { BottomArrowIcon } from '../Admin/svg/CommonSvgIcon';
+import { getLocalStorageItem } from '../../services/StorageService';
+import { getUserName, getUserDetails } from '../../config/utils';
 
 export const ReportTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;
@@ -36,38 +38,60 @@ function a11yProps(index: number) {
 }
 
 export const HeaderTabs: React.FC<any> = (props) => {
-	const { handleTabChange = {}, tabSelected = 0 } = props;
+	const {
+		handleTabChange = {},
+		tabSelected = 0,
+		setTabSelectedTeam,
+		getLeadingTeamsReports,
+		leadingTeamsReport,
+	} = props;
 	const { t } = useTranslation();
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
+	const loggedInUserDetail = getUserDetails();
+
 	const handleClick = (event: any) => {
 		setAnchorEl(anchorEl ? null : event.currentTarget);
 		setOpen(true);
+		if (!leadingTeamsReport || leadingTeamsReport.length === 0) {
+			prepareTeamsData();
+		}
 	};
-	const handleClose = () => {
+	const prepareTeamsData = async () => {
+		const currentCycleId = getLocalStorageItem('currentCycleId') || 0;
+		let data = `cycleId=${currentCycleId}`;
+		await getLeadingTeamsReports(data);
+	};
+	const handleClose = (teamId: any) => {
 		setAnchorEl(null);
 		setOpen(false);
+		setTabSelectedTeam(teamId);
 	};
 
 	return (
 		<>
 			<Tabs className='admin-tabs report-tabs' value={tabSelected} onChange={handleTabChange} aria-label='Report Tabs'>
 				<Tab icon={<ReportsIcon />} label={t('myReportsLabel')} value={0} {...a11yProps(0)} />
-				<Tab
-					aria-haspopup='true'
-					onClick={handleClick}
-					icon={<TeamReportsIcon />}
-					label={
-						<>
-							{t('teamReportsLabel')}
-							<BottomArrowIcon />
-						</>
-					}
-					value={1}
-					className={open ? 'menu-open' : ''}
-					{...a11yProps(1)}
-				/>
-				<Tab icon={<OrgReportsIcon />} label={t('orgReportLabel')} value={2} {...a11yProps(2)} />
+				{loggedInUserDetail.isTeamLeader !== false && (
+					<Tab
+						aria-haspopup='true'
+						icon={<TeamReportsIcon />}
+						label={
+							<>
+								{t('teamReportsLabel')}
+								<span onClick={handleClick}>
+									<BottomArrowIcon />
+								</span>
+							</>
+						}
+						value={1}
+						className={open ? 'menu-open' : ''}
+						{...a11yProps(1)}
+					/>
+				)}
+				{(loggedInUserDetail.roleId === 1 || loggedInUserDetail.roleId === 2) && (
+					<Tab icon={<OrgReportsIcon />} label={t('orgReportLabel')} value={2} {...a11yProps(2)} />
+				)}
 			</Tabs>
 			<PopperMenu
 				anchorEl={anchorEl}
@@ -79,7 +103,11 @@ export const HeaderTabs: React.FC<any> = (props) => {
 				{...props}
 				children={
 					<>
-						<ListItem onClick={handleClose}>
+						<ListItem
+							onClick={() => {
+								handleClose('All');
+							}}
+						>
 							<ListItemAvatar>
 								<Avatar className='all-team'>
 									<OrgIcon />
@@ -87,22 +115,24 @@ export const HeaderTabs: React.FC<any> = (props) => {
 							</ListItemAvatar>
 							<ListItemText primary={'All Teams'} />
 						</ListItem>
-						<ListItem onClick={handleClose}>
-							<ListItemAvatar>
-								<Avatar>GM</Avatar>
-							</ListItemAvatar>
-							<ListItemText primary={'Infopro Learning'} />
-						</ListItem>
-						<ListItem onClick={handleClose}>
-							<ListItemAvatar>
-								<Avatar
-									src={
-										'https://unlockokrblobcdndev.azureedge.net/e648628f-f65c-40cc-8a28-c601daf26a89/ProfileImage/2cae35e2-ba69-44bd-9d59-91875e3e3bd7.jpg'
-									}
-								></Avatar>
-							</ListItemAvatar>
-							<ListItemText primary={'Unlock Talent'} />
-						</ListItem>
+						{leadingTeamsReport.map((team: any) => {
+							return (
+								<ListItem
+									onClick={() => {
+										handleClose(team.teamId);
+									}}
+								>
+									<ListItemAvatar>
+										{team.imagePath ? (
+											<Avatar src={team.imagePath} />
+										) : (
+											<Avatar>{getUserName({ fullName: team.teamName, firstName: '', lastName: '' })}</Avatar>
+										)}
+									</ListItemAvatar>
+									<ListItemText primary={team.teamName} />
+								</ListItem>
+							);
+						})}
 					</>
 				}
 			></PopperMenu>
