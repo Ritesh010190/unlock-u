@@ -1707,9 +1707,7 @@ export const OkrListing: React.FC<any> = (props) => {
 
 		if (goalType === 2) {
 			const findKrLength = okr && okr.myGoalsDetails ? okr.myGoalsDetails?.length : 0;
-			let hasContributor = keyData?.contributors.filter(
-				(item: any) => item.employeeId !== userDetail.employeeId
-			)
+			let hasContributor = keyData?.contributors.filter((item: any) => item.employeeId !== userDetail.employeeId);
 			if (findKrLength === 1) {
 				message = t('keyAlignedObjective');
 			} else if (Boolean(hasContributor) && hasContributor.length > 0) {

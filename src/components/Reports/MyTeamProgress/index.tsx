@@ -11,7 +11,13 @@ import _ from 'lodash';
 import moment from 'moment';
 
 const MyTeamsProgress: React.FC<any> = (props: any) => {
-	const { getOkrProgressDetails, okrNatures, getMyLeadingTeamsDetails, myLeadingTeams, setIsReportDataAvailable } = props;
+	const {
+		getOkrProgressDetails,
+		okrNatures,
+		getMyLeadingTeamsDetails,
+		myLeadingTeams,
+		setIsReportDataAvailable,
+	} = props;
 	const { t } = useTranslation();
 	const [nature, setNature] = React.useState<any>([]);
 	const [teams, setTeams] = React.useState<any>([]);

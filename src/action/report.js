@@ -175,7 +175,6 @@ export const getTeamOkrProgressDetails = (data) => {
 	};
 };
 
-
 /** Get my Leading team  */
 const fetchMyLeadingTeamPending = () => ({
 	type: actionTypes.FETCH_MY_LEADING_TEAM_PENDING,
