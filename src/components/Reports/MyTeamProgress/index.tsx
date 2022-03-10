@@ -41,7 +41,6 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 
 	React.useEffect(() => {
 		if (resetClicked) {
-			handleFilterBtnClick();
 			getTeamProgress();
 		}
 	}, [resetClicked]);
@@ -263,6 +262,9 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 		});
 		setNature(updateNature);
 		setTeams(updateTeams);
+		setNaturePreviousState(updateNature);
+		setTeamsPreviousState(updateTeams);
+		setAnchorEl((prev) => !prev);
 		setResetClicked(true);
 	};
 
