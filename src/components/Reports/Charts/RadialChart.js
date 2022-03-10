@@ -114,7 +114,7 @@ export default class RadialChart extends SampleBase {
 										color={this.props.color3}
 										pointerWidth={20}
 										type='RangeBar'
-										roundedCornerRadius={15}
+										roundedCornerRadius={this.props.overAllProgress.myOrgMemberProgress !== 100 ? 15 : 0}
 									/>
 									<PointerDirective
 										animation={{ enable: true }}
@@ -127,7 +127,7 @@ export default class RadialChart extends SampleBase {
 										}
 										pointerWidth={20}
 										type='RangeBar'
-										roundedCornerRadius={15}
+										roundedCornerRadius={this.props.overAllProgress.myTeamMemberProgress !== 100 ? 15 : 0}
 									/>
 									<PointerDirective
 										animation={{ enable: true }}
@@ -136,7 +136,7 @@ export default class RadialChart extends SampleBase {
 										color={this.props.color1}
 										pointerWidth={20}
 										type='RangeBar'
-										roundedCornerRadius={15}
+										roundedCornerRadius={this.props.overAllProgress.myProgress !== 100 ? 15 : 0}
 									/>
 								</PointersDirective>
 							</AxisDirective>
