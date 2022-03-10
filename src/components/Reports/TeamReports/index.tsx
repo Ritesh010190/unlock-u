@@ -36,6 +36,7 @@ const TeamReports = (props: any) => {
 	const currentCycleId = getLocalStorageItem('currentCycleId') || 0;
 	const [teamsPreviousState, setTeamsPreviousState] = React.useState<any>([]);
 	const [resetClicked, setResetClicked] = React.useState<boolean>(false);
+	const [maxValueRecord, setMaxValueRecord] = React.useState<any>({});
 
 	const cycleId = getLocalStorageItem('cycleId') || 0;
 	const cycleEndDate = getLocalStorageItem('cycleEndDate') || '';
@@ -73,7 +74,6 @@ const TeamReports = (props: any) => {
 	useEffect(() => {
 		if (resetClicked) {
 			getTeamProgress();
-			handleFilterBtnClick();
 		}
 	}, [resetClicked]);
 
@@ -81,17 +81,6 @@ const TeamReports = (props: any) => {
 		setTeamsPreviousState(teams);
 		handleFilterBtnClick();
 		getTeamProgress();
-	};
-
-	const handleResetFilter = () => {
-		let updateTeams = teams.map((item: any) => {
-			return {
-				...item,
-				isChecked: true,
-			};
-		});
-		setTeams(updateTeams);
-		setResetClicked(true);
 	};
 
 	const handleFilterBtnClick = () => {
@@ -106,7 +95,8 @@ const TeamReports = (props: any) => {
 
 	React.useEffect(() => {
 		if (leadingTeams.length) {
-			let checkItem = leadingTeams.map((item: any) => {
+			let allTeams = [...leadingTeams]
+			let checkItem = allTeams.map((item: any) => {
 				return {
 					...item,
 					isChecked: true,
@@ -128,15 +118,17 @@ const TeamReports = (props: any) => {
 	}, [anchorEl]);
 
 	React.useEffect(() => {
+		let allTeams;
 		if (teams.length) {
 			validateFilter();
-			let allTeams = teams.filter((item: any) => item.isChecked).length === teams.length;
+			allTeams = teams.filter((item: any) => item.isChecked).length === teams.length;
 			if (!allTeams) {
 				setIsFilterChanged(true);
 			} else {
 				setIsFilterChanged(false);
 			}
 		}
+		setTeams(teams);
 	}, [teams]);
 
 	React.useEffect(() => {
@@ -186,6 +178,7 @@ const TeamReports = (props: any) => {
 				okrNatureIds: [],
 			};
 		}
+		setResetClicked(false);
 		const apiRes = await getTeamOkrProgressDetails(data);
 		if (apiRes && apiRes.data.status === 200) {
 			setOverAllProgress(apiRes.data.entity.teamProgressOverall);
@@ -215,6 +208,15 @@ const TeamReports = (props: any) => {
 				x: new Date(apiRes.data?.entity.teamProgressOverall.progressDate),
 				y: apiRes.data?.entity.teamProgressOverall.teamProgress,
 			};
+
+			let allRecords = [
+				...apiRes.data?.entity.teamOrgMemberProgressDetails,
+				...apiRes.data?.entity?.teamProgressDetails,
+				...apiRes.data?.entity?.teamMostProgressDetails,
+			];
+			let maxVal = _.maxBy(allRecords, 'progress');
+			setMaxValueRecord(maxVal);
+
 			setReportsData({
 				...reportsData,
 				myOrgMemberProgressDetails: myOrgs,
@@ -226,6 +228,19 @@ const TeamReports = (props: any) => {
 		} else if (apiRes && apiRes.data.status === 204) {
 			//setIsReportDataAvailable(false);
 		}
+	};
+
+	const handleResetFilter = () => {
+		let updateTeams = teams.map((item: any) => {
+			return {
+				...item,
+				isChecked: true,
+			};
+		});
+		setTeams(updateTeams);
+		setTeamsPreviousState(updateTeams);
+		setAnchorEl(false);
+		setResetClicked(true);
 	};
 
 	return (
@@ -276,6 +291,7 @@ const TeamReports = (props: any) => {
 						color1={'#8FC3F6'}
 						color2={'#45E7BA'}
 						color3={'#FA989D'}
+						maxValueRecord={maxValueRecord}
 					/>
 				</Box>
 			</Box>
