@@ -35,6 +35,7 @@ const TeamReports = (props: any) => {
 	const [filterSelectionError, setFilterSelectionError] = React.useState<boolean>(false);
 	const currentCycleId = getLocalStorageItem('currentCycleId') || 0;
 	const [teamsPreviousState, setTeamsPreviousState] = React.useState<any>([]);
+	const [resetClicked, setResetClicked] = React.useState<boolean>(false);
 
 	const cycleId = getLocalStorageItem('cycleId') || 0;
 	const cycleEndDate = getLocalStorageItem('cycleEndDate') || '';
@@ -69,7 +70,12 @@ const TeamReports = (props: any) => {
 		}
 	};
 
-	const handleClearAllFilter = () => {};
+	useEffect(() => {
+		if (resetClicked) {
+			getTeamProgress();
+			handleFilterBtnClick();
+		}
+	}, [resetClicked]);
 
 	const handleApplyFilter = () => {
 		setTeamsPreviousState(teams);
@@ -85,7 +91,7 @@ const TeamReports = (props: any) => {
 			};
 		});
 		setTeams(updateTeams);
-		handleFilterBtnClick();
+		setResetClicked(true);
 	};
 
 	const handleFilterBtnClick = () => {
@@ -284,7 +290,7 @@ const TeamReports = (props: any) => {
 				color2={'#45E7BA'}
 				color3={'#FA989D'}
 			/>
-			<TeamLoadDistribution {...props} />
+			{/* <TeamLoadDistribution {...props} /> */}
 		</>
 	);
 };
