@@ -166,7 +166,7 @@ const TeamReports = (props: any) => {
 				cycleId: Number(cycleId) || 0,
 				cycleStartDate: new Date(cycleStartDate),
 				cycleEndDate: new Date(cycleEndDate),
-				teamIds: _.map(getFilterList, 'teamId'),
+				teamIds: _.map(getFilterList, 'teamId') || [],
 				okrNatureIds: [],
 			};
 		} else {

@@ -162,7 +162,7 @@ const TeamEngagementReport: React.FC<any> = (props: any) => {
 			data = {
 				cycleStartDate: new Date(cycleStartDate),
 				cycleEndDate: new Date(cycleEndDate),
-				teamIds: _.map(getFilterList, 'teamId'),
+				teamIds: _.map(getFilterList, 'teamId') || [],
 			};
 		} else {
 			data = {
