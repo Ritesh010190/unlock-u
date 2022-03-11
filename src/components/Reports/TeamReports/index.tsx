@@ -279,7 +279,7 @@ const TeamReports = (props: any) => {
 						{t('overallPerformanceLabel')}
 						<span>
 							{t('overAllCurrentDate', { currentDate: moment(overAllProgress?.progressDate).format('DD-MM-YYYY') })}
-						</span>	
+						</span>
 					</Typography>
 					<RadialChart
 						{...props}
