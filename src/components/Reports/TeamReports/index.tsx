@@ -95,7 +95,7 @@ const TeamReports = (props: any) => {
 
 	React.useEffect(() => {
 		if (leadingTeams.length) {
-			let allTeams = [...leadingTeams]
+			let allTeams = [...leadingTeams];
 			let checkItem = allTeams.map((item: any) => {
 				return {
 					...item,
@@ -220,7 +220,7 @@ const TeamReports = (props: any) => {
 
 			setReportsData({
 				...reportsData,
-				myOrgMemberProgressDetails: myTeamMemberProgressDetails ,
+				myOrgMemberProgressDetails: myTeamMemberProgressDetails,
 				myTeamMemberProgressDetails: myOrgs,
 				myProgressDetails: myProgressDetails,
 			});
