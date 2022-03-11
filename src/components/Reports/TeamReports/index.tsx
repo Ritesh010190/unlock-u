@@ -11,7 +11,7 @@ import { getLocalStorageItem } from '../../../services/StorageService';
 import _ from 'lodash';
 import { getUserDetails } from '../../../config/utils';
 import TeamEngagementReport from './TeamEngagementReport';
-import TeamLoadDistribution from '../TeamLoadDistribution';
+import moment from 'moment';
 
 const TeamReports = (props: any) => {
 	const {
@@ -95,7 +95,7 @@ const TeamReports = (props: any) => {
 
 	React.useEffect(() => {
 		if (leadingTeams.length) {
-			let allTeams = [...leadingTeams]
+			let allTeams = [...leadingTeams];
 			let checkItem = allTeams.map((item: any) => {
 				return {
 					...item,
@@ -203,23 +203,26 @@ const TeamReports = (props: any) => {
 					y: myDetail.progress,
 				};
 			});
-			let myTeamMemberProgressDetails = {
-				...apiRes.data?.entity.teamProgressOverall,
-				x: new Date(apiRes.data?.entity.teamProgressOverall.progressDate),
-				y: apiRes.data?.entity.teamProgressOverall.teamProgress,
-			};
+			let myTeamMemberProgressDetails = apiRes.data?.entity?.teamMostProgressDetails.map((myDetail: any) => {
+				return {
+					...myDetail,
+					x: new Date(myDetail.date),
+					y: myDetail.progress,
+				};
+			});
 			let allRecords = [
 				...apiRes.data?.entity?.teamOrgMemberProgressDetails,
 				...apiRes.data?.entity?.teamProgressDetails,
+				...apiRes.data?.entity?.teamMostProgressDetails,
 			];
 			let maxVal = _.maxBy(allRecords, 'progress');
 			setMaxValueRecord(maxVal);
 
 			setReportsData({
 				...reportsData,
-				myOrgMemberProgressDetails: myOrgs,
+				myOrgMemberProgressDetails: myTeamMemberProgressDetails,
+				myTeamMemberProgressDetails: myOrgs,
 				myProgressDetails: myProgressDetails,
-				myTeamMemberProgressDetails: myTeamMemberProgressDetails,
 			});
 			setDataLoaded(true);
 
@@ -272,7 +275,12 @@ const TeamReports = (props: any) => {
 			</Box>
 			<Box className='reports-card col-full'>
 				<Box className='report-col col-one-third'>
-					<Typography variant='h4'>{t('overallPerformanceLabel')}</Typography>
+					<Typography variant='h4'>
+						{t('overallPerformanceLabel')}
+						<span>
+							{t('overAllCurrentDate', { currentDate: moment(overAllProgress?.progressDate).format('DD-MM-YYYY') })}
+						</span>	
+					</Typography>
 					<RadialChart
 						{...props}
 						t={t}
@@ -296,7 +304,7 @@ const TeamReports = (props: any) => {
 						color2={'#45E7BA'}
 						color3={'#FA989D'}
 						maxValueRecord={maxValueRecord}
-						labels={[t('myTeamsLabel'), t('mostProgressedTeamLabel'), t('orgLabel')]}
+						labels={[t('myTeamsLabel'), t('orgLabel'), t('mostProgressedTeamLabel')]}
 					/>
 				</Box>
 			</Box>
