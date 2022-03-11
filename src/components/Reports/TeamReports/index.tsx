@@ -95,7 +95,7 @@ const TeamReports = (props: any) => {
 
 	React.useEffect(() => {
 		if (leadingTeams.length) {
-			let allTeams = [...leadingTeams]
+			let allTeams = [...leadingTeams];
 			let checkItem = allTeams.map((item: any) => {
 				return {
 					...item,
@@ -203,23 +203,26 @@ const TeamReports = (props: any) => {
 					y: myDetail.progress,
 				};
 			});
-			let myTeamMemberProgressDetails = {
-				...apiRes.data?.entity.teamProgressOverall,
-				x: new Date(apiRes.data?.entity.teamProgressOverall.progressDate),
-				y: apiRes.data?.entity.teamProgressOverall.teamProgress,
-			};
+			let myTeamMemberProgressDetails = apiRes.data?.entity?.teamMostProgressDetails.map((myDetail: any) => {
+				return {
+					...myDetail,
+					x: new Date(myDetail.date),
+					y: myDetail.progress,
+				};
+			});
 			let allRecords = [
 				...apiRes.data?.entity?.teamOrgMemberProgressDetails,
 				...apiRes.data?.entity?.teamProgressDetails,
+				...apiRes.data?.entity?.teamMostProgressDetails,
 			];
 			let maxVal = _.maxBy(allRecords, 'progress');
 			setMaxValueRecord(maxVal);
 
 			setReportsData({
 				...reportsData,
-				myOrgMemberProgressDetails: myOrgs,
+				myOrgMemberProgressDetails: myTeamMemberProgressDetails,
+				myTeamMemberProgressDetails: myOrgs,
 				myProgressDetails: myProgressDetails,
-				myTeamMemberProgressDetails: myTeamMemberProgressDetails,
 			});
 			setDataLoaded(true);
 
@@ -276,15 +279,15 @@ const TeamReports = (props: any) => {
 						{t('overallPerformanceLabel')}
 						<span>
 							{t('overAllCurrentDate', { currentDate: moment(overAllProgress?.progressDate).format('DD-MM-YYYY') })}
-						</span>	
+						</span>
 					</Typography>
 					<RadialChart
 						{...props}
 						t={t}
 						teamOkrProgress={true}
 						color1={'#8FC3F6'}
-						color2={'#45E7BA'}
-						color3={'#FA989D'}
+						color2={'#FA989D'}
+						color3={'#45E7BA'}
 						overAllProgress={overAllProgress}
 						labels={[t('myTeamsLabel'), t('orgLabel'), t('mostProgressedTeamLabel')]}
 					/>
@@ -298,10 +301,10 @@ const TeamReports = (props: any) => {
 						overAllProgress={overAllProgress}
 						reportsData={reportsData}
 						color1={'#8FC3F6'}
-						color2={'#45E7BA'}
-						color3={'#FA989D'}
+						color2={'#FA989D'}
+						color3={'#45E7BA'}
 						maxValueRecord={maxValueRecord}
-						labels={[t('myTeamsLabel'), t('mostProgressedTeamLabel'), t('orgLabel')]}
+						labels={[t('myTeamsLabel'), t('orgLabel'), t('mostProgressedTeamLabel')]}
 					/>
 				</Box>
 			</Box>

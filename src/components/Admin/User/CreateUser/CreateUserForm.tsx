@@ -289,7 +289,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 								value={getUserFieldData(userDataFields.emailId)}
 								name={t('emailAddressLabel')}
 								onChange={(e) => {
-									handleChange(e, userDataFields.emailId);
+									setUserFieldData(userDataFields.emailId, e.target.value);
 								}}
 								InputLabelProps={{
 									shrink: true,
