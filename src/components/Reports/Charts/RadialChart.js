@@ -124,7 +124,7 @@ export default class RadialChart extends SampleBase {
 										radius='95%'
 										color={
 											this.props.checkedTeam && this.props.checkedTeam.length > 0
-												? this.props.checkedTeam[0].backGroundColorCode
+												? this.props.checkedTeam[0].backGroundColorCode ? this.props.checkedTeam[0].backGroundColorCode : this.props.color2
 												: this.props.color2
 										}
 										pointerWidth={20}

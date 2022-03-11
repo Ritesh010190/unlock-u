@@ -17,6 +17,8 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 		getMyLeadingTeamsDetails,
 		myLeadingTeams,
 		setIsReportDataAvailable,
+		leadingTeams,
+		getLeadingTeamsDetails,
 	} = props;
 	const { t } = useTranslation();
 	const [nature, setNature] = React.useState<any>([]);
@@ -56,6 +58,13 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 		setNature(naturePreviousState);
 		setTeams(teamsPreviousState);
 	};
+
+	React.useEffect(() => {
+		let data = `cycleId=${currentCycleId}`;
+		if (!leadingTeams.length) {
+			getLeadingTeamsDetails(data);
+		}
+	}, [])
 
 	React.useEffect(() => {
 		//Call Team data
@@ -268,8 +277,6 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 		setResetClicked(true);
 	};
 
-	const handleClearAllFilter = () => {};
-
 	return (
 		<>
 			<Box className='reports-head'>
@@ -285,7 +292,6 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 						isSencondFilters={true}
 						teams={teams}
 						handleFilterOption={handleFilterOption}
-						handleClearAllFilter={handleClearAllFilter}
 						handleApplyFilter={handleApplyFilter}
 						handleResetFilter={handleResetFilter}
 						handleFilterBtnClick={handleFilterBtnClick}
@@ -314,6 +320,7 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 						color3={'#FA989D'}
 						teams={teams}
 						checkedTeam={checkedTeam}
+						isTeamReport={true}
 						labels={[t('meLabel'), t('myTeamsMemberLabel'), t('orgMembersLabel')]}
 					/>
 				</Box>
@@ -327,6 +334,7 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 						reportsData={reportsData}
 						color1={'#6C5BFA'}
 						color2={'#8FC3F6'}
+						showLegend={true}
 						color3={'#FA989D'}
 						maxValueRecord={maxValueRecord}
 						labels={[t('meLabel'), t('myTeamsMemberLabel'), t('orgMembersLabel')]}
