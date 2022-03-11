@@ -197,7 +197,7 @@ export class Line extends SampleBase {
 								</SeriesCollectionDirective>
 							</ChartComponent>
 						</Box>
-						{this.props.showLegend &&
+						{this.props.showLegend && (
 							<Box className='chart-legend-default'>
 								<List component='ul' disablePadding>
 									<ListItem>
@@ -214,7 +214,7 @@ export class Line extends SampleBase {
 									</ListItem>
 								</List>
 							</Box>
-						}
+						)}
 					</Box>
 				) : (
 					<Box className='org-loading'>

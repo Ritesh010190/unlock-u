@@ -37,7 +37,7 @@ export default class RadialChart extends SampleBase {
 									fullName: `${this.props.loginUser.firstName} ${this.props.loginUser.lastName}`,
 								})}
 							</Avatar>
-						) : (this.props.checkedTeam && this.props.checkedTeam.teamId && this.props.checkedTeam.teamLogo) ? (
+						) : this.props.checkedTeam && this.props.checkedTeam.teamId && this.props.checkedTeam.teamLogo ? (
 							<Avatar className={''} src={this.props.checkedTeam.teamLogo}></Avatar>
 						) : (
 							<OrgIcon />
@@ -80,7 +80,7 @@ export default class RadialChart extends SampleBase {
 								}}
 								majorTicks={{ height: 0 }}
 								minorTicks={{ height: 0 }}
-							//tooltip='sw'
+								//tooltip='sw'
 							>
 								<RangesDirective>
 									<RangeDirective
@@ -127,7 +127,9 @@ export default class RadialChart extends SampleBase {
 										radius='95%'
 										color={
 											this.props.checkedTeam && this.props.checkedTeam.length > 0
-												? this.props.checkedTeam[0].backGroundColorCode ? this.props.checkedTeam[0].backGroundColorCode : this.props.color2
+												? this.props.checkedTeam[0].backGroundColorCode
+													? this.props.checkedTeam[0].backGroundColorCode
+													: this.props.color2
 												: this.props.color2
 										}
 										pointerWidth={20}

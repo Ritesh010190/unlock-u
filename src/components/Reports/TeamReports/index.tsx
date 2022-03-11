@@ -153,12 +153,12 @@ const TeamReports = (props: any) => {
 			return {
 				...team,
 				isChecked: team.teamId === tabSelectedTeam ? true : false,
-			}
+			};
 		});
 		setTeamsPreviousState(updatedTeam);
 		setTeams(updatedTeam);
 		setDropDownClicked(true);
-	}
+	};
 
 	useEffect(() => {
 		if (dropDownClicked) {

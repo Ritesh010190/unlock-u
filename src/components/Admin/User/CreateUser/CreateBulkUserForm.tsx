@@ -49,7 +49,7 @@ export const CreateBulkUserForm: React.FC<any> = (props) => {
 				showApiMsgs(`${messages} `, 'error');
 			}
 		}
-	}
+	};
 
 	const handleFileChange = async (e: any) => {
 		const file = e.target.files[0];

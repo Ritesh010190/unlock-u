@@ -64,7 +64,7 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 		if (!leadingTeams.length) {
 			getLeadingTeamsDetails(data);
 		}
-	}, [])
+	}, []);
 
 	React.useEffect(() => {
 		//Call Team data
