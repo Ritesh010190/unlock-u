@@ -118,9 +118,9 @@ const MyEngagementReport: React.FC<any> = (props: any) => {
 						key === 'myEngagementProgress'
 							? 'Your overall Engagement score'
 							: key === 'myOrgMemberEngagementProgress'
-							? 'Average Engagement score of 100 users in the Org'
+							? 'Average Engagement score of the users in the Org'
 							: key === 'myTeamMemberEngagementProgress'
-							? 'Average Engagement score of 7 members from Teams'
+							? 'Average Engagement score of members from Teams'
 							: '',
 					sales: responseData.myEngagementProgressOverall[key],
 				});
