@@ -115,11 +115,11 @@ const TeamEngagementReport: React.FC<any> = (props: any) => {
 				overAllData.push({
 					color:
 						key === 'myEngagementProgress'
-							? '#6C5BFA'
-							: key === 'myOrgMemberEngagementProgress'
-							? '#FA989D'
-							: key === 'myTeamMemberEngagementProgress'
 							? '#8FC3F6'
+							: key === 'myOrgMemberEngagementProgress'
+							? '#45E7BA'
+							: key === 'myTeamMemberEngagementProgress'
+							? '#FA989D'
 							: '',
 					month:
 						key === 'myEngagementProgress'

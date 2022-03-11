@@ -286,8 +286,8 @@ const TeamReports = (props: any) => {
 						t={t}
 						teamOkrProgress={true}
 						color1={'#8FC3F6'}
-						color2={'#45E7BA'}
-						color3={'#FA989D'}
+						color2={'#FA989D'}
+						color3={'#45E7BA'}
 						overAllProgress={overAllProgress}
 						labels={[t('myTeamsLabel'), t('orgLabel'), t('mostProgressedTeamLabel')]}
 					/>
@@ -301,8 +301,8 @@ const TeamReports = (props: any) => {
 						overAllProgress={overAllProgress}
 						reportsData={reportsData}
 						color1={'#8FC3F6'}
-						color2={'#45E7BA'}
-						color3={'#FA989D'}
+						color2={'#FA989D'}
+						color3={'#45E7BA'}
 						maxValueRecord={maxValueRecord}
 						labels={[t('myTeamsLabel'), t('orgLabel'), t('mostProgressedTeamLabel')]}
 					/>

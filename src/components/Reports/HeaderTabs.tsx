@@ -70,11 +70,10 @@ export const HeaderTabs: React.FC<any> = (props) => {
 					<Tab
 						aria-haspopup='true'
 						icon={<TeamReportsIcon />}
-						onClick={handleClick}
 						label={
 							<>
 								{t('teamReportsLabel')}
-								<span>
+								<span onClick={handleClick}>
 									<BottomArrowIcon />
 								</span>
 							</>

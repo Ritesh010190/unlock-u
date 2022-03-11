@@ -92,6 +92,21 @@ export const CreateUser: React.FC<any> = (props) => {
 	};
 
 	/**
+	 * Validate bulk users 
+	 */
+	const validateBulkUsers = async () => {
+		if (uploadFileData.filePath) {
+			const formData = new FormData();
+			formData.append('formFile', uploadFileData.filePath);
+			const response = await props.validateBulkFileUpload(formData);
+			if (Boolean(response) && response.data && response.data) {
+				setUploadFileData({ ...uploadFileData, filePath: '', fileName: '', fileUploaded: false });
+				return response.data;
+			}
+		}
+	}
+
+	/**
 	 * perform create user api call and show message on error / success
 	 * @param event
 	 */
@@ -232,6 +247,7 @@ export const CreateUser: React.FC<any> = (props) => {
 							setUploadFileData={setUploadFileData}
 							errorLogMessage={errorLogMessage}
 							setErrorLogMessage={setErrorLogMessage}
+							validateBulkUsers={validateBulkUsers}
 						/>
 					</Box>
 				}
