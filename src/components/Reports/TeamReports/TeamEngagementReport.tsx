@@ -153,7 +153,7 @@ const TeamEngagementReport: React.FC<any> = (props: any) => {
 	const getOverAllProgress = async () => {
 		let data = {};
 		let teamList = [];
-		if (tabSelectedTeam != 'All' && tabSelectedTeam !== 0) {
+		if (tabSelectedTeam && tabSelectedTeam != 'All' && tabSelectedTeam !== 0) {
 			teamList.push(tabSelectedTeam);
 		}
 		if (anchorEl) {
