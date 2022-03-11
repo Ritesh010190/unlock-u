@@ -38,13 +38,7 @@ function a11yProps(index: number) {
 }
 
 export const HeaderTabs: React.FC<any> = (props) => {
-	const {
-		handleTabChange = {},
-		tabSelected = 0,
-		setTabSelectedTeam,
-		getLeadingTeamsReports,
-		leadingTeamsReport,
-	} = props;
+	const { handleTabChange = {}, tabSelected = 0, setTabSelectedTeam, getLeadingTeamsDetails, leadingTeams } = props;
 	const { t } = useTranslation();
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -53,14 +47,14 @@ export const HeaderTabs: React.FC<any> = (props) => {
 	const handleClick = (event: any) => {
 		setAnchorEl(anchorEl ? null : event.currentTarget);
 		setOpen(true);
-		if (!leadingTeamsReport || leadingTeamsReport.length === 0) {
+		if (!leadingTeams || leadingTeams.length === 0) {
 			prepareTeamsData();
 		}
 	};
 	const prepareTeamsData = async () => {
 		const currentCycleId = getLocalStorageItem('currentCycleId') || 0;
 		let data = `cycleId=${currentCycleId}`;
-		await getLeadingTeamsReports(data);
+		await getLeadingTeamsDetails(data);
 	};
 	const handleClose = (teamId: any) => {
 		setAnchorEl(null);
@@ -115,7 +109,7 @@ export const HeaderTabs: React.FC<any> = (props) => {
 							</ListItemAvatar>
 							<ListItemText primary={'All Teams'} />
 						</ListItem>
-						{leadingTeamsReport.map((team: any) => {
+						{leadingTeams?.map((team: any) => {
 							return (
 								<ListItem
 									onClick={() => {
