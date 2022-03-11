@@ -73,13 +73,15 @@ export const HeaderTabs: React.FC<any> = (props) => {
 						label={
 							<>
 								{t('teamReportsLabel')}
-								<span onClick={handleClick}>
-									<BottomArrowIcon />
-								</span>
+								{leadingTeams.length > 1 && 
+									<span className='arrowIcon' onClick={handleClick}>
+										<BottomArrowIcon />
+									</span>
+								}
 							</>
 						}
 						value={1}
-						className={open ? 'menu-open' : ''}
+						className={(open && leadingTeams.length > 1) ? 'menu-open' : ''}
 						{...a11yProps(1)}
 					/>
 				)}
