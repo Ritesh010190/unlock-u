@@ -76,7 +76,9 @@
 }
 /**okr name**/
 .okr-name {
-	margin-bottom: 0.57em;
+	border-bottom: 1px solid $color2Light3;
+	padding-bottom: 0.5em;
+	margin-bottom: 0.5em;
 	h4 {
 		opacity: 0.7;
 		font-weight: normal !important;
@@ -233,9 +235,9 @@
 .notes-list {
 	padding: 0;
 	li {
-		display: block;
 		padding: 12px 10px;
 		border-bottom: 1px solid $color2Light1;
+		align-items: flex-start;
 		background: #feede3;
 		p {
 			color: $color3;
@@ -250,6 +252,16 @@
 			}
 			strong {
 				font-weight: $fontWeightBold;
+			}
+		}
+		button {
+			@include border-radius(50%);
+			width: 30px;
+			height: 30px;
+			svg {
+				path {
+					fill: $color3;
+				}
 			}
 		}
 	}

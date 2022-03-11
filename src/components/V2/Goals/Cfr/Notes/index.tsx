@@ -23,7 +23,7 @@ export const Notes: React.FC<any> = (props) => {
 
 				<List className='notes-list'>
 					<ListItem>
-						<Box>
+						<Box className='notes-list-content'>
 							<Typography variant='h5'>
 								<a href='#'>@hannah</a>, <a href='#'>@esther</a> Direct repair of aneurysm, pseudoaneurysm, or excision
 								(partial or total) and graft insertion, with or without patch graft; for ruptured aneurysm, abdominal
@@ -36,12 +36,15 @@ export const Notes: React.FC<any> = (props) => {
 					</ListItem>
 
 					<ListItem>
-						<Typography variant='h5'>
-							Direct <u>repair</u> of aneurysm, pseudoaneurysm, or excision (partial or total) and graft insertion, with
-							or without patch <i>graft</i>; for <strong>ruptured aneurysm</strong>, <a href='#'>@hannah</a> abdominal
-							aorta
-						</Typography>
-						<Typography variant='body2'>Mar 4, 2022 10:18</Typography>
+						<Box className='notes-list-content'>
+							<Typography variant='h5'>
+								Direct <u>repair</u> of aneurysm, pseudoaneurysm, or excision (partial or total) and graft insertion,
+								with or without patch <i>graft</i>; for <strong>ruptured aneurysm</strong>, <a href='#'>@hannah</a>{' '}
+								abdominal aorta
+							</Typography>
+							<Typography variant='body2'>Mar 4, 2022 10:18</Typography>
+						</Box>
+						<OKRButton className='notes-menu-btn' icon={<KebabIcon />} />
 					</ListItem>
 				</List>
 			</Box>
