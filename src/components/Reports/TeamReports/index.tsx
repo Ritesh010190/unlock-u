@@ -155,7 +155,7 @@ const TeamReports = (props: any) => {
 	const getTeamProgress = async () => {
 		let data = {};
 		let teamList = [];
-		if (tabSelectedTeam != 'All' && tabSelectedTeam !== 0) {
+		if (tabSelectedTeam && tabSelectedTeam != 'All' && tabSelectedTeam !== 0) {
 			teamList.push(tabSelectedTeam);
 		}
 		if (anchorEl) {
@@ -166,7 +166,7 @@ const TeamReports = (props: any) => {
 				cycleId: Number(cycleId) || 0,
 				cycleStartDate: new Date(cycleStartDate),
 				cycleEndDate: new Date(cycleEndDate),
-				teamIds: _.map(getFilterList, 'teamId'),
+				teamIds: _.map(getFilterList, 'teamId') || [],
 				okrNatureIds: [],
 			};
 		} else {
@@ -174,7 +174,7 @@ const TeamReports = (props: any) => {
 				cycleId: Number(cycleId) || 0,
 				cycleStartDate: new Date(cycleStartDate),
 				cycleEndDate: new Date(cycleEndDate),
-				teamIds: teamList,
+				teamIds: teamList ? teamList : [],
 				okrNatureIds: [],
 			};
 		}
@@ -279,7 +279,7 @@ const TeamReports = (props: any) => {
 						{t('overallPerformanceLabel')}
 						<span>
 							{t('overAllCurrentDate', { currentDate: moment(overAllProgress?.progressDate).format('DD-MM-YYYY') })}
-						</span>	
+						</span>
 					</Typography>
 					<RadialChart
 						{...props}

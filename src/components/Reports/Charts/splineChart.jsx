@@ -59,8 +59,10 @@ export class Line extends SampleBase {
 									lineStyle: { width: 0 },
 									maximum:
 										this.props.maxValueRecord && this.props.maxValueRecord.progress > -1
-											? this.props.maxValueRecord.progress < 90 && this.props.maxValueRecord.progress > 20
+											? this.props.maxValueRecord.progress < 90 && this.props.maxValueRecord.progress > 10
 												? this.props.maxValueRecord.progress + 10
+												: this.props.maxValueRecord.progress > 90
+												? this.props.maxValueRecord.progress
 												: 50
 											: 100,
 									interval: 10,
