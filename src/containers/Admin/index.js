@@ -67,6 +67,7 @@ import {
 	downloadUserSample,
 	getLicenseDetails,
 	refetchLicenceDetails,
+	validateBulkFileUpload,
 } from '../../action/users';
 import { bindActionCreators } from 'redux';
 import { withRouter } from 'react-router-dom';
@@ -230,6 +231,7 @@ const mapDispatchToProps = (dispatch) =>
 			updateTeam,
 			deleteTeam,
 			assignedEmployeeTeam,
+			validateBulkFileUpload,
 		},
 		dispatch
 	);
