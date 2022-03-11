@@ -153,7 +153,6 @@ const TeamReports = (props: any) => {
 	};
 
 	const getTeamProgress = async () => {
-		debugger;
 		let data = {};
 		let teamList = [];
 		if (tabSelectedTeam && tabSelectedTeam != 'All' && tabSelectedTeam !== 0) {
