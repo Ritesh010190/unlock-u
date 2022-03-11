@@ -24,6 +24,7 @@ export default class RadialChart extends SampleBase {
 	}
 
 	render() {
+		console.log(this.props.checkedTeam);
 		return (
 			<Box className='radial-chart'>
 				<Box className='radial-chart-area'>
@@ -36,6 +37,8 @@ export default class RadialChart extends SampleBase {
 									fullName: `${this.props.loginUser.firstName} ${this.props.loginUser.lastName}`,
 								})}
 							</Avatar>
+						) : (this.props.checkedTeam && this.props.checkedTeam.teamId && this.props.checkedTeam.teamLogo) ? (
+							<Avatar className={''} src={this.props.checkedTeam.teamLogo}></Avatar>
 						) : (
 							<OrgIcon />
 						)}
@@ -77,7 +80,7 @@ export default class RadialChart extends SampleBase {
 								}}
 								majorTicks={{ height: 0 }}
 								minorTicks={{ height: 0 }}
-								//tooltip='sw'
+							//tooltip='sw'
 							>
 								<RangesDirective>
 									<RangeDirective
