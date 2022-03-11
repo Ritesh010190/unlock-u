@@ -50,7 +50,8 @@ export class CombinationChart extends React.Component {
 							color: '#738FB5',
 						},
 					}}
-					height={'275'}
+					height={'245'}
+					opacity={1}
 				>
 					<Inject services={[ColumnSeries, Legend, Tooltip, DataLabel, LineSeries, Category]} />
 					<SeriesCollectionDirective>
