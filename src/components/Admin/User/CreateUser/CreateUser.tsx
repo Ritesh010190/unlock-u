@@ -92,7 +92,7 @@ export const CreateUser: React.FC<any> = (props) => {
 	};
 
 	/**
-	 * Validate bulk users 
+	 * Validate bulk users
 	 */
 	const validateBulkUsers = async () => {
 		if (uploadFileData.filePath) {
@@ -104,7 +104,7 @@ export const CreateUser: React.FC<any> = (props) => {
 				return response.data;
 			}
 		}
-	}
+	};
 
 	/**
 	 * perform create user api call and show message on error / success
