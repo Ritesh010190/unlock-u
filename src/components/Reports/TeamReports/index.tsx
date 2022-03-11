@@ -85,7 +85,7 @@ const TeamReports = (props: any) => {
 
 	const handleFilterBtnClick = () => {
 		setAnchorEl((prev) => !prev);
-		setTeams(teamsPreviousState);
+		// setTeams(teamsPreviousState);
 	};
 
 	const handleClose = (event: any) => {
@@ -128,7 +128,7 @@ const TeamReports = (props: any) => {
 				setIsFilterChanged(false);
 			}
 		}
-		setTeams(teams);
+		// setTeams(teams);
 	}, [teams]);
 
 	React.useEffect(() => {
@@ -140,8 +140,24 @@ const TeamReports = (props: any) => {
 	React.useEffect(() => {
 		if (tabSelectedTeam) {
 			getTeamProgress();
+			updateFilter();
 		}
 	}, [tabSelectedTeam]);
+
+	const updateFilter = () => {
+		// teams, setTeams
+		let allTeams = [...teams];
+
+		// let updatedTeam = allTeams.filter((team) => team.teamId === tabSelectedTeam);
+		let updatedTeam = allTeams.map((team) => {
+			return {
+				...team,
+				isChecked: team.teamId === tabSelectedTeam ? true : false
+			}
+		});
+		setTeamsPreviousState(updatedTeam);
+		setTeams(updatedTeam);
+	}
 
 	const validateFilter = () => {
 		let findFilteredTeams = teams.filter((item: any) => item.isChecked);
@@ -183,8 +199,8 @@ const TeamReports = (props: any) => {
 		if (apiRes && apiRes.data.status === 200) {
 			setOverAllProgress(apiRes.data.entity.teamProgressOverall);
 			setReportsData(apiRes.data.entity);
-			if (teamList.length && apiRes.data.entity.teamProgressOverall.teamProgress > 0) {
-				setCheckedTeam(teamList);
+			if (teamList.length && apiRes.data.entity.teamProgressOverall.myTeamMemberProgress > 0) {
+				setCheckedTeam([]);
 			} else {
 				setCheckedTeam([]);
 			}
@@ -285,6 +301,7 @@ const TeamReports = (props: any) => {
 						{...props}
 						t={t}
 						teamOkrProgress={true}
+						checkedTeam={checkedTeam}
 						color1={'#8FC3F6'}
 						color2={'#FA989D'}
 						color3={'#45E7BA'}
@@ -302,6 +319,7 @@ const TeamReports = (props: any) => {
 						reportsData={reportsData}
 						color1={'#8FC3F6'}
 						color2={'#FA989D'}
+						showLegend={true}
 						color3={'#45E7BA'}
 						maxValueRecord={maxValueRecord}
 						labels={[t('myTeamsLabel'), t('orgLabel'), t('mostProgressedTeamLabel')]}
@@ -316,8 +334,8 @@ const TeamReports = (props: any) => {
 				headTitleTooltip={t('teamEngagementReportTooltip')}
 				teamOkrProgress={true}
 				color1={'#8FC3F6'}
-				color2={'#45E7BA'}
-				color3={'#FA989D'}
+				color2={'#FA989D'}
+				color3={'#45E7BA'}
 			/>
 			{/* <TeamLoadDistribution {...props} /> */}
 		</>
