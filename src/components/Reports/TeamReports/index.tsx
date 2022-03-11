@@ -203,23 +203,26 @@ const TeamReports = (props: any) => {
 					y: myDetail.progress,
 				};
 			});
-			let myTeamMemberProgressDetails = {
-				...apiRes.data?.entity.teamProgressOverall,
-				x: new Date(apiRes.data?.entity.teamProgressOverall.progressDate),
-				y: apiRes.data?.entity.teamProgressOverall.teamProgress,
-			};
+			let myTeamMemberProgressDetails = apiRes.data?.entity?.teamMostProgressDetails.map((myDetail: any) => {
+				return {
+					...myDetail,
+					x: new Date(myDetail.date),
+					y: myDetail.progress,
+				};
+			});
 			let allRecords = [
 				...apiRes.data?.entity?.teamOrgMemberProgressDetails,
 				...apiRes.data?.entity?.teamProgressDetails,
+				...apiRes.data?.entity?.teamMostProgressDetails,
 			];
 			let maxVal = _.maxBy(allRecords, 'progress');
 			setMaxValueRecord(maxVal);
 
 			setReportsData({
 				...reportsData,
-				myOrgMemberProgressDetails: myOrgs,
+				myOrgMemberProgressDetails: myTeamMemberProgressDetails ,
+				myTeamMemberProgressDetails: myOrgs,
 				myProgressDetails: myProgressDetails,
-				myTeamMemberProgressDetails: myTeamMemberProgressDetails,
 			});
 			setDataLoaded(true);
 
@@ -296,7 +299,7 @@ const TeamReports = (props: any) => {
 						color2={'#45E7BA'}
 						color3={'#FA989D'}
 						maxValueRecord={maxValueRecord}
-						labels={[t('myTeamsLabel'), t('mostProgressedTeamLabel'), t('orgLabel')]}
+						labels={[t('myTeamsLabel'), t('orgLabel'), t('mostProgressedTeamLabel')]}
 					/>
 				</Box>
 			</Box>
