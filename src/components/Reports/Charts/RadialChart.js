@@ -51,10 +51,12 @@ export default class RadialChart extends SampleBase {
 							//type: ['Pointer', 'Range', 'Annotation'],
 							enable: true,
 							enableAnimation: false,
-							showAtMousePosition: true,
+							showAtMousePosition: false,
 							//annotationSettings: { template: '<div style="color:#FA989D">CircularGauge</div>', fill: 'black' },
 							// fill: 'red',
-							// template: '<div style="color:#fff; background: rgb(250, 152, 157);">{value}</div>',
+							// external css is not working
+							template:
+								'<div className="tooltip-template" style="background:rgba(78, 78, 87, 0.9);color:#fff;padding:1px 8px;border-radius:2px;font-size:12px;border:1px solid rgba(255,255,255,0.3);box-shadow :0px 0px 10px rgba(0,0,0,0.5)">${value}%</div>',
 						}}
 					>
 						<Inject services={[Annotations, GaugeTooltip]} />

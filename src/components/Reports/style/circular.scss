@@ -74,9 +74,10 @@
 	&.radial-legend-team {
 		ul {
 			li {
-				width: 123px;
+				margin-right: 5px;
 				&:last-child {
-					width: auto;
+					width: 123px;
+					margin-right: 0;
 				}
 			}
 		}
