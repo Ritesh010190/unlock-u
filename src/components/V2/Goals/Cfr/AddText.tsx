@@ -3,7 +3,7 @@ import { Avatar, Box, InputAdornment, TextField } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { AddIconSvg } from '../../../Admin/svg/CommonSvgIcon';
 
-export const CommentEdit: React.FC<any> = (props) => {
+export const AddText: React.FC<any> = (props) => {
 	const { showAvatar, placeholderText } = props;
 	const { t } = useTranslation();
 
