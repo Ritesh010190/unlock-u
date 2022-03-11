@@ -34,7 +34,6 @@ export class CombinationChart extends React.Component {
 					}}
 					primaryYAxis={{
 						title: 'ENGAGEMENT COUNT',
-						maximum: this.props.progress < 90 ? this.props.progress + 10 : 100,
 						interval: 5,
 						titleStyle: {
 							size: '10px',

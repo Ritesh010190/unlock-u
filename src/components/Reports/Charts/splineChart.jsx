@@ -22,6 +22,10 @@ export class Line extends SampleBase {
 		super(...arguments);
 	}
 
+	customLabel = (label) => {
+		console.log(label);
+	}
+
 	render() {
 		return (
 			<Box className='spline-chart'>
@@ -30,6 +34,7 @@ export class Line extends SampleBase {
 						<Box className='spline-chart-area'>
 							<ChartComponent
 								// id='charts'
+								axisLabelRender={this.customLabel}
 								primaryXAxis={{
 									title: 'WEEKS',
 									valueType: 'DateTime',
@@ -59,9 +64,9 @@ export class Line extends SampleBase {
 									lineStyle: { width: 0 },
 									maximum:
 										this.props.maxValueRecord && this.props.maxValueRecord.progress > -1
-											? this.props.maxValueRecord.progress < 90 && this.props.maxValueRecord.progress > 20
+											? this.props.maxValueRecord.progress < 90 && this.props.maxValueRecord.progress > 10
 												? this.props.maxValueRecord.progress + 10
-												: 50
+												: 100
 											: 100,
 									interval: 10,
 									majorTickLines: { width: 0 },
