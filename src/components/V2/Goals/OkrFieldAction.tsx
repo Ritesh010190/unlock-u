@@ -12,6 +12,7 @@ import './style.scss';
 
 export const OkrFieldActions: React.FC<any> = (props) => {
 	const {
+		t,
 		handleListAction,
 		okr,
 		kr,
@@ -118,13 +119,13 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 					<OKRButton
 						className={`task-btn`}
 						icon={<TasksIcon />}
-						title={'Tasks'}
+						title={t('taskCompletedText', { currentTask: 0, toalTask: 5 })}
 						handleClick={(e: any) => handleOpen(e)}
 					/>
 					<OKRButton
 						className={`note-btn`}
 						icon={<NotesIcon />}
-						title={'Notes'}
+						title={t('notesNumberText', { toalNotes: 3 })}
 						handleClick={(e: any) => handleOpen(e)}
 					/>
 					{!isOnlyEdit && showEditLoader && id === showEditLoader.id && showEditLoader.status === 'pending' && (

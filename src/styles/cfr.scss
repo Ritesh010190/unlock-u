@@ -168,6 +168,66 @@
 		}
 	}
 }
+/**Task list css start here**/
+.task-lists{
+	padding: 0;
+	li{
+		@include flex;
+		padding: 0;
+		.task-box{
+			width: calc(100% - 30px);
+			height: 40px;
+			@include flex;
+			align-items: center;
+			@include transition;
+			border: 1.4px solid transparent;
+			p{
+				font-size: $textSize3;
+			}
+			.MuiCheckbox-root{
+				padding: 0.625em;
+				&:hover{
+					background-color: transparent;
+				}
+				svg{
+					width: 14px;
+					height: 14px;
+				}
+			}
+		}
+		&.completed-task{
+			p{
+				color: $color3Light2;
+				text-decoration: line-through;
+			}
+		}
+		.delete-btn{
+			color: $color1;
+			width: 2em;
+			height: 2em;
+			@include transition;
+			opacity: 0;
+			@include border-radius(50%);
+			svg{
+				path{
+					fill: $color1;
+				}
+			}
+			&:hover{
+				background-color: transparent;
+			}
+		}
+		&:hover{
+			.delete-btn{
+				opacity: 1;
+			}
+			.task-box{
+				border: 1.4px solid $color2Light1;
+				@include border-radius(6px);
+			}
+		}
+	}
+}
 
 /**notes list css start here**/
 .notes-list {
