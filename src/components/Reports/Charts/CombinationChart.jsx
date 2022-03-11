@@ -34,7 +34,7 @@ export class CombinationChart extends React.Component {
 					}}
 					primaryYAxis={{
 						title: 'ENGAGEMENT COUNT',
-						interval: 5,
+						interval: Math.round(this.props.progress / 3),
 						titleStyle: {
 							size: '10px',
 							fontWeight: '700',
