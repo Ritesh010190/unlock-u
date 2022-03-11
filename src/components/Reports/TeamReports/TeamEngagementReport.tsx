@@ -153,7 +153,7 @@ const TeamEngagementReport: React.FC<any> = (props: any) => {
 	const getOverAllProgress = async () => {
 		let data = {};
 		let teamList = [];
-		if (tabSelectedTeam != 'All' && tabSelectedTeam !== 0) {
+		if (tabSelectedTeam && tabSelectedTeam != 'All' && tabSelectedTeam !== 0) {
 			teamList.push(tabSelectedTeam);
 		}
 		if (anchorEl) {
@@ -162,7 +162,7 @@ const TeamEngagementReport: React.FC<any> = (props: any) => {
 			data = {
 				cycleStartDate: new Date(cycleStartDate),
 				cycleEndDate: new Date(cycleEndDate),
-				teamIds: _.map(getFilterList, 'teamId'),
+				teamIds: _.map(getFilterList, 'teamId') || [],
 			};
 		} else {
 			data = {

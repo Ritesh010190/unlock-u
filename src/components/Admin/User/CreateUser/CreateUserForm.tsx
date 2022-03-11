@@ -169,7 +169,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 	const handleChange = (e: any, name: any) => {
 		e.preventDefault();
 		const { target } = e;
-		if (target.value.trim().length > 35) {
+		if (target.value.trim().length > 100) {
 			return false;
 		} else {
 			setUserFieldData(name, target.value);
