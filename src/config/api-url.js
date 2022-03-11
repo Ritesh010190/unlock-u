@@ -60,6 +60,7 @@ export const UPDATE_PROFILE = `${UserManagement}/User/UpdateContactDetail`;
 export const UPDATE_PROFILE_PIC = `${UserManagement}/User/UpdateProfileImage`;
 export const DELETE_PROFILE_PIC = `${UserManagement}/User/DeleteImage`;
 export const UPDATE_PROFILE_PASSWORD = `${UserManagement}/User/ChangePassword`;
+export const VALIDATE_BULK_USER = `${OkrUserManagement}/users/bulkValidate`;
 
 export const LICENSE_DETAILS = `${OkrUserManagement}/users/licence`;
 export const LIST_ORG = `${TeamManagement}/organization`;

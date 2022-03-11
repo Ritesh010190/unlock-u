@@ -19,6 +19,7 @@ import {
 	updateProfilePasswordAPI,
 	deleteProfilePicAPI,
 	getLicenseAPI,
+	validateBulkFileUploadAPI,
 } from '../services/UsersService';
 import { showLoader } from './common';
 
@@ -226,3 +227,9 @@ export const refetchLicenceDetails = (error) => ({
 	type: actionTypes.REFETCH_LICENCE_DETAIL,
 	error,
 });
+
+export const validateBulkFileUpload = (data) => {
+	return () => {
+		return validateBulkFileUploadAPI(data);
+	};
+};
