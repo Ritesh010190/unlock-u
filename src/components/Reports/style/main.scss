@@ -218,11 +218,26 @@ body.admin-body-class {
 		}
 		&#report-tabpanel-1 {
 			.MuiTab-wrapper {
-				svg {
-					&:last-child {
+				span {
+					padding: 0 5px;
+					display: block;
+				}
+				.arrowIcon{
+					svg {
 						width: 8px;
 						height: 8px;
-						margin: 3px 0 0 6px;
+						margin: 3px 0 0 0px;
+						path {
+							stroke: $primaryColor2;
+							stroke-width: 2px;
+						}
+					}
+				}				
+				svg {
+					&:nth-child(2) {
+						width: 8px;
+						height: 8px;
+						margin: 3px 0 0 0px;
 						path {
 							stroke: $primaryColor2;
 							stroke-width: 2px;
@@ -317,6 +332,7 @@ body.admin-body-class {
 	&.popper-team-menu {
 		min-width: 270px;
 		max-width: 270px;
+		margin-left: -135px;
 		.MuiAvatar-root {
 			width: 31px;
 			height: 24px;
@@ -332,7 +348,7 @@ body.admin-body-class {
 			}
 		}
 		.MuiPaper-root {
-			margin-top: -0.5625em;
+			//margin-top: -0.5625em;
 			.connnector-icon {
 				left: 4.25em;
 				right: auto;

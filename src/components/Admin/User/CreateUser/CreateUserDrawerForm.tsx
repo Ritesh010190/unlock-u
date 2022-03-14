@@ -67,6 +67,7 @@ export const CreateUserDrawerForm: React.FC<any> = (props) => {
 				)}
 				{selectedAddNewUserTab === 1 && (
 					<CreateBulkUserForm
+						{...props}
 						uploadFileData={uploadFileData}
 						setUploadFileData={setUploadFileData}
 						errorLogMessage={errorLogMessage}

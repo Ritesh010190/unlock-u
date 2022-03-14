@@ -70,17 +70,18 @@ export const HeaderTabs: React.FC<any> = (props) => {
 					<Tab
 						aria-haspopup='true'
 						icon={<TeamReportsIcon />}
-						onClick={handleClick}
 						label={
 							<>
 								{t('teamReportsLabel')}
-								<span>
-									<BottomArrowIcon />
-								</span>
+								{leadingTeams.length > 1 && (
+									<span className='arrowIcon' onClick={handleClick}>
+										<BottomArrowIcon />
+									</span>
+								)}
 							</>
 						}
 						value={1}
-						className={open ? 'menu-open' : ''}
+						className={open && leadingTeams.length > 1 ? 'menu-open' : ''}
 						{...a11yProps(1)}
 					/>
 				)}
@@ -118,8 +119,8 @@ export const HeaderTabs: React.FC<any> = (props) => {
 									}}
 								>
 									<ListItemAvatar>
-										{team.imagePath ? (
-											<Avatar src={team.imagePath} />
+										{team.teamLogo ? (
+											<Avatar src={team.teamLogo} />
 										) : (
 											<Avatar>{getUserName({ fullName: team.teamName, firstName: '', lastName: '' })}</Avatar>
 										)}
