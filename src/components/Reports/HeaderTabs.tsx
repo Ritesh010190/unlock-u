@@ -119,8 +119,8 @@ export const HeaderTabs: React.FC<any> = (props) => {
 									}}
 								>
 									<ListItemAvatar>
-										{team.imagePath ? (
-											<Avatar src={team.imagePath} />
+										{team.teamLogo ? (
+											<Avatar src={team.teamLogo} />
 										) : (
 											<Avatar>{getUserName({ fullName: team.teamName, firstName: '', lastName: '' })}</Avatar>
 										)}
