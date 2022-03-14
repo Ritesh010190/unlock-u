@@ -37,8 +37,8 @@ export default class RadialChart extends SampleBase {
 									fullName: `${this.props.loginUser.firstName} ${this.props.loginUser.lastName}`,
 								})}
 							</Avatar>
-						) : this.props.checkedTeam && this.props.checkedTeam.teamId && this.props.checkedTeam.teamLogo ? (
-							<Avatar className={''} src={this.props.checkedTeam.teamLogo}></Avatar>
+						) : this.props.checkedTeam.length && this.props.checkedTeam[0].teamId && this.props.checkedTeam[0].teamLogo ? (
+							<Avatar className={''} src={this.props.checkedTeam[0].teamLogo}></Avatar>
 						) : (
 							<OrgIcon />
 						)}

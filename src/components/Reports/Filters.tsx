@@ -132,7 +132,7 @@ const ReportFilter: React.FC<any> = (props: any) => {
 																	backgroundColor: getRandomBackgroundColor(team.backGroundColorCode),
 																	color: getRandomColor(team?.colorCode),
 																}}
-																src={''}
+																src={team.teamLogo || ''}
 															>
 																{getUserName({
 																	firstName: '',
