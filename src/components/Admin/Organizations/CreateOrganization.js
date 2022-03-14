@@ -258,7 +258,6 @@ export default function CreateOrganization(props) {
 					});
 				}
 			} catch (err) {
-				console.log(err);
 				setLoader(false);
 				enqueueSnackbar(t('saveOrgFail'), { variant: 'error', autoHideDuration: 5000, TransitionComponent: Collapse });
 			}
@@ -420,7 +419,7 @@ export default function CreateOrganization(props) {
 											/>
 											<FormControl className='rbt-input-single-icon' variant='outlined' style={{ width: '100%' }}>
 												<InputLabel shrink htmlFor='obj-cycle'>
-													{t('leaderLable')}
+													{t('leaderLabelText')}
 												</InputLabel>
 												<GlobalSearch
 													onSelectedUser={onSelectedUser}

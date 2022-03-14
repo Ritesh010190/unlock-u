@@ -19,8 +19,18 @@ export enum Enums {
 	PUBLIC = 'Public',
 	/** ---------- Objective ENUMS ENDS ----- */
 
+	MAX_USER_SIZE = 999999,
+
+	/** Confirm  dialog values*/
+	DELETE_TEXT = 'Delete',
+	UNLOCK_TEXT = 'Unlock',
+	CONFIRM_TEXT = 'CONFIRM',
+
 	/**  */
 	ACTIVE = 'active',
+
+	/** User team */
+	USER_TEAM_SORTING = 'employeeTeamResponses.teamName',
 
 	/** */
 	DEFAULT_TYPE_CHAR = 1,
@@ -44,4 +54,12 @@ export enum Enums {
 
 	skipOnboardingAction = 1,
 	readyOnboardingAction = 2,
+	MAX_LENGTH_ROLE_NAME = 12,
+	USER_ROLE_ID = 4,
+	LICENSE_THRESHOLD = 5,
+
+	GLOBAL_SEARCH_PAGE_SIZE = 6,
+
+	MAX_CADENCE_FOR_CHECKIN_NOTIFICATON = 30,
+	GRACE_PERIOD = 90,
 }

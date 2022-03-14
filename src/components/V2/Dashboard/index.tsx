@@ -9,12 +9,23 @@ import { ContributorsListPopover } from '../../Common/ContributorsListPopover';
 
 export const Dashboard: React.FC<any> = (props) => {
 	const { listOkrResult, deltaScoreData, handleCardClick, cardDashboard, dashboardProgressData } = props;
-	const { progressCode, avgScore, okrCount, keyCount, atRisk, lagging, notStarted, onTrack } = dashboardProgressData;
+	const {
+		progressCode,
+		avgScore,
+		okrCount,
+		keyCount,
+		atRisk,
+		lagging,
+		notStarted,
+		onTrack,
+		contributorsCount,
+	} = dashboardProgressData;
 
 	const { t } = useTranslation();
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
 
+	const [popupView, setPopupView] = useState<number>(0);
 	const contributorDetails = deltaScoreData && deltaScoreData.contributorsLastSevenDaysProgress;
 	const getCardColor = (progress: any) => {
 		let colorClass = 'grey';
@@ -124,7 +135,7 @@ export const Dashboard: React.FC<any> = (props) => {
 							</Box>
 							<Box className='progress-card-bottom'>
 								<Box className='user-progress-text'>
-									{listOkrResult?.keyCount && listOkrResult?.keyCount > 0 ? (
+									{keyCount && keyCount > 0 ? (
 										listOkrResult?.isDeltaVisible &&
 										(deltaScoreData?.lastSevenDaysProgress > 0 ? (
 											<Typography variant='body2' className='progress-started' onClick={handleProgressOpen}>
@@ -147,7 +158,7 @@ export const Dashboard: React.FC<any> = (props) => {
 									</Box>
 									<Box className='user-count-txt'>
 										<ProfileIcon />
-										<Typography variant='body2'>{listOkrResult?.contributorsCount || 0}</Typography>
+										<Typography variant='body2'>{contributorsCount || 0}</Typography>
 									</Box>
 								</Box>
 							</Box>
@@ -172,6 +183,7 @@ export const Dashboard: React.FC<any> = (props) => {
 							contributorDetails={contributorDetails}
 							loginUserAvatar={false}
 							poperContainer={false}
+							popupView={popupView}
 						/>
 					)}
 				</Box>

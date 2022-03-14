@@ -15,8 +15,9 @@ import { WithoutHttpDefaultOrigin, AZURE_LOGOUTURI } from '../../../config/const
 import { callLoginPostAPI } from '../../../config/graph';
 import jwtDecode from 'jwt-decode';
 export default function Login(props) {
+	const { t } = useTranslation();
 	const staticData = {
-		loadingMessage: 'Loading..',
+		loadingMessage: t('loading'),
 	};
 	const [formData, setFormData] = useState(staticData);
 	const { instance } = useMsal();
@@ -32,7 +33,6 @@ export default function Login(props) {
 	 * Renders information about the signed-in user or a button to retrieve data about the user
 	 */
 	const ProfileContent = () => {
-		const { t } = useTranslation();
 		const { instance, accounts } = useMsal();
 		const isAuthenticated = useIsAuthenticated();
 		const signInStatus = getLocalStorageItem('signInStatus');
@@ -209,9 +209,12 @@ export default function Login(props) {
 			setLocalStorageItem('userDetail', JSON.stringify(props.entity));
 			setLocalStorageItem('isAbleToDesign', false);
 
+			//==== Get Employee profile related permission
+			props.getEmployeePermission();
+
 			//bind current cycle data
 			if (props.entity.organisationId) {
-				props.orgCurrentCycleAction(`organisationId=${props.entity.organisationId}`).then((response) => {
+				props.orgCurrentCycleAction().then((response) => {
 					setLocalStorageItem('currentCycle', JSON.stringify(response.data.entity));
 				});
 			}
@@ -283,7 +286,7 @@ export default function Login(props) {
 			</AuthenticatedTemplate>
 
 			<UnauthenticatedTemplate>
-				<div>loading...</div>
+				<div>{t('loading')}</div>
 			</UnauthenticatedTemplate>
 		</section>
 	);

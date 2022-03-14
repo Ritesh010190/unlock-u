@@ -148,7 +148,7 @@ export default function CreateChild(props) {
 	const fetchUsers = () => {
 		const data = `pageIndex=0&pageSize=999`;
 		props
-			.getAllUsers(data)
+			.getAllUsersList(data)
 			.then((response) => {
 				if (
 					response &&
@@ -249,7 +249,6 @@ export default function CreateChild(props) {
 					});
 				}
 			} catch (err) {
-				console.log(err);
 				setLoader(false);
 				enqueueSnackbar(t('saveChildFail'), {
 					variant: 'error',

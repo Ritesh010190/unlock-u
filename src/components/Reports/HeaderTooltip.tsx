@@ -1,0 +1,38 @@
+import { Box, ClickAwayListener, Popper, Typography } from '@material-ui/core';
+import React, { useState } from 'react';
+import { OKRButton } from '../Common/OKRButton';
+import { ReportsTooltipIcon } from './svg/CommonSvgIcon';
+
+export const HeaderTooltip: React.FC<any> = (props) => {
+	const { tooltipText } = props;
+	const [anchorEl, setAnchorEl] = useState<any>(null);
+	const [open, setOpen] = useState<boolean>(false);
+
+	const handleOpen = (event: any) => {
+		setAnchorEl(event.currentTarget);
+		setOpen(true);
+	};
+	const handleClose = () => {
+		setOpen(false);
+		setAnchorEl(null);
+	};
+
+	return (
+		<>
+			<OKRButton icon={<ReportsTooltipIcon />} handleClick={handleOpen} />
+			<Popper
+				className={'role-description-popup report-header-tooltip'}
+				open={open}
+				anchorEl={anchorEl}
+				transition
+				placement={'bottom-start'}
+			>
+				<ClickAwayListener onClickAway={handleClose}>
+					<Box className='textarea-expand'>
+						<Typography>{tooltipText}</Typography>
+					</Box>
+				</ClickAwayListener>
+			</Popper>
+		</>
+	);
+};

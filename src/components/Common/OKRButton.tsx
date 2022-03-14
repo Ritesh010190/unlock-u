@@ -19,6 +19,7 @@ interface OKRButtonProps {
 	tooltipClassName?: string;
 	buttonType?: any;
 	id?: string;
+	tooltipPlacement?: any;
 }
 
 export const OKRButton: React.FC<OKRButtonProps> = (props) => {
@@ -36,10 +37,11 @@ export const OKRButton: React.FC<OKRButtonProps> = (props) => {
 		tooltipClassName,
 		buttonType,
 		id,
+		tooltipPlacement,
 	} = props;
 
 	return (
-		<Tooltip title={title || ''} arrow classes={{ popper: tooltipClassName || '' }}>
+		<Tooltip title={title || ''} arrow classes={{ popper: tooltipClassName || '' }} placement={tooltipPlacement}>
 			{buttonType === 'createOkr' || buttonType === 'disableButtonTooltip' ? (
 				<span>
 					<Button

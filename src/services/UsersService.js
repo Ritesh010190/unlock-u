@@ -21,14 +21,14 @@ import {
 	LICENSE_DETAILS,
 } from '../config/api-url';
 
-export const getUsersListAPI = (data, queryString) => postRequest(`${LIST_USER}?${queryString}`, data);
+export const getUsersListAPI = (data) => postRequest(`${LIST_USER}`, data);
 export const getSearchUsersListAPI = (data) => getRequest(`${SEARCH_USER}?${data}`, data);
 export const addUsersAPI = (data) => postRequest(`${ADD_USER}`, data);
 export const addAdUsersAPI = (data) => postRequest(`${ADD_AD_USER}`, data);
-export const editUsersAPI = (data) => putRequest(`${EDIT_USER}`, data);
+export const editUsersAPI = (data) => postRequest(`${EDIT_USER}`, data);
 export const deleteUsersAPI = (data) => deleteRequest(`${DELETE_USER}`, data);
 export const unlockUsersAPI = (data) => postRequest(`${UNLOCK_USER}`, data);
-export const changeUsersRoleAPI = (data) => putRequest(`${CHANGE_ROLE}`, data);
+export const changeUsersRoleAPI = (data) => postRequest(`${CHANGE_ROLE}`, data);
 export const changeUsersReportingToAPI = (data) => putRequest(`${CHANGE_REPORTING}`, data);
 export const changeUsersOrganizationAPI = (data) => putRequest(`${CHANGE_ORGANIZATION}`, data);
 export const downloadUserSampleAPI = (data) => getRequest(`${DOWNLOAD_USER_SAMPLE}`, data);

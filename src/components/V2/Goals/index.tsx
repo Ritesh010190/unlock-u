@@ -152,6 +152,7 @@ export const Goals: React.FC<any> = (props) => {
 			props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
 			fetchOkr(true);
 		}
+		fetchDashboardProgress();
 
 		if (userDetail.employeeId && cycleId && selectedYear) {
 			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
@@ -165,6 +166,13 @@ export const Goals: React.FC<any> = (props) => {
 		};
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [cycleId, selectedYear, props.location]);
+
+	const fetchDashboardProgress = () => {
+		if (userDetail.employeeId && cycleId && selectedYear) {
+			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
+			props.getDashboardProgress(data);
+		}
+	};
 
 	useEffect(() => {
 		const goalListUpdated = updateExpandOption(false);
@@ -313,7 +321,7 @@ export const Goals: React.FC<any> = (props) => {
 			: JSON.parse(getLocalStorageItem('recentContributorData') || '{}');
 		if ((recentContibutorSuccess === true || getLocalStorageItem('recentCalled') === 'true') && recentData) {
 			let recentContributorList: any = {};
-			recentData.forEach((element: any) => {
+			recentData?.forEach((element: any) => {
 				recentContributorList[element.goalKeyId] = element;
 			});
 			let goalData = goalListUpdated !== null ? goalListUpdated : myGoalList;
@@ -691,9 +699,11 @@ export const Goals: React.FC<any> = (props) => {
 				if (type === Enums.ONE) {
 					showAddGoalForm(true);
 					fetchOkr(true);
+					fetchDashboardProgress();
 				} else if (type === Enums.TWO || type === Enums.THREE) {
 					showAddGoalForm(false);
 					fetchOkr(true);
+					fetchDashboardProgress();
 				} else if (type === Enums.FOUR) {
 					const responseModal = isAdd
 						? response?.data?.entityList && response?.data?.entityList.length

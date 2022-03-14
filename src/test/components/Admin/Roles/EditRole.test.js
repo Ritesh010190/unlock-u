@@ -1,7 +1,7 @@
 import React from 'react';
 import { mount } from 'enzyme';
 import { SnackbarProvider } from 'notistack';
-import { EditRole } from '../../../../components/Admin/Roles/EditRole';
+import { EditRole } from '../../../../components/Admin/Roles_backup/EditRole';
 
 describe('<EditRole />', () => {
 	const props = {

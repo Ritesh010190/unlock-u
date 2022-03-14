@@ -264,40 +264,10 @@ const UltraCompactObjectiveCard: React.FC<any> = (props: any) => {
 				goalDetail: {},
 				showAttributeDrawer: true,
 			};
-			setObjectiveDetail({ ...objectiveDetail, owner: okrData.owner });
 			setGoalsAttribute(okrData);
 			setOpenObjectAttribute(true);
 			setdataUpdated(obj);
 		});
-		// let okrs = JSON.parse(JSON.stringify(listOkrResult));
-		// setObjectiveDetail({ ...objectiveDetail, owner: okrObj.owner });
-		// let currentORK = okrs.myGoalOkrResponses.filter((item: any) => item.goalObjectiveId === okrObj.objectiveId);
-		// let getKR = currentORK[0].myGoalsDetails;
-		// currentORK[0] = {
-		// 	...currentORK[0],
-		// 	myGoalsDetails: currentORK[0].myGoalsDetails.map((i: any) => ({
-		// 		...i,
-		// 		contributors: i.contributors.filter((item: any) => !item.isSource && item.employeeId !== userDetail.employeeId),
-		// 	})),
-		// };
-		// let obj = {
-		// 	kr: getKR,
-		// 	okr: currentORK[0],
-		// 	actionType: 'editGoal',
-		// 	goalDetail: {},
-		// 	showAttributeDrawer: true,
-		// };
-		// // getKR[0] = {
-		// // 	...getKR[0],
-		// // 	contributors: getKR[0].contributors.filter(
-		// // 		(item: any) => !item.isSource && item.employeeId !== userDetail.employeeId
-		// // 	),
-		// // };
-		// // console.log(getKR, currentORK)
-		// setGoalsAttribute(currentORK[0]);
-		// setOpenObjectAttribute(true);
-		// setdataUpdated(obj);
-		// setGoalDetail(obj);
 	};
 
 	return (

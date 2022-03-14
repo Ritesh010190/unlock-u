@@ -70,12 +70,7 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 							: '';
 					if (getOKRDetail && getKRDetail) {
 						let isContributor = false;
-						if (
-							getKRDetail &&
-							getKRDetail.length > 0 &&
-							getKRDetail.contributors &&
-							getKRDetail.contributors.length > 0
-						) {
+						if (getKRDetail && getKRDetail.contributors && getKRDetail.contributors.length > 0) {
 							getKRDetail.contributors.forEach((item: any) => {
 								if (item.employeeId === userDetail?.employeeId) {
 									isContributor = true;
@@ -230,7 +225,17 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 			} else {
 				const { showAttributeDrawer, actionType } = dataUpdated || {};
 				if (showAttributeDrawer && actionType === 'editKR') {
-					const data = { ...keyAttribute, year };
+					let updateContributors = { ...keyAttribute };
+					let contributors = updateContributors.contributors
+						? updateContributors.contributors.map((item: any) => {
+								return {
+									...item,
+									keyResult: keyAttribute?.keyDescription,
+								};
+						  })
+						: [];
+					updateContributors.contributors = contributors;
+					const data = { ...updateContributors, year };
 					if (validateAddKRForm(data)) {
 						/* 
 						// needed when to reload from here

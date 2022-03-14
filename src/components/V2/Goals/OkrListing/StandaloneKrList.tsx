@@ -196,7 +196,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 								) : (
 									<></>
 								)}
-								{currentUser && !okr.isContributor ? (
+								{currentUser && !okr.isContributor && !isLocked ? (
 									<Fragment>
 										<OKRButton
 											className='button-gray-border'

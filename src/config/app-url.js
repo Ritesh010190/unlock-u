@@ -4,6 +4,7 @@ export const PEOPLE = '/people';
 export const ALIGNMENT_MAP = '/goal-map';
 export const ALIGNMENT_MAP_POC = '/goal-map-poc';
 export const USER_VIEW = '/people-view';
+export const ADMIN = '/admin';
 export const ORGANIZATIONS = '/organization';
 export const ROLES = 'roles';
 export const USERS = 'users';
@@ -12,23 +13,39 @@ export const LOGIN_INITIATOR_URL = SECRET_LOGIN;
 export const LOGOUT_INITIATOR_URL = '/logout';
 // process.env.NODE_ENV === 'development' ? `${SECRET_LOGIN}` : 'https://passport.compunnel.com';
 export const INSIGHT = '/insight';
+export const REPORTS = '/reports';
 export const ALIGNMENTMAPS = '/alignment-maps';
 export const PEOPLEMAPS = '/people-maps';
 export const PRIVACY_POLICY = '/privacy-policy';
 export const TERMS_OF_USE = '/terms-of-use';
-export const ADMIN_ROUTES = ['organization', 'roles', 'users', 'forbidden'];
+export const ADMIN_ROUTES = ['admin', 'forbidden'];
 export const USER_ROUTES = [
+	'admin',
 	'unlock-me',
-	'my-goal',
 	'people',
 	'people-view',
 	'goal-map',
 	'insight',
 	'forbidden',
-	'goal-map-poc',
 	'privacy-policy',
 	'terms-of-use',
 	'type-script-poc',
 	'alignment-maps',
 	'people-maps',
+	'reports',
+];
+export const VALID_ROUTES = [
+	'admin',
+	'unlock-me',
+	'people',
+	'people-view',
+	'goal-map',
+	'insight',
+	'forbidden',
+	'privacy-policy',
+	'terms-of-use',
+	'type-script-poc',
+	'alignment-maps',
+	'people-maps',
+	'reports',
 ];

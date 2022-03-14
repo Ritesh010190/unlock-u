@@ -187,10 +187,10 @@ export const GuidedTour: React.FC<any> = (props: any) => {
 				setsteps(allSteps);
 			}
 
-			if (listOkrResult.keyCount === 0) {
-				allSteps = allSteps.filter((item: any) => item.dataIndex !== 2);
-				setsteps(allSteps);
-			}
+			// if (listOkrResult.keyCount === 0) {
+			// 	allSteps = allSteps.filter((item: any) => item.dataIndex !== 2);
+			// 	setsteps(allSteps);
+			// }
 		}
 	}, [guidedTourData, filterGuidedTourData]);
 
@@ -226,10 +226,10 @@ export const GuidedTour: React.FC<any> = (props: any) => {
 				setFilterGuidedTourData(checkOkrCount);
 			}
 
-			if (!listOkrResult.keyCount) {
-				let checkKeyCount = checkIfUnlocked.filter((item: any) => item.guidedId !== 2);
-				setFilterGuidedTourData(checkKeyCount);
-			}
+			// if (!listOkrResult.keyCount) {
+			// 	let checkKeyCount = checkIfUnlocked.filter((item: any) => item.guidedId !== 2);
+			// 	setFilterGuidedTourData(checkKeyCount);
+			// }
 		}
 	}, [guidedTourData]);
 

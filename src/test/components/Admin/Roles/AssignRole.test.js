@@ -1,7 +1,7 @@
 import React from 'react';
 import { mount } from 'enzyme';
 import { SnackbarProvider } from 'notistack';
-import { AssignRole } from '../../../../components/Admin/Roles/AssignRole';
+import { AssignRole } from '../../../../components/Admin/Roles_backup/AssignRole';
 
 describe('<AssignRole />', () => {
 	const props = {

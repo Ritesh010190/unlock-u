@@ -151,7 +151,6 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 				goalDetail: {},
 				showAttributeDrawer: true,
 			};
-			//console.log(obj);
 			setGoalsAttribute(currentORK[0]);
 			setKeyRes(true);
 			setKeyAttribute(currentORK[0]);

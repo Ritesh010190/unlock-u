@@ -31,6 +31,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 		linkSelectedOwner,
 		isTeamSearch,
 		globalSearchAPIWithTeam,
+		searchEmployeeInRole,
 	} = props;
 	const { t } = useTranslation();
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
@@ -123,13 +124,15 @@ export const SearchUsers: React.FC<any> = (props) => {
 			//resp = await props.searchTeamEmpAPI(query, props.currentObjective?.teamId, 1, 5);
 		} else if (isTeamSearch) {
 			resp = await globalSearchAPIWithTeam(query, page, 6, 0);
+		} else if (props.addUserInRole) {
+			resp = await searchEmployeeInRole(query, page, 6);
 		} else {
 			//resp = await searchEmployee(query, page, 6);
 			resp = await globalSearchAPIWithTeam(query, page, 6, 1);
 		}
 		const { entityList, paggingInfo } = resp.data;
 		let list = entityList;
-		if (module === 'myGoal') {
+		if (module === 'myGoal' && !props.addUserInRole) {
 			list =
 				entityList &&
 				entityList.filter((item: any) => item.searchType === 2 || item.employeeId !== userDetail.employeeId);
@@ -138,7 +141,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 		setSearchTyped(false);
 		if (list) {
 			const options = list;
-			return { options, totalCount: paggingInfo.totalRecords };
+			return { options, totalCount: paggingInfo?.totalRecords };
 		} else {
 			return { options: [], totalCount: 0 };
 		}
@@ -279,8 +282,15 @@ export const SearchUsers: React.FC<any> = (props) => {
 				if (
 					!selected.find(
 						(item: any) => (item.searchType === 1 || !item.searchType) && item.employeeId === userDetail.employeeId
-					)
+					) &&
+					!props.addUserInRole
 				) {
+					if (isLeaderClicked === true) {
+						selected.isLeaderClicked = true;
+						setIsLeaderClicked(false);
+					}
+					onSelectedUser(selected, ref);
+				} else if (props.addUserInRole) {
 					if (isLeaderClicked === true) {
 						selected.isLeaderClicked = true;
 						setIsLeaderClicked(false);
@@ -400,7 +410,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 												{option.searchType === 2 ? (
 													option.firstName ? (
 														<span>
-															{t('leaderLable')}&nbsp;-&nbsp;
+															{t('leaderLabelText')}&nbsp;-&nbsp;
 															<span className='organization-leader-name' onClick={leaderClicked}>
 																{option.firstName} {option.lastName}
 															</span>

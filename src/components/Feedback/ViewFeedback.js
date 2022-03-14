@@ -16,7 +16,7 @@ import {
 import { useSnackbar } from 'notistack';
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 import LinearLoader from '../Common/Loader';
-import { getTime, getUserDetails, getUserName, isModulePermission } from '../../config/utils';
+import { getTime, getUserDetails, getUserName } from '../../config/utils';
 import { REQUEST_TYPE_FEEDBACK } from '../../config/constant';
 import { useTranslation } from 'react-i18next';
 
@@ -25,6 +25,7 @@ export default function ViewFeedback(props) {
 	const { t } = useTranslation();
 	const userDetail = getUserDetails();
 	const { objective, type, objId } = props;
+	console.log(objective, type);
 	const { objectiveName, myGoalsDetails, keyDetails, okrViewKeyResults } = objective || {
 		objectiveName: '',
 		myGoalsDetails: [],
@@ -43,6 +44,8 @@ export default function ViewFeedback(props) {
 
 	const feedbackOnTypeId = keyDetails
 		? objective.feedbackOnTypeId
+		: type === 'okr'
+		? 1
 		: type === 'okr' && objective.objectiveType && objective.objectiveType === 1
 		? 1
 		: 2;
@@ -189,7 +192,7 @@ export default function ViewFeedback(props) {
 					<div className='okr-objective'>
 						<Typography variant='h4' className={type === 'okr' ? 'active-obj' : ''}>
 							{/* This is for Dashboard Listing */}
-							{objective.assignmentTypeId && objective.assignmentTypeId !== 1
+							{objective.assignmentTypeId && !objective.teamId && objective.assignmentTypeId !== 1
 								? objectiveName
 								: objective.keyDescription}
 
@@ -370,24 +373,23 @@ export default function ViewFeedback(props) {
 													</form>
 												) : (
 													<div className='okr-form-action'>
-														{isModulePermission(2, 'Feedback', 'Feedback Request 1:1') && (
-															<Button
-																className='request-btn btn4'
-																color='primary'
-																onClick={(e) =>
-																	props.handleRequestOnToOne(
-																		e,
-																		REQUEST_TYPE_FEEDBACK,
-																		feedback.feedbackDetailId,
-																		feedback.employeeId,
-																		'',
-																		1
-																	)
-																}
-															>
-																{t('viewrequestOnetoOne')}
-															</Button>
-														)}
+														<Button
+															className='request-btn btn4'
+															color='primary'
+															onClick={(e) =>
+																props.handleRequestOnToOne(
+																	e,
+																	REQUEST_TYPE_FEEDBACK,
+																	feedback.feedbackDetailId,
+																	feedback.employeeId,
+																	'',
+																	1
+																)
+															}
+														>
+															{t('viewrequestOnetoOne')}
+														</Button>
+
 														<Button className='submitBtn btn1' onClick={(e) => showForm(e)}>
 															{t('reply')}
 														</Button>

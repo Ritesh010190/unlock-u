@@ -1,0 +1,154 @@
+import * as React from 'react';
+import { Box, Typography, FormControl, Tabs, Tab, List, ListItem, Avatar, Tooltip } from '@material-ui/core';
+import { CrossIcon, SortingIcon } from './../svg/CommonSvgIcon';
+import { OKRButton } from '../../Common/OKRButton';
+import { NoRecord } from '../CommonComponent/NoRecord';
+import '../styles/userListing.scss';
+import LinearLoader from '../../Common/Loader';
+import { getUserName } from '../../../config/utils';
+import { MultiSelect } from '../CommonComponent/MultiSelect';
+
+const AddUserDrawer: React.FC<any> = (props) => {
+	const {
+		employeeList,
+		userList,
+		t,
+		selectedUserList,
+		handleAddUserDelete,
+		handleSortData,
+		onSelectEmployee,
+		customFilter,
+		handleAddUserNextClick,
+		noRecordMessage,
+	} = props;
+
+	const [loader, setLoader] = React.useState<boolean>(true);
+
+	React.useEffect(() => {
+		userList.length && setLoader(false);
+	}, [userList]);
+
+	return (
+		<React.Fragment>
+			<Tabs className='admin-tabs drawer-tabs' value={0} aria-label='Admin Tabs'>
+				<Tab label={t('addUsersLabel')} value={0} />
+			</Tabs>
+			{loader && <LinearLoader data={userList.length > 0} />}
+			<Box className='drawer-tabs-panel'>
+				<Box className='users-select-fields'>
+					<FormControl variant='outlined'>
+						<MultiSelect
+							key={'employeeSelect'}
+							{...props}
+							isMulti={true}
+							selectedOptions={employeeList}
+							optionsList={userList}
+							onSelectOption={onSelectEmployee}
+							customFilter={customFilter}
+							placeHolder={t('selectFromList')}
+							noOptionsMessage={t('userNotFound')}
+							showNoOptions={true}
+							performSearch={() => {}}
+						/>
+					</FormControl>
+					<Box className='action-btn'>
+						<Typography variant='subtitle2' className='action-btn-count'>
+							{!selectedUserList.length && employeeList.length > 0 && `(${employeeList.length} ${t('membersLabel')})`}
+						</Typography>
+						<OKRButton
+							disabled={!employeeList.length}
+							className='btn-secondary'
+							text={t('addBtn')}
+							handleClick={handleAddUserNextClick}
+						/>
+					</Box>
+				</Box>
+				{selectedUserList && selectedUserList.length ? (
+					<Box className='users-listing'>
+						<Box className='userCount'>
+							<Typography variant='subtitle2'>
+								{selectedUserList.length > 0 && `(${selectedUserList.length} ${t('membersLabel')})`}
+							</Typography>
+						</Box>
+						<Box className='users-list-head'>
+							<List component='ul' disablePadding>
+								<ListItem className='user-col1'>
+									<Typography variant='subtitle2' className={'sortTitle'}>
+										<span
+											className={`sortable-label ${
+												props.currentSort === 'label' && props.sortOrder === 'desc' ? 'desc' : ''
+											}`}
+										>
+											<span className='txt-wrap' onClick={() => handleSortData('label')}>
+												{t('nameLabel')} <SortingIcon />
+											</span>
+										</span>
+									</Typography>
+								</ListItem>
+								<ListItem className='user-col2'>
+									<Typography variant='subtitle2' className={'sortTitle'}>
+										<span
+											className={`sortable-label ${
+												props.currentSort === 'email' && props.sortOrder === 'desc' ? 'desc' : ''
+											}`}
+										>
+											<span className='txt-wrap' onClick={(e) => handleSortData('emailId')}>
+												{t('emailLabel')} <SortingIcon />
+											</span>
+										</span>
+									</Typography>
+								</ListItem>
+							</List>
+						</Box>
+						<Box className='users-list-content'>
+							{selectedUserList.length > 0 &&
+								selectedUserList.map((item: any, index: number) => (
+									<Box className='users-list-row' key={`selectedUser${item.employeeId}`}>
+										<List component='ul' disablePadding>
+											<ListItem className='user-col1'>
+												<Box className='user-detail'>
+													<Avatar
+														className='avatar-default'
+														key={`user-icon-${item.employeeId}`}
+														src={item.imagePath || ''}
+													>
+														{getUserName({
+															firstName: item.firstName || '',
+															lastName: item.lastName || '',
+															fullName: item.label || '',
+														})}
+													</Avatar>
+													<Box className='user-info'>
+														<Typography variant='h4'>{item?.label}</Typography>
+														<Typography variant='subtitle2'>{item.designation}</Typography>
+													</Box>
+												</Box>
+											</ListItem>
+											<ListItem className='user-col2'>
+												{item?.emailId && item?.emailId.length > 35 ? (
+													<Tooltip arrow title={item?.emailId} aria-label='Email'>
+														<Typography variant='h4'>{item?.emailId.substring(0, 35)}...</Typography>
+													</Tooltip>
+												) : (
+													<Typography variant='h4'>{item?.emailId}</Typography>
+												)}
+												<OKRButton
+													icon={<CrossIcon />}
+													className={'btn-cross'}
+													handleClick={(e) => handleAddUserDelete(e, index)}
+												/>
+											</ListItem>
+										</List>
+									</Box>
+								))}
+						</Box>
+					</Box>
+				) : (
+					<NoRecord noRecordMessage={noRecordMessage} />
+				)}
+			</Box>
+		</React.Fragment>
+	);
+};
+
+export default AddUserDrawer;

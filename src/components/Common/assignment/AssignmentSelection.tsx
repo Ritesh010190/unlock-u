@@ -3,9 +3,20 @@ import { Box, FormLabel, ButtonGroup } from '@material-ui/core';
 import { TeamSelection } from './TeamSelection';
 import { AssignContributors } from './AssignContributors';
 import { getUserDetails } from '../../../config/utils';
+import { checkPermission } from '../../../config/rolePermission';
+import { assignOkr } from '../../Admin/AdminConstant';
 
 export const AssignmentSelection: React.FC<any> = (props) => {
-	const { keyData, kr, okr, okrMasterData, durationCycleDetail, updateData, krAttrDateError } = props;
+	const {
+		keyData,
+		kr,
+		okr,
+		okrMasterData,
+		durationCycleDetail,
+		updateData,
+		krAttrDateError,
+		getPermissionResult,
+	} = props;
 	const [currentGoalId, setCurrentGoalId] = useState<number>(0);
 	const [contributors, setContributors] = useState<any[]>([]);
 	const [selectedTeams, setSelectedTeams] = React.useState<any>([]);
@@ -29,6 +40,17 @@ export const AssignmentSelection: React.FC<any> = (props) => {
 	}, []);
 
 	useEffect(() => {
+		if (krAttrDateError && krAttrDateError.type === 'assignment_error') {
+			setTimeout(() => {
+				const selectedEl = document.getElementById('error-txt-validation-message-label');
+				if (selectedEl) {
+					selectedEl.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
+				}
+			}, 15);
+		}
+	}, [krAttrDateError]);
+
+	useEffect(() => {
 		updateData({ currentGoalId, contributors, selectedTeams });
 	}, [currentGoalId, contributors, selectedTeams]);
 
@@ -48,13 +70,14 @@ export const AssignmentSelection: React.FC<any> = (props) => {
 						selectedTeams={selectedTeams}
 						setSelectedTeams={setSelectedTeams}
 					/>
-					<span className='error-txt-validation-message'>
+					<span className='error-txt-validation-message' id='error-txt-validation-message-label'>
 						{' '}
 						{(krAttrDateError.type === 'assignment_error' && krAttrDateError?.error) || ''}
 					</span>
 				</Box>
 			)}
-			{(currentGoalId === 2 || (currentGoalId === 1 && selectedTeams.length > 0)) && (
+			{checkPermission(getPermissionResult?.employeePermissions, assignOkr) &&
+			(currentGoalId === 2 || (currentGoalId === 1 && selectedTeams.length > 0)) ? (
 				<AssignContributors
 					updatePage={props.updatePage}
 					getOwnerTeamsData={props.getOwnerTeamsData}
@@ -90,7 +113,10 @@ export const AssignmentSelection: React.FC<any> = (props) => {
 					setCallOut={() => {}}
 					setAnchorElCallouts={() => {}}
 					updateCalloutPanel={() => {}}
+					getPermissionResult={getPermissionResult}
 				/>
+			) : (
+				<></>
 			)}
 		</Box>
 	);

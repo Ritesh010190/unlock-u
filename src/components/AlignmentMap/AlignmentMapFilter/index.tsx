@@ -174,7 +174,6 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 			});
 		const privateCopy = privateOkr.isChecked ? [privateOkr] : [];
 		const combined = [...copy, ...copyTypes, ...privateCopy];
-		// console.log('combined', combined);
 		if (filterApplied) {
 			addAlignmentFilter(combined);
 		}
@@ -380,6 +379,7 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 																			name={item.code}
 																			id={item.id}
 																			color='primary'
+																			disabled={props.alignStatus === 'pending'}
 																		/>
 																	}
 																	label={item.statusName}
@@ -404,7 +404,7 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 															control={
 																<Checkbox
 																	checked={item.isChecked}
-																	disabled={directReportResultStatus === 'pending'}
+																	disabled={directReportResultStatus === 'pending' || props.alignStatus === 'pending'}
 																	value={item.id}
 																	onChange={(e) => handleFilterChanged(e, item, index, 'progress')}
 																	name={item.code}

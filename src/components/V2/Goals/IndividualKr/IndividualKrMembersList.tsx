@@ -229,7 +229,7 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 								</Fragment>
 							) : teamsLoading ? (
 								<Box className='teams-loader'>
-									<span>Loading...</span>
+									<span>{t('loading')}</span>
 								</Box>
 							) : (
 								<Box className='search-no-record search-no-colleague' display='flex' justifyContent='center'>

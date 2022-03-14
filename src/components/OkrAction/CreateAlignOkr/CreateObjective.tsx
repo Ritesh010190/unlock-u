@@ -83,6 +83,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 	const [isAutoSaving, setIsAutoSaving] = useState<any>(null);
 	const [isDataSaved, setIsDataSaved] = useState<any>(false);
 	const [parentKeyAttribute, setParentKeyAttribute] = useState<any>({});
+	const [krFocus, setKrFocus] = useState<Boolean>(false);
 
 	/** ======================================== */
 	useEffect(() => {
@@ -295,7 +296,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 		//setIsDataSaved(true);
 		setObjectiveDetail({ ...objectiveDetail, isTyped: false, myGoalsDetails: updatedDetail });
 		if (key === 'keyDescription' || key === 'dueDate') {
-			getCallAutoSave({ ...objectiveDetail, isTyped: false, myGoalsDetails: updatedDetail });
+			getCallAutoSave({ ...objectiveDetail, updatedKey: key, isTyped: false, myGoalsDetails: updatedDetail });
 		}
 	};
 
@@ -775,6 +776,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 			setSnackbarProps({});
 			setGoalFormError(defaultFormError);
 			setIsAutoSaving(true);
+			setKrFocus(false);
 			const response = await saveAndEditObjectiveAndKr(apiRequest, type, isNew);
 			if (response === 'success') {
 				if (type !== 4) {
@@ -804,6 +806,9 @@ export const CreateObjective: React.FC<any> = (props) => {
 				setTimeout(() => {
 					setIsAutoSaving(null);
 				}, 500);
+			}
+			if (request && request.updatedKey) {
+				setKrFocus(true);
 			}
 		}
 	};
@@ -875,6 +880,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 		}
 		return Enums.ZERO;
 	};
+
 	const getCallAutoSave = (obj: any) => {
 		const { myGoalsDetails } = obj;
 		const updatedDetail =
@@ -933,6 +939,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 				setIsDataSaved={setIsDataSaved}
 				setFinalSubmitted={setFinalSubmitted}
 				finalSubmitted={finalSubmitted}
+				krFocus={krFocus}
 			/>
 			{openDrawer && (
 				<GoalAttributes
@@ -979,6 +986,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 					setParentKeyAttribute={setParentKeyAttribute}
 					setCallOut={() => {}}
 					setAnchorElCallouts={() => {}}
+					krFocus={krFocus}
 					{...props}
 				/>
 			)}

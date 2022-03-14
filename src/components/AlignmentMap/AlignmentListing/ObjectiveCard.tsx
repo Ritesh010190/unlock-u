@@ -27,6 +27,8 @@ import DatePicker from '../../Common/DatePicker';
 import { useSnackbar } from 'notistack';
 import KrResultItemCard from './KrResultItemCard';
 import UltraCompactObjectiveCard from './UltraCompactObjectiveCard';
+import { checkPermission } from '../../../config/rolePermission';
+import { editOkrs } from '../../Admin/AdminConstant';
 
 export interface RelaxedCardProps {}
 
@@ -36,6 +38,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 		currentUser,
 		data,
 		tabFilter,
+		isRelaxedCard: isRelaxedCard,
 		currentCycleEndDate,
 		handleDeleteOkr,
 		// setOpenDrawer,
@@ -312,7 +315,6 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 				goalDetail: {},
 				showAttributeDrawer: true,
 			};
-			setObjectiveDetail({ ...objectiveDetail, owner: okrData.owner });
 			setGoalsAttribute(okrData);
 			setOpenObjectAttribute(true);
 			setdataUpdated(obj);
@@ -362,16 +364,20 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 		//setmodalDate({ open: true, type: '', message: 'dsdsd', module: '' });
 	};
 
+	const getTabFilter = () => {
+		if (isRelaxedCard) return 'relaxed';
+		return tabFilter;
+	};
 	return (
 		<React.Fragment>
 			<Box className={'bg'}>
-				{(tabFilter === 'compact' || tabFilter === 'relaxed') && (
+				{(getTabFilter() === 'compact' || getTabFilter() === 'relaxed') && (
 					<Box>
 						<Box
 							className={`alignment-card ${
-								tabFilter === 'compact' && okr?.activeNode !== true
+								getTabFilter() === 'compact' && okr?.activeNode !== true
 									? 'compact-view no-active'
-									: tabFilter === 'compact' && okr?.activeNode === true
+									: getTabFilter() === 'compact' && okr?.activeNode === true
 									? 'relaxed-card relaxed-card-active'
 									: 'relaxed-card'
 							}`}
@@ -396,7 +402,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 														objName={okr?.name || ''}
 														description={okr?.objectiveDescription || ''}
 														alignmentMapDescription={true}
-														characterCount={tabFilter === 'compact' && okr?.activeNode !== true ? 68 : 86}
+														characterCount={getTabFilter() === 'compact' && okr?.activeNode !== true ? 68 : 86}
 														titleClassName={'cardTitle'}
 														currentUser={currentUser}
 														diagramInstance={props.diagramInstance}
@@ -405,7 +411,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 											</Box>
 										</Box>
 										<Box className='cardHeader-col2'>
-											{tabFilter === 'compact' && (
+											{getTabFilter() === 'compact' && (
 												<Box
 													className={`progressChart ${
 														okr.okrViewKeyResults &&
@@ -442,7 +448,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 												)}
 										</Box>
 									</Box>
-									{tabFilter === 'compact' && (
+									{getTabFilter() === 'compact' && (
 										<Box className='card-toggle card-toggle-compact'>
 											<List className='card-key-result'>
 												<ListItem>
@@ -552,11 +558,14 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 												(!okr.teamId && userDetail.employeeId === okr.employeeId)) &&
 											okr.okrViewKeyResults &&
 											okr.isMyOkr &&
-											okr.okrViewKeyResults.find((item: any) => item.krStatusId === 0 || item.krStatusId === 2) && (
+											okr.okrViewKeyResults.find((item: any) => item.krStatusId === 0 || item.krStatusId === 2) &&
+											(checkPermission(props.getPermissionResult?.employeePermissions, editOkrs) ? (
 												<Box className='okr-field-actions' onClick={() => openSettingsDrawer(okr)}>
 													<OKRButton className='settings-btn' icon={<SettingsIcon />} title={t('attributesLabel')} />
 												</Box>
-											)}
+											) : (
+												<></>
+											))}
 									</Box>
 								</Box>
 								<Box className='alignedRow'>
@@ -666,7 +675,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 									setGoalDetail={setdataUpdated}
 								/>
 							</Box>
-							{tabFilter === 'relaxed' && okr && okr.okrViewKeyResults && okr.okrViewKeyResults.length > 0 && (
+							{getTabFilter() === 'relaxed' && okr && okr.okrViewKeyResults && okr.okrViewKeyResults.length > 0 && (
 								<Box className='kr-list'>
 									{okr.okrViewKeyResults.map((krItem: any) => (
 										<KrResultItemCard {...props} krItem={krItem} />
@@ -676,7 +685,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 						</Box>
 					</Box>
 				)}
-				{tabFilter === 'ultracompact' && <UltraCompactObjectiveCard {...props} />}
+				{getTabFilter() === 'ultracompact' && <UltraCompactObjectiveCard {...props} />}
 				{modalPropsKR.open && (
 					<AlertDialog
 						module={modalPropsKR.module ? modalPropsKR.module : 'user'}

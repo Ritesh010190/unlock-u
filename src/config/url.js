@@ -2,26 +2,28 @@ export const BaseUrl = process.env.REACT_APP_API_BASEURL;
 export const BaseBlobUrl = process.env.REACT_APP_BLOB_BASEURL;
 
 /** notification */
-export const NOTIFICATION_BASE_URL = `${BaseUrl}/notification/api/v2/OkrNotifications`; //'https://okrnotifications-dev.compunnel.com/api/OkrNotifications';
+export const NOTIFICATION_BASE_URL = `${BaseUrl}/notification/api/v2/OkrNotifications`;
 
 /** user management  */
-export const UserManagement = `${BaseUrl}/admin/api`; //'https://management-dev.compunnel.com/api';
-// export const UserManagement = `https://localhost:44332/api`; //'https://management-dev.compunnel.com/api';
+export const OkrUserManagement = `${BaseUrl}/user`;
+export const OkrAuth = `${BaseUrl}/okrauth`;
+export const UserManagement = `${BaseUrl}/admin/api`;
+export const TeamManagement = `${BaseUrl}/team`;
 
 /** okr management  */
-export const OkrManagement = `${BaseUrl}/okr/api`; //'https://okrservice-dev.compunnel.com/api';
+export const OkrManagement = `${BaseUrl}/okr/api`;
 
 /** report  */
-export const Reports = 'https://okr-dev-reporting.compunnel.com/api/'; //'https://okr-dev-reporting.compunnel.com/api/';
+export const Reports = 'https://okr-dev-reporting.compunnel.com/api/';
 
 /** feedback */
-export const FEEDBACK_BASE_URL = `${BaseUrl}/feedback/api`; //'https://feedback-api-dev.compunnel.com/api';
+export const FEEDBACK_BASE_URL = `${BaseUrl}/feedback/api`;
 
 /** alignment */
-export const AlignmentMap = `${BaseUrl}/okr/api`; //'https://okrservice-dev.compunnel.com/api';
+export const AlignmentMap = `${BaseUrl}/okr/api`;
 
 /** tenant */
-export const Tenant = `${BaseUrl}/tenant`; //'https://okrservice-dev.compunnel.com/api';
+export const Tenant = `${BaseUrl}/tenant`;
 
 /**Guided Tour */
 export const GuideTour = `${BaseUrl}/guidedtour/api/GuidedTour`;
@@ -32,5 +34,14 @@ export const Onboarding = `${BaseUrl}/guidedtour/api/OnBoarding`;
 /**Okrtrail */
 export const OkrTrial = `${BaseUrl}/okrtrial`;
 
-/**Bulk CSV Template url */
+/** Admin */
+export const AdminRoles = `${BaseUrl}/okrauth`;
+
+/**Bilk CSV Template url */
 export const BulkCsvTemplateUrl = `${BaseBlobUrl}/common/BulkUploadEmployeeTemplate.csv`;
+
+/** team management  */
+export const OkrTeamManagement = `${BaseUrl}/team`;
+
+/** okr reports  */
+export const OkrReports = `${BaseUrl}/report`;
