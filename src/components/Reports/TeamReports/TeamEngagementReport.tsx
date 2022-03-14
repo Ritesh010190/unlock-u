@@ -104,8 +104,24 @@ const TeamEngagementReport: React.FC<any> = (props: any) => {
 	React.useEffect(() => {
 		if (tabSelectedTeam) {
 			getOverAllProgress();
+			updateFilter();
 		}
 	}, [tabSelectedTeam]);
+
+	const updateFilter = () => {
+		// teams, setTeams
+		let allTeams = [...teams];
+
+		// let updatedTeam = allTeams.filter((team) => team.teamId === tabSelectedTeam);
+		let updatedTeam = allTeams.map((team) => {
+			return {
+				...team,
+				isChecked: team.teamId === tabSelectedTeam ? true : false,
+			};
+		});
+		setTeamsPreviousState(updatedTeam);
+		setTeams(updatedTeam);
+	};
 
 	const preparePerformanceData = (data: any) => {
 		let responseData = { ...data };
@@ -308,11 +324,13 @@ const TeamEngagementReport: React.FC<any> = (props: any) => {
 						color1={color1}
 						color2={color2}
 						color3={color3}
-						labels={[t('myTeamsLabel'), t('mostEngaggedTeamLabel'), t('orgLabel')]}
+						labels={[t('myTeamsLabel'), t('orgLabel'), t('mostEngaggedTeamLabel')]}
 					/>
 				</Box>
 				<Box className='report-col col-two-thirds'>
-					<Typography variant='h4'>{t('fourWeekReportLabel')}</Typography>
+					<Typography variant='h4' className='title-center'>
+						{t('fourWeekReportLabel')}
+					</Typography>
 					<Line
 						{...props}
 						t={t}
@@ -322,7 +340,7 @@ const TeamEngagementReport: React.FC<any> = (props: any) => {
 						dataLoaded={dataLoaded}
 						maxValueRecord={maxValueRecord}
 						reportsData={reportsData}
-						labels={[t('myTeamsLabel'), t('mostEngaggedTeamLabel'), t('orgLabel')]}
+						labels={[t('myTeamsLabel'), t('orgLabel'), t('mostEngaggedTeamLabel')]}
 					/>
 				</Box>
 			</Box>

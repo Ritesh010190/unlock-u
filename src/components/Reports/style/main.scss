@@ -222,11 +222,21 @@ body.admin-body-class {
 					padding: 0 5px;
 					display: block;
 				}
-				svg {
-					&:last-child {
+				.arrowIcon {
+					svg {
 						width: 8px;
 						height: 8px;
-
+						margin: 3px 0 0 0px;
+						path {
+							stroke: $primaryColor2;
+							stroke-width: 2px;
+						}
+					}
+				}
+				svg {
+					&:nth-child(2) {
+						width: 8px;
+						height: 8px;
 						margin: 3px 0 0 0px;
 						path {
 							stroke: $primaryColor2;
@@ -351,4 +361,7 @@ body.admin-body-class {
 			}
 		}
 	}
+}
+.title-center {
+	text-align: center;
 }

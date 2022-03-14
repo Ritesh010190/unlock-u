@@ -39,13 +39,17 @@ export const CreateBulkUserForm: React.FC<any> = (props) => {
 				// setUploadFileData({ ...uploadFileData, filePath: '', fileName: '', fileUploaded: false });
 				return response.data;
 			} else if (response.data.status === 400) {
+				if (response.data.entity && response.data.entity.bulkErrors.length > 0) {
+					const errorDetail = response.data.entity.bulkErrors;
+					setErrorLogMessage(errorDetail);
+				}
 				const responseAPI = response.data.messageList;
 				const keys = Object.keys(responseAPI);
 				const messages = keys.map((item) => responseAPI[item]);
 				showApiMsgs(`${messages} `, 'error');
 			}
 		}
-	}
+	};
 
 	const handleFileChange = async (e: any) => {
 		const file = e.target.files[0];

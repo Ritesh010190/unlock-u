@@ -93,6 +93,8 @@ export class Line extends SampleBase {
 									type: ['Pointer', 'Range', 'Annotation'],
 									enable: true,
 									enableAnimation: false,
+									fill: '#292929',
+									textStyle: { fontFamily: 'Lato' },
 									annotationSettings: { template: '<div style="color:#FA989D">CircularGauge</div>', fill: 'black' },
 									// fill: 'red',
 									// template: '<div style="color:#fff; background: rgb(250, 152, 157);">CircularGauge</div>',
@@ -197,22 +199,24 @@ export class Line extends SampleBase {
 								</SeriesCollectionDirective>
 							</ChartComponent>
 						</Box>
-						<Box className='chart-legend-default'>
-							<List component='ul' disablePadding>
-								<ListItem>
-									<Typography className='legend-cirlce' style={{ background: this.props.color1 }}></Typography>
-									<Typography variant='body2'>{this.props.labels[0]}</Typography>
-								</ListItem>
-								<ListItem>
-									<Typography className='legend-cirlce' style={{ background: this.props.color2 }}></Typography>
-									<Typography variant='body2'>{this.props.labels[1]}</Typography>
-								</ListItem>
-								<ListItem>
-									<Typography className='legend-cirlce' style={{ background: this.props.color3 }}></Typography>
-									<Typography variant='body2'>{this.props.labels[2]}</Typography>
-								</ListItem>
-							</List>
-						</Box>
+						{this.props.showLegend && (
+							<Box className='chart-legend-default'>
+								<List component='ul' disablePadding>
+									<ListItem>
+										<Typography className='legend-cirlce' style={{ background: this.props.color1 }}></Typography>
+										<Typography variant='body2'>{this.props.labels[0]}</Typography>
+									</ListItem>
+									<ListItem>
+										<Typography className='legend-cirlce' style={{ background: this.props.color2 }}></Typography>
+										<Typography variant='body2'>{this.props.labels[1]}</Typography>
+									</ListItem>
+									<ListItem>
+										<Typography className='legend-cirlce' style={{ background: this.props.color3 }}></Typography>
+										<Typography variant='body2'>{this.props.labels[2]}</Typography>
+									</ListItem>
+								</List>
+							</Box>
+						)}
 					</Box>
 				) : (
 					<Box className='org-loading'>

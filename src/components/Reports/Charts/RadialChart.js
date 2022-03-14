@@ -24,6 +24,7 @@ export default class RadialChart extends SampleBase {
 	}
 
 	render() {
+		//console.log(this.props.checkedTeam);
 		return (
 			<Box className='radial-chart'>
 				<Box className='radial-chart-area'>
@@ -36,6 +37,10 @@ export default class RadialChart extends SampleBase {
 									fullName: `${this.props.loginUser.firstName} ${this.props.loginUser.lastName}`,
 								})}
 							</Avatar>
+						) : this.props.checkedTeam.length &&
+						  this.props.checkedTeam[0].teamId &&
+						  this.props.checkedTeam[0].teamLogo ? (
+							<Avatar className={''} src={this.props.checkedTeam[0].teamLogo}></Avatar>
 						) : (
 							<OrgIcon />
 						)}
@@ -51,12 +56,12 @@ export default class RadialChart extends SampleBase {
 							//type: ['Pointer', 'Range', 'Annotation'],
 							enable: true,
 							enableAnimation: false,
-							showAtMousePosition: false,
+							showAtMousePosition: true,
 							//annotationSettings: { template: '<div style="color:#FA989D">CircularGauge</div>', fill: 'black' },
-							// fill: 'red',
-							// external css is not working
-							template:
-								'<div className="tooltip-template" style="background:rgba(78, 78, 87, 0.9);color:#fff;padding:1px 8px;border-radius:2px;font-size:12px;border:1px solid rgba(255,255,255,0.3);box-shadow :0px 0px 10px rgba(0,0,0,0.5)">${value}%</div>',
+							fill: '#292929',
+							textStyle: { fontFamily: 'Lato' },
+							format: '{value}%',
+							border: { width: 1, color: 'rgba(255, 255, 255, 0.3)' },
 						}}
 					>
 						<Inject services={[Annotations, GaugeTooltip]} />
@@ -125,6 +130,8 @@ export default class RadialChart extends SampleBase {
 										color={
 											this.props.checkedTeam && this.props.checkedTeam.length > 0
 												? this.props.checkedTeam[0].backGroundColorCode
+													? this.props.checkedTeam[0].backGroundColorCode
+													: this.props.color2
 												: this.props.color2
 										}
 										pointerWidth={20}
