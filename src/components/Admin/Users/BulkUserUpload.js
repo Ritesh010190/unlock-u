@@ -176,11 +176,7 @@ export const BulkUserUpload = (props) => {
 								</Typography>
 								<Typography className='download-link'>
 									<em>{t('UserBulkUploadNeedHelp')}</em> {t('UsersBulkUploadDownload')}
-									<a
-										target='_blank'
-										rel='noopener noreferrer'
-										href={BulkCsvTemplateUrl}
-									>
+									<a target='_blank' rel='noopener noreferrer' href={BulkCsvTemplateUrl}>
 										{t('UsersBulkUploadTemplate')}
 									</a>
 								</Typography>

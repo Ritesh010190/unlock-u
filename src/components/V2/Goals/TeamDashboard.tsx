@@ -25,6 +25,7 @@ export const TeamsDashboard: React.FC<any> = (props) => {
 		teamsOKR,
 		handleCardClick,
 		cardDashboard,
+		teamsOKRData,
 	} = props;
 
 	const userDetail = getUserDetails();
@@ -172,7 +173,7 @@ export const TeamsDashboard: React.FC<any> = (props) => {
 				<Box className='okr-tabpanel-card-bottom'>
 					<Box className='user-progress-text'>
 						{teamsOKRDetails?.keyCount && teamsOKRDetails?.keyCount > 0 ? (
-							teamsOKRDetails?.isDeltaVisible &&
+							teamsOKRData?.isDeltaVisible &&
 							(teamsOKRDetails?.lastSevenDaysProgress > 0 ? (
 								<Typography variant='body2' className='progress-started' onClick={handleProgressOpen}>
 									<ProgressUpArrow />

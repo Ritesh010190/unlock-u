@@ -10,6 +10,9 @@ export const userIdentity = () => {
 	const userDetailsString = getLocalStorageItem('userDetail');
 	if (userDetailsString) {
 		var userDetail = JSON.parse(userDetailsString);
+		//JSON.parse(getDecryptString(getLocalStorageItem('employeePermissions') || '') || {}),
+		const permission =
+			getLocalStorageItem('employeePermissions') && getDecryptString(getLocalStorageItem('employeePermissions'));
 		var userModel = {
 			EmployeeId: userDetail.employeeId,
 			FirstName: userDetail.firstName,
@@ -19,10 +22,11 @@ export const userIdentity = () => {
 			EmployeeCode: userDetail.employeeCode,
 			OrganisationId: userDetail.organisationId,
 			LastLoginDateTime: userDetail.lastLoginTime,
-			RolePermissions: userDetail.rolePermissions,
+			RolePermissions: permission ? JSON.parse(permission) : '',
 		};
 		var stringifyJson = JSON.stringify(userModel);
 		var encryptData = getEncryptString(stringifyJson);
+
 		return encryptData;
 	} else {
 		return userDetailsString;
@@ -61,7 +65,7 @@ export const getEncryptString = (plainText) => {
 	return result;
 };
 
-export const getDecryptString = (ciphertextB64) => {
+export const getDecryptString = (ciphertextB64 = '') => {
 	var key = CryptoJS.enc.Utf8.parse(process.env.REACT_APP_AES_Key);
 	var iv = CryptoJS.enc.Utf8.parse(process.env.REACT_APP_AES_IV);
 
@@ -233,7 +237,7 @@ export const toTree = (flat, type) => {
 	const result = [];
 	flat.forEach((node) => {
 		if (node.parentId === 0) {
-			node.rootNodeId = node.organisationId;
+			node.rootNodeId = node.teamId;
 		}
 
 		if (type && type.rootNodeId === node.rootNodeId && type.parentId !== 0) {
@@ -245,7 +249,7 @@ export const toTree = (flat, type) => {
 		if (!node.parentId) return result.push(node);
 
 		// Insert node as child of parent in flat array
-		const parentIndex = flat.findIndex((el) => el.organisationId === node.parentId);
+		const parentIndex = flat.findIndex((el) => el.teamId === node.parentId);
 		if (flat[parentIndex].rootNodeId) {
 			node.rootNodeId = flat[parentIndex].rootNodeId;
 			if (type && type.rootNodeId === node.rootNodeId && type.parentId !== 0) {
@@ -335,7 +339,7 @@ export const getCurrentUserDetails = () => {
 	return _.isEmpty(currentUsers) ? null : currentUsers;
 };
 
-export const isPermission = (moduleId, moduleName) => {
+/*export const isPermission = (moduleId, moduleName) => {
 	const userDetails = getUserDetails();
 	if (Boolean(userDetails)) {
 		const rolePermissions = userDetails.rolePermissions;
@@ -371,11 +375,11 @@ export const isModulePermission = (moduleId, moduleName, permissionName) => {
 		return false;
 	}
 };
-
+*/
 export function find(array, name) {
 	const result = array.filter(function search(a) {
 		let children;
-		if (a.organisationName.toLowerCase().includes(name.toLowerCase())) {
+		if (a.teamName.toLowerCase().includes(name.toLowerCase())) {
 			a._collapsed = false;
 			a.highlight = true;
 			return true;
@@ -741,4 +745,23 @@ export const GAtiming = (categoryName, variableName, valueNum) => {
 //This Method is used to track exception
 export const GAexception = (detail) => {
 	ReactGA.exception({ description: detail });
+};
+
+//String space check
+export const checkForSpace = (value) => {
+	return value.match(/\s/g);
+};
+
+export const getTooltipLicense = (availableLicense, bufferLicense, t) => {
+	let titleText = '';
+	if (availableLicense === 0 && bufferLicense === 0) {
+		titleText = `${t('upgradeBufferLicenses')}`;
+	} else if (availableLicense === 0) {
+		titleText = `${t('exceptBufferLicenses')}`;
+	} else if (availableLicense > 5) {
+		titleText = `${t('moreThenFiveLicenses', { availableLicense: availableLicense })}`;
+	} else {
+		titleText = `${t('lessThenFiveLicenses', { availableLicense: availableLicense })}`;
+	}
+	return titleText;
 };

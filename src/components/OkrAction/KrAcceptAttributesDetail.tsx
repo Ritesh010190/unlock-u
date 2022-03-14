@@ -546,17 +546,6 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 											</MenuItem>
 										)}
 									</MenuList>
-									{/* Date-25-02-2020 - Currently Not in scope */}
-									{/* <MenuList>
-										<MenuItem disabled className='create-new-object select-create-new-object'>
-											<OKRButton
-												className='create-obj-btn'
-												icon={<AddIconSvg />}
-												text={'Create New Objective to associate with.'}
-												title={'Align with Goal or Create new'}
-											/>
-										</MenuItem>
-									</MenuList> */}
 								</MenuItem>
 							</Menu>
 							<Typography variant='body1' className='add-objective-short-des'>

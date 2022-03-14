@@ -1,10 +1,9 @@
 import React, { Fragment, useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { MenuList, MenuItem, Typography, Tooltip } from '@material-ui/core';
+import { MenuList, MenuItem, Typography } from '@material-ui/core';
 import { UnlockOkrIcon, OpinionIcon, JourneyIcon } from '../../config/svg/DrawerSvg';
 import { CloseIcon } from '../../config/svg/GlobalSvg';
-import DownloadReports from './DownloadReports';
 import { getLocalStorageItem } from '../../services/StorageService';
 import Dialog from '@material-ui/core/Dialog';
 import '../../styles/about.scss';
@@ -67,7 +66,6 @@ export default function DrawerList(props) {
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const [aboutUsOpen, setAboutUsOpen] = useState(false);
 	const { t } = useTranslation();
-	const currentView = getLocalStorageItem('currentRoute');
 	const handleMenuClick = (e) => {
 		e.preventDefault();
 		e.stopPropagation();
@@ -135,6 +133,7 @@ export default function DrawerList(props) {
 				clearTimeout(timeout);
 			};
 		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [props.currentRoute, props.listOkrSuccess, props.dashboardCurrentTab]);
 
 	return (
@@ -146,32 +145,6 @@ export default function DrawerList(props) {
 						<Typography>{t('aboutUnlockOKR')}</Typography>
 					</Link>
 				</MenuItem>
-				{/* <MenuItem className='disable-link'>
-					<Tooltip title={t('HeaderDrawerListComingSoon')} arrow>
-						<Link onClick={(e) => handleMenuClick(e)}>
-							<LearningIcon />
-							<Typography>{t('learning')}</Typography>
-						</Link>
-					</Tooltip>
-				</MenuItem> */}
-				{/* <MenuItem className='disable-link'>
-					<Tooltip title={t('HeaderDrawerListComingSoon')} arrow>
-						<Link onClick={(e) => handleMenuClick(e)}>
-							<MarketPlaceIcon />
-							<Typography>{t('marketplace')}</Typography>
-						</Link>
-					</Tooltip>
-				</MenuItem> */}
-				{/* <MenuItem className='settings-link disable-link'>
-					<Tooltip title={t('HeaderDrawerListComingSoon')} arrow>
-						<Link onClick={(e) => handleMenuClick(e)}>
-							<SettingsIcon />
-							<Typography>{t('settings')}</Typography>
-						</Link>
-					</Tooltip>
-				</MenuItem> */}
-
-				{userDetail && userDetail.loggedInAs && userDetail.loggedInAs === 'Admin' && <DownloadReports {...props} />}
 			</MenuList>
 			<MenuList className='drawer-bottom-links'>
 				<MenuItem
@@ -195,22 +168,6 @@ export default function DrawerList(props) {
 						<Typography>{t('shareOpinion')}</Typography>
 					</Link>
 				</MenuItem>
-				{/* <MenuItem className='disable-link'>
-					<Tooltip title={t('HeaderDrawerListComingSoon')} arrow>
-						<Link onClick={(e) => handleMenuClick(e)}>
-							<JourneyIcon />
-							<Typography>{t('productTour')}</Typography>
-						</Link>
-					</Tooltip>
-				</MenuItem> */}
-				{/* <MenuItem className='disable-link'>
-					<Tooltip title={t('HeaderDrawerListComingSoon')} arrow>
-						<Link onClick={(e) => handleMenuClick(e)}>
-							<HelpIcon />
-							<Typography>{t('helpCenter')}</Typography>
-						</Link>
-					</Tooltip>
-				</MenuItem> */}
 			</MenuList>
 			<SimpleDialog aboutUsOpen={aboutUsOpen} openAboutUs={openAboutUs} handleMenuClick={handleMenuClick} />
 			<CallOutTooltip

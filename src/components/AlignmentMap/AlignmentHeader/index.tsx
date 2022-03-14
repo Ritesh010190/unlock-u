@@ -16,7 +16,6 @@ import {
 	getEndDateForEveryMonthForQuarter,
 	getUserDetails,
 	GAmodalView,
-	GAevent,
 } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
 import { KrAcceptAttributes } from '../../OkrAction/KrAcceptAttributes';
@@ -50,7 +49,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 		module: '',
 	};
 	const [modalProps, setModalProps] = useState<any>(defaultModalProps);
-	const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
+	const userDetail: any = getUserDetails();
 	const year = getLocalStorageItem('currentYear') || null;
 	const selectedYear = getLocalStorageItem('year') || getLocalStorageItem('currentYear');
 	const cycleId = getLocalStorageItem('cycleId') || 0;
@@ -180,23 +179,19 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 				setMyGoalList(allObjectiveData);
 				setIsUnLockRequested(props.listOkrResult.isUnLockRequested);
 			}
-		} else if (props.listOkrSuccess === 'error') {
-			// enqueueSnackbar(t('internalServerError'), {
-			// 	variant: 'error',
-			// 	autoHideDuration: 3000,
-			// });
 		}
 		return () => clearTimeout();
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [props.listOkrSuccess, props.listOkrResult]);
+
 	useEffect(() => {
-		console.log('tabValue', tabValue);
 		var pageName = 'alignment-maps/';
-		if (tabValue == 0) pageName = pageName + 'all';
-		else if (tabValue == 1) pageName = pageName + 'teamokrs';
+		if (tabValue === 0) pageName = pageName + 'all';
+		else if (tabValue === 1) pageName = pageName + 'teamokrs';
 		else pageName = pageName + 'directreports';
 		GAmodalView(pageName);
 	}, [tabValue]);
+
 	const handleTabChange = (event: any, newValue: Number) => {
 		setTabButtonFilter('');
 		setTabValue(newValue);
@@ -268,7 +263,9 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 		} else if (Boolean(kr) && findKrLength === 1 && kr.contributorCount && kr.contributorCount > 0) {
 			message = t('deleteConfirmationWithKrcontributor');
 		} else if (Boolean(kr) && kr.contributorCount && kr.contributorCount > 0) {
-			message = t('deleteConfirmationWithKr');
+			message = t('deleteConfirmationForAlignment', {
+				type: t('keyResult'),
+			});
 		} else if (okr && okr.contributorCount && okr.contributorCount > 0 && okr.objectiveType === 1) {
 			message = t('deleteConfirmationWithOkr');
 		} else if (okr && okr.contributorCount && okr.contributorCount > 0 && okr.objectiveType === 2) {
@@ -704,7 +701,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 	const sendUnlockRequest = () => {
 		setModalProps({
 			open: true,
-			message: isUnLockRequested ? t('request4AlreadyRaised') : t('request4Editing'),
+			message: isUnLockRequested ? t('request4AlreadyRaised') : t('request4Editing', { emailID: userDetail.emailId }),
 			unlockRequest: true,
 			type: 'myGoal',
 			module: 'myGoal',

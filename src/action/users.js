@@ -34,11 +34,11 @@ const fetchUsersFailed = (error) => ({
 	error,
 });
 
-export const getUsersList = (data, queryString) => {
+export const getUsersList = (data) => {
 	return (dispatch) => {
 		dispatch(showLoader(true));
 		dispatch(fetchUsersPending());
-		return getUsersListAPI(data, queryString)
+		return getUsersListAPI(data)
 			.then((response) => {
 				if (response.status === 200) {
 					dispatch(fetchUsersCompleted(response.data));
@@ -100,37 +100,14 @@ export const addAdUsers = (data) => {
 	};
 };
 
-const editUsersPending = () => ({
-	type: actionTypes.EDIT_USERS_PENDING,
-});
-const editUsersCompleted = (payload) => ({
-	type: actionTypes.EDIT_USERS_SUCCESS,
-	payload,
-});
-const editUsersFailed = (error) => ({
-	type: actionTypes.EDIT_USERS_FAILED,
-	error,
-});
-
 export const editUsers = (data) => {
-	return (dispatch) => {
-		dispatch(editUsersPending());
-		return editUsersAPI(data)
-			.then((response) => {
-				if (response.data.status === 200) {
-					dispatch(editUsersCompleted(response.data));
-				} else {
-					dispatch(editUsersFailed(response.data));
-				}
-			})
-			.catch(() => {
-				dispatch(editUsersFailed('failed'));
-			});
+	return () => {
+		return editUsersAPI(data);
 	};
 };
 
 export const updateStatus = () => ({
-	type: actionTypes.UPDATE_STATUS,
+	type: actionTypes.UPDATE_USERS_STATUS,
 });
 
 export const deleteUsers = (data) => {
@@ -221,7 +198,7 @@ const fetchLicenseCompleted = (payload) => ({
 	payload,
 });
 const fetchLicenseFailed = (error) => ({
-	type: actionTypes.FETCH_LICENCE_DETAIL_FAILED,
+	type: actionTypes.REFETCH_LICENCE_DETAIL,
 	error,
 });
 
@@ -244,3 +221,8 @@ export const getLicenseDetails = (data) => {
 			});
 	};
 };
+
+export const refetchLicenceDetails = (error) => ({
+	type: actionTypes.REFETCH_LICENCE_DETAIL,
+	error,
+});

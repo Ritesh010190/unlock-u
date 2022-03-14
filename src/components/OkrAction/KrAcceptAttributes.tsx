@@ -7,6 +7,8 @@ import { Enums } from '../../config/enums';
 import { getUserDetails } from '../../config/utils';
 import AlertDialog from '../Common/Dialog';
 import { OKRButton } from '../Common/OKRButton';
+import { checkPermission } from '../../config/rolePermission';
+import { OneToOneModule } from '../Admin/AdminConstant';
 
 export const KrAcceptAttributes: React.FC<any> = (props) => {
 	const { open, handleDrawerClose, okr, loader, setIsAcceptKRFormUpdated, kr, KRType, t } = props;
@@ -68,6 +70,14 @@ export const KrAcceptAttributes: React.FC<any> = (props) => {
 				error: t('keyResultError'),
 				helperText: t('keyResultError'),
 				type: 'keyResult',
+			});
+			return false;
+		}
+		if (okr.goalTypeId === Enums.ONE && !formData.GoalTypeId) {
+			setKRAttrDateError({
+				error: t('selectionTypeError'),
+				helperText: t('selectionTypeError'),
+				type: 'assignment_error',
 			});
 			return false;
 		}
@@ -152,11 +162,15 @@ export const KrAcceptAttributes: React.FC<any> = (props) => {
 				moreButton={false}
 				showBackButton={true}
 				backButton={
-					<OKRButton
-						className={'request-btn request11Btn'}
-						text={t('Request11')}
-						handleClick={(event) => handleDrawerCloseClick(event, 'requestOneOnOne')}
-					/>
+					checkPermission(props.getPermissionResult?.employeePermissions, OneToOneModule) ? (
+						<OKRButton
+							className={'request-btn request11Btn'}
+							text={t('Request11')}
+							handleClick={(event) => handleDrawerCloseClick(event, 'requestOneOnOne')}
+						/>
+					) : (
+						<></>
+					)
 				}
 				handleDrawerClose={(event: any) => handleDrawerCloseClick(event, 'close')}
 				handleSaveClick={(event: any) => handleDrawerCloseClick(event, 'save')}

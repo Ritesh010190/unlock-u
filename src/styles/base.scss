@@ -564,7 +564,7 @@ body {
 		background-color: $backgroundColor2;
 	}
 	&.admin-wrapper {
-		background: #fffbe9;
+		//background: #fffbe9;
 	}
 	.building-img {
 		background-image: url(../images/admin-wrapper-bg.svg);
@@ -577,9 +577,8 @@ body {
 }
 
 .main-wrapper {
-	max-width: 98%;
+	max-width: 100%;
 	min-height: calc(100vh + 3em);
-	margin: 0 auto;
 	padding: $headerHeight 0 3em;
 	position: relative;
 	z-index: 1;
@@ -1386,7 +1385,7 @@ body {
 	padding-right: 2.5em;
 	background: url(../images/scroll-drag-icon.svg) right center no-repeat;
 	.MuiTypography-body2 {
-		color: $color2;
+		color: $color2 !important;
 	}
 }
 
@@ -1604,31 +1603,7 @@ body {
 		filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#E5F0FF', endColorstr='#b3eef5ff',GradientType=0 );
 	}
 }
-.admin-wrapper {
-	.navbar {
-		&.scrolled {
-			background: -moz-linear-gradient(
-				top,
-				rgba(255, 251, 233, 1) 76%,
-				rgba(255, 251, 233, 0.99) 77%,
-				rgba(255, 251, 233, 0.7) 100%
-			);
-			background: -webkit-linear-gradient(
-				top,
-				rgba(255, 251, 233, 1) 76%,
-				rgba(255, 251, 233, 0.99) 77%,
-				rgba(255, 251, 233, 0.7) 100%
-			);
-			background: linear-gradient(
-				to bottom,
-				rgba(255, 251, 233, 1) 76%,
-				rgba(255, 251, 233, 0.99) 77%,
-				rgba(255, 251, 233, 0.7) 100%
-			);
-			filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#E5F0FF', endColorstr='#b3eef5ff',GradientType=0 );
-		}
-	}
-}
+
 .contributor-details {
 	&.MuiList-padding {
 		padding: 0;
@@ -2807,5 +2782,130 @@ body {
 	100% {
 		transform: scale(1.2, 1.2);
 		opacity: 0;
+	}
+}
+/**user css for virtual link**/
+.okr-drawer-content.virtualAlignment {
+	.user-listing-head {
+		padding: 0.5em 0;
+		ul {
+			padding: 0;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			li {
+				text-transform: uppercase;
+				display: block;
+				padding: 0;
+				flex: auto;
+			}
+		}
+		.sortTitle {
+			.sortable-label {
+				display: flex;
+				align-items: center;
+				cursor: pointer;
+				span {
+					padding-right: 4px;
+				}
+				svg {
+					margin-top: 0px;
+					@include transition-rotate;
+				}
+			}
+			&.asc {
+				svg {
+					-webkit-transform: rotate(0deg);
+					-moz-transform: rotate(0deg);
+					-o-transform: rotate(0deg);
+					-ms-transform: rotate(0deg);
+					transform: rotate(0deg);
+				}
+			}
+			&.desc {
+				svg {
+					-webkit-transform: rotate(-180deg);
+					-moz-transform: rotate(-180deg);
+					-o-transform: rotate(-180deg);
+					-ms-transform: rotate(-180deg);
+					transform: rotate(-180deg);
+				}
+			}
+		}
+		.txt-wrap {
+			color: $color3;
+		}
+	}
+	.user-listing-content {
+		background-color: #ffffff;
+		padding: 1em 0;
+		border-radius: 6px;
+		margin-bottom: 0.75em;
+		position: relative;
+		transition: transform 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
+		transition: transform 0.2s, filter 0.2s, box-shadow 0.4s;
+		transition: transform 0.2s, filter 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
+		z-index: 1;
+		.user-details {
+			@include flex;
+			overflow: hidden;
+			.user-details-content {
+				overflow: hidden;
+				p {
+					overflow: hidden;
+					text-overflow: ellipsis;
+				}
+			}
+			span {
+				//font-size: 0.75em;
+				//font-weight: 300;
+			}
+		}
+		ul {
+			@include flex;
+			padding: 0;
+			li {
+				padding: 0;
+				flex: auto;
+				&.user-col3 {
+					@include flex;
+				}
+				.MuiAvatar-root {
+					margin-right: 0.5em;
+					width: 2.15em;
+					height: 2.15em;
+					font-size: 1em;
+				}
+				&.user-col7 {
+					button {
+						min-width: auto;
+						width: 2.25em;
+						height: 2.25em;
+						@include border-radius(100%);
+						&.unlock-purple-btn {
+							svg {
+								path {
+									fill: #cb00ff;
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		&:hover {
+			box-shadow: 0 0 12px 0 rgba(0, 0, 0, 0.05);
+			transform: translateY(-4px);
+		}
+		&.virtualAlignmentList {
+			border-bottom: 1px solid $color2Light1;
+			&:hover {
+				@include box-shadow(none);
+				transform: none;
+			}
+			&:last-child {
+				border-bottom: 0 none;
+			}
+		}
 	}
 }

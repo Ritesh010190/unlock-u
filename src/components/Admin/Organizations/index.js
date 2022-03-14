@@ -7,11 +7,23 @@ import { toTree, find } from '../../../config/utils';
 import '../../../styles/organization.scss';
 import '../../../styles/customTree.scss';
 import { useTranslation } from 'react-i18next';
+import RolesnPermisson from '../AddRolePermission/RolePermission';
+import { AddTeam } from '../Organizations/AddTeam/AddTeam';
 
 export default function Organizations(props) {
 	const treeRef = useRef(null);
 	const { enqueueSnackbar } = useSnackbar();
-	const { getOrgList, history, fetchOrgFailed, showLoader, loaderStatus, listOrgResult, fetchOrgCompleted } = props;
+	const {
+		getOrgList,
+		tabSelected,
+		fetchOrgFailed,
+		showLoader,
+		loaderStatus,
+		listOrgResult,
+		fetchOrgCompleted,
+		openAddTeamDrawer,
+		handleMenuClick,
+	} = props;
 	const [dataFound, setDataFound] = useState(false);
 	const [orgData, setOrgData] = useState([]);
 	const [organizationList, setOrganizationList] = useState([]);
@@ -20,11 +32,13 @@ export default function Organizations(props) {
 	const { t } = useTranslation();
 
 	useEffect(() => {
-		showLoader(true);
-		props.getMasterData();
-		fetchOrganization();
-		props.getLicenseDetails();
-	}, [history.location]);
+		if (tabSelected === 2) {
+			showLoader(true);
+			props.getMasterData();
+			fetchOrganization();
+			props.getLicenseDetails();
+		}
+	}, [tabSelected]);
 
 	const [isSearch, setIsSearch] = useState(false);
 	const filterSearchValue = (text) => {
@@ -49,9 +63,9 @@ export default function Organizations(props) {
 		setSearchClear(false);
 		getOrgList()
 			.then((response) => {
+				console.log('response========>', response);
 				if (response.status === 200) {
 					showLoader(false);
-					// props.callAPI(false);
 					if (response.data && response.data.entityList) {
 						setOrganizationList(response.data.entityList);
 						const data = response.data.entityList;
@@ -90,6 +104,7 @@ export default function Organizations(props) {
 					height: '100vh',
 				}}
 				ref={treeRef}
+				className='organization-wrapper'
 			>
 				<Tree
 					useCollapseData={true}
@@ -132,6 +147,17 @@ export default function Organizations(props) {
 					<Typography variant='body2'>{t('dragToMoveView')}</Typography>
 				</div>
 			)}
+
+			{openAddTeamDrawer && (
+				<AddTeam
+					{...props}
+					fetchOrganization={fetchOrganization}
+					handleMenuClick={handleMenuClick}
+					openAddTeamDrawer={openAddTeamDrawer}
+					refreshList={tabSelected === 2}
+				/>
+			)}
+			{/* <RolesnPermisson {...props} /> */}
 		</Fragment>
 	);
 }

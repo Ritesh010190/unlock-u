@@ -1,0 +1,26 @@
+import React from 'react';
+import { useTranslation } from 'react-i18next';
+import { Box, Tooltip, Typography } from '@material-ui/core';
+import { InformationIcon } from '../svg/CommonSvgIcon';
+
+export const InformationMessage: React.FC<any> = (props) => {
+	const { messageText, title, icon, toolTipClassName } = props;
+	const { t } = useTranslation();
+
+	return (
+		<Box className='information-message'>
+			<Tooltip
+				title={title || ''}
+				arrow
+				classes={{
+					popper: toolTipClassName || '',
+				}}
+			>
+				<Typography variant='h6'>
+					{icon ? <InformationIcon /> : ''}
+					{t(messageText)}
+				</Typography>
+			</Tooltip>
+		</Box>
+	);
+};

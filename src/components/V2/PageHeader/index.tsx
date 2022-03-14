@@ -12,14 +12,25 @@ import { PersonalFeedbackAction } from '../../PersonalFeedback/PersonalFeedbackA
 import './style.scss';
 import { OnBoardingPopup } from '../../Common/OnBoardingPopup';
 import { HOME } from '../../../config/app-url';
+import { checkPermission } from '../../../config/rolePermission';
+import { createOkrs } from '../../Admin/AdminConstant';
+import { getUserDetails } from '../../../config/utils';
 
 export const PageHeader: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
-	const { showAddGoalForm, listOkrResult, t, currentCycleId, listOkrSuccess, currentRoute } = props;
+	const {
+		showAddGoalForm,
+		listOkrResult,
+		t,
+		currentCycleId,
+		listOkrSuccess,
+		currentRoute,
+		getPermissionResult,
+	} = props;
 
 	const [isUnLockRequested, setIsUnLockRequested] = useState<Boolean>(false);
 	const [modalProps, setModalProps] = useState<any>({ open: false, message: '' });
-	const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
+	const userDetail: any = getUserDetails();
 	const currentYear: any = getLocalStorageItem('year') || null;
 	const currentUser = getLocalStorageItem('currentUser')
 		? JSON.parse(getLocalStorageItem('currentUser') || '{}')
@@ -37,7 +48,7 @@ export const PageHeader: React.FC<any> = (props) => {
 		if (listOkrResult && listOkrResult.isLocked && unlockUser) {
 			setModalProps({
 				open: true,
-				message: isUnLockRequested ? t('request4AlreadyRaised') : t('request4Editing'),
+				message: isUnLockRequested ? t('request4AlreadyRaised') : t('request4Editing', { emailID: userDetail.emailId }),
 				unlockRequest: true,
 			});
 			removeLocalStorageItem('unlockUser');
@@ -60,10 +71,11 @@ export const PageHeader: React.FC<any> = (props) => {
 			document.body.classList.remove('guideme-home');
 		};
 	}, [history.location]);
+
 	const sendUnlockRequest = () => {
 		setModalProps({
 			open: true,
-			message: isUnLockRequested ? t('request4AlreadyRaised') : t('request4Editing'),
+			message: isUnLockRequested ? t('request4AlreadyRaised') : t('request4Editing', { emailID: userDetail.emailId }),
 			unlockRequest: true,
 		});
 	};
@@ -157,7 +169,12 @@ export const PageHeader: React.FC<any> = (props) => {
 						) : (
 							<PersonalFeedbackAction {...props} loggedInUser={!currentUser} userDetail={userDetail} />
 						)}
-						<CreateAlignOkr {...props} showAddGoalForm={showAddGoalForm} panelOpenFrom={HOME} />
+
+						{checkPermission(getPermissionResult.employeePermissions, createOkrs) ? (
+							<CreateAlignOkr {...props} showAddGoalForm={showAddGoalForm} panelOpenFrom={HOME} />
+						) : (
+							<></>
+						)}
 
 						{modalProps.open && (
 							<AlertDialog

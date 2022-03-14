@@ -1,8 +1,10 @@
 import { Box } from '@material-ui/core';
 import React, { useState } from 'react';
+import { checkPermission } from '../../../config/rolePermission';
 import { EditIcon } from '../../../config/svg/CommonSvg';
 import { SettingsIcon } from '../../../config/svg/MyGoalSvg';
 import { removeLocalStorageItem } from '../../../services/StorageService';
+import { editOkrs } from '../../Admin/AdminConstant';
 import { OKRButton } from '../../Common/OKRButton';
 import './style.scss';
 
@@ -17,7 +19,6 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 		isOnlyEdit,
 		settingBtnclassName,
 	} = props;
-	// const isAddToObjVisible = Boolean(okr.krStatusId === Enums.KR_STATUS_ACCEPTED);
 	const keyData = type === 2 ? kr : okr;
 	const id = type === 1 ? okr.goalObjectiveId : keyData.goalKeyId;
 
@@ -68,48 +69,54 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 	};
 
 	return (
-		<Box className='okr-field-actions'>
-			{isOnlyEdit === true && (
-				<OKRButton
-					className={`edit-btn ${keyData.edit ? 'edit-active' : ''} `}
-					icon={<EditIcon />}
-					title={'Edit'}
-					handleClick={(e: any) => handleListAction(e, okr, kr, type)}
-				/>
-			)}
-			{!isOnlyEdit && (
-				<OKRButton
-					className={`edit-btn ${keyData.edit ? 'edit-active' : ''} `}
-					icon={<EditIcon />}
-					title={'Edit'}
-					handleClick={(e: any) => handleListAction(e, okr, kr, type)}
-				/>
-			)}
-			{!isOnlyEdit && (
-				<OKRButton
-					className={settingBtnclassName ? settingBtnclassName : 'settings-btn'}
-					icon={<SettingsIcon />}
-					title={`${type === 1 ? 'Objective Attributes' : 'Key Result Attributes'}`}
-					handleClick={(e: any) => {
-						if (!apiCallWip) {
-							props.updateCalloutPanel('');
+		<>
+			{checkPermission(props.getPermissionResult?.employeePermissions, editOkrs) ? (
+				<Box className='okr-field-actions'>
+					{isOnlyEdit === true && (
+						<OKRButton
+							className={`edit-btn ${keyData.edit ? 'edit-active' : ''} `}
+							icon={<EditIcon />}
+							title={'Edit'}
+							handleClick={(e: any) => handleListAction(e, okr, kr, type)}
+						/>
+					)}
+					{!isOnlyEdit && (
+						<OKRButton
+							className={`edit-btn ${keyData.edit ? 'edit-active' : ''} `}
+							icon={<EditIcon />}
+							title={'Edit'}
+							handleClick={(e: any) => handleListAction(e, okr, kr, type)}
+						/>
+					)}
+					{!isOnlyEdit && (
+						<OKRButton
+							className={settingBtnclassName ? settingBtnclassName : 'settings-btn'}
+							icon={<SettingsIcon />}
+							title={`${type === 1 ? 'Objective Attributes' : 'Key Result Attributes'}`}
+							handleClick={(e: any) => {
+								if (!apiCallWip) {
+									props.updateCalloutPanel('');
 
-							// Call API
-							//setApiCallWip(true);
-							//callAPIForOkr(e);
-							showGoalAndKrAttribute(e, okr, kr, type);
-							removeLocalStorageItem('showCallouts');
-						}
-					}}
-				/>
-			)}
-			{!isOnlyEdit && showEditLoader && id === showEditLoader.id && showEditLoader.status === 'pending' && (
-				<Box className='spinner'>
-					<Box className='bounce1'></Box>
-					<Box className='bounce2'></Box>
-					<Box className='bounce3'></Box>
+									// Call API
+									//setApiCallWip(true);
+									//callAPIForOkr(e);
+									showGoalAndKrAttribute(e, okr, kr, type);
+									removeLocalStorageItem('showCallouts');
+								}
+							}}
+						/>
+					)}
+					{!isOnlyEdit && showEditLoader && id === showEditLoader.id && showEditLoader.status === 'pending' && (
+						<Box className='spinner'>
+							<Box className='bounce1'></Box>
+							<Box className='bounce2'></Box>
+							<Box className='bounce3'></Box>
+						</Box>
+					)}
 				</Box>
+			) : (
+				<></>
 			)}
-		</Box>
+		</>
 	);
 };

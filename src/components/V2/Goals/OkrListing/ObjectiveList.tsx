@@ -37,6 +37,8 @@ import _ from 'lodash';
 import { AvatarGroup, Skeleton } from '@material-ui/lab';
 import DatePicker from '../../../Common/DatePicker';
 import { useSnackbar } from 'notistack';
+import { checkPermission } from '../../../../config/rolePermission';
+import { createOkrs } from '../../../Admin/AdminConstant';
 
 export const ObjectiveList: React.FC<any> = (props) => {
 	const {
@@ -616,6 +618,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				}
 				key={`okr${okr.goalObjectiveId}`}
 				id={`myGoal${okr.goalObjectiveId}`}
+				name={'ObjectiveTitle'}
 				style={getItemStyle(snapshot.isDragging, provided.draggableProps.style)}
 			>
 				<Box className='my-obj-listing-inner' onClick={(e) => expandKeyResult(e, okr, 'expand')}>
@@ -876,18 +879,17 @@ export const ObjectiveList: React.FC<any> = (props) => {
 								<Box onClick={handleUserClickOnCard}>
 									{(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
 										(okr.myGoalsDetails &&
-											okr.myGoalsDetails.find((item: any) => item.krStatusId === 0 || item.krStatusId === 2))) &&
-										!isLocked && (
-											<OkrPopperMenu
-												okr={okr}
-												type={1}
-												t={t}
-												currentUser={currentUser}
-												handleDeleteOkr={handleDeleteOkr}
-												{...props}
-												isDeleteBtnVisible={props.teamsOkr && userDetail.employeeId === okr.owner ? false : true}
-											/>
-										)}
+											okr.myGoalsDetails.find((item: any) => item.krStatusId === 0 || item.krStatusId === 2))) && (
+										<OkrPopperMenu
+											okr={okr}
+											type={1}
+											t={t}
+											currentUser={currentUser}
+											handleDeleteOkr={handleDeleteOkr}
+											{...props}
+											isDeleteBtnVisible={props.teamsOkr && userDetail.employeeId === okr.owner ? false : true}
+										/>
+									)}
 								</Box>
 							</ListItem>
 						</List>
@@ -991,7 +993,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															)}
 														</Box>
 													)}
-													{(currentUser || kr.isCollaborator) && !kr.isContributor ? (
+													{(currentUser || kr.isCollaborator) && !kr.isContributor && !isLocked ? (
 														<Fragment>
 															<OKRButton
 																className='button-gray-border'
@@ -1418,22 +1420,26 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									</Box>
 								</Box>
 							))}
-						<Box className='key-result-action'>
-							{!showArchiveList &&
-								!isLocked &&
-								!currentUser &&
-								!isCollaboratorOkr(okr) &&
-								checkCanAddKr(okr, null, true) && (
-									<Fragment>
-										<OKRButton
-											className='add-key-btn'
-											handleClick={(e: any) => addNewKeyResult(e, okr)}
-											icon={<AddIconSvg />}
-											text={'Add Key Result'}
-										/>
-									</Fragment>
-								)}
-						</Box>
+						{checkPermission(props.getPermissionResult?.employeePermissions, createOkrs) ? (
+							<Box className='key-result-action'>
+								{!showArchiveList &&
+									!isLocked &&
+									!currentUser &&
+									!isCollaboratorOkr(okr) &&
+									checkCanAddKr(okr, null, true) && (
+										<Fragment>
+											<OKRButton
+												className='add-key-btn'
+												handleClick={(e: any) => addNewKeyResult(e, okr)}
+												icon={<AddIconSvg />}
+												text={'Add Key Result'}
+											/>
+										</Fragment>
+									)}
+							</Box>
+						) : (
+							<></>
+						)}
 					</Collapse>
 					{okr.expand && (
 						<Box className='drafted-okr-actions' onClick={handleUserClickOnCard}>

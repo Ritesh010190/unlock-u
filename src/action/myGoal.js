@@ -307,7 +307,6 @@ export const editMyGoals = (data) => {
 				}
 			})
 			.catch((e) => {
-				console.log('error---->', e);
 				dispatch(editGoalsFailed('failed'));
 			});
 	};
@@ -729,9 +728,9 @@ export const getDashboardProgress = (data, showProgress = false) => {
  * @returns promise
  */
 
-export const getTeamsOkrProgress = (data, showLoader = false) => {
+export const getTeamsOkrProgress = (data, showProgress = false) => {
 	return (dispatch) => {
-		showLoader && dispatch(showLoader(true));
+		showProgress && dispatch(showLoader(true));
 		dispatch(fetchTeamsOkrProgressPending());
 		return teamOkrProgressAPI(data)
 			.then((response) => {
@@ -741,11 +740,11 @@ export const getTeamsOkrProgress = (data, showLoader = false) => {
 					dispatch(fetchTeamsOkrProgressFailed('error'));
 				}
 
-				showLoader && dispatch(showLoader(false));
+				showProgress && dispatch(showLoader(false));
 			})
 			.catch((error) => {
 				dispatch(fetchTeamsOkrProgressFailed(error));
-				showLoader && dispatch(showLoader(false));
+				showProgress && dispatch(showLoader(false));
 			});
 	};
 };

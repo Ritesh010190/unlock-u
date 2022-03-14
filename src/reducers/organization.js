@@ -10,6 +10,12 @@ const INITIAL_STATE = {
 	addOrgError: false,
 	addUpdateOrgStatus: '',
 	callApi: false,
+	allUsers: [],
+	fetchAllUsersSuccess: false,
+	fetchAllOrganisationsStatus: false,
+	organisations: [],
+	cycleMasterData: [],
+	parentOrganisation: {},
 };
 
 export default function organizationReducer(state = INITIAL_STATE, action) {
@@ -64,6 +70,100 @@ export default function organizationReducer(state = INITIAL_STATE, action) {
 				callApi: action.payload,
 			};
 		}
+		case actionTypes.FETCH_ALL_USERS_PENDING: {
+			return {
+				...state,
+				allUsers: [],
+				allUsersSuccess: false,
+			};
+		}
+		case actionTypes.FETCH_ALL_USERS_SUCCESS: {
+			return {
+				...state,
+				allUsers: action.payload.entity,
+				allUsersSuccess: true,
+			};
+		}
+		case actionTypes.FETCH_ALL_USERS_FAILED: {
+			return {
+				...state,
+				allUsers: action.error,
+				allUsersSuccess: false,
+			};
+		}
+
+		case actionTypes.FETCH_ALL_ORGANISATIONS_PENDING: {
+			return {
+				...state,
+				fetchAllOrganisationsStatus: 'pending',
+				organisations: [],
+			};
+		}
+		case actionTypes.FETCH_ALL_ORGANISATIONS_SUCCESS: {
+			return {
+				...state,
+				fetchAllOrganisationsStatus: 'success',
+				organisations: action.payload.entityList,
+			};
+		}
+		case actionTypes.FETCH_ALL_ORGANISATIONS_FAILED: {
+			return {
+				...state,
+				fetchAllOrganisationsStatus: 'failed',
+				organisations: action.error,
+			};
+		}
+		case actionTypes.FETCH_CYCLES_PENDING: {
+			return {
+				...state,
+				cycleMasterData: [],
+			};
+		}
+		case actionTypes.FETCH_CYCLES_SUCCESS: {
+			return {
+				...state,
+				cycleMasterData: action.payload.entityList,
+			};
+		}
+		case actionTypes.FETCH_CYCLES_FAILED: {
+			return {
+				...state,
+				cycleMasterData: action.error,
+			};
+		}
+
+		case actionTypes.GET_PARENT_ORGANISATION_PENDING: {
+			return {
+				...state,
+				parentOrganisation: {},
+			};
+		}
+		case actionTypes.GET_PARENT_ORGANISATION_SUCCESS: {
+			return {
+				...state,
+				parentOrganisation: action.payload.entity,
+			};
+		}
+		case actionTypes.GET_PARENT_ORGANISATION_FAILED: {
+			return {
+				...state,
+				parentOrganisation: action.error,
+			};
+		}
+		case actionTypes.RESET_ORGANISATION: {
+			return {
+				...state,
+				parentOrganisation: {},
+			};
+		}
+		case actionTypes.UPDATE_ORG_LIST:
+			return {
+				...state,
+				listOrgPending: false,
+				listOrgSuccess: false,
+				listOrgResult: [],
+			};
+
 		default:
 			return state;
 	}

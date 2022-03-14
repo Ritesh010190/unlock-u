@@ -18,6 +18,8 @@ const INITIAL_STATE = {
 	cycleObj: {
 		cycleChangedStatus: true,
 	},
+	isFederationUserSuccess: false,
+	isFederationUserResult: {},
 };
 
 export default function commonReducer(state = INITIAL_STATE, action) {
@@ -69,6 +71,24 @@ export default function commonReducer(state = INITIAL_STATE, action) {
 			return {
 				...state,
 				cycleObj: action.data,
+			};
+		case actionTypes.IS_FEDERATION_USER_PENDING:
+			return {
+				...state,
+				isFederationUserSuccess: false,
+				isFederationUserResult: {},
+			};
+		case actionTypes.IS_FEDERATION_USER_SUCCESS:
+			return {
+				...state,
+				isFederationUserSuccess: true,
+				isFederationUserResult: action.payload.entity,
+			};
+		case actionTypes.IS_FEDERATION_USER_FAILED:
+			return {
+				...state,
+				isFederationUserSuccess: false,
+				isFederationUserResult: {},
 			};
 		default:
 			return { ...state };

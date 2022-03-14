@@ -5,12 +5,11 @@ import SignIn from '../containers/Guest/SignIn';
 import ForgotPassword from '../containers/Guest/ForgotPassword';
 import MyGoal from '../containers/MyGoal';
 import Header from '../containers/Header';
+import AdminHeader from '../containers/AdminHeader';
 import Dashboard from '../containers/Dashboard';
 import AlignmentMap from '../containers/AlignmentMap';
 import PeopleMap from '../containers/PeopleMap';
-import Organization from '../containers/Admin/Organization';
-import Roles from '../containers/Admin/Roles';
-import Users from '../containers/Admin/Users';
+import Admin from '../containers/Admin';
 import {
 	getLocalStorageItem,
 	setLocalStorageItem,
@@ -18,7 +17,7 @@ import {
 	clearLocalStorage,
 } from '../services/StorageService';
 import {
-	ORGANIZATIONS,
+	ADMIN,
 	HOME,
 	USER_ROUTES,
 	ADMIN_ROUTES,
@@ -29,13 +28,14 @@ import {
 	PRIVACY_POLICY,
 	TERMS_OF_USE,
 	SECRET_LOGIN,
-	USERS,
-	ROLES,
 	INSIGHT,
+	VALID_ROUTES,
+	REPORTS,
 } from './app-url';
 import { updateRoute, changeCycleId } from '../action/common';
 import store from '../store/configureStore';
 import Reports from '../containers/Reports';
+import Insight from '../containers/Insight';
 import ResetPassword from '../containers/Guest/ResetPassword';
 import CustomLogin from '../containers/Guest/CustomDomain';
 import SsoLogin from '../containers/SsoLogin';
@@ -59,21 +59,21 @@ export default function AppRoutes(props) {
 	useEffect(() => {
 		GApageView(window.location.pathname + window.location.search);
 	}, [location.pathname]);
-	const switchUser = (e, type) => {
+	const switchUser = (e, type, url) => {
 		e.preventDefault();
 		removeLocalStorageItem('currentUser');
+		store.dispatch(resetOkr());
+
 		if (type === 'admin') {
 			setLocalStorageItem('LoginAs', 'admin');
 			setLoginAs('admin');
-			history.push(ORGANIZATIONS);
-
-			store.dispatch(resetOkr());
-			store.dispatch(updateRoute(ORGANIZATIONS));
+			history.push(url);
+			store.dispatch(updateRoute(url));
 		} else if (type === 'user') {
 			setLocalStorageItem('LoginAs', 'user');
 			setLoginAs('user');
-			store.dispatch(updateRoute(HOME));
-			history.push(HOME);
+			store.dispatch(updateRoute(url));
+			history.push(url);
 		}
 	};
 
@@ -291,20 +291,25 @@ export default function AppRoutes(props) {
 		}
 
 		checkForAuthorization(url);
+
+		const currentRoute = getLocalStorageItem('currentRoute');
 		return (
 			<Fragment>
-				<div
-					className={
-						getLocalStorageItem('LoginAs') === 'admin'
-							? `${url}-wrapper admin-wrapper wrapper`
-							: `${url}-wrapper user-wrapper wrapper`
-					}
-				>
-					<Header {...props} switchUser={switchUser} loginAs={loginAs} />
-					<main role='main' className={url === 'people-view' ? 'people-main-wrapper' : 'main-wrapper'}>
-						{props.children}
-					</main>
-				</div>
+				{currentRoute === ADMIN ? (
+					<div className={`admin-wrapper wrapper`}>
+						<AdminHeader {...props} switchUser={switchUser} loginAs={loginAs} />
+						<main role='main' className={'main-wrapper'}>
+							{props.children}
+						</main>
+					</div>
+				) : (
+					<div className={`${url}-wrapper user-wrapper wrapper`}>
+						<Header {...props} switchUser={switchUser} loginAs={loginAs} />
+						<main role='main' className={url === 'people-view' ? 'people-main-wrapper' : 'main-wrapper'}>
+							{props.children}
+						</main>
+					</div>
+				)}
 			</Fragment>
 		);
 	};
@@ -316,16 +321,9 @@ export default function AppRoutes(props) {
 		} else if (getLocalStorageItem('userDetail') && (url === '' || url === SECRET_LOGIN || url === '/')) {
 			history.push(HOME);
 		} else {
-			if (getLocalStorageItem('LoginAs') === 'user') {
-				if (USER_ROUTES.findIndex((item) => item === url) === -1) {
-					clearLocalStorage();
-					history.push('/');
-				}
-			} else if (getLocalStorageItem('LoginAs') === 'admin') {
-				if (ADMIN_ROUTES.findIndex((item) => item === url) === -1) {
-					clearLocalStorage();
-					history.push('/');
-				}
+			if (VALID_ROUTES.findIndex((item) => item === url) === -1) {
+				clearLocalStorage();
+				history.push('/');
 			}
 		}
 	};
@@ -358,10 +356,7 @@ export default function AppRoutes(props) {
 			<Route path={'/500'} exact component={InternalServerErrorComponent} />
 
 			<RenderRoute>
-				<PrivateRoute path={ORGANIZATIONS} exact component={Organization} />
-				<PrivateRoute path={`/${ROLES}`} exact component={Roles} />
-				<PrivateRoute path={`/${USERS}`} exact component={Users} />
-
+				<PrivateRoute path={ADMIN} exact component={Admin} />
 				<Route path='/' exact component={Dashboard} />
 				<PrivateRoute path='/forbidden' exact component={Forbidden} />
 				<PrivateRoute path={HOME} exact component={Dashboard} />
@@ -369,7 +364,8 @@ export default function AppRoutes(props) {
 				<PrivateRoute path={USER_VIEW} exact component={MyGoal} />
 				<PrivateRoute path={ALIGNMENTMAPS} exact component={AlignmentMap} />
 				<PrivateRoute path={PEOPLEMAPS} exact component={PeopleMap} />
-				<PrivateRoute path={INSIGHT} exact component={Reports} />
+				<PrivateRoute path={REPORTS} exact component={Reports} />
+				<PrivateRoute path={INSIGHT} exact component={Insight} />
 			</RenderRoute>
 		</Switch>
 	);

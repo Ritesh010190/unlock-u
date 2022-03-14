@@ -1,0 +1,129 @@
+import React from 'react';
+import { Drawer, Box, Typography, Button, Checkbox, FormControlLabel, Tooltip } from '@material-ui/core';
+import { OKRButton } from '../../Common/OKRButton';
+import { DrawerTransitionSetting } from '../../../config/utils';
+import { useTranslation } from 'react-i18next';
+import LinearLoader from '../../Common/Loader';
+import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
+import { BorderCheckboxIcon, CheckedIcon } from '../svg/formElementIcons';
+
+interface TransitionDurationProps {
+	enter?: number;
+	exit?: number;
+}
+interface MainDrawerProps {
+	drawerClassName?: string;
+	open?: boolean;
+	transitionDuration?: TransitionDurationProps;
+	headerTitle?: String;
+	children?: React.ReactNode;
+	handleDrawerClose?: (event: any) => void;
+	handleSaveClick?: (event: any) => void;
+	handleCancelClick?: (event: any) => void;
+	isSaveButtonDisabled?: boolean;
+	loader?: boolean;
+	cancelBtnText?: String;
+	saveButtonText?: String;
+	cancelBtnClass?: string;
+	cancelBtnIcon?: React.ReactNode;
+	isCancelButtonDisabled?: boolean;
+	rightCloseBtn?: boolean;
+	addAnother?: boolean;
+	showAddAnother?: boolean;
+	addAnotherTooltipText?: any;
+	handleAddAnother?: (event: any) => void;
+}
+
+export const MainDrawer: React.FC<MainDrawerProps> = (props) => {
+	const {
+		drawerClassName,
+		open,
+		headerTitle,
+		children,
+		handleDrawerClose,
+		handleSaveClick,
+		handleCancelClick,
+		isSaveButtonDisabled,
+		loader,
+		cancelBtnText,
+		saveButtonText,
+		cancelBtnClass,
+		cancelBtnIcon,
+		isCancelButtonDisabled,
+		rightCloseBtn = false,
+		addAnother,
+		handleAddAnother,
+		showAddAnother,
+		addAnotherTooltipText,
+	} = props;
+	const { t } = useTranslation();
+
+	return (
+		<Drawer
+			className={drawerClassName || 'main-drawer-panel'}
+			onClose={handleDrawerClose}
+			anchor='right'
+			open={open || false}
+			transitionDuration={DrawerTransitionSetting}
+			keepMounted={false}
+		>
+			{rightCloseBtn && (
+				<Button className='maindrawer-close-btn' onClick={handleDrawerClose}>
+					<RightArrowIcon />
+				</Button>
+			)}
+			<Box className='drawer-area'>
+				{headerTitle && (
+					<Box className='drawer-head'>
+						<Box className='drawer-head-left'>
+							<Typography variant='h3'>{headerTitle}</Typography>
+						</Box>
+						{/* <Box className='drawer-head-right'>
+							<OKRButton className={'btn-close'} text={t('closeLabel')} handleClick={handleDrawerClose} />
+						</Box> */}
+					</Box>
+				)}
+				{loader && <LinearLoader />}
+				<Box className='drawer-content'>
+					{/* Need to render children */}
+					{children}
+				</Box>
+				<Box className='drawer-footer-actions' display='flex' justifyContent='space-between'>
+					<Box>
+						<OKRButton
+							icon={cancelBtnIcon}
+							disabled={isCancelButtonDisabled || false}
+							className={cancelBtnClass || 'btn-link'}
+							text={cancelBtnText || t('cancelBtn')}
+							handleClick={handleCancelClick}
+						/>
+					</Box>
+					<Box>
+						{showAddAnother && (
+							<Tooltip title={addAnotherTooltipText || ''} arrow classes={{ popper: 'add-another-tooltip' }}>
+								<FormControlLabel
+									control={
+										<Checkbox
+											checked={addAnother}
+											onChange={handleAddAnother}
+											icon={<BorderCheckboxIcon />}
+											checkedIcon={<CheckedIcon />}
+										/>
+									}
+									label={t('addAnotherLabel')}
+									className='add-another-option'
+								/>
+							</Tooltip>
+						)}
+						<OKRButton
+							disabled={isSaveButtonDisabled || false}
+							className='btn-primary'
+							text={saveButtonText || t('saveBtn')}
+							handleClick={handleSaveClick}
+						/>
+					</Box>
+				</Box>
+			</Box>
+		</Drawer>
+	);
+};

@@ -1,0 +1,80 @@
+import { Box, Tabs, Tab } from '@material-ui/core';
+import React, { Fragment } from 'react';
+import { useTranslation } from 'react-i18next';
+import { CreateBulkUserForm } from './CreateBulkUserForm';
+import { CreateUserForm } from './CreateUserForm';
+
+export const CreateUserDrawerForm: React.FC<any> = (props) => {
+	const {
+		selectedAddNewUserTab,
+		handleTabChange,
+		userFormData,
+		setUserFormData,
+		formError,
+		setFormError,
+		setFormEdited,
+		isEditForm,
+		errorLogMessage,
+		setErrorLogMessage,
+		uploadFileData,
+		setUploadFileData,
+	} = props;
+	const { t } = useTranslation();
+	const handleChange = (e: any) => {
+		e.preventDefault();
+		const { target } = e;
+	};
+	function a11yProps(index: number) {
+		return {
+			id: `admin-tab-${index}`,
+			'aria-controls': `admin-tabpanel-${index}`,
+		};
+	}
+
+	return (
+		<Fragment>
+			{isEditForm === true ? (
+				<Tabs
+					className='admin-tabs drawer-tabs'
+					value={selectedAddNewUserTab}
+					onChange={handleTabChange}
+					aria-label='Admin Tabs'
+				>
+					<Tab label={t('editUserDetailsText')} value={0} {...a11yProps(0)} />
+				</Tabs>
+			) : (
+				<Tabs
+					className='admin-tabs drawer-tabs'
+					value={selectedAddNewUserTab}
+					onChange={handleTabChange}
+					aria-label='Admin Tabs'
+				>
+					<Tab label={t('addUserTabLabelText')} value={0} {...a11yProps(0)} />
+					<Tab label={t('addBulkUserLabel')} value={1} {...a11yProps(1)} />
+				</Tabs>
+			)}
+			<Box className='drawer-tabs-panel'>
+				{selectedAddNewUserTab === 0 && (
+					<CreateUserForm
+						{...props}
+						userFormData={userFormData}
+						setUserFormData={setUserFormData}
+						formError={formError}
+						setFormError={setFormError}
+						setFormEdited={setFormEdited}
+						isEditForm={isEditForm}
+					/>
+				)}
+				{selectedAddNewUserTab === 1 && (
+					<CreateBulkUserForm
+						uploadFileData={uploadFileData}
+						setUploadFileData={setUploadFileData}
+						errorLogMessage={errorLogMessage}
+						setErrorLogMessage={setErrorLogMessage}
+						formError={formError}
+					/>
+				)}
+			</Box>
+		</Fragment>
+	);
+};

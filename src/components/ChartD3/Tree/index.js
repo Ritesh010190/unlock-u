@@ -13,7 +13,6 @@ import OrganizationMenu from '../../Admin/Organizations/OrganizationMenu';
 import AlertDialog from '../../Common/Dialog';
 import CreateOrganization from '../../Admin/Organizations/CreateOrganization';
 import CreateChild from '../../Admin/Organizations/CreateChild';
-import { AddUser } from '../../Admin/Users/AddUser';
 import OrgHeader from '../../Admin/Organizations/OrgHeader';
 import OrganizationChart from '../../Admin/Organizations/OrganizationChart';
 import { Button, Tooltip, Typography } from '@material-ui/core';
@@ -22,6 +21,10 @@ import { getLocalStorageItem, removeLocalStorageItem } from '../../../services/S
 import { FitToScreenIcon } from '../../../config/svg/ActionSvg';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import noRecordFound from '../../../images/search-placeholder.svg';
+import { EditOrganization } from '../../Admin/Organizations/EditOrganization/EditOrganization';
+import { AddTeam } from '../../Admin/Organizations/AddTeam/AddTeam';
+import { DialogComponent } from '../../Admin/CommonComponent/DialogComponent';
+import { Enums } from '../../../config/enums';
 
 class Tree extends React.Component {
 	state = {
@@ -37,6 +40,9 @@ class Tree extends React.Component {
 		modalProps: { open: false, message: '' },
 		drawerProps: { createType: '', header: '', callApi: false },
 		designationList: [],
+		deleteModal: {
+			openDeleteModal: false,
+		},
 	};
 
 	openDrawer = (type, header, currentItem) => {
@@ -88,7 +94,13 @@ class Tree extends React.Component {
 	};
 
 	handleClose = () => {
-		this.setState({ ...this.state, anchorEl: null, open: false });
+		this.setState({ ...this.state, anchorEl: null, open: false, openEditOrgDrawer: false });
+	};
+
+	openEditOrgDrawer = (e, type) => {
+		if (type === 'editOrg') {
+			this.setState({ ...this.state, anchorEl: null, open: false, openEditOrgDrawer: true });
+		}
 	};
 
 	handleCloseModal = async (e, type) => {
@@ -139,26 +151,36 @@ class Tree extends React.Component {
 		let message = '';
 		if (organisation._children && organisation._children.length > 0) {
 			isCancel = true;
-			message = 'You have child organization, you can not delete this organization. First Delete the child.';
-		} else if (organisation.parentId !== 0 && organisation.employeeCount > 0) {
-			message = 'If you will delete this Organization, All the users will be moved to parent organization';
+			message = this.props.t('deleteNestedOrganisation');
+			this.setState({
+				...this.state,
+				modalProps: {
+					open: true,
+					message: message,
+					organisation,
+					isCancel,
+				},
+			});
+		} else if (organisation.parentId !== 0) {
+			this.setState({
+				...this.state,
+				deleteModal: {
+					openDeleteModal: true,
+					organisation,
+				},
+			});
+			// message = 'If you will delete this Organization, All the users will be moved to parent organization';
 		} else if (organisation.parentId === 0 && organisation.employeeCount > 0) {
 			isCancel = true;
 			message =
 				'Go and change the organization of all the user aligned to this organization first otherwise all the user aligned to organization will be deleted on the deletion of this organization.';
 		} else {
+			// this.setState({
+			// 	...this.state,
+			// 	showDeleteDialog: true,
+			// });
 			message = `Are you sure you want to delete this organization? This action can not be undone!`;
 		}
-
-		this.setState({
-			...this.state,
-			modalProps: {
-				open: true,
-				message: message,
-				organisation,
-				isCancel,
-			},
-		});
 	};
 
 	internalState = {
@@ -776,6 +798,44 @@ class Tree extends React.Component {
 		};
 	}
 
+	handleOrgUpdate = () => {
+		this.props.fetchOrganization();
+	};
+
+	handleDialogCancelClick = () => {
+		this.setState({
+			...this.state,
+			deleteModal: {
+				openDeleteModal: false,
+			},
+		});
+	};
+
+	handleConfirmClick = async () => {
+		let data = `teamId=${this.state.deleteModal.organisation.teamId}`;
+		let response = await this.props.deleteTeam(data);
+		if (response.data.status === 200) {
+			this.props.enqueueSnackbar(this.props.t('teamDeleteSuccess'), {
+				variant: 'success',
+				autoHideDuration: 5000,
+			});
+			this.props.fetchOrganization();
+		} else {
+			if (response.data.messageList.teamId) {
+				this.props.enqueueSnackbar(response.data.messageList.teamId, {
+					variant: 'error',
+					autoHideDuration: 5000,
+				});
+			}
+		}
+		this.setState({
+			...this.state,
+			deleteModal: {
+				openDeleteModal: false,
+			},
+		});
+	};
+
 	render() {
 		const { nodes, links } = this.generateTree();
 		const { rd3tSvgClassName, rd3tGClassName } = this.state;
@@ -821,6 +881,7 @@ class Tree extends React.Component {
 						</Tooltip>
 					</div>
 				</div>
+				{console.log('org data====>', orgData)}
 				{orgData && orgData.length > 0 ? (
 					<div className={`rd3t-tree-container ${zoomable ? 'rd3t-grabbable' : undefined}`} style={{ height: '100vh' }}>
 						<svg className={rd3tSvgClassName} width='100%' height='calc(100% - 210px)'>
@@ -853,7 +914,7 @@ class Tree extends React.Component {
 											key={nodeData.id}
 											nodeSvgShape={{ ...nodeSvgShape, ...nodeData.nodeSvgShape }}
 											nodeLabelComponent={{
-												render: <OrganizationChart />,
+												render: <OrganizationChart {...this.props} />,
 											}}
 											nodeSize={nodeSize}
 											orientation={orientation}
@@ -922,38 +983,33 @@ class Tree extends React.Component {
 					)}
 
 					{drawerProps.createType === 'addChild' && (
-						<CreateChild
+						<AddTeam
 							{...this.props}
-							{...drawerProps}
-							closeSlider={this.closeDrawer}
-							open={drawerProps.createType === 'addChild'}
+							refreshList={true}
+							handleMenuClick={this.closeDrawer}
+							parentDetails={{
+								teamName: drawerProps.currentItem.teamName,
+								teamId: drawerProps.currentItem.teamId,
+								logoImagePath: drawerProps.currentItem.logoImagePath,
+								teamHeadName: drawerProps.currentItem.teamHeadName,
+								employeeCount: drawerProps.currentItem.employeeCount,
+							}}
+							isChildTeam={true}
+							openAddTeamDrawer={drawerProps.createType === 'addChild'}
 						/>
 					)}
 
 					{drawerProps.createType === 'editChild' && (
-						<CreateChild
+						<AddTeam
 							{...this.props}
-							{...drawerProps}
-							closeSlider={this.closeDrawer}
-							open={drawerProps.createType === 'editChild'}
+							isEditForm={true}
+							refreshList={true}
+							teamDetails={drawerProps.currentItem}
+							handleMenuClick={this.closeDrawer}
+							openAddTeamDrawer={drawerProps.createType === 'editChild'}
 						/>
 					)}
 
-					{drawerProps.createType === 'addUser' && (
-						<AddUser
-							handleDrawerClose={this.closeDrawer}
-							openDrawer={this.openDrawer}
-							{...drawerProps}
-							organizationList={organizationList}
-							roleList={listMasterDataResult ? listMasterDataResult.roleMasterDetails : []}
-							designationList={this.state.designationList}
-							fetchDesignation={this.fetchDesignation}
-							showBulkUpload={false}
-							open={drawerProps.createType === 'addUser'}
-							isOrganization={true}
-							{...this.props}
-						/>
-					)}
 					{this.state.open && (
 						<OrganizationMenu
 							open={this.state.open}
@@ -962,6 +1018,7 @@ class Tree extends React.Component {
 							currentOrg={this.state.currentOrg}
 							closeSlider={this.closeDrawer}
 							openDrawer={this.openDrawer}
+							openEditOrgDrawer={this.openEditOrgDrawer}
 							{...this.props}
 						/>
 					)}
@@ -972,6 +1029,28 @@ class Tree extends React.Component {
 							handleCloseModal={this.handleCloseModal}
 							modalOpen={this.state.modalProps.open}
 							isCancel={this.state.modalProps.isCancel}
+						/>
+					)}
+
+					{this.state.openEditOrgDrawer && (
+						<EditOrganization
+							{...this.props}
+							handleClose={this.handleClose}
+							openEditOrgDrawer={this.state.openEditOrgDrawer}
+							currentOrg={this.state.currentOrg}
+							handleOrgUpdate={this.handleOrgUpdate}
+						/>
+					)}
+
+					{this.state.deleteModal.openDeleteModal && (
+						<DialogComponent
+							module='confirmation'
+							modalOpen={this.state.deleteModal.openDeleteModal}
+							handleCloseModal={this.handleDialogCancelClick}
+							matchString={Enums.DELETE_TEXT}
+							handleConfirmClick={this.handleConfirmClick}
+							headingText={this.props.t('deleteOrgHeading')}
+							subHeading={this.props.t('deleteOrgSubHeading')}
 						/>
 					)}
 				</Fragment>

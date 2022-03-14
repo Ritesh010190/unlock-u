@@ -20,7 +20,6 @@ import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from
 import { Fragment } from 'react';
 import AlertDialog from '../Common/Dialog';
 import { LOGIN_INITIATOR_URL } from '../../config/app-url';
-import { isModulePermission } from '../../config/utils';
 
 const TenureStepper = (props) => {
 	const { stepper, handleTenureList } = props || [];
@@ -337,17 +336,12 @@ export default function TenureNavigation(props) {
 		setLocalStorageItem('navigationId', id);
 		setLocalStorageItem('year', year);
 		setLocalStorageItem('cycleId', quarterData.organisationCycleId);
+		// setLocalStorageItem('currentCycleId', quarterData.organisationCycleId);
 		setLocalStorageItem('cycleEndDate', quarterData.endDate);
 		setLocalStorageItem('cycleStartDate', quarterData.startDate);
 
-		if (isModulePermission(1, 'MyGoal', 'View MyGoal')) {
-			history.push(MY_GOAL);
-			props.updateRoute(MY_GOAL);
-		} else {
-			history.push(HOME);
-			props.updateRoute(HOME);
-		}
-
+		history.push(HOME);
+		props.updateRoute(HOME);
 		props.handleToggle(2);
 	};
 
@@ -404,7 +398,7 @@ export default function TenureNavigation(props) {
 																.map(
 																	(quarter, qid) =>
 																		quarter.organisationCycleId <= currentCycleId && (
-																			<ListItem button key={`tenure${quarter.symbol}${keys.year}`}>
+																			<ListItem button key={`tenure${quarter.symbol}${keys.year}${qid}`}>
 																				<ListItemText
 																					primary={`${quarter.symbol} ${keys.year}`}
 																					onClick={() => redirectTo(`${qid + 1}${keys.year}`, quarter, keys.year)}

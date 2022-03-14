@@ -23,6 +23,8 @@ import { DiagramJsonHelper } from './diagram-json-helper';
 import { ListTooltip } from '../../OkrAction/ListTooltip';
 import { Collapse } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
+import { checkPermission } from '../../../config/rolePermission';
+import { editOkrs } from '../../Admin/AdminConstant';
 
 export class DiagramTemplateHelper {
 	props: any;
@@ -773,9 +775,13 @@ function getFirstRowTemplate(okr: any, relaxMapContext: any) {
 					) : (
 						<OKRButton className='button-gray-kr ' text={'Private'} icon={<PrivateIcon />} />
 					)}
-					<Box className='okr-field-actions' onClick={openSettingsDrawer.bind(context)}>
-						<OKRButton className='settings-btn' icon={<SettingsIcon />} title={'Attributes'} />
-					</Box>
+					{checkPermission(props.getPermissionResult?.employeePermissions, editOkrs) ? (
+						<Box className='okr-field-actions' onClick={openSettingsDrawer.bind(context)}>
+							<OKRButton className='settings-btn' icon={<SettingsIcon />} title={'Attributes'} />
+						</Box>
+					) : (
+						<></>
+					)}
 				</Box>
 				<Box className='alignedRow'>
 					<Box className='usersAligned'>

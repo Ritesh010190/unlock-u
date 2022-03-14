@@ -103,7 +103,7 @@ const GlobalSearch = (props) => {
 			list = entityList && entityList.filter((item) => item.employeeId !== userDetail.employeeId);
 			//removing selected employees from the list
 			if (list && list.length > 0 && props.formData) {
-				list = entityList.filter(
+				list = list.filter(
 					(item) => !props.formData.selectedUser.find(({ employeeId }) => item.employeeId === employeeId)
 				);
 			}

@@ -4,8 +4,10 @@ import './style.scss';
 import { OKRDrawer } from '../../Common/OKRDrawer';
 import { GoalAttributeDetail } from './GoalAttributeDetail';
 import AlertDialog from '../../Common/Dialog';
-import { formatDate, getUserDetails, isModulePermission } from '../../../config/utils';
+import { formatDate, getUserDetails } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
+import { checkPermission } from '../../../config/rolePermission';
+import { allowCreateOkrsOnBehalfOfAnotherPerson } from '../../Admin/AdminConstant';
 interface GoalAttributeModalProps {
 	open: boolean;
 	type: String;
@@ -35,6 +37,7 @@ export const GoalAttributes: React.FC<any> = (props) => {
 		goalDetail,
 		keyData,
 		parentKeyAttribute,
+		getPermissionResult,
 	} = props;
 	const [goalAttributeModalProps, setGoalAttributeModalProps] = useState<GoalAttributeModalProps>({
 		open: false,
@@ -225,25 +228,7 @@ export const GoalAttributes: React.FC<any> = (props) => {
 	};
 
 	const checkIfOwnerChanged = (event: any) => {
-		if (!goalsAttribute.goalObjectiveId || goalsAttribute.goalStatusId === Enums.GOAL_STATUS_DRAFT) {
-			handleDrawerClose(event, 'save');
-		} else {
-			if (goalsAttribute.owner !== objectiveDetail.owner) {
-				let newOwnerName: string = goalsAttribute.ownerFirstName + ' ' + goalsAttribute.ownerLastName;
-				setGoalAttributeModalProps({
-					open: true,
-					type: 'owner',
-					message: t('ownerChangePrompt', {
-						ownerName: newOwnerName,
-						currentOwnerName: loggedInUserDetail.firstName + ' ' + loggedInUserDetail.lastName,
-					}),
-					module: 'goalAttribute',
-					date: '',
-				});
-			} else {
-				handleDrawerClose(event, 'save');
-			}
-		}
+		handleDrawerClose(event, 'save');
 	};
 
 	const isOKRUpdated = (event: any) => {
@@ -287,7 +272,7 @@ export const GoalAttributes: React.FC<any> = (props) => {
 				loader={loader}
 				showToggle={
 					(!goalsAttribute.goalStatusId || goalsAttribute.goalStatusId === Enums.GOAL_STATUS_DRAFT) &&
-					isModulePermission(1, 'MyGoal', 'Coach')
+					checkPermission(getPermissionResult.employeePermissions, allowCreateOkrsOnBehalfOfAnotherPerson)
 				}
 				toggleText={{
 					mainLabel: t('okrCreation'),
@@ -321,7 +306,10 @@ export const GoalAttributes: React.FC<any> = (props) => {
 						showPrevForSubmitCallouts={showPrevForSubmitCallouts}
 						setShowPrevForSubmitCallouts={setShowPrevForSubmitCallouts}
 						{...props}
-						isCoachAccess={isModulePermission(1, 'MyGoal', 'Coach')}
+						isCoachAccess={checkPermission(
+							getPermissionResult.employeePermissions,
+							allowCreateOkrsOnBehalfOfAnotherPerson
+						)}
 					/>
 				}
 				moreButton={<></>}
