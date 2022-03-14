@@ -71,8 +71,8 @@ export const Tasks: React.FC<any> = (props) => {
 			{/* <Box className='tab-panel-inner no-record-available'>
 				<NoRecord
 					{...props}
-					noRecordHead={t('noNotesHead')}
-					noRecordMsg={t('noNotesMessage')}
+					noRecordHead={t('noTaskHead')}
+					noRecordMsg={t('noTaskMessage')}
 					noRecordImg={NotesImg}
 					noImgWidth={148}
 				/>

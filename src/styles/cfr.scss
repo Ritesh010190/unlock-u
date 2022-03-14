@@ -262,10 +262,22 @@
 			width: 30px;
 			height: 30px;
 			margin-right: -4px;
+			opacity: 0;
+			pointer-events: none;
 			svg {
 				path {
 					fill: $color3;
 				}
+			}
+			&.active {
+				opacity: 1;
+				pointer-events: initial;
+			}
+		}
+		&:hover {
+			button {
+				opacity: 1;
+				pointer-events: initial;
 			}
 		}
 	}
@@ -273,8 +285,11 @@
 .popper-menu {
 	&.popper-notes-menu {
 		z-index: 9999;
+		max-width: 180px;
+		min-width: 180px;
 		.MuiPaper-root {
 			@include box-shadow(0px 10px 30px rgba(41, 41, 41, 0.2));
+			margin: 0;
 			ul {
 				li {
 					.MuiListItemAvatar-root {
@@ -283,6 +298,9 @@
 								fill: $color3;
 							}
 						}
+					}
+					.MuiTypography-root {
+						font-weight: normal;
 					}
 				}
 			}

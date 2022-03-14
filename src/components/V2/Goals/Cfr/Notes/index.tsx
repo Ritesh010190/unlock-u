@@ -44,7 +44,11 @@ export const Notes: React.FC<any> = (props) => {
 							<Typography variant='body2'>Mar 4, 2022 10:18</Typography>
 						</Box>
 
-						<OKRButton className='role-menu-btn' handleClick={handleClick} icon={<KebabIcon />} />
+						<OKRButton
+							className={`notes-menu-btn ${open ? 'active' : ''}`}
+							handleClick={handleClick}
+							icon={<KebabIcon />}
+						/>
 					</ListItem>
 
 					<ListItem>
@@ -56,7 +60,11 @@ export const Notes: React.FC<any> = (props) => {
 							</Typography>
 							<Typography variant='body2'>Mar 4, 2022 10:18</Typography>
 						</Box>
-						<OKRButton className='notes-menu-btn' handleClick={handleClick} icon={<KebabIcon />} />
+						<OKRButton
+							className={`notes-menu-btn ${open ? 'active' : ''}`}
+							handleClick={handleClick}
+							icon={<KebabIcon />}
+						/>
 						<PopperMenu
 							anchorEl={anchorEl}
 							open={open}
