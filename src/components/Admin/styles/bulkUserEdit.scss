@@ -23,8 +23,8 @@
 		@include align-items(center);
 
 		p {
-			color: $whiteColorLight3;
-			line-height: $lineHeight8;
+			color: $whiteColorLight3 !important;
+			line-height: $lineHeight8 !important;
 			font-weight: $fontBold;
 			@include flex;
 			@include align-items(center);
