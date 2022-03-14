@@ -31,6 +31,8 @@ export class CombinationChart extends React.Component {
 						enable: true,
 						enableAnimation: false,
 						showAtMousePosition: true,
+						fill: '#292929',
+						textStyle: { fontFamily: 'Lato' },
 					}}
 					primaryYAxis={{
 						title: 'ENGAGEMENT COUNT',
