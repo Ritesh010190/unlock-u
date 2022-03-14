@@ -2,13 +2,25 @@ import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 import { NoRecord } from '../NoRecord';
 import NotesImg from '../../../../../images/no-found-notes.svg';
-import { Box, List, ListItem, Typography } from '@material-ui/core';
+import { Box, List, ListItem, ListItemAvatar, ListItemText, Typography } from '@material-ui/core';
 import { OKRButton } from '../../../../Common/OKRButton';
 import { KebabIcon } from '../../../../../config/svg/CommonSvg';
+import { PopperMenu } from '../../../../Admin/CommonComponent/PopperMenu';
+import { DeleteIcon, EditIcon } from '../../../../Admin/svg/CommonSvgIcon';
 
 export const Notes: React.FC<any> = (props) => {
+	const [anchorEl, setAnchorEl] = React.useState(null);
+	const [open, setOpen] = React.useState<boolean>(false);
 	const { t } = useTranslation();
+	const handleClick = (event: any) => {
+		setAnchorEl(anchorEl ? null : event.currentTarget);
+		setOpen(true);
+	};
 
+	const handleClose = () => {
+		setAnchorEl(null);
+		setOpen(false);
+	};
 	return (
 		<>
 			<Box className='tab-panel-inner '>
@@ -22,7 +34,7 @@ export const Notes: React.FC<any> = (props) => {
 				/> */}
 
 				<List className='notes-list'>
-					<ListItem>
+					<ListItem className='highlighte'>
 						<Box className='notes-list-content'>
 							<Typography variant='h5'>
 								<a href='#'>@hannah</a>, <a href='#'>@esther</a> Direct repair of aneurysm, pseudoaneurysm, or excision
@@ -32,7 +44,7 @@ export const Notes: React.FC<any> = (props) => {
 							<Typography variant='body2'>Mar 4, 2022 10:18</Typography>
 						</Box>
 
-						<OKRButton className='role-menu-btn' icon={<KebabIcon />} />
+						<OKRButton className='role-menu-btn' handleClick={handleClick} icon={<KebabIcon />} />
 					</ListItem>
 
 					<ListItem>
@@ -44,7 +56,31 @@ export const Notes: React.FC<any> = (props) => {
 							</Typography>
 							<Typography variant='body2'>Mar 4, 2022 10:18</Typography>
 						</Box>
-						<OKRButton className='notes-menu-btn' icon={<KebabIcon />} />
+						<OKRButton className='notes-menu-btn' handleClick={handleClick} icon={<KebabIcon />} />
+						<PopperMenu
+							anchorEl={anchorEl}
+							open={open}
+							handleClose={handleClose}
+							popperClassName={'popper-menu popper-menu-type2 popper-notes-menu'}
+							{...props}
+							children={
+								<>
+									<ListItem>
+										<ListItemAvatar>
+											<EditIcon />
+										</ListItemAvatar>
+
+										<ListItemText primary={t('editNotes')} />
+									</ListItem>
+									<ListItem>
+										<ListItemAvatar>
+											<DeleteIcon />
+										</ListItemAvatar>
+										<ListItemText primary={t('delete')} />
+									</ListItem>
+								</>
+							}
+						></PopperMenu>
 					</ListItem>
 				</List>
 			</Box>
