@@ -30,7 +30,6 @@ export default function reportsReducer(state = INITIAL_STATE, action) {
 		case actionTypes.FETCH_LEADING_TEAM_PENDING:
 			return {
 				...state,
-				leadingTeam: [],
 			};
 		case actionTypes.FETCH_LEADING_TEAM_SUCCESS:
 			return {

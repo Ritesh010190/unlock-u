@@ -34,8 +34,7 @@ export class CombinationChart extends React.Component {
 					}}
 					primaryYAxis={{
 						title: 'ENGAGEMENT COUNT',
-						maximum: this.props.progress < 90 ? this.props.progress + 10 : 100,
-						interval: 5,
+						interval: Math.round(this.props.progress / 3),
 						titleStyle: {
 							size: '10px',
 							fontWeight: '700',
@@ -51,7 +50,8 @@ export class CombinationChart extends React.Component {
 							color: '#738FB5',
 						},
 					}}
-					height={'275'}
+					height={'245'}
+					opacity={1}
 				>
 					<Inject services={[ColumnSeries, Legend, Tooltip, DataLabel, LineSeries, Category]} />
 					<SeriesCollectionDirective>

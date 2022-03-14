@@ -37,6 +37,7 @@ const TeamReports = (props: any) => {
 	const [teamsPreviousState, setTeamsPreviousState] = React.useState<any>([]);
 	const [resetClicked, setResetClicked] = React.useState<boolean>(false);
 	const [maxValueRecord, setMaxValueRecord] = React.useState<any>({});
+	const [dropDownClicked, setDropDownClicked] = React.useState<boolean>(false);
 
 	const cycleId = getLocalStorageItem('cycleId') || 0;
 	const cycleEndDate = getLocalStorageItem('cycleEndDate') || '';
@@ -85,7 +86,7 @@ const TeamReports = (props: any) => {
 
 	const handleFilterBtnClick = () => {
 		setAnchorEl((prev) => !prev);
-		setTeams(teamsPreviousState);
+		// setTeams(teamsPreviousState);
 	};
 
 	const handleClose = (event: any) => {
@@ -128,7 +129,7 @@ const TeamReports = (props: any) => {
 				setIsFilterChanged(false);
 			}
 		}
-		setTeams(teams);
+		// setTeams(teams);
 	}, [teams]);
 
 	React.useEffect(() => {
@@ -139,9 +140,31 @@ const TeamReports = (props: any) => {
 
 	React.useEffect(() => {
 		if (tabSelectedTeam) {
-			getTeamProgress();
+			updateFilter();
 		}
 	}, [tabSelectedTeam]);
+
+	const updateFilter = () => {
+		// teams, setTeams
+		let allTeams = [...teams];
+
+		// let updatedTeam = allTeams.filter((team) => team.teamId === tabSelectedTeam);
+		let updatedTeam = allTeams.map((team) => {
+			return {
+				...team,
+				isChecked: team.teamId === tabSelectedTeam ? true : false,
+			};
+		});
+		setTeamsPreviousState(updatedTeam);
+		setTeams(updatedTeam);
+		setDropDownClicked(true);
+	};
+
+	useEffect(() => {
+		if (dropDownClicked) {
+			getTeamProgress();
+		}
+	}, [dropDownClicked]);
 
 	const validateFilter = () => {
 		let findFilteredTeams = teams.filter((item: any) => item.isChecked);
@@ -154,19 +177,20 @@ const TeamReports = (props: any) => {
 
 	const getTeamProgress = async () => {
 		let data = {};
+		let currentTeamList = [];
 		let teamList = [];
-		if (tabSelectedTeam != 'All' && tabSelectedTeam !== 0) {
+		if (tabSelectedTeam && tabSelectedTeam != 'All' && tabSelectedTeam !== 0) {
 			teamList.push(tabSelectedTeam);
 		}
+		let selectedTeams = [...teams];
+		let getFilterList = _.filter(selectedTeams, 'isChecked');
+		currentTeamList = getFilterList.length === 1 ? getFilterList : [];
 		if (anchorEl) {
-			let selectedTeams = [...teams];
-			let getFilterList = _.filter(selectedTeams, 'isChecked');
-			teamList = getFilterList.length === 1 ? getFilterList : [];
 			data = {
 				cycleId: Number(cycleId) || 0,
 				cycleStartDate: new Date(cycleStartDate),
 				cycleEndDate: new Date(cycleEndDate),
-				teamIds: _.map(getFilterList, 'teamId'),
+				teamIds: _.map(getFilterList, 'teamId') || [],
 				okrNatureIds: [],
 			};
 		} else {
@@ -174,17 +198,18 @@ const TeamReports = (props: any) => {
 				cycleId: Number(cycleId) || 0,
 				cycleStartDate: new Date(cycleStartDate),
 				cycleEndDate: new Date(cycleEndDate),
-				teamIds: teamList,
+				teamIds: teamList ? teamList : [],
 				okrNatureIds: [],
 			};
 		}
 		setResetClicked(false);
+		setDropDownClicked(false);
 		const apiRes = await getTeamOkrProgressDetails(data);
 		if (apiRes && apiRes.data.status === 200) {
 			setOverAllProgress(apiRes.data.entity.teamProgressOverall);
 			setReportsData(apiRes.data.entity);
-			if (teamList.length && apiRes.data.entity.teamProgressOverall.teamProgress > 0) {
-				setCheckedTeam(teamList);
+			if (currentTeamList.length) {
+				setCheckedTeam(currentTeamList);
 			} else {
 				setCheckedTeam([]);
 			}
@@ -279,15 +304,16 @@ const TeamReports = (props: any) => {
 						{t('overallPerformanceLabel')}
 						<span>
 							{t('overAllCurrentDate', { currentDate: moment(overAllProgress?.progressDate).format('DD-MM-YYYY') })}
-						</span>	
+						</span>
 					</Typography>
 					<RadialChart
 						{...props}
 						t={t}
 						teamOkrProgress={true}
+						checkedTeam={checkedTeam}
 						color1={'#8FC3F6'}
-						color2={'#45E7BA'}
-						color3={'#FA989D'}
+						color2={'#FA989D'}
+						color3={'#45E7BA'}
 						overAllProgress={overAllProgress}
 						labels={[t('myTeamsLabel'), t('orgLabel'), t('mostProgressedTeamLabel')]}
 					/>
@@ -301,8 +327,9 @@ const TeamReports = (props: any) => {
 						overAllProgress={overAllProgress}
 						reportsData={reportsData}
 						color1={'#8FC3F6'}
-						color2={'#45E7BA'}
-						color3={'#FA989D'}
+						color2={'#FA989D'}
+						showLegend={true}
+						color3={'#45E7BA'}
 						maxValueRecord={maxValueRecord}
 						labels={[t('myTeamsLabel'), t('orgLabel'), t('mostProgressedTeamLabel')]}
 					/>
@@ -316,8 +343,8 @@ const TeamReports = (props: any) => {
 				headTitleTooltip={t('teamEngagementReportTooltip')}
 				teamOkrProgress={true}
 				color1={'#8FC3F6'}
-				color2={'#45E7BA'}
-				color3={'#FA989D'}
+				color2={'#FA989D'}
+				color3={'#45E7BA'}
 			/>
 			{/* <TeamLoadDistribution {...props} /> */}
 		</>

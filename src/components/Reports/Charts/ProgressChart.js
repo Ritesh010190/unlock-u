@@ -35,8 +35,10 @@ export default class ProgressChart extends SampleBase {
 							tooltip={{
 								//type: ['Pointer', 'Range', 'Annotation'],
 								enable: true,
-								showAtMousePosition: true,
+								showAtMousePosition: false,
 								enableAnimation: false,
+								template:
+									'<div className="tooltip-template" style="background:rgba(78, 78, 87, 0.9);color:#fff;padding:1px 8px;border-radius:2px;font-size:12px;border:1px solid rgba(255,255,255,0.3);box-shadow :0px 0px 10px rgba(0,0,0,0.5)">${value}%</div>',
 							}}
 							background='transparent'
 						>
