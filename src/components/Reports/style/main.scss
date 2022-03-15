@@ -222,7 +222,7 @@ body.admin-body-class {
 					padding: 0 5px;
 					display: block;
 				}
-				.arrowIcon{
+				.arrowIcon {
 					svg {
 						width: 8px;
 						height: 8px;
@@ -232,7 +232,7 @@ body.admin-body-class {
 							stroke-width: 2px;
 						}
 					}
-				}				
+				}
 				svg {
 					&:nth-child(2) {
 						width: 8px;
@@ -361,4 +361,7 @@ body.admin-body-class {
 			}
 		}
 	}
+}
+.title-center {
+	text-align: center;
 }

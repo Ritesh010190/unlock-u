@@ -106,7 +106,7 @@ export const RoleCard: React.FC<any> = (props) => {
 						<Typography variant='h3' className='extra-bold-font'>
 							{roleDetail.roleName.substring(0, Enums.MAX_LENGTH_ROLE_NAME)}
 
-							{checkPermission(getPermissionResult?.employeePermissions, editExistingRole) ? (
+							{roleDetail.isEditable && checkPermission(getPermissionResult?.employeePermissions, editExistingRole) ? (
 								<Tooltip
 									{...(roleDetail.roleId === activeRoleId ? { open: true } : {})}
 									title={roleDetail.roleId === clonedRoleId ? `${t('manageDetailAndUsers')}` : `${t('clickEditText')}`}
