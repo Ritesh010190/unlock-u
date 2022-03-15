@@ -11,7 +11,14 @@ import exportFromJSON from 'export-from-json';
 import { BulkCsvTemplateUrl } from '../../../../config/url';
 
 export const CreateBulkUserForm: React.FC<any> = (props) => {
-	const { errorLogMessage, setErrorLogMessage, uploadFileData, setUploadFileData, formError } = props;
+	const {
+		errorLogMessage,
+		setErrorLogMessage,
+		uploadFileData,
+		setUploadFileData,
+		formError,
+		setValidationInProgress,
+	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
 	const inputFileRef = useRef<HTMLInputElement>(null);
@@ -30,13 +37,15 @@ export const CreateBulkUserForm: React.FC<any> = (props) => {
 		});
 	};
 
-	const thisvalidateBulkUsers = async (file: any) => {
+	const validateBulkUsers = async (file: any) => {
 		if (file.fileName) {
 			const formData = new FormData();
 			formData.append('formFile', file.filePath);
 			const response = await props.validateBulkFileUpload(formData);
-			if (Boolean(response) && response.data && response.data && response.data.status === 200) {
-				// setUploadFileData({ ...uploadFileData, filePath: '', fileName: '', fileUploaded: false });
+			if (response.data && response.data.status === 200) {
+				setValidationInProgress(false);
+				setUploadFileData({ ...uploadFileData, filePath: file.filePath, fileName: file.fileName, fileUploaded: true });
+				showApiMsgs(t('bulkUploadSuccess'), 'success');
 				return response.data;
 			} else if (response.data.status === 400) {
 				if (response.data.entity && response.data.entity.bulkErrors.length > 0) {
@@ -47,6 +56,7 @@ export const CreateBulkUserForm: React.FC<any> = (props) => {
 				const keys = Object.keys(responseAPI);
 				const messages = keys.map((item) => responseAPI[item]);
 				showApiMsgs(`${messages} `, 'error');
+				setValidationInProgress(false);
 			}
 		}
 	};
@@ -64,8 +74,9 @@ export const CreateBulkUserForm: React.FC<any> = (props) => {
 			enqueueSnackbar(t('fileType4BulkUpload'), { variant: 'error', autoHideDuration: 5000 });
 		} else {
 			// setUploadFileData({ ...uploadFileData, filePath: file, fileName: file.name, fileUploaded: true });
+			setValidationInProgress(true);
 			let fileObj = { filePath: file, fileName: file.name, fileUploaded: true };
-			thisvalidateBulkUsers(fileObj);
+			validateBulkUsers(fileObj);
 		}
 		setTimeout(() => {
 			const selectedEl = document.getElementById('uploaded-file-details');

@@ -93,6 +93,8 @@ export class Line extends SampleBase {
 									type: ['Pointer', 'Range', 'Annotation'],
 									enable: true,
 									enableAnimation: false,
+									fill: '#292929',
+									textStyle: { fontFamily: 'Lato' },
 									annotationSettings: { template: '<div style="color:#FA989D">CircularGauge</div>', fill: 'black' },
 									// fill: 'red',
 									// template: '<div style="color:#fff; background: rgb(250, 152, 157);">CircularGauge</div>',
