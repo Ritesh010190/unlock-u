@@ -215,7 +215,11 @@ export const CreateUser: React.FC<any> = (props) => {
 					enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
 					setFormError({ bulkUserError: messages });
 				}
-				if (fileUploadDetails.entity && fileUploadDetails.entity.bulkErrors && fileUploadDetails.entity.bulkErrors.length > 0) {
+				if (
+					fileUploadDetails.entity &&
+					fileUploadDetails.entity.bulkErrors &&
+					fileUploadDetails.entity.bulkErrors.length > 0
+				) {
 					const errorDetail = fileUploadDetails.entity.bulkErrors;
 					setErrorLogMessage(errorDetail);
 				}
@@ -259,7 +263,7 @@ export const CreateUser: React.FC<any> = (props) => {
 				handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
 				showAddAnother={!isEditForm && selectedAddNewUserTab !== 1}
 				addAnother={addAnother}
-				isSaveButtonDisabled={(isEditForm && !formEdited) || validationInProgress	}
+				isSaveButtonDisabled={(isEditForm && !formEdited) || validationInProgress}
 				addAnotherTooltipText={t('addAnotherTooltipText')}
 				handleAddAnother={() => {
 					setAddAnother(!addAnother);

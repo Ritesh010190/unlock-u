@@ -11,7 +11,14 @@ import exportFromJSON from 'export-from-json';
 import { BulkCsvTemplateUrl } from '../../../../config/url';
 
 export const CreateBulkUserForm: React.FC<any> = (props) => {
-	const { errorLogMessage, setErrorLogMessage, uploadFileData, setUploadFileData, formError, setValidationInProgress } = props;
+	const {
+		errorLogMessage,
+		setErrorLogMessage,
+		uploadFileData,
+		setUploadFileData,
+		formError,
+		setValidationInProgress,
+	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
 	const inputFileRef = useRef<HTMLInputElement>(null);
