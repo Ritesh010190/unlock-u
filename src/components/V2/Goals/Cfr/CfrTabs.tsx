@@ -40,7 +40,7 @@ export const CfrTabs: React.FC<any> = (props) => {
 	return (
 		<Tabs className='okr-drawer-tabs' value={tabSelected} onChange={handleTabChange} aria-label='Cfr Tabs'>
 			<Tab icon={<ConversationIcon />} label={t('conversationLabel')} value={0} {...a11yProps(0)} />
-			<Tab icon={<PersonalFeedbackIcon />} label={t('feedbackLabel')} value={1} {...a11yProps(1)} />
+			{/* <Tab icon={<PersonalFeedbackIcon />} label={t('feedbackLabel')} value={1} {...a11yProps(1)} /> */}
 			<Tab
 				icon={<TasksIcon />}
 				label={

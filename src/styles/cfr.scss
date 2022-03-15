@@ -275,9 +275,11 @@
 			color: $color3;
 			font-weight: normal;
 		}
-		h5 {
+
+		.long-text {
 			@extend p;
 			line-height: $lineHeightH4;
+			font-size: $textSize3;
 			//margin-bottom: 0.5em;
 			a {
 				color: $color1;

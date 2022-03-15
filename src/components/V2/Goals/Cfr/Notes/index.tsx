@@ -7,23 +7,20 @@ import { OKRButton } from '../../../../Common/OKRButton';
 import { KebabIcon } from '../../../../../config/svg/CommonSvg';
 import { PopperMenu } from '../../../../Admin/CommonComponent/PopperMenu';
 import { DeleteIcon, EditIcon } from '../../../../Admin/svg/CommonSvgIcon';
+import { ReadMore } from '../ReadMore';
 
 export const Notes: React.FC<any> = (props) => {
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
-	const [truncate, setTruncate] = useState<boolean>(true);
-	const [showButton, setShowButton] = useState<boolean>(true);
 	const { t } = useTranslation();
 	const handleClick = (event: any) => {
 		setAnchorEl(anchorEl ? null : event.currentTarget);
 		setOpen(true);
 	};
-
 	const handleClose = () => {
 		setAnchorEl(null);
 		setOpen(false);
 	};
-	const handleReadMoreClick = () => setTruncate(!truncate);
 
 	return (
 		<>
@@ -41,25 +38,22 @@ export const Notes: React.FC<any> = (props) => {
 					<ListItem className='highlighte'>
 						<Box className='notes-list-content'>
 							<Box className='collapse-content'>
-								<Typography variant='h5' className={truncate ? 'truncate' : ''}>
-									<a href='#'>@hannah</a>, <a href='#'>@esther</a> Direct repair of aneurysm, pseudoaneurysm, or
-									excision (partial or total) and graft insertion, with or without patch graft; for ruptured aneurysm,
-									abdominal aorta involving iliac vessels (common, hypogastric, external) Direct repair of aneurysm,
-									pseudoaneurysm, or excision (partial or total) and graft insertion, with or without patch graft; for
-									ruptured aneurysm, abdominal aorta involving iliac vessels (common, hypogastric, external) Direct
-									repair of aneurysm, pseudoaneurysm, <strong>or excision</strong> (partial or total) and graft
-									insertion, with or without patch graft; for ruptured aneurysm, abdominal aorta involving iliac vessels
-									(common, hypogastric, external) Direct repair of aneurysm, pseudoaneurysm, or excision (partial or
-									total) and graft insertion, with or without patch graft; for ruptured aneurysm, abdominal aorta
-									involving iliac vessels (common, hypogastric, external)
-								</Typography>
-								{showButton && (
-									<OKRButton
-										className='btn2'
-										handleClick={handleReadMoreClick}
-										text={`Read ${truncate ? 'more' : 'less'}`}
-									/>
-								)}
+								<ReadMore
+									text={
+										<>
+											<a href='#'>@hannah</a>, <a href='#'>@esther</a> Direct repair of aneurysm, pseudoaneurysm, or
+											excision (partial or total) and graft insertion, with or without patch graft; for ruptured
+											aneurysm, abdominal aorta involving iliac vessels (common, hypogastric, external) Direct repair of
+											aneurysm, pseudoaneurysm, or excision (partial or total) and graft insertion, with or without
+											patch graft; for ruptured aneurysm, abdominal aorta involving iliac vessels (common, hypogastric,
+											external) Direct repair of aneurysm, pseudoaneurysm, <strong>or excision</strong> (partial or
+											total) and graft insertion, with or without patch graft; for ruptured aneurysm, abdominal aorta
+											involving iliac vessels (common, hypogastric, external) Direct repair of aneurysm, pseudoaneurysm,
+											or excision (partial or total) and graft insertion, with or without patch graft; for ruptured
+											aneurysm, abdominal aorta involving iliac vessels (common, hypogastric, external)
+										</>
+									}
+								/>
 							</Box>
 							<Box className='timestamp'>
 								<Typography variant='body2'>
@@ -78,16 +72,15 @@ export const Notes: React.FC<any> = (props) => {
 					<ListItem>
 						<Box className='notes-list-content'>
 							<Box className='collapse-content'>
-								<Typography variant='h5' className={truncate ? 'truncate' : ''}>
-									<a href='#'>@hannah</a>, <a href='#'>@esther</a> Direct repair of aneurysm, pseudoaneurysm, or
-									excision (partial or total) and graft insertion, with or without patch graft; for ruptured aneurysm,
-									abdominal aorta involving iliac vessels (common, hypogastric, external) (common, hypogastric,
-									external) Direct repair of aneurysm, pseudoaneurysm, <strong>or excision</strong>
-								</Typography>
-								<OKRButton
-									className='btn2'
-									handleClick={handleReadMoreClick}
-									text={`Read ${truncate ? 'more' : 'less'}`}
+								<ReadMore
+									text={
+										<>
+											<a href='#'>@hannah</a>, <a href='#'>@esther</a> Direct repair of aneurysm, pseudoaneurysm, or
+											excision (partial or total) and graft insertion, with or without patch graft; for ruptured
+											aneurysm, abdominal aorta involving iliac vessels (common, hypogastric, external)
+											<strong>or excision</strong>
+										</>
+									}
 								/>
 							</Box>
 							<Box className='timestamp'>
