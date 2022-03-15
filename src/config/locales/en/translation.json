@@ -910,6 +910,7 @@
 	"orLabel": "OR",
 	"addUserTabLabelText": "Add User",
 	"addBulkUserLabel": "Add Bulk Users",
+	"bulkEmailUpdateLabel": "Bulk Email Update",
 	"emailAddressLabel": "Email Address",
 	"emailAddressPlaceholder": "example@domainname.com",
 	"userEmployeeIDPlaceholder": "xxxxx (Optional)",
@@ -1060,5 +1061,6 @@
 	"noReportHead":"Oops! No Report Available",
 	"noReportMsg":"There are no reports available for selected quarter in the system. Please select a different timeframe.",
 	"myTeamEngagementReportLabel":"My Team's Engagement",
-    "teamEngagementReportTooltip":"This report helps team leaders gauge their Teams engagement with the teams OKRs in comparison with how engaged other teams in the organisation are and improve team members RHYTHM to succeed with their Team OKRs."
+    "teamEngagementReportTooltip":"This report helps team leaders gauge their Teams engagement with the teams OKRs in comparison with how engaged other teams in the organisation are and improve team members RHYTHM to succeed with their Team OKRs.",
+	"bulkUploadSuccess":"Bulk users file validated successfully"
 }
