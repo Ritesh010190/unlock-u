@@ -910,6 +910,7 @@
 	"orLabel": "OR",
 	"addUserTabLabelText": "Add User",
 	"addBulkUserLabel": "Add Bulk Users",
+	"bulkEmailUpdateLabel": "Bulk Email Update",
 	"emailAddressLabel": "Email Address",
 	"emailAddressPlaceholder": "example@domainname.com",
 	"userEmployeeIDPlaceholder": "xxxxx (Optional)",
@@ -1080,5 +1081,6 @@
 	"requestsLabel":"Requests",
 	"requestPlaceholdarText":"Who are you requesting feedback from?",
 	"editNotes":"Edit Notes",
-	"editedLabel":"Edited"
+	"editedLabel":"Edited",
+	"bulkUploadSuccess":"Bulk users file validated successfully"
 }

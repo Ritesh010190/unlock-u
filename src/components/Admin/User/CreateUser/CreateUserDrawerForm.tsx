@@ -2,6 +2,7 @@ import { Box, Tabs, Tab } from '@material-ui/core';
 import React, { Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
 import { CreateBulkUserForm } from './CreateBulkUserForm';
+import { BulkEmailUpdateForm } from './BulkEmailUpdateForm';
 import { CreateUserForm } from './CreateUserForm';
 
 export const CreateUserDrawerForm: React.FC<any> = (props) => {
@@ -51,6 +52,7 @@ export const CreateUserDrawerForm: React.FC<any> = (props) => {
 				>
 					<Tab label={t('addUserTabLabelText')} value={0} {...a11yProps(0)} />
 					<Tab label={t('addBulkUserLabel')} value={1} {...a11yProps(1)} />
+					{/* <Tab label={t('bulkEmailUpdateLabel')} value={2} {...a11yProps(2)} /> */}
 				</Tabs>
 			)}
 			<Box className='drawer-tabs-panel'>
@@ -75,6 +77,16 @@ export const CreateUserDrawerForm: React.FC<any> = (props) => {
 						formError={formError}
 					/>
 				)}
+				{/* {selectedAddNewUserTab === 2 && (
+					<BulkEmailUpdateForm
+						{...props}
+						uploadFileData={uploadFileData}
+						setUploadFileData={setUploadFileData}
+						errorLogMessage={errorLogMessage}
+						setErrorLogMessage={setErrorLogMessage}
+						formError={formError}
+					/>
+				)} */}
 			</Box>
 		</Fragment>
 	);
