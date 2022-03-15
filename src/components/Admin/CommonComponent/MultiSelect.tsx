@@ -3,7 +3,7 @@ import { useCallback } from 'react';
 import Select from 'react-select';
 import _ from 'lodash';
 import { Avatar, Box, List, ListItem, Typography } from '@material-ui/core';
-import { getUserName } from '../../../config/utils';
+import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../../config/utils';
 import { LeaderIcon, TeamCountIcon } from '../svg/formElementIcons';
 import { StarIcon } from '../svg/CommonSvgIcon';
 
@@ -32,7 +32,7 @@ export const MultiSelect: React.FC<any> = (props) => {
 		disabled,
 	} = props;
 	const formatOptionLabel = (props: any, context: any) => {
-		const { value, label, emailId, imagePath, secondaryText, count, isIndividualPermission } = props;
+		const { value, label, emailId, imagePath, secondaryText, count, isIndividualPermission, colorCode, backGroundColorCode } = props;
 		switch (labelTemplate) {
 			case 'onlyLabel':
 				return (
@@ -69,7 +69,14 @@ export const MultiSelect: React.FC<any> = (props) => {
 							{imagePath ? (
 								<Avatar src={imagePath} />
 							) : (
-								<Avatar>{getUserName({ fullName: label, firstName: '', lastName: '' })}</Avatar>
+								<Avatar
+									style={{
+										backgroundColor: getRandomBackgroundColor(backGroundColorCode),
+										color: getRandomColor(colorCode),
+									}}
+								>
+									{getUserName({ fullName: label, firstName: '', lastName: '' })}
+								</Avatar>
 							)}
 						</Box>
 						<Box className='search-user-info'>
