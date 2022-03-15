@@ -1079,5 +1079,6 @@
 	"notesNumberText":"{{toalNotes}} Notes",
 	"requestsLabel":"Requests",
 	"requestPlaceholdarText":"Who are you requesting feedback from?",
-	"editNotes":"Edit Notes"
+	"editNotes":"Edit Notes",
+	"editedLabel":"Edited"
 }

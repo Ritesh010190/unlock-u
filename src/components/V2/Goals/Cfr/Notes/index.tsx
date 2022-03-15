@@ -24,6 +24,7 @@ export const Notes: React.FC<any> = (props) => {
 		setOpen(false);
 	};
 	const handleReadMoreClick = () => setTruncate(!truncate);
+
 	return (
 		<>
 			<Box className='tab-panel-inner '>
@@ -39,19 +40,33 @@ export const Notes: React.FC<any> = (props) => {
 				<List className='notes-list'>
 					<ListItem className='highlighte'>
 						<Box className='notes-list-content'>
-							<Typography variant='h5' className={truncate ? 'truncate' : ''}>
-								<a href='#'>@hannah</a>, <a href='#'>@esther</a> Direct repair of aneurysm, pseudoaneurysm, or excision
-								(partial or total) and graft insertion, with or without patch graft; for ruptured aneurysm, abdominal
-								aorta involving iliac vessels (common, hypogastric, external) Direct repair of aneurysm, pseudoaneurysm,
-								or excision (partial or total) and graft insertion, with or without patch graft; for ruptured aneurysm,
-								abdominal aorta involving iliac vessels (common, hypogastric, external) Direct repair of aneurysm,
-								pseudoaneurysm, or excision (partial or total) and graft insertion, with or without patch graft; for
-								ruptured aneurysm, abdominal aorta involving iliac vessels (common, hypogastric, external) Direct repair
-								of aneurysm, pseudoaneurysm, or excision (partial or total) and graft insertion, with or without patch
-								graft; for ruptured aneurysm, abdominal aorta involving iliac vessels (common, hypogastric, external)
-							</Typography>
-							{showButton && <a onClick={handleReadMoreClick} href='#'>{`Read ${truncate ? 'more' : 'less'}`}</a>}
-							<Typography variant='body2'>Mar 4, 2022 10:18</Typography>
+							<Box className='collapse-content'>
+								<Typography variant='h5' className={truncate ? 'truncate' : ''}>
+									<a href='#'>@hannah</a>, <a href='#'>@esther</a> Direct repair of aneurysm, pseudoaneurysm, or
+									excision (partial or total) and graft insertion, with or without patch graft; for ruptured aneurysm,
+									abdominal aorta involving iliac vessels (common, hypogastric, external) Direct repair of aneurysm,
+									pseudoaneurysm, or excision (partial or total) and graft insertion, with or without patch graft; for
+									ruptured aneurysm, abdominal aorta involving iliac vessels (common, hypogastric, external) Direct
+									repair of aneurysm, pseudoaneurysm, <strong>or excision</strong> (partial or total) and graft
+									insertion, with or without patch graft; for ruptured aneurysm, abdominal aorta involving iliac vessels
+									(common, hypogastric, external) Direct repair of aneurysm, pseudoaneurysm, or excision (partial or
+									total) and graft insertion, with or without patch graft; for ruptured aneurysm, abdominal aorta
+									involving iliac vessels (common, hypogastric, external)
+								</Typography>
+								{showButton && (
+									<OKRButton
+										className='btn2'
+										handleClick={handleReadMoreClick}
+										text={`Read ${truncate ? 'more' : 'less'}`}
+									/>
+								)}
+							</Box>
+							<Box className='timestamp'>
+								<Typography variant='body2'>
+									Mar 4, 2022 <span>10:18</span>
+								</Typography>
+								<Typography variant='body2'>{t('editedLabel')}</Typography>
+							</Box>
 						</Box>
 						<OKRButton
 							className={`notes-menu-btn ${open ? 'active' : ''}`}
@@ -62,44 +77,56 @@ export const Notes: React.FC<any> = (props) => {
 
 					<ListItem>
 						<Box className='notes-list-content'>
-							<Typography variant='h5'>
-								Direct <u>repair</u> of aneurysm, pseudoaneurysm, or excision (partial or total) and graft insertion,
-								with or without patch <i>graft</i>; for <strong>ruptured aneurysm</strong>, <a href='#'>@hannah</a>{' '}
-								abdominal aorta
-							</Typography>
-							<Typography variant='body2'>Mar 4, 2022 10:18</Typography>
+							<Box className='collapse-content'>
+								<Typography variant='h5' className={truncate ? 'truncate' : ''}>
+									<a href='#'>@hannah</a>, <a href='#'>@esther</a> Direct repair of aneurysm, pseudoaneurysm, or
+									excision (partial or total) and graft insertion, with or without patch graft; for ruptured aneurysm,
+									abdominal aorta involving iliac vessels (common, hypogastric, external) (common, hypogastric,
+									external) Direct repair of aneurysm, pseudoaneurysm, <strong>or excision</strong>
+								</Typography>
+								<OKRButton
+									className='btn2'
+									handleClick={handleReadMoreClick}
+									text={`Read ${truncate ? 'more' : 'less'}`}
+								/>
+							</Box>
+							<Box className='timestamp'>
+								<Typography variant='body2'>
+									Mar 4, 2022 <span>10:18</span>
+								</Typography>
+							</Box>
 						</Box>
 						<OKRButton
 							className={`notes-menu-btn ${open ? 'active' : ''}`}
 							handleClick={handleClick}
 							icon={<KebabIcon />}
 						/>
-						<PopperMenu
-							anchorEl={anchorEl}
-							open={open}
-							handleClose={handleClose}
-							popperClassName={'popper-menu popper-menu-type2 popper-notes-menu'}
-							{...props}
-							children={
-								<>
-									<ListItem>
-										<ListItemAvatar>
-											<EditIcon />
-										</ListItemAvatar>
-
-										<ListItemText primary={t('editNotes')} />
-									</ListItem>
-									<ListItem>
-										<ListItemAvatar>
-											<DeleteIcon />
-										</ListItemAvatar>
-										<ListItemText primary={t('delete')} />
-									</ListItem>
-								</>
-							}
-						></PopperMenu>
 					</ListItem>
 				</List>
+				<PopperMenu
+					anchorEl={anchorEl}
+					open={open}
+					handleClose={handleClose}
+					popperClassName={'popper-menu popper-menu-type2 popper-notes-menu'}
+					{...props}
+					children={
+						<>
+							<ListItem>
+								<ListItemAvatar>
+									<EditIcon />
+								</ListItemAvatar>
+
+								<ListItemText primary={t('editNotes')} />
+							</ListItem>
+							<ListItem>
+								<ListItemAvatar>
+									<DeleteIcon />
+								</ListItemAvatar>
+								<ListItemText primary={t('delete')} />
+							</ListItem>
+						</>
+					}
+				></PopperMenu>
 			</Box>
 		</>
 	);

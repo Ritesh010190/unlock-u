@@ -183,14 +183,14 @@
 			align-items: center;
 			@include transition;
 			margin-bottom: 0.25em;
-			.task-checkbox{
+			.task-checkbox {
 				position: absolute;
 				left: 0;
 			}
-			.MuiFormControl-root{
+			.MuiFormControl-root {
 				min-width: 100%;
 			}
-			.MuiInputBase-root{
+			.MuiInputBase-root {
 				padding: 0 1em 0 2em;
 				height: 40px;
 				line-height: 40px;
@@ -201,11 +201,11 @@
 				&:after {
 					display: none;
 				}
-				input{
+				input {
 					padding: 0;
 					font-size: $textSize3;
 				}
-				&.Mui-focused{
+				&.Mui-focused {
 					border: 1.4px solid $color2Light1;
 					box-shadow: 2px 2px 10px rgba(41, 41, 41, 0.12);
 				}
@@ -220,15 +220,15 @@
 					height: 14px;
 				}
 			}
-			&:hover{
-				.MuiInputBase-root{
+			&:hover {
+				.MuiInputBase-root {
 					border: 1.4px solid $color2Light1;
 				}
 			}
 		}
 		&.completed-task {
 			.task-box {
-				.MuiInputBase-root{
+				.MuiInputBase-root {
 					input {
 						color: $color3Light2;
 						text-decoration: line-through;
@@ -278,7 +278,7 @@
 		h5 {
 			@extend p;
 			line-height: $lineHeightH4;
-			margin-bottom: 0.5em;
+			//margin-bottom: 0.5em;
 			a {
 				color: $color1;
 			}
@@ -286,7 +286,31 @@
 				font-weight: $fontWeightBold;
 			}
 		}
-		button {
+		.collapse-content {
+			margin-bottom: 0.5em;
+		}
+		.timestamp {
+			@include flex;
+			align-items: center;
+			p {
+				span {
+					margin-left: 3px;
+				}
+				&:nth-child(2) {
+					padding-left: 5px;
+
+					&::before {
+						content: '';
+						background: $color3Light2;
+						width: 1.4px;
+						height: 9px;
+						margin-right: 5px;
+						display: inline-block;
+					}
+				}
+			}
+		}
+		button.notes-menu-btn {
 			@include border-radius(50%);
 			width: 30px;
 			height: 30px;
@@ -303,15 +327,23 @@
 				pointer-events: initial;
 			}
 		}
+		button.btn2 {
+			margin: 0;
+			height: auto;
+			font-size: $textSize4;
+			text-transform: uppercase !important;
+			font-weight: bold;
+			text-decoration: none;
+		}
 		&:hover {
-			button {
+			button.notes-menu-btn {
 				opacity: 1;
 				pointer-events: initial;
 			}
 		}
 	}
 	.truncate {
-		-webkit-line-clamp: 6;
+		-webkit-line-clamp: 5;
 		-webkit-box-orient: vertical;
 		display: -webkit-box;
 		overflow: hidden;
