@@ -12,10 +12,10 @@ export const Tasks: React.FC<any> = (props) => {
 	const { t } = useTranslation();
 	return (
 		<>
-			<AddText {...props} showAvatar={false} placeholderText={t('addTaskPlaceholdarText')} />
+			{/* <AddText {...props} showAvatar={false} placeholderText={t('addTaskPlaceholdarText')} />
 			<Box className='count-head'>
 				<Typography variant='body2'>{t('taskCompletedText', { currentTask: 0, toalTask: 5 })}</Typography>
-			</Box>
+			</Box> */}
 			<Box className='tab-panel-inner'>
 				<List className='task-lists'>
 					<ListItem className='completed-task'>

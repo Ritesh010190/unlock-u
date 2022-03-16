@@ -19,6 +19,7 @@ export const Conversation: React.FC<any> = (props) => {
         event.preventDefault();
         setOpen(false);
     };
+    
     return (
         <>
             <OKRButton handleClick={(e) => handleOpen(e)} className={`conversation-btn`} icon={<ConversationIcon />} title={'Conversations'} />

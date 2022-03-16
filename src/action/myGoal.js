@@ -769,7 +769,6 @@ const fetchTaskFailed = (error) => ({
 
 export const getTasks = (data) => {
 	return (dispatch) => {
-		dispatch(showLoader(true));
 		dispatch(fetchTaskPending());
 		return getTaskAPI(data)
 			.then((response) => {
@@ -778,12 +777,9 @@ export const getTasks = (data) => {
 				} else {
 					dispatch(fetchTaskFailed('error'));
 				}
-
-				dispatch(showLoader(false));
 			})
 			.catch((error) => {
 				dispatch(fetchTaskFailed(error));
-				dispatch(showLoader(false));
 			});
 	};
 };

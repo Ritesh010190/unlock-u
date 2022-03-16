@@ -8,14 +8,17 @@ import { Conversation } from './Conversation';
 import { Notes } from './Notes';
 import { Tasks } from './Tasks';
 import { useSnackbar } from 'notistack';
+import LinearLoader from '../../../Common/Loader';
 
 export const Cfr: React.FC<any> = (props) => {
 	const { okr, kr, type, selectTab, getTasks } = props;
 	const { t } = useTranslation();
 	const [tabSelected, setTabSelected] = React.useState<Number>(0);
 	const [allTasks, setAllTasks] = React.useState<any>([]);
+	const [loader, setLoader] = React.useState<boolean>(false);
 	const { enqueueSnackbar } = useSnackbar();
 
+	console.log(type);
 	const handleTabChange = (event: any, newValue: Number) => {
 		setTabSelected(newValue);
 	};
@@ -43,15 +46,17 @@ export const Cfr: React.FC<any> = (props) => {
 
 	const getAllTask = async() => {
 		let data = `goalId=${okr.goalObjectiveId}&goalTypeId=${okr.goalTypeId}`
+		setLoader(true);
 		const response = await getTasks(data);
 		if (Boolean(response) && response.data && response.data) {
 			setAllTasks(response.data.entityList);
+			setLoader(false);
 		}
 	}
 
-
 	return (
 		<Box className='okr-drawer-content '>
+			{loader && <LinearLoader />}
 			<Box className='okr-drawer-content-inner'>
 				<Box className='cfr-head'>
 					<Box className='okr-name'>
@@ -77,10 +82,10 @@ export const Cfr: React.FC<any> = (props) => {
 						</>
 					) : tabSelected === 2 ? (
 						<>
-							{/* <AddText {...props} showAvatar={false} placeholderText={t('addTaskPlaceholdarText')} />
+							<AddText {...props} showAvatar={false} placeholderText={t('addTaskPlaceholdarText')} />
 							<Box className='count-head'>
 								<Typography variant='body2'>{t('taskCompletedText', { currentTask: 0, toalTask: 5 })}</Typography>
-							</Box> */}
+							</Box>
 						</>
 					) : tabSelected === 3 ? (
 						<>
