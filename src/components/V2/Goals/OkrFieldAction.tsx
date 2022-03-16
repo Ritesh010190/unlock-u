@@ -21,12 +21,16 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 		showEditLoader,
 		isOnlyEdit,
 		settingBtnclassName,
+		openCFR,
+		setOpenCFR,
 	} = props;
 	const keyData = type === 2 ? kr : okr;
 	const id = type === 1 ? okr.goalObjectiveId : keyData.goalKeyId;
 
 	// commented for now as YW suggested to open Drawer Fast
 	const [apiCallWip, setApiCallWip] = useState(false);
+	const [currentTab, setCurrentTab] = useState<string>('');
+
 	const callAPIForOkr = (e: any) => {
 		if (type === 1) {
 			Promise.allSettled([props.getOkrDetail(okr.goalObjectiveId)]).then((response: any) => {
@@ -71,12 +75,16 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 		//type === 3 =======> is for standalone
 	};
 	const [open, setOpen] = useState<boolean>(false);
-	const handleOpen = (event: any) => {
+	const handleOpen = (event: any, tabToOpen?: string) => {
 		setOpen(true);
+		if (tabToOpen) {
+			setCurrentTab(tabToOpen);
+		}
 	};
 	const handleDrawerClose = (event: any) => {
 		event.preventDefault();
 		setOpen(false);
+		setOpenCFR(false);
 	};
 	return (
 		<>
@@ -120,13 +128,13 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 						className={`task-btn`}
 						icon={<TasksIcon />}
 						title={t('taskCompletedText', { currentTask: 0, toalTask: 5 })}
-						handleClick={(e: any) => handleOpen(e)}
+						handleClick={(e: any) => handleOpen(e, 'task')}
 					/>
 					<OKRButton
 						className={`note-btn`}
 						icon={<NotesIcon />}
 						title={t('notesNumberText', { toalNotes: 3 })}
-						handleClick={(e: any) => handleOpen(e)}
+						handleClick={(e: any) => handleOpen(e, 'notes')}
 					/>
 					{!isOnlyEdit && showEditLoader && id === showEditLoader.id && showEditLoader.status === 'pending' && (
 						<Box className='spinner'>
@@ -146,7 +154,7 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 				headerTitle={''}
 				drawerHead={false}
 				// loader={loader}
-				children={<Cfr {...props} />}
+				children={<Cfr selectTab={currentTab} {...props} />}
 				moreButton={false}
 				handleDrawerClose={(event: any) => handleDrawerClose(event)}
 				handleSaveClick={(event: any) => handleDrawerClose(event)}

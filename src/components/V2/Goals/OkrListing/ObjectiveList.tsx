@@ -13,6 +13,7 @@ import {
 import { RightArrowIcon } from '../../../../config/svg/ArrowSvg';
 import { OKRButton } from '../../../Common/OKRButton';
 import { OkrFieldActions } from '../OkrFieldAction';
+import { Conversation } from '../Conversation';
 import {
 	createUUID,
 	getMonthDate,
@@ -96,6 +97,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	const [modalPropsOKR, setModalPropsOKR] = useState<any>({ open: false, type: '', message: '' });
 	const loginUserAvatar = getUserDetails();
 	const [finalSubmitted, setFinalSubmitted] = useState<boolean>(false);
+	const [openCFR, setOpenCFR] = useState<boolean>(false);
 
 	useEffect(() => {
 		if (props.teamsOkrProgressStatus === 'success') {
@@ -603,6 +605,11 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			okr?.goalTypeId
 		);
 	};
+
+	const handleCoversationClick = () => {
+		setOpenCFR((prev) => !prev);
+	}
+
 	return (
 		<Fragment>
 			<Box
@@ -748,6 +755,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												showGoalAndKrAttribute={showGoalAndKrAttribute}
 												showEditLoader={showEditLoader}
 												okr={okr}
+												openCFR={openCFR}
+												setOpenCFR={setOpenCFR}
 												type={1}
 												settingBtnclassName={
 													!checkMandatoryFieldforObjective(okr) && finalSubmitted
@@ -781,13 +790,15 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															: 'settings-btn'
 													}
 													{...props}
+													openCFR={openCFR}
+													setOpenCFR={setOpenCFR}
 												/>
 											)
 										)}
 									</Box>
 								</Box>
-								<Box className='okr-col1-right'>
-									<OKRButton className={`conversation-btn`} icon={<ConversationIcon />} title={'Conversations'} />
+								<Box className='okr-col1-right' onClick={(e) => handleUserClickOnCard(e)}>
+									<Conversation selectTab={'conversation'} type={'okr'} {...props} />
 								</Box>
 							</ListItem>
 							<ListItem className='okr-col2' onClick={handleUserClickOnCard}>
@@ -1062,6 +1073,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																	okr?.createdBy === userDetail?.employeeId) ||
 																checkCanAddKr(okr, kr)) && (
 																<OkrFieldActions
+																	openCFR={openCFR}
+																	setOpenCFR={setOpenCFR}
 																	handleListAction={handleListAction}
 																	showGoalAndKrAttribute={showGoalAndKrAttribute}
 																	showEditLoader={showEditLoader}
@@ -1079,12 +1092,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														)}
 													</Box>
 												</Box>
-												<Box className='okr-col1-right'>
-													<OKRButton
-														className={`conversation-btn`}
-														icon={<ConversationIcon />}
-														title={'Conversations'}
-													/>
+												<Box className='okr-col1-right' onClick={(e) => handleUserClickOnCard(e)}>
+													<Conversation selectTab={'conversation'} kr={kr} type={'kr'} {...props}/>
 												</Box>
 											</ListItem>
 											<ListItem className='okr-col2'>
