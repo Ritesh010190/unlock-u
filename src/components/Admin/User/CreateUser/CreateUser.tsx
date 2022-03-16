@@ -34,7 +34,7 @@ export const CreateUser: React.FC<any> = (props) => {
 	const [formEdited, setFormEdited] = useState<boolean>(false);
 	const [validationInProgress, setValidationInProgress] = useState<boolean>(false);
 	const [modalProps, setModalProps] = useState({ open: false, type: '', message: '', module: '' });
-
+	const [loader, setLoader] = useState(false);
 	const [addAnother, setAddAnother] = useState<boolean>(false);
 	const [uploadFileData, setUploadFileData] = useState({
 		filePath: '',
@@ -115,6 +115,7 @@ export const CreateUser: React.FC<any> = (props) => {
 		if (validateUserForm() === true) {
 			let createUserPayload: any = prepareApiPayload(userFormData);
 			let response: any = {};
+			setLoader(true);
 			if (isEditForm === true) {
 				createUserPayload.employeeId = editUserDetails.employeeId;
 				response = await editUsers(createUserPayload);
@@ -127,6 +128,7 @@ export const CreateUser: React.FC<any> = (props) => {
 				}
 				setFormError({});
 				updateStatus();
+				setLoader(false);
 				enqueueSnackbar(response?.data?.messageList?.messageSuccess, {
 					variant: 'success',
 					autoHideDuration: 5000,
@@ -149,6 +151,7 @@ export const CreateUser: React.FC<any> = (props) => {
 						setFormError(response?.data?.messageList);
 					}
 				}
+				setLoader(false);
 			}
 		}
 	};
@@ -236,6 +239,7 @@ export const CreateUser: React.FC<any> = (props) => {
 				open={openCreateUserDrawer}
 				transitionDuration={{ enter: 500, exit: 1000 }}
 				headerTitle={isEditForm === true ? t('editUserHeader') : t('addUserTabLabelText')}
+				loader={loader}
 				children={
 					<Box className='drawer-inner-content'>
 						<CreateUserDrawerForm
