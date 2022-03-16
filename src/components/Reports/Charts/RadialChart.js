@@ -15,7 +15,7 @@ import {
 } from '@syncfusion/ej2-react-circulargauge';
 import { SampleBase } from './sample-base';
 import { OrgIcon } from '../svg/CommonSvgIcon';
-import { getUserName } from '../../../config/utils';
+import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../../config/utils';
 
 export default class RadialChart extends SampleBase {
 	constructor(props) {
@@ -24,7 +24,6 @@ export default class RadialChart extends SampleBase {
 	}
 
 	render() {
-		//console.log(this.props.checkedTeam);
 		return (
 			<Box className='radial-chart'>
 				<Box className='radial-chart-area'>
@@ -38,9 +37,21 @@ export default class RadialChart extends SampleBase {
 								})}
 							</Avatar>
 						) : this.props.checkedTeam.length &&
-						  this.props.checkedTeam[0].teamId &&
-						  this.props.checkedTeam[0].teamLogo ? (
-							<Avatar className={''} src={this.props.checkedTeam[0].teamLogo}></Avatar>
+						  this.props.checkedTeam[0].teamId ? (
+							<>
+								{this.props.checkedTeam[0].teamLogo ? (
+									<Avatar className={''} src={this.props.checkedTeam[0].teamLogo}></Avatar>
+								) : (
+									<Avatar
+										style={{
+											backgroundColor: getRandomBackgroundColor(this.props.checkedTeam[0].backGroundColorCode),
+											color: getRandomColor(this.props.checkedTeam[0].colorCode),
+										}}
+									>
+										{getUserName({ fullName: this.props.checkedTeam[0].teamName, firstName: '', lastName: '' })}
+									</Avatar>
+								)}
+							</>
 						) : (
 							<OrgIcon />
 						)}
