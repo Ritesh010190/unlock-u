@@ -35,7 +35,7 @@ export const Notes: React.FC<any> = (props) => {
 				/> */}
 
 				<List className='notes-list'>
-					<ListItem className='highlighte'>
+					<ListItem className='highlight'>
 						<Box className='notes-list-content'>
 							<Box className='collapse-content'>
 								<ReadMore
