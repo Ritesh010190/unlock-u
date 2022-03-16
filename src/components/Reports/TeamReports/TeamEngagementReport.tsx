@@ -294,7 +294,7 @@ const TeamEngagementReport: React.FC<any> = (props: any) => {
 					<HeaderTooltip tooltipText={headTitleTooltip} />
 				</Box>
 				<Box className='reports-head-right'>
-					{leadingTeams && leadingTeams.length > 1 &&
+					{leadingTeams && leadingTeams.length > 1 && (
 						<ReportFilter
 							{...props}
 							isSencondFilters={false}
@@ -309,7 +309,7 @@ const TeamEngagementReport: React.FC<any> = (props: any) => {
 							anchorEl={anchorEl}
 							isFilterChanged={isFilterChanged}
 						/>
-					}
+					)}
 				</Box>
 			</Box>
 			<Box className='reports-card col-full'>
