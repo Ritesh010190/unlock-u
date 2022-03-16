@@ -220,10 +220,10 @@
 				position: absolute;
 				left: 0;
 			}
-			.MuiFormControl-root{
+			.MuiFormControl-root {
 				min-width: 100%;
 			}
-			.MuiInputBase-root{
+			.MuiInputBase-root {
 				padding: 0 1em 0 2em;
 				height: 35px;
 				line-height: 35px;
@@ -234,11 +234,11 @@
 				&:after {
 					display: none;
 				}
-				input{
+				input {
 					padding: 0;
 					font-size: $textSize3;
 				}
-				&.Mui-focused{
+				&.Mui-focused {
 					border: 1.4px solid $color2Light1;
 					box-shadow: 2px 2px 10px rgba(41, 41, 41, 0.12);
 					padding-right: 3.75em;
@@ -288,7 +288,7 @@
 		}
 		&.completed-task {
 			.task-box {
-				.MuiInputBase-root{
+				.MuiInputBase-root {
 					input {
 						color: $color3Light2;
 						text-decoration: line-through;
@@ -321,24 +321,31 @@
 }
 
 /**notes list css start here**/
-.notes-list {
+.cfr-list {
 	padding: 0;
 	li {
-		padding: 0.75em 0.625em 0.875em;
+		padding: 0;
 		border-bottom: 1px solid $color2Light1;
-		align-items: flex-start;
-
-		&.highlighte {
-			background: #feede3;
+		display: block;
+		.cfr-list-inner {
+			@include flex;
+			align-items: flex-start;
+			padding: 0.75em 0.625em 0.875em;
+		}
+		&.highlight {
+			.cfr-list-inner {
+				background: #feede3 !important;
+			}
 		}
 		p {
 			color: $color3;
 			font-weight: normal;
 		}
-		h5 {
+		.long-text {
 			@extend p;
 			line-height: $lineHeightH4;
-			margin-bottom: 0.5em;
+			font-size: $textSize3;
+			//margin-bottom: 0.5em;
 			a {
 				color: $color1;
 			}
@@ -346,7 +353,31 @@
 				font-weight: $fontWeightBold;
 			}
 		}
-		button {
+		.collapse-content {
+			margin-bottom: 0.5em;
+		}
+		.timestamp {
+			@include flex;
+			align-items: center;
+			p {
+				span {
+					margin-left: 3px;
+				}
+				&:nth-child(2) {
+					padding-left: 5px;
+
+					&::before {
+						content: '';
+						background: $color3Light2;
+						width: 1.4px;
+						height: 9px;
+						margin-right: 5px;
+						display: inline-block;
+					}
+				}
+			}
+		}
+		button.menu-btn {
 			@include border-radius(50%);
 			width: 30px;
 			height: 30px;
@@ -363,24 +394,53 @@
 				pointer-events: initial;
 			}
 		}
+		button.btn2 {
+			margin: 0;
+			height: auto;
+			font-size: $textSize4;
+			text-transform: uppercase !important;
+			font-weight: bold;
+			text-decoration: none;
+		}
 		&:hover {
-			button {
+			button.menu-btn {
 				opacity: 1;
 				pointer-events: initial;
 			}
 		}
 	}
 	.truncate {
-		-webkit-line-clamp: 6;
+		-webkit-line-clamp: 5;
 		-webkit-box-orient: vertical;
 		display: -webkit-box;
 		overflow: hidden;
 		text-overflow: ellipsis;
 		overflow-wrap: break-word;
 	}
+	&.comment-list {
+		li {
+			@include flex;
+			align-items: flex-start;
+			border-bottom: 0;
+			margin-bottom: 20px;
+			.MuiAvatar-root {
+				margin-right: 18px;
+				margin-top: 18px;
+			}
+			.cfr-list-inner {
+				background: #f4f8ff;
+				@include border-radius(6px);
+				padding: 15px 20px;
+				.collapse-content {
+					margin: 12px 0 0 0;
+				}
+			}
+		}
+	}
 }
+//cfr popper menu
 .popper-menu {
-	&.popper-notes-menu {
+	&.popper-cfr-menu {
 		z-index: 9999;
 		max-width: 180px;
 		min-width: 180px;
