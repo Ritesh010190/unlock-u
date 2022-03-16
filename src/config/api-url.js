@@ -13,6 +13,7 @@ import {
 	OkrTeamManagement,
 	TeamManagement,
 	OkrReports,
+	OkrTask,
 } from './url';
 
 export const NOTIFICATION = `${NOTIFICATION_BASE_URL}/Notifications`;
@@ -224,3 +225,8 @@ export const OVERALL_PERFORMANCE = `${OkrReports}/EngagementReport/MyEngagementR
 export const MY_TEAM_PROGRESS_REPORTS = `${OkrReports}/TeamOkrProgressReport`;
 export const OVERALL_TEAM_PERFORMANCE = `${OkrReports}/EngagementReport/TeamEngagementReport`;
 export const LEADING_TEAM = `${OkrReports}/MyOkrProgressReport/LeadingTeam`;
+
+//CFR
+export const OBJECTIVE_TASK = `${OkrTask}/task`;
+export const DELETE_TASK = `${OkrTask}/task`;
+export const UPDATE_TASK = `${OkrTask}/task`;

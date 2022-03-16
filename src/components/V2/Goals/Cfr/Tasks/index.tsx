@@ -6,11 +6,16 @@ import { Box, Checkbox, List, ListItem, TextField, Typography } from '@material-
 import { OKRButton } from '../../../../Common/OKRButton';
 import { DeleteIcon } from '../../../../../config/svg/CommonSvg';
 import { CheckedIcon, BorderCheckboxIcon } from '../../../../Admin/svg/formElementIcons';
+import { AddText } from '../AddText';
 
 export const Tasks: React.FC<any> = (props) => {
 	const { t } = useTranslation();
 	return (
 		<>
+			<AddText {...props} showAvatar={false} placeholderText={t('addTaskPlaceholdarText')} />
+			<Box className='count-head'>
+				<Typography variant='body2'>{t('taskCompletedText', { currentTask: 0, toalTask: 5 })}</Typography>
+			</Box>
 			<Box className='tab-panel-inner'>
 				<List className='task-lists'>
 					<ListItem className='completed-task'>
