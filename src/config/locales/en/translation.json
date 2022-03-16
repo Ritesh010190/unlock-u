@@ -910,6 +910,7 @@
 	"orLabel": "OR",
 	"addUserTabLabelText": "Add User",
 	"addBulkUserLabel": "Add Bulk Users",
+	"bulkEmailUpdateLabel": "Bulk Email Update",
 	"emailAddressLabel": "Email Address",
 	"emailAddressPlaceholder": "example@domainname.com",
 	"userEmployeeIDPlaceholder": "xxxxx (Optional)",
@@ -1079,5 +1080,6 @@
 	"notesNumberText":"{{toalNotes}} Notes",
 	"requestsLabel":"Requests",
 	"requestPlaceholdarText":"Who are you requesting feedback from?",
-	"editNotes":"Edit Notes"
+	"editNotes":"Edit Notes",
+	"bulkUploadSuccess":"Bulk users file validated successfully"
 }

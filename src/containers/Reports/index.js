@@ -18,6 +18,7 @@ import {
 	getTeamEngagementOverallProgress,
 	getLeadingTeamsReports,
 	getMyLeadingTeamsDetails,
+	resetLeadingTeam,
 } from '../../action/report';
 import Reports from '../../components/Reports';
 import { updatePage, updateRoute, showLoader, updatePrevRoute } from '../../action/common';
@@ -66,6 +67,7 @@ const mapDispatchToProps = (dispatch) =>
 			getTeamEngagementOverallProgress,
 			getLeadingTeamsReports,
 			getMyLeadingTeamsDetails,
+			resetLeadingTeam,
 		},
 		dispatch
 	);

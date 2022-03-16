@@ -1,4 +1,4 @@
-import { Box, TextField, Typography, FormLabel } from '@material-ui/core';
+import { Box, TextField, Typography, FormLabel, InputAdornment } from '@material-ui/core';
 import { Autocomplete } from '@material-ui/lab';
 import React, { Fragment, useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -10,7 +10,9 @@ import {
 	NameIcon,
 	ReportingToIcon,
 	TeamsIcon,
+	RolePermissionIcon,
 } from '../../svg/formElementIcons';
+import { EditIcon } from '../../svg/CommonSvgIcon';
 import _ from 'lodash';
 import { MultiSelect } from '../../CommonComponent/MultiSelect';
 import { userDataFields } from '../UsersHelper';
@@ -19,6 +21,8 @@ import { getTooltipLicense } from '../../../../config/utils';
 import { InformationMessage } from '../../CommonComponent/InformationMessage';
 import { Enums } from '../../../../config/enums';
 import { USER_ROLE_ID } from '../../../../config/users';
+import { OKRButton } from '../../../Common/OKRButton';
+import '../../../Admin/styles/users.scss';
 
 export const CreateUserForm: React.FC<any> = (props) => {
 	const {
@@ -48,6 +52,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 		roleId: false,
 	});
 	const { t } = useTranslation();
+	const [isEditField, setIsEditField] = useState<boolean>(false);
 	useEffect(() => {
 		if (licenseDetailsStatus === '' && (!licenseDetails || Object.keys(licenseDetails).length === 0)) {
 			getLicenseDetails();
@@ -176,6 +181,10 @@ export const CreateUserForm: React.FC<any> = (props) => {
 		}
 	};
 
+	const handleEditField = () => {
+		setIsEditField(true);
+	};
+
 	return (
 		<Fragment>
 			{!isEditForm && licenseDetails && licenseDetails.availableLicense <= Enums.LICENSE_THRESHOLD ? (
@@ -277,7 +286,8 @@ export const CreateUserForm: React.FC<any> = (props) => {
 								}
 								placeholder={t('emailAddressPlaceholder')}
 								error={(formError && formError[userDataFields.emailId]) || ''}
-								disabled={isEditForm === true}
+								// disabled={isEditForm === true}
+								disabled={isEditField === false && isEditForm}
 								helperText={
 									formError &&
 									formError[userDataFields.emailId] && (
@@ -294,7 +304,28 @@ export const CreateUserForm: React.FC<any> = (props) => {
 								InputLabelProps={{
 									shrink: true,
 								}}
-								InputProps={{ 'aria-label': t('emailAddressPlaceholder'), disableUnderline: true }}
+								InputProps={{
+									'aria-label': t('emailAddressPlaceholder'),
+									disableUnderline: true,
+									// endAdornment: <span className='edit-icon-in-label'><EditIcon /></span>,
+									endAdornment: (
+										<span>
+											{isEditForm ? (
+												<span className='edit-icon-in-label' onClick={handleEditField}>
+													{/* {<EditIcon />} */}
+													<OKRButton
+														className='user-edit-icon'
+														// handleClick={(e) => handleMenuClick(e, 'editUser', user)}
+														icon={<EditIcon />}
+														title={t('editUserDetailsText')}
+													/>
+												</span>
+											) : (
+												<></>
+											)}
+										</span>
+									),
+								}}
 							/>
 							<TextField
 								id='employeeID'
@@ -513,7 +544,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									}
 								/>
 							</Box>
-							{/*isEditForm === true ? (
+							{/* {isEditForm === true ? (
 								<Box className='field-col2 mng-permission-link'>
 									<OKRButton
 										icon={<RolePermissionIcon />}
@@ -524,7 +555,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 								</Box>
 							) : (
 								<></>
-							)*/}
+							)} */}
 						</Box>
 					</Box>
 					<Box className='note-text'>

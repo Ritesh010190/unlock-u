@@ -127,6 +127,12 @@ export const getLeadingTeamsDetails = (data) => {
 	};
 };
 
+export const resetLeadingTeam = (data) => {
+	return {
+		type: actionTypes.RESET_LEADING_TEAM,
+	};
+};
+
 /** Get Org Report  */
 const fetchOrgReportsPending = () => ({
 	type: actionTypes.FETCH_ORG_REPORTS_PENDING,

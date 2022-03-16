@@ -52,6 +52,7 @@ export const AddTeam: React.FC<any> = (props) => {
 	const [originalList, setOriginalList] = useState<any>([]);
 	const [searchEmployeeText, setSearchEmployeeText] = useState<any>('');
 	const [isImageEditor, setIsImageEditor] = useState(false);
+	const [loader, setLoader] = useState(false);
 
 	//== ====Upload Logo Functions==== ==//
 	const imagePath: any = '';
@@ -278,12 +279,14 @@ export const AddTeam: React.FC<any> = (props) => {
 			setIsSaveInProgress(true);
 			if (isEditForm === true) {
 				createPayload.teamId = teamDetails.teamId;
+				setLoader(true);
 				response = await props.updateTeam(createPayload);
 			} else {
 				response = await props.addTeam(createPayload);
 			}
 			if (response.data.status === Enums.STATUS_SUCCESS) {
 				setIsSaveInProgress(false);
+				setLoader(false);
 				setFormError({});
 				showApiMsgs(response?.data?.messageList?.messageSuccess, 'success');
 				if (refreshList === true) {
@@ -548,6 +551,7 @@ export const AddTeam: React.FC<any> = (props) => {
 				open={openAddTeamDrawer}
 				transitionDuration={{ enter: 500, exit: 1000 }}
 				headerTitle={isEditForm ? t('editTeamLabel') : t('addTeamLabel')}
+				loader={loader}
 				children={
 					<Box className='drawer-inner-content'>
 						<AddTeamForm

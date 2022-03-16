@@ -294,20 +294,22 @@ const TeamEngagementReport: React.FC<any> = (props: any) => {
 					<HeaderTooltip tooltipText={headTitleTooltip} />
 				</Box>
 				<Box className='reports-head-right'>
-					<ReportFilter
-						{...props}
-						isSencondFilters={false}
-						secondFiltersOption={nature}
-						teams={teams}
-						handleFilterOption={handleFilterOption}
-						handleApplyFilter={handleApplyFilter}
-						handleResetFilter={handleResetFilter}
-						handleFilterBtnClick={handleFilterBtnClick}
-						handleClose={handleClose}
-						filterSelectionError={filterSelectionError}
-						anchorEl={anchorEl}
-						isFilterChanged={isFilterChanged}
-					/>
+					{leadingTeams && leadingTeams.length > 1 && (
+						<ReportFilter
+							{...props}
+							isSencondFilters={false}
+							secondFiltersOption={nature}
+							teams={teams}
+							handleFilterOption={handleFilterOption}
+							handleApplyFilter={handleApplyFilter}
+							handleResetFilter={handleResetFilter}
+							handleFilterBtnClick={handleFilterBtnClick}
+							handleClose={handleClose}
+							filterSelectionError={filterSelectionError}
+							anchorEl={anchorEl}
+							isFilterChanged={isFilterChanged}
+						/>
+					)}
 				</Box>
 			</Box>
 			<Box className='reports-card col-full'>
