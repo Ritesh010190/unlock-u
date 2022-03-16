@@ -6,7 +6,7 @@ import { ReportsIcon, TeamReportsIcon, OrgReportsIcon, OrgIcon } from './svg/Com
 import { PopperMenu } from '../Admin/CommonComponent/PopperMenu';
 import { BottomArrowIcon } from '../Admin/svg/CommonSvgIcon';
 import { getLocalStorageItem } from '../../services/StorageService';
-import { getUserName, getUserDetails } from '../../config/utils';
+import { getUserName, getUserDetails, getRandomBackgroundColor, getRandomColor } from '../../config/utils';
 
 export const ReportTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;
@@ -122,7 +122,14 @@ export const HeaderTabs: React.FC<any> = (props) => {
 										{team.teamLogo ? (
 											<Avatar src={team.teamLogo} />
 										) : (
-											<Avatar>{getUserName({ fullName: team.teamName, firstName: '', lastName: '' })}</Avatar>
+											<Avatar
+												style={{
+													backgroundColor: getRandomBackgroundColor(team.backGroundColorCode),
+													color: getRandomColor(team.colorCode),
+												}}
+											>
+												{getUserName({ fullName: team.teamName, firstName: '', lastName: '' })}
+											</Avatar>
 										)}
 									</ListItemAvatar>
 									<ListItemText primary={team.teamName} />

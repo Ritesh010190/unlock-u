@@ -21,6 +21,12 @@ const Reports = (props: any) => {
 	};
 	const [isReportDataAvailable, setIsReportDataAvailable] = useState<boolean>(true);
 
+	useEffect(() => {
+		return (() => {
+			props.resetLeadingTeam();
+		})
+	}, []);
+
 	return (
 		<>
 			{isReportDataAvailable ? (

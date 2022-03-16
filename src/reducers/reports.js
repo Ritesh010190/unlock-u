@@ -41,7 +41,11 @@ export default function reportsReducer(state = INITIAL_STATE, action) {
 				...state,
 				leadingTeam: action.error,
 			};
-
+		case actionTypes.RESET_LEADING_TEAM:
+			return {
+				...state,
+				leadingTeam: [],
+			};
 		case actionTypes.FETCH_MY_LEADING_TEAM_PENDING:
 			return {
 				...state,
