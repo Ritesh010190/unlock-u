@@ -1,15 +1,18 @@
 import { Box } from '@material-ui/core';
 import React, { useState } from 'react';
 import { checkPermission } from '../../../config/rolePermission';
-import { EditIcon } from '../../../config/svg/CommonSvg';
+import { EditIcon, NotesIcon, TasksIcon } from '../../../config/svg/CommonSvg';
 import { SettingsIcon } from '../../../config/svg/MyGoalSvg';
 import { removeLocalStorageItem } from '../../../services/StorageService';
 import { editOkrs } from '../../Admin/AdminConstant';
 import { OKRButton } from '../../Common/OKRButton';
+import { OKRDrawer } from '../../Common/OKRDrawer';
+import { Cfr } from './Cfr';
 import './style.scss';
 
 export const OkrFieldActions: React.FC<any> = (props) => {
 	const {
+		t,
 		handleListAction,
 		okr,
 		kr,
@@ -67,7 +70,14 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 		}
 		//type === 3 =======> is for standalone
 	};
-
+	const [open, setOpen] = useState<boolean>(false);
+	const handleOpen = (event: any) => {
+		setOpen(true);
+	};
+	const handleDrawerClose = (event: any) => {
+		event.preventDefault();
+		setOpen(false);
+	};
 	return (
 		<>
 			{checkPermission(props.getPermissionResult?.employeePermissions, editOkrs) ? (
@@ -106,6 +116,18 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 							}}
 						/>
 					)}
+					<OKRButton
+						className={`task-btn`}
+						icon={<TasksIcon />}
+						title={t('taskCompletedText', { currentTask: 0, toalTask: 5 })}
+						handleClick={(e: any) => handleOpen(e)}
+					/>
+					<OKRButton
+						className={`note-btn`}
+						icon={<NotesIcon />}
+						title={t('notesNumberText', { toalNotes: 3 })}
+						handleClick={(e: any) => handleOpen(e)}
+					/>
 					{!isOnlyEdit && showEditLoader && id === showEditLoader.id && showEditLoader.status === 'pending' && (
 						<Box className='spinner'>
 							<Box className='bounce1'></Box>
@@ -117,6 +139,20 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 			) : (
 				<></>
 			)}
+			<OKRDrawer
+				open={open}
+				drawerClassName='okr-right-panel ok-cfr-panel'
+				transitionDuration={{ enter: 500, exit: 1000 }}
+				headerTitle={''}
+				drawerHead={false}
+				// loader={loader}
+				children={<Cfr {...props} />}
+				moreButton={false}
+				handleDrawerClose={(event: any) => handleDrawerClose(event)}
+				handleSaveClick={(event: any) => handleDrawerClose(event)}
+				handleCancelClick={(event: any) => handleDrawerClose(event)}
+				hideDefaultButton={true}
+			/>
 		</>
 	);
 };
