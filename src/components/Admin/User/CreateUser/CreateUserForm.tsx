@@ -163,7 +163,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 	};
 
 	const setUserFieldData = (field: string, value: any) => {
-		setUserFormData({ ...userFormData, [field]: value.trim() });
+		setUserFormData({ ...userFormData, [field]: value });
 		setFormError({ ...formError, [field]: '' });
 		setFormEdited(true);
 	};
@@ -287,7 +287,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 								placeholder={t('emailAddressPlaceholder')}
 								error={(formError && formError[userDataFields.emailId]) || ''}
 								// disabled={isEditForm === true}
-								disabled={isEditField === false}
+								disabled={isEditField === false && isEditForm}
 								helperText={
 									formError &&
 									formError[userDataFields.emailId] && (
@@ -309,14 +309,20 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									disableUnderline: true,
 									// endAdornment: <span className='edit-icon-in-label'><EditIcon /></span>,
 									endAdornment: (
-										<span className='edit-icon-in-label' onClick={handleEditField}>
-											{/* {<EditIcon />} */}
-											<OKRButton
-												className='user-edit-icon'
-												// handleClick={(e) => handleMenuClick(e, 'editUser', user)}
-												icon={<EditIcon />}
-												title={t('editUserDetailsText')}
-											/>
+										<span>
+											{isEditForm ? (
+												<span className='edit-icon-in-label' onClick={handleEditField}>
+													{/* {<EditIcon />} */}
+													<OKRButton
+														className='user-edit-icon'
+														// handleClick={(e) => handleMenuClick(e, 'editUser', user)}
+														icon={<EditIcon />}
+														title={t('editUserDetailsText')}
+													/>
+												</span>
+											) : (
+												<></>
+											)}
 										</span>
 									),
 								}}
