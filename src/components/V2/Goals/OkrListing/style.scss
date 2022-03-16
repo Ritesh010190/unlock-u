@@ -1882,6 +1882,16 @@
 			height: 20px;*/
 		}
 	}
+	.tasks-expand{
+		-moz-appearance: textfield-multiline;
+		-webkit-appearance: textarea;
+		resize: both;
+		overflow: auto;
+		min-width: 495px;
+		width: 495px;
+		height: 160px;
+		@include custom-scrollbar;
+	}
 	::-webkit-resizer {
 		position: absolute;
 		top: 0px;

@@ -6,6 +6,7 @@ import { Box, Checkbox, List, ListItem, TextField, Typography } from '@material-
 import { OKRButton } from '../../../../Common/OKRButton';
 import { DeleteIcon } from '../../../../../config/svg/CommonSvg';
 import { CheckedIcon, BorderCheckboxIcon } from '../../../../Admin/svg/formElementIcons';
+import { CancelIcon, TickIcon } from '../../../../../config/svg/Action';
 
 export const Tasks: React.FC<any> = (props) => {
 	const { t } = useTranslation();
@@ -23,6 +24,24 @@ export const Tasks: React.FC<any> = (props) => {
 								checked
 							/>
 							<TextField value={`Add a description to this List, and see it appear above the tasks`} />
+							<Box className='task-edit-actions'>
+								<OKRButton
+									className='task-edit-cancel'
+									icon={<CancelIcon />}
+									handleClick={(e) => {
+										e.preventDefault();
+										e.stopPropagation();
+									}}
+								/>
+								<OKRButton
+									className='task-edit-save'
+									icon={<TickIcon />}
+									handleClick={(e) => {
+										e.preventDefault();
+										e.stopPropagation();
+									}}
+								/>
+							</Box>
 						</Box>
 						<OKRButton className='delete-btn' icon={<DeleteIcon />} />
 					</ListItem>
@@ -50,6 +69,24 @@ export const Tasks: React.FC<any> = (props) => {
 							<TextField
 								value={`Quickly jump to a Space/Folder/List or View by hitting 'k' and typing the first few letters`}
 							/>
+							<Box className='task-edit-actions'>
+								<OKRButton
+									className='task-edit-cancel'
+									icon={<CancelIcon />}
+									handleClick={(e) => {
+										e.preventDefault();
+										e.stopPropagation();
+									}}
+								/>
+								<OKRButton
+									className='task-edit-save'
+									icon={<TickIcon />}
+									handleClick={(e) => {
+										e.preventDefault();
+										e.stopPropagation();
+									}}
+								/>
+							</Box>
 						</Box>
 						<OKRButton className='delete-btn' icon={<DeleteIcon />} />
 					</ListItem>
