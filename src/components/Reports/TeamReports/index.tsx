@@ -215,8 +215,6 @@ const TeamReports = (props: any) => {
 			setReportsData(apiRes.data.entity);
 			if (currentTeamList.length === 1) {
 				setCheckedTeam(currentTeamList);
-			} else {
-				setCheckedTeam([]);
 			}
 
 			let myOrgs = apiRes.data?.entity.teamOrgMemberProgressDetails.map((org: any) => {
