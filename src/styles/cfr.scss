@@ -261,21 +261,26 @@
 }
 
 /**notes list css start here**/
-.notes-list {
+.cfr-list {
 	padding: 0;
 	li {
-		padding: 0.75em 0.625em 0.875em;
+		padding: 0;
 		border-bottom: 1px solid $color2Light1;
-		align-items: flex-start;
-
+		display: block;
+		.cfr-list-inner {
+			@include flex;
+			align-items: flex-start;
+			padding: 0.75em 0.625em 0.875em;
+		}
 		&.highlight {
-			background: #feede3;
+			.cfr-list-inner {
+				background: #feede3 !important;
+			}
 		}
 		p {
 			color: $color3;
 			font-weight: normal;
 		}
-
 		.long-text {
 			@extend p;
 			line-height: $lineHeightH4;
@@ -312,7 +317,7 @@
 				}
 			}
 		}
-		button.notes-menu-btn {
+		button.menu-btn {
 			@include border-radius(50%);
 			width: 30px;
 			height: 30px;
@@ -338,7 +343,7 @@
 			text-decoration: none;
 		}
 		&:hover {
-			button.notes-menu-btn {
+			button.menu-btn {
 				opacity: 1;
 				pointer-events: initial;
 			}
@@ -352,9 +357,30 @@
 		text-overflow: ellipsis;
 		overflow-wrap: break-word;
 	}
+	&.comment-list {
+		li {
+			@include flex;
+			align-items: flex-start;
+			border-bottom: 0;
+			margin-bottom: 20px;
+			.MuiAvatar-root {
+				margin-right: 18px;
+				margin-top: 18px;
+			}
+			.cfr-list-inner {
+				background: #f4f8ff;
+				@include border-radius(6px);
+				padding: 15px 20px;
+				.collapse-content {
+					margin: 12px 0 0 0;
+				}
+			}
+		}
+	}
 }
+//cfr popper menu
 .popper-menu {
-	&.popper-notes-menu {
+	&.popper-cfr-menu {
 		z-index: 9999;
 		max-width: 180px;
 		min-width: 180px;

@@ -34,73 +34,78 @@ export const Notes: React.FC<any> = (props) => {
 					noImgWidth={148}
 				/> */}
 
-				<List className='notes-list'>
+				<List className='cfr-list' disablePadding>
 					<ListItem className='highlight'>
-						<Box className='notes-list-content'>
-							<Box className='collapse-content'>
-								<ReadMore
-									text={
-										<>
-											<a href='#'>@hannah</a>, <a href='#'>@esther</a> Direct repair of aneurysm, pseudoaneurysm, or
-											excision (partial or total) and graft insertion, with or without patch graft; for ruptured
-											aneurysm, abdominal aorta involving iliac vessels (common, hypogastric, external) Direct repair of
-											aneurysm, pseudoaneurysm, or excision (partial or total) and graft insertion, with or without
-											patch graft; for ruptured aneurysm, abdominal aorta involving iliac vessels (common, hypogastric,
-											external) Direct repair of aneurysm, pseudoaneurysm, <strong>or excision</strong> (partial or
-											total) and graft insertion, with or without patch graft; for ruptured aneurysm, abdominal aorta
-											involving iliac vessels (common, hypogastric, external) Direct repair of aneurysm, pseudoaneurysm,
-											or excision (partial or total) and graft insertion, with or without patch graft; for ruptured
-											aneurysm, abdominal aorta involving iliac vessels (common, hypogastric, external)
-										</>
-									}
-								/>
+						<Box className='cfr-list-inner'>
+							<Box className='cfr-list-content'>
+								<Box className='collapse-content'>
+									<ReadMore
+										text={
+											<>
+												<a href='#'>@hannah</a>, <a href='#'>@esther</a> Direct repair of aneurysm, pseudoaneurysm, or
+												excision (partial or total) and graft insertion, with or without patch graft; for ruptured
+												aneurysm, abdominal aorta involving iliac vessels (common, hypogastric, external) Direct repair
+												of aneurysm, pseudoaneurysm, or excision (partial or total) and graft insertion, with or without
+												patch graft; for ruptured aneurysm, abdominal aorta involving iliac vessels (common,
+												hypogastric, external) Direct repair of aneurysm, pseudoaneurysm, <strong>or excision</strong>{' '}
+												(partial or total) and graft insertion, with or without patch graft; for ruptured aneurysm,
+												abdominal aorta involving iliac vessels (common, hypogastric, external) Direct repair of
+												aneurysm, pseudoaneurysm, or excision (partial or total) and graft insertion, with or without
+												patch graft; for ruptured aneurysm, abdominal aorta involving iliac vessels (common,
+												hypogastric, external)
+											</>
+										}
+									/>
+								</Box>
+								<Box className='timestamp'>
+									<Typography variant='body2'>
+										Mar 4, 2022 <span>10:18</span>
+									</Typography>
+									<Typography variant='body2'>{t('editedLabel')}</Typography>
+								</Box>
 							</Box>
-							<Box className='timestamp'>
-								<Typography variant='body2'>
-									Mar 4, 2022 <span>10:18</span>
-								</Typography>
-								<Typography variant='body2'>{t('editedLabel')}</Typography>
-							</Box>
+							<OKRButton
+								className={`menu-btn ${open ? 'active' : ''}`}
+								handleClick={handleClick}
+								icon={<KebabIcon />}
+							/>
 						</Box>
-						<OKRButton
-							className={`notes-menu-btn ${open ? 'active' : ''}`}
-							handleClick={handleClick}
-							icon={<KebabIcon />}
-						/>
 					</ListItem>
 
 					<ListItem>
-						<Box className='notes-list-content'>
-							<Box className='collapse-content'>
-								<ReadMore
-									text={
-										<>
-											<a href='#'>@hannah</a>, <a href='#'>@esther</a> Direct repair of aneurysm, pseudoaneurysm, or
-											excision (partial or total) and graft insertion, with or without patch graft; for ruptured
-											aneurysm, abdominal aorta involving iliac vessels (common, hypogastric, external)
-											<strong>or excision</strong>
-										</>
-									}
-								/>
+						<Box className='cfr-list-inner'>
+							<Box className='cfr-list-content'>
+								<Box className='collapse-content'>
+									<ReadMore
+										text={
+											<>
+												<a href='#'>@hannah</a>, <a href='#'>@esther</a> Direct repair of aneurysm, pseudoaneurysm, or
+												excision (partial or total) and graft insertion, with or without patch graft; for ruptured
+												aneurysm, abdominal aorta involving iliac vessels (common, hypogastric, external)
+												<strong>or excision</strong>
+											</>
+										}
+									/>
+								</Box>
+								<Box className='timestamp'>
+									<Typography variant='body2'>
+										Mar 4, 2022 <span>10:18</span>
+									</Typography>
+								</Box>
 							</Box>
-							<Box className='timestamp'>
-								<Typography variant='body2'>
-									Mar 4, 2022 <span>10:18</span>
-								</Typography>
-							</Box>
+							<OKRButton
+								className={`menu-btn ${open ? 'active' : ''}`}
+								handleClick={handleClick}
+								icon={<KebabIcon />}
+							/>
 						</Box>
-						<OKRButton
-							className={`notes-menu-btn ${open ? 'active' : ''}`}
-							handleClick={handleClick}
-							icon={<KebabIcon />}
-						/>
 					</ListItem>
 				</List>
 				<PopperMenu
 					anchorEl={anchorEl}
 					open={open}
 					handleClose={handleClose}
-					popperClassName={'popper-menu popper-menu-type2 popper-notes-menu'}
+					popperClassName={'popper-menu popper-menu-type2 popper-cfr-menu'}
 					{...props}
 					children={
 						<>
