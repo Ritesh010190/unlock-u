@@ -22,9 +22,9 @@ const Reports = (props: any) => {
 	const [isReportDataAvailable, setIsReportDataAvailable] = useState<boolean>(true);
 
 	useEffect(() => {
-		return (() => {
+		return () => {
 			props.resetLeadingTeam();
-		})
+		};
 	}, []);
 
 	return (
