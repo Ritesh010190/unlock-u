@@ -125,6 +125,7 @@ const TeamEngagementReport: React.FC<any> = (props: any) => {
 
 	const preparePerformanceData = (data: any) => {
 		let responseData = { ...data };
+		delete responseData.teamEngagementProgressOverall.progressDate;
 		let overAllData = [];
 		for (let key in responseData.teamEngagementProgressOverall) {
 			if (responseData.teamEngagementProgressOverall.hasOwnProperty(key)) {
@@ -132,18 +133,18 @@ const TeamEngagementReport: React.FC<any> = (props: any) => {
 					color:
 						key === 'myEngagementProgress'
 							? '#8FC3F6'
-							: key === 'myOrgMemberEngagementProgress'
-							? '#45E7BA'
 							: key === 'myTeamMemberEngagementProgress'
+							? '#45E7BA'
+							: key === 'myOrgMemberEngagementProgress'
 							? '#FA989D'
 							: '',
 					month:
 						key === 'myEngagementProgress'
-							? 'My Engagement Progress'
-							: key === 'myOrgMemberEngagementProgress'
-							? 'My OrgMember Engagement Progress'
+							? 'Average Engagement score of my teams'
 							: key === 'myTeamMemberEngagementProgress'
-							? 'My Team Member Engagement Progress'
+							? 'Engagement score of most engaged team(s)'
+							: key === 'myOrgMemberEngagementProgress'
+							? 'Average Engagement score of users in the org'
 							: '',
 					sales: responseData.teamEngagementProgressOverall[key],
 				});
@@ -151,7 +152,10 @@ const TeamEngagementReport: React.FC<any> = (props: any) => {
 		}
 		let getMax = _(responseData.teamEngagementProgressOverall).values().max();
 		setMaxOverAllProgress(getMax);
-		responseData.teamEngagementProgressOverall = overAllData;
+		let setOrder = [...overAllData];
+		setOrder[1] = overAllData[2];
+		setOrder[2] = overAllData[1];
+		responseData.teamEngagementProgressOverall = setOrder;
 		return responseData;
 	};
 
@@ -294,7 +298,7 @@ const TeamEngagementReport: React.FC<any> = (props: any) => {
 					<HeaderTooltip tooltipText={headTitleTooltip} />
 				</Box>
 				<Box className='reports-head-right'>
-					{leadingTeams && leadingTeams.length > 1 &&
+					{leadingTeams && leadingTeams.length > 1 && (
 						<ReportFilter
 							{...props}
 							isSencondFilters={false}
@@ -309,7 +313,7 @@ const TeamEngagementReport: React.FC<any> = (props: any) => {
 							anchorEl={anchorEl}
 							isFilterChanged={isFilterChanged}
 						/>
-					}
+					)}
 				</Box>
 			</Box>
 			<Box className='reports-card col-full'>

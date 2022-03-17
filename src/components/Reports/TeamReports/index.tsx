@@ -103,7 +103,7 @@ const TeamReports = (props: any) => {
 					isChecked: true,
 				};
 			});
-			if(leadingTeams.length === 1){
+			if (leadingTeams.length === 1) {
 				setCheckedTeam(leadingTeams);
 			} else {
 				setCheckedTeam([]);
@@ -215,8 +215,6 @@ const TeamReports = (props: any) => {
 			setReportsData(apiRes.data.entity);
 			if (currentTeamList.length === 1) {
 				setCheckedTeam(currentTeamList);
-			} else {
-				setCheckedTeam([]);
 			}
 
 			let myOrgs = apiRes.data?.entity.teamOrgMemberProgressDetails.map((org: any) => {
@@ -287,7 +285,7 @@ const TeamReports = (props: any) => {
 					<HeaderTooltip tooltipText={t('teamOkrProgressReportTooltipText')} />
 				</Box>
 				<Box className='reports-head-right'>
-					{leadingTeams && leadingTeams.length > 1 &&
+					{leadingTeams && leadingTeams.length > 1 && (
 						<ReportFilter
 							{...props}
 							toolTipText={t('filterTeamOkrTooltip')}
@@ -302,7 +300,7 @@ const TeamReports = (props: any) => {
 							anchorEl={anchorEl}
 							isFilterChanged={isFilterChanged}
 						/>
-					}
+					)}
 				</Box>
 			</Box>
 			<Box className='reports-card col-full'>

@@ -1,5 +1,16 @@
 import React, { useRef, Fragment, useState, useEffect } from 'react';
-import { Box, ClickAwayListener, Popper, Tooltip, Typography } from '@material-ui/core';
+import {
+	Box,
+	Checkbox,
+	ClickAwayListener,
+	List,
+	ListItem,
+	Popper,
+	TextField,
+	Tooltip,
+	Typography,
+} from '@material-ui/core';
+import { BorderCheckboxIcon, CheckedIcon } from '../Admin/svg/formElementIcons';
 
 export const ListTooltip: React.FC<any> = (props) => {
 	const { objName, description, alignmentMapDescription = false, currentUser } = props;
@@ -100,14 +111,76 @@ export const ListTooltip: React.FC<any> = (props) => {
 							</Tooltip>
 							{description && (
 								<Fragment>
-									<Tooltip title={'Description'} arrow>
+									<Tooltip title={'Tasks'} arrow>
 										<span onClick={handleClick} className='description-arrow description-arrow-tooltip'>
 											arrow
 										</span>
 									</Tooltip>
 									<Popper className='okr-description-popup' open={open} anchorEl={anchorEl} placement='bottom-start'>
 										<ClickAwayListener onClickAway={handleClose}>
-											<Box className='textarea-expand' dangerouslySetInnerHTML={{ __html: description }}></Box>
+											{/* <Box className='textarea-expand' dangerouslySetInnerHTML={{ __html: description }}></Box> */}
+											<List className='task-lists tasks-expand'>
+												<ListItem className='completed-task'>
+													<Box className='task-box'>
+														<Checkbox
+															className='task-checkbox'
+															icon={<BorderCheckboxIcon />}
+															checkedIcon={<CheckedIcon />}
+															aria-label='Task Checkbox'
+															checked
+														/>
+														<TextField value={`Add a description to this List, and see it appear above the tasks`} />
+													</Box>
+												</ListItem>
+												<ListItem className='completed-task'>
+													<Box className='task-box'>
+														<Checkbox
+															className='task-checkbox'
+															icon={<BorderCheckboxIcon />}
+															checkedIcon={<CheckedIcon />}
+															aria-label='Task Checkbox'
+															checked
+														/>
+														<TextField value={`Try Dark Mode`} />
+													</Box>
+												</ListItem>
+												<ListItem>
+													<Box className='task-box'>
+														<Checkbox
+															className='task-checkbox'
+															icon={<BorderCheckboxIcon />}
+															checkedIcon={<CheckedIcon />}
+															aria-label='Task Checkbox'
+														/>
+														<TextField
+															value={`Quickly jump to a Space/Folder/List or View by hitting 'k' and typing the first few letters`}
+														/>
+													</Box>
+												</ListItem>
+												<ListItem>
+													<Box className='task-box'>
+														<Checkbox
+															className='task-checkbox'
+															icon={<BorderCheckboxIcon />}
+															checkedIcon={<CheckedIcon />}
+															aria-label='Task Checkbox'
+														/>
+														<TextField value={`Create a reminder, then look at it in your inbox`} />
+													</Box>
+												</ListItem>
+												<ListItem className='completed-task'>
+													<Box className='task-box'>
+														<Checkbox
+															className='task-checkbox'
+															icon={<BorderCheckboxIcon />}
+															checkedIcon={<CheckedIcon />}
+															aria-label='Task Checkbox'
+															checked
+														/>
+														<TextField value={`Check to see if you have any notifications`} />
+													</Box>
+												</ListItem>
+											</List>
 										</ClickAwayListener>
 									</Popper>
 								</Fragment>
@@ -119,7 +192,7 @@ export const ListTooltip: React.FC<any> = (props) => {
 								<Fragment>
 									{objName}
 									{description && (
-										<Tooltip title={'Description'} arrow>
+										<Tooltip title={'Tasks'} arrow>
 											<span ref={divToolRef} className='des-without-tooltip'></span>
 										</Tooltip>
 									)}
@@ -128,7 +201,69 @@ export const ListTooltip: React.FC<any> = (props) => {
 							{description && (
 								<Popper className='okr-description-popup' open={open} anchorEl={anchorEl} placement='bottom-start'>
 									<ClickAwayListener onClickAway={handleClose}>
-										<Box className='textarea-expand' dangerouslySetInnerHTML={{ __html: description }}></Box>
+										{/* <Box className='textarea-expand' dangerouslySetInnerHTML={{ __html: description }}></Box> */}
+										<List className='task-lists tasks-expand'>
+											<ListItem className='completed-task'>
+												<Box className='task-box'>
+													<Checkbox
+														className='task-checkbox'
+														icon={<BorderCheckboxIcon />}
+														checkedIcon={<CheckedIcon />}
+														aria-label='Task Checkbox'
+														checked
+													/>
+													<TextField value={`Add a description to this List, and see it appear above the tasks`} />
+												</Box>
+											</ListItem>
+											<ListItem className='completed-task'>
+												<Box className='task-box'>
+													<Checkbox
+														className='task-checkbox'
+														icon={<BorderCheckboxIcon />}
+														checkedIcon={<CheckedIcon />}
+														aria-label='Task Checkbox'
+														checked
+													/>
+													<TextField value={`Try Dark Mode`} />
+												</Box>
+											</ListItem>
+											<ListItem>
+												<Box className='task-box'>
+													<Checkbox
+														className='task-checkbox'
+														icon={<BorderCheckboxIcon />}
+														checkedIcon={<CheckedIcon />}
+														aria-label='Task Checkbox'
+													/>
+													<TextField
+														value={`Quickly jump to a Space/Folder/List or View by hitting 'k' and typing the first few letters`}
+													/>
+												</Box>
+											</ListItem>
+											<ListItem>
+												<Box className='task-box'>
+													<Checkbox
+														className='task-checkbox'
+														icon={<BorderCheckboxIcon />}
+														checkedIcon={<CheckedIcon />}
+														aria-label='Task Checkbox'
+													/>
+													<TextField value={`Create a reminder, then look at it in your inbox`} />
+												</Box>
+											</ListItem>
+											<ListItem className='completed-task'>
+												<Box className='task-box'>
+													<Checkbox
+														className='task-checkbox'
+														icon={<BorderCheckboxIcon />}
+														checkedIcon={<CheckedIcon />}
+														aria-label='Task Checkbox'
+														checked
+													/>
+													<TextField value={`Check to see if you have any notifications`} />
+												</Box>
+											</ListItem>
+										</List>
 									</ClickAwayListener>
 								</Popper>
 							)}

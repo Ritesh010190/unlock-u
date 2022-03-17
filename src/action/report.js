@@ -131,7 +131,7 @@ export const resetLeadingTeam = (data) => {
 	return {
 		type: actionTypes.RESET_LEADING_TEAM,
 	};
-}
+};
 
 /** Get Org Report  */
 const fetchOrgReportsPending = () => ({

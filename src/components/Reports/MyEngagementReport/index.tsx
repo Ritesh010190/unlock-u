@@ -102,6 +102,7 @@ const MyEngagementReport: React.FC<any> = (props: any) => {
 
 	const preparePerformanceData = (data: any) => {
 		let responseData = { ...data };
+		delete responseData.myEngagementProgressOverall.progressDate;
 		let overAllData = [];
 		for (let key in responseData.myEngagementProgressOverall) {
 			if (responseData.myEngagementProgressOverall.hasOwnProperty(key)) {
