@@ -63,6 +63,7 @@ function SimpleDialog(props) {
 }
 
 export default function DrawerList(props) {
+	const isGuidedTourShow = process.env.REACT_APP_ISGUIDEDTOURSHOW;
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const [aboutUsOpen, setAboutUsOpen] = useState(false);
 	const { t } = useTranslation();
@@ -121,13 +122,14 @@ export default function DrawerList(props) {
 			});
 		} else {
 			const timeout = setTimeout(() => {
-				inputRefGuidedTourLink.current.focus();
-				setAnchorEl(inputRefGuidedTourLink.current);
-				setCallOut({
-					open: true,
-					timer: getReadTimer(t('guidedTourTooltip')),
-					text: `${t('guidedTourTooltip')}`,
-				});
+				isGuidedTourShow === 'true' && inputRefGuidedTourLink.current.focus();
+				isGuidedTourShow === 'true' && setAnchorEl(inputRefGuidedTourLink.current);
+				isGuidedTourShow === 'true' &&
+					setCallOut({
+						open: true,
+						timer: getReadTimer(t('guidedTourTooltip')),
+						text: `${t('guidedTourTooltip')}`,
+					});
 			}, 500);
 			return () => {
 				clearTimeout(timeout);
@@ -147,21 +149,25 @@ export default function DrawerList(props) {
 				</MenuItem>
 			</MenuList>
 			<MenuList className='drawer-bottom-links'>
-				<MenuItem
-					disabled={
-						props.listOkrSuccess !== 'success' || props.currentRoute !== '/unlock-me' || props.dashboardCurrentTab !== 0
-					}
-					ref={inputRefGuidedTourLink}
-				>
-					<Link
-						onClick={(e) => {
-							props.openGuidedMenu(e);
-						}}
+				{isGuidedTourShow === 'true' && (
+					<MenuItem
+						disabled={
+							props.listOkrSuccess !== 'success' ||
+							props.currentRoute !== '/unlock-me' ||
+							props.dashboardCurrentTab !== 0
+						}
+						ref={inputRefGuidedTourLink}
 					>
-						<JourneyIcon />
-						<Typography>{t('guidedTour')}</Typography>
-					</Link>
-				</MenuItem>
+						<Link
+							onClick={(e) => {
+								props.openGuidedMenu(e);
+							}}
+						>
+							<JourneyIcon />
+							<Typography>{t('guidedTour')}</Typography>
+						</Link>
+					</MenuItem>
+				)}
 				<MenuItem>
 					<Link onClick={(e) => openJiraIssueCollector(e)}>
 						<OpinionIcon />
