@@ -19,6 +19,7 @@ export const CreateUserDrawerForm: React.FC<any> = (props) => {
 		setErrorLogMessage,
 		uploadFileData,
 		setUploadFileData,
+		setLoader,
 	} = props;
 	const { t } = useTranslation();
 	const handleChange = (e: any) => {
@@ -75,6 +76,7 @@ export const CreateUserDrawerForm: React.FC<any> = (props) => {
 						errorLogMessage={errorLogMessage}
 						setErrorLogMessage={setErrorLogMessage}
 						formError={formError}
+						setLoader={setLoader}
 					/>
 				)}
 				{/* {selectedAddNewUserTab === 2 && (
