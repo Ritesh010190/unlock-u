@@ -811,7 +811,7 @@ export const Goals: React.FC<any> = (props) => {
 			setMyGoalList(isFilter === 0 ? myOkrs : filteredArray);
 		}
 	};
-	
+
 	return (
 		<Fragment>
 			{currentUser && (
