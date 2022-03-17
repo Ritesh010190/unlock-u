@@ -29,6 +29,7 @@ const INITIAL_STATE = {
 	dashboardProgressStatus: '',
 	teamsOkrProgressData: [],
 	teamsOkrProgressStatus: '',
+	tasks: [],
 };
 
 export default function okrReducer(state = INITIAL_STATE, action) {
@@ -319,6 +320,27 @@ export default function okrReducer(state = INITIAL_STATE, action) {
 				...state,
 				teamsOkrProgressData: [],
 				teamsOkrProgressStatus: 'error',
+			};
+		}
+		case actionTypes.TASK_PENDING: {
+			return {
+				...state,
+				// dashboardProgressData: [],
+				tasks: 'pending',
+			};
+		}
+		case actionTypes.TASK_SUCCESS: {
+			return {
+				...state,
+				teamsOkrProgressData: action.payload.entity,
+				tasks: 'success',
+			};
+		}
+		case actionTypes.TASK_FAILED: {
+			return {
+				...state,
+				teamsOkrProgressData: [],
+				tasks: 'error',
 			};
 		}
 		default:
