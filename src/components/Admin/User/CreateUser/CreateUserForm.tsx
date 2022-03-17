@@ -25,6 +25,7 @@ import { OKRButton } from '../../../Common/OKRButton';
 import '../../../Admin/styles/users.scss';
 
 export const CreateUserForm: React.FC<any> = (props) => {
+	const isGuidedTourShow = process.env.REACT_APP_ISGUIDEDTOURSHOW;
 	const {
 		getDesignation,
 		searchEmployee,
@@ -184,7 +185,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 	const handleEditField = () => {
 		setIsEditField(true);
 	};
-
+	
 	return (
 		<Fragment>
 			{!isEditForm && licenseDetails && licenseDetails.availableLicense <= Enums.LICENSE_THRESHOLD ? (
@@ -403,7 +404,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									/>
 								)}
 							/>
-							<Box className='field-col2'>
+							{isGuidedTourShow === 'true' && <Box className='field-col2'>
 								<FormLabel>
 									<ReportingToIcon />
 									{t('reportingToLabel')}
@@ -433,9 +434,9 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									error={(formError[userDataFields.reportingTo] && formError[userDataFields.reportingTo]) || ''}
 									helperText={(formError[userDataFields.reportingTo] && formError[userDataFields.reportingTo]) || ''}
 								/>
-							</Box>
+							</Box>}
 						</Box>
-						<Box className={`drawer-input-field drawer-input-field-col2`}>
+						{isGuidedTourShow === 'true' && <Box className={`drawer-input-field drawer-input-field-col2`}>
 							<Box
 								className={`field-col2 ${
 									formError[userDataFields.teamId] && formError[userDataFields.teamId]
@@ -494,9 +495,9 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									}
 								/>
 							</Box>
-						</Box>
+						</Box>}
 					</Box>
-					<Box className='drawer-form-fields-group'>
+					{isGuidedTourShow === 'true' && <Box className='drawer-form-fields-group'>
 						<Box className='field-head'>
 							<Typography variant='h4'>{t('assignRoleLabel')}</Typography>
 						</Box>
@@ -544,20 +545,8 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									}
 								/>
 							</Box>
-							{/* {isEditForm === true ? (
-								<Box className='field-col2 mng-permission-link'>
-									<OKRButton
-										icon={<RolePermissionIcon />}
-										text={t('managePermissionsLabel')}
-										className='btn-link'
-									></OKRButton>
-									<Typography variant='subtitle1'>{t('managePermissionsHelpText')}</Typography>
-								</Box>
-							) : (
-								<></>
-							)} */}
 						</Box>
-					</Box>
+					</Box>}
 					<Box className='note-text'>
 						<Typography variant='subtitle1'>
 							<strong>{t('note')}</strong> {t('emailNotify')}

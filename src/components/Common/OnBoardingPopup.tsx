@@ -27,6 +27,7 @@ import { TourBand } from './TourBand';
 import { removeLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 
 export const OnBoardingPopup: React.FC<any> = (props) => {
+	const isGuidedTourShow = process.env.REACT_APP_ISGUIDEDTOURSHOW;
 	const [openOnboarding, setOpenOnboarding] = useState<boolean>(false);
 	const [selectedSlider, setSelectedSlider] = useState<string>('iKnow');
 	const [okrSlide, setOkrSlide] = useState<number>(0);
@@ -682,13 +683,13 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 					</Slider>
 				</div>
 			</Modal>
-			<TourBand
+			{isGuidedTourShow === 'true' && <TourBand
 				openTourBand={openTourBand}
 				showTourBand={showTourBand}
 				openTourBandText={openTourBandText}
 				handleClose={handleCloseGuideMe}
 				{...props}
-			/>
+			/>}
 		</Fragment>
 	);
 };

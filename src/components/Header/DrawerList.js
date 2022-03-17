@@ -63,6 +63,7 @@ function SimpleDialog(props) {
 }
 
 export default function DrawerList(props) {
+	const isGuidedTourShow = process.env.REACT_APP_ISGUIDEDTOURSHOW;
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const [aboutUsOpen, setAboutUsOpen] = useState(false);
 	const { t } = useTranslation();
@@ -113,7 +114,7 @@ export default function DrawerList(props) {
 	const [callOut, setCallOut] = useState({ open: false, text: '', timer: 0 });
 	const [anchorEl, setAnchorEl] = useState(null);
 	const inputRefGuidedTourLink = useRef();
-
+	
 	useEffect(() => {
 		if (props.listOkrSuccess !== 'success' || props.currentRoute !== '/unlock-me' || props.dashboardCurrentTab !== 0) {
 			setCallOut({
@@ -121,13 +122,13 @@ export default function DrawerList(props) {
 			});
 		} else {
 			const timeout = setTimeout(() => {
-				inputRefGuidedTourLink.current.focus();
-				setAnchorEl(inputRefGuidedTourLink.current);
-				setCallOut({
+				isGuidedTourShow === 'true' && inputRefGuidedTourLink.current.focus();
+				isGuidedTourShow === 'true' && setAnchorEl(inputRefGuidedTourLink.current);
+				isGuidedTourShow === 'true' && setCallOut({
 					open: true,
 					timer: getReadTimer(t('guidedTourTooltip')),
 					text: `${t('guidedTourTooltip')}`,
-				});
+				})
 			}, 500);
 			return () => {
 				clearTimeout(timeout);
@@ -147,7 +148,7 @@ export default function DrawerList(props) {
 				</MenuItem>
 			</MenuList>
 			<MenuList className='drawer-bottom-links'>
-				<MenuItem
+			{isGuidedTourShow === 'true' && <MenuItem
 					disabled={
 						props.listOkrSuccess !== 'success' || props.currentRoute !== '/unlock-me' || props.dashboardCurrentTab !== 0
 					}
@@ -161,7 +162,7 @@ export default function DrawerList(props) {
 						<JourneyIcon />
 						<Typography>{t('guidedTour')}</Typography>
 					</Link>
-				</MenuItem>
+				</MenuItem>}
 				<MenuItem>
 					<Link onClick={(e) => openJiraIssueCollector(e)}>
 						<OpinionIcon />
