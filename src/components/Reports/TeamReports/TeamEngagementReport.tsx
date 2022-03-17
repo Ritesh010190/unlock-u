@@ -125,6 +125,7 @@ const TeamEngagementReport: React.FC<any> = (props: any) => {
 
 	const preparePerformanceData = (data: any) => {
 		let responseData = { ...data };
+		delete responseData.teamEngagementProgressOverall.progressDate;
 		let overAllData = [];
 		for (let key in responseData.teamEngagementProgressOverall) {
 			if (responseData.teamEngagementProgressOverall.hasOwnProperty(key)) {
@@ -132,18 +133,18 @@ const TeamEngagementReport: React.FC<any> = (props: any) => {
 					color:
 						key === 'myEngagementProgress'
 							? '#8FC3F6'
-							: key === 'myOrgMemberEngagementProgress'
-							? '#45E7BA'
 							: key === 'myTeamMemberEngagementProgress'
+							? '#45E7BA'
+							: key === 'myOrgMemberEngagementProgress'
 							? '#FA989D'
 							: '',
 					month:
 						key === 'myEngagementProgress'
-							? 'My Engagement Progress'
-							: key === 'myOrgMemberEngagementProgress'
-							? 'My OrgMember Engagement Progress'
+							? 'Average Engagement score of my teams'
 							: key === 'myTeamMemberEngagementProgress'
-							? 'My Team Member Engagement Progress'
+							? 'Engagement score of most engaged team(s)'
+							: key === 'myOrgMemberEngagementProgress'
+							? 'Average Engagement score of users in the org'
 							: '',
 					sales: responseData.teamEngagementProgressOverall[key],
 				});
@@ -151,7 +152,10 @@ const TeamEngagementReport: React.FC<any> = (props: any) => {
 		}
 		let getMax = _(responseData.teamEngagementProgressOverall).values().max();
 		setMaxOverAllProgress(getMax);
-		responseData.teamEngagementProgressOverall = overAllData;
+		let setOrder = [...overAllData];
+		setOrder[1] = overAllData[2];
+		setOrder[2] = overAllData[1];
+		responseData.teamEngagementProgressOverall = setOrder;
 		return responseData;
 	};
 
@@ -189,7 +193,7 @@ const TeamEngagementReport: React.FC<any> = (props: any) => {
 		}
 		setResetClicked(false);
 		const apiRes = await getTeamEngagementOverallProgress(data);
-		if (apiRes && apiRes.data.status === 200) {
+		if (apiRes && (apiRes.data.status === 200 || apiRes.data.status === 204)) {
 			let res = apiRes.data?.entity;
 			setEngagementData(preparePerformanceData(apiRes.data.entity));
 			let allRecords = [

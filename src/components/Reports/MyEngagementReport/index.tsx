@@ -102,6 +102,7 @@ const MyEngagementReport: React.FC<any> = (props: any) => {
 
 	const preparePerformanceData = (data: any) => {
 		let responseData = { ...data };
+		delete responseData.myEngagementProgressOverall.progressDate;
 		let overAllData = [];
 		for (let key in responseData.myEngagementProgressOverall) {
 			if (responseData.myEngagementProgressOverall.hasOwnProperty(key)) {
@@ -162,7 +163,7 @@ const MyEngagementReport: React.FC<any> = (props: any) => {
 		}
 		setResetClicked(false);
 		const apiRes = await getEngagementOverallProgress(data);
-		if (apiRes && apiRes.data.status === 200) {
+		if (apiRes && (apiRes.data.status === 200 || apiRes.data.status === 204)) {
 			let res = apiRes.data?.entity;
 			setEngagementData(preparePerformanceData(apiRes.data.entity));
 			let allRecords = [

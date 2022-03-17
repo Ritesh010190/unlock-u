@@ -109,6 +109,12 @@ export const CreateUserForm: React.FC<any> = (props) => {
 		}
 	}, [listOrgResult]);
 
+	useEffect(() => {
+		if (!listOrgResult.isSuccess) {
+			fetchOrganizationsList();
+		}
+	}, []);
+
 	/**
 	 * Designation on change funtion to initiate throttle call
 	 * @param e event
