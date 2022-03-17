@@ -340,8 +340,8 @@ export default function TenureNavigation(props) {
 		setLocalStorageItem('cycleEndDate', quarterData.endDate);
 		setLocalStorageItem('cycleStartDate', quarterData.startDate);
 
-		history.push(HOME);
-		props.updateRoute(HOME);
+		history.push(props.location.pathname);
+		props.updateRoute(props.location.pathname);
 		props.handleToggle(2);
 	};
 
