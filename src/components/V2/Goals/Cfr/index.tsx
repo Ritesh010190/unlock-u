@@ -66,28 +66,52 @@ export const Cfr: React.FC<any> = (props) => {
 					<CfrTabs {...props} handleTabChange={handleTabChange} tabSelected={tabSelected} />
 					{tabSelected === 0 ? (
 						<>
-							<AddText {...props} showAvatar={true} placeholderText={t('conversationPlaceholdarText')} />
+							<AddText
+								{...props}
+								tabSelected={tabSelected}
+								showEditor={true}
+								showAvatar={true}
+								placeholderText={t('conversationPlaceholdarText')}
+							/>
 							<Box className='count-head'>
 								<Typography variant='body2'>0 {t('commentsLabel')}</Typography>
 							</Box>
 						</>
 					) : tabSelected === 1 ? (
 						<>
-							<AddText {...props} showAvatar={true} placeholderText={t('requestPlaceholdarText')} />
+							<AddText
+								{...props}
+								tabSelected={tabSelected}
+								showEditor={true}
+								showAvatar={true}
+								placeholderText={t('requestPlaceholdarText')}
+							/>
 							<Box className='count-head'>
 								<Typography variant='body2'>0 {t('requestsLabel')}</Typography>
 							</Box>
 						</>
 					) : tabSelected === 2 ? (
 						<>
-							<AddText {...props} showAvatar={false} placeholderText={t('addTaskPlaceholdarText')} />
+							<AddText
+								{...props}
+								tabSelected={tabSelected}
+								showEditor={false}
+								showAvatar={false}
+								placeholderText={t('addTaskPlaceholdarText')}
+							/>
 							<Box className='count-head'>
 								<Typography variant='body2'>{t('taskCompletedText', { currentTask: 0, toalTask: 5 })}</Typography>
 							</Box>
 						</>
 					) : tabSelected === 3 ? (
 						<>
-							<AddText {...props} showAvatar={false} placeholderText={t('notesPlaceholdarText')} />
+							<AddText
+								{...props}
+								tabSelected={tabSelected}
+								showEditor={true}
+								showAvatar={false}
+								placeholderText={t('notesPlaceholdarText')}
+							/>
 							<Box className='count-head'>
 								<Typography variant='body2'>0 {t('notesLabel')}</Typography>
 							</Box>

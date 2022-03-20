@@ -13,7 +13,7 @@ import {
 import { SampleBase } from './sample-base';
 import Tribute from 'tributejs';
 
-export class TributeJs extends SampleBase {
+export class RichTextWithTagging extends SampleBase {
 	onCreate() {
 		var tribute = new Tribute({
 			values: (text, cb) => {

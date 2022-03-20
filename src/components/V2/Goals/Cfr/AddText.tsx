@@ -4,31 +4,41 @@ import { useTranslation } from 'react-i18next';
 import { AddIconSvg } from '../../../Admin/svg/CommonSvgIcon';
 import { OKRButton } from '../../../Common/OKRButton';
 import { CancelIcon, TickIcon } from '../../../../config/svg/Action';
+import { RichTextWithTagging } from '../../../Common/cfr/RichTextWithTagging';
+import { useState, useEffect } from 'react';
 
 export const AddText: React.FC<any> = (props) => {
-	const { showAvatar, placeholderText } = props;
+	const { showAvatar, placeholderText, tabSelected, showEditor } = props;
 	const { t } = useTranslation();
-
+	const [isEditorVisible, setIsEditorVisible] = useState<any>(false);
+	useEffect(() => {
+		setIsEditorVisible(false);
+	}, [tabSelected]);
 	return (
 		<Box className='comment-edit'>
-			{showAvatar && <Avatar alt='User Avtar'>SG</Avatar>}
-			<TextField
-				id='comment-text-field'
-				value={''}
-				autoFocus
-				fullWidth
-				placeholder={placeholderText}
-				InputProps={{
-					startAdornment: (
-						<InputAdornment position='start'>
-							<AddIconSvg />
-						</InputAdornment>
-					),
-				}}
-				onChange={(e) => {
-					//handleChange(e);
-				}}
-			/>
+			{(!isEditorVisible || !showEditor) && (
+				<Box>
+					{showAvatar && <Avatar alt='User Avtar'>SG</Avatar>}
+					<TextField
+						id='comment-text-field'
+						value={''}
+						autoFocus
+						fullWidth
+						placeholder={placeholderText}
+						InputProps={{
+							startAdornment: (
+								<InputAdornment position='start'>
+									<AddIconSvg />
+								</InputAdornment>
+							),
+						}}
+						onClick={(e) => {
+							setIsEditorVisible(true);
+						}}
+					/>
+				</Box>
+			)}
+			{isEditorVisible && showEditor && <RichTextWithTagging {...props} />}
 			<Box className='add-cfr-actions'>
 				<OKRButton
 					className='add-cfr-cancel'
