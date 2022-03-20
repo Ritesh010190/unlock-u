@@ -37,6 +37,10 @@ export default class ProgressChart extends SampleBase {
 								enable: true,
 								showAtMousePosition: true,
 								enableAnimation: false,
+								fill: '#292929',
+								textStyle: { fontFamily: 'Lato' },
+								format: '{value}%',
+								border: { width: 1, color: 'rgba(255, 255, 255, 0.3)' },
 							}}
 							background='transparent'
 						>
@@ -78,7 +82,7 @@ export default class ProgressChart extends SampleBase {
 											color={this.props.progressColor}
 											pointerWidth={18}
 											type='RangeBar'
-											roundedCornerRadius={10}
+											roundedCornerRadius={this.props.progress !== 100 ? 10 : 0}
 										/>
 									</PointersDirective>
 								</AxisDirective>

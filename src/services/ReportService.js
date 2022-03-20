@@ -11,6 +11,11 @@ import {
 	GET_LEADING_TEAMS,
 	ORG_REPORTS,
 	MY_PROGRESS_REPORTS,
+	OVERALL_PERFORMANCE,
+	MY_TEAM_PROGRESS_REPORTS,
+	OVERALL_TEAM_PERFORMANCE,
+	LEADING_TEAM,
+	GET_MY_LEADING_TEAMS,
 } from '../config/api-url';
 
 export const getAvgOkrReportApi = (data) => getRequest(`${AVG_OKR_REPORT}?${data}`, data);
@@ -23,7 +28,13 @@ export const getTeamsPerformanceApi = (data) => getRequest(`${GET_TEAMS_PERFORMA
 
 export const getTeamsProgressApi = (data) => getRequest(`${GET_TEAMS_PROGRESS}?${data}`, data);
 export const getLeadingTeamsApi = (data) => getRequest(`${GET_LEADING_TEAMS}?${data}`, data);
+export const getMyLeadingTeamsApi = (data) => getRequest(`${GET_MY_LEADING_TEAMS}?${data}`, data);
 
 /** New APIS */
 export const getOrgReportsApi = (data) => getRequest(`${ORG_REPORTS}?${data}`, data);
 export const getMyOkrProgressReportsApi = (data) => postRequest(`${MY_PROGRESS_REPORTS}`, data);
+
+export const getEngagementOverallPerformance = (data) => postRequest(`${OVERALL_PERFORMANCE}`, data);
+export const getTeamOkrProgressReportsApi = (data) => postRequest(`${MY_TEAM_PROGRESS_REPORTS}`, data);
+export const getTeamEngagementOverallProgressApi = (data) => postRequest(`${OVERALL_TEAM_PERFORMANCE}`, data);
+export const getLeadingTeamsReportsApi = (data) => getRequest(`${LEADING_TEAM}?${data}`, data);

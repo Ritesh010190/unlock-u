@@ -74,9 +74,10 @@
 	&.radial-legend-team {
 		ul {
 			li {
-				width: 123px;
+				margin-right: 5px;
 				&:last-child {
-					width: auto;
+					width: 123px;
+					margin-right: 0;
 				}
 			}
 		}
@@ -88,6 +89,12 @@
 		@include flex;
 		.MuiListItem-root {
 			width: auto;
+
+			padding-right: 6px;
+
+			&:last-child {
+				margin-right: 0;
+			}
 			.legend-cirlce {
 				width: 8px;
 				height: 8px;
@@ -98,5 +105,11 @@
 				font-size: $fontSize4;
 			}
 		}
+	}
+}
+
+.column-chart {
+	.chart-legend-default {
+		margin-top: 40px;
 	}
 }

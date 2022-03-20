@@ -33,8 +33,8 @@ export class Line extends SampleBase {
 								primaryXAxis={{
 									title: 'WEEKS',
 									valueType: 'DateTime',
-									labelFormat: 'y',
-									initRenderCalled: true,
+									labelFormat: 'MMM-dd',
+									initRenderCalled: false,
 									majorGridLines: { width: 0 },
 									intervalType: 'Weeks',
 									edgeLabelPlacement: 'Shift',
@@ -57,7 +57,14 @@ export class Line extends SampleBase {
 									title: 'PROGRESS',
 									labelFormat: '{value}%',
 									lineStyle: { width: 0 },
-									maximum: 50,
+									maximum:
+										this.props.maxValueRecord && this.props.maxValueRecord.progress > -1
+											? this.props.maxValueRecord.progress < 90 && this.props.maxValueRecord.progress > 10
+												? this.props.maxValueRecord.progress + 10
+												: this.props.maxValueRecord.progress > 90
+												? this.props.maxValueRecord.progress
+												: 50
+											: 100,
 									interval: 10,
 									majorTickLines: { width: 0 },
 									minorTickLines: { width: 0 },
@@ -86,6 +93,8 @@ export class Line extends SampleBase {
 									type: ['Pointer', 'Range', 'Annotation'],
 									enable: true,
 									enableAnimation: false,
+									fill: '#292929',
+									textStyle: { fontFamily: 'Lato' },
 									annotationSettings: { template: '<div style="color:#FA989D">CircularGauge</div>', fill: 'black' },
 									// fill: 'red',
 									// template: '<div style="color:#fff; background: rgb(250, 152, 157);">CircularGauge</div>',
@@ -190,30 +199,24 @@ export class Line extends SampleBase {
 								</SeriesCollectionDirective>
 							</ChartComponent>
 						</Box>
-						<Box className='chart-legend-default'>
-							<List component='ul' disablePadding>
-								<ListItem>
-									<Typography className='legend-cirlce' style={{ background: this.props.color1 }}></Typography>
-									<Typography variant='body2'>
-										{!this.props.teamOkrProgress ? this.props.t('meLabel') : this.props.t('myTeamsLabel')}
-									</Typography>
-								</ListItem>
-								<ListItem>
-									<Typography className='legend-cirlce' style={{ background: this.props.color2 }}></Typography>
-									<Typography variant='body2'>
-										{!this.props.teamOkrProgress
-											? this.props.t('myTeamsMemberLabel')
-											: this.props.t('mostProgressedTeamLabel')}
-									</Typography>
-								</ListItem>
-								<ListItem>
-									<Typography className='legend-cirlce' style={{ background: this.props.color3 }}></Typography>
-									<Typography variant='body2'>
-										{!this.props.teamOkrProgress ? this.props.t('orgMembersLabel') : this.props.t('orgLabel')}
-									</Typography>
-								</ListItem>
-							</List>
-						</Box>
+						{this.props.showLegend && (
+							<Box className='chart-legend-default'>
+								<List component='ul' disablePadding>
+									<ListItem>
+										<Typography className='legend-cirlce' style={{ background: this.props.color1 }}></Typography>
+										<Typography variant='body2'>{this.props.labels[0]}</Typography>
+									</ListItem>
+									<ListItem>
+										<Typography className='legend-cirlce' style={{ background: this.props.color2 }}></Typography>
+										<Typography variant='body2'>{this.props.labels[1]}</Typography>
+									</ListItem>
+									<ListItem>
+										<Typography className='legend-cirlce' style={{ background: this.props.color3 }}></Typography>
+										<Typography variant='body2'>{this.props.labels[2]}</Typography>
+									</ListItem>
+								</List>
+							</Box>
+						)}
 					</Box>
 				) : (
 					<Box className='org-loading'>

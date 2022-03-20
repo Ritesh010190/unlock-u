@@ -160,6 +160,28 @@
 			padding: 0 0 0 0;
 			&.okr-col1 {
 				width: 54%;
+				@include flex;
+				justify-content: space-between;
+				.okr-col1-left {
+					width: 90%;
+				}
+				.okr-col1-right {
+					width: 10%;
+					.conversation-btn {
+						padding: 0;
+						svg {
+							path {
+								fill: $color1;
+							}
+						}
+						.MuiTouchRipple-root {
+							display: none;
+						}
+						&:hover {
+							background-color: transparent;
+						}
+					}
+				}
 			}
 			&.okr-col2 {
 				width: 19%;
@@ -1859,6 +1881,16 @@
 			background-color: $backgroundColor1;
 			height: 20px;*/
 		}
+	}
+	.tasks-expand{
+		-moz-appearance: textfield-multiline;
+		-webkit-appearance: textarea;
+		resize: both;
+		overflow: auto;
+		min-width: 495px;
+		width: 495px;
+		height: 160px;
+		@include custom-scrollbar;
 	}
 	::-webkit-resizer {
 		position: absolute;

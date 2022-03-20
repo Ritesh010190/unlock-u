@@ -13,6 +13,7 @@ import {
 	OkrTeamManagement,
 	TeamManagement,
 	OkrReports,
+	OkrTask,
 } from './url';
 
 export const NOTIFICATION = `${NOTIFICATION_BASE_URL}/Notifications`;
@@ -60,6 +61,7 @@ export const UPDATE_PROFILE = `${UserManagement}/User/UpdateContactDetail`;
 export const UPDATE_PROFILE_PIC = `${UserManagement}/User/UpdateProfileImage`;
 export const DELETE_PROFILE_PIC = `${UserManagement}/User/DeleteImage`;
 export const UPDATE_PROFILE_PASSWORD = `${UserManagement}/User/ChangePassword`;
+export const VALIDATE_BULK_USER = `${OkrUserManagement}/users/bulkValidate`;
 
 export const LICENSE_DETAILS = `${OkrUserManagement}/users/licence`;
 export const LIST_ORG = `${TeamManagement}/organization`;
@@ -135,6 +137,7 @@ export const LEAST_RISK_KR_REPORT = `${OkrManagement}/Report/MostLeastOkrKeyResu
 export const GET_TEAMS_PERFORMANCE = `${OkrManagement}/Report/TeamPerformance`;
 export const GET_TEAMS_PROGRESS = `${OkrManagement}/Report/TeamPerformance`;
 export const GET_LEADING_TEAMS = `${TeamManagement}/teams/LeadingTeam`;
+export const GET_MY_LEADING_TEAMS = `${OkrReports}/MyOkrProgressReport/LeadingTeam`;
 
 /** Global Search */
 export const GLOBAL_SEARCH = `${UserManagement}/User/Search`;
@@ -218,3 +221,12 @@ export const GET_USER_TEAMS = `${TeamManagement}/teams/teamdetails`;
 
 export const ORG_REPORTS = `${OkrReports}/OrganizationReport`;
 export const MY_PROGRESS_REPORTS = `${OkrReports}/MyOkrProgressReport`;
+export const OVERALL_PERFORMANCE = `${OkrReports}/EngagementReport/MyEngagementReport`;
+export const MY_TEAM_PROGRESS_REPORTS = `${OkrReports}/TeamOkrProgressReport`;
+export const OVERALL_TEAM_PERFORMANCE = `${OkrReports}/EngagementReport/TeamEngagementReport`;
+export const LEADING_TEAM = `${OkrReports}/MyOkrProgressReport/LeadingTeam`;
+
+//CFR
+export const OBJECTIVE_TASK = `${OkrTask}/task`;
+export const DELETE_TASK = `${OkrTask}/task`;
+export const UPDATE_TASK = `${OkrTask}/task`;
