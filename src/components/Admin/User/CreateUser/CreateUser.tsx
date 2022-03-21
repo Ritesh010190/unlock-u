@@ -59,6 +59,7 @@ export const CreateUser: React.FC<any> = (props) => {
 				createUser(event);
 			} else if (selectedAddNewUserTab === 1) {
 				uploadBulkUser(event);
+				setValidationInProgress(true);
 			}
 		} else if (type === 'cancel' || type === 'close') {
 			if (formEdited) {
