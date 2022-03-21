@@ -6,17 +6,18 @@ import { OKRButton } from '../../../Common/OKRButton';
 import { CancelIcon, TickIcon } from '../../../../config/svg/Action';
 
 export const AddText: React.FC<any> = (props) => {
-	const { showAvatar, placeholderText } = props;
+	const { showAvatar, placeholderText, handleSave, handleCancel, setTaskText, taskText } = props;
 	const { t } = useTranslation();
 
 	return (
 		<Box className='comment-edit'>
 			{showAvatar && <Avatar alt='User Avtar'>SG</Avatar>}
 			<TextField
-				id='comment-text-field'
-				value={''}
+				id='addTaskTextField'
+				value={taskText}
 				autoFocus
 				fullWidth
+				onChange={(e) => setTaskText(e.target.value)}
 				placeholder={placeholderText}
 				InputProps={{
 					startAdornment: (
@@ -24,9 +25,6 @@ export const AddText: React.FC<any> = (props) => {
 							<AddIconSvg />
 						</InputAdornment>
 					),
-				}}
-				onChange={(e) => {
-					//handleChange(e);
 				}}
 			/>
 			<Box className='add-cfr-actions'>
@@ -36,15 +34,13 @@ export const AddText: React.FC<any> = (props) => {
 					handleClick={(e) => {
 						e.preventDefault();
 						e.stopPropagation();
+						handleCancel();
 					}}
 				/>
 				<OKRButton
 					className='add-cfr-save'
 					icon={<TickIcon />}
-					handleClick={(e) => {
-						e.preventDefault();
-						e.stopPropagation();
-					}}
+					handleClick={handleSave}
 				/>
 			</Box>
 		</Box>

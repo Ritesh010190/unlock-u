@@ -8,6 +8,7 @@ import { CancelIcon, TickIcon } from '../../../../../config/svg/Action';
 
 export const Tasks: React.FC<any> = (props) => {
 	const { t } = useTranslation();
+
 	return (
 		<>
 			{/* <AddText {...props} showAvatar={false} placeholderText={t('addTaskPlaceholdarText')} />
