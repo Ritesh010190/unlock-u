@@ -31,6 +31,7 @@ export const MultiSelect: React.FC<any> = (props) => {
 		id,
 		disabled,
 	} = props;
+
 	const formatOptionLabel = (props: any, context: any) => {
 		const {
 			value,
@@ -164,6 +165,7 @@ export const MultiSelect: React.FC<any> = (props) => {
 				);
 		}
 	};
+
 	const handleSearchThrottled = (value: any) => {
 		delayedQuery(value);
 	};
@@ -202,10 +204,12 @@ export const MultiSelect: React.FC<any> = (props) => {
 				backgroundColor: `${getRandomBackgroundColor(data.backGroundColorCode)} !important`,
 			};
 		},
+
 		multiValueLabel: (styles: any, { data }: any) => ({
 			...styles,
 			color: getRandomColor(data.colorCode),
 		}),
+
 		multiValueRemove: (styles: any, { data }: any) => ({
 			...styles,
 			color: getRandomColor(data.colorCode),
@@ -214,6 +218,7 @@ export const MultiSelect: React.FC<any> = (props) => {
 			},
 		}),
 	};
+
 	return (
 		<Box className={`width-100 `}>
 			<Select
