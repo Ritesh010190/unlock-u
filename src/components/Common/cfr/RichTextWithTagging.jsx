@@ -1,6 +1,7 @@
 import { render } from 'react-dom';
 import './tribute.css';
 import * as React from 'react';
+import { Box } from '@material-ui/core';
 import {
 	RichTextEditorComponent,
 	HtmlEditor,
@@ -59,23 +60,21 @@ export class RichTextWithTagging extends SampleBase {
 
 	render() {
 		return (
-			<div className='control-pane'>
-				<div className='control-section' id='rteImage'>
-					<div className='content-wrapper'>
-						<RichTextEditorComponent
-							id='defaultRTE'
-							ref={(richtexteditor) => {
-								this.rteObj = richtexteditor;
-							}}
-							placeholder='Type @ to get the employee list with their email IDs.'
-							created={this.onCreate.bind(this)}
-							actionBegin={this.actionBeginEvent.bind(this)}
-						>
-							<Inject services={[HtmlEditor, Toolbar, Image, Link, QuickToolbar]} />
-						</RichTextEditorComponent>
-					</div>
-				</div>
-			</div>
+			<Box className='cfr-editior-pane'>
+				<Box className='cfr-control-section' id='rteImage'>
+					<RichTextEditorComponent
+						id='defaultRTE'
+						ref={(richtexteditor) => {
+							this.rteObj = richtexteditor;
+						}}
+						placeholder='Type @ to get the employee list with their email IDs.'
+						created={this.onCreate.bind(this)}
+						actionBegin={this.actionBeginEvent.bind(this)}
+					>
+						<Inject services={[HtmlEditor, Toolbar, Image, Link, QuickToolbar]} />
+					</RichTextEditorComponent>
+				</Box>
+			</Box>
 		);
 	}
 }

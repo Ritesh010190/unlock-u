@@ -15,12 +15,12 @@ export const AddText: React.FC<any> = (props) => {
 		setIsEditorVisible(false);
 	}, [tabSelected]);
 	return (
-		<Box className='comment-edit'>
+		<Box className={`add-cfr-text ${isEditorVisible ? 'editor-visible' : ''}`}>
 			{(!isEditorVisible || !showEditor) && (
-				<Box>
+				<>
 					{showAvatar && <Avatar alt='User Avtar'>SG</Avatar>}
 					<TextField
-						id='comment-text-field'
+						id='cfr-add-field'
 						value={''}
 						autoFocus
 						fullWidth
@@ -36,7 +36,7 @@ export const AddText: React.FC<any> = (props) => {
 							setIsEditorVisible(true);
 						}}
 					/>
-				</Box>
+				</>
 			)}
 			{isEditorVisible && showEditor && <RichTextWithTagging {...props} />}
 			<Box className='add-cfr-actions'>
