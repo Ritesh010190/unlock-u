@@ -67,30 +67,30 @@
 			height: 30px;
 			margin-right: 1.28em;
 		}
-		.add-cfr-actions{
+		.add-cfr-actions {
 			position: absolute;
 			right: 0;
 			top: 100%;
-			button{
+			button {
 				padding: 0.2em;
 				min-width: auto;
 				border-radius: 0px 0px 4px 4px;
 				vertical-align: top;
-				svg{
+				svg {
 					width: 0.875em;
 					height: 0.875em;
-					path{
+					path {
 						fill: $backgroundColor1;
 					}
 				}
-				&.add-cfr-cancel{
+				&.add-cfr-cancel {
 					color: $color1;
-					svg{
-						path{
+					svg {
+						path {
 							fill: $color1;
 						}
 					}
-					&:hover{
+					&:hover {
 						background-color: transparent;
 					}
 				}
@@ -216,7 +216,7 @@
 			align-items: center;
 			@include transition;
 			margin-bottom: 0.125em;
-			.task-checkbox{
+			.task-checkbox {
 				position: absolute;
 				left: 0;
 			}
@@ -254,34 +254,34 @@
 					height: 14px;
 				}
 			}
-			.task-edit-actions{
+			.task-edit-actions {
 				@include flex;
 				position: absolute;
 				right: 0.5em;
-				button{
+				button {
 					width: 24px;
 					height: 24px;
 					padding: 0.2em;
 					svg {
 						width: 14px;
 						height: 14px;
-						path{
+						path {
 							fill: $color1;
 						}
 					}
-					&.task-edit-save{
+					&.task-edit-save {
 						svg {
 							width: 16px;
 							height: 16px;
 						}
 					}
-					&:hover{
+					&:hover {
 						background-color: transparent;
 					}
 				}
 			}
-			&:hover{
-				.MuiInputBase-root{
+			&:hover {
+				.MuiInputBase-root {
 					border: 1.4px solid $color2Light1;
 				}
 			}
@@ -345,6 +345,7 @@
 			@extend p;
 			line-height: $lineHeightH4;
 			font-size: $textSize3;
+			font-family: $fontFamily;
 			//margin-bottom: 0.5em;
 			a {
 				color: $color1;
@@ -422,17 +423,47 @@
 			@include flex;
 			align-items: flex-start;
 			border-bottom: 0;
-			margin-bottom: 20px;
+			margin-bottom: 25px;
 			.MuiAvatar-root {
 				margin-right: 18px;
-				margin-top: 18px;
+				margin-top: 20px;
+				width: 30px;
+				height: 30px;
+				line-height: 27px;
+			}
+			.author-name {
+				margin-bottom: 2px;
 			}
 			.cfr-list-inner {
 				background: #f4f8ff;
 				@include border-radius(6px);
-				padding: 15px 20px;
+				padding: 15px 10px 20px 20px;
 				.collapse-content {
-					margin: 12px 0 0 0;
+					margin: 18px 0 0 0;
+				}
+			}
+			button.menu-btn {
+				margin-top: -2px;
+			}
+			.like-btn {
+				margin-top: 10px;
+				border: 1.4px solid rgba(161, 171, 185, 0.5);
+				background: $backgroundColor1;
+				height: auto;
+				min-height: 26px;
+				border-radius: 100px;
+				padding: 0px 10px;
+				line-height: 26px;
+				color: $color1;
+				font-size: 14px;
+				font-weight: bold;
+				svg {
+					width: 16px;
+					height: 16px;
+					margin-right: 5px;
+					path {
+						fill: $color1;
+					}
 				}
 			}
 		}

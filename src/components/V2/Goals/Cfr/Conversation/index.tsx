@@ -2,21 +2,131 @@ import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 import { NoRecord } from '../NoRecord';
 import ConversationImg from '../../../../../images/no-found-conversation.svg';
-import { Box } from '@material-ui/core';
+import { Avatar, Box, List, ListItem, ListItemAvatar, ListItemText, Typography } from '@material-ui/core';
+import { KebabIcon, LikeIcon } from '../../../../../config/svg/CommonSvg';
+import { OKRButton } from '../../../../Common/OKRButton';
+import { ReadMore } from '../ReadMore';
+import { DeleteIcon, EditIcon } from '../../../../Admin/svg/CommonSvgIcon';
+import { PopperMenu } from '../../../../Admin/CommonComponent/PopperMenu';
 
 export const Conversation: React.FC<any> = (props) => {
+	const [anchorEl, setAnchorEl] = React.useState(null);
+	const [open, setOpen] = React.useState<boolean>(false);
 	const { t } = useTranslation();
+	const handleClick = (event: any) => {
+		setAnchorEl(anchorEl ? null : event.currentTarget);
+		setOpen(true);
+	};
+	const handleClose = () => {
+		setAnchorEl(null);
+		setOpen(false);
+	};
 
 	return (
 		<>
-			<Box className='tab-panel-inner no-record-available'>
+			<Box className='tab-panel-inner '>
 				{/*added class when no record 'no-record-available'*/}
-				<NoRecord
+				{/* <NoRecord
 					{...props}
 					noRecordHead={t('noConversationHead')}
 					noRecordMsg={t('noConversationMsg')}
 					noRecordImg={ConversationImg}
-				/>
+				/> */}
+				<List className='cfr-list comment-list' disablePadding>
+					<ListItem className='highlight'>
+						<Avatar key={`user-avtar`} src={''}>
+							SG
+						</Avatar>
+						<Box className='comment-section'>
+							<Box className='cfr-list-inner'>
+								<Box className='cfr-list-content'>
+									<Typography className='author-name'>Natalie Smith</Typography>
+									<Box className='timestamp'>
+										<Typography variant='body2'>Just Now</Typography>
+										{/* <Typography variant='body2'>{t('editedLabel')}</Typography> */}
+									</Box>
+									<Box className='collapse-content'>
+										<ReadMore
+											text={
+												<>
+													<a href='#'>@Darlene</a> uses this analogy to express how the Key Results of senior colleagues
+													become the Objectives of those under them. Obj are defined as what you want to achieve; these
+													outcomes should be expressed in a strong, motivating way.uses this analogy to express how the
+													Key Results of senior colleagues become the Objectives of those under them. Obj are defined as
+													what you want to achieve; these outcomes should be expressed in a strong, motivating way.
+												</>
+											}
+										/>
+									</Box>
+								</Box>
+								<OKRButton
+									className={`menu-btn ${open ? 'active' : ''}`}
+									handleClick={handleClick}
+									icon={<KebabIcon />}
+								/>
+							</Box>
+							<OKRButton className={`like-btn`} text={'7'} icon={<LikeIcon />} />
+						</Box>
+					</ListItem>
+					<ListItem>
+						<Avatar key={`user-avtar`} src={''}>
+							SG
+						</Avatar>
+						<Box className='comment-section'>
+							<Box className='cfr-list-inner'>
+								<Box className='cfr-list-content'>
+									<Typography className='author-name'>Sascha Raabe</Typography>
+									<Box className='timestamp'>
+										<Typography variant='body2'>
+											Mar 4, 2022 <span>10:18</span>
+										</Typography>
+										<Typography variant='body2'>{t('editedLabel')}</Typography>
+									</Box>
+									<Box className='collapse-content'>
+										<ReadMore
+											text={
+												<>
+													This OKR is a guide to help every person involved in the process work on the right thing at
+													the right time. It gives clarity to what the company’s most imp., objectives are and, better
+													yet, fits within their new mission statement.
+												</>
+											}
+										/>
+									</Box>
+								</Box>
+								<OKRButton
+									className={`menu-btn ${open ? 'active' : ''}`}
+									handleClick={handleClick}
+									icon={<KebabIcon />}
+								/>
+							</Box>
+							<OKRButton className={`like-btn`} text={'7'} icon={<LikeIcon />} />
+						</Box>
+					</ListItem>
+				</List>
+				<PopperMenu
+					anchorEl={anchorEl}
+					open={open}
+					handleClose={handleClose}
+					popperClassName={'popper-menu popper-menu-type2 popper-cfr-menu'}
+					{...props}
+					children={
+						<>
+							<ListItem>
+								<ListItemAvatar>
+									<EditIcon />
+								</ListItemAvatar>
+								<ListItemText primary={t('editNotes')} />
+							</ListItem>
+							<ListItem>
+								<ListItemAvatar>
+									<DeleteIcon />
+								</ListItemAvatar>
+								<ListItemText primary={t('delete')} />
+							</ListItem>
+						</>
+					}
+				></PopperMenu>
 			</Box>
 		</>
 	);
