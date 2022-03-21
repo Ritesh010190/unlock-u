@@ -50,6 +50,7 @@ import {
 	deleteTaskAPI,
 	updateTaskAPI,
 	postTaskAPI,
+	taskCompletedAPI,
 } from '../services/OkrService';
 import { showLoader } from './common';
 
@@ -772,7 +773,7 @@ export const getTasks = (data) => {
 		dispatch(fetchTaskPending());
 		return getTaskAPI(data)
 			.then((response) => {
-				if (response.status === 200) {
+				if (response.status === 200 || response.status === 204) {
 					dispatch(fetchTaskCompleted(response.data));
 				} else {
 					dispatch(fetchTaskFailed('error'));
@@ -799,5 +800,11 @@ export const updateTask = (data) => {
 export const postNewTask = (data) => {
 	return () => {
 		return postTaskAPI(data);
+	};
+};
+
+export const taskCompleted = (data) => {
+	return () => {
+		return taskCompletedAPI(data);
 	};
 };

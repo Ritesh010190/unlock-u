@@ -1083,5 +1083,7 @@
 	"editNotes":"Edit Notes",
 	"editedLabel":"Edited",
 	"bulkUploadSuccess":"Bulk users file validated successfully",
-	"taskAdded": "Task added successfully"
+	"taskAdded": "New task created successfully",
+	"taskUpdate": "Task updated successfully",
+	"taskDeleted": "Task deleted successfully"
 }

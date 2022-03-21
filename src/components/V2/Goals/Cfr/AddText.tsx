@@ -28,20 +28,24 @@ export const AddText: React.FC<any> = (props) => {
 				}}
 			/>
 			<Box className='add-cfr-actions'>
-				<OKRButton
-					className='add-cfr-cancel'
-					icon={<CancelIcon />}
-					handleClick={(e) => {
-						e.preventDefault();
-						e.stopPropagation();
-						handleCancel();
-					}}
-				/>
-				<OKRButton
-					className='add-cfr-save'
-					icon={<TickIcon />}
-					handleClick={handleSave}
-				/>
+				{taskText &&
+					<>
+						<OKRButton
+							className='add-cfr-cancel'
+							icon={<CancelIcon />}
+							handleClick={(e) => {
+								e.preventDefault();
+								e.stopPropagation();
+								handleCancel();
+							}}
+						/>
+						<OKRButton
+							className='add-cfr-save'
+							icon={<TickIcon />}
+							handleClick={handleSave}
+						/>
+					</>
+				}
 			</Box>
 		</Box>
 	);

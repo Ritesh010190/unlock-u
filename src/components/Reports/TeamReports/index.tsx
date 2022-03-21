@@ -210,7 +210,7 @@ const TeamReports = (props: any) => {
 		setResetClicked(false);
 		setDropDownClicked(false);
 		const apiRes = await getTeamOkrProgressDetails(data);
-		if (apiRes && apiRes.data.status === 200) {
+		if (apiRes && (apiRes.data.status === 200)) {
 			setOverAllProgress(apiRes.data.entity.teamProgressOverall);
 			setReportsData(apiRes.data.entity);
 			if (currentTeamList.length === 1) {

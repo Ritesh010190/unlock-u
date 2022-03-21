@@ -13,16 +13,20 @@ import { DialogComponent } from '../../../Admin/CommonComponent/DialogComponent'
 import { Enums } from '../../../../config/enums';
 
 export const Cfr: React.FC<any> = (props) => {
-	const { okr, kr, type, selectTab, getTasks, postNewTask } = props;
+	const { okr, kr, type, selectTab, getTasks, postNewTask, tasks, taskStatus, taskCompleted, deleteTask } = props;
 	const { t } = useTranslation();
 	const [tabSelected, setTabSelected] = React.useState<Number>(0);
 	const [allTasks, setAllTasks] = React.useState<any>([]);
 	const [loader, setLoader] = React.useState<boolean>(false);
 	const [taskText, setTaskText] = React.useState<string>('');
+	const [taskCount, setTaskCount] = React.useState<any>({
+		totalTask: 0,
+		completedTask: 0,
+	});
+	const [deleteSelected, setDeleteSelected] = React.useState<any>({});
 	const { enqueueSnackbar } = useSnackbar();
 	const [openDeleteDialog, setOpenDeleteDialog] = React.useState<boolean>(false);
 
-	console.log(type);
 	const handleTabChange = (event: any, newValue: Number) => {
 		setTabSelected(newValue);
 	};
@@ -48,22 +52,50 @@ export const Cfr: React.FC<any> = (props) => {
 		});
 	};
 
-	const getAllTask = async () => {
-		let data = `goalId=${okr.goalObjectiveId}&goalTypeId=${type}`
-		setLoader(true);
-		const response = await getTasks(data);
-		if (Boolean(response) && response.data && response.data) {
-			setAllTasks(response.data.entityList);
+	React.useEffect(() => {
+		if (tasks && tasks.length) {
+			setTaskCount({
+				...taskCount,
+				totalTask: tasks.length,
+				completedTask: tasks.filter((item: any) => item.isCompleted).length,
+			})
+			setAllTasks(tasks);
+		}
+	}, [tasks]);
+
+	React.useEffect(() => {
+		if (taskStatus === 'pending') {
+			setLoader(true);
+		} else {
 			setLoader(false);
 		}
+	}, [taskStatus]);
+
+	const getAllTask = async () => {
+		let data = `goalId=${okr.goalObjectiveId}&goalTypeId=${type}`
+		getTasks(data);
 	}
 
 	const handleCancelTask = () => {
-
+		setTaskText('');
 	}
 
-	const handleDeleteTask = () => {
+	const handleDeleteTask = (e: any, task: any) => {
+		setDeleteSelected(task);
+		setOpenDeleteDialog(!openDeleteDialog);
+	}
 
+	const handleConfirmClick = async () => {
+		let data = `taskId=${deleteSelected.taskId}`;
+		setLoader(true);
+		const deleteTaskResponse = await deleteTask(data);
+		if (Boolean(deleteTaskResponse) && deleteTaskResponse.data.status === 200) {
+			handleDialogCancelClick();
+			showApiMsgs(t('taskDeleted'), 'success');
+			getAllTask();
+		} else {
+			showApiMsgs(t('someErrorOccurred'), 'error');
+		}
 	}
 
 	const handleUpdateTask = () => {
@@ -78,14 +110,46 @@ export const Cfr: React.FC<any> = (props) => {
 		let newTask = {
 			"goalTypeId": type,
 			"goalId": type === 1 && okr.goalObjectiveId,
-			"taskName": "string",
+			"taskName": taskText,
 			"isCompleted": false,
 		}
+		setLoader(true);
 		const response = await postNewTask(newTask);
-		if (response.data.status === 200) {
-			showApiMsgs(t('taskAdded'), 'success')
+		if (Boolean(response) && response.data.status === 200) {
+			showApiMsgs(t('taskAdded'), 'success');
+			setTaskText('');
+			getAllTask();
+		} else {
+			showApiMsgs(t('someErrorOccurred'), 'error');
 		}
 	};
+
+	const handleCompleteTask = async (e: any, task: any) => {
+		const currentTasks = [...allTasks];
+		const { checked } = e.target;
+
+		let updateTask = currentTasks.map((item: any) => {
+			if (item.taskId === task.taskId) {
+				return {
+					...item,
+					isCompleted: checked
+				}
+			} else {
+				return {
+					...item,
+				}
+			}
+		});
+
+		let postData = { taskId: task.taskId, isCompleted: checked }
+		setLoader(true);
+		setAllTasks(updateTask);
+		const taskCompleteResponse = await taskCompleted(postData);
+		if (Boolean(taskCompleteResponse) && taskCompleteResponse.data.status === 200) {
+			showApiMsgs(t('taskUpdate'), 'success');
+			getAllTask();
+		}
+	}
 
 	return (
 		<Box className='okr-drawer-content '>
@@ -98,7 +162,7 @@ export const Cfr: React.FC<any> = (props) => {
 							{type === 2 ? kr.keyDescription : okr.objectiveName}
 						</Typography>
 					</Box>
-					<CfrTabs {...props} handleTabChange={handleTabChange} tabSelected={tabSelected} />
+					<CfrTabs taskCount={taskCount} {...props} handleTabChange={handleTabChange} tabSelected={tabSelected} />
 					{tabSelected === 0 ? (
 						<>
 							<AddText {...props} showAvatar={true} placeholderText={t('conversationPlaceholdarText')} />
@@ -125,7 +189,7 @@ export const Cfr: React.FC<any> = (props) => {
 								taskText={taskText}
 							/>
 							<Box className='count-head'>
-								<Typography variant='body2'>{t('taskCompletedText', { currentTask: 0, toalTask: 5 })}</Typography>
+								<Typography variant='body2'>{t('taskCompletedText', { currentTask: taskCount.completedTask, toalTask: taskCount.totalTask })}</Typography>
 							</Box>
 						</>
 					) : tabSelected === 3 ? (
@@ -150,6 +214,7 @@ export const Cfr: React.FC<any> = (props) => {
 						<Tasks
 							handleDeleteTask={handleDeleteTask}
 							updateTask={handleUpdateTask}
+							handleCompleteTask={handleCompleteTask}
 							allTasks={allTasks}
 							{...props}
 						/>
@@ -160,7 +225,7 @@ export const Cfr: React.FC<any> = (props) => {
 				</Box>
 			</Box>
 
-			{/* <DialogComponent
+			<DialogComponent
 				module='confirmation'
 				modalOpen={openDeleteDialog}
 				handleCloseModal={handleDialogCancelClick}
@@ -168,7 +233,7 @@ export const Cfr: React.FC<any> = (props) => {
 				handleConfirmClick={handleConfirmClick}
 				headingText={t('deleteUser')}
 				subHeading={t('deleteUserSubHead')}
-			/> */}
+			/>
 		</Box>
 	);
 };
