@@ -22,6 +22,7 @@ import { OKRButton } from '../../Common/OKRButton';
 import GuidedTour from '../../Common/GuidedTour';
 
 export const Goals: React.FC<any> = (props) => {
+	const isGuidedTourShow = process.env.REACT_APP_ISGUIDEDTOURSHOW;
 	const {
 		isDashboard,
 		listOkrResult,
@@ -902,7 +903,7 @@ export const Goals: React.FC<any> = (props) => {
 				</Box>
 			</Box>
 
-			{<GuidedTour {...props} />}
+			{isGuidedTourShow === 'true' && <GuidedTour {...props} />}
 		</Fragment>
 	);
 };

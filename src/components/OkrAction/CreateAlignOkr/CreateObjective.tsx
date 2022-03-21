@@ -293,7 +293,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 				return element;
 			});
 		}
-		setIsDataSaved(true);
+		//setIsDataSaved(true);
 		setObjectiveDetail({ ...objectiveDetail, isTyped: false, myGoalsDetails: updatedDetail });
 		if (key === 'keyDescription' || key === 'dueDate') {
 			getCallAutoSave({ ...objectiveDetail, updatedKey: key, isTyped: false, myGoalsDetails: updatedDetail });
@@ -769,6 +769,9 @@ export const CreateObjective: React.FC<any> = (props) => {
 		apiRequest?.myGoalsDetails?.forEach((goalKrData: any) => {
 			goalKrData.owner = currentOwner;
 		});
+		apiRequest.myGoalsDetails = apiRequest.myGoalsDetails.filter(
+			(item: any) => item.keyDescription && item.keyDescription.trim() !== ''
+		);
 		if (validateAddContributorForm(apiRequest, type)) {
 			setSnackbarProps({});
 			setGoalFormError(defaultFormError);
@@ -823,9 +826,39 @@ export const CreateObjective: React.FC<any> = (props) => {
 		[]
 	);
 
+	const debouncedNoAutoSave = useCallback(
+		debounce(async (objectiveDetails: any) => {
+			const { myGoalsDetails } = objectiveDetails;
+			if (myGoalsDetails && myGoalsDetails.length > 0) {
+				let hasBlank = false;
+				myGoalsDetails.forEach((element: any, index: number) => {
+					if (element.keyDescription.trim() === '' || !element.keyDescription) {
+						hasBlank = true;
+					}
+				});
+				if (hasBlank === false) {
+					let myGoalsDetailsList = Object.assign([], myGoalsDetails);
+					myGoalsDetailsList.push({
+						...keyDetailObject,
+						id: createUUID(),
+						dueDate: objectiveDetails.endDate,
+						startDate: objectiveDetails.startDate,
+						isNewKey: true,
+					});
+					setObjectiveDetail({
+						...objectiveDetails,
+						myGoalsDetails: myGoalsDetailsList,
+					});
+				}
+			}
+		}, 1200),
+		[]
+	);
+
 	useEffect(() => {
 		if (autoSave && !isAutoSaving) {
-			debouncedSave(autoSave);
+			// TODO: temporary change to stop auto save feature will look for a better solution.
+			debouncedNoAutoSave(objectiveDetail);
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [autoSave, debouncedSave]);

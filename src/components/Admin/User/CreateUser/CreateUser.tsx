@@ -32,8 +32,9 @@ export const CreateUser: React.FC<any> = (props) => {
 	const [userFormData, setUserFormData] = useState<any>(defaultUserData);
 	const [formError, setFormError] = useState<any>({});
 	const [formEdited, setFormEdited] = useState<boolean>(false);
+	const [validationInProgress, setValidationInProgress] = useState<boolean>(false);
 	const [modalProps, setModalProps] = useState({ open: false, type: '', message: '', module: '' });
-
+	const [loader, setLoader] = useState(false);
 	const [addAnother, setAddAnother] = useState<boolean>(false);
 	const [uploadFileData, setUploadFileData] = useState({
 		filePath: '',
@@ -58,6 +59,7 @@ export const CreateUser: React.FC<any> = (props) => {
 				createUser(event);
 			} else if (selectedAddNewUserTab === 1) {
 				uploadBulkUser(event);
+				setValidationInProgress(true);
 			}
 		} else if (type === 'cancel' || type === 'close') {
 			if (formEdited) {
@@ -92,6 +94,21 @@ export const CreateUser: React.FC<any> = (props) => {
 	};
 
 	/**
+	 * Validate bulk users
+	 */
+	const validateBulkUsers = async () => {
+		if (uploadFileData.filePath) {
+			const formData = new FormData();
+			formData.append('formFile', uploadFileData.filePath);
+			const response = await props.validateBulkFileUpload(formData);
+			if (Boolean(response) && response.data && response.data) {
+				setUploadFileData({ ...uploadFileData, filePath: '', fileName: '', fileUploaded: false });
+				return response.data;
+			}
+		}
+	};
+
+	/**
 	 * perform create user api call and show message on error / success
 	 * @param event
 	 */
@@ -99,6 +116,7 @@ export const CreateUser: React.FC<any> = (props) => {
 		if (validateUserForm() === true) {
 			let createUserPayload: any = prepareApiPayload(userFormData);
 			let response: any = {};
+			setLoader(true);
 			if (isEditForm === true) {
 				createUserPayload.employeeId = editUserDetails.employeeId;
 				response = await editUsers(createUserPayload);
@@ -111,6 +129,7 @@ export const CreateUser: React.FC<any> = (props) => {
 				}
 				setFormError({});
 				updateStatus();
+				setLoader(false);
 				enqueueSnackbar(response?.data?.messageList?.messageSuccess, {
 					variant: 'success',
 					autoHideDuration: 5000,
@@ -133,6 +152,7 @@ export const CreateUser: React.FC<any> = (props) => {
 						setFormError(response?.data?.messageList);
 					}
 				}
+				setLoader(false);
 			}
 		}
 	};
@@ -190,18 +210,26 @@ export const CreateUser: React.FC<any> = (props) => {
 				const responseAPI = fileUploadDetails?.messageList;
 				const keys = Object.keys(responseAPI);
 				const messages = keys.map((item) => responseAPI[item]);
+				setLoader(true);
 				if (fileUploadDetails.status === 200) {
 					enqueueSnackbar(`${messages} `, { variant: 'success', autoHideDuration: 5000 });
 					props.getLicenseDetails();
 					handleMenuClick(e, 'addNewUsers');
 					setFormError({});
+					setLoader(false);
 				} else {
 					enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
 					setFormError({ bulkUserError: messages });
+					setLoader(false);
 				}
-				if (fileUploadDetails.entity && fileUploadDetails.entity.bulkErrors.length > 0) {
+				if (
+					fileUploadDetails.entity &&
+					fileUploadDetails.entity.bulkErrors &&
+					fileUploadDetails.entity.bulkErrors.length > 0
+				) {
 					const errorDetail = fileUploadDetails.entity.bulkErrors;
 					setErrorLogMessage(errorDetail);
+					setLoader(false);
 				}
 			} catch (err) {
 				enqueueSnackbar(t('errorUploadingFile'), { variant: 'error', autoHideDuration: 5000 });
@@ -216,6 +244,7 @@ export const CreateUser: React.FC<any> = (props) => {
 				open={openCreateUserDrawer}
 				transitionDuration={{ enter: 500, exit: 1000 }}
 				headerTitle={isEditForm === true ? t('editUserHeader') : t('addUserTabLabelText')}
+				loader={loader}
 				children={
 					<Box className='drawer-inner-content'>
 						<CreateUserDrawerForm
@@ -232,6 +261,9 @@ export const CreateUser: React.FC<any> = (props) => {
 							setUploadFileData={setUploadFileData}
 							errorLogMessage={errorLogMessage}
 							setErrorLogMessage={setErrorLogMessage}
+							validateBulkUsers={validateBulkUsers}
+							setValidationInProgress={setValidationInProgress}
+							setLoader={setLoader}
 						/>
 					</Box>
 				}
@@ -241,7 +273,7 @@ export const CreateUser: React.FC<any> = (props) => {
 				handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
 				showAddAnother={!isEditForm && selectedAddNewUserTab !== 1}
 				addAnother={addAnother}
-				isSaveButtonDisabled={isEditForm && !formEdited}
+				isSaveButtonDisabled={(isEditForm && !formEdited) || validationInProgress}
 				addAnotherTooltipText={t('addAnotherTooltipText')}
 				handleAddAnother={() => {
 					setAddAnother(!addAnother);

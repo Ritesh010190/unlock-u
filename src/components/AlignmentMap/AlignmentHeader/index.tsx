@@ -31,6 +31,8 @@ import { AlignmentMapFilter } from '../AlignmentMapFilter';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
 import { ALIGNMENTMAPS, HOME } from '../../../config/app-url';
 import Feedback from '../../Feedback';
+import { CreateAlignOkr } from '../../OkrAction/CreateAlignOkr';
+import { AlignmentMap } from '../../../config/url';
 
 export const AlignmentHeader: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
@@ -261,9 +263,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 		} else if (Boolean(kr) && findKrLength === 1 && kr.contributorCount && kr.contributorCount > 0) {
 			message = t('deleteConfirmationWithKrcontributor');
 		} else if (Boolean(kr) && kr.contributorCount && kr.contributorCount > 0) {
-			message = t('deleteConfirmationForAlignment', {
-				type: t('keyResult'),
-			});
+			message = t('deleteConfirmationWithKr');
 		} else if (okr && okr.contributorCount && okr.contributorCount > 0 && okr.objectiveType === 1) {
 			message = t('deleteConfirmationWithOkr');
 		} else if (okr && okr.contributorCount && okr.contributorCount > 0 && okr.objectiveType === 2) {
