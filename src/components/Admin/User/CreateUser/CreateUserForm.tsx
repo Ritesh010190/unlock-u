@@ -80,7 +80,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 	}, [rolesDataResult]);
 
 	useEffect(() => {
-		if (!listOrgResult || listOrgResult.length === 0) {
+		if (!listOrgResult?.entityList) {
 			fetchOrganizationsList();
 		}
 		if (listOrgResult) {
@@ -102,6 +102,12 @@ export const CreateUserForm: React.FC<any> = (props) => {
 			}
 		}
 	}, [listOrgResult]);
+
+	useEffect(() => {
+        if (!listOrgResult.isSuccess) {
+            fetchOrganizationsList();
+        }
+    }, []);
 
 	/**
 	 * Designation on change funtion to initiate throttle call
