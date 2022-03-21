@@ -2,7 +2,7 @@ import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 import { NoRecord } from '../NoRecord';
 import ConversationImg from '../../../../../images/no-found-conversation.svg';
-import { Avatar, Box, List, ListItem, ListItemAvatar, ListItemText, Typography } from '@material-ui/core';
+import { Avatar, Box, Chip, List, ListItem, ListItemAvatar, ListItemText, Typography } from '@material-ui/core';
 import { KebabIcon, LikeIcon } from '../../../../../config/svg/CommonSvg';
 import { OKRButton } from '../../../../Common/OKRButton';
 import { ReadMore } from '../ReadMore';
@@ -58,6 +58,7 @@ export const Conversation: React.FC<any> = (props) => {
 											}
 										/>
 									</Box>
+									<Chip className={'progress-notes'} label={t('progressNoteLabel')} />
 								</Box>
 								<OKRButton
 									className={`menu-btn ${open ? 'active' : ''}`}
@@ -93,6 +94,7 @@ export const Conversation: React.FC<any> = (props) => {
 											}
 										/>
 									</Box>
+									<Chip className={'progress-notes'} label={t('progressNoteLabel')} />
 								</Box>
 								<OKRButton
 									className={`menu-btn ${open ? 'active' : ''}`}
@@ -102,6 +104,9 @@ export const Conversation: React.FC<any> = (props) => {
 							</Box>
 							<OKRButton className={`like-btn`} text={'7'} icon={<LikeIcon />} />
 						</Box>
+					</ListItem>
+					<ListItem className='load-more'>
+						<OKRButton className={`load-more-btn`} text={t('loadMore')} />
 					</ListItem>
 				</List>
 				<PopperMenu
@@ -116,7 +121,7 @@ export const Conversation: React.FC<any> = (props) => {
 								<ListItemAvatar>
 									<EditIcon />
 								</ListItemAvatar>
-								<ListItemText primary={t('editNotes')} />
+								<ListItemText primary={t('editCommentLabel')} />
 							</ListItem>
 							<ListItem>
 								<ListItemAvatar>

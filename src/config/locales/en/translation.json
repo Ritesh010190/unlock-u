@@ -1082,5 +1082,8 @@
 	"requestPlaceholdarText":"Who are you requesting feedback from?",
 	"editNotes":"Edit Notes",
 	"editedLabel":"Edited",
-	"bulkUploadSuccess":"Bulk users file validated successfully"
+	"bulkUploadSuccess":"Bulk users file validated successfully",
+	"editCommentLabel":"Edit Comment",
+	"progressNoteLabel":"Progress Note"
+	
 }
