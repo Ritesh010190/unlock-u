@@ -155,6 +155,11 @@ export const Goals: React.FC<any> = (props) => {
 		}
 		fetchDashboardProgress();
 
+		if (userDetail.employeeId && cycleId && selectedYear) {
+			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
+			props.getDashboardProgress(data);
+		}
+
 		return () => {
 			setShowAddGoal(false);
 			clearAllFilter();

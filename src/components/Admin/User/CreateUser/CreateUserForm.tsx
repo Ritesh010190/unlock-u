@@ -86,7 +86,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 	}, [rolesDataResult]);
 
 	useEffect(() => {
-		if (!listOrgResult || listOrgResult.length === 0) {
+		if (!listOrgResult?.entityList) {
 			fetchOrganizationsList();
 		}
 		if (listOrgResult) {
