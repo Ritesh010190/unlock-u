@@ -11,39 +11,52 @@ import TeamReports from './TeamReports';
 import MyEngagementReport from './MyEngagementReport';
 import { getLocalStorageItem } from '../../services/StorageService';
 import NoReports from './NoReports';
+import TeamLoadDistribution from './TeamLoadDistribution';
 const Reports = (props: any) => {
 	const [tabSelected, setTabSelected] = useState<Number>(0);
+	const [tabSelectedTeam, setTabSelectedTeam] = useState<any>(0);
 	const { t } = useTranslation();
 	const handleTabChange = (event: any, newValue: Number) => {
 		setTabSelected(newValue);
 	};
-	const currentCycleId = getLocalStorageItem('currentCycleId') || 0;
-	const cycleId = getLocalStorageItem('cycleId') || 0;
-	const cycleEndDate = getLocalStorageItem('cycleEndDate');
-	const cycleStartDate = getLocalStorageItem('cycleStartDate') || null;
-	const [isCurrentCycle, setIsCurrentCycle] = useState<boolean>(false);
+	const [isReportDataAvailable, setIsReportDataAvailable] = useState<boolean>(true);
 
 	useEffect(() => {
-		if (cycleId !== currentCycleId) {
-			setIsCurrentCycle(false);
-		} else {
-			setIsCurrentCycle(true);
-		}
+		return () => {
+			props.resetLeadingTeam();
+		};
 	}, []);
 
 	return (
 		<>
-			{isCurrentCycle ? (
+			{isReportDataAvailable ? (
 				<Fragment>
-					<Header tabSelected={tabSelected} handleTabChange={handleTabChange} {...props} />
+					<Header
+						tabSelected={tabSelected}
+						setTabSelectedTeam={setTabSelectedTeam}
+						handleTabChange={handleTabChange}
+						{...props}
+					/>
 					<Box className='page-content-wrapper'>
 						<Box className='okr-reports-area'>
 							<ReportTabPanel value={tabSelected} index={0}>
-								<MyTeamsProgress {...props} />
-								<MyEngagementReport {...props} />
+								<MyTeamsProgress {...props} setIsReportDataAvailable={setIsReportDataAvailable} />
+								<MyEngagementReport
+									{...props}
+									headTitle={t('myEngagementReportLabel')}
+									headTitleTooltip={t('engagementProgressReportTooltipText')}
+									color1={'#6C5BFA'}
+									color2={'#8FC3F6'}
+									color3={'#FA989D'}
+									isEngagement={true}
+								/>
 							</ReportTabPanel>
 							<ReportTabPanel value={tabSelected} index={1}>
-								<TeamReports {...props} />
+								<TeamReports
+									{...props}
+									tabSelectedTeam={tabSelectedTeam}
+									setIsReportDataAvailable={setIsReportDataAvailable}
+								/>
 							</ReportTabPanel>
 							<ReportTabPanel value={tabSelected} index={2}>
 								<OrgReports {...props} />

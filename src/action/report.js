@@ -10,6 +10,11 @@ import {
 	getLeadingTeamsApi,
 	getOrgReportsApi,
 	getMyOkrProgressReportsApi,
+	getEngagementOverallPerformance,
+	getTeamOkrProgressReportsApi,
+	getTeamEngagementOverallProgressApi,
+	getLeadingTeamsReportsApi,
+	getMyLeadingTeamsApi,
 } from '../services/ReportService';
 import * as actionTypes from './actionTypes';
 import { showLoader } from './common';
@@ -122,6 +127,12 @@ export const getLeadingTeamsDetails = (data) => {
 	};
 };
 
+export const resetLeadingTeam = (data) => {
+	return {
+		type: actionTypes.RESET_LEADING_TEAM,
+	};
+};
+
 /** Get Org Report  */
 const fetchOrgReportsPending = () => ({
 	type: actionTypes.FETCH_ORG_REPORTS_PENDING,
@@ -158,5 +169,85 @@ export const getOrgReportsDetails = (data) => {
 export const getOkrProgressDetails = (data) => {
 	return () => {
 		return getMyOkrProgressReportsApi(data);
+	};
+};
+
+export const getEngagementOverallProgress = (data) => {
+	return () => {
+		return getEngagementOverallPerformance(data);
+	};
+};
+export const getTeamOkrProgressDetails = (data) => {
+	return () => {
+		return getTeamOkrProgressReportsApi(data);
+	};
+};
+
+export const getTeamEngagementOverallProgress = (data) => {
+	return () => {
+		return getTeamEngagementOverallProgressApi(data);
+	};
+};
+
+/** Get Org Report  */
+const fetchLeadingTeamReportsPending = () => ({
+	type: actionTypes.FETCH_LEADING_TEAM_REPORTS_PENDING,
+});
+const fetchLeadingTeamReportsCompleted = (payload) => ({
+	type: actionTypes.FETCH_LEADING_TEAM_REPORTS_SUCCESS,
+	payload,
+});
+const fetchLeadingTeamReportsFailed = (error) => ({
+	type: actionTypes.FETCH_LEADING_TEAM_REPORTS_FAILED,
+	error,
+});
+
+export const getLeadingTeamsReports = (data) => {
+	return (dispatch) => {
+		dispatch(fetchLeadingTeamReportsPending());
+		return getLeadingTeamsReportsApi(data)
+			.then((response) => {
+				if (response.status === 200) {
+					dispatch(fetchLeadingTeamReportsCompleted(response.data));
+				} else {
+					dispatch(fetchLeadingTeamReportsFailed('error'));
+				}
+			})
+			.catch((error) => {
+				dispatch(fetchLeadingTeamReportsFailed(error));
+			});
+	};
+};
+
+/** Get my Leading team  */
+const fetchMyLeadingTeamPending = () => ({
+	type: actionTypes.FETCH_MY_LEADING_TEAM_PENDING,
+});
+const fetchMyLeadingTeamCompleted = (payload) => ({
+	type: actionTypes.FETCH_MY_LEADING_TEAM_SUCCESS,
+	payload,
+});
+const fetchMyLeadingTeamFailed = (error) => ({
+	type: actionTypes.FETCH_MY_LEADING_TEAM_FAILED,
+	error,
+});
+
+export const getMyLeadingTeamsDetails = (data) => {
+	return (dispatch) => {
+		dispatch(showLoader(true));
+		dispatch(fetchMyLeadingTeamPending());
+		return getMyLeadingTeamsApi(data)
+			.then((response) => {
+				if (response.status === 200) {
+					dispatch(fetchMyLeadingTeamCompleted(response.data));
+				} else {
+					dispatch(fetchMyLeadingTeamFailed('error'));
+				}
+				dispatch(showLoader(false));
+			})
+			.catch((error) => {
+				dispatch(fetchMyLeadingTeamFailed(error));
+				dispatch(showLoader(false));
+			});
 	};
 };

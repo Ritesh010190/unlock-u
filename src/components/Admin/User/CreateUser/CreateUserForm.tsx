@@ -1,4 +1,4 @@
-import { Box, TextField, Typography, FormLabel } from '@material-ui/core';
+import { Box, TextField, Typography, FormLabel, InputAdornment } from '@material-ui/core';
 import { Autocomplete } from '@material-ui/lab';
 import React, { Fragment, useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -10,7 +10,9 @@ import {
 	NameIcon,
 	ReportingToIcon,
 	TeamsIcon,
+	RolePermissionIcon,
 } from '../../svg/formElementIcons';
+import { EditIcon } from '../../svg/CommonSvgIcon';
 import _ from 'lodash';
 import { MultiSelect } from '../../CommonComponent/MultiSelect';
 import { userDataFields } from '../UsersHelper';
@@ -19,8 +21,11 @@ import { getTooltipLicense } from '../../../../config/utils';
 import { InformationMessage } from '../../CommonComponent/InformationMessage';
 import { Enums } from '../../../../config/enums';
 import { USER_ROLE_ID } from '../../../../config/users';
+import { OKRButton } from '../../../Common/OKRButton';
+import '../../../Admin/styles/users.scss';
 
 export const CreateUserForm: React.FC<any> = (props) => {
+	const isGuidedTourShow = process.env.REACT_APP_ISGUIDEDTOURSHOW;
 	const {
 		getDesignation,
 		searchEmployee,
@@ -48,6 +53,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 		roleId: false,
 	});
 	const { t } = useTranslation();
+	const [isEditField, setIsEditField] = useState<boolean>(false);
 	useEffect(() => {
 		if (licenseDetailsStatus === '' && (!licenseDetails || Object.keys(licenseDetails).length === 0)) {
 			getLicenseDetails();
@@ -104,10 +110,10 @@ export const CreateUserForm: React.FC<any> = (props) => {
 	}, [listOrgResult]);
 
 	useEffect(() => {
-        if (!listOrgResult.isSuccess) {
-            fetchOrganizationsList();
-        }
-    }, []);
+		if (!listOrgResult.isSuccess) {
+			fetchOrganizationsList();
+		}
+	}, []);
 
 	/**
 	 * Designation on change funtion to initiate throttle call
@@ -180,6 +186,10 @@ export const CreateUserForm: React.FC<any> = (props) => {
 		} else {
 			setUserFieldData(name, target.value);
 		}
+	};
+
+	const handleEditField = () => {
+		setIsEditField(true);
 	};
 
 	return (
@@ -283,7 +293,8 @@ export const CreateUserForm: React.FC<any> = (props) => {
 								}
 								placeholder={t('emailAddressPlaceholder')}
 								error={(formError && formError[userDataFields.emailId]) || ''}
-								disabled={isEditForm === true}
+								// disabled={isEditForm === true}
+								disabled={isEditField === false && isEditForm}
 								helperText={
 									formError &&
 									formError[userDataFields.emailId] && (
@@ -295,12 +306,33 @@ export const CreateUserForm: React.FC<any> = (props) => {
 								value={getUserFieldData(userDataFields.emailId)}
 								name={t('emailAddressLabel')}
 								onChange={(e) => {
-									handleChange(e, userDataFields.emailId);
+									setUserFieldData(userDataFields.emailId, e.target.value);
 								}}
 								InputLabelProps={{
 									shrink: true,
 								}}
-								InputProps={{ 'aria-label': t('emailAddressPlaceholder'), disableUnderline: true }}
+								InputProps={{
+									'aria-label': t('emailAddressPlaceholder'),
+									disableUnderline: true,
+									// endAdornment: <span className='edit-icon-in-label'><EditIcon /></span>,
+									endAdornment: (
+										<span>
+											{isEditForm ? (
+												<span className='edit-icon-in-label' onClick={handleEditField}>
+													{/* {<EditIcon />} */}
+													<OKRButton
+														className='user-edit-icon'
+														// handleClick={(e) => handleMenuClick(e, 'editUser', user)}
+														icon={<EditIcon />}
+														title={t('editUserDetailsText')}
+													/>
+												</span>
+											) : (
+												<></>
+											)}
+										</span>
+									),
+								}}
 							/>
 							<TextField
 								id='employeeID'
@@ -378,161 +410,155 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									/>
 								)}
 							/>
-							<Box className='field-col2'>
-								<FormLabel>
-									<ReportingToIcon />
-									{t('reportingToLabel')}
-								</FormLabel>
-								<MultiSelect
-									key={'reportingTo'}
-									id='reporting-to-dropdown'
-									selectedOptions={getUserFieldData(userDataFields.reportingTo)}
-									optionsList={reportingToOptions}
-									onSelectOption={(value: any) => {
-										setUserFieldData(userDataFields.reportingTo, value);
-										setReportingToOptions([]);
-										setEmptyRecords({ ...emptyRecords, reportingTo: false });
-									}}
-									isMulti={true}
-									customFilter={() => {}}
-									placeHolder={t('searchReportingTo')}
-									noOptionsMessage={<NoSearchRecord />}
-									showNoOptions={emptyRecords.reportingTo === true}
-									fetchAsyncData={true}
-									isSingleSelection={true}
-									performSearch={searchReportingTo}
-									closeMenuOnSelect={true}
-									labelTemplate={'avatarLabel'}
-									selectClassName={'select-search-dropdown'}
-									selectClassNamePrefix={'react-select'}
-									error={(formError[userDataFields.reportingTo] && formError[userDataFields.reportingTo]) || ''}
-									helperText={(formError[userDataFields.reportingTo] && formError[userDataFields.reportingTo]) || ''}
-								/>
-							</Box>
-						</Box>
-						<Box className={`drawer-input-field drawer-input-field-col2`}>
-							<Box
-								className={`field-col2 ${
-									formError[userDataFields.teamId] && formError[userDataFields.teamId]
-										? 'select-error helperText-bottom '
-										: ''
-								}`}
-							>
-								<FormLabel>
-									<TeamsIcon />
-									{t('teamsLabel')}
-									<span className='asterisk'>*</span>
-								</FormLabel>
-								<MultiSelect
-									key={'teamId'}
-									id='team-id-dropdown'
-									selectedOptions={getUserFieldData(userDataFields.teamId)}
-									optionsList={teamsOptions}
-									onSelectOption={(value: any) => {
-										setUserFieldData(userDataFields.teamId, value);
-									}}
-									customFilter={(option: any, searchText: any) => {
-										if (searchText.length >= 3 && option.label.toLowerCase().includes(searchText.toLowerCase())) {
-											return true;
-										}
-									}}
-									placeHolder={t('assignTeam')}
-									isMulti={true}
-									noOptionsMessage={<NoSearchRecord />}
-									showNoOptions={emptyRecords.team === true}
-									fetchAsyncData={false}
-									isSingleSelection={true}
-									performSearch={(searchText: string) => {
-										if (searchText.length > 3) {
-											setEmptyRecords({ ...emptyRecords, team: true });
-										} else {
-											setEmptyRecords({ ...emptyRecords, team: false });
-										}
-										setFormError({ ...formError, teamId: '' });
-									}}
-									blurCalled={() => {
-										setEmptyRecords({ ...emptyRecords, team: false });
-									}}
-									closeMenuOnSelect={true}
-									labelTemplate={'teamAvatarLabel'}
-									selectClassName={'select-search-dropdown select-search-team-dropdown'}
-									selectClassNamePrefix={'react-select'}
-									error={(formError[userDataFields.teamId] && formError[userDataFields.teamId]) || ''}
-									helperText={
-										formError[userDataFields.teamId] &&
-										formError[userDataFields.teamId] && (
-											<>
-												<ErrorIcon />
-												{(formError[userDataFields.teamId] && formError[userDataFields.teamId]) || ''}
-											</>
-										)
-									}
-								/>
-							</Box>
-						</Box>
-					</Box>
-					<Box className='drawer-form-fields-group'>
-						<Box className='field-head'>
-							<Typography variant='h4'>{t('assignRoleLabel')}</Typography>
-						</Box>
-						<Box className={`drawer-input-field drawer-field-col1-bigsize`}>
-							<Box
-								className={`field-col1  ${
-									formError[userDataFields.roleId] && formError[userDataFields.roleId]
-										? 'select-error helperText-bottom '
-										: ''
-								}`}
-							>
-								<MultiSelect
-									key={'rolesIdDropdown'}
-									id='roles-id-dropdown'
-									selectedOptions={getUserFieldData(userDataFields.roleId)}
-									optionsList={rolesOptions}
-									onSelectOption={(value: any) => {
-										setUserFieldData(userDataFields.roleId, value);
-									}}
-									customFilter={(option: any, searchText: any) => {
-										if (option.label.toLowerCase().includes(searchText.toLowerCase())) {
-											return true;
-										}
-									}}
-									placeHolder={t('assignRoleLabel')}
-									noOptionsMessage={<NoSearchRecord />}
-									showNoOptions={emptyRecords.roleId === true}
-									fetchAsyncData={false}
-									isSingleSelection={false}
-									performSearch={() => {}}
-									closeMenuOnSelect={true}
-									labelTemplate={'onlyLabel'}
-									isMulti={false}
-									selectClassName={`user-role-dropdown`}
-									selectClassNamePrefix={'user-role'}
-									disableSearch={true}
-									error={(formError[userDataFields.roleId] && formError[userDataFields.roleId]) || ''}
-									helperText={
-										formError[userDataFields.roleId] &&
-										formError[userDataFields.roleId] && (
-											<>
-												<ErrorIcon /> {(formError[userDataFields.roleId] && formError[userDataFields.roleId]) || ''}
-											</>
-										)
-									}
-								/>
-							</Box>
-							{/*isEditForm === true ? (
-								<Box className='field-col2 mng-permission-link'>
-									<OKRButton
-										icon={<RolePermissionIcon />}
-										text={t('managePermissionsLabel')}
-										className='btn-link'
-									></OKRButton>
-									<Typography variant='subtitle1'>{t('managePermissionsHelpText')}</Typography>
+							{isGuidedTourShow === 'true' && (
+								<Box className='field-col2'>
+									<FormLabel>
+										<ReportingToIcon />
+										{t('reportingToLabel')}
+									</FormLabel>
+									<MultiSelect
+										key={'reportingTo'}
+										id='reporting-to-dropdown'
+										selectedOptions={getUserFieldData(userDataFields.reportingTo)}
+										optionsList={reportingToOptions}
+										onSelectOption={(value: any) => {
+											setUserFieldData(userDataFields.reportingTo, value);
+											setReportingToOptions([]);
+											setEmptyRecords({ ...emptyRecords, reportingTo: false });
+										}}
+										isMulti={true}
+										customFilter={() => {}}
+										placeHolder={t('searchReportingTo')}
+										noOptionsMessage={<NoSearchRecord />}
+										showNoOptions={emptyRecords.reportingTo === true}
+										fetchAsyncData={true}
+										isSingleSelection={true}
+										performSearch={searchReportingTo}
+										closeMenuOnSelect={true}
+										labelTemplate={'avatarLabel'}
+										selectClassName={'select-search-dropdown'}
+										selectClassNamePrefix={'react-select'}
+										error={(formError[userDataFields.reportingTo] && formError[userDataFields.reportingTo]) || ''}
+										helperText={(formError[userDataFields.reportingTo] && formError[userDataFields.reportingTo]) || ''}
+									/>
 								</Box>
-							) : (
-								<></>
-							)*/}
+							)}
 						</Box>
+						{isGuidedTourShow === 'true' && (
+							<Box className={`drawer-input-field drawer-input-field-col2`}>
+								<Box
+									className={`field-col2 ${
+										formError[userDataFields.teamId] && formError[userDataFields.teamId]
+											? 'select-error helperText-bottom '
+											: ''
+									}`}
+								>
+									<FormLabel>
+										<TeamsIcon />
+										{t('teamsLabel')}
+										<span className='asterisk'>*</span>
+									</FormLabel>
+									<MultiSelect
+										key={'teamId'}
+										id='team-id-dropdown'
+										selectedOptions={getUserFieldData(userDataFields.teamId)}
+										optionsList={teamsOptions}
+										onSelectOption={(value: any) => {
+											setUserFieldData(userDataFields.teamId, value);
+										}}
+										customFilter={(option: any, searchText: any) => {
+											if (searchText.length >= 3 && option.label.toLowerCase().includes(searchText.toLowerCase())) {
+												return true;
+											}
+										}}
+										placeHolder={t('assignTeam')}
+										isMulti={true}
+										noOptionsMessage={<NoSearchRecord />}
+										showNoOptions={emptyRecords.team === true}
+										fetchAsyncData={false}
+										isSingleSelection={true}
+										performSearch={(searchText: string) => {
+											if (searchText.length > 3) {
+												setEmptyRecords({ ...emptyRecords, team: true });
+											} else {
+												setEmptyRecords({ ...emptyRecords, team: false });
+											}
+											setFormError({ ...formError, teamId: '' });
+										}}
+										blurCalled={() => {
+											setEmptyRecords({ ...emptyRecords, team: false });
+										}}
+										closeMenuOnSelect={true}
+										labelTemplate={'teamAvatarLabel'}
+										selectClassName={'select-search-dropdown select-search-team-dropdown'}
+										selectClassNamePrefix={'react-select'}
+										error={(formError[userDataFields.teamId] && formError[userDataFields.teamId]) || ''}
+										helperText={
+											formError[userDataFields.teamId] &&
+											formError[userDataFields.teamId] && (
+												<>
+													<ErrorIcon />
+													{(formError[userDataFields.teamId] && formError[userDataFields.teamId]) || ''}
+												</>
+											)
+										}
+									/>
+								</Box>
+							</Box>
+						)}
 					</Box>
+					{isGuidedTourShow === 'true' && (
+						<Box className='drawer-form-fields-group'>
+							<Box className='field-head'>
+								<Typography variant='h4'>{t('assignRoleLabel')}</Typography>
+							</Box>
+							<Box className={`drawer-input-field drawer-field-col1-bigsize`}>
+								<Box
+									className={`field-col1  ${
+										formError[userDataFields.roleId] && formError[userDataFields.roleId]
+											? 'select-error helperText-bottom '
+											: ''
+									}`}
+								>
+									<MultiSelect
+										key={'rolesIdDropdown'}
+										id='roles-id-dropdown'
+										selectedOptions={getUserFieldData(userDataFields.roleId)}
+										optionsList={rolesOptions}
+										onSelectOption={(value: any) => {
+											setUserFieldData(userDataFields.roleId, value);
+										}}
+										customFilter={(option: any, searchText: any) => {
+											if (option.label.toLowerCase().includes(searchText.toLowerCase())) {
+												return true;
+											}
+										}}
+										placeHolder={t('assignRoleLabel')}
+										noOptionsMessage={<NoSearchRecord />}
+										showNoOptions={emptyRecords.roleId === true}
+										fetchAsyncData={false}
+										isSingleSelection={false}
+										performSearch={() => {}}
+										closeMenuOnSelect={true}
+										labelTemplate={'onlyLabel'}
+										isMulti={false}
+										selectClassName={`user-role-dropdown`}
+										selectClassNamePrefix={'user-role'}
+										disableSearch={true}
+										error={(formError[userDataFields.roleId] && formError[userDataFields.roleId]) || ''}
+										helperText={
+											formError[userDataFields.roleId] &&
+											formError[userDataFields.roleId] && (
+												<>
+													<ErrorIcon /> {(formError[userDataFields.roleId] && formError[userDataFields.roleId]) || ''}
+												</>
+											)
+										}
+									/>
+								</Box>
+							</Box>
+						</Box>
+					)}
 					<Box className='note-text'>
 						<Typography variant='subtitle1'>
 							<strong>{t('note')}</strong> {t('emailNotify')}
