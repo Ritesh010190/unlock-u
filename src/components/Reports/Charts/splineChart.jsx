@@ -55,7 +55,7 @@ export class Line extends SampleBase {
 								}}
 								primaryYAxis={{
 									title: 'PROGRESS',
-									labelFormat: '{value}%',
+									labelFormat: `${this.props.isEngagement ? '{value}' : '{value}%'}`,
 									lineStyle: { width: 0 },
 									maximum:
 										this.props.maxValueRecord && this.props.maxValueRecord.progress > -1

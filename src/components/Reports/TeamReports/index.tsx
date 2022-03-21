@@ -352,6 +352,7 @@ const TeamReports = (props: any) => {
 				color1={'#8FC3F6'}
 				color2={'#FA989D'}
 				color3={'#45E7BA'}
+				isEngagement={true}
 			/>
 			{/* <TeamLoadDistribution {...props} /> */}
 		</>
