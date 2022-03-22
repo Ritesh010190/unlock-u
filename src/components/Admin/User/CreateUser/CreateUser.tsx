@@ -11,10 +11,13 @@ import {
 	prepareAddAnotherFormData,
 	isFieldValid,
 	prepareEditUserFormData,
+	freeTrialsRequiredFields,
 } from '../UsersHelper';
 import { Enums } from '../../../../config/enums';
 import { useSnackbar } from 'notistack';
 import { DialogComponent } from '../../CommonComponent/DialogComponent';
+import { USER_ROLE_ID } from '../../../../config/users';
+import { getUserDetails } from '../../../../config/utils';
 
 export const CreateUser: React.FC<any> = (props) => {
 	const {
@@ -42,6 +45,8 @@ export const CreateUser: React.FC<any> = (props) => {
 		fileUploaded: false,
 	});
 	const [errorLogMessage, setErrorLogMessage] = useState([]);
+	const isGuidedTourShow = process.env.REACT_APP_ISGUIDEDTOURSHOW;
+	const loggedInUserDetail = getUserDetails();
 
 	useEffect(() => {
 		if (isEditForm === true && editUserDetails) {
@@ -82,7 +87,12 @@ export const CreateUser: React.FC<any> = (props) => {
 	const validateUserForm = (): boolean => {
 		let isValid = true;
 		let errorList: any = {};
-		userDataRequiredFields.forEach((fieldName: string) => {
+		let requireFields = userDataRequiredFields;
+
+		if (isGuidedTourShow === 'false' && isEditForm !== true) {
+			requireFields = freeTrialsRequiredFields;
+		}
+		requireFields.forEach((fieldName: string) => {
 			let fieldError = isFieldValid(fieldName, userFormData[fieldName], t);
 			if (fieldError !== '') {
 				errorList[fieldName] = fieldError;
@@ -115,6 +125,11 @@ export const CreateUser: React.FC<any> = (props) => {
 	const createUser = async (event: any) => {
 		if (validateUserForm() === true) {
 			let createUserPayload: any = prepareApiPayload(userFormData);
+			if (isGuidedTourShow === 'false' && isEditForm !== true) {
+				createUserPayload.roleId = USER_ROLE_ID;
+				createUserPayload.reportingTo = loggedInUserDetail.employeeId;
+				createUserPayload.teamId = loggedInUserDetail.organisationId;
+			}
 			let response: any = {};
 			setLoader(true);
 			if (isEditForm === true) {
