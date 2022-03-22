@@ -253,6 +253,7 @@ export const CreateUser: React.FC<any> = (props) => {
 			enqueueSnackbar(`${t('UsersBulkUpload')}`, { variant: 'error', autoHideDuration: 5000 });
 		}
 	};
+	console.log('');
 	return (
 		<Fragment>
 			<MainDrawer
