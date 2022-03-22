@@ -333,7 +333,7 @@ export default function okrReducer(state = INITIAL_STATE, action) {
 		case actionTypes.TASK_SUCCESS: {
 			return {
 				...state,
-				tasks: action.payload.entityList ? action.payload.entityList : [],
+				tasks: action.payload.entityList,
 				taskStatus: 'success',
 			};
 		}
@@ -342,6 +342,13 @@ export default function okrReducer(state = INITIAL_STATE, action) {
 				...state,
 				tasks: [],
 				taskStatus: 'error',
+			};
+		}
+		case actionTypes.RESET_TASK: {
+			return {
+				...state,
+				tasks: [],
+				taskStatus: '',
 			};
 		}
 		default:

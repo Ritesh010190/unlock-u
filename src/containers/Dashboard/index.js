@@ -57,6 +57,7 @@ import {
 	updateTask,
 	postNewTask,
 	taskCompleted,
+	resetTasks,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import { addAlignmentFilter, updateObjetciveDueDate } from '../../action/alignment';
@@ -273,6 +274,7 @@ const mapDispatchToProps = (dispatch) =>
 			updateTask,
 			postNewTask,
 			taskCompleted,
+			resetTasks,
 		},
 		dispatch
 	);

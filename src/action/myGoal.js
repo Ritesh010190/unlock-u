@@ -808,3 +808,9 @@ export const taskCompleted = (data) => {
 		return taskCompletedAPI(data);
 	};
 };
+
+export const resetTasks = () => {
+	return {
+		type: actionTypes.RESET_TASK,
+	};
+};

@@ -32,6 +32,12 @@ export const Cfr: React.FC<any> = (props) => {
 	};
 
 	React.useEffect(() => {
+		return (() => {
+			props.resetTasks();
+		});
+	}, []);
+
+	React.useEffect(() => {
 		if (selectTab === 'task') {
 			setTabSelected(2);
 		} else if (selectTab === 'notes') {
@@ -40,7 +46,7 @@ export const Cfr: React.FC<any> = (props) => {
 	}, [selectTab]);
 
 	React.useEffect(() => {
-		if (tabSelected === 2) {
+		if (tabSelected === 2 && taskStatus !== 'success') {
 			getAllTask();
 		}
 	}, [tabSelected]);
@@ -58,8 +64,14 @@ export const Cfr: React.FC<any> = (props) => {
 				...taskCount,
 				totalTask: tasks.length,
 				completedTask: tasks.filter((item: any) => item.isCompleted).length,
+			});
+			let addHisotryKey = tasks.map((item: any) => {
+				return {
+					...item,
+					history: item.taskName,
+				}
 			})
-			setAllTasks(tasks);
+			setAllTasks(addHisotryKey);
 		}
 	}, [tasks]);
 
@@ -98,8 +110,24 @@ export const Cfr: React.FC<any> = (props) => {
 		}
 	}
 
-	const handleUpdateTask = () => {
-
+	const handleTaskUpdate = async (task: any) => {
+		let tasksCopy = [...allTasks];
+		let data = { taskId: task.taskId, taskName: task?.taskName.trim() };
+		setLoader(true);
+		let updateTaskResponse = await props.updateTask(data);
+		if (Boolean(updateTaskResponse) && updateTaskResponse.data.status === 200) {
+			showApiMsgs(t('taskUpdate'), 'success');
+			getAllTask();
+			let updateTask = tasksCopy.map((item: any) => {
+				if (item.taskId === task.taskId) {
+					item.isEditMode = false
+				}
+				return item;
+			});
+			setAllTasks(updateTask);
+		} else {
+			showApiMsgs(t('someErrorOccurred'), 'error');
+		}
 	}
 
 	const handleDialogCancelClick = () => {
@@ -149,6 +177,21 @@ export const Cfr: React.FC<any> = (props) => {
 			showApiMsgs(t('taskUpdate'), 'success');
 			getAllTask();
 		}
+	}
+
+	const handleTaskChange = (e: any, index: number) => {
+		const tasksCopy = [...allTasks];
+		const { value } = e.target;
+		tasksCopy[index].taskName = value;
+		tasksCopy[index].isEditMode = true;
+		setAllTasks(tasksCopy);
+	}
+
+	const handleCancelUpdate = (e: any, index: number) => {
+		const tasksCopy = [...allTasks];
+		tasksCopy[index].taskName = tasksCopy[index].history;
+		tasksCopy[index].isEditMode = false;
+		setAllTasks(tasksCopy);
 	}
 
 	return (
@@ -213,9 +256,11 @@ export const Cfr: React.FC<any> = (props) => {
 					<CfrTabPanel value={tabSelected} index={2}>
 						<Tasks
 							handleDeleteTask={handleDeleteTask}
-							updateTask={handleUpdateTask}
+							handleTaskUpdate={handleTaskUpdate}
 							handleCompleteTask={handleCompleteTask}
 							allTasks={allTasks}
+							handleTaskChange={handleTaskChange}
+							handleCancelUpdate={handleCancelUpdate}
 							{...props}
 						/>
 					</CfrTabPanel>

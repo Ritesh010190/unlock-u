@@ -9,15 +9,11 @@ import { NoRecord } from '../NoRecord';
 import NotesImg from '../../../../../images/no-found-notes.svg';
 
 export const Tasks: React.FC<any> = (props) => {
-	const { allTasks, handleDeleteTask, handleCompleteTask } = props;
+	const { allTasks, handleDeleteTask, handleCompleteTask, handleTaskUpdate, handleTaskChange, handleCancelUpdate } = props;
 	const { t } = useTranslation();
 
 	return (
 		<>
-			{/* <AddText {...props} showAvatar={false} placeholderText={t('addTaskPlaceholdarText')} />
-			<Box className='count-head'>
-				<Typography variant='body2'>{t('taskCompletedText', { currentTask: 0, toalTask: 5 })}</Typography>
-			</Box> */}
 			<Box className='tab-panel-inner'>
 				<List className='task-lists'>
 					{allTasks && allTasks.length > 0 && allTasks.map((task: any, index: number) => (
@@ -31,7 +27,7 @@ export const Tasks: React.FC<any> = (props) => {
 									checked={task.isCompleted}
 									onChange={(e) => handleCompleteTask(e, task)}
 								/>
-								<TextField value={task.taskName} />
+								<TextField onChange={(e) => handleTaskChange(e, index)} value={task.taskName} />
 								{task.isEditMode &&
 									<Box className='task-edit-actions'>
 										<OKRButton
@@ -40,6 +36,7 @@ export const Tasks: React.FC<any> = (props) => {
 											handleClick={(e) => {
 												e.preventDefault();
 												e.stopPropagation();
+												handleCancelUpdate(e, index);
 											}}
 										/>
 										<OKRButton
@@ -48,6 +45,7 @@ export const Tasks: React.FC<any> = (props) => {
 											handleClick={(e) => {
 												e.preventDefault();
 												e.stopPropagation();
+												handleTaskUpdate(task);
 											}}
 										/>
 									</Box>
