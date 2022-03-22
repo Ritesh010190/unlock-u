@@ -46,7 +46,6 @@ export const CreateUser: React.FC<any> = (props) => {
 	});
 	const [errorLogMessage, setErrorLogMessage] = useState([]);
 	const isGuidedTourShow = process.env.REACT_APP_ISGUIDEDTOURSHOW;
-	console.log(process.env)
 	const loggedInUserDetail = getUserDetails();
 
 	useEffect(() => {
