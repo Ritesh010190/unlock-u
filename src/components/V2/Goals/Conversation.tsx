@@ -1,4 +1,4 @@
-import { Box } from '@material-ui/core';
+import { Badge, Box } from '@material-ui/core';
 import React, { useState } from 'react';
 import { checkPermission } from '../../../config/rolePermission';
 import { ConversationIcon, EditIcon, NotesIcon, TasksIcon } from '../../../config/svg/CommonSvg';
@@ -25,7 +25,11 @@ export const Conversation: React.FC<any> = (props) => {
 			<OKRButton
 				handleClick={(e) => handleOpen(e)}
 				className={`conversation-btn`}
-				icon={<ConversationIcon />}
+				icon={
+					<Badge variant='dot' className='dot-bubble' color='secondary' invisible={true}>
+						<ConversationIcon />
+					</Badge>
+				}
 				title={'Conversations'}
 			/>
 			<OKRDrawer

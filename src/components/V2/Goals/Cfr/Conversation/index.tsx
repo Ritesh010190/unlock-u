@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { NoRecord } from '../NoRecord';
 import ConversationImg from '../../../../../images/no-found-conversation.svg';
 import { Avatar, Box, Chip, List, ListItem, ListItemAvatar, ListItemText, Typography } from '@material-ui/core';
-import { KebabIcon, LikeIcon } from '../../../../../config/svg/CommonSvg';
+import { KebabIcon, LikeFilledIcon, LikeIcon } from '../../../../../config/svg/CommonSvg';
 import { OKRButton } from '../../../../Common/OKRButton';
 import { ReadMore } from '../ReadMore';
 import { DeleteIcon, EditIcon } from '../../../../Admin/svg/CommonSvgIcon';
@@ -118,7 +118,7 @@ export const Conversation: React.FC<any> = (props) => {
 									icon={<KebabIcon />}
 								/>
 							</Box>
-							<OKRButton className={`like-btn`} text={'7'} icon={<LikeIcon />} />
+							<OKRButton className={`like-btn`} text={'7'} icon={<LikeFilledIcon />} />
 						</Box>
 					</ListItem>
 					<ListItem className='load-more'>
