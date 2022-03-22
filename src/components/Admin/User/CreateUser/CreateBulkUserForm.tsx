@@ -18,6 +18,7 @@ export const CreateBulkUserForm: React.FC<any> = (props) => {
 		setUploadFileData,
 		formError,
 		setValidationInProgress,
+		setLoader,
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
@@ -42,8 +43,10 @@ export const CreateBulkUserForm: React.FC<any> = (props) => {
 			const formData = new FormData();
 			formData.append('formFile', file.filePath);
 			const response = await props.validateBulkFileUpload(formData);
+			setLoader(true);
 			if (response.data && response.data.status === 200) {
 				setValidationInProgress(false);
+				setLoader(false);
 				setUploadFileData({ ...uploadFileData, filePath: file.filePath, fileName: file.fileName, fileUploaded: true });
 				showApiMsgs(t('bulkUploadSuccess'), 'success');
 				return response.data;
@@ -57,6 +60,7 @@ export const CreateBulkUserForm: React.FC<any> = (props) => {
 				const messages = keys.map((item) => responseAPI[item]);
 				showApiMsgs(`${messages} `, 'error');
 				setValidationInProgress(false);
+				setLoader(false);
 			}
 		}
 	};
@@ -75,6 +79,7 @@ export const CreateBulkUserForm: React.FC<any> = (props) => {
 		} else {
 			// setUploadFileData({ ...uploadFileData, filePath: file, fileName: file.name, fileUploaded: true });
 			setValidationInProgress(true);
+			setLoader(true);
 			let fileObj = { filePath: file, fileName: file.name, fileUploaded: true };
 			validateBulkUsers(fileObj);
 		}

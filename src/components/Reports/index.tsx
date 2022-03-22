@@ -48,6 +48,7 @@ const Reports = (props: any) => {
 									color1={'#6C5BFA'}
 									color2={'#8FC3F6'}
 									color3={'#FA989D'}
+									isEngagement={true}
 								/>
 							</ReportTabPanel>
 							<ReportTabPanel value={tabSelected} index={1}>

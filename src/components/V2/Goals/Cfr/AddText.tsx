@@ -4,29 +4,42 @@ import { useTranslation } from 'react-i18next';
 import { AddIconSvg } from '../../../Admin/svg/CommonSvgIcon';
 import { OKRButton } from '../../../Common/OKRButton';
 import { CancelIcon, TickIcon } from '../../../../config/svg/Action';
+import { RichTextWithTagging } from '../../../Common/cfr/RichTextWithTagging';
+import { useState, useEffect } from 'react';
 
 export const AddText: React.FC<any> = (props) => {
-	const { showAvatar, placeholderText, handleSave, handleCancel, setTaskText, taskText } = props;
+	const { showAvatar, placeholderText, handleSave, tabSelected, showEditor, handleCancel, setTaskText, taskText } = props;
 	const { t } = useTranslation();
-
+	const [isEditorVisible, setIsEditorVisible] = useState<any>(false);
+	useEffect(() => {
+		setIsEditorVisible(false);
+	}, [tabSelected]);
 	return (
-		<Box className='comment-edit'>
-			{showAvatar && <Avatar alt='User Avtar'>SG</Avatar>}
-			<TextField
-				id='addTaskTextField'
-				value={taskText}
-				autoFocus
-				fullWidth
-				onChange={(e) => setTaskText(e.target.value)}
-				placeholder={placeholderText}
-				InputProps={{
-					startAdornment: (
-						<InputAdornment position='start'>
-							<AddIconSvg />
-						</InputAdornment>
-					),
-				}}
-			/>
+		<Box className={`add-cfr-text ${isEditorVisible ? 'editor-visible' : ''}`}>
+			{(!isEditorVisible || !showEditor) && (
+				<>
+					{showAvatar && <Avatar alt='User Avtar'>SG</Avatar>}
+					<TextField
+						id='cfr-add-field'
+						value={''}
+						autoFocus
+						fullWidth
+						placeholder={placeholderText}
+						onChange={(e) => setTaskText(e.target.value)}
+						InputProps={{
+							startAdornment: (
+								<InputAdornment position='start'>
+									<AddIconSvg />
+								</InputAdornment>
+							),
+						}}
+						onClick={(e) => {
+							setIsEditorVisible(true);
+						}}
+					/>
+				</>
+			)}
+			{isEditorVisible && showEditor && <RichTextWithTagging {...props} />}
 			<Box className='add-cfr-actions'>
 				{taskText &&
 					<>
@@ -47,6 +60,6 @@ export const AddText: React.FC<any> = (props) => {
 					</>
 				}
 			</Box>
-		</Box>
+		</Box >
 	);
 };

@@ -608,7 +608,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 
 	const handleCoversationClick = () => {
 		setOpenCFR((prev) => !prev);
-	}
+	};
 
 	return (
 		<Fragment>
@@ -1093,7 +1093,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													</Box>
 												</Box>
 												<Box className='okr-col1-right' onClick={(e) => handleUserClickOnCard(e)}>
-													<Conversation selectTab={'conversation'} kr={kr} type={'kr'} {...props}/>
+													<Conversation selectTab={'conversation'} kr={kr} type={'kr'} {...props} />
 												</Box>
 											</ListItem>
 											<ListItem className='okr-col2'>

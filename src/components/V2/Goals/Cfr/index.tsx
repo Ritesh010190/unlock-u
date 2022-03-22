@@ -208,14 +208,26 @@ export const Cfr: React.FC<any> = (props) => {
 					<CfrTabs taskCount={taskCount} {...props} handleTabChange={handleTabChange} tabSelected={tabSelected} />
 					{tabSelected === 0 ? (
 						<>
-							<AddText {...props} showAvatar={true} placeholderText={t('conversationPlaceholdarText')} />
+							<AddText
+								{...props}
+								tabSelected={tabSelected}
+								showEditor={true}
+								showAvatar={true}
+								placeholderText={t('conversationPlaceholdarText')}
+							/>
 							<Box className='count-head'>
 								<Typography variant='body2'>0 {t('commentsLabel')}</Typography>
 							</Box>
 						</>
 					) : tabSelected === 1 ? (
 						<>
-							<AddText {...props} showAvatar={true} placeholderText={t('requestPlaceholdarText')} />
+							<AddText
+								{...props}
+								tabSelected={tabSelected}
+								showEditor={true}
+								showAvatar={true}
+								placeholderText={t('requestPlaceholdarText')}
+							/>
 							<Box className='count-head'>
 								<Typography variant='body2'>0 {t('requestsLabel')}</Typography>
 							</Box>
@@ -237,7 +249,13 @@ export const Cfr: React.FC<any> = (props) => {
 						</>
 					) : tabSelected === 3 ? (
 						<>
-							<AddText {...props} showAvatar={false} placeholderText={t('notesPlaceholdarText')} />
+							<AddText
+								{...props}
+								tabSelected={tabSelected}
+								showEditor={true}
+								showAvatar={false}
+								placeholderText={t('notesPlaceholdarText')}
+							/>
 							<Box className='count-head'>
 								<Typography variant='body2'>0 {t('notesLabel')}</Typography>
 							</Box>
