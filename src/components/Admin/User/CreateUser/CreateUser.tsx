@@ -89,7 +89,7 @@ export const CreateUser: React.FC<any> = (props) => {
 		let errorList: any = {};
 		let requireFields = userDataRequiredFields;
 
-		if (isGuidedTourShow === 'true' && isEditForm !== true) {
+		if (isGuidedTourShow === 'false' && isEditForm !== true) {
 			requireFields = freeTrialsRequiredFields;
 		}
 		requireFields.forEach((fieldName: string) => {
@@ -125,7 +125,7 @@ export const CreateUser: React.FC<any> = (props) => {
 	const createUser = async (event: any) => {
 		if (validateUserForm() === true) {
 			let createUserPayload: any = prepareApiPayload(userFormData);
-			if (isGuidedTourShow === 'true' && isEditForm !== true) {
+			if (isGuidedTourShow === 'false' && isEditForm !== true) {
 				createUserPayload.roleId = USER_ROLE_ID;
 				createUserPayload.reportingTo = loggedInUserDetail.employeeId;
 				createUserPayload.teamId = loggedInUserDetail.organisationId;
