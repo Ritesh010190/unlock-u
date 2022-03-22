@@ -67,7 +67,7 @@ export class RichTextWithTagging extends SampleBase {
 						ref={(richtexteditor) => {
 							this.rteObj = richtexteditor;
 						}}
-						placeholder='Type @ to get the employee list with their email IDs.'
+						placeholder={'+ ' + this.props.placeholderText}
 						created={this.onCreate.bind(this)}
 						actionBegin={this.actionBeginEvent.bind(this)}
 					>

@@ -60,7 +60,7 @@ export const Cfr: React.FC<any> = (props) => {
 			<Box className='okr-drawer-content-inner'>
 				<Box className='cfr-head'>
 					<Box className='okr-name'>
-						<Typography variant='h4'>{type === 'kr' ? t('keyResult') : t('objectiveName')}</Typography>
+						<Typography variant='h4'>{type === 'kr' ? t('keyResultName') : t('objectiveName')}</Typography>
 						<Typography>{type === 'kr' ? kr.keyDescription : okr.objectiveName}</Typography>
 					</Box>
 					<CfrTabs {...props} handleTabChange={handleTabChange} tabSelected={tabSelected} />

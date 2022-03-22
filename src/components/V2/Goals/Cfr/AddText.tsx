@@ -15,7 +15,7 @@ export const AddText: React.FC<any> = (props) => {
 		setIsEditorVisible(false);
 	}, [tabSelected]);
 	return (
-		<Box className={`add-cfr-text ${isEditorVisible ? 'editor-visible' : ''}`}>
+		<Box className={`add-cfr-text ${isEditorVisible && showEditor ? 'editor-visible' : ''}`}>
 			{(!isEditorVisible || !showEditor) && (
 				<>
 					{showAvatar && <Avatar alt='User Avtar'>SG</Avatar>}
@@ -38,7 +38,7 @@ export const AddText: React.FC<any> = (props) => {
 					/>
 				</>
 			)}
-			{isEditorVisible && showEditor && <RichTextWithTagging {...props} />}
+			{isEditorVisible && showEditor && <RichTextWithTagging {...props} placeholder={placeholderText} />}
 			<Box className='add-cfr-actions'>
 				<OKRButton
 					className='add-cfr-cancel'
