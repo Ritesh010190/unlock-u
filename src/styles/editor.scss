@@ -23,7 +23,7 @@
 			border: 0;
 			.e-content {
 				// font-size: $textSize3;
-				// font-family: $fontFamily;
+				font-family: $fontFamily;
 				color: $color3;
 				//line-height: $lineHeightH4;
 				max-height: 130px;
@@ -39,9 +39,9 @@
 			.rte-placeholder {
 				padding: 0.714em 0 !important;
 				//font-size: $textSize3;
-				//font-family: $fontFamily;
+				font-family: $fontFamily;
 				color: $color3;
-				//line-height: $lineHeightH4;
+				line-height: $lineHeightH4;
 			}
 			.e-rte-srctextarea {
 				height: 130px;
