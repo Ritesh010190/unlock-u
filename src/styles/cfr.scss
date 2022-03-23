@@ -306,6 +306,24 @@
 					border: 1.4px solid $color2Light1;
 				}
 			}
+			&.task-view-only{
+				.task-checkbox{
+					&.Mui-checked{
+						&.Mui-disabled {
+							svg{
+								path{
+									fill: $color3Light2;
+								}
+							}
+						}
+					}
+				}
+				&:hover{
+					.MuiInputBase-root{
+						border: 1.4px solid transparent;
+					}
+				}	
+			}
 		}
 		&.completed-task {
 			.task-box {
@@ -336,17 +354,6 @@
 		&:hover {
 			.delete-btn {
 				opacity: 1;
-			}
-		}
-	}
-	&.task-view-only{
-		li{
-			.task-box{
-				&:hover{
-					.MuiInputBase-root{
-						border: 1.4px solid transparent;
-					}
-				}
 			}
 		}
 	}
