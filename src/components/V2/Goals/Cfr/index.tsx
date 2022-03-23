@@ -214,7 +214,7 @@ export const Cfr: React.FC<any> = (props) => {
 			<Box className='okr-drawer-content-inner'>
 				<Box className='cfr-head'>
 					<Box className='okr-name'>
-						<Typography variant='h4'>{type === 2 ? t('keyResult') : t('objectiveName')}</Typography>
+						<Typography variant='h4'>{type === 2 ? t('keyResultName') : t('objectiveName')}</Typography>
 						<Typography>
 							{type === 2 ? kr.keyDescription : okr.objectiveName}
 						</Typography>
