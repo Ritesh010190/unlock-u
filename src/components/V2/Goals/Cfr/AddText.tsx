@@ -6,6 +6,7 @@ import { OKRButton } from '../../../Common/OKRButton';
 import { CancelIcon, TickIcon } from '../../../../config/svg/Action';
 import { RichTextWithTagging } from '../../../Common/cfr/RichTextWithTagging';
 import { useState, useEffect } from 'react';
+import SfEditor from '../../../Admin/CommonComponent/SfEditor/SfEditor';
 
 export const AddText: React.FC<any> = (props) => {
 	const { showAvatar, placeholderText, handleSave, tabSelected, showEditor, handleCancel, setTaskText, taskText } = props;
@@ -39,7 +40,10 @@ export const AddText: React.FC<any> = (props) => {
 					/>
 				</>
 			)}
-			{isEditorVisible && showEditor && <RichTextWithTagging {...props} placeholder={placeholderText} />}
+		
+			{isEditorVisible && showEditor && <Box className='cfr-editior-pane'>
+				<Box className='cfr-control-section' id='rteImage'><SfEditor {...props} enableTagging = {true} placeholder={placeholderText} 
+			handleEditorChange={()=>{}}/></Box></Box>}
 			<Box className='add-cfr-actions'>
 				{taskText &&
 					<>
