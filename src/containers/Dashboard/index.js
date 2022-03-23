@@ -52,6 +52,10 @@ import {
 	getDashboardProgress,
 	getTeamsOkrProgress,
 	getObjectiveDetails,
+	getTasks,
+	deleteTask,
+	updateTask,
+	postNewTask,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import { addAlignmentFilter, updateObjetciveDueDate } from '../../action/alignment';
@@ -261,6 +265,10 @@ const mapDispatchToProps = (dispatch) =>
 			getDashboardProgress,
 			getTeamsOkrProgress,
 			getObjectiveDetails,
+			getTasks,
+			deleteTask,
+			updateTask,
+			postNewTask,
 		},
 		dispatch
 	);
