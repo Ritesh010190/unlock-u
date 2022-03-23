@@ -35,6 +35,7 @@ import {
 import { updateRoute, changeCycleId } from '../action/common';
 import store from '../store/configureStore';
 import Reports from '../containers/Reports';
+import Insight from '../containers/Insight';
 import ResetPassword from '../containers/Guest/ResetPassword';
 import CustomLogin from '../containers/Guest/CustomDomain';
 import SsoLogin from '../containers/SsoLogin';
@@ -363,7 +364,9 @@ export default function AppRoutes(props) {
 				<PrivateRoute path={USER_VIEW} exact component={MyGoal} />
 				<PrivateRoute path={ALIGNMENTMAPS} exact component={AlignmentMap} />
 				<PrivateRoute path={PEOPLEMAPS} exact component={PeopleMap} />
+				{/* <PrivateRoute path={INSIGHT} exact component={Insights} /> */}
 				<PrivateRoute path={REPORTS} exact component={Reports} />
+				<PrivateRoute path={INSIGHT} exact component={Insight} />
 			</RenderRoute>
 		</Switch>
 	);

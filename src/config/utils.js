@@ -6,7 +6,6 @@ import { DollarIcon, EuroIcon, NumbersIcon, PercentageIcon, PoundIcon, RupeeIcon
 import CryptoJS from 'crypto-js'; //imports
 import { Enums } from './enums';
 import ReactGA from 'react-ga';
-
 export const userIdentity = () => {
 	const userDetailsString = getLocalStorageItem('userDetail');
 	if (userDetailsString) {

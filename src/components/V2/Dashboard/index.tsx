@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { Box, Slider, Typography } from '@material-ui/core';
 import '../../../styles/dashboard.scss';
 import './style.scss';
@@ -6,7 +6,6 @@ import { ProfileIcon } from '../../../config/svg/CommonSvg';
 import { useTranslation } from 'react-i18next';
 import { ProgressUpArrow } from '../../../config/svg/ArrowSvg';
 import { ContributorsListPopover } from '../../Common/ContributorsListPopover';
-import { getUserDetails } from '../../../config/utils';
 
 export const Dashboard: React.FC<any> = (props) => {
 	const { listOkrResult, deltaScoreData, handleCardClick, cardDashboard, dashboardProgressData } = props;
@@ -25,9 +24,9 @@ export const Dashboard: React.FC<any> = (props) => {
 	const { t } = useTranslation();
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
-	const [popupView, setPopupView] = useState<number>(0);
 
-	const contributorDetails = deltaScoreData.contributorsLastSevenDaysProgress;
+	const [popupView, setPopupView] = useState<number>(0);
+	const contributorDetails = deltaScoreData && deltaScoreData.contributorsLastSevenDaysProgress;
 	const getCardColor = (progress: any) => {
 		let colorClass = 'grey';
 		if (progress) {

@@ -1,4 +1,4 @@
-import { Box, TextField, Typography, FormLabel } from '@material-ui/core';
+import { Box, TextField, Typography, FormLabel, InputAdornment } from '@material-ui/core';
 import { Autocomplete } from '@material-ui/lab';
 import React, { Fragment, useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -10,7 +10,9 @@ import {
 	NameIcon,
 	ReportingToIcon,
 	TeamsIcon,
+	RolePermissionIcon,
 } from '../../svg/formElementIcons';
+import { EditIcon } from '../../svg/CommonSvgIcon';
 import _ from 'lodash';
 import { MultiSelect } from '../../CommonComponent/MultiSelect';
 import { userDataFields } from '../UsersHelper';
@@ -19,8 +21,11 @@ import { getTooltipLicense, getUserDetails } from '../../../../config/utils';
 import { InformationMessage } from '../../CommonComponent/InformationMessage';
 import { Enums } from '../../../../config/enums';
 import { USER_ROLE_ID } from '../../../../config/users';
+import { OKRButton } from '../../../Common/OKRButton';
+import '../../../Admin/styles/users.scss';
 
 export const CreateUserForm: React.FC<any> = (props) => {
+	const isGuidedTourShow = process.env.REACT_APP_ISGUIDEDTOURSHOW;
 	const {
 		getDesignation,
 		searchEmployee,
@@ -48,8 +53,8 @@ export const CreateUserForm: React.FC<any> = (props) => {
 		roleId: false,
 	});
 	const { t } = useTranslation();
-	const isGuidedTourShow = process.env.REACT_APP_ISGUIDEDTOURSHOW;
 	const loggedInUserDetail = getUserDetails();
+	const [isEditField, setIsEditField] = useState<boolean>(false);
 	useEffect(() => {
 		if (licenseDetailsStatus === '' && (!licenseDetails || Object.keys(licenseDetails).length === 0)) {
 			getLicenseDetails();
@@ -82,7 +87,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 	}, [rolesDataResult]);
 
 	useEffect(() => {
-		if (!listOrgResult || listOrgResult.length === 0) {
+		if (!listOrgResult?.entityList) {
 			fetchOrganizationsList();
 		}
 		if (listOrgResult) {
@@ -104,6 +109,12 @@ export const CreateUserForm: React.FC<any> = (props) => {
 			}
 		}
 	}, [listOrgResult]);
+
+	useEffect(() => {
+		if (!listOrgResult.isSuccess) {
+			fetchOrganizationsList();
+		}
+	}, []);
 
 	/**
 	 * Designation on change funtion to initiate throttle call
@@ -171,11 +182,15 @@ export const CreateUserForm: React.FC<any> = (props) => {
 	const handleChange = (e: any, name: any) => {
 		e.preventDefault();
 		const { target } = e;
-		if (target.value.trim().length > 35) {
+		if (target.value.trim().length > 100) {
 			return false;
 		} else {
 			setUserFieldData(name, target.value);
 		}
+	};
+
+	const handleEditField = () => {
+		setIsEditField(true);
 	};
 
 	return (
@@ -279,7 +294,8 @@ export const CreateUserForm: React.FC<any> = (props) => {
 								}
 								placeholder={t('emailAddressPlaceholder')}
 								error={(formError && formError[userDataFields.emailId]) || ''}
-								disabled={isEditForm === true}
+								// disabled={isEditForm === true}
+								disabled={isEditField === false && isEditForm}
 								helperText={
 									formError &&
 									formError[userDataFields.emailId] && (
@@ -291,12 +307,33 @@ export const CreateUserForm: React.FC<any> = (props) => {
 								value={getUserFieldData(userDataFields.emailId)}
 								name={t('emailAddressLabel')}
 								onChange={(e) => {
-									handleChange(e, userDataFields.emailId);
+									setUserFieldData(userDataFields.emailId, e.target.value);
 								}}
 								InputLabelProps={{
 									shrink: true,
 								}}
-								InputProps={{ 'aria-label': t('emailAddressPlaceholder'), disableUnderline: true }}
+								InputProps={{
+									'aria-label': t('emailAddressPlaceholder'),
+									disableUnderline: true,
+									// endAdornment: <span className='edit-icon-in-label'><EditIcon /></span>,
+									endAdornment: (
+										<span>
+											{isEditForm ? (
+												<span className='edit-icon-in-label' onClick={handleEditField}>
+													{/* {<EditIcon />} */}
+													<OKRButton
+														className='user-edit-icon'
+														// handleClick={(e) => handleMenuClick(e, 'editUser', user)}
+														icon={<EditIcon />}
+														title={t('editUserDetailsText')}
+													/>
+												</span>
+											) : (
+												<></>
+											)}
+										</span>
+									),
+								}}
 							/>
 							<TextField
 								id='employeeID'

@@ -1,8 +1,12 @@
-import React from 'react';
+import React, { useState } from 'react';
 import PropTypes from 'prop-types';
-import { Box, Tab, Tabs } from '@material-ui/core';
+import { Avatar, Box, ListItem, ListItemAvatar, ListItemText, Tab, Tabs, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import { ReportsIcon, TeamReportsIcon, OrgReportsIcon } from './svg/CommonSvgIcon';
+import { ReportsIcon, TeamReportsIcon, OrgReportsIcon, OrgIcon } from './svg/CommonSvgIcon';
+import { PopperMenu } from '../Admin/CommonComponent/PopperMenu';
+import { BottomArrowIcon } from '../Admin/svg/CommonSvgIcon';
+import { getLocalStorageItem } from '../../services/StorageService';
+import { getUserName, getUserDetails, getRandomBackgroundColor, getRandomColor } from '../../config/utils';
 
 export const ReportTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;
@@ -34,13 +38,107 @@ function a11yProps(index: number) {
 }
 
 export const HeaderTabs: React.FC<any> = (props) => {
-	const { handleTabChange = {}, tabSelected = 0 } = props;
+	const { handleTabChange = {}, tabSelected = 0, setTabSelectedTeam, getLeadingTeamsDetails, leadingTeams } = props;
 	const { t } = useTranslation();
+	const [anchorEl, setAnchorEl] = useState(null);
+	const [open, setOpen] = useState<boolean>(false);
+	const loggedInUserDetail = getUserDetails();
+
+	const handleClick = (event: any) => {
+		setAnchorEl(anchorEl ? null : event.currentTarget);
+		setOpen(true);
+		if (!leadingTeams || leadingTeams.length === 0) {
+			prepareTeamsData();
+		}
+	};
+	const prepareTeamsData = async () => {
+		const currentCycleId = getLocalStorageItem('currentCycleId') || 0;
+		let data = `cycleId=${currentCycleId}`;
+		await getLeadingTeamsDetails(data);
+	};
+	const handleClose = (teamId: any) => {
+		setAnchorEl(null);
+		setOpen(false);
+		setTabSelectedTeam(teamId);
+	};
+
 	return (
-		<Tabs className='admin-tabs report-tabs' value={tabSelected} onChange={handleTabChange} aria-label='Report Tabs'>
-			<Tab icon={<ReportsIcon />} label={t('myReportsLabel')} value={0} {...a11yProps(0)} />
-			<Tab icon={<TeamReportsIcon />} label={t('teamReportsLabel')} value={1} {...a11yProps(1)} />
-			<Tab icon={<OrgReportsIcon />} label={t('orgReportLabel')} value={2} {...a11yProps(2)} />
-		</Tabs>
+		<>
+			<Tabs className='admin-tabs report-tabs' value={tabSelected} onChange={handleTabChange} aria-label='Report Tabs'>
+				<Tab icon={<ReportsIcon />} label={t('myReportsLabel')} value={0} {...a11yProps(0)} />
+				{loggedInUserDetail.isTeamLeader !== false && (
+					<Tab
+						aria-haspopup='true'
+						icon={<TeamReportsIcon />}
+						label={
+							<>
+								{t('teamReportsLabel')}
+								{leadingTeams.length > 1 && (
+									<span className='arrowIcon' onClick={handleClick}>
+										<BottomArrowIcon />
+									</span>
+								)}
+							</>
+						}
+						value={1}
+						className={open && leadingTeams.length > 1 ? 'menu-open' : ''}
+						{...a11yProps(1)}
+					/>
+				)}
+				{(loggedInUserDetail.roleId === 1 || loggedInUserDetail.roleId === 2) && (
+					<Tab icon={<OrgReportsIcon />} label={t('orgReportLabel')} value={2} {...a11yProps(2)} />
+				)}
+			</Tabs>
+			<PopperMenu
+				anchorEl={anchorEl}
+				open={open}
+				handleClose={handleClose}
+				connectorIcon={true}
+				popperClassName={'popper-menu popper-menu-type1 popper-team-menu'}
+				popperPlacement={'bottom-start'}
+				{...props}
+				children={
+					<>
+						<ListItem
+							onClick={() => {
+								handleClose('All');
+							}}
+						>
+							<ListItemAvatar>
+								<Avatar className='all-team'>
+									<OrgIcon />
+								</Avatar>
+							</ListItemAvatar>
+							<ListItemText primary={'All Teams'} />
+						</ListItem>
+						{leadingTeams?.map((team: any) => {
+							return (
+								<ListItem
+									onClick={() => {
+										handleClose(team.teamId);
+									}}
+								>
+									<ListItemAvatar>
+										{team.teamLogo ? (
+											<Avatar src={team.teamLogo} />
+										) : (
+											<Avatar
+												style={{
+													backgroundColor: getRandomBackgroundColor(team.backGroundColorCode),
+													color: getRandomColor(team.colorCode),
+												}}
+											>
+												{getUserName({ fullName: team.teamName, firstName: '', lastName: '' })}
+											</Avatar>
+										)}
+									</ListItemAvatar>
+									<ListItemText primary={team.teamName} />
+								</ListItem>
+							);
+						})}
+					</>
+				}
+			></PopperMenu>
+		</>
 	);
 };

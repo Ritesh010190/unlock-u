@@ -565,6 +565,12 @@ export const OkrCard: React.FC<any> = (props) => {
 		return diff.length;
 	};
 
+	useEffect(() => {
+		if (isProgressUpdate) {
+			updateTeamData();
+		}
+	}, [isProgressUpdate]);
+
 	return (
 		<Fragment>
 			<Box className='okr-tabpanel-actions'>

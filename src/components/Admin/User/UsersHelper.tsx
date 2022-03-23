@@ -139,6 +139,8 @@ export const prepareEditUserFormData = (userData: any) => {
 			imagePath: userData.employeeTeamResponses.imagePath,
 			secondaryText: userData.employeeTeamResponses.organisationHead,
 			count: userData.employeeTeamResponses.employeeCount,
+			colorCode: userData.employeeTeamResponses.colorCode,
+			backGroundColorCode: userData.employeeTeamResponses.backGroundColorCode,
 		},
 	];
 	formDefaultData.roleId = [

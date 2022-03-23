@@ -15,7 +15,7 @@
 					background: $secondaryColor2;
 				}
 				.cell-wrap {
-					padding: 1.429em;
+					padding: 1.429em 1.15em;
 					margin-bottom: 0.5em;
 					flex-direction: column;
 					align-items: flex-start;
@@ -271,7 +271,9 @@
 						pointer-events: initial;
 					}
 				}
+				cursor: default;
 			}
+			cursor: default;
 		}
 	}
 	.role-content {
@@ -419,7 +421,7 @@
 #role-card-1 {
 	.MuiFormControl-root.role-title-text-field {
 		.MuiInput-root {
-			padding-left: 14px;
+			padding-left: 10px;
 		}
 	}
 }
@@ -440,7 +442,7 @@
 		border: 1.4px solid $otherColor17Light1;
 		background: #e5e5e5;
 		@include border-radius(6px);
-		padding: 0 13px 0 12.5px;
+		padding: 0 13px 0 9px;
 		&:before,
 		&:after {
 			display: none;

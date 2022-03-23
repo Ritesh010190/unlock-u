@@ -62,6 +62,13 @@ export default function Header(props) {
 				}
 			});
 		}
+		if (
+			props.getPermissionResult &&
+			props.getPermissionResult.employeePermissions &&
+			!props.getPermissionResult.employeePermissions.length
+		) {
+			props.getEmployeePermission();
+		}
 	}, [listOkrResult]);
 
 	if (!userDetail) {
