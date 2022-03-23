@@ -284,6 +284,7 @@ export const ARCHIVE_OKR_FAILED = 'ARCHIVE_OKR_FAILED';
 export const TASK_PENDING = 'TASK_PENDING';
 export const TASK_SUCCESS = 'TASK_SUCCESS';
 export const TASK_FAILED = 'TASK_FAILED';
+export const RESET_TASK = 'RESET_TASK';
 
 /** Dashboard Progress FOR ALL TAB  */
 export const DASHBOARD_PROGRESS_PENDING = 'DASHBOARD_PROGRESS_PENDING';

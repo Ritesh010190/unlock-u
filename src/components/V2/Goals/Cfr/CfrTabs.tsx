@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Box, Tab, Tabs } from '@material-ui/core';
+import { Badge, Box, Tab, Tabs } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { ConversationIcon, NotesIcon, TasksIcon } from '../../../../config/svg/CommonSvg';
 import { PersonalFeedbackIcon } from '../../../../config/svg/PersonalFeedbackSvg';
@@ -35,29 +35,48 @@ function a11yProps(index: number) {
 }
 
 export const CfrTabs: React.FC<any> = (props) => {
-	const { handleTabChange = {}, tabSelected = 0 } = props;
+	const { handleTabChange = {}, tabSelected = 0, taskCount } = props;
 	const { t } = useTranslation();
 	return (
 		<Tabs className='okr-drawer-tabs' value={tabSelected} onChange={handleTabChange} aria-label='Cfr Tabs'>
-			<Tab icon={<ConversationIcon />} label={t('conversationLabel')} value={0} {...a11yProps(0)} />
+			<Tab
+				icon={
+					<Badge variant='dot' className='dot-bubble' color='secondary' invisible={true}>
+						<ConversationIcon />
+					</Badge>
+				}
+				label={t('conversationLabel')}
+				value={0}
+				{...a11yProps(0)}
+			/>
 			{/* <Tab icon={<PersonalFeedbackIcon />} label={t('feedbackLabel')} value={1} {...a11yProps(1)} /> */}
 			<Tab
-				icon={<TasksIcon />}
+				icon={
+					<Badge variant='dot' className='dot-bubble' color='secondary' invisible={true}>
+						<TasksIcon />
+					</Badge>
+				}
 				label={
 					<>
 						{t('tasksLabel')}
-						<span>(3/5)</span>
+						<span className='count-text'>
+							({taskCount.completedTask}/{taskCount.totalTask})
+						</span>
 					</>
 				}
 				value={2}
 				{...a11yProps(2)}
 			/>
 			<Tab
-				icon={<NotesIcon />}
+				icon={
+					<Badge variant='dot' className='dot-bubble' color='secondary' invisible={true}>
+						<NotesIcon />
+					</Badge>
+				}
 				label={
 					<>
 						{t('notesLabel')}
-						<span>(3)</span>
+						<span className='count-text'>(3)</span>
 					</>
 				}
 				value={3}
