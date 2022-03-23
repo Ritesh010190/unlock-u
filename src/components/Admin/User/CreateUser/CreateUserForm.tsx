@@ -15,7 +15,7 @@ import _ from 'lodash';
 import { MultiSelect } from '../../CommonComponent/MultiSelect';
 import { userDataFields } from '../UsersHelper';
 import { NoSearchRecord } from '../../CommonComponent/NoSearchRecord';
-import { getTooltipLicense } from '../../../../config/utils';
+import { getTooltipLicense, getUserDetails } from '../../../../config/utils';
 import { InformationMessage } from '../../CommonComponent/InformationMessage';
 import { Enums } from '../../../../config/enums';
 import { USER_ROLE_ID } from '../../../../config/users';
@@ -48,6 +48,8 @@ export const CreateUserForm: React.FC<any> = (props) => {
 		roleId: false,
 	});
 	const { t } = useTranslation();
+	const isGuidedTourShow = process.env.REACT_APP_ISGUIDEDTOURSHOW;
+	const loggedInUserDetail = getUserDetails();
 	useEffect(() => {
 		if (licenseDetailsStatus === '' && (!licenseDetails || Object.keys(licenseDetails).length === 0)) {
 			getLicenseDetails();
@@ -372,6 +374,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									/>
 								)}
 							/>
+							{(isGuidedTourShow === 'true' || isEditForm === true) && (
 							<Box className='field-col2'>
 								<FormLabel>
 									<ReportingToIcon />
@@ -403,7 +406,9 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									helperText={(formError[userDataFields.reportingTo] && formError[userDataFields.reportingTo]) || ''}
 								/>
 							</Box>
+							)}
 						</Box>
+						{(isGuidedTourShow === 'true' || isEditForm === true) && (
 						<Box className={`drawer-input-field drawer-input-field-col2`}>
 							<Box
 								className={`field-col2 ${
@@ -464,7 +469,9 @@ export const CreateUserForm: React.FC<any> = (props) => {
 								/>
 							</Box>
 						</Box>
+						)}
 					</Box>
+					{(isGuidedTourShow === 'true' || isEditForm === true) && (
 					<Box className='drawer-form-fields-group'>
 						<Box className='field-head'>
 							<Typography variant='h4'>{t('assignRoleLabel')}</Typography>
@@ -527,6 +534,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 							)*/}
 						</Box>
 					</Box>
+					)}
 					<Box className='note-text'>
 						<Typography variant='subtitle1'>
 							<strong>{t('note')}</strong> {t('emailNotify')}

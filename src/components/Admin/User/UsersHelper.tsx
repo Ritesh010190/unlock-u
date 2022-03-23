@@ -37,7 +37,7 @@ export const defaultUserData: UserDataProps = {
 	roleId: 0,
 	teamId: 0,
 };
-
+export const freeTrialsRequiredFields = ['firstName', 'lastName', 'emailId'];
 export const userDataRequiredFields = ['firstName', 'lastName', 'emailId', 'roleId', 'teamId'];
 export const userDataRequiredFieldsErrorMsg: any = {
 	firstName: 'firstNameRequired',
