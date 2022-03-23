@@ -15,7 +15,19 @@ import { OKRButton } from '../Common/OKRButton';
 import { useSnackbar } from 'notistack';
 
 export const ListTooltip: React.FC<any> = (props) => {
-	const { showTasks, taskCompleted, getTasks, objName, description, alignmentMapDescription = false, currentUser, okr, type, kr, tasks } = props;
+	const {
+		showTasks,
+		taskCompleted,
+		getTasks,
+		objName,
+		description,
+		alignmentMapDescription = false,
+		currentUser,
+		okr,
+		type,
+		kr,
+		tasks,
+	} = props;
 	const [anchorEl, setAnchorEl] = React.useState(null);
 	const open = Boolean(anchorEl);
 	const divRef = useRef<any>(null);
@@ -33,7 +45,7 @@ export const ListTooltip: React.FC<any> = (props) => {
 			data = `goalId=${kr.goalKeyId}&goalTypeId=${type}`;
 		}
 		getTasks(data);
-	}
+	};
 
 	React.useEffect(() => {
 		if (tasks && tasks.length && anchorEl) {
@@ -42,14 +54,14 @@ export const ListTooltip: React.FC<any> = (props) => {
 				return {
 					...item,
 					history: item.taskName,
-				}
-			})
+				};
+			});
 			setAllTasks(addHisotryKey);
 		}
 	}, [tasks]);
 
 	React.useEffect(() => {
-		if(anchorEl === null) {
+		if (anchorEl === null) {
 			props.resetTasks && props.resetTasks();
 			setAllTasks([]);
 			setOpenTask(false);
@@ -64,7 +76,7 @@ export const ListTooltip: React.FC<any> = (props) => {
 
 	const handleClickUser = () => {
 		setOpenTask(true);
-	}
+	};
 
 	useEffect(() => {
 		if (!allowTooltip && divRef.current.scrollHeight > divRef.current.offsetHeight) {
@@ -95,22 +107,22 @@ export const ListTooltip: React.FC<any> = (props) => {
 			if (item.taskId === task.taskId) {
 				return {
 					...item,
-					isCompleted: checked
-				}
+					isCompleted: checked,
+				};
 			} else {
 				return {
 					...item,
-				}
+				};
 			}
 		});
 
-		let postData = { taskId: task.taskId, isCompleted: checked }
+		let postData = { taskId: task.taskId, isCompleted: checked };
 		setAllTasks(updateTask);
 		const taskCompleteResponse = await taskCompleted(postData);
 		if (Boolean(taskCompleteResponse) && taskCompleteResponse.data.status === 200) {
 			getAllTask();
 		}
-	}
+	};
 
 	const handleClick = (event: any) => {
 		setAnchorEl(anchorEl ? null : event.currentTarget);
@@ -274,21 +286,23 @@ export const ListTooltip: React.FC<any> = (props) => {
 									<ClickAwayListener onClickAway={handleClose}>
 										{/* <Box className='textarea-expand' dangerouslySetInnerHTML={{ __html: description }}></Box> */}
 										<List className='task-lists tasks-expand'>
-											{allTasks && allTasks.length > 0 && allTasks.map((task: any, index: number) => (
-												<ListItem key={index} className={task.isCompleted ? 'completed-task' : ''}>
-													<Box className='task-box'>
-														<Checkbox
-															className='task-checkbox'
-															icon={<BorderCheckboxIcon />}
-															checkedIcon={<CheckedIcon />}
-															aria-label='Task Checkbox'
-															checked={task.isCompleted}
-															onChange={(e) => handleCompleteTask(e, task)}
-														/>
-														<TextField disabled value={task.taskName} />
-													</Box>
-												</ListItem>
-											))}
+											{allTasks &&
+												allTasks.length > 0 &&
+												allTasks.map((task: any, index: number) => (
+													<ListItem key={index} className={task.isCompleted ? 'completed-task' : ''}>
+														<Box className='task-box'>
+															<Checkbox
+																className='task-checkbox'
+																icon={<BorderCheckboxIcon />}
+																checkedIcon={<CheckedIcon />}
+																aria-label='Task Checkbox'
+																checked={task.isCompleted}
+																onChange={(e) => handleCompleteTask(e, task)}
+															/>
+															<TextField disabled value={task.taskName} />
+														</Box>
+													</ListItem>
+												))}
 										</List>
 									</ClickAwayListener>
 								</Popper>

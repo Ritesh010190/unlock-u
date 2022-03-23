@@ -9,7 +9,16 @@ import { useState, useEffect } from 'react';
 import SfEditor from '../../../Admin/CommonComponent/SfEditor/SfEditor';
 
 export const AddText: React.FC<any> = (props) => {
-	const { showAvatar, placeholderText, handleSave, tabSelected, showEditor, handleCancel, setTaskText, taskText } = props;
+	const {
+		showAvatar,
+		placeholderText,
+		handleSave,
+		tabSelected,
+		showEditor,
+		handleCancel,
+		setTaskText,
+		taskText,
+	} = props;
 	const { t } = useTranslation();
 	const [isEditorVisible, setIsEditorVisible] = useState<any>(false);
 	useEffect(() => {
@@ -40,12 +49,16 @@ export const AddText: React.FC<any> = (props) => {
 					/>
 				</>
 			)}
-		
-			{isEditorVisible && showEditor && <Box className='cfr-editior-pane'>
-				<Box className='cfr-control-section' id='rteImage'><SfEditor {...props} enableTagging = {true} placeholder={placeholderText} 
-			handleEditorChange={()=>{}}/></Box></Box>}
+
+			{isEditorVisible && showEditor && (
+				<Box className='cfr-editior-pane'>
+					<Box className='cfr-control-section' id='rteImage'>
+						<SfEditor {...props} enableTagging={true} placeholder={placeholderText} handleEditorChange={() => {}} />
+					</Box>
+				</Box>
+			)}
 			<Box className='add-cfr-actions'>
-				{taskText &&
+				{taskText && (
 					<>
 						<OKRButton
 							className='add-cfr-cancel'
@@ -56,14 +69,10 @@ export const AddText: React.FC<any> = (props) => {
 								handleCancel();
 							}}
 						/>
-						<OKRButton
-							className='add-cfr-save'
-							icon={<TickIcon />}
-							handleClick={handleSave}
-						/>
+						<OKRButton className='add-cfr-save' icon={<TickIcon />} handleClick={handleSave} />
 					</>
-				}
+				)}
 			</Box>
-		</Box >
+		</Box>
 	);
 };

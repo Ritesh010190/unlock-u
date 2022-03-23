@@ -47,32 +47,32 @@ export default class SfEditor extends SampleBase {
 				this.dialogObj.show();
 			};
 		}
-		console.log(this.props.enableTagging)
-		if(this.props.enableTagging){
-		var tribute = new Tribute({
-			values: (text, cb) => {
-				this.remoteSearch(text, (users) => cb(users));
-			},
-			lookup: 'name',
-			selectTemplate: function (item) {
-				return (
-					'<span class="tagged-name" contenteditable="false" id= "user-id-' +
-					item.original.key +
-					'">@' +
-					item.original.value +
-					'</span>'
-				);
-			},
-			menuItemTemplate: function (item) {
-				return (
-					'<div class="avatar-default"><img src="https://unlockokrblobcdndev.azureedge.net/e648628f-f65c-40cc-8a28-c601daf26a89/ProfileImage/18529316-c242-4e7c-9e03-aa7a2ecaf0ca.jpg" /></div><div class="search-user-info">' +
-					item.string +
-					'<p class="email-text">smrita.gupta@infoprolearning.com</p></div>'
-				);
-			},
-		});
-		tribute.attach(this.rteObj.inputElement);
-	}
+		console.log(this.props.enableTagging);
+		if (this.props.enableTagging) {
+			var tribute = new Tribute({
+				values: (text, cb) => {
+					this.remoteSearch(text, (users) => cb(users));
+				},
+				lookup: 'name',
+				selectTemplate: function (item) {
+					return (
+						'<span class="tagged-name" contenteditable="false" id= "user-id-' +
+						item.original.key +
+						'">@' +
+						item.original.value +
+						'</span>'
+					);
+				},
+				menuItemTemplate: function (item) {
+					return (
+						'<div class="avatar-default"><img src="https://unlockokrblobcdndev.azureedge.net/e648628f-f65c-40cc-8a28-c601daf26a89/ProfileImage/18529316-c242-4e7c-9e03-aa7a2ecaf0ca.jpg" /></div><div class="search-user-info">' +
+						item.string +
+						'<p class="email-text">smrita.gupta@infoprolearning.com</p></div>'
+					);
+				},
+			});
+			tribute.attach(this.rteObj.inputElement);
+		}
 	}
 	dialogCreate() {
 		this.dialogCtn = this.tabObj.element;

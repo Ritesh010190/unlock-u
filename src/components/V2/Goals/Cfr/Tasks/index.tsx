@@ -9,57 +9,71 @@ import { NoRecord } from '../NoRecord';
 import NotesImg from '../../../../../images/no-found-notes.svg';
 
 export const Tasks: React.FC<any> = (props) => {
-	const { allTasks, handleDeleteTask, handleCompleteTask, handleTaskUpdate, handleTaskChange, handleCancelUpdate, canEdit } = props;
+	const {
+		allTasks,
+		handleDeleteTask,
+		handleCompleteTask,
+		handleTaskUpdate,
+		handleTaskChange,
+		handleCancelUpdate,
+		canEdit,
+	} = props;
 	const { t } = useTranslation();
 
 	return (
 		<>
 			<Box className='tab-panel-inner'>
 				<List className='task-lists'>
-					{allTasks && allTasks.length > 0 && allTasks.map((task: any, index: number) => (
-						<ListItem key={index} className= {task.isCompleted ? 'completed-task' : ''}>
-							<Box className='task-box'>
-								<Checkbox
-									className='task-checkbox'
-									icon={<BorderCheckboxIcon />}
-									checkedIcon={<CheckedIcon />}
-									aria-label='Task Checkbox'
-									checked={task.isCompleted}
-									disabled={!canEdit}
-									onChange={(e) => handleCompleteTask(e, task)}
-								/>
-								<TextField disabled={!canEdit} onChange={(e) => handleTaskChange(e, index)} value={task.taskName} />
-								{task.isEditMode &&
-									<Box className='task-edit-actions'>
-										<OKRButton
-											className='task-edit-cancel'
-											icon={<CancelIcon />}
-											handleClick={(e) => {
-												e.preventDefault();
-												e.stopPropagation();
-												handleCancelUpdate(e, index);
-											}}
-										/>
-										<OKRButton
-											className='task-edit-save'
-											icon={<TickIcon />}
-											handleClick={(e) => {
-												e.preventDefault();
-												e.stopPropagation();
-												handleTaskUpdate(task);
-											}}
-										/>
-									</Box>
-								}
-							</Box>
-							{canEdit &&
-								<OKRButton handleClick={(e) => handleDeleteTask(e, task)} className='delete-btn' icon={<DeleteIcon />} />
-							}
-						</ListItem>
-					))}
+					{allTasks &&
+						allTasks.length > 0 &&
+						allTasks.map((task: any, index: number) => (
+							<ListItem key={index} className={task.isCompleted ? 'completed-task' : ''}>
+								<Box className='task-box'>
+									<Checkbox
+										className='task-checkbox'
+										icon={<BorderCheckboxIcon />}
+										checkedIcon={<CheckedIcon />}
+										aria-label='Task Checkbox'
+										checked={task.isCompleted}
+										disabled={!canEdit}
+										onChange={(e) => handleCompleteTask(e, task)}
+									/>
+									<TextField disabled={!canEdit} onChange={(e) => handleTaskChange(e, index)} value={task.taskName} />
+									{task.isEditMode && (
+										<Box className='task-edit-actions'>
+											<OKRButton
+												className='task-edit-cancel'
+												icon={<CancelIcon />}
+												handleClick={(e) => {
+													e.preventDefault();
+													e.stopPropagation();
+													handleCancelUpdate(e, index);
+												}}
+											/>
+											<OKRButton
+												className='task-edit-save'
+												icon={<TickIcon />}
+												handleClick={(e) => {
+													e.preventDefault();
+													e.stopPropagation();
+													handleTaskUpdate(task);
+												}}
+											/>
+										</Box>
+									)}
+								</Box>
+								{canEdit && (
+									<OKRButton
+										handleClick={(e) => handleDeleteTask(e, task)}
+										className='delete-btn'
+										icon={<DeleteIcon />}
+									/>
+								)}
+							</ListItem>
+						))}
 				</List>
 			</Box>
-			{props.taskStatus === 'success' && allTasks.length === 0 &&
+			{props.taskStatus === 'success' && allTasks.length === 0 && (
 				<Box className='tab-panel-inner no-record-available'>
 					<NoRecord
 						{...props}
@@ -69,7 +83,7 @@ export const Tasks: React.FC<any> = (props) => {
 						noImgWidth={148}
 					/>
 				</Box>
-			}
+			)}
 		</>
 	);
 };
