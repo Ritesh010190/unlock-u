@@ -8,7 +8,7 @@ import { RichTextWithTagging } from '../../../Common/cfr/RichTextWithTagging';
 import { useState, useEffect } from 'react';
 
 export const AddText: React.FC<any> = (props) => {
-	const { showAvatar, placeholderText, tabSelected, showEditor } = props;
+	const { showAvatar, placeholderText, handleSave, tabSelected, showEditor, handleCancel, setTaskText, taskText } = props;
 	const { t } = useTranslation();
 	const [isEditorVisible, setIsEditorVisible] = useState<any>(false);
 	useEffect(() => {
@@ -21,10 +21,11 @@ export const AddText: React.FC<any> = (props) => {
 					{showAvatar && <Avatar alt='User Avtar'>SG</Avatar>}
 					<TextField
 						id='cfr-add-field'
-						value={''}
+						value={taskText}
 						autoFocus
 						fullWidth
 						placeholder={placeholderText}
+						onChange={(e) => setTaskText(e.target.value)}
 						InputProps={{
 							startAdornment: (
 								<InputAdornment position='start'>
@@ -40,23 +41,25 @@ export const AddText: React.FC<any> = (props) => {
 			)}
 			{isEditorVisible && showEditor && <RichTextWithTagging {...props} placeholder={placeholderText} />}
 			<Box className='add-cfr-actions'>
-				<OKRButton
-					className='add-cfr-cancel'
-					icon={<CancelIcon />}
-					handleClick={(e) => {
-						e.preventDefault();
-						e.stopPropagation();
-					}}
-				/>
-				<OKRButton
-					className='add-cfr-save'
-					icon={<TickIcon />}
-					handleClick={(e) => {
-						e.preventDefault();
-						e.stopPropagation();
-					}}
-				/>
+				{taskText &&
+					<>
+						<OKRButton
+							className='add-cfr-cancel'
+							icon={<CancelIcon />}
+							handleClick={(e) => {
+								e.preventDefault();
+								e.stopPropagation();
+								handleCancel();
+							}}
+						/>
+						<OKRButton
+							className='add-cfr-save'
+							icon={<TickIcon />}
+							handleClick={handleSave}
+						/>
+					</>
+				}
 			</Box>
-		</Box>
+		</Box >
 	);
 };

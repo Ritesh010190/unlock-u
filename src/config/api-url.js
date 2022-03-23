@@ -230,3 +230,4 @@ export const LEADING_TEAM = `${OkrReports}/MyOkrProgressReport/LeadingTeam`;
 export const OBJECTIVE_TASK = `${OkrTask}/task`;
 export const DELETE_TASK = `${OkrTask}/task`;
 export const UPDATE_TASK = `${OkrTask}/task`;
+export const TASK_COMPLETED = `${OkrTask}/task/taskCompleted`;
