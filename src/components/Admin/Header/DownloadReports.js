@@ -64,7 +64,7 @@ export default function DownloadReports(props) {
 
 	return (
 		<Fragment>
-			{userDetail && userDetail.loggedInAs && userDetail.loggedInAs === 'Admin' && (
+			{userDetail && userDetail.roleId && userDetail.roleId === 1 && (
 				<Fragment>
 					<MenuItem className='reports-download'>
 						<DownloadIcon />

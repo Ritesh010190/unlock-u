@@ -95,7 +95,7 @@ export const IndividualKr: React.FC<any> = (props) => {
 			handleClose();
 			let selectedTeamsData: any[] = [];
 			completeOrgData.forEach((child: any) => {
-				if (modalProps.data.selectedT.indexOf(child.id) !== -1 && child.isAlreadyAligned !== true) {
+				if (modalProps.data.selectedT.indexOf(child.id) !== -1) {
 					selectedTeamsData.push(child);
 				}
 			});
@@ -150,7 +150,7 @@ export const IndividualKr: React.FC<any> = (props) => {
 			handleClose();
 			let selectedTeamsData: any[] = [];
 			completeOrgData.forEach((child: any) => {
-				if (selectedT.indexOf(child.id) !== -1 && child.isAlreadyAligned !== true) {
+				if (selectedT.indexOf(child.id) !== -1) {
 					selectedTeamsData.push(child);
 				}
 			});
@@ -166,7 +166,7 @@ export const IndividualKr: React.FC<any> = (props) => {
 		});
 		let selectedTeamsData: any[] = [];
 		completeOrgData.forEach((child: any) => {
-			if (selectedT.indexOf(child.id) !== -1 && child.isAlreadyAligned !== true) {
+			if (selectedT.indexOf(child.id) !== -1) {
 				selectedTeamsData.push(child);
 			}
 		});
