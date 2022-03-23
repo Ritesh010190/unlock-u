@@ -25,11 +25,16 @@
 .cfr-head {
 	padding: 1.5em 5em 1.125em;
 	@include box-shadow(0px 0px 5px $color3Light4);
-	.comment-edit {
+
+	.add-cfr-text {
 		@include flex;
 		align-items: center;
 		margin-bottom: 1.25em;
 		position: relative;
+		width: 100%;
+		&.editor-visible {
+			margin-bottom: 2.5em;
+		}
 		.MuiInputBase-root {
 			padding: 0em 1em;
 			border: 1.4px solid $color2Light1;
@@ -39,6 +44,14 @@
 			&:before,
 			&:after {
 				display: none;
+			}
+			.MuiInputBase-input {
+				padding-top: 10px;
+				padding-bottom: 10px;
+				font-weight: 400;
+				font-size: $textSize3;
+				line-height: $lineHeightSmall2;
+				color: $color3;
 			}
 			&.MuiInputBase-adornedStart {
 				padding-left: 5px;
@@ -66,6 +79,7 @@
 			width: 30px;
 			height: 30px;
 			margin-right: 1.28em;
+			line-height: 30px;
 		}
 		.add-cfr-actions {
 			position: absolute;
@@ -95,7 +109,7 @@
 					}
 				}
 				&.add-cfr-save {
-					border-radius: 0px 4px 4px 4px;
+					//border-radius: 0px 4px 4px 4px;
 					background: $color1;
 				}
 			}
@@ -139,13 +153,20 @@
 			svg {
 				width: 1em;
 				height: 1em;
-				margin: 0 0.3125em 0 0;
+				margin: 0 0 0 0;
 			}
-			span {
+			span.count-text {
 				font-size: $textSize2;
 				line-height: $lineHeightSmall;
 				font-weight: $fontWeightMed;
 				margin-left: 2px;
+			}
+			.dot-bubble {
+				margin: 0 0.3125em 0 0;
+				.MuiBadge-anchorOriginTopRightRectangle {
+					top: 2px;
+					right: 2px;
+				}
 			}
 		}
 		svg {
@@ -334,7 +355,7 @@
 /**notes list css start here**/
 .cfr-list {
 	padding: 0;
-	li {
+	> li {
 		padding: 0;
 		border-bottom: 1px solid $color2Light1;
 		display: block;
@@ -358,11 +379,37 @@
 			font-size: $textSize3;
 			font-family: $fontFamily;
 			//margin-bottom: 0.5em;
+			h1 {
+				color: $color3;
+			}
 			a {
 				color: $color1;
 			}
 			strong {
 				font-weight: $fontWeightBold;
+			}
+			em,
+			i {
+				font-style: italic;
+			}
+			ul,
+			ol {
+				margin: 0 0 0 1.07em;
+				li {
+					margin: 0 0 0.35em 0;
+					list-style-type: disc;
+					padding-left: 0;
+				}
+			}
+			ol {
+				li {
+					list-style-type: decimal;
+				}
+			}
+			blockquote {
+				border-left: 5px solid $color3;
+				margin: 5px 0;
+				padding: 5px;
 			}
 		}
 		.collapse-content {
@@ -430,44 +477,53 @@
 		overflow-wrap: break-word;
 	}
 	&.comment-list {
-		li {
+		> li {
 			@include flex;
 			align-items: flex-start;
 			border-bottom: 0;
-			margin-bottom: 25px;
+			margin-bottom: 1.5625em;
 			.MuiAvatar-root {
-				margin-right: 18px;
-				margin-top: 20px;
+				margin-right: 1.125em;
+				margin-top: 1.25em;
 				width: 30px;
 				height: 30px;
-				line-height: 27px;
+				line-height: $lineHeightH3;
 			}
 			.author-name {
 				margin-bottom: 2px;
 			}
+			.timestamp {
+				p {
+					&:nth-child(2) {
+						&::before {
+							width: 1px;
+						}
+					}
+				}
+			}
 			.cfr-list-inner {
 				background: #f4f8ff;
 				@include border-radius(6px);
-				padding: 15px 10px 20px 20px;
+				padding: 0.9375em 0.625em 1.25em 1.25em;
 				.collapse-content {
-					margin: 18px 0 0 0;
+					margin: 1.125em 0 0 0;
 				}
 			}
 			button.menu-btn {
 				margin-top: -2px;
 			}
 			.like-btn {
-				margin-top: 10px;
-				border: 1.4px solid rgba(161, 171, 185, 0.5);
+				margin-top: 0.625em;
+				border: 1.4px solid $color2Light1;
 				background: $backgroundColor1;
 				height: auto;
 				min-height: 26px;
-				border-radius: 100px;
-				padding: 0px 10px;
+				@include border-radius(100px);
+				padding: 0px 0.78em;
 				line-height: 26px;
 				color: $color1;
-				font-size: 14px;
-				font-weight: bold;
+				font-size: $textSize3;
+				font-weight: $fontWeightBold;
 				svg {
 					width: 16px;
 					height: 16px;
@@ -477,6 +533,48 @@
 					}
 				}
 			}
+			.progress-notes {
+				background: $color9Light2;
+				@include border-radius(6px);
+				height: 1.5em;
+				margin-top: 0.83em;
+
+				.MuiChip-label {
+					line-height: $lineHeightSmall;
+					font-weight: $fontWeightBold;
+					font-family: $fontFamily;
+					padding-left: 0.58em;
+					padding-right: 0.58em;
+					opacity: 0.5;
+					letter-spacing: 0.1px;
+				}
+			}
+			&.load-more {
+				justify-content: center;
+				.load-more-btn {
+					padding: 0 1.5625em;
+					font-size: $textSize2;
+					font-weight: $fontWeightMed;
+					font-family: $fontFamily;
+					background: $backgroundColor1;
+					&:hover {
+						background: $backgroundColor1;
+					}
+					.MuiTouchRipple-root {
+						display: none;
+					}
+				}
+				&::before {
+					content: '';
+					width: calc(100% - 48px);
+					height: 1.4px;
+					background: $color10;
+					position: absolute;
+					left: 48px;
+					top: 50%;
+					@include transform(translate(0px, -50%));
+				}
+			}
 		}
 	}
 }
@@ -484,7 +582,7 @@
 .popper-menu {
 	&.popper-cfr-menu {
 		z-index: 9999;
-		max-width: 180px;
+		max-width: 180px !important;
 		min-width: 180px;
 		.MuiPaper-root {
 			@include box-shadow(0px 10px 30px $color3Light3);

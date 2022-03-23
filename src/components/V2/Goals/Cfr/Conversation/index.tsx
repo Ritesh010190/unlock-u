@@ -2,8 +2,8 @@ import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 import { NoRecord } from '../NoRecord';
 import ConversationImg from '../../../../../images/no-found-conversation.svg';
-import { Avatar, Box, List, ListItem, ListItemAvatar, ListItemText, Typography } from '@material-ui/core';
-import { KebabIcon, LikeIcon } from '../../../../../config/svg/CommonSvg';
+import { Avatar, Box, Chip, List, ListItem, ListItemAvatar, ListItemText, Typography } from '@material-ui/core';
+import { KebabIcon, LikeFilledIcon, LikeIcon } from '../../../../../config/svg/CommonSvg';
 import { OKRButton } from '../../../../Common/OKRButton';
 import { ReadMore } from '../ReadMore';
 import { DeleteIcon, EditIcon } from '../../../../Admin/svg/CommonSvgIcon';
@@ -49,15 +49,32 @@ export const Conversation: React.FC<any> = (props) => {
 										<ReadMore
 											text={
 												<>
-													<a href='#'>@Darlene</a> uses this analogy to express how the Key Results of senior colleagues
-													become the Objectives of those under them. Obj are defined as what you want to achieve; these
-													outcomes should be expressed in a strong, motivating way.uses this analogy to express how the
-													Key Results of senior colleagues become the Objectives of those under them. Obj are defined as
-													what you want to achieve; these outcomes should be expressed in a strong, motivating way.
+													<a href='#'>@Darlene</a> uses this <em>analogy</em> to express how the Key Results of senior
+													colleagues become the Objectives of those under them. <strong>Obj</strong> are defined as what
+													you want to achieve; these outcomes<p>should</p> be expressed in a <i>strong</i>, motivating{' '}
+													<u>way</u>
+													.uses this analogy to express how the Key Results of senior colleagues become the Objectives
+													of those under them. Obj are defined as what you want to achieve; these outcomes should be
+													expressed in a strong, motivating way.
+													<ul>
+														<li>sdas</li>
+														<li>sdas</li>
+													</ul>{' '}
+													<ol>
+														<li>sdas</li>
+														<li>sdas</li>
+													</ol>
+													<h1>sd</h1>
+													<h2>sdasd</h2>
+													<h3>sdasd</h3>
+													<h4>sdasd</h4>
+													<h5>sdasd</h5>
+													<blockquote>express how the Key</blockquote>
 												</>
 											}
 										/>
 									</Box>
+									<Chip className={'progress-notes'} label={t('progressNoteLabel')} />
 								</Box>
 								<OKRButton
 									className={`menu-btn ${open ? 'active' : ''}`}
@@ -93,6 +110,7 @@ export const Conversation: React.FC<any> = (props) => {
 											}
 										/>
 									</Box>
+									<Chip className={'progress-notes'} label={t('progressNoteLabel')} />
 								</Box>
 								<OKRButton
 									className={`menu-btn ${open ? 'active' : ''}`}
@@ -100,8 +118,11 @@ export const Conversation: React.FC<any> = (props) => {
 									icon={<KebabIcon />}
 								/>
 							</Box>
-							<OKRButton className={`like-btn`} text={'7'} icon={<LikeIcon />} />
+							<OKRButton className={`like-btn`} text={'7'} icon={<LikeFilledIcon />} />
 						</Box>
+					</ListItem>
+					<ListItem className='load-more'>
+						<OKRButton className={`load-more-btn`} text={t('loadMore')} />
 					</ListItem>
 				</List>
 				<PopperMenu
@@ -116,7 +137,7 @@ export const Conversation: React.FC<any> = (props) => {
 								<ListItemAvatar>
 									<EditIcon />
 								</ListItemAvatar>
-								<ListItemText primary={t('editNotes')} />
+								<ListItemText primary={t('editCommentLabel')} />
 							</ListItem>
 							<ListItem>
 								<ListItemAvatar>

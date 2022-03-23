@@ -32,7 +32,7 @@ export const Cfr: React.FC<any> = (props) => {
 	}, [selectTab]);
 
 	React.useEffect(() => {
-		if (tabSelected === 2){
+		if (tabSelected === 2) {
 			getAllTask();
 		}
 	}, [tabSelected]);
@@ -44,15 +44,15 @@ export const Cfr: React.FC<any> = (props) => {
 		});
 	};
 
-	const getAllTask = async() => {
-		let data = `goalId=${okr.goalObjectiveId}&goalTypeId=${okr.goalTypeId}`
+	const getAllTask = async () => {
+		let data = `goalId=${okr.goalObjectiveId}&goalTypeId=${okr.goalTypeId}`;
 		setLoader(true);
 		const response = await getTasks(data);
 		if (Boolean(response) && response.data && response.data) {
 			setAllTasks(response.data.entityList);
 			setLoader(false);
 		}
-	}
+	};
 
 	return (
 		<Box className='okr-drawer-content '>
@@ -60,36 +60,58 @@ export const Cfr: React.FC<any> = (props) => {
 			<Box className='okr-drawer-content-inner'>
 				<Box className='cfr-head'>
 					<Box className='okr-name'>
-						<Typography variant='h4'>{type === 'kr' ? t('keyResult') : t('objectiveName')}</Typography>
-						<Typography>
-							{type === 'kr' ? kr.keyDescription : okr.objectiveName}
-						</Typography>
+						<Typography variant='h4'>{type === 'kr' ? t('keyResultName') : t('objectiveName')}</Typography>
+						<Typography>{type === 'kr' ? kr.keyDescription : okr.objectiveName}</Typography>
 					</Box>
 					<CfrTabs {...props} handleTabChange={handleTabChange} tabSelected={tabSelected} />
 					{tabSelected === 0 ? (
 						<>
-							<AddText {...props} showAvatar={true} placeholderText={t('conversationPlaceholdarText')} />
+							<AddText
+								{...props}
+								tabSelected={tabSelected}
+								showEditor={true}
+								showAvatar={true}
+								placeholderText={t('conversationPlaceholdarText')}
+							/>
 							<Box className='count-head'>
 								<Typography variant='body2'>0 {t('commentsLabel')}</Typography>
 							</Box>
 						</>
 					) : tabSelected === 1 ? (
 						<>
-							<AddText {...props} showAvatar={true} placeholderText={t('requestPlaceholdarText')} />
+							<AddText
+								{...props}
+								tabSelected={tabSelected}
+								showEditor={true}
+								showAvatar={true}
+								placeholderText={t('requestPlaceholdarText')}
+							/>
 							<Box className='count-head'>
 								<Typography variant='body2'>0 {t('requestsLabel')}</Typography>
 							</Box>
 						</>
 					) : tabSelected === 2 ? (
 						<>
-							<AddText {...props} showAvatar={false} placeholderText={t('addTaskPlaceholdarText')} />
+							<AddText
+								{...props}
+								tabSelected={tabSelected}
+								showEditor={false}
+								showAvatar={false}
+								placeholderText={t('addTaskPlaceholdarText')}
+							/>
 							<Box className='count-head'>
 								<Typography variant='body2'>{t('taskCompletedText', { currentTask: 0, toalTask: 5 })}</Typography>
 							</Box>
 						</>
 					) : tabSelected === 3 ? (
 						<>
-							<AddText {...props} showAvatar={false} placeholderText={t('notesPlaceholdarText')} />
+							<AddText
+								{...props}
+								tabSelected={tabSelected}
+								showEditor={true}
+								showAvatar={false}
+								placeholderText={t('notesPlaceholdarText')}
+							/>
 							<Box className='count-head'>
 								<Typography variant='body2'>0 {t('notesLabel')}</Typography>
 							</Box>

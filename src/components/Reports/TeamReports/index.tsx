@@ -210,7 +210,7 @@ const TeamReports = (props: any) => {
 		setResetClicked(false);
 		setDropDownClicked(false);
 		const apiRes = await getTeamOkrProgressDetails(data);
-		if (apiRes && apiRes.data.status === 200) {
+		if (apiRes && (apiRes.data.status === 200 || apiRes.data.status === 204)) {
 			setOverAllProgress(apiRes.data.entity.teamProgressOverall);
 			setReportsData(apiRes.data.entity);
 			if (currentTeamList.length === 1) {
@@ -352,6 +352,7 @@ const TeamReports = (props: any) => {
 				color1={'#8FC3F6'}
 				color2={'#FA989D'}
 				color3={'#45E7BA'}
+				isEngagement={true}
 			/>
 			{/* <TeamLoadDistribution {...props} /> */}
 		</>
