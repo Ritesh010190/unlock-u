@@ -9,7 +9,7 @@ import { NoRecord } from '../NoRecord';
 import NotesImg from '../../../../../images/no-found-notes.svg';
 
 export const Tasks: React.FC<any> = (props) => {
-	const { allTasks, handleDeleteTask, handleCompleteTask, handleTaskUpdate, handleTaskChange, handleCancelUpdate } = props;
+	const { allTasks, handleDeleteTask, handleCompleteTask, handleTaskUpdate, handleTaskChange, handleCancelUpdate, canEdit } = props;
 	const { t } = useTranslation();
 
 	return (
@@ -25,9 +25,10 @@ export const Tasks: React.FC<any> = (props) => {
 									checkedIcon={<CheckedIcon />}
 									aria-label='Task Checkbox'
 									checked={task.isCompleted}
+									disabled={!canEdit}
 									onChange={(e) => handleCompleteTask(e, task)}
 								/>
-								<TextField onChange={(e) => handleTaskChange(e, index)} value={task.taskName} />
+								<TextField disabled={!canEdit} onChange={(e) => handleTaskChange(e, index)} value={task.taskName} />
 								{task.isEditMode &&
 									<Box className='task-edit-actions'>
 										<OKRButton
@@ -51,7 +52,9 @@ export const Tasks: React.FC<any> = (props) => {
 									</Box>
 								}
 							</Box>
-							<OKRButton handleClick={(e) => handleDeleteTask(e, task)} className='delete-btn' icon={<DeleteIcon />} />
+							{canEdit &&
+								<OKRButton handleClick={(e) => handleDeleteTask(e, task)} className='delete-btn' icon={<DeleteIcon />} />
+							}
 						</ListItem>
 					))}
 				</List>

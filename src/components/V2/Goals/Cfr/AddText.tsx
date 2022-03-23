@@ -21,7 +21,7 @@ export const AddText: React.FC<any> = (props) => {
 					{showAvatar && <Avatar alt='User Avtar'>SG</Avatar>}
 					<TextField
 						id='cfr-add-field'
-						value={''}
+						value={taskText}
 						autoFocus
 						fullWidth
 						placeholder={placeholderText}

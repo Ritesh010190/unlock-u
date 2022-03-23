@@ -23,6 +23,7 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 		settingBtnclassName,
 		openCFR,
 		setOpenCFR,
+		peopleViewActions,
 	} = props;
 	const keyData = type === 2 ? kr : okr;
 	const id = type === 1 ? okr.goalObjectiveId : keyData.goalKeyId;
@@ -90,7 +91,7 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 		<>
 			{checkPermission(props.getPermissionResult?.employeePermissions, editOkrs) ? (
 				<Box className='okr-field-actions'>
-					{isOnlyEdit === true && (
+					{!peopleViewActions && isOnlyEdit === true && (
 						<OKRButton
 							className={`edit-btn ${keyData.edit ? 'edit-active' : ''} `}
 							icon={<EditIcon />}
@@ -98,7 +99,7 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 							handleClick={(e: any) => handleListAction(e, okr, kr, type)}
 						/>
 					)}
-					{!isOnlyEdit && (
+					{!peopleViewActions && !isOnlyEdit && (
 						<OKRButton
 							className={`edit-btn ${keyData.edit ? 'edit-active' : ''} `}
 							icon={<EditIcon />}
@@ -106,7 +107,7 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 							handleClick={(e: any) => handleListAction(e, okr, kr, type)}
 						/>
 					)}
-					{!isOnlyEdit && (
+					{!peopleViewActions && !isOnlyEdit && (
 						<OKRButton
 							className={settingBtnclassName ? settingBtnclassName : 'settings-btn'}
 							icon={<SettingsIcon />}

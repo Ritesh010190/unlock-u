@@ -11,6 +11,7 @@ import { useSnackbar } from 'notistack';
 import LinearLoader from '../../../Common/Loader';
 import { DialogComponent } from '../../../Admin/CommonComponent/DialogComponent';
 import { Enums } from '../../../../config/enums';
+import { getCurrentUserDetails } from '../../../../config/utils';
 
 export const Cfr: React.FC<any> = (props) => {
 	const { okr, kr, type, selectTab, getTasks, postNewTask, tasks, taskStatus, taskCompleted, deleteTask } = props;
@@ -26,6 +27,7 @@ export const Cfr: React.FC<any> = (props) => {
 	const [deleteSelected, setDeleteSelected] = React.useState<any>({});
 	const { enqueueSnackbar } = useSnackbar();
 	const [openDeleteDialog, setOpenDeleteDialog] = React.useState<boolean>(false);
+	const currentUser = getCurrentUserDetails();
 
 	const handleTabChange = (event: any, newValue: Number) => {
 		setTabSelected(newValue);
@@ -83,8 +85,13 @@ export const Cfr: React.FC<any> = (props) => {
 		}
 	}, [taskStatus]);
 
-	const getAllTask = async () => {
-		let data = `goalId=${okr.goalObjectiveId}&goalTypeId=${type}`
+	const getAllTask = () => {
+		let data = {};
+		if (type === 1) {
+			data = `goalId=${okr.goalObjectiveId}&goalTypeId=${type}`;
+		} else if (type === 2) {
+			data = `goalId=${kr.goalKeyId}&goalTypeId=${type}`;
+		}
 		getTasks(data);
 	}
 
@@ -137,7 +144,7 @@ export const Cfr: React.FC<any> = (props) => {
 	const handleAddNewTask = async () => {
 		let newTask = {
 			"goalTypeId": type,
-			"goalId": type === 1 && okr.goalObjectiveId,
+			"goalId": type === 1 ? okr.goalObjectiveId : kr.goalKeyId,
 			"taskName": taskText,
 			"isCompleted": false,
 		}
@@ -194,6 +201,13 @@ export const Cfr: React.FC<any> = (props) => {
 		setAllTasks(tasksCopy);
 	}
 
+	const canEditOrModify = () => {
+		if (currentUser) {
+			return false;
+		}
+		return true;
+	}
+
 	return (
 		<Box className='okr-drawer-content '>
 			{loader && <LinearLoader />}
@@ -214,6 +228,8 @@ export const Cfr: React.FC<any> = (props) => {
 								showEditor={true}
 								showAvatar={true}
 								placeholderText={t('conversationPlaceholdarText')}
+								setTaskText={setTaskText}
+								taskText={taskText}
 							/>
 							<Box className='count-head'>
 								<Typography variant='body2'>0 {t('commentsLabel')}</Typography>
@@ -234,17 +250,21 @@ export const Cfr: React.FC<any> = (props) => {
 						</>
 					) : tabSelected === 2 ? (
 						<>
-							<AddText
-								{...props}
-								handleSave={handleAddNewTask}
-								handleCancel={handleCancelTask}
-								showAvatar={false}
-								placeholderText={t('addTaskPlaceholdarText')}
-								setTaskText={setTaskText}
-								taskText={taskText}
-							/>
+							{canEditOrModify() &&
+								<AddText
+									{...props}
+									handleSave={handleAddNewTask}
+									handleCancel={handleCancelTask}
+									showAvatar={false}
+									placeholderText={t('addTaskPlaceholdarText')}
+									setTaskText={setTaskText}
+									taskText={taskText}
+								/>
+							}
 							<Box className='count-head'>
-								<Typography variant='body2'>{t('taskCompletedText', { currentTask: taskCount.completedTask, toalTask: taskCount.totalTask })}</Typography>
+								{taskCount.totalTask > 0 &&
+									<Typography variant='body2'>{t('taskCompletedText', { currentTask: taskCount.completedTask, toalTask: taskCount.totalTask })}</Typography>
+								}
 							</Box>
 						</>
 					) : tabSelected === 3 ? (
@@ -279,6 +299,7 @@ export const Cfr: React.FC<any> = (props) => {
 							allTasks={allTasks}
 							handleTaskChange={handleTaskChange}
 							handleCancelUpdate={handleCancelUpdate}
+							canEdit={canEditOrModify()}
 							{...props}
 						/>
 					</CfrTabPanel>
