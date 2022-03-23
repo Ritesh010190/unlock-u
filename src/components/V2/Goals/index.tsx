@@ -22,6 +22,7 @@ import { OKRButton } from '../../Common/OKRButton';
 import GuidedTour from '../../Common/GuidedTour';
 
 export const Goals: React.FC<any> = (props) => {
+	const isGuidedTourShow = process.env.REACT_APP_ISGUIDEDTOURSHOW;
 	const {
 		isDashboard,
 		listOkrResult,
@@ -153,6 +154,11 @@ export const Goals: React.FC<any> = (props) => {
 			fetchOkr(true);
 		}
 		fetchDashboardProgress();
+
+		if (userDetail.employeeId && cycleId && selectedYear) {
+			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
+			props.getDashboardProgress(data);
+		}
 
 		return () => {
 			setShowAddGoal(false);
@@ -897,7 +903,7 @@ export const Goals: React.FC<any> = (props) => {
 				</Box>
 			</Box>
 
-			{<GuidedTour {...props} />}
+			{isGuidedTourShow === 'true' && <GuidedTour {...props} />}
 		</Fragment>
 	);
 };

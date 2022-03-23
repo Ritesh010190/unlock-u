@@ -83,6 +83,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 	const [isAutoSaving, setIsAutoSaving] = useState<any>(null);
 	const [isDataSaved, setIsDataSaved] = useState<any>(false);
 	const [parentKeyAttribute, setParentKeyAttribute] = useState<any>({});
+	const [krFocus, setKrFocus] = useState<Boolean>(false);
 
 	/** ======================================== */
 	useEffect(() => {
@@ -292,10 +293,10 @@ export const CreateObjective: React.FC<any> = (props) => {
 				return element;
 			});
 		}
-		setIsDataSaved(true);
+		//setIsDataSaved(true);
 		setObjectiveDetail({ ...objectiveDetail, isTyped: false, myGoalsDetails: updatedDetail });
 		if (key === 'keyDescription' || key === 'dueDate') {
-			getCallAutoSave({ ...objectiveDetail, isTyped: false, myGoalsDetails: updatedDetail });
+			getCallAutoSave({ ...objectiveDetail, updatedKey: key, isTyped: false, myGoalsDetails: updatedDetail });
 		}
 	};
 
@@ -768,10 +769,14 @@ export const CreateObjective: React.FC<any> = (props) => {
 		apiRequest?.myGoalsDetails?.forEach((goalKrData: any) => {
 			goalKrData.owner = currentOwner;
 		});
+		apiRequest.myGoalsDetails = apiRequest.myGoalsDetails.filter(
+			(item: any) => item.keyDescription && item.keyDescription.trim() !== ''
+		);
 		if (validateAddContributorForm(apiRequest, type)) {
 			setSnackbarProps({});
 			setGoalFormError(defaultFormError);
 			setIsAutoSaving(true);
+			setKrFocus(false);
 			const response = await saveAndEditObjectiveAndKr(apiRequest, type, isNew);
 			if (response === 'success') {
 				if (type !== 4) {
@@ -802,6 +807,9 @@ export const CreateObjective: React.FC<any> = (props) => {
 					setIsAutoSaving(null);
 				}, 500);
 			}
+			if (request && request.updatedKey) {
+				setKrFocus(true);
+			}
 		}
 	};
 	const [autoSave, setAutoSave] = useState<any>(null);
@@ -818,9 +826,39 @@ export const CreateObjective: React.FC<any> = (props) => {
 		[]
 	);
 
+	const debouncedNoAutoSave = useCallback(
+		debounce(async (objectiveDetails: any) => {
+			const { myGoalsDetails } = objectiveDetails;
+			if (myGoalsDetails && myGoalsDetails.length > 0) {
+				let hasBlank = false;
+				myGoalsDetails.forEach((element: any, index: number) => {
+					if (element.keyDescription.trim() === '' || !element.keyDescription) {
+						hasBlank = true;
+					}
+				});
+				if (hasBlank === false) {
+					let myGoalsDetailsList = Object.assign([], myGoalsDetails);
+					myGoalsDetailsList.push({
+						...keyDetailObject,
+						id: createUUID(),
+						dueDate: objectiveDetails.endDate,
+						startDate: objectiveDetails.startDate,
+						isNewKey: true,
+					});
+					setObjectiveDetail({
+						...objectiveDetails,
+						myGoalsDetails: myGoalsDetailsList,
+					});
+				}
+			}
+		}, 1200),
+		[]
+	);
+
 	useEffect(() => {
 		if (autoSave && !isAutoSaving) {
-			debouncedSave(autoSave);
+			// TODO: temporary change to stop auto save feature will look for a better solution.
+			debouncedNoAutoSave(objectiveDetail);
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [autoSave, debouncedSave]);
@@ -842,6 +880,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 		}
 		return Enums.ZERO;
 	};
+
 	const getCallAutoSave = (obj: any) => {
 		const { myGoalsDetails } = obj;
 		const updatedDetail =
@@ -900,6 +939,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 				setIsDataSaved={setIsDataSaved}
 				setFinalSubmitted={setFinalSubmitted}
 				finalSubmitted={finalSubmitted}
+				krFocus={krFocus}
 			/>
 			{openDrawer && (
 				<GoalAttributes
@@ -946,6 +986,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 					setParentKeyAttribute={setParentKeyAttribute}
 					setCallOut={() => {}}
 					setAnchorElCallouts={() => {}}
+					krFocus={krFocus}
 					{...props}
 				/>
 			)}

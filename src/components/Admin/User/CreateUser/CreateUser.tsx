@@ -11,10 +11,13 @@ import {
 	prepareAddAnotherFormData,
 	isFieldValid,
 	prepareEditUserFormData,
+	freeTrialsRequiredFields,
 } from '../UsersHelper';
 import { Enums } from '../../../../config/enums';
 import { useSnackbar } from 'notistack';
 import { DialogComponent } from '../../CommonComponent/DialogComponent';
+import { USER_ROLE_ID } from '../../../../config/users';
+import { getUserDetails } from '../../../../config/utils';
 
 export const CreateUser: React.FC<any> = (props) => {
 	const {
@@ -42,6 +45,8 @@ export const CreateUser: React.FC<any> = (props) => {
 		fileUploaded: false,
 	});
 	const [errorLogMessage, setErrorLogMessage] = useState([]);
+	const isGuidedTourShow = process.env.REACT_APP_ISGUIDEDTOURSHOW;
+	const loggedInUserDetail = getUserDetails();
 
 	useEffect(() => {
 		if (isEditForm === true && editUserDetails) {
@@ -59,6 +64,7 @@ export const CreateUser: React.FC<any> = (props) => {
 				createUser(event);
 			} else if (selectedAddNewUserTab === 1) {
 				uploadBulkUser(event);
+				setValidationInProgress(true);
 			}
 		} else if (type === 'cancel' || type === 'close') {
 			if (formEdited) {
@@ -81,7 +87,12 @@ export const CreateUser: React.FC<any> = (props) => {
 	const validateUserForm = (): boolean => {
 		let isValid = true;
 		let errorList: any = {};
-		userDataRequiredFields.forEach((fieldName: string) => {
+		let requireFields = userDataRequiredFields;
+
+		if (isGuidedTourShow === 'false' && isEditForm !== true) {
+			requireFields = freeTrialsRequiredFields;
+		}
+		requireFields.forEach((fieldName: string) => {
 			let fieldError = isFieldValid(fieldName, userFormData[fieldName], t);
 			if (fieldError !== '') {
 				errorList[fieldName] = fieldError;
@@ -114,6 +125,11 @@ export const CreateUser: React.FC<any> = (props) => {
 	const createUser = async (event: any) => {
 		if (validateUserForm() === true) {
 			let createUserPayload: any = prepareApiPayload(userFormData);
+			if (isGuidedTourShow === 'false' && isEditForm !== true) {
+				createUserPayload.roleId = USER_ROLE_ID;
+				createUserPayload.reportingTo = loggedInUserDetail.employeeId;
+				createUserPayload.teamId = loggedInUserDetail.organisationId;
+			}
 			let response: any = {};
 			setLoader(true);
 			if (isEditForm === true) {
@@ -209,14 +225,17 @@ export const CreateUser: React.FC<any> = (props) => {
 				const responseAPI = fileUploadDetails?.messageList;
 				const keys = Object.keys(responseAPI);
 				const messages = keys.map((item) => responseAPI[item]);
+				setLoader(true);
 				if (fileUploadDetails.status === 200) {
 					enqueueSnackbar(`${messages} `, { variant: 'success', autoHideDuration: 5000 });
 					props.getLicenseDetails();
 					handleMenuClick(e, 'addNewUsers');
 					setFormError({});
+					setLoader(false);
 				} else {
 					enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
 					setFormError({ bulkUserError: messages });
+					setLoader(false);
 				}
 				if (
 					fileUploadDetails.entity &&
@@ -225,6 +244,7 @@ export const CreateUser: React.FC<any> = (props) => {
 				) {
 					const errorDetail = fileUploadDetails.entity.bulkErrors;
 					setErrorLogMessage(errorDetail);
+					setLoader(false);
 				}
 			} catch (err) {
 				enqueueSnackbar(t('errorUploadingFile'), { variant: 'error', autoHideDuration: 5000 });
@@ -233,6 +253,7 @@ export const CreateUser: React.FC<any> = (props) => {
 			enqueueSnackbar(`${t('UsersBulkUpload')}`, { variant: 'error', autoHideDuration: 5000 });
 		}
 	};
+	console.log('');
 	return (
 		<Fragment>
 			<MainDrawer
@@ -258,6 +279,7 @@ export const CreateUser: React.FC<any> = (props) => {
 							setErrorLogMessage={setErrorLogMessage}
 							validateBulkUsers={validateBulkUsers}
 							setValidationInProgress={setValidationInProgress}
+							setLoader={setLoader}
 						/>
 					</Box>
 				}

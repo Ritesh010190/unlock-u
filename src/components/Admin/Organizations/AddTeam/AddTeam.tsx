@@ -277,6 +277,7 @@ export const AddTeam: React.FC<any> = (props) => {
 			createPayload.logoImagePath = teamImagePath;
 			let response: any = {};
 			setIsSaveInProgress(true);
+			setLoader(true);
 			if (isEditForm === true) {
 				createPayload.teamId = teamDetails.teamId;
 				setLoader(true);
@@ -295,6 +296,7 @@ export const AddTeam: React.FC<any> = (props) => {
 				handleMenuClick(event, 'addNewTeam');
 			} else {
 				setIsSaveInProgress(false);
+				setLoader(false);
 				if (response?.data?.messageList) {
 					if (response?.data?.messageList.message) {
 						showApiMsgs(response?.data?.messageList.message, 'error');
