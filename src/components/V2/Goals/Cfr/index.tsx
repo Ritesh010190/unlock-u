@@ -72,11 +72,7 @@ export const Cfr: React.FC<any> = (props) => {
 				return {
 					...item,
 					history: item.taskName,
-<<<<<<< HEAD
-				}
-=======
 				};
->>>>>>> 43979eb7ac7c4098de56f591d1717bc616f1f9a2
 			});
 			setAllTasks(addHisotryKey);
 		} else if (!tasks && taskStatus === 'success') {
@@ -281,7 +277,6 @@ export const Cfr: React.FC<any> = (props) => {
 								/>
 							)}
 							<Box className='count-head'>
-<<<<<<< HEAD
 								{tabSelected !== 2 ? (
 									(type === 2 && kr.totalTask > 0) ? (
 										<Typography variant='body2'>{t('taskCompletedText', { currentTask: kr.completedTask, toalTask: kr.totalTask })}</Typography>
@@ -292,13 +287,6 @@ export const Cfr: React.FC<any> = (props) => {
 									(<Typography variant='body2'>{t('taskCompletedText', { currentTask: taskCount.completedTask, toalTask: taskCount.totalTask })}</Typography>)
 									: ''
 								}
-=======
-								{taskCount.totalTask > 0 && (
-									<Typography variant='body2'>
-										{t('taskCompletedText', { currentTask: taskCount.completedTask, toalTask: taskCount.totalTask })}
-									</Typography>
-								)}
->>>>>>> 43979eb7ac7c4098de56f591d1717bc616f1f9a2
 							</Box>
 						</>
 					) : tabSelected === 3 ? (
