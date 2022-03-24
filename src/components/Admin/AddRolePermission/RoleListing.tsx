@@ -37,7 +37,6 @@ export const RoleListing: React.FC<any> = (props) => {
 		e.stopPropagation();
 		setOpen({ permissionOpen: id === open.id ? !open.permissionOpen : true, id: id });
 	};
-
 	const findModuleClass = (roles: any, moduleId: any) => {
 		const modulePermission =
 			roles && roles.permissions && roles.permissions.filter((item: any) => item.moduleId === moduleId);
@@ -54,7 +53,6 @@ export const RoleListing: React.FC<any> = (props) => {
 
 		return `not-checked`;
 	};
-
 	return (
 		<Fragment>
 			{permissions.length > 0 && rolesList && rolesList.length > 0 && (
