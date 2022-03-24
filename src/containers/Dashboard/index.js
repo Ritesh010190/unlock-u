@@ -105,6 +105,7 @@ import {
 } from '../../action/personalFeedback';
 import { fetchNotification } from '../../action/notification';
 
+import { getNotes } from '../../action/cfr';
 import { fetchDirectsReportsMap, resetAlignment } from '../../action/alignment';
 
 const mapStateToProps = (state) => {
@@ -275,6 +276,7 @@ const mapDispatchToProps = (dispatch) =>
 			postNewTask,
 			taskCompleted,
 			resetTasks,
+			getNotes,
 		},
 		dispatch
 	);

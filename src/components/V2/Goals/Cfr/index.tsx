@@ -51,6 +51,9 @@ export const Cfr: React.FC<any> = (props) => {
 		if (tabSelected === 2 && taskStatus !== 'success') {
 			getAllTask();
 		}
+		if (tabSelected === 3) {
+			getNotes();
+		}
 	}, [tabSelected]);
 
 	const showApiMsgs = (msg: string, variant: any) => {
@@ -93,6 +96,16 @@ export const Cfr: React.FC<any> = (props) => {
 			data = `goalId=${kr.goalKeyId}&goalTypeId=${type}`;
 		}
 		getTasks(data);
+	};
+	const getNotes = () => {
+		let data = '';
+		if (type === 'okr') {
+			data = `goalId=${okr.goalObjectiveId}&goalTypeId=${okr.goalTypeId}`;
+		} else if (type === 'kr') {
+			data = `goalId=${kr.goalKeyId}&goalTypeId=${okr.goalTypeId}`;
+		}
+		console.log(data);
+		props.getNotes(data);
 	};
 
 	const handleCancelTask = () => {
@@ -226,8 +239,8 @@ export const Cfr: React.FC<any> = (props) => {
 								showEditor={true}
 								showAvatar={true}
 								placeholderText={t('conversationPlaceholdarText')}
-								setTaskText={setTaskText}
-								taskText={taskText}
+								setEditorText={setTaskText}
+								editorText={taskText}
 							/>
 							<Box className='count-head'>
 								<Typography variant='body2'>0 {t('commentsLabel')}</Typography>
@@ -275,6 +288,8 @@ export const Cfr: React.FC<any> = (props) => {
 								showEditor={true}
 								showAvatar={false}
 								placeholderText={t('notesPlaceholdarText')}
+								setTaskText={setTaskText}
+								taskText={taskText}
 							/>
 							<Box className='count-head'>
 								<Typography variant='body2'>0 {t('notesLabel')}</Typography>

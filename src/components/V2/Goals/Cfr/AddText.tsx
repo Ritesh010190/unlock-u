@@ -17,8 +17,8 @@ export const AddText: React.FC<any> = (props) => {
 		tabSelected,
 		showEditor,
 		handleCancel,
-		setTaskText,
-		taskText,
+		setEditorText,
+		editorText,
 	} = props;
 	const { t } = useTranslation();
 	const [isEditorVisible, setIsEditorVisible] = useState<any>(false);
@@ -32,11 +32,11 @@ export const AddText: React.FC<any> = (props) => {
 					{showAvatar && <Avatar alt='User Avtar'>SG</Avatar>}
 					<TextField
 						id='cfr-add-field'
-						value={taskText}
+						value={editorText}
 						autoFocus
 						fullWidth
 						placeholder={placeholderText}
-						onChange={(e) => setTaskText(e.target.value)}
+						onChange={(e) => setEditorText(e.target.value)}
 						InputProps={{
 							startAdornment: (
 								<InputAdornment position='start'>
@@ -65,7 +65,7 @@ export const AddText: React.FC<any> = (props) => {
 				</Box>
 			)}
 			<Box className='add-cfr-actions'>
-				{taskText && (
+				{editorText && (
 					<>
 						<OKRButton
 							className='add-cfr-cancel'

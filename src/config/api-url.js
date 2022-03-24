@@ -14,6 +14,7 @@ import {
 	TeamManagement,
 	OkrReports,
 	OkrTask,
+	okrNote,
 } from './url';
 
 export const NOTIFICATION = `${NOTIFICATION_BASE_URL}/Notifications`;
@@ -231,3 +232,6 @@ export const OBJECTIVE_TASK = `${OkrTask}/task`;
 export const DELETE_TASK = `${OkrTask}/task`;
 export const UPDATE_TASK = `${OkrTask}/task`;
 export const TASK_COMPLETED = `${OkrTask}/task/taskCompleted`;
+
+export const GET_NOTES = `${okrNote}/notes`;
+
