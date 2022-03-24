@@ -20,7 +20,9 @@ import '../../../../../node_modules/@syncfusion/ej2-lists/styles/material.css';
 import '../../../../../node_modules/@syncfusion/ej2-navigations/styles/material.css';
 import '../../../../../node_modules/@syncfusion/ej2-popups/styles/material.css';
 import '../../../../../node_modules/@syncfusion/ej2-richtexteditor/styles/material.css';
+import '../../../../styles/editor.scss';
 import Tribute from 'tributejs';
+import { getRandomBackgroundColor, getUserName, getRandomColor } from '../../../../config/utils';
 
 export default class SfEditor extends SampleBase {
 	constructor(props) {
@@ -47,7 +49,6 @@ export default class SfEditor extends SampleBase {
 				this.dialogObj.show();
 			};
 		}
-		console.log(this.props.enableTagging);
 		if (this.props.enableTagging) {
 			var tribute = new Tribute({
 				values: (text, cb) => {
@@ -64,10 +65,22 @@ export default class SfEditor extends SampleBase {
 					);
 				},
 				menuItemTemplate: function (item) {
+					let avatar = item.original.imagePath
+						? '<div class="avatar-default"><img src="' + item.original.imagePath + '" /></div>'
+						: '<div class="avatar-default" style="backgroundColor: ' +
+						  getRandomBackgroundColor(item.original.backGroundColorCode) +
+						  '; color: ' +
+						  getRandomColor(item.original.colorCode) +
+						  '">' +
+						  getUserName(item.original) +
+						  '</div>';
 					return (
-						'<div class="avatar-default"><img src="https://unlockokrblobcdndev.azureedge.net/e648628f-f65c-40cc-8a28-c601daf26a89/ProfileImage/18529316-c242-4e7c-9e03-aa7a2ecaf0ca.jpg" /></div><div class="search-user-info">' +
+						avatar +
+						'<div class="search-user-info">' +
 						item.string +
-						'<p class="email-text">smrita.gupta@infoprolearning.com</p></div>'
+						'<p class="email-text">' +
+						item.original.emailId +
+						'</p></div>'
 					);
 				},
 			});
@@ -121,8 +134,7 @@ export default class SfEditor extends SampleBase {
 	}
 	remoteSearch = async (text, cb) => {
 		if (text.length > 3) {
-			let resp;
-			resp = await this.props.globalSearchAPIWithTeam(text, 1, 15, 0);
+			let resp = await this.props.globalSearchAPIWithTeam(text, 1, 15, 1);
 			let entityList = resp.data.entityList;
 			if (entityList) {
 				entityList = entityList.map((data) => {
@@ -144,6 +156,24 @@ export default class SfEditor extends SampleBase {
 	actionBeginEvent(args) {
 		if (args.requestType === 'EnterAction') {
 			args.cancel = true;
+		}
+	}
+	onToolbarClick(e) {
+		let nodeObj = new NodeSelection();
+		let range = nodeObj.getRange(this.rteObj.contentModule.getDocument());
+		let imgEle = nodeObj.getNodeCollection(range)[0];
+		if (e.item.tooltipText === 'Rotate Right') {
+			let transform =
+				imgEle.style.transform === '' ? 0 : parseInt(imgEle.style.transform.split('(')[1].split(')')[0], 10);
+			imgEle.style.transform = 'rotate(' + (transform + 90) + 'deg)';
+			this.rteObj.formatter.saveData();
+			this.rteObj.formatter.enableUndo(this.rteObj);
+		} else if (e.item.tooltipText === 'Rotate Left') {
+			let transform =
+				imgEle.style.transform === '' ? 0 : Math.abs(parseInt(imgEle.style.transform.split('(')[1].split(')')[0], 10));
+			imgEle.style.transform = 'rotate(-' + (transform + 90) + 'deg)';
+			this.rteObj.formatter.saveData();
+			this.rteObj.formatter.enableUndo(this.rteObj);
 		}
 	}
 	render() {
@@ -168,7 +198,7 @@ export default class SfEditor extends SampleBase {
 							ref={(scope) => {
 								this.rteObj = scope;
 							}}
-							toolbarSettings={toolbarDefaultSettings}
+							toolbarSettings={this.props.toolbarSettings ? this.props.toolbarSettings : toolbarDefaultSettings}
 							actionComplete={this.actionCompleteHandler.bind(this)}
 							created={this.onCreate.bind(this)}
 							value={this.props.value}
@@ -176,6 +206,7 @@ export default class SfEditor extends SampleBase {
 							blur={(data) => {
 								this.props.handleEditorChange(data.event.target.innerHTML);
 							}}
+							//toolbarClick={this.onToolbarClick.bind(this)}
 						>
 							<Inject services={[HtmlEditor, Toolbar, Link, Image, QuickToolbar]} />
 						</RichTextEditorComponent>
