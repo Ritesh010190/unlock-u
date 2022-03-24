@@ -378,12 +378,12 @@
 /*User Teams Search Filter*/
 .user-search-filter-popover {
 	width: 360px;
-    margin-top: 0.5em;
-    margin-left: -0.5em;
-    z-index: 9;
-    position: absolute;
-    left: -3em;
-    top: 2em;
+	margin-top: 0.5em;
+	margin-left: -0.5em;
+	z-index: 9;
+	position: absolute;
+	left: -3em;
+	top: 2em;
 	.MuiPaper-elevation1 {
 		@include box-shadow(2px 2px 10px $primaryColor2Light1);
 		@include border-radius(6px);

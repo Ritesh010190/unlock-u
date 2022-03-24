@@ -170,7 +170,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 			let selectedTeamsData: any[] = [];
 			treeNodesData.forEach((parent: any) => {
 				parent.children.forEach((child: any) => {
-					if (selectedT.indexOf(child.id.toString()) !== -1 && child.isAlreadyAligned !== true) {
+					if (selectedT.indexOf(child.id.toString()) !== -1) {
 						selectedTeamsData.push(child);
 					}
 				});

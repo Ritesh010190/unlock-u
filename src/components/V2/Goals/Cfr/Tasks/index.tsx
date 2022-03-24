@@ -28,7 +28,7 @@ export const Tasks: React.FC<any> = (props) => {
 						allTasks.length > 0 &&
 						allTasks.map((task: any, index: number) => (
 							<ListItem key={index} className={task.isCompleted ? 'completed-task' : ''}>
-								<Box className='task-box'>
+								<Box className={`task-box ${!canEdit ? 'task-view-only' : ''}`}>
 									<Checkbox
 										className='task-checkbox'
 										icon={<BorderCheckboxIcon />}
