@@ -2,7 +2,6 @@ import * as actionTypes from '../action/actionTypes';
 
 const INITIAL_STATE = {
 	getNotes: [],
-   
 };
 
 export default function cfrReducer(state = INITIAL_STATE, action) {
@@ -22,7 +21,7 @@ export default function cfrReducer(state = INITIAL_STATE, action) {
 				...state,
 				getNotes: action.error,
 			};
-	default:
+		default:
 			return state;
 	}
 }

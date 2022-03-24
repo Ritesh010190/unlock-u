@@ -234,4 +234,3 @@ export const UPDATE_TASK = `${OkrTask}/task`;
 export const TASK_COMPLETED = `${OkrTask}/task/taskCompleted`;
 
 export const GET_NOTES = `${okrNote}/notes`;
-

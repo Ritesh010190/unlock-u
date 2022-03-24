@@ -1,9 +1,5 @@
 import { getRequest, postRequest, deleteRequest, putRequest } from '../config/auth';
-import {
-	GET_NOTES,
-	
-} from '../config/api-url';
-
+import { GET_NOTES } from '../config/api-url';
 
 //CFR
 export const getNotesAPI = (data) => getRequest(`${GET_NOTES}?${data}`, data);
