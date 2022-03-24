@@ -14,7 +14,7 @@ import { Enums } from '../../../../config/enums';
 import { getCurrentUserDetails } from '../../../../config/utils';
 
 export const Cfr: React.FC<any> = (props) => {
-	const { okr, kr, type, selectTab, getTasks, postNewTask, tasks, taskStatus, taskCompleted, deleteTask } = props;
+	const { okr, kr, type, selectTab, getTasks, postNewTask, tasks, taskStatus, taskCompleted, deleteTask, setIsCfrUpdated } = props;
 	const { t } = useTranslation();
 	const [tabSelected, setTabSelected] = React.useState<Number>(0);
 	const [allTasks, setAllTasks] = React.useState<any>([]);
@@ -154,6 +154,7 @@ export const Cfr: React.FC<any> = (props) => {
 			showApiMsgs(t('taskAdded'), 'success');
 			setTaskText('');
 			getAllTask();
+			setIsCfrUpdated(true);
 		} else {
 			showApiMsgs(t('someErrorOccurred'), 'error');
 		}

@@ -1,5 +1,5 @@
 import { Box } from '@material-ui/core';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { checkPermission } from '../../../config/rolePermission';
 import { EditIcon, NotesIcon, TasksIcon } from '../../../config/svg/CommonSvg';
 import { SettingsIcon } from '../../../config/svg/MyGoalSvg';
@@ -31,6 +31,7 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 	// commented for now as YW suggested to open Drawer Fast
 	const [apiCallWip, setApiCallWip] = useState(false);
 	const [currentTab, setCurrentTab] = useState<string>('');
+	const [isCfrUpdated, setIsCfrUpdated] = useState<boolean>(false);
 
 	const callAPIForOkr = (e: any) => {
 		if (type === 1) {
@@ -87,6 +88,13 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 		setOpen(false);
 		setOpenCFR(false);
 	};
+
+	useEffect(() => {
+		if (!open && isCfrUpdated){
+			props.fetchOkr();
+		}
+	}, [open]);
+
 	return (
 		<>
 			{checkPermission(props.getPermissionResult?.employeePermissions, editOkrs) ? (
@@ -128,7 +136,7 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 					<OKRButton
 						className={`task-btn`}
 						icon={<TasksIcon />}
-						title={t('taskCompletedText', { currentTask: type === 2 ? kr.taskCompleted : okr.taskCompleted, toalTask: type === 2 ? kr.totalTask : okr.totalTask})}
+						title={t('taskCompletedText', { currentTask: type === 2 ? kr.taskCompleted : okr.taskCompleted, toalTask: type === 2 ? kr.totalTask : okr.totalTask })}
 						handleClick={(e: any) => handleOpen(e, 'task')}
 					/>
 					<OKRButton
@@ -155,7 +163,7 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 				headerTitle={''}
 				drawerHead={false}
 				// loader={loader}
-				children={<Cfr selectTab={currentTab} {...props} />}
+				children={<Cfr setIsCfrUpdated={setIsCfrUpdated} selectTab={currentTab} {...props} />}
 				moreButton={false}
 				handleDrawerClose={(event: any) => handleDrawerClose(event)}
 				handleSaveClick={(event: any) => handleDrawerClose(event)}
