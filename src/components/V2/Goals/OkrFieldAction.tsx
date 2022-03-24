@@ -136,7 +136,14 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 					<OKRButton
 						className={`task-btn`}
 						icon={<TasksIcon />}
+<<<<<<< HEAD
 						title={t('taskCompletedText', { currentTask: type === 2 ? kr.taskCompleted : okr.taskCompleted, toalTask: type === 2 ? kr.totalTask : okr.totalTask })}
+=======
+						title={t('taskCompletedText', {
+							currentTask: type === 2 ? kr.taskCompleted : okr.taskCompleted,
+							toalTask: type === 2 ? kr.totalTask : okr.totalTask,
+						})}
+>>>>>>> 43979eb7ac7c4098de56f591d1717bc616f1f9a2
 						handleClick={(e: any) => handleOpen(e, 'task')}
 					/>
 					<OKRButton
@@ -172,5 +179,4 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 			/>
 		</>
 	);
-
 };

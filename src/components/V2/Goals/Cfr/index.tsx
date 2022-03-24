@@ -35,9 +35,9 @@ export const Cfr: React.FC<any> = (props) => {
 	};
 
 	React.useEffect(() => {
-		return (() => {
+		return () => {
 			props.resetTasks();
-		});
+		};
 	}, []);
 
 	React.useEffect(() => {
@@ -72,7 +72,11 @@ export const Cfr: React.FC<any> = (props) => {
 				return {
 					...item,
 					history: item.taskName,
+<<<<<<< HEAD
 				}
+=======
+				};
+>>>>>>> 43979eb7ac7c4098de56f591d1717bc616f1f9a2
 			});
 			setAllTasks(addHisotryKey);
 		} else if (!tasks && taskStatus === 'success') {
@@ -101,16 +105,16 @@ export const Cfr: React.FC<any> = (props) => {
 			data = `goalId=${kr.goalKeyId}&goalTypeId=${type}`;
 		}
 		getTasks(data);
-	}
+	};
 
 	const handleCancelTask = () => {
 		setTaskText('');
-	}
+	};
 
 	const handleDeleteTask = (e: any, task: any) => {
 		setDeleteSelected(task);
 		setOpenDeleteDialog(!openDeleteDialog);
-	}
+	};
 
 	const handleConfirmClick = async () => {
 		let data = `taskId=${deleteSelected.taskId}`;
@@ -125,7 +129,7 @@ export const Cfr: React.FC<any> = (props) => {
 		} else {
 			showApiMsgs(t('someErrorOccurred'), 'error');
 		}
-	}
+	};
 
 	const handleTaskUpdate = async (task: any) => {
 		let tasksCopy = [...allTasks];
@@ -137,7 +141,7 @@ export const Cfr: React.FC<any> = (props) => {
 			getAllTask();
 			let updateTask = tasksCopy.map((item: any) => {
 				if (item.taskId === task.taskId) {
-					item.isEditMode = false
+					item.isEditMode = false;
 				}
 				return item;
 			});
@@ -156,11 +160,11 @@ export const Cfr: React.FC<any> = (props) => {
 
 	const handleAddNewTask = async () => {
 		let newTask = {
-			"goalTypeId": type,
-			"goalId": type === 1 ? okr.goalObjectiveId : kr.goalKeyId,
-			"taskName": taskText,
-			"isCompleted": false,
-		}
+			goalTypeId: type,
+			goalId: type === 1 ? okr.goalObjectiveId : kr.goalKeyId,
+			taskName: taskText,
+			isCompleted: false,
+		};
 		setLoader(true);
 		const response = await postNewTask(newTask);
 		if (Boolean(response) && response.data.status === 200) {
@@ -184,16 +188,16 @@ export const Cfr: React.FC<any> = (props) => {
 			if (item.taskId === task.taskId) {
 				return {
 					...item,
-					isCompleted: checked
-				}
+					isCompleted: checked,
+				};
 			} else {
 				return {
 					...item,
-				}
+				};
 			}
 		});
 
-		let postData = { taskId: task.taskId, isCompleted: checked }
+		let postData = { taskId: task.taskId, isCompleted: checked };
 		setLoader(true);
 		setAllTasks(updateTask);
 		const taskCompleteResponse = await taskCompleted(postData);
@@ -201,7 +205,7 @@ export const Cfr: React.FC<any> = (props) => {
 			showApiMsgs(t('taskUpdate'), 'success');
 			getAllTask();
 		}
-	}
+	};
 
 	const handleTaskChange = (e: any, index: number) => {
 		const tasksCopy = [...allTasks];
@@ -209,21 +213,21 @@ export const Cfr: React.FC<any> = (props) => {
 		tasksCopy[index].taskName = value;
 		tasksCopy[index].isEditMode = true;
 		setAllTasks(tasksCopy);
-	}
+	};
 
 	const handleCancelUpdate = (e: any, index: number) => {
 		const tasksCopy = [...allTasks];
 		tasksCopy[index].taskName = tasksCopy[index].history;
 		tasksCopy[index].isEditMode = false;
 		setAllTasks(tasksCopy);
-	}
+	};
 
 	const canEditOrModify = () => {
 		if (currentUser) {
 			return false;
 		}
 		return true;
-	}
+	};
 
 	return (
 		<Box className='okr-drawer-content '>
@@ -232,9 +236,7 @@ export const Cfr: React.FC<any> = (props) => {
 				<Box className='cfr-head'>
 					<Box className='okr-name'>
 						<Typography variant='h4'>{type === 2 ? t('keyResultName') : t('objectiveName')}</Typography>
-						<Typography>
-							{type === 2 ? kr.keyDescription : okr.objectiveName}
-						</Typography>
+						<Typography>{type === 2 ? kr.keyDescription : okr.objectiveName}</Typography>
 					</Box>
 					<CfrTabs taskCount={taskCount} {...props} handleTabChange={handleTabChange} tabSelected={tabSelected} />
 					{tabSelected === 0 ? (
@@ -267,7 +269,7 @@ export const Cfr: React.FC<any> = (props) => {
 						</>
 					) : tabSelected === 2 ? (
 						<>
-							{canEditOrModify() &&
+							{canEditOrModify() && (
 								<AddText
 									{...props}
 									handleSave={handleAddNewTask}
@@ -277,8 +279,9 @@ export const Cfr: React.FC<any> = (props) => {
 									setTaskText={setTaskText}
 									taskText={taskText}
 								/>
-							}
+							)}
 							<Box className='count-head'>
+<<<<<<< HEAD
 								{tabSelected !== 2 ? (
 									(type === 2 && kr.totalTask > 0) ? (
 										<Typography variant='body2'>{t('taskCompletedText', { currentTask: kr.completedTask, toalTask: kr.totalTask })}</Typography>
@@ -289,6 +292,13 @@ export const Cfr: React.FC<any> = (props) => {
 									(<Typography variant='body2'>{t('taskCompletedText', { currentTask: taskCount.completedTask, toalTask: taskCount.totalTask })}</Typography>)
 									: ''
 								}
+=======
+								{taskCount.totalTask > 0 && (
+									<Typography variant='body2'>
+										{t('taskCompletedText', { currentTask: taskCount.completedTask, toalTask: taskCount.totalTask })}
+									</Typography>
+								)}
+>>>>>>> 43979eb7ac7c4098de56f591d1717bc616f1f9a2
 							</Box>
 						</>
 					) : tabSelected === 3 ? (
