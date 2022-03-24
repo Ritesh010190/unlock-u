@@ -13,6 +13,7 @@ import {
 } from '@syncfusion/ej2-react-richtexteditor';
 import { SampleBase } from './sample-base';
 import Tribute from 'tributejs';
+import { toolbarTaggingSettings, smileys, animals } from '../../Admin/CommonComponent/SfEditor/SfEditorEnum';
 
 export class RichTextWithTagging extends SampleBase {
 	onCreate() {
@@ -78,11 +79,12 @@ export class RichTextWithTagging extends SampleBase {
 						ref={(richtexteditor) => {
 							this.rteObj = richtexteditor;
 						}}
+						toolbarSettings={toolbarTaggingSettings}
 						placeholder={'+ ' + this.props.placeholderText}
 						created={this.onCreate.bind(this)}
 						actionBegin={this.actionBeginEvent.bind(this)}
 					>
-						<Inject services={[HtmlEditor, Toolbar, Image, Link, QuickToolbar]} />
+						<Inject services={[HtmlEditor, Toolbar, Link, Image, QuickToolbar]} />
 					</RichTextEditorComponent>
 				</Box>
 			</Box>
