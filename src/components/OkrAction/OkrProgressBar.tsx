@@ -14,6 +14,7 @@ import {
 	Typography,
 	withStyles,
 	Tooltip,
+	TextareaAutosize,
 } from '@material-ui/core';
 import './../V2/Goals/OkrListing/style.scss';
 import {
@@ -229,7 +230,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		return (
 			<Paper>
 				<Typography variant='h5' className='popper-progress-title'>
-					Update Progress
+					{t('updateProgressLabel')}
 				</Typography>
 				{okr.metricId === 1 ? (
 					//=== Percentage
@@ -413,7 +414,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		return (
 			<Paper>
 				<Typography variant='h5' className='popper-progress-title'>
-					Update Progress
+					{t('updateProgressLabel')}
 				</Typography>
 				{okr.metricId === 1 ? (
 					//=== Percentage
@@ -572,6 +573,9 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 				) : (
 					<></>
 				)}
+				<Box className='progress-note-box'>
+					<TextareaAutosize aria-label='maximum height' placeholder='Progress note and @mention people' />
+				</Box>
 			</Paper>
 		);
 	};

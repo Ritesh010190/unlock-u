@@ -80,17 +80,21 @@
 			display: block;
 			padding: 0 0 0 0;
 			&.okr-col1 {
-				width: 54%;
+				width: 50%;
+				min-width: 50%;
 				padding-left: 0;
 			}
 			&.okr-col2 {
-				width: 19%;
+				width: 17%;
+				min-width: 17%;
 			}
 			&.okr-col3 {
 				width: 15%;
+				min-width: 15%;
 			}
 			&.okr-col4 {
 				width: 23%;
+				min-width: 23%;
 				@include flex;
 				align-items: center;
 				justify-content: space-between;
@@ -159,7 +163,8 @@
 			display: block;
 			padding: 0 0 0 0;
 			&.okr-col1 {
-				width: 54%;
+				width: 50%;
+				min-width: 50%;
 				@include flex;
 				justify-content: space-between;
 				.okr-col1-left {
@@ -190,13 +195,16 @@
 				}
 			}
 			&.okr-col2 {
-				width: 19%;
+				width: 17%;
+				min-width: 17%;
 			}
 			&.okr-col3 {
 				width: 15%;
+				min-width: 15%;
 			}
 			&.okr-col4 {
 				width: 23%;
+				min-width: 23%;
 				@include flex;
 				align-items: center;
 				justify-content: space-between;
