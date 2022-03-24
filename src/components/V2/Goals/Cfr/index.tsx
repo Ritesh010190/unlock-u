@@ -169,7 +169,10 @@ export const Cfr: React.FC<any> = (props) => {
 			getAllTask();
 			setIsCfrUpdated(true);
 		} else {
-			showApiMsgs(t('someErrorOccurred'), 'error');
+			const responseAPI = response.data.messageList;
+			const keys = Object.keys(responseAPI);
+			const messages = keys.map((item) => responseAPI[item]);
+			showApiMsgs(`${messages} `, 'error');
 		}
 	};
 
