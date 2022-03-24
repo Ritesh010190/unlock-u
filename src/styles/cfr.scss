@@ -17,6 +17,12 @@
 					flex-direction: column;
 					height: 100vh;
 				}
+				.MuiLinearProgress-colorPrimary {
+					position: absolute;
+					width: 100%;
+					left: 0;
+					top: 0;
+				}
 			}
 		}
 	}
@@ -306,23 +312,23 @@
 					border: 1.4px solid $color2Light1;
 				}
 			}
-			&.task-view-only{
-				.task-checkbox{
-					&.Mui-checked{
+			&.task-view-only {
+				.task-checkbox {
+					&.Mui-checked {
 						&.Mui-disabled {
-							svg{
-								path{
+							svg {
+								path {
 									fill: $color3Light2;
 								}
 							}
 						}
 					}
 				}
-				&:hover{
-					.MuiInputBase-root{
+				&:hover {
+					.MuiInputBase-root {
 						border: 1.4px solid transparent;
 					}
-				}	
+				}
 			}
 		}
 		&.completed-task {
