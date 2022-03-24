@@ -34,9 +34,12 @@
 				.tagged-name {
 					color: $color1;
 				}
+				a {
+					color: $color1;
+				}
 			}
 			.rte-placeholder {
-				padding: 0.714em 0 !important;
+				//padding: 0.714em 0 !important;
 				//font-size: $textSize3;
 				font-family: $fontFamily;
 				color: $color3;
@@ -163,6 +166,7 @@
 				justify-content: center;
 				@include border-radius(50%);
 				margin-right: 0.8125em;
+				margin-top: 3px;
 				img {
 					color: transparent;
 					width: 100%;
