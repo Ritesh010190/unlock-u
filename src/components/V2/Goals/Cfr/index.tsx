@@ -9,12 +9,13 @@ import { Notes } from './Notes';
 import { Tasks } from './Tasks';
 import { useSnackbar } from 'notistack';
 import LinearLoader from '../../../Common/Loader';
-import { DialogComponent } from '../../../Admin/CommonComponent/DialogComponent';
+// import { DialogComponent } from '../../../Admin/CommonComponent/DialogComponent';
 import { Enums } from '../../../../config/enums';
 import { getCurrentUserDetails } from '../../../../config/utils';
+import AlertDialog from '../../../Common/Dialog';
 
 export const Cfr: React.FC<any> = (props) => {
-	const { okr, kr, type, selectTab, getTasks, postNewTask, tasks, taskStatus, taskCompleted, deleteTask } = props;
+	const { okr, kr, type, selectTab, getTasks, postNewTask, tasks, taskStatus, taskCompleted, deleteTask, setIsCfrUpdated } = props;
 	const { t } = useTranslation();
 	const [tabSelected, setTabSelected] = React.useState<Number>(0);
 	const [allTasks, setAllTasks] = React.useState<any>([]);
@@ -74,6 +75,13 @@ export const Cfr: React.FC<any> = (props) => {
 				};
 			});
 			setAllTasks(addHisotryKey);
+		} else if (!tasks && taskStatus === 'success') {
+			setTaskCount({
+				...taskCount,
+				totalTask: 0,
+				completedTask: 0,
+			});
+			setAllTasks([]);
 		}
 	}, [tasks]);
 
@@ -109,7 +117,9 @@ export const Cfr: React.FC<any> = (props) => {
 		setLoader(true);
 		const deleteTaskResponse = await deleteTask(data);
 		if (Boolean(deleteTaskResponse) && deleteTaskResponse.data.status === 200) {
-			handleDialogCancelClick();
+			setDeleteSelected({});
+			setIsCfrUpdated(true);
+			setOpenDeleteDialog(!openDeleteDialog);
 			showApiMsgs(t('taskDeleted'), 'success');
 			getAllTask();
 		} else {
@@ -135,9 +145,12 @@ export const Cfr: React.FC<any> = (props) => {
 		} else {
 			showApiMsgs(t('someErrorOccurred'), 'error');
 		}
-	};
-
-	const handleDialogCancelClick = () => {
+	}
+	const handleDialogCancelClick = (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 2) {
+			handleConfirmClick();
+		}
 		setOpenDeleteDialog(!openDeleteDialog);
 	};
 
@@ -154,8 +167,12 @@ export const Cfr: React.FC<any> = (props) => {
 			showApiMsgs(t('taskAdded'), 'success');
 			setTaskText('');
 			getAllTask();
+			setIsCfrUpdated(true);
 		} else {
-			showApiMsgs(t('someErrorOccurred'), 'error');
+			const responseAPI = response.data.messageList;
+			const keys = Object.keys(responseAPI);
+			const messages = keys.map((item) => responseAPI[item]);
+			showApiMsgs(`${messages} `, 'error');
 		}
 	};
 
@@ -260,11 +277,16 @@ export const Cfr: React.FC<any> = (props) => {
 								/>
 							)}
 							<Box className='count-head'>
-								{taskCount.totalTask > 0 && (
-									<Typography variant='body2'>
-										{t('taskCompletedText', { currentTask: taskCount.completedTask, toalTask: taskCount.totalTask })}
-									</Typography>
-								)}
+								{tabSelected !== 2 ? (
+									(type === 2 && kr.totalTask > 0) ? (
+										<Typography variant='body2'>{t('taskCompletedText', { currentTask: kr.completedTask, toalTask: kr.totalTask })}</Typography>
+									) : (type === 1 && okr.totalTask > 0) ? (
+										<Typography variant='body2'>{t('taskCompletedText', { currentTask: okr.completedTask, toalTask: okr.totalTask })}</Typography>
+									) : ''
+								) : (taskCount.totalTask > 0) ?
+									(<Typography variant='body2'>{t('taskCompletedText', { currentTask: taskCount.completedTask, toalTask: taskCount.totalTask })}</Typography>)
+									: ''
+								}
 							</Box>
 						</>
 					) : tabSelected === 3 ? (
@@ -309,15 +331,14 @@ export const Cfr: React.FC<any> = (props) => {
 				</Box>
 			</Box>
 
-			<DialogComponent
-				module='confirmation'
-				modalOpen={openDeleteDialog}
-				handleCloseModal={handleDialogCancelClick}
-				matchString={Enums.DELETE_TEXT}
-				handleConfirmClick={handleConfirmClick}
-				headingText={t('deleteUser')}
-				subHeading={t('deleteUserSubHead')}
-			/>
+			{openDeleteDialog && (
+				<AlertDialog
+					module='deleteMyObjective'
+					message={t('taskDeleteMessage')}
+					handleCloseModal={handleDialogCancelClick}
+					modalOpen={openDeleteDialog}
+				/>
+			)}
 		</Box>
 	);
 };

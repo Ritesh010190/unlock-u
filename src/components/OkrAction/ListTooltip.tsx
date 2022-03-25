@@ -15,6 +15,7 @@ import { OKRButton } from '../Common/OKRButton';
 import { useSnackbar } from 'notistack';
 
 export const ListTooltip: React.FC<any> = (props) => {
+	console.log(props.okr, props.showTasks);
 	const {
 		showTasks,
 		taskCompleted,
@@ -50,13 +51,13 @@ export const ListTooltip: React.FC<any> = (props) => {
 	React.useEffect(() => {
 		if (tasks && tasks.length && anchorEl) {
 			let allTaskCopy = [...tasks];
-			let addHisotryKey = allTaskCopy.map((item: any) => {
+			let addKeyList = allTaskCopy.map((item: any) => {
 				return {
 					...item,
 					history: item.taskName,
 				};
 			});
-			setAllTasks(addHisotryKey);
+			setAllTasks(addKeyList);
 		}
 	}, [tasks]);
 
@@ -97,7 +98,7 @@ export const ListTooltip: React.FC<any> = (props) => {
 			}
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [description, objName]);
+	}, [objName, showTasks]);
 
 	const handleCompleteTask = async (e: any, task: any) => {
 		const currentTasks = [...allTasks];
@@ -121,6 +122,26 @@ export const ListTooltip: React.FC<any> = (props) => {
 		const taskCompleteResponse = await taskCompleted(postData);
 		if (Boolean(taskCompleteResponse) && taskCompleteResponse.data.status === 200) {
 			getAllTask();
+			enqueueSnackbar(props.t('taskUpdate'), {
+				variant: 'success',
+				autoHideDuration: 2000,
+				anchorOrigin: {
+					vertical: 'bottom',
+					horizontal: 'right',
+				},
+			});
+		} else {
+			const responseAPI = taskCompleteResponse.data.messageList;
+			const keys = Object.keys(responseAPI);
+			const messages = keys.map((item) => responseAPI[item]);
+			enqueueSnackbar(`${messages} `, {
+				variant: 'error',
+				autoHideDuration: 2000,
+				anchorOrigin: {
+					vertical: 'bottom',
+					horizontal: 'right',
+				},
+			});
 		}
 	};
 
@@ -136,6 +157,7 @@ export const ListTooltip: React.FC<any> = (props) => {
 	const scaleStyle = {
 		transform: `scale(${scaleValue})`,
 	};
+
 	return (
 		<Fragment>
 			{alignmentMapDescription ? (

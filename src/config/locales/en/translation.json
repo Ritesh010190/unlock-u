@@ -1088,6 +1088,6 @@
 	"taskUpdate": "Task updated successfully",
 	"taskDeleted": "Task deleted successfully",
 	"editCommentLabel":"Edit Comment",
-	"progressNoteLabel":"Progress Note"
-	
+	"progressNoteLabel":"Progress Note",
+	"taskDeleteMessage": "Are you sure you want to delete this task?"	
 }

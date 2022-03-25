@@ -23,22 +23,23 @@ export const Tasks: React.FC<any> = (props) => {
 	return (
 		<>
 			<Box className='tab-panel-inner'>
-				<List className='task-lists'>
-					{allTasks &&
-						allTasks.length > 0 &&
-						allTasks.map((task: any, index: number) => (
+				{allTasks && allTasks.length > 0 &&
+					<List className='task-lists'>
+						{allTasks.map((task: any, index: number) => (
 							<ListItem key={index} className={task.isCompleted ? 'completed-task' : ''}>
 								<Box className={`task-box ${!canEdit ? 'task-view-only' : ''}`}>
-									<Checkbox
-										className='task-checkbox'
-										icon={<BorderCheckboxIcon />}
-										checkedIcon={<CheckedIcon />}
-										aria-label='Task Checkbox'
-										checked={task.isCompleted}
-										disabled={!canEdit}
-										onChange={(e) => handleCompleteTask(e, task)}
-									/>
-									<TextField disabled={!canEdit} onChange={(e) => handleTaskChange(e, index)} value={task.taskName} />
+									{!task.isEditMode &&
+										<Checkbox
+											className='task-checkbox'
+											icon={<BorderCheckboxIcon />}
+											checkedIcon={<CheckedIcon />}
+											aria-label='Task Checkbox'
+											checked={task.isCompleted}
+											disabled={!canEdit}
+											onChange={(e) => handleCompleteTask(e, task)}
+										/>
+									}
+									<TextField disabled={!canEdit || task.isCompleted} onChange={(e) => handleTaskChange(e, index)} value={task.taskName} />
 									{task.isEditMode && (
 										<Box className='task-edit-actions'>
 											<OKRButton
@@ -71,7 +72,8 @@ export const Tasks: React.FC<any> = (props) => {
 								)}
 							</ListItem>
 						))}
-				</List>
+					</List>
+				}
 			</Box>
 			{props.taskStatus === 'success' && allTasks.length === 0 && (
 				<Box className='tab-panel-inner no-record-available'>
