@@ -8,8 +8,10 @@ import { OKRButton } from '../../../../Common/OKRButton';
 import { ReadMore } from '../ReadMore';
 import { DeleteIcon, EditIcon } from '../../../../Admin/svg/CommonSvgIcon';
 import { PopperMenu } from '../../../../Admin/CommonComponent/PopperMenu';
+import { AddText } from '../AddText';
 
 export const Conversation: React.FC<any> = (props) => {
+	const { tabSelected, okr, type, kr, placeholderText } = props;
 	const [anchorEl, setAnchorEl] = React.useState(null);
 	const [open, setOpen] = React.useState<boolean>(false);
 	const { t } = useTranslation();
@@ -24,6 +26,20 @@ export const Conversation: React.FC<any> = (props) => {
 
 	return (
 		<>
+			<Box className='cfr-head'>
+				<AddText
+					{...props}
+					tabSelected={tabSelected}
+					showEditor={true}
+					showAvatar={true}
+					placeholderText={t('conversationPlaceholdarText')}
+					setEditorText={() => {}}
+					editorText={''}
+				/>
+				<Box className='count-head'>
+					<Typography variant='body2'>0 {t('commentsLabel')}</Typography>
+				</Box>
+			</Box>
 			<Box className='tab-panel-inner '>
 				{/*added class when no record 'no-record-available'*/}
 				{/* <NoRecord

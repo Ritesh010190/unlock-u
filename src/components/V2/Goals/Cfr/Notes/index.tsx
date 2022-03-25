@@ -6,101 +6,260 @@ import { Box, List, ListItem, ListItemAvatar, ListItemText, Typography } from '@
 import { OKRButton } from '../../../../Common/OKRButton';
 import { KebabIcon } from '../../../../../config/svg/CommonSvg';
 import { PopperMenu } from '../../../../Admin/CommonComponent/PopperMenu';
-import { DeleteIcon, EditIcon } from '../../../../Admin/svg/CommonSvgIcon';
+import { DeleteIcon, EditIcon, TickIcon } from '../../../../Admin/svg/CommonSvgIcon';
 import { ReadMore } from '../ReadMore';
+import { AddText } from '../AddText';
+import { useSnackbar } from 'notistack';
+import { Enums } from '../../../../../config/enums';
+import { DialogComponent } from '../../../../Admin/CommonComponent/DialogComponent';
+import SfEditor from '../../../../Admin/CommonComponent/SfEditor/SfEditor';
+import { toolbarTaggingSettings } from '../../../../Admin/CommonComponent/SfEditor/SfEditorEnum';
+import { CancelIcon } from '../../../../../config/svg/Action';
 
 export const Notes: React.FC<any> = (props) => {
+	const { tabSelected, okr, type, kr, placeholderText, setEditorText, editorText } = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
+	const [showEditor, setShowEditor] = useState(false);
+	const [savedId, setSavedId] = useState(0);
+	const [notesContent, setNotesContent] = React.useState<string>('');
+	const [editedNotesContent, setEditedNotesContent] = React.useState<string>('');
 	const { t } = useTranslation();
-	const handleClick = (event: any) => {
+	const { enqueueSnackbar } = useSnackbar();
+	const [clickedData, setClickedData] = useState({});
+	const [editedNote, setEditedNote] = useState<any>({});
+	const [openDeleteDialog, setOpenDeleteDialog] = React.useState<boolean>(false);
+	const [editorErrorText, setEditorErrorText] = useState<any>('');
+	React.useEffect(() => {
+		getNotes();
+	}, []);
+
+	React.useEffect(() => {
+		if (showEditor === true) {
+			setEditedNote({});
+		}
+	}, [showEditor]);
+
+	const getNotes = () => {
+		let data = '';
+		if (type === 'okr') {
+			data = `goalId=${okr.goalObjectiveId}&goalTypeId=1`;
+		} else if (type === 'kr') {
+			data = `goalId=${kr.goalKeyId}&goalTypeId=2`;
+		}
+		props.getNotes(data);
+	};
+
+	const handleClick = (event: any, data: any) => {
 		setAnchorEl(anchorEl ? null : event.currentTarget);
 		setOpen(true);
+		setClickedData(data);
 	};
 	const handleClose = () => {
 		setAnchorEl(null);
 		setOpen(false);
+		setClickedData({});
 	};
 
+	const createNote = () => {
+		let payLoad: any = {
+			description: notesContent,
+			goalTypeId: type === 'okr' ? 1 : 2,
+			goalId: type === 'okr' ? okr.goalObjectiveId : kr.goalKeyId,
+			assignedFiles: [],
+			employeeTags: [],
+		};
+		if (editedNote.noteId) {
+			payLoad = {
+				description: editedNotesContent,
+				noteId: editedNote.noteId,
+				assignedFiles: [],
+				employeeTags: [],
+				isActive: true,
+			};
+		}
+		saveNotes(payLoad);
+	};
+	const saveNotes = async (payload: any) => {
+		if (
+			payload.description.trim() === '' ||
+			payload.description.trim() === '<p></p>' ||
+			payload.description.trim() === '<p><br></p>'
+		) {
+			setEditorErrorText(t('notesRequired'));
+			return false;
+		}
+		let response: any = {};
+		if (editedNote.noteId) {
+			response = await props.UpdateNotes(payload);
+		} else {
+			response = await props.addNotes(payload);
+		}
+		if (response.data.status === Enums.STATUS_SUCCESS) {
+			//setSavedId();
+			setNotesContent('');
+			setEditedNotesContent('');
+			setShowEditor(false);
+			setEditedNote({});
+			enqueueSnackbar(response?.data?.messageList?.messageSuccess, {
+				variant: 'success',
+				autoHideDuration: 5000,
+			});
+			getNotes();
+		} else {
+			enqueueSnackbar(response?.data?.messageList.message, {
+				variant: 'error',
+				autoHideDuration: 5000,
+			});
+		}
+	};
+	const editNotes = (notes: any) => {
+		setEditedNote(notes);
+		setShowEditor(false);
+		setEditedNotesContent(notes.description);
+		handleClose();
+	};
+	const handleDeleteNote = (note: any) => {
+		setEditedNote(note);
+		setOpenDeleteDialog(!openDeleteDialog);
+		handleClose();
+		setEditedNotesContent('');
+		setShowEditor(false);
+	};
+	const handleDialogCancelClick = (e: any, type: any) => {
+		if (type === 1) {
+			handleConfirmClick();
+		}
+		setOpenDeleteDialog(!openDeleteDialog);
+		setEditedNote({});
+	};
+
+	const handleConfirmClick = async () => {
+		let data = `noteId=${editedNote.noteId}`;
+		const deleteTaskResponse = await props.deleteNotes(data);
+		if (Boolean(deleteTaskResponse) && deleteTaskResponse.data.status === 200) {
+			enqueueSnackbar(t('noteDeleted'), {
+				variant: 'success',
+				autoHideDuration: 5000,
+			});
+			getNotes();
+		} else {
+			enqueueSnackbar(t('someErrorOccurred'), {
+				variant: 'error',
+				autoHideDuration: 5000,
+			});
+		}
+	};
 	return (
 		<>
-			<Box className='tab-panel-inner '>
-				{/*added class when no record 'no-record-available'*/}
-				{/* <NoRecord
+			<Box className='cfr-head'>
+				<AddText
 					{...props}
-					noRecordHead={t('noNotesHead')}
-					noRecordMsg={t('noNotesMessage')}
-					noRecordImg={NotesImg}
-					noImgWidth={148}
-				/> */}
-
-				<List className='cfr-list' disablePadding>
-					<ListItem className='highlight'>
-						<Box className='cfr-list-inner'>
-							<Box className='cfr-list-content'>
-								<Box className='collapse-content'>
-									<ReadMore
-										text={
+					tabSelected={tabSelected}
+					showEditor={showEditor}
+					setShowEditor={setShowEditor}
+					showAvatar={false}
+					placeholderText={t('notesPlaceholdarText')}
+					setEditorText={setNotesContent}
+					editorText={notesContent}
+					handleSave={createNote}
+					handleCancel={() => {
+						setNotesContent('');
+						setEditedNote({});
+					}}
+					errorMessage={t('notesRequired')}
+				/>
+				<Box className='count-head'>
+					<Typography variant='body2'>0 {t('notesLabel')}</Typography>
+				</Box>
+			</Box>
+			<Box className='tab-panel-inner '>
+				{props.notesList && props.notesList.length > 0 ? (
+					<List className='cfr-list' disablePadding>
+						{props.notesList.map((item: any, index: any) => (
+							<ListItem className={`${savedId === item.noteId ? 'highlight' : ''}`}>
+								{editedNote.noteId && item.noteId === editedNote.noteId ? (
+									<Box className={`add-cfr-text editor-visible`}>
+										{' '}
+										<Box className='cfr-editior-pane'>
+											<Box className='cfr-control-section' id='rteImage'>
+												<SfEditor
+													{...props}
+													enableTagging={true}
+													toolbarSettings={toolbarTaggingSettings}
+													placeholder={placeholderText}
+													handleEditorChange={(value: string) => {
+														setEditedNotesContent(value);
+														setEditorErrorText('');
+													}}
+													value={item.description}
+												/>
+											</Box>
+										</Box>
+										<Box className='add-cfr-actions'>
 											<>
-												<a href='#'>@hannah</a>, <a href='#'>@esther</a> Direct repair of aneurysm, pseudoaneurysm, or
-												excision (partial or total) and graft insertion, with or without patch graft; for ruptured
-												aneurysm, abdominal aorta involving iliac vessels (common, hypogastric, external) Direct repair
-												of aneurysm, pseudoaneurysm, or excision (partial or total) and graft insertion, with or without
-												patch graft; for ruptured aneurysm, abdominal aorta involving iliac vessels (common,
-												hypogastric, external) Direct repair of aneurysm, pseudoaneurysm, <strong>or excision</strong>{' '}
-												(partial or total) and graft insertion, with or without patch graft; for ruptured aneurysm,
-												abdominal aorta involving iliac vessels (common, hypogastric, external) Direct repair of
-												aneurysm, pseudoaneurysm, or excision (partial or total) and graft insertion, with or without
-												patch graft; for ruptured aneurysm, abdominal aorta involving iliac vessels (common,
-												hypogastric, external)
+												{editorErrorText !== '' ? (
+													<p className='MuiFormHelperText-root Mui-error'>{editorErrorText}</p>
+												) : (
+													<></>
+												)}
+												<OKRButton
+													className='add-cfr-cancel'
+													icon={<CancelIcon />}
+													handleClick={(e) => {
+														e.preventDefault();
+														e.stopPropagation();
+														setEditedNote('');
+														setEditedNote({});
+													}}
+												/>
+												<OKRButton
+													disabled={editedNotesContent.trim() === ''}
+													className={`add-cfr-save ${editedNotesContent.trim() === '' && 'btn-disabled'}`}
+													icon={<TickIcon />}
+													handleClick={(e: any) => {
+														if (editedNotesContent.trim() !== '') {
+															createNote();
+														} else {
+															setEditorErrorText(t('notesRequired'));
+														}
+													}}
+												/>
 											</>
-										}
-									/>
-								</Box>
-								<Box className='timestamp'>
-									<Typography variant='body2'>
-										Mar 4, 2022 <span>10:18</span>
-									</Typography>
-									<Typography variant='body2'>{t('editedLabel')}</Typography>
-								</Box>
-							</Box>
-							<OKRButton
-								className={`menu-btn ${open ? 'active' : ''}`}
-								handleClick={handleClick}
-								icon={<KebabIcon />}
-							/>
-						</Box>
-					</ListItem>
-
-					<ListItem>
-						<Box className='cfr-list-inner'>
-							<Box className='cfr-list-content'>
-								<Box className='collapse-content'>
-									<ReadMore
-										text={
-											<>
-												<a href='#'>@hannah</a>, <a href='#'>@esther</a> Direct repair of aneurysm, pseudoaneurysm, or
-												excision (partial or total) and graft insertion, with or without patch graft; for ruptured
-												aneurysm, abdominal aorta involving iliac vessels (common, hypogastric, external)
-												<strong>or excision</strong>
-											</>
-										}
-									/>
-								</Box>
-								<Box className='timestamp'>
-									<Typography variant='body2'>
-										Mar 4, 2022 <span>10:18</span>
-									</Typography>
-								</Box>
-							</Box>
-							<OKRButton
-								className={`menu-btn ${open ? 'active' : ''}`}
-								handleClick={handleClick}
-								icon={<KebabIcon />}
-							/>
-						</Box>
-					</ListItem>
-				</List>
+										</Box>
+									</Box>
+								) : (
+									<Box className='cfr-list-inner'>
+										<Box className='cfr-list-content'>
+											<Box className='collapse-content'>
+												<ReadMore text={item.description} isHtmlContent={true} />
+											</Box>
+											<Box className='timestamp'>
+												<Typography variant='body2'>{item.createdOn}</Typography>
+												{item.isEdited ? <Typography variant='body2'>{t('editedLabel')}</Typography> : <></>}
+											</Box>
+										</Box>
+										<OKRButton
+											className={`menu-btn ${open ? 'active' : ''}`}
+											handleClick={(e: any) => {
+												handleClick(e, item);
+											}}
+											icon={<KebabIcon />}
+										/>
+									</Box>
+								)}
+							</ListItem>
+						))}
+					</List>
+				) : (
+					<NoRecord
+						{...props}
+						noRecordHead={t('noNotesHead')}
+						noRecordMsg={t('noNotesMessage')}
+						noRecordImg={NotesImg}
+						noImgWidth={148}
+					/>
+				)}
 				<PopperMenu
 					anchorEl={anchorEl}
 					open={open}
@@ -109,14 +268,22 @@ export const Notes: React.FC<any> = (props) => {
 					{...props}
 					children={
 						<>
-							<ListItem>
+							<ListItem
+								onClick={() => {
+									editNotes(clickedData);
+								}}
+							>
 								<ListItemAvatar>
 									<EditIcon />
 								</ListItemAvatar>
 
 								<ListItemText primary={t('editNotes')} />
 							</ListItem>
-							<ListItem>
+							<ListItem
+								onClick={() => {
+									handleDeleteNote(clickedData);
+								}}
+							>
 								<ListItemAvatar>
 									<DeleteIcon />
 								</ListItemAvatar>
@@ -126,6 +293,13 @@ export const Notes: React.FC<any> = (props) => {
 					}
 				></PopperMenu>
 			</Box>
+			<DialogComponent
+				module='information'
+				modalOpen={openDeleteDialog}
+				handleCloseModal={handleDialogCancelClick}
+				matchString={Enums.DELETE_TEXT}
+				message={t('deleteNote')}
+			/>
 		</>
 	);
 };

@@ -236,20 +236,7 @@ export const Cfr: React.FC<any> = (props) => {
 					</Box>
 					<CfrTabs taskCount={taskCount} {...props} handleTabChange={handleTabChange} tabSelected={tabSelected} />
 					{tabSelected === 0 ? (
-						<>
-							<AddText
-								{...props}
-								tabSelected={tabSelected}
-								showEditor={true}
-								showAvatar={true}
-								placeholderText={t('conversationPlaceholdarText')}
-								setTaskText={setTaskText}
-								taskText={taskText}
-							/>
-							<Box className='count-head'>
-								<Typography variant='body2'>0 {t('commentsLabel')}</Typography>
-							</Box>
-						</>
+						<></>
 					) : tabSelected === 1 ? (
 						<>
 							<AddText
@@ -272,8 +259,8 @@ export const Cfr: React.FC<any> = (props) => {
 									handleCancel={handleCancelTask}
 									showAvatar={false}
 									placeholderText={t('addTaskPlaceholdarText')}
-									setTaskText={setTaskText}
-									taskText={taskText}
+									setEditorText={setTaskText}
+									editorText={taskText}
 								/>
 							)}
 							<Box className='count-head'>
@@ -290,18 +277,7 @@ export const Cfr: React.FC<any> = (props) => {
 							</Box>
 						</>
 					) : tabSelected === 3 ? (
-						<>
-							<AddText
-								{...props}
-								tabSelected={tabSelected}
-								showEditor={true}
-								showAvatar={false}
-								placeholderText={t('notesPlaceholdarText')}
-							/>
-							<Box className='count-head'>
-								<Typography variant='body2'>0 {t('notesLabel')}</Typography>
-							</Box>
-						</>
+						<></>
 					) : (
 						<></>
 					)}
@@ -326,7 +302,7 @@ export const Cfr: React.FC<any> = (props) => {
 						/>
 					</CfrTabPanel>
 					<CfrTabPanel value={tabSelected} index={3}>
-						<Notes {...props} />
+						<Notes {...props} tabSelected={tabSelected} />
 					</CfrTabPanel>
 				</Box>
 			</Box>
