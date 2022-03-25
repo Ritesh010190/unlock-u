@@ -51,9 +51,6 @@ export const Cfr: React.FC<any> = (props) => {
 		if (tabSelected === 2 && taskStatus !== 'success') {
 			getAllTask();
 		}
-		if (tabSelected === 3) {
-			getNotes();
-		}
 	}, [tabSelected]);
 
 	const showApiMsgs = (msg: string, variant: any) => {
@@ -96,16 +93,6 @@ export const Cfr: React.FC<any> = (props) => {
 			data = `goalId=${kr.goalKeyId}&goalTypeId=${type}`;
 		}
 		getTasks(data);
-	};
-	const getNotes = () => {
-		let data = '';
-		if (type === 'okr') {
-			data = `goalId=${okr.goalObjectiveId}&goalTypeId=${okr.goalTypeId}`;
-		} else if (type === 'kr') {
-			data = `goalId=${kr.goalKeyId}&goalTypeId=${okr.goalTypeId}`;
-		}
-		console.log(data);
-		props.getNotes(data);
 	};
 
 	const handleCancelTask = () => {
@@ -233,18 +220,6 @@ export const Cfr: React.FC<any> = (props) => {
 					<CfrTabs taskCount={taskCount} {...props} handleTabChange={handleTabChange} tabSelected={tabSelected} />
 					{tabSelected === 0 ? (
 						<>
-							<AddText
-								{...props}
-								tabSelected={tabSelected}
-								showEditor={true}
-								showAvatar={true}
-								placeholderText={t('conversationPlaceholdarText')}
-								setEditorText={setTaskText}
-								editorText={taskText}
-							/>
-							<Box className='count-head'>
-								<Typography variant='body2'>0 {t('commentsLabel')}</Typography>
-							</Box>
 						</>
 					) : tabSelected === 1 ? (
 						<>
@@ -282,18 +257,6 @@ export const Cfr: React.FC<any> = (props) => {
 						</>
 					) : tabSelected === 3 ? (
 						<>
-							<AddText
-								{...props}
-								tabSelected={tabSelected}
-								showEditor={true}
-								showAvatar={false}
-								placeholderText={t('notesPlaceholdarText')}
-								setTaskText={setTaskText}
-								taskText={taskText}
-							/>
-							<Box className='count-head'>
-								<Typography variant='body2'>0 {t('notesLabel')}</Typography>
-							</Box>
 						</>
 					) : (
 						<></>
@@ -319,7 +282,7 @@ export const Cfr: React.FC<any> = (props) => {
 						/>
 					</CfrTabPanel>
 					<CfrTabPanel value={tabSelected} index={3}>
-						<Notes {...props} />
+						<Notes {...props} tabSelected = {tabSelected}/>
 					</CfrTabPanel>
 				</Box>
 			</Box>

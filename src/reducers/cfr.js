@@ -1,7 +1,8 @@
 import * as actionTypes from '../action/actionTypes';
 
 const INITIAL_STATE = {
-	getNotes: [],
+	notesList: [],
+	getNotesStatus:''
 };
 
 export default function cfrReducer(state = INITIAL_STATE, action) {
@@ -9,17 +10,20 @@ export default function cfrReducer(state = INITIAL_STATE, action) {
 		case actionTypes.FETCH_GET_NOTES_PENDING:
 			return {
 				...state,
-				getNotes: [],
+				notesList: [],
+				getNotesStatus: 'pending',
 			};
 		case actionTypes.FETCH_GET_NOTES_SUCCESS:
 			return {
 				...state,
-				getNotes: action.payload,
+				notesList: action.payload.entityList,
+				getNotesStatus: 'success',
 			};
 		case actionTypes.FETCH_GET_NOTES_FAILED:
 			return {
 				...state,
-				getNotes: action.error,
+				notesList: action.error,
+				getNotesStatus: 'failed',
 			};
 		default:
 			return state;

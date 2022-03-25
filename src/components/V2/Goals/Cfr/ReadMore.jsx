@@ -39,9 +39,17 @@ export const ReadMore = (props) => {
 	}, [containerRef]);
 	return (
 		<>
-			<Box ref={containerRef} className={`long-text ${clamped ? 'truncate' : ''}`}>
-				{props.text}
-			</Box>
+			{props.isHtmlContent ? (
+				<Box
+					ref={containerRef}
+					className={`long-text ${clamped ? 'truncate' : ''}`}
+					dangerouslySetInnerHTML={{ __html: props.text }}
+				></Box>
+			) : (
+				<Box ref={containerRef} className={`long-text ${clamped ? 'truncate' : ''}`}>
+					{props.text}
+				</Box>
+			)}
 
 			{showButton && (
 				<OKRButton className='btn2' handleClick={handleClick} text={`Read ${clamped ? 'more' : 'less'}`} />

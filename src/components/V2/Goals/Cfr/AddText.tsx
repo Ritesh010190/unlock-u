@@ -16,12 +16,15 @@ export const AddText: React.FC<any> = (props) => {
 		handleSave,
 		tabSelected,
 		showEditor,
+		setShowEditor,
 		handleCancel,
 		setEditorText,
 		editorText,
+		errorMessage,
 	} = props;
 	const { t } = useTranslation();
 	const [isEditorVisible, setIsEditorVisible] = useState<any>(false);
+	const [errorText, setErrorText] = useState<any>('');
 	useEffect(() => {
 		setIsEditorVisible(false);
 	}, [tabSelected]);
@@ -46,6 +49,7 @@ export const AddText: React.FC<any> = (props) => {
 						}}
 						onClick={(e) => {
 							setIsEditorVisible(true);
+							setShowEditor && setShowEditor(true);
 						}}
 					/>
 				</>
@@ -59,26 +63,41 @@ export const AddText: React.FC<any> = (props) => {
 							enableTagging={true}
 							toolbarSettings={toolbarTaggingSettings}
 							placeholder={placeholderText}
-							handleEditorChange={() => {}}
+							handleEditorChange={(value: string) => {
+								setEditorText(value);
+								setErrorText('');
+							}}
+							value={editorText}
 						/>
 					</Box>
 				</Box>
 			)}
+			{errorText !== '' ? <p className='MuiFormHelperText-root Mui-error'>{errorText}</p> : <></>} 
 			<Box className='add-cfr-actions'>
-				{editorText && (
-					<>
-						<OKRButton
-							className='add-cfr-cancel'
-							icon={<CancelIcon />}
-							handleClick={(e) => {
-								e.preventDefault();
-								e.stopPropagation();
-								handleCancel();
-							}}
-						/>
-						<OKRButton className='add-cfr-save' icon={<TickIcon />} handleClick={handleSave} />
-					</>
-				)}
+				<>
+					<OKRButton
+						className='add-cfr-cancel'
+						icon={<CancelIcon />}
+						handleClick={(e) => {
+							e.preventDefault();
+							e.stopPropagation();
+							handleCancel();
+							setIsEditorVisible(false);
+						}}
+					/>
+					<OKRButton
+						disabled={editorText.trim() === ''}
+						className={`add-cfr-save ${editorText.trim() === '' && 'btn-disabled'}`}
+						icon={<TickIcon />}
+						handleClick={(e: any) => {
+							if (editorText.trim() !== '') {
+								handleSave(e);
+							} else{
+								setErrorText(errorMessage || t('fieldRequired'));
+							}
+						}}
+					/>
+				</>
 			</Box>
 		</Box>
 	);

@@ -14,6 +14,7 @@ import resetPasswordReducer from '../reducers/resetPassword';
 import ssoLoginReducer from '../reducers/ssoLogin';
 import onboardingReducer from '../reducers/onboarding';
 import reportsReducer from '../reducers/reports';
+import cfrReducer from '../reducers/cfr';
 
 const mainReducer = combineReducers({
 	commonReducer,
@@ -31,6 +32,7 @@ const mainReducer = combineReducers({
 	ssoLoginReducer,
 	onboardingReducer,
 	reportsReducer,
+	cfrReducer,
 });
 
 const rootReducer = (state, action) => {

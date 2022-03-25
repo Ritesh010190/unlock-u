@@ -1087,6 +1087,9 @@
 	"taskUpdate": "Task updated successfully",
 	"taskDeleted": "Task deleted successfully",
 	"editCommentLabel":"Edit Comment",
-	"progressNoteLabel":"Progress Note"
-	
+	"progressNoteLabel":"Progress Note",
+	"noteDeleted": "Note deleted successfully",
+	"deleteNote": "You are about to delete the Note. Are you sure?"	,
+	"fieldRequired": "This field is required",
+	"notesRequired": "Please enter notes description"	
 }
