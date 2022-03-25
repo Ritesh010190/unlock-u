@@ -57,7 +57,9 @@ export default class SfEditor extends SampleBase {
 				lookup: 'name',
 				selectTemplate: function (item) {
 					return (
-						'<span class="tagged-name" contenteditable="false" rel = "'+item.original.key+'" id= "user-id-' +
+						'<span class="tagged-name" contenteditable="false" rel = "' +
+						item.original.key +
+						'" id= "user-id-' +
 						item.original.key +
 						'">@' +
 						item.original.value +
