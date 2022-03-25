@@ -78,7 +78,7 @@ export const AddText: React.FC<any> = (props) => {
 			)}
 			{errorText !== '' ? <p className='MuiFormHelperText-root Mui-error'>{errorText}</p> : <></>}
 			<Box className='add-cfr-actions'>
-				{((isEditorVisible && showEditor) || !editorText || editorText.trim() !== '') && (
+				{((isEditorVisible && showEditor) && !editorText || editorText.trim() !== '') && (
 					<>
 						<OKRButton
 							className='add-cfr-cancel'
