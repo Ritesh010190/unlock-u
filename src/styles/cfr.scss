@@ -386,6 +386,11 @@
 			.cfr-list-content {
 				width: calc(100% - 25px);
 			}
+			.add-cfr-text {
+				&.editor-visible {
+					margin-bottom: 1.2em;
+				}
+			}
 		}
 		&.highlight {
 			.cfr-list-inner {
