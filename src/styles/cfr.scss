@@ -63,7 +63,7 @@
 			&.MuiInputBase-adornedStart {
 				padding-left: 5px;
 				.MuiInputAdornment-positionStart {
-					margin-right: 2px;
+					margin-right: 0;
 					svg {
 						width: 10px;
 						height: 10px;
@@ -105,10 +105,12 @@
 					}
 				}
 				&.add-cfr-cancel {
-					color: $color1;
+					margin-right: 2px;
+					color: $color2Light1;
 					svg {
 						path {
-							fill: $color1;
+							fill: $color2Light1;
+							stroke: $color2Light1;
 						}
 					}
 					&:hover {
