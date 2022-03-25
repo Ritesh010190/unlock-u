@@ -51,6 +51,10 @@ import {
 	DASHBOARD_PROGRESS,
 	TEAMSOKR_PROGRESS,
 	OBJECTIVE_DETAILS,
+	OBJECTIVE_TASK,
+	DELETE_TASK,
+	UPDATE_TASK,
+	TASK_COMPLETED,
 } from '../config/api-url';
 
 export const getObjectiveListApi = (data) => getRequest(`${OKR_LISTING}?${data}`, data);
@@ -123,3 +127,10 @@ export const dashboardProgressAPI = (data) => getRequest(`${DASHBOARD_PROGRESS}?
 // Dashboard progress for Teams okr Tab
 export const teamOkrProgressAPI = (data) => getRequest(`${TEAMSOKR_PROGRESS}?${data}`, data);
 export const getObjectiveDetailsAPI = (data) => getRequest(`${OBJECTIVE_DETAILS}?${data}`, data);
+
+//CFR
+export const getTaskAPI = (data) => getRequest(`${OBJECTIVE_TASK}?${data}`, data);
+export const deleteTaskAPI = (data) => deleteRequest(`${DELETE_TASK}?${data}`, data);
+export const updateTaskAPI = (data) => putRequest(`${UPDATE_TASK}`, data);
+export const postTaskAPI = (data) => postRequest(`${UPDATE_TASK}`, data);
+export const taskCompletedAPI = (data) => putRequest(`${TASK_COMPLETED}`, data);

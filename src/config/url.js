@@ -45,3 +45,6 @@ export const OkrTeamManagement = `${BaseUrl}/team`;
 
 /** okr reports  */
 export const OkrReports = `${BaseUrl}/report`;
+
+/** Task */
+export const OkrTask = `${BaseUrl}/task`;
