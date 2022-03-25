@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { Avatar, Box, InputAdornment, TextField } from '@material-ui/core';
+import { Avatar, Box, InputAdornment, TextField, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { AddIconSvg } from '../../../Admin/svg/CommonSvgIcon';
 import { OKRButton } from '../../../Common/OKRButton';
@@ -21,6 +21,7 @@ export const AddText: React.FC<any> = (props) => {
 		setEditorText,
 		editorText = '',
 		errorMessage,
+		showHelpText,
 	} = props;
 	const { t } = useTranslation();
 	const [isEditorVisible, setIsEditorVisible] = useState<any>(false);
@@ -77,10 +78,17 @@ export const AddText: React.FC<any> = (props) => {
 					</Box>
 				</Box>
 			)}
-			{errorText !== '' ? <p className='MuiFormHelperText-root Mui-error'>{errorText}</p> : <></>}
+
 			<Box className='add-cfr-actions'>
+				<Box className='help-text'>
+					{showHelpText && isEditorVisible && showEditor && (
+						<Typography className='notes-help-text'>{t('notesHelpText')}</Typography>
+					)}
+					{errorText !== '' ? <Typography className='error-text'>{errorText}</Typography> : <></>}
+				</Box>
+
 				{((isEditorVisible && showEditor && !editorText) || editorText.trim() !== '') && (
-					<>
+					<Box className='btn-wrap'>
 						<OKRButton
 							className='add-cfr-cancel'
 							icon={<CancelIcon />}
@@ -107,7 +115,7 @@ export const AddText: React.FC<any> = (props) => {
 								}
 							}}
 						/>
-					</>
+					</Box>
 				)}
 			</Box>
 		</Box>
