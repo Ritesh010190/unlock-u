@@ -30,13 +30,14 @@ export const Notes: React.FC<any> = (props) => {
 	const [editedNote, setEditedNote] = useState<any>({});
 	const [openDeleteDialog, setOpenDeleteDialog] = React.useState<boolean>(false);
 	const [editorErrorText, setEditorErrorText] = useState<any>('');
+	const [notesAction, setnotesAction] = useState<any>('');
 
 	React.useEffect(() => {
 		getNotes();
 	}, []);
 
 	React.useEffect(() => {
-		if(props.getNotesStatus === 'success' && props.notesList) {
+		if (props.getNotesStatus === 'success' && props.notesList) {
 			setNotesCount(props.notesList.length);
 			setShowEditor(false);
 		}
@@ -132,6 +133,7 @@ export const Notes: React.FC<any> = (props) => {
 		handleClose();
 		setEditedNotesContent('');
 		setShowEditor(false);
+		setnotesAction('delete')
 	};
 	const handleDialogCancelClick = (e: any, type: any) => {
 		if (type === 1) {
@@ -139,6 +141,7 @@ export const Notes: React.FC<any> = (props) => {
 		}
 		setOpenDeleteDialog(!openDeleteDialog);
 		setEditedNote({});
+		setnotesAction('')
 	};
 
 	const handleConfirmClick = async () => {
@@ -177,7 +180,9 @@ export const Notes: React.FC<any> = (props) => {
 					errorMessage={t('notesRequired')}
 				/>
 				<Box className='count-head'>
-					<Typography variant='body2'>{notesCount} {t('notesLabel')}</Typography>
+					<Typography variant='body2'>
+						{notesCount} {t('notesLabel')}
+					</Typography>
 				</Box>
 			</Box>
 			<Box className='tab-panel-inner '>
@@ -185,7 +190,7 @@ export const Notes: React.FC<any> = (props) => {
 					<List className='cfr-list' disablePadding>
 						{props.notesList.map((item: any, index: any) => (
 							<ListItem className={`${savedId === item.noteId ? 'highlight' : ''}`}>
-								{editedNote.noteId && item.noteId === editedNote.noteId ? (
+								{editedNote.noteId && item.noteId === editedNote.noteId && notesAction !== 'delete' ? (
 									<Box className={`add-cfr-text editor-visible`}>
 										{' '}
 										<Box className='cfr-editior-pane'>
@@ -230,7 +235,7 @@ export const Notes: React.FC<any> = (props) => {
 															editedNotesContent.trim() === '<p></p>' ||
 															editedNotesContent.trim() === '<p><br></p>'
 														) {
-															setEditorErrorText( t('notesRequired'));
+															setEditorErrorText(t('notesRequired'));
 														} else {
 															createNote();
 														}
