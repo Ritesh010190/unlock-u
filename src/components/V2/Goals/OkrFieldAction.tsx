@@ -92,6 +92,7 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 	useEffect(() => {
 		if (!open && isCfrUpdated){
 			props.fetchOkr();
+			setIsCfrUpdated(false);
 		}
 	}, [open]);
 

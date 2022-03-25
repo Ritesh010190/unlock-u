@@ -122,6 +122,26 @@ export const ListTooltip: React.FC<any> = (props) => {
 		const taskCompleteResponse = await taskCompleted(postData);
 		if (Boolean(taskCompleteResponse) && taskCompleteResponse.data.status === 200) {
 			getAllTask();
+			enqueueSnackbar(props.t('taskUpdate'), {
+				variant: 'success',
+				autoHideDuration: 2000,
+				anchorOrigin: {
+					vertical: 'bottom',
+					horizontal: 'right',
+				},
+			});
+		} else {
+			const responseAPI = taskCompleteResponse.data.messageList;
+			const keys = Object.keys(responseAPI);
+			const messages = keys.map((item) => responseAPI[item]);
+			enqueueSnackbar(`${messages} `, {
+				variant: 'error',
+				autoHideDuration: 2000,
+				anchorOrigin: {
+					vertical: 'bottom',
+					horizontal: 'right',
+				},
+			});
 		}
 	};
 
