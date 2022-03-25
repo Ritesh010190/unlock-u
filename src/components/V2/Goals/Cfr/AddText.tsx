@@ -74,33 +74,32 @@ export const AddText: React.FC<any> = (props) => {
 			)}
 			{errorText !== '' ? <p className='MuiFormHelperText-root Mui-error'>{errorText}</p> : <></>}
 			<Box className='add-cfr-actions'>
-				{((isEditorVisible && showEditor) ||
-					(editorText.trim() !== '')) && (
-						<>
-							<OKRButton
-								className='add-cfr-cancel'
-								icon={<CancelIcon />}
-								handleClick={(e) => {
-									e.preventDefault();
-									e.stopPropagation();
-									handleCancel();
-									setIsEditorVisible(false);
-								}}
-							/>
-							<OKRButton
-								disabled={editorText.trim() === ''}
-								className={`add-cfr-save ${editorText.trim() === '' && 'btn-disabled'}`}
-								icon={<TickIcon />}
-								handleClick={(e: any) => {
-									if (editorText.trim() !== '') {
-										handleSave(e);
-									} else {
-										setErrorText(errorMessage || t('fieldRequired'));
-									}
-								}}
-							/>
-						</>
-					)}
+				{((isEditorVisible && showEditor) || editorText.trim() !== '') && (
+					<>
+						<OKRButton
+							className='add-cfr-cancel'
+							icon={<CancelIcon />}
+							handleClick={(e) => {
+								e.preventDefault();
+								e.stopPropagation();
+								handleCancel();
+								setIsEditorVisible(false);
+							}}
+						/>
+						<OKRButton
+							disabled={editorText.trim() === ''}
+							className={`add-cfr-save ${editorText.trim() === '' && 'btn-disabled'}`}
+							icon={<TickIcon />}
+							handleClick={(e: any) => {
+								if (editorText.trim() !== '') {
+									handleSave(e);
+								} else {
+									setErrorText(errorMessage || t('fieldRequired'));
+								}
+							}}
+						/>
+					</>
+				)}
 			</Box>
 		</Box>
 	);
