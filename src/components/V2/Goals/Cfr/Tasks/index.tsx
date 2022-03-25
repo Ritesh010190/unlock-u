@@ -1,33 +1,250 @@
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Box, Checkbox, List, ListItem, TextField } from '@material-ui/core';
+import { Box, Checkbox, List, ListItem, TextField, Typography } from '@material-ui/core';
 import { OKRButton } from '../../../../Common/OKRButton';
 import { DeleteIcon } from '../../../../../config/svg/CommonSvg';
 import { CheckedIcon, BorderCheckboxIcon } from '../../../../Admin/svg/formElementIcons';
 import { CancelIcon, TickIcon } from '../../../../../config/svg/Action';
 import { NoRecord } from '../NoRecord';
 import NotesImg from '../../../../../images/no-found-notes.svg';
+import AlertDialog from '../../../../Common/Dialog';
+import { getCurrentUserDetails } from '../../../../../config/utils';
+import { AddText } from '../AddText';
 
 export const Tasks: React.FC<any> = (props) => {
 	const {
-		allTasks,
-		handleDeleteTask,
-		handleCompleteTask,
-		handleTaskUpdate,
-		handleTaskChange,
-		handleCancelUpdate,
-		canEdit,
+		setIsCfrUpdated,
+		getTasks,
+		type,
+		okr,
+		kr,
+		tabSelected,
+		taskStatus,
+		tasks,
+		setTaskCount,
+		setLoader,
+		postNewTask,
+		showApiMsgs,
+		taskCount,
 	} = props;
 	const { t } = useTranslation();
+	const [openDeleteDialog, setOpenDeleteDialog] = React.useState<boolean>(false);
+	const [deleteSelected, setDeleteSelected] = React.useState<any>({});
+	const [allTasks, setAllTasks] = React.useState<any>([]);
+	const [taskText, setTaskText] = React.useState<string>('');
+	const currentUser = getCurrentUserDetails();
+
+	React.useEffect(() => {
+		return () => {
+			props.resetTasks();
+		};
+	}, []);
+
+	React.useEffect(() => {
+		if (tabSelected === 2 && taskStatus !== 'success') {
+			getAllTask();
+		}
+	}, [tabSelected]);
+
+	React.useEffect(() => {
+		if (taskStatus === 'pending') {
+			setLoader(true);
+		} else {
+			setLoader(false);
+		}
+	}, [taskStatus]);
+
+	React.useEffect(() => {
+		if (tasks && tasks.length) {
+			setTaskCount({
+				...taskCount,
+				totalTask: tasks.length,
+				completedTask: tasks.filter((item: any) => item.isCompleted).length,
+			});
+			let addHisotryKey = tasks.map((item: any) => {
+				return {
+					...item,
+					history: item.taskName,
+				};
+			});
+			setAllTasks(addHisotryKey);
+		} else if (!tasks && taskStatus === 'success') {
+			setTaskCount({
+				...taskCount,
+				totalTask: 0,
+				completedTask: 0,
+			});
+			setAllTasks([]);
+		}
+	}, [tasks]);
+
+	const handleCancelTask = () => {
+		setTaskText('');
+	};
+
+	const handleCompleteTask = async (e: any, task: any) => {
+		const currentTasks = [...allTasks];
+		const { checked } = e.target;
+
+		let updateTask = currentTasks.map((item: any) => {
+			if (item.taskId === task.taskId) {
+				return {
+					...item,
+					isCompleted: checked,
+				};
+			} else {
+				return {
+					...item,
+				};
+			}
+		});
+
+		let postData = { taskId: task.taskId, isCompleted: checked };
+		setLoader(true);
+		setAllTasks(updateTask);
+		const taskCompleteResponse = await props.taskCompleted(postData);
+		if (Boolean(taskCompleteResponse) && taskCompleteResponse.data.status === 200) {
+			showApiMsgs(t('taskUpdate'), 'success');
+			setIsCfrUpdated(true);
+			getAllTask();
+		}
+	};
+
+	const canEditOrModify = () => {
+		if (currentUser) {
+			return false;
+		}
+		return true;
+	};
+
+	const handleTaskUpdate = async (task: any) => {
+		let tasksCopy = [...allTasks];
+		let data = { taskId: task.taskId, taskName: task?.taskName.trim() };
+		setLoader(true);
+		let updateTaskResponse = await props.updateTask(data);
+		if (Boolean(updateTaskResponse) && updateTaskResponse.data.status === 200) {
+			showApiMsgs(t('taskUpdate'), 'success');
+			getAllTask();
+			let updateTask = tasksCopy.map((item: any) => {
+				if (item.taskId === task.taskId) {
+					item.isEditMode = false;
+				}
+				return item;
+			});
+			setAllTasks(updateTask);
+		} else {
+			showApiMsgs(t('someErrorOccurred'), 'error');
+		}
+	};
+
+	const handleTaskChange = (e: any, index: number) => {
+		const tasksCopy = [...allTasks];
+		const { value } = e.target;
+		tasksCopy[index].taskName = value;
+		tasksCopy[index].isEditMode = true;
+		setAllTasks(tasksCopy);
+	};
+
+	const handleCancelUpdate = (e: any, index: number) => {
+		const tasksCopy = [...allTasks];
+		tasksCopy[index].taskName = tasksCopy[index].history;
+		tasksCopy[index].isEditMode = false;
+		setAllTasks(tasksCopy);
+	};
+
+	const handleAddNewTask = async () => {
+		let newTask = {
+			goalTypeId: type,
+			goalId: type === 1 ? okr.goalObjectiveId : kr.goalKeyId,
+			taskName: taskText,
+			isCompleted: false,
+		};
+		setLoader(true);
+		const response = await postNewTask(newTask);
+		if (Boolean(response) && response.data.status === 200) {
+			showApiMsgs(t('taskAdded'), 'success');
+			setTaskText('');
+			getAllTask();
+			setIsCfrUpdated(true);
+		} else {
+			const responseAPI = response.data.messageList;
+			const keys = Object.keys(responseAPI);
+			const messages = keys.map((item) => responseAPI[item]);
+			showApiMsgs(`${messages} `, 'error');
+		}
+	};
+
+	const handleDialogCancelClick = (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 2) {
+			handleConfirmClick();
+		}
+		setOpenDeleteDialog(!openDeleteDialog);
+	};
+
+	const handleConfirmClick = async () => {
+		let data = `taskId=${deleteSelected.taskId}`;
+		setLoader(true);
+		const deleteTaskResponse = await props.deleteTask(data);
+		if (Boolean(deleteTaskResponse) && deleteTaskResponse.data.status === 200) {
+			setDeleteSelected({});
+			setIsCfrUpdated(true);
+			setOpenDeleteDialog(!openDeleteDialog);
+			showApiMsgs(t('taskDeleted'), 'success');
+			getAllTask();
+		} else {
+			showApiMsgs(t('someErrorOccurred'), 'error');
+		}
+	};
+
+	const getAllTask = () => {
+		let data = {};
+		if (type === 1) {
+			data = `goalId=${okr.goalObjectiveId}&goalTypeId=${type}`;
+		} else if (type === 2) {
+			data = `goalId=${kr.goalKeyId}&goalTypeId=${type}`;
+		}
+		getTasks(data);
+	};
+
+	const handleDeleteTask = (e: any, task: any) => {
+		setDeleteSelected(task);
+		setOpenDeleteDialog(!openDeleteDialog);
+	};
 
 	return (
 		<>
+			<Box className='cfr-tab-inner-head'>
+				{canEditOrModify() && (
+					<AddText
+						{...props}
+						handleSave={handleAddNewTask}
+						handleCancel={handleCancelTask}
+						showAvatar={false}
+						placeholderText={t('addTaskPlaceholdarText')}
+						setTaskText={setTaskText}
+						taskText={taskText}
+					/>
+				)}
+				<Box className='count-head'>
+					{tabSelected !== 2 ? (
+						(type === 2 && kr.totalTask > 0) ? (
+							<Typography variant='body2'>{t('taskCompletedText', { currentTask: kr.completedTask, toalTask: kr.totalTask })}</Typography>
+						) : (type === 1 && okr.totalTask > 0) ? (
+							<Typography variant='body2'>{t('taskCompletedText', { currentTask: okr.completedTask, toalTask: okr.totalTask })}</Typography>
+						) : ''
+					) : (taskCount.totalTask > 0) ?
+						(<Typography variant='body2'>{t('taskCompletedText', { currentTask: taskCount.completedTask, toalTask: taskCount.totalTask })}</Typography>)
+						: ''
+					}
+				</Box>
+			</Box>
 			<Box className='tab-panel-inner'>
 				{allTasks && allTasks.length > 0 &&
 					<List className='task-lists'>
 						{allTasks.map((task: any, index: number) => (
 							<ListItem key={index} className={task.isCompleted ? 'completed-task' : ''}>
-								<Box className={`task-box ${!canEdit ? 'task-view-only' : ''}`}>
+								<Box className={`task-box ${!canEditOrModify() ? 'task-view-only' : ''}`}>
 									{!task.isEditMode &&
 										<Checkbox
 											className='task-checkbox'
@@ -35,11 +252,11 @@ export const Tasks: React.FC<any> = (props) => {
 											checkedIcon={<CheckedIcon />}
 											aria-label='Task Checkbox'
 											checked={task.isCompleted}
-											disabled={!canEdit}
+											disabled={!canEditOrModify()}
 											onChange={(e) => handleCompleteTask(e, task)}
 										/>
 									}
-									<TextField disabled={!canEdit || task.isCompleted} onChange={(e) => handleTaskChange(e, index)} value={task.taskName} />
+									<TextField disabled={!canEditOrModify() || task.isCompleted} onChange={(e) => handleTaskChange(e, index)} value={task.taskName} />
 									{task.isEditMode && (
 										<Box className='task-edit-actions'>
 											<OKRButton
@@ -63,7 +280,7 @@ export const Tasks: React.FC<any> = (props) => {
 										</Box>
 									)}
 								</Box>
-								{canEdit && (
+								{canEditOrModify() && (
 									<OKRButton
 										handleClick={(e) => handleDeleteTask(e, task)}
 										className='delete-btn'
@@ -80,11 +297,20 @@ export const Tasks: React.FC<any> = (props) => {
 					<NoRecord
 						{...props}
 						noRecordHead={t('noTaskHead')}
-						noRecordMsg={canEdit ? t('noTaskMessage') : t('noTaskCreated')}
+						noRecordMsg={canEditOrModify() ? t('noTaskMessage') : t('noTaskCreated')}
 						noRecordImg={NotesImg}
 						noImgWidth={148}
 					/>
 				</Box>
+			)}
+
+			{openDeleteDialog && (
+				<AlertDialog
+					module='deleteMyObjective'
+					message={t('taskDeleteMessage')}
+					handleCloseModal={handleDialogCancelClick}
+					modalOpen={openDeleteDialog}
+				/>
 			)}
 		</>
 	);

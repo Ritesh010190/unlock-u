@@ -71,11 +71,13 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		parentOkr: parentOkr,
 	});
 	const [scaleValue, setScaleValue] = useState<any>(1);
+	const [showNotes, setShowNotes] = useState<boolean>(false);
 
 	useEffect(() => {
 		// if (showEditLoader.id === 0 && type === 'krAlignmentMap') {
 		setTimeout(() => {
 			handleClose('');
+			// setShowNotes(true);
 		}, 1000);
 		// }
 	}, [showEditLoader]);
@@ -576,23 +578,25 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 				) : (
 					<></>
 				)}
-				<Box className='progress-note-box'>
-					<TextField
-						aria-label='maximum height'
-						placeholder='Progress note and @mention people'
-						InputProps={{
-							startAdornment: (
-								<InputAdornment position='start'>
-									<AddIconSvg />
-								</InputAdornment>
-							),
-						}}
-					/>
-					<Box className='add-cfr-actions'>
-						<OKRButton className='add-cfr-cancel' icon={<CancelIcon />} />
-						<OKRButton className='add-cfr-save' icon={<TickIcon />} />
+				{showNotes &&
+					<Box className='progress-note-box'>
+						<TextField
+							aria-label='maximum height'
+							placeholder='Progress note and @mention people'
+							InputProps={{
+								startAdornment: (
+									<InputAdornment position='start'>
+										<AddIconSvg />
+									</InputAdornment>
+								),
+							}}
+						/>
+						<Box className='add-cfr-actions'>
+							<OKRButton className='add-cfr-cancel' icon={<CancelIcon />} />
+							<OKRButton className='add-cfr-save' icon={<TickIcon />} />
+						</Box>
 					</Box>
-				</Box>
+				}
 			</Paper>
 		);
 	};
