@@ -139,7 +139,7 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 						icon={<TasksIcon />}
 						title={t('taskCompletedText', {
 							currentTask: type === 2 ? kr.taskCompleted : okr.taskCompleted,
-							toalTask: type === 2 ? kr.totalTask : okr.totalTask,
+							totalTask: type === 2 ? kr.totalTask : okr.totalTask,
 						})}
 						handleClick={(e: any) => handleOpen(e, 'task')}
 					/>
@@ -167,7 +167,7 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 				headerTitle={''}
 				drawerHead={false}
 				// loader={loader}
-				children={<Cfr setIsCfrUpdated={setIsCfrUpdated} selectTab={currentTab} {...props} />}
+				children={<Cfr isCfrUpdated={isCfrUpdated} setIsCfrUpdated={setIsCfrUpdated} selectTab={currentTab} {...props} />}
 				moreButton={false}
 				handleDrawerClose={(event: any) => handleDrawerClose(event)}
 				handleSaveClick={(event: any) => handleDrawerClose(event)}
