@@ -43,9 +43,9 @@ export const Notes: React.FC<any> = (props) => {
 	const getNotes = () => {
 		let data = '';
 		if (type === 'okr') {
-			data = `goalId=${okr.goalObjectiveId}&goalTypeId=${okr.goalTypeId}`;
+			data = `goalId=${okr.goalObjectiveId}&goalTypeId=1`;
 		} else if (type === 'kr') {
-			data = `goalId=${kr.goalKeyId}&goalTypeId=${okr.goalTypeId}`;
+			data = `goalId=${kr.goalKeyId}&goalTypeId=2`;
 		}
 		props.getNotes(data);
 	};
@@ -64,7 +64,7 @@ export const Notes: React.FC<any> = (props) => {
 	const createNote = () => {
 		let payLoad: any = {
 			description: notesContent,
-			goalTypeId: okr.goalTypeId,
+			goalTypeId: type === 'okr' ? 1 : 2,
 			goalId: type === 'okr' ? okr.goalObjectiveId : kr.goalKeyId,
 			assignedFiles: [],
 			employeeTags: [],
