@@ -142,13 +142,13 @@ export const Goals: React.FC<any> = (props) => {
 
 		if (getCycle.cycleId && getCycle.year) {
 			if (getCycle.cycleId === cycleId && props.listOkrSuccess === '') {
-				props.getOnboardingCount();
+				isGuidedTourShow === 'true' && props.getOnboardingCount();
 				props.getOkrMasterData();
 				props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
 				fetchOkr(true);
 			}
 		} else if (!getCycle.cycleId) {
-			props.getOnboardingCount();
+			isGuidedTourShow === 'true' && props.getOnboardingCount();
 			props.getOkrMasterData();
 			props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
 			fetchOkr(true);
