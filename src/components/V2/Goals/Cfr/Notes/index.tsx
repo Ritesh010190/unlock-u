@@ -133,7 +133,7 @@ export const Notes: React.FC<any> = (props) => {
 		handleClose();
 		setEditedNotesContent('');
 		setShowEditor(false);
-		setnotesAction('delete')
+		setnotesAction('delete');
 	};
 	const handleDialogCancelClick = (e: any, type: any) => {
 		if (type === 1) {
@@ -141,7 +141,7 @@ export const Notes: React.FC<any> = (props) => {
 		}
 		setOpenDeleteDialog(!openDeleteDialog);
 		setEditedNote({});
-		setnotesAction('')
+		setnotesAction('');
 	};
 
 	const handleConfirmClick = async () => {
