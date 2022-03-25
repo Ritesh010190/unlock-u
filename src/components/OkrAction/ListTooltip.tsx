@@ -15,7 +15,6 @@ import { OKRButton } from '../Common/OKRButton';
 import { useSnackbar } from 'notistack';
 
 export const ListTooltip: React.FC<any> = (props) => {
-	console.log(props.okr, props.showTasks);
 	const {
 		showTasks,
 		taskCompleted,

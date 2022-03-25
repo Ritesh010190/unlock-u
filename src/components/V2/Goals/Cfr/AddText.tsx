@@ -16,15 +16,22 @@ export const AddText: React.FC<any> = (props) => {
 		handleSave,
 		tabSelected,
 		showEditor,
+		setShowEditor,
 		handleCancel,
-		setTaskText,
-		taskText,
+		setEditorText,
+		editorText = '',
+		errorMessage,
 	} = props;
 	const { t } = useTranslation();
 	const [isEditorVisible, setIsEditorVisible] = useState<any>(false);
+	const [errorText, setErrorText] = useState<any>('');
 	useEffect(() => {
 		setIsEditorVisible(false);
 	}, [tabSelected]);
+
+	useEffect(() => {
+		setErrorText('');
+	}, [showEditor]);
 	return (
 		<Box className={`add-cfr-text ${isEditorVisible && showEditor ? 'editor-visible' : ''}`}>
 			{(!isEditorVisible || !showEditor) && (
@@ -32,11 +39,11 @@ export const AddText: React.FC<any> = (props) => {
 					{showAvatar && <Avatar alt='User Avtar'>SG</Avatar>}
 					<TextField
 						id='cfr-add-field'
-						value={taskText}
+						value={editorText}
 						autoFocus
 						fullWidth
 						placeholder={placeholderText}
-						onChange={(e) => setTaskText(e.target.value)}
+						onChange={(e) => setEditorText(e.target.value)}
 						InputProps={{
 							startAdornment: (
 								<InputAdornment position='start'>
@@ -46,6 +53,7 @@ export const AddText: React.FC<any> = (props) => {
 						}}
 						onClick={(e) => {
 							setIsEditorVisible(true);
+							setShowEditor && setShowEditor(true);
 						}}
 					/>
 				</>
@@ -59,13 +67,18 @@ export const AddText: React.FC<any> = (props) => {
 							enableTagging={true}
 							toolbarSettings={toolbarTaggingSettings}
 							placeholder={placeholderText}
-							handleEditorChange={() => {}}
+							handleEditorChange={(value: string) => {
+								setEditorText(value);
+								setErrorText('');
+							}}
+							value={editorText}
 						/>
 					</Box>
 				</Box>
 			)}
+			{errorText !== '' ? <p className='MuiFormHelperText-root Mui-error'>{errorText}</p> : <></>}
 			<Box className='add-cfr-actions'>
-				{taskText && (
+				{((isEditorVisible && showEditor) && !editorText || editorText.trim() !== '') && (
 					<>
 						<OKRButton
 							className='add-cfr-cancel'
@@ -74,9 +87,25 @@ export const AddText: React.FC<any> = (props) => {
 								e.preventDefault();
 								e.stopPropagation();
 								handleCancel();
+								setIsEditorVisible(false);
+								setErrorText('');
 							}}
 						/>
-						<OKRButton className='add-cfr-save' icon={<TickIcon />} handleClick={handleSave} />
+						<OKRButton
+							className={`add-cfr-save ${(!editorText || editorText.trim() === '') && 'btn-disabled'}`}
+							icon={<TickIcon />}
+							handleClick={(e: any) => {
+								if (
+									editorText.trim() === '' ||
+									editorText.trim() === '<p></p>' ||
+									editorText.trim() === '<p><br></p>'
+								) {
+									setErrorText(errorMessage || t('fieldRequired'));
+								} else {
+									handleSave(e);
+								}
+							}}
+						/>
 					</>
 				)}
 			</Box>

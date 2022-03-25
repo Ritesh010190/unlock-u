@@ -35,7 +35,7 @@ function a11yProps(index: number) {
 }
 
 export const CfrTabs: React.FC<any> = (props) => {
-	const { handleTabChange = {}, tabSelected = 0, taskCount } = props;
+	const { handleTabChange = {}, tabSelected = 0, taskCount, notesCount } = props;
 	const { t } = useTranslation();
 	return (
 		<Tabs className='okr-drawer-tabs' value={tabSelected} onChange={handleTabChange} aria-label='Cfr Tabs'>
@@ -60,7 +60,7 @@ export const CfrTabs: React.FC<any> = (props) => {
 					<>
 						{t('tasksLabel')}
 						<span className='count-text'>
-							({taskCount.completedTask}/{taskCount.totalTask})
+							({taskCount.taskCompleted}/{taskCount.totalTask})
 						</span>
 					</>
 				}
@@ -76,7 +76,7 @@ export const CfrTabs: React.FC<any> = (props) => {
 				label={
 					<>
 						{t('notesLabel')}
-						<span className='count-text'>(3)</span>
+						<span className='count-text'>({notesCount})</span>
 					</>
 				}
 				value={3}
