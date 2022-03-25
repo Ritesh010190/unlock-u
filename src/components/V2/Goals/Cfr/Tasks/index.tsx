@@ -222,30 +222,39 @@ export const Tasks: React.FC<any> = (props) => {
 						handleCancel={handleCancelTask}
 						showAvatar={false}
 						placeholderText={t('addTaskPlaceholdarText')}
-						setTaskText={setTaskText}
+						setEditorText={setTaskText}
 						taskText={taskText}
 					/>
 				)}
 				<Box className='count-head'>
 					{tabSelected !== 2 ? (
-						(type === 2 && kr.totalTask > 0) ? (
-							<Typography variant='body2'>{t('taskCompletedText', { currentTask: kr.completedTask, toalTask: kr.totalTask })}</Typography>
-						) : (type === 1 && okr.totalTask > 0) ? (
-							<Typography variant='body2'>{t('taskCompletedText', { currentTask: okr.completedTask, toalTask: okr.totalTask })}</Typography>
-						) : ''
-					) : (taskCount.totalTask > 0) ?
-						(<Typography variant='body2'>{t('taskCompletedText', { currentTask: taskCount.completedTask, toalTask: taskCount.totalTask })}</Typography>)
-						: ''
-					}
+						type === 2 && kr.totalTask > 0 ? (
+							<Typography variant='body2'>
+								{t('taskCompletedText', { currentTask: kr.completedTask, toalTask: kr.totalTask })}
+							</Typography>
+						) : type === 1 && okr.totalTask > 0 ? (
+							<Typography variant='body2'>
+								{t('taskCompletedText', { currentTask: okr.completedTask, toalTask: okr.totalTask })}
+							</Typography>
+						) : (
+							''
+						)
+					) : taskCount.totalTask > 0 ? (
+						<Typography variant='body2'>
+							{t('taskCompletedText', { currentTask: taskCount.completedTask, toalTask: taskCount.totalTask })}
+						</Typography>
+					) : (
+						''
+					)}
 				</Box>
 			</Box>
-			<Box className='tab-panel-inner'>
-				{allTasks && allTasks.length > 0 &&
+			{allTasks && allTasks.length > 0 && (
+				<Box className='tab-panel-inner'>
 					<List className='task-lists'>
 						{allTasks.map((task: any, index: number) => (
 							<ListItem key={index} className={task.isCompleted ? 'completed-task' : ''}>
 								<Box className={`task-box ${!canEditOrModify() ? 'task-view-only' : ''}`}>
-									{!task.isEditMode &&
+									{!task.isEditMode && (
 										<Checkbox
 											className='task-checkbox'
 											icon={<BorderCheckboxIcon />}
@@ -255,8 +264,12 @@ export const Tasks: React.FC<any> = (props) => {
 											disabled={!canEditOrModify()}
 											onChange={(e) => handleCompleteTask(e, task)}
 										/>
-									}
-									<TextField disabled={!canEditOrModify() || task.isCompleted} onChange={(e) => handleTaskChange(e, index)} value={task.taskName} />
+									)}
+									<TextField
+										disabled={!canEditOrModify() || task.isCompleted}
+										onChange={(e) => handleTaskChange(e, index)}
+										value={task.taskName}
+									/>
 									{task.isEditMode && (
 										<Box className='task-edit-actions'>
 											<OKRButton
@@ -290,8 +303,8 @@ export const Tasks: React.FC<any> = (props) => {
 							</ListItem>
 						))}
 					</List>
-				}
-			</Box>
+				</Box>
+			)}
 			{props.taskStatus === 'success' && allTasks.length === 0 && (
 				<Box className='tab-panel-inner no-record-available'>
 					<NoRecord

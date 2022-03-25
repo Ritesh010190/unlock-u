@@ -17,7 +17,7 @@ import { toolbarTaggingSettings } from '../../../../Admin/CommonComponent/SfEdit
 import { CancelIcon } from '../../../../../config/svg/Action';
 
 export const Notes: React.FC<any> = (props) => {
-	const { tabSelected, okr, type, kr, placeholderText, setEditorText, editorText } = props;
+	const { tabSelected, okr, type, kr, placeholderText, notesCount, setNotesCount } = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
 	const [showEditor, setShowEditor] = useState(false);
@@ -30,9 +30,18 @@ export const Notes: React.FC<any> = (props) => {
 	const [editedNote, setEditedNote] = useState<any>({});
 	const [openDeleteDialog, setOpenDeleteDialog] = React.useState<boolean>(false);
 	const [editorErrorText, setEditorErrorText] = useState<any>('');
+	const [notesAction, setnotesAction] = useState<any>('');
+
 	React.useEffect(() => {
 		getNotes();
 	}, []);
+
+	React.useEffect(() => {
+		if (props.getNotesStatus === 'success' && props.notesList) {
+			setNotesCount(props.notesList.length);
+			setShowEditor(false);
+		}
+	}, [props.notesList]);
 
 	React.useEffect(() => {
 		if (showEditor === true) {
@@ -99,7 +108,6 @@ export const Notes: React.FC<any> = (props) => {
 			//setSavedId();
 			setNotesContent('');
 			setEditedNotesContent('');
-			setShowEditor(false);
 			setEditedNote({});
 			enqueueSnackbar(response?.data?.messageList?.messageSuccess, {
 				variant: 'success',
@@ -125,6 +133,7 @@ export const Notes: React.FC<any> = (props) => {
 		handleClose();
 		setEditedNotesContent('');
 		setShowEditor(false);
+		setnotesAction('delete');
 	};
 	const handleDialogCancelClick = (e: any, type: any) => {
 		if (type === 1) {
@@ -132,6 +141,7 @@ export const Notes: React.FC<any> = (props) => {
 		}
 		setOpenDeleteDialog(!openDeleteDialog);
 		setEditedNote({});
+		setnotesAction('');
 	};
 
 	const handleConfirmClick = async () => {
@@ -170,7 +180,9 @@ export const Notes: React.FC<any> = (props) => {
 					errorMessage={t('notesRequired')}
 				/>
 				<Box className='count-head'>
-					<Typography variant='body2'>0 {t('notesLabel')}</Typography>
+					<Typography variant='body2'>
+						{notesCount} {t('notesLabel')}
+					</Typography>
 				</Box>
 			</Box>
 			<Box className='tab-panel-inner '>
@@ -179,7 +191,7 @@ export const Notes: React.FC<any> = (props) => {
 						{props.notesList.map((item: any, index: any) => (
 							<ListItem className={`${savedId === item.noteId ? 'highlight' : ''}`}>
 								<Box className='cfr-list-inner'>
-									{editedNote.noteId && item.noteId === editedNote.noteId ? (
+									{editedNote.noteId && item.noteId === editedNote.noteId && notesAction !== 'delete' ? (
 										<Box className={`add-cfr-text editor-visible`}>
 											<Box className='cfr-editior-pane'>
 												<Box className='cfr-control-section' id='rteImage'>
@@ -211,17 +223,21 @@ export const Notes: React.FC<any> = (props) => {
 															e.stopPropagation();
 															setEditedNote('');
 															setEditedNote({});
+															setEditorErrorText('');
 														}}
 													/>
 													<OKRButton
-														disabled={editedNotesContent.trim() === ''}
 														className={`add-cfr-save ${editedNotesContent.trim() === '' && 'btn-disabled'}`}
 														icon={<TickIcon />}
 														handleClick={(e: any) => {
-															if (editedNotesContent.trim() !== '') {
-																createNote();
-															} else {
+															if (
+																editedNotesContent.trim() === '' ||
+																editedNotesContent.trim() === '<p></p>' ||
+																editedNotesContent.trim() === '<p><br></p>'
+															) {
 																setEditorErrorText(t('notesRequired'));
+															} else {
+																createNote();
 															}
 														}}
 													/>
@@ -234,11 +250,14 @@ export const Notes: React.FC<any> = (props) => {
 												<Box className='collapse-content'>
 													<ReadMore text={item.description} isHtmlContent={true} />
 												</Box>
+
 												<Box className='timestamp'>
 													<Typography variant='body2'>{item.createdOn}</Typography>
+
 													{item.isEdited ? <Typography variant='body2'>{t('editedLabel')}</Typography> : <></>}
 												</Box>
 											</Box>
+
 											<OKRButton
 												className={`menu-btn ${open ? '' : ''}`}
 												handleClick={(e: any) => {
