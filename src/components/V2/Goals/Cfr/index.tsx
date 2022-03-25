@@ -242,8 +242,8 @@ export const Cfr: React.FC<any> = (props) => {
 									handleCancel={handleCancelTask}
 									showAvatar={false}
 									placeholderText={t('addTaskPlaceholdarText')}
-									setTaskText={setTaskText}
-									taskText={taskText}
+									setEditorText={setTaskText}
+									editorText={taskText}
 								/>
 							)}
 							<Box className='count-head'>
