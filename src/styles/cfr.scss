@@ -29,104 +29,107 @@
 }
 /**cfr head css start here**/
 .cfr-head {
-	padding: 1.5em 5em 1.125em;
-	@include box-shadow(0px 0px 5px $color3Light4);
+	padding: 1.5em 5em 0;
+}
+.cfr-tab-inner-head {
+	padding: 0 5em 1.125em;
+	@include box-shadow(0px 2px 5px -2px $color3Light4);
 
-	.add-cfr-text {
-		@include flex;
-		align-items: center;
-		margin-bottom: 1.25em;
-		position: relative;
-		width: 100%;
-		&.editor-visible {
-			margin-bottom: 2.5em;
-		}
-		.MuiInputBase-root {
-			padding: 0em 1em;
-			border: 1.4px solid $color2Light1;
-			height: auto;
-			@include border-radius(6px);
-			@include transition-value(0.25s);
-			&:before,
-			&:after {
-				display: none;
-			}
-			.MuiInputBase-input {
-				padding-top: 10px;
-				padding-bottom: 10px;
-				font-weight: 400;
-				font-size: $textSize3;
-				line-height: $lineHeightSmall2;
-				color: $color3;
-				padding-left: 3px;
-			}
-			&.MuiInputBase-adornedStart {
-				padding-left: 5px;
-				.MuiInputAdornment-positionStart {
-					margin-right: 0;
-					svg {
-						width: 10px;
-						height: 10px;
-						path {
-							fill: $color1;
-							stroke: $color1;
-						}
-					}
-				}
-			}
-			#comment-text-field {
-				font-size: $textSize3;
-				line-height: $lineHeightBody;
-				color: $color3;
-				padding: 6px 0;
-				min-height: 25px;
-			}
-		}
-		.MuiAvatar-root {
-			width: 30px;
-			height: 30px;
-			margin-right: 1.28em;
-			line-height: 30px;
-		}
-		.add-cfr-actions {
-			position: absolute;
-			right: 0;
-			top: 100%;
-			button {
-				padding: 0.2em;
-				min-width: auto;
-				border-radius: 0px 0px 4px 4px;
-				vertical-align: top;
-				svg {
-					width: 0.875em;
-					height: 0.875em;
-					path {
-						fill: $backgroundColor1;
-					}
-				}
-				&.add-cfr-cancel {
-					margin-right: 2px;
-					color: $color2Light1;
-					svg {
-						path {
-							fill: $color2Light1;
-							stroke: $color2Light1;
-						}
-					}
-					&:hover {
-						background-color: transparent;
-					}
-				}
-				&.add-cfr-save {
-					//border-radius: 0px 4px 4px 4px;
-					background: $color1;
-				}
-			}
-		}
-	}
 	.count-head {
 		p {
 			color: $color3;
+		}
+	}
+}
+.add-cfr-text {
+	@include flex;
+	align-items: center;
+	margin-bottom: 1.25em;
+	position: relative;
+	width: 100%;
+	&.editor-visible {
+		margin-bottom: 2.5em;
+	}
+	.MuiInputBase-root {
+		padding: 0em 1em;
+		border: 1.4px solid $color2Light1;
+		height: auto;
+		@include border-radius(6px);
+		@include transition-value(0.25s);
+		&:before,
+		&:after {
+			display: none;
+		}
+		.MuiInputBase-input {
+			padding-top: 10px;
+			padding-bottom: 10px;
+			font-weight: 400;
+			font-size: $textSize3;
+			line-height: $lineHeightSmall2;
+			color: $color3;
+			padding-left: 3px;
+		}
+		&.MuiInputBase-adornedStart {
+			padding-left: 5px;
+			.MuiInputAdornment-positionStart {
+				margin-right: 0;
+				svg {
+					width: 10px;
+					height: 10px;
+					path {
+						fill: $color1;
+						stroke: $color1;
+					}
+				}
+			}
+		}
+		#comment-text-field {
+			font-size: $textSize3;
+			line-height: $lineHeightBody;
+			color: $color3;
+			padding: 6px 0;
+			min-height: 25px;
+		}
+	}
+	.MuiAvatar-root {
+		width: 30px;
+		height: 30px;
+		margin-right: 1.28em;
+		line-height: 30px;
+	}
+	.add-cfr-actions {
+		position: absolute;
+		right: 0;
+		top: 100%;
+		button {
+			padding: 0.2em;
+			min-width: auto;
+			border-radius: 0px 0px 4px 4px;
+			vertical-align: top;
+			svg {
+				width: 0.875em;
+				height: 0.875em;
+				path {
+					fill: $backgroundColor1;
+				}
+			}
+			&.add-cfr-cancel {
+				margin-right: 2px;
+				color: $color2Light1;
+				svg {
+					path {
+						fill: $color2Light1;
+						stroke: $color2Light1;
+					}
+				}
+				&:hover {
+					background-color: transparent;
+				}
+			}
+			&.add-cfr-save {
+				//border-radius: 0px 4px 4px 4px;
+				background: $color1;
+			}
 		}
 	}
 }
@@ -204,7 +207,7 @@
 	}
 }
 .tabs-panel-content {
-	padding: 2em 5em;
+	//padding: 2em 5em;
 	flex: 1 1;
 	[role='tabpanel'] {
 		height: 100%;
@@ -213,11 +216,12 @@
 		}
 	}
 	.tab-panel-inner {
+		padding: 2em 5em;
 		&.no-record-available {
 			@include flex;
 			@include align-items-center;
 			@include justify-content(center);
-			height: 100%;
+			height: 80%;
 		}
 	}
 }
@@ -379,6 +383,14 @@
 			@include flex;
 			align-items: flex-start;
 			padding: 0.75em 0.625em 0.875em;
+			.cfr-list-content {
+				width: calc(100% - 25px);
+			}
+			.add-cfr-text {
+				&.editor-visible {
+					margin-bottom: 1.2em;
+				}
+			}
 		}
 		&.highlight {
 			.cfr-list-inner {
@@ -398,7 +410,8 @@
 			h1 {
 				color: $color3;
 			}
-			a {
+			a,
+			.tagged-name {
 				color: $color1;
 			}
 			strong {
@@ -412,16 +425,13 @@
 			ol {
 				margin: 0 0 0 1.07em;
 				li {
-					margin: 0 0 0.35em 0;
-					list-style-type: disc;
+					//margin: 0 0 0.35em 0;
+					//list-style-type: disc;
 					padding-left: 0;
+					font-family: $fontFamily;
 				}
 			}
-			ol {
-				li {
-					list-style-type: decimal;
-				}
-			}
+
 			blockquote {
 				border-left: 5px solid $color3;
 				margin: 5px 0;
@@ -498,6 +508,9 @@
 			align-items: flex-start;
 			border-bottom: 0;
 			margin-bottom: 1.5625em;
+			.comment-section {
+				width: 100%;
+			}
 			.MuiAvatar-root {
 				margin-right: 1.125em;
 				margin-top: 1.25em;
