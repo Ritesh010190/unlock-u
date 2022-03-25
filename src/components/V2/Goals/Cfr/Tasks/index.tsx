@@ -59,7 +59,7 @@ export const Tasks: React.FC<any> = (props) => {
 			setTaskCount({
 				...taskCount,
 				totalTask: tasks.length,
-				completedTask: tasks.filter((item: any) => item.isCompleted).length,
+				taskCompleted: tasks.filter((item: any) => item.isCompleted).length,
 			});
 			let addHisotryKey = tasks.map((item: any) => {
 				return {
@@ -72,7 +72,7 @@ export const Tasks: React.FC<any> = (props) => {
 			setTaskCount({
 				...taskCount,
 				totalTask: 0,
-				completedTask: 0,
+				taskCompleted: 0,
 			});
 			setAllTasks([]);
 		}
@@ -227,25 +227,9 @@ export const Tasks: React.FC<any> = (props) => {
 					/>
 				)}
 				<Box className='count-head'>
-					{tabSelected !== 2 ? (
-						type === 2 && kr.totalTask > 0 ? (
-							<Typography variant='body2'>
-								{t('taskCompletedText', { currentTask: kr.completedTask, toalTask: kr.totalTask })}
-							</Typography>
-						) : type === 1 && okr.totalTask > 0 ? (
-							<Typography variant='body2'>
-								{t('taskCompletedText', { currentTask: okr.completedTask, toalTask: okr.totalTask })}
-							</Typography>
-						) : (
-							''
-						)
-					) : taskCount.totalTask > 0 ? (
-						<Typography variant='body2'>
-							{t('taskCompletedText', { currentTask: taskCount.completedTask, toalTask: taskCount.totalTask })}
-						</Typography>
-					) : (
-						''
-					)}
+					<Typography variant='body2'>
+						{t('taskCompletedText', { currentTask: taskCount.taskCompleted, totalTask: taskCount.totalTask })}
+					</Typography>
 				</Box>
 			</Box>
 			{allTasks && allTasks.length > 0 && (

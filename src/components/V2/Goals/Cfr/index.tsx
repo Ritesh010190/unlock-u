@@ -10,13 +10,13 @@ import { useSnackbar } from 'notistack';
 import LinearLoader from '../../../Common/Loader';
 
 export const Cfr: React.FC<any> = (props) => {
-	const { okr, kr, type, selectTab } = props;
+	const { okr, kr, type, selectTab, isCfrUpdated } = props;
 	const { t } = useTranslation();
 	const [tabSelected, setTabSelected] = React.useState<Number>(0);
 	const [loader, setLoader] = React.useState<boolean>(false);
 	const [taskCount, setTaskCount] = React.useState<any>({
 		totalTask: 0,
-		completedTask: 0,
+		taskCompleted: 0,
 	});
 	const [notesCount, setNotesCount] = React.useState<Number>(0);
 	const [deleteSelected, setDeleteSelected] = React.useState<any>({});
@@ -52,6 +52,24 @@ export const Cfr: React.FC<any> = (props) => {
 		});
 	};
 
+	React.useEffect(() => {
+		if (tabSelected !== 2 && !isCfrUpdated) {
+			if (type === 2) {
+				setTaskCount({
+					...taskCount,
+					totalTask: kr?.totalTask,
+					taskCompleted: kr?.taskCompleted,
+				});
+			} else if (type === 1) {
+				setTaskCount({
+					...taskCount,
+					totalTask: okr.totalTask,
+					taskCompleted: okr.taskCompleted,
+				});
+			}
+		}
+	}, [tabSelected]);
+
 	return (
 		<Box className='okr-drawer-content '>
 			{loader && <LinearLoader />}
@@ -59,7 +77,7 @@ export const Cfr: React.FC<any> = (props) => {
 				<Box className='cfr-head'>
 					<Box className='okr-name'>
 						<Typography variant='h4'>{type === 2 ? t('keyResultName') : t('objectiveName')}</Typography>
-						<Typography>{type === 2 ? kr.keyDescription : okr.objectiveName}</Typography>
+						<Typography>{type === 2 ? kr?.keyDescription : okr?.objectiveName}</Typography>
 					</Box>
 					<CfrTabs taskCount={taskCount} {...props} handleTabChange={handleTabChange} tabSelected={tabSelected} />
 				</Box>

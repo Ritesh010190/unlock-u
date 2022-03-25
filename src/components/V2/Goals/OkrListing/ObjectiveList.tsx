@@ -821,7 +821,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									</Box>
 								</Box>
 								<Box className='okr-col1-right' onClick={(e) => handleUserClickOnCard(e)}>
-									<Conversation selectTab={'conversation'} type={'okr'} {...props} />
+									<Conversation selectTab={'conversation'} type={1} okr={okr} {...props} />
 								</Box>
 							</ListItem>
 							<ListItem className='okr-col2' onClick={handleUserClickOnCard}>
@@ -1143,7 +1143,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													</Box>
 												</Box>
 												<Box className='okr-col1-right' onClick={(e) => handleUserClickOnCard(e)}>
-													<Conversation selectTab={'conversation'} kr={kr} type={'kr'} {...props} />
+													<Conversation selectTab={'conversation'} kr={kr} type={2} {...props} />
 												</Box>
 											</ListItem>
 											<ListItem className='okr-col2'>
