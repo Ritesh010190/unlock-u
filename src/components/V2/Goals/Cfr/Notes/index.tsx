@@ -125,10 +125,10 @@ export const Notes: React.FC<any> = (props) => {
 		}
 	};
 	const editNotes = (notes: any) => {
+		handleClose();
 		setEditedNote(notes);
 		setShowEditor(false);
 		setEditedNotesContent(notes.description);
-		handleClose();
 	};
 	const handleDeleteNote = (note: any) => {
 		setEditedNote(note);
@@ -165,7 +165,7 @@ export const Notes: React.FC<any> = (props) => {
 	};
 	return (
 		<>
-			<Box className='cfr-head'>
+			<Box className='cfr-tab-inner-head'>
 				<AddText
 					{...props}
 					tabSelected={tabSelected}
@@ -193,80 +193,84 @@ export const Notes: React.FC<any> = (props) => {
 					<List className='cfr-list' disablePadding>
 						{props.notesList.map((item: any, index: any) => (
 							<ListItem className={`${savedId === item.noteId ? 'highlight' : ''}`}>
-								{editedNote.noteId && item.noteId === editedNote.noteId && notesAction !== 'delete' ? (
-									<Box className={`add-cfr-text editor-visible`}>
-										{' '}
-										<Box className='cfr-editior-pane'>
-											<Box className='cfr-control-section' id='rteImage'>
-												<SfEditor
-													{...props}
-													enableTagging={true}
-													toolbarSettings={toolbarTaggingSettings}
-													placeholder={placeholderText}
-													handleEditorChange={(value: string) => {
-														setEditedNotesContent(value);
-														setEditorErrorText('');
-													}}
-													value={item.description}
-												/>
+								<Box className='cfr-list-inner'>
+									{editedNote.noteId && item.noteId === editedNote.noteId && notesAction !== 'delete' ? (
+										<Box className={`add-cfr-text editor-visible`}>
+											<Box className='cfr-editior-pane'>
+												<Box className='cfr-control-section' id='rteImage'>
+													<SfEditor
+														{...props}
+														enableTagging={true}
+														toolbarSettings={toolbarTaggingSettings}
+														placeholder={placeholderText}
+														handleEditorChange={(value: string) => {
+															setEditedNotesContent(value);
+															setEditorErrorText('');
+														}}
+														value={item.description}
+													/>
+												</Box>
+											</Box>
+											<Box className='add-cfr-actions'>
+												<>
+													{editorErrorText !== '' ? (
+														<p className='MuiFormHelperText-root Mui-error'>{editorErrorText}</p>
+													) : (
+														<></>
+													)}
+													<OKRButton
+														className='add-cfr-cancel'
+														icon={<CancelIcon />}
+														handleClick={(e) => {
+															e.preventDefault();
+															e.stopPropagation();
+															setEditedNote('');
+															setEditedNote({});
+															setEditorErrorText('');
+														}}
+													/>
+													<OKRButton
+														className={`add-cfr-save ${editedNotesContent.trim() === '' && 'btn-disabled'}`}
+														icon={<TickIcon />}
+														handleClick={(e: any) => {
+															if (
+																editedNotesContent.trim() === '' ||
+																editedNotesContent.trim() === '<p></p>' ||
+																editedNotesContent.trim() === '<p><br></p>'
+															) {
+																setEditorErrorText(t('notesRequired'));
+															} else {
+																createNote();
+															}
+														}}
+													/>
+												</>
 											</Box>
 										</Box>
-										<Box className='add-cfr-actions'>
-											<>
-												{editorErrorText !== '' ? (
-													<p className='MuiFormHelperText-root Mui-error'>{editorErrorText}</p>
-												) : (
-													<></>
-												)}
-												<OKRButton
-													className='add-cfr-cancel'
-													icon={<CancelIcon />}
-													handleClick={(e) => {
-														e.preventDefault();
-														e.stopPropagation();
-														setEditedNote('');
-														setEditedNote({});
-														setEditorErrorText('');
-													}}
-												/>
-												<OKRButton
-													className={`add-cfr-save ${editedNotesContent.trim() === '' && 'btn-disabled'}`}
-													icon={<TickIcon />}
-													handleClick={(e: any) => {
-														if (
-															editedNotesContent.trim() === '' ||
-															editedNotesContent.trim() === '<p></p>' ||
-															editedNotesContent.trim() === '<p><br></p>'
-														) {
-															setEditorErrorText(t('notesRequired'));
-														} else {
-															createNote();
-														}
-													}}
-												/>
-											</>
-										</Box>
-									</Box>
-								) : (
-									<Box className='cfr-list-inner'>
-										<Box className='cfr-list-content'>
-											<Box className='collapse-content'>
-												<ReadMore text={item.description} isHtmlContent={true} />
+									) : (
+										<>
+											<Box className='cfr-list-content'>
+												<Box className='collapse-content'>
+													<ReadMore text={item.description} isHtmlContent={true} />
+												</Box>
+
+												<Box className='timestamp'>
+													<Typography variant='body2'>{getTime(item.createdOn)}</Typography>
+
+													{item.isEdited ? <Typography variant='body2'>{t('editedLabel')}</Typography> : <></>}
+												</Box>
 											</Box>
-											<Box className='timestamp'>
-												<Typography variant='body2'>{getTime(item.createdOn)}</Typography>
-												{item.isEdited ? <Typography variant='body2'>{t('editedLabel')}</Typography> : <></>}
-											</Box>
-										</Box>
-										<OKRButton
-											className={`menu-btn ${open ? 'active' : ''}`}
-											handleClick={(e: any) => {
-												handleClick(e, item);
-											}}
-											icon={<KebabIcon />}
-										/>
-									</Box>
-								)}
+
+											<OKRButton
+												className={`menu-btn ${open ? '' : ''}`}
+												handleClick={(e: any) => {
+													handleClick(e, item);
+												}}
+												icon={<KebabIcon />}
+											/>
+										</>
+									)}
+								</Box>
 							</ListItem>
 						))}
 					</List>

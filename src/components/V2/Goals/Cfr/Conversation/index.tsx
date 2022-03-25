@@ -26,7 +26,7 @@ export const Conversation: React.FC<any> = (props) => {
 
 	return (
 		<>
-			<Box className='cfr-head'>
+			<Box className='cfr-tab-inner-head'>
 				<AddText
 					{...props}
 					tabSelected={tabSelected}

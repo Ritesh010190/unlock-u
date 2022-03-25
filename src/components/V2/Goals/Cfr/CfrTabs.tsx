@@ -60,7 +60,7 @@ export const CfrTabs: React.FC<any> = (props) => {
 					<>
 						{t('tasksLabel')}
 						<span className='count-text'>
-							({taskCount.completedTask}/{taskCount.totalTask})
+							({taskCount.taskCompleted}/{taskCount.totalTask})
 						</span>
 					</>
 				}

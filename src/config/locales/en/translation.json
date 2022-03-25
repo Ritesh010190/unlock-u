@@ -651,6 +651,7 @@
 	"savedAsDraft": "Saved as Draft",
 	"archive": "Archive",
 	"notYetUpdated": "Not yet updated",
+	"updateProgressLabel": "Update Progress",
 	"clickToUpdateProgress": "Click to update progress",
 	"wantsContribution": "{{name}} requested your contribution on this OKR.",
 	"notSubmitted": "Not yet submitted",
@@ -1076,7 +1077,7 @@
 	"conversationPlaceholdarText":"Whats on your mind? @mention people",
 	"notesPlaceholdarText":"Write a Note and @mention people",
 	"addTaskPlaceholdarText":"Add Task",
-	"taskCompletedText":"{{currentTask}} of {{toalTask}} Tasks Completed",
+	"taskCompletedText":"{{currentTask}} of {{totalTask}} Tasks Completed",
 	"notesNumberText":"{{toalNotes}} Notes",
 	"requestsLabel":"Requests",
 	"requestPlaceholdarText":"Who are you requesting feedback from?",
@@ -1091,5 +1092,7 @@
 	"noteDeleted": "Note deleted successfully",
 	"deleteNote": "You are about to delete the Note. Are you sure?"	,
 	"fieldRequired": "This field is required",
-	"notesRequired": "Please enter notes description"	
+	"notesRequired": "Please enter notes description",	
+	"taskDeleteMessage": "Are you sure you want to delete this task?",
+	"noTaskCreated": "No Tasks has been created yet"
 }
