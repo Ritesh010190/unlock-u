@@ -578,7 +578,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 				) : (
 					<></>
 				)}
-				{showNotes &&
+				{showNotes && (
 					<Box className='progress-note-box'>
 						<TextField
 							aria-label='maximum height'
@@ -596,7 +596,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							<OKRButton className='add-cfr-save' icon={<TickIcon />} />
 						</Box>
 					</Box>
-				}
+				)}
 			</Paper>
 		);
 	};

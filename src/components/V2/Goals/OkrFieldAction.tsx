@@ -90,7 +90,7 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 	};
 
 	useEffect(() => {
-		if (!open && isCfrUpdated){
+		if (!open && isCfrUpdated) {
 			props.fetchOkr();
 			setIsCfrUpdated(false);
 		}
@@ -167,7 +167,9 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 				headerTitle={''}
 				drawerHead={false}
 				// loader={loader}
-				children={<Cfr isCfrUpdated={isCfrUpdated} setIsCfrUpdated={setIsCfrUpdated} selectTab={currentTab} {...props} />}
+				children={
+					<Cfr isCfrUpdated={isCfrUpdated} setIsCfrUpdated={setIsCfrUpdated} selectTab={currentTab} {...props} />
+				}
 				moreButton={false}
 				handleDrawerClose={(event: any) => handleDrawerClose(event)}
 				handleSaveClick={(event: any) => handleDrawerClose(event)}
