@@ -26,20 +26,20 @@ export const Conversation: React.FC<any> = (props) => {
 
 	return (
 		<>
-		<Box className='cfr-head'>
-							<AddText
-								{...props}
-								tabSelected={tabSelected}
-								showEditor={true}
-								showAvatar={true}
-								placeholderText={t('conversationPlaceholdarText')}
-								setEditorText={() => {}}
-								editorText={''}
-							/>
-							<Box className='count-head'>
-								<Typography variant='body2'>0 {t('commentsLabel')}</Typography>
-							</Box>
-		</Box>
+			<Box className='cfr-head'>
+				<AddText
+					{...props}
+					tabSelected={tabSelected}
+					showEditor={true}
+					showAvatar={true}
+					placeholderText={t('conversationPlaceholdarText')}
+					setEditorText={() => {}}
+					editorText={''}
+				/>
+				<Box className='count-head'>
+					<Typography variant='body2'>0 {t('commentsLabel')}</Typography>
+				</Box>
+			</Box>
 			<Box className='tab-panel-inner '>
 				{/*added class when no record 'no-record-available'*/}
 				{/* <NoRecord

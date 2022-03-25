@@ -72,7 +72,7 @@ export const AddText: React.FC<any> = (props) => {
 					</Box>
 				</Box>
 			)}
-			{errorText !== '' ? <p className='MuiFormHelperText-root Mui-error'>{errorText}</p> : <></>} 
+			{errorText !== '' ? <p className='MuiFormHelperText-root Mui-error'>{errorText}</p> : <></>}
 			<Box className='add-cfr-actions'>
 				<>
 					<OKRButton
@@ -92,7 +92,7 @@ export const AddText: React.FC<any> = (props) => {
 						handleClick={(e: any) => {
 							if (editorText.trim() !== '') {
 								handleSave(e);
-							} else{
+							} else {
 								setErrorText(errorMessage || t('fieldRequired'));
 							}
 						}}

@@ -219,8 +219,7 @@ export const Cfr: React.FC<any> = (props) => {
 					</Box>
 					<CfrTabs taskCount={taskCount} {...props} handleTabChange={handleTabChange} tabSelected={tabSelected} />
 					{tabSelected === 0 ? (
-						<>
-						</>
+						<></>
 					) : tabSelected === 1 ? (
 						<>
 							<AddText
@@ -256,8 +255,7 @@ export const Cfr: React.FC<any> = (props) => {
 							</Box>
 						</>
 					) : tabSelected === 3 ? (
-						<>
-						</>
+						<></>
 					) : (
 						<></>
 					)}
@@ -282,7 +280,7 @@ export const Cfr: React.FC<any> = (props) => {
 						/>
 					</CfrTabPanel>
 					<CfrTabPanel value={tabSelected} index={3}>
-						<Notes {...props} tabSelected = {tabSelected}/>
+						<Notes {...props} tabSelected={tabSelected} />
 					</CfrTabPanel>
 				</Box>
 			</Box>

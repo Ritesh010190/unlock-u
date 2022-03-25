@@ -81,7 +81,11 @@ export const Notes: React.FC<any> = (props) => {
 		saveNotes(payLoad);
 	};
 	const saveNotes = async (payload: any) => {
-		if (payload.description.trim() === '' || payload.description.trim() === '<p></p>' || payload.description.trim() === '<p><br></p>') {
+		if (
+			payload.description.trim() === '' ||
+			payload.description.trim() === '<p></p>' ||
+			payload.description.trim() === '<p><br></p>'
+		) {
 			setEditorErrorText(t('notesRequired'));
 			return false;
 		}
@@ -194,7 +198,11 @@ export const Notes: React.FC<any> = (props) => {
 										</Box>
 										<Box className='add-cfr-actions'>
 											<>
-												{editorErrorText !== '' ? <p className='MuiFormHelperText-root Mui-error'>{editorErrorText}</p> : <></>} 
+												{editorErrorText !== '' ? (
+													<p className='MuiFormHelperText-root Mui-error'>{editorErrorText}</p>
+												) : (
+													<></>
+												)}
 												<OKRButton
 													className='add-cfr-cancel'
 													icon={<CancelIcon />}
@@ -212,7 +220,7 @@ export const Notes: React.FC<any> = (props) => {
 													handleClick={(e: any) => {
 														if (editedNotesContent.trim() !== '') {
 															createNote();
-														} else{
+														} else {
 															setEditorErrorText(t('notesRequired'));
 														}
 													}}
