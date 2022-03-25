@@ -15,6 +15,7 @@ import { DialogComponent } from '../../../../Admin/CommonComponent/DialogCompone
 import SfEditor from '../../../../Admin/CommonComponent/SfEditor/SfEditor';
 import { toolbarTaggingSettings } from '../../../../Admin/CommonComponent/SfEditor/SfEditorEnum';
 import { CancelIcon } from '../../../../../config/svg/Action';
+import { getTime } from '../../../../../config/utils';
 
 export const Notes: React.FC<any> = (props) => {
 	const { tabSelected, okr, type, kr, placeholderText, notesCount, setNotesCount } = props;
@@ -98,6 +99,8 @@ export const Notes: React.FC<any> = (props) => {
 			setEditorErrorText(t('notesRequired'));
 			return false;
 		}
+		console.log(payload.description.getElementsByClassName('tagged-name'));
+		return false;
 		let response: any = {};
 		if (editedNote.noteId) {
 			response = await props.UpdateNotes(payload);
@@ -251,7 +254,7 @@ export const Notes: React.FC<any> = (props) => {
 												<ReadMore text={item.description} isHtmlContent={true} />
 											</Box>
 											<Box className='timestamp'>
-												<Typography variant='body2'>{item.createdOn}</Typography>
+												<Typography variant='body2'>{getTime(item.createdOn)}</Typography>
 												{item.isEdited ? <Typography variant='body2'>{t('editedLabel')}</Typography> : <></>}
 											</Box>
 										</Box>

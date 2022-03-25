@@ -71,6 +71,7 @@ export const AddText: React.FC<any> = (props) => {
 								setEditorText(value);
 								setErrorText('');
 							}}
+							taggedUser={[]}
 							value={editorText}
 						/>
 					</Box>
