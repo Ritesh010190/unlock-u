@@ -101,6 +101,10 @@
 		position: absolute;
 		right: 0;
 		top: 100%;
+		width: 100%;
+		@include flex;
+		align-items: flex-start;
+		justify-content: flex-end;
 		button {
 			padding: 0.2em;
 			min-width: auto;
@@ -129,6 +133,24 @@
 			&.add-cfr-save {
 				//border-radius: 0px 4px 4px 4px;
 				background: $color1;
+			}
+		}
+		.error-text {
+			font-family: $fontFamily;
+			font-size: $textSize2;
+			color: $backgroundColor6;
+		}
+		.help-text {
+			flex: 1 1;
+			text-align: left;
+			.notes-help-text {
+				font-size: 14px;
+				line-height: 20px;
+				font-weight: 500;
+				font-style: italic;
+				font-family: $fontFamily;
+				color: $color3;
+				opacity: 0.5;
 			}
 		}
 	}
@@ -221,7 +243,7 @@
 			@include flex;
 			@include align-items-center;
 			@include justify-content(center);
-			height: 80%;
+			height: 77%;
 		}
 	}
 }
