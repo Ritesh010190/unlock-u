@@ -19,7 +19,9 @@
 		svg {
 			width: 1em;
 			height: 1em;
-			path {
+			path,
+			circle,
+			rect {
 				fill: $color1;
 			}
 		}
@@ -133,8 +135,8 @@
 			}
 		}
 		&.current-value,
-		&.target-value{
-			.MuiFormHelperText-root{
+		&.target-value {
+			.MuiFormHelperText-root {
 				position: absolute;
 				top: 100%;
 				line-height: 1.1;
@@ -163,7 +165,7 @@
 			color: $color1;
 			svg {
 				max-height: 10px;
-				path{
+				path {
 					fill: $color1;
 				}
 			}
@@ -171,16 +173,16 @@
 				pointer-events: none;
 				color: $color9Light3;
 				svg {
-					path{
+					path {
 						fill: $color9Light3;
 					}
 				}
 			}
-			&:hover{
+			&:hover {
 				background: none;
 			}
-			.MuiTouchRipple-root{
-				display:none;
+			.MuiTouchRipple-root {
+				display: none;
 			}
 		}
 	}
@@ -214,10 +216,10 @@
 			animation: none;
 		}
 	}
-	.kr-no-contributors-text{
+	.kr-no-contributors-text {
 		max-width: 65%;
-		.MuiTypography-body1{
-			font-size:$textSize3;
+		.MuiTypography-body1 {
+			font-size: $textSize3;
 			line-height: $lineHeightH5;
 			color: $color9Light4;
 			font-style: italic;
@@ -298,7 +300,7 @@
 				border-top-left-radius: 0;
 				border-bottom-left-radius: 0;
 			}
-			svg{
+			svg {
 				width: 16px;
 				height: 16px;
 				margin-right: 0.5em;
@@ -349,7 +351,7 @@
 				padding-bottom: 0;
 				padding-right: 16px;
 				padding-left: 16px;
-				.sortable-label{
+				.sortable-label {
 					@include flex;
 					align-items: center;
 				}
@@ -451,12 +453,12 @@
 					}
 				}
 			}
-			&.expanded-contributor{
+			&.expanded-contributor {
 				background: $backgroundColor1;
 				box-shadow: 0px 10px 30px $color3Light3;
 				@include border-radius(0 0 6px 6px);
 				overflow: hidden;
-				.MuiList-root{
+				.MuiList-root {
 					border-bottom: 2px solid transparent;
 				}
 			}
@@ -1293,15 +1295,15 @@
 .dispFlex {
 	display: flex;
 }
-.assign-target-panel{
-	.kr-contributor-listing{
-		.edit_icon-target{
-			float: left;;
+.assign-target-panel {
+	.kr-contributor-listing {
+		.edit_icon-target {
+			float: left;
 		}
-	.dispFlex {
-		float:left;
+		.dispFlex {
+			float: left;
+		}
 	}
-}
 }
 
 .user-avatar-main {
@@ -1335,6 +1337,6 @@
 		justify-content: space-between;
 	}
 }
-.teamCountZero{
-	opacity:0.4;
+.teamCountZero {
+	opacity: 0.4;
 }

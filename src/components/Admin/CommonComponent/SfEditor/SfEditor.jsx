@@ -20,6 +20,9 @@ import '../../../../../node_modules/@syncfusion/ej2-lists/styles/material.css';
 import '../../../../../node_modules/@syncfusion/ej2-navigations/styles/material.css';
 import '../../../../../node_modules/@syncfusion/ej2-popups/styles/material.css';
 import '../../../../../node_modules/@syncfusion/ej2-richtexteditor/styles/material.css';
+import '../../../../styles/editor.scss';
+import Tribute from 'tributejs';
+import { getRandomBackgroundColor, getUserName, getRandomColor } from '../../../../config/utils';
 
 export default class SfEditor extends SampleBase {
 	constructor(props) {
@@ -45,6 +48,43 @@ export default class SfEditor extends SampleBase {
 				this.dialogObj.content = this.tabObj.element;
 				this.dialogObj.show();
 			};
+		}
+		if (this.props.enableTagging) {
+			var tribute = new Tribute({
+				values: (text, cb) => {
+					this.remoteSearch(text, (users) => cb(users));
+				},
+				lookup: 'name',
+				selectTemplate: function (item) {
+					return (
+						'<span class="tagged-name" contenteditable="false" id= "user-id-' +
+						item.original.key +
+						'">@' +
+						item.original.value +
+						'</span>'
+					);
+				},
+				menuItemTemplate: function (item) {
+					let avatar = item.original.imagePath
+						? '<div class="avatar-default"><img src="' + item.original.imagePath + '" /></div>'
+						: '<div class="avatar-default" style="backgroundColor: ' +
+						  getRandomBackgroundColor(item.original.backGroundColorCode) +
+						  '; color: ' +
+						  getRandomColor(item.original.colorCode) +
+						  '">' +
+						  getUserName(item.original) +
+						  '</div>';
+					return (
+						avatar +
+						'<div class="search-user-info">' +
+						item.string +
+						'<p class="email-text">' +
+						item.original.emailId +
+						'</p></div>'
+					);
+				},
+			});
+			tribute.attach(this.rteObj.inputElement);
 		}
 	}
 	dialogCreate() {
@@ -92,6 +132,50 @@ export default class SfEditor extends SampleBase {
 			this.rteObj.getToolbar().querySelector('#custom_tbar').parentElement.classList.remove('e-overlay');
 		}
 	}
+	remoteSearch = async (text, cb) => {
+		if (text.length > 3) {
+			let resp = await this.props.globalSearchAPIWithTeam(text, 1, 15, 1);
+			let entityList = resp.data.entityList;
+			if (entityList) {
+				entityList = entityList.map((data) => {
+					return {
+						...data,
+						key: data.employeeId,
+						name: data.firstName + ' ' + data.lastName,
+						value: data.firstName + data.lastName,
+					};
+				});
+				cb(entityList);
+			} else {
+				cb([]);
+			}
+			console.log(entityList);
+		}
+	};
+
+	actionBeginEvent(args) {
+		if (args.requestType === 'EnterAction') {
+			args.cancel = true;
+		}
+	}
+	onToolbarClick(e) {
+		let nodeObj = new NodeSelection();
+		let range = nodeObj.getRange(this.rteObj.contentModule.getDocument());
+		let imgEle = nodeObj.getNodeCollection(range)[0];
+		if (e.item.tooltipText === 'Rotate Right') {
+			let transform =
+				imgEle.style.transform === '' ? 0 : parseInt(imgEle.style.transform.split('(')[1].split(')')[0], 10);
+			imgEle.style.transform = 'rotate(' + (transform + 90) + 'deg)';
+			this.rteObj.formatter.saveData();
+			this.rteObj.formatter.enableUndo(this.rteObj);
+		} else if (e.item.tooltipText === 'Rotate Left') {
+			let transform =
+				imgEle.style.transform === '' ? 0 : Math.abs(parseInt(imgEle.style.transform.split('(')[1].split(')')[0], 10));
+			imgEle.style.transform = 'rotate(-' + (transform + 90) + 'deg)';
+			this.rteObj.formatter.saveData();
+			this.rteObj.formatter.enableUndo(this.rteObj);
+		}
+	}
 	render() {
 		let headerText = [{ text: '&#128578;' }, { text: '&#128053;' }];
 		var smileyItems = smileys.map(function (smiley) {
@@ -114,7 +198,7 @@ export default class SfEditor extends SampleBase {
 							ref={(scope) => {
 								this.rteObj = scope;
 							}}
-							toolbarSettings={toolbarDefaultSettings}
+							toolbarSettings={this.props.toolbarSettings ? this.props.toolbarSettings : toolbarDefaultSettings}
 							actionComplete={this.actionCompleteHandler.bind(this)}
 							created={this.onCreate.bind(this)}
 							value={this.props.value}
@@ -122,6 +206,7 @@ export default class SfEditor extends SampleBase {
 							blur={(data) => {
 								this.props.handleEditorChange(data.event.target.innerHTML);
 							}}
+							//toolbarClick={this.onToolbarClick.bind(this)}
 						>
 							<Inject services={[HtmlEditor, Toolbar, Link, Image, QuickToolbar]} />
 						</RichTextEditorComponent>

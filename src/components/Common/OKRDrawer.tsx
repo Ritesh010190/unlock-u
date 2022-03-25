@@ -45,6 +45,7 @@ interface OKRDrawerProps {
 	handlePrevForSubmit?: () => void;
 	setShowSubmitCallouts?: (value: boolean) => void;
 	nextButtonTooltip?: any;
+	drawerHead?: any;
 }
 
 export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
@@ -78,6 +79,7 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 		activeOnboardingPanel,
 		handlePrevForSubmit,
 		setShowSubmitCallouts,
+		drawerHead = true,
 	} = props;
 	const { t } = useTranslation();
 	//callout popup
@@ -130,20 +132,21 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 			</Button>
 			{/* )} */}
 			<Box className='drawer-area'>
-				<Box className='drawer-head'>
-					<Box className='drawer-title'>
-						<Typography variant='h3'>
-							{headerTitle || ''}
-							{headerPostFix && (
-								<span>
-									({headerPostFix.icon}
-									{headerPostFix.value})
-								</span>
-							)}
-						</Typography>
-					</Box>
+				{drawerHead && (
+					<Box className='drawer-head'>
+						<Box className='drawer-title'>
+							<Typography variant='h3'>
+								{headerTitle || ''}
+								{headerPostFix && (
+									<span>
+										({headerPostFix.icon}
+										{headerPostFix.value})
+									</span>
+								)}
+							</Typography>
+						</Box>
 
-					{/* {showToggle && (
+						{/* {showToggle && (
 						<Typography className='coach-toggle'>
 							<Grid component='label' container alignItems='center' spacing={1}>
 								<Grid item>{toggleText.mainLabel}:</Grid>
@@ -160,7 +163,8 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 							</Grid>
 						</Typography>
 					)} */}
-				</Box>
+					</Box>
+				)}
 				{loader && <LinearLoader />}
 				<Box className='drawer-content'>
 					{/* Need to render children */}

@@ -52,6 +52,12 @@ import {
 	getDashboardProgress,
 	getTeamsOkrProgress,
 	getObjectiveDetails,
+	getTasks,
+	deleteTask,
+	updateTask,
+	postNewTask,
+	taskCompleted,
+	resetTasks,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import { addAlignmentFilter, updateObjetciveDueDate } from '../../action/alignment';
@@ -166,6 +172,8 @@ const mapStateToProps = (state) => {
 
 		getPermissionStatus: state.rolesReducer.getPermissionStatus,
 		getPermissionResult: state.rolesReducer.getPermissionResult,
+		tasks: state.okrReducer.tasks,
+		taskStatus: state.okrReducer.taskStatus,
 	};
 };
 
@@ -261,6 +269,12 @@ const mapDispatchToProps = (dispatch) =>
 			getDashboardProgress,
 			getTeamsOkrProgress,
 			getObjectiveDetails,
+			getTasks,
+			deleteTask,
+			updateTask,
+			postNewTask,
+			taskCompleted,
+			resetTasks,
 		},
 		dispatch
 	);
