@@ -86,7 +86,7 @@ export const AddText: React.FC<any> = (props) => {
 					{errorText !== '' ? <Typography className='error-text'>{errorText}</Typography> : <></>}
 				</Box>
 
-				{((isEditorVisible && showEditor) || !editorText || editorText.trim() !== '') && (
+				{((isEditorVisible && showEditor && !editorText) || editorText.trim() !== '') && (
 					<Box className='btn-wrap'>
 						<OKRButton
 							className='add-cfr-cancel'
