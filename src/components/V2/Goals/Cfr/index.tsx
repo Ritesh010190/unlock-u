@@ -24,6 +24,7 @@ export const Cfr: React.FC<any> = (props) => {
 		totalTask: 0,
 		completedTask: 0,
 	});
+	const [notesCount, setNotesCount] = React.useState<Number>(0);
 	const [deleteSelected, setDeleteSelected] = React.useState<any>({});
 	const { enqueueSnackbar } = useSnackbar();
 	const [openDeleteDialog, setOpenDeleteDialog] = React.useState<boolean>(false);
@@ -34,6 +35,11 @@ export const Cfr: React.FC<any> = (props) => {
 	};
 
 	React.useEffect(() => {
+		if (type === 'okr') {
+			setNotesCount(okr.totalNotes);
+		} else if (type === 'kr') {
+			setNotesCount(kr.totalNotes);
+		}
 		return () => {
 			props.resetTasks();
 		};
@@ -217,7 +223,7 @@ export const Cfr: React.FC<any> = (props) => {
 						<Typography variant='h4'>{type === 2 ? t('keyResultName') : t('objectiveName')}</Typography>
 						<Typography>{type === 2 ? kr.keyDescription : okr.objectiveName}</Typography>
 					</Box>
-					<CfrTabs taskCount={taskCount} {...props} handleTabChange={handleTabChange} tabSelected={tabSelected} />
+					<CfrTabs taskCount={taskCount} notesCount={notesCount} {...props} handleTabChange={handleTabChange} tabSelected={tabSelected} />
 					{tabSelected === 0 ? (
 						<></>
 					) : tabSelected === 1 ? (
@@ -280,7 +286,7 @@ export const Cfr: React.FC<any> = (props) => {
 						/>
 					</CfrTabPanel>
 					<CfrTabPanel value={tabSelected} index={3}>
-						<Notes {...props} tabSelected={tabSelected} />
+						<Notes {...props} tabSelected={tabSelected} notesCount={notesCount} setNotesCount={setNotesCount} />
 					</CfrTabPanel>
 				</Box>
 			</Box>
