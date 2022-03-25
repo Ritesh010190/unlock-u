@@ -651,6 +651,7 @@
 	"savedAsDraft": "Saved as Draft",
 	"archive": "Archive",
 	"notYetUpdated": "Not yet updated",
+	"updateProgressLabel": "Update Progress",
 	"clickToUpdateProgress": "Click to update progress",
 	"wantsContribution": "{{name}} requested your contribution on this OKR.",
 	"notSubmitted": "Not yet submitted",

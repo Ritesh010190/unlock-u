@@ -14,6 +14,7 @@ import {
 	Typography,
 	withStyles,
 	Tooltip,
+	TextareaAutosize,
 } from '@material-ui/core';
 import './../V2/Goals/OkrListing/style.scss';
 import {
@@ -30,6 +31,9 @@ import _ from 'lodash';
 import CircularProgress from './CircularProgress';
 import { NumberFormatComponent } from '../Common/NumberFormat';
 import { getLocalStorageItem } from '../../services/StorageService';
+import { AddIconSvg } from '../../config/svg/CommonSvg';
+import { OKRButton } from '../Common/OKRButton';
+import { CancelIcon, TickIcon } from '../../config/svg/Action';
 
 export const OkrProgressBar: React.FC<any> = (props) => {
 	const {
@@ -229,7 +233,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		return (
 			<Paper>
 				<Typography variant='h5' className='popper-progress-title'>
-					Update Progress
+					{t('updateProgressLabel')}
 				</Typography>
 				{okr.metricId === 1 ? (
 					//=== Percentage
@@ -413,7 +417,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		return (
 			<Paper>
 				<Typography variant='h5' className='popper-progress-title'>
-					Update Progress
+					{t('updateProgressLabel')}
 				</Typography>
 				{okr.metricId === 1 ? (
 					//=== Percentage
@@ -572,6 +576,23 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 				) : (
 					<></>
 				)}
+				<Box className='progress-note-box'>
+					<TextField
+						aria-label='maximum height'
+						placeholder='Progress note and @mention people'
+						InputProps={{
+							startAdornment: (
+								<InputAdornment position='start'>
+									<AddIconSvg />
+								</InputAdornment>
+							),
+						}}
+					/>
+					<Box className='add-cfr-actions'>
+						<OKRButton className='add-cfr-cancel' icon={<CancelIcon />} />
+						<OKRButton className='add-cfr-save' icon={<TickIcon />} />
+					</Box>
+				</Box>
 			</Paper>
 		);
 	};
