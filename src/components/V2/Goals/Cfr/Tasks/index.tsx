@@ -255,29 +255,34 @@ export const Tasks: React.FC<any> = (props) => {
 										disabled={!canEditOrModify() || task.isCompleted}
 										onChange={(e) => handleTaskChange(e, index)}
 										value={task.taskName}
+										multiline
+										rows={2}
 									/>
-									{task.isEditMode && (
-										<Box className='task-edit-actions'>
-											<OKRButton
-												className='task-edit-cancel'
-												icon={<CancelIcon />}
-												handleClick={(e) => {
-													e.preventDefault();
-													e.stopPropagation();
-													handleCancelUpdate(e, index);
-												}}
-											/>
-											<OKRButton
-												className='task-edit-save'
-												icon={<TickIcon />}
-												handleClick={(e) => {
-													e.preventDefault();
-													e.stopPropagation();
-													handleTaskUpdate(task);
-												}}
-											/>
-										</Box>
-									)}
+									<Box className='timestamp'>
+										<Typography variant='body2'>Mar 25, 2022</Typography>
+									</Box>
+									{/* {task.isEditMode && ( */}
+									<Box className='task-edit-actions'>
+										<OKRButton
+											className='task-edit-cancel'
+											icon={<CancelIcon />}
+											handleClick={(e) => {
+												e.preventDefault();
+												e.stopPropagation();
+												handleCancelUpdate(e, index);
+											}}
+										/>
+										<OKRButton
+											className='task-edit-save'
+											icon={<TickIcon />}
+											handleClick={(e) => {
+												e.preventDefault();
+												e.stopPropagation();
+												handleTaskUpdate(task);
+											}}
+										/>
+									</Box>
+									{/* )} */}
 								</Box>
 								{canEditOrModify() && (
 									<OKRButton
