@@ -325,6 +325,10 @@
 				position: absolute;
 				right: 0;
 				top: 100%;
+				z-index: 1;
+				background: #fff;
+				border-radius: 0 0 4px 4px;
+				margin-top: 1px;
 				button {
 					padding: 0.2em;
 					min-width: auto;
@@ -357,6 +361,12 @@
 						}
 						&:hover {
 							background-color: transparent;
+							svg {
+								path {
+									fill: $color3;
+									stroke: $color3;
+								}
+							}
 						}
 					}
 				}

@@ -259,28 +259,28 @@ export const Tasks: React.FC<any> = (props) => {
 									<Box className='timestamp'>
 										<Typography variant='body2'>Mar 25, 2022</Typography>
 									</Box>
-									{task.isEditMode && (
-										<Box className='task-edit-actions'>
-											<OKRButton
-												className='task-edit-cancel'
-												icon={<CancelIcon />}
-												handleClick={(e) => {
-													e.preventDefault();
-													e.stopPropagation();
-													handleCancelUpdate(e, index);
-												}}
-											/>
-											<OKRButton
-												className='task-edit-save'
-												icon={<TickIcon />}
-												handleClick={(e) => {
-													e.preventDefault();
-													e.stopPropagation();
-													handleTaskUpdate(task);
-												}}
-											/>
-										</Box>
-									)}
+									{/* {task.isEditMode && ( */}
+									<Box className='task-edit-actions'>
+										<OKRButton
+											className='task-edit-cancel'
+											icon={<CancelIcon />}
+											handleClick={(e) => {
+												e.preventDefault();
+												e.stopPropagation();
+												handleCancelUpdate(e, index);
+											}}
+										/>
+										<OKRButton
+											className='task-edit-save'
+											icon={<TickIcon />}
+											handleClick={(e) => {
+												e.preventDefault();
+												e.stopPropagation();
+												handleTaskUpdate(task);
+											}}
+										/>
+									</Box>
+									{/* )} */}
 								</Box>
 								{canEditOrModify() && (
 									<OKRButton
