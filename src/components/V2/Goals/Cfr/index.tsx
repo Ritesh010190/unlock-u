@@ -79,7 +79,13 @@ export const Cfr: React.FC<any> = (props) => {
 						<Typography variant='h4'>{type === 2 ? t('keyResultName') : t('objectiveName')}</Typography>
 						<Typography>{type === 2 ? kr?.keyDescription : okr?.objectiveName}</Typography>
 					</Box>
-					<CfrTabs taskCount={taskCount} notesCount={notesCount} {...props} handleTabChange={handleTabChange} tabSelected={tabSelected} />
+					<CfrTabs
+						taskCount={taskCount}
+						notesCount={notesCount}
+						{...props}
+						handleTabChange={handleTabChange}
+						tabSelected={tabSelected}
+					/>
 				</Box>
 				<Box className='tabs-panel-content'>
 					<CfrTabPanel value={tabSelected} index={0}>

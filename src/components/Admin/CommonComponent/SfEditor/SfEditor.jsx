@@ -142,8 +142,8 @@ export default class SfEditor extends SampleBase {
 			if (this.imagePath !== '') {
 				this.props.imageList.push({
 					fileName: e.elements[0].getAttribute('src'),
-					filePath: this.imagePath
-				})
+					filePath: this.imagePath,
+				});
 				e.elements[0].setAttribute('src', this.imagePath);
 				this.imagePath = '';
 			}

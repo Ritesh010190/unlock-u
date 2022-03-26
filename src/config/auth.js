@@ -296,7 +296,7 @@ export const getHeaders = () => {
 		Authorization: `Bearer ${tokenId}`,
 		controlerheader: `${tokenId}`,
 	};
-}
+};
 export const uploadFile = (url, formData) => {
 	const tokenId = JSON.parse(localStorage.getItem('tokenId'));
 	const tenantId = getLocalStorageItem('TenantId');

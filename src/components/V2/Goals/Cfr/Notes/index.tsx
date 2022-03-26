@@ -111,9 +111,9 @@ export const Notes: React.FC<any> = (props) => {
 			if (payload.description.includes(value.filePath)) {
 				payload.assignedFiles.push({
 					storageFileName: value.filePath,
-					fileName: value.filePath.substring(value.filePath.lastIndexOf('/')+1),
-					filePath: value.filePath
-				  });
+					fileName: value.filePath.substring(value.filePath.lastIndexOf('/') + 1),
+					filePath: value.filePath,
+				});
 			}
 		});
 		let response: any = {};

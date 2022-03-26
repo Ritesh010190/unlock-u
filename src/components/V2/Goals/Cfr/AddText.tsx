@@ -23,7 +23,7 @@ export const AddText: React.FC<any> = (props) => {
 		errorMessage,
 		showHelpText,
 		setImageList,
-		imageList
+		imageList,
 	} = props;
 	const { t } = useTranslation();
 	const [errorText, setErrorText] = useState<any>('');
@@ -36,7 +36,7 @@ export const AddText: React.FC<any> = (props) => {
 	}, [showEditor]);
 	return (
 		<Box className={`add-cfr-text ${showEditor ? 'editor-visible' : ''}`}>
-			{(!showEditor) && (
+			{!showEditor && (
 				<>
 					{showAvatar && <Avatar alt='User Avtar'>SG</Avatar>}
 					<TextField
@@ -82,9 +82,7 @@ export const AddText: React.FC<any> = (props) => {
 
 			<Box className='add-cfr-actions'>
 				<Box className='help-text'>
-					{showHelpText && showEditor && (
-						<Typography className='notes-help-text'>{t('notesHelpText')}</Typography>
-					)}
+					{showHelpText && showEditor && <Typography className='notes-help-text'>{t('notesHelpText')}</Typography>}
 					{errorText !== '' ? <Typography className='error-text'>{errorText}</Typography> : <></>}
 				</Box>
 
