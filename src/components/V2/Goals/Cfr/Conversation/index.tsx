@@ -12,6 +12,7 @@ import { AddText } from '../AddText';
 
 export const Conversation: React.FC<any> = (props) => {
 	const { tabSelected, okr, type, kr, placeholderText } = props;
+	const [showEditor, setShowEditor] = React.useState(false);	
 	const [anchorEl, setAnchorEl] = React.useState(null);
 	const [open, setOpen] = React.useState<boolean>(false);
 	const { t } = useTranslation();
@@ -30,7 +31,8 @@ export const Conversation: React.FC<any> = (props) => {
 				<AddText
 					{...props}
 					tabSelected={tabSelected}
-					showEditor={true}
+					showEditor={showEditor}
+					setShowEditor={setShowEditor}
 					showAvatar={true}
 					placeholderText={t('conversationPlaceholdarText')}
 					setEditorText={() => {}}

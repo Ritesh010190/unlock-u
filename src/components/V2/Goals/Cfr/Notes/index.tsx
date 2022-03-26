@@ -6,32 +6,29 @@ import { Box, List, ListItem, ListItemAvatar, ListItemText, Typography } from '@
 import { OKRButton } from '../../../../Common/OKRButton';
 import { KebabIcon } from '../../../../../config/svg/CommonSvg';
 import { PopperMenu } from '../../../../Admin/CommonComponent/PopperMenu';
-import { DeleteIcon, EditIcon, TickIcon } from '../../../../Admin/svg/CommonSvgIcon';
+import { DeleteIcon, EditIcon } from '../../../../Admin/svg/CommonSvgIcon';
 import { ReadMore } from '../ReadMore';
 import { AddText } from '../AddText';
 import { useSnackbar } from 'notistack';
 import { Enums } from '../../../../../config/enums';
 import { DialogComponent } from '../../../../Admin/CommonComponent/DialogComponent';
-import SfEditor from '../../../../Admin/CommonComponent/SfEditor/SfEditor';
-import { toolbarTaggingSettings } from '../../../../Admin/CommonComponent/SfEditor/SfEditorEnum';
-import { CancelIcon } from '../../../../../config/svg/Action';
 import { getTime } from '../../../../../config/utils';
+import { EditNotes } from './EditNotes';
 
 export const Notes: React.FC<any> = (props) => {
-	const { tabSelected, okr, type, kr, placeholderText, notesCount, setNotesCount } = props;
+	const { tabSelected, okr, type, kr, notesCount, setNotesCount } = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
 	const [showEditor, setShowEditor] = useState(false);
 	const [savedId, setSavedId] = useState(0);
 	const [notesContent, setNotesContent] = React.useState<string>('');
-	const [editedNotesContent, setEditedNotesContent] = React.useState<string>('');
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
 	const [clickedData, setClickedData] = useState({});
 	const [editedNote, setEditedNote] = useState<any>({});
 	const [openDeleteDialog, setOpenDeleteDialog] = React.useState<boolean>(false);
-	const [editorErrorText, setEditorErrorText] = useState<any>('');
 	const [notesAction, setnotesAction] = useState<any>('');
+	const [imageList, setImageList] = useState<any[]>([]);
 
 	React.useEffect(() => {
 		getNotes();
@@ -40,7 +37,6 @@ export const Notes: React.FC<any> = (props) => {
 	React.useEffect(() => {
 		if (props.getNotesStatus === 'success' && props.notesList) {
 			setNotesCount(props.notesList.length);
-			setShowEditor(false);
 		}
 	}, [props.notesList]);
 
@@ -52,9 +48,9 @@ export const Notes: React.FC<any> = (props) => {
 
 	const getNotes = () => {
 		let data = '';
-		if (type === 'okr') {
+		if (type === 1) {
 			data = `goalId=${okr.goalObjectiveId}&goalTypeId=1`;
-		} else if (type === 'kr') {
+		} else if (type === 2) {
 			data = `goalId=${kr.goalKeyId}&goalTypeId=2`;
 		}
 		props.getNotes(data);
@@ -71,36 +67,55 @@ export const Notes: React.FC<any> = (props) => {
 		setClickedData({});
 	};
 
-	const createNote = () => {
+	const createNote = (content = '', editedImageList = []) => {
 		let payLoad: any = {
 			description: notesContent,
-			goalTypeId: type === 'okr' ? 1 : 2,
-			goalId: type === 'okr' ? okr.goalObjectiveId : kr.goalKeyId,
+			goalTypeId: type === 1 ? 1 : 2,
+			goalId: type === 1 ? okr.goalObjectiveId : kr.goalKeyId,
 			assignedFiles: [],
 			employeeTags: [],
 		};
 		if (editedNote.noteId) {
 			payLoad = {
-				description: editedNotesContent,
+				description: content,
 				noteId: editedNote.noteId,
 				assignedFiles: [],
 				employeeTags: [],
 				isActive: true,
 			};
+			saveNotes(payLoad, editedImageList);
+		} else {
+			saveNotes(payLoad, imageList);
 		}
-		saveNotes(payLoad);
 	};
-	const saveNotes = async (payload: any) => {
+	const saveNotes = async (payload: any, images: any[]) => {
 		if (
 			payload.description.trim() === '' ||
 			payload.description.trim() === '<p></p>' ||
 			payload.description.trim() === '<p><br></p>'
 		) {
-			setEditorErrorText(t('notesRequired'));
 			return false;
 		}
-		console.log(payload.description.getElementsByClassName('tagged-name'));
-		return false;
+		const elem = document.createElement('span');
+		elem.innerHTML = payload.description;
+		let tagged = elem.getElementsByClassName('tagged-name');
+		for (let i = 0; i < tagged.length; i++) {
+			let employeeId: any = tagged[i].getAttribute('rel');
+			if (employeeId) {
+				payload.employeeTags.push({
+					employeeId: parseInt(employeeId),
+				});
+			}
+		}
+		images.forEach((value: any) => {
+			if (payload.description.includes(value.filePath)) {
+				payload.assignedFiles.push({
+					storageFileName: value.filePath,
+					fileName: value.filePath.substring(value.filePath.lastIndexOf('/')+1),
+					filePath: value.filePath
+				  });
+			}
+		});
 		let response: any = {};
 		if (editedNote.noteId) {
 			response = await props.UpdateNotes(payload);
@@ -108,15 +123,17 @@ export const Notes: React.FC<any> = (props) => {
 			response = await props.addNotes(payload);
 		}
 		if (response.data.status === Enums.STATUS_SUCCESS) {
-			//setSavedId();
-			setNotesContent('');
-			setEditedNotesContent('');
+			setSavedId(response.data?.entity?.noteId);
+			setTimeout(function () {
+				setSavedId(0);
+			}, 5000);
 			setEditedNote({});
 			enqueueSnackbar(response?.data?.messageList?.messageSuccess, {
 				variant: 'success',
 				autoHideDuration: 5000,
 			});
 			getNotes();
+			hideAddEditor();
 		} else {
 			enqueueSnackbar(response?.data?.messageList.message, {
 				variant: 'error',
@@ -124,19 +141,21 @@ export const Notes: React.FC<any> = (props) => {
 			});
 		}
 	};
+	const hideAddEditor = () => {
+		setNotesContent('');
+		setShowEditor(false);
+	};
 	const editNotes = (notes: any) => {
 		handleClose();
 		setEditedNote(notes);
-		setShowEditor(false);
-		setEditedNotesContent(notes.description);
+		hideAddEditor();
 	};
 	const handleDeleteNote = (note: any) => {
 		setEditedNote(note);
 		setOpenDeleteDialog(!openDeleteDialog);
 		handleClose();
-		setEditedNotesContent('');
-		setShowEditor(false);
 		setnotesAction('delete');
+		hideAddEditor();
 	};
 	const handleDialogCancelClick = (e: any, type: any) => {
 		if (type === 1) {
@@ -171,6 +190,8 @@ export const Notes: React.FC<any> = (props) => {
 					tabSelected={tabSelected}
 					showEditor={showEditor}
 					setShowEditor={setShowEditor}
+					setImageList={setImageList}
+					imageList={imageList}
 					showAvatar={false}
 					placeholderText={t('notesPlaceholdarText')}
 					setEditorText={setNotesContent}
@@ -196,58 +217,13 @@ export const Notes: React.FC<any> = (props) => {
 							<ListItem className={`${savedId === item.noteId ? 'highlight' : ''}`}>
 								<Box className='cfr-list-inner'>
 									{editedNote.noteId && item.noteId === editedNote.noteId && notesAction !== 'delete' ? (
-										<Box className={`add-cfr-text editor-visible`}>
-											<Box className='cfr-editior-pane'>
-												<Box className='cfr-control-section' id='rteImage'>
-													<SfEditor
-														{...props}
-														enableTagging={true}
-														toolbarSettings={toolbarTaggingSettings}
-														placeholder={placeholderText}
-														handleEditorChange={(value: string) => {
-															setEditedNotesContent(value);
-															setEditorErrorText('');
-														}}
-														value={item.description}
-													/>
-												</Box>
-											</Box>
-											<Box className='add-cfr-actions'>
-												<>
-													{editorErrorText !== '' ? (
-														<p className='MuiFormHelperText-root Mui-error'>{editorErrorText}</p>
-													) : (
-														<></>
-													)}
-													<OKRButton
-														className='add-cfr-cancel'
-														icon={<CancelIcon />}
-														handleClick={(e) => {
-															e.preventDefault();
-															e.stopPropagation();
-															setEditedNote('');
-															setEditedNote({});
-															setEditorErrorText('');
-														}}
-													/>
-													<OKRButton
-														className={`add-cfr-save ${editedNotesContent.trim() === '' && 'btn-disabled'}`}
-														icon={<TickIcon />}
-														handleClick={(e: any) => {
-															if (
-																editedNotesContent.trim() === '' ||
-																editedNotesContent.trim() === '<p></p>' ||
-																editedNotesContent.trim() === '<p><br></p>'
-															) {
-																setEditorErrorText(t('notesRequired'));
-															} else {
-																createNote();
-															}
-														}}
-													/>
-												</>
-											</Box>
-										</Box>
+										<EditNotes
+											{...props}
+											createNote={createNote}
+											description={item.description}
+											editedNote={editedNote}
+											setEditedNote={setEditedNote}
+										/>
 									) : (
 										<>
 											<Box className='cfr-list-content'>
