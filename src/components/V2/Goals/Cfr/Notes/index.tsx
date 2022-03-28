@@ -305,23 +305,32 @@ export const Notes: React.FC<any> = (props) => {
 									))}
 								</List>
 								{showLoadMore && (
-									<ListItem className='load-more-link'>
-										<ListItemText
-											onClick={(e) => {
-												getNotes(pageIndex + 1 || 1);
-											}}
-										>
-											{spinner ? (
-												<Box className='spinner'>
-													<Box className='bounce1'></Box>
-													<Box className='bounce2'></Box>
-													<Box className='bounce3'></Box>
-												</Box>
-											) : (
-												t('Load More')
-											)}
-										</ListItemText>
-									</ListItem>
+									<List className='load-more-ul' disablePadding>
+										<ListItem className='load-more'>
+											<OKRButton
+												handleClick={(e) => {
+													getNotes(pageIndex + 1 || 1);
+												}}
+												className={`load-more-btn`}
+												text={t('loadMore')}
+											/>
+											{/* <ListItemText
+												onClick={(e) => {
+													getNotes(pageIndex + 1 || 1);
+												}}
+											>
+												{spinner ? (
+													<Box className='spinner'>
+														<Box className='bounce1'></Box>
+														<Box className='bounce2'></Box>
+														<Box className='bounce3'></Box>
+													</Box>
+												) : (
+													t('Load More')
+												)}
+											</ListItemText> */}
+										</ListItem>
+									</List>
 								)}
 							</>
 						) : (

@@ -8,7 +8,7 @@ import { CancelIcon, TickIcon } from '../../../../../config/svg/Action';
 import { NoRecord } from '../NoRecord';
 import NotesImg from '../../../../../images/no-found-notes.svg';
 import AlertDialog from '../../../../Common/Dialog';
-import { getCurrentUserDetails } from '../../../../../config/utils';
+import { getCurrentUserDetails, getTime } from '../../../../../config/utils';
 import { AddText } from '../AddText';
 
 export const Tasks: React.FC<any> = (props) => {
@@ -91,6 +91,7 @@ export const Tasks: React.FC<any> = (props) => {
 				return {
 					...item,
 					isCompleted: checked,
+					isUpdatingMode: true,
 				};
 			} else {
 				return {
@@ -226,6 +227,7 @@ export const Tasks: React.FC<any> = (props) => {
 						editorText={taskText}
 						showEditor={false}
 						setShowEditor={() => {}}
+						maxLength={150}
 					/>
 				)}
 				<Box className='count-head'>
@@ -239,50 +241,67 @@ export const Tasks: React.FC<any> = (props) => {
 					<List className='task-lists'>
 						{allTasks.map((task: any, index: number) => (
 							<ListItem key={index} className={task.isCompleted ? 'completed-task' : ''}>
-								<Box className={`task-box ${!canEditOrModify() ? 'task-view-only' : ''}`}>
-									{!task.isEditMode && (
+								<Box
+									className={`task-box ${
+										!canEditOrModify() ? 'task-view-only' : task.isEditMode ? 'task-is-active' : ''
+									}`}
+								>
+									<Box className='task-text-field'>
+										{/* {!task.isEditMode && ( */}
 										<Checkbox
 											className='task-checkbox'
 											icon={<BorderCheckboxIcon />}
 											checkedIcon={<CheckedIcon />}
 											aria-label='Task Checkbox'
 											checked={task.isCompleted}
-											disabled={!canEditOrModify()}
+											disabled={!canEditOrModify() || task.isEditMode}
 											onChange={(e) => handleCompleteTask(e, task)}
 										/>
-									)}
-									<TextField
-										disabled={!canEditOrModify() || task.isCompleted}
-										onChange={(e) => handleTaskChange(e, index)}
-										value={task.taskName}
-										multiline
-										rows={2}
-									/>
+										{/* )} */}
+										<TextField
+											disabled={!canEditOrModify() || task.isCompleted}
+											onChange={(e) => handleTaskChange(e, index)}
+											value={task.taskName}
+											multiline
+											rows={2}
+											inputProps={{ maxLength: 150 }}
+										/>
+										{task.isEditMode && (
+											<Box className='task-edit-actions'>
+												<OKRButton
+													className='task-edit-cancel'
+													icon={<CancelIcon />}
+													handleClick={(e) => {
+														e.preventDefault();
+														e.stopPropagation();
+														handleCancelUpdate(e, index);
+													}}
+												/>
+												<OKRButton
+													className='task-edit-save'
+													icon={<TickIcon />}
+													handleClick={(e) => {
+														e.preventDefault();
+														e.stopPropagation();
+														handleTaskUpdate(task);
+													}}
+												/>
+											</Box>
+										)}
+									</Box>
 									<Box className='timestamp'>
-										<Typography variant='body2'>Mar 25, 2022</Typography>
+										<Typography variant='body2'>
+											{/* {taskStatus === 'success' && */}
+											<>
+												{task.isCompleted ? (
+													<>Completed {task.isUpdatingMode ? '...' : getTime(task.completedDate)}</>
+												) : (
+													<>Created {getTime(task.createdOn)}</>
+												)}
+											</>
+											{/* } */}
+										</Typography>
 									</Box>
-									{/* {task.isEditMode && ( */}
-									<Box className='task-edit-actions'>
-										<OKRButton
-											className='task-edit-cancel'
-											icon={<CancelIcon />}
-											handleClick={(e) => {
-												e.preventDefault();
-												e.stopPropagation();
-												handleCancelUpdate(e, index);
-											}}
-										/>
-										<OKRButton
-											className='task-edit-save'
-											icon={<TickIcon />}
-											handleClick={(e) => {
-												e.preventDefault();
-												e.stopPropagation();
-												handleTaskUpdate(task);
-											}}
-										/>
-									</Box>
-									{/* )} */}
 								</Box>
 								{canEditOrModify() && (
 									<OKRButton
