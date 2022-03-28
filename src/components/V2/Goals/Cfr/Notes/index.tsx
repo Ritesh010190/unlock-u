@@ -25,7 +25,7 @@ export const Notes: React.FC<any> = (props) => {
 	const [notesContent, setNotesContent] = React.useState<string>('');
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
-	const [clickedData, setClickedData] = useState({});
+	const [clickedData, setClickedData] = useState<any>({});
 	const [editedNote, setEditedNote] = useState<any>({});
 	const [openDeleteDialog, setOpenDeleteDialog] = React.useState<boolean>(false);
 	const [notesAction, setnotesAction] = useState<any>('');
@@ -183,8 +183,10 @@ export const Notes: React.FC<any> = (props) => {
 	};
 	const editNotes = (notes: any) => {
 		handleClose();
-		setEditedNote(notes);
 		hideAddEditor();
+		setTimeout(function () {
+			setEditedNote(notes);
+		}, 200);
 	};
 	const handleDeleteNote = (note: any) => {
 		setEditedNote(note);
@@ -290,7 +292,7 @@ export const Notes: React.FC<any> = (props) => {
 
 														{canEditOrModify() && (
 															<OKRButton
-																className={`menu-btn ${open ? '' : ''}`}
+																className={`menu-btn ${open && clickedData.noteId === item.noteId ? 'active' : ''}`}
 																handleClick={(e: any) => {
 																	handleClick(e, item);
 																}}

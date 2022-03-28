@@ -26,7 +26,7 @@ import { getRandomBackgroundColor, getUserName, getRandomColor } from '../../../
 import { getHeaders } from '../../../../config/auth';
 import { UPLOAD_NOTES_FILES } from '../../../../config/api-url';
 
-export default class SfEditor extends SampleBase {
+export default class SfEditor extends React.Component {
 	constructor(props) {
 		super(props);
 		this.selection = new NodeSelection();
@@ -41,6 +41,9 @@ export default class SfEditor extends SampleBase {
 			saveUrl: UPLOAD_NOTES_FILES,
 		};
 		this.imagePath = '';
+	}
+	shouldComponentUpdate(newProps, newState) {
+		return this.props.value !== newProps.value;
 	}
 	onCreate() {
 		this.customBtn = document.getElementById('custom_tbar');
@@ -231,7 +234,7 @@ export default class SfEditor extends SampleBase {
 							ref={(scope) => {
 								this.rteObj = scope;
 							}}
-							saveInterval={800}
+							delayUpdate={true}
 							toolbarSettings={this.props.toolbarSettings ? this.props.toolbarSettings : toolbarDefaultSettings}
 							actionComplete={this.actionCompleteHandler.bind(this)}
 							created={this.onCreate.bind(this)}
