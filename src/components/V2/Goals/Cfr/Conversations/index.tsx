@@ -140,6 +140,8 @@ export const Conversations: React.FC<any> = (props) => {
 							<OKRButton className={`like-btn`} text={'7'} icon={<LikeFilledIcon />} />
 						</Box>
 					</ListItem>
+				</List>
+				<List className='load-more-ul comment-load-more' disablePadding>
 					<ListItem className='load-more'>
 						<OKRButton className={`load-more-btn`} text={t('loadMore')} />
 					</ListItem>
