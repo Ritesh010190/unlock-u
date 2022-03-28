@@ -106,7 +106,13 @@ export const Cfr: React.FC<any> = (props) => {
 						/>
 					</CfrTabPanel>
 					<CfrTabPanel value={tabSelected} index={3}>
-						<Notes {...props} setLoader={setLoader} tabSelected={tabSelected} notesCount={notesCount} setNotesCount={setNotesCount} />
+						<Notes
+							{...props}
+							setLoader={setLoader}
+							tabSelected={tabSelected}
+							notesCount={notesCount}
+							setNotesCount={setNotesCount}
+						/>
 					</CfrTabPanel>
 				</Box>
 			</Box>

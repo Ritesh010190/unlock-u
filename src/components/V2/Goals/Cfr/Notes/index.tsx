@@ -17,7 +17,7 @@ import { EditNotes } from './EditNotes';
 import AlertDialog from '../../../../Common/Dialog';
 
 export const Notes: React.FC<any> = (props) => {
-	const { tabSelected, okr, type, kr, notesCount, setNotesCount, setLoader, } = props;
+	const { tabSelected, okr, type, kr, notesCount, setNotesCount, setLoader } = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
 	const [showEditor, setShowEditor] = useState(false);
@@ -43,7 +43,7 @@ export const Notes: React.FC<any> = (props) => {
 	React.useEffect(() => {
 		if (props.getNotesStatus === 'success') {
 			setNotesCount(props.notesList.pagingInfo ? props.notesList.pagingInfo.totalRecords : 0);
-			setPageIndex(props.notesList.pagingInfo  ? props.notesList.pagingInfo.pageIndex : 1);
+			setPageIndex(props.notesList.pagingInfo ? props.notesList.pagingInfo.pageIndex : 1);
 			if (
 				props.notesList.pagingInfo?.totalPages > 1 &&
 				props.notesList.pagingInfo?.totalPages > props.notesList.pagingInfo?.pageIndex
@@ -61,7 +61,7 @@ export const Notes: React.FC<any> = (props) => {
 			setLoader(false);
 			setSpinner(false);
 		} else {
-			if(props.getNotesStatus === 'pending') {
+			if (props.getNotesStatus === 'pending') {
 				setLoader(true);
 				setSpinner(true);
 			}
@@ -256,71 +256,83 @@ export const Notes: React.FC<any> = (props) => {
 					<>
 						{' '}
 						{listData && listData.length > 0 ? (
-							<><List className='cfr-list' disablePadding>
-								{listData.map((item: any, index: any) => (
-									<ListItem className={`${savedId === item.noteId ? 'highlight' : ''}`}>
-										<Box className='cfr-list-inner'>
-											{editedNote.noteId && item.noteId === editedNote.noteId && notesAction !== 'delete' ? (
-												<EditNotes
-													{...props}
-													createNote={createNote}
-													description={item.description}
-													editedNote={editedNote}
-													setEditedNote={setEditedNote}
-												/>
-											) : (
-												<>
-													<Box className='cfr-list-content'>
-														<Box className='collapse-content'>
-															<ReadMore text={item.description} isHtmlContent={true} />
+							<>
+								<List className='cfr-list' disablePadding>
+									{listData.map((item: any, index: any) => (
+										<ListItem className={`${savedId === item.noteId ? 'highlight' : ''}`}>
+											<Box className='cfr-list-inner'>
+												{editedNote.noteId && item.noteId === editedNote.noteId && notesAction !== 'delete' ? (
+													<EditNotes
+														{...props}
+														createNote={createNote}
+														description={item.description}
+														editedNote={editedNote}
+														setEditedNote={setEditedNote}
+													/>
+												) : (
+													<>
+														<Box className='cfr-list-content'>
+															<Box className='collapse-content'>
+																<ReadMore text={item.description} isHtmlContent={true} />
+															</Box>
+
+															<Box className='timestamp'>
+																<Typography variant='body2'>{getTime(item.createdOn)}</Typography>
+
+																{item.isEdited && canEditOrModify() ? (
+																	<Typography variant='body2'>{t('editedLabel')}</Typography>
+																) : (
+																	<></>
+																)}
+															</Box>
 														</Box>
 
-														<Box className='timestamp'>
-															<Typography variant='body2'>{getTime(item.createdOn)}</Typography>
-
-															{item.isEdited && canEditOrModify() ? <Typography variant='body2'>{t('editedLabel')}</Typography> : <></>}
-														</Box>
-													</Box>
-
-													{canEditOrModify() && (
-														<OKRButton
-															className={`menu-btn ${open ? '' : ''}`}
-															handleClick={(e: any) => {
-																handleClick(e, item);
-															}}
-															icon={<KebabIcon />}
-														/>
-													)}
-												</>
-											)}
-										</Box>
-									</ListItem>
-								))}
-							</List>
-							{showLoadMore && (
-								<ListItem className='load-more-link'>
-									<ListItemText
-										onClick={(e) => {
-											getNotes(pageIndex+1 || 1);
-										}}
-									>
-										{spinner ? (
-											<Box className='spinner'>
-												<Box className='bounce1'></Box>
-												<Box className='bounce2'></Box>
-												<Box className='bounce3'></Box>
+														{canEditOrModify() && (
+															<OKRButton
+																className={`menu-btn ${open ? '' : ''}`}
+																handleClick={(e: any) => {
+																	handleClick(e, item);
+																}}
+																icon={<KebabIcon />}
+															/>
+														)}
+													</>
+												)}
 											</Box>
-										) : (
-											t('Load More')
-										)}
-									</ListItemText>
-								</ListItem>
-							)}</>
+										</ListItem>
+									))}
+								</List>
+								{showLoadMore && (
+									<ListItem className='load-more-link'>
+										<ListItemText
+											onClick={(e) => {
+												getNotes(pageIndex + 1 || 1);
+											}}
+										>
+											{spinner ? (
+												<Box className='spinner'>
+													<Box className='bounce1'></Box>
+													<Box className='bounce2'></Box>
+													<Box className='bounce3'></Box>
+												</Box>
+											) : (
+												t('Load More')
+											)}
+										</ListItemText>
+									</ListItem>
+								)}
+							</>
 						) : (
 							<NoRecord
 								{...props}
 								noRecordHead={t('noNotesHead')}
-								noRecordMsg={!canEditOrModify() ? type === 1 ? t('noNotesPeopleOkrMessage') : t('noNotesPeopleKrMessage') : t('noNotesMessage') }
+								noRecordMsg={
+									!canEditOrModify()
+										? type === 1
+											? t('noNotesPeopleOkrMessage')
+											: t('noNotesPeopleKrMessage')
+										: t('noNotesMessage')
+								}
 								noRecordImg={NotesImg}
 								noImgWidth={148}
 							/>
