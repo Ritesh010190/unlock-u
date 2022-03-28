@@ -225,6 +225,7 @@ export const Tasks: React.FC<any> = (props) => {
 						placeholderText={t('addTaskPlaceholdarText')}
 						setEditorText={setTaskText}
 						editorText={taskText}
+						maxLength={150}
 					/>
 				)}
 				<Box className='count-head'>
