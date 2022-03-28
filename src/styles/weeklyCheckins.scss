@@ -1,0 +1,33 @@
+@import '../styles/globalVariable.scss';
+
+.weekly-check-ins-wrap {
+	/**checkin head css start here**/
+	.check-ins-head {
+		@include flex;
+		align-items: flex-end;
+		padding: 1.25em 0.625em;
+		h5 {
+			color: $color3;
+			opacity: 0.5;
+			margin-left: 0.625em;
+			line-height: $lineHeightH4;
+		}
+	}
+	/**checkin content css start here**/
+	.check-ins-content {
+		padding: 0.625em 0;
+		background: $backgroundColor1;
+		@include border-radius(6px);
+		@include flex;
+		@include justify-content('space-between');
+		.col-one-third {
+			width: 33.3333%;
+			padding: 0 1.875em;
+			border-left: 1px solid $color10;
+		}
+		.col-two-third {
+			width: 66.6666%;
+			padding: 0 1.875em;
+		}
+	}
+}
