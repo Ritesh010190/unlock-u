@@ -32,7 +32,6 @@ export const Notes: React.FC<any> = (props) => {
 	const [imageList, setImageList] = useState<any[]>([]);
 	const currentUser = getCurrentUserDetails();
 	const [pageIndex, setPageIndex] = useState(1);
-	const [spinner, setSpinner] = useState(false);
 	const [showLoadMore, setShowLoadMore] = useState(false);
 	const [listData, setListData] = useState<any[]>([]);
 
@@ -58,14 +57,14 @@ export const Notes: React.FC<any> = (props) => {
 			} else {
 				if (props.notesList.entityList) {
 					setListData([...listData, ...props.notesList.entityList]);
+				} else if (props.notesList.entityList === null) {
+					setListData([]);
 				}
 			}
 			setLoader(false);
-			setSpinner(false);
 		} else {
 			if (props.getNotesStatus === 'pending') {
 				setLoader(true);
-				setSpinner(true);
 			}
 		}
 	}, [props.getNotesStatus]);
@@ -314,21 +313,6 @@ export const Notes: React.FC<any> = (props) => {
 												className={`load-more-btn`}
 												text={t('loadMore')}
 											/>
-											{/* <ListItemText
-												onClick={(e) => {
-													getNotes(pageIndex + 1 || 1);
-												}}
-											>
-												{spinner ? (
-													<Box className='spinner'>
-														<Box className='bounce1'></Box>
-														<Box className='bounce2'></Box>
-														<Box className='bounce3'></Box>
-													</Box>
-												) : (
-													t('Load More')
-												)}
-											</ListItemText> */}
 										</ListItem>
 									</List>
 								)}
