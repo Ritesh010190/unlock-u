@@ -1638,6 +1638,12 @@
 					}
 					&:hover {
 						background-color: transparent;
+						svg {
+							path {
+								fill: $color3;
+								stroke: $color3;
+							}
+						}
 					}
 				}
 				&.add-cfr-save {

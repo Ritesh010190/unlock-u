@@ -95,6 +95,7 @@ export const Cfr: React.FC<any> = (props) => {
 							setTaskCount={setTaskCount}
 							taskCount={taskCount}
 							setLoader={setLoader}
+							loader={loader}
 							showApiMsgs={showApiMsgs}
 						/>
 					</CfrTabPanel>
