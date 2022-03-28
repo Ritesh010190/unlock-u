@@ -91,7 +91,7 @@ export const Tasks: React.FC<any> = (props) => {
 				return {
 					...item,
 					isCompleted: checked,
-					isEditMode: true,
+					isUpdatingMode: true,
 				};
 			} else {
 				return {
@@ -288,7 +288,7 @@ export const Tasks: React.FC<any> = (props) => {
 												<>
 													{(task.isCompleted) ?
 														<>
-															Completed {task.isEditMode ? '...' : getTime(task.completedDate)}
+															Completed {task.isUpdatingMode ? '...' : getTime(task.completedDate)}
 														</> : <>
 															Created {getTime(task.createdOn)}
 														</>
