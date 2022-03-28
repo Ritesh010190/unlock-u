@@ -83,7 +83,9 @@ export const AddText: React.FC<any> = (props) => {
 
 			<Box className='add-cfr-actions'>
 				<Box className='help-text'>
-					{showHelpText && showEditor && !isEditMode && <Typography className='notes-help-text'>{t('notesHelpText')}</Typography>}
+					{showHelpText && showEditor && !isEditMode && (
+						<Typography className='notes-help-text'>{t('notesHelpText')}</Typography>
+					)}
 					{errorText !== '' ? <Typography className='error-text'>{errorText}</Typography> : <></>}
 				</Box>
 

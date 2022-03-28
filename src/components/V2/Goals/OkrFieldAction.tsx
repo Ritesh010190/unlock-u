@@ -22,7 +22,7 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 		isOnlyEdit,
 		settingBtnclassName,
 		peopleViewActions,
-		handleCfrOpen
+		handleCfrOpen,
 	} = props;
 	const keyData = type === 2 ? kr : okr;
 	const id = type === 1 ? okr.goalObjectiveId : keyData.goalKeyId;
@@ -76,7 +76,6 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 	const handleOpen = (event: any, tabToOpen?: string) => {
 		handleCfrOpen(event, type, kr, okr, tabToOpen);
 	};
-
 
 	return (
 		<>

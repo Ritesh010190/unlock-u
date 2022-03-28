@@ -12,12 +12,7 @@ import { Cfr } from './Cfr';
 import './style.scss';
 
 export const Conversation: React.FC<any> = (props) => {
-	const {
-		handleCfrOpen,
-		kr,
-		okr,
-		type,
-	} = props;
+	const { handleCfrOpen, kr, okr, type } = props;
 	const handleOpen = (event: any) => {
 		handleCfrOpen(event, type, kr, okr, '');
 	};
