@@ -238,7 +238,11 @@ export const Tasks: React.FC<any> = (props) => {
 					<List className='task-lists'>
 						{allTasks.map((task: any, index: number) => (
 							<ListItem key={index} className={task.isCompleted ? 'completed-task' : ''}>
-								<Box className={`task-box ${!canEditOrModify() ? 'task-view-only' : task.isEditMode ? 'task-is-active' : ''}`}>
+								<Box
+									className={`task-box ${
+										!canEditOrModify() ? 'task-view-only' : task.isEditMode ? 'task-is-active' : ''
+									}`}
+								>
 									<Box className='task-text-field'>
 										{/* {!task.isEditMode && ( */}
 										<Checkbox
@@ -285,15 +289,13 @@ export const Tasks: React.FC<any> = (props) => {
 									<Box className='timestamp'>
 										<Typography variant='body2'>
 											{/* {taskStatus === 'success' && */}
-												<>
-													{(task.isCompleted) ?
-														<>
-															Completed {task.isUpdatingMode ? '...' : getTime(task.completedDate)}
-														</> : <>
-															Created {getTime(task.createdOn)}
-														</>
-													}
-												</>
+											<>
+												{task.isCompleted ? (
+													<>Completed {task.isUpdatingMode ? '...' : getTime(task.completedDate)}</>
+												) : (
+													<>Created {getTime(task.createdOn)}</>
+												)}
+											</>
 											{/* } */}
 										</Typography>
 									</Box>

@@ -341,12 +341,12 @@
 				background: #fff;
 				border-radius: 0 0 4px 4px;
 				button {
-					padding: 0.2em;
+					padding: 0.1em;
 					min-width: auto;
 					border-radius: 0px 0px 4px 4px;
 					svg {
-						width: 14px;
-						height: 14px;
+						width: 12px;
+						height: 12px;
 						path {
 							fill: $color1;
 						}
@@ -354,8 +354,8 @@
 					&.task-edit-save {
 						background: $color1;
 						svg {
-							width: 16px;
-							height: 16px;
+							width: 14px;
+							height: 14px;
 							path{
 								fill: $backgroundColor1;
 							}
@@ -402,9 +402,13 @@
 			}
 			.timestamp{
 				margin: 0.125em 0 0 2em;
+				p {
+					color:$color3Light2;
+				}
 			}
 		}
 		.delete-btn {
+			margin-bottom: 1em;
 			color: $color1;
 			width: 2em;
 			height: 2em;
@@ -511,6 +515,7 @@
 			@include flex;
 			align-items: center;
 			p {
+				color:$color3Light2;
 				span {
 					margin-left: 3px;
 				}
@@ -589,6 +594,7 @@
 			}
 			.timestamp {
 				p {
+					color: $color3Light2;
 					&:nth-child(2) {
 						&::before {
 							width: 1px;
