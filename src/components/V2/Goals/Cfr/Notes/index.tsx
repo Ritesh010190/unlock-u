@@ -56,8 +56,8 @@ export const Notes: React.FC<any> = (props) => {
 			if (props.notesList.pagingInfo?.pageIndex === 1) {
 				setListData(props.notesList.entityList);
 			} else {
-				setListData([...listData, ...props.notesList.entityList]);
-			}
+				if(props.notesList.entityList){setListData([...listData, ...props.notesList.entityList]);
+			}}
 			setLoader(false);
 			setSpinner(false);
 		} else {
