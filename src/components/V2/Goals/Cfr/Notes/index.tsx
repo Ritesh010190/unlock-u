@@ -178,6 +178,7 @@ export const Notes: React.FC<any> = (props) => {
 						setEditedNote({});
 					}}
 					errorMessage={t('notesRequired')}
+					showHelpText={true}
 				/>
 				<Box className='count-head'>
 					<Typography variant='body2'>
@@ -185,7 +186,7 @@ export const Notes: React.FC<any> = (props) => {
 					</Typography>
 				</Box>
 			</Box>
-			<Box className='tab-panel-inner '>
+			<Box className={`tab-panel-inner ${props.notesList && props.notesList.length > 0 ? ' ' : 'no-record-available'}`}>
 				{props.notesList && props.notesList.length > 0 ? (
 					<List className='cfr-list' disablePadding>
 						{props.notesList.map((item: any, index: any) => (
