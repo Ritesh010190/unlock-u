@@ -22,6 +22,7 @@ export const AddText: React.FC<any> = (props) => {
 		editorText = '',
 		errorMessage,
 		showHelpText,
+		maxLength,
 	} = props;
 	const { t } = useTranslation();
 	const [isEditorVisible, setIsEditorVisible] = useState<any>(false);
@@ -56,6 +57,7 @@ export const AddText: React.FC<any> = (props) => {
 							setIsEditorVisible(true);
 							setShowEditor && setShowEditor(true);
 						}}
+						inputProps={{ maxLength: maxLength }}
 					/>
 				</>
 			)}
