@@ -17,7 +17,7 @@ import { EditNotes } from './EditNotes';
 import AlertDialog from '../../../../Common/Dialog';
 
 export const Notes: React.FC<any> = (props) => {
-	const { tabSelected, okr, type, kr, notesCount, setNotesCount } = props;
+	const { tabSelected, okr, type, kr, notesCount, setNotesCount, setLoader, } = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
 	const [showEditor, setShowEditor] = useState(false);
@@ -31,6 +31,10 @@ export const Notes: React.FC<any> = (props) => {
 	const [notesAction, setnotesAction] = useState<any>('');
 	const [imageList, setImageList] = useState<any[]>([]);
 	const currentUser = getCurrentUserDetails();
+	const [pageIndex, setPageIndex] = useState(1);
+	const [spinner, setSpinner] = useState(false);
+	const [showLoadMore, setShowLoadMore] = useState(false);
+	const [listData, setListData] = useState<any[]>([]);
 
 	React.useEffect(() => {
 		getNotes();
@@ -38,7 +42,29 @@ export const Notes: React.FC<any> = (props) => {
 
 	React.useEffect(() => {
 		if (props.getNotesStatus === 'success') {
-			setNotesCount(props.notesList ? props.notesList.length : 0);
+			setNotesCount(props.notesList.pagingInfo ? props.notesList.pagingInfo.totalRecords : 0);
+			setPageIndex(props.notesList.pagingInfo  ? props.notesList.pagingInfo.pageIndex : 1);
+			if (
+				props.notesList.pagingInfo?.totalPages > 1 &&
+				props.notesList.pagingInfo?.totalPages > props.notesList.pagingInfo?.pageIndex
+			) {
+				setShowLoadMore(true);
+			} else {
+				setShowLoadMore(false);
+			}
+
+			if (props.notesList.pagingInfo?.pageIndex === 1) {
+				setListData(props.notesList.entityList);
+			} else {
+				setListData([...listData, ...props.notesList.entityList]);
+			}
+			setLoader(false);
+			setSpinner(false);
+		} else {
+			if(props.getNotesStatus === 'pending') {
+				setLoader(true);
+				setSpinner(true);
+			}
 		}
 	}, [props.getNotesStatus]);
 
@@ -48,12 +74,12 @@ export const Notes: React.FC<any> = (props) => {
 		}
 	}, [showEditor]);
 
-	const getNotes = () => {
+	const getNotes = (page = 1) => {
 		let data = '';
 		if (type === 1) {
-			data = `goalId=${okr.goalObjectiveId}&goalTypeId=1`;
+			data = `goalId=${okr.goalObjectiveId}&goalTypeId=1&pageSize=10&pageIndex=${page}`;
 		} else if (type === 2) {
-			data = `goalId=${kr.goalKeyId}&goalTypeId=2`;
+			data = `goalId=${kr.goalKeyId}&goalTypeId=2&pageSize=10&pageIndex=${page}`;
 		}
 		props.getNotes(data);
 	};
@@ -221,17 +247,17 @@ export const Notes: React.FC<any> = (props) => {
 					</Typography>
 				</Box>
 			</Box>
-			<Box className={`tab-panel-inner ${props.notesList && props.notesList.length > 0 ? ' ' : 'no-record-available'}`}>
-				{props.getNotesStatus === 'pending' ? (
+			<Box className={`tab-panel-inner ${listData && listData.length > 0 ? ' ' : 'no-record-available'}`}>
+				{0 && props.getNotesStatus === 'pending' ? (
 					<Box textAlign='center'>
 						<Typography>{t('loading')}</Typography>
 					</Box>
 				) : (
 					<>
 						{' '}
-						{props.notesList && props.notesList.length > 0 ? (
-							<List className='cfr-list' disablePadding>
-								{props.notesList.map((item: any, index: any) => (
+						{listData && listData.length > 0 ? (
+							<><List className='cfr-list' disablePadding>
+								{listData.map((item: any, index: any) => (
 									<ListItem className={`${savedId === item.noteId ? 'highlight' : ''}`}>
 										<Box className='cfr-list-inner'>
 											{editedNote.noteId && item.noteId === editedNote.noteId && notesAction !== 'delete' ? (
@@ -252,7 +278,7 @@ export const Notes: React.FC<any> = (props) => {
 														<Box className='timestamp'>
 															<Typography variant='body2'>{getTime(item.createdOn)}</Typography>
 
-															{item.isEdited ? <Typography variant='body2'>{t('editedLabel')}</Typography> : <></>}
+															{item.isEdited && canEditOrModify() ? <Typography variant='body2'>{t('editedLabel')}</Typography> : <></>}
 														</Box>
 													</Box>
 
@@ -271,11 +297,30 @@ export const Notes: React.FC<any> = (props) => {
 									</ListItem>
 								))}
 							</List>
+							{showLoadMore && (
+								<ListItem className='load-more-link'>
+									<ListItemText
+										onClick={(e) => {
+											getNotes(pageIndex+1 || 1);
+										}}
+									>
+										{spinner ? (
+											<Box className='spinner'>
+												<Box className='bounce1'></Box>
+												<Box className='bounce2'></Box>
+												<Box className='bounce3'></Box>
+											</Box>
+										) : (
+											t('Load More')
+										)}
+									</ListItemText>
+								</ListItem>
+							)}</>
 						) : (
 							<NoRecord
 								{...props}
 								noRecordHead={t('noNotesHead')}
-								noRecordMsg={t('noNotesMessage')}
+								noRecordMsg={!canEditOrModify() ? type === 1 ? t('noNotesPeopleOkrMessage') : t('noNotesPeopleKrMessage') : t('noNotesMessage') }
 								noRecordImg={NotesImg}
 								noImgWidth={148}
 							/>
