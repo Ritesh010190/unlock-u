@@ -105,7 +105,7 @@ import {
 } from '../../action/personalFeedback';
 import { fetchNotification } from '../../action/notification';
 
-import { getNotes, addNotes, deleteNotes, UpdateNotes } from '../../action/cfr';
+import { getNotes, addNotes, deleteNotes, UpdateNotes, resetCount } from '../../action/cfr';
 import { fetchDirectsReportsMap, resetAlignment } from '../../action/alignment';
 
 const mapStateToProps = (state) => {
@@ -279,6 +279,7 @@ const mapDispatchToProps = (dispatch) =>
 			taskCompleted,
 			resetTasks,
 			getNotes,
+			resetCount,
 			addNotes,
 			deleteNotes,
 			UpdateNotes,

@@ -10,7 +10,7 @@ import { DeleteIcon, EditIcon } from '../../../../Admin/svg/CommonSvgIcon';
 import { PopperMenu } from '../../../../Admin/CommonComponent/PopperMenu';
 import { AddText } from '../AddText';
 
-export const Conversation: React.FC<any> = (props) => {
+export const Conversations: React.FC<any> = (props) => {
 	const { tabSelected, okr, type, kr, placeholderText } = props;
 	const [showEditor, setShowEditor] = React.useState(false);
 	const [anchorEl, setAnchorEl] = React.useState(null);
@@ -37,6 +37,7 @@ export const Conversation: React.FC<any> = (props) => {
 					placeholderText={t('conversationPlaceholdarText')}
 					setEditorText={() => {}}
 					editorText={''}
+					imageList={[]}
 				/>
 				<Box className='count-head'>
 					<Typography variant='body2'>0 {t('commentsLabel')}</Typography>

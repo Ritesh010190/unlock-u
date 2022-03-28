@@ -12,8 +12,9 @@ import { AddText } from '../AddText';
 import { useSnackbar } from 'notistack';
 import { Enums } from '../../../../../config/enums';
 import { DialogComponent } from '../../../../Admin/CommonComponent/DialogComponent';
-import { getTime } from '../../../../../config/utils';
+import { getCurrentUserDetails, getTime } from '../../../../../config/utils';
 import { EditNotes } from './EditNotes';
+import AlertDialog from '../../../../Common/Dialog';
 
 export const Notes: React.FC<any> = (props) => {
 	const { tabSelected, okr, type, kr, notesCount, setNotesCount } = props;
@@ -29,16 +30,17 @@ export const Notes: React.FC<any> = (props) => {
 	const [openDeleteDialog, setOpenDeleteDialog] = React.useState<boolean>(false);
 	const [notesAction, setnotesAction] = useState<any>('');
 	const [imageList, setImageList] = useState<any[]>([]);
+	const currentUser = getCurrentUserDetails();
 
 	React.useEffect(() => {
 		getNotes();
 	}, []);
 
 	React.useEffect(() => {
-		if (props.getNotesStatus === 'success' && props.notesList) {
-			setNotesCount(props.notesList.length);
+		if (props.getNotesStatus === 'success') {
+			setNotesCount(props.notesList ? props.notesList.length : 0);
 		}
-	}, [props.notesList]);
+	}, [props.getNotesStatus]);
 
 	React.useEffect(() => {
 		if (showEditor === true) {
@@ -54,6 +56,13 @@ export const Notes: React.FC<any> = (props) => {
 			data = `goalId=${kr.goalKeyId}&goalTypeId=2`;
 		}
 		props.getNotes(data);
+	};
+
+	const canEditOrModify = () => {
+		if (currentUser) {
+			return false;
+		}
+		return true;
 	};
 
 	const handleClick = (event: any, data: any) => {
@@ -185,25 +194,27 @@ export const Notes: React.FC<any> = (props) => {
 	return (
 		<>
 			<Box className='cfr-tab-inner-head'>
-				<AddText
-					{...props}
-					tabSelected={tabSelected}
-					showEditor={showEditor}
-					setShowEditor={setShowEditor}
-					setImageList={setImageList}
-					imageList={imageList}
-					showAvatar={false}
-					placeholderText={t('notesPlaceholdarText')}
-					setEditorText={setNotesContent}
-					editorText={notesContent}
-					handleSave={createNote}
-					handleCancel={() => {
-						setNotesContent('');
-						setEditedNote({});
-					}}
-					errorMessage={t('notesRequired')}
-					showHelpText={true}
-				/>
+				{canEditOrModify() && (
+					<AddText
+						{...props}
+						tabSelected={tabSelected}
+						showEditor={showEditor}
+						setShowEditor={setShowEditor}
+						setImageList={setImageList}
+						imageList={imageList}
+						showAvatar={false}
+						placeholderText={t('notesPlaceholdarText')}
+						setEditorText={setNotesContent}
+						editorText={notesContent}
+						handleSave={createNote}
+						handleCancel={() => {
+							setNotesContent('');
+							setEditedNote({});
+						}}
+						errorMessage={t('notesRequired')}
+						showHelpText={true}
+					/>
+				)}
 				<Box className='count-head'>
 					<Typography variant='body2'>
 						{notesCount} {t('notesLabel')}
@@ -211,54 +222,65 @@ export const Notes: React.FC<any> = (props) => {
 				</Box>
 			</Box>
 			<Box className={`tab-panel-inner ${props.notesList && props.notesList.length > 0 ? ' ' : 'no-record-available'}`}>
-				{props.notesList && props.notesList.length > 0 ? (
-					<List className='cfr-list' disablePadding>
-						{props.notesList.map((item: any, index: any) => (
-							<ListItem className={`${savedId === item.noteId ? 'highlight' : ''}`}>
-								<Box className='cfr-list-inner'>
-									{editedNote.noteId && item.noteId === editedNote.noteId && notesAction !== 'delete' ? (
-										<EditNotes
-											{...props}
-											createNote={createNote}
-											description={item.description}
-											editedNote={editedNote}
-											setEditedNote={setEditedNote}
-										/>
-									) : (
-										<>
-											<Box className='cfr-list-content'>
-												<Box className='collapse-content'>
-													<ReadMore text={item.description} isHtmlContent={true} />
-												</Box>
-
-												<Box className='timestamp'>
-													<Typography variant='body2'>{getTime(item.createdOn)}</Typography>
-
-													{item.isEdited ? <Typography variant='body2'>{t('editedLabel')}</Typography> : <></>}
-												</Box>
-											</Box>
-
-											<OKRButton
-												className={`menu-btn ${open ? '' : ''}`}
-												handleClick={(e: any) => {
-													handleClick(e, item);
-												}}
-												icon={<KebabIcon />}
-											/>
-										</>
-									)}
-								</Box>
-							</ListItem>
-						))}
-					</List>
+				{props.getNotesStatus === 'pending' ? (
+					<Box textAlign='center'>
+						<Typography>{t('loading')}</Typography>
+					</Box>
 				) : (
-					<NoRecord
-						{...props}
-						noRecordHead={t('noNotesHead')}
-						noRecordMsg={t('noNotesMessage')}
-						noRecordImg={NotesImg}
-						noImgWidth={148}
-					/>
+					<>
+						{' '}
+						{props.notesList && props.notesList.length > 0 ? (
+							<List className='cfr-list' disablePadding>
+								{props.notesList.map((item: any, index: any) => (
+									<ListItem className={`${savedId === item.noteId ? 'highlight' : ''}`}>
+										<Box className='cfr-list-inner'>
+											{editedNote.noteId && item.noteId === editedNote.noteId && notesAction !== 'delete' ? (
+												<EditNotes
+													{...props}
+													createNote={createNote}
+													description={item.description}
+													editedNote={editedNote}
+													setEditedNote={setEditedNote}
+												/>
+											) : (
+												<>
+													<Box className='cfr-list-content'>
+														<Box className='collapse-content'>
+															<ReadMore text={item.description} isHtmlContent={true} />
+														</Box>
+
+														<Box className='timestamp'>
+															<Typography variant='body2'>{getTime(item.createdOn)}</Typography>
+
+															{item.isEdited ? <Typography variant='body2'>{t('editedLabel')}</Typography> : <></>}
+														</Box>
+													</Box>
+
+													{canEditOrModify() && (
+														<OKRButton
+															className={`menu-btn ${open ? '' : ''}`}
+															handleClick={(e: any) => {
+																handleClick(e, item);
+															}}
+															icon={<KebabIcon />}
+														/>
+													)}
+												</>
+											)}
+										</Box>
+									</ListItem>
+								))}
+							</List>
+						) : (
+							<NoRecord
+								{...props}
+								noRecordHead={t('noNotesHead')}
+								noRecordMsg={t('noNotesMessage')}
+								noRecordImg={NotesImg}
+								noImgWidth={148}
+							/>
+						)}
+					</>
 				)}
 				<PopperMenu
 					anchorEl={anchorEl}
@@ -293,13 +315,14 @@ export const Notes: React.FC<any> = (props) => {
 					}
 				></PopperMenu>
 			</Box>
-			<DialogComponent
-				module='information'
-				modalOpen={openDeleteDialog}
-				handleCloseModal={handleDialogCancelClick}
-				matchString={Enums.DELETE_TEXT}
-				message={t('deleteNote')}
-			/>
+			{openDeleteDialog && (
+				<AlertDialog
+					module='information'
+					message={t('deleteNote')}
+					handleCloseModal={handleDialogCancelClick}
+					modalOpen={openDeleteDialog}
+				/>
+			)}
 		</>
 	);
 };

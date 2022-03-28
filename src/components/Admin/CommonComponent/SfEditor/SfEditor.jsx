@@ -231,6 +231,7 @@ export default class SfEditor extends SampleBase {
 							ref={(scope) => {
 								this.rteObj = scope;
 							}}
+							saveInterval={800}
 							toolbarSettings={this.props.toolbarSettings ? this.props.toolbarSettings : toolbarDefaultSettings}
 							actionComplete={this.actionCompleteHandler.bind(this)}
 							created={this.onCreate.bind(this)}

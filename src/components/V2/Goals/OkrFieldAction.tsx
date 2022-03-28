@@ -21,17 +21,14 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 		showEditLoader,
 		isOnlyEdit,
 		settingBtnclassName,
-		openCFR,
-		setOpenCFR,
 		peopleViewActions,
+		handleCfrOpen
 	} = props;
 	const keyData = type === 2 ? kr : okr;
 	const id = type === 1 ? okr.goalObjectiveId : keyData.goalKeyId;
 
 	// commented for now as YW suggested to open Drawer Fast
 	const [apiCallWip, setApiCallWip] = useState(false);
-	const [currentTab, setCurrentTab] = useState<string>('');
-	const [isCfrUpdated, setIsCfrUpdated] = useState<boolean>(false);
 
 	const callAPIForOkr = (e: any) => {
 		if (type === 1) {
@@ -76,25 +73,10 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 		}
 		//type === 3 =======> is for standalone
 	};
-	const [open, setOpen] = useState<boolean>(false);
 	const handleOpen = (event: any, tabToOpen?: string) => {
-		setOpen(true);
-		if (tabToOpen) {
-			setCurrentTab(tabToOpen);
-		}
-	};
-	const handleDrawerClose = (event: any) => {
-		event.preventDefault();
-		setOpen(false);
-		setOpenCFR(false);
+		handleCfrOpen(event, type, kr, okr, tabToOpen);
 	};
 
-	useEffect(() => {
-		if (!open && isCfrUpdated) {
-			props.fetchOkr();
-			setIsCfrUpdated(false);
-		}
-	}, [open]);
 
 	return (
 		<>
@@ -146,7 +128,7 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 					<OKRButton
 						className={`note-btn`}
 						icon={<NotesIcon />}
-						title={t('notesNumberText', { toalNotes: 3 })}
+						title={t('notesNumberText', { toalNotes: type === 2 ? kr.totalNotes : okr.totalNotes })}
 						handleClick={(e: any) => handleOpen(e, 'notes')}
 					/>
 					{!isOnlyEdit && showEditLoader && id === showEditLoader.id && showEditLoader.status === 'pending' && (
@@ -160,22 +142,6 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 			) : (
 				<></>
 			)}
-			<OKRDrawer
-				open={open}
-				drawerClassName='okr-right-panel ok-cfr-panel'
-				transitionDuration={{ enter: 500, exit: 1000 }}
-				headerTitle={''}
-				drawerHead={false}
-				// loader={loader}
-				children={
-					<Cfr isCfrUpdated={isCfrUpdated} setIsCfrUpdated={setIsCfrUpdated} selectTab={currentTab} {...props} />
-				}
-				moreButton={false}
-				handleDrawerClose={(event: any) => handleDrawerClose(event)}
-				handleSaveClick={(event: any) => handleDrawerClose(event)}
-				handleCancelClick={(event: any) => handleDrawerClose(event)}
-				hideDefaultButton={true}
-			/>
 		</>
 	);
 };

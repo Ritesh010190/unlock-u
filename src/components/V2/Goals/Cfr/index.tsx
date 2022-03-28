@@ -3,7 +3,7 @@ import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 import { CfrTabPanel, CfrTabs } from './CfrTabs';
 import '../../../../styles/cfr.scss';
-import { Conversation } from './Conversation';
+import { Conversations } from './Conversations';
 import { Notes } from './Notes';
 import { Tasks } from './Tasks';
 import { useSnackbar } from 'notistack';
@@ -32,6 +32,7 @@ export const Cfr: React.FC<any> = (props) => {
 		} else if (type === 2) {
 			setNotesCount(kr.totalNotes);
 		}
+		props.resetCount();
 		return () => {
 			props.resetTasks();
 		};
@@ -89,7 +90,7 @@ export const Cfr: React.FC<any> = (props) => {
 				</Box>
 				<Box className='tabs-panel-content'>
 					<CfrTabPanel value={tabSelected} index={0}>
-						<Conversation {...props} />
+						<Conversations {...props} />
 					</CfrTabPanel>
 					<CfrTabPanel value={tabSelected} index={1}>
 						<Box className='tab-panel-inner'>Feedback</Box>

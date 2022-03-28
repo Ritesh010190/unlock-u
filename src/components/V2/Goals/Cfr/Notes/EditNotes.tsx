@@ -36,6 +36,7 @@ export const EditNotes: React.FC<any> = (props) => {
 				showHelpText={true}
 				setImageList={setEditedImageList}
 				imageList={editedImageList}
+				isEditMode={true}
 			/>
 		</>
 	);
