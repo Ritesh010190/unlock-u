@@ -25,6 +25,7 @@ export const AddText: React.FC<any> = (props) => {
 		setImageList,
 		imageList,
 		isEditMode,
+		maxLength,
 	} = props;
 	const { t } = useTranslation();
 	const [errorText, setErrorText] = useState<any>('');
@@ -57,6 +58,7 @@ export const AddText: React.FC<any> = (props) => {
 						onClick={(e) => {
 							setShowEditor(true);
 						}}
+						inputProps={{ maxLength: maxLength }}
 					/>
 				</>
 			)}

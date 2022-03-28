@@ -286,6 +286,10 @@
 			flex-direction: column;
 			border: 1.4px solid transparent;
 			@include border-radius(6px);
+			.task-text-field {
+				position: relative;
+				width: 100%;
+			}
 			.task-checkbox {
 				position: absolute;
 				left: 0;
@@ -295,19 +299,30 @@
 			}
 			.MuiInputBase-root {
 				padding: 0 1em 0 2em;
-				// height: 35px;
-				// line-height: 35px;
 				border: 1.4px solid transparent;
+				@include border-radius(6px);
 				@include transition;
 				&:before,
 				&:after {
 					display: none;
 				}
 				textarea {
+					@include transition;
 					height: auto;
 					padding: 0;
 					font-size: $textSize3;
 					line-height: 1.25;
+				}
+				&:hover {
+					border: 1.4px solid $color2Light1;
+				}
+
+				&.Mui-focused {
+					padding-top: 0.25em;
+					padding-bottom: 0.25em;
+					border: 1.4px solid $color2Light1;
+					box-shadow: 2px 2px 10px rgba(41, 41, 41, 0.12);
+					@include border-radius(6px 6px 0 6px);
 				}
 			}
 			.MuiCheckbox-root {
@@ -328,14 +343,13 @@
 				z-index: 1;
 				background: #fff;
 				border-radius: 0 0 4px 4px;
-				margin-top: 1px;
 				button {
-					padding: 0.2em;
+					padding: 0.1em;
 					min-width: auto;
 					border-radius: 0px 0px 4px 4px;
 					svg {
-						width: 14px;
-						height: 14px;
+						width: 12px;
+						height: 12px;
 						path {
 							fill: $color1;
 						}
@@ -343,8 +357,8 @@
 					&.task-edit-save {
 						background: $color1;
 						svg {
-							width: 16px;
-							height: 16px;
+							width: 14px;
+							height: 14px;
 							path {
 								fill: $backgroundColor1;
 							}
@@ -391,26 +405,13 @@
 			}
 			.timestamp {
 				margin: 0.125em 0 0 2em;
-			}
-			&:hover {
-				border: 1.4px solid $color2Light1;
-			}
-			&.task-is-active {
-				border: 1.4px solid $color2Light1;
-				box-shadow: 2px 2px 10px rgba(41, 41, 41, 0.12);
-			}
-		}
-		&.completed-task {
-			.task-box {
-				.MuiInputBase-root {
-					input {
-						color: $color3Light2;
-						text-decoration: line-through;
-					}
+				p {
+					color: $color3Light2;
 				}
 			}
 		}
 		.delete-btn {
+			margin-bottom: 1em;
 			color: $color1;
 			width: 2em;
 			height: 2em;
@@ -429,6 +430,16 @@
 		&:hover {
 			.delete-btn {
 				opacity: 1;
+			}
+		}
+		&.completed-task {
+			.task-box {
+				.MuiInputBase-root {
+					textarea {
+						color: $color3Light2;
+						text-decoration: line-through;
+					}
+				}
 			}
 		}
 	}
@@ -507,6 +518,7 @@
 			@include flex;
 			align-items: center;
 			p {
+				color: $color3Light2;
 				span {
 					margin-left: 3px;
 				}
@@ -591,6 +603,7 @@
 			}
 			.timestamp {
 				p {
+					color: $color3Light2;
 					&:nth-child(2) {
 						&::before {
 							width: 1px;
