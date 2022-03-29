@@ -1990,6 +1990,31 @@
 		background: url(../../../../images/grab-icon.svg) no-repeat center 0px;
 		left: 0px;
 	}
+	.task-lists {
+		li{
+			.task-box{
+				padding: 0;
+				.MuiInputBase-root {
+					input {
+						@include transition;
+						height: auto;
+						font-size: $textSize3;
+						line-height: 1.25;
+					}
+				}
+			}
+			&.completed-task {
+				.task-box {
+					.MuiInputBase-root {
+						input {
+							color: $color3Light2;
+							text-decoration: line-through;
+						}
+					}
+				}
+			}
+		}
+	}
 }
 
 .text-editor {
