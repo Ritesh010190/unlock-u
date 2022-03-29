@@ -244,7 +244,7 @@ export default class SfEditor extends React.Component {
 								this.props.handleEditorChange(data.event.target.innerHTML);
 							}}
 							change={(data) => {
-								this.props.handleEditorChange(data.value)
+								this.props.handleEditorChange(data.value);
 							}}
 							saveInterval={500}
 							onImageUploadSuccess={this.onImageUploadSuccess.bind(this)}
