@@ -172,6 +172,7 @@ export const Tasks: React.FC<any> = (props) => {
 			const keys = Object.keys(responseAPI);
 			const messages = keys.map((item) => responseAPI[item]);
 			showApiMsgs(`${messages} `, 'error');
+			setLoader(false);
 		}
 	};
 
@@ -225,9 +226,6 @@ export const Tasks: React.FC<any> = (props) => {
 						placeholderText={t('addTaskPlaceholdarText')}
 						setEditorText={setTaskText}
 						editorText={taskText}
-						showEditor={false}
-						setShowEditor={() => {}}
-						maxLength={150}
 					/>
 				)}
 				<Box className='count-head'>
