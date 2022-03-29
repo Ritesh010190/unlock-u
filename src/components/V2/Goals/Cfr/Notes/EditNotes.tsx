@@ -7,6 +7,7 @@ export const EditNotes: React.FC<any> = (props) => {
 	const [showEditEditor, setShowEditEditor] = useState(true);
 	const [editedNotesContent, setEditedNotesContent] = React.useState<string>('');
 	const [editedImageList, setEditedImageList] = useState<any[]>([]);
+	const [disableEditBtn, setDisableEditBtn] = useState<boolean>(false);
 	const { t } = useTranslation();
 
 	React.useEffect(() => {
@@ -37,6 +38,8 @@ export const EditNotes: React.FC<any> = (props) => {
 				setImageList={setEditedImageList}
 				imageList={editedImageList}
 				isEditMode={true}
+				disableBtn={disableEditBtn}
+				setDisableBtn={setDisableEditBtn}
 			/>
 		</>
 	);
