@@ -256,6 +256,7 @@ export const Tasks: React.FC<any> = (props) => {
 											onChange={(e) => handleCompleteTask(e, task)}
 										/>
 										{/* )} */}
+										{/* <Typography>{task.taskName}</Typography> */}
 										<TextField
 											disabled={!canEditOrModify() || task.isCompleted}
 											onChange={(e) => handleTaskChange(e, index)}
