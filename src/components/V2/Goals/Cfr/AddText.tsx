@@ -32,7 +32,9 @@ export const AddText: React.FC<any> = (props) => {
 	const { t } = useTranslation();
 	const [errorText, setErrorText] = useState<any>('');
 	useEffect(() => {
-		setShowEditor(false);
+		if (setShowEditor) {
+			setShowEditor(false);
+		}
 	}, [tabSelected]);
 
 	useEffect(() => {
