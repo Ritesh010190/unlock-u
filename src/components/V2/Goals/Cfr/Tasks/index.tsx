@@ -134,7 +134,11 @@ export const Tasks: React.FC<any> = (props) => {
 			});
 			setAllTasks(updateTask);
 		} else {
-			showApiMsgs(t('someErrorOccurred'), 'error');
+			const responseAPI = updateTaskResponse.data.messageList;
+			const keys = Object.keys(responseAPI);
+			const messages = keys.map((item) => responseAPI[item]);
+			showApiMsgs(`${messages} `, 'error');
+			setLoader(false);
 		}
 	};
 
