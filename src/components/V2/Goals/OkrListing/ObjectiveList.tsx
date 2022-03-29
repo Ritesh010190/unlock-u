@@ -41,6 +41,7 @@ import DatePicker from '../../../Common/DatePicker';
 import { useSnackbar } from 'notistack';
 import { checkPermission } from '../../../../config/rolePermission';
 import { createOkrs } from '../../../Admin/AdminConstant';
+import { Cfr } from '../Cfr';
 
 export const ObjectiveList: React.FC<any> = (props) => {
 	const {
@@ -98,6 +99,32 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	const loginUserAvatar = getUserDetails();
 	const [finalSubmitted, setFinalSubmitted] = useState<boolean>(false);
 	const [openCFR, setOpenCFR] = useState<boolean>(false);
+	const [currentTab, setCurrentTab] = useState<string>('');
+	const [isCfrUpdated, setIsCfrUpdated] = useState<boolean>(false);
+	const [modalCfrData, setModalCfrData] = useState<any>({ type: 1, okr: {}, kr: {} });
+
+	const handleCfrOpen = (event: any, type: number, kr: any, okr: any, tabToOpen?: string) => {
+		setOpenCFR(true);
+		if (tabToOpen) {
+			setCurrentTab(tabToOpen);
+		}
+		setModalCfrData({
+			type: type,
+			okr: okr,
+			kr: kr,
+		});
+	};
+	const handleCfrDrawerClose = (event: any) => {
+		event.preventDefault();
+		setOpenCFR(false);
+	};
+
+	useEffect(() => {
+		if (!openCFR && isCfrUpdated) {
+			props.fetchOkr();
+			setIsCfrUpdated(false);
+		}
+	}, [openCFR]);
 
 	useEffect(() => {
 		if (props.teamsOkrProgressStatus === 'success') {
@@ -761,6 +788,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												okr={okr}
 												openCFR={openCFR}
 												setOpenCFR={setOpenCFR}
+												handleCfrOpen={handleCfrOpen}
 												type={1}
 												settingBtnclassName={
 													!checkMandatoryFieldforObjective(okr) && finalSubmitted
@@ -796,6 +824,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													{...props}
 													openCFR={openCFR}
 													setOpenCFR={setOpenCFR}
+													handleCfrOpen={handleCfrOpen}
 												/>
 											)
 										)}
@@ -816,12 +845,19 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												{...props}
 												openCFR={openCFR}
 												setOpenCFR={setOpenCFR}
+												handleCfrOpen={handleCfrOpen}
 											/>
 										)}
 									</Box>
 								</Box>
 								<Box className='okr-col1-right' onClick={(e) => handleUserClickOnCard(e)}>
-									<Conversation selectTab={'conversation'} type={1} okr={okr} {...props} />
+									<Conversation
+										selectTab={'conversation'}
+										handleCfrOpen={handleCfrOpen}
+										type={1}
+										okr={okr}
+										{...props}
+									/>
 								</Box>
 							</ListItem>
 							<ListItem className='okr-col2' onClick={handleUserClickOnCard}>
@@ -1105,6 +1141,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																<OkrFieldActions
 																	openCFR={openCFR}
 																	setOpenCFR={setOpenCFR}
+																	handleCfrOpen={handleCfrOpen}
 																	handleListAction={handleListAction}
 																	showGoalAndKrAttribute={showGoalAndKrAttribute}
 																	showEditLoader={showEditLoader}
@@ -1126,6 +1163,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																peopleViewActions={true}
 																openCFR={openCFR}
 																setOpenCFR={setOpenCFR}
+																handleCfrOpen={handleCfrOpen}
 																handleListAction={handleListAction}
 																showGoalAndKrAttribute={showGoalAndKrAttribute}
 																showEditLoader={showEditLoader}
@@ -1143,7 +1181,13 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													</Box>
 												</Box>
 												<Box className='okr-col1-right' onClick={(e) => handleUserClickOnCard(e)}>
-													<Conversation selectTab={'conversation'} kr={kr} type={2} {...props} />
+													<Conversation
+														selectTab={'conversation'}
+														handleCfrOpen={handleCfrOpen}
+														kr={kr}
+														type={2}
+														{...props}
+													/>
 												</Box>
 											</ListItem>
 											<ListItem className='okr-col2'>
@@ -1621,6 +1665,32 @@ export const ObjectiveList: React.FC<any> = (props) => {
 					isCancel={modalPropsOKR.module === 'validateForm' ? true : false}
 				/>
 			)}
+			{
+				<OKRDrawer
+					open={openCFR}
+					drawerClassName='okr-right-panel ok-cfr-panel'
+					transitionDuration={{ enter: 500, exit: 1000 }}
+					headerTitle={''}
+					drawerHead={false}
+					// loader={loader}
+					children={
+						<Cfr
+							isCfrUpdated={isCfrUpdated}
+							setIsCfrUpdated={setIsCfrUpdated}
+							selectTab={currentTab}
+							{...props}
+							kr={modalCfrData.kr}
+							okr={modalCfrData.okr}
+							type={modalCfrData.type}
+						/>
+					}
+					moreButton={false}
+					handleDrawerClose={(event: any) => handleCfrDrawerClose(event)}
+					handleSaveClick={(event: any) => handleCfrDrawerClose(event)}
+					handleCancelClick={(event: any) => handleCfrDrawerClose(event)}
+					hideDefaultButton={true}
+				/>
+			}
 		</Fragment>
 	);
 };

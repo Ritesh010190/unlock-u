@@ -12,13 +12,9 @@ import { Cfr } from './Cfr';
 import './style.scss';
 
 export const Conversation: React.FC<any> = (props) => {
-	const [open, setOpen] = useState<boolean>(false);
+	const { handleCfrOpen, kr, okr, type } = props;
 	const handleOpen = (event: any) => {
-		setOpen(true);
-	};
-	const handleDrawerClose = (event: any) => {
-		event.preventDefault();
-		setOpen(false);
+		handleCfrOpen(event, type, kr, okr, '');
 	};
 
 	return (
@@ -32,20 +28,6 @@ export const Conversation: React.FC<any> = (props) => {
 					</Badge>
 				}
 				title={'Conversations'}
-			/>
-			<OKRDrawer
-				open={open}
-				drawerClassName='okr-right-panel ok-cfr-panel'
-				transitionDuration={{ enter: 500, exit: 1000 }}
-				headerTitle={''}
-				drawerHead={false}
-				// loader={loader}
-				children={<Cfr {...props} />}
-				moreButton={false}
-				handleDrawerClose={(event: any) => handleDrawerClose(event)}
-				handleSaveClick={(event: any) => handleDrawerClose(event)}
-				handleCancelClick={(event: any) => handleDrawerClose(event)}
-				hideDefaultButton={true}
 			/>
 		</>
 	);

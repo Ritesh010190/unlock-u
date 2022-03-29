@@ -10,8 +10,9 @@ import { DeleteIcon, EditIcon } from '../../../../Admin/svg/CommonSvgIcon';
 import { PopperMenu } from '../../../../Admin/CommonComponent/PopperMenu';
 import { AddText } from '../AddText';
 
-export const Conversation: React.FC<any> = (props) => {
+export const Conversations: React.FC<any> = (props) => {
 	const { tabSelected, okr, type, kr, placeholderText } = props;
+	const [showEditor, setShowEditor] = React.useState(false);
 	const [anchorEl, setAnchorEl] = React.useState(null);
 	const [open, setOpen] = React.useState<boolean>(false);
 	const { t } = useTranslation();
@@ -30,11 +31,13 @@ export const Conversation: React.FC<any> = (props) => {
 				<AddText
 					{...props}
 					tabSelected={tabSelected}
-					showEditor={true}
+					showEditor={showEditor}
+					setShowEditor={setShowEditor}
 					showAvatar={true}
 					placeholderText={t('conversationPlaceholdarText')}
 					setEditorText={() => {}}
 					editorText={''}
+					imageList={[]}
 				/>
 				<Box className='count-head'>
 					<Typography variant='body2'>0 {t('commentsLabel')}</Typography>
@@ -137,6 +140,8 @@ export const Conversation: React.FC<any> = (props) => {
 							<OKRButton className={`like-btn`} text={'7'} icon={<LikeFilledIcon />} />
 						</Box>
 					</ListItem>
+				</List>
+				<List className='load-more-ul comment-load-more' disablePadding>
 					<ListItem className='load-more'>
 						<OKRButton className={`load-more-btn`} text={t('loadMore')} />
 					</ListItem>

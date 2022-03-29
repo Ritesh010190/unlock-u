@@ -12,7 +12,10 @@ const fetchNotesFailed = (error) => ({
 	type: actionTypes.FETCH_GET_NOTES_FAILED,
 	error,
 });
-
+export const resetCount = (error) => ({
+	type: actionTypes.FETCH_GET_NOTES_PENDING,
+	error,
+});
 export const getNotes = (data) => {
 	return (dispatch) => {
 		dispatch(fetchNotesPending());

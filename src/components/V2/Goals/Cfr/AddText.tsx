@@ -22,21 +22,23 @@ export const AddText: React.FC<any> = (props) => {
 		editorText = '',
 		errorMessage,
 		showHelpText,
+		setImageList,
+		imageList,
+		isEditMode,
 		maxLength,
 	} = props;
 	const { t } = useTranslation();
-	const [isEditorVisible, setIsEditorVisible] = useState<any>(false);
 	const [errorText, setErrorText] = useState<any>('');
 	useEffect(() => {
-		setIsEditorVisible(false);
+		setShowEditor(false);
 	}, [tabSelected]);
 
 	useEffect(() => {
 		setErrorText('');
 	}, [showEditor]);
 	return (
-		<Box className={`add-cfr-text ${isEditorVisible && showEditor ? 'editor-visible' : ''}`}>
-			{(!isEditorVisible || !showEditor) && (
+		<Box className={`add-cfr-text ${showEditor ? 'editor-visible' : ''}`}>
+			{!showEditor && (
 				<>
 					{showAvatar && <Avatar alt='User Avtar'>SG</Avatar>}
 					<TextField
@@ -54,15 +56,14 @@ export const AddText: React.FC<any> = (props) => {
 							),
 						}}
 						onClick={(e) => {
-							setIsEditorVisible(true);
-							setShowEditor && setShowEditor(true);
+							setShowEditor(true);
 						}}
 						inputProps={{ maxLength: maxLength }}
 					/>
 				</>
 			)}
 
-			{isEditorVisible && showEditor && (
+			{showEditor && (
 				<Box className='cfr-editior-pane'>
 					<Box className='cfr-control-section' id='rteImage'>
 						<SfEditor
@@ -75,6 +76,8 @@ export const AddText: React.FC<any> = (props) => {
 								setErrorText('');
 							}}
 							value={editorText}
+							setImageList={setImageList}
+							imageList={imageList}
 						/>
 					</Box>
 				</Box>
@@ -82,13 +85,13 @@ export const AddText: React.FC<any> = (props) => {
 
 			<Box className='add-cfr-actions'>
 				<Box className='help-text'>
-					{showHelpText && isEditorVisible && showEditor && (
+					{showHelpText && showEditor && !isEditMode && (
 						<Typography className='notes-help-text'>{t('notesHelpText')}</Typography>
 					)}
 					{errorText !== '' ? <Typography className='error-text'>{errorText}</Typography> : <></>}
 				</Box>
 
-				{((isEditorVisible && showEditor && !editorText) || editorText.trim() !== '') && (
+				{((showEditor && !editorText) || editorText.trim() !== '') && (
 					<Box className='btn-wrap'>
 						<OKRButton
 							className='add-cfr-cancel'
@@ -97,7 +100,7 @@ export const AddText: React.FC<any> = (props) => {
 								e.preventDefault();
 								e.stopPropagation();
 								handleCancel();
-								setIsEditorVisible(false);
+								setShowEditor(false);
 								setErrorText('');
 							}}
 						/>
