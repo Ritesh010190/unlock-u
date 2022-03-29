@@ -93,6 +93,7 @@ import {
 } from '../../action/onboarding';
 
 import { fetchDirectsReportsMap, resetAlignment } from '../../action/alignment';
+import { getNotes, addNotes, deleteNotes, UpdateNotes, resetCount } from '../../action/cfr';
 
 const mapStateToProps = (state) => {
 	return {
@@ -147,6 +148,8 @@ const mapStateToProps = (state) => {
 		getPermissionResult: state.rolesReducer.getPermissionResult,
 		tasks: state.okrReducer.tasks,
 		taskStatus: state.okrReducer.taskStatus,
+		notesList: state.cfrReducer.notesList,
+		getNotesStatus: state.cfrReducer.getNotesStatus,
 	};
 };
 
@@ -235,6 +238,11 @@ const mapDispatchToProps = (dispatch) =>
 			getDashboardProgress,
 			getTasks,
 			resetTasks,
+			getNotes,
+			resetCount,
+			addNotes,
+			deleteNotes,
+			UpdateNotes,
 		},
 		dispatch
 	);

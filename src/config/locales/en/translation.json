@@ -1098,5 +1098,7 @@
 	"notesHelpText": "Your notes will be visible to everyone",
 	"checkInsLabel":"Check-ins",
 	"weeklyCheckInsHead":"Weekly Check-ins",
-	"daysRemaining":"{{totalDays}} Days Remaining"
+	"daysRemaining":"{{totalDays}} Days Remaining",
+	"noNotesPeopleOkrMessage":"No Notes has been recorded on the OKR",
+	"noNotesPeopleKrMessage":"No Notes has been recorded on the KR"
 }
