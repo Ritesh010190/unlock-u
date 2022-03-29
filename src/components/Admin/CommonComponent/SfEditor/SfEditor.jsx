@@ -23,8 +23,10 @@ import '../../../../../node_modules/@syncfusion/ej2-richtexteditor/styles/materi
 import '../../../../styles/editor.scss';
 import Tribute from 'tributejs';
 import { getRandomBackgroundColor, getUserName, getRandomColor } from '../../../../config/utils';
+import { getHeaders } from '../../../../config/auth';
+import { UPLOAD_NOTES_FILES } from '../../../../config/api-url';
 
-export default class SfEditor extends SampleBase {
+export default class SfEditor extends React.Component {
 	constructor(props) {
 		super(props);
 		this.selection = new NodeSelection();
@@ -35,6 +37,13 @@ export default class SfEditor extends SampleBase {
 		this.rteSectionRef = (element) => {
 			this.rteSectionEle = element;
 		};
+		this.insertImageSettings = {
+			saveUrl: UPLOAD_NOTES_FILES,
+		};
+		this.imagePath = '';
+	}
+	shouldComponentUpdate(newProps, newState) {
+		return this.props.value !== newProps.value;
 	}
 	onCreate() {
 		this.customBtn = document.getElementById('custom_tbar');
@@ -57,7 +66,9 @@ export default class SfEditor extends SampleBase {
 				lookup: 'name',
 				selectTemplate: function (item) {
 					return (
-						'<span class="tagged-name" contenteditable="false" id= "user-id-' +
+						'<span class="tagged-name" contenteditable="false" rel = "' +
+						item.original.key +
+						'" id= "user-id-' +
 						item.original.key +
 						'">@' +
 						item.original.value +
@@ -130,6 +141,15 @@ export default class SfEditor extends SampleBase {
 			this.rteObj.getToolbar().querySelector('#custom_tbar').parentElement.classList.add('e-overlay');
 		} else if (e.requestType === 'Preview') {
 			this.rteObj.getToolbar().querySelector('#custom_tbar').parentElement.classList.remove('e-overlay');
+		} else if (e.requestType === 'Images') {
+			if (this.imagePath !== '') {
+				this.props.imageList.push({
+					fileName: e.elements[0].getAttribute('src'),
+					filePath: this.imagePath,
+				});
+				e.elements[0].setAttribute('src', this.imagePath);
+				this.imagePath = '';
+			}
 		}
 	}
 	remoteSearch = async (text, cb) => {
@@ -176,6 +196,22 @@ export default class SfEditor extends SampleBase {
 			this.rteObj.formatter.enableUndo(this.rteObj);
 		}
 	}
+	onImageUploadSuccess = (args) => {
+		let response = JSON.parse(args.e.currentTarget.response);
+		if (response && response.status == 200) {
+			args.file.name = response.entity;
+			let filename = document.querySelectorAll('.e-file-name')[0];
+			filename.innerHTML = args.file.name.replace(document.querySelectorAll('.e-file-type')[0].innerHTML, '');
+			filename.title = args.file.name;
+			this.imagePath = args.file.name;
+		}
+	};
+	imageUploading = (args) => {
+		let headers = getHeaders();
+		Object.keys(headers).forEach((value) => {
+			args.currentRequest.setRequestHeader(value, headers[value]);
+		});
+	};
 	render() {
 		let headerText = [{ text: '&#128578;' }, { text: '&#128053;' }];
 		var smileyItems = smileys.map(function (smiley) {
@@ -198,6 +234,7 @@ export default class SfEditor extends SampleBase {
 							ref={(scope) => {
 								this.rteObj = scope;
 							}}
+							delayUpdate={true}
 							toolbarSettings={this.props.toolbarSettings ? this.props.toolbarSettings : toolbarDefaultSettings}
 							actionComplete={this.actionCompleteHandler.bind(this)}
 							created={this.onCreate.bind(this)}
@@ -206,6 +243,10 @@ export default class SfEditor extends SampleBase {
 							blur={(data) => {
 								this.props.handleEditorChange(data.event.target.innerHTML);
 							}}
+							onImageUploadSuccess={this.onImageUploadSuccess.bind(this)}
+							insertImageSettings={this.insertImageSettings}
+							imageUploadSuccess={this.onImageUploadSuccess.bind(this)}
+							imageUploading={this.imageUploading.bind(this)}
 							//toolbarClick={this.onToolbarClick.bind(this)}
 						>
 							<Inject services={[HtmlEditor, Toolbar, Link, Image, QuickToolbar]} />

@@ -1,7 +1,10 @@
 import * as actionTypes from '../action/actionTypes';
 
 const INITIAL_STATE = {
-	notesList: [],
+	notesList: {
+		entityList: [],
+		pagingInfo: {},
+	},
 	getNotesStatus: '',
 };
 
@@ -10,13 +13,19 @@ export default function cfrReducer(state = INITIAL_STATE, action) {
 		case actionTypes.FETCH_GET_NOTES_PENDING:
 			return {
 				...state,
-				notesList: [],
+				notesList: {
+					entityList: [],
+					pagingInfo: {},
+				},
 				getNotesStatus: 'pending',
 			};
 		case actionTypes.FETCH_GET_NOTES_SUCCESS:
 			return {
 				...state,
-				notesList: action.payload.entityList,
+				notesList: {
+					entityList: action.payload.entityList,
+					pagingInfo: action.payload.pagingInfo,
+				},
 				getNotesStatus: 'success',
 			};
 		case actionTypes.FETCH_GET_NOTES_FAILED:
