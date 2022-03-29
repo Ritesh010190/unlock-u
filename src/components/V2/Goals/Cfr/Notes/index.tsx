@@ -34,6 +34,7 @@ export const Notes: React.FC<any> = (props) => {
 	const [pageIndex, setPageIndex] = useState(1);
 	const [showLoadMore, setShowLoadMore] = useState(false);
 	const [listData, setListData] = useState<any[]>([]);
+	const [disableBtn, setDisableBtn] = useState<boolean>(false);
 
 	React.useEffect(() => {
 		getNotes();
@@ -170,6 +171,7 @@ export const Notes: React.FC<any> = (props) => {
 			});
 			getNotes();
 			hideAddEditor();
+			setDisableBtn(false);
 		} else {
 			enqueueSnackbar(response?.data?.messageList.message, {
 				variant: 'error',
@@ -242,6 +244,8 @@ export const Notes: React.FC<any> = (props) => {
 						}}
 						errorMessage={t('notesRequired')}
 						showHelpText={true}
+						disableBtn={disableBtn}
+						setDisableBtn={setDisableBtn}
 					/>
 				)}
 				<Box className='count-head'>
