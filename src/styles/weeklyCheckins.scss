@@ -5,12 +5,16 @@
 	.check-ins-head {
 		@include flex;
 		align-items: flex-end;
-		padding: 1.25em 0.625em;
+		padding: 0.8em 0.625em 1.25em;
 		h5 {
 			color: $color3;
 			opacity: 0.5;
 			margin-left: 0.625em;
 			line-height: $lineHeightH4;
+		}
+		.red {
+			color: $backgroundColor6;
+			opacity: 1;
 		}
 	}
 	/**checkin content css start here**/
@@ -31,7 +35,7 @@
 		}
 		.user-info {
 			@include flex;
-			padding: 15px 0;
+			padding: 38px 0;
 			.user-avatar {
 				width: 80px;
 				height: 80px;
