@@ -29,5 +29,19 @@
 			width: 66.6666%;
 			padding: 0 1.875em;
 		}
+		.user-info {
+			@include flex;
+			padding: 15px 0;
+			.user-avatar {
+				width: 80px;
+				height: 80px;
+				margin-right: 0.3125em;
+				@include border-radius(100%);
+				font-size: 2em;
+			}
+			p {
+				color: $color3;
+			}
+		}
 	}
 }
