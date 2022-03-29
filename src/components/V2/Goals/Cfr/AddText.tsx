@@ -26,11 +26,15 @@ export const AddText: React.FC<any> = (props) => {
 		imageList,
 		isEditMode,
 		maxLength,
+		disableBtn,
+		setDisableBtn,
 	} = props;
 	const { t } = useTranslation();
 	const [errorText, setErrorText] = useState<any>('');
 	useEffect(() => {
-		setShowEditor(false);
+		if (setShowEditor) {
+			setShowEditor(false);
+		}
 	}, [tabSelected]);
 
 	useEffect(() => {
@@ -107,6 +111,7 @@ export const AddText: React.FC<any> = (props) => {
 						<OKRButton
 							className={`add-cfr-save ${(!editorText || editorText.trim() === '') && 'btn-disabled'}`}
 							icon={<TickIcon />}
+							disabled={showEditor && disableBtn === true}
 							handleClick={(e: any) => {
 								if (
 									editorText.trim() === '' ||
@@ -116,6 +121,7 @@ export const AddText: React.FC<any> = (props) => {
 									setErrorText(errorMessage || t('fieldRequired'));
 								} else {
 									handleSave(e);
+									setDisableBtn && setDisableBtn(true);
 								}
 							}}
 						/>

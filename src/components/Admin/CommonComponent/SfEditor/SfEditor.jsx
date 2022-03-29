@@ -234,7 +234,7 @@ export default class SfEditor extends React.Component {
 							ref={(scope) => {
 								this.rteObj = scope;
 							}}
-							delayUpdate={true}
+							//delayUpdate={true}
 							toolbarSettings={this.props.toolbarSettings ? this.props.toolbarSettings : toolbarDefaultSettings}
 							actionComplete={this.actionCompleteHandler.bind(this)}
 							created={this.onCreate.bind(this)}
@@ -243,6 +243,10 @@ export default class SfEditor extends React.Component {
 							blur={(data) => {
 								this.props.handleEditorChange(data.event.target.innerHTML);
 							}}
+							change={(data) => {
+								this.props.handleEditorChange(data.value);
+							}}
+							saveInterval={500}
 							onImageUploadSuccess={this.onImageUploadSuccess.bind(this)}
 							insertImageSettings={this.insertImageSettings}
 							imageUploadSuccess={this.onImageUploadSuccess.bind(this)}
