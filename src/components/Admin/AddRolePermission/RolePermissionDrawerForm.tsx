@@ -110,7 +110,22 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 									{t('objectiveDescLabel')}
 								</Button>
 								<Collapse in={collape}>
-									<Box className='drawer-desc-field'></Box>
+									<Box className='drawer-desc-field'>
+										<SfEditor
+											isDisabled={
+												roleData.roleId > 0
+													? !checkPermission(getPermissionResult?.employeePermissions, editExistingRole)
+													: !checkPermission(getPermissionResult?.employeePermissions, addNewRole)
+												// !checkPermission(getPermissionResult?.employeePermissions, editExistingRole) ||
+												// (isEditRole && !roleData.isActive)
+											}
+											placeholder={t('objectiveDescPlaceholder')}
+											value={roleData.roleDescription}
+											handleEditorChange={(value: string) => {
+												handleDescription(value);
+											}}
+										/>
+									</Box>
 								</Collapse>
 							</Box>
 							<Box className='drawer-input-field'>
