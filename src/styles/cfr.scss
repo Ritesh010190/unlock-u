@@ -292,6 +292,13 @@
 			.task-text-field {
 				position: relative;
 				width: 100%;
+				p{
+					padding: 0 1.142em 0 2.285em;
+					@include transition;
+					font-size: $textSize3;
+					line-height: 1.25;
+					border: 1.4px solid transparent;
+				}
 			}
 			.task-checkbox {
 				position: absolute;
@@ -325,7 +332,7 @@
 					padding-bottom: 0.25em;
 					border: 1.4px solid $color2Light1;
 					box-shadow: 2px 2px 10px rgba(41, 41, 41, 0.12);
-					@include border-radius(6px 6px 0 6px);
+					@include border-radius(6px);
 				}
 			}
 			.MuiCheckbox-root {
