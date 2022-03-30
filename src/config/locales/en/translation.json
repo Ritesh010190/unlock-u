@@ -1100,5 +1100,8 @@
 	"weeklyCheckInsHead":"Weekly Check-ins",
 	"daysRemaining":"{{totalDays}} Days Remaining",
 	"noNotesPeopleOkrMessage":"No Notes has been recorded on the OKR",
-	"noNotesPeopleKrMessage":"No Notes has been recorded on the KR"
+	"noNotesPeopleKrMessage":"No Notes has been recorded on the KR",
+	"notYetCheckedInLabel":"Not yet Checked-in",
+	"checkedInLabel":"Checked-in",
+	"checkedInMissedLabel":"Checked-in missed"
 }
