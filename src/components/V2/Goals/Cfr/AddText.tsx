@@ -66,7 +66,6 @@ export const AddText: React.FC<any> = (props) => {
 					<TextField
 						id='cfr-add-field'
 						value={editorText}
-						autoFocus
 						fullWidth
 						placeholder={placeholderText}
 						onChange={(e) => setEditorText(e.target.value)}
