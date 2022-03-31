@@ -11,7 +11,6 @@ import { ReadMore } from '../ReadMore';
 import { AddText } from '../AddText';
 import { useSnackbar } from 'notistack';
 import { Enums } from '../../../../../config/enums';
-import { DialogComponent } from '../../../../Admin/CommonComponent/DialogComponent';
 import { getCurrentUserDetails, getTime } from '../../../../../config/utils';
 import { EditNotes } from './EditNotes';
 import AlertDialog from '../../../../Common/Dialog';
@@ -147,8 +146,8 @@ export const Notes: React.FC<any> = (props) => {
 		images.forEach((value: any) => {
 			if (payload.description.includes(value.filePath)) {
 				payload.assignedFiles.push({
-					storageFileName: value.filePath,
-					fileName: value.filePath.substring(value.filePath.lastIndexOf('/') + 1),
+					storageFileName: value.filePath.substring(value.filePath.lastIndexOf('/') + 1),
+					fileName: value.fileName,
 					filePath: value.filePath,
 				});
 			}

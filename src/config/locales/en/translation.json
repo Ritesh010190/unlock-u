@@ -1097,5 +1097,7 @@
 	"noTaskCreated": "No Tasks has been created yet",
 	"notesHelpText": "Your notes will be visible to everyone",
 	"noNotesPeopleOkrMessage":"No Notes has been recorded on the OKR",
-	"noNotesPeopleKrMessage":"No Notes has been recorded on the KR"
+	"noNotesPeopleKrMessage":"No Notes has been recorded on the KR",
+	"conversationsPlaceholdarText":"Whats on your mind? @mention people",
+	"conversationsRequired":"Please enter conversations description"
 }
