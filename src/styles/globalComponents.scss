@@ -471,6 +471,7 @@
 						align-items: center;
 						justify-content: space-between;
 						margin-bottom: 1em;
+						display:none;
 						.button-blue-text {
 							text-decoration: none;
 							margin-right: 0;
@@ -654,12 +655,14 @@
 						}
 					}
 					.obj-label-name {
+						margin-bottom: 1.875em;
 						.MuiInputBase-root {
 							min-height: 3.5em;
 							border-bottom: 1.4px solid $color2Light1;
 						}
 					}
 					.kr-label-name {
+						margin-bottom: 1.875em;
 						.MuiInputBase-root {
 							min-height: 3.5em;
 							border-bottom: 1.4px solid $color2Light1;
@@ -1440,6 +1443,7 @@
 	height: 15px;
 	display: inline-block;
 	margin-left: 5px;
+	display:none;
 	svg {
 		transform: rotate(-145deg);
 		path {
@@ -1453,6 +1457,12 @@
 		position: absolute;
 		right: 0px;
 		bottom: 9px;
+	}
+}
+.alignment-body-class{
+	.description-arrow,
+	.description-arrow-tooltip {
+		display: none;
 	}
 }
 
