@@ -303,7 +303,7 @@ export const Conversations: React.FC<any> = (props) => {
 							setEditedConversation({});
 						}}
 						errorMessage={t('conversationRequired')}
-						showHelpText={true}
+						showHelpText={false}
 						disableBtn={disableBtn}
 						setDisableBtn={setDisableBtn}
 						uploadCase={'CONVERSATION'}
