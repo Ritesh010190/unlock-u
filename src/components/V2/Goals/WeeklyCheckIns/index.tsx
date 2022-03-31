@@ -2,6 +2,8 @@ import { Avatar, Box, MenuItem, Select, Typography } from '@material-ui/core';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 import '../../../../styles/weeklyCheckins.scss';
+import GlobalSearch from '../../../Common/GlobalSearch';
+import { MembersList } from './MembersList';
 import { WeekRangeSelect } from './WeekRangeSelect';
 
 export const WeeklyCheckIns: React.FC<any> = (props) => {
@@ -27,7 +29,16 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 						</Box>
 					</Box>
 				</Box>
-				<Box className='col-one-third'>sds</Box>
+				<Box className='col-one-third'>
+					<GlobalSearch
+						{...props}
+						module={'weeklycheckin'}
+						fetchCycleUsers={true}
+						customClass={'check-in-search'}
+						placeHolderText={t('searchPeopleText')}
+					/>
+					<MembersList {...props} />
+				</Box>
 			</Box>
 		</Box>
 	);
