@@ -19,6 +19,7 @@ export const Cfr: React.FC<any> = (props) => {
 		taskCompleted: 0,
 	});
 	const [notesCount, setNotesCount] = React.useState<Number>(0);
+	const [conversationCount, setConversationCount] = React.useState<Number>(0);
 	const [deleteSelected, setDeleteSelected] = React.useState<any>({});
 	const { enqueueSnackbar } = useSnackbar();
 
@@ -90,7 +91,11 @@ export const Cfr: React.FC<any> = (props) => {
 				</Box>
 				<Box className='tabs-panel-content'>
 					<CfrTabPanel value={tabSelected} index={0}>
-						<Conversations {...props} />
+						<Conversations 	{...props}
+							setLoader={setLoader}
+							tabSelected={tabSelected}
+							conversationCount={conversationCount}
+							setConversationCount={setConversationCount} />
 					</CfrTabPanel>
 					<CfrTabPanel value={tabSelected} index={1}>
 						<Box className='tab-panel-inner'>Feedback</Box>

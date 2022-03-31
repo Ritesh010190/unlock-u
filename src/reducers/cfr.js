@@ -6,6 +6,11 @@ const INITIAL_STATE = {
 		pagingInfo: {},
 	},
 	getNotesStatus: '',
+	conversationList: {
+		entityList: [],
+		pagingInfo: {},
+	},
+	getConversationStatus: '',
 };
 
 export default function cfrReducer(state = INITIAL_STATE, action) {
@@ -33,6 +38,32 @@ export default function cfrReducer(state = INITIAL_STATE, action) {
 				...state,
 				notesList: action.error,
 				getNotesStatus: 'failed',
+			};
+
+
+		case actionTypes.FETCH_CONVERSATION_PENDING:
+			return {
+				...state,
+				conversationList: {
+					entityList: [],
+					pagingInfo: {},
+				},
+				getConversationStatus: 'pending',
+			};
+		case actionTypes.FETCH_CONVERSATION_SUCCESS:
+			return {
+				...state,
+				conversationList: {
+					entityList: action.payload.entityList,
+					pagingInfo: action.payload.pagingInfo,
+				},
+				getConversationStatus: 'success',
+			};
+		case actionTypes.FETCH_CONVERSATION_FAILED:
+			return {
+				...state,
+				conversationList: action.error,
+				getConversationStatus: 'failed',
 			};
 		default:
 			return state;
