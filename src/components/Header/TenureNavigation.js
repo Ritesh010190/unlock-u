@@ -74,6 +74,7 @@ export default function TenureNavigation(props) {
 	const [expanded, setExpanded] = useState(false);
 	const [stepper, setStepper] = useState([]);
 	const [currentCycleId, setCurrentCycleId] = useState(0);
+	const [dataLoaded, setDataLoaded] = useState(false);
 	const [modalProps, setModalProps] = useState({ open: false, message: '' });
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	if (!userDetail) {
@@ -98,7 +99,7 @@ export default function TenureNavigation(props) {
 	};
 
 	useEffect(() => {
-		if (userDetail) {
+		if (userDetail && !dataLoaded) {
 			if (!getLocalStorageItem('cycleDetail')) {
 				getCycleDetails(`organisationId=${userDetail.organisationId}`).then((resp) => {
 					if (resp.status === 200) {
@@ -130,6 +131,7 @@ export default function TenureNavigation(props) {
 						} catch (err) {}
 					}
 				});
+				setDataLoaded(true);
 			} else {
 				const cycleDetails = JSON.parse(getLocalStorageItem('cycleDetail'));
 				setOrganizationCycle(cycleDetails);

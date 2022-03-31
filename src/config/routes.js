@@ -237,7 +237,7 @@ export default function AppRoutes(props) {
 				Boolean(userDetail) &&
 				parseInt(userDetail.employeeId) === parseInt(empId)
 			) {
-				if (getLocalStorageItem('cycleId') !== cycleId || getLocalStorageItem('year') !== year) {
+				if ((cycleId && year) && (getLocalStorageItem('cycleId') !== cycleId || getLocalStorageItem('year') !== year)) {
 					//in case other cycleId or year
 					//check if cycle id or year is different than current
 					let cycleDetail = JSON.parse(getLocalStorageItem('cycleDetail'));
@@ -261,8 +261,8 @@ export default function AppRoutes(props) {
 						cycleChangedStatus: false,
 					};
 					store.dispatch(changeCycleId(cycleObj));
+					setLocalStorageItem('otherCycleObjective', JSON.stringify({ cycleId: cycleId, year: year }));
 				}
-				setLocalStorageItem('otherCycleObjective', JSON.stringify({ cycleId: cycleId, year: year }));
 				setRedirectDetails(redirectUrl, empId);
 			} else if (Boolean(redirectUrl) && !Boolean(userDetail)) {
 				setRedirectDetails(redirectUrl, empId);

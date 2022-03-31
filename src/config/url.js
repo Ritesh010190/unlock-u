@@ -51,3 +51,6 @@ export const OkrTask = `${BaseUrl}/task`;
 
 /** Notes */
 export const okrNote = `${BaseUrl}/note`;
+
+/** Conversation */
+export const okrConversation = `${BaseUrl}/conversation`;

@@ -944,6 +944,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							</ListItem>
 							<ListItem className='okr-col4'>
 								<OkrProgressBar
+									{...props}
 									parentOkr={[]}
 									okr={okr}
 									type={'okr'}
@@ -954,6 +955,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									currentUser={currentUser}
 									okrMasterData={okrMasterData}
 									isScoreLocked={listOkrResult.isScoreLocked}
+									enqueueSnackbar={enqueueSnackbar}
 								/>
 								<Box onClick={handleUserClickOnCard}>
 									{(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
@@ -1321,6 +1323,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														<DeltaKrPopper {...props} recentContribution={kr.recentContributorData} kr={kr} />
 													)}
 												<OkrProgressBar
+													{...props}
 													parentOkr={okr}
 													okr={kr}
 													type={'kr'}
@@ -1332,6 +1335,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													teamsOkr={props.teamsOkr}
 													showArchiveList={showArchiveList}
 													isScoreLocked={listOkrResult.isScoreLocked}
+													enqueueSnackbar={enqueueSnackbar}
 												/>
 												{!isLocked &&
 													(kr.krStatusId === Enums.KR_STATUS_PENDING ? (
@@ -1518,6 +1522,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														</ListItem>
 														<ListItem className='okr-col4 newKrList'>
 															<OkrProgressBar
+																{...props}
 																parentOkr={okr}
 																okr={okr}
 																type={'kr'}
@@ -1530,6 +1535,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																showArchiveList={showArchiveList}
 																newKr={true}
 																isScoreLocked={listOkrResult.isScoreLocked}
+																enqueueSnackbar={enqueueSnackbar}
 															/>
 														</ListItem>
 													</Fragment>

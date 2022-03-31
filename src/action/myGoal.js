@@ -51,6 +51,7 @@ import {
 	updateTaskAPI,
 	postTaskAPI,
 	taskCompletedAPI,
+	postProgressConversationAPI,
 } from '../services/OkrService';
 import { showLoader } from './common';
 
@@ -814,3 +815,9 @@ export const resetTasks = () => {
 		type: actionTypes.RESET_TASK,
 	};
 };
+
+export const postProgressConversation = (data) => {
+	return () => {
+		return postProgressConversationAPI(data);
+	};
+}

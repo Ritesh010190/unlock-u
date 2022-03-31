@@ -34,6 +34,8 @@ import { getLocalStorageItem } from '../../services/StorageService';
 import { AddIconSvg } from '../../config/svg/CommonSvg';
 import { OKRButton } from '../Common/OKRButton';
 import { CancelIcon, TickIcon } from '../../config/svg/Action';
+import SfEditor from '../Admin/CommonComponent/SfEditor/SfEditor';
+import { toolbarProgressSettings, toolbarTaggingSettings } from '../Admin/CommonComponent/SfEditor/SfEditorEnum';
 
 export const OkrProgressBar: React.FC<any> = (props) => {
 	const {
@@ -49,6 +51,9 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		tabValue,
 		showArchiveList,
 		isScoreLocked = false,
+		enqueueSnackbar,
+		progressUpdated,
+		setProgressUpdated,
 	} = props;
 	okr.krId = okr.krId ? okr.krId : okr.objectiveId;
 	let scoreValue = okr.objectiveType === 1 ? okr.krScore : okr.score;
@@ -72,14 +77,21 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 	});
 	const [scaleValue, setScaleValue] = useState<any>(1);
 	const [showNotes, setShowNotes] = useState<boolean>(false);
+	const [coversationLoader, showCoversationLoader] = useState<boolean>(false);
 
 	useEffect(() => {
 		// if (showEditLoader.id === 0 && type === 'krAlignmentMap') {
 		setTimeout(() => {
-			handleClose('');
+			// handleClose('');
 			// setShowNotes(true);
 		}, 1000);
 		// }
+	}, [showEditLoader]);
+
+	useEffect(() => {
+		if (showEditLoader.id > 0) {
+			setShowNotes(true);
+		}
 	}, [showEditLoader]);
 
 	useEffect(() => {
@@ -124,6 +136,19 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		// setProgressValue(0);
 		setAnchorEl(null);
 		setOpenProgressDetail(false);
+	};
+
+	const handleCloseProgressPopper = (event: any) => {
+		let currentId;
+		if (event) {
+			currentId = event.target?.lastChild?.className || null;
+			event.preventDefault();
+			event.stopPropagation();
+		}
+		if (currentId !== 'tribute-container') {
+			setAnchorEl(null);
+			setOpenProgressDetail(false);
+		}
 	};
 
 	const getCurrencyName = (metricId: any, currencyId: any) => {
@@ -196,6 +221,47 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		}, 1000),
 		[]
 	);
+
+	const [notesContent, setNotesContent] = React.useState<string>('');
+
+	const handleSaveNotes = async (e: any) => {
+		let data: any = {
+			"noteId": 0,
+			"description": notesContent,
+			"goalTypeId": type === 'kr' ? 2 : type === 'okr' ? 1 : 0,
+			"goalId": okr.goalKeyId,
+			"type": 2, // for progress
+			"goalSourceId": okr.source > 0 ? okr.source : okr.goalKeyId,
+			"employeeTags": [],
+		}
+
+		if (type === 'kr') {
+			const elem = document.createElement('span');
+			elem.innerHTML = notesContent;
+			let tagged = elem.getElementsByClassName('tagged-name');
+			for (let i = 0; i < tagged.length; i++) {
+				let employeeId: any = tagged[i].getAttribute('rel');
+				if (employeeId) {
+					data.employeeTags.push({
+						employeeId: parseInt(employeeId),
+					});
+				}
+			}
+			showCoversationLoader(true);
+			const response = await props.postProgressConversation(data);
+			if (Boolean(response) && response.data.status === 200) {
+				setAnchorEl(null);
+				setOpenProgressDetail(false);
+				setNotesContent('');
+				showCoversationLoader(false);
+			} else {
+				const responseAPI = response.data.messageList;
+				const keys = Object.keys(responseAPI);
+				const messages = keys.map((item) => responseAPI[item]);
+				enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 3000 });
+			}
+		}
+	}
 
 	const AntSwitch = withStyles((theme) => ({
 		root: {
@@ -578,22 +644,49 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 				) : (
 					<></>
 				)}
+
+				{coversationLoader && (
+					<Box className='progress-save-loader'>
+						<Box className='spinner'>
+							<Box className='bounce1'></Box>
+							<Box className='bounce2'></Box>
+							<Box className='bounce3'></Box>
+						</Box>
+					</Box>
+				)}
+
 				{showNotes && (
 					<Box className='progress-note-box'>
-						<TextField
-							aria-label='maximum height'
-							placeholder='Progress note and @mention people'
-							InputProps={{
-								startAdornment: (
-									<InputAdornment position='start'>
-										<AddIconSvg />
-									</InputAdornment>
-								),
+						<SfEditor
+							{...props}
+							key={okr.krId}
+							enableTagging={true}
+							toolbarSettings={toolbarProgressSettings}
+							placeholder={t('notesPlaceholdarText')}
+							handleEditorChange={(value: string) => {
+								setNotesContent(value);
 							}}
+							value={notesContent}
+							isDisabled={progressUpdated}
 						/>
 						<Box className='add-cfr-actions'>
-							<OKRButton className='add-cfr-cancel' icon={<CancelIcon />} />
-							<OKRButton className='add-cfr-save' icon={<TickIcon />} />
+							<OKRButton
+								className='add-cfr-cancel'
+								icon={<CancelIcon />}
+								handleClick={(e) => {
+									e.preventDefault();
+									e.stopPropagation();
+									setNotesContent('');
+								}}
+							/>
+							<OKRButton
+								className={`add-cfr-save ${(!notesContent || notesContent.trim() === '') && 'btn-disabled'}`}
+								icon={<TickIcon />}
+								disabled={Boolean(notesContent) && (notesContent.trim() === '' || notesContent.trim() === '<p></p>' || notesContent.trim() === '<p><br></p>')}
+								handleClick={(e: any) => {
+									handleSaveNotes(e);
+								}}
+							/>
 						</Box>
 					</Box>
 				)}
@@ -1260,7 +1353,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							>
 								{({ TransitionProps }) => (
 									<Grow {...TransitionProps}>
-										<ClickAwayListener onClickAway={handleClose}>
+										<ClickAwayListener onClickAway={handleCloseProgressPopper}>
 											{isScoreLocked ? getNonActionableProgressBar() : getActionableProgressBar()}
 										</ClickAwayListener>
 									</Grow>
