@@ -18,14 +18,14 @@ export const Conversation: React.FC<any> = (props) => {
 			<OKRButton
 				handleClick={(e) => handleOpen(e)}
 				className={`conversation-btn`}
-				disabled={isConversationDisabled(type,okr,kr)}
+				disabled={isConversationDisabled(type, okr, kr)}
 				icon={
 					<Badge variant='dot' className='dot-bubble' color='secondary' invisible={true}>
 						<ConversationIcon />
 					</Badge>
 				}
-				buttonType ={'disableButtonTooltip'}
-				title={isConversationDisabled(type,okr,kr)? t('conversationDisabled') : t('conversationLabel')}
+				buttonType={'disableButtonTooltip'}
+				title={isConversationDisabled(type, okr, kr) ? t('conversationDisabled') : t('conversationLabel')}
 			/>
 		</>
 	);

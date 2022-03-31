@@ -387,7 +387,7 @@ export const Conversations: React.FC<any> = (props) => {
 												</Box>
 												<OKRButton
 													className={`like-btn ${item.isLiked ? 'active' : ''}`}
-													text={item.totalLikeCount ? item.totalLikeCount : " 0"}
+													text={item.totalLikeCount ? item.totalLikeCount : ' 0'}
 													handleClick={(e: any) => {
 														likeConversationClicked(item);
 													}}

@@ -86,22 +86,22 @@ export const AddText: React.FC<any> = (props) => {
 
 			{showEditor && (
 				<Box className='cfr-editior-pane'>
-				{showAvatar && (
-					<>
-						{avatarUserDetails.imagePath ? (
-							<Avatar src={avatarUserDetails.imagePath} />
-						) : (
-							<Avatar
-								style={{
-									backgroundColor: getRandomBackgroundColor(avatarUserDetails.backGroundColorCode),
-									color: getRandomColor(avatarUserDetails.colorCode),
-								}}
-							>
-								{getUserName(avatarUserDetails)}
-							</Avatar>
-						)}
-					</>
-				)}
+					{showAvatar && (
+						<>
+							{avatarUserDetails.imagePath ? (
+								<Avatar src={avatarUserDetails.imagePath} />
+							) : (
+								<Avatar
+									style={{
+										backgroundColor: getRandomBackgroundColor(avatarUserDetails.backGroundColorCode),
+										color: getRandomColor(avatarUserDetails.colorCode),
+									}}
+								>
+									{getUserName(avatarUserDetails)}
+								</Avatar>
+							)}
+						</>
+					)}
 					<Box className='cfr-control-section' id='rteImage'>
 						<SfEditor
 							{...props}
