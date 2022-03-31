@@ -105,7 +105,19 @@ import {
 } from '../../action/personalFeedback';
 import { fetchNotification } from '../../action/notification';
 
-import { getNotes, addNotes, deleteNotes, UpdateNotes, resetCount,getConversation, addConversation, deleteConversation, UpdateConversation, resetConversationCount, likeConversation  } from '../../action/cfr';
+import {
+	getNotes,
+	addNotes,
+	deleteNotes,
+	UpdateNotes,
+	resetCount,
+	getConversation,
+	addConversation,
+	deleteConversation,
+	UpdateConversation,
+	resetConversationCount,
+	likeConversation,
+} from '../../action/cfr';
 import { fetchDirectsReportsMap, resetAlignment } from '../../action/alignment';
 
 const mapStateToProps = (state) => {
@@ -286,11 +298,11 @@ const mapDispatchToProps = (dispatch) =>
 			deleteNotes,
 			UpdateNotes,
 			getConversation,
-		    addConversation,
+			addConversation,
 			deleteConversation,
 			UpdateConversation,
 			resetConversationCount,
-			likeConversation
+			likeConversation,
 		},
 		dispatch
 	);

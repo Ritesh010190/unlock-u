@@ -37,18 +37,18 @@ export default class SfEditor extends React.Component {
 		this.rteSectionRef = (element) => {
 			this.rteSectionEle = element;
 		};
-		
+
 		this.insertImageSettings = {
 			saveUrl: UPLOAD_NOTES_FILES,
 		};
-		if(this.props.uploadCase === 'CONVERSATION') {
+		if (this.props.uploadCase === 'CONVERSATION') {
 			this.insertImageSettings = {
 				saveUrl: UPLOAD_CONVERSATION_FILES,
 			};
 		}
 		this.imagePath = {
 			path: '',
-			name: ''
+			name: '',
 		};
 	}
 	shouldComponentUpdate(newProps, newState) {
@@ -160,8 +160,8 @@ export default class SfEditor extends React.Component {
 				e.elements[0].setAttribute('src', this.imagePath.path);
 				this.imagePath = {
 					path: '',
-					name: ''
-				};;
+					name: '',
+				};
 			}
 		}
 	}
@@ -220,7 +220,6 @@ export default class SfEditor extends React.Component {
 			let filename = document.querySelectorAll('.e-file-name')[0];
 			filename.innerHTML = args.file.name.replace(document.querySelectorAll('.e-file-type')[0].innerHTML, '');
 			filename.title = args.file.name;
-			
 		}
 	};
 	imageUploading = (args) => {
@@ -264,7 +263,7 @@ export default class SfEditor extends React.Component {
 								this.props.handleEditorChange(data.value);
 							}}
 							quickToolbarSettings={{
-								image:[]
+								image: [],
 							}}
 							saveInterval={500}
 							onImageUploadSuccess={this.onImageUploadSuccess.bind(this)}

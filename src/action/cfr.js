@@ -1,5 +1,15 @@
 import * as actionTypes from './actionTypes';
-import { getNotesAPI, addNotesAPI, deleteNotesAPI, UpdateNotesAPI, addConversationAPI, deleteConversationAPI, getConversationAPI, UpdateConversationAPI, likeConversationAPI } from '../services/cfrService';
+import {
+	getNotesAPI,
+	addNotesAPI,
+	deleteNotesAPI,
+	UpdateNotesAPI,
+	addConversationAPI,
+	deleteConversationAPI,
+	getConversationAPI,
+	UpdateConversationAPI,
+	likeConversationAPI,
+} from '../services/cfrService';
 
 const fetchNotesPending = () => ({
 	type: actionTypes.FETCH_GET_NOTES_PENDING,
@@ -47,7 +57,6 @@ export const UpdateNotes = (data) => {
 		return UpdateNotesAPI(data);
 	};
 };
-
 
 const fetchConversationPending = () => ({
 	type: actionTypes.FETCH_CONVERSATION_PENDING,

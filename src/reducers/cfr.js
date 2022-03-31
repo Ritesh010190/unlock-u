@@ -40,7 +40,6 @@ export default function cfrReducer(state = INITIAL_STATE, action) {
 				getNotesStatus: 'failed',
 			};
 
-
 		case actionTypes.FETCH_CONVERSATION_PENDING:
 			return {
 				...state,

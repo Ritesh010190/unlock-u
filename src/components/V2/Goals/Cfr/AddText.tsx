@@ -48,18 +48,20 @@ export const AddText: React.FC<any> = (props) => {
 			{!showEditor && (
 				<>
 					{showAvatar && (
-						<>{avatarUserDetails.imagePath ? (
-							<Avatar src={avatarUserDetails.imagePath} />
-						) : (
-							<Avatar
-								style={{
-									backgroundColor: getRandomBackgroundColor(avatarUserDetails.backGroundColorCode),
-									color: getRandomColor(avatarUserDetails.colorCode),
-								}}
-							>
-								{getUserName(avatarUserDetails)}
-							</Avatar>
-						)}</>
+						<>
+							{avatarUserDetails.imagePath ? (
+								<Avatar src={avatarUserDetails.imagePath} />
+							) : (
+								<Avatar
+									style={{
+										backgroundColor: getRandomBackgroundColor(avatarUserDetails.backGroundColorCode),
+										color: getRandomColor(avatarUserDetails.colorCode),
+									}}
+								>
+									{getUserName(avatarUserDetails)}
+								</Avatar>
+							)}
+						</>
 					)}
 					<TextField
 						id='cfr-add-field'

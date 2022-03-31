@@ -91,11 +91,13 @@ export const Cfr: React.FC<any> = (props) => {
 				</Box>
 				<Box className='tabs-panel-content'>
 					<CfrTabPanel value={tabSelected} index={0}>
-						<Conversations 	{...props}
+						<Conversations
+							{...props}
 							setLoader={setLoader}
 							tabSelected={tabSelected}
 							conversationCount={conversationCount}
-							setConversationCount={setConversationCount} />
+							setConversationCount={setConversationCount}
+						/>
 					</CfrTabPanel>
 					<CfrTabPanel value={tabSelected} index={1}>
 						<Box className='tab-panel-inner'>Feedback</Box>

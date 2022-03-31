@@ -93,7 +93,19 @@ import {
 } from '../../action/onboarding';
 
 import { fetchDirectsReportsMap, resetAlignment } from '../../action/alignment';
-import { getNotes, addNotes, deleteNotes, UpdateNotes, resetCount, getConversation, addConversation, deleteConversation, UpdateConversation, resetConversationCount, likeConversation } from '../../action/cfr';
+import {
+	getNotes,
+	addNotes,
+	deleteNotes,
+	UpdateNotes,
+	resetCount,
+	getConversation,
+	addConversation,
+	deleteConversation,
+	UpdateConversation,
+	resetConversationCount,
+	likeConversation,
+} from '../../action/cfr';
 
 const mapStateToProps = (state) => {
 	return {
@@ -246,11 +258,11 @@ const mapDispatchToProps = (dispatch) =>
 			deleteNotes,
 			UpdateNotes,
 			getConversation,
-		    addConversation,
+			addConversation,
 			deleteConversation,
 			UpdateConversation,
 			resetConversationCount,
-			likeConversation
+			likeConversation,
 		},
 		dispatch
 	);
