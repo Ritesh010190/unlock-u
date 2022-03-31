@@ -1105,5 +1105,6 @@
 	"checkedInLabel":"Checked-in",
 	"checkedInMissedLabel":"Check-in missed",
 	"checkedInNoDataLabel":"No Data",
-	"searchPeopleText":"Search People"
+	"searchPeopleText":"Search People",
+	"watchingCheckins": "You are watching {{name}}’s check-ins"
 }

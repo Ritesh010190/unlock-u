@@ -1,6 +1,7 @@
-import { Avatar, Box, MenuItem, Select, Typography } from '@material-ui/core';
+import { Avatar, Box, Link, MenuItem, Select, Typography } from '@material-ui/core';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
+import { BackArrow } from '../../../../config/svg/GlobalSvg';
 import '../../../../styles/weeklyCheckins.scss';
 import GlobalSearch from '../../../Common/GlobalSearch';
 import { MembersList } from './MembersList';
@@ -18,6 +19,14 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 			</Box>
 			<Box className='check-ins-content'>
 				<Box className='col-two-third'>
+					<Box className='back-to-main'>
+						<Typography variant='body2'>
+							<Link className='back-to-main-link'>
+								<BackArrow /> {t('back')}
+							</Link>
+							{t('watchingCheckins', { name: 'User Name' })}
+						</Typography>
+					</Box>
 					<Box className='user-info'>
 						<Avatar className='user-avatar' key={`user-avtar`} src={''}>
 							SG

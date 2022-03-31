@@ -171,6 +171,12 @@
 				&:last-child {
 					border-bottom: 0px;
 				}
+				&.selected {
+					background-color: $color1Light1;
+				}
+				&:hover {
+					background-color: $color10;
+				}
 			}
 		}
 	}
