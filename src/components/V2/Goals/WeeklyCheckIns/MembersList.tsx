@@ -2,6 +2,9 @@ import { Avatar, Box, List, ListItem, Tooltip, Typography } from '@material-ui/c
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 
+import NotesImg from '../../../../images/search-placeholder.svg';
+import { AnimatedIcon } from '../../../Common/AnimatedIcon';
+
 export const MembersList: React.FC<any> = (props) => {
 	const { t } = useTranslation();
 
@@ -78,6 +81,18 @@ export const MembersList: React.FC<any> = (props) => {
 					</Box>
 				</ListItem>
 			</List>
+
+			<Box className='no-record'>
+				<AnimatedIcon
+					className='no-record-img'
+					width={'193'}
+					type='image/svg+xml'
+					alt={'No Conversation Available'}
+					imagePath={NotesImg}
+				/>
+				<Typography variant='h2'>No Direct Reportees</Typography>
+				<Typography>However you can search for anyone and view their check-ins</Typography>
+			</Box>
 		</Box>
 	);
 };

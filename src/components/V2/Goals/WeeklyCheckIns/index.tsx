@@ -19,19 +19,19 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 			</Box>
 			<Box className='check-ins-content'>
 				<Box className='col-two-third'>
-					<Box className='back-to-main'>
-						<Typography variant='body2'>
-							<Link className='back-to-main-link'>
-								<BackArrow /> {t('back')}
-							</Link>
-							{t('watchingCheckins', { name: 'User Name' })}
-						</Typography>
-					</Box>
 					<Box className='user-info'>
 						<Avatar className='user-avatar' key={`user-avtar`} src={''}>
 							SG
 						</Avatar>
 						<Box className='user-info-details'>
+							<Box className='back-to-main'>
+								<Typography variant='body2'>
+									<Link className='back-to-main-link'>
+										<BackArrow /> {t('back')}
+									</Link>
+									{t('watchingCheckins', { name: 'User Name' })}
+								</Typography>
+							</Box>
 							<Typography variant='h4'>Natelie Smith</Typography>
 							<Typography variant='body2'>Direct Sales Manager</Typography>
 							<WeekRangeSelect {...props} />

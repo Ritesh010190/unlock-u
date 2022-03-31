@@ -35,13 +35,40 @@
 		}
 		.user-info {
 			@include flex;
-			padding: 38px 0;
+			padding: 40px 0;
 			.user-avatar {
 				width: 80px;
 				height: 80px;
 				margin-right: 0.3125em;
 				@include border-radius(100%);
 				font-size: 2em;
+			}
+			.user-info-details {
+				position: relative;
+				flex: 1 1;
+			}
+		}
+		.back-to-main {
+			padding-bottom: 0.625em;
+			position: absolute;
+			left: 0;
+			top: -24px;
+			a {
+				color: $color1;
+				font-style: normal;
+				margin-right: 0.625em;
+				svg {
+					display: inline-block;
+					vertical-align: middle;
+					margin-top: -2px;
+				}
+			}
+			p {
+				font-size: $textSize2;
+				line-height: $lineHeightSmall;
+				color: $color9Light1;
+				font-style: italic;
+				font-weight: $fontWeightMed;
 			}
 		}
 	}
@@ -313,6 +340,12 @@
 					}
 				}
 			}
+		}
+	}
+	.no-record {
+		text-align: center;
+		object {
+			margin-bottom: 15px;
 		}
 	}
 }
