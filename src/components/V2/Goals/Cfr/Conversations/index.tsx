@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { NoRecord } from '../NoRecord';
-import NotesImg from '../../../../../images/no-found-notes.svg';
-import { Avatar, Box, List, ListItem, ListItemAvatar, ListItemText, Typography } from '@material-ui/core';
+import ConversationImg from '../../../../../images/no-found-conversation.svg';
+import { Avatar, Box, Chip, List, ListItem, ListItemAvatar, ListItemText, Typography } from '@material-ui/core';
 import { OKRButton } from '../../../../Common/OKRButton';
-import { KebabIcon, LikeIcon } from '../../../../../config/svg/CommonSvg';
+import { KebabIcon, LikeFilledIcon, LikeIcon } from '../../../../../config/svg/CommonSvg';
 import { PopperMenu } from '../../../../Admin/CommonComponent/PopperMenu';
 import { DeleteIcon, EditIcon } from '../../../../Admin/svg/CommonSvgIcon';
 import { ReadMore } from '../ReadMore';
@@ -311,7 +311,7 @@ export const Conversations: React.FC<any> = (props) => {
 				)}
 				<Box className='count-head'>
 					<Typography variant='body2'>
-						{conversationCount} {t('conversationLabel')}
+						{conversationCount} {t('commentsLabel')}
 					</Typography>
 				</Box>
 			</Box>
@@ -322,7 +322,6 @@ export const Conversations: React.FC<any> = (props) => {
 					</Box>
 				) : (
 					<>
-						{' '}
 						{listData && listData.length > 0 ? (
 							<>
 								<List className='cfr-list comment-list' disablePadding>
@@ -353,48 +352,43 @@ export const Conversations: React.FC<any> = (props) => {
 																<></>
 															)}
 														</Box>
-														{editedConversation.conversationId &&
-														item.conversationId === editedConversation.conversationId &&
-														conversationAction !== 'delete' ? (
-															<EditConversations
-																{...props}
-																createConversation={createConversation}
-																description={item.description}
-																editedConversation={editedConversation}
-																setEditedConversation={setEditedConversation}
-															/>
-														) : (
-															<>
-																<Box className='cfr-list-content'>
-																	<Box className='collapse-content'>
-																		<ReadMore text={item.description} isHtmlContent={true} />
-																	</Box>
-
-																	<OKRButton
-																		className={`like-btn ${item.isLiked ? 'active' : ''}`}
-																		text={item.totalLikeCount}
-																		handleClick={(e: any) => {
-																			likeConversationClicked(item);
-																		}}
-																		icon={<LikeIcon />}
-																	/>
-																</Box>
-
-																{canEditOrModify() && loggedInUserDetail.employeeId === item.createdBy && (
-																	<OKRButton
-																		className={`menu-btn ${
-																			open && clickedData.conversationId === item.conversationId ? 'active' : ''
-																		}`}
-																		handleClick={(e: any) => {
-																			handleClick(e, item);
-																		}}
-																		icon={<KebabIcon />}
-																	/>
-																)}
-															</>
-														)}
+														<Box className='collapse-content'>
+															{editedConversation.conversationId &&
+															item.conversationId === editedConversation.conversationId &&
+															conversationAction !== 'delete' ? (
+																<EditConversations
+																	{...props}
+																	createConversation={createConversation}
+																	description={item.description}
+																	editedConversation={editedConversation}
+																	setEditedConversation={setEditedConversation}
+																/>
+															) : (
+																<ReadMore text={item.description} isHtmlContent={true} />
+															)}
+														</Box>
+														<Chip className={'progress-notes'} label={t('progressNoteLabel')} />
 													</Box>
+													{canEditOrModify() && loggedInUserDetail.employeeId === item.createdBy && (
+														<OKRButton
+															className={`menu-btn ${
+																open && clickedData.conversationId === item.conversationId ? 'active' : ''
+															}`}
+															handleClick={(e: any) => {
+																handleClick(e, item);
+															}}
+															icon={<KebabIcon />}
+														/>
+													)}
 												</Box>
+												<OKRButton
+													className={`like-btn ${item.isLiked ? 'active' : ''}`}
+													text={item.totalLikeCount}
+													handleClick={(e: any) => {
+														likeConversationClicked(item);
+													}}
+													icon={item.isLiked ? <LikeFilledIcon /> : <LikeIcon />}
+												/>
 											</Box>
 										</ListItem>
 									))}
@@ -417,15 +411,8 @@ export const Conversations: React.FC<any> = (props) => {
 							<NoRecord
 								{...props}
 								noRecordHead={t('noConversationHead')}
-								noRecordMsg={
-									!canEditOrModify()
-										? type === 1
-											? t('noConversationPeopleOkrMessage')
-											: t('noConversationPeopleKrMessage')
-										: t('noConversationMessage')
-								}
-								noRecordImg={NotesImg}
-								noImgWidth={148}
+								noRecordMsg={t('noConversationMsg')}
+								noRecordImg={ConversationImg}
 							/>
 						)}
 					</>
@@ -447,7 +434,7 @@ export const Conversations: React.FC<any> = (props) => {
 									<EditIcon />
 								</ListItemAvatar>
 
-								<ListItemText primary={t('editConversation')} />
+								<ListItemText primary={t('editCommentLabel')} />
 							</ListItem>
 							<ListItem
 								onClick={() => {
