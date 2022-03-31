@@ -22,6 +22,7 @@
 					width: 100%;
 					left: 0;
 					top: 0;
+					z-index: 9;
 				}
 			}
 		}
@@ -175,8 +176,8 @@
 		font-weight: normal !important;
 		margin-bottom: 0.42em;
 	}
-	p{
-		font-weight: 500!important;
+	p {
+		font-weight: 500 !important;
 	}
 }
 /**okr drawer inner tabs css start here**/
@@ -292,7 +293,7 @@
 			.task-text-field {
 				position: relative;
 				width: 100%;
-				p{
+				p {
 					padding: 0 1.142em 0 2.285em;
 					@include transition;
 					font-size: $textSize3;
@@ -641,6 +642,7 @@
 				background: $backgroundColor1;
 				height: auto;
 				min-height: 26px;
+				min-width: 54px;
 				@include border-radius(100px);
 				padding: 0px 0.78em;
 				line-height: 26px;
