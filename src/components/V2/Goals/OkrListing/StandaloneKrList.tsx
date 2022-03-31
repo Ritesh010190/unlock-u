@@ -16,6 +16,7 @@ import {
 	getRandomBackgroundColor,
 	getRandomColor,
 	getUserDetails,
+	getUserName,
 } from '../../../../config/utils';
 import { OkrProgressBar } from '../../../OkrAction/OkrProgressBar';
 import { Enums } from '../../../../config/enums';
@@ -149,7 +150,12 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 													backgroundColor: getRandomBackgroundColor(okr?.backGroundColorCode),
 													color: getRandomColor(okr?.colorCode),
 												}}
-												label={okr.teamName}
+												//label={okr.teamName}
+												label={getUserName({
+													firstName: '',
+													lastName: '',
+													fullName: okr.teamName || '',
+												})}
 											/>
 										</Tooltip>
 										{okr.parentTeamDetail && okr.parentTeamDetail.teamName && (
@@ -199,20 +205,20 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 								{currentUser && !okr.isContributor && !isLocked ? (
 									<Fragment>
 										<OKRButton
-											className='button-gray-border'
+											className='alignment-btn'
 											icon={<ContributorIcon />}
 											title={t('becomeAContributor')}
-											text={t('becomeAContributor')}
+											//text={t('becomeAContributor')}
 											handleClick={(event: any) => handleBecomeAContributorClick(event, null, okr)}
 										/>
 									</Fragment>
 								) : currentUser && okr.isContributor ? (
 									<Fragment>
 										<OKRButton
-											className='button-transparent-border'
+											className='alignment-btn'
 											icon={<AlignedAsContributor />}
 											title={t('alignedAsContributor')}
-											text={t('alignedAsContributor')}
+											//text={t('alignedAsContributor')}
 										/>
 									</Fragment>
 								) : (
