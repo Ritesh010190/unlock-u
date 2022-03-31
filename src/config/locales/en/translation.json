@@ -1099,5 +1099,7 @@
 	"noNotesPeopleOkrMessage":"No Notes has been recorded on the OKR",
 	"noNotesPeopleKrMessage":"No Notes has been recorded on the KR",
 	"conversationsPlaceholdarText":"Whats on your mind? @mention people",
-	"conversationsRequired":"Please enter conversations description"
+	"conversationsRequired":"Please enter conversations description",
+	"deleteConversationPrompt":"You are about to delete the Conversation. Are you sure?",
+	"conversationDisabled":"Conversation can be initiated only after OKR is submitted"
 }

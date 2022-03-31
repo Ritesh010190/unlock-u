@@ -23,7 +23,7 @@ import { EditConversations } from './EditConversations';
 import AlertDialog from '../../../../Common/Dialog';
 
 export const Conversations: React.FC<any> = (props) => {
-	const { tabSelected, okr, type, kr, conversationCount, setConversationCount, setLoader } = props;
+	const { tabSelected, okr, type, kr, conversationCount, setConversationCount, setLoader, setIsCfrUpdated } = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
 	const [showEditor, setShowEditor] = useState(false);
@@ -182,10 +182,13 @@ export const Conversations: React.FC<any> = (props) => {
 			response = await props.addConversation(payload);
 		}
 		if (response.data.status === Enums.STATUS_SUCCESS) {
-			setSavedId(response.data?.entity?.conversationId);
-			setTimeout(function () {
-				setSavedId(0);
-			}, 5000);
+			setIsCfrUpdated(true);
+			if (!editedConversation.conversationId) {
+				setSavedId(response.data?.entity?.conversationId);
+				setTimeout(function () {
+					setSavedId(0);
+				}, 5000);
+			}
 			setEditedConversation({});
 			enqueueSnackbar(response?.data?.messageList?.messageSuccess, {
 				variant: 'success',
@@ -269,6 +272,7 @@ export const Conversations: React.FC<any> = (props) => {
 		let data = `conversationId=${editedConversation.conversationId}`;
 		const deleteTaskResponse = await props.deleteConversation(data);
 		if (Boolean(deleteTaskResponse) && deleteTaskResponse.data.status === 200) {
+			setIsCfrUpdated(true);
 			enqueueSnackbar(t('conversationDeleted'), {
 				variant: 'success',
 				autoHideDuration: 5000,
@@ -302,7 +306,7 @@ export const Conversations: React.FC<any> = (props) => {
 							setConversationContent('');
 							setEditedConversation({});
 						}}
-						errorMessage={t('conversationRequired')}
+						errorMessage={t('conversationsRequired')}
 						showHelpText={false}
 						disableBtn={disableBtn}
 						setDisableBtn={setDisableBtn}
@@ -367,7 +371,7 @@ export const Conversations: React.FC<any> = (props) => {
 																<ReadMore text={item.description} isHtmlContent={true} />
 															)}
 														</Box>
-														<Chip className={'progress-notes'} label={t('progressNoteLabel')} />
+														{/* <Chip className={'progress-notes'} label={t('progressNoteLabel')} /> */}
 													</Box>
 													{canEditOrModify() && loggedInUserDetail.employeeId === item.createdBy && (
 														<OKRButton
@@ -383,7 +387,7 @@ export const Conversations: React.FC<any> = (props) => {
 												</Box>
 												<OKRButton
 													className={`like-btn ${item.isLiked ? 'active' : ''}`}
-													text={item.totalLikeCount}
+													text={item.totalLikeCount ? item.totalLikeCount : " 0"}
 													handleClick={(e: any) => {
 														likeConversationClicked(item);
 													}}
@@ -453,7 +457,7 @@ export const Conversations: React.FC<any> = (props) => {
 			{openDeleteDialog && (
 				<AlertDialog
 					module='information'
-					message={t('deleteConversation')}
+					message={t('deleteConversationPrompt')}
 					handleCloseModal={handleDialogCancelClick}
 					modalOpen={openDeleteDialog}
 				/>

@@ -22,7 +22,7 @@ export const EditConversations: React.FC<any> = (props) => {
 				tabSelected={3}
 				showEditor={showEditEditor}
 				setShowEditor={setShowEditEditor}
-				showAvatar={true}
+				showAvatar={false}
 				placeholderText={t('conversationsPlaceholdarText')}
 				setEditorText={setEditedConversationsContent}
 				editorText={editedConversationsContent}

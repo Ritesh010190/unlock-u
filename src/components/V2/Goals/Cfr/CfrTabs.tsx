@@ -4,6 +4,7 @@ import { Badge, Box, Tab, Tabs } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { ConversationIcon, NotesIcon, TasksIcon } from '../../../../config/svg/CommonSvg';
 import { PersonalFeedbackIcon } from '../../../../config/svg/PersonalFeedbackSvg';
+import { isConversationDisabled } from '../../../../config/utils';
 
 export const CfrTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;
@@ -35,7 +36,7 @@ function a11yProps(index: number) {
 }
 
 export const CfrTabs: React.FC<any> = (props) => {
-	const { handleTabChange = {}, tabSelected = 0, taskCount, notesCount } = props;
+	const { handleTabChange = {}, tabSelected = 0, taskCount, notesCount,type,okr,kr } = props;
 	const { t } = useTranslation();
 	return (
 		<Tabs className='okr-drawer-tabs' value={tabSelected} onChange={handleTabChange} aria-label='Cfr Tabs'>
@@ -47,6 +48,8 @@ export const CfrTabs: React.FC<any> = (props) => {
 				}
 				label={t('conversationLabel')}
 				value={0}
+				disabled={isConversationDisabled(type,okr,kr)}
+				//title={isConversationDisabled(type,okr,kr) ? 'jkk' : undefined}
 				{...a11yProps(0)}
 			/>
 			{/* <Tab icon={<PersonalFeedbackIcon />} label={t('feedbackLabel')} value={1} {...a11yProps(1)} /> */}

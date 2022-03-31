@@ -1,18 +1,14 @@
-import { Box } from '@material-ui/core';
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { Badge } from '@material-ui/core';
-import { checkPermission } from '../../../config/rolePermission';
-import { ConversationIcon, EditIcon, NotesIcon, TasksIcon } from '../../../config/svg/CommonSvg';
-import { SettingsIcon } from '../../../config/svg/MyGoalSvg';
-import { removeLocalStorageItem } from '../../../services/StorageService';
-import { editOkrs } from '../../Admin/AdminConstant';
+import { ConversationIcon } from '../../../config/svg/CommonSvg';
 import { OKRButton } from '../../Common/OKRButton';
-import { OKRDrawer } from '../../Common/OKRDrawer';
-import { Cfr } from './Cfr';
 import './style.scss';
+import { isConversationDisabled } from '../../../config/utils';
+import { useTranslation } from 'react-i18next';
 
 export const Conversation: React.FC<any> = (props) => {
 	const { handleCfrOpen, kr, okr, type } = props;
+	const { t } = useTranslation();
 	const handleOpen = (event: any) => {
 		handleCfrOpen(event, type, kr, okr, '');
 	};
@@ -22,12 +18,14 @@ export const Conversation: React.FC<any> = (props) => {
 			<OKRButton
 				handleClick={(e) => handleOpen(e)}
 				className={`conversation-btn`}
+				disabled={isConversationDisabled(type,okr,kr)}
 				icon={
 					<Badge variant='dot' className='dot-bubble' color='secondary' invisible={true}>
 						<ConversationIcon />
 					</Badge>
 				}
-				title={'Conversations'}
+				buttonType ={'disableButtonTooltip'}
+				title={isConversationDisabled(type,okr,kr)? t('conversationDisabled') : t('conversationLabel')}
 			/>
 		</>
 	);

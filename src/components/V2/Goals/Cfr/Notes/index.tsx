@@ -16,7 +16,7 @@ import { EditNotes } from './EditNotes';
 import AlertDialog from '../../../../Common/Dialog';
 
 export const Notes: React.FC<any> = (props) => {
-	const { tabSelected, okr, type, kr, notesCount, setNotesCount, setLoader } = props;
+	const { tabSelected, okr, type, kr, notesCount, setNotesCount, setLoader, setIsCfrUpdated } = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
 	const [showEditor, setShowEditor] = useState(false);
@@ -159,11 +159,14 @@ export const Notes: React.FC<any> = (props) => {
 			response = await props.addNotes(payload);
 		}
 		if (response.data.status === Enums.STATUS_SUCCESS) {
-			setSavedId(response.data?.entity?.noteId);
-			setTimeout(function () {
-				setSavedId(0);
-			}, 5000);
-			setEditedNote({});
+			setIsCfrUpdated(true);
+			if (!editedNote.noteId) {
+				setSavedId(response.data?.entity?.noteId);
+				setTimeout(function () {
+					setSavedId(0);
+				}, 5000);
+				setEditedNote({});
+			}
 			enqueueSnackbar(response?.data?.messageList?.messageSuccess, {
 				variant: 'success',
 				autoHideDuration: 5000,
@@ -209,6 +212,7 @@ export const Notes: React.FC<any> = (props) => {
 		let data = `noteId=${editedNote.noteId}`;
 		const deleteTaskResponse = await props.deleteNotes(data);
 		if (Boolean(deleteTaskResponse) && deleteTaskResponse.data.status === 200) {
+			setIsCfrUpdated(true);
 			enqueueSnackbar(t('noteDeleted'), {
 				variant: 'success',
 				autoHideDuration: 5000,

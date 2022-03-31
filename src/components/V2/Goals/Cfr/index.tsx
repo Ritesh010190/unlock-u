@@ -87,6 +87,9 @@ export const Cfr: React.FC<any> = (props) => {
 						{...props}
 						handleTabChange={handleTabChange}
 						tabSelected={tabSelected}
+						type={type}
+						okr={okr}
+						kr={kr}
 					/>
 				</Box>
 				<Box className='tabs-panel-content'>
