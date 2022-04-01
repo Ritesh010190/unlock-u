@@ -326,7 +326,7 @@ export const Tasks: React.FC<any> = (props) => {
 					<NoRecord
 						{...props}
 						noRecordHead={t('noTaskHead')}
-						noRecordMsg={canEditOrModify() ? t('noTaskMessage') : t('noTaskCreated')}
+						noRecordMsg={canEditOrModify() ? t('noTaskMessage') : ''}
 						noRecordImg={NotesImg}
 						noImgWidth={148}
 					/>
