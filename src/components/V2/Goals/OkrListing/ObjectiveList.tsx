@@ -106,9 +106,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 
 	const handleCfrOpen = (event: any, type: number, kr: any, okr: any, tabToOpen?: string) => {
 		setOpenCFR(true);
-		if (tabToOpen) {
-			setCurrentTab(tabToOpen);
-		}
+		setCurrentTab(tabToOpen ? tabToOpen : '0');
 		setModalCfrData({
 			type: type,
 			okr: okr,

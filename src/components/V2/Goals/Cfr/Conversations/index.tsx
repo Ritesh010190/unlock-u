@@ -288,8 +288,7 @@ export const Conversations: React.FC<any> = (props) => {
 	return (
 		<>
 			<Box className='cfr-tab-inner-head'>
-				{canEditOrModify() && (
-					<AddText
+				{<AddText
 						{...props}
 						tabSelected={tabSelected}
 						showEditor={showEditor}
@@ -298,7 +297,7 @@ export const Conversations: React.FC<any> = (props) => {
 						imageList={imageList}
 						showAvatar={true}
 						avatarUserDetails={loggedInUserDetail}
-						placeholderText={t('conversationPlaceholdarText')}
+						placeholderText={canEditOrModify() ? t('conversationPlaceholdarText') : t('conversationPeoplePlaceholdarText')}
 						setEditorText={setConversationContent}
 						editorText={conversationContent}
 						handleSave={createConversation}
@@ -311,8 +310,7 @@ export const Conversations: React.FC<any> = (props) => {
 						disableBtn={disableBtn}
 						setDisableBtn={setDisableBtn}
 						uploadCase={'CONVERSATION'}
-					/>
-				)}
+					/>}
 				<Box className='count-head'>
 					<Typography variant='body2'>
 						{conversationCount} {t('commentsLabel')}
@@ -350,7 +348,7 @@ export const Conversations: React.FC<any> = (props) => {
 														<Typography className='author-name'>{item.fullName}</Typography>
 														<Box className='timestamp'>
 															<Typography variant='body2'>{getTime(item.createdOn)}</Typography>
-															{item.isEdited && canEditOrModify() ? (
+															{item.isEdited ? (
 																<Typography variant='body2'>{t('editedLabel')}</Typography>
 															) : (
 																<></>
@@ -362,6 +360,7 @@ export const Conversations: React.FC<any> = (props) => {
 															conversationAction !== 'delete' ? (
 																<EditConversations
 																	{...props}
+																	canEditOrModify={canEditOrModify}
 																	createConversation={createConversation}
 																	description={item.description}
 																	editedConversation={editedConversation}
@@ -373,7 +372,7 @@ export const Conversations: React.FC<any> = (props) => {
 														</Box>
 														{/* <Chip className={'progress-notes'} label={t('progressNoteLabel')} /> */}
 													</Box>
-													{canEditOrModify() && loggedInUserDetail.employeeId === item.createdBy && (
+													{loggedInUserDetail.employeeId === item.createdBy && (
 														<OKRButton
 															className={`menu-btn ${
 																open && clickedData.conversationId === item.conversationId ? 'active' : ''
