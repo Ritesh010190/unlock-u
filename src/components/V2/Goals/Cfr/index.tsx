@@ -93,7 +93,7 @@ export const Cfr: React.FC<any> = (props) => {
 					/>
 				</Box>
 				<Box className='tabs-panel-content'>
-					<CfrTabPanel value={tabSelected} index={0}>
+					<CfrTabPanel value={tabSelected} index={0} className='conversation-tab'>
 						<Conversations
 							{...props}
 							setLoader={setLoader}
