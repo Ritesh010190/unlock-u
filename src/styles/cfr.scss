@@ -44,7 +44,7 @@
 }
 .add-cfr-text {
 	@include flex;
-	align-items: center;
+	align-items: flex-start;
 	margin-bottom: 1.25em;
 	position: relative;
 	width: 100%;
@@ -97,6 +97,7 @@
 		height: 30px;
 		margin-right: 1.28em;
 		line-height: 30px;
+		margin-top: 6px;
 	}
 	.add-cfr-actions {
 		position: absolute;

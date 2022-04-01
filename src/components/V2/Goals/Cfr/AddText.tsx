@@ -85,7 +85,7 @@ export const AddText: React.FC<any> = (props) => {
 			)}
 
 			{showEditor && (
-				<Box className='cfr-editior-pane'>
+				<>
 					{showAvatar && (
 						<>
 							{avatarUserDetails.imagePath ? (
@@ -102,23 +102,25 @@ export const AddText: React.FC<any> = (props) => {
 							)}
 						</>
 					)}
-					<Box className='cfr-control-section' id='rteImage'>
-						<SfEditor
-							{...props}
-							enableTagging={true}
-							toolbarSettings={toolbarTaggingSettings}
-							placeholder={placeholderText}
-							handleEditorChange={(value: string) => {
-								setEditorText(value);
-								setErrorText('');
-							}}
-							value={editorText}
-							setImageList={setImageList}
-							imageList={imageList}
-							uploadCase={uploadCase}
-						/>
+					<Box className='cfr-editior-pane'>
+						<Box className='cfr-control-section' id='rteImage'>
+							<SfEditor
+								{...props}
+								enableTagging={true}
+								toolbarSettings={toolbarTaggingSettings}
+								placeholder={placeholderText}
+								handleEditorChange={(value: string) => {
+									setEditorText(value);
+									setErrorText('');
+								}}
+								value={editorText}
+								setImageList={setImageList}
+								imageList={imageList}
+								uploadCase={uploadCase}
+							/>
+						</Box>
 					</Box>
-				</Box>
+				</>
 			)}
 
 			<Box className='add-cfr-actions'>

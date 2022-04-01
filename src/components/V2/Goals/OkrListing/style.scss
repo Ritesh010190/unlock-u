@@ -191,6 +191,14 @@
 						&:hover {
 							background-color: transparent;
 						}
+						&.Mui-disabled {
+							cursor: default;
+							svg {
+								path {
+									fill: $color2Light1;
+								}
+							}
+						}
 					}
 				}
 			}
@@ -467,10 +475,10 @@
 								fill: $color1;
 							}
 						}
-						&:hover{
+						&:hover {
 							background: transparent;
 						}
-						.MuiTouchRipple-root{
+						.MuiTouchRipple-root {
 							display: none;
 						}
 					}
@@ -664,7 +672,7 @@
 					@include border-radius(12px);
 					border: 1.4px solid #fff;
 				}
-				.MuiChip-icon{
+				.MuiChip-icon {
 					margin-left: 10px;
 					margin-right: -8px;
 				}
@@ -2013,8 +2021,8 @@
 		left: 0px;
 	}
 	.task-lists {
-		li{
-			.task-box{
+		li {
+			.task-box {
 				padding: 0;
 				.MuiInputBase-root {
 					input {
