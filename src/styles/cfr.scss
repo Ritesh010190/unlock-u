@@ -22,6 +22,7 @@
 					width: 100%;
 					left: 0;
 					top: 0;
+					z-index: 9;
 				}
 			}
 		}
@@ -43,7 +44,7 @@
 }
 .add-cfr-text {
 	@include flex;
-	align-items: center;
+	align-items: flex-start;
 	margin-bottom: 1.25em;
 	position: relative;
 	width: 100%;
@@ -96,6 +97,7 @@
 		height: 30px;
 		margin-right: 1.28em;
 		line-height: 30px;
+		margin-top: 6px;
 	}
 	.add-cfr-actions {
 		position: absolute;
@@ -175,8 +177,8 @@
 		font-weight: normal !important;
 		margin-bottom: 0.42em;
 	}
-	p{
-		font-weight: 500!important;
+	p {
+		font-weight: 500 !important;
 	}
 }
 /**okr drawer inner tabs css start here**/
@@ -259,6 +261,15 @@
 			height: 77%;
 		}
 	}
+	.conversation-tab {
+		.cfr-tab-inner-head {
+			.add-cfr-text {
+				.add-cfr-actions {
+					padding-left: 50px;
+				}
+			}
+		}
+	}
 }
 
 /**no record message css start here**/
@@ -292,7 +303,7 @@
 			.task-text-field {
 				position: relative;
 				width: 100%;
-				p{
+				p {
 					padding: 0 1.142em 0 2.285em;
 					@include transition;
 					font-size: $textSize3;
@@ -641,6 +652,7 @@
 				background: $backgroundColor1;
 				height: auto;
 				min-height: 26px;
+				min-width: 54px;
 				@include border-radius(100px);
 				padding: 0px 0.78em;
 				line-height: 26px;

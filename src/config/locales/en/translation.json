@@ -1068,11 +1068,11 @@
 	"tasksLabel":"Tasks",
 	"notesLabel":"Notes",
 	"commentsLabel":"Comments",
-	"noConversationHead":"No Conversation yet on this Objective",
+	"noConversationHead":"No Conversation yet on this OKR",
 	"noConversationMsg":"Be the first to add a comment and to mention someone, or to share your strategy with your team members.",
-	"noNotesHead":"Notes is something you do!",
+	"noNotesHead":"No Notes has been recorded yet",
 	"noNotesMessage":"Add all your notes required to accomplish the OKR.",
-	"noTaskHead":"A Task is something you do!",
+	"noTaskHead":"No Tasks has been recorded yet",
 	"noTaskMessage":"Create a list of items to achieve this OKR.",
 	"conversationPlaceholdarText":"Whats on your mind? @mention people",
 	"notesPlaceholdarText":"Write a Note and @mention people",
@@ -1106,5 +1106,9 @@
 	"checkedInMissedLabel":"Check-in missed",
 	"checkedInNoDataLabel":"No Data",
 	"searchPeopleText":"Search People",
-	"watchingCheckins": "You are watching {{name}}’s check-ins"
+	"watchingCheckins": "You are watching {{name}}’s check-ins",
+	"conversationsPlaceholdarText":"Whats on your mind? @mention people",
+	"conversationsRequired":"Please enter conversations description",
+	"deleteConversationPrompt":"You are about to delete the message. Are you sure?",
+	"conversationDisabled":"Conversation can be initiated only after OKR is submitted"
 }
