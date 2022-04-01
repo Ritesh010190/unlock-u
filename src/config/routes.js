@@ -197,7 +197,9 @@ export default function AppRoutes(props) {
 			);
 		} else if (urlType === 'notes') {
 			const noteId = urlItem[1] ? parseInt(urlItem[1]) : 0;
-			const employeeId = urlItem[2] ? parseInt(urlItem[2]) : 0;
+			const goalType = urlItem[2] ? parseInt(urlItem[2]) : 0;
+			const goalId = urlItem[3] ? parseInt(urlItem[3]) : 0;
+			const employeeId = urlItem[4] ? parseInt(urlItem[4]) : 0;
 			if (noteId > 0 && employeeId > 0) {
 				removeLocalStorageItem('currentUser');
 				setLocalStorageItem(
@@ -205,23 +207,27 @@ export default function AppRoutes(props) {
 					JSON.stringify({
 						url: USER_VIEW,
 						noteId: noteId,
+						goalType: goalType,	
+						goalId: goalId,	
 						employeeId: employeeId,
-					})
+					}),
 				);
 			}
 			setLocalStorageItem('empId', empId);
-		} else if (urlType === 'coversation') {
-			const noteId = urlItem[1] ? parseInt(urlItem[1]) : 0;
-			const employeeId = urlItem[2] ? parseInt(urlItem[2]) : 0;
-			if (noteId > 0 && employeeId > 0) {
+		} else if (urlType === 'conversations') {
+			const conversationId = urlItem[1] ? parseInt(urlItem[1]) : 0;
+			const goalId = urlItem[2] ? parseInt(urlItem[2]) : 0;
+			const employeeId = urlItem[3] ? parseInt(urlItem[3]) : 0;
+			if (conversationId > 0 && employeeId > 0) {
 				removeLocalStorageItem('currentUser');
 				setLocalStorageItem(
 					'redirectUrl',
 					JSON.stringify({
 						url: USER_VIEW,
-						noteId: noteId,
+						conversationId: conversationId,
+						goalId: goalId,
 						employeeId: employeeId,
-					})
+					}),
 				);
 			}
 			setLocalStorageItem('empId', empId);

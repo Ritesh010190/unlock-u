@@ -148,7 +148,10 @@ export default function TenureNavigation(props) {
 			if (redirectUrl.url && redirectUrl.url.includes('people-view')) {
 				setLocalStorageItem('LoginAs', 'user');
 				if(redirectUrl.noteId && redirectUrl.noteId > 0){
-					setLocalStorageItem('notesHighlight', redirectUrl.noteId);
+					setLocalStorageItem('notesHighlight', JSON.stringify(redirectUrl));
+				}
+				if(redirectUrl.conversationId && redirectUrl.conversationId > 0){
+					setLocalStorageItem('conversationHighlight', JSON.stringify(redirectUrl));
 				}
 				const data = 'empId=' + redirectUrl.employeeId;
 				const goalId = redirectUrl.objectiveId;
@@ -315,7 +318,7 @@ export default function TenureNavigation(props) {
 			redirectTo(saveCycleObject.index, saveCycleObject.quarter, cycleYear);
 			setCycleChanged(true);
 			setCurrentCycle(currentCycleObj);
-			// removeLocalStorageItem('otherCycleObjective');
+			removeLocalStorageItem('otherCycleObjective');
 		}
 	}, [cycleDetails, stepper]);
 
@@ -356,8 +359,8 @@ export default function TenureNavigation(props) {
 		setLocalStorageItem('cycleStartDate', quarterData.startDate);
 
 		history.push(props.location.pathname);
-		props.updateRoute(props.location.pathname);
-		props.handleToggle(2);
+        props.updateRoute(props.location.pathname);
+        props.handleToggle(2);
 	};
 
 	const updateCurrentSelected = (id) => {

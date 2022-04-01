@@ -52,6 +52,8 @@ import {
 	postTaskAPI,
 	taskCompletedAPI,
 	postProgressConversationAPI,
+	getNoteByIdAPI,
+	getConversationByIdAPI,
 } from '../services/OkrService';
 import { showLoader } from './common';
 
@@ -819,5 +821,17 @@ export const resetTasks = () => {
 export const postProgressConversation = (data) => {
 	return () => {
 		return postProgressConversationAPI(data);
+	};
+}
+
+export const getNoteById = (noteId) => {
+	return () => {
+		return getNoteByIdAPI(noteId);
+	};
+}
+
+export const getConversationById = (conversationId) => {
+	return () => {
+		return getConversationByIdAPI(conversationId);
 	};
 }

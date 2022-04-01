@@ -127,15 +127,43 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	}, [openCFR]);
 
 	useEffect(() => {
-		if (props.listOkrSuccess === 'success' && !openCFR) {
-			let hightLightNote: any = getLocalStorageItem('notesHighlight') || 0;
-			if (hightLightNote && props.listOkrResult.myGoalOkrResponses.length) {
-				let findGoal = props.listOkrResult.myGoalOkrResponses.filter((item:any) => item.goalObjectiveId === parseInt(hightLightNote));
-				handleCfrOpen('', 2, 14384, findGoal, 'task');
-				removeLocalStorageItem('notesHighlight');
-			}
+		if (props.listOkrSuccess === 'success') {
+			getNotesByNoteId();
 		}
 	}, [props.listOkrSuccess]);
+
+	const getNotesByNoteId = async () => {
+		if (props.listOkrSuccess === 'success' && !openCFR) {
+			let hightLightNote:any = getLocalStorageItem('notesHighlight');
+			let hightLightConversation:any = getLocalStorageItem('conversationHighlight');
+			if (Boolean(hightLightNote)) {
+				hightLightNote = JSON.parse(hightLightNote);
+				if (hightLightNote && hightLightNote.noteId && listOkrResult.myGoalOkrResponses.length) {
+					const getNoteResponse = await props.getNoteById(`noteId=${hightLightNote.noteId}`);
+					if (getNoteResponse && getNoteResponse.data && getNoteResponse.data.status === 200) {
+						let findGoal = listOkrResult.myGoalOkrResponses.filter((item:any) => item.goalObjectiveId === parseInt(hightLightNote.goalId));
+						handleCfrOpen('', hightLightNote.goalType, findGoal[0], findGoal[0], 'notes');
+					} else {
+						showApiMsgs(t('noteNotFound'), 'error');
+						removeLocalStorageItem('notesHighlight');
+					}
+				}
+			}
+			if (Boolean(hightLightConversation)) {
+				hightLightConversation = JSON.parse(hightLightConversation);
+				if (hightLightConversation && hightLightConversation.conversationId && listOkrResult.myGoalOkrResponses.length) {
+					const getConversationResponse = await props.getConversationById(`conversationId=${hightLightConversation.conversationId}`);
+					if (getConversationResponse && getConversationResponse.data && getConversationResponse.data.status === 200) {
+						let objective = _.filter(listOkrResult.myGoalOkrResponses, ['goalObjectiveId', hightLightConversation.conversationId])
+						handleCfrOpen('', 1, objective[0], objective[0], '');
+					} else {
+						showApiMsgs(t('noteNotFound'), 'error');
+						removeLocalStorageItem('conversationHighlight');
+					}
+				}
+			}
+		}
+	}
 
 	useEffect(() => {
 		if (props.teamsOkrProgressStatus === 'success') {
