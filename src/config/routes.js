@@ -195,6 +195,36 @@ export default function AppRoutes(props) {
 					lockedUser: true,
 				})
 			);
+		} else if (urlType === 'notes') {
+			const noteId = urlItem[1] ? parseInt(urlItem[1]) : 0;
+			const employeeId = urlItem[2] ? parseInt(urlItem[2]) : 0;
+			if (noteId > 0 && employeeId > 0) {
+				removeLocalStorageItem('currentUser');
+				setLocalStorageItem(
+					'redirectUrl',
+					JSON.stringify({
+						url: USER_VIEW,
+						noteId: noteId,
+						employeeId: employeeId,
+					})
+				);
+			}
+			setLocalStorageItem('empId', empId);
+		} else if (urlType === 'coversation') {
+			const noteId = urlItem[1] ? parseInt(urlItem[1]) : 0;
+			const employeeId = urlItem[2] ? parseInt(urlItem[2]) : 0;
+			if (noteId > 0 && employeeId > 0) {
+				removeLocalStorageItem('currentUser');
+				setLocalStorageItem(
+					'redirectUrl',
+					JSON.stringify({
+						url: USER_VIEW,
+						noteId: noteId,
+						employeeId: employeeId,
+					})
+				);
+			}
+			setLocalStorageItem('empId', empId);
 		} else {
 			//==== if user is accessing page and url is exist
 			if (USER_ROUTES.findIndex((item) => item === url) > -1 || ADMIN_ROUTES.findIndex((item) => item === url) > -1) {

@@ -74,7 +74,6 @@ export default function TenureNavigation(props) {
 	const [expanded, setExpanded] = useState(false);
 	const [stepper, setStepper] = useState([]);
 	const [currentCycleId, setCurrentCycleId] = useState(0);
-	const [dataLoaded, setDataLoaded] = useState(false);
 	const [modalProps, setModalProps] = useState({ open: false, message: '' });
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	if (!userDetail) {
@@ -99,7 +98,7 @@ export default function TenureNavigation(props) {
 	};
 
 	useEffect(() => {
-		if (userDetail && !dataLoaded) {
+		if (userDetail) {
 			if (!getLocalStorageItem('cycleDetail')) {
 				getCycleDetails(`organisationId=${userDetail.organisationId}`).then((resp) => {
 					if (resp.status === 200) {
@@ -131,12 +130,11 @@ export default function TenureNavigation(props) {
 						} catch (err) {}
 					}
 				});
-				setDataLoaded(true);
 			} else {
 				const cycleDetails = JSON.parse(getLocalStorageItem('cycleDetail'));
 				setOrganizationCycle(cycleDetails);
 				setStepperDetail(cycleDetails);
-				if (getLocalStorageItem('redirectUrl')) {
+				if (getLocalStorageItem('redirectUrl') && !getLocalStorageItem('reloadComplete')) {
 					redirectToUrl();
 				}
 			}
@@ -149,6 +147,9 @@ export default function TenureNavigation(props) {
 			redirectUrl = JSON.parse(redirectUrl);
 			if (redirectUrl.url && redirectUrl.url.includes('people-view')) {
 				setLocalStorageItem('LoginAs', 'user');
+				if(redirectUrl.noteId && redirectUrl.noteId > 0){
+					setLocalStorageItem('notesHighlight', redirectUrl.noteId);
+				}
 				const data = 'empId=' + redirectUrl.employeeId;
 				const goalId = redirectUrl.objectiveId;
 				const resp = await props.getUserById(data);
@@ -166,11 +167,16 @@ export default function TenureNavigation(props) {
 				if (redirectUrl.url.includes('Feedback')) {
 					setLocalStorageItem('LoginAs', 'user');
 					history.push(HOME);
-				} else if (redirectUrl.url.toLowerCase().includes('kracceptdecline')) {
+				} else if (redirectUrl.url.includes('KRAcceptDecline')) {
+					const itemArray = redirectUrl.url.split('/');
+					const goalId = itemArray[2] ? itemArray[2] : 0;
+					setLocalStorageItem('highlightGoal', goalId);
 					setLocalStorageItem('LoginAs', 'user');
+					setLocalStorageItem('reloadComplete', 'user');
 					history.push(HOME);
 				} else if (redirectUrl.url.includes('Comments')) {
 					setLocalStorageItem('LoginAs', 'user');
+					setLocalStorageItem('reloadComplete', 'user');
 					history.push(HOME);
 				} else if (redirectUrl.url.includes('Contributors')) {
 					setLocalStorageItem('LoginAs', 'user');
@@ -178,6 +184,7 @@ export default function TenureNavigation(props) {
 					const goalId = itemArray[1] ? itemArray[1] : 0;
 					setLocalStorageItem('highlightGoal', goalId);
 					removeLocalStorageItem('redirectUrl');
+					setLocalStorageItem('reloadComplete', 'user');
 					history.push(HOME);
 				} else if (redirectUrl.url.includes('Organization')) {
 					setLocalStorageItem('LoginAs', 'admin');
@@ -188,6 +195,12 @@ export default function TenureNavigation(props) {
 					const goalId = itemArray[1] ? itemArray[1] : 0;
 					setLocalStorageItem('highlightGoal', goalId);
 					removeLocalStorageItem('redirectUrl');
+					setLocalStorageItem('reloadComplete', 'user');
+					history.push(HOME);
+				} else if (redirectUrl.url.includes('krAssignmentOpenDrawer')) {
+					setLocalStorageItem('LoginAs', 'user');
+					removeLocalStorageItem('redirectUrl');
+					setLocalStorageItem('reloadComplete', 'user');
 					history.push(HOME);
 				} else if (redirectUrl.url.includes('unlockaccount')) {
 					// handles redirection click from email
