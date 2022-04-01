@@ -10,7 +10,7 @@ export const Conversation: React.FC<any> = (props) => {
 	const { handleCfrOpen, kr, okr, type } = props;
 	const { t } = useTranslation();
 	const handleOpen = (event: any) => {
-		handleCfrOpen(event, type, kr, okr, '');
+		handleCfrOpen(event, type, kr, okr, 0);
 	};
 
 	return (
