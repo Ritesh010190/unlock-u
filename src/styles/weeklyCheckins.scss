@@ -19,23 +19,23 @@
 	}
 	/**checkin content css start here**/
 	.check-ins-content {
-		padding: 0.625em 0;
+		padding: 0.625em 0 25px;
 		background: $backgroundColor1;
 		@include border-radius(6px);
 		@include flex;
 		@include justify-content('space-between');
 		.col-one-third {
-			width: 33.3333%;
-			padding: 0 1.875em;
+			width: 410px;
+			padding: 0 20px;
 			border-left: 1px solid $color10;
 		}
 		.col-two-third {
-			width: 66.6666%;
+			width: calc(100% - 410px);
 			padding: 0 1.875em;
 		}
 		.user-info {
 			@include flex;
-			padding: 38px 0;
+			padding: 40px 0;
 			.user-avatar {
 				width: 80px;
 				height: 80px;
@@ -43,43 +43,69 @@
 				@include border-radius(100%);
 				font-size: 2em;
 			}
+			.user-info-details {
+				position: relative;
+				flex: 1 1;
+			}
+		}
+		.back-to-main {
+			padding-bottom: 0.625em;
+			position: absolute;
+			left: 0;
+			top: -24px;
+			a {
+				color: $color1;
+				font-style: normal;
+				margin-right: 0.625em;
+				svg {
+					display: inline-block;
+					vertical-align: middle;
+					margin-top: -2px;
+				}
+			}
 			p {
-				color: $color3;
+				font-size: $textSize2;
+				line-height: $lineHeightSmall;
+				color: $color9Light1;
+				font-style: italic;
+				font-weight: $fontWeightMed;
 			}
 		}
 	}
 }
-
+/**status**/
+.week-status {
+	width: 14px;
+	min-width: 14px;
+	min-height: 14px;
+	height: 14px;
+	@include border-radius(100px);
+	border: 2px solid $color1;
+	background: $backgroundColor1;
+	margin-right: 5px;
+	&.checked-in {
+		background: $color11;
+		border-color: $color11;
+	}
+	&.checked-in-missed {
+		background: #d7d7d7;
+		border-color: #d7d7d7;
+	}
+	&.checked-no-data {
+		background: brown;
+		border-color: brown;
+	}
+}
 /**week range chip and dropdown css start here**/
 .week-range-dropdown-wrap {
 	position: relative;
 	margin-top: 0.625em;
-	.dot {
-		width: 14px;
-		min-width: 14px;
-		min-height: 14px;
-		height: 14px;
-		@include border-radius(100px);
-		border: 2px solid $color1;
-		background: $backgroundColor1;
-		margin-right: 5px;
-		&.checked-in {
-			background: $color11;
-			border-color: $color11;
-		}
-		&.checked-in-missed {
-			background: #d7d7d7;
-			border-color: #d7d7d7;
-		}
-	}
 	.week-range-chip {
 		background: #f8f9fb;
-		//@include box-shadow(2px 2px 10px $color3Light3);
-		padding: 11px 11px;
+		padding: 0.78em 2em 0.78em 0.78em;
 		@include border-radius(100px);
 		font-size: $textSize3;
 		line-height: $lineHeightSmall;
-		//font-weight: $fontWeightMed;
 		text-transform: uppercase !important;
 		color: $color3;
 		min-width: 130px;
@@ -87,6 +113,30 @@
 			background: $backgroundColor1;
 			@include box-shadow(2px 2px 10px $color3Light3);
 			color: $color1;
+			.icon {
+				svg {
+					@include transform(rotate(180deg));
+					path {
+						fill: $color1;
+						stroke: $color1;
+					}
+				}
+			}
+		}
+		.icon {
+			position: absolute;
+			right: 11px;
+			top: 50%;
+			margin-top: -5px;
+			svg {
+				width: 10px;
+				height: 10px;
+				@include transition;
+				path {
+					fill: $color3;
+					stroke: $color3;
+				}
+			}
 		}
 	}
 	.week-range-dropdown {
@@ -136,21 +186,166 @@
 				padding-bottom: 0.9375em;
 				cursor: pointer;
 				border-bottom: 1.4px solid $color10;
-
 				.week-range-text {
 					@include flex;
 					align-items: center;
 				}
 				p {
 					font-size: $textSize3;
-					color: #292929;
-
+					color: $color3;
 					line-height: 20px;
 				}
 				&:last-child {
 					border-bottom: 0px;
 				}
+				&.selected {
+					background-color: $color1Light1;
+				}
+				&:hover {
+					background-color: $color10;
+				}
 			}
+		}
+	}
+}
+
+/**checkins search css start here**/
+.check-in-search {
+	margin-top: 1.25em;
+	max-width: 390px;
+	> div {
+		background: $backgroundColor1;
+		padding: 0 0.625em;
+		z-index: 2;
+	}
+	.rbt-aux {
+		display: none;
+	}
+	.rbt-input-main {
+		padding: 0 2em 0 2.6875em;
+		height: 50px;
+		font-family: $fontFamily;
+		font-size: $textSize3;
+		line-height: $lineHeightH5;
+		color: $color3;
+		max-width: 390px;
+		width: 100%;
+		border: none;
+		border-bottom: 1.4px solid $color2Light1;
+		background: url(../images/search-icon.svg) no-repeat 6px center;
+		background-size: 14px;
+		background-color: $backgroundColor1;
+		position: relative;
+		z-index: 2;
+		&:focus {
+			background: url(../images/search-icon-blue.svg) no-repeat 6px center;
+			background-size: 14px;
+		}
+	}
+	.rbt-menu {
+		width: 100% !important;
+		max-width: 390px !important;
+		border: 0px;
+		@include box-shadow(0px 10px 30px $color3Light3);
+		margin-top: -3.125em;
+		padding: 3.125em 0 0 0;
+		margin-left: -0.625em;
+		@include border-radius(6px);
+		z-index: 1;
+		max-height: 384px !important;
+		a {
+			.search-result {
+				padding: 0.75em 1.875em;
+				.search-user-info {
+					flex-direction: column;
+					justify-content: flex-start;
+					align-items: flex-start;
+					.user-info {
+						display: flex;
+						padding: 0;
+						flex-direction: column;
+						margin-bottom: 0.3125em;
+					}
+					.MuiChip-root {
+						margin: 0px 0.5em 0 0;
+						padding: 0 0.3125em;
+						height: auto;
+						@include border-radius(3px);
+						.MuiChip-label {
+							font-size: $textSize4;
+							line-height: $lineHeightSmall;
+							font-weight: $fontWeightBold;
+							padding: 0;
+						}
+					}
+				}
+			}
+			.search-no-record {
+				padding: 0;
+				.no-record-message {
+					.MuiTypography-h2 {
+						font-size: $heading2textSize;
+						line-height: $lineHeightH2;
+					}
+					h3 {
+						font-size: $textSize1;
+						line-height: $lineHeightH4;
+						color: $color3;
+						font-weight: $fontWeightReg;
+					}
+					object {
+						margin-top: 1.875em;
+					}
+				}
+			}
+			&.disabled {
+				cursor: default;
+			}
+		}
+	}
+}
+
+/**member list css start here**/
+.reportees-members {
+	margin-top: 2.25em;
+	padding: 0 0.625em;
+	.reportees-members-list {
+		margin-top: 0.625em;
+		li {
+			padding: 0px;
+			align-items: flex-start;
+			margin-bottom: 1.5625em;
+			.member-info-wrap {
+				@include flex;
+				align-items: flex-start;
+				flex: 1 1;
+				.member-img {
+					margin-right: 0.625em;
+					margin-top: 3px;
+					.MuiAvatar-root {
+						width: 30px;
+						height: 30px;
+						font-size: $textSize2;
+						font-weight: $fontWeightMed;
+					}
+				}
+			}
+			.member-status {
+				@include flex;
+				margin-top: 3px;
+				.week-status {
+					margin: 0 0.4375em;
+					&:last-child {
+						margin-right: 0px;
+					}
+				}
+			}
+		}
+	}
+	.no-record {
+		text-align: center;
+		object {
+			margin-bottom: 15px;
 		}
 	}
 }

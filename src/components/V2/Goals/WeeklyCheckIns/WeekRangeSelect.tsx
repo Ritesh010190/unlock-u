@@ -1,6 +1,7 @@
 import { Box, ClickAwayListener, List, ListItem, Tooltip, Typography } from '@material-ui/core';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
+import { DownArrowIcon } from '../../../../config/svg/ArrowSvg';
 import '../../../../styles/weeklyCheckins.scss';
 import { OKRButton } from '../../../Common/OKRButton';
 
@@ -22,60 +23,61 @@ export const WeekRangeSelect: React.FC<any> = (props) => {
 					title={t('notYetCheckedInLabel')}
 					text={
 						<>
-							<span className='dot'></span>
+							<span className='week-status'></span>
 							Feb 19 - Feb 25
 						</>
 					}
+					icon={<DownArrowIcon />}
 					tooltipClassName='tooltip-layout-button'
 				></OKRButton>
 				{open ? (
 					<Box className='week-range-dropdown'>
 						<Box className='connnector-icon'></Box>
 						<List component='ul' disablePadding>
-							<ListItem>
-								<Tooltip arrow title={`${t('notYetCheckedInLabel')}`} classes={{ popper: 'tooltip-layout-button' }}>
+							<ListItem className='selected'>
+								<Tooltip arrow title={`${t('notYetCheckedInLabel')}`} classes={{ popper: 'tooltip-layout4' }}>
 									<Box className='week-range-text'>
-										<span className='dot'></span>
+										<span className='week-status'></span>
 										<Typography>Feb 19 - Feb 25</Typography>
 									</Box>
 								</Tooltip>
 							</ListItem>
 							<ListItem>
-								<Tooltip arrow title={`${t('checkedInLabel')}`} classes={{ popper: 'tooltip-layout-button' }}>
+								<Tooltip arrow title={`${t('checkedInLabel')}`} classes={{ popper: 'tooltip-layout4' }}>
 									<Box className='week-range-text'>
-										<span className='dot checked-in'></span>
+										<span className='week-status checked-in'></span>
 										<Typography>Feb 19 - Feb 25</Typography>
 									</Box>
 								</Tooltip>
 							</ListItem>
 							<ListItem>
-								<Tooltip arrow title={`${t('checkedInMissedLabel')}`} classes={{ popper: 'tooltip-layout-button' }}>
+								<Tooltip arrow title={`${t('checkedInMissedLabel')}`} classes={{ popper: 'tooltip-layout4' }}>
 									<Box className='week-range-text'>
-										<span className='dot checked-in-missed'></span>
+										<span className='week-status checked-in-missed'></span>
 										<Typography>Feb 19 - Feb 25</Typography>
 									</Box>
 								</Tooltip>
 							</ListItem>
 							<ListItem>
-								<Tooltip arrow title={`${t('notYetCheckedInLabel')}`} classes={{ popper: 'tooltip-layout-button' }}>
+								<Tooltip arrow title={`${t('notYetCheckedInLabel')}`} classes={{ popper: 'tooltip-layout4' }}>
 									<Box className='week-range-text'>
-										<span className='dot'></span>
+										<span className='week-status'></span>
 										<Typography>Feb 19 - Feb 25</Typography>
 									</Box>
 								</Tooltip>
 							</ListItem>
 							<ListItem>
-								<Tooltip arrow title={`${t('checkedInLabel')}`} classes={{ popper: 'tooltip-layout-button' }}>
+								<Tooltip arrow title={`${t('checkedInLabel')}`} classes={{ popper: 'tooltip-layout4' }}>
 									<Box className='week-range-text'>
-										<span className='dot checked-in'></span>
+										<span className='week-status checked-in'></span>
 										<Typography>Feb 19 - Feb 25</Typography>
 									</Box>
 								</Tooltip>
 							</ListItem>
 							<ListItem>
-								<Tooltip arrow title={`${t('checkedInMissedLabel')}`} classes={{ popper: 'tooltip-layout-button' }}>
+								<Tooltip arrow title={`${t('checkedInNoDataLabel')}`} classes={{ popper: 'tooltip-layout4' }}>
 									<Box className='week-range-text'>
-										<span className='dot checked-in-missed'></span>
+										<span className='week-status checked-no-data'></span>
 										<Typography>Feb 19 - Feb 25</Typography>
 									</Box>
 								</Tooltip>

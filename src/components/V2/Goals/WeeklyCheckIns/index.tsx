@@ -1,7 +1,11 @@
-import { Avatar, Box, MenuItem, Select, Typography } from '@material-ui/core';
+import { Avatar, Box, Link, MenuItem, Select, Typography } from '@material-ui/core';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
+import { BackArrow } from '../../../../config/svg/GlobalSvg';
 import '../../../../styles/weeklyCheckins.scss';
+import GlobalSearch from '../../../Common/GlobalSearch';
+import { MembersList } from './MembersList';
+import { QuesAns } from './QuesAns';
 import { WeekRangeSelect } from './WeekRangeSelect';
 
 export const WeeklyCheckIns: React.FC<any> = (props) => {
@@ -21,13 +25,31 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 							SG
 						</Avatar>
 						<Box className='user-info-details'>
+							<Box className='back-to-main'>
+								<Typography variant='body2'>
+									<Link className='back-to-main-link'>
+										<BackArrow /> {t('back')}
+									</Link>
+									{t('watchingCheckins', { name: 'User Name' })}
+								</Typography>
+							</Box>
 							<Typography variant='h4'>Natelie Smith</Typography>
 							<Typography variant='body2'>Direct Sales Manager</Typography>
 							<WeekRangeSelect {...props} />
 						</Box>
 					</Box>
+					<QuesAns />
 				</Box>
-				<Box className='col-one-third'>sds</Box>
+				<Box className='col-one-third'>
+					<GlobalSearch
+						{...props}
+						module={'weeklycheckin'}
+						fetchCycleUsers={true}
+						customClass={'check-in-search'}
+						placeHolderText={t('searchPeopleText')}
+					/>
+					<MembersList {...props} />
+				</Box>
 			</Box>
 		</Box>
 	);
