@@ -24,7 +24,7 @@ import '../../../../styles/editor.scss';
 import Tribute from 'tributejs';
 import { getRandomBackgroundColor, getUserName, getRandomColor } from '../../../../config/utils';
 import { getHeaders } from '../../../../config/auth';
-import { UPLOAD_NOTES_FILES } from '../../../../config/api-url';
+import { UPLOAD_NOTES_FILES, UPLOAD_CONVERSATION_FILES } from '../../../../config/api-url';
 
 export default class SfEditor extends React.Component {
 	constructor(props) {
@@ -37,10 +37,19 @@ export default class SfEditor extends React.Component {
 		this.rteSectionRef = (element) => {
 			this.rteSectionEle = element;
 		};
+
 		this.insertImageSettings = {
 			saveUrl: UPLOAD_NOTES_FILES,
 		};
-		this.imagePath = '';
+		if (this.props.uploadCase === 'CONVERSATION') {
+			this.insertImageSettings = {
+				saveUrl: UPLOAD_CONVERSATION_FILES,
+			};
+		}
+		this.imagePath = {
+			path: '',
+			name: '',
+		};
 	}
 	shouldComponentUpdate(newProps, newState) {
 		return this.props.value !== newProps.value;
@@ -142,13 +151,17 @@ export default class SfEditor extends React.Component {
 		} else if (e.requestType === 'Preview') {
 			this.rteObj.getToolbar().querySelector('#custom_tbar').parentElement.classList.remove('e-overlay');
 		} else if (e.requestType === 'Images') {
-			if (this.imagePath !== '') {
+			if (this.imagePath.path !== '') {
 				this.props.imageList.push({
 					fileName: e.elements[0].getAttribute('src'),
-					filePath: this.imagePath,
+					filePath: this.imagePath.path,
+					fileName: this.imagePath.name,
 				});
-				e.elements[0].setAttribute('src', this.imagePath);
-				this.imagePath = '';
+				e.elements[0].setAttribute('src', this.imagePath.path);
+				this.imagePath = {
+					path: '',
+					name: '',
+				};
 			}
 		}
 	}
@@ -199,11 +212,14 @@ export default class SfEditor extends React.Component {
 	onImageUploadSuccess = (args) => {
 		let response = JSON.parse(args.e.currentTarget.response);
 		if (response && response.status == 200) {
+			this.imagePath = {
+				path: response.entity,
+				name: args.file.name,
+			};
 			args.file.name = response.entity;
 			let filename = document.querySelectorAll('.e-file-name')[0];
 			filename.innerHTML = args.file.name.replace(document.querySelectorAll('.e-file-type')[0].innerHTML, '');
 			filename.title = args.file.name;
-			this.imagePath = args.file.name;
 		}
 	};
 	imageUploading = (args) => {
@@ -245,6 +261,9 @@ export default class SfEditor extends React.Component {
 							}}
 							change={(data) => {
 								this.props.handleEditorChange(data.value);
+							}}
+							quickToolbarSettings={{
+								image: [],
 							}}
 							saveInterval={500}
 							onImageUploadSuccess={this.onImageUploadSuccess.bind(this)}

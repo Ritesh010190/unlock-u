@@ -15,6 +15,7 @@ import {
 	OkrReports,
 	OkrTask,
 	okrNote,
+	okrConversation,
 } from './url';
 
 export const NOTIFICATION = `${NOTIFICATION_BASE_URL}/Notifications`;
@@ -235,3 +236,8 @@ export const TASK_COMPLETED = `${OkrTask}/task/taskCompleted`;
 
 export const GET_NOTES = `${okrNote}/notes`;
 export const UPLOAD_NOTES_FILES = `${okrNote}/notes/UploadNotes`;
+
+//Conversation
+export const GET_CONVERSATION = `${okrConversation}/conversation`;
+export const UPLOAD_CONVERSATION_FILES = `${okrConversation}/conversation/UploadConversation`;
+export const LIKE_CONVERSATION = `${okrConversation}/conversation/like`;
