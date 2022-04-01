@@ -1100,6 +1100,6 @@
 	"noNotesPeopleKrMessage":"No Notes has been recorded on the KR",
 	"conversationsPlaceholdarText":"Whats on your mind? @mention people",
 	"conversationsRequired":"Please enter conversations description",
-	"deleteConversationPrompt":"You are about to delete the Conversation. Are you sure?",
+	"deleteConversationPrompt":"You are about to delete the message. Are you sure?",
 	"conversationDisabled":"Conversation can be initiated only after OKR is submitted"
 }
