@@ -330,13 +330,7 @@ export const Notes: React.FC<any> = (props) => {
 							<NoRecord
 								{...props}
 								noRecordHead={t('noNotesHead')}
-								noRecordMsg={
-									!canEditOrModify()
-										? type === 1
-											? t('noNotesPeopleOkrMessage')
-											: t('noNotesPeopleKrMessage')
-										: t('noNotesMessage')
-								}
+								noRecordMsg={!canEditOrModify() ? '' : t('noNotesMessage')}
 								noRecordImg={NotesImg}
 								noImgWidth={148}
 							/>
