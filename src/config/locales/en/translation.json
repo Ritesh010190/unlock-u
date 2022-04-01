@@ -1098,5 +1098,6 @@
 	"notesHelpText": "Your notes will be visible to everyone",
 	"noNotesPeopleOkrMessage":"No Notes has been recorded on the OKR",
 	"noNotesPeopleKrMessage":"No Notes has been recorded on the KR",
-	"noteNotFound":"No action required! The message you're trying to access has been deleted."
+	"noteNotFound":"No action required! The message you're trying to access has been deleted.",
+	"progressNotePlaceholdarText":"Progress note and @metion people"
 }

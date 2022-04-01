@@ -38,6 +38,9 @@
 					a {
 						color: $color1;
 					}
+					em{
+						font-style: italic;
+					}
 				}
 				.rte-placeholder {
 					//padding: 0.714em 0 !important;
@@ -137,8 +140,8 @@
 	left: 0;
 	height: auto;
 	max-height: 222px;
-	max-width: 320px;
-	min-width: 320px;
+	max-width: 305px;
+	min-width: 305px;
 	overflow: auto;
 	display: block;
 	z-index: 999999;

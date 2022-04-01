@@ -22,6 +22,7 @@ import {
 	getRandomColor,
 	formatDate,
 	getMinDate,
+	getUserName,
 } from '../../../../config/utils';
 import { OkrProgressBar } from '../../../OkrAction/OkrProgressBar';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
@@ -757,7 +758,12 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															backgroundColor: getRandomBackgroundColor(okr?.backGroundColorCode),
 															color: getRandomColor(okr?.colorCode),
 														}}
-														label={okr.teamName}
+														//label={okr.teamName}
+														label={getUserName({
+															firstName: '',
+															lastName: '',
+															fullName: okr.teamName || '',
+														})}
 													/>
 												</Tooltip>
 												{okr.parentTeamDetail && okr.parentTeamDetail.teamName && (
@@ -795,8 +801,13 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																	/>
 																</svg>
 															}
-															label={okr.parentTeamDetail.teamName}
-														//title={okr.parentTeamDetail.teamName}
+															//label={okr.parentTeamDetail.teamName}
+															//title={okr.parentTeamDetail.teamName}
+															label={getUserName({
+																firstName: '',
+																lastName: '',
+																fullName: okr.parentTeamDetail.teamName || '',
+															})}
 														/>
 													</Tooltip>
 												)}
@@ -1074,7 +1085,12 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																			backgroundColor: getRandomBackgroundColor(kr?.backGroundColorCode),
 																			color: getRandomColor(kr?.colorCode),
 																		}}
-																		label={kr.teamName}
+																		//label={kr.teamName}
+																		label={getUserName({
+																			firstName: '',
+																			lastName: '',
+																			fullName: kr.teamName || '',
+																		})}
 																	/>
 																</Tooltip>
 																{kr.parentTeamDetail && kr.parentTeamDetail.teamName && (
@@ -1124,10 +1140,10 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														{(currentUser || kr.isCollaborator) && !kr.isContributor && !isLocked ? (
 															<Fragment>
 																<OKRButton
-																	className='button-gray-border'
+																	className='alignment-btn'
 																	icon={<ContributorIcon />}
 																	title={t('becomeAContributor')}
-																	text={t('becomeAContributor')}
+																	//text={t('becomeAContributor')}
 																	handleClick={(event: any) => handleBecomeAContributorClick(event, kr, okr)}
 																/>
 															</Fragment>
@@ -1136,10 +1152,10 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															kr.contributors[0].employeeId !== userDetail.employeeId ? (
 															<Fragment>
 																<OKRButton
-																	className='button-transparent-border'
+																	className='alignment-btn'
 																	icon={<AlignedAsContributor />}
 																	title={t('alignedAsContributor')}
-																	text={t('alignedAsContributor')}
+																	//text={t('alignedAsContributor')}
 																/>
 															</Fragment>
 														) : (

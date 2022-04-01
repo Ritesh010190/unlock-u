@@ -226,14 +226,14 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 
 	const handleSaveNotes = async (e: any) => {
 		let data: any = {
-			"noteId": 0,
-			"description": notesContent,
-			"goalTypeId": type === 'kr' ? 2 : type === 'okr' ? 1 : 0,
-			"goalId": okr.goalKeyId,
-			"type": 2, // for progress
-			"goalSourceId": okr.source > 0 ? okr.source : okr.goalKeyId,
-			"employeeTags": [],
-		}
+			noteId: 0,
+			description: notesContent,
+			goalTypeId: type === 'kr' ? 2 : type === 'okr' ? 1 : 0,
+			goalId: okr.goalKeyId,
+			type: 2, // for progress
+			goalSourceId: okr.source > 0 ? okr.source : okr.goalKeyId,
+			employeeTags: [],
+		};
 
 		if (type === 'kr') {
 			const elem = document.createElement('span');
@@ -261,7 +261,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 				enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 3000 });
 			}
 		}
-	}
+	};
 
 	const AntSwitch = withStyles((theme) => ({
 		root: {
@@ -662,13 +662,14 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							key={okr.krId}
 							enableTagging={true}
 							toolbarSettings={toolbarProgressSettings}
-							placeholder={t('notesPlaceholdarText')}
+							placeholder={t('progressNotePlaceholdarText')}
 							handleEditorChange={(value: string) => {
 								setNotesContent(value);
 							}}
 							value={notesContent}
 							isDisabled={progressUpdated}
 						/>
+
 						<Box className='add-cfr-actions'>
 							<OKRButton
 								className='add-cfr-cancel'
@@ -682,7 +683,12 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							<OKRButton
 								className={`add-cfr-save ${(!notesContent || notesContent.trim() === '') && 'btn-disabled'}`}
 								icon={<TickIcon />}
-								disabled={Boolean(notesContent) && (notesContent.trim() === '' || notesContent.trim() === '<p></p>' || notesContent.trim() === '<p><br></p>')}
+								disabled={
+									Boolean(notesContent) &&
+									(notesContent.trim() === '' ||
+										notesContent.trim() === '<p></p>' ||
+										notesContent.trim() === '<p><br></p>')
+								}
 								handleClick={(e: any) => {
 									handleSaveNotes(e);
 								}}
