@@ -165,8 +165,8 @@ export const Notes: React.FC<any> = (props) => {
 				setTimeout(function () {
 					setSavedId(0);
 				}, 5000);
-				setEditedNote({});
 			}
+			setEditedNote({});
 			enqueueSnackbar(response?.data?.messageList?.messageSuccess, {
 				variant: 'success',
 				autoHideDuration: 5000,
