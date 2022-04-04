@@ -134,7 +134,7 @@ export default function TenureNavigation(props) {
 				const cycleDetails = JSON.parse(getLocalStorageItem('cycleDetail'));
 				setOrganizationCycle(cycleDetails);
 				setStepperDetail(cycleDetails);
-				if (getLocalStorageItem('redirectUrl') && !getLocalStorageItem('reloadComplete')) {
+				if (getLocalStorageItem('redirectUrl')) {
 					redirectToUrl();
 				}
 			}
@@ -170,16 +170,11 @@ export default function TenureNavigation(props) {
 				if (redirectUrl.url.includes('Feedback')) {
 					setLocalStorageItem('LoginAs', 'user');
 					history.push(HOME);
-				} else if (redirectUrl.url.includes('KRAcceptDecline')) {
-					const itemArray = redirectUrl.url.split('/');
-					const goalId = itemArray[2] ? itemArray[2] : 0;
-					setLocalStorageItem('highlightGoal', goalId);
+				} else if (redirectUrl.url.toLowerCase().includes('kracceptdecline')) {
 					setLocalStorageItem('LoginAs', 'user');
-					setLocalStorageItem('reloadComplete', 'user');
 					history.push(HOME);
 				} else if (redirectUrl.url.includes('Comments')) {
 					setLocalStorageItem('LoginAs', 'user');
-					setLocalStorageItem('reloadComplete', 'user');
 					history.push(HOME);
 				} else if (redirectUrl.url.includes('Contributors')) {
 					setLocalStorageItem('LoginAs', 'user');
@@ -187,7 +182,6 @@ export default function TenureNavigation(props) {
 					const goalId = itemArray[1] ? itemArray[1] : 0;
 					setLocalStorageItem('highlightGoal', goalId);
 					removeLocalStorageItem('redirectUrl');
-					setLocalStorageItem('reloadComplete', 'user');
 					history.push(HOME);
 				} else if (redirectUrl.url.includes('Organization')) {
 					setLocalStorageItem('LoginAs', 'admin');
@@ -198,12 +192,6 @@ export default function TenureNavigation(props) {
 					const goalId = itemArray[1] ? itemArray[1] : 0;
 					setLocalStorageItem('highlightGoal', goalId);
 					removeLocalStorageItem('redirectUrl');
-					setLocalStorageItem('reloadComplete', 'user');
-					history.push(HOME);
-				} else if (redirectUrl.url.includes('krAssignmentOpenDrawer')) {
-					setLocalStorageItem('LoginAs', 'user');
-					removeLocalStorageItem('redirectUrl');
-					setLocalStorageItem('reloadComplete', 'user');
 					history.push(HOME);
 				} else if (redirectUrl.url.includes('unlockaccount')) {
 					// handles redirection click from email
