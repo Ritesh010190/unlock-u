@@ -105,16 +105,19 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	const [modalCfrData, setModalCfrData] = useState<any>({ type: 1, okr: {}, kr: {} });
 
 	const handleCfrOpen = (event: any, type: number, kr: any, okr: any, tabToOpen?: string) => {
-		setOpenCFR(true);
-		if (tabToOpen) {
-			setCurrentTab(tabToOpen);
+		if (Boolean(okr) || Boolean(kr)){
+			setOpenCFR(true);
+			if (tabToOpen) {
+				setCurrentTab(tabToOpen);
+			}
+			setModalCfrData({
+				type: type,
+				okr: okr,
+				kr: kr,
+			});
 		}
-		setModalCfrData({
-			type: type,
-			okr: okr,
-			kr: kr,
-		});
 	};
+	
 	const handleCfrDrawerClose = (event: any) => {
 		event.preventDefault();
 		setOpenCFR(false);
@@ -145,9 +148,12 @@ export const ObjectiveList: React.FC<any> = (props) => {
 						if (getNoteResponse.data.entity) {
 							if (hightLightNote.goalType === 2) {
 								setLocalStorageItem('highlightGoalKey', hightLightNote.goalId);
+								let findKRGoal = _.filter(listOkrResult.myGoalOkrResponses, {myGoalsDetails: [{goalKeyId: parseInt(hightLightNote.goalId)}]});
+								handleCfrOpen('', hightLightNote.goalType, findKRGoal[0], findKRGoal[0], 'notes');
+							} else {
+								let findGoal = listOkrResult.myGoalOkrResponses.filter((item: any) => item.goalObjectiveId === parseInt(hightLightNote.goalId));
+								handleCfrOpen('', hightLightNote.goalType, findGoal[0], findGoal[0], 'notes');
 							}
-							let findGoal = listOkrResult.myGoalOkrResponses.filter((item: any) => item.goalObjectiveId === parseInt(hightLightNote.goalId));
-							handleCfrOpen('', hightLightNote.goalType, findGoal[0], findGoal[0], 'notes');
 						} else {
 							showApiMsgs(t('noteNotFound'), 'error');
 							removeLocalStorageItem('notesHighlight');

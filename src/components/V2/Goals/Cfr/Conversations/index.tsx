@@ -21,6 +21,7 @@ import {
 } from '../../../../../config/utils';
 import { EditConversations } from './EditConversations';
 import AlertDialog from '../../../../Common/Dialog';
+import { getLocalStorageItem, removeLocalStorageItem } from '../../../../../services/StorageService';
 
 export const Conversations: React.FC<any> = (props) => {
 	const { tabSelected, okr, type, kr, conversationCount, setConversationCount, setLoader, setIsCfrUpdated } = props;
@@ -63,6 +64,17 @@ export const Conversations: React.FC<any> = (props) => {
 
 			if (props.conversationList.pagingInfo?.pageIndex === 1) {
 				setListData(props.conversationList.entityList);
+				let notesHighlight: any = getLocalStorageItem('conversationHighlight');
+				if (Boolean(notesHighlight)) {
+					notesHighlight = JSON.parse(notesHighlight);
+					if (notesHighlight.conversationId > 0) {
+						setSavedId(notesHighlight.conversationId);
+					}
+				}
+				setTimeout(() => {
+					setSavedId(0);
+					removeLocalStorageItem('conversationHighlight');
+				}, 7000);
 			} else {
 				if (props.conversationList.entityList) {
 					setListData([...listData, ...props.conversationList.entityList]);
@@ -72,7 +84,12 @@ export const Conversations: React.FC<any> = (props) => {
 			}
 			setLoader(false);
 		} else {
-			if (props.getConversationStatus === 'pending') {
+				// if (props.getConversationStatus === 'failed') {
+				// 	getConversation();
+				// 	setLoader(true);
+				// }
+			
+			if (props.getConversationStatus === 'pending'){
 				setLoader(true);
 			}
 		}
@@ -85,7 +102,6 @@ export const Conversations: React.FC<any> = (props) => {
 	}, [showEditor]);
 
 	const getSourceId = () => {
-		debugger;
 		let sourceId = 0;
 		if (type === 1) {
 			sourceId = okr.source ? okr.source : okr.goalObjectiveId;
@@ -96,7 +112,6 @@ export const Conversations: React.FC<any> = (props) => {
 	};
 
 	const getConversation = (page = 1) => {
-		debugger;
 		let data = '';
 		let sourceId = getSourceId();
 		if (type === 1) {
