@@ -104,6 +104,7 @@ import {
 	viewPersonalFeedback,
 } from '../../action/personalFeedback';
 import { fetchNotification } from '../../action/notification';
+import { getUserDetails } from '../../action/users';
 
 import {
 	getNotes,
@@ -303,6 +304,7 @@ const mapDispatchToProps = (dispatch) =>
 			UpdateConversation,
 			resetConversationCount,
 			likeConversation,
+			getUserDetails,
 		},
 		dispatch
 	);

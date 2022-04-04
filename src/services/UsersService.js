@@ -20,6 +20,7 @@ import {
 	DELETE_PROFILE_PIC,
 	LICENSE_DETAILS,
 	VALIDATE_BULK_USER,
+	GET_USER_DETAILS,
 } from '../config/api-url';
 
 export const getUsersListAPI = (data) => postRequest(`${LIST_USER}`, data);
@@ -44,3 +45,4 @@ export const updateProfilePasswordAPI = (data) => putRequest(`${UPDATE_PROFILE_P
 export const deleteProfilePicAPI = (data) => deleteRequest(`${DELETE_PROFILE_PIC}`, data);
 export const userLogin = (data, queryString) => postRequest(`${LIST_USER}?${queryString}`, data);
 export const validateBulkFileUploadAPI = (data) => postRequest(`${VALIDATE_BULK_USER}`, data);
+export const getUserDetailsApi = (data) => getRequest(`${GET_USER_DETAILS}?${data}`, data);

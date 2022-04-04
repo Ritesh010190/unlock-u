@@ -43,11 +43,16 @@ export const ReadMore = (props) => {
 	const redirectPeopleTag = (e) => {
 		const hasClass = e.target.classList.contains('tagged-name');
 		if (hasClass) {
-			let taggedUser = { employeeId: e.target.getAttribute('rel') };
-
-			setLocalStorageItem('currentUser', JSON.stringify(taggedUser));
-			props.history.push(USER_VIEW);
-			props.updateRoute(USER_VIEW);
+			let taggedUser = e.target.getAttribute('rel');
+			props.getUserDetails(`empId=${taggedUser}`).then((resp) => {
+				if (resp && resp.status === 200) {
+					if (resp.data.entityList && resp.data.entityList.length > 0) {
+						setLocalStorageItem('currentUser', JSON.stringify(resp.data.entityList[0]));
+						props.history.push(USER_VIEW);
+						props.updateRoute(USER_VIEW);
+					}
+				}
+			});
 		}
 	};
 	return (
