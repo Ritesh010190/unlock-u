@@ -230,6 +230,9 @@ export const Tasks: React.FC<any> = (props) => {
 						placeholderText={t('addTaskPlaceholdarText')}
 						setEditorText={setTaskText}
 						editorText={taskText}
+						showEditor={false}
+						setShowEditor={() => {}}
+						maxLength={150}
 					/>
 				)}
 				<Box className='count-head'>
@@ -323,7 +326,7 @@ export const Tasks: React.FC<any> = (props) => {
 					<NoRecord
 						{...props}
 						noRecordHead={t('noTaskHead')}
-						noRecordMsg={canEditOrModify() ? t('noTaskMessage') : t('noTaskCreated')}
+						noRecordMsg={canEditOrModify() ? t('noTaskMessage') : ''}
 						noRecordImg={NotesImg}
 						noImgWidth={148}
 					/>

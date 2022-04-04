@@ -59,6 +59,7 @@ import {
 	taskCompleted,
 	resetTasks,
 	postProgressConversation,
+	getConversationById,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import { addAlignmentFilter, updateObjetciveDueDate } from '../../action/alignment';
@@ -106,7 +107,19 @@ import {
 } from '../../action/personalFeedback';
 import { fetchNotification } from '../../action/notification';
 
-import { getNotes, addNotes, deleteNotes, UpdateNotes, resetCount } from '../../action/cfr';
+import {
+	getNotes,
+	addNotes,
+	deleteNotes,
+	UpdateNotes,
+	resetCount,
+	getConversation,
+	addConversation,
+	deleteConversation,
+	UpdateConversation,
+	resetConversationCount,
+	likeConversation,
+} from '../../action/cfr';
 import { fetchDirectsReportsMap, resetAlignment } from '../../action/alignment';
 
 const mapStateToProps = (state) => {
@@ -178,6 +191,8 @@ const mapStateToProps = (state) => {
 		taskStatus: state.okrReducer.taskStatus,
 		notesList: state.cfrReducer.notesList,
 		getNotesStatus: state.cfrReducer.getNotesStatus,
+		conversationList: state.cfrReducer.conversationList,
+		getConversationStatus: state.cfrReducer.getConversationStatus,
 	};
 };
 
@@ -285,6 +300,13 @@ const mapDispatchToProps = (dispatch) =>
 			deleteNotes,
 			UpdateNotes,
 			postProgressConversation,
+			getConversation,
+			addConversation,
+			deleteConversation,
+			UpdateConversation,
+			resetConversationCount,
+			likeConversation,
+			getConversationById,
 		},
 		dispatch
 	);

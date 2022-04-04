@@ -216,8 +216,9 @@ export default function AppRoutes(props) {
 			setLocalStorageItem('empId', empId);
 		} else if (urlType === 'conversations') {
 			const conversationId = urlItem[1] ? parseInt(urlItem[1]) : 0;
-			const goalId = urlItem[2] ? parseInt(urlItem[2]) : 0;
-			const employeeId = urlItem[3] ? parseInt(urlItem[3]) : 0;
+			const goalType = urlItem[2] ? parseInt(urlItem[2]) : 0;
+			const goalId = urlItem[3] ? parseInt(urlItem[3]) : 0;
+			const employeeId = urlItem[4] ? parseInt(urlItem[4]) : 0;
 			if (conversationId > 0 && employeeId > 0) {
 				removeLocalStorageItem('currentUser');
 				setLocalStorageItem(
@@ -225,6 +226,7 @@ export default function AppRoutes(props) {
 					JSON.stringify({
 						url: USER_VIEW,
 						conversationId: conversationId,
+						goalType: goalType,
 						goalId: goalId,
 						employeeId: employeeId,
 					}),

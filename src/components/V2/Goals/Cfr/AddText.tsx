@@ -8,10 +8,12 @@ import { RichTextWithTagging } from '../../../Common/cfr/RichTextWithTagging';
 import { useState, useEffect } from 'react';
 import SfEditor from '../../../Admin/CommonComponent/SfEditor/SfEditor';
 import { toolbarTaggingSettings } from '../../../Admin/CommonComponent/SfEditor/SfEditorEnum';
+import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../../../config/utils';
 
 export const AddText: React.FC<any> = (props) => {
 	const {
 		showAvatar,
+		avatarUserDetails,
 		placeholderText,
 		handleSave,
 		tabSelected,
@@ -28,6 +30,7 @@ export const AddText: React.FC<any> = (props) => {
 		maxLength,
 		disableBtn,
 		setDisableBtn,
+		uploadCase,
 	} = props;
 	const { t } = useTranslation();
 	const [errorText, setErrorText] = useState<any>('');
@@ -44,11 +47,25 @@ export const AddText: React.FC<any> = (props) => {
 		<Box className={`add-cfr-text ${showEditor ? 'editor-visible' : ''}`}>
 			{!showEditor && (
 				<>
-					{showAvatar && <Avatar alt='User Avtar'>SG</Avatar>}
+					{showAvatar && (
+						<>
+							{avatarUserDetails.imagePath ? (
+								<Avatar src={avatarUserDetails.imagePath} />
+							) : (
+								<Avatar
+									style={{
+										backgroundColor: getRandomBackgroundColor(avatarUserDetails.backGroundColorCode),
+										color: getRandomColor(avatarUserDetails.colorCode),
+									}}
+								>
+									{getUserName(avatarUserDetails)}
+								</Avatar>
+							)}
+						</>
+					)}
 					<TextField
 						id='cfr-add-field'
 						value={editorText}
-						autoFocus
 						fullWidth
 						placeholder={placeholderText}
 						onChange={(e) => setEditorText(e.target.value)}
@@ -68,23 +85,42 @@ export const AddText: React.FC<any> = (props) => {
 			)}
 
 			{showEditor && (
-				<Box className='cfr-editior-pane'>
-					<Box className='cfr-control-section' id='rteImage'>
-						<SfEditor
-							{...props}
-							enableTagging={true}
-							toolbarSettings={toolbarTaggingSettings}
-							placeholder={placeholderText}
-							handleEditorChange={(value: string) => {
-								setEditorText(value);
-								setErrorText('');
-							}}
-							value={editorText}
-							setImageList={setImageList}
-							imageList={imageList}
-						/>
+				<>
+					{showAvatar && (
+						<>
+							{avatarUserDetails.imagePath ? (
+								<Avatar src={avatarUserDetails.imagePath} />
+							) : (
+								<Avatar
+									style={{
+										backgroundColor: getRandomBackgroundColor(avatarUserDetails.backGroundColorCode),
+										color: getRandomColor(avatarUserDetails.colorCode),
+									}}
+								>
+									{getUserName(avatarUserDetails)}
+								</Avatar>
+							)}
+						</>
+					)}
+					<Box className='cfr-editior-pane'>
+						<Box className='cfr-control-section' id='rteImage'>
+							<SfEditor
+								{...props}
+								enableTagging={true}
+								toolbarSettings={toolbarTaggingSettings}
+								placeholder={placeholderText}
+								handleEditorChange={(value: string) => {
+									setEditorText(value);
+									setErrorText('');
+								}}
+								value={editorText}
+								setImageList={setImageList}
+								imageList={imageList}
+								uploadCase={uploadCase}
+							/>
+						</Box>
 					</Box>
-				</Box>
+				</>
 			)}
 
 			<Box className='add-cfr-actions'>

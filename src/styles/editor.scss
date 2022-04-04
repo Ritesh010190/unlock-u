@@ -38,7 +38,7 @@
 					a {
 						color: $color1;
 					}
-					em{
+					em {
 						font-style: italic;
 					}
 				}
@@ -55,6 +55,14 @@
 				}
 			}
 			.e-dialog {
+				.e-img-content {
+					.e-file-container {
+						.e-file-name,
+						.e-file-type {
+							display: none;
+						}
+					}
+				}
 				.e-btn.e-primary {
 					min-width: 6em;
 					@include border-radius(30px);

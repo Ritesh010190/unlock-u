@@ -11,14 +11,13 @@ import { ReadMore } from '../ReadMore';
 import { AddText } from '../AddText';
 import { useSnackbar } from 'notistack';
 import { Enums } from '../../../../../config/enums';
-import { DialogComponent } from '../../../../Admin/CommonComponent/DialogComponent';
 import { getCurrentUserDetails, getTime } from '../../../../../config/utils';
 import { EditNotes } from './EditNotes';
 import AlertDialog from '../../../../Common/Dialog';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../../../../services/StorageService';
 
 export const Notes: React.FC<any> = (props) => {
-	const { tabSelected, okr, type, kr, notesCount, setNotesCount, setLoader } = props;
+	const { tabSelected, okr, type, kr, notesCount, setNotesCount, setLoader, setIsCfrUpdated } = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
 	const [showEditor, setShowEditor] = useState(false);
@@ -159,8 +158,8 @@ export const Notes: React.FC<any> = (props) => {
 		images.forEach((value: any) => {
 			if (payload.description.includes(value.filePath)) {
 				payload.assignedFiles.push({
-					storageFileName: value.filePath,
-					fileName: value.filePath.substring(value.filePath.lastIndexOf('/') + 1),
+					storageFileName: value.filePath.substring(value.filePath.lastIndexOf('/') + 1),
+					fileName: value.fileName,
 					filePath: value.filePath,
 				});
 			}
@@ -172,10 +171,13 @@ export const Notes: React.FC<any> = (props) => {
 			response = await props.addNotes(payload);
 		}
 		if (response.data.status === Enums.STATUS_SUCCESS) {
-			setSavedId(response.data?.entity?.noteId);
-			setTimeout(function () {
-				setSavedId(0);
-			}, 5000);
+			setIsCfrUpdated(true);
+			if (!editedNote.noteId) {
+				setSavedId(response.data?.entity?.noteId);
+				setTimeout(function () {
+					setSavedId(0);
+				}, 5000);
+			}
 			setEditedNote({});
 			enqueueSnackbar(response?.data?.messageList?.messageSuccess, {
 				variant: 'success',
@@ -222,6 +224,7 @@ export const Notes: React.FC<any> = (props) => {
 		let data = `noteId=${editedNote.noteId}`;
 		const deleteTaskResponse = await props.deleteNotes(data);
 		if (Boolean(deleteTaskResponse) && deleteTaskResponse.data.status === 200) {
+			setIsCfrUpdated(true);
 			enqueueSnackbar(t('noteDeleted'), {
 				variant: 'success',
 				autoHideDuration: 5000,
@@ -339,13 +342,7 @@ export const Notes: React.FC<any> = (props) => {
 							<NoRecord
 								{...props}
 								noRecordHead={t('noNotesHead')}
-								noRecordMsg={
-									!canEditOrModify()
-										? type === 1
-											? t('noNotesPeopleOkrMessage')
-											: t('noNotesPeopleKrMessage')
-										: t('noNotesMessage')
-								}
+								noRecordMsg={!canEditOrModify() ? '' : t('noNotesMessage')}
 								noRecordImg={NotesImg}
 								noImgWidth={148}
 							/>

@@ -191,6 +191,14 @@
 						&:hover {
 							background-color: transparent;
 						}
+						&.Mui-disabled {
+							cursor: default;
+							svg {
+								path {
+									fill: $color2Light1;
+								}
+							}
+						}
 					}
 				}
 			}
@@ -463,13 +471,15 @@
 						svg {
 							width: 16px;
 							height: 16px;
-							margin-right: 5px;
 							path {
 								fill: $color1;
 							}
 						}
-						&:hover{
+						&:hover {
 							background: transparent;
+						}
+						.MuiTouchRipple-root {
+							display: none;
 						}
 					}
 					&:hover {
@@ -655,12 +665,16 @@
 				margin: 0;
 				.MuiChip-root {
 					height: 23px;
-					margin: 0 0.5em;
+					margin: 0 0 0 0.5em;
 					padding: 0;
 					background: #e5eabe;
 					color: #798902;
 					@include border-radius(12px);
 					border: 1.4px solid #fff;
+				}
+				.MuiChip-icon {
+					margin-left: 10px;
+					margin-right: -8px;
 				}
 			}
 		}
