@@ -4,7 +4,7 @@ import { Badge, Box, Tab, Tabs } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { ConversationIcon, NotesIcon, TasksIcon } from '../../../../config/svg/CommonSvg';
 import { PersonalFeedbackIcon } from '../../../../config/svg/PersonalFeedbackSvg';
-import { isConversationDisabled } from '../../../../config/utils';
+import { isConversationDisabled, isConversationUnread } from '../../../../config/utils';
 
 export const CfrTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;
@@ -42,7 +42,7 @@ export const CfrTabs: React.FC<any> = (props) => {
 		<Tabs className='okr-drawer-tabs' value={tabSelected} onChange={handleTabChange} aria-label='Cfr Tabs'>
 			<Tab
 				icon={
-					<Badge variant='dot' className='dot-bubble' color='secondary' invisible={true}>
+					<Badge variant='dot' className='dot-bubble' color='secondary' invisible={isConversationUnread(type, okr, kr) ? false : true}>
 						<ConversationIcon />
 					</Badge>
 				}
