@@ -191,7 +191,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		if (props.teamsOkrProgressStatus === 'success') {
 			setTimeout(() => {
 				const element = document.getElementById(`myGoal${highlightTeamsOkrId}`);
-
 				if (element) {
 					element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
 				}
