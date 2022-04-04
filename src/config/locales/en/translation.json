@@ -1075,6 +1075,7 @@
 	"noTaskHead":"No Tasks has been recorded yet",
 	"noTaskMessage":"Create a list of items to achieve this OKR.",
 	"conversationPlaceholdarText":"Whats on your mind? @mention people",
+	"conversationPeoplePlaceholdarText":"Join the conversation... @mention people",
 	"notesPlaceholdarText":"Write a Note and @mention people",
 	"addTaskPlaceholdarText":"Add Task",
 	"taskCompletedText":"{{currentTask}} of {{totalTask}} Tasks Completed",
