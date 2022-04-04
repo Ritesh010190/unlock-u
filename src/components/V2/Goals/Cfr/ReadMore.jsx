@@ -39,12 +39,12 @@ export const ReadMore = (props) => {
 			window.removeEventListener('load', debouncedCheck);
 		};
 	}, [containerRef]);
-	
+
 	const redirectPeopleTag = (e) => {
 		const hasClass = e.target.classList.contains('tagged-name');
-		if(hasClass){
-			let taggedUser = {employeeId :e.target.getAttribute('rel')}
-			
+		if (hasClass) {
+			let taggedUser = { employeeId: e.target.getAttribute('rel') };
+
 			setLocalStorageItem('currentUser', JSON.stringify(taggedUser));
 			props.history.push(USER_VIEW);
 			props.updateRoute(USER_VIEW);
@@ -57,7 +57,9 @@ export const ReadMore = (props) => {
 					ref={containerRef}
 					className={`long-text ${clamped ? 'truncate' : ''}`}
 					dangerouslySetInnerHTML={{ __html: props.text }}
-					onClick={(e) => {redirectPeopleTag(e)}}
+					onClick={(e) => {
+						redirectPeopleTag(e);
+					}}
 				></Box>
 			) : (
 				<Box ref={containerRef} className={`long-text ${clamped ? 'truncate' : ''}`}>
