@@ -236,6 +236,9 @@ export const TASK_COMPLETED = `${OkrTask}/task/taskCompleted`;
 
 export const GET_NOTES = `${okrNote}/notes`;
 export const UPLOAD_NOTES_FILES = `${okrNote}/notes/UploadNotes`;
+export const POST_PROGRESS_CONVERSATION = `${okrConversation}/conversation`;
+export const GET_NOTEBY_ID = `${okrNote}/notes/IsEmployeeTag`;
+export const GET_CONVERSATION_BY_ID = `${okrConversation}/conversation/IsEmployeeTag`;
 
 //Conversation
 export const GET_CONVERSATION = `${okrConversation}/conversation`;

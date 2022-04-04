@@ -1682,6 +1682,30 @@
 				}
 			}
 		}
+		#rteSection.rte-control-section {
+			.e-toolbar-wrapper {
+				display: none;
+			}
+			.e-richtexteditor.e-rte-tb-expand {
+				@include border-radius(6px 6px 0px 6px);
+				.e-rte-content {
+					border: 0px;
+					@include border-radius(6px);
+					.tagged-name {
+						color: $color1;
+					}
+					.rte-placeholder {
+						padding: 8px !important;
+						color: $color3;
+					}
+					.e-content {
+						padding: 8px !important;
+						max-height: 100px;
+						@include custom-scrollbar;
+					}
+				}
+			}
+		}
 	}
 }
 .welcome-wrap-content {

@@ -140,14 +140,14 @@ export const Goals: React.FC<any> = (props) => {
 		removeLocalStorageItem('showCallouts');
 		props.updateCalloutPanel('');
 
-		if (getCycle.cycleId && getCycle.year) {
+		if (getCycle && getCycle.cycleId && getCycle.year) {
 			if (getCycle.cycleId === cycleId && props.listOkrSuccess === '') {
 				props.getOnboardingCount();
 				props.getOkrMasterData();
 				props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
 				fetchOkr(true);
 			}
-		} else if (!getCycle.cycleId) {
+		} else {
 			props.getOnboardingCount();
 			props.getOkrMasterData();
 			props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
@@ -193,6 +193,7 @@ export const Goals: React.FC<any> = (props) => {
 				}
 
 				//==== check is highlightGoal is set and goal is exits in the list
+				removeLocalStorageItem('reloadComplete');
 				let highlightGoalId: any = getLocalStorageItem('highlightGoal');
 				let highlightKR: any = getLocalStorageItem('goalType');
 				if (getLocalStorageItem('highlightGoal')) {

@@ -55,6 +55,9 @@ import {
 	DELETE_TASK,
 	UPDATE_TASK,
 	TASK_COMPLETED,
+	POST_PROGRESS_CONVERSATION,
+	GET_NOTEBY_ID,
+	GET_CONVERSATION_BY_ID,
 } from '../config/api-url';
 
 export const getObjectiveListApi = (data) => getRequest(`${OKR_LISTING}?${data}`, data);
@@ -134,3 +137,6 @@ export const deleteTaskAPI = (data) => deleteRequest(`${DELETE_TASK}?${data}`, d
 export const updateTaskAPI = (data) => putRequest(`${UPDATE_TASK}`, data);
 export const postTaskAPI = (data) => postRequest(`${UPDATE_TASK}`, data);
 export const taskCompletedAPI = (data) => putRequest(`${TASK_COMPLETED}`, data);
+export const postProgressConversationAPI = (data) => postRequest(`${POST_PROGRESS_CONVERSATION}`, data);
+export const getNoteByIdAPI = (data) => getRequest(`${GET_NOTEBY_ID}?${data}`, data);
+export const getConversationByIdAPI = (data) => getRequest(`${GET_CONVERSATION_BY_ID}?${data}`, data);
