@@ -147,10 +147,10 @@ export default function TenureNavigation(props) {
 			redirectUrl = JSON.parse(redirectUrl);
 			if (redirectUrl.url && redirectUrl.url.includes('people-view')) {
 				setLocalStorageItem('LoginAs', 'user');
-				if(redirectUrl.noteId && redirectUrl.noteId > 0){
+				if (redirectUrl.noteId && redirectUrl.noteId > 0) {
 					setLocalStorageItem('notesHighlight', JSON.stringify(redirectUrl));
 				}
-				if(redirectUrl.conversationId && redirectUrl.conversationId > 0){
+				if (redirectUrl.conversationId && redirectUrl.conversationId > 0) {
 					setLocalStorageItem('conversationHighlight', JSON.stringify(redirectUrl));
 				}
 				const data = 'empId=' + redirectUrl.employeeId;
@@ -359,8 +359,8 @@ export default function TenureNavigation(props) {
 		setLocalStorageItem('cycleStartDate', quarterData.startDate);
 
 		history.push(props.location.pathname);
-        props.updateRoute(props.location.pathname);
-        props.handleToggle(2);
+		props.updateRoute(props.location.pathname);
+		props.handleToggle(2);
 	};
 
 	const updateCurrentSelected = (id) => {

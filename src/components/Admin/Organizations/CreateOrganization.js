@@ -144,15 +144,8 @@ export default function CreateOrganization(props) {
 	};
 
 	const checkForUpdate = () => {
-		const {
-			organisationName,
-			organisationLeader,
-			cycleDurationId,
-			isPrivate,
-			leaderName,
-			logoName,
-			imagePath,
-		} = updateData;
+		const { organisationName, organisationLeader, cycleDurationId, isPrivate, leaderName, logoName, imagePath } =
+			updateData;
 
 		if (
 			organisationName !== orgData.organisationName ||

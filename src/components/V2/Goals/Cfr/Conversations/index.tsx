@@ -84,12 +84,12 @@ export const Conversations: React.FC<any> = (props) => {
 			}
 			setLoader(false);
 		} else {
-				// if (props.getConversationStatus === 'failed') {
-				// 	getConversation();
-				// 	setLoader(true);
-				// }
-			
-			if (props.getConversationStatus === 'pending'){
+			// if (props.getConversationStatus === 'failed') {
+			// 	getConversation();
+			// 	setLoader(true);
+			// }
+
+			if (props.getConversationStatus === 'pending') {
 				setLoader(true);
 			}
 		}
