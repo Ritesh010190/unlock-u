@@ -106,6 +106,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	const [openObjDrawer, setOpenObjDrawer] = useState<Boolean>(false);
 	const [dataBeforeEdit, setDataBeforeEdit] = useState<any>();
 	const [showEditLoader, setShowEditLoader] = useState<any>({ status: '', id: 0 });
+	const [progressUpdated, setProgressUpdated] = useState<boolean>(false);
 	const [addContributorAnchorEl, setAddContributorAnchorEl] = useState<HTMLElement | null>(null);
 	const [customStyle, setCustomStyle] = useState<Boolean>(false);
 	const [addContributorOpen, setAddContributorOpen] = useState<boolean>(false);
@@ -895,6 +896,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			const data = `empId=${userDetail.employeeId}&cycle=${currentCycleId}&year=${selectedYear}`;
 			props.getDashboardProgress(data, true);
 			props.getDeltaScore(data, false);
+			setProgressUpdated(true);
 		} else {
 			setShowEditLoader({ status: '', id: 0 });
 		}
@@ -1232,6 +1234,8 @@ export const OkrListing: React.FC<any> = (props) => {
 																		setOpenDrawer={setOpenDrawer}
 																		showEditLoader={showEditLoader}
 																		t={t}
+																		progressUpdated={progressUpdated}
+																		setProgressUpdated={setProgressUpdated}
 																		updateProgress={updateProgress}
 																		handleAddUserClick={handleAddUserClick}
 																		handleBecomeAContributorClick={handleBecomeAContributorClick}
@@ -1349,6 +1353,8 @@ export const OkrListing: React.FC<any> = (props) => {
 																		showGoalAndKrAttribute={showGoalAndKrAttribute}
 																		showEditLoader={showEditLoader}
 																		t={t}
+																		progressUpdated={progressUpdated}
+																		setProgressUpdated={setProgressUpdated}
 																		updateProgress={updateProgress}
 																		handleAddUserClick={handleAddUserClick}
 																		handleBecomeAContributorClick={handleBecomeAContributorClick}
