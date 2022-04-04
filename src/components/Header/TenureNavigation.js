@@ -175,8 +175,6 @@ export default function TenureNavigation(props) {
 					setLocalStorageItem('LoginAs', 'user');
 					const itemArray = redirectUrl.url.split('/');
 					const goalId = itemArray[2] ? itemArray[2] : 0;
-					const goalType = itemArray[1] ? itemArray[1] : 0;
-					setLocalStorageItem('goalType', goalType);
 					setLocalStorageItem('highlightGoal', goalId);
 					setLocalStorageItem('reloadComplete', 'user');
 					history.push(HOME);
