@@ -7,7 +7,6 @@ import { removeLocalStorageItem } from '../../../services/StorageService';
 import { editOkrs } from '../../Admin/AdminConstant';
 import { OKRButton } from '../../Common/OKRButton';
 import { OKRDrawer } from '../../Common/OKRDrawer';
-import { Cfr } from './Cfr';
 import './style.scss';
 
 export const OkrFieldActions: React.FC<any> = (props) => {

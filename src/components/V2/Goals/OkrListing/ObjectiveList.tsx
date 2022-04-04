@@ -121,6 +121,11 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	const handleCfrDrawerClose = (event: any) => {
 		event.preventDefault();
 		setOpenCFR(false);
+		if (modalCfrData.type === 1 && modalCfrData?.okr?.isUnreadConversation === true) {
+			modalCfrData.okr.isUnreadConversation = false;
+		} else if (modalCfrData.type === 2 && modalCfrData?.kr?.isUnreadConversation === true) {
+			modalCfrData.kr.isUnreadConversation = false;
+		}
 	};
 
 	useEffect(() => {

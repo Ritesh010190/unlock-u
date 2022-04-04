@@ -1075,6 +1075,7 @@
 	"noTaskHead":"No Tasks has been recorded yet",
 	"noTaskMessage":"Create a list of items to achieve this OKR.",
 	"conversationPlaceholdarText":"Whats on your mind? @mention people",
+	"conversationPeoplePlaceholdarText":"Join the conversation... @mention people",
 	"notesPlaceholdarText":"Write a Note and @mention people",
 	"addTaskPlaceholdarText":"Add Task",
 	"taskCompletedText":"{{currentTask}} of {{totalTask}} Tasks Completed",
@@ -1103,5 +1104,6 @@
 	"conversationsPlaceholdarText":"Whats on your mind? @mention people",
 	"conversationsRequired":"Please enter conversations description",
 	"deleteConversationPrompt":"You are about to delete the message. Are you sure?",
-	"conversationDisabled":"Conversation can be initiated only after OKR is submitted"
+	"conversationDisabled":"Conversation can be initiated only after OKR is submitted",
+	"conversationDeleted":"Conversation deleted successfully."
 }

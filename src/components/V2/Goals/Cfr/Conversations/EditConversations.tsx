@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { AddText } from '../AddText';
 
 export const EditConversations: React.FC<any> = (props) => {
-	const { description, createConversation, setEditedConversation, editedConversation } = props;
+	const { description, createConversation, setEditedConversation, editedConversation, canEditOrModify } = props;
 	const [showEditEditor, setShowEditEditor] = useState(true);
 	const [editedConversationsContent, setEditedConversationsContent] = React.useState<string>('');
 	const [editedImageList, setEditedImageList] = useState<any[]>([]);
@@ -23,7 +23,7 @@ export const EditConversations: React.FC<any> = (props) => {
 				showEditor={showEditEditor}
 				setShowEditor={setShowEditEditor}
 				showAvatar={false}
-				placeholderText={t('conversationsPlaceholdarText')}
+				placeholderText={canEditOrModify() ? t('conversationPlaceholdarText') : t('conversationPeoplePlaceholdarText')}
 				setEditorText={setEditedConversationsContent}
 				editorText={editedConversationsContent}
 				handleSave={(e: any) => {
