@@ -265,8 +265,11 @@
 		.cfr-tab-inner-head {
 			.add-cfr-text {
 				.add-cfr-actions {
-					padding-left: 50px;
+					padding-left: 50px;					
 				}
+				.cfr-editior-pane {
+                    width: calc(100% - 48px);
+                }
 			}
 		}
 	}
@@ -503,6 +506,7 @@
 			line-height: $lineHeightH4;
 			font-size: $textSize3;
 			font-family: $fontFamily;
+			word-break: break-word;
 			//margin-bottom: 0.5em;
 			h1 {
 				color: $color3;
