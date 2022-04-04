@@ -367,7 +367,7 @@ export const Conversations: React.FC<any> = (props) => {
 																	setEditedConversation={setEditedConversation}
 																/>
 															) : (
-																<ReadMore text={item.description} isHtmlContent={true} />
+																<ReadMore {...props} text={item.description} isHtmlContent={true} />
 															)}
 														</Box>
 														{/* <Chip className={'progress-notes'} label={t('progressNoteLabel')} /> */}

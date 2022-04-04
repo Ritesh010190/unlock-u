@@ -2,6 +2,8 @@ import React, { useState, useRef, useEffect } from 'react';
 import lodash from 'lodash';
 import { OKRButton } from '../../../Common/OKRButton';
 import { Box } from '@material-ui/core';
+import { USER_VIEW } from '../../../../config/app-url';
+import { setLocalStorageItem } from '../../../../services/StorageService';
 
 export const ReadMore = (props) => {
 	const [clamped, setClamped] = useState(true);
@@ -37,6 +39,17 @@ export const ReadMore = (props) => {
 			window.removeEventListener('load', debouncedCheck);
 		};
 	}, [containerRef]);
+	
+	const redirectPeopleTag = (e) => {
+		const hasClass = e.target.classList.contains('tagged-name');
+		if(hasClass){
+			let taggedUser = {employeeId :e.target.getAttribute('rel')}
+			
+			setLocalStorageItem('currentUser', JSON.stringify(taggedUser));
+			props.history.push(USER_VIEW);
+			props.updateRoute(USER_VIEW);
+		}
+	};
 	return (
 		<>
 			{props.isHtmlContent ? (
@@ -44,6 +57,7 @@ export const ReadMore = (props) => {
 					ref={containerRef}
 					className={`long-text ${clamped ? 'truncate' : ''}`}
 					dangerouslySetInnerHTML={{ __html: props.text }}
+					onClick={(e) => {redirectPeopleTag(e)}}
 				></Box>
 			) : (
 				<Box ref={containerRef} className={`long-text ${clamped ? 'truncate' : ''}`}>

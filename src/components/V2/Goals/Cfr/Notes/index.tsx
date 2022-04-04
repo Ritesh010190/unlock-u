@@ -283,7 +283,7 @@ export const Notes: React.FC<any> = (props) => {
 													<>
 														<Box className='cfr-list-content'>
 															<Box className='collapse-content'>
-																<ReadMore text={item.description} isHtmlContent={true} />
+																<ReadMore {...props} text={item.description} isHtmlContent={true} />
 															</Box>
 
 															<Box className='timestamp'>
