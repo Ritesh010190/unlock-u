@@ -1102,5 +1102,6 @@
 	"conversationsPlaceholdarText":"Whats on your mind? @mention people",
 	"conversationsRequired":"Please enter conversations description",
 	"deleteConversationPrompt":"You are about to delete the message. Are you sure?",
-	"conversationDisabled":"Conversation can be initiated only after OKR is submitted"
+	"conversationDisabled":"Conversation can be initiated only after OKR is submitted",
+	"conversationDeleted":"Conversation deleted successfully."
 }
