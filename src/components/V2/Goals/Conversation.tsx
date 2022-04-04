@@ -20,7 +20,12 @@ export const Conversation: React.FC<any> = (props) => {
 				className={`conversation-btn`}
 				disabled={isConversationDisabled(type, okr, kr)}
 				icon={
-					<Badge variant='dot' className='dot-bubble' color='secondary' invisible={isConversationUnread(type, okr, kr) ? false : true}>
+					<Badge
+						variant='dot'
+						className='dot-bubble'
+						color='secondary'
+						invisible={isConversationUnread(type, okr, kr) ? false : true}
+					>
 						<ConversationIcon />
 					</Badge>
 				}

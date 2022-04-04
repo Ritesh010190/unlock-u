@@ -42,7 +42,12 @@ export const CfrTabs: React.FC<any> = (props) => {
 		<Tabs className='okr-drawer-tabs' value={tabSelected} onChange={handleTabChange} aria-label='Cfr Tabs'>
 			<Tab
 				icon={
-					<Badge variant='dot' className='dot-bubble' color='secondary' invisible={isConversationUnread(type, okr, kr) ? false : true}>
+					<Badge
+						variant='dot'
+						className='dot-bubble'
+						color='secondary'
+						invisible={isConversationUnread(type, okr, kr) ? false : true}
+					>
 						<ConversationIcon />
 					</Badge>
 				}
