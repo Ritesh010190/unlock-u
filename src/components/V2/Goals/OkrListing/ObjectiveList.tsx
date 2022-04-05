@@ -138,12 +138,12 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	}, [openCFR]);
 
 	useEffect(() => {
-		let testDa = getLocalStorageItem('isNoteRedirection');
+		let isNoteRedirection = getLocalStorageItem('isNoteRedirection');
 		if (
 			props.listOkrSuccess === 'success' && 
 			listOkrResult.myGoalOkrResponses.length && 
 			listOkrResult.myGoalOkrResponses[0].employeeId !== userDetail?.employeeId &&
-			!testDa
+			!isNoteRedirection
 		) {
 			setLocalStorageItem('isNoteRedirection', 'true');
 			getNotesByNoteId();
