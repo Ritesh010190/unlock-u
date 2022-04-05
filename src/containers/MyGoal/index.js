@@ -108,7 +108,10 @@ import {
 	UpdateConversation,
 	resetConversationCount,
 	likeConversation,
+	resetConversation,
+	resetNotes,
 } from '../../action/cfr';
+import { getUserDetails } from '../../action/users';
 
 const mapStateToProps = (state) => {
 	return {
@@ -269,6 +272,9 @@ const mapDispatchToProps = (dispatch) =>
 			UpdateConversation,
 			resetConversationCount,
 			likeConversation,
+			getUserDetails,
+			resetConversation,
+			resetNotes,
 		},
 		dispatch
 	);

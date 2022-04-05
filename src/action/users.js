@@ -20,6 +20,7 @@ import {
 	deleteProfilePicAPI,
 	getLicenseAPI,
 	validateBulkFileUploadAPI,
+	getUserDetailsApi,
 } from '../services/UsersService';
 import { showLoader } from './common';
 
@@ -231,5 +232,11 @@ export const refetchLicenceDetails = (error) => ({
 export const validateBulkFileUpload = (data) => {
 	return () => {
 		return validateBulkFileUploadAPI(data);
+	};
+};
+
+export const getUserDetails = (data) => {
+	return () => {
+		return getUserDetailsApi(data);
 	};
 };

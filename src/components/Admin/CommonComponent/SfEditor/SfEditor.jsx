@@ -182,7 +182,6 @@ export default class SfEditor extends React.Component {
 			} else {
 				cb([]);
 			}
-			console.log(entityList);
 		}
 	};
 
