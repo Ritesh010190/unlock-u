@@ -138,15 +138,23 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	}, [openCFR]);
 
 	useEffect(() => {
-		if (props.listOkrSuccess === 'success') {
+		let testDa = getLocalStorageItem('isNoteRedirection');
+		if (
+			props.listOkrSuccess === 'success' && 
+			listOkrResult.myGoalOkrResponses.length && 
+			listOkrResult.myGoalOkrResponses[0].employeeId !== userDetail?.employeeId &&
+			!testDa
+		) {
+			setLocalStorageItem('isNoteRedirection', 'true');
 			getNotesByNoteId();
 		}
 	}, [props.listOkrSuccess]);
 
 	const getNotesByNoteId = async () => {
-		if (props.listOkrSuccess === 'success' && !openCFR) {
+		if (!openCFR) {
 			let hightLightNote: any = getLocalStorageItem('notesHighlight');
 			let hightLightConversation: any = getLocalStorageItem('conversationHighlight');
+			
 			if (Boolean(hightLightNote)) {
 				hightLightNote = JSON.parse(hightLightNote);
 				if (hightLightNote && hightLightNote.noteId && listOkrResult.myGoalOkrResponses.length) {
@@ -720,9 +728,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				{...provided.draggableProps}
 				{...provided.dragHandleProps}
 				className={
-					getLocalStorageItem('goalType') ||
-					okr.goalObjectiveId === highlightGoalId ||
-					okr.goalObjectiveId === highlightTeamsOkrId
+					(getLocalStorageItem('goalType') && okr.goalObjectiveId === highlightGoalId) ||
+						okr.goalObjectiveId === highlightTeamsOkrId
 						? 'my-obj-listing-content drafted-okr-content newly-highlighted'
 						: maxObjectiveId && okr.goalObjectiveId > maxObjectiveId
 						? 'newly-highlighted my-obj-listing-content drafted-okr-content'
