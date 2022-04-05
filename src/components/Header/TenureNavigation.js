@@ -147,12 +147,12 @@ export default function TenureNavigation(props) {
 			redirectUrl = JSON.parse(redirectUrl);
 			if (redirectUrl.url && redirectUrl.url.includes('people-view')) {
 				setLocalStorageItem('LoginAs', 'user');
-				if(redirectUrl.noteId && redirectUrl.noteId > 0){
-                    setLocalStorageItem('notesHighlight', JSON.stringify(redirectUrl));
-                }
-                if(redirectUrl.conversationId && redirectUrl.conversationId > 0){
-                    setLocalStorageItem('conversationHighlight', JSON.stringify(redirectUrl));
-                }
+				if (redirectUrl.noteId && redirectUrl.noteId > 0) {
+					setLocalStorageItem('notesHighlight', JSON.stringify(redirectUrl));
+				}
+				if (redirectUrl.conversationId && redirectUrl.conversationId > 0) {
+					setLocalStorageItem('conversationHighlight', JSON.stringify(redirectUrl));
+				}
 				const data = 'empId=' + redirectUrl.employeeId;
 				const goalId = redirectUrl.objectiveId;
 				const resp = await props.getUserById(data);
@@ -164,7 +164,6 @@ export default function TenureNavigation(props) {
 					setLocalStorageItem('highlightGoal', goalId);
 					removeLocalStorageItem('redirectUrl');
 					history.push(USER_VIEW);
-
 				}
 			} else if (redirectUrl.url && redirectUrl.url.includes('/')) {
 				//further redirect will happen in header/Notification.js
@@ -202,9 +201,9 @@ export default function TenureNavigation(props) {
 					setLocalStorageItem('reloadComplete', 'user');
 					history.push(HOME);
 				} else if (redirectUrl.url.includes('krAssignmentOpenDrawer')) {
-                    setLocalStorageItem('LoginAs', 'user');
-                    removeLocalStorageItem('redirectUrl');
-                    setLocalStorageItem('reloadComplete', 'user');
+					setLocalStorageItem('LoginAs', 'user');
+					removeLocalStorageItem('redirectUrl');
+					setLocalStorageItem('reloadComplete', 'user');
 					history.push(HOME);
 				} else if (redirectUrl.url.includes('unlockaccount')) {
 					// handles redirection click from email
