@@ -11,7 +11,6 @@ import {
 	Typography,
 } from '@material-ui/core';
 import { BorderCheckboxIcon, CheckedIcon } from '../Admin/svg/formElementIcons';
-import { OKRButton } from '../Common/OKRButton';
 import { useSnackbar } from 'notistack';
 
 export const ListTooltip: React.FC<any> = (props) => {
@@ -36,6 +35,7 @@ export const ListTooltip: React.FC<any> = (props) => {
 	const [openTask, setOpenTask] = useState<any>(false);
 	const [scaleValue, setScaleValue] = useState<any>(1);
 	const [allTasks, setAllTasks] = React.useState<any>([]);
+	const [isTaskUpdated, setIsTaskUpdated] = React.useState<boolean>(false);
 	const { enqueueSnackbar } = useSnackbar();
 	const getAllTask = () => {
 		let data = '';
@@ -129,6 +129,7 @@ export const ListTooltip: React.FC<any> = (props) => {
 					horizontal: 'right',
 				},
 			});
+			setIsTaskUpdated(true);
 		} else {
 			const responseAPI = taskCompleteResponse.data.messageList;
 			const keys = Object.keys(responseAPI);
@@ -150,9 +151,17 @@ export const ListTooltip: React.FC<any> = (props) => {
 			setScaleValue(scaleValue ? props.diagramInstance.scrollSettings.currentZoom : 1);
 		}
 	};
+
 	const handleClose = () => {
-		setAnchorEl(null);
+		if (isTaskUpdated) {
+			props.fetchOkr();
+			setAnchorEl(null);
+			setIsTaskUpdated(false);
+		} else {
+			setAnchorEl(null);
+		}
 	};
+
 	const scaleStyle = {
 		transform: `scale(${scaleValue})`,
 	};
