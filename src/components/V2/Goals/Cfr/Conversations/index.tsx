@@ -66,11 +66,11 @@ export const Conversations: React.FC<any> = (props) => {
 
 			if (props.conversationList.pagingInfo?.pageIndex === 1) {
 				setListData(props.conversationList.entityList);
-				let notesHighlight: any = getLocalStorageItem('conversationHighlight');
-				if (Boolean(notesHighlight)) {
-					notesHighlight = JSON.parse(notesHighlight);
-					if (notesHighlight.conversationId > 0) {
-						setSavedId(notesHighlight.conversationId);
+				let conversationHighlight: any = getLocalStorageItem('conversationHighlight');
+				if (Boolean(conversationHighlight)) {
+					conversationHighlight = JSON.parse(conversationHighlight);
+					if (conversationHighlight.conversationId > 0) {
+						setSavedId(conversationHighlight.conversationId);
 					}
 				}
 				setTimeout(() => {

@@ -65,7 +65,6 @@ export class Line extends SampleBase {
 												? this.props.maxValueRecord.progress
 												: 50
 											: 100,
-									interval: 10,
 									majorTickLines: { width: 0 },
 									minorTickLines: { width: 0 },
 									titleStyle: {
