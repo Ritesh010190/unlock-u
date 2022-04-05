@@ -64,6 +64,7 @@ export const Notes: React.FC<any> = (props) => {
 				}
 				setTimeout(() => {
 					setSavedId(0);
+					removeLocalStorageItem('isNoteRedirection');
 					removeLocalStorageItem('notesHighlight');
 				}, 7000);
 			} else {
