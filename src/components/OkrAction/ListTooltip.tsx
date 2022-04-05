@@ -162,7 +162,6 @@ export const ListTooltip: React.FC<any> = (props) => {
 		}
 	};
 
-
 	const scaleStyle = {
 		transform: `scale(${scaleValue})`,
 	};

@@ -207,10 +207,10 @@ export default function AppRoutes(props) {
 					JSON.stringify({
 						url: USER_VIEW,
 						noteId: noteId,
-						goalType: goalType,	
-						goalId: goalId,	
+						goalType: goalType,
+						goalId: goalId,
 						employeeId: employeeId,
-					}),
+					})
 				);
 			}
 			setLocalStorageItem('empId', empId);
@@ -229,7 +229,7 @@ export default function AppRoutes(props) {
 						goalType: goalType,
 						goalId: goalId,
 						employeeId: employeeId,
-					}),
+					})
 				);
 			}
 			setLocalStorageItem('empId', empId);
@@ -275,7 +275,7 @@ export default function AppRoutes(props) {
 				Boolean(userDetail) &&
 				parseInt(userDetail.employeeId) === parseInt(empId)
 			) {
-				if ((cycleId && year) && (getLocalStorageItem('cycleId') !== cycleId || getLocalStorageItem('year') !== year)) {
+				if (cycleId && year && (getLocalStorageItem('cycleId') !== cycleId || getLocalStorageItem('year') !== year)) {
 					//in case other cycleId or year
 					//check if cycle id or year is different than current
 					let cycleDetail = JSON.parse(getLocalStorageItem('cycleDetail'));

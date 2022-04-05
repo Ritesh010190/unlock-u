@@ -44,8 +44,10 @@ export const Conversations: React.FC<any> = (props) => {
 	const [showLoadMore, setShowLoadMore] = useState(false);
 	const [listData, setListData] = useState<any[]>([]);
 	const [disableBtn, setDisableBtn] = useState<boolean>(false);
+	const [listPending, setListPending] = useState<boolean>(true);
 
 	React.useEffect(() => {
+		setListPending(true);
 		getConversation();
 	}, []);
 
@@ -82,14 +84,15 @@ export const Conversations: React.FC<any> = (props) => {
 					setListData([]);
 				}
 			}
+			listPending && setListPending(false);
 			setLoader(false);
 		} else {
-				// if (props.getConversationStatus === 'failed') {
-				// 	getConversation();
-				// 	setLoader(true);
-				// }
-			
-			if (props.getConversationStatus === 'pending'){
+			// if (props.getConversationStatus === 'failed') {
+			// 	getConversation();
+			// 	setLoader(true);
+			// }
+
+			if (props.getConversationStatus === 'pending') {
 				setLoader(true);
 			}
 		}
@@ -340,7 +343,7 @@ export const Conversations: React.FC<any> = (props) => {
 				</Box>
 			</Box>
 			<Box className={`tab-panel-inner ${listData && listData.length > 0 ? ' ' : 'no-record-available'}`}>
-				{0 && props.getConversationStatus === 'pending' ? (
+				{listPending ? (
 					<Box textAlign='center'>
 						<Typography>{t('loading')}</Typography>
 					</Box>
@@ -385,7 +388,7 @@ export const Conversations: React.FC<any> = (props) => {
 																	setEditedConversation={setEditedConversation}
 																/>
 															) : (
-																<ReadMore text={item.description} isHtmlContent={true} />
+																<ReadMore {...props} text={item.description} isHtmlContent={true} />
 															)}
 														</Box>
 														{/* <Chip className={'progress-notes'} label={t('progressNoteLabel')} /> */}
