@@ -11,6 +11,7 @@ import LinearLoader from '../../../Common/Loader';
 
 export const Cfr: React.FC<any> = (props) => {
 	const { okr, kr, type, selectTab, isCfrUpdated } = props;
+	console.log(okr, kr, type);
 	const { t } = useTranslation();
 	const [tabSelected, setTabSelected] = React.useState<Number>();
 	const [loader, setLoader] = React.useState<boolean>(false);

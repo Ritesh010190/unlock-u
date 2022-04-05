@@ -58,6 +58,8 @@ import {
 	postNewTask,
 	taskCompleted,
 	resetTasks,
+	postProgressConversation,
+	getConversationById,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import { addAlignmentFilter, updateObjetciveDueDate } from '../../action/alignment';
@@ -300,6 +302,7 @@ const mapDispatchToProps = (dispatch) =>
 			addNotes,
 			deleteNotes,
 			UpdateNotes,
+			postProgressConversation,
 			getConversation,
 			addConversation,
 			deleteConversation,
@@ -309,6 +312,7 @@ const mapDispatchToProps = (dispatch) =>
 			getUserDetails,
 			resetConversation,
 			resetNotes,
+			getConversationById,
 		},
 		dispatch
 	);

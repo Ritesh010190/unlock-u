@@ -21,9 +21,11 @@ import {
 } from '../../../../../config/utils';
 import { EditConversations } from './EditConversations';
 import AlertDialog from '../../../../Common/Dialog';
+import { getLocalStorageItem, removeLocalStorageItem } from '../../../../../services/StorageService';
 
 export const Conversations: React.FC<any> = (props) => {
 	const { tabSelected, okr, type, kr, conversationCount, setConversationCount, setLoader, setIsCfrUpdated } = props;
+	console.log(okr, kr, type);
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
 	const [showEditor, setShowEditor] = useState(false);
@@ -64,6 +66,17 @@ export const Conversations: React.FC<any> = (props) => {
 
 			if (props.conversationList.pagingInfo?.pageIndex === 1) {
 				setListData(props.conversationList.entityList);
+				let notesHighlight: any = getLocalStorageItem('conversationHighlight');
+				if (Boolean(notesHighlight)) {
+					notesHighlight = JSON.parse(notesHighlight);
+					if (notesHighlight.conversationId > 0) {
+						setSavedId(notesHighlight.conversationId);
+					}
+				}
+				setTimeout(() => {
+					setSavedId(0);
+					removeLocalStorageItem('conversationHighlight');
+				}, 7000);
 			} else {
 				if (props.conversationList.entityList) {
 					setListData([...listData, ...props.conversationList.entityList]);
@@ -74,7 +87,12 @@ export const Conversations: React.FC<any> = (props) => {
 			listPending && setListPending(false);
 			setLoader(false);
 		} else {
-			if (props.getConversationStatus === 'pending') {
+				// if (props.getConversationStatus === 'failed') {
+				// 	getConversation();
+				// 	setLoader(true);
+				// }
+			
+			if (props.getConversationStatus === 'pending'){
 				setLoader(true);
 			}
 		}
@@ -100,9 +118,9 @@ export const Conversations: React.FC<any> = (props) => {
 		let data = '';
 		let sourceId = getSourceId();
 		if (type === 1) {
-			data = `goalId=${okr.goalObjectiveId}&goalTypeId=1&pageSize=10&pageIndex=${page}&goalSourceId=${sourceId}`;
+			data = `goalTypeId=1&pageSize=10&pageIndex=${page}&goalSourceId=${sourceId}`;
 		} else if (type === 2) {
-			data = `goalId=${kr.goalKeyId}&goalTypeId=2&pageSize=10&pageIndex=${page}&goalSourceId=${sourceId}`;
+			data = `goalTypeId=2&pageSize=10&pageIndex=${page}&goalSourceId=${sourceId}`;
 		}
 		props.getConversation(data);
 	};

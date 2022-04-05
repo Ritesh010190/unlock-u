@@ -14,6 +14,7 @@ import { Enums } from '../../../../../config/enums';
 import { getCurrentUserDetails, getTime } from '../../../../../config/utils';
 import { EditNotes } from './EditNotes';
 import AlertDialog from '../../../../Common/Dialog';
+import { getLocalStorageItem, removeLocalStorageItem } from '../../../../../services/StorageService';
 
 export const Notes: React.FC<any> = (props) => {
 	const { tabSelected, okr, type, kr, notesCount, setNotesCount, setLoader, setIsCfrUpdated } = props;
@@ -56,6 +57,17 @@ export const Notes: React.FC<any> = (props) => {
 
 			if (props.notesList.pagingInfo?.pageIndex === 1) {
 				setListData(props.notesList.entityList);
+				let notesHighlight: any = getLocalStorageItem('notesHighlight');
+				if (Boolean(notesHighlight)) {
+					notesHighlight = JSON.parse(notesHighlight);
+					if (notesHighlight.noteId > 0) {
+						setSavedId(notesHighlight.noteId);
+					}
+				}
+				setTimeout(() => {
+					setSavedId(0);
+					removeLocalStorageItem('notesHighlight');
+				}, 7000);
 			} else {
 				if (props.notesList.entityList) {
 					setListData([...listData, ...props.notesList.entityList]);
