@@ -35,8 +35,10 @@ export const Notes: React.FC<any> = (props) => {
 	const [showLoadMore, setShowLoadMore] = useState(false);
 	const [listData, setListData] = useState<any[]>([]);
 	const [disableBtn, setDisableBtn] = useState<boolean>(false);
+	const [listPending, setListPending] = useState<boolean>(true);
 
 	React.useEffect(() => {
+		setListPending(true);
 		getNotes();
 	}, []);
 
@@ -74,6 +76,7 @@ export const Notes: React.FC<any> = (props) => {
 				}
 			}
 			setLoader(false);
+			listPending && setListPending(false);
 		} else {
 			if (props.getNotesStatus === 'pending') {
 				setLoader(true);
@@ -270,7 +273,7 @@ export const Notes: React.FC<any> = (props) => {
 				</Box>
 			</Box>
 			<Box className={`tab-panel-inner ${listData && listData.length > 0 ? ' ' : 'no-record-available'}`}>
-				{0 && props.getNotesStatus === 'pending' ? (
+				{listPending ? (
 					<Box textAlign='center'>
 						<Typography>{t('loading')}</Typography>
 					</Box>
@@ -295,7 +298,7 @@ export const Notes: React.FC<any> = (props) => {
 													<>
 														<Box className='cfr-list-content'>
 															<Box className='collapse-content'>
-																<ReadMore text={item.description} isHtmlContent={true} />
+																<ReadMore {...props} text={item.description} isHtmlContent={true} />
 															</Box>
 
 															<Box className='timestamp'>
