@@ -759,6 +759,10 @@ export const isConversationDisabled = (type, okr, kr) => {
 	);
 };
 
+export const isConversationUnread = (type, okr, kr) => {
+	return (type === 1 && okr?.isUnreadConversation === true) || (type === 2 && kr?.isUnreadConversation === true);
+};
+
 export const getTooltipLicense = (availableLicense, bufferLicense, t) => {
 	let titleText = '';
 	if (availableLicense === 0 && bufferLicense === 0) {

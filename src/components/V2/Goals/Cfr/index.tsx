@@ -11,8 +11,9 @@ import LinearLoader from '../../../Common/Loader';
 
 export const Cfr: React.FC<any> = (props) => {
 	const { okr, kr, type, selectTab, isCfrUpdated } = props;
+	console.log(okr, kr, type);
 	const { t } = useTranslation();
-	const [tabSelected, setTabSelected] = React.useState<Number>(0);
+	const [tabSelected, setTabSelected] = React.useState<Number>();
 	const [loader, setLoader] = React.useState<boolean>(false);
 	const [taskCount, setTaskCount] = React.useState<any>({
 		totalTask: 0,
@@ -25,6 +26,13 @@ export const Cfr: React.FC<any> = (props) => {
 
 	const handleTabChange = (event: any, newValue: Number) => {
 		setTabSelected(newValue);
+		if (newValue !== 0) {
+			if (type === 1 && okr?.isUnreadConversation === true) {
+				okr.isUnreadConversation = false;
+			} else if (type === 2 && kr?.isUnreadConversation === true) {
+				kr.isUnreadConversation = false;
+			}
+		}
 	};
 
 	React.useEffect(() => {
@@ -44,6 +52,8 @@ export const Cfr: React.FC<any> = (props) => {
 			setTabSelected(2);
 		} else if (selectTab === 'notes') {
 			setTabSelected(3);
+		} else if (selectTab === 'conversation') {
+			setTabSelected(0);
 		}
 	}, [selectTab]);
 
@@ -93,7 +103,7 @@ export const Cfr: React.FC<any> = (props) => {
 					/>
 				</Box>
 				<Box className='tabs-panel-content'>
-					<CfrTabPanel value={tabSelected} index={0}>
+					<CfrTabPanel value={tabSelected} index={0} className='conversation-tab'>
 						<Conversations
 							{...props}
 							setLoader={setLoader}

@@ -92,8 +92,8 @@
 		border-color: #d7d7d7;
 	}
 	&.checked-no-data {
-		background: brown;
-		border-color: brown;
+		background: #d7d7d7;
+		border-color: #d7d7d7;
 	}
 }
 /**week range chip and dropdown css start here**/
@@ -343,6 +343,7 @@
 		}
 	}
 	.no-record {
+		margin-top: 1.25em;
 		text-align: center;
 		object {
 			margin-bottom: 15px;

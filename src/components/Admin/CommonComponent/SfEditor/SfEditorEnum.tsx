@@ -14,6 +14,11 @@ export const toolbarDefaultSettings = {
 		},
 	],
 };
+
+export const toolbarProgressSettings = {
+	items: [],
+};
+
 export const toolbarTaggingSettings = {
 	items: [
 		'Bold',
