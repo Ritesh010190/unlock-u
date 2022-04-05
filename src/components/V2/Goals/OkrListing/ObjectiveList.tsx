@@ -189,12 +189,12 @@ export const ObjectiveList: React.FC<any> = (props) => {
 								let findKRGoal = _.filter(listOkrResult.myGoalOkrResponses, {
 									myGoalsDetails: [{ goalKeyId: parseInt(hightLightConversation.goalId) }],
 								});
-								handleCfrOpen('', hightLightConversation.goalType, findKRGoal[0], findKRGoal[0], '');
+								handleCfrOpen('', hightLightConversation.goalType, findKRGoal[0], findKRGoal[0], 'conversation');
 							} else {
 								let findObjective = listOkrResult.myGoalOkrResponses.filter(
 									(item: any) => item.goalObjectiveId === parseInt(hightLightConversation.goalId)
 								);
-								handleCfrOpen('', hightLightConversation.goalType, findObjective[0], findObjective[0], '');
+								handleCfrOpen('', hightLightConversation.goalType, findObjective[0], findObjective[0], 'conversation');
 							}
 						}
 					}
