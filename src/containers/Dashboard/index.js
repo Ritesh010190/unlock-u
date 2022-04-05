@@ -118,6 +118,8 @@ import {
 	UpdateConversation,
 	resetConversationCount,
 	likeConversation,
+	resetConversation,
+	resetNotes,
 } from '../../action/cfr';
 import { fetchDirectsReportsMap, resetAlignment } from '../../action/alignment';
 
@@ -305,6 +307,8 @@ const mapDispatchToProps = (dispatch) =>
 			resetConversationCount,
 			likeConversation,
 			getUserDetails,
+			resetConversation,
+			resetNotes,
 		},
 		dispatch
 	);

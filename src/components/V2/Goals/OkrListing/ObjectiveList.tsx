@@ -121,6 +121,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		} else if (modalCfrData.type === 2 && modalCfrData?.kr?.isUnreadConversation === true) {
 			modalCfrData.kr.isUnreadConversation = false;
 		}
+		props.resetConversation();
+		props.resetNotes();
 	};
 
 	useEffect(() => {

@@ -109,3 +109,13 @@ export const UpdateConversation = (data) => {
 		return UpdateConversationAPI(data);
 	};
 };
+
+export const resetConversation = (error) => ({
+	type: actionTypes.RESET_CONVERSATION,
+	error,
+});
+
+export const resetNotes = (error) => ({
+	type: actionTypes.RESET_NOTES,
+	error,
+});
