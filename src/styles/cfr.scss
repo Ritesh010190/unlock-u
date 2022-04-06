@@ -453,7 +453,7 @@
 		}
 		&.completed-task {
 			.task-box {
-				p {
+				.MuiTypography-body1 {
 					color: $color3Light2;
 					text-decoration: line-through;
 				}
