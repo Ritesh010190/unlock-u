@@ -29,7 +29,6 @@ export const Tasks: React.FC<any> = (props) => {
 	} = props;
 	const { t } = useTranslation();
 	const [openDeleteDialog, setOpenDeleteDialog] = React.useState<boolean>(false);
-	const [taskEditMode, setTaskEditMode] = React.useState<boolean>(false);
 	const [deleteSelected, setDeleteSelected] = React.useState<any>({});
 	const [allTasks, setAllTasks] = React.useState<any>([]);
 	const [taskText, setTaskText] = React.useState<string>('');
@@ -219,7 +218,10 @@ export const Tasks: React.FC<any> = (props) => {
 	};
 
 	const handleTaskEditMode = (e: any, index: number) => {
-		setTaskEditMode(true);
+		const tasksCopy = [...allTasks];
+		tasksCopy[index].taskName = tasksCopy[index].history;
+		tasksCopy[index].isEditMode = true;
+		setAllTasks(tasksCopy);
 	};
 
 	return (
@@ -239,6 +241,12 @@ export const Tasks: React.FC<any> = (props) => {
 						maxLength={150}
 					/>
 				)}
+				<Box className='task-help-text'>
+					<Typography className='helper-text'>
+						<strong>{t('note')}</strong>
+						{t('tasksHelpText')}
+					</Typography>
+				</Box>
 				<Box className='count-head'>
 					<Typography variant='body2'>
 						{t('taskCompletedText', { currentTask: taskCount.taskCompleted, totalTask: taskCount.totalTask })}
@@ -267,10 +275,10 @@ export const Tasks: React.FC<any> = (props) => {
 											onChange={(e) => handleCompleteTask(e, task)}
 										/>
 										{/* )} */}
-										{!taskEditMode && (
+										{!task.isEditMode && (
 											<Typography onClick={(e) => handleTaskEditMode(e, index)}>{task.taskName}</Typography>
 										)}
-										{taskEditMode && (
+										{task.isEditMode && (
 											<>
 												<TextField
 													disabled={!canEditOrModify() || task.isCompleted}
@@ -288,7 +296,6 @@ export const Tasks: React.FC<any> = (props) => {
 															e.preventDefault();
 															e.stopPropagation();
 															handleCancelUpdate(e, index);
-															setTaskEditMode(false);
 														}}
 													/>
 													<OKRButton
@@ -298,7 +305,6 @@ export const Tasks: React.FC<any> = (props) => {
 															e.preventDefault();
 															e.stopPropagation();
 															handleTaskUpdate(task);
-															setTaskEditMode(false);
 														}}
 													/>
 												</Box>

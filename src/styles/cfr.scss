@@ -103,6 +103,7 @@
 		position: absolute;
 		right: 0;
 		top: 100%;
+		z-index: 1;
 		width: 100%;
 		@include flex;
 		align-items: flex-start;
@@ -306,8 +307,9 @@
 			.task-text-field {
 				position: relative;
 				width: 100%;
+				@include transition;
 				p {
-					padding: 0.25em 1.142em 0.25em 2.285em;
+					padding: 0.25em 1.142em 0.3em 2.285em;
 					@include transition;
 					font-size: $textSize3;
 					line-height: 1.25;
@@ -457,16 +459,35 @@
 					color: $color3Light2;
 					text-decoration: line-through;
 				}
-				// .MuiInputBase-root {
-				// 	textarea {
-				// 		color: $color3Light2;
-				// 		text-decoration: line-through;
-				// 	}
-				// }
+				.MuiInputBase-root {
+					textarea {
+						color: $color3Light2;
+						text-decoration: line-through;
+					}
+				}
 			}
 		}
 	}
 }
+.task-help-text {
+	margin-top: -1em;
+	margin-bottom: 1em;
+	flex: 1 1;
+	text-align: left;
+	.helper-text{
+		font-size: $textSize2;
+		line-height: $lineHeightH5;
+		font-weight: $fontWeightMed;
+		font-style: italic;
+		font-family: $fontFamily;
+		color: $color3;
+		opacity: 0.5;
+		strong{
+			font-weight: $fontWeightBold;
+		}
+	}
+}
+
 
 /**notes list css start here**/
 .cfr-list {
