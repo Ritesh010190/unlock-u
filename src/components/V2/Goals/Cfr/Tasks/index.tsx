@@ -219,7 +219,11 @@ export const Tasks: React.FC<any> = (props) => {
 	};
 
 	const handleTaskEditMode = (e: any, index: number) => {
-		setTaskEditMode(true);
+		// setTaskEditMode(true);
+		const tasksCopy = [...allTasks];
+		tasksCopy[index].taskName = tasksCopy[index].history;
+		tasksCopy[index].isEditMode = true;
+		setAllTasks(tasksCopy);
 	};
 
 	return (
@@ -267,10 +271,10 @@ export const Tasks: React.FC<any> = (props) => {
 											onChange={(e) => handleCompleteTask(e, task)}
 										/>
 										{/* )} */}
-										{!taskEditMode && (
+										{!task.isEditMode && (
 											<Typography onClick={(e) => handleTaskEditMode(e, index)}>{task.taskName}</Typography>
 										)}
-										{taskEditMode && (
+										{task.isEditMode && (
 											<>
 												<TextField
 													disabled={!canEditOrModify() || task.isCompleted}
