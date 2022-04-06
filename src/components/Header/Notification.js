@@ -450,7 +450,7 @@ export default function Notification(props) {
 				if (item.notificationsBy === userDetail.employeeId) {
 					//if request one to one Done on other's OKR
 					setLocalStorageItem('conversationHighlight', JSON.stringify({
-						noteId: conversationId,
+						conversationId: conversationId,
 						goalType: conversationGoalType,
 						goalId: conversationGoalId,
 						employeeId: item.notificationsBy
@@ -467,7 +467,7 @@ export default function Notification(props) {
 						}
 						props.resetOkr();
 						setLocalStorageItem('conversationHighlight', JSON.stringify({
-							noteId: conversationId,
+							conversationId: conversationId,
 							goalType: conversationGoalType,
 							goalId: conversationGoalId,
 							employeeId: item.notificationsBy
