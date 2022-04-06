@@ -29,6 +29,7 @@ export const Tasks: React.FC<any> = (props) => {
 	} = props;
 	const { t } = useTranslation();
 	const [openDeleteDialog, setOpenDeleteDialog] = React.useState<boolean>(false);
+	const [taskEditMode, setTaskEditMode] = React.useState<boolean>(false);
 	const [deleteSelected, setDeleteSelected] = React.useState<any>({});
 	const [allTasks, setAllTasks] = React.useState<any>([]);
 	const [taskText, setTaskText] = React.useState<string>('');
@@ -117,7 +118,6 @@ export const Tasks: React.FC<any> = (props) => {
 		}
 		return true;
 	};
-
 	const handleTaskUpdate = async (task: any) => {
 		let tasksCopy = [...allTasks];
 		let data = { taskId: task.taskId, taskName: task?.taskName.trim() };
@@ -218,6 +218,10 @@ export const Tasks: React.FC<any> = (props) => {
 		setOpenDeleteDialog(!openDeleteDialog);
 	};
 
+	const handleTaskEditMode = (e: any, index: number) => {
+		setTaskEditMode(true);
+	};
+
 	return (
 		<>
 			<Box className='cfr-tab-inner-head'>
@@ -263,36 +267,42 @@ export const Tasks: React.FC<any> = (props) => {
 											onChange={(e) => handleCompleteTask(e, task)}
 										/>
 										{/* )} */}
-										{/* <Typography>{task.taskName}</Typography> */}
-										<TextField
-											disabled={!canEditOrModify() || task.isCompleted}
-											onChange={(e) => handleTaskChange(e, index)}
-											value={task.taskName}
-											multiline
-											rows={2}
-											inputProps={{ maxLength: 150 }}
-										/>
-										{task.isEditMode && (
-											<Box className='task-edit-actions'>
-												<OKRButton
-													className='task-edit-cancel'
-													icon={<CancelIcon />}
-													handleClick={(e) => {
-														e.preventDefault();
-														e.stopPropagation();
-														handleCancelUpdate(e, index);
-													}}
+										{!taskEditMode && (
+											<Typography onClick={(e) => handleTaskEditMode(e, index)}>{task.taskName}</Typography>
+										)}
+										{taskEditMode && (
+											<>
+												<TextField
+													disabled={!canEditOrModify() || task.isCompleted}
+													onChange={(e) => handleTaskChange(e, index)}
+													value={task.taskName}
+													multiline
+													rows={2}
+													inputProps={{ maxLength: 150 }}
 												/>
-												<OKRButton
-													className='task-edit-save'
-													icon={<TickIcon />}
-													handleClick={(e) => {
-														e.preventDefault();
-														e.stopPropagation();
-														handleTaskUpdate(task);
-													}}
-												/>
-											</Box>
+												<Box className='task-edit-actions'>
+													<OKRButton
+														className='task-edit-cancel'
+														icon={<CancelIcon />}
+														handleClick={(e) => {
+															e.preventDefault();
+															e.stopPropagation();
+															handleCancelUpdate(e, index);
+															setTaskEditMode(false);
+														}}
+													/>
+													<OKRButton
+														className='task-edit-save'
+														icon={<TickIcon />}
+														handleClick={(e) => {
+															e.preventDefault();
+															e.stopPropagation();
+															handleTaskUpdate(task);
+															setTaskEditMode(false);
+														}}
+													/>
+												</Box>
+											</>
 										)}
 									</Box>
 									<Box className='timestamp'>

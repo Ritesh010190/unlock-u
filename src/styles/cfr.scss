@@ -265,11 +265,11 @@
 		.cfr-tab-inner-head {
 			.add-cfr-text {
 				.add-cfr-actions {
-					padding-left: 50px;					
+					padding-left: 50px;
 				}
 				.cfr-editior-pane {
-                    width: calc(100% - 48px);
-                }
+					width: calc(100% - 48px);
+				}
 			}
 		}
 	}
@@ -307,25 +307,31 @@
 				position: relative;
 				width: 100%;
 				p {
-					padding: 0 1.142em 0 2.285em;
+					padding: 0.25em 1.142em 0.25em 2.285em;
 					@include transition;
 					font-size: $textSize3;
 					line-height: 1.25;
 					border: 1.4px solid transparent;
+					@include border-radius(6px);
+					&:hover {
+						border: 1.4px solid $color2Light1;
+					}
 				}
 			}
 			.task-checkbox {
 				position: absolute;
 				left: 0;
+				top: -1px;
 			}
 			.MuiFormControl-root {
 				min-width: 100%;
 			}
 			.MuiInputBase-root {
-				padding: 0 1em 0 2em;
-				border: 1.4px solid transparent;
-				@include border-radius(6px);
+				padding: 0.25em 1em 0.25em 2em;
+				border: 1.4px solid $color2Light1;
+				@include border-radius(6px 6px 0 6px);
 				@include transition;
+				box-shadow: 2px 2px 10px rgba(41, 41, 41, 0.12);
 				&:before,
 				&:after {
 					display: none;
@@ -336,17 +342,6 @@
 					padding: 0;
 					font-size: $textSize3;
 					line-height: 1.25;
-				}
-				&:hover {
-					border: 1.4px solid $color2Light1;
-				}
-
-				&.Mui-focused {
-					padding-top: 0.25em;
-					padding-bottom: 0.25em;
-					border: 1.4px solid $color2Light1;
-					box-shadow: 2px 2px 10px rgba(41, 41, 41, 0.12);
-					@include border-radius(6px);
 				}
 			}
 			.MuiCheckbox-root {
@@ -458,12 +453,16 @@
 		}
 		&.completed-task {
 			.task-box {
-				.MuiInputBase-root {
-					textarea {
-						color: $color3Light2;
-						text-decoration: line-through;
-					}
+				p {
+					color: $color3Light2;
+					text-decoration: line-through;
 				}
+				// .MuiInputBase-root {
+				// 	textarea {
+				// 		color: $color3Light2;
+				// 		text-decoration: line-through;
+				// 	}
+				// }
 			}
 		}
 	}
