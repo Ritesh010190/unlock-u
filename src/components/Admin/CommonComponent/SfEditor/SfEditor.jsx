@@ -52,7 +52,9 @@ export default class SfEditor extends React.Component {
 		};
 	}
 	shouldComponentUpdate(newProps, newState) {
-		return (this.props.value !== newProps.value && newProps.value != '') || this.props.isDisabled !== newProps.isDisabled;
+		return (
+			(this.props.value !== newProps.value && newProps.value != '') || this.props.isDisabled !== newProps.isDisabled
+		);
 	}
 	onCreate() {
 		this.customBtn = document.getElementById('custom_tbar');
