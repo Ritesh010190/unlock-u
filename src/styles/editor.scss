@@ -34,7 +34,7 @@
 					}
 					.tagged-name {
 						color: $color1;
-						cursor:pointer;
+						cursor: pointer;
 					}
 					a {
 						color: $color1;
@@ -62,6 +62,14 @@
 						.e-file-type {
 							display: none;
 						}
+					}
+					.e-linkheader,
+					.imgUrl {
+						visibility: hidden;
+						height: 5px;
+						padding: 0;
+						height: 14px;
+						opacity: 0;
 					}
 				}
 				.e-btn.e-primary {
