@@ -655,7 +655,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 					</Box>
 				)}
 
-				{showNotes && (
+				{
 					<Box className='progress-note-box'>
 						<SfEditor
 							{...props}
@@ -667,7 +667,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								setNotesContent(value);
 							}}
 							value={notesContent}
-							isDisabled={progressUpdated}
+							isDisabled={!showNotes}
 						/>
 
 						<Box className='add-cfr-actions'>
@@ -695,7 +695,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							/>
 						</Box>
 					</Box>
-				)}
+				}
 			</Paper>
 		);
 	};
