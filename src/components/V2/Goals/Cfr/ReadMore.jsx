@@ -38,7 +38,7 @@ export const ReadMore = (props) => {
 			window.removeEventListener('resize', debouncedCheck);
 			window.removeEventListener('load', debouncedCheck);
 		};
-	}, [containerRef]);
+	}, [containerRef, props.text]);
 
 	const redirectPeopleTag = (e) => {
 		const hasClass = e.target.classList.contains('tagged-name');
