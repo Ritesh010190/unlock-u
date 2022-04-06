@@ -258,7 +258,7 @@ export default class SfEditor extends React.Component {
 							value={this.props.value}
 							placeholder={this.props.placeholder}
 							blur={(data) => {
-								this.props.handleEditorChange(data.event.target.innerHTML);
+								//this.props.handleEditorChange(data.event.target.innerHTML);
 							}}
 							change={(data) => {
 								this.props.handleEditorChange(data.value);
