@@ -249,6 +249,12 @@ export const Tasks: React.FC<any> = (props) => {
 						maxLength={150}
 					/>
 				)}
+				<Box className='task-help-text'>
+					<Typography className='helper-text'>
+						<strong>{t('note')}</strong>
+						{t('tasksHelpText')}
+					</Typography>
+				</Box>
 				<Box className='count-head'>
 					<Typography variant='body2'>
 						{t('taskCompletedText', { currentTask: taskCount.taskCompleted, totalTask: taskCount.totalTask })}
