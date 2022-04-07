@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Box, Checkbox, List, ListItem, TextField, Typography } from '@material-ui/core';
+import { Box, Checkbox, ClickAwayListener, List, ListItem, TextField, Typography } from '@material-ui/core';
 import { OKRButton } from '../../../../Common/OKRButton';
 import { DeleteIcon } from '../../../../../config/svg/CommonSvg';
 import { CheckedIcon, BorderCheckboxIcon } from '../../../../Admin/svg/formElementIcons';
@@ -29,7 +29,6 @@ export const Tasks: React.FC<any> = (props) => {
 	} = props;
 	const { t } = useTranslation();
 	const [openDeleteDialog, setOpenDeleteDialog] = React.useState<boolean>(false);
-	const [taskEditMode, setTaskEditMode] = React.useState<boolean>(false);
 	const [deleteSelected, setDeleteSelected] = React.useState<any>({});
 	const [allTasks, setAllTasks] = React.useState<any>([]);
 	const [taskText, setTaskText] = React.useState<string>('');
@@ -154,6 +153,7 @@ export const Tasks: React.FC<any> = (props) => {
 		const tasksCopy = [...allTasks];
 		tasksCopy[index].taskName = tasksCopy[index].history;
 		tasksCopy[index].isEditMode = false;
+		tasksCopy[index].openEditMode = false;
 		setAllTasks(tasksCopy);
 	};
 
@@ -218,13 +218,19 @@ export const Tasks: React.FC<any> = (props) => {
 		setOpenDeleteDialog(!openDeleteDialog);
 	};
 
-	const handleTaskEditMode = (e: any, index: number) => {
-		// setTaskEditMode(true);
+	const handleEditMode = (e: any, index: number) => {
 		const tasksCopy = [...allTasks];
-		tasksCopy[index].taskName = tasksCopy[index].history;
-		tasksCopy[index].isEditMode = true;
+		tasksCopy[index].openEditMode = true;
 		setAllTasks(tasksCopy);
 	};
+
+	const handleBlurTask = (e: any, index: any) => {
+		const tasksCopy = [...allTasks];
+		if (tasksCopy[index].openEditMode && !tasksCopy[index].isEditMode) {
+			tasksCopy[index].openEditMode = false;
+		}
+		setAllTasks(tasksCopy);
+	}
 
 	return (
 		<>
@@ -239,7 +245,7 @@ export const Tasks: React.FC<any> = (props) => {
 						setEditorText={setTaskText}
 						editorText={taskText}
 						showEditor={false}
-						setShowEditor={() => {}}
+						setShowEditor={() => { }}
 						maxLength={150}
 					/>
 				)}
@@ -255,12 +261,10 @@ export const Tasks: React.FC<any> = (props) => {
 						{allTasks.map((task: any, index: number) => (
 							<ListItem key={index} className={task.isCompleted ? 'completed-task' : ''}>
 								<Box
-									className={`task-box ${
-										!canEditOrModify() ? 'task-view-only' : task.isEditMode ? 'task-is-active' : ''
-									}`}
+									className={`task-box ${!canEditOrModify() ? 'task-view-only' : task.isEditMode ? 'task-is-active' : ''
+										}`}
 								>
 									<Box className='task-text-field'>
-										{/* {!task.isEditMode && ( */}
 										<Checkbox
 											className='task-checkbox'
 											icon={<BorderCheckboxIcon />}
@@ -270,39 +274,34 @@ export const Tasks: React.FC<any> = (props) => {
 											disabled={!canEditOrModify() || task.isEditMode}
 											onChange={(e) => handleCompleteTask(e, task)}
 										/>
-										{/* )} */}
-										{!task.isEditMode && (
-											<Typography onClick={(e) => handleTaskEditMode(e, index)}>{task.taskName}</Typography>
+										{!task.openEditMode && (
+											<Typography onClick={(e) => handleEditMode(e, index)}>{task.taskName}</Typography>
 										)}
-										{task.isEditMode && (
+										{task.openEditMode && (
 											<>
 												<TextField
 													disabled={!canEditOrModify() || task.isCompleted}
 													onChange={(e) => handleTaskChange(e, index)}
 													value={task.taskName}
+													autoFocus
 													multiline
 													rows={2}
 													inputProps={{ maxLength: 150 }}
+													onBlur={(e) => handleBlurTask(e, index)}
 												/>
 												<Box className='task-edit-actions'>
 													<OKRButton
 														className='task-edit-cancel'
 														icon={<CancelIcon />}
 														handleClick={(e) => {
-															e.preventDefault();
-															e.stopPropagation();
 															handleCancelUpdate(e, index);
-															setTaskEditMode(false);
 														}}
 													/>
 													<OKRButton
 														className='task-edit-save'
 														icon={<TickIcon />}
 														handleClick={(e) => {
-															e.preventDefault();
-															e.stopPropagation();
 															handleTaskUpdate(task);
-															setTaskEditMode(false);
 														}}
 													/>
 												</Box>
