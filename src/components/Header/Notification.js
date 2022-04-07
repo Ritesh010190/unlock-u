@@ -461,7 +461,7 @@ export default function Notification(props) {
 					history.push(HOME);
 				} else {
 					//if request one to one Done on self OKR
-					const data = `empId=${item.notificationsBy}`;
+					const data = `empId=${employeeId}`;
 					const resp = await props.getUserById(data);
 					if (resp && resp.status === 200 && resp.data && resp.data.status === 200) {
 						if (resp.data.entity) {
@@ -472,7 +472,7 @@ export default function Notification(props) {
 							conversationId: conversationId,
 							goalType: conversationGoalType,
 							goalId: conversationGoalId,
-							employeeId: item.notificationsBy,
+							employeeId: employeeId,
 						}));
 						history.push(USER_VIEW);
 					}
