@@ -193,8 +193,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 								}
 							}
 						} else {
-							showApiMsgs(t('noteNotFound'), 'error');
+							enqueueSnackbar(t('noteNotFound'), { variant: 'error', autoHideDuration: 7000 });
 							removeLocalStorageItem('notesHighlight');
+							removeLocalStorageItem('isNoteRedirection');
 						}
 					}
 				}
@@ -240,7 +241,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 								}
 							}
 						} else {
-							showApiMsgs(t('noteNotFound'), 'error');
+							enqueueSnackbar(t('noteNotFound'), { variant: 'error', autoHideDuration: 7000 });
+							removeLocalStorageItem('isNoteRedirection');
 							removeLocalStorageItem('conversationHighlight');
 						}
 					}
