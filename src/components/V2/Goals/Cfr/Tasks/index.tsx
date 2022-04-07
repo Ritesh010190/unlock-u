@@ -287,27 +287,33 @@ export const Tasks: React.FC<any> = (props) => {
 													multiline
 													rows={2}
 													inputProps={{ maxLength: 150 }}
+													autoFocus
+													onBlur={(e) => {
+														handleTaskUpdate(task);
+													}}
 												/>
-												<Box className='task-edit-actions'>
-													<OKRButton
-														className='task-edit-cancel'
-														icon={<CancelIcon />}
-														handleClick={(e) => {
-															e.preventDefault();
-															e.stopPropagation();
-															handleCancelUpdate(e, index);
-														}}
-													/>
-													<OKRButton
-														className='task-edit-save'
-														icon={<TickIcon />}
-														handleClick={(e) => {
-															e.preventDefault();
-															e.stopPropagation();
-															handleTaskUpdate(task);
-														}}
-													/>
-												</Box>
+												{!task.isCompleted && (
+													<Box className='task-edit-actions'>
+														<OKRButton
+															className='task-edit-cancel'
+															icon={<CancelIcon />}
+															handleClick={(e) => {
+																e.preventDefault();
+																e.stopPropagation();
+																handleCancelUpdate(e, index);
+															}}
+														/>
+														<OKRButton
+															className='task-edit-save'
+															icon={<TickIcon />}
+															handleClick={(e) => {
+																e.preventDefault();
+																e.stopPropagation();
+																handleTaskUpdate(task);
+															}}
+														/>
+													</Box>
+												)}
 											</>
 										)}
 									</Box>
