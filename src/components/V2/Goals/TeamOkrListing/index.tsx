@@ -173,7 +173,7 @@ export const TeamOkrListing: React.FC<any> = (props) => {
 										</ListItem>
 										<ListItem className='okr-col4'>
 											progress
-											<OkrPopperMenu type={4} t={t} KRType={'WithParent'} {...props} />
+											<OkrPopperMenu type={4} t={t} {...props} />
 										</ListItem>
 									</List>
 								</Box>
