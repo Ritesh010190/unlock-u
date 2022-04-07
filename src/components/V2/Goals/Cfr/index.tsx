@@ -44,7 +44,7 @@ export const Cfr: React.FC<any> = (props) => {
 		return () => {
 			props.resetTasks();
 		};
-	}, []);
+	}, [tabSelected]);
 
 	React.useEffect(() => {
 		if (selectTab === 'task') {
