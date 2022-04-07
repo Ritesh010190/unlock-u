@@ -445,15 +445,17 @@ export default function Notification(props) {
 				const conversationId = itemArray[1] ? parseInt(itemArray[1]) : 0;
 				const conversationGoalType = itemArray[2] ? parseInt(itemArray[2]) : 0;
 				const conversationGoalId = itemArray[3] ? parseInt(itemArray[3]) : 0;
+				const employeeId = itemArray[4] ? parseInt(itemArray[4]) : 0;
 
 				// removeLocalStorageItem('currentUser');
-				if (item.notificationsBy === userDetail.employeeId) {
+				if (employeeId === userDetail.employeeId) {
 					//if request one to one Done on other's OKR
+					props.resetOkr();
 					setLocalStorageItem('conversationHighlight', JSON.stringify({
 						conversationId: conversationId,
 						goalType: conversationGoalType,
 						goalId: conversationGoalId,
-						employeeId: item.notificationsBy
+						employeeId: item.notificationsBy,
 					}));
 					handleNotificationClose();
 					history.push(HOME);
@@ -470,7 +472,7 @@ export default function Notification(props) {
 							conversationId: conversationId,
 							goalType: conversationGoalType,
 							goalId: conversationGoalId,
-							employeeId: item.notificationsBy
+							employeeId: item.notificationsBy,
 						}));
 						history.push(USER_VIEW);
 					}
@@ -500,7 +502,7 @@ export default function Notification(props) {
 						if (resp.data.entity) {
 							setLocalStorageItem('currentUser', JSON.stringify(resp.data.entity));
 						}
-						props.resetOkr();
+						// props.resetOkr();
 						setLocalStorageItem('notesHighlight', JSON.stringify({
 							noteId: conversationId,
 							goalType: conversationGoalType,
