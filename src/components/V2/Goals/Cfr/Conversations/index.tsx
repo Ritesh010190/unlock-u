@@ -392,7 +392,15 @@ export const Conversations: React.FC<any> = (props) => {
 																<ReadMore {...props} text={item.description} isHtmlContent={true} />
 															)}
 														</Box>
-														{/* <Chip className={'progress-notes'} label={t('progressNoteLabel')} /> */}
+														{editedConversation.conversationId &&
+														item.conversationId === editedConversation.conversationId &&
+														conversationAction !== 'delete' ? (
+															<></>
+														) : type === 2 ? (
+															<Chip className={'progress-notes'} label={t('progressNoteLabel')} />
+														) : (
+															<></>
+														)}
 													</Box>
 													{loggedInUserDetail.employeeId === item.createdBy && (
 														<OKRButton
