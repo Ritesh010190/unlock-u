@@ -1679,6 +1679,10 @@
 				&.add-cfr-save {
 					//border-radius: 0px 4px 4px 4px;
 					background: $color1;
+					&.btn-disabled {
+						background: $color2Light1;
+						cursor: default;
+					}
 				}
 			}
 		}
