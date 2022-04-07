@@ -239,6 +239,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									removeLocalStorageItem('conversationHighlight');
 								}
 							}
+						} else {
+							showApiMsgs(t('noteNotFound'), 'error');
+							removeLocalStorageItem('conversationHighlight');
 						}
 					}
 				}
