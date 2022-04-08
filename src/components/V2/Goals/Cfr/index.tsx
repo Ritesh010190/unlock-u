@@ -35,10 +35,12 @@ export const Cfr: React.FC<any> = (props) => {
 	};
 
 	React.useEffect(() => {
-		if (type === 1) {
-			setNotesCount(okr.totalNotes);
-		} else if (type === 2) {
-			setNotesCount(kr.totalNotes);
+		if (tabSelected !== 2 && !isCfrUpdated) {
+			if (type === 1) {
+				setNotesCount(okr.totalNotes);
+			} else if (type === 2) {
+				setNotesCount(kr.totalNotes);
+			}
 		}
 		props.resetCount();
 		return () => {
