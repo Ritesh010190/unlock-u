@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Badge, Box, Tab, Tabs } from '@material-ui/core';
+import { Badge, Box, Tab, Tabs, Tooltip } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { ConversationIcon, NotesIcon, TasksIcon } from '../../../../config/svg/CommonSvg';
 import { PersonalFeedbackIcon } from '../../../../config/svg/PersonalFeedbackSvg';
@@ -40,23 +40,46 @@ export const CfrTabs: React.FC<any> = (props) => {
 	const { t } = useTranslation();
 	return (
 		<Tabs className='okr-drawer-tabs' value={tabSelected} onChange={handleTabChange} aria-label='Cfr Tabs'>
-			<Tab
-				icon={
-					<Badge
-						variant='dot'
-						className='dot-bubble'
-						color='secondary'
-						invisible={isConversationUnread(type, okr, kr) ? false : true}
-					>
-						<ConversationIcon />
-					</Badge>
-				}
-				label={t('conversationLabel')}
-				value={0}
-				disabled={isConversationDisabled(type, okr, kr)}
-				//title={isConversationDisabled(type,okr,kr) ? 'jkk' : undefined}
-				{...a11yProps(0)}
-			/>
+			{isConversationDisabled(type, okr, kr) ? (
+				<Tooltip arrow title={`${t('conversationDisabled')} `}>
+					<Box className='drawer-conversation-tab'>
+						<Tab
+							icon={
+								<Badge
+									variant='dot'
+									className='dot-bubble'
+									color='secondary'
+									invisible={isConversationUnread(type, okr, kr) ? false : true}
+								>
+									<ConversationIcon />
+								</Badge>
+							}
+							label={t('conversationLabel')}
+							value={0}
+							disabled={isConversationDisabled(type, okr, kr)}
+							{...a11yProps(0)}
+						/>
+					</Box>
+				</Tooltip>
+			) : (
+				<Tab
+					icon={
+						<Badge
+							variant='dot'
+							className='dot-bubble'
+							color='secondary'
+							invisible={isConversationUnread(type, okr, kr) ? false : true}
+						>
+							<ConversationIcon />
+						</Badge>
+					}
+					label={t('conversationLabel')}
+					value={0}
+					disabled={isConversationDisabled(type, okr, kr)}
+					{...a11yProps(0)}
+				/>
+			)}
+
 			{/* <Tab icon={<PersonalFeedbackIcon />} label={t('feedbackLabel')} value={1} {...a11yProps(1)} /> */}
 			<Tab
 				icon={
