@@ -1106,5 +1106,6 @@
 	"conversationsRequired":"Please enter conversations description",
 	"deleteConversationPrompt":"You are about to delete the message. Are you sure?",
 	"conversationDisabled":"Conversation can be initiated only after OKR is submitted",
-	"conversationDeleted":"Conversation deleted successfully."
+	"conversationDeleted":"Conversation deleted successfully.",
+	"conversationDisabledDrawer":"Conversation can be started only after OKR is created"
 }
