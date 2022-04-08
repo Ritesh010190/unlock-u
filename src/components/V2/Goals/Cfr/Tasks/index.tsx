@@ -230,31 +230,33 @@ export const Tasks: React.FC<any> = (props) => {
 			tasksCopy[index].openEditMode = false;
 		}
 		setAllTasks(tasksCopy);
-	}
+	};
 
 	return (
 		<>
 			<Box className='cfr-tab-inner-head'>
 				{canEditOrModify() && (
-					<AddText
-						{...props}
-						handleSave={handleAddNewTask}
-						handleCancel={handleCancelTask}
-						showAvatar={false}
-						placeholderText={t('addTaskPlaceholdarText')}
-						setEditorText={setTaskText}
-						editorText={taskText}
-						showEditor={false}
-						setShowEditor={() => { }}
-						maxLength={150}
-					/>
+					<>
+						<AddText
+							{...props}
+							handleSave={handleAddNewTask}
+							handleCancel={handleCancelTask}
+							showAvatar={false}
+							placeholderText={t('addTaskPlaceholdarText')}
+							setEditorText={setTaskText}
+							editorText={taskText}
+							showEditor={false}
+							setShowEditor={() => {}}
+							maxLength={150}
+						/>
+						<Box className='task-help-text'>
+							<Typography className='helper-text'>
+								<strong>{t('note')}</strong>
+								{t('tasksHelpText')}
+							</Typography>
+						</Box>
+					</>
 				)}
-				<Box className='task-help-text'>
-					<Typography className='helper-text'>
-						<strong>{t('note')}</strong>
-						{t('tasksHelpText')}
-					</Typography>
-				</Box>
 				<Box className='count-head'>
 					<Typography variant='body2'>
 						{t('taskCompletedText', { currentTask: taskCount.taskCompleted, totalTask: taskCount.totalTask })}
@@ -267,8 +269,9 @@ export const Tasks: React.FC<any> = (props) => {
 						{allTasks.map((task: any, index: number) => (
 							<ListItem key={index} className={task.isCompleted ? 'completed-task' : ''}>
 								<Box
-									className={`task-box ${!canEditOrModify() ? 'task-view-only' : task.isEditMode ? 'task-is-active' : ''
-										}`}
+									className={`task-box ${
+										!canEditOrModify() ? 'task-view-only' : task.isEditMode ? 'task-is-active' : ''
+									}`}
 								>
 									<Box className='task-text-field'>
 										<Checkbox
