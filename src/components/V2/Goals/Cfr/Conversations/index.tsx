@@ -262,7 +262,7 @@ export const Conversations: React.FC<any> = (props) => {
 					isLiked: true,
 				};
 				itemAttributes.conversationReactions.push({
-					fullName: loggedInUserDetail.firstName + '' + loggedInUserDetail.lastName,
+					fullName: loggedInUserDetail.firstName + ' ' + loggedInUserDetail.lastName,
 					employeeId: loggedInUserDetail.employeeId,
 				});
 			} else {
