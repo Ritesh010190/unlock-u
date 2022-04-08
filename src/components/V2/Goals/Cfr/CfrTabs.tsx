@@ -41,7 +41,7 @@ export const CfrTabs: React.FC<any> = (props) => {
 	return (
 		<Tabs className='okr-drawer-tabs' value={tabSelected} onChange={handleTabChange} aria-label='Cfr Tabs'>
 			{isConversationDisabled(type, okr, kr) ? (
-				<Tooltip arrow title={`${t('conversationDisabled')} `}>
+				<Tooltip arrow title={`${t('conversationDisabledDrawer')} `}>
 					<Box className='drawer-conversation-tab'>
 						<Tab
 							icon={
