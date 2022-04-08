@@ -298,22 +298,24 @@ export const Tasks: React.FC<any> = (props) => {
 													inputProps={{ maxLength: 150 }}
 													onBlur={(e) => handleBlurTask(e, index)}
 												/>
-												<Box className='task-edit-actions'>
-													<OKRButton
-														className='task-edit-cancel'
-														icon={<CancelIcon />}
-														handleClick={(e) => {
-															handleCancelUpdate(e, index);
-														}}
-													/>
-													<OKRButton
-														className='task-edit-save'
-														icon={<TickIcon />}
-														handleClick={(e) => {
-															handleTaskUpdate(task);
-														}}
-													/>
-												</Box>
+												{canEditOrModify() && (
+													<Box className='task-edit-actions'>
+														<OKRButton
+															className='task-edit-cancel'
+															icon={<CancelIcon />}
+															handleClick={(e) => {
+																handleCancelUpdate(e, index);
+															}}
+														/>
+														<OKRButton
+															className='task-edit-save'
+															icon={<TickIcon />}
+															handleClick={(e) => {
+																handleTaskUpdate(task);
+															}}
+														/>
+													</Box>
+												)}
 											</>
 										)}
 									</Box>
