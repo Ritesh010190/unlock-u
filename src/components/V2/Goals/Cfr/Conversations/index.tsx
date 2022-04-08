@@ -151,7 +151,7 @@ export const Conversations: React.FC<any> = (props) => {
 			goalId: type === 1 ? okr.goalObjectiveId : kr.goalKeyId,
 			assignedFiles: [],
 			employeeTags: [],
-			type: type,
+			type: 1,
 			goalSourceId: getSourceId(),
 		};
 		if (editedConversation.conversationId) {
@@ -161,7 +161,7 @@ export const Conversations: React.FC<any> = (props) => {
 				assignedFiles: [],
 				employeeTags: [],
 				isActive: true,
-				type: type,
+				type: editedConversation.type,
 				goalSourceId: getSourceId(),
 			};
 			saveConversation(payLoad, editedImageList);
@@ -396,7 +396,7 @@ export const Conversations: React.FC<any> = (props) => {
 														item.conversationId === editedConversation.conversationId &&
 														conversationAction !== 'delete' ? (
 															<></>
-														) : type === 2 ? (
+														) : item.type === 2 ? (
 															<Chip className={'progress-notes'} label={t('progressNoteLabel')} />
 														) : (
 															<></>
