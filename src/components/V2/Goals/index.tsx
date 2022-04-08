@@ -903,7 +903,7 @@ export const Goals: React.FC<any> = (props) => {
 						tabZeroOnTeamCreateObjecive={tabZeroOnTeamCreateObjecive}
 						setTabZeroOnTeamCreateObjecive={setTabZeroOnTeamCreateObjecive}
 					/>
-					<TeamOkrListing {...props} />
+					{/* <TeamOkrListing {...props} /> */}
 				</Box>
 			</Box>
 

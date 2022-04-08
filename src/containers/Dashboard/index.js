@@ -71,7 +71,7 @@ import {
 	updateCalloutPanel,
 } from '../../action/onboarding';
 import { Goals } from '../../components/V2/Goals';
-
+import { getOrgList, fetchOrganizationsList, fetchOrgFailed, fetchOrgCompleted} from '../../action/organization';
 import { searchEmployee, globalSearchAPIWithTeam, searchTeamEmpAPI } from '../../action/search';
 import {
 	updatePage,
@@ -86,6 +86,7 @@ import {
 	getGuidedTourActivity,
 	currentDashboardTab,
 	userClosedGuidedTour,
+	getMasterData,
 } from '../../action/common';
 import {
 	giveFeedback,
@@ -106,7 +107,7 @@ import {
 	viewPersonalFeedback,
 } from '../../action/personalFeedback';
 import { fetchNotification } from '../../action/notification';
-import { getUserDetails } from '../../action/users';
+import { getUserDetails, getLicenseDetails } from '../../action/users';
 
 import {
 	getNotes,
@@ -313,6 +314,12 @@ const mapDispatchToProps = (dispatch) =>
 			resetConversation,
 			resetNotes,
 			getConversationById,
+			getOrgList,
+			fetchOrganizationsList,
+			fetchOrgFailed,
+			getLicenseDetails,
+			getMasterData,
+			fetchOrgCompleted,
 		},
 		dispatch
 	);

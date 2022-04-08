@@ -112,6 +112,7 @@ import {
 	resetNotes,
 } from '../../action/cfr';
 import { getUserDetails } from '../../action/users';
+import {getOrgList, fetchOrganizationsList} from '../../action/organization';
 
 const mapStateToProps = (state) => {
 	return {
@@ -275,6 +276,8 @@ const mapDispatchToProps = (dispatch) =>
 			getUserDetails,
 			resetConversation,
 			resetNotes,
+			getOrgList,
+			fetchOrganizationsList,
 		},
 		dispatch
 	);

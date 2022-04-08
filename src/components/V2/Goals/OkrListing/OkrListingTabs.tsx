@@ -49,6 +49,7 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 					{...a11yProps(2)}
 				/>
 			)}
+			<Tab icon={<AllOkrsIcon />} label={t('Organisation chart')} value={3} {...a11yProps(0)} />
 		</Tabs>
 	);
 };
