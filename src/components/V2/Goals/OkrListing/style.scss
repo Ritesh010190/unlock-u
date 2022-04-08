@@ -2052,13 +2052,23 @@
 		li {
 			.task-box {
 				padding: 0;
-				.MuiInputBase-root {
-					input {
-						@include transition;
-						height: auto;
-						font-size: $textSize3;
-						line-height: 1.25;
-					}
+				// .MuiInputBase-root {
+				// 	input {
+				// 		@include transition;
+				// 		height: auto;
+				// 		font-size: $textSize3;
+				// 		line-height: 1.25;
+				// 	}
+				// }
+				p{
+					width: 100%;
+					padding: 0.25em 1.142em 0.3em 2.285em;
+					@include transition;
+					height: auto;
+					font-size: $textSize3;
+					line-height: 1.25;
+					border: 1.4px solid $color2Light1;
+					@include border-radius(6px);
 				}
 			}
 			&.completed-task {

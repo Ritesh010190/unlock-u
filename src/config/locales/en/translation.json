@@ -1101,10 +1101,11 @@
 	"noNotesPeopleOkrMessage":"No Notes has been recorded on the OKR",
 	"noNotesPeopleKrMessage":"No Notes has been recorded on the KR",
 	"noteNotFound":"No action required! The message you're trying to access has been deleted.",
-	"progressNotePlaceholdarText":"Progress note and @metion people",
+	"progressNotePlaceholdarText":"Progress note and @mention people",
 	"conversationsPlaceholdarText":"Whats on your mind? @mention people",
 	"conversationsRequired":"Please enter conversations description",
 	"deleteConversationPrompt":"You are about to delete the message. Are you sure?",
 	"conversationDisabled":"Conversation can be initiated only after OKR is submitted",
-	"conversationDeleted":"Conversation deleted successfully."
+	"conversationDeleted":"Conversation deleted successfully.",
+	"conversationDisabledDrawer":"Conversation can be started only after OKR is created"
 }
