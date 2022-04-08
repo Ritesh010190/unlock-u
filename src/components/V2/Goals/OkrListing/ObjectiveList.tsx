@@ -138,13 +138,28 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	}, [openCFR]);
 
 	useEffect(() => {
+		let isConversationRedirection = getLocalStorageItem('isConversationRedirection');
+		if (
+			props.listOkrSuccess === 'success' &&
+			listOkrResult.myGoalOkrResponses.length &&
+			!isConversationRedirection
+		) {
+			if (getLocalStorageItem('conversationHighlight')) {
+				setLocalStorageItem('isConversationRedirection', 'true');
+				getConversationById();
+			}
+		}
+	}, [props.listOkrSuccess]);
+
+	useEffect(() => {
 		let isNoteRedirection = getLocalStorageItem('isNoteRedirection');
 		if (
 			props.listOkrSuccess === 'success' &&
 			listOkrResult.myGoalOkrResponses.length &&
+			listOkrResult.myGoalOkrResponses[0].employeeId !== userDetail?.employeeId &&
 			!isNoteRedirection
 		) {
-			if (getLocalStorageItem('notesHighlight') || getLocalStorageItem('conversationHighlight')) {
+			if (getLocalStorageItem('notesHighlight')) {
 				setLocalStorageItem('isNoteRedirection', 'true');
 				getNotesByNoteId();
 			}
@@ -154,8 +169,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	const getNotesByNoteId = async () => {
 		if (!openCFR) {
 			let hightLightNote: any = getLocalStorageItem('notesHighlight');
-			let hightLightConversation: any = getLocalStorageItem('conversationHighlight');
-
 			if (Boolean(hightLightNote)) {
 				hightLightNote = JSON.parse(hightLightNote);
 				if (hightLightNote && hightLightNote.noteId && listOkrResult.myGoalOkrResponses.length) {
@@ -199,7 +212,15 @@ export const ObjectiveList: React.FC<any> = (props) => {
 						}
 					}
 				}
-			} else if (Boolean(hightLightConversation)) {
+			}
+		}
+	};
+
+	const getConversationById = async () => {
+		if (!openCFR) {
+			let hightLightConversation: any = getLocalStorageItem('conversationHighlight');
+
+			if (Boolean(hightLightConversation)) {
 				hightLightConversation = JSON.parse(hightLightConversation);
 				if (
 					hightLightConversation &&
@@ -224,9 +245,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 								if (Boolean(selectedKR)) {
 									filterKr = [];
 									handleCfrOpen('', hightLightConversation.goalType, selectedKR, selectedKR, 'conversation');
-									removeLocalStorageItem('isNoteRedirection');
+									removeLocalStorageItem('isConversationRedirection');
 								} else {
-									removeLocalStorageItem('isNoteRedirection');
+									removeLocalStorageItem('isConversationRedirection');
 									removeLocalStorageItem('conversationHighlight');
 								}
 							} else {
@@ -235,9 +256,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 								);
 								if (findObjective.length) {
 									handleCfrOpen('', hightLightConversation.goalType, findObjective[0], findObjective[0], 'conversation');
-									removeLocalStorageItem('isNoteRedirection');
+									removeLocalStorageItem('isConversationRedirection');
 								} else {
-									removeLocalStorageItem('isNoteRedirection');
+									removeLocalStorageItem('isConversationRedirection');
 									removeLocalStorageItem('conversationHighlight');
 								}
 							}
