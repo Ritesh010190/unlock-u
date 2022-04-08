@@ -421,6 +421,14 @@ export const Conversations: React.FC<any> = (props) => {
 														likeConversationClicked(item);
 													}}
 													icon={item.isLiked ? <LikeFilledIcon /> : <LikeIcon />}
+													title={
+														<List disablePadding>
+															<ListItem>Aashish Juyal</ListItem>
+															<ListItem>Gajendra Patwal</ListItem>
+															<ListItem>Smrita Gupta</ListItem>
+														</List>
+													}
+													tooltipClassName={'liked-user-list'}
 												/>
 											</Box>
 										</ListItem>
