@@ -151,7 +151,7 @@ export const Conversations: React.FC<any> = (props) => {
 			goalId: type === 1 ? okr.goalObjectiveId : kr.goalKeyId,
 			assignedFiles: [],
 			employeeTags: [],
-			type: type,
+			type: 1,
 			goalSourceId: getSourceId(),
 		};
 		if (editedConversation.conversationId) {
@@ -161,7 +161,7 @@ export const Conversations: React.FC<any> = (props) => {
 				assignedFiles: [],
 				employeeTags: [],
 				isActive: true,
-				type: type,
+				type: editedConversation.type,
 				goalSourceId: getSourceId(),
 			};
 			saveConversation(payLoad, editedImageList);
@@ -261,14 +261,23 @@ export const Conversations: React.FC<any> = (props) => {
 					totalLikeCount: itemAttributes.totalLikeCount + 1,
 					isLiked: true,
 				};
+				itemAttributes.conversationReactions.push({
+					fullName: loggedInUserDetail.firstName + '' + loggedInUserDetail.lastName,
+					employeeId: loggedInUserDetail.employeeId,
+				});
 			} else {
 				itemAttributes = {
 					...itemAttributes,
 					totalLikeCount: itemAttributes.totalLikeCount - 1,
 					isLiked: false,
 				};
+				var indexC = itemAttributes.conversationReactions.findIndex(
+					(x: any) => x.employeeId === loggedInUserDetail.employeeId
+				);
+				if (indexC !== -1) {
+					itemAttributes.conversationReactions.splice(indexC, 1);
+				}
 			}
-
 			setListData([
 				...listData.slice(0, index),
 				Object.assign({}, listData[index], itemAttributes),
@@ -396,7 +405,7 @@ export const Conversations: React.FC<any> = (props) => {
 														item.conversationId === editedConversation.conversationId &&
 														conversationAction !== 'delete' ? (
 															<></>
-														) : type === 2 ? (
+														) : item.type === 2 ? (
 															<Chip className={'progress-notes'} label={t('progressNoteLabel')} />
 														) : (
 															<></>
@@ -421,6 +430,16 @@ export const Conversations: React.FC<any> = (props) => {
 														likeConversationClicked(item);
 													}}
 													icon={item.isLiked ? <LikeFilledIcon /> : <LikeIcon />}
+													title={
+														item.conversationReactions.length > 0 ? (
+															<List disablePadding>
+																{item.conversationReactions.map((element: any) => {
+																	return <ListItem>{element.fullName}</ListItem>;
+																})}
+															</List>
+														) : undefined
+													}
+													tooltipClassName={'liked-user-list'}
 												/>
 											</Box>
 										</ListItem>
