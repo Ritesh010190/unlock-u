@@ -1107,5 +1107,6 @@
 	"deleteConversationPrompt":"You are about to delete the message. Are you sure?",
 	"conversationDisabled":"Conversation can be initiated only after OKR is submitted",
 	"conversationDeleted":"Conversation deleted successfully.",
+	"orgChartLabel":"Org. Chart",
 	"conversationDisabledDrawer":"Conversation can be started only after OKR is created"
 }
