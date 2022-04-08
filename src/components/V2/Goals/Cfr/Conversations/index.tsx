@@ -261,14 +261,23 @@ export const Conversations: React.FC<any> = (props) => {
 					totalLikeCount: itemAttributes.totalLikeCount + 1,
 					isLiked: true,
 				};
+				itemAttributes.conversationReactions.push({
+					fullName: loggedInUserDetail.firstName + '' + loggedInUserDetail.lastName,
+					employeeId: loggedInUserDetail.employeeId,
+				});
 			} else {
 				itemAttributes = {
 					...itemAttributes,
 					totalLikeCount: itemAttributes.totalLikeCount - 1,
 					isLiked: false,
 				};
+				var indexC = itemAttributes.conversationReactions.findIndex(
+					(x: any) => x.employeeId === loggedInUserDetail.employeeId
+				);
+				if (indexC !== -1) {
+					itemAttributes.conversationReactions.splice(indexC, 1);
+				}
 			}
-
 			setListData([
 				...listData.slice(0, index),
 				Object.assign({}, listData[index], itemAttributes),
@@ -422,11 +431,13 @@ export const Conversations: React.FC<any> = (props) => {
 													}}
 													icon={item.isLiked ? <LikeFilledIcon /> : <LikeIcon />}
 													title={
-														<List disablePadding>
-															<ListItem>Aashish Juyal</ListItem>
-															<ListItem>Gajendra Patwal</ListItem>
-															<ListItem>Smrita Gupta</ListItem>
-														</List>
+														item.conversationReactions.length > 0 ? (
+															<List disablePadding>
+																{item.conversationReactions.map((element: any) => {
+																	return <ListItem>{element.fullName}</ListItem>;
+																})}
+															</List>
+														) : undefined
 													}
 													tooltipClassName={'liked-user-list'}
 												/>
