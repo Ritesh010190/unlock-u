@@ -664,7 +664,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							toolbarSettings={toolbarProgressSettings}
 							placeholder={t('progressNotePlaceholdarText')}
 							handleEditorChange={(value: string) => {
-								setNotesContent(value);
+								setNotesContent(value || '');
 							}}
 							value={notesContent}
 							isDisabled={!showNotes}
