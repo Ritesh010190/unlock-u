@@ -246,8 +246,8 @@ export const validateBulkFileUpload = (data) => {
 export const validateBulkEmailsUpload = (data) => {
 	return () => {
 		return validateBulkEmailsUploadAPI(data);
-	}
-}
+	};
+};
 
 export const getUserDetails = (data) => {
 	return () => {

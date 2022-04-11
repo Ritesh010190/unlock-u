@@ -139,11 +139,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		let isConversationRedirection = getLocalStorageItem('isConversationRedirection');
-		if (
-			props.listOkrSuccess === 'success' &&
-			listOkrResult.myGoalOkrResponses.length &&
-			!isConversationRedirection
-		) {
+		if (props.listOkrSuccess === 'success' && listOkrResult.myGoalOkrResponses.length && !isConversationRedirection) {
 			if (getLocalStorageItem('conversationHighlight')) {
 				setLocalStorageItem('isConversationRedirection', 'true');
 				getConversationById();
@@ -183,7 +179,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										if (goals.goalKeyId === parseInt(hightLightNote.goalId)) {
 											selectedKR = goals;
 										}
-									})
+									});
 								});
 								if (Boolean(selectedKR)) {
 									handleCfrOpen('', hightLightNote.goalType, selectedKR, selectedKR, 'notes');
@@ -237,7 +233,10 @@ export const ObjectiveList: React.FC<any> = (props) => {
 								let selectedKR = {};
 								let filterKr = listOkrResult.myGoalOkrResponses.map((obj: any) => {
 									obj.myGoalsDetails.map((goals: any) => {
-										if (goals.goalKeyId === parseInt(hightLightConversation.goalId) || goals.source === parseInt(hightLightConversation.goalId)) {
+										if (
+											goals.goalKeyId === parseInt(hightLightConversation.goalId) ||
+											goals.source === parseInt(hightLightConversation.goalId)
+										) {
 											selectedKR = goals;
 										}
 									});
@@ -252,10 +251,18 @@ export const ObjectiveList: React.FC<any> = (props) => {
 								}
 							} else {
 								let findObjective = listOkrResult.myGoalOkrResponses.filter(
-									(item: any) => (item.goalObjectiveId === parseInt(hightLightConversation.goalId) || item.source === parseInt(hightLightConversation.goalId))
+									(item: any) =>
+										item.goalObjectiveId === parseInt(hightLightConversation.goalId) ||
+										item.source === parseInt(hightLightConversation.goalId)
 								);
 								if (findObjective.length) {
-									handleCfrOpen('', hightLightConversation.goalType, findObjective[0], findObjective[0], 'conversation');
+									handleCfrOpen(
+										'',
+										hightLightConversation.goalType,
+										findObjective[0],
+										findObjective[0],
+										'conversation'
+									);
 									removeLocalStorageItem('isConversationRedirection');
 								} else {
 									removeLocalStorageItem('isConversationRedirection');
