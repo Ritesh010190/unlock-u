@@ -149,8 +149,9 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 			setAnchorEl(null);
 			setOpenProgressDetail(false);
 			setNotesContent('');
-			setShowNotes(false);
+			// setShowNotes(false);
 		}
+		setShowNotes(false);
 	};
 
 	const getCurrencyName = (metricId: any, currencyId: any) => {
@@ -256,6 +257,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 				setOpenProgressDetail(false);
 				setNotesContent('');
 				showCoversationLoader(false);
+				setShowNotes(false);
 			} else {
 				const responseAPI = response.data.messageList;
 				const keys = Object.keys(responseAPI);
