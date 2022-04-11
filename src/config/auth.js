@@ -282,6 +282,21 @@ export const patchRequest = (path, data) => request(path, data, 'PATCH');
 export const deleteRequest = (path, data) => request(path, data, 'DELETE');
 export const putRequest = (path, data) => request(path, data, 'PUT');
 
+export const getHeaders = () => {
+	const tokenId = JSON.parse(localStorage.getItem('tokenId'));
+	const tenantId = getLocalStorageItem('TenantId');
+	const originHost = window.location.origin.indexOf('localhost') >= 0 ? DefaultOrigin : window.location.origin;
+	return {
+		//'Content-Type': 'multipart/form-data',
+		//Origin: originHost,
+		OriginHost: originHost,
+		TenantId: tenantId,
+		UserIdentity: userIdentity(),
+		CurrentCycle: currentCycle(),
+		Authorization: `Bearer ${tokenId}`,
+		controlerheader: `${tokenId}`,
+	};
+};
 export const uploadFile = (url, formData) => {
 	const tokenId = JSON.parse(localStorage.getItem('tokenId'));
 	const tenantId = getLocalStorageItem('TenantId');

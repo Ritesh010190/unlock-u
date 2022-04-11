@@ -46,6 +46,14 @@ import {
 	dashboardProgressAPI,
 	teamOkrProgressAPI,
 	getObjectiveDetailsAPI,
+	getTaskAPI,
+	deleteTaskAPI,
+	updateTaskAPI,
+	postTaskAPI,
+	taskCompletedAPI,
+	postProgressConversationAPI,
+	getNoteByIdAPI,
+	getConversationByIdAPI,
 } from '../services/OkrService';
 import { showLoader } from './common';
 
@@ -746,5 +754,84 @@ export const getTeamsOkrProgress = (data, showProgress = false) => {
 				dispatch(fetchTeamsOkrProgressFailed(error));
 				showProgress && dispatch(showLoader(false));
 			});
+	};
+};
+
+// Get okr/KR task
+
+const fetchTaskPending = () => ({
+	type: actionTypes.TASK_PENDING,
+});
+const fetchTaskCompleted = (payload) => ({
+	type: actionTypes.TASK_SUCCESS,
+	payload,
+});
+const fetchTaskFailed = (error) => ({
+	type: actionTypes.TASK_FAILED,
+	error,
+});
+
+export const getTasks = (data) => {
+	return (dispatch) => {
+		dispatch(fetchTaskPending());
+		return getTaskAPI(data)
+			.then((response) => {
+				if (response.status === 200 || response.status === 204) {
+					dispatch(fetchTaskCompleted(response.data));
+				} else {
+					dispatch(fetchTaskFailed('error'));
+				}
+			})
+			.catch((error) => {
+				dispatch(fetchTaskFailed(error));
+			});
+	};
+};
+
+export const deleteTask = (data) => {
+	return () => {
+		return deleteTaskAPI(data);
+	};
+};
+
+export const updateTask = (data) => {
+	return () => {
+		return updateTaskAPI(data);
+	};
+};
+
+export const postNewTask = (data) => {
+	return () => {
+		return postTaskAPI(data);
+	};
+};
+
+export const taskCompleted = (data) => {
+	return () => {
+		return taskCompletedAPI(data);
+	};
+};
+
+export const resetTasks = () => {
+	return {
+		type: actionTypes.RESET_TASK,
+	};
+};
+
+export const postProgressConversation = (data) => {
+	return () => {
+		return postProgressConversationAPI(data);
+	};
+};
+
+export const getNoteById = (noteId) => {
+	return () => {
+		return getNoteByIdAPI(noteId);
+	};
+};
+
+export const getConversationById = (conversationId) => {
+	return () => {
+		return getConversationByIdAPI(conversationId);
 	};
 };

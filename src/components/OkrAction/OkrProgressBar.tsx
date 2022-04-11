@@ -14,6 +14,7 @@ import {
 	Typography,
 	withStyles,
 	Tooltip,
+	TextareaAutosize,
 } from '@material-ui/core';
 import './../V2/Goals/OkrListing/style.scss';
 import {
@@ -30,6 +31,11 @@ import _ from 'lodash';
 import CircularProgress from './CircularProgress';
 import { NumberFormatComponent } from '../Common/NumberFormat';
 import { getLocalStorageItem } from '../../services/StorageService';
+import { AddIconSvg } from '../../config/svg/CommonSvg';
+import { OKRButton } from '../Common/OKRButton';
+import { CancelIcon, TickIcon } from '../../config/svg/Action';
+import SfEditor from '../Admin/CommonComponent/SfEditor/SfEditor';
+import { toolbarProgressSettings, toolbarTaggingSettings } from '../Admin/CommonComponent/SfEditor/SfEditorEnum';
 
 export const OkrProgressBar: React.FC<any> = (props) => {
 	const {
@@ -45,6 +51,9 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		tabValue,
 		showArchiveList,
 		isScoreLocked = false,
+		enqueueSnackbar,
+		progressUpdated,
+		setProgressUpdated,
 	} = props;
 	okr.krId = okr.krId ? okr.krId : okr.objectiveId;
 	let scoreValue = okr.objectiveType === 1 ? okr.krScore : okr.score;
@@ -67,13 +76,22 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		parentOkr: parentOkr,
 	});
 	const [scaleValue, setScaleValue] = useState<any>(1);
+	const [showNotes, setShowNotes] = useState<boolean>(false);
+	const [coversationLoader, showCoversationLoader] = useState<boolean>(false);
 
 	useEffect(() => {
 		// if (showEditLoader.id === 0 && type === 'krAlignmentMap') {
 		setTimeout(() => {
-			handleClose('');
+			// handleClose('');
+			// setShowNotes(true);
 		}, 1000);
 		// }
+	}, [showEditLoader]);
+
+	useEffect(() => {
+		if (showEditLoader.id > 0) {
+			setShowNotes(true);
+		}
 	}, [showEditLoader]);
 
 	useEffect(() => {
@@ -118,6 +136,22 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		// setProgressValue(0);
 		setAnchorEl(null);
 		setOpenProgressDetail(false);
+	};
+
+	const handleCloseProgressPopper = (event: any) => {
+		let currentId;
+		if (event) {
+			currentId = event.target?.lastChild?.className || null;
+			event.preventDefault();
+			event.stopPropagation();
+		}
+		if (currentId !== 'tribute-container') {
+			setAnchorEl(null);
+			setOpenProgressDetail(false);
+			setNotesContent('');
+			// setShowNotes(false);
+		}
+		setShowNotes(false);
 	};
 
 	const getCurrencyName = (metricId: any, currencyId: any) => {
@@ -191,6 +225,48 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		[]
 	);
 
+	const [notesContent, setNotesContent] = React.useState<string>('');
+
+	const handleSaveNotes = async (e: any) => {
+		let data: any = {
+			noteId: 0,
+			description: notesContent,
+			goalTypeId: type === 'kr' ? 2 : type === 'okr' ? 1 : 0,
+			goalId: okr.goalKeyId,
+			type: 2, // for progress
+			goalSourceId: okr.source > 0 ? okr.source : okr.goalKeyId,
+			employeeTags: [],
+		};
+
+		if (type === 'kr') {
+			const elem = document.createElement('span');
+			elem.innerHTML = notesContent;
+			let tagged = elem.getElementsByClassName('tagged-name');
+			for (let i = 0; i < tagged.length; i++) {
+				let employeeId: any = tagged[i].getAttribute('rel');
+				if (employeeId) {
+					data.employeeTags.push({
+						employeeId: parseInt(employeeId),
+					});
+				}
+			}
+			showCoversationLoader(true);
+			const response = await props.postProgressConversation(data);
+			if (Boolean(response) && response.data.status === 200) {
+				setAnchorEl(null);
+				setOpenProgressDetail(false);
+				setNotesContent('');
+				showCoversationLoader(false);
+				setShowNotes(false);
+			} else {
+				const responseAPI = response.data.messageList;
+				const keys = Object.keys(responseAPI);
+				const messages = keys.map((item) => responseAPI[item]);
+				enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 3000 });
+			}
+		}
+	};
+
 	const AntSwitch = withStyles((theme) => ({
 		root: {
 			width: 28,
@@ -229,7 +305,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		return (
 			<Paper>
 				<Typography variant='h5' className='popper-progress-title'>
-					Update Progress
+					{t('updateProgressLabel')}
 				</Typography>
 				{okr.metricId === 1 ? (
 					//=== Percentage
@@ -413,7 +489,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		return (
 			<Paper>
 				<Typography variant='h5' className='popper-progress-title'>
-					Update Progress
+					{t('updateProgressLabel')}
 				</Typography>
 				{okr.metricId === 1 ? (
 					//=== Percentage
@@ -572,6 +648,51 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 				) : (
 					<></>
 				)}
+
+				{coversationLoader && (
+					<Box className='progress-save-loader'>
+						<Box className='spinner'>
+							<Box className='bounce1'></Box>
+							<Box className='bounce2'></Box>
+							<Box className='bounce3'></Box>
+						</Box>
+					</Box>
+				)}
+
+				{
+					<Box className='progress-note-box'>
+						<SfEditor
+							{...props}
+							key={okr.krId}
+							enableTagging={true}
+							toolbarSettings={toolbarProgressSettings}
+							placeholder={t('progressNotePlaceholdarText')}
+							handleEditorChange={(value: string) => {
+								setNotesContent(value);
+							}}
+							value={notesContent}
+							isDisabled={!showNotes}
+						/>
+
+						<Box className='add-cfr-actions'>
+							<OKRButton
+								className='add-cfr-cancel'
+								icon={<CancelIcon />}
+								handleClick={(e) => {
+									handleCloseProgressPopper(e);
+								}}
+							/>
+							<OKRButton
+								className={`add-cfr-save ${(!notesContent) ? 'btn-disabled' : ''}`}
+								icon={<TickIcon />}
+								disabled={!notesContent}
+								handleClick={(e: any) => {
+									handleSaveNotes(e);
+								}}
+							/>
+						</Box>
+					</Box>
+				}
 			</Paper>
 		);
 	};
@@ -1235,7 +1356,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							>
 								{({ TransitionProps }) => (
 									<Grow {...TransitionProps}>
-										<ClickAwayListener onClickAway={handleClose}>
+										<ClickAwayListener onClickAway={handleCloseProgressPopper}>
 											{isScoreLocked ? getNonActionableProgressBar() : getActionableProgressBar()}
 										</ClickAwayListener>
 									</Grow>

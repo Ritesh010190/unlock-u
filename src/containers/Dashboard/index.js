@@ -52,6 +52,14 @@ import {
 	getDashboardProgress,
 	getTeamsOkrProgress,
 	getObjectiveDetails,
+	getTasks,
+	deleteTask,
+	updateTask,
+	postNewTask,
+	taskCompleted,
+	resetTasks,
+	postProgressConversation,
+	getConversationById,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import { addAlignmentFilter, updateObjetciveDueDate } from '../../action/alignment';
@@ -98,7 +106,23 @@ import {
 	viewPersonalFeedback,
 } from '../../action/personalFeedback';
 import { fetchNotification } from '../../action/notification';
+import { getUserDetails } from '../../action/users';
 
+import {
+	getNotes,
+	addNotes,
+	deleteNotes,
+	UpdateNotes,
+	resetCount,
+	getConversation,
+	addConversation,
+	deleteConversation,
+	UpdateConversation,
+	resetConversationCount,
+	likeConversation,
+	resetConversation,
+	resetNotes,
+} from '../../action/cfr';
 import { fetchDirectsReportsMap, resetAlignment } from '../../action/alignment';
 
 const mapStateToProps = (state) => {
@@ -166,6 +190,12 @@ const mapStateToProps = (state) => {
 
 		getPermissionStatus: state.rolesReducer.getPermissionStatus,
 		getPermissionResult: state.rolesReducer.getPermissionResult,
+		tasks: state.okrReducer.tasks,
+		taskStatus: state.okrReducer.taskStatus,
+		notesList: state.cfrReducer.notesList,
+		getNotesStatus: state.cfrReducer.getNotesStatus,
+		conversationList: state.cfrReducer.conversationList,
+		getConversationStatus: state.cfrReducer.getConversationStatus,
 	};
 };
 
@@ -261,6 +291,28 @@ const mapDispatchToProps = (dispatch) =>
 			getDashboardProgress,
 			getTeamsOkrProgress,
 			getObjectiveDetails,
+			getTasks,
+			deleteTask,
+			updateTask,
+			postNewTask,
+			taskCompleted,
+			resetTasks,
+			getNotes,
+			resetCount,
+			addNotes,
+			deleteNotes,
+			UpdateNotes,
+			postProgressConversation,
+			getConversation,
+			addConversation,
+			deleteConversation,
+			UpdateConversation,
+			resetConversationCount,
+			likeConversation,
+			getUserDetails,
+			resetConversation,
+			resetNotes,
+			getConversationById,
 		},
 		dispatch
 	);

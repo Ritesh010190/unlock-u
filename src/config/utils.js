@@ -752,6 +752,17 @@ export const checkForSpace = (value) => {
 	return value.match(/\s/g);
 };
 
+export const isConversationDisabled = (type, okr, kr) => {
+	return (
+		(type === 1 && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT) ||
+		(type === 2 && kr?.goalStatusId === Enums.GOAL_STATUS_DRAFT)
+	);
+};
+
+export const isConversationUnread = (type, okr, kr) => {
+	return (type === 1 && okr?.isUnreadConversation === true) || (type === 2 && kr?.isUnreadConversation === true);
+};
+
 export const getTooltipLicense = (availableLicense, bufferLicense, t) => {
 	let titleText = '';
 	if (availableLicense === 0 && bufferLicense === 0) {
