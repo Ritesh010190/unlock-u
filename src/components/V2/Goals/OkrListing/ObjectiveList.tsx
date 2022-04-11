@@ -207,6 +207,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							removeLocalStorageItem('isNoteRedirection');
 						}
 					}
+				} else {
+					removeLocalStorageItem('isNoteRedirection');
+					removeLocalStorageItem('notesHighlight');
 				}
 			}
 		}
@@ -230,7 +233,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 						if (getConversationResponse.data.entity) {
 							if (hightLightConversation.goalType === 2) {
 								// setLocalStorageItem('highlightGoalKey', hightLightConversation.goalId);
-								let selectedKR = {};
+								let selectedKR:any = {};
 								let filterKr = listOkrResult.myGoalOkrResponses.map((obj: any) => {
 									obj.myGoalsDetails.map((goals: any) => {
 										if (
@@ -241,7 +244,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										}
 									});
 								});
-								if (Boolean(selectedKR)) {
+								if (selectedKR.goalKeyId || selectedKR.source) {
 									filterKr = [];
 									handleCfrOpen('', hightLightConversation.goalType, selectedKR, selectedKR, 'conversation');
 									removeLocalStorageItem('isConversationRedirection');
@@ -274,6 +277,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							removeLocalStorageItem('isNoteRedirection');
 							removeLocalStorageItem('conversationHighlight');
 						}
+					} else {
+						removeLocalStorageItem('isConversationRedirection');
+						removeLocalStorageItem('conversationHighlight');
 					}
 				}
 			}
