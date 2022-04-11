@@ -48,6 +48,11 @@ import {
 	changeOwnerData,
 	getRecentContributordDetail,
 	getDashboardProgress,
+	getTasks,
+	resetTasks,
+	postProgressConversation,
+	getNoteById,
+	getConversationById,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import { addAlignmentFilter, updateObjetciveDueDate } from '../../action/alignment';
@@ -91,6 +96,22 @@ import {
 } from '../../action/onboarding';
 
 import { fetchDirectsReportsMap, resetAlignment } from '../../action/alignment';
+import {
+	getNotes,
+	addNotes,
+	deleteNotes,
+	UpdateNotes,
+	resetCount,
+	getConversation,
+	addConversation,
+	deleteConversation,
+	UpdateConversation,
+	resetConversationCount,
+	likeConversation,
+	resetConversation,
+	resetNotes,
+} from '../../action/cfr';
+import { getUserDetails } from '../../action/users';
 
 const mapStateToProps = (state) => {
 	return {
@@ -143,6 +164,12 @@ const mapStateToProps = (state) => {
 
 		getPermissionStatus: state.rolesReducer.getPermissionStatus,
 		getPermissionResult: state.rolesReducer.getPermissionResult,
+		tasks: state.okrReducer.tasks,
+		taskStatus: state.okrReducer.taskStatus,
+		notesList: state.cfrReducer.notesList,
+		getNotesStatus: state.cfrReducer.getNotesStatus,
+		conversationList: state.cfrReducer.conversationList,
+		getConversationStatus: state.cfrReducer.getConversationStatus,
 	};
 };
 
@@ -229,6 +256,25 @@ const mapDispatchToProps = (dispatch) =>
 			updateCalloutPanel,
 			updateObjetciveDueDate,
 			getDashboardProgress,
+			getTasks,
+			resetTasks,
+			getNotes,
+			resetCount,
+			addNotes,
+			deleteNotes,
+			UpdateNotes,
+			postProgressConversation,
+			getNoteById,
+			getConversationById,
+			getConversation,
+			addConversation,
+			deleteConversation,
+			UpdateConversation,
+			resetConversationCount,
+			likeConversation,
+			getUserDetails,
+			resetConversation,
+			resetNotes,
 		},
 		dispatch
 	);

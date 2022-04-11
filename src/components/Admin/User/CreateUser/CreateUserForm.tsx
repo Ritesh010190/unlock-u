@@ -410,7 +410,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									/>
 								)}
 							/>
-							{isGuidedTourShow === 'true' && (
+							{(isGuidedTourShow === 'true' || isEditForm === true) && (
 								<Box className='field-col2'>
 									<FormLabel>
 										<ReportingToIcon />
@@ -444,7 +444,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 								</Box>
 							)}
 						</Box>
-						{isGuidedTourShow === 'true' && (
+						{(isGuidedTourShow === 'true' || isEditForm === true) && (
 							<Box className={`drawer-input-field drawer-input-field-col2`}>
 								<Box
 									className={`field-col2 ${
@@ -507,7 +507,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 							</Box>
 						)}
 					</Box>
-					{isGuidedTourShow === 'true' && (
+					{(isGuidedTourShow === 'true' || isEditForm === true) && (
 						<Box className='drawer-form-fields-group'>
 							<Box className='field-head'>
 								<Typography variant='h4'>{t('assignRoleLabel')}</Typography>

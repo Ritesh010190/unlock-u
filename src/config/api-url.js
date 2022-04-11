@@ -13,6 +13,9 @@ import {
 	OkrTeamManagement,
 	TeamManagement,
 	OkrReports,
+	OkrTask,
+	okrNote,
+	okrConversation,
 } from './url';
 
 export const NOTIFICATION = `${NOTIFICATION_BASE_URL}/Notifications`;
@@ -42,6 +45,7 @@ export const GET_USER_BY_ID = `${UserManagement}/User/GetUsersById`;
 export const DELETE_USER = `${OkrUserManagement}/users`;
 export const CHANGE_ROLE = `${OkrAuth}/employeeRole/assignRole`;
 export const CHANGE_REPORTING = `${OkrUserManagement}/users/Reporting`;
+export const GET_USER_DETAILS = `${OkrUserManagement}/users`;
 
 export const GET_ALL_USERS = `${UserManagement}/User/GetAllusers`;
 export const LIST_ROLES = `${UserManagement}/Permission/GetAllRolePermission`;
@@ -224,3 +228,20 @@ export const OVERALL_PERFORMANCE = `${OkrReports}/EngagementReport/MyEngagementR
 export const MY_TEAM_PROGRESS_REPORTS = `${OkrReports}/TeamOkrProgressReport`;
 export const OVERALL_TEAM_PERFORMANCE = `${OkrReports}/EngagementReport/TeamEngagementReport`;
 export const LEADING_TEAM = `${OkrReports}/MyOkrProgressReport/LeadingTeam`;
+
+//CFR
+export const OBJECTIVE_TASK = `${OkrTask}/task`;
+export const DELETE_TASK = `${OkrTask}/task`;
+export const UPDATE_TASK = `${OkrTask}/task`;
+export const TASK_COMPLETED = `${OkrTask}/task/taskCompleted`;
+
+export const GET_NOTES = `${okrNote}/notes`;
+export const UPLOAD_NOTES_FILES = `${okrNote}/notes/UploadNotes`;
+export const POST_PROGRESS_CONVERSATION = `${okrConversation}/conversation`;
+export const GET_NOTEBY_ID = `${okrNote}/notes/IsEmployeeTag`;
+export const GET_CONVERSATION_BY_ID = `${okrConversation}/conversation/IsEmployeeTag`;
+
+//Conversation
+export const GET_CONVERSATION = `${okrConversation}/conversation`;
+export const UPLOAD_CONVERSATION_FILES = `${okrConversation}/conversation/UploadConversation`;
+export const LIKE_CONVERSATION = `${okrConversation}/conversation/like`;
