@@ -31,6 +31,13 @@
 /**cfr head css start here**/
 .cfr-head {
 	padding: 1.5em 5em 0;
+	.okr-drawer-tabs {
+		.MuiTabs-flexContainer {
+			.drawer-conversation-tab {
+				margin-right: 2.5em;
+			}
+		}
+	}
 }
 .cfr-tab-inner-head {
 	padding: 0 5em 1.125em;
@@ -103,6 +110,7 @@
 		position: absolute;
 		right: 0;
 		top: 100%;
+		z-index: 1;
 		width: 100%;
 		@include flex;
 		align-items: flex-start;
@@ -267,6 +275,9 @@
 				.add-cfr-actions {
 					padding-left: 50px;
 				}
+				.cfr-editior-pane {
+					width: calc(100% - 48px);
+				}
 			}
 		}
 	}
@@ -303,26 +314,33 @@
 			.task-text-field {
 				position: relative;
 				width: 100%;
+				@include transition;
 				p {
-					padding: 0 1.142em 0 2.285em;
+					padding: 0.25em 1.142em 0.3em 2.285em;
 					@include transition;
 					font-size: $textSize3;
 					line-height: 1.25;
 					border: 1.4px solid transparent;
+					@include border-radius(6px);
+					&:hover {
+						border: 1.4px solid $color2Light1;
+					}
 				}
 			}
 			.task-checkbox {
 				position: absolute;
 				left: 0;
+				top: -1px;
 			}
 			.MuiFormControl-root {
 				min-width: 100%;
 			}
 			.MuiInputBase-root {
-				padding: 0 1em 0 2em;
-				border: 1.4px solid transparent;
+				padding: 0.25em 1em 0.25em 2em;
+				border: 1.4px solid $color2Light1;
 				@include border-radius(6px);
 				@include transition;
+				box-shadow: 2px 2px 10px rgba(41, 41, 41, 0.12);
 				&:before,
 				&:after {
 					display: none;
@@ -333,17 +351,6 @@
 					padding: 0;
 					font-size: $textSize3;
 					line-height: 1.25;
-				}
-				&:hover {
-					border: 1.4px solid $color2Light1;
-				}
-
-				&.Mui-focused {
-					padding-top: 0.25em;
-					padding-bottom: 0.25em;
-					border: 1.4px solid $color2Light1;
-					box-shadow: 2px 2px 10px rgba(41, 41, 41, 0.12);
-					@include border-radius(6px);
 				}
 			}
 			.MuiCheckbox-root {
@@ -455,6 +462,10 @@
 		}
 		&.completed-task {
 			.task-box {
+				.MuiTypography-body1 {
+					color: $color3Light2;
+					text-decoration: line-through;
+				}
 				.MuiInputBase-root {
 					textarea {
 						color: $color3Light2;
@@ -462,6 +473,24 @@
 					}
 				}
 			}
+		}
+	}
+}
+.task-help-text {
+	margin-top: -1em;
+	margin-bottom: 1em;
+	flex: 1 1;
+	text-align: left;
+	.helper-text {
+		font-size: $textSize2;
+		line-height: $lineHeightH5;
+		font-weight: $fontWeightMed;
+		font-style: italic;
+		font-family: $fontFamily;
+		color: $color3;
+		opacity: 0.5;
+		strong {
+			font-weight: $fontWeightBold;
 		}
 	}
 }
@@ -503,6 +532,7 @@
 			line-height: $lineHeightH4;
 			font-size: $textSize3;
 			font-family: $fontFamily;
+			word-break: break-word;
 			//margin-bottom: 0.5em;
 			h1 {
 				color: $color3;
@@ -510,6 +540,7 @@
 			a,
 			.tagged-name {
 				color: $color1;
+				cursor: pointer;
 			}
 			strong {
 				font-weight: $fontWeightBold;
@@ -684,6 +715,27 @@
 					letter-spacing: 0.1px;
 				}
 			}
+		}
+	}
+}
+.liked-user-list{
+	.MuiTooltip-tooltip{
+		min-width: 130px;
+		max-width: 130px;
+		background-color: $color3;
+		ul{
+			li {
+				padding: 0 0 0.25em;
+				font-size: $textSize2;
+				font-weight: $fontWeightMed;
+				line-height: $lineHeightSmall;
+			}
+		}
+	}
+	.MuiTooltip-arrow {
+		&:before,
+		&:after{
+			background: $color3;
 		}
 	}
 }

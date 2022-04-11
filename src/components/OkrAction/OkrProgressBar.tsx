@@ -148,6 +148,8 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		if (currentId !== 'tribute-container') {
 			setAnchorEl(null);
 			setOpenProgressDetail(false);
+			setNotesContent('');
+			setShowNotes(false);
 		}
 	};
 
@@ -655,7 +657,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 					</Box>
 				)}
 
-				{showNotes && (
+				{
 					<Box className='progress-note-box'>
 						<SfEditor
 							{...props}
@@ -667,7 +669,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								setNotesContent(value);
 							}}
 							value={notesContent}
-							isDisabled={progressUpdated}
+							isDisabled={!showNotes}
 						/>
 
 						<Box className='add-cfr-actions'>
@@ -675,27 +677,20 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								className='add-cfr-cancel'
 								icon={<CancelIcon />}
 								handleClick={(e) => {
-									e.preventDefault();
-									e.stopPropagation();
-									setNotesContent('');
+									handleCloseProgressPopper(e);
 								}}
 							/>
 							<OKRButton
-								className={`add-cfr-save ${(!notesContent || notesContent.trim() === '') && 'btn-disabled'}`}
+								className={`add-cfr-save ${(!notesContent) ? 'btn-disabled' : ''}`}
 								icon={<TickIcon />}
-								disabled={
-									Boolean(notesContent) &&
-									(notesContent.trim() === '' ||
-										notesContent.trim() === '<p></p>' ||
-										notesContent.trim() === '<p><br></p>')
-								}
+								disabled={!notesContent}
 								handleClick={(e: any) => {
 									handleSaveNotes(e);
 								}}
 							/>
 						</Box>
 					</Box>
-				)}
+				}
 			</Paper>
 		);
 	};

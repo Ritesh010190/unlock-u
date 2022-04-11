@@ -64,6 +64,24 @@ export default function cfrReducer(state = INITIAL_STATE, action) {
 				conversationList: action.error,
 				getConversationStatus: 'failed',
 			};
+		case actionTypes.RESET_CONVERSATION:
+			return {
+				...state,
+				conversationList: {
+					entityList: [],
+					pagingInfo: {},
+				},
+				getConversationStatus: '',
+			};
+		case actionTypes.RESET_NOTES:
+			return {
+				...state,
+				notesList: {
+					entityList: [],
+					pagingInfo: {},
+				},
+				getNotesStatus: '',
+			};
 		default:
 			return state;
 	}

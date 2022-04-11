@@ -22,6 +22,7 @@ import {
 	VALIDATE_BULK_USER,
 	VALIDATE_BULK_EMAILS,
 	UPLOAD_BULK_EMAILS,
+	GET_USER_DETAILS,
 } from '../config/api-url';
 
 export const getUsersListAPI = (data) => postRequest(`${LIST_USER}`, data);
@@ -48,3 +49,4 @@ export const deleteProfilePicAPI = (data) => deleteRequest(`${DELETE_PROFILE_PIC
 export const userLogin = (data, queryString) => postRequest(`${LIST_USER}?${queryString}`, data);
 export const validateBulkFileUploadAPI = (data) => postRequest(`${VALIDATE_BULK_USER}`, data);
 export const validateBulkEmailsUploadAPI = (data) => postRequest(`${VALIDATE_BULK_EMAILS}`, data);
+export const getUserDetailsApi = (data) => getRequest(`${GET_USER_DETAILS}?${data}`, data);

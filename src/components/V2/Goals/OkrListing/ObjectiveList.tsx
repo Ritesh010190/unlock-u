@@ -126,6 +126,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		} else if (modalCfrData.type === 2 && modalCfrData?.kr?.isUnreadConversation === true) {
 			modalCfrData.kr.isUnreadConversation = false;
 		}
+		props.resetConversation();
+		props.resetNotes();
 	};
 
 	useEffect(() => {
@@ -136,15 +138,37 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	}, [openCFR]);
 
 	useEffect(() => {
-		if (props.listOkrSuccess === 'success') {
-			getNotesByNoteId();
+		let isConversationRedirection = getLocalStorageItem('isConversationRedirection');
+		if (
+			props.listOkrSuccess === 'success' &&
+			listOkrResult.myGoalOkrResponses.length &&
+			!isConversationRedirection
+		) {
+			if (getLocalStorageItem('conversationHighlight')) {
+				setLocalStorageItem('isConversationRedirection', 'true');
+				getConversationById();
+			}
+		}
+	}, [props.listOkrSuccess]);
+
+	useEffect(() => {
+		let isNoteRedirection = getLocalStorageItem('isNoteRedirection');
+		if (
+			props.listOkrSuccess === 'success' &&
+			listOkrResult.myGoalOkrResponses.length &&
+			listOkrResult.myGoalOkrResponses[0].employeeId !== userDetail?.employeeId &&
+			!isNoteRedirection
+		) {
+			if (getLocalStorageItem('notesHighlight')) {
+				setLocalStorageItem('isNoteRedirection', 'true');
+				getNotesByNoteId();
+			}
 		}
 	}, [props.listOkrSuccess]);
 
 	const getNotesByNoteId = async () => {
-		if (props.listOkrSuccess === 'success' && !openCFR) {
+		if (!openCFR) {
 			let hightLightNote: any = getLocalStorageItem('notesHighlight');
-			let hightLightConversation: any = getLocalStorageItem('conversationHighlight');
 			if (Boolean(hightLightNote)) {
 				hightLightNote = JSON.parse(hightLightNote);
 				if (hightLightNote && hightLightNote.noteId && listOkrResult.myGoalOkrResponses.length) {
@@ -152,24 +176,50 @@ export const ObjectiveList: React.FC<any> = (props) => {
 					if (getNoteResponse && getNoteResponse.data && getNoteResponse.data.status === 200) {
 						if (getNoteResponse.data.entity) {
 							if (hightLightNote.goalType === 2) {
-								setLocalStorageItem('highlightGoalKey', hightLightNote.goalId);
-								let findKRGoal = _.filter(listOkrResult.myGoalOkrResponses, {
-									myGoalsDetails: [{ goalKeyId: parseInt(hightLightNote.goalId) }],
+								// setLocalStorageItem('highlightGoalKey', hightLightNote.goalId);
+								let selectedKR = {};
+								let filterKr = listOkrResult.myGoalOkrResponses.map((obj: any) => {
+									obj.myGoalsDetails.map((goals: any) => {
+										if (goals.goalKeyId === parseInt(hightLightNote.goalId)) {
+											selectedKR = goals;
+										}
+									})
 								});
-								handleCfrOpen('', hightLightNote.goalType, findKRGoal[0], findKRGoal[0], 'notes');
+								if (Boolean(selectedKR)) {
+									handleCfrOpen('', hightLightNote.goalType, selectedKR, selectedKR, 'notes');
+									removeLocalStorageItem('isNoteRedirection');
+									filterKr = [];
+								} else {
+									removeLocalStorageItem('isNoteRedirection');
+									removeLocalStorageItem('notesHighlight');
+								}
 							} else {
 								let findGoal = listOkrResult.myGoalOkrResponses.filter(
 									(item: any) => item.goalObjectiveId === parseInt(hightLightNote.goalId)
 								);
-								handleCfrOpen('', hightLightNote.goalType, findGoal[0], findGoal[0], 'notes');
+								if (findGoal.length) {
+									handleCfrOpen('', hightLightNote.goalType, findGoal[0], findGoal[0], 'notes');
+									removeLocalStorageItem('isNoteRedirection');
+								} else {
+									removeLocalStorageItem('notesHighlight');
+									removeLocalStorageItem('isNoteRedirection');
+								}
 							}
 						} else {
-							showApiMsgs(t('noteNotFound'), 'error');
+							enqueueSnackbar(t('noteNotFound'), { variant: 'error', autoHideDuration: 7000 });
 							removeLocalStorageItem('notesHighlight');
+							removeLocalStorageItem('isNoteRedirection');
 						}
 					}
 				}
 			}
+		}
+	};
+
+	const getConversationById = async () => {
+		if (!openCFR) {
+			let hightLightConversation: any = getLocalStorageItem('conversationHighlight');
+
 			if (Boolean(hightLightConversation)) {
 				hightLightConversation = JSON.parse(hightLightConversation);
 				if (
@@ -183,17 +233,39 @@ export const ObjectiveList: React.FC<any> = (props) => {
 					if (getConversationResponse && getConversationResponse.data && getConversationResponse.data.status === 200) {
 						if (getConversationResponse.data.entity) {
 							if (hightLightConversation.goalType === 2) {
-								setLocalStorageItem('highlightGoalKey', hightLightConversation.goalId);
-								let findKRGoal = _.filter(listOkrResult.myGoalOkrResponses, {
-									myGoalsDetails: [{ goalKeyId: parseInt(hightLightConversation.goalId) }],
+								// setLocalStorageItem('highlightGoalKey', hightLightConversation.goalId);
+								let selectedKR = {};
+								let filterKr = listOkrResult.myGoalOkrResponses.map((obj: any) => {
+									obj.myGoalsDetails.map((goals: any) => {
+										if (goals.goalKeyId === parseInt(hightLightConversation.goalId) || goals.source === parseInt(hightLightConversation.goalId)) {
+											selectedKR = goals;
+										}
+									});
 								});
-								handleCfrOpen('', hightLightConversation.goalType, findKRGoal[0], findKRGoal[0], '');
+								if (Boolean(selectedKR)) {
+									filterKr = [];
+									handleCfrOpen('', hightLightConversation.goalType, selectedKR, selectedKR, 'conversation');
+									removeLocalStorageItem('isConversationRedirection');
+								} else {
+									removeLocalStorageItem('isConversationRedirection');
+									removeLocalStorageItem('conversationHighlight');
+								}
 							} else {
 								let findObjective = listOkrResult.myGoalOkrResponses.filter(
-									(item: any) => item.goalObjectiveId === parseInt(hightLightConversation.goalId)
+									(item: any) => (item.goalObjectiveId === parseInt(hightLightConversation.goalId) || item.source === parseInt(hightLightConversation.goalId))
 								);
-								handleCfrOpen('', hightLightConversation.goalType, findObjective[0], findObjective[0], '');
+								if (findObjective.length) {
+									handleCfrOpen('', hightLightConversation.goalType, findObjective[0], findObjective[0], 'conversation');
+									removeLocalStorageItem('isConversationRedirection');
+								} else {
+									removeLocalStorageItem('isConversationRedirection');
+									removeLocalStorageItem('conversationHighlight');
+								}
 							}
+						} else {
+							enqueueSnackbar(t('noteNotFound'), { variant: 'error', autoHideDuration: 7000 });
+							removeLocalStorageItem('isNoteRedirection');
+							removeLocalStorageItem('conversationHighlight');
 						}
 					}
 				}

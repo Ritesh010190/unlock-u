@@ -35,8 +35,10 @@ export const Notes: React.FC<any> = (props) => {
 	const [showLoadMore, setShowLoadMore] = useState(false);
 	const [listData, setListData] = useState<any[]>([]);
 	const [disableBtn, setDisableBtn] = useState<boolean>(false);
+	const [listPending, setListPending] = useState<boolean>(true);
 
 	React.useEffect(() => {
+		setListPending(true);
 		getNotes();
 	}, []);
 
@@ -64,6 +66,7 @@ export const Notes: React.FC<any> = (props) => {
 				}
 				setTimeout(() => {
 					setSavedId(0);
+					removeLocalStorageItem('isNoteRedirection');
 					removeLocalStorageItem('notesHighlight');
 				}, 7000);
 			} else {
@@ -74,6 +77,7 @@ export const Notes: React.FC<any> = (props) => {
 				}
 			}
 			setLoader(false);
+			listPending && setListPending(false);
 		} else {
 			if (props.getNotesStatus === 'pending') {
 				setLoader(true);
@@ -221,16 +225,19 @@ export const Notes: React.FC<any> = (props) => {
 	};
 
 	const handleConfirmClick = async () => {
+		setLoader(true);
 		let data = `noteId=${editedNote.noteId}`;
 		const deleteTaskResponse = await props.deleteNotes(data);
 		if (Boolean(deleteTaskResponse) && deleteTaskResponse.data.status === 200) {
 			setIsCfrUpdated(true);
+			setLoader(false);
 			enqueueSnackbar(t('noteDeleted'), {
 				variant: 'success',
 				autoHideDuration: 5000,
 			});
 			getNotes();
 		} else {
+			setLoader(false);
 			enqueueSnackbar(t('someErrorOccurred'), {
 				variant: 'error',
 				autoHideDuration: 5000,
@@ -270,7 +277,7 @@ export const Notes: React.FC<any> = (props) => {
 				</Box>
 			</Box>
 			<Box className={`tab-panel-inner ${listData && listData.length > 0 ? ' ' : 'no-record-available'}`}>
-				{0 && props.getNotesStatus === 'pending' ? (
+				{listPending ? (
 					<Box textAlign='center'>
 						<Typography>{t('loading')}</Typography>
 					</Box>
@@ -295,7 +302,7 @@ export const Notes: React.FC<any> = (props) => {
 													<>
 														<Box className='cfr-list-content'>
 															<Box className='collapse-content'>
-																<ReadMore text={item.description} isHtmlContent={true} />
+																<ReadMore {...props} text={item.description} isHtmlContent={true} />
 															</Box>
 
 															<Box className='timestamp'>

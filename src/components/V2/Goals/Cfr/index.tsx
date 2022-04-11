@@ -11,7 +11,6 @@ import LinearLoader from '../../../Common/Loader';
 
 export const Cfr: React.FC<any> = (props) => {
 	const { okr, kr, type, selectTab, isCfrUpdated } = props;
-	console.log(okr, kr, type);
 	const { t } = useTranslation();
 	const [tabSelected, setTabSelected] = React.useState<Number>();
 	const [loader, setLoader] = React.useState<boolean>(false);
@@ -36,16 +35,18 @@ export const Cfr: React.FC<any> = (props) => {
 	};
 
 	React.useEffect(() => {
-		if (type === 1) {
-			setNotesCount(okr.totalNotes);
-		} else if (type === 2) {
-			setNotesCount(kr.totalNotes);
+		if (tabSelected !== 2 && !isCfrUpdated) {
+			if (type === 1) {
+				setNotesCount(okr.totalNotes);
+			} else if (type === 2) {
+				setNotesCount(kr.totalNotes);
+			}
 		}
 		props.resetCount();
 		return () => {
 			props.resetTasks();
 		};
-	}, []);
+	}, [tabSelected]);
 
 	React.useEffect(() => {
 		if (selectTab === 'task') {

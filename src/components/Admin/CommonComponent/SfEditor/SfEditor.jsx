@@ -52,7 +52,9 @@ export default class SfEditor extends React.Component {
 		};
 	}
 	shouldComponentUpdate(newProps, newState) {
-		return this.props.value !== newProps.value;
+		return (
+			(this.props.value !== newProps.value && newProps.value != '') || this.props.isDisabled !== newProps.isDisabled
+		);
 	}
 	onCreate() {
 		this.customBtn = document.getElementById('custom_tbar');
@@ -105,6 +107,9 @@ export default class SfEditor extends React.Component {
 				},
 			});
 			tribute.attach(this.rteObj.inputElement);
+		}
+		if (this.props.autoFocus) {
+			this.rteObj.focusIn();
 		}
 	}
 	dialogCreate() {
@@ -182,7 +187,6 @@ export default class SfEditor extends React.Component {
 			} else {
 				cb([]);
 			}
-			console.log(entityList);
 		}
 	};
 
@@ -257,7 +261,7 @@ export default class SfEditor extends React.Component {
 							value={this.props.value}
 							placeholder={this.props.placeholder}
 							blur={(data) => {
-								this.props.handleEditorChange(data.event.target.innerHTML);
+								//this.props.handleEditorChange(data.event.target.innerHTML);
 							}}
 							change={(data) => {
 								this.props.handleEditorChange(data.value);

@@ -2,6 +2,8 @@ import React, { useState, useRef, useEffect } from 'react';
 import lodash from 'lodash';
 import { OKRButton } from '../../../Common/OKRButton';
 import { Box } from '@material-ui/core';
+import { USER_VIEW } from '../../../../config/app-url';
+import { setLocalStorageItem } from '../../../../services/StorageService';
 
 export const ReadMore = (props) => {
 	const [clamped, setClamped] = useState(true);
@@ -36,7 +38,23 @@ export const ReadMore = (props) => {
 			window.removeEventListener('resize', debouncedCheck);
 			window.removeEventListener('load', debouncedCheck);
 		};
-	}, [containerRef]);
+	}, [containerRef, props.text]);
+
+	const redirectPeopleTag = (e) => {
+		const hasClass = e.target.classList.contains('tagged-name');
+		if (hasClass) {
+			let taggedUser = e.target.getAttribute('rel');
+			props.getUserDetails(`empId=${taggedUser}`).then((resp) => {
+				if (resp && resp.status === 200) {
+					if (resp.data.entityList && resp.data.entityList.length > 0) {
+						setLocalStorageItem('currentUser', JSON.stringify(resp.data.entityList[0]));
+						props.history.push(USER_VIEW);
+						props.updateRoute(USER_VIEW);
+					}
+				}
+			});
+		}
+	};
 	return (
 		<>
 			{props.isHtmlContent ? (
@@ -44,6 +62,9 @@ export const ReadMore = (props) => {
 					ref={containerRef}
 					className={`long-text ${clamped ? 'truncate' : ''}`}
 					dangerouslySetInnerHTML={{ __html: props.text }}
+					onClick={(e) => {
+						redirectPeopleTag(e);
+					}}
 				></Box>
 			) : (
 				<Box ref={containerRef} className={`long-text ${clamped ? 'truncate' : ''}`}>

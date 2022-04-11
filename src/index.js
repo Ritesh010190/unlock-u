@@ -36,7 +36,7 @@ render(
 						variantInfo: 'custom-snackbar-info',
 					}}
 					action={(key) => (
-						<Button className='cancel-btn' onClick={onClickDismiss(key)}>
+						<Button className='cancel-btn' onClick={() => onClickDismiss(key)}>
 							<CancelIcon />
 						</Button>
 					)}
