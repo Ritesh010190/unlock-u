@@ -8,10 +8,13 @@ import { PublicClientApplication } from '@azure/msal-browser';
 import { DefaultOrigin, AZURE_LOGOUTURI } from '../config/constant';
 import { userIdentity, currentCycle } from '../config/utils';
 import { AuthenticatedTemplate, UnauthenticatedTemplate, useMsal, useIsAuthenticated } from '@azure/msal-react';
+
 const msalInstance = new PublicClientApplication(msalConfig);
 
 axios.interceptors.request.use((req) => {
 	//set token in header
+	console.log('interceptor request');
+	// debugger
 	const tokenId = JSON.parse(getLocalStorageItem('tokenId'));
 	req.headers['Authorization'] = 'Bearer ' + tokenId;
 
@@ -27,6 +30,7 @@ axios.interceptors.request.use((req) => {
 
 	if (loginRequired && userDetail) {
 		if (token === null || tokenExpTime <= toDate(Date.now())) {
+			console.log('inside testing');
 			refreshToken();
 		}
 	}
@@ -71,6 +75,8 @@ const processQueue = (error, token = null) => {
 
 axios.interceptors.response.use(
 	function (response) {
+		console.log(response, 'interceptor response');
+		// debugger
 		return response;
 	},
 	function (error) {
