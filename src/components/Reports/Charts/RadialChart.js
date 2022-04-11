@@ -183,11 +183,13 @@ export default class RadialChart extends SampleBase {
 											animation={{ enable: true }}
 											value={this.props.overAllProgress.myProgress}
 											radius='70%'
-											color={this.props.checkedTeam && this.props.checkedTeam.length > 0
-												? this.props.checkedTeam[0].backGroundColorCode
+											color={
+												this.props.checkedTeam && this.props.checkedTeam.length > 0
 													? this.props.checkedTeam[0].backGroundColorCode
+														? this.props.checkedTeam[0].backGroundColorCode
+														: this.props.color1
 													: this.props.color1
-												: this.props.color1}
+											}
 											pointerWidth={20}
 											type='RangeBar'
 											roundedCornerRadius={this.props.overAllProgress.myProgress !== 100 ? 15 : 0}
@@ -229,19 +231,20 @@ export default class RadialChart extends SampleBase {
 						) : (
 							<>
 								<ListItem>
-									<Typography className='legend-color' style={{
-										background: this.props.checkedTeam && this.props.checkedTeam.length > 0
-											? this.props.checkedTeam[0].backGroundColorCode
-											: this.props.color1,
-									}}></Typography>
+									<Typography
+										className='legend-color'
+										style={{
+											background:
+												this.props.checkedTeam && this.props.checkedTeam.length > 0
+													? this.props.checkedTeam[0].backGroundColorCode
+													: this.props.color1,
+										}}
+									></Typography>
 									<Typography>{this.props.overAllProgress.myProgress}%</Typography>
 									<Typography variant='body2'>{this.props.labels[0]}</Typography>
 								</ListItem>
 								<ListItem>
-									<Typography
-										className='legend-color'
-										style={{ background: this.props.color2 }}
-									></Typography>
+									<Typography className='legend-color' style={{ background: this.props.color2 }}></Typography>
 									<Typography>{this.props.overAllProgress.myTeamMemberProgress}%</Typography>
 									<Typography variant='body2'>{this.props.labels[1]}</Typography>
 								</ListItem>

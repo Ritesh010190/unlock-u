@@ -9,17 +9,8 @@ import { ContributorsListPopover } from '../../Common/ContributorsListPopover';
 
 export const Dashboard: React.FC<any> = (props) => {
 	const { listOkrResult, deltaScoreData, handleCardClick, cardDashboard, dashboardProgressData } = props;
-	const {
-		progressCode,
-		avgScore,
-		okrCount,
-		keyCount,
-		atRisk,
-		lagging,
-		notStarted,
-		onTrack,
-		contributorsCount,
-	} = dashboardProgressData;
+	const { progressCode, avgScore, okrCount, keyCount, atRisk, lagging, notStarted, onTrack, contributorsCount } =
+		dashboardProgressData;
 
 	const { t } = useTranslation();
 	const [anchorEl, setAnchorEl] = useState<any>(null);

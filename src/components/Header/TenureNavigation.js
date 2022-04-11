@@ -148,11 +148,11 @@ export default function TenureNavigation(props) {
 			if (redirectUrl.url && redirectUrl.url.includes('people-view')) {
 				setLocalStorageItem('LoginAs', 'user');
 				if (redirectUrl.noteId && redirectUrl.noteId > 0) {
-                    setLocalStorageItem('notesHighlight', JSON.stringify(redirectUrl));
-                }
-                if (redirectUrl.conversationId && redirectUrl.conversationId > 0) {
-                    setLocalStorageItem('conversationHighlight', JSON.stringify(redirectUrl));
-                }
+					setLocalStorageItem('notesHighlight', JSON.stringify(redirectUrl));
+				}
+				if (redirectUrl.conversationId && redirectUrl.conversationId > 0) {
+					setLocalStorageItem('conversationHighlight', JSON.stringify(redirectUrl));
+				}
 				const data = 'empId=' + redirectUrl.employeeId;
 				const goalId = redirectUrl.objectiveId;
 				const resp = await props.getUserById(data);

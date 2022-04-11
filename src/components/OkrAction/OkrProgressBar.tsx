@@ -683,7 +683,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								}}
 							/>
 							<OKRButton
-								className={`add-cfr-save ${(!notesContent) ? 'btn-disabled' : ''}`}
+								className={`add-cfr-save ${!notesContent ? 'btn-disabled' : ''}`}
 								icon={<TickIcon />}
 								disabled={!notesContent}
 								handleClick={(e: any) => {
