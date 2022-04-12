@@ -449,29 +449,36 @@ export default function Notification(props) {
 				// removeLocalStorageItem('currentUser');
 				if (item.notificationsBy === userDetail.employeeId) {
 					//if request one to one Done on other's OKR
-					setLocalStorageItem('conversationHighlight', JSON.stringify({
-						conversationId: conversationId,
-						goalType: conversationGoalType,
-						goalId: conversationGoalId,
-						employeeId: item.notificationsBy
-					}));
+					props.resetOkr();
+					setLocalStorageItem(
+						'conversationHighlight',
+						JSON.stringify({
+							conversationId: conversationId,
+							goalType: conversationGoalType,
+							goalId: conversationGoalId,
+							employeeId: item.notificationsBy,
+						})
+					);
 					handleNotificationClose();
 					history.push(HOME);
 				} else {
 					//if request one to one Done on self OKR
-					const data = `empId=${item.notificationsBy}`;
+					const data = `empId=${employeeId}`;
 					const resp = await props.getUserById(data);
 					if (resp && resp.status === 200 && resp.data && resp.data.status === 200) {
 						if (resp.data.entity) {
 							setLocalStorageItem('currentUser', JSON.stringify(resp.data.entity));
 						}
 						props.resetOkr();
-						setLocalStorageItem('conversationHighlight', JSON.stringify({
-							conversationId: conversationId,
-							goalType: conversationGoalType,
-							goalId: conversationGoalId,
-							employeeId: item.notificationsBy
-						}));
+						setLocalStorageItem(
+							'conversationHighlight',
+							JSON.stringify({
+								conversationId: conversationId,
+								goalType: conversationGoalType,
+								goalId: conversationGoalId,
+								employeeId: employeeId,
+							})
+						);
 						history.push(USER_VIEW);
 					}
 				}
@@ -484,12 +491,15 @@ export default function Notification(props) {
 				// removeLocalStorageItem('currentUser');
 				if (item.notificationsBy === userDetail.employeeId) {
 					//if request one to one Done on other's OKR
-					setLocalStorageItem('notesHighlight', JSON.stringify({
-						noteId: conversationId,
-						goalType: conversationGoalType,
-						goalId: conversationGoalId,
-						employeeId: item.notificationsBy
-					}));
+					setLocalStorageItem(
+						'notesHighlight',
+						JSON.stringify({
+							noteId: conversationId,
+							goalType: conversationGoalType,
+							goalId: conversationGoalId,
+							employeeId: item.notificationsBy,
+						})
+					);
 					handleNotificationClose();
 					history.push(HOME);
 				} else {
@@ -500,18 +510,21 @@ export default function Notification(props) {
 						if (resp.data.entity) {
 							setLocalStorageItem('currentUser', JSON.stringify(resp.data.entity));
 						}
-						props.resetOkr();
-						setLocalStorageItem('notesHighlight', JSON.stringify({
-							noteId: conversationId,
-							goalType: conversationGoalType,
-							goalId: conversationGoalId,
-							employeeId: item.notificationsBy
-						}));
+						// props.resetOkr();
+						setLocalStorageItem(
+							'notesHighlight',
+							JSON.stringify({
+								noteId: conversationId,
+								goalType: conversationGoalType,
+								goalId: conversationGoalId,
+								employeeId: item.notificationsBy,
+							})
+						);
 						history.push(USER_VIEW);
 					}
 				}
 			}
-		} catch (err) { }
+		} catch (err) {}
 	};
 
 	const [allAlertRead, setAllAlertRead] = useState(false);
@@ -526,7 +539,7 @@ export default function Notification(props) {
 					setAllAlertRead(true);
 				}
 			}
-		} catch (err) { }
+		} catch (err) {}
 	};
 
 	/** render notification tab */
@@ -595,8 +608,9 @@ export default function Notification(props) {
 			personalFeedbackAcceptReject(requestData)
 				.then((response) => {
 					if (Boolean(response) && response.data && response.data.status === 200) {
-						const customMessage = `${t('NotificationRequestOneOnOneCustomMessage')} ${status === 1 ? t('NotificationAccepted') : t('NotificationRejected')
-							} successfully`;
+						const customMessage = `${t('NotificationRequestOneOnOneCustomMessage')} ${
+							status === 1 ? t('NotificationAccepted') : t('NotificationRejected')
+						} successfully`;
 						enqueueSnackbar(customMessage, {
 							variant: 'success',
 							autoHideDuration: 5000,
@@ -648,7 +662,7 @@ export default function Notification(props) {
 				className={
 					parseInt(props?.userUnreadNotificationResult.notificationCount) +
 						parseInt(props?.userUnreadNotificationResult.alertCount) >
-						0
+					0
 						? 'notification-btn notification-btn-alert'
 						: 'notification-btn'
 				}
@@ -661,7 +675,7 @@ export default function Notification(props) {
 					color='secondary'
 					invisible={
 						parseInt(props?.userUnreadNotificationResult.notificationCount) +
-						parseInt(props?.userUnreadNotificationResult.alertCount) ===
+							parseInt(props?.userUnreadNotificationResult.alertCount) ===
 						0
 					}
 				>
@@ -885,7 +899,7 @@ export default function Notification(props) {
 					showGiveFeedback={feedbackType}
 					notificationBy={notificationBy}
 					resetNotificationData={resetNotificationData}
-					setFeedback={() => { }}
+					setFeedback={() => {}}
 					feedbackOnData={feedbackData}
 				/>
 			)}

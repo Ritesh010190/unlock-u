@@ -5,15 +5,8 @@ import { RightArrowIcon } from '../../../../config/svg/ArrowSvg';
 import './style.scss';
 
 export const OkrListingHead: React.FC<any> = (props) => {
-	const {
-		sortingColumn,
-		sortOrder,
-		sortGoalList,
-		showArchiveList,
-		expandCollapseAll,
-		isExpandAll,
-		showAddGoal,
-	} = props;
+	const { sortingColumn, sortOrder, sortGoalList, showArchiveList, expandCollapseAll, isExpandAll, showAddGoal } =
+		props;
 	const scrollListHeader = (e: any) => {
 		let listobjelement = document.getElementById('list-header');
 		let listtopPos = listobjelement?.offsetTop;

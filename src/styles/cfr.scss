@@ -31,6 +31,13 @@
 /**cfr head css start here**/
 .cfr-head {
 	padding: 1.5em 5em 0;
+	.okr-drawer-tabs {
+		.MuiTabs-flexContainer {
+			.drawer-conversation-tab {
+				margin-right: 2.5em;
+			}
+		}
+	}
 }
 .cfr-tab-inner-head {
 	padding: 0 5em 1.125em;
@@ -474,7 +481,7 @@
 	margin-bottom: 1em;
 	flex: 1 1;
 	text-align: left;
-	.helper-text{
+	.helper-text {
 		font-size: $textSize2;
 		line-height: $lineHeightH5;
 		font-weight: $fontWeightMed;
@@ -482,12 +489,11 @@
 		font-family: $fontFamily;
 		color: $color3;
 		opacity: 0.5;
-		strong{
+		strong {
 			font-weight: $fontWeightBold;
 		}
 	}
 }
-
 
 /**notes list css start here**/
 .cfr-list {
@@ -712,6 +718,27 @@
 		}
 	}
 }
+.liked-user-list{
+	.MuiTooltip-tooltip{
+		min-width: 130px;
+		max-width: 130px;
+		background-color: $color3;
+		ul{
+			li {
+				padding: 0 0 0.25em;
+				font-size: $textSize2;
+				font-weight: $fontWeightMed;
+				line-height: $lineHeightSmall;
+			}
+		}
+	}
+	.MuiTooltip-arrow {
+		&:before,
+		&:after{
+			background: $color3;
+		}
+	}
+}
 .load-more-ul {
 	.load-more {
 		@include flex;
@@ -722,6 +749,7 @@
 		justify-content: center;
 		padding: 0;
 		.load-more-btn {
+			color: $color1;
 			padding: 0 1.5625em;
 			font-size: $textSize2;
 			font-weight: $fontWeightMed;

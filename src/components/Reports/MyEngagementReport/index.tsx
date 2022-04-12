@@ -151,7 +151,7 @@ const MyEngagementReport: React.FC<any> = (props: any) => {
 			let getFilterList = _.filter(selectedTeams, 'isChecked');
 			data = {
 				cycleStartDate: cycleStartDate.split('T')[0],
-				cycleEndDate: cycleEndDate.split('T')[0], 
+				cycleEndDate: cycleEndDate.split('T')[0],
 				teamIds: _.map(getFilterList, 'teamId'),
 			};
 		} else {

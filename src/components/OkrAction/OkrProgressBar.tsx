@@ -148,7 +148,10 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		if (currentId !== 'tribute-container') {
 			setAnchorEl(null);
 			setOpenProgressDetail(false);
+			setNotesContent('');
+			// setShowNotes(false);
 		}
+		setShowNotes(false);
 	};
 
 	const getCurrencyName = (metricId: any, currencyId: any) => {
@@ -254,6 +257,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 				setOpenProgressDetail(false);
 				setNotesContent('');
 				showCoversationLoader(false);
+				setShowNotes(false);
 			} else {
 				const responseAPI = response.data.messageList;
 				const keys = Object.keys(responseAPI);
@@ -675,20 +679,13 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								className='add-cfr-cancel'
 								icon={<CancelIcon />}
 								handleClick={(e) => {
-									e.preventDefault();
-									e.stopPropagation();
-									setNotesContent('');
+									handleCloseProgressPopper(e);
 								}}
 							/>
 							<OKRButton
-								className={`add-cfr-save ${(!notesContent || notesContent.trim() === '') ? 'btn-disabled' : ''}`}
+								className={`add-cfr-save ${!notesContent ? 'btn-disabled' : ''}`}
 								icon={<TickIcon />}
-								disabled={
-									!notesContent &&
-									(notesContent.trim() === '' ||
-										notesContent.trim() === '<p></p>' ||
-										notesContent.trim() === '<p><br></p>')
-								}
+								disabled={!notesContent}
 								handleClick={(e: any) => {
 									handleSaveNotes(e);
 								}}

@@ -7,16 +7,8 @@ import { checkPermission } from '../../../config/rolePermission';
 import { assignOkr } from '../../Admin/AdminConstant';
 
 export const AssignmentSelection: React.FC<any> = (props) => {
-	const {
-		keyData,
-		kr,
-		okr,
-		okrMasterData,
-		durationCycleDetail,
-		updateData,
-		krAttrDateError,
-		getPermissionResult,
-	} = props;
+	const { keyData, kr, okr, okrMasterData, durationCycleDetail, updateData, krAttrDateError, getPermissionResult } =
+		props;
 	const [currentGoalId, setCurrentGoalId] = useState<number>(0);
 	const [contributors, setContributors] = useState<any[]>([]);
 	const [selectedTeams, setSelectedTeams] = React.useState<any>([]);
