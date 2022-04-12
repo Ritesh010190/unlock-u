@@ -1,5 +1,5 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { Box, Button, MenuItem, Select, Typography } from '@material-ui/core';
+import { Box, Button, MenuItem, Select, Tooltip, Typography } from '@material-ui/core';
 import clone from 'clone';
 import { useSnackbar } from 'notistack';
 import { OkrListingHead } from './OkrListHead';
@@ -19,7 +19,7 @@ import AlertDialog from '../../../Common/Dialog';
 import { KrDeclineAttributes } from './../../../OkrAction/KrDeclineAttributes';
 import { getFullName, getUserDetails, getOkrProgressDetails } from '../../../../config/utils';
 import { AnimatedIcon } from '../../../Common/AnimatedIcon';
-import { LockIcon } from '../../../../config/svg/CommonSvg';
+import { LockIcon, OrgChartIcon } from '../../../../config/svg/CommonSvg';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../../services/StorageService';
 import PersonalFeedbackMenu from '../../../PersonalFeedback';
 import { CreateAlignOkr } from '../../../OkrAction/CreateAlignOkr';
@@ -2177,6 +2177,11 @@ export const OkrListing: React.FC<any> = (props) => {
 						)}
 					</Box>
 					<Box className='my-obj-title-right'>
+						<Tooltip arrow title={t('orgChartLabel')}>
+							<Button className='org-chart-btn'>
+								<OrgChartIcon />
+							</Button>
+						</Tooltip>
 						{props.listOkrResult && props.listOkrResult.isLocked && !currentUser && (
 							<Button
 								disabled={currentUser ? true : false}

@@ -174,7 +174,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							if (hightLightNote.goalType === 2) {
 								// setLocalStorageItem('highlightGoalKey', hightLightNote.goalId);
 								let selectedKR = {};
-								let filterKr = listOkrResult.myGoalOkrResponses.map((obj: any) => {
+								let newData = listOkrResult.myGoalOkrResponses.map((obj: any) => {
 									obj.myGoalsDetails.map((goals: any) => {
 										if (goals.goalKeyId === parseInt(hightLightNote.goalId)) {
 											selectedKR = goals;
@@ -184,7 +184,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 								if (Boolean(selectedKR)) {
 									handleCfrOpen('', hightLightNote.goalType, selectedKR, selectedKR, 'notes');
 									removeLocalStorageItem('isNoteRedirection');
-									filterKr = [];
 								} else {
 									removeLocalStorageItem('isNoteRedirection');
 									removeLocalStorageItem('notesHighlight');
@@ -202,9 +201,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 								}
 							}
 						} else {
-							enqueueSnackbar(t('noteNotFound'), { variant: 'error', autoHideDuration: 7000 });
+							showApiMsgs(t('noteNotFound'), 'error');
 							removeLocalStorageItem('notesHighlight');
-							removeLocalStorageItem('isNoteRedirection');
 						}
 					}
 				} else {
@@ -273,8 +271,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 								}
 							}
 						} else {
-							enqueueSnackbar(t('noteNotFound'), { variant: 'error', autoHideDuration: 7000 });
-							removeLocalStorageItem('isNoteRedirection');
+							showApiMsgs(t('noteNotFound'), 'error');
 							removeLocalStorageItem('conversationHighlight');
 						}
 					} else {
