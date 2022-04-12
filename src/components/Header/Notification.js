@@ -445,7 +445,7 @@ export default function Notification(props) {
 				const conversationId = itemArray[1] ? parseInt(itemArray[1]) : 0;
 				const conversationGoalType = itemArray[2] ? parseInt(itemArray[2]) : 0;
 				const conversationGoalId = itemArray[3] ? parseInt(itemArray[3]) : 0;
-
+				const employeeId = itemArray[4] ? parseInt(itemArray[4]) : 0;
 				// removeLocalStorageItem('currentUser');
 				if (item.notificationsBy === userDetail.employeeId) {
 					//if request one to one Done on other's OKR
