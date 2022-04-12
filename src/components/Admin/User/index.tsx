@@ -506,7 +506,7 @@ export const User: React.FC<any> = (props) => {
 					)}
 				</Box>
 				<Box className='admin-tabpanel-head-right'>
-					{/* {totalUser ? (
+					{totalUser ? (
 						<TablePagination
 							component='div'
 							className='user-list-pagination'
@@ -518,7 +518,7 @@ export const User: React.FC<any> = (props) => {
 						/>
 					) : (
 						<></>
-					)} */}
+					)}
 					<Box className='user-search'>
 						<TextField
 							className='search-text-field'
