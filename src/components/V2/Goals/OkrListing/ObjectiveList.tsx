@@ -233,7 +233,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 						if (getConversationResponse.data.entity) {
 							if (hightLightConversation.goalType === 2) {
 								// setLocalStorageItem('highlightGoalKey', hightLightConversation.goalId);
-								let selectedKR:any = {};
+								let selectedKR: any = {};
 								let filterKr = listOkrResult.myGoalOkrResponses.map((obj: any) => {
 									obj.myGoalsDetails.map((goals: any) => {
 										if (

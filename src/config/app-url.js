@@ -4,6 +4,7 @@ export const PEOPLE = '/people';
 export const ALIGNMENT_MAP = '/goal-map';
 export const ALIGNMENT_MAP_POC = '/goal-map-poc';
 export const USER_VIEW = '/people-view';
+export const TEAM_VIEW = '/team-view';
 export const ADMIN = '/admin';
 export const ORGANIZATIONS = '/organization';
 export const ROLES = 'roles';
@@ -33,6 +34,7 @@ export const USER_ROUTES = [
 	'alignment-maps',
 	'people-maps',
 	'reports',
+	'team-view',
 ];
 export const VALID_ROUTES = [
 	'admin',
@@ -48,4 +50,5 @@ export const VALID_ROUTES = [
 	'alignment-maps',
 	'people-maps',
 	'reports',
+	'team-view',
 ];
