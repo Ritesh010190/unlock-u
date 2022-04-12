@@ -153,7 +153,7 @@ const mapStateToProps = (state) => {
 		okrType: state.commonReducer.okrType,
 		recentContributorData: state.okrReducer.recentContributorResult,
 		recentContibutorSuccess: state.okrReducer.recentContibutorSuccess,
-
+		listOrgResult: state.organizationReducer.listOrgResult,
 		onboardingStatus: state.onboardingReducer.onboardingStatus,
 		onboardingResult: state.onboardingReducer.onboardingResult,
 		onboardingCount: state.onboardingReducer.onboardingCount,

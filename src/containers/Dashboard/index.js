@@ -197,6 +197,7 @@ const mapStateToProps = (state) => {
 		getNotesStatus: state.cfrReducer.getNotesStatus,
 		conversationList: state.cfrReducer.conversationList,
 		getConversationStatus: state.cfrReducer.getConversationStatus,
+		listOrgResult: state.organizationReducer.listOrgResult,
 	};
 };
 

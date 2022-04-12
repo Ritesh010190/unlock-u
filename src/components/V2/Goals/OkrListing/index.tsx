@@ -2313,7 +2313,10 @@ export const OkrListing: React.FC<any> = (props) => {
 							/>
 						</OkrTabPanel>
 						<OkrTabPanel value={tabValue} index={3}>
-							<OrganisationChart {...props}/>
+							<OrganisationChart 
+								{...props}
+								isOrgDashboard={true}
+							/>
 						</OkrTabPanel>
 					</>
 				)}
