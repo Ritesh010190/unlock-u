@@ -77,6 +77,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		tabZeroOnTeamCreateObjecive,
 		setTabZeroOnTeamCreateObjecive,
 		getPermissionResult,
+		readOnlyView,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const contributorObject = {
@@ -2119,7 +2120,14 @@ export const OkrListing: React.FC<any> = (props) => {
 			<Box
 				className='my-obj-title'
 				id='obj-header'
-				style={{ visibility: !currentUser && props.listOkrSuccess === 'success' ? 'visible' : 'hidden' }}
+				style={{
+					visibility:
+						readOnlyView === true
+							? 'hidden'
+							: !currentUser && props.listOkrSuccess === 'success'
+							? 'visible'
+							: 'hidden',
+				}}
 			>
 				<Fragment>
 					<Box className='obj-title-wrap'>

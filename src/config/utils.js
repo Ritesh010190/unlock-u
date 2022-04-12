@@ -776,3 +776,8 @@ export const getTooltipLicense = (availableLicense, bufferLicense, t) => {
 	}
 	return titleText;
 };
+export const getSelectedTeamDetails = () => {
+	const selectedTeam = localStorage.getItem('selectedTeamDetails');
+	const selectedTeamDetails = JSON.parse(selectedTeam || '{}');
+	return _.isEmpty(selectedTeamDetails) ? null : selectedTeamDetails;
+};

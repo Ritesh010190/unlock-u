@@ -509,6 +509,8 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 				) : (
 					<></>
 				)
+			) : props.readOnlyView === true ? (
+				<></>
 			) : (
 				<OKRButton className='kebab-icon' icon={<KebabIcon />} handleClick={handleToggle} />
 			)}
