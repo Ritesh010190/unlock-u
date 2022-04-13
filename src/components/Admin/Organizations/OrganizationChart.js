@@ -45,7 +45,7 @@ const OrganizationChart = (props) => {
 							}
 							title={
 								props.isOrgDashboard ? (
-									<Typography variant='h3' align='center' onClick={props.handleViewOrganisation}>
+									<Typography variant='h3' align='center' onClick={(e) => props.handleViewOrganisation(e, nodeData)}>
 										{nodeData.teamName}
 									</Typography>
 								) : (
@@ -59,7 +59,7 @@ const OrganizationChart = (props) => {
 					) : (
 						<>
 							{props.isOrgDashboard ? (
-								<CardHeader title={<Typography variant='h3' onClick={props.handleViewOrganisation}>{nodeData.teamName}</Typography>} />
+								<CardHeader title={<Typography variant='h3' onClick={(e) => props.handleViewOrganisation(e, nodeData)}>{nodeData.teamName}</Typography>} />
 								) : (
 									<CardHeader title={<Typography variant='h3'>{nodeData.teamName}</Typography>} />
 								)
