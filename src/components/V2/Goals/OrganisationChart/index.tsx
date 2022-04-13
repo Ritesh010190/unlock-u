@@ -13,7 +13,7 @@ const OrganisationChart: React.FC<OrganisationChartProps> = (props) => {
     }, [setTabSelected]);
 
     const handleMenuClick = () => {
-
+        showLoader(true);
     }
 
     return (

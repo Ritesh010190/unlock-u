@@ -934,7 +934,7 @@ class Tree extends React.Component {
 											key={nodeData.id}
 											nodeSvgShape={{ ...nodeSvgShape, ...nodeData.nodeSvgShape }}
 											nodeLabelComponent={{
-												render: <OrganizationChart {...this.props} />,
+												render: <OrganizationChart {...this.props} handleViewOrganisation={this.handleViewOrganisation}/>,
 											}}
 											nodeSize={nodeSize}
 											orientation={orientation}
