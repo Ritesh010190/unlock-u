@@ -3,8 +3,6 @@ import PropTypes from 'prop-types';
 import { Box, Tab, Tabs } from '@material-ui/core';
 import { AllOkrsIcon, TeamIcon, DirectReportsIcon } from '../../../../config/svg/MyGoalSvg';
 import { OrgChartIcon } from '../../../../config/svg/CommonSvg';
-import { checkPermission } from '../../../../config/rolePermission';
-import { viewOrganizationManagementPage } from '../../../Admin/AdminConstant';
 
 export const OkrTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;
@@ -52,11 +50,7 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 					{...a11yProps(2)}
 				/>
 			)}
-			{checkPermission(getPermissionResult?.employeePermissions, viewOrganizationManagementPage) ? (
-				<Tab className='org-chart-tab' icon={<OrgChartIcon />} value={3} {...a11yProps(0)} />
-			) : (
-				<></>
-			)}
+			<Tab className='org-chart-tab' icon={<OrgChartIcon />} value={3} {...a11yProps(0)} />
 		</Tabs>
 	);
 };
