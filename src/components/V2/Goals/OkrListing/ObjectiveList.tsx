@@ -810,7 +810,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				key={`okr${okr.goalObjectiveId}`}
 				id={`myGoal${okr.goalObjectiveId}`}
 				name={'ObjectiveTitle'}
-				style={getItemStyle(snapshot.isDragging, provided.draggableProps.style)}
+				style={getItemStyle(snapshot.isDragging, provided.draggableProps?.style)}
 			>
 				<Box className='my-obj-listing-inner' onClick={(e) => expandKeyResult(e, okr, 'expand')}>
 					<Box className='okr-head'>
@@ -1016,16 +1016,20 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										)}
 									</Box>
 								</Box>
-								<Box className='okr-col1-right' onClick={(e) => handleUserClickOnCard(e)}>
-									<Conversation
-										selectTab={'conversation'}
-										handleCfrOpen={handleCfrOpen}
-										modalCfrData={modalCfrData}
-										type={1}
-										okr={okr}
-										{...props}
-									/>
-								</Box>
+								{props.readOnlyView === true ? (
+									<></>
+								) : (
+									<Box className='okr-col1-right' onClick={(e) => handleUserClickOnCard(e)}>
+										<Conversation
+											selectTab={'conversation'}
+											handleCfrOpen={handleCfrOpen}
+											modalCfrData={modalCfrData}
+											type={1}
+											okr={okr}
+											{...props}
+										/>
+									</Box>
+								)}
 							</ListItem>
 							<ListItem className='okr-col2' onClick={handleUserClickOnCard}>
 								<UserAvatarGroup
@@ -1359,16 +1363,20 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														)}
 													</Box>
 												</Box>
-												<Box className='okr-col1-right' onClick={(e) => handleUserClickOnCard(e)}>
-													<Conversation
-														selectTab={'conversation'}
-														handleCfrOpen={handleCfrOpen}
-														modalCfrData={modalCfrData}
-														kr={kr}
-														type={2}
-														{...props}
-													/>
-												</Box>
+												{props.readOnlyView === true ? (
+													<></>
+												) : (
+													<Box className='okr-col1-right' onClick={(e) => handleUserClickOnCard(e)}>
+														<Conversation
+															selectTab={'conversation'}
+															handleCfrOpen={handleCfrOpen}
+															modalCfrData={modalCfrData}
+															kr={kr}
+															type={2}
+															{...props}
+														/>
+													</Box>
+												)}
 											</ListItem>
 											<ListItem className='okr-col2'>
 												{props.teamsOkr ? (

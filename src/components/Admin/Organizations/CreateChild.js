@@ -54,8 +54,16 @@ const customStyles = {
 export default function CreateChild(props) {
 	const { enqueueSnackbar } = useSnackbar();
 	const { t } = useTranslation();
-	const { currentItem, closeSlider, header, addChild, createType, getOrganization, changeUsersOrganization, open } =
-		props;
+	const {
+		currentItem,
+		closeSlider,
+		header,
+		addChild,
+		createType,
+		getOrganization,
+		changeUsersOrganization,
+		open,
+	} = props;
 	const defaultValue = {
 		childOrganisationId: 0,
 		parentOrganisationId: currentItem && currentItem.organisationId,
