@@ -1938,14 +1938,14 @@ export const OkrListing: React.FC<any> = (props) => {
 		if (props.alignmentFilterData) {
 			return (
 				<Box className='goal-okr-filter alignment-map-filter'>
-					{tabValue !== 3 &&
+					{tabValue !== 3 && (
 						<AlignmentMapFilter
 							setCardDashboard={setCardDashboard}
 							viewName={tabButtonFilter}
 							{...props}
 							addDirectReportSortBy={addDirectReportSortBy}
 						/>
-					}
+					)}
 				</Box>
 			);
 		}
@@ -2127,12 +2127,8 @@ export const OkrListing: React.FC<any> = (props) => {
 				className='my-obj-title'
 				id='obj-header'
 				style={{
-					visibility:
-						readOnlyView === true
-							? 'hidden'
-							: !currentUser && props.listOkrSuccess === 'success'
-							? 'visible'
-							: 'hidden',
+					display:
+						readOnlyView === true ? 'none' : !currentUser && props.listOkrSuccess === 'success' ? 'flex' : 'none',
 				}}
 			>
 				<Fragment>
@@ -2321,10 +2317,7 @@ export const OkrListing: React.FC<any> = (props) => {
 							/>
 						</OkrTabPanel>
 						<OkrTabPanel value={tabValue} index={3}>
-							<OrganisationChart 
-								{...props}
-								isOrgDashboard={true}
-							/>
+							<OrganisationChart {...props} isOrgDashboard={true} />
 						</OkrTabPanel>
 					</>
 				)}
