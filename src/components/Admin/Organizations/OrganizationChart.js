@@ -65,7 +65,7 @@ const OrganizationChart = (props) => {
 							{props.isOrgDashboard ? (
 								<CardHeader
 									title={
-										<Typography variant='h3' onClick={(e) => props.handleViewOrganisation(e, nodeData)}>
+										<Typography variant='h3' className='org-title' onClick={(e) => props.handleViewOrganisation(e, nodeData)}>
 											{nodeData.teamName}
 										</Typography>
 									}
