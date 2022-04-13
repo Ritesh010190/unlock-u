@@ -14,6 +14,7 @@ export const PeopleHeader: React.FC<any> = (props) => {
 	const goBack = () => {
 		removeLocalStorageItem('currentUser');
 		removeLocalStorageItem('currentOrganisation');
+		// props.updatedOrganizationList();
 		props.resetOkr();
 		const backUrl = JSON.parse(getLocalStorageItem('backUrl') || '{}');
 		if (props.prevRoute && props.prevRoute !== USER_VIEW) {
