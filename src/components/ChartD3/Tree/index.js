@@ -15,7 +15,7 @@ import CreateOrganization from '../../Admin/Organizations/CreateOrganization';
 import CreateChild from '../../Admin/Organizations/CreateChild';
 import OrgHeader from '../../Admin/Organizations/OrgHeader';
 import OrganizationChart from '../../Admin/Organizations/OrganizationChart';
-import { Button, Tooltip, Typography } from '@material-ui/core';
+import { Box, Button, Tooltip, Typography } from '@material-ui/core';
 import './style.css';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
 import { FitToScreenIcon } from '../../../config/svg/ActionSvg';
@@ -116,7 +116,7 @@ class Tree extends React.Component {
 			'backUrl',
 			JSON.stringify({
 				url: HOME,
-				tabToOpen: 'ORGANISATION',
+				tabToOpen: 'orgChart',
 			})
 		);
 		this.props.resetOkr();
@@ -893,18 +893,17 @@ class Tree extends React.Component {
 					filterSearchValue={filterSearchValue}
 					zoomFit={this.zoomFit}
 				/>
-				<div className='global-header-info'>
-					<div className='fit-screen-action'>
+				<Box className='global-header-info'>
+					<Box className='fit-screen-action'>
 						<Tooltip title={'Zoom to Fit'} arrow>
 							<Button className='fit-to-screen-icon' onClick={() => this.zoomFit(0.75, 500)}>
 								<FitToScreenIcon />
 							</Button>
 						</Tooltip>
-					</div>
-				</div>
-				{console.log('org data====>', orgData)}
+					</Box>
+				</Box>
 				{orgData && orgData.length > 0 ? (
-					<div className={`rd3t-tree-container ${zoomable ? 'rd3t-grabbable' : undefined}`} style={{ height: '100vh' }}>
+					<Box className={`rd3t-tree-container ${zoomable ? 'rd3t-grabbable' : undefined}`} style={{ height: '100vh' }}>
 						<svg className={rd3tSvgClassName} width='100%' height='calc(100% - 210px)'>
 							<NodeWrapper
 								transitionDuration={0}
@@ -958,14 +957,14 @@ class Tree extends React.Component {
 								</g>
 							</NodeWrapper>
 						</svg>
-					</div>
+					</Box>
 				) : (
 					!loaderStatus &&
 					dataFound && (
-						<div className='inner-wrapper' id='custom-scroll'>
-							<div className='welcome-content'>
-								<div align='center'>
-									<div className='no-record-message org-not-found'>
+						<Box className='inner-wrapper' id='custom-scroll'>
+							<Box className='welcome-content'>
+								<Box align='center'>
+									<Box className='no-record-message org-not-found'>
 										<Typography variant='h2' component='h2'>
 											{this.props.t('findMatch')}
 										</Typography>
@@ -979,10 +978,10 @@ class Tree extends React.Component {
 											alt={'nofound'}
 											imagePath={noRecordFound}
 										/>
-									</div>
-								</div>
-							</div>
-						</div>
+									</Box>
+								</Box>
+							</Box>
+						</Box>
 					)
 				)}
 				<Fragment>

@@ -1,5 +1,5 @@
 import React, { Fragment, useState, useEffect } from 'react';
-import { Button, Typography, InputBase } from '@material-ui/core';
+import { Box, Typography, InputBase } from '@material-ui/core';
 import { AddIconSvg, SearchIcon } from '../../../config/svg/CommonSvg';
 import { useTranslation } from 'react-i18next';
 import { checkPermission } from '../../../config/rolePermission';
@@ -40,22 +40,22 @@ export default function OrgHeader(props) {
 	}
 
 	return (
-		<div className={x.join(' ')}>
-			<div className='global-header'>
-				<div className='global-head-info'>
+		<Box className={x.join(' ')}>
+			<Box className='global-header'>
+				<Box className='global-head-info'>
 					{props.isOrgDashboard ? '' :
 						<Fragment>
-							<div className='global-head-title'>
+							<Box className='global-head-title'>
 								<Typography variant='h2'>{t('organizationLabels')}</Typography>
-							</div>
+							</Box>
 						</Fragment>
 					}
-				</div>
-				<div className='global-head-action'>
-					<div className='search-btn'>
-						<div className='search-icon'>
+				</Box>
+				<Box className='global-head-action'>
+					<Box className='search-btn'>
+						<Box className='search-icon'>
 							<SearchIcon />
-						</div>
+						</Box>
 						<InputBase
 							placeholder={`${t('OrgHeaderSearch')}...`}
 							value={searchValue}
@@ -63,9 +63,9 @@ export default function OrgHeader(props) {
 							onKeyDown={(e) => searchClicked(e)}
 							inputProps={{ 'aria-label': t('OrgHeaderSearch') }}
 						/>
-					</div>
-				</div>
-			</div>
-		</div>
+					</Box>
+				</Box>
+			</Box>
+		</Box>
 	);
 }
