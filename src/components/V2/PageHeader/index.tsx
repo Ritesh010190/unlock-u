@@ -1,8 +1,8 @@
 import React, { useState, Fragment, useEffect } from 'react';
-import { Box, Button, Typography } from '@material-ui/core';
+import { Box, Button, Tooltip, Typography } from '@material-ui/core';
 import { useHistory } from 'react-router-dom';
 import { useSnackbar } from 'notistack';
-import { LockIcon } from '../../../config/svg/CommonSvg';
+import { LockIcon, OrgChartIcon } from '../../../config/svg/CommonSvg';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../../services/StorageService';
 import { CreateAlignOkr } from '../../OkrAction/CreateAlignOkr';
 import AlertDialog from '../../Common/Dialog';
@@ -18,8 +18,15 @@ import { getUserDetails } from '../../../config/utils';
 
 export const PageHeader: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
-	const { showAddGoalForm, listOkrResult, t, currentCycleId, listOkrSuccess, currentRoute, getPermissionResult } =
-		props;
+	const {
+		showAddGoalForm,
+		listOkrResult,
+		t,
+		currentCycleId,
+		listOkrSuccess,
+		currentRoute,
+		getPermissionResult,
+	} = props;
 
 	const [isUnLockRequested, setIsUnLockRequested] = useState<Boolean>(false);
 	const [modalProps, setModalProps] = useState<any>({ open: false, message: '' });
@@ -148,6 +155,11 @@ export const PageHeader: React.FC<any> = (props) => {
 						)}
 					</Box>
 					<Box className={`content-header-right ${props.showAddGoal ? 'create-form-display' : ''}`}>
+						{/* <Tooltip arrow title={t('orgChartLabel')}>
+							<Button className='org-chart-btn'>
+								<OrgChartIcon />
+							</Button>
+						</Tooltip> */}
 						{listOkrResult && listOkrResult.isLocked && !currentUser && (
 							<Button
 								disabled={currentUser ? true : false}

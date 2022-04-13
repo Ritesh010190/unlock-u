@@ -20,6 +20,7 @@ import './style.scss';
 import { CancelIcon } from '../../../config/svg/Action';
 import { OKRButton } from '../../Common/OKRButton';
 import GuidedTour from '../../Common/GuidedTour';
+import { TeamOkrListing } from './TeamOkrListing';
 
 export const Goals: React.FC<any> = (props) => {
 	const isGuidedTourShow = process.env.REACT_APP_ISGUIDEDTOURSHOW;

@@ -225,19 +225,16 @@ export const Notes: React.FC<any> = (props) => {
 	};
 
 	const handleConfirmClick = async () => {
-		setLoader(true);
 		let data = `noteId=${editedNote.noteId}`;
 		const deleteTaskResponse = await props.deleteNotes(data);
 		if (Boolean(deleteTaskResponse) && deleteTaskResponse.data.status === 200) {
 			setIsCfrUpdated(true);
-			setLoader(false);
 			enqueueSnackbar(t('noteDeleted'), {
 				variant: 'success',
 				autoHideDuration: 5000,
 			});
 			getNotes();
 		} else {
-			setLoader(false);
 			enqueueSnackbar(t('someErrorOccurred'), {
 				variant: 'error',
 				autoHideDuration: 5000,

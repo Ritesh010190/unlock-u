@@ -4,6 +4,7 @@ import { Switch } from 'react-router-dom';
 import SignIn from '../containers/Guest/SignIn';
 import ForgotPassword from '../containers/Guest/ForgotPassword';
 import MyGoal from '../containers/MyGoal';
+import TeamView from '../containers/TeamView';
 import Header from '../containers/Header';
 import AdminHeader from '../containers/AdminHeader';
 import Dashboard from '../containers/Dashboard';
@@ -31,6 +32,7 @@ import {
 	INSIGHT,
 	VALID_ROUTES,
 	REPORTS,
+	TEAM_VIEW,
 } from './app-url';
 import { updateRoute, changeCycleId } from '../action/common';
 import store from '../store/configureStore';
@@ -405,6 +407,7 @@ export default function AppRoutes(props) {
 				{/* <PrivateRoute path={INSIGHT} exact component={Insights} /> */}
 				<PrivateRoute path={REPORTS} exact component={Reports} />
 				<PrivateRoute path={INSIGHT} exact component={Insight} />
+				<PrivateRoute path={TEAM_VIEW} exact component={TeamView} />
 			</RenderRoute>
 		</Switch>
 	);
