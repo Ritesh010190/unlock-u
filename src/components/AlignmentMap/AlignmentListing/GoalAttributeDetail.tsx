@@ -16,14 +16,7 @@ import {
 } from '@material-ui/core';
 import moment from 'moment';
 import DatePicker from '../../Common/DatePicker';
-import {
-	AddIconSvg,
-	DashIcon,
-	IndividualIcon,
-	TeamIcon,
-	ObjectiveIcon,
-	LinkingIcon,
-} from '../../../config/svg/CommonSvg';
+import { AddIconSvg, DashIcon, IndividualIcon, TeamIcon } from '../../../config/svg/CommonSvg';
 import { Enums } from '../../../config/enums';
 import { formatDate, getUserDetails, getUserName } from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
