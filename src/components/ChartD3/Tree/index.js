@@ -108,7 +108,16 @@ class Tree extends React.Component {
 		let selectedOrg = { ...currentOrg };
 		delete selectedOrg['parent'];
 		this.setState({ ...this.state, anchorEl: null, open: false });
+		//Set current organisation
 		setLocalStorageItem('currentOrganisation', JSON.stringify(selectedOrg));
+		// setting redirect url for dashboard teamsOkr tab
+		setLocalStorageItem(
+			'backUrl',
+			JSON.stringify({
+				url: HOME,
+				tabToOpen: 'ORGANISATION',
+			})
+		);
 		this.props.resetOkr();
 		this.props.history.push(USER_VIEW);
 	}
