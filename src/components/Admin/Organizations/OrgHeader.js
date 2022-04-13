@@ -43,11 +43,13 @@ export default function OrgHeader(props) {
 		<div className={x.join(' ')}>
 			<div className='global-header'>
 				<div className='global-head-info'>
-					<Fragment>
-						<div className='global-head-title'>
-							<Typography variant='h2'>{t('organizationLabels')}</Typography>
-						</div>
-					</Fragment>
+					{props.isOrgDashboard ? '' :
+						<Fragment>
+							<div className='global-head-title'>
+								<Typography variant='h2'>{t('organizationLabels')}</Typography>
+							</div>
+						</Fragment>
+					}
 				</div>
 				<div className='global-head-action'>
 					<div className='search-btn'>

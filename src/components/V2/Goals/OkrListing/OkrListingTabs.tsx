@@ -50,7 +50,7 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 					{...a11yProps(2)}
 				/>
 			)}
-			<Tab className='org-chart-tab' icon={<OrgChartIcon />} value={3} {...a11yProps(3)} />
+			<Tab className='org-chart-tab' icon={<OrgChartIcon />} value={3} {...a11yProps(0)} />
 		</Tabs>
 	);
 };

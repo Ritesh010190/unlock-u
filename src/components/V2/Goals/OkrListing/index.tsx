@@ -35,6 +35,7 @@ import { AlignmentMapFilter } from '../../../AlignmentMap/AlignmentMapFilter';
 import { BecomeContributor } from '../../../Common/assignment/BecomeContributor';
 import { checkPermission } from '../../../../config/rolePermission';
 import { createOkrs } from '../../../Admin/AdminConstant';
+import OrganisationChart from '../OrganisationChart';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -2312,6 +2313,12 @@ export const OkrListing: React.FC<any> = (props) => {
 								year={year}
 								cycleId={currentCycleId}
 								{...props}
+							/>
+						</OkrTabPanel>
+						<OkrTabPanel value={tabValue} index={3}>
+							<OrganisationChart 
+								{...props}
+								isOrgDashboard={true}
 							/>
 						</OkrTabPanel>
 					</>
