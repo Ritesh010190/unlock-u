@@ -13,6 +13,7 @@ import { Enums } from '../../config/enums';
 import { OkrListing } from '../V2/Goals/OkrListing';
 import '../V2/Goals/style.scss';
 import clone from 'clone';
+import { HOME } from '../../config/app-url';
 
 export const TeamView: React.FC<any> = (props) => {
 	const isGuidedTourShow = process.env.REACT_APP_ISGUIDEDTOURSHOW;
@@ -26,28 +27,35 @@ export const TeamView: React.FC<any> = (props) => {
 	const selectedYear = getLocalStorageItem('year') || year;
 	const cycleId = getLocalStorageItem('cycleId') || 0;
 	const userDetail: any = getUserDetails();
-	const selectedTeam: any = getSelectedTeamDetails();
+	const currentOrgData: any = getSelectedTeamDetails();
 	const [myGoalList, setMyGoalList] = useState<any>([]);
-	const currentUser = getCurrentUserDetails();
-	const { employeeId }: any = getUserDetails();
 	const [teamDetails, setTeamDetails] = useState<any>({});
 	useEffect(() => {
 		removeLocalStorageItem('currentUser');
 		props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
-		getTeamView();
+		if (currentOrgData) {
+			getTeamView();
+			setTeamDetails({
+				backGroundColorCode: currentOrgData.backGroundColorCode,
+				colorCode: currentOrgData.colorCode,
+				fullName: currentOrgData.teamName,
+				firstName: currentOrgData.teamName,
+				imagePath: currentOrgData.logoImagePath,
+			});
+		} else {
+			props.history.push(HOME);
+			props.updateRoute(HOME);
+		}
 	}, []);
-
-	useEffect(() => {
-		setTeamDetails({ backGroundColorCode: '', colorCode: '', fullName: 'Track', firstName: 'Track', imagePath: '' });
-	}, [selectedTeam]);
-
-	useEffect(() => {}, [cycleId, selectedYear, props.location]);
 
 	const handleDialogClose = () => {
 		setOpenDialog(false);
 	};
-	const getTeamView = async () => {
-		let response = await props.getMyTeamGoalDetails('teamId=531&cycle=' + cycleId + '&year=' + selectedYear);
+	const getTeamView = async () => {	
+
+		let response = await props.getMyTeamGoalDetails(
+			'teamId=' + currentOrgData.teamId + '&cycle=' + cycleId + '&year=' + selectedYear
+		);
 
 		if (response.data.status === Enums.STATUS_SUCCESS) {
 			const allListData =
@@ -75,7 +83,7 @@ export const TeamView: React.FC<any> = (props) => {
 
 	return (
 		<Fragment>
-			{selectedTeam && (
+			{currentOrgData && (
 				<Dialog
 					className='search-dialog'
 					open={openDialog}
@@ -87,8 +95,8 @@ export const TeamView: React.FC<any> = (props) => {
 					<DialogContent>
 						<DialogContentText>
 							<Typography variant='h4'>
-								{selectedTeam
-									? t('watchingObjective', { name: `${selectedTeam.firstName} ${selectedTeam.lastName}` })
+								{currentOrgData
+									? t('watchingObjective', { name: `${currentOrgData.firstName} ${currentOrgData.lastName}` })
 									: ''}
 							</Typography>
 							<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={handleDialogClose} />
