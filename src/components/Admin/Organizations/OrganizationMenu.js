@@ -4,8 +4,18 @@ import { useTranslation } from 'react-i18next';
 import AlertDialog from '../../Common/Dialog';
 import { checkPermission } from '../../../config/rolePermission';
 import { createTeams, editMainOrganization, editTeams } from '../AdminConstant';
+import { OkrIcon } from '../../../config/svg/CommonSvg';
 export default function OrganizationMenu(props) {
-	const { open, handleClose, anchorEl, currentOrg, openDrawer, getPermissionResult, openEditOrgDrawer,handleViewOrganisation } = props;
+	const {
+		open,
+		handleClose,
+		anchorEl,
+		currentOrg,
+		openDrawer,
+		getPermissionResult,
+		openEditOrgDrawer,
+		handleViewOrganisation,
+	} = props;
 	const { t } = useTranslation();
 	const openOrgDrawer = (type, header, item) => {
 		handleClose();
@@ -46,16 +56,18 @@ export default function OrganizationMenu(props) {
 						<ClickAwayListener onClickAway={handleClose}>
 							<Paper>
 								{props.isOrgDashboard ? (
-									<MenuList autoFocusItem={open} id='org-menu-list-grow'>
-										<MenuItem onClick={(e) => handleViewOrganisation(e, currentOrg)}>{t('View OKRs')}</MenuItem>
+									<MenuList className='org-menu-list' autoFocusItem={open} id='org-menu-list-grow'>
+										<MenuItem onClick={(e) => handleViewOrganisation(e, currentOrg)}>
+											<OkrIcon /> {t('viewOkr')}
+										</MenuItem>
 									</MenuList>
 								) : (
 									<MenuList autoFocusItem={open} id='menu-list-grow'>
 										{checkPermission(getPermissionResult.employeePermissions, editMainOrganization) &&
-											currentOrg.parentId === 0 ? (
+										currentOrg.parentId === 0 ? (
 											<MenuItem onClick={(e) => openEditOrgDrawer(e, 'editOrg')}>{t('editLabel')}</MenuItem>
 										) : checkPermission(getPermissionResult.employeePermissions, editTeams) &&
-											currentOrg.parentId !== 0 ? (
+										  currentOrg.parentId !== 0 ? (
 											<MenuItem onClick={() => openOrgDrawer('editChild', 'Edit Child', currentOrg)}>
 												{t('editLabel')}
 											</MenuItem>
