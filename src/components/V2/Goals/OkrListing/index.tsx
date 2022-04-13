@@ -251,6 +251,9 @@ export const OkrListing: React.FC<any> = (props) => {
 			} else if (backUrl.tabToOpen && backUrl.tabToOpen === 'directReport') {
 				addAlignmentFilter([]);
 				setTabValue(2);
+			} else if (backUrl.tabToOpen && backUrl.tabToOpen === 'orgChart') {
+				removeLocalStorageItem('backUrl');
+				setTabValue(3);
 			}
 		}
 	};
@@ -1935,12 +1938,14 @@ export const OkrListing: React.FC<any> = (props) => {
 		if (props.alignmentFilterData) {
 			return (
 				<Box className='goal-okr-filter alignment-map-filter'>
-					<AlignmentMapFilter
-						setCardDashboard={setCardDashboard}
-						viewName={tabButtonFilter}
-						{...props}
-						addDirectReportSortBy={addDirectReportSortBy}
-					/>
+					{tabValue !== 3 &&
+						<AlignmentMapFilter
+							setCardDashboard={setCardDashboard}
+							viewName={tabButtonFilter}
+							{...props}
+							addDirectReportSortBy={addDirectReportSortBy}
+						/>
+					}
 				</Box>
 			);
 		}

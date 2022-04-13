@@ -116,7 +116,7 @@ class Tree extends React.Component {
 			'backUrl',
 			JSON.stringify({
 				url: HOME,
-				tabToOpen: 'ORGANISATION',
+				tabToOpen: 'orgChart',
 			})
 		);
 		this.props.resetOkr();
