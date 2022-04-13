@@ -46,8 +46,8 @@ export default function OrganizationMenu(props) {
 						<ClickAwayListener onClickAway={handleClose}>
 							<Paper>
 								{props.isOrgDashboard ? (
-									<MenuList autoFocusItem={open} id='menu-list-grow'>
-										<MenuItem onClick={(e) => handleViewOrganisation(e, currentOrg)}>{t('View okrs')}</MenuItem>
+									<MenuList autoFocusItem={open} id='org-menu-list-grow'>
+										<MenuItem onClick={(e) => handleViewOrganisation(e, currentOrg)}>{t('View OKRs')}</MenuItem>
 									</MenuList>
 								) : (
 									<MenuList autoFocusItem={open} id='menu-list-grow'>
