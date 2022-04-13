@@ -3,6 +3,8 @@ import PropTypes from 'prop-types';
 import { Box, Tab, Tabs } from '@material-ui/core';
 import { AllOkrsIcon, TeamIcon, DirectReportsIcon } from '../../../../config/svg/MyGoalSvg';
 import { OrgChartIcon } from '../../../../config/svg/CommonSvg';
+import { checkPermission } from '../../../../config/rolePermission';
+import { viewOrganizationManagementPage } from '../../../Admin/AdminConstant';
 
 export const OkrTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;
@@ -34,7 +36,7 @@ function a11yProps(index: number) {
 }
 
 export const OkrListingTabs: React.FC<any> = (props) => {
-	const { t, tabValue, handleTabChange, userDetail, isTeamTabVisible, okrType } = props;
+	const { t, tabValue, handleTabChange, userDetail, isTeamTabVisible, okrType, getPermissionResult } = props;
 	return (
 		<Tabs className='okr-tabs' value={tabValue} onChange={handleTabChange} aria-label='OKR Tabs'>
 			<Tab icon={<AllOkrsIcon />} label={t('AllTabLabel')} value={0} {...a11yProps(0)} />
@@ -50,7 +52,11 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 					{...a11yProps(2)}
 				/>
 			)}
-			<Tab className='org-chart-tab' icon={<OrgChartIcon />} value={3} {...a11yProps(0)} />
+			{checkPermission(getPermissionResult?.employeePermissions, viewOrganizationManagementPage) ? (
+				<Tab className='org-chart-tab' icon={<OrgChartIcon />} value={3} {...a11yProps(0)} />
+			) : (
+				<></>
+			)}
 		</Tabs>
 	);
 };
