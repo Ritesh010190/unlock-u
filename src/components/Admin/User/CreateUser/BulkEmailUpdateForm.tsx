@@ -49,7 +49,6 @@ export const BulkEmailUpdateForm: React.FC<any> = (props) => {
 				setLoader(false);
 				setUploadFileData({ ...uploadFileData, filePath: file.filePath, fileName: file.fileName, fileUploaded: true });
 				showApiMsgs(t('bulkUploadSuccess'), 'success');
-				console.log('reached here 200');
 				return response.data;
 			} else if (response.data.status === 400) {
 				if (response.data.entity && response.data.entity.bulkErrors.length > 0) {

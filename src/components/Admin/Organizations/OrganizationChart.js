@@ -44,13 +44,27 @@ const OrganizationChart = (props) => {
 								)
 							}
 							title={
-								<Typography variant='h3' align='center'>
-									{nodeData.teamName}
-								</Typography>
+								props.isOrgDashboard ? (
+									<Typography variant='h3' align='center' onClick={(e) => props.handleViewOrganisation(e, nodeData)}>
+										{nodeData.teamName}
+									</Typography>
+								) : (
+									<Typography variant='h3' align='center'>
+										{nodeData.teamName}
+									</Typography>
+								)
+
 							}
 						/>
 					) : (
-						<CardHeader title={<Typography variant='h3'>{nodeData.teamName}</Typography>} />
+						<>
+							{props.isOrgDashboard ? (
+								<CardHeader title={<Typography variant='h3' onClick={(e) => props.handleViewOrganisation(e, nodeData)}>{nodeData.teamName}</Typography>} />
+								) : (
+									<CardHeader title={<Typography variant='h3'>{nodeData.teamName}</Typography>} />
+								)
+							}
+						</>
 					)}
 					<CardContent>
 						{nodeData.teamHeadImage ? (
@@ -69,7 +83,7 @@ const OrganizationChart = (props) => {
 						<Typography className='org-people-count'>{nodeData.employeeCount}</Typography>
 					</CardContent>
 					<CardActions>
-						{nodeData.parentId !== 0 ? (
+						{!props.isOrgDashboard && nodeData.parentId !== 0 ? (
 							<Fragment>
 								{checkPermission(getPermissionResult.employeePermissions, deleteTeams) ? (
 									<div className='map-delete-icon' onClick={(e) => handleDeleteOrganization(e, nodeData)}>

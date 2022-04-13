@@ -112,6 +112,7 @@ import {
 	resetNotes,
 } from '../../action/cfr';
 import { getUserDetails } from '../../action/users';
+import { getOrgList, fetchOrganizationsList, updatedOrganizationList } from '../../action/organization';
 
 const mapStateToProps = (state) => {
 	return {
@@ -152,7 +153,7 @@ const mapStateToProps = (state) => {
 		okrType: state.commonReducer.okrType,
 		recentContributorData: state.okrReducer.recentContributorResult,
 		recentContibutorSuccess: state.okrReducer.recentContibutorSuccess,
-
+		listOrgResult: state.organizationReducer.listOrgResult,
 		onboardingStatus: state.onboardingReducer.onboardingStatus,
 		onboardingResult: state.onboardingReducer.onboardingResult,
 		onboardingCount: state.onboardingReducer.onboardingCount,
@@ -275,6 +276,9 @@ const mapDispatchToProps = (dispatch) =>
 			getUserDetails,
 			resetConversation,
 			resetNotes,
+			getOrgList,
+			fetchOrganizationsList,
+			updatedOrganizationList,
 		},
 		dispatch
 	);

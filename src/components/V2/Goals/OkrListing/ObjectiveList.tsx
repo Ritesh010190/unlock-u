@@ -174,7 +174,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							if (hightLightNote.goalType === 2) {
 								// setLocalStorageItem('highlightGoalKey', hightLightNote.goalId);
 								let selectedKR = {};
-								let filterKr = listOkrResult.myGoalOkrResponses.map((obj: any) => {
+								let newData = listOkrResult.myGoalOkrResponses.map((obj: any) => {
 									obj.myGoalsDetails.map((goals: any) => {
 										if (goals.goalKeyId === parseInt(hightLightNote.goalId)) {
 											selectedKR = goals;
@@ -184,7 +184,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 								if (Boolean(selectedKR)) {
 									handleCfrOpen('', hightLightNote.goalType, selectedKR, selectedKR, 'notes');
 									removeLocalStorageItem('isNoteRedirection');
-									filterKr = [];
 								} else {
 									removeLocalStorageItem('isNoteRedirection');
 									removeLocalStorageItem('notesHighlight');
@@ -202,9 +201,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 								}
 							}
 						} else {
-							enqueueSnackbar(t('noteNotFound'), { variant: 'error', autoHideDuration: 7000 });
+							showApiMsgs(t('noteNotFound'), 'error');
 							removeLocalStorageItem('notesHighlight');
-							removeLocalStorageItem('isNoteRedirection');
 						}
 					}
 				} else {
@@ -233,7 +231,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 						if (getConversationResponse.data.entity) {
 							if (hightLightConversation.goalType === 2) {
 								// setLocalStorageItem('highlightGoalKey', hightLightConversation.goalId);
-								let selectedKR:any = {};
+								let selectedKR: any = {};
 								let filterKr = listOkrResult.myGoalOkrResponses.map((obj: any) => {
 									obj.myGoalsDetails.map((goals: any) => {
 										if (
@@ -273,8 +271,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 								}
 							}
 						} else {
-							enqueueSnackbar(t('noteNotFound'), { variant: 'error', autoHideDuration: 7000 });
-							removeLocalStorageItem('isNoteRedirection');
+							showApiMsgs(t('noteNotFound'), 'error');
 							removeLocalStorageItem('conversationHighlight');
 						}
 					} else {
@@ -813,7 +810,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				key={`okr${okr.goalObjectiveId}`}
 				id={`myGoal${okr.goalObjectiveId}`}
 				name={'ObjectiveTitle'}
-				style={getItemStyle(snapshot.isDragging, provided.draggableProps.style)}
+				style={getItemStyle(snapshot.isDragging, provided.draggableProps?.style)}
 			>
 				<Box className='my-obj-listing-inner' onClick={(e) => expandKeyResult(e, okr, 'expand')}>
 					<Box className='okr-head'>
@@ -1019,16 +1016,20 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										)}
 									</Box>
 								</Box>
-								<Box className='okr-col1-right' onClick={(e) => handleUserClickOnCard(e)}>
-									<Conversation
-										selectTab={'conversation'}
-										handleCfrOpen={handleCfrOpen}
-										modalCfrData={modalCfrData}
-										type={1}
-										okr={okr}
-										{...props}
-									/>
-								</Box>
+								{props.readOnlyView === true ? (
+									<></>
+								) : (
+									<Box className='okr-col1-right' onClick={(e) => handleUserClickOnCard(e)}>
+										<Conversation
+											selectTab={'conversation'}
+											handleCfrOpen={handleCfrOpen}
+											modalCfrData={modalCfrData}
+											type={1}
+											okr={okr}
+											{...props}
+										/>
+									</Box>
+								)}
 							</ListItem>
 							<ListItem className='okr-col2' onClick={handleUserClickOnCard}>
 								<UserAvatarGroup
@@ -1362,16 +1363,20 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														)}
 													</Box>
 												</Box>
-												<Box className='okr-col1-right' onClick={(e) => handleUserClickOnCard(e)}>
-													<Conversation
-														selectTab={'conversation'}
-														handleCfrOpen={handleCfrOpen}
-														modalCfrData={modalCfrData}
-														kr={kr}
-														type={2}
-														{...props}
-													/>
-												</Box>
+												{props.readOnlyView === true ? (
+													<></>
+												) : (
+													<Box className='okr-col1-right' onClick={(e) => handleUserClickOnCard(e)}>
+														<Conversation
+															selectTab={'conversation'}
+															handleCfrOpen={handleCfrOpen}
+															modalCfrData={modalCfrData}
+															kr={kr}
+															type={2}
+															{...props}
+														/>
+													</Box>
+												)}
 											</ListItem>
 											<ListItem className='okr-col2'>
 												{props.teamsOkr ? (

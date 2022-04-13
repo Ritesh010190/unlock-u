@@ -14,8 +14,15 @@ import AvatarEditor from 'react-avatar-editor';
 import { createUUID } from '../../../../config/utils';
 
 export const EditOrganization: React.FC<any> = (props) => {
-	const { openEditOrgDrawer, handleClose, isEditRole, getCyclesData, cycleMasterData, currentOrg, parentOrganisation } =
-		props;
+	const {
+		openEditOrgDrawer,
+		handleClose,
+		isEditRole,
+		getCyclesData,
+		cycleMasterData,
+		currentOrg,
+		parentOrganisation,
+	} = props;
 	const { t } = useTranslation();
 	const [selectedAddNewUserTab, setselectedAddNewUserTab] = useState<any>(0);
 	const [openUserDrawer, setOpenUserDrawer] = useState<boolean>(false);
@@ -141,7 +148,6 @@ export const EditOrganization: React.FC<any> = (props) => {
 			const response = await props.uploadLogo(teamData.imagePath);
 			if (Boolean(response) && response.data && response.data.entity) {
 				setTeamData({ ...teamData, imagePath: response.data.entity });
-				console.log('response.data.entity;', response.data.entity);
 				return response.data.entity;
 			}
 		}

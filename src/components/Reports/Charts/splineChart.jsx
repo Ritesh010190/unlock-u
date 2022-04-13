@@ -57,10 +57,14 @@ export class Line extends SampleBase {
 									title: 'PROGRESS',
 									labelFormat: `${this.props.isEngagement ? '{value}' : '{value}%'}`,
 									lineStyle: { width: 0 },
-									maximum: this.props.isEngagement ? this.props.maxValueRecord.progress < 50 ? this.props.maxValueRecord.progress + 50 : this.props.maxValueRecord.progress + 100 : this.props.maxValueRecord.progress + 10,
+									maximum: this.props.isEngagement
+										? this.props.maxValueRecord.progress < 50
+											? this.props.maxValueRecord.progress + 50
+											: this.props.maxValueRecord.progress + 100
+										: this.props.maxValueRecord.progress + 10,
 									majorTickLines: { width: 0 },
 									minorTickLines: { width: 0 },
-									interval: (Math.ceil(this.props.maxValueRecord.progress/100)*100)/5,
+									interval: (Math.ceil(this.props.maxValueRecord.progress / 100) * 100) / 5,
 									desiredIntervals: 5,
 									titleStyle: {
 										size: '10px',

@@ -108,9 +108,6 @@ export default class SfEditor extends React.Component {
 			});
 			tribute.attach(this.rteObj.inputElement);
 		}
-		if (this.props.autoFocus) {
-			this.rteObj.focusIn();
-		}
 	}
 	dialogCreate() {
 		this.dialogCtn = this.tabObj.element;
