@@ -1113,6 +1113,6 @@
 	"conversationDisabled":"Conversation can be initiated only after OKR is submitted",
 	"conversationDeleted":"Conversation deleted successfully.",
 	"orgChartLabel":"Org. Chart",
-	"backToOrgMap": "Back to Org Map",
+	"backToOrgMap": "Back to Org. Chart",
 	"conversationDisabledDrawer":"Conversation can be started only after OKR is created"
 }
