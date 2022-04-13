@@ -64,11 +64,10 @@ export const TeamView: React.FC<any> = (props) => {
 			setListTeamResult({
 				...response.data.entity,
 				avgScore: response.data.entity.teamAvgScore,
-				notStarted:
-					response.data.entity?.notStarted?.length > 0 ? response.data.entity.notStarted[0].objectiveCount : 0,
-				atRisk: response.data.entity.atRisk[0].objectiveCount,
-				lagging: response.data.entity.lagging[0].objectiveCount,
-				onTrack: response.data.entity.onTrack[0].objectiveCount,
+				notStarted: response.data.entity.notStarted,
+				atRisk: response.data.entity.atRisk,
+				lagging: response.data.entity.lagging,
+				onTrack: response.data.entity.onTrack,
 				designation: t('leaderLabelText') + ' - ' + response.data.entity.leaderName,
 				department: response.data.entity.teamEmployeeCount + ' ' + t('membersLabel'),
 				isScoreLocked: true,
