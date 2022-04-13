@@ -8,7 +8,7 @@ import { ALIGNMENTMAPS, HOME, USER_VIEW } from '../../../config/app-url';
 
 export const PeopleHeader: React.FC<any> = (props) => {
 	const { t } = useTranslation();
-	const { currentUser, listOkrResult, listOkrStatusResult } = props;
+	const { currentUser, listOkrResult, listOkrStatusResult, isTeamHeader } = props;
 
 	const { okrStatusDetails } = listOkrStatusResult;
 	const goBack = () => {
@@ -65,7 +65,7 @@ export const PeopleHeader: React.FC<any> = (props) => {
 					<Box className='back-to-main'>
 						<Typography>
 							<Link onClick={goBack}>
-								<BackArrow /> {t('back')}
+								<BackArrow /> {isTeamHeader ? t('backToOrgMap') : t('back')}
 							</Link>{' '}
 							{t('watchingObjective', { name: currentUser.firstName })}
 						</Typography>

@@ -842,3 +842,9 @@ export const getMyTeamGoalDetails = (data) => {
 		return myTeamGoalAPI(data);
 	};
 };
+
+export const dispatchLoader = (loader) => {
+	return (dispatch) => {
+		dispatch(showLoader(loader));
+	}
+}
