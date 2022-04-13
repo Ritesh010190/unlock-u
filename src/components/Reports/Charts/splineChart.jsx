@@ -106,11 +106,12 @@ export class Line extends SampleBase {
 											visible: true,
 											width: 10,
 											height: 10,
-											fill: this.props.color3,
+											fill: this.props.teamReportEngagement ? this.props.color2 : this.props.color3,
 											border: { width: 2, color: 'rgba(255, 255, 255, 0.6)' },
 										}}
-										fill={this.props.color3}
+										fill={this.props.teamReportEngagement ? this.props.color2 : this.props.color3}
 									></SeriesDirective>
+
 									<SeriesDirective
 										dataSource={this.props.reportsData && this.props.reportsData.myOrgMemberProgressDetails}
 										xName='x'
@@ -122,12 +123,13 @@ export class Line extends SampleBase {
 											visible: true,
 											width: 10,
 											height: 10,
-											fill: this.props.color3,
+											fill: this.props.teamReportEngagement ? this.props.color2 : this.props.color3,
 											border: { width: 2, color: 'rgba(255, 255, 255, 0.6)' },
 										}}
-										fill={this.props.color3}
+										fill={this.props.teamReportEngagement ? this.props.color2 : this.props.color3}
 										border={{ color: '#FA989D' }}
 									></SeriesDirective>
+
 									<SeriesDirective
 										dataSource={this.props.reportsData && this.props.reportsData.myTeamMemberProgressDetails}
 										xName='x'
@@ -138,11 +140,12 @@ export class Line extends SampleBase {
 											visible: true,
 											width: 10,
 											height: 10,
-											fill: this.props.color2,
+											fill: this.props.teamReportEngagement ? this.props.color3 :  this.props.color2,
 											border: { width: 2, color: 'rgba(255, 255, 255, 0.6)' },
 										}}
-										fill={this.props.color2}
+										fill={this.props.teamReportEngagement ? this.props.color3 :  this.props.color2}
 									></SeriesDirective>
+
 									<SeriesDirective
 										dataSource={this.props.reportsData && this.props.reportsData.myTeamMemberProgressDetails}
 										xName='x'
@@ -154,11 +157,12 @@ export class Line extends SampleBase {
 											visible: true,
 											width: 10,
 											height: 10,
-											fill: this.props.color2,
+											fill: this.props.teamReportEngagement ? this.props.color3 : this.props.color2,
 											border: { width: 2, color: 'rgba(255, 255, 255, 0.6)' },
 										}}
-										fill={this.props.color2}
+										fill={this.props.teamReportEngagement ? this.props.color3 :  this.props.color2}
 									></SeriesDirective>
+
 									<SeriesDirective
 										dataSource={this.props.reportsData && this.props.reportsData.myProgressDetails}
 										xName='x'

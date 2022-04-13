@@ -34,8 +34,6 @@ const ProfileContent = (props) => {
 					account: accounts[0],
 				})
 				.then((response) => {
-					console.log(response, 'after token call in response');
-
 					setLocalStorageItem('tokenId', JSON.stringify(response.idToken));
 					setLocalStorageItem('accessTokenId', JSON.stringify(response.accessToken));
 					// if (!signInStatus) {
@@ -95,8 +93,6 @@ const ProfileContent = (props) => {
 };
 
 export default function Login(props) {
-	// console.log('localStorage', localStorage);
-	// debugger
 	const { t } = useTranslation();
 	const staticData = {
 		loadingMessage: t('loading'),
@@ -313,7 +309,7 @@ export default function Login(props) {
 					azureSignInAction={props.azureSignInAction}
 					formData={formData}
 					setFormData={setFormData}
-					logoutUser={props.logoutUser}
+					logoutUser={logoutUser}
 					staticData={staticData}
 				/>
 			</AuthenticatedTemplate>
