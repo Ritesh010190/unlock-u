@@ -30,6 +30,7 @@ export const TeamView: React.FC<any> = (props) => {
 	const currentOrgData: any = getSelectedTeamDetails();
 	const [myGoalList, setMyGoalList] = useState<any>([]);
 	const [teamDetails, setTeamDetails] = useState<any>({});
+	const [listLoading, setListLoading] = useState<boolean>(true);
 	useEffect(() => {
 		removeLocalStorageItem('currentUser');
 		props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
@@ -51,13 +52,15 @@ export const TeamView: React.FC<any> = (props) => {
 	const handleDialogClose = () => {
 		setOpenDialog(false);
 	};
-	const getTeamView = async () => {	
-
+	const getTeamView = async () => {
+		props.dispatchLoader(true);
+		setListLoading(true);
 		let response = await props.getMyTeamGoalDetails(
 			'teamId=' + currentOrgData.teamId + '&cycle=' + cycleId + '&year=' + selectedYear
 		);
 
 		if (response.data.status === Enums.STATUS_SUCCESS) {
+			props.dispatchLoader(false);
 			const allListData =
 				(response.data.entity.myGoalOkrResponses && clone(response.data.entity.myGoalOkrResponses)) || [];
 			setMyGoalList(allListData);
@@ -72,11 +75,14 @@ export const TeamView: React.FC<any> = (props) => {
 				department: response.data.entity.teamEmployeeCount + ' ' + t('membersLabel'),
 				isScoreLocked: true,
 			});
+			setListLoading(false);
 		} else {
+			props.dispatchLoader(false);
 			enqueueSnackbar(response?.data?.messageList.message, {
 				variant: 'error',
 				autoHideDuration: 5000,
 			});
+			setListLoading(false);
 		}
 	};
 
@@ -104,51 +110,63 @@ export const TeamView: React.FC<any> = (props) => {
 				</Dialog>
 			)}
 
-			<Fragment>
-				{/* {!showArchiveList && ( */}
-				<Box
-					className='content-header'
-					display='flex'
-					alignItems='center'
-					justifyContent='space-between'
-					id='goal-header'
-				>
-					{/* {listOkrSuccess === 'success' && ( */}
-					<Box className='content-header-wrap'>
-						<Box className='content-header-left'>
-							{teamDetails && <PeopleHeader {...props} currentUser={teamDetails} listOkrResult={listTeamResult} />}
+			{!listLoading && (
+				<Fragment>
+					{/* {!showArchiveList && ( */}
+					<Box
+						className='content-header'
+						display='flex'
+						alignItems='center'
+						justifyContent='space-between'
+						id='goal-header'
+					>
+						{/* {listOkrSuccess === 'success' && ( */}
+						<Box className='content-header-wrap'>
+							<Box className='content-header-left'>
+								{teamDetails && (
+									<PeopleHeader
+										{...props}
+										isTeamHeader={true}
+										currentUser={teamDetails}
+										listOkrResult={listTeamResult}
+									/>
+								)}
+							</Box>
 						</Box>
+						{/* )} */}
 					</Box>
 					{/* )} */}
+				</Fragment>
+			)}
+
+			{!listLoading && (
+				<Box className={`wrapper-container`} id='wrap-container'>
+					{
+						<Box className='my-goals-area' id='myObjective'>
+							<OkrListing
+								{...props}
+								showAddGoal={false}
+								currentCycleId={currentCycleId}
+								fetchOkr={getTeamView}
+								t={t}
+								goalDetail={{}}
+								provided={{}}
+								snapshot={{}}
+								isLocked={true}
+								getItemStyle={() => {}}
+								//currentUser={currentUser}
+								showEditLoader={{ status: '', id: 0 }}
+								listOkrResult={listTeamResult}
+								setMyGoalList={setMyGoalList}
+								listOkrSuccess={'success'}
+								myGoalList={myGoalList}
+								showArchiveList={false}
+								readOnlyView={true}
+							/>
+						</Box>
+					}
 				</Box>
-				{/* )} */}
-			</Fragment>
-			<Box className={`wrapper-container`} id='wrap-container'>
-				{
-					<Box className='my-goals-area' id='myObjective'>
-						<OkrListing
-							{...props}
-							showAddGoal={false}
-							currentCycleId={currentCycleId}
-							fetchOkr={getTeamView}
-							t={t}
-							goalDetail={{}}
-							provided={{}}
-							snapshot={{}}
-							isLocked={true}
-							getItemStyle={() => {}}
-							//currentUser={currentUser}
-							showEditLoader={{ status: '', id: 0 }}
-							listOkrResult={listTeamResult}
-							setMyGoalList={setMyGoalList}
-							listOkrSuccess={'success'}
-							myGoalList={myGoalList}
-							showArchiveList={false}
-							readOnlyView={true}
-						/>
-					</Box>
-				}
-			</Box>
+			)}
 
 			{isGuidedTourShow === 'true' && <GuidedTour {...props} />}
 		</Fragment>
