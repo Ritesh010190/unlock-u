@@ -2212,6 +2212,35 @@
 				}
 			}
 		}
+		&.org-chart-tab {
+			@include flex;
+			align-items: center;
+			margin-top: 1.25em;
+			min-width: auto;
+			max-width: 40px;
+			width: 30px;
+			height: 30px;
+			min-height: auto !important;
+			padding: 0;
+			background-color: #d5e7fd;
+			border: 1px solid $color1;
+			@include border-radius(100%);
+			.MuiTab-wrapper {
+				svg {
+					margin: 0;
+					path {
+						fill: $color1;
+					}
+					circle {
+						stroke: $color1;
+					}
+				}
+			}
+			&:hover {
+				background-color: #d5e7fd;
+				border-color: $color1;
+			}
+		}
 	}
 	.MuiTabs-indicator {
 		height: 3px;

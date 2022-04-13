@@ -393,8 +393,7 @@ body {
 		}
 	}
 	.personal-feedback-btn,
-	.download-btn,
-	.org-chart-btn {
+	.download-btn {
 		min-width: auto;
 		max-width: 40px;
 		width: 40px;
@@ -407,22 +406,6 @@ body {
 		&:hover {
 			background: $backgroundColor1;
 			box-shadow: 6px 9px 26px rgba(161, 171, 185, 0.2);
-		}
-	}
-	.org-chart-btn {
-		background-color: #d5e7fd;
-		border-color: $color1;
-		svg {
-			path {
-				fill: $color1;
-			}
-			circle {
-				stroke: $color1;
-			}
-		}
-		&:hover {
-			background-color: #d5e7fd;
-			border-color: $color1;
 		}
 	}
 	.search-btn {

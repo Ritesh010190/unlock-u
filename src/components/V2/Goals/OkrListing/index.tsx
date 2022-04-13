@@ -2177,11 +2177,6 @@ export const OkrListing: React.FC<any> = (props) => {
 						)}
 					</Box>
 					<Box className='my-obj-title-right'>
-						<Tooltip arrow title={t('orgChartLabel')}>
-							<Button className='org-chart-btn'>
-								<OrgChartIcon />
-							</Button>
-						</Tooltip>
 						{props.listOkrResult && props.listOkrResult.isLocked && !currentUser && (
 							<Button
 								disabled={currentUser ? true : false}
