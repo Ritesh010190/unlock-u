@@ -58,6 +58,7 @@ import {
 	POST_PROGRESS_CONVERSATION,
 	GET_NOTEBY_ID,
 	GET_CONVERSATION_BY_ID,
+	TEAM_VIEW_LIST,
 } from '../config/api-url';
 
 export const getObjectiveListApi = (data) => getRequest(`${OKR_LISTING}?${data}`, data);
@@ -140,3 +141,5 @@ export const taskCompletedAPI = (data) => putRequest(`${TASK_COMPLETED}`, data);
 export const postProgressConversationAPI = (data) => postRequest(`${POST_PROGRESS_CONVERSATION}`, data);
 export const getNoteByIdAPI = (data) => getRequest(`${GET_NOTEBY_ID}?${data}`, data);
 export const getConversationByIdAPI = (data) => getRequest(`${GET_CONVERSATION_BY_ID}?${data}`, data);
+
+export const myTeamGoalAPI = (data) => getRequest(`${TEAM_VIEW_LIST}?${data}`, data);

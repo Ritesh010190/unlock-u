@@ -117,7 +117,6 @@ export const AddText: React.FC<any> = (props) => {
 								setImageList={setImageList}
 								imageList={imageList}
 								uploadCase={uploadCase}
-								autoFocus={true}
 							/>
 						</Box>
 					</Box>

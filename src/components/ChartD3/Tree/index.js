@@ -25,7 +25,7 @@ import { EditOrganization } from '../../Admin/Organizations/EditOrganization/Edi
 import { AddTeam } from '../../Admin/Organizations/AddTeam/AddTeam';
 import { DialogComponent } from '../../Admin/CommonComponent/DialogComponent';
 import { Enums } from '../../../config/enums';
-import { HOME, USER_VIEW } from '../../../config/app-url';
+import { HOME, USER_VIEW, TEAM_VIEW } from '../../../config/app-url';
 import { useHistory } from 'react-router-dom';
 class Tree extends React.Component {
 	state = {
@@ -108,6 +108,7 @@ class Tree extends React.Component {
 		let selectedOrg = { ...currentOrg };
 		delete selectedOrg['parent'];
 		this.setState({ ...this.state, anchorEl: null, open: false });
+		
 		//Set current organisation
 		setLocalStorageItem('currentOrganisation', JSON.stringify(selectedOrg));
 		// setting redirect url for dashboard teamsOkr tab
@@ -119,7 +120,7 @@ class Tree extends React.Component {
 			})
 		);
 		this.props.resetOkr();
-		this.props.history.push(USER_VIEW);
+		this.props.history.push(TEAM_VIEW);
 	}
 
 	handleCloseModal = async (e, type) => {
