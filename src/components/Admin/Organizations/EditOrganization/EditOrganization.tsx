@@ -148,7 +148,6 @@ export const EditOrganization: React.FC<any> = (props) => {
 			const response = await props.uploadLogo(teamData.imagePath);
 			if (Boolean(response) && response.data && response.data.entity) {
 				setTeamData({ ...teamData, imagePath: response.data.entity });
-				console.log('response.data.entity;', response.data.entity);
 				return response.data.entity;
 			}
 		}

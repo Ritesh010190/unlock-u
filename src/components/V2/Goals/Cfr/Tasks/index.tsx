@@ -146,6 +146,11 @@ export const Tasks: React.FC<any> = (props) => {
 		const { value } = e.target;
 		tasksCopy[index].taskName = value;
 		tasksCopy[index].isEditMode = true;
+		tasksCopy.map((task: any) => {
+			if (!task.isEditMode) { 
+				task.disabled = true;
+			}
+		})
 		setAllTasks(tasksCopy);
 	};
 
@@ -154,6 +159,9 @@ export const Tasks: React.FC<any> = (props) => {
 		tasksCopy[index].taskName = tasksCopy[index].history;
 		tasksCopy[index].isEditMode = false;
 		tasksCopy[index].openEditMode = false;
+		tasksCopy.map((task: any) => {
+			task.disabled = false;
+		})
 		setAllTasks(tasksCopy);
 	};
 
@@ -246,7 +254,7 @@ export const Tasks: React.FC<any> = (props) => {
 							setEditorText={setTaskText}
 							editorText={taskText}
 							showEditor={false}
-							setShowEditor={() => {}}
+							setShowEditor={() => { }}
 							maxLength={150}
 						/>
 						<Box className='task-help-text'>
@@ -259,7 +267,10 @@ export const Tasks: React.FC<any> = (props) => {
 				)}
 				<Box className='count-head'>
 					<Typography variant='body2'>
-						{t('taskCompletedText', { currentTask: taskCount.taskCompleted, totalTask: taskCount.totalTask })}
+						{taskCount.totalTask === 0 ? (
+							t('zeroTask')
+							) : (t('taskCompletedText', { currentTask: taskCount.taskCompleted, totalTask: taskCount.totalTask }))
+						}
 					</Typography>
 				</Box>
 			</Box>
@@ -267,11 +278,10 @@ export const Tasks: React.FC<any> = (props) => {
 				<Box className='tab-panel-inner'>
 					<List className='task-lists'>
 						{allTasks.map((task: any, index: number) => (
-							<ListItem key={index} className={task.isCompleted ? 'completed-task' : ''}>
+							<ListItem key={index} className={task.isCompleted ? 'completed-task' : task.disabled ? 'disabled' : ''}>
 								<Box
-									className={`task-box ${
-										!canEditOrModify() ? 'task-view-only' : task.isEditMode ? 'task-is-active' : ''
-									}`}
+									className={`task-box ${!canEditOrModify() ? 'task-view-only' : task.isEditMode ? 'task-is-active' : ''
+										}`}
 								>
 									<Box className='task-text-field'>
 										<Checkbox

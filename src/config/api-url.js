@@ -40,6 +40,7 @@ export const ADD_USER = `${OkrUserManagement}/users`;
 export const ADD_AD_USER = `${UserManagement}/User/AddAdUser`;
 export const EDIT_USER = `${OkrUserManagement}/users/EditUser`;
 export const UPLOAD_BULK_USER = `${OkrUserManagement}/users/Bulk`;
+export const UPLOAD_BULK_EMAILS = `${OkrUserManagement}/users/bulkEditEmails`;
 export const SEARCH_USER = `${UserManagement}/User/Search`;
 export const GET_USER_BY_ID = `${UserManagement}/User/GetUsersById`;
 export const DELETE_USER = `${OkrUserManagement}/users`;
@@ -65,6 +66,7 @@ export const UPDATE_PROFILE_PIC = `${UserManagement}/User/UpdateProfileImage`;
 export const DELETE_PROFILE_PIC = `${UserManagement}/User/DeleteImage`;
 export const UPDATE_PROFILE_PASSWORD = `${UserManagement}/User/ChangePassword`;
 export const VALIDATE_BULK_USER = `${OkrUserManagement}/users/bulkValidate`;
+export const VALIDATE_BULK_EMAILS = `${OkrUserManagement}/users/bulkEditEmailsValidate`;
 
 export const LICENSE_DETAILS = `${OkrUserManagement}/users/licence`;
 export const LIST_ORG = `${TeamManagement}/organization`;
@@ -118,6 +120,7 @@ export const RECENT_CONTRIBUTION_LIST = `${OkrManagement}/Dashboard/RecentContri
 // Dashboard Progress summary
 export const DASHBOARD_PROGRESS = `${OkrManagement}/Dashboard/AllOkrProgressCard`;
 export const TEAMSOKR_PROGRESS = `${OkrManagement}/Dashboard/TeamOkrProgressCard`;
+export const TEAM_VIEW_LIST = `${OkrManagement}/Dashboard/TeamView`;
 
 /** ---------- alignment --------------- */
 export const ALIGNMENT_LIST = `${AlignmentMap}/Alignment/OkrView`;

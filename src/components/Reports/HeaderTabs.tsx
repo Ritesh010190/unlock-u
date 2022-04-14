@@ -114,6 +114,7 @@ export const HeaderTabs: React.FC<any> = (props) => {
 						{leadingTeams?.map((team: any) => {
 							return (
 								<ListItem
+									key={team.teamId}
 									onClick={() => {
 										handleClose(team.teamId);
 									}}
