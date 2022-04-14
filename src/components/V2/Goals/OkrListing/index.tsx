@@ -2127,8 +2127,12 @@ export const OkrListing: React.FC<any> = (props) => {
 				className='my-obj-title'
 				id='obj-header'
 				style={{
-					display:
-						readOnlyView === true ? 'none' : !currentUser && props.listOkrSuccess === 'success' ? 'flex' : 'none',
+					visibility:
+						readOnlyView === true
+							? 'hidden'
+							: !currentUser && props.listOkrSuccess === 'success'
+							? 'visible'
+							: 'hidden',
 				}}
 			>
 				<Fragment>
