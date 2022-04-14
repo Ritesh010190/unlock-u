@@ -65,6 +65,9 @@ export const CreateUser: React.FC<any> = (props) => {
 			} else if (selectedAddNewUserTab === 1) {
 				uploadBulkUser(event);
 				setValidationInProgress(true);
+			} else if (selectedAddNewUserTab === 2) {
+				uploadBulkEmails(event);
+				setValidationInProgress(true);
 			}
 		} else if (type === 'cancel' || type === 'close') {
 			if (formEdited) {
@@ -182,6 +185,8 @@ export const CreateUser: React.FC<any> = (props) => {
 		if (type === 1) {
 			if (modalProps.type === 'bulkUserUpload' && uploadFileData.fileName != '') {
 				uploadBulkUser(e);
+			} else if (modalProps.type === 'bulkEmailsUpload' && uploadFileData.fileName != '') {
+				uploadBulkEmails(e);
 			} else {
 				handleMenuClick(e, 'addNewUsers');
 			}
@@ -253,7 +258,56 @@ export const CreateUser: React.FC<any> = (props) => {
 			enqueueSnackbar(`${t('UsersBulkUpload')}`, { variant: 'error', autoHideDuration: 5000 });
 		}
 	};
-	console.log('');
+
+	const uploadEmailsHandler = async () => {
+		if (uploadFileData.filePath) {
+			const formData = new FormData();
+			formData.append('formFile', uploadFileData.filePath);
+			const response = await props.uploadEmails(formData);
+			if (Boolean(response) && response.data) {
+				setUploadFileData({ ...uploadFileData, filePath: '', fileName: '', fileUploaded: false });
+				return response.data;
+			}
+		}
+	};
+
+	const uploadBulkEmails = async (e: any) => {
+		if (uploadFileData.fileName && uploadFileData.fileUploaded) {
+			try {
+				const fileUploadDetails = await uploadEmailsHandler();
+
+				const responseAPI = fileUploadDetails?.messageList;
+				const keys = Object.keys(responseAPI);
+				const messages = keys.map((item) => responseAPI[item]);
+				setLoader(true);
+				if (fileUploadDetails.status === 200) {
+					enqueueSnackbar(`${messages} `, { variant: 'success', autoHideDuration: 5000 });
+					props.getLicenseDetails();
+					handleMenuClick(e, 'addNewUsers');
+					setFormError({});
+					setLoader(false);
+				} else {
+					enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
+					setFormError({ bulkUserError: messages });
+					setLoader(false);
+				}
+				if (
+					fileUploadDetails.entity &&
+					fileUploadDetails.entity.bulkErrors &&
+					fileUploadDetails.entity.bulkErrors.length > 0
+				) {
+					const errorDetail = fileUploadDetails.entity.bulkErrors;
+					setErrorLogMessage(errorDetail);
+					setLoader(false);
+				}
+			} catch (err) {
+				enqueueSnackbar(t('errorUploadingFile'), { variant: 'error', autoHideDuration: 5000 });
+			}
+		} else {
+			enqueueSnackbar(`${t('UsersBulkUpload')}`, { variant: 'error', autoHideDuration: 5000 });
+		}
+	};
+
 	return (
 		<Fragment>
 			<MainDrawer
@@ -287,7 +341,7 @@ export const CreateUser: React.FC<any> = (props) => {
 				handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
 				handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
 				handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
-				showAddAnother={!isEditForm && selectedAddNewUserTab !== 1}
+				showAddAnother={!isEditForm && selectedAddNewUserTab !== 1 && selectedAddNewUserTab !== 2}
 				addAnother={addAnother}
 				isSaveButtonDisabled={(isEditForm && !formEdited) || validationInProgress}
 				addAnotherTooltipText={t('addAnotherTooltipText')}

@@ -1928,7 +1928,8 @@
 	}
 }
 
-.people-view-wrapper {
+.people-view-wrapper,
+.team-view-wrapper {
 	.my-obj-listing {
 		ul {
 			li {
@@ -2209,6 +2210,42 @@
 			svg {
 				path {
 					fill: $color1;
+				}
+			}
+		}
+		&.org-chart-tab {
+			@include flex;
+			align-items: center;
+			margin-top: 1.25em;
+			min-width: auto;
+			max-width: 32px;
+			width: 32px;
+			height: 32px;
+			min-height: auto !important;
+			padding: 0;
+			border: 1.4px solid $color2Light1;
+			background-color: $backgroundColor1;
+			@include border-radius(100%);
+			.MuiTab-wrapper {
+				svg {
+					width: 16px;
+					height: 16px;
+					margin: 0.325em 0 0;
+				}
+			}
+			&:hover,
+			&.Mui-selected{
+				background-color: #D5E7FD;
+				border-color: $color1;
+				.MuiTab-wrapper {
+					svg {
+						path {
+							fill: $color1;
+						}
+						circle {
+							stroke: $color1;
+						}
+					}
 				}
 			}
 		}

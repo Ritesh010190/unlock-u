@@ -347,6 +347,7 @@ const TeamEngagementReport: React.FC<any> = (props: any) => {
 						maxValueRecord={maxValueRecord}
 						reportsData={reportsData}
 						labels={[t('myTeamsLabel'), t('orgLabel'), t('mostEngaggedTeamLabel')]}
+						teamReportEngagement={true}
 					/>
 				</Box>
 			</Box>
