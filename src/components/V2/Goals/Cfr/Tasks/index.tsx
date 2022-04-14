@@ -228,8 +228,10 @@ export const Tasks: React.FC<any> = (props) => {
 
 	const handleEditMode = (e: any, index: number) => {
 		const tasksCopy = [...allTasks];
-		tasksCopy[index].openEditMode = true;
-		setAllTasks(tasksCopy);
+		if (!tasksCopy[index].isCompleted) {
+			tasksCopy[index].openEditMode = true;
+			setAllTasks(tasksCopy);
+		}
 	};
 
 	const handleBlurTask = (e: any, index: any) => {
