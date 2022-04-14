@@ -146,6 +146,11 @@ export const Tasks: React.FC<any> = (props) => {
 		const { value } = e.target;
 		tasksCopy[index].taskName = value;
 		tasksCopy[index].isEditMode = true;
+		// tasksCopy.map((task: any) => {
+		// 	if (!task.isEditMode) { 
+		// 		task.disabled = true;
+		// 	}
+		// })
 		setAllTasks(tasksCopy);
 	};
 
@@ -246,7 +251,7 @@ export const Tasks: React.FC<any> = (props) => {
 							setEditorText={setTaskText}
 							editorText={taskText}
 							showEditor={false}
-							setShowEditor={() => {}}
+							setShowEditor={() => { }}
 							maxLength={150}
 						/>
 						<Box className='task-help-text'>
@@ -269,9 +274,8 @@ export const Tasks: React.FC<any> = (props) => {
 						{allTasks.map((task: any, index: number) => (
 							<ListItem key={index} className={task.isCompleted ? 'completed-task' : ''}>
 								<Box
-									className={`task-box ${
-										!canEditOrModify() ? 'task-view-only' : task.isEditMode ? 'task-is-active' : ''
-									}`}
+									className={`task-box ${!canEditOrModify() ? 'task-view-only' : task.isEditMode ? 'task-is-active' : ''
+										}`}
 								>
 									<Box className='task-text-field'>
 										<Checkbox
