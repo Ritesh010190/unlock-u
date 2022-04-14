@@ -513,6 +513,7 @@ export const User: React.FC<any> = (props) => {
 							count={totalUser}
 							page={pageIndex > 1 ? pageIndex - 1 : 0}
 							onChangePage={handleChangePage}
+							onPageChange={handleChangePage}
 							rowsPerPage={pageSize}
 							onChangeRowsPerPage={handleChangeRowsPerPage}
 						/>
