@@ -120,6 +120,7 @@ export const RECENT_CONTRIBUTION_LIST = `${OkrManagement}/Dashboard/RecentContri
 // Dashboard Progress summary
 export const DASHBOARD_PROGRESS = `${OkrManagement}/Dashboard/AllOkrProgressCard`;
 export const TEAMSOKR_PROGRESS = `${OkrManagement}/Dashboard/TeamOkrProgressCard`;
+export const TEAM_VIEW_LIST = `${OkrManagement}/Dashboard/TeamView`;
 
 /** ---------- alignment --------------- */
 export const ALIGNMENT_LIST = `${AlignmentMap}/Alignment/OkrView`;

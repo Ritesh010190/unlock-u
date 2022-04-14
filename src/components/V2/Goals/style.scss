@@ -4,6 +4,23 @@
 	.my-goals-title {
 		padding-bottom: 1.5em;
 	}
+	.organization-wrapper{
+		.navbar{
+			padding: 2em 40px 1.5em;
+			position: static;
+		}
+		.global-header-info {
+			.fit-screen-action{
+				margin: 0;
+				right: 0;
+			}
+		}
+		.global-head-action {
+			.search-btn{
+				margin-right: 0;
+			}
+		}
+	}
 }
 
 .okr-field-actions {
@@ -92,6 +109,11 @@
 					margin-left: 0.1875em;
 				}
 			}
+		}
+	}
+	&.org-menu-list{
+		li{
+			padding-left: 2em;
 		}
 	}
 }
