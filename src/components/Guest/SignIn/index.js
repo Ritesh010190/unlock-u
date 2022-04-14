@@ -14,16 +14,30 @@ import { useSnackbar } from 'notistack';
 import { WithoutHttpDefaultOrigin, AZURE_LOGOUTURI } from '../../../config/constant';
 import { callLoginPostAPI } from '../../../config/graph';
 import jwtDecode from 'jwt-decode';
-import { azureSignInAction } from '../../../action/signin';
-
-const ProfileContent = (props) => {
+export default function Login(props) {
 	const { t } = useTranslation();
-	const { instance, accounts } = useMsal();
-	const isAuthenticated = useIsAuthenticated();
-	// const signInStatus = getLocalStorageItem('signInStatus');
-	const origin = window.location.host.indexOf('localhost') >= 0 ? WithoutHttpDefaultOrigin : window.location.host;
+	const staticData = {
+		loadingMessage: t('loading'),
+	};
+	const [formData, setFormData] = useState(staticData);
+	const { instance } = useMsal();
+	const { enqueueSnackbar } = useSnackbar();
+	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 
-	useEffect(() => {
+	if (userDetail) {
+		setLocalStorageItem('LoginAs', 'user');
+		props.history.push(HOME);
+	}
+
+	/**
+	 * Renders information about the signed-in user or a button to retrieve data about the user
+	 */
+	const ProfileContent = () => {
+		const { instance, accounts } = useMsal();
+		const isAuthenticated = useIsAuthenticated();
+		const signInStatus = getLocalStorageItem('signInStatus');
+		const origin = window.location.host.indexOf('localhost') >= 0 ? WithoutHttpDefaultOrigin : window.location.host;
+
 		if (accounts && accounts[0] && isAuthenticated) {
 			setLocalStorageItem('isAuthenticated', isAuthenticated);
 			setLocalStorageItem('msalAccounts', JSON.stringify(accounts[0]));
@@ -36,10 +50,9 @@ const ProfileContent = (props) => {
 				.then((response) => {
 					setLocalStorageItem('tokenId', JSON.stringify(response.idToken));
 					setLocalStorageItem('accessTokenId', JSON.stringify(response.accessToken));
-					// if (!signInStatus) {
-					setLocalStorageItem('signInStatus', 200);
-					const userToken = jwtDecode(getLocalStorageItem('tokenId'));
-					try {
+					if (!signInStatus) {
+						setLocalStorageItem('signInStatus', 200);
+						const userToken = jwtDecode(getLocalStorageItem('tokenId'));
 						props
 							.tenantAction({
 								subDomain: origin,
@@ -48,68 +61,33 @@ const ProfileContent = (props) => {
 							.then((resp) => {
 								//avoid multiple calls
 								if (resp.data.status === 200) {
-									props.setFormData({ ...props.formData, loadingMessage: 'Welcome ' + accounts[0].name + '...' });
+									setFormData({ ...formData, loadingMessage: 'Welcome ' + accounts[0].name + '...' });
 									setTimeout(() => {
 										props.azureSignInAction({});
 									}, 3000);
 								} else {
 									if (resp && resp.data && resp.data.messageList && resp.data.messageList.record) {
-										props.setFormData({ ...props.formData, loadingMessage: resp.data.messageList.record });
+										setFormData({ ...formData, loadingMessage: resp.data.messageList.record });
 									} else {
-										props.setFormData({
-											...props.formData,
-											loadingMessage: t('userNotRegistered', { domainName: origin }),
-										});
+										setFormData({ ...formData, loadingMessage: t('userNotRegistered', { domainName: origin }) });
 									}
 									setTimeout(() => {
-										props.logoutUser();
+										logoutUser();
 									}, 5000);
 								}
 								setLocalStorageItem(
 									'TenantId',
 									resp !== null && resp.data !== null && resp.data.entity !== null ? resp.data.entity.tenant : ''
 								);
+							})
+							.catch((e) => {
+								console.log(e);
 							});
-						// .catch((e) => {
-						// 	console.log(e, 'catch for tentant action');
-						// });
-						// .catch(function (error) {
-						// 	console.log(error, 'error catch for tentant action');
-						// });
-					} catch (err) {
-						console.log(err, 'error in try catch tenant api call');
 					}
-
-					// }
-					// }
-					// else {
-					// 	alert('else')
-					// }
 				});
 		}
-	}, []);
-
-	return <h5 className='card-title'>{props.formData.loadingMessage}</h5>;
-};
-
-export default function Login(props) {
-	const { t } = useTranslation();
-	const staticData = {
-		loadingMessage: t('loading'),
+		return <h5 className='card-title'>{formData.loadingMessage}</h5>;
 	};
-	const [formData, setFormData] = useState(staticData);
-	let multipleApiCallsStop = false;
-	const { instance } = useMsal();
-	const { enqueueSnackbar } = useSnackbar();
-	// const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
-
-	// if (userDetail) {
-	// 	setLocalStorageItem('LoginAs', 'user');
-	// 	props.history.push(HOME);
-	// }
-	/**
-	 * Renders information about the signed-in user or a button to retrieve data about the user
-	 */
 
 	const logoutUser = () => {
 		// const msalAccounts = JSON.parse(getLocalStorageItem('msalAccounts'));
@@ -304,14 +282,7 @@ export default function Login(props) {
 	return (
 		<section className='sign-in-area'>
 			<AuthenticatedTemplate>
-				<ProfileContent
-					tenantAction={props.tenantAction}
-					azureSignInAction={props.azureSignInAction}
-					formData={formData}
-					setFormData={setFormData}
-					logoutUser={logoutUser}
-					staticData={staticData}
-				/>
+				<ProfileContent />
 			</AuthenticatedTemplate>
 
 			<UnauthenticatedTemplate>
