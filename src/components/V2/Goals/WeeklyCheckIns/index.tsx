@@ -5,6 +5,7 @@ import { BackArrow } from '../../../../config/svg/GlobalSvg';
 import '../../../../styles/weeklyCheckins.scss';
 import GlobalSearch from '../../../Common/GlobalSearch';
 import { MembersList } from './MembersList';
+import { QuesAns } from './QuesAns';
 import { WeekRangeSelect } from './WeekRangeSelect';
 
 export const WeeklyCheckIns: React.FC<any> = (props) => {
@@ -37,6 +38,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 							<WeekRangeSelect {...props} />
 						</Box>
 					</Box>
+					<QuesAns />
 				</Box>
 				<Box className='col-one-third'>
 					<GlobalSearch
