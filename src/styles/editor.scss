@@ -14,6 +14,7 @@
 				@include border-radius(90px!important);
 				background: #fafafa;
 				position: static !important;
+				width: 100%!important;
 				.e-toolbar-items {
 					@include border-radius(90px!important);
 					background: #fafafa;
@@ -34,6 +35,7 @@
 					}
 					.tagged-name {
 						color: $color1;
+						cursor: pointer;
 					}
 					a {
 						color: $color1;
@@ -61,6 +63,14 @@
 						.e-file-type {
 							display: none;
 						}
+					}
+					.e-linkheader,
+					.imgUrl {
+						visibility: hidden;
+						height: 5px;
+						padding: 0;
+						height: 14px;
+						opacity: 0;
 					}
 				}
 				.e-btn.e-primary {

@@ -54,6 +54,7 @@ import {
 	postProgressConversationAPI,
 	getNoteByIdAPI,
 	getConversationByIdAPI,
+	myTeamGoalAPI,
 } from '../services/OkrService';
 import { showLoader } from './common';
 
@@ -822,16 +823,28 @@ export const postProgressConversation = (data) => {
 	return () => {
 		return postProgressConversationAPI(data);
 	};
-}
+};
 
 export const getNoteById = (noteId) => {
 	return () => {
 		return getNoteByIdAPI(noteId);
 	};
-}
+};
 
 export const getConversationById = (conversationId) => {
 	return () => {
 		return getConversationByIdAPI(conversationId);
 	};
+};
+
+export const getMyTeamGoalDetails = (data) => {
+	return () => {
+		return myTeamGoalAPI(data);
+	};
+};
+
+export const dispatchLoader = (loader) => {
+	return (dispatch) => {
+		dispatch(showLoader(loader));
+	}
 }

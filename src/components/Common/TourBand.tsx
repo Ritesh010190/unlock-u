@@ -1,4 +1,4 @@
-import { Box, createMuiTheme, ThemeProvider, Typography } from '@material-ui/core';
+import { Box, createTheme, ThemeProvider, Typography } from '@material-ui/core';
 import React from 'react';
 import { TourBandArrow } from '../../config/svg/CommonSvg';
 import author from '../../images/avatar.svg';
@@ -8,7 +8,7 @@ import { getLocalStorageItem } from '../../services/StorageService';
 import { useTranslation } from 'react-i18next';
 
 const getTourBand = (props: any, t: any) => {
-	const theme = createMuiTheme({
+	const theme = createTheme({
 		typography: {
 			fontFamily: ['DM Sans', 'sans-serif'].join(','),
 		},

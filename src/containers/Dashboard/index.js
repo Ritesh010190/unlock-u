@@ -71,7 +71,7 @@ import {
 	updateCalloutPanel,
 } from '../../action/onboarding';
 import { Goals } from '../../components/V2/Goals';
-
+import { getOrgList, fetchOrganizationsList, fetchOrgFailed, fetchOrgCompleted} from '../../action/organization';
 import { searchEmployee, globalSearchAPIWithTeam, searchTeamEmpAPI } from '../../action/search';
 import {
 	updatePage,
@@ -86,6 +86,7 @@ import {
 	getGuidedTourActivity,
 	currentDashboardTab,
 	userClosedGuidedTour,
+	getMasterData,
 } from '../../action/common';
 import {
 	giveFeedback,
@@ -106,6 +107,7 @@ import {
 	viewPersonalFeedback,
 } from '../../action/personalFeedback';
 import { fetchNotification } from '../../action/notification';
+import { getUserDetails, getLicenseDetails } from '../../action/users';
 
 import {
 	getNotes,
@@ -119,6 +121,8 @@ import {
 	UpdateConversation,
 	resetConversationCount,
 	likeConversation,
+	resetConversation,
+	resetNotes,
 } from '../../action/cfr';
 import { fetchDirectsReportsMap, resetAlignment } from '../../action/alignment';
 
@@ -193,6 +197,7 @@ const mapStateToProps = (state) => {
 		getNotesStatus: state.cfrReducer.getNotesStatus,
 		conversationList: state.cfrReducer.conversationList,
 		getConversationStatus: state.cfrReducer.getConversationStatus,
+		listOrgResult: state.organizationReducer.listOrgResult,
 	};
 };
 
@@ -306,7 +311,16 @@ const mapDispatchToProps = (dispatch) =>
 			UpdateConversation,
 			resetConversationCount,
 			likeConversation,
+			getUserDetails,
+			resetConversation,
+			resetNotes,
 			getConversationById,
+			getOrgList,
+			fetchOrganizationsList,
+			fetchOrgFailed,
+			getLicenseDetails,
+			getMasterData,
+			fetchOrgCompleted,
 		},
 		dispatch
 	);

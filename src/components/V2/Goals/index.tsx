@@ -20,6 +20,7 @@ import './style.scss';
 import { CancelIcon } from '../../../config/svg/Action';
 import { OKRButton } from '../../Common/OKRButton';
 import GuidedTour from '../../Common/GuidedTour';
+import { TeamOkrListing } from './TeamOkrListing';
 
 export const Goals: React.FC<any> = (props) => {
 	const isGuidedTourShow = process.env.REACT_APP_ISGUIDEDTOURSHOW;
@@ -131,6 +132,7 @@ export const Goals: React.FC<any> = (props) => {
 	};
 
 	let getCycle = JSON.parse(getLocalStorageItem('otherCycleObjective') || '{}');
+
 	useEffect(() => {
 		if (!currentUser) {
 			//== remove ActiveTab for alignment-map
@@ -147,13 +149,13 @@ export const Goals: React.FC<any> = (props) => {
 				props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
 				fetchOkr(true);
 			}
-		} else {
+		} else if (!getCycle.cycleId) {
 			props.getOnboardingCount();
 			props.getOkrMasterData();
 			props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
 			fetchOkr(true);
 		}
-		fetchDashboardProgress();
+		// fetchDashboardProgress();
 
 		if (userDetail.employeeId && cycleId && selectedYear) {
 			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;

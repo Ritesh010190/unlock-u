@@ -1,5 +1,5 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { Box, Button, MenuItem, Select, Typography } from '@material-ui/core';
+import { Box, Button, MenuItem, Select, Tooltip, Typography } from '@material-ui/core';
 import clone from 'clone';
 import { useSnackbar } from 'notistack';
 import { OkrListingHead } from './OkrListHead';
@@ -19,7 +19,7 @@ import AlertDialog from '../../../Common/Dialog';
 import { KrDeclineAttributes } from './../../../OkrAction/KrDeclineAttributes';
 import { getFullName, getUserDetails, getOkrProgressDetails } from '../../../../config/utils';
 import { AnimatedIcon } from '../../../Common/AnimatedIcon';
-import { LockIcon } from '../../../../config/svg/CommonSvg';
+import { LockIcon, OrgChartIcon } from '../../../../config/svg/CommonSvg';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../../services/StorageService';
 import PersonalFeedbackMenu from '../../../PersonalFeedback';
 import { CreateAlignOkr } from '../../../OkrAction/CreateAlignOkr';
@@ -36,6 +36,7 @@ import { BecomeContributor } from '../../../Common/assignment/BecomeContributor'
 import { checkPermission } from '../../../../config/rolePermission';
 import { createOkrs } from '../../../Admin/AdminConstant';
 import { WeeklyCheckIns } from '../WeeklyCheckIns';
+import OrganisationChart from '../OrganisationChart';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -78,6 +79,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		tabZeroOnTeamCreateObjecive,
 		setTabZeroOnTeamCreateObjecive,
 		getPermissionResult,
+		readOnlyView,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const contributorObject = {
@@ -250,6 +252,9 @@ export const OkrListing: React.FC<any> = (props) => {
 			} else if (backUrl.tabToOpen && backUrl.tabToOpen === 'directReport') {
 				addAlignmentFilter([]);
 				setTabValue(2);
+			} else if (backUrl.tabToOpen && backUrl.tabToOpen === 'orgChart') {
+				removeLocalStorageItem('backUrl');
+				setTabValue(3);
 			}
 		}
 	};
@@ -1934,12 +1939,14 @@ export const OkrListing: React.FC<any> = (props) => {
 		if (props.alignmentFilterData) {
 			return (
 				<Box className='goal-okr-filter alignment-map-filter'>
-					<AlignmentMapFilter
-						setCardDashboard={setCardDashboard}
-						viewName={tabButtonFilter}
-						{...props}
-						addDirectReportSortBy={addDirectReportSortBy}
-					/>
+					{tabValue !== 3 && (
+						<AlignmentMapFilter
+							setCardDashboard={setCardDashboard}
+							viewName={tabButtonFilter}
+							{...props}
+							addDirectReportSortBy={addDirectReportSortBy}
+						/>
+					)}
 				</Box>
 			);
 		}
@@ -2120,7 +2127,14 @@ export const OkrListing: React.FC<any> = (props) => {
 			<Box
 				className='my-obj-title'
 				id='obj-header'
-				style={{ visibility: !currentUser && props.listOkrSuccess === 'success' ? 'visible' : 'hidden' }}
+				style={{
+					visibility:
+						readOnlyView === true
+							? 'hidden'
+							: !currentUser && props.listOkrSuccess === 'success'
+							? 'visible'
+							: 'hidden',
+				}}
 			>
 				<Fragment>
 					<Box className='obj-title-wrap'>
@@ -2309,6 +2323,9 @@ export const OkrListing: React.FC<any> = (props) => {
 						</OkrTabPanel>
 						<OkrTabPanel value={tabValue} index={3}>
 							<WeeklyCheckIns {...props} />
+						</OkrTabPanel>
+						<OkrTabPanel value={tabValue} index={4}>
+							<OrganisationChart {...props} isOrgDashboard={true} />
 						</OkrTabPanel>
 					</>
 				)}

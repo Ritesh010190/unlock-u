@@ -12,10 +12,10 @@ const OrganizationChart = (props) => {
 	const { t } = useTranslation();
 
 	return (
-		<div className='edit-chart-wrapper'>
-			<div className={nodeData.highlight ? 'oc-node highlight-node-default' : 'oc-node'}>
+		<Box className='edit-chart-wrapper'>
+			<Box className={nodeData.highlight ? 'oc-node highlight-node-default' : 'oc-node'}>
 				<Card className='org-node-card'>
-					<div className='card-head-action'>
+					<Box className='card-head-action'>
 						<IconButton
 							aria-label='settings'
 							aria-controls='simple-menu'
@@ -24,7 +24,7 @@ const OrganizationChart = (props) => {
 						>
 							<KebabIcon />
 						</IconButton>
-					</div>
+					</Box>
 					{nodeData.parentId === 0 ? (
 						<CardHeader
 							avatar={
@@ -38,29 +38,56 @@ const OrganizationChart = (props) => {
 											fullName: nodeData.teamName || '',
 										})}
 									</Avatar>
-									// <div className='no-org-image'>
+									// <Box className='no-org-image'>
 									// 	<OrganizationIcon />
-									// </div>
+									// </Box>
 								)
 							}
 							title={
-								<Typography variant='h3' align='center'>
-									{nodeData.teamName}
-								</Typography>
+								props.isOrgDashboard ? (
+									<Typography
+										className='org-title'
+										variant='h3'
+										align='center'
+										onClick={(e) => props.handleViewOrganisation(e, nodeData)}
+									>
+										{nodeData.teamName}
+									</Typography>
+								) : (
+									<Typography variant='h3' align='center'>
+										{nodeData.teamName}
+									</Typography>
+								)
 							}
 						/>
 					) : (
-						<CardHeader title={<Typography variant='h3'>{nodeData.teamName}</Typography>} />
+						<>
+							{props.isOrgDashboard ? (
+								<CardHeader
+									title={
+										<Typography
+											variant='h3'
+											className='org-title'
+											onClick={(e) => props.handleViewOrganisation(e, nodeData)}
+										>
+											{nodeData.teamName}
+										</Typography>
+									}
+								/>
+							) : (
+								<CardHeader title={<Typography variant='h3'>{nodeData.teamName}</Typography>} />
+							)}
+						</>
 					)}
 					<CardContent>
 						{nodeData.teamHeadImage ? (
-							<div className='map-user-avatar'>
+							<Box className='map-user-avatar'>
 								<img alt={nodeData.teamHeadName} src={nodeData.teamHeadImage ? nodeData.teamHeadImage : null} />
-							</div>
+							</Box>
 						) : (
-							<div className='map-user-avatar'>
+							<Box className='map-user-avatar'>
 								<Typography>{getUserName({ fullName: nodeData.teamHeadName })}</Typography>
-							</div>
+							</Box>
 						)}
 						<Typography variant='h4'>
 							{nodeData?.teamHeadName?.trim() !== '' ? nodeData.teamHeadName : t('OrgLeader')}
@@ -69,12 +96,12 @@ const OrganizationChart = (props) => {
 						<Typography className='org-people-count'>{nodeData.employeeCount}</Typography>
 					</CardContent>
 					<CardActions>
-						{nodeData.parentId !== 0 ? (
+						{!props.isOrgDashboard && nodeData.parentId !== 0 ? (
 							<Fragment>
 								{checkPermission(getPermissionResult.employeePermissions, deleteTeams) ? (
-									<div className='map-delete-icon' onClick={(e) => handleDeleteOrganization(e, nodeData)}>
+									<Box className='map-delete-icon' onClick={(e) => handleDeleteOrganization(e, nodeData)}>
 										<DeleteIcon />
-									</div>
+									</Box>
 								) : (
 									<></>
 								)}
@@ -84,8 +111,8 @@ const OrganizationChart = (props) => {
 						)}
 					</CardActions>
 				</Card>
-			</div>
-		</div>
+			</Box>
+		</Box>
 	);
 };
 

@@ -44,8 +44,10 @@ export const Conversations: React.FC<any> = (props) => {
 	const [showLoadMore, setShowLoadMore] = useState(false);
 	const [listData, setListData] = useState<any[]>([]);
 	const [disableBtn, setDisableBtn] = useState<boolean>(false);
+	const [listPending, setListPending] = useState<boolean>(true);
 
 	React.useEffect(() => {
+		setListPending(true);
 		getConversation();
 	}, []);
 
@@ -64,15 +66,16 @@ export const Conversations: React.FC<any> = (props) => {
 
 			if (props.conversationList.pagingInfo?.pageIndex === 1) {
 				setListData(props.conversationList.entityList);
-				let notesHighlight: any = getLocalStorageItem('conversationHighlight');
-				if (Boolean(notesHighlight)) {
-					notesHighlight = JSON.parse(notesHighlight);
-					if (notesHighlight.conversationId > 0) {
-						setSavedId(notesHighlight.conversationId);
+				let conversationHighlight: any = getLocalStorageItem('conversationHighlight');
+				if (Boolean(conversationHighlight)) {
+					conversationHighlight = JSON.parse(conversationHighlight);
+					if (conversationHighlight.conversationId > 0) {
+						setSavedId(conversationHighlight.conversationId);
 					}
 				}
 				setTimeout(() => {
 					setSavedId(0);
+					removeLocalStorageItem('isNoteRedirection');
 					removeLocalStorageItem('conversationHighlight');
 				}, 7000);
 			} else {
@@ -82,14 +85,15 @@ export const Conversations: React.FC<any> = (props) => {
 					setListData([]);
 				}
 			}
+			listPending && setListPending(false);
 			setLoader(false);
 		} else {
-				// if (props.getConversationStatus === 'failed') {
-				// 	getConversation();
-				// 	setLoader(true);
-				// }
-			
-			if (props.getConversationStatus === 'pending'){
+			// if (props.getConversationStatus === 'failed') {
+			// 	getConversation();
+			// 	setLoader(true);
+			// }
+
+			if (props.getConversationStatus === 'pending') {
 				setLoader(true);
 			}
 		}
@@ -147,7 +151,7 @@ export const Conversations: React.FC<any> = (props) => {
 			goalId: type === 1 ? okr.goalObjectiveId : kr.goalKeyId,
 			assignedFiles: [],
 			employeeTags: [],
-			type: type,
+			type: 1,
 			goalSourceId: getSourceId(),
 		};
 		if (editedConversation.conversationId) {
@@ -157,7 +161,7 @@ export const Conversations: React.FC<any> = (props) => {
 				assignedFiles: [],
 				employeeTags: [],
 				isActive: true,
-				type: type,
+				type: editedConversation.type,
 				goalSourceId: getSourceId(),
 			};
 			saveConversation(payLoad, editedImageList);
@@ -257,14 +261,23 @@ export const Conversations: React.FC<any> = (props) => {
 					totalLikeCount: itemAttributes.totalLikeCount + 1,
 					isLiked: true,
 				};
+				itemAttributes.conversationReactions.push({
+					fullName: loggedInUserDetail.firstName + ' ' + loggedInUserDetail.lastName,
+					employeeId: loggedInUserDetail.employeeId,
+				});
 			} else {
 				itemAttributes = {
 					...itemAttributes,
 					totalLikeCount: itemAttributes.totalLikeCount - 1,
 					isLiked: false,
 				};
+				var indexC = itemAttributes.conversationReactions.findIndex(
+					(x: any) => x.employeeId === loggedInUserDetail.employeeId
+				);
+				if (indexC !== -1) {
+					itemAttributes.conversationReactions.splice(indexC, 1);
+				}
 			}
-
 			setListData([
 				...listData.slice(0, index),
 				Object.assign({}, listData[index], itemAttributes),
@@ -340,7 +353,7 @@ export const Conversations: React.FC<any> = (props) => {
 				</Box>
 			</Box>
 			<Box className={`tab-panel-inner ${listData && listData.length > 0 ? ' ' : 'no-record-available'}`}>
-				{0 && props.getConversationStatus === 'pending' ? (
+				{listPending ? (
 					<Box textAlign='center'>
 						<Typography>{t('loading')}</Typography>
 					</Box>
@@ -385,10 +398,18 @@ export const Conversations: React.FC<any> = (props) => {
 																	setEditedConversation={setEditedConversation}
 																/>
 															) : (
-																<ReadMore text={item.description} isHtmlContent={true} />
+																<ReadMore {...props} text={item.description} isHtmlContent={true} />
 															)}
 														</Box>
-														{/* <Chip className={'progress-notes'} label={t('progressNoteLabel')} /> */}
+														{editedConversation.conversationId &&
+														item.conversationId === editedConversation.conversationId &&
+														conversationAction !== 'delete' ? (
+															<></>
+														) : item.type === 2 ? (
+															<Chip className={'progress-notes'} label={t('progressNoteLabel')} />
+														) : (
+															<></>
+														)}
 													</Box>
 													{loggedInUserDetail.employeeId === item.createdBy && (
 														<OKRButton
@@ -409,6 +430,16 @@ export const Conversations: React.FC<any> = (props) => {
 														likeConversationClicked(item);
 													}}
 													icon={item.isLiked ? <LikeFilledIcon /> : <LikeIcon />}
+													title={
+														item.conversationReactions.length > 0 ? (
+															<List disablePadding>
+																{item.conversationReactions.map((element: any) => {
+																	return <ListItem>{element.fullName}</ListItem>;
+																})}
+															</List>
+														) : undefined
+													}
+													tooltipClassName={'liked-user-list'}
 												/>
 											</Box>
 										</ListItem>
