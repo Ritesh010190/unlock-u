@@ -269,7 +269,7 @@ export const Notes: React.FC<any> = (props) => {
 				)}
 				<Box className='count-head'>
 					<Typography variant='body2'>
-						{notesCount} {t('notesLabel')}
+						{notesCount} {t('notesCountLabel')}
 					</Typography>
 				</Box>
 			</Box>
