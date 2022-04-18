@@ -301,6 +301,7 @@ const TeamEngagementReport: React.FC<any> = (props: any) => {
 					{leadingTeams && leadingTeams.length > 1 && (
 						<ReportFilter
 							{...props}
+							toolTipText={t('filterTeamOkrTooltip')}
 							isSencondFilters={false}
 							secondFiltersOption={nature}
 							teams={teams}
