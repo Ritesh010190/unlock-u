@@ -473,6 +473,14 @@
 					}
 				}
 			}
+			.task-edit-actions {
+				display: none;
+			}
+		}
+		&.disabled {
+			cursor: default;
+			pointer-events: none;
+			opacity: 0.5;
 		}
 	}
 }
@@ -718,12 +726,12 @@
 		}
 	}
 }
-.liked-user-list{
-	.MuiTooltip-tooltip{
+.liked-user-list {
+	.MuiTooltip-tooltip {
 		min-width: 130px;
 		max-width: 130px;
 		background-color: $color3;
-		ul{
+		ul {
 			li {
 				padding: 0 0 0.25em;
 				font-size: $textSize2;
@@ -734,7 +742,7 @@
 	}
 	.MuiTooltip-arrow {
 		&:before,
-		&:after{
+		&:after {
 			background: $color3;
 		}
 	}
