@@ -65,6 +65,9 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 					<WeekRangeTabPanel value={tabSelected} index={6}>
 						Tab 7
 					</WeekRangeTabPanel>
+					<WeekRangeTabPanel value={tabSelected} index={7}>
+						Tab 8
+					</WeekRangeTabPanel>
 				</Box>
 				<Box className='col-one-third'>
 					<GlobalSearch

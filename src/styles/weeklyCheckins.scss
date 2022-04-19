@@ -462,26 +462,24 @@
 }
 .tabScroller {
 	width: 100%;
-	//max-width: calc(100% - 410px);
-	//max-width: 627px;
+	max-width: 610px;
 	background: #f8f9fb;
-	padding: 5px;
+	padding: 0px;
 	@include border-radius(100px);
 	margin-top: 0.625em;
 	.MuiTabs-root {
 		min-height: 36px;
 	}
 	.MuiTab-root {
-		//background: #f8f9fb;
-		//padding: 0.78em 2em 0.78em 0.78em;
-		padding: 11px 17px;
+		padding: 10px 6px;
 		@include border-radius(100px);
-		font-size: $textSize3;
+		font-size: $textSize2;
+		font-weight: $fontWeightMed;
 		line-height: $lineHeightSmall;
 		text-transform: uppercase !important;
 		color: $color3;
 		min-width: 130px;
-		margin: 0 2px;
+		margin: 5px 2px;
 		min-height: 36px;
 		opacity: 1;
 		.MuiTab-wrapper {
@@ -489,15 +487,27 @@
 		}
 		&.Mui-selected {
 			background-color: $backgroundColor1;
-			box-shadow: 2px 2px 10px rgba(41, 41, 41, 0.12);
-			color: #292929;
+			@include box-shadow(2px 2px 10px $color3Light4);
+			color: $color1;
 		}
 	}
 	.MuiTabScrollButton-root {
-		width: 30px;
+		width: 36px;
+		.MuiTouchRipple-root {
+			display: none;
+		}
 	}
-	.MuiTabScrollButton-root.Mui-disabled {
-		opacity: 0.3;
+	.MuiTabScrollButton-root {
+		opacity: 1;
+		svg {
+			font-size: 1.5em;
+		}
+		&.Mui-disabled {
+			opacity: 1;
+			svg {
+				opacity: 0.2 !important;
+			}
+		}
 	}
 	.MuiTabs-indicator {
 		display: none;

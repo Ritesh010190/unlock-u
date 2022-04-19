@@ -84,7 +84,7 @@ export const WeekRangeTabs: React.FC<any> = (props) => {
 						label={
 							<>
 								<span className='week-status'></span>
-								<span>May 19 - May 25</span>
+								<span>May 19 - May 2</span>
 							</>
 						}
 						{...a11yProps(3)}
@@ -115,6 +115,15 @@ export const WeekRangeTabs: React.FC<any> = (props) => {
 							</>
 						}
 						{...a11yProps(6)}
+					/>
+					<Tab
+						label={
+							<>
+								<span className='week-status'></span>
+								<span>Aug 19 - Aug 25</span>
+							</>
+						}
+						{...a11yProps(7)}
 					/>
 				</Tabs>
 			</Box>
