@@ -8,9 +8,14 @@ import { MembersList } from './MembersList';
 import { QuesAns } from './QuesAns';
 import { WeekRangeSelect } from './WeekRangeSelect';
 
+import { WeekRangeTabPanel, WeekRangeTabs } from './WeekRangeTabsScrollar';
+
 export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const { t } = useTranslation();
-
+	const [tabSelected, setTabSelected] = React.useState<Number>(0);
+	const handleTabChange = (event: any, newValue: Number) => {
+		setTabSelected(newValue);
+	};
 	return (
 		<Box className='weekly-check-ins-wrap'>
 			<Box className='check-ins-head'>
@@ -35,10 +40,31 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 							</Box>
 							<Typography variant='h4'>Natelie Smith</Typography>
 							<Typography variant='body2'>Direct Sales Manager</Typography>
-							<WeekRangeSelect {...props} />
+							{/* <WeekRangeSelect {...props} /> */}
+							<WeekRangeTabs {...props} tabSelected={tabSelected} handleTabChange={handleTabChange} />
 						</Box>
 					</Box>
-					<QuesAns />
+					<WeekRangeTabPanel value={tabSelected} index={0}>
+						<QuesAns />
+					</WeekRangeTabPanel>
+					<WeekRangeTabPanel value={tabSelected} index={1}>
+						Tab 2
+					</WeekRangeTabPanel>
+					<WeekRangeTabPanel value={tabSelected} index={2}>
+						Tab 3
+					</WeekRangeTabPanel>
+					<WeekRangeTabPanel value={tabSelected} index={3}>
+						Tab 4
+					</WeekRangeTabPanel>
+					<WeekRangeTabPanel value={tabSelected} index={4}>
+						Tab 5
+					</WeekRangeTabPanel>
+					<WeekRangeTabPanel value={tabSelected} index={5}>
+						Tab 6
+					</WeekRangeTabPanel>
+					<WeekRangeTabPanel value={tabSelected} index={6}>
+						Tab 7
+					</WeekRangeTabPanel>
 				</Box>
 				<Box className='col-one-third'>
 					<GlobalSearch
