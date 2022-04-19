@@ -31,7 +31,9 @@ const App = (props) => {
 		<Fragment>
 			<MsalProvider instance={msalInstance}>
 				<ThemeProvider theme={theme}>
-					<AppRoutes {...props} t={t} />
+					{!(window !== window.parent && !window.opener) && <AppRoutes {...props} t={t} />}
+				
+					
 					<div className='screenlock-message'>
 						<Box className='screenlock-img'>
 							<img src={ResponsiveImg} alt='responsive' />

@@ -23,18 +23,8 @@ const ProfileContent = (props) => {
 	// const signInStatus = getLocalStorageItem('signInStatus');
 	const origin = window.location.host.indexOf('localhost') >= 0 ? WithoutHttpDefaultOrigin : window.location.host;
 
-	useEffect(() => {
-		if (accounts && accounts[0] && isAuthenticated) {
-			setLocalStorageItem('isAuthenticated', isAuthenticated);
-			setLocalStorageItem('msalAccounts', JSON.stringify(accounts[0]));
-			// Silently acquires an access token which is then attached to a request for MS Graph data
-			instance
-				.acquireTokenSilent({
-					...loginRequest,
-					account: accounts[0],
-				})
-				.then((response) => {
-					setLocalStorageItem('tokenId', JSON.stringify(response.idToken));
+	const handleApiCalls = (response) => {
+		setLocalStorageItem('tokenId', JSON.stringify(response.idToken));
 					setLocalStorageItem('accessTokenId', JSON.stringify(response.accessToken));
 					// if (!signInStatus) {
 					setLocalStorageItem('signInStatus', 200);
@@ -70,21 +60,33 @@ const ProfileContent = (props) => {
 									resp !== null && resp.data !== null && resp.data.entity !== null ? resp.data.entity.tenant : ''
 								);
 							});
-						// .catch((e) => {
-						// 	console.log(e, 'catch for tentant action');
-						// });
-						// .catch(function (error) {
-						// 	console.log(error, 'error catch for tentant action');
-						// });
 					} catch (err) {
 						console.log(err, 'error in try catch tenant api call');
 					}
+	}
 
-					// }
-					// }
-					// else {
-					// 	alert('else')
-					// }
+	useEffect(() => {
+		if (accounts && accounts[0] && isAuthenticated) {
+			setLocalStorageItem('isAuthenticated', isAuthenticated);
+			setLocalStorageItem('msalAccounts', JSON.stringify(accounts[0]));
+			// Silently acquires an access token which is then attached to a request for MS Graph data
+			instance
+				.acquireTokenSilent({
+					...loginRequest,
+					account: accounts[0],
+				})
+				.then((response) => {
+					handleApiCalls(response);
+				})
+				.catch((e) => {
+					instance
+						.acquireTokenRedirect({
+							...loginRequest,
+							account: accounts[0],
+						})
+						.then((response) => {
+							handleApiCalls(response);
+						});
 				});
 		}
 	}, []);
@@ -171,7 +173,7 @@ export default function Login(props) {
 		let id = queryString[1] ? queryString[1] : '';
 
 		const isAuthenticated = getLocalStorageItem('isAuthenticated');
-		console.log('isAuthenticated=', isAuthenticated);
+		console.log('isAuthenticated=', isAuthenticated, 'signInStatus', props.signInStatus);
 		if (id !== '') {
 			callLoginPostAPI(id).then((response) => {
 				if (response.status === 401) {
