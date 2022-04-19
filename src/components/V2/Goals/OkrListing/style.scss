@@ -941,9 +941,10 @@
 	padding-bottom: 0.3125em;
 }
 .add-kr-textfield {
+	width: 100%;
 	margin-bottom: 0.5em;
 	min-height: 5em;
-	padding: 1.125em 1.5em 0em;
+	padding: 1.125em 1.5em 0em 2.5625em;
 	background: $backgroundColor9;
 	border-radius: 6px;
 	@include transition;
@@ -954,7 +955,7 @@
 	}
 	.kr-field {
 		.add-kr {
-			width: 68%;
+			width: 77.5%;
 			min-height: 2.75em;
 			.MuiInputBase-root {
 				padding: 0px;
