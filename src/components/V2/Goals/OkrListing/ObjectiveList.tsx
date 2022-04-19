@@ -1575,7 +1575,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																value={item.keyDescription}
 																className='add-kr'
 																multiline
-																rows={1}
+																rows={2}
 																placeholder={t('addKeyRes')}
 																InputProps={{ 'aria-label': 'Add Key Result', disableUnderline: true }}
 																onChange={(e: any) => handleNewKeyResultChange(e.target.value, 'keyDescription', item)}
