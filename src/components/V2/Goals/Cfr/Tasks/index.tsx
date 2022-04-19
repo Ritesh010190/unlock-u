@@ -292,7 +292,7 @@ export const Tasks: React.FC<any> = (props) => {
 											checkedIcon={<CheckedIcon />}
 											aria-label='Task Checkbox'
 											checked={task.isCompleted}
-											disabled={!canEditOrModify() || task.isEditMode}
+											disabled={!canEditOrModify() || task.isEditMode || task.disabled}
 											onChange={(e) => handleCompleteTask(e, task)}
 										/>
 										{!task.openEditMode && (
