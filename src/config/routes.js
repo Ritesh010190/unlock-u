@@ -301,13 +301,13 @@ export default function AppRoutes(props) {
 						cycleChangedStatus: false,
 					};
 					store.dispatch(changeCycleId(cycleObj));
-					setLocalStorageItem('otherCycleObjective', JSON.stringify({ cycleId: cycleId, year: year }));
+					//setLocalStorageItem('otherCycleObjective', JSON.stringify({ cycleId: cycleId, year: year }));
 				}
 				setRedirectDetails(redirectUrl, empId);
 			} else if (Boolean(redirectUrl) && !Boolean(userDetail)) {
 				setRedirectDetails(redirectUrl, empId);
 				if (Boolean(cycleId) && Boolean(year)) {
-					setLocalStorageItem('otherCycleObjective', JSON.stringify({ cycleId: cycleId, year: year }));
+					//setLocalStorageItem('otherCycleObjective', JSON.stringify({ cycleId: cycleId, year: year }));
 				}
 			} else if (
 				Boolean(redirectUrl) &&
