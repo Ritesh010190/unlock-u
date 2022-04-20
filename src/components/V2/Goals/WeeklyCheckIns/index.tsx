@@ -1,5 +1,6 @@
 import { Avatar, Box, Link, MenuItem, Select, Typography } from '@material-ui/core';
 import * as React from 'react';
+import { Fragment, useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { BackArrow } from '../../../../config/svg/GlobalSvg';
 import '../../../../styles/weeklyCheckins.scss';
@@ -7,15 +8,24 @@ import GlobalSearch from '../../../Common/GlobalSearch';
 import { MembersList } from './MembersList';
 import { QuesAns } from './QuesAns';
 import { WeekRangeSelect } from './WeekRangeSelect';
+import { getUserName } from '../../../../config/utils';
 
 import { WeekRangeTabPanel, WeekRangeTabs } from './WeekRangeTabsScrollar';
 
 export const WeeklyCheckIns: React.FC<any> = (props) => {
+	const { userDetail } = props;
 	const { t } = useTranslation();
 	const [tabSelected, setTabSelected] = React.useState<Number>(0);
 	const handleTabChange = (event: any, newValue: Number) => {
 		setTabSelected(newValue);
 	};
+
+	const [selectedUser, setSelectedUser] = useState<any>({});
+
+	useEffect(() => {
+		setSelectedUser(userDetail);
+	}, []);
+
 	return (
 		<Box className='weekly-check-ins-wrap'>
 			<Box className='check-ins-head'>
@@ -26,9 +36,17 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 			<Box className='check-ins-content'>
 				<Box className='col-two-third'>
 					<Box className='user-info'>
-						<Avatar className='user-avatar' key={`user-avtar`} src={''}>
+						{/* <Avatar className='user-avatar' key={`user-avtar`} src={''}>
 							SG
-						</Avatar>
+						</Avatar> */}
+						{selectedUser && selectedUser.imagePath && selectedUser.imagePath.trim() !== '' ? (
+							<Avatar className='user-avatar' key={`user-avtar`} src={selectedUser.imagePath} />
+						) : selectedUser && selectedUser.firstName ? (
+							<Avatar className='user-avatar' key={`user-avtar`}>{getUserName(selectedUser)}</Avatar>
+						) : (
+							<Avatar className='user-avatar' key={`user-avtar`}></Avatar>
+						)}
+
 						<Box className='user-info-details'>
 							<Box className='back-to-main'>
 								<Typography variant='body2'>
@@ -38,8 +56,8 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 									{t('watchingCheckins', { name: 'User Name' })}
 								</Typography>
 							</Box>
-							<Typography variant='h4'>Natelie Smith</Typography>
-							<Typography variant='body2'>Direct Sales Manager</Typography>
+							<Typography variant='h4'>{selectedUser.firstName} {selectedUser.lastName}</Typography>
+							<Typography variant='body2'>{selectedUser.designation}</Typography>
 							{/* <WeekRangeSelect {...props} /> */}
 							<WeekRangeTabs {...props} tabSelected={tabSelected} handleTabChange={handleTabChange} />
 						</Box>

@@ -2322,7 +2322,12 @@ export const OkrListing: React.FC<any> = (props) => {
 							/>
 						</OkrTabPanel>
 						<OkrTabPanel value={tabValue} index={3}>
-							<WeeklyCheckIns {...props} />
+							<WeeklyCheckIns 
+								{...props}
+								userDetail={userDetail}
+								year={year}
+								cycleId={currentCycleId}
+							/>
 						</OkrTabPanel>
 						<OkrTabPanel value={tabValue} index={4}>
 							<OrganisationChart {...props} isOrgDashboard={true} />
