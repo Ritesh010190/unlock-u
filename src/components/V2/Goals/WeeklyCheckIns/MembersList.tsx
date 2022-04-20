@@ -2,7 +2,7 @@ import { Avatar, Box, List, ListItem, Tooltip, Typography } from '@material-ui/c
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import NotesImg from '../../../../images/search-placeholder.svg';
+import NotesImg from '../../../../images/no-direct-reportees.svg';
 import { AnimatedIcon } from '../../../Common/AnimatedIcon';
 
 export const MembersList: React.FC<any> = (props) => {
@@ -83,15 +83,15 @@ export const MembersList: React.FC<any> = (props) => {
 			</List>
 
 			<Box className='no-record'>
+				<Typography variant='h2'>No Direct Reportees</Typography>
+				<Typography>However you can search for anyone and view their check-ins</Typography>
 				<AnimatedIcon
 					className='no-record-img'
-					width={'193'}
+					width={'300'}
 					type='image/svg+xml'
 					alt={'No Conversation Available'}
 					imagePath={NotesImg}
 				/>
-				<Typography variant='h2'>No Direct Reportees</Typography>
-				<Typography>However you can search for anyone and view their check-ins</Typography>
 			</Box>
 		</Box>
 	);
