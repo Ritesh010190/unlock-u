@@ -26,6 +26,9 @@ export const Tasks: React.FC<any> = (props) => {
 		postNewTask,
 		showApiMsgs,
 		taskCount,
+		setIsTaskEdited,
+		isTaskEdited,
+		setShowDialog,
 	} = props;
 	const { t } = useTranslation();
 	const [openDeleteDialog, setOpenDeleteDialog] = React.useState<boolean>(false);
@@ -33,6 +36,13 @@ export const Tasks: React.FC<any> = (props) => {
 	const [allTasks, setAllTasks] = React.useState<any>([]);
 	const [taskText, setTaskText] = React.useState<string>('');
 	const currentUser = getCurrentUserDetails();
+
+	React.useEffect(() => {
+		if (isTaskEdited) {
+			setShowDialog(true);
+			setTaskText('');
+		}
+	}, [taskText]);
 
 	React.useEffect(() => {
 		return () => {
@@ -68,6 +78,7 @@ export const Tasks: React.FC<any> = (props) => {
 				};
 			});
 			setAllTasks(addHisotryKey);
+			setIsTaskEdited(false);
 		} else if (!tasks && taskStatus === 'success') {
 			setTaskCount({
 				...taskCount,
@@ -75,6 +86,7 @@ export const Tasks: React.FC<any> = (props) => {
 				taskCompleted: 0,
 			});
 			setAllTasks([]);
+			setIsTaskEdited(false);
 		}
 	}, [tasks]);
 
@@ -147,11 +159,12 @@ export const Tasks: React.FC<any> = (props) => {
 		tasksCopy[index].taskName = value;
 		tasksCopy[index].isEditMode = true;
 		tasksCopy.map((task: any) => {
-			if (!task.isEditMode) { 
+			if (!task.isEditMode) {
 				task.disabled = true;
 			}
 		})
 		setAllTasks(tasksCopy);
+		setIsTaskEdited(true);
 	};
 
 	const handleCancelUpdate = (e: any, index: number) => {
@@ -163,6 +176,7 @@ export const Tasks: React.FC<any> = (props) => {
 			task.disabled = false;
 		})
 		setAllTasks(tasksCopy);
+		setIsTaskEdited(false);
 	};
 
 	const handleAddNewTask = async () => {
@@ -271,7 +285,7 @@ export const Tasks: React.FC<any> = (props) => {
 					<Typography variant='body2'>
 						{taskCount.totalTask === 0 ? (
 							t('zeroTask')
-							) : (t('taskCompletedText', { currentTask: taskCount.taskCompleted, totalTask: taskCount.totalTask }))
+						) : (t('taskCompletedText', { currentTask: taskCount.taskCompleted, totalTask: taskCount.totalTask }))
 						}
 					</Typography>
 				</Box>
@@ -345,7 +359,7 @@ export const Tasks: React.FC<any> = (props) => {
 										</Typography>
 									</Box>
 								</Box>
-								{canEditOrModify() && (
+								{(canEditOrModify() && !task.disabled) && (
 									<OKRButton
 										handleClick={(e) => handleDeleteTask(e, task)}
 										className='delete-btn'
