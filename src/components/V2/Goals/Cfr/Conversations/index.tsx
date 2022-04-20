@@ -25,7 +25,6 @@ import { getLocalStorageItem, removeLocalStorageItem } from '../../../../../serv
 
 export const Conversations: React.FC<any> = (props) => {
 	const { tabSelected, okr, type, kr, conversationCount, setConversationCount, setLoader, setIsCfrUpdated } = props;
-	console.log(okr, kr, type);
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
 	const [showEditor, setShowEditor] = useState(false);

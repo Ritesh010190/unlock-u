@@ -525,7 +525,13 @@ export default function Notification(props) {
 					}
 				}
 			}else if (item.url && item.url.includes('people-view')){
-				setLocalStorageItem('LoginAs', 'user');
+					setLocalStorageItem('LoginAs', 'user');
+				if (item.noteId && item.noteId > 0) {
+					setLocalStorageItem('notesHighlight', JSON.stringify(item));
+				}
+				if (item.conversationId && item.conversationId > 0) {
+					setLocalStorageItem('conversationHighlight', JSON.stringify(item));
+				}
 				const data = 'empId=' + item.employeeId;
 				const goalId = item.objectiveId;
 				const resp = await props.getUserById(data);
