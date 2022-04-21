@@ -3,6 +3,7 @@ import { Box, List, ListItem, TextField, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../../../Common/OKRButton';
 import NotYetCheckedIn from '../../../../images/not-yet-checked-in.svg';
+import CheckInsMissed from '../../../../images/check-ins-missed.svg';
 import { AnimatedIcon } from '../../../Common/AnimatedIcon';
 
 export const QuesAns: React.FC<any> = (props) => {
@@ -71,6 +72,19 @@ export const QuesAns: React.FC<any> = (props) => {
 						/>
 						<Typography variant='h2'>Not yet Checked-In</Typography>
 						<Typography>Remind Afolabi for his thoughts of the week.</Typography>
+					</Box>
+				</Box>
+				<Box className='checkins-no-data'>
+					<Box className='no-record'>
+						<AnimatedIcon
+							className='no-record-img'
+							width={'212'}
+							type='image/svg+xml'
+							alt={'Not Yet Checked In'}
+							imagePath={CheckInsMissed}
+						/>
+						<Typography variant='h2'>It was Missed</Typography>
+						<Typography>Assist Afolabi in keeping up with his weekly check-ins.</Typography>
 					</Box>
 				</Box>
 			</Box>
