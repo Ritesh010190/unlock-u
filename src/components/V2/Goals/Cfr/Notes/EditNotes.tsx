@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { AddText } from '../AddText';
 
 export const EditNotes: React.FC<any> = (props) => {
-	const { description, createNote, setEditedNote, editedNote } = props;
+	const { description, createNote, setEditedNote, editedNote, setIsTaskEdited } = props;
 	const [showEditEditor, setShowEditEditor] = useState(true);
 	const [editedNotesContent, setEditedNotesContent] = React.useState<string>('');
 	const [editedImageList, setEditedImageList] = useState<any[]>([]);
@@ -15,13 +15,24 @@ export const EditNotes: React.FC<any> = (props) => {
 		setShowEditEditor(true);
 		setEditedImageList(editedNote.noteFiles);
 	}, [description]);
+
+	React.useEffect(() => {
+		if (showEditEditor) {
+			setIsTaskEdited(true);
+		} else {
+			setIsTaskEdited(false);
+		}
+	}, [showEditEditor]);
 	return (
 		<>
 			<AddText
 				{...props}
 				tabSelected={3}
 				showEditor={showEditEditor}
-				setShowEditor={setShowEditEditor}
+				setShowEditor={(val: any) => {
+					setIsTaskEdited(val);
+					setShowEditEditor(val);
+				}}
 				showAvatar={false}
 				placeholderText={t('notesPlaceholdarText')}
 				setEditorText={setEditedNotesContent}

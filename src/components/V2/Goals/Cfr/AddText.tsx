@@ -31,6 +31,9 @@ export const AddText: React.FC<any> = (props) => {
 		disableBtn,
 		setDisableBtn,
 		uploadCase,
+		isAdded,
+		isTaskEdited,
+		setShowDialog,
 	} = props;
 	const { t } = useTranslation();
 	const [errorText, setErrorText] = useState<any>('');
@@ -77,7 +80,11 @@ export const AddText: React.FC<any> = (props) => {
 							),
 						}}
 						onClick={(e) => {
-							setShowEditor(true);
+							if (isAdded === true && isTaskEdited === true) {
+								setShowDialog(true);
+							} else {
+								setShowEditor(true);
+							}
 						}}
 						inputProps={{ maxLength: maxLength }}
 					/>
