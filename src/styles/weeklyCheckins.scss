@@ -309,13 +309,21 @@
 /**member list css start here**/
 .reportees-members {
 	margin-top: 2.25em;
-	padding: 0 0.625em;
+
+	> h5 {
+		padding: 0 0.625em;
+	}
 	.reportees-members-list {
 		margin-top: 0.625em;
 		li {
-			padding: 0px;
+			padding: 10px 0.625em;
 			align-items: flex-start;
-			margin-bottom: 1.5625em;
+			margin-bottom: 8px;
+			@include border-radius(6px);
+			cursor: pointer;
+			&:hover {
+				background: $backgroundColor2;
+			}
 			.member-info-wrap {
 				@include flex;
 				align-items: flex-start;
