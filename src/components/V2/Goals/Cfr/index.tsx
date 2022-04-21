@@ -95,7 +95,7 @@ export const Cfr: React.FC<any> = (props) => {
 
 	const handleCloseModal = () => {
 		setShowDialog(false);
-	}
+	};
 
 	return (
 		<>
@@ -126,6 +126,9 @@ export const Cfr: React.FC<any> = (props) => {
 								tabSelected={tabSelected}
 								conversationCount={conversationCount}
 								setConversationCount={setConversationCount}
+								isTaskEdited={isTaskEdited}
+								setIsTaskEdited={setIsTaskEdited}
+								setShowDialog={setShowDialog}
 							/>
 						</CfrTabPanel>
 						<CfrTabPanel value={tabSelected} index={1}>
@@ -152,19 +155,22 @@ export const Cfr: React.FC<any> = (props) => {
 								tabSelected={tabSelected}
 								notesCount={notesCount}
 								setNotesCount={setNotesCount}
+								isTaskEdited={isTaskEdited}
+								setIsTaskEdited={setIsTaskEdited}
+								setShowDialog={setShowDialog}
 							/>
 						</CfrTabPanel>
 					</Box>
 				</Box>
 			</Box>
-			{showDialog &&
+			{showDialog && (
 				<AlertDialog
 					message={t('taskUnsavedChanges')}
 					handleCloseModal={handleCloseModal}
 					modalOpen={showDialog}
 					isCancel={true}
 				/>
-			}
+			)}
 		</>
 	);
 };
