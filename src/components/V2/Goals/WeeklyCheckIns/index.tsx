@@ -26,6 +26,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const [checkInData, setCheckInData] = useState<any>([]);
 	const [directReportees, setDirectReportees] = useState<any>([]);
 	const [directReporteesLoaded, setDirectReporteesLoaded] = useState<boolean>(false);
+	const [viewToShow, setViewToShow] = useState<string>('');
 
 	useEffect(() => {
 		setSelectedUser(userDetail);
@@ -40,8 +41,15 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		if (selectedDate?.startDate) {
-			props.showLoader(true);
-			fetchCheckInData();
+			if (selectedDate.checkInStatus === 1 && checkIfNotLoggedInUser()) {
+				setViewToShow('missed');
+			} else if (selectedDate.checkInStatus === 3 && checkIfNotLoggedInUser()) {
+				setViewToShow('noYetChecked');
+			} else {
+				props.showLoader(true);
+				setViewToShow('');
+				fetchCheckInData();
+			}
 		}
 	}, [selectedDate]);
 
@@ -73,7 +81,8 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	}
 
 	const getCheckInDates = async () => {
-		let response = await props.getCheckInWeeklyDates();
+		let empId = `empId=${selectedUser.employeeId}`
+		let response = await props.getCheckInWeeklyDates(empId);
 		props.showLoader(true);
 		if (response.data.status === Enums.STATUS_SUCCESS) {
 			if (response.data.entityList.length) {
@@ -108,13 +117,18 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		setCheckInData(checkInDataClone);
 	}
 
-	const handleCheckInUpdate = async (checkIn: any, type: string) => {
+	const handleCheckInUpdate = async (checkIn: any, type: string, index:number) => {
 		if (type === 'singleCheckIn') {
+			let checkInDataClone = [...checkInData];
+			checkInDataClone[index].isSaving = true;
+			setCheckInData(checkInDataClone);
+
 			let saveItem = [checkIn];
+			props.showLoader(true);
 			let saveCheckIn = await props.updateCheckInData(saveItem);
 			if (saveCheckIn.data.status === Enums.STATUS_SUCCESS) {
 				handleAPImessages(saveCheckIn.data.messageList, 'success');
-				fetchCheckInData();
+				props.showLoader(false);
 			}
 		} else if (type === 'submitCheckin') {
 			let setCheckInDataCopy = [...checkInData];
@@ -207,6 +221,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 							handleCancelUpdate={handleCancelUpdate}
 							handleCheckInUpdate={handleCheckInUpdate}
 							currentDate={currentDate}
+							viewToShow={viewToShow}
 							canCheckInEdit={canCheckInEdit}
 						/>
 					</WeekRangeTabPanel>

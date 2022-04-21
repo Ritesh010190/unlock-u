@@ -3,58 +3,94 @@ import { Box, List, ListItem, TextField, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../../../Common/OKRButton';
 import NotYetCheckedIn from '../../../../images/not-yet-checked-in.svg';
+import CheckInsMissed from '../../../../images/check-ins-missed.svg';
 import { AnimatedIcon } from '../../../Common/AnimatedIcon';
 import { CancelIcon } from '../../../../config/svg/Action';
 import { TickIcon } from '../../../Admin/svg/CommonSvgIcon';
 
 export const QuesAns: React.FC<any> = (props) => {
-	const { checkInData, handleQuestionChange, handleCheckInUpdate, handleCancelUpdate, canCheckInEdit } = props;
+	const { checkInData, handleQuestionChange, handleCheckInUpdate, handleCancelUpdate, canCheckInEdit, viewToShow } = props;
 	const { t } = useTranslation();
 
 	return (
 		<>
 			<Box className='ques-ans-area'>
 				<Typography variant='h3'>Reasons to be proud of this week?</Typography>
-				<List component='ul' disablePadding className='ques-ans-list'>
-					{checkInData && checkInData.length > 0 && checkInData.map((item: any, index: number) => (
-						<ListItem key={index}>
-							<Typography variant='h3'>{item.checkInPoints}</Typography>
-							<Box className='ans-box'>
-								{canCheckInEdit() ? (
-									<TextField
-										value={item.checkInDetails}
-										multiline
-										rows={2}
-										onChange={(e) => handleQuestionChange(e, item, index)}
-									/>
-								) : (
-									<Typography variant='body2'>
-										{item.checkInDetails ? item.checkInDetails : '--'}
-									</Typography>
-								)
-								}
-								{canCheckInEdit() && item.isEdited && (
-									<Box className='task-edit-actions'>
-										<OKRButton
-											className='task-edit-cancel'
-											icon={<CancelIcon />}
-											handleClick={(e) => {
-												handleCancelUpdate(e, index);
-											}}
-										/>
-										<OKRButton
-											className='task-edit-save'
-											icon={<TickIcon />}
-											handleClick={(e) => {
-												handleCheckInUpdate(item, 'singleCheckIn');
-											}}
-										/>
-									</Box>
-								)}
+				{viewToShow === 'missed' ? (
+					<Box className='checkins-no-data'>
+						<Box className='no-record'>
+							<AnimatedIcon
+								className='no-record-img'
+								width={'212'}
+								type='image/svg+xml'
+								alt={'Not Yet Checked In'}
+								imagePath={CheckInsMissed}
+							/>
+							<Typography variant='h2'>It was Missed</Typography>
+							<Typography>Assist Afolabi in keeping up with his weekly check-ins.</Typography>
+						</Box>
+					</Box>
+				) : viewToShow === 'noYetChecked' ? (
+					<Box className='ques-ans-area'>
+						{/* <Typography variant='h3'>Reasons to be proud of this week?</Typography> */}
+						<Box className='checkins-no-data'>
+							<Box className='no-record'>
+								<AnimatedIcon
+									className='no-record-img'
+									width={'296'}
+									type='image/svg+xml'
+									alt={'Not Yet Checked In'}
+									imagePath={NotYetCheckedIn}
+								/>
+								<Typography variant='h2'>Not yet Checked-In</Typography>
+								<Typography>Remind Afolabi for his thoughts of the week.</Typography>
 							</Box>
-						</ListItem>
-					))}
-				</List>
+						</Box>
+					</Box>
+				) : (
+					<List component='ul' disablePadding className='ques-ans-list'>
+						{checkInData && checkInData.length > 0 && checkInData.map((item: any, index: number) => (
+							<ListItem key={index}>
+								<Typography variant='h3'>{item.checkInPoints}</Typography>
+								<Box className='ans-box'>
+									{canCheckInEdit() ? (
+										<TextField
+											value={item.checkInDetails}
+											multiline
+											rows={2}
+											onChange={(e) => handleQuestionChange(e, item, index)}
+										/>
+									) : (
+										<Typography variant='body2'>
+											{item.checkInDetails ? item.checkInDetails : '--'}
+										</Typography>
+									)
+									}
+									{canCheckInEdit() && item.isEdited && !item.isSaving && (
+										<Box className='task-edit-actions'>
+											<OKRButton
+												className='task-edit-cancel'
+												icon={<CancelIcon />}
+												handleClick={(e) => {
+													handleCancelUpdate(e, index);
+												}}
+											/>
+											<OKRButton
+												className='task-edit-save'
+												icon={<TickIcon />}
+												handleClick={(e) => {
+													handleCheckInUpdate(item, 'singleCheckIn', index);
+												}}
+											/>
+										</Box>
+									)}
+									{item.isSaving && 'Saving Data'}
+								</Box>
+							</ListItem>
+						))}
+					</List>
+				)}
+
 				{canCheckInEdit() && checkInData && checkInData.length > 0 &&
 					<Box className='ques-ans-list-bottom'>
 						<Box className='ques-ans-notes'>
@@ -69,22 +105,6 @@ export const QuesAns: React.FC<any> = (props) => {
 					</Box>
 				}
 			</Box>
-			{/* <Box className='ques-ans-area'>
-				<Typography variant='h3'>Reasons to be proud of this week?</Typography>
-				<Box className='checkins-no-data'>
-					<Box className='no-record'>
-						<AnimatedIcon
-							className='no-record-img'
-							width={'296'}
-							type='image/svg+xml'
-							alt={'Not Yet Checked In'}
-							imagePath={NotYetCheckedIn}
-						/>
-						<Typography variant='h2'>Not yet Checked-In</Typography>
-						<Typography>Remind Afolabi for his thoughts of the week.</Typography>
-					</Box>
-				</Box>
-			</Box> */}
 		</>
 	);
 };
