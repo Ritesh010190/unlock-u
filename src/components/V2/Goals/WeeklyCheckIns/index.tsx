@@ -43,8 +43,10 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		if (selectedDate?.startDate) {
 			if (selectedDate.checkInStatus === 1 && checkIfNotLoggedInUser()) {
 				setViewToShow('missed');
+				props.showLoader(false);
 			} else if (selectedDate.checkInStatus === 3 && checkIfNotLoggedInUser()) {
 				setViewToShow('noYetChecked');
+				props.showLoader(false);
 			} else {
 				props.showLoader(true);
 				setViewToShow('');
@@ -82,8 +84,8 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 
 	const getCheckInDates = async () => {
 		let empId = `empId=${selectedUser.employeeId}`
-		let response = await props.getCheckInWeeklyDates(empId);
 		props.showLoader(true);
+		let response = await props.getCheckInWeeklyDates(empId);
 		if (response.data.status === Enums.STATUS_SUCCESS) {
 			if (response.data.entityList.length) {
 				let reverseDates = response.data.entityList.reverse();

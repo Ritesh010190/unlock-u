@@ -16,8 +16,8 @@ export const MembersList: React.FC<any> = (props) => {
 					<Typography variant='h5'>My Team</Typography>
 					<List component='ul' disablePadding className='reportees-members-list'>
 						{directReportees.map((item: any) => (
-							<ListItem>
-								<Box className='member-info-wrap' onClick={() => handleUserClick(item, true)}>
+							<ListItem onClick={() => handleUserClick(item, true)}>
+								<Box className='member-info-wrap'>
 									<Box className='member-img'>
 										{item.imagePath && item.imagePath.trim() !== '' ? (
 											<Avatar className='user-avatar' key={`user-avtar`} src={item.imagePath} />
