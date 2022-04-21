@@ -2184,6 +2184,7 @@ export const OkrListing: React.FC<any> = (props) => {
 							isTeamTabVisible={isTeamTabVisible}
 							tabValue={tabValue}
 							userDetail={userDetail}
+							{...props}
 						/>
 						{!showAddGoal && (
 							<Box className='goal-okr-filter'>
@@ -2327,6 +2328,7 @@ export const OkrListing: React.FC<any> = (props) => {
 								userDetail={userDetail}
 								year={year}
 								cycleId={currentCycleId}
+								showApiMsgs={showApiMsgs}
 							/>
 						</OkrTabPanel>
 						<OkrTabPanel value={tabValue} index={4}>

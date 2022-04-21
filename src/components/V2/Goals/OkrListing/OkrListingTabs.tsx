@@ -54,7 +54,7 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 				icon={<CheckInsIcon />}
 				label={
 					<>
-						<Badge badgeContent={<InfoIcon />}>{t('checkInsLabel')}</Badge>
+						<Badge badgeContent={props.checkInResult?.isAlert && <InfoIcon />}>{t('checkInsLabel')}</Badge>
 					</>
 				}
 				value={3}

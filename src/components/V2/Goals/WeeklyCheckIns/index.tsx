@@ -1,44 +1,175 @@
-import { Avatar, Box, Link, MenuItem, Select, Typography } from '@material-ui/core';
+import { Avatar, Box, Link, Typography } from '@material-ui/core';
 import * as React from 'react';
-import { Fragment, useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { BackArrow } from '../../../../config/svg/GlobalSvg';
 import '../../../../styles/weeklyCheckins.scss';
 import GlobalSearch from '../../../Common/GlobalSearch';
 import { MembersList } from './MembersList';
 import { QuesAns } from './QuesAns';
-import { WeekRangeSelect } from './WeekRangeSelect';
 import { getUserName } from '../../../../config/utils';
-
+import { Enums } from '../../../../config/enums';
 import { WeekRangeTabPanel, WeekRangeTabs } from './WeekRangeTabsScrollar';
 
 export const WeeklyCheckIns: React.FC<any> = (props) => {
-	const { userDetail } = props;
+	const { userDetail, checkInResult, showApiMsgs } = props;
 	const { t } = useTranslation();
 	const [tabSelected, setTabSelected] = React.useState<Number>(0);
+	const [checkInDates, setCheckInDates] = React.useState<any>([]);
 	const handleTabChange = (event: any, newValue: Number) => {
 		setTabSelected(newValue);
 	};
 
 	const [selectedUser, setSelectedUser] = useState<any>({});
+	const [currentDate, setCurrentDate] = useState<any>({});
+	const [selectedDate, setSelectedDate] = useState<any>({});
+	const [checkInData, setCheckInData] = useState<any>([]);
+	const [directReportees, setDirectReportees] = useState<any>([]);
+	const [directReporteesLoaded, setDirectReporteesLoaded] = useState<boolean>(false);
 
 	useEffect(() => {
 		setSelectedUser(userDetail);
+		fetchDirectReportees();
 	}, []);
+
+	useEffect(() => {
+		if (selectedUser.employeeId) {
+			getCheckInDates();
+		}
+	}, [selectedUser]);
+
+	useEffect(() => {
+		if (selectedDate?.startDate) {
+			props.showLoader(true);
+			fetchCheckInData();
+		}
+	}, [selectedDate]);
+
+	const fetchDirectReportees = async () => {
+		let directEmployeeRes = await props.getUserDirectEmployees(userDetail.employeeId);
+		if (directEmployeeRes.data.status === Enums.STATUS_SUCCESS) {
+			setDirectReporteesLoaded(true);
+			if (directEmployeeRes.data.entityList.length) {
+				setDirectReportees(directEmployeeRes.data.entityList);
+			}
+		}
+	}
+
+	const fetchCheckInData = async () => {
+		let data = `empId=${selectedUser.employeeId}&startDate=${selectedDate.startDate}&endDate=${selectedDate.endDate}`;
+		let checkInDataResponse = await props.getCheckInData(data);
+		if (checkInDataResponse.data.status === Enums.STATUS_SUCCESS) {
+			let data = checkInDataResponse.data.entityList;
+			let updateResponse = data.map((item: any) => {
+				return {
+					...item,
+					historyText: item.checkInDetails,
+					employeeId: selectedUser.employeeId
+				}
+			});
+			setCheckInData(updateResponse);
+			props.showLoader(false);
+		}
+	}
+
+	const getCheckInDates = async () => {
+		let response = await props.getCheckInWeeklyDates();
+		props.showLoader(true);
+		if (response.data.status === Enums.STATUS_SUCCESS) {
+			if (response.data.entityList.length) {
+				let reverseDates = response.data.entityList.reverse();
+				let getLastDate = reverseDates.slice(-1)[0];
+				setCheckInDates(reverseDates);
+				setTabSelected(reverseDates.length - 1);
+				setSelectedDate(getLastDate);
+				setCurrentDate(getLastDate);
+			}
+		}
+	}
+
+	const handleSelectDate = (e: React.ChangeEvent<HTMLInputElement>, checkInDate: any) => {
+		e.preventDefault();
+		setSelectedDate(checkInDate);
+	}
+
+	const handleQuestionChange = (e: any, checkInQuestion: any, index: number) => {
+		const { value, name } = e.target;
+		let checkInDataClone = [...checkInData];
+		checkInDataClone[index].checkInDetails = value;
+		checkInDataClone[index].isEdited = true;
+		setCheckInData(checkInDataClone);
+	}
+
+	const handleCancelUpdate = (e: any, index: number) => {
+		e.preventDefault();
+		let checkInDataClone = [...checkInData];
+		checkInDataClone[index].checkInDetails = checkInDataClone[index].history || '';
+		checkInDataClone[index].isEdited = false;
+		setCheckInData(checkInDataClone);
+	}
+
+	const handleCheckInUpdate = async (checkIn: any, type: string) => {
+		if (type === 'singleCheckIn') {
+			let saveItem = [checkIn];
+			let saveCheckIn = await props.updateCheckInData(saveItem);
+			if (saveCheckIn.data.status === Enums.STATUS_SUCCESS) {
+				handleAPImessages(saveCheckIn.data.messageList, 'success');
+				fetchCheckInData();
+			}
+		} else if (type === 'submitCheckin') {
+			let setCheckInDataCopy = [...checkInData];
+			let submitCheckIn = await props.updateCheckInData(setCheckInDataCopy);
+			if (submitCheckIn.data.status === Enums.STATUS_SUCCESS) {
+				handleAPImessages(submitCheckIn.data.messageList, 'success');
+				fetchCheckInData();
+			}
+		} else {
+			return
+		}
+	}
+
+	const handleAPImessages = (messageList: any, variant: any) => {
+		const responseAPI = messageList;
+		const keys = Object.keys(responseAPI);
+		const messages = keys.map((item) => responseAPI[item]);
+		showApiMsgs(`${messages} `, variant);
+	};
+
+	const checkIfNotLoggedInUser = () => {
+		if (selectedUser.employeeId !== userDetail.employeeId) {
+			return true
+		};
+		return false
+	}
+
+	const onSelectedUser = (user: any, isDirectReportee?: boolean) => {
+		if (isDirectReportee) {
+			setSelectedUser(user);
+		} else {
+			setSelectedUser(user[0]);
+		}
+	}
+
+	const handleGoBack = () => {
+		setSelectedUser(userDetail);
+	}
+
+	const canCheckInEdit = () => {
+		if (currentDate.startDate === selectedDate.startDate && selectedUser.employeeId === userDetail.employeeId) {
+			return true;
+		}
+		return false;
+	}
 
 	return (
 		<Box className='weekly-check-ins-wrap'>
 			<Box className='check-ins-head'>
 				<Typography variant='h3'>{t('weeklyCheckInsHead')}</Typography>
-				<Typography variant='h5'>{t('daysRemaining', { totalDays: 7 })}</Typography>
-				{/* //add class red for 2 Days Remaining" & "Last Day to submit */}
+				<Typography variant='h5' className={props.checkInResult?.isAlert ? 'red' : ''}>{checkInResult.remainingDays}</Typography>
 			</Box>
 			<Box className='check-ins-content'>
 				<Box className='col-two-third'>
 					<Box className='user-info'>
-						{/* <Avatar className='user-avatar' key={`user-avtar`} src={''}>
-							SG
-						</Avatar> */}
 						{selectedUser && selectedUser.imagePath && selectedUser.imagePath.trim() !== '' ? (
 							<Avatar className='user-avatar' key={`user-avtar`} src={selectedUser.imagePath} />
 						) : selectedUser && selectedUser.firstName ? (
@@ -48,54 +179,54 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 						)}
 
 						<Box className='user-info-details'>
-							<Box className='back-to-main'>
-								<Typography variant='body2'>
-									<Link className='back-to-main-link'>
-										<BackArrow /> {t('back')}
-									</Link>
-									{t('watchingCheckins', { name: 'User Name' })}
-								</Typography>
-							</Box>
+							{checkIfNotLoggedInUser() &&
+								<Box className='back-to-main'>
+									<Typography variant='body2'>
+										<Link onClick={handleGoBack} className='back-to-main-link'>
+											<BackArrow /> {t('back')}
+										</Link>
+										{t('watchingCheckins', { name: `${selectedUser.firstName} ${selectedUser.lastName}` })}
+									</Typography>
+								</Box>
+							}
 							<Typography variant='h4'>{selectedUser.firstName} {selectedUser.lastName}</Typography>
 							<Typography variant='body2'>{selectedUser.designation}</Typography>
-							{/* <WeekRangeSelect {...props} /> */}
-							<WeekRangeTabs {...props} tabSelected={tabSelected} handleTabChange={handleTabChange} />
+							<WeekRangeTabs
+								{...props}
+								tabSelected={tabSelected}
+								handleTabChange={handleTabChange}
+								checkInDates={checkInDates}
+								handleSelectDate={handleSelectDate}
+							/>
 						</Box>
 					</Box>
-					<WeekRangeTabPanel value={tabSelected} index={0}>
-						<QuesAns />
-					</WeekRangeTabPanel>
-					<WeekRangeTabPanel value={tabSelected} index={1}>
-						Tab 2
-					</WeekRangeTabPanel>
-					<WeekRangeTabPanel value={tabSelected} index={2}>
-						Tab 3
-					</WeekRangeTabPanel>
-					<WeekRangeTabPanel value={tabSelected} index={3}>
-						Tab 4
-					</WeekRangeTabPanel>
-					<WeekRangeTabPanel value={tabSelected} index={4}>
-						Tab 5
-					</WeekRangeTabPanel>
-					<WeekRangeTabPanel value={tabSelected} index={5}>
-						Tab 6
-					</WeekRangeTabPanel>
-					<WeekRangeTabPanel value={tabSelected} index={6}>
-						Tab 7
-					</WeekRangeTabPanel>
-					<WeekRangeTabPanel value={tabSelected} index={7}>
-						Tab 8
+					<WeekRangeTabPanel>
+						<QuesAns
+							checkInData={checkInData}
+							handleQuestionChange={handleQuestionChange}
+							handleCancelUpdate={handleCancelUpdate}
+							handleCheckInUpdate={handleCheckInUpdate}
+							currentDate={currentDate}
+							canCheckInEdit={canCheckInEdit}
+						/>
 					</WeekRangeTabPanel>
 				</Box>
 				<Box className='col-one-third'>
 					<GlobalSearch
 						{...props}
-						module={'weeklycheckin'}
+						module={'myGoal'}
 						fetchCycleUsers={true}
 						customClass={'check-in-search'}
 						placeHolderText={t('searchPeopleText')}
+						onSelectedUser={onSelectedUser}
 					/>
-					<MembersList {...props} />
+					<MembersList
+						{...props}
+						directReporteesLoaded={directReporteesLoaded}
+						directReportees={directReportees}
+						getUserName={getUserName}
+						handleUserClick={onSelectedUser}
+					/>
 				</Box>
 			</Box>
 		</Box>

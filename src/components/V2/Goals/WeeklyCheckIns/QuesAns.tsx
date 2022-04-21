@@ -4,8 +4,11 @@ import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../../../Common/OKRButton';
 import NotYetCheckedIn from '../../../../images/not-yet-checked-in.svg';
 import { AnimatedIcon } from '../../../Common/AnimatedIcon';
+import { CancelIcon } from '../../../../config/svg/Action';
+import { TickIcon } from '../../../Admin/svg/CommonSvgIcon';
 
 export const QuesAns: React.FC<any> = (props) => {
+	const { checkInData, handleQuestionChange, handleCheckInUpdate, handleCancelUpdate, canCheckInEdit } = props;
 	const { t } = useTranslation();
 
 	return (
@@ -13,52 +16,60 @@ export const QuesAns: React.FC<any> = (props) => {
 			<Box className='ques-ans-area'>
 				<Typography variant='h3'>Reasons to be proud of this week?</Typography>
 				<List component='ul' disablePadding className='ques-ans-list'>
-					<ListItem>
-						<Typography variant='h3'>What are the Projects or Items completed this week?</Typography>
-						<Box className='ans-box'>
-							<TextField
-								value={`I only completed half of the tasks I promised, didn't get a workout, and didn't make much progress on a major project. On this, I'll speak with you. Here is the meeting request.`}
-								multiline
-								rows={2}
-							/>
-						</Box>
-					</ListItem>
-					<ListItem>
-						<Typography variant='h3'>What are some of the Learnings and Problems faced?</Typography>
-						<Box className='ans-box'>
-							<TextField
-								value={`It was a crisis. I was in Customer Care so I got the call. I spent an hour on the phone calming our client down`}
-								multiline
-								rows={2}
-							/>
-						</Box>
-					</ListItem>
-					<ListItem>
-						<Typography variant='h3'>What are the Projects or Items to be completed next week?</Typography>
-						<Box className='ans-box'>
-							<TextField placeholder={`Write Your Plan`} multiline rows={2} />
-						</Box>
-					</ListItem>
-					<ListItem>
-						<Typography variant='h3'>Do you see any red flags to achieve your future projects?</Typography>
-						<Box className='ans-box'>
-							<TextField placeholder={`Write Your Plan`} multiline rows={2} />
-						</Box>
-					</ListItem>
+					{checkInData && checkInData.length > 0 && checkInData.map((item: any, index: number) => (
+						<ListItem key={index}>
+							<Typography variant='h3'>{item.checkInPoints}</Typography>
+							<Box className='ans-box'>
+								{canCheckInEdit() ? (
+									<TextField
+										value={item.checkInDetails}
+										multiline
+										rows={2}
+										onChange={(e) => handleQuestionChange(e, item, index)}
+									/>
+								) : (
+									<Typography variant='body2'>
+										{item.checkInDetails ? item.checkInDetails : '--'}
+									</Typography>
+								)
+								}
+								{canCheckInEdit() && item.isEdited && (
+									<Box className='task-edit-actions'>
+										<OKRButton
+											className='task-edit-cancel'
+											icon={<CancelIcon />}
+											handleClick={(e) => {
+												handleCancelUpdate(e, index);
+											}}
+										/>
+										<OKRButton
+											className='task-edit-save'
+											icon={<TickIcon />}
+											handleClick={(e) => {
+												handleCheckInUpdate(item, 'singleCheckIn');
+											}}
+										/>
+									</Box>
+								)}
+							</Box>
+						</ListItem>
+					))}
 				</List>
-				<Box className='ques-ans-list-bottom'>
-					<Box className='ques-ans-notes'>
-						<Typography>
-							<strong>Note:</strong> Once submitted, you will not be able to modify it. Everyone will be able to see
-							your check-ins.
-						</Typography>
+				{canCheckInEdit() && checkInData && checkInData.length > 0 &&
+					<Box className='ques-ans-list-bottom'>
+						<Box className='ques-ans-notes'>
+							<Typography>
+								<strong>Note:</strong> Once submitted, you will not be able to modify it. Everyone will be able to see
+								your check-ins.
+							</Typography>
+						</Box>
+						<Box className='ques-and-action'>
+							<OKRButton handleClick={(e) => handleCheckInUpdate(e, 'submitCheckin')} className='button-blue-filled' text={t('saveBtn')} />
+						</Box>
 					</Box>
-					<Box className='ques-and-action'>
-						<OKRButton className='button-blue-filled' text={t('saveBtn')} />
-					</Box>
-				</Box>
+				}
 			</Box>
-			<Box className='ques-ans-area'>
+			{/* <Box className='ques-ans-area'>
 				<Typography variant='h3'>Reasons to be proud of this week?</Typography>
 				<Box className='checkins-no-data'>
 					<Box className='no-record'>
@@ -73,7 +84,7 @@ export const QuesAns: React.FC<any> = (props) => {
 						<Typography>Remind Afolabi for his thoughts of the week.</Typography>
 					</Box>
 				</Box>
-			</Box>
+			</Box> */}
 		</>
 	);
 };
