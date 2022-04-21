@@ -462,14 +462,15 @@
 	}
 }
 .tabScroller {
-	width: 100%;
+	width: auto;
 	max-width: 610px;
-	background: #f8f9fb;
-	padding: 0px;
-	@include border-radius(100px);
 	margin-top: 0.625em;
+	@include flex;
 	.MuiTabs-root {
 		min-height: 36px;
+		background: #f8f9fb;
+		padding: 0px;
+		@include border-radius(100px);
 	}
 	.MuiTab-root {
 		padding: 10px 6px;
