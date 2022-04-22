@@ -33,12 +33,12 @@ export const MembersList: React.FC<any> = (props) => {
 										<Tooltip
 											arrow
 											title={
-												(item?.firstName + item?.lastName).length > 18 ? item?.firstName + ' ' + item?.lastName : ''
+												(item?.firstName + item?.lastName).length > 22 ? item?.firstName + ' ' + item?.lastName : ''
 											}
 										>
 											<Typography variant='h4'>{`${item.firstName} ${item.lastName}`} </Typography>
 										</Tooltip>
-										<Tooltip arrow title={item?.designation.length > 27 ? item.designation : ''}>
+										<Tooltip arrow title={item?.designation.length > 30 ? item.designation : ''}>
 											<Typography variant='body2'>{item.designation}</Typography>
 										</Tooltip>
 									</Box>

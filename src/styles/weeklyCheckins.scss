@@ -338,6 +338,15 @@
 						font-weight: $fontWeightMed;
 					}
 				}
+				.member-info {
+					h4,
+					p {
+						max-width: 190px;
+						text-overflow: ellipsis;
+						white-space: nowrap;
+						overflow: hidden;
+					}
+				}
 			}
 			.member-status {
 				@include flex;
