@@ -7,7 +7,7 @@ import CheckInsMissed from '../../../../images/check-ins-missed.svg';
 import { AnimatedIcon } from '../../../Common/AnimatedIcon';
 import { CancelIcon } from '../../../../config/svg/Action';
 import { TickIcon } from '../../../Admin/svg/CommonSvgIcon';
-import { RefreshIcon } from '../../../../config/svg/CommonSvg';
+import { EditIcon, RefreshIcon } from '../../../../config/svg/CommonSvg';
 
 export const QuesAns: React.FC<any> = (props) => {
 	const {
@@ -23,7 +23,11 @@ export const QuesAns: React.FC<any> = (props) => {
 	return (
 		<>
 			<Box className='ques-ans-area'>
-				<Typography variant='h3'>{t('checkinsHeading')}</Typography>
+				<Box className='ques-ans-head'>
+					<Typography variant='h3'>{t('checkinsHeading')}</Typography>
+					<OKRButton icon={<EditIcon />} text={t('editLabel')} className={'btn2'}></OKRButton>
+				</Box>
+
 				{viewToShow === 'missed' ? (
 					<Box className='checkins-no-data'>
 						<Box className='no-record'>

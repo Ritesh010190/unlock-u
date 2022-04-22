@@ -371,6 +371,18 @@
 }
 /* Weekly Checkins Questions Answers */
 .ques-ans-area {
+	.ques-ans-head {
+		@include flex;
+		justify-content: space-between;
+		.btn2 {
+			svg {
+				margin-right: 5px;
+				path {
+					fill: $color1;
+				}
+			}
+		}
+	}
 	.ques-ans-list {
 		padding: 1.25em 0 1em 2.625em;
 		li {
@@ -404,6 +416,9 @@
 						border: 1.4px solid $color2Light1;
 						@include border-radius(6px);
 						background: $backgroundColor1;
+						&.inactive {
+							background: $backgroundColor14;
+						}
 					}
 					&.Mui-focused {
 						textarea {
