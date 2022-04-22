@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import NotesImg from '../../../../images/no-direct-reportees.svg';
 import { AnimatedIcon } from '../../../Common/AnimatedIcon';
+import { Enums } from '../../../../config/enums';
 
 export const MembersList: React.FC<any> = (props) => {
 	const { directReportees, directReporteesLoaded, getUserName, handleUserClick } = props;
@@ -48,13 +49,13 @@ export const MembersList: React.FC<any> = (props) => {
 										<Tooltip arrow title={`${item.checkInStatus}`} classes={{ popper: 'tooltip-layout4' }}>
 											<Typography
 												className={`week-status ${
-													item.checkInStatusId === 1
+													item.checkInStatusId === Enums.CHECKED_IN_MISSED
 														? 'checked-in-missed'
-														: item.checkInStatusId === 3
+														: item.checkInStatusId === Enums.NOT_YET_CHECKED_IN
 														? 'not-yet-checked'
-														: item.checkInStatusId === 2
+														: item.checkInStatusId === Enums.STATUS_CHECKED_ID
 														? 'checked-in'
-														: item.checkInStatusId === 4
+														: item.checkInStatusId === Enums.CHECKED_IN_NO_DATA
 														? 'checked-no-data'
 														: ''
 												}`}

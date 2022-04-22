@@ -8,6 +8,7 @@ import { AnimatedIcon } from '../../../Common/AnimatedIcon';
 import { CancelIcon } from '../../../../config/svg/Action';
 import { TickIcon } from '../../../Admin/svg/CommonSvgIcon';
 import { EditIcon, RefreshIcon } from '../../../../config/svg/CommonSvg';
+import { Enums } from '../../../../config/enums';
 
 export const QuesAns: React.FC<any> = (props) => {
 	const {
@@ -29,7 +30,7 @@ export const QuesAns: React.FC<any> = (props) => {
 			<Box className='ques-ans-area'>
 				<Box className='ques-ans-head'>
 					<Typography variant='h3'>{t('checkinsHeading')}</Typography>
-					{checkInData.length > 0 && canCheckInEdit() &&
+					{currentDate.checkInStatus === Enums.STATUS_CHECKED_ID && checkInData.length > 0 && canCheckInEdit() &&
 						<OKRButton handleClick={(e) => editCheckIn()} icon={<EditIcon />} text={t('editLabel')} className={'btn2'}></OKRButton>
 					}
 				</Box>
@@ -78,8 +79,8 @@ export const QuesAns: React.FC<any> = (props) => {
 												value={item.checkInDetails}
 												multiline
 												rows={2}
-												className={currentDate.checkInStatus === 2  && !isEdit ? 'inactive' : ''}
-												disabled={currentDate.checkInStatus === 2  && !isEdit}
+												className={currentDate.checkInStatus === Enums.STATUS_CHECKED_ID  && !isEdit ? 'inactive' : ''}
+												disabled={currentDate.checkInStatus === Enums.STATUS_CHECKED_ID  && !isEdit}
 												onChange={(e) => handleQuestionChange(e, item, index)}
 											/>
 										) : (
@@ -128,8 +129,8 @@ export const QuesAns: React.FC<any> = (props) => {
 							<OKRButton
 								handleClick={(e) => handleCheckInUpdate(e)}
 								className='button-blue-filled'
-								disabled={currentDate.checkInStatus === 2 && !isEdit}
-								text={currentDate.checkInStatus === 2  && !isEdit ? t('submitted') : t('submit')}
+								disabled={currentDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit}
+								text={currentDate.checkInStatus === Enums.STATUS_CHECKED_ID  && !isEdit ? t('submitted') : t('submit')}
 							/>
 						</Box>
 					</Box>

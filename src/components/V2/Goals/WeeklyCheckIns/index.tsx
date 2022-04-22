@@ -42,10 +42,10 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		if (selectedDate?.startDate) {
-			if (selectedDate.checkInStatus === 1 && checkIfNotLoggedInUser()) {
+			if (selectedDate.checkInStatus === Enums.CHECKED_IN_MISSED && checkIfNotLoggedInUser()) {
 				setViewToShow('missed');
 				props.showLoader(false);
-			} else if (selectedDate.checkInStatus === 3 && checkIfNotLoggedInUser()) {
+			} else if (selectedDate.checkInStatus === Enums.NOT_YET_CHECKED_IN && checkIfNotLoggedInUser()) {
 				setViewToShow('noYetChecked');
 				props.showLoader(false);
 			} else {
@@ -123,13 +123,14 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const handleCheckInUpdate = async (e: any) => {
 		let setCheckInDataCopy = [...checkInData];
 		let findBlankField = setCheckInDataCopy.filter((item: any) => item.checkInDetails === '').length;
-		if (findBlankField > 0) {
+		if (findBlankField === checkInData.length) {
 			showApiMsgs(t('leastFieldError'), 'error');
 		} else {
 			let submitCheckIn = await props.updateCheckInData(setCheckInDataCopy);
 			if (submitCheckIn.data.status === Enums.STATUS_SUCCESS) {
 				handleAPImessages(submitCheckIn.data.messageList, 'success');
-				fetchCheckInData();
+				getCheckInDates();
+				setIsEdit(false);
 			}
 		}
 	}
@@ -172,7 +173,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	}
 
 	const isCheckinSubmitted = () => {
-		if (currentDate.checkInStatus === 2 || !isEdit) {
+		if (currentDate.checkInStatus === Enums.STATUS_CHECKED_ID || !isEdit) {
 			return true
 		}
 		return false
