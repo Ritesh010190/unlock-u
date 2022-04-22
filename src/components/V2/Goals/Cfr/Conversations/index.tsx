@@ -62,12 +62,6 @@ export const Conversations: React.FC<any> = (props) => {
 		getConversation();
 	}, []);
 
-	React.useEffect(() => {
-		if (isTaskEdited) {
-			setShowDialog(true);
-			setConversationContent('');
-		}
-	}, [conversationContent]);
 
 	React.useEffect(() => {
 		if (props.getConversationStatus === 'success') {
@@ -369,6 +363,7 @@ export const Conversations: React.FC<any> = (props) => {
 						uploadCase={'CONVERSATION'}
 						isAdded={true}
 						isTaskEdited={isTaskEdited}
+						setIsTaskEdited={setIsTaskEdited}
 						setShowDialog={setShowDialog}
 					/>
 				}

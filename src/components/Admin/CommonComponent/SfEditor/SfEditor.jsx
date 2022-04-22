@@ -69,6 +69,7 @@ export default class SfEditor extends React.Component {
 				this.dialogObj.show();
 			};
 		}
+		if(this.props.focusOnLoad){this.rteObj.focusIn();}
 		if (this.props.enableTagging) {
 			var tribute = new Tribute({
 				values: (text, cb) => {
