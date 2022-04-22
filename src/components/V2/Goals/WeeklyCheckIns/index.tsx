@@ -26,6 +26,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const [checkInData, setCheckInData] = useState<any>([]);
 	const [directReportees, setDirectReportees] = useState<any>([]);
 	const [directReporteesLoaded, setDirectReporteesLoaded] = useState<boolean>(false);
+	const [isEdit, setIsEdit] = useState<boolean>(false);
 	const [viewToShow, setViewToShow] = useState<string>('');
 
 	useEffect(() => {
@@ -107,7 +108,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		const { value, name } = e.target;
 		let checkInDataClone = [...checkInData];
 		checkInDataClone[index].checkInDetails = value;
-		checkInDataClone[index].isEdited = true;
+		// checkInDataClone[index].isEdited = true;
 		setCheckInData(checkInDataClone);
 	}
 
@@ -115,32 +116,21 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		e.preventDefault();
 		let checkInDataClone = [...checkInData];
 		checkInDataClone[index].checkInDetails = checkInDataClone[index].history || '';
-		checkInDataClone[index].isEdited = false;
+		// checkInDataClone[index].isEdited = false;
 		setCheckInData(checkInDataClone);
 	}
 
-	const handleCheckInUpdate = async (checkIn: any, type: string, index:number) => {
-		if (type === 'singleCheckIn') {
-			let checkInDataClone = [...checkInData];
-			checkInDataClone[index].isSaving = true;
-			setCheckInData(checkInDataClone);
-
-			let saveItem = [checkIn];
-			props.showLoader(true);
-			let saveCheckIn = await props.updateCheckInData(saveItem);
-			if (saveCheckIn.data.status === Enums.STATUS_SUCCESS) {
-				handleAPImessages(saveCheckIn.data.messageList, 'success');
-				props.showLoader(false);
-			}
-		} else if (type === 'submitCheckin') {
-			let setCheckInDataCopy = [...checkInData];
+	const handleCheckInUpdate = async (e: any) => {
+		let setCheckInDataCopy = [...checkInData];
+		let findBlankField = setCheckInDataCopy.filter((item: any) => item.checkInDetails === '').length;
+		if (findBlankField > 0) {
+			showApiMsgs(t('leastFieldError'), 'error');
+		} else {
 			let submitCheckIn = await props.updateCheckInData(setCheckInDataCopy);
 			if (submitCheckIn.data.status === Enums.STATUS_SUCCESS) {
 				handleAPImessages(submitCheckIn.data.messageList, 'success');
 				fetchCheckInData();
 			}
-		} else {
-			return
 		}
 	}
 
@@ -176,6 +166,21 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		}
 		return false;
 	}
+
+	const editCheckIn = () => {
+		setIsEdit(true);
+	}
+
+	const isCheckinSubmitted = () => {
+		if (currentDate.checkInStatus === 2 || !isEdit) {
+			return true
+		}
+		return false
+	}
+
+	useEffect(() => {
+		isCheckinSubmitted();
+	}, [isEdit])
 
 	return (
 		<Box className='weekly-check-ins-wrap'>
@@ -225,6 +230,9 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 							currentDate={currentDate}
 							viewToShow={viewToShow}
 							canCheckInEdit={canCheckInEdit}
+							editCheckIn={editCheckIn}
+							isCheckinSubmitted={isCheckinSubmitted}
+							isEdit={isEdit}
 						/>
 					</WeekRangeTabPanel>
 				</Box>

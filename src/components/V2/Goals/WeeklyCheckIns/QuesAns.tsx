@@ -17,6 +17,10 @@ export const QuesAns: React.FC<any> = (props) => {
 		handleCancelUpdate,
 		canCheckInEdit,
 		viewToShow,
+		editCheckIn,
+		currentDate,
+		isCheckinSubmitted,
+		isEdit,
 	} = props;
 	const { t } = useTranslation();
 
@@ -25,7 +29,9 @@ export const QuesAns: React.FC<any> = (props) => {
 			<Box className='ques-ans-area'>
 				<Box className='ques-ans-head'>
 					<Typography variant='h3'>{t('checkinsHeading')}</Typography>
-					<OKRButton icon={<EditIcon />} text={t('editLabel')} className={'btn2'}></OKRButton>
+					{checkInData.length > 0 && canCheckInEdit() &&
+						<OKRButton handleClick={(e) => editCheckIn()} icon={<EditIcon />} text={t('editLabel')} className={'btn2'}></OKRButton>
+					}
 				</Box>
 
 				{viewToShow === 'missed' ? (
@@ -72,14 +78,16 @@ export const QuesAns: React.FC<any> = (props) => {
 												value={item.checkInDetails}
 												multiline
 												rows={2}
+												className={currentDate.checkInStatus === 2  && !isEdit ? 'inactive' : ''}
+												disabled={currentDate.checkInStatus === 2  && !isEdit}
 												onChange={(e) => handleQuestionChange(e, item, index)}
 											/>
 										) : (
 											<Typography variant='body2'>{item.checkInDetails ? item.checkInDetails : '--'}</Typography>
 										)}
 									</Box>
-									<Box className='action-btn'>
-										{canCheckInEdit() && item.isEdited && !item.isSaving && (
+									{/* <Box className='action-btn'>
+										{canCheckInEdit() && (
 											<Box className='ans-edit-actions'>
 												<OKRButton
 													className='task-edit-cancel'
@@ -105,7 +113,7 @@ export const QuesAns: React.FC<any> = (props) => {
 												</>
 											)}
 										</Typography>
-									</Box>
+									</Box> */}
 								</ListItem>
 							))}
 					</List>
@@ -118,9 +126,10 @@ export const QuesAns: React.FC<any> = (props) => {
 						</Box>
 						<Box className='ques-and-action'>
 							<OKRButton
-								handleClick={(e) => handleCheckInUpdate(e, 'submitCheckin')}
+								handleClick={(e) => handleCheckInUpdate(e)}
 								className='button-blue-filled'
-								text={t('saveBtn')}
+								disabled={currentDate.checkInStatus === 2 && !isEdit}
+								text={currentDate.checkInStatus === 2  && !isEdit ? t('submitted') : t('submit')}
 							/>
 						</Box>
 					</Box>

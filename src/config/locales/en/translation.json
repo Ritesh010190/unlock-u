@@ -1138,5 +1138,8 @@
 	"checkinsHeading":"Reasons to be proud of this week?",
 	"itwasMissedPrimaryText":"It was Missed",
 	"itwasMissedSecondaryText":"Assist Afolabi in keeping up with his weekly check-ins.",
-	"checkinNotes":"<strong>Note:</strong> Once submitted, you will not be able to modify it. Everyone will be able to see your check-ins."
+	"checkinNotes":"<strong>Note:</strong> Once submitted, you will not be able to modify it. Everyone will be able to see your check-ins.",
+	"submitted":"Submitted",
+	"submit":"Submit",
+	"leastFieldError":"Atleast one field should be filled to submit"
 }

@@ -398,6 +398,11 @@
 				.MuiFormControl-root {
 					min-width: 100%;
 				}
+				.inactive {
+					textarea {
+						background: $backgroundColor14 !important;
+					}
+				}
 				.MuiInputBase-root {
 					padding: 0;
 					border: 1.4px solid transparent;
@@ -416,9 +421,6 @@
 						border: 1.4px solid $color2Light1;
 						@include border-radius(6px);
 						background: $backgroundColor1;
-						&.inactive {
-							background: $backgroundColor14;
-						}
 					}
 					&.Mui-focused {
 						textarea {
