@@ -28,10 +28,10 @@ export const MembersList: React.FC<any> = (props) => {
 										)}
 									</Box>
 									<Box className='member-info'>
-										<Tooltip arrow title={''}>
+										<Tooltip arrow title={(item?.firstName + item?.lastName).length > 10 ? item?.firstName + ' ' + item?.lastName : ''}>
 											<Typography variant='h4'>{`${item.firstName} ${item.lastName}`} </Typography>
 										</Tooltip>
-										<Tooltip arrow title={''}>
+										<Tooltip arrow title={item?.designation.length > 10 ? item.designation : ''}>
 											<Typography variant='body2'>{item.designation}</Typography>
 										</Tooltip>
 									</Box>

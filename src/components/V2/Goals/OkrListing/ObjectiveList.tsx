@@ -203,6 +203,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 						} else {
 							showApiMsgs(t('noteNotFound'), 'error');
 							removeLocalStorageItem('notesHighlight');
+							removeLocalStorageItem('isNoteRedirection');
 						}
 					}
 				} else {
