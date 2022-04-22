@@ -10,6 +10,7 @@ import { useSnackbar } from 'notistack';
 import LinearLoader from '../../../Common/Loader';
 import AlertDialog from '../../../Common/Dialog';
 import { useEffect } from 'react';
+import { removeLocalStorageItem } from '../../../../services/StorageService';
 
 export const Cfr: React.FC<any> = (props) => {
 	const { okr, kr, type, selectTab, isCfrUpdated, setIsTaskModified, setShowDialog, showDialog } = props;
@@ -55,6 +56,8 @@ export const Cfr: React.FC<any> = (props) => {
 		props.resetCount();
 		return () => {
 			props.resetTasks();
+			removeLocalStorageItem('conversationHighlight');
+			removeLocalStorageItem('notesHighlight');
 		};
 	}, []);
 
@@ -95,7 +98,7 @@ export const Cfr: React.FC<any> = (props) => {
 
 	const handleCloseModal = () => {
 		setShowDialog(false);
-	}
+	};
 
 	return (
 		<>
@@ -126,6 +129,9 @@ export const Cfr: React.FC<any> = (props) => {
 								tabSelected={tabSelected}
 								conversationCount={conversationCount}
 								setConversationCount={setConversationCount}
+								isTaskEdited={isTaskEdited}
+								setIsTaskEdited={setIsTaskEdited}
+								setShowDialog={setShowDialog}
 							/>
 						</CfrTabPanel>
 						<CfrTabPanel value={tabSelected} index={1}>
@@ -152,19 +158,22 @@ export const Cfr: React.FC<any> = (props) => {
 								tabSelected={tabSelected}
 								notesCount={notesCount}
 								setNotesCount={setNotesCount}
+								isTaskEdited={isTaskEdited}
+								setIsTaskEdited={setIsTaskEdited}
+								setShowDialog={setShowDialog}
 							/>
 						</CfrTabPanel>
 					</Box>
 				</Box>
 			</Box>
-			{showDialog &&
+			{showDialog && (
 				<AlertDialog
 					message={t('taskUnsavedChanges')}
 					handleCloseModal={handleCloseModal}
 					modalOpen={showDialog}
 					isCancel={true}
 				/>
-			}
+			)}
 		</>
 	);
 };
