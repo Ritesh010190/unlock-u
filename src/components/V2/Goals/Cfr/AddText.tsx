@@ -34,6 +34,7 @@ export const AddText: React.FC<any> = (props) => {
 		isAdded,
 		isTaskEdited,
 		setShowDialog,
+		setIsTaskEdited,
 	} = props;
 	const { t } = useTranslation();
 	const [errorText, setErrorText] = useState<any>('');
@@ -117,6 +118,15 @@ export const AddText: React.FC<any> = (props) => {
 								toolbarSettings={toolbarTaggingSettings}
 								placeholder={placeholderText}
 								handleEditorChange={(value: string) => {
+									if (
+										value.trim() === '' ||
+										value.trim() === '<p></p>' ||
+										value.trim() === '<p><br></p>' 
+									) {
+                                        setIsTaskEdited(false)
+									} else{
+										setIsTaskEdited(true)
+									}
 									setEditorText(value);
 									setErrorText('');
 								}}
@@ -149,6 +159,7 @@ export const AddText: React.FC<any> = (props) => {
 								handleCancel();
 								setShowEditor(false);
 								setErrorText('');
+								setIsTaskEdited(false)
 							}}
 						/>
 						<OKRButton
