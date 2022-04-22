@@ -311,7 +311,7 @@
 	margin-top: 2.25em;
 
 	> h5 {
-		padding: 0 0.625em;
+		padding: 0 0.625em !important;
 	}
 	.reportees-members-list {
 		margin-top: 0.625em;
@@ -336,6 +336,15 @@
 						height: 30px;
 						font-size: $textSize2;
 						font-weight: $fontWeightMed;
+					}
+				}
+				.member-info {
+					h4,
+					p {
+						max-width: 190px;
+						text-overflow: ellipsis;
+						white-space: nowrap;
+						overflow: hidden;
 					}
 				}
 			}
@@ -363,7 +372,7 @@
 /* Weekly Checkins Questions Answers */
 .ques-ans-area {
 	.ques-ans-list {
-		padding: 1em 0 1em 2.625em;
+		padding: 1.25em 0 1em 2.625em;
 		li {
 			position: relative;
 			padding: 1.75em 2em 2.25em;
@@ -373,7 +382,7 @@
 			background: #f4f8ff;
 			@include border-radius(6px);
 			.ans-box {
-				margin-top: 0.5em;
+				margin-top: 15px;
 				.MuiFormControl-root {
 					min-width: 100%;
 				}
@@ -402,7 +411,80 @@
 						}
 					}
 				}
+				.MuiTypography-body2 {
+					font-size: $textSize3;
+					line-height: 19px;
+					color: $color3;
+					font-weight: normal;
+				}
 			}
+			.action-btn {
+				@include flex;
+				width: 100%;
+				justify-content: flex-end;
+				margin-top: -2px;
+				padding-right: 5px;
+				.ans-edit-actions {
+					@include flex;
+					button {
+						padding: 0.1em;
+						min-width: auto;
+						border-radius: 0px 0px 4px 4px;
+						svg {
+							width: 12px;
+							height: 12px;
+							path {
+								fill: $color1;
+							}
+						}
+						&.task-edit-save {
+							background: $color1;
+							svg {
+								width: 14px;
+								height: 14px;
+								path {
+									fill: $backgroundColor1;
+								}
+							}
+						}
+						&.task-edit-cancel {
+							margin-right: 2px;
+							color: $color2Light1;
+							svg {
+								path {
+									fill: $color2Light1;
+									stroke: $color2Light1;
+								}
+							}
+							&:hover {
+								background-color: transparent;
+								svg {
+									path {
+										fill: $color3;
+										stroke: $color3;
+									}
+								}
+							}
+						}
+					}
+				}
+				.saving-changes {
+					text-transform: uppercase;
+					font-weight: 700;
+					color: $color3Light2;
+					@include flex;
+					align-items: center;
+					padding-top: 5px;
+					svg {
+						width: 14px;
+						margin-right: 7px;
+						path {
+							fill: $color3;
+						}
+					}
+				}
+			}
+
 			&:before {
 				margin-right: 0.875em;
 				z-index: 1;
@@ -441,10 +523,11 @@
 		@include flex;
 		justify-content: space-between;
 		align-items: center;
+		padding-left: 2.625em;
 		.ques-ans-notes {
 			max-width: 366px;
 			p {
-				font-size: $textSize2;
+				font-size: $textSize3;
 				font-style: italic;
 				font-weight: $fontWeightMed;
 				line-height: $lineHeightH5;
