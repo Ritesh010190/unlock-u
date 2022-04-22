@@ -1130,5 +1130,6 @@
 	"filterEngagementTooltip":"Selecting teams will impact the 'My team members' bar and line only & Team members to compare will be fetched from the selected teams.",
 	"filterTeamsEngagementTooltip":"Selecting teams will impact the 'My teams' bar and line only & Team data to compare will be fetched for the selected teams.",
 	"checkInSaved":"Check-in saved successfully",
-	"checkInSubmittted":"Check-in submitted successfully"
+	"checkInSubmittted":"Check-in submitted successfully",
+	"taskUnsavedChanges":"You have unsaved item, please save or discard changes before moving out"
 }

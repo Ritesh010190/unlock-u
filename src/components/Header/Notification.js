@@ -84,6 +84,7 @@ export default function Notification(props) {
 		const data = `EmployeeId=${userDetail.employeeId}`;
 		props.userUnreadNotification(data);
 		setAllAlertRead(false);
+		redirectToUrl();
 		return () => {
 			setModalOpen(false);
 			resetNotification();
@@ -523,7 +524,27 @@ export default function Notification(props) {
 						history.push(USER_VIEW);
 					}
 				}
-			}
+			}else if (item.url && item.url.includes('people-view')){
+					setLocalStorageItem('LoginAs', 'user');
+				if (item.noteId && item.noteId > 0) {
+					setLocalStorageItem('notesHighlight', JSON.stringify(item));
+				}
+				if (item.conversationId && item.conversationId > 0) {
+					setLocalStorageItem('conversationHighlight', JSON.stringify(item));
+				}
+				const data = 'empId=' + item.employeeId;
+				const goalId = item.objectiveId;
+				const resp = await props.getUserById(data);
+				if (resp && resp.status === 200 && resp.data && resp.data.status === 200) {
+					if (resp.data.entity) {
+						setLocalStorageItem('currentUser', JSON.stringify(resp.data.entity));
+					}
+					setLocalStorageItem('goalType', item.goalType);
+					setLocalStorageItem('highlightGoal', goalId);
+					removeLocalStorageItem('redirectUrl');
+					history.push(USER_VIEW);
+				}
+		}
 		} catch (err) {}
 	};
 
