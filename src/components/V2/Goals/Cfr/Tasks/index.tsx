@@ -44,6 +44,10 @@ export const Tasks: React.FC<any> = (props) => {
 		}
 	}, [taskText]);
 
+	const handleListClick = (e:any) => {
+		setShowDialog(true);
+	}
+
 	React.useEffect(() => {
 		return () => {
 			props.resetTasks();
@@ -92,6 +96,7 @@ export const Tasks: React.FC<any> = (props) => {
 
 	const handleCancelTask = () => {
 		setTaskText('');
+		setIsTaskEdited(false);
 	};
 
 	const handleCompleteTask = async (e: any, task: any) => {
@@ -293,6 +298,9 @@ export const Tasks: React.FC<any> = (props) => {
 			{allTasks && allTasks.length > 0 && (
 				<Box className='tab-panel-inner'>
 					<List className='task-lists'>
+						{taskText &&
+							<Box className='overlayTask' onClick={handleListClick}></Box>
+						}
 						{allTasks.map((task: any, index: number) => (
 							<ListItem key={index} className={task.isCompleted ? 'completed-task' : task.disabled ? 'disabled' : ''}>
 								<Box
