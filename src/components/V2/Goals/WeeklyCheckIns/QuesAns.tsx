@@ -66,7 +66,7 @@ export const QuesAns: React.FC<any> = (props) => {
 										</Typography>
 									)
 									}
-									{canCheckInEdit() && item.isEdited && !item.isSaving && (
+									{/* {canCheckInEdit() && item.isEdited && !item.isSaving && (
 										<Box className='task-edit-actions'>
 											<OKRButton
 												className='task-edit-cancel'
@@ -83,8 +83,8 @@ export const QuesAns: React.FC<any> = (props) => {
 												}}
 											/>
 										</Box>
-									)}
-									{item.isSaving && 'Saving Data'}
+									)} */}
+									{/* {item.isSaving && 'Saving Data'} */}
 								</Box>
 							</ListItem>
 						))}
@@ -94,10 +94,10 @@ export const QuesAns: React.FC<any> = (props) => {
 				{canCheckInEdit() && checkInData && checkInData.length > 0 &&
 					<Box className='ques-ans-list-bottom'>
 						<Box className='ques-ans-notes'>
-							<Typography>
+							{/* <Typography>
 								<strong>Note:</strong> Once submitted, you will not be able to modify it. Everyone will be able to see
 								your check-ins.
-							</Typography>
+							</Typography> */}
 						</Box>
 						<Box className='ques-and-action'>
 							<OKRButton handleClick={(e) => handleCheckInUpdate(e, 'submitCheckin')} className='button-blue-filled' text={t('saveBtn')} />
