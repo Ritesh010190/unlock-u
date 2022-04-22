@@ -55,13 +55,6 @@ export const Notes: React.FC<any> = (props) => {
 	}, []);
 
 	React.useEffect(() => {
-		if (isTaskEdited) {
-			setShowDialog(true);
-			setNotesContent('');
-		}
-	}, [notesContent]);
-
-	React.useEffect(() => {
 		if (props.getNotesStatus === 'success') {
 			setNotesCount(props.notesList.pagingInfo ? props.notesList.pagingInfo.totalRecords : 0);
 			setPageIndex(props.notesList.pagingInfo ? props.notesList.pagingInfo.pageIndex : 1);
@@ -291,6 +284,7 @@ export const Notes: React.FC<any> = (props) => {
 						setDisableBtn={setDisableBtn}
 						isAdded={true}
 						isTaskEdited={isTaskEdited}
+						setIsTaskEdited={setIsTaskEdited}
 						setShowDialog={setShowDialog}
 					/>
 				)}
