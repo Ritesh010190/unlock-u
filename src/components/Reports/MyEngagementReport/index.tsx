@@ -270,6 +270,7 @@ const MyEngagementReport: React.FC<any> = (props: any) => {
 				<Box className='reports-head-right'>
 					<ReportFilter
 						{...props}
+						toolTipText={t('filterEngagementTooltip')}
 						isSencondFilters={false}
 						secondFiltersOption={nature}
 						teams={teams}

@@ -24,8 +24,19 @@ import AlertDialog from '../../../../Common/Dialog';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../../../../services/StorageService';
 
 export const Conversations: React.FC<any> = (props) => {
-	const { tabSelected, okr, type, kr, conversationCount, setConversationCount, setLoader, setIsCfrUpdated } = props;
-	console.log(okr, kr, type);
+	const {
+		tabSelected,
+		okr,
+		type,
+		kr,
+		conversationCount,
+		setConversationCount,
+		setLoader,
+		setIsCfrUpdated,
+		setIsTaskEdited,
+		isTaskEdited,
+		setShowDialog,
+	} = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
 	const [showEditor, setShowEditor] = useState(false);
@@ -50,6 +61,7 @@ export const Conversations: React.FC<any> = (props) => {
 		setListPending(true);
 		getConversation();
 	}, []);
+
 
 	React.useEffect(() => {
 		if (props.getConversationStatus === 'success') {
@@ -87,6 +99,7 @@ export const Conversations: React.FC<any> = (props) => {
 			}
 			listPending && setListPending(false);
 			setLoader(false);
+			setIsTaskEdited(false);
 		} else {
 			// if (props.getConversationStatus === 'failed') {
 			// 	getConversation();
@@ -134,9 +147,13 @@ export const Conversations: React.FC<any> = (props) => {
 	};
 
 	const handleClick = (event: any, data: any) => {
-		setAnchorEl(anchorEl ? null : event.currentTarget);
-		setOpen(true);
-		setClickedData(data);
+		if (isTaskEdited === true) {
+			setShowDialog(true);
+		} else {
+			setAnchorEl(anchorEl ? null : event.currentTarget);
+			setOpen(true);
+			setClickedData(data);
+		}
 	};
 	const handleClose = () => {
 		setAnchorEl(null);
@@ -344,6 +361,10 @@ export const Conversations: React.FC<any> = (props) => {
 						disableBtn={disableBtn}
 						setDisableBtn={setDisableBtn}
 						uploadCase={'CONVERSATION'}
+						isAdded={true}
+						isTaskEdited={isTaskEdited}
+						setIsTaskEdited={setIsTaskEdited}
+						setShowDialog={setShowDialog}
 					/>
 				}
 				<Box className='count-head'>
@@ -396,6 +417,9 @@ export const Conversations: React.FC<any> = (props) => {
 																	description={item.description}
 																	editedConversation={editedConversation}
 																	setEditedConversation={setEditedConversation}
+																	isTaskEdited={isTaskEdited}
+																	setIsTaskEdited={setIsTaskEdited}
+																	setShowDialog={setShowDialog}
 																/>
 															) : (
 																<ReadMore {...props} text={item.description} isHtmlContent={true} />

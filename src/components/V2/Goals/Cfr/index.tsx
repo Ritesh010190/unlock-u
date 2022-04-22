@@ -8,9 +8,12 @@ import { Notes } from './Notes';
 import { Tasks } from './Tasks';
 import { useSnackbar } from 'notistack';
 import LinearLoader from '../../../Common/Loader';
+import AlertDialog from '../../../Common/Dialog';
+import { useEffect } from 'react';
+import { removeLocalStorageItem } from '../../../../services/StorageService';
 
 export const Cfr: React.FC<any> = (props) => {
-	const { okr, kr, type, selectTab, isCfrUpdated } = props;
+	const { okr, kr, type, selectTab, isCfrUpdated, setIsTaskModified, setShowDialog, showDialog } = props;
 	const { t } = useTranslation();
 	const [tabSelected, setTabSelected] = React.useState<Number>();
 	const [loader, setLoader] = React.useState<boolean>(false);
@@ -20,16 +23,24 @@ export const Cfr: React.FC<any> = (props) => {
 	});
 	const [notesCount, setNotesCount] = React.useState<Number>(0);
 	const [conversationCount, setConversationCount] = React.useState<Number>(0);
-	const [deleteSelected, setDeleteSelected] = React.useState<any>({});
+	const [isTaskEdited, setIsTaskEdited] = React.useState<boolean>(false);
 	const { enqueueSnackbar } = useSnackbar();
 
+	useEffect(() => {
+		setIsTaskModified(isTaskEdited);
+	}, [isTaskEdited]);
+
 	const handleTabChange = (event: any, newValue: Number) => {
-		setTabSelected(newValue);
-		if (newValue !== 0) {
-			if (type === 1 && okr?.isUnreadConversation === true) {
-				okr.isUnreadConversation = false;
-			} else if (type === 2 && kr?.isUnreadConversation === true) {
-				kr.isUnreadConversation = false;
+		if (isTaskEdited) {
+			setShowDialog(true);
+		} else {
+			setTabSelected(newValue);
+			if (newValue !== 0) {
+				if (type === 1 && okr?.isUnreadConversation === true) {
+					okr.isUnreadConversation = false;
+				} else if (type === 2 && kr?.isUnreadConversation === true) {
+					kr.isUnreadConversation = false;
+				}
 			}
 		}
 	};
@@ -45,6 +56,8 @@ export const Cfr: React.FC<any> = (props) => {
 		props.resetCount();
 		return () => {
 			props.resetTasks();
+			removeLocalStorageItem('conversationHighlight');
+			removeLocalStorageItem('notesHighlight');
 		};
 	}, []);
 
@@ -83,61 +96,84 @@ export const Cfr: React.FC<any> = (props) => {
 		}
 	}, [tabSelected]);
 
+	const handleCloseModal = () => {
+		setShowDialog(false);
+	};
+
 	return (
-		<Box className='okr-drawer-content '>
-			{loader && <LinearLoader />}
-			<Box className='okr-drawer-content-inner'>
-				<Box className='cfr-head'>
-					<Box className='okr-name'>
-						<Typography variant='h4'>{type === 2 ? t('keyResultName') : t('objectiveName')}</Typography>
-						<Typography>{type === 2 ? kr?.keyDescription : okr?.objectiveName}</Typography>
-					</Box>
-					<CfrTabs
-						taskCount={taskCount}
-						notesCount={notesCount}
-						{...props}
-						handleTabChange={handleTabChange}
-						tabSelected={tabSelected}
-						type={type}
-						okr={okr}
-						kr={kr}
-					/>
-				</Box>
-				<Box className='tabs-panel-content'>
-					<CfrTabPanel value={tabSelected} index={0} className='conversation-tab'>
-						<Conversations
-							{...props}
-							setLoader={setLoader}
-							tabSelected={tabSelected}
-							conversationCount={conversationCount}
-							setConversationCount={setConversationCount}
-						/>
-					</CfrTabPanel>
-					<CfrTabPanel value={tabSelected} index={1}>
-						<Box className='tab-panel-inner'>Feedback</Box>
-					</CfrTabPanel>
-					<CfrTabPanel value={tabSelected} index={2}>
-						<Tasks
-							{...props}
-							tabSelected={tabSelected}
-							setTaskCount={setTaskCount}
+		<>
+			<Box className='okr-drawer-content '>
+				{loader && <LinearLoader />}
+				<Box className='okr-drawer-content-inner'>
+					<Box className='cfr-head'>
+						<Box className='okr-name'>
+							<Typography variant='h4'>{type === 2 ? t('keyResultName') : t('objectiveName')}</Typography>
+							<Typography>{type === 2 ? kr?.keyDescription : okr?.objectiveName}</Typography>
+						</Box>
+						<CfrTabs
 							taskCount={taskCount}
-							setLoader={setLoader}
-							loader={loader}
-							showApiMsgs={showApiMsgs}
-						/>
-					</CfrTabPanel>
-					<CfrTabPanel value={tabSelected} index={3}>
-						<Notes
-							{...props}
-							setLoader={setLoader}
-							tabSelected={tabSelected}
 							notesCount={notesCount}
-							setNotesCount={setNotesCount}
+							{...props}
+							handleTabChange={handleTabChange}
+							tabSelected={tabSelected}
+							type={type}
+							okr={okr}
+							kr={kr}
 						/>
-					</CfrTabPanel>
+					</Box>
+					<Box className='tabs-panel-content'>
+						<CfrTabPanel value={tabSelected} index={0} className='conversation-tab'>
+							<Conversations
+								{...props}
+								setLoader={setLoader}
+								tabSelected={tabSelected}
+								conversationCount={conversationCount}
+								setConversationCount={setConversationCount}
+								isTaskEdited={isTaskEdited}
+								setIsTaskEdited={setIsTaskEdited}
+								setShowDialog={setShowDialog}
+							/>
+						</CfrTabPanel>
+						<CfrTabPanel value={tabSelected} index={1}>
+							<Box className='tab-panel-inner'>Feedback</Box>
+						</CfrTabPanel>
+						<CfrTabPanel value={tabSelected} index={2}>
+							<Tasks
+								{...props}
+								tabSelected={tabSelected}
+								setTaskCount={setTaskCount}
+								taskCount={taskCount}
+								setLoader={setLoader}
+								loader={loader}
+								showApiMsgs={showApiMsgs}
+								isTaskEdited={isTaskEdited}
+								setIsTaskEdited={setIsTaskEdited}
+								setShowDialog={setShowDialog}
+							/>
+						</CfrTabPanel>
+						<CfrTabPanel value={tabSelected} index={3}>
+							<Notes
+								{...props}
+								setLoader={setLoader}
+								tabSelected={tabSelected}
+								notesCount={notesCount}
+								setNotesCount={setNotesCount}
+								isTaskEdited={isTaskEdited}
+								setIsTaskEdited={setIsTaskEdited}
+								setShowDialog={setShowDialog}
+							/>
+						</CfrTabPanel>
+					</Box>
 				</Box>
 			</Box>
-		</Box>
+			{showDialog && (
+				<AlertDialog
+					message={t('taskUnsavedChanges')}
+					handleCloseModal={handleCloseModal}
+					modalOpen={showDialog}
+					isCancel={true}
+				/>
+			)}
+		</>
 	);
 };

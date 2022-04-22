@@ -17,7 +17,19 @@ import AlertDialog from '../../../../Common/Dialog';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../../../../services/StorageService';
 
 export const Notes: React.FC<any> = (props) => {
-	const { tabSelected, okr, type, kr, notesCount, setNotesCount, setLoader, setIsCfrUpdated } = props;
+	const {
+		tabSelected,
+		okr,
+		type,
+		kr,
+		notesCount,
+		setNotesCount,
+		setLoader,
+		setIsCfrUpdated,
+		setIsTaskEdited,
+		isTaskEdited,
+		setShowDialog,
+	} = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
 	const [showEditor, setShowEditor] = useState(false);
@@ -77,6 +89,7 @@ export const Notes: React.FC<any> = (props) => {
 				}
 			}
 			setLoader(false);
+			setIsTaskEdited(false);
 			listPending && setListPending(false);
 		} else {
 			if (props.getNotesStatus === 'pending') {
@@ -109,9 +122,13 @@ export const Notes: React.FC<any> = (props) => {
 	};
 
 	const handleClick = (event: any, data: any) => {
-		setAnchorEl(anchorEl ? null : event.currentTarget);
-		setOpen(true);
-		setClickedData(data);
+		if (isTaskEdited === true) {
+			setShowDialog(true);
+		} else {
+			setAnchorEl(anchorEl ? null : event.currentTarget);
+			setOpen(true);
+			setClickedData(data);
+		}
 	};
 	const handleClose = () => {
 		setAnchorEl(null);
@@ -265,11 +282,15 @@ export const Notes: React.FC<any> = (props) => {
 						showHelpText={true}
 						disableBtn={disableBtn}
 						setDisableBtn={setDisableBtn}
+						isAdded={true}
+						isTaskEdited={isTaskEdited}
+						setIsTaskEdited={setIsTaskEdited}
+						setShowDialog={setShowDialog}
 					/>
 				)}
 				<Box className='count-head'>
 					<Typography variant='body2'>
-						{notesCount} {t('notesLabel')}
+						{notesCount} {t('notesCountLabel')}
 					</Typography>
 				</Box>
 			</Box>
@@ -294,6 +315,9 @@ export const Notes: React.FC<any> = (props) => {
 														description={item.description}
 														editedNote={editedNote}
 														setEditedNote={setEditedNote}
+														isTaskEdited={isTaskEdited}
+														setIsTaskEdited={setIsTaskEdited}
+														setShowDialog={setShowDialog}
 													/>
 												) : (
 													<>

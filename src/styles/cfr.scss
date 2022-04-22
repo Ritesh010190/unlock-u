@@ -39,6 +39,16 @@
 		}
 	}
 }
+
+.overlayTask{
+	z-index: 9;
+	position: absolute;
+	left:0;
+	top:0;
+	height: 100%;
+	width: 100%;
+}
+
 .cfr-tab-inner-head {
 	padding: 0 5em 1.125em;
 	@include box-shadow(0px 2px 5px -2px $color3Light4);
@@ -473,8 +483,11 @@
 					}
 				}
 			}
+			.task-edit-actions {
+				display: none;
+			}
 		}
-		&.disabled{
+		&.disabled {
 			cursor: default;
 			pointer-events: none;
 			opacity: 0.5;
@@ -723,12 +736,12 @@
 		}
 	}
 }
-.liked-user-list{
-	.MuiTooltip-tooltip{
+.liked-user-list {
+	.MuiTooltip-tooltip {
 		min-width: 130px;
 		max-width: 130px;
 		background-color: $color3;
-		ul{
+		ul {
 			li {
 				padding: 0 0 0.25em;
 				font-size: $textSize2;
@@ -739,7 +752,7 @@
 	}
 	.MuiTooltip-arrow {
 		&:before,
-		&:after{
+		&:after {
 			background: $color3;
 		}
 	}
