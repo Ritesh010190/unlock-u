@@ -110,7 +110,7 @@ export default function TenureNavigation(props) {
 								if (getLocalStorageItem('LoginAs') === 'user') {
 									//== redirect to Url
 									//== if set else redirect to HOME
-									redirectToUrl();
+								//	redirectToUrl();
 								}
 								getOrganizationObjective(`organisationId=${userDetail.organisationId}`).then((response) => {
 									if (resp.data.entity) {
@@ -134,8 +134,8 @@ export default function TenureNavigation(props) {
 				const cycleDetails = JSON.parse(getLocalStorageItem('cycleDetail'));
 				setOrganizationCycle(cycleDetails);
 				setStepperDetail(cycleDetails);
-				if (getLocalStorageItem('redirectUrl') && !getLocalStorageItem('reloadComplete')) {
-					redirectToUrl();
+				if (getLocalStorageItem('redirectUrl')) {
+					//redirectToUrl();
 				}
 			}
 		}
