@@ -11,7 +11,7 @@ export const MembersList: React.FC<any> = (props) => {
 
 	return (
 		<Box className='reportees-members'>
-			{directReportees && directReportees.length > 0 && directReporteesLoaded &&
+			{directReportees && directReportees.length > 0 && directReporteesLoaded && (
 				<>
 					<Typography variant='h5'>My Team</Typography>
 					<List component='ul' disablePadding className='reportees-members-list'>
@@ -22,16 +22,23 @@ export const MembersList: React.FC<any> = (props) => {
 										{item.imagePath && item.imagePath.trim() !== '' ? (
 											<Avatar className='user-avatar' key={`user-avtar`} src={item.imagePath} />
 										) : item.firstName ? (
-											<Avatar className='user-avatar' key={`user-avtar`}>{getUserName(item)}</Avatar>
+											<Avatar className='user-avatar' key={`user-avtar`}>
+												{getUserName(item)}
+											</Avatar>
 										) : (
 											<Avatar className='user-avatar' key={`user-avtar`}></Avatar>
 										)}
 									</Box>
 									<Box className='member-info'>
-										<Tooltip arrow title={(item?.firstName + item?.lastName).length > 10 ? item?.firstName + ' ' + item?.lastName : ''}>
+										<Tooltip
+											arrow
+											title={
+												(item?.firstName + item?.lastName).length > 18 ? item?.firstName + ' ' + item?.lastName : ''
+											}
+										>
 											<Typography variant='h4'>{`${item.firstName} ${item.lastName}`} </Typography>
 										</Tooltip>
-										<Tooltip arrow title={item?.designation.length > 10 ? item.designation : ''}>
+										<Tooltip arrow title={item?.designation.length > 27 ? item.designation : ''}>
 											<Typography variant='body2'>{item.designation}</Typography>
 										</Tooltip>
 									</Box>
@@ -39,17 +46,28 @@ export const MembersList: React.FC<any> = (props) => {
 								<Box className='member-status'>
 									{item.checkInStatus.map((item: any) => (
 										<Tooltip arrow title={`${item.checkInStatus}`} classes={{ popper: 'tooltip-layout4' }}>
-											<Typography className={`week-status ${item.checkInStatusId === 1 ? 'checked-in-missed' : item.checkInStatusId === 3 ? 'not-yet-checked' : item.checkInStatusId === 2 ? 'checked-in' : item.checkInStatusId === 4 ? 'checked-no-data' : ''}`}></Typography>
+											<Typography
+												className={`week-status ${
+													item.checkInStatusId === 1
+														? 'checked-in-missed'
+														: item.checkInStatusId === 3
+														? 'not-yet-checked'
+														: item.checkInStatusId === 2
+														? 'checked-in'
+														: item.checkInStatusId === 4
+														? 'checked-no-data'
+														: ''
+												}`}
+											></Typography>
 										</Tooltip>
 									))}
 								</Box>
 							</ListItem>
-						))
-						}
+						))}
 					</List>
 				</>
-			}
-			{directReporteesLoaded && !directReportees.length &&
+			)}
+			{directReporteesLoaded && !directReportees.length && (
 				<Box className='no-record'>
 					<Typography variant='h2'>No Direct Reportees</Typography>
 					<Typography>However you can search for anyone and view their check-ins</Typography>
@@ -61,7 +79,7 @@ export const MembersList: React.FC<any> = (props) => {
 						imagePath={NotesImg}
 					/>
 				</Box>
-			}
+			)}
 		</Box>
 	);
 };

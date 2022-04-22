@@ -1131,5 +1131,12 @@
 	"filterTeamsEngagementTooltip":"Selecting teams will impact the 'My teams' bar and line only & Team data to compare will be fetched for the selected teams.",
 	"checkInSaved":"Check-in saved successfully",
 	"checkInSubmittted":"Check-in submitted successfully",
-	"taskUnsavedChanges":"You have unsaved item, please save or discard changes before moving out"
+	"taskUnsavedChanges":"You have unsaved item, please save or discard changes before moving out",
+	"savingChangesText":"Saving Changes",
+	"notYetCheckedInPrimaryText":"Not yet Checked-In",
+	"notYetCheckedInSecondaryText":"Remind Afolabi for his thoughts of the week.",
+	"checkinsHeading":"Reasons to be proud of this week?",
+	"itwasMissedPrimaryText":"It was Missed",
+	"itwasMissedSecondaryText":"Assist Afolabi in keeping up with his weekly check-ins.",
+	"checkinNotes":"<strong>Note:</strong> Once submitted, you will not be able to modify it. Everyone will be able to see your check-ins."
 }
