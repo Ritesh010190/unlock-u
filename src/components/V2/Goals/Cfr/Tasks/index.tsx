@@ -35,14 +35,28 @@ export const Tasks: React.FC<any> = (props) => {
 	const [deleteSelected, setDeleteSelected] = React.useState<any>({});
 	const [allTasks, setAllTasks] = React.useState<any>([]);
 	const [taskText, setTaskText] = React.useState<string>('');
+	const [addTaskChanged, setAddTaskChanged] = React.useState<boolean>(false);
 	const currentUser = getCurrentUserDetails();
 
 	React.useEffect(() => {
-		if (isTaskEdited) {
+		if (isTaskEdited && !addTaskChanged) {
 			setShowDialog(true);
 			setTaskText('');
 		}
+		if (taskText) {
+            setAddTaskChanged(true);
+        } else {
+            setAddTaskChanged(false);
+        }
 	}, [taskText]);
+
+	React.useEffect(() => {
+        if (addTaskChanged) {
+            setIsTaskEdited(true);
+        } else {
+            setIsTaskEdited(false);            
+        }
+    }, [addTaskChanged])
 
 	const handleListClick = (e:any) => {
 		setShowDialog(true);
