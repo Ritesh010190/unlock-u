@@ -149,7 +149,7 @@ export const Goals: React.FC<any> = (props) => {
 				props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
 				fetchOkr(true);
 			}
-		} else if (!getCycle.cycleId) {
+		} else if (!getCycle?.cycleId || !getCycle) {
 			props.getOnboardingCount();
 			props.getOkrMasterData();
 			props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);

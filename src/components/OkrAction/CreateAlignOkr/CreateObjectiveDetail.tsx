@@ -226,12 +226,12 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 	return (
 		<Collapse in={showAddGoal}>
 			<Box className='create-okr-card' id='create-okr-card'>
-				{/* <OKRButton
+				<OKRButton
 					className='cancel-btn'
 					title={!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? t('saveAndClose') : ''}
 					icon={<CancelIcon />}
 					handleClick={(e) => handleCloseCreateGoal(e, 'cancel')}
-				/> */}
+				/>
 				<Box className='create-obj'>
 					<Box className='create-obj-col'>
 						<Box className='okr-col1'>

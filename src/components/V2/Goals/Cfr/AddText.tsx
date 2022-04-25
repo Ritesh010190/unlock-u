@@ -83,6 +83,8 @@ export const AddText: React.FC<any> = (props) => {
 						onClick={(e) => {
 							if (isAdded === true && isTaskEdited === true) {
 								setShowDialog(true);
+								let customBtn = document.getElementById('cfr-add-field');
+								customBtn?.blur();
 							} else {
 								setShowEditor(true);
 							}
@@ -115,6 +117,7 @@ export const AddText: React.FC<any> = (props) => {
 							<SfEditor
 								{...props}
 								enableTagging={true}
+								focusOnLoad={true}
 								toolbarSettings={toolbarTaggingSettings}
 								placeholder={placeholderText}
 								handleEditorChange={(value: string) => {
