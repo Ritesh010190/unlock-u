@@ -135,15 +135,17 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 														) : (
 															<Typography variant='h4'>{item?.emailId}</Typography>
 														)}
-														{(props.view === 'editTeam' &&
-															checkPermission(getPermissionResult?.employeePermissions, editExistingRole)) ? (
-																<OKRButton
-																	handleClick={(e) => handleDeleteUser(e, index)}
-																	icon={<CrossIcon />}
-																	disabled={roleData?.roleId === USER_ROLE_ID}
-																	className={'btn-cross'}
-																/>
-															) : (<></>)}
+														{props.view === 'editTeam' &&
+														checkPermission(getPermissionResult?.employeePermissions, editExistingRole) ? (
+															<OKRButton
+																handleClick={(e) => handleDeleteUser(e, index)}
+																icon={<CrossIcon />}
+																disabled={roleData?.roleId === USER_ROLE_ID}
+																className={'btn-cross'}
+															/>
+														) : (
+															<></>
+														)}
 													</ListItem>
 													{props.view !== 'editOrganisation' && props.view !== 'editTeam' ? (
 														<>
@@ -183,7 +185,9 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 																)}
 															</ListItem>
 														</>
-													) : <></>}
+													) : (
+														<></>
+													)}
 												</List>
 											</Box>
 										)}

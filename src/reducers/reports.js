@@ -5,6 +5,9 @@ const INITIAL_STATE = {
 	leadingTeam: [],
 	orgReport: null,
 	orgReportError: [],
+	leadingTeamsReport: [],
+	leadingTeamsReportStatus: '',
+	myLeadingTeams: [],
 };
 
 export default function reportsReducer(state = INITIAL_STATE, action) {
@@ -27,7 +30,6 @@ export default function reportsReducer(state = INITIAL_STATE, action) {
 		case actionTypes.FETCH_LEADING_TEAM_PENDING:
 			return {
 				...state,
-				leadingTeam: [],
 			};
 		case actionTypes.FETCH_LEADING_TEAM_SUCCESS:
 			return {
@@ -38,6 +40,26 @@ export default function reportsReducer(state = INITIAL_STATE, action) {
 			return {
 				...state,
 				leadingTeam: action.error,
+			};
+		case actionTypes.RESET_LEADING_TEAM:
+			return {
+				...state,
+				leadingTeam: [],
+			};
+		case actionTypes.FETCH_MY_LEADING_TEAM_PENDING:
+			return {
+				...state,
+				myLeadingTeams: [],
+			};
+		case actionTypes.FETCH_MY_LEADING_TEAM_SUCCESS:
+			return {
+				...state,
+				myLeadingTeams: action.payload.entityList,
+			};
+		case actionTypes.FETCH_MY_LEADING_TEAM_FAILED:
+			return {
+				...state,
+				myLeadingTeams: action.error,
 			};
 		case actionTypes.FETCH_ORG_REPORTS_PENDING:
 			return {
@@ -56,6 +78,22 @@ export default function reportsReducer(state = INITIAL_STATE, action) {
 				...state,
 				orgReportError: action.error,
 				orgReportStatus: 'failed',
+			};
+		case actionTypes.FETCH_LEADING_TEAM_REPORTS_PENDING:
+			return {
+				...state,
+				leadingTeamsReportStatus: 'pending',
+			};
+		case actionTypes.FETCH_LEADING_TEAM_REPORTS_SUCCESS:
+			return {
+				...state,
+				leadingTeamsReport: action.payload.entityList,
+				leadingTeamsReportStatus: 'success',
+			};
+		case actionTypes.FETCH_LEADING_TEAM_REPORTS_FAILED:
+			return {
+				...state,
+				leadingTeamsReportStatus: 'failed',
 			};
 		default:
 			return state;

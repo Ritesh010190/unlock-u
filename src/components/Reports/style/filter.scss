@@ -109,6 +109,20 @@
 					vertical-align: middle;
 				}
 			}
+			.MuiCheckbox-root {
+				width: 36px;
+				svg {
+					width: 19px;
+					height: 19px;
+				}
+			}
+			.MuiCheckbox-root.MuiCheckbox-indeterminate {
+				svg {
+					path {
+						fill: $whiteColor;
+					}
+				}
+			}
 		}
 		.col-content {
 			@include flex;
@@ -124,6 +138,13 @@
 				border-left: 1px solid $otherColor14;
 				left: 50%;
 				top: 52px;
+			}
+			.MuiCheckbox-root {
+				width: 36px;
+				svg {
+					width: 19px;
+					height: 19px;
+				}
 			}
 		}
 		.col {
@@ -209,7 +230,9 @@
 					svg {
 						margin-right: 0.3125em;
 						width: 14px;
+						min-width: 14px;
 						height: 14px;
+						min-height: 14px;
 						path {
 							fill: $secondaryColor1;
 						}
@@ -220,6 +243,22 @@
 		.filter-list-nature {
 			.MuiListItem-root {
 				margin-bottom: 0.3125em;
+			}
+		}
+	}
+
+	&.filter-second-popover {
+		min-width: 380px;
+		max-width: 380px;
+		.filter-popover-inner {
+			.col {
+				width: 100%;
+				padding: 0;
+			}
+			.col-content {
+				&::after {
+					display: none;
+				}
 			}
 		}
 	}

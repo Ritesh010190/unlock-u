@@ -84,6 +84,7 @@ export default function Notification(props) {
 		const data = `EmployeeId=${userDetail.employeeId}`;
 		props.userUnreadNotification(data);
 		setAllAlertRead(false);
+		redirectToUrl();
 		return () => {
 			setModalOpen(false);
 			resetNotification();
@@ -440,7 +441,110 @@ export default function Notification(props) {
 				handleNotificationClose();
 				history.push(HOME);
 				props.updateRoute(HOME);
-			}
+			} else if (item.url && item.url.includes('conversations')) {
+				const itemArray = item.url && item.url.split('/');
+				const conversationId = itemArray[1] ? parseInt(itemArray[1]) : 0;
+				const conversationGoalType = itemArray[2] ? parseInt(itemArray[2]) : 0;
+				const conversationGoalId = itemArray[3] ? parseInt(itemArray[3]) : 0;
+				const employeeId = itemArray[4] ? parseInt(itemArray[4]) : 0;
+				// removeLocalStorageItem('currentUser');
+				if (employeeId === userDetail.employeeId) {
+					//if request one to one Done on other's OKR
+					props.resetOkr();
+					setLocalStorageItem(
+						'conversationHighlight',
+						JSON.stringify({
+							conversationId: conversationId,
+							goalType: conversationGoalType,
+							goalId: conversationGoalId,
+							employeeId: item.notificationsBy,
+						})
+					);
+					handleNotificationClose();
+					history.push(HOME);
+				} else {
+					//if request one to one Done on self OKR
+					const data = `empId=${employeeId}`;
+					const resp = await props.getUserById(data);
+					if (resp && resp.status === 200 && resp.data && resp.data.status === 200) {
+						if (resp.data.entity) {
+							setLocalStorageItem('currentUser', JSON.stringify(resp.data.entity));
+						}
+						props.resetOkr();
+						setLocalStorageItem(
+							'conversationHighlight',
+							JSON.stringify({
+								conversationId: conversationId,
+								goalType: conversationGoalType,
+								goalId: conversationGoalId,
+								employeeId: employeeId,
+							})
+						);
+						history.push(USER_VIEW);
+					}
+				}
+			} else if (item.url && item.url.includes('notes')) {
+				const itemArray = item.url && item.url.split('/');
+				const conversationId = itemArray[1] ? parseInt(itemArray[1]) : 0;
+				const conversationGoalType = itemArray[2] ? parseInt(itemArray[2]) : 0;
+				const conversationGoalId = itemArray[3] ? parseInt(itemArray[3]) : 0;
+
+				// removeLocalStorageItem('currentUser');
+				if (item.notificationsBy === userDetail.employeeId) {
+					//if request one to one Done on other's OKR
+					setLocalStorageItem(
+						'notesHighlight',
+						JSON.stringify({
+							noteId: conversationId,
+							goalType: conversationGoalType,
+							goalId: conversationGoalId,
+							employeeId: item.notificationsBy,
+						})
+					);
+					handleNotificationClose();
+					history.push(HOME);
+				} else {
+					//if request one to one Done on self OKR
+					const data = `empId=${item.notificationsBy}`;
+					const resp = await props.getUserById(data);
+					if (resp && resp.status === 200 && resp.data && resp.data.status === 200) {
+						if (resp.data.entity) {
+							setLocalStorageItem('currentUser', JSON.stringify(resp.data.entity));
+						}
+						// props.resetOkr();
+						setLocalStorageItem(
+							'notesHighlight',
+							JSON.stringify({
+								noteId: conversationId,
+								goalType: conversationGoalType,
+								goalId: conversationGoalId,
+								employeeId: item.notificationsBy,
+							})
+						);
+						history.push(USER_VIEW);
+					}
+				}
+			}else if (item.url && item.url.includes('people-view')){
+					setLocalStorageItem('LoginAs', 'user');
+				if (item.noteId && item.noteId > 0) {
+					setLocalStorageItem('notesHighlight', JSON.stringify(item));
+				}
+				if (item.conversationId && item.conversationId > 0) {
+					setLocalStorageItem('conversationHighlight', JSON.stringify(item));
+				}
+				const data = 'empId=' + item.employeeId;
+				const goalId = item.objectiveId;
+				const resp = await props.getUserById(data);
+				if (resp && resp.status === 200 && resp.data && resp.data.status === 200) {
+					if (resp.data.entity) {
+						setLocalStorageItem('currentUser', JSON.stringify(resp.data.entity));
+					}
+					setLocalStorageItem('goalType', item.goalType);
+					setLocalStorageItem('highlightGoal', goalId);
+					removeLocalStorageItem('redirectUrl');
+					history.push(USER_VIEW);
+				}
+		}
 		} catch (err) {}
 	};
 

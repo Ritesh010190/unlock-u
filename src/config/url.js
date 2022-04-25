@@ -40,8 +40,20 @@ export const AdminRoles = `${BaseUrl}/okrauth`;
 /**Bilk CSV Template url */
 export const BulkCsvTemplateUrl = `${BaseBlobUrl}/common/BulkUploadEmployeeTemplate.csv`;
 
+/**Bulk Emails CSV Template url */
+export const BulkEmailCsvTemplateUrl = `${BaseBlobUrl}/common/BulkEmailUpdate.csv`;
+
 /** team management  */
 export const OkrTeamManagement = `${BaseUrl}/team`;
 
 /** okr reports  */
 export const OkrReports = `${BaseUrl}/report`;
+
+/** Task */
+export const OkrTask = `${BaseUrl}/task`;
+
+/** Notes */
+export const okrNote = `${BaseUrl}/note`;
+
+/** Conversations */
+export const okrConversation = `${BaseUrl}/conversation`;
