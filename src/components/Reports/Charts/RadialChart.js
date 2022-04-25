@@ -15,7 +15,7 @@ import {
 } from '@syncfusion/ej2-react-circulargauge';
 import { SampleBase } from './sample-base';
 import { OrgIcon } from '../svg/CommonSvgIcon';
-import { getUserName } from '../../../config/utils';
+import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../../config/utils';
 
 export default class RadialChart extends SampleBase {
 	constructor(props) {
@@ -36,6 +36,21 @@ export default class RadialChart extends SampleBase {
 									fullName: `${this.props.loginUser.firstName} ${this.props.loginUser.lastName}`,
 								})}
 							</Avatar>
+						) : this.props.checkedTeam.length && this.props.checkedTeam[0].teamId ? (
+							<>
+								{this.props.checkedTeam[0].teamLogo ? (
+									<Avatar className={''} src={this.props.checkedTeam[0].teamLogo}></Avatar>
+								) : (
+									<Avatar
+										style={{
+											backgroundColor: getRandomBackgroundColor(this.props.checkedTeam[0].backGroundColorCode),
+											color: getRandomColor(this.props.checkedTeam[0].colorCode),
+										}}
+									>
+										{getUserName({ fullName: this.props.checkedTeam[0].teamName, firstName: '', lastName: '' })}
+									</Avatar>
+								)}
+							</>
 						) : (
 							<OrgIcon />
 						)}
@@ -53,8 +68,10 @@ export default class RadialChart extends SampleBase {
 							enableAnimation: false,
 							showAtMousePosition: true,
 							//annotationSettings: { template: '<div style="color:#FA989D">CircularGauge</div>', fill: 'black' },
-							// fill: 'red',
-							// template: '<div style="color:#fff; background: rgb(250, 152, 157);">{value}</div>',
+							fill: '#292929',
+							textStyle: { fontFamily: 'Lato' },
+							format: '{value}%',
+							border: { width: 1, color: 'rgba(255, 255, 255, 0.3)' },
 						}}
 					>
 						<Inject services={[Annotations, GaugeTooltip]} />
@@ -106,76 +123,138 @@ export default class RadialChart extends SampleBase {
 										opacity={0.5}
 									></RangeDirective>
 								</RangesDirective>
-								<PointersDirective>
-									<PointerDirective
-										animation={{ enable: true }}
-										value={this.props.overAllProgress.myOrgMemberProgress}
-										radius='120%'
-										color={this.props.color3}
-										pointerWidth={20}
-										type='RangeBar'
-										roundedCornerRadius={15}
-									/>
-									<PointerDirective
-										animation={{ enable: true }}
-										value={this.props.overAllProgress.myTeamMemberProgress}
-										radius='95%'
-										color={
-											this.props.checkedTeam && this.props.checkedTeam.length > 0
-												? this.props.checkedTeam[0].backGroundColorCode
-												: this.props.color2
-										}
-										pointerWidth={20}
-										type='RangeBar'
-										roundedCornerRadius={15}
-									/>
-									<PointerDirective
-										animation={{ enable: true }}
-										value={this.props.overAllProgress.myProgress}
-										radius='70%'
-										color={this.props.color1}
-										pointerWidth={20}
-										type='RangeBar'
-										roundedCornerRadius={15}
-									/>
-								</PointersDirective>
+								{!this.props.isTeamReport ? (
+									<PointersDirective>
+										<PointerDirective
+											animation={{ enable: true }}
+											value={this.props.overAllProgress.myOrgMemberProgress}
+											radius='120%'
+											color={this.props.color3}
+											pointerWidth={20}
+											type='RangeBar'
+											roundedCornerRadius={this.props.overAllProgress.myOrgMemberProgress !== 100 ? 15 : 0}
+										/>
+										<PointerDirective
+											animation={{ enable: true }}
+											value={this.props.overAllProgress.myTeamMemberProgress}
+											radius='95%'
+											color={
+												this.props.checkedTeam && this.props.checkedTeam.length > 0
+													? this.props.checkedTeam[0].backGroundColorCode
+														? this.props.checkedTeam[0].backGroundColorCode
+														: this.props.color2
+													: this.props.color2
+											}
+											pointerWidth={20}
+											type='RangeBar'
+											roundedCornerRadius={this.props.overAllProgress.myTeamMemberProgress !== 100 ? 15 : 0}
+										/>
+										<PointerDirective
+											animation={{ enable: true }}
+											value={this.props.overAllProgress.myProgress}
+											radius='70%'
+											color={this.props.color1}
+											pointerWidth={20}
+											type='RangeBar'
+											roundedCornerRadius={this.props.overAllProgress.myProgress !== 100 ? 15 : 0}
+										/>
+									</PointersDirective>
+								) : (
+									<PointersDirective>
+										<PointerDirective
+											animation={{ enable: true }}
+											value={this.props.overAllProgress.myOrgMemberProgress}
+											radius='120%'
+											color={this.props.color3}
+											pointerWidth={20}
+											type='RangeBar'
+											roundedCornerRadius={this.props.overAllProgress.myOrgMemberProgress !== 100 ? 15 : 0}
+										/>
+										<PointerDirective
+											animation={{ enable: true }}
+											value={this.props.overAllProgress.myTeamMemberProgress}
+											radius='95%'
+											color={this.props.color2}
+											pointerWidth={20}
+											type='RangeBar'
+											roundedCornerRadius={this.props.overAllProgress.myTeamMemberProgress !== 100 ? 15 : 0}
+										/>
+										<PointerDirective
+											animation={{ enable: true }}
+											value={this.props.overAllProgress.myProgress}
+											radius='70%'
+											color={
+												this.props.checkedTeam && this.props.checkedTeam.length > 0
+													? this.props.checkedTeam[0].backGroundColorCode
+														? this.props.checkedTeam[0].backGroundColorCode
+														: this.props.color1
+													: this.props.color1
+											}
+											pointerWidth={20}
+											type='RangeBar'
+											roundedCornerRadius={this.props.overAllProgress.myProgress !== 100 ? 15 : 0}
+										/>
+									</PointersDirective>
+								)}
 							</AxisDirective>
 						</AxesDirective>
 					</CircularGaugeComponent>
 				</Box>
 				<Box className={`radial-legend ${this.props.teamOkrProgress ? 'radial-legend-team' : ''}`}>
 					<List component='ul' disablePadding>
-						<ListItem>
-							<Typography className='legend-color' style={{ background: this.props.color1 }}></Typography>
-							<Typography>{this.props.overAllProgress.myProgress}%</Typography>
-							<Typography variant='body2'>
-								{!this.props.myProgress ? this.props.t('meLabel') : this.props.t('myTeamsLabel')}
-							</Typography>
-						</ListItem>
-						<ListItem>
-							<Typography
-								className='legend-color'
-								style={{
-									background:
-										this.props.checkedTeam && this.props.checkedTeam.length > 0
-											? this.props.checkedTeam[0].backGroundColorCode
-											: this.props.color2,
-								}}
-							></Typography>
-							<Typography>{this.props.overAllProgress.myTeamMemberProgress}%</Typography>
-							<Typography variant='body2'>
-								{!this.props.myTeamMemberProgress
-									? this.props.t('myTeamsMemberLabel')
-									: this.props.t('mostProgressedTeamLabel')}
-							</Typography>
-						</ListItem>
-						<ListItem>
-							<Typography className='legend-color' style={{ background: this.props.color3 }}></Typography>
-							<Typography>{this.props.overAllProgress.myOrgMemberProgress}%</Typography>
-							<Typography variant='body2'>
-								{!this.props.myOrgMemberProgress ? this.props.t('orgMembersLabel') : this.props.t('orgLabel')}
-							</Typography>
-						</ListItem>
+						{!this.props.isTeamReport ? (
+							<>
+								<ListItem>
+									<Typography className='legend-color' style={{ background: this.props.color1 }}></Typography>
+									<Typography>{this.props.overAllProgress.myProgress}%</Typography>
+									<Typography variant='body2'>{this.props.labels[0]}</Typography>
+								</ListItem>
+								<ListItem>
+									<Typography
+										className='legend-color'
+										style={{
+											background:
+												this.props.checkedTeam && this.props.checkedTeam.length > 0
+													? this.props.checkedTeam[0].backGroundColorCode
+													: this.props.color2,
+										}}
+									></Typography>
+									<Typography>{this.props.overAllProgress.myTeamMemberProgress}%</Typography>
+									<Typography variant='body2'>{this.props.labels[1]}</Typography>
+								</ListItem>
+								<ListItem>
+									<Typography className='legend-color' style={{ background: this.props.color3 }}></Typography>
+									<Typography>{this.props.overAllProgress.myOrgMemberProgress}%</Typography>
+									<Typography variant='body2'>{this.props.labels[2]}</Typography>
+								</ListItem>
+							</>
+						) : (
+							<>
+								<ListItem>
+									<Typography
+										className='legend-color'
+										style={{
+											background:
+												this.props.checkedTeam && this.props.checkedTeam.length > 0
+													? this.props.checkedTeam[0].backGroundColorCode
+													: this.props.color1,
+										}}
+									></Typography>
+									<Typography>{this.props.overAllProgress.myProgress}%</Typography>
+									<Typography variant='body2'>{this.props.labels[0]}</Typography>
+								</ListItem>
+								<ListItem>
+									<Typography className='legend-color' style={{ background: this.props.color2 }}></Typography>
+									<Typography>{this.props.overAllProgress.myTeamMemberProgress}%</Typography>
+									<Typography variant='body2'>{this.props.labels[1]}</Typography>
+								</ListItem>
+								<ListItem>
+									<Typography className='legend-color' style={{ background: this.props.color3 }}></Typography>
+									<Typography>{this.props.overAllProgress.myOrgMemberProgress}%</Typography>
+									<Typography variant='body2'>{this.props.labels[2]}</Typography>
+								</ListItem>
+							</>
+						)}
 					</List>
 				</Box>
 			</Box>

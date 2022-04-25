@@ -13,6 +13,9 @@ import {
 	OkrTeamManagement,
 	TeamManagement,
 	OkrReports,
+	OkrTask,
+	okrNote,
+	okrConversation,
 } from './url';
 
 export const NOTIFICATION = `${NOTIFICATION_BASE_URL}/Notifications`;
@@ -37,11 +40,13 @@ export const ADD_USER = `${OkrUserManagement}/users`;
 export const ADD_AD_USER = `${UserManagement}/User/AddAdUser`;
 export const EDIT_USER = `${OkrUserManagement}/users/EditUser`;
 export const UPLOAD_BULK_USER = `${OkrUserManagement}/users/Bulk`;
+export const UPLOAD_BULK_EMAILS = `${OkrUserManagement}/users/bulkEditEmails`;
 export const SEARCH_USER = `${UserManagement}/User/Search`;
 export const GET_USER_BY_ID = `${UserManagement}/User/GetUsersById`;
 export const DELETE_USER = `${OkrUserManagement}/users`;
 export const CHANGE_ROLE = `${OkrAuth}/employeeRole/assignRole`;
 export const CHANGE_REPORTING = `${OkrUserManagement}/users/Reporting`;
+export const GET_USER_DETAILS = `${OkrUserManagement}/users`;
 
 export const GET_ALL_USERS = `${UserManagement}/User/GetAllusers`;
 export const LIST_ROLES = `${UserManagement}/Permission/GetAllRolePermission`;
@@ -60,6 +65,8 @@ export const UPDATE_PROFILE = `${UserManagement}/User/UpdateContactDetail`;
 export const UPDATE_PROFILE_PIC = `${UserManagement}/User/UpdateProfileImage`;
 export const DELETE_PROFILE_PIC = `${UserManagement}/User/DeleteImage`;
 export const UPDATE_PROFILE_PASSWORD = `${UserManagement}/User/ChangePassword`;
+export const VALIDATE_BULK_USER = `${OkrUserManagement}/users/bulkValidate`;
+export const VALIDATE_BULK_EMAILS = `${OkrUserManagement}/users/bulkEditEmailsValidate`;
 
 export const LICENSE_DETAILS = `${OkrUserManagement}/users/licence`;
 export const LIST_ORG = `${TeamManagement}/organization`;
@@ -113,6 +120,7 @@ export const RECENT_CONTRIBUTION_LIST = `${OkrManagement}/Dashboard/RecentContri
 // Dashboard Progress summary
 export const DASHBOARD_PROGRESS = `${OkrManagement}/Dashboard/AllOkrProgressCard`;
 export const TEAMSOKR_PROGRESS = `${OkrManagement}/Dashboard/TeamOkrProgressCard`;
+export const TEAM_VIEW_LIST = `${OkrManagement}/Dashboard/TeamView`;
 
 /** ---------- alignment --------------- */
 export const ALIGNMENT_LIST = `${AlignmentMap}/Alignment/OkrView`;
@@ -135,6 +143,7 @@ export const LEAST_RISK_KR_REPORT = `${OkrManagement}/Report/MostLeastOkrKeyResu
 export const GET_TEAMS_PERFORMANCE = `${OkrManagement}/Report/TeamPerformance`;
 export const GET_TEAMS_PROGRESS = `${OkrManagement}/Report/TeamPerformance`;
 export const GET_LEADING_TEAMS = `${TeamManagement}/teams/LeadingTeam`;
+export const GET_MY_LEADING_TEAMS = `${OkrReports}/MyOkrProgressReport/LeadingTeam`;
 
 /** Global Search */
 export const GLOBAL_SEARCH = `${UserManagement}/User/Search`;
@@ -218,3 +227,24 @@ export const GET_USER_TEAMS = `${TeamManagement}/teams/teamdetails`;
 
 export const ORG_REPORTS = `${OkrReports}/OrganizationReport`;
 export const MY_PROGRESS_REPORTS = `${OkrReports}/MyOkrProgressReport`;
+export const OVERALL_PERFORMANCE = `${OkrReports}/EngagementReport/MyEngagementReport`;
+export const MY_TEAM_PROGRESS_REPORTS = `${OkrReports}/TeamOkrProgressReport`;
+export const OVERALL_TEAM_PERFORMANCE = `${OkrReports}/EngagementReport/TeamEngagementReport`;
+export const LEADING_TEAM = `${OkrReports}/MyOkrProgressReport/LeadingTeam`;
+
+//CFR
+export const OBJECTIVE_TASK = `${OkrTask}/task`;
+export const DELETE_TASK = `${OkrTask}/task`;
+export const UPDATE_TASK = `${OkrTask}/task`;
+export const TASK_COMPLETED = `${OkrTask}/task/taskCompleted`;
+
+export const GET_NOTES = `${okrNote}/notes`;
+export const UPLOAD_NOTES_FILES = `${okrNote}/notes/UploadNotes`;
+export const POST_PROGRESS_CONVERSATION = `${okrConversation}/conversation`;
+export const GET_NOTEBY_ID = `${okrNote}/notes/IsEmployeeTag`;
+export const GET_CONVERSATION_BY_ID = `${okrConversation}/conversation/IsEmployeeTag`;
+
+//Conversation
+export const GET_CONVERSATION = `${okrConversation}/conversation`;
+export const UPLOAD_CONVERSATION_FILES = `${okrConversation}/conversation/UploadConversation`;
+export const LIKE_CONVERSATION = `${okrConversation}/conversation/like`;

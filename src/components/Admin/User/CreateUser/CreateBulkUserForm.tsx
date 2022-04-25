@@ -11,7 +11,15 @@ import exportFromJSON from 'export-from-json';
 import { BulkCsvTemplateUrl } from '../../../../config/url';
 
 export const CreateBulkUserForm: React.FC<any> = (props) => {
-	const { errorLogMessage, setErrorLogMessage, uploadFileData, setUploadFileData, formError } = props;
+	const {
+		errorLogMessage,
+		setErrorLogMessage,
+		uploadFileData,
+		setUploadFileData,
+		formError,
+		setValidationInProgress,
+		setLoader,
+	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
 	const inputFileRef = useRef<HTMLInputElement>(null);
@@ -23,19 +31,61 @@ export const CreateBulkUserForm: React.FC<any> = (props) => {
 		}
 	};
 
+	const showApiMsgs = (msg: string, variant: any) => {
+		enqueueSnackbar(msg, {
+			variant: variant,
+			autoHideDuration: 5000,
+		});
+	};
+
+	const validateBulkUsers = async (file: any) => {
+		if (file.fileName) {
+			const formData = new FormData();
+			formData.append('formFile', file.filePath);
+			const response = await props.validateBulkFileUpload(formData);
+			setLoader(true);
+			if (response.data && response.data.status === 200) {
+				setValidationInProgress(false);
+				setLoader(false);
+				setUploadFileData({ ...uploadFileData, filePath: file.filePath, fileName: file.fileName, fileUploaded: true });
+				showApiMsgs(t('bulkUploadSuccess'), 'success');
+				return response.data;
+			} else if (response.data.status === 400) {
+				if (response.data.entity && response.data.entity.bulkErrors.length > 0) {
+					const errorDetail = response.data.entity.bulkErrors;
+					setErrorLogMessage(errorDetail);
+				}
+				const responseAPI = response.data.messageList;
+				const keys = Object.keys(responseAPI);
+				const messages = keys.map((item) => responseAPI[item]);
+				showApiMsgs(`${messages} `, 'error');
+				setValidationInProgress(false);
+				setLoader(false);
+			}
+		}
+	};
+
 	const handleFileChange = async (e: any) => {
 		const file = e.target.files[0];
 		e.target.value = '';
 		const fSize = file.size;
 		const size = Math.round(fSize / 1024);
 		const fileType = file.type;
-		const format = ['application/vnd.ms-excel', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'];
+		const format = [
+			'application/vnd.ms-excel',
+			'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+			'text/csv',
+		];
 		if (size >= 1024) {
 			enqueueSnackbar(t('fileSize1MB'), { variant: 'error', autoHideDuration: 5000 });
 		} else if (!format.includes(fileType.toLowerCase())) {
 			enqueueSnackbar(t('fileType4BulkUpload'), { variant: 'error', autoHideDuration: 5000 });
 		} else {
-			setUploadFileData({ ...uploadFileData, filePath: file, fileName: file.name, fileUploaded: true });
+			// setUploadFileData({ ...uploadFileData, filePath: file, fileName: file.name, fileUploaded: true });
+			setValidationInProgress(true);
+			setLoader(true);
+			let fileObj = { filePath: file, fileName: file.name, fileUploaded: true };
+			validateBulkUsers(fileObj);
 		}
 		setTimeout(() => {
 			const selectedEl = document.getElementById('uploaded-file-details');

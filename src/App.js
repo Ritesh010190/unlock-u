@@ -1,7 +1,7 @@
 import React, { useEffect, Fragment } from 'react';
 import { Typography, Box } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import { ThemeProvider, createMuiTheme } from '@material-ui/core/styles';
+import { ThemeProvider, createTheme } from '@material-ui/core/styles';
 import AppRoutes from './config/routes';
 import ResponsiveImg from '../src/images/responsive-img.svg';
 import './styles/syncfusion.css';
@@ -21,7 +21,7 @@ const App = (props) => {
 	useEffect(() => {
 		GApageView(window.location.pathname + window.location.search);
 	}, []);
-	const theme = createMuiTheme({
+	const theme = createTheme({
 		typography: {
 			fontFamily: ['DM Sans', 'sans-serif'].join(','),
 		},
@@ -31,7 +31,9 @@ const App = (props) => {
 		<Fragment>
 			<MsalProvider instance={msalInstance}>
 				<ThemeProvider theme={theme}>
-					<AppRoutes {...props} t={t} />
+					{!(window !== window.parent && !window.opener) && <AppRoutes {...props} t={t} />}
+				
+					
 					<div className='screenlock-message'>
 						<Box className='screenlock-img'>
 							<img src={ResponsiveImg} alt='responsive' />

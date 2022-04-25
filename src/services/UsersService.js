@@ -19,6 +19,10 @@ import {
 	UPDATE_PROFILE_PASSWORD,
 	DELETE_PROFILE_PIC,
 	LICENSE_DETAILS,
+	VALIDATE_BULK_USER,
+	VALIDATE_BULK_EMAILS,
+	UPLOAD_BULK_EMAILS,
+	GET_USER_DETAILS,
 } from '../config/api-url';
 
 export const getUsersListAPI = (data) => postRequest(`${LIST_USER}`, data);
@@ -33,6 +37,7 @@ export const changeUsersReportingToAPI = (data) => putRequest(`${CHANGE_REPORTIN
 export const changeUsersOrganizationAPI = (data) => putRequest(`${CHANGE_ORGANIZATION}`, data);
 export const downloadUserSampleAPI = (data) => getRequest(`${DOWNLOAD_USER_SAMPLE}`, data);
 export const uploadUserAPI = (data) => postRequest(`${UPLOAD_BULK_USER}`, data);
+export const uploadEmailsAPI = (data) => postRequest(`${UPLOAD_BULK_EMAILS}`, data);
 export const getDesignationAPI = (data) => getRequest(`${GET_DESIGNATION}?${data}`, data);
 export const getLicenseAPI = (data) => getRequest(`${LICENSE_DETAILS}`, data);
 
@@ -42,3 +47,6 @@ export const updateProfilePicAPI = (data) => putRequest(`${UPDATE_PROFILE_PIC}`,
 export const updateProfilePasswordAPI = (data) => putRequest(`${UPDATE_PROFILE_PASSWORD}`, data);
 export const deleteProfilePicAPI = (data) => deleteRequest(`${DELETE_PROFILE_PIC}`, data);
 export const userLogin = (data, queryString) => postRequest(`${LIST_USER}?${queryString}`, data);
+export const validateBulkFileUploadAPI = (data) => postRequest(`${VALIDATE_BULK_USER}`, data);
+export const validateBulkEmailsUploadAPI = (data) => postRequest(`${VALIDATE_BULK_EMAILS}`, data);
+export const getUserDetailsApi = (data) => getRequest(`${GET_USER_DETAILS}?${data}`, data);
