@@ -221,12 +221,12 @@ export default function AppRoutes(props) {
 			const goalType = urlItem[2] ? parseInt(urlItem[2]) : 0;
 			const goalId = urlItem[3] ? parseInt(urlItem[3]) : 0;
 			const employeeId = urlItem[4] ? parseInt(urlItem[4]) : 0;
-			if (conversationId > 0 && employeeId > 0) {
+			if (parseInt(userDetail.employeeId) === parseInt(employeeId)) {
 				removeLocalStorageItem('currentUser');
 				setLocalStorageItem(
 					'redirectUrl',
 					JSON.stringify({
-						url: USER_VIEW,
+						url: HOME,
 						conversationId: conversationId,
 						goalType: goalType,
 						goalId: goalId,

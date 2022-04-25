@@ -35,14 +35,32 @@ export const Tasks: React.FC<any> = (props) => {
 	const [deleteSelected, setDeleteSelected] = React.useState<any>({});
 	const [allTasks, setAllTasks] = React.useState<any>([]);
 	const [taskText, setTaskText] = React.useState<string>('');
+	const [addTaskChanged, setAddTaskChanged] = React.useState<boolean>(false);
 	const currentUser = getCurrentUserDetails();
 
 	React.useEffect(() => {
-		if (isTaskEdited) {
+		if (isTaskEdited && !addTaskChanged) {
 			setShowDialog(true);
 			setTaskText('');
 		}
+		if (taskText) {
+            setAddTaskChanged(true);
+        } else {
+            setAddTaskChanged(false);
+        }
 	}, [taskText]);
+
+	React.useEffect(() => {
+        if (addTaskChanged) {
+            setIsTaskEdited(true);
+        } else {
+            setIsTaskEdited(false);            
+        }
+    }, [addTaskChanged])
+
+	const handleListClick = (e:any) => {
+		setShowDialog(true);
+	}
 
 	React.useEffect(() => {
 		return () => {
@@ -92,6 +110,7 @@ export const Tasks: React.FC<any> = (props) => {
 
 	const handleCancelTask = () => {
 		setTaskText('');
+		setIsTaskEdited(false);
 	};
 
 	const handleCompleteTask = async (e: any, task: any) => {
@@ -293,6 +312,9 @@ export const Tasks: React.FC<any> = (props) => {
 			{allTasks && allTasks.length > 0 && (
 				<Box className='tab-panel-inner'>
 					<List className='task-lists'>
+						{taskText &&
+							<Box className='overlayTask' onClick={handleListClick}></Box>
+						}
 						{allTasks.map((task: any, index: number) => (
 							<ListItem key={index} className={task.isCompleted ? 'completed-task' : task.disabled ? 'disabled' : ''}>
 								<Box

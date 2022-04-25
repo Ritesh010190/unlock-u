@@ -10,6 +10,7 @@ import { useSnackbar } from 'notistack';
 import LinearLoader from '../../../Common/Loader';
 import AlertDialog from '../../../Common/Dialog';
 import { useEffect } from 'react';
+import { removeLocalStorageItem } from '../../../../services/StorageService';
 
 export const Cfr: React.FC<any> = (props) => {
 	const { okr, kr, type, selectTab, isCfrUpdated, setIsTaskModified, setShowDialog, showDialog } = props;
@@ -55,6 +56,8 @@ export const Cfr: React.FC<any> = (props) => {
 		props.resetCount();
 		return () => {
 			props.resetTasks();
+			removeLocalStorageItem('conversationHighlight');
+			removeLocalStorageItem('notesHighlight');
 		};
 	}, []);
 

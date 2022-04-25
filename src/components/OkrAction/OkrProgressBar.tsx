@@ -149,7 +149,6 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 			setAnchorEl(null);
 			setOpenProgressDetail(false);
 			setNotesContent('');
-			// setShowNotes(false);
 		}
 		// setShowNotes(false);
 	};

@@ -34,6 +34,7 @@ export const AddText: React.FC<any> = (props) => {
 		isAdded,
 		isTaskEdited,
 		setShowDialog,
+		setIsTaskEdited,
 	} = props;
 	const { t } = useTranslation();
 	const [errorText, setErrorText] = useState<any>('');
@@ -82,6 +83,8 @@ export const AddText: React.FC<any> = (props) => {
 						onClick={(e) => {
 							if (isAdded === true && isTaskEdited === true) {
 								setShowDialog(true);
+								let customBtn = document.getElementById('cfr-add-field');
+								customBtn?.blur();
 							} else {
 								setShowEditor(true);
 							}
@@ -114,9 +117,19 @@ export const AddText: React.FC<any> = (props) => {
 							<SfEditor
 								{...props}
 								enableTagging={true}
+								focusOnLoad={true}
 								toolbarSettings={toolbarTaggingSettings}
 								placeholder={placeholderText}
 								handleEditorChange={(value: string) => {
+									if (
+										value.trim() === '' ||
+										value.trim() === '<p></p>' ||
+										value.trim() === '<p><br></p>' 
+									) {
+                                        setIsTaskEdited(false)
+									} else{
+										setIsTaskEdited(true)
+									}
 									setEditorText(value);
 									setErrorText('');
 								}}
@@ -149,6 +162,7 @@ export const AddText: React.FC<any> = (props) => {
 								handleCancel();
 								setShowEditor(false);
 								setErrorText('');
+								setIsTaskEdited(false)
 							}}
 						/>
 						<OKRButton
