@@ -78,7 +78,7 @@ export const QuesAns: React.FC<any> = (props) => {
 											<TextField
 												value={item.checkInDetails}
 												multiline
-												rows={2}
+												minRows={2}
 												className={currentDate.checkInStatus === Enums.STATUS_CHECKED_ID  && !isEdit ? 'inactive' : ''}
 												disabled={currentDate.checkInStatus === Enums.STATUS_CHECKED_ID  && !isEdit}
 												onChange={(e) => handleQuestionChange(e, item, index)}

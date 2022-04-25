@@ -14,10 +14,10 @@ export const MembersList: React.FC<any> = (props) => {
 		<Box className='reportees-members'>
 			{directReportees && directReportees.length > 0 && directReporteesLoaded && (
 				<>
-					<Typography variant='h5'>My Team</Typography>
+					<Typography variant='h5'>{t('myTeamLabel')}</Typography>
 					<List component='ul' disablePadding className='reportees-members-list'>
 						{directReportees.map((item: any) => (
-							<ListItem onClick={() => handleUserClick(item, true)}>
+							<ListItem key={item.employeeId} onClick={() => handleUserClick(item, true)}>
 								<Box className='member-info-wrap'>
 									<Box className='member-img'>
 										{item.imagePath && item.imagePath.trim() !== '' ? (
@@ -45,8 +45,8 @@ export const MembersList: React.FC<any> = (props) => {
 									</Box>
 								</Box>
 								<Box className='member-status'>
-									{item.checkInStatus.map((item: any) => (
-										<Tooltip arrow title={`${item.checkInStatus}`} classes={{ popper: 'tooltip-layout4' }}>
+									{item.checkInStatus.map((item: any, index:number) => (
+										<Tooltip key={index} arrow title={`${item.checkInStatus}`} classes={{ popper: 'tooltip-layout4' }}>
 											<Typography
 												className={`week-status ${
 													item.checkInStatusId === Enums.CHECKED_IN_MISSED

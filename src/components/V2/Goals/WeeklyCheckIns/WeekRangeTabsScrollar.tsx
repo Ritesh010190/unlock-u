@@ -1,12 +1,7 @@
 import React from 'react';
-import ReactDOM from 'react-dom';
-
 import PropTypes from 'prop-types';
-import { makeStyles } from '@material-ui/core/styles';
-import AppBar from '@material-ui/core/AppBar';
 import Tabs from '@material-ui/core/Tabs';
 import Tab from '@material-ui/core/Tab';
-import Typography from '@material-ui/core/Typography';
 import Box from '@material-ui/core/Box';
 import { Tooltip } from '@material-ui/core';
 
@@ -28,8 +23,8 @@ export const WeekRangeTabPanel: React.FC<any> = (props: any) => {
 
 WeekRangeTabPanel.propTypes = {
 	children: PropTypes.node,
-	index: PropTypes.any.isRequired,
-	value: PropTypes.any.isRequired,
+	index: PropTypes.any,
+	value: PropTypes.any,
 };
 
 function a11yProps(index: number) {
@@ -54,8 +49,8 @@ export const WeekRangeTabs: React.FC<any> = (props) => {
 					scrollButtons='on'
 					aria-label='scrollable auto tabs example'
 				>
-					{checkInDates && checkInDates.length > 0 && checkInDates.map((item: any, index: Number) => (
-						<Tooltip arrow title={`${item.checkInStatusDetails}`} classes={{ popper: 'tooltip-layout4' }}>
+					{checkInDates && checkInDates.length > 0 && checkInDates.map((item: any, index: number) => (
+						<Tooltip key={index} arrow title={`${item.checkInStatusDetails}`} classes={{ popper: 'tooltip-layout4' }}>
 							<Tab
 								label={
 									<>

@@ -1939,7 +1939,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		if (props.alignmentFilterData) {
 			return (
 				<Box className='goal-okr-filter alignment-map-filter'>
-					{tabValue !== 3 && (
+					{(tabValue !== 3 && tabValue !== 4) && (
 						<AlignmentMapFilter
 							setCardDashboard={setCardDashboard}
 							viewName={tabButtonFilter}

@@ -1141,5 +1141,6 @@
 	"checkinNotes":"<strong>Note:</strong> Once submitted, you will not be able to modify it. Everyone will be able to see your check-ins.",
 	"submitted":"Submitted",
 	"submit":"Submit",
-	"leastFieldError":"Atleast one field should be filled to submit"
+	"leastFieldError":"Atleast one field should be filled to submit",
+	"myTeamLabel": "My Team"
 }

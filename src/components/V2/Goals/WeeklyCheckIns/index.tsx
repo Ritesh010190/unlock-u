@@ -151,6 +151,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 
 	const onSelectedUser = (user: any, isDirectReportee?: boolean) => {
 		if (isDirectReportee) {
+			fetchDirectReportees();
 			setSelectedUser(user);
 		} else {
 			setSelectedUser(user[0]);
