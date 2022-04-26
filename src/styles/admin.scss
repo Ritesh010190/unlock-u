@@ -7,12 +7,12 @@
 			.org-node-card {
 				box-shadow: 0px 20px 50px rgba(174, 174, 174, 0.5);
 				background: #ffffff;
-				border: 1px solid $color7;
+				border: 1px solid $otherColor30;
 			}
 		}
 		.org-node-card {
 			background: #ffffff;
-			border: 1px solid $color2Light2;
+			border: 1px solid $otherColor17Light3;
 			@include border-radius(6px);
 			box-shadow: none;
 			width: 22em;
@@ -36,10 +36,10 @@
 						align-items: center;
 						justify-content: center;
 						@include border-radius(100%);
-						background: $backgroundColor4;
+						background: $otherColor27;
 						svg {
 							path {
-								fill: $color6;
+								fill: $otherColor29;
 							}
 						}
 					}
@@ -47,7 +47,7 @@
 				.MuiCardHeader-content {
 					margin: 2em 0 1em 0;
 					.MuiTypography-h4 {
-						color: $color3;
+						color: $primaryColor2;
 					}
 				}
 			}

@@ -20,8 +20,8 @@
 		user-select: none;
 		border-radius: 50%;
 		justify-content: center;
-		background: $backgroundColor4;
-		color: $color6;
+		background: $otherColor27;
+		color: $otherColor29;
 		font-weight: 400;
 		margin-right: 0.5em;
 	}
@@ -41,7 +41,7 @@
 			}
 		}
 		.graph-chart {
-			background: $backgroundColor1;
+			background: $whiteColor;
 			padding: 2em 15px 2em 17px;
 			@include border-radius(0.5em);
 
@@ -97,8 +97,8 @@
 					text {
 						fill: #292929 !important;
 						font-weight: 300 !important;
-						font-family: $fontFamily;
-						font-size: $textSize2 !important;
+						font-family: $FontFamilyPrimary;
+						font-size: $fontSize5 !important;
 					}
 					.highcharts-legend-box {
 						stroke: none;
@@ -115,17 +115,17 @@
 				}
 				.bubble-wrapper {
 					transition: none;
-					&.active{
+					&.active {
 						width: 83px;
 						left: -1px;
-						border: 6px solid $color1Light6;
+						border: 6px solid $primaryColor1Light4;
 						top: 0;
 						height: 83px;
 						line-height: 32;
 						display: flex;
 						border-radius: 50%;
-						background: $color1Light7;
-						.bubble-label-1{
+						background: $primaryColor1Light5;
+						.bubble-label-1 {
 							transition: none;
 							line-height: 4.5rem;
 						}
@@ -159,7 +159,7 @@
 		width: 100%;
 	}
 	.graph-chart-wrap {
-		background: $backgroundColor1;
+		background: $whiteColor;
 		border-radius: 6px 6px 0 0;
 	}
 	.okr-report-header-wrap {
@@ -176,12 +176,12 @@
 			margin-top: 10px;
 		}
 		.okr-filter-group {
-			background: $backgroundColor1;
+			background: $whiteColor;
 			button {
 				margin: 0;
 				padding: 0.2em 0.9em;
-				border: 1px solid $color2;
-				color: $color2;
+				border: 1px solid $otherColor17;
+				color: $otherColor17;
 				min-width: 102px;
 				&:first-child {
 					border-radius: 6px 0 0 6px;
@@ -190,9 +190,9 @@
 					border-radius: 0 6px 6px 0;
 				}
 				&.contained-button {
-					background: $color1;
+					background: $primaryColor1;
 					color: #fff;
-					border: 1px solid $color1;
+					border: 1px solid $primaryColor1;
 				}
 				&:not(:last-child) {
 					border-right-color: transparent;
@@ -258,7 +258,7 @@
 			cursor: pointer;
 			left: -2px;
 			p {
-				color: $color1;
+				color: $primaryColor1;
 			}
 		}
 	}
@@ -311,10 +311,10 @@
 			}
 		}
 		.MuiLink-root {
-			color: $color3;
+			color: $primaryColor2;
 			text-decoration: underline;
 			&:hover {
-				color: $color1;
+				color: $primaryColor1;
 			}
 		}
 		.MuiList-root {
@@ -362,11 +362,11 @@
 	align-items: center;
 	.bubble-label-1,
 	.bubble-label-2 {
-		font-weight: $fontWeightReg;
-		font-family: $fontFamily;
+		font-weight: $fontRegular;
+		font-family: $FontFamilyPrimary;
 	}
 	.bubble-label-1 {
-		font-size: $heading4textSize;
+		font-size: $fontSize3;
 		margin-bottom: 2px;
 		line-height: 3.1rem;
 	}
@@ -392,10 +392,10 @@
 			display: block;
 			padding: 0;
 			li {
-				background: $backgroundColor1;
+				background: $whiteColor;
 				@include flex;
 				padding: 0.5em 1em;
-				color: $color3;
+				color: $primaryColor2;
 				align-items: center;
 				font-weight: 400;
 			}

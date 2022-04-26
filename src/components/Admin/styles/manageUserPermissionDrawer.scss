@@ -1,4 +1,4 @@
-@import '../styles/globalVariable.scss';
+@import '../../../styles/globalVariable.scss';
 /**manage user permission drawer**/
 .mng-perm-top {
 	padding: 0 3.75em;
@@ -19,7 +19,7 @@
 			font-size: $fontSize3;
 			line-height: $lineHeight2;
 			color: $primaryColor2;
-			font-family: $adminFontFamily;
+			font-family: $FontFamilyPrimary;
 		}
 	}
 }

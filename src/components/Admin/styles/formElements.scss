@@ -1,4 +1,4 @@
-@import '../styles/globalVariable.scss';
+@import '../../../styles/globalVariable.scss';
 
 body.admin-body-class {
 	.main-drawer-panel,
@@ -50,7 +50,7 @@ body.admin-body-class {
 		.MuiInputBase-input,
 		.MuiAutocomplete-inputRoot[class*='MuiInput-root'] .MuiAutocomplete-input:first-child {
 			padding: 14px 0;
-			font-family: $adminFontFamily !important;
+			font-family: $FontFamilyPrimary !important;
 			font-size: $fontSize3;
 			color: $primaryColor2;
 			line-height: $lineHeight2;
@@ -123,7 +123,7 @@ body.admin-body-class {
 			@include border-radius(6px);
 			@include box-shadow(0px 10px 25px $primaryColor2Light2);
 			font-size: $fontSize5;
-			font-family: $adminFontFamily;
+			font-family: $FontFamilyPrimary;
 			@include flex;
 			&:before {
 				content: '';
@@ -637,7 +637,7 @@ body.admin-body-class {
 .days-short-text {
 	font-size: $fontSize5;
 	color: $primaryColor2Light5;
-	font-family: $adminFontFamily;
+	font-family: $FontFamilyPrimary;
 	line-height: 12px;
 	display: inline-block;
 	margin-left: 5px;

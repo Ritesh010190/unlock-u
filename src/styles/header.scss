@@ -17,10 +17,10 @@ body {
 				padding: 1.5em 0;
 				li {
 					padding: 0;
-					font-size: $textSize1;
+					font-size: $fontSize3;
 					a {
 						padding: 0.85em 1em 0.85em 2em;
-						color: $color3;
+						color: $primaryColor2;
 						width: $fullWidth;
 						@include flex;
 						align-items: center;
@@ -31,22 +31,22 @@ body {
 							height: 18px;
 						}
 						& > * {
-							@include transition;
+							@include transition-default;
 						}
 					}
 					&.settings-link {
-						border-top: 1px solid $color2Light1;
-						border-bottom: 1px solid $color2Light1;
+						border-top: 1px solid $otherColor17Light1;
+						border-bottom: 1px solid $otherColor17Light1;
 					}
 					&:hover {
-						background: $color10;
+						background: $otherColor14;
 					}
 					&.reports-download {
 						padding: 0.85em 1em 0.85em 2em;
 						button {
 							background: transparent;
 							border: 0;
-							font-family: $fontFamily;
+							font-family: $FontFamilyPrimary;
 						}
 						svg {
 							width: 18px;
@@ -57,16 +57,16 @@ body {
 						a {
 							cursor: default;
 							.MuiTypography-body1 {
-								color: $color2;
+								color: $otherColor17;
 							}
 							svg {
 								path {
-									fill: $color2;
+									fill: $otherColor17;
 								}
 							}
 						}
 						&:hover {
-							background-color: $color5;
+							background-color: $otherColor28;
 						}
 					}
 					.spinner {
@@ -79,10 +79,10 @@ body {
 				width: 100%;
 				li {
 					padding: 0;
-					font-size: $textSize1;
+					font-size: $fontSize3;
 					a {
 						padding: 0.85em 1em 0.85em 2em;
-						color: $color3;
+						color: $primaryColor2;
 						width: $fullWidth;
 						@include flex;
 						align-items: center;
@@ -93,26 +93,26 @@ body {
 							height: 18px;
 						}
 						& > * {
-							@include transition;
+							@include transition-default;
 						}
 					}
 					&:hover {
-						background: $color10;
+						background: $otherColor14;
 					}
 					&.disable-link {
 						a {
 							cursor: default;
 							.MuiTypography-body1 {
-								color: $color2;
+								color: $otherColor17;
 							}
 							svg {
 								path {
-									fill: $color2;
+									fill: $otherColor17;
 								}
 							}
 						}
 						&:hover {
-							background-color: $color5;
+							background-color: $otherColor28;
 						}
 					}
 				}
@@ -123,7 +123,7 @@ body {
 
 /*Header CSS */
 .app-header {
-	background: $backgroundColor1 !important;
+	background: $whiteColor !important;
 	box-shadow: 0px 4px 12px rgba(174, 174, 174, 0.2) !important;
 	z-index: 9990 !important;
 	.MuiToolbar-root {
@@ -160,12 +160,12 @@ body {
 			justify-content: center;
 			padding: 0;
 			li {
-				font-size: $textSize1;
+				font-size: $fontSize3;
 				min-height: $headerHeight;
 				min-width: $headerHeight;
 				position: relative;
 				a {
-					color: $color3;
+					color: $primaryColor2;
 					text-decoration: none;
 				}
 				&.home {
@@ -201,27 +201,27 @@ body {
 					}
 				}
 				&.active {
-					background-color: $backgroundColor2;
+					background-color: $secondaryColor2;
 					a {
-						color: $color1;
+						color: $primaryColor1;
 					}
 					&::after {
 						position: absolute;
 						left: 0;
 						bottom: 0;
 						height: 3px;
-						background-color: $color1;
+						background-color: $primaryColor1;
 						content: '';
 						width: $fullWidth;
 					}
 					svg {
 						path {
-							fill: $color1;
+							fill: $primaryColor1;
 						}
 					}
 				}
 				&:hover {
-					background-color: $color10;
+					background-color: $otherColor14;
 					&.home {
 						svg {
 							opacity: 0;
@@ -234,7 +234,7 @@ body {
 						}
 					}
 					&.active {
-						background-color: $backgroundColor2;
+						background-color: $secondaryColor2;
 					}
 				}
 			}
@@ -322,9 +322,9 @@ body {
 		left: 50%;
 		top: 50%;
 		transform: translate(-50%, -50%);
-		font-size: $textSize3;
-		font-weight: $fontWeightReg;
-		color: $color9;
+		font-size: $fontSize4;
+		font-weight: $fontRegular;
+		color: $secondaryColor4;
 		&:hover {
 			background: none;
 			box-shadow: none;
@@ -339,22 +339,22 @@ body {
 		.notification-tabs-area {
 			.MuiTabs-root {
 				min-height: 63px;
-				border-bottom: 1px solid $color2Light1;
+				border-bottom: 1px solid $otherColor17Light1;
 				.MuiTab-root {
 					min-width: 100px;
 					min-height: 63px;
 					text-transform: inherit;
-					color: $color3;
+					color: $primaryColor2;
 					opacity: 1;
 					font-size: 1em;
 					margin-left: 1.75em;
 					&.Mui-selected {
-						color: $color1;
+						color: $primaryColor1;
 					}
 				}
 				.MuiTabs-indicator {
 					height: 3px;
-					background-color: $color1;
+					background-color: $primaryColor1;
 				}
 			}
 			.MuiBox-root {
@@ -372,7 +372,7 @@ body {
 					max-height: calc(100vh - 80px);
 					li {
 						padding: 1em 3.5em 0.875em 1.75em;
-						@include transition;
+						@include transition-default;
 						align-items: flex-start;
 						&:hover {
 							box-shadow: 5px 1px 26px rgba(107, 107, 107, 0.25);
@@ -388,7 +388,7 @@ body {
 						}
 						.notification-delete {
 							position: absolute;
-							background: $color1;
+							background: $primaryColor1;
 							right: -3.25em;
 							top: 0;
 							@include flex;
@@ -400,19 +400,19 @@ body {
 						}
 						&.unread-message {
 							.MuiTypography-body1 {
-								color: $color1;
+								color: $primaryColor1;
 							}
 						}
-						&.load-more-link{
-							&:hover{
+						&.load-more-link {
+							&:hover {
 								box-shadow: none;
 							}
-							.MuiListItemText-root{
+							.MuiListItemText-root {
 								@include flex;
 								align-items: center;
-								.MuiTypography-body1{
+								.MuiTypography-body1 {
 									cursor: pointer;
-									color: $color1;
+									color: $primaryColor1;
 									&:hover {
 										text-decoration: underline;
 									}
@@ -445,7 +445,7 @@ body {
 		background: none;
 	}
 	.tenure-list {
-		border-top: 1px solid $color2Light3;
+		border-top: 1px solid $otherColor17Light4;
 		.MuiPaper-elevation1 {
 			box-shadow: none;
 			transition: all ease-in-out 0.25s;
@@ -457,7 +457,7 @@ body {
 			}
 			&:hover {
 				.MuiExpansionPanelSummary-root {
-					background: $color10;
+					background: $otherColor14;
 				}
 			}
 			.MuiCollapse-entered {
@@ -473,7 +473,7 @@ body {
 						&:hover {
 							background: none;
 							.MuiTypography-body1 {
-								color: $color1;
+								color: $primaryColor1;
 							}
 						}
 					}
@@ -483,7 +483,7 @@ body {
 				border-bottom: 1px solid rgba(215, 215, 215, 0.5);
 				&.Mui-expanded {
 					min-height: 48px;
-					background: $backgroundColor2;
+					background: $secondaryColor2;
 				}
 				.MuiExpansionPanelSummary-content {
 					&.Mui-expanded {
@@ -530,18 +530,18 @@ body {
 				padding: 0;
 				align-items: center;
 				& > * {
-					@include transition;
+					@include transition-default;
 				}
 				a {
 					width: $fullWidth;
 					padding: 0.5em 0.75em;
 					@include flex;
-					color: $color3;
+					color: $primaryColor2;
 					svg {
 						margin-right: 0.5em;
 					}
 					& > * {
-						@include transition;
+						@include transition-default;
 					}
 				}
 				svg {
@@ -559,7 +559,7 @@ body {
 					}
 				}
 				&:hover {
-					background-color: $color10;
+					background-color: $otherColor14;
 				}
 				.MuiTypography-body1 {
 					padding: 0;

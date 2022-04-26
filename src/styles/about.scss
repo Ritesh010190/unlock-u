@@ -15,14 +15,14 @@
 		}
 		.inner {
 			.about-info {
-				font-size: $textSize1;
+				font-size: $fontSize3;
 				line-height: 22px;
-				color: $color9;
+				color: $secondaryColor4;
 				padding-bottom: 1.8em;
 				p {
 					a {
 						text-decoration: underline;
-						color: $color1;
+						color: $primaryColor1;
 					}
 					&.about-copy-reserve {
 						padding-top: 15px;
@@ -34,9 +34,9 @@
 				}
 			}
 			.warning-info {
-				font-size: $textSize2;
+				font-size: $fontSize5;
 				line-height: 18px;
-				color: $color9;
+				color: $secondaryColor4;
 			}
 		}
 	}

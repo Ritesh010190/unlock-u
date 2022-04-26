@@ -15,7 +15,7 @@
 			width: 20em;
 			height: 1.5em;
 			padding-left: 1.5em;
-			border-bottom: 1.4px solid $color2Light1;
+			border-bottom: 1.4px solid $otherColor17Light1;
 		}
 		.Mui-focused {
 			input {
@@ -29,18 +29,18 @@
 	}
 	.sorting-action {
 		a {
-			font-size: $textSize2;
+			font-size: $fontSize5;
 			font-weight: 500;
-			color: $color2;
+			color: $otherColor17;
 			padding: 0 0.5em;
-			border-right: 1px solid $color2;
-			line-height: $textSize2;
+			border-right: 1px solid $otherColor17;
+			line-height: $fontSize5;
 			&:last-child {
 				padding-right: 0;
 				border: none;
 			}
 			&.active {
-				color: $color9;
+				color: $secondaryColor4;
 			}
 		}
 	}
@@ -67,14 +67,14 @@
 			width: 2.25em;
 			height: 2.25em;
 			border-radius: 50%;
-			border: 1px solid $color2;
+			border: 1px solid $otherColor17;
 			svg {
 				path {
-					@include transition;
+					@include transition-default;
 				}
 			}
 			&:hover {
-				background: $color2;
+				background: $otherColor17;
 				svg {
 					path {
 						fill: #fff;
@@ -85,10 +85,10 @@
 		.MuiTypography-body1 {
 			margin: 0 1em;
 			&.cancelled {
-				color: $backgroundColor6;
+				color: $otherColor11;
 			}
 			&.received {
-				color: $backgroundColor8;
+				color: $otherColor33;
 			}
 		}
 	}
@@ -101,14 +101,14 @@
 		border: none;
 	}
 	.MuiSwitch-switchBase {
-		color: $backgroundColor1;
+		color: $whiteColor;
 		padding: 3px;
 		.MuiSwitch-thumb {
 			width: 10px;
 			height: 10px;
 		}
 		+ .MuiSwitch-track {
-			background: $color1;
+			background: $primaryColor1;
 		}
 		&.Mui-checked {
 			+ .MuiSwitch-track {
@@ -155,7 +155,7 @@
 			// .MuiRating-icon {
 			// 	svg {
 			// 		path {
-			// 			fill: $backgroundColor1;
+			// 			fill: $whiteColor;
 			// 		}
 			// 	}
 			// 	&.MuiRating-iconFilled {
@@ -169,7 +169,7 @@
 			// 		svg {
 			// 			path {
 			// 				fill: #e3e6ea;
-			// 				stroke: $color2;
+			// 				stroke: $otherColor17;
 			// 			}
 			// 		}
 			// 	}
@@ -179,7 +179,7 @@
 			display: block;
 		}
 		.MuiTypography-body2 {
-			color: $color9;
+			color: $secondaryColor4;
 			position: absolute;
 			left: 0;
 			bottom: 1.125em;
@@ -202,28 +202,28 @@
 				.MuiSlider-rail {
 					height: 6px;
 					opacity: 1;
-					background: $backgroundColor5;
+					background: $otherColor34;
 					@include border-radius(6px);
 				}
 				.MuiSlider-track {
 					height: 6px;
-					background: $color1;
+					background: $primaryColor1;
 					@include border-radius(6px);
 				}
 				.MuiSlider-markLabel {
 					top: auto;
 					bottom: 85%;
-					font-size: $textSize2;
+					font-size: $fontSize5;
 					font-weight: 300;
-					color: $color9;
+					color: $secondaryColor4;
 				}
 			}
 			.MuiSlider-thumb {
 				margin-top: -4px;
 				width: 1em;
 				height: 1em;
-				border: 1px solid $color2;
-				background: $backgroundColor1;
+				border: 1px solid $otherColor17;
+				background: $whiteColor;
 				&.Mui-disabled {
 					display: none;
 				}
@@ -307,12 +307,12 @@
 		text-align: center;
 		.MuiTypography-h4 {
 			font-size: 1.5em;
-			color: $color9;
+			color: $secondaryColor4;
 		}
 		.MuiButton-root {
 			font-size: 100%;
 			padding: 0;
-			color: $color1;
+			color: $primaryColor1;
 			text-decoration: underline;
 			&:hover {
 				background: transparent;
@@ -345,8 +345,8 @@
 				line-height: 1;
 			}
 			.MuiTypography-h3 {
-				font-size: $textSize1;
-				color: $color2;
+				font-size: $fontSize3;
+				color: $otherColor17;
 			}
 		}
 	}
@@ -355,10 +355,10 @@
 			.search-no-record {
 				.no-record-message {
 					.MuiTypography-h2 {
-						font-size: $heading3textSize;
+						font-size: $fontSize2;
 					}
 					.MuiTypography-h3 {
-						font-size: $textSize1;
+						font-size: $fontSize3;
 					}
 				}
 			}
@@ -366,5 +366,5 @@
 	}
 }
 .MuiRating-iconEmpty {
-	color: $color9 !important;
+	color: $secondaryColor4 !important;
 }

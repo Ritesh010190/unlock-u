@@ -27,7 +27,7 @@
 
 		h5 {
 			padding-left: 1.5em;
-			//font-size: $textSize2;
+			//font-size: $fontSize5;
 			//font-weight: 300;
 			text-transform: uppercase;
 			min-height: 59px;
@@ -38,7 +38,7 @@
 				margin-left: 0.5em;
 			}
 			.sortable-label {
-				font-size: $textSize2;
+				font-size: $fontSize5;
 				line-height: 16px;
 				margin-bottom: -3px;
 			}
@@ -53,7 +53,7 @@
 			border-right: 1px solid rgba(0, 0, 0, 0.1);
 			li {
 				text-transform: none;
-				background-color: $backgroundColor1;
+				background-color: $whiteColor;
 				padding: 1.25em 1.5em 1.6em 1.5em;
 				max-width: 20em;
 				width: 100%;
@@ -75,7 +75,7 @@
 					margin-bottom: 1em;
 				}
 				h3 {
-					font-size: $textSize1;
+					font-size: $fontSize3;
 					line-height: 1.5;
 				}
 				button {
@@ -87,11 +87,11 @@
 
 					&.active {
 						background: rgba(9, 204, 140, 0.1);
-						color: $backgroundColor8;
+						color: $otherColor33;
 					}
 					&.users {
 						background: rgba(236, 59, 154, 0.1);
-						color: $color7;
+						color: $otherColor30;
 						margin-left: 0.5em;
 						.bold {
 							font-weight: 600;
@@ -99,8 +99,8 @@
 						}
 					}
 					&.inactive {
-						background: $color2Light2;
-						color: $color3;
+						background: $otherColor17Light3;
+						color: $primaryColor2;
 					}
 					&.more-option {
 						position: absolute;
@@ -132,7 +132,7 @@
 					tr {
 						vertical-align: bottom;
 						th {
-							font-size: $textSize2;
+							font-size: $fontSize5;
 							font-weight: 500;
 							text-transform: uppercase;
 							max-width: 8em;
@@ -140,12 +140,12 @@
 							text-align: center;
 							padding: 0 0.8em 0.3em;
 							border-bottom: 0;
-							color: $color3;
+							color: $primaryColor2;
 						}
 					}
 				}
 				tbody {
-					background-color: $backgroundColor1;
+					background-color: $whiteColor;
 					tr {
 						td {
 							height: 7.6875em;

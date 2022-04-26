@@ -1,4 +1,4 @@
-@import '../../Admin/styles/globalVariable.scss';
+@import '../../../styles/globalVariable.scss';
 .admin-body-class {
 	.user-listing-head {
 		> ul {
@@ -421,7 +421,7 @@
 					}
 					.MuiInputBase-input {
 						padding: 0;
-						font-family: $adminFontFamily;
+						font-family: $FontFamilyPrimary;
 						font-size: $fontSize4;
 						line-height: 2;
 						border: none;

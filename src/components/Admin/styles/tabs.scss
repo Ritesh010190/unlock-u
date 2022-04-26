@@ -11,7 +11,7 @@
 		font-weight: $fontSemiBold;
 		line-height: 1.6875em;
 		margin: 0 0.5em;
-		font-family: $adminFontFamily;
+		font-family: $FontFamilyPrimary;
 		.MuiTab-wrapper {
 			@include flex;
 			@include align-items(center);

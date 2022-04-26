@@ -1,8 +1,8 @@
-@import '../styles/globalVariable.scss';
+@import '../../../styles/globalVariable.scss';
 
 body.admin-body-class {
 	.MuiButton-root {
-		font-family: $adminFontFamily !important;
+		font-family: $FontFamilyPrimary !important;
 		letter-spacing: unset;
 		font-size: $fontSize3;
 		text-transform: unset;

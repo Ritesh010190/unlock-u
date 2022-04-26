@@ -7,10 +7,10 @@
 	.rbt-input-main {
 		padding: 0 2em 0 2.5em;
 		height: $headerHeight;
-		font-family: $fontFamily;
-		font-size: $textSize3;
-		line-height: $lineHeightH5;
-		color: $color9;
+		font-family: $FontFamilyPrimary;
+		font-size: $fontSize4;
+		line-height: $lineHeight4;
+		color: $secondaryColor4;
 		width: 100%;
 		border: none;
 		background-color: transparent;
@@ -18,7 +18,7 @@
 		background-repeat: no-repeat;
 		background-position: 0.75em center;
 		background-size: 15px;
-		@include transition;
+		@include transition-default;
 		// &.focus {
 		// 	box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.1);
 		// };
@@ -30,11 +30,11 @@
 		.no-record-message {
 			.MuiTypography-h2 {
 				font-size: 1.5em;
-				color: $color3;
+				color: $primaryColor2;
 			}
 			.MuiTypography-h3 {
 				font-size: 1.125em;
-				font-weight: $fontWeightReg;
+				font-weight: $fontRegular;
 			}
 		}
 	}
@@ -43,17 +43,17 @@
 	display: none;
 }
 .rbt-menu {
-	background-color: $backgroundColor1;
+	background-color: $whiteColor;
 	box-shadow: 0px 25px 30px rgba(0, 0, 0, 0.1);
 	max-height: 330px !important;
 	border-radius: 0 0 6px 6px;
-	border-top: 1px solid $color2Light2;
+	border-top: 1px solid $otherColor17Light3;
 	padding: 0;
 	margin: 0;
 	z-index: 1;
 	width: 28em !important;
 	a {
-		color: $color2;
+		color: $otherColor17;
 		display: block;
 		height: auto;
 		overflow: unset;
@@ -76,7 +76,7 @@
 				.MuiTypography-h2 {
 					line-height: 1;
 					font-size: 1.5em;
-					color: $color3;
+					color: $primaryColor2;
 				}
 			}
 			img,
@@ -87,16 +87,16 @@
 		}
 
 		.MuiTypography-body1 {
-			color: $color2;
+			color: $otherColor17;
 			font-weight: 300;
 		}
 
 		.search-result {
 			@include flex;
 			padding: 0.625em;
-			border-bottom: 1px solid $color2Light3;
+			border-bottom: 1px solid $otherColor17Light4;
 			&:hover {
-				background: $color10;
+				background: $otherColor14;
 			}
 			.search-user-img {
 				margin-right: 10px;
@@ -108,8 +108,8 @@
 				flex: 1;
 				align-items: center;
 				.MuiTypography-body1 {
-					color: $color3;
-					font-weight: $fontWeightMed;
+					color: $primaryColor2;
+					font-weight: $fontMedium;
 				}
 				.btn1 {
 					min-width: 7.25em;
@@ -134,7 +134,7 @@
 
 		&.rbt-menu-pagination-option {
 			padding-top: 1em;
-			color: $color1;
+			color: $primaryColor1;
 			padding-bottom: 1em;
 		}
 	}

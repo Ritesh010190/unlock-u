@@ -81,7 +81,7 @@
 	position: relative;
 	.MuiInputBase-root {
 		padding: 0 1em;
-		font-family: $adminFontFamily !important;
+		font-family: $FontFamilyPrimary !important;
 		font-size: $fontSize3;
 		color: $primaryColor2;
 		line-height: $lineHeight2;
@@ -100,7 +100,7 @@
 		}
 		.MuiInputBase-input {
 			padding: 4px 0;
-			font-family: $adminFontFamily;
+			font-family: $FontFamilyPrimary;
 			font-size: $fontSize3;
 		}
 		&:before,

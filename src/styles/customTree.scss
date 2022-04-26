@@ -25,8 +25,8 @@
 		&.highlight-node {
 			.org-node-card {
 				box-shadow: 0px 10px 20px rgba(174, 174, 174, 0.5);
-				background: $backgroundColor1;
-				border: 1px solid $color7;
+				background: $whiteColor;
+				border: 1px solid $otherColor30;
 			}
 			.view-people-map-img {
 				border: 1px solid #cb00ff !important;
@@ -41,8 +41,8 @@
 		&.highlight-node-default {
 			.org-node-card {
 				box-shadow: 0px 10px 20px rgba(174, 174, 174, 0.5);
-				background: $backgroundColor1;
-				border: 1px solid $color7;
+				background: $whiteColor;
+				border: 1px solid $otherColor30;
 			}
 			.view-people-map-img {
 				border: 1px solid #cb00ff !important;
@@ -67,14 +67,14 @@
 			.user-img {
 				svg {
 					path {
-						stroke: $color6;
+						stroke: $otherColor29;
 					}
 				}
 			}
 		}
 		.org-node-card {
 			background: #ffffff;
-			border: 1px solid $color2Light2;
+			border: 1px solid $otherColor17Light3;
 			@include border-radius(6px);
 			box-shadow: 0px 4px 12px rgba(174, 174, 174, 0.2);
 			width: 19.25em;
@@ -104,10 +104,10 @@
 						align-items: center;
 						justify-content: center;
 						@include border-radius(100%);
-						background: $backgroundColor4;
+						background: $otherColor27;
 						svg {
 							path {
-								fill: $color6;
+								fill: $otherColor29;
 							}
 						}
 					}
@@ -115,12 +115,12 @@
 				.MuiCardHeader-content {
 					margin: 0.5em 0 0.5em 0;
 					.MuiTypography-h4 {
-						color: $color3;
+						color: $primaryColor2;
 					}
-					.org-title{
+					.org-title {
 						cursor: pointer;
-						&:hover{
-							color: $color1;
+						&:hover {
+							color: $primaryColor1;
 							text-decoration: underline;
 						}
 					}
@@ -142,15 +142,15 @@
 					height: 40px;
 					overflow: hidden;
 					position: relative;
-					background: $backgroundColor4;
+					background: $otherColor27;
 					margin-bottom: 3px;
 					@include border-radius(50%);
 					img {
 						@include border-radius(50%);
 					}
 					.MuiTypography-body1 {
-						color: $color6;
-						font-size: $textSize1;
+						color: $otherColor29;
+						font-size: $fontSize3;
 					}
 				}
 				.org-people-count {
@@ -220,7 +220,7 @@
 							border: none;
 							left: 50%;
 							transform: translateX(-50%);
-							background-color: $backgroundColor1;
+							background-color: $whiteColor;
 							background-position: center;
 							background-repeat: no-repeat;
 							background-image: url('../images/up-arrow.svg');
@@ -302,7 +302,7 @@
 	.current-user-parent {
 		svg {
 			path {
-				stroke: $color6;
+				stroke: $otherColor29;
 			}
 		}
 	}

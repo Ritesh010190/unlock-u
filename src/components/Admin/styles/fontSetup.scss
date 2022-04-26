@@ -1,6 +1,6 @@
 body.admin-body-class {
 	.MuiTypography-root {
-		font-family: $adminFontFamily;
+		font-family: $FontFamilyPrimary;
 	}
 
 	.MuiTypography-h1 {
@@ -94,7 +94,7 @@ body.admin-body-class {
 	.okr-drawer-area {
 		.MuiTypography-root,
 		.MuiButton-root {
-			font-family: $FontFamily !important;
+			font-family: $FontFamilyPrimary !important;
 		}
 		.MuiTypography-body2 {
 			color: #626262;

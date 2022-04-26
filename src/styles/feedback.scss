@@ -37,11 +37,11 @@
 }
 .feedback-comments-area {
 	.feedback-comments {
-		background: $backgroundColor1;
+		background: $whiteColor;
 		-webkit-transition: all 0.5s ease-in-out;
 		-moz-transition: all 0.5s ease-in-out;
 		transition: all 0.5s ease-in-out;
-		border: 1px solid $color2Light1;
+		border: 1px solid $otherColor17Light1;
 		@include border-radius(6px);
 		margin-bottom: 0.75em;
 		&:hover {
@@ -99,8 +99,8 @@
 					display: none;
 				}
 				.MuiInputBase-input {
-					font-size: $textSize1;
-					color: $color3;
+					font-size: $fontSize3;
+					color: $primaryColor2;
 				}
 			}
 		}
@@ -153,7 +153,7 @@
 }
 .feedback-msg {
 	textarea {
-		font-size: $textSize1;
+		font-size: $fontSize3;
 		padding-left: 0 !important;
 	}
 }

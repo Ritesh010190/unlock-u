@@ -1,102 +1,140 @@
-//Font-Color 1
-$color1: #39a3fa;
-$color1Light1: #e1f1fe;
-$color1Light2: rgba(57, 163, 250, 0.04);
-$color1Light3: #bbe7ff;
-$color1Light4: rgba(57, 163, 250, 0.5);
-$color1Light6: rgba(57, 163, 250, 1);
-$color1Light7: rgba(227, 242, 250, 0.9);
+/*Color Settings*/
+/*Primary Color*/
+$primaryColor1: #39a3fa;
+$primaryColor1Light1: rgba(57, 163, 250, 0.04);
+$primaryColor1Light2: rgba(57, 163, 250, 0.5);
+$primaryColor1Light3: rgba(57, 163, 250, 0.35);
+$primaryColor1Light4: rgba(57, 163, 250, 1);
+$primaryColor1Light5: rgba(227, 242, 250, 0.9);
+$primaryColor1Light6: #e1f1fe;
 
-$color2: #a1abb9;
-$color2Light1: rgba(161, 171, 185, 0.5);
-$color2Light2: rgba(161, 171, 185, 0.3);
-$color2Light3: rgba(161, 171, 185, 0.2);
-$color2Light4: rgba(161, 171, 185, 0.4);
-$color1Light5: rgba(212, 223, 237, 1);
+$primaryColor2: #292929;
+$primaryColor2Light1: rgba(41, 41, 41, 0.12);
+$primaryColor2Light2: rgba(41, 41, 41, 0.1);
+$primaryColor2Light3: rgba(41, 41, 41, 0.2);
+$primaryColor2Light4: rgba(41, 41, 41, 0.3);
+$primaryColor2Light5: rgba(41, 41, 41, 0.5);
+$primaryColor2Light6: rgba(41, 41, 41, 0.7);
+$primaryColor2Light7: rgba(41, 41, 41, 0.15);
+$primaryColor2Light8: rgba(41, 41, 41, 0.9);
+$primaryColor2Light9: rgba(41, 41, 41, 0.42);
+$primaryColor2Light10: rgba(41, 41, 41, 0.8);
 
-$color3: #292929;
-$color3Light1: rgba(41, 41, 41, 0.8);
-$color3Light2: rgba(41, 41, 41, 0.5);
-$color3Light3: rgba(41, 41, 41, 0.2);
-$color3Light4: rgba(41, 41, 41, 0.1);
-$color3Light5: rgba(41, 41, 41, 0.3);
-$color4: #ffe55a;
-$color5: #e3e6ea;
-$color6: #ec6363;
-$color7: #d049ff;
-$color8: #d0d5dc;
+/*Secondary Colors*/
+$secondaryColor1: #738fb5;
 
-$color9: #626262;
-$color9Light1: rgba(98, 98, 98, 0.5);
-$color9Light2: rgba(98, 98, 98, 0.1);
-$color9Light3: rgba(98, 98, 98, 0.3);
-$color9Light4: rgba(98, 98, 98, 0.7);
-$color9Light5: rgba(98, 98, 98, 0.2);
+$secondaryColor2: #e5f0ff;
+$secondaryColor3: #dedfe0;
 
-$color10: #efefef;
-$color10Light1: rgba(239, 239, 239, 0.2);
-$color10Light2: rgba(239, 239, 239, 0.7);
+$secondaryColor4: #626262;
+$secondaryColor4Light1: rgba(98, 98, 98, 0.5);
+$secondaryColor4Light2: rgba(98, 98, 98, 0.1);
+$secondaryColor4Light3: rgba(98, 98, 98, 0.3);
+$secondaryColor4Light4: rgba(98, 98, 98, 0.7);
+$secondaryColor4Light5: rgba(98, 98, 98, 0.2);
 
-$color11: #0cbc74;
-$color12: #cee3ff;
-$color12Light1: rgba(206, 227, 255, 0.9);
-$color13: #e5eabe;
-$color14: #576402;
-$color15: #fda4a0;
-$color16: #fff1f0;
-$color17: #df6321;
-$color18: #798819;
-$color19: #ff2200;
-$color20: #ffc200;
+/*Other Colors*/
+$whiteColor: #ffffff;
+$whiteColorLight1: rgba(255, 255, 255, 0.2);
+$whiteColorLight2: rgba(255, 255, 255, 0.1);
+$whiteColorLight3: rgba(255, 255, 255, 0.5);
+$otherColor1: #cb6228;
+$otherColor2: #0cbc74;
+$otherColor3: #416390;
+$otherColor4: #909090;
+$otherColor5: #f4f8ff;
+$otherColor6: #d5e7fd;
+$otherColor7: #cee3ff;
+$otherColor7Light1: rgba(206, 227, 255, 0.9);
+$otherColor8: #cb00ff;
+$otherColor9: #debdff;
+$otherColor10: #feede3;
+$otherColor11: #ff0000;
+$otherColor12: #f3c3c3;
+$otherColor13: #ffeded;
+$otherColor14: #efefef;
+$otherColor14Light1: rgba(239, 239, 239, 0.2);
+$otherColor15: #f7f7f7;
+$otherColor16: #f1f3f4;
+$otherColor17: #a1abb9;
+$otherColor17Light1: rgba(161, 171, 185, 0.5);
+$otherColor17Light2: rgba(161, 171, 185, 0.4);
+$otherColor17Light3: rgba(161, 171, 185, 0.3);
+$otherColor17Light4: rgba(161, 171, 185, 0.2);
+$otherColor17Light5: rgba(212, 223, 237, 1);
+$otherColor18: #849ec1;
+$otherColor18Light1: rgba(132, 158, 193, 0.5);
+$otherColor19: #898888;
+$otherColor20: #ffdbdb;
+$otherColor21: #5e4343;
+$otherColor22: #d3e0ea;
+$otherColor23: #19456b;
+$otherColor24: #e8f2ff;
+$otherColor25: #425f87;
+$otherColor26: #9cd3ff;
+$otherColor27: #ffe3e3;
+$otherColor28: #e3e6ea;
+$otherColor29: #ec6363;
+$otherColor30: #d049ff;
+$otherColor31: rgba(241, 243, 244, 0.5);
+$otherColor32: #f1f3f4;
+$otherColor33: #60a917;
+$otherColor34: #eeeeee;
+$otherColor35: #d0d5dc;
+$otherColor36: #ff9401;
+$otherColor37: #f1f2f4;
+$otherColor38: #798819;
+$otherColor39: #e8e9a1;
+$otherColor40: #df6321;
+$otherColor41: #fde1cd;
+$otherColor42: #f1f3f4;
+$otherColor43: #cde4ef;
+$otherColor44: #f2f7ff;
+$otherColor45: #6db8fb;
+$otherColor46: #ff2200;
+$otherColor47: #ffc200;
+$otherColor48: #e3e5e5;
+$otherColor49: #cde2ff;
+$otherColor50: #fff1f0;
+$otherColor51: #fda4a0;
+$otherColor52: #a64a08;
+$otherColor53: #e5eabe;
+$otherColor54: #576402;
 
-$backgroundColor1: #ffffff;
-$backgroundColor2: #e5f0ff;
-$backgroundColor3: #e1f1fe;
-$backgroundColor4: #ffe3e3;
-$backgroundColor5: #eeeeee;
-$backgroundColor6: #ff0000;
-$backgroundColor7: #ff9401;
-$backgroundColor8: #60a917;
-$backgroundColor9: #f1f3f4;
-$backgroundColor91: rgba(241, 243, 244, 0.5);
-$backgroundColor92: rgba(241, 243, 244, 0.2);
-$backgroundColor10: rgba(249, 250, 251, 0.5);
-$backgroundColor11: #f1f2f4;
-$backgroundColor12: #cde4ef;
-$backgroundColor13: #9cd3ff;
-$backgroundColor14: #e3e5e5;
-$backgroundColor15: #cde2ff;
-$backgroundColor16: #fde1cd;
-$backgroundColor17: #a64a08;
-$backgroundColor18: #6db8fb;
-$backgroundColor19: #f2f7ff;
-$backgroundColor20: #bdbdbd;
-$backgroundColor21: #e8e9a1;
-$fontFamily: 'DM Sans', sans-serif;
+$FontFamilyPrimary: 'Lato', sans-serif;
+$FontFamilySecondray: 'DM Sans', sans-serif;
 $fontFamily2: 'indie_flowerregular';
-$fullWidth: 100%;
+
 $headerHeight: 64px;
-$heading1textSize: 32px;
-$heading2textSize: 26px;
-$heading3textSize: 20px;
-$heading4textSize: 16px;
-$heading5textSize: 14px;
-$textSize1: 16px;
-$textSize2: 12px;
-$textSize3: 14px;
-$textSize4: 10px;
-$textSize5: 18px;
-$fontWeightBold: 700;
-$fontWeightMed: 500;
-$fontWeightReg: 400;
+
+$fontSize1big: 32px;
+$fontSize1: 26px;
+$fontSize2: 20px;
+$fontSize3: 16px;
+$fontSize4: 14px;
+$fontSize5: 12px;
+$fontSize6: 10px;
+$fontSize7: 18px;
+
+$fontExtraBold: 900;
+$fontBold: 700;
+$fontSemiBold: 600;
+$fontMedium: 500;
+$fontRegular: 400;
+
 $lineHeightH1: 42px;
-$lineHeightH2: 36px;
-$lineHeightH3: 28px;
-$lineHeightH4: 22px;
-$lineHeightH5: 18px;
-$lineHeightBody: 22px;
-$lineHeightSmall: 16px;
-$lineHeightSmall2: 14px;
+$lineHeight1: 30px;
+$lineHeight2: 22px;
+$lineHeight3: 20px;
+$lineHeight4: 18px;
+$lineHeight5: 16px;
+$lineHeight6: 12px;
+$lineHeight7: 10px;
+$lineHeight8: 36px;
+$lineHeight9: 28px;
+$lineHeight10: 14px;
+
+$fullWidth: 100%;
 
 @mixin btn {
 	min-width: 7.5em;
@@ -120,24 +158,24 @@ $lineHeightSmall2: 14px;
 	display: inline-flex;
 }
 
-@mixin align-items-center {
-	-webkit-box-align: center;
-	-ms-flex-align: center;
-	align-items: center;
+@mixin align-items($value) {
+	-webkit-box-align: $value;
+	-ms-flex-align: $value;
+	align-items: $value;
 }
+
 @mixin justify-content($value) {
 	-webkit-box-justify-content: $value;
 	-ms-flex-justify-content: $value;
 	justify-content: $value;
 }
-
-@mixin transition {
+@mixin transition-default {
 	transition: all ease-in-out 0.25s;
 	-webkit-transition: all ease-in-out 0.25s;
 	-moz-transition: all ease-in-out 0.25s;
 	-o-transition: all ease-in-out 0.25s;
 }
-@mixin transition-value($value) {
+@mixin transition($value) {
 	transition: $value;
 	-webkit-transition: $value;
 	-moz-transition: $value;
@@ -215,227 +253,37 @@ $lineHeightSmall2: 14px;
 		border-radius: 30px;
 	}
 }
-@keyframes slide-down {
-	from {
-		opacity: 0;
-		@include transform(translateY(25%));
+@mixin custom-scrollbar-small-height {
+	&::-webkit-scrollbar-track {
+		background-color: rgba(216, 227, 241, 1);
+		border-radius: 17px;
+		opacity: 0.11;
 	}
-	to {
-		opacity: 1;
-		@include transform(translateY(0));
+	&::-webkit-scrollbar {
+		width: 8px;
+		height: 6px;
+		background-color: rgba(216, 227, 241, 1);
+		border-radius: 17px;
+		opacity: 0.11;
 	}
-}
-
-@-webkit-keyframes slide-down {
-	0% {
-		opacity: 0;
-		@include transform(translateY(25%));
-	}
-	100% {
-		opacity: 1;
-		@include transform(translateY(0));
+	&::-webkit-scrollbar-thumb {
+		background-color: #bcbcbc;
+		border-radius: 8px;
+		opacity: 0.11;
 	}
 }
-@-moz-keyframes slide-down {
-	0% {
-		opacity: 0;
-		@include transform(translateY(25%));
+@mixin custom-scrollbar-small-width {
+	&::-webkit-scrollbar-track {
+		background-color: $otherColor14;
+		border-radius: 6px;
 	}
-	100% {
-		opacity: 1;
-		@include transform(translateY(0));
+	&::-webkit-scrollbar {
+		width: 6px;
+		background-color: $otherColor14;
+		border-radius: 30px;
 	}
-}
-@keyframes slide-up {
-	from {
-		opacity: 0;
-		@include transform(translateY(-5%));
-	}
-	to {
-		opacity: 1;
-		@include transform(translateY(0));
-	}
-}
-
-@-webkit-keyframes slide-up {
-	0% {
-		opacity: 0;
-		@include transform(translateY(-5%));
-	}
-	100% {
-		opacity: 1;
-		@include transform(translateY(0));
-	}
-}
-@-moz-keyframes slide-up {
-	0% {
-		opacity: 0;
-		@include transform(translateY(-5%));
-	}
-	100% {
-		opacity: 1;
-		@include transform(translateY(0));
-	}
-}
-
-@-webkit-keyframes fade-in {
-	from {
-		opacity: 0;
-	}
-	to {
-		opacity: 1;
-	}
-}
-@-moz-keyframes fade-in {
-	from {
-		opacity: 0;
-	}
-	to {
-		opacity: 1;
-	}
-}
-@keyframes fade-in {
-	from {
-		opacity: 0;
-	}
-	to {
-		opacity: 1;
-	}
-}
-@-webkit-keyframes pulse {
-	0% {
-		@include box-shadow(0 0 0 0 rgba(57, 163, 250, 0.4));
-	}
-	70% {
-		@include box-shadow(0 0 0 10px rgba(57, 163, 250, 0));
-	}
-	100% {
-		@include box-shadow(0 0 0 0 rgba(57, 163, 250, 0));
-	}
-}
-@-moz-keyframes slide-down {
-	0% {
-		@include box-shadow(0 0 0 0 rgba(57, 163, 250, 0.4));
-	}
-	70% {
-		@include box-shadow(0 0 0 10px rgba(57, 163, 250, 0));
-	}
-	100% {
-		@include box-shadow(0 0 0 0 rgba(57, 163, 250, 0));
-	}
-}
-@keyframes pulse {
-	0% {
-		@include box-shadow(0 0 0 0 rgba(57, 163, 250, 0.4));
-	}
-	70% {
-		@include box-shadow(0 0 0 10px rgba(57, 163, 250, 0));
-	}
-	100% {
-		@include box-shadow(0 0 0 0 rgba(57, 163, 250, 0));
-	}
-}
-
-@keyframes slide-up-big {
-	from {
-		opacity: 0;
-		@include transform(translateY(-100px));
-	}
-	to {
-		opacity: 1;
-		@include transform(translateY(0));
-	}
-}
-
-@-webkit-keyframes slide-up-big {
-	0% {
-		opacity: 0;
-		@include transform(translateY(-100px));
-	}
-	100% {
-		opacity: 1;
-		@include transform(translateY(0));
-	}
-}
-@-moz-keyframes slide-up-big {
-	0% {
-		opacity: 0;
-		@include transform(translateY(-100px));
-	}
-	100% {
-		opacity: 1;
-		@include transform(translateY(0));
-	}
-}
-
-@-webkit-keyframes fade-in-row {
-	0% {
-		opacity: 0;
-	}
-	20% {
-		opacity: 1;
-	} /* 20% of 5 seconds = 1 second */
-	80% {
-		opacity: 1;
-	}
-	100% {
-		opacity: 1;
-	}
-}
-@-moz-keyframes fade-in-row {
-	0% {
-		opacity: 0;
-	}
-	20% {
-		opacity: 1;
-	} /* 20% of 5 seconds = 1 second */
-	80% {
-		opacity: 1;
-	}
-	100% {
-		opacity: 1;
-	}
-}
-@keyframes fade-in-row {
-	0% {
-		opacity: 0;
-	}
-	20% {
-		opacity: 1;
-	} /* 20% of 5 seconds = 1 second */
-	80% {
-		opacity: 1;
-	}
-	100% {
-		opacity: 1;
-	}
-}
-
-@keyframes rotation {
-	0% {
-		transform: rotateZ(0deg);
-	}
-	100% {
-		transform: rotateZ(360deg);
-	}
-}
-@-webkit-keyframes rotation {
-	0% {
-		opacity: 0;
-		@include transform(translateY(-100px));
-	}
-	100% {
-		opacity: 1;
-		@include transform(translateY(0));
-	}
-}
-@-moz-keyframes rotation {
-	0% {
-		opacity: 0;
-		@include transform(translateY(-100px));
-	}
-	100% {
-		opacity: 1;
-		@include transform(translateY(0));
+	&::-webkit-scrollbar-thumb {
+		background-color: $primaryColor2Light4;
+		border-radius: 30px;
 	}
 }

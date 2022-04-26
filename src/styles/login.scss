@@ -20,7 +20,7 @@
 			flex: 0 0 50%;
 
 			&.login-form-area {
-				background: $backgroundColor1;
+				background: $whiteColor;
 				padding: 1.5em 7.5em;
 				@include flex;
 				align-items: center;
@@ -46,7 +46,7 @@
 								margin-bottom: 0;
 							}
 							.MuiFormHelperText-root {
-								font-size: $textSize2;
+								font-size: $fontSize5;
 								margin-left: 1em;
 								margin-top: 0.5em;
 								max-width: 100%;
@@ -82,7 +82,7 @@
 								padding: 0.05em;
 
 								&.MuiFormControlLabel-label {
-									font-size: $textSize2;
+									font-size: $fontSize5;
 									font-weight: 300;
 								}
 							}
@@ -99,7 +99,7 @@
 								padding-left: 1.2em;
 							}
 							p {
-								font-size: $textSize2;
+								font-size: $fontSize5;
 								font-style: italic;
 								font-weight: 300;
 								padding-left: 0.7em;
@@ -111,7 +111,7 @@
 								margin-right: 2em;
 							}
 							a {
-								color: $color1;
+								color: $primaryColor1;
 								text-decoration: underline;
 							}
 						}
@@ -128,10 +128,10 @@
 						justify-content: flex-end;
 						@include flex;
 						a {
-							font-size: $textSize2;
-							font-weight: $fontWeightMed;
-							color: $color1;
-							line-height: $lineHeightSmall;
+							font-size: $fontSize5;
+							font-weight: $fontMedium;
+							color: $primaryColor1;
+							line-height: $lineHeight5;
 						}
 					}
 
@@ -154,7 +154,7 @@
 						position: absolute;
 						bottom: 2em;
 						a {
-							color: $color9;
+							color: $secondaryColor4;
 						}
 					}
 
@@ -172,7 +172,7 @@
 					}
 					.reset-link {
 						a {
-							color: $color1;
+							color: $primaryColor1;
 							text-decoration: underline;
 							transition: 0.3s ease-in-out;
 							&:hover {
@@ -194,10 +194,10 @@
 								margin-top: 2em;
 							}
 							.pass-error {
-								color: $color3;
+								color: $primaryColor2;
 								font-style: italic;
 								&.Mui-error {
-									color: $backgroundColor6;
+									color: $otherColor11;
 									font-style: normal;
 								}
 							}
@@ -295,7 +295,7 @@
 	}
 
 	.MuiInput-underline:after {
-		border-bottom: 2px solid $color1;
+		border-bottom: 2px solid $primaryColor1;
 	}
 	input {
 		padding: 0.75em 0;
@@ -305,7 +305,7 @@
 	input:-webkit-autofill:focus,
 	input:-webkit-autofill:active {
 		-webkit-box-shadow: 0 0 0 30px white inset !important;
-		font-family: $fontFamily;
+		font-family: $FontFamilyPrimary;
 	}
 }
 
@@ -337,8 +337,8 @@
 .remember-me {
 	margin-top: 1em;
 	span {
-		font-size: $textSize2 !important;
-		color: $color9 !important;
+		font-size: $fontSize5 !important;
+		color: $secondaryColor4 !important;
 	}
 }
 

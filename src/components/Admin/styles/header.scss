@@ -1,4 +1,4 @@
-@import '../styles/globalVariable.scss';
+@import '../../../styles/globalVariable.scss';
 
 body {
 	.drawer-nav {
@@ -46,7 +46,7 @@ body {
 						button {
 							background: transparent;
 							border: 0;
-							font-family: $adminFontFamily !important;
+							font-family: $FontFamilyPrimary !important;
 						}
 						svg {
 							width: 18px;

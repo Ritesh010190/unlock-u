@@ -3,7 +3,7 @@
 	background: url('../images/not-found-img.svg') center center no-repeat;
 	height: 100vh;
 }
-.internal-server-error-area{
+.internal-server-error-area {
 	background: url('../images/internal-server-error.svg') center center no-repeat;
 	height: 100vh;
 }
@@ -15,13 +15,13 @@
 	.inner {
 		text-align: center;
 		h1 {
-			color: $color1;
+			color: $primaryColor1;
 			font-size: 36px;
 			font-weight: 700;
 			margin-bottom: 0.5em;
 		}
 		p {
-			color: $color3;
+			color: $primaryColor2;
 			max-width: 22.125em;
 			margin: 0 auto;
 			margin-bottom: 1.625em;
@@ -33,7 +33,7 @@
 				padding: 0 2em;
 			}
 			a {
-				color: $color1;
+				color: $primaryColor1;
 				text-decoration: underline;
 			}
 		}
@@ -62,9 +62,9 @@
 			}
 
 			h1 {
-				font-size: $heading1textSize;
+				font-size: $fontSize1big;
 
-				color: $color1;
+				color: $primaryColor1;
 
 				font-weight: 900;
 

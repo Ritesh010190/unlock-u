@@ -1,6 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,500;0,600;0,700;0,900;1,400&display=swap');
 @import '../../Admin/styles/reset.scss';
-@import '../../Admin/styles/globalVariable.scss';
+@import '../../../styles/globalVariable.scss';
 @import '../../Admin/styles/keyFrames.scss';
 @import '../../Admin/styles/fontSetup.scss';
 @import '../../Admin/styles/tabs.scss';
@@ -30,12 +30,12 @@
 
 /*matrial overwrite css*/
 body.admin-body-class {
-	font-family: $adminFontFamily !important;
+	font-family: $FontFamilyPrimary !important;
 	font-weight: $fontRegular;
 	line-height: $lineHeight2;
 	background: $secondaryColor2;
 	.MuiAvatar-colorDefault {
-		font-family: $adminFontFamily;
+		font-family: $FontFamilyPrimary;
 	}
 	.MuiListItemIcon-root {
 		min-width: auto;
@@ -54,7 +54,7 @@ body.admin-body-class {
 			font-size: $fontSize6;
 			font-weight: $fontBold;
 			line-height: $lineHeight7;
-			font-family: $adminFontFamily;
+			font-family: $FontFamilyPrimary;
 			padding: 0px;
 			display: block;
 			text-align: center;
