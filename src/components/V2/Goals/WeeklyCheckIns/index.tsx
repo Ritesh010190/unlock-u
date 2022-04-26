@@ -243,6 +243,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 							editCheckIn={editCheckIn}
 							isCheckinSubmitted={isCheckinSubmitted}
 							isEdit={isEdit}
+							selectedUser={selectedUser}
 						/>
 					</WeekRangeTabPanel>
 				</Box>

@@ -23,6 +23,7 @@ export const QuesAns: React.FC<any> = (props) => {
 		isCheckinSubmitted,
 		isEdit,
 		showQuestionHeading,
+		selectedUser,
 	} = props;
 	const { t } = useTranslation();
 
@@ -36,7 +37,7 @@ export const QuesAns: React.FC<any> = (props) => {
 						<Typography variant='h3'>{t('checkinsHeading2')}</Typography>
 					)}
 					{currentDate.checkInStatus === Enums.STATUS_CHECKED_ID && checkInData.length > 0 && canCheckInEdit() &&
-						<OKRButton handleClick={(e) => editCheckIn()} icon={<EditIcon />} text={t('editLabel')} className={'btn2'}></OKRButton>
+						<OKRButton handleClick={(e) => editCheckIn()} icon={<EditIcon />} text={t('editResponses')} className={'btn2'}></OKRButton>
 					}
 				</Box>
 
@@ -51,7 +52,7 @@ export const QuesAns: React.FC<any> = (props) => {
 								imagePath={CheckInsMissed}
 							/>
 							<Typography variant='h2'>{t('itwasMissedPrimaryText')}</Typography>
-							<Typography>{t('itwasMissedSecondaryText')}</Typography>
+							<Typography>{t('itwasMissedSecondaryText', {userName: `${selectedUser.firstName} ${selectedUser.lastName}`})}</Typography>
 						</Box>
 					</Box>
 				) : viewToShow === 'noYetChecked' ? (
@@ -67,7 +68,7 @@ export const QuesAns: React.FC<any> = (props) => {
 									imagePath={NotYetCheckedIn}
 								/>
 								<Typography variant='h2'>{t('notYetCheckedInPrimaryText')}</Typography>
-								<Typography>{t('notYetCheckedInSecondaryText')}</Typography>
+								<Typography>{t('notYetCheckedInSecondaryText', {userName : `${selectedUser?.firstName} ${selectedUser?.lastName}`})}</Typography>
 							</Box>
 						</Box>
 					</Box>
