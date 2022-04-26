@@ -24,6 +24,7 @@ import '../../styles/header.scss';
 import { ClientLogo } from '../Common/ClientLogo';
 
 export default function Header(props) {
+	const isGuidedTourShow = process.env.REACT_APP_ISGUIDEDTOURSHOW;
 	const {
 		loaderStatus,
 		listOkrResult,
@@ -56,11 +57,13 @@ export default function Header(props) {
 
 	useEffect(() => {
 		if (listOkrSuccess === 'success') {
-			props.getGuidedTourActivity().then((res) => {
-				if (res.data.entity.toShowGuidedTour) {
-					showGuidedTour(true);
-				}
-			});
+			if (isGuidedTourShow === 'true') {
+				props.getGuidedTourActivity().then((res) => {
+					if (res.data.entity.toShowGuidedTour) {
+						showGuidedTour(true);
+					}
+				});
+			}
 		}
 		if (
 			props.getPermissionResult &&
