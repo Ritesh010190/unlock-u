@@ -22,6 +22,7 @@ export const QuesAns: React.FC<any> = (props) => {
 		currentDate,
 		isCheckinSubmitted,
 		isEdit,
+		showQuestionHeading,
 	} = props;
 	const { t } = useTranslation();
 
@@ -29,7 +30,11 @@ export const QuesAns: React.FC<any> = (props) => {
 		<>
 			<Box className='ques-ans-area'>
 				<Box className='ques-ans-head'>
-					<Typography variant='h3'>{t('checkinsHeading')}</Typography>
+					{showQuestionHeading() ? (
+						<Typography variant='h3'>{t('checkinsHeading')}</Typography>
+					) : (
+						<Typography variant='h3'>{t('checkinsHeading2')}</Typography>
+					)}
 					{currentDate.checkInStatus === Enums.STATUS_CHECKED_ID && checkInData.length > 0 && canCheckInEdit() &&
 						<OKRButton handleClick={(e) => editCheckIn()} icon={<EditIcon />} text={t('editLabel')} className={'btn2'}></OKRButton>
 					}
@@ -79,8 +84,8 @@ export const QuesAns: React.FC<any> = (props) => {
 												value={item.checkInDetails}
 												multiline
 												minRows={2}
-												className={currentDate.checkInStatus === Enums.STATUS_CHECKED_ID  && !isEdit ? 'inactive' : ''}
-												disabled={currentDate.checkInStatus === Enums.STATUS_CHECKED_ID  && !isEdit}
+												className={currentDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit ? 'inactive' : ''}
+												disabled={currentDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit}
 												onChange={(e) => handleQuestionChange(e, item, index)}
 											/>
 										) : (
@@ -130,7 +135,7 @@ export const QuesAns: React.FC<any> = (props) => {
 								handleClick={(e) => handleCheckInUpdate(e)}
 								className='button-blue-filled'
 								disabled={currentDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit}
-								text={currentDate.checkInStatus === Enums.STATUS_CHECKED_ID  && !isEdit ? t('submitted') : t('submit')}
+								text={currentDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit ? t('submitted') : t('submit')}
 							/>
 						</Box>
 					</Box>

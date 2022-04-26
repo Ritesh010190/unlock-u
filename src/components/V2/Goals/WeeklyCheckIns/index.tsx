@@ -169,6 +169,13 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		return false;
 	}
 
+	const showQuestionHeading = () => {
+		if(currentDate.startDate === selectedDate.startDate){
+			return true;
+		}
+		return false;
+	}
+
 	const editCheckIn = () => {
 		setIsEdit(true);
 	}
@@ -232,6 +239,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 							currentDate={currentDate}
 							viewToShow={viewToShow}
 							canCheckInEdit={canCheckInEdit}
+							showQuestionHeading={showQuestionHeading}
 							editCheckIn={editCheckIn}
 							isCheckinSubmitted={isCheckinSubmitted}
 							isEdit={isEdit}
