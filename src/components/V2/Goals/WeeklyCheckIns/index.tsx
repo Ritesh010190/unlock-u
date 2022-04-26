@@ -10,6 +10,7 @@ import { QuesAns } from './QuesAns';
 import { getUserName } from '../../../../config/utils';
 import { Enums } from '../../../../config/enums';
 import { WeekRangeTabPanel, WeekRangeTabs } from './WeekRangeTabsScrollar';
+import { useCallback } from 'react';
 
 export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const { userDetail, checkInResult, showApiMsgs } = props;
@@ -18,6 +19,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const [checkInDates, setCheckInDates] = React.useState<any>([]);
 	const handleTabChange = (event: any, newValue: Number) => {
 		setTabSelected(newValue);
+		setIsEdit(false);
 	};
 
 	const [selectedUser, setSelectedUser] = useState<any>({});
@@ -28,6 +30,10 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const [directReporteesLoaded, setDirectReporteesLoaded] = useState<boolean>(false);
 	const [isEdit, setIsEdit] = useState<boolean>(false);
 	const [viewToShow, setViewToShow] = useState<string>('');
+
+	useEffect(() => {
+		isCheckinSubmitted();
+	}, [isEdit])
 
 	useEffect(() => {
 		setSelectedUser(userDetail);
@@ -156,11 +162,12 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		} else {
 			setSelectedUser(user[0]);
 		}
+		setIsEdit(false);
 	}
 
-	const handleGoBack = () => {
+	const handleGoBack = useCallback(() => {
 		setSelectedUser(userDetail);
-	}
+	}, [selectedUser]);
 
 	const canCheckInEdit = () => {
 		if (currentDate.startDate === selectedDate.startDate && selectedUser.employeeId === userDetail.employeeId) {
@@ -169,27 +176,23 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		return false;
 	}
 
-	const showQuestionHeading = () => {
-		if(currentDate.startDate === selectedDate.startDate){
+	const showQuestionHeading = useCallback(() => {
+		if (currentDate.startDate === selectedDate.startDate) {
 			return true;
 		}
 		return false;
-	}
+	}, []);
 
-	const editCheckIn = () => {
-		setIsEdit(true);
-	}
+	const editCheckIn = useCallback(() => {
+		setIsEdit((prev) => !prev);
+	}, [isEdit]);
 
-	const isCheckinSubmitted = () => {
+	const isCheckinSubmitted = useCallback(() => {
 		if (currentDate.checkInStatus === Enums.STATUS_CHECKED_ID || !isEdit) {
 			return true
 		}
 		return false
-	}
-
-	useEffect(() => {
-		isCheckinSubmitted();
-	}, [isEdit])
+	}, []);
 
 	return (
 		<Box className='weekly-check-ins-wrap'>
