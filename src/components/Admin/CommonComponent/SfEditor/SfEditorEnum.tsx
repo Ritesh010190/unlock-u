@@ -14,6 +14,28 @@ export const toolbarDefaultSettings = {
 		},
 	],
 };
+
+export const toolbarProgressSettings = {
+	items: [],
+};
+
+export const toolbarTaggingSettings = {
+	items: [
+		'Bold',
+		'Italic',
+		'Underline',
+		'StrikeThrough',
+		'NumberFormatList',
+		'BulletFormatList',
+		'CreateLink',
+		'Image',
+		{
+			tooltipText: 'Insert Emoticons',
+			template:
+				'<button class="e-tbar-btn e-btn" tabindex="-1" id="custom_tbar"  style="width:100%"><div class="e-tbar-btn-text" style="font-weight: 500;">&#128578;</div></button>',
+		},
+	],
+};
 export const smileys: { [key: string]: string }[] = [
 	{ content: '&#128512;', title: 'Grinning face' },
 	{ content: '&#128513;', title: 'Grinning face with smiling eyes' },

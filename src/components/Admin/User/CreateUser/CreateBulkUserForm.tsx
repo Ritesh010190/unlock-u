@@ -71,7 +71,11 @@ export const CreateBulkUserForm: React.FC<any> = (props) => {
 		const fSize = file.size;
 		const size = Math.round(fSize / 1024);
 		const fileType = file.type;
-		const format = ['application/vnd.ms-excel', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'];
+		const format = [
+			'application/vnd.ms-excel',
+			'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+			'text/csv',
+		];
 		if (size >= 1024) {
 			enqueueSnackbar(t('fileSize1MB'), { variant: 'error', autoHideDuration: 5000 });
 		} else if (!format.includes(fileType.toLowerCase())) {

@@ -15,9 +15,9 @@ import CreateOrganization from '../../Admin/Organizations/CreateOrganization';
 import CreateChild from '../../Admin/Organizations/CreateChild';
 import OrgHeader from '../../Admin/Organizations/OrgHeader';
 import OrganizationChart from '../../Admin/Organizations/OrganizationChart';
-import { Button, Tooltip, Typography } from '@material-ui/core';
+import { Box, Button, Tooltip, Typography } from '@material-ui/core';
 import './style.css';
-import { getLocalStorageItem, removeLocalStorageItem } from '../../../services/StorageService';
+import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
 import { FitToScreenIcon } from '../../../config/svg/ActionSvg';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import noRecordFound from '../../../images/search-placeholder.svg';
@@ -25,7 +25,8 @@ import { EditOrganization } from '../../Admin/Organizations/EditOrganization/Edi
 import { AddTeam } from '../../Admin/Organizations/AddTeam/AddTeam';
 import { DialogComponent } from '../../Admin/CommonComponent/DialogComponent';
 import { Enums } from '../../../config/enums';
-
+import { HOME, USER_VIEW, TEAM_VIEW } from '../../../config/app-url';
+import { useHistory } from 'react-router-dom';
 class Tree extends React.Component {
 	state = {
 		// eslint-disable-next-line react/no-unused-state
@@ -102,6 +103,25 @@ class Tree extends React.Component {
 			this.setState({ ...this.state, anchorEl: null, open: false, openEditOrgDrawer: true });
 		}
 	};
+
+	handleViewOrganisation = (e, currentOrg) => {
+		let selectedOrg = { ...currentOrg };
+		delete selectedOrg['parent'];
+		this.setState({ ...this.state, anchorEl: null, open: false });
+		
+		//Set current organisation
+		setLocalStorageItem('currentOrganisation', JSON.stringify(selectedOrg));
+		// setting redirect url for dashboard teamsOkr tab
+		setLocalStorageItem(
+			'backUrl',
+			JSON.stringify({
+				url: HOME,
+				tabToOpen: 'orgChart',
+			})
+		);
+		this.props.resetOkr();
+		this.props.history.push(TEAM_VIEW);
+	}
 
 	handleCloseModal = async (e, type) => {
 		if (type === 1 && !this.state.modalProps.isCancel) {
@@ -839,6 +859,7 @@ class Tree extends React.Component {
 	render() {
 		const { nodes, links } = this.generateTree();
 		const { rd3tSvgClassName, rd3tGClassName } = this.state;
+		const { location, history } = this.props;
 		const {
 			nodeSvgShape,
 			orientation,
@@ -872,18 +893,17 @@ class Tree extends React.Component {
 					filterSearchValue={filterSearchValue}
 					zoomFit={this.zoomFit}
 				/>
-				<div className='global-header-info'>
-					<div className='fit-screen-action'>
+				<Box className='global-header-info'>
+					<Box className='fit-screen-action'>
 						<Tooltip title={'Zoom to Fit'} arrow>
 							<Button className='fit-to-screen-icon' onClick={() => this.zoomFit(0.75, 500)}>
 								<FitToScreenIcon />
 							</Button>
 						</Tooltip>
-					</div>
-				</div>
-				{console.log('org data====>', orgData)}
+					</Box>
+				</Box>
 				{orgData && orgData.length > 0 ? (
-					<div className={`rd3t-tree-container ${zoomable ? 'rd3t-grabbable' : undefined}`} style={{ height: '100vh' }}>
+					<Box className={`rd3t-tree-container ${zoomable ? 'rd3t-grabbable' : undefined}`} style={{ height: '100vh' }}>
 						<svg className={rd3tSvgClassName} width='100%' height='calc(100% - 210px)'>
 							<NodeWrapper
 								transitionDuration={0}
@@ -914,7 +934,7 @@ class Tree extends React.Component {
 											key={nodeData.id}
 											nodeSvgShape={{ ...nodeSvgShape, ...nodeData.nodeSvgShape }}
 											nodeLabelComponent={{
-												render: <OrganizationChart {...this.props} />,
+												render: <OrganizationChart {...this.props} handleViewOrganisation={this.handleViewOrganisation}/>,
 											}}
 											nodeSize={nodeSize}
 											orientation={orientation}
@@ -937,14 +957,14 @@ class Tree extends React.Component {
 								</g>
 							</NodeWrapper>
 						</svg>
-					</div>
+					</Box>
 				) : (
 					!loaderStatus &&
 					dataFound && (
-						<div className='inner-wrapper' id='custom-scroll'>
-							<div className='welcome-content'>
-								<div align='center'>
-									<div className='no-record-message org-not-found'>
+						<Box className='inner-wrapper' id='custom-scroll'>
+							<Box className='welcome-content'>
+								<Box align='center'>
+									<Box className='no-record-message org-not-found'>
 										<Typography variant='h2' component='h2'>
 											{this.props.t('findMatch')}
 										</Typography>
@@ -958,10 +978,10 @@ class Tree extends React.Component {
 											alt={'nofound'}
 											imagePath={noRecordFound}
 										/>
-									</div>
-								</div>
-							</div>
-						</div>
+									</Box>
+								</Box>
+							</Box>
+						</Box>
 					)
 				)}
 				<Fragment>
@@ -1019,6 +1039,7 @@ class Tree extends React.Component {
 							closeSlider={this.closeDrawer}
 							openDrawer={this.openDrawer}
 							openEditOrgDrawer={this.openEditOrgDrawer}
+							handleViewOrganisation={this.handleViewOrganisation}
 							{...this.props}
 						/>
 					)}

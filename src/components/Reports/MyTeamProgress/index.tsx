@@ -133,16 +133,16 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 			let getFilteredNature = _.filter(selectedNature, 'isChecked');
 			data = {
 				cycleId: Number(cycleId) || 0,
-				cycleStartDate: new Date(cycleStartDate),
-				cycleEndDate: new Date(cycleEndDate),
+				cycleStartDate: cycleStartDate.split('T')[0],
+				cycleEndDate: cycleEndDate.split('T')[0],
 				teamIds: _.map(getFilterList, 'teamId'),
 				okrNatureIds: _.map(getFilteredNature, 'okrNatureId'),
 			};
 		} else {
 			data = {
 				cycleId: Number(cycleId) || 0,
-				cycleStartDate: new Date(cycleStartDate),
-				cycleEndDate: new Date(cycleEndDate),
+				cycleStartDate: cycleStartDate.split('T')[0],
+				cycleEndDate: cycleEndDate.split('T')[0],
 				teamIds: [],
 				okrNatureIds: [],
 			};

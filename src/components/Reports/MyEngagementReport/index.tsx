@@ -150,14 +150,14 @@ const MyEngagementReport: React.FC<any> = (props: any) => {
 			let selectedTeams = [...teams];
 			let getFilterList = _.filter(selectedTeams, 'isChecked');
 			data = {
-				cycleStartDate: new Date(cycleStartDate),
-				cycleEndDate: new Date(cycleEndDate),
+				cycleStartDate: cycleStartDate.split('T')[0],
+				cycleEndDate: cycleEndDate.split('T')[0],
 				teamIds: _.map(getFilterList, 'teamId'),
 			};
 		} else {
 			data = {
-				cycleStartDate: new Date(cycleStartDate),
-				cycleEndDate: new Date(cycleEndDate),
+				cycleStartDate: cycleStartDate.split('T')[0],
+				cycleEndDate: cycleEndDate.split('T')[0],
 				teamIds: [],
 			};
 		}
@@ -270,6 +270,7 @@ const MyEngagementReport: React.FC<any> = (props: any) => {
 				<Box className='reports-head-right'>
 					<ReportFilter
 						{...props}
+						toolTipText={t('filterEngagementTooltip')}
 						isSencondFilters={false}
 						secondFiltersOption={nature}
 						teams={teams}

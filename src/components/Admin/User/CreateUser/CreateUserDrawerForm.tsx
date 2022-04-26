@@ -53,7 +53,7 @@ export const CreateUserDrawerForm: React.FC<any> = (props) => {
 				>
 					<Tab label={t('addUserTabLabelText')} value={0} {...a11yProps(0)} />
 					<Tab label={t('addBulkUserLabel')} value={1} {...a11yProps(1)} />
-					{/* <Tab label={t('bulkEmailUpdateLabel')} value={2} {...a11yProps(2)} /> */}
+					<Tab label={t('bulkEmailUpdateLabel')} value={2} {...a11yProps(2)} />
 				</Tabs>
 			)}
 			<Box className='drawer-tabs-panel'>
@@ -79,7 +79,7 @@ export const CreateUserDrawerForm: React.FC<any> = (props) => {
 						setLoader={setLoader}
 					/>
 				)}
-				{/* {selectedAddNewUserTab === 2 && (
+				{selectedAddNewUserTab === 2 && (
 					<BulkEmailUpdateForm
 						{...props}
 						uploadFileData={uploadFileData}
@@ -88,7 +88,7 @@ export const CreateUserDrawerForm: React.FC<any> = (props) => {
 						setErrorLogMessage={setErrorLogMessage}
 						formError={formError}
 					/>
-				)} */}
+				)} 
 			</Box>
 		</Fragment>
 	);

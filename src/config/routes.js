@@ -4,6 +4,7 @@ import { Switch } from 'react-router-dom';
 import SignIn from '../containers/Guest/SignIn';
 import ForgotPassword from '../containers/Guest/ForgotPassword';
 import MyGoal from '../containers/MyGoal';
+import TeamView from '../containers/TeamView';
 import Header from '../containers/Header';
 import AdminHeader from '../containers/AdminHeader';
 import Dashboard from '../containers/Dashboard';
@@ -31,6 +32,7 @@ import {
 	INSIGHT,
 	VALID_ROUTES,
 	REPORTS,
+	TEAM_VIEW,
 } from './app-url';
 import { updateRoute, changeCycleId } from '../action/common';
 import store from '../store/configureStore';
@@ -195,6 +197,44 @@ export default function AppRoutes(props) {
 					lockedUser: true,
 				})
 			);
+		} else if (urlType === 'notes') {
+			const noteId = urlItem[1] ? parseInt(urlItem[1]) : 0;
+			const goalType = urlItem[2] ? parseInt(urlItem[2]) : 0;
+			const goalId = urlItem[3] ? parseInt(urlItem[3]) : 0;
+			const employeeId = urlItem[4] ? parseInt(urlItem[4]) : 0;
+			if (noteId > 0 && employeeId > 0) {
+				removeLocalStorageItem('currentUser');
+				setLocalStorageItem(
+					'redirectUrl',
+					JSON.stringify({
+						url: USER_VIEW,
+						noteId: noteId,
+						goalType: goalType,
+						goalId: goalId,
+						employeeId: employeeId,
+					})
+				);
+			}
+			setLocalStorageItem('empId', empId);
+		} else if (urlType === 'conversations') {
+			const conversationId = urlItem[1] ? parseInt(urlItem[1]) : 0;
+			const goalType = urlItem[2] ? parseInt(urlItem[2]) : 0;
+			const goalId = urlItem[3] ? parseInt(urlItem[3]) : 0;
+			const employeeId = urlItem[4] ? parseInt(urlItem[4]) : 0;
+			if (conversationId > 0 && employeeId > 0) {
+				removeLocalStorageItem('currentUser');
+				setLocalStorageItem(
+					'redirectUrl',
+					JSON.stringify({
+						url: USER_VIEW,
+						conversationId: conversationId,
+						goalType: goalType,
+						goalId: goalId,
+						employeeId: employeeId,
+					})
+				);
+			}
+			setLocalStorageItem('empId', empId);
 		} else {
 			//==== if user is accessing page and url is exist
 			if (USER_ROUTES.findIndex((item) => item === url) > -1 || ADMIN_ROUTES.findIndex((item) => item === url) > -1) {
@@ -237,7 +277,7 @@ export default function AppRoutes(props) {
 				Boolean(userDetail) &&
 				parseInt(userDetail.employeeId) === parseInt(empId)
 			) {
-				if (getLocalStorageItem('cycleId') !== cycleId || getLocalStorageItem('year') !== year) {
+				if (cycleId && year && (getLocalStorageItem('cycleId') !== cycleId || getLocalStorageItem('year') !== year)) {
 					//in case other cycleId or year
 					//check if cycle id or year is different than current
 					let cycleDetail = JSON.parse(getLocalStorageItem('cycleDetail'));
@@ -261,13 +301,13 @@ export default function AppRoutes(props) {
 						cycleChangedStatus: false,
 					};
 					store.dispatch(changeCycleId(cycleObj));
+					//setLocalStorageItem('otherCycleObjective', JSON.stringify({ cycleId: cycleId, year: year }));
 				}
-				setLocalStorageItem('otherCycleObjective', JSON.stringify({ cycleId: cycleId, year: year }));
 				setRedirectDetails(redirectUrl, empId);
 			} else if (Boolean(redirectUrl) && !Boolean(userDetail)) {
 				setRedirectDetails(redirectUrl, empId);
 				if (Boolean(cycleId) && Boolean(year)) {
-					setLocalStorageItem('otherCycleObjective', JSON.stringify({ cycleId: cycleId, year: year }));
+					//setLocalStorageItem('otherCycleObjective', JSON.stringify({ cycleId: cycleId, year: year }));
 				}
 			} else if (
 				Boolean(redirectUrl) &&
@@ -367,6 +407,7 @@ export default function AppRoutes(props) {
 				{/* <PrivateRoute path={INSIGHT} exact component={Insights} /> */}
 				<PrivateRoute path={REPORTS} exact component={Reports} />
 				<PrivateRoute path={INSIGHT} exact component={Insight} />
+				<PrivateRoute path={TEAM_VIEW} exact component={TeamView} />
 			</RenderRoute>
 		</Switch>
 	);

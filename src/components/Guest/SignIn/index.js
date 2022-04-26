@@ -14,30 +14,58 @@ import { useSnackbar } from 'notistack';
 import { WithoutHttpDefaultOrigin, AZURE_LOGOUTURI } from '../../../config/constant';
 import { callLoginPostAPI } from '../../../config/graph';
 import jwtDecode from 'jwt-decode';
-export default function Login(props) {
-	const { t } = useTranslation();
-	const staticData = {
-		loadingMessage: t('loading'),
-	};
-	const [formData, setFormData] = useState(staticData);
-	const { instance } = useMsal();
-	const { enqueueSnackbar } = useSnackbar();
-	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
+import { azureSignInAction } from '../../../action/signin';
 
-	if (userDetail) {
-		setLocalStorageItem('LoginAs', 'user');
-		props.history.push(HOME);
+const ProfileContent = (props) => {
+	const { t } = useTranslation();
+	const { instance, accounts } = useMsal();
+	const isAuthenticated = useIsAuthenticated();
+	// const signInStatus = getLocalStorageItem('signInStatus');
+	const origin = window.location.host.indexOf('localhost') >= 0 ? WithoutHttpDefaultOrigin : window.location.host;
+
+	const handleApiCalls = (response) => {
+		setLocalStorageItem('tokenId', JSON.stringify(response.idToken));
+					setLocalStorageItem('accessTokenId', JSON.stringify(response.accessToken));
+					// if (!signInStatus) {
+					setLocalStorageItem('signInStatus', 200);
+					const userToken = jwtDecode(getLocalStorageItem('tokenId'));
+					try {
+						props
+							.tenantAction({
+								subDomain: origin,
+								emailId: !!userToken.email ? userToken.email : accounts[0] && accounts[0].username,
+							})
+							.then((resp) => {
+								//avoid multiple calls
+								if (resp.data.status === 200) {
+									props.setFormData({ ...props.formData, loadingMessage: 'Welcome ' + accounts[0].name + '...' });
+									setTimeout(() => {
+										props.azureSignInAction({});
+									}, 3000);
+								} else {
+									if (resp && resp.data && resp.data.messageList && resp.data.messageList.record) {
+										props.setFormData({ ...props.formData, loadingMessage: resp.data.messageList.record });
+									} else {
+										props.setFormData({
+											...props.formData,
+											loadingMessage: t('userNotRegistered', { domainName: origin }),
+										});
+									}
+									setTimeout(() => {
+										props.logoutUser();
+									}, 5000);
+								}
+								setLocalStorageItem(
+									'TenantId',
+									resp !== null && resp.data !== null && resp.data.entity !== null ? resp.data.entity.tenant : ''
+								);
+							});
+					} catch (err) {
+						console.log(err, 'error in try catch tenant api call');
+					}
 	}
 
-	/**
-	 * Renders information about the signed-in user or a button to retrieve data about the user
-	 */
-	const ProfileContent = () => {
-		const { instance, accounts } = useMsal();
-		const isAuthenticated = useIsAuthenticated();
-		const signInStatus = getLocalStorageItem('signInStatus');
-		const origin = window.location.host.indexOf('localhost') >= 0 ? WithoutHttpDefaultOrigin : window.location.host;
-
+	useEffect(() => {
 		if (accounts && accounts[0] && isAuthenticated) {
 			setLocalStorageItem('isAuthenticated', isAuthenticated);
 			setLocalStorageItem('msalAccounts', JSON.stringify(accounts[0]));
@@ -48,46 +76,42 @@ export default function Login(props) {
 					account: accounts[0],
 				})
 				.then((response) => {
-					setLocalStorageItem('tokenId', JSON.stringify(response.idToken));
-					setLocalStorageItem('accessTokenId', JSON.stringify(response.accessToken));
-					if (!signInStatus) {
-						setLocalStorageItem('signInStatus', 200);
-						const userToken = jwtDecode(getLocalStorageItem('tokenId'));
-						props
-							.tenantAction({
-								subDomain: origin,
-								emailId: !!userToken.email ? userToken.email : accounts[0] && accounts[0].username,
-							})
-							.then((resp) => {
-								//avoid multiple calls
-								if (resp.data.status === 200) {
-									setFormData({ ...formData, loadingMessage: 'Welcome ' + accounts[0].name + '...' });
-									setTimeout(() => {
-										props.azureSignInAction({});
-									}, 3000);
-								} else {
-									if (resp && resp.data && resp.data.messageList && resp.data.messageList.record) {
-										setFormData({ ...formData, loadingMessage: resp.data.messageList.record });
-									} else {
-										setFormData({ ...formData, loadingMessage: t('userNotRegistered', { domainName: origin }) });
-									}
-									setTimeout(() => {
-										logoutUser();
-									}, 5000);
-								}
-								setLocalStorageItem(
-									'TenantId',
-									resp !== null && resp.data !== null && resp.data.entity !== null ? resp.data.entity.tenant : ''
-								);
-							})
-							.catch((e) => {
-								console.log(e);
-							});
-					}
+					handleApiCalls(response);
+				})
+				.catch((e) => {
+					instance
+						.acquireTokenRedirect({
+							...loginRequest,
+							account: accounts[0],
+						})
+						.then((response) => {
+							handleApiCalls(response);
+						});
 				});
 		}
-		return <h5 className='card-title'>{formData.loadingMessage}</h5>;
+	}, []);
+
+	return <h5 className='card-title'>{props.formData.loadingMessage}</h5>;
+};
+
+export default function Login(props) {
+	const { t } = useTranslation();
+	const staticData = {
+		loadingMessage: t('loading'),
 	};
+	const [formData, setFormData] = useState(staticData);
+	let multipleApiCallsStop = false;
+	const { instance } = useMsal();
+	const { enqueueSnackbar } = useSnackbar();
+	// const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
+
+	// if (userDetail) {
+	// 	setLocalStorageItem('LoginAs', 'user');
+	// 	props.history.push(HOME);
+	// }
+	/**
+	 * Renders information about the signed-in user or a button to retrieve data about the user
+	 */
 
 	const logoutUser = () => {
 		// const msalAccounts = JSON.parse(getLocalStorageItem('msalAccounts'));
@@ -149,7 +173,7 @@ export default function Login(props) {
 		let id = queryString[1] ? queryString[1] : '';
 
 		const isAuthenticated = getLocalStorageItem('isAuthenticated');
-		console.log('isAuthenticated=', isAuthenticated);
+		console.log('isAuthenticated=', isAuthenticated, 'signInStatus', props.signInStatus);
 		if (id !== '') {
 			callLoginPostAPI(id).then((response) => {
 				if (response.status === 401) {
@@ -282,7 +306,14 @@ export default function Login(props) {
 	return (
 		<section className='sign-in-area'>
 			<AuthenticatedTemplate>
-				<ProfileContent />
+				<ProfileContent
+					tenantAction={props.tenantAction}
+					azureSignInAction={props.azureSignInAction}
+					formData={formData}
+					setFormData={setFormData}
+					logoutUser={logoutUser}
+					staticData={staticData}
+				/>
 			</AuthenticatedTemplate>
 
 			<UnauthenticatedTemplate>
