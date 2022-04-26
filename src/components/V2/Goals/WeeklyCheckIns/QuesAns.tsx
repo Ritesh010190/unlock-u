@@ -3,76 +3,138 @@ import { Box, List, ListItem, TextField, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../../../Common/OKRButton';
 import NotYetCheckedIn from '../../../../images/not-yet-checked-in.svg';
+import CheckInsMissed from '../../../../images/check-ins-missed.svg';
 import { AnimatedIcon } from '../../../Common/AnimatedIcon';
+import { CancelIcon } from '../../../../config/svg/Action';
+import { TickIcon } from '../../../Admin/svg/CommonSvgIcon';
+import { EditIcon, RefreshIcon } from '../../../../config/svg/CommonSvg';
+import { Enums } from '../../../../config/enums';
 
 export const QuesAns: React.FC<any> = (props) => {
+	const {
+		checkInData,
+		handleQuestionChange,
+		handleCheckInUpdate,
+		handleCancelUpdate,
+		canCheckInEdit,
+		viewToShow,
+		editCheckIn,
+		currentDate,
+		isCheckinSubmitted,
+		isEdit,
+	} = props;
 	const { t } = useTranslation();
 
 	return (
 		<>
 			<Box className='ques-ans-area'>
-				<Typography variant='h3'>Reasons to be proud of this week?</Typography>
-				<List component='ul' disablePadding className='ques-ans-list'>
-					<ListItem>
-						<Typography variant='h3'>What are the Projects or Items completed this week?</Typography>
-						<Box className='ans-box'>
-							<TextField
-								value={`I only completed half of the tasks I promised, didn't get a workout, and didn't make much progress on a major project. On this, I'll speak with you. Here is the meeting request.`}
-								multiline
-								rows={2}
+				<Box className='ques-ans-head'>
+					<Typography variant='h3'>{t('checkinsHeading')}</Typography>
+					{currentDate.checkInStatus === Enums.STATUS_CHECKED_ID && checkInData.length > 0 && canCheckInEdit() &&
+						<OKRButton handleClick={(e) => editCheckIn()} icon={<EditIcon />} text={t('editLabel')} className={'btn2'}></OKRButton>
+					}
+				</Box>
+
+				{viewToShow === 'missed' ? (
+					<Box className='checkins-no-data'>
+						<Box className='no-record'>
+							<AnimatedIcon
+								className='no-record-img'
+								width={'212'}
+								type='image/svg+xml'
+								alt={'Not Yet Checked In'}
+								imagePath={CheckInsMissed}
+							/>
+							<Typography variant='h2'>{t('itwasMissedPrimaryText')}</Typography>
+							<Typography>{t('itwasMissedSecondaryText')}</Typography>
+						</Box>
+					</Box>
+				) : viewToShow === 'noYetChecked' ? (
+					<Box className='ques-ans-area'>
+						{/* <Typography variant='h3'>Reasons to be proud of this week?</Typography> */}
+						<Box className='checkins-no-data'>
+							<Box className='no-record'>
+								<AnimatedIcon
+									className='no-record-img'
+									width={'296'}
+									type='image/svg+xml'
+									alt={'Not Yet Checked In'}
+									imagePath={NotYetCheckedIn}
+								/>
+								<Typography variant='h2'>{t('notYetCheckedInPrimaryText')}</Typography>
+								<Typography>{t('notYetCheckedInSecondaryText')}</Typography>
+							</Box>
+						</Box>
+					</Box>
+				) : (
+					<List component='ul' disablePadding className='ques-ans-list'>
+						{checkInData &&
+							checkInData.length > 0 &&
+							checkInData.map((item: any, index: number) => (
+								<ListItem key={index}>
+									<Typography variant='h3'>{item.checkInPoints}</Typography>
+									<Box className='ans-box'>
+										{canCheckInEdit() ? (
+											<TextField
+												value={item.checkInDetails}
+												multiline
+												minRows={2}
+												className={currentDate.checkInStatus === Enums.STATUS_CHECKED_ID  && !isEdit ? 'inactive' : ''}
+												disabled={currentDate.checkInStatus === Enums.STATUS_CHECKED_ID  && !isEdit}
+												onChange={(e) => handleQuestionChange(e, item, index)}
+											/>
+										) : (
+											<Typography variant='body2'>{item.checkInDetails ? item.checkInDetails : '--'}</Typography>
+										)}
+									</Box>
+									{/* <Box className='action-btn'>
+										{canCheckInEdit() && (
+											<Box className='ans-edit-actions'>
+												<OKRButton
+													className='task-edit-cancel'
+													icon={<CancelIcon />}
+													handleClick={(e) => {
+														handleCancelUpdate(e, index);
+													}}
+												/>
+												<OKRButton
+													className='task-edit-save'
+													icon={<TickIcon />}
+													handleClick={(e) => {
+														handleCheckInUpdate(item, 'singleCheckIn', index);
+													}}
+												/>
+											</Box>
+										)}
+										<Typography variant='body2' className='saving-changes'>
+											{item.isSaving && (
+												<>
+													<RefreshIcon />
+													{t('savingChangesText')}
+												</>
+											)}
+										</Typography>
+									</Box> */}
+								</ListItem>
+							))}
+					</List>
+				)}
+
+				{canCheckInEdit() && checkInData && checkInData.length > 0 && (
+					<Box className='ques-ans-list-bottom'>
+						<Box className='ques-ans-notes'>
+							<Typography dangerouslySetInnerHTML={{ __html: t('checkinNotes') }}></Typography>
+						</Box>
+						<Box className='ques-and-action'>
+							<OKRButton
+								handleClick={(e) => handleCheckInUpdate(e)}
+								className='button-blue-filled'
+								disabled={currentDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit}
+								text={currentDate.checkInStatus === Enums.STATUS_CHECKED_ID  && !isEdit ? t('submitted') : t('submit')}
 							/>
 						</Box>
-					</ListItem>
-					<ListItem>
-						<Typography variant='h3'>What are some of the Learnings and Problems faced?</Typography>
-						<Box className='ans-box'>
-							<TextField
-								value={`It was a crisis. I was in Customer Care so I got the call. I spent an hour on the phone calming our client down`}
-								multiline
-								rows={2}
-							/>
-						</Box>
-					</ListItem>
-					<ListItem>
-						<Typography variant='h3'>What are the Projects or Items to be completed next week?</Typography>
-						<Box className='ans-box'>
-							<TextField placeholder={`Write Your Plan`} multiline rows={2} />
-						</Box>
-					</ListItem>
-					<ListItem>
-						<Typography variant='h3'>Do you see any red flags to achieve your future projects?</Typography>
-						<Box className='ans-box'>
-							<TextField placeholder={`Write Your Plan`} multiline rows={2} />
-						</Box>
-					</ListItem>
-				</List>
-				<Box className='ques-ans-list-bottom'>
-					<Box className='ques-ans-notes'>
-						<Typography>
-							<strong>Note:</strong> Once submitted, you will not be able to modify it. Everyone will be able to see
-							your check-ins.
-						</Typography>
 					</Box>
-					<Box className='ques-and-action'>
-						<OKRButton className='button-blue-filled' text={t('saveBtn')} />
-					</Box>
-				</Box>
-			</Box>
-			<Box className='ques-ans-area'>
-				<Typography variant='h3'>Reasons to be proud of this week?</Typography>
-				<Box className='checkins-no-data'>
-					<Box className='no-record'>
-						<AnimatedIcon
-							className='no-record-img'
-							width={'296'}
-							type='image/svg+xml'
-							alt={'Not Yet Checked In'}
-							imagePath={NotYetCheckedIn}
-						/>
-						<Typography variant='h2'>Not yet Checked-In</Typography>
-						<Typography>Remind Afolabi for his thoughts of the week.</Typography>
-					</Box>
-				</Box>
+				)}
 			</Box>
 		</>
 	);

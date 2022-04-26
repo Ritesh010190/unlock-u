@@ -2088,7 +2088,7 @@
 				// 		line-height: 1.25;
 				// 	}
 				// }
-				p{
+				p {
 					width: 100%;
 					padding: 0.25em 1.142em 0.3em 2.285em;
 					@include transition;
@@ -2261,8 +2261,8 @@
 				}
 			}
 			&:hover,
-			&.Mui-selected{
-				background-color: #D5E7FD;
+			&.Mui-selected {
+				background-color: #d5e7fd;
 				border-color: $color1;
 				.MuiTab-wrapper {
 					svg {
@@ -2273,6 +2273,24 @@
 							stroke: $color1;
 						}
 					}
+				}
+			}
+		}
+		&.check-ins-tab {
+			.MuiBadge-badge {
+				margin-right: -4px;
+				svg {
+					width: auto;
+					height: auto;
+					path {
+						fill: $backgroundColor1;
+						&:first-child {
+							fill: #cd6830;
+						}
+					}
+				}
+				&::after {
+					display: none;
 				}
 			}
 		}

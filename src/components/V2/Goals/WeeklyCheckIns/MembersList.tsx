@@ -2,97 +2,85 @@ import { Avatar, Box, List, ListItem, Tooltip, Typography } from '@material-ui/c
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import NotesImg from '../../../../images/search-placeholder.svg';
+import NotesImg from '../../../../images/no-direct-reportees.svg';
 import { AnimatedIcon } from '../../../Common/AnimatedIcon';
+import { Enums } from '../../../../config/enums';
 
 export const MembersList: React.FC<any> = (props) => {
+	const { directReportees, directReporteesLoaded, getUserName, handleUserClick } = props;
 	const { t } = useTranslation();
 
 	return (
 		<Box className='reportees-members'>
-			<Typography variant='h5'>My Team</Typography>
-
-			<List component='ul' disablePadding className='reportees-members-list'>
-				<ListItem>
-					<Box className='member-info-wrap'>
-						<Box className='member-img'>
-							<Avatar alt={''} src={''}>
-								SG
-							</Avatar>
-						</Box>
-						<Box className='member-info'>
-							<Tooltip arrow title={''}>
-								<Typography variant='h4'>Samuel Olukoju</Typography>
-							</Tooltip>
-							<Tooltip arrow title={''}>
-								<Typography variant='body2'>Human Resource Manager</Typography>
-							</Tooltip>
-						</Box>
-					</Box>
-					<Box className='member-status'>
-						<Tooltip arrow title={`${t('notYetCheckedInLabel')}`} classes={{ popper: 'tooltip-layout4' }}>
-							<Typography className='week-status not-yet-checked'></Typography>
-						</Tooltip>
-						<Tooltip arrow title={`${t('checkedInMissedLabel')}`} classes={{ popper: 'tooltip-layout4' }}>
-							<Typography className='week-status checked-in-missed'></Typography>
-						</Tooltip>
-						<Tooltip arrow title={`${t('checkedInLabel')}`} classes={{ popper: 'tooltip-layout4' }}>
-							<Typography className='week-status checked-in'></Typography>
-						</Tooltip>
-
-						<Tooltip arrow title={`${t('checkedInMissedLabel')}`} classes={{ popper: 'tooltip-layout4' }}>
-							<Typography className='week-status checked-in-missed'></Typography>
-						</Tooltip>
-					</Box>
-				</ListItem>
-				<ListItem>
-					<Box className='member-info-wrap'>
-						<Box className='member-img'>
-							<Avatar alt={''} src={''}>
-								SG
-							</Avatar>
-						</Box>
-						<Box className='member-info'>
-							<Tooltip arrow title={'SMAMUEL SAMUEL DFR SMAMUEL SAMUEL DFR'} classes={{ popper: 'tooltip-layout4' }}>
-								<Typography variant='h4'>SMAMUEL SAMUEL DFR...</Typography>
-							</Tooltip>
-							<Tooltip
-								arrow
-								title={'Human Resource Manager SDER >Human Resource Manager SDER'}
-								classes={{ popper: 'tooltip-layout4' }}
-							>
-								<Typography variant='body2'>Human Resource Manager SDER...</Typography>
-							</Tooltip>
-						</Box>
-					</Box>
-					<Box className='member-status'>
-						<Tooltip arrow title={`${t('notYetCheckedInLabel')}`} classes={{ popper: 'tooltip-layout4' }}>
-							<Typography className='week-status not-yet-checked'></Typography>
-						</Tooltip>
-						<Tooltip arrow title={`${t('checkedInLabel')}`} classes={{ popper: 'tooltip-layout4' }}>
-							<Typography className='week-status checked-in'></Typography>
-						</Tooltip>
-						<Tooltip arrow title={`${t('checkedInMissedLabel')}`} classes={{ popper: 'tooltip-layout4' }}>
-							<Typography className='week-status checked-in-missed'></Typography>
-						</Tooltip>
-						<Tooltip arrow title={`${t('checkedInNoDataLabel')}`} classes={{ popper: 'tooltip-layout4' }}>
-							<Typography className='week-status checked-no-data'></Typography>
-						</Tooltip>
-					</Box>
-				</ListItem>
-			</List>
-
-			<Box className='no-record'>
-				<AnimatedIcon
-					className='no-record-img'
-					width={'193'}
-					type='image/svg+xml'
-					alt={'No Conversation Available'}
-					imagePath={NotesImg}
-				/>
-				<Typography variant='h2'>No Direct Reportees</Typography>
-				<Typography>However you can search for anyone and view their check-ins</Typography>
-			</Box>
+			{directReportees && directReportees.length > 0 && directReporteesLoaded && (
+				<>
+					<Typography variant='h5'>{t('myTeamLabel')}</Typography>
+					<List component='ul' disablePadding className='reportees-members-list'>
+						{directReportees.map((item: any) => (
+							<ListItem key={item.employeeId} onClick={() => handleUserClick(item, true)}>
+								<Box className='member-info-wrap'>
+									<Box className='member-img'>
+										{item.imagePath && item.imagePath.trim() !== '' ? (
+											<Avatar className='user-avatar' key={`user-avtar`} src={item.imagePath} />
+										) : item.firstName ? (
+											<Avatar className='user-avatar' key={`user-avtar`}>
+												{getUserName(item)}
+											</Avatar>
+										) : (
+											<Avatar className='user-avatar' key={`user-avtar`}></Avatar>
+										)}
+									</Box>
+									<Box className='member-info'>
+										<Tooltip
+											arrow
+											title={
+												(item?.firstName + item?.lastName).length > 22 ? item?.firstName + ' ' + item?.lastName : ''
+											}
+										>
+											<Typography variant='h4'>{`${item.firstName} ${item.lastName}`} </Typography>
+										</Tooltip>
+										<Tooltip arrow title={item?.designation.length > 30 ? item.designation : ''}>
+											<Typography variant='body2'>{item.designation}</Typography>
+										</Tooltip>
+									</Box>
+								</Box>
+								<Box className='member-status'>
+									{item.checkInStatus.map((item: any, index:number) => (
+										<Tooltip key={index} arrow title={`${item.checkInStatus}`} classes={{ popper: 'tooltip-layout4' }}>
+											<Typography
+												className={`week-status ${
+													item.checkInStatusId === Enums.CHECKED_IN_MISSED
+														? 'checked-in-missed'
+														: item.checkInStatusId === Enums.NOT_YET_CHECKED_IN
+														? 'not-yet-checked'
+														: item.checkInStatusId === Enums.STATUS_CHECKED_ID
+														? 'checked-in'
+														: item.checkInStatusId === Enums.CHECKED_IN_NO_DATA
+														? 'checked-no-data'
+														: ''
+												}`}
+											></Typography>
+										</Tooltip>
+									))}
+								</Box>
+							</ListItem>
+						))}
+					</List>
+				</>
+			)}
+			{directReporteesLoaded && !directReportees.length && (
+				<Box className='no-record'>
+					<Typography variant='h2'>No Direct Reportees</Typography>
+					<Typography>However you can search for anyone and view their check-ins</Typography>
+					<AnimatedIcon
+						className='no-record-img'
+						width={'300'}
+						type='image/svg+xml'
+						alt={'No Conversation Available'}
+						imagePath={NotesImg}
+					/>
+				</Box>
+			)}
 		</Box>
 	);
 };

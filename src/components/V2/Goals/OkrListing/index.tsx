@@ -255,6 +255,9 @@ export const OkrListing: React.FC<any> = (props) => {
 				setTabValue(2);
 			} else if (backUrl.tabToOpen && backUrl.tabToOpen === 'orgChart') {
 				removeLocalStorageItem('backUrl');
+				setTabValue(4);
+			} else if (backUrl.tabToOpen && backUrl.tabToOpen === 'checkIn') {
+				removeLocalStorageItem('backUrl');
 				setTabValue(3);
 			}
 		}
@@ -1940,7 +1943,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		if (props.alignmentFilterData) {
 			return (
 				<Box className='goal-okr-filter alignment-map-filter'>
-					{tabValue !== 3 && (
+					{(tabValue !== 3 && tabValue !== 4) && (
 						<AlignmentMapFilter
 							setCardDashboard={setCardDashboard}
 							viewName={tabButtonFilter}
@@ -2055,7 +2058,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			window.scrollTo({ top: 0 });
 			props.resetAlignment();
 		}
-		const tabToOpen = newValue === 2 ? 'directReport' : newValue === 1 ? 'TEAMSOKR' : newValue === 0;
+		const tabToOpen = newValue === 2 ? 'directReport' : newValue === 1 ? 'TEAMSOKR' : newValue === 3 ? 'checkIn' : newValue === 4 ? 'orgChart' : newValue === 0;
 		setLocalStorageItem(
 			'globalBackUrl',
 			JSON.stringify({
@@ -2185,6 +2188,7 @@ export const OkrListing: React.FC<any> = (props) => {
 							isTeamTabVisible={isTeamTabVisible}
 							tabValue={tabValue}
 							userDetail={userDetail}
+							{...props}
 						/>
 						{!showAddGoal && (
 							<Box className='goal-okr-filter'>
@@ -2323,7 +2327,13 @@ export const OkrListing: React.FC<any> = (props) => {
 							/>
 						</OkrTabPanel>
 						<OkrTabPanel value={tabValue} index={3}>
-							<WeeklyCheckIns {...props} />
+							<WeeklyCheckIns 
+								{...props}
+								userDetail={userDetail}
+								year={year}
+								cycleId={currentCycleId}
+								showApiMsgs={showApiMsgs}
+							/>
 						</OkrTabPanel>
 						<OkrTabPanel value={tabValue} index={4}>
 							<OrganisationChart {...props} isOrgDashboard={true} />

@@ -309,13 +309,21 @@
 /**member list css start here**/
 .reportees-members {
 	margin-top: 2.25em;
-	padding: 0 0.625em;
+
+	> h5 {
+		padding: 0 0.625em !important;
+	}
 	.reportees-members-list {
 		margin-top: 0.625em;
 		li {
-			padding: 0px;
+			padding: 10px 0.625em;
 			align-items: flex-start;
-			margin-bottom: 1.5625em;
+			margin-bottom: 8px;
+			@include border-radius(6px);
+			cursor: pointer;
+			&:hover {
+				background: $backgroundColor2;
+			}
 			.member-info-wrap {
 				@include flex;
 				align-items: flex-start;
@@ -328,6 +336,15 @@
 						height: 30px;
 						font-size: $textSize2;
 						font-weight: $fontWeightMed;
+					}
+				}
+				.member-info {
+					h4,
+					p {
+						max-width: 190px;
+						text-overflow: ellipsis;
+						white-space: nowrap;
+						overflow: hidden;
 					}
 				}
 			}
@@ -344,8 +361,9 @@
 		}
 	}
 	.no-record {
-		margin-top: 1.25em;
+		margin-top: 2.25em;
 		text-align: center;
+		padding: 0 30px;
 		object {
 			margin-bottom: 15px;
 		}
@@ -353,8 +371,20 @@
 }
 /* Weekly Checkins Questions Answers */
 .ques-ans-area {
+	.ques-ans-head {
+		@include flex;
+		justify-content: space-between;
+		.btn2 {
+			svg {
+				margin-right: 5px;
+				path {
+					fill: $color1;
+				}
+			}
+		}
+	}
 	.ques-ans-list {
-		padding: 1em 0 1em 2.625em;
+		padding: 1.25em 0 1em 2.625em;
 		li {
 			position: relative;
 			padding: 1.75em 2em 2.25em;
@@ -364,9 +394,14 @@
 			background: #f4f8ff;
 			@include border-radius(6px);
 			.ans-box {
-				margin-top: 0.5em;
+				margin-top: 15px;
 				.MuiFormControl-root {
 					min-width: 100%;
+				}
+				.inactive {
+					textarea {
+						background: $color5 !important;
+					}
 				}
 				.MuiInputBase-root {
 					padding: 0;
@@ -393,7 +428,80 @@
 						}
 					}
 				}
+				.MuiTypography-body2 {
+					font-size: $textSize3;
+					line-height: 19px;
+					color: $color3;
+					font-weight: normal;
+				}
 			}
+			.action-btn {
+				@include flex;
+				width: 100%;
+				justify-content: flex-end;
+				margin-top: -2px;
+				padding-right: 5px;
+				.ans-edit-actions {
+					@include flex;
+					button {
+						padding: 0.1em;
+						min-width: auto;
+						border-radius: 0px 0px 4px 4px;
+						svg {
+							width: 12px;
+							height: 12px;
+							path {
+								fill: $color1;
+							}
+						}
+						&.task-edit-save {
+							background: $color1;
+							svg {
+								width: 14px;
+								height: 14px;
+								path {
+									fill: $backgroundColor1;
+								}
+							}
+						}
+						&.task-edit-cancel {
+							margin-right: 2px;
+							color: $color2Light1;
+							svg {
+								path {
+									fill: $color2Light1;
+									stroke: $color2Light1;
+								}
+							}
+							&:hover {
+								background-color: transparent;
+								svg {
+									path {
+										fill: $color3;
+										stroke: $color3;
+									}
+								}
+							}
+						}
+					}
+				}
+				.saving-changes {
+					text-transform: uppercase;
+					font-weight: 700;
+					color: $color3Light2;
+					@include flex;
+					align-items: center;
+					padding-top: 5px;
+					svg {
+						width: 14px;
+						margin-right: 7px;
+						path {
+							fill: $color3;
+						}
+					}
+				}
+			}
+
 			&:before {
 				margin-right: 0.875em;
 				z-index: 1;
@@ -432,10 +540,11 @@
 		@include flex;
 		justify-content: space-between;
 		align-items: center;
+		padding-left: 2.625em;
 		.ques-ans-notes {
 			max-width: 366px;
 			p {
-				font-size: $textSize2;
+				font-size: $textSize3;
 				font-style: italic;
 				font-weight: $fontWeightMed;
 				line-height: $lineHeightH5;
@@ -461,27 +570,26 @@
 	}
 }
 .tabScroller {
-	width: 100%;
-	//max-width: calc(100% - 410px);
-	//max-width: 627px;
-	background: #f8f9fb;
-	padding: 5px;
-	@include border-radius(100px);
+	width: auto;
+	max-width: 610px;
 	margin-top: 0.625em;
+	@include flex;
 	.MuiTabs-root {
 		min-height: 36px;
+		background: #f8f9fb;
+		padding: 0px;
+		@include border-radius(100px);
 	}
 	.MuiTab-root {
-		//background: #f8f9fb;
-		//padding: 0.78em 2em 0.78em 0.78em;
-		padding: 11px 17px;
+		padding: 10px 6px;
 		@include border-radius(100px);
-		font-size: $textSize3;
+		font-size: $textSize2;
+		font-weight: $fontWeightMed;
 		line-height: $lineHeightSmall;
 		text-transform: uppercase !important;
 		color: $color3;
 		min-width: 130px;
-		margin: 0 2px;
+		margin: 5px 2px;
 		min-height: 36px;
 		opacity: 1;
 		.MuiTab-wrapper {
@@ -489,15 +597,27 @@
 		}
 		&.Mui-selected {
 			background-color: $backgroundColor1;
-			box-shadow: 2px 2px 10px rgba(41, 41, 41, 0.12);
-			color: #292929;
+			@include box-shadow(2px 2px 10px $color3Light4);
+			color: $color1;
 		}
 	}
 	.MuiTabScrollButton-root {
-		width: 30px;
+		width: 36px;
+		.MuiTouchRipple-root {
+			display: none;
+		}
 	}
-	.MuiTabScrollButton-root.Mui-disabled {
-		opacity: 0.3;
+	.MuiTabScrollButton-root {
+		opacity: 1;
+		svg {
+			font-size: 1.5em;
+		}
+		&.Mui-disabled {
+			opacity: 1;
+			svg {
+				opacity: 0.2 !important;
+			}
+		}
 	}
 	.MuiTabs-indicator {
 		display: none;
