@@ -150,7 +150,7 @@ export const Goals: React.FC<any> = (props) => {
 				fetchOkr(true);
 			}
 		} else if (!getCycle?.cycleId || !getCycle) {
-			props.getOnboardingCount();
+			isGuidedTourShow === 'true' && props.getOnboardingCount();
 			props.getOkrMasterData();
 			props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
 			fetchOkr(true);
