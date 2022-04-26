@@ -16,6 +16,7 @@ import {
 	OkrTask,
 	okrNote,
 	okrConversation,
+	okrCheckins,
 } from './url';
 
 export const NOTIFICATION = `${NOTIFICATION_BASE_URL}/Notifications`;
@@ -248,3 +249,9 @@ export const GET_CONVERSATION_BY_ID = `${okrConversation}/conversation/IsEmploye
 export const GET_CONVERSATION = `${okrConversation}/conversation`;
 export const UPLOAD_CONVERSATION_FILES = `${okrConversation}/conversation/UploadConversation`;
 export const LIKE_CONVERSATION = `${okrConversation}/conversation/like`;
+
+//Checkins
+export const CHECKINSTATUS = `${okrCheckins}/checkIn/IsCheckInSubmitted`;
+export const CHECKINDATES = `${okrCheckins}/checkIn/CheckInWeeklyDates`;
+export const CHECKINDATA = `${okrCheckins}/checkIn`;
+export const DIRECT_REPORTEES = `${okrCheckins}/checkIn/directreports`;

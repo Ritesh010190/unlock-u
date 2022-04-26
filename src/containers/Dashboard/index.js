@@ -60,6 +60,11 @@ import {
 	resetTasks,
 	postProgressConversation,
 	getConversationById,
+	isCheckinSubmitted,
+	getCheckInWeeklyDates,
+	getCheckInData,
+	updateCheckInData,
+	getUserDirectEmployees,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import { addAlignmentFilter, updateObjetciveDueDate } from '../../action/alignment';
@@ -198,6 +203,7 @@ const mapStateToProps = (state) => {
 		conversationList: state.cfrReducer.conversationList,
 		getConversationStatus: state.cfrReducer.getConversationStatus,
 		listOrgResult: state.organizationReducer.listOrgResult,
+		checkInResult: state.okrReducer.checkInData,
 	};
 };
 
@@ -321,6 +327,11 @@ const mapDispatchToProps = (dispatch) =>
 			getLicenseDetails,
 			getMasterData,
 			fetchOrgCompleted,
+			isCheckinSubmitted,
+			getCheckInWeeklyDates,
+			getCheckInData,
+			updateCheckInData,
+			getUserDirectEmployees,
 		},
 		dispatch
 	);
