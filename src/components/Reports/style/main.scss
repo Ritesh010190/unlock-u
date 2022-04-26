@@ -1,131 +1,12 @@
-@import url('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,500;0,600;0,700;0,900;1,400&display=swap');
-
 @import '../../../styles/sass-utils/variables';
-
-@import '../../../styles/base/reset';
-@import '../../../styles/base/typography';
-@import '../../../styles/base/keyFrames';
-
-@import '../../Admin/styles/tabs.scss';
-@import '../../Admin/styles/button.scss';
-@import '../../Admin/styles/popperMenu.scss';
-@import '../../Admin/styles/header.scss';
-@import '../../Admin/styles/tabsHeader.scss';
-@import '../../Admin/styles/drawer.scss';
-@import '../../Admin/styles/editor.scss';
 @import './circular.scss';
 
-.main-wrapper {
-	max-width: 100%;
-	min-height: calc(100vh + 3em);
-	padding: $headerHeight 0 3em;
-	position: relative;
-	z-index: 1;
-}
 .reports-wrapper {
 	.page-content-wrapper {
 		padding: 0 60px;
 	}
 	.page-subheader {
 		padding-bottom: 1.5em;
-	}
-}
-
-/*matrial overwrite css*/
-body.admin-body-class {
-	font-family: $FontFamilyPrimary !important;
-	font-weight: $fontRegular;
-	line-height: $lineHeight2;
-	background: $secondaryColor2;
-	.MuiAvatar-colorDefault {
-		font-family: $FontFamilyPrimary;
-	}
-	.MuiListItemIcon-root {
-		min-width: auto;
-	}
-	.MuiListItemText-root {
-		margin: 0px;
-	}
-	.MuiChip-root {
-		background: $otherColor16;
-		min-height: 16px;
-		min-width: 3.0625em;
-		@include border-radius(10px);
-		padding: 2px 7px 2px;
-		height: auto;
-		.MuiChip-label {
-			font-size: $fontSize6;
-			font-weight: $fontBold;
-			line-height: $lineHeight7;
-			font-family: $FontFamilyPrimary;
-			padding: 0px;
-			display: block;
-			text-align: center;
-			margin-top: -0.01em;
-			text-transform: uppercase;
-		}
-		&.chip-star {
-			position: relative;
-			padding-right: 14px;
-			sup {
-				position: absolute;
-				right: 7px;
-				top: 0;
-			}
-		}
-		&.chip-avatar {
-			padding: 0px 7px 0 0;
-			border-radius: 100px;
-			max-width: 200px;
-			background: $otherColor24;
-			.MuiChip-avatar {
-				margin: 0px 9px 0 0px;
-				border: 1.4px solid $whiteColor;
-				color: $otherColor25;
-				background: $otherColor24;
-				font-weight: $fontBold;
-				font-size: $fontSize6;
-				line-height: 24px;
-				width: 26px;
-				height: 26px;
-				.MuiAvatar-img {
-					@include border-radius(100%);
-				}
-			}
-			.MuiChip-deleteIcon {
-				display: flex;
-				align-items: center;
-				justify-content: center;
-				margin: 0 0 0 7px;
-				width: 16px;
-				height: 16px;
-				svg {
-					width: 8px;
-					height: 8px;
-					path {
-						stroke: $primaryColor2;
-						stroke-width: 3px;
-					}
-				}
-				&:hover {
-					svg {
-						path {
-							fill: $otherColor11;
-							stroke: $otherColor11;
-						}
-					}
-				}
-			}
-			.MuiChip-label {
-				font-size: $fontSize5;
-				line-height: $lineHeight6;
-				color: $otherColor25;
-				margin: 0;
-			}
-		}
-	}
-	.MuiBackdrop-root {
-		background: $primaryColor2Light3;
 	}
 }
 
@@ -330,41 +211,6 @@ body.admin-body-class {
 	@include justify-content(center);
 }
 
-/**popper team menu css start here**/
-.popper-menu {
-	&.popper-team-menu {
-		min-width: 270px;
-		max-width: 270px;
-		margin-left: -135px;
-		.MuiAvatar-root {
-			width: 31px;
-			height: 24px;
-			@include border-radius(168px);
-			font-size: $fontSize6;
-			font-weight: $fontBold;
-			&.all-team {
-				background: $otherColor15;
-				svg {
-					max-width: 13px !important;
-					max-height: 13px !important;
-				}
-			}
-		}
-		.MuiPaper-root {
-			//margin-top: -0.5625em;
-			.connnector-icon {
-				left: 4.25em;
-				right: auto;
-			}
-			ul {
-				li {
-					padding-left: 0.625em;
-					padding-right: 0.625em;
-				}
-			}
-		}
-	}
-}
 .title-center {
 	text-align: center;
 }
