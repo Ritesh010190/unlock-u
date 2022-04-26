@@ -203,6 +203,8 @@ export const UPDATE_USERS_STATUS = 'UPDATE_USERS_STATUS';
 
 export const REFETCH_LICENCE_DETAIL = 'REFETCH_LICENCE_DETAIL';
 
+export const REFETCH_USER_DETAIL = 'REFETCH_USER_DETAIL';
+
 /**========================== Users END ================================**/
 
 /**======================= PEOPLE ======================================= */

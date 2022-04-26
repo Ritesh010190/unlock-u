@@ -155,6 +155,15 @@ export default function usersReducer(state = INITIAL_STATE, action) {
 				licenseDetails: {},
 			};
 		}
+		case actionTypes.REFETCH_USER_DETAIL: {
+			return {
+				...state,
+				listUserPending: false,
+	listUsersSuccess: false,
+	listUsersResult: [],
+	listUsersError: '',
+			};
+		}
 		default:
 			return state;
 	}

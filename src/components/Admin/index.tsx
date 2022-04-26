@@ -30,6 +30,7 @@ export const Admin: React.FC<any> = (props: any) => {
 
 	const handleTabChange = (event: any, newValue: Number) => {
 		setTabSelected(newValue);
+		props.refetchUserDetails();
 	};
 
 	useEffect(() => {

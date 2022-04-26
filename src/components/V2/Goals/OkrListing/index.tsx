@@ -118,6 +118,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	const [loader, setLoader] = useState<boolean>(false);
 	const [standAloneKRDetail, setStandAloneKRDetail] = useState<any>({ actionType: '', okr: {}, kr: {} });
 	const [selectedGoalDetail, setSelectedGoalDetail] = useState<any>(null);
+	const cycleId = getLocalStorageItem('cycleId') || 0;
 	const [modalProps, setModalProps] = useState<any>({
 		open: false,
 		type: '',
@@ -898,7 +899,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			props.filterMyOkr(updatedList);
 			setShowEditLoader({ status: '', id: 0 });
 
-			const data = `empId=${userDetail.employeeId}&cycle=${currentCycleId}&year=${selectedYear}`;
+			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			props.getDashboardProgress(data, true);
 			props.getDeltaScore(data, false);
 			setProgressUpdated(true);
