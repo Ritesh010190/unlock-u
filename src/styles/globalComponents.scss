@@ -159,6 +159,13 @@
 		padding-top: 0.5em;
 		visibility: visible;
 		opacity: 1;
+		align-items: center;
+		p{
+			font-style: italic;
+			font-size: $textSize3;
+			text-transform: lowercase;
+			color: $color9;
+		}
 		&.hidden-actions {
 			button {
 				visibility: hidden;
