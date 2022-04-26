@@ -193,16 +193,16 @@ const TeamReports = (props: any) => {
 		if (anchorEl) {
 			data = {
 				cycleId: Number(cycleId) || 0,
-				cycleStartDate: new Date(cycleStartDate),
-				cycleEndDate: new Date(cycleEndDate),
+				cycleStartDate: cycleStartDate.split('T')[0],
+				cycleEndDate: cycleEndDate.split('T')[0],
 				teamIds: _.map(getFilterList, 'teamId') || [],
 				okrNatureIds: [],
 			};
 		} else {
 			data = {
 				cycleId: Number(cycleId) || 0,
-				cycleStartDate: new Date(cycleStartDate),
-				cycleEndDate: new Date(cycleEndDate),
+				cycleStartDate: cycleStartDate.split('T')[0],
+				cycleEndDate: cycleEndDate.split('T')[0],
 				teamIds: teamList ? teamList : [],
 				okrNatureIds: [],
 			};
@@ -215,6 +215,8 @@ const TeamReports = (props: any) => {
 			setReportsData(apiRes.data.entity);
 			if (currentTeamList.length === 1) {
 				setCheckedTeam(currentTeamList);
+			} else {
+				setCheckedTeam([]);
 			}
 
 			let myOrgs = apiRes.data?.entity.teamOrgMemberProgressDetails.map((org: any) => {
@@ -312,6 +314,7 @@ const TeamReports = (props: any) => {
 						</span>
 					</Typography>
 					<RadialChart
+						isTeamReport={true}
 						{...props}
 						t={t}
 						teamOkrProgress={true}

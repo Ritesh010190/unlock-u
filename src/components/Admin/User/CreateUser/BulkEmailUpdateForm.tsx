@@ -8,10 +8,18 @@ import { ErrorIcon } from '../../svg/formElementIcons';
 import { useSnackbar } from 'notistack';
 import { DialogComponent } from '../../CommonComponent/DialogComponent';
 import exportFromJSON from 'export-from-json';
-import { BulkCsvTemplateUrl } from '../../../../config/url';
+import { BulkEmailCsvTemplateUrl } from '../../../../config/url';
 
 export const BulkEmailUpdateForm: React.FC<any> = (props) => {
-	const { errorLogMessage, setErrorLogMessage, uploadFileData, setUploadFileData, formError } = props;
+	const {
+		errorLogMessage,
+		setErrorLogMessage,
+		uploadFileData,
+		setUploadFileData,
+		formError,
+		setValidationInProgress,
+		setLoader,
+	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
 	const inputFileRef = useRef<HTMLInputElement>(null);
@@ -34,9 +42,13 @@ export const BulkEmailUpdateForm: React.FC<any> = (props) => {
 		if (file.fileName) {
 			const formData = new FormData();
 			formData.append('formFile', file.filePath);
-			const response = await props.validateBulkFileUpload(formData);
+			const response = await props.validateBulkEmailsUpload(formData);
 			if (Boolean(response) && response.data && response.data && response.data.status === 200) {
 				// setUploadFileData({ ...uploadFileData, filePath: '', fileName: '', fileUploaded: false });
+				setValidationInProgress(false);
+				setLoader(false);
+				setUploadFileData({ ...uploadFileData, filePath: file.filePath, fileName: file.fileName, fileUploaded: true });
+				showApiMsgs(t('bulkEmailsSuccess'), 'success');
 				return response.data;
 			} else if (response.data.status === 400) {
 				if (response.data.entity && response.data.entity.bulkErrors.length > 0) {
@@ -57,7 +69,11 @@ export const BulkEmailUpdateForm: React.FC<any> = (props) => {
 		const fSize = file.size;
 		const size = Math.round(fSize / 1024);
 		const fileType = file.type;
-		const format = ['application/vnd.ms-excel', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'];
+		const format = [
+			'application/vnd.ms-excel',
+			'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+			'text/csv',
+		];
 		if (size >= 1024) {
 			enqueueSnackbar(t('fileSize1MB'), { variant: 'error', autoHideDuration: 5000 });
 		} else if (!format.includes(fileType.toLowerCase())) {
@@ -101,10 +117,10 @@ export const BulkEmailUpdateForm: React.FC<any> = (props) => {
 			<Box className='bulk-user-content'>
 				<Box className='upload-head'>
 					<Typography variant='h5'>
-						<Link target='_blank' rel='noopener noreferrer' href={BulkCsvTemplateUrl}>
+						<Link target='_blank' rel='noopener noreferrer' href={BulkEmailCsvTemplateUrl}>
 							{t('downloadTemplate')}
 						</Link>{' '}
-						<span dangerouslySetInnerHTML={{ __html: t('bulkUploadHeading') }}></span>
+						<span dangerouslySetInnerHTML={{ __html: t('bulkUpdateHeading') }}></span>
 					</Typography>
 				</Box>
 				<Box
@@ -171,10 +187,10 @@ export const BulkEmailUpdateForm: React.FC<any> = (props) => {
 					</Typography>
 					<List component='ul'>
 						<ListItem>
-							<Typography variant='subtitle1'>{t('bulkUploadEmailNotify')}</Typography>
+							<Typography variant='subtitle1'>{t('bulkUpdateEmailNotify')}</Typography>
 						</ListItem>
 						<ListItem>
-							<Typography variant='subtitle1'>{t('bulkUploadNotificationText')}</Typography>
+							<Typography variant='subtitle1'>{t('bulkUpdateNotificationText')}</Typography>
 						</ListItem>
 					</List>
 				</Box>

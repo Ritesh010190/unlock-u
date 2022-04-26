@@ -64,10 +64,12 @@ import {
 	changeUsersRole,
 	changeUsersReportingTo,
 	uploadUser,
+	uploadEmails,
 	downloadUserSample,
 	getLicenseDetails,
 	refetchLicenceDetails,
 	validateBulkFileUpload,
+	validateBulkEmailsUpload,
 } from '../../action/users';
 import { bindActionCreators } from 'redux';
 import { withRouter } from 'react-router-dom';
@@ -196,6 +198,7 @@ const mapDispatchToProps = (dispatch) =>
 			changeUsersRole,
 			changeUsersReportingTo,
 			uploadUser,
+			uploadEmails,
 			downloadUserSample,
 			getPermissions,
 			getEmployeePermission,
@@ -232,6 +235,7 @@ const mapDispatchToProps = (dispatch) =>
 			deleteTeam,
 			assignedEmployeeTeam,
 			validateBulkFileUpload,
+			validateBulkEmailsUpload,
 		},
 		dispatch
 	);

@@ -76,32 +76,37 @@ body {
 		font-size: $textSize1;
 		color: $color3;
 	}
-	.MuiTypography-h1 {
+	.MuiTypography-h1,
+	.long-text h1 {
 		font-size: $heading1textSize;
 		font-weight: $fontWeightBold;
 		line-height: $lineHeightH1;
 		padding: 0;
 	}
-	.MuiTypography-h2 {
+	.MuiTypography-h2,
+	.long-text h2 {
 		font-size: $heading2textSize;
 		font-weight: $fontWeightBold;
 		line-height: $lineHeightH2;
 		padding: 0;
 	}
-	.MuiTypography-h3 {
+	.MuiTypography-h3,
+	.long-text h3 {
 		font-size: $heading3textSize;
 		font-weight: $fontWeightMed;
 		line-height: $lineHeightH3;
 		padding: 0;
 	}
-	.MuiTypography-h4 {
+	.MuiTypography-h4,
+	.long-text h4 {
 		font-size: $heading4textSize;
 		font-weight: $fontWeightMed;
 		line-height: $lineHeightH4;
 		padding: 0;
 		color: $color3;
 	}
-	.MuiTypography-h5 {
+	.MuiTypography-h5,
+	.long-text h5 {
 		font-size: $heading5textSize;
 		line-height: $lineHeightH5;
 		font-weight: $fontWeightMed;

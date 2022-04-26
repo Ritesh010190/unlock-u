@@ -53,7 +53,6 @@ export const CreateUserForm: React.FC<any> = (props) => {
 		roleId: false,
 	});
 	const { t } = useTranslation();
-	const loggedInUserDetail = getUserDetails();
 	const [isEditField, setIsEditField] = useState<boolean>(false);
 	useEffect(() => {
 		if (licenseDetailsStatus === '' && (!licenseDetails || Object.keys(licenseDetails).length === 0)) {
@@ -557,18 +556,6 @@ export const CreateUserForm: React.FC<any> = (props) => {
 										}
 									/>
 								</Box>
-								{/*isEditForm === true ? (
-								<Box className='field-col2 mng-permission-link'>
-									<OKRButton
-										icon={<RolePermissionIcon />}
-										text={t('managePermissionsLabel')}
-										className='btn-link'
-									></OKRButton>
-									<Typography variant='subtitle1'>{t('managePermissionsHelpText')}</Typography>
-								</Box>
-							) : (
-								<></>
-							)*/}
 							</Box>
 						</Box>
 					)}

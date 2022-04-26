@@ -20,6 +20,9 @@ import {
 	deleteProfilePicAPI,
 	getLicenseAPI,
 	validateBulkFileUploadAPI,
+	validateBulkEmailsUploadAPI,
+	uploadEmailsAPI,
+	getUserDetailsApi,
 } from '../services/UsersService';
 import { showLoader } from './common';
 
@@ -153,6 +156,12 @@ export const uploadUser = (data) => {
 	};
 };
 
+export const uploadEmails = (data) => {
+	return () => {
+		return uploadEmailsAPI(data);
+	};
+};
+
 export const getDesignation = (data) => {
 	return () => {
 		return getDesignationAPI(data);
@@ -231,5 +240,17 @@ export const refetchLicenceDetails = (error) => ({
 export const validateBulkFileUpload = (data) => {
 	return () => {
 		return validateBulkFileUploadAPI(data);
+	};
+};
+
+export const validateBulkEmailsUpload = (data) => {
+	return () => {
+		return validateBulkEmailsUploadAPI(data);
+	};
+};
+
+export const getUserDetails = (data) => {
+	return () => {
+		return getUserDetailsApi(data);
 	};
 };
