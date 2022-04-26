@@ -33,7 +33,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		isCheckinSubmitted();
-	}, [isEdit])
+	}, [isEdit]);
 
 	useEffect(() => {
 		setSelectedUser(userDetail);
@@ -70,7 +70,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 				setDirectReportees(directEmployeeRes.data.entityList);
 			}
 		}
-	}
+	};
 
 	const fetchCheckInData = async () => {
 		let data = `empId=${selectedUser.employeeId}&startDate=${selectedDate.startDate}&endDate=${selectedDate.endDate}`;
@@ -81,16 +81,16 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 				return {
 					...item,
 					historyText: item.checkInDetails,
-					employeeId: selectedUser.employeeId
-				}
+					employeeId: selectedUser.employeeId,
+				};
 			});
 			setCheckInData(updateResponse);
 			props.showLoader(false);
 		}
-	}
+	};
 
 	const getCheckInDates = async () => {
-		let empId = `empId=${selectedUser.employeeId}`
+		let empId = `empId=${selectedUser.employeeId}`;
 		props.showLoader(true);
 		let response = await props.getCheckInWeeklyDates(empId);
 		if (response.data.status === Enums.STATUS_SUCCESS) {
@@ -103,12 +103,12 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 				setCurrentDate(getLastDate);
 			}
 		}
-	}
+	};
 
 	const handleSelectDate = (e: React.ChangeEvent<HTMLInputElement>, checkInDate: any) => {
 		e.preventDefault();
 		setSelectedDate(checkInDate);
-	}
+	};
 
 	const handleQuestionChange = (e: any, checkInQuestion: any, index: number) => {
 		const { value, name } = e.target;
@@ -116,7 +116,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		checkInDataClone[index].checkInDetails = value;
 		// checkInDataClone[index].isEdited = true;
 		setCheckInData(checkInDataClone);
-	}
+	};
 
 	const handleCancelUpdate = (e: any, index: number) => {
 		e.preventDefault();
@@ -124,7 +124,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		checkInDataClone[index].checkInDetails = checkInDataClone[index].history || '';
 		// checkInDataClone[index].isEdited = false;
 		setCheckInData(checkInDataClone);
-	}
+	};
 
 	const handleCheckInUpdate = async (e: any) => {
 		let setCheckInDataCopy = [...checkInData];
@@ -139,7 +139,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 				setIsEdit(false);
 			}
 		}
-	}
+	};
 
 	const handleAPImessages = (messageList: any, variant: any) => {
 		const responseAPI = messageList;
@@ -150,10 +150,10 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 
 	const checkIfNotLoggedInUser = () => {
 		if (selectedUser.employeeId !== userDetail.employeeId) {
-			return true
-		};
-		return false
-	}
+			return true;
+		}
+		return false;
+	};
 
 	const onSelectedUser = (user: any, isDirectReportee?: boolean) => {
 		if (isDirectReportee) {
@@ -163,7 +163,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 			setSelectedUser(user[0]);
 		}
 		setIsEdit(false);
-	}
+	};
 
 	const handleGoBack = useCallback(() => {
 		setSelectedUser(userDetail);
@@ -174,7 +174,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 			return true;
 		}
 		return false;
-	}
+	};
 
 	const showQuestionHeading = useCallback(() => {
 		if (currentDate.startDate === selectedDate.startDate) {
@@ -189,16 +189,18 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 
 	const isCheckinSubmitted = useCallback(() => {
 		if (currentDate.checkInStatus === Enums.STATUS_CHECKED_ID || !isEdit) {
-			return true
+			return true;
 		}
-		return false
+		return false;
 	}, []);
 
 	return (
 		<Box className='weekly-check-ins-wrap'>
 			<Box className='check-ins-head'>
 				<Typography variant='h3'>{t('weeklyCheckInsHead')}</Typography>
-				<Typography variant='h5' className={props.checkInResult?.isAlert ? 'red' : ''}>{checkInResult.remainingDays}</Typography>
+				<Typography variant='h5' className={props.checkInResult?.isAlert ? 'red' : ''}>
+					{checkInResult.remainingDays}
+				</Typography>
 			</Box>
 			<Box className='check-ins-content'>
 				<Box className='col-two-third'>
@@ -206,13 +208,15 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 						{selectedUser && selectedUser.imagePath && selectedUser.imagePath.trim() !== '' ? (
 							<Avatar className='user-avatar' key={`user-avtar`} src={selectedUser.imagePath} />
 						) : selectedUser && selectedUser.firstName ? (
-							<Avatar className='user-avatar' key={`user-avtar`}>{getUserName(selectedUser)}</Avatar>
+							<Avatar className='user-avatar' key={`user-avtar`}>
+								{getUserName(selectedUser)}
+							</Avatar>
 						) : (
 							<Avatar className='user-avatar' key={`user-avtar`}></Avatar>
 						)}
 
 						<Box className='user-info-details'>
-							{checkIfNotLoggedInUser() &&
+							{checkIfNotLoggedInUser() && (
 								<Box className='back-to-main'>
 									<Typography variant='body2'>
 										<Link onClick={handleGoBack} className='back-to-main-link'>
@@ -221,8 +225,10 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 										{t('watchingCheckins', { name: `${selectedUser.firstName} ${selectedUser.lastName}` })}
 									</Typography>
 								</Box>
-							}
-							<Typography variant='h4'>{selectedUser.firstName} {selectedUser.lastName}</Typography>
+							)}
+							<Typography variant='h4'>
+								{selectedUser.firstName} {selectedUser.lastName}
+							</Typography>
 							<Typography variant='body2'>{selectedUser.designation}</Typography>
 							<WeekRangeTabs
 								{...props}
