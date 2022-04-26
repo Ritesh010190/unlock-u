@@ -10,7 +10,7 @@ import { useTranslation } from 'react-i18next';
 const getTourBand = (props: any, t: any) => {
 	const theme = createTheme({
 		typography: {
-			fontFamily: ['DM Sans', 'sans-serif'].join(','),
+			fontFamily: ['Lato', 'sans-serif'].join(','),
 		},
 	});
 

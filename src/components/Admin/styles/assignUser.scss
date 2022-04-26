@@ -1,4 +1,4 @@
-@import '../../../styles/globalVariable.scss';
+@import '../../../styles/sass-utils/variables';
 .assign-users {
 	.assign-users-inner {
 		@include flex;
