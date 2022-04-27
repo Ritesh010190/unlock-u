@@ -322,6 +322,9 @@
 			@include border-radius(6px);
 			cursor: pointer;
 			&:hover {
+				background: $color10;
+			}
+			&.selected {
 				background: $backgroundColor2;
 			}
 			.member-info-wrap {
