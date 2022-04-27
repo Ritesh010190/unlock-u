@@ -61,7 +61,7 @@ export class Line extends SampleBase {
 										? this.props.maxValueRecord.progress < 50
 											? this.props.maxValueRecord.progress + 50
 											: this.props.maxValueRecord.progress + 100
-										: this.props.maxValueRecord.progress + 10,
+										: this.props.maxValueRecord.progress + 30,
 									majorTickLines: { width: 0 },
 									minorTickLines: { width: 0 },
 									interval: (Math.ceil(this.props.maxValueRecord.progress / 100) * 100) / 5,
