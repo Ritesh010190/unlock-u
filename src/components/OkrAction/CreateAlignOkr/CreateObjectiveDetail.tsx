@@ -448,7 +448,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 							tooltipClassName='tooltip-layout1 tooltip-layout-button'
 							buttonType='createOkr'
 						/> */}
-						<OKRButton className='button-blue-text' text={t('saveAsDraft')} />
+						<OKRButton className='button-blue-text' text={t('saveAsDraft')} handleClick={(e:any) => {handleSaveObjective(e,3)}} />
 						<Typography>{t('orLabel')}</Typography>
 						<OKRButton
 							className='button-blue-filled'

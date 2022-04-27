@@ -650,7 +650,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				return hasPendingKr(objective, kr, addbtn);
 			}
 		} else if (
-			objective.goalTypeId === 2 &&
+			(objective.goalTypeId === 2 || objective.goalTypeId === 0) &&
 			(objective.owner === userDetail.employeeId || objective.createdBy === userDetail.employeeId)
 		) {
 			return hasPendingKr(objective, kr, addbtn);
