@@ -10,7 +10,7 @@
 			color: $color3;
 			opacity: 0.5;
 			margin-left: 0.625em;
-			line-height: $lineHeightH4;
+			line-height: 24px;
 		}
 		.red {
 			color: $backgroundColor6;
@@ -322,6 +322,9 @@
 			@include border-radius(6px);
 			cursor: pointer;
 			&:hover {
+				background: $color10;
+			}
+			&.selected {
 				background: $backgroundColor2;
 			}
 			.member-info-wrap {
@@ -381,6 +384,13 @@
 					fill: $color1;
 				}
 			}
+			&.Mui-disabled {
+				svg {
+					path {
+						fill: rgba(0, 0, 0, 0.26);
+					}
+				}
+			}
 		}
 	}
 	.ques-ans-list {
@@ -393,7 +403,7 @@
 			align-items: unset;
 			background: #f4f8ff;
 			@include border-radius(6px);
-			.qa-list-index{
+			.qa-list-index {
 				margin-right: 1em;
 				position: absolute;
 				right: 100%;

@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { Badge, Box, Tab, Tabs, Tooltip } from '@material-ui/core';
 import { AllOkrsIcon, TeamIcon, DirectReportsIcon, CheckInsIcon } from '../../../../config/svg/MyGoalSvg';
-import { InfoIcon, OrgChartIcon } from '../../../../config/svg/CommonSvg';
+import { CheckinInfoIcon, InfoIcon, OrgChartIcon } from '../../../../config/svg/CommonSvg';
 
 export const OkrTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;
@@ -54,7 +54,7 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 				icon={<CheckInsIcon />}
 				label={
 					<>
-						<Badge badgeContent={props.checkInResult?.isAlert && <InfoIcon />}>{t('checkInsLabel')}</Badge>
+						<Badge badgeContent={props.checkInResult?.isAlert && <CheckinInfoIcon />}>{t('checkInsLabel')}</Badge>
 					</>
 				}
 				value={3}
