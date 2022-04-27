@@ -851,17 +851,39 @@ export const ObjectiveList: React.FC<any> = (props) => {
 						<List component='ul'>
 							<ListItem className='okr-col1 okr-drag-wrap'>
 								<Box className='okr-col1-left'>
-									{okrMasterData &&
-										okrMasterData?.okrNature &&
-										okrMasterData?.okrNature.length &&
-										okrMasterData?.okrNature.map((item: any, index: number) => (
-											<Box className='okr-nature-type-tag' key={index}>
-												{okr?.goalNatureId === item.okrNatureId && (
-													<Typography className='operational'>{item.name}</Typography>
-												)}
-											</Box>
-										))}
-
+									<Box className='okr-status-info'>
+										{!isLocked && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
+											<Tooltip
+												title={`This item will be available till ${getMonthDate(
+													listOkrResult.goalSubmitDate
+												)}. Submit it, if you want to keep it.`}
+												arrow
+											>
+												<Chip className='draft-chip' label={t('draft')} />
+											</Tooltip>
+										) : !isLocked && okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE && okr?.isLastStatusDraft ? (
+											<Tooltip
+												title={`This item will be available till ${getMonthDate(
+													listOkrResult.goalSubmitDate
+												)}. Submit it, if you want to keep it.`}
+												arrow
+											>
+												<Chip className='draft-chip' label={t('draft')} />
+											</Tooltip>
+										) : (
+											<></>
+										)}
+										{okrMasterData &&
+											okrMasterData?.okrNature &&
+											okrMasterData?.okrNature.length &&
+											okrMasterData?.okrNature.map((item: any, index: number) => (
+												<Box className='okr-nature-type-tag' key={index}>
+													{okr?.goalNatureId === item.okrNatureId && (
+														<Typography className='operational'>{item.name}</Typography>
+													)}
+												</Box>
+											))}
+									</Box>
 									<Box className='okr-objective' onClick={(e) => handleUserClickOnCard(e, okr)}>
 										<Box
 											onClick={(e) => {
@@ -962,13 +984,13 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												)}
 											</Box>
 										)}
-										{!isLocked && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
+										{/* {!isLocked && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
 											getActionRequiredOkr()
 										) : !isLocked && okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE && okr?.isLastStatusDraft ? (
 											getActionRequiredOkr()
 										) : (
 											<></>
-										)}
+										)} */}
 										{!showArchiveList &&
 										!isLocked &&
 										!currentUser &&
@@ -1789,44 +1811,46 @@ export const ObjectiveList: React.FC<any> = (props) => {
 					</Collapse>
 					{okr.expand && (
 						<Box className='drafted-okr-actions' onClick={handleUserClickOnCard}>
-							<Box>
-								{!showArchiveList && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT && !isLocked ? (
-									<Fragment>
-										<OKRButton
-											className='button-blue-text draft-btn'
-											icon={<SaveAsDraft />}
-											text={t('saveAsDraft')}
-											handleClick={(e: any) => checkNewKrChanges(e, okr, 3)}
-										/>
-										<OKRButton
+							{/* <Box> */}
+							{!showArchiveList && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT && !isLocked ? (
+								<Fragment>
+									<OKRButton
+										className='button-blue-text draft-btn'
+										//icon={<SaveAsDraft />}
+										text={t('saveAsDraft')}
+										handleClick={(e: any) => checkNewKrChanges(e, okr, 3)}
+									/>
+									{/* <OKRButton
 											handleClick={(e: any) => handleDeleteOkr(e, okr, '', 5)}
 											className='button-gray-text draft-delete-btn'
 											icon={<DeleteIcon />}
 											text={t('deleteDraft')}
-										/>
-									</Fragment>
-								) : showArchiveList &&
-								  okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE &&
-								  okr?.isLastStatusDraft &&
-								  !isLocked ? (
-									<Fragment>
-										<OKRButton
-											className='button-blue-text draft-btn'
-											icon={<SaveAsDraft />}
-											text={t('saveAsDraft')}
-											handleClick={(e: any) => checkNewKrChanges(e, okr, 3)}
-										/>
-										<OKRButton
+										/> */}
+									<Typography>{t('orLabel')}</Typography>
+								</Fragment>
+							) : showArchiveList &&
+							  okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE &&
+							  okr?.isLastStatusDraft &&
+							  !isLocked ? (
+								<Fragment>
+									<OKRButton
+										className='button-blue-text draft-btn'
+										icon={<SaveAsDraft />}
+										text={t('saveAsDraft')}
+										handleClick={(e: any) => checkNewKrChanges(e, okr, 3)}
+									/>
+									{/* <OKRButton
 											handleClick={(e: any) => handleDeleteOkr(e, okr, '', 5)}
 											className='button-gray-text draft-delete-btn'
 											icon={<DeleteIcon />}
 											text={'Delete Draft'}
-										/>
-									</Fragment>
-								) : (
-									<></>
-								)}
-							</Box>
+										/> */}
+									<Typography>{t('orLabel')}</Typography>
+								</Fragment>
+							) : (
+								<></>
+							)}
+							{/* </Box> */}
 							{!isLocked &&
 								((okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE && okr?.myGoalsDetails.length) ||
 									(okr?.goalStatusId !== Enums.GOAL_STATUS_ARCHIVE &&
@@ -1834,14 +1858,14 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											isAddClicked ||
 											(okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE && okr?.isLastStatusDraft)))) && (
 									<Box onClick={handleUserClickOnCard}>
-										<OKRButton
+										{/* <OKRButton
 											className='button-blue-text'
 											text={'Cancel'}
 											handleClick={(e: any) => saveChanges(e, okr, 1)}
-										/>
+										/> */}
 										<OKRButton
 											className='button-blue-filled'
-											text={t('saveAndExitBtn')}
+											text={t('createObjective')}
 											handleClick={(e: any) => checkNewKrChanges(e, okr, 2)}
 										/>
 									</Box>
