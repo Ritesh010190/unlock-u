@@ -1,5 +1,6 @@
 @import '../../../styles/sass-utils/variables';
-@import './circular.scss';
+@import './circular';
+@import './filter';
 
 .reports-wrapper {
 	.page-content-wrapper {
@@ -157,7 +158,8 @@
 	justify-content: center;
 	padding: 100px 60px;
 	min-height: calc(100vh - 165px);
-	background-image: url(../../Admin/images/blank-screen-bg2.svg), url(../../Admin/images/blank-screen-bg.svg);
+	background-image: url(../../../components/Admin/images/blank-screen-bg2.svg),
+		url(../../../components/Admin/images/blank-screen-bg.svg);
 	background-position: left bottom, center bottom;
 	background-repeat: no-repeat, no-repeat;
 	.no-record-message {
