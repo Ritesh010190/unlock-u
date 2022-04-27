@@ -42,6 +42,7 @@ export const QuesAns: React.FC<any> = (props) => {
 							icon={<EditIcon />}
 							text={t('editResponses')}
 							className={'btn2'}
+							disabled={isEdit}
 						></OKRButton>
 					)}
 				</Box>

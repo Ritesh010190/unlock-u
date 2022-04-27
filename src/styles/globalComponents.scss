@@ -167,7 +167,8 @@
 			color: $color9;
 		}
 		&.hidden-actions {
-			button {
+			button,
+			p {
 				visibility: hidden;
 				opacity: 0;
 				transition: visibility 0.3s linear, opacity 0.3s linear;
