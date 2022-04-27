@@ -237,6 +237,11 @@ export const refetchLicenceDetails = (error) => ({
 	error,
 });
 
+export const refetchUserDetails = (error) => ({
+	type: actionTypes.REFETCH_USER_DETAIL,
+	error,
+});
+
 export const validateBulkFileUpload = (data) => {
 	return () => {
 		return validateBulkFileUploadAPI(data);

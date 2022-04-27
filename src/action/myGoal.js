@@ -55,6 +55,11 @@ import {
 	getNoteByIdAPI,
 	getConversationByIdAPI,
 	myTeamGoalAPI,
+	checkInStatus,
+	checkInDates,
+	checkInData,
+	postCheckInAPI,
+	getReportingEmployeeDataAPI,
 } from '../services/OkrService';
 import { showLoader } from './common';
 
@@ -848,3 +853,58 @@ export const dispatchLoader = (loader) => {
 		dispatch(showLoader(loader));
 	}
 }
+
+/** Checkins */
+
+const fetchCheckinStatusPending = () => ({
+	type: actionTypes.CHECKIN_STATUS_PENDING,
+});
+const fetchCheckinStatusCompleted = (payload) => ({
+	type: actionTypes.CHECKIN_STATUS_SUCCESS,
+	payload,
+});
+const fetchCheckinStatusFailed = (error) => ({
+	type: actionTypes.CHECKIN_STATUS_FAILED,
+	error,
+});
+
+export const isCheckinSubmitted = (data) => {
+	return (dispatch) => {
+		dispatch(fetchCheckinStatusPending());
+		return checkInStatus(data)
+			.then((response) => {
+				if (response.status === 200 || response.status === 204) {
+					dispatch(fetchCheckinStatusCompleted(response.data));
+				} else {
+					dispatch(fetchCheckinStatusFailed('error'));
+				}
+			})
+			.catch((error) => {
+				dispatch(fetchCheckinStatusFailed(error));
+			});
+	};
+};
+
+export const getCheckInWeeklyDates = (data) => {
+	return () => {
+		return checkInDates(data);
+	};
+};
+
+export const getCheckInData = (data) => {
+	return () => {
+		return checkInData(data);
+	};
+};
+
+export const getUserDirectEmployees = (data) => {
+	return () => {
+		return getReportingEmployeeDataAPI(data);
+	};
+};
+
+export const updateCheckInData = (data, type) => {
+	return () => {
+		return postCheckInAPI(data);
+	};
+};

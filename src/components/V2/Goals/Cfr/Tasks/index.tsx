@@ -39,24 +39,11 @@ export const Tasks: React.FC<any> = (props) => {
 	const currentUser = getCurrentUserDetails();
 
 	React.useEffect(() => {
-		if (isTaskEdited && !addTaskChanged) {
+		if (isTaskEdited) {
 			setShowDialog(true);
 			setTaskText('');
 		}
-		if (taskText) {
-            setAddTaskChanged(true);
-        } else {
-            setAddTaskChanged(false);
-        }
 	}, [taskText]);
-
-	React.useEffect(() => {
-        if (addTaskChanged) {
-            setIsTaskEdited(true);
-        } else {
-            setIsTaskEdited(false);            
-        }
-    }, [addTaskChanged])
 
 	const handleListClick = (e:any) => {
 		setShowDialog(true);
@@ -291,6 +278,7 @@ export const Tasks: React.FC<any> = (props) => {
 							showEditor={false}
 							setShowEditor={() => { }}
 							maxLength={150}
+							isAdded={true}
 						/>
 						<Box className='task-help-text'>
 							<Typography className='helper-text'>
