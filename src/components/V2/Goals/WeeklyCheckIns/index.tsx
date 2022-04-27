@@ -176,12 +176,12 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		return false;
 	};
 
-	const showQuestionHeading = useCallback(() => {
+	const showQuestionHeading = () => {
 		if (currentDate.startDate === selectedDate.startDate) {
 			return true;
 		}
 		return false;
-	}, []);
+	};
 
 	const editCheckIn = useCallback(() => {
 		setIsEdit((prev) => !prev);
