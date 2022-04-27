@@ -145,10 +145,26 @@ export const ObjectiveList: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		let isConversationRedirection = getLocalStorageItem('isConversationRedirection');
-		if (props.listOkrSuccess === 'success' && listOkrResult.myGoalOkrResponses.length && !isConversationRedirection) {
-			if (getLocalStorageItem('conversationHighlight')) {
-				setLocalStorageItem('isConversationRedirection', 'true');
-				getConversationById();
+		if (currentUser) {
+			if (props.listOkrSuccess === 'success' &&
+				listOkrResult.myGoalOkrResponses.length &&
+				!isConversationRedirection &&
+				listOkrResult.myGoalOkrResponses[0].employeeId !== userDetail?.employeeId
+			) {
+				if (getLocalStorageItem('conversationHighlight')) {
+					setLocalStorageItem('isConversationRedirection', 'true');
+					getConversationById();
+				}
+			}
+		} else {
+			if (props.listOkrSuccess === 'success' &&
+				listOkrResult.myGoalOkrResponses.length &&
+				!isConversationRedirection
+			) {
+				if (getLocalStorageItem('conversationHighlight')) {
+					setLocalStorageItem('isConversationRedirection', 'true');
+					getConversationById();
+				}
 			}
 		}
 	}, [props.listOkrSuccess]);
