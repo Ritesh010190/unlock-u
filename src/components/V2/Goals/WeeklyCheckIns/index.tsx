@@ -67,7 +67,14 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		if (directEmployeeRes.data.status === Enums.STATUS_SUCCESS) {
 			setDirectReporteesLoaded(true);
 			if (directEmployeeRes.data.entityList.length) {
-				setDirectReportees(directEmployeeRes.data.entityList);
+				let directReportees = directEmployeeRes.data.entityList.map((item: any) => {
+					if (item.employeeId === selectedUser.item.employeeId) {
+						item.isSelected = true;
+					} else {
+						item.isSelected = false;
+					}
+				});
+				setDirectReportees(directReportees);
 			}
 		}
 	};
