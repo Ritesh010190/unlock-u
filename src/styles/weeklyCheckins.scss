@@ -321,7 +321,9 @@
 			margin-bottom: 8px;
 			@include border-radius(6px);
 			cursor: pointer;
-			&:hover,
+			&:hover {
+				background: $color10;
+			}
 			&.selected {
 				background: $backgroundColor2;
 			}
