@@ -51,7 +51,7 @@ describe('<ImportObjective />', () => {
 		const butonWrapper = component.find('.okr-keys-cycle');
 		const button = butonWrapper.find(Button);
 		const className = button.prop('className');
-		expect(className).toEqual('btn3 btn-collapsed');
+		expect(className).toEqual('btn-blue-chip expand');
 		component.unmount();
 	});
 

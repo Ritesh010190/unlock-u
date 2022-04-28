@@ -105,7 +105,7 @@ export default function CustomDomain(props) {
 								</FormControl>
 								<Typography className='info-domain'>https://domain.unlockokr.com</Typography>
 
-								<Button className='btn1 login-btn' disabled={!formData.formValid}>
+								<Button className='btn-primary login-btn' disabled={!formData.formValid}>
 									{t('continue')}
 								</Button>
 								<Link to='/login'>{t('back')}</Link>

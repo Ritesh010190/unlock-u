@@ -771,9 +771,9 @@ function getFirstRowTemplate(okr: any, relaxMapContext: any) {
 				</Box>
 				<Box className='card-toggle'>
 					{okr?.isPrivate === false ? (
-						<OKRButton className='button-gray-kr ' text={'Individual'} icon={<IndividualSmallIcon />} />
+						<OKRButton className='btn-gray-chip ' text={'Individual'} icon={<IndividualSmallIcon />} />
 					) : (
-						<OKRButton className='button-gray-kr ' text={'Private'} icon={<PrivateIcon />} />
+						<OKRButton className='btn-gray-chip ' text={'Private'} icon={<PrivateIcon />} />
 					)}
 					{checkPermission(props.getPermissionResult?.employeePermissions, editOkrs) ? (
 						<Box className='okr-field-actions' onClick={openSettingsDrawer.bind(context)}>

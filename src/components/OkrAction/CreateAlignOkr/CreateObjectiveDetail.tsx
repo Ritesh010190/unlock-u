@@ -433,7 +433,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 						justifyContent='flex-end'
 					>
 						<OKRButton
-							className='button-blue-text create-add-another'
+							className='btn-link create-add-another'
 							icon={<AddIconSvg />}
 							text={t('createAddAnother')}
 							disabled={isDisabled() || isAutoSaving || formSubmit || objectiveDetail?.objectiveName?.trim() === ''}
@@ -449,7 +449,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 							buttonType='createOkr'
 						/>
 						<OKRButton
-							className='button-blue-filled'
+							className='btn-primary'
 							text={t('createObjective')}
 							disabled={
 								isDisabled() ||

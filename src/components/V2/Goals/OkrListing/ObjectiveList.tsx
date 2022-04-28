@@ -437,12 +437,12 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				const newList =
 					newKeyListFiltered && newKeyListFiltered.length > 0
 						? newKeyListFiltered.map((element: any, index: number) => {
-							element.contributors.map((ele: any) => {
-								ele.krStatusId = Enums.KR_STATUS_PENDING;
-								return ele;
-							});
-							return element;
-						})
+								element.contributors.map((ele: any) => {
+									ele.krStatusId = Enums.KR_STATUS_PENDING;
+									return ele;
+								});
+								return element;
+						  })
 						: [];
 				const updatedDetails = { ...okr, myGoalsDetails: [...okr.myGoalsDetails, ...newList] };
 				if (
@@ -809,11 +809,11 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				{...provided.dragHandleProps}
 				className={
 					(getLocalStorageItem('goalType') && okr.goalObjectiveId === highlightGoalId) ||
-						okr.goalObjectiveId === highlightTeamsOkrId
+					okr.goalObjectiveId === highlightTeamsOkrId
 						? 'my-obj-listing-content drafted-okr-content newly-highlighted'
 						: maxObjectiveId && okr.goalObjectiveId > maxObjectiveId
-							? 'newly-highlighted my-obj-listing-content drafted-okr-content'
-							: 'my-obj-listing-content drafted-okr-content'
+						? 'newly-highlighted my-obj-listing-content drafted-okr-content'
+						: 'my-obj-listing-content drafted-okr-content'
 				}
 				key={`okr${okr.goalObjectiveId}`}
 				id={`myGoal${okr.goalObjectiveId}`}
@@ -869,7 +869,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									</Box>
 									<Box className='okr-keys card-toggle' onClick={handleUserClickOnCard}>
 										<OKRButton
-											className={okr.expand ? 'button-blue-kr expand' : 'button-blue-kr collapse'}
+											className={okr.expand ? 'btn-blue-chip expand' : 'btn-blue-chip collapse'}
 											icon={<RightArrowIcon />}
 											text={`${okr?.myGoalsDetails?.length} ${t('keyResults')}`}
 											handleClick={(e) => expandKeyResult(e, okr, 'expand')}
@@ -945,16 +945,16 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											<></>
 										)}
 										{!showArchiveList &&
-											!isLocked &&
-											!currentUser &&
-											(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
-												(okr.myGoalsDetails &&
-													okr.myGoalsDetails.find((item: any) => item.krStatusId !== Enums.KR_STATUS_PENDING))) &&
-											((okr.teamId === Enums.ZERO && okr?.employeeId === userDetail?.employeeId) ||
-												(okr.teamId !== Enums.ZERO && okr?.owner === userDetail?.employeeId) ||
-												(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT &&
-													okr.teamId !== Enums.ZERO &&
-													okr?.createdBy === userDetail?.employeeId)) ? (
+										!isLocked &&
+										!currentUser &&
+										(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
+											(okr.myGoalsDetails &&
+												okr.myGoalsDetails.find((item: any) => item.krStatusId !== Enums.KR_STATUS_PENDING))) &&
+										((okr.teamId === Enums.ZERO && okr?.employeeId === userDetail?.employeeId) ||
+											(okr.teamId !== Enums.ZERO && okr?.owner === userDetail?.employeeId) ||
+											(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT &&
+												okr.teamId !== Enums.ZERO &&
+												okr?.createdBy === userDetail?.employeeId)) ? (
 											<OkrFieldActions
 												handleListAction={handleListAction}
 												showGoalAndKrAttribute={showGoalAndKrAttribute}
@@ -1045,11 +1045,11 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									contributorDetails={
 										okr.contributors && okr.contributors.length && !okr.isCoach
 											? okr.contributors
-												.slice(1, okr.contributors.length)
-												.filter((items: any) => items.goalStatusId === Enums.KR_STATUS_ACCEPTED)
+													.slice(1, okr.contributors.length)
+													.filter((items: any) => items.goalStatusId === Enums.KR_STATUS_ACCEPTED)
 											: okr.isCoach
-												? okr.contributors
-												: []
+											? okr.contributors
+											: []
 									}
 									okr={okr}
 									addButtonClassName='add-btn'
@@ -1072,17 +1072,17 @@ export const ObjectiveList: React.FC<any> = (props) => {
 								<Box className='date-settings'>
 									<Box className='calender-date' onClick={handleUserClickOnCard}>
 										{!showArchiveList &&
-											!isLocked &&
-											!currentUser &&
-											(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
-												(okr.myGoalsDetails &&
-													okr.myGoalsDetails.find((item: any) => item.krStatusId !== Enums.KR_STATUS_PENDING))) &&
-											((okr.teamId === Enums.ZERO && okr?.employeeId === userDetail?.employeeId) ||
-												(okr.teamId !== Enums.ZERO && okr?.owner === userDetail?.employeeId) ||
-												(okr.teamId !== Enums.ZERO && checkCanAddKr(okr, null)) ||
-												(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT &&
-													okr.teamId !== Enums.ZERO &&
-													okr?.createdBy === userDetail?.employeeId)) ? (
+										!isLocked &&
+										!currentUser &&
+										(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
+											(okr.myGoalsDetails &&
+												okr.myGoalsDetails.find((item: any) => item.krStatusId !== Enums.KR_STATUS_PENDING))) &&
+										((okr.teamId === Enums.ZERO && okr?.employeeId === userDetail?.employeeId) ||
+											(okr.teamId !== Enums.ZERO && okr?.owner === userDetail?.employeeId) ||
+											(okr.teamId !== Enums.ZERO && checkCanAddKr(okr, null)) ||
+											(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT &&
+												okr.teamId !== Enums.ZERO &&
+												okr?.createdBy === userDetail?.employeeId)) ? (
 											<DatePicker
 												currentCycleEndDate={currentCycleEndDate}
 												durationCycleDetail={props.durationCycleDetail}
@@ -1110,7 +1110,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												error={''}
 												helperText={''}
 												format='MMM d'
-												handleKeyboardButtonClick={() => { }}
+												handleKeyboardButtonClick={() => {}}
 												disableToolbar={false}
 												handleEndOfMonthDateSelection={null}
 											/>
@@ -1140,16 +1140,16 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									{(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
 										(okr.myGoalsDetails &&
 											okr.myGoalsDetails.find((item: any) => item.krStatusId === 0 || item.krStatusId === 2))) && (
-											<OkrPopperMenu
-												okr={okr}
-												type={1}
-												t={t}
-												currentUser={currentUser}
-												handleDeleteOkr={handleDeleteOkr}
-												{...props}
-												isDeleteBtnVisible={props.teamsOkr && userDetail.employeeId === okr.owner ? false : true}
-											/>
-										)}
+										<OkrPopperMenu
+											okr={okr}
+											type={1}
+											t={t}
+											currentUser={currentUser}
+											handleDeleteOkr={handleDeleteOkr}
+											{...props}
+											isDeleteBtnVisible={props.teamsOkr && userDetail.employeeId === okr.owner ? false : true}
+										/>
+									)}
 								</Box>
 							</ListItem>
 						</List>
@@ -1202,7 +1202,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													</Box>
 													<Box className='okr-keys card-toggle'>
 														<OKRButton
-															className='button-gray-kr'
+															className='btn-gray-chip'
 															icon={kr?.importedId ? <LinkIcon /> : ''}
 															text={'Key Result'}
 														/>
@@ -1282,14 +1282,14 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																/>
 															</Fragment>
 														) : kr.isContributor &&
-															userDetail &&
-															kr.contributors[0].employeeId !== userDetail.employeeId ? (
+														  userDetail &&
+														  kr.contributors[0].employeeId !== userDetail.employeeId ? (
 															<Fragment>
 																<OKRButton
 																	className='alignment-btn'
 																	icon={<AlignedAsContributor />}
 																	title={t('alignedAsContributor')}
-																//text={t('alignedAsContributor')}
+																	//text={t('alignedAsContributor')}
 																/>
 															</Fragment>
 														) : (
@@ -1304,14 +1304,14 @@ export const ObjectiveList: React.FC<any> = (props) => {
 
 																<Box className='orphen-action-btn'>
 																	<OKRButton
-																		className='button-accept'
+																		className='btn-accept'
 																		text={'Accept'}
 																		handleClick={() =>
 																			setOpenDrawer({ open: true, okr, kr, type: 'accept', KRType: 'WithParent' })
 																		}
 																	/>
 																	<OKRButton
-																		className='button-decline'
+																		className='btn-decline'
 																		text={'Decline'}
 																		handleClick={() =>
 																			setOpenDrawer({ open: true, okr, kr, type: 'decline', KRType: 'WithParent' })
@@ -1423,9 +1423,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															kr.contributors && kr.contributors.length && okr.goalStatusId === Enums.GOAL_STATUS_PUBLIC
 																? kr.contributors.filter((itemKR: any) => !itemKR.isSource)
 																: okr.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
-																	okr.goalStatusId === Enums.GOAL_STATUS_ARCHIVE
-																	? kr.contributors.filter((itemKR: any) => !itemKR.isSource)
-																	: []
+																  okr.goalStatusId === Enums.GOAL_STATUS_ARCHIVE
+																? kr.contributors.filter((itemKR: any) => !itemKR.isSource)
+																: []
 														}
 														addButtonClassName='add-btn'
 														avatarClassName=''
@@ -1455,16 +1455,16 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												<Box className='date-settings'>
 													<Box className='calender-date'>
 														{!isLocked &&
-															!showArchiveList &&
-															!currentUser &&
-															kr.keyDescription &&
-															kr.keyDescription.trim() !== '' &&
-															// kr.teamId !== Enums.ZERO &&
-															(kr?.owner === userDetail?.employeeId ||
-																(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT &&
-																	okr.teamId !== Enums.ZERO &&
-																	okr?.createdBy === userDetail?.employeeId) ||
-																checkCanAddKr(okr, kr)) ? (
+														!showArchiveList &&
+														!currentUser &&
+														kr.keyDescription &&
+														kr.keyDescription.trim() !== '' &&
+														// kr.teamId !== Enums.ZERO &&
+														(kr?.owner === userDetail?.employeeId ||
+															(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT &&
+																okr.teamId !== Enums.ZERO &&
+																okr?.createdBy === userDetail?.employeeId) ||
+															checkCanAddKr(okr, kr)) ? (
 															<DatePicker
 																id={'kr-due-date'}
 																value={kr.dueDate}
@@ -1490,7 +1490,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																format='MMM d'
 																disableToolbar={false}
 																durationCycleDetail={props.durationCycleDetail}
-																handleEndOfMonthDateSelection={(details: any) => { }}
+																handleEndOfMonthDateSelection={(details: any) => {}}
 															/>
 														) : (
 															getMonthDate(kr.dueDate)
@@ -1619,7 +1619,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																	handleClick={() => deleteNewKeyResult(okr, item)}
 																	className='delete-btn'
 																	icon={<DeleteIcon />}
-																//text={t('delete')}
+																	//text={t('delete')}
 																/>
 															</Box>
 														)}
@@ -1637,15 +1637,15 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																		avatarClassName=''
 																		isButtonVisible={false}
 																		max={3}
-																		handleAddUserClick={() => { }}
+																		handleAddUserClick={() => {}}
 																		loginUserAvatar={
 																			okr?.isCoach === true
 																				? {
-																					firstName: okr?.ownerFirstName,
-																					lastName: okr?.ownerLastName,
-																					imagePath: okr?.ownerImagePath,
-																					employeeId: okr?.employeeId,
-																				}
+																						firstName: okr?.ownerFirstName,
+																						lastName: okr?.ownerLastName,
+																						imagePath: okr?.ownerImagePath,
+																						employeeId: okr?.employeeId,
+																				  }
 																				: loginUserAvatar
 																		}
 																		currentUser={false}
@@ -1750,7 +1750,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									checkCanAddKr(okr, null, true) && (
 										<Fragment>
 											<OKRButton
-												className='add-key-btn'
+												className='btn-add-key'
 												handleClick={(e: any) => addNewKeyResult(e, okr)}
 												icon={<AddIconSvg />}
 												text={'Add Key Result'}
@@ -1768,7 +1768,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 								{!showArchiveList && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT && !isLocked ? (
 									<Fragment>
 										<OKRButton
-											className='button-blue-text draft-btn'
+											className='btn-link draft-btn'
 											icon={<SaveAsDraft />}
 											text={t('saveAsDraft')}
 											handleClick={(e: any) => checkNewKrChanges(e, okr, 3)}
@@ -1786,7 +1786,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 								  !isLocked ? (
 									<Fragment>
 										<OKRButton
-											className='button-blue-text draft-btn'
+											className='btn-link draft-btn'
 											icon={<SaveAsDraft />}
 											text={t('saveAsDraft')}
 											handleClick={(e: any) => checkNewKrChanges(e, okr, 3)}
@@ -1809,13 +1809,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											isAddClicked ||
 											(okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE && okr?.isLastStatusDraft)))) && (
 									<Box onClick={handleUserClickOnCard}>
+										<OKRButton className='btn-link' text={'Cancel'} handleClick={(e: any) => saveChanges(e, okr, 1)} />
 										<OKRButton
-											className='button-blue-text'
-											text={'Cancel'}
-											handleClick={(e: any) => saveChanges(e, okr, 1)}
-										/>
-										<OKRButton
-											className='button-blue-filled'
+											className='btn-primary'
 											text={t('saveAndExitBtn')}
 											handleClick={(e: any) => checkNewKrChanges(e, okr, 2)}
 										/>

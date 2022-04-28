@@ -522,11 +522,11 @@ export const TeamsKr: React.FC<any> = (props) => {
 											</div>
 
 											<div className='teams-okr-btns'>
-												<Button className='cancelBtnClass button-blue-text' color='primary' onClick={handleCancel}>
+												<Button className='cancelBtnClass btn-link' color='primary' onClick={handleCancel}>
 													Cancel
 												</Button>
 
-												<Button className='button-blue-filled' color='primary' onClick={handleNext}>
+												<Button className='btn-primary' color='primary' onClick={handleNext}>
 													Next
 												</Button>
 											</div>

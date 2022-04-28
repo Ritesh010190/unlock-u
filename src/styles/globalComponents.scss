@@ -63,7 +63,7 @@
 	button {
 		padding: 0;
 		min-width: auto;
-		&.button-blue-filled,
+		&.btn-primary,
 		&.button-blue-border {
 			padding: 0.375em 1.09375em;
 		}
@@ -176,7 +176,7 @@
 				}
 			}
 		}
-		.button-blue-filled {
+		.btn-primary {
 			padding: 0.625em 1.25em;
 		}
 		.create-add-another {
@@ -472,7 +472,7 @@
 						justify-content: space-between;
 						margin-bottom: 1em;
 						display: none;
-						.button-blue-text {
+						.btn-link {
 							text-decoration: none;
 							margin-right: 0;
 							@include transition-default;

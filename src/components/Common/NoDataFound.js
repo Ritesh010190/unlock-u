@@ -21,7 +21,7 @@ export default function NoDataFound(props) {
 							</Box>
 							<Box className='okr-keys'>
 								<Skeleton width='25%'>
-									<Button className='btn3'></Button>
+									<Button className='btn-blue-chip'></Button>
 								</Skeleton>
 							</Box>
 						</ListItem>

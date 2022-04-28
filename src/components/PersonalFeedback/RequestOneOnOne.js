@@ -221,11 +221,11 @@ const RequestOneOnOne = (props) => {
 				helperText={formData.submit && formData.message.trim() === '' ? t('enterValidMessage') : ''}
 			/>
 			<div className='okr-form-action feedback-action'>
-				<Button className='cancel-btn btn2' onClick={(event) => submitRequest(event, 2)} color='primary'>
+				<Button className='cancel-btn btn-link' onClick={(event) => submitRequest(event, 2)} color='primary'>
 					{t('cancel')}
 				</Button>
 				<Button
-					className='submitBtn btn1'
+					className='submitBtn btn-primary'
 					onClick={(event) => submitRequest(event, 1)}
 					color='primary'
 					disabled={formData.message.trim() === '' || goal.contributors.length === 0 || loader}

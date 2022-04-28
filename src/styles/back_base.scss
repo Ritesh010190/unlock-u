@@ -292,7 +292,7 @@ body {
 			font-weight: $fontBold;
 		}
 	}
-	.btn1 {
+	.btn-primary {
 		@include btn;
 		@include border-radius(30px);
 		color: $whiteColor;
@@ -1692,7 +1692,7 @@ body {
 		min-width: auto;
 		line-height: 1.35;
 	}
-	.button-blue-filled {
+	.btn-primary {
 		margin-left: 1em;
 		min-width: 6em;
 		@include border-radius(30px);
@@ -1727,7 +1727,7 @@ body {
 			border: 1px solid $otherColor28;
 		}
 	}
-	.button-blue-text {
+	.btn-link {
 		min-width: auto;
 		height: 35px;
 		line-height: 35px;
@@ -1743,7 +1743,7 @@ body {
 			display: none;
 		}
 	}
-	.button-blue-kr {
+	.btn-blue-chip {
 		padding: 0 12px 0 10px;
 		color: $whiteColor;
 		background: $primaryColor1;
@@ -1777,7 +1777,7 @@ body {
 			}
 		}
 	}
-	.button-gray-kr {
+	.btn-gray-chip {
 		padding: 0 12px 0 10px;
 		color: $secondaryColor4;
 		background: $secondaryColor4Light2;
@@ -1824,7 +1824,7 @@ body {
 			}
 		}
 	}
-	.button-accept {
+	.btn-accept {
 		height: auto;
 		width: auto;
 		line-height: 1.8em;
@@ -1844,7 +1844,7 @@ body {
 			box-shadow: 6px 9px 26px rgba(12, 188, 166, 0.3);
 		}
 	}
-	.button-decline {
+	.btn-decline {
 		height: auto;
 		width: auto;
 		line-height: 1.8em;
@@ -2294,7 +2294,7 @@ body {
 				background: none;
 			}
 		}
-		.button-blue-text {
+		.btn-link {
 			margin: 0;
 			font-size: $fontSize5;
 			font-weight: $fontMedium;
@@ -2317,7 +2317,7 @@ body {
 		}
 		.virtual-link-btn {
 			&.active {
-				.button-blue-text {
+				.btn-link {
 					color: $secondaryColor4;
 					svg {
 						circle {

@@ -18,8 +18,8 @@ export const VirtualAlignment: React.FC<any> = (props) => {
 						<Typography>{virtualAlignmentList.objectiveName}</Typography>
 					</Box>
 					<Box className='tags'>
-						<OKRButton className='button-gray-kr' text={virtualAlignmentList.dueCycle} />
-						<OKRButton className='button-gray-kr' text={virtualAlignmentList?.teamName} />
+						<OKRButton className='btn-gray-chip' text={virtualAlignmentList.dueCycle} />
+						<OKRButton className='btn-gray-chip' text={virtualAlignmentList?.teamName} />
 					</Box>
 				</Box>
 

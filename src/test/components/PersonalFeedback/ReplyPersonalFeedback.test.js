@@ -371,7 +371,7 @@ describe('<ReplyPersonalFeedback />', () => {
 
 			wrapper.update();
 
-			const cancelButton = wrapper.find('.btn2');
+			const cancelButton = wrapper.find('.btn-link');
 			cancelButton
 				.at(0)
 				.props()
@@ -436,7 +436,7 @@ describe('<ReplyPersonalFeedback />', () => {
 
 			wrapper.update();
 
-			const cancelButton = wrapper.find('.btn1');
+			const cancelButton = wrapper.find('.btn-primary');
 			cancelButton
 				.at(0)
 				.props()
@@ -499,7 +499,7 @@ describe('<ReplyPersonalFeedback />', () => {
 
 			wrapper.update();
 
-			const cancelButton = wrapper.find('.btn1');
+			const cancelButton = wrapper.find('.btn-primary');
 			cancelButton
 				.at(0)
 				.props()
@@ -558,7 +558,7 @@ describe('<ReplyPersonalFeedback />', () => {
 
 			wrapper.update();
 
-			const cancelButton = wrapper.find('.btn1');
+			const cancelButton = wrapper.find('.btn-primary');
 			cancelButton
 				.at(0)
 				.props()

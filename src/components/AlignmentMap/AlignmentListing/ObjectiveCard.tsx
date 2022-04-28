@@ -38,7 +38,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 		currentUser,
 		data,
 		tabFilter,
-		isRelaxedCard: isRelaxedCard,
+		isRelaxedCard,
 		currentCycleEndDate,
 		handleDeleteOkr,
 		// setOpenDrawer,
@@ -529,12 +529,12 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 											<Fragment>
 												{okr?.isPrivate === false ? (
 													<OKRButton
-														className='button-gray-kr '
+														className='btn-gray-chip '
 														text={t('individualLabel')}
 														icon={<IndividualSmallIcon />}
 													/>
 												) : (
-													<OKRButton className='button-gray-kr ' text={t('privateLabel')} icon={<PrivateIcon />} />
+													<OKRButton className='btn-gray-chip ' text={t('privateLabel')} icon={<PrivateIcon />} />
 												)}
 											</Fragment>
 										)}

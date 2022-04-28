@@ -193,7 +193,7 @@ export default function ResetPassword(props) {
 									)}
 								</FormControl>
 
-								<Button type='submit' className='btn1 login-btn'>
+								<Button type='submit' className='btn-primary login-btn'>
 									{t('create')}
 								</Button>
 							</form>

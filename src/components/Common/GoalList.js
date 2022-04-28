@@ -22,7 +22,7 @@ export default function GoalList(props) {
 				</Box>
 			</div>
 			<div className='okr-keys rightarrow'>
-				<Button variant='contained' className={okr.expand ? 'btn3 btn-collapsed' : 'btn3'}>
+				<Button variant='contained' className={okr.expand ? 'btn-blue-chip expand' : 'btn-blue-chip'}>
 					<RightArrowIcon />
 					{`${okr.myGoalsDetails.length} ${t('keyResults')}`}
 				</Button>

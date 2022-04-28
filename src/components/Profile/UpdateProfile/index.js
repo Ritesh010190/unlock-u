@@ -266,10 +266,10 @@ export default function UpdateProfile(props) {
 				</div>
 
 				<div className='okr-form-action'>
-					<Button className='cancel-btn btn2' color='primary' onClick={handleDrawerConfirmation}>
+					<Button className='cancel-btn btn-link' color='primary' onClick={handleDrawerConfirmation}>
 						{t('cancelBtn')}
 					</Button>
-					<Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 2)}>
+					<Button className='submitBtn btn-primary' color='primary' onClick={(e) => submitRequest(e, 2)}>
 						{t('saveAndExitBtn')}
 					</Button>
 				</div>

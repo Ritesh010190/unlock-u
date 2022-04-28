@@ -241,7 +241,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 							{okr.isVirtualAlignment && (
 								<Box className={`virtual-link-btn ${popupView === 1 ? 'active' : ''}`}>
 									<OKRButton
-										className='button-blue-text'
+										className='btn-link'
 										icon={<VirtualLinkContributorIcon />}
 										text={t('virtuallylinked', { count: okr.virtualAlignmentCount })}
 										handleClick={(e) => {
@@ -257,7 +257,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 						<Box className='contributors-details-head'>
 							<Typography>{'Your all Contributor(s)'}</Typography>
 							<OKRButton
-								className='button-blue-text'
+								className='btn-link'
 								text={'Edit'}
 								icon={<EditIcon />}
 								handleClick={() => {
@@ -573,7 +573,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 									handleViewAllVirtualAlignments();
 									handleClose();
 								}}
-								className='button-blue-text'
+								className='btn-link'
 								text={t('viewAll')}
 							/>
 						</Box>

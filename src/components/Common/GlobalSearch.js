@@ -348,7 +348,11 @@ const GlobalSearch = (props) => {
 
 										{module === 'global' && (
 											<div className='search-action'>
-												<Button className='submitBtn btn1' color='primary' onClick={(e) => changeRoute(e, 2, option)}>
+												<Button
+													className='submitBtn btn-primary'
+													color='primary'
+													onClick={(e) => changeRoute(e, 2, option)}
+												>
 													{t('goals')}
 												</Button>
 											</div>
