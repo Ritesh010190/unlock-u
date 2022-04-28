@@ -1813,7 +1813,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							{!showArchiveList && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT && !isLocked ? (
 								<Fragment>
 									<OKRButton
-										className='button-blue-text draft-btn'
+										className='btn-link draft-btn'
 										//icon={<SaveAsDraft />}
 										text={t('saveAsDraft')}
 										handleClick={(e: any) => checkNewKrChanges(e, okr, 3)}
@@ -1832,7 +1832,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							  !isLocked ? (
 								<Fragment>
 									<OKRButton
-										className='button-blue-text draft-btn'
+										className='btn-link draft-btn'
 										icon={<SaveAsDraft />}
 										text={t('saveAsDraft')}
 										handleClick={(e: any) => checkNewKrChanges(e, okr, 3)}
@@ -1862,7 +1862,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											handleClick={(e: any) => saveChanges(e, okr, 1)}
 										/> */}
 										<OKRButton
-											className='button-blue-filled'
+											className='btn-primary'
 											text={t('createObjective')}
 											handleClick={(e: any) => checkNewKrChanges(e, okr, 2)}
 										/>

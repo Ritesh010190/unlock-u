@@ -449,7 +449,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 							buttonType='createOkr'
 						/> */}
 						<OKRButton
-							className='button-blue-text'
+							className='btn-link'
 							text={t('saveAsDraft')}
 							handleClick={(e: any) => {
 								handleSaveObjective(e, 3);
