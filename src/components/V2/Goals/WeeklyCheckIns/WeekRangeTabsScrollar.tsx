@@ -49,20 +49,34 @@ export const WeekRangeTabs: React.FC<any> = (props) => {
 					scrollButtons='on'
 					aria-label='scrollable auto tabs example'
 				>
-					{checkInDates && checkInDates.length > 0 && checkInDates.map((item: any, index: number) => (
-						<Tooltip key={index} arrow title={`${item.checkInStatusDetails}`} classes={{ popper: 'tooltip-layout4' }}>
-							<Tab
-								label={
-									<>
-										<span className={`week-status ${item.checkInStatus === 1 ? 'checked-in-missed' : item.checkInStatus === 3 ? 'not-yet-checked' : item.checkInStatus === 2 ? 'checked-in' : item.checkInStatus === 4 ? 'checked-no-data' : ''}`}></span>
-										<span>{item.displayDate}</span>
-									</>
-								}
-								{...a11yProps(0)}
-								onClick={(e) => handleSelectDate(e, item)}
-							/>
-						</Tooltip>
-					))}
+					{checkInDates &&
+						checkInDates.length > 0 &&
+						checkInDates.map((item: any, index: number) => (
+							<Tooltip key={index} arrow title={`${item.checkInStatusDetails}`} classes={{ popper: 'tooltip-layout4' }}>
+								<Tab
+									label={
+										<>
+											<span
+												className={`week-status ${
+													item.checkInStatus === 1
+														? 'checked-in-missed'
+														: item.checkInStatus === 3
+														? 'not-yet-checked'
+														: item.checkInStatus === 2
+														? 'checked-in'
+														: item.checkInStatus === 4
+														? 'checked-no-data'
+														: ''
+												}`}
+											></span>
+											<span>{item.displayDate}</span>
+										</>
+									}
+									{...a11yProps(0)}
+									onClick={(e) => handleSelectDate(e, item)}
+								/>
+							</Tooltip>
+						))}
 				</Tabs>
 			</Box>
 		</div>

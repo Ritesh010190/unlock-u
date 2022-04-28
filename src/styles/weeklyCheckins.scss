@@ -375,10 +375,18 @@
 		@include flex;
 		justify-content: space-between;
 		.btn2 {
+			height: auto;
 			svg {
 				margin-right: 5px;
 				path {
 					fill: $primaryColor1;
+				}
+			}
+			&.Mui-disabled {
+				svg {
+					path {
+						fill: rgba(0, 0, 0, 0.26);
+					}
 				}
 			}
 		}
@@ -393,6 +401,23 @@
 			align-items: unset;
 			background: #f4f8ff;
 			@include border-radius(6px);
+			.qa-list-index {
+				margin-right: 1em;
+				position: absolute;
+				right: 100%;
+				top: 26px;
+				width: 30px;
+				height: 30px;
+				z-index: 1;
+				background: $backgroundColor1;
+				border: 1.4px solid $color1;
+				@include border-radius(100%);
+				@include flex;
+				align-items: center;
+				justify-content: center;
+				color: $color1;
+				font-size: $textSize3;
+			}
 			.ans-box {
 				margin-top: 15px;
 				.MuiFormControl-root {
@@ -501,18 +526,6 @@
 					}
 				}
 			}
-
-			&:before {
-				margin-right: 0.875em;
-				z-index: 1;
-				position: absolute;
-				right: 100%;
-				top: 26px;
-				content: '';
-				width: 30px;
-				height: 31px;
-				background: url(../images/checked-in-icon.svg) no-repeat;
-			}
 			&:after {
 				margin-right: 1.75em;
 				position: absolute;
@@ -542,7 +555,7 @@
 		align-items: center;
 		padding-left: 2.625em;
 		.ques-ans-notes {
-			max-width: 366px;
+			max-width: 460px;
 			p {
 				font-size: $fontSize4;
 				font-style: italic;

@@ -645,6 +645,7 @@
 	"deleteObjective": "Delete",
 	"deleteOkrAlertMessage": "You will not be able to recover this Objective once deleted. Do you still want to delete it?",
 	"deleteKeyResult": "Delete Key Result",
+	"deleteOkrAlertMessageNew": "This action will delete the Objective and all its Key Results. You will not be able to recover these once deleted. Do you still want to delete it?",
 	"accept": "Accept",
 	"decline": "Decline",
 	"deleteKRContributor": "Are you sure you want to delete this contributor?",
@@ -1134,13 +1135,15 @@
 	"taskUnsavedChanges":"You have unsaved item, please save or discard changes before moving out",
 	"savingChangesText":"Saving Changes",
 	"notYetCheckedInPrimaryText":"Not yet Checked-In",
-	"notYetCheckedInSecondaryText":"Remind Afolabi for his thoughts of the week.",
+	"notYetCheckedInSecondaryText":"Remind {{userName}} for his thoughts of the week.",
 	"checkinsHeading":"Reasons to be proud of this week?",
+	"checkinsHeading2":"Reasons to be proud.",
 	"itwasMissedPrimaryText":"It was Missed",
-	"itwasMissedSecondaryText":"Assist Afolabi in keeping up with his weekly check-ins.",
-	"checkinNotes":"<strong>Note:</strong> You can submit many times within a week. Everyone will be able to see your check-ins.",
+	"itwasMissedSecondaryText":"Assist {{userName}} in keeping up with his weekly check-ins.",
+	"checkinNotes":"<strong>Note:</strong> You can modify your responses multiple times before due date. Everyone will be able to see your check-in responses.",
 	"submitted":"Submitted",
 	"submit":"Submit",
-	"leastFieldError":"Atleast one field should be filled to submit",
-	"myTeamLabel": "My Team"
+	"leastFieldError":"Atleast one question should be answered to submit",
+	"myTeamLabel": "My Team",
+	"editResponses" : "Edit Responses"
 }
