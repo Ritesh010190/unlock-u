@@ -580,7 +580,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 			setModalProps({
 				open: true,
 				type: 'deleteMyObjective',
-				message: t('deleteOkrAlertMessage'),
+				message: t('deleteOkrAlertMessageNew'),
 				module: 'deleteMyObjective',
 				details: { id: '' },
 			});
