@@ -59,6 +59,10 @@ import {
 	GET_NOTEBY_ID,
 	GET_CONVERSATION_BY_ID,
 	TEAM_VIEW_LIST,
+	CHECKINSTATUS,
+	CHECKINDATES,
+	CHECKINDATA,
+	DIRECT_REPORTEES,
 } from '../config/api-url';
 
 export const getObjectiveListApi = (data) => getRequest(`${OKR_LISTING}?${data}`, data);
@@ -143,3 +147,10 @@ export const getNoteByIdAPI = (data) => getRequest(`${GET_NOTEBY_ID}?${data}`, d
 export const getConversationByIdAPI = (data) => getRequest(`${GET_CONVERSATION_BY_ID}?${data}`, data);
 
 export const myTeamGoalAPI = (data) => getRequest(`${TEAM_VIEW_LIST}?${data}`, data);
+
+//Checkin
+export const checkInStatus = (data) => getRequest(`${CHECKINSTATUS}`, data);
+export const checkInDates = (data) => getRequest(`${CHECKINDATES}?${data}`, data);
+export const checkInData = (data) => getRequest(`${CHECKINDATA}?${data}`, data);
+export const getReportingEmployeeDataAPI = (data) => getRequest(`${DIRECT_REPORTEES}/${data}`, data);
+export const postCheckInAPI = (data) => postRequest(`${CHECKINDATA}`, data);
