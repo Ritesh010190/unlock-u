@@ -409,14 +409,14 @@
 				width: 30px;
 				height: 30px;
 				z-index: 1;
-				background: $backgroundColor1;
-				border: 1.4px solid $color1;
+				background: $whiteColor;
+				border: 1.4px solid $primaryColor1;
 				@include border-radius(100%);
 				@include flex;
 				align-items: center;
 				justify-content: center;
-				color: $color1;
-				font-size: $textSize3;
+				color: $primaryColor1;
+				font-size: $fontSize4;
 			}
 			.ans-box {
 				margin-top: 15px;
