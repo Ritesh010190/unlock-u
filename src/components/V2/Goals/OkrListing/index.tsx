@@ -1717,6 +1717,10 @@ export const OkrListing: React.FC<any> = (props) => {
 			type: `${type === 5 ? t('draft') : t('keyResult')}`,
 		});
 		if (type === 1) {
+			message = t('deleteOkrAlertMessage');
+			module = 'deleteMyObjective';
+		}
+		if (type === 1 && okr.myGoalsDetails?.length > 0) {
 			message = t('deleteOkrAlertMessageNew');
 			module = 'deleteMyObjective';
 		}
