@@ -6,7 +6,9 @@
 @import '../../../styles/base/typography';
 @import '../../../styles/base/keyFrames';
 
-@import '../styles/tabs.scss';
+@import '../../../styles/components/tabs';
+//@import '../../../styles/components/button';
+
 @import '../styles/button.scss';
 @import '../styles/popperMenu.scss';
 @import '../styles/header.scss';

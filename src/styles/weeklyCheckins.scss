@@ -1,4 +1,4 @@
-@import '../styles/globalVariable.scss';
+@import '../styles/sass-utils/variables';
 
 .weekly-check-ins-wrap {
 	/**checkin head css start here**/
@@ -7,27 +7,27 @@
 		align-items: flex-end;
 		padding: 0.8em 0.625em 1.25em;
 		h5 {
-			color: $color3;
+			color: $primaryColor2;
 			opacity: 0.5;
 			margin-left: 0.625em;
-			line-height: $lineHeightH4;
+			line-height: $lineHeight2;
 		}
 		.red {
-			color: $backgroundColor6;
+			color: $otherColor11;
 			opacity: 1;
 		}
 	}
 	/**checkin content css start here**/
 	.check-ins-content {
 		padding: 0.625em 0 25px;
-		background: $backgroundColor1;
+		background: $whiteColor;
 		@include border-radius(6px);
 		@include flex;
 		@include justify-content('space-between');
 		.col-one-third {
 			width: 410px;
 			padding: 0 20px;
-			border-left: 1px solid $color10;
+			border-left: 1px solid $otherColor14;
 		}
 		.col-two-third {
 			width: calc(100% - 410px);
@@ -55,7 +55,7 @@
 			left: 0;
 			top: -24px;
 			a {
-				color: $color1;
+				color: $primaryColor1;
 				font-style: normal;
 				margin-right: 0.625em;
 				svg {
@@ -65,11 +65,11 @@
 				}
 			}
 			p {
-				font-size: $textSize2;
-				line-height: $lineHeightSmall;
-				color: $color9Light1;
+				font-size: $fontSize5;
+				line-height: $lineHeight5;
+				color: $secondaryColor4Light1;
 				font-style: italic;
-				font-weight: $fontWeightMed;
+				font-weight: $fontMedium;
 			}
 		}
 	}
@@ -81,12 +81,12 @@
 	min-height: 14px;
 	height: 14px;
 	@include border-radius(100px);
-	border: 2px solid $color1;
-	background: $backgroundColor1;
+	border: 2px solid $primaryColor1;
+	background: $whiteColor;
 	margin-right: 5px;
 	&.checked-in {
-		background: $color11;
-		border-color: $color11;
+		background: $otherColor2;
+		border-color: $otherColor2;
 	}
 	&.checked-in-missed {
 		background: #d7d7d7;
@@ -105,21 +105,21 @@
 		background: #f8f9fb;
 		padding: 0.78em 2em 0.78em 0.78em;
 		@include border-radius(100px);
-		font-size: $textSize3;
-		line-height: $lineHeightSmall;
+		font-size: $fontSize4;
+		line-height: $lineHeight5;
 		text-transform: uppercase !important;
-		color: $color3;
+		color: $primaryColor2;
 		min-width: 130px;
 		&.active {
-			background: $backgroundColor1;
-			@include box-shadow(2px 2px 10px $color3Light3);
-			color: $color1;
+			background: $whiteColor;
+			@include box-shadow(2px 2px 10px $primaryColor2Light3);
+			color: $primaryColor1;
 			.icon {
 				svg {
 					@include transform(rotate(180deg));
 					path {
-						fill: $color1;
-						stroke: $color1;
+						fill: $primaryColor1;
+						stroke: $primaryColor1;
 					}
 				}
 			}
@@ -132,17 +132,17 @@
 			svg {
 				width: 10px;
 				height: 10px;
-				@include transition;
+				@include transition(0.25s);
 				path {
-					fill: $color3;
-					stroke: $color3;
+					fill: $primaryColor2;
+					stroke: $primaryColor2;
 				}
 			}
 		}
 	}
 	.week-range-dropdown {
-		background: $backgroundColor1;
-		@include box-shadow(2px 2px 30px $color3Light3);
+		background: $whiteColor;
+		@include box-shadow(2px 2px 30px $primaryColor2Light3);
 		@include border-radius(6px);
 		position: absolute !important;
 		width: 230px;
@@ -153,11 +153,11 @@
 		.connnector-icon {
 			width: 0.6875em;
 			height: 7px;
-			background: $backgroundColor1;
+			background: $whiteColor;
 			position: absolute;
 			top: -6px;
 			left: 60px;
-			@include box-shadow(31px 42px 25px 0px $color3Light3);
+			@include box-shadow(31px 42px 25px 0px $primaryColor2Light3);
 			&::before,
 			&:after {
 				width: 1em;
@@ -167,7 +167,7 @@
 				right: -1em;
 				top: 0px;
 				@include border-radius(50%);
-				border: 0 solid $backgroundColor1;
+				border: 0 solid $whiteColor;
 				border-width: 0 6px 0 0;
 				@include transform(rotate(180deg));
 			}
@@ -186,24 +186,24 @@
 				padding-top: 0.9375em;
 				padding-bottom: 0.9375em;
 				cursor: pointer;
-				border-bottom: 1.4px solid $color10;
+				border-bottom: 1.4px solid $otherColor14;
 				.week-range-text {
 					@include flex;
 					align-items: center;
 				}
 				p {
-					font-size: $textSize3;
-					color: $color3;
+					font-size: $fontSize4;
+					color: $primaryColor2;
 					line-height: 20px;
 				}
 				&:last-child {
 					border-bottom: 0px;
 				}
 				&.selected {
-					background-color: $color1Light1;
+					background-color: $primaryColor1Light6;
 				}
 				&:hover {
-					background-color: $color10;
+					background-color: $otherColor14;
 				}
 			}
 		}
@@ -215,7 +215,7 @@
 	margin-top: 1.25em;
 	max-width: 390px;
 	> div {
-		background: $backgroundColor1;
+		background: $whiteColor;
 		padding: 0 0.625em;
 		z-index: 2;
 	}
@@ -225,17 +225,17 @@
 	.rbt-input-main {
 		padding: 0 2em 0 2.6875em;
 		height: 50px;
-		font-family: $fontFamily;
-		font-size: $textSize3;
-		line-height: $lineHeightH5;
-		color: $color3;
+		font-family: $FontFamilyPrimary;
+		font-size: $fontSize4;
+		line-height: $lineHeight4;
+		color: $primaryColor2;
 		max-width: 390px;
 		width: 100%;
 		border: none;
-		border-bottom: 1.4px solid $color2Light1;
+		border-bottom: 1.4px solid $otherColor17Light1;
 		background: url(../images/search-icon.svg) no-repeat 6px center;
 		background-size: 14px;
-		background-color: $backgroundColor1;
+		background-color: $whiteColor;
 		position: relative;
 		z-index: 2;
 		&:focus {
@@ -247,7 +247,7 @@
 		width: 100% !important;
 		max-width: 390px !important;
 		border: 0px;
-		@include box-shadow(0px 10px 30px $color3Light3);
+		@include box-shadow(0px 10px 30px $primaryColor2Light3);
 		margin-top: -3.125em;
 		padding: 3.125em 0 0 0;
 		margin-left: -0.625em;
@@ -273,9 +273,9 @@
 						height: auto;
 						@include border-radius(3px);
 						.MuiChip-label {
-							font-size: $textSize4;
-							line-height: $lineHeightSmall;
-							font-weight: $fontWeightBold;
+							font-size: $fontSize6;
+							line-height: $lineHeight5;
+							font-weight: $fontBold;
 							padding: 0;
 						}
 					}
@@ -285,14 +285,14 @@
 				padding: 0;
 				.no-record-message {
 					.MuiTypography-h2 {
-						font-size: $heading2textSize;
-						line-height: $lineHeightH2;
+						font-size: $fontSize1;
+						line-height: $lineHeight8;
 					}
 					h3 {
-						font-size: $textSize1;
-						line-height: $lineHeightH4;
-						color: $color3;
-						font-weight: $fontWeightReg;
+						font-size: $fontSize3;
+						line-height: $lineHeight2;
+						color: $primaryColor2;
+						font-weight: $fontRegular;
 					}
 					object {
 						margin-top: 1.875em;
@@ -322,7 +322,7 @@
 			@include border-radius(6px);
 			cursor: pointer;
 			&:hover {
-				background: $backgroundColor2;
+				background: $secondaryColor2;
 			}
 			.member-info-wrap {
 				@include flex;
@@ -334,8 +334,8 @@
 					.MuiAvatar-root {
 						width: 30px;
 						height: 30px;
-						font-size: $textSize2;
-						font-weight: $fontWeightMed;
+						font-size: $fontSize5;
+						font-weight: $fontMedium;
 					}
 				}
 				.member-info {
@@ -378,7 +378,7 @@
 			svg {
 				margin-right: 5px;
 				path {
-					fill: $color1;
+					fill: $primaryColor1;
 				}
 			}
 		}
@@ -400,27 +400,27 @@
 				}
 				.inactive {
 					textarea {
-						background: $color5 !important;
+						background: $otherColor28 !important;
 					}
 				}
 				.MuiInputBase-root {
 					padding: 0;
 					border: 1.4px solid transparent;
 					@include border-radius(6px);
-					@include transition;
+					@include transition(0.25s);
 					&:before,
 					&:after {
 						display: none;
 					}
 					textarea {
-						@include transition;
+						@include transition(0.25s);
 						height: auto;
 						padding: 1em 1.25em;
-						font-size: $textSize3;
+						font-size: $fontSize4;
 						line-height: 1.25;
-						border: 1.4px solid $color2Light1;
+						border: 1.4px solid $otherColor17Light1;
 						@include border-radius(6px);
-						background: $backgroundColor1;
+						background: $whiteColor;
 					}
 					&.Mui-focused {
 						textarea {
@@ -429,9 +429,9 @@
 					}
 				}
 				.MuiTypography-body2 {
-					font-size: $textSize3;
+					font-size: $fontSize4;
 					line-height: 19px;
-					color: $color3;
+					color: $primaryColor2;
 					font-weight: normal;
 				}
 			}
@@ -451,34 +451,34 @@
 							width: 12px;
 							height: 12px;
 							path {
-								fill: $color1;
+								fill: $primaryColor1;
 							}
 						}
 						&.task-edit-save {
-							background: $color1;
+							background: $primaryColor1;
 							svg {
 								width: 14px;
 								height: 14px;
 								path {
-									fill: $backgroundColor1;
+									fill: $whiteColor;
 								}
 							}
 						}
 						&.task-edit-cancel {
 							margin-right: 2px;
-							color: $color2Light1;
+							color: $otherColor17Light1;
 							svg {
 								path {
-									fill: $color2Light1;
-									stroke: $color2Light1;
+									fill: $otherColor17Light1;
+									stroke: $otherColor17Light1;
 								}
 							}
 							&:hover {
 								background-color: transparent;
 								svg {
 									path {
-										fill: $color3;
-										stroke: $color3;
+										fill: $primaryColor2;
+										stroke: $primaryColor2;
 									}
 								}
 							}
@@ -488,7 +488,7 @@
 				.saving-changes {
 					text-transform: uppercase;
 					font-weight: 700;
-					color: $color3Light2;
+					color: $primaryColor2Light5;
 					@include flex;
 					align-items: center;
 					padding-top: 5px;
@@ -496,7 +496,7 @@
 						width: 14px;
 						margin-right: 7px;
 						path {
-							fill: $color3;
+							fill: $primaryColor2;
 						}
 					}
 				}
@@ -544,13 +544,13 @@
 		.ques-ans-notes {
 			max-width: 366px;
 			p {
-				font-size: $textSize3;
+				font-size: $fontSize4;
 				font-style: italic;
-				font-weight: $fontWeightMed;
-				line-height: $lineHeightH5;
+				font-weight: $fontMedium;
+				line-height: $lineHeight4;
 				opacity: 0.7;
 				strong {
-					font-weight: $fontWeightBold;
+					font-weight: $fontBold;
 				}
 			}
 		}
@@ -583,11 +583,11 @@
 	.MuiTab-root {
 		padding: 10px 6px;
 		@include border-radius(100px);
-		font-size: $textSize2;
-		font-weight: $fontWeightMed;
-		line-height: $lineHeightSmall;
+		font-size: $fontSize5;
+		font-weight: $fontMedium;
+		line-height: $lineHeight5;
 		text-transform: uppercase !important;
-		color: $color3;
+		color: $primaryColor2;
 		min-width: 130px;
 		margin: 5px 2px;
 		min-height: 36px;
@@ -596,9 +596,9 @@
 			flex-direction: row;
 		}
 		&.Mui-selected {
-			background-color: $backgroundColor1;
-			@include box-shadow(2px 2px 10px $color3Light4);
-			color: $color1;
+			background-color: $whiteColor;
+			@include box-shadow(2px 2px 10px $primaryColor2Light2);
+			color: $primaryColor1;
 		}
 	}
 	.MuiTabScrollButton-root {
