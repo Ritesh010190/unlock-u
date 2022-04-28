@@ -37,12 +37,14 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		setSelectedUser(userDetail);
-		fetchDirectReportees();
 	}, []);
 
 	useEffect(() => {
 		if (selectedUser.employeeId) {
 			getCheckInDates();
+			fetchDirectReportees();
+			// if(!directReporteesLoaded){
+			// }
 		}
 	}, [selectedUser]);
 
@@ -62,12 +64,24 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		}
 	}, [selectedDate]);
 
+	const handleSelectedReportee = (reporteeData: any) => {
+		let directReporteesData = reporteeData.map((item: any) => {
+			if (item.employeeId === selectedUser.employeeId && selectedUser.employeeId !== userDetail.employeeId) {
+				item.isSelected = true;
+			} else {
+				item.isSelected = false;
+			}
+			return item;
+		});
+		return directReporteesData;
+	}
+
 	const fetchDirectReportees = async () => {
 		let directEmployeeRes = await props.getUserDirectEmployees(userDetail.employeeId);
 		if (directEmployeeRes.data.status === Enums.STATUS_SUCCESS) {
 			setDirectReporteesLoaded(true);
 			if (directEmployeeRes.data.entityList.length) {
-				setDirectReportees(directEmployeeRes.data.entityList);
+				setDirectReportees(handleSelectedReportee(directEmployeeRes.data.entityList));
 			}
 		}
 	};
@@ -157,7 +171,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 
 	const onSelectedUser = (user: any, isDirectReportee?: boolean) => {
 		if (isDirectReportee) {
-			fetchDirectReportees();
+			// fetchDirectReportees();
 			setSelectedUser(user);
 		} else {
 			setSelectedUser(user[0]);
