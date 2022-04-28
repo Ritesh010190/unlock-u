@@ -78,16 +78,16 @@ const ProfileContent = (props) => {
 				.then((response) => {
 					handleApiCalls(response);
 				})
-			// .catch((e) => {
-			// 	instance
-			// 		.acquireTokenRedirect({
-			// 			...loginRequest,
-			// 			account: accounts[0],
-			// 		})
-			// 		.then((response) => {
-			// 			handleApiCalls(response);
-			// 		});
-			// });
+			.catch((e) => {
+				instance
+					.acquireTokenRedirect({
+						...loginRequest,
+						account: accounts[0],
+					})
+					.then((response) => {
+						handleApiCalls(response);
+					});
+			});
 		}
 	}, []);
 
