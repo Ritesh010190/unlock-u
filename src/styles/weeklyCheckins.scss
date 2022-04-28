@@ -378,6 +378,7 @@
 		@include flex;
 		justify-content: space-between;
 		.btn2 {
+			height: auto;
 			svg {
 				margin-right: 5px;
 				path {
