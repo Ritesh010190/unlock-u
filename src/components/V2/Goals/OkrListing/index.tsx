@@ -1720,6 +1720,10 @@ export const OkrListing: React.FC<any> = (props) => {
 			message = t('deleteOkrAlertMessage');
 			module = 'deleteMyObjective';
 		}
+		if (type === 1 && okr.myGoalsDetails?.length > 0) {
+			message = t('deleteOkrAlertMessageNew');
+			module = 'deleteMyObjective';
+		}
 
 		if (goalType === 2) {
 			const findKrLength = okr && okr.myGoalsDetails ? okr.myGoalsDetails?.length : 0;
