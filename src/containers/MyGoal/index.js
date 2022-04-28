@@ -53,11 +53,6 @@ import {
 	postProgressConversation,
 	getNoteById,
 	getConversationById,
-	isCheckinSubmitted,
-	getCheckInWeeklyDates,
-	getCheckInData,
-	updateCheckInData,
-	getUserDirectEmployees,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import { addAlignmentFilter, updateObjetciveDueDate } from '../../action/alignment';
@@ -176,7 +171,6 @@ const mapStateToProps = (state) => {
 		getNotesStatus: state.cfrReducer.getNotesStatus,
 		conversationList: state.cfrReducer.conversationList,
 		getConversationStatus: state.cfrReducer.getConversationStatus,
-		checkInResult: state.okrReducer.checkInData,
 	};
 };
 
@@ -285,11 +279,6 @@ const mapDispatchToProps = (dispatch) =>
 			getOrgList,
 			fetchOrganizationsList,
 			updatedOrganizationList,
-			isCheckinSubmitted,
-			getCheckInWeeklyDates,
-			getCheckInData,
-			updateCheckInData,
-			getUserDirectEmployees,
 		},
 		dispatch
 	);
