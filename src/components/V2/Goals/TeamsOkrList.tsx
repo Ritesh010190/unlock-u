@@ -75,7 +75,6 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 	const [krContributorDetailDashboard, setKRContributorDetailDashboard] = useState<any>(selectedContributorDetails);
 	const [loader, setLoader] = useState<boolean>(false);
 	const [snackbarProps, setSnackbarProps] = useState<any>({});
-	const cycleId = getLocalStorageItem('cycleId') || 0;
 	const [objectiveModalProps, setObjectiveModalProps] = useState<any>({
 		open: false,
 		type: '',
@@ -279,7 +278,7 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 
 			setMyGoalList(updatedList);
 			setShowEditLoader({ status: '', id: 0 });
-			const data = `teamId=${teamData?.teamId}&empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
+			const data = `teamId=${teamData?.teamId}&empId=${userDetail.employeeId}&cycle=${currentCycleId}&year=${selectedYear}`;
 			props.getTeamsOkrProgress(data, true);
 		} else {
 			setShowEditLoader({ status: '', id: 0 });

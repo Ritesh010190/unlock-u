@@ -68,7 +68,6 @@ import {
 	downloadUserSample,
 	getLicenseDetails,
 	refetchLicenceDetails,
-	refetchUserDetails,
 	validateBulkFileUpload,
 	validateBulkEmailsUpload,
 } from '../../action/users';
@@ -223,7 +222,6 @@ const mapDispatchToProps = (dispatch) =>
 			searchEmployeeInRole,
 			getAllOrganisations,
 			refetchLicenceDetails,
-			refetchUserDetails,
 			getEmployeePermissionsById,
 			saveEmployeePermissions,
 			getRolePermissionByRoleId,

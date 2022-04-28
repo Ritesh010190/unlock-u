@@ -1,7 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useState, useEffect, Fragment, useCallback } from 'react';
 import { AsyncTypeahead, Highlighter } from 'react-bootstrap-typeahead';
-import { Avatar, Typography, ClickAwayListener, Button, Tooltip, Chip } from '@material-ui/core';
+import { Avatar, Typography, ClickAwayListener, Button } from '@material-ui/core';
 import { useHistory } from 'react-router-dom';
 import 'react-bootstrap-typeahead/css/Typeahead.css';
 import noRecordFound from '../../images/search-placeholder.svg';
@@ -130,16 +130,9 @@ const GlobalSearch = (props) => {
 			<div className='search-no-record'>
 				<div className='no-record-message'>
 					<Typography variant='h2' component='h2'>
-						{module === 'weeklycheckin' ? t('findMatch') : t('CommonOOPS')}
+						{t('CommonOOPS')}
 					</Typography>
-					{module === 'weeklycheckin' ? (
-						<Typography variant='h3'>
-							{t('donotBeSad')}&#x1F641;, {t('tryAgain')}
-						</Typography>
-					) : (
-						<Typography variant='h3'>{t('globalSearchNoRecord')}</Typography>
-					)}
-
+					<Typography variant='h3'>{t('globalSearchNoRecord')}</Typography>
 					<Typography>{text}</Typography>
 					<AnimatedIcon
 						className=''
@@ -359,11 +352,6 @@ const GlobalSearch = (props) => {
 													{t('goals')}
 												</Button>
 											</div>
-										)}
-										{module === 'weeklycheckin' && (
-											<Tooltip title={'Infopro Learning'} arrow>
-												<Chip style={{}} label={'Infopro Learning'} />
-											</Tooltip>
 										)}
 									</div>
 								</div>

@@ -457,7 +457,7 @@ export default function Notification(props) {
 							conversationId: conversationId,
 							goalType: conversationGoalType,
 							goalId: conversationGoalId,
-							employeeId: employeeId,
+							employeeId: item.notificationsBy,
 						})
 					);
 					handleNotificationClose();
@@ -485,28 +485,44 @@ export default function Notification(props) {
 				}
 			} else if (item.url && item.url.includes('notes')) {
 				const itemArray = item.url && item.url.split('/');
-				const noteId = itemArray[1] ? parseInt(itemArray[1]) : 0;
-				const goalType = itemArray[2] ? parseInt(itemArray[2]) : 0;
-				const goalId = itemArray[3] ? parseInt(itemArray[3]) : 0;
-				const employeeId = itemArray[4] ? parseInt(itemArray[4]) : 0;
-				removeLocalStorageItem('currentUser');
-				const data = `empId=${employeeId ? employeeId : item.notificationsBy}`;
+				const conversationId = itemArray[1] ? parseInt(itemArray[1]) : 0;
+				const conversationGoalType = itemArray[2] ? parseInt(itemArray[2]) : 0;
+				const conversationGoalId = itemArray[3] ? parseInt(itemArray[3]) : 0;
 
-				const resp = await props.getUserById(data);
-				if (resp && resp.status === 200 && resp.data && resp.data.status === 200) {
-					if (resp.data.entity) {
-						setLocalStorageItem('currentUser', JSON.stringify(resp.data.entity));
-					}
+				// removeLocalStorageItem('currentUser');
+				if (item.notificationsBy === userDetail.employeeId) {
+					//if request one to one Done on other's OKR
 					setLocalStorageItem(
 						'notesHighlight',
 						JSON.stringify({
-							noteId: noteId,
-							goalType: goalType,
-							goalId: goalId,
-							employeeId: employeeId,
+							noteId: conversationId,
+							goalType: conversationGoalType,
+							goalId: conversationGoalId,
+							employeeId: item.notificationsBy,
 						})
 					);
-					history.push(USER_VIEW);
+					handleNotificationClose();
+					history.push(HOME);
+				} else {
+					//if request one to one Done on self OKR
+					const data = `empId=${item.notificationsBy}`;
+					const resp = await props.getUserById(data);
+					if (resp && resp.status === 200 && resp.data && resp.data.status === 200) {
+						if (resp.data.entity) {
+							setLocalStorageItem('currentUser', JSON.stringify(resp.data.entity));
+						}
+						// props.resetOkr();
+						setLocalStorageItem(
+							'notesHighlight',
+							JSON.stringify({
+								noteId: conversationId,
+								goalType: conversationGoalType,
+								goalId: conversationGoalId,
+								employeeId: item.notificationsBy,
+							})
+						);
+						history.push(USER_VIEW);
+					}
 				}
 			}else if (item.url && item.url.includes('people-view')){
 					setLocalStorageItem('LoginAs', 'user');
