@@ -1,9 +1,10 @@
 @import '../styles/sass-utils/variables';
 
 //cfr editior
-.cfr-editior-pane {
+.editior-pane {
 	width: 100%;
 	#rteSection {
+		height: auto;
 		.e-richtexteditor.e-rte-tb-expand {
 			border: 1.4px solid $otherColor17Light1;
 			@include box-shadow(2px 2px 10px rgba(41, 41, 41, 0.12));
@@ -147,6 +148,28 @@
 					}
 				}
 			}
+		}
+		.e-dlg-overlay {
+			background-color: transparent;
+		}
+		#customTbarDlg {
+			max-height: 300px !important;
+		}
+	}
+	.e-rte-custom-tbar-section {
+		.char_block,
+		#special_char {
+			width: 30px;
+			height: 30px;
+			line-height: 30px;
+			margin: 0 5px 5px 0;
+			text-align: center;
+			vertical-align: middle;
+			border: 1px solid #dddddd;
+			font-size: 20px;
+			cursor: pointer;
+			user-select: none;
+			display: inline-block;
 		}
 	}
 }

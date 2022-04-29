@@ -112,7 +112,7 @@ export const AddText: React.FC<any> = (props) => {
 							)}
 						</>
 					)}
-					<Box className='cfr-editior-pane'>
+					<Box className='editior-pane'>
 						<Box className='cfr-control-section' id='rteImage'>
 							<SfEditor
 								{...props}
@@ -121,14 +121,10 @@ export const AddText: React.FC<any> = (props) => {
 								toolbarSettings={toolbarTaggingSettings}
 								placeholder={placeholderText}
 								handleEditorChange={(value: string) => {
-									if (
-										value.trim() === '' ||
-										value.trim() === '<p></p>' ||
-										value.trim() === '<p><br></p>' 
-									) {
-                                        setIsTaskEdited(false)
-									} else{
-										setIsTaskEdited(true)
+									if (value.trim() === '' || value.trim() === '<p></p>' || value.trim() === '<p><br></p>') {
+										setIsTaskEdited(false);
+									} else {
+										setIsTaskEdited(true);
 									}
 									setEditorText(value);
 									setErrorText('');
@@ -162,7 +158,7 @@ export const AddText: React.FC<any> = (props) => {
 								handleCancel();
 								setShowEditor(false);
 								setErrorText('');
-								setIsTaskEdited(false)
+								setIsTaskEdited(false);
 							}}
 						/>
 						<OKRButton
