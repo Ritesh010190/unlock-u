@@ -2,7 +2,6 @@ import React, { useState, Fragment, useEffect } from 'react';
 import { Box, Button, Link, Typography } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
-import '../../../styles/globalComponents.scss';
 import './style.scss';
 import { useTranslation } from 'react-i18next';
 import { AlignmentMapTabPanel, AlignmentMapTabs } from './AlignmentMapTabs';

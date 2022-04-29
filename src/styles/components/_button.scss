@@ -182,7 +182,7 @@ body {
 			svg {
 				@include transform(rotate(45deg));
 				path {
-					fill: $whiteColor;
+					fill: $primaryColor1;
 				}
 			}
 		}

@@ -13,27 +13,7 @@
 		button {
 			margin-left: 1em;
 		}
-		.add-btn {
-			min-width: auto;
-			width: 50px;
-			height: 50px;
-			background: $primaryColor1;
-			@include border-radius(100%);
-			@include transition-default;
-			@include animation(pulse 2s infinite);
-			&:hover {
-				background: $primaryColor1;
-				box-shadow: 6px 9px 26px rgba(57, 163, 250, 0.5);
-			}
-			svg {
-				transition: 0.5s all;
-			}
-			&.active {
-				svg {
-					transform: rotate(45deg);
-				}
-			}
-		}
+
 		&.create-form-display {
 			.add-btn {
 				animation: none;
