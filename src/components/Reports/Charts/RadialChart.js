@@ -198,7 +198,6 @@ export default class RadialChart extends SampleBase {
 						</AxesDirective>
 					</CircularGaugeComponent>
 				</Box>
-				{console.log(this.props.isTeamReport)}
 				<Box className={`radial-legend ${this.props.teamOkrProgress ? 'radial-legend-team' : ''}`}>
 					<List component='ul' disablePadding>
 						{this.props.isTeamReport ? (

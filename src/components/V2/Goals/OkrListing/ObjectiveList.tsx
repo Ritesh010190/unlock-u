@@ -405,6 +405,17 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		});
 	};
 
+const hasEmptyKr = () => {
+	let isError: boolean = false;
+	if (okr.myGoalsDetails && okr.myGoalsDetails.length > 0) {
+		isError = false;
+	} else if (newKeyList.find((ele: any) => ele.keyDescription === '' || ele.keyDescription?.trim() === '')) {
+		isError = true;
+	} else if (okr.myGoalsDetails && okr.myGoalsDetails.length === 0 && newKeyList.length === 0){
+		isError = true;
+	}
+	return isError
+	};
 	const checkNewKrChanges = (event: any, okr: any, saveType: number) => {
 		if (saveType !== 3) {
 			setFinalSubmitted(true);
@@ -1866,6 +1877,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										<OKRButton
 											className='button-blue-filled'
 											text={t('createObjective')}
+											disabled={
+												hasEmptyKr()
+											}
 											handleClick={(e: any) => checkNewKrChanges(e, okr, 2)}
 										/>
 									</Box>
