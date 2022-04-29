@@ -6,7 +6,7 @@ import { UnlockOkrIcon, OpinionIcon, JourneyIcon } from '../../config/svg/Drawer
 import { CloseIcon } from '../../config/svg/GlobalSvg';
 import { getLocalStorageItem } from '../../services/StorageService';
 import Dialog from '@material-ui/core/Dialog';
-import '../../styles/about.scss';
+import '../../styles/pages/about/about.scss';
 import Logo from '../../images/okr-logo.svg';
 import { getQuarterStartEnd, getReadTimer } from '../../config/utils';
 import { CallOutTooltip } from '../../components/OkrAction/CallOutTooltip';

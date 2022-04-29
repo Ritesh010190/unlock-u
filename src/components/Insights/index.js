@@ -11,7 +11,7 @@ import ExpandMoreOutlinedIcon from '@material-ui/icons/ExpandMoreOutlined';
 import { FullScreen, ExitFullScreen } from '../../config/svg/ActionSvg';
 import { TipsIcon } from '../../config/svg/CommonSvg';
 import OKRChart from './OKRChart';
-import '../../styles/reports.scss';
+import '../../styles/pages/insight/insight.scss';
 import { useTranslation } from 'react-i18next';
 import ReactGA from 'react-ga';
 const useStyle = makeStyles((theme) => ({

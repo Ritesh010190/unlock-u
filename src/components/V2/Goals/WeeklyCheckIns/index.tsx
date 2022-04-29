@@ -3,7 +3,7 @@ import * as React from 'react';
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { BackArrow } from '../../../../config/svg/GlobalSvg';
-import '../../../../styles/weeklyCheckins.scss';
+import '../../../../styles/pages/weekly-checkins/weeklyCheckins.scss';
 import GlobalSearch from '../../../Common/GlobalSearch';
 import { MembersList } from './MembersList';
 import { QuesAns } from './QuesAns';
@@ -74,7 +74,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 			return item;
 		});
 		return directReporteesData;
-	}
+	};
 
 	const fetchDirectReportees = async () => {
 		let directEmployeeRes = await props.getUserDirectEmployees(userDetail.employeeId);

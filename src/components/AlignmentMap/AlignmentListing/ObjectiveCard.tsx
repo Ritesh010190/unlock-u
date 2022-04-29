@@ -1,6 +1,5 @@
 import { Box, Chip, Collapse, List, ListItem, Tooltip, Typography } from '@material-ui/core';
 import React, { useState, useEffect, Fragment } from 'react';
-import '../../../styles/alignmentMap.scss';
 import OKRFlag from '../../../images/okrFlag.svg';
 import { IndividualSmallIcon, InfoIcon, PrivateIcon } from '../../../config/svg/CommonSvg';
 import CircularProgress from '../../OkrAction/CircularProgress';

@@ -2,7 +2,7 @@ import { Box, Typography } from '@material-ui/core';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 import { CfrTabPanel, CfrTabs } from './CfrTabs';
-import '../../../../styles/cfr.scss';
+import '../../../../styles/pages/cfr/cfr.scss';
 import { Conversations } from './Conversations';
 import { Notes } from './Notes';
 import { Tasks } from './Tasks';

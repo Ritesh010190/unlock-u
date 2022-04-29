@@ -1,4 +1,4 @@
-@import '../styles/sass-utils/variables';
+@import '../../sass-utils/variables';
 .sign-in-area {
 	min-height: 100vh;
 	height: 100%;
@@ -12,7 +12,7 @@
 		@include flex;
 		height: auto;
 		width: 100%;
-		background: url('../images/Default_Background.png') no-repeat center center;
+		background: url('../../../images/Default_Background.png') no-repeat center center;
 		flex-wrap: wrap;
 		position: relative;
 		background-size: cover;

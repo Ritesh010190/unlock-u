@@ -1,4 +1,4 @@
-@import '../styles/sass-utils/variables';
+@import '../../sass-utils/variables';
 
 .weekly-check-ins-wrap {
 	/**checkin head css start here**/
@@ -233,13 +233,13 @@
 		width: 100%;
 		border: none;
 		border-bottom: 1.4px solid $otherColor17Light1;
-		background: url(../images/search-icon.svg) no-repeat 6px center;
+		background: url(../../../images/search-icon.svg) no-repeat 6px center;
 		background-size: 14px;
 		background-color: $whiteColor;
 		position: relative;
 		z-index: 2;
 		&:focus {
-			background: url(../images/search-icon-blue.svg) no-repeat 6px center;
+			background: url(../../../images/search-icon-blue.svg) no-repeat 6px center;
 			background-size: 14px;
 		}
 	}

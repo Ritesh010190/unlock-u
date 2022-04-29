@@ -1,4 +1,4 @@
-@import '../styles/sass-utils/variables';
+@import '../../sass-utils/variables';
 
 .okr-drawer-area {
 	.drawer-tabs {
@@ -116,7 +116,7 @@
 	padding: 0.5em 1.25em;
 }
 .PhoneInputCountryIcon {
-	background: url(../images/custom-phone-icon.svg) no-repeat center center;
+	background: url(../../../images/custom-phone-icon.svg) no-repeat center center;
 	background-size: 16px;
 	margin-top: 2px;
 	.PhoneInputCountryIconImg {
@@ -182,7 +182,7 @@
 			&.image-section {
 				width: 320px !important;
 				height: 320px !important;
-				background: #fff url(../images/default-profile-avatar.svg) center center no-repeat;
+				background: #fff url(../../../images/default-profile-avatar.svg) center center no-repeat;
 			}
 		}
 	}

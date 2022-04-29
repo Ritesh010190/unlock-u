@@ -1,6 +1,5 @@
 import { Box } from '@material-ui/core';
 import React, { useState, useEffect } from 'react';
-import '../../../styles/alignmentMap.scss';
 import krFlag from '../../../images/krFlag.svg';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import { Enums } from '../../../config/enums';

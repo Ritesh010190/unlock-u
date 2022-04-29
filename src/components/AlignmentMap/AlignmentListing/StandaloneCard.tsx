@@ -1,6 +1,5 @@
 import { Box, Chip, IconButton, Tooltip, List, ListItem, Typography } from '@material-ui/core';
 import React, { useState, useEffect, Fragment } from 'react';
-import '../../../styles/alignmentMap.scss';
 import { IndividualSmallIcon, InfoIcon, LinkIcon } from '../../../config/svg/CommonSvg';
 import krFlag from '../../../images/krFlag.svg';
 import { Enums } from '../../../config/enums';

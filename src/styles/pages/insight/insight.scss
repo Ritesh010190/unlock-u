@@ -1,4 +1,4 @@
-@import '../styles/sass-utils/variables';
+@import '../../sass-utils/variables';
 
 .insight-wrapper {
 	.global-header {
@@ -139,7 +139,7 @@
 								content: '';
 								width: 19px;
 								height: 18px;
-								background: url(../images/contributer-icon.svg) no-repeat 0 center;
+								background: url(../../../images/contributer-icon.svg) no-repeat 0 center;
 								display: inline-block;
 								margin-right: 4px;
 								vertical-align: middle;

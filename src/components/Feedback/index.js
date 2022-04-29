@@ -19,7 +19,7 @@ import AlertDialog from '../Common/Dialog';
 import { useTranslation } from 'react-i18next';
 import { ALIGNMENT_MAP } from '../../config/app-url';
 import { DrawerTransitionSetting, getUserDetails } from '../../config/utils';
-import '../../styles/feedback.scss';
+import '../../styles/pages/feedback/feedback.scss';
 import { useSnackbar } from 'notistack';
 
 const FeedbackMenu = (props) => {
