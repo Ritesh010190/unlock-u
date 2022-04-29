@@ -765,7 +765,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								/>
 							</Box>
 							<Box className='desc-action'>
-								<Button className={`button-blue-text ${krDesc ? 'active' : ''}`} onClick={handleDescChange}>
+								<Button className={`btn-link ${krDesc ? 'active' : ''}`} onClick={handleDescChange}>
 									{krDesc ? <DashIcon /> : <AddIconSvg />}
 									{t('objectiveDescLabel')}
 								</Button>

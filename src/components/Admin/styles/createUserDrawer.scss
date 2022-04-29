@@ -1,4 +1,4 @@
-@import '../styles/globalVariable.scss';
+@import '../../../styles/sass-utils/variables';
 
 //new css for assign user dropdown by react select
 .user-role-dropdown {
@@ -187,7 +187,7 @@
 							border: 1.4px solid $whiteColor;
 							font-size: $fontSize5;
 							font-weight: $fontBold;
-							font-family: $adminFontFamily;
+							font-family: $FontFamilyPrimary;
 							//color: $otherColor21;
 							text-transform: uppercase;
 							background: $otherColor20;
@@ -201,7 +201,7 @@
 								font-size: $fontSize5;
 								font-weight: $fontBold;
 								color: #ec6363;
-								font-family: $adminFontFamily;
+								font-family: $FontFamilyPrimary;
 								max-width: 90px;
 								text-overflow: ellipsis;
 								white-space: nowrap;
@@ -398,7 +398,7 @@
 						margin-right: 0.8125em;
 						width: 30px;
 						height: 30px;
-						font-family: $adminFontFamily;
+						font-family: $FontFamilyPrimary;
 						font-size: $fontSize4;
 						font-weight: $fontBold;
 						margin-top: 0.3125em;

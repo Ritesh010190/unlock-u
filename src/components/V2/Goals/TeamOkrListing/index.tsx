@@ -45,7 +45,7 @@ export const TeamOkrListing: React.FC<any> = (props) => {
 										</Box>
 										<Box className='okr-keys card-toggle'>
 											<OKRButton
-												className={'button-blue-kr expand'}
+												className={'btn-blue-chip expand'}
 												icon={<RightArrowIcon />}
 												text={`${t('keyResults')}`}
 											/>
@@ -123,7 +123,7 @@ export const TeamOkrListing: React.FC<any> = (props) => {
 													</Box>
 												</Box>
 												<Box className='okr-keys card-toggle'>
-													<OKRButton className='button-gray-kr' icon={<LinkIcon />} text={'Key Result'} />
+													<OKRButton className='btn-gray-chip' icon={<LinkIcon />} text={'Key Result'} />
 													<Box className='teams-chips'>
 														<Tooltip title={'team name'} arrow>
 															<Chip

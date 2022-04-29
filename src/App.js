@@ -23,7 +23,7 @@ const App = (props) => {
 	}, []);
 	const theme = createTheme({
 		typography: {
-			fontFamily: ['DM Sans', 'sans-serif'].join(','),
+			fontFamily: ['Lato', 'sans-serif'].join(','),
 		},
 	});
 	const { t } = useTranslation();
@@ -32,8 +32,7 @@ const App = (props) => {
 			<MsalProvider instance={msalInstance}>
 				<ThemeProvider theme={theme}>
 					{!(window !== window.parent && !window.opener) && <AppRoutes {...props} t={t} />}
-				
-					
+
 					<div className='screenlock-message'>
 						<Box className='screenlock-img'>
 							<img src={ResponsiveImg} alt='responsive' />

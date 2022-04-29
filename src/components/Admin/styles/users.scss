@@ -1,4 +1,4 @@
-@import '../../Admin/styles/globalVariable.scss';
+@import '../../../styles/sass-utils/variables';
 .admin-body-class {
 	.user-listing-head {
 		> ul {
@@ -368,12 +368,6 @@
 			}
 		}
 	}
-
-	.okr-form-action {
-		.btn5 {
-			margin-left: 1.5em;
-		}
-	}
 }
 /*User Teams Search Filter*/
 .user-search-filter-popover {
@@ -421,7 +415,7 @@
 					}
 					.MuiInputBase-input {
 						padding: 0;
-						font-family: $adminFontFamily;
+						font-family: $FontFamilyPrimary;
 						font-size: $fontSize4;
 						line-height: 2;
 						border: none;

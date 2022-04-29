@@ -1,12 +1,16 @@
 @import url('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,500;0,600;0,700;0,900;1,400&display=swap');
-@import '../styles/reset.scss';
-@import '../styles/globalVariable.scss';
-@import '../styles/keyFrames.scss';
-@import '../styles/fontSetup.scss';
-@import '../styles/tabs.scss';
-@import '../styles/button.scss';
+
+@import '../../../styles/sass-utils/variables';
+
+@import '../../../styles/base/reset';
+@import '../../../styles/base/typography';
+@import '../../../styles/base/keyFrames';
+
+@import '../../../styles/components/tabs';
+@import '../../../styles/components/button';
+
+//@import '../styles/button.scss';
 @import '../styles/popperMenu.scss';
-@import '../styles/header.scss';
 @import '../styles/tabsHeader.scss';
 @import '../styles/drawer.scss';
 @import '../styles/editor.scss';
@@ -28,12 +32,12 @@
 
 /*matrial overwrite css*/
 body.admin-body-class {
-	font-family: $adminFontFamily !important;
+	font-family: $FontFamilyPrimary !important;
 	font-weight: $fontRegular;
 	line-height: $lineHeight2;
 	background: $secondaryColor2;
 	.MuiAvatar-colorDefault {
-		font-family: $adminFontFamily;
+		font-family: $FontFamilyPrimary;
 	}
 	.MuiListItemIcon-root {
 		min-width: auto;
@@ -52,7 +56,7 @@ body.admin-body-class {
 			font-size: $fontSize6;
 			font-weight: $fontBold;
 			line-height: $lineHeight7;
-			font-family: $adminFontFamily;
+			font-family: $FontFamilyPrimary;
 			padding: 0px;
 			display: block;
 			text-align: center;
@@ -121,24 +125,6 @@ body.admin-body-class {
 	}
 	.MuiBackdrop-root {
 		background: $primaryColor2Light3;
-	}
-
-	/**drawer close button**/
-	.drawer-close-btn {
-		width: 1.75em;
-		height: 1.75em;
-		position: absolute;
-		left: -0.75em;
-		top: 3em;
-		background: $whiteColor;
-		z-index: 1;
-		box-shadow: 0px 4px 30px rgba(0, 0, 0, 0.15);
-		font-size: $fontSize3;
-		font-family: $adminFontFamily;
-		padding: 0.5em;
-		&:hover {
-			background: $whiteColor;
-		}
 	}
 }
 body.admin-body-class {
@@ -416,7 +402,7 @@ body.admin-body-class {
 	.MuiTooltip-popper {
 		.MuiTooltip-tooltip {
 			background: $primaryColor2;
-			font-family: $adminFontFamily;
+			font-family: $FontFamilyPrimary;
 			@include box-shadow(0px 5px 10px $primaryColor2Light7);
 			margin: 10px 0;
 		}
@@ -440,7 +426,7 @@ body.admin-body-class {
 			font-size: $fontSize5;
 			font-weight: $fontMedium;
 			line-height: 14px;
-			font-family: $adminFontFamily;
+			font-family: $FontFamilyPrimary;
 		}
 		&.tooltip-layout-with-icon {
 			.MuiTooltip-tooltip {

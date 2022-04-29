@@ -1,4 +1,4 @@
-@import '../styles/globalVariable.scss';
+@import '../../../styles/sass-utils/variables';
 .roles-listing {
 	box-shadow: none;
 	background: none;
@@ -451,7 +451,7 @@
 			font-size: $fontSize2;
 			font-weight: $fontExtraBold;
 			line-height: $lineHeight3;
-			font-family: $adminFontFamily;
+			font-family: $FontFamilyPrimary;
 			padding: 4px 0;
 		}
 		&.Mui-focused {

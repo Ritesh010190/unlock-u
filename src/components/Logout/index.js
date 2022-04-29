@@ -9,7 +9,7 @@ export default function Logout() {
 			<Button
 				style={{ marginTop: '20px' }}
 				type='button'
-				className='btn1 login-btn'
+				className='btn-primary login-btn'
 				onClick={() => {
 					window.location = LOGIN_INITIATOR_URL;
 				}}

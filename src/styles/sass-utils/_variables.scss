@@ -1,0 +1,138 @@
+@import './mixins';
+/*Color Settings*/
+/*Primary Color*/
+$primaryColor1: #39a3fa;
+$primaryColor1Light1: rgba(57, 163, 250, 0.04);
+$primaryColor1Light2: rgba(57, 163, 250, 0.5);
+$primaryColor1Light3: rgba(57, 163, 250, 0.35);
+$primaryColor1Light4: rgba(57, 163, 250, 1);
+$primaryColor1Light5: rgba(227, 242, 250, 0.9);
+$primaryColor1Light6: #e1f1fe;
+
+$primaryColor2: #292929;
+$primaryColor2Light1: rgba(41, 41, 41, 0.12);
+$primaryColor2Light2: rgba(41, 41, 41, 0.1);
+$primaryColor2Light3: rgba(41, 41, 41, 0.2);
+$primaryColor2Light4: rgba(41, 41, 41, 0.3);
+$primaryColor2Light5: rgba(41, 41, 41, 0.5);
+$primaryColor2Light6: rgba(41, 41, 41, 0.7);
+$primaryColor2Light7: rgba(41, 41, 41, 0.15);
+$primaryColor2Light8: rgba(41, 41, 41, 0.9);
+$primaryColor2Light9: rgba(41, 41, 41, 0.42);
+$primaryColor2Light10: rgba(41, 41, 41, 0.8);
+
+/*Secondary Colors*/
+$secondaryColor1: #738fb5;
+
+$secondaryColor2: #e5f0ff;
+$secondaryColor3: #dedfe0;
+
+$secondaryColor4: #626262;
+$secondaryColor4Light1: rgba(98, 98, 98, 0.5);
+$secondaryColor4Light2: rgba(98, 98, 98, 0.1);
+$secondaryColor4Light3: rgba(98, 98, 98, 0.3);
+$secondaryColor4Light4: rgba(98, 98, 98, 0.7);
+$secondaryColor4Light5: rgba(98, 98, 98, 0.2);
+
+/*Other Colors*/
+$whiteColor: #ffffff;
+$whiteColorLight1: rgba(255, 255, 255, 0.2);
+$whiteColorLight2: rgba(255, 255, 255, 0.1);
+$whiteColorLight3: rgba(255, 255, 255, 0.5);
+$otherColor1: #cb6228;
+$otherColor2: #0cbc74;
+$otherColor3: #416390;
+$otherColor4: #909090;
+$otherColor5: #f4f8ff;
+$otherColor6: #d5e7fd;
+$otherColor7: #cee3ff;
+$otherColor7Light1: rgba(206, 227, 255, 0.9);
+$otherColor8: #cb00ff;
+$otherColor9: #debdff;
+$otherColor10: #feede3;
+$otherColor11: #ff0000;
+$otherColor12: #f3c3c3;
+$otherColor13: #ffeded;
+$otherColor14: #efefef;
+$otherColor14Light1: rgba(239, 239, 239, 0.2);
+$otherColor15: #f7f7f7;
+$otherColor16: #f1f3f4;
+$otherColor17: #a1abb9;
+$otherColor17Light1: rgba(161, 171, 185, 0.5);
+$otherColor17Light2: rgba(161, 171, 185, 0.4);
+$otherColor17Light3: rgba(161, 171, 185, 0.3);
+$otherColor17Light4: rgba(161, 171, 185, 0.2);
+$otherColor17Light5: rgba(212, 223, 237, 1);
+$otherColor18: #849ec1;
+$otherColor18Light1: rgba(132, 158, 193, 0.5);
+$otherColor19: #898888;
+$otherColor20: #ffdbdb;
+$otherColor21: #5e4343;
+$otherColor22: #d3e0ea;
+$otherColor23: #19456b;
+$otherColor24: #e8f2ff;
+$otherColor25: #425f87;
+$otherColor26: #9cd3ff;
+$otherColor27: #ffe3e3;
+$otherColor28: #e3e6ea;
+$otherColor29: #ec6363;
+$otherColor30: #d049ff;
+$otherColor31: rgba(241, 243, 244, 0.5);
+$otherColor32: #f1f3f4;
+$otherColor33: #60a917;
+$otherColor34: #eeeeee;
+$otherColor35: #d0d5dc;
+$otherColor36: #ff9401;
+$otherColor37: #f1f2f4;
+$otherColor38: #798819;
+$otherColor39: #e8e9a1;
+$otherColor40: #df6321;
+$otherColor41: #fde1cd;
+$otherColor42: #f1f3f4;
+$otherColor43: #cde4ef;
+$otherColor44: #f2f7ff;
+$otherColor45: #6db8fb;
+$otherColor46: #ff2200;
+$otherColor47: #ffc200;
+$otherColor48: #e3e5e5;
+$otherColor49: #cde2ff;
+$otherColor50: #fff1f0;
+$otherColor51: #fda4a0;
+$otherColor52: #a64a08;
+$otherColor53: #e5eabe;
+$otherColor54: #576402;
+
+$FontFamilyPrimary: 'Lato', sans-serif;
+$FontFamilySecondray: 'DM Sans', sans-serif;
+$fontFamily2: 'indie_flowerregular';
+
+$headerHeight: 64px;
+
+$fontSize1big: 32px;
+$fontSize1: 26px;
+$fontSize2: 20px;
+$fontSize3: 16px;
+$fontSize4: 14px;
+$fontSize5: 12px;
+$fontSize6: 10px;
+$fontSize7: 18px;
+
+$fontExtraBold: 900;
+$fontBold: 700;
+$fontSemiBold: 600;
+$fontMedium: 500;
+$fontRegular: 400;
+
+$lineHeightH1: 42px;
+$lineHeight1: 30px;
+$lineHeight2: 22px;
+$lineHeight3: 20px;
+$lineHeight4: 18px;
+$lineHeight5: 16px;
+$lineHeight6: 12px;
+$lineHeight7: 10px;
+$lineHeight8: 36px;
+$lineHeight9: 28px;
+$lineHeight10: 14px;
+
+$fullWidth: 100%;

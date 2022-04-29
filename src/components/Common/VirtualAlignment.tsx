@@ -5,6 +5,7 @@ import _ from 'lodash';
 import { getMonthDate, getRandomBackgroundColor, getRandomColor, getUserName } from '../../config/utils';
 import { SortIcon } from '../../config/svg/CommonSvg';
 import OKRFlag from '../../images/okrFlag.svg';
+import '../Admin/styles/users.scss';
 
 export const VirtualAlignment: React.FC<any> = (props) => {
 	const { virtualAlignmentList, t, okr, sortVirtualAlignmentList, sortingColumn, sortOrder } = props;
@@ -18,8 +19,8 @@ export const VirtualAlignment: React.FC<any> = (props) => {
 						<Typography>{virtualAlignmentList.objectiveName}</Typography>
 					</Box>
 					<Box className='tags'>
-						<OKRButton className='button-gray-kr' text={virtualAlignmentList.dueCycle} />
-						<OKRButton className='button-gray-kr' text={virtualAlignmentList?.teamName} />
+						<OKRButton className='btn-gray-chip' text={virtualAlignmentList.dueCycle} />
+						<OKRButton className='btn-gray-chip' text={virtualAlignmentList?.teamName} />
 					</Box>
 				</Box>
 

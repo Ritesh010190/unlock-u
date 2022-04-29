@@ -2,7 +2,7 @@ import { Box, ClickAwayListener, List, ListItem, Tooltip, Typography } from '@ma
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 import { DownArrowIcon } from '../../../../config/svg/ArrowSvg';
-import '../../../../styles/weeklyCheckins.scss';
+import '../../../../styles/pages/weekly-checkins/weeklyCheckins.scss';
 import { OKRButton } from '../../../Common/OKRButton';
 
 export const WeekRangeSelect: React.FC<any> = (props) => {

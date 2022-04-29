@@ -209,7 +209,7 @@ export default function ViewFeedback(props) {
 								<Fragment>
 									<Button
 										variant='contained'
-										className={checked ? 'btn3 btn-collapsed' : 'btn3'}
+										className={checked ? 'btn-blue-chip expand' : 'btn-blue-chip'}
 										onClick={handleChange}
 									>
 										{`${keysDetail.length} ${t('keyResults')}`} <RightArrowIcon />
@@ -363,10 +363,14 @@ export default function ViewFeedback(props) {
 															/>
 														</ListItem>
 														<div className='okr-form-action'>
-															<Button className='cancel-btn btn2' onClick={(e) => submitComment(e, 2)} color='primary'>
+															<Button
+																className='cancel-btn btn-link'
+																onClick={(e) => submitComment(e, 2)}
+																color='primary'
+															>
 																{t('cancel')}
 															</Button>
-															<Button className='submitBtn btn1' type='submit' color='primary'>
+															<Button className='submitBtn btn-primary' type='submit' color='primary'>
 																{t('send')}
 															</Button>
 														</div>
@@ -374,7 +378,7 @@ export default function ViewFeedback(props) {
 												) : (
 													<div className='okr-form-action'>
 														<Button
-															className='request-btn btn4'
+															className='request-btn'
 															color='primary'
 															onClick={(e) =>
 																props.handleRequestOnToOne(
@@ -390,7 +394,7 @@ export default function ViewFeedback(props) {
 															{t('viewrequestOnetoOne')}
 														</Button>
 
-														<Button className='submitBtn btn1' onClick={(e) => showForm(e)}>
+														<Button className='submitBtn btn-primary' onClick={(e) => showForm(e)}>
 															{t('reply')}
 														</Button>
 													</div>

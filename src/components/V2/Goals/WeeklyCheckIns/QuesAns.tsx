@@ -147,7 +147,7 @@ export const QuesAns: React.FC<any> = (props) => {
 						<Box className='ques-and-action'>
 							<OKRButton
 								handleClick={(e) => handleCheckInUpdate(e)}
-								className='button-blue-filled'
+								className='btn-primary'
 								disabled={currentDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit}
 								text={currentDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit ? t('submitted') : t('submit')}
 							/>

@@ -24,7 +24,7 @@ export const NoListFound: React.FC<any> = (props) => {
 											<Typography>.</Typography>
 										</Skeleton>
 										<Skeleton width='25%' animation={false}>
-											<Button className='btn3'></Button>
+											<Button className='btn-blue-chip'></Button>
 										</Skeleton>
 									</Box>
 								</ListItem>

@@ -1,5 +1,5 @@
 import React from 'react';
-import '../../styles/login.scss';
+import '../../styles/pages/login/login.scss';
 import { Typography, FormControl, Input, InputAdornment, Button } from '@material-ui/core';
 import LoginImage from '../../images/login-bg.svg';
 import Logo from '../../images/okr-logo.svg';
@@ -39,7 +39,7 @@ function CustomDomain() {
 							<Typography className='info-domain'>https://domain.unlockokr.com</Typography>
 
 							<Link to='/custom-domain-login'>
-								<Button className='btn1 login-btn'>{t('continue')}</Button>
+								<Button className='btn-primary login-btn'>{t('continue')}</Button>
 							</Link>
 							<Link to='/login'>{t('back')}</Link>
 						</form>

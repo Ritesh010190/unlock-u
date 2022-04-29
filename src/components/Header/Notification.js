@@ -508,8 +508,8 @@ export default function Notification(props) {
 					);
 					history.push(USER_VIEW);
 				}
-			}else if (item.url && item.url.includes('people-view')){
-					setLocalStorageItem('LoginAs', 'user');
+			} else if (item.url && item.url.includes('people-view')) {
+				setLocalStorageItem('LoginAs', 'user');
 				if (item.noteId && item.noteId > 0) {
 					setLocalStorageItem('notesHighlight', JSON.stringify(item));
 				}
@@ -528,7 +528,7 @@ export default function Notification(props) {
 					removeLocalStorageItem('redirectUrl');
 					history.push(USER_VIEW);
 				}
-		}
+			}
 		} catch (err) {}
 	};
 
@@ -752,14 +752,14 @@ export default function Notification(props) {
 												<Typography variant='body2'>{getTime(item.createdOn)}</Typography>
 												<Box className='notification-actions'>
 													<Button
-														className='btn1'
+														className='btn-primary'
 														color='primary'
 														onClick={(event) => requestOneOnOneAcceptOrReject(event, item, 1)}
 													>
 														{t('acceptLabel')}
 													</Button>
 													<Button
-														className='btn2'
+														className='btn-link'
 														color='primary'
 														onClick={(event) => requestOneOnOneAcceptOrReject(event, item, 0)}
 													>
@@ -771,10 +771,18 @@ export default function Notification(props) {
 											<ListItemText onClick={(e) => readNotifications(e, item)}>
 												<Typography component='p' dangerouslySetInnerHTML={{ __html: item.notificationsMessage }} />
 												<Box className='notification-actions'>
-													<Button className='btn1' color='primary' onClick={() => requestKrAssignment(item, 'accept')}>
+													<Button
+														className='btn-primary'
+														color='primary'
+														onClick={() => requestKrAssignment(item, 'accept')}
+													>
 														{t('acceptLabel')}
 													</Button>
-													<Button className='btn2' color='primary' onClick={() => requestKrAssignment(item, 'decline')}>
+													<Button
+														className='btn-link'
+														color='primary'
+														onClick={() => requestKrAssignment(item, 'decline')}
+													>
 														{t('decline')}
 													</Button>
 												</Box>
@@ -785,7 +793,7 @@ export default function Notification(props) {
 												<Typography component='p' dangerouslySetInnerHTML={{ __html: item.notificationsMessage }} />
 												{item.url.includes('ChangeLeader') && (
 													<Box className='notification-actions'>
-														<Button className='btn1' color='primary'>
+														<Button className='btn-primary' color='primary'>
 															{t('viewOkr')}
 														</Button>
 													</Box>

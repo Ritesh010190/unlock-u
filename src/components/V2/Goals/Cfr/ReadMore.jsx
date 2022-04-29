@@ -73,7 +73,7 @@ export const ReadMore = (props) => {
 			)}
 
 			{showButton && (
-				<OKRButton className='btn2' handleClick={handleClick} text={`Read ${clamped ? 'more' : 'less'}`} />
+				<OKRButton className='btn-link' handleClick={handleClick} text={`Read ${clamped ? 'more' : 'less'}`} />
 			)}
 		</>
 	);

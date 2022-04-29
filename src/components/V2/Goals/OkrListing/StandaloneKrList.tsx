@@ -141,7 +141,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 								)}
 							</Box>
 							<Box className='okr-keys card-toggle'>
-								<OKRButton className='button-gray-kr' icon={<LinkIcon />} text={'Key Result'} />
+								<OKRButton className='btn-gray-chip' icon={<LinkIcon />} text={'Key Result'} />
 								{okr.teamName && okr.teamName.length > 0 ? (
 									<Box className='teams-chips'>
 										<Tooltip title={okr.teamName} arrow>
@@ -238,14 +238,14 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 
 										<Box className='orphen-action-btn'>
 											<OKRButton
-												className='button-accept'
+												className='btn-accept'
 												text={'Accept'}
 												handleClick={() =>
 													setOpenDrawer({ open: true, okr, kr: {}, type: 'accept', KRType: 'Standalone' })
 												}
 											/>
 											<OKRButton
-												className='button-decline'
+												className='btn-decline'
 												text={'Decline'}
 												handleClick={() =>
 													setOpenDrawer({ open: true, okr, kr: {}, type: 'decline', KRType: 'Standalone' })

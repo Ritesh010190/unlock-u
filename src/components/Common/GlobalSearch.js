@@ -6,7 +6,7 @@ import { useHistory } from 'react-router-dom';
 import 'react-bootstrap-typeahead/css/Typeahead.css';
 import noRecordFound from '../../images/search-placeholder.svg';
 import { ALIGNMENT_MAP, USER_VIEW } from '../../config/app-url';
-import '../../styles/globalSearch.scss';
+import '../../styles/components/globalSearch.scss';
 import { setLocalStorageItem, getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import { getRandomBackgroundColor, getRandomColor } from '../../config/utils';
 import { useTranslation } from 'react-i18next';
@@ -355,7 +355,11 @@ const GlobalSearch = (props) => {
 
 										{module === 'global' && (
 											<div className='search-action'>
-												<Button className='submitBtn btn1' color='primary' onClick={(e) => changeRoute(e, 2, option)}>
+												<Button
+													className='submitBtn btn-primary'
+													color='primary'
+													onClick={(e) => changeRoute(e, 2, option)}
+												>
 													{t('goals')}
 												</Button>
 											</div>

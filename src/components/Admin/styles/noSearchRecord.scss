@@ -1,4 +1,4 @@
-@import '../../Admin/styles/globalVariable.scss';
+@import '../../../styles/sass-utils/variables';
 body.admin-body-class {
 	.admin-search-no-record,
 	.user-quick-search-popover .search-user-inner .search-no-record {
@@ -10,14 +10,14 @@ body.admin-body-class {
 				line-height: $lineHeight8;
 				color: $primaryColor2;
 				text-transform: capitalize;
-				font-family: $adminFontFamily;
+				font-family: $FontFamilyPrimary;
 			}
 			.MuiTypography-body2,
 			.MuiTypography-h3 {
 				text-transform: uppercase;
 				color: $secondaryColor1;
 				font-weight: $fontBold;
-				font-family: $adminFontFamily;
+				font-family: $FontFamilyPrimary;
 				font-size: $fontSize5;
 				line-height: $lineHeight5;
 				text-align: center;

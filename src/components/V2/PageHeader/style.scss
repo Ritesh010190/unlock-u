@@ -1,11 +1,11 @@
-@import '../../../styles/globalVariable.scss';
+@import '../../../styles/sass-utils/variables';
 .content-header {
 	padding: 2em 3%;
-	.content-header-wrap{
+	.content-header-wrap {
 		@include flex;
 		align-items: center;
-        justify-content: space-between;
-		width:100%;
+		justify-content: space-between;
+		width: 100%;
 	}
 	.content-header-right {
 		@include flex;
@@ -17,12 +17,12 @@
 			min-width: auto;
 			width: 50px;
 			height: 50px;
-			background: $color1;
+			background: $primaryColor1;
 			@include border-radius(100%);
-			@include transition;
+			@include transition-default;
 			@include animation(pulse 2s infinite);
 			&:hover {
-				background: $color1;
+				background: $primaryColor1;
 				box-shadow: 6px 9px 26px rgba(57, 163, 250, 0.5);
 			}
 			svg {
@@ -56,7 +56,7 @@
 				padding-top: 0.75em;
 				padding-bottom: 0.75em;
 				cursor: pointer;
-				border-bottom: 1px solid $color2Light3;
+				border-bottom: 1px solid $otherColor17Light4;
 				&:first-child {
 					&::before {
 						width: 0.75em;
@@ -65,12 +65,12 @@
 						position: absolute;
 						right: 1.25em;
 						top: -0.4em;
-						background: $backgroundColor1;
+						background: $whiteColor;
 						transform: rotate(45deg);
 					}
 					&:hover {
 						&::before {
-							background: $color10;
+							background: $otherColor14;
 						}
 					}
 				}
@@ -83,7 +83,7 @@
 					border-bottom: none;
 				}
 				&:hover {
-					background: $color10;
+					background: $otherColor14;
 				}
 			}
 		}
@@ -128,17 +128,17 @@
 }
 .people-view-wrapper {
 	.people-feedback-btn {
-		background: $backgroundColor1;
-		border: 1px solid $color2Light1;
+		background: $whiteColor;
+		border: 1px solid $otherColor17Light1;
 		border-radius: 50px;
-		font-size: $textSize3;
-		color: $color3;
+		font-size: $fontSize4;
+		color: $primaryColor2;
 		padding: 0.64em 0.64em 0.64em 1.21em;
 		line-height: 18px;
 		min-width: 6.42em;
 		font-weight: normal;
 		&:hover {
-			background: $backgroundColor1;
+			background: $whiteColor;
 		}
 		svg {
 			width: 1.21em;

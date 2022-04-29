@@ -4,7 +4,7 @@ import { IconButton, Drawer, Tab, Tabs } from '@material-ui/core';
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 import ChangePassword from './ChangePassword';
 import UpdateProfile from './UpdateProfile';
-import '../../styles/profile.scss';
+import '../../styles/pages/profile/profile.scss';
 import LinearLoader from '../Common/Loader';
 import AlertDialog from '../Common/Dialog';
 import { ImageEditor } from './ImageEditor';
