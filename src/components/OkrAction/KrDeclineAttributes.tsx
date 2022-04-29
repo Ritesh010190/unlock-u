@@ -1,5 +1,5 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import './../V2/Goals/OkrListing/style.scss';
+import '../Goals/OkrListing/style.scss';
 import { OKRDrawer } from '../Common/OKRDrawer';
 import { KrDeclineAttributesDetail } from './KrDeclineAttributesDetail';
 import clone from 'clone';

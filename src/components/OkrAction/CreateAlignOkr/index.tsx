@@ -13,7 +13,7 @@ import {
 } from '@material-ui/core';
 import { AddIconSvg } from '../../../config/svg/CommonSvg';
 import { AlignObjectiveIcon, SetGoalIcon } from '../../../config/svg/MyGoalSvg';
-import { SearchUserPopover } from '../../V2/Goals/SearchUserPopover';
+import { SearchUserPopover } from '../../Goals/SearchUserPopover';
 import { USER_VIEW, HOME } from '../../../config/app-url';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
 import { getCurrentUserDetails, isCurrentCycle, GAevent } from '../../../config/utils';

@@ -9,7 +9,7 @@ import { ListTooltip } from '../../OkrAction/ListTooltip';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { formatDate, getDifferenceBetweenDates, getTeamFilterQueryString } from '../../../config/utils';
 // import { GoalAttributes } from './GoalAttributes';
-import { GoalAttributes } from '../../../components/V2/Goals/GoalAttributes';
+import { GoalAttributes } from '../../Goals/GoalAttributes';
 import { Enums } from '../../../config/enums';
 import moment from 'moment';
 import { Collapse } from '@material-ui/core';

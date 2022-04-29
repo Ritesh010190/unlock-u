@@ -8,10 +8,10 @@ import _ from 'lodash';
 import { CancelIcon } from '../../config/svg/Action';
 import { OKRButton } from '../Common/OKRButton';
 import GuidedTour from '../Common/GuidedTour';
-import { PeopleHeader } from '../V2/PageHeader/PeopleHeader';
+import { PeopleHeader } from '../PageHeader/PeopleHeader';
 import { Enums } from '../../config/enums';
-import { OkrListing } from '../V2/Goals/OkrListing';
-import '../V2/Goals/style.scss';
+import { OkrListing } from '../Goals/OkrListing';
+import '../Goals/style.scss';
 import clone from 'clone';
 import { HOME } from '../../config/app-url';
 
