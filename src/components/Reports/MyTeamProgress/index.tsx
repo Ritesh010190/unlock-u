@@ -320,7 +320,6 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 						color3={'#FA989D'}
 						teams={teams}
 						checkedTeam={checkedTeam}
-						isTeamReport={true}
 						labels={[t('meLabel'), t('myTeamsMemberLabel'), t('orgMembersLabel')]}
 					/>
 				</Box>
