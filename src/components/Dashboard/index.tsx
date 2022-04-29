@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 import { Box, Slider, Typography } from '@material-ui/core';
-import '../../../styles/dashboard.scss';
+import '../../styles/dashboard.scss';
 import './style.scss';
-import { ProfileIcon } from '../../../config/svg/CommonSvg';
+import { ProfileIcon } from '../../config/svg/CommonSvg';
 import { useTranslation } from 'react-i18next';
-import { ProgressUpArrow } from '../../../config/svg/ArrowSvg';
-import { ContributorsListPopover } from '../../Common/ContributorsListPopover';
+import { ProgressUpArrow } from '../../config/svg/ArrowSvg';
+import { ContributorsListPopover } from '../Common/ContributorsListPopover';
 
 export const Dashboard: React.FC<any> = (props) => {
 	const { listOkrResult, deltaScoreData, handleCardClick, cardDashboard, dashboardProgressData } = props;

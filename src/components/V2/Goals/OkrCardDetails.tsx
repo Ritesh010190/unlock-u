@@ -5,7 +5,7 @@ import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import WelcomeImage from '../../../images/my-goal-bg.svg';
 import { OkrListingHead } from './OkrListing/OkrListHead';
 import { TeamsOkrList } from './TeamsOkrList';
-import '../Dashboard/style.scss';
+import '../../Dashboard/style.scss';
 import { ContributorsListPopover } from '../../Common/ContributorsListPopover';
 import _ from 'lodash';
 import { TeamsDashboard } from './TeamDashboard';

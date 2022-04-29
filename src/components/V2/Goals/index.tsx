@@ -1,6 +1,6 @@
 import React, { Fragment, useEffect, useState } from 'react';
 import { Box, Slide, Dialog, DialogContent, DialogContentText, Typography } from '@material-ui/core';
-import { PageHeader } from '../PageHeader';
+import { PageHeader } from '../../PageHeader';
 import { OkrListing } from '../Goals/OkrListing';
 import { useTranslation } from 'react-i18next';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';

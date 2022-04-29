@@ -1,10 +1,10 @@
 import React, { Fragment, useEffect } from 'react';
 import { Box, List, Link, ListItem, Typography, Avatar } from '@material-ui/core';
-import { getFullName, getRandomBackgroundColor, getRandomColor, getUserName } from '../../../config/utils';
-import { BackArrow } from '../../../config/svg/GlobalSvg';
-import { getLocalStorageItem, removeLocalStorageItem } from '../../../services/StorageService';
+import { getFullName, getRandomBackgroundColor, getRandomColor, getUserName } from '../../config/utils';
+import { BackArrow } from '../../config/svg/GlobalSvg';
+import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import { useTranslation } from 'react-i18next';
-import { ALIGNMENTMAPS, HOME, USER_VIEW } from '../../../config/app-url';
+import { ALIGNMENTMAPS, HOME, USER_VIEW } from '../../config/app-url';
 
 export const PeopleHeader: React.FC<any> = (props) => {
 	const { t } = useTranslation();

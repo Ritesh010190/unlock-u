@@ -27,7 +27,7 @@ import './style.scss';
 import { CommonMessages } from '../CommonMessages';
 import Feedback from '../../../Feedback';
 import { OkrListingTabs, OkrTabPanel } from './OkrListingTabs';
-import { Dashboard } from '../../Dashboard';
+import { Dashboard } from '../../../Dashboard';
 import { OkrCard } from '../OkrCard';
 import { DirectReportCard } from '../DirectReportCard';
 import { HOME } from '../../../../config/app-url';
