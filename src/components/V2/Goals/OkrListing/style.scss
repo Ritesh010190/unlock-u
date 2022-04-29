@@ -531,7 +531,7 @@
 				}
 			}
 			.card-toggle {
-				.btn3 {
+				.btn-blue-chip {
 					svg {
 						path {
 							fill: $secondaryColor4;
@@ -655,7 +655,7 @@
 		.card-toggle {
 			@include inline-flex;
 			align-items: center;
-			.btn3 {
+			.btn-blue-chip {
 				svg {
 					@include transition-rotate;
 					margin-right: 0.25em;
@@ -683,7 +683,7 @@
 					}
 				}
 			}
-			.button-gray-kr {
+			.btn-gray-chip {
 				box-shadow: none;
 				cursor: text;
 			}

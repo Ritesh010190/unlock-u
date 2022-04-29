@@ -146,7 +146,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	useEffect(() => {
 		let isConversationRedirection = getLocalStorageItem('isConversationRedirection');
 		if (currentUser) {
-			if (props.listOkrSuccess === 'success' &&
+			if (
+				props.listOkrSuccess === 'success' &&
 				listOkrResult.myGoalOkrResponses.length &&
 				!isConversationRedirection &&
 				listOkrResult.myGoalOkrResponses[0].employeeId !== userDetail?.employeeId
@@ -157,10 +158,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				}
 			}
 		} else {
-			if (props.listOkrSuccess === 'success' &&
-				listOkrResult.myGoalOkrResponses.length &&
-				!isConversationRedirection
-			) {
+			if (props.listOkrSuccess === 'success' && listOkrResult.myGoalOkrResponses.length && !isConversationRedirection) {
 				if (getLocalStorageItem('conversationHighlight')) {
 					setLocalStorageItem('isConversationRedirection', 'true');
 					getConversationById();
@@ -643,7 +641,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							hasApprovedKr = true;
 						} else if (
 							contributor.employeeId === userDetail.employeeId &&
-							contributor.krStatusId === Enums.KR_STATUS_PENDING && 
+							contributor.krStatusId === Enums.KR_STATUS_PENDING &&
 							hasApprovedKr === false &&
 							(kr === null || (kr !== null && kr.goalKeyId === objectiveKr.goalKeyId))
 						) {
@@ -916,7 +914,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									</Box>
 									<Box className='okr-keys card-toggle' onClick={handleUserClickOnCard}>
 										<OKRButton
-											className={okr.expand ? 'button-blue-kr expand' : 'button-blue-kr collapse'}
+											className={okr.expand ? 'btn-blue-chip expand' : 'btn-blue-chip collapse'}
 											icon={<RightArrowIcon />}
 											text={`${okr?.myGoalsDetails?.length} ${t('keyResults')}`}
 											handleClick={(e) => expandKeyResult(e, okr, 'expand')}
@@ -1249,7 +1247,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													</Box>
 													<Box className='okr-keys card-toggle'>
 														<OKRButton
-															className='button-gray-kr'
+															className='btn-gray-chip'
 															icon={kr?.importedId ? <LinkIcon /> : ''}
 															text={'Key Result'}
 														/>
@@ -1351,14 +1349,14 @@ export const ObjectiveList: React.FC<any> = (props) => {
 
 																<Box className='orphen-action-btn'>
 																	<OKRButton
-																		className='button-accept'
+																		className='btn-accept'
 																		text={'Accept'}
 																		handleClick={() =>
 																			setOpenDrawer({ open: true, okr, kr, type: 'accept', KRType: 'WithParent' })
 																		}
 																	/>
 																	<OKRButton
-																		className='button-decline'
+																		className='btn-decline'
 																		text={'Decline'}
 																		handleClick={() =>
 																			setOpenDrawer({ open: true, okr, kr, type: 'decline', KRType: 'WithParent' })
@@ -1797,7 +1795,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									checkCanAddKr(okr, null, true) && (
 										<Fragment>
 											<OKRButton
-												className='add-key-btn'
+												className='btn-add-key'
 												handleClick={(e: any) => addNewKeyResult(e, okr)}
 												icon={<AddIconSvg />}
 												text={'Add Key Result'}
@@ -1815,7 +1813,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							{!showArchiveList && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT && !isLocked ? (
 								<Fragment>
 									<OKRButton
-										className='button-blue-text draft-btn'
+										className='btn-link draft-btn'
 										//icon={<SaveAsDraft />}
 										text={t('saveAsDraft')}
 										handleClick={(e: any) => checkNewKrChanges(e, okr, 3)}
@@ -1834,7 +1832,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							  !isLocked ? (
 								<Fragment>
 									<OKRButton
-										className='button-blue-text draft-btn'
+										className='btn-link draft-btn'
 										icon={<SaveAsDraft />}
 										text={t('saveAsDraft')}
 										handleClick={(e: any) => checkNewKrChanges(e, okr, 3)}
@@ -1864,7 +1862,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											handleClick={(e: any) => saveChanges(e, okr, 1)}
 										/> */}
 										<OKRButton
-											className='button-blue-filled'
+											className='btn-primary'
 											text={t('createObjective')}
 											handleClick={(e: any) => checkNewKrChanges(e, okr, 2)}
 										/>

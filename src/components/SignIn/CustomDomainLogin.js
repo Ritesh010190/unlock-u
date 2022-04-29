@@ -92,7 +92,7 @@ function CustomDomainLogin() {
 							/>
 
 							<Link to='/login'>
-								<Button className='btn1 login-btn'>{t('logIn')}</Button>
+								<Button className='btn-primary login-btn'>{t('logIn')}</Button>
 							</Link>
 						</form>
 						<div className='forget-pass'>

@@ -19,7 +19,7 @@ export default function Users(props) {
 						<Typography>{t('forbiddenSecondaryMsg')}</Typography>
 
 						{/* <div className='btn-group'>
-							<Button onClick={() => (window.location = "http://unlockokr.com/")} className='btn1'>Back to Home</Button>
+							<Button onClick={() => (window.location = "http://unlockokr.com/")} className='btn-primary'>Back to Home</Button>
 
 							<Link>Give us Feedback</Link>
 						</div> */}

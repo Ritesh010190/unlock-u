@@ -240,7 +240,7 @@ export const BulkUserUpload = (props) => {
 							<div className='okr-form-action'>
 								<Button
 									disabled={uploadFileData.fileName ? false : true}
-									className='btn5'
+									className='button-blue-border'
 									color='primary'
 									onClick={(e) => submitRequest(e, 2)}
 								>
@@ -248,7 +248,7 @@ export const BulkUserUpload = (props) => {
 								</Button>
 								<Button
 									disabled={uploadFileData.fileName ? false : true}
-									className='submitBtn btn1'
+									className='submitBtn btn-primary'
 									color='primary'
 									onClick={(e) =>
 										setModalProps({

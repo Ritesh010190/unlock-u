@@ -1220,7 +1220,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							/>
 						</Box>
 						<Box className='desc-action'>
-							<Button className={`button-blue-text ${objDesc ? '' : ''}`} onClick={handleDescChange}>
+							<Button className={`btn-link ${objDesc ? '' : ''}`} onClick={handleDescChange}>
 								{objDesc ? <DashIcon /> : <AddIconSvg />}
 								{t('objectiveDescLabel')}
 							</Button>

@@ -265,13 +265,8 @@ export const TeamContributorDetail: React.FC<any> = (props) => {
 						{t('back')}
 					</Button>
 					<Box display='flex' justifyContent='flex-end'>
-						<OKRButton className='button-blue-text' text={t('cancelBtn')} handleClick={onHandleCancelClick} />
-						<OKRButton
-							disabled={false}
-							className='button-blue-filled'
-							text={t('assignBtn')}
-							handleClick={onHandleSaveClick}
-						/>
+						<OKRButton className='btn-link' text={t('cancelBtn')} handleClick={onHandleCancelClick} />
+						<OKRButton disabled={false} className='btn-primary' text={t('assignBtn')} handleClick={onHandleSaveClick} />
 					</Box>
 				</Box>
 			</Fragment>

@@ -421,12 +421,12 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 										<Box className='action-message-wrap'>
 											<Box className='orphen-action-btn'>
 												<OKRButton
-													className='button-accept'
+													className='btn-accept'
 													text={t('acceptLabel')}
 													handleClick={() => handleAcceptDeclineClick(true, okr, {}, 'accept', 'Standalone')}
 												/>
 												<OKRButton
-													className='button-decline'
+													className='btn-decline'
 													text={t('decline')}
 													handleClick={() => handleAcceptDeclineClick(true, okr, {}, 'decline', 'Standalone')}
 												/>
@@ -511,7 +511,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 								</Box>
 								<Box className='card-toggle'>
 									{tabFilter === 'relaxed' && (
-										<OKRButton className='button-gray-kr' icon={<LinkIcon />} text={t('keyResult')} />
+										<OKRButton className='btn-gray-chip' icon={<LinkIcon />} text={t('keyResult')} />
 									)}
 									{okr?.teamName && okr?.teamName.length > 0 ? (
 										<Box className='teams-chips'>
@@ -594,12 +594,12 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 
 											<Box className='orphen-action-btn'>
 												<OKRButton
-													className='button-accept'
+													className='btn-accept'
 													text={t('acceptLabel')}
 													handleClick={() => handleAcceptDeclineClick(true, okr, {}, 'accept', 'Standalone')}
 												/>
 												<OKRButton
-													className='button-decline'
+													className='btn-decline'
 													text={t('decline')}
 													handleClick={() => handleAcceptDeclineClick(true, okr, {}, 'decline', 'Standalone')}
 												/>

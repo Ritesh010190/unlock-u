@@ -145,6 +145,6 @@ describe('<AddObjective />', () => {
 	});
 
 	it('renders canceling or exiting button', () => {
-		expect(component.find('.btn5').exists()).toBe(true);
+		expect(component.find('.button-blue-border').exists()).toBe(true);
 	});
 });
