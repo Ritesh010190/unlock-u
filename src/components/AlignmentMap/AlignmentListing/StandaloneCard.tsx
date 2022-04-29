@@ -1,6 +1,5 @@
 import { Box, Chip, IconButton, Tooltip, List, ListItem, Typography } from '@material-ui/core';
 import React, { useState, useEffect, Fragment } from 'react';
-import '../../../styles/alignmentMap.scss';
 import { IndividualSmallIcon, InfoIcon, LinkIcon } from '../../../config/svg/CommonSvg';
 import krFlag from '../../../images/krFlag.svg';
 import { Enums } from '../../../config/enums';
@@ -24,7 +23,7 @@ import { useSnackbar } from 'notistack';
 import { SettingsIcon } from '../../../config/svg/MyGoalSvg';
 import { getLocalStorageItem } from '../../../services/StorageService';
 // import { GoalAttributes } from '../../../components/V2/Goals/GoalAttributes';
-import { KeyResultAttributes } from '../../../components/V2/Goals/KeyResult/KeyResultAttributes';
+import { KeyResultAttributes } from '../../Goals/KeyResult/KeyResultAttributes';
 import moment from 'moment';
 import { getDifferenceBetweenDates } from '../../../config/utils';
 import { getOkrProgressDetails } from '../../../config/utils';

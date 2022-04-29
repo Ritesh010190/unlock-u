@@ -1,5 +1,5 @@
 import React from 'react';
-import '../../styles/login.scss';
+import '../../styles/pages/login/login.scss';
 import { Typography, FormControl, Input, InputAdornment, Button } from '@material-ui/core';
 import LoginImage from '../../images/login-bg.svg';
 import Logo from '../../images/okr-logo.svg';

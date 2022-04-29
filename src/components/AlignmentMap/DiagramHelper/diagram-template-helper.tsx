@@ -1,6 +1,5 @@
 import { Box, IconButton, Tooltip, Typography } from '@material-ui/core';
 import React from 'react';
-import '../../../../styles/alignmentMap.scss';
 import OKRFlag from '../../../../images/okrFlag.svg';
 import { IndividualSmallIcon, PrivateIcon } from '../../../config/svg/CommonSvg';
 import krFlag from '../../../../images/krFlag.svg';

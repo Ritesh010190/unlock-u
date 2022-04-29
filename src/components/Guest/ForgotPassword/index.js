@@ -8,7 +8,7 @@ import { Link } from 'react-router-dom';
 import { getQuarterStartEnd } from '../../../config/utils';
 import { useSnackbar } from 'notistack';
 import { SECRET_LOGIN } from '../../../config/app-url';
-import '../../../styles/login.scss';
+import '../../../styles/pages/login/login.scss';
 import { ClientLogo } from '../../Common/ClientLogo';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 

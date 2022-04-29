@@ -8,7 +8,7 @@ import CatWalkImage from '../../../images/login5_catwalk.svg';
 import { useSnackbar } from 'notistack';
 import { getQuarterStartEnd } from '../../../config/utils';
 import { SECRET_LOGIN } from '../../../config/app-url';
-import '../../../styles/login.scss';
+import '../../../styles/pages/login/login.scss';
 import { clearLocalStorage } from '../../../services/StorageService';
 import { ClientLogo } from '../../Common/ClientLogo';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';

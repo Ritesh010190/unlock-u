@@ -1,6 +1,5 @@
 import { Box, Chip, Collapse, List, ListItem, Tooltip, Typography } from '@material-ui/core';
 import React, { useState, useEffect, Fragment } from 'react';
-import '../../../styles/alignmentMap.scss';
 import OKRFlag from '../../../images/okrFlag.svg';
 import { IndividualSmallIcon, InfoIcon, PrivateIcon } from '../../../config/svg/CommonSvg';
 import CircularProgress from '../../OkrAction/CircularProgress';
@@ -17,7 +16,7 @@ import {
 import { OKRButton } from '../../Common/OKRButton';
 import { SettingsIcon } from '../../../config/svg/MyGoalSvg';
 import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
-import { GoalAttributes } from '../../../components/V2/Goals/GoalAttributes';
+import { GoalAttributes } from '../../Goals/GoalAttributes';
 import { getMonthDate } from '../../../config/utils';
 import moment from 'moment';
 import { getLocalStorageItem } from '../../../services/StorageService';

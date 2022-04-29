@@ -1118,7 +1118,7 @@
 	"checkedInNoDataLabel":"No Data",
 	"searchPeopleText":"Search People",
 	"watchingCheckins": "You are watching {{name}}’s check-ins",
-	"noteNotFound":"No action required! The message you're trying to access has been deleted.",
+	"noteNotFound":"No action required! You have been untagged OR the message you're trying to access has been deleted.",
 	"progressNotePlaceholdarText":"Progress note and @mention people",
 	"conversationsPlaceholdarText":"Whats on your mind? @mention people",
 	"conversationsRequired":"Please enter conversations description",

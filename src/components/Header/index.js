@@ -20,7 +20,7 @@ import {
 	removeLocalStorageItem,
 } from '../../services/StorageService';
 import { HOME, LOGIN_INITIATOR_URL } from '../../config/app-url';
-import '../../styles/header.scss';
+import '../../styles/layout/header.scss';
 import { ClientLogo } from '../Common/ClientLogo';
 
 export default function Header(props) {

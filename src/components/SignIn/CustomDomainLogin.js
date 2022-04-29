@@ -1,5 +1,5 @@
 import React from 'react';
-import '../../styles/login.scss';
+import '../../styles/pages/login/login.scss';
 import {
 	Typography,
 	FormControl,
