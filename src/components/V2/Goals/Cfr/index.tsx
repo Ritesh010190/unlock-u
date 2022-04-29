@@ -46,13 +46,6 @@ export const Cfr: React.FC<any> = (props) => {
 	};
 
 	React.useEffect(() => {
-		if (tabSelected !== 2 && !isCfrUpdated) {
-			if (type === 1) {
-				setNotesCount(okr.totalNotes);
-			} else if (type === 2) {
-				setNotesCount(kr.totalNotes);
-			}
-		}
 		props.resetCount();
 		return () => {
 			props.resetTasks();
@@ -86,12 +79,14 @@ export const Cfr: React.FC<any> = (props) => {
 					totalTask: kr?.totalTask,
 					taskCompleted: kr?.taskCompleted,
 				});
+				setNotesCount(kr.totalNotes);
 			} else if (type === 1) {
 				setTaskCount({
 					...taskCount,
 					totalTask: okr.totalTask,
 					taskCompleted: okr.taskCompleted,
 				});
+				setNotesCount(okr.totalNotes);
 			}
 		}
 	}, [tabSelected]);

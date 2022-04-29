@@ -207,7 +207,7 @@ export default function AppRoutes(props) {
 				setLocalStorageItem(
 					'redirectUrl',
 					JSON.stringify({
-						url: USER_VIEW,
+						url: url,
 						noteId: noteId,
 						goalType: goalType,
 						goalId: goalId,
@@ -222,19 +222,18 @@ export default function AppRoutes(props) {
 			const goalId = urlItem[3] ? parseInt(urlItem[3]) : 0;
 			const employeeId = urlItem[4] ? parseInt(urlItem[4]) : 0;
 			if (conversationId > 0 && employeeId > 0) {
-				removeLocalStorageItem('currentUser');
 				setLocalStorageItem(
 					'redirectUrl',
 					JSON.stringify({
-						url: USER_VIEW,
+						url: url,
 						conversationId: conversationId,
 						goalType: goalType,
 						goalId: goalId,
 						employeeId: employeeId,
-					})
+					}),
 				);
 			}
-			setLocalStorageItem('empId', empId);
+			// setLocalStorageItem('empId', empId);
 		} else {
 			//==== if user is accessing page and url is exist
 			if (USER_ROUTES.findIndex((item) => item === url) > -1 || ADMIN_ROUTES.findIndex((item) => item === url) > -1) {
