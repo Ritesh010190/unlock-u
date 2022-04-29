@@ -150,96 +150,6 @@ body {
 			height: 44px;
 		}
 	}
-	.main-nav {
-		@include flex;
-		flex: 1;
-		justify-content: center;
-		ul {
-			@include flex;
-			align-items: center;
-			justify-content: center;
-			padding: 0;
-			li {
-				font-size: $fontSize3;
-				min-height: $headerHeight;
-				min-width: $headerHeight;
-				position: relative;
-				a {
-					color: $primaryColor2;
-					text-decoration: none;
-				}
-				&.home {
-					@include flex;
-					justify-content: center;
-					a {
-						line-height: 1;
-						&:before {
-							content: '';
-							position: absolute;
-							top: 50%;
-							left: 50%;
-							margin-left: -10px;
-							margin-top: -10px;
-							width: 25px;
-							height: 25px;
-							z-index: 99;
-						}
-					}
-					svg {
-						width: 1.1em;
-					}
-					.home-hover {
-						position: absolute;
-						top: 50%;
-						left: 50%;
-						margin-left: -10px;
-						margin-top: -15px;
-						opacity: 0;
-						svg {
-							width: 19px;
-						}
-					}
-				}
-				&.active {
-					background-color: $secondaryColor2;
-					a {
-						color: $primaryColor1;
-					}
-					&::after {
-						position: absolute;
-						left: 0;
-						bottom: 0;
-						height: 3px;
-						background-color: $primaryColor1;
-						content: '';
-						width: $fullWidth;
-					}
-					svg {
-						path {
-							fill: $primaryColor1;
-						}
-					}
-				}
-				&:hover {
-					background-color: $otherColor14;
-					&.home {
-						svg {
-							opacity: 0;
-						}
-						.home-hover {
-							opacity: 1;
-							svg {
-								opacity: 1;
-							}
-						}
-					}
-					&.active {
-						background-color: $secondaryColor2;
-					}
-				}
-			}
-		}
-	}
 	.header-right {
 		@include flex;
 		align-items: center;
@@ -324,7 +234,6 @@ body {
 		transform: translate(-50%, -50%);
 		font-size: $fontSize4;
 		font-weight: $fontRegular;
-		color: $secondaryColor4;
 		&:hover {
 			background: none;
 			box-shadow: none;
@@ -574,3 +483,44 @@ body {
 		border-radius: 0 !important;
 	}
 }
+.deleteIcon {
+	svg {
+		path {
+			fill: #ffffff;
+		}
+	}
+}
+
+.notification-delete {
+	svg {
+		path {
+			fill: #ffffff;
+		}
+	}
+}
+/**subheader**/
+.page-subheader {
+	padding: 1.5em 60px 1em;
+	.page-subheader-inner {
+		@include flex;
+		align-items: center;
+		justify-content: space-between;
+		position: relative;
+		&::after {
+			content: '';
+			width: 100%;
+			height: 1px;
+			position: absolute;
+			left: 0;
+			bottom: 0;
+			border-bottom: 1px solid rgba(161, 171, 185, 0.5);
+			opacity: 0.5;
+		}
+		.admin-tabs {
+			.MuiTabs-fixed {
+				margin-left: -1.25em;
+			}
+		}
+	}
+}
+
