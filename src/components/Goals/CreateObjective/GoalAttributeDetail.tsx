@@ -16,7 +16,7 @@ import {
 	Select,
 	MenuItem,
 } from '@material-ui/core';
-import DatePicker from '../Common/DatePicker';
+import DatePicker from '../../Common/DatePicker';
 import {
 	AddIconSvg,
 	AspirationalIcon,
@@ -26,19 +26,19 @@ import {
 	TeamIcon,
 	VirtualDeleteIcon,
 	VirtualLinkContributorIcon,
-} from '../../config/svg/CommonSvg';
-import { Enums } from '../../config/enums';
-import { getMinDate, getRandomBackgroundColor, getRandomColor, getUserDetails, getUserName } from '../../config/utils';
-import { OKRButton } from '../Common/OKRButton';
-import { getLocalStorageItem } from '../../services/StorageService';
-import { OKRCKEditor } from '../Common/OKRCKEditor';
-import { DownFilledArrow, SelectArrow } from '../../config/svg/ArrowSvg';
-import { SearchOwnerPopover } from './SearchOwnerPopover';
-import AlertDialog from '../Common/Dialog';
-import { LinkObjectivePopover } from './LinkObjectivePopover';
-import { TeamsOkr } from './TeamsOkr';
-import { CallOutTooltip } from '../OkrAction/CallOutTooltip';
-import { calloutsDataForObjective, defaultCalloutProps } from '../../config/constant';
+} from '../../../config/svg/CommonSvg';
+import { Enums } from '../../../config/enums';
+import { getMinDate, getRandomBackgroundColor, getRandomColor, getUserDetails, getUserName } from '../../../config/utils';
+import { OKRButton } from '../../Common/OKRButton';
+import { getLocalStorageItem } from '../../../services/StorageService';
+import { OKRCKEditor } from '../../Common/OKRCKEditor';
+import { DownFilledArrow, SelectArrow } from '../../../config/svg/ArrowSvg';
+import { SearchOwnerPopover } from '../SearchOwnerPopover';
+import AlertDialog from '../../Common/Dialog';
+import { LinkObjectivePopover } from '../LinkObjectivePopover';
+import { TeamsOkr } from '../TeamsOkr/TeamsOkr';
+import { CallOutTooltip } from '../../OkrAction/CallOutTooltip';
+import { calloutsDataForObjective, defaultCalloutProps } from '../../../config/constant';
 
 export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const {

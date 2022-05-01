@@ -29,7 +29,7 @@ import { DownFilledArrow, ProgressUpArrow } from '../../config/svg/ArrowSvg';
 import { CancelIcon } from '../../config/svg/Action';
 import { setLocalStorageItem, getLocalStorageItem } from '../../services/StorageService';
 import { USER_VIEW, HOME } from '../../config/app-url';
-import { TeamsPopperMenu } from './TeamsPopperMenu';
+import { TeamsPopperMenu } from './TeamsOkr/TeamsPopperMenu';
 import AlertDialog from '../Common/Dialog';
 import { OkrCardDetails } from './OkrCardDetails';
 import ProgressLabel from '../Common/ProgressLabel';

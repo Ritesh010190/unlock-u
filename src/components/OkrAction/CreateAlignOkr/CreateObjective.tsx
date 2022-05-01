@@ -1,7 +1,7 @@
 import React, { Fragment, useCallback, useEffect, useState } from 'react';
 import { debounce } from 'lodash';
 import { DurationCycleDetailProps } from '../../Goals/dataTypes';
-import { GoalAttributes } from '../../Goals/GoalAttributes';
+import { GoalAttributes } from '../../Goals/CreateObjective/GoalAttributes';
 import { Enums } from '../../../config/enums';
 import {
 	getCurrentQuarterAndYear,
