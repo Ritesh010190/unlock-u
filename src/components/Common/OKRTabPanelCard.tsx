@@ -1,6 +1,5 @@
 import React, { Fragment, useState } from 'react';
 import { Box, Avatar, Typography, Grow, Tooltip } from '@material-ui/core';
-import '../../styles/globalComponents.scss';
 import { LinkIcon, ProfileIcon } from '../../config/svg/CommonSvg';
 import { ProgressUpArrow } from '../../config/svg/ArrowSvg';
 import CircularProgress from '../OkrAction/CircularProgress';

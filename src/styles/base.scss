@@ -13,7 +13,14 @@
 @import './components/button';
 @import './components/tabs';
 @import './components/nav';
+@import './components/editor';
+@import './components/progressBar';
 
+//pages
+@import './pages/onboarding/onboarding.scss';
+
+//other
+@import './globalComponents.scss';
 
 @font-face {
 	font-family: 'indie_flowerregular';

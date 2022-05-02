@@ -4,7 +4,7 @@ import { CancelIcon } from '../../../config/svg/Action';
 import { Enums } from '../../../config/enums';
 import DatePicker from '../../Common/DatePicker';
 import { SettingsIcon } from '../../../config/svg/MyGoalSvg';
-import { CreateKeyResult } from './../../V2/Goals/KeyResult/CreateKeyResult';
+import { CreateKeyResult } from '../../Goals/KeyResult/CreateKeyResult';
 import { OKRButton } from '../../Common/OKRButton';
 import { getUserDetails } from '../../../config/utils';
 import { AddIconSvg, DeleteIcon } from '../../../config/svg/CommonSvg';
@@ -13,6 +13,7 @@ import { getLocalStorageItem } from '../../../services/StorageService';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import AlertDialog from '../../Common/Dialog';
 import { calloutsDataForOKR, defaultCalloutProps } from '../../../config/constant';
+import '../../../styles/pages/create-okr-card/create-okr-card.scss';
 
 export const CreateObjectiveDetail: React.FC<any> = (props) => {
 	const {

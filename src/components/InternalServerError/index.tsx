@@ -1,6 +1,6 @@
 import React, { Fragment } from 'react';
 import { Box, Typography } from '@material-ui/core';
-import '../../styles/errors.scss';
+import '../../styles/pages/error-pages/errors.scss';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../Common/OKRButton';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';

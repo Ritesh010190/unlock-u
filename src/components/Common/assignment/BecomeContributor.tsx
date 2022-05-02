@@ -2,7 +2,7 @@ import React, { Fragment, useEffect, useState } from 'react';
 import { Box, FormLabel, ButtonGroup } from '@material-ui/core';
 import { TeamSelection } from './TeamSelection';
 import { AssignContributors } from './AssignContributors';
-import { AddContributorDetail } from '../../V2/Goals/KeyResult/AddContributorDetail';
+import { AddContributorDetail } from '../../Goals/KeyResult/AddContributorDetail';
 import { OKRButton } from '../OKRButton';
 import moment from 'moment';
 import { Enums } from '../../../config/enums';

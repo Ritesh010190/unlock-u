@@ -2,18 +2,17 @@
 
 @import '../../../styles/sass-utils/variables';
 
-@import '../../../styles/base/reset';
-@import '../../../styles/base/typography';
-@import '../../../styles/base/keyFrames';
+// @import '../../../styles/base/reset';
+// @import '../../../styles/base/typography';
+// @import '../../../styles/base/keyFrames';
 
-@import '../../../styles/components/tabs';
-@import '../../../styles/components/button';
+// @import '../../../styles/components/tabs';
+// @import '../../../styles/components/button';
 
 //@import '../styles/button.scss';
 @import '../styles/popperMenu.scss';
 @import '../styles/tabsHeader.scss';
 @import '../styles/drawer.scss';
-@import '../styles/editor.scss';
 @import '../styles/overwrite.scss';
 
 .main-wrapper {

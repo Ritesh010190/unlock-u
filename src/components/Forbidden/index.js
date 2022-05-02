@@ -1,6 +1,6 @@
 import React, { Fragment } from 'react';
 import { Typography } from '@material-ui/core';
-import '../../styles/errors.scss';
+import '../../styles/pages/error-pages/errors.scss';
 import { getLocalStorageItem } from '../../services/StorageService';
 import { useTranslation } from 'react-i18next';
 

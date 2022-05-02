@@ -110,7 +110,7 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 									{t('objectiveDescLabel')}
 								</Button>
 								<Collapse in={collape}>
-									<Box className='drawer-desc-field'>
+									<Box className='drawer-desc-field editior-pane'>
 										<SfEditor
 											isDisabled={
 												roleData.roleId > 0

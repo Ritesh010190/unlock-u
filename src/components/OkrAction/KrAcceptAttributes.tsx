@@ -2,7 +2,7 @@ import React, { Fragment, useEffect, useState } from 'react';
 import clone from 'clone';
 import { OKRDrawer } from '../Common/OKRDrawer';
 import { KrAcceptAttributeDetail } from './KrAcceptAttributesDetail';
-import './../V2/Goals/OkrListing/style.scss';
+import '../Goals/OkrListing/style.scss';
 import { Enums } from '../../config/enums';
 import { getUserDetails } from '../../config/utils';
 import AlertDialog from '../Common/Dialog';

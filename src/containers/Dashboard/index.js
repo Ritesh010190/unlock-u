@@ -75,7 +75,7 @@ import {
 	getOnboardingCount,
 	updateCalloutPanel,
 } from '../../action/onboarding';
-import { Goals } from '../../components/V2/Goals';
+import { Goals } from '../../components/Goals';
 import { getOrgList, fetchOrganizationsList, fetchOrgFailed, fetchOrgCompleted} from '../../action/organization';
 import { searchEmployee, globalSearchAPIWithTeam, searchTeamEmpAPI } from '../../action/search';
 import {

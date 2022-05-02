@@ -16,7 +16,7 @@ import {
 	Tooltip,
 	TextareaAutosize,
 } from '@material-ui/core';
-import './../V2/Goals/OkrListing/style.scss';
+import '../Goals/OkrListing/style.scss';
 import {
 	abbreviateNumber,
 	getCurrencyIcon,

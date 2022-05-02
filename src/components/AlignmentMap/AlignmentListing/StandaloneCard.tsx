@@ -23,7 +23,7 @@ import { useSnackbar } from 'notistack';
 import { SettingsIcon } from '../../../config/svg/MyGoalSvg';
 import { getLocalStorageItem } from '../../../services/StorageService';
 // import { GoalAttributes } from '../../../components/V2/Goals/GoalAttributes';
-import { KeyResultAttributes } from '../../../components/V2/Goals/KeyResult/KeyResultAttributes';
+import { KeyResultAttributes } from '../../Goals/KeyResult/KeyResultAttributes';
 import moment from 'moment';
 import { getDifferenceBetweenDates } from '../../../config/utils';
 import { getOkrProgressDetails } from '../../../config/utils';
