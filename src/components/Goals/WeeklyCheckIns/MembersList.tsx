@@ -50,7 +50,12 @@ export const MembersList: React.FC<any> = (props) => {
 								</Box>
 								<Box className='member-status'>
 									{item.checkInStatus.map((item: any, index: number) => (
-										<Tooltip key={index} arrow title={`${item.checkInStatus}`} classes={{ popper: 'tooltip-layout4' }}>
+										<Tooltip
+											key={index}
+											arrow
+											title={`${item.checkInStatus}`}
+											//classes={{ popper: 'tooltip-layout-margin' }}
+										>
 											<Typography
 												className={`week-status ${
 													item.checkInStatusId === Enums.CHECKED_IN_MISSED

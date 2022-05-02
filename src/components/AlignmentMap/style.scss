@@ -5,6 +5,11 @@
 	position: -webkit-sticky;
 	position: sticky;
 	top: 9.78em;
+	.no-record-message {
+		img {
+			max-width: 350px;
+		}
+	}
 	.okr-tabpanel-card {
 		max-width: 31.25em;
 		min-width: 31.25em;
@@ -15,16 +20,7 @@
 			@include box-shadow(0px 10px 30px $primaryColor2Light3);
 		}
 	}
-	.team-relaxed-tab {
-		.diagram-control-pane {
-			[id*='_tarDec_groupElement'] {
-				//	@include transform(translate(-20px, -61px));
-			}
-			[id*='_path_groupElement'] {
-				//	@include transform(translate(-0px, -61px));
-			}
-		}
-	}
+
 	.people-relexed-tab,
 	.people-compact-tab,
 	.people-ultracompact-tab {
@@ -56,13 +52,7 @@
 			}
 		}
 	}
-	.ultraCompact-tab {
-		.diagram-control-pane {
-			[id*='_tarDec_groupElement'] {
-				//@include transform(translate(-17px, 0px));
-			}
-		}
-	}
+
 	.team-ultraCompact-tab {
 		.alignment-teams-card {
 			.MuiIconButton-root.connect-icon {
@@ -525,7 +515,9 @@
 			height: 100vh;
 			.welcome-content {
 				margin-top: 2em;
+
 				object {
+					max-width: 420px;
 					margin-bottom: 0.3125em;
 				}
 			}

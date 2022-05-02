@@ -450,6 +450,14 @@
 	flex-direction: column;
 	justify-content: space-between;
 	@include box-shadow(0px 0px 5px $primaryColor2Light2);
+	&.feedbackDrawer {
+		@include box-shadow(0px 0px 0px $primaryColor2Light2);
+		min-height: auto;
+		margin-top: 0;
+		.okr-tabpanel-card-top {
+			padding: 0;
+		}
+	}
 	.okr-tabpanel-card-top {
 		@include flex;
 		justify-content: space-between;

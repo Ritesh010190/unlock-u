@@ -35,7 +35,7 @@ export const WeekRangeSelect: React.FC<any> = (props) => {
 						<Box className='connnector-icon'></Box>
 						<List component='ul' disablePadding>
 							<ListItem className='selected'>
-								<Tooltip arrow title={`${t('notYetCheckedInLabel')}`} classes={{ popper: 'tooltip-layout4' }}>
+								<Tooltip arrow title={`${t('notYetCheckedInLabel')}`} classes={{ popper: 'tooltip-layout-margin' }}>
 									<Box className='week-range-text'>
 										<span className='week-status'></span>
 										<Typography>Feb 19 - Feb 25</Typography>
@@ -43,7 +43,7 @@ export const WeekRangeSelect: React.FC<any> = (props) => {
 								</Tooltip>
 							</ListItem>
 							<ListItem>
-								<Tooltip arrow title={`${t('checkedInLabel')}`} classes={{ popper: 'tooltip-layout4' }}>
+								<Tooltip arrow title={`${t('checkedInLabel')}`} classes={{ popper: 'tooltip-layout-margin' }}>
 									<Box className='week-range-text'>
 										<span className='week-status checked-in'></span>
 										<Typography>Feb 19 - Feb 25</Typography>
@@ -51,7 +51,7 @@ export const WeekRangeSelect: React.FC<any> = (props) => {
 								</Tooltip>
 							</ListItem>
 							<ListItem>
-								<Tooltip arrow title={`${t('checkedInMissedLabel')}`} classes={{ popper: 'tooltip-layout4' }}>
+								<Tooltip arrow title={`${t('checkedInMissedLabel')}`} classes={{ popper: 'tooltip-layout-margin' }}>
 									<Box className='week-range-text'>
 										<span className='week-status checked-in-missed'></span>
 										<Typography>Feb 19 - Feb 25</Typography>
@@ -59,7 +59,7 @@ export const WeekRangeSelect: React.FC<any> = (props) => {
 								</Tooltip>
 							</ListItem>
 							<ListItem>
-								<Tooltip arrow title={`${t('notYetCheckedInLabel')}`} classes={{ popper: 'tooltip-layout4' }}>
+								<Tooltip arrow title={`${t('notYetCheckedInLabel')}`} classes={{ popper: 'tooltip-layout-margin' }}>
 									<Box className='week-range-text'>
 										<span className='week-status'></span>
 										<Typography>Feb 19 - Feb 25</Typography>
@@ -67,7 +67,7 @@ export const WeekRangeSelect: React.FC<any> = (props) => {
 								</Tooltip>
 							</ListItem>
 							<ListItem>
-								<Tooltip arrow title={`${t('checkedInLabel')}`} classes={{ popper: 'tooltip-layout4' }}>
+								<Tooltip arrow title={`${t('checkedInLabel')}`} classes={{ popper: 'tooltip-layout-margin' }}>
 									<Box className='week-range-text'>
 										<span className='week-status checked-in'></span>
 										<Typography>Feb 19 - Feb 25</Typography>
@@ -75,7 +75,7 @@ export const WeekRangeSelect: React.FC<any> = (props) => {
 								</Tooltip>
 							</ListItem>
 							<ListItem>
-								<Tooltip arrow title={`${t('checkedInNoDataLabel')}`} classes={{ popper: 'tooltip-layout4' }}>
+								<Tooltip arrow title={`${t('checkedInNoDataLabel')}`} classes={{ popper: 'tooltip-layout-margin' }}>
 									<Box className='week-range-text'>
 										<span className='week-status checked-no-data'></span>
 										<Typography>Feb 19 - Feb 25</Typography>
