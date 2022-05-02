@@ -51,7 +51,7 @@
 		&.edit-active {
 			svg {
 				path {
-					fill: $secondaryColor4Light1;
+					fill: $primaryColor2Light5;
 				}
 			}
 		}
@@ -139,7 +139,7 @@
 		margin: 0 2em;
 		align-items: flex-end;
 		padding-bottom: 0px !important;
-		color: $secondaryColor4;
+		color: $primaryColor2;
 	}
 	.MuiTextField-root {
 		@include transition-default;
@@ -193,10 +193,10 @@
 			}
 			&.disabled {
 				pointer-events: none;
-				color: $secondaryColor4Light3;
+				color: $primaryColor2Light4;
 				svg {
 					path {
-						fill: $secondaryColor4Light3;
+						fill: $primaryColor2Light4;
 					}
 				}
 			}
@@ -243,7 +243,7 @@
 		.MuiTypography-body1 {
 			font-size: $fontSize4;
 			line-height: $lineHeight4;
-			color: $secondaryColor4Light4;
+			color: $primaryColor2Light6;
 			font-style: italic;
 			font-weight: $fontMedium;
 		}
@@ -503,16 +503,16 @@
 	font-weight: $fontBold !important;
 }
 .pending-text {
-	background: $secondaryColor4Light2;
+	background: $primaryColor2Light2;
 	padding: 0.125em 0.625em;
 	@include border-radius(3px);
-	color: $secondaryColor4 !important;
+	color: $primaryColor2 !important;
 	font-weight: $fontBold !important;
 }
 .self-text {
-	background: $secondaryColor4Light2;
+	background: $primaryColor2Light2;
 	padding: 0.125em 0.625em;
-	color: $secondaryColor4 !important;
+	color: $primaryColor2 !important;
 	@include border-radius(3px);
 	font-weight: $fontBold !important;
 }
@@ -596,7 +596,7 @@
 			transform: unset;
 			font-size: 16px;
 			line-height: 22px;
-			color: $secondaryColor4;
+			color: $primaryColor2;
 			padding-bottom: 0.5em;
 		}
 		.MuiInput-root {
@@ -761,7 +761,7 @@
 		}
 		p {
 			font-size: $fontSize5;
-			color: $secondaryColor4Light1;
+			color: $primaryColor2Light5;
 			font-style: italic;
 			line-height: 12px;
 			font-weight: $fontMedium;
@@ -784,7 +784,7 @@
 				font-size: $fontSize5;
 				font-weight: $fontMedium;
 				min-width: 83px;
-				color: $secondaryColor4;
+				color: $primaryColor2;
 			}
 		}
 		&.view-profile-progress {
@@ -808,7 +808,7 @@
 				p {
 					font-weight: 500;
 					font-size: $fontSize5;
-					color: $secondaryColor4;
+					color: $primaryColor2;
 				}
 				&.notStarted {
 					span,
@@ -861,10 +861,10 @@
 			li {
 				font-size: $fontSize5;
 				font-weight: $fontMedium;
-				color: $secondaryColor4;
+				color: $primaryColor2;
 				padding-right: 0.416em;
 				margin-right: 0.416em;
-				border-right: 1px solid $secondaryColor4;
+				border-right: 1px solid $primaryColor2;
 				line-height: 1;
 				&:last-child {
 					border: none;
@@ -1039,7 +1039,7 @@
 						padding: 0;
 						height: 1.5em;
 						border-radius: 1.5em;
-						background: $secondaryColor4Light1;
+						background: $primaryColor2Light5;
 						margin-left: 0.5em;
 						svg {
 							width: 10px;
@@ -1134,7 +1134,7 @@
 			align-items: center;
 			justify-content: center;
 			font-size: $fontSize6;
-			line-height: $lineHeight10;
+			line-height: $lineHeight2;
 			font-weight: $fontBold;
 		}
 	}
@@ -1328,8 +1328,8 @@
 			}
 			.parent-label {
 				padding: 0 0.625em 0 0.625em;
-				color: $secondaryColor4;
-				background: $secondaryColor4Light2;
+				color: $primaryColor2;
+				background: $primaryColor2Light2;
 				font-size: 10px;
 				line-height: 16px;
 				font-weight: $fontMedium;

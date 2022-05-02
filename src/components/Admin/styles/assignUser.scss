@@ -85,7 +85,7 @@
 /**assigned user popover**/
 .assigned-user-popover {
 	background: $whiteColor;
-	@include box-shadow(2px 2px 10px $primaryColor2Light1);
+	@include default-shadow;
 	@include border-radius(6px);
 	width: 410px;
 	z-index: 99999;

@@ -35,7 +35,7 @@
 			[id*='topDistNode_'] {
 				tspan {
 					font-family: $FontFamilyPrimary !important;
-					fill: $secondaryColor4Light4 !important;
+					fill: $primaryColor2Light6 !important;
 					font-weight: 500 !important;
 				}
 			}
@@ -575,7 +575,7 @@
 	}
 	.btn-gray-chip {
 		box-shadow: none !important;
-		background: $secondaryColor4Light2 !important;
+		background: $primaryColor2Light2 !important;
 		cursor: text;
 		margin-right: 0.5em;
 	}
@@ -1666,7 +1666,7 @@
 	[id*='topDistNode_'] {
 		tspan {
 			font-family: $FontFamilyPrimary !important;
-			fill: $secondaryColor4Light4 !important;
+			fill: $primaryColor2Light6 !important;
 			font-weight: 500 !important;
 		}
 	}
@@ -1830,14 +1830,14 @@
 	background: #e8f5ff;
 	border: 1px solid $otherColor26;
 	@include border-radius(6px);
-	box-shadow: 0px 10px 30px $secondaryColor4Light2;
+	box-shadow: 0px 10px 30px $primaryColor2Light2;
 	overflow: hidden;
 }
 
 .overview-dragger {
 	width: 5.25em;
 	height: 2.9375em;
-	border: 1px solid $secondaryColor4;
+	border: 1px solid $primaryColor2;
 	cursor: move;
 	@include border-radius(3px);
 	background: rgba(255, 255, 255, 0.6);

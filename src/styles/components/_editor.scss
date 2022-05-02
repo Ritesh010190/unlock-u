@@ -7,7 +7,7 @@
 		height: auto;
 		.e-richtexteditor.e-rte-tb-expand {
 			border: 1.4px solid $otherColor17Light1;
-			@include box-shadow(2px 2px 10px rgba(41, 41, 41, 0.12));
+			@include default-shadow;
 			@include border-radius(6px 6px 0px 6px);
 			padding: 0.714em 0.714em;
 			background: $whiteColor;
@@ -87,7 +87,7 @@
 					&:hover {
 						background: $primaryColor1;
 						color: $whiteColor;
-						@include box-shadow(6px 9px 26px $primaryColor1Light2);
+						@include box-shadow(6px 9px 26px $primaryColor1Light3);
 					}
 					&[disabled] {
 						background-color: $otherColor28;
@@ -227,7 +227,7 @@
 				.email-text {
 					color: #738fb5;
 					font-size: $fontSize5;
-					line-height: $lineHeight10;
+					line-height: $lineHeight5;
 					font-family: $FontFamilyPrimary;
 					text-overflow: ellipsis;
 					overflow: hidden;

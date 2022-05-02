@@ -237,7 +237,7 @@ body {
 					background-color: $otherColor14;
 				}
 				&.Mui-selected {
-					background-color: $primaryColor1Light6;
+					background-color: $secondaryColor2;
 					// 	color: $primaryColor1;
 				}
 			}
@@ -648,10 +648,10 @@ body {
 						min-width: 8em;
 						padding: 0.3125em 2em;
 						&:hover {
-							background: $primaryColor1Light6;
+							background: $secondaryColor2;
 						}
 						&.active-cycle {
-							background: $primaryColor1Light6;
+							background: $secondaryColor2;
 						}
 					}
 				}
@@ -829,7 +829,7 @@ body {
 			background: #ededed;
 			svg {
 				path {
-					fill: $secondaryColor4Light1;
+					fill: $primaryColor2Light5;
 				}
 			}
 		}
@@ -1026,7 +1026,7 @@ body {
 		align-items: center;
 		margin-left: 0.75em;
 		&:hover {
-			background: $primaryColor1Light6;
+			background: $secondaryColor2;
 		}
 	}
 }
@@ -1406,11 +1406,6 @@ body {
 					max-width: 42%;
 				}
 				.no-record-message {
-					.MuiTypography-h2 {
-						line-height: $fontSize1;
-						font-size: $fontSize2;
-						color: $primaryColor2;
-					}
 					.MuiTypography-h3 {
 						font-size: 1em;
 						line-height: 1;
@@ -1555,7 +1550,7 @@ body {
 		.contributor-label {
 			.MuiTypography-body2 {
 				text-transform: uppercase;
-				color: $secondaryColor4Light1;
+				color: $primaryColor2Light5;
 			}
 		}
 		.back-btn {
@@ -1679,7 +1674,7 @@ body {
 					.MuiListItemText-secondary {
 						padding: 0 0.625em 0 0.625em;
 						color: $primaryColor2Light5;
-						background: $secondaryColor4Light2;
+						background: $primaryColor2Light2;
 						font-size: 10px;
 						line-height: 16px;
 						font-weight: $fontMedium;
@@ -1706,7 +1701,7 @@ body {
 			}
 
 			&:hover {
-				background-color: $secondaryColor4Light2;
+				background-color: $primaryColor2Light2;
 			}
 			.contributor-info {
 				@include flex;
@@ -1898,7 +1893,7 @@ body {
 				border-bottom: 0px;
 			}
 			&:hover {
-				background-color: $secondaryColor4Light2;
+				background-color: $primaryColor2Light2;
 			}
 		}
 	}
@@ -1924,7 +1919,7 @@ body {
 	.myself-owner .MuiTypography-body2 {
 		padding: 0 0.625em 0 0.625em;
 		color: $primaryColor2Light5;
-		background: $secondaryColor4Light2;
+		background: $primaryColor2Light2;
 		font-size: 10px;
 		line-height: 16px;
 		font-weight: $fontMedium;

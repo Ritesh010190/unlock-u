@@ -11,7 +11,7 @@
 	position: absolute;
 	top: 32px;
 	right: 0;
-	@include box-shadow(0px 4px 10px $primaryColor2Light7);
+	@include default-shadow;
 	z-index: 999;
 	margin-top: 0.5em;
 	.connnector-icon {
@@ -105,7 +105,7 @@
 					overflow: hidden;
 					display: inline-block;
 					max-width: 74%;
-					line-height: $lineHeight6;
+					line-height: $lineHeight5;
 					vertical-align: middle;
 				}
 			}

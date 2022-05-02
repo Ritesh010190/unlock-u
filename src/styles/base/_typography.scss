@@ -62,6 +62,8 @@ body {
 		font-size: $fontSize3;
 		line-height: $lineHeight2;
 		color: $primaryColor2;
+		font-weight: $fontRegular;
+		text-transform: unset;
 	}
 
 	.MuiTypography-body2 {
@@ -85,12 +87,9 @@ body {
 		padding: 0;
 	}
 	.MuiTypography-root.subtitle3 {
-		color: $secondaryColor1;
-		font-size: $fontSize6;
+		@extend .MuiTypography-subtitle2;
 		line-height: $lineHeight6;
-		font-weight: $fontBold;
 		text-transform: none;
-		padding: 0;
 	}
 	.short-des-text {
 		color: $secondaryColor1;
@@ -105,9 +104,5 @@ body {
 	}
 	.extra-bold-font {
 		font-weight: $fontExtraBold;
-	}
-	.MuiTypography-button {
-		font-weight: $fontRegular;
-		text-transform: unset;
 	}
 }

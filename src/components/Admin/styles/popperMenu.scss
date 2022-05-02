@@ -13,7 +13,7 @@
 		margin-top: 0.3em;
 		@include border-radius(6px);
 		background: $whiteColor;
-		@include box-shadow(2px 2px 10px $primaryColor2Light1);
+		@include default-shadow;
 		position: relative;
 		//overflow: hidden;
 		.connnector-icon {

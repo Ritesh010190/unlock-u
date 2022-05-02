@@ -252,7 +252,7 @@
 								font-weight: 500;
 								font-size: 14px;
 								line-height: 18px;
-								color: $secondaryColor4Light4;
+								color: $primaryColor2Light6;
 								margin-bottom: 0.3125em;
 							}
 						}
@@ -949,7 +949,7 @@
 			position: absolute;
 			top: -9px;
 			font-size: 10px;
-			color: $secondaryColor4Light1;
+			color: $primaryColor2Light5;
 			//opacity: 0.5;
 			padding-right: 0.5em;
 			padding-left: 0.5em;
@@ -1012,7 +1012,7 @@
 	@include flex;
 	.MuiTypography-body1 {
 		text-transform: uppercase;
-		color: $secondaryColor4Light4;
+		color: $primaryColor2Light6;
 		font-weight: $fontBold;
 		font-size: $fontSize6;
 		line-height: 1.6;

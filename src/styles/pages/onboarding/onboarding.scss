@@ -135,8 +135,8 @@
 					width: 50%;
 					position: relative;
 					.MuiTypography-body1 {
-						font-size: $fontSize7;
-						line-height: 24px;
+						font-size: $fontSize3;
+						line-height: $lineHeight2;
 						&.top-space {
 							margin-top: 1.25em;
 						}
@@ -151,7 +151,7 @@
 						.MuiTypography-body1 {
 							font-size: $fontSize6;
 							color: $primaryColor2Light5;
-							font-family: $fontFamily2;
+							font-family: $FontOther;
 							font-weight: bold;
 							padding-right: 0.5em;
 						}
@@ -284,7 +284,7 @@
 						.MuiTypography-body1 {
 							font-size: $fontSize6;
 							color: $primaryColor2Light5;
-							font-family: $fontFamily2;
+							font-family: $FontOther;
 							font-weight: bold;
 							padding-right: 0.5em;
 						}
@@ -307,7 +307,7 @@
 						.MuiTypography-body1 {
 							font-size: $fontSize6;
 							color: $primaryColor2Light5;
-							font-family: $fontFamily2;
+							font-family: $FontOther;
 							font-weight: bold;
 							padding-right: 0.5em;
 							line-height: 0.9375em;
@@ -596,7 +596,7 @@
 		z-index: 9990;
 		padding: 0.4375em 0.625em;
 		background-color: $primaryColor2Light5;
-		@include box-shadow(0px 5px 10px rgba(41, 41, 41, 0.15));
+		@include tooltip-shadow;
 		@include border-radius(6px);
 		min-width: 205px;
 		max-width: 205px;

@@ -27,7 +27,7 @@
 		@include border-radius(6px);
 		@include flex;
 		cursor: pointer;
-		&-inner {
+		.upload-file-inner {
 			text-align: center;
 			.upload-img {
 				@include flex;
@@ -38,7 +38,6 @@
 
 			h4 {
 				padding-bottom: 2.5em;
-
 				a {
 					color: $primaryColor1;
 					text-decoration: none;
@@ -62,7 +61,7 @@
 		padding: 0.9375em 0;
 		@include flex;
 		@include justify-content(space-between);
-		border-top: 1.4px solid $primaryColor2Light7;
+		border-top: 1.4px solid $primaryColor2Light2;
 		svg {
 			width: 14px;
 			height: 14px;

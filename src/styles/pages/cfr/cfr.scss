@@ -83,7 +83,7 @@
 			padding-bottom: 10px;
 			font-weight: 400;
 			font-size: $fontSize4;
-			line-height: $lineHeight10;
+			line-height: $lineHeight5;
 			color: $primaryColor2;
 			padding-left: 3px;
 		}
@@ -669,7 +669,6 @@
 				margin-top: 1.25em;
 				width: 30px;
 				height: 30px;
-				line-height: $lineHeight9;
 			}
 			.author-name {
 				margin-bottom: 2px;
@@ -718,7 +717,7 @@
 				}
 			}
 			.progress-notes {
-				background: $secondaryColor4Light2;
+				background: $primaryColor2Light2;
 				@include border-radius(6px);
 				height: 1.5em;
 				margin-top: 0.83em;
