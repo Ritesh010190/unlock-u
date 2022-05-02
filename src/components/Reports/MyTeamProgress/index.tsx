@@ -11,7 +11,15 @@ import _ from 'lodash';
 import moment from 'moment';
 
 const MyTeamsProgress: React.FC<any> = (props: any) => {
-	const { getOkrProgressDetails, okrNatures, getLeadingTeamsDetails, leadingTeams } = props;
+	const {
+		getOkrProgressDetails,
+		okrNatures,
+		getMyLeadingTeamsDetails,
+		myLeadingTeams,
+		setIsReportDataAvailable,
+		leadingTeams,
+		getLeadingTeamsDetails,
+	} = props;
 	const { t } = useTranslation();
 	const [nature, setNature] = React.useState<any>([]);
 	const [teams, setTeams] = React.useState<any>([]);
@@ -26,11 +34,18 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 	const [dataLoaded, setDataLoaded] = React.useState<boolean>(false);
 	const [overAllProgress, setOverAllProgress] = React.useState<any>({});
 	const [reportsData, setReportsData] = React.useState<any>({});
-
+	const [maxValueRecord, setMaxValueRecord] = React.useState<any>({});
+	const [resetClicked, setResetClicked] = React.useState<boolean>(false);
 	const cycleId = getLocalStorageItem('cycleId') || 0;
 	const cycleEndDate = getLocalStorageItem('cycleEndDate') || '';
 	const cycleStartDate = getLocalStorageItem('cycleStartDate') || '';
 	const loginUser = getUserDetails();
+
+	React.useEffect(() => {
+		if (resetClicked) {
+			getTeamProgress();
+		}
+	}, [resetClicked]);
 
 	const handleFilterBtnClick = () => {
 		setAnchorEl((prev) => !prev);
@@ -45,11 +60,18 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 	};
 
 	React.useEffect(() => {
+		let data = `cycleId=${currentCycleId}`;
+		if (!leadingTeams.length) {
+			getLeadingTeamsDetails(data);
+		}
+	}, []);
+
+	React.useEffect(() => {
 		//Call Team data
 		if (anchorEl) {
 			let data = `cycleId=${currentCycleId}`;
-			if (!leadingTeams.length) {
-				getLeadingTeamsDetails(data);
+			if (!myLeadingTeams.length) {
+				getMyLeadingTeamsDetails(data);
 			}
 			if (!okrNatures?.okrNature) {
 				props.getOkrMasterData();
@@ -64,8 +86,8 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 	}, []);
 
 	React.useEffect(() => {
-		if (leadingTeams.length) {
-			let checkItem = leadingTeams.map((item: any) => {
+		if (myLeadingTeams.length) {
+			let checkItem = myLeadingTeams.map((item: any) => {
 				return {
 					...item,
 					isChecked: true,
@@ -74,7 +96,7 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 			setTeams(checkItem);
 			setTeamsPreviousState(checkItem);
 		}
-	}, [leadingTeams]);
+	}, [myLeadingTeams]);
 
 	React.useEffect(() => {
 		if (okrNatures?.okrNature && okrNatures?.okrNature.length) {
@@ -89,6 +111,17 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 		}
 	}, [okrNatures]);
 
+	const prepareChartData = (chartData: any) => {
+		let data = chartData.map((org: any) => {
+			return {
+				...org,
+				x: new Date(org.date),
+				y: org.progress,
+			};
+		});
+		return data;
+	};
+
 	const getTeamProgress = async () => {
 		let data = {};
 		let teamList = [];
@@ -100,20 +133,21 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 			let getFilteredNature = _.filter(selectedNature, 'isChecked');
 			data = {
 				cycleId: Number(cycleId) || 0,
-				cycleStartDate: new Date(cycleStartDate),
-				cycleEndDate: new Date(cycleEndDate),
+				cycleStartDate: cycleStartDate.split('T')[0],
+				cycleEndDate: cycleEndDate.split('T')[0],
 				teamIds: _.map(getFilterList, 'teamId'),
 				okrNatureIds: _.map(getFilteredNature, 'okrNatureId'),
 			};
 		} else {
 			data = {
 				cycleId: Number(cycleId) || 0,
-				cycleStartDate: new Date(cycleStartDate),
-				cycleEndDate: new Date(cycleEndDate),
+				cycleStartDate: cycleStartDate.split('T')[0],
+				cycleEndDate: cycleEndDate.split('T')[0],
 				teamIds: [],
 				okrNatureIds: [],
 			};
 		}
+		setResetClicked(false);
 		const apiRes = await getOkrProgressDetails(data);
 		if (apiRes && apiRes.data.status === 200) {
 			setOverAllProgress(apiRes.data.entity.myProgressOverall);
@@ -123,35 +157,23 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 			} else {
 				setCheckedTeam([]);
 			}
-
-			let myOrgs = apiRes.data?.entity.myOrgMemberProgressDetails.map((org: any) => {
-				return {
-					...org,
-					x: new Date(org.date),
-					y: org.propgress,
-				};
-			});
-			let myProgressDetails = apiRes.data?.entity.myProgressDetails.map((myDetail: any) => {
-				return {
-					...myDetail,
-					x: new Date(myDetail.date),
-					y: myDetail.progress,
-				};
-			});
-			let myTeamMemberProgressDetails = apiRes.data?.entity.myTeamMemberProgressDetails.map((teamMember: any) => {
-				return {
-					...teamMember,
-					x: new Date(teamMember.date),
-					y: teamMember.progress,
-				};
-			});
+			let allRecords = [
+				...apiRes.data?.entity.myOrgMemberProgressDetails,
+				...apiRes.data?.entity?.myProgressDetails,
+				...apiRes.data?.entity?.myTeamMemberProgressDetails,
+			];
+			let maxVal = _.maxBy(allRecords, 'progress');
+			setMaxValueRecord(maxVal);
 			setReportsData({
 				...reportsData,
-				myOrgMemberProgressDetails: myOrgs,
-				myProgressDetails: myProgressDetails,
-				myTeamMemberProgressDetails: myTeamMemberProgressDetails,
+				myOrgMemberProgressDetails: prepareChartData(apiRes.data?.entity.myOrgMemberProgressDetails),
+				myProgressDetails: prepareChartData(apiRes.data?.entity?.myProgressDetails),
+				myTeamMemberProgressDetails: prepareChartData(apiRes.data?.entity?.myTeamMemberProgressDetails),
 			});
 			setDataLoaded(true);
+			setIsReportDataAvailable(true);
+		} else if (apiRes && apiRes.data.status === 204) {
+			setIsReportDataAvailable(false);
 		}
 	};
 
@@ -160,7 +182,6 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 		const { checked } = e.target;
 		let natures = [...nature];
 		let allTeams = [...teams];
-		let numOfFilters = 0;
 		if (filterType === 'natureOfOkr') {
 			let updateNature = natures.map((item: any) => {
 				if (item.okrNatureId === filterId) {
@@ -250,11 +271,11 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 		});
 		setNature(updateNature);
 		setTeams(updateTeams);
-		handleFilterBtnClick();
-		getTeamProgress();
+		setNaturePreviousState(updateNature);
+		setTeamsPreviousState(updateTeams);
+		setAnchorEl((prev) => !prev);
+		setResetClicked(true);
 	};
-
-	const handleClearAllFilter = () => {};
 
 	return (
 		<>
@@ -266,10 +287,11 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 				<Box className='reports-head-right'>
 					<ReportFilter
 						{...props}
+						toolTipText={t('filterTeamTooltip')}
 						secondFiltersOption={nature}
+						isSencondFilters={true}
 						teams={teams}
 						handleFilterOption={handleFilterOption}
-						handleClearAllFilter={handleClearAllFilter}
 						handleApplyFilter={handleApplyFilter}
 						handleResetFilter={handleResetFilter}
 						handleFilterBtnClick={handleFilterBtnClick}
@@ -284,7 +306,6 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 				<Box className='report-col col-one-third'>
 					<Typography variant='h4'>
 						{t('overallPerformanceLabel')}
-						{/* <span>{t('overAllCurrentDate', { currentDate: '18th Feb 2022' })}</span> */}
 						<span>
 							{t('overAllCurrentDate', { currentDate: moment(overAllProgress?.progressDate).format('DD-MM-YYYY') })}
 						</span>
@@ -299,11 +320,14 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 						color3={'#FA989D'}
 						teams={teams}
 						checkedTeam={checkedTeam}
+						isTeamReport={true}
+						labels={[t('meLabel'), t('myTeamsMemberLabel'), t('orgMembersLabel')]}
 					/>
 				</Box>
 				<Box className='report-col col-two-thirds'>
-					<Typography variant='h4'>{t('fourWeekReportLabel')}</Typography>
-					{/* {dataLoaded &&  */}
+					<Typography variant='h4' className='title-center'>
+						{t('fourWeekReportLabel')}
+					</Typography>
 					<Line
 						{...props}
 						t={t}
@@ -312,9 +336,11 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 						reportsData={reportsData}
 						color1={'#6C5BFA'}
 						color2={'#8FC3F6'}
+						showLegend={true}
 						color3={'#FA989D'}
+						maxValueRecord={maxValueRecord}
+						labels={[t('meLabel'), t('myTeamsMemberLabel'), t('orgMembersLabel')]}
 					/>
-					{/* } */}
 				</Box>
 			</Box>
 		</>

@@ -31,7 +31,7 @@ export const MultiSelect: React.FC<any> = (props) => {
 		id,
 		disabled,
 	} = props;
-	
+
 	const formatOptionLabel = (props: any, context: any) => {
 		const {
 			value,
@@ -196,29 +196,29 @@ export const MultiSelect: React.FC<any> = (props) => {
 	};
 
 	const colourStyles: StylesConfig<any, true> = {
-        multiValue: (styles: any, { data }: any) => {
-            return {
-                ...styles,
-                borderRadius: '24px',
-                color: getRandomColor(data.colorCode),
-                backgroundColor: `${getRandomBackgroundColor(data.backGroundColorCode)} !important`,
-            };
-        },
+		multiValue: (styles: any, { data }: any) => {
+			return {
+				...styles,
+				borderRadius: '24px',
+				color: getRandomColor(data.colorCode),
+				backgroundColor: `${getRandomBackgroundColor(data.backGroundColorCode)} !important`,
+			};
+		},
 
-        multiValueLabel: (styles: any, { data }: any) => ({
-            ...styles,
-            color: getRandomColor(data.colorCode),
-        }),
+		multiValueLabel: (styles: any, { data }: any) => ({
+			...styles,
+			color: getRandomColor(data.colorCode),
+		}),
 
-        multiValueRemove: (styles: any, { data }: any) => ({
-            ...styles,
-            color: getRandomColor(data.colorCode),
-            ':hover': {
-                color: `${getRandomColor(data.colorCode)} !important`,
-            },
-        }),
-    };
-	
+		multiValueRemove: (styles: any, { data }: any) => ({
+			...styles,
+			color: getRandomColor(data.colorCode),
+			':hover': {
+				color: `${getRandomColor(data.colorCode)} !important`,
+			},
+		}),
+	};
+
 	return (
 		<Box className={`width-100 `}>
 			<Select

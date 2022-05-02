@@ -16,7 +16,7 @@ import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../config/utils';
 import { CrossIcon, TeamUserIcon, UserReportingToIcon } from '../Admin/svg/CommonSvgIcon';
-import { BorderCheckboxIcon, CheckedIcon, ErrorIcon } from '../Admin/svg/formElementIcons';
+import { BorderCheckboxIcon, CheckedIcon, ErrorIcon, UnCheckedIcon } from '../Admin/svg/formElementIcons';
 import { OKRButton } from '../Common/OKRButton';
 import './style/filter.scss';
 import { ReportsFilterIcon } from './svg/CommonSvgIcon';
@@ -33,6 +33,8 @@ const ReportFilter: React.FC<any> = (props: any) => {
 		handleFilterBtnClick,
 		handleClose,
 		anchorEl,
+		isSencondFilters,
+		toolTipText,
 	} = props;
 	const { t } = useTranslation();
 	return (
@@ -45,7 +47,7 @@ const ReportFilter: React.FC<any> = (props: any) => {
 					handleClick={(e) => handleFilterBtnClick(e)}
 				/>
 				{anchorEl && (
-					<Box className='filter-popover'>
+					<Box className={`filter-popover  ${!isSencondFilters ? 'filter-second-popover' : ''}`}>
 						<Box className='connnector-icon'></Box>
 						<Box className='action-btn action-btn-top'>
 							{isFilterChanged && (
@@ -56,49 +58,57 @@ const ReportFilter: React.FC<any> = (props: any) => {
 						<Box className='filter-popover-inner'>
 							<Box className='col-head'>
 								<Box className='col'>
-									<Tooltip
-										title={`${t('filterTeamTooltip')}`}
-										arrow={true}
-										classes={{ popper: 'tooltip-admin-layout3' }}
-									>
-										<FormControlLabel
-											label={t('byTeamLabel')}
-											control={
-												<Checkbox
-													onChange={(e) => handleFilterOption(e, 'selectAllTeam')}
-													icon={<BorderCheckboxIcon />}
-													checkedIcon={<CheckedIcon />}
-													indeterminate={
-														teams.filter((item: any) => item.isChecked).length > 0 &&
-														teams.filter((item: any) => item.isChecked).length !== teams.length
-													}
-													checked={teams.filter((item: any) => item.isChecked).length === teams.length}
-												/>
-											}
-										/>
-									</Tooltip>
-								</Box>
-								<Box className='col'>
-									<FormControlLabel
-										label={t('natureOfOKRs')}
-										control={
-											<Checkbox
-												icon={<BorderCheckboxIcon />}
-												checkedIcon={<CheckedIcon />}
-												onChange={(e) => handleFilterOption(e, 'selectAllNature')}
-												checked={
-													secondFiltersOption.filter((item: any) => item.isChecked).length ===
-													secondFiltersOption.length
-												}
-												indeterminate={
-													secondFiltersOption.filter((item: any) => item.isChecked).length > 0 &&
-													secondFiltersOption.filter((item: any) => item.isChecked).length !==
-														secondFiltersOption.length
+									{teams && teams.length > 0 && (
+										<Tooltip
+											title={toolTipText ? toolTipText : ''}
+											arrow={true}
+											classes={{ popper: 'tooltip-admin-layout3' }}
+										>
+											<FormControlLabel
+												label={t('byTeamLabel')}
+												control={
+													<Checkbox
+														onChange={(e) => handleFilterOption(e, 'selectAllTeam')}
+														icon={<BorderCheckboxIcon />}
+														checkedIcon={<CheckedIcon />}
+														indeterminateIcon={<UnCheckedIcon />}
+														indeterminate={
+															teams.filter((item: any) => item.isChecked).length > 0 &&
+															teams.filter((item: any) => item.isChecked).length !== teams.length
+														}
+														checked={teams.filter((item: any) => item.isChecked).length === teams.length}
+													/>
 												}
 											/>
-										}
-									/>
+										</Tooltip>
+									)}
 								</Box>
+								{isSencondFilters && (
+									<Box className='col'>
+										{secondFiltersOption && secondFiltersOption.length > 0 && (
+											<FormControlLabel
+												label={t('natureOfOKRs')}
+												control={
+													<Checkbox
+														icon={<BorderCheckboxIcon />}
+														checkedIcon={<CheckedIcon />}
+														indeterminateIcon={<UnCheckedIcon />}
+														onChange={(e) => handleFilterOption(e, 'selectAllNature')}
+														checked={
+															secondFiltersOption.filter((item: any) => item.isChecked).length ===
+															secondFiltersOption.length
+														}
+														indeterminate={
+															secondFiltersOption.filter((item: any) => item.isChecked).length > 0 &&
+															secondFiltersOption.filter((item: any) => item.isChecked).length !==
+																secondFiltersOption.length
+														}
+													/>
+												}
+											/>
+										)}
+									</Box>
+								)}
 							</Box>
 							<Box className='col-content'>
 								<Box className='col'>
@@ -122,7 +132,7 @@ const ReportFilter: React.FC<any> = (props: any) => {
 																	backgroundColor: getRandomBackgroundColor(team.backGroundColorCode),
 																	color: getRandomColor(team?.colorCode),
 																}}
-																src={''}
+																src={team.teamLogo || ''}
 															>
 																{getUserName({
 																	firstName: '',
@@ -154,27 +164,29 @@ const ReportFilter: React.FC<any> = (props: any) => {
 											))}
 									</List>
 								</Box>
-								<Box className='col'>
-									<List className='filter-list filter-list-nature' component='div' disablePadding>
-										{secondFiltersOption &&
-											secondFiltersOption.length > 0 &&
-											secondFiltersOption.map((item: any, index: any) => (
-												<ListItem component='div' key={index}>
-													<FormControlLabel
-														control={
-															<Checkbox
-																onChange={(e) => handleFilterOption(e, 'natureOfOkr', item.okrNatureId)}
-																checked={item.isChecked}
-																icon={<BorderCheckboxIcon />}
-																checkedIcon={<CheckedIcon />}
-															/>
-														}
-														label={item.name}
-													/>
-												</ListItem>
-											))}
-									</List>
-								</Box>
+								{isSencondFilters && (
+									<Box className='col'>
+										<List className='filter-list filter-list-nature' component='div' disablePadding>
+											{secondFiltersOption &&
+												secondFiltersOption.length > 0 &&
+												secondFiltersOption.map((item: any, index: any) => (
+													<ListItem component='div' key={index}>
+														<FormControlLabel
+															control={
+																<Checkbox
+																	onChange={(e) => handleFilterOption(e, 'natureOfOkr', item.okrNatureId)}
+																	checked={item.isChecked}
+																	icon={<BorderCheckboxIcon />}
+																	checkedIcon={<CheckedIcon />}
+																/>
+															}
+															label={item.name}
+														/>
+													</ListItem>
+												))}
+										</List>
+									</Box>
+								)}
 							</Box>
 						</Box>
 						<Box className='action-btn'>

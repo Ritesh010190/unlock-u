@@ -7,7 +7,7 @@ import { loginRequest, msalConfig } from '../config/azureAuthConfig';
 import { PublicClientApplication } from '@azure/msal-browser';
 import { DefaultOrigin, AZURE_LOGOUTURI } from '../config/constant';
 import { userIdentity, currentCycle } from '../config/utils';
-import { AuthenticatedTemplate, UnauthenticatedTemplate, useMsal, useIsAuthenticated } from '@azure/msal-react';
+
 const msalInstance = new PublicClientApplication(msalConfig);
 
 axios.interceptors.request.use((req) => {
@@ -27,6 +27,7 @@ axios.interceptors.request.use((req) => {
 
 	if (loginRequired && userDetail) {
 		if (token === null || tokenExpTime <= toDate(Date.now())) {
+			console.log('inside testing');
 			refreshToken();
 		}
 	}
@@ -282,6 +283,21 @@ export const patchRequest = (path, data) => request(path, data, 'PATCH');
 export const deleteRequest = (path, data) => request(path, data, 'DELETE');
 export const putRequest = (path, data) => request(path, data, 'PUT');
 
+export const getHeaders = () => {
+	const tokenId = JSON.parse(localStorage.getItem('tokenId'));
+	const tenantId = getLocalStorageItem('TenantId');
+	const originHost = window.location.origin.indexOf('localhost') >= 0 ? DefaultOrigin : window.location.origin;
+	return {
+		//'Content-Type': 'multipart/form-data',
+		//Origin: originHost,
+		OriginHost: originHost,
+		TenantId: tenantId,
+		UserIdentity: userIdentity(),
+		CurrentCycle: currentCycle(),
+		Authorization: `Bearer ${tokenId}`,
+		controlerheader: `${tokenId}`,
+	};
+};
 export const uploadFile = (url, formData) => {
 	const tokenId = JSON.parse(localStorage.getItem('tokenId'));
 	const tenantId = getLocalStorageItem('TenantId');

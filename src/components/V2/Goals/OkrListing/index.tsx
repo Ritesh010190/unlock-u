@@ -1,5 +1,5 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { Box, Button, MenuItem, Select, Typography } from '@material-ui/core';
+import { Box, Button, MenuItem, Select, Tooltip, Typography } from '@material-ui/core';
 import clone from 'clone';
 import { useSnackbar } from 'notistack';
 import { OkrListingHead } from './OkrListHead';
@@ -19,7 +19,7 @@ import AlertDialog from '../../../Common/Dialog';
 import { KrDeclineAttributes } from './../../../OkrAction/KrDeclineAttributes';
 import { getFullName, getUserDetails, getOkrProgressDetails } from '../../../../config/utils';
 import { AnimatedIcon } from '../../../Common/AnimatedIcon';
-import { LockIcon } from '../../../../config/svg/CommonSvg';
+import { LockIcon, OrgChartIcon } from '../../../../config/svg/CommonSvg';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../../services/StorageService';
 import PersonalFeedbackMenu from '../../../PersonalFeedback';
 import { CreateAlignOkr } from '../../../OkrAction/CreateAlignOkr';
@@ -35,6 +35,7 @@ import { AlignmentMapFilter } from '../../../AlignmentMap/AlignmentMapFilter';
 import { BecomeContributor } from '../../../Common/assignment/BecomeContributor';
 import { checkPermission } from '../../../../config/rolePermission';
 import { createOkrs } from '../../../Admin/AdminConstant';
+import OrganisationChart from '../OrganisationChart';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -77,6 +78,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		tabZeroOnTeamCreateObjecive,
 		setTabZeroOnTeamCreateObjecive,
 		getPermissionResult,
+		readOnlyView,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const contributorObject = {
@@ -105,6 +107,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	const [openObjDrawer, setOpenObjDrawer] = useState<Boolean>(false);
 	const [dataBeforeEdit, setDataBeforeEdit] = useState<any>();
 	const [showEditLoader, setShowEditLoader] = useState<any>({ status: '', id: 0 });
+	const [progressUpdated, setProgressUpdated] = useState<boolean>(false);
 	const [addContributorAnchorEl, setAddContributorAnchorEl] = useState<HTMLElement | null>(null);
 	const [customStyle, setCustomStyle] = useState<Boolean>(false);
 	const [addContributorOpen, setAddContributorOpen] = useState<boolean>(false);
@@ -114,6 +117,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	const [loader, setLoader] = useState<boolean>(false);
 	const [standAloneKRDetail, setStandAloneKRDetail] = useState<any>({ actionType: '', okr: {}, kr: {} });
 	const [selectedGoalDetail, setSelectedGoalDetail] = useState<any>(null);
+	const cycleId = getLocalStorageItem('cycleId') || 0;
 	const [modalProps, setModalProps] = useState<any>({
 		open: false,
 		type: '',
@@ -248,6 +252,9 @@ export const OkrListing: React.FC<any> = (props) => {
 			} else if (backUrl.tabToOpen && backUrl.tabToOpen === 'directReport') {
 				addAlignmentFilter([]);
 				setTabValue(2);
+			} else if (backUrl.tabToOpen && backUrl.tabToOpen === 'orgChart') {
+				removeLocalStorageItem('backUrl');
+				setTabValue(3);
 			}
 		}
 	};
@@ -891,9 +898,10 @@ export const OkrListing: React.FC<any> = (props) => {
 			props.filterMyOkr(updatedList);
 			setShowEditLoader({ status: '', id: 0 });
 
-			const data = `empId=${userDetail.employeeId}&cycle=${currentCycleId}&year=${selectedYear}`;
+			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			props.getDashboardProgress(data, true);
 			props.getDeltaScore(data, false);
+			setProgressUpdated(true);
 		} else {
 			setShowEditLoader({ status: '', id: 0 });
 		}
@@ -1231,6 +1239,8 @@ export const OkrListing: React.FC<any> = (props) => {
 																		setOpenDrawer={setOpenDrawer}
 																		showEditLoader={showEditLoader}
 																		t={t}
+																		progressUpdated={progressUpdated}
+																		setProgressUpdated={setProgressUpdated}
 																		updateProgress={updateProgress}
 																		handleAddUserClick={handleAddUserClick}
 																		handleBecomeAContributorClick={handleBecomeAContributorClick}
@@ -1348,6 +1358,8 @@ export const OkrListing: React.FC<any> = (props) => {
 																		showGoalAndKrAttribute={showGoalAndKrAttribute}
 																		showEditLoader={showEditLoader}
 																		t={t}
+																		progressUpdated={progressUpdated}
+																		setProgressUpdated={setProgressUpdated}
 																		updateProgress={updateProgress}
 																		handleAddUserClick={handleAddUserClick}
 																		handleBecomeAContributorClick={handleBecomeAContributorClick}
@@ -1707,8 +1719,11 @@ export const OkrListing: React.FC<any> = (props) => {
 
 		if (goalType === 2) {
 			const findKrLength = okr && okr.myGoalsDetails ? okr.myGoalsDetails?.length : 0;
+			let hasContributor = keyData?.contributors.filter((item: any) => item.employeeId !== userDetail.employeeId);
 			if (findKrLength === 1) {
 				message = t('keyAlignedObjective');
+			} else if (Boolean(hasContributor) && hasContributor.length > 0) {
+				message = t('deleteConfirmationWithKr');
 			}
 		}
 
@@ -1924,12 +1939,14 @@ export const OkrListing: React.FC<any> = (props) => {
 		if (props.alignmentFilterData) {
 			return (
 				<Box className='goal-okr-filter alignment-map-filter'>
-					<AlignmentMapFilter
-						setCardDashboard={setCardDashboard}
-						viewName={tabButtonFilter}
-						{...props}
-						addDirectReportSortBy={addDirectReportSortBy}
-					/>
+					{tabValue !== 3 && (
+						<AlignmentMapFilter
+							setCardDashboard={setCardDashboard}
+							viewName={tabButtonFilter}
+							{...props}
+							addDirectReportSortBy={addDirectReportSortBy}
+						/>
+					)}
 				</Box>
 			);
 		}
@@ -2110,7 +2127,14 @@ export const OkrListing: React.FC<any> = (props) => {
 			<Box
 				className='my-obj-title'
 				id='obj-header'
-				style={{ visibility: !currentUser && props.listOkrSuccess === 'success' ? 'visible' : 'hidden' }}
+				style={{
+					visibility:
+						readOnlyView === true
+							? 'hidden'
+							: !currentUser && props.listOkrSuccess === 'success'
+							? 'visible'
+							: 'hidden',
+				}}
 			>
 				<Fragment>
 					<Box className='obj-title-wrap'>
@@ -2296,6 +2320,9 @@ export const OkrListing: React.FC<any> = (props) => {
 								cycleId={currentCycleId}
 								{...props}
 							/>
+						</OkrTabPanel>
+						<OkrTabPanel value={tabValue} index={3}>
+							<OrganisationChart {...props} isOrgDashboard={true} />
 						</OkrTabPanel>
 					</>
 				)}

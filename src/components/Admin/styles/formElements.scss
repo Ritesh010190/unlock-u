@@ -278,6 +278,16 @@ body.admin-body-class {
 					}
 				}
 			}
+			.edit-icon-in-label {
+				cursor: pointer;
+				svg {
+					width: 14px;
+					height: 14px;
+					path {
+						fill: $primaryColor1;
+					}
+				}
+			}
 		}
 		&.drawer-field-col1-bigsize {
 			@include flex;

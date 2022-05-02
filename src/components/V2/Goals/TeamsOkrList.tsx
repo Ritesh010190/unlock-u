@@ -75,6 +75,7 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 	const [krContributorDetailDashboard, setKRContributorDetailDashboard] = useState<any>(selectedContributorDetails);
 	const [loader, setLoader] = useState<boolean>(false);
 	const [snackbarProps, setSnackbarProps] = useState<any>({});
+	const cycleId = getLocalStorageItem('cycleId') || 0;
 	const [objectiveModalProps, setObjectiveModalProps] = useState<any>({
 		open: false,
 		type: '',
@@ -278,7 +279,7 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 
 			setMyGoalList(updatedList);
 			setShowEditLoader({ status: '', id: 0 });
-			const data = `teamId=${teamData?.teamId}&empId=${userDetail.employeeId}&cycle=${currentCycleId}&year=${selectedYear}`;
+			const data = `teamId=${teamData?.teamId}&empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			props.getTeamsOkrProgress(data, true);
 		} else {
 			setShowEditLoader({ status: '', id: 0 });
@@ -398,8 +399,11 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 
 		if (goalType === 2) {
 			const findKrLength = okr && okr.myGoalsDetails ? okr.myGoalsDetails?.length : 0;
+			let hasContributor = keyData?.contributors.filter((item: any) => item.employeeId !== userDetail.employeeId);
 			if (findKrLength === 1) {
 				message = t('keyAlignedObjective');
+			} else if (Boolean(hasContributor) && hasContributor.length > 0) {
+				message = t('deleteConfirmationWithKr');
 			}
 		}
 

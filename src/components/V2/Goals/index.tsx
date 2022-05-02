@@ -20,8 +20,10 @@ import './style.scss';
 import { CancelIcon } from '../../../config/svg/Action';
 import { OKRButton } from '../../Common/OKRButton';
 import GuidedTour from '../../Common/GuidedTour';
+import { TeamOkrListing } from './TeamOkrListing';
 
 export const Goals: React.FC<any> = (props) => {
+	const isGuidedTourShow = process.env.REACT_APP_ISGUIDEDTOURSHOW;
 	const {
 		isDashboard,
 		listOkrResult,
@@ -130,6 +132,7 @@ export const Goals: React.FC<any> = (props) => {
 	};
 
 	let getCycle = JSON.parse(getLocalStorageItem('otherCycleObjective') || '{}');
+
 	useEffect(() => {
 		if (!currentUser) {
 			//== remove ActiveTab for alignment-map
@@ -139,20 +142,20 @@ export const Goals: React.FC<any> = (props) => {
 		removeLocalStorageItem('showCallouts');
 		props.updateCalloutPanel('');
 
-		if (getCycle.cycleId && getCycle.year) {
+		if (getCycle && getCycle.cycleId && getCycle.year) {
 			if (getCycle.cycleId === cycleId && props.listOkrSuccess === '') {
 				props.getOnboardingCount();
 				props.getOkrMasterData();
 				props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
 				fetchOkr(true);
 			}
-		} else if (!getCycle.cycleId) {
+		} else if (!getCycle?.cycleId || !getCycle) {
 			props.getOnboardingCount();
 			props.getOkrMasterData();
 			props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
 			fetchOkr(true);
 		}
-		fetchDashboardProgress();
+		// fetchDashboardProgress();
 
 		if (userDetail.employeeId && cycleId && selectedYear) {
 			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
@@ -192,6 +195,7 @@ export const Goals: React.FC<any> = (props) => {
 				}
 
 				//==== check is highlightGoal is set and goal is exits in the list
+				removeLocalStorageItem('reloadComplete');
 				let highlightGoalId: any = getLocalStorageItem('highlightGoal');
 				let highlightKR: any = getLocalStorageItem('goalType');
 				if (getLocalStorageItem('highlightGoal')) {
@@ -902,7 +906,7 @@ export const Goals: React.FC<any> = (props) => {
 				</Box>
 			</Box>
 
-			{<GuidedTour {...props} />}
+			{isGuidedTourShow === 'true' && <GuidedTour {...props} />}
 		</Fragment>
 	);
 };
