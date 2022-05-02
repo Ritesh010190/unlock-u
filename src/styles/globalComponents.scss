@@ -71,7 +71,7 @@
 						margin-right: 10px;
 						.MuiSwitch-track {
 							opacity: 1;
-							background: $secondaryColor4;
+							background: $primaryColor2Light5;
 						}
 						.MuiSwitch-switchBase {
 							padding: 2px;
@@ -98,14 +98,14 @@
 							text-decoration: none;
 							margin-right: 0;
 							@include transition-default;
-							color: $secondaryColor4;
+							color: $primaryColor2Light5;
 							font-weight: 400;
 							svg {
 								width: 0.75em;
 								height: 0.75em;
 								margin-right: 0.325em;
 								path {
-									fill: $secondaryColor4;
+									fill: $primaryColor2Light5;
 								}
 							}
 						}
@@ -120,7 +120,7 @@
 						transform: unset;
 						font-size: $fontSize3;
 						line-height: $lineHeight2;
-						color: $secondaryColor4;
+						color: $primaryColor2Light5;
 						padding-bottom: 0.5em;
 					}
 					.MuiInput-root {
@@ -317,7 +317,7 @@
 						}
 						&.assign-individual {
 							&.Mui-disabled {
-								color: $secondaryColor4;
+								color: $primaryColor2Light5;
 							}
 						}
 						&.active {
@@ -1027,7 +1027,7 @@
 		background-color: $otherColor48;
 		@include border-radius(3px);
 		.MuiTypography-body1 {
-			color: $secondaryColor4;
+			color: $primaryColor2Light5;
 		}
 		svg {
 			width: 12px;

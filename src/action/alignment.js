@@ -55,7 +55,7 @@ const fetchTeamAlignmentFailed = (error) => ({
 	type: actionTypes.FETCH_TEAM_ALIGN_FAILED,
 	error,
 });
-export const fetchTeamsAlignmentMap = (data) => {
+export const fetchTeamsAlignmentMap = (data, getState) => {
 	return (dispatch) => {
 		dispatch(showLoader(true));
 		dispatch(fetchTeamAlignmentPending());
@@ -139,6 +139,7 @@ export const getPeopleMapList = (data) => {
 		return peopleMapAPI(data)
 			.then((response) => {
 				if (response.status === 200) {
+					console.log(response.data)
 					dispatch(fetchPeopleMapCompleted(response.data));
 				} else {
 					dispatch(fetchAlignmentFailed('error'));

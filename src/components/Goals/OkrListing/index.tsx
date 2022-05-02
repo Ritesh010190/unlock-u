@@ -2141,7 +2141,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				/>
 			)}
 			{/* {!currentUser && props.listOkrSuccess === 'success' && ( */}
-			<Box
+			{/* <Box
 				className='my-obj-title'
 				id='obj-header'
 				style={{
@@ -2152,8 +2152,20 @@ export const OkrListing: React.FC<any> = (props) => {
 							? 'visible'
 							: 'hidden',
 				}}
+			> */}
+			<Box
+				className='page-subheader'
+				id='obj-header'
+				style={{
+					visibility:
+						readOnlyView === true
+							? 'hidden'
+							: !currentUser && props.listOkrSuccess === 'success'
+							? 'visible'
+							: 'hidden',
+				}}
 			>
-				<Fragment>
+				<Box className='page-subheader-inner'>
 					<Box className='obj-title-wrap'>
 						<Select
 							className='okr-type-select'
@@ -2227,7 +2239,7 @@ export const OkrListing: React.FC<any> = (props) => {
 							<></>
 						)}
 					</Box>
-				</Fragment>
+				</Box>
 			</Box>
 			{/* )} */}
 			{props.dashboardProgressData &&

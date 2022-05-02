@@ -16,7 +16,9 @@
 			position: relative;
 			a {
 				color: $primaryColor2;
-				text-decoration: none;
+				&:hover{
+					text-decoration: none;
+				}
 			}
 			&.home {
 				@include flex;

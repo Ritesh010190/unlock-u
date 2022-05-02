@@ -22,7 +22,7 @@ import { formatDate, getUserDetails, getUserName } from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { OKRCKEditor } from '../../Common/OKRCKEditor';
-import { TeamsOkr } from '../../Goals/TeamsOkr';
+import { TeamsOkr } from '../../Goals/TeamsOkr/TeamsOkr';
 
 export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const {

@@ -529,4 +529,7 @@ body {
 			}
 		}
 	}
+	.page-subheader-right{
+		@include flex;
+	}
 }

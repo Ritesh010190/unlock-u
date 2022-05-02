@@ -9,13 +9,13 @@ import {
 	Paper,
 	Popper,
 } from '@material-ui/core';
-import { KebabIcon, NudgeTeamIcon, ViewOkrIcon } from '../../config/svg/CommonSvg';
-import { OKRButton } from '../Common/OKRButton';
-import Feedback from '../Feedback';
-import { getUserDetails } from '../../config/utils';
-import { AskFeedbackIcon, GiveFeedbackIcon } from '../../config/svg/PersonalFeedbackSvg';
-import { checkPermission } from '../../config/rolePermission';
-import { feedbackModule } from '../Admin/AdminConstant';
+import { KebabIcon, NudgeTeamIcon, ViewOkrIcon } from '../../../config/svg/CommonSvg';
+import { OKRButton } from '../../Common/OKRButton';
+import Feedback from '../../Feedback';
+import { getUserDetails } from '../../../config/utils';
+import { AskFeedbackIcon, GiveFeedbackIcon } from '../../../config/svg/PersonalFeedbackSvg';
+import { checkPermission } from '../../../config/rolePermission';
+import { feedbackModule } from '../../Admin/AdminConstant';
 
 export const TeamsPopperMenu: React.FC<any> = (props) => {
 	const { t, currentUser, handleMenuAction, team, type, isTeamsDashboard, getPermissionResult } = props;

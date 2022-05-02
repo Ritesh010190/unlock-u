@@ -16,18 +16,18 @@ import {
 	InputAdornment,
 	ListItemAvatar,
 } from '@material-ui/core';
-import { getUserName, getRandomBackgroundColor, getRandomColor, formatDate } from '../../config/utils';
-import { ExpandArrowIcon } from '../../config/svg/CommonSvg';
+import { getUserName, getRandomBackgroundColor, getRandomColor, formatDate } from '../../../config/utils';
+import { ExpandArrowIcon } from '../../../config/svg/CommonSvg';
 import { ClickAwayListener } from '@material-ui/core';
-import AlertDialog from '../Common/Dialog';
-import { TeamContributorDetail } from './KeyResult/TeamContributorDetail';
-import { SearchIcon } from '../../config/svg/CommonSvg';
+import AlertDialog from '../../Common/Dialog';
+import { TeamContributorDetail } from '../KeyResult/TeamContributorDetail';
+import { SearchIcon } from '../../../config/svg/CommonSvg';
 import _ from 'lodash';
-import { UserAvatarGroup } from '../Common/UserAvatarGroup';
-import DatePicker from '../Common/DatePicker';
-import { Enums } from '../../config/enums';
-import { NumberFormatComponent } from '../Common/NumberFormat';
-import { NumbersIcon, PercentageIcon } from '../../config/svg/MyGoalSvg';
+import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
+import DatePicker from '../../Common/DatePicker';
+import { Enums } from '../../../config/enums';
+import { NumberFormatComponent } from '../../Common/NumberFormat';
+import { NumbersIcon, PercentageIcon } from '../../../config/svg/MyGoalSvg';
 import moment from 'moment';
 
 export const TeamsKr: React.FC<any> = (props) => {

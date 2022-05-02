@@ -61,7 +61,7 @@ const ProfileContent = (props) => {
 					);
 				});
 		} catch (err) {
-			console.log(err, 'error in try catch tenant api call');
+			// console.log(err, 'error in try catch tenant api call');
 		}
 	};
 
@@ -78,16 +78,16 @@ const ProfileContent = (props) => {
 				.then((response) => {
 					handleApiCalls(response);
 				})
-				.catch((e) => {
-					instance
-						.acquireTokenRedirect({
-							...loginRequest,
-							account: accounts[0],
-						})
-						.then((response) => {
-							handleApiCalls(response);
-						});
-				});
+			.catch((e) => {
+				instance
+					.acquireTokenRedirect({
+						...loginRequest,
+						account: accounts[0],
+					})
+					.then((response) => {
+						handleApiCalls(response);
+					});
+			});
 		}
 	}, []);
 
@@ -100,7 +100,6 @@ export default function Login(props) {
 		loadingMessage: t('loading'),
 	};
 	const [formData, setFormData] = useState(staticData);
-	let multipleApiCallsStop = false;
 	const { instance } = useMsal();
 	const { enqueueSnackbar } = useSnackbar();
 	// const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
@@ -144,7 +143,7 @@ export default function Login(props) {
 					props.azureSignInAction({});
 				})
 				.catch((e) => {
-					console.log(e);
+					// console.log(e);
 				});
 		} else if (loginType === 'redirect') {
 			// handle auth redired/do all initial setup for msal
@@ -157,13 +156,13 @@ export default function Login(props) {
 					if (!accounts || !isAuthenticated) {
 						// redirect anonymous user to login page
 						instance.loginRedirect(loginRequest).catch((error) => {
-							console.log(error);
+							// console.log(error);
 						});
 					}
 				})
 				.catch((err) => {
 					// TODO: Handle errors
-					console.log(err);
+					// console.log(err);
 				});
 		}
 	};
@@ -173,7 +172,7 @@ export default function Login(props) {
 		let id = queryString[1] ? queryString[1] : '';
 
 		const isAuthenticated = getLocalStorageItem('isAuthenticated');
-		console.log('isAuthenticated=', isAuthenticated, 'signInStatus', props.signInStatus);
+		// console.log('isAuthenticated=', isAuthenticated, 'signInStatus', props.signInStatus);
 		if (id !== '') {
 			callLoginPostAPI(id).then((response) => {
 				if (response.status === 401) {
@@ -217,7 +216,7 @@ export default function Login(props) {
 								);
 							})
 							.catch((e) => {
-								console.log(e);
+								// console.log(e);
 							});
 					}
 				}

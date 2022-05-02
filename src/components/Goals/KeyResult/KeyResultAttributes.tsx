@@ -707,7 +707,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			setCallOut(initialCallout);
 		}
 	};
-
+	
 	return (
 		<Fragment>
 			<OKRDrawer

@@ -1,12 +1,12 @@
 import React, { Fragment, useEffect, useRef, useState } from 'react';
-import noRecordFound from '../../images/search-placeholder.svg';
+import noRecordFound from '../../../images/search-placeholder.svg';
 import { Avatar, Box, Typography, Tooltip, ListItemAvatar, ListItemText } from '@material-ui/core';
-import { getUserName, getRandomBackgroundColor, getRandomColor } from '../../config/utils';
-import { EditTreeIcon } from '../../config/svg/CommonSvg';
+import { getUserName, getRandomBackgroundColor, getRandomColor } from '../../../config/utils';
+import { EditTreeIcon } from '../../../config/svg/CommonSvg';
 import { ClickAwayListener } from '@material-ui/core';
-import AlertDialog from '../Common/Dialog';
-import { AnimatedIcon } from '../Common/AnimatedIcon';
-import { getLocalStorageItem } from '../../services/StorageService';
+import AlertDialog from '../../Common/Dialog';
+import { AnimatedIcon } from '../../Common/AnimatedIcon';
+import { getLocalStorageItem } from '../../../services/StorageService';
 
 export const TeamsOkr: React.FC<any> = (props) => {
 	const {

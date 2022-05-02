@@ -25,7 +25,7 @@
 			position: absolute;
 			right: 1.0625em;
 			top: 0.375em;
-			color: $secondaryColor4;
+			color: $primaryColor2Light5;
 			font-size: $fontSize4;
 			line-height: 1.25em;
 			z-index: 9;
@@ -150,7 +150,7 @@
 						bottom: -3.8125em;
 						.MuiTypography-body1 {
 							font-size: $fontSize6;
-							color: $secondaryColor4;
+							color: $primaryColor2Light5;
 							font-family: $fontFamily2;
 							font-weight: bold;
 							padding-right: 0.5em;
@@ -283,7 +283,7 @@
 						}
 						.MuiTypography-body1 {
 							font-size: $fontSize6;
-							color: $secondaryColor4;
+							color: $primaryColor2Light5;
 							font-family: $fontFamily2;
 							font-weight: bold;
 							padding-right: 0.5em;
@@ -306,7 +306,7 @@
 						}
 						.MuiTypography-body1 {
 							font-size: $fontSize6;
-							color: $secondaryColor4;
+							color: $primaryColor2Light5;
 							font-family: $fontFamily2;
 							font-weight: bold;
 							padding-right: 0.5em;
@@ -595,7 +595,11 @@
 	&.okr-tooltip {
 		z-index: 9990;
 		padding: 0.4375em 0.625em;
+<<<<<<< HEAD
 		background-color: $primaryColor2;
+=======
+		background-color: $primaryColor2Light5;
+>>>>>>> c86710d40790fd1bd68506e59b978d230547939b
 		@include box-shadow(0px 5px 10px rgba(41, 41, 41, 0.15));
 		@include border-radius(6px);
 		min-width: 205px;
@@ -615,7 +619,7 @@
 			position: absolute;
 			left: 2.5em;
 			top: -0.3em;
-			background: $primaryColor2;
+			background: $primaryColor2Light5;
 			transform: rotate(45deg);
 		}
 		.tooltip-icon {

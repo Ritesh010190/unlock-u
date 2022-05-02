@@ -95,7 +95,7 @@ body {
 	}
 	.MuiInputBase-input {
 		&.Mui-disabled {
-			color: $secondaryColor4;
+			color: $primaryColor2Light5;
 			opacity: 1;
 		}
 	}
@@ -143,7 +143,7 @@ body {
 			width: 20px;
 			height: 20px;
 			path {
-				fill: $secondaryColor4;
+				fill: $primaryColor2Light5;
 			}
 		}
 		&.Mui-checked {
@@ -170,7 +170,7 @@ body {
 			width: 20px;
 			height: 20px;
 			path {
-				fill: $secondaryColor4;
+				fill: $primaryColor2Light5;
 			}
 		}
 		&.Mui-checked {
@@ -447,7 +447,7 @@ body {
 				color: $primaryColor2 !important;
 			}
 			.drawer-okr-links {
-				border: 1px solid $secondaryColor4;
+				border: 1px solid $primaryColor2Light5;
 				@include border-radius(6px);
 				.MuiSelect-select {
 					padding: 0.5em 1.5em 0.5em 0;
@@ -591,7 +591,7 @@ body {
 					position: static;
 					font-size: $fontSize3;
 					transform: unset;
-					color: $secondaryColor4;
+					color: $primaryColor2Light5;
 					padding-bottom: 0.5em;
 				}
 				.rbt-input-main {
@@ -1262,7 +1262,7 @@ body {
 			@include flex;
 			align-items: center;
 			padding: 0.5em 2em 0.5em 5em;
-			background-color: $secondaryColor4;
+			background-color: $primaryColor2Light5;
 			background-image: url(../images/alert-info.svg);
 			background-position: 1.5em center;
 			background-repeat: no-repeat;
@@ -1459,7 +1459,7 @@ body {
 .spinner > div {
 	width: 0.5em;
 	height: 0.5em;
-	background-color: $secondaryColor4;
+	background-color: $primaryColor2Light5;
 	border-radius: 100%;
 	display: inline-block;
 	-webkit-animation: sk-bouncedelay 1.4s infinite ease-in-out both;
@@ -1594,13 +1594,13 @@ body {
 		.virtual-link-btn {
 			&.active {
 				.btn-link {
-					color: $secondaryColor4;
+					color: $primaryColor2Light5;
 					svg {
 						circle {
-							stroke: $secondaryColor4;
+							stroke: $primaryColor2Light5;
 						}
 						path {
-							fill: $secondaryColor4;
+							fill: $primaryColor2Light5;
 						}
 					}
 				}
@@ -1678,7 +1678,7 @@ body {
 					}
 					.MuiListItemText-secondary {
 						padding: 0 0.625em 0 0.625em;
-						color: $secondaryColor4;
+						color: $primaryColor2Light5;
 						background: $secondaryColor4Light2;
 						font-size: 10px;
 						line-height: 16px;
@@ -1923,7 +1923,7 @@ body {
 .owner-details {
 	.myself-owner .MuiTypography-body2 {
 		padding: 0 0.625em 0 0.625em;
-		color: $secondaryColor4;
+		color: $primaryColor2Light5;
 		background: $secondaryColor4Light2;
 		font-size: 10px;
 		line-height: 16px;
@@ -2022,7 +2022,7 @@ body {
 		}
 	}
 	.guided-tour-popper {
-		background-color: $secondaryColor4;
+		background-color: $primaryColor2Light5;
 		box-shadow: 0px 30px 30px $primaryColor2Light4;
 		.MuiList-root {
 			padding: 0;

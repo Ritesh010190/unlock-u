@@ -16,7 +16,7 @@ import {
 import { OKRButton } from '../../Common/OKRButton';
 import { SettingsIcon } from '../../../config/svg/MyGoalSvg';
 import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
-import { GoalAttributes } from '../../Goals/GoalAttributes';
+import { GoalAttributes } from '../../Goals/CreateObjective/GoalAttributes';
 import { getMonthDate } from '../../../config/utils';
 import moment from 'moment';
 import { getLocalStorageItem } from '../../../services/StorageService';
@@ -121,7 +121,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 							setGoalsAttribute({});
 							// setGoalDetail({});
 							setdataUpdated({});
-							fetchOkr();
+							// fetchOkr();
 							if (props.tabValue === 0) {
 								props.getAlignmentData();
 							} else if (props.tabValue === 1) {
@@ -345,7 +345,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 		};
 		const response = await props.updateObjetciveDueDate(data);
 		if (response && response.data && response.data.status === 200) {
-			fetchOkr();
+			// fetchOkr();
 			if (props.tabValue === 0) {
 				props.getAlignmentData();
 			} else if (props.tabValue === 1) {

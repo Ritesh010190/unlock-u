@@ -13,7 +13,7 @@ import {
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { OKRButton } from '../../Common/OKRButton';
 import { OkrFieldActions } from '../OkrFieldAction';
-import { Conversation } from '../Conversation';
+import { Conversation } from '../Cfr/Conversations/Conversation';
 import {
 	createUUID,
 	getMonthDate,
