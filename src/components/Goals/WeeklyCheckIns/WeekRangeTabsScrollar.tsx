@@ -52,7 +52,12 @@ export const WeekRangeTabs: React.FC<any> = (props) => {
 					{checkInDates &&
 						checkInDates.length > 0 &&
 						checkInDates.map((item: any, index: number) => (
-							<Tooltip key={index} arrow title={`${item.checkInStatusDetails}`} classes={{ popper: 'tooltip-layout4' }}>
+							<Tooltip
+								key={index}
+								arrow
+								title={`${item.checkInStatusDetails}`}
+								classes={{ popper: 'tooltip-layout-margin' }}
+							>
 								<Tab
 									label={
 										<>

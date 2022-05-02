@@ -1106,6 +1106,15 @@
 			}
 		}
 	}
+	.teams-filter {
+		.teams-filter-btns {
+			button {
+				&.team-btn.filterBtn {
+					padding: 0 1em;
+				}
+			}
+		}
+	}
 }
 .team-list-menu {
 	.MuiPaper-elevation1 {

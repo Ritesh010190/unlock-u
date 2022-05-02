@@ -15,6 +15,7 @@
 @import './components/nav';
 @import './components/editor';
 @import './components/progressBar';
+@import './components/tooltip';
 
 //pages
 @import './pages/onboarding/onboarding.scss';
@@ -103,37 +104,7 @@ body {
 		border: none;
 		border-bottom: 1.4px solid rgba(161, 171, 185, 0.5);
 	}
-	.MuiTooltip-tooltip {
-		max-width: 166px;
-		font-size: $fontSize5;
-		padding: 0.75em;
-	}
-	.tooltip-layout1 {
-		.MuiTooltip-tooltip {
-			max-width: 195px;
-		}
-	}
-	.tooltip-layout2 {
-		.MuiTooltip-tooltip {
-			max-width: 209px;
-		}
-	}
-	.tooltip-layout3 {
-		.MuiTooltip-tooltip {
-			max-width: 187px;
-		}
-	}
-	.tooltip-layout4 {
-		.MuiTooltip-tooltip {
-			margin: 5px 0 !important;
-		}
-	}
-	.tooltip-layout-button {
-		margin-top: -15px;
-		&[x-placement='top'] {
-			margin-bottom: -15px;
-		}
-	}
+
 	.MuiPickersCalendarHeader-dayLabel {
 		color: $otherColor17;
 		font-weight: $fontMedium;
