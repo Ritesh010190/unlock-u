@@ -253,7 +253,7 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 							// setGoalDetail({});
 							// setdataUpdated({});
 							// setShowKr(false);
-							props.fetchOkr();
+							// props.fetchOkr();
 							if (props.tabValue === 0) {
 								props.getAlignmentData();
 							} else if (props.tabValue === 1) {

@@ -612,7 +612,7 @@ export default class RelaxedMap extends SampleBase {
 		this.setMapType();
 		const { alignResult } = this.props;
 		this.setDiagramTimer();
-		if (alignResult.length <= 0) {
+		if (alignResult.okrViewResponses.length <= 0) {
 			return (
 				<Box className='welcome-content'>
 					<Box textAlign='center'>
@@ -621,7 +621,7 @@ export default class RelaxedMap extends SampleBase {
 				</Box>
 			);
 		} else {
-			alignmentData = alignResult; //okrJsonData; //!alignmentData.length ? alignResult : alignmentData;
+			alignmentData = alignResult.okrViewResponses; //okrJsonData; //!alignmentData.length ? alignResult : alignmentData;
 			alignmentData =
 				alignmentData &&
 				alignmentData.length > 0 &&

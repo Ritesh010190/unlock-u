@@ -117,7 +117,7 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [activeOnboardingPanel]);
-
+	
 	return (
 		<Drawer
 			className={drawerClassName || 'okr-right-panel'}
