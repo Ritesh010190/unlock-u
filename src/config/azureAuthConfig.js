@@ -1,3 +1,4 @@
+/* eslint-disable default-case */
 /*
  * Copyright (c) Microsoft Corporation. All rights reserved.
  * Licensed under the MIT License.
@@ -35,7 +36,7 @@ export const msalConfig = {
 						console.error(message);
 						return;
 					case LogLevel.Info:
-						console.info(message);
+						// console.info(message);
 						return;
 					case LogLevel.Verbose:
 						console.debug(message);
