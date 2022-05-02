@@ -769,12 +769,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	};
 
 	const isArchiveIsLockedIsCurrentUser = () => {
-		return (
-			!showArchiveList &&
-			!isLocked &&
-			!currentUser
-		);
-	}
+		return !showArchiveList && !isLocked && !currentUser;
+	};
 
 	return (
 		<Fragment>
@@ -894,9 +890,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																backgroundColor: getRandomBackgroundColor(okr.parentTeamDetail.backGroundColorCode),
 																color: getRandomColor(okr.parentTeamDetail.colorCode),
 															}}
-															icon={
-																parentTeamIcon(okr.parentTeamDetail.colorCode)
-															}
+															icon={parentTeamIcon(okr.parentTeamDetail.colorCode)}
 															label={getUserName({
 																firstName: '',
 																lastName: '',
@@ -1576,9 +1570,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																		currentUser={false}
 																		contributorDetailsType={true}
 																	/>
-																	{item?.contributors.length <= 0 && (
-																		<SkeletonAvatar/>
-																	)}
+																	{item?.contributors.length <= 0 && <SkeletonAvatar />}
 																</Box>
 															</Box>
 														</ListItem>
@@ -1659,18 +1651,16 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							))}
 						{checkPermission(props.getPermissionResult?.employeePermissions, createOkrs) ? (
 							<Box className='key-result-action'>
-								{isArchiveIsLockedIsCurrentUser() &&
-									!isCollaboratorOkr(okr) &&
-									checkCanAddKr(okr, null, true) && (
-										<Fragment>
-											<OKRButton
-												className='btn-add-key'
-												handleClick={(e: any) => addNewKeyResult(e, okr)}
-												icon={<AddIconSvg />}
-												text={'Add Key Result'}
-											/>
-										</Fragment>
-									)}
+								{isArchiveIsLockedIsCurrentUser() && !isCollaboratorOkr(okr) && checkCanAddKr(okr, null, true) && (
+									<Fragment>
+										<OKRButton
+											className='btn-add-key'
+											handleClick={(e: any) => addNewKeyResult(e, okr)}
+											icon={<AddIconSvg />}
+											text={'Add Key Result'}
+										/>
+									</Fragment>
+								)}
 							</Box>
 						) : (
 							<></>
