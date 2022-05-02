@@ -152,7 +152,7 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 		if (apiRes && apiRes.data.status === 200) {
 			setOverAllProgress(apiRes.data.entity.myProgressOverall);
 			setReportsData(apiRes.data.entity);
-			if (teamList.length && apiRes.data.entity.myProgressOverall.myTeamMemberProgress > 0) {
+			if (teamList.length && apiRes.data.entity.myProgressOverall) {
 				setCheckedTeam(teamList);
 			} else {
 				setCheckedTeam([]);
@@ -320,7 +320,6 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 						color3={'#FA989D'}
 						teams={teams}
 						checkedTeam={checkedTeam}
-						isTeamReport={true}
 						labels={[t('meLabel'), t('myTeamsMemberLabel'), t('orgMembersLabel')]}
 					/>
 				</Box>

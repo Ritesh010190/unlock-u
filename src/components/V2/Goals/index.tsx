@@ -149,14 +149,17 @@ export const Goals: React.FC<any> = (props) => {
 				props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
 				fetchOkr(true);
 			}
-		} else if (!getCycle.cycleId) {
+		} else if (!getCycle?.cycleId || !getCycle) {
 			props.getOnboardingCount();
 			props.getOkrMasterData();
 			props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
 			fetchOkr(true);
 		}
 		// fetchDashboardProgress();
-
+		{
+			!currentUser &&
+			props.isCheckinSubmitted();
+		}
 		if (userDetail.employeeId && cycleId && selectedYear) {
 			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			props.getDashboardProgress(data);

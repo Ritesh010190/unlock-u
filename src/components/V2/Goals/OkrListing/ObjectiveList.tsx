@@ -83,6 +83,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 
 	const [newKeyList, setNewKeyList] = useState<any>([]);
 	const [isAddClicked, setIsAddClicked] = useState<boolean>(false);
+	const [isTaskModified, setIsTaskModified] = useState<boolean>(false);
 	const [krModalProps, setKrModalProps] = useState<any>({
 		open: false,
 		type: '',
@@ -90,6 +91,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		module: '',
 		id: 0,
 	});
+	const [showDialog, setShowDialog] = React.useState<boolean>(false);
 	const userDetail: any = getUserDetails();
 	const [krFocus, setKrFocus] = useState(false);
 	const handleKRFocus = () => setKrFocus(true);
@@ -119,15 +121,19 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	};
 
 	const handleCfrDrawerClose = (event: any) => {
-		event.preventDefault();
-		setOpenCFR(false);
-		if (modalCfrData.type === 1 && modalCfrData?.okr?.isUnreadConversation === true) {
-			modalCfrData.okr.isUnreadConversation = false;
-		} else if (modalCfrData.type === 2 && modalCfrData?.kr?.isUnreadConversation === true) {
-			modalCfrData.kr.isUnreadConversation = false;
+		if (isTaskModified) {
+			setShowDialog(true);
+		} else {
+			event.preventDefault();
+			setOpenCFR(false);
+			if (modalCfrData.type === 1 && modalCfrData?.okr?.isUnreadConversation === true) {
+				modalCfrData.okr.isUnreadConversation = false;
+			} else if (modalCfrData.type === 2 && modalCfrData?.kr?.isUnreadConversation === true) {
+				modalCfrData.kr.isUnreadConversation = false;
+			}
+			props.resetConversation();
+			props.resetNotes();
 		}
-		props.resetConversation();
-		props.resetNotes();
 	};
 
 	useEffect(() => {
@@ -139,10 +145,26 @@ export const ObjectiveList: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		let isConversationRedirection = getLocalStorageItem('isConversationRedirection');
-		if (props.listOkrSuccess === 'success' && listOkrResult.myGoalOkrResponses.length && !isConversationRedirection) {
-			if (getLocalStorageItem('conversationHighlight')) {
-				setLocalStorageItem('isConversationRedirection', 'true');
-				getConversationById();
+		if (currentUser) {
+			if (props.listOkrSuccess === 'success' &&
+				listOkrResult.myGoalOkrResponses.length &&
+				!isConversationRedirection &&
+				listOkrResult.myGoalOkrResponses[0].employeeId !== userDetail?.employeeId
+			) {
+				if (getLocalStorageItem('conversationHighlight')) {
+					setLocalStorageItem('isConversationRedirection', 'true');
+					getConversationById();
+				}
+			}
+		} else {
+			if (props.listOkrSuccess === 'success' &&
+				listOkrResult.myGoalOkrResponses.length &&
+				!isConversationRedirection
+			) {
+				if (getLocalStorageItem('conversationHighlight')) {
+					setLocalStorageItem('isConversationRedirection', 'true');
+					getConversationById();
+				}
 			}
 		}
 	}, [props.listOkrSuccess]);
@@ -203,6 +225,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 						} else {
 							showApiMsgs(t('noteNotFound'), 'error');
 							removeLocalStorageItem('notesHighlight');
+							removeLocalStorageItem('isNoteRedirection');
 						}
 					}
 				} else {
@@ -273,6 +296,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 						} else {
 							showApiMsgs(t('noteNotFound'), 'error');
 							removeLocalStorageItem('conversationHighlight');
+							removeLocalStorageItem('isConversationRedirection');
 						}
 					} else {
 						removeLocalStorageItem('isConversationRedirection');
@@ -381,6 +405,17 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		});
 	};
 
+const hasEmptyKr = () => {
+	let isError: boolean = false;
+	if (okr.myGoalsDetails && okr.myGoalsDetails.length > 0) {
+		isError = false;
+	} else if (newKeyList.find((ele: any) => ele.keyDescription === '' || ele.keyDescription?.trim() === '')) {
+		isError = true;
+	} else if (okr.myGoalsDetails && okr.myGoalsDetails.length === 0 && newKeyList.length === 0){
+		isError = true;
+	}
+	return isError
+	};
 	const checkNewKrChanges = (event: any, okr: any, saveType: number) => {
 		if (saveType !== 3) {
 			setFinalSubmitted(true);
@@ -603,15 +638,24 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	 * @returns
 	 */
 
-	const hasPendingKr = (objective: any, kr: any) => {
+	const hasPendingKr = (objective: any, kr: any, addbtn = false) => {
 		let isPending = false;
+		let hasApprovedKr = false;
 		if (objective.myGoalsDetails && objective.myGoalsDetails.length > 0) {
 			objective.myGoalsDetails.forEach((objectiveKr: any) => {
 				if (objectiveKr.contributors && objectiveKr.contributors.length > 0) {
 					objectiveKr.contributors.forEach((contributor: any) => {
 						if (
+							addbtn === true &&
 							contributor.employeeId === userDetail.employeeId &&
-							contributor.krStatusId === Enums.KR_STATUS_PENDING &&
+							contributor.krStatusId === Enums.KR_STATUS_ACCEPTED
+						) {
+							isPending = false;
+							hasApprovedKr = true;
+						} else if (
+							contributor.employeeId === userDetail.employeeId &&
+							contributor.krStatusId === Enums.KR_STATUS_PENDING && 
+							hasApprovedKr === false &&
 							(kr === null || (kr !== null && kr.goalKeyId === objectiveKr.goalKeyId))
 						) {
 							isPending = true;
@@ -630,15 +674,15 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				(addbtn === false && !props.teamsOkr && isKrContributor(objective, kr)) ||
 				(addbtn === true && objective.owner === userDetail.employeeId)
 			) {
-				return hasPendingKr(objective, kr);
+				return hasPendingKr(objective, kr, addbtn);
 			}
 		} else if (
 			objective.goalTypeId === 2 &&
 			(objective.owner === userDetail.employeeId || objective.createdBy === userDetail.employeeId)
 		) {
-			return hasPendingKr(objective, kr);
+			return hasPendingKr(objective, kr, addbtn);
 		} else if (objective.goalTypeId === 2) {
-			return hasPendingKr(objective, kr);
+			return hasPendingKr(objective, kr, addbtn);
 		}
 		return false;
 	};
@@ -818,17 +862,39 @@ export const ObjectiveList: React.FC<any> = (props) => {
 						<List component='ul'>
 							<ListItem className='okr-col1 okr-drag-wrap'>
 								<Box className='okr-col1-left'>
-									{okrMasterData &&
-										okrMasterData?.okrNature &&
-										okrMasterData?.okrNature.length &&
-										okrMasterData?.okrNature.map((item: any, index: number) => (
-											<Box className='okr-nature-type-tag' key={index}>
-												{okr?.goalNatureId === item.okrNatureId && (
-													<Typography className='operational'>{item.name}</Typography>
-												)}
-											</Box>
-										))}
-
+									<Box className='okr-status-info'>
+										{!isLocked && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
+											<Tooltip
+												title={`This item will be available till ${getMonthDate(
+													listOkrResult.goalSubmitDate
+												)}. Submit it, if you want to keep it.`}
+												arrow
+											>
+												<Chip className='draft-chip' label={t('draft')} />
+											</Tooltip>
+										) : !isLocked && okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE && okr?.isLastStatusDraft ? (
+											<Tooltip
+												title={`This item will be available till ${getMonthDate(
+													listOkrResult.goalSubmitDate
+												)}. Submit it, if you want to keep it.`}
+												arrow
+											>
+												<Chip className='draft-chip' label={t('draft')} />
+											</Tooltip>
+										) : (
+											<></>
+										)}
+										{okrMasterData &&
+											okrMasterData?.okrNature &&
+											okrMasterData?.okrNature.length &&
+											okrMasterData?.okrNature.map((item: any, index: number) => (
+												<Box className='okr-nature-type-tag' key={index}>
+													{okr?.goalNatureId === item.okrNatureId && (
+														<Typography className='operational'>{item.name}</Typography>
+													)}
+												</Box>
+											))}
+									</Box>
 									<Box className='okr-objective' onClick={(e) => handleUserClickOnCard(e, okr)}>
 										<Box
 											onClick={(e) => {
@@ -929,13 +995,13 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												)}
 											</Box>
 										)}
-										{!isLocked && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
+										{/* {!isLocked && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
 											getActionRequiredOkr()
 										) : !isLocked && okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE && okr?.isLastStatusDraft ? (
 											getActionRequiredOkr()
 										) : (
 											<></>
-										)}
+										)} */}
 										{!showArchiveList &&
 										!isLocked &&
 										!currentUser &&
@@ -1756,44 +1822,46 @@ export const ObjectiveList: React.FC<any> = (props) => {
 					</Collapse>
 					{okr.expand && (
 						<Box className='drafted-okr-actions' onClick={handleUserClickOnCard}>
-							<Box>
-								{!showArchiveList && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT && !isLocked ? (
-									<Fragment>
-										<OKRButton
-											className='button-blue-text draft-btn'
-											icon={<SaveAsDraft />}
-											text={t('saveAsDraft')}
-											handleClick={(e: any) => checkNewKrChanges(e, okr, 3)}
-										/>
-										<OKRButton
+							{/* <Box> */}
+							{!showArchiveList && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT && !isLocked ? (
+								<Fragment>
+									<OKRButton
+										className='button-blue-text draft-btn'
+										//icon={<SaveAsDraft />}
+										text={t('saveAsDraft')}
+										handleClick={(e: any) => checkNewKrChanges(e, okr, 3)}
+									/>
+									{/* <OKRButton
 											handleClick={(e: any) => handleDeleteOkr(e, okr, '', 5)}
 											className='button-gray-text draft-delete-btn'
 											icon={<DeleteIcon />}
 											text={t('deleteDraft')}
-										/>
-									</Fragment>
-								) : showArchiveList &&
-								  okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE &&
-								  okr?.isLastStatusDraft &&
-								  !isLocked ? (
-									<Fragment>
-										<OKRButton
-											className='button-blue-text draft-btn'
-											icon={<SaveAsDraft />}
-											text={t('saveAsDraft')}
-											handleClick={(e: any) => checkNewKrChanges(e, okr, 3)}
-										/>
-										<OKRButton
+										/> */}
+									<Typography>{t('orLabel')}</Typography>
+								</Fragment>
+							) : showArchiveList &&
+							  okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE &&
+							  okr?.isLastStatusDraft &&
+							  !isLocked ? (
+								<Fragment>
+									<OKRButton
+										className='button-blue-text draft-btn'
+										icon={<SaveAsDraft />}
+										text={t('saveAsDraft')}
+										handleClick={(e: any) => checkNewKrChanges(e, okr, 3)}
+									/>
+									{/* <OKRButton
 											handleClick={(e: any) => handleDeleteOkr(e, okr, '', 5)}
 											className='button-gray-text draft-delete-btn'
 											icon={<DeleteIcon />}
 											text={'Delete Draft'}
-										/>
-									</Fragment>
-								) : (
-									<></>
-								)}
-							</Box>
+										/> */}
+									<Typography>{t('orLabel')}</Typography>
+								</Fragment>
+							) : (
+								<></>
+							)}
+							{/* </Box> */}
 							{!isLocked &&
 								((okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE && okr?.myGoalsDetails.length) ||
 									(okr?.goalStatusId !== Enums.GOAL_STATUS_ARCHIVE &&
@@ -1801,14 +1869,17 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											isAddClicked ||
 											(okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE && okr?.isLastStatusDraft)))) && (
 									<Box onClick={handleUserClickOnCard}>
-										<OKRButton
+										{/* <OKRButton
 											className='button-blue-text'
 											text={'Cancel'}
 											handleClick={(e: any) => saveChanges(e, okr, 1)}
-										/>
+										/> */}
 										<OKRButton
 											className='button-blue-filled'
-											text={t('saveAndExitBtn')}
+											text={t('createObjective')}
+											disabled={
+												hasEmptyKr()
+											}
 											handleClick={(e: any) => checkNewKrChanges(e, okr, 2)}
 										/>
 									</Box>
@@ -1874,6 +1945,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							kr={modalCfrData.kr}
 							okr={modalCfrData.okr}
 							type={modalCfrData.type}
+							setIsTaskModified={setIsTaskModified}
+							setShowDialog={setShowDialog}
+							showDialog={showDialog}
 						/>
 					}
 					moreButton={false}

@@ -79,14 +79,14 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 	const [showNotes, setShowNotes] = useState<boolean>(false);
 	const [coversationLoader, showCoversationLoader] = useState<boolean>(false);
 
-	useEffect(() => {
-		// if (showEditLoader.id === 0 && type === 'krAlignmentMap') {
-		setTimeout(() => {
-			// handleClose('');
-			// setShowNotes(true);
-		}, 1000);
-		// }
-	}, [showEditLoader]);
+	// useEffect(() => {
+	// 	// if (showEditLoader.id === 0 && type === 'krAlignmentMap') {
+	// 	setTimeout(() => {
+	// 		// handleClose('');
+	// 		// setShowNotes(true);
+	// 	}, 1000);
+	// 	// }
+	// }, [showEditLoader]);
 
 	useEffect(() => {
 		if (showEditLoader.id > 0) {
@@ -149,9 +149,8 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 			setAnchorEl(null);
 			setOpenProgressDetail(false);
 			setNotesContent('');
-			// setShowNotes(false);
 		}
-		setShowNotes(false);
+		// setShowNotes(false);
 	};
 
 	const getCurrencyName = (metricId: any, currencyId: any) => {
