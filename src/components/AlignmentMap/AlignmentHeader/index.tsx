@@ -764,7 +764,6 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 			}
 		}
 	};
-
 	return (
 		<Fragment>
 			<Box
@@ -825,7 +824,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 						</Fragment>
 					</Box>
 					<Box className={`content-header-right ${showAddGoal ? 'create-form-display' : ''}`}>
-						{props.listOkrResult && props.listOkrResult.isLocked && !currentUser && (
+						{props.alignResult && props.alignResult.isLocked && !currentUser && (
 							<Button
 								disabled={currentUser ? true : false}
 								className='download-btn lockPurple'
