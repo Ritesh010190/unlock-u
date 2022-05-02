@@ -70,10 +70,6 @@ export const GoalAttributes: React.FC<any> = (props) => {
 	};
 
 	const handleCloseGoalAttributeModal = (_event: any, type: Number) => {
-		// if (type === 1) {
-		// 	updateDueDate(goalAttributeModalProps.date);
-		// }
-
 		if (type === 1) {
 			if (goalAttributeModalProps.type === 'owner') {
 				changeOwnerApi();

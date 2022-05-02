@@ -43,7 +43,6 @@ export const OkrCard: React.FC<any> = (props) => {
 	const {
 		getMyTeamDetails,
 		userDetail,
-		currentCycleId,
 		year,
 		showApiMsgs,
 		t,
@@ -423,6 +422,7 @@ export const OkrCard: React.FC<any> = (props) => {
 		}
 		return colorClass;
 	};
+	
 	const redirectToPeoplePage = (event: any, team: any) => {
 		event.preventDefault();
 		event.stopPropagation();

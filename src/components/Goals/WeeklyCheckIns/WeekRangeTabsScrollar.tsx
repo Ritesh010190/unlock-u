@@ -4,6 +4,7 @@ import Tabs from '@material-ui/core/Tabs';
 import Tab from '@material-ui/core/Tab';
 import Box from '@material-ui/core/Box';
 import { Tooltip } from '@material-ui/core';
+import { Enums } from '../../../config/enums';
 
 export const WeekRangeTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;
@@ -58,13 +59,13 @@ export const WeekRangeTabs: React.FC<any> = (props) => {
 										<>
 											<span
 												className={`week-status ${
-													item.checkInStatus === 1
+													item.checkInStatus === Enums.CHECKED_IN_MISSED
 														? 'checked-in-missed'
-														: item.checkInStatus === 3
+														: item.checkInStatus === Enums.NOT_YET_CHECKED_IN
 														? 'not-yet-checked'
-														: item.checkInStatus === 2
+														: item.checkInStatus === Enums.STATUS_CHECKED_ID
 														? 'checked-in'
-														: item.checkInStatus === 4
+														: item.checkInStatus === Enums.CHECKED_IN_NO_DATA
 														? 'checked-no-data'
 														: ''
 												}`}
