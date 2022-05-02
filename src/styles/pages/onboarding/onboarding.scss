@@ -595,11 +595,7 @@
 	&.okr-tooltip {
 		z-index: 9990;
 		padding: 0.4375em 0.625em;
-<<<<<<< HEAD
-		background-color: $primaryColor2;
-=======
 		background-color: $primaryColor2Light5;
->>>>>>> c86710d40790fd1bd68506e59b978d230547939b
 		@include box-shadow(0px 5px 10px rgba(41, 41, 41, 0.15));
 		@include border-radius(6px);
 		min-width: 205px;
