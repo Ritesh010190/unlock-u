@@ -4,7 +4,7 @@ import { OKRButton } from '../OKRButton';
 import { useTranslation } from 'react-i18next';
 import { getUserDetails } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
-import { TeamsOkr } from '../../Goals/TeamsOkr';
+import { TeamsOkr } from '../../Goals/TeamsOkr/TeamsOkr';
 
 export const TeamSelection: React.FC<any> = (props) => {
 	const {

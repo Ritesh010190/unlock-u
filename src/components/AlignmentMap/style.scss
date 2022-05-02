@@ -1450,67 +1450,6 @@
 		}
 	}
 }
-/*.alignment-teams-card {
-	.MuiIconButton-root {
-		&.connect-icon {
-			&.connect-icon-first.connect-icon-arrow {
-				right: auto;
-				left: -1.375em;
-				svg {
-					transform: rotate(180deg);
-				}
-			}
-			svg {
-				width: 11px;
-			}
-		}
-	}
-	.okr-tabpanel-card-top {
-		padding-bottom: 1.125em;
-		.okr-tabpanel-card-actions {
-			.kebab-icon {
-				margin-top: -0.375em;
-				margin-right: -0.8125em;
-			}
-		}
-	}
-
-	.okr-tabpanel-card-bottom {
-		padding-top: 0.4375em;
-		padding-bottom: 0.5em;
-		.tabpanel-okr-counts {
-			padding-top: 0.5em;
-			.user-count-txt {
-				svg {
-					margin-right: 0.4375em;
-					width: 1em;
-				}
-			}
-		}
-	}
-	&.alignment-teams-compact-card {
-		min-height: 118px;
-		.okr-tabpanel-card-top {
-			padding-bottom: 0;
-			.okr-tabpanel-card-actions {
-				@include flex;
-				align-items: flex-start;
-				.progressChart {
-					padding-top: 0.25em;
-					margin-right: -0.25em;
-				}
-			}
-		}
-		.okr-tabpanel-card-bottom {
-			padding-top: 0;
-
-			.user-progress-text {
-				margin-top: -1.5625em;
-				height: auto;
-			}
-		}
-	}
-}*/
 .alignment-create-card {
 	padding-left: 4%;
 	padding-right: 4%;

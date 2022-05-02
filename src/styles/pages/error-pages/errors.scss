@@ -1,10 +1,10 @@
-@import '../styles/sass-utils/variables';
+@import '../../sass-utils/variables';
 .not-found-area {
-	background: url('../images/not-found-img.svg') center center no-repeat;
+	background: url('../../../images/not-found-img.svg') center center no-repeat;
 	height: 100vh;
 }
 .internal-server-error-area {
-	background: url('../images/internal-server-error.svg') center center no-repeat;
+	background: url('../../../images/internal-server-error.svg') center center no-repeat;
 	height: 100vh;
 }
 .inner-area-wrapper {
@@ -41,7 +41,7 @@
 }
 
 .coming-soon-area {
-	background: url('../images/coming-soon.svg') center center no-repeat;
+	background: url('../../../images/coming-soon.svg') center center no-repeat;
 
 	height: 100vh;
 
@@ -62,7 +62,7 @@
 			}
 
 			h1 {
-				font-size: $fontSize1big;
+				font-size: $fontSize1;
 
 				color: $primaryColor1;
 

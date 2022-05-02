@@ -219,3 +219,192 @@
 		opacity: 0;
 	}
 }
+
+///
+@-webkit-keyframes fade-in {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+@-moz-keyframes fade-in {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+@keyframes fade-in {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+@keyframes slide-up {
+	from {
+		opacity: 0;
+		@include transform(translateY(-5%));
+	}
+	to {
+		opacity: 1;
+		@include transform(translateY(0));
+	}
+}
+
+@-webkit-keyframes slide-up {
+	0% {
+		opacity: 0;
+		@include transform(translateY(-5%));
+	}
+	100% {
+		opacity: 1;
+		@include transform(translateY(0));
+	}
+}
+@-moz-keyframes slide-up {
+	0% {
+		opacity: 0;
+		@include transform(translateY(-5%));
+	}
+	100% {
+		opacity: 1;
+		@include transform(translateY(0));
+	}
+}
+@keyframes slide-down {
+	from {
+		opacity: 0;
+		@include transform(translateY(25%));
+	}
+	to {
+		opacity: 1;
+		@include transform(translateY(0));
+	}
+}
+
+@-webkit-keyframes slide-down {
+	0% {
+		opacity: 0;
+		@include transform(translateY(25%));
+	}
+	100% {
+		opacity: 1;
+		@include transform(translateY(0));
+	}
+}
+@-moz-keyframes slide-down {
+	0% {
+		opacity: 0;
+		@include transform(translateY(25%));
+	}
+	100% {
+		opacity: 1;
+		@include transform(translateY(0));
+	}
+}
+@keyframes slide-up-big {
+	from {
+		opacity: 0;
+		@include transform(translateY(-100px));
+	}
+	to {
+		opacity: 1;
+		@include transform(translateY(0));
+	}
+}
+
+@-webkit-keyframes slide-up-big {
+	0% {
+		opacity: 0;
+		@include transform(translateY(-100px));
+	}
+	100% {
+		opacity: 1;
+		@include transform(translateY(0));
+	}
+}
+@-moz-keyframes slide-up-big {
+	0% {
+		opacity: 0;
+		@include transform(translateY(-100px));
+	}
+	100% {
+		opacity: 1;
+		@include transform(translateY(0));
+	}
+}
+@-webkit-keyframes fade-in-row {
+	0% {
+		opacity: 0;
+	}
+	20% {
+		opacity: 1;
+	} /* 20% of 5 seconds = 1 second */
+	80% {
+		opacity: 1;
+	}
+	100% {
+		opacity: 1;
+	}
+}
+@-moz-keyframes fade-in-row {
+	0% {
+		opacity: 0;
+	}
+	20% {
+		opacity: 1;
+	} /* 20% of 5 seconds = 1 second */
+	80% {
+		opacity: 1;
+	}
+	100% {
+		opacity: 1;
+	}
+}
+@keyframes fade-in-row {
+	0% {
+		opacity: 0;
+	}
+	20% {
+		opacity: 1;
+	} /* 20% of 5 seconds = 1 second */
+	80% {
+		opacity: 1;
+	}
+	100% {
+		opacity: 1;
+	}
+}
+@keyframes rotation {
+	0% {
+		transform: rotateZ(0deg);
+	}
+	100% {
+		transform: rotateZ(360deg);
+	}
+}
+@-webkit-keyframes rotation {
+	0% {
+		opacity: 0;
+		@include transform(translateY(-100px));
+	}
+	100% {
+		opacity: 1;
+		@include transform(translateY(0));
+	}
+}
+@-moz-keyframes rotation {
+	0% {
+		opacity: 0;
+		@include transform(translateY(-100px));
+	}
+	100% {
+		opacity: 1;
+		@include transform(translateY(0));
+	}
+}

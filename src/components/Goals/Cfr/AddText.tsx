@@ -112,7 +112,7 @@ export const AddText: React.FC<any> = (props) => {
 							)}
 						</>
 					)}
-					<Box className='cfr-editior-pane'>
+					<Box className='editior-pane'>
 						<Box className='cfr-control-section' id='rteImage'>
 							<SfEditor
 								{...props}

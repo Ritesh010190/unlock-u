@@ -16,7 +16,7 @@ import {
 import { OKRButton } from '../../Common/OKRButton';
 import { SettingsIcon } from '../../../config/svg/MyGoalSvg';
 import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
-import { GoalAttributes } from '../../Goals/GoalAttributes';
+import { GoalAttributes } from '../../Goals/CreateObjective/GoalAttributes';
 import { getMonthDate } from '../../../config/utils';
 import moment from 'moment';
 import { getLocalStorageItem } from '../../../services/StorageService';

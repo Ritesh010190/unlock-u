@@ -4,11 +4,11 @@ import { NoListFound } from './NoListFound';
 import { AnimatedIcon } from '../Common/AnimatedIcon';
 import WelcomeImage from '../../images/my-goal-bg.svg';
 import { OkrListingHead } from './OkrListing/OkrListHead';
-import { TeamsOkrList } from './TeamsOkrList';
+import { TeamsOkrList } from '../Goals/TeamsOkr/TeamsOkrList';
 import '../Dashboard/style.scss';
 import { ContributorsListPopover } from '../Common/ContributorsListPopover';
 import _ from 'lodash';
-import { TeamsDashboard } from './TeamDashboard';
+import { TeamsDashboard } from './TeamsOkr/TeamDashboard';
 import { CreateObjective } from '../OkrAction/CreateAlignOkr/CreateObjective';
 
 export const OkrCardDetails: React.FC<any> = (props) => {

@@ -846,7 +846,7 @@ export const Goals: React.FC<any> = (props) => {
 				</Dialog>
 			)}
 
-			<PageHeader
+			{/* <PageHeader
 				{...props}
 				showAddGoalForm={showAddGoalFormAndUpdateList}
 				showAddGoal={showAddGoal}
@@ -855,7 +855,7 @@ export const Goals: React.FC<any> = (props) => {
 				year={year}
 				currentCycleId={currentCycleId}
 				showArchiveList={showArchiveList}
-			/>
+			/> */}
 			<Box className={`wrapper-container ${showAddGoal ? 'create-form-display' : ''}`} id='wrap-container'>
 				<Box className='my-goals-area' id='myObjective'>
 					<OkrListing

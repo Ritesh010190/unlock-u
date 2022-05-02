@@ -1,19 +1,19 @@
 import React from 'react';
 import { Avatar, Box, Link, Slider, Typography } from '@material-ui/core';
-import '../../styles/dashboard.scss';
-import './style.scss';
+import '../../../styles/dashboard.scss';
+import '../style.scss';
 import {
 	getUserName,
 	getRandomBackgroundColor,
 	getRandomColor,
 	getUserDetails,
 	getCurrentUserDetails,
-} from '../../config/utils';
+} from '../../../config/utils';
 import { TeamsPopperMenu } from './TeamsPopperMenu';
-import { ProfileIcon } from '../../config/svg/CommonSvg';
-import { setLocalStorageItem } from '../../services/StorageService';
-import { USER_VIEW, HOME } from '../../config/app-url';
-import { ProgressUpArrow } from '../../config/svg/ArrowSvg';
+import { ProfileIcon } from '../../../config/svg/CommonSvg';
+import { setLocalStorageItem } from '../../../services/StorageService';
+import { USER_VIEW, HOME } from '../../../config/app-url';
+import { ProgressUpArrow } from '../../../config/svg/ArrowSvg';
 
 export const TeamsDashboard: React.FC<any> = (props) => {
 	const {

@@ -2,18 +2,18 @@ import React, { Fragment, useState, useEffect } from 'react';
 import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
 import { useSnackbar } from 'notistack';
 import clone from 'clone';
-import { Enums } from '../../config/enums';
-import { DurationCycleDetailProps } from './dataTypes';
-import { ObjectiveList } from './OkrListing/ObjectiveList';
-import { StandaloneKrList } from './OkrListing/StandaloneKrList';
-import { getFullName, getUserDetails } from '../../config/utils';
-import { getLocalStorageItem, setLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
-import { NoListFound } from './NoListFound';
+import { Enums } from '../../../config/enums';
+import { DurationCycleDetailProps } from '../dataTypes';
+import { ObjectiveList } from '../OkrListing/ObjectiveList';
+import { StandaloneKrList } from '../OkrListing/StandaloneKrList';
+import { getFullName, getUserDetails } from '../../../config/utils';
+import { getLocalStorageItem, setLocalStorageItem, removeLocalStorageItem } from '../../../services/StorageService';
+import { NoListFound } from '../NoListFound';
 import { Box } from '@material-ui/core';
-import AlertDialog from '../Common/Dialog';
-import { SearchUserPopover } from './SearchUserPopover';
-import { DollarIcon, EuroIcon, PoundIcon, RupeeIcon, YenIcon } from '../../config/svg/MyGoalSvg';
-import { BecomeContributor } from '../Common/assignment/BecomeContributor';
+import AlertDialog from '../../Common/Dialog';
+import { SearchUserPopover } from '../SearchUserPopover';
+import { DollarIcon, EuroIcon, PoundIcon, RupeeIcon, YenIcon } from '../../../config/svg/MyGoalSvg';
+import { BecomeContributor } from '../../Common/assignment/BecomeContributor';
 
 export const TeamsOkrList: React.FC<any> = (props) => {
 	const {

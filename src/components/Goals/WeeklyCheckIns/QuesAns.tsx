@@ -41,7 +41,7 @@ export const QuesAns: React.FC<any> = (props) => {
 							handleClick={(e) => editCheckIn()}
 							icon={<EditIcon />}
 							text={t('editResponses')}
-							className={'btn2'}
+							className={'btn-link'}
 							disabled={isEdit}
 						></OKRButton>
 					)}

@@ -1,13 +1,13 @@
 import React, { Fragment, useState } from 'react';
 import moment from 'moment';
-import './style.scss';
-import { OKRDrawer } from '../Common/OKRDrawer';
+import '../style.scss';
+import { OKRDrawer } from '../../Common/OKRDrawer';
 import { GoalAttributeDetail } from './GoalAttributeDetail';
-import AlertDialog from '../Common/Dialog';
-import { formatDate, getUserDetails } from '../../config/utils';
-import { Enums } from '../../config/enums';
-import { checkPermission } from '../../config/rolePermission';
-import { allowCreateOkrsOnBehalfOfAnotherPerson } from '../Admin/AdminConstant';
+import AlertDialog from '../../Common/Dialog';
+import { formatDate, getUserDetails } from '../../../config/utils';
+import { Enums } from '../../../config/enums';
+import { checkPermission } from '../../../config/rolePermission';
+import { allowCreateOkrsOnBehalfOfAnotherPerson } from '../../Admin/AdminConstant';
 interface GoalAttributeModalProps {
 	open: boolean;
 	type: String;

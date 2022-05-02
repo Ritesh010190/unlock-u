@@ -1077,27 +1077,7 @@
 	padding: 1.375em 0 0.5em;
 	@include flex;
 	justify-content: space-between;
-	.teams-filter {
-		.teams-filter-btns {
-			button {
-				&.team-btn {
-					&.filterBtn {
-						padding: 0 1em;
-					}
-					&:last-child {
-						border: 0;
-					}
-				}
-			}
-		}
-		.teams-filter-dropdown {
-			button {
-				width: 30px;
-				height: 30px;
-				@include border-radius(30px);
-			}
-		}
-	}
+
 	.nudge-message-box {
 		.nudge-bar {
 			padding: 0.325em;
