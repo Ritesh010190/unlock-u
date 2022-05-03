@@ -32,7 +32,7 @@
 				}
 				&.clear-all {
 					padding: 0 11px;
-					@include box-shadow(0px 5px 10px rgba(41, 41, 41, 0.15));
+					@include tooltip-shadow;
 					a {
 						font-size: $fontSize5;
 					}
@@ -45,7 +45,7 @@
 					justify-content: center;
 					a {
 						font-size: $fontSize4;
-						color: $secondaryColor4;
+						color: $primaryColor2;
 						text-decoration: none;
 						font-weight: 500;
 					}
@@ -126,7 +126,7 @@
 						padding-bottom: 3px;
 					}
 					.designaton {
-						color: $secondaryColor4;
+						color: $primaryColor2;
 						font-size: 10px;
 					}
 				}
@@ -210,7 +210,7 @@
 					margin-right: 4px;
 					.MuiSwitch-track {
 						opacity: 1;
-						background: $secondaryColor4;
+						background: $primaryColor2;
 					}
 					.MuiSwitch-switchBase {
 						padding: 2px;

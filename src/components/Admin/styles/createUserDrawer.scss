@@ -14,7 +14,7 @@
 		}
 		&.user-role__control--is-focused {
 			border: 1.4px solid $primaryColor1;
-			box-shadow: 0px 0px 5px $primaryColor1Light2;
+			@include box-shadow(0px 0px 5px $primaryColor1Light3);
 		}
 		&.user-role__control--menu-is-open {
 			z-index: 9;
@@ -61,8 +61,8 @@
 	}
 
 	.user-role__menu {
-		@include box-shadow(0px 0px 5px $primaryColor1Light2);
-		//box-shadow: -2px 2px 5px -2px $primaryColor1Light2, 2px 2px 5px -2px $primaryColor1Light2;
+		@include box-shadow(0px 0px 5px $primaryColor1Light3);
+
 		@include border-radius(6px);
 		border: 1.4px solid $primaryColor1;
 		border-top: 0px;
@@ -156,7 +156,7 @@
 		}
 		&.react-select__control--is-focused {
 			border: 1.4px solid $primaryColor1;
-			box-shadow: 0px 0px 5px $primaryColor1Light2;
+			@include box-shadow(0px 0px 5px $primaryColor1Light3);
 			.react-select__dropdown-indicator {
 				//@include transform(rotate(180deg));
 			}
@@ -369,10 +369,9 @@
 		}
 	}
 	.react-select__menu {
-		//@include box-shadow(0px 3px 5px -1px $primaryColor1Light2);
-		-moz-box-shadow: -2px 3px 5px -2px $primaryColor1Light2, 2px 3px 5px -2px $primaryColor1Light2;
-		-webkit-box-shadow: -2px 3px 5px -2px $primaryColor1Light2, 2px 3px 5px -2px $primaryColor1Light2;
-		box-shadow: -2px 3px 5px -2px $primaryColor1Light2, 2px 3px 5px -2px $primaryColor1Light2;
+		-moz-box-shadow: -2px 3px 5px -2px $primaryColor1Light3, 2px 3px 5px -2px $primaryColor1Light3;
+		-webkit-box-shadow: -2px 3px 5px -2px $primaryColor1Light3, 2px 3px 5px -2px $primaryColor1Light3;
+		box-shadow: -2px 3px 5px -2px $primaryColor1Light3, 2px 3px 5px -2px $primaryColor1Light3;
 		@include border-radius(0 0 6px 6px);
 		border: 1.4px solid $primaryColor1;
 		border-top: 0px;

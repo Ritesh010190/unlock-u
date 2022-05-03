@@ -54,12 +54,11 @@ body.admin-body-class {
 		.MuiChip-label {
 			font-size: $fontSize6;
 			font-weight: $fontBold;
-			line-height: $lineHeight7;
+			line-height: $lineHeight3;
 			font-family: $FontFamilyPrimary;
 			padding: 0px;
 			display: block;
 			text-align: center;
-			margin-top: -0.01em;
 			text-transform: uppercase;
 		}
 		&.chip-star {
@@ -116,7 +115,7 @@ body.admin-body-class {
 			}
 			.MuiChip-label {
 				font-size: $fontSize5;
-				line-height: $lineHeight6;
+				line-height: $lineHeight5;
 				color: $otherColor25;
 				margin: 0;
 			}
@@ -342,7 +341,7 @@ body.admin-body-class {
 	.default-dialog {
 		z-index: 9991 !important;
 		.MuiDialog-paper {
-			@include box-shadow(0px 0px 50px $primaryColor2Light2);
+			@include panel-shadow;
 			@include border-radius(6px);
 			padding: 1.5em 1.25em 1.25em;
 			min-width: 432px;

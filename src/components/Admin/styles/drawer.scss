@@ -1,6 +1,6 @@
 .main-drawer-panel {
 	z-index: 9990 !important;
-	@include box-shadow(0px 0px 50px $primaryColor2Light2);
+	@include panel-shadow;
 	.MuiDrawer-paper {
 		overflow: inherit;
 		width: 860px;

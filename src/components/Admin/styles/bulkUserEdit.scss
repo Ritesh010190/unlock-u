@@ -1,8 +1,8 @@
 @import '../../../styles/sass-utils/variables';
 .bulk-user-edit-bar {
 	width: 400px;
-	background: $primaryColor2Light8;
-	@include box-shadow(6px 6px 16px $primaryColor2Light9);
+	background: $primaryColor2Light7;
+	@include box-shadow(6px 6px 16px $primaryColor2Light5);
 	@include border-radius(6px);
 	padding: 1.0625em 0.625em;
 	@include flex;
@@ -17,14 +17,13 @@
 	.bulk-user-selected {
 		padding-right: 1.25em;
 		padding-left: 0.9375em;
-		border-right: 1.4px solid $whiteColorLight1;
+		border-right: 1.4px solid $whiteColorLight2;
 		min-height: 2.3125em;
 		@include flex;
 		@include align-items(center);
 
 		p {
-			color: $whiteColorLight3 !important;
-			line-height: $lineHeight8 !important;
+			color: $whiteColorLight1 !important;
 			font-weight: $fontBold;
 			@include flex;
 			@include align-items(center);
@@ -259,7 +258,8 @@
 						@include border-radius(6px);
 						margin: 0;
 						z-index: 9;
-						box-shadow: 0px 0px 5px $primaryColor1Light2;
+						@include box-shadow(0px 0px 5px $primaryColor1Light3);
+
 						.react-select__menu-list {
 							border-bottom: 1.4px solid $otherColor14;
 							border-top: 0px;

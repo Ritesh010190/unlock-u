@@ -341,7 +341,7 @@ body {
 		}
 	}
 	.MuiBackdrop-root {
-		background: rgba(98, 98, 98, 0.5);
+		background: $primaryColor2Light5;
 	}
 	#menu-list-grow {
 		@include custom-scrollbar;
@@ -529,7 +529,7 @@ body {
 			}
 		}
 	}
-	.page-subheader-right{
+	.page-subheader-right {
 		@include flex;
 	}
 }

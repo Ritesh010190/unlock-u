@@ -42,7 +42,6 @@
 						}
 					}
 					&:hover {
-						//@include box-shadow(0px 10px 30px rgba(41, 41, 41, 0.2));
 						.role-head-right {
 							opacity: 1;
 						}
@@ -116,7 +115,6 @@
 						align-items: flex-start;
 						.MuiTypography-subtitle2 {
 							text-transform: initial;
-							line-height: $lineHeight6;
 						}
 					}
 				}
@@ -456,7 +454,7 @@
 		}
 		&.Mui-focused {
 			border: 1.4px solid $primaryColor1;
-			@include box-shadow(0px 0px 5px $primaryColor1Light2);
+			@include box-shadow(0px 0px 5px $primaryColor1Light3);
 			cursor: text;
 		}
 		&:hover {

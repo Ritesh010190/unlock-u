@@ -59,7 +59,7 @@ body.admin-body-class {
 			@include transition(0.25s);
 			&.Mui-focused {
 				border: 1.4px solid $primaryColor1;
-				box-shadow: 0px 0px 5px $primaryColor1Light2;
+				@include box-shadow(0px 0px 5px $primaryColor1Light3);
 			}
 			&.Mui-error {
 				border: 1.4px solid $otherColor11;
@@ -395,7 +395,7 @@ body.admin-body-class {
 /**autocomplete popper css**/
 .autocomplete-popper {
 	.MuiAutocomplete-paper {
-		@include box-shadow(2px 2px 10px $primaryColor2Light1);
+		@include default-shadow;
 		@include border-radius(6px);
 		ul {
 			padding: 0px;
@@ -438,7 +438,7 @@ body.admin-body-class {
 		}
 		&.dropdown-default__control--is-focused {
 			border: 1.4px solid $primaryColor1;
-			box-shadow: 0px 0px 5px $primaryColor1Light2;
+			box-shadow: 0px 0px 5px $primaryColor1Light3;
 		}
 		&.dropdown-default__control--menu-is-open {
 			z-index: 9;
@@ -485,7 +485,7 @@ body.admin-body-class {
 	}
 
 	.dropdown-default__menu {
-		@include box-shadow(0px 0px 5px $primaryColor1Light2);
+		@include box-shadow(0px 0px 5px $primaryColor1Light3);
 		@include border-radius(6px);
 		border: 1.4px solid $primaryColor1;
 		border-top: 0px;

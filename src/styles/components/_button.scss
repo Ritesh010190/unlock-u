@@ -25,14 +25,14 @@ body {
 		background: $primaryColor1;
 		padding: 0.375em 1.09375em;
 		@include transition(0.5s);
-		@include box-shadow(5px 8px 24px rgba(62, 162, 229, 0.5));
+		@include button-shadow;
 		&:hover {
 			background: $primaryColor1;
 			color: $whiteColor;
-			box-shadow: 6px 9px 26px rgba(57, 163, 250, 0.5);
+			box-shadow: button-shadow;
 		}
 		&.Mui-disabled {
-			background-color: $secondaryColor3;
+			background-color: $otherColor14;
 			color: $otherColor19;
 			box-shadow: none !important;
 		}
@@ -49,10 +49,10 @@ body {
 		&:hover {
 			background: $primaryColor1;
 			color: $whiteColor;
-			box-shadow: 6px 9px 26px rgba(57, 163, 250, 0.5);
+			box-shadow: button-shadow;
 		}
 		&.Mui-disabled {
-			background-color: $secondaryColor3;
+			background-color: $otherColor14;
 			color: $otherColor19;
 			box-shadow: none !important;
 		}
@@ -166,7 +166,7 @@ body {
 		background: $primaryColor1;
 		@include border-radius(100%);
 		@include transition(all ease-in-out 0.25s);
-		@include box-shadow(5px 8px 24px $primaryColor1Light2);
+		@include button-shadow;
 		@include animation(pulse 2s infinite);
 		&:hover {
 			background: $primaryColor1;
@@ -177,7 +177,7 @@ body {
 		}
 		&.active {
 			background: $whiteColor;
-			@include box-shadow(2px 2px 10px $primaryColor2Light1);
+			@include default-shadow;
 			animation: none;
 			svg {
 				@include transform(rotate(45deg));
@@ -193,14 +193,13 @@ body {
 		height: 30px;
 		background: $primaryColor1;
 		@include border-radius(100%);
-		box-shadow: none;
 		border: 1.6px solid $primaryColor1;
 		@include transition(all ease-in-out 0.25s);
-		@include box-shadow(5px 8px 24px $primaryColor1Light2);
+		@include button-shadow;
 		@include animation(pulse 2s infinite);
 		&:hover {
 			background: $primaryColor1;
-			@include box-shadow(6px 9px 26px $primaryColor1Light2);
+			@include button-shadow;
 		}
 		svg {
 			width: 14px;
@@ -215,7 +214,7 @@ body {
 		top: 3em;
 		background: $whiteColor;
 		z-index: 1;
-		box-shadow: 0px 4px 30px rgba(0, 0, 0, 0.15);
+		@include box-shadow(0px 4px 30px rgba(0, 0, 0, 0.15));
 		font-size: $fontSize3;
 		padding: 0.5em;
 		&:hover {
@@ -235,7 +234,7 @@ body {
 		align-items: center;
 		&:hover {
 			background: $whiteColor;
-			box-shadow: 6px 9px 26px rgba(161, 171, 185, 0.2);
+			@include box-shadow(6px 9px 26px rgba(161, 171, 185, 0.2));
 		}
 	}
 	.search-btn {
@@ -276,7 +275,8 @@ body {
 		height: 50px;
 		background: $whiteColor;
 		@include border-radius(100%);
-		box-shadow: 6px 10px 30px rgba(98, 98, 98, 0.2);
+		@include box-shadow(6px 10px 30px rgba(98, 98, 98, 0.2));
+
 		&:hover {
 			background: $whiteColor;
 		}
@@ -290,7 +290,7 @@ body {
 		@include border-radius(100%);
 		border: 1px solid $otherColor17Light2;
 		&:hover {
-			background: $primaryColor1Light6;
+			background: $secondaryColor2;
 		}
 	}
 
@@ -306,7 +306,7 @@ body {
 		@include transition-default;
 		&:hover {
 			background: $primaryColor1;
-			box-shadow: 6px 9px 26px $primaryColor1Light2;
+			@include button-shadow;
 		}
 		svg {
 			@include transition-rotate;
@@ -331,7 +331,7 @@ body {
 	.btn-gray-chip {
 		padding: 0 12px 0 10px;
 		color: $primaryColor2Light5;
-		background: $secondaryColor4Light2;
+		background: $primaryColor2Light2;
 		font-size: $fontSize5;
 		line-height: 20px;
 		font-weight: $fontBold;
@@ -339,8 +339,7 @@ body {
 		border-radius: 0.1875em;
 		@include transition-default;
 		&:hover {
-			background: $secondaryColor4Light2;
-			box-shadow: 3px 4px 10px $secondaryColor4Light2;
+			background: $primaryColor2Light2;
 		}
 		svg {
 			margin-right: 0.375em;
@@ -366,7 +365,7 @@ body {
 			border: 1px solid $otherColor28;
 		}
 		&:hover {
-			box-shadow: 6px 9px 26px rgba(12, 188, 166, 0.3);
+			@include box-shadow(6px 9px 26px rgba(12, 188, 166, 0.3));
 		}
 	}
 	.btn-decline {
@@ -386,7 +385,7 @@ body {
 			border: 1px solid $otherColor28;
 		}
 		&:hover {
-			box-shadow: 6px 9px 26px rgba(255, 0, 0, 0.3);
+			@include box-shadow(6px 9px 26px rgba(255, 0, 0, 0.3));
 		}
 	}
 	.button-blue-border {
@@ -398,7 +397,7 @@ body {
 		border: 1px solid $primaryColor1;
 		&:hover {
 			background-color: $whiteColor;
-			box-shadow: 6px 9px 26px rgba(57, 163, 250, 0.3);
+			@include button-shadow;
 		}
 		&.Mui-disabled {
 			background-color: $whiteColor;

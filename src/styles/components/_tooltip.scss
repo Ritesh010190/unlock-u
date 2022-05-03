@@ -4,7 +4,7 @@ body {
 		.MuiTooltip-tooltip {
 			background: $primaryColor2;
 			font-family: $FontFamilyPrimary;
-			@include box-shadow(0px 5px 10px $primaryColor2Light7);
+			@include tooltip-shadow;
 			color: $whiteColor;
 			font-size: $fontSize5;
 			font-weight: $fontMedium;

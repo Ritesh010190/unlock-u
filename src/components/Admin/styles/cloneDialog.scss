@@ -2,7 +2,7 @@
 .clone-role-dialog {
 	z-index: 9991 !important;
 	.MuiDialog-paper {
-		@include box-shadow(0px 0px 50px $primaryColor2Light2);
+		@include panel-shadow;
 		@include border-radius(6px);
 		min-width: 564px;
 		max-width: 564px;
