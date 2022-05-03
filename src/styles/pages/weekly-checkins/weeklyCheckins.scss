@@ -13,7 +13,7 @@
 			line-height: $lineHeight2;
 		}
 		.red {
-			color: $otherColor11;
+			color: $color-info-errormsg;
 			opacity: 1;
 		}
 	}
@@ -27,7 +27,7 @@
 		.col-one-third {
 			width: 410px;
 			padding: 0 20px;
-			border-left: 1px solid $otherColor14;
+			border-left: 1px solid $color-hover;
 		}
 		.col-two-third {
 			width: calc(100% - 410px);
@@ -85,8 +85,8 @@
 	background: $whiteColor;
 	margin-right: 5px;
 	&.checked-in {
-		background: $otherColor2;
-		border-color: $otherColor2;
+		background: $color-completed;
+		border-color: $color-completed;
 	}
 	&.checked-in-missed {
 		background: #d7d7d7;
@@ -185,7 +185,7 @@
 				padding-top: 0.9375em;
 				padding-bottom: 0.9375em;
 				cursor: pointer;
-				border-bottom: 1.4px solid $otherColor14;
+				border-bottom: 1.4px solid $color-hover;
 				.week-range-text {
 					@include flex;
 					align-items: center;
@@ -202,7 +202,7 @@
 					background-color: $secondaryColor2;
 				}
 				&:hover {
-					background-color: $otherColor14;
+					background-color: $color-hover;
 				}
 			}
 		}
@@ -231,7 +231,7 @@
 		max-width: 390px;
 		width: 100%;
 		border: none;
-		border-bottom: 1.4px solid $otherColor17Light1;
+		border-bottom: 1.4px solid $color-input-fieldLight1;
 		background: url(../../../images/search-icon.svg) no-repeat 6px center;
 		background-size: 14px;
 		background-color: $whiteColor;
@@ -438,7 +438,7 @@
 						padding: 1em 1.25em;
 						font-size: $fontSize4;
 						line-height: 1.25;
-						border: 1.4px solid $otherColor17Light1;
+						border: 1.4px solid $color-input-fieldLight1;
 						@include border-radius(6px);
 						background: $whiteColor;
 					}
@@ -486,11 +486,11 @@
 						}
 						&.task-edit-cancel {
 							margin-right: 2px;
-							color: $otherColor17Light1;
+							color: $color-input-fieldLight1;
 							svg {
 								path {
-									fill: $otherColor17Light1;
-									stroke: $otherColor17Light1;
+									fill: $color-input-fieldLight1;
+									stroke: $color-input-fieldLight1;
 								}
 							}
 							&:hover {

@@ -52,7 +52,7 @@
 				padding: 0.375em 1em;
 				font-size: $fontSize4;
 				background: #deecfe;
-				border: 1.4px solid $otherColor7;
+				border: 1.4px solid $color-border-tile;
 				@include border-radius(43px);
 				svg {
 					margin-right: 0.5em;
@@ -71,7 +71,7 @@
 		@include flex;
 		@include justify-content('space-between');
 		background: $whiteColor;
-		border: 1.4px solid $otherColor7;
+		border: 1.4px solid $color-border-tile;
 		@include border-radius(6px);
 		.MuiTypography-h4 {
 			margin-bottom: 1.125em;

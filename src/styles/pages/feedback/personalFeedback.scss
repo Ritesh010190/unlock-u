@@ -15,7 +15,7 @@
 			width: 20em;
 			height: 1.5em;
 			padding-left: 1.5em;
-			border-bottom: 1.4px solid $otherColor17Light1;
+			border-bottom: 1.4px solid $color-input-fieldLight1;
 		}
 		.Mui-focused {
 			input {
@@ -31,9 +31,9 @@
 		a {
 			font-size: $fontSize5;
 			font-weight: 500;
-			color: $otherColor17;
+			color: $color-input-field;
 			padding: 0 0.5em;
-			border-right: 1px solid $otherColor17;
+			border-right: 1px solid $color-input-field;
 			line-height: $fontSize5;
 			&:last-child {
 				padding-right: 0;
@@ -67,14 +67,14 @@
 			width: 2.25em;
 			height: 2.25em;
 			border-radius: 50%;
-			border: 1px solid $otherColor17;
+			border: 1px solid $color-input-field;
 			svg {
 				path {
 					@include transition-default;
 				}
 			}
 			&:hover {
-				background: $otherColor17;
+				background: $color-input-field;
 				svg {
 					path {
 						fill: #fff;
@@ -85,10 +85,10 @@
 		.MuiTypography-body1 {
 			margin: 0 1em;
 			&.cancelled {
-				color: $otherColor11;
+				color: $color-info-errormsg;
 			}
 			&.received {
-				color: $otherColor33;
+				color: $color-on-track;
 			}
 		}
 	}
@@ -169,7 +169,7 @@
 			// 		svg {
 			// 			path {
 			// 				fill: #e3e6ea;
-			// 				stroke: $otherColor17;
+			// 				stroke: $color-input-field;
 			// 			}
 			// 		}
 			// 	}
@@ -202,7 +202,7 @@
 				.MuiSlider-rail {
 					height: 6px;
 					opacity: 1;
-					background: $otherColor34;
+					background: $color-bg-slider;
 					@include border-radius(6px);
 				}
 				.MuiSlider-track {
@@ -222,7 +222,7 @@
 				margin-top: -4px;
 				width: 1em;
 				height: 1em;
-				border: 1px solid $otherColor17;
+				border: 1px solid $color-input-field;
 				background: $whiteColor;
 				&.Mui-disabled {
 					display: none;
@@ -346,7 +346,7 @@
 			}
 			.MuiTypography-h3 {
 				font-size: $fontSize3;
-				color: $otherColor17;
+				color: $color-input-field;
 			}
 		}
 	}

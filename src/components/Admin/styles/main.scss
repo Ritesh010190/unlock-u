@@ -45,7 +45,7 @@ body.admin-body-class {
 		margin: 0px;
 	}
 	.MuiChip-root {
-		background: $otherColor16;
+		background: $color-bg-tag;
 		min-height: 16px;
 		min-width: 3.0625em;
 		@include border-radius(10px);
@@ -74,12 +74,12 @@ body.admin-body-class {
 			padding: 0px 7px 0 0;
 			border-radius: 100px;
 			max-width: 200px;
-			background: $otherColor24;
+			background: $secondaryColor2;
 			.MuiChip-avatar {
 				margin: 0px 9px 0 0px;
 				border: 1.4px solid $whiteColor;
-				color: $otherColor25;
-				background: $otherColor24;
+				color: $color-threshold;
+				background: $secondaryColor2;
 				font-weight: $fontBold;
 				font-size: $fontSize6;
 				line-height: 24px;
@@ -107,8 +107,8 @@ body.admin-body-class {
 				&:hover {
 					svg {
 						path {
-							fill: $otherColor11;
-							stroke: $otherColor11;
+							fill: $color-info-errormsg;
+							stroke: $color-info-errormsg;
 						}
 					}
 				}
@@ -116,7 +116,7 @@ body.admin-body-class {
 			.MuiChip-label {
 				font-size: $fontSize5;
 				line-height: $lineHeight5;
-				color: $otherColor25;
+				color: $color-threshold;
 				margin: 0;
 			}
 		}
@@ -130,7 +130,7 @@ body.admin-body-class {
 	.MuiLinearProgress-colorPrimary {
 		background-color: #dcdbdc;
 		.MuiLinearProgress-barColorPrimary {
-			background-color: $otherColor8;
+			background-color: $color-keyword-highlighter;
 		}
 	}
 
@@ -252,18 +252,18 @@ body.admin-body-class {
 		left: 0;
 		top: 0;
 		padding: 0.3125em 3.75em;
-		background: $otherColor13;
+		background: $color-bg-errormsg;
 		@include animation(slideUp 0.8s);
 		.MuiTypography-h6 {
 			@include inline-flex;
 			@include align-items(center);
-			color: $otherColor11;
+			color: $color-info-errormsg;
 			text-transform: initial;
 			line-height: 14px;
 			svg {
 				margin-right: 0.25em;
 				path {
-					fill: $otherColor11;
+					fill: $color-info-errormsg;
 				}
 			}
 		}
@@ -291,7 +291,7 @@ body.admin-body-class {
 				@include flex;
 				@include align-items(center);
 				background: $whiteColor;
-				border: 1.4px solid $otherColor7;
+				border: 1.4px solid $color-border-tile;
 				@include border-radius(6px);
 				.add-user-img {
 					margin: 0 14px -22px -50px;

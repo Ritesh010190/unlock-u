@@ -69,13 +69,13 @@
 		background: $whiteColor;
 		padding: 0 1.09375em;
 		@include transition-default;
-		border: 1px solid $otherColor17Light1;
+		border: 1px solid $color-input-fieldLight1;
 		font-size: $fontSize5 !important;
 		color: $primaryColor2 !important;
 		font-weight: $fontMedium !important;
 		&:hover {
 			background-color: $whiteColor;
-			box-shadow: 6px 9px 26px $otherColor17Light4;
+			box-shadow: 6px 9px 26px $color-input-fieldLight4;
 		}
 		&.Mui-disabled {
 			color: $otherColor28;
@@ -216,8 +216,8 @@
 					&:nth-child(3) {
 						width: 30px;
 						height: 30px;
-						background-color: $otherColor27;
-						color: $otherColor29;
+						background-color: $color-bg-avatar;
+						color: $color-text-avatar;
 						z-index: 2 !important;
 						font-size: 14px;
 					}
@@ -250,7 +250,7 @@
 	}
 }
 .kr-assign-contributor-attr {
-	background: $otherColor14;
+	background: $color-hover;
 	// box-shadow: 0px 10px 30px $primaryColor2Light3;
 	// margin-top: 1.25em;
 	@include border-radius(0.5em);
@@ -265,7 +265,7 @@
 		padding-bottom: 1.875em;
 		&.kr-no-edit-field {
 			.MuiTypography-body1 {
-				border-bottom: 1.4px solid $otherColor17Light1;
+				border-bottom: 1.4px solid $color-input-fieldLight1;
 				padding: 0 0 0.75em;
 				font-weight: 500;
 				color: $primaryColor2;
@@ -278,7 +278,7 @@
 		.MuiInput-root {
 			width: 100%;
 			.MuiInput-input {
-				border-bottom: 1.4px solid $otherColor17Light1;
+				border-bottom: 1.4px solid $color-input-fieldLight1;
 				padding: 0 0 0.75em;
 				color: $primaryColor2;
 			}
@@ -301,7 +301,7 @@
 		.MuiButton-root {
 			@include btn;
 			background-color: transparent;
-			border: 1px solid $otherColor17Light1;
+			border: 1px solid $color-input-fieldLight1;
 			color: $primaryColor2;
 			border-radius: 3em;
 			font-weight: normal;
@@ -355,7 +355,7 @@
 		}
 	}
 	.drawer-footer-actions {
-		background: $otherColor14;
+		background: $color-hover;
 	}
 }
 
@@ -405,7 +405,7 @@
 		.kr-contributor-list-row {
 			@include transition-default;
 			&:hover {
-				background: $otherColor14;
+				background: $color-hover;
 				box-shadow: 0px 10px 30px $primaryColor2Light3;
 				.MuiList-root {
 					border-bottom: 2px solid transparent;
@@ -426,7 +426,7 @@
 			}
 			.MuiList-root {
 				@include flex;
-				border-bottom: 2px solid $otherColor14;
+				border-bottom: 2px solid $color-hover;
 				padding-top: 16px;
 				padding-bottom: 16px;
 				.MuiListItem-gutters {
@@ -498,7 +498,7 @@
 .declined-text {
 	background: rgba(255, 0, 0, 0.2);
 	padding: 0.125em 0.625em;
-	color: $otherColor11 !important;
+	color: $color-info-errormsg !important;
 	@include border-radius(3px);
 	font-weight: $fontBold !important;
 }
@@ -712,9 +712,9 @@
 		padding: 0;
 		li {
 			padding: 0 1.125em;
-			border-bottom: 1px solid $otherColor17Light4;
+			border-bottom: 1px solid $color-input-fieldLight4;
 			&:hover {
-				background: $otherColor14;
+				background: $color-hover;
 			}
 			.Mui-checked + .MuiFormControlLabel-label {
 				color: $primaryColor1;
@@ -778,7 +778,7 @@
 			margin: 1em 0 0.625em;
 			li {
 				margin-right: 1em;
-				background-color: $otherColor17Light5;
+				background-color: $color-bg-profile;
 				padding: 0.43em 1.25em;
 				@include border-radius(2em);
 				font-size: $fontSize5;
@@ -813,7 +813,7 @@
 				&.notStarted {
 					span,
 					.MuiTypography-body2 {
-						background: $otherColor17Light3;
+						background: $color-input-fieldLight3;
 						color: $primaryColor2;
 					}
 				}
@@ -821,14 +821,14 @@
 					span,
 					.MuiTypography-body2 {
 						background: #ffbbbb;
-						color: $otherColor11;
+						color: $color-info-errormsg;
 					}
 				}
 				&.lagging {
 					span,
 					.MuiTypography-body2 {
 						background: #ffca99;
-						color: $otherColor36;
+						color: $color-lagging;
 					}
 				}
 				&.onTrack {
@@ -879,13 +879,13 @@
 .contribute-okr-list {
 	background: $whiteColor;
 	@include transition-default;
-	border: 1px solid $otherColor17Light1;
+	border: 1px solid $color-input-fieldLight1;
 	@include border-radius(6px);
 	margin-bottom: 0.75em;
 	padding: 1em;
 	&:hover {
 		box-shadow: 0px 4px 12px rgba(174, 174, 174, 0.2);
-		border: 1px solid #cb00ff;
+		border: 1px solid $color-keyword-highlighter;
 	}
 	&.active {
 		-webkit-transform: scale(1.03);
@@ -994,13 +994,13 @@
 		.MuiSlider-rail {
 			height: 6px;
 			opacity: 1;
-			background: $otherColor34;
+			background: $color-bg-slider;
 			@include border-radius(6px);
 		}
 		.MuiSlider-track {
 			height: 6px;
 			@include border-radius(6px);
-			//background: $otherColor11; // commented for color coding slider
+			//background: $color-info-errormsg; // commented for color coding slider
 		}
 		.Mui-disabled {
 			display: none;
@@ -1012,7 +1012,7 @@
 			margin-left: -5px;
 			top: 50%;
 			background: $whiteColor;
-			border: 1px solid $otherColor17;
+			border: 1px solid $color-input-field;
 			opacity: 0.5;
 		}
 	}
@@ -1085,10 +1085,10 @@
 			align-items: center;
 			background: #fff1f0;
 			border: 1px solid #fda4a0;
-			color: $otherColor11;
+			color: $color-info-errormsg;
 			@include border-radius(3px);
 			.MuiTypography-body2 {
-				color: $otherColor11;
+				color: $color-info-errormsg;
 			}
 			.cancel-btn {
 				padding: 0;
@@ -1100,7 +1100,7 @@
 					width: 0.625em;
 					height: 0.625em;
 					path {
-						fill: $otherColor11;
+						fill: $color-info-errormsg;
 					}
 				}
 			}
@@ -1146,7 +1146,7 @@
 		align-items: center;
 		justify-content: center;
 		@include border-radius(24px);
-		background: $otherColor17Light1;
+		background: $color-input-fieldLight1;
 		svg {
 			width: 12px;
 			height: 12px;

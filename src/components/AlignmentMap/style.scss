@@ -15,7 +15,7 @@
 		min-width: 31.25em;
 		@include border-radius(0.375em);
 		margin-top: 0px;
-		border: 1px solid $otherColor26;
+		border: 1px solid $color-border-card;
 		&:hover {
 			@include box-shadow(0px 10px 30px $primaryColor2Light3);
 		}
@@ -122,7 +122,7 @@
 					background: $whiteColor;
 					width: 28px !important;
 					height: 28px;
-					border: 1px solid $otherColor17Light1;
+					border: 1px solid $color-input-fieldLight1;
 					@include border-radius(32px);
 					padding: 0px !important;
 					text-align: center;
@@ -318,7 +318,7 @@
 				content: '';
 				width: 0.3125em;
 				height: 0.3125em;
-				background: $otherColor17;
+				background: $color-input-field;
 				border-radius: 50%;
 				margin-left: 0.5625em;
 				margin-top: -0.15625em;
@@ -353,7 +353,7 @@
 	left: 0;
 	width: 100%;
 	z-index: 9;
-	background: $otherColor7Light1;
+	background: $color-border-tileLight1;
 	&.secondary-tab-team {
 		align-items: center;
 		justify-content: space-between;
@@ -446,10 +446,10 @@
 			align-items: center;
 			background: $otherColor50;
 			border: 1px solid $otherColor51;
-			color: $otherColor11;
+			color: $color-info-errormsg;
 			@include border-radius(3px);
 			.MuiTypography-body2 {
-				color: $otherColor11;
+				color: $color-info-errormsg;
 			}
 			.cancel-btn {
 				padding: 0;
@@ -461,7 +461,7 @@
 					width: 0.625em;
 					height: 0.625em;
 					path {
-						fill: $otherColor11;
+						fill: $color-info-errormsg;
 					}
 				}
 			}
@@ -473,7 +473,7 @@
 	.MuiButton-root {
 		@include btn;
 		background-color: $whiteColor;
-		border: 1px solid $otherColor17Light1 !important;
+		border: 1px solid $color-input-fieldLight1 !important;
 		color: $primaryColor2;
 		border-radius: 3em;
 		font-weight: normal;
@@ -509,7 +509,7 @@
 	&.user-wrapper {
 		&.alignment-maps-wrapper,
 		&.people-maps-wrapper {
-			background: $otherColor7;
+			background: $color-border-tile;
 			padding-bottom: 0px;
 			overflow: hidden;
 			height: 100vh;
@@ -546,7 +546,7 @@
 
 .alignment-card {
 	max-width: 31.25em;
-	border: 1px solid $otherColor26;
+	border: 1px solid $color-border-card;
 	@include border-radius(0.375em);
 	@include box-shadow(0px 0px 5px $primaryColor2Light2);
 	background-color: $whiteColor;
@@ -554,7 +554,7 @@
 	position: relative;
 	@include border-radius(0.375em);
 	@include box-shadow(0px 0px 5px $primaryColor2Light2);
-	border: 1px solid $otherColor26;
+	border: 1px solid $color-border-card;
 	&:hover {
 		@include box-shadow(0px 10px 30px $primaryColor2Light3);
 		.card-toggle {
@@ -664,7 +664,7 @@
 			position: absolute;
 			top: -0.1875em;
 			left: 0.3125em;
-			background: $otherColor32;
+			background: $color-bg-tag;
 			opacity: 0;
 			@include transition(all ease-in-out 0.6s);
 			@include border-radius(1em);
@@ -718,7 +718,7 @@
 		margin-top: 1em;
 		.kr-item {
 			margin-top: 5px;
-			background: $otherColor32;
+			background: $color-bg-tag;
 			border: 1px solid $otherColor43;
 			@include border-radius(6px);
 			padding: 3px 0px 3px 8px;
@@ -750,7 +750,7 @@
 					border: 1px solid #e1e1e2;
 					box-sizing: border-box;
 					@include border-radius(6px);
-					color: $otherColor36;
+					color: $color-lagging;
 					font-weight: $fontBold;
 					padding: 0.125em 0.4375em;
 					margin: 0 0.3125em;
@@ -793,8 +793,8 @@
 								line-height: 19px;
 							}
 							&.MuiAvatar-colorDefault.removeBlue:nth-child(2) {
-								background: $otherColor27;
-								color: $otherColor29;
+								background: $color-bg-avatar;
+								color: $color-text-avatar;
 								font-size: $fontSize6;
 								width: 22px;
 								height: 22px;
@@ -874,7 +874,7 @@
 }
 .orphan-card {
 	.wrapper-grey {
-		background-color: $otherColor32;
+		background-color: $color-bg-tag;
 		@include border-radius(6px);
 		border: 1px solid $otherColor43;
 		padding: 0.375em 0 0.625em 0.4375em;
@@ -1000,7 +1000,7 @@
 
 	&.compact-view-orphan {
 		.objective-section {
-			background: $otherColor32;
+			background: $color-bg-tag;
 			border: 1px solid $otherColor43;
 			padding: 0.4375em 0px 0.4375em 0.4375em;
 			@include border-radius(6px);
@@ -1113,7 +1113,7 @@
 		padding: 0.25em;
 		.objective-section {
 			padding: 0.125em;
-			background: $otherColor32;
+			background: $color-bg-tag;
 			border: 1px solid $otherColor43;
 			@include border-radius(6px);
 		}
@@ -1155,7 +1155,7 @@
 }
 .people-view-card {
 	max-width: 31.25em;
-	border: 1px solid $otherColor26;
+	border: 1px solid $color-border-card;
 	@include border-radius(0.375em);
 	@include box-shadow(0px 0px 5px $primaryColor2Light2);
 	background-color: $whiteColor;
@@ -1511,7 +1511,7 @@
 /**people more button **/
 .MuiButtonBase-root.people-feedback-btn {
 	background: $whiteColor;
-	border: 1px solid $otherColor17Light1;
+	border: 1px solid $color-input-fieldLight1;
 	border-radius: 50px;
 	font-size: $fontSize4;
 	color: $primaryColor2;
@@ -1828,7 +1828,7 @@
 	width: 11.25em;
 	height: 8.125em;
 	background: #e8f5ff;
-	border: 1px solid $otherColor26;
+	border: 1px solid $color-border-card;
 	@include border-radius(6px);
 	box-shadow: 0px 10px 30px $primaryColor2Light2;
 	overflow: hidden;

@@ -18,7 +18,7 @@
 			@include animation(fade-in 1.1s);
 			.contributors-avatar-group {
 				.MuiSkeleton-root {
-					background: $otherColor14;
+					background: $color-hover;
 				}
 			}
 		}
@@ -102,7 +102,7 @@
 		@include animation(slide-down 1s);
 
 		&:hover {
-			background-color: $otherColor32;
+			background-color: $color-bg-tag;
 		}
 		.create-obj-col {
 			min-height: 4em;
@@ -151,16 +151,16 @@
 			}
 		}
 		.MuiButton-text.settings-btn-disable {
-			color: $otherColor17;
+			color: $color-input-field;
 			cursor: default;
 			svg {
 				path {
-					fill: $otherColor17;
+					fill: $color-input-field;
 				}
 			}
 		}
 		.MuiButton-text.settings-btn-error {
-			color: $otherColor11;
+			color: $color-info-errormsg;
 			.icon {
 				@include animation(rotation 2s linear infinite);
 				//animation-iteration-count: infinite;
@@ -168,7 +168,7 @@
 				svg {
 					margin-right: 0px;
 					path {
-						fill: $otherColor11;
+						fill: $color-info-errormsg;
 					}
 				}
 			}
@@ -183,7 +183,7 @@
 			font-style: italic;
 			font-size: $fontSize4;
 			text-transform: lowercase;
-			color: $otherColor17;
+			color: $color-input-field;
 		}
 		&.hidden-actions {
 			button,

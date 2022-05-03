@@ -32,8 +32,8 @@ body {
 			box-shadow: button-shadow;
 		}
 		&.Mui-disabled {
-			background-color: $otherColor14;
-			color: $otherColor19;
+			background-color: $color-hover;
+			color: $color-hover;
 			box-shadow: none !important;
 		}
 	}
@@ -52,8 +52,8 @@ body {
 			box-shadow: button-shadow;
 		}
 		&.Mui-disabled {
-			background-color: $otherColor14;
-			color: $otherColor19;
+			background-color: $color-hover;
+			color: $color-hover;
 			box-shadow: none !important;
 		}
 	}
@@ -229,7 +229,7 @@ body {
 		height: 40px;
 		background: $whiteColor;
 		@include border-radius(100%);
-		border: 1px solid $otherColor17Light2;
+		border: 1px solid $color-input-fieldLight2;
 		@include flex;
 		align-items: center;
 		&:hover {
@@ -241,7 +241,7 @@ body {
 		position: relative;
 		background: $whiteColor;
 		@include border-radius(40px);
-		border: 1px solid $otherColor17Light2;
+		border: 1px solid $color-input-fieldLight2;
 		input {
 			width: 40px;
 			height: 40px;
@@ -288,7 +288,7 @@ body {
 		height: 32px;
 		background: $whiteColor;
 		@include border-radius(100%);
-		border: 1px solid $otherColor17Light2;
+		border: 1px solid $color-input-fieldLight2;
 		&:hover {
 			background: $secondaryColor2;
 		}
@@ -357,8 +357,8 @@ body {
 		padding: 0px 0.833em;
 		text-align: center;
 		background-color: transparent;
-		border: 1px solid $otherColor2;
-		color: $otherColor2;
+		border: 1px solid $color-completed;
+		color: $color-completed;
 		border-radius: 1em;
 		@include transition-default;
 		&.Mui-disabled {
@@ -377,8 +377,8 @@ body {
 		padding: 0px 0.833em;
 		text-align: center;
 		background-color: transparent;
-		border: 1px solid $otherColor11;
-		color: $otherColor11;
+		border: 1px solid $color-info-errormsg;
+		color: $color-info-errormsg;
 		border-radius: 1em;
 		@include transition-default;
 		&.Mui-disabled {
@@ -406,7 +406,7 @@ body {
 		}
 	}
 	.btn-add-key {
-		border: 1px solid $otherColor17Light1;
+		border: 1px solid $color-input-fieldLight1;
 		border-radius: 0.375em;
 		padding: 0.625em 1.125em;
 		color: $primaryColor1;
@@ -456,7 +456,7 @@ body {
 		margin-left: 2.125em;
 		background-color: $whiteColor;
 		border-radius: 2em;
-		border: 1px solid $otherColor17Light1;
+		border: 1px solid $color-input-fieldLight1;
 		background-image: url(../../images/request-one-2-one.svg);
 		background-position: 1em center;
 		background-repeat: no-repeat;

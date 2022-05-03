@@ -3,14 +3,14 @@
 //new css for assign user dropdown by react select
 .user-role-dropdown {
 	.user-role__control {
-		background: $otherColor5;
+		background: $color-form-bg;
 		padding: 0.75em 3.75em 0.75em 1.3125em;
 		min-height: 80px;
-		border: 1.4px solid $otherColor17Light1;
+		border: 1.4px solid $color-input-fieldLight1;
 		@include border-radius(6px);
 		cursor: pointer;
 		&:hover {
-			border: 1.4px solid $otherColor17Light1;
+			border: 1.4px solid $color-input-fieldLight1;
 		}
 		&.user-role__control--is-focused {
 			border: 1.4px solid $primaryColor1;
@@ -82,7 +82,7 @@
 			margin: 0;
 			max-height: 250px;
 			.user-role__option {
-				border-bottom: 1.4px solid $otherColor14;
+				border-bottom: 1.4px solid $color-hover;
 				padding: 0.8125em 4.0625em 0.8125em 1.25em;
 				@include flex;
 				align-items: center;
@@ -97,7 +97,7 @@
 					white-space: normal;
 				}
 				&:hover {
-					background: $otherColor14 !important;
+					background: $color-hover !important;
 				}
 				&.user-role__option--is-selected {
 					background: $secondaryColor2 !important;
@@ -149,10 +149,10 @@
 		overflow-y: auto;
 		@include custom-scrollbar;
 		@include border-radius(6px);
-		border: 1.4px solid $otherColor17Light1;
+		border: 1.4px solid $color-input-fieldLight1;
 		background: $whiteColor;
 		&:hover {
-			border: 1.4px solid $otherColor17Light1;
+			border: 1.4px solid $color-input-fieldLight1;
 		}
 		&.react-select__control--is-focused {
 			border: 1.4px solid $primaryColor1;
@@ -172,7 +172,7 @@
 				margin: 0px;
 			}
 			.react-select__multi-value {
-				background: $otherColor20;
+				background: $color-bg-avatar;
 				@include border-radius(24px);
 				min-height: 1.5em;
 				padding-right: 0.125em;
@@ -190,7 +190,7 @@
 							font-family: $FontFamilyPrimary;
 							//color: $otherColor21;
 							text-transform: uppercase;
-							background: $otherColor20;
+							background: $color-bg-avatar;
 						}
 						.search-user-info {
 							padding-left: 0.625em;
@@ -225,7 +225,7 @@
 				//padding-right: 0.3125em;
 				&:hover {
 					background: none;
-					color: $otherColor11;
+					color: $color-info-errormsg;
 				}
 			}
 		}
@@ -385,7 +385,7 @@
 		.react-select__menu-list {
 			padding: 0px;
 			max-height: 16.25em;
-			border-top: 1.4px solid $otherColor14;
+			border-top: 1.4px solid $color-hover;
 
 			.react-select__option {
 				background: transparent;
@@ -446,7 +446,7 @@
 					}
 				}
 				&:hover {
-					background: $otherColor14;
+					background: $color-hover;
 				}
 				&:last-child {
 					@include border-radius(0 0 6px 6px);

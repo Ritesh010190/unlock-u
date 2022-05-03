@@ -9,7 +9,7 @@
 	.MuiDrawer-paper {
 		overflow: inherit;
 		width: 800px;
-		background-color: $otherColor14;
+		background-color: $color-hover;
 	}
 	.drawer-close-btn {
 		min-width: auto;
@@ -133,7 +133,7 @@
 							display: none;
 						}
 						input {
-							border-bottom: 1.4px solid $otherColor17Light1;
+							border-bottom: 1.4px solid $color-input-fieldLight1;
 							padding: 0 0 0.375em;
 						}
 					}
@@ -153,7 +153,7 @@
 						padding-bottom: 1.875em;
 						.MuiSelect-root {
 							padding-bottom: 0.5em;
-							border-bottom: 1.4px solid $otherColor17Light1;
+							border-bottom: 1.4px solid $color-input-fieldLight1;
 							&:focus {
 								background-color: $whiteColor;
 							}
@@ -212,7 +212,7 @@
 							margin-right: 0.625em;
 							width: 6.25em;
 							height: 6.25em;
-							border: 1px solid $otherColor17Light1;
+							border: 1px solid $color-input-fieldLight1;
 							@include border-radius(6px);
 							font-weight: $fontRegular;
 							background-color: $whiteColor;
@@ -231,8 +231,8 @@
 								background-position: bottom;
 							}
 							&:hover {
-								background-color: $otherColor14;
-								border: 1px solid $otherColor17Light1;
+								background-color: $color-hover;
+								border: 1px solid $color-input-fieldLight1;
 								box-shadow: 0px 10px 30px $primaryColor2Light3;
 							}
 							&.active {
@@ -266,13 +266,13 @@
 					}
 					&.kr-decline-form {
 						.kr-text-field {
-							border-bottom: 1.4px solid $otherColor11;
+							border-bottom: 1.4px solid $color-info-errormsg;
 							.MuiFormLabel-root {
-								color: $otherColor11;
+								color: $color-info-errormsg;
 							}
 							&:hover {
 								.MuiFormLabel-root {
-									color: $otherColor11 !important;
+									color: $color-info-errormsg !important;
 								}
 							}
 						}
@@ -281,14 +281,14 @@
 						margin-bottom: 1.875em;
 						.MuiInputBase-root {
 							min-height: 3.5em;
-							border-bottom: 1.4px solid $otherColor17Light1;
+							border-bottom: 1.4px solid $color-input-fieldLight1;
 						}
 					}
 					.kr-label-name {
 						margin-bottom: 1.875em;
 						.MuiInputBase-root {
 							min-height: 3.5em;
-							border-bottom: 1.4px solid $otherColor17Light1;
+							border-bottom: 1.4px solid $color-input-fieldLight1;
 						}
 					}
 				}
@@ -296,7 +296,7 @@
 					.MuiButton-root {
 						justify-content: flex-start;
 						margin-right: 0.625em;
-						border: 1px solid $otherColor17Light1;
+						border: 1px solid $color-input-fieldLight1;
 						border-radius: 6px;
 						min-width: 15em;
 						padding: 0.5em 1em;
@@ -321,8 +321,8 @@
 							}
 						}
 						&.active {
-							background-color: $otherColor14;
-							border: 1px solid $otherColor17Light1;
+							background-color: $color-hover;
+							border: 1px solid $color-input-fieldLight1;
 						}
 					}
 				}
@@ -352,7 +352,7 @@
 						}
 						.MuiTypography-h3 {
 							font-size: $fontSize3;
-							color: $otherColor17;
+							color: $color-input-field;
 							line-height: 1.2;
 						}
 					}
@@ -368,7 +368,7 @@
 					}
 					.MuiTypography-h3 {
 						font-size: $fontSize3;
-						color: $otherColor17;
+						color: $color-input-field;
 						line-height: 1.2;
 					}
 				}
@@ -395,14 +395,14 @@
 				margin-left: 2.125em;
 				background-color: $whiteColor;
 				border-radius: 2em;
-				border: 1px solid $otherColor17Light1;
+				border: 1px solid $color-input-fieldLight1;
 				background-image: url(../images/request-one-2-one.svg);
 				background-position: 1em center;
 				background-repeat: no-repeat;
 				background-size: 18px;
 				@include transition-default;
 				&:hover {
-					box-shadow: 6px 9px 26px $otherColor17Light1;
+					box-shadow: 6px 9px 26px $color-input-fieldLight1;
 				}
 			}
 		}
@@ -507,7 +507,7 @@
 			.MuiTypography-body2 {
 				font-weight: $fontBold;
 				&.progress-not-started {
-					color: $otherColor11;
+					color: $color-info-errormsg;
 				}
 				&.progress-started {
 					color: $primaryColor1;
@@ -552,7 +552,7 @@
 					margin-left: -5px;
 					top: 50%;
 					background: $whiteColor;
-					border: 1px solid $otherColor17;
+					border: 1px solid $color-input-field;
 					opacity: 0.5;
 				}
 				&.grey {
@@ -598,7 +598,7 @@
 				width: 5px;
 				height: 5px;
 				content: '';
-				background: $otherColor17;
+				background: $color-input-field;
 				@include border-radius(10px);
 			}
 			&:last-child {
@@ -653,7 +653,7 @@
 						text-align: center;
 					}
 					&.red {
-						background: $otherColor11;
+						background: $color-info-errormsg;
 					}
 				}
 				.team-tag-text {
@@ -748,7 +748,7 @@
 			}
 			&.all-teams-btn {
 				background: $whiteColor;
-				border: 1.4px solid $otherColor17Light1;
+				border: 1.4px solid $color-input-fieldLight1;
 				&.active {
 					@include box-shadow(5px 8px 24px $primaryColor2Light3);
 				}
@@ -895,7 +895,7 @@
 			justify-content: space-between;
 			padding: 3px 0.625em;
 			cursor: default;
-			background: $otherColor42 !important;
+			background: $color-bg-tag !important;
 			border: 1px solid $otherColor43;
 			@include border-radius(6px);
 			margin-bottom: 0.3125em;
@@ -929,7 +929,7 @@
 					border: 1px solid #e1e1e2;
 					box-sizing: border-box;
 					@include border-radius(6px);
-					color: $otherColor36;
+					color: $color-lagging;
 					font-weight: $fontBold;
 					padding: 0;
 					margin: 0;
@@ -942,7 +942,7 @@
 	}
 	.standalone-krlist {
 		padding: 1em 0.625em 1em;
-		border-top: 1px solid $otherColor14;
+		border-top: 1px solid $color-hover;
 		position: relative;
 		margin-top: 1.28em;
 		.standalone-head {
@@ -1046,7 +1046,7 @@ body {
 			.okr-nature-menulist {
 				align-items: flex-start;
 				padding: 1.25em;
-				border-bottom: 1px solid $otherColor14;
+				border-bottom: 1px solid $color-hover;
 				white-space: unset;
 				&.Mui-selected {
 					background-color: $whiteColor;
@@ -1058,7 +1058,7 @@ body {
 					border: none;
 				}
 				&:hover {
-					background: $otherColor14;
+					background: $color-hover;
 				}
 				svg {
 					min-width: 1em;
@@ -1074,7 +1074,7 @@ body {
 }
 
 .notstarted-color {
-	color: $otherColor11 !important;
+	color: $color-info-errormsg !important;
 }
 .avatar-decline {
 	display: none !important;

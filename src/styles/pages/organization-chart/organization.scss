@@ -64,8 +64,8 @@
 		.file-btn {
 			min-width: 8em;
 			height: 2.42em;
-			background-color: $otherColor17Light1;
-			border: 1px solid $otherColor17Light1;
+			background-color: $color-input-fieldLight1;
+			border: 1px solid $color-input-fieldLight1;
 			color: $primaryColor2;
 			border-radius: 3em;
 			font-size: $fontSize5;
@@ -89,7 +89,7 @@
 				overflow: hidden;
 				margin: 0 0 0 0.5em;
 				display: flex;
-				border: 1px solid $otherColor17Light1;
+				border: 1px solid $color-input-fieldLight1;
 				button {
 					margin-left: 0.2em;
 					padding: 0;
@@ -112,7 +112,7 @@
 		justify-content: center;
 		width: 100px;
 		height: 100px;
-		background: $otherColor27;
+		background: $color-bg-avatar;
 		overflow: hidden;
 		position: relative;
 		flex-shrink: 0;
@@ -121,7 +121,7 @@
 	.no-org-image {
 		svg {
 			path {
-				fill: $otherColor29;
+				fill: $color-text-avatar;
 			}
 		}
 	}

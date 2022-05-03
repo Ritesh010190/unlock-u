@@ -6,7 +6,7 @@
 	#rteSection {
 		height: auto;
 		.e-richtexteditor.e-rte-tb-expand {
-			border: 1.4px solid $otherColor17Light1;
+			border: 1.4px solid $color-input-fieldLight1;
 			@include default-shadow;
 			@include border-radius(6px 6px 0px 6px);
 			padding: 0.714em 0.714em;
@@ -91,7 +91,7 @@
 					}
 					&[disabled] {
 						background-color: $otherColor28;
-						color: $otherColor17;
+						color: $color-input-field;
 						&:hover {
 							box-shadow: none;
 						}
@@ -125,7 +125,7 @@
 				}
 
 				.e-input {
-					border-color: $otherColor17Light1;
+					border-color: $color-input-fieldLight1;
 					font-family: $FontFamilyPrimary;
 					color: $primaryColor2;
 					&:focus {
@@ -203,8 +203,8 @@
 			.avatar-default {
 				width: 30px;
 				height: 30px;
-				background: $otherColor27;
-				color: $otherColor29;
+				background: $color-bg-avatar;
+				color: $color-text-avatar;
 				font-size: $fontSize4;
 				line-height: 30px;
 				@include flex;
@@ -235,7 +235,7 @@
 			}
 
 			&.highlight {
-				background: $otherColor14;
+				background: $color-hover;
 			}
 			span {
 				font-weight: $fontBold;

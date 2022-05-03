@@ -33,30 +33,30 @@ $otherColor3: #416390;
 $otherColor4: #909090;
 $otherColor5: #f4f8ff;
 $otherColor6: #d5e7fd;
-$otherColor7: #cee3ff;
+$color-border-tile: #cee3ff;
 $otherColor8: #cb00ff;
 $otherColor9: #debdff;
-$otherColor10: #feede3;
-$otherColor11: #ff0000;
-$otherColor12: #f3c3c3;
-$otherColor13: #ffeded;
-$otherColor14: #efefef;
-$otherColor15: #f7f7f7;
-$otherColor16: #f1f3f4;
-$otherColor17: #a1abb9;
-$otherColor17Light1: rgba(161, 171, 185, 0.5);
-$otherColor17Light2: rgba(161, 171, 185, 0.4);
-$otherColor17Light3: rgba(161, 171, 185, 0.3);
-$otherColor17Light4: rgba(161, 171, 185, 0.2);
+$color-okr-highlighted: #feede3;
+$color-info-errormsg: #ff0000;
+$color-border-errormsg: #f3c3c3;
+$color-bg-errormsg: #ffeded;
+$color-hover: #efefef;
+$color-bg-teamstag: #f7f7f7;
+$color-bg-tag: #f1f3f4;
+$color-input-field: #a1abb9;
+$color-input-fieldLight1: rgba(161, 171, 185, 0.5);
+$color-input-fieldLight2: rgba(161, 171, 185, 0.4);
+$color-input-fieldLight3: rgba(161, 171, 185, 0.3);
+$color-input-fieldLight4: rgba(161, 171, 185, 0.2);
 $otherColor18: #849ec1;
-$otherColor18Light1: rgba(132, 158, 193, 0.5);
-$otherColor19: #898888;
-$otherColor20: #ffdbdb;
+$color-bg-dot: rgba(132, 158, 193, 0.5);
+$color-hover: #898888;
+$color-bg-avatar: #ffdbdb;
 $otherColor21: #5e4343;
-$otherColor22: #d3e0ea;
-$otherColor23: #19456b;
-$otherColor24: #e8f2ff;
-$otherColor25: #425f87;
+$color-bg-teamtag-selected: #d3e0ea;
+$color-text-teamtag: #19456b;
+$secondaryColor2: #e8f2ff;
+$color-threshold: #425f87;
 
 $FontFamilyPrimary: 'Lato', sans-serif;
 $FontFamily: 'DM Sans', sans-serif;
@@ -220,12 +220,12 @@ $fullWidth: 100%;
 }
 @mixin custom-scrollbar-small-width {
 	&::-webkit-scrollbar-track {
-		background-color: $otherColor14;
+		background-color: $color-hover;
 		border-radius: 6px;
 	}
 	&::-webkit-scrollbar {
 		width: 6px;
-		background-color: $otherColor14;
+		background-color: $color-hover;
 		border-radius: 30px;
 	}
 	&::-webkit-scrollbar-thumb {

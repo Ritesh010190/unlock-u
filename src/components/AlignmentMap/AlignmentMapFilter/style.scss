@@ -9,7 +9,7 @@
 			li {
 				padding: 0.25em 0.625em 0.25em 0.625em;
 				margin: 0 0 0 0.4375em;
-				border: 1.4px solid $otherColor17Light1;
+				border: 1.4px solid $color-input-fieldLight1;
 				min-height: 32px;
 				&:before {
 					display: none;
@@ -172,12 +172,12 @@
 					width: 15px;
 					height: 15px;
 					@include border-radius(50px);
-					background: $otherColor17;
+					background: $color-input-field;
 					margin-right: 4px;
 					position: absolute;
 					right: 1.125em;
 					&.not-started-circle {
-						background: $otherColor17;
+						background: $color-input-field;
 					}
 					&.at-risk-circle {
 						background: #fa0000;

@@ -20,8 +20,8 @@
 		user-select: none;
 		border-radius: 50%;
 		justify-content: center;
-		background: $otherColor27;
-		color: $otherColor29;
+		background: $color-bg-avatar;
+		color: $color-text-avatar;
 		font-weight: 400;
 		margin-right: 0.5em;
 	}
@@ -76,9 +76,9 @@
 						background: #000;
 					}
 					&:first-child {
-						color: #cb00ff;
+						color: $color-keyword-highlighter;
 						&:before {
-							background: #cb00ff;
+							background: $color-keyword-highlighter;
 						}
 					}
 					&:last-child {
@@ -180,8 +180,8 @@
 			button {
 				margin: 0;
 				padding: 0.2em 0.9em;
-				border: 1px solid $otherColor17;
-				color: $otherColor17;
+				border: 1px solid $color-input-field;
+				color: $color-input-field;
 				min-width: 102px;
 				&:first-child {
 					border-radius: 6px 0 0 6px;

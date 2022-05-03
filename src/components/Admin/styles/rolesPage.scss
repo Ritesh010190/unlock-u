@@ -21,7 +21,7 @@
 					align-items: flex-start;
 					justify-content: flex-start;
 					@include border-radius(6px);
-					border-bottom: 1.4px solid $otherColor7;
+					border-bottom: 1.4px solid $color-border-tile;
 					min-height: 7.14em;
 					.description-arrow {
 						background: url(../../../images/arrow-125.svg) no-repeat center center;
@@ -57,7 +57,7 @@
 						border: none;
 						text-transform: uppercase;
 						color: $secondaryColor1;
-						//border-right: 1.4px solid $otherColor7;
+						//border-right: 1.4px solid $color-border-tile;
 						background: transparent;
 						cursor: default;
 						&:hover {
@@ -72,12 +72,12 @@
 				}
 				&:nth-child(2) {
 					.cell-wrap {
-						border-left: 1.4px solid $otherColor7;
+						border-left: 1.4px solid $color-border-tile;
 					}
 				}
 				&.activerole {
 					.cell-wrap {
-						background-color: $otherColor10 !important;
+						background-color: $color-okr-highlighted !important;
 					}
 				}
 			}
@@ -109,7 +109,7 @@
 				&:first-child {
 					@include border-radius(6px 0px 0px 6px);
 					.cell-wrap {
-						border-left: 1.4px solid $otherColor7;
+						border-left: 1.4px solid $color-border-tile;
 						@include border-radius(6px 0px 0px 6px);
 						flex-direction: column;
 						align-items: flex-start;
@@ -120,7 +120,7 @@
 				}
 				&.activerole {
 					.cell-wrap {
-						background-color: $otherColor10 !important;
+						background-color: $color-okr-highlighted !important;
 					}
 				}
 			}
@@ -135,7 +135,7 @@
 			&:nth-last-child(2) {
 				.MuiTableCell-root {
 					.cell-wrap {
-						border-bottom: 1.4px solid $otherColor7;
+						border-bottom: 1.4px solid $color-border-tile;
 					}
 				}
 			}
@@ -146,7 +146,7 @@
 					.MuiTableCell-root {
 						.cell-wrap {
 							min-height: 80px;
-							background: $otherColor6;
+							background: $color-expanded-tiles;
 							border: 0px;
 						}
 
@@ -170,7 +170,7 @@
 	}
 	.cell-wrap {
 		padding: 1.25em 2.125em;
-		border: 1.4px solid $otherColor7;
+		border: 1.4px solid $color-border-tile;
 		min-height: 90px;
 		border-bottom: 0px;
 		border-left: 0px;
@@ -194,7 +194,7 @@
 			width: 100%;
 			cursor: pointer;
 			.cell-wrap {
-				//border-left: 1.4px solid $otherColor7;
+				//border-left: 1.4px solid $color-border-tile;
 				//border-radius: 6px 0px 0px 6px;
 			}
 		}
@@ -281,14 +281,14 @@
 		.role-status {
 			.MuiTypography-subtitle2 {
 				padding: 0 0.4375em;
-				background: $otherColor2;
+				background: $color-completed;
 				color: $whiteColor;
 				line-height: 16px;
 				@include border-radius(10px);
 				text-transform: uppercase;
 				min-width: 49px;
 				&.inactive {
-					background: $otherColor14;
+					background: $color-hover;
 					color: $primaryColor2Light5;
 				}
 			}
@@ -375,7 +375,7 @@
 /**user avatar count **/
 .user-avatar-count {
 	.MuiAvatar-colorDefault {
-		background: $otherColor14;
+		background: $color-hover;
 		border: 1px solid $whiteColor;
 		min-width: 30px;
 		min-height: 30px;
@@ -403,7 +403,7 @@
 			@include border-radius(100px);
 			margin-left: -4px;
 			&.remove-blue {
-				background: $otherColor14;
+				background: $color-hover;
 				border: 1px solid $whiteColor;
 				min-width: 30px;
 				min-height: 30px;
@@ -437,7 +437,7 @@
 	opacity: 0;
 	pointer-events: none;
 	.MuiInput-root {
-		border: 1.4px solid $otherColor17Light1;
+		border: 1.4px solid $color-input-fieldLight1;
 		background: #e5e5e5;
 		@include border-radius(6px);
 		padding: 0 13px 0 9px;

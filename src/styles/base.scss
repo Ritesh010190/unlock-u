@@ -106,7 +106,7 @@ body {
 	}
 
 	.MuiPickersCalendarHeader-dayLabel {
-		color: $otherColor17;
+		color: $color-input-field;
 		font-weight: $fontMedium;
 	}
 	.MuiPickersDay-day {
@@ -116,9 +116,9 @@ body {
 		}
 	}
 	.MuiPickersDay-dayDisabled {
-		color: $otherColor17;
+		color: $color-input-field;
 		.MuiTypography-body2 {
-			color: $otherColor17;
+			color: $color-input-field;
 		}
 	}
 	.MuiPickersDay-daySelected {
@@ -199,7 +199,7 @@ body {
 		margin: 0;
 	}
 	.MuiChip-root {
-		background: $otherColor37;
+		background: $color-bg-chip;
 		.MuiChip-label {
 			font-size: $fontSize5;
 			font-weight: $fontBold;
@@ -207,8 +207,8 @@ body {
 	}
 
 	.MuiAvatar-colorDefault {
-		background: $otherColor27;
-		color: $otherColor29;
+		background: $color-bg-avatar;
+		color: $color-text-avatar;
 		font-size: $fontSize4;
 	}
 	.MuiSwitch-colorSecondary {
@@ -229,12 +229,12 @@ body {
 			padding: 0;
 			.MuiListItem-root {
 				height: 2.875em;
-				border-bottom: 1px solid $otherColor17Light4;
+				border-bottom: 1px solid $color-input-fieldLight4;
 				&:last-child {
 					border: none;
 				}
 				&:hover {
-					background-color: $otherColor14;
+					background-color: $color-hover;
 				}
 				&.Mui-selected {
 					background-color: $secondaryColor2;
@@ -244,7 +244,7 @@ body {
 		}
 	}
 	.MuiFormHelperText-root {
-		color: $otherColor11;
+		color: $color-info-errormsg;
 	}
 }
 
@@ -289,7 +289,7 @@ body {
 .MuiLinearProgress-colorPrimary {
 	background-color: #dcdbdc;
 	.MuiLinearProgress-barColorPrimary {
-		background-color: #cb00ff;
+		background-color: $color-keyword-highlighter;
 	}
 }
 
@@ -415,7 +415,7 @@ body {
 			background: $primaryColor1;
 		}
 		&.Mui-disabled {
-			color: $otherColor17;
+			color: $color-input-field;
 		}
 	}
 }
@@ -442,7 +442,7 @@ body {
 			justify-content: space-between;
 			padding: 0 10%;
 			min-height: 63px;
-			border-bottom: 1px solid $otherColor17Light1;
+			border-bottom: 1px solid $color-input-fieldLight1;
 			h4 {
 				color: $primaryColor2 !important;
 			}
@@ -597,7 +597,7 @@ body {
 				.rbt-input-main {
 					width: 100%;
 					border: none;
-					border-bottom: 1px solid $otherColor17Light1;
+					border-bottom: 1px solid $color-input-fieldLight1;
 					line-height: 2.25em;
 					padding: 0 1.75em 0 1.25em;
 					font-family: $FontFamilyPrimary;
@@ -615,7 +615,7 @@ body {
 					z-index: 9;
 					.search-result {
 						padding: 0.875em 1em;
-						border-bottom: 1px solid $otherColor17Light4;
+						border-bottom: 1px solid $color-input-fieldLight4;
 						&:hover {
 							border-radius: unset;
 						}
@@ -633,7 +633,7 @@ body {
 					}
 					input,
 					textarea {
-						border-bottom: 1px solid $otherColor17Light1;
+						border-bottom: 1px solid $color-input-fieldLight1;
 						padding: 0.4375em 1.09375em;
 					}
 				}
@@ -644,7 +644,7 @@ body {
 				}
 				.objective-cycle {
 					button {
-						border: 1px solid $otherColor17Light1;
+						border: 1px solid $color-input-fieldLight1;
 						min-width: 8em;
 						padding: 0.3125em 2em;
 						&:hover {
@@ -685,7 +685,7 @@ body {
 					.rbt-input-main {
 						width: 100% !important;
 						border: none !important;
-						border-bottom: 1px solid $otherColor17Light1 !important;
+						border-bottom: 1px solid $color-input-fieldLight1 !important;
 						padding: 0 1.75em 0 1.25em !important;
 						background-color: transparent !important;
 					}
@@ -710,7 +710,7 @@ body {
 					}
 					li {
 						padding: 0.15em 0.25em 0.15em 2px;
-						background: $otherColor37;
+						background: $color-bg-chip;
 						width: auto;
 						border-radius: 40px;
 						overflow: hidden;
@@ -791,14 +791,14 @@ body {
 				font-size: 0.75em;
 			}
 			&.MuiAvatar-colorDefault.removeBlue:nth-child(3) {
-				background: $otherColor27;
-				color: $otherColor29;
+				background: $color-bg-avatar;
+				color: $color-text-avatar;
 				font-size: 14px;
 				width: 30px;
 				height: 30px;
 			}
 			&.MuiSkeleton-root {
-				background: $otherColor14;
+				background: $color-hover;
 			}
 		}
 	}
@@ -845,7 +845,7 @@ body {
 		}
 		li {
 			padding: 0.15em 0.25em 0.15em 2px;
-			background: $otherColor37;
+			background: $color-bg-chip;
 			width: auto;
 			border-radius: 40px;
 			overflow: hidden;
@@ -939,14 +939,14 @@ body {
 		ul {
 			padding: 0;
 			li {
-				border-bottom: 1px solid $otherColor17Light4;
+				border-bottom: 1px solid $color-input-fieldLight4;
 				padding: 0.75em 1.5em;
 				min-width: 170px;
 				&:last-child {
 					border-bottom: none;
 				}
 				&:hover {
-					background: $otherColor14;
+					background: $color-hover;
 				}
 				&:first-child {
 					border-radius: 6px 6px 0 0;
@@ -968,7 +968,7 @@ body {
 	padding-right: 2.5em;
 	background: url(../images/scroll-drag-icon.svg) right center no-repeat;
 	.MuiTypography-body2 {
-		color: $otherColor17 !important;
+		color: $color-input-field !important;
 	}
 }
 
@@ -998,7 +998,7 @@ body {
 		height: 2em;
 		line-height: 2em;
 		padding: 0 0.75em 0 1em;
-		color: $otherColor14;
+		color: $color-hover;
 		background: $primaryColor1;
 		font-size: 12px;
 		font-weight: 500;
@@ -1021,7 +1021,7 @@ body {
 		height: 32px;
 		background: $whiteColor;
 		border-radius: 100%;
-		border: 1px solid $otherColor17Light2;
+		border: 1px solid $color-input-fieldLight2;
 		@include flex;
 		align-items: center;
 		margin-left: 0.75em;
@@ -1072,7 +1072,7 @@ body {
 		top: -3px;
 		z-index: 1;
 		.MuiCircularProgress-svg {
-			color: #cb00ff;
+			color: $color-keyword-highlighter;
 		}
 	}
 }
@@ -1247,7 +1247,7 @@ body {
 	svg {
 		width: 20px;
 		path {
-			fill: $otherColor14;
+			fill: $color-hover;
 		}
 	}
 }
@@ -1384,7 +1384,7 @@ body {
 					left: 5em;
 					width: calc(100% - 5em);
 					height: 1.4px;
-					background-color: $otherColor17Light1;
+					background-color: $color-input-fieldLight1;
 					content: '';
 				}
 				.dropdown-item {
@@ -1787,7 +1787,7 @@ body {
 				&.onTrack {
 					svg {
 						path {
-							fill: $otherColor33;
+							fill: $color-on-track;
 						}
 					}
 				}
@@ -1832,7 +1832,7 @@ body {
 					text-align: center;
 					justify-content: center;
 					background: $whiteColor;
-					border: 1px solid $otherColor17;
+					border: 1px solid $color-input-field;
 					font-size: 12px;
 					font-weight: $fontMedium;
 				}
@@ -1867,7 +1867,7 @@ body {
 			justify-content: space-between;
 			padding: 0.7em 1em !important;
 			cursor: initial;
-			border-bottom: 1px solid $otherColor17Light4;
+			border-bottom: 1px solid $color-input-fieldLight4;
 			align-items: flex-start;
 			font-size: 14px;
 			.MuiListItemText-root {
@@ -1972,7 +1972,7 @@ body {
 					}
 					.MuiSelect-select {
 						padding: 0.5em 1em 0.5em 0;
-						color: $otherColor14;
+						color: $color-hover;
 						z-index: 1;
 					}
 					fieldset {
@@ -2025,10 +2025,10 @@ body {
 				display: none;
 			}
 			.MuiMenuItem-root {
-				color: $otherColor14;
+				color: $color-hover;
 				padding-top: 0.75em;
 				padding-bottom: 0.75em;
-				border-bottom: 1.4px solid $otherColor14Light1;
+				border-bottom: 1.4px solid $color-hover;
 				&:last-child {
 					border-bottom: none;
 				}
@@ -2045,7 +2045,7 @@ body {
 	height: 100vh;
 	//background: #292929;
 	.pulse {
-		border: 3px solid #cb00ff;
+		border: 3px solid $color-keyword-highlighter;
 		height: 30px;
 		width: 30px;
 		position: absolute;
@@ -2161,7 +2161,7 @@ body {
 						&.unlock-purple-btn {
 							svg {
 								path {
-									fill: #cb00ff;
+									fill: $color-keyword-highlighter;
 								}
 							}
 						}
@@ -2174,7 +2174,7 @@ body {
 			transform: translateY(-4px);
 		}
 		&.virtualAlignmentList {
-			border-bottom: 1px solid $otherColor17Light1;
+			border-bottom: 1px solid $color-input-fieldLight1;
 			&:hover {
 				@include box-shadow(none);
 				transform: none;

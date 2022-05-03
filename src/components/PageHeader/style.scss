@@ -36,7 +36,7 @@
 				padding-top: 0.75em;
 				padding-bottom: 0.75em;
 				cursor: pointer;
-				border-bottom: 1px solid $otherColor17Light4;
+				border-bottom: 1px solid $color-input-fieldLight4;
 				&:first-child {
 					&::before {
 						width: 0.75em;
@@ -50,7 +50,7 @@
 					}
 					&:hover {
 						&::before {
-							background: $otherColor14;
+							background: $color-hover;
 						}
 					}
 				}
@@ -63,7 +63,7 @@
 					border-bottom: none;
 				}
 				&:hover {
-					background: $otherColor14;
+					background: $color-hover;
 				}
 			}
 		}
@@ -109,7 +109,7 @@
 .people-view-wrapper {
 	.people-feedback-btn {
 		background: $whiteColor;
-		border: 1px solid $otherColor17Light1;
+		border: 1px solid $color-input-fieldLight1;
 		border-radius: 50px;
 		font-size: $fontSize4;
 		color: $primaryColor2;

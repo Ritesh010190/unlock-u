@@ -68,7 +68,7 @@
 				margin-left: -5px;
 				top: 50%;
 				background: $whiteColor;
-				border: 1px solid $otherColor17;
+				border: 1px solid $color-input-field;
 				opacity: 0.5;
 			}
 		}
@@ -100,7 +100,7 @@
 		.MuiTypography-body2 {
 			font-weight: $fontBold;
 			&.progress-not-started {
-				color: $otherColor11;
+				color: $color-info-errormsg;
 			}
 			&.progress-started {
 				color: $primaryColor1;
@@ -147,7 +147,7 @@
 						width: 5px;
 						height: 5px;
 						content: '';
-						background: $otherColor17;
+						background: $color-input-field;
 						@include border-radius(10px);
 					}
 					&:last-child {

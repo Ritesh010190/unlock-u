@@ -20,11 +20,11 @@
 			font-size: $fontSize2;
 			line-height: 44px;
 			font-weight: $fontBold;
-			background: $otherColor22;
-			color: $otherColor23;
+			background: $color-bg-teamtag-selected;
+			color: $color-text-teamtag;
 			cursor: pointer;
 			&.no-org-image {
-				background: $otherColor15;
+				background: $color-bg-teamstag;
 			}
 		}
 		.camera-icon {

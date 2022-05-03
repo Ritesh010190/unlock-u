@@ -47,7 +47,7 @@
 		max-height: 235px !important;
 		background-color: transparent;
 		box-shadow: none;
-		border-top: 1.4px solid $otherColor14;
+		border-top: 1.4px solid $color-hover;
 		margin-top: 1.5em;
 		@include custom-scrollbar-small-width;
 		&:before {
@@ -64,7 +64,7 @@
 				border: none;
 				@include flex;
 				&:hover {
-					background: $otherColor14;
+					background: $color-hover;
 				}
 				.search-user-img {
 					margin-right: 0.625em;

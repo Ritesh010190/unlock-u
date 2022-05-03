@@ -162,12 +162,12 @@
 }
 @mixin custom-scrollbar-small-width {
 	&::-webkit-scrollbar-track {
-		background-color: $otherColor14;
+		background-color: $color-hover;
 		border-radius: 6px;
 	}
 	&::-webkit-scrollbar {
 		width: 6px;
-		background-color: $otherColor14;
+		background-color: $color-hover;
 		border-radius: 30px;
 	}
 	&::-webkit-scrollbar-thumb {

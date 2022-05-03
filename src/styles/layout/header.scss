@@ -35,11 +35,11 @@ body {
 						}
 					}
 					&.settings-link {
-						border-top: 1px solid $otherColor17Light1;
-						border-bottom: 1px solid $otherColor17Light1;
+						border-top: 1px solid $color-input-fieldLight1;
+						border-bottom: 1px solid $color-input-fieldLight1;
 					}
 					&:hover {
-						background: $otherColor14;
+						background: $color-hover;
 						text-decoration: none;
 					}
 					&.reports-download {
@@ -58,11 +58,11 @@ body {
 						a {
 							cursor: default;
 							.MuiTypography-body1 {
-								color: $otherColor17;
+								color: $color-input-field;
 							}
 							svg {
 								path {
-									fill: $otherColor17;
+									fill: $color-input-field;
 								}
 							}
 						}
@@ -98,17 +98,17 @@ body {
 						}
 					}
 					&:hover {
-						background: $otherColor14;
+						background: $color-hover;
 					}
 					&.disable-link {
 						a {
 							cursor: default;
 							.MuiTypography-body1 {
-								color: $otherColor17;
+								color: $color-input-field;
 							}
 							svg {
 								path {
-									fill: $otherColor17;
+									fill: $color-input-field;
 								}
 							}
 						}
@@ -249,7 +249,7 @@ body {
 		.notification-tabs-area {
 			.MuiTabs-root {
 				min-height: 63px;
-				border-bottom: 1px solid $otherColor17Light1;
+				border-bottom: 1px solid $color-input-fieldLight1;
 				.MuiTab-root {
 					min-width: 100px;
 					min-height: 63px;
@@ -361,7 +361,7 @@ body {
 		background: none;
 	}
 	.tenure-list {
-		border-top: 1px solid $otherColor17Light4;
+		border-top: 1px solid $color-input-fieldLight4;
 		.MuiPaper-elevation1 {
 			box-shadow: none;
 			transition: all ease-in-out 0.25s;
@@ -373,7 +373,7 @@ body {
 			}
 			&:hover {
 				.MuiExpansionPanelSummary-root {
-					background: $otherColor14;
+					background: $color-hover;
 				}
 			}
 			.MuiCollapse-entered {
@@ -475,7 +475,7 @@ body {
 					}
 				}
 				&:hover {
-					background-color: $otherColor14;
+					background-color: $color-hover;
 				}
 				.MuiTypography-body1 {
 					padding: 0;

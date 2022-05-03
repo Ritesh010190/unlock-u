@@ -25,10 +25,10 @@
 		margin-right: 2px;
 		line-height: 15px !important;
 		&.green-color {
-			color: $otherColor2;
+			color: $color-completed;
 		}
 		&.red-color {
-			color: $otherColor11;
+			color: $color-info-errormsg;
 		}
 	}
 }
@@ -38,7 +38,7 @@
 	position: relative;
 	background: $whiteColor;
 	@include border-radius(40px);
-	border: 1.4px solid $otherColor7;
+	border: 1.4px solid $color-border-tile;
 
 	.MuiInputBase-root {
 		padding: 0px !important;
@@ -90,13 +90,13 @@
 		@include transition(0.25s);
 		background: #f1f7ff;
 		max-width: 150px;
-		border: 1.4px solid $otherColor7;
+		border: 1.4px solid $color-border-tile;
 		&.Mui-focused {
 			border: 1.4px solid $primaryColor1;
 			box-shadow: 0px 0px 5px $primaryColor1Light3;
 		}
 		&.Mui-error {
-			border: 1.4px solid $otherColor11;
+			border: 1.4px solid $color-info-errormsg;
 		}
 		.MuiInputBase-input {
 			padding: 4px 0;
@@ -138,7 +138,7 @@
 						width: 24px;
 						height: 24px;
 						border-radius: 50%;
-						border: 1.4px solid $otherColor7;
+						border: 1.4px solid $color-border-tile;
 						line-height: 20px;
 						text-align: center;
 						font-size: 10px;
@@ -180,8 +180,8 @@
 			&:hover {
 				svg {
 					path {
-						stroke: $otherColor11;
-						fill: $otherColor11;
+						stroke: $color-info-errormsg;
+						fill: $color-info-errormsg;
 					}
 				}
 			}
@@ -211,7 +211,7 @@
 			justify-content: space-between;
 			padding: 10px 1.25em;
 			cursor: initial;
-			border-bottom: 1px solid $otherColor14;
+			border-bottom: 1px solid $color-hover;
 			align-items: flex-start;
 			.MuiListItemText-root {
 				max-width: 90%;
@@ -247,7 +247,7 @@
 				border-bottom: 0px;
 			}
 			&:hover {
-				background-color: $otherColor14;
+				background-color: $color-hover;
 			}
 		}
 	}

@@ -76,7 +76,7 @@ $csspieheight: 50px;
 					top: 50%;
 					transform: translate(-50%, -50%);
 					background: $secondaryColor2;
-					border: 2px solid $otherColor17;
+					border: 2px solid $color-input-field;
 					content: '';
 					border-radius: 100%;
 					z-index: 0;
@@ -150,28 +150,28 @@ $csspieheight: 50px;
 .notStarted {
 	.csspie:before,
 	.csspie:after {
-		background-color: $otherColor35;
+		background-color: $color-not-started;
 	}
 }
 
 .atRisk {
 	.csspie:before,
 	.csspie:after {
-		background-color: $otherColor11;
+		background-color: $color-info-errormsg;
 	}
 }
 
 .lagging {
 	.csspie:before,
 	.csspie:after {
-		background-color: $otherColor36;
+		background-color: $color-lagging;
 	}
 }
 
 .onTrack {
 	.csspie:before,
 	.csspie:after {
-		background-color: $otherColor33;
+		background-color: $color-on-track;
 	}
 }
 
@@ -244,7 +244,7 @@ $csspieheight: 50px;
 			height: 32px;
 			background: $whiteColor;
 			@include border-radius(100%);
-			border: 1px solid $otherColor17Light2;
+			border: 1px solid $color-input-fieldLight2;
 			@include flex;
 			align-items: center;
 			&:hover {

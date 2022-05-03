@@ -37,7 +37,7 @@
 				margin-left: -5px;
 				top: 50%;
 				background: $whiteColor;
-				border: 1px solid $otherColor17;
+				border: 1px solid $color-input-field;
 				opacity: 0.5;
 			}
 		}
@@ -97,7 +97,7 @@
 						min-width: 3.5em;
 						height: 2.25em;
 						@include border-radius(6px);
-						background: $otherColor17Light1;
+						background: $color-input-fieldLight1;
 						opacity: 0.5;
 						span[class^='PrivateValueLabel-label'],
 						> span {
@@ -134,7 +134,7 @@
 						height: 0px;
 						border-left: 6px solid transparent;
 						border-right: 6px solid transparent;
-						border-top: 9px solid $otherColor17Light1;
+						border-top: 9px solid $color-input-fieldLight1;
 						position: absolute;
 						bottom: -9px;
 						left: 50%;
