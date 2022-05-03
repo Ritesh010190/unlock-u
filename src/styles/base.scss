@@ -84,169 +84,169 @@ input::placeholder {
 	}
 }
 
-body {
-	.MuiInputBase-root,
-	.MuiInputBase-input {
-		font-family: $FontFamilyPrimary;
-		font-size: $fontSize3;
-		color: $primaryColor2;
-		line-height: $lineHeight2;
-		height: auto;
-	}
-	.MuiInputBase-input {
-		&.Mui-disabled {
-			color: $primaryColor2Light5;
-			opacity: 1;
-		}
-	}
-	.MuiInputBase-root {
-		padding: 0 1em;
-		border: none;
-		border-bottom: 1.4px solid rgba(161, 171, 185, 0.5);
-	}
+// body {
+// 	.MuiInputBase-root,
+// 	.MuiInputBase-input {
+// 		font-family: $FontFamilyPrimary;
+// 		font-size: $fontSize3;
+// 		color: $primaryColor2;
+// 		line-height: $lineHeight2;
+// 		height: auto;
+// 	}
+// 	.MuiInputBase-input {
+// 		&.Mui-disabled {
+// 			color: $primaryColor2Light5;
+// 			opacity: 1;
+// 		}
+// 	}
+// 	.MuiInputBase-root {
+// 		padding: 0 1em;
+// 		border: none;
+// 		border-bottom: 1.4px solid rgba(161, 171, 185, 0.5);
+// 	}
 
-	.MuiPickersCalendarHeader-dayLabel {
-		color: $otherColor17;
-		font-weight: $fontMedium;
-	}
-	.MuiPickersDay-day {
-		.MuiTypography-body2 {
-			color: $primaryColor2;
-			font-weight: $fontMedium;
-		}
-	}
-	.MuiPickersDay-dayDisabled {
-		color: $otherColor17;
-		.MuiTypography-body2 {
-			color: $otherColor17;
-		}
-	}
-	.MuiPickersDay-daySelected {
-		color: $whiteColor;
-		background-color: $primaryColor1;
-		.MuiTypography-body2 {
-			color: $whiteColor;
-		}
-	}
-	.MuiPickersDay-current {
-		color: $primaryColor1;
-		.MuiTypography-body2 {
-			color: $primaryColor1;
-		}
-		&.MuiPickersDay-daySelected {
-			color: $primaryColor1;
-			background-color: transparent;
-		}
-	}
-	.MuiCheckbox-root {
-		svg {
-			width: 20px;
-			height: 20px;
-			path {
-				fill: $primaryColor2Light5;
-			}
-		}
-		&.Mui-checked {
-			svg {
-				path {
-					fill: $primaryColor1;
-				}
-			}
-		}
-	}
-	.MuiCheckbox-colorSecondary {
-		&.Mui-checked {
-			color: $primaryColor1;
-			&:hover {
-				background-color: $primaryColor1Light1;
-			}
-		}
-		&:hover {
-			background-color: $primaryColor1Light1;
-		}
-	}
-	.MuiRadio-root {
-		svg {
-			width: 20px;
-			height: 20px;
-			path {
-				fill: $primaryColor2Light5;
-			}
-		}
-		&.Mui-checked {
-			svg {
-				path {
-					fill: $primaryColor1;
-				}
-			}
-		}
-	}
-	.MuiRadio-colorSecondary {
-		&.Mui-checked {
-			color: $primaryColor1;
-			&:hover {
-				background-color: $primaryColor1Light1;
-			}
-		}
-		&:hover {
-			background-color: $primaryColor1Light1;
-		}
-	}
-	.MuiPaper-root {
-		color: $primaryColor2;
-	}
-	.MuiListItemText-root {
-		margin: 0;
-	}
-	.MuiChip-root {
-		background: $otherColor37;
-		.MuiChip-label {
-			font-size: $fontSize5;
-			font-weight: $fontBold;
-		}
-	}
+// 	.MuiPickersCalendarHeader-dayLabel {
+// 		color: $otherColor17;
+// 		font-weight: $fontMedium;
+// 	}
+// 	.MuiPickersDay-day {
+// 		.MuiTypography-body2 {
+// 			color: $primaryColor2;
+// 			font-weight: $fontMedium;
+// 		}
+// 	}
+// 	.MuiPickersDay-dayDisabled {
+// 		color: $otherColor17;
+// 		.MuiTypography-body2 {
+// 			color: $otherColor17;
+// 		}
+// 	}
+// 	.MuiPickersDay-daySelected {
+// 		color: $whiteColor;
+// 		background-color: $primaryColor1;
+// 		.MuiTypography-body2 {
+// 			color: $whiteColor;
+// 		}
+// 	}
+// 	.MuiPickersDay-current {
+// 		color: $primaryColor1;
+// 		.MuiTypography-body2 {
+// 			color: $primaryColor1;
+// 		}
+// 		&.MuiPickersDay-daySelected {
+// 			color: $primaryColor1;
+// 			background-color: transparent;
+// 		}
+// 	}
+// 	.MuiCheckbox-root {
+// 		svg {
+// 			width: 20px;
+// 			height: 20px;
+// 			path {
+// 				fill: $primaryColor2Light5;
+// 			}
+// 		}
+// 		&.Mui-checked {
+// 			svg {
+// 				path {
+// 					fill: $primaryColor1;
+// 				}
+// 			}
+// 		}
+// 	}
+// 	.MuiCheckbox-colorSecondary {
+// 		&.Mui-checked {
+// 			color: $primaryColor1;
+// 			&:hover {
+// 				background-color: $primaryColor1Light1;
+// 			}
+// 		}
+// 		&:hover {
+// 			background-color: $primaryColor1Light1;
+// 		}
+// 	}
+// 	.MuiRadio-root {
+// 		svg {
+// 			width: 20px;
+// 			height: 20px;
+// 			path {
+// 				fill: $primaryColor2Light5;
+// 			}
+// 		}
+// 		&.Mui-checked {
+// 			svg {
+// 				path {
+// 					fill: $primaryColor1;
+// 				}
+// 			}
+// 		}
+// 	}
+// 	.MuiRadio-colorSecondary {
+// 		&.Mui-checked {
+// 			color: $primaryColor1;
+// 			&:hover {
+// 				background-color: $primaryColor1Light1;
+// 			}
+// 		}
+// 		&:hover {
+// 			background-color: $primaryColor1Light1;
+// 		}
+// 	}
+// 	.MuiPaper-root {
+// 		color: $primaryColor2;
+// 	}
+// 	.MuiListItemText-root {
+// 		margin: 0;
+// 	}
+// 	.MuiChip-root {
+// 		background: $otherColor37;
+// 		.MuiChip-label {
+// 			font-size: $fontSize5;
+// 			font-weight: $fontBold;
+// 		}
+// 	}
 
-	.MuiAvatar-colorDefault {
-		background: $otherColor27;
-		color: $otherColor29;
-		font-size: $fontSize4;
-	}
-	.MuiSwitch-colorSecondary {
-		&.Mui-checked {
-			color: $whiteColor;
-		}
-		&.Mui-checked + .MuiSwitch-track {
-			background-color: #23a57a;
-			opacity: 1;
-		}
-	}
-	.okr-default-dropdown {
-		box-shadow: 0px 0px 30px $primaryColor2Light2;
-		@include border-radius(2px);
-		max-height: 20em;
-		overflow-y: auto;
-		.MuiMenu-list {
-			padding: 0;
-			.MuiListItem-root {
-				height: 2.875em;
-				border-bottom: 1px solid $otherColor17Light4;
-				&:last-child {
-					border: none;
-				}
-				&:hover {
-					background-color: $otherColor14;
-				}
-				&.Mui-selected {
-					background-color: $primaryColor1Light6;
-					// 	color: $primaryColor1;
-				}
-			}
-		}
-	}
-	.MuiFormHelperText-root {
-		color: $otherColor11;
-	}
-}
+// 	.MuiAvatar-colorDefault {
+// 		background: $otherColor27;
+// 		color: $otherColor29;
+// 		font-size: $fontSize4;
+// 	}
+// 	.MuiSwitch-colorSecondary {
+// 		&.Mui-checked {
+// 			color: $whiteColor;
+// 		}
+// 		&.Mui-checked + .MuiSwitch-track {
+// 			background-color: #23a57a;
+// 			opacity: 1;
+// 		}
+// 	}
+// 	.okr-default-dropdown {
+// 		box-shadow: 0px 0px 30px $primaryColor2Light2;
+// 		@include border-radius(2px);
+// 		max-height: 20em;
+// 		overflow-y: auto;
+// 		.MuiMenu-list {
+// 			padding: 0;
+// 			.MuiListItem-root {
+// 				height: 2.875em;
+// 				border-bottom: 1px solid $otherColor17Light4;
+// 				&:last-child {
+// 					border: none;
+// 				}
+// 				&:hover {
+// 					background-color: $otherColor14;
+// 				}
+// 				&.Mui-selected {
+// 					background-color: $primaryColor1Light6;
+// 					// 	color: $primaryColor1;
+// 				}
+// 			}
+// 		}
+// 	}
+// 	.MuiFormHelperText-root {
+// 		color: $otherColor11;
+// 	}
+// }
 
 .wrapper {
 	padding-bottom: 3em;
@@ -1223,7 +1223,7 @@ body {
 .MuiRadio-root {
 	svg {
 		path {
-			fill: #626262;
+			fill: #292929;
 		}
 	}
 }

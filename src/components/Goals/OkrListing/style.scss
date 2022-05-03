@@ -1126,7 +1126,7 @@
 		.MuiFormLabel-root {
 			font-size: 16px;
 			line-height: 22px;
-			color: #626262;
+			color: #292929;
 			padding-bottom: 0.5em;
 		}
 		.MuiBox-root {
@@ -1143,7 +1143,7 @@
 				margin: 0 2em;
 				align-items: flex-end;
 				padding-bottom: 0 !important;
-				color: #626262;
+				color: #292929;
 			}
 			svg {
 				margin-right: 0.375em;
@@ -1976,96 +1976,96 @@
 	}
 }
 /* OKR Listing tabs css*/
-.okr-tabs {
-	margin-right: 1em;
-	min-height: 60px;
-	.Mui-disabled {
-		opacity: 1;
-	}
-	.MuiTab-root {
-		min-width: auto;
-		min-height: 60px;
-		opacity: 1;
-		font-size: 1em;
-		margin: 0 0.5em;
-		.MuiTab-wrapper {
-			@include flex;
-			align-items: center;
-			flex-direction: unset;
-			svg {
-				width: 1em;
-				height: 1em;
-				margin: 0 0.3125em 0 0;
-			}
-		}
-		&.Mui-selected {
-			color: $primaryColor1;
-			svg {
-				path {
-					fill: $primaryColor1;
-				}
-			}
-		}
-		&.org-chart-tab {
-			@include flex;
-			align-items: center;
-			margin-top: 1.25em;
-			min-width: auto;
-			max-width: 32px;
-			width: 32px;
-			height: 32px;
-			min-height: auto !important;
-			padding: 0;
-			border: 1.4px solid $otherColor17Light1;
-			background-color: $whiteColor;
-			@include border-radius(100%);
-			.MuiTab-wrapper {
-				svg {
-					width: 16px;
-					height: 16px;
-					margin: 0.325em 0 0;
-				}
-			}
-			&:hover,
-			&.Mui-selected {
-				background-color: #d5e7fd;
-				border-color: $primaryColor1;
-				.MuiTab-wrapper {
-					svg {
-						path {
-							fill: $primaryColor1;
-						}
-						circle {
-							stroke: $primaryColor1;
-						}
-					}
-				}
-			}
-		}
-		&.check-ins-tab {
-			.MuiBadge-badge {
-				margin-right: -4px;
-				svg {
-					width: auto;
-					height: auto;
-					path {
-						fill: $whiteColor;
-						&:first-child {
-							fill: #cd6830;
-						}
-					}
-				}
-				&::after {
-					display: none;
-				}
-			}
-		}
-	}
-	.MuiTabs-indicator {
-		height: 3px;
-		background-color: $primaryColor1;
-	}
-}
+// .okr-tabs {
+// 	margin-right: 1em;
+// 	min-height: 60px;
+// 	.Mui-disabled {
+// 		opacity: 1;
+// 	}
+// 	.MuiTab-root {
+// 		min-width: auto;
+// 		min-height: 60px;
+// 		opacity: 1;
+// 		font-size: 1em;
+// 		margin: 0 0.5em;
+// 		.MuiTab-wrapper {
+// 			@include flex;
+// 			align-items: center;
+// 			flex-direction: unset;
+// 			svg {
+// 				width: 1em;
+// 				height: 1em;
+// 				margin: 0 0.3125em 0 0;
+// 			}
+// 		}
+// 		&.Mui-selected {
+// 			color: $primaryColor1;
+// 			svg {
+// 				path {
+// 					fill: $primaryColor1;
+// 				}
+// 			}
+// 		}
+// 		&.org-chart-tab {
+// 			@include flex;
+// 			align-items: center;
+// 			margin-top: 1.25em;
+// 			min-width: auto;
+// 			max-width: 32px;
+// 			width: 32px;
+// 			height: 32px;
+// 			min-height: auto !important;
+// 			padding: 0;
+// 			border: 1.4px solid $otherColor17Light1;
+// 			background-color: $whiteColor;
+// 			@include border-radius(100%);
+// 			.MuiTab-wrapper {
+// 				svg {
+// 					width: 16px;
+// 					height: 16px;
+// 					margin: 0.325em 0 0;
+// 				}
+// 			}
+// 			&:hover,
+// 			&.Mui-selected {
+// 				background-color: #d5e7fd;
+// 				border-color: $primaryColor1;
+// 				.MuiTab-wrapper {
+// 					svg {
+// 						path {
+// 							fill: $primaryColor1;
+// 						}
+// 						circle {
+// 							stroke: $primaryColor1;
+// 						}
+// 					}
+// 				}
+// 			}
+// 		}
+// 		&.check-ins-tab {
+// 			.MuiBadge-badge {
+// 				margin-right: -4px;
+// 				svg {
+// 					width: auto;
+// 					height: auto;
+// 					path {
+// 						fill: $whiteColor;
+// 						&:first-child {
+// 							fill: #cd6830;
+// 						}
+// 					}
+// 				}
+// 				&::after {
+// 					display: none;
+// 				}
+// 			}
+// 		}
+// 	}
+// 	.MuiTabs-indicator {
+// 		height: 3px;
+// 		background-color: $primaryColor1;
+// 	}
+// }
 
 .okr-right-panel.add-contributor-panel {
 	.drawer-footer-actions + .drawer-footer-actions {
@@ -2111,7 +2111,7 @@
 					}
 					p.secondary-text-div {
 						font-size: 12px;
-						color: #626262;
+						color: #292929;
 					}
 				}
 			}
@@ -2492,7 +2492,7 @@
 .teams-chips {
 	.MuiChip-deleteIcon,
 	.delete-icon {
-		color: #626262;
+		color: #292929;
 		width: 18px;
 		cursor: pointer;
 		height: 18px;
@@ -2570,7 +2570,7 @@ span.text-name {
 	font-size: 12px;
 	vertical-align: bottom;
 	cursor: pointer;
-	color: #626262;
+	color: #292929;
 	font-weight: 700;
 }
 .edit-tree {
@@ -3063,7 +3063,7 @@ span.text-name {
 						}
 						.quarter-chip {
 							background: #e3e5e5;
-							color: #626262;
+							color: #292929;
 						}
 						.management-chip {
 							background: #e5eabe;
@@ -3103,7 +3103,7 @@ span.text-name {
 			color: #292929;
 		}
 		p {
-			color: #626262;
+			color: #292929;
 		}
 	}
 	.selected-user-link {
@@ -3824,7 +3824,7 @@ span.text-name {
 		.label-contributor-add {
 			margin-left: 0.3em;
 			padding: 0px !important;
-			color: #626262;
+			color: #292929;
 		}
 	}
 	.kr-no-contributors-text {
@@ -3841,7 +3841,7 @@ span.external-user {
 	flex-direction: row;
 	font-size: 12px;
 	font-weight: 500;
-	color: #626262;
+	color: #292929;
 	padding: 0.7em 0em 0.5em 1em;
 	svg {
 		margin-right: 0.6em;
