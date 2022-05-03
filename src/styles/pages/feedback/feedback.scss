@@ -22,7 +22,7 @@
 		border-radius: 5px;
 		margin-bottom: 0.5em;
 		&.Mui-expanded {
-			box-shadow: 0px 4px 12px rgba(174, 174, 174, 0.2);
+			@include box-shadow(0px 4px 12px rgba(174, 174, 174, 0.2));
 			margin: 16px 0;
 		}
 		&:before {
@@ -37,7 +37,7 @@
 }
 .feedback-comments-area {
 	.feedback-comments {
-		background: $whiteColor;
+		background: $color-white;
 		-webkit-transition: all 0.5s ease-in-out;
 		-moz-transition: all 0.5s ease-in-out;
 		transition: all 0.5s ease-in-out;
@@ -45,14 +45,14 @@
 		@include border-radius(6px);
 		margin-bottom: 0.75em;
 		&:hover {
-			box-shadow: 0px 4px 12px rgba(174, 174, 174, 0.2);
+			@include box-shadow(0px 4px 12px rgba(174, 174, 174, 0.2));
 			border: 1px solid $color-keyword-highlighter;
 		}
 		&.active {
 			-webkit-transform: scale(1.02);
 			-moz-transform: scale(1.02);
 			transform: scale(1.02);
-			box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.2);
+			@include box-shadow(0px 4px 20px rgba(0, 0, 0, 0.2));
 			margin-bottom: 1.5em;
 			.comments-sub-list {
 				max-height: 590px;

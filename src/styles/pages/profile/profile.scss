@@ -141,8 +141,8 @@
 				line-height: 2.75em;
 				text-align: center;
 				@include border-radius(3em);
-				border: 1px solid $whiteColor;
-				color: $whiteColor;
+				border: 1px solid $color-white;
+				color: $color-white;
 				display: block;
 				cursor: pointer;
 			}
@@ -152,19 +152,19 @@
 		}
 	}
 	.MuiTypography-body1 {
-		color: $whiteColor;
+		color: $color-white;
 	}
 	.reset-btn {
 		svg {
 			path {
-				fill: $whiteColor;
+				fill: $color-white;
 			}
 		}
 	}
 	.MuiSlider-root {
 		color: $primaryColor1;
 		.MuiSlider-rail {
-			background-color: #c4c4c4;
+			background-color: $color-bg-slider;
 		}
 	}
 }
@@ -182,7 +182,7 @@
 			&.image-section {
 				width: 320px !important;
 				height: 320px !important;
-				background: #fff url(../../../images/default-profile-avatar.svg) center center no-repeat;
+				background: $color-white url(../../../images/default-profile-avatar.svg) center center no-repeat;
 			}
 		}
 	}

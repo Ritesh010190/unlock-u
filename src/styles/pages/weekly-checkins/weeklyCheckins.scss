@@ -13,14 +13,14 @@
 			line-height: $lineHeight2;
 		}
 		.red {
-			color: $color-info-errormsg;
+			color: $color-text-info;
 			opacity: 1;
 		}
 	}
 	/**checkin content css start here**/
 	.check-ins-content {
 		padding: 0.625em 0 25px;
-		background: $whiteColor;
+		background: $color-white;
 		@include border-radius(6px);
 		@include flex;
 		@include justify-content('space-between');
@@ -82,130 +82,19 @@
 	height: 14px;
 	@include border-radius(100px);
 	border: 2px solid $primaryColor1;
-	background: $whiteColor;
+	background: $color-white;
 	margin-right: 5px;
 	&.checked-in {
 		background: $color-completed;
 		border-color: $color-completed;
 	}
 	&.checked-in-missed {
-		background: #d7d7d7;
-		border-color: #d7d7d7;
+		background: $color-checked-in-missed;
+		border-color: $color-checked-in-missed;
 	}
 	&.checked-no-data {
-		background: #d7d7d7;
-		border-color: #d7d7d7;
-	}
-}
-/**week range chip and dropdown css start here**/
-.week-range-dropdown-wrap {
-	position: relative;
-	margin-top: 0.625em;
-	.week-range-chip {
-		background: #f8f9fb;
-		padding: 0.78em 2em 0.78em 0.78em;
-		@include border-radius(100px);
-		font-size: $fontSize4;
-		line-height: $lineHeight5;
-		text-transform: uppercase !important;
-		color: $primaryColor2;
-		min-width: 130px;
-		&.active {
-			background: $whiteColor;
-			@include default-shadow;
-			color: $primaryColor1;
-			.icon {
-				svg {
-					@include transform(rotate(180deg));
-					path {
-						fill: $primaryColor1;
-						stroke: $primaryColor1;
-					}
-				}
-			}
-		}
-		.icon {
-			position: absolute;
-			right: 11px;
-			top: 50%;
-			margin-top: -5px;
-			svg {
-				width: 10px;
-				height: 10px;
-				@include transition(0.25s);
-				path {
-					fill: $primaryColor2;
-					stroke: $primaryColor2;
-				}
-			}
-		}
-	}
-	.week-range-dropdown {
-		background: $whiteColor;
-		@include border-radius(6px);
-		position: absolute !important;
-		width: 230px;
-		min-height: 54px;
-		padding: 0;
-		z-index: 9999;
-		margin-top: 6px;
-		.connnector-icon {
-			width: 0.6875em;
-			height: 7px;
-			background: $whiteColor;
-			position: absolute;
-			top: -6px;
-			left: 60px;
-			@include box-shadow(31px 42px 25px 0px $primaryColor2Light3);
-			&::before,
-			&:after {
-				width: 1em;
-				height: 7px;
-				content: '';
-				position: absolute;
-				right: -1em;
-				top: 0px;
-				@include border-radius(50%);
-				border: 0 solid $whiteColor;
-				border-width: 0 6px 0 0;
-				@include transform(rotate(180deg));
-			}
-			&:after {
-				transform: none;
-				right: 0;
-				left: -1em;
-			}
-		}
-		ul {
-			padding: 0;
-			max-height: 205px;
-			overflow: auto;
-			@include custom-scrollbar;
-			li {
-				padding-top: 0.9375em;
-				padding-bottom: 0.9375em;
-				cursor: pointer;
-				border-bottom: 1.4px solid $color-hover;
-				.week-range-text {
-					@include flex;
-					align-items: center;
-				}
-				p {
-					font-size: $fontSize4;
-					color: $primaryColor2;
-					line-height: 20px;
-				}
-				&:last-child {
-					border-bottom: 0px;
-				}
-				&.selected {
-					background-color: $secondaryColor2;
-				}
-				&:hover {
-					background-color: $color-hover;
-				}
-			}
-		}
+		background: $color-checked-in-missed;
+		border-color: $color-checked-in-missed;
 	}
 }
 
@@ -214,7 +103,7 @@
 	margin-top: 1.25em;
 	max-width: 390px;
 	> div {
-		background: $whiteColor;
+		background: $color-white;
 		padding: 0 0.625em;
 		z-index: 2;
 	}
@@ -234,7 +123,7 @@
 		border-bottom: 1.4px solid $color-input-fieldLight1;
 		background: url(../../../images/search-icon.svg) no-repeat 6px center;
 		background-size: 14px;
-		background-color: $whiteColor;
+		background-color: $color-white;
 		position: relative;
 		z-index: 2;
 		&:focus {
@@ -394,7 +283,7 @@
 			margin-bottom: 10px;
 			flex-direction: column;
 			align-items: unset;
-			background: #f4f8ff;
+			background: $color-bg-form;
 			@include border-radius(6px);
 			.qa-list-index {
 				margin-right: 1em;
@@ -404,7 +293,7 @@
 				width: 30px;
 				height: 30px;
 				z-index: 1;
-				background: $whiteColor;
+				background: $color-white;
 				border: 1.4px solid $primaryColor1;
 				@include border-radius(100%);
 				@include flex;
@@ -420,7 +309,7 @@
 				}
 				.inactive {
 					textarea {
-						background: $otherColor28 !important;
+						background: $color-hover !important;
 					}
 				}
 				.MuiInputBase-root {
@@ -440,7 +329,7 @@
 						line-height: 1.25;
 						border: 1.4px solid $color-input-fieldLight1;
 						@include border-radius(6px);
-						background: $whiteColor;
+						background: $color-white;
 					}
 					&.Mui-focused {
 						textarea {
@@ -480,7 +369,7 @@
 								width: 14px;
 								height: 14px;
 								path {
-									fill: $whiteColor;
+									fill: $color-white;
 								}
 							}
 						}
@@ -529,7 +418,7 @@
 				content: '';
 				width: 1.4px;
 				height: calc(100% + 10px);
-				background: #efefef;
+				background: $color-hover;
 			}
 			&:first-child {
 				&:after {
@@ -584,7 +473,7 @@
 	@include flex;
 	.MuiTabs-root {
 		min-height: 36px;
-		background: #f8f9fb;
+		background: $color-bg-tabscroller;
 		padding: 0px;
 		@include border-radius(100px);
 	}
@@ -604,7 +493,7 @@
 			flex-direction: row;
 		}
 		&.Mui-selected {
-			background-color: $whiteColor;
+			background-color: $color-white;
 			@include default-shadow;
 			color: $primaryColor1;
 		}

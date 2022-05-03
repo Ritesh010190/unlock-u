@@ -15,7 +15,7 @@
 		min-width: 31.25em;
 		@include border-radius(0.375em);
 		margin-top: 0px;
-		border: 1px solid $color-border-card;
+		border: 1px solid $color-border-tile;
 		&:hover {
 			@include box-shadow(0px 10px 30px $primaryColor2Light3);
 		}
@@ -119,7 +119,7 @@
 				min-width: 1.75em;
 				min-height: 1.75em;
 				button.e-btn {
-					background: $whiteColor;
+					background: $color-white;
 					width: 28px !important;
 					height: 28px;
 					border: 1px solid $color-input-fieldLight1;
@@ -129,7 +129,7 @@
 					margin: 0 0 5px 0 !important;
 					box-shadow: none !important;
 					&:hover {
-						background: #e1f1fe;
+						background: $color-hover;
 					}
 					.e-tbar-btn-text {
 						text-indent: -9999px;
@@ -157,7 +157,7 @@
 						border: 10px solid transparent;
 						top: 0.66em;
 						border-right-width: 0;
-						border-left-color: #6b6d70;
+						border-left-color: $primaryColor2;
 						@include transform(translate(-1.1em, -50%));
 						right: 53%;
 					}
@@ -168,8 +168,8 @@
 						display: inline-block;
 						padding: 0.833em;
 						@include border-radius(3px);
-						background: #6b6d70;
-						color: $whiteColor;
+						background: $primaryColor2;
+						color: $color-white;
 						font-size: $fontSize5;
 						white-space: nowrap;
 						z-index: 9999;
@@ -243,7 +243,7 @@
 					&[aria-label='Map'] {
 						&.active {
 							box-shadow: 0px 10px 30px $primaryColor2Light3 !important;
-							background: #e1f1fe;
+							background: $color-hover;
 						}
 						.e-tbar-btn-text {
 							background: url(../../images/map.svg) no-repeat center center;
@@ -430,9 +430,9 @@
 				display: flex;
 				height: 2em;
 				width: 2.25em;
-				background: $whiteColor;
+				background: $color-white;
 				@include border-radius(6px);
-				@include box-shadow(0px 0px 10px $otherColor49);
+				@include box-shadow(0px 0px 10px $primaryColor1Light1);
 				z-index: 1;
 				@include transition(0.25s ease-out);
 			}
@@ -444,12 +444,12 @@
 			padding: 0.375em 0.625em;
 			@include flex;
 			align-items: center;
-			background: $otherColor50;
-			border: 1px solid $otherColor51;
-			color: $color-info-errormsg;
+			background: $color-bg-info;
+			border: 1px solid $color-border-info;
+			color: $color-text-info;
 			@include border-radius(3px);
 			.MuiTypography-body2 {
-				color: $color-info-errormsg;
+				color: $color-text-info;
 			}
 			.cancel-btn {
 				padding: 0;
@@ -461,7 +461,7 @@
 					width: 0.625em;
 					height: 0.625em;
 					path {
-						fill: $color-info-errormsg;
+						fill: $color-text-info;
 					}
 				}
 			}
@@ -472,7 +472,7 @@
 .tab-btn-group {
 	.MuiButton-root {
 		@include btn;
-		background-color: $whiteColor;
+		background-color: $color-white;
 		border: 1px solid $color-input-fieldLight1 !important;
 		color: $primaryColor2;
 		border-radius: 3em;
@@ -482,7 +482,7 @@
 		font-size: $fontSize4;
 
 		&:hover {
-			background: $whiteColor;
+			background: $color-white;
 
 			&.active {
 				background: $primaryColor1;
@@ -491,7 +491,7 @@
 
 		&.active {
 			background-color: $primaryColor1;
-			color: $whiteColor;
+			color: $color-white;
 		}
 
 		&:not(:last-child) {
@@ -546,15 +546,15 @@
 
 .alignment-card {
 	max-width: 31.25em;
-	border: 1px solid $color-border-card;
+	border: 1px solid $color-border-tile;
 	@include border-radius(0.375em);
 	@include box-shadow(0px 0px 5px $primaryColor2Light2);
-	background-color: $whiteColor;
+	background-color: $color-white;
 	padding: 0.625em;
 	position: relative;
 	@include border-radius(0.375em);
 	@include box-shadow(0px 0px 5px $primaryColor2Light2);
-	border: 1px solid $color-border-card;
+	border: 1px solid $color-border-tile;
 	&:hover {
 		@include box-shadow(0px 10px 30px $primaryColor2Light3);
 		.card-toggle {
@@ -719,7 +719,7 @@
 		.kr-item {
 			margin-top: 5px;
 			background: $color-bg-tag;
-			border: 1px solid $otherColor43;
+			border: 1px solid $color-border-tile;
 			@include border-radius(6px);
 			padding: 3px 0px 3px 8px;
 			@include flex;
@@ -746,8 +746,8 @@
 				align-items: center;
 				.kr-percentage {
 					min-width: 3.625em;
-					background: #f8f9fa;
-					border: 1px solid #e1e1e2;
+					background: $color-bg-krscore;
+					border: 1px solid $color-border-krscore;
 					box-sizing: border-box;
 					@include border-radius(6px);
 					color: $color-lagging;
@@ -787,14 +787,14 @@
 								width: 20px;
 								height: 20px;
 								background-color: $primaryColor1;
-								color: $whiteColor;
+								color: $color-white;
 								z-index: 2 !important;
 								font-size: $fontSize6;
 								line-height: 19px;
 							}
 							&.MuiAvatar-colorDefault.removeBlue:nth-child(2) {
-								background: $color-bg-avatar;
-								color: $color-text-avatar;
+								background: $color-bg-info;
+								color: $color-tags;
 								font-size: $fontSize6;
 								width: 22px;
 								height: 22px;
@@ -814,7 +814,7 @@
 	height: 24px;
 	border-radius: 100%;
 	border: 1.4px solid $primaryColor1;
-	background: $whiteColor !important;
+	background: $color-white !important;
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -832,7 +832,7 @@
 		border: 0px;
 		svg {
 			path {
-				fill: #818181;
+				fill: $primaryColor2;
 			}
 		}
 	}
@@ -876,7 +876,7 @@
 	.wrapper-grey {
 		background-color: $color-bg-tag;
 		@include border-radius(6px);
-		border: 1px solid $otherColor43;
+		border: 1px solid $color-border-tile;
 		padding: 0.375em 0 0.625em 0.4375em;
 		min-height: 170px;
 	}
@@ -1001,7 +1001,7 @@
 	&.compact-view-orphan {
 		.objective-section {
 			background: $color-bg-tag;
-			border: 1px solid $otherColor43;
+			border: 1px solid $color-border-tile;
 			padding: 0.4375em 0px 0.4375em 0.4375em;
 			@include border-radius(6px);
 			min-height: 90px;
@@ -1114,7 +1114,7 @@
 		.objective-section {
 			padding: 0.125em;
 			background: $color-bg-tag;
-			border: 1px solid $otherColor43;
+			border: 1px solid $color-border-tile;
 			@include border-radius(6px);
 		}
 		.cardHeader {
@@ -1155,10 +1155,10 @@
 }
 .people-view-card {
 	max-width: 31.25em;
-	border: 1px solid $color-border-card;
+	border: 1px solid $color-border-tile;
 	@include border-radius(0.375em);
 	@include box-shadow(0px 0px 5px $primaryColor2Light2);
-	background-color: $whiteColor;
+	background-color: $color-white;
 	position: relative;
 	min-width: 31.25em;
 	&:hover {
@@ -1213,32 +1213,27 @@
 		}
 	}
 	.people-card-tag {
-		border-top: 1px solid $otherColor28;
+		border-top: 1px solid $color-hover;
 		padding: 0.625em 1.125em 0.625em;
 		min-height: 53px;
 		@include flex;
 		justify-content: space-between;
 		align-items: center;
 		.tags-one-txt {
-			background: $otherColor41;
+			background: $color-bg-info;
 			padding: 0 0.91em;
 			@include border-radius(3px);
-			color: $otherColor52 !important;
+			color: $color-tags !important;
 			font-weight: $fontBold !important;
 			display: inline-block;
 			margin-right: 0.3125em;
 			line-height: 1.66em;
 		}
-		.tags-two-txt {
-			background: $otherColor53;
-			padding: 0 0.91em;
-			@include border-radius(3px);
-			color: $otherColor54 !important;
-			font-weight: $fontBold !important;
-			display: inline-block;
-			margin-right: 0.3125em;
-			line-height: 1.66em;
-		}
+		// .tags-two-txt {
+		// 	@extend .tags-one-txt;
+		// 	background: $otherColor53;
+		// 	color: $otherColor54 !important;
+		// }
 	}
 	&.people-compact-view {
 		.people-view-card-inner {
@@ -1308,7 +1303,7 @@
 	border: 2px solid $primaryColor1;
 	@include border-radius(0.375em);
 	@include box-shadow(0px 10px 30px $primaryColor2Light3);
-	background-color: $whiteColor;
+	background-color: $color-white;
 	position: relative;
 	border-radius: 100%;
 	padding: 0.833em;
@@ -1410,7 +1405,7 @@
 				height: 0px;
 				border-left: 10px solid transparent;
 				border-right: 10px solid transparent;
-				border-top: 10px solid $whiteColor;
+				border-top: 10px solid $color-white;
 				position: absolute;
 				bottom: -10px;
 				left: 50%;
@@ -1423,7 +1418,7 @@
 		padding: 0.625em 0.625em 1.25em;
 		border-radius: 0.375em;
 		box-shadow: 0px 0.625em 1.875em $primaryColor2Light3;
-		background-color: $whiteColor;
+		background-color: $color-white;
 		min-width: 270px;
 		max-width: 270px;
 		min-height: 102px;
@@ -1434,7 +1429,7 @@
 			height: 0px;
 			border-left: 10px solid transparent;
 			border-right: 10px solid transparent;
-			border-bottom: 10px solid $whiteColor;
+			border-bottom: 10px solid $color-white;
 			position: absolute;
 			top: -10px;
 			left: 50%;
@@ -1510,7 +1505,7 @@
 }
 /**people more button **/
 .MuiButtonBase-root.people-feedback-btn {
-	background: $whiteColor;
+	background: $color-white;
 	border: 1px solid $color-input-fieldLight1;
 	border-radius: 50px;
 	font-size: $fontSize4;
@@ -1520,7 +1515,7 @@
 	min-width: 6.42em;
 	font-weight: normal;
 	&:hover {
-		background: $whiteColor;
+		background: $color-white;
 	}
 	svg {
 		width: 1.21em;
@@ -1581,13 +1576,13 @@
 		font-size: $fontSize5;
 		font-family: $FontFamilyPrimary;
 		text-align: center;
-		color: $whiteColor;
+		color: $color-white;
 		line-height: 20px;
 		@include border-radius(0px 3px 3px 0px);
 		border: 0px !important;
 	}
 	.target-helper {
-		color: $whiteColor;
+		color: $color-white;
 		.text-div {
 			width: 100%;
 			height: 100%;
@@ -1639,7 +1634,7 @@
 	}
 	.orphan-card {
 		border-radius: 0;
-		background: $whiteColor;
+		background: $color-white;
 		border-radius: 6px;
 	}
 	.MuiIconButton-root.connect-icon {
@@ -1746,7 +1741,7 @@
 		max-height: auto;
 		overflow: initial;
 		.contributor-details-inner {
-			background: $whiteColor;
+			background: $color-white;
 			box-shadow: 0px 0px 30px $primaryColor2Light2;
 			border-radius: 0.375em;
 			min-width: 300px !important;
@@ -1797,7 +1792,7 @@
 		max-height: auto;
 		overflow: initial;
 		.contributor-details-inner {
-			background: $whiteColor;
+			background: $color-white;
 			box-shadow: 0px 0px 30px $primaryColor2Light2;
 			border-radius: 0.375em;
 			min-width: 440px !important;
@@ -1828,7 +1823,7 @@
 	width: 11.25em;
 	height: 8.125em;
 	background: #e8f5ff;
-	border: 1px solid $color-border-card;
+	border: 1px solid $color-border-tile;
 	@include border-radius(6px);
 	box-shadow: 0px 10px 30px $primaryColor2Light2;
 	overflow: hidden;

@@ -116,7 +116,7 @@
 			cursor: pointer;
 			@include transition-default;
 			&:hover {
-				background: $whiteColor;
+				background: $color-white;
 				.expand-txt {
 					opacity: 1;
 					font-size: 12px;
@@ -160,12 +160,12 @@
 							margin-right: 7px;
 							height: auto;
 							padding: 0px;
-							background: #feede3;
-							border: 1px solid #fdd4bd;
+							background: $color-okr-highlighter;
+							border: 1px solid $color-border-info;
 							.MuiChip-label {
 								font-size: $fontSize6 !important;
 								font-weight: $fontBold;
-								color: #cb6228;
+								color: $color-tags;
 								line-height: $lineHeight5;
 								text-transform: uppercase;
 							}
@@ -288,7 +288,7 @@
 								background: $color-input-field;
 								svg {
 									path {
-										fill: $whiteColor;
+										fill: $color-white;
 									}
 								}
 								&:hover {
@@ -343,7 +343,7 @@
 			padding: 0.3125em;
 			position: relative;
 			@include transition-default;
-			background-color: $whiteColor;
+			background-color: $color-white;
 			@include border-radius(0.375em);
 			@include box-shadow(0px 0px 5px $primaryColor2Light2);
 			border: 2px solid transparent;
@@ -490,7 +490,7 @@
 			&.show-highlighted {
 				.my-obj-listing-inner,
 				ul {
-					background-color: #fff5ef !important;
+					background-color: $color-okr-highlighter !important;
 				}
 				ul {
 					box-shadow: 0px 10px 30px rgba(41, 41, 41, 0.2) !important;
@@ -642,8 +642,8 @@
 					width: 10px;
 					height: 10px;
 					path {
-						fill: $whiteColor;
-						stroke: $whiteColor;
+						fill: $color-white;
+						stroke: $color-white;
 					}
 				}
 			}
@@ -676,7 +676,7 @@
 					background: #e5eabe;
 					color: #798902;
 					@include border-radius(12px);
-					border: 1.4px solid #fff;
+					border: 1.4px solid $color-white;
 				}
 				.MuiChip-icon {
 					margin-left: 10px;
@@ -686,8 +686,8 @@
 		}
 		&.newly-highlighted {
 			.my-obj-listing-inner {
-				background-color: #fff5ef !important;
-				border: 2px solid #efd4c4;
+				background-color: $color-okr-highlighter !important;
+				border: 2px solid $color-border-info;
 			}
 		}
 		.okr-field-actions {
@@ -724,7 +724,7 @@
 	&.newly-highlighted-kr {
 		.my-obj-listing-inner,
 		ul {
-			background-color: #fff5ef !important;
+			background-color: $color-okr-highlighter !important;
 		}
 	}
 }
@@ -1111,12 +1111,12 @@
 				}
 			}
 			&.Mui-error {
-				border-bottom: 1.4px solid $color-info-errormsg;
+				border-bottom: 1.4px solid $color-text-info;
 				.MuiFormLabel-root {
-					color: $color-info-errormsg !important;
+					color: $color-text-info !important;
 				}
 				&:hover {
-					border-bottom: 1.4px solid $color-info-errormsg;
+					border-bottom: 1.4px solid $color-text-info;
 				}
 			}
 		}
@@ -1126,7 +1126,7 @@
 		.MuiFormLabel-root {
 			font-size: 16px;
 			line-height: 22px;
-			color: #292929;
+			color: $primaryColor2;
 			padding-bottom: 0.5em;
 		}
 		.MuiBox-root {
@@ -1143,7 +1143,7 @@
 				margin: 0 2em;
 				align-items: flex-end;
 				padding-bottom: 0 !important;
-				color: #292929;
+				color: $primaryColor2;
 			}
 			svg {
 				margin-right: 0.375em;
@@ -1167,7 +1167,7 @@
 	padding: 0.625em 0.625em 1.25em;
 	border-radius: 0.375em;
 	box-shadow: 0px 0.625em 1.875em $primaryColor2Light3;
-	background-color: $whiteColor;
+	background-color: $color-white;
 	min-width: 280px;
 	max-width: 280px;
 	min-height: 102px;
@@ -1177,7 +1177,7 @@
 		height: 0px;
 		border-left: 10px solid transparent;
 		border-right: 10px solid transparent;
-		border-bottom: 10px solid $whiteColor;
+		border-bottom: 10px solid $color-white;
 		position: absolute;
 		top: -10px;
 		left: 50%;
@@ -1193,7 +1193,7 @@
 			height: 0px;
 			border-left: 10px solid transparent;
 			border-right: 10px solid transparent;
-			border-top: 10px solid $whiteColor;
+			border-top: 10px solid $color-white;
 			position: absolute;
 			bottom: -10px;
 			left: 50%;
@@ -1307,7 +1307,7 @@
 				.MuiSwitch-thumb {
 					width: 10px;
 					height: 10px;
-					background: $whiteColor;
+					background: $color-white;
 				}
 			}
 		}
@@ -1387,7 +1387,7 @@
 			.MuiSlider-track {
 				height: 6px;
 				@include border-radius(6px);
-				//background: $color-info-errormsg; // commented for color coding slider
+				//background: $color-text-info; // commented for color coding slider
 			}
 			.Mui-disabled {
 				display: none;
@@ -1398,7 +1398,7 @@
 				margin-top: -7px;
 				margin-left: -5px;
 				top: 50%;
-				background: $whiteColor;
+				background: $color-white;
 				border: 1px solid $color-input-field;
 				opacity: 0.5;
 			}
@@ -1470,7 +1470,7 @@
 					width: 0.875em;
 					height: 0.875em;
 					path {
-						fill: $whiteColor;
+						fill: $color-white;
 					}
 				}
 				&.add-cfr-cancel {
@@ -1563,7 +1563,7 @@
 			padding-top: 6px;
 		}
 		&.sticky-header {
-			background: $whiteColor;
+			background: $color-white;
 			padding: 8px 4%;
 			width: 100%;
 			z-index: 9990;
@@ -1760,7 +1760,7 @@
 
 .okr-description-popup {
 	z-index: 9999;
-	background: $whiteColor;
+	background: $color-white;
 	box-shadow: 0px 10px 30px $primaryColor2Light3;
 	border-radius: 0.375em;
 	padding: 0.625em;
@@ -1772,7 +1772,7 @@
 		height: 0px;
 		border-left: 10px solid transparent;
 		border-right: 10px solid transparent;
-		border-bottom: 10px solid $whiteColor;
+		border-bottom: 10px solid $color-white;
 		position: absolute;
 		top: -10px;
 		left: 67px;
@@ -1790,7 +1790,7 @@
 			height: 0px;
 			border-left: 10px solid transparent;
 			border-right: 10px solid transparent;
-			border-top: 10px solid $whiteColor;
+			border-top: 10px solid $color-white;
 			position: absolute;
 			bottom: -10px;
 			left: 64px;
@@ -1822,7 +1822,7 @@
 			bottom: 8px;
 			pointer-events: none;
 			width: 19px;
-			background-color: $whiteColor;
+			background-color: $color-white;
 			height: 20px;*/
 		}
 	}
@@ -1975,97 +1975,6 @@
 		}
 	}
 }
-/* OKR Listing tabs css*/
-// .okr-tabs {
-// 	margin-right: 1em;
-// 	min-height: 60px;
-// 	.Mui-disabled {
-// 		opacity: 1;
-// 	}
-// 	.MuiTab-root {
-// 		min-width: auto;
-// 		min-height: 60px;
-// 		opacity: 1;
-// 		font-size: 1em;
-// 		margin: 0 0.5em;
-// 		.MuiTab-wrapper {
-// 			@include flex;
-// 			align-items: center;
-// 			flex-direction: unset;
-// 			svg {
-// 				width: 1em;
-// 				height: 1em;
-// 				margin: 0 0.3125em 0 0;
-// 			}
-// 		}
-// 		&.Mui-selected {
-// 			color: $primaryColor1;
-// 			svg {
-// 				path {
-// 					fill: $primaryColor1;
-// 				}
-// 			}
-// 		}
-// 		&.org-chart-tab {
-// 			@include flex;
-// 			align-items: center;
-// 			margin-top: 1.25em;
-// 			min-width: auto;
-// 			max-width: 32px;
-// 			width: 32px;
-// 			height: 32px;
-// 			min-height: auto !important;
-// 			padding: 0;
-// 			border: 1.4px solid $otherColor17Light1;
-// 			background-color: $whiteColor;
-// 			@include border-radius(100%);
-// 			.MuiTab-wrapper {
-// 				svg {
-// 					width: 16px;
-// 					height: 16px;
-// 					margin: 0.325em 0 0;
-// 				}
-// 			}
-// 			&:hover,
-// 			&.Mui-selected {
-// 				background-color: #d5e7fd;
-// 				border-color: $primaryColor1;
-// 				.MuiTab-wrapper {
-// 					svg {
-// 						path {
-// 							fill: $primaryColor1;
-// 						}
-// 						circle {
-// 							stroke: $primaryColor1;
-// 						}
-// 					}
-// 				}
-// 			}
-// 		}
-// 		&.check-ins-tab {
-// 			.MuiBadge-badge {
-// 				margin-right: -4px;
-// 				svg {
-// 					width: auto;
-// 					height: auto;
-// 					path {
-// 						fill: $whiteColor;
-// 						&:first-child {
-// 							fill: #cd6830;
-// 						}
-// 					}
-// 				}
-// 				&::after {
-// 					display: none;
-// 				}
-// 			}
-// 		}
-// 	}
-// 	.MuiTabs-indicator {
-// 		height: 3px;
-// 		background-color: $primaryColor1;
-// 	}
-// }
 
 .okr-right-panel.add-contributor-panel {
 	.drawer-footer-actions + .drawer-footer-actions {
@@ -2106,12 +2015,12 @@
 				}
 				.contributor-info {
 					p {
-						color: #292929;
+						color: $primaryColor2;
 						font-weight: 500;
 					}
 					p.secondary-text-div {
 						font-size: 12px;
-						color: #292929;
+						color: $primaryColor2;
 					}
 				}
 			}
@@ -2158,7 +2067,7 @@
 				}
 			}
 			.k-animation-container.k-animation-container-relative {
-				border-left: 1px solid #000;
+				border-left: 1px solid $primaryColor2;
 				margin-left: 0.35em;
 			}
 		}
@@ -2236,12 +2145,12 @@
 	overflow: visible !important;
 	&.e-hover {
 		& > .e-fullrow {
-			// background-color: $otherColor44;
+			// background-color: $color-expanded-tiles;
 			z-index: -999;
 		}
 	}
 	.e-fullrow {
-		// background-color: $otherColor44;
+		// background-color: $color-expanded-tiles;
 		z-index: -999;
 	}
 }
@@ -2333,7 +2242,7 @@
 	left: 22px;
 	width: 15px;
 	height: 1px;
-	background: #a1abb9;
+	background: $color-input-field;
 	display: none;
 }
 .teams-list ul li.Mui-expanded::before {
@@ -2343,7 +2252,7 @@
 	left: 21px;
 	width: 1px;
 	height: calc(100% - 75px);
-	background: #a1abb9;
+	background: $color-input-field;
 	z-index: 9999;
 }
 .teams-list ul li.Mui-expanded {
@@ -2393,7 +2302,7 @@
 			width: 65%;
 		}
 		.checkall {
-			color: #39a3fa;
+			color: $primaryColor1;
 			font-weight: 400;
 		}
 	}
@@ -2453,7 +2362,7 @@
 }
 .select-all .e-checkbox-wrapper:hover .e-label,
 .select-all .e-css.e-checkbox-wrapper:hover .e-label {
-	color: #39a3fa;
+	color: $primaryColor1;
 }
 .teams-loader {
 	min-height: 110px;
@@ -2472,9 +2381,9 @@
 .e-css.e-checkbox-wrapper .e-frame.e-check,
 .teams-list .e-checkbox-wrapper:hover .e-frame.e-check,
 .e-css.e-checkbox-wrapper:hover .e-frame.e-check {
-	background-color: #39a3fa !important;
+	background-color: $primaryColor1 !important;
 	border-color: transparent;
-	color: #fff;
+	color: $color-white;
 }
 
 .select-all {
@@ -2482,17 +2391,17 @@
 	padding-top: 1em;
 	padding-bottom: 0.5em;
 	.e-check {
-		background-color: #39a3fa !important;
+		background-color: $primaryColor1 !important;
 	}
 	span.e-label {
-		color: #39a3fa;
+		color: $primaryColor1;
 		font-size: 14px;
 	}
 }
 .teams-chips {
 	.MuiChip-deleteIcon,
 	.delete-icon {
-		color: #292929;
+		color: $primaryColor2;
 		width: 18px;
 		cursor: pointer;
 		height: 18px;
@@ -2570,7 +2479,7 @@ span.text-name {
 	font-size: 12px;
 	vertical-align: bottom;
 	cursor: pointer;
-	color: #292929;
+	color: $primaryColor2;
 	font-weight: 700;
 }
 .edit-tree {
@@ -2596,229 +2505,6 @@ span.text-name {
 	max-width: unset;
 }
 
-// .okr-card-main {
-// 	width: 100%;
-// 	grid-template-columns: repeat(3, 1fr);
-// 	grid-column-gap: 1.25em;
-// 	display: grid;
-// }
-// .okr-tabpanel-card {
-// 	margin-top: 1.375em;
-// 	border-radius: 6px;
-// 	min-height: 157px;
-// 	background: $whiteColor;
-// 	@include flex;
-// 	flex-direction: column;
-// 	justify-content: space-between;
-// 	@include box-shadow(0px 0px 5px $primaryColor2Light2);
-// 	&.feedbackDrawer {
-// 		@include box-shadow(0px 0px 0px $primaryColor2Light2);
-// 		min-height: auto;
-// 		margin-top: 0;
-// 		.okr-tabpanel-card-top {
-// 			padding: 0;
-// 		}
-// 	}
-// 	.okr-tabpanel-card-top {
-// 		@include flex;
-// 		justify-content: space-between;
-// 		padding: 1.25em;
-// 		.user-info-details {
-// 			@include flex;
-// 		}
-// 		.MuiAvatar-colorDefault {
-// 			font-weight: $fontMedium;
-// 		}
-// 		.user-info-text {
-// 			margin-left: 0.75em;
-// 			a {
-// 				color: $primaryColor1;
-// 				text-decoration: underline;
-// 			}
-// 			.contribution-text {
-// 				padding: 0.25em 0 1em;
-// 				font-weight: $fontBold;
-// 			}
-// 		}
-// 		.okr-tabpanel-card-actions {
-// 			@include flex;
-// 			.kebab-icon {
-// 				margin-top: -0.75em;
-// 				margin-right: -1.1em;
-// 			}
-// 			.progressChart {
-// 				max-width: 3.625em;
-// 				.CircularProgressbar {
-// 					.CircularProgressbar-text {
-// 						font-size: 20px !important;
-// 						font-weight: bold;
-// 						font-family: $FontFamilyPrimary;
-// 					}
-// 				}
-// 			}
-// 		}
-// 	}
-// 	.okr-tabpanel-card-bottom {
-// 		padding: 0.75em 1.25em;
-// 		.user-progress-text {
-// 			@include flex;
-// 			justify-content: space-between;
-// 			align-items: center;
-// 			height: 2.25em;
-// 			.MuiTypography-body2 {
-// 				font-weight: $fontBold;
-// 				&.progress-not-started {
-// 					color: $color-info-errormsg;
-// 				}
-// 				&.progress-started {
-// 					color: $primaryColor1;
-// 					@include flex;
-// 					align-items: center;
-// 					cursor: pointer;
-// 					svg {
-// 						margin-right: 0.25em;
-// 					}
-// 				}
-// 			}
-// 		}
-// 		.user-progress-bar {
-// 			button {
-// 				padding: 0;
-// 				border: none;
-// 				background: transparent;
-// 				width: 100%;
-// 				text-align: left;
-// 			}
-// 			.MuiSlider-root {
-// 				padding: 0;
-// 				height: 15px;
-// 				display: block;
-// 				.MuiSlider-rail {
-// 					height: 15px;
-// 					opacity: 1;
-// 					background: $otherColor28;
-// 					@include border-radius(15px);
-// 				}
-// 				.MuiSlider-track {
-// 					height: 15px;
-// 					@include border-radius(15px);
-// 				}
-// 				.Mui-disabled {
-// 					display: none;
-// 				}
-// 				.MuiSlider-thumb {
-// 					width: 14px;
-// 					height: 14px;
-// 					margin-top: -7px;
-// 					margin-left: -5px;
-// 					top: 50%;
-// 					background: $whiteColor;
-// 					border: 1px solid $color-input-field;
-// 					opacity: 0.5;
-// 				}
-// 				&.grey {
-// 					.MuiSlider-track {
-// 						background-color: #bdbdbd;
-// 					}
-// 				}
-// 				&.green {
-// 					.MuiSlider-track {
-// 						background-color: #60a917;
-// 					}
-// 				}
-// 				&.yellow {
-// 					.MuiSlider-track {
-// 						background-color: #ff9401;
-// 					}
-// 				}
-// 				&.red {
-// 					.MuiSlider-track {
-// 						background-color: #ff0000;
-// 					}
-// 				}
-// 			}
-// 		}
-// 		.tabpanel-okr-counts {
-// 			@include flex;
-// 			justify-content: space-between;
-// 			padding-top: 0.25em;
-// 		}
-// 	}
-// 	.okr-counts-text {
-// 		@include flex;
-// 		.MuiTypography-body2 {
-// 			font-weight: $fontBold;
-// 			padding-right: 10px;
-// 			margin-right: 5px;
-// 			position: relative;
-// 			&:after {
-// 				position: absolute;
-// 				right: 0;
-// 				top: 50%;
-// 				transform: translateY(-50%);
-// 				width: 5px;
-// 				height: 5px;
-// 				content: '';
-// 				background: $color-input-field;
-// 				@include border-radius(10px);
-// 			}
-// 			&:last-child {
-// 				&:after {
-// 					display: none;
-// 				}
-// 			}
-// 		}
-// 	}
-// 	.user-count-txt {
-// 		@include flex;
-// 		align-items: center;
-// 		svg {
-// 			margin-right: 0.2em;
-// 			width: 12px;
-// 		}
-// 	}
-// 	.direct-reports-bottom {
-// 		@include flex;
-// 		justify-content: space-between;
-// 		align-items: center;
-// 		padding: 0.75em 1.25em;
-// 		border-top: 1px solid $otherColor28;
-// 		.teams-tags {
-// 			.team-tag {
-// 				@include flex;
-// 				@include border-radius(3px);
-// 				overflow: hidden;
-// 				.MuiTypography-body2 {
-// 					padding: 0.2em 0.45em;
-// 					font-weight: $fontBold;
-// 				}
-// 				&.recruitment-tag {
-// 					background: #fce1ce;
-// 					.MuiTypography-body2 {
-// 						color: #df6321;
-// 					}
-// 				}
-// 				&.performance-tag {
-// 					background: #e8e8a5;
-// 					.MuiTypography-body2 {
-// 						color: #798819;
-// 					}
-// 				}
-// 				.team-progress {
-// 					.MuiTypography-body2 {
-// 						color: $whiteColor;
-// 					}
-// 					&.red {
-// 						background: $color-info-errormsg;
-// 					}
-// 				}
-// 				.team-tag-text {
-// 					max-width: 100px;
-// 				}
-// 			}
-// 		}
-// 	}
-// }
 .kr-tree {
 	max-height: 635px;
 }
@@ -2828,7 +2514,7 @@ span.text-name {
 }
 .error-span {
 	display: block;
-	color: #f44336;
+	color: $color-text-info;
 	margin: 0;
 	font-size: 0.75rem;
 	margin-top: 3px;
@@ -2846,7 +2532,7 @@ span.text-name {
 }
 .error-metric {
 	display: block;
-	color: #f44336;
+	color: $color-text-info;
 	margin: 0;
 	font-size: 0.75rem;
 	margin-top: 3px;
@@ -2919,12 +2605,12 @@ span.text-name {
 			}
 		}
 		&.Mui-error {
-			border-bottom: 1.4px solid $color-info-errormsg;
+			border-bottom: 1.4px solid $color-text-info;
 			.MuiFormLabel-root {
-				color: $color-info-errormsg !important;
+				color: $color-text-info !important;
 			}
 			&:hover {
-				border-bottom: 1.4px solid $color-info-errormsg;
+				border-bottom: 1.4px solid $color-text-info;
 			}
 		}
 	}
@@ -2950,7 +2636,7 @@ span.text-name {
 	overflow-y: unset;
 	.link_objective_main {
 		position: relative;
-		background-color: $whiteColor;
+		background-color: $color-white;
 		border-radius: 6px 6px 0 0;
 		.disp-none {
 			display: none;
@@ -2982,7 +2668,7 @@ span.text-name {
 		}
 		.link-objective-search-users {
 			width: 100%;
-			background-color: #fff;
+			background-color: $color-white;
 			box-shadow: 0px 10px 30px $primaryColor2Light3;
 			border-radius: 6px;
 			max-height: 306px;
@@ -3005,7 +2691,7 @@ span.text-name {
 		}
 		.linking-objective-content {
 			position: absolute;
-			background-color: #fff;
+			background-color: $color-white;
 			min-height: 306px;
 			box-shadow: 0px 10px 30px $primaryColor2Light3;
 			width: 100%;
@@ -3021,12 +2707,12 @@ span.text-name {
 				border-bottom: 1.4px solid $color-hover;
 				font-size: 14px;
 				font-weight: 400;
-				color: #292929;
+				color: $primaryColor2;
 				.okr-tabs .MuiTab-root {
 					min-height: 40px;
 				}
 				.okr-tabs .MuiTab-root:last-child {
-					color: #39a3fa;
+					color: $primaryColor1;
 					cursor: default;
 					.MuiTouchRipple-root {
 						display: none;
@@ -3063,12 +2749,12 @@ span.text-name {
 						}
 						.quarter-chip {
 							background: #e3e5e5;
-							color: #292929;
+							color: $primaryColor2;
 						}
-						.management-chip {
-							background: #e5eabe;
-							color: #798902;
-						}
+						// .management-chip {
+						// 	background: #e5eabe;
+						// 	color: #798902;
+						// }
 					}
 				}
 				.objective-ul li p:first-child {
@@ -3100,10 +2786,10 @@ span.text-name {
 		align-items: center;
 		p:first-child {
 			font-weight: 500;
-			color: #292929;
+			color: $primaryColor2;
 		}
 		p {
-			color: #292929;
+			color: $primaryColor2;
 		}
 	}
 	.selected-user-link {
@@ -3138,7 +2824,7 @@ span.text-name {
 		font-size: 14px;
 		font-style: italic;
 		font-weight: 500;
-		color: #292929;
+		color: $primaryColor2;
 		opacity: 0.5;
 		padding-left: 1.25em;
 	}
@@ -3172,10 +2858,10 @@ span.text-name {
 					background: #e3e5e5;
 					color: $primaryColor2;
 				}
-				.management-chip {
-					background: #e5eabe;
-					color: #798902;
-				}
+				// .management-chip {
+				// 	background: #e5eabe;
+				// 	color: #798902;
+				// }
 			}
 		}
 	}
@@ -3250,8 +2936,8 @@ span.text-name {
 				.teams-chips {
 					margin-top: 0.3em;
 					.chip {
-						background: #fde1cd;
-						color: #e1630b;
+						background: $color-bg-info;
+						color: $color-tags;
 					}
 				}
 			}
@@ -3293,7 +2979,7 @@ span.text-name {
 		}
 		.active.Mui-disabled {
 			.MuiButton-label {
-				color: #292929;
+				color: $primaryColor2;
 			}
 		}
 	}
@@ -3309,7 +2995,7 @@ span.text-name {
 
 .delta-settings span.red-text,
 .scoreCount span.red-text {
-	color: $color-info-errormsg;
+	color: $color-text-info;
 }
 .coach-toggle {
 	.MuiSwitch-root {
@@ -3329,7 +3015,7 @@ span.text-name {
 		.MuiSwitch-thumb {
 			width: 10px;
 			height: 10px;
-			background: $whiteColor;
+			background: $color-white;
 		}
 	}
 	.MuiSwitch-track {
@@ -3534,13 +3220,13 @@ span.text-name {
 							padding: 0 0.5em;
 							font-size: $fontSize6;
 							font-weight: $fontBold;
-							background: $otherColor48;
+							background: $color-hover;
 							@include border-radius(3px);
 						}
 						.MuiCheckbox-root.Mui-disabled {
 							svg {
 								path {
-									fill: #afafaf !important;
+									fill: $color-hover !important;
 								}
 							}
 						}
@@ -3749,7 +3435,7 @@ span.text-name {
 		min-height: 102px;
 		border-radius: 0.375em;
 		box-shadow: 0px 0.625em 1.875em $primaryColor2Light3;
-		background-color: $whiteColor;
+		background-color: $color-white;
 		overflow: unset;
 		&:before {
 			content: '';
@@ -3757,7 +3443,7 @@ span.text-name {
 			height: 0px;
 			border-left: 10px solid transparent;
 			border-right: 10px solid transparent;
-			border-bottom: 10px solid $whiteColor;
+			border-bottom: 10px solid $color-white;
 			position: absolute;
 			top: -10px;
 			left: 50%;
@@ -3800,12 +3486,12 @@ span.text-name {
 }
 .contributors-chip {
 	.no-background {
-		background-color: $whiteColor !important;
+		background-color: $color-white !important;
 	}
 }
 .okr-filter.deltaKr {
 	ul li:hover {
-		background: $whiteColor;
+		background: $color-white;
 	}
 	.employeeDetail {
 		margin-top: 5px;
@@ -3824,7 +3510,7 @@ span.text-name {
 		.label-contributor-add {
 			margin-left: 0.3em;
 			padding: 0px !important;
-			color: #292929;
+			color: $primaryColor2;
 		}
 	}
 	.kr-no-contributors-text {
@@ -3841,7 +3527,7 @@ span.external-user {
 	flex-direction: row;
 	font-size: 12px;
 	font-weight: 500;
-	color: #292929;
+	color: $primaryColor2;
 	padding: 0.7em 0em 0.5em 1em;
 	svg {
 		margin-right: 0.6em;
@@ -3886,7 +3572,7 @@ body .MuiPopover-root {
 }
 .error-txt-validation-message {
 	display: block;
-	color: #f44336;
+	color: $color-text-info;
 	margin: 0;
 	font-size: 0.75rem;
 	margin-top: 3px;
@@ -3916,14 +3602,14 @@ body .MuiPopover-root {
 .teams-select-all {
 	span {
 		font-weight: 500;
-		color: #000;
+		color: $primaryColor2;
 	}
 }
 .add-kr-textfield,
 .okr-drag-wrap {
 	.okr-field-actions {
 		.MuiButton-text.settings-btn-error {
-			color: $color-info-errormsg;
+			color: $color-text-info;
 			.icon {
 				@include animation(rotation 2s linear infinite);
 				//animation-iteration-count: infinite;
@@ -3931,7 +3617,7 @@ body .MuiPopover-root {
 				svg {
 					margin-right: 0px;
 					path {
-						fill: $color-info-errormsg;
+						fill: $color-text-info;
 					}
 				}
 			}

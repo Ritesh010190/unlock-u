@@ -18,7 +18,7 @@
 		position: absolute;
 		width: 50em;
 		min-height: 28.75em;
-		background: $whiteColor;
+		background: $color-white;
 		@include border-radius(6px);
 		@include box-shadow(0px 0px 60px $primaryColor2Light3);
 		.skip-btn {
@@ -83,7 +83,7 @@
 			font-size: 1em;
 			line-height: 1.25em;
 			font-family: $FontFamilyPrimary;
-			color: $whiteColor;
+			color: $color-white;
 			width: auto;
 			&:before,
 			&:after {
@@ -158,7 +158,7 @@
 					}
 				}
 				.slide-video {
-					background: $whiteColor;
+					background: $color-white;
 					width: 50%;
 					max-width: 21.5625em;
 					min-height: 14.9375em;
@@ -278,7 +278,7 @@
 							transform: rotate(-44deg);
 							opacity: 0.9;
 							path {
-								fill: #292929;
+								fill: $primaryColor2;
 							}
 						}
 						.MuiTypography-body1 {
@@ -425,7 +425,7 @@
 							background-color: $primaryColor1;
 							border: 1px solid $primaryColor1;
 							@include box-shadow(5px 8px 24px rgba(62, 162, 229, 0.5));
-							color: $whiteColor;
+							color: $color-white;
 						}
 					}
 				}
@@ -472,7 +472,7 @@
 		margin-left: -0.9375em;
 	}
 	.MuiTypography-body1 {
-		color: $whiteColor;
+		color: $color-white;
 	}
 	&::before {
 		width: 0.75em;
@@ -568,7 +568,7 @@
 			//background: none;
 			svg {
 				path {
-					fill: #fff;
+					fill: $color-white;
 				}
 			}
 		}
@@ -582,7 +582,7 @@
 		padding: 0 1.375em;
 		bottom: 1.625em;
 		.MuiButton-text {
-			color: $whiteColor;
+			color: $color-white;
 			padding: 0;
 			&:hover {
 				background: none;
@@ -625,7 +625,7 @@
 			display: none;
 		}
 		.MuiTypography-body1 {
-			color: $whiteColor;
+			color: $color-white;
 			font-size: $fontSize5;
 			line-height: 16px;
 			svg {
@@ -690,7 +690,7 @@
 		max-width: 350px;
 		//min-height: 163px;
 		.MuiTypography-body1 {
-			color: $whiteColor;
+			color: $color-white;
 			font-weight: 500;
 		}
 		.guided-intro {
@@ -703,14 +703,14 @@
 		.button-white-bg {
 			@include border-radius(30px);
 			color: $primaryColor1;
-			background: $whiteColor;
+			background: $color-white;
 			padding: 0.25em 1.09375em;
 			@include transition-default;
 			border: 0px solid $primaryColor1;
 			margin-top: 1.0625em;
 			line-height: 27px;
 			&:hover {
-				background: $whiteColor;
+				background: $color-white;
 			}
 		}
 		.action-area {
@@ -784,7 +784,7 @@
 		display: none;
 	}
 	.MuiTypography-body1 {
-		color: $whiteColor;
+		color: $color-white;
 		line-height: 24px;
 		svg {
 			vertical-align: text-bottom;

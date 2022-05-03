@@ -51,15 +51,15 @@
 			.report-filter-btn {
 				padding: 0.375em 1em;
 				font-size: $fontSize4;
-				background: #deecfe;
+				background: $color-bg-filterbtn;
 				border: 1.4px solid $color-border-tile;
 				@include border-radius(43px);
 				svg {
 					margin-right: 0.5em;
 				}
 				&.active {
-					background: $whiteColor;
-					border-color: $whiteColor;
+					background: $color-white;
+					border-color: $color-white;
 					@include default-shadow;
 				}
 			}
@@ -70,7 +70,7 @@
 		margin-bottom: 2.25em;
 		@include flex;
 		@include justify-content('space-between');
-		background: $whiteColor;
+		background: $color-white;
 		border: 1.4px solid $color-border-tile;
 		@include border-radius(6px);
 		.MuiTypography-h4 {
@@ -132,7 +132,7 @@
 			}
 			&.menu-open {
 				.MuiTab-wrapper {
-					background: $whiteColor;
+					background: $color-white;
 					@include border-radius(28px);
 					@include box-shadow(0px 0px 10px -2px $primaryColor2Light1);
 				}

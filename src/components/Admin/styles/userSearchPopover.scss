@@ -97,7 +97,7 @@
 .user-quick-search-type1 {
 	position: relative;
 	.user-quick-search-popover {
-		background: $whiteColor;
+		background: $color-white;
 		@include box-shadow(2px 2px 30px $primaryColor2Light1);
 		@include border-radius(6px);
 		position: absolute !important;
@@ -109,7 +109,7 @@
 		.connnector-icon {
 			width: 0.6875em;
 			height: 8px;
-			background: $whiteColor;
+			background: $color-white;
 			position: absolute;
 			top: -8px;
 			left: 40px;
@@ -123,7 +123,7 @@
 				right: -1em;
 				top: 0px;
 				@include border-radius(50%);
-				border: 0 solid $whiteColor;
+				border: 0 solid $color-white;
 				border-width: 0 8px 0 0;
 				@include transform(rotate(180deg));
 			}
@@ -140,7 +140,7 @@
 					&:first-child {
 						padding: 0 1.25em;
 						z-index: 9;
-						background: $whiteColor;
+						background: $color-white;
 					}
 				}
 			}
@@ -153,7 +153,7 @@
 				margin-bottom: 0.8125em;
 			}
 			.rbt-menu.dropdown-menu#async-pagination {
-				background: $whiteColor !important;
+				background: $color-white !important;
 				@include box-shadow(2px 2px 30px $primaryColor2Light1);
 				margin-top: 0.8125em !important;
 				margin-left: -1.25em;

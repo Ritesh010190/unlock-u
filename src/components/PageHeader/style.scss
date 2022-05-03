@@ -45,7 +45,7 @@
 						position: absolute;
 						right: 1.25em;
 						top: -0.4em;
-						background: $whiteColor;
+						background: $color-white;
 						transform: rotate(45deg);
 					}
 					&:hover {
@@ -108,7 +108,7 @@
 }
 .people-view-wrapper {
 	.people-feedback-btn {
-		background: $whiteColor;
+		background: $color-white;
 		border: 1px solid $color-input-fieldLight1;
 		border-radius: 50px;
 		font-size: $fontSize4;
@@ -118,7 +118,7 @@
 		min-width: 6.42em;
 		font-weight: normal;
 		&:hover {
-			background: $whiteColor;
+			background: $color-white;
 		}
 		svg {
 			width: 1.21em;

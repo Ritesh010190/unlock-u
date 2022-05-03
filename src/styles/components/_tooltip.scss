@@ -5,7 +5,7 @@ body {
 			background: $primaryColor2;
 			font-family: $FontFamilyPrimary;
 			@include tooltip-shadow;
-			color: $whiteColor;
+			color: $color-white;
 			font-size: $fontSize5;
 			font-weight: $fontMedium;
 			line-height: $lineHeight5;
@@ -28,7 +28,7 @@ body {
 			}
 		}
 		.MuiTypography-root {
-			color: $whiteColor;
+			color: $color-white;
 			font-size: $fontSize5;
 			font-weight: $fontMedium;
 			line-height: $lineHeight5;

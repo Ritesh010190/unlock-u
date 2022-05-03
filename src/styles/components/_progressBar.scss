@@ -20,7 +20,7 @@
 			.MuiSlider-rail {
 				height: 15px;
 				opacity: 1;
-				background: $otherColor28;
+				background: $color-hover;
 				@include border-radius(15px);
 			}
 			.MuiSlider-track {
@@ -36,7 +36,7 @@
 				margin-top: -7px;
 				margin-left: -5px;
 				top: 50%;
-				background: $whiteColor;
+				background: $color-white;
 				border: 1px solid $color-input-field;
 				opacity: 0.5;
 			}
@@ -58,7 +58,7 @@
 			.MuiSlider-rail {
 				height: 6px;
 				opacity: 1;
-				background: $otherColor28;
+				background: $color-hover;
 				@include border-radius(15px);
 			}
 			.MuiSlider-track {

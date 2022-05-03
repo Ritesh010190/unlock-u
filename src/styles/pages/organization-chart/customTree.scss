@@ -25,8 +25,8 @@
 		&.highlight-node {
 			.org-node-card {
 				box-shadow: 0px 10px 20px rgba(174, 174, 174, 0.5);
-				background: $whiteColor;
-				border: 1px solid $otherColor30;
+				background: $color-white;
+				border: 1px solid $color-keyword-highlighter;
 			}
 			.view-people-map-img {
 				border: 1px solid $color-keyword-highlighter !important;
@@ -41,8 +41,8 @@
 		&.highlight-node-default {
 			.org-node-card {
 				box-shadow: 0px 10px 20px rgba(174, 174, 174, 0.5);
-				background: $whiteColor;
-				border: 1px solid $otherColor30;
+				background: $color-white;
+				border: 1px solid $color-keyword-highlighter;
 			}
 			.view-people-map-img {
 				border: 1px solid $color-keyword-highlighter !important;
@@ -67,13 +67,13 @@
 			.user-img {
 				svg {
 					path {
-						stroke: $color-text-avatar;
+						stroke: $color-tags;
 					}
 				}
 			}
 		}
 		.org-node-card {
-			background: #ffffff;
+			background: $color-white;
 			border: 1px solid $color-input-fieldLight3;
 			@include border-radius(6px);
 			box-shadow: 0px 4px 12px rgba(174, 174, 174, 0.2);
@@ -104,10 +104,10 @@
 						align-items: center;
 						justify-content: center;
 						@include border-radius(100%);
-						background: $color-bg-avatar;
+						background: $color-bg-info;
 						svg {
 							path {
-								fill: $color-text-avatar;
+								fill: $color-tags;
 							}
 						}
 					}
@@ -142,14 +142,14 @@
 					height: 40px;
 					overflow: hidden;
 					position: relative;
-					background: $color-bg-avatar;
+					background: $color-bg-info;
 					margin-bottom: 3px;
 					@include border-radius(50%);
 					img {
 						@include border-radius(50%);
 					}
 					.MuiTypography-body1 {
-						color: $color-text-avatar;
+						color: $color-tags;
 						font-size: $fontSize3;
 					}
 				}
@@ -220,7 +220,7 @@
 							border: none;
 							left: 50%;
 							transform: translateX(-50%);
-							background-color: $whiteColor;
+							background-color: $color-white;
 							background-position: center;
 							background-repeat: no-repeat;
 							background-image: url('../../../images/up-arrow.svg');
@@ -302,7 +302,7 @@
 	.current-user-parent {
 		svg {
 			path {
-				stroke: $color-text-avatar;
+				stroke: $color-tags;
 			}
 		}
 	}
@@ -311,11 +311,11 @@
 	cursor: pointer;
 	svg {
 		path {
-			fill: #292929;
+			fill: $primaryColor2;
 		}
 		g {
 			path {
-				fill: #ffffff;
+				fill: $color-white;
 			}
 		}
 	}
