@@ -37,7 +37,7 @@ export const ManageUserPermissionForm: React.FC<any> = (props) => {
 
 	return (
 		<Fragment>
-			<Tabs className='admin-tabs drawer-tabs' value={0} aria-label='Admin Tabs'>
+			<Tabs className='okr-tabs drawer-tabs' value={0} aria-label='Admin Tabs'>
 				<Tab label={t('PermissionsText')} value={0} />
 			</Tabs>
 

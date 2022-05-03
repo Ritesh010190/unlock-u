@@ -781,3 +781,15 @@ export const getSelectedTeamDetails = () => {
 	const selectedTeamDetails = JSON.parse(selectedTeam || '{}');
 	return _.isEmpty(selectedTeamDetails) ? null : selectedTeamDetails;
 };
+
+export const isCollaboratorOkr = (objective) => {
+	let isColaborator = false;
+	if (objective.myGoalsDetails && objective.myGoalsDetails.length > 0) {
+		objective.myGoalsDetails.forEach((objectiveKr) => {
+			if (objectiveKr.isCollaborator === true) {
+				isColaborator = true;
+			}
+		});
+	}
+	return isColaborator;
+};

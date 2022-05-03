@@ -527,37 +527,6 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 							)}
 						</Box>
 					)}
-					{/*krContributorDetail?.goalTypeId !== 1 && (
-						<Box className='kr-field-row kr-assign-type' {...({ ref: krAssignType } as any)}>
-							<FormLabel component='legend'>{t('KRAssignmentType')}</FormLabel>
-							{krAssignmentTypes && krAssignmentTypes.length ? (
-								<ButtonGroup
-									className='kr-btn-group assignment-btns'
-									disableElevation
-									variant='contained'
-									color='primary'
-								>
-									{krAssignmentTypes.map((item: any) => (
-										<OKRButton
-											key={`assignmentType-${item.assignmentTypeId}`}
-											className={
-												item.activeButton
-													? item.activeButton
-													: krContributorDetail.assignmentTypeId === item.assignmentTypeId
-													? 'active'
-													: ''
-											}
-											disabled={isAssignmentObjectiveDisabled(item)}
-											text={item.description}
-											handleClick={(event: any) => onHandleAssignmentTypeClick(event, item)}
-										/>
-									))}
-								</ButtonGroup>
-							) : (
-								<></>
-							)}
-						</Box>
-							)*/}
 					{1 && (
 						<Box className='kr-field-row kr-no-edit-field'>
 							<TextField

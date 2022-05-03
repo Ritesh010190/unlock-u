@@ -30,7 +30,7 @@ const AddUserDrawer: React.FC<any> = (props) => {
 
 	return (
 		<React.Fragment>
-			<Tabs className='admin-tabs drawer-tabs' value={0} aria-label='Admin Tabs'>
+			<Tabs className='okr-tabs drawer-tabs' value={0} aria-label='Admin Tabs'>
 				<Tab label={t('addUsersLabel')} value={0} />
 			</Tabs>
 			{loader && <LinearLoader data={userList.length > 0} />}

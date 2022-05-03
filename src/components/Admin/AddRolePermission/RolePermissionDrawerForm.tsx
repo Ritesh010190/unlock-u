@@ -44,12 +44,7 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 
 	return (
 		<Fragment>
-			<Tabs
-				className='admin-tabs drawer-tabs'
-				value={selectedRoleTab}
-				onChange={handleTabChange}
-				aria-label='Admin Tabs'
-			>
+			<Tabs className='okr-tabs drawer-tabs' value={selectedRoleTab} onChange={handleTabChange} aria-label='Admin Tabs'>
 				<Tab label={isEditRole ? t('editRoleDetails') : t('roleDetail')} value={0} {...a11yProps(0)} />
 				{(assignedUser.length > 0 || props.isEditRole) && (
 					<Tab

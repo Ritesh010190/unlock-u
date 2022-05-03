@@ -64,7 +64,7 @@ export const HeaderTabs: React.FC<any> = (props) => {
 
 	return (
 		<>
-			<Tabs className='admin-tabs report-tabs' value={tabSelected} onChange={handleTabChange} aria-label='Report Tabs'>
+			<Tabs className='okr-tabs report-tabs' value={tabSelected} onChange={handleTabChange} aria-label='Report Tabs'>
 				<Tab icon={<ReportsIcon />} label={t('myReportsLabel')} value={0} {...a11yProps(0)} />
 				{loggedInUserDetail.isTeamLeader !== false && (
 					<Tab
