@@ -25,45 +25,45 @@ const ProfileContent = (props) => {
 
 	const handleApiCalls = (response) => {
 		setLocalStorageItem('tokenId', JSON.stringify(response.idToken));
-		setLocalStorageItem('accessTokenId', JSON.stringify(response.accessToken));
-		// if (!signInStatus) {
-		setLocalStorageItem('signInStatus', 200);
-		const userToken = jwtDecode(getLocalStorageItem('tokenId'));
-		try {
-			props
-				.tenantAction({
-					subDomain: origin,
-					emailId: !!userToken.email ? userToken.email : accounts[0] && accounts[0].username,
-				})
-				.then((resp) => {
-					//avoid multiple calls
-					if (resp.data.status === 200) {
-						props.setFormData({ ...props.formData, loadingMessage: 'Welcome ' + accounts[0].name + '...' });
-						setTimeout(() => {
-							props.azureSignInAction({});
-						}, 3000);
-					} else {
-						if (resp && resp.data && resp.data.messageList && resp.data.messageList.record) {
-							props.setFormData({ ...props.formData, loadingMessage: resp.data.messageList.record });
-						} else {
-							props.setFormData({
-								...props.formData,
-								loadingMessage: t('userNotRegistered', { domainName: origin }),
+					setLocalStorageItem('accessTokenId', JSON.stringify(response.accessToken));
+					// if (!signInStatus) {
+					setLocalStorageItem('signInStatus', 200);
+					const userToken = jwtDecode(getLocalStorageItem('tokenId'));
+					try {
+						props
+							.tenantAction({
+								subDomain: origin,
+								emailId: !!userToken.email ? userToken.email : accounts[0] && accounts[0].username,
+							})
+							.then((resp) => {
+								//avoid multiple calls
+								if (resp.data.status === 200) {
+									props.setFormData({ ...props.formData, loadingMessage: 'Welcome ' + accounts[0].name + '...' });
+									setTimeout(() => {
+										props.azureSignInAction({});
+									}, 3000);
+								} else {
+									if (resp && resp.data && resp.data.messageList && resp.data.messageList.record) {
+										props.setFormData({ ...props.formData, loadingMessage: resp.data.messageList.record });
+									} else {
+										props.setFormData({
+											...props.formData,
+											loadingMessage: t('userNotRegistered', { domainName: origin }),
+										});
+									}
+									setTimeout(() => {
+										props.logoutUser();
+									}, 5000);
+								}
+								setLocalStorageItem(
+									'TenantId',
+									resp !== null && resp.data !== null && resp.data.entity !== null ? resp.data.entity.tenant : ''
+								);
 							});
-						}
-						setTimeout(() => {
-							props.logoutUser();
-						}, 5000);
+					} catch (err) {
+						console.log(err, 'error in try catch tenant api call');
 					}
-					setLocalStorageItem(
-						'TenantId',
-						resp !== null && resp.data !== null && resp.data.entity !== null ? resp.data.entity.tenant : ''
-					);
-				});
-		} catch (err) {
-			// console.log(err, 'error in try catch tenant api call');
-		}
-	};
+	}
 
 	useEffect(() => {
 		if (accounts && accounts[0] && isAuthenticated) {
@@ -78,16 +78,16 @@ const ProfileContent = (props) => {
 				.then((response) => {
 					handleApiCalls(response);
 				})
-			.catch((e) => {
-				instance
-					.acquireTokenRedirect({
-						...loginRequest,
-						account: accounts[0],
-					})
-					.then((response) => {
-						handleApiCalls(response);
-					});
-			});
+				.catch((e) => {
+					instance
+						.acquireTokenRedirect({
+							...loginRequest,
+							account: accounts[0],
+						})
+						.then((response) => {
+							handleApiCalls(response);
+						});
+				});
 		}
 	}, []);
 
@@ -100,6 +100,7 @@ export default function Login(props) {
 		loadingMessage: t('loading'),
 	};
 	const [formData, setFormData] = useState(staticData);
+	let multipleApiCallsStop = false;
 	const { instance } = useMsal();
 	const { enqueueSnackbar } = useSnackbar();
 	// const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
@@ -143,7 +144,7 @@ export default function Login(props) {
 					props.azureSignInAction({});
 				})
 				.catch((e) => {
-					// console.log(e);
+					console.log(e);
 				});
 		} else if (loginType === 'redirect') {
 			// handle auth redired/do all initial setup for msal
@@ -156,13 +157,13 @@ export default function Login(props) {
 					if (!accounts || !isAuthenticated) {
 						// redirect anonymous user to login page
 						instance.loginRedirect(loginRequest).catch((error) => {
-							// console.log(error);
+							console.log(error);
 						});
 					}
 				})
 				.catch((err) => {
 					// TODO: Handle errors
-					// console.log(err);
+					console.log(err);
 				});
 		}
 	};
@@ -172,7 +173,7 @@ export default function Login(props) {
 		let id = queryString[1] ? queryString[1] : '';
 
 		const isAuthenticated = getLocalStorageItem('isAuthenticated');
-		// console.log('isAuthenticated=', isAuthenticated, 'signInStatus', props.signInStatus);
+		console.log('isAuthenticated=', isAuthenticated, 'signInStatus', props.signInStatus);
 		if (id !== '') {
 			callLoginPostAPI(id).then((response) => {
 				if (response.status === 401) {
@@ -216,7 +217,7 @@ export default function Login(props) {
 								);
 							})
 							.catch((e) => {
-								// console.log(e);
+								console.log(e);
 							});
 					}
 				}
