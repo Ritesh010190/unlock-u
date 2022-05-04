@@ -211,7 +211,7 @@
 			a {
 				color: $primaryColor1;
 				font-size: $fontSize3;
-				font-family: $FontFamilyPrimary;
+				font-family: $FontFamilyLatoRegular;
 				&:hover {
 					text-decoration: none;
 				}
@@ -261,7 +261,7 @@
 		position: relative;
 		input {
 			padding-left: 40px;
-			font-family: $FontFamilyPrimary;
+			font-family: $FontFamilyLatoRegular;
 		}
 	}
 	.PhoneInputCountry {

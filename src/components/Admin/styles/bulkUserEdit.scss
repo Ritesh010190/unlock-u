@@ -24,7 +24,7 @@
 
 		p {
 			color: $color-whiteLight1 !important;
-			font-weight: $fontBold;
+			font-family: $FontFamilyLatoBold;
 			@include flex;
 			@include align-items(center);
 			svg {
@@ -153,7 +153,7 @@
 					}
 				}
 				.MuiTypography-body2 {
-					font-weight: $fontBold;
+					font-family: $FontFamilyLatoBold;
 					color: $color-text-info;
 				}
 			}

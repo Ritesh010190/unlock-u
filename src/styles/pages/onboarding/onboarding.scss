@@ -82,13 +82,13 @@
 			z-index: 99;
 			font-size: 1em;
 			line-height: 1.25em;
-			font-family: $FontFamilyPrimary;
+			font-family: $FontFamilyLatoRegular;
 			color: $color-white;
 			width: auto;
 			&:before,
 			&:after {
 				content: '';
-				font-family: $FontFamilyPrimary;
+				font-family: $FontFamilyLatoRegular;
 				background: url(../../../images/slick-arrow.svg) no-repeat 0 center;
 				width: 0.5em;
 				height: 20px;

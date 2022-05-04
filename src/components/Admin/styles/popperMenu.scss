@@ -56,7 +56,7 @@
 				.MuiTypography-root {
 					font-size: $fontSize4;
 					color: $primaryColor2;
-					font-weight: $fontMedium;
+					font-family: $FontFamilyLatoMedium;
 					line-height: $lineHeight3;
 				}
 				.MuiListItemAvatar-root {
@@ -132,7 +132,7 @@
 			height: 24px;
 			@include border-radius(168px);
 			font-size: $fontSize6;
-			font-weight: $fontBold;
+			font-family: $FontFamilyLatoBold;
 			&.all-team {
 				background: $color-bg-teamstag;
 				svg {

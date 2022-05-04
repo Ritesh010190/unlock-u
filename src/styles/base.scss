@@ -83,7 +83,7 @@ input::placeholder {
 body {
 	// 	.MuiInputBase-root,
 	// 	.MuiInputBase-input {
-	// 		font-family: $FontFamilyPrimary;
+	// 		font-family: $FontFamilyLatoRegular;
 	// 		font-size: $fontSize3;
 	// 		color: $primaryColor2;
 	// 		line-height: $lineHeight2;
@@ -103,12 +103,12 @@ body {
 
 	// 	.MuiPickersCalendarHeader-dayLabel {
 	// 		color: $otherColor17;
-	// 		font-weight: $fontMedium;
+	// 		font-family: $FontFamilyLatoMedium;
 	// 	}
 	// 	.MuiPickersDay-day {
 	// 		.MuiTypography-body2 {
 	// 			color: $primaryColor2;
-	// 			font-weight: $fontMedium;
+	// 			font-family: $FontFamilyLatoMedium;
 	// 		}
 	// 	}
 	// 	.MuiPickersDay-dayDisabled {
@@ -198,7 +198,7 @@ body {
 	// 		background: $otherColor37;
 	// 		.MuiChip-label {
 	// 			font-size: $fontSize5;
-	// 			font-weight: $fontBold;
+	// 			font-family: $FontFamilyLatoBold;
 	// 		}
 	// 	}
 
@@ -594,7 +594,7 @@ body {
 					border-bottom: 1px solid $color-input-fieldLight1;
 					line-height: 2.25em;
 					padding: 0 1.75em 0 1.25em;
-					font-family: $FontFamilyPrimary;
+					font-family: $FontFamilyLatoRegular;
 					background-color: transparent;
 					background-image: url(../images/user-icon-2.svg);
 					background-repeat: no-repeat;
@@ -912,7 +912,7 @@ body {
 					margin-right: 0em;
 				}
 				.MuiTypography-h5 {
-					font-weight: $fontRegular;
+					font-family: $FontFamilyLatoRegular;
 				}
 				.MuiListItemAvatar-root {
 					min-width: auto;
@@ -921,7 +921,7 @@ body {
 						height: 24px;
 						margin-right: 0.357em;
 						font-size: $fontSize6;
-						font-weight: $fontBold;
+						font-family: $FontFamilyLatoBold;
 					}
 				}
 			}
@@ -1262,7 +1262,7 @@ body {
 			background-repeat: no-repeat;
 			box-shadow: 0px 25px 20px $primaryColor2Light3;
 			@include border-radius(6px);
-			font-family: $FontFamilyPrimary;
+			font-family: $FontFamilyLatoRegular;
 			font-size: $fontSize3;
 			color: $color-white;
 			min-height: 4.875em;
@@ -1361,7 +1361,7 @@ body {
 			.rbt-input-main {
 				padding-left: 5em;
 				border: none;
-				font-family: $FontFamilyPrimary;
+				font-family: $FontFamilyLatoRegular;
 				line-height: 2.5em;
 				background-color: transparent;
 				width: calc(100% - 1em);
@@ -1387,7 +1387,7 @@ body {
 						border: none;
 						.search-user-info {
 							.MuiTypography-body1 {
-								font-weight: $fontMedium;
+								font-family: $FontFamilyLatoMedium;
 							}
 						}
 					}
@@ -1550,7 +1550,7 @@ body {
 		.back-btn {
 			padding: 0;
 			font-size: $fontSize5;
-			font-weight: $fontMedium;
+			font-family: $FontFamilyLatoMedium;
 			color: $primaryColor1;
 			svg {
 				margin-right: 0.375em;
@@ -1562,7 +1562,7 @@ body {
 		.btn-link {
 			margin: 0;
 			font-size: $fontSize5;
-			font-weight: $fontMedium;
+			font-family: $FontFamilyLatoMedium;
 			height: auto;
 			line-height: $lineHeight5;
 			svg {
@@ -1663,7 +1663,7 @@ body {
 					@include flex;
 					align-items: center;
 					.MuiTypography-body1 {
-						font-weight: $fontMedium;
+						font-family: $FontFamilyLatoMedium;
 					}
 					.MuiListItemText-secondary {
 						padding: 0 0.625em 0 0.625em;
@@ -1671,7 +1671,7 @@ body {
 						background: $primaryColor2Light2;
 						font-size: 10px;
 						line-height: 16px;
-						font-weight: $fontMedium;
+						font-family: $FontFamilyLatoMedium;
 						border-radius: 0.1875em;
 						margin-left: 0.625em;
 						letter-spacing: 0.1px;
@@ -1828,7 +1828,7 @@ body {
 					background: $color-white;
 					border: 1px solid $color-input-field;
 					font-size: 12px;
-					font-weight: $fontMedium;
+					font-family: $FontFamilyLatoMedium;
 				}
 				li {
 					button {
@@ -1911,7 +1911,7 @@ body {
 		background: $primaryColor2Light2;
 		font-size: 10px;
 		line-height: 16px;
-		font-weight: $fontMedium;
+		font-family: $FontFamilyLatoMedium;
 		border-radius: 0.1875em;
 		margin-left: 0.625em;
 		letter-spacing: 0.1px;

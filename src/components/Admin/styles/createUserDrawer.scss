@@ -55,7 +55,7 @@
 		}
 		.MuiTypography-body2 {
 			color: $secondaryColor1;
-			font-weight: $fontBold;
+			font-family: $FontFamilyLatoBold;
 			white-space: normal;
 		}
 	}
@@ -93,7 +93,7 @@
 				}
 				.MuiTypography-body2 {
 					color: $secondaryColor1;
-					font-weight: $fontBold;
+					font-family: $FontFamilyLatoBold;
 					white-space: normal;
 				}
 				&:hover {
@@ -122,7 +122,7 @@
 	.MuiButton-root.btn-link {
 		height: auto;
 		font-size: $fontSize5;
-		font-weight: $fontBold;
+		font-family: $FontFamilyLatoBold;
 		line-height: 14px;
 		text-transform: uppercase !important;
 		text-decoration: none;
@@ -137,7 +137,7 @@
 	}
 	.MuiTypography-subtitle1 {
 		font-style: italic;
-		font-weight: $fontMedium !important;
+		font-family: $FontFamilyLatoMedium !important;
 	}
 }
 
@@ -183,8 +183,7 @@
 							height: 24px;
 							border: 1.4px solid $color-white;
 							font-size: $fontSize5;
-							font-weight: $fontBold;
-							font-family: $FontFamilyPrimary;
+							font-family: $FontFamilyLatoBold;
 							text-transform: uppercase;
 							background: $color-bg-info;
 						}
@@ -195,9 +194,8 @@
 							}
 							.MuiTypography-h4 {
 								font-size: $fontSize5;
-								font-weight: $fontBold;
+								font-family: $FontFamilyLatoBold;
 								color: $color-tags;
-								font-family: $FontFamilyPrimary;
 								max-width: 90px;
 								text-overflow: ellipsis;
 								white-space: nowrap;
@@ -347,9 +345,8 @@
 						margin-right: 0.8125em;
 						width: 30px;
 						height: 30px;
-						font-family: $FontFamilyPrimary;
 						font-size: $fontSize4;
-						font-weight: $fontBold;
+						font-family: $FontFamilyLatoBold;
 						margin-top: 0.3125em;
 					}
 					.search-user-info {

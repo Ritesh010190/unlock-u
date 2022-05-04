@@ -214,7 +214,7 @@
 							height: 6.25em;
 							border: 1px solid $color-input-fieldLight1;
 							@include border-radius(6px);
-							font-weight: $fontRegular;
+							font-family: $FontFamilyLatoRegular;
 							background-color: $color-white;
 							@include transition-default;
 							.MuiButton-label {
@@ -380,7 +380,7 @@
 						}
 						.MuiTypography-body2 {
 							padding-top: 0.25em;
-							font-weight: $fontRegular;
+							font-family: $FontFamilyLatoRegular;
 							font-size: $fontSize4;
 						}
 					}
@@ -466,7 +466,7 @@
 			@include flex;
 		}
 		.MuiAvatar-colorDefault {
-			font-weight: $fontMedium;
+			font-family: $FontFamilyLatoMedium;
 		}
 		.user-info-text {
 			margin-left: 0.75em;
@@ -476,7 +476,7 @@
 			}
 			.contribution-text {
 				padding: 0.25em 0 1em;
-				font-weight: $fontBold;
+				font-family: $FontFamilyLatoBold;
 			}
 		}
 		.okr-tabpanel-card-actions {
@@ -491,7 +491,7 @@
 					.CircularProgressbar-text {
 						font-size: 20px !important;
 						font-weight: bold;
-						font-family: $FontFamilyPrimary;
+						font-family: $FontFamilyLatoRegular;
 					}
 				}
 			}
@@ -505,7 +505,7 @@
 			align-items: center;
 			height: 2.25em;
 			.MuiTypography-body2 {
-				font-weight: $fontBold;
+				font-family: $FontFamilyLatoBold;
 				&.progress-not-started {
 					color: $color-text-info;
 				}
@@ -586,7 +586,7 @@
 	.okr-counts-text {
 		@include flex;
 		.MuiTypography-body2 {
-			font-weight: $fontBold;
+			font-family: $FontFamilyLatoBold;
 			padding-right: 10px;
 			margin-right: 5px;
 			position: relative;
@@ -632,7 +632,7 @@
 				overflow: hidden;
 				.MuiTypography-body2 {
 					padding: 0.2em 0.45em;
-					font-weight: $fontBold;
+					font-family: $FontFamilyLatoBold;
 				}
 				.team-progress {
 					.MuiTypography-body2 {
@@ -709,7 +709,7 @@
 			padding-right: 0.625em;
 			.MuiTypography-body1 {
 				font-size: $fontSize4;
-				font-weight: $fontBold;
+				font-family: $FontFamilyLatoBold;
 			}
 		}
 	}
@@ -727,7 +727,7 @@
 			margin-right: 0.5em;
 			padding: 0.33em 1.07em;
 			font-size: $fontSize4;
-			font-weight: $fontMedium;
+			font-family: $FontFamilyLatoMedium;
 			@include border-radius(0.375em);
 			@include transition-default;
 			min-height: 32px;
@@ -861,7 +861,7 @@
 							.CircularProgressbar-text {
 								font-size: 20px !important;
 								font-weight: bold;
-								font-family: $FontFamilyPrimary;
+								font-family: $FontFamilyLatoRegular;
 							}
 						}
 					}
@@ -918,7 +918,7 @@
 					box-sizing: border-box;
 					@include border-radius(6px);
 					color: $color-lagging;
-					font-weight: $fontBold;
+					font-family: $FontFamilyLatoBold;
 					padding: 0;
 					margin: 0;
 					text-align: center;
@@ -1001,7 +1001,7 @@
 	.MuiTypography-body1 {
 		text-transform: uppercase;
 		color: $primaryColor2Light6;
-		font-weight: $fontBold;
+		font-family: $FontFamilyLatoBold;
 		font-size: $fontSize6;
 		line-height: 1.6;
 		border-radius: 1em;
