@@ -1461,10 +1461,8 @@
 	align-items: center;
 	position: relative;
 	cursor: pointer;
-	.display-flex {
-		.MuiAvatar-root {
-			margin-right: 0.5625em;
-		}
+	.MuiAvatar-root {
+		margin-right: 0.5625em;
 	}
 	.okr-tabpanel-card {
 		position: absolute;

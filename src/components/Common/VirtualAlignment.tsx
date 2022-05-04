@@ -30,7 +30,7 @@ export const VirtualAlignment: React.FC<any> = (props) => {
 							<ListItem className='user-col1'>
 								<Typography
 									variant='body2'
-									className={sortingColumn === 'firstName' ? `sortTitle ${sortOrder}` : 'sortTitle asc'}
+									className={sortingColumn === 'firstName' ? `sort-title ${sortOrder}` : 'sort-title asc'}
 									onClick={(e) => sortVirtualAlignmentList(e, 'firstName')}
 								>
 									<span className='sortable-label'>
@@ -41,7 +41,7 @@ export const VirtualAlignment: React.FC<any> = (props) => {
 							<ListItem className='user-col2'>
 								<Typography
 									variant='body2'
-									className={sortingColumn === 'objectiveName' ? `sortTitle ${sortOrder}` : 'sortTitle asc'}
+									className={sortingColumn === 'objectiveName' ? `sort-title ${sortOrder}` : 'sort-title asc'}
 									onClick={(e) => sortVirtualAlignmentList(e, 'objectiveName')}
 								>
 									<span className='sortable-label'>
@@ -52,7 +52,7 @@ export const VirtualAlignment: React.FC<any> = (props) => {
 							<ListItem className='user-col3'>
 								<Typography
 									variant='body2'
-									className={sortingColumn === 'dueDate' ? `sortTitle ${sortOrder}` : 'sortTitle asc'}
+									className={sortingColumn === 'dueDate' ? `sort-title ${sortOrder}` : 'sort-title asc'}
 									onClick={(e) => sortVirtualAlignmentList(e, 'dueDate')}
 								>
 									<span className='sortable-label'>

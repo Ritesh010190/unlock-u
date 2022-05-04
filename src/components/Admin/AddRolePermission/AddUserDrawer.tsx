@@ -73,26 +73,26 @@ const AddUserDrawer: React.FC<any> = (props) => {
 						<Box className='okr-list-panel-head'>
 							<List component='ul' disablePadding>
 								<ListItem className='user-col1'>
-									<Typography variant='subtitle2' className={'sortTitle'}>
-										<span
-											className={`sortable-label ${
-												props.currentSort === 'label' && props.sortOrder === 'desc' ? 'desc' : ''
-											}`}
-										>
-											<span className='txt-wrap' onClick={() => handleSortData('label')}>
+									<Typography
+										variant='body2'
+										className={`sort-title ${props.currentSort === 'label' && props.sortOrder === 'asc' ? 'desc' : ''}`}
+										onClick={() => handleSortData('label')}
+									>
+										<span className='sortable-label'>
+											<span className='txt-wrap'>
 												{t('nameLabel')} <SortingIcon />
 											</span>
 										</span>
 									</Typography>
 								</ListItem>
 								<ListItem className='user-col2'>
-									<Typography variant='subtitle2' className={'sortTitle'}>
-										<span
-											className={`sortable-label ${
-												props.currentSort === 'email' && props.sortOrder === 'desc' ? 'desc' : ''
-											}`}
-										>
-											<span className='txt-wrap' onClick={(e) => handleSortData('emailId')}>
+									<Typography
+										variant='body2'
+										className={`sort-title ${props.currentSort === 'email' && props.sortOrder === 'asc' ? 'desc' : ''}`}
+										onClick={(e) => handleSortData('emailId')}
+									>
+										<span className='sortable-label'>
+											<span className='txt-wrap'>
 												{t('emailLabel')} <SortingIcon />
 											</span>
 										</span>

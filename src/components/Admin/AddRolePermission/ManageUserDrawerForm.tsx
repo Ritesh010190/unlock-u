@@ -65,14 +65,15 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 						</Box>
 
 						<Fragment>
-							<Box className='users-list-head'>
+							<Box className='okr-list-panel-head'>
 								<List component='ul' disablePadding>
 									<ListItem className='user-col1'>
-										<Typography variant='subtitle2' className={'sortTitle'}>
-											<span
-												className={`sortable-label ${props.sortOrder === 'asc' ? 'desc' : ''}`}
-												onClick={handleSortManageUsers}
-											>
+										<Typography
+											variant='body2'
+											className={`sort-title ${props.sortOrder === 'asc' ? 'desc' : ''}`}
+											onClick={handleSortManageUsers}
+										>
+											<span className='sortable-label'>
 												<span className='txt-wrap'>
 													{t('nameLabel')} <SortingIcon />
 												</span>
@@ -80,7 +81,7 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 										</Typography>
 									</ListItem>
 									<ListItem className='user-col2'>
-										<Typography variant='subtitle2' className={'sortTitle'}>
+										<Typography variant='body2' className={'sort-title'}>
 											<span className={`sortable-label `}>
 												<span className='txt-wrap'>{t('emailLabel')}</span>
 											</span>
@@ -89,7 +90,7 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 									{props.view !== 'editOrganisation' && props.view !== 'editTeam' && (
 										<>
 											<ListItem className='user-col3'>
-												<Typography variant='subtitle2' className={'sortTitle'}>
+												<Typography variant='body2' className={'sort-title'}>
 													<span className={`sortable-label `}>
 														<span className='txt-wrap'>{t('roleLabel')}</span>
 													</span>

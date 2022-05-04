@@ -2155,7 +2155,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			>
 				<Fragment>
 					<Box className='obj-title-wrap'>
-						<Select
+						{/* <Select
 							className='okr-type-select'
 							displayEmpty={true}
 							value={showArchiveList ? 1 : 0}
@@ -2193,7 +2193,7 @@ export const OkrListing: React.FC<any> = (props) => {
 							>
 								{t('archive')}
 							</MenuItem>
-						</Select>
+						</Select> */}
 						<OkrListingTabs
 							t={t}
 							okrType={okrType}

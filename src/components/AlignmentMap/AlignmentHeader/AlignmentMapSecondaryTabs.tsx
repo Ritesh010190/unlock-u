@@ -124,7 +124,7 @@ export const AlignmentMapSecondaryTabs: React.FC<any> = (props) => {
 				<>
 					<ClickAwayListener onClickAway={handleClickAway}>
 						<Box className='search-people-user-info'>
-							<Box className='display-flex' onClick={handleClick}>
+							<Box display={'flex'} onClick={handleClick}>
 								{currentUser && currentUser.imagePath ? (
 									<Avatar
 										className='avatar-default'
