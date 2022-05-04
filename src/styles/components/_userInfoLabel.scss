@@ -1,0 +1,26 @@
+.user-info {
+	@include flex;
+	@include align-items(flex-start);
+	.user-img {
+		margin-right: 10px;
+
+		.MuiAvatar-root {
+			width: 30px;
+			height: 30px;
+			font-size: $fontSize4;
+			font-weight: $fontMedium;
+			margin-top: 0.3125em;
+		}
+	}
+	&.user-info-ellipsis {
+		.user-info-details {
+			h4,
+			p {
+				max-width: 190px;
+				text-overflow: ellipsis;
+				white-space: nowrap;
+				overflow: hidden;
+			}
+		}
+	}
+}

@@ -32,9 +32,9 @@ export const QuesAns: React.FC<any> = (props) => {
 			<Box className='ques-ans-area'>
 				<Box className='ques-ans-head'>
 					{showQuestionHeading() ? (
-						<Typography variant='h3'>{t('checkinsHeading')}</Typography>
+						<Typography variant='h2'>{t('checkinsHeading')}</Typography>
 					) : (
-						<Typography variant='h3'>{t('checkinsHeading2')}</Typography>
+						<Typography variant='h2'>{t('checkinsHeading2')}</Typography>
 					)}
 					{currentDate.checkInStatus === Enums.STATUS_CHECKED_ID && checkInData.length > 0 && canCheckInEdit() && (
 						<OKRButton
@@ -142,7 +142,10 @@ export const QuesAns: React.FC<any> = (props) => {
 				{canCheckInEdit() && checkInData && checkInData.length > 0 && (
 					<Box className='ques-ans-list-bottom'>
 						<Box className='ques-ans-notes'>
-							<Typography dangerouslySetInnerHTML={{ __html: t('checkinNotes') }}></Typography>
+							<Typography
+								className='short-des-text'
+								dangerouslySetInnerHTML={{ __html: t('checkinNotes') }}
+							></Typography>
 						</Box>
 						<Box className='ques-and-action'>
 							<OKRButton

@@ -535,7 +535,7 @@
 				.MuiSlider-rail {
 					height: 15px;
 					opacity: 1;
-					background: $color-hover;
+					background: $color-bg-slider;
 					@include border-radius(15px);
 				}
 				.MuiSlider-track {
