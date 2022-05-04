@@ -1,10 +1,10 @@
 import * as actionTypes from './../action/actionTypes';
 
 const INITIAL_STATE = {
-	alignResult: {},
+	alignResult: [],
 	alignStatus: '',
 	teamStatus: '',
-	teamResult: {},
+	teamResult: [],
 	peopleStatus: '',
 	peopleResult: [],
 	alignmentFilterData: [],
@@ -31,7 +31,7 @@ export default function alignReducer(state = INITIAL_STATE, action) {
 			return {
 				...state,
 				alignStatus: 'success',
-				alignResult: action.payload.entity,
+				alignResult: action.payload.entityList,
 			};
 		case actionTypes.FETCH_ALIGN_FAILED:
 			return {
@@ -63,7 +63,7 @@ export default function alignReducer(state = INITIAL_STATE, action) {
 			return {
 				...state,
 				teamStatus: 'success',
-				teamResult: action.payload.entity,
+				teamResult: action.payload.entityList,
 			};
 		case actionTypes.FETCH_TEAM_ALIGN_FAILED:
 			return {
