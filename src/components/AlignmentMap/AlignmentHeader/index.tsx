@@ -765,7 +765,6 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 			}
 		}
 	};
-
 	return (
 		<Fragment>
 			<Box
