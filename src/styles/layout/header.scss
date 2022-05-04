@@ -67,7 +67,7 @@ body {
 							}
 						}
 						&:hover {
-							background-color: $otherColor28;
+							background-color: $color-hover;
 						}
 					}
 					.spinner {
@@ -113,7 +113,7 @@ body {
 							}
 						}
 						&:hover {
-							background-color: $otherColor28;
+							background-color: $color-hover;
 						}
 					}
 				}
@@ -124,7 +124,7 @@ body {
 
 /*Header CSS */
 .app-header {
-	background: $whiteColor !important;
+	background: $color-white !important;
 	box-shadow: 0px 4px 12px rgba(174, 174, 174, 0.2) !important;
 	z-index: 9990 !important;
 	.MuiToolbar-root {
@@ -437,7 +437,7 @@ body {
 			position: absolute;
 			right: 12px;
 			top: -7px;
-			background: #fff;
+			background: $color-white;
 			transform: rotate(45deg);
 		}
 		ul {
@@ -493,7 +493,7 @@ body {
 .deleteIcon {
 	svg {
 		path {
-			fill: #ffffff;
+			fill: $color-white;
 		}
 	}
 }
@@ -501,7 +501,7 @@ body {
 .notification-delete {
 	svg {
 		path {
-			fill: #ffffff;
+			fill: $color-white;
 		}
 	}
 }

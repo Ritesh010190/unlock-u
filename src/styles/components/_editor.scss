@@ -10,15 +10,15 @@
 			@include default-shadow;
 			@include border-radius(6px 6px 0px 6px);
 			padding: 0.714em 0.714em;
-			background: $whiteColor;
+			background: $color-white;
 			.e-toolbar {
 				@include border-radius(90px!important);
-				background: #fafafa;
+				background: $color-editor-bar;
 				position: static !important;
 				width: 100% !important;
 				.e-toolbar-items {
 					@include border-radius(90px!important);
-					background: #fafafa;
+					background: $color-editor-bar;
 				}
 			}
 			.e-rte-content {
@@ -77,7 +77,7 @@
 				.e-btn.e-primary {
 					min-width: 6em;
 					@include border-radius(30px);
-					color: $whiteColor;
+					color: $color-white;
 					background: $primaryColor1;
 					padding: 0.375em 1.09375em;
 					@include transition-default;
@@ -86,11 +86,11 @@
 					font-family: $FontFamilyPrimary;
 					&:hover {
 						background: $primaryColor1;
-						color: $whiteColor;
+						color: $color-white;
 						@include box-shadow(6px 9px 26px $primaryColor1Light3);
 					}
 					&[disabled] {
-						background-color: $otherColor28;
+						background-color: $color-hover;
 						color: $color-input-field;
 						&:hover {
 							box-shadow: none;
@@ -186,7 +186,7 @@
 	overflow: auto;
 	display: block;
 	z-index: 999999;
-	background: $whiteColor;
+	background: $color-white;
 	@include box-shadow(2px 2px 10px $primaryColor2Light3);
 	@include custom-scrollbar;
 	ul {
@@ -203,8 +203,8 @@
 			.avatar-default {
 				width: 30px;
 				height: 30px;
-				background: $color-bg-avatar;
-				color: $color-text-avatar;
+				background: $color-bg-info;
+				color: $color-tags;
 				font-size: $fontSize4;
 				line-height: 30px;
 				@include flex;
@@ -225,7 +225,7 @@
 			.search-user-info {
 				width: calc(100% - 50px);
 				.email-text {
-					color: #738fb5;
+					color: $secondaryColor1;
 					font-size: $fontSize5;
 					line-height: $lineHeight5;
 					font-family: $FontFamilyPrimary;

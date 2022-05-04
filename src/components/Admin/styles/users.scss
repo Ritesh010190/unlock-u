@@ -25,7 +25,7 @@
 		transition: transform 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
 		transition: transform 0.2s, filter 0.2s, box-shadow 0.4s;
 		transition: transform 0.2s, filter 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
-		background-color: $whiteColor;
+		background-color: $color-white;
 		border: 1.4px solid $color-border-tile;
 		@include border-radius(6px);
 		.user-details {
@@ -114,7 +114,7 @@
 							margin-left: 0;
 							@include border-radius(12px);
 							position: relative;
-							border: 1.4px solid $whiteColor;
+							border: 1.4px solid $color-white;
 						}
 					}
 				}
@@ -245,7 +245,7 @@
 					display: none;
 				}
 				&:hover {
-					background: $whiteColor;
+					background: $color-white;
 					@include box-shadow(2px 4px 7px $primaryColor2Light2);
 				}
 			}
@@ -315,7 +315,7 @@
 			position: absolute;
 			left: 6em;
 			top: -0.3em;
-			background: $whiteColor;
+			background: $color-white;
 			transform: rotate(45deg);
 		}
 		.team-search-bar {
@@ -365,7 +365,7 @@
 				font-size: $fontSize6;
 				line-height: $lineHeight3;
 				font-weight: $fontBold;
-				color: $whiteColor;
+				color: $color-white;
 				background-color: $primaryColor1;
 				@include border-radius(6px);
 				text-transform: uppercase !important;
@@ -509,7 +509,7 @@
 			.MuiCheckbox-root {
 				svg {
 					path {
-						fill: $whiteColor;
+						fill: $color-white;
 					}
 				}
 				&.Mui-checked {
@@ -581,7 +581,7 @@
 					display: grid;
 					.MuiListItem-root {
 						padding: 0.75em 0.625em;
-						background: $color-form-bg;
+						background: $color-bg-form;
 						@include border-radius(6px);
 						margin-bottom: 0.625em;
 						.MuiIconButton-root {

@@ -20,7 +20,7 @@
 			flex: 0 0 50%;
 
 			&.login-form-area {
-				background: $whiteColor;
+				background: $color-white;
 				padding: 1.5em 7.5em;
 				@include flex;
 				align-items: center;
@@ -197,7 +197,7 @@
 								color: $primaryColor2;
 								font-style: italic;
 								&.Mui-error {
-									color: $color-info-errormsg;
+									color: $color-text-info;
 									font-style: normal;
 								}
 							}

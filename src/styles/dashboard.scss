@@ -33,24 +33,24 @@ $csspieheight: 50px;
 			min-height: 8.75em;
 			@include border-radius(6px);
 			background: rgba(255, 255, 255, 0.3);
-			border: 1px solid $whiteColor;
+			border: 1px solid $color-white;
 			&:hover {
-				background: $whiteColor;
+				background: $color-white;
 				box-shadow: 0px 20px 50px rgba(174, 174, 174, 0.5);
 				.pie-wrapper {
 					&:after {
-						background: $whiteColor;
+						background: $color-white;
 					}
 				}
 			}
 			&.clicked {
-				background: $whiteColor;
+				background: $color-white;
 				box-shadow: 0px 20px 50px rgba(174, 174, 174, 0.5);
 				@include border-radius(6px);
 
 				.pie-wrapper {
 					&:after {
-						background: $whiteColor;
+						background: $color-white;
 					}
 				}
 			}
@@ -83,37 +83,37 @@ $csspieheight: 50px;
 					width: calc(100% - 55px);
 				}
 			}
-			.okr-details {
-				@include flex;
+			// .okr-details {
+			// 	@include flex;
 
-				h4 {
-					color: #292929;
-				}
+			// 	h4 {
+			// 		color: $primaryColor2;
+			// 	}
 
-				p {
-					margin-right: 0.5em;
-					@include flex;
-					align-items: center;
-					flex: 1;
-					&:last-child {
-						margin-right: 0;
-					}
-				}
+			// 	p {
+			// 		margin-right: 0.5em;
+			// 		@include flex;
+			// 		align-items: center;
+			// 		flex: 1;
+			// 		&:last-child {
+			// 			margin-right: 0;
+			// 		}
+			// 	}
 
-				span {
-					width: 1.75em;
-					height: 1.75em;
-					line-height: 1.75em;
-					border-radius: 100%;
-					background: #ffdff8;
-					color: #ff00c7;
-					font-size: $fontSize5;
-					text-align: center;
-					margin-left: 0.5em;
-					display: inline-block;
-					font-weight: 500;
-				}
-			}
+			// 	span {
+			// 		width: 1.75em;
+			// 		height: 1.75em;
+			// 		line-height: 1.75em;
+			// 		border-radius: 100%;
+			// 		background: #ffdff8;
+			// 		color: #ff00c7;
+			// 		font-size: $fontSize5;
+			// 		text-align: center;
+			// 		margin-left: 0.5em;
+			// 		display: inline-block;
+			// 		font-weight: 500;
+			// 	}
+			// }
 		}
 	}
 }
@@ -149,7 +149,7 @@ $csspieheight: 50px;
 .atRisk {
 	.csspie:before,
 	.csspie:after {
-		background-color: $color-info-errormsg;
+		background-color: $color-text-info;
 	}
 }
 
@@ -234,7 +234,7 @@ $csspieheight: 50px;
 			max-width: 32px;
 			width: 32px;
 			height: 32px;
-			background: $whiteColor;
+			background: $color-white;
 			@include border-radius(100%);
 			border: 1px solid $color-input-fieldLight2;
 			@include flex;

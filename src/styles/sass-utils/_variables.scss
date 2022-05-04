@@ -20,67 +20,55 @@ $secondaryColor1: #738fb5;
 $secondaryColor2: #e5f0ff;
 
 /*Other Colors*/
-$whiteColor: #ffffff;
-$whiteColorLight1: rgba($whiteColor, 0.5);
-$whiteColorLight2: rgba($whiteColor, 0.2);
-
+$color-white: #ffffff;
+$color-whiteLight1: rgba($color-white, 0.5);
+$color-whiteLight2: rgba($color-white, 0.2);
+$color-bg-form: #f4f8ff;
+$color-bg-info: #ffeded;
+$color-bg-teamstag: #f7f7f7;
+$color-bg-tag: #f1f3f4;
+$color-border-tile: #cee3ff;
+$color-border-tileLight1: rgba(206, 227, 255, 0.9);
+$color-border-info: #f3c3c3;
+$color-text-selection: #debdff;
+$color-text-info: #ff0000;
 $color-tags: #cb6228;
 $color-completed: #0cbc74;
 $color-threshold: #416390;
 $color-connected-line: #909090;
-$color-form-bg: #f4f8ff;
 $color-expanded-tiles: #d5e7fd;
-$color-border-tile: #cee3ff;
-$color-border-tileLight1: rgba(206, 227, 255, 0.9);
 $color-keyword-highlighter: #cb00ff;
-$color-text-selection: #debdff;
-$color-okr-highlighted: #feede3;
-$color-info-errormsg: #ff0000;
-$color-border-errormsg: #f3c3c3;
-$color-bg-errormsg: #ffeded;
+$color-okr-highlighter: #feede3;
 $color-hover: #efefef;
-$color-bg-teamstag: #f7f7f7;
-$color-bg-tag: #f1f3f4;
 $color-input-field: #a1abb9;
 $color-input-fieldLight1: rgba($color-input-field, 0.5);
 $color-input-fieldLight2: rgba($color-input-field, 0.4);
 $color-input-fieldLight3: rgba($color-input-field, 0.3);
 $color-input-fieldLight4: rgba($color-input-field, 0.2);
+$color-on-track: #07a363;
+$color-not-started: #d5dae1;
+$color-lagging: #ff9401;
+$color-report-map-20: #f5a460;
+$color-report-map-40: #d16f7b;
+$color-report-map-60: #a66a7f;
+$color-report-map-80: #655a74;
+$color-report-map-100: #445a75;
+
+//not available color in style guide
 $color-bg-dot: #849ec1;
 $color-bg-teamtag-selected: #d3e0ea;
-$color-text-teamtag: #19456b;
-
-//user color
-$color-border-card: #9cd3ff; // alignment card border
-$color-bg-avatar: #ffe3e3;
-$color-text-avatar: #ec6363;
-$otherColor28: #e3e6ea; //disable button
-$otherColor30: #d049ff; //color-keyword-highlighter
-$otherColor31: rgba(241, 243, 244, 0.5);
-$color-on-track: #60a917; // on track
-$color-not-started: #d0d5dc;
-$color-lagging: #ff9401;
+$color-bg-tabscroller: #f8f9fb;
+$color-bg-filterbtn: #deecfe;
+$color-bg-loader: #dcdbdc;
+$color-bg-radial-report: #f9fbff;
 $color-bg-slider: #eeeeee;
-$color-bg-chip: #f1f2f4;
-$otherColor38: #798819;
-$otherColor39: #e8e9a1;
-$otherColor40: #df6321;
-$otherColor41: #fde1cd;
-$otherColor43: #cde4ef;
-$otherColor44: #f2f7ff;
-$otherColor45: #6db8fb;
-$otherColor46: #ff2200;
-$otherColor47: #ffc200;
-$otherColor48: #e3e5e5;
-$otherColor49: #cde2ff;
-$otherColor50: #fff1f0;
-$otherColor51: #fda4a0;
-$otherColor52: #a64a08;
-$otherColor53: #e5eabe;
-$otherColor54: #576402;
-
 $color-bg-profile: rgba(212, 223, 237, 1);
-$bubbleColor: rgba(227, 242, 250, 0.9);
+$color-bg-krscore: #f8f9fa;
+$color-border-krscore: #e1e1e2;
+$color-text-teamtag: #19456b;
+$color-checked-in-missed: #d7d7d7;
+$color-editor-bar: #fafafa;
+$color-bubble: rgba(227, 242, 250, 0.9);
 
 $FontFamilyPrimary: 'Lato', sans-serif;
 $FontOther: 'indie_flowerregular';

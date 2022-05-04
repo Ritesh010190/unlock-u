@@ -3,7 +3,7 @@
 /**drawer outer css start here**/
 .okr-right-panel.ok-cfr-panel {
 	.MuiDrawer-paper {
-		background: $whiteColor;
+		background: $color-white;
 	}
 	.drawer-area {
 		.drawer-content {
@@ -134,7 +134,7 @@
 				width: 0.875em;
 				height: 0.875em;
 				path {
-					fill: $whiteColor;
+					fill: $color-white;
 				}
 			}
 			&.add-cfr-cancel {
@@ -168,7 +168,7 @@
 		.error-text {
 			font-family: $FontFamilyPrimary;
 			font-size: $fontSize5;
-			color: $color-info-errormsg;
+			color: $color-text-info;
 		}
 		.help-text {
 			flex: 1 1;
@@ -379,7 +379,7 @@
 				right: 0;
 				top: 100%;
 				z-index: 1;
-				background: #fff;
+				background: $color-white;
 				border-radius: 0 0 4px 4px;
 				button {
 					padding: 0.1em;
@@ -398,7 +398,7 @@
 							width: 14px;
 							height: 14px;
 							path {
-								fill: $whiteColor;
+								fill: $color-white;
 							}
 						}
 					}
@@ -538,7 +538,7 @@
 		}
 		&.highlight {
 			.cfr-list-inner {
-				background: #feede3 !important;
+				background: $color-okr-highlighter !important;
 			}
 		}
 		p {
@@ -684,7 +684,7 @@
 				}
 			}
 			.cfr-list-inner {
-				background: #f4f8ff;
+				background: $color-bg-form;
 				@include border-radius(6px);
 				padding: 0.9375em 0.625em 1.25em 1.25em;
 				.collapse-content {
@@ -697,7 +697,7 @@
 			.like-btn {
 				margin-top: 0.625em;
 				border: 1.4px solid $color-input-fieldLight1;
-				background: $whiteColor;
+				background: $color-white;
 				height: auto;
 				min-height: 26px;
 				min-width: 54px;
@@ -771,9 +771,9 @@
 			font-size: $fontSize5;
 			font-weight: $fontMedium;
 			font-family: $FontFamilyPrimary;
-			background: $whiteColor;
+			background: $color-white;
 			&:hover {
-				background: $whiteColor;
+				background: $color-white;
 			}
 			.MuiTouchRipple-root {
 				display: none;

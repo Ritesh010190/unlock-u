@@ -31,10 +31,10 @@ body {
 			color: $primaryColor2;
 		}
 		&.Mui-error {
-			color: $color-info-errormsg;
+			color: $color-text-info;
 			svg {
 				path {
-					fill: $color-info-errormsg;
+					fill: $color-text-info;
 				}
 			}
 		}
@@ -58,7 +58,7 @@ body {
 			@include box-shadow(0px 0px 5px $primaryColor1Light3);
 		}
 		&.Mui-error {
-			border: 1.4px solid $color-info-errormsg;
+			border: 1.4px solid $color-text-info;
 		}
 	}
 	.MuiInputBase-root {
@@ -100,7 +100,7 @@ body {
 			.MuiSwitch-thumb {
 				width: 10px;
 				height: 10px;
-				background: $whiteColor;
+				background: $color-white;
 			}
 		}
 	}
@@ -112,10 +112,10 @@ body {
 		width: 185px;
 		padding: 0.417em 1em;
 		margin: 0;
-		color: $color-info-errormsg;
+		color: $color-text-info;
 		font-weight: $fontBold;
-		background: $color-bg-errormsg;
-		border: 1px solid $color-border-errormsg;
+		background: $color-bg-info;
+		border: 1px solid $color-border-info;
 		@include border-radius(6px);
 		@include box-shadow(0px 10px 25px $primaryColor2Light2);
 		font-size: $fontSize5;
@@ -131,7 +131,7 @@ body {
 			height: 0;
 			border-top: 5px solid transparent;
 			border-bottom: 5px solid transparent;
-			border-right: 10px solid $color-bg-errormsg;
+			border-right: 10px solid $color-bg-info;
 		}
 		&:after {
 			content: '';
@@ -142,7 +142,7 @@ body {
 			height: 0;
 			border-top: 6px solid transparent;
 			border-bottom: 6px solid transparent;
-			border-right: 12px solid $color-border-errormsg;
+			border-right: 12px solid $color-border-info;
 		}
 		svg {
 			width: 14px;
@@ -152,7 +152,7 @@ body {
 			vertical-align: middle;
 			margin-top: 3px;
 			path {
-				fill: $color-info-errormsg;
+				fill: $color-text-info;
 			}
 		}
 	}
@@ -177,10 +177,10 @@ body {
 				@include transform(rotate(90deg));
 			}
 			&::before {
-				border-right: 8px solid $color-bg-errormsg;
+				border-right: 8px solid $color-bg-info;
 			}
 			&::after {
-				border-right: 8px solid $color-border-errormsg;
+				border-right: 8px solid $color-border-info;
 			}
 			svg {
 				margin-bottom: 0px;
@@ -188,10 +188,10 @@ body {
 		}
 		.MuiFormLabel-root.Mui-error,
 		&.select-error .MuiFormLabel-root {
-			color: $color-info-errormsg;
+			color: $color-text-info;
 			svg {
 				path {
-					fill: $color-info-errormsg;
+					fill: $color-text-info;
 					stroke: none;
 				}
 			}
@@ -199,7 +199,7 @@ body {
 		&.select-error {
 			.select-search-dropdown {
 				.react-select__control {
-					border-color: $color-info-errormsg;
+					border-color: $color-text-info;
 				}
 			}
 			.select-search-icon {
@@ -211,11 +211,11 @@ body {
 			.user-role-dropdown {
 				.user-role__control,
 				.user-role__menu {
-					border-color: $color-info-errormsg;
+					border-color: $color-text-info;
 				}
 			}
 			.select-search-dropdown .react-select__menu {
-				border-color: $color-info-errormsg;
+				border-color: $color-text-info;
 			}
 		}
 	}
@@ -237,7 +237,7 @@ body {
 		&.not-checked {
 			svg {
 				path {
-					fill: $whiteColor;
+					fill: $color-white;
 				}
 			}
 		}
@@ -333,7 +333,7 @@ body {
 			width: 104px;
 		}
 		&.drawer-input-blug-bg {
-			background: $color-form-bg;
+			background: $color-bg-form;
 			padding: 2.5em 3.75em;
 		}
 		.Mui-disabled {
@@ -346,14 +346,14 @@ body {
 		}
 	}
 	.drawer-blue-bg-full {
-		background: $color-form-bg;
+		background: $color-bg-form;
 		padding: 0 3.75em;
 		//padding-top: 2.5em;
 		.drawer-input-field {
 			padding-left: 0;
 			padding-right: 0;
 			.MuiInputBase-root {
-				background: $whiteColor;
+				background: $color-white;
 			}
 		}
 		.drawer-form-fields-group {
@@ -384,7 +384,7 @@ body {
 		height: auto;
 	}
 	.form-error-text {
-		color: $color-info-errormsg;
+		color: $color-text-info;
 	}
 }
 
@@ -423,7 +423,7 @@ body {
 //new css for assign user dropdown by react select
 .dropdown-default-wrapper {
 	.dropdown-default__control {
-		background: $whiteColor;
+		background: $color-white;
 		padding: 0.75em 3.75em 0.75em 1.3125em;
 		min-height: 52px;
 		border: 1.4px solid $color-input-fieldLight1;
@@ -485,7 +485,7 @@ body {
 		@include border-radius(6px);
 		border: 1.4px solid $primaryColor1;
 		border-top: 0px;
-		background: $whiteColor;
+		background: $color-white;
 		width: 356px;
 		margin: 0 0 0 0;
 		padding-top: 0;

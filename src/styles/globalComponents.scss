@@ -19,13 +19,13 @@
 		left: -0.75em;
 		top: 3em;
 		@include border-radius(100%);
-		background: $whiteColor;
+		background: $color-white;
 		z-index: 1;
 		box-shadow: 0px 4px 30px rgba(0, 0, 0, 0.15);
 		font-size: $fontSize3;
 		padding: 0.5em;
 		&:hover {
-			background: $whiteColor;
+			background: $color-white;
 		}
 	}
 	.drawer-area {
@@ -36,7 +36,7 @@
 			padding: 0 5em;
 			min-height: 63px;
 			border-bottom: 1px solid rgba(161, 171, 185, 0.5);
-			background-color: $whiteColor;
+			background-color: $color-white;
 			.MuiTypography-h3 {
 				color: $primaryColor1;
 			}
@@ -49,7 +49,7 @@
 				min-height: 65vh;
 				padding: 3.5em 2em;
 				margin: 0;
-				background-color: $whiteColor;
+				background-color: $color-white;
 				.okr-drawer-content-inner {
 					padding: 0 3em;
 					.private-check {
@@ -84,7 +84,7 @@
 							.MuiSwitch-thumb {
 								width: 10px;
 								height: 10px;
-								background: $whiteColor;
+								background: $color-white;
 							}
 						}
 					}
@@ -155,7 +155,7 @@
 							padding-bottom: 0.5em;
 							border-bottom: 1.4px solid $color-input-fieldLight1;
 							&:focus {
-								background-color: $whiteColor;
+								background-color: $color-white;
 							}
 						}
 					}
@@ -215,7 +215,7 @@
 							border: 1px solid $color-input-fieldLight1;
 							@include border-radius(6px);
 							font-weight: $fontRegular;
-							background-color: $whiteColor;
+							background-color: $color-white;
 							@include transition-default;
 							.MuiButton-label {
 								@include flex;
@@ -266,13 +266,13 @@
 					}
 					&.kr-decline-form {
 						.kr-text-field {
-							border-bottom: 1.4px solid $color-info-errormsg;
+							border-bottom: 1.4px solid $color-text-info;
 							.MuiFormLabel-root {
-								color: $color-info-errormsg;
+								color: $color-text-info;
 							}
 							&:hover {
 								.MuiFormLabel-root {
-									color: $color-info-errormsg !important;
+									color: $color-text-info !important;
 								}
 							}
 						}
@@ -309,8 +309,8 @@
 							box-shadow: 0px 10px 30px $primaryColor2Light3;
 						}
 						&.Mui-disabled {
-							color: $otherColor28;
-							border: 1px solid $otherColor28;
+							color: $color-hover;
+							border: 1px solid $color-hover;
 						}
 						&.assign-team {
 							display: none;
@@ -393,7 +393,7 @@
 				padding-left: 2.5em;
 				padding-right: 1em;
 				margin-left: 2.125em;
-				background-color: $whiteColor;
+				background-color: $color-white;
 				border-radius: 2em;
 				border: 1px solid $color-input-fieldLight1;
 				background-image: url(../images/request-one-2-one.svg);
@@ -445,7 +445,7 @@
 	margin-top: 1.375em;
 	border-radius: 6px;
 	min-height: 157px;
-	background: $whiteColor;
+	background: $color-white;
 	@include flex;
 	flex-direction: column;
 	justify-content: space-between;
@@ -507,7 +507,7 @@
 			.MuiTypography-body2 {
 				font-weight: $fontBold;
 				&.progress-not-started {
-					color: $color-info-errormsg;
+					color: $color-text-info;
 				}
 				&.progress-started {
 					color: $primaryColor1;
@@ -535,7 +535,7 @@
 				.MuiSlider-rail {
 					height: 15px;
 					opacity: 1;
-					background: $otherColor28;
+					background: $color-hover;
 					@include border-radius(15px);
 				}
 				.MuiSlider-track {
@@ -551,28 +551,28 @@
 					margin-top: -7px;
 					margin-left: -5px;
 					top: 50%;
-					background: $whiteColor;
+					background: $color-white;
 					border: 1px solid $color-input-field;
 					opacity: 0.5;
 				}
 				&.grey {
 					.MuiSlider-track {
-						background-color: #bdbdbd;
+						background-color: $color-not-started;
 					}
 				}
 				&.green {
 					.MuiSlider-track {
-						background-color: #60a917;
+						background-color: $color-on-track;
 					}
 				}
 				&.yellow {
 					.MuiSlider-track {
-						background-color: #ff9401;
+						background-color: $color-lagging;
 					}
 				}
 				&.red {
 					.MuiSlider-track {
-						background-color: #ff0000;
+						background-color: $color-text-info;
 					}
 				}
 			}
@@ -624,7 +624,7 @@
 		justify-content: space-between;
 		align-items: center;
 		padding: 0.75em 1.25em;
-		border-top: 1px solid $otherColor28;
+		border-top: 1px solid $color-hover;
 		.teams-tags {
 			.team-tag {
 				@include flex;
@@ -634,26 +634,14 @@
 					padding: 0.2em 0.45em;
 					font-weight: $fontBold;
 				}
-				&.recruitment-tag {
-					background: #fce1ce;
-					.MuiTypography-body2 {
-						color: #df6321;
-					}
-				}
-				&.performance-tag {
-					background: #e8e8a5;
-					.MuiTypography-body2 {
-						color: #798819;
-					}
-				}
 				.team-progress {
 					.MuiTypography-body2 {
-						color: $whiteColor;
+						color: $color-white;
 						min-width: 35px;
 						text-align: center;
 					}
 					&.red {
-						background: $color-info-errormsg;
+						background: $color-text-info;
 					}
 				}
 				.team-tag-text {
@@ -747,7 +735,7 @@
 				@include box-shadow(0px 10px 30px $primaryColor2Light3);
 			}
 			&.all-teams-btn {
-				background: $whiteColor;
+				background: $color-white;
 				border: 1.4px solid $color-input-fieldLight1;
 				&.active {
 					@include box-shadow(5px 8px 24px $primaryColor2Light3);
@@ -756,20 +744,20 @@
 			&.team-btn {
 				padding: 0 0 0 1.07em;
 				border: 0;
-				color: $otherColor38;
-				background: $otherColor39;
+				//color: $otherColor38;
+				//background: $otherColor39;
 				&.active {
 					@include box-shadow(0px 10px 30px $primaryColor2Light3);
 				}
 				.percentage {
 					padding: 7px;
 					@include border-radius(0 5px 5px 0);
-					color: $whiteColor;
+					color: $color-white;
 					margin-left: 10px;
 				}
 				&:last-child {
-					color: $otherColor40;
-					background: $otherColor41;
+					//color: $otherColor40;
+					//background: $color-bg-info;
 					border: 0;
 				}
 			}
@@ -798,7 +786,7 @@
 
 /**OKR Popover(list of OKR & KR)**/
 .okr-popover-dropdown {
-	//background: $whiteColor;
+	//background: $color-white;
 	//box-shadow: 0px 0px 30px $primaryColor2Light2;
 	//border-radius: 0.375em;
 	//min-width: 480px;
@@ -815,7 +803,7 @@
 		}
 	}
 	.okr-popover-dropdown-wrap {
-		background: $whiteColor;
+		background: $color-white;
 		box-shadow: 0px 0px 30px $primaryColor2Light2;
 		border-radius: 0.375em;
 		min-width: 480px;
@@ -832,7 +820,7 @@
 		width: 100%;
 		> li {
 			display: block;
-			border-bottom: 1px solid $otherColor28;
+			border-bottom: 1px solid $color-hover;
 			padding: 10px;
 			margin-bottom: 0px;
 			cursor: default;
@@ -896,7 +884,7 @@
 			padding: 3px 0.625em;
 			cursor: default;
 			background: $color-bg-tag !important;
-			border: 1px solid $otherColor43;
+			border: 1px solid $color-border-tile;
 			@include border-radius(6px);
 			margin-bottom: 0.3125em;
 			&:last-child {
@@ -925,8 +913,8 @@
 				.kr-score {
 					font-size: $fontSize4;
 					min-width: 51px;
-					background: #f8f9fa;
-					border: 1px solid #e1e1e2;
+					background: $color-bg-krscore;
+					border: 1px solid $color-border-krscore;
 					box-sizing: border-box;
 					@include border-radius(6px);
 					color: $color-lagging;
@@ -954,7 +942,7 @@
 			padding-right: 0.5em;
 			padding-left: 0.5em;
 			left: 0.5em;
-			background: $whiteColor;
+			background: $color-white;
 		}
 		ul.okr-popover-kr-list {
 			li {
@@ -1024,7 +1012,7 @@
 		margin-bottom: 0.375em;
 		@include flex;
 		align-items: center;
-		background-color: $otherColor48;
+		background-color: $color-hover;
 		@include border-radius(3px);
 		.MuiTypography-body1 {
 			color: $primaryColor2Light5;
@@ -1049,7 +1037,7 @@ body {
 				border-bottom: 1px solid $color-hover;
 				white-space: unset;
 				&.Mui-selected {
-					background-color: $whiteColor;
+					background-color: $color-white;
 				}
 				&.Mui-disabled {
 					display: none;
@@ -1074,7 +1062,7 @@ body {
 }
 
 .notstarted-color {
-	color: $color-info-errormsg !important;
+	color: $color-text-info !important;
 }
 .avatar-decline {
 	display: none !important;

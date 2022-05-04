@@ -83,7 +83,7 @@
 			padding: 0;
 			li {
 				padding: 0.25em 0.5em 0.25em 1em;
-				background: #ffffff;
+				background: $color-white;
 				width: auto;
 				border-radius: 40px;
 				overflow: hidden;
@@ -112,7 +112,7 @@
 		justify-content: center;
 		width: 100px;
 		height: 100px;
-		background: $color-bg-avatar;
+		background: $color-bg-info;
 		overflow: hidden;
 		position: relative;
 		flex-shrink: 0;
@@ -121,7 +121,7 @@
 	.no-org-image {
 		svg {
 			path {
-				fill: $color-text-avatar;
+				fill: $color-tags;
 			}
 		}
 	}
