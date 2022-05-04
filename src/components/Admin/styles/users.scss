@@ -147,12 +147,10 @@
 			}
 		}
 	}
-	.user-listing-head,
+	.okr-list-panel-head,
 	.user-listing-content {
 		ul {
 			li {
-				padding-left: 1.25em;
-				padding-right: 0.75em;
 				&.user-col1 {
 					@include flex;
 					width: 28%;

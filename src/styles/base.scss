@@ -16,6 +16,7 @@
 @import './components/editor';
 @import './components/progressBar';
 @import './components/tooltip';
+@import './components/listPanelHead';
 
 //pages
 @import './pages/onboarding/onboarding.scss';
@@ -1494,7 +1495,7 @@ body {
 	.teams-chips {
 		margin-top: 0.25em;
 	}
-	.user-listing-head,
+	.okr-list-panel-head,
 	.user-listing-content {
 		padding-left: 0;
 		padding-right: 0;

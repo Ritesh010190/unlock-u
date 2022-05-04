@@ -825,7 +825,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											okrMasterData?.okrNature.map((item: any, index: number) => (
 												<Box className='okr-nature-type-tag' key={index}>
 													{okr?.goalNatureId === item.okrNatureId && (
-														<Typography className='operational'>{item.name}</Typography>
+														<Typography variant='subtitle2' className='operational'>
+															{item.name}
+														</Typography>
 													)}
 												</Box>
 											))}
