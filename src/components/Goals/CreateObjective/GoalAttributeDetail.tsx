@@ -33,7 +33,7 @@ import { OKRButton } from '../../Common/OKRButton';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { OKRCKEditor } from '../../Common/OKRCKEditor';
 import { DownFilledArrow, SelectArrow } from '../../../config/svg/ArrowSvg';
-import { SearchOwnerPopover } from '../SearchOwnerPopover';
+import { SearchOwnerPopover } from './SearchOwnerPopover';
 import AlertDialog from '../../Common/Dialog';
 import { LinkObjectivePopover } from '../LinkObjectivePopover';
 import { TeamsOkr } from '../TeamsOkr/TeamsOkr';

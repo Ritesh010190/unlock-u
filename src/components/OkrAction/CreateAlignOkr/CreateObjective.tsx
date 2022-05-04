@@ -14,7 +14,7 @@ import AlertDialog from '../../Common/Dialog';
 import { CreateObjectiveDetail } from './CreateObjectiveDetail';
 import moment from 'moment';
 import { CreateKeyResult } from '../../Goals/KeyResult/CreateKeyResult';
-import { CommonMessages } from '../../Goals/CommonMessages';
+import { CommonMessages } from '../../Common/CommonMessages';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
 
 interface CurrentQuarterAndYearProps {
