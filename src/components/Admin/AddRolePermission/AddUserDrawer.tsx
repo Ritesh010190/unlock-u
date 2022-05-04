@@ -70,7 +70,7 @@ const AddUserDrawer: React.FC<any> = (props) => {
 								{selectedUserList.length > 0 && `(${selectedUserList.length} ${t('membersLabel')})`}
 							</Typography>
 						</Box>
-						<Box className='users-list-head'>
+						<Box className='okr-list-panel-head'>
 							<List component='ul' disablePadding>
 								<ListItem className='user-col1'>
 									<Typography variant='subtitle2' className={'sortTitle'}>
