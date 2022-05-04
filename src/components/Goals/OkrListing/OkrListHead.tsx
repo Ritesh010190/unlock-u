@@ -30,7 +30,7 @@ export const OkrListingHead: React.FC<any> = (props) => {
 	return (
 		<Fragment>
 			<Box className={`okr-listing-top-wrap ${props.showAddGoal ? 'create-form-display' : ''}`} id='list-header'>
-				<Box className='okr-listing-header'>
+				<Box className='okr-list-panel-header'>
 					<List component='ul'>
 						<ListItem className='okr-col1'>
 							<Box className='expand-all'>

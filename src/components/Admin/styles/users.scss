@@ -1,33 +1,8 @@
 @import '../../../styles/sass-utils/variables';
 .admin-body-class {
-	.user-listing-head {
-		> ul {
-			padding: 0;
-			@include flex;
-			@include justify-content(space-between);
-			@include align-items(center);
-			> li {
-				@include flex;
-				@include align-items(center);
-				height: 36px;
-				text-transform: uppercase;
-				padding: 0;
-				flex: auto;
-				&:before {
-					content: '';
-					width: 2px;
-					height: 0.8125em;
-					background: linear-gradient(to bottom, rgba(41, 41, 41, 0.2) 0%, #292929 100%);
-					opacity: 0.2;
-					position: absolute;
-					left: 0;
-					bottom: 0;
-				}
-				&:first-child {
-					&:before {
-						display: none;
-					}
-				}
+	.okr-list-panel-head{
+		ul{
+			li{
 				&.user-col5 {
 					.team-filter-btn {
 						padding: 0.25em;
@@ -39,58 +14,10 @@
 						}
 					}
 				}
-				.MuiCheckbox-indeterminate {
-					svg {
-						path {
-							fill: $whiteColor;
-						}
-					}
-				}
 			}
-		}
-		.sort-title {
-			.sortable-label {
-				@include flex;
-				@include align-items(center);
-				cursor: pointer;
-				> span {
-					padding-right: 4px;
-				}
-				svg {
-					width: 10px;
-					height: 10px;
-					margin-top: 0px;
-					@include transition-rotate;
-				}
-			}
-			&.asc {
-				.sortable-label {
-					svg {
-						-webkit-transform: rotate(-180deg);
-						-moz-transform: rotate(-180deg);
-						-o-transform: rotate(-180deg);
-						-ms-transform: rotate(-180deg);
-						transform: rotate(-180deg);
-					}
-				}
-			}
-			&.desc {
-				.sortable-label {
-					svg {
-						-webkit-transform: rotate(0deg);
-						-moz-transform: rotate(0deg);
-						-o-transform: rotate(0deg);
-						-ms-transform: rotate(0deg);
-						transform: rotate(0deg);
-					}
-				}
-			}
-		}
-		.txt-wrap {
-			font-weight: $fontBold;
-			color: $secondaryColor1;
 		}
 	}
+
 	.user-listing-content {
 		position: relative;
 		padding: 1em 0;

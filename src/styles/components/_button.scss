@@ -33,7 +33,7 @@ body {
 		}
 		&.Mui-disabled {
 			background-color: $color-hover;
-			color: $color-hover;
+			color: $color-connected-line;
 			box-shadow: none !important;
 		}
 	}
@@ -53,7 +53,7 @@ body {
 		}
 		&.Mui-disabled {
 			background-color: $color-hover;
-			color: $color-hover;
+			color: $color-connected-line;
 			box-shadow: none !important;
 		}
 	}
