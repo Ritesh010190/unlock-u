@@ -11,7 +11,7 @@ import { getLocalStorageItem, setLocalStorageItem, removeLocalStorageItem } from
 import { NoListFound } from '../NoListFound';
 import { Box } from '@material-ui/core';
 import AlertDialog from '../../Common/Dialog';
-import { SearchUserPopover } from '../SearchUserPopover';
+import { SearchUserPopover } from '../../Common/SearchUserPopover';
 import { DollarIcon, EuroIcon, PoundIcon, RupeeIcon, YenIcon } from '../../../config/svg/MyGoalSvg';
 import { BecomeContributor } from '../../Common/assignment/BecomeContributor';
 

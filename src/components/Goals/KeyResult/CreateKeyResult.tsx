@@ -15,7 +15,7 @@ import {
 } from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
 import AlertDialog from '../../Common/Dialog';
-import { CommonMessages } from '../CommonMessages';
+import { CommonMessages } from '../../Common/CommonMessages';
 import { Enums } from '../../../config/enums';
 import { getLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
 import { AvatarGroup, Skeleton } from '@material-ui/lab';

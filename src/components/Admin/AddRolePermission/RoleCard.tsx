@@ -20,7 +20,7 @@ import { Enums } from '../../../config/enums';
 import { DescriptionTooltip } from '../CommonComponent/DescriptionTooltip';
 import { checkPermission } from '../../../config/rolePermission';
 import { addNewRole, deleteRole, editExistingRole } from './../AdminConstant';
-import { SearchUserPopover } from '../../Goals/SearchUserPopover';
+import { SearchUserPopover } from '../../Common/SearchUserPopover';
 
 export const RoleCard: React.FC<any> = (props) => {
 	const {
