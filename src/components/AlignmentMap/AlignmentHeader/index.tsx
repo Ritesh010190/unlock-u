@@ -676,7 +676,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 			}
 		} catch (e) {
 			setFormSubmit(false);
-			console.error(e);
+			// console.error(e);
 		}
 	};
 	const showAddGoalForm = (show: Boolean) => {
