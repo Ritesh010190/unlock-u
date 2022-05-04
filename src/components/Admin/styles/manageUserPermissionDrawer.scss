@@ -2,18 +2,17 @@
 /**manage user permission drawer**/
 .mng-perm-top {
 	padding: 0 3.75em;
-	.user-detail {
+	.user-info {
 		margin-bottom: 2.1875em;
-		.user-avatar {
-			width: 52px;
-			height: 52px;
-		}
-		.user-info {
-			.MuiTypography-subtitle2 {
-				font-size: $fontSize5;
+		.user-img {
+			margin-right: 1.25em;
+			.MuiAvatar-root {
+				width: 52px;
+				height: 52px;
 			}
 		}
 	}
+
 	.role-description {
 		p {
 			font-size: $fontSize3;

@@ -106,19 +106,21 @@ const AddUserDrawer: React.FC<any> = (props) => {
 									<Box className='users-list-row' key={`selectedUser${item.employeeId}`}>
 										<List component='ul' disablePadding>
 											<ListItem className='user-col1'>
-												<Box className='user-detail'>
-													<Avatar
-														className='avatar-default'
-														key={`user-icon-${item.employeeId}`}
-														src={item.imagePath || ''}
-													>
-														{getUserName({
-															firstName: item.firstName || '',
-															lastName: item.lastName || '',
-															fullName: item.label || '',
-														})}
-													</Avatar>
-													<Box className='user-info'>
+												<Box className='user-info'>
+													<Box className='user-img'>
+														<Avatar
+															className='avatar-default'
+															key={`user-icon-${item.employeeId}`}
+															src={item.imagePath || ''}
+														>
+															{getUserName({
+																firstName: item.firstName || '',
+																lastName: item.lastName || '',
+																fullName: item.label || '',
+															})}
+														</Avatar>
+													</Box>
+													<Box className='user-info-details'>
 														<Typography variant='h4'>{item?.label}</Typography>
 														<Typography variant='subtitle2'>{item.designation}</Typography>
 													</Box>

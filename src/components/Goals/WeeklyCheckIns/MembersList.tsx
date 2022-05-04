@@ -22,8 +22,8 @@ export const MembersList: React.FC<any> = (props) => {
 								key={item.employeeId}
 								onClick={() => handleUserClick(item, true)}
 							>
-								<Box className='member-info-wrap'>
-									<Box className='member-img'>
+								<Box className='user-info user-info-ellipsis'>
+									<Box className='user-img'>
 										{item.imagePath && item.imagePath.trim() !== '' ? (
 											<Avatar className='user-avatar' key={`user-avtar`} src={item.imagePath} />
 										) : item.firstName ? (
@@ -34,7 +34,7 @@ export const MembersList: React.FC<any> = (props) => {
 											<Avatar className='user-avatar' key={`user-avtar`}></Avatar>
 										)}
 									</Box>
-									<Box className='member-info'>
+									<Box className='user-info-details'>
 										<Tooltip
 											arrow
 											title={
@@ -44,7 +44,7 @@ export const MembersList: React.FC<any> = (props) => {
 											<Typography variant='h4'>{`${item.firstName} ${item.lastName}`} </Typography>
 										</Tooltip>
 										<Tooltip arrow title={item?.designation.length > 30 ? item.designation : ''}>
-											<Typography variant='body2'>{item.designation}</Typography>
+											<Typography variant='subtitle2'>{item.designation}</Typography>
 										</Tooltip>
 									</Box>
 								</Box>

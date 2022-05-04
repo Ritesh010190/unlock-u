@@ -58,40 +58,6 @@
 			height: 1.4px;
 			content: '';
 		}
-		.dropdown-item {
-			.search-result {
-				padding: 0.625em 1.25em;
-				border: none;
-				@include flex;
-				&:hover {
-					background: $color-hover;
-				}
-				.search-user-img {
-					margin-right: 0.625em;
-					.MuiAvatar-root {
-						width: 30px;
-						height: 30px;
-						margin-top: 0.3125em;
-						font-family: $FontFamilyPrimary;
-						font-weight: $fontBold;
-					}
-				}
-				.search-user-info {
-					@include flex;
-					@include align-items(center);
-					.MuiTypography-body1 {
-						font-weight: $fontMedium;
-					}
-					.MuiTypography-body2 {
-						font-size: $fontSize6;
-						line-height: $lineHeight5;
-						color: $secondaryColor1;
-						text-transform: uppercase;
-						font-weight: $fontBold;
-					}
-				}
-			}
-		}
 	}
 }
 .user-quick-search-type1 {
