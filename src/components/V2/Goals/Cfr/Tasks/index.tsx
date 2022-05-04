@@ -26,13 +26,28 @@ export const Tasks: React.FC<any> = (props) => {
 		postNewTask,
 		showApiMsgs,
 		taskCount,
+		setIsTaskEdited,
+		isTaskEdited,
+		setShowDialog,
 	} = props;
 	const { t } = useTranslation();
 	const [openDeleteDialog, setOpenDeleteDialog] = React.useState<boolean>(false);
 	const [deleteSelected, setDeleteSelected] = React.useState<any>({});
 	const [allTasks, setAllTasks] = React.useState<any>([]);
 	const [taskText, setTaskText] = React.useState<string>('');
+	const [addTaskChanged, setAddTaskChanged] = React.useState<boolean>(false);
 	const currentUser = getCurrentUserDetails();
+
+	React.useEffect(() => {
+		if (isTaskEdited) {
+			setShowDialog(true);
+			setTaskText('');
+		}
+	}, [taskText]);
+
+	const handleListClick = (e:any) => {
+		setShowDialog(true);
+	}
 
 	React.useEffect(() => {
 		return () => {
@@ -68,6 +83,7 @@ export const Tasks: React.FC<any> = (props) => {
 				};
 			});
 			setAllTasks(addHisotryKey);
+			setIsTaskEdited(false);
 		} else if (!tasks && taskStatus === 'success') {
 			setTaskCount({
 				...taskCount,
@@ -75,11 +91,13 @@ export const Tasks: React.FC<any> = (props) => {
 				taskCompleted: 0,
 			});
 			setAllTasks([]);
+			setIsTaskEdited(false);
 		}
 	}, [tasks]);
 
 	const handleCancelTask = () => {
 		setTaskText('');
+		setIsTaskEdited(false);
 	};
 
 	const handleCompleteTask = async (e: any, task: any) => {
@@ -147,11 +165,12 @@ export const Tasks: React.FC<any> = (props) => {
 		tasksCopy[index].taskName = value;
 		tasksCopy[index].isEditMode = true;
 		tasksCopy.map((task: any) => {
-			if (!task.isEditMode) { 
+			if (!task.isEditMode) {
 				task.disabled = true;
 			}
 		})
 		setAllTasks(tasksCopy);
+		setIsTaskEdited(true);
 	};
 
 	const handleCancelUpdate = (e: any, index: number) => {
@@ -163,6 +182,7 @@ export const Tasks: React.FC<any> = (props) => {
 			task.disabled = false;
 		})
 		setAllTasks(tasksCopy);
+		setIsTaskEdited(false);
 	};
 
 	const handleAddNewTask = async () => {
@@ -228,8 +248,10 @@ export const Tasks: React.FC<any> = (props) => {
 
 	const handleEditMode = (e: any, index: number) => {
 		const tasksCopy = [...allTasks];
-		tasksCopy[index].openEditMode = true;
-		setAllTasks(tasksCopy);
+		if (!tasksCopy[index].isCompleted) {
+			tasksCopy[index].openEditMode = true;
+			setAllTasks(tasksCopy);
+		}
 	};
 
 	const handleBlurTask = (e: any, index: any) => {
@@ -256,6 +278,7 @@ export const Tasks: React.FC<any> = (props) => {
 							showEditor={false}
 							setShowEditor={() => { }}
 							maxLength={150}
+							isAdded={true}
 						/>
 						<Box className='task-help-text'>
 							<Typography className='helper-text'>
@@ -269,7 +292,7 @@ export const Tasks: React.FC<any> = (props) => {
 					<Typography variant='body2'>
 						{taskCount.totalTask === 0 ? (
 							t('zeroTask')
-							) : (t('taskCompletedText', { currentTask: taskCount.taskCompleted, totalTask: taskCount.totalTask }))
+						) : (t('taskCompletedText', { currentTask: taskCount.taskCompleted, totalTask: taskCount.totalTask }))
 						}
 					</Typography>
 				</Box>
@@ -277,6 +300,9 @@ export const Tasks: React.FC<any> = (props) => {
 			{allTasks && allTasks.length > 0 && (
 				<Box className='tab-panel-inner'>
 					<List className='task-lists'>
+						{taskText &&
+							<Box className='overlayTask' onClick={handleListClick}></Box>
+						}
 						{allTasks.map((task: any, index: number) => (
 							<ListItem key={index} className={task.isCompleted ? 'completed-task' : task.disabled ? 'disabled' : ''}>
 								<Box
@@ -290,7 +316,7 @@ export const Tasks: React.FC<any> = (props) => {
 											checkedIcon={<CheckedIcon />}
 											aria-label='Task Checkbox'
 											checked={task.isCompleted}
-											disabled={!canEditOrModify() || task.isEditMode}
+											disabled={!canEditOrModify() || task.isEditMode || task.disabled}
 											onChange={(e) => handleCompleteTask(e, task)}
 										/>
 										{!task.openEditMode && (
@@ -343,7 +369,7 @@ export const Tasks: React.FC<any> = (props) => {
 										</Typography>
 									</Box>
 								</Box>
-								{canEditOrModify() && (
+								{(canEditOrModify() && !task.disabled) && (
 									<OKRButton
 										handleClick={(e) => handleDeleteTask(e, task)}
 										className='delete-btn'

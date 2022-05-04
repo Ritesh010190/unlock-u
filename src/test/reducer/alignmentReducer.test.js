@@ -4,7 +4,7 @@ import * as actionTypes from '../../action/actionTypes';
 describe('Alignment Reducer', () => {
 	it('should handle initial state', () => {
 		expect(alignReducer(undefined, {})).toEqual({
-			alignResult: {},
+			alignResult: [],
 			alignStatus: '',
 		});
 	});
@@ -87,7 +87,7 @@ describe('Alignment Reducer', () => {
 				}
 			)
 		).toEqual({
-			alignResult: {},
+			alignResult: [],
 			alignStatus: '',
 		});
 	});

@@ -571,7 +571,7 @@ export default class CompactViewOKRMap extends SampleBase {
 		DiagramHelperUtil.MapType = MapTypes.CompactViewOkr;
 		const { alignResult } = this.props;
 		this.setDiagramTimer();
-		if (alignResult.okrViewResponses.length <= 0) {
+		if (alignResult.length <= 0) {
 			return (
 				<Box className='welcome-content'>
 					<Box textAlign='center'>
@@ -580,7 +580,7 @@ export default class CompactViewOKRMap extends SampleBase {
 				</Box>
 			);
 		} else {
-			alignmentData = alignResult.okrViewResponses;
+			alignmentData = alignResult;
 			alignmentData =
 				alignmentData &&
 				alignmentData.length > 0 &&

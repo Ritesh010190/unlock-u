@@ -3,7 +3,14 @@ import { useTranslation } from 'react-i18next';
 import { AddText } from '../AddText';
 
 export const EditConversations: React.FC<any> = (props) => {
-	const { description, createConversation, setEditedConversation, editedConversation, canEditOrModify } = props;
+	const {
+		description,
+		createConversation,
+		setEditedConversation,
+		editedConversation,
+		canEditOrModify,
+		setIsTaskEdited,
+	} = props;
 	const [showEditEditor, setShowEditEditor] = useState(true);
 	const [editedConversationsContent, setEditedConversationsContent] = React.useState<string>('');
 	const [editedImageList, setEditedImageList] = useState<any[]>([]);
@@ -15,13 +22,24 @@ export const EditConversations: React.FC<any> = (props) => {
 		setShowEditEditor(true);
 		setEditedImageList(editedConversation.conversationFiles);
 	}, [description]);
+
+	React.useEffect(() => {
+		if (showEditEditor) {
+			setIsTaskEdited(true);
+		} else {
+			setIsTaskEdited(false);
+		}
+	}, [showEditEditor]);
 	return (
 		<>
 			<AddText
 				{...props}
 				tabSelected={3}
 				showEditor={showEditEditor}
-				setShowEditor={setShowEditEditor}
+				setShowEditor={(val: any) => {
+					setIsTaskEdited(val);
+					setShowEditEditor(val);
+				}}
 				showAvatar={false}
 				placeholderText={canEditOrModify() ? t('conversationPlaceholdarText') : t('conversationPeoplePlaceholdarText')}
 				setEditorText={setEditedConversationsContent}
