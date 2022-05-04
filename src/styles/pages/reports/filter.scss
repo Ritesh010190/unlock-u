@@ -3,7 +3,7 @@
 	position: relative;
 }
 .filter-popover {
-	background: $whiteColor;
+	background: $color-white;
 	@include border-radius(6px);
 	padding: 0.75em;
 	min-width: 543px;
@@ -11,13 +11,13 @@
 	position: absolute;
 	top: 32px;
 	right: 0;
-	@include box-shadow(0px 4px 10px $primaryColor2Light7);
+	@include default-shadow;
 	z-index: 999;
 	margin-top: 0.5em;
 	.connnector-icon {
 		width: 0.6875em;
 		height: 8px;
-		background: $whiteColor;
+		background: $color-white;
 		position: absolute;
 		top: -8px;
 		right: 41px;
@@ -31,7 +31,7 @@
 			right: -1em;
 			top: 0px;
 			@include border-radius(50%);
-			border: 0 solid $whiteColor;
+			border: 0 solid $color-white;
 			border-width: 0 8px 0 0;
 			@include transform(rotate(180deg));
 		}
@@ -105,7 +105,7 @@
 					overflow: hidden;
 					display: inline-block;
 					max-width: 74%;
-					line-height: $lineHeight6;
+					line-height: $lineHeight5;
 					vertical-align: middle;
 				}
 			}
@@ -119,7 +119,7 @@
 			.MuiCheckbox-root.MuiCheckbox-indeterminate {
 				svg {
 					path {
-						fill: $whiteColor;
+						fill: $color-white;
 					}
 				}
 			}
@@ -135,7 +135,7 @@
 				position: absolute;
 				width: 1px;
 				height: calc(100% - 113px);
-				border-left: 1px solid $otherColor14;
+				border-left: 1px solid $color-hover;
 				left: 50%;
 				top: 52px;
 			}
@@ -219,7 +219,8 @@
 							width: 3px;
 							height: 3px;
 							@include border-radius(3px);
-							background-color: $otherColor18Light1;
+							background-color: $color-bg-dot;
+							opacity: 0.5;
 						}
 						&:last-child {
 							&::after {

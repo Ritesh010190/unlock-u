@@ -25,32 +25,32 @@
 		&.highlight-node {
 			.org-node-card {
 				box-shadow: 0px 10px 20px rgba(174, 174, 174, 0.5);
-				background: $whiteColor;
-				border: 1px solid $otherColor30;
+				background: $color-white;
+				border: 1px solid $color-keyword-highlighter;
 			}
 			.view-people-map-img {
-				border: 1px solid #cb00ff !important;
+				border: 1px solid $color-keyword-highlighter !important;
 				box-shadow: 0px 10px 20px rgba(174, 174, 174, 0.5) !important;
 				border-radius: 50%;
 			}
 			.custom-node-card {
-				border: 1px solid #cb00ff !important;
+				border: 1px solid $color-keyword-highlighter !important;
 				box-shadow: 0px 5px 15px rgba(174, 174, 174, 0.5) !important;
 			}
 		}
 		&.highlight-node-default {
 			.org-node-card {
 				box-shadow: 0px 10px 20px rgba(174, 174, 174, 0.5);
-				background: $whiteColor;
-				border: 1px solid $otherColor30;
+				background: $color-white;
+				border: 1px solid $color-keyword-highlighter;
 			}
 			.view-people-map-img {
-				border: 1px solid #cb00ff !important;
+				border: 1px solid $color-keyword-highlighter !important;
 				box-shadow: 0px 10px 20px rgba(174, 174, 174, 0.5) !important;
 				border-radius: 50%;
 			}
 			.custom-node-card {
-				border: 1px solid #cb00ff !important;
+				border: 1px solid $color-keyword-highlighter !important;
 				box-shadow: 0px 5px 15px rgba(174, 174, 174, 0.5) !important;
 			}
 		}
@@ -67,14 +67,14 @@
 			.user-img {
 				svg {
 					path {
-						stroke: $otherColor29;
+						stroke: $color-tags;
 					}
 				}
 			}
 		}
 		.org-node-card {
-			background: #ffffff;
-			border: 1px solid $otherColor17Light3;
+			background: $color-white;
+			border: 1px solid $color-input-fieldLight3;
 			@include border-radius(6px);
 			box-shadow: 0px 4px 12px rgba(174, 174, 174, 0.2);
 			width: 19.25em;
@@ -104,10 +104,10 @@
 						align-items: center;
 						justify-content: center;
 						@include border-radius(100%);
-						background: $otherColor27;
+						background: $color-bg-info;
 						svg {
 							path {
-								fill: $otherColor29;
+								fill: $color-tags;
 							}
 						}
 					}
@@ -142,14 +142,14 @@
 					height: 40px;
 					overflow: hidden;
 					position: relative;
-					background: $otherColor27;
+					background: $color-bg-info;
 					margin-bottom: 3px;
 					@include border-radius(50%);
 					img {
 						@include border-radius(50%);
 					}
 					.MuiTypography-body1 {
-						color: $otherColor29;
+						color: $color-tags;
 						font-size: $fontSize3;
 					}
 				}
@@ -220,7 +220,7 @@
 							border: none;
 							left: 50%;
 							transform: translateX(-50%);
-							background-color: $whiteColor;
+							background-color: $color-white;
 							background-position: center;
 							background-repeat: no-repeat;
 							background-image: url('../../../images/up-arrow.svg');
@@ -302,7 +302,7 @@
 	.current-user-parent {
 		svg {
 			path {
-				stroke: $otherColor29;
+				stroke: $color-tags;
 			}
 		}
 	}
@@ -311,11 +311,11 @@
 	cursor: pointer;
 	svg {
 		path {
-			fill: #626262;
+			fill: $primaryColor2;
 		}
 		g {
 			path {
-				fill: #ffffff;
+				fill: $color-white;
 			}
 		}
 	}

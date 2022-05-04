@@ -45,7 +45,7 @@ body.admin-body-class {
 		margin: 0px;
 	}
 	.MuiChip-root {
-		background: $otherColor16;
+		background: $color-bg-tag;
 		min-height: 16px;
 		min-width: 3.0625em;
 		@include border-radius(10px);
@@ -54,12 +54,11 @@ body.admin-body-class {
 		.MuiChip-label {
 			font-size: $fontSize6;
 			font-weight: $fontBold;
-			line-height: $lineHeight7;
+			line-height: $lineHeight3;
 			font-family: $FontFamilyPrimary;
 			padding: 0px;
 			display: block;
 			text-align: center;
-			margin-top: -0.01em;
 			text-transform: uppercase;
 		}
 		&.chip-star {
@@ -75,12 +74,12 @@ body.admin-body-class {
 			padding: 0px 7px 0 0;
 			border-radius: 100px;
 			max-width: 200px;
-			background: $otherColor24;
+			background: $secondaryColor2;
 			.MuiChip-avatar {
 				margin: 0px 9px 0 0px;
-				border: 1.4px solid $whiteColor;
-				color: $otherColor25;
-				background: $otherColor24;
+				border: 1.4px solid $color-white;
+				color: $color-threshold;
+				background: $secondaryColor2;
 				font-weight: $fontBold;
 				font-size: $fontSize6;
 				line-height: 24px;
@@ -108,16 +107,16 @@ body.admin-body-class {
 				&:hover {
 					svg {
 						path {
-							fill: $otherColor11;
-							stroke: $otherColor11;
+							fill: $color-text-info;
+							stroke: $color-text-info;
 						}
 					}
 				}
 			}
 			.MuiChip-label {
 				font-size: $fontSize5;
-				line-height: $lineHeight6;
-				color: $otherColor25;
+				line-height: $lineHeight5;
+				color: $color-threshold;
 				margin: 0;
 			}
 		}
@@ -127,14 +126,6 @@ body.admin-body-class {
 	}
 }
 body.admin-body-class {
-	/* loader styling */
-	.MuiLinearProgress-colorPrimary {
-		background-color: #dcdbdc;
-		.MuiLinearProgress-barColorPrimary {
-			background-color: $otherColor8;
-		}
-	}
-
 	/*Lock Screen Message*/
 	.screenlock-message {
 		display: none;
@@ -197,7 +188,7 @@ body.admin-body-class {
 			display: none;
 		}
 		.MuiTypography-body1 {
-			color: $whiteColor;
+			color: $color-white;
 			line-height: 24px;
 			svg {
 				vertical-align: text-bottom;
@@ -241,7 +232,7 @@ body.admin-body-class {
 			top: 50%;
 			transform: translate(-50%, -50%);
 			content: '';
-			background-color: $whiteColor;
+			background-color: $color-white;
 			@include border-radius(4px);
 		}
 	}
@@ -253,18 +244,18 @@ body.admin-body-class {
 		left: 0;
 		top: 0;
 		padding: 0.3125em 3.75em;
-		background: $otherColor13;
+		background: $color-bg-info;
 		@include animation(slideUp 0.8s);
 		.MuiTypography-h6 {
 			@include inline-flex;
 			@include align-items(center);
-			color: $otherColor11;
+			color: $color-text-info;
 			text-transform: initial;
 			line-height: 14px;
 			svg {
 				margin-right: 0.25em;
 				path {
-					fill: $otherColor11;
+					fill: $color-text-info;
 				}
 			}
 		}
@@ -291,8 +282,8 @@ body.admin-body-class {
 				max-width: 450px;
 				@include flex;
 				@include align-items(center);
-				background: $whiteColor;
-				border: 1.4px solid $otherColor7;
+				background: $color-white;
+				border: 1.4px solid $color-border-tile;
 				@include border-radius(6px);
 				.add-user-img {
 					margin: 0 14px -22px -50px;
@@ -342,7 +333,7 @@ body.admin-body-class {
 	.default-dialog {
 		z-index: 9991 !important;
 		.MuiDialog-paper {
-			@include box-shadow(0px 0px 50px $primaryColor2Light2);
+			@include panel-shadow;
 			@include border-radius(6px);
 			padding: 1.5em 1.25em 1.25em;
 			min-width: 432px;
@@ -396,135 +387,11 @@ body.admin-body-class {
 			}
 		}
 	}
-
-	/**tooltip css**/
-	.MuiTooltip-popper {
-		.MuiTooltip-tooltip {
-			background: $primaryColor2;
-			font-family: $FontFamilyPrimary;
-			@include box-shadow(0px 5px 10px $primaryColor2Light7);
-			margin: 10px 0;
-		}
-		.MuiTooltip-arrow {
-			color: $primaryColor2;
-		}
-		&.MuiTooltip-popperArrow[x-placement*='top'] {
-			.MuiTooltip-arrow {
-				bottom: 1px !important;
-				left: 50% !important;
-				margin-left: -6px;
-			}
-		}
-		&.MuiTooltip-popperArrow[x-placement*='bottom'] {
-			.MuiTooltip-arrow {
-				margin-top: -0.68em;
-			}
-		}
-		.MuiTypography-root {
-			color: $whiteColor;
-			font-size: $fontSize5;
-			font-weight: $fontMedium;
-			line-height: 14px;
-			font-family: $FontFamilyPrimary;
-		}
-		&.tooltip-layout-with-icon {
-			.MuiTooltip-tooltip {
-				max-width: 191px;
-				margin: 13px 0 0 0;
-			}
-			.tooltip-text {
-				@include flex;
-				@include align-items(flex-start);
-				svg {
-					height: 14px;
-					margin-right: 10px;
-				}
-			}
-			&.MuiTooltip-popperArrow[x-placement*='top'] {
-				.MuiTooltip-arrow {
-					left: 42px !important;
-				}
-			}
-
-			&.MuiTooltip-popperArrow[x-placement*='bottom'] {
-				.MuiTooltip-arrow {
-					left: 38px !important;
-				}
-			}
-		}
-		&.tooltip-admin-layout1 {
-			max-width: 123px;
-			min-width: 123px;
-			.MuiTooltip-arrow {
-				left: 42px !important;
-			}
-		}
-		&.tooltip-admin-layout2 {
-			max-width: 156px;
-			min-width: 156px;
-			//margin-left: 36px;
-			.MuiTooltip-tooltip {
-				margin: 6px 0;
-				max-width: 100%;
-			}
-			// .MuiTooltip-arrow {
-			// 	left: 49px !important;
-			// }
-			// &.MuiTooltip-popperArrow[x-placement*='top'] {
-			// 	.MuiTooltip-arrow {
-			// 		left: 60px !important;
-			// 	}
-			// }
-		}
-		&.tooltip-admin-layout3 {
-			max-width: 200px;
-			min-width: 200px;
-			//margin-left: 78px;
-			.MuiTooltip-tooltip {
-				margin: 6px 0;
-				max-width: 100%;
-			}
-			// .MuiTooltip-arrow {
-			// 	left: 50px !important;
-			// }
-			// &.MuiTooltip-popperArrow[x-placement*='top'] {
-			// 	.MuiTooltip-arrow {
-			// 		left: 61px !important;
-			// 	}
-			// }
-		}
-		&.tooltip-admin-layout4 {
-			max-width: 190px;
-			min-width: 190px;
-
-			.MuiTooltip-tooltip {
-				margin: 6px 0;
-				max-width: 100%;
-			}
-		}
-		&.add-another-tooltip {
-			max-width: 190px;
-			min-width: 190px;
-			.MuiTooltip-tooltip {
-				margin: 0px 0 0px -46px;
-				max-width: 100%;
-			}
-		}
-	}
 }
 
 .disp-flex {
 	display: flex;
 }
-
-// .admin-user-tab {
-// 	.user-listing-head,
-// 	.navbar,
-// 	.wrapper-container {
-// 		padding-left: 60px !important;
-// 		padding-right: 60px !important;
-// 	}
-// }
 .admin-org-tab {
 	.organization-wrapper {
 		.navbar {

@@ -49,32 +49,32 @@
 		.global-head-title {
 			@include flex;
 			align-items: baseline;
-			ul {
-				padding: 0;
-				@include flex;
-				padding-left: 2.2em;
-				li {
-					width: auto;
-					flex: 0 0 auto;
-					padding: 0;
-					padding-right: 1.5em;
-					.MuiTypography-body1 {
-						@include flex;
-						align-items: center;
-						span {
-							width: 1.75em;
-							height: 1.75em;
-							line-height: 1.75em;
-							border-radius: 100%;
-							background: #ffdff8;
-							color: #ff00c7;
-							font-size: $fontSize5;
-							text-align: center;
-							margin-left: 0.5em;
-						}
-					}
-				}
-			}
+			// ul {
+			// 	padding: 0;
+			// 	@include flex;
+			// 	padding-left: 2.2em;
+			// 	li {
+			// 		width: auto;
+			// 		flex: 0 0 auto;
+			// 		padding: 0;
+			// 		padding-right: 1.5em;
+			// 		.MuiTypography-body1 {
+			// 			@include flex;
+			// 			align-items: center;
+			// 			span {
+			// 				width: 1.75em;
+			// 				height: 1.75em;
+			// 				line-height: 1.75em;
+			// 				border-radius: 100%;
+			// 				background: #ffdff8;
+			// 				color: #ff00c7;
+			// 				font-size: $fontSize5;
+			// 				text-align: center;
+			// 				margin-left: 0.5em;
+			// 			}
+			// 		}
+			// 	}
+			// }
 		}
 		.global-head-link {
 			padding: 1em 0;
@@ -112,7 +112,7 @@
 		.connections-btn {
 			background: $primaryColor1;
 			border-radius: 6px;
-			color: $whiteColor;
+			color: $color-white;
 			border-color: $primaryColor1;
 			margin-top: 1em;
 			width: 100%;
@@ -123,7 +123,7 @@
 				background: $primaryColor1;
 			}
 			&.Mui-disabled {
-				color: $otherColor17;
+				color: $color-input-field;
 			}
 		}
 	}

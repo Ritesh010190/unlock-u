@@ -784,7 +784,7 @@ export class DiagramOkrHelper {
 			DiagramHelperUtil.MapType === MapTypes.CompactViewTeam
 		) {
 			node.annotations[0].style = {
-				color: '#626262',
+				color: '#292929',
 			};
 		}
 		let leftLineId = node.id + '_lbl_link_helper' + '_left';

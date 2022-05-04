@@ -20,8 +20,8 @@
 		user-select: none;
 		border-radius: 50%;
 		justify-content: center;
-		background: $otherColor27;
-		color: $otherColor29;
+		background: $color-bg-info;
+		color: $color-tags;
 		font-weight: 400;
 		margin-right: 0.5em;
 	}
@@ -41,7 +41,7 @@
 			}
 		}
 		.graph-chart {
-			background: $whiteColor;
+			background: $color-white;
 			padding: 2em 15px 2em 17px;
 			@include border-radius(0.5em);
 
@@ -53,7 +53,7 @@
 					max-width: 2em;
 					width: 2em;
 					height: 2em;
-					background: #ffffff;
+					background: $color-white;
 					border-radius: 100%;
 					border: 1px solid rgba(161, 171, 185, 0.4);
 					@include flex;
@@ -76,9 +76,9 @@
 						background: #000;
 					}
 					&:first-child {
-						color: #cb00ff;
+						color: $color-keyword-highlighter;
 						&:before {
-							background: #cb00ff;
+							background: $color-keyword-highlighter;
 						}
 					}
 					&:last-child {
@@ -95,7 +95,7 @@
 				.highcharts-axis,
 				.highcharts-axis-title {
 					text {
-						fill: #292929 !important;
+						fill: $primaryColor2 !important;
 						font-weight: 300 !important;
 						font-family: $FontFamilyPrimary;
 						font-size: $fontSize5 !important;
@@ -118,13 +118,13 @@
 					&.active {
 						width: 83px;
 						left: -1px;
-						border: 6px solid $primaryColor1Light4;
+						border: 6px solid $primaryColor1;
 						top: 0;
 						height: 83px;
 						line-height: 32;
 						display: flex;
 						border-radius: 50%;
-						background: $primaryColor1Light5;
+						background: $color-bubble;
 						.bubble-label-1 {
 							transition: none;
 							line-height: 4.5rem;
@@ -159,7 +159,7 @@
 		width: 100%;
 	}
 	.graph-chart-wrap {
-		background: $whiteColor;
+		background: $color-white;
 		border-radius: 6px 6px 0 0;
 	}
 	.okr-report-header-wrap {
@@ -176,12 +176,12 @@
 			margin-top: 10px;
 		}
 		.okr-filter-group {
-			background: $whiteColor;
+			background: $color-white;
 			button {
 				margin: 0;
 				padding: 0.2em 0.9em;
-				border: 1px solid $otherColor17;
-				color: $otherColor17;
+				border: 1px solid $color-input-field;
+				color: $color-input-field;
 				min-width: 102px;
 				&:first-child {
 					border-radius: 6px 0 0 6px;
@@ -191,7 +191,7 @@
 				}
 				&.contained-button {
 					background: $primaryColor1;
-					color: #fff;
+					color: $color-white;
 					border: 1px solid $primaryColor1;
 				}
 				&:not(:last-child) {
@@ -205,7 +205,7 @@
 		z-index: 1;
 	}
 	.okr-listing-content {
-		background-color: #ffffff;
+		background-color: $color-white;
 		border-radius: 6px;
 		position: relative;
 		cursor: default;
@@ -392,7 +392,7 @@
 			display: block;
 			padding: 0;
 			li {
-				background: $whiteColor;
+				background: $color-white;
 				@include flex;
 				padding: 0.5em 1em;
 				color: $primaryColor2;

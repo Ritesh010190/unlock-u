@@ -437,7 +437,7 @@ button,
 input,
 select,
 textarea {
-	color: #292929;
+	color: $primaryColor2;
 }
 
 ::-moz-selection {
@@ -477,7 +477,7 @@ a {
 	cursor: pointer;
 }
 h1 {
-	color: #4a5f6f;
+	color: $primaryColor2;
 }
 h2,
 h3,

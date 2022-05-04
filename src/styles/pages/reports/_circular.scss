@@ -15,7 +15,7 @@
 			left: 50%;
 			//z-index: 9;
 			overflow: hidden;
-			background: #f7f6fb;
+			background: $color-bg-teamstag;
 			@include transform(translate(-50%, -50%));
 			@include border-radius(50%);
 			@include flex;

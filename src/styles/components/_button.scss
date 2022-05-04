@@ -21,19 +21,19 @@ body {
 		min-width: 6.6875em;
 		min-height: 40px;
 		@include border-radius(100px);
-		color: $whiteColor;
+		color: $color-white;
 		background: $primaryColor1;
 		padding: 0.375em 1.09375em;
 		@include transition(0.5s);
-		@include box-shadow(5px 8px 24px rgba(62, 162, 229, 0.5));
+		@include button-shadow;
 		&:hover {
 			background: $primaryColor1;
-			color: $whiteColor;
-			box-shadow: 6px 9px 26px rgba(57, 163, 250, 0.5);
+			color: $color-white;
+			box-shadow: button-shadow;
 		}
 		&.Mui-disabled {
-			background-color: $secondaryColor3;
-			color: $otherColor19;
+			background-color: $color-hover;
+			color: $color-connected-line;
 			box-shadow: none !important;
 		}
 	}
@@ -42,26 +42,26 @@ body {
 		min-width: 4.6875em;
 		min-height: 35px;
 		@include border-radius(100px);
-		color: $whiteColor;
+		color: $color-white;
 		background: $primaryColor1;
 		padding: 0.275em 1.09375em 0.375em;
 		@include transition(0.5s);
 		&:hover {
 			background: $primaryColor1;
-			color: $whiteColor;
-			box-shadow: 6px 9px 26px rgba(57, 163, 250, 0.5);
+			color: $color-white;
+			box-shadow: button-shadow;
 		}
 		&.Mui-disabled {
-			background-color: $secondaryColor3;
-			color: $otherColor19;
+			background-color: $color-hover;
+			color: $color-connected-line;
 			box-shadow: none !important;
 		}
 	}
 
 	.btn-link {
 		min-width: auto;
-		height: 35px;
-		line-height: 35px;
+		height: 40px;
+		line-height: 40px;
 		color: $primaryColor1;
 		padding: 0;
 		margin-right: 1em;
@@ -166,7 +166,7 @@ body {
 		background: $primaryColor1;
 		@include border-radius(100%);
 		@include transition(all ease-in-out 0.25s);
-		@include box-shadow(5px 8px 24px $primaryColor1Light2);
+		@include button-shadow;
 		@include animation(pulse 2s infinite);
 		&:hover {
 			background: $primaryColor1;
@@ -176,8 +176,8 @@ body {
 			max-width: 14px;
 		}
 		&.active {
-			background: $whiteColor;
-			@include box-shadow(2px 2px 10px $primaryColor2Light1);
+			background: $color-white;
+			@include default-shadow;
 			animation: none;
 			svg {
 				@include transform(rotate(45deg));
@@ -193,14 +193,13 @@ body {
 		height: 30px;
 		background: $primaryColor1;
 		@include border-radius(100%);
-		box-shadow: none;
 		border: 1.6px solid $primaryColor1;
 		@include transition(all ease-in-out 0.25s);
-		@include box-shadow(5px 8px 24px $primaryColor1Light2);
+		@include button-shadow;
 		@include animation(pulse 2s infinite);
 		&:hover {
 			background: $primaryColor1;
-			@include box-shadow(6px 9px 26px $primaryColor1Light2);
+			@include button-shadow;
 		}
 		svg {
 			width: 14px;
@@ -213,13 +212,13 @@ body {
 		position: absolute;
 		left: -0.75em;
 		top: 3em;
-		background: $whiteColor;
+		background: $color-white;
 		z-index: 1;
-		box-shadow: 0px 4px 30px rgba(0, 0, 0, 0.15);
+		@include box-shadow(0px 4px 30px rgba(0, 0, 0, 0.15));
 		font-size: $fontSize3;
 		padding: 0.5em;
 		&:hover {
-			background: $whiteColor;
+			background: $color-white;
 		}
 	}
 	.personal-feedback-btn,
@@ -228,21 +227,21 @@ body {
 		max-width: 40px;
 		width: 40px;
 		height: 40px;
-		background: $whiteColor;
+		background: $color-white;
 		@include border-radius(100%);
-		border: 1px solid $otherColor17Light2;
+		border: 1px solid $color-input-fieldLight2;
 		@include flex;
 		align-items: center;
 		&:hover {
-			background: $whiteColor;
-			box-shadow: 6px 9px 26px rgba(161, 171, 185, 0.2);
+			background: $color-white;
+			@include box-shadow(6px 9px 26px rgba(161, 171, 185, 0.2));
 		}
 	}
 	.search-btn {
 		position: relative;
-		background: $whiteColor;
+		background: $color-white;
 		@include border-radius(40px);
-		border: 1px solid $otherColor17Light2;
+		border: 1px solid $color-input-fieldLight2;
 		input {
 			width: 40px;
 			height: 40px;
@@ -274,11 +273,12 @@ body {
 		min-width: auto;
 		width: 50px;
 		height: 50px;
-		background: $whiteColor;
+		background: $color-white;
 		@include border-radius(100%);
-		box-shadow: 6px 10px 30px rgba(98, 98, 98, 0.2);
+		@include box-shadow(6px 10px 30px rgba(98, 98, 98, 0.2));
+
 		&:hover {
-			background: $whiteColor;
+			background: $color-white;
 		}
 	}
 	.filter-btn {
@@ -286,17 +286,17 @@ body {
 		min-width: auto;
 		width: 32px;
 		height: 32px;
-		background: $whiteColor;
+		background: $color-white;
 		@include border-radius(100%);
-		border: 1px solid $otherColor17Light2;
+		border: 1px solid $color-input-fieldLight2;
 		&:hover {
-			background: $primaryColor1Light6;
+			background: $secondaryColor2;
 		}
 	}
 
 	.btn-blue-chip {
 		padding: 0 12px 0 10px;
-		color: $whiteColor;
+		color: $color-white;
 		background: $primaryColor1;
 		font-size: $fontSize5;
 		line-height: 20px;
@@ -306,7 +306,7 @@ body {
 		@include transition-default;
 		&:hover {
 			background: $primaryColor1;
-			box-shadow: 6px 9px 26px $primaryColor1Light2;
+			@include button-shadow;
 		}
 		svg {
 			@include transition-rotate;
@@ -314,8 +314,8 @@ body {
 			width: 10px;
 			height: 10px;
 			path {
-				fill: $whiteColor;
-				stroke: $whiteColor;
+				fill: $color-white;
+				stroke: $color-white;
 			}
 		}
 		&.expand {
@@ -330,8 +330,8 @@ body {
 	}
 	.btn-gray-chip {
 		padding: 0 12px 0 10px;
-		color: $secondaryColor4;
-		background: $secondaryColor4Light2;
+		color: $primaryColor2Light5;
+		background: $primaryColor2Light2;
 		font-size: $fontSize5;
 		line-height: 20px;
 		font-weight: $fontBold;
@@ -339,8 +339,7 @@ body {
 		border-radius: 0.1875em;
 		@include transition-default;
 		&:hover {
-			background: $secondaryColor4Light2;
-			box-shadow: 3px 4px 10px $secondaryColor4Light2;
+			background: $primaryColor2Light2;
 		}
 		svg {
 			margin-right: 0.375em;
@@ -358,15 +357,15 @@ body {
 		padding: 0px 0.833em;
 		text-align: center;
 		background-color: transparent;
-		border: 1px solid $otherColor2;
-		color: $otherColor2;
+		border: 1px solid $color-completed;
+		color: $color-completed;
 		border-radius: 1em;
 		@include transition-default;
 		&.Mui-disabled {
-			border: 1px solid $otherColor28;
+			border: 1px solid $color-hover;
 		}
 		&:hover {
-			box-shadow: 6px 9px 26px rgba(12, 188, 166, 0.3);
+			@include box-shadow(6px 9px 26px rgba(12, 188, 166, 0.3));
 		}
 	}
 	.btn-decline {
@@ -378,36 +377,36 @@ body {
 		padding: 0px 0.833em;
 		text-align: center;
 		background-color: transparent;
-		border: 1px solid $otherColor11;
-		color: $otherColor11;
+		border: 1px solid $color-text-info;
+		color: $color-text-info;
 		border-radius: 1em;
 		@include transition-default;
 		&.Mui-disabled {
-			border: 1px solid $otherColor28;
+			border: 1px solid $color-hover;
 		}
 		&:hover {
-			box-shadow: 6px 9px 26px rgba(255, 0, 0, 0.3);
+			@include box-shadow(6px 9px 26px rgba(255, 0, 0, 0.3));
 		}
 	}
 	.button-blue-border {
 		@include border-radius(30px);
 		color: $primaryColor1;
-		background: $whiteColor;
+		background: $color-white;
 		padding: 0.25em 1.09375em;
 		@include transition-default;
 		border: 1px solid $primaryColor1;
 		&:hover {
-			background-color: $whiteColor;
-			box-shadow: 6px 9px 26px rgba(57, 163, 250, 0.3);
+			background-color: $color-white;
+			@include button-shadow;
 		}
 		&.Mui-disabled {
-			background-color: $whiteColor;
-			color: $otherColor28;
-			border: 1px solid $otherColor28;
+			background-color: $color-white;
+			color: $color-hover;
+			border: 1px solid $color-hover;
 		}
 	}
 	.btn-add-key {
-		border: 1px solid $otherColor17Light1;
+		border: 1px solid $color-input-fieldLight1;
 		border-radius: 0.375em;
 		padding: 0.625em 1.125em;
 		color: $primaryColor1;
@@ -426,7 +425,7 @@ body {
 				svg {
 					width: 12px;
 					path {
-						stroke: $whiteColor;
+						stroke: $color-white;
 					}
 				}
 			}
@@ -455,9 +454,9 @@ body {
 		padding-left: 2.5em;
 		padding-right: 1em;
 		margin-left: 2.125em;
-		background-color: $whiteColor;
+		background-color: $color-white;
 		border-radius: 2em;
-		border: 1px solid $otherColor17Light1;
+		border: 1px solid $color-input-fieldLight1;
 		background-image: url(../../images/request-one-2-one.svg);
 		background-position: 1em center;
 		background-repeat: no-repeat;

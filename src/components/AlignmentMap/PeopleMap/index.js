@@ -412,7 +412,7 @@ export default class PeopleMap extends SampleBase {
 				{
 					content: label,
 					style: {
-						color: '#626262',
+						color: '#292929',
 					},
 				},
 			],

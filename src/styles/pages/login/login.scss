@@ -20,7 +20,7 @@
 			flex: 0 0 50%;
 
 			&.login-form-area {
-				background: $whiteColor;
+				background: $color-white;
 				padding: 1.5em 7.5em;
 				@include flex;
 				align-items: center;
@@ -154,7 +154,7 @@
 						position: absolute;
 						bottom: 2em;
 						a {
-							color: $secondaryColor4;
+							color: $primaryColor2Light5;
 						}
 					}
 
@@ -197,7 +197,7 @@
 								color: $primaryColor2;
 								font-style: italic;
 								&.Mui-error {
-									color: $otherColor11;
+									color: $color-text-info;
 									font-style: normal;
 								}
 							}
@@ -338,7 +338,7 @@
 	margin-top: 1em;
 	span {
 		font-size: $fontSize5 !important;
-		color: $secondaryColor4 !important;
+		color: $primaryColor2 !important;
 	}
 }
 

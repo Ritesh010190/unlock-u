@@ -36,7 +36,7 @@
 				padding-top: 0.75em;
 				padding-bottom: 0.75em;
 				cursor: pointer;
-				border-bottom: 1px solid $otherColor17Light4;
+				border-bottom: 1px solid $color-input-fieldLight4;
 				&:first-child {
 					&::before {
 						width: 0.75em;
@@ -45,12 +45,12 @@
 						position: absolute;
 						right: 1.25em;
 						top: -0.4em;
-						background: $whiteColor;
+						background: $color-white;
 						transform: rotate(45deg);
 					}
 					&:hover {
 						&::before {
-							background: $otherColor14;
+							background: $color-hover;
 						}
 					}
 				}
@@ -63,7 +63,7 @@
 					border-bottom: none;
 				}
 				&:hover {
-					background: $otherColor14;
+					background: $color-hover;
 				}
 			}
 		}
@@ -108,8 +108,8 @@
 }
 .people-view-wrapper {
 	.people-feedback-btn {
-		background: $whiteColor;
-		border: 1px solid $otherColor17Light1;
+		background: $color-white;
+		border: 1px solid $color-input-fieldLight1;
 		border-radius: 50px;
 		font-size: $fontSize4;
 		color: $primaryColor2;
@@ -118,7 +118,7 @@
 		min-width: 6.42em;
 		font-weight: normal;
 		&:hover {
-			background: $whiteColor;
+			background: $color-white;
 		}
 		svg {
 			width: 1.21em;

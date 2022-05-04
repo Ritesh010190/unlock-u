@@ -35,11 +35,11 @@ body {
 						}
 					}
 					&.settings-link {
-						border-top: 1px solid $otherColor17Light1;
-						border-bottom: 1px solid $otherColor17Light1;
+						border-top: 1px solid $color-input-fieldLight1;
+						border-bottom: 1px solid $color-input-fieldLight1;
 					}
 					&:hover {
-						background: $otherColor14;
+						background: $color-hover;
 						text-decoration: none;
 					}
 					&.reports-download {
@@ -58,16 +58,16 @@ body {
 						a {
 							cursor: default;
 							.MuiTypography-body1 {
-								color: $otherColor17;
+								color: $color-input-field;
 							}
 							svg {
 								path {
-									fill: $otherColor17;
+									fill: $color-input-field;
 								}
 							}
 						}
 						&:hover {
-							background-color: $otherColor28;
+							background-color: $color-hover;
 						}
 					}
 					.spinner {
@@ -98,22 +98,22 @@ body {
 						}
 					}
 					&:hover {
-						background: $otherColor14;
+						background: $color-hover;
 					}
 					&.disable-link {
 						a {
 							cursor: default;
 							.MuiTypography-body1 {
-								color: $otherColor17;
+								color: $color-input-field;
 							}
 							svg {
 								path {
-									fill: $otherColor17;
+									fill: $color-input-field;
 								}
 							}
 						}
 						&:hover {
-							background-color: $otherColor28;
+							background-color: $color-hover;
 						}
 					}
 				}
@@ -124,7 +124,7 @@ body {
 
 /*Header CSS */
 .app-header {
-	background: $whiteColor !important;
+	background: $color-white !important;
 	box-shadow: 0px 4px 12px rgba(174, 174, 174, 0.2) !important;
 	z-index: 9990 !important;
 	.MuiToolbar-root {
@@ -249,7 +249,7 @@ body {
 		.notification-tabs-area {
 			.MuiTabs-root {
 				min-height: 63px;
-				border-bottom: 1px solid $otherColor17Light1;
+				border-bottom: 1px solid $color-input-fieldLight1;
 				.MuiTab-root {
 					min-width: 100px;
 					min-height: 63px;
@@ -271,6 +271,12 @@ body {
 				padding: 0;
 				&.notification-actions {
 					margin: 0.5em 0 0.25em;
+					button {
+						&:first-child {
+							margin-left: 0;
+							margin-right: 2em;
+						}
+					}
 				}
 				.unread-message-count {
 					padding: 0.25em 3.5em 0.875em 1.75em;
@@ -335,7 +341,7 @@ body {
 		}
 	}
 	.MuiBackdrop-root {
-		background: rgba(98, 98, 98, 0.5);
+		background: $primaryColor2Light5;
 	}
 	#menu-list-grow {
 		@include custom-scrollbar;
@@ -355,7 +361,7 @@ body {
 		background: none;
 	}
 	.tenure-list {
-		border-top: 1px solid $otherColor17Light4;
+		border-top: 1px solid $color-input-fieldLight4;
 		.MuiPaper-elevation1 {
 			box-shadow: none;
 			transition: all ease-in-out 0.25s;
@@ -367,7 +373,7 @@ body {
 			}
 			&:hover {
 				.MuiExpansionPanelSummary-root {
-					background: $otherColor14;
+					background: $color-hover;
 				}
 			}
 			.MuiCollapse-entered {
@@ -431,7 +437,7 @@ body {
 			position: absolute;
 			right: 12px;
 			top: -7px;
-			background: #fff;
+			background: $color-white;
 			transform: rotate(45deg);
 		}
 		ul {
@@ -469,7 +475,7 @@ body {
 					}
 				}
 				&:hover {
-					background-color: $otherColor14;
+					background-color: $color-hover;
 				}
 				.MuiTypography-body1 {
 					padding: 0;
@@ -487,7 +493,7 @@ body {
 .deleteIcon {
 	svg {
 		path {
-			fill: #ffffff;
+			fill: $color-white;
 		}
 	}
 }
@@ -495,7 +501,7 @@ body {
 .notification-delete {
 	svg {
 		path {
-			fill: #ffffff;
+			fill: $color-white;
 		}
 	}
 }
@@ -517,11 +523,13 @@ body {
 			border-bottom: 1px solid rgba(161, 171, 185, 0.5);
 			opacity: 0.5;
 		}
-		.admin-tabs {
+		.okr-tabs {
 			.MuiTabs-fixed {
 				margin-left: -1.25em;
 			}
 		}
 	}
+	.page-subheader-right {
+		@include flex;
+	}
 }
-

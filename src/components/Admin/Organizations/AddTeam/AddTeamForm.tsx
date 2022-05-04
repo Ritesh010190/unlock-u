@@ -77,7 +77,7 @@ export const AddTeamForm: React.FC<any> = (props) => {
 	return (
 		<Fragment>
 			<Tabs
-				className='admin-tabs drawer-tabs'
+				className='okr-tabs drawer-tabs'
 				value={selectedAddNewUserTab}
 				onChange={handleTabChange}
 				aria-label='Admin Tabs'

@@ -35,10 +35,10 @@ body.admin-body-class {
 				color: $primaryColor2;
 			}
 			&.Mui-error {
-				color: $otherColor11;
+				color: $color-text-info;
 				svg {
 					path {
-						fill: $otherColor11;
+						fill: $color-text-info;
 					}
 				}
 			}
@@ -59,15 +59,15 @@ body.admin-body-class {
 			@include transition(0.25s);
 			&.Mui-focused {
 				border: 1.4px solid $primaryColor1;
-				box-shadow: 0px 0px 5px $primaryColor1Light2;
+				@include box-shadow(0px 0px 5px $primaryColor1Light3);
 			}
 			&.Mui-error {
-				border: 1.4px solid $otherColor11;
+				border: 1.4px solid $color-text-info;
 			}
 		}
 		.MuiInputBase-root {
 			padding: 0 1em;
-			border: 1.4px solid $otherColor17Light1;
+			border: 1.4px solid $color-input-fieldLight1;
 			&:before,
 			&:after {
 				display: none;
@@ -99,12 +99,12 @@ body.admin-body-class {
 					transform: translateX(10px);
 				}
 				&.Mui-checked + .MuiSwitch-track {
-					background: $otherColor2;
+					background: $color-completed;
 				}
 				.MuiSwitch-thumb {
 					width: 10px;
 					height: 10px;
-					background: $whiteColor;
+					background: $color-white;
 				}
 			}
 		}
@@ -116,10 +116,10 @@ body.admin-body-class {
 			width: 185px;
 			padding: 0.417em 1em;
 			margin: 0;
-			color: $otherColor11;
+			color: $color-text-info;
 			font-weight: $fontBold;
-			background: $otherColor13;
-			border: 1px solid $otherColor12;
+			background: $color-bg-info;
+			border: 1px solid $color-border-info;
 			@include border-radius(6px);
 			@include box-shadow(0px 10px 25px $primaryColor2Light2);
 			font-size: $fontSize5;
@@ -135,7 +135,7 @@ body.admin-body-class {
 				height: 0;
 				border-top: 5px solid transparent;
 				border-bottom: 5px solid transparent;
-				border-right: 10px solid $otherColor13;
+				border-right: 10px solid $color-bg-info;
 			}
 			&:after {
 				content: '';
@@ -146,7 +146,7 @@ body.admin-body-class {
 				height: 0;
 				border-top: 6px solid transparent;
 				border-bottom: 6px solid transparent;
-				border-right: 12px solid $otherColor12;
+				border-right: 12px solid $color-border-info;
 			}
 			svg {
 				width: 14px;
@@ -156,7 +156,7 @@ body.admin-body-class {
 				vertical-align: middle;
 				margin-top: 3px;
 				path {
-					fill: $otherColor11;
+					fill: $color-text-info;
 				}
 			}
 		}
@@ -181,10 +181,10 @@ body.admin-body-class {
 					@include transform(rotate(90deg));
 				}
 				&::before {
-					border-right: 8px solid $otherColor13;
+					border-right: 8px solid $color-bg-info;
 				}
 				&::after {
-					border-right: 8px solid $otherColor12;
+					border-right: 8px solid $color-border-info;
 				}
 				svg {
 					margin-bottom: 0px;
@@ -192,10 +192,10 @@ body.admin-body-class {
 			}
 			.MuiFormLabel-root.Mui-error,
 			&.select-error .MuiFormLabel-root {
-				color: $otherColor11;
+				color: $color-text-info;
 				svg {
 					path {
-						fill: $otherColor11;
+						fill: $color-text-info;
 						stroke: none;
 					}
 				}
@@ -203,7 +203,7 @@ body.admin-body-class {
 			&.select-error {
 				.select-search-dropdown {
 					.react-select__control {
-						border-color: $otherColor11;
+						border-color: $color-text-info;
 					}
 				}
 				.select-search-icon {
@@ -215,11 +215,11 @@ body.admin-body-class {
 				.user-role-dropdown {
 					.user-role__control,
 					.user-role__menu {
-						border-color: $otherColor11;
+						border-color: $color-text-info;
 					}
 				}
 				.select-search-dropdown .react-select__menu {
-					border-color: $otherColor11;
+					border-color: $color-text-info;
 				}
 			}
 		}
@@ -241,7 +241,7 @@ body.admin-body-class {
 			&.not-checked {
 				svg {
 					path {
-						fill: $whiteColor;
+						fill: $color-white;
 					}
 				}
 			}
@@ -337,7 +337,7 @@ body.admin-body-class {
 			width: 104px;
 		}
 		&.drawer-input-blug-bg {
-			background: $otherColor5;
+			background: $color-bg-form;
 			padding: 2.5em 3.75em;
 		}
 		.Mui-disabled {
@@ -350,18 +350,18 @@ body.admin-body-class {
 		}
 	}
 	.drawer-blue-bg-full {
-		background: $otherColor5;
+		background: $color-bg-form;
 		padding: 0 3.75em;
 		//padding-top: 2.5em;
 		.drawer-input-field {
 			padding-left: 0;
 			padding-right: 0;
 			.MuiInputBase-root {
-				background: $whiteColor;
+				background: $color-white;
 			}
 		}
 		.drawer-form-fields-group {
-			border-color: $otherColor6;
+			border-color: $color-expanded-tiles;
 			padding-top: 2.5em;
 		}
 	}
@@ -388,14 +388,14 @@ body.admin-body-class {
 		height: auto;
 	}
 	.form-error-text {
-		color: $otherColor11;
+		color: $color-text-info;
 	}
 }
 
 /**autocomplete popper css**/
 .autocomplete-popper {
 	.MuiAutocomplete-paper {
-		@include box-shadow(2px 2px 10px $primaryColor2Light1);
+		@include default-shadow;
 		@include border-radius(6px);
 		ul {
 			padding: 0px;
@@ -406,7 +406,7 @@ body.admin-body-class {
 				font-size: $fontSize3;
 				line-height: $lineHeight2;
 				color: $primaryColor2;
-				border-bottom: 1.4px solid $otherColor14;
+				border-bottom: 1.4px solid $color-hover;
 				&:last-child {
 					border-bottom: 0px;
 				}
@@ -416,7 +416,7 @@ body.admin-body-class {
 				}
 
 				&.MuiAutocomplete-option[data-focus='true'] {
-					background: $otherColor14;
+					background: $color-hover;
 				}
 			}
 		}
@@ -427,18 +427,18 @@ body.admin-body-class {
 //new css for assign user dropdown by react select
 .dropdown-default-wrapper {
 	.dropdown-default__control {
-		background: $whiteColor;
+		background: $color-white;
 		padding: 0.75em 3.75em 0.75em 1.3125em;
 		min-height: 52px;
-		border: 1.4px solid $otherColor17Light1;
+		border: 1.4px solid $color-input-fieldLight1;
 		@include border-radius(6px);
 		cursor: pointer;
 		&:hover {
-			border: 1.4px solid $otherColor17Light1;
+			border: 1.4px solid $color-input-fieldLight1;
 		}
 		&.dropdown-default__control--is-focused {
 			border: 1.4px solid $primaryColor1;
-			box-shadow: 0px 0px 5px $primaryColor1Light2;
+			box-shadow: 0px 0px 5px $primaryColor1Light3;
 		}
 		&.dropdown-default__control--menu-is-open {
 			z-index: 9;
@@ -485,11 +485,11 @@ body.admin-body-class {
 	}
 
 	.dropdown-default__menu {
-		@include box-shadow(0px 0px 5px $primaryColor1Light2);
+		@include box-shadow(0px 0px 5px $primaryColor1Light3);
 		@include border-radius(6px);
 		border: 1.4px solid $primaryColor1;
 		border-top: 0px;
-		background: $whiteColor;
+		background: $color-white;
 		width: 356px;
 		margin: 0 0 0 0;
 		padding-top: 0;
@@ -503,9 +503,9 @@ body.admin-body-class {
 			padding: 0;
 			margin: 0;
 			max-height: 200px;
-			border-top: 1.4px solid $otherColor14;
+			border-top: 1.4px solid $color-hover;
 			.dropdown-default__option {
-				border-bottom: 1.4px solid $otherColor14;
+				border-bottom: 1.4px solid $color-hover;
 				padding: 0.8125em 4.0625em 0.8125em 1.25em;
 				@include flex;
 				align-items: center;
@@ -520,7 +520,7 @@ body.admin-body-class {
 					white-space: normal;
 				}
 				&:hover {
-					background: $otherColor14 !important;
+					background: $color-hover !important;
 				}
 				&.dropdown-default__option--is-selected {
 					background: $secondaryColor2 !important;
@@ -606,11 +606,11 @@ body.admin-body-class {
 	}
 	.MuiPickersMonth-monthSelected {
 		color: $primaryColor2 !important;
-		background: $otherColor9 !important;
+		background: $color-text-selection !important;
 	}
 	.MuiPickersYear-yearSelected {
 		color: $primaryColor2 !important;
-		background: $otherColor9 !important;
+		background: $color-text-selection !important;
 	}
 	.MuiPickersMonthSelection-container {
 		width: 100%;

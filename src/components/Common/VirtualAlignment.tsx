@@ -25,7 +25,7 @@ export const VirtualAlignment: React.FC<any> = (props) => {
 				</Box>
 
 				<Box className='alignmentListWrapper'>
-					<Box className='tableHeader user-listing-head'>
+					<Box className='tableHeader okr-list-panel-head'>
 						<List component='ul'>
 							<ListItem className='user-col1'>
 								<Typography

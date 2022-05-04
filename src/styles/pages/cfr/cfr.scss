@@ -3,7 +3,7 @@
 /**drawer outer css start here**/
 .okr-right-panel.ok-cfr-panel {
 	.MuiDrawer-paper {
-		background: $whiteColor;
+		background: $color-white;
 	}
 	.drawer-area {
 		.drawer-content {
@@ -70,7 +70,7 @@
 	}
 	.MuiInputBase-root {
 		padding: 0em 1em;
-		border: 1.4px solid $otherColor17Light1;
+		border: 1.4px solid $color-input-fieldLight1;
 		height: auto;
 		@include border-radius(6px);
 		@include transition(0.25s);
@@ -83,7 +83,7 @@
 			padding-bottom: 10px;
 			font-weight: 400;
 			font-size: $fontSize4;
-			line-height: $lineHeight10;
+			line-height: $lineHeight5;
 			color: $primaryColor2;
 			padding-left: 3px;
 		}
@@ -134,16 +134,16 @@
 				width: 0.875em;
 				height: 0.875em;
 				path {
-					fill: $whiteColor;
+					fill: $color-white;
 				}
 			}
 			&.add-cfr-cancel {
 				margin-right: 2px;
-				color: $otherColor17Light1;
+				color: $color-input-fieldLight1;
 				svg {
 					path {
-						fill: $otherColor17Light1;
-						stroke: $otherColor17Light1;
+						fill: $color-input-fieldLight1;
+						stroke: $color-input-fieldLight1;
 					}
 				}
 				&:hover {
@@ -160,7 +160,7 @@
 				//border-radius: 0px 4px 4px 4px;
 				background: $primaryColor1;
 				&.btn-disabled {
-					background: $otherColor17Light1;
+					background: $color-input-fieldLight1;
 					cursor: default;
 				}
 			}
@@ -168,7 +168,7 @@
 		.error-text {
 			font-family: $FontFamilyPrimary;
 			font-size: $fontSize5;
-			color: $otherColor11;
+			color: $color-text-info;
 		}
 		.help-text {
 			flex: 1 1;
@@ -187,7 +187,7 @@
 }
 /**okr name**/
 .okr-name {
-	border-bottom: 1px solid $otherColor17Light4;
+	border-bottom: 1px solid $color-input-fieldLight4;
 	padding-bottom: 0.5em;
 	margin-bottom: 0.5em;
 	h4 {
@@ -333,7 +333,7 @@
 					border: 1.4px solid transparent;
 					@include border-radius(6px);
 					&:hover {
-						border: 1.4px solid $otherColor17Light1;
+						border: 1.4px solid $color-input-fieldLight1;
 					}
 				}
 			}
@@ -347,7 +347,7 @@
 			}
 			.MuiInputBase-root {
 				padding: 0.25em 1em 0.25em 2em;
-				border: 1.4px solid $otherColor17Light1;
+				border: 1.4px solid $color-input-fieldLight1;
 				@include border-radius(6px);
 				@include transition-default;
 				box-shadow: 2px 2px 10px rgba(41, 41, 41, 0.12);
@@ -379,7 +379,7 @@
 				right: 0;
 				top: 100%;
 				z-index: 1;
-				background: #fff;
+				background: $color-white;
 				border-radius: 0 0 4px 4px;
 				button {
 					padding: 0.1em;
@@ -398,17 +398,17 @@
 							width: 14px;
 							height: 14px;
 							path {
-								fill: $whiteColor;
+								fill: $color-white;
 							}
 						}
 					}
 					&.task-edit-cancel {
 						margin-right: 2px;
-						color: $otherColor17Light1;
+						color: $color-input-fieldLight1;
 						svg {
 							path {
-								fill: $otherColor17Light1;
-								stroke: $otherColor17Light1;
+								fill: $color-input-fieldLight1;
+								stroke: $color-input-fieldLight1;
 							}
 						}
 						&:hover {
@@ -518,7 +518,7 @@
 	padding: 0;
 	> li {
 		padding: 0;
-		border-bottom: 1px solid $otherColor17Light1;
+		border-bottom: 1px solid $color-input-fieldLight1;
 		display: block;
 		&:last-child {
 			border-bottom: 0px;
@@ -538,7 +538,7 @@
 		}
 		&.highlight {
 			.cfr-list-inner {
-				background: #feede3 !important;
+				background: $color-okr-highlighter !important;
 			}
 		}
 		p {
@@ -669,7 +669,6 @@
 				margin-top: 1.25em;
 				width: 30px;
 				height: 30px;
-				line-height: $lineHeight9;
 			}
 			.author-name {
 				margin-bottom: 2px;
@@ -685,7 +684,7 @@
 				}
 			}
 			.cfr-list-inner {
-				background: #f4f8ff;
+				background: $color-bg-form;
 				@include border-radius(6px);
 				padding: 0.9375em 0.625em 1.25em 1.25em;
 				.collapse-content {
@@ -697,8 +696,8 @@
 			}
 			.like-btn {
 				margin-top: 0.625em;
-				border: 1.4px solid $otherColor17Light1;
-				background: $whiteColor;
+				border: 1.4px solid $color-input-fieldLight1;
+				background: $color-white;
 				height: auto;
 				min-height: 26px;
 				min-width: 54px;
@@ -718,7 +717,7 @@
 				}
 			}
 			.progress-notes {
-				background: $secondaryColor4Light2;
+				background: $primaryColor2Light2;
 				@include border-radius(6px);
 				height: 1.5em;
 				margin-top: 0.83em;
@@ -772,9 +771,9 @@
 			font-size: $fontSize5;
 			font-weight: $fontMedium;
 			font-family: $FontFamilyPrimary;
-			background: $whiteColor;
+			background: $color-white;
 			&:hover {
-				background: $whiteColor;
+				background: $color-white;
 			}
 			.MuiTouchRipple-root {
 				display: none;
@@ -785,7 +784,7 @@
 			//width: calc(100% - 48px);
 			width: 100%;
 			height: 1.4px;
-			background: $otherColor14;
+			background: $color-hover;
 			position: absolute;
 			//left: 48px;
 			left: 0;

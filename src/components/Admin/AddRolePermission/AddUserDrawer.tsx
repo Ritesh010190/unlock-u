@@ -30,7 +30,7 @@ const AddUserDrawer: React.FC<any> = (props) => {
 
 	return (
 		<React.Fragment>
-			<Tabs className='admin-tabs drawer-tabs' value={0} aria-label='Admin Tabs'>
+			<Tabs className='okr-tabs drawer-tabs' value={0} aria-label='Admin Tabs'>
 				<Tab label={t('addUsersLabel')} value={0} />
 			</Tabs>
 			{loader && <LinearLoader data={userList.length > 0} />}
@@ -70,7 +70,7 @@ const AddUserDrawer: React.FC<any> = (props) => {
 								{selectedUserList.length > 0 && `(${selectedUserList.length} ${t('membersLabel')})`}
 							</Typography>
 						</Box>
-						<Box className='users-list-head'>
+						<Box className='okr-list-panel-head'>
 							<List component='ul' disablePadding>
 								<ListItem className='user-col1'>
 									<Typography variant='subtitle2' className={'sortTitle'}>
