@@ -352,7 +352,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 			}
 		} catch (e) {
 			setFormSubmit(false);
-			console.error(e);
+			// console.error(e);
 		}
 	};
 
