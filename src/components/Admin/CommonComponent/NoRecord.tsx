@@ -15,7 +15,9 @@ export const NoRecord: React.FC<any> = (props) => {
 			) : (
 				<Typography variant='h4'>{t('SearchText1')}</Typography>
 			)}
-			<Typography variant='h6'>{t('SearchText2')}</Typography>
+			<Typography variant='h6' className='no-sentence-case'>
+				{t('SearchText2')}
+			</Typography>
 			<AnimatedIcon className='' width='360' type='image/svg+xml' alt='No user' imagePath={NouserImg} />
 		</Box>
 	);

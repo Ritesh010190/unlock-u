@@ -79,12 +79,17 @@ $FontFamilyLatoBlack: 'Lato-Black';
 
 $FontOther: 'indie_flowerregular';
 
-$fontSize1: 26px;
-$fontSize2: 20px;
-$fontSize3: 16px;
-$fontSize4: 14px;
-$fontSize5: 12px;
-$fontSize6: 10px;
+$font-size-base: 16px;
+$font-size-h1: 26px;
+$font-size-h2: 20px;
+$font-size-h3: $font-size-h2;
+$font-size-h4: $font-size-base;
+$font-size-h5: 14px;
+$font-size-h6: 12px;
+$p-body1-font-size: $font-size-base;
+$p-body2-font-size: $font-size-h6;
+$subtitle1-font-size: $font-size-h5;
+$subtitle2-font-size: 10px;
 
 $lineHeight1: 30px;
 $lineHeight2: 22px;

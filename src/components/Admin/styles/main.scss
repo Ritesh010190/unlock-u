@@ -51,7 +51,7 @@ body.admin-body-class {
 		padding: 2px 7px 2px;
 		height: auto;
 		.MuiChip-label {
-			font-size: $fontSize6;
+			font-size: $subtitle2-font-size;
 			font-family: $FontFamilyLatoBold;
 			line-height: $lineHeight3;
 			padding: 0px;
@@ -79,7 +79,7 @@ body.admin-body-class {
 				color: $color-threshold;
 				background: $secondaryColor2;
 				font-family: $FontFamilyLatoBold;
-				font-size: $fontSize6;
+				font-size: $subtitle2-font-size;
 				line-height: 24px;
 				width: 26px;
 				height: 26px;
@@ -112,7 +112,7 @@ body.admin-body-class {
 				}
 			}
 			.MuiChip-label {
-				font-size: $fontSize5;
+				font-size: $font-size-h6;
 				line-height: $lineHeight5;
 				color: $color-threshold;
 				margin: 0;
@@ -295,7 +295,7 @@ body.admin-body-class {
 					@include align-items(center);
 					text-transform: uppercase;
 					color: $primaryColor1;
-					font-size: $fontSize5;
+					font-size: $font-size-h6;
 					font-family: $FontFamilyLatoBold;
 					text-decoration: none;
 					svg {

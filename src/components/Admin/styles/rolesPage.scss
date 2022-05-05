@@ -395,7 +395,7 @@
 			min-height: 16px;
 			height: 16px;
 			padding: 0 2px;
-			font-size: $fontSize6;
+			font-size: $subtitle2-font-size;
 			line-height: $lineHeight5;
 			margin-top: 7px;
 			z-index: 99 !important;
@@ -446,7 +446,7 @@
 			display: none;
 		}
 		.MuiInputBase-input {
-			font-size: $fontSize2;
+			font-size: $font-size-h2;
 			font-family: $FontFamilyLatoBlack;
 			line-height: $lineHeight3;
 			padding: 4px 0;

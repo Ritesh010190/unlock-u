@@ -121,7 +121,7 @@
 .mng-permission-link {
 	.MuiButton-root.btn-link {
 		height: auto;
-		font-size: $fontSize5;
+		font-size: $font-size-h6;
 		font-family: $FontFamilyLatoBold;
 		line-height: 14px;
 		text-transform: uppercase !important;
@@ -182,7 +182,7 @@
 							width: 24px;
 							height: 24px;
 							border: 1.4px solid $color-white;
-							font-size: $fontSize5;
+							font-size: $font-size-h6;
 							font-family: $FontFamilyLatoBold;
 							text-transform: uppercase;
 							background: $color-bg-info;
@@ -193,7 +193,7 @@
 								display: none;
 							}
 							.MuiTypography-h4 {
-								font-size: $fontSize5;
+								font-size: $font-size-h6;
 								font-family: $FontFamilyLatoBold;
 								color: $color-tags;
 								max-width: 90px;
@@ -345,7 +345,7 @@
 						margin-right: 0.8125em;
 						width: 30px;
 						height: 30px;
-						font-size: $fontSize4;
+						font-size: $font-size-h5;
 						font-family: $FontFamilyLatoBold;
 						margin-top: 0.3125em;
 					}

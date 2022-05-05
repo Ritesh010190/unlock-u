@@ -134,7 +134,7 @@
 	.okr-field-actions {
 		margin-top: -0.5em;
 		.MuiButton-text {
-			font-size: $fontSize4;
+			font-size: $font-size-h5;
 			color: $primaryColor1;
 			svg {
 				width: 16px;
@@ -181,7 +181,7 @@
 		align-items: center;
 		p {
 			font-style: italic;
-			font-size: $fontSize4;
+			font-size: $font-size-h5;
 			text-transform: lowercase;
 			color: $color-input-field;
 		}

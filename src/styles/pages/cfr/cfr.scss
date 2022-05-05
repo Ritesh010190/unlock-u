@@ -82,7 +82,7 @@
 			padding-top: 10px;
 			padding-bottom: 10px;
 			font-weight: 400;
-			font-size: $fontSize4;
+			font-size: $font-size-h5;
 			line-height: $lineHeight5;
 			color: $primaryColor2;
 			padding-left: 3px;
@@ -102,7 +102,7 @@
 			}
 		}
 		#comment-text-field {
-			font-size: $fontSize4;
+			font-size: $font-size-h5;
 			line-height: $lineHeight2;
 			color: $primaryColor2;
 			padding: 6px 0;
@@ -167,7 +167,7 @@
 		}
 		.error-text {
 			font-family: $FontFamilyLatoRegular;
-			font-size: $fontSize5;
+			font-size: $font-size-h6;
 			color: $color-text-info;
 		}
 		.help-text {
@@ -207,7 +207,7 @@
 		min-width: auto;
 		min-height: 22px;
 		opacity: 1;
-		font-size: $fontSize3;
+		font-size: $font-size-base;
 		font-weight: normal;
 		color: $primaryColor2;
 		padding: 0;
@@ -223,7 +223,7 @@
 				margin: 0 0 0 0;
 			}
 			span.count-text {
-				font-size: $fontSize5;
+				font-size: $font-size-h6;
 				line-height: $lineHeight5;
 				font-family: $FontFamilyLatoMedium;
 				margin-left: 2px;
@@ -328,7 +328,7 @@
 				p {
 					padding: 0.25em 1.142em 0.3em 2.285em;
 					@include transition-default;
-					font-size: $fontSize4;
+					font-size: $font-size-h5;
 					line-height: 1.25;
 					border: 1.4px solid transparent;
 					@include border-radius(6px);
@@ -359,7 +359,7 @@
 					@include transition-default;
 					height: auto;
 					padding: 0;
-					font-size: $fontSize4;
+					font-size: $font-size-h5;
 					line-height: 1.25;
 				}
 			}
@@ -500,7 +500,7 @@
 	flex: 1 1;
 	text-align: left;
 	.helper-text {
-		font-size: $fontSize5;
+		font-size: $font-size-h6;
 		line-height: $lineHeight4;
 		font-family: $FontFamilyLatoMedium;
 		font-style: italic;
@@ -547,7 +547,7 @@
 		.long-text {
 			@extend p;
 			line-height: $lineHeight2;
-			font-size: $fontSize4;
+			font-size: $font-size-h5;
 			font-family: $FontFamilyLatoRegular;
 			word-break: break-word;
 			//margin-bottom: 0.5em;
@@ -634,7 +634,7 @@
 		button.btn2 {
 			margin: 0;
 			height: auto;
-			font-size: $fontSize6;
+			font-size: $subtitle2-font-size;
 			text-transform: uppercase !important;
 			font-weight: bold;
 			text-decoration: none;
@@ -704,7 +704,7 @@
 				padding: 0px 0.78em;
 				line-height: 26px;
 				color: $primaryColor1;
-				font-size: $fontSize4;
+				font-size: $font-size-h5;
 				font-family: $FontFamilyLatoBold;
 				svg {
 					width: 16px;
@@ -741,7 +741,7 @@
 		ul {
 			li {
 				padding: 0 0 0.25em;
-				font-size: $fontSize5;
+				font-size: $font-size-h6;
 				font-family: $FontFamilyLatoMedium;
 				line-height: $lineHeight5;
 			}
@@ -766,7 +766,7 @@
 		.load-more-btn {
 			color: $primaryColor1;
 			padding: 0 1.5625em;
-			font-size: $fontSize5;
+			font-size: $font-size-h6;
 			font-family: $FontFamilyLatoMedium;
 			background: $color-white;
 			&:hover {

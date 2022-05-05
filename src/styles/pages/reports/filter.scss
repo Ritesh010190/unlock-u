@@ -96,7 +96,7 @@
 				display: inline-block;
 				margin-top: -5px;
 				.MuiTypography-body1 {
-					font-size: $fontSize5 !important;
+					font-size: $font-size-h6 !important;
 					font-family: $FontFamilyLatoBold !important;
 					text-transform: uppercase;
 					color: $secondaryColor1;
@@ -176,7 +176,7 @@
 				margin-top: 0px;
 				margin: 0px;
 				.MuiTypography-body1 {
-					font-size: $fontSize4 !important;
+					font-size: $font-size-h5 !important;
 				}
 			}
 			.team-details {
@@ -189,7 +189,7 @@
 						width: 36px;
 						height: 30px;
 						@include border-radius(168px);
-						font-size: $fontSize4;
+						font-size: $font-size-h5;
 						font-family: $FontFamilyLatoBold;
 						text-transform: uppercase;
 					}

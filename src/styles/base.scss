@@ -84,7 +84,7 @@ body {
 	// 	.MuiInputBase-root,
 	// 	.MuiInputBase-input {
 	// 		font-family: $FontFamilyLatoRegular;
-	// 		font-size: $fontSize3;
+	// 		font-size: $font-size-base;
 	// 		color: $primaryColor2;
 	// 		line-height: $lineHeight2;
 	// 		height: auto;
@@ -197,7 +197,7 @@ body {
 	// 	.MuiChip-root {
 	// 		background: $otherColor37;
 	// 		.MuiChip-label {
-	// 			font-size: $fontSize5;
+	// 			font-size: $font-size-h6;
 	// 			font-family: $FontFamilyLatoBold;
 	// 		}
 	// 	}
@@ -205,7 +205,7 @@ body {
 	.MuiAvatar-colorDefault {
 		background: $color-bg-info;
 		color: $color-tags;
-		font-size: $fontSize5;
+		font-size: $font-size-h6;
 		font-family: $FontFamilyLatoBold;
 		width: 30px;
 		height: 30px;
@@ -361,7 +361,7 @@ body {
 		// 				border-radius: 100%;
 		// 				background: #ffdff8;
 		// 				color: #ff00c7;
-		// 				font-size: $fontSize5;
+		// 				font-size: $font-size-h6;
 		// 				text-align: center;
 		// 				margin-left: 0.5em;
 		// 			}
@@ -590,7 +590,7 @@ body {
 				}
 				.MuiFormLabel-root {
 					position: static;
-					font-size: $fontSize3;
+					font-size: $font-size-base;
 					transform: unset;
 					color: $primaryColor2Light5;
 					padding-bottom: 0.5em;
@@ -743,7 +743,7 @@ body {
 		.okr-form-notes {
 			padding: 1em 0;
 			.MuiTypography-body1 {
-				font-size: $fontSize5;
+				font-size: $font-size-h6;
 				font-style: italic;
 				strong {
 					font-weight: 700;
@@ -930,7 +930,7 @@ body {
 						width: 24px;
 						height: 24px;
 						margin-right: 0.357em;
-						font-size: $fontSize6;
+						font-size: $subtitle2-font-size;
 						font-family: $FontFamilyLatoBold;
 					}
 				}
@@ -1273,7 +1273,7 @@ body {
 			box-shadow: 0px 25px 20px $primaryColor2Light3;
 			@include border-radius(6px);
 			font-family: $FontFamilyLatoRegular;
-			font-size: $fontSize3;
+			font-size: $font-size-base;
 			color: $color-white;
 			min-height: 4.875em;
 			&.custom-snackbar-success {
@@ -1541,7 +1541,7 @@ body {
 		}
 		.back-btn {
 			padding: 0;
-			font-size: $fontSize5;
+			font-size: $font-size-h6;
 			font-family: $FontFamilyLatoMedium;
 			color: $primaryColor1;
 			svg {
@@ -1553,7 +1553,7 @@ body {
 		}
 		.btn-link {
 			margin: 0;
-			font-size: $fontSize5;
+			font-size: $font-size-h6;
 			font-family: $FontFamilyLatoMedium;
 			height: auto;
 			line-height: $lineHeight5;
@@ -1680,7 +1680,7 @@ body {
 					max-width: 30px;
 					max-height: 30px;
 					margin: 0 auto;
-					font-size: $fontSize5;
+					font-size: $font-size-h6;
 				}
 			}
 			.contributordetails-right {

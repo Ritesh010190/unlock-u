@@ -91,14 +91,14 @@
 			.MuiLink-root {
 				color: $color-text-info;
 				font-family: $FontFamilyLatoMedium;
-				font-size: $fontSize4;
+				font-size: $font-size-h5;
 				line-height: $lineHeight2;
 			}
 		}
 	}
 	.note-text {
 		margin-top: 1em;
-		font-size: $fontSize5;
+		font-size: $font-size-h6;
 		font-style: italic;
 		color: rgba(98, 98, 98, 0.8);
 
@@ -153,7 +153,7 @@
 				padding: 0;
 				min-width: auto;
 				z-index: 99;
-				font-size: $fontSize3;
+				font-size: $font-size-base;
 				width: 14px;
 				height: 14px;
 				@include border-radius(100%);

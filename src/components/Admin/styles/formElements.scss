@@ -26,7 +26,7 @@ body.admin-body-class {
 			padding-bottom: 0.75em;
 			position: static;
 			transform: unset;
-			font-size: $fontSize4;
+			font-size: $font-size-h5;
 			line-height: $lineHeight4;
 			color: $primaryColor2;
 			@include flex;
@@ -51,7 +51,7 @@ body.admin-body-class {
 		.MuiAutocomplete-inputRoot[class*='MuiInput-root'] .MuiAutocomplete-input:first-child {
 			padding: 14px 0;
 			font-family: $FontFamilyLatoRegular !important;
-			font-size: $fontSize3;
+			font-size: $font-size-base;
 			color: $primaryColor2;
 			line-height: $lineHeight2;
 			height: auto;
@@ -122,7 +122,7 @@ body.admin-body-class {
 			border: 1px solid $color-border-info;
 			@include border-radius(6px);
 			@include box-shadow(0px 10px 25px $primaryColor2Light2);
-			font-size: $fontSize5;
+			font-size: $font-size-h6;
 			@include flex;
 			&:before {
 				content: '';
@@ -402,7 +402,7 @@ body.admin-body-class {
 			@include custom-scrollbar;
 			li {
 				padding: 0.875em 1.25em;
-				font-size: $fontSize3;
+				font-size: $font-size-base;
 				line-height: $lineHeight2;
 				color: $primaryColor2;
 				border-bottom: 1.4px solid $color-hover;
@@ -634,7 +634,7 @@ body.admin-body-class {
 	}
 }
 .days-short-text {
-	font-size: $fontSize5;
+	font-size: $font-size-h6;
 	color: $primaryColor2Light5;
 	font-family: $FontFamilyLatoRegular;
 	line-height: 12px;

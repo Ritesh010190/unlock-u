@@ -6,7 +6,7 @@ body {
 			font-family: $FontFamilyLatoRegular;
 			@include tooltip-shadow;
 			color: $color-white;
-			font-size: $fontSize5;
+			font-size: $font-size-h6;
 			font-family: $FontFamilyLatoMedium;
 			line-height: $lineHeight5;
 			padding: 6px 10px;
@@ -29,7 +29,7 @@ body {
 		}
 		.MuiTypography-root {
 			color: $color-white;
-			font-size: $fontSize5;
+			font-size: $font-size-h6;
 			font-family: $FontFamilyLatoMedium;
 			line-height: $lineHeight5;
 			font-family: $FontFamilyLatoRegular;

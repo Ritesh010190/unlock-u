@@ -62,7 +62,7 @@
 				}
 			}
 			p {
-				font-size: $fontSize5;
+				font-size: $font-size-h6;
 				line-height: $lineHeight5;
 				color: $primaryColor2Light5;
 				font-style: italic;
@@ -111,7 +111,7 @@
 		padding: 0 2em 0 2.6875em;
 		height: 50px;
 		font-family: $FontFamilyLatoRegular;
-		font-size: $fontSize4;
+		font-size: $font-size-h5;
 		line-height: $lineHeight4;
 		color: $primaryColor2;
 		max-width: 390px;
@@ -236,7 +236,7 @@
 				align-items: center;
 				justify-content: center;
 				color: $primaryColor1;
-				font-size: $fontSize4;
+				font-size: $font-size-h5;
 			}
 			.ans-box {
 				margin-top: 15px;
@@ -261,7 +261,7 @@
 						@include transition(0.25s);
 						height: auto;
 						padding: 1em 1.25em;
-						font-size: $fontSize4;
+						font-size: $font-size-h5;
 						line-height: 1.25;
 						border: 1.4px solid $color-input-fieldLight1;
 						@include border-radius(6px);
@@ -274,7 +274,7 @@
 					}
 				}
 				.MuiTypography-body2 {
-					font-size: $fontSize4;
+					font-size: $font-size-h5;
 					line-height: 19px;
 					color: $primaryColor2;
 					font-family: $FontFamilyLatoRegular;
@@ -377,7 +377,7 @@
 		.ques-ans-notes {
 			max-width: 460px;
 			// p {
-			// 	font-size: $fontSize4;
+			// 	font-size: $font-size-h5;
 			// 	font-style: italic;
 			// 	font-family: $FontFamilyLatoMedium;
 			// 	line-height: $lineHeight4;
@@ -416,7 +416,7 @@
 	.MuiTab-root {
 		padding: 10px 6px;
 		@include border-radius(100px);
-		font-size: $fontSize5;
+		font-size: $font-size-h6;
 		font-family: $FontFamilyLatoMedium;
 		line-height: $lineHeight5;
 		text-transform: uppercase !important;

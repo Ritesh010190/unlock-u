@@ -97,7 +97,7 @@
 					text {
 						fill: $primaryColor2 !important;
 						font-family: $FontFamilyLatoThin;
-						font-size: $fontSize5 !important;
+						font-size: $font-size-h6 !important;
 					}
 					.highcharts-legend-box {
 						stroke: none;
@@ -364,7 +364,7 @@
 		font-family: $FontFamilyLatoRegular;
 	}
 	.bubble-label-1 {
-		font-size: $fontSize3;
+		font-size: $font-size-base;
 		margin-bottom: 2px;
 		line-height: 3.1rem;
 	}
