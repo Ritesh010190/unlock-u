@@ -111,7 +111,7 @@
 								margin-right: 2em;
 							}
 							a {
-								color: $primaryColor1;
+								color: $color-primary1;
 								text-decoration: underline;
 							}
 						}
@@ -130,7 +130,7 @@
 						a {
 							font-size: $font-size-h6;
 							font-family: $FontFamilyLatoMedium;
-							color: $primaryColor1;
+							color: $color-primary1;
 							line-height: $lineHeight5;
 						}
 					}
@@ -154,7 +154,7 @@
 						position: absolute;
 						bottom: 2em;
 						a {
-							color: $primaryColor2Light5;
+							color: $color-primary2-light5;
 						}
 					}
 
@@ -172,7 +172,7 @@
 					}
 					.reset-link {
 						a {
-							color: $primaryColor1;
+							color: $color-primary1;
 							text-decoration: underline;
 							transition: 0.3s ease-in-out;
 							&:hover {
@@ -194,7 +194,7 @@
 								margin-top: 2em;
 							}
 							.pass-error {
-								color: $primaryColor2;
+								color: $color-primary2;
 								font-style: italic;
 								&.Mui-error {
 									color: $color-text-info;
@@ -295,7 +295,7 @@
 	}
 
 	.MuiInput-underline:after {
-		border-bottom: 2px solid $primaryColor1;
+		border-bottom: 2px solid $color-primary1;
 	}
 	input {
 		padding: 0.75em 0;
@@ -338,7 +338,7 @@
 	margin-top: 1em;
 	span {
 		font-size: $font-size-h6 !important;
-		color: $primaryColor2 !important;
+		color: $color-primary2 !important;
 	}
 }
 

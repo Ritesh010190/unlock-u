@@ -33,7 +33,7 @@
 			top: 18px;
 			left: -12px;
 			height: 26px;
-			background: $primaryColor1;
+			background: $color-primary1;
 			text-align: center;
 			border-radius: 50%;
 			border: 1.4px solid $color-white;
@@ -145,7 +145,7 @@ body.admin-body-class {
 			width: 14px;
 			height: 14px;
 			path {
-				fill: $primaryColor1;
+				fill: $color-primary1;
 			}
 		}
 	}
@@ -160,20 +160,20 @@ body.admin-body-class {
 				padding: 0 10px;
 				background: rgba(239, 239, 239, 0.5);
 				@include border-radius(6px 6px 0px 6px);
-				border: 1.4px solid $primaryColor1;
-				-moz-box-shadow: 0px 0px 5px $primaryColor1Light3, inset 0px 0px 5px $primaryColor1Light2;
-				-webkit-box-shadow: 0px 0px 5px $primaryColor1Light3, inset 0px 0px 5px $primaryColor1Light2;
-				box-shadow: 0px 0px 5px $primaryColor1Light3, inset 0px 0px 5px $primaryColor1Light2;
+				border: 1.4px solid $color-primary1;
+				-moz-box-shadow: 0px 0px 5px $color-primary1-light3, inset 0px 0px 5px $color-primary1-light2;
+				-webkit-box-shadow: 0px 0px 5px $color-primary1-light3, inset 0px 0px 5px $color-primary1-light2;
+				box-shadow: 0px 0px 5px $color-primary1-light3, inset 0px 0px 5px $color-primary1-light2;
 				.MuiInputBase-input {
 					padding: 2px 0px 2px;
 					min-height: 23px;
 					line-height: 20px;
 				}
 				&.Mui-focused {
-					border: 1.4px solid $primaryColor1;
-					-moz-box-shadow: 0px 0px 5px $primaryColor1Light3, inset 0px 0px 5px $primaryColor1Light2;
-					-webkit-box-shadow: 0px 0px 5px $primaryColor1Light3, inset 0px 0px 5px $primaryColor1Light2;
-					box-shadow: 0px 0px 5px $primaryColor1Light3, inset 0px 0px 5px $primaryColor1Light2;
+					border: 1.4px solid $color-primary1;
+					-moz-box-shadow: 0px 0px 5px $color-primary1-light3, inset 0px 0px 5px $color-primary1-light2;
+					-webkit-box-shadow: 0px 0px 5px $color-primary1-light3, inset 0px 0px 5px $color-primary1-light2;
+					box-shadow: 0px 0px 5px $color-primary1-light3, inset 0px 0px 5px $color-primary1-light2;
 				}
 			}
 			.MuiFormHelperText-root {
@@ -188,7 +188,7 @@ body.admin-body-class {
 			right: 0;
 			bottom: -23px;
 			.edit-save {
-				background: $primaryColor1;
+				background: $color-primary1;
 				@include border-radius(0px 0 3px 3px);
 				padding: 4px 2px;
 				width: 24px;
@@ -210,8 +210,8 @@ body.admin-body-class {
 					width: 12px;
 					height: 12px;
 					path {
-						fill: $primaryColor1;
-						stroke: $primaryColor1;
+						fill: $color-primary1;
+						stroke: $color-primary1;
 						stroke-width: 3px;
 					}
 				}

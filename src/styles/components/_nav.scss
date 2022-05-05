@@ -15,7 +15,7 @@
 			min-width: $headerHeight;
 			position: relative;
 			a {
-				color: $primaryColor2;
+				color: $color-primary2;
 				&:hover {
 					text-decoration: none;
 				}
@@ -53,22 +53,22 @@
 				}
 			}
 			&.active {
-				background-color: $secondaryColor2;
+				background-color: $color-secondary2;
 				a {
-					color: $primaryColor1;
+					color: $color-primary1;
 				}
 				&::after {
 					position: absolute;
 					left: 0;
 					bottom: 0;
 					height: 3px;
-					background-color: $primaryColor1;
+					background-color: $color-primary1;
 					content: '';
 					width: $fullWidth;
 				}
 				svg {
 					path {
-						fill: $primaryColor1;
+						fill: $color-primary1;
 					}
 				}
 			}
@@ -86,7 +86,7 @@
 					}
 				}
 				&.active {
-					background-color: $secondaryColor2;
+					background-color: $color-secondary2;
 				}
 			}
 		}

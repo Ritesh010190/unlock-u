@@ -34,35 +34,35 @@ input.MuiInputBase-input::-webkit-input-placeholder,
 textarea.MuiInputBase-input::-webkit-input-placeholder,
 input.rbt-input-main.form-control.rbt-input::-webkit-input-placeholder,
 input::-webkit-input-placeholder {
-	color: $primaryColor2;
+	color: $color-primary2;
 	opacity: 0.5;
 }
 input.MuiInputBase-input::-moz-placeholder,
 textarea.MuiInputBase-input::-moz-placeholder,
 input.rbt-input-main.form-control.rbt-input::-moz-placeholder,
 input::-moz-placeholder {
-	color: $primaryColor2;
+	color: $color-primary2;
 	opacity: 0.5;
 }
 input.MuiInputBase-input:-ms-input-placeholder,
 textarea.MuiInputBase-input:-ms-input-placeholder,
 input.rbt-input-main.form-control.rbt-input:-ms-input-placeholder,
 input:-ms-input-placeholder {
-	color: $primaryColor2;
+	color: $color-primary2;
 	opacity: 0.5;
 }
 input.MuiInputBase-input:-webkit-input-placeholder,
 textarea.MuiInputBase-input:-webkit-input-placeholder,
 input.rbt-input-main.form-control.rbt-input:-webkit-input-placeholder,
 input::-webkit-input-placeholder {
-	color: $primaryColor2;
+	color: $color-primary2;
 	opacity: 0.5;
 }
 input.MuiInputBase-input::placeholder,
 textarea.MuiInputBase-input::placeholder,
 input.rbt-input-main.form-control.rbt-input::placeholder,
 input::placeholder {
-	color: $primaryColor2;
+	color: $color-primary2;
 	opacity: 0.5;
 }
 
@@ -85,13 +85,13 @@ body {
 	// 	.MuiInputBase-input {
 	// 		font-family: $FontFamilyLatoRegular;
 	// 		font-size: $font-size-base;
-	// 		color: $primaryColor2;
+	// 		color: $color-primary2;
 	// 		line-height: $lineHeight2;
 	// 		height: auto;
 	// 	}
 	// 	.MuiInputBase-input {
 	// 		&.Mui-disabled {
-	// 			color: $primaryColor2Light5;
+	// 			color: $color-primary2-light5;
 	// 			opacity: 1;
 	// 		}
 	// 	}
@@ -107,7 +107,7 @@ body {
 	// 	}
 	// 	.MuiPickersDay-day {
 	// 		.MuiTypography-body2 {
-	// 			color: $primaryColor2;
+	// 			color: $color-primary2;
 	// 			font-family: $FontFamilyLatoMedium;
 	// 		}
 	// 	}
@@ -119,18 +119,18 @@ body {
 	// 	}
 	// 	.MuiPickersDay-daySelected {
 	// 		color: $color-white;
-	// 		background-color: $primaryColor1;
+	// 		background-color: $color-primary1;
 	// 		.MuiTypography-body2 {
 	// 			color: $color-white;
 	// 		}
 	// 	}
 	// 	.MuiPickersDay-current {
-	// 		color: $primaryColor1;
+	// 		color: $color-primary1;
 	// 		.MuiTypography-body2 {
-	// 			color: $primaryColor1;
+	// 			color: $color-primary1;
 	// 		}
 	// 		&.MuiPickersDay-daySelected {
-	// 			color: $primaryColor1;
+	// 			color: $color-primary1;
 	// 			background-color: transparent;
 	// 		}
 	// 	}
@@ -139,26 +139,26 @@ body {
 	// 			width: 20px;
 	// 			height: 20px;
 	// 			path {
-	// 				fill: $primaryColor2Light5;
+	// 				fill: $color-primary2-light5;
 	// 			}
 	// 		}
 	// 		&.Mui-checked {
 	// 			svg {
 	// 				path {
-	// 					fill: $primaryColor1;
+	// 					fill: $color-primary1;
 	// 				}
 	// 			}
 	// 		}
 	// 	}
 	// 	.MuiCheckbox-colorSecondary {
 	// 		&.Mui-checked {
-	// 			color: $primaryColor1;
+	// 			color: $color-primary1;
 	// 			&:hover {
-	// 				background-color: $primaryColor1Light1;
+	// 				background-color: $color-primary1-light1;
 	// 			}
 	// 		}
 	// 		&:hover {
-	// 			background-color: $primaryColor1Light1;
+	// 			background-color: $color-primary1-light1;
 	// 		}
 	// 	}
 	// 	.MuiRadio-root {
@@ -166,30 +166,30 @@ body {
 	// 			width: 20px;
 	// 			height: 20px;
 	// 			path {
-	// 				fill: $primaryColor2Light5;
+	// 				fill: $color-primary2-light5;
 	// 			}
 	// 		}
 	// 		&.Mui-checked {
 	// 			svg {
 	// 				path {
-	// 					fill: $primaryColor1;
+	// 					fill: $color-primary1;
 	// 				}
 	// 			}
 	// 		}
 	// 	}
 	// 	.MuiRadio-colorSecondary {
 	// 		&.Mui-checked {
-	// 			color: $primaryColor1;
+	// 			color: $color-primary1;
 	// 			&:hover {
-	// 				background-color: $primaryColor1Light1;
+	// 				background-color: $color-primary1-light1;
 	// 			}
 	// 		}
 	// 		&:hover {
-	// 			background-color: $primaryColor1Light1;
+	// 			background-color: $color-primary1-light1;
 	// 		}
 	// 	}
 	// 	.MuiPaper-root {
-	// 		color: $primaryColor2;
+	// 		color: $color-primary2;
 	// 	}
 	// 	.MuiListItemText-root {
 	// 		margin: 0;
@@ -224,7 +224,7 @@ body {
 		}
 	}
 	.okr-default-dropdown {
-		box-shadow: 0px 0px 30px $primaryColor2Light2;
+		box-shadow: 0px 0px 30px $color-primary2-light2;
 		@include border-radius(2px);
 		max-height: 20em;
 		overflow-y: auto;
@@ -240,8 +240,8 @@ body {
 					background-color: $color-hover;
 				}
 				&.Mui-selected {
-					background-color: $secondaryColor2;
-					// 	color: $primaryColor1;
+					background-color: $color-secondary2;
+					// 	color: $color-primary1;
 				}
 			}
 		}
@@ -255,7 +255,7 @@ body {
 	padding-bottom: 3em;
 	min-height: 100vh;
 	&.user-wrapper {
-		background-color: $secondaryColor2;
+		background-color: $color-secondary2;
 	}
 
 	.building-img {
@@ -321,7 +321,7 @@ body {
 			background-position: right top;
 			background-repeat: no-repeat;
 			font-size: 1em;
-			color: $primaryColor2;
+			color: $color-primary2;
 			padding: 52px 20px 0 0;
 			margin-top: 6px;
 		}
@@ -374,7 +374,7 @@ body {
 		@include flex;
 		align-items: center;
 		a {
-			color: $primaryColor2;
+			color: $color-primary2;
 			text-decoration: none;
 			&.expand-active {
 				svg {
@@ -403,17 +403,17 @@ body {
 		}
 	}
 	.connections-btn {
-		background: $primaryColor1;
+		background: $color-primary1;
 		border-radius: 6px;
 		color: $color-white;
-		border-color: $primaryColor1;
+		border-color: $color-primary1;
 		margin-top: 1em;
 		width: 100%;
 		padding: 0.3em 1.3em;
 		@include flex;
 		justify-content: left;
 		&:hover {
-			background: $primaryColor1;
+			background: $color-primary1;
 		}
 		&.Mui-disabled {
 			color: $color-input-field;
@@ -445,10 +445,10 @@ body {
 			min-height: 63px;
 			border-bottom: 1px solid $color-input-fieldLight1;
 			h4 {
-				color: $primaryColor2 !important;
+				color: $color-primary2 !important;
 			}
 			.drawer-okr-links {
-				border: 1px solid $primaryColor2Light5;
+				border: 1px solid $color-primary2-light5;
 				@include border-radius(6px);
 				.MuiSelect-select {
 					padding: 0.5em 1.5em 0.5em 0;
@@ -483,7 +483,7 @@ body {
 					display: block;
 				}
 				.active-obj {
-					color: $primaryColor2;
+					color: $color-primary2;
 				}
 			}
 			.okr-keys {
@@ -511,7 +511,7 @@ body {
 						left: 0.8em;
 						height: 100%;
 						width: 2px;
-						background: $primaryColor1;
+						background: $color-primary1;
 						border-radius: 0.25em;
 						z-index: 1;
 					}
@@ -527,12 +527,12 @@ body {
 							width: 0.625em;
 							height: 0.625em;
 							@include border-radius(1em);
-							background: $primaryColor1;
+							background: $color-primary1;
 						}
 
 						.active-key {
 							.MuiTypography-body1 {
-								color: $primaryColor2;
+								color: $color-primary2;
 							}
 						}
 					}
@@ -550,7 +550,7 @@ body {
 					background-color: $color-okr-highlighter !important;
 					border: 1px solid $color-border-info;
 					@include border-radius(6px);
-					box-shadow: 0px 0px 5px $primaryColor2Light2;
+					box-shadow: 0px 0px 5px $color-primary2-light2;
 				}
 			}
 			.okr-drawer-form-area {
@@ -592,7 +592,7 @@ body {
 					position: static;
 					font-size: $font-size-base;
 					transform: unset;
-					color: $primaryColor2Light5;
+					color: $color-primary2-light5;
 					padding-bottom: 0.5em;
 				}
 				.rbt-input-main {
@@ -649,10 +649,10 @@ body {
 						min-width: 8em;
 						padding: 0.3125em 2em;
 						&:hover {
-							background: $secondaryColor2;
+							background: $color-secondary2;
 						}
 						&.active-cycle {
-							background: $secondaryColor2;
+							background: $color-secondary2;
 						}
 					}
 				}
@@ -786,7 +786,7 @@ body {
 			&.MuiAvatar-colorDefault:nth-child(3) {
 				width: 24px;
 				height: 24px;
-				background-color: $primaryColor1;
+				background-color: $color-primary1;
 				color: $color-white;
 				z-index: 2 !important;
 				font-size: 0.75em;
@@ -833,7 +833,7 @@ body {
 			background: $color-bg-info;
 			svg {
 				path {
-					fill: $primaryColor2Light5;
+					fill: $color-primary2-light5;
 				}
 			}
 		}
@@ -883,7 +883,7 @@ body {
 				margin: 0 0 0.5em 0.5em;
 				@include flex;
 				a {
-					color: $primaryColor1;
+					color: $color-primary1;
 					text-decoration: none;
 				}
 			}
@@ -930,7 +930,7 @@ body {
 						width: 24px;
 						height: 24px;
 						margin-right: 0.357em;
-						font-size: $subtitle2-font-size;
+						font-size: $font-size-subtitle2;
 						font-family: $FontFamilyLatoBold;
 					}
 				}
@@ -1003,7 +1003,7 @@ body {
 		line-height: 2em;
 		padding: 0 0.75em 0 1em;
 		color: $color-hover;
-		background: $primaryColor1;
+		background: $color-primary1;
 		font-size: 12px;
 		font-weight: 500;
 		box-shadow: none;
@@ -1030,7 +1030,7 @@ body {
 		align-items: center;
 		margin-left: 0.75em;
 		&:hover {
-			background: $secondaryColor2;
+			background: $color-secondary2;
 		}
 	}
 }
@@ -1086,7 +1086,7 @@ body {
 @media only screen and (max-width: 1023px) {
 	.screenlock-message {
 		position: fixed;
-		background: $secondaryColor2;
+		background: $color-secondary2;
 		width: 100%;
 		height: 100%;
 		top: 0;
@@ -1132,7 +1132,7 @@ body {
 		}
 		svg {
 			path {
-				fill: $primaryColor1;
+				fill: $color-primary1;
 			}
 		}
 		.MuiTouchRipple-root {
@@ -1227,7 +1227,7 @@ body {
 .MuiRadio-root {
 	svg {
 		path {
-			fill: $primaryColor2;
+			fill: $color-primary2;
 		}
 	}
 }
@@ -1237,7 +1237,7 @@ body {
 	width: 38px;
 	top: 65px;
 	height: 38px;
-	background: $primaryColor1;
+	background: $color-primary1;
 	text-align: center;
 	border-radius: 50%;
 	label {
@@ -1266,11 +1266,11 @@ body {
 			@include flex;
 			align-items: center;
 			padding: 0.5em 2em 0.5em 5em;
-			background-color: $primaryColor2;
+			background-color: $color-primary2;
 			background-image: url(../images/alert-info.svg);
 			background-position: 1.5em center;
 			background-repeat: no-repeat;
-			box-shadow: 0px 25px 20px $primaryColor2Light3;
+			box-shadow: 0px 25px 20px $color-primary2-light3;
 			@include border-radius(6px);
 			font-family: $FontFamilyLatoRegular;
 			font-size: $font-size-base;
@@ -1345,7 +1345,7 @@ body {
 		min-height: 6.65em;
 		max-height: unset;
 		padding: 2.125em 0 0 0;
-		box-shadow: 0px 10px 30px $primaryColor2Light3;
+		box-shadow: 0px 10px 30px $color-primary2-light3;
 		@include border-radius(6px);
 		overflow: hidden;
 		.search-contributor-inner {
@@ -1440,7 +1440,7 @@ body {
 .spinner > div {
 	width: 0.5em;
 	height: 0.5em;
-	background-color: $primaryColor2Light5;
+	background-color: $color-primary2-light5;
 	border-radius: 100%;
 	display: inline-block;
 	-webkit-animation: sk-bouncedelay 1.4s infinite ease-in-out both;
@@ -1506,7 +1506,7 @@ body {
 
 .contributor-details-popover {
 	background: $color-white;
-	box-shadow: 0px 0px 30px $primaryColor2Light2;
+	box-shadow: 0px 0px 30px $color-primary2-light2;
 	border-radius: 0.375em;
 	min-width: 470px;
 	z-index: 99999;
@@ -1536,14 +1536,14 @@ body {
 		.contributor-label {
 			.MuiTypography-body2 {
 				text-transform: uppercase;
-				color: $primaryColor2Light5;
+				color: $color-primary2-light5;
 			}
 		}
 		.back-btn {
 			padding: 0;
 			font-size: $font-size-h6;
 			font-family: $FontFamilyLatoMedium;
-			color: $primaryColor1;
+			color: $color-primary1;
 			svg {
 				margin-right: 0.375em;
 			}
@@ -1562,10 +1562,10 @@ body {
 				height: 14px;
 				margin-right: 0.375em;
 				circle {
-					stroke: $primaryColor1;
+					stroke: $color-primary1;
 				}
 				path {
-					fill: $primaryColor1;
+					fill: $color-primary1;
 				}
 			}
 			&:hover {
@@ -1575,13 +1575,13 @@ body {
 		.virtual-link-btn {
 			&.active {
 				.btn-link {
-					color: $primaryColor2Light5;
+					color: $color-primary2-light5;
 					svg {
 						circle {
-							stroke: $primaryColor2Light5;
+							stroke: $color-primary2-light5;
 						}
 						path {
-							fill: $primaryColor2Light5;
+							fill: $color-primary2-light5;
 						}
 					}
 				}
@@ -1599,7 +1599,7 @@ body {
 		&:before {
 			content: '';
 			width: 2px;
-			background: $primaryColor1;
+			background: $color-primary1;
 			height: calc(100% - 51px);
 			position: absolute;
 			left: 34px;
@@ -1634,7 +1634,7 @@ body {
 						width: 40px;
 						height: 40px;
 						border-radius: 100%;
-						border: 2px solid $primaryColor1;
+						border: 2px solid $color-primary1;
 						background-color: $color-white;
 						@include flex;
 						align-items: center;
@@ -1660,8 +1660,8 @@ body {
 					}
 					.MuiListItemText-secondary {
 						padding: 0 0.625em 0 0.625em;
-						color: $primaryColor2;
-						background: $primaryColor2Light2;
+						color: $color-primary2;
+						background: $color-primary2-light2;
 						font-size: 10px;
 						line-height: 16px;
 						font-family: $FontFamilyLatoMedium;
@@ -1688,7 +1688,7 @@ body {
 			}
 
 			&:hover {
-				background-color: $primaryColor2Light2;
+				background-color: $color-primary2-light2;
 			}
 			.contributor-info {
 				@include flex;
@@ -1834,7 +1834,7 @@ body {
 }
 .user-search-details-popover {
 	background: $color-white;
-	box-shadow: 0px 0px 30px $primaryColor2Light2;
+	box-shadow: 0px 0px 30px $color-primary2-light2;
 	border-radius: 0.375em;
 	min-width: 280px;
 	max-width: 280px;
@@ -1880,7 +1880,7 @@ body {
 				border-bottom: 0px;
 			}
 			&:hover {
-				background-color: $primaryColor2Light2;
+				background-color: $color-primary2-light2;
 			}
 		}
 	}
@@ -1900,8 +1900,8 @@ body {
 .owner-details {
 	.myself-owner .MuiTypography-body2 {
 		padding: 0 0.625em 0 0.625em;
-		color: $primaryColor2Light5;
-		background: $primaryColor2Light2;
+		color: $color-primary2-light5;
+		background: $color-primary2-light2;
 		font-size: 10px;
 		line-height: 16px;
 		font-family: $FontFamilyLatoMedium;
@@ -1999,8 +1999,8 @@ body {
 		}
 	}
 	.guided-tour-popper {
-		background-color: $primaryColor2Light5;
-		box-shadow: 0px 30px 30px $primaryColor2Light4;
+		background-color: $color-primary2-light5;
+		box-shadow: 0px 30px 30px $color-primary2-light4;
 		.MuiList-root {
 			padding: 0;
 			li[data-value='0'] {
@@ -2025,7 +2025,7 @@ body {
 	z-index: 99999;
 	width: 100%;
 	height: 100vh;
-	//background: $primaryColor2;
+	//background: $color-primary2;
 	.pulse {
 		border: 3px solid $color-keyword-highlighter;
 		height: 30px;

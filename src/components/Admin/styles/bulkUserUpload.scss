@@ -8,7 +8,7 @@
 		@include align-items(center);
 		@include justify-content(space-between);
 		.MuiLink-root {
-			color: $primaryColor1;
+			color: $color-primary1;
 			text-decoration: underline;
 		}
 		strong {
@@ -39,7 +39,7 @@
 			h4 {
 				padding-bottom: 2.5em;
 				a {
-					color: $primaryColor1;
+					color: $color-primary1;
 					text-decoration: none;
 				}
 			}
@@ -52,7 +52,7 @@
 
 		a {
 			margin-left: 0.3em;
-			color: $primaryColor1;
+			color: $color-primary1;
 			text-decoration: underline;
 		}
 	}
@@ -61,7 +61,7 @@
 		padding: 0.9375em 0;
 		@include flex;
 		@include justify-content(space-between);
-		border-top: 1.4px solid $primaryColor2Light2;
+		border-top: 1.4px solid $color-primary2-light2;
 		svg {
 			width: 14px;
 			height: 14px;
@@ -103,7 +103,7 @@
 		color: rgba(98, 98, 98, 0.8);
 
 		.MuiTypography-subtitle1 {
-			font-weight: normal !important;
+			font-family: $FontFamilyLatoRegular !important;
 			strong {
 				font-family: $FontFamilyLatoBold !important;
 			}
@@ -120,7 +120,7 @@
 				display: list-item;
 				list-style-type: disc;
 				padding-left: 0;
-				color: $secondaryColor1;
+				color: $color-secondary1;
 			}
 		}
 	}

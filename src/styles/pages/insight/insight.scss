@@ -95,7 +95,7 @@
 				.highcharts-axis,
 				.highcharts-axis-title {
 					text {
-						fill: $primaryColor2 !important;
+						fill: $color-primary2 !important;
 						font-family: $FontFamilyLatoThin;
 						font-size: $font-size-h6 !important;
 					}
@@ -117,7 +117,7 @@
 					&.active {
 						width: 83px;
 						left: -1px;
-						border: 6px solid $primaryColor1;
+						border: 6px solid $color-primary1;
 						top: 0;
 						height: 83px;
 						line-height: 32;
@@ -189,9 +189,9 @@
 					border-radius: 0 6px 6px 0;
 				}
 				&.contained-button {
-					background: $primaryColor1;
+					background: $color-primary1;
 					color: $color-white;
-					border: 1px solid $primaryColor1;
+					border: 1px solid $color-primary1;
 				}
 				&:not(:last-child) {
 					border-right-color: transparent;
@@ -257,7 +257,7 @@
 			cursor: pointer;
 			left: -2px;
 			p {
-				color: $primaryColor1;
+				color: $color-primary1;
 			}
 		}
 	}
@@ -310,10 +310,10 @@
 			}
 		}
 		.MuiLink-root {
-			color: $primaryColor2;
+			color: $color-primary2;
 			text-decoration: underline;
 			&:hover {
-				color: $primaryColor1;
+				color: $color-primary1;
 			}
 		}
 		.MuiList-root {
@@ -393,7 +393,7 @@
 				background: $color-white;
 				@include flex;
 				padding: 0.5em 1em;
-				color: $primaryColor2;
+				color: $color-primary2;
 				align-items: center;
 				font-weight: 400;
 			}

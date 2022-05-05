@@ -1,8 +1,8 @@
 @import '../../../styles/sass-utils/variables';
 .bulk-user-edit-bar {
 	width: 400px;
-	background: $primaryColor2Light7;
-	@include box-shadow(6px 6px 16px $primaryColor2Light5);
+	background: $color-primary2-light7;
+	@include box-shadow(6px 6px 16px $color-primary2-light5);
 	@include border-radius(6px);
 	padding: 1.0625em 0.625em;
 	@include flex;
@@ -71,7 +71,7 @@
 						background-color: $color-white;
 						svg {
 							path {
-								fill: $primaryColor2;
+								fill: $color-primary2;
 							}
 						}
 					}
@@ -89,7 +89,7 @@
 			height: 378px;
 			background: $color-white;
 			@include border-radius(6px);
-			@include box-shadow(0px 0px 30px $primaryColor2Light2);
+			@include box-shadow(0px 0px 30px $color-primary2-light2);
 			.change-role-popup {
 				height: 378px;
 			}
@@ -100,7 +100,7 @@
 				position: absolute;
 				bottom: -6px;
 				left: 23px;
-				//@include box-shadow(31px 42px 25px 0px $primaryColor2Light1);
+				//@include box-shadow(31px 42px 25px 0px $color-primary2-light1);
 				&::before,
 				&:after {
 					width: 1em;
@@ -127,7 +127,7 @@
 				svg {
 					margin-right: 0.25em;
 					path {
-						fill: $primaryColor2;
+						fill: $color-primary2;
 					}
 				}
 				.MuiTypography-body1 {
@@ -165,7 +165,7 @@
 					svg {
 						margin-right: 0.25em;
 						path {
-							fill: $primaryColor2;
+							fill: $color-primary2;
 						}
 					}
 					.MuiTypography-body1 {
@@ -176,7 +176,7 @@
 				.user-role__control {
 					&.user-role__control--menu-is-open {
 						border-top: 0px;
-						border-bottom: 1.4px solid $primaryColor1;
+						border-bottom: 1.4px solid $color-primary1;
 						@include border-radius(0 0 6px 6px);
 						z-index: 999;
 					}
@@ -185,7 +185,7 @@
 					top: auto;
 					padding-top: 0;
 					padding-bottom: 5em;
-					border-top: 1.4px solid $primaryColor1;
+					border-top: 1.4px solid $color-primary1;
 					border-bottom: 0px;
 					bottom: 0px;
 					width: 420px;
@@ -237,7 +237,7 @@
 						.react-select__multi-value__remove {
 							svg {
 								path {
-									fill: $primaryColor2;
+									fill: $color-primary2;
 								}
 							}
 							&:hover {
@@ -253,12 +253,12 @@
 						top: auto;
 						padding-top: 0;
 						padding-bottom: 52px;
-						border: 1.4px solid $primaryColor1;
+						border: 1.4px solid $color-primary1;
 						bottom: 0px;
 						@include border-radius(6px);
 						margin: 0;
 						z-index: 9;
-						@include box-shadow(0px 0px 5px $primaryColor1Light3);
+						@include box-shadow(0px 0px 5px $color-primary1-light3);
 
 						.react-select__menu-list {
 							border-bottom: 1.4px solid $color-hover;

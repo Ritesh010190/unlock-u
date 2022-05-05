@@ -193,7 +193,7 @@ class Tree extends React.Component {
 
 	zoomFit = (paddingPercent, transitionDuration, top, node, type, nodeType) => {
 		try {
-			if (type !== 1 && this.checkForNodeLength(this.props.alignResult)) {
+			if (type !== 1 && this.checkForNodeLength(this.props.alignResult.okrViewResponses)) {
 				paddingPercent = 0.95;
 				top = 150;
 			}

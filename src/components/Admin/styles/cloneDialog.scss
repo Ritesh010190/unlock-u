@@ -46,14 +46,14 @@
 				margin-right: 5px;
 				vertical-align: middle;
 				path {
-					stroke: $primaryColor2;
+					stroke: $color-primary2;
 				}
 			}
 			.MuiGrid-item {
 				font-size: $font-size-h5;
 				line-height: $lineHeight4;
-				font-weight: normal;
-				color: $primaryColor2;
+				font-family: $FontFamilyLatoRegular;
+				color: $color-primary2;
 				@include flex;
 				@include align-items(center);
 			}

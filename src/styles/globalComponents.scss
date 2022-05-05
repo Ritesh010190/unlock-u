@@ -4,7 +4,7 @@
 .okr-right-panel {
 	z-index: 9990 !important;
 	.MuiBackdrop-root {
-		background: $primaryColor2Light3;
+		background: $color-primary2-light3;
 	}
 	.MuiDrawer-paper {
 		overflow: inherit;
@@ -38,7 +38,7 @@
 			border-bottom: 1px solid rgba(161, 171, 185, 0.5);
 			background-color: $color-white;
 			.MuiTypography-h3 {
-				color: $primaryColor1;
+				color: $color-primary1;
 			}
 		}
 		.drawer-content {
@@ -59,7 +59,7 @@
 						}
 						.MuiTypography-body2 {
 							font-style: italic;
-							color: $primaryColor2Light5;
+							color: $color-primary2-light5;
 							font-size: $font-size-h5;
 						}
 					}
@@ -71,7 +71,7 @@
 						margin-right: 10px;
 						.MuiSwitch-track {
 							opacity: 1;
-							background: $primaryColor2Light5;
+							background: $color-primary2-light5;
 						}
 						.MuiSwitch-switchBase {
 							padding: 2px;
@@ -79,7 +79,7 @@
 								transform: translateX(10px);
 							}
 							&.Mui-checked + .MuiSwitch-track {
-								background: $primaryColor1;
+								background: $color-primary1;
 							}
 							.MuiSwitch-thumb {
 								width: 10px;
@@ -98,14 +98,14 @@
 							text-decoration: none;
 							margin-right: 0;
 							@include transition-default;
-							color: $primaryColor2Light5;
+							color: $color-primary2-light5;
 							font-weight: 400;
 							svg {
 								width: 0.75em;
 								height: 0.75em;
 								margin-right: 0.325em;
 								path {
-									fill: $primaryColor2Light5;
+									fill: $color-primary2-light5;
 								}
 							}
 						}
@@ -120,7 +120,7 @@
 						transform: unset;
 						font-size: $font-size-base;
 						line-height: $lineHeight2;
-						color: $primaryColor2Light5;
+						color: $color-primary2-light5;
 						padding-bottom: 0.5em;
 					}
 					.MuiInput-root {
@@ -169,11 +169,11 @@
 							}
 							&:hover {
 								.MuiFormLabel-root {
-									color: $primaryColor1;
+									color: $color-primary1;
 								}
 								.MuiInput-root {
 									input {
-										border-bottom: 1.4px solid $primaryColor1;
+										border-bottom: 1.4px solid $color-primary1;
 									}
 								}
 							}
@@ -194,7 +194,7 @@
 							}
 							svg {
 								path {
-									fill: $primaryColor1;
+									fill: $color-primary1;
 								}
 							}
 						}
@@ -205,7 +205,7 @@
 							font-style: italic;
 							font-weight: 500;
 							font-size: 14px;
-							color: $primaryColor2Light5;
+							color: $color-primary2-light5;
 							margin-top: 0.3125em;
 						}
 						.measure-btn {
@@ -233,12 +233,12 @@
 							&:hover {
 								background-color: $color-hover;
 								border: 1px solid $color-input-fieldLight1;
-								box-shadow: 0px 10px 30px $primaryColor2Light3;
+								box-shadow: 0px 10px 30px $color-primary2-light3;
 							}
 							&.active {
-								background-color: $secondaryColor2;
-								border: 1px solid $primaryColor1;
-								color: $primaryColor2;
+								background-color: $color-secondary2;
+								border: 1px solid $color-primary1;
+								color: $color-primary2;
 								box-shadow: none;
 							}
 						}
@@ -252,7 +252,7 @@
 								font-weight: 500;
 								font-size: 14px;
 								line-height: 18px;
-								color: $primaryColor2Light6;
+								color: $color-primary2-light6;
 								margin-bottom: 0.3125em;
 							}
 						}
@@ -304,9 +304,9 @@
 							margin-right: 0.5em;
 						}
 						&:hover {
-							background-color: $secondaryColor2;
-							border: 1px solid $primaryColor1;
-							box-shadow: 0px 10px 30px $primaryColor2Light3;
+							background-color: $color-secondary2;
+							border: 1px solid $color-primary1;
+							box-shadow: 0px 10px 30px $color-primary2-light3;
 						}
 						&.Mui-disabled {
 							color: $color-hover;
@@ -317,7 +317,7 @@
 						}
 						&.assign-individual {
 							&.Mui-disabled {
-								color: $primaryColor2Light5;
+								color: $color-primary2-light5;
 							}
 						}
 						&.active {
@@ -436,7 +436,7 @@
 			// @include transition(1s);
 			transition: all 1s ease !important;
 			&:hover {
-				@include box-shadow(0px 10px 30px $primaryColor2Light3);
+				@include box-shadow(0px 10px 30px $color-primary2-light3);
 			}
 		}
 	}
@@ -449,9 +449,9 @@
 	@include flex;
 	flex-direction: column;
 	justify-content: space-between;
-	@include box-shadow(0px 0px 5px $primaryColor2Light2);
+	@include box-shadow(0px 0px 5px $color-primary2-light2);
 	&.feedbackDrawer {
-		@include box-shadow(0px 0px 0px $primaryColor2Light2);
+		@include box-shadow(0px 0px 0px $color-primary2-light2);
 		min-height: auto;
 		margin-top: 0;
 		.okr-tabpanel-card-top {
@@ -465,7 +465,7 @@
 
 		.user-info-details {
 			a {
-				color: $primaryColor1;
+				color: $color-primary1;
 				text-decoration: underline;
 			}
 			.contribution-text {
@@ -504,7 +504,7 @@
 					color: $color-text-info;
 				}
 				&.progress-started {
-					color: $primaryColor1;
+					color: $color-primary1;
 					@include flex;
 					align-items: center;
 					cursor: pointer;
@@ -731,13 +731,13 @@
 			@include transition-default;
 			min-height: 32px;
 			&:hover {
-				@include box-shadow(0px 10px 30px $primaryColor2Light3);
+				@include box-shadow(0px 10px 30px $color-primary2-light3);
 			}
 			&.all-teams-btn {
 				background: $color-white;
 				border: 1.4px solid $color-input-fieldLight1;
 				&.active {
-					@include box-shadow(5px 8px 24px $primaryColor2Light3);
+					@include box-shadow(5px 8px 24px $color-primary2-light3);
 				}
 			}
 			&.team-btn {
@@ -746,7 +746,7 @@
 				//color: $otherColor38;
 				//background: $otherColor39;
 				&.active {
-					@include box-shadow(0px 10px 30px $primaryColor2Light3);
+					@include box-shadow(0px 10px 30px $color-primary2-light3);
 				}
 				.percentage {
 					padding: 7px;
@@ -786,7 +786,7 @@
 /**OKR Popover(list of OKR & KR)**/
 .okr-popover-dropdown {
 	//background: $color-white;
-	//box-shadow: 0px 0px 30px $primaryColor2Light2;
+	//box-shadow: 0px 0px 30px $color-primary2-light2;
 	//border-radius: 0.375em;
 	//min-width: 480px;
 	//max-width: 480px;
@@ -803,7 +803,7 @@
 	}
 	.okr-popover-dropdown-wrap {
 		background: $color-white;
-		box-shadow: 0px 0px 30px $primaryColor2Light2;
+		box-shadow: 0px 0px 30px $color-primary2-light2;
 		border-radius: 0.375em;
 		min-width: 480px;
 		max-width: 480px;
@@ -936,7 +936,7 @@
 			position: absolute;
 			top: -9px;
 			font-size: 10px;
-			color: $primaryColor2Light5;
+			color: $color-primary2-light5;
 			//opacity: 0.5;
 			padding-right: 0.5em;
 			padding-left: 0.5em;
@@ -965,7 +965,7 @@
 	svg {
 		transform: rotate(-145deg);
 		path {
-			fill: $primaryColor1;
+			fill: $color-primary1;
 		}
 	}
 	.MuiTouchRipple-root {
@@ -999,9 +999,9 @@
 	@include flex;
 	.MuiTypography-body1 {
 		text-transform: uppercase;
-		//color: $primaryColor2Light6;
+		//color: $color-primary2-light6;
 		font-family: $FontFamilyLatoBold;
-		font-size: $subtitle2-font-size;
+		font-size: $font-size-subtitle2;
 		line-height: 1.6;
 		border-radius: 1em;
 		letter-spacing: 0.1px;
@@ -1014,7 +1014,7 @@
 		background-color: $color-hover;
 		@include border-radius(3px);
 		.MuiTypography-body1 {
-			//color: $primaryColor2Light5;
+			//color: $color-primary2-light5;
 		}
 		svg {
 			width: 12px;
@@ -1025,7 +1025,7 @@
 }
 body {
 	.okr-nature-menu {
-		box-shadow: 0px 10px 30px $primaryColor2Light3;
+		box-shadow: 0px 10px 30px $color-primary2-light3;
 		@include border-radius(6px);
 		max-width: 318px;
 		.MuiList-root {

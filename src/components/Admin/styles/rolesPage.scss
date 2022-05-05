@@ -12,7 +12,7 @@
 			.MuiTableCell-head {
 				@include border-radius(6px);
 				&.MuiTableCell-stickyHeader {
-					background: $secondaryColor2;
+					background: $color-secondary2;
 				}
 				.cell-wrap {
 					padding: 1.429em 1.15em;
@@ -34,7 +34,7 @@
 						svg {
 							transform: rotate(-145deg);
 							path {
-								fill: $primaryColor1;
+								fill: $color-primary1;
 							}
 						}
 						.MuiTouchRipple-root {
@@ -56,7 +56,7 @@
 						margin-bottom: 0;
 						border: none;
 						text-transform: uppercase;
-						color: $secondaryColor1;
+						color: $color-secondary1;
 						//border-right: 1.4px solid $color-border-tile;
 						background: transparent;
 						cursor: default;
@@ -88,17 +88,17 @@
 				// transform: scale(1, 1);
 				// -webkit-transform: scale(1, 1);
 				// -moz-transform: scale(1, 1);
-				// box-shadow: 2px 2px 10px $primaryColor2Light1;
-				// -webkit-box-shadow: 2px 2px 10px $primaryColor2Light1;
-				// -moz-box-shadow: 2px 2px 10px $primaryColor2Light1;
+				// box-shadow: 2px 2px 10px $color-primary2-light1;
+				// -webkit-box-shadow: 2px 2px 10px $color-primary2-light1;
+				// -moz-box-shadow: 2px 2px 10px $color-primary2-light1;
 				.MuiTableCell-root {
 					&:first-child {
 						// transform: scale(1, 1);
 						// -webkit-transform: scale(1, 1);
 						// -moz-transform: scale(1, 1);
-						// box-shadow: 2px 2px 10px $primaryColor2Light1;
-						// -webkit-box-shadow: 2px 2px 10px $primaryColor2Light1;
-						// -moz-box-shadow: 2px 2px 10px $primaryColor2Light1;
+						// box-shadow: 2px 2px 10px $color-primary2-light1;
+						// -webkit-box-shadow: 2px 2px 10px $color-primary2-light1;
+						// -moz-box-shadow: 2px 2px 10px $color-primary2-light1;
 						.rotate-arrow {
 							opacity: 1;
 						}
@@ -113,6 +113,7 @@
 						@include border-radius(6px 0px 0px 6px);
 						flex-direction: column;
 						align-items: flex-start;
+						padding: 1em 2.125em;
 						.MuiTypography-subtitle2 {
 							text-transform: initial;
 						}
@@ -250,7 +251,7 @@
 					max-width: 14px;
 					max-height: 14px;
 					path {
-						fill: $primaryColor1;
+						fill: $color-primary1;
 					}
 				}
 			}
@@ -289,7 +290,7 @@
 				min-width: 49px;
 				&.inactive {
 					background: $color-hover;
-					color: $primaryColor2Light5;
+					color: $color-primary2-light5;
 				}
 			}
 		}
@@ -310,7 +311,7 @@
 .role-description-popup {
 	z-index: 9999;
 	background: $color-white;
-	box-shadow: 0px 10px 30px $primaryColor2Light3;
+	box-shadow: 0px 10px 30px $color-primary2-light3;
 	border-radius: 0.375em;
 	padding: 0.625em;
 	margin-top: 10px;
@@ -360,7 +361,7 @@
 			font-family: $FontFamilyLatoBold;
 		}
 		a {
-			color: $primaryColor1;
+			color: $color-primary1;
 			text-decoration: underline;
 		}
 	}
@@ -388,14 +389,14 @@
 			opacity: 0.5;
 		}
 		&:nth-child(2) {
-			background: $primaryColor1;
+			background: $color-primary1;
 			color: $color-white;
 			width: auto;
 			min-width: 16px;
 			min-height: 16px;
 			height: 16px;
 			padding: 0 2px;
-			font-size: $subtitle2-font-size;
+			font-size: $font-size-subtitle2;
 			line-height: $lineHeight5;
 			margin-top: 7px;
 			z-index: 99 !important;
@@ -410,7 +411,7 @@
 				width: auto;
 				height: 30px;
 				margin-top: 0;
-				color: $primaryColor2Light5;
+				color: $color-primary2-light5;
 			}
 		}
 	}
@@ -452,8 +453,8 @@
 			padding: 4px 0;
 		}
 		&.Mui-focused {
-			border: 1.4px solid $primaryColor1;
-			@include box-shadow(0px 0px 5px $primaryColor1Light3);
+			border: 1.4px solid $color-primary1;
+			@include box-shadow(0px 0px 5px $color-primary1-light3);
 			cursor: text;
 		}
 		&:hover {

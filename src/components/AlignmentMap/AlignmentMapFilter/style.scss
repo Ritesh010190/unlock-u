@@ -44,9 +44,9 @@
 					justify-content: center;
 					a {
 						font-size: $font-size-h5;
-						color: $primaryColor2;
+						color: $color-primary2;
 						text-decoration: none;
-						font-weight: 500;
+						font-family: $FontFamilyLatoMedium;
 					}
 				}
 			}
@@ -117,22 +117,22 @@
 					margin-left: 9px;
 					.detail {
 						line-height: 1;
-						font-weight: 500;
+						font-family: $FontFamilyLatoMedium;
 					}
 					.name {
 						font-size: 14px;
-						color: $primaryColor2;
+						color: $color-primary2;
 						padding-bottom: 3px;
 					}
 					.designaton {
-						color: $primaryColor2;
+						color: $color-primary2;
 						font-size: 10px;
 					}
 				}
 			}
 			.scoreCount {
 				font-size: $font-size-h6;
-				color: $primaryColor1;
+				color: $color-primary1;
 			}
 		}
 	}
@@ -204,7 +204,7 @@
 					margin-right: 4px;
 					.MuiSwitch-track {
 						opacity: 1;
-						background: $primaryColor2;
+						background: $color-primary2;
 					}
 					.MuiSwitch-switchBase {
 						padding: 2px;
@@ -212,7 +212,7 @@
 							transform: translateX(10px);
 						}
 						&.Mui-checked + .MuiSwitch-track {
-							background: $primaryColor1;
+							background: $color-primary1;
 						}
 						.MuiSwitch-thumb {
 							width: 10px;
@@ -259,14 +259,14 @@
 						min-height: 20px;
 						text-align: center;
 						background: $color-white;
-						color: $primaryColor2;
+						color: $color-primary2;
 						font-size: $font-size-h6;
 						font-family: $FontFamilyLatoMedium;
 						line-height: 18px;
 					}
 					.Mui-checked + .MuiFormControlLabel-label {
-						background: $secondaryColor2;
-						border: 1px solid $primaryColor1;
+						background: $color-secondary2;
+						border: 1px solid $color-primary1;
 					}
 				}
 			}

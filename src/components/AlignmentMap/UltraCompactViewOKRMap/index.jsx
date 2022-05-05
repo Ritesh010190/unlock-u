@@ -442,7 +442,7 @@ export default class UltraCompactViewOKRMap extends SampleBase {
 		DiagramHelperUtil.MapType = MapTypes.UltraCompactViewOkr;
 		const { alignResult } = this.props;
 		this.setDiagramTimer();
-		if (alignResult.length <= 0) {
+		if (alignResult.okrViewResponses.length <= 0) {
 			return (
 				<Box className='welcome-content'>
 					<Box textAlign='center'>
@@ -451,7 +451,7 @@ export default class UltraCompactViewOKRMap extends SampleBase {
 				</Box>
 			);
 		} else {
-			alignmentData = alignResult;
+			alignmentData = alignResult.okrViewResponses;
 			alignmentData =
 				alignmentData &&
 				alignmentData.length > 0 &&

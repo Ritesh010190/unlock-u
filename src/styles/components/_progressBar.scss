@@ -105,12 +105,12 @@
 							font-size: $font-size-base;
 							font-family: $FontFamilyLatoMedium;
 							line-height: $lineHeight2;
-							color: $primaryColor2;
+							color: $color-primary2;
 							padding: 0 0.625em;
 							@include flex;
 							align-items: baseline;
 							.MuiTypography-body2 {
-								color: $primaryColor2;
+								color: $color-primary2;
 							}
 							.hover-currency-tooltip {
 								@include flex;
@@ -159,7 +159,7 @@
 			.hover-currency-icon {
 				svg {
 					path {
-						fill: $primaryColor2;
+						fill: $color-primary2;
 						opacity: 1;
 					}
 				}
@@ -174,10 +174,10 @@
 			}
 		}
 		.kr-progress-action {
-			color: $primaryColor2Light5;
+			color: $color-primary2-light5;
 			cursor: pointer;
 			&:hover {
-				color: $primaryColor2Light5;
+				color: $color-primary2-light5;
 			}
 		}
 	}

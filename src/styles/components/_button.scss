@@ -22,12 +22,12 @@ body {
 		min-height: 40px;
 		@include border-radius(100px);
 		color: $color-white;
-		background: $primaryColor1;
+		background: $color-primary1;
 		padding: 0.375em 1.09375em;
 		@include transition(0.5s);
 		@include button-shadow;
 		&:hover {
-			background: $primaryColor1;
+			background: $color-primary1;
 			color: $color-white;
 			box-shadow: button-shadow;
 		}
@@ -43,11 +43,11 @@ body {
 		min-height: 35px;
 		@include border-radius(100px);
 		color: $color-white;
-		background: $primaryColor1;
+		background: $color-primary1;
 		padding: 0.275em 1.09375em 0.375em;
 		@include transition(0.5s);
 		&:hover {
-			background: $primaryColor1;
+			background: $color-primary1;
 			color: $color-white;
 			box-shadow: button-shadow;
 		}
@@ -62,7 +62,7 @@ body {
 		min-width: auto;
 		height: 40px;
 		line-height: 40px;
-		color: $primaryColor1;
+		color: $color-primary1;
 		padding: 0;
 		margin-right: 1em;
 		@include transition(all ease-in-out 0.25s);
@@ -78,7 +78,7 @@ body {
 			height: 14px;
 			margin-right: 8px;
 			path {
-				fill: $primaryColor1;
+				fill: $color-primary1;
 			}
 		}
 	}
@@ -89,7 +89,7 @@ body {
 		line-height: inherit;
 		font-size: $font-size-h6;
 		font-family: $FontFamilyLatoBold;
-		color: $primaryColor1;
+		color: $color-primary1;
 		text-transform: uppercase !important;
 		&:hover {
 			background: none;
@@ -99,12 +99,12 @@ body {
 		}
 	}
 	.btn-close {
-		border: 1px solid $primaryColor2;
+		border: 1px solid $color-primary2;
 		width: 5em;
 		min-width: 5em;
 		height: 2em;
 		@include border-radius(50px);
-		color: $primaryColor2;
+		color: $color-primary2;
 		font-size: $font-size-h6;
 		line-height: $lineHeight5;
 		font-family: $FontFamilyLatoBold;
@@ -124,7 +124,7 @@ body {
 			width: 12px;
 			height: 12px;
 			path {
-				fill: $primaryColor1;
+				fill: $color-primary1;
 			}
 		}
 	}
@@ -132,7 +132,7 @@ body {
 		min-width: auto;
 		height: 22px;
 		line-height: 22px;
-		color: $primaryColor2Light6;
+		color: $color-primary2-light6;
 		padding: 0;
 		margin-right: 1em;
 		@include transition(all ease-in-out 0.25s);
@@ -140,10 +140,10 @@ body {
 		&:hover {
 			background: none;
 			text-decoration: underline;
-			color: $primaryColor2;
+			color: $color-primary2;
 			svg {
 				path {
-					fill: $primaryColor2;
+					fill: $color-primary2;
 				}
 			}
 		}
@@ -155,7 +155,7 @@ body {
 			height: 14px;
 			margin-right: 0px;
 			path {
-				fill: $primaryColor2Light6;
+				fill: $color-primary2-light6;
 			}
 		}
 	}
@@ -163,13 +163,13 @@ body {
 		min-width: auto;
 		width: 50px;
 		height: 50px;
-		background: $primaryColor1;
+		background: $color-primary1;
 		@include border-radius(100%);
 		@include transition(all ease-in-out 0.25s);
 		@include button-shadow;
 		@include animation(pulse 2s infinite);
 		&:hover {
-			background: $primaryColor1;
+			background: $color-primary1;
 		}
 		svg {
 			@include transition(0.5s all);
@@ -182,7 +182,7 @@ body {
 			svg {
 				@include transform(rotate(45deg));
 				path {
-					fill: $primaryColor1;
+					fill: $color-primary1;
 				}
 			}
 		}
@@ -191,14 +191,14 @@ body {
 		min-width: auto;
 		width: 30px;
 		height: 30px;
-		background: $primaryColor1;
+		background: $color-primary1;
 		@include border-radius(100%);
-		border: 1.6px solid $primaryColor1;
+		border: 1.6px solid $color-primary1;
 		@include transition(all ease-in-out 0.25s);
 		@include button-shadow;
 		@include animation(pulse 2s infinite);
 		&:hover {
-			background: $primaryColor1;
+			background: $color-primary1;
 			@include button-shadow;
 		}
 		svg {
@@ -252,7 +252,7 @@ body {
 			input {
 				width: 15em;
 				transition: width 300ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
-				color: $primaryColor2;
+				color: $color-primary2;
 			}
 		}
 		.search-icon {
@@ -290,14 +290,14 @@ body {
 		@include border-radius(100%);
 		border: 1px solid $color-input-fieldLight2;
 		&:hover {
-			background: $secondaryColor2;
+			background: $color-secondary2;
 		}
 	}
 
 	.btn-blue-chip {
 		padding: 0 12px 0 10px;
 		color: $color-white;
-		background: $primaryColor1;
+		background: $color-primary1;
 		font-size: $font-size-h6;
 		line-height: 20px;
 		font-family: $FontFamilyLatoBold;
@@ -305,7 +305,7 @@ body {
 		border-radius: 0.1875em;
 		@include transition-default;
 		&:hover {
-			background: $primaryColor1;
+			background: $color-primary1;
 			@include button-shadow;
 		}
 		svg {
@@ -330,8 +330,8 @@ body {
 	}
 	.btn-gray-chip {
 		padding: 0 12px 0 10px;
-		color: $primaryColor2;
-		background: $primaryColor2Light2;
+		color: $color-primary2;
+		background: $color-primary2-light2;
 		font-size: $font-size-h6;
 		line-height: 20px;
 		font-family: $FontFamilyLatoBold;
@@ -339,7 +339,7 @@ body {
 		border-radius: 0.1875em;
 		@include transition-default;
 		&:hover {
-			background: $primaryColor2Light2;
+			background: $color-primary2-light2;
 		}
 		svg {
 			margin-right: 0.375em;
@@ -390,11 +390,11 @@ body {
 	}
 	.button-blue-border {
 		@include border-radius(30px);
-		color: $primaryColor1;
+		color: $color-primary1;
 		background: $color-white;
 		padding: 0.25em 1.09375em;
 		@include transition-default;
-		border: 1px solid $primaryColor1;
+		border: 1px solid $color-primary1;
 		&:hover {
 			background-color: $color-white;
 			@include button-shadow;
@@ -409,14 +409,14 @@ body {
 		border: 1px solid $color-input-fieldLight1;
 		border-radius: 0.375em;
 		padding: 0.625em 1.125em;
-		color: $primaryColor1;
+		color: $color-primary1;
 		min-width: 205px;
 		justify-content: flex-start;
 		.MuiButton-label {
 			span {
 				width: 30px;
 				height: 30px;
-				background: $primaryColor1;
+				background: $color-primary1;
 				border-radius: 100%;
 				@include flex;
 				justify-content: center;

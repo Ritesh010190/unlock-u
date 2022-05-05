@@ -140,7 +140,7 @@ export default class CompactViewTeamMap extends SampleBase {
 	checkUnreadFeedback(data) {
 		const { alignResult } = this.props;
 
-		const allUnread = alignResult.filter(
+		const allUnread = alignResult.okrViewResponses.filter(
 			(item) => item.isMyOkr && (item.isUnreadFeedback || item.okrViewKeyResults.some((i) => i.isUnreadFeedback))
 		);
 
@@ -181,7 +181,7 @@ export default class CompactViewTeamMap extends SampleBase {
 			let krId = nextProps.alignmentMapAction.value[0].krId;
 			this.markDataRead(alignmentData, objectiveId, krId);
 			const { alignResult } = this.props;
-			this.markDataRead(alignResult, objectiveId, krId);
+			this.markDataRead(alignResult.okrViewResponses, objectiveId, krId);
 			this.props.setIsUnreadFeedback(this.checkUnreadFeedback(alignmentData));
 		}
 	}
@@ -586,7 +586,7 @@ export default class CompactViewTeamMap extends SampleBase {
 				</Box>
 			);
 		} else {
-			alignmentData = teamResult;
+			alignmentData = teamResult.okrViewResponses;
 			alignmentData =
 				alignmentData &&
 				alignmentData.length > 0 &&

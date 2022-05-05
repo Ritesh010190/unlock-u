@@ -21,7 +21,7 @@
 		position: absolute;
 		top: -8px;
 		right: 41px;
-		@include box-shadow(31px 42px 25px 0px $primaryColor2Light1);
+		@include box-shadow(31px 42px 25px 0px $color-primary2-light1);
 		&::before,
 		&:after {
 			width: 1em;
@@ -99,7 +99,7 @@
 					font-size: $font-size-h6 !important;
 					font-family: $FontFamilyLatoBold !important;
 					text-transform: uppercase;
-					color: $secondaryColor1;
+					color: $color-secondary1;
 					text-overflow: ellipsis;
 					white-space: nowrap;
 					overflow: hidden;
@@ -235,7 +235,7 @@
 						height: 14px;
 						min-height: 14px;
 						path {
-							fill: $secondaryColor1;
+							fill: $color-secondary1;
 						}
 					}
 				}

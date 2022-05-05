@@ -1,23 +1,23 @@
 @import './mixins';
 /*Color Settings*/
 /*Primary Color*/
-$primaryColor1: #39a3fa;
-$primaryColor1Light1: rgba($primaryColor1, 0.04);
-$primaryColor1Light2: rgba($primaryColor1, 0.35);
-$primaryColor1Light3: rgba($primaryColor1, 0.5);
+$color-primary1: #39a3fa;
+$color-primary1-light1: rgba($color-primary1, 0.04);
+$color-primary1-light2: rgba($color-primary1, 0.35);
+$color-primary1-light3: rgba($color-primary1, 0.5);
 
-$primaryColor2: #292929;
-$primaryColor2Light1: rgba($primaryColor2, 0.12);
-$primaryColor2Light2: rgba($primaryColor2, 0.1);
-$primaryColor2Light3: rgba($primaryColor2, 0.2);
-$primaryColor2Light4: rgba($primaryColor2, 0.3);
-$primaryColor2Light5: rgba($primaryColor2, 0.5);
-$primaryColor2Light6: rgba($primaryColor2, 0.7);
-$primaryColor2Light7: rgba($primaryColor2, 0.9);
+$color-primary2: #292929;
+$color-primary2-light1: rgba($color-primary2, 0.12);
+$color-primary2-light2: rgba($color-primary2, 0.1);
+$color-primary2-light3: rgba($color-primary2, 0.2);
+$color-primary2-light4: rgba($color-primary2, 0.3);
+$color-primary2-light5: rgba($color-primary2, 0.5);
+$color-primary2-light6: rgba($color-primary2, 0.7);
+$color-primary2-light7: rgba($color-primary2, 0.9);
 
 /*Secondary Colors*/
-$secondaryColor1: #738fb5;
-$secondaryColor2: #e5f0ff;
+$color-secondary1: #738fb5;
+$color-secondary2: #e5f0ff;
 
 /*Other Colors*/
 $color-bg-form: #f4f8ff;
@@ -86,10 +86,10 @@ $font-size-h3: $font-size-h2;
 $font-size-h4: $font-size-base;
 $font-size-h5: 14px;
 $font-size-h6: 12px;
-$p-body1-font-size: $font-size-base;
-$p-body2-font-size: $font-size-h6;
-$subtitle1-font-size: $font-size-h5;
-$subtitle2-font-size: 10px;
+$font-size-p-body1: $font-size-base;
+$font-size-p-body2: $font-size-h6;
+$font-size-subtitle1: $font-size-h5;
+$font-size-subtitle2: 10px;
 
 $lineHeight1: 30px;
 $lineHeight2: 22px;

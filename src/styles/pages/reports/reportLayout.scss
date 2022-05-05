@@ -39,7 +39,7 @@
 					width: 16px;
 					height: 16px;
 					path {
-						fill: $primaryColor1;
+						fill: $color-primary1;
 					}
 				}
 				&:hover {
@@ -113,7 +113,7 @@
 						height: 8px;
 						margin: 3px 0 0 0px;
 						path {
-							stroke: $primaryColor2;
+							stroke: $color-primary2;
 							stroke-width: 2px;
 						}
 					}
@@ -124,7 +124,7 @@
 						height: 8px;
 						margin: 3px 0 0 0px;
 						path {
-							stroke: $primaryColor2;
+							stroke: $color-primary2;
 							stroke-width: 2px;
 						}
 					}
@@ -134,7 +134,7 @@
 				.MuiTab-wrapper {
 					background: $color-white;
 					@include border-radius(28px);
-					@include box-shadow(0px 0px 10px -2px $primaryColor2Light1);
+					@include box-shadow(0px 0px 10px -2px $color-primary2-light1);
 				}
 			}
 			&.Mui-selected {
@@ -142,7 +142,7 @@
 					svg {
 						&:last-child {
 							path {
-								stroke: $primaryColor1;
+								stroke: $color-primary1;
 								stroke-width: 2px;
 							}
 						}
