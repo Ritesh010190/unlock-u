@@ -24,6 +24,7 @@ import { Collapse } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
 import { checkPermission } from '../../../config/rolePermission';
 import { editOkrs } from '../../Admin/AdminConstant';
+import { keyDetailObject } from '../../Common/OkrUtil';
 
 export class DiagramTemplateHelper {
 	props: any;
@@ -52,7 +53,7 @@ export class DiagramTemplateHelper {
 		this.dataUpdated = {};
 		this.objectiveDetail = {
 			...this.props.goalDetailObject,
-			myGoalsDetails: [{ ...this.props.keyDetailObject }],
+			myGoalsDetails: [{ ...keyDetailObject }],
 		};
 		this.userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
 		this.year = getLocalStorageItem('currentYear');

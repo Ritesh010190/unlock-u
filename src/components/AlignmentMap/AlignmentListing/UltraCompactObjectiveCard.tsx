@@ -14,6 +14,7 @@ import { Enums } from '../../../config/enums';
 import moment from 'moment';
 import { Collapse } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
+import { keyDetailObject, goalDetailObject } from '../../Common/OkrUtil';
 const year = getLocalStorageItem('currentYear') || null;
 const selectedYear = getLocalStorageItem('year') || year;
 const cycleId = getLocalStorageItem('cycleId') || 0;
@@ -26,8 +27,6 @@ const UltraCompactObjectiveCard: React.FC<any> = (props: any) => {
 		currentUser,
 		data,
 		handleDeleteOkr,
-		goalDetailObject,
-		keyDetailObject,
 		setModalProps,
 		goalDetail,
 		fetchOkr,

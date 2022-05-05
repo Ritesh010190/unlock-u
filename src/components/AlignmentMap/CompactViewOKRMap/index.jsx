@@ -470,8 +470,6 @@ export default class CompactViewOKRMap extends SampleBase {
 						setFormSubmit={this.props.setFormSubmit}
 						formSubmit={this.props.formSubmit}
 						isGoalCreated={this.props.isGoalCreated}
-						keyDetailObject={this.props.keyDetailObject}
-						goalDetailObject={this.props.goalDetailObject}
 						diagramInstance={diagramInstance}
 						// showApiMsgs={showApiMsgs}
 						// isTabChanged={isTabChanged}
@@ -506,8 +504,6 @@ export default class CompactViewOKRMap extends SampleBase {
 						setFormSubmit={this.props.setFormSubmit}
 						formSubmit={this.props.formSubmit}
 						isGoalCreated={this.props.isGoalCreated}
-						keyDetailObject={this.props.keyDetailObject}
-						goalDetailObject={this.props.goalDetailObject}
 						isLocked={this.props.isLocked}
 						diagramInstance={diagramInstance}
 						// showApiMsgs={showApiMsgs}

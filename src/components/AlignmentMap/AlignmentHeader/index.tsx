@@ -88,51 +88,6 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 		teamUnread: 0,
 	});
 
-	const keyDetailObject = {
-		id: createUUID(),
-		goalKeyId: Enums.ZERO,
-		keyDescription: '',
-		keyNotes: '',
-		score: Enums.ZERO,
-		startDate: formatDate(new Date()),
-		dueDate: formatDate(currentCycleEndDate),
-		importedType: Enums.ZERO,
-		importedId: Enums.ZERO,
-		progress: Enums.ZERO,
-		source: Enums.ZERO,
-		contributors: [],
-		metricId: Enums.ZERO,
-		currencyId: Enums.ZERO,
-		startValue: Enums.ZERO,
-		targetValue: Enums.ZERO,
-		assignmentTypeId: Enums.TWO,
-		krStatusId: Enums.TWO,
-		goalStatusId: Enums.TWO,
-		isNewKey: true,
-		owner: userDetail?.employeeId || Enums.ZERO,
-	};
-	const goalDetailObject = {
-		goalObjectiveId: Enums.ZERO,
-		employeeId,
-		year,
-		isPrivate: false,
-		objectiveName: '',
-		objectiveDescription: '',
-		objectiveCycleId: currentCycleId,
-		startDate: formatDate(new Date()),
-		endDate: formatDate(currentCycleEndDate),
-		progress: Enums.ZERO,
-		source: Enums.ZERO,
-		sequence: Enums.ZERO,
-		goalStatusId: Enums.TWO,
-		goalTypeId: Enums.TWO,
-		myGoalsDetails: [],
-		showCurrentTarget: false,
-		metricName: '',
-		owner: userDetail?.employeeId || Enums.ZERO,
-		teamOkrRequests: [],
-	};
-
 	useEffect(() => {
 		window.addEventListener('scroll', scrollListHeader);
 	});
@@ -863,8 +818,6 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 							setFormSubmit={setFormSubmit}
 							formSubmit={formSubmit}
 							isGoalCreated={isGoalCreated}
-							keyDetailObject={keyDetailObject}
-							goalDetailObject={goalDetailObject}
 							showApiMsgs={showApiMsgs}
 							isTabChanged={isTabChanged}
 							setIsTabChanged={setIsTabChanged}

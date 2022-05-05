@@ -16,6 +16,7 @@ import moment from 'moment';
 import { CreateKeyResult } from '../../Goals/KeyResult/CreateKeyResult';
 import { CommonMessages } from '../../Common/CommonMessages';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
+import { goalDetailObject, keyDetailObject } from '../../Common/OkrUtil';
 
 interface CurrentQuarterAndYearProps {
 	year?: String | Number | null;
@@ -34,8 +35,6 @@ export const CreateObjective: React.FC<any> = (props) => {
 		saveAndEditObjectiveAndKr,
 		formSubmit,
 		isGoalCreated,
-		keyDetailObject,
-		goalDetailObject,
 		showApiMsgs,
 		setIsTabChanged,
 		addObjectiveCallback,

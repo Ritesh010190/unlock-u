@@ -56,8 +56,6 @@ export const OkrListing: React.FC<any> = (props) => {
 		setFormSubmit,
 		formSubmit,
 		isGoalCreated,
-		keyDetailObject,
-		goalDetailObject,
 		acceptKr,
 		deleteContributor,
 		setGoalDetail,
@@ -1375,7 +1373,6 @@ export const OkrListing: React.FC<any> = (props) => {
 																		openDrawer={openDrawer}
 																		setOpenDrawer={setOpenDrawer}
 																		isLocked={props.listOkrResult && props.listOkrResult.isLocked}
-																		keyDetailObject={keyDetailObject}
 																		setObjectiveModalProps={setObjectiveModalProps}
 																		goalDetail={goalDetail}
 																		setGoalDetail={setGoalDetail}
@@ -2259,8 +2256,6 @@ export const OkrListing: React.FC<any> = (props) => {
 								setFormSubmit={setFormSubmit}
 								formSubmit={formSubmit}
 								isGoalCreated={isGoalCreated}
-								keyDetailObject={keyDetailObject}
-								goalDetailObject={goalDetailObject}
 								showApiMsgs={showApiMsgs}
 								isTabChanged={isTabChanged}
 								setIsTabChanged={setIsTabChanged}
@@ -2289,8 +2284,6 @@ export const OkrListing: React.FC<any> = (props) => {
 							setFormSubmit={setFormSubmit}
 							formSubmit={formSubmit}
 							isGoalCreated={isGoalCreated}
-							keyDetailObject={keyDetailObject}
-							goalDetailObject={goalDetailObject}
 						/>
 					)}
 				</Fragment>
@@ -2322,8 +2315,6 @@ export const OkrListing: React.FC<any> = (props) => {
 								setFormSubmit={setFormSubmit}
 								formSubmit={formSubmit}
 								isGoalCreated={isGoalCreated}
-								keyDetailObject={keyDetailObject}
-								goalDetailObject={goalDetailObject}
 								isTabChanged={isTabChanged}
 								setIsTabChanged={setIsTabChanged}
 								addObjectiveCallback={addObjectiveCallback}

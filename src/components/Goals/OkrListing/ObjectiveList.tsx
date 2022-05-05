@@ -45,6 +45,7 @@ import { useSnackbar } from 'notistack';
 import { checkPermission } from '../../../config/rolePermission';
 import { createOkrs } from '../../Admin/AdminConstant';
 import { Cfr } from '../Cfr';
+import { keyDetailObject } from '../../Common/OkrUtil';
 
 export const ObjectiveList: React.FC<any> = (props) => {
 	const {
@@ -68,7 +69,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		isLocked,
 		updateProgress,
 		showArchiveList,
-		keyDetailObject,
 		goalDetail,
 		setGoalDetail,
 		showApiMsgs,
