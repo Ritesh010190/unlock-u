@@ -28,7 +28,7 @@
 				background-position: right top;
 				background-repeat: no-repeat;
 				font-size: 1em;
-				color: $primaryColor2;
+				color: $color-primary2;
 				padding: 52px 20px 0 0;
 				margin-top: 6px;
 			}
@@ -81,7 +81,7 @@
 			@include flex;
 			align-items: center;
 			a {
-				color: $primaryColor2;
+				color: $color-primary2;
 				text-decoration: none;
 				&.expand-active {
 					svg {
@@ -110,17 +110,17 @@
 			}
 		}
 		.connections-btn {
-			background: $primaryColor1;
+			background: $color-primary1;
 			border-radius: 6px;
 			color: $color-white;
-			border-color: $primaryColor1;
+			border-color: $color-primary1;
 			margin-top: 1em;
 			width: 100%;
 			padding: 0.3em 1.3em;
 			@include flex;
 			justify-content: left;
 			&:hover {
-				background: $primaryColor1;
+				background: $color-primary1;
 			}
 			&.Mui-disabled {
 				color: $color-input-field;

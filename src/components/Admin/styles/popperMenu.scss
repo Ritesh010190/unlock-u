@@ -23,7 +23,7 @@
 			position: absolute;
 			top: -6px;
 			right: 19px;
-			@include box-shadow(31px 42px 25px 0px $primaryColor2Light1);
+			@include box-shadow(31px 42px 25px 0px $color-primary2-light1);
 			&::before,
 			&:after {
 				width: 1em;
@@ -55,7 +55,7 @@
 				}
 				.MuiTypography-root {
 					font-size: $font-size-h5;
-					color: $primaryColor2;
+					color: $color-primary2;
 					font-family: $FontFamilyLatoMedium;
 					line-height: $lineHeight3;
 				}
@@ -131,7 +131,7 @@
 			width: 31px;
 			height: 24px;
 			@include border-radius(168px);
-			font-size: $subtitle2-font-size;
+			font-size: $font-size-subtitle2;
 			font-family: $FontFamilyLatoBold;
 			&.all-team {
 				background: $color-bg-teamstag;

@@ -7,7 +7,7 @@
 		align-items: flex-end;
 		padding: 0.8em 0.625em 1.25em;
 		h5 {
-			color: $primaryColor2;
+			color: $color-primary2;
 			opacity: 0.5;
 			margin-left: 0.625em;
 		}
@@ -52,7 +52,7 @@
 			left: 0;
 			top: -24px;
 			a {
-				color: $primaryColor1;
+				color: $color-primary1;
 				font-style: normal;
 				margin-right: 0.625em;
 				svg {
@@ -64,7 +64,7 @@
 			p {
 				font-size: $font-size-h6;
 				line-height: $lineHeight5;
-				color: $primaryColor2Light5;
+				color: $color-primary2-light5;
 				font-style: italic;
 				font-family: $FontFamilyLatoMedium;
 			}
@@ -78,7 +78,7 @@
 	min-height: 14px;
 	height: 14px;
 	@include border-radius(100px);
-	border: 2px solid $primaryColor1;
+	border: 2px solid $color-primary1;
 	background: $color-white;
 	margin-right: 5px;
 	&.checked-in {
@@ -113,7 +113,7 @@
 		font-family: $FontFamilyLatoRegular;
 		font-size: $font-size-h5;
 		line-height: $lineHeight4;
-		color: $primaryColor2;
+		color: $color-primary2;
 		max-width: 390px;
 		width: 100%;
 		border: none;
@@ -163,7 +163,7 @@
 			@include border-radius(6px);
 			cursor: pointer;
 			&:hover {
-				background: $secondaryColor2;
+				background: $color-secondary2;
 			}
 			.user-info {
 				flex: 1 1;
@@ -199,7 +199,7 @@
 			svg {
 				margin-right: 5px;
 				path {
-					fill: $primaryColor1;
+					fill: $color-primary1;
 				}
 			}
 			&.Mui-disabled {
@@ -230,12 +230,12 @@
 				height: 30px;
 				z-index: 1;
 				background: $color-white;
-				border: 1.4px solid $primaryColor1;
+				border: 1.4px solid $color-primary1;
 				@include border-radius(100%);
 				@include flex;
 				align-items: center;
 				justify-content: center;
-				color: $primaryColor1;
+				color: $color-primary1;
 				font-size: $font-size-h5;
 			}
 			.ans-box {
@@ -276,7 +276,7 @@
 				.MuiTypography-body2 {
 					font-size: $font-size-h5;
 					line-height: 19px;
-					color: $primaryColor2;
+					color: $color-primary2;
 					font-family: $FontFamilyLatoRegular;
 				}
 			}
@@ -296,11 +296,11 @@
 							width: 12px;
 							height: 12px;
 							path {
-								fill: $primaryColor1;
+								fill: $color-primary1;
 							}
 						}
 						&.task-edit-save {
-							background: $primaryColor1;
+							background: $color-primary1;
 							svg {
 								width: 14px;
 								height: 14px;
@@ -322,8 +322,8 @@
 								background-color: transparent;
 								svg {
 									path {
-										fill: $primaryColor2;
-										stroke: $primaryColor2;
+										fill: $color-primary2;
+										stroke: $color-primary2;
 									}
 								}
 							}
@@ -333,7 +333,7 @@
 				.saving-changes {
 					text-transform: uppercase;
 					font-weight: 700;
-					color: $primaryColor2Light5;
+					color: $color-primary2-light5;
 					@include flex;
 					align-items: center;
 					padding-top: 5px;
@@ -341,7 +341,7 @@
 						width: 14px;
 						margin-right: 7px;
 						path {
-							fill: $primaryColor2;
+							fill: $color-primary2;
 						}
 					}
 				}
@@ -420,7 +420,7 @@
 		font-family: $FontFamilyLatoMedium;
 		line-height: $lineHeight5;
 		text-transform: uppercase !important;
-		color: $primaryColor2;
+		color: $color-primary2;
 		min-width: 130px;
 		margin: 5px 2px;
 		min-height: 36px;
@@ -431,7 +431,7 @@
 		&.Mui-selected {
 			background-color: $color-white;
 			@include default-shadow;
-			color: $primaryColor1;
+			color: $color-primary1;
 		}
 	}
 	.MuiTabScrollButton-root {

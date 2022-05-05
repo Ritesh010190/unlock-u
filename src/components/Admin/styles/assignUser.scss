@@ -11,7 +11,7 @@
 				width: 30px;
 				height: 30px;
 				&.user-avatar-placeholder {
-					border: 1.5px dashed $primaryColor2;
+					border: 1.5px dashed $color-primary2;
 					text-align: center;
 					opacity: 0.5;
 					background-color: transparent;
@@ -19,7 +19,7 @@
 						max-width: 14px;
 						max-height: 14px;
 						path {
-							fill: $primaryColor2;
+							fill: $color-primary2;
 						}
 					}
 				}
@@ -50,10 +50,10 @@
 					&.MuiAvatar-colorDefault:nth-child(6) {
 						width: 24px;
 						height: 24px;
-						background-color: $primaryColor1;
+						background-color: $color-primary1;
 						color: $color-white;
 						z-index: 8 !important;
-						font-size: $subtitle2-font-size;
+						font-size: $font-size-subtitle2;
 						line-height: 24px;
 						font-family: $FontFamilyLatoMedium;
 					}

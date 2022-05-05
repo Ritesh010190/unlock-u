@@ -17,12 +17,12 @@
 			.about-info {
 				font-size: $font-size-base;
 				line-height: 22px;
-				color: $primaryColor2Light5;
+				color: $color-primary2-light5;
 				padding-bottom: 1.8em;
 				p {
 					a {
 						text-decoration: underline;
-						color: $primaryColor1;
+						color: $color-primary1;
 					}
 					&.about-copy-reserve {
 						padding-top: 15px;
@@ -36,7 +36,7 @@
 			.warning-info {
 				font-size: $font-size-h6;
 				line-height: 18px;
-				color: $primaryColor2Light5;
+				color: $color-primary2-light5;
 			}
 		}
 	}

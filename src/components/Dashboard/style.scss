@@ -21,7 +21,7 @@
 		padding: 0.875em 1.25em;
 		margin-right: 1.25em;
 		background: $color-white;
-		box-shadow: 0px 0px 5px $primaryColor2Light2;
+		box-shadow: 0px 0px 5px $color-primary2-light2;
 		border-radius: 6px;
 		.progress-card-title {
 			@include flex;
@@ -103,7 +103,7 @@
 				color: $color-text-info;
 			}
 			&.progress-started {
-				color: $primaryColor1;
+				color: $color-primary1;
 				@include flex;
 				align-items: center;
 				svg {
@@ -117,7 +117,7 @@
 			font-family: $FontFamilyLatoBold;
 		}
 		.MuiTypography-h5 {
-			color: $primaryColor2;
+			color: $color-primary2;
 			font-size: 12px;
 			line-height: 14px;
 			font-family: $FontFamilyLatoMedium;
@@ -180,7 +180,7 @@
 		height: 100%;
 		background: $color-white;
 		@include border-radius(5px);
-		box-shadow: 0px 0px 5px $primaryColor2Light2;
+		box-shadow: 0px 0px 5px $color-primary2-light2;
 		cursor: pointer;
 		&:last-child {
 			margin-right: 0;
@@ -203,7 +203,7 @@
 			}
 		}
 		&.active {
-			box-shadow: 0px 10px 15px $primaryColor2Light4;
+			box-shadow: 0px 10px 15px $color-primary2-light4;
 		}
 	}
 	&.team-progress-cards {

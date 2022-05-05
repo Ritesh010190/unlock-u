@@ -40,7 +40,7 @@
 				border: none;
 			}
 			&.active {
-				color: $primaryColor2Light5;
+				color: $color-primary2-light5;
 			}
 		}
 	}
@@ -110,7 +110,7 @@
 			height: 10px;
 		}
 		+ .MuiSwitch-track {
-			background: $primaryColor1;
+			background: $color-primary1;
 		}
 		&.Mui-checked {
 			+ .MuiSwitch-track {
@@ -159,7 +159,7 @@
 			display: block;
 		}
 		.MuiTypography-body2 {
-			color: $primaryColor2Light5;
+			color: $color-primary2-light5;
 			position: absolute;
 			left: 0;
 			bottom: 1.125em;
@@ -187,7 +187,7 @@
 				}
 				.MuiSlider-track {
 					height: 6px;
-					background: $primaryColor1;
+					background: $color-primary1;
 					@include border-radius(6px);
 				}
 				.MuiSlider-markLabel {
@@ -195,7 +195,7 @@
 					bottom: 85%;
 					font-size: $font-size-h6;
 					font-weight: 300;
-					color: $primaryColor2Light5;
+					color: $color-primary2-light5;
 				}
 			}
 			.MuiSlider-thumb {
@@ -223,7 +223,7 @@
 			position: static;
 			font-size: 14px;
 			transform: unset;
-			color: $primaryColor2;
+			color: $color-primary2;
 			padding-bottom: 0.5em;
 		}
 		.MuiFormControl-root {
@@ -287,12 +287,12 @@
 		text-align: center;
 		.MuiTypography-h4 {
 			font-size: 1.5em;
-			color: $primaryColor2Light5;
+			color: $color-primary2-light5;
 		}
 		.MuiButton-root {
 			font-size: 100%;
 			padding: 0;
-			color: $primaryColor1;
+			color: $color-primary1;
 			text-decoration: underline;
 			&:hover {
 				background: transparent;
@@ -314,5 +314,5 @@
 }
 
 .MuiRating-iconEmpty {
-	color: $primaryColor2 !important;
+	color: $color-primary2 !important;
 }

@@ -20,7 +20,7 @@ body {
 					font-size: $font-size-base;
 					a {
 						padding: 0.85em 1em 0.85em 2em;
-						color: $primaryColor2;
+						color: $color-primary2;
 						width: $fullWidth;
 						@include flex;
 						align-items: center;
@@ -83,7 +83,7 @@ body {
 					font-size: $font-size-base;
 					a {
 						padding: 0.85em 1em 0.85em 2em;
-						color: $primaryColor2;
+						color: $color-primary2;
 						width: $fullWidth;
 						@include flex;
 						align-items: center;
@@ -258,17 +258,17 @@ body {
 					min-width: 100px;
 					min-height: 63px;
 					text-transform: inherit;
-					color: $primaryColor2;
+					color: $color-primary2;
 					opacity: 1;
 					font-size: 1em;
 					margin-left: 1.75em;
 					&.Mui-selected {
-						color: $primaryColor1;
+						color: $color-primary1;
 					}
 				}
 				.MuiTabs-indicator {
 					height: 3px;
-					background-color: $primaryColor1;
+					background-color: $color-primary1;
 				}
 			}
 			.MuiBox-root {
@@ -308,7 +308,7 @@ body {
 						}
 						.notification-delete {
 							position: absolute;
-							background: $primaryColor1;
+							background: $color-primary1;
 							right: -3.25em;
 							top: 0;
 							@include flex;
@@ -320,7 +320,7 @@ body {
 						}
 						&.unread-message {
 							.MuiTypography-body1 {
-								color: $primaryColor1;
+								color: $color-primary1;
 							}
 						}
 						&.load-more-link {
@@ -332,7 +332,7 @@ body {
 								align-items: center;
 								.MuiTypography-body1 {
 									cursor: pointer;
-									color: $primaryColor1;
+									color: $color-primary1;
 									&:hover {
 										text-decoration: underline;
 									}
@@ -345,7 +345,7 @@ body {
 		}
 	}
 	.MuiBackdrop-root {
-		background: $primaryColor2Light5;
+		background: $color-primary2-light5;
 	}
 	#menu-list-grow {
 		@include custom-scrollbar;
@@ -393,7 +393,7 @@ body {
 						&:hover {
 							background: none;
 							.MuiTypography-body1 {
-								color: $primaryColor1;
+								color: $color-primary1;
 							}
 						}
 					}
@@ -403,7 +403,7 @@ body {
 				border-bottom: 1px solid rgba(215, 215, 215, 0.5);
 				&.Mui-expanded {
 					min-height: 48px;
-					background: $secondaryColor2;
+					background: $color-secondary2;
 				}
 				.MuiExpansionPanelSummary-content {
 					&.Mui-expanded {
@@ -456,7 +456,7 @@ body {
 					width: $fullWidth;
 					padding: 0.5em 0.75em;
 					@include flex;
-					color: $primaryColor2;
+					color: $color-primary2;
 					svg {
 						margin-right: 0.5em;
 					}

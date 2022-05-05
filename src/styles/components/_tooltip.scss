@@ -2,7 +2,7 @@
 body {
 	.MuiTooltip-popper {
 		.MuiTooltip-tooltip {
-			background: $primaryColor2;
+			background: $color-primary2;
 			font-family: $FontFamilyLatoRegular;
 			@include tooltip-shadow;
 			color: $color-white;
@@ -13,7 +13,7 @@ body {
 			max-width: 166px;
 		}
 		.MuiTooltip-arrow {
-			color: $primaryColor2;
+			color: $color-primary2;
 		}
 		&.MuiTooltip-popperArrow[x-placement*='top'] {
 			.MuiTooltip-arrow {

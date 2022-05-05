@@ -19,7 +19,7 @@
 		p {
 			font-size: $font-size-base;
 			line-height: $lineHeight2;
-			color: $primaryColor2;
+			color: $color-primary2;
 			font-family: $FontFamilyLatoRegular;
 		}
 	}
@@ -48,11 +48,11 @@
 			@include border-radius(10px);
 			padding: 0px 7px;
 			height: auto;
-			font-size: $subtitle2-font-size;
+			font-size: $font-size-subtitle2;
 			font-family: $FontFamilyLatoBold;
 			line-height: $font-size-base;
 			.MuiTypography-h4 {
-				font-size: $subtitle2-font-size;
+				font-size: $font-size-subtitle2;
 				font-family: $FontFamilyLatoBold;
 				line-height: $font-size-h4;
 				display: inline-block;
@@ -96,7 +96,7 @@
 	}
 	.user-role__menu {
 		padding: 0;
-		border: 1.4px solid $primaryColor1;
+		border: 1.4px solid $color-primary1;
 		margin-left: -15px;
 		.user-role__option {
 			&:first-child {

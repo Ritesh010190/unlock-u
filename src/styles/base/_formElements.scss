@@ -9,10 +9,10 @@ body {
 	}
 	.label-active {
 		.MuiFormLabel-root {
-			color: $primaryColor1;
+			color: $color-primary1;
 			svg {
 				path {
-					fill: $primaryColor1;
+					fill: $color-primary1;
 				}
 			}
 		}
@@ -24,11 +24,11 @@ body {
 		transform: unset;
 		font-size: $font-size-h5;
 		line-height: $lineHeight4;
-		color: $primaryColor2;
+		color: $color-primary2;
 		@include flex;
 		@include align-items(center);
 		&.Mui-focused {
-			color: $primaryColor2;
+			color: $color-primary2;
 		}
 		&.Mui-error {
 			color: $color-text-info;
@@ -48,14 +48,14 @@ body {
 		padding: 14px 0;
 		font-family: $FontFamilyLatoRegular !important;
 		font-size: $font-size-base;
-		color: $primaryColor2;
+		color: $color-primary2;
 		line-height: $lineHeight2;
 		height: auto;
 		@include border-radius(6px);
 		@include transition(0.25s);
 		&.Mui-focused {
-			border: 1.4px solid $primaryColor1;
-			@include box-shadow(0px 0px 5px $primaryColor1Light3);
+			border: 1.4px solid $color-primary1;
+			@include box-shadow(0px 0px 5px $color-primary1-light3);
 		}
 		&.Mui-error {
 			border: 1.4px solid $color-text-info;
@@ -87,7 +87,7 @@ body {
 		padding: 0;
 		.MuiSwitch-track {
 			opacity: 1;
-			background: $primaryColor2;
+			background: $color-primary2;
 		}
 		.MuiSwitch-switchBase {
 			padding: 2px;
@@ -117,7 +117,7 @@ body {
 		background: $color-bg-info;
 		border: 1px solid $color-border-info;
 		@include border-radius(6px);
-		@include box-shadow(0px 10px 25px $primaryColor2Light2);
+		@include box-shadow(0px 10px 25px $color-primary2-light2);
 		font-size: $font-size-h6;
 		@include flex;
 		&:before {
@@ -229,7 +229,7 @@ body {
 	.MuiCheckbox-root {
 		svg {
 			path {
-				fill: $primaryColor1;
+				fill: $color-primary1;
 			}
 		}
 		&.MuiCheckbox-indeterminate,
@@ -246,7 +246,7 @@ body {
 .drawer-form-fields {
 	.drawer-form-fields-group {
 		padding-top: 1.875em;
-		border-top: 1.4px solid $primaryColor2Light3;
+		border-top: 1.4px solid $color-primary2-light3;
 		.field-head {
 			padding: 0 3.75em 1.875em;
 		}
@@ -279,7 +279,7 @@ body {
 					width: 14px;
 					height: 14px;
 					path {
-						fill: $primaryColor1;
+						fill: $color-primary1;
 					}
 				}
 			}
@@ -323,7 +323,7 @@ body {
 				height: 0.75em;
 				margin-right: 0.325em;
 				path {
-					fill: $primaryColor1;
+					fill: $color-primary1;
 				}
 			}
 		}
@@ -400,14 +400,14 @@ body {
 				padding: 0.875em 1.25em;
 				font-size: $font-size-base;
 				line-height: $lineHeight2;
-				color: $primaryColor2;
+				color: $color-primary2;
 				border-bottom: 1.4px solid $color-hover;
 				&:last-child {
 					border-bottom: 0px;
 				}
 
 				&.MuiAutocomplete-option[aria-selected='true'] {
-					background: $secondaryColor2 !important;
+					background: $color-secondary2 !important;
 				}
 
 				&.MuiAutocomplete-option[data-focus='true'] {
@@ -432,8 +432,8 @@ body {
 			border: 1.4px solid $color-input-fieldLight1;
 		}
 		&.dropdown-default__control--is-focused {
-			border: 1.4px solid $primaryColor1;
-			box-shadow: 0px 0px 5px $primaryColor1Light3;
+			border: 1.4px solid $color-primary1;
+			box-shadow: 0px 0px 5px $color-primary1-light3;
 		}
 		&.dropdown-default__control--menu-is-open {
 			z-index: 9;
@@ -445,7 +445,7 @@ body {
 			}
 		}
 		.dropdown-default__placeholder {
-			color: $primaryColor2Light5;
+			color: $color-primary2-light5;
 			font-weight: normal;
 		}
 		.dropdown-default__indicators {
@@ -473,16 +473,16 @@ body {
 			}
 		}
 		.MuiTypography-body2 {
-			color: $secondaryColor1;
+			color: $color-secondary1;
 			font-family: $FontFamilyLatoBold;
 			white-space: normal;
 		}
 	}
 
 	.dropdown-default__menu {
-		@include box-shadow(0px 0px 5px $primaryColor1Light3);
+		@include box-shadow(0px 0px 5px $color-primary1-light3);
 		@include border-radius(6px);
-		border: 1.4px solid $primaryColor1;
+		border: 1.4px solid $color-primary1;
 		border-top: 0px;
 		background: $color-white;
 		width: 356px;
@@ -510,7 +510,7 @@ body {
 					border-bottom: 0px;
 				}
 				.MuiTypography-body2 {
-					color: $secondaryColor1;
+					color: $color-secondary1;
 					font-family: $FontFamilyLatoBold;
 					white-space: normal;
 				}
@@ -518,13 +518,13 @@ body {
 					background: $color-hover !important;
 				}
 				&.dropdown-default__option--is-selected {
-					background: $secondaryColor2 !important;
-					color: $primaryColor1;
+					background: $color-secondary2 !important;
+					color: $color-primary1;
 					&:hover {
-						background: $secondaryColor2 !important;
+						background: $color-secondary2 !important;
 					}
 					.MuiTypography-h4 {
-						color: $primaryColor1;
+						color: $color-primary1;
 					}
 				}
 				&.dropdown-default__option--is-focused {
@@ -573,7 +573,7 @@ body {
 }
 .datepicker-popover {
 	border-radius: 6px !important;
-	box-shadow: 0px 0px 30px $primaryColor2Light2 !important;
+	box-shadow: 0px 0px 30px $color-primary2-light2 !important;
 	width: 356px !important;
 	max-height: 268px !important;
 	//margin-left: 5px;
@@ -595,16 +595,16 @@ body {
 		}
 	}
 	.MuiTypography-subtitle1 {
-		color: $primaryColor2 !important;
+		color: $color-primary2 !important;
 		font-weight: normal !important;
 		margin: 0px !important;
 	}
 	.MuiPickersMonth-monthSelected {
-		color: $primaryColor2 !important;
+		color: $color-primary2 !important;
 		background: $color-text-selection !important;
 	}
 	.MuiPickersYear-yearSelected {
-		color: $primaryColor2 !important;
+		color: $color-primary2 !important;
 		background: $color-text-selection !important;
 	}
 	.MuiPickersMonthSelection-container {
@@ -625,13 +625,13 @@ body {
 #gracePeriod-label {
 	svg {
 		path {
-			stroke: $primaryColor2;
+			stroke: $color-primary2;
 		}
 	}
 }
 .days-short-text {
 	font-size: $font-size-h6;
-	color: $primaryColor2Light5;
+	color: $color-primary2-light5;
 	font-family: $FontFamilyLatoRegular;
 	line-height: 12px;
 	display: inline-block;

@@ -2,7 +2,7 @@
 .drawer-upload-image-panel {
 	.image-edit-area {
 		height: 480px;
-		background: $primaryColor2;
+		background: $color-primary2;
 		.upload-action {
 			@include flex;
 			justify-content: space-between;
@@ -36,7 +36,7 @@
 			}
 		}
 		.MuiSlider-root {
-			color: $primaryColor1;
+			color: $color-primary1;
 			.MuiSlider-rail {
 				background-color: $color-bg-slider;
 			}

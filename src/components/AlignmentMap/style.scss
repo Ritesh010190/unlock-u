@@ -17,7 +17,7 @@
 		margin-top: 0px;
 		border: 1px solid $color-border-tile;
 		&:hover {
-			@include box-shadow(0px 10px 30px $primaryColor2Light3);
+			@include box-shadow(0px 10px 30px $color-primary2-light3);
 		}
 	}
 
@@ -35,7 +35,7 @@
 			[id*='topDistNode_'] {
 				tspan {
 					font-family: $FontFamilyLatoMedium !important;
-					fill: $primaryColor2Light6 !important;
+					fill: $color-primary2-light6 !important;
 				}
 			}
 			#okrlabel_Parent_OKRs_groupElement {
@@ -156,7 +156,7 @@
 						border: 10px solid transparent;
 						top: 0.66em;
 						border-right-width: 0;
-						border-left-color: $primaryColor2;
+						border-left-color: $color-primary2;
 						@include transform(translate(-1.1em, -50%));
 						right: 53%;
 					}
@@ -167,7 +167,7 @@
 						display: inline-block;
 						padding: 0.833em;
 						@include border-radius(3px);
-						background: $primaryColor2;
+						background: $color-primary2;
 						color: $color-white;
 						font-size: $font-size-h6;
 						white-space: nowrap;
@@ -240,7 +240,7 @@
 					}
 					&[aria-label='Map'] {
 						&.active {
-							box-shadow: 0px 10px 30px $primaryColor2Light3 !important;
+							box-shadow: 0px 10px 30px $color-primary2-light3 !important;
 							background: $color-hover;
 						}
 						.e-tbar-btn-text {
@@ -404,7 +404,7 @@
 					svg {
 						rect,
 						path {
-							stroke: $primaryColor1;
+							stroke: $color-primary1;
 						}
 					}
 				}
@@ -429,7 +429,7 @@
 				width: 2.25em;
 				background: $color-white;
 				@include border-radius(6px);
-				@include box-shadow(0px 0px 10px $primaryColor1Light1);
+				@include box-shadow(0px 0px 10px $color-primary1-light1);
 				z-index: 1;
 				@include transition(0.25s ease-out);
 			}
@@ -471,7 +471,7 @@
 		@include btn;
 		background-color: $color-white;
 		border: 1px solid $color-input-fieldLight1 !important;
-		color: $primaryColor2;
+		color: $color-primary2;
 		border-radius: 3em;
 		font-family: $FontFamilyLatoRegular;
 		@include transition-default;
@@ -482,12 +482,12 @@
 			background: $color-white;
 
 			&.active {
-				background: $primaryColor1;
+				background: $color-primary1;
 			}
 		}
 
 		&.active {
-			background-color: $primaryColor1;
+			background-color: $color-primary1;
 			color: $color-white;
 		}
 
@@ -545,15 +545,15 @@
 	max-width: 31.25em;
 	border: 1px solid $color-border-tile;
 	@include border-radius(0.375em);
-	@include box-shadow(0px 0px 5px $primaryColor2Light2);
+	@include box-shadow(0px 0px 5px $color-primary2-light2);
 	background-color: $color-white;
 	padding: 0.625em;
 	position: relative;
 	@include border-radius(0.375em);
-	@include box-shadow(0px 0px 5px $primaryColor2Light2);
+	@include box-shadow(0px 0px 5px $color-primary2-light2);
 	border: 1px solid $color-border-tile;
 	&:hover {
-		@include box-shadow(0px 10px 30px $primaryColor2Light3);
+		@include box-shadow(0px 10px 30px $color-primary2-light3);
 		.card-toggle {
 			.okr-field-actions {
 				opacity: 1;
@@ -572,7 +572,7 @@
 	}
 	.btn-gray-chip {
 		box-shadow: none !important;
-		//background: $primaryColor2Light2 !important;
+		//background: $color-primary2-light2 !important;
 		cursor: text;
 		margin-right: 0.5em;
 	}
@@ -644,7 +644,7 @@
 					width: 1em;
 					height: 1em;
 					path {
-						fill: $primaryColor1;
+						fill: $color-primary1;
 					}
 				}
 				.MuiTouchRipple-root {
@@ -783,16 +783,16 @@
 							&.MuiAvatar-colorDefault:nth-child(2) {
 								width: 20px;
 								height: 20px;
-								background-color: $primaryColor1;
+								background-color: $color-primary1;
 								color: $color-white;
 								z-index: 2 !important;
-								font-size: $subtitle2-font-size;
+								font-size: $font-size-subtitle2;
 								line-height: 19px;
 							}
 							&.MuiAvatar-colorDefault.removeBlue:nth-child(2) {
 								background: $color-bg-info;
 								color: $color-tags;
-								font-size: $subtitle2-font-size;
+								font-size: $font-size-subtitle2;
 								width: 22px;
 								height: 22px;
 							}
@@ -810,7 +810,7 @@
 	width: 24px;
 	height: 24px;
 	border-radius: 100%;
-	border: 1.4px solid $primaryColor1;
+	border: 1.4px solid $color-primary1;
 	background: $color-white !important;
 	display: flex;
 	align-items: center;
@@ -821,7 +821,7 @@
 	}
 	svg {
 		path {
-			fill: $primaryColor1;
+			fill: $color-primary1;
 			//stroke:#39A3FA;
 		}
 	}
@@ -829,7 +829,7 @@
 		border: 0px;
 		svg {
 			path {
-				fill: $primaryColor2;
+				fill: $color-primary2;
 			}
 		}
 	}
@@ -841,7 +841,7 @@
 			@include transform(rotate(180deg));
 			margin-left: -2px;
 			path {
-				stroke: $primaryColor1;
+				stroke: $color-primary1;
 			}
 		}
 		&.right-arrow {
@@ -861,7 +861,7 @@
 			@include transform(rotate(180deg));
 			margin-left: -2px;
 			path {
-				stroke: $primaryColor1;
+				stroke: $color-primary1;
 			}
 		}
 	}
@@ -920,7 +920,7 @@
 			cursor: pointer;
 			//margin-top: -5px;
 			path {
-				fill: $primaryColor1;
+				fill: $color-primary1;
 			}
 		}
 		.MuiTextField-root {
@@ -1154,12 +1154,12 @@
 	max-width: 31.25em;
 	border: 1px solid $color-border-tile;
 	@include border-radius(0.375em);
-	@include box-shadow(0px 0px 5px $primaryColor2Light2);
+	@include box-shadow(0px 0px 5px $color-primary2-light2);
 	background-color: $color-white;
 	position: relative;
 	min-width: 31.25em;
 	&:hover {
-		@include box-shadow(0px 10px 30px $primaryColor2Light3);
+		@include box-shadow(0px 10px 30px $color-primary2-light3);
 	}
 	.MuiIconButton-root.connect-icon {
 		top: 76px;
@@ -1297,9 +1297,9 @@
 .people-root-node {
 	width: 7.5em;
 	height: 7.5em;
-	border: 2px solid $primaryColor1;
+	border: 2px solid $color-primary1;
 	@include border-radius(0.375em);
-	@include box-shadow(0px 10px 30px $primaryColor2Light3);
+	@include box-shadow(0px 10px 30px $color-primary2-light3);
 	background-color: $color-white;
 	position: relative;
 	border-radius: 100%;
@@ -1352,7 +1352,7 @@
 .alignment-popper-menu {
 	margin-right: 0px !important;
 	.MuiPaper-elevation1 {
-		//@include box-shadow(0px 0px 30px $primaryColor2Light2);
+		//@include box-shadow(0px 0px 30px $color-primary2-light2);
 		transform-origin: top right;
 	}
 	&[x-placement='top-end'] {
@@ -1414,7 +1414,7 @@
 		z-index: 9990;
 		padding: 0.625em 0.625em 1.25em;
 		border-radius: 0.375em;
-		box-shadow: 0px 0.625em 1.875em $primaryColor2Light3;
+		box-shadow: 0px 0.625em 1.875em $color-primary2-light3;
 		background-color: $color-white;
 		min-width: 270px;
 		max-width: 270px;
@@ -1448,8 +1448,8 @@
 	svg {
 		width: 0.625em;
 		path {
-			fill: $primaryColor1;
-			stroke: $primaryColor1;
+			fill: $color-primary1;
+			stroke: $color-primary1;
 		}
 	}
 }
@@ -1502,7 +1502,7 @@
 	border: 1px solid $color-input-fieldLight1;
 	border-radius: 50px;
 	font-size: $font-size-h5;
-	color: $primaryColor2;
+	color: $color-primary2;
 	padding: 0.64em 0.64em 0.64em 1.21em;
 	line-height: 18px;
 	min-width: 6.42em;
@@ -1542,7 +1542,7 @@
 	min-width: 30em;
 	cursor: pointer;
 	&:hover {
-		@include box-shadow(0px 10px 30px $primaryColor2Light3);
+		@include box-shadow(0px 10px 30px $color-primary2-light3);
 		.card-toggle {
 			.okr-field-actions {
 				opacity: 1;
@@ -1581,7 +1581,7 @@
 			font-size: $font-size-h6;
 			font-family: $FontFamilyLatoRegular;
 			text-align: center;
-			color: $primaryColor1;
+			color: $color-primary1;
 			top: 0px;
 			left: 0px;
 			line-height: 20px;
@@ -1637,20 +1637,20 @@
 	&.diagram-control-pane .e-diagram {
 		[id*='_diagramLayer_svg'] {
 			g > g > g[id*='_content_groupElement'] {
-				-webkit-filter: drop-shadow(0px 0px 5px $primaryColor2Light2);
-				filter: drop-shadow(0px 0px 5px $primaryColor2Light2);
+				-webkit-filter: drop-shadow(0px 0px 5px $color-primary2-light2);
+				filter: drop-shadow(0px 0px 5px $color-primary2-light2);
 			}
 		}
 		.svg-hover-shadow {
-			-webkit-filter: drop-shadow(0px 9px 30px $primaryColor2Light3);
-			filter: drop-shadow(0px 9px 30px $primaryColor2Light3);
+			-webkit-filter: drop-shadow(0px 9px 30px $color-primary2-light3);
+			filter: drop-shadow(0px 9px 30px $color-primary2-light3);
 		}
 	}
 	[id*='okrlabel_'],
 	[id*='topDistNode_'] {
 		tspan {
 			font-family: $FontFamilyLatoMedium !important;
-			fill: $primaryColor2Light6 !important;
+			fill: $color-primary2-light6 !important;
 		}
 	}
 	#okrlabel_Parent_OKRs_groupElement,
@@ -1729,7 +1729,7 @@
 		overflow: initial;
 		.contributor-details-inner {
 			background: $color-white;
-			box-shadow: 0px 0px 30px $primaryColor2Light2;
+			box-shadow: 0px 0px 30px $color-primary2-light2;
 			border-radius: 0.375em;
 			min-width: 300px !important;
 			max-width: 300px !important;
@@ -1780,7 +1780,7 @@
 		overflow: initial;
 		.contributor-details-inner {
 			background: $color-white;
-			box-shadow: 0px 0px 30px $primaryColor2Light2;
+			box-shadow: 0px 0px 30px $color-primary2-light2;
 			border-radius: 0.375em;
 			min-width: 440px !important;
 			max-width: 440px !important;
@@ -1812,14 +1812,14 @@
 	background: #e8f5ff;
 	border: 1px solid $color-border-tile;
 	@include border-radius(6px);
-	box-shadow: 0px 10px 30px $primaryColor2Light2;
+	box-shadow: 0px 10px 30px $color-primary2-light2;
 	overflow: hidden;
 }
 
 .overview-dragger {
 	width: 5.25em;
 	height: 2.9375em;
-	border: 1px solid $primaryColor2;
+	border: 1px solid $color-primary2;
 	cursor: move;
 	@include border-radius(3px);
 	background: rgba(255, 255, 255, 0.6);

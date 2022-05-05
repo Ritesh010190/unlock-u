@@ -9,7 +9,7 @@
 		font-family: $FontFamilyLatoRegular;
 		font-size: $font-size-h5;
 		line-height: $lineHeight4;
-		color: $primaryColor2;
+		color: $color-primary2;
 		width: 100%;
 		border: none;
 		background-color: transparent;
@@ -74,7 +74,7 @@
 
 		&.rbt-menu-pagination-option {
 			padding-top: 1em;
-			color: $primaryColor1;
+			color: $color-primary1;
 			padding-bottom: 1em;
 		}
 	}

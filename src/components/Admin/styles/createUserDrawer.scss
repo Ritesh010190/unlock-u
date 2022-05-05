@@ -13,8 +13,8 @@
 			border: 1.4px solid $color-input-fieldLight1;
 		}
 		&.user-role__control--is-focused {
-			border: 1.4px solid $primaryColor1;
-			@include box-shadow(0px 0px 5px $primaryColor1Light3);
+			border: 1.4px solid $color-primary1;
+			@include box-shadow(0px 0px 5px $color-primary1-light3);
 		}
 		&.user-role__control--menu-is-open {
 			z-index: 9;
@@ -26,7 +26,7 @@
 			}
 		}
 		.user-role__placeholder {
-			color: $primaryColor2Light5;
+			color: $color-primary2-light5;
 			font-family: $FontFamilyLatoRegular;
 		}
 		.user-role__indicators {
@@ -54,17 +54,17 @@
 			}
 		}
 		.MuiTypography-body2 {
-			color: $secondaryColor1;
+			color: $color-secondary1;
 			font-family: $FontFamilyLatoBold;
 			white-space: normal;
 		}
 	}
 
 	.user-role__menu {
-		@include box-shadow(0px 0px 5px $primaryColor1Light3);
+		@include box-shadow(0px 0px 5px $color-primary1-light3);
 
 		@include border-radius(6px);
-		border: 1.4px solid $primaryColor1;
+		border: 1.4px solid $color-primary1;
 		border-top: 0px;
 		background: $color-white;
 		width: 419px;
@@ -92,7 +92,7 @@
 					border-bottom: 0px;
 				}
 				.MuiTypography-body2 {
-					color: $secondaryColor1;
+					color: $color-secondary1;
 					font-family: $FontFamilyLatoBold;
 					white-space: normal;
 				}
@@ -100,13 +100,13 @@
 					background: $color-hover !important;
 				}
 				&.user-role__option--is-selected {
-					background: $secondaryColor2 !important;
-					color: $primaryColor1;
+					background: $color-secondary2 !important;
+					color: $color-primary1;
 					&:hover {
-						background: $secondaryColor2 !important;
+						background: $color-secondary2 !important;
 					}
 					.MuiTypography-h4 {
-						color: $primaryColor1;
+						color: $color-primary1;
 					}
 				}
 				&.user-role__option--is-focused {
@@ -131,7 +131,7 @@
 			margin-right: 4px;
 			height: 14px;
 			path {
-				fill: $primaryColor1;
+				fill: $color-primary1;
 			}
 		}
 	}
@@ -155,8 +155,8 @@
 			border: 1.4px solid $color-input-fieldLight1;
 		}
 		&.react-select__control--is-focused {
-			border: 1.4px solid $primaryColor1;
-			@include box-shadow(0px 0px 5px $primaryColor1Light3);
+			border: 1.4px solid $color-primary1;
+			@include box-shadow(0px 0px 5px $color-primary1-light3);
 		}
 		&.react-select__control--menu-is-open {
 			z-index: 9;
@@ -224,7 +224,7 @@
 			}
 		}
 		.react-select__placeholder {
-			color: $primaryColor2Light5;
+			color: $color-primary2-light5;
 			font-family: $FontFamilyLatoRegular;
 			margin: 0px;
 		}
@@ -247,7 +247,7 @@
 				svg {
 					width: 15px;
 					height: 15px;
-					color: $primaryColor2;
+					color: $color-primary2;
 				}
 			}
 		}
@@ -317,11 +317,11 @@
 		}
 	}
 	.react-select__menu {
-		-moz-box-shadow: -2px 3px 5px -2px $primaryColor1Light3, 2px 3px 5px -2px $primaryColor1Light3;
-		-webkit-box-shadow: -2px 3px 5px -2px $primaryColor1Light3, 2px 3px 5px -2px $primaryColor1Light3;
-		box-shadow: -2px 3px 5px -2px $primaryColor1Light3, 2px 3px 5px -2px $primaryColor1Light3;
+		-moz-box-shadow: -2px 3px 5px -2px $color-primary1-light3, 2px 3px 5px -2px $color-primary1-light3;
+		-webkit-box-shadow: -2px 3px 5px -2px $color-primary1-light3, 2px 3px 5px -2px $color-primary1-light3;
+		box-shadow: -2px 3px 5px -2px $color-primary1-light3, 2px 3px 5px -2px $color-primary1-light3;
 		@include border-radius(0 0 6px 6px);
-		border: 1.4px solid $primaryColor1;
+		border: 1.4px solid $color-primary1;
 		border-top: 0px;
 		margin: -0.3125em 0 0 0;
 		padding-top: 0.3125em;
@@ -365,7 +365,7 @@
 										height: 14px;
 										margin-right: 5px;
 										path {
-											fill: $secondaryColor1;
+											fill: $color-secondary1;
 										}
 									}
 								}

@@ -67,7 +67,7 @@ $csspieheight: 50px;
 					left: 50%;
 					top: 50%;
 					transform: translate(-50%, -50%);
-					background: $secondaryColor2;
+					background: $color-secondary2;
 					border: 2px solid $color-input-field;
 					content: '';
 					border-radius: 100%;
@@ -87,7 +87,7 @@ $csspieheight: 50px;
 			// 	@include flex;
 
 			// 	h4 {
-			// 		color: $primaryColor2;
+			// 		color: $color-primary2;
 			// 	}
 
 			// 	p {
@@ -240,7 +240,7 @@ $csspieheight: 50px;
 			@include flex;
 			align-items: center;
 			&:hover {
-				background: $secondaryColor2;
+				background: $color-secondary2;
 			}
 		}
 	}

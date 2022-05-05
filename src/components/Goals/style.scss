@@ -39,7 +39,7 @@
 			path,
 			circle,
 			rect {
-				fill: $primaryColor1;
+				fill: $color-primary1;
 			}
 		}
 		.MuiTouchRipple-root {
@@ -51,7 +51,7 @@
 		&.edit-active {
 			svg {
 				path {
-					fill: $primaryColor2Light5;
+					fill: $color-primary2-light5;
 				}
 			}
 		}
@@ -71,7 +71,7 @@
 		@include transition-default;
 		border: 1px solid $color-input-fieldLight1;
 		font-size: $font-size-h6 !important;
-		color: $primaryColor2 !important;
+		color: $color-primary2 !important;
 		font-family: $FontFamilyLatoMedium !important;
 		&:hover {
 			background-color: $color-white;
@@ -139,21 +139,21 @@
 		margin: 0 2em;
 		align-items: flex-end;
 		padding-bottom: 0px !important;
-		color: $primaryColor2;
+		color: $color-primary2;
 	}
 	.MuiTextField-root {
 		@include transition-default;
 		&:hover {
 			label {
-				color: $primaryColor1 !important;
+				color: $color-primary1 !important;
 			}
 			svg {
 				path {
-					fill: $primaryColor1;
+					fill: $color-primary1;
 				}
 			}
 			input {
-				border-color: $primaryColor1 !important ;
+				border-color: $color-primary1 !important ;
 			}
 		}
 		&.current-value,
@@ -184,19 +184,19 @@
 			text-decoration: none !important;
 			padding: 0;
 			font-size: $font-size-h6;
-			color: $primaryColor1;
+			color: $color-primary1;
 			svg {
 				max-height: 10px;
 				path {
-					fill: $primaryColor1;
+					fill: $color-primary1;
 				}
 			}
 			&.disabled {
 				pointer-events: none;
-				color: $primaryColor2Light4;
+				color: $color-primary2-light4;
 				svg {
 					path {
-						fill: $primaryColor2Light4;
+						fill: $color-primary2-light4;
 					}
 				}
 			}
@@ -224,7 +224,7 @@
 					&:nth-child(10) {
 						width: 24px;
 						height: 24px;
-						background-color: $primaryColor1;
+						background-color: $color-primary1;
 						color: $color-white;
 						z-index: 11 !important;
 						font-size: 0.75em;
@@ -243,7 +243,7 @@
 		.MuiTypography-body1 {
 			font-size: $font-size-h5;
 			line-height: $lineHeight4;
-			color: $primaryColor2Light6;
+			color: $color-primary2-light6;
 			font-style: italic;
 			font-family: $FontFamilyLatoMedium;
 		}
@@ -251,7 +251,7 @@
 }
 .kr-assign-contributor-attr {
 	background: $color-hover;
-	// box-shadow: 0px 10px 30px $primaryColor2Light3;
+	// box-shadow: 0px 10px 30px $color-primary2-light3;
 	// margin-top: 1.25em;
 	@include border-radius(0.5em);
 	@include animation(fade-in 1.1s);
@@ -268,7 +268,7 @@
 				border-bottom: 1.4px solid $color-input-fieldLight1;
 				padding: 0 0 0.75em;
 				font-family: $FontFamilyLatoMedium;
-				color: $primaryColor2;
+				color: $color-primary2;
 				font-size: 16px;
 			}
 		}
@@ -280,7 +280,7 @@
 			.MuiInput-input {
 				border-bottom: 1.4px solid $color-input-fieldLight1;
 				padding: 0 0 0.75em;
-				color: $primaryColor2;
+				color: $color-primary2;
 			}
 		}
 		&.date-settings {
@@ -302,7 +302,7 @@
 			@include btn;
 			background-color: transparent;
 			border: 1px solid $color-input-fieldLight1;
-			color: $primaryColor2;
+			color: $color-primary2;
 			border-radius: 3em;
 			font-family: $FontFamilyLatoRegular;
 			@include transition-default;
@@ -311,8 +311,8 @@
 				box-shadow: 6px 9px 26px rgba(57, 163, 250, 0.3);
 			}
 			&.active {
-				background-color: $secondaryColor2;
-				border-color: $primaryColor1;
+				background-color: $color-secondary2;
+				border-color: $color-primary1;
 			}
 			&:not(:last-child) {
 				border-top-right-radius: 0;
@@ -334,7 +334,7 @@
 		.MuiBox-root {
 			.measure-btn {
 				margin-right: 1.625em !important;
-				color: $primaryColor2 !important;
+				color: $color-primary2 !important;
 			}
 		}
 		.kr-metrics-fileds {
@@ -406,7 +406,7 @@
 			@include transition-default;
 			&:hover {
 				background: $color-hover;
-				box-shadow: 0px 10px 30px $primaryColor2Light3;
+				box-shadow: 0px 10px 30px $color-primary2-light3;
 				.MuiList-root {
 					border-bottom: 2px solid transparent;
 				}
@@ -450,7 +450,7 @@
 						max-width: 0.9em;
 						max-height: 1em;
 						path {
-							fill: $primaryColor2;
+							fill: $color-primary2;
 							stroke: $color-white;
 						}
 					}
@@ -477,7 +477,7 @@
 			}
 			&.expanded-contributor {
 				background: $color-white;
-				box-shadow: 0px 10px 30px $primaryColor2Light3;
+				box-shadow: 0px 10px 30px $color-primary2-light3;
 				@include border-radius(0 0 6px 6px);
 				overflow: hidden;
 				.MuiList-root {
@@ -503,16 +503,16 @@
 	font-family: $FontFamilyLatoBold !important;
 }
 .pending-text {
-	background: $primaryColor2Light2;
+	background: $color-primary2-light2;
 	padding: 0.125em 0.625em;
 	@include border-radius(3px);
-	color: $primaryColor2 !important;
+	color: $color-primary2 !important;
 	font-family: $FontFamilyLatoBold !important;
 }
 .self-text {
-	background: $primaryColor2Light2;
+	background: $color-primary2-light2;
 	padding: 0.125em 0.625em;
-	color: $primaryColor2 !important;
+	color: $color-primary2 !important;
 	@include border-radius(3px);
 	font-family: $FontFamilyLatoBold !important;
 }
@@ -524,7 +524,7 @@
 		max-width: 636px;
 	}
 	.MuiPaper-root {
-		box-shadow: 0px 10px 30px $primaryColor2Light3;
+		box-shadow: 0px 10px 30px $color-primary2-light3;
 	}
 }
 .kr-decline-section {
@@ -596,7 +596,7 @@
 			transform: unset;
 			font-size: 16px;
 			line-height: 22px;
-			color: $primaryColor2;
+			color: $color-primary2;
 			padding-bottom: 0.5em;
 		}
 		.MuiInput-root {
@@ -606,7 +606,7 @@
 			border-bottom: 0;
 		}
 		.MuiInput-input {
-			color: $primaryColor2;
+			color: $color-primary2;
 		}
 		.kr-metrics-fileds {
 			padding-bottom: 0px;
@@ -616,7 +616,7 @@
 			svg {
 				max-width: 0.9em;
 				path {
-					fill: $primaryColor2;
+					fill: $color-primary2;
 					stroke: $color-white;
 				}
 			}
@@ -685,7 +685,7 @@
 					padding: 0 1em;
 					a {
 						font-size: $font-size-h5;
-						color: $primaryColor1;
+						color: $color-primary1;
 						text-decoration: none;
 						font-family: $FontFamilyLatoMedium;
 					}
@@ -717,7 +717,7 @@
 				background: $color-hover;
 			}
 			.Mui-checked + .MuiFormControlLabel-label {
-				color: $primaryColor1;
+				color: $color-primary1;
 			}
 		}
 	}
@@ -750,7 +750,7 @@
 	.back-to-main {
 		padding-bottom: 0.625em;
 		a {
-			color: $primaryColor1;
+			color: $color-primary1;
 			font-style: normal;
 			margin-right: 0.625em;
 			svg {
@@ -761,7 +761,7 @@
 		}
 		p {
 			font-size: $font-size-h6;
-			color: $primaryColor2Light5;
+			color: $color-primary2-light5;
 			font-style: italic;
 			line-height: 12px;
 			font-family: $FontFamilyLatoMedium;
@@ -784,7 +784,7 @@
 				font-size: $font-size-h6;
 				font-family: $FontFamilyLatoMedium;
 				min-width: 83px;
-				color: $primaryColor2;
+				color: $color-primary2;
 			}
 		}
 		&.view-profile-progress {
@@ -808,13 +808,13 @@
 				p {
 					font-family: $FontFamilyLatoMedium;
 					font-size: $font-size-h6;
-					color: $primaryColor2;
+					color: $color-primary2;
 				}
 				&.notStarted {
 					span,
 					.MuiTypography-body2 {
 						background: $color-input-fieldLight3;
-						color: $primaryColor2;
+						color: $color-primary2;
 					}
 				}
 				&.atRisk {
@@ -859,12 +859,12 @@
 		ul {
 			padding-top: 0;
 			li {
-				font-size: $subtitle2-font-size;
+				font-size: $font-size-subtitle2;
 				font-family: $FontFamilyLatoBold;
-				color: $secondaryColor1;
+				color: $color-secondary1;
 				padding-right: 0.416em;
 				margin-right: 0.416em;
-				border-right: 1px solid $secondaryColor1;
+				border-right: 1px solid $color-secondary1;
 				line-height: 1;
 				&:last-child {
 					border: none;
@@ -943,7 +943,7 @@
 			left: 2.65em;
 			height: 100%;
 			width: 2px;
-			background: $primaryColor1;
+			background: $color-primary1;
 			border-radius: 0.25em;
 			z-index: 1;
 		}
@@ -957,7 +957,7 @@
 				width: 0.625em;
 				height: 0.625em;
 				border-radius: 1em;
-				background: $primaryColor1;
+				background: $color-primary1;
 			}
 			li {
 				&.import-okr-col1 {
@@ -1023,7 +1023,7 @@
 		align-items: flex-start;
 		.MuiDialog-paper {
 			margin-top: 6em;
-			box-shadow: 0px 10px 30px $primaryColor2Light3;
+			box-shadow: 0px 10px 30px $color-primary2-light3;
 			border-radius: 4em;
 			.MuiDialogContent-root,
 			.MuiDialogContent-root:first-child {
@@ -1039,7 +1039,7 @@
 						padding: 0;
 						height: 1.5em;
 						border-radius: 1.5em;
-						background: $primaryColor2Light5;
+						background: $color-primary2-light5;
 						margin-left: 0.5em;
 						svg {
 							width: 10px;
@@ -1133,7 +1133,7 @@
 			@include flex;
 			align-items: center;
 			justify-content: center;
-			font-size: $subtitle2-font-size;
+			font-size: $font-size-subtitle2;
 			line-height: $lineHeight2;
 			font-family: $FontFamilyLatoBold;
 		}
@@ -1265,14 +1265,14 @@
 		}
 	}
 	.reset {
-		color: $primaryColor1;
+		color: $color-primary1;
 		font-size: 14px;
 		line-height: 1;
 		cursor: pointer;
 	}
 	.assign-target-title {
 		padding-bottom: 1em;
-		color: $primaryColor1;
+		color: $color-primary1;
 		display: flex;
 		.assign-title {
 			display: flex;
@@ -1328,8 +1328,8 @@
 			}
 			.parent-label {
 				padding: 0 0.625em 0 0.625em;
-				color: $primaryColor2;
-				background: $primaryColor2Light2;
+				color: $color-primary2;
+				background: $color-primary2-light2;
 				font-size: 10px;
 				line-height: 16px;
 				font-family: $FontFamilyLatoMedium;
