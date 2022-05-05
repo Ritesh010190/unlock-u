@@ -210,7 +210,7 @@ export const getOkrProgressDetails = (props) => {
 	timeLeft = Math.sign(timeLeft) === -1 ? 0 : timeLeft;
 	const deviation = targetNotAchieved - timeLeft;
 
-	let color = '#bdbdbd';
+	let color = '#D5DAE1';
 	let okrProgress = 'notStarted';
 	if (getPercent > 0) {
 		if (deviation >= 20 && deviation <= 30) {

@@ -182,7 +182,7 @@
 				.MuiSlider-rail {
 					height: 6px;
 					opacity: 1;
-					background: $color-bg-slider;
+					background: $color-not-started;
 					@include border-radius(6px);
 				}
 				.MuiSlider-track {

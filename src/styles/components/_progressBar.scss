@@ -20,7 +20,7 @@
 			.MuiSlider-rail {
 				height: 15px;
 				opacity: 1;
-				background: $color-bg-slider;
+				background: $color-not-started;
 				@include border-radius(15px);
 			}
 			.MuiSlider-track {
@@ -58,7 +58,7 @@
 			.MuiSlider-rail {
 				height: 6px;
 				opacity: 1;
-				background: $color-bg-slider;
+				background: $color-not-started;
 				@include border-radius(15px);
 			}
 			.MuiSlider-track {
