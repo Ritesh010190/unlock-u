@@ -342,10 +342,6 @@ export default class UltraCompactViewOKRMap extends SampleBase {
 						formSubmit={this.props.formSubmit}
 						isGoalCreated={this.props.isGoalCreated}
 						diagramInstance={diagramInstance}
-						// showApiMsgs={showApiMsgs}
-						// isTabChanged={isTabChanged}
-						// setIsTabChanged={setIsTabChanged}
-						// addObjectiveCallback={addObjectiveCallback}
 					/>
 				);
 			}
@@ -377,10 +373,6 @@ export default class UltraCompactViewOKRMap extends SampleBase {
 						isGoalCreated={this.props.isGoalCreated}
 						isLocked={this.props.isLocked}
 						diagramInstance={diagramInstance}
-						// showApiMsgs={showApiMsgs}
-						// isTabChanged={isTabChanged}
-						// setIsTabChanged={setIsTabChanged}
-						// addObjectiveCallback={addObjectiveCallback}
 					/>
 				);
 			}

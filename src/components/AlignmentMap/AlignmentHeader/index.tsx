@@ -289,180 +289,12 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 		setObjectiveModalProps(defaultModalProps);
 	};
 
-	const handleAcceptDrawerClose = async (event: any, type: String, orphanKRData: any) => {
-		event.preventDefault();
-		event.stopPropagation();
-		if (type === 'requestOneOnOne') {
-			const { contributors } = openDrawer.kr;
-			let sourceData = [];
-			if (contributors) {
-				sourceData = contributors && contributors.length > 0 && contributors.find((item: any) => item.isSource);
-			} else {
-				const { contributors } = openDrawer.okr;
-				sourceData = contributors && contributors.length > 0 && contributors.find((item: any) => item.isSource);
-			}
-			setFeedback({
-				open: true,
-				reqType: 4,
-				okr: openDrawer.okr,
-				kr: openDrawer.kr,
-				goalType: props.KRType === 'WithParent' ? 'kr' : 'okr',
-				goalId: props.KRType === 'WithParent' ? openDrawer.okr.goalObjectiveId : openDrawer.kr.goalKeyId,
-				sourceContributor: sourceData,
-				declineMessage: '',
-			});
-		} else if (type === 'close') {
-			if (isAcceptKRFormUpdated) {
-				setModalProps({
-					open: true,
-					type: 'AcceptKR',
-					message: t('unSavedItemAlert'),
-					module: 'user',
-				});
-			} else {
-				setIsAcceptKRFormUpdated(false);
-				setOpenDrawer({ open: false });
-				setModalProps(defaultModalProps);
-			}
-		} else {
-			const apiRequest = {
-				goalKeyId: orphanKRData?.goalKeyId || 0,
-				goalObjectiveId: orphanKRData?.goalObjectiveId || 0,
-				keyDescription: orphanKRData?.keyDescription || '',
-				objectiveName: orphanKRData?.objectiveName || '',
-				score: orphanKRData?.score || 0,
-				startDate: orphanKRData?.startDate || new Date(),
-				dueDate: orphanKRData?.dueDate || new Date(),
-				krStatusId: Enums.KR_STATUS_ACCEPTED,
-				importedType: orphanKRData?.importedType || 0,
-				importedId: orphanKRData?.importedId || 0,
-				progress: orphanKRData?.progress || 0,
-				source: orphanKRData?.source || 0,
-				startValue: orphanKRData?.startValue || 0,
-				targetValue: orphanKRData?.targetValue || 0,
-				assignmentTypeId: orphanKRData?.assignmentTypeId || 0,
-				krAssignerMessage: orphanKRData?.krAssignerMessage || '',
-				krAssigneeMessage: orphanKRData?.krAssigneeMessage || '',
-				currencyId: orphanKRData?.currencyId || 0,
-				currencyCode: orphanKRData?.currencyCode || '',
-				goalStatusId: Enums.TWO,
-				TeamId: orphanKRData?.TeamId ? orphanKRData?.TeamId : 0,
-				IsSelf: true,
-				Contributors: orphanKRData?.Contributors ? orphanKRData?.Contributors : [],
-				GoalTypeId: orphanKRData?.GoalTypeId
-					? orphanKRData?.GoalTypeId
-					: orphanKRData.goalTypeId
-					? orphanKRData.goalTypeId
-					: 2,
-			};
-			if (orphanKRData?.GoalTypeId === 1) {
-				apiRequest.IsSelf = false;
-			}
-			apiRequest.GoalTypeId = orphanKRData.goalTypeId ? orphanKRData.goalTypeId : 2;
-			setLoader(true);
-			setIsAcceptKRFormUpdated(false);
-			const response = await acceptKr(apiRequest);
-			setLoader(false);
-			if (response && response.data.status === Enums.STATUS_SUCCESS) {
-				setOpenDrawer({ open: false });
-				setModalProps(defaultModalProps);
-				enqueueSnackbar(response?.data?.messageList?.Result, {
-					variant: 'success',
-					autoHideDuration: 5000,
-				});
-				getAlignmentData();
-				setReloadTeam(true);
-			} else if (response && response.data.status === Enums.STATUS_BAD_REQUEST) {
-				const errorMessages = Object.values(response?.data?.messageList);
-				if (errorMessages && errorMessages.length > 0) {
-					errorMessages.forEach((item: any) =>
-						enqueueSnackbar(item, {
-							variant: 'error',
-							autoHideDuration: 5000,
-						})
-					);
-				}
-			} else if (response && response.data.status === Enums.STATUS_SERVER_ERROR) {
-				enqueueSnackbar(t('goalAddedFail'), {
-					variant: 'error',
-					autoHideDuration: 5000,
-				});
-			}
-		}
-	};
-
 	const resetDecline = () => {
 		setFeedback({ type: 0, open: false });
 		setOpenDrawer({ open: false });
 		setModalProps(defaultModalProps);
 	};
-	/** handle drawer close */
-	const handleDeclineDrawerClose = async (
-		event: any,
-		type: String,
-		orphanKRData: any,
-		declineMessage: any,
-		okr: any,
-		kr: any,
-		goalId: any,
-		goalType: any,
-		sourceContributor: any
-	) => {
-		event.preventDefault();
-		event.stopPropagation();
-		if (type === 'requestOneOnOne') {
-			setFeedback({ open: true, reqType: 4, okr, kr, goalType, goalId, sourceContributor, declineMessage });
-		} else if (type === 'close') {
-			if (declineMessage) {
-				setModalProps({
-					open: true,
-					type: 'DeclineKR',
-					message: t('unSavedItemAlert'),
-					module: 'user',
-				});
-			} else {
-				setOpenDrawer({ open: false });
-				setModalProps(defaultModalProps);
-			}
-		} else {
-			const declineMessageValue = clone(declineMessage);
-			const apiRequest = {
-				goalKeyId: orphanKRData?.goalKeyId || 0,
-				goalObjectiveId: orphanKRData?.goalObjectiveId || 0,
-				keyDescription: orphanKRData?.keyDescription || '',
-				objectiveName: orphanKRData?.objectiveName || '',
-				score: orphanKRData?.score || 0,
-				startDate: orphanKRData?.startDate || new Date(),
-				dueDate: orphanKRData?.dueDate || new Date(),
-				krStatusId: Enums.KR_STATUS_DECLINED,
-				importedType: orphanKRData?.importedType || 0,
-				importedId: orphanKRData?.importedId || 0,
-				progress: orphanKRData?.progress || 0,
-				source: orphanKRData?.source || 0,
-				startValue: orphanKRData?.startValue || 0,
-				targetValue: orphanKRData?.targetValue || 0,
-				assignmentTypeId: orphanKRData?.assignmentTypeId || 0,
-				krAssignerMessage: orphanKRData?.krAssignerMessage || '',
-				krAssigneeMessage: declineMessageValue || '',
-				currencyId: orphanKRData?.currencyId || 0,
-				currencyCode: orphanKRData?.currencyCode || '',
-				goalStatusId: Enums.TWO,
-			};
-			setLoader(true);
-			const response = await acceptKr(apiRequest);
-			setLoader(false);
-			if (response && response.data.status === Enums.STATUS_SUCCESS) {
-				setOpenDrawer({ open: false });
-				setModalProps(defaultModalProps);
-				showApiMsgs(response?.data?.messageList?.Result, 'success');
-				getAlignmentData();
-			} else if (response && response.data.status === Enums.STATUS_BAD_REQUEST) {
-				showErrorMsgWithObject(response);
-			} else if (response && response.data.status === Enums.STATUS_SERVER_ERROR) {
-				showApiMsgs(t('goalAddedFail'), 'error');
-			}
-		}
-	};
+
 
 	// based on save action type calling api
 	const addObjectiveCallback = (type: any) => {
@@ -929,9 +761,13 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 					okr={openDrawer.okr}
 					KRType={openDrawer?.KRType || 'Standalone'}
 					kr={openDrawer?.kr || {}}
-					handleDrawerClose={handleAcceptDrawerClose}
 					isAcceptKRFormUpdated={isAcceptKRFormUpdated}
 					setIsAcceptKRFormUpdated={setIsAcceptKRFormUpdated}
+					setFeedback={setFeedback}
+					openDrawer={openDrawer}
+					setOpenDrawer={setOpenDrawer}
+					setLoader={setLoader}
+					fetchOkr={fetchOkr}
 				/>
 			)}
 			{openDrawer.open && openDrawer.type === 'decline' && (
@@ -943,8 +779,12 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 					okr={openDrawer.okr}
 					KRType={openDrawer?.KRType || 'Standalone'}
 					kr={openDrawer?.kr || {}}
-					handleDeclineDrawerClose={handleDeclineDrawerClose}
-				/>
+					setFeedback={setFeedback}
+					 setModalProps={setModalProps} 
+					 setOpenDrawer={setOpenDrawer} 
+					 setLoader={setLoader} 
+					 fetchOkr={fetchOkr}
+ 				/>
 			)}
 			{feedback.open && (
 				<Feedback

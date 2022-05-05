@@ -690,10 +690,6 @@ export const Goals: React.FC<any> = (props) => {
 		}
 	};
 
-	const handleAlignDrawerClose = () => {
-		props.updateStatus();
-	};
-
 	const showHideArchiveList = (show: number) => {
 		if (show === 0) {
 			// const updatedList = myGoalList.map((item: any) => {
