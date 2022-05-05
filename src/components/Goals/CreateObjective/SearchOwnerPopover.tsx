@@ -1,8 +1,8 @@
 import React, { useState, useEffect, Fragment } from 'react';
 import { InputBase, ClickAwayListener, Box, Typography, Avatar, Chip } from '@material-ui/core';
-import noRecordFound from '../../images/search-placeholder.svg';
-import { SearchIcon, LinkDeleteIcon, SearchBlueIcon } from '../../config/svg/CommonSvg';
-import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../config/utils';
+import noRecordFound from '../../../images/search-placeholder.svg';
+import { SearchIcon, LinkDeleteIcon, SearchBlueIcon } from '../../../config/svg/CommonSvg';
+import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../../config/utils';
 
 export const SearchOwnerPopover: React.FC<any> = (props) => {
 	const {

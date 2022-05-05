@@ -13,7 +13,7 @@ import { StandaloneKrList } from './StandaloneKrList';
 import { Enums } from '../../../config/enums';
 import { KrAcceptAttributes } from '../../OkrAction/KrAcceptAttributes';
 import { KrAddObjective } from './KrAddObjective';
-import { SearchUserPopover } from '../SearchUserPopover';
+import { SearchUserPopover } from '../../Common/SearchUserPopover';
 import { DollarIcon, EuroIcon, PoundIcon, RupeeIcon, YenIcon } from '../../../config/svg/MyGoalSvg';
 import AlertDialog from '../../Common/Dialog';
 import { KrDeclineAttributes } from '../../OkrAction/KrDeclineAttributes';
@@ -24,7 +24,7 @@ import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from
 import PersonalFeedbackMenu from '../../PersonalFeedback';
 import { CreateAlignOkr } from '../../OkrAction/CreateAlignOkr';
 import './style.scss';
-import { CommonMessages } from '../CommonMessages';
+import { CommonMessages } from '../../Common/CommonMessages';
 import Feedback from '../../Feedback';
 import { OkrListingTabs, OkrTabPanel } from './OkrListingTabs';
 import { Dashboard } from '../../Dashboard';

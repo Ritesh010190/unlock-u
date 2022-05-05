@@ -768,8 +768,31 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		);
 	};
 
-	const isArchiveIsLockedIsCurrentUser = () => {
+	const checkIfOkrList = () => {
 		return !showArchiveList && !isLocked && !currentUser;
+	};
+
+	const checkTeamIdAndCreatedBy = (okr: any) => {
+		return (
+			okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT &&
+			okr.teamId !== Enums.ZERO &&
+			okr?.createdBy === userDetail?.employeeId
+		);
+	};
+
+	const checkTeamIdAndOwner = (okr: any) => {
+		return okr.teamId !== Enums.ZERO && okr?.owner === userDetail?.employeeId;
+	};
+
+	const findKrStatusPending = (okr: any) => {
+		return (
+			okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
+			(okr.myGoalsDetails && okr.myGoalsDetails.find((item: any) => item.krStatusId !== Enums.KR_STATUS_PENDING))
+		);
+	};
+
+	const checkOkrOwner = (okr: any) => {
+		return okr.teamId === Enums.ZERO && okr?.employeeId === userDetail?.employeeId;
 	};
 
 	return (
@@ -903,16 +926,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												)}
 											</Box>
 										)}
-										{/* isArchiveIsLockedIsCurrentUser()() */}
-										{isArchiveIsLockedIsCurrentUser() &&
-										(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
-											(okr.myGoalsDetails &&
-												okr.myGoalsDetails.find((item: any) => item.krStatusId !== Enums.KR_STATUS_PENDING))) &&
-										((okr.teamId === Enums.ZERO && okr?.employeeId === userDetail?.employeeId) ||
-											(okr.teamId !== Enums.ZERO && okr?.owner === userDetail?.employeeId) ||
-											(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT &&
-												okr.teamId !== Enums.ZERO &&
-												okr?.createdBy === userDetail?.employeeId)) ? (
+										{checkIfOkrList() &&
+										findKrStatusPending(okr) &&
+										(checkOkrOwner(okr) || checkTeamIdAndOwner(okr) || checkTeamIdAndCreatedBy(okr)) ? (
 											<OkrFieldActions
 												handleListAction={handleListAction}
 												showGoalAndKrAttribute={showGoalAndKrAttribute}
@@ -930,16 +946,12 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												{...props}
 											/>
 										) : (
-											isArchiveIsLockedIsCurrentUser() &&
-											(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
-												(okr.myGoalsDetails &&
-													okr.myGoalsDetails.find((item: any) => item.krStatusId !== Enums.KR_STATUS_PENDING))) &&
-											((okr.teamId === Enums.ZERO && okr?.employeeId === userDetail?.employeeId) ||
-												(okr.teamId !== Enums.ZERO && okr?.owner === userDetail?.employeeId) ||
+											checkIfOkrList() &&
+											findKrStatusPending(okr) &&
+											(checkOkrOwner(okr) ||
+												checkTeamIdAndOwner(okr) ||
 												(okr.teamId !== Enums.ZERO && checkCanAddKr(okr, null)) ||
-												(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT &&
-													okr.teamId !== Enums.ZERO &&
-													okr?.createdBy === userDetail?.employeeId)) && (
+												checkTeamIdAndCreatedBy(okr)) && (
 												<OkrFieldActions
 													handleListAction={handleListAction}
 													showGoalAndKrAttribute={showGoalAndKrAttribute}
@@ -1027,16 +1039,12 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							<ListItem className='okr-col3'>
 								<Box className='date-settings'>
 									<Box className='calender-date' onClick={handleUserClickOnCard}>
-										{isArchiveIsLockedIsCurrentUser() &&
-										(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
-											(okr.myGoalsDetails &&
-												okr.myGoalsDetails.find((item: any) => item.krStatusId !== Enums.KR_STATUS_PENDING))) &&
-										((okr.teamId === Enums.ZERO && okr?.employeeId === userDetail?.employeeId) ||
-											(okr.teamId !== Enums.ZERO && okr?.owner === userDetail?.employeeId) ||
+										{checkIfOkrList() &&
+										findKrStatusPending(okr) &&
+										(checkOkrOwner(okr) ||
+											checkTeamIdAndOwner(okr) ||
 											(okr.teamId !== Enums.ZERO && checkCanAddKr(okr, null)) ||
-											(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT &&
-												okr.teamId !== Enums.ZERO &&
-												okr?.createdBy === userDetail?.employeeId)) ? (
+											checkTeamIdAndCreatedBy(okr)) ? (
 											<DatePicker
 												currentCycleEndDate={currentCycleEndDate}
 												durationCycleDetail={props.durationCycleDetail}
@@ -1091,9 +1099,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									enqueueSnackbar={enqueueSnackbar}
 								/>
 								<Box onClick={handleUserClickOnCard}>
-									{(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
-										(okr.myGoalsDetails &&
-											okr.myGoalsDetails.find((item: any) => item.krStatusId === 0 || item.krStatusId === 2))) && (
+									{findKrStatusPending(okr) && (
 										<OkrPopperMenu
 											okr={okr}
 											type={1}
@@ -1247,12 +1253,10 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																</Box>
 															</Box>
 														) : (
-															isArchiveIsLockedIsCurrentUser() &&
+															checkIfOkrList() &&
 															// kr.teamId !== Enums.ZERO &&
 															(kr?.owner === userDetail?.employeeId ||
-																(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT &&
-																	okr.teamId !== Enums.ZERO &&
-																	okr?.createdBy === userDetail?.employeeId) ||
+																checkTeamIdAndCreatedBy(okr) ||
 																checkCanAddKr(okr, kr)) && (
 																<OkrFieldActions
 																	openCFR={openCFR}
@@ -1379,14 +1383,12 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											<ListItem className='okr-col3'>
 												<Box className='date-settings'>
 													<Box className='calender-date'>
-														{isArchiveIsLockedIsCurrentUser() &&
+														{checkIfOkrList() &&
 														kr.keyDescription &&
 														kr.keyDescription.trim() !== '' &&
 														// kr.teamId !== Enums.ZERO &&
 														(kr?.owner === userDetail?.employeeId ||
-															(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT &&
-																okr.teamId !== Enums.ZERO &&
-																okr?.createdBy === userDetail?.employeeId) ||
+															checkTeamIdAndCreatedBy(okr) ||
 															checkCanAddKr(okr, kr)) ? (
 															<DatePicker
 																id={'kr-due-date'}
@@ -1426,12 +1428,10 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											</ListItem>
 											<ListItem className='okr-col4'>
 												{kr.hasRecent === true &&
-													isArchiveIsLockedIsCurrentUser() &&
+													checkIfOkrList() &&
 													kr.contributors.length > 0 &&
 													(okr?.owner === userDetail?.employeeId ||
-														(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT &&
-															okr.teamId !== Enums.ZERO &&
-															okr?.createdBy === userDetail?.employeeId) ||
+														checkTeamIdAndCreatedBy(okr) ||
 														(okr.goalTypeId !== 1 &&
 															okr.myGoalsDetails &&
 															kr.krStatusId !== Enums.KR_STATUS_PENDING)) && (
@@ -1580,13 +1580,11 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														<ListItem className='okr-col3 newKrList'>
 															<Box className='date-settings'>
 																<Box className='calender-date'>
-																	{isArchiveIsLockedIsCurrentUser() &&
+																	{checkIfOkrList() &&
 																	item.keyDescription &&
 																	item.keyDescription.trim() !== '' &&
 																	(item?.owner === userDetail?.employeeId ||
-																		(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT &&
-																			okr.teamId !== Enums.ZERO &&
-																			okr?.createdBy === userDetail?.employeeId) ||
+																		checkTeamIdAndCreatedBy(okr) ||
 																		checkCanAddKr(okr, item)) ? (
 																		<DatePicker
 																			id={'kr-due-date'}
@@ -1653,7 +1651,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							))}
 						{checkPermission(props.getPermissionResult?.employeePermissions, createOkrs) ? (
 							<Box className='key-result-action'>
-								{isArchiveIsLockedIsCurrentUser() && !isCollaboratorOkr(okr) && checkCanAddKr(okr, null, true) && (
+								{checkIfOkrList() && !isCollaboratorOkr(okr) && checkCanAddKr(okr, null, true) && (
 									<Fragment>
 										<OKRButton
 											className='btn-add-key'
