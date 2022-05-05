@@ -1,8 +1,8 @@
 @import '../../../styles/sass-utils/variables';
 .admin-body-class {
-	.okr-list-panel-head{
-		ul{
-			li{
+	.okr-list-panel-head {
+		ul {
+			li {
 				&.user-col5 {
 					.team-filter-btn {
 						padding: 0.25em;
@@ -56,6 +56,7 @@
 					margin-right: 0.5em;
 					width: 2.14em;
 					height: 2.14em;
+					margin-top: 0.3em;
 				}
 				&.user-col1 {
 					@include flex;
@@ -402,7 +403,7 @@
 					@include flex;
 					padding: 0.25em 0 0.25em 0em;
 					.MuiListItemAvatar-root {
-						min-width: auto;
+						//min-width: auto;
 						margin-top: 5px;
 						.MuiAvatar-root {
 							width: 36px;

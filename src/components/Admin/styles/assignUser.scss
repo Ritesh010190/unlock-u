@@ -110,14 +110,14 @@
 					@include flex;
 					width: 80%;
 					align-items: flex-start;
-					.MuiListItemAvatar-root {
-						min-width: 43px;
-						margin-top: 6px;
-						.MuiAvatar-root {
-							width: 30px;
-							height: 30px;
-						}
-					}
+					// .MuiListItemAvatar-root {
+					// 	min-width: 43px;
+					// 	margin-top: 6px;
+					// 	.MuiAvatar-root {
+					// 		width: 30px;
+					// 		height: 30px;
+					// 	}
+					// }
 
 					.secondary-text {
 						line-height: $lineHeight2;

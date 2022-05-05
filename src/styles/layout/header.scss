@@ -195,6 +195,10 @@ body {
 			align-items: center;
 			.profile-btn {
 				padding: 0;
+				.MuiAvatar-colorDefault {
+					width: 40px;
+					height: 40px;
+				}
 			}
 		}
 		.client-logo {

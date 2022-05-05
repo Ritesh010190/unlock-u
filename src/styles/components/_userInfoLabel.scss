@@ -4,8 +4,6 @@
 	.user-img {
 		margin-right: 10px;
 		.MuiAvatar-root {
-			width: 30px;
-			height: 30px;
 			margin-top: 0.3125em;
 		}
 	}
@@ -18,6 +16,13 @@
 				white-space: nowrap;
 				overflow: hidden;
 			}
+		}
+	}
+	&.user-team-info {
+		.MuiAvatar-root {
+			width: 36px;
+			height: 30px;
+			@include border-radius(168px);
 		}
 	}
 }

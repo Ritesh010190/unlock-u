@@ -1523,8 +1523,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																		goalsAttribute.goalTypeId === 1 && selectedTeams.length > 0 ? 'dropdown-active' : ''
 																	}`}
 																>
-																	<Box className='owner-info'>
-																		<ListItemAvatar>
+																	<Box className='user-info'>
+																		<Box className='user-img'>
 																			{selectedTeams[0].leaderImagePath ? (
 																				<Avatar
 																					className='avatar-default'
@@ -1547,13 +1547,11 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																					})}
 																				</Avatar>
 																			)}
-																		</ListItemAvatar>
-																		<Box className='contributor-info'>
-																			<ListItemText
-																				className='contributor-name myself-owner'
-																				primary={`<Typography variant='h4'>${selectedTeams[0].leaderFirstName} ${selectedTeams[0].leaderLastName}</Typography>`}
-																				// secondary={<Typography variant='body2'>{t('mySelfLabel')}</Typography>}
-																			/>
+																		</Box>
+																		<Box className='user-info-details'>
+																			<Typography variant='h4'>
+																				${selectedTeams[0].leaderFirstName} ${selectedTeams[0].leaderLastName}
+																			</Typography>
 																			<Typography variant='subtitle2'>{selectedTeams[0].leaderDesignation}</Typography>
 																		</Box>
 																	</Box>
