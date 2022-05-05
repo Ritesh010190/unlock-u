@@ -675,7 +675,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 			}
 		} catch (e) {
 			setFormSubmit(false);
-			console.error(e);
+			// console.error(e);
 		}
 	};
 	const showAddGoalForm = (show: Boolean) => {
@@ -824,7 +824,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 						</Fragment>
 					</Box>
 					<Box className={`content-header-right ${showAddGoal ? 'create-form-display' : ''}`}>
-						{props.listOkrResult && props.listOkrResult.isLocked && !currentUser && (
+						{props.alignResult && props.alignResult.isLocked && !currentUser && (
 							<Button
 								disabled={currentUser ? true : false}
 								className='download-btn lockPurple'

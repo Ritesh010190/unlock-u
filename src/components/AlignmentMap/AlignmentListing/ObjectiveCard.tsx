@@ -121,7 +121,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 							setGoalsAttribute({});
 							// setGoalDetail({});
 							setdataUpdated({});
-							fetchOkr();
+							//fetchOkr();
 							if (props.tabValue === 0) {
 								props.getAlignmentData();
 							} else if (props.tabValue === 1) {
@@ -345,7 +345,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 		};
 		const response = await props.updateObjetciveDueDate(data);
 		if (response && response.data && response.data.status === 200) {
-			fetchOkr();
+			//fetchOkr();
 			if (props.tabValue === 0) {
 				props.getAlignmentData();
 			} else if (props.tabValue === 1) {
