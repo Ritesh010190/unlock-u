@@ -83,6 +83,7 @@ body {
 		line-height: $lineHeight2;
 		font-family: $FontFamilyLatoBold;
 		padding: 0;
+		text-transform: unset;
 	}
 	.MuiTypography-subtitle2 {
 		color: $secondaryColor1;
