@@ -70,7 +70,7 @@
 		padding: 0 1.09375em;
 		@include transition-default;
 		border: 1px solid $color-input-fieldLight1;
-		font-size: $fontSize5 !important;
+		font-size: $font-size-h6 !important;
 		color: $primaryColor2 !important;
 		font-family: $FontFamilyLatoMedium !important;
 		&:hover {
@@ -183,7 +183,7 @@
 		.manage-contri-btn {
 			text-decoration: none !important;
 			padding: 0;
-			font-size: $fontSize5;
+			font-size: $font-size-h6;
 			color: $primaryColor1;
 			svg {
 				max-height: 10px;
@@ -241,7 +241,7 @@
 	.kr-no-contributors-text {
 		max-width: 65%;
 		.MuiTypography-body1 {
-			font-size: $fontSize4;
+			font-size: $font-size-h5;
 			line-height: $lineHeight4;
 			color: $primaryColor2Light6;
 			font-style: italic;
@@ -684,14 +684,14 @@
 				&.clear-all {
 					padding: 0 1em;
 					a {
-						font-size: $fontSize4;
+						font-size: $font-size-h5;
 						color: $primaryColor1;
 						text-decoration: none;
 						font-family: $FontFamilyLatoMedium;
 					}
 				}
 				.MuiTypography-body1 {
-					font-size: $fontSize4;
+					font-size: $font-size-h5;
 				}
 			}
 		}
@@ -760,7 +760,7 @@
 			}
 		}
 		p {
-			font-size: $fontSize5;
+			font-size: $font-size-h6;
 			color: $primaryColor2Light5;
 			font-style: italic;
 			line-height: 12px;
@@ -781,7 +781,7 @@
 				background-color: $color-bg-profile;
 				padding: 0.43em 1.25em;
 				@include border-radius(2em);
-				font-size: $fontSize5;
+				font-size: $font-size-h6;
 				font-family: $FontFamilyLatoMedium;
 				min-width: 83px;
 				color: $primaryColor2;
@@ -807,7 +807,7 @@
 				}
 				p {
 					font-family: $FontFamilyLatoMedium;
-					font-size: $fontSize5;
+					font-size: $font-size-h6;
 					color: $primaryColor2;
 				}
 				&.notStarted {
@@ -859,12 +859,12 @@
 		ul {
 			padding-top: 0;
 			li {
-				font-size: $fontSize5;
-				font-family: $FontFamilyLatoMedium;
-				color: $primaryColor2;
+				font-size: $subtitle2-font-size;
+				font-family: $FontFamilyLatoBold;
+				color: $secondaryColor1;
 				padding-right: 0.416em;
 				margin-right: 0.416em;
-				border-right: 1px solid $primaryColor2;
+				border-right: 1px solid $secondaryColor1;
 				line-height: 1;
 				&:last-child {
 					border: none;
@@ -1060,7 +1060,7 @@
 /*Label percentage*/
 .percentage-label {
 	@include border-radius(3px);
-	font-size: $fontSize4;
+	font-size: $font-size-h5;
 	min-width: 47px;
 	display: flex;
 	align-items: center;
@@ -1133,7 +1133,7 @@
 			@include flex;
 			align-items: center;
 			justify-content: center;
-			font-size: $fontSize6;
+			font-size: $subtitle2-font-size;
 			line-height: $lineHeight2;
 			font-family: $FontFamilyLatoBold;
 		}

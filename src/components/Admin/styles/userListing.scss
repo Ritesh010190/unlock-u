@@ -52,14 +52,14 @@
 				padding: 0.6875em 1.25em;
 				cursor: pointer;
 				.primary-text {
-					font-size: $fontSize3;
+					font-size: $font-size-base;
 					font-family: $FontFamilyLatoMedium;
 					line-height: $lineHeight2;
 					padding: 0;
 				}
 				.secondary-text {
 					color: $secondaryColor1;
-					font-size: $fontSize6;
+					font-size: $subtitle2-font-size;
 					line-height: $lineHeight3;
 					font-family: $FontFamilyLatoBold;
 					text-transform: uppercase;

@@ -16,7 +16,7 @@ export const InformationMessage: React.FC<any> = (props) => {
 					popper: toolTipClassName || '',
 				}}
 			>
-				<Typography variant='h6'>
+				<Typography variant='h6' className='no-sentence-case'>
 					{icon ? <InformationIcon /> : ''}
 					{t(messageText)}
 				</Typography>

@@ -3,7 +3,7 @@ body {
 	.MuiButton-root {
 		font-family: $FontFamilyLatoRegular !important;
 		letter-spacing: unset;
-		font-size: $fontSize3;
+		font-size: $font-size-base;
 		text-transform: unset;
 		min-width: auto;
 		line-height: 1.35;
@@ -87,7 +87,7 @@ body {
 		@include transition(0.25s);
 		height: auto;
 		line-height: inherit;
-		font-size: $fontSize5;
+		font-size: $font-size-h6;
 		font-family: $FontFamilyLatoBold;
 		color: $primaryColor1;
 		text-transform: uppercase !important;
@@ -105,7 +105,7 @@ body {
 		height: 2em;
 		@include border-radius(50px);
 		color: $primaryColor2;
-		font-size: $fontSize5;
+		font-size: $font-size-h6;
 		line-height: $lineHeight5;
 		font-family: $FontFamilyLatoBold;
 		text-transform: uppercase !important;
@@ -215,7 +215,7 @@ body {
 		background: $color-white;
 		z-index: 1;
 		@include box-shadow(0px 4px 30px rgba(0, 0, 0, 0.15));
-		font-size: $fontSize3;
+		font-size: $font-size-base;
 		padding: 0.5em;
 		&:hover {
 			background: $color-white;
@@ -265,7 +265,7 @@ body {
 			justify-content: center;
 			cursor: pointer;
 			svg {
-				width: $fontSize3;
+				width: $font-size-base;
 			}
 		}
 	}
@@ -298,7 +298,7 @@ body {
 		padding: 0 12px 0 10px;
 		color: $color-white;
 		background: $primaryColor1;
-		font-size: $fontSize5;
+		font-size: $font-size-h6;
 		line-height: 20px;
 		font-family: $FontFamilyLatoBold;
 		box-shadow: none;
@@ -332,7 +332,7 @@ body {
 		padding: 0 12px 0 10px;
 		color: $primaryColor2;
 		background: $primaryColor2Light2;
-		font-size: $fontSize5;
+		font-size: $font-size-h6;
 		line-height: 20px;
 		font-family: $FontFamilyLatoBold;
 		box-shadow: none;
@@ -352,7 +352,7 @@ body {
 		height: auto;
 		width: auto;
 		line-height: 1.8em;
-		font-size: $fontSize5;
+		font-size: $font-size-h6;
 		font-weight: 700;
 		padding: 0px 0.833em;
 		text-align: center;
@@ -372,7 +372,7 @@ body {
 		height: auto;
 		width: auto;
 		line-height: 1.8em;
-		font-size: $fontSize5;
+		font-size: $font-size-h6;
 		font-weight: 700;
 		padding: 0px 0.833em;
 		text-align: center;

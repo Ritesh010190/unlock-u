@@ -233,12 +233,14 @@ export const ReplyPersonalFeedback = (props) => {
 							)}
 						</ListItemAvatar>
 						<ListItemText
-							primary={`${data.firstName} ${data.lastName}`}
+							primary={
+								<Typography variant='h4'>
+									{data.firstName} {data.lastName}
+								</Typography>
+							}
 							secondary={
 								<Fragment>
-									<Typography component='small' variant='body2'>
-										{getTime(data.date)}
-									</Typography>
+									<Typography variant='subtitle2'>{getTime(data.date)}</Typography>
 								</Fragment>
 							}
 						/>
@@ -313,12 +315,14 @@ export const ReplyPersonalFeedback = (props) => {
 											{comment.imagePath ? <Avatar src={comment.imagePath} /> : <Avatar>{getUserName(comment)}</Avatar>}
 										</ListItemAvatar>
 										<ListItemText
-											primary={`${comment.firstName} ${comment.lastName}`}
+											primary={
+												<Typography variant='h4'>
+													{comment.firstName} {comment.lastName}
+												</Typography>
+											}
 											secondary={
 												<Fragment>
-													<Typography component='small' variant='body2'>
-														{getTime(comment.createdOn)}
-													</Typography>
+													<Typography variant='subtitle2'>{getTime(comment.createdOn)}</Typography>
 													<Typography component='span'>{comment.comment}</Typography>
 												</Fragment>
 											}
@@ -337,7 +341,11 @@ export const ReplyPersonalFeedback = (props) => {
 										)}
 									</ListItemAvatar>
 									<ListItemText
-										primary={`${userDetail.firstName} ${userDetail.lastName}`}
+										primary={
+											<Typography variant='h4'>
+												{userDetail.firstName} {userDetail.lastName}
+											</Typography>
+										}
 										secondary={
 											<Fragment>
 												<FormControl className='feedback-message' variant='outlined' style={{ width: '100%' }}>

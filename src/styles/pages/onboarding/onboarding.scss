@@ -26,7 +26,7 @@
 			right: 1.0625em;
 			top: 0.375em;
 			color: $primaryColor2Light5;
-			font-size: $fontSize4;
+			font-size: $font-size-h5;
 			line-height: 1.25em;
 			z-index: 9;
 			text-decoration: none;
@@ -58,7 +58,7 @@
 					height: 0.75em;
 					padding: 0;
 					&::before {
-						font-size: $fontSize5;
+						font-size: $font-size-h6;
 						line-height: 0.75em;
 						width: 0.6875em;
 						height: 0.6875em;
@@ -135,7 +135,7 @@
 					width: 50%;
 					position: relative;
 					.MuiTypography-body1 {
-						font-size: $fontSize3;
+						font-size: $p-body1-font-size;
 						line-height: $lineHeight2;
 						&.top-space {
 							margin-top: 1.25em;
@@ -149,7 +149,7 @@
 						right: -2.375em;
 						bottom: -3.8125em;
 						.MuiTypography-body1 {
-							font-size: $fontSize6;
+							font-size: $subtitle2-font-size;
 							color: $primaryColor2Light5;
 							font-family: $FontOther;
 							font-weight: bold;
@@ -282,7 +282,7 @@
 							}
 						}
 						.MuiTypography-body1 {
-							font-size: $fontSize6;
+							font-size: $subtitle2-font-size;
 							color: $primaryColor2Light5;
 							font-family: $FontOther;
 							font-weight: bold;
@@ -305,7 +305,7 @@
 							right: 0;
 						}
 						.MuiTypography-body1 {
-							font-size: $fontSize6;
+							font-size: $subtitle2-font-size;
 							color: $primaryColor2Light5;
 							font-family: $FontOther;
 							font-weight: bold;
@@ -626,7 +626,7 @@
 		}
 		.MuiTypography-body1 {
 			color: $color-white;
-			font-size: $fontSize5;
+			font-size: $font-size-h6;
 			line-height: 16px;
 			svg {
 				vertical-align: text-bottom;

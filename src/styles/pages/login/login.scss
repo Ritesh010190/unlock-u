@@ -46,7 +46,7 @@
 								margin-bottom: 0;
 							}
 							.MuiFormHelperText-root {
-								font-size: $fontSize5;
+								font-size: $font-size-h6;
 								margin-left: 1em;
 								margin-top: 0.5em;
 								max-width: 100%;
@@ -82,7 +82,7 @@
 								padding: 0.05em;
 
 								&.MuiFormControlLabel-label {
-									font-size: $fontSize5;
+									font-size: $font-size-h6;
 									font-weight: 300;
 								}
 							}
@@ -99,7 +99,7 @@
 								padding-left: 1.2em;
 							}
 							p {
-								font-size: $fontSize5;
+								font-size: $font-size-h6;
 								font-style: italic;
 								font-weight: 300;
 								padding-left: 0.7em;
@@ -128,7 +128,7 @@
 						justify-content: flex-end;
 						@include flex;
 						a {
-							font-size: $fontSize5;
+							font-size: $font-size-h6;
 							font-family: $FontFamilyLatoMedium;
 							color: $primaryColor1;
 							line-height: $lineHeight5;
@@ -337,7 +337,7 @@
 .remember-me {
 	margin-top: 1em;
 	span {
-		font-size: $fontSize5 !important;
+		font-size: $font-size-h6 !important;
 		color: $primaryColor2 !important;
 	}
 }

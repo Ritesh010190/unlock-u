@@ -21,7 +21,7 @@
 			@include flex;
 			align-items: center;
 			@include justify-content(center);
-			font-size: $fontSize2;
+			font-size: $font-size-h2;
 			text-transform: uppercase;
 			font-family: $FontFamilyLatoMedium;
 			img {
@@ -35,7 +35,7 @@
 			.MuiAvatar-root {
 				width: 69px;
 				height: 69px;
-				font-size: $fontSize2;
+				font-size: $font-size-h2;
 				text-transform: uppercase;
 				font-family: $FontFamilyLatoMedium;
 			}
@@ -102,7 +102,7 @@
 				@include border-radius(8px);
 			}
 			.MuiTypography-body2 {
-				font-size: $fontSize4;
+				font-size: $font-size-h5;
 			}
 		}
 	}

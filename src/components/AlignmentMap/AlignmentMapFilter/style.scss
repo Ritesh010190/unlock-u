@@ -33,7 +33,7 @@
 					padding: 0 11px;
 					@include tooltip-shadow;
 					a {
-						font-size: $fontSize5;
+						font-size: $font-size-h6;
 					}
 				}
 				&.more-filter-count {
@@ -43,7 +43,7 @@
 					padding: 0;
 					justify-content: center;
 					a {
-						font-size: $fontSize4;
+						font-size: $font-size-h5;
 						color: $primaryColor2;
 						text-decoration: none;
 						font-family: $FontFamilyLatoMedium;
@@ -87,7 +87,7 @@
 		// }
 		.recentContrib {
 			line-height: 1.375em;
-			font-size: $fontSize3;
+			font-size: $font-size-base;
 			padding: 1.25em 5em 0 1.25em;
 		}
 		.MuiPaper-elevation1 {
@@ -131,7 +131,7 @@
 				}
 			}
 			.scoreCount {
-				font-size: $fontSize5;
+				font-size: $font-size-h6;
 				color: $primaryColor1;
 			}
 		}
@@ -145,7 +145,7 @@
 			padding: 0;
 			.MuiFormControlLabel-root {
 				.MuiTypography-body1 {
-					font-size: $fontSize4;
+					font-size: $font-size-h5;
 				}
 			}
 			label {
@@ -260,7 +260,7 @@
 						text-align: center;
 						background: $color-white;
 						color: $primaryColor2;
-						font-size: $fontSize5;
+						font-size: $font-size-h6;
 						font-family: $FontFamilyLatoMedium;
 						line-height: 18px;
 					}

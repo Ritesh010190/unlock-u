@@ -1,7 +1,7 @@
 body {
 	background: $secondaryColor2;
 	font-family: $FontFamilyLatoRegular;
-	font-size: $fontSize3;
+	font-size: $font-size-base;
 	line-height: $lineHeight2;
 	color: $primaryColor2;
 
@@ -9,12 +9,12 @@ body {
 	.MuiIconButton-root {
 		font-family: $FontFamilyLatoRegular;
 		letter-spacing: unset;
-		font-size: $fontSize3;
+		font-size: $font-size-base;
 		color: $primaryColor2;
 	}
 	.MuiTypography-h1,
 	h1 {
-		font-size: $fontSize1;
+		font-size: $font-size-h1;
 		font-family: $FontFamilyLatoBold;
 		line-height: $lineHeight1;
 		color: $primaryColor2;
@@ -22,7 +22,7 @@ body {
 	}
 	.MuiTypography-h2,
 	h2 {
-		font-size: $fontSize2;
+		font-size: $font-size-h2;
 		font-family: $FontFamilyLatoBold;
 		line-height: $lineHeight2;
 		color: $primaryColor2;
@@ -30,16 +30,12 @@ body {
 	}
 	.MuiTypography-h3,
 	h3 {
-		font-size: $fontSize2;
+		@extend .MuiTypography-h2;
 		font-family: $FontFamilyLatoMedium;
-		line-height: $lineHeight2;
-		color: $primaryColor2;
-		padding: 0;
-		//text-align: left;
 	}
 	.MuiTypography-h4,
 	h4 {
-		font-size: $fontSize3;
+		font-size: $font-size-h4;
 		font-family: $FontFamilyLatoMedium;
 		line-height: $lineHeight2;
 		color: $primaryColor2;
@@ -47,7 +43,7 @@ body {
 	}
 	.MuiTypography-h5,
 	h5 {
-		font-size: $fontSize4;
+		font-size: $font-size-h5;
 		font-family: $FontFamilyLatoMedium;
 		line-height: $lineHeight3;
 		color: $primaryColor2;
@@ -56,16 +52,15 @@ body {
 	.MuiTypography-h6,
 	h6 {
 		color: $secondaryColor1;
-		font-size: $fontSize5;
+		font-size: $font-size-h6;
 		line-height: $lineHeight5;
 		font-family: $FontFamilyLatoBold;
-		text-transform: uppercase;
 	}
 	.MuiTypography-body1,
 	.MuiTypography-button,
 	.MuiMenuItem-root,
 	p {
-		font-size: $fontSize3;
+		font-size: $p-body1-font-size;
 		line-height: $lineHeight2;
 		color: $primaryColor2;
 		font-family: $FontFamilyLatoRegular;
@@ -73,38 +68,39 @@ body {
 	}
 
 	.MuiTypography-body2 {
-		font-size: $fontSize5;
-		line-height: $lineHeight5;
+		@extend .MuiTypography-subtitle2;
 		color: $primaryColor2;
-		font-family: $FontFamilyLatoBold;
 	}
 	.MuiTypography-subtitle1 {
 		color: $secondaryColor1;
-		font-size: $fontSize4;
-		line-height: $lineHeight2;
+		@extend .MuiTypography-h4;
 		font-family: $FontFamilyLatoBold;
 		padding: 0;
 		text-transform: unset;
 	}
 	.MuiTypography-subtitle2 {
 		color: $secondaryColor1;
-		font-size: $fontSize6;
+		font-size: $subtitle2-font-size;
 		line-height: $lineHeight3;
 		font-family: $FontFamilyLatoBold;
 		text-transform: uppercase;
 		padding: 0;
 	}
-	.MuiTypography-root.subtitle3 {
-		@extend .MuiTypography-subtitle2;
-		text-transform: none;
+	.MuiTypography-root {
+		&.subtitle3 {
+			@extend .MuiTypography-subtitle2;
+			text-transform: none;
+		}
+		&.short-des-text {
+			color: $secondaryColor1;
+			@extend .MuiTypography-h5;
+			font-style: italic;
+		}
 	}
-	.short-des-text {
-		color: $secondaryColor1;
-		font-size: $fontSize4;
-		line-height: $lineHeight2;
-		font-family: $FontFamilyLatoMedium;
-		padding: 0;
-		font-style: italic;
+
+	.no-sentence-case {
+		@extend .MuiTypography-h6;
+		text-transform: uppercase;
 	}
 	em {
 		font-style: italic;

@@ -53,14 +53,14 @@
 						background-color: $primaryColor1;
 						color: $color-white;
 						z-index: 8 !important;
-						font-size: $fontSize6;
+						font-size: $subtitle2-font-size;
 						line-height: 24px;
 						font-family: $FontFamilyLatoMedium;
 					}
 					&.MuiAvatar-colorDefault.removeBlue:nth-child(6) {
 						background: $color-bg-info;
 						color: $color-tags;
-						font-size: $fontSize4;
+						font-size: $font-size-h5;
 						width: 30px;
 						height: 30px;
 						font-family: $FontFamilyLatoRegular;

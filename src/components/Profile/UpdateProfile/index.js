@@ -135,10 +135,13 @@ export default function UpdateProfile(props) {
 						</div>
 					</div>
 					<div className='user-description'>
-						<Typography className='title' variant='h3'>
+						<Typography className='title' variant='h4'>
 							{`${firstName} ${lastName}`}
 						</Typography>
-						<Typography className='user-role-subtitle' variant='h5'>{`${designation} | ${department}`}</Typography>
+						<Typography
+							className='user-role-subtitle no-sentence-case'
+							variant='h6'
+						>{`${designation} | ${department}`}</Typography>
 						<div className='chip-wrapper'>
 							<Chip label={`${score}${t('percentScore')}`} />
 							<Chip label={`${objectives} ${t('goals')}`} />

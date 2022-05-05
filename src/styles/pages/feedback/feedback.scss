@@ -74,6 +74,10 @@
 			.MuiListItemAvatar-alignItemsFlexStart {
 				margin-top: 6px;
 			}
+			.MuiAvatar-root {
+				width: 30px;
+				height: 30px;
+			}
 		}
 		&.comments-sub-list {
 			li {
@@ -99,7 +103,7 @@
 					display: none;
 				}
 				.MuiInputBase-input {
-					font-size: $fontSize3;
+					font-size: $font-size-base;
 					color: $primaryColor2;
 				}
 			}
@@ -153,7 +157,7 @@
 }
 .feedback-msg {
 	textarea {
-		font-size: $fontSize3;
+		font-size: $font-size-base;
 		padding-left: 0 !important;
 	}
 }

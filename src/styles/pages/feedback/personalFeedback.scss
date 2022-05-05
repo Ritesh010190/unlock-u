@@ -29,12 +29,12 @@
 	}
 	.sorting-action {
 		a {
-			font-size: $fontSize5;
+			font-size: $font-size-h6;
 			font-weight: 500;
 			color: $color-input-field;
 			padding: 0 0.5em;
 			border-right: 1px solid $color-input-field;
-			line-height: $fontSize5;
+			line-height: $font-size-h6;
 			&:last-child {
 				padding-right: 0;
 				border: none;
@@ -53,6 +53,8 @@
 		width: 41%;
 		.MuiAvatar-root {
 			margin-right: 0.5em;
+			width: 30px;
+			height: 30px;
 		}
 	}
 	.personal-feed-col2 {
@@ -191,7 +193,7 @@
 				.MuiSlider-markLabel {
 					top: auto;
 					bottom: 85%;
-					font-size: $fontSize5;
+					font-size: $font-size-h6;
 					font-weight: 300;
 					color: $primaryColor2Light5;
 				}

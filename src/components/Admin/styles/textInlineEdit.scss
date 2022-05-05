@@ -17,7 +17,7 @@
 			overflow: hidden;
 			position: relative;
 			@include border-radius(168px);
-			font-size: $fontSize2;
+			font-size: $font-size-h2;
 			line-height: 44px;
 			font-family: $FontFamilyLatoBold;
 			background: $color-bg-teamtag-selected;
@@ -76,7 +76,7 @@
 				}
 			}
 			.btn-link {
-				font-size: $fontSize5;
+				font-size: $font-size-h6;
 				line-height: $lineHeight2;
 				font-family: $FontFamilyLatoBold;
 				text-transform: uppercase !important;

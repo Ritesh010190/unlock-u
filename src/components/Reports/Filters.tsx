@@ -192,7 +192,7 @@ const ReportFilter: React.FC<any> = (props: any) => {
 						<Box className='action-btn'>
 							{filterSelectionError && (
 								<Box className='information-message'>
-									<Typography variant='h6'>
+									<Typography variant='h6' className='no-sentence-case'>
 										<ErrorIcon />
 										{t('filterInfoMessage')}
 									</Typography>
