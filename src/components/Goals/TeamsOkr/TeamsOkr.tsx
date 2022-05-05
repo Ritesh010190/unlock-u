@@ -253,8 +253,11 @@ export const TeamsOkr: React.FC<any> = (props) => {
 										)}
 									</ListItemAvatar>
 									<Box className='contributor-info'>
-										<ListItemText className='contributor-name' primary={`${element.fullname}`} />
-										<Typography variant='body2'>
+										<ListItemText
+											className='contributor-name'
+											primary={<Typography variant='h4'>{element.fullname}</Typography>}
+										/>
+										<Typography variant='subtitle2'>
 											{element.teamMembersCount !== undefined && element.teamMembersCount !== 0 ? (
 												<span className='secondary-text-span'>{element.teamMembersCount} Members</span>
 											) : element.membersCount !== undefined && element.membersCount !== 0 ? (
@@ -331,8 +334,8 @@ export const UserInfo = (props: any) => {
 				)}
 			</ListItemAvatar>
 			<Box className='contributor-info'>
-				<Typography variant='body1'>{kr.fullname}</Typography>
-				<Typography className='secondary-text-div' variant='body2'>
+				<Typography variant='h4'>{kr.fullname}</Typography>
+				<Typography className='secondary-text-div' variant='subtitle2'>
 					{kr.teamCount !== undefined ? <span className='secondary-text-span'>{kr.teamCount} Teams(s)</span> : ''}
 					{kr.membersCount !== undefined && kr.teamCount !== undefined ? (
 						<span className='secondary-text-span'> | </span>

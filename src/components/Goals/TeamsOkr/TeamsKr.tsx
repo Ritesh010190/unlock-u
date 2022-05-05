@@ -612,7 +612,7 @@ export const UserInfo = (props: any) => {
 			</ListItemAvatar>
 			<Box className='contributor-info'>
 				<ListItemText className={`contributor-name`}>
-					<Typography variant='body1'>{kr.fullName}</Typography>
+					<Typography variant='h4'>{kr.fullName}</Typography>
 					{kr.isParent && (
 						<Typography
 							variant='body2'
@@ -626,7 +626,7 @@ export const UserInfo = (props: any) => {
 					)}
 				</ListItemText>
 				{kr.isParent ? (
-					<Typography variant='body2'>
+					<Typography variant='subtitle2'>
 						{kr.teamCount !== undefined ? <span className='secondary-text-span'>{kr.teamCount} Teams</span> : ''}
 						{kr.membersCount !== undefined && kr.teamCount !== undefined ? (
 							<span className='secondary-text-span'> | </span>
@@ -640,7 +640,7 @@ export const UserInfo = (props: any) => {
 						)}
 					</Typography>
 				) : (
-					<Typography variant='body2'>
+					<Typography variant='subtitle2'>
 						{kr.secondaryText ? <span className='secondary-text-span'>{kr.secondaryText}</span> : ''}
 					</Typography>
 				)}

@@ -1,6 +1,6 @@
 import React from 'react';
-import { OKRPopover } from '../Common/OKRPopover';
-import { SearchUsers } from '../Common/SearchUsers';
+import { OKRPopover } from './OKRPopover';
+import { SearchUsers } from './SearchUsers';
 
 export const SearchUserPopover: React.FC<any> = (props) => {
 	const {

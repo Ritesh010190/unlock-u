@@ -27,7 +27,7 @@
 		}
 		.user-role__placeholder {
 			color: $primaryColor2Light5;
-			font-weight: normal;
+			font-family: $FontFamilyLatoRegular;
 		}
 		.user-role__indicators {
 			.user-role__indicator-separator,
@@ -225,7 +225,7 @@
 		}
 		.react-select__placeholder {
 			color: $primaryColor2Light5;
-			font-weight: normal;
+			font-family: $FontFamilyLatoRegular;
 			margin: 0px;
 		}
 		.react-select__indicators {

@@ -328,8 +328,8 @@
 				}
 			}
 			.search-no-record {
-				padding-top: 1em;
-				padding-bottom: 1em;
+				//padding-top: 1em;
+				//padding-bottom: 1em;
 				&.owner-search {
 					padding-top: 2em;
 					padding-bottom: 2em;
@@ -462,14 +462,8 @@
 		@include flex;
 		justify-content: space-between;
 		padding: 1.25em;
+
 		.user-info-details {
-			@include flex;
-		}
-		.MuiAvatar-colorDefault {
-			font-family: $FontFamilyLatoMedium;
-		}
-		.user-info-text {
-			margin-left: 0.75em;
 			a {
 				color: $primaryColor1;
 				text-decoration: underline;
@@ -715,6 +709,11 @@
 	}
 	.contribution-text {
 		cursor: pointer;
+		@include flex;
+		@include align-items(center);
+		svg {
+			margin-right: 3px;
+		}
 	}
 }
 

@@ -63,7 +63,7 @@
 						font-size: $fontSize4;
 						width: 30px;
 						height: 30px;
-						font-weight: normal;
+						font-family: $FontFamilyLatoRegular;
 					}
 				}
 			}
@@ -77,7 +77,7 @@
 		text-align: left;
 		margin-top: 0.625em;
 		.MuiTypography-subtitle1 {
-			font-weight: normal;
+			font-family: $FontFamilyLatoRegular;
 		}
 	}
 }

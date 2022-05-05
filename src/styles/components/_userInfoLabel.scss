@@ -3,12 +3,9 @@
 	@include align-items(flex-start);
 	.user-img {
 		margin-right: 10px;
-
 		.MuiAvatar-root {
 			width: 30px;
 			height: 30px;
-			font-size: $fontSize4;
-			font-family: $FontFamilyLatoMedium;
 			margin-top: 0.3125em;
 		}
 	}

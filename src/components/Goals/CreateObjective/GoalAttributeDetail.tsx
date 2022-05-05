@@ -28,12 +28,18 @@ import {
 	VirtualLinkContributorIcon,
 } from '../../../config/svg/CommonSvg';
 import { Enums } from '../../../config/enums';
-import { getMinDate, getRandomBackgroundColor, getRandomColor, getUserDetails, getUserName } from '../../../config/utils';
+import {
+	getMinDate,
+	getRandomBackgroundColor,
+	getRandomColor,
+	getUserDetails,
+	getUserName,
+} from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { OKRCKEditor } from '../../Common/OKRCKEditor';
 import { DownFilledArrow, SelectArrow } from '../../../config/svg/ArrowSvg';
-import { SearchOwnerPopover } from '../SearchOwnerPopover';
+import { SearchOwnerPopover } from './SearchOwnerPopover';
 import AlertDialog from '../../Common/Dialog';
 import { LinkObjectivePopover } from '../LinkObjectivePopover';
 import { TeamsOkr } from '../TeamsOkr/TeamsOkr';
@@ -1545,10 +1551,10 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																		<Box className='contributor-info'>
 																			<ListItemText
 																				className='contributor-name myself-owner'
-																				primary={`${selectedTeams[0].leaderFirstName} ${selectedTeams[0].leaderLastName}`}
+																				primary={`<Typography variant='h4'>${selectedTeams[0].leaderFirstName} ${selectedTeams[0].leaderLastName}</Typography>`}
 																				// secondary={<Typography variant='body2'>{t('mySelfLabel')}</Typography>}
 																			/>
-																			<Typography variant='body2'>{selectedTeams[0].leaderDesignation}</Typography>
+																			<Typography variant='subtitle2'>{selectedTeams[0].leaderDesignation}</Typography>
 																		</Box>
 																	</Box>
 																	{/* {goalsAttribute.goalTypeId === 1 && selectedTeams.length > 0 ? (

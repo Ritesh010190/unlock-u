@@ -57,7 +57,7 @@ body {
 	h6 {
 		color: $secondaryColor1;
 		font-size: $fontSize5;
-		line-height: $lineHeight4;
+		line-height: $lineHeight5;
 		font-family: $FontFamilyLatoBold;
 		text-transform: uppercase;
 	}
@@ -109,7 +109,7 @@ body {
 		font-style: italic;
 	}
 	.extra-bold-font {
-		font-family: $FontFamilyLatoBlack
+		font-family: $FontFamilyLatoBlack;
 	}
 	strong {
 		font-family: $FontFamilyLatoBold;

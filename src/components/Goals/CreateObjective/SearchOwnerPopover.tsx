@@ -1,8 +1,8 @@
 import React, { useState, useEffect, Fragment } from 'react';
 import { InputBase, ClickAwayListener, Box, Typography, Avatar, Chip } from '@material-ui/core';
-import noRecordFound from '../../images/search-placeholder.svg';
-import { SearchIcon, LinkDeleteIcon, SearchBlueIcon } from '../../config/svg/CommonSvg';
-import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../config/utils';
+import noRecordFound from '../../../images/search-placeholder.svg';
+import { SearchIcon, LinkDeleteIcon, SearchBlueIcon } from '../../../config/svg/CommonSvg';
+import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../../config/utils';
 
 export const SearchOwnerPopover: React.FC<any> = (props) => {
 	const {
@@ -113,20 +113,20 @@ export const SearchOwnerPopover: React.FC<any> = (props) => {
 										initial.options.map((option: any) => {
 											return (
 												<Fragment>
-													<Box onClick={(e) => linkSelectedOwner(option)} className='search-result'>
-														<Box className='search-user-img'>
+													<Box onClick={(e) => linkSelectedOwner(option)} className='user-info'>
+														<Box className='user-img'>
 															{option.imagePath ? (
 																<Avatar alt={`${option?.firstName} ${option?.lastName}`} src={option.imagePath} />
 															) : (
 																<Avatar>{getUserName(option)}</Avatar>
 															)}
 														</Box>
-														<Box className='search-user-info'>
-															<Box className='user-info'>
+														<Box className='user-info-details'>
+															<Box className='user-info-label'>
 																<Typography key={option.employeeId} className='info-details'>
 																	<Box>{`${option.firstName} ${option.lastName}`}</Box>
 																</Typography>
-																<Typography variant='body2' color='textSecondary'>
+																<Typography variant='subtitle2' color='textSecondary'>
 																	{option.designation}
 																</Typography>
 																{option?.self !== true && (

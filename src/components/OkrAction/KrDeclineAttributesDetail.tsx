@@ -81,25 +81,26 @@ export const KrDeclineAttributesDetail: React.FC<any> = (props) => {
 		<Box className='okr-drawer-content'>
 			<Box className='okr-drawer-content-inner'>
 				<form className='okr-attributes-form kr-decline-form' noValidate autoComplete='off'>
-					<Box className='decline-kr-row user-message-info'>
-						{sourceContributor && sourceContributor?.imagePath ? (
-							<Avatar alt={getFullName(sourceContributor)} src={sourceContributor?.imagePath} className='user-img' />
-						) : sourceContributor ? (
-							<Avatar
-								className='user-img'
-								style={{
-									backgroundColor: getRandomBackgroundColor(sourceContributor?.backGroundColorCode),
-									color: getRandomColor(sourceContributor?.colorCode),
-								}}
-							>
-								{getUserName(sourceContributor)}
-							</Avatar>
-						) : (
-							<></>
-						)}
-						<Box className='user-info'>
+					<Box className='decline-kr-row user-info'>
+						<Box className='user-img'>
+							{sourceContributor && sourceContributor?.imagePath ? (
+								<Avatar alt={getFullName(sourceContributor)} src={sourceContributor?.imagePath} />
+							) : sourceContributor ? (
+								<Avatar
+									style={{
+										backgroundColor: getRandomBackgroundColor(sourceContributor?.backGroundColorCode),
+										color: getRandomColor(sourceContributor?.colorCode),
+									}}
+								>
+									{getUserName(sourceContributor)}
+								</Avatar>
+							) : (
+								<></>
+							)}
+						</Box>
+						<Box className='user-info-details'>
 							<Typography variant='h4'>{sourceContributor ? getFullName(sourceContributor) : ''}</Typography>
-							<Typography variant='body2'>{`${sourceContributor?.designation}`}</Typography>
+							<Typography variant='subtitle2'>{`${sourceContributor?.designation}`}</Typography>
 						</Box>
 					</Box>
 					{orphanKRData?.assignmentTypeId === Enums.TWO ? (
@@ -194,27 +195,24 @@ export const KrDeclineAttributesDetail: React.FC<any> = (props) => {
 							<Typography className='message-trail-label'>Message</Typography>
 							<List className='message-trail-first-label' component='ul'>
 								<ListItem className='first-label-row'>
-									<Box className='user-message-info'>
-										{sourceContributor?.imagePath ? (
-											<Avatar
-												alt={getFullName(sourceContributor)}
-												src={sourceContributor?.imagePath}
-												className='user-img'
-											/>
-										) : (
-											<Avatar
-												className='user-img'
-												style={{
-													backgroundColor: getRandomBackgroundColor(sourceContributor?.backGroundColorCode),
-													color: getRandomColor(sourceContributor?.colorCode),
-												}}
-											>
-												{getUserName(sourceContributor)}
-											</Avatar>
-										)}
-										<Box className='user-info'>
+									<Box className='user-info'>
+										<Box className='user-info-img'>
+											{sourceContributor?.imagePath ? (
+												<Avatar alt={getFullName(sourceContributor)} src={sourceContributor?.imagePath} />
+											) : (
+												<Avatar
+													style={{
+														backgroundColor: getRandomBackgroundColor(sourceContributor?.backGroundColorCode),
+														color: getRandomColor(sourceContributor?.colorCode),
+													}}
+												>
+													{getUserName(sourceContributor)}
+												</Avatar>
+											)}
+										</Box>
+										<Box className='user-info-details'>
 											<Typography variant='h4'>{getFullName(sourceContributor)}</Typography>
-											<Typography variant='body2'>{`${sourceContributor?.designation}`}</Typography>
+											<Typography variant='subtitle2'>{`${sourceContributor?.designation}`}</Typography>
 											<Typography variant='body2'>{`Received on ${getMonthDate(
 												sourceContributor?.createdOnAssigner || new Date()
 											)}`}</Typography>

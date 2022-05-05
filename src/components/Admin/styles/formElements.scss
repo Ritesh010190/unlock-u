@@ -450,7 +450,7 @@ body.admin-body-class {
 		}
 		.dropdown-default__placeholder {
 			color: $primaryColor2Light5;
-			font-weight: normal;
+			font-family: $FontFamilyLatoRegular;
 		}
 		.dropdown-default__indicators {
 			.dropdown-default__indicator-separator,
@@ -600,7 +600,7 @@ body.admin-body-class {
 	}
 	.MuiTypography-subtitle1 {
 		color: $primaryColor2 !important;
-		font-weight: normal !important;
+		font-family: $FontFamilyLatoRegular !important;
 		margin: 0px !important;
 	}
 	.MuiPickersMonth-monthSelected {

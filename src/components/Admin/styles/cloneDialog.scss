@@ -52,7 +52,7 @@
 			.MuiGrid-item {
 				font-size: $fontSize4;
 				line-height: $lineHeight4;
-				font-weight: normal;
+				font-family: $FontFamilyLatoRegular;
 				color: $primaryColor2;
 				@include flex;
 				@include align-items(center);

@@ -129,7 +129,7 @@ const GlobalSearch = (props) => {
 		return (
 			<div className='search-no-record'>
 				<div className='no-record-message'>
-					<Typography variant='h4' component='h2'>
+					<Typography variant='h2' component='h2'>
 						{t('CommonOOPS')}
 					</Typography>
 					<Typography variant='h6'>{t('globalSearchNoRecord')}</Typography>
@@ -348,7 +348,7 @@ const GlobalSearch = (props) => {
 										{module === 'global' && (
 											<Box className='search-action'>
 												<Button
-													className='submitBtn btn-primary'
+													className='submitBtn btn-secondary'
 													color='primary'
 													onClick={(e) => changeRoute(e, 2, option)}
 												>

@@ -770,7 +770,7 @@ export const User: React.FC<any> = (props) => {
 												<></>
 											)}
 
-											<Box className='user-details'>
+											<Box className='user-info'>
 												{user && user.imagePath && user.imagePath.trim() !== '' ? (
 													<Avatar src={user.imagePath} />
 												) : user && user.firstName ? (

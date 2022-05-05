@@ -40,7 +40,7 @@
 			}
 			span {
 				font-size: 0.75em;
-				font-weight: 300;
+				font-family: $FontFamilyLatoThin;
 			}
 		}
 		ul {
@@ -285,7 +285,7 @@
 				border-right: 1px solid $primaryColor2;
 				line-height: 1;
 				strong {
-					font-weight: 700;
+					font-family: $FontFamilyLatoBold;
 				}
 				&:last-child {
 					border-right: none;

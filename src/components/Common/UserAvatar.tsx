@@ -63,7 +63,7 @@ export const UserAvatar: React.FC<any> = (props) => {
 								</Typography>
 							)}
 						</Typography>
-						<Typography className='secondary-text-div' variant='body2'>
+						<Typography className='secondary-text-div' variant='subtitle2'>
 							{userDetails.designation}
 						</Typography>
 					</div>

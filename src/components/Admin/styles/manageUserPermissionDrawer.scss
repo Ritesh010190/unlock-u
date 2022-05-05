@@ -6,9 +6,11 @@
 		margin-bottom: 2.1875em;
 		.user-img {
 			margin-right: 1.25em;
+			margin-top: 0;
 			.MuiAvatar-root {
 				width: 52px;
 				height: 52px;
+				font-size: $fontSize2;
 			}
 		}
 	}
