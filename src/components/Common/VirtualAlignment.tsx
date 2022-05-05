@@ -84,7 +84,7 @@ export const VirtualAlignment: React.FC<any> = (props) => {
 													<Typography variant='h4'>
 														{item.firstName} {item.lastName}
 													</Typography>
-													<Typography variant='body2'>{item.designation}</Typography>
+													<Typography variant='subtitle2'>{item.designation}</Typography>
 
 													<Box className='teams-chips'>
 														<Tooltip title={item.teamName} arrow>

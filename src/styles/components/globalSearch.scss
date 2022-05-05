@@ -49,9 +49,8 @@
 
 		.search-no-record {
 			height: 100%;
-			.MuiTypography-h4 {
-				font-weight: $fontBold;
-				text-transform: capitalize;
+			h2 {
+				margin-bottom: 0.5em;
 			}
 			img,
 			object {

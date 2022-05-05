@@ -560,8 +560,11 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								)}
 							</ListItemAvatar>
 							<Box className='contributor-info'>
-								<ListItemText className='contributor-name myself-owner' primary={`${teamData.teamName}`} />
-								<Typography variant='body2'>
+								<ListItemText
+									className='contributor-name myself-owner'
+									primary={<Typography variant='h4'>{teamData.teamName}</Typography>}
+								/>
+								<Typography variant='subtitle2'>
 									{teamData.teamMembersCount !== undefined && teamData.teamMembersCount !== 0 ? (
 										<span className='secondary-text-span'>{teamData.teamMembersCount} Members</span>
 									) : (

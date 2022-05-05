@@ -205,7 +205,8 @@ body {
 	.MuiAvatar-colorDefault {
 		background: $color-bg-info;
 		color: $color-tags;
-		font-size: $fontSize4;
+		font-size: $fontSize5;
+		font-weight: $fontBold;
 	}
 	.MuiSwitch-colorSecondary {
 		&.Mui-checked {
@@ -607,7 +608,7 @@ body {
 					max-width: 360px;
 					border-top: none;
 					z-index: 9;
-					.search-result {
+					.user-info {
 						padding: 0.875em 1em;
 						border-bottom: 1px solid $color-input-fieldLight4;
 						&:hover {
@@ -1382,27 +1383,9 @@ body {
 					content: '';
 				}
 				.dropdown-item {
-					.search-result {
+					.user-info {
 						padding-left: 1.875em;
 						border: none;
-						.search-user-info {
-							.MuiTypography-body1 {
-								font-weight: $fontMedium;
-							}
-						}
-					}
-				}
-			}
-			.search-no-record {
-				padding-top: 0;
-				padding-bottom: 0;
-				object {
-					max-width: 42%;
-				}
-				.no-record-message {
-					.MuiTypography-h3 {
-						font-size: 1em;
-						line-height: 1;
 					}
 				}
 			}
@@ -1662,6 +1645,7 @@ body {
 				.contributor-name {
 					@include flex;
 					align-items: center;
+					margin: 0;
 					.MuiTypography-body1 {
 						font-weight: $fontMedium;
 					}

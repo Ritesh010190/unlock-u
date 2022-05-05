@@ -84,7 +84,7 @@ const PeopleCard: React.FC<PeopleCardProps> = (props: any) => {
 							<Box className='contributor-people-info'>
 								<Typography variant='h4'>{`${data?.data.firstName} ${data?.data.lastName}`}</Typography>
 								{props.tabFilter !== 'peopleultracompact' && (
-									<Typography variant='body2'>{data?.data.designation}</Typography>
+									<Typography variant='subtitle2'>{data?.data.designation}</Typography>
 								)}
 							</Box>
 						</Box>

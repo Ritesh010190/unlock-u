@@ -319,10 +319,10 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 									<Box className='contributor-info'>
 										<ListItemText
 											className='contributor-name'
-											primary={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
+											primary={`<Typography variant='h4'>${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}</Typography>`}
 											secondary={<Typography variant='body2'>{t('mySelfLabel')}</Typography>}
 										/>
-										<Typography variant='body2'>{loggedInUserDetail.designation}</Typography>
+										<Typography variant='subtitle2'>{loggedInUserDetail.designation}</Typography>
 									</Box>
 								</Box>
 							</Box>

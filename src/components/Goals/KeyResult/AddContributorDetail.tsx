@@ -520,7 +520,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 							{contributorDetail && contributorDetail.length ? (
 								<Box className='contributor-people-info'>
 									<Typography variant='h4'>{`${contributorDetail[0]?.firstName} ${contributorDetail[0]?.lastName}`}</Typography>
-									<Typography variant='body2'>{contributorDetail[0]?.designation}</Typography>
+									<Typography variant='subtitle2'>{contributorDetail[0]?.designation}</Typography>
 								</Box>
 							) : (
 								<> </>

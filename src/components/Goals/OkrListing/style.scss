@@ -2651,7 +2651,7 @@ span.text-name {
 			border-radius: 6px;
 			max-height: 306px;
 			overflow: auto;
-			.search-result:hover {
+			.user-info:hover {
 				background-color: $color-hover;
 			}
 			.no-records-users {
@@ -2750,10 +2750,7 @@ span.text-name {
 	.link-objective-scroll {
 		margin-bottom: 9em;
 	}
-	.search-result {
-		display: flex;
-		cursor: pointer;
-	}
+
 	.search-user-img {
 		margin: 0.5em 1em 0.4em 1em;
 		display: flex;
@@ -2774,8 +2771,8 @@ span.text-name {
 		border-bottom: 1.4px solid $color-hover;
 	}
 	.search-user-close-icon {
-		margin-top: 1.18em;
-		margin-right: 0.8em;
+		margin-top: 0.625em;
+		margin-right: 0em;
 	}
 	.info-details {
 		display: flex;
@@ -2859,6 +2856,14 @@ span.text-name {
 }
 .link-objective-scroll {
 	margin-bottom: 9em;
+	.user-info {
+		padding: 0.3em 0.875em;
+		cursor: pointer;
+		.user-info-details {
+			@include flex;
+			flex: 1;
+		}
+	}
 }
 .link-objective-label {
 	color: $primaryColor1;
@@ -2886,16 +2891,6 @@ span.text-name {
 		margin-top: -3px;
 	}
 }
-.search-result {
-	.search-user-info {
-		p {
-			span.organization-leader-name {
-				color: $primaryColor1;
-				text-decoration: underline;
-			}
-		}
-	}
-}
 
 .owner-main {
 	position: relative;
@@ -2908,7 +2903,7 @@ span.text-name {
 			.search-user-info {
 				text-align: left;
 			}
-			.search-result {
+			.user-info {
 				padding-top: 0.3em;
 				padding-bottom: 0.3em;
 				.teams-chips {
@@ -3357,6 +3352,9 @@ span.text-name {
 					.contributor-user-details {
 						@include flex;
 						overflow: hidden;
+						.MuiAvatarGroup-avatar {
+							box-shadow: none;
+						}
 						.contributor-user-info {
 							overflow: hidden;
 							.MuiTypography-h4 {
@@ -3577,12 +3575,12 @@ body .MuiPopover-root {
 		}
 	}
 }
-.teams-select-all {
-	span {
-		font-weight: 500;
-		color: $primaryColor2;
-	}
-}
+// .teams-select-all {
+// 	span {
+// 		font-weight: 500;
+// 		color: $primaryColor2;
+// 	}
+// }
 .add-kr-textfield,
 .okr-drag-wrap {
 	.okr-field-actions {
