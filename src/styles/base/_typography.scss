@@ -58,7 +58,7 @@ body {
 		color: $secondaryColor1;
 		font-size: $fontSize5;
 		line-height: $lineHeight5;
-		font-weight: $FontFamilyLatoBold;
+		font-family: $FontFamilyLatoBold;
 		text-transform: uppercase;
 	}
 	.MuiTypography-body1,
@@ -76,6 +76,7 @@ body {
 		font-size: $fontSize5;
 		line-height: $lineHeight5;
 		color: $primaryColor2;
+		font-family: $FontFamilyLatoBold;
 	}
 	.MuiTypography-subtitle1 {
 		color: $secondaryColor1;

@@ -456,7 +456,7 @@ export default function AskFeedback(props) {
 								{isTeamsFeedback && objective && objective.teamName && (
 									<Box className='okr-tabpanel-card feedbackDrawer'>
 										<Box className='okr-tabpanel-card-top'>
-											<Box className='user-info user-info-team'>
+											<Box className='user-info user-team-info'>
 												<Box className='user-img'>
 													{objective?.teamLogo ? (
 														<Avatar alt={`${objective?.firstName} ${objective?.lastName}`} src={objective?.teamLogo} />

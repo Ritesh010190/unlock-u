@@ -999,7 +999,7 @@
 	@include flex;
 	.MuiTypography-body1 {
 		text-transform: uppercase;
-		color: $primaryColor2Light6;
+		//color: $primaryColor2Light6;
 		font-family: $FontFamilyLatoBold;
 		font-size: $fontSize6;
 		line-height: 1.6;
@@ -1014,7 +1014,7 @@
 		background-color: $color-hover;
 		@include border-radius(3px);
 		.MuiTypography-body1 {
-			color: $primaryColor2Light5;
+			//color: $primaryColor2Light5;
 		}
 		svg {
 			width: 12px;

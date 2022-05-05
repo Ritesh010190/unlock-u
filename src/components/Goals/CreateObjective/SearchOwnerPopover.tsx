@@ -123,7 +123,7 @@ export const SearchOwnerPopover: React.FC<any> = (props) => {
 														</Box>
 														<Box className='user-info-details'>
 															<Box className='user-info-label'>
-																<Typography key={option.employeeId} className='info-details'>
+																<Typography variant='h4' key={option.employeeId} className='info-details'>
 																	<Box>{`${option.firstName} ${option.lastName}`}</Box>
 																</Typography>
 																<Typography variant='subtitle2' color='textSecondary'>

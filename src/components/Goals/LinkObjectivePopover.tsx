@@ -183,7 +183,7 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 											</Box>
 											<Box className='user-info-details'>
 												<Box className='user-info-label'>
-													<Typography key={initial.selected.employeeId}>
+													<Typography variant='h4' key={initial.selected.employeeId}>
 														<Box>{`${initial.selected.firstName} ${initial.selected.lastName}`}</Box>
 													</Typography>
 													<Typography variant='subtitle2' color='textSecondary'>
@@ -251,7 +251,7 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 														</Box>
 														<Box className='user-info-details'>
 															<Box className='user-info-label'>
-																<Typography key={option.employeeId} className='info-details'>
+																<Typography variant='h4' key={option.employeeId} className='info-details'>
 																	{`${option.firstName} ${option.lastName}`}
 																</Typography>
 																<Typography variant='subtitle2' color='textSecondary'>

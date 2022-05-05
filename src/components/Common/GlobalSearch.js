@@ -339,7 +339,7 @@ const GlobalSearch = (props) => {
 									</Box>
 									<Box className='user-info-details'>
 										<Box className='user-info-label'>
-											<Typography key={option.employeeId}>
+											<Typography variant='h4' key={option.employeeId}>
 												<Highlighter search={props.text}>{`${option.firstName} ${option.lastName}`}</Highlighter>
 											</Typography>
 											<Typography variant='subtitle2'>{option.designation}</Typography>
