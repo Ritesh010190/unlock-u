@@ -161,7 +161,6 @@ export const ReplyPersonalFeedback = (props) => {
 		event.preventDefault();
 		event.stopPropagation();
 		try {
-			setLoader(true);
 			deleteJsonKey(replyFormData);
 			if (
 				Boolean(replyFormData) &&
@@ -171,6 +170,7 @@ export const ReplyPersonalFeedback = (props) => {
 				data.criteriaTypeId &&
 				data.feedbackDetailId
 			) {
+				setLoader(true);
 				const requestData = {
 					comments: replyFormData.sharedRemark,
 					feedbackDetailId: data.feedbackDetailId ? data.feedbackDetailId : 0,
@@ -252,39 +252,39 @@ export const ReplyPersonalFeedback = (props) => {
 										{Boolean(data.criteriaName)
 											? data.criteriaName
 											: Boolean(data.feedbackCriteriaName)
-											? data.feedbackCriteriaName
-											: ''}
+												? data.feedbackCriteriaName
+												: ''}
 									</InputLabel>
 									{data.criteriaTypeId === 1 ? (
 										<Box className='praise-area'>
 											{Boolean(data.criteriaFeedbackMappingResponses) &&
-											data.criteriaFeedbackMappingResponses &&
-											data.criteriaFeedbackMappingResponses.length
+												data.criteriaFeedbackMappingResponses &&
+												data.criteriaFeedbackMappingResponses.length
 												? data.criteriaFeedbackMappingResponses.map((praise) => (
-														<FeedbackPraiseRatingComponent
-															name={`feedbackPraise-${praise.criteriaName}`}
-															label={`${praise.criteriaName}`}
-															criteriaMasterId={praise.criteriaMasterId}
-															disable={true}
-															defaultValue={praise.score}
-														/>
-												  ))
+													<FeedbackPraiseRatingComponent
+														name={`feedbackPraise-${praise.criteriaName}`}
+														label={`${praise.criteriaName}`}
+														criteriaMasterId={praise.criteriaMasterId}
+														disable={true}
+														defaultValue={praise.score}
+													/>
+												))
 												: ''}
 										</Box>
 									) : (
 										<Box className='growth-opportuniy-area'>
 											{Boolean(data.criteriaFeedbackMappingResponses) &&
-											data.criteriaFeedbackMappingResponses &&
-											data.criteriaFeedbackMappingResponses.length
+												data.criteriaFeedbackMappingResponses &&
+												data.criteriaFeedbackMappingResponses.length
 												? data.criteriaFeedbackMappingResponses.map((growthOpportunity) => (
-														<FeedbackGrowthOpportunity
-															name={`feedbackGO-${growthOpportunity.criteriaName}`}
-															label={`${growthOpportunity.criteriaName}`}
-															criteriaMasterId={growthOpportunity.criteriaMasterId}
-															disable={true}
-															defaultValue={growthOpportunity.score}
-														/>
-												  ))
+													<FeedbackGrowthOpportunity
+														name={`feedbackGO-${growthOpportunity.criteriaName}`}
+														label={`${growthOpportunity.criteriaName}`}
+														criteriaMasterId={growthOpportunity.criteriaMasterId}
+														disable={true}
+														defaultValue={growthOpportunity.score}
+													/>
+												))
 												: ''}
 										</Box>
 									)}
@@ -308,23 +308,23 @@ export const ReplyPersonalFeedback = (props) => {
 						</ListItem>
 						{Boolean(data) && data?.feedbackComments && data.feedbackComments.length
 							? data.feedbackComments.map((comment) => (
-									<ListItem alignItems='flex-start' key={`comment${comment.commentId}`}>
-										<ListItemAvatar>
-											{comment.imagePath ? <Avatar src={comment.imagePath} /> : <Avatar>{getUserName(comment)}</Avatar>}
-										</ListItemAvatar>
-										<ListItemText
-											primary={`${comment.firstName} ${comment.lastName}`}
-											secondary={
-												<Fragment>
-													<Typography component='small' variant='body2'>
-														{getTime(comment.createdOn)}
-													</Typography>
-													<Typography component='span'>{comment.comment}</Typography>
-												</Fragment>
-											}
-										/>
-									</ListItem>
-							  ))
+								<ListItem alignItems='flex-start' key={`comment${comment.commentId}`}>
+									<ListItemAvatar>
+										{comment.imagePath ? <Avatar src={comment.imagePath} /> : <Avatar>{getUserName(comment)}</Avatar>}
+									</ListItemAvatar>
+									<ListItemText
+										primary={`${comment.firstName} ${comment.lastName}`}
+										secondary={
+											<Fragment>
+												<Typography component='small' variant='body2'>
+													{getTime(comment.createdOn)}
+												</Typography>
+												<Typography component='span'>{comment.comment}</Typography>
+											</Fragment>
+										}
+									/>
+								</ListItem>
+							))
 							: ''}
 						{isReply ? (
 							<form className='okr-form-fields' noValidate autoComplete='off'>
