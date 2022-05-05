@@ -20,7 +20,7 @@
 			font-size: $fontSize3;
 			line-height: $lineHeight2;
 			color: $primaryColor2;
-			font-family: $FontFamilyPrimary;
+			font-family: $FontFamilyLatoRegular;
 		}
 	}
 }
@@ -49,11 +49,11 @@
 			padding: 0px 7px;
 			height: auto;
 			font-size: $fontSize6;
-			font-weight: $fontBold;
+			font-family: $FontFamilyLatoBold;
 			line-height: $fontSize3;
 			.MuiTypography-h4 {
 				font-size: $fontSize6;
-				font-weight: $fontBold;
+				font-family: $FontFamilyLatoBold;
 				line-height: $fontSize3;
 				display: inline-block;
 				max-width: 300px;

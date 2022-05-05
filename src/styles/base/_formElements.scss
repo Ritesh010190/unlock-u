@@ -46,7 +46,7 @@ body {
 	.MuiInputBase-input,
 	.MuiAutocomplete-inputRoot[class*='MuiInput-root'] .MuiAutocomplete-input:first-child {
 		padding: 14px 0;
-		font-family: $FontFamilyPrimary !important;
+		font-family: $FontFamilyLatoRegular !important;
 		font-size: $fontSize3;
 		color: $primaryColor2;
 		line-height: $lineHeight2;
@@ -113,13 +113,12 @@ body {
 		padding: 0.417em 1em;
 		margin: 0;
 		color: $color-text-info;
-		font-weight: $fontBold;
+		font-family: $FontFamilyLatoBold;
 		background: $color-bg-info;
 		border: 1px solid $color-border-info;
 		@include border-radius(6px);
 		@include box-shadow(0px 10px 25px $primaryColor2Light2);
 		font-size: $fontSize5;
-		font-family: $FontFamilyPrimary;
 		@include flex;
 		&:before {
 			content: '';
@@ -373,10 +372,10 @@ body {
 	.note-text {
 		padding: 3.75em;
 		.MuiTypography-subtitle1 {
-			font-weight: $fontMedium;
+			font-family: $FontFamilyLatoMedium;
 			font-style: italic;
 			strong {
-				font-weight: $fontBold;
+				font-family: $FontFamilyLatoBold;
 			}
 		}
 	}
@@ -475,7 +474,7 @@ body {
 		}
 		.MuiTypography-body2 {
 			color: $secondaryColor1;
-			font-weight: $fontBold;
+			font-family: $FontFamilyLatoBold;
 			white-space: normal;
 		}
 	}
@@ -512,7 +511,7 @@ body {
 				}
 				.MuiTypography-body2 {
 					color: $secondaryColor1;
-					font-weight: $fontBold;
+					font-family: $FontFamilyLatoBold;
 					white-space: normal;
 				}
 				&:hover {
@@ -633,7 +632,7 @@ body {
 .days-short-text {
 	font-size: $fontSize5;
 	color: $primaryColor2Light5;
-	font-family: $FontFamilyPrimary;
+	font-family: $FontFamilyLatoRegular;
 	line-height: 12px;
 	display: inline-block;
 	margin-left: 5px;

@@ -24,7 +24,7 @@ const App = (props) => {
 	}, []);
 	const theme = createTheme({
 		typography: {
-			fontFamily: ['Lato', 'sans-serif'].join(','),
+			fontFamily: ['Lato-Regular'].join(','),
 		},
 	});
 	const { t } = useTranslation();

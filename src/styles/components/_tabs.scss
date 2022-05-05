@@ -8,10 +8,9 @@
 		min-height: 60px;
 		opacity: 1;
 		font-size: $fontSize3;
-		font-weight: $fontSemiBold;
+		font-family: $FontFamilyLatoSemibold;
 		line-height: 1.6875em;
 		margin: 0 0.5em;
-		font-family: $FontFamilyPrimary;
 		.MuiTab-wrapper {
 			@include flex;
 			@include align-items(center);
@@ -103,7 +102,7 @@
 			bottom: 0;
 		}
 		.MuiTab-root {
-			font-weight: $fontMedium;
+			font-family: $FontFamilyLatoMedium;
 			color: $secondaryColor1;
 			&.Mui-selected {
 				color: $primaryColor1;

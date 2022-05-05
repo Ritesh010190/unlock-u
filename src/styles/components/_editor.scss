@@ -26,7 +26,7 @@
 				border: 0;
 				.e-content {
 					// font-size: $fontSize4;
-					font-family: $FontFamilyPrimary;
+					font-family: $FontFamilyLatoRegular;
 					color: $primaryColor2;
 					//line-height: $lineHeight2;
 					max-height: 130px;
@@ -48,7 +48,7 @@
 				.rte-placeholder {
 					//padding: 0.714em 0 !important;
 					//font-size: $fontSize4;
-					font-family: $FontFamilyPrimary;
+					font-family: $FontFamilyLatoRegular;
 					color: $primaryColor2;
 					line-height: $lineHeight2;
 				}
@@ -83,7 +83,7 @@
 					@include transition-default;
 					border: 0px;
 					margin-right: 5px;
-					font-family: $FontFamilyPrimary;
+					font-family: $FontFamilyLatoRegular;
 					&:hover {
 						background: $primaryColor1;
 						color: $color-white;
@@ -109,7 +109,7 @@
 					border: 0px;
 					background: none;
 					@include transition-default;
-					font-family: $FontFamilyPrimary;
+					font-family: $FontFamilyLatoRegular;
 					&:hover {
 						background: none;
 						text-decoration: underline;
@@ -121,12 +121,12 @@
 				.e-linkheader,
 				.e-dlg-header,
 				.e-img-uploadwrap.e-droparea .e-rte-upload-text {
-					font-family: $FontFamilyPrimary;
+					font-family: $FontFamilyLatoRegular;
 				}
 
 				.e-input {
 					border-color: $color-input-fieldLight1;
-					font-family: $FontFamilyPrimary;
+					font-family: $FontFamilyLatoRegular;
 					color: $primaryColor2;
 					&:focus {
 						border-color: $primaryColor1;
@@ -135,7 +135,7 @@
 
 				.e-rte-label {
 					label {
-						font-family: $FontFamilyPrimary;
+						font-family: $FontFamilyLatoRegular;
 					}
 				}
 				.e-checkbox-wrapper {
@@ -197,7 +197,7 @@
 			padding: 0.625em 0.8125em;
 			cursor: pointer;
 			font-size: $fontSize3;
-			font-family: $FontFamilyPrimary;
+			font-family: $FontFamilyLatoRegular;
 			line-height: $lineHeight2;
 			@include flex;
 			.avatar-default {
@@ -228,7 +228,7 @@
 					color: $secondaryColor1;
 					font-size: $fontSize5;
 					line-height: $lineHeight5;
-					font-family: $FontFamilyPrimary;
+					font-family: $FontFamilyLatoRegular;
 					text-overflow: ellipsis;
 					overflow: hidden;
 				}
@@ -238,13 +238,13 @@
 				background: $color-hover;
 			}
 			span {
-				font-weight: $fontBold;
+				font-family: $FontFamilyLatoBold;
 			}
 			&.no-match {
 				cursor: default;
 			}
 			.menu-highlighted {
-				font-weight: $fontBold;
+				font-family: $FontFamilyLatoBold;
 			}
 		}
 	}

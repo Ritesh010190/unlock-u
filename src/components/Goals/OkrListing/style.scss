@@ -142,7 +142,7 @@
 							border: 1px solid $color-border-info;
 							.MuiChip-label {
 								font-size: $fontSize6 !important;
-								font-weight: $fontBold;
+								font-family: $FontFamilyLatoBold;
 								color: $color-tags;
 								line-height: $lineHeight5;
 								text-transform: uppercase;
@@ -755,7 +755,7 @@
 				border: 0px;
 			}
 			textarea {
-				font-weight: $fontMedium;
+				font-family: $FontFamilyLatoMedium;
 				border: 0px;
 			}
 		}
@@ -831,7 +831,7 @@
 		}
 		.MuiSelect-root {
 			font-size: $fontSize2;
-			font-weight: $fontMedium;
+			font-family: $FontFamilyLatoMedium;
 			line-height: $lineHeight2;
 			&:focus {
 				background-color: transparent;
@@ -897,7 +897,7 @@
 		font-size: $fontSize4;
 		font-style: italic;
 		color: $primaryColor2Light5;
-		font-weight: $fontMedium;
+		font-family: $FontFamilyLatoMedium;
 	}
 }
 .kr-add-objective,
@@ -1618,7 +1618,7 @@
 				color: $primaryColor2;
 				font-size: $fontSize5;
 				line-height: 18px;
-				font-weight: $fontBold;
+				font-family: $FontFamilyLatoBold;
 			}
 			.declined-text,
 			.accepted-text,
@@ -1785,7 +1785,7 @@
 		height: 85px;
 		@include custom-scrollbar;
 		strong {
-			font-weight: $fontBold;
+			font-family: $FontFamilyLatoBold;
 		}
 		a {
 			color: $primaryColor1;
@@ -1863,7 +1863,7 @@
 	border-radius: 0px !important;
 	border-bottom: 1.4px solid $color-input-fieldLight1 !important;
 	padding: 0 0 0.375em;
-	font-family: $FontFamilyPrimary !important;
+	font-family: $FontFamilyLatoRegular !important;
 	font-size: 1em;
 	color: $primaryColor2;
 	line-height: 22px;
@@ -2535,7 +2535,7 @@ span.text-name {
 					@include flex;
 					flex-direction: row;
 					font-size: $fontSize5;
-					font-weight: $fontMedium;
+					font-family: $FontFamilyLatoMedium;
 					color: $primaryColor2;
 					padding: 0em 0em 0.5em 2em;
 					&:after {
@@ -2809,7 +2809,7 @@ span.text-name {
 			cursor: default;
 			display: flex;
 			p {
-				font-weight: $fontMedium;
+				font-family: $FontFamilyLatoMedium;
 			}
 			span.virtualdeleteicon {
 				cursor: pointer;
@@ -3118,7 +3118,7 @@ span.text-name {
 		.rbt-input-main {
 			padding: 0 2em 0 2.5em;
 			height: 3em;
-			font-family: $FontFamilyPrimary;
+			font-family: $FontFamilyLatoRegular;
 			font-size: $fontSize4;
 			line-height: $lineHeight4;
 			color: $primaryColor2;
@@ -3178,7 +3178,7 @@ span.text-name {
 					.contributor-info {
 						.contributor-name {
 							.MuiTypography-body1 {
-								font-weight: $fontMedium;
+								font-family: $FontFamilyLatoMedium;
 							}
 						}
 					}
@@ -3192,7 +3192,7 @@ span.text-name {
 							margin-left: 0.5em;
 							padding: 0 0.5em;
 							font-size: $fontSize6;
-							font-weight: $fontBold;
+							font-family: $FontFamilyLatoBold;
 							background: $color-hover;
 							@include border-radius(3px);
 						}

@@ -96,8 +96,7 @@
 				.highcharts-axis-title {
 					text {
 						fill: $primaryColor2 !important;
-						font-weight: 300 !important;
-						font-family: $FontFamilyPrimary;
+						font-family: $FontFamilyLatoThin;
 						font-size: $fontSize5 !important;
 					}
 					.highcharts-legend-box {
@@ -362,8 +361,7 @@
 	align-items: center;
 	.bubble-label-1,
 	.bubble-label-2 {
-		font-weight: $fontRegular;
-		font-family: $FontFamilyPrimary;
+		font-family: $FontFamilyLatoRegular;
 	}
 	.bubble-label-1 {
 		font-size: $fontSize3;
