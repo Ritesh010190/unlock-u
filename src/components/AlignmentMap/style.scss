@@ -572,7 +572,7 @@
 	}
 	.btn-gray-chip {
 		box-shadow: none !important;
-		background: $primaryColor2Light2 !important;
+		//background: $primaryColor2Light2 !important;
 		cursor: text;
 		margin-right: 0.5em;
 	}
@@ -1458,9 +1458,7 @@
 	align-items: center;
 	position: relative;
 	cursor: pointer;
-	.MuiAvatar-root {
-		margin-right: 0.5625em;
-	}
+
 	.okr-tabpanel-card {
 		position: absolute;
 		top: -1em;

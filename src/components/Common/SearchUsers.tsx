@@ -396,7 +396,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 									</Box>
 									<Box className='user-info-details'>
 										<Box className='user-info-label'>
-											<Typography key={option.employeeId}>
+											<Typography variant='h4' key={option.employeeId}>
 												<Highlighter search={text}>{getLabelKey(option)}</Highlighter>
 												{option.self && (
 													<Typography component='span' className='myself-txt' variant='body2'>
@@ -404,7 +404,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 													</Typography>
 												)}
 											</Typography>
-											<Typography variant='subtitle2' color='textSecondary'>
+											<Typography variant='subtitle2'>
 												{option.searchType === 2 ? (
 													option.firstName ? (
 														<span>

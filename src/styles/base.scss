@@ -207,6 +207,12 @@ body {
 		color: $color-tags;
 		font-size: $fontSize5;
 		font-family: $FontFamilyLatoBold;
+		width: 30px;
+		height: 30px;
+	}
+	.MuiListItemAvatar-root {
+		min-width: auto;
+		margin-right: 0.625em;
 	}
 	.MuiSwitch-colorSecondary {
 		&.Mui-checked {
@@ -804,6 +810,9 @@ body {
 		> .contributor-owner,
 		> .MuiAvatar-colorDefault {
 			margin-right: 0.5em;
+			margin-top: 3px;
+			//width: 40px;
+			//height: 40px;
 		}
 		// &:hover {
 		// 	.contributor-details {
@@ -1651,7 +1660,7 @@ body {
 					}
 					.MuiListItemText-secondary {
 						padding: 0 0.625em 0 0.625em;
-						color: $primaryColor2Light5;
+						color: $primaryColor2;
 						background: $primaryColor2Light2;
 						font-size: 10px;
 						line-height: 16px;

@@ -2070,10 +2070,7 @@
 			padding-left: 0em;
 		}
 	}
-	&.dropdown-active {
-		.owner-info {
-		}
-	}
+
 	.MuiButton-root {
 		width: 30px;
 		height: 30px;
@@ -2083,7 +2080,8 @@
 			padding: 0;
 		}
 	}
-	.contributor-info {
+
+	.user-info-details {
 		.team-text-span {
 			padding: 0 0.625em;
 			background: #e3e5e5;
@@ -2094,7 +2092,7 @@
 			width: fit-content;
 		}
 		.secondary-text-span {
-			font-size: 12px;
+			font-size: $fontSize5;
 		}
 	}
 }
@@ -2207,10 +2205,10 @@
 		}
 	}
 }
-.teams-listing .MuiListItemText-root {
-	display: flex;
-	align-items: center;
-}
+// .teams-listing .MuiListItemText-root {
+// 	display: flex;
+// 	align-items: center;
+// }
 
 .teams-list .MuiCollapse-wrapperInner li::before {
 	content: '';
@@ -2303,11 +2301,6 @@
 }
 .owner-detail {
 	padding-bottom: 1.875em;
-	.teams-listing {
-		.contributor-info {
-			padding-left: 0em;
-		}
-	}
 }
 .teams-section-kr {
 	.teams-list {
@@ -3170,10 +3163,6 @@ span.text-name {
 					align-items: center;
 					.MuiListItemAvatar-root {
 						min-width: 40px;
-						.MuiAvatar-root {
-							width: 30px;
-							height: 30px;
-						}
 					}
 					.contributor-info {
 						.contributor-name {

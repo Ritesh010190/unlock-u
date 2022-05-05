@@ -752,7 +752,7 @@ export const OkrCard: React.FC<any> = (props) => {
 								onClick={(event: any) => viewSelectedTeamsOkr(event, team, team?.teamName)}
 							>
 								<Box className='okr-tabpanel-card-top'>
-									<Box className='user-info user-info-team'>
+									<Box className='user-info user-team-info'>
 										<Box className='user-img'>
 											{team?.teamLogo ? (
 												<Avatar alt={team.teamName} src={team?.teamLogo} />

@@ -32,7 +32,7 @@ export const UserAvatar: React.FC<any> = (props) => {
 							))}
 					</div>
 					<div className='contributor-info'>
-						<Typography variant='body1' className='user-info-label'>
+						<Typography variant='h4' className='user-info-label'>
 							<p>{userDetails.fullName ? userDetails.fullName : userDetails.firstName + ' ' + userDetails.lastName}</p>
 							{showParentTag && (
 								<Typography variant='body2' className='parent-label'>

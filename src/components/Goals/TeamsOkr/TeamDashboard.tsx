@@ -125,7 +125,7 @@ export const TeamsDashboard: React.FC<any> = (props) => {
 		<Box className='progress-cards team-progress-cards' id='dashboard'>
 			<Box className='okr-tabpanel-card'>
 				<Box className='okr-tabpanel-card-top'>
-					<Box className='user-info user-info-team'>
+					<Box className='user-info user-team-info'>
 						<Box className='user-img'>
 							{teamsOKRDetails?.teamLogo ? (
 								<Avatar
