@@ -88,7 +88,7 @@
 		.add-objective {
 			width: 85%;
 			textarea {
-				font-weight: $fontMedium;
+				font-family: $FontFamilyLatoMedium;
 			}
 		}
 	}
@@ -96,13 +96,13 @@
 		margin-bottom: 0.5em;
 		min-height: 6.5em;
 		padding: 1em 0;
-		background: rgba(241, 243, 244, 0.5);
+		background: $color-bg-tag;
 		border-radius: 6px;
 		@include transition-default;
 		@include animation(slide-down 1s);
 
 		&:hover {
-			background-color: $color-bg-tag;
+			background-color: $color-hover;
 		}
 		.create-obj-col {
 			min-height: 4em;
@@ -142,10 +142,10 @@
 				margin-right: 5px;
 			}
 			&.delete-btn {
-				color: $primaryColor2Light5;
+				color: $primaryColor2;
 				svg {
 					path {
-						fill: $primaryColor2Light5;
+						fill: $primaryColor2;
 					}
 				}
 			}

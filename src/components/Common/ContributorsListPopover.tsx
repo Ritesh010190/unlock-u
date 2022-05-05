@@ -326,12 +326,14 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 													loginUserAvatar?.lastName &&
 													(loginUserAvatar?.firstName + loginUserAvatar?.lastName).length > 15 ? (
 														<Tooltip title={loginUserAvatar?.firstName + ' ' + loginUserAvatar?.lastName} arrow>
-															<Typography className='tooltip-text' component='span' variant='inherit'>
+															<Typography className='tooltip-text' component='span' variant='h4'>
 																{loginUserAvatar?.firstName + ' ' + loginUserAvatar?.lastName}
 															</Typography>
 														</Tooltip>
 													) : (
-														`${loginUserAvatar?.firstName} ${loginUserAvatar?.lastName}`
+														<Typography variant='h4'>
+															{loginUserAvatar?.firstName} {loginUserAvatar?.lastName}
+														</Typography>
 													)
 												}
 												secondary={
@@ -355,19 +357,19 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 											{props.viewType === 'okrList' ? (
 												okrOwnerInfo && okrOwnerInfo.length > 25 ? (
 													<Tooltip title={okrOwnerInfo} arrow>
-														<Typography variant='body2'>{okrOwnerInfo.substring(0, 25) + '...'}</Typography>
+														<Typography variant='subtitle2'>{okrOwnerInfo.substring(0, 25) + '...'}</Typography>
 													</Tooltip>
 												) : (
-													<Typography variant='body2'>{okrOwnerInfo}</Typography>
+													<Typography variant='subtitle2'>{okrOwnerInfo}</Typography>
 												)
 											) : loginUserAvatar?.designation && loginUserAvatar?.designation.length > 25 ? (
 												<Tooltip title={loginUserAvatar.designation} arrow>
-													<Typography variant='body2'>
+													<Typography variant='subtitle2'>
 														{loginUserAvatar.designation.substring(0, 25) + '...'}
 													</Typography>
 												</Tooltip>
 											) : (
-												<Typography variant='body2'>{loginUserAvatar?.designation}</Typography>
+												<Typography variant='subtitle2'>{loginUserAvatar?.designation}</Typography>
 											)}
 										</Box>
 									</Box>
@@ -424,12 +426,14 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 																item?.lastName &&
 																(item?.firstName + item?.lastName).length > 15 ? (
 																	<Tooltip title={item?.firstName + ' ' + item?.lastName} arrow>
-																		<Typography className='tooltip-text' component='span' variant='inherit'>
+																		<Typography className='tooltip-text' component='span' variant='h4'>
 																			{item?.firstName + ' ' + item?.lastName}
 																		</Typography>
 																	</Tooltip>
 																) : (
-																	`${item?.firstName} ${item?.lastName}`
+																	<Typography variant='h4'>
+																		{item?.firstName} {item?.lastName}
+																	</Typography>
 																)
 															}
 															secondary={`${
@@ -444,10 +448,10 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 														/>
 														{item?.designation && item?.designation.length > 25 ? (
 															<Tooltip title={item.designation} arrow>
-																<Typography variant='body2'>{item.designation.substring(0, 25) + '...'}</Typography>
+																<Typography variant='subtitle2'>{item.designation.substring(0, 25) + '...'}</Typography>
 															</Tooltip>
 														) : (
-															<Typography variant='body2'>{item?.designation}</Typography>
+															<Typography variant='subtitle2'>{item?.designation}</Typography>
 														)}
 														{showTeamDetails && item.teamName && (
 															<Box className='teams-chips'>

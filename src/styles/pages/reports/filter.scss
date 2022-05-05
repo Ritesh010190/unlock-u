@@ -97,7 +97,7 @@
 				margin-top: -5px;
 				.MuiTypography-body1 {
 					font-size: $fontSize5 !important;
-					font-weight: $fontBold !important;
+					font-family: $FontFamilyLatoBold !important;
 					text-transform: uppercase;
 					color: $secondaryColor1;
 					text-overflow: ellipsis;
@@ -190,7 +190,7 @@
 						height: 30px;
 						@include border-radius(168px);
 						font-size: $fontSize4;
-						font-weight: $fontBold;
+						font-family: $FontFamilyLatoBold;
 						text-transform: uppercase;
 					}
 				}

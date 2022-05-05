@@ -27,7 +27,7 @@
 			padding: 0.5em 1.25em;
 		}
 		.primary-text {
-			//font-weight: $fontBold;
+			//font-family: $FontFamilyLatoBold;
 			line-height: $lineHeight4;
 		}
 		.secondary-text {
@@ -53,7 +53,7 @@
 				cursor: pointer;
 				.primary-text {
 					font-size: $fontSize3;
-					font-weight: $fontMedium;
+					font-family: $FontFamilyLatoMedium;
 					line-height: $lineHeight2;
 					padding: 0;
 				}
@@ -61,7 +61,7 @@
 					color: $secondaryColor1;
 					font-size: $fontSize6;
 					line-height: $lineHeight3;
-					font-weight: $fontBold;
+					font-family: $FontFamilyLatoBold;
 					text-transform: uppercase;
 					padding: 0;
 				}
@@ -78,51 +78,18 @@
 	.userCount {
 		padding: 1.25em 0.75em 0;
 	}
-	.users-list-head {
+	.okr-list-panel-head {
 		padding: 1em 0.75em 1.25em;
 		.MuiList-root {
-			@include flex;
-			@include align-items(center);
-
 			.MuiListItem-gutters {
 				padding: 0 0 0 1.25em;
 				position: relative;
 				&.user-col1 {
 					width: 49%;
 					padding-left: 0;
-					&::before {
-						display: none;
-					}
 				}
 				&.user-col2 {
 					width: 50%;
-					//padding-left: 1.25em;
-				}
-				&:before {
-					content: '';
-					width: 2px;
-					height: 0.8125em;
-
-					background: linear-gradient(to bottom, $primaryColor2Light3 0%, $primaryColor1 100%);
-					opacity: 0.2;
-					position: absolute;
-					left: 0;
-				}
-				.sortable-label {
-					@include flex;
-					@include align-items(center);
-					cursor: pointer;
-					svg {
-						max-width: 1em;
-						max-height: 0.9em;
-						margin-left: 0.25em;
-						@include transition(0.5s);
-					}
-					&.desc {
-						svg {
-							@include transform(rotate(-180deg));
-						}
-					}
 				}
 			}
 		}
@@ -158,10 +125,6 @@
 						}
 					}
 					.MuiAvatar-root {
-						width: 30px;
-						height: 30px;
-						margin-right: 0.9375em;
-						margin-top: 6px;
 						img {
 							@include border-radius(50%);
 						}
@@ -197,7 +160,7 @@
 
 	/**user listing 3 column**/
 	&.users-listing-three-col {
-		.users-list-head {
+		.okr-list-panel-head {
 			.MuiList-root {
 				.MuiListItem-gutters {
 					&.user-col1 {

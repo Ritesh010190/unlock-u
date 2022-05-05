@@ -31,12 +31,11 @@
 
 /*matrial overwrite css*/
 body.admin-body-class {
-	font-family: $FontFamilyPrimary !important;
-	font-weight: $fontRegular;
+	font-family: $FontFamilyLatoRegular;
 	line-height: $lineHeight2;
 	background: $secondaryColor2;
 	.MuiAvatar-colorDefault {
-		font-family: $FontFamilyPrimary;
+		font-family: $FontFamilyLatoRegular;
 	}
 	.MuiListItemIcon-root {
 		min-width: auto;
@@ -53,9 +52,8 @@ body.admin-body-class {
 		height: auto;
 		.MuiChip-label {
 			font-size: $fontSize6;
-			font-weight: $fontBold;
+			font-family: $FontFamilyLatoBold;
 			line-height: $lineHeight3;
-			font-family: $FontFamilyPrimary;
 			padding: 0px;
 			display: block;
 			text-align: center;
@@ -80,7 +78,7 @@ body.admin-body-class {
 				border: 1.4px solid $color-white;
 				color: $color-threshold;
 				background: $secondaryColor2;
-				font-weight: $fontBold;
+				font-family: $FontFamilyLatoBold;
 				font-size: $fontSize6;
 				line-height: 24px;
 				width: 26px;
@@ -298,7 +296,7 @@ body.admin-body-class {
 					text-transform: uppercase;
 					color: $primaryColor1;
 					font-size: $fontSize5;
-					font-weight: $fontBold;
+					font-family: $FontFamilyLatoBold;
 					text-decoration: none;
 					svg {
 						margin-right: 0.25em;
@@ -365,7 +363,7 @@ body.admin-body-class {
 							margin: 0px;
 							padding-bottom: 0;
 							strong {
-								font-weight: $fontBold;
+								font-family: $FontFamilyLatoBold;
 							}
 						}
 						.delete-confirm-text {
@@ -392,15 +390,6 @@ body.admin-body-class {
 .disp-flex {
 	display: flex;
 }
-
-// .admin-user-tab {
-// 	.user-listing-head,
-// 	.navbar,
-// 	.wrapper-container {
-// 		padding-left: 60px !important;
-// 		padding-right: 60px !important;
-// 	}
-// }
 .admin-org-tab {
 	.organization-wrapper {
 		.navbar {
@@ -411,14 +400,6 @@ body.admin-body-class {
 			padding-left: 20px !important;
 			padding-right: 20px !important;
 		}
-	}
-}
-
-/** user detail css start here**/
-.user-detail {
-	@include flex;
-	.user-avatar {
-		margin-right: 1.25em;
 	}
 }
 

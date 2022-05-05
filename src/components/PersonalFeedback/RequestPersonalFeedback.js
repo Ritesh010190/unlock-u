@@ -479,10 +479,10 @@ const RequestPersonalFeedback = (props) => {
 														<Avatar>{getUserName(data)}</Avatar>
 													)}
 													<Box>
-														<Typography>
+														<Typography variant='h4'>
 															{data.firstName} {data.lastName}
 														</Typography>
-														<Typography variant='body2'>{data.designation}</Typography>
+														<Typography variant='subtitle2'>{data.designation}</Typography>
 													</Box>
 												</Box>
 												<Box className='personal-feed-col2'>
@@ -560,10 +560,10 @@ const RequestPersonalFeedback = (props) => {
 														<Avatar>{getUserName(data)}</Avatar>
 													)}
 													<Box>
-														<Typography>
+														<Typography variant='h4'>
 															{data.firstName} {data.lastName}
 														</Typography>
-														<Typography variant='body2'>{data.designation}</Typography>
+														<Typography variant='subtitle2'>{data.designation}</Typography>
 													</Box>
 												</Box>
 												<Box className='personal-feed-col2'>

@@ -1,7 +1,7 @@
 body {
 	//button default css
 	.MuiButton-root {
-		font-family: $FontFamilyPrimary !important;
+		font-family: $FontFamilyLatoRegular !important;
 		letter-spacing: unset;
 		font-size: $fontSize3;
 		text-transform: unset;
@@ -33,7 +33,7 @@ body {
 		}
 		&.Mui-disabled {
 			background-color: $color-hover;
-			color: $color-hover;
+			color: $color-connected-line;
 			box-shadow: none !important;
 		}
 	}
@@ -53,7 +53,7 @@ body {
 		}
 		&.Mui-disabled {
 			background-color: $color-hover;
-			color: $color-hover;
+			color: $color-connected-line;
 			box-shadow: none !important;
 		}
 	}
@@ -88,7 +88,7 @@ body {
 		height: auto;
 		line-height: inherit;
 		font-size: $fontSize5;
-		font-weight: $fontBold;
+		font-family: $FontFamilyLatoBold;
 		color: $primaryColor1;
 		text-transform: uppercase !important;
 		&:hover {
@@ -107,7 +107,7 @@ body {
 		color: $primaryColor2;
 		font-size: $fontSize5;
 		line-height: $lineHeight5;
-		font-weight: $fontBold;
+		font-family: $FontFamilyLatoBold;
 		text-transform: uppercase !important;
 		padding: 0.375em 1.4375em;
 		opacity: 0.5;
@@ -300,7 +300,7 @@ body {
 		background: $primaryColor1;
 		font-size: $fontSize5;
 		line-height: 20px;
-		font-weight: $fontBold;
+		font-family: $FontFamilyLatoBold;
 		box-shadow: none;
 		border-radius: 0.1875em;
 		@include transition-default;
@@ -330,11 +330,11 @@ body {
 	}
 	.btn-gray-chip {
 		padding: 0 12px 0 10px;
-		color: $primaryColor2Light5;
+		color: $primaryColor2;
 		background: $primaryColor2Light2;
 		font-size: $fontSize5;
 		line-height: 20px;
-		font-weight: $fontBold;
+		font-family: $FontFamilyLatoBold;
 		box-shadow: none;
 		border-radius: 0.1875em;
 		@include transition-default;

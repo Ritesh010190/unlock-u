@@ -136,7 +136,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 	const fetchTeamsAlignmentMap = () => {
 		if (tabValue === 1 && ['relaxed', 'compact', 'ultracompact'].indexOf(tabFilter) > -1) {
 			// calling all teams API if not in store to show red dot on all tabs
-			if (!alignResult.okrViewResponses || !alignResult.okrViewResponses.length) {
+			if (!alignResult || !alignResult.length) {
 				const endpoint = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 				props.getAlignmentList(endpoint);
 			}
@@ -313,7 +313,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 
 	const setDataUpdated = () => {};
 	const setIsSaveDisabled = () => {};
-	
+
 	return (
 		<Fragment>
 			<Box className='tabpanel-inner'>
@@ -321,9 +321,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 					<Fragment>
 						{tabFilter === 'relaxed' || tabFilter === 'compact' || tabFilter === 'ultracompact' ? (
 							<Box className='relaxed-tab'>
-								{alignStatus === 'success' &&
-								alignResult.okrViewResponses &&
-								alignResult.okrViewResponses.length > 0 ? (
+								{alignStatus === 'success' && alignResult && alignResult.length > 0 ? (
 									<RelaxedMap
 										{...props}
 										userDetail={userDetail}
@@ -555,7 +553,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 					</Fragment>
 				) : tabValue === 1 ? (
 					<Fragment>
-						{teamStatus === 'success' && teamResult?.okrViewResponses && teamResult?.okrViewResponses?.length > 0 ? (
+						{teamStatus === 'success' && teamResult && teamResult.length > 0 ? (
 							<Box className='relaxed-tab'>
 								{tabFilter === 'relaxed' ? (
 									<TeamMap

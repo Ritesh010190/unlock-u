@@ -20,9 +20,6 @@ $secondaryColor1: #738fb5;
 $secondaryColor2: #e5f0ff;
 
 /*Other Colors*/
-$color-white: #ffffff;
-$color-whiteLight1: rgba($color-white, 0.5);
-$color-whiteLight2: rgba($color-white, 0.2);
 $color-bg-form: #f4f8ff;
 $color-bg-info: #ffeded;
 $color-bg-teamstag: #f7f7f7;
@@ -32,6 +29,9 @@ $color-border-tileLight1: rgba(206, 227, 255, 0.9);
 $color-border-info: #f3c3c3;
 $color-text-selection: #debdff;
 $color-text-info: #ff0000;
+$color-white: #ffffff;
+$color-whiteLight1: rgba($color-white, 0.5);
+$color-whiteLight2: rgba($color-white, 0.2);
 $color-tags: #cb6228;
 $color-completed: #0cbc74;
 $color-threshold: #416390;
@@ -60,8 +60,8 @@ $color-bg-teamtag-selected: #d3e0ea;
 $color-bg-tabscroller: #f8f9fb;
 $color-bg-filterbtn: #deecfe;
 $color-bg-loader: #dcdbdc;
-$color-bg-radial-report: #f9fbff;
-$color-bg-slider: #eeeeee;
+$color-bg-radial-report: rgba(244, 248, 255, 0.5);
+$color-bg-slider: #e3e6ea;
 $color-bg-profile: rgba(212, 223, 237, 1);
 $color-bg-krscore: #f8f9fa;
 $color-border-krscore: #e1e1e2;
@@ -70,7 +70,13 @@ $color-checked-in-missed: #d7d7d7;
 $color-editor-bar: #fafafa;
 $color-bubble: rgba(227, 242, 250, 0.9);
 
-$FontFamilyPrimary: 'Lato', sans-serif;
+$FontFamilyLatoThin: 'Lato-Thin';
+$FontFamilyLatoRegular: 'Lato-Regular';
+$FontFamilyLatoMedium: 'Lato-Medium';
+$FontFamilyLatoSemibold: 'Lato-Semibold';
+$FontFamilyLatoBold: 'Lato-Bold';
+$FontFamilyLatoBlack: 'Lato-Black';
+
 $FontOther: 'indie_flowerregular';
 
 $fontSize1: 26px;
@@ -79,12 +85,6 @@ $fontSize3: 16px;
 $fontSize4: 14px;
 $fontSize5: 12px;
 $fontSize6: 10px;
-
-$fontExtraBold: 900;
-$fontBold: 700;
-$fontSemiBold: 600;
-$fontMedium: 500;
-$fontRegular: 400;
 
 $lineHeight1: 30px;
 $lineHeight2: 22px;

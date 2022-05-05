@@ -2,24 +2,25 @@
 /**manage user permission drawer**/
 .mng-perm-top {
 	padding: 0 3.75em;
-	.user-detail {
+	.user-info {
 		margin-bottom: 2.1875em;
-		.user-avatar {
-			width: 52px;
-			height: 52px;
-		}
-		.user-info {
-			.MuiTypography-subtitle2 {
-				font-size: $fontSize5;
+		.user-img {
+			margin-right: 1.25em;
+			margin-top: 0;
+			.MuiAvatar-root {
+				width: 52px;
+				height: 52px;
+				font-size: $fontSize2;
 			}
 		}
 	}
+
 	.role-description {
 		p {
 			font-size: $fontSize3;
 			line-height: $lineHeight2;
 			color: $primaryColor2;
-			font-family: $FontFamilyPrimary;
+			font-family: $FontFamilyLatoRegular;
 		}
 	}
 }
@@ -48,11 +49,11 @@
 			padding: 0px 7px;
 			height: auto;
 			font-size: $fontSize6;
-			font-weight: $fontBold;
+			font-family: $FontFamilyLatoBold;
 			line-height: $fontSize3;
 			.MuiTypography-h4 {
 				font-size: $fontSize6;
-				font-weight: $fontBold;
+				font-family: $FontFamilyLatoBold;
 				line-height: $fontSize3;
 				display: inline-block;
 				max-width: 300px;

@@ -320,7 +320,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 							<ListItem className='user-col1'>
 								<Typography
 									variant='body2'
-									className={sortingColumn === 'firstName' ? `sortTitle ${sortOrder}` : 'sortTitle asc'}
+									className={sortingColumn === 'firstName' ? `sort-title ${sortOrder}` : 'sort-title asc'}
 									onClick={(e) => sortContributorsList(e, 'firstName')}
 								>
 									<span className='sortable-label'>
@@ -331,7 +331,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 							<ListItem className='user-col2'>
 								<Typography
 									variant='body2'
-									className={sortingColumn === 'targetValue' ? `sortTitle ${sortOrder}` : 'sortTitle asc'}
+									className={sortingColumn === 'targetValue' ? `sort-title ${sortOrder}` : 'sort-title asc'}
 									onClick={(e) => sortContributorsList(e, 'targetValue')}
 								>
 									<span className='sortable-label'>
@@ -343,7 +343,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 							<ListItem className='user-col3'>
 								<Typography
 									variant='body2'
-									className={sortingColumn === 'dueDate' ? `sortTitle ${sortOrder}` : 'sortTitle asc'}
+									className={sortingColumn === 'dueDate' ? `sort-title ${sortOrder}` : 'sort-title asc'}
 									onClick={(e) => sortContributorsList(e, 'dueDate')}
 								>
 									<span className='sortable-label'>
@@ -355,7 +355,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 							<ListItem className='user-col4'>
 								<Typography
 									variant='body2'
-									className={sortingColumn === 'krStatusName' ? `sortTitle ${sortOrder}` : 'sortTitle asc'}
+									className={sortingColumn === 'krStatusName' ? `sort-title ${sortOrder}` : 'sort-title asc'}
 									onClick={(e) => sortContributorsList(e, 'krStatusName')}
 								>
 									<span className='sortable-label'>
@@ -400,7 +400,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 														<Typography variant='h4'>
 															{item.fullName ? item.fullName : `${item?.firstName} ${item?.lastName}`}
 														</Typography>
-														<Typography variant='body2'>{item.designation}</Typography>
+														<Typography variant='subtitle2'>{item.designation}</Typography>
 														{item && item.teamName && (
 															<Box className='teams-chips'>
 																{item?.isExternal && (
@@ -554,7 +554,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 																		)}
 																		<Box className='user-info'>
 																			<Typography variant='h4'>{`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}</Typography>
-																			<Typography variant='body2'>{loggedInUserDetail.designation}</Typography>
+																			<Typography variant='subtitle2'>{loggedInUserDetail.designation}</Typography>
 																			<Typography variant='body2'>
 																				{t('sentOn')}{' '}
 																				{expandContributor.createdOnAssigner &&
@@ -593,7 +593,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 																				)}
 																				<Box className='user-info'>
 																					<Typography variant='h4'>{`${expandContributor.firstName} ${expandContributor.lastName}`}</Typography>
-																					<Typography variant='body2'>{expandContributor.designation}</Typography>
+																					<Typography variant='subtitle2'>{expandContributor.designation}</Typography>
 																					<Typography variant='body2'>
 																						{t('receivedOn')}{' '}
 																						{expandContributor.createdOnAssigner &&
@@ -643,7 +643,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 																		)}
 																		<Box className='user-info'>
 																			<Typography variant='h4'>{`${expandContributor.firstName} ${expandContributor.lastName}`}</Typography>
-																			<Typography variant='body2'>{expandContributor.designation}</Typography>
+																			<Typography variant='subtitle2'>{expandContributor.designation}</Typography>
 																			<Typography variant='body2'>
 																				{t('receivedOn')}{' '}
 																				{expandContributor.createdOnAssigner &&

@@ -298,31 +298,33 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 						<Box className='okr-assign-btn-grp kr-assign-contributor-attr owner-detail'>
 							<Box className='kr-field-row assigned-btn'>
 								<FormLabel component='legend'>{t('OKROwnerDetails')}</FormLabel>
-								<Box className=' teams-listing'>
-									<ListItemAvatar>
-										{loggedInUserDetail && loggedInUserDetail.imagePath ? (
-											<Avatar
-												className='avatar-default'
-												alt={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
-												src={loggedInUserDetail.imagePath}
+								<Box className='teams-listing'>
+									<Box className='user-info'>
+										<Box className='user-img'>
+											{loggedInUserDetail && loggedInUserDetail.imagePath ? (
+												<Avatar
+													className='avatar-default'
+													alt={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
+													src={loggedInUserDetail.imagePath}
+												/>
+											) : (
+												<Avatar className='avatar-default'>
+													{getUserName({
+														firstName: loggedInUserDetail.firstName,
+														lastName: loggedInUserDetail.lastName,
+														fullName: loggedInUserDetail.fullname,
+													})}
+												</Avatar>
+											)}
+										</Box>
+										<Box className='user-info-details'>
+											<ListItemText
+												className='contributor-name'
+												primary={`<Typography variant='h4'>${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}</Typography>`}
+												secondary={<Typography variant='body2'>{t('mySelfLabel')}</Typography>}
 											/>
-										) : (
-											<Avatar className='avatar-default'>
-												{getUserName({
-													firstName: loggedInUserDetail.firstName,
-													lastName: loggedInUserDetail.lastName,
-													fullName: loggedInUserDetail.fullname,
-												})}
-											</Avatar>
-										)}
-									</ListItemAvatar>
-									<Box className='contributor-info'>
-										<ListItemText
-											className='contributor-name'
-											primary={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
-											secondary={<Typography variant='body2'>{t('mySelfLabel')}</Typography>}
-										/>
-										<Typography variant='body2'>{loggedInUserDetail.designation}</Typography>
+											<Typography variant='subtitle2'>{loggedInUserDetail.designation}</Typography>
+										</Box>
 									</Box>
 								</Box>
 							</Box>

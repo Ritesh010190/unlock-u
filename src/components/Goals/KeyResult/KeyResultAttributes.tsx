@@ -540,34 +540,36 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					<Typography ref={okrTeamDetailsRef} className='kr-field-row assigned-btn'>
 						{/* <FormLabel component='legend'>{t('okrTeamDetails')}</FormLabel> */}
 						<Box className='teams-listing'>
-							<ListItemAvatar>
-								{teamData.teamLogo ? (
-									<Avatar className='avatar-default' alt={`${teamData.teamName}`} src={teamData.teamLogo} />
-								) : (
-									<Avatar
-										className='avatar-default'
-										style={{
-											backgroundColor: getRandomBackgroundColor(teamData.backGroundColorCode),
-											color: getRandomColor(teamData.colorCode),
-										}}
-									>
-										{getUserName({
-											firstName: '',
-											lastName: '',
-											fullName: teamData.teamName,
-										})}
-									</Avatar>
-								)}
-							</ListItemAvatar>
-							<Box className='contributor-info'>
-								<ListItemText className='contributor-name myself-owner' primary={`${teamData.teamName}`} />
-								<Typography variant='body2'>
-									{teamData.teamMembersCount !== undefined && teamData.teamMembersCount !== 0 ? (
-										<span className='secondary-text-span'>{teamData.teamMembersCount} Members</span>
+							<Box className='user-info user-team-info'>
+								<Box className='user-img'>
+									{teamData.teamLogo ? (
+										<Avatar className='avatar-default' alt={`${teamData.teamName}`} src={teamData.teamLogo} />
 									) : (
-										<span className='secondary-text-span'>No Member</span>
+										<Avatar
+											className='avatar-default'
+											style={{
+												backgroundColor: getRandomBackgroundColor(teamData.backGroundColorCode),
+												color: getRandomColor(teamData.colorCode),
+											}}
+										>
+											{getUserName({
+												firstName: '',
+												lastName: '',
+												fullName: teamData.teamName,
+											})}
+										</Avatar>
 									)}
-								</Typography>
+								</Box>
+								<Box className='user-info-details'>
+									<Typography variant='h4'>{teamData.teamName}</Typography>
+									<Typography variant='subtitle2'>
+										{teamData.teamMembersCount !== undefined && teamData.teamMembersCount !== 0 ? (
+											<span className='secondary-text-span'>{teamData.teamMembersCount} Members</span>
+										) : (
+											<span className='secondary-text-span'>No Member</span>
+										)}
+									</Typography>
+								</Box>
 							</Box>
 						</Box>
 					</Typography>
@@ -707,7 +709,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			setCallOut(initialCallout);
 		}
 	};
-	
+
 	return (
 		<Fragment>
 			<OKRDrawer

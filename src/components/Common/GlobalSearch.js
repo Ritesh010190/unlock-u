@@ -1,7 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useState, useEffect, Fragment, useCallback } from 'react';
 import { AsyncTypeahead, Highlighter } from 'react-bootstrap-typeahead';
-import { Avatar, Typography, ClickAwayListener, Button, Tooltip, Chip } from '@material-ui/core';
+import { Avatar, Typography, ClickAwayListener, Button, Box } from '@material-ui/core';
 import { useHistory } from 'react-router-dom';
 import 'react-bootstrap-typeahead/css/Typeahead.css';
 import noRecordFound from '../../images/search-placeholder.svg';
@@ -130,15 +130,9 @@ const GlobalSearch = (props) => {
 			<div className='search-no-record'>
 				<div className='no-record-message'>
 					<Typography variant='h2' component='h2'>
-						{module === 'weeklycheckin' ? t('findMatch') : t('CommonOOPS')}
+						{t('CommonOOPS')}
 					</Typography>
-					{module === 'weeklycheckin' ? (
-						<Typography variant='h3'>
-							{t('donotBeSad')}&#x1F641;, {t('tryAgain')}
-						</Typography>
-					) : (
-						<Typography variant='h3'>{t('globalSearchNoRecord')}</Typography>
-					)}
+					<Typography variant='h6'>{t('globalSearchNoRecord')}</Typography>
 
 					<Typography>{text}</Typography>
 					<AnimatedIcon
@@ -328,8 +322,8 @@ const GlobalSearch = (props) => {
 						}
 						return (
 							<Fragment>
-								<div className='search-result' onClick={(e) => changeRoute(e, 2, option)}>
-									<div className='search-user-img'>
+								<Box className='user-info' onClick={(e) => changeRoute(e, 2, option)}>
+									<Box className='user-img'>
 										{option.imagePath ? (
 											<Avatar alt={`${option.firstName} ${option.lastName}`} src={option.imagePath} />
 										) : (
@@ -342,35 +336,28 @@ const GlobalSearch = (props) => {
 												{getUserName(option)}
 											</Avatar>
 										)}
-									</div>
-									<div className='search-user-info'>
-										<div className='user-info'>
-											<Typography key={option.employeeId}>
+									</Box>
+									<Box className='user-info-details'>
+										<Box className='user-info-label'>
+											<Typography variant='h4' key={option.employeeId}>
 												<Highlighter search={props.text}>{`${option.firstName} ${option.lastName}`}</Highlighter>
 											</Typography>
-											<Typography variant='body2' color='textSecondary'>
-												{option.designation}
-											</Typography>
-										</div>
+											<Typography variant='subtitle2'>{option.designation}</Typography>
+										</Box>
 
 										{module === 'global' && (
-											<div className='search-action'>
+											<Box className='search-action'>
 												<Button
-													className='submitBtn btn-primary'
+													className='submitBtn btn-secondary'
 													color='primary'
 													onClick={(e) => changeRoute(e, 2, option)}
 												>
 													{t('goals')}
 												</Button>
-											</div>
+											</Box>
 										)}
-										{module === 'weeklycheckin' && (
-											<Tooltip title={'Infopro Learning'} arrow>
-												<Chip style={{}} label={'Infopro Learning'} />
-											</Tooltip>
-										)}
-									</div>
-								</div>
+									</Box>
+								</Box>
 							</Fragment>
 						);
 					}}

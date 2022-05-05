@@ -166,10 +166,8 @@ export const SearchUsers: React.FC<any> = (props) => {
 		return (
 			<Box className='search-no-record'>
 				<Box className='no-record-message'>
-					<Typography variant='h2' component='h2'>
-						{t('CommonOOPS')}
-					</Typography>
-					<Typography variant='h3'>{t('globalSearchNoRecord')}</Typography>
+					<Typography variant='h2'>{t('CommonOOPS')}</Typography>
+					<Typography variant='h6'>{t('globalSearchNoRecord')}</Typography>
 					<Typography>{text}</Typography>
 					<AnimatedIcon
 						className=''
@@ -381,8 +379,8 @@ export const SearchUsers: React.FC<any> = (props) => {
 						}
 						return (
 							<Fragment>
-								<Box className='search-result'>
-									<Box className='search-user-img'>
+								<Box className='user-info'>
+									<Box className='user-img'>
 										{option.imagePath ? (
 											<Avatar alt={`${option?.firstName} ${option?.lastName}`} src={option.imagePath} />
 										) : (
@@ -396,9 +394,9 @@ export const SearchUsers: React.FC<any> = (props) => {
 											</Avatar>
 										)}
 									</Box>
-									<Box className='search-user-info'>
-										<Box className='user-info'>
-											<Typography key={option.employeeId}>
+									<Box className='user-info-details'>
+										<Box className='user-info-label'>
+											<Typography variant='h4' key={option.employeeId}>
 												<Highlighter search={text}>{getLabelKey(option)}</Highlighter>
 												{option.self && (
 													<Typography component='span' className='myself-txt' variant='body2'>
@@ -406,7 +404,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 													</Typography>
 												)}
 											</Typography>
-											<Typography variant='body2' color='textSecondary'>
+											<Typography variant='subtitle2'>
 												{option.searchType === 2 ? (
 													option.firstName ? (
 														<span>

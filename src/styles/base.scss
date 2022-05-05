@@ -8,6 +8,7 @@
 @import './base/typography';
 @import './base/formElements';
 @import './base/keyFrames';
+@import './base/fonts';
 
 //Components Files
 @import './components/button';
@@ -16,6 +17,8 @@
 @import './components/editor';
 @import './components/progressBar';
 @import './components/tooltip';
+@import './components/listPanelHead';
+@import './components/userInfoLabel';
 
 //pages
 @import './pages/onboarding/onboarding.scss';
@@ -23,13 +26,6 @@
 //other
 @import './globalComponents.scss';
 
-@font-face {
-	font-family: 'indie_flowerregular';
-	src: url('../fonts/indieflower-webfont.woff2') format('woff2'),
-		url('../fonts/indieflower-webfont.woff') format('woff');
-	font-weight: normal;
-	font-style: normal;
-}
 .wrapper-container {
 	padding: 0 3% 3em;
 }
@@ -87,7 +83,7 @@ input::placeholder {
 body {
 	// 	.MuiInputBase-root,
 	// 	.MuiInputBase-input {
-	// 		font-family: $FontFamilyPrimary;
+	// 		font-family: $FontFamilyLatoRegular;
 	// 		font-size: $fontSize3;
 	// 		color: $primaryColor2;
 	// 		line-height: $lineHeight2;
@@ -107,12 +103,12 @@ body {
 
 	// 	.MuiPickersCalendarHeader-dayLabel {
 	// 		color: $otherColor17;
-	// 		font-weight: $fontMedium;
+	// 		font-family: $FontFamilyLatoMedium;
 	// 	}
 	// 	.MuiPickersDay-day {
 	// 		.MuiTypography-body2 {
 	// 			color: $primaryColor2;
-	// 			font-weight: $fontMedium;
+	// 			font-family: $FontFamilyLatoMedium;
 	// 		}
 	// 	}
 	// 	.MuiPickersDay-dayDisabled {
@@ -202,14 +198,21 @@ body {
 	// 		background: $otherColor37;
 	// 		.MuiChip-label {
 	// 			font-size: $fontSize5;
-	// 			font-weight: $fontBold;
+	// 			font-family: $FontFamilyLatoBold;
 	// 		}
 	// 	}
 
 	.MuiAvatar-colorDefault {
 		background: $color-bg-info;
 		color: $color-tags;
-		font-size: $fontSize4;
+		font-size: $fontSize5;
+		font-family: $FontFamilyLatoBold;
+		width: 30px;
+		height: 30px;
+	}
+	.MuiListItemAvatar-root {
+		min-width: auto;
+		margin-right: 0.625em;
 	}
 	.MuiSwitch-colorSecondary {
 		&.Mui-checked {
@@ -598,7 +601,7 @@ body {
 					border-bottom: 1px solid $color-input-fieldLight1;
 					line-height: 2.25em;
 					padding: 0 1.75em 0 1.25em;
-					font-family: $FontFamilyPrimary;
+					font-family: $FontFamilyLatoRegular;
 					background-color: transparent;
 					background-image: url(../images/user-icon-2.svg);
 					background-repeat: no-repeat;
@@ -611,7 +614,7 @@ body {
 					max-width: 360px;
 					border-top: none;
 					z-index: 9;
-					.search-result {
+					.user-info {
 						padding: 0.875em 1em;
 						border-bottom: 1px solid $color-input-fieldLight4;
 						&:hover {
@@ -807,6 +810,9 @@ body {
 		> .contributor-owner,
 		> .MuiAvatar-colorDefault {
 			margin-right: 0.5em;
+			margin-top: 3px;
+			//width: 40px;
+			//height: 40px;
 		}
 		// &:hover {
 		// 	.contributor-details {
@@ -916,7 +922,7 @@ body {
 					margin-right: 0em;
 				}
 				.MuiTypography-h5 {
-					font-weight: $fontRegular;
+					font-family: $FontFamilyLatoRegular;
 				}
 				.MuiListItemAvatar-root {
 					min-width: auto;
@@ -925,14 +931,14 @@ body {
 						height: 24px;
 						margin-right: 0.357em;
 						font-size: $fontSize6;
-						font-weight: $fontBold;
+						font-family: $FontFamilyLatoBold;
 					}
 				}
 			}
 		}
 	}
 	.MuiPaper-elevation1 {
-		box-shadow: 0px 10px 30px $primaryColor2Light3;
+		@include panel-shadow;
 		border-radius: 6px;
 		ul {
 			padding: 0;
@@ -1260,13 +1266,13 @@ body {
 			@include flex;
 			align-items: center;
 			padding: 0.5em 2em 0.5em 5em;
-			background-color: $primaryColor2Light5;
+			background-color: $primaryColor2;
 			background-image: url(../images/alert-info.svg);
 			background-position: 1.5em center;
 			background-repeat: no-repeat;
 			box-shadow: 0px 25px 20px $primaryColor2Light3;
 			@include border-radius(6px);
-			font-family: $FontFamilyPrimary;
+			font-family: $FontFamilyLatoRegular;
 			font-size: $fontSize3;
 			color: $color-white;
 			min-height: 4.875em;
@@ -1293,7 +1299,7 @@ body {
 				height: 1.5em;
 				padding: 0;
 				border-radius: 50%;
-				background: rgba(255, 255, 255, 0.2);
+				background: $color-whiteLight2;
 				svg {
 					width: 0.625em;
 					height: 0.625em;
@@ -1365,7 +1371,7 @@ body {
 			.rbt-input-main {
 				padding-left: 5em;
 				border: none;
-				font-family: $FontFamilyPrimary;
+				font-family: $FontFamilyLatoRegular;
 				line-height: 2.5em;
 				background-color: transparent;
 				width: calc(100% - 1em);
@@ -1386,27 +1392,9 @@ body {
 					content: '';
 				}
 				.dropdown-item {
-					.search-result {
+					.user-info {
 						padding-left: 1.875em;
 						border: none;
-						.search-user-info {
-							.MuiTypography-body1 {
-								font-weight: $fontMedium;
-							}
-						}
-					}
-				}
-			}
-			.search-no-record {
-				padding-top: 0;
-				padding-bottom: 0;
-				object {
-					max-width: 42%;
-				}
-				.no-record-message {
-					.MuiTypography-h3 {
-						font-size: 1em;
-						line-height: 1;
 					}
 				}
 			}
@@ -1494,7 +1482,7 @@ body {
 	.teams-chips {
 		margin-top: 0.25em;
 	}
-	.user-listing-head,
+	.okr-list-panel-head,
 	.user-listing-content {
 		padding-left: 0;
 		padding-right: 0;
@@ -1554,7 +1542,7 @@ body {
 		.back-btn {
 			padding: 0;
 			font-size: $fontSize5;
-			font-weight: $fontMedium;
+			font-family: $FontFamilyLatoMedium;
 			color: $primaryColor1;
 			svg {
 				margin-right: 0.375em;
@@ -1566,7 +1554,7 @@ body {
 		.btn-link {
 			margin: 0;
 			font-size: $fontSize5;
-			font-weight: $fontMedium;
+			font-family: $FontFamilyLatoMedium;
 			height: auto;
 			line-height: $lineHeight5;
 			svg {
@@ -1666,16 +1654,17 @@ body {
 				.contributor-name {
 					@include flex;
 					align-items: center;
+					margin: 0;
 					.MuiTypography-body1 {
-						font-weight: $fontMedium;
+						font-family: $FontFamilyLatoMedium;
 					}
 					.MuiListItemText-secondary {
 						padding: 0 0.625em 0 0.625em;
-						color: $primaryColor2Light5;
+						color: $primaryColor2;
 						background: $primaryColor2Light2;
 						font-size: 10px;
 						line-height: 16px;
-						font-weight: $fontMedium;
+						font-family: $FontFamilyLatoMedium;
 						border-radius: 0.1875em;
 						margin-left: 0.625em;
 						letter-spacing: 0.1px;
@@ -1832,7 +1821,7 @@ body {
 					background: $color-white;
 					border: 1px solid $color-input-field;
 					font-size: 12px;
-					font-weight: $fontMedium;
+					font-family: $FontFamilyLatoMedium;
 				}
 				li {
 					button {
@@ -1907,11 +1896,6 @@ body {
 		position: absolute !important;
 	}
 }
-/**display flex common class**/
-.display-flex {
-	@include flex;
-	align-items: center;
-}
 
 .owner-details {
 	.myself-owner .MuiTypography-body2 {
@@ -1920,7 +1904,7 @@ body {
 		background: $primaryColor2Light2;
 		font-size: 10px;
 		line-height: 16px;
-		font-weight: $fontMedium;
+		font-family: $FontFamilyLatoMedium;
 		border-radius: 0.1875em;
 		margin-left: 0.625em;
 		letter-spacing: 0.1px;
@@ -2060,55 +2044,8 @@ body {
 
 /**user css for virtual link**/
 .okr-drawer-content.virtualAlignment {
-	.user-listing-head {
+	.okr-list-panel-head {
 		padding: 0.5em 0;
-		ul {
-			padding: 0;
-			display: flex;
-			justify-content: space-between;
-			align-items: center;
-			li {
-				text-transform: uppercase;
-				display: block;
-				padding: 0;
-				flex: auto;
-			}
-		}
-		.sortTitle {
-			.sortable-label {
-				display: flex;
-				align-items: center;
-				cursor: pointer;
-				span {
-					padding-right: 4px;
-				}
-				svg {
-					margin-top: 0px;
-					@include transition-rotate;
-				}
-			}
-			&.asc {
-				svg {
-					-webkit-transform: rotate(0deg);
-					-moz-transform: rotate(0deg);
-					-o-transform: rotate(0deg);
-					-ms-transform: rotate(0deg);
-					transform: rotate(0deg);
-				}
-			}
-			&.desc {
-				svg {
-					-webkit-transform: rotate(-180deg);
-					-moz-transform: rotate(-180deg);
-					-o-transform: rotate(-180deg);
-					-ms-transform: rotate(-180deg);
-					transform: rotate(-180deg);
-				}
-			}
-		}
-		.txt-wrap {
-			color: $primaryColor2;
-		}
 	}
 	.user-listing-content {
 		background-color: $color-white;
@@ -2129,10 +2066,6 @@ body {
 					overflow: hidden;
 					text-overflow: ellipsis;
 				}
-			}
-			span {
-				//font-size: 0.75em;
-				//font-weight: 300;
 			}
 		}
 		ul {

@@ -125,26 +125,28 @@ export const TeamsDashboard: React.FC<any> = (props) => {
 		<Box className='progress-cards team-progress-cards' id='dashboard'>
 			<Box className='okr-tabpanel-card'>
 				<Box className='okr-tabpanel-card-top'>
-					<Box className='user-info-details'>
-						{teamsOKRDetails?.teamLogo ? (
-							<Avatar
-								alt={`${teamsOKRDetails?.firstName} ${teamsOKRDetails?.lastName}`}
-								src={teamsOKRDetails?.teamLogo}
-							/>
-						) : (
-							<Avatar
-								className='avatar-default'
-								style={{
-									backgroundColor: getRandomBackgroundColor(teamsOKRDetails?.backGroundColorCode),
-									color: getRandomColor(teamsOKRDetails?.colorCode),
-								}}
-							>
-								{getUserName({ firstName: '', lastName: '', fullName: teamsOKRDetails?.teamName || '' })}
-							</Avatar>
-						)}
-						<Box className='user-info-text'>
+					<Box className='user-info user-team-info'>
+						<Box className='user-img'>
+							{teamsOKRDetails?.teamLogo ? (
+								<Avatar
+									alt={`${teamsOKRDetails?.firstName} ${teamsOKRDetails?.lastName}`}
+									src={teamsOKRDetails?.teamLogo}
+								/>
+							) : (
+								<Avatar
+									className='avatar-default'
+									style={{
+										backgroundColor: getRandomBackgroundColor(teamsOKRDetails?.backGroundColorCode),
+										color: getRandomColor(teamsOKRDetails?.colorCode),
+									}}
+								>
+									{getUserName({ firstName: '', lastName: '', fullName: teamsOKRDetails?.teamName || '' })}
+								</Avatar>
+							)}
+						</Box>
+						<Box className='user-info-details'>
 							<Typography variant='h4'>{teamsOKRDetails.teamName}</Typography>
-							<Typography variant='body2'>
+							<Typography variant='subtitle2'>
 								{`Leader - `}
 								<Link
 									href='#'

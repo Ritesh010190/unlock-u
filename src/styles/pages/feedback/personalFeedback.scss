@@ -53,6 +53,8 @@
 		width: 41%;
 		.MuiAvatar-root {
 			margin-right: 0.5em;
+			width: 30px;
+			height: 30px;
 		}
 	}
 	.personal-feed-col2 {
@@ -310,36 +312,7 @@
 		background-size: 18px !important;
 	}
 }
-.okr-drawer-area {
-	.search-no-record {
-		text-align: center;
-		padding-top: 4em;
-		img,
-		.no-record-img {
-			margin-top: 2em;
-		}
-		.no-record-message {
-			.MuiTypography-h2 {
-				line-height: 1;
-			}
-			.MuiTypography-h3 {
-				font-size: $fontSize3;
-				color: $color-input-field;
-			}
-		}
-	}
-	.rbt-menu {
-		a {
-			.search-no-record {
-				.no-record-message {
-					.MuiTypography-h3 {
-						font-size: $fontSize3;
-					}
-				}
-			}
-		}
-	}
-}
+
 .MuiRating-iconEmpty {
 	color: $primaryColor2 !important;
 }

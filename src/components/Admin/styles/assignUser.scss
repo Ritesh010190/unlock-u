@@ -55,7 +55,7 @@
 						z-index: 8 !important;
 						font-size: $fontSize6;
 						line-height: 24px;
-						font-weight: $fontMedium;
+						font-family: $FontFamilyLatoMedium;
 					}
 					&.MuiAvatar-colorDefault.removeBlue:nth-child(6) {
 						background: $color-bg-info;
@@ -110,14 +110,14 @@
 					@include flex;
 					width: 80%;
 					align-items: flex-start;
-					.MuiListItemAvatar-root {
-						min-width: 43px;
-						margin-top: 6px;
-						.MuiAvatar-root {
-							width: 30px;
-							height: 30px;
-						}
-					}
+					// .MuiListItemAvatar-root {
+					// 	min-width: 43px;
+					// 	margin-top: 6px;
+					// 	.MuiAvatar-root {
+					// 		width: 30px;
+					// 		height: 30px;
+					// 	}
+					// }
 
 					.secondary-text {
 						line-height: $lineHeight2;

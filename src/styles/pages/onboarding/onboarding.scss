@@ -82,13 +82,13 @@
 			z-index: 99;
 			font-size: 1em;
 			line-height: 1.25em;
-			font-family: $FontFamilyPrimary;
+			font-family: $FontFamilyLatoRegular;
 			color: $color-white;
 			width: auto;
 			&:before,
 			&:after {
 				content: '';
-				font-family: $FontFamilyPrimary;
+				font-family: $FontFamilyLatoRegular;
 				background: url(../../../images/slick-arrow.svg) no-repeat 0 center;
 				width: 0.5em;
 				height: 20px;
@@ -595,7 +595,7 @@
 	&.okr-tooltip {
 		z-index: 9990;
 		padding: 0.4375em 0.625em;
-		background-color: $primaryColor2Light5;
+		background-color: $primaryColor2;
 		@include tooltip-shadow;
 		@include border-radius(6px);
 		min-width: 205px;
@@ -615,7 +615,7 @@
 			position: absolute;
 			left: 2.5em;
 			top: -0.3em;
-			background: $primaryColor2Light5;
+			background: $primaryColor2;
 			transform: rotate(45deg);
 		}
 		.tooltip-icon {

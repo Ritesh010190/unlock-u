@@ -28,7 +28,13 @@ import {
 	VirtualLinkContributorIcon,
 } from '../../../config/svg/CommonSvg';
 import { Enums } from '../../../config/enums';
-import { getMinDate, getRandomBackgroundColor, getRandomColor, getUserDetails, getUserName } from '../../../config/utils';
+import {
+	getMinDate,
+	getRandomBackgroundColor,
+	getRandomColor,
+	getUserDetails,
+	getUserName,
+} from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { OKRCKEditor } from '../../Common/OKRCKEditor';
@@ -1517,8 +1523,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																		goalsAttribute.goalTypeId === 1 && selectedTeams.length > 0 ? 'dropdown-active' : ''
 																	}`}
 																>
-																	<Box className='owner-info'>
-																		<ListItemAvatar>
+																	<Box className='user-info'>
+																		<Box className='user-img'>
 																			{selectedTeams[0].leaderImagePath ? (
 																				<Avatar
 																					className='avatar-default'
@@ -1541,14 +1547,12 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																					})}
 																				</Avatar>
 																			)}
-																		</ListItemAvatar>
-																		<Box className='contributor-info'>
-																			<ListItemText
-																				className='contributor-name myself-owner'
-																				primary={`${selectedTeams[0].leaderFirstName} ${selectedTeams[0].leaderLastName}`}
-																				// secondary={<Typography variant='body2'>{t('mySelfLabel')}</Typography>}
-																			/>
-																			<Typography variant='body2'>{selectedTeams[0].leaderDesignation}</Typography>
+																		</Box>
+																		<Box className='user-info-details'>
+																			<Typography variant='h4'>
+																				${selectedTeams[0].leaderFirstName} ${selectedTeams[0].leaderLastName}
+																			</Typography>
+																			<Typography variant='subtitle2'>{selectedTeams[0].leaderDesignation}</Typography>
 																		</Box>
 																	</Box>
 																	{/* {goalsAttribute.goalTypeId === 1 && selectedTeams.length > 0 ? (

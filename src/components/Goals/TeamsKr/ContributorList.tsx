@@ -402,7 +402,7 @@ export const ContributorList: React.FC<any> = (props) => {
 																		</Box>
 																		<Box className='contributor-user-info'>
 																			<Typography variant='h4'>{selectedUser.fullName}</Typography>
-																			<Typography variant='body2'>
+																			<Typography variant='subtitle2'>
 																				{selectedUser.secondaryText ? (
 																					<span className='secondary-text-span'>{selectedUser.secondaryText}</span>
 																				) : (

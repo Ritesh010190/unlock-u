@@ -47,7 +47,7 @@ body {
 						button {
 							background: transparent;
 							border: 0;
-							font-family: $FontFamilyPrimary;
+							font-family: $FontFamilyLatoRegular;
 						}
 						svg {
 							width: 18px;
@@ -195,6 +195,10 @@ body {
 			align-items: center;
 			.profile-btn {
 				padding: 0;
+				.MuiAvatar-colorDefault {
+					width: 40px;
+					height: 40px;
+				}
 			}
 		}
 		.client-logo {
@@ -234,7 +238,7 @@ body {
 		top: 50%;
 		transform: translate(-50%, -50%);
 		font-size: $fontSize4;
-		font-weight: $fontRegular;
+		font-family: $FontFamilyLatoRegular;
 		&:hover {
 			background: none;
 			box-shadow: none;

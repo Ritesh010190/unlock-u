@@ -46,10 +46,10 @@ export const AlignmentMap: React.FC<any> = (props) => {
 	const fetchOkr = () => {
 		if (!currentUser && userDetail && userDetail.employeeId && cycleId !== 0) {
 			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
-			// props.getDashboardDetail(data);
+			props.getDashboardDetail(data);
 		}
 	};
-	
+
 	return (
 		<Fragment>
 			<AlignmentHeader {...props} t={t} fetchOkr={fetchOkr} />

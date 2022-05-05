@@ -9,12 +9,12 @@ export const NoSearchRecord: React.FC<any> = (props) => {
 	const { t } = useTranslation();
 
 	return (
-		<Box className='admin-search-no-record'>
+		<Box className='search-no-record-global'>
 			<Box className='no-record-message'>
 				<Typography variant='h2' component='h2'>
 					{t('CommonOOPS')}
 				</Typography>
-				<Typography variant='body2'>{t('globalSearchNoRecord')}</Typography>
+				<Typography variant='h6'>{t('globalSearchNoRecord')}</Typography>
 
 				<AnimatedIcon
 					className=''

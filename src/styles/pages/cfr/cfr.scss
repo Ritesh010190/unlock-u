@@ -166,7 +166,7 @@
 			}
 		}
 		.error-text {
-			font-family: $FontFamilyPrimary;
+			font-family: $FontFamilyLatoRegular;
 			font-size: $fontSize5;
 			color: $color-text-info;
 		}
@@ -178,7 +178,7 @@
 				line-height: 20px;
 				font-weight: 500;
 				font-style: italic;
-				font-family: $FontFamilyPrimary;
+				font-family: $FontFamilyLatoRegular;
 				color: $primaryColor2;
 				opacity: 0.5;
 			}
@@ -225,7 +225,7 @@
 			span.count-text {
 				font-size: $fontSize5;
 				line-height: $lineHeight5;
-				font-weight: $fontMedium;
+				font-family: $FontFamilyLatoMedium;
 				margin-left: 2px;
 			}
 			.dot-bubble {
@@ -502,13 +502,12 @@
 	.helper-text {
 		font-size: $fontSize5;
 		line-height: $lineHeight4;
-		font-weight: $fontMedium;
+		font-family: $FontFamilyLatoMedium;
 		font-style: italic;
-		font-family: $FontFamilyPrimary;
 		color: $primaryColor2;
 		opacity: 0.5;
 		strong {
-			font-weight: $fontBold;
+			font-family: $FontFamilyLatoBold;
 		}
 	}
 }
@@ -549,7 +548,7 @@
 			@extend p;
 			line-height: $lineHeight2;
 			font-size: $fontSize4;
-			font-family: $FontFamilyPrimary;
+			font-family: $FontFamilyLatoRegular;
 			word-break: break-word;
 			//margin-bottom: 0.5em;
 			h1 {
@@ -561,7 +560,7 @@
 				cursor: pointer;
 			}
 			strong {
-				font-weight: $fontBold;
+				font-family: $FontFamilyLatoBold;
 			}
 			em,
 			i {
@@ -574,7 +573,7 @@
 					//margin: 0 0 0.35em 0;
 					//list-style-type: disc;
 					padding-left: 0;
-					font-family: $FontFamilyPrimary;
+					font-family: $FontFamilyLatoRegular;
 				}
 			}
 
@@ -706,7 +705,7 @@
 				line-height: 26px;
 				color: $primaryColor1;
 				font-size: $fontSize4;
-				font-weight: $fontBold;
+				font-family: $FontFamilyLatoBold;
 				svg {
 					width: 16px;
 					height: 16px;
@@ -724,8 +723,7 @@
 
 				.MuiChip-label {
 					line-height: $lineHeight5;
-					font-weight: $fontBold;
-					font-family: $FontFamilyPrimary;
+					font-family: $FontFamilyLatoBold;
 					padding-left: 0.58em;
 					padding-right: 0.58em;
 					opacity: 0.5;
@@ -744,7 +742,7 @@
 			li {
 				padding: 0 0 0.25em;
 				font-size: $fontSize5;
-				font-weight: $fontMedium;
+				font-family: $FontFamilyLatoMedium;
 				line-height: $lineHeight5;
 			}
 		}
@@ -769,8 +767,7 @@
 			color: $primaryColor1;
 			padding: 0 1.5625em;
 			font-size: $fontSize5;
-			font-weight: $fontMedium;
-			font-family: $FontFamilyPrimary;
+			font-family: $FontFamilyLatoMedium;
 			background: $color-white;
 			&:hover {
 				background: $color-white;

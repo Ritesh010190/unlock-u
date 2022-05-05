@@ -5,7 +5,7 @@
 		align-items: center;
 		justify-content: space-between;
 		.MuiTypography-h2 {
-			font-weight: $fontExtraBold;
+			font-family: $FontFamilyLatoBlack
 		}
 		.admin-tabpanel-head-left {
 			@include flex;
@@ -81,7 +81,7 @@
 	position: relative;
 	.MuiInputBase-root {
 		padding: 0 1em;
-		font-family: $FontFamilyPrimary !important;
+		font-family: $FontFamilyLatoRegular !important;
 		font-size: $fontSize3;
 		color: $primaryColor2;
 		line-height: $lineHeight2;
@@ -100,7 +100,7 @@
 		}
 		.MuiInputBase-input {
 			padding: 4px 0;
-			font-family: $FontFamilyPrimary;
+			font-family: $FontFamilyLatoRegular;
 			font-size: $fontSize3;
 		}
 		&:before,
@@ -153,7 +153,7 @@
 						line-height: initial;
 						font-size: $fontSize5;
 						line-height: $lineHeight5;
-						font-weight: $fontBold;
+						font-family: $FontFamilyLatoBold;
 					}
 				}
 			}

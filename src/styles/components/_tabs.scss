@@ -8,10 +8,9 @@
 		min-height: 60px;
 		opacity: 1;
 		font-size: $fontSize3;
-		font-weight: $fontSemiBold;
+		font-family: $FontFamilyLatoSemibold;
 		line-height: 1.6875em;
 		margin: 0 0.5em;
-		font-family: $FontFamilyPrimary;
 		.MuiTab-wrapper {
 			@include flex;
 			@include align-items(center);
@@ -30,6 +29,60 @@
 				}
 			}
 		}
+		&.org-chart-tab {
+			@include flex;
+			align-items: center;
+ 			margin-top: 1em;
+ 			min-width: auto;
+ 			max-width: 32px;
+ 			width: 32px;
+ 			height: 32px;
+ 			min-height: auto !important;
+ 			padding: 0;
+ 			border: 1.4px solid $color-input-fieldLight1;
+ 			background-color: $color-white;
+ 			@include border-radius(100%);
+ 			.MuiTab-wrapper {
+ 				svg {
+ 					width: 16px;
+ 					height: 16px;
+ 					margin: 0.325em 0 0;
+ 				}
+ 			}
+ 			&:hover,
+ 			&.Mui-selected {
+ 				background-color: #d5e7fd;
+ 				border-color: $primaryColor1;
+ 				.MuiTab-wrapper {
+ 					svg {
+ 						path {
+ 							fill: $primaryColor1;
+ 						}
+ 						circle {
+ 							stroke: $primaryColor1;
+ 						}
+ 					}
+ 				}
+ 			}
+ 		}
+ 		&.check-ins-tab {
+ 			.MuiBadge-badge {
+ 				margin-right: -4px;
+ 				svg {
+ 					width: auto;
+ 					height: auto;
+ 					path {
+ 						fill: $color-white;
+ 						&:first-child {
+ 							fill: #cd6830;
+ 						}
+ 					}
+ 				}
+ 				&::after {
+ 					display: none;
+ 				}
+ 			}
+ 		}
 	}
 	.MuiTabs-indicator {
 		height: 3px;
@@ -49,7 +102,7 @@
 			bottom: 0;
 		}
 		.MuiTab-root {
-			font-weight: $fontMedium;
+			font-family: $FontFamilyLatoMedium;
 			color: $secondaryColor1;
 			&.Mui-selected {
 				color: $primaryColor1;

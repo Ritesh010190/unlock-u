@@ -2,8 +2,7 @@
 .goal-okr-filter.alignment-map-filter {
 	@include flex;
 	align-items: center;
-	margin-top: 0.3125em;
-	//flex: 1;
+	margin-top: 0.25em;
 	.filter-chip {
 		ul {
 			li {
@@ -19,7 +18,7 @@
 					overflow: hidden;
 					text-overflow: ellipsis;
 					white-space: nowrap;
-					font-weight: $fontMedium;
+					font-family: $FontFamilyLatoMedium;
 				}
 				button {
 					margin-left: 0.4375em;
@@ -139,7 +138,7 @@
 	}
 	.MuiTypography-body2 {
 		padding-bottom: 0em;
-		font-weight: $fontMedium;
+		font-family: $FontFamilyLatoMedium;
 	}
 	ul {
 		li {
@@ -262,7 +261,7 @@
 						background: $color-white;
 						color: $primaryColor2;
 						font-size: $fontSize5;
-						font-weight: $fontMedium;
+						font-family: $FontFamilyLatoMedium;
 						line-height: 18px;
 					}
 					.Mui-checked + .MuiFormControlLabel-label {

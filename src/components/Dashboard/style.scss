@@ -98,7 +98,7 @@
 		justify-content: space-between;
 		align-items: center;
 		.MuiTypography-body2 {
-			font-weight: $fontBold;
+			font-family: $FontFamilyLatoBold;
 			&.progress-not-started {
 				color: $color-text-info;
 			}
@@ -114,13 +114,13 @@
 	}
 	.progress-card-top {
 		.bold-text {
-			font-weight: $fontBold;
+			font-family: $FontFamilyLatoBold;
 		}
 		.MuiTypography-h5 {
 			color: $primaryColor2;
 			font-size: 12px;
 			line-height: 14px;
-			font-weight: 500;
+			font-family: $FontFamilyLatoMedium;
 			padding: 5px 0 0 0;
 		}
 	}
@@ -135,7 +135,7 @@
 			.okr-counts-text {
 				@include flex;
 				.MuiTypography-body2 {
-					font-weight: $fontBold;
+					font-family: $FontFamilyLatoBold;
 					padding-right: 10px;
 					margin-right: 5px;
 					position: relative;

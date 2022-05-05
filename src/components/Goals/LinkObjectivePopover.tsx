@@ -166,8 +166,8 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 							<Box className='link_objective_main'>
 								{hideList && initial.selected !== null ? (
 									<Fragment>
-										<Box className='search-result selected-user-link'>
-											<Box className='search-user-img'>
+										<Box className='user-info selected-user-link'>
+											<Box className='user-img'>
 												{initial.selected.imagePath ? (
 													<Avatar src={initial.selected.imagePath} />
 												) : (
@@ -181,12 +181,12 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 													</Avatar>
 												)}
 											</Box>
-											<Box className='search-user-info'>
-												<Box className='user-info'>
-													<Typography key={initial.selected.employeeId}>
+											<Box className='user-info-details'>
+												<Box className='user-info-label'>
+													<Typography variant='h4' key={initial.selected.employeeId}>
 														<Box>{`${initial.selected.firstName} ${initial.selected.lastName}`}</Box>
 													</Typography>
-													<Typography variant='body2' color='textSecondary'>
+													<Typography variant='subtitle2' color='textSecondary'>
 														{initial.selected.designation}
 													</Typography>
 												</Box>
@@ -234,8 +234,8 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 										initial.options.map((option: any) => {
 											return (
 												<Fragment>
-													<Box onClick={(e) => onSelectedUser(option)} className='search-result'>
-														<Box className='search-user-img'>
+													<Box onClick={(e) => onSelectedUser(option)} className='user-info'>
+														<Box className='user-img'>
 															{option.imagePath ? (
 																<Avatar src={option.imagePath} />
 															) : (
@@ -249,12 +249,12 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 																</Avatar>
 															)}
 														</Box>
-														<Box className='search-user-info'>
-															<Box className='user-info'>
-																<Typography key={option.employeeId} className='info-details'>
-																	<Box>{`${option.firstName} ${option.lastName}`}</Box>
+														<Box className='user-info-details'>
+															<Box className='user-info-label'>
+																<Typography variant='h4' key={option.employeeId} className='info-details'>
+																	{`${option.firstName} ${option.lastName}`}
 																</Typography>
-																<Typography variant='body2' color='textSecondary'>
+																<Typography variant='subtitle2' color='textSecondary'>
 																	{option.designation}
 																</Typography>
 															</Box>

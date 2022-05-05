@@ -23,7 +23,7 @@
 			@include justify-content(center);
 			font-size: $fontSize2;
 			text-transform: uppercase;
-			font-weight: $fontMedium;
+			font-family: $FontFamilyLatoMedium;
 			img {
 				max-width: 69px;
 				border-radius: 50%;
@@ -37,7 +37,7 @@
 				height: 69px;
 				font-size: $fontSize2;
 				text-transform: uppercase;
-				font-weight: $fontMedium;
+				font-family: $FontFamilyLatoMedium;
 			}
 		}
 	}
@@ -65,10 +65,10 @@
 		@include border-radius(5px);
 	}
 	p {
-		font-weight: $fontMedium;
+		font-family: $FontFamilyLatoMedium;
 	}
 	.MuiTypography-body2 {
-		font-weight: $fontSemiBold;
+		font-family: $FontFamilyLatoSemibold;
 		opacity: 0.6;
 	}
 	&.radial-legend-team {

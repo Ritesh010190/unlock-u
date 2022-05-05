@@ -3,8 +3,11 @@ import { Box, List, ListItem, Typography } from '@material-ui/core';
 import { SortIcon } from '../../../config/svg/CommonSvg';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import './style.scss';
+import { SortingIcon } from '../../Admin/svg/CommonSvgIcon';
+import { useTranslation } from 'react-i18next';
 
 export const OkrListingHead: React.FC<any> = (props) => {
+	const { t } = useTranslation();
 	const {
 		sortingColumn,
 		sortOrder,
@@ -30,7 +33,7 @@ export const OkrListingHead: React.FC<any> = (props) => {
 	return (
 		<Fragment>
 			<Box className={`okr-listing-top-wrap ${props.showAddGoal ? 'create-form-display' : ''}`} id='list-header'>
-				<Box className='okr-listing-header'>
+				<Box className='okr-list-panel-head'>
 					<List component='ul'>
 						<ListItem className='okr-col1'>
 							<Box className='expand-all'>
@@ -44,60 +47,56 @@ export const OkrListingHead: React.FC<any> = (props) => {
 										<Fragment>
 											<RightArrowIcon />
 											<Typography variant='body2' className='expand-txt'>
-												Expand All
+												{t('expendAllLabel')}
 											</Typography>
 										</Fragment>
 									) : (
 										<Fragment>
 											<RightArrowIcon />
 											<Typography variant='body2' className='expand-txt'>
-												Collapse All
+												{t('collapseAllLabel')}
 											</Typography>
 										</Fragment>
 									)}
 								</Box>
-
-								<Typography className='goals-txt' variant='body2'>
-									Objective(s)
+								<Typography variant='body2' className='sort-title sort-obj-title'>
+									<span className='sortable-label'>
+										<span className='txt-wrap'>{t('contributorsLabel')}</span>
+									</span>
 								</Typography>
 							</Box>
 						</ListItem>
 						<ListItem className='okr-col2'>
 							<Typography
 								variant='body2'
-								className={
-									sortingColumn === 'noOfContributor'
-										? `sorting-txt sortTitle ${sortOrder}`
-										: 'sorting-txt sortTitle asc'
-								}
+								className={sortingColumn === 'noOfContributor' ? `sort-title ${sortOrder}` : 'sort-title asc'}
 								onClick={(e) => sortGoalList(e, 'noOfContributor')}
 							>
-								<span className='sortable-label'>Contributor(s)</span>
-								<SortIcon />
+								<span className='sortable-label'>
+									<span className='txt-wrap'>{t('contributorsLabel')}</span> <SortingIcon />
+								</span>
 							</Typography>
 						</ListItem>
 						<ListItem className='okr-col3'>
 							<Typography
 								variant='body2'
-								className={
-									sortingColumn === 'dueDate' ? `sorting-txt sortTitle ${sortOrder}` : 'sorting-txt sortTitle asc'
-								}
+								className={sortingColumn === 'dueDate' ? `sort-title ${sortOrder}` : 'sort-title asc'}
 								onClick={(e) => sortGoalList(e, 'dueDate')}
 							>
-								<span className='sortable-label'>Due date</span>
-								<SortIcon />
+								<span className='sortable-label'>
+									<span className='txt-wrap'>{t('dueDate')}</span> <SortingIcon />
+								</span>
 							</Typography>
 						</ListItem>
 						<ListItem className='okr-col4'>
 							<Typography
 								variant='body2'
-								className={
-									sortingColumn === 'score' ? `sorting-txt sortTitle ${sortOrder}` : 'sorting-txt sortTitle asc'
-								}
+								className={sortingColumn === 'score' ? `sort-title ${sortOrder}` : 'sort-title asc'}
 								onClick={(e) => sortGoalList(e, 'score')}
 							>
-								<span className='sortable-label'>Progress</span>
-								<SortIcon />
+								<span className='sortable-label'>
+									<span className='txt-wrap'>{t('progress')}</span> <SortingIcon />
+								</span>
 							</Typography>
 						</ListItem>
 					</List>

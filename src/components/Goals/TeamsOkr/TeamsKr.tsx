@@ -592,27 +592,27 @@ export const UserInfo = (props: any) => {
 	let kr = props.userInfo;
 	return (
 		<Box className='teams-listing'>
-			<ListItemAvatar>
-				{kr && kr.imagePath ? (
-					<Avatar alt={`${kr.fullname}`} src={kr.imagePath} />
-				) : (
-					<Avatar
-						style={{
-							backgroundColor: getRandomBackgroundColor(kr.backGroundColorCode),
-							color: getRandomColor(kr.colorCode),
-						}}
-					>
-						{getUserName({
-							firstName: '',
-							lastName: '',
-							fullName: kr.fullName,
-						})}
-					</Avatar>
-				)}
-			</ListItemAvatar>
-			<Box className='contributor-info'>
-				<ListItemText className={`contributor-name`}>
-					<Typography variant='body1'>{kr.fullName}</Typography>
+			<Box className='user-info user-team-info'>
+				<Box className='user-img'>
+					{kr && kr.imagePath ? (
+						<Avatar alt={`${kr.fullname}`} src={kr.imagePath} />
+					) : (
+						<Avatar
+							style={{
+								backgroundColor: getRandomBackgroundColor(kr.backGroundColorCode),
+								color: getRandomColor(kr.colorCode),
+							}}
+						>
+							{getUserName({
+								firstName: '',
+								lastName: '',
+								fullName: kr.fullName,
+							})}
+						</Avatar>
+					)}
+				</Box>
+				<Box className='user-info-details'>
+					<Typography variant='h4'>{kr.fullName}</Typography>
 					{kr.isParent && (
 						<Typography
 							variant='body2'
@@ -624,26 +624,27 @@ export const UserInfo = (props: any) => {
 							{kr.secondaryText}
 						</Typography>
 					)}
-				</ListItemText>
-				{kr.isParent ? (
-					<Typography variant='body2'>
-						{kr.teamCount !== undefined ? <span className='secondary-text-span'>{kr.teamCount} Teams</span> : ''}
-						{kr.membersCount !== undefined && kr.teamCount !== undefined ? (
-							<span className='secondary-text-span'> | </span>
-						) : (
-							''
-						)}
-						{kr.membersCount !== undefined && kr.membersCount !== 0 ? (
-							<span className='secondary-text-span'>{kr.membersCount} Members</span>
-						) : (
-							<span className='secondary-text-span'>No Member</span>
-						)}
-					</Typography>
-				) : (
-					<Typography variant='body2'>
-						{kr.secondaryText ? <span className='secondary-text-span'>{kr.secondaryText}</span> : ''}
-					</Typography>
-				)}
+
+					{kr.isParent ? (
+						<Typography variant='subtitle2'>
+							{kr.teamCount !== undefined ? <span className='secondary-text-span'>{kr.teamCount} Teams</span> : ''}
+							{kr.membersCount !== undefined && kr.teamCount !== undefined ? (
+								<span className='secondary-text-span'> | </span>
+							) : (
+								''
+							)}
+							{kr.membersCount !== undefined && kr.membersCount !== 0 ? (
+								<span className='secondary-text-span'>{kr.membersCount} Members</span>
+							) : (
+								<span className='secondary-text-span'>No Member</span>
+							)}
+						</Typography>
+					) : (
+						<Typography variant='subtitle2'>
+							{kr.secondaryText ? <span className='secondary-text-span'>{kr.secondaryText}</span> : ''}
+						</Typography>
+					)}
+				</Box>
 			</Box>
 		</Box>
 	);

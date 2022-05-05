@@ -3,11 +3,11 @@ body {
 	.MuiTooltip-popper {
 		.MuiTooltip-tooltip {
 			background: $primaryColor2;
-			font-family: $FontFamilyPrimary;
+			font-family: $FontFamilyLatoRegular;
 			@include tooltip-shadow;
 			color: $color-white;
 			font-size: $fontSize5;
-			font-weight: $fontMedium;
+			font-family: $FontFamilyLatoMedium;
 			line-height: $lineHeight5;
 			padding: 6px 10px;
 			max-width: 166px;
@@ -30,9 +30,9 @@ body {
 		.MuiTypography-root {
 			color: $color-white;
 			font-size: $fontSize5;
-			font-weight: $fontMedium;
+			font-family: $FontFamilyLatoMedium;
 			line-height: $lineHeight5;
-			font-family: $FontFamilyPrimary;
+			font-family: $FontFamilyLatoRegular;
 		}
 		&.tooltip-layout-with-icon {
 			.MuiTooltip-tooltip {

@@ -10,7 +10,6 @@
 			color: $primaryColor2;
 			opacity: 0.5;
 			margin-left: 0.625em;
-			line-height: $lineHeight2;
 		}
 		.red {
 			color: $color-text-info;
@@ -33,13 +32,11 @@
 			width: calc(100% - 410px);
 			padding: 0 1.875em;
 		}
-		.user-info {
-			@include flex;
+		.check-ins-content-head {
 			padding: 40px 0;
 			.user-avatar {
 				width: 80px;
 				height: 80px;
-				margin-right: 0.3125em;
 				@include border-radius(100%);
 				font-size: 2em;
 			}
@@ -69,7 +66,7 @@
 				line-height: $lineHeight5;
 				color: $primaryColor2Light5;
 				font-style: italic;
-				font-weight: $fontMedium;
+				font-family: $FontFamilyLatoMedium;
 			}
 		}
 	}
@@ -113,7 +110,7 @@
 	.rbt-input-main {
 		padding: 0 2em 0 2.6875em;
 		height: 50px;
-		font-family: $FontFamilyPrimary;
+		font-family: $FontFamilyLatoRegular;
 		font-size: $fontSize4;
 		line-height: $lineHeight4;
 		color: $primaryColor2;
@@ -143,46 +140,6 @@
 		z-index: 1;
 		max-height: 384px !important;
 		a {
-			.search-result {
-				padding: 0.75em 1.875em;
-				.search-user-info {
-					flex-direction: column;
-					justify-content: flex-start;
-					align-items: flex-start;
-					.user-info {
-						display: flex;
-						padding: 0;
-						flex-direction: column;
-						margin-bottom: 0.3125em;
-					}
-					.MuiChip-root {
-						margin: 0px 0.5em 0 0;
-						padding: 0 0.3125em;
-						height: auto;
-						@include border-radius(3px);
-						.MuiChip-label {
-							font-size: $fontSize6;
-							line-height: $lineHeight5;
-							font-weight: $fontBold;
-							padding: 0;
-						}
-					}
-				}
-			}
-			.search-no-record {
-				padding: 0;
-				.no-record-message {
-					h3 {
-						font-size: $fontSize3;
-						line-height: $lineHeight2;
-						color: $primaryColor2;
-						font-weight: $fontRegular;
-					}
-					object {
-						margin-top: 1.875em;
-					}
-				}
-			}
 			&.disabled {
 				cursor: default;
 			}
@@ -208,29 +165,8 @@
 			&:hover {
 				background: $secondaryColor2;
 			}
-			.member-info-wrap {
-				@include flex;
-				align-items: flex-start;
+			.user-info {
 				flex: 1 1;
-				.member-img {
-					margin-right: 0.625em;
-					margin-top: 3px;
-					.MuiAvatar-root {
-						width: 30px;
-						height: 30px;
-						font-size: $fontSize5;
-						font-weight: $fontMedium;
-					}
-				}
-				.member-info {
-					h4,
-					p {
-						max-width: 190px;
-						text-overflow: ellipsis;
-						white-space: nowrap;
-						overflow: hidden;
-					}
-				}
 			}
 			.member-status {
 				@include flex;
@@ -341,7 +277,7 @@
 					font-size: $fontSize4;
 					line-height: 19px;
 					color: $primaryColor2;
-					font-weight: normal;
+					font-family: $FontFamilyLatoRegular;
 				}
 			}
 			.action-btn {
@@ -440,16 +376,16 @@
 		padding-left: 2.625em;
 		.ques-ans-notes {
 			max-width: 460px;
-			p {
-				font-size: $fontSize4;
-				font-style: italic;
-				font-weight: $fontMedium;
-				line-height: $lineHeight4;
-				opacity: 0.7;
-				strong {
-					font-weight: $fontBold;
-				}
-			}
+			// p {
+			// 	font-size: $fontSize4;
+			// 	font-style: italic;
+			// 	font-family: $FontFamilyLatoMedium;
+			// 	line-height: $lineHeight4;
+			// 	opacity: 0.7;
+			// 	strong {
+			// 		font-family: $FontFamilyLatoBold;
+			// 	}
+			// }
 		}
 	}
 	.checkins-no-data {
@@ -481,7 +417,7 @@
 		padding: 10px 6px;
 		@include border-radius(100px);
 		font-size: $fontSize5;
-		font-weight: $fontMedium;
+		font-family: $FontFamilyLatoMedium;
 		line-height: $lineHeight5;
 		text-transform: uppercase !important;
 		color: $primaryColor2;

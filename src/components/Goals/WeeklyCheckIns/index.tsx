@@ -173,7 +173,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		if (isDirectReportee) {
 			// fetchDirectReportees();
 			setSelectedUser(user);
-			window.scroll({ top: 130, behavior: 'smooth' });
+			window.scroll({ top: 120, behavior: 'smooth' });
 		} else {
 			setSelectedUser(user[0]);
 		}
@@ -212,46 +212,49 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	return (
 		<Box className='weekly-check-ins-wrap'>
 			<Box className='check-ins-head'>
-				<Typography variant='h3'>{t('weeklyCheckInsHead')}</Typography>
+				<Typography variant='h2'>{t('weeklyCheckInsHead')}</Typography>
 				<Typography variant='h5' className={props.checkInResult?.isAlert ? 'red' : ''}>
 					{checkInResult.remainingDays}
 				</Typography>
 			</Box>
 			<Box className='check-ins-content'>
 				<Box className='col-two-third'>
-					<Box className='user-info'>
-						{selectedUser && selectedUser.imagePath && selectedUser.imagePath.trim() !== '' ? (
-							<Avatar className='user-avatar' key={`user-avtar`} src={selectedUser.imagePath} />
-						) : selectedUser && selectedUser.firstName ? (
-							<Avatar className='user-avatar' key={`user-avtar`}>
-								{getUserName(selectedUser)}
-							</Avatar>
-						) : (
-							<Avatar className='user-avatar' key={`user-avtar`}></Avatar>
-						)}
-
-						<Box className='user-info-details'>
-							{checkIfNotLoggedInUser() && (
-								<Box className='back-to-main'>
-									<Typography variant='body2'>
-										<Link onClick={handleGoBack} className='back-to-main-link'>
-											<BackArrow /> {t('back')}
-										</Link>
-										{t('watchingCheckins', { name: `${selectedUser.firstName} ${selectedUser.lastName}` })}
-									</Typography>
-								</Box>
-							)}
-							<Typography variant='h4'>
-								{selectedUser.firstName} {selectedUser.lastName}
-							</Typography>
-							<Typography variant='body2'>{selectedUser.designation}</Typography>
-							<WeekRangeTabs
-								{...props}
-								tabSelected={tabSelected}
-								handleTabChange={handleTabChange}
-								checkInDates={checkInDates}
-								handleSelectDate={handleSelectDate}
-							/>
+					<Box className='check-ins-content-head'>
+						<Box className='user-info'>
+							<Box className='user-img'>
+								{selectedUser && selectedUser.imagePath && selectedUser.imagePath.trim() !== '' ? (
+									<Avatar className='user-avatar' key={`user-avtar`} src={selectedUser.imagePath} />
+								) : selectedUser && selectedUser.firstName ? (
+									<Avatar className='user-avatar' key={`user-avtar`}>
+										{getUserName(selectedUser)}
+									</Avatar>
+								) : (
+									<Avatar className='user-avatar' key={`user-avtar`}></Avatar>
+								)}
+							</Box>
+							<Box className='user-info-details'>
+								{checkIfNotLoggedInUser() && (
+									<Box className='back-to-main'>
+										<Typography variant='body2'>
+											<Link onClick={handleGoBack} className='back-to-main-link'>
+												<BackArrow /> {t('back')}
+											</Link>
+											{t('watchingCheckins', { name: `${selectedUser.firstName} ${selectedUser.lastName}` })}
+										</Typography>
+									</Box>
+								)}
+								<Typography variant='h4'>
+									{selectedUser.firstName} {selectedUser.lastName}
+								</Typography>
+								<Typography variant='subtitle2'>{selectedUser.designation}</Typography>
+								<WeekRangeTabs
+									{...props}
+									tabSelected={tabSelected}
+									handleTabChange={handleTabChange}
+									checkInDates={checkInDates}
+									handleSelectDate={handleSelectDate}
+								/>
+							</Box>
 						</Box>
 					</Box>
 					<WeekRangeTabPanel>

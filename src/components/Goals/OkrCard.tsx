@@ -422,7 +422,7 @@ export const OkrCard: React.FC<any> = (props) => {
 		}
 		return colorClass;
 	};
-	
+
 	const redirectToPeoplePage = (event: any, team: any) => {
 		event.preventDefault();
 		event.stopPropagation();
@@ -750,22 +750,24 @@ export const OkrCard: React.FC<any> = (props) => {
 								onClick={(event: any) => viewSelectedTeamsOkr(event, team, team?.teamName)}
 							>
 								<Box className='okr-tabpanel-card-top'>
-									<Box className='user-info-details'>
-										{team?.teamLogo ? (
-											<Avatar alt={team.teamName} src={team?.teamLogo} />
-										) : (
-											<Avatar
-												style={{
-													backgroundColor: getRandomBackgroundColor(team.backGroundColorCode),
-													color: getRandomColor(team.colorCode),
-												}}
-											>
-												{getUserName({ firstName: '', lastName: '', fullName: team.teamName })}
-											</Avatar>
-										)}
-										<Box className='user-info-text'>
+									<Box className='user-info user-team-info'>
+										<Box className='user-img'>
+											{team?.teamLogo ? (
+												<Avatar alt={team.teamName} src={team?.teamLogo} />
+											) : (
+												<Avatar
+													style={{
+														backgroundColor: getRandomBackgroundColor(team.backGroundColorCode),
+														color: getRandomColor(team.colorCode),
+													}}
+												>
+													{getUserName({ firstName: '', lastName: '', fullName: team.teamName })}
+												</Avatar>
+											)}
+										</Box>
+										<Box className='user-info-details'>
 											<Typography variant='h4'>{team.teamName}</Typography>
-											<Typography variant='body2'>
+											<Typography variant='subtitle2'>
 												{`Leader - `}
 												<Link
 													href='#'

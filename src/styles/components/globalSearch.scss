@@ -3,14 +3,13 @@
 .primary-search-field {
 	z-index: 1;
 	width: calc(100% - 95px);
-
 	.rbt-input-main {
 		padding: 0 2em 0 2.5em;
 		height: $headerHeight;
-		font-family: $FontFamilyPrimary;
+		font-family: $FontFamilyLatoRegular;
 		font-size: $fontSize4;
 		line-height: $lineHeight4;
-		color: $primaryColor2Light5;
+		color: $primaryColor2;
 		width: 100%;
 		border: none;
 		background-color: transparent;
@@ -19,24 +18,6 @@
 		background-position: 0.75em center;
 		background-size: 15px;
 		@include transition-default;
-		// &.focus {
-		// 	box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.1);
-		// };
-	}
-	.rbt-input-hint {
-		display: none;
-	}
-	.search-no-record {
-		.no-record-message {
-			.MuiTypography-h2 {
-				font-size: 1.5em;
-				color: $primaryColor2;
-			}
-			.MuiTypography-h3 {
-				font-size: 1.125em;
-				font-weight: $fontRegular;
-			}
-		}
 	}
 }
 .rbt-input-hint {
@@ -44,10 +25,10 @@
 }
 .rbt-menu {
 	background-color: $color-white;
-	box-shadow: 0px 25px 30px rgba(0, 0, 0, 0.1);
+	@include box-shadow(0px 25px 30px rgba(0, 0, 0, 0.1));
 	max-height: 330px !important;
 	border-radius: 0 0 6px 6px;
-	border-top: 1px solid $color-input-fieldLight3;
+	border-top: 1.4px solid $color-hover;
 	padding: 0;
 	margin: 0;
 	z-index: 1;
@@ -58,77 +39,36 @@
 		height: auto;
 		overflow: unset;
 
-		// &:first-child {
-		// 	padding-top: 1em;
-		// }
 		&.disabled {
 			text-align: center;
 			height: 100%;
 			padding-bottom: 1em;
 			padding-top: 1em;
+			cursor: default;
 		}
 
 		.search-no-record {
 			height: 100%;
-			padding-top: 1.5em;
-			padding-bottom: 1em;
-			.no-record-message {
-				.MuiTypography-h2 {
-					line-height: 1;
-					font-size: 1.5em;
-					color: $primaryColor2;
-				}
+			padding: 0.625em;
+			h2 {
+				margin-bottom: 0.5em;
 			}
 			img,
 			object {
-				margin-top: 0.5em;
+				margin-top: 1.5625em;
 				width: 57%;
 			}
 		}
-
-		.MuiTypography-body1 {
-			color: $color-input-field;
-			font-weight: 300;
-		}
-
-		.search-result {
-			@include flex;
-			padding: 0.625em;
-			border-bottom: 1px solid $color-input-fieldLight4;
-			&:hover {
-				background: $color-hover;
-			}
-			.search-user-img {
-				margin-right: 10px;
-			}
-
-			.search-user-info {
+		.user-info {
+			padding: 0.625em 0.875em;
+			.user-info-details {
 				@include flex;
 				justify-content: space-between;
 				flex: 1;
 				align-items: center;
-				.MuiTypography-body1 {
-					color: $primaryColor2;
-					font-weight: $fontMedium;
-				}
-				.btn-primary {
-					min-width: 7.25em;
-					font-size: 0.875em;
-					height: 2em;
-					line-height: 2em;
-					padding: 0 1em;
-				}
-				.search-action {
-					@include flex;
-					button {
-						margin-left: 0.5em;
-					}
-				}
 			}
-		}
-		&:last-child {
-			.search-result {
-				border-bottom: none;
+			&:hover {
+				background: $color-hover;
 			}
 		}
 

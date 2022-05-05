@@ -1,5 +1,5 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { Box, Button, MenuItem, Select, Tooltip, Typography } from '@material-ui/core';
+import { Box, Button, Typography } from '@material-ui/core';
 import clone from 'clone';
 import { useSnackbar } from 'notistack';
 import { OkrListingHead } from './OkrListHead';
@@ -14,12 +14,18 @@ import { Enums } from '../../../config/enums';
 import { KrAcceptAttributes } from '../../OkrAction/KrAcceptAttributes';
 import { KrAddObjective } from './KrAddObjective';
 import { SearchUserPopover } from '../../Common/SearchUserPopover';
-import { DollarIcon, EuroIcon, PoundIcon, RupeeIcon, YenIcon } from '../../../config/svg/MyGoalSvg';
 import AlertDialog from '../../Common/Dialog';
 import { KrDeclineAttributes } from '../../OkrAction/KrDeclineAttributes';
-import { getFullName, getUserDetails, getOkrProgressDetails } from '../../../config/utils';
+import {
+	getFullName,
+	getUserDetails,
+	getOkrProgressDetails,
+	getCurrencyIcon,
+	contributorObject,
+	nextOKRObjectToEdit,
+} from '../../../config/utils';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
-import { LockIcon, OrgChartIcon } from '../../../config/svg/CommonSvg';
+import { LockIcon } from '../../../config/svg/CommonSvg';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
 import PersonalFeedbackMenu from '../../PersonalFeedback';
 import { CreateAlignOkr } from '../../OkrAction/CreateAlignOkr';
@@ -62,9 +68,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		goalDetail,
 		myArchiveGoalList,
 		showArchiveList,
-		showHideArchiveList,
 		setArchiveMyGoalList,
-		scrollTo,
 		setHighlightGoalId,
 		isTeamTabVisible,
 		addAlignmentFilter,
@@ -80,27 +84,6 @@ export const OkrListing: React.FC<any> = (props) => {
 		readOnlyView,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
-	const contributorObject = {
-		employeeId: 0,
-		designation: '',
-		firstName: '',
-		lastName: '',
-		fullName: '',
-		imagePath: '',
-		krStatusId: 1,
-		krStatusName: 'Pending',
-		assignmentTypeId: 0,
-		keyResult: '',
-		score: 0,
-		startDate: '',
-		dueDate: '',
-		startValue: 0,
-		targetValue: 0,
-		krAssignerMessage: '',
-		metricName: '',
-		currencyName: '',
-		objectiveName: '',
-	};
 	const [openCalender, setOpenCalender] = useState<boolean>(false);
 	const [openDrawer, setOpenDrawer] = useState<any>({});
 	const [openObjDrawer, setOpenObjDrawer] = useState<Boolean>(false);
@@ -135,17 +118,14 @@ export const OkrListing: React.FC<any> = (props) => {
 	});
 	const [snackbarProps, setSnackbarProps] = useState<any>({});
 	const [isUnLockRequested, setIsUnLockRequested] = useState<Boolean>(false);
-	//Select OKR Type
 	// eslint-disable-next-line @typescript-eslint/no-unused-vars
 	const [okrType, setOkrType] = useState<string>('0');
-	const [openOkrType, setOpenOkrType] = useState<boolean>(false);
 	const defaultKRDateError = { error: '', helperText: '', type: '' };
 	const [krAttrDateError, setKRAttrDateError] = useState<any>(defaultKRDateError);
 	const [krContributorDetailDashboard, setKRContributorDetailDashboard] = useState<any>(selectedContributorDetails);
 	const [becomeAContributor, setBecomeAContributor] = useState<boolean>(false);
 	const [feedback, setFeedback] = useState<any>({ type: 0, open: false });
 	const [isTabChanged, setIsTabChanged] = useState<boolean>(false);
-
 	const userDetail: any = getUserDetails();
 	const currentYear: any = getLocalStorageItem('year') || null;
 	const [tabValue, setTabValue] = useState<Number>(0);
@@ -163,11 +143,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		type: null,
 		updatedDescription: null,
 	});
-	const [nextObjectToEdit, setNextEditedObjective] = useState<any>({
-		okr: null,
-		kr: null,
-		type: null,
-	});
+	const [nextObjectToEdit, setNextEditedObjective] = useState<any>(nextOKRObjectToEdit);
 
 	useEffect(() => {
 		setTimeout(() => {
@@ -621,11 +597,8 @@ export const OkrListing: React.FC<any> = (props) => {
 				setModalProps({ open: false, type: '', message: '', module: '' });
 			}
 		} else {
-			// const selectedGoal = clone(selectedGoalDetail);
 			setLoader(true);
 			setSelectedGoalDetail(null);
-			// setOpenObjDrawer(false);
-			// setModalProps({ open: false, type: '', message: '', module: '' });
 		}
 	};
 
@@ -656,7 +629,6 @@ export const OkrListing: React.FC<any> = (props) => {
 	const getItemStyle = (isDragging: any, draggableStyle: any) => ({
 		// styles we need to apply on draggables
 		...draggableStyle,
-
 		...(isDragging && {
 			background: 'rgb(235,235,235)',
 		}),
@@ -664,7 +636,6 @@ export const OkrListing: React.FC<any> = (props) => {
 
 	const onDragEnd = (result: any) => {
 		try {
-			// dropped outside the list
 			if (!result.destination) {
 				return;
 			} else if (result.source?.index === result.destination?.index) {
@@ -815,10 +786,6 @@ export const OkrListing: React.FC<any> = (props) => {
 		const data = { goalKeyId: goalKeyId, currentValue: value, year: selectedYear };
 		const resp = await props.updateKrProgressValue(data);
 		if (resp && resp.data.status === Enums.STATUS_SUCCESS) {
-			// if (okr?.expand) {
-			// 	setLocalStorageItem('lastSavedGoal', JSON.stringify(okr));
-			// 	setLastProgressUpdate(okr);
-			// }
 			const respData = resp?.data?.entity;
 			const { employeeId, score, updatedOn, currentValue, metricId, currencyId } = respData;
 			let newScore = 0;
@@ -1554,23 +1521,6 @@ export const OkrListing: React.FC<any> = (props) => {
 		}
 	};
 
-	const getCurrencyIcon = (currencyName: String) => {
-		switch (currencyName) {
-			case 'Dollar':
-				return <DollarIcon />;
-			case 'Euro':
-				return <EuroIcon />;
-			case 'Rupee':
-				return <RupeeIcon />;
-			case 'Yen':
-				return <YenIcon />;
-			case 'Pound':
-				return <PoundIcon />;
-			default:
-				break;
-		}
-	};
-
 	const onSaveBecomeContributorClick = async (event: any, contributorDetail: any) => {
 		event.preventDefault();
 		event.stopPropagation();
@@ -1912,20 +1862,6 @@ export const OkrListing: React.FC<any> = (props) => {
 		}
 	}, [showArchiveList]);
 
-	const handleOkrTypeChange = (event: any) => {
-		setTabValue(0);
-		setOkrType(event.target.value);
-		currentDashboardTab(event.target.value);
-	};
-
-	const handleOkrTypeClose = () => {
-		setOpenOkrType(false);
-	};
-
-	const handleOkrTypeOpen = () => {
-		setOpenOkrType(true);
-	};
-
 	useEffect(() => {
 		if (tabValue === 0) {
 			setTabButtonFilter('okrView');
@@ -2137,7 +2073,6 @@ export const OkrListing: React.FC<any> = (props) => {
 					loader={loader}
 				/>
 			)}
-			{/* {!currentUser && props.listOkrSuccess === 'success' && ( */}
 			<Box
 				className='my-obj-title'
 				id='obj-header'
@@ -2152,45 +2087,6 @@ export const OkrListing: React.FC<any> = (props) => {
 			>
 				<Fragment>
 					<Box className='obj-title-wrap'>
-						<Select
-							className='okr-type-select'
-							displayEmpty={true}
-							value={showArchiveList ? 1 : 0}
-							open={openOkrType}
-							onClose={handleOkrTypeClose}
-							onOpen={handleOkrTypeOpen}
-							onChange={handleOkrTypeChange}
-							MenuProps={{
-								anchorOrigin: {
-									vertical: 'bottom',
-									horizontal: 'left',
-								},
-								transformOrigin: {
-									vertical: 'top',
-									horizontal: 'left',
-								},
-								PopoverClasses: { paper: 'okr-default-dropdown' },
-								getContentAnchorEl: null,
-							}}
-						>
-							<MenuItem
-								value={0}
-								onClick={() => {
-									showHideArchiveList(0);
-								}}
-							>
-								{t('myGoals')}
-							</MenuItem>
-							<MenuItem
-								value={1}
-								onClick={() => {
-									showHideArchiveList(1);
-									scrollTo();
-								}}
-							>
-								{t('archive')}
-							</MenuItem>
-						</Select>
 						<OkrListingTabs
 							t={t}
 							okrType={okrType}
@@ -2226,11 +2122,8 @@ export const OkrListing: React.FC<any> = (props) => {
 					</Box>
 				</Fragment>
 			</Box>
-			{/* )} */}
 			{props.dashboardProgressData &&
 				props.dashboardProgressData.hasOwnProperty('avgScore') &&
-				// props.dashboardProgressData.myGoalOkrResponses &&
-				// props.dashboardProgressData.myGoalOkrResponses.length > 0 &&
 				!currentUser &&
 				!showArchiveList &&
 				tabValue === 0 && <Dashboard cardDashboard={cardDashboard} handleCardClick={handleCardClick} {...props} />}
