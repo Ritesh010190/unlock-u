@@ -32,10 +32,6 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const [viewToShow, setViewToShow] = useState<string>('');
 
 	useEffect(() => {
-		isCheckinSubmitted();
-	}, [isEdit]);
-
-	useEffect(() => {
 		setSelectedUser(userDetail);
 	}, []);
 
@@ -74,7 +70,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 			return item;
 		});
 		return directReporteesData;
-	}
+	};
 
 	const fetchDirectReportees = async () => {
 		let directEmployeeRes = await props.getUserDirectEmployees(userDetail.employeeId);
@@ -129,14 +125,6 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		let checkInDataClone = [...checkInData];
 		checkInDataClone[index].checkInDetails = value;
 		// checkInDataClone[index].isEdited = true;
-		setCheckInData(checkInDataClone);
-	};
-
-	const handleCancelUpdate = (e: any, index: number) => {
-		e.preventDefault();
-		let checkInDataClone = [...checkInData];
-		checkInDataClone[index].checkInDetails = checkInDataClone[index].history || '';
-		// checkInDataClone[index].isEdited = false;
 		setCheckInData(checkInDataClone);
 	};
 
@@ -202,13 +190,6 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		setIsEdit((prev) => !prev);
 	}, [isEdit]);
 
-	const isCheckinSubmitted = useCallback(() => {
-		if (currentDate.checkInStatus === Enums.STATUS_CHECKED_ID || !isEdit) {
-			return true;
-		}
-		return false;
-	}, []);
-
 	return (
 		<Box className='weekly-check-ins-wrap'>
 			<Box className='check-ins-head'>
@@ -258,14 +239,12 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 						<QuesAns
 							checkInData={checkInData}
 							handleQuestionChange={handleQuestionChange}
-							handleCancelUpdate={handleCancelUpdate}
 							handleCheckInUpdate={handleCheckInUpdate}
 							currentDate={currentDate}
 							viewToShow={viewToShow}
 							canCheckInEdit={canCheckInEdit}
 							showQuestionHeading={showQuestionHeading}
 							editCheckIn={editCheckIn}
-							isCheckinSubmitted={isCheckinSubmitted}
 							isEdit={isEdit}
 							selectedUser={selectedUser}
 						/>
