@@ -27,6 +27,7 @@ import { KeyResultAttributes } from '../../Goals/KeyResult/KeyResultAttributes';
 import moment from 'moment';
 import { getDifferenceBetweenDates } from '../../../config/utils';
 import { getOkrProgressDetails } from '../../../config/utils';
+import { keyDetailObject, goalDetailObject } from '../../Common/OkrUtil';
 
 const year = getLocalStorageItem('currentYear') || null;
 const selectedYear = getLocalStorageItem('year') || year;
@@ -43,8 +44,6 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 		handleDeleteOkr,
 		listOkrResult,
 		isLocked,
-		goalDetailObject,
-		keyDetailObject,
 		tabFilter,
 		teamOkrFilterData,
 	} = props;

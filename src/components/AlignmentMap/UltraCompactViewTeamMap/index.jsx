@@ -441,8 +441,6 @@ export default class UltraCompactViewTeamMap extends SampleBase {
 						setFormSubmit={this.props.setFormSubmit}
 						formSubmit={this.props.formSubmit}
 						isGoalCreated={this.props.isGoalCreated}
-						keyDetailObject={this.props.keyDetailObject}
-						goalDetailObject={this.props.goalDetailObject}
 						isLocked={this.props.isLocked}
 						scaleValue={scaleValue}
 						diagramInstance={diagramInstance}
