@@ -1,12 +1,12 @@
 import * as React from 'react';
 import { Box, List, ListItem, TextField, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import { OKRButton } from '../../../Common/OKRButton';
-import NotYetCheckedIn from '../../../../images/not-yet-checked-in.svg';
-import CheckInsMissed from '../../../../images/check-ins-missed.svg';
-import { AnimatedIcon } from '../../../Common/AnimatedIcon';
-import { EditIcon } from '../../../../config/svg/CommonSvg';
-import { Enums } from '../../../../config/enums';
+import { OKRButton } from '../../Common/OKRButton';
+import NotYetCheckedIn from '../../../images/not-yet-checked-in.svg';
+import CheckInsMissed from '../../../images/check-ins-missed.svg';
+import { AnimatedIcon } from '../../Common/AnimatedIcon';
+import { EditIcon } from '../../../config/svg/CommonSvg';
+import { Enums } from '../../../config/enums';
 
 export const QuesAns: React.FC<any> = (props) => {
 	const {

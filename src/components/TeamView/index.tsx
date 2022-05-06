@@ -1,8 +1,8 @@
 import React, { Fragment, useEffect, useState } from 'react';
 import { Box, Slide, Dialog, DialogContent, DialogContentText, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
-import { getUserDetails, getSelectedTeamDetails, getCurrentUserDetails } from '../../config/utils';
+import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
+import { getUserDetails, getSelectedTeamDetails } from '../../config/utils';
 import { useSnackbar } from 'notistack';
 import _ from 'lodash';
 import { CancelIcon } from '../../config/svg/Action';
@@ -112,7 +112,6 @@ export const TeamView: React.FC<any> = (props) => {
 
 			{!listLoading && (
 				<Fragment>
-					{/* {!showArchiveList && ( */}
 					<Box
 						className='content-header'
 						display='flex'
@@ -133,9 +132,7 @@ export const TeamView: React.FC<any> = (props) => {
 								)}
 							</Box>
 						</Box>
-						{/* )} */}
 					</Box>
-					{/* )} */}
 				</Fragment>
 			)}
 
