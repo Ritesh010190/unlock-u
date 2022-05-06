@@ -31,11 +31,11 @@ export const QuesAns: React.FC<any> = (props) => {
 		<>
 			<Box className='ques-ans-area'>
 				<Box className='ques-ans-head'>
-					{showQuestionHeading() ? (
+					{/* {showQuestionHeading() ? (
 						<Typography variant='h3'>{t('checkinsHeading')}</Typography>
 					) : (
 						<Typography variant='h3'>{t('checkinsHeading2')}</Typography>
-					)}
+					)} */}
 					{currentDate.checkInStatus === Enums.STATUS_CHECKED_ID && checkInData.length > 0 && canCheckInEdit() && (
 						<OKRButton
 							handleClick={(e) => editCheckIn()}
