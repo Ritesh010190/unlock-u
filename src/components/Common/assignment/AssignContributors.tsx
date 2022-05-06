@@ -876,7 +876,9 @@ export const AssignContributors: React.FC<any> = (props) => {
 			) : (
 				getTeamData() !== '' && (
 					<Box className='kr-no-contributors-text'>
-						<Typography>{t('ifNoContributors')}</Typography>
+						<Typography variant='subtitle1'>
+							<em>{t('ifNoContributors')}</em>
+						</Typography>
 					</Box>
 				)
 			)}

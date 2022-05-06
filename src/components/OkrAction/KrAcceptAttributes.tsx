@@ -145,7 +145,7 @@ export const KrAcceptAttributes: React.FC<any> = (props) => {
 		<Fragment>
 			<OKRDrawer
 				open={open}
-				drawerClassName={'accept-drawer okr-right-panel'}
+				drawerClassName={'main-drawer-panel main-drawer-titlepanel'}
 				transitionDuration={{ enter: 500, exit: 1000 }}
 				headerTitle={'Accepting a Key Result'}
 				children={
