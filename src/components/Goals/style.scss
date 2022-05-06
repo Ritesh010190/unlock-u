@@ -994,7 +994,7 @@
 		.MuiSlider-rail {
 			height: 6px;
 			opacity: 1;
-			background: $color-bg-slider;
+			background: $color-not-started;
 			@include border-radius(6px);
 		}
 		.MuiSlider-track {
@@ -1320,24 +1320,11 @@
 .user-avatar-main {
 	margin: 1em 0;
 	.user-avatar-inner {
-		display: flex;
-		.contributor-info {
-			margin-left: 1em;
-			.user-info-label {
-				display: flex;
-			}
-			.parent-label {
-				padding: 0 0.625em 0 0.625em;
-				color: $color-primary2;
-				background: $color-primary2-light2;
-				font-size: 10px;
-				line-height: 16px;
-				font-family: $FontFamilyLatoMedium;
-				border-radius: 0.1875em;
+		//@include flex;
+		.user-info-label {
+			@include flex;
+			.btn-gray-chip {
 				margin-left: 0.625em;
-				letter-spacing: 0.1px;
-				@include flex;
-				align-items: center;
 			}
 		}
 	}

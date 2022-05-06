@@ -1306,7 +1306,7 @@
 			.MuiSlider-rail {
 				height: 2px;
 				opacity: 1;
-				background: $color-bg-slider;
+				background: $color-not-started;
 				@include border-radius(6px);
 				top: 50%;
 				margin-top: -1px;
@@ -1359,7 +1359,7 @@
 			.MuiSlider-rail {
 				height: 6px;
 				opacity: 1;
-				background: $color-bg-slider;
+				background: $color-not-started;
 				@include border-radius(6px);
 			}
 			.MuiSlider-track {
