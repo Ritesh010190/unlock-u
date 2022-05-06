@@ -1,28 +1,24 @@
 import * as React from 'react';
 import { Box, List, ListItem, TextField, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import { OKRButton } from '../../Common/OKRButton';
-import NotYetCheckedIn from '../../../images/not-yet-checked-in.svg';
-import CheckInsMissed from '../../../images/check-ins-missed.svg';
-import { AnimatedIcon } from '../../Common/AnimatedIcon';
-import { CancelIcon } from '../../../config/svg/Action';
-import { TickIcon } from '../../Admin/svg/CommonSvgIcon';
-import { EditIcon, RefreshIcon } from '../../../config/svg/CommonSvg';
-import { Enums } from '../../../config/enums';
+import { OKRButton } from '../../../Common/OKRButton';
+import NotYetCheckedIn from '../../../../images/not-yet-checked-in.svg';
+import CheckInsMissed from '../../../../images/check-ins-missed.svg';
+import { AnimatedIcon } from '../../../Common/AnimatedIcon';
+import { EditIcon } from '../../../../config/svg/CommonSvg';
+import { Enums } from '../../../../config/enums';
 
 export const QuesAns: React.FC<any> = (props) => {
 	const {
 		checkInData,
 		handleQuestionChange,
 		handleCheckInUpdate,
-		handleCancelUpdate,
 		canCheckInEdit,
 		viewToShow,
 		editCheckIn,
 		currentDate,
-		isCheckinSubmitted,
 		isEdit,
-		showQuestionHeading,
+		// showQuestionHeading,
 		selectedUser,
 	} = props;
 	const { t } = useTranslation();
@@ -31,11 +27,11 @@ export const QuesAns: React.FC<any> = (props) => {
 		<>
 			<Box className='ques-ans-area'>
 				<Box className='ques-ans-head'>
-					{showQuestionHeading() ? (
-						<Typography variant='h2'>{t('checkinsHeading')}</Typography>
+					{/* {showQuestionHeading() ? (
+						<Typography variant='h3'>{t('checkinsHeading')}</Typography>
 					) : (
-						<Typography variant='h2'>{t('checkinsHeading2')}</Typography>
-					)}
+						<Typography variant='h3'>{t('checkinsHeading2')}</Typography>
+					)} */}
 					{currentDate.checkInStatus === Enums.STATUS_CHECKED_ID && checkInData.length > 0 && canCheckInEdit() && (
 						<OKRButton
 							handleClick={(e) => editCheckIn()}
@@ -65,7 +61,6 @@ export const QuesAns: React.FC<any> = (props) => {
 					</Box>
 				) : viewToShow === 'noYetChecked' ? (
 					<Box className='ques-ans-area'>
-						{/* <Typography variant='h3'>Reasons to be proud of this week?</Typography> */}
 						<Box className='checkins-no-data'>
 							<Box className='no-record'>
 								<AnimatedIcon
@@ -106,34 +101,6 @@ export const QuesAns: React.FC<any> = (props) => {
 											<Typography variant='body2'>{item.checkInDetails ? item.checkInDetails : '--'}</Typography>
 										)}
 									</Box>
-									{/* <Box className='action-btn'>
-										{canCheckInEdit() && (
-											<Box className='ans-edit-actions'>
-												<OKRButton
-													className='task-edit-cancel'
-													icon={<CancelIcon />}
-													handleClick={(e) => {
-														handleCancelUpdate(e, index);
-													}}
-												/>
-												<OKRButton
-													className='task-edit-save'
-													icon={<TickIcon />}
-													handleClick={(e) => {
-														handleCheckInUpdate(item, 'singleCheckIn', index);
-													}}
-												/>
-											</Box>
-										)}
-										<Typography variant='body2' className='saving-changes'>
-											{item.isSaving && (
-												<>
-													<RefreshIcon />
-													{t('savingChangesText')}
-												</>
-											)}
-										</Typography>
-									</Box> */}
 								</ListItem>
 							))}
 					</List>
