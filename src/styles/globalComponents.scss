@@ -579,8 +579,7 @@
 	}
 	.okr-counts-text {
 		@include flex;
-		.MuiTypography-body2 {
-			font-family: $FontFamilyLatoBold;
+		.MuiTypography-h6 {
 			padding-right: 10px;
 			margin-right: 5px;
 			position: relative;
@@ -608,9 +607,6 @@
 		svg {
 			margin-right: 0.2em;
 			width: 1em;
-		}
-		.MuiTypography-body2 {
-			font-size: $font-size-h5;
 		}
 	}
 	.direct-reports-bottom {

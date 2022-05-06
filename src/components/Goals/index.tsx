@@ -74,62 +74,7 @@ export const Goals: React.FC<any> = (props) => {
 	const cycleId = getLocalStorageItem('cycleId') || 0;
 	const userDetail: any = getUserDetails();
 	const currentUser: any = getCurrentUserDetails();
-	const { employeeId }: any = getUserDetails();
 	const [tabZeroOnTeamCreateObjecive, setTabZeroOnTeamCreateObjecive] = useState<Boolean>(false);
-
-	const keyDetailObject = {
-		id: createUUID(),
-		goalKeyId: Enums.ZERO,
-		keyDescription: '',
-		keyNotes: '',
-		score: Enums.ZERO,
-		startDate: formatDate(new Date()),
-		dueDate: formatDate(currentCycleEndDate),
-		importedType: Enums.ZERO,
-		importedId: Enums.ZERO,
-		progress: Enums.ZERO,
-		source: Enums.ZERO,
-		contributors: [],
-		metricId: Enums.ZERO,
-		currencyId: Enums.ZERO,
-		startValue: Enums.ZERO,
-		targetValue: Enums.ZERO,
-		assignmentTypeId: Enums.TWO,
-		krStatusId: Enums.TWO,
-		goalStatusId: Enums.TWO,
-		isNewKey: true,
-		owner: userDetail?.employeeId || Enums.ZERO,
-		krMsg: '',
-	};
-	const goalDetailObject = {
-		goalObjectiveId: Enums.ZERO,
-		employeeId,
-		year,
-		isPrivate: false,
-		objectiveName: '',
-		objectiveDescription: '',
-		objectiveCycleId: currentCycleId,
-		startDate: formatDate(new Date()),
-		endDate: formatDate(currentCycleEndDate),
-		progress: Enums.ZERO,
-		source: Enums.ZERO,
-		sequence: Enums.ZERO,
-		goalStatusId: Enums.TWO,
-		goalTypeId: 0, //default unselected
-		myGoalsDetails: [],
-		showCurrentTarget: false,
-		metricName: '',
-		owner: userDetail?.employeeId || Enums.ZERO,
-		teamOkrRequests: [],
-		ownerDesignation: '',
-		ownerEmailId: '',
-		ownerFirstName: '',
-		ownerLastName: '',
-		ownerImagePath: '',
-		ownerEmployeeCode: '',
-		linkedObjective: null,
-		linkedObjectiveId: 0,
-	};
 
 	let getCycle = JSON.parse(getLocalStorageItem('otherCycleObjective') || '{}');
 
@@ -607,20 +552,6 @@ export const Goals: React.FC<any> = (props) => {
 		filterGoalList();
 	};
 
-	/*const updatedContributorsDetail = (contributors: any, standAlone: any) => {
-		const updatedData =
-			contributors && contributors.length
-				? contributors.map((contributor: any) => {
-						if (contributor.assignmentTypeId === 0) {
-							contributor.assignmentTypeId =
-								standAlone && standAlone?.assignmentTypeId ? standAlone.assignmentTypeId : 0;
-						}
-						return contributor;
-				  })
-				: [];
-		return updatedData;
-	};*/
-
 	const setDefaultData = (data: any, masterData: any, type: number) => {
 		const { goalTypes, goalStatus } = okrMasterData;
 		// if (data.goalTypeId === Enums.ZERO) {
@@ -759,10 +690,6 @@ export const Goals: React.FC<any> = (props) => {
 		}
 	};
 
-	const handleAlignDrawerClose = () => {
-		props.updateStatus();
-	};
-
 	const showHideArchiveList = (show: number) => {
 		if (show === 0) {
 			// const updatedList = myGoalList.map((item: any) => {
@@ -887,8 +814,6 @@ export const Goals: React.FC<any> = (props) => {
 						setFormSubmit={setFormSubmit}
 						formSubmit={formSubmit}
 						isGoalCreated={isGoalCreated}
-						keyDetailObject={keyDetailObject}
-						goalDetailObject={goalDetailObject}
 						setGoalDetail={setGoalDetail}
 						goalDetail={goalDetail}
 						myArchiveGoalList={myArchiveGoalList}

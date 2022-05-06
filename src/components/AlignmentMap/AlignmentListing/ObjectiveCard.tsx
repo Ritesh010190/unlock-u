@@ -28,6 +28,7 @@ import KrResultItemCard from './KrResultItemCard';
 import UltraCompactObjectiveCard from './UltraCompactObjectiveCard';
 import { checkPermission } from '../../../config/rolePermission';
 import { editOkrs } from '../../Admin/AdminConstant';
+import { keyDetailObject, goalDetailObject } from '../../Common/OkrUtil';
 
 export interface RelaxedCardProps {}
 
@@ -40,10 +41,6 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 		isRelaxedCard,
 		currentCycleEndDate,
 		handleDeleteOkr,
-		// setOpenDrawer,
-		goalDetailObject,
-		keyDetailObject,
-		// setModalProps,
 		goalDetail,
 		setGoalDetail,
 		fetchOkr,
@@ -641,7 +638,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 														getMonthDate(okr?.dueDate)
 													)}
 												</Box>
-												<Typography variant='body2'>
+												<Typography variant='h6'>
 													{t('cycle')}: {okr?.cycle}
 												</Typography>
 											</Box>

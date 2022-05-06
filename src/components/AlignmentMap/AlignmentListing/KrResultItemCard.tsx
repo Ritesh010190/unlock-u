@@ -11,6 +11,7 @@ import moment from 'moment';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import AlertDialog from '../../Common/Dialog';
 import { ListTooltip } from '../../OkrAction/ListTooltip';
+import { goalDetailObject, keyDetailObject } from '../../Common/OkrUtil';
 
 export interface RelaxedCardProps {}
 
@@ -21,8 +22,6 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 		data,
 		handleDeleteOkr,
 		setOpenDrawer,
-		goalDetailObject,
-		keyDetailObject,
 		setModalProps,
 		krItem,
 		teamOkrFilterData,

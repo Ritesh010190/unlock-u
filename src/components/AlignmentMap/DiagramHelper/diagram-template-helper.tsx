@@ -24,6 +24,7 @@ import { Collapse } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
 import { checkPermission } from '../../../config/rolePermission';
 import { editOkrs } from '../../Admin/AdminConstant';
+import { keyDetailObject } from '../../Common/OkrUtil';
 
 export class DiagramTemplateHelper {
 	props: any;
@@ -52,7 +53,7 @@ export class DiagramTemplateHelper {
 		this.dataUpdated = {};
 		this.objectiveDetail = {
 			...this.props.goalDetailObject,
-			myGoalsDetails: [{ ...this.props.keyDetailObject }],
+			myGoalsDetails: [{ ...keyDetailObject }],
 		};
 		this.userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
 		this.year = getLocalStorageItem('currentYear');
@@ -805,7 +806,7 @@ function getFirstRowTemplate(okr: any, relaxMapContext: any) {
 						<Box className='quaterCycle'>
 							<Box className='date-settings alignment-date-settings'>
 								<Box className='calender-date'>{getMonthDate(okr?.dueDate)}</Box>
-								<Typography variant='body2'>{`${t('cycle')}: ${okr?.cycle}`}</Typography>
+								<Typography variant='h6'>{`${t('cycle')}: ${okr?.cycle}`}</Typography>
 							</Box>
 						</Box>
 

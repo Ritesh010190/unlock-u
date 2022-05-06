@@ -173,7 +173,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		if (isDirectReportee) {
 			// fetchDirectReportees();
 			setSelectedUser(user);
-			window.scroll({ top: 130, behavior: 'smooth' });
+			window.scroll({ top: 120, behavior: 'smooth' });
 		} else {
 			setSelectedUser(user[0]);
 		}

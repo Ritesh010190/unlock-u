@@ -1033,7 +1033,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 					<></>
 				)}
 
-				{time && <Typography variant='body2'>Updated {getTime(time)}</Typography>}
+				{time && <Typography variant='h6'>Updated {getTime(time)}</Typography>}
 			</Box>
 		);
 	};
@@ -1043,20 +1043,20 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 			<Fragment>
 				{okr.metricId === 1 ? (
 					<Box className='kr-settings-value'>
-						<Typography variant='body2'>{abbreviateNumber(okr.startValue)}%</Typography>
-						<Typography variant='body2'>{abbreviateNumber(okr.targetValue)}%</Typography>
+						<Typography variant='h6'>{abbreviateNumber(okr.startValue)}%</Typography>
+						<Typography variant='h6'>{abbreviateNumber(okr.targetValue)}%</Typography>
 					</Box>
 				) : okr.metricId === 2 ? (
 					<Box className='kr-settings-value'>
 						<Tooltip arrow title={formatNumberWithCommas(okr.startValue)}>
-							<Typography variant='body2'>
+							<Typography variant='h6'>
 								{getCurrencyIcon(getCurrencyName(okr?.metricId, okr?.currencyId))}
 								{/* {okr.startValue} */}
 								{abbreviateNumber(okr.startValue)}
 							</Typography>
 						</Tooltip>
 						<Tooltip arrow title={formatNumberWithCommas(okr.targetValue)}>
-							<Typography variant='body2'>
+							<Typography variant='h6'>
 								{getCurrencyIcon(getCurrencyName(okr?.metricId, okr?.currencyId))}
 								{abbreviateNumber(okr.targetValue)}
 							</Typography>
@@ -1065,21 +1065,21 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 				) : okr.metricId === 3 ? (
 					<Box className='kr-settings-value'>
 						<Tooltip arrow title={`${formatNumberWithCommas(okr.startValue)}`}>
-							<Typography variant='body2'>#{abbreviateNumber(okr.startValue)}</Typography>
+							<Typography variant='h6'>#{abbreviateNumber(okr.startValue)}</Typography>
 						</Tooltip>
 						<Tooltip arrow title={`${formatNumberWithCommas(okr.targetValue)}`}>
-							<Typography variant='body2'>#{abbreviateNumber(okr.targetValue)}</Typography>
+							<Typography variant='h6'>#{abbreviateNumber(okr.targetValue)}</Typography>
 						</Tooltip>
 					</Box>
 				) : okr.metricId === 4 ? (
 					<Box className='kr-settings-value'>
-						<Typography variant='body2'>Not achieved</Typography>
-						<Typography variant='body2'>Achieved</Typography>
+						<Typography variant='h6'>{t('notAchieved')}</Typography>
+						<Typography variant='h6'>{t('achieved')}</Typography>
 					</Box>
 				) : okr.metricId === 5 ? (
 					<Box className='kr-settings-value'>
-						<Typography variant='body2'>{abbreviateNumber(okr.startValue)}%</Typography>
-						<Typography variant='body2'>{abbreviateNumber(okr.targetValue)}%</Typography>
+						<Typography variant='h6'>{abbreviateNumber(okr.startValue)}%</Typography>
+						<Typography variant='h6'>{abbreviateNumber(okr.targetValue)}%</Typography>
 					</Box>
 				) : (
 					<></>
@@ -1204,7 +1204,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 						step={10}
 						disabled
 					/>
-					{okr.goalProgressTime && <Typography variant='body2'>Updated {getTime(okr.goalProgressTime)}</Typography>}
+					{okr.goalProgressTime && <Typography variant='h6'>Updated {getTime(okr.goalProgressTime)}</Typography>}
 				</Box>
 			) : currentUser || createKr || props.readOnlyView === true ? (
 				getProgressForPeople()

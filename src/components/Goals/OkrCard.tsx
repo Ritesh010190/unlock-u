@@ -727,8 +727,6 @@ export const OkrCard: React.FC<any> = (props) => {
 						setFormSubmit={props.setFormSubmit}
 						formSubmit={props.formSubmit}
 						isGoalCreated={props.isGoalCreated}
-						keyDetailObject={props.keyDetailObject}
-						goalDetailObject={props.goalDetailObject}
 						showApiMsgs={showApiMsgs}
 						isTabChanged={props.isTabChanged}
 						setIsTabChanged={props.setIsTabChanged}

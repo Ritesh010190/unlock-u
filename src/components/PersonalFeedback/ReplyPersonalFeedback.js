@@ -161,7 +161,6 @@ export const ReplyPersonalFeedback = (props) => {
 		event.preventDefault();
 		event.stopPropagation();
 		try {
-			setLoader(true);
 			deleteJsonKey(replyFormData);
 			if (
 				Boolean(replyFormData) &&
@@ -171,6 +170,7 @@ export const ReplyPersonalFeedback = (props) => {
 				data.criteriaTypeId &&
 				data.feedbackDetailId
 			) {
+				setLoader(true);
 				const requestData = {
 					comments: replyFormData.sharedRemark,
 					feedbackDetailId: data.feedbackDetailId ? data.feedbackDetailId : 0,
@@ -317,7 +317,8 @@ export const ReplyPersonalFeedback = (props) => {
 										<ListItemText
 											primary={
 												<Typography variant='h4'>
-													{comment.firstName} {comment.lastName}
+													{' '}
+													{comment.firstName} {comment.lastName}{' '}
 												</Typography>
 											}
 											secondary={
