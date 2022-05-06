@@ -104,7 +104,7 @@ export const VirtualAlignment: React.FC<any> = (props) => {
 										<ListItem className='user-col3'>
 											<div>
 												<div className='calender-date'>{getMonthDate(item.dueDate)}</div>
-												<Typography variant='body2'>{item.dueCycle ? `Cycle: ${item.dueCycle}` : ''}</Typography>
+												<Typography variant='h6'>{item.dueCycle ? `Cycle: ${item.dueCycle}` : ''}</Typography>
 											</div>
 										</ListItem>
 									</List>

@@ -560,7 +560,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 														getMonthDate(keyData.dueDate)
 													)}
 												</Box>
-												<Typography variant='body2'>{`${t('cycle')} ${quarterSymbol}, ${year}`}</Typography>
+												<Typography variant='h6'>{`${t('cycle')} ${quarterSymbol}, ${year}`}</Typography>
 											</Box>
 										</Box>
 										<Box className='okr-col4'>
@@ -585,7 +585,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 														marks={false}
 														disabled
 													/>
-													<Typography variant='body2'>{t('noMetricSelected')}</Typography>
+													<Typography variant='h6'>{t('noMetricSelected')}</Typography>
 												</Box>
 											)}
 										</Box>

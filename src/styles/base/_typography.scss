@@ -13,7 +13,7 @@ body {
 		color: $color-primary2;
 	}
 	.MuiTypography-h1,
-	h1 {
+	h1{
 		font-size: $font-size-h1;
 		font-family: $FontFamilyLatoBold;
 		line-height: $lineHeight1;
@@ -27,6 +27,10 @@ body {
 		line-height: $lineHeight2;
 		color: $color-primary2;
 		padding: 0;
+		&.page-title-large {
+			font-size: $font-size-h1;
+			line-height: $lineHeight1;
+		}
 	}
 	.MuiTypography-h3,
 	h3 {
@@ -55,6 +59,7 @@ body {
 		font-size: $font-size-h6;
 		line-height: $lineHeight5;
 		font-family: $FontFamilyLatoBold;
+		padding: 0;
 	}
 	.MuiTypography-body1,
 	.MuiTypography-button,

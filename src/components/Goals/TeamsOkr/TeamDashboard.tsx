@@ -61,9 +61,7 @@ export const TeamsDashboard: React.FC<any> = (props) => {
 				<Box className='progress-card-top'>
 					{cardData[0] && cardData[0].score ? (
 						<Box className='user-progress-text'>
-							<Typography className='bold-text' variant='h3'>
-								{`${cardData[0].score}%`}
-							</Typography>
+							<Typography variant='h3'>{`${cardData[0].score}%`}</Typography>
 							{cardData[0]?.isDeltaVisible &&
 								(cardData[0].lastSevenDaysProgress && cardData[0].lastSevenDaysProgress > 0 ? (
 									<Typography variant='body2' className='progress-started'>
@@ -82,8 +80,8 @@ export const TeamsDashboard: React.FC<any> = (props) => {
 				</Box>
 				<Box className='progress-card-bottom'>
 					<Box className='okrs-count'>
-						<Typography variant='body2'>OKRs</Typography>
-						<Typography variant='h5'>
+						<Typography variant='h6'>OKRs</Typography>
+						<Typography variant='h6'>
 							{cardData[0] && cardData[0].objectiveCount ? cardData[0].objectiveCount : 0}
 						</Typography>
 					</Box>
@@ -187,7 +185,7 @@ export const TeamsDashboard: React.FC<any> = (props) => {
 								</Typography>
 							))
 						) : (
-							<Typography variant='body2'>{`OKRs not yet created`}</Typography>
+							<Typography variant='h6'>{`OKRs not yet created`}</Typography>
 						)}
 						<Typography variant='h2'>
 							{`${
@@ -209,12 +207,12 @@ export const TeamsDashboard: React.FC<any> = (props) => {
 					</Box>
 					<Box className='tabpanel-okr-counts'>
 						<Box className='okr-counts-text'>
-							<Typography variant='body2'>{`${teamsOKRDetails?.okrCount || 0} Objective(s)`}</Typography>
-							<Typography variant='body2'>{`${teamsOKRDetails?.keyCount || 0} Key Result(s)`}</Typography>
+							<Typography variant='h6'>{`${teamsOKRDetails?.okrCount || 0} Objective(s)`}</Typography>
+							<Typography variant='h6'>{`${teamsOKRDetails?.keyCount || 0} Key Result(s)`}</Typography>
 						</Box>
 						<Box className='user-count-txt'>
 							<ProfileIcon />
-							<Typography variant='body2'>{teamsOKRDetails?.teamEmployeeCount || 0}</Typography>
+							<Typography variant='h6'>{teamsOKRDetails?.teamEmployeeCount || 0}</Typography>
 						</Box>
 					</Box>
 				</Box>

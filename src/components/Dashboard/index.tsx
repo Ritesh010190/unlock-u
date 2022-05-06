@@ -66,9 +66,7 @@ export const Dashboard: React.FC<any> = (props) => {
 				<Box className='progress-card-top'>
 					{cardData && cardData.length > 0 && cardData[0] && cardData[0].score ? (
 						<Box className='user-progress-text'>
-							<Typography className='bold-text' variant='h3'>
-								{`${cardData[0].score}%`}
-							</Typography>
+							<Typography variant='h2'>{`${cardData[0].score}%`}</Typography>
 							{listOkrResult?.isDeltaVisible &&
 								(deltaScoreData[cardType] && deltaScoreData[cardType] > 0 ? (
 									<Typography variant='body2' className='progress-started'>
@@ -82,15 +80,15 @@ export const Dashboard: React.FC<any> = (props) => {
 					) : (
 						<></>
 					)}
-					<Typography variant='h3'>{cardName}</Typography>
+					<Typography variant='h2'>{cardName}</Typography>
 					{cardData && cardData.length > 0 && cardData[0] && cardData[0].score === 0 && (
-						<Typography variant='h5'>{cardData[0] && cardData[0].description}</Typography>
+						<Typography variant='h6'>{cardData[0] && cardData[0].description}</Typography>
 					)}
 				</Box>
 				<Box className='progress-card-bottom'>
 					<Box className='okrs-count'>
-						<Typography variant='body2'>OKRs</Typography>
-						<Typography variant='h5'>
+						<Typography variant='h6'>{t('goals')}</Typography>
+						<Typography variant='h6'>
 							{cardData && cardData.length > 0 && cardData[0] && cardData[0].objectiveCount
 								? cardData[0].objectiveCount
 								: 0}
@@ -119,8 +117,12 @@ export const Dashboard: React.FC<any> = (props) => {
 						<Box className='progress-main-card'>
 							<Box className='progress-card-top'>
 								<Box className='progress-card-title'>
-									<Typography variant='h2'>{t('myProgressLabel')}</Typography>
-									<Typography variant='h2'>{avgScore}%</Typography>
+									<Typography variant='h2' className='page-title-large'>
+										{t('myProgressLabel')}
+									</Typography>
+									<Typography variant='h2' className='page-title-large'>
+										{avgScore}%
+									</Typography>
 								</Box>
 								<Box className='progress-bar'>
 									<Slider
@@ -153,12 +155,12 @@ export const Dashboard: React.FC<any> = (props) => {
 								</Box>
 								<Box className='tabpanel-okr-counts'>
 									<Box className='okr-counts-text'>
-										<Typography variant='body2'>{`${okrCount || 0} Objective(s)`}</Typography>
-										<Typography variant='body2'>{`${keyCount || 0} Key Result(s)`}</Typography>
+										<Typography variant='h6'>{`${okrCount || 0} Objective(s)`}</Typography>
+										<Typography variant='h6'>{`${keyCount || 0} Key Result(s)`}</Typography>
 									</Box>
 									<Box className='user-count-txt'>
 										<ProfileIcon />
-										<Typography variant='body2'>{contributorsCount || 0}</Typography>
+										<Typography variant='h6'>{contributorsCount || 0}</Typography>
 									</Box>
 								</Box>
 							</Box>

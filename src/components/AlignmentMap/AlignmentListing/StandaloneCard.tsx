@@ -706,7 +706,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 															getMonthDate(okr?.dueDate)
 														)}
 													</Box>
-													<Typography variant='body2'>
+													<Typography variant='h6'>
 														{t('cycle')}: {okr?.cycle}
 													</Typography>
 												</Box>

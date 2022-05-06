@@ -340,7 +340,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 										getMonthDate(okr.dueDate)
 									)}
 								</Box>
-								<Typography variant='body2'>{okr.dueCycle ? `${t('cycle')}: ${okr.dueCycle}` : ''}</Typography>
+								<Typography variant='h6'>{okr.dueCycle ? `${t('cycle')}: ${okr.dueCycle}` : ''}</Typography>
 							</Box>
 						</ListItem>
 						<ListItem className='okr-col4'>

@@ -585,7 +585,7 @@ export const ContributorList: React.FC<any> = (props) => {
 																			{/*getMonthDate(selectedUser.dueDate)*/}
 																			<DueDateInput data={selectedUser} valueChanged={valueChanged} />
 																		</Box>
-																		<Typography variant='body2'>
+																		<Typography variant='h6'>
 																			{`${t('cycle')}: `}
 																			{dueCycle ? dueCycle : quarterSymbol + ', ' + year}
 																		</Typography>

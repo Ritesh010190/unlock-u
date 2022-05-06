@@ -23,6 +23,7 @@
 		background: $color-white;
 		box-shadow: 0px 0px 5px $color-primary2-light2;
 		border-radius: 6px;
+		border: 1.4px solid $color-border-tile;
 		.progress-card-title {
 			@include flex;
 			justify-content: space-between;
@@ -113,15 +114,8 @@
 		}
 	}
 	.progress-card-top {
-		.bold-text {
-			font-family: $FontFamilyLatoBold;
-		}
-		.MuiTypography-h5 {
-			color: $color-primary2;
-			font-size: 12px;
-			line-height: 14px;
-			font-family: $FontFamilyLatoMedium;
-			padding: 5px 0 0 0;
+		.MuiTypography-h2 {
+			padding-bottom: 5px;
 		}
 	}
 	.progress-card-bottom {
@@ -134,8 +128,7 @@
 			justify-content: space-between;
 			.okr-counts-text {
 				@include flex;
-				.MuiTypography-body2 {
-					font-family: $FontFamilyLatoBold;
+				.MuiTypography-h6 {
 					padding-right: 10px;
 					margin-right: 5px;
 					position: relative;
@@ -162,7 +155,10 @@
 				align-items: center;
 				svg {
 					width: 12px;
-					margin-right: 0.2rem;
+					margin-right: 0.2em;
+					path {
+						fill: $color-secondary1;
+					}
 				}
 			}
 		}
@@ -181,6 +177,7 @@
 		background: $color-white;
 		@include border-radius(5px);
 		box-shadow: 0px 0px 5px $color-primary2-light2;
+		border: 1.4px solid $color-border-tile;
 		cursor: pointer;
 		&:last-child {
 			margin-right: 0;
