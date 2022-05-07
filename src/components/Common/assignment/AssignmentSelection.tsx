@@ -55,7 +55,7 @@ export const AssignmentSelection: React.FC<any> = (props) => {
 	}, [currentGoalId, contributors, selectedTeams]);
 
 	return (
-		<Box className='okr-assign-btn-grp kr-assign-contributor-attr kr-accept-contributor-attr'>
+		<Box className='okr-assign-btn-grp'>
 			{loggedInUserDetail.isTeamLeader === true && (
 				<Box className='kr-field-row assigned-btn'>
 					<TeamSelection

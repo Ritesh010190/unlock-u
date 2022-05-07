@@ -181,9 +181,9 @@ export const TeamContributorDetail: React.FC<any> = (props) => {
 	const getBecomeAContributor = () => {
 		return (
 			<Box className='kr-assign-contributor-attr'>
-				<form className='okr-attributes-form' noValidate autoComplete='off'>
+				<form className='drawer-form-fields' noValidate autoComplete='off'>
 					{krContributorDetail?.goalTypeId !== 1 && (
-						<Box className='kr-field-row kr-assign-type'>
+						<Box className='drawer-input-field kr-assign-type'>
 							{/* <FormLabel component='legend'>{t('KRAssignmentType')}</FormLabel> */}
 							{krAssignmentTypes && krAssignmentTypes.length ? (
 								<ButtonGroup className='kr-btn-group' disableElevation variant='contained' color='primary'>
@@ -206,7 +206,7 @@ export const TeamContributorDetail: React.FC<any> = (props) => {
 							)}
 						</Box>
 					)}
-					<Box className='kr-field-row kr-no-edit-field'>
+					<Box className='drawer-input-field kr-no-edit-field'>
 						<TextField
 							className='kr-text-field'
 							value={krContributorDetail?.objectiveName || ''}
@@ -230,7 +230,7 @@ export const TeamContributorDetail: React.FC<any> = (props) => {
 						/>
 					</Box>
 
-					<Box className='kr-field-row kr-no-edit-field'>
+					<Box className='drawer-input-field kr-no-edit-field'>
 						<TextField
 							className='kr-text-field'
 							value={krContributorDetail.keyResult}
@@ -253,7 +253,7 @@ export const TeamContributorDetail: React.FC<any> = (props) => {
 							fullWidth
 						/>
 					</Box>
-					<Box className='kr-field-row' display='flex' alignItems='center' justifyContent='space-between'>
+					<Box className='drawer-input-field'>
 						<TextField
 							className='kr-text-field'
 							value={krContributorDetail?.krAssignerMessage}
@@ -271,6 +271,7 @@ export const TeamContributorDetail: React.FC<any> = (props) => {
 							rows={2}
 							label={t('addMessage')}
 							InputProps={{ 'aria-label': t('addMessage'), disableUnderline: true }}
+							fullWidth
 						/>
 					</Box>
 				</form>
@@ -311,9 +312,11 @@ export const TeamContributorDetail: React.FC<any> = (props) => {
 				transitionDuration={{ enter: 500, exit: 1000 }}
 				headerTitle={t('AssignTeamsKr')}
 				children={
-					<Box className='okr-drawer-content'>
-						<Box className='kr-assign-contributor'>
-							<Box className=''>{getBecomeAContributor()}</Box>
+					<Box className='drawer-inner-content'>
+						<Box className='drawer-tabs-panel'>
+							<Box className='kr-assign-contributor'>
+								<Box className=''>{getBecomeAContributor()}</Box>
+							</Box>
 						</Box>
 					</Box>
 				}
@@ -340,7 +343,7 @@ export const TeamContributorDetail: React.FC<any> = (props) => {
 						{t('back')}
 					</Button>
 				}
-				drawerClassName={'okr-right-panel kr-sub-panel'}
+				drawerClassName={'main-drawer-panel main-drawer-subpanel'}
 				// hideCloseIcon={true}
 			/>
 			{subModalProps && (

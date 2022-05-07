@@ -839,55 +839,7 @@
 		}
 	}
 }
-.kr-accept-attributes-form {
-	.kr-field-row {
-		padding-bottom: 1.875em;
-		.MuiInput-root {
-			.MuiInput-input {
-				border-bottom: 1.4px solid $color-input-fieldLight1;
-				padding: 0 0 0.375em;
-			}
-		}
-		.kr-text-field {
-			&:hover {
-				.MuiFormLabel-root {
-					color: $color-primary1 !important;
-				}
-				.MuiInput-root {
-					.MuiInput-input {
-						border-bottom: 1.4px solid $color-primary1 !important;
-					}
-				}
-			}
-		}
-	}
 
-	.kr-measure-unit {
-		.MuiBox-root {
-			.measure-btn {
-				margin-right: 1.625em !important;
-				color: $color-primary2 !important;
-			}
-		}
-		.kr-metrics-fileds {
-			max-width: 75%;
-			padding-bottom: 0;
-			padding-top: 1em;
-		}
-		.kr-metrics-fileds-wrap {
-			@include flex;
-		}
-	}
-}
-.kr-decline-form {
-	.kr-measure-unit {
-		.MuiBox-root {
-			.measure-btn {
-				margin-right: 1.625em !important;
-			}
-		}
-	}
-}
 .add-objective-dropdown {
 	.add-objective-select {
 		width: 100%;
@@ -1112,26 +1064,26 @@
 			animation: none !important;
 		}
 	}
-	.kr-metrics-fileds {
-		padding-top: 1em;
-		.kr-metrics-fileds-wrap {
-			@include flex;
-			.matrics-field-seprator {
-				display: flex;
-				margin: 0 2em;
-				align-items: flex-end;
-				padding-bottom: 0 !important;
-				color: $color-primary2;
-			}
-			svg {
-				margin-right: 0.375em;
-			}
-			.currency-icon-wrap {
-				@include flex;
-				align-items: center;
-			}
-		}
-	}
+	// .kr-metrics-fileds {
+	// 	padding-top: 1em;
+	// 	.kr-metrics-fileds-wrap {
+	// 		@include flex;
+	// 		.matrics-field-seprator {
+	// 			display: flex;
+	// 			margin: 0 2em;
+	// 			align-items: flex-end;
+	// 			padding-bottom: 0 !important;
+	// 			color: $color-primary2;
+	// 		}
+	// 		svg {
+	// 			margin-right: 0.375em;
+	// 		}
+	// 		.currency-icon-wrap {
+	// 			@include flex;
+	// 			align-items: center;
+	// 		}
+	// 	}
+	// }
 	.user-message-info {
 		@include flex;
 		align-items: center;
@@ -1885,267 +1837,11 @@
 		padding: 0px !important;
 	}
 }
-.message-trail {
-	padding-bottom: 1.5em;
-	.message-trail-label {
-		color: $color-primary2;
-	}
-	.MuiList-root {
-		.MuiListItem-gutters {
-			flex-direction: column;
-			align-items: flex-start;
-			padding: 0px;
-		}
-	}
-
-	.user-message-info {
-		@include flex;
-		padding-bottom: 0.3125em;
-		.user-info {
-			.MuiTypography-h4 {
-				line-height: 1;
-			}
-			.MuiTypography-body2 {
-				display: inline-block;
-				&:last-child {
-					margin-left: 0.5em;
-					&:before {
-						content: '';
-						background: $color-primary2;
-						width: 5px;
-						height: 5px;
-						@include border-radius(5px);
-						display: inline-block;
-						margin-right: 0.5em;
-					}
-				}
-			}
-		}
-	}
-	.user-img {
-		margin-right: 0.5em;
-	}
-	.user-message-description {
-		padding-left: 2.625em;
-		.MuiTypography-body1 {
-			color: $color-primary2;
-		}
-	}
-	.message-trail-first-label {
-		.first-label-row {
-			position: relative;
-			&::before {
-				content: '';
-				position: absolute;
-				width: 1.4px;
-				height: calc(100% - 50px);
-				top: 51px;
-				left: 20px;
-				background: #cdcdcd;
-			}
-		}
-	}
-	.message-trail-second-label {
-		padding-left: 2.625em;
-		padding-top: 1.25em;
-		.user-message-description {
-			padding-left: 0px;
-		}
-	}
-}
 
 .okr-right-panel.add-contributor-panel {
 	.drawer-footer-actions + .drawer-footer-actions {
 		padding: 0;
 	}
-}
-
-/*tree structure */
-.k-treeview {
-	padding: 0px 0px;
-	border-width: 0;
-	background: none;
-	box-sizing: border-box;
-	outline: 0;
-	font-family: Roboto, 'Helvetica Neue', sans-serif;
-	font-size: 14px;
-	line-height: 1.4285714286;
-	display: block;
-	cursor: default;
-	max-height: 220px;
-	min-width: 500px;
-	overflow: auto;
-	white-space: nowrap;
-	-webkit-touch-callout: none;
-	-webkit-tap-highlight-color: rgba(0, 0, 0, 0);
-	&.teams-list {
-		max-height: 360px;
-		&.teamsDropdown {
-			padding: 0.5em 0 1em 0;
-			.e-active {
-				background: #e5f0ff;
-			}
-			.teamsRow {
-				padding: 0 24px;
-				cursor: pointer;
-				&:hover {
-					background: #e5f0ff;
-				}
-				.contributor-info {
-					p {
-						font-family: $FontFamilyLatoMedium;
-						color: $color-primary2;
-					}
-					p.secondary-text-div {
-						font-size: 12px;
-						color: $color-primary2;
-					}
-				}
-			}
-		}
-	}
-	&.matListTeams {
-		.MuiListItem-gutters {
-			padding: 0 10px;
-			.triggerIcon {
-				line-height: 2.5;
-				cursor: pointer;
-			}
-			.expand_icon {
-				-webkit-transform: rotate(-90deg);
-				cursor: pointer;
-			}
-		}
-		.tree-child {
-			padding-left: 3rem;
-		}
-	}
-	ul.k-treeview-lines.k-group {
-		margin: 0;
-		padding: 0;
-		background: none;
-		list-style: none;
-		position: relative;
-		li.k-item.k-treeview-item {
-			outline-style: none;
-			margin: 0;
-			padding: 0 0 0 16px;
-			border-width: 0;
-			display: block;
-			.k-mid {
-				display: flex;
-				-ms-flex-direction: row;
-				flex-direction: row;
-				-ms-flex-align: center;
-				align-items: center;
-				-ms-flex-line-pack: center;
-				align-content: center;
-				.k-checkbox-wrapper {
-					margin-right: 4px;
-				}
-			}
-			.k-animation-container.k-animation-container-relative {
-				border-left: 1px solid $color-primary2;
-				margin-left: 0.35em;
-			}
-		}
-	}
-}
-
-.okr-assign-btn-grp.kr-assign-contributor-attr {
-	background: transparent;
-	margin: 0;
-	box-shadow: none;
-	border-radius: 0.5em;
-	animation: fade-in 1.1s;
-}
-.teams-listing {
-	@include flex;
-	align-items: center;
-	padding: 0.5em 0 0.5em 0em;
-	.owner-info {
-		padding-right: 1em;
-		@include flex;
-		.contributor-info {
-			padding-left: 0em;
-		}
-	}
-
-	.MuiButton-root {
-		width: 30px;
-		height: 30px;
-		@include border-radius(100%);
-		padding: 0;
-		.icon {
-			padding: 0;
-		}
-	}
-
-	.user-info-details {
-		.team-text-span {
-			padding: 0 0.625em;
-			background: #e3e5e5;
-			@include border-radius(3px);
-			margin-top: 0.3em;
-			letter-spacing: 0.1px;
-			font-size: $font-size-subtitle2;
-			width: fit-content;
-		}
-		.secondary-text-span {
-			font-size: $font-size-h6;
-		}
-	}
-}
-.tree-view-popover {
-	width: 100%;
-	.search-btn {
-		input {
-			width: 100%;
-			height: 54px;
-		}
-		.search-icon {
-			height: 54px !important;
-			padding: 0 20px;
-			width: auto;
-		}
-		.search-area .Mui-focused {
-			height: 48px;
-		}
-	}
-	.search-btn .Mui-focused input {
-		width: 100%;
-	}
-}
-.teams-list .e-treeview .e-list-item {
-	padding: 0px;
-	overflow: visible !important;
-	&.e-hover {
-		& > .e-fullrow {
-			// background-color: $color-expanded-tiles;
-			z-index: -999;
-		}
-	}
-	.e-fullrow {
-		// background-color: $color-expanded-tiles;
-		z-index: -999;
-	}
-}
-.teams-section-kr.contributor-details-popover {
-	width: 100%;
-}
-.teams-section-kr {
-	.teams-listing {
-		.contributor-info {
-			padding-left: 0em;
-		}
-	}
-}
-.k-treeview ul.k-treeview-lines.k-group .k-child-animation-container ul li.k-item.k-treeview-item {
-	padding: 1em 0 1em 1.3em;
-}
-
-.k-treeview ul.k-treeview-lines.k-group li.k-item.k-treeview-item .k-mid .parent-team-listing {
-	margin-right: 1em;
 }
 
 .contributor-details-popover .search-btn {
@@ -2205,10 +1901,6 @@
 		}
 	}
 }
-// .teams-listing .MuiListItemText-root {
-// 	display: flex;
-// 	align-items: center;
-// }
 
 .teams-list .MuiCollapse-wrapperInner li::before {
 	content: '';
@@ -2246,9 +1938,7 @@
 .teams-list .k-checkbox-wrapper {
 	display: flex;
 }
-.kr-assign-contributor-attr .kr-field-row.assigned-btn {
-	padding-bottom: 0;
-}
+
 .kr-assign-contributor {
 	.contributor-details-popover {
 		max-height: 570px;
@@ -2283,16 +1973,7 @@
 		}
 	}
 }
-.assignment-type-div {
-	position: relative;
-	margin-bottom: 1.875em;
-	.teams-data {
-		position: absolute;
-	}
-	.teams-listing {
-		margin-top: 0.5em;
-	}
-}
+
 .teams-list ul li.Mui-selected {
 	background: unset;
 }
@@ -2511,53 +2192,7 @@ span.text-name {
 	font-weight: 400;
 	line-height: 1.66;
 }
-.teamPopover {
-	.teams-data {
-		.tree-view-popover {
-			width: 400px;
-			box-shadow: 0px 10px 30px rgba(41, 41, 41, 0.2);
-			border-radius: 6px;
-			.k-treeview {
-				min-width: 400px;
-			}
-			.disp-none {
-				display: none;
-			}
-			.teams-list {
-				p.team-tag-popover {
-					@include flex;
-					flex-direction: row;
-					font-size: $font-size-h6;
-					font-family: $FontFamilyLatoMedium;
-					color: $color-primary2;
-					padding: 0em 0em 0.5em 2em;
-					&:after {
-						content: '';
-						flex: 1 1;
-						border-bottom: 2px solid $color-hover;
-						margin: auto;
-						margin-left: 0.5em;
-					}
-				}
-				ul {
-					padding: 1em 0;
-					li {
-						.e-text-content {
-							margin-left: 25px;
-						}
-						.e-fullrow {
-							display: none;
-						}
-					}
-					li.e-list-item.e-active,
-					li.e-list-item.e-hover {
-						background: #e5f0ff;
-					}
-				}
-			}
-		}
-	}
-}
+
 .assignee-data {
 	.add-more-contri {
 		@include flex;
@@ -2572,7 +2207,7 @@ span.text-name {
 		&:hover {
 			//border-bottom: 1.4px solid $color-primary1;
 			.MuiFormLabel-root {
-				color: $color-primary1 !important;
+				//color: $color-primary1 !important;
 			}
 		}
 		&.Mui-error {
@@ -2621,6 +2256,7 @@ span.text-name {
 				margin: 0em;
 				height: 54px;
 				border-radius: 0px;
+				box-shadow: none !important;
 				.search-icon {
 					height: 58px;
 				}
@@ -2695,11 +2331,7 @@ span.text-name {
 				font-weight: 500;
 				max-height: 17em;
 				overflow: auto;
-				// ul {
-				// 	max-height: 360px;
-				// 	overflow-y: auto;
-				// 	@include custom-scrollbar;
-				// }
+
 				ul li {
 					border-bottom: 1.4px solid $color-hover;
 					padding: 0.9em 0.8em 0.9em 1.5em;
@@ -2826,10 +2458,6 @@ span.text-name {
 					background: #e3e5e5;
 					color: $color-primary2;
 				}
-				// .management-chip {
-				// 	background: #e5eabe;
-				// 	color: #798902;
-				// }
 			}
 		}
 	}
@@ -3011,386 +2639,80 @@ span.text-name {
 		text-overflow: ellipsis;
 	}
 }
-.kr-sub-panel.okr-right-panel {
-	.MuiDrawer-paper {
-		width: 718px;
-	}
-	.drawer-area {
-		.drawer-head {
-			padding: 0 2.5em;
-			.drawer-title {
-				.MuiTypography-h3 {
-					@include flex;
-					align-items: center;
-					color: $color-primary1;
-					span {
-						@include flex;
-						align-items: center;
-						svg {
-							width: 1em;
-							height: 1em;
-							path {
-								fill: $color-primary1;
-							}
-						}
-					}
-				}
-			}
-		}
-		.drawer-content {
-			.okr-drawer-content {
-				padding: 3.5em 2.5em;
-			}
-		}
-		.drawer-footer-actions {
-			padding: 1em 2.5em 1.5em;
-			justify-content: space-between;
-			.MuiTypography-body1 {
-				width: 100%;
-				@include flex;
-				justify-content: flex-end;
-			}
-			.MuiBox-root {
-				width: 100%;
-				@include flex;
-				justify-content: flex-end;
-			}
-			.backBtn {
-				padding: 0;
-				font-size: $font-size-h6;
-				color: $color-primary1;
-				svg {
-					width: 1em;
-					height: 1em;
-					path {
-						fill: $color-primary2;
-					}
-				}
-				.MuiTouchRipple-root {
-					display: none;
-				}
-				&:hover {
-					background: none;
-				}
-			}
-		}
-	}
-	.kr-assign-contributor-attr {
-		.okr-attributes-form {
-			padding: 0;
-		}
-	}
-	.message-trail {
-		padding: 1.25em;
-		.message-trail-label {
-			padding-bottom: 0.5em;
-		}
-		.message-trail-first-label {
-			.first-label-row {
-				&:before {
-					top: 40px;
-					left: 15px;
-				}
-			}
-		}
-		.user-img {
-			width: 30px;
-			height: 30px;
-		}
-	}
-	.contributors {
-		margin-top: 0.25em;
-		align-items: flex-start;
-		.contributor-list {
-			align-items: flex-start;
-		}
-	}
-}
-.kr-sub-panel {
-	.contributor-search {
-		.rbt-input-main {
-			padding: 0 2em 0 2.5em;
-			height: 3em;
-			font-family: $FontFamilyLatoRegular;
-			font-size: $font-size-h5;
-			line-height: $lineHeight4;
-			color: $color-primary2;
-			width: 32em;
-			border: none;
-			background-color: transparent;
-			background-image: url(../../../images/search-icon.svg);
-			background-repeat: no-repeat;
-			background-position: 0.75em center;
-			background-size: 15px;
-			@include transition-default;
-			position: relative;
-			z-index: 2;
-			// &.focus {
-			// 	box-shadow: 0px 10px 30px $color-primary2-light3;
-			// 	@include border-radius(6px);
-			//  }
-		}
-		.rbt-menu {
-			transform: unset !important;
-			padding-top: 3em;
-			box-shadow: 0px 10px 30px rgba(41, 41, 41, 0.2);
-			border-top: none;
-			@include border-radius(6px);
-		}
-	}
-	.assign-contributor-panel {
-		.teams-nested-list {
-			.assigned-team-list {
-				padding: 0.75em 0;
-				.assigned-team {
-					padding: 0.625em 0;
-					padding-bottom: 0px;
-					padding-top: 0px;
+// .kr-sub-panel.okr-right-panel {
+// 	.MuiDrawer-paper {
+// 		width: 718px;
+// 	}
+// 	.drawer-area {
+// 		.drawer-head {
+// 			padding: 0 2.5em;
+// 			.drawer-title {
+// 				.MuiTypography-h3 {
+// 					@include flex;
+// 					align-items: center;
+// 					color: $color-primary1;
+// 					span {
+// 						@include flex;
+// 						align-items: center;
+// 						svg {
+// 							width: 1em;
+// 							height: 1em;
+// 							path {
+// 								fill: $color-primary1;
+// 							}
+// 						}
+// 					}
+// 				}
+// 			}
+// 		}
+// 		.drawer-content {
+// 			.okr-drawer-content {
+// 				padding: 3.5em 2.5em;
+// 			}
+// 		}
+// 		.drawer-footer-actions {
+// 			padding: 1em 2.5em 1.5em;
+// 			justify-content: space-between;
+// 			.MuiTypography-body1 {
+// 				width: 100%;
+// 				@include flex;
+// 				justify-content: flex-end;
+// 			}
+// 			.MuiBox-root {
+// 				width: 100%;
+// 				@include flex;
+// 				justify-content: flex-end;
+// 			}
+// 			.backBtn {
+// 				padding: 0;
+// 				font-size: $font-size-h6;
+// 				color: $color-primary1;
+// 				svg {
+// 					width: 1em;
+// 					height: 1em;
+// 					path {
+// 						fill: $color-primary2;
+// 					}
+// 				}
+// 				.MuiTouchRipple-root {
+// 					display: none;
+// 				}
+// 				&:hover {
+// 					background: none;
+// 				}
+// 			}
+// 		}
+// 	}
 
-					.MuiCheckbox-indeterminate {
-						svg {
-							path {
-								fill: $color-primary1;
-							}
-						}
-					}
-				}
-				.MuiListItemIcon-root {
-					min-width: 26px;
-				}
-				.assigned-team-info {
-					@include flex;
-					align-items: center;
-					.MuiListItemAvatar-root {
-						min-width: 40px;
-					}
-					.contributor-info {
-						.contributor-name {
-							.MuiTypography-body1 {
-								font-family: $FontFamilyLatoMedium;
-							}
-						}
-					}
-				}
-				.assigned-team-members {
-					.MuiListItem-root {
-						padding: 0.75em 2em;
-					}
-					.already-aligned-child {
-						.already-aligned-tag {
-							margin-left: 0.5em;
-							padding: 0 0.5em;
-							font-size: $font-size-subtitle2;
-							font-family: $FontFamilyLatoBold;
-							background: $color-hover;
-							@include border-radius(3px);
-						}
-						.MuiCheckbox-root.Mui-disabled {
-							svg {
-								path {
-									fill: $color-hover !important;
-								}
-							}
-						}
-					}
-				}
-				.MuiListItem-button {
-					cursor: default;
-					.MuiTouchRipple-root {
-						display: none;
-					}
-				}
-			}
-		}
-	}
-	.assign-target-panel {
-		.kr-contributor-listing {
-			.kr-contributor-list-head {
-				.MuiList-root {
-					.MuiListItem-gutters {
-						padding: 0 1em;
-					}
-					.user-col1 {
-						width: 45%;
-						padding: 0 0 0 1em;
-					}
-					.user-col2 {
-						width: 33%;
-					}
-					.user-col3 {
-						width: 22%;
-					}
-				}
-			}
-			.kr-contributor-list-content {
-				.kr-contributor-list-row {
-					.MuiList-root {
-						padding: 1.25em 0;
-						.MuiListItem-gutters {
-							padding: 0 1em;
-						}
-						.user-col1 {
-							width: 45%;
-							padding: 0 0 0 1em;
-						}
-						.user-col2 {
-							width: 33%;
-							.MuiTypography-root {
-								.currency-span {
-									@include flex;
-									align-items: center;
-								}
-							}
-							.edit-btn {
-								opacity: 0;
-								padding: 3px 8px;
-								@include transition-default;
-								svg {
-									path {
-										fill: $color-primary1;
-									}
-								}
-								&:hover {
-									background: none;
-								}
-							}
-							.target-btn {
-								padding: 0;
-								color: $color-primary1;
-								.icon {
-									margin-right: 0.5em;
-								}
-								.MuiTouchRipple-root {
-									display: none;
-								}
-								svg {
-									path {
-										fill: $color-primary1;
-									}
-								}
-								&:hover {
-									background: transparent;
-								}
-							}
-						}
-						.user-col3 {
-							width: 22%;
-							.MuiInputLabel-root {
-								display: none;
-							}
-							.MuiInputBase-input {
-								padding: 0;
-								width: 4.5em;
-							}
-							button {
-								padding: 0;
-							}
-						}
-					}
-					.teams-chips {
-						margin-top: 0.25em;
-					}
-					&:hover {
-						.MuiList-root {
-							.user-col2 {
-								.edit-btn {
-									opacity: 1;
-								}
-							}
-						}
-					}
-				}
-			}
-		}
-	}
-	.contributors-list-panel {
-		.kr-contributor-listing {
-			.kr-contributor-list-head {
-				.MuiList-root {
-					.user-col4 {
-						.kebab-icon {
-							padding: 0;
-							width: $font-size-h5;
-							height: $font-size-h5;
-							margin: 0 0 0 0.375em;
-							svg {
-								width: 100%;
-								height: 100%;
-							}
-							.MuiTouchRipple-root {
-								display: none;
-							}
-							&:hover {
-								background: none;
-							}
-						}
-					}
-				}
-			}
-			.kr-contributor-list-row {
-				@include transition-default;
-				.user-col3 {
-					flex-direction: column;
-				}
-				.contributor-expand-collapse-view {
-					.kr-assign-contributor-attr {
-						.okr-attributes-form {
-							padding: 1.25em;
-						}
-					}
-					.contributor-user-details {
-						@include flex;
-						overflow: hidden;
-						.MuiAvatarGroup-avatar {
-							box-shadow: none;
-						}
-						.contributor-user-info {
-							overflow: hidden;
-							.MuiTypography-h4 {
-								overflow: hidden;
-								text-overflow: ellipsis;
-							}
-						}
-					}
-					.btn-wrap {
-						@include transition-default;
-						opacity: 0;
-						button {
-							padding: 0;
-							width: auto;
-							height: auto;
-							display: block;
-							&.edit-btn {
-								margin-bottom: 1.25em;
-							}
-							&:hover {
-								background: none;
-							}
-							.MuiTouchRipple-root {
-								display: none;
-							}
-						}
-					}
-					.teams-chips {
-						margin-top: 0.25em;
-					}
-				}
-				&:hover {
-					.contributor-expand-collapse-view {
-						.btn-wrap {
-							opacity: 1;
-							svg {
-								path {
-									fill: $color-primary1;
-								}
-							}
-						}
-					}
-				}
-			}
-		}
-	}
-}
+// 	.contributors {
+// 		margin-top: 0.25em;
+// 		align-items: flex-start;
+// 		.contributor-list {
+// 			align-items: flex-start;
+// 		}
+// 	}
+// }
+
 .popper-contributor-progress {
 	.MuiPopover-paper {
 		min-width: 442px;
@@ -3413,39 +2735,6 @@ span.text-name {
 			top: -10px;
 			left: 50%;
 			margin-left: -11px;
-		}
-	}
-	.kr-metrics-fileds {
-		padding-bottom: 0;
-		max-width: 100%;
-		.MuiFormLabel-root {
-			position: static;
-			transform: unset;
-			font-size: $font-size-base;
-			line-height: $lineHeight2;
-			color: $color-primary2;
-			padding-bottom: 0.5em;
-		}
-		.MuiInput-root {
-			padding: 0;
-			margin: 0;
-			font-size: $font-size-base;
-			border-bottom: 0;
-			input {
-				border-bottom: 1.4px solid rgba(161, 171, 185, 0.5);
-				padding: 0 0 0.375em;
-			}
-		}
-		.MuiTextField-root {
-			.MuiInput-underline {
-				&:after,
-				&:before {
-					display: none;
-				}
-			}
-		}
-		.matrics-field-seprator {
-			margin: 0 1em;
 		}
 	}
 }
@@ -3480,18 +2769,18 @@ span.text-name {
 	}
 	.kr-no-contributors-text {
 		max-width: 65%;
-		font-size: 14px;
-		line-height: 18px;
-		color: rgba(98, 98, 98, 0.7);
+		font-size: $font-size-h5;
+		line-height: $lineHeight4;
+		color: $color-primary2-light6;
 		font-style: italic;
-		font-weight: 500;
+		font-family: $FontFamilyLatoMedium;
 	}
 }
 span.external-user {
 	display: flex;
 	flex-direction: row;
-	font-size: 12px;
-	font-weight: 500;
+	font-size: $font-size-h6;
+	font-family: $FontFamilyLatoMedium;
 	color: $color-primary2;
 	padding: 0.7em 0em 0.5em 1em;
 	svg {
@@ -3530,11 +2819,7 @@ body .MuiPopover-root {
 		margin-right: 0.5em;
 	}
 }
-.kr-accept-contributor-attr {
-	.assignee-data {
-		margin-top: 0.8em;
-	}
-}
+
 .error-txt-validation-message {
 	display: block;
 	color: $color-text-info;

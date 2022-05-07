@@ -2,7 +2,6 @@ import { Box, Collapse, Switch, TextField, Typography, Tabs, Tab, Grid, Tooltip 
 import React, { useState, Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@material-ui/core';
-import '../styles/formElements.scss';
 import { AddIconSvg, DashIcon } from './../svg/CommonSvgIcon';
 import { UserAvatarGroup } from '../CommonComponent/UserAvatarGroup';
 import { ManageUserDrawerForm } from './ManageUserDrawerForm';

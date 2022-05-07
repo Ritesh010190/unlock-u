@@ -1,3 +1,7 @@
+@import '../pages/drawer/krMetricsFileds.scss';
+@import '../pages/drawer/messageTrail.scss';
+@import '../pages/drawer/treeViewPopover.scss';
+@import '../pages/drawer/drawerButtonGroup.scss';
 .main-drawer-panel {
 	z-index: 9990 !important;
 	@include panel-shadow;
@@ -5,7 +9,8 @@
 		overflow: inherit;
 		width: 860px;
 	}
-	.maindrawer-close-btn {
+	.maindrawer-close-btn,
+	.drawer-close-btn {
 		width: 1.75em;
 		height: 1.75em;
 		position: absolute;
@@ -32,6 +37,10 @@
 			@include align-items(center);
 			justify-content: space-between;
 			padding: 1em 3.75em 1.25em;
+			svg {
+				width: 14px;
+				height: 14px;
+			}
 		}
 		.drawer-content {
 			padding-top: 0.625em;
@@ -53,6 +62,7 @@
 			@include box-shadow(0px 0px 17px rgba(0, 0, 0, 0.08));
 			@include flex;
 			@include align-items(center);
+			justify-content: space-between;
 		}
 	}
 	/**main drawer sub panel css start here**/
@@ -76,6 +86,23 @@
 						}
 					}
 				}
+			}
+			.drawer-head {
+				position: relative;
+				&::after {
+					content: '';
+					border-bottom: 1px solid $color-primary2-light3;
+					width: 100%;
+					height: 1px;
+					position: absolute;
+					left: 0;
+					bottom: 0;
+				}
+			}
+		}
+		.drawer-form-fields {
+			.drawer-input-field {
+				padding: 0 0 2.5em;
 			}
 		}
 	}
@@ -113,59 +140,30 @@
 			}
 		}
 	}
-
-	//drawer field field component
-	.kr-measure-unit {
-		padding-bottom: 1.875em;
-
-		.measure-btn {
-			margin-right: 0.625em;
-			width: 6.25em;
-			height: 6.25em;
-			border: 1px solid $color-input-fieldLight1;
-			@include border-radius(6px);
-			font-family: $FontFamilyLatoRegular;
-			background-color: $color-white;
-			@include transition-default;
-			color: $color-primary2;
-			.MuiButton-label {
-				@include flex;
-				flex-direction: column;
-				svg {
-					margin: 0.5em 0;
-				}
-			}
-			&.currency-btn {
-				background-image: url(../../../images/more-h.svg);
-				background-size: 1.25em;
-				background-repeat: no-repeat;
-				background-position: bottom;
-			}
-			&:hover {
-				background-color: $color-hover;
-				border: 1px solid $color-input-fieldLight1;
-				box-shadow: 0px 10px 30px $color-primary2-light3;
-			}
-			&.active {
-				background-color: $color-secondary2;
-				border: 1px solid $color-primary1;
-				color: $color-primary2;
-				box-shadow: none;
-			}
+}
+//drawer field  component
+/**date field**/
+.drawer-date-field {
+	.MuiFormControl-root {
+		&:first-child {
+			margin-right: 30px;
 		}
-		&.choose-metric-field {
-			.MuiFormLabel-root {
-				padding-bottom: 0.15em;
-			}
-			.choose-metric-msg {
-				max-width: 400px;
-				font-style: italic;
-				font-weight: 500;
-				font-size: 14px;
-				line-height: 18px;
-				color: $color-primary2-light6;
-				margin-bottom: 0.3125em;
-			}
-		}
+	}
+}
+/**drawer field row**/
+.teams-details {
+	margin-bottom: 2em;
+}
+.drawer-field-row {
+	padding: 0 3.75em 2.5em;
+}
+.user-team-wrap {
+	display: flex;
+	align-items: center;
+	margin-top: 1em;
+}
+.okr-assign-btn-grp {
+	.assignee-data {
+		margin-top: 0.8em;
 	}
 }

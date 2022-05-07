@@ -52,17 +52,7 @@
 				background-color: $color-white;
 				.okr-drawer-content-inner {
 					padding: 0 3em;
-					.private-check {
-						padding-bottom: 2em;
-						.MuiFormControlLabel-root {
-							margin-left: 0;
-						}
-						.MuiTypography-body2 {
-							font-style: italic;
-							color: $color-primary2-light5;
-							font-size: $font-size-h5;
-						}
-					}
+
 					.MuiSwitch-root {
 						width: 24px;
 						height: 14px;
@@ -88,66 +78,8 @@
 							}
 						}
 					}
-					.desc-action {
-						@include flex;
-						align-items: center;
-						justify-content: space-between;
-						margin-bottom: 1em;
-						display: none;
-						.btn-link {
-							text-decoration: none;
-							margin-right: 0;
-							@include transition-default;
-							color: $color-primary2-light5;
-							font-weight: 400;
-							svg {
-								width: 0.75em;
-								height: 0.75em;
-								margin-right: 0.325em;
-								path {
-									fill: $color-primary2-light5;
-								}
-							}
-						}
-						.MuiSwitch-root {
-							margin-right: 0;
-						}
-					}
 				}
 				.okr-attributes-form {
-					.MuiFormLabel-root {
-						position: static;
-						transform: unset;
-						font-size: $font-size-base;
-						line-height: $lineHeight2;
-						color: $color-primary2-light5;
-						padding-bottom: 0.5em;
-					}
-					.MuiInput-root {
-						padding: 0;
-						margin: 0;
-						font-size: $font-size-base;
-						border-bottom: 0;
-						&::before,
-						&::after {
-							display: none;
-						}
-						input {
-							border-bottom: 1.4px solid $color-input-fieldLight1;
-							padding: 0 0 0.375em;
-						}
-					}
-					.obj-desc {
-						display: none;
-						padding-bottom: 1.875em;
-						.ck-content {
-							padding: 0;
-						}
-						.MuiFormLabel-root {
-							display: block;
-							padding-bottom: 0;
-						}
-					}
 					.okr-nature-field {
 						position: relative;
 						padding-bottom: 1.875em;
@@ -159,111 +91,7 @@
 							}
 						}
 					}
-					.date-settings {
-						padding-bottom: 1.875em;
-						.MuiTextField-root {
-							padding-right: 2em;
-							max-width: 12.25em;
-							p {
-								white-space: pre-wrap;
-							}
-							&:hover {
-								.MuiFormLabel-root {
-									color: $color-primary1;
-								}
-								.MuiInput-root {
-									input {
-										border-bottom: 1.4px solid $color-primary1;
-									}
-								}
-							}
-						}
-						.MuiInputAdornment-positionEnd {
-							margin: 0;
-						}
-						button {
-							position: absolute;
-							right: 0;
-							bottom: 0;
-							display: flex;
-							align-items: center;
-							justify-content: flex-end;
-							width: 100%;
-							&:hover {
-								background-color: transparent;
-							}
-							svg {
-								path {
-									fill: $color-primary1;
-								}
-							}
-						}
-					}
-					.kr-measure-unit {
-						padding-bottom: 1.875em;
-						.msg {
-							font-style: italic;
-							font-weight: 500;
-							font-size: 14px;
-							color: $color-primary2-light5;
-							margin-top: 0.3125em;
-						}
-						.measure-btn {
-							margin-right: 0.625em;
-							width: 6.25em;
-							height: 6.25em;
-							border: 1px solid $color-input-fieldLight1;
-							@include border-radius(6px);
-							font-family: $FontFamilyLatoRegular;
-							background-color: $color-white;
-							@include transition-default;
-							.MuiButton-label {
-								@include flex;
-								flex-direction: column;
-								svg {
-									margin: 0.5em 0;
-								}
-							}
-							&.currency-btn {
-								background-image: url(../images/more-h.svg);
-								background-size: 1.25em;
-								background-repeat: no-repeat;
-								background-position: bottom;
-							}
-							&:hover {
-								background-color: $color-hover;
-								border: 1px solid $color-input-fieldLight1;
-								box-shadow: 0px 10px 30px $color-primary2-light3;
-							}
-							&.active {
-								background-color: $color-secondary2;
-								border: 1px solid $color-primary1;
-								color: $color-primary2;
-								box-shadow: none;
-							}
-						}
-						&.choose-metric-field {
-							.MuiFormLabel-root {
-								padding-bottom: 0.15em;
-							}
-							.choose-metric-msg {
-								max-width: 400px;
-								font-style: italic;
-								font-weight: 500;
-								font-size: 14px;
-								line-height: 18px;
-								color: $color-primary2-light6;
-								margin-bottom: 0.3125em;
-							}
-						}
-					}
-					> .kr-metrics-fileds {
-						padding-bottom: 0;
-						.MuiBox-root {
-							padding-bottom: 1.875em;
-							@include animation(slide-up 0.2s);
-						}
-					}
+
 					&.kr-decline-form {
 						.kr-text-field {
 							border-bottom: 1.4px solid $color-text-info;
@@ -292,100 +120,66 @@
 						}
 					}
 				}
-				.obj-assign-to {
-					.MuiButton-root {
-						justify-content: flex-start;
-						margin-right: 0.625em;
-						border: 1px solid $color-input-fieldLight1;
-						border-radius: 6px;
-						min-width: 15em;
-						padding: 0.5em 1em;
-						svg {
-							margin-right: 0.5em;
-						}
-						&:hover {
-							background-color: $color-secondary2;
-							border: 1px solid $color-primary1;
-							box-shadow: 0px 10px 30px $color-primary2-light3;
-						}
-						&.Mui-disabled {
-							color: $color-hover;
-							border: 1px solid $color-hover;
-						}
-						&.assign-team {
-							display: none;
-						}
-						&.assign-individual {
-							&.Mui-disabled {
-								color: $color-primary2-light5;
-							}
-						}
-						&.active {
-							background-color: $color-hover;
-							border: 1px solid $color-input-fieldLight1;
-						}
-					}
-				}
 			}
-			.search-no-record {
-				//padding-top: 1em;
-				//padding-bottom: 1em;
-				&.owner-search {
-					padding-top: 2em;
-					padding-bottom: 2em;
-					.no-record-message {
-						img {
-							margin-top: 1em;
-							max-width: 70%;
-						}
-					}
-				}
-				&.no-teams {
-					padding: 3em 1em 2em;
-					img {
-						max-width: 30%;
-					}
-					.no-record-message {
-						.MuiTypography-h2 {
-							font-size: $font-size-h2;
-							line-height: 1.2;
-						}
-						.MuiTypography-h3 {
-							font-size: $font-size-h3;
-							color: $color-input-field;
-							line-height: 1.2;
-						}
-					}
-				}
-				.no-record-message {
-					img {
-						margin-top: 0.5em;
-						max-width: 50%;
-					}
-					.MuiTypography-h2 {
-						font-size: $font-size-h2;
-						line-height: 1.2;
-					}
-					.MuiTypography-h3 {
-						font-size: $font-size-h3;
-						color: $color-input-field;
-						line-height: 1.2;
-					}
-				}
-				&.search-no-colleague {
-					padding-top: 3em;
-					.no-record-message {
-						object {
-							margin-top: 2.5em;
-						}
-						.MuiTypography-body2 {
-							padding-top: 0.25em;
-							font-family: $FontFamilyLatoRegular;
-							font-size: $font-size-h5;
-						}
-					}
-				}
-			}
+			// .search-no-record {
+			// 	//padding-top: 1em;
+			// 	//padding-bottom: 1em;
+			// 	&.owner-search {
+			// 		padding-top: 2em;
+			// 		padding-bottom: 2em;
+			// 		.no-record-message {
+			// 			img {
+			// 				margin-top: 1em;
+			// 				max-width: 70%;
+			// 			}
+			// 		}
+			// 	}
+			// 	&.no-teams {
+			// 		padding: 3em 1em 2em;
+			// 		img {
+			// 			max-width: 30%;
+			// 		}
+			// 		.no-record-message {
+			// 			.MuiTypography-h2 {
+			// 				font-size: $font-size-h2;
+			// 				line-height: 1.2;
+			// 			}
+			// 			.MuiTypography-h3 {
+			// 				font-size: $font-size-h3;
+			// 				color: $color-input-field;
+			// 				line-height: 1.2;
+			// 			}
+			// 		}
+			// 	}
+			// 	.no-record-message {
+			// 		img {
+			// 			margin-top: 0.5em;
+			// 			max-width: 50%;
+			// 		}
+			// 		.MuiTypography-h2 {
+			// 			font-size: $font-size-h2;
+			// 			line-height: 1.2;
+			// 		}
+			// 		.MuiTypography-h3 {
+			// 			font-size: $font-size-h3;
+			// 			color: $color-input-field;
+			// 			line-height: 1.2;
+			// 		}
+			// 	}
+			// 	&.search-no-colleague {
+			// 		padding-top: 3em;
+			// 		.no-record-message {
+			// 			object {
+			// 				margin-top: 2.5em;
+			// 			}
+			// 			.MuiTypography-body2 {
+			// 				padding-top: 0.25em;
+			// 				font-family: $FontFamilyLatoRegular;
+			// 				font-size: $font-size-h5;
+			// 			}
+			// 		}
+			// 	}
+			// }
 		}
 		.drawer-footer-actions {
 			padding: 0.75em 5em 2.25em;
@@ -404,21 +198,6 @@
 				&:hover {
 					box-shadow: 6px 9px 26px $color-input-fieldLight1;
 				}
-			}
-		}
-		.kr-assign-contributor-attr {
-			.drawer-footer-actions {
-				padding: 1.25em;
-			}
-		}
-	}
-	&.add-contributor-panel {
-		.kr-assign-contributor-attr {
-			background: transparent;
-			margin: 0;
-			box-shadow: none;
-			form {
-				padding: 0;
 			}
 		}
 	}
@@ -1056,9 +835,14 @@ body {
 	}
 }
 
-.notstarted-color {
+.not-achieved {
 	color: $color-text-info !important;
 }
 .avatar-decline {
 	display: none !important;
+}
+
+/** common css class start here**/
+.display-flex {
+	@include flex;
 }

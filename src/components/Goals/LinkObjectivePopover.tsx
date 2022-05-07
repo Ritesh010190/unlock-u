@@ -5,6 +5,7 @@ import { SearchIcon, LinkDeleteIcon, SearchBlueIcon, LinkTeamIcon } from '../../
 import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../config/utils';
 import _ from 'lodash';
 import { Enums } from '../../config/enums';
+import { NoSearchRecord } from '../Admin/CommonComponent/NoSearchRecord';
 
 export const LinkObjectivePopover: React.FC<any> = (props) => {
 	const {
@@ -142,19 +143,7 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 	const NoRecordFound = (detail: any) => {
 		const { text } = detail;
 
-		return (
-			<Box className='search-no-record no-teams' display='flex' justifyContent='flex-start' alignItems='center'>
-				<img alt={t('globalSearchNoRecord')} src={noRecordFound} />
-				<Box className='no-record-message'>
-					<Typography variant='h2' component='h2'>
-						{t('CommonOOPS')}
-					</Typography>
-					<Typography variant='h3' component='h3'>
-						{t('globalSearchNoRecord')}
-					</Typography>
-				</Box>
-			</Box>
-		);
+		return <NoSearchRecord />;
 	};
 
 	return (

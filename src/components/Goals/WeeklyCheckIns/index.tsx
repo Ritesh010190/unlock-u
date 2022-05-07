@@ -279,7 +279,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 						{...props}
 						module={'myGoal'}
 						fetchCycleUsers={true}
-						customClass={'check-in-search'}
+						customClass={'user-quick-search-type2'}
 						placeHolderText={t('searchPeopleText')}
 						onSelectedUser={onSelectedUser}
 					/>

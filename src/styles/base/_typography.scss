@@ -4,7 +4,6 @@ body {
 	font-size: $font-size-base;
 	line-height: $lineHeight2;
 	color: $color-primary2;
-
 	.MuiButton-root,
 	.MuiIconButton-root {
 		font-family: $FontFamilyLatoRegular;
@@ -13,7 +12,7 @@ body {
 		color: $color-primary2;
 	}
 	.MuiTypography-h1,
-	h1{
+	h1 {
 		font-size: $font-size-h1;
 		font-family: $FontFamilyLatoBold;
 		line-height: $lineHeight1;
@@ -115,5 +114,30 @@ body {
 	}
 	strong {
 		font-family: $FontFamilyLatoBold;
+	}
+}
+/**status message**/
+.MuiTypography-root {
+	&.accepted-text {
+		background: rgba(3, 167, 59, 0.2);
+		padding: 0.125em 0.625em;
+		color: $color-completed !important;
+		@include border-radius(3px);
+		font-family: $FontFamilyLatoBold !important;
+		opacity: 0.7;
+	}
+	&.declined-text {
+		background: rgba(255, 0, 0, 0.2);
+		padding: 0.125em 0.625em;
+		color: $color-text-info !important;
+		@include border-radius(3px);
+		font-family: $FontFamilyLatoBold !important;
+	}
+	&.pending-text {
+		background: $color-primary2-light2;
+		padding: 0.125em 0.625em;
+		@include border-radius(3px);
+		color: $color-primary2 !important;
+		font-family: $FontFamilyLatoBold !important;
 	}
 }

@@ -9,6 +9,7 @@ import { getLocalStorageItem } from '../../../services/StorageService';
 import noColleaguesImg from '../../../images/search-no-colleagues.svg';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import AlertDialog from '../../Common/Dialog';
+import '../../../styles/pages/drawer/assignContributorPanel.scss';
 
 export const IndividualKrMembersList: React.FC<any> = (props) => {
 	const {
@@ -183,59 +184,61 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 				transitionDuration={{ enter: 500, exit: 1000 }}
 				headerTitle={t('letsAssignContributor')}
 				children={
-					<Box className='okr-drawer-content'>
-						<Box className='contributor-search' {...({ ref: letsAssignContributorTitle } as any)}>
-							<GlobalSearch
-								{...props}
-								module={'myGoal'}
-								onSelectedUser={userSelected}
-								fetchCycleUsers={true}
-								placeHolderText={t('searchColleague')}
-								defaultFocus={true}
-							/>
-						</Box>
-						<Box className='assign-contributor-panel'>
-							{completeOrgData != null && completeOrgData.length > 0 ? (
-								<Fragment>
-									<Box className='teams-nested-list'>
-										<List component='div' disablePadding className='assigned-team-list'>
-											{completeOrgData != null && completeOrgData.length > 0 ? (
-												completeOrgData.map((child: any) => (
-													<ListItem
-														id={`custom-scroll-id-${child.id}`}
-														button
-														className={`${child.isAlreadyAligned === true ? 'already-aligned-child' : ''}`}
-													>
-														<ListItemIcon>
-															<Checkbox
-																inputProps={{ 'aria-label': 'uncontrolled-checkbox' }}
-																checked={selectedTeamIds.indexOf(child.id) !== -1}
-																onChange={(e) => {
-																	childSelected(child, e);
-																}}
-																disabled={child.isAlreadyAligned === true ? true : false}
-															/>
-														</ListItemIcon>
-														<ListItemText>
-															<UserInfo userInfo={child} chartProps={props} />
-														</ListItemText>
-													</ListItem>
-												))
-											) : (
-												<></>
-											)}
-										</List>
+					<Box className='drawer-inner-content'>
+						<Box className='drawer-tabs-panel'>
+							<Box className='user-quick-search-type2' {...({ ref: letsAssignContributorTitle } as any)}>
+								<GlobalSearch
+									{...props}
+									module={'myGoal'}
+									onSelectedUser={userSelected}
+									fetchCycleUsers={true}
+									placeHolderText={t('searchColleague')}
+									defaultFocus={true}
+								/>
+							</Box>
+							<Box className='assign-contributor-panel'>
+								{completeOrgData != null && completeOrgData.length > 0 ? (
+									<Fragment>
+										<Box className='teams-nested-list'>
+											<List component='div' disablePadding className='assigned-team-list'>
+												{completeOrgData != null && completeOrgData.length > 0 ? (
+													completeOrgData.map((child: any) => (
+														<ListItem
+															id={`custom-scroll-id-${child.id}`}
+															button
+															className={`${child.isAlreadyAligned === true ? 'already-aligned-child' : ''}`}
+														>
+															<ListItemIcon>
+																<Checkbox
+																	inputProps={{ 'aria-label': 'uncontrolled-checkbox' }}
+																	checked={selectedTeamIds.indexOf(child.id) !== -1}
+																	onChange={(e) => {
+																		childSelected(child, e);
+																	}}
+																	disabled={child.isAlreadyAligned === true ? true : false}
+																/>
+															</ListItemIcon>
+															<ListItemText>
+																<UserInfo userInfo={child} chartProps={props} />
+															</ListItemText>
+														</ListItem>
+													))
+												) : (
+													<></>
+												)}
+											</List>
+										</Box>
+									</Fragment>
+								) : teamsLoading ? (
+									<Box className='teams-loader'>
+										<span>{t('loading')}</span>
 									</Box>
-								</Fragment>
-							) : teamsLoading ? (
-								<Box className='teams-loader'>
-									<span>{t('loading')}</span>
-								</Box>
-							) : (
-								<Box className='search-no-record search-no-colleague' display='flex' justifyContent='center'>
-									<Box className='no-record-message' textAlign='center'>
-										<Typography>{t('searchAddColleague')}</Typography>
-										<Typography variant='body2'>{t('searchAddMultiColleague')}</Typography>
+								) : (
+									<Box className='user-no-record' textAlign='center'>
+										<Typography variant='h4'>{t('searchAddColleague')}</Typography>
+										<Typography variant='h6' className='no-sentence-case'>
+											{t('searchAddMultiColleague')}
+										</Typography>
 										<AnimatedIcon
 											className=''
 											width='355'
@@ -244,8 +247,8 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 											imagePath={noColleaguesImg}
 										/>
 									</Box>
-								</Box>
-							)}
+								)}
+							</Box>
 						</Box>
 					</Box>
 				}
@@ -268,7 +271,7 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 				isSaveButtonDisabled={!(completeOrgData && completeOrgData.length > 0 && selectedTeamIds.length > 0)}
 				saveButtonText={'Next'}
 				showBackButton={false}
-				drawerClassName={'okr-right-panel kr-sub-panel'}
+				drawerClassName={'main-drawer-panel main-drawer-subpanel'}
 				hideCloseIcon={true}
 				activeOnboardingPanel={props.activeOnboardingPanel}
 			/>

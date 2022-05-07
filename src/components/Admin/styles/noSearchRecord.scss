@@ -1,6 +1,8 @@
 @import '../../../styles/sass-utils/variables';
 .search-no-record-global {
 	padding: 1.25em 0.625px;
+	@include flex;
+	justify-content: center;
 	.no-record-message {
 		h2 {
 			margin-bottom: 0.5em;
