@@ -155,7 +155,7 @@
 /**No Reports css**/
 .no-records-area {
 	@include flex;
-	justify-content: center;
+	@include justify-content(center);
 	padding: 100px 60px;
 	min-height: calc(100vh - 165px);
 	background-image: url(../../../components/Admin/images/blank-screen-bg2.svg),

@@ -35,7 +35,7 @@
 		.drawer-head {
 			@include flex;
 			@include align-items(center);
-			justify-content: space-between;
+			@include justify-content(space-between);
 			padding: 1em 3.75em 1.25em;
 			svg {
 				width: 14px;

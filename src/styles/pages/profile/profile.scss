@@ -41,7 +41,7 @@
 		margin-left: 20px;
 		display: flex;
 		flex-direction: column;
-		justify-content: space-around;
+		@include justify-content(space-around);
 		.user-role-subtitle {
 			//font-weight: 300;
 			padding-bottom: 15px;
@@ -65,13 +65,13 @@
 .details-wrapper {
 	width: 100%;
 	display: flex;
-	align-items: center;
-	justify-content: space-between;
+	@include align-items(center);
+	@include justify-content(space-between);
 	margin-bottom: 2em;
 
 	.edit-details-wrapper {
 		display: flex;
-		align-items: center;
+		@include align-items(center);
 		cursor: pointer;
 		svg {
 			margin-right: 0.25em;
@@ -131,8 +131,8 @@
 	height: 480px;
 	.upload-action {
 		@include flex;
-		justify-content: space-between;
-		align-items: center;
+		@include justify-content(space-between);
+		@include align-items(center);
 		padding: 1.5em 1.5em 1em;
 		.upload-button {
 			label {

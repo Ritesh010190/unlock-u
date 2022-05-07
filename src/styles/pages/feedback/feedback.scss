@@ -140,7 +140,7 @@
 	}
 }
 .feedback-action {
-	justify-content: flex-end;
+	@include justify-content(flex-end);
 }
 
 // New code
@@ -177,7 +177,7 @@
 /**feedback css start here**/
 .view-feedback-area {
 	.okr-form-action {
-		justify-content: flex-end;
+		@include justify-content(flex-end);
 		.request-btn {
 			margin-left: 0.65em !important;
 			margin-right: 0.5em;
@@ -186,7 +186,7 @@
 }
 .personal-comments-area {
 	.okr-form-action {
-		justify-content: flex-end;
+		@include justify-content(flex-end);
 	}
 	.okr-form-fields {
 		.MuiFormControl-root.MuiTextField-root {

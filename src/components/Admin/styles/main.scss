@@ -80,8 +80,8 @@ body.admin-body-class {
 			}
 			.MuiChip-deleteIcon {
 				display: flex;
-				align-items: center;
-				justify-content: center;
+				@include align-items(center);
+				@include justify-content(center);
 				margin: 0 0 0 7px;
 				width: 16px;
 				height: 16px;
@@ -129,7 +129,7 @@ body.admin-body-class {
 			left: 0;
 			z-index: 999999;
 			@include flex;
-			justify-content: center;
+			@include justify-content(center);
 			padding: 5em;
 			flex-direction: column;
 			p {
@@ -252,7 +252,7 @@ body.admin-body-class {
 
 	.no-records-area {
 		@include flex;
-		justify-content: center;
+		@include justify-content(center);
 		padding: 100px 60px;
 		min-height: calc(100vh - 165px);
 		background-image: url(../images/blank-screen-bg2.svg), url(../images/blank-screen-bg.svg);

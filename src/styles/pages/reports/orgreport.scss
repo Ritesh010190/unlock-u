@@ -28,7 +28,7 @@
 			padding: 0;
 			margin-right: 1em;
 			@include flex;
-			align-items: center;
+			@include align-items(center);
 			margin-top: 0.625em;
 			width: auto;
 			&.okr-count {
@@ -127,7 +127,7 @@
 	.chart-legend-default {
 		margin-bottom: 0.5em;
 		display: flex;
-		justify-content: flex-end;
+		@include justify-content(flex-end);
 		ul {
 			li {
 				margin-right: 1.5em;

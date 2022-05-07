@@ -807,11 +807,11 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 				)}
 
 				{showTime ? (
-					<Typography className='kr-progress-action' variant='body2'>
+					<Typography className='kr-progress-action' variant='h6'>
 						Updated {getTime(okr.keyProgressTime)}
 					</Typography>
 				) : (
-					<Typography className='kr-progress-action' variant='body2'>
+					<Typography className='kr-progress-action' variant='h6'>
 						{t('clickToUpdateProgress')}
 					</Typography>
 				)}

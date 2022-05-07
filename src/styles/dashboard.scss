@@ -10,7 +10,7 @@ $csspieheight: 50px;
 
 .okr-progress-area {
 	@include flex;
-	align-items: center;
+	@include align-items(center);
 	padding-bottom: 0.8em;
 
 	.donut-chart-dashboard {
@@ -29,7 +29,7 @@ $csspieheight: 50px;
 			@include flex;
 			@include transition-default;
 			flex-direction: column;
-			justify-content: space-between;
+			@include justify-content(space-between);
 			min-height: 8.75em;
 			@include border-radius(6px);
 			background: rgba(255, 255, 255, 0.3);
@@ -77,8 +77,8 @@ $csspieheight: 50px;
 
 			.progress-card-content {
 				@include flex;
-				align-items: center;
-				justify-content: space-between;
+				@include align-items(center);
+				@include justify-content(space-between);
 				.progress-title {
 					width: calc(100% - 55px);
 				}
@@ -93,7 +93,7 @@ $csspieheight: 50px;
 			// 	p {
 			// 		margin-right: 0.5em;
 			// 		@include flex;
-			// 		align-items: center;
+			// 		@include align-items(center);
 			// 		flex: 1;
 			// 		&:last-child {
 			// 			margin-right: 0;
@@ -224,7 +224,7 @@ $csspieheight: 50px;
 .dashboard-my-goals {
 	.my-goal-title {
 		@include flex;
-		align-items: center;
+		@include align-items(center);
 		.home-title {
 			margin-right: 0.5em;
 		}
@@ -238,7 +238,7 @@ $csspieheight: 50px;
 			@include border-radius(100%);
 			border: 1px solid $color-input-fieldLight2;
 			@include flex;
-			align-items: center;
+			@include align-items(center);
 			&:hover {
 				background: $color-secondary2;
 			}

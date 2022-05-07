@@ -35,7 +35,7 @@
 	"admin": "Admin",
 	"logout": "Logout",
 
-	"myGoals": "My OKRs",
+	"myOkrsLabel": "My OKRs",
 	"goals": "OKRs",
 	"goalsMap": "OKR Map",
 	"peopleMap": "People Map",

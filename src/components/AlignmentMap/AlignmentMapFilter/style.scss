@@ -1,7 +1,7 @@
 @import '../../../styles/sass-utils/variables';
 .goal-okr-filter.alignment-map-filter {
 	@include flex;
-	align-items: center;
+	@include align-items(center);
 	margin-top: 0.25em;
 	.filter-chip {
 		ul {
@@ -41,7 +41,7 @@
 					height: 32px;
 					@include border-radius(100%);
 					padding: 0;
-					justify-content: center;
+					@include justify-content(center);
 					a {
 						font-size: $font-size-h5;
 						color: $color-primary2;
@@ -102,8 +102,8 @@
 		}
 		.usersList {
 			@include flex;
-			align-items: center;
-			justify-content: space-between;
+			@include align-items(center);
+			@include justify-content(space-between);
 			padding-bottom: 11px;
 			padding-top: 11px;
 			width: 100%;
@@ -161,7 +161,7 @@
 		ul {
 			li {
 				@include flex;
-				justify-content: space-between;
+				@include justify-content(space-between);
 				.color-circle {
 					width: 15px;
 					height: 15px;
@@ -189,7 +189,7 @@
 	.private-public-filter {
 		ul {
 			li {
-				justify-content: space-between;
+				@include justify-content(space-between);
 				//padding-top: 0.6875em;
 				//padding-bottom: 0.6875em;
 				padding: 0.6875em 1.125em !important;

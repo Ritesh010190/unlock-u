@@ -69,15 +69,15 @@
 				width: 20%;
 				min-width: 20%;
 				@include flex;
-				align-items: center;
-				justify-content: space-between;
+				@include align-items(center);
+				@include justify-content(space-between);
 			}
 		}
 	}
 	.expand-all {
 		@include flex;
-		align-items: center;
-		align-items: center;
+		@include align-items(center);
+		@include align-items(center);
 		svg {
 			max-width: 13px;
 		}
@@ -88,7 +88,7 @@
 		}
 		.expand-all-inner {
 			@include flex;
-			align-items: center;
+			@include align-items(center);
 			padding: 5px 1.0625em 5px 0.625em;
 			@include border-radius(1em);
 			cursor: pointer;
@@ -119,8 +119,8 @@
 	ul {
 		padding: 0.25em 0 0.875em 2.5625em;
 		@include flex;
-		justify-content: space-between;
-		align-items: center;
+		@include justify-content(space-between);
+		@include align-items(center);
 		li {
 			display: block;
 			padding: 0 0 0 0;
@@ -128,12 +128,12 @@
 				width: 50%;
 				min-width: 50%;
 				@include flex;
-				justify-content: space-between;
+				@include justify-content(space-between);
 				.okr-col1-left {
 					width: 90%;
 					.okr-status-info {
 						@include flex;
-						align-items: center;
+						@include align-items(center);
 						.draft-chip {
 							margin-right: 7px;
 							height: auto;
@@ -194,8 +194,8 @@
 				width: 20%;
 				min-width: 20%;
 				@include flex;
-				align-items: center;
-				justify-content: space-between;
+				@include align-items(center);
+				@include justify-content(space-between);
 				.feedback-menu {
 					padding-right: 0.5em;
 				}
@@ -300,7 +300,7 @@
 			.delta-settings {
 				position: absolute;
 				@include flex;
-				align-items: center;
+				@include align-items(center);
 				left: -50px;
 				p {
 					padding-left: 3px;
@@ -316,7 +316,6 @@
 	.my-obj-listing-content {
 		padding: 0;
 		margin-bottom: 1em;
-		// cursor: pointer;
 		.my-obj-listing-inner {
 			padding: 0.3125em;
 			position: relative;
@@ -405,7 +404,7 @@
 				}
 				.obj-progress {
 					@include flex;
-					justify-content: center;
+					@include justify-content(center);
 					flex-direction: column;
 					.MuiSlider-root {
 						height: 6px;
@@ -500,7 +499,7 @@
 			}
 			.orphen-action-btn {
 				@include flex;
-				align-items: center;
+				@include align-items(center);
 				position: absolute;
 				top: -0.1875em;
 				left: 0.3125em;
@@ -529,10 +528,12 @@
 				}
 			}
 		}
-		&.drafted-okr-content {
+		&.obj-listing-content {
+			border: 1.4px solid $color-border-tile;
+			@include border-radius(0.375em);
 			.draft-action-message {
 				@include flex;
-				align-items: center;
+				@include align-items(center);
 				position: absolute;
 				top: 0;
 				left: 0.3125em;
@@ -558,8 +559,8 @@
 
 			.drafted-okr-actions {
 				@include flex;
-				justify-content: flex-end;
-				align-items: center;
+				@include justify-content(flex-end);
+				@include align-items(center);
 				padding: 0.5em 2.5625em 1em;
 				p {
 					margin-right: 1em;
@@ -612,7 +613,7 @@
 		}
 		.card-toggle {
 			@include inline-flex;
-			align-items: center;
+			@include align-items(center);
 			.btn-blue-chip {
 				svg {
 					@include transition-rotate;
@@ -634,7 +635,7 @@
 				position: relative;
 				.action-message {
 					@include flex;
-					align-items: center;
+					@include align-items(center);
 					margin-left: 0.3125em;
 					.MuiTypography-body2 {
 						margin-left: 0.3125em;
@@ -774,8 +775,8 @@
 
 .my-obj-title {
 	@include flex;
-	align-items: center;
-	justify-content: space-between;
+	@include align-items(center);
+	@include justify-content(space-between);
 	margin: 1em 0 0.5em;
 	position: sticky;
 	top: 4em;
@@ -811,12 +812,12 @@
 	}
 	.obj-title-wrap {
 		@include flex;
-		align-items: center;
+		@include align-items(center);
 	}
 	.my-obj-title-right {
 		opacity: 0;
 		@include flex;
-		align-items: center;
+		@include align-items(center);
 		pointer-events: none;
 		button {
 			margin-left: 1em;
@@ -862,7 +863,7 @@
 		padding: 1em 0.625em;
 		border-bottom: 1px solid $color-hover;
 		@include transition-default;
-		justify-content: space-between;
+		@include justify-content(space-between);
 		cursor: pointer;
 		&.active {
 			background: $color-secondary2;
@@ -925,7 +926,7 @@
 		}
 		.kr-short-info {
 			@include flex;
-			align-items: center;
+			@include align-items(center);
 		}
 	}
 	.kr-add-objective-right {
@@ -992,8 +993,8 @@
 				background: $color-primary1;
 				@include border-radius(100%);
 				@include flex;
-				justify-content: center;
-				align-items: center;
+				@include justify-content(center);
+				@include align-items(center);
 				margin-right: 0.4375em;
 			}
 		}
@@ -1064,29 +1065,10 @@
 			animation: none !important;
 		}
 	}
-	// .kr-metrics-fileds {
-	// 	padding-top: 1em;
-	// 	.kr-metrics-fileds-wrap {
-	// 		@include flex;
-	// 		.matrics-field-seprator {
-	// 			display: flex;
-	// 			margin: 0 2em;
-	// 			align-items: flex-end;
-	// 			padding-bottom: 0 !important;
-	// 			color: $color-primary2;
-	// 		}
-	// 		svg {
-	// 			margin-right: 0.375em;
-	// 		}
-	// 		.currency-icon-wrap {
-	// 			@include flex;
-	// 			align-items: center;
-	// 		}
-	// 	}
-	// }
+
 	.user-message-info {
 		@include flex;
-		align-items: center;
+		@include align-items(center);
 		.user-img {
 			margin-right: 0.625em;
 		}
@@ -1143,8 +1125,8 @@
 	}
 	.currency-updated-field {
 		@include flex;
-		justify-content: space-between;
-		align-items: center;
+		@include justify-content(space-between);
+		@include align-items(center);
 		position: relative;
 		border-bottom: 2px solid $color-input-fieldLight1;
 		&:hover {
@@ -1359,7 +1341,7 @@
 			width: 100%;
 		}
 		.MuiInput-root {
-			align-items: flex-start;
+			@include align-items(flex-start);
 			padding: 0.25em 0.5em;
 			min-height: 90px;
 			border: 1.4px solid $color-input-fieldLight1;
@@ -1476,13 +1458,13 @@
 	opacity: 0;
 	pointer-events: none;
 	@include flex;
-	justify-content: space-between;
+	@include justify-content(space-between);
 	width: 100%;
-	align-items: center;
+	@include align-items(center);
 }
 .people-view-wrapper {
 	.content-header {
-		align-items: flex-start;
+		@include align-items(flex-start);
 		width: 100%;
 		@include transition-default;
 		padding-left: 4%;
@@ -1565,7 +1547,7 @@
 		.action-message {
 			@include flex;
 			margin-left: 5px;
-			align-items: center;
+			@include align-items(center);
 			.MuiTypography-body2 {
 				color: $color-primary2;
 				font-size: $font-size-p-body2;
@@ -1997,11 +1979,11 @@
 }
 .teams-okr-btns {
 	display: flex;
-	justify-content: flex-end;
+	@include justify-content(flex-end);
 	padding: 1em;
 	background-color: $color-hover;
 	&.contributorPopup {
-		justify-content: space-between;
+		@include justify-content(space-between);
 		.backBtn {
 			font-family: $FontFamilyLatoMedium;
 			font-size: 12px;
@@ -2383,7 +2365,7 @@ span.text-name {
 	.search-user-info {
 		display: flex;
 		flex: 1;
-		align-items: center;
+		@include align-items(center);
 		p:first-child {
 			font-weight: 500;
 			color: $color-primary2;
@@ -2639,80 +2621,6 @@ span.text-name {
 		text-overflow: ellipsis;
 	}
 }
-// .kr-sub-panel.okr-right-panel {
-// 	.MuiDrawer-paper {
-// 		width: 718px;
-// 	}
-// 	.drawer-area {
-// 		.drawer-head {
-// 			padding: 0 2.5em;
-// 			.drawer-title {
-// 				.MuiTypography-h3 {
-// 					@include flex;
-// 					align-items: center;
-// 					color: $color-primary1;
-// 					span {
-// 						@include flex;
-// 						align-items: center;
-// 						svg {
-// 							width: 1em;
-// 							height: 1em;
-// 							path {
-// 								fill: $color-primary1;
-// 							}
-// 						}
-// 					}
-// 				}
-// 			}
-// 		}
-// 		.drawer-content {
-// 			.okr-drawer-content {
-// 				padding: 3.5em 2.5em;
-// 			}
-// 		}
-// 		.drawer-footer-actions {
-// 			padding: 1em 2.5em 1.5em;
-// 			justify-content: space-between;
-// 			.MuiTypography-body1 {
-// 				width: 100%;
-// 				@include flex;
-// 				justify-content: flex-end;
-// 			}
-// 			.MuiBox-root {
-// 				width: 100%;
-// 				@include flex;
-// 				justify-content: flex-end;
-// 			}
-// 			.backBtn {
-// 				padding: 0;
-// 				font-size: $font-size-h6;
-// 				color: $color-primary1;
-// 				svg {
-// 					width: 1em;
-// 					height: 1em;
-// 					path {
-// 						fill: $color-primary2;
-// 					}
-// 				}
-// 				.MuiTouchRipple-root {
-// 					display: none;
-// 				}
-// 				&:hover {
-// 					background: none;
-// 				}
-// 			}
-// 		}
-// 	}
-
-// 	.contributors {
-// 		margin-top: 0.25em;
-// 		align-items: flex-start;
-// 		.contributor-list {
-// 			align-items: flex-start;
-// 		}
-// 	}
-// }
-
 .popper-contributor-progress {
 	.MuiPopover-paper {
 		min-width: 442px;
@@ -2757,8 +2665,8 @@ span.text-name {
 	width: 100%;
 	.assign-contributor-label {
 		display: flex;
-		align-items: center;
-		justify-content: space-between;
+		@include align-items(center);
+		@include justify-content(space-between);
 		padding-bottom: 0.9375em;
 
 		.label-contributor-add {

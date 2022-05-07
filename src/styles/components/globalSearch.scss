@@ -63,9 +63,9 @@
 			padding: 0.625em 0.875em;
 			.user-info-details {
 				@include flex;
-				justify-content: space-between;
+				@include justify-content(space-between);
 				flex: 1;
-				align-items: center;
+				@include align-items(center);
 			}
 			&:hover {
 				background: $color-hover;

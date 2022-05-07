@@ -11,7 +11,7 @@
 		.team-logo {
 			@include flex;
 			@include align-items(center);
-			justify-content: center;
+			@include justify-content(center);
 			width: 53px;
 			height: 44px;
 			overflow: hidden;
@@ -106,7 +106,7 @@
 	.title-field {
 		min-height: 30px;
 		@include flex;
-		align-items: center;
+		@include align-items(center);
 		padding-left: 0.75em;
 		.MuiTypography-h4 {
 			.editIcon {

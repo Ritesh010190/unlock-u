@@ -295,7 +295,6 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 		setModalProps(defaultModalProps);
 	};
 
-
 	// based on save action type calling api
 	const addObjectiveCallback = (type: any) => {
 		setSaveActionType(type);
@@ -780,11 +779,11 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 					KRType={openDrawer?.KRType || 'Standalone'}
 					kr={openDrawer?.kr || {}}
 					setFeedback={setFeedback}
-					 setModalProps={setModalProps} 
-					 setOpenDrawer={setOpenDrawer} 
-					 setLoader={setLoader} 
-					 fetchOkr={fetchOkr}
- 				/>
+					setModalProps={setModalProps}
+					setOpenDrawer={setOpenDrawer}
+					setLoader={setLoader}
+					fetchOkr={fetchOkr}
+				/>
 			)}
 			{feedback.open && (
 				<Feedback

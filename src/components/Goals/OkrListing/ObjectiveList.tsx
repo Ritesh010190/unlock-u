@@ -787,10 +787,10 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				className={
 					(getLocalStorageItem('goalType') && okr.goalObjectiveId === highlightGoalId) ||
 					okr.goalObjectiveId === highlightTeamsOkrId
-						? 'my-obj-listing-content drafted-okr-content newly-highlighted'
+						? 'my-obj-listing-content obj-listing-content newly-highlighted'
 						: maxObjectiveId && okr.goalObjectiveId > maxObjectiveId
-						? 'newly-highlighted my-obj-listing-content drafted-okr-content'
-						: 'my-obj-listing-content drafted-okr-content'
+						? 'newly-highlighted my-obj-listing-content obj-listing-content'
+						: 'my-obj-listing-content obj-listing-content'
 				}
 				key={`okr${okr.goalObjectiveId}`}
 				id={`myGoal${okr.goalObjectiveId}`}

@@ -32,10 +32,6 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const [viewToShow, setViewToShow] = useState<string>('');
 
 	useEffect(() => {
-		isCheckinSubmitted();
-	}, [isEdit]);
-
-	useEffect(() => {
 		setSelectedUser(userDetail);
 	}, []);
 
@@ -132,14 +128,6 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		setCheckInData(checkInDataClone);
 	};
 
-	const handleCancelUpdate = (e: any, index: number) => {
-		e.preventDefault();
-		let checkInDataClone = [...checkInData];
-		checkInDataClone[index].checkInDetails = checkInDataClone[index].history || '';
-		// checkInDataClone[index].isEdited = false;
-		setCheckInData(checkInDataClone);
-	};
-
 	const handleCheckInUpdate = async (e: any) => {
 		let setCheckInDataCopy = [...checkInData];
 		let findBlankField = setCheckInDataCopy.filter((item: any) => item.checkInDetails === '').length;
@@ -202,13 +190,6 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		setIsEdit((prev) => !prev);
 	}, [isEdit]);
 
-	const isCheckinSubmitted = useCallback(() => {
-		if (currentDate.checkInStatus === Enums.STATUS_CHECKED_ID || !isEdit) {
-			return true;
-		}
-		return false;
-	}, []);
-
 	return (
 		<Box className='weekly-check-ins-wrap'>
 			<Box className='check-ins-head'>
@@ -261,14 +242,12 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 						<QuesAns
 							checkInData={checkInData}
 							handleQuestionChange={handleQuestionChange}
-							handleCancelUpdate={handleCancelUpdate}
 							handleCheckInUpdate={handleCheckInUpdate}
 							currentDate={currentDate}
 							viewToShow={viewToShow}
 							canCheckInEdit={canCheckInEdit}
 							showQuestionHeading={showQuestionHeading}
 							editCheckIn={editCheckIn}
-							isCheckinSubmitted={isCheckinSubmitted}
 							isEdit={isEdit}
 							selectedUser={selectedUser}
 						/>

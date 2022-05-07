@@ -14,12 +14,12 @@
 		overflow: hidden;
 		position: relative;
 		font-size: 1em;
-		align-items: center;
+		@include align-items(center);
 		flex-shrink: 0;
 		line-height: 1;
 		user-select: none;
 		border-radius: 50%;
-		justify-content: center;
+		@include justify-content(center);
 		background: $color-bg-info;
 		color: $color-tags;
 		font-weight: 400;
@@ -33,7 +33,7 @@
 		.graph-title {
 			height: 4em;
 			@include flex;
-			align-items: center;
+			@include align-items(center);
 			.MuiTypography-h4 {
 				svg {
 					margin-left: 0.25em;
@@ -47,7 +47,7 @@
 
 			.graph-actions {
 				@include flex;
-				justify-content: flex-end;
+				@include justify-content(flex-end);
 				.fit-to-screen-icon {
 					min-width: auto;
 					max-width: 2em;
@@ -57,7 +57,7 @@
 					border-radius: 100%;
 					border: 1px solid rgba(161, 171, 185, 0.4);
 					@include flex;
-					align-items: center;
+					@include align-items(center);
 					padding: 0.5em;
 				}
 			}
@@ -168,7 +168,7 @@
 	}
 	.okr-report-header {
 		@include flex;
-		justify-content: space-between;
+		@include justify-content(space-between);
 		padding-bottom: 10px;
 		position: relative;
 		.MuiTypography-h4 {
@@ -211,8 +211,8 @@
 		ul {
 			padding: 0;
 			display: flex;
-			justify-content: space-between;
-			align-items: center;
+			@include justify-content(space-between);
+			@include align-items(center);
 			li {
 				display: block;
 				padding: 0;
@@ -235,8 +235,8 @@
 				&.okr-col4 {
 					width: 23%;
 					display: flex;
-					align-items: center;
-					justify-content: flex-end;
+					@include align-items(center);
+					@include justify-content(flex-end);
 					.MuiBox-root {
 						max-width: 15em;
 					}
@@ -297,7 +297,7 @@
 			overflow-x: hidden;
 			@include flex;
 			flex-direction: column;
-			justify-content: space-between;
+			@include justify-content(space-between);
 			@include custom-scrollbar;
 			.contributor-pagination-wrapper {
 				width: 238px;
@@ -358,7 +358,7 @@
 	position: relative;
 	display: flex;
 	flex-direction: column;
-	align-items: center;
+	@include align-items(center);
 	.bubble-label-1,
 	.bubble-label-2 {
 		font-family: $FontFamilyLatoRegular;
@@ -394,7 +394,7 @@
 				@include flex;
 				padding: 0.5em 1em;
 				color: $color-primary2;
-				align-items: center;
+				@include align-items(center);
 				font-weight: 400;
 			}
 		}

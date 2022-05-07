@@ -228,7 +228,7 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 
 	return (
 		<Fragment>
-			<Button onClick={handleToggleFilter} className='filter-btn' color='primary'>
+			<Button onClick={handleToggleFilter} className='btn-circle-white' color='primary'>
 				<FilterIcon />
 			</Button>
 			<Box className='filter-chip'>

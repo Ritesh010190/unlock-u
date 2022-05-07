@@ -21,7 +21,7 @@
 	.contributor-pagination-wrapper {
 		width: 100%;
 		display: flex;
-		justify-content: space-around;
+		@include justify-content(space-around);
 		user-select: none;
 
 		.contributor-pagination-arrow-wrapper {

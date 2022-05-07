@@ -85,7 +85,7 @@
 				border-bottom: 1.4px solid $color-hover;
 				padding: 0.8125em 4.0625em 0.8125em 1.25em;
 				@include flex;
-				align-items: center;
+				@include align-items(center);
 				min-height: 50px;
 				cursor: pointer;
 				&:last-child {
@@ -214,7 +214,7 @@
 				width: 24px;
 				height: 24px;
 				text-align: center;
-				justify-content: center;
+				@include justify-content(center);
 				cursor: pointer;
 				//padding-right: 0.3125em;
 				&:hover {

@@ -141,7 +141,7 @@
 				.e-checkbox-wrapper {
 					label {
 						@include flex;
-						align-items: center;
+						@include align-items(center);
 						.e-label {
 							margin-left: 5px;
 						}
@@ -208,8 +208,8 @@
 				font-size: $font-size-h5;
 				line-height: 30px;
 				@include flex;
-				align-items: center;
-				justify-content: center;
+				@include align-items(center);
+				@include justify-content(center);
 				@include border-radius(50%);
 				margin-right: 0.8125em;
 				margin-top: 3px;

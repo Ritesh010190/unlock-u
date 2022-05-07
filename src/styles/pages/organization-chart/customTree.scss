@@ -2,7 +2,7 @@
 .edit-chart-wrapper {
 	height: 100%;
 	@include flex;
-	justify-content: center;
+	@include justify-content(center);
 	&.locate-me {
 		.alignment-node-card {
 			position: relative;
@@ -101,8 +101,8 @@
 						width: 100%;
 						height: 100%;
 						@include flex;
-						align-items: center;
-						justify-content: center;
+						@include align-items(center);
+						@include justify-content(center);
 						@include border-radius(100%);
 						background: $color-bg-info;
 						svg {
@@ -130,14 +130,14 @@
 				padding: 0;
 				@include flex;
 				flex-direction: column;
-				align-items: center;
+				@include align-items(center);
 				.MuiTypography-h4 {
 					min-height: 22px;
 				}
 				.map-user-avatar {
 					@include flex;
-					align-items: center;
-					justify-content: center;
+					@include align-items(center);
+					@include justify-content(center);
 					width: 40px;
 					height: 40px;
 					overflow: hidden;
@@ -164,18 +164,18 @@
 			}
 			.card-head-action {
 				@include flex;
-				justify-content: flex-end;
+				@include justify-content(flex-end);
 				button {
 					padding: 0.5em;
 				}
 			}
 			.MuiCardActions-root {
-				justify-content: flex-end;
+				@include justify-content(flex-end);
 				padding: 0;
 				.map-delete-icon {
 					cursor: pointer;
 					display: inline-flex;
-					align-items: center;
+					@include align-items(center);
 					padding: 0.7em;
 					@include border-radius(50%);
 					&:hover {

@@ -61,7 +61,7 @@ export const OkrListingHead: React.FC<any> = (props) => {
 								</Box>
 								<Typography variant='body2' className='sort-title sort-obj-title'>
 									<span className='sortable-label'>
-										<span className='txt-wrap'>{t('contributorsLabel')}</span>
+										<span className='txt-wrap'>{t('objectives')}</span>
 									</span>
 								</Typography>
 							</Box>
