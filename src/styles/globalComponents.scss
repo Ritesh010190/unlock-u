@@ -31,8 +31,8 @@
 	.drawer-area {
 		.drawer-head {
 			@include flex;
-			align-items: center;
-			justify-content: space-between;
+			@include align-items(center);
+			@include justify-content(space-between);
 			padding: 0 5em;
 			min-height: 63px;
 			border-bottom: 1px solid rgba(161, 171, 185, 0.5);
@@ -90,8 +90,8 @@
 					}
 					.desc-action {
 						@include flex;
-						align-items: center;
-						justify-content: space-between;
+						@include align-items(center);
+						@include justify-content(space-between);
 						margin-bottom: 1em;
 						display: none;
 						.btn-link {
@@ -186,8 +186,8 @@
 							right: 0;
 							bottom: 0;
 							display: flex;
-							align-items: center;
-							justify-content: flex-end;
+							@include align-items(center);
+							@include justify-content(flex-end);
 							width: 100%;
 							&:hover {
 								background-color: transparent;
@@ -294,7 +294,7 @@
 				}
 				.obj-assign-to {
 					.MuiButton-root {
-						justify-content: flex-start;
+						@include justify-content(flex-start);
 						margin-right: 0.625em;
 						border: 1px solid $color-input-fieldLight1;
 						border-radius: 6px;
@@ -448,7 +448,7 @@
 	background: $color-white;
 	@include flex;
 	flex-direction: column;
-	justify-content: space-between;
+	@include justify-content(space-between);
 	@include box-shadow(0px 0px 5px $color-primary2-light2);
 	&.feedbackDrawer {
 		@include box-shadow(0px 0px 0px $color-primary2-light2);
@@ -460,7 +460,7 @@
 	}
 	.okr-tabpanel-card-top {
 		@include flex;
-		justify-content: space-between;
+		@include justify-content(space-between);
 		padding: 1.25em;
 
 		.user-info-details {
@@ -495,8 +495,8 @@
 		padding: 0.75em 1.25em;
 		.user-progress-text {
 			@include flex;
-			justify-content: space-between;
-			align-items: center;
+			@include justify-content(space-between);
+			@include align-items(center);
 			height: 2.25em;
 			.MuiTypography-body2 {
 				font-family: $FontFamilyLatoBold;
@@ -506,7 +506,7 @@
 				&.progress-started {
 					color: $color-primary1;
 					@include flex;
-					align-items: center;
+					@include align-items(center);
 					cursor: pointer;
 					svg {
 						margin-right: 0.25em;
@@ -573,7 +573,7 @@
 		}
 		.tabpanel-okr-counts {
 			@include flex;
-			justify-content: space-between;
+			@include justify-content(space-between);
 			padding-top: 0.25em;
 		}
 	}
@@ -603,7 +603,7 @@
 	}
 	.user-count-txt {
 		@include flex;
-		align-items: center;
+		@include align-items(center);
 		svg {
 			margin-right: 0.2em;
 			width: 1em;
@@ -611,8 +611,8 @@
 	}
 	.direct-reports-bottom {
 		@include flex;
-		justify-content: space-between;
-		align-items: center;
+		@include justify-content(space-between);
+		@include align-items(center);
 		padding: 0.75em 1.25em;
 		border-top: 1px solid $color-hover;
 		.teams-tags {
@@ -642,7 +642,7 @@
 	}
 	&.okr-tabpanel-compact-card {
 		min-height: 7.375em;
-		justify-content: flex-start;
+		@include justify-content(flex-start);
 		.okr-tabpanel-card-top {
 			padding-bottom: 0px;
 			.user-info-text {
@@ -678,14 +678,14 @@
 			padding: 0.6875em 1.25em;
 			min-height: 4.125em;
 			.user-info-details {
-				align-items: center;
+				@include align-items(center);
 				.MuiAvatar-root {
 					width: 30px;
 					height: 30px;
 				}
 			}
 			.okr-tabpanel-card-actions {
-				align-items: center;
+				@include align-items(center);
 				.kebab-icon {
 					margin-top: 0 !important;
 					margin-right: -0.7em !important;
@@ -716,7 +716,7 @@
 /**Team Filter Buttons**/
 .teams-filter {
 	@include flex;
-	align-items: center;
+	@include align-items(center);
 	.teams-filter-btns {
 		button {
 			margin-right: 0.5em;
@@ -825,13 +825,13 @@
 			}
 			.okr-popover-okr {
 				@include flex;
-				justify-content: space-between;
+				@include justify-content(space-between);
 				padding: 0 0.625em 0.625em;
 				cursor: default;
 				.okr-popover-okr-left {
 					width: 78%;
 					@include flex;
-					align-items: flex-start;
+					@include align-items(flex-start);
 					padding-top: 0.571em;
 					.okr-title {
 						margin-left: 0.625em;
@@ -875,7 +875,7 @@
 		width: 100%;
 		li {
 			@include flex;
-			justify-content: space-between;
+			@include justify-content(space-between);
 			padding: 3px 0.625em;
 			cursor: default;
 			background: $color-bg-tag !important;
@@ -983,8 +983,8 @@
 /** Currency icon for popover*/
 .currencyWrapper {
 	display: flex;
-	align-items: center;
-	justify-content: flex-start;
+	@include align-items(center);
+	@include justify-content(flex-start);
 	svg {
 		width: 12px;
 		height: 12px;
@@ -1006,7 +1006,7 @@
 		padding: 0 0.375em;
 		margin-bottom: 0.375em;
 		@include flex;
-		align-items: center;
+		@include align-items(center);
 		background-color: $color-hover;
 		@include border-radius(3px);
 		.MuiTypography-body1 {
@@ -1027,7 +1027,7 @@ body {
 		.MuiList-root {
 			padding: 0;
 			.okr-nature-menulist {
-				align-items: flex-start;
+				@include align-items(flex-start);
 				padding: 1.25em;
 				border-bottom: 1px solid $color-hover;
 				white-space: unset;

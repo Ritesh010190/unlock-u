@@ -20,8 +20,8 @@
 		margin: 1em 0;
 		background-image: url('../images/mask-group-upload.svg'), url('../images/base-rectangle-upload-img.svg');
 		background-repeat: no-repeat;
-		justify-content: center;
-		align-items: center;
+		@include justify-content(center);
+		@include align-items(center);
 		background-size: cover;
 		border: 1px solid $color-input-field;
 		@include border-radius(6px);
@@ -139,7 +139,7 @@
 			position: absolute;
 			height: 4.5em;
 			width: 100%;
-			justify-content: space-between;
+			@include justify-content(space-between);
 			border: 1px solid $color-keyword-highlighter;
 			@include border-radius(5px);
 			@include flex;

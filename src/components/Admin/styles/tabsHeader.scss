@@ -2,8 +2,8 @@
 	.admin-tabpanel-head {
 		padding: 0 0 2em;
 		@include flex;
-		align-items: center;
-		justify-content: space-between;
+		@include align-items(center);
+		@include justify-content(space-between);
 		.MuiTypography-h2 {
 			font-family: $FontFamilyLatoBlack;
 		}
@@ -20,7 +20,7 @@
 .user-licenses-details {
 	margin-left: 8px;
 	@include flex;
-	align-items: flex-end;
+	@include align-items(flex-end);
 	.MuiTypography-root {
 		margin-right: 2px;
 		line-height: 15px !important;
@@ -64,8 +64,8 @@
 		position: absolute;
 		left: 0;
 		@include flex;
-		align-items: center;
-		justify-content: center;
+		@include align-items(center);
+		@include justify-content(center);
 		cursor: pointer;
 		svg {
 			width: $font-size-h5;
@@ -76,7 +76,7 @@
 /** user search field css start here**/
 .user-search {
 	@include flex;
-	align-items: flex-end;
+	@include align-items(flex-end);
 	flex-direction: column;
 	position: relative;
 	.MuiInputBase-root {
@@ -123,11 +123,11 @@
 		position: absolute;
 		top: 100%;
 		display: flex;
-		justify-content: flex-end;
+		@include justify-content(flex-end);
 		ul {
 			@include flex;
-			align-items: center;
-			justify-content: flex-end;
+			@include align-items(center);
+			@include justify-content(flex-end);
 			padding: 0;
 			.MuiListItem-gutters {
 				padding: 0;
@@ -172,8 +172,8 @@
 		}
 		.MuiChip-deleteIcon {
 			@include flex;
-			align-items: center;
-			justify-content: center;
+			@include align-items(center);
+			@include justify-content(center);
 			margin: 0 0 0 5px;
 			width: 20px;
 			height: 20px;
@@ -208,11 +208,11 @@
 		@include custom-scrollbar;
 		li {
 			@include flex;
-			justify-content: space-between;
+			@include justify-content(space-between);
 			padding: 10px 1.25em;
 			cursor: initial;
 			border-bottom: 1px solid $color-hover;
-			align-items: flex-start;
+			@include align-items(flex-start);
 			.MuiListItemText-root {
 				max-width: 90%;
 				cursor: text;

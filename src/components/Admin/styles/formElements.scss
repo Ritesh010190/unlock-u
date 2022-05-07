@@ -264,7 +264,7 @@ body.admin-body-class {
 		padding: 0 3.75em 2.5em;
 		&.drawer-input-field-col2 {
 			@include flex;
-			justify-content: space-between;
+			@include justify-content(space-between);
 
 			.helperText-bottom {
 				.MuiFormHelperText-root {
@@ -290,7 +290,7 @@ body.admin-body-class {
 		}
 		&.drawer-field-col1-bigsize {
 			@include flex;
-			justify-content: space-between;
+			@include justify-content(space-between);
 			@include align-items(center);
 			padding-bottom: 0;
 			.field-col1 {
@@ -507,7 +507,7 @@ body.admin-body-class {
 				border-bottom: 1.4px solid $color-hover;
 				padding: 0.8125em 4.0625em 0.8125em 1.25em;
 				@include flex;
-				align-items: center;
+				@include align-items(center);
 				min-height: 50px;
 				cursor: pointer;
 				&:last-child {
@@ -556,11 +556,11 @@ body.admin-body-class {
 			top: 0;
 			width: 100%;
 			height: 52px;
-			align-items: center;
+			@include align-items(center);
 			padding: 0;
 			.MuiIconButton-label {
-				align-items: center;
-				justify-content: flex-end;
+				@include align-items(center);
+				@include justify-content(flex-end);
 				height: 100%;
 				svg {
 					margin-right: 11px;
@@ -593,8 +593,8 @@ body.admin-body-class {
 			cursor: pointer;
 			height: 50px;
 			display: flex;
-			align-items: center;
-			justify-content: center;
+			@include align-items(center);
+			@include justify-content(center);
 			margin: 0px !important;
 		}
 	}

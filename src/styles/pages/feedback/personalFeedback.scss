@@ -263,7 +263,7 @@
 			margin-top: 15px;
 			.okr-form-action {
 				width: 100%;
-				justify-content: flex-end;
+				@include justify-content(flex-end);
 				padding-top: 1.8em !important;
 			}
 		}
@@ -271,7 +271,7 @@
 			.okr-form-action {
 				border-top: 1px solid rgba(161, 171, 185, 0.2);
 				width: 100%;
-				justify-content: flex-end;
+				@include justify-content(flex-end);
 				padding-top: 1.8em !important;
 			}
 		}

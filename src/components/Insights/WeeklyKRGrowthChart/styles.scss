@@ -2,12 +2,12 @@
 
 .chart-description-wrapper {
 	display: flex;
-	justify-content: center;
+	@include justify-content(center);
 	margin-top: 10px;
 
 	.chart-description {
 		@include flex;
-		align-items: center;
+		@include align-items(center);
 		margin: 0 15px;
 	}
 

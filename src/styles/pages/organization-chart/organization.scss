@@ -14,12 +14,12 @@
 		padding-top: 1em !important;
 		.global-header {
 			min-height: auto;
-			align-items: center;
+			@include align-items(center);
 		}
 	}
 	.global-header-info {
 		position: relative;
-		justify-content: flex-end;
+		@include justify-content(flex-end);
 		.fit-screen-action {
 			margin: 0px -36px 0 0;
 			position: absolute;
@@ -42,7 +42,7 @@
 			}
 			.okr-form-action {
 				@include flex;
-				justify-content: flex-end;
+				@include justify-content(flex-end);
 				padding-top: 0;
 			}
 			.MuiRadio-colorSecondary {
@@ -108,8 +108,8 @@
 	height: 110px;
 	.org-logo {
 		@include flex;
-		align-items: center;
-		justify-content: center;
+		@include align-items(center);
+		@include justify-content(center);
 		width: 100px;
 		height: 100px;
 		background: $color-bg-info;

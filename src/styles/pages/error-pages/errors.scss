@@ -9,9 +9,9 @@
 }
 .inner-area-wrapper {
 	height: 100%;
-	align-items: center;
+	@include align-items(center);
 	display: flex;
-	justify-content: center;
+	@include justify-content(center);
 	.inner {
 		text-align: center;
 		h1 {
@@ -48,7 +48,7 @@
 	.inner-wrapper-area {
 		display: flex;
 
-		align-items: center;
+		@include align-items(center);
 
 		height: 100vh;
 

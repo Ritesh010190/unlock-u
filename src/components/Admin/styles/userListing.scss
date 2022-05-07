@@ -7,7 +7,7 @@
 	}
 	.action-btn {
 		@include flex;
-		justify-content: flex-end;
+		@include justify-content(flex-end);
 		padding-top: 1.25em;
 		.action-btn-count {
 			flex: 1;
@@ -106,12 +106,12 @@
 			}
 			.MuiList-root {
 				@include flex;
-				align-items: flex-start;
+				@include align-items(flex-start);
 
 				.MuiListItem-gutters {
 					padding: 0px 0 0 1.25em;
 					position: relative;
-					align-items: flex-start;
+					@include align-items(flex-start);
 					&.user-col1 {
 						width: 49%;
 						padding-left: 0;

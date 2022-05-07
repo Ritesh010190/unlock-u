@@ -91,7 +91,7 @@
 				background: none;
 				width: 27px !important;
 				@include flex;
-				justify-content: flex-end;
+				@include justify-content(flex-end);
 				overflow: visible !important;
 				.e-hscroll-bar {
 					width: 100%;
@@ -100,9 +100,9 @@
 			}
 			.e-toolbar-items,
 			.e-hscroll-content {
-				justify-content: flex-end;
+				@include justify-content(flex-end);
 				flex-direction: column;
-				align-items: flex-end;
+				@include align-items(flex-end);
 				display: flex !important;
 				background: none;
 				padding: 0px;
@@ -296,12 +296,12 @@
 	.card-key-result {
 		padding: 0;
 		@include flex;
-		align-items: flex-start;
+		@include align-items(flex-start);
 		width: 35%;
 		.MuiListItem-root {
 			padding: 0;
 			@include flex;
-			align-items: center;
+			@include align-items(center);
 			padding-right: 0.6875em;
 			position: relative;
 			white-space: nowrap;
@@ -343,7 +343,7 @@
 .tabs-secondary {
 	padding: 1em 4% 1em;
 	@include flex;
-	align-items: center;
+	@include align-items(center);
 	position: -webkit-sticky;
 	position: sticky;
 	top: 9.78em;
@@ -352,25 +352,25 @@
 	z-index: 9;
 	background: $color-border-tileLight1;
 	&.secondary-tab-team {
-		align-items: center;
-		justify-content: space-between;
+		@include align-items(center);
+		@include justify-content(space-between);
 		.alignment-map-filter {
 			margin-left: 0;
 		}
 		.secondary-tab-team-left {
 			@include flex;
-			align-items: center;
+			@include align-items(center);
 		}
 	}
 	&.secondary-tab-direct-report {
-		align-items: center;
-		justify-content: space-between;
+		@include align-items(center);
+		@include justify-content(space-between);
 		.alignment-map-filter {
 			margin-left: 0;
 		}
 		.secondary-tab-team-left {
 			@include flex;
-			align-items: center;
+			@include align-items(center);
 		}
 	}
 	.secondary-filters {
@@ -440,7 +440,7 @@
 		.nudge-bar {
 			padding: 0.375em 0.625em;
 			@include flex;
-			align-items: center;
+			@include align-items(center);
 			background: $color-bg-info;
 			border: 1px solid $color-border-info;
 			color: $color-text-info;
@@ -595,17 +595,17 @@
 		padding: 0.3125em 0px 0 0.625em;
 		@include flex;
 		flex-direction: column;
-		justify-content: space-between;
+		@include justify-content(space-between);
 	}
 	.cardHeader {
 		@include flex;
-		align-items: flex-start;
-		justify-content: space-between;
+		@include align-items(flex-start);
+		@include justify-content(space-between);
 		padding: 0 0 0.875em;
 		//min-height: 57px;
 		.cardHeader-col1 {
 			@include flex;
-			align-items: flex-start;
+			@include align-items(flex-start);
 			flex-direction: column;
 			padding-right: 1.3em;
 			.cardFlag {
@@ -626,13 +626,13 @@
 	}
 	.card-toggle {
 		@include flex;
-		align-items: center;
+		@include align-items(center);
 		margin-bottom: 1.25em;
 		.okr-field-actions {
 			opacity: 0;
 			position: relative;
 			@include flex;
-			align-items: center;
+			@include align-items(center);
 			@include transition-default;
 			margin-left: 1em;
 			button {
@@ -657,7 +657,7 @@
 		}
 		.orphen-action-btn {
 			@include flex;
-			align-items: center;
+			@include align-items(center);
 			position: absolute;
 			top: -0.1875em;
 			left: 0.3125em;
@@ -673,7 +673,7 @@
 			position: relative;
 			.action-message {
 				@include flex;
-				align-items: center;
+				@include align-items(center);
 				margin-left: 0.3125em;
 				.MuiTypography-body2 {
 					margin-left: 0.3125em;
@@ -683,12 +683,12 @@
 	}
 	.alignedRow {
 		@include flex;
-		align-items: center;
-		justify-content: space-between;
+		@include align-items(center);
+		@include justify-content(space-between);
 		padding: 0 1.5625em 0 0;
 		.usersAligned {
 			@include flex;
-			align-items: center;
+			@include align-items(center);
 			padding-right: 1.25em;
 			.contributors {
 				.contributors-avatar-group {
@@ -698,7 +698,7 @@
 		}
 		.cycleProgress {
 			@include flex;
-			align-items: center;
+			@include align-items(center);
 		}
 
 		.quaterCycle {
@@ -720,8 +720,8 @@
 			@include border-radius(6px);
 			padding: 3px 0px 3px 8px;
 			@include flex;
-			align-items: center;
-			justify-content: space-between;
+			@include align-items(center);
+			@include justify-content(space-between);
 			position: relative;
 			.connect-icon.connect-icon-link {
 				left: -2.0625em;
@@ -730,7 +730,7 @@
 			}
 			.kr-item-col1 {
 				@include flex;
-				align-items: flex-start;
+				@include align-items(flex-start);
 				padding-right: 13px; //1.25em;
 				.kr-details {
 					overflow: hidden;
@@ -740,7 +740,7 @@
 			}
 			.kr-item-col2 {
 				@include flex;
-				align-items: center;
+				@include align-items(center);
 				.kr-percentage {
 					min-width: 3.625em;
 					background: $color-bg-krscore;
@@ -813,8 +813,8 @@
 	border: 1.4px solid $color-primary1;
 	background: $color-white !important;
 	display: flex;
-	align-items: center;
-	justify-content: center;
+	@include align-items(center);
+	@include justify-content(center);
 	padding: 0px;
 	.MuiTouchRipple-root {
 		display: none;
@@ -915,7 +915,7 @@
 .date-settings.alignment-date-settings {
 	.calender-date {
 		@include flex;
-		justify-content: space-between;
+		@include justify-content(space-between);
 		svg {
 			cursor: pointer;
 			//margin-top: -5px;
@@ -1046,7 +1046,7 @@
 		padding: 0;
 		//min-height: 25px;
 		position: relative;
-		align-items: center;
+		@include align-items(center);
 		&.pending-header {
 			margin-top: 2px;
 			.cardHeader-col2 {
@@ -1064,7 +1064,7 @@
 		}
 		.cardHeader-col2 {
 			@include flex;
-			align-items: center;
+			@include align-items(center);
 			.progressText {
 				margin-right: 0.6875em;
 				.MuiTypography-body1 {
@@ -1078,7 +1078,7 @@
 
 				.action-message {
 					@include flex;
-					align-items: center;
+					@include align-items(center);
 				}
 				&.with-percentage {
 					margin-right: 10px;
@@ -1169,12 +1169,12 @@
 	}
 	.people-header {
 		@include flex;
-		align-items: flex-start;
-		justify-content: space-between;
+		@include align-items(flex-start);
+		@include justify-content(space-between);
 		padding: 0 0 0.375em;
 		.people-header-col1 {
 			@include flex;
-			align-items: flex-start;
+			@include align-items(flex-start);
 			padding-right: 1.625em;
 			.contributors {
 				.contributors-avatar-group {
@@ -1214,8 +1214,8 @@
 		padding: 0.625em 1.125em 0.625em;
 		min-height: 53px;
 		@include flex;
-		justify-content: space-between;
-		align-items: center;
+		@include justify-content(space-between);
+		@include align-items(center);
 		.tags-one-txt {
 			background: $color-bg-info;
 			padding: 0 0.91em;
@@ -1259,10 +1259,10 @@
 			padding: 1.09em 1.375em;
 		}
 		.people-header {
-			align-items: center;
+			@include align-items(center);
 			padding: 0px;
 			.people-header-col1 {
-				align-items: center;
+				@include align-items(center);
 				.contributors {
 					.contributors-avatar-group {
 						> .MuiAvatar-colorDefault,
@@ -1275,7 +1275,7 @@
 				}
 			}
 			.people-header-col2 {
-				align-items: center;
+				@include align-items(center);
 				.progressText {
 					margin-right: 0.8125em;
 					.MuiTypography-body1 {
@@ -1305,15 +1305,15 @@
 	border-radius: 100%;
 	padding: 0.833em;
 	@include flex;
-	justify-content: center;
-	align-items: center;
+	@include justify-content(center);
+	@include align-items(center);
 	.MuiIconButton-root.connect-icon {
 		top: 50%;
 		margin-top: -0.75em;
 	}
 	.contributors {
 		width: 100%;
-		justify-content: center;
+		@include justify-content(center);
 		.contributors-avatar-group {
 			.avatar-default {
 				width: 100px;
@@ -1455,7 +1455,7 @@
 }
 .search-people-user-info {
 	@include flex;
-	align-items: center;
+	@include align-items(center);
 	position: relative;
 	cursor: pointer;
 

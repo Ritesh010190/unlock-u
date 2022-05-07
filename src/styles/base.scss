@@ -303,8 +303,8 @@ body {
 }
 /*Global Header CSS*/
 @mixin global-header {
-	justify-content: flex-end;
-	align-items: flex-start;
+	@include justify-content(flex-end);
+	@include align-items(flex-start);
 }
 .no-data-header {
 	@include flex;
@@ -330,7 +330,7 @@ body {
 .global-header {
 	@include flex;
 	@include global-header;
-	justify-content: space-between;
+	@include justify-content(space-between);
 	min-height: 5em;
 }
 .global-head-info {
@@ -341,7 +341,7 @@ body {
 	}
 	.global-head-title {
 		@include flex;
-		align-items: baseline;
+		@include align-items(baseline);
 		// ul {
 		// 	padding: 0;
 		// 	@include flex;
@@ -353,7 +353,7 @@ body {
 		// 		padding-right: 1.5em;
 		// 		.MuiTypography-body1 {
 		// 			@include flex;
-		// 			align-items: center;
+		// 			@include align-items(center);
 		// 			span {
 		// 				width: 1.75em;
 		// 				height: 1.75em;
@@ -368,39 +368,6 @@ body {
 		// 		}
 		// 	}
 		// }
-	}
-	.global-head-link {
-		padding: 1em 0;
-		@include flex;
-		align-items: center;
-		a {
-			color: $color-primary2;
-			text-decoration: none;
-			&.expand-active {
-				svg {
-					transform: rotate(180deg);
-				}
-			}
-			&.expand-btn {
-				min-width: 6em;
-				svg {
-					margin-right: 0.25em;
-					@include transition-rotate;
-					width: 12px;
-					height: 10px;
-				}
-			}
-		}
-		.filter-btn {
-			margin-left: 0.5em;
-		}
-		.MuiTypography-h5 {
-			&.collapse {
-				svg {
-					transform: rotate(90deg);
-				}
-			}
-		}
 	}
 	.connections-btn {
 		background: $color-primary1;
@@ -422,8 +389,8 @@ body {
 }
 .global-head-action {
 	@include flex;
-	align-items: center;
-	justify-content: flex-end;
+	@include align-items(center);
+	@include justify-content(flex-end);
 	flex: 1;
 	button {
 		margin-left: 0.75em;
@@ -439,8 +406,8 @@ body {
 	.okr-drawer-area {
 		.drawer-head {
 			@include flex;
-			align-items: center;
-			justify-content: space-between;
+			@include align-items(center);
+			@include justify-content(space-between);
 			padding: 0 10%;
 			min-height: 63px;
 			border-bottom: 1px solid $color-input-fieldLight1;
@@ -490,7 +457,7 @@ body {
 				padding-bottom: 3em;
 				.okr-keys-cycle {
 					@include flex;
-					align-items: center;
+					@include align-items(center);
 					.MuiTypography-body2 {
 						margin-left: 1em;
 					}
@@ -582,7 +549,7 @@ body {
 					}
 					.objective-label {
 						display: flex;
-						align-items: center;
+						@include align-items(center);
 						.MuiTypography-body2 {
 							font-style: italic;
 						}
@@ -640,7 +607,7 @@ body {
 				}
 				.okr-form-action {
 					@include flex;
-					justify-content: flex-end;
+					@include justify-content(flex-end);
 					padding-top: 1.75em;
 				}
 				.objective-cycle {
@@ -670,7 +637,7 @@ body {
 				}
 				.objective-attribute {
 					@include flex;
-					justify-content: flex-end;
+					@include justify-content(flex-end);
 					svg {
 						margin-right: 0.5em;
 					}
@@ -766,11 +733,11 @@ body {
 /*Global Contributors List CSS*/
 .contributors {
 	@include flex;
-	align-items: center;
+	@include align-items(center);
 	position: relative;
 	.contributor-list {
 		@include flex;
-		align-items: center;
+		@include align-items(center);
 		margin: 0 0.5em 0 0;
 		.MuiAvatarGroup-avatar {
 			border: none;
@@ -805,7 +772,7 @@ body {
 	}
 	.contributors-avatar-group {
 		@include flex;
-		align-items: center;
+		@include align-items(center);
 		cursor: pointer;
 		> .contributor-owner,
 		> .MuiAvatar-colorDefault {
@@ -979,7 +946,7 @@ body {
 .custom-node-card {
 	width: 17.5em;
 	.MuiCardHeader-root {
-		align-items: flex-start;
+		@include align-items(flex-start);
 		.MuiCardHeader-content {
 			text-align: left;
 		}
@@ -1015,7 +982,7 @@ body {
 /** Global Fit to Screen CSS **/
 .fit-screen-action {
 	@include flex;
-	justify-content: flex-end;
+	@include justify-content(flex-end);
 	margin-left: 0.75em;
 
 	button {
@@ -1027,7 +994,7 @@ body {
 		border-radius: 100%;
 		border: 1px solid $color-input-fieldLight2;
 		@include flex;
-		align-items: center;
+		@include align-items(center);
 		margin-left: 0.75em;
 		&:hover {
 			background: $color-secondary2;
@@ -1093,7 +1060,7 @@ body {
 		left: 0;
 		z-index: 999999;
 		@include flex;
-		justify-content: center;
+		@include justify-content(center);
 		padding: 5em;
 		flex-direction: column;
 		p {
@@ -1124,8 +1091,8 @@ body {
 		right: 0;
 		// bottom: 0;
 		display: flex;
-		align-items: center;
-		justify-content: flex-end;
+		@include align-items(center);
+		@include justify-content(flex-end);
 		width: 100%;
 		&:hover {
 			background-color: transparent;
@@ -1264,7 +1231,7 @@ body {
 		.MuiSnackbarContent-root {
 			width: 100%;
 			@include flex;
-			align-items: center;
+			@include align-items(center);
 			padding: 0.5em 2em 0.5em 5em;
 			background-color: $color-primary2;
 			background-image: url(../images/alert-info.svg);
@@ -1332,7 +1299,7 @@ body {
 		}
 		.MuiDialogActions-root {
 			padding: 0;
-			justify-content: flex-end;
+			@include justify-content(flex-end);
 			@include animation(fade-in 2.1s);
 		}
 	}
@@ -1351,7 +1318,7 @@ body {
 		.search-contributor-inner {
 			position: relative;
 			@include flex;
-			align-items: center;
+			@include align-items(center);
 			> .MuiBox-root {
 				width: 100%;
 			}
@@ -1461,7 +1428,7 @@ body {
 	.objectiveName {
 		.objectiveDetails {
 			display: flex;
-			align-items: center;
+			@include align-items(center);
 			img {
 				margin-right: 0.5em;
 			}
@@ -1500,7 +1467,7 @@ body {
 		}
 	}
 	.user-listing-content ul {
-		align-items: flex-start;
+		@include align-items(flex-start);
 	}
 }
 
@@ -1530,8 +1497,8 @@ body {
 	.contributors-details-head,
 	.virtual-contributor-actions {
 		@include flex;
-		justify-content: space-between;
-		align-items: center;
+		@include justify-content(space-between);
+		@include align-items(center);
 		padding: 0.625em 0.875em 0 0.875em;
 		.contributor-label {
 			.MuiTypography-body2 {
@@ -1622,7 +1589,7 @@ body {
 		}
 		li {
 			@include flex;
-			justify-content: space-between;
+			@include justify-content(space-between);
 			padding: 0.625em 0.875em;
 			cursor: pointer;
 			.contributordetails-left {
@@ -1637,7 +1604,7 @@ body {
 						border: 2px solid $color-primary1;
 						background-color: $color-white;
 						@include flex;
-						align-items: center;
+						@include align-items(center);
 						.avatar-default {
 							width: 30px;
 							height: 30px;
@@ -1653,7 +1620,7 @@ body {
 
 				.contributor-name {
 					@include flex;
-					align-items: center;
+					@include align-items(center);
 					margin: 0;
 					.MuiTypography-body1 {
 						font-family: $FontFamilyLatoMedium;
@@ -1669,7 +1636,7 @@ body {
 						margin-left: 0.625em;
 						letter-spacing: 0.1px;
 						@include flex;
-						align-items: center;
+						@include align-items(center);
 						svg {
 							max-width: 10px;
 							margin-right: 3px;
@@ -1692,7 +1659,7 @@ body {
 			}
 			.contributor-info {
 				@include flex;
-				justify-content: center;
+				@include justify-content(center);
 				flex-direction: column;
 				.teams-chips {
 					margin-top: 0.25em;
@@ -1725,7 +1692,7 @@ body {
 	}
 	.show-target {
 		li {
-			align-items: flex-start;
+			@include align-items(flex-start);
 		}
 		.contributordetails-left {
 			width: 56%;
@@ -1741,7 +1708,7 @@ body {
 			width: 20%;
 			.MuiTypography-body2 {
 				@include flex;
-				align-items: flex-start;
+				@include align-items(flex-start);
 			}
 			svg {
 				max-width: 10px;
@@ -1817,7 +1784,7 @@ body {
 					height: 30px;
 					border-radius: 100%;
 					text-align: center;
-					justify-content: center;
+					@include justify-content(center);
 					background: $color-white;
 					border: 1px solid $color-input-field;
 					font-size: 12px;
@@ -1851,11 +1818,11 @@ body {
 
 		li {
 			@include flex;
-			justify-content: space-between;
+			@include justify-content(space-between);
 			padding: 0.7em 1em !important;
 			cursor: initial;
 			border-bottom: 1px solid $color-input-fieldLight4;
-			align-items: flex-start;
+			@include align-items(flex-start);
 			font-size: 14px;
 			.MuiListItemText-root {
 				max-width: 90%;
@@ -1909,7 +1876,7 @@ body {
 		margin-left: 0.625em;
 		letter-spacing: 0.1px;
 		@include flex;
-		align-items: center;
+		@include align-items(center);
 	}
 }
 

@@ -61,7 +61,7 @@
 }
 .add-cfr-text {
 	@include flex;
-	align-items: flex-start;
+	@include align-items(flex-start);
 	margin-bottom: 1.25em;
 	position: relative;
 	width: 100%;
@@ -123,8 +123,8 @@
 		z-index: 1;
 		width: 100%;
 		@include flex;
-		align-items: flex-start;
-		justify-content: flex-end;
+		@include align-items(flex-start);
+		@include justify-content(flex-end);
 		button {
 			padding: 0.2em;
 			min-width: auto;
@@ -315,7 +315,7 @@
 			position: relative;
 			width: calc(100% - 30px);
 			@include flex;
-			align-items: flex-start;
+			@include align-items(flex-start);
 			@include transition-default;
 			margin-bottom: 0.125em;
 			flex-direction: column;
@@ -524,7 +524,7 @@
 		}
 		.cfr-list-inner {
 			@include flex;
-			align-items: flex-start;
+			@include align-items(flex-start);
 			padding: 0.75em 0.625em 0.875em;
 			.cfr-list-content {
 				width: calc(100% - 25px);
@@ -588,7 +588,7 @@
 		}
 		.timestamp {
 			@include flex;
-			align-items: center;
+			@include align-items(center);
 			p {
 				color: $color-primary2-light5;
 				span {
@@ -657,7 +657,7 @@
 	&.comment-list {
 		> li {
 			@include flex;
-			align-items: flex-start;
+			@include align-items(flex-start);
 			border-bottom: 0;
 			margin-bottom: 1.5625em;
 			.comment-section {
@@ -757,11 +757,11 @@
 .load-more-ul {
 	.load-more {
 		@include flex;
-		align-items: flex-start;
+		@include align-items(flex-start);
 		border-bottom: 0;
 		margin-top: 0.9375em;
 		margin-bottom: 1.5625em;
-		justify-content: center;
+		@include justify-content(center);
 		padding: 0;
 		.load-more-btn {
 			color: $color-primary1;

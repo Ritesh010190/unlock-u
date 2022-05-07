@@ -6,7 +6,7 @@
 	@include border-radius(6px);
 	padding: 1.0625em 0.625em;
 	@include flex;
-	justify-content: space-between;
+	@include justify-content(space-between);
 	position: fixed;
 	left: 50%;
 	margin-left: -237px;

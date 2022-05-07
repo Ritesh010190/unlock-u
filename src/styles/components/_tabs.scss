@@ -29,40 +29,16 @@
 				}
 			}
 		}
-		&.org-chart-tab {
-			@include flex;
-			align-items: center;
+		&.my-okr-tab{
+			margin-left: 0;
+		}
+		&.btn-circle-white {
 			margin-top: 1em;
 			min-width: auto;
-			max-width: 32px;
-			width: 32px;
-			height: 32px;
+			max-width: 40px;
 			min-height: auto !important;
-			padding: 0;
-			border: 1.4px solid $color-input-fieldLight1;
-			background-color: $color-white;
-			@include border-radius(100%);
-			.MuiTab-wrapper {
-				svg {
-					width: 16px;
-					height: 16px;
-					margin: 0.325em 0 0;
-				}
-			}
-			&:hover,
-			&.Mui-selected {
-				background-color: #d5e7fd;
-				border-color: $color-primary1;
-				.MuiTab-wrapper {
-					svg {
-						path {
-							fill: $color-primary1;
-						}
-						circle {
-							stroke: $color-primary1;
-						}
-					}
-				}
+			svg{
+				margin: 0;
 			}
 		}
 		&.check-ins-tab {

@@ -43,6 +43,6 @@
 	.close-icon-right {
 		padding: 0.6em 0.6em 0;
 		display: flex;
-		justify-content: flex-end;
+		@include justify-content(flex-end);
 	}
 }
