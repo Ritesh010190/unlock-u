@@ -78,7 +78,7 @@ body {
 	}
 	.MuiTypography-subtitle1 {
 		color: $color-secondary1;
-		@extend .MuiTypography-h4;
+		@extend .MuiTypography-h5;
 		font-family: $FontFamilyLatoBold;
 		padding: 0;
 		text-transform: unset;

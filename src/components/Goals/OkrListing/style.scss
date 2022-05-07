@@ -2568,10 +2568,10 @@ span.text-name {
 	}
 	.assign-contributor-message {
 		margin-top: 1.5em;
-		border-bottom: 1.4px solid $color-input-fieldLight1;
+		//border-bottom: 1.4px solid $color-input-fieldLight1;
 		padding: 0 0 0.75em;
 		&:hover {
-			border-bottom: 1.4px solid $color-primary1;
+			//border-bottom: 1.4px solid $color-primary1;
 			.MuiFormLabel-root {
 				color: $color-primary1 !important;
 			}

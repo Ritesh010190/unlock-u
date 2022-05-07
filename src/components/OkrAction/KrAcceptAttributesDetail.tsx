@@ -177,14 +177,16 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 	};
 
 	return (
-		<Box className='okr-drawer-content'>
-			<Box className='okr-drawer-content-inner'>
-				{okr.goalTypeId === Enums.ONE && <UserAvatar userDetails={parentData} t={t} showParentTag={true} />}
-				<form className='okr-attributes-form kr-accept-attributes-form' noValidate autoComplete='off'>
+		<Box className='drawer-inner-content'>
+			<Box className='drawer-title-panel'>
+				<Box className='drawer-content-head'>
+					{okr.goalTypeId === Enums.ONE && <UserAvatar userDetails={parentData} t={t} showParentTag={true} />}
+				</Box>
+				<form className='drawer-form-fields' noValidate autoComplete='off'>
 					{orphanKRData?.assignmentTypeId === Enums.TWO ? (
-						<Box className='kr-field-row'>
+						<Box className='drawer-input-field'>
 							<TextField
-								className='kr-text-field'
+								className=''
 								value={orphanKRData?.objectiveName}
 								onChange={(event: any) => {
 									const { value } = event.target;
@@ -203,9 +205,9 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 					) : (
 						<></>
 					)}
-					<Box className='kr-field-row'>
+					<Box className='drawer-input-field'>
 						<TextField
-							className='kr-text-field'
+							className=''
 							value={orphanKRData?.keyDescription}
 							onChange={(event: any) => {
 								const { value } = event.target;
@@ -221,7 +223,7 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 							fullWidth
 						/>
 					</Box>
-					<Box className='kr-field-row date-settings'>
+					<Box className='drawer-input-field '>
 						<DatePicker
 							id={'kr-contributor-start-date'}
 							value={orphanKRData?.startDate}
@@ -285,7 +287,7 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 							module='key-attribute'
 						/>
 					</Box>
-					<Box className='kr-field-row kr-measure-unit'>
+					<Box className='drawer-input-field kr-measure-unit'>
 						<FormLabel component='legend'>How will you measure progress?</FormLabel>
 						<Box display='flex'>
 							<OKRButton
@@ -553,16 +555,18 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 						<></>
 					)}
 					{okr.goalTypeId === Enums.ONE && (
-						<AssignmentSelection
-							{...props}
-							keyData={orphanKRData}
-							kr={kr}
-							okr={okr}
-							okrMasterData={okrMasterData}
-							durationCycleDetail={durationCycleDetail}
-							krAttrDateError={krAttrDateError}
-							updateData={updateData}
-						/>
+						<Box className='drawer-input-field'>
+							<AssignmentSelection
+								{...props}
+								keyData={orphanKRData}
+								kr={kr}
+								okr={okr}
+								okrMasterData={okrMasterData}
+								durationCycleDetail={durationCycleDetail}
+								krAttrDateError={krAttrDateError}
+								updateData={updateData}
+							/>
+						</Box>
 					)}
 				</form>
 			</Box>
