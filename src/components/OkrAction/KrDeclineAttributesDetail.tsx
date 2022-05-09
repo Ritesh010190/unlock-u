@@ -142,7 +142,7 @@ export const KrDeclineAttributesDetail: React.FC<any> = (props) => {
 								<></>
 							) : (
 								<Box className='kr-metrics-fileds'>
-									<Box className='kr-metrics-fileds-wrap'>
+									<Box className='kr-metrics-fileds-inner'>
 										<Box className='current-value'>
 											<FormLabel component='legend'>Current</FormLabel>
 											<Box className='currency-icon-wrap'>

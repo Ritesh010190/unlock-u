@@ -223,7 +223,7 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 							fullWidth
 						/>
 					</Box>
-					<Box className='drawer-input-field '>
+					<Box className='drawer-input-field drawer-date-field'>
 						<DatePicker
 							id={'kr-contributor-start-date'}
 							value={orphanKRData?.startDate}
@@ -255,6 +255,7 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 							}}
 							module='key-attribute'
 						/>
+
 						<DatePicker
 							id={'kr-contributor-due-date'}
 							value={orphanKRData?.dueDate}
@@ -314,7 +315,7 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 								<></>
 							) : (
 								<Box className='kr-metrics-fileds'>
-									<Box className='kr-metrics-fileds-wrap'>
+									<Box className='kr-metrics-fileds-inner'>
 										<TextField
 											value={orphanKRData.startValue || '0'}
 											onChange={(event: any) => {
@@ -555,7 +556,7 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 						<></>
 					)}
 					{okr.goalTypeId === Enums.ONE && (
-						<Box className='drawer-input-field'>
+						<Box className='drawer-field-row'>
 							<AssignmentSelection
 								{...props}
 								keyData={orphanKRData}

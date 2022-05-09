@@ -19,6 +19,7 @@ import { LinkDeleteIcon, ExternalContributorIcon } from '../../../config/svg/Com
 import { useSnackbar } from 'notistack';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../../services/StorageService';
 import AlertDialog from '../../Common/Dialog';
+import '../../../styles/pages/drawer/assignContributorPanel.scss';
 
 export const TeamMembersList: React.FC<any> = (props) => {
 	const {
@@ -316,125 +317,127 @@ export const TeamMembersList: React.FC<any> = (props) => {
 				transitionDuration={{ enter: 500, exit: 1000 }}
 				headerTitle={t('letsAssignContributor')}
 				children={
-					<Box className='okr-drawer-content'>
-						<Box className='assign-contributor-panel' {...({ ref: letsAssignContributorTitle } as any)}>
-							{treeNodesData !== null && treeNodesData.length > 0 ? (
-								<Fragment>
-									<Box className='contributor-search'>
-										<GlobalSearch
-											{...props}
-											module={'myGoal'}
-											onSelectedUser={userSelected}
-											fetchCycleUsers={true}
-											placeHolderText={t('SearchTeamMembers')}
-										/>
-									</Box>
-									<Box className='teams-nested-list'>
-										<List component='div' disablePadding className='assigned-team-list'>
-											{treeNodesData !== null && treeNodesData.length > 0 ? (
-												treeNodesData.map((item: any) =>
-													item.id !== 'external' || item.children.length > 0 ? (
-														<Fragment>
-															{item.id === 'external' ? (
-																<span className='external-user'>
-																	<ExternalContributorIcon /> {t('externalContributor')}
-																</span>
-															) : (
-																<ListItem
-																	button
-																	className={`${
-																		item.children.length === 0 ? 'teamCountZero assigned-team' : 'assigned-team'
-																	}`}
-																	id={`custom-scroll-id-${item.id}`}
-																>
-																	<ListItemIcon>
-																		<Checkbox
-																			inputProps={{ 'aria-label': 'uncontrolled-checkbox' }}
-																			onChange={(e) => {
-																				parentSelected(item, e);
-																			}}
-																			checked={selectedParents.indexOf(item.id) !== -1}
-																			disabled={item.children.length === 0}
-																			indeterminate={
-																				selectedTeamIds.length === 0
-																					? false
-																					: completeOrgData &&
-																					  completeOrgData.length > 0 &&
-																					  intermediateList.indexOf(item.id) !== -1 &&
-																					  selectedParents.indexOf(item.id) === -1
-																					? true
-																					: false
-																			}
-																		/>
-																	</ListItemIcon>
-																	<ListItemText className='teams-select-all'>
-																		<UserInfo {...props} userInfo={item} chartProps={props} />
-																	</ListItemText>
-																</ListItem>
-															)}
-															<Collapse in={open} timeout='auto' unmountOnExit className='assigned-team-members'>
-																<List component='div' disablePadding>
-																	{item.children.map((child: any) => (
-																		<ListItem
-																			id={`custom-scroll-id-${child.id}`}
-																			button
-																			className={`${child.isAlreadyAligned === true ? 'already-aligned-child' : ''}`}
-																		>
-																			<ListItemIcon>
-																				<Checkbox
-																					inputProps={{ 'aria-label': 'uncontrolled-checkbox' }}
-																					checked={selectedTeamIds.indexOf(child.id) !== -1}
-																					onChange={(e) => {
-																						childSelected(child, e);
-																					}}
-																					disabled={child.isAlreadyAligned === true ? true : false}
-																				/>
-																			</ListItemIcon>
-																			<ListItemText>
-																				<UserInfo {...props} userInfo={child} chartProps={props} />
-																				{child.isExternal === true && (
-																					<Box
-																						className='search-user-close-icon'
-																						onClick={(e) => {
-																							removeChild(child);
+					<Box className='drawer-inner-content'>
+						<Box className='drawer-tabs-panel'>
+							<Box className='assign-contributor-panel' {...({ ref: letsAssignContributorTitle } as any)}>
+								{treeNodesData !== null && treeNodesData.length > 0 ? (
+									<Fragment>
+										<Box className='user-quick-search-type2'>
+											<GlobalSearch
+												{...props}
+												module={'myGoal'}
+												onSelectedUser={userSelected}
+												fetchCycleUsers={true}
+												placeHolderText={t('SearchTeamMembers')}
+											/>
+										</Box>
+										<Box className='teams-nested-list'>
+											<List component='div' disablePadding className='assigned-team-list'>
+												{treeNodesData !== null && treeNodesData.length > 0 ? (
+													treeNodesData.map((item: any) =>
+														item.id !== 'external' || item.children.length > 0 ? (
+															<Fragment>
+																{item.id === 'external' ? (
+																	<span className='external-user'>
+																		<ExternalContributorIcon /> {t('externalContributor')}
+																	</span>
+																) : (
+																	<ListItem
+																		button
+																		className={`${
+																			item.children.length === 0 ? 'teamCountZero assigned-team' : 'assigned-team'
+																		}`}
+																		id={`custom-scroll-id-${item.id}`}
+																	>
+																		<ListItemIcon>
+																			<Checkbox
+																				inputProps={{ 'aria-label': 'uncontrolled-checkbox' }}
+																				onChange={(e) => {
+																					parentSelected(item, e);
+																				}}
+																				checked={selectedParents.indexOf(item.id) !== -1}
+																				disabled={item.children.length === 0}
+																				indeterminate={
+																					selectedTeamIds.length === 0
+																						? false
+																						: completeOrgData &&
+																						  completeOrgData.length > 0 &&
+																						  intermediateList.indexOf(item.id) !== -1 &&
+																						  selectedParents.indexOf(item.id) === -1
+																						? true
+																						: false
+																				}
+																			/>
+																		</ListItemIcon>
+																		<ListItemText className='teams-select-all'>
+																			<UserInfo {...props} userInfo={item} chartProps={props} />
+																		</ListItemText>
+																	</ListItem>
+																)}
+																<Collapse in={open} timeout='auto' unmountOnExit className='assigned-team-members'>
+																	<List component='div' disablePadding>
+																		{item.children.map((child: any) => (
+																			<ListItem
+																				id={`custom-scroll-id-${child.id}`}
+																				button
+																				className={`${child.isAlreadyAligned === true ? 'already-aligned-child' : ''}`}
+																			>
+																				<ListItemIcon>
+																					<Checkbox
+																						inputProps={{ 'aria-label': 'uncontrolled-checkbox' }}
+																						checked={selectedTeamIds.indexOf(child.id) !== -1}
+																						onChange={(e) => {
+																							childSelected(child, e);
 																						}}
-																					>
-																						<LinkDeleteIcon />
-																					</Box>
-																				)}
-																			</ListItemText>
-																		</ListItem>
-																	))}
-																</List>
-															</Collapse>
-														</Fragment>
-													) : (
-														<></>
+																						disabled={child.isAlreadyAligned === true ? true : false}
+																					/>
+																				</ListItemIcon>
+																				<ListItemText>
+																					<UserInfo {...props} userInfo={child} chartProps={props} />
+																					{child.isExternal === true && (
+																						<Box
+																							className='search-user-close-icon'
+																							onClick={(e) => {
+																								removeChild(child);
+																							}}
+																						>
+																							<LinkDeleteIcon />
+																						</Box>
+																					)}
+																				</ListItemText>
+																			</ListItem>
+																		))}
+																	</List>
+																</Collapse>
+															</Fragment>
+														) : (
+															<></>
+														)
 													)
-												)
-											) : (
-												<></>
-											)}
-										</List>
+												) : (
+													<></>
+												)}
+											</List>
+										</Box>
+									</Fragment>
+								) : teamsLoading ? (
+									<Box className='teams-loader'>
+										<span>{t('loading')}</span>
 									</Box>
-								</Fragment>
-							) : teamsLoading ? (
-								<Box className='teams-loader'>
-									<span>{t('loading')}</span>
-								</Box>
-							) : (
-								<Box className='search-no-record ' display='flex' justifyContent='center'>
-									<Box className='no-record-message' textAlign='center'>
-										<Typography variant='h2' component='h2'>
-											{t('CommonOOPS')}
-										</Typography>
-										<Typography variant='h3' component='h3'>
-											{t('globalSearchNoRecord')}
-										</Typography>
-										<img alt={t('globalSearchNoRecord')} src={noRecordFound} />
+								) : (
+									<Box className='search-no-record ' display='flex' justifyContent='center'>
+										<Box className='no-record-message' textAlign='center'>
+											<Typography variant='h2' component='h2'>
+												{t('CommonOOPS')}
+											</Typography>
+											<Typography variant='h3' component='h3'>
+												{t('globalSearchNoRecord')}
+											</Typography>
+											<img alt={t('globalSearchNoRecord')} src={noRecordFound} />
+										</Box>
 									</Box>
-								</Box>
-							)}
+								)}
+							</Box>
 						</Box>
 					</Box>
 				}
@@ -492,7 +495,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 				}
 				saveButtonText={'Next'}
 				showBackButton={false}
-				drawerClassName={'okr-right-panel kr-sub-panel'}
+				drawerClassName={'main-drawer-panel main-drawer-subpanel'}
 				activeOnboardingPanel={props.activeOnboardingPanel}
 				// hideCloseIcon={true}
 			/>

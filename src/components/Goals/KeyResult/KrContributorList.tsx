@@ -30,6 +30,7 @@ import { NumbersIcon, PercentageIcon } from '../../../config/svg/MyGoalSvg';
 import { NumberFormatComponent } from '../../Common/NumberFormat';
 import { OKRPopper } from '../../Common/OKRPopper';
 import { getLocalStorageItem } from '../../../services/StorageService';
+import '../../../styles/pages/drawer/contributorsListPanel.scss';
 
 export const KrContributorList: React.FC<any> = (props) => {
 	const {
@@ -148,7 +149,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 					<></>
 				) : (
 					<Box className='kr-metrics-fileds'>
-						<Box display='flex'>
+						<Box className='kr-metrics-fileds-inner'>
 							<TextField
 								value={`${expandContributor.startValue || 0}`}
 								className='current-value'
@@ -312,57 +313,59 @@ export const KrContributorList: React.FC<any> = (props) => {
 		}
 	}, [props.activeOnboardingPanel]);
 	return (
-		<Box className='contributors-list-panel' {...({ ref: refcontributorList } as any)}>
-			{filteredConList && filteredConList.length ? (
-				<Box className='kr-contributor-listing' onClick={() => {}}>
-					<Box className='kr-contributor-list-head'>
-						<List component='ul' disablePadding>
-							<ListItem className='user-col1'>
-								<Typography
-									variant='body2'
-									className={sortingColumn === 'firstName' ? `sort-title ${sortOrder}` : 'sort-title asc'}
-									onClick={(e) => sortContributorsList(e, 'firstName')}
-								>
-									<span className='sortable-label'>
-										<span className='txt-wrap'>{t('nameLabel')}</span> <SortIcon />
-									</span>
-								</Typography>
-							</ListItem>
-							<ListItem className='user-col2'>
-								<Typography
-									variant='body2'
-									className={sortingColumn === 'targetValue' ? `sort-title ${sortOrder}` : 'sort-title asc'}
-									onClick={(e) => sortContributorsList(e, 'targetValue')}
-								>
-									<span className='sortable-label'>
-										<span className='txt-wrap'>{t('startTarget')}</span>
-										<SortIcon />
-									</span>
-								</Typography>
-							</ListItem>
-							<ListItem className='user-col3'>
-								<Typography
-									variant='body2'
-									className={sortingColumn === 'dueDate' ? `sort-title ${sortOrder}` : 'sort-title asc'}
-									onClick={(e) => sortContributorsList(e, 'dueDate')}
-								>
-									<span className='sortable-label'>
-										<span className='txt-wrap'>{t('commonDueDate')}</span>
-										<SortIcon />
-									</span>
-								</Typography>
-							</ListItem>
-							<ListItem className='user-col4'>
-								<Typography
-									variant='body2'
-									className={sortingColumn === 'krStatusName' ? `sort-title ${sortOrder}` : 'sort-title asc'}
-									onClick={(e) => sortContributorsList(e, 'krStatusName')}
-								>
-									<span className='sortable-label'>
-										<span className='txt-wrap'>{t('acceptance')}</span> <SortIcon />
-									</span>
-								</Typography>
-								{/* <OKRButton className='kebab-icon' icon={<KebabIcon />} handleClick={handleToggle} />
+		<Box className='drawer-inner-content'>
+			<Box className='drawer-tabs-panel'>
+				<Box className='contributors-list-panel' {...({ ref: refcontributorList } as any)}>
+					{filteredConList && filteredConList.length ? (
+						<Box className='kr-contributor-listing' onClick={() => {}}>
+							<Box className='kr-contributor-list-head'>
+								<List component='ul' disablePadding>
+									<ListItem className='user-col1'>
+										<Typography
+											variant='body2'
+											className={sortingColumn === 'firstName' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+											onClick={(e) => sortContributorsList(e, 'firstName')}
+										>
+											<span className='sortable-label'>
+												<span className='txt-wrap'>{t('nameLabel')}</span> <SortIcon />
+											</span>
+										</Typography>
+									</ListItem>
+									<ListItem className='user-col2'>
+										<Typography
+											variant='body2'
+											className={sortingColumn === 'targetValue' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+											onClick={(e) => sortContributorsList(e, 'targetValue')}
+										>
+											<span className='sortable-label'>
+												<span className='txt-wrap'>{t('startTarget')}</span>
+												<SortIcon />
+											</span>
+										</Typography>
+									</ListItem>
+									<ListItem className='user-col3'>
+										<Typography
+											variant='body2'
+											className={sortingColumn === 'dueDate' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+											onClick={(e) => sortContributorsList(e, 'dueDate')}
+										>
+											<span className='sortable-label'>
+												<span className='txt-wrap'>{t('commonDueDate')}</span>
+												<SortIcon />
+											</span>
+										</Typography>
+									</ListItem>
+									<ListItem className='user-col4'>
+										<Typography
+											variant='body2'
+											className={sortingColumn === 'krStatusName' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+											onClick={(e) => sortContributorsList(e, 'krStatusName')}
+										>
+											<span className='sortable-label'>
+												<span className='txt-wrap'>{t('acceptance')}</span> <SortIcon />
+											</span>
+										</Typography>
+										{/* <OKRButton className='kebab-icon' icon={<KebabIcon />} handleClick={handleToggle} />
 								<OKRPopper
 									{...props}
 									openPopper={openPopper}
@@ -372,202 +375,264 @@ export const KrContributorList: React.FC<any> = (props) => {
 									popperClassName='popper-menu-list acceptance-menu-list'
 									children={getStatusList()}
 								/> */}
-							</ListItem>
-						</List>
-					</Box>
-					<Box className='kr-contributor-list-content'>
-						{filteredConList.length ? (
-							filteredConList.map((item: any) => (
-								<Box
-									key={item.employeeId}
-									className={`kr-contributor-list-row ${
-										expandContributor && expandContributor.employeeId === item.employeeId ? 'expanded-contributor' : ''
-									}`}
-									onClick={(event: any) => expandCollapseHandleClick(event, item)}
-								>
-									<Box className='contributor-expand-collapse-view'>
-										<List component='ul'>
-											<ListItem className='user-col1'>
-												<Box className='contributor-user-details'>
-													<UserAvatarGroup
-														contributorDetails={[{ ...item }]}
-														avatarClassName=''
-														isButtonVisible={false}
-														isButtonDisable={true}
-														avatarGroupClassName='contributor-user-avatar'
-													/>
-													<Box className='contributor-user-info'>
-														<Typography variant='h4'>
-															{item.fullName ? item.fullName : `${item?.firstName} ${item?.lastName}`}
-														</Typography>
-														<Typography variant='subtitle2'>{item.designation}</Typography>
-														{item && item.teamName && (
-															<Box className='teams-chips'>
-																{item?.isExternal && (
-																	<Tooltip
-																		title={
-																			!getLocalStorageItem('showCallouts') || anchorElCallouts === null
-																				? t('externalContributorTooltip')
-																				: ''
-																		}
-																		arrow
-																	>
-																		<span className='external-link'>
-																			{' '}
-																			<ExternalContributorIcon />{' '}
-																		</span>
-																	</Tooltip>
-																)}
-																<Tooltip
-																	title={
-																		!getLocalStorageItem('showCallouts') || anchorElCallouts === null
-																			? item.teamName
-																			: ''
-																	}
-																	arrow
-																>
-																	<Chip
-																		className='chip'
-																		style={{
-																			backgroundColor: getRandomBackgroundColor(item?.backGroundColorCode),
-																			color: getRandomColor(item?.colorCode),
-																		}}
-																		label={item.teamName}
-																	/>
-																</Tooltip>
-															</Box>
-														)}
-													</Box>
-												</Box>
-											</ListItem>
-											<ListItem className='user-col2'>
-												<Tooltip
-													title={
-														!getLocalStorageItem('showCallouts') || anchorElCallouts === null
-															? t('metricNotChangeMessage')
-															: ''
-													}
-													arrow
-												>
-													<Typography variant='body1'>{getMetricCurrencyIcon(item)}</Typography>
-												</Tooltip>
-											</ListItem>
-											<ListItem className='user-col3'>
-												<Typography variant='body1'>{getMonthDate(item?.dueDate || objectiveEndDate)}</Typography>
-												<Typography variant='body2'>
-													{props.goalDetail && props.goalDetail?.okr?.goalTypeId
-														? props.goalDetail.okr.dueCycle
-														: quarterSymbol + ', ' + year}
-												</Typography>
-											</ListItem>
-
-											<ListItem className='user-col4'>
-												<Typography
-													variant='body2'
-													className={
-														getContributorStatus(item, 1) === t('selfAligned')
-															? 'self-text'
-															: `${getContributorStatus(item, 2)}-text`
-													}
-												>
-													{getContributorStatus(item, 1)}
-												</Typography>
-												<Box className='btn-wrap'>
-													<OKRButton
-														className='edit-btn'
-														disabled={false}
-														icon={<EditIcon />}
-														handleClick={(event: any) => onEditContributor(event, item, 'Edit')}
-														title={
-															!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? t('editLabel') : ''
-														}
-													/>
-													<OKRButton
-														className='delete-btn'
-														disabled={false}
-														icon={<DeleteIcon />}
-														handleClick={(event: any) => onDeleteContributor(event, item, 'Delete')}
-														title={!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? t('delete') : ''}
-													/>
-												</Box>
-											</ListItem>
-										</List>
-										{expandContributor && expandContributor.employeeId === item.employeeId && (
-											<Box className='kr-assign-contributor-attr'>
-												<form className='okr-attributes-form' noValidate autoComplete='off'>
-													{expandContributor?.assignmentTypeId && expandContributor.assignmentTypeId === 2 ? (
-														<Box className='kr-field-row'>
-															<FormLabel component='legend'>{t('objective')}</FormLabel>
-															<Typography>
-																{expandContributor?.objectiveName || objectiveDetail?.objectiveName || ''}
-															</Typography>
-														</Box>
-													) : goalTypeId !== 1 ? (
-														<></>
-													) : (
-														<Box className='kr-field-row'>
-															<FormLabel component='legend'>{t('objective')}</FormLabel>
-															<Typography>
-																{expandContributor?.objectiveName || objectiveDetail?.objectiveName || ''}
-															</Typography>
-														</Box>
-													)}
-													<Box className='kr-field-row'>
-														<FormLabel component='legend'>{t('keyResult')}</FormLabel>
-														<Typography>
-															{expandContributor?.keyResult ||
-																keyData?.keyDescription ||
-																keyAttribute?.keyDescription ||
-																''}
-														</Typography>
-													</Box>
-												</form>
-												{expandContributor.krAssignerMessage && (
-													<Box className='message-trail'>
-														<Typography className='message-trail-label'>{t('FeedbackMessageLabel')}</Typography>
-														{expandContributor.krAssignerMessage && (
-															<Box className='message-trail-first-label'>
-																<Box className='first-label-row'>
-																	<Box className='user-message-info'>
-																		{loggedInUserDetail && loggedInUserDetail.imagePath ? (
-																			<Avatar
-																				className='user-img'
-																				alt={`${loggedInUserDetail.fullname}`}
-																				src={loggedInUserDetail.imagePath}
-																			/>
-																		) : (
-																			<Avatar
-																				className='user-img'
-																				style={{
-																					backgroundColor: getRandomBackgroundColor(
-																						loggedInUserDetail.backGroundColorCode
-																					),
-																					color: getRandomColor(loggedInUserDetail.colorCode),
-																				}}
+									</ListItem>
+								</List>
+							</Box>
+							<Box className='kr-contributor-list-content'>
+								{filteredConList.length ? (
+									filteredConList.map((item: any) => (
+										<Box
+											key={item.employeeId}
+											className={`kr-contributor-list-row ${
+												expandContributor && expandContributor.employeeId === item.employeeId
+													? 'expanded-contributor'
+													: ''
+											}`}
+											onClick={(event: any) => expandCollapseHandleClick(event, item)}
+										>
+											<Box className='contributor-expand-collapse-view'>
+												<List component='ul'>
+													<ListItem className='user-col1'>
+														<Box className='user-info'>
+															<UserAvatarGroup
+																contributorDetails={[{ ...item }]}
+																avatarClassName=''
+																isButtonVisible={false}
+																isButtonDisable={true}
+																avatarGroupClassName='contributor-user-avatar'
+															/>
+															<Box className='user-info-details'>
+																<Typography variant='h4'>
+																	{item.fullName ? item.fullName : `${item?.firstName} ${item?.lastName}`}
+																</Typography>
+																<Typography variant='subtitle2'>{item.designation}</Typography>
+																{item && item.teamName && (
+																	<Box className='teams-chips'>
+																		{item?.isExternal && (
+																			<Tooltip
+																				title={
+																					!getLocalStorageItem('showCallouts') || anchorElCallouts === null
+																						? t('externalContributorTooltip')
+																						: ''
+																				}
+																				arrow
 																			>
-																				{getUserName({
-																					firstName: loggedInUserDetail.firstName,
-																					lastName: loggedInUserDetail.lastName,
-																					fullName: loggedInUserDetail.fullName,
-																				})}
-																			</Avatar>
+																				<span className='external-link'>
+																					{' '}
+																					<ExternalContributorIcon />{' '}
+																				</span>
+																			</Tooltip>
 																		)}
-																		<Box className='user-info'>
-																			<Typography variant='h4'>{`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}</Typography>
-																			<Typography variant='subtitle2'>{loggedInUserDetail.designation}</Typography>
-																			<Typography variant='body2'>
-																				{t('sentOn')}{' '}
-																				{expandContributor.createdOnAssigner &&
-																					getMonthDate(expandContributor.createdOnAssigner)}
-																			</Typography>
+																		<Tooltip
+																			title={
+																				!getLocalStorageItem('showCallouts') || anchorElCallouts === null
+																					? item.teamName
+																					: ''
+																			}
+																			arrow
+																		>
+																			<Chip
+																				className='chip'
+																				style={{
+																					backgroundColor: getRandomBackgroundColor(item?.backGroundColorCode),
+																					color: getRandomColor(item?.colorCode),
+																				}}
+																				label={item.teamName}
+																			/>
+																		</Tooltip>
+																	</Box>
+																)}
+															</Box>
+														</Box>
+													</ListItem>
+													<ListItem className='user-col2'>
+														<Tooltip
+															title={
+																!getLocalStorageItem('showCallouts') || anchorElCallouts === null
+																	? t('metricNotChangeMessage')
+																	: ''
+															}
+															arrow
+														>
+															<Typography variant='body1'>{getMetricCurrencyIcon(item)}</Typography>
+														</Tooltip>
+													</ListItem>
+													<ListItem className='user-col3'>
+														<Typography variant='body1'>{getMonthDate(item?.dueDate || objectiveEndDate)}</Typography>
+														<Typography variant='h6'>
+															{props.goalDetail && props.goalDetail?.okr?.goalTypeId
+																? props.goalDetail.okr.dueCycle
+																: quarterSymbol + ', ' + year}
+														</Typography>
+													</ListItem>
+
+													<ListItem className='user-col4'>
+														<Typography
+															variant='body2'
+															className={
+																getContributorStatus(item, 1) === t('selfAligned')
+																	? 'self-text'
+																	: `${getContributorStatus(item, 2)}-text`
+															}
+														>
+															{getContributorStatus(item, 1)}
+														</Typography>
+														<Box className='btn-wrap'>
+															<OKRButton
+																className='edit-btn'
+																disabled={false}
+																icon={<EditIcon />}
+																handleClick={(event: any) => onEditContributor(event, item, 'Edit')}
+																title={
+																	!getLocalStorageItem('showCallouts') || anchorElCallouts === null
+																		? t('editLabel')
+																		: ''
+																}
+															/>
+															<OKRButton
+																className='delete-btn'
+																disabled={false}
+																icon={<DeleteIcon />}
+																handleClick={(event: any) => onDeleteContributor(event, item, 'Delete')}
+																title={
+																	!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? t('delete') : ''
+																}
+															/>
+														</Box>
+													</ListItem>
+												</List>
+												{expandContributor && expandContributor.employeeId === item.employeeId && (
+													<Box className='okr-info-list'>
+														<form className='okr-attributes-form' noValidate autoComplete='off'>
+															{expandContributor?.assignmentTypeId && expandContributor.assignmentTypeId === 2 ? (
+																<Box className='field-row'>
+																	<FormLabel component='legend'>{t('objective')}</FormLabel>
+																	<Typography>
+																		{expandContributor?.objectiveName || objectiveDetail?.objectiveName || ''}
+																	</Typography>
+																</Box>
+															) : goalTypeId !== 1 ? (
+																<></>
+															) : (
+																<Box className='field-row'>
+																	<FormLabel component='legend'>{t('objective')}</FormLabel>
+																	<Typography>
+																		{expandContributor?.objectiveName || objectiveDetail?.objectiveName || ''}
+																	</Typography>
+																</Box>
+															)}
+															<Box className='field-row'>
+																<FormLabel component='legend'>{t('keyResult')}</FormLabel>
+																<Typography>
+																	{expandContributor?.keyResult ||
+																		keyData?.keyDescription ||
+																		keyAttribute?.keyDescription ||
+																		''}
+																</Typography>
+															</Box>
+														</form>
+														{expandContributor.krAssignerMessage && (
+															<Box className='message-trail'>
+																<Typography className='message-trail-label'>{t('FeedbackMessageLabel')}</Typography>
+																{expandContributor.krAssignerMessage && (
+																	<Box className='message-trail-first-label'>
+																		<Box className='first-label-row'>
+																			<Box className='user-info'>
+																				{loggedInUserDetail && loggedInUserDetail.imagePath ? (
+																					<Avatar
+																						className='user-img'
+																						alt={`${loggedInUserDetail.fullname}`}
+																						src={loggedInUserDetail.imagePath}
+																					/>
+																				) : (
+																					<Avatar
+																						className='user-img'
+																						style={{
+																							backgroundColor: getRandomBackgroundColor(
+																								loggedInUserDetail.backGroundColorCode
+																							),
+																							color: getRandomColor(loggedInUserDetail.colorCode),
+																						}}
+																					>
+																						{getUserName({
+																							firstName: loggedInUserDetail.firstName,
+																							lastName: loggedInUserDetail.lastName,
+																							fullName: loggedInUserDetail.fullName,
+																						})}
+																					</Avatar>
+																				)}
+																				<Box className='user-info-details'>
+																					<Typography variant='h4'>{`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}</Typography>
+																					<Box className='user-info-list'>
+																						<Typography variant='subtitle2'>
+																							{loggedInUserDetail.designation}
+																						</Typography>
+																						<Typography variant='subtitle2'>
+																							{t('sentOn')}{' '}
+																							{expandContributor.createdOnAssigner &&
+																								getMonthDate(expandContributor.createdOnAssigner)}
+																						</Typography>
+																					</Box>
+																				</Box>
+																			</Box>
+																			<Box className='user-message-description'>
+																				<Typography>{expandContributor.krAssignerMessage}</Typography>
+																			</Box>
+																			{expandContributor.krAssigneeMessage && (
+																				<Box className='message-trail-second-label'>
+																					<Box className='user-info'>
+																						{expandContributor && expandContributor.imagePath ? (
+																							<Avatar
+																								className='user-img'
+																								alt={`${expandContributor.fullname}`}
+																								src={expandContributor.imagePath}
+																							/>
+																						) : (
+																							<Avatar
+																								className='user-img'
+																								style={{
+																									backgroundColor: getRandomBackgroundColor(
+																										expandContributor.backGroundColorCode
+																									),
+																									color: getRandomColor(expandContributor.colorCode),
+																								}}
+																							>
+																								{getUserName({
+																									firstName: expandContributor.firstName,
+																									lastName: expandContributor.lastName,
+																									fullName: expandContributor.fullName,
+																								})}
+																							</Avatar>
+																						)}
+																						<Box className='user-info-details'>
+																							<Typography variant='h4'>{`${expandContributor.firstName} ${expandContributor.lastName}`}</Typography>
+																							<Typography variant='subtitle2'>
+																								{expandContributor.designation}
+																							</Typography>
+																							<Typography variant='body2'>
+																								{t('receivedOn')}{' '}
+																								{expandContributor.createdOnAssigner &&
+																									getMonthDate(expandContributor.createdOnAssignee)}
+																							</Typography>
+																						</Box>
+																					</Box>
+																					<Box className='user-message-description'>
+																						<Typography>{expandContributor.krAssigneeMessage}</Typography>
+																					</Box>
+																				</Box>
+																			)}
 																		</Box>
 																	</Box>
-																	<Box className='user-message-description'>
-																		<Typography>{expandContributor.krAssignerMessage}</Typography>
-																	</Box>
-																	{expandContributor.krAssigneeMessage && (
-																		<Box className='message-trail-second-label'>
-																			<Box className='user-message-info'>
+																)}
+															</Box>
+														)}
+														{!expandContributor.krAssignerMessage && expandContributor.krAssigneeMessage && (
+															<Box className='message-trail'>
+																<Typography className='message-trail-label'>{t('FeedbackMessageLabel')}</Typography>
+																{expandContributor.krAssigneeMessage && (
+																	<Box className='message-trail-first-label'>
+																		<Box className='first-label-row'>
+																			<Box className='user-info'>
 																				{expandContributor && expandContributor.imagePath ? (
 																					<Avatar
 																						className='user-img'
@@ -591,7 +656,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 																						})}
 																					</Avatar>
 																				)}
-																				<Box className='user-info'>
+																				<Box className='user-info-details'>
 																					<Typography variant='h4'>{`${expandContributor.firstName} ${expandContributor.lastName}`}</Typography>
 																					<Typography variant='subtitle2'>{expandContributor.designation}</Typography>
 																					<Typography variant='body2'>
@@ -605,73 +670,25 @@ export const KrContributorList: React.FC<any> = (props) => {
 																				<Typography>{expandContributor.krAssigneeMessage}</Typography>
 																			</Box>
 																		</Box>
-																	)}
-																</Box>
-															</Box>
-														)}
-													</Box>
-												)}
-												{!expandContributor.krAssignerMessage && expandContributor.krAssigneeMessage && (
-													<Box className='message-trail'>
-														<Typography className='message-trail-label'>{t('FeedbackMessageLabel')}</Typography>
-														{expandContributor.krAssigneeMessage && (
-															<Box className='message-trail-first-label'>
-																<Box className='first-label-row'>
-																	<Box className='user-message-info'>
-																		{expandContributor && expandContributor.imagePath ? (
-																			<Avatar
-																				className='user-img'
-																				alt={`${expandContributor.fullname}`}
-																				src={expandContributor.imagePath}
-																			/>
-																		) : (
-																			<Avatar
-																				className='user-img'
-																				style={{
-																					backgroundColor: getRandomBackgroundColor(
-																						expandContributor.backGroundColorCode
-																					),
-																					color: getRandomColor(expandContributor.colorCode),
-																				}}
-																			>
-																				{getUserName({
-																					firstName: expandContributor.firstName,
-																					lastName: expandContributor.lastName,
-																					fullName: expandContributor.fullName,
-																				})}
-																			</Avatar>
-																		)}
-																		<Box className='user-info'>
-																			<Typography variant='h4'>{`${expandContributor.firstName} ${expandContributor.lastName}`}</Typography>
-																			<Typography variant='subtitle2'>{expandContributor.designation}</Typography>
-																			<Typography variant='body2'>
-																				{t('receivedOn')}{' '}
-																				{expandContributor.createdOnAssigner &&
-																					getMonthDate(expandContributor.createdOnAssignee)}
-																			</Typography>
-																		</Box>
 																	</Box>
-																	<Box className='user-message-description'>
-																		<Typography>{expandContributor.krAssigneeMessage}</Typography>
-																	</Box>
-																</Box>
+																)}
 															</Box>
 														)}
 													</Box>
 												)}
 											</Box>
-										)}
-									</Box>
-								</Box>
-							))
-						) : (
-							<></>
-						)}
-					</Box>
+										</Box>
+									))
+								) : (
+									<></>
+								)}
+							</Box>
+						</Box>
+					) : (
+						<></>
+					)}
 				</Box>
-			) : (
-				<></>
-			)}
+			</Box>
 		</Box>
 	);
 };

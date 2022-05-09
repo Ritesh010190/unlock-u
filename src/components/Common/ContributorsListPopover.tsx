@@ -134,7 +134,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 							</Fragment>
 						) : kr.contributorsContribution === 0 ? (
 							<Fragment>
-								<Typography variant='body2' style={{ color }} className={props.showTarget ? 'notstarted-color' : ''}>
+								<Typography variant='body2' style={{ color }} className={props.showTarget ? 'not-achieved' : ''}>
 									{`${
 										props.showTarget && kr.metricId === Enums.FOUR
 											? t('notAchieved')

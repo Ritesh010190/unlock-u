@@ -68,6 +68,16 @@ body {
 		&:after {
 			display: none;
 		}
+		&.MuiInputBase-adornedStart {
+			padding-left: 10px;
+			.MuiInputAdornment-positionStart {
+				margin-right: 5px;
+				svg {
+					width: 14px;
+					height: 14px;
+				}
+			}
+		}
 		&.MuiInputBase-adornedEnd {
 			padding-right: 12px;
 			.MuiInputAdornment-positionEnd {

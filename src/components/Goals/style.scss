@@ -117,58 +117,6 @@
 		}
 	}
 }
-.kr-metrics-fileds {
-	padding-bottom: 1.875em;
-	max-width: 72%;
-	svg {
-		width: 1.25em;
-		height: 1.25em;
-	}
-	.MuiInputAdornment-positionStart {
-		position: absolute;
-		left: 0;
-		top: 0.75em;
-	}
-	.MuiInput-root {
-		input {
-			padding-left: 1.5em !important;
-		}
-	}
-	.matrics-field-seprator {
-		@include flex;
-		margin: 0 2em;
-		@include align-items(flex-end);
-		padding-bottom: 0px !important;
-		color: $color-primary2;
-	}
-	.MuiTextField-root {
-		@include transition-default;
-		&:hover {
-			label {
-				color: $color-primary1 !important;
-			}
-			svg {
-				path {
-					fill: $color-primary1;
-				}
-			}
-			input {
-				border-color: $color-primary1 !important ;
-			}
-		}
-		&.current-value,
-		&.target-value {
-			.MuiFormHelperText-root {
-				position: absolute;
-				top: 100%;
-				line-height: 1.1;
-			}
-		}
-	}
-	.MuiFormControlLabel-root {
-		margin-left: 0px !important;
-	}
-}
 
 .kr-assign-contributor {
 	.assign-contributor-label {
@@ -247,115 +195,6 @@
 			font-style: italic;
 			font-family: $FontFamilyLatoMedium;
 		}
-	}
-}
-.kr-assign-contributor-attr {
-	background: $color-hover;
-	// box-shadow: 0px 10px 30px $color-primary2-light3;
-	// margin-top: 1.25em;
-	@include border-radius(0.5em);
-	@include animation(fade-in 1.1s);
-
-	form {
-		padding: 1.25em;
-		background: $color-white;
-		@include border-radius(0.375em 0.375em 0 0);
-	}
-	.kr-field-row {
-		padding-bottom: 1.875em;
-		&.kr-no-edit-field {
-			.MuiTypography-body1 {
-				border-bottom: 1.4px solid $color-input-fieldLight1;
-				padding: 0 0 0.75em;
-				font-family: $FontFamilyLatoMedium;
-				color: $color-primary2;
-				font-size: 16px;
-			}
-		}
-		.kr-text-field {
-			width: 100%;
-		}
-		.MuiInput-root {
-			width: 100%;
-			.MuiInput-input {
-				border-bottom: 1.4px solid $color-input-fieldLight1;
-				padding: 0 0 0.75em;
-				color: $color-primary2;
-			}
-		}
-		&.date-settings {
-			max-width: 75%;
-			.MuiFormLabel-root {
-				padding-bottom: 1em !important;
-			}
-			.MuiTextField-root {
-				width: 45%;
-				padding: 0px !important;
-				&:last-child {
-					margin-left: 1.875em;
-				}
-			}
-		}
-	}
-	.kr-btn-group {
-		.MuiButton-root {
-			@include btn;
-			background-color: transparent;
-			border: 1px solid $color-input-fieldLight1;
-			color: $color-primary2;
-			border-radius: 3em;
-			font-family: $FontFamilyLatoRegular;
-			@include transition-default;
-			min-width: 11.4375em;
-			&:hover {
-				box-shadow: 6px 9px 26px rgba(57, 163, 250, 0.3);
-			}
-			&.active {
-				background-color: $color-secondary2;
-				border-color: $color-primary1;
-			}
-			&:not(:last-child) {
-				border-top-right-radius: 0;
-				border-bottom-right-radius: 0;
-			}
-			&:not(:first-child) {
-				border-top-left-radius: 0;
-				border-bottom-left-radius: 0;
-			}
-			svg {
-				width: 16px;
-				height: 16px;
-				margin-right: 0.5em;
-			}
-		}
-	}
-	.kr-measure-unit {
-		padding-bottom: 2.1875em !important;
-		.MuiBox-root {
-			.measure-btn {
-				margin-right: 1.625em !important;
-				color: $color-primary2 !important;
-			}
-		}
-		.kr-metrics-fileds {
-			max-width: 75%;
-			padding-bottom: 0;
-			padding-top: 1em;
-			.MuiFormLabel-root {
-				padding-bottom: 1em !important;
-			}
-		}
-	}
-	.kr-contributor-people {
-		@include flex;
-		@include align-items(center);
-		padding-bottom: 1.875em;
-		.contributor-people-img {
-			margin-right: 0;
-		}
-	}
-	.drawer-footer-actions {
-		background: $color-hover;
 	}
 }
 
@@ -487,28 +326,7 @@
 		}
 	}
 }
-.accepted-text {
-	background: rgba(3, 167, 59, 0.2);
-	padding: 0.125em 0.625em;
-	color: $color-completed !important;
-	@include border-radius(3px);
-	font-family: $FontFamilyLatoBold !important;
-	opacity: 0.7;
-}
-.declined-text {
-	background: rgba(255, 0, 0, 0.2);
-	padding: 0.125em 0.625em;
-	color: $color-text-info !important;
-	@include border-radius(3px);
-	font-family: $FontFamilyLatoBold !important;
-}
-.pending-text {
-	background: $color-primary2-light2;
-	padding: 0.125em 0.625em;
-	@include border-radius(3px);
-	color: $color-primary2 !important;
-	font-family: $FontFamilyLatoBold !important;
-}
+
 .self-text {
 	background: $color-primary2-light2;
 	padding: 0.125em 0.625em;
@@ -607,34 +425,6 @@
 		}
 		.MuiInput-input {
 			color: $color-primary2;
-		}
-		.kr-metrics-fileds {
-			padding-bottom: 0px;
-			.MuiInputAdornment-positionStart {
-				top: 0.6875em;
-			}
-			svg {
-				max-width: 0.9em;
-				path {
-					fill: $color-primary2;
-					stroke: $color-white;
-				}
-			}
-			.MuiTextField-root {
-				pointer-events: none;
-			}
-			.MuiInput-root {
-				input {
-					border-bottom: 0px;
-					padding: 0 0 0 1em !important;
-				}
-				&::after {
-					display: none;
-				}
-				&::before {
-					display: none;
-				}
-			}
 		}
 	}
 }
@@ -844,14 +634,6 @@
 	.view-profile-user {
 		.profile-user-text {
 			@include flex;
-			.personal-feedback-btn {
-				margin-left: 1em;
-				width: auto;
-				height: auto;
-				padding: 0;
-				border: none;
-				background: transparent;
-			}
 			.MuiTouchRipple-root {
 				display: none;
 			}
@@ -1279,12 +1061,7 @@
 			flex: 1;
 		}
 	}
-	.kr-metrics-fileds {
-		max-width: 80%;
-		.matrics-field-seprator {
-			margin: 0 1em;
-		}
-	}
+
 	&::after {
 		content: '';
 		position: absolute;
@@ -1297,28 +1074,12 @@
 	}
 }
 
-.current-value .kr-metrics-fileds svg,
-.target-value .kr-metrics-fileds svg {
-	width: 14px;
-	height: 14px;
-}
-
 .dispFlex {
 	display: flex;
 }
-.assign-target-panel {
-	.kr-contributor-listing {
-		.edit_icon-target {
-			float: left;
-		}
-		.dispFlex {
-			float: left;
-		}
-	}
-}
 
 .user-avatar-main {
-	margin: 1em 0;
+	margin: 1.5em 3.75em;
 	.user-avatar-inner {
 		//@include flex;
 		.user-info-label {

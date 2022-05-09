@@ -506,31 +506,34 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 	}, [contributorDetail && contributorDetail.length]);
 	const getBecomeAContributor = () => {
 		return (
-			<Box className='kr-assign-contributor-attr'>
-				<form className='okr-attributes-form' noValidate autoComplete='off'>
+			// <Box className='drawer-inner-content'>
+			// 	<Box className='drawer-tabs-panel'>
+			<Box>
+				<form className='drawer-form-fields' noValidate autoComplete='off'>
 					{type === 2 && contributorDetail && contributorDetail.length && contributorDetail[0]?.firstName && (
-						<Box className='kr-contributor-people'>
-							<UserAvatarGroup
-								contributorDetails={contributorDetail}
-								avatarClassName='contributor-people-img'
-								isButtonVisible={false}
-								isButtonDisable={true}
-								avatarGroupClassName='contributor-user-avatar'
-							/>
-							{contributorDetail && contributorDetail.length ? (
-								<Box className='contributor-people-info'>
-									<Typography variant='h4'>{`${contributorDetail[0]?.firstName} ${contributorDetail[0]?.lastName}`}</Typography>
-									<Typography variant='subtitle2'>{contributorDetail[0]?.designation}</Typography>
-								</Box>
-							) : (
-								<> </>
-							)}
+						<Box className='teams-details'>
+							<Box className='user-info'>
+								<UserAvatarGroup
+									contributorDetails={contributorDetail}
+									avatarClassName='contributor-people-img'
+									isButtonVisible={false}
+									isButtonDisable={true}
+									avatarGroupClassName='contributor-user-avatar'
+								/>
+								{contributorDetail && contributorDetail.length ? (
+									<Box className='user-info-details'>
+										<Typography variant='h4'>{`${contributorDetail[0]?.firstName} ${contributorDetail[0]?.lastName}`}</Typography>
+										<Typography variant='subtitle2'>{contributorDetail[0]?.designation}</Typography>
+									</Box>
+								) : (
+									<> </>
+								)}
+							</Box>
 						</Box>
 					)}
 					{1 && (
-						<Box className='kr-field-row kr-no-edit-field'>
+						<Box className='drawer-input-field'>
 							<TextField
-								className='kr-text-field'
 								value={krContributorDetail?.objectiveName || ''}
 								onChange={(event: any) => {
 									const { value } = event.target;
@@ -556,9 +559,8 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 							/>
 						</Box>
 					)}
-					<Box className='kr-field-row kr-no-edit-field'>
+					<Box className='drawer-input-field'>
 						<TextField
-							className='kr-text-field'
 							value={krContributorDetail.keyResult}
 							onChange={(event: any) => {
 								const { value } = event.target;
@@ -580,7 +582,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 							fullWidth
 						/>
 					</Box>
-					<Box className='kr-field-row date-settings'>
+					<Box className='drawer-input-field drawer-date-field'>
 						<DatePicker
 							id={'kr-contributor-start-date'}
 							value={krContributorDetail.startDate}
@@ -656,7 +658,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 							module='key-attribute'
 						/>
 					</Box>
-					<Box className='kr-field-row kr-measure-unit'>
+					<Box className='drawer-input-field kr-measure-unit'>
 						<FormLabel component='legend'>{t('manageProgress')}</FormLabel>
 						<Box display='flex'>
 							<OKRButton
@@ -683,7 +685,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 								<></>
 							) : (
 								<Box className='kr-metrics-fileds'>
-									<Box display='flex'>
+									<Box className='kr-metrics-fileds-inner'>
 										<TextField
 											disabled={krContributorDetail?.isAddedNew ? false : true}
 											value={krContributorDetail.startValue || ''}
@@ -786,7 +788,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 							)}
 						</Box>
 					</Box>
-					<Box className='kr-field-row' display='flex' alignItems='center' justifyContent='space-between'>
+					<Box className='drawer-input-field'>
 						<TextField
 							className='kr-text-field'
 							value={krContributorDetail?.krAssignerMessage}
@@ -802,19 +804,14 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 							rows={2}
 							label={t('addMessage')}
 							InputProps={{ 'aria-label': t('addMessage'), disableUnderline: true }}
+							fullWidth
 						/>
 					</Box>
 				</form>
 			</Box>
+			// 	</Box>
+			// </Box>
 		);
 	};
-	return (
-		<Fragment>
-			{type === 1 || type === 3 ? (
-				getBecomeAContributor()
-			) : (
-				<Box className='okr-drawer-content'>{getBecomeAContributor()}</Box>
-			)}
-		</Fragment>
-	);
+	return <Fragment>{type === 1 || type === 3 ? getBecomeAContributor() : <>{getBecomeAContributor()}</>}</Fragment>;
 };
