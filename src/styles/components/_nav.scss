@@ -2,17 +2,17 @@
 .main-nav {
 	@include flex;
 	flex: 1;
-	justify-content: center;
+	@include justify-content(center);
 	ul {
 		@include flex;
-		align-items: center;
-		justify-content: center;
+		@include align-items(center);
+		@include justify-content(center);
 		padding: 0;
 		li {
 			font-size: $font-size-base;
-			font-family: $FontFamilyLatoSemibold;
-			min-height: $headerHeight;
-			min-width: $headerHeight;
+			font-family: $font-family-lato-semibold;
+			min-height: $header-height;
+			min-width: $header-height;
 			position: relative;
 			a {
 				color: $color-primary2;
@@ -22,7 +22,7 @@
 			}
 			&.home {
 				@include flex;
-				justify-content: center;
+				@include justify-content(center);
 				a {
 					line-height: 1;
 					&:before {
@@ -64,7 +64,7 @@
 					height: 3px;
 					background-color: $color-primary1;
 					content: '';
-					width: $fullWidth;
+					width: $full-width;
 				}
 				svg {
 					path {

@@ -3,8 +3,8 @@
 	min-height: 100vh;
 	height: 100%;
 	display: flex;
-	align-items: center;
-	justify-content: center;
+	@include align-items(center);
+	@include justify-content(center);
 	flex-direction: column;
 	background-position: top 80px right, bottom right, bottom left;
 	background-repeat: no-repeat;
@@ -23,7 +23,7 @@
 				background: $color-white;
 				padding: 1.5em 7.5em;
 				@include flex;
-				align-items: center;
+				@include align-items(center);
 
 				.login-inner-wrapper {
 					max-width: 32em;
@@ -125,13 +125,13 @@
 					}
 					.forget-pass {
 						padding: 0.5em;
-						justify-content: flex-end;
+						@include justify-content(flex-end);
 						@include flex;
 						a {
 							font-size: $font-size-h6;
-							font-family: $FontFamilyLatoMedium;
+							font-family: $font-family-lato-medium;
 							color: $color-primary1;
-							line-height: $lineHeight5;
+							line-height: $line-height5;
 						}
 					}
 
@@ -208,8 +208,8 @@
 			.img-inner-wrapper {
 				@include flex;
 				height: 100vh;
-				justify-content: center;
-				align-items: center;
+				@include justify-content(center);
+				@include align-items(center);
 				flex-direction: column;
 
 				&.login-screen .inner .img-inner-wrapper .client-logo {
@@ -305,20 +305,20 @@
 	input:-webkit-autofill:focus,
 	input:-webkit-autofill:active {
 		-webkit-box-shadow: 0 0 0 30px white inset !important;
-		font-family: $FontFamilyLatoRegular;
+		font-family: $font-family-lato-regular;
 	}
 }
 
 // .login-inner-info {
 //     @include flex;
-//     justify-content: space-between;
+//     @include justify-content(space-between);
 // }
 
 @media screen and (min-width: 1600px) {
 	.login-screen {
 		.left-login-panel {
 			@include flex;
-			align-items: center;
+			@include align-items(center);
 		}
 
 		.img-inner-wrapper {
@@ -331,7 +331,7 @@
 
 .login-inner-info {
 	@include flex;
-	justify-content: space-between;
+	@include justify-content(space-between);
 }
 
 .remember-me {

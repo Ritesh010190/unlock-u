@@ -4,7 +4,7 @@
 	/**checkin head css start here**/
 	.check-ins-head {
 		@include flex;
-		align-items: flex-end;
+		@include align-items(flex-end);
 		padding: 0.8em 0.625em 1.25em;
 		h5 {
 			color: $color-primary2;
@@ -63,11 +63,14 @@
 			}
 			p {
 				font-size: $font-size-h6;
-				line-height: $lineHeight5;
+				line-height: $line-height5;
 				color: $color-primary2-light5;
 				font-style: italic;
-				font-family: $FontFamilyLatoMedium;
+				font-family: $font-family-lato-medium;
 			}
+		}
+		.user-quick-search-type2 {
+			margin-top: 1.25em;
 		}
 	}
 }
@@ -107,44 +110,44 @@
 	.rbt-aux {
 		display: none;
 	}
-	.rbt-input-main {
-		padding: 0 2em 0 2.6875em;
-		height: 50px;
-		font-family: $FontFamilyLatoRegular;
-		font-size: $font-size-h5;
-		line-height: $lineHeight4;
-		color: $color-primary2;
-		max-width: 390px;
-		width: 100%;
-		border: none;
-		border-bottom: 1.4px solid $color-input-fieldLight1;
-		background: url(../../../images/search-icon.svg) no-repeat 6px center;
-		background-size: 14px;
-		background-color: $color-white;
-		position: relative;
-		z-index: 2;
-		&:focus {
-			background: url(../../../images/search-icon-blue.svg) no-repeat 6px center;
-			background-size: 14px;
-		}
-	}
-	.rbt-menu {
-		width: 100% !important;
-		max-width: 390px !important;
-		border: 0px;
-		@include panel-shadow;
-		margin-top: -3.125em;
-		padding: 3.125em 0 0 0;
-		margin-left: -0.625em;
-		@include border-radius(6px);
-		z-index: 1;
-		max-height: 384px !important;
-		a {
-			&.disabled {
-				cursor: default;
-			}
-		}
-	}
+	// .rbt-input-main {
+	// 	padding: 0 2em 0 2.6875em;
+	// 	height: 50px;
+	// 	font-family: $font-family-lato-regular;
+	// 	font-size: $font-size-h5;
+	// 	line-height: $line-height4;
+	// 	color: $color-primary2;
+	// 	max-width: 390px;
+	// 	width: 100%;
+	// 	border: none;
+	// 	border-bottom: 1.4px solid $color-input-fieldLight1;
+	// 	background: url(../../../images/search-icon.svg) no-repeat 6px center;
+	// 	background-size: 14px;
+	// 	background-color: $color-white;
+	// 	position: relative;
+	// 	z-index: 2;
+	// 	&:focus {
+	// 		background: url(../../../images/search-icon-blue.svg) no-repeat 6px center;
+	// 		background-size: 14px;
+	// 	}
+	// }
+	// .rbt-menu {
+	// 	width: 100% !important;
+	// 	max-width: 390px !important;
+	// 	border: 0px;
+	// 	@include panel-shadow;
+	// 	margin-top: -3.125em;
+	// 	padding: 3.125em 0 0 0;
+	// 	margin-left: -0.625em;
+	// 	@include border-radius(6px);
+	// 	z-index: 1;
+	// 	max-height: 384px !important;
+	// 	a {
+	// 		&.disabled {
+	// 			cursor: default;
+	// 		}
+	// 	}
+	// }
 }
 
 /**member list css start here**/
@@ -158,7 +161,7 @@
 		margin-top: 0.625em;
 		li {
 			padding: 10px 0.625em;
-			align-items: flex-start;
+			@include align-items(flex-start);
 			margin-bottom: 8px;
 			@include border-radius(6px);
 			cursor: pointer;
@@ -193,7 +196,7 @@
 .ques-ans-area {
 	.ques-ans-head {
 		@include flex;
-		justify-content: space-between;
+		@include justify-content(space-between);
 		.btn-link {
 			height: auto;
 			svg {
@@ -233,8 +236,8 @@
 				border: 1.4px solid $color-primary1;
 				@include border-radius(100%);
 				@include flex;
-				align-items: center;
-				justify-content: center;
+				@include align-items(center);
+				@include justify-content(center);
 				color: $color-primary1;
 				font-size: $font-size-h5;
 			}
@@ -277,13 +280,13 @@
 					font-size: $font-size-h5;
 					line-height: 19px;
 					color: $color-primary2;
-					font-family: $FontFamilyLatoRegular;
+					font-family: $font-family-lato-regular;
 				}
 			}
 			.action-btn {
 				@include flex;
 				width: 100%;
-				justify-content: flex-end;
+				@include justify-content(flex-end);
 				margin-top: -2px;
 				padding-right: 5px;
 				.ans-edit-actions {
@@ -335,7 +338,7 @@
 					font-weight: 700;
 					color: $color-primary2-light5;
 					@include flex;
-					align-items: center;
+					@include align-items(center);
 					padding-top: 5px;
 					svg {
 						width: 14px;
@@ -371,19 +374,19 @@
 	}
 	.ques-ans-list-bottom {
 		@include flex;
-		justify-content: space-between;
-		align-items: center;
+		@include justify-content(space-between);
+		@include align-items(center);
 		padding-left: 2.625em;
 		.ques-ans-notes {
 			max-width: 460px;
 			// p {
 			// 	font-size: $font-size-h5;
 			// 	font-style: italic;
-			// 	font-family: $FontFamilyLatoMedium;
-			// 	line-height: $lineHeight4;
+			// 	font-family: $font-family-lato-medium;
+			// 	line-height: $line-height4;
 			// 	opacity: 0.7;
 			// 	strong {
-			// 		font-family: $FontFamilyLatoBold;
+			// 		font-family: $font-family-lato-bold;
 			// 	}
 			// }
 		}
@@ -392,8 +395,8 @@
 		width: 100%;
 		min-height: 400px;
 		@include flex;
-		align-items: center;
-		justify-content: center;
+		@include align-items(center);
+		@include justify-content(center);
 		.no-record {
 			text-align: center;
 			object {
@@ -417,8 +420,8 @@
 		padding: 10px 6px;
 		@include border-radius(100px);
 		font-size: $font-size-h6;
-		font-family: $FontFamilyLatoMedium;
-		line-height: $lineHeight5;
+		font-family: $font-family-lato-medium;
+		line-height: $line-height5;
 		text-transform: uppercase !important;
 		color: $color-primary2;
 		min-width: 130px;

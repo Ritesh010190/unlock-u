@@ -36,7 +36,7 @@ export const GoalOkrFilter: React.FC<any> = (props) => {
 
 	return (
 		<Fragment>
-			<Button onClick={handleToggleFilter} className='filter-btn' color='primary'>
+			<Button onClick={handleToggleFilter} className='btn-circle-white' color='primary'>
 				<FilterIcon />
 			</Button>
 			<div className='filter-chip'>

@@ -155,11 +155,6 @@ export const PageHeader: React.FC<any> = (props) => {
 						)}
 					</Box>
 					<Box className={`content-header-right ${props.showAddGoal ? 'create-form-display' : ''}`}>
-						{/* <Tooltip arrow title={t('orgChartLabel')}>
-							<Button className='org-chart-btn'>
-								<OrgChartIcon />
-							</Button>
-						</Tooltip> */}
 						{listOkrResult && listOkrResult.isLocked && !currentUser && (
 							<Button
 								disabled={currentUser ? true : false}

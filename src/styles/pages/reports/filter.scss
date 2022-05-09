@@ -66,7 +66,7 @@
 				}
 				&.btn-link {
 					height: auto;
-					line-height: $lineHeight2;
+					line-height: $line-height2;
 				}
 			}
 		}
@@ -77,9 +77,9 @@
 			animation: none;
 			.MuiTypography-h6 {
 				line-height: 15px;
-				justify-content: flex-start;
+				@include justify-content(flex-start);
 				text-align: left;
-				align-items: flex-start;
+				@include align-items(flex-start);
 				svg {
 					margin-right: 7px;
 					min-width: 16px;
@@ -97,7 +97,7 @@
 				margin-top: -5px;
 				.MuiTypography-body1 {
 					font-size: $font-size-h6 !important;
-					font-family: $FontFamilyLatoBold !important;
+					font-family: $font-family-lato-bold !important;
 					text-transform: uppercase;
 					color: $color-secondary1;
 					text-overflow: ellipsis;
@@ -105,7 +105,7 @@
 					overflow: hidden;
 					display: inline-block;
 					max-width: 74%;
-					line-height: $lineHeight5;
+					line-height: $line-height5;
 					vertical-align: middle;
 				}
 			}
@@ -190,7 +190,7 @@
 						height: 30px;
 						@include border-radius(168px);
 						font-size: $font-size-h5;
-						font-family: $FontFamilyLatoBold;
+						font-family: $font-family-lato-bold;
 						text-transform: uppercase;
 					}
 				}
@@ -209,7 +209,7 @@
 					.MuiTypography-subtitle2 {
 						margin-right: 0.5em;
 						@include flex;
-						align-items: center;
+						@include align-items(center);
 						position: relative;
 						padding-right: 0.625em;
 						&:after {

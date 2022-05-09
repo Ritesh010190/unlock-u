@@ -7,11 +7,11 @@ body {
 		}
 
 		.MuiDrawer-paper {
-			padding-top: $headerHeight;
+			padding-top: $header-height;
 			width: 280px;
 			box-shadow: 1px 4px 12px rgba(174, 174, 174, 0.2);
 			@include flex;
-			justify-content: space-between;
+			@include justify-content(space-between);
 			@include custom-scrollbar;
 			.drawer-link-list {
 				padding: 1.5em 0;
@@ -21,9 +21,9 @@ body {
 					a {
 						padding: 0.85em 1em 0.85em 2em;
 						color: $color-primary2;
-						width: $fullWidth;
+						width: $full-width;
 						@include flex;
-						align-items: center;
+						@include align-items(center);
 
 						svg {
 							margin-right: 1em;
@@ -47,7 +47,7 @@ body {
 						button {
 							background: transparent;
 							border: 0;
-							font-family: $FontFamilyLatoRegular;
+							font-family: $font-family-lato-regular;
 						}
 						svg {
 							width: 18px;
@@ -84,9 +84,9 @@ body {
 					a {
 						padding: 0.85em 1em 0.85em 2em;
 						color: $color-primary2;
-						width: $fullWidth;
+						width: $full-width;
 						@include flex;
-						align-items: center;
+						@include align-items(center);
 
 						svg {
 							margin-right: 1em;
@@ -129,11 +129,11 @@ body {
 	z-index: 9990 !important;
 	.MuiToolbar-root {
 		@include flex;
-		justify-content: space-between;
+		@include justify-content(space-between);
 	}
 	.header-left {
 		@include flex;
-		align-items: center;
+		@include align-items(center);
 		min-width: 30%;
 		.MuiIconButton-root {
 			padding: 0;
@@ -153,8 +153,8 @@ body {
 	}
 	.header-right {
 		@include flex;
-		align-items: center;
-		justify-content: flex-end;
+		@include align-items(center);
+		@include justify-content(flex-end);
 		min-width: 30%;
 		.notification-area {
 			margin: 0 1em;
@@ -192,7 +192,7 @@ body {
 		.user-tab {
 			position: relative;
 			@include flex;
-			align-items: center;
+			@include align-items(center);
 			.profile-btn {
 				padding: 0;
 				.MuiAvatar-colorDefault {
@@ -210,13 +210,13 @@ body {
 .tenure-stepper {
 	position: relative;
 	width: 125px;
-	min-height: $headerHeight;
+	min-height: $header-height;
 	@include flex;
-	align-items: center;
+	@include align-items(center);
 	.MuiMobileStepper-root {
 		padding: 0;
 		background: none;
-		width: $fullWidth;
+		width: $full-width;
 		button {
 			min-width: 30px;
 			height: 30px;
@@ -238,7 +238,7 @@ body {
 		top: 50%;
 		transform: translate(-50%, -50%);
 		font-size: $font-size-h5;
-		font-family: $FontFamilyLatoRegular;
+		font-family: $font-family-lato-regular;
 		&:hover {
 			background: none;
 			box-shadow: none;
@@ -293,7 +293,7 @@ body {
 					li {
 						padding: 1em 3.5em 0.875em 1.75em;
 						@include transition-default;
-						align-items: flex-start;
+						@include align-items(flex-start);
 						&:hover {
 							box-shadow: 5px 1px 26px rgba(107, 107, 107, 0.25);
 							@include border-radius(6px);
@@ -312,10 +312,10 @@ body {
 							right: -3.25em;
 							top: 0;
 							@include flex;
-							align-items: center;
+							@include align-items(center);
 							height: 100%;
 							width: 3.25em;
-							justify-content: center;
+							@include justify-content(center);
 							transition: all ease-in-out 0.5s;
 						}
 						&.unread-message {
@@ -329,7 +329,7 @@ body {
 							}
 							.MuiListItemText-root {
 								@include flex;
-								align-items: center;
+								@include align-items(center);
 								.MuiTypography-body1 {
 									cursor: pointer;
 									color: $color-primary1;
@@ -448,12 +448,12 @@ body {
 			padding: 0;
 			li {
 				padding: 0;
-				align-items: center;
+				@include align-items(center);
 				& > * {
 					@include transition-default;
 				}
 				a {
-					width: $fullWidth;
+					width: $full-width;
 					padding: 0.5em 0.75em;
 					@include flex;
 					color: $color-primary2;
@@ -470,7 +470,7 @@ body {
 				&.logout-btn {
 					padding: 0.5em 0.75em;
 					@include flex;
-					align-items: center;
+					@include align-items(center);
 				}
 				&.pfeedback-btn {
 					svg {
@@ -514,8 +514,8 @@ body {
 	padding: 1.5em 60px 1em;
 	.page-subheader-inner {
 		@include flex;
-		align-items: center;
-		justify-content: space-between;
+		@include align-items(center);
+		@include justify-content(space-between);
 		position: relative;
 		&::after {
 			content: '';

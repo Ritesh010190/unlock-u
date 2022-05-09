@@ -245,8 +245,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					</Collapse>
 					<Box className='assignment-type-div'>
 						{!objectiveDetail.isPrivate && (
-							<Box className='okr-assign-btn-grp kr-assign-contributor-attr'>
-								<Box className='kr-field-row assigned-btn'>
+							<Box className='okr-assign-btn-grp'>
+								<Box className='assigned-btn'>
 									<FormLabel component='legend'>{t('ObjectiveFor')}</FormLabel>
 									{goalTypes && goalTypes.length ? (
 										<ButtonGroup className='kr-btn-group' disableElevation variant='contained' color='primary'>
@@ -295,8 +295,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					</Box>
 
 					<Box>
-						<Box className='okr-assign-btn-grp kr-assign-contributor-attr owner-detail'>
-							<Box className='kr-field-row assigned-btn'>
+						<Box className='okr-assign-btn-grp '>
+							<Box className='assigned-btn'>
 								<FormLabel component='legend'>{t('OKROwnerDetails')}</FormLabel>
 								<Box className='teams-listing'>
 									<Box className='user-info'>
@@ -390,7 +390,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					</Box>
 
 					<Box hidden>
-						<Box className='okr-assign-btn-grp kr-assign-contributor-attr linking-objective'>
+						<Box className='okr-assign-btn-grp  linking-objective'>
 							<Box className='kr-field-row assigned-btn'>
 								<Box className='link-objective-label'>{t('linkObjeativeTitle')}</Box>
 								<FormLabel component='legend'>{t('linkObjeativeDescription')}</FormLabel>

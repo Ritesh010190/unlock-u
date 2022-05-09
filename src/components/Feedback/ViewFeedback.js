@@ -181,234 +181,239 @@ export default function ViewFeedback(props) {
 	};
 
 	return (
-		<div className='okr-drawer-area' onClick={handleEvent}>
+		<div className='drawer-area' onClick={handleEvent}>
 			<div className='drawer-head'>
 				<Typography variant='h3'>{t('receivedReadFeedback')}</Typography>
 			</div>
 
 			{loader && <LinearLoader data={props.commentFeedbackStatus === 'success'} />}
-			<div className='okr-drawer-content' id='custom-scroll'>
-				<div className='okr-drawer-content-inner'>
-					<div className='okr-objective'>
-						<Typography variant='h4' className={type === 'okr' ? 'active-obj' : ''}>
-							{/* This is for Dashboard Listing */}
-							{objective.assignmentTypeId && !objective.teamId && objective.assignmentTypeId !== 1
-								? objectiveName
-								: objective.keyDescription}
+			<div className='drawer-content' id='custom-scroll'>
+				<div className='drawer-inner-content'>
+					<div className='drawer-title-panel'>
+						<div className='okr-objective'>
+							<Typography variant='h4' className={type === 'okr' ? 'active-obj' : ''}>
+								{/* This is for Dashboard Listing */}
+								{objective.assignmentTypeId && !objective.teamId && objective.assignmentTypeId !== 1
+									? objectiveName
+									: objective.keyDescription}
 
-							{/* This is for teams okr card */}
-							{objective.teamId > 0 && objectiveName}
+								{/* This is for teams okr card */}
+								{objective.teamId > 0 && objectiveName}
 
-							{/* This is for Alignment map */}
-							{objective.objectiveType ? objective.name : ''}
-						</Typography>
-					</div>
-					{objective.teamId < 1 && (
-						<div className='okr-keys'>
-							{(type === 'okr' || feedbackOnTypeId === 1) && objective.assignmentTypeId !== 1 ? (
-								<Fragment>
-									<Button
-										variant='contained'
-										className={checked ? 'btn-blue-chip expand' : 'btn-blue-chip'}
-										onClick={handleChange}
-									>
-										{`${keysDetail.length} ${t('keyResults')}`} <RightArrowIcon />
-									</Button>
-									<Collapse in={checked}>
-										<List>
-											{keysDetail.map((item) => (
-												<ListItem key={`krDesc${item.goalKeyId || item.krId}`}>
-													<ListItemText primary={item.keyDescription || item.krName} />
-												</ListItem>
-											))}
-										</List>
-									</Collapse>
-								</Fragment>
-							) : (
-								<List>
-									<ListItem>
-										<ListItemText
-											className='active-key'
-											primary={
-												keysDetail.find((item) => item.goalKeyId === typeOnId)?.keyDescription ||
-												keysDetail.find((item) => item.krId === typeOnId)?.krName
-											}
-										/>
-									</ListItem>
-								</List>
-							)}
+								{/* This is for Alignment map */}
+								{objective.objectiveType ? objective.name : ''}
+							</Typography>
 						</div>
-					)}
-					<div className='feedback-comments-area view-feedback-area'>
-						{feedbackData.feedbackResponses && feedbackData.feedbackResponses.length > 0 ? (
-							feedbackData.feedbackResponses.map((feedback) => (
-								<div
-									className={
-										feedbackDetailId === feedback.feedbackDetailId ? 'feedback-comments active' : 'feedback-comments'
-									}
-									key={`feedback${feedback.feedbackDetailId}`}
-									onClick={(e) => handleAnimation(e, feedback.feedbackDetailId)}
-								>
+						{objective.teamId < 1 && (
+							<div className='feedback-keys okr-keys'>
+								{(type === 'okr' || feedbackOnTypeId === 1) && objective.assignmentTypeId !== 1 ? (
+									<Fragment>
+										<Button
+											variant='contained'
+											className={checked ? 'btn-blue-chip expand' : 'btn-blue-chip'}
+											onClick={handleChange}
+										>
+											{`${keysDetail.length} ${t('keyResults')}`} <RightArrowIcon />
+										</Button>
+										<Collapse in={checked}>
+											<List>
+												{keysDetail.map((item) => (
+													<ListItem key={`krDesc${item.goalKeyId || item.krId}`}>
+														<ListItemText primary={item.keyDescription || item.krName} />
+													</ListItem>
+												))}
+											</List>
+										</Collapse>
+									</Fragment>
+								) : (
+									<List>
+										<ListItem>
+											<ListItemText
+												className='active-key'
+												primary={
+													keysDetail.find((item) => item.goalKeyId === typeOnId)?.keyDescription ||
+													keysDetail.find((item) => item.krId === typeOnId)?.krName
+												}
+											/>
+										</ListItem>
+									</List>
+								)}
+							</div>
+						)}
+						<div className='feedback-comments-area view-feedback-area'>
+							{feedbackData.feedbackResponses && feedbackData.feedbackResponses.length > 0 ? (
+								feedbackData.feedbackResponses.map((feedback) => (
 									<div
 										className={
-											feedbackDetailId === feedback.feedbackDetailId
-												? 'comments-zoom-out animate animate-fadeOut'
-												: 'comments-zoom-out animate animate-fadeIn'
+											feedbackDetailId === feedback.feedbackDetailId ? 'feedback-comments active' : 'feedback-comments'
 										}
+										key={`feedback${feedback.feedbackDetailId}`}
+										onClick={(e) => handleAnimation(e, feedback.feedbackDetailId)}
 									>
-										<Box display='flex' justifyContent='space-between'>
-											<Typography variant='body2'>
-												Given By: {feedback.firstName} {feedback.lastName}
-											</Typography>
-											<Typography variant='body2'>{getTime(feedback.createdOn)}</Typography>
-										</Box>
-										<Typography>{feedback.feedbackDetail}</Typography>
-									</div>
-									<div
-										className={
-											feedbackDetailId === feedback.feedbackDetailId
-												? 'comments-zoom-in animate animate-fadeIn'
-												: 'comments-zoom-in animate animate-fadeOut'
-										}
-									>
-										<List className='comments-list'>
-											{feedback.askByRequestRemark && (
-												<ListItem alignItems='flex-start'>
-													<ListItemAvatar>
-														{feedback.askByImagePath ? (
-															<Avatar src={feedback.askByImagePath} />
-														) : (
-															<Avatar>
-																{getUserName({ firstName: feedback.askByFirstName, lastName: feedback.askByLastName })}
-															</Avatar>
-														)}
-													</ListItemAvatar>
-													<ListItemText
-														primary={`Requested By: ${feedback.askByFirstName} ${feedback.askByLastName}`}
-														secondary={
-															<Fragment>
-																<Typography component='small' variant='body2'>
-																	{getTime(feedback.askByCreatedOn)}
-																</Typography>
-																<Typography component='span'>{feedback.askByRequestRemark}</Typography>
-															</Fragment>
-														}
-													/>
-												</ListItem>
-											)}
-
-											{givenByDetail(feedback)}
-
-											<List className='comments-sub-list'>
-												{feedback.feedbackComments.map((comment) => (
-													<ListItem alignItems='flex-start' key={`comment${comment.commentId}`}>
+										<div
+											className={
+												feedbackDetailId === feedback.feedbackDetailId
+													? 'comments-zoom-out animate animate-fadeOut'
+													: 'comments-zoom-out animate animate-fadeIn'
+											}
+										>
+											<Box display='flex' justifyContent='space-between'>
+												<Typography variant='body2'>
+													Given By: {feedback.firstName} {feedback.lastName}
+												</Typography>
+												<Typography variant='body2'>{getTime(feedback.createdOn)}</Typography>
+											</Box>
+											<Typography>{feedback.feedbackDetail}</Typography>
+										</div>
+										<div
+											className={
+												feedbackDetailId === feedback.feedbackDetailId
+													? 'comments-zoom-in animate animate-fadeIn'
+													: 'comments-zoom-in animate animate-fadeOut'
+											}
+										>
+											<List className='comments-list'>
+												{feedback.askByRequestRemark && (
+													<ListItem alignItems='flex-start'>
 														<ListItemAvatar>
-															{comment.imagePath ? (
-																<Avatar src={comment.imagePath} />
+															{feedback.askByImagePath ? (
+																<Avatar src={feedback.askByImagePath} />
 															) : (
-																<Avatar>{getUserName(comment)}</Avatar>
+																<Avatar>
+																	{getUserName({
+																		firstName: feedback.askByFirstName,
+																		lastName: feedback.askByLastName,
+																	})}
+																</Avatar>
 															)}
 														</ListItemAvatar>
 														<ListItemText
-															primary={`${comment.firstName} ${comment.lastName}`}
+															primary={`Requested By: ${feedback.askByFirstName} ${feedback.askByLastName}`}
 															secondary={
 																<Fragment>
 																	<Typography component='small' variant='body2'>
-																		{getTime(comment.createdOn)}
+																		{getTime(feedback.askByCreatedOn)}
 																	</Typography>
-																	<Typography component='span'>{comment.comment}</Typography>
+																	<Typography component='span'>{feedback.askByRequestRemark}</Typography>
 																</Fragment>
 															}
 														/>
 													</ListItem>
-												))}
-												{showCommentForm ? (
-													<form
-														className='okr-form-fields'
-														onSubmit={(e) => submitComment(e, 1)}
-														noValidate
-														autoComplete='off'
-													>
-														<ListItem alignItems='flex-start'>
+												)}
+
+												{givenByDetail(feedback)}
+
+												<List className='comments-sub-list'>
+													{feedback.feedbackComments.map((comment) => (
+														<ListItem alignItems='flex-start' key={`comment${comment.commentId}`}>
 															<ListItemAvatar>
-																{userDetail.imagePath ? (
-																	<Avatar src={userDetail.imagePath} />
+																{comment.imagePath ? (
+																	<Avatar src={comment.imagePath} />
 																) : (
-																	<Avatar>{getUserName(userDetail)}</Avatar>
+																	<Avatar>{getUserName(comment)}</Avatar>
 																)}
 															</ListItemAvatar>
 															<ListItemText
-																primary={`${userDetail.firstName} ${userDetail.lastName}`}
+																primary={`${comment.firstName} ${comment.lastName}`}
 																secondary={
 																	<Fragment>
-																		<FormControl
-																			className='feedback-message'
-																			variant='outlined'
-																			style={{ width: '100%' }}
-																		>
-																			<TextField
-																				placeholder={t('typeMessageHere')}
-																				inputProps={{ 'aria-label': t('FeedbackViewAriaLabel') }}
-																				onChange={setMessageValue}
-																				error={formData.submit && formData.message.trim() === ''}
-																				helperText={
-																					formData.submit && formData.message.trim() === ''
-																						? t('enterValidMessage')
-																						: ''
-																				}
-																			/>
-																		</FormControl>
+																		<Typography component='small' variant='body2'>
+																			{getTime(comment.createdOn)}
+																		</Typography>
+																		<Typography component='span'>{comment.comment}</Typography>
 																	</Fragment>
 																}
 															/>
 														</ListItem>
+													))}
+													{showCommentForm ? (
+														<form
+															className='okr-form-fields'
+															onSubmit={(e) => submitComment(e, 1)}
+															noValidate
+															autoComplete='off'
+														>
+															<ListItem alignItems='flex-start'>
+																<ListItemAvatar>
+																	{userDetail.imagePath ? (
+																		<Avatar src={userDetail.imagePath} />
+																	) : (
+																		<Avatar>{getUserName(userDetail)}</Avatar>
+																	)}
+																</ListItemAvatar>
+																<ListItemText
+																	primary={`${userDetail.firstName} ${userDetail.lastName}`}
+																	secondary={
+																		<Fragment>
+																			<FormControl
+																				className='feedback-message'
+																				variant='outlined'
+																				style={{ width: '100%' }}
+																			>
+																				<TextField
+																					placeholder={t('typeMessageHere')}
+																					inputProps={{ 'aria-label': t('FeedbackViewAriaLabel') }}
+																					onChange={setMessageValue}
+																					error={formData.submit && formData.message.trim() === ''}
+																					helperText={
+																						formData.submit && formData.message.trim() === ''
+																							? t('enterValidMessage')
+																							: ''
+																					}
+																				/>
+																			</FormControl>
+																		</Fragment>
+																	}
+																/>
+															</ListItem>
+															<div className='okr-form-action'>
+																<Button
+																	className='cancel-btn btn-link'
+																	onClick={(e) => submitComment(e, 2)}
+																	color='primary'
+																>
+																	{t('cancel')}
+																</Button>
+																<Button className='submitBtn btn-primary' type='submit' color='primary'>
+																	{t('send')}
+																</Button>
+															</div>
+														</form>
+													) : (
 														<div className='okr-form-action'>
 															<Button
-																className='cancel-btn btn-link'
-																onClick={(e) => submitComment(e, 2)}
+																className='request-btn'
 																color='primary'
+																onClick={(e) =>
+																	props.handleRequestOnToOne(
+																		e,
+																		REQUEST_TYPE_FEEDBACK,
+																		feedback.feedbackDetailId,
+																		feedback.employeeId,
+																		'',
+																		1
+																	)
+																}
 															>
-																{t('cancel')}
+																{t('viewrequestOnetoOne')}
 															</Button>
-															<Button className='submitBtn btn-primary' type='submit' color='primary'>
-																{t('send')}
+
+															<Button className='submitBtn btn-primary' onClick={(e) => showForm(e)}>
+																{t('reply')}
 															</Button>
 														</div>
-													</form>
-												) : (
-													<div className='okr-form-action'>
-														<Button
-															className='request-btn'
-															color='primary'
-															onClick={(e) =>
-																props.handleRequestOnToOne(
-																	e,
-																	REQUEST_TYPE_FEEDBACK,
-																	feedback.feedbackDetailId,
-																	feedback.employeeId,
-																	'',
-																	1
-																)
-															}
-														>
-															{t('viewrequestOnetoOne')}
-														</Button>
-
-														<Button className='submitBtn btn-primary' onClick={(e) => showForm(e)}>
-															{t('reply')}
-														</Button>
-													</div>
-												)}
+													)}
+												</List>
 											</List>
-										</List>
+										</div>
 									</div>
-								</div>
-							))
-						) : !loader ? (
-							<Typography>{t('noFeedbackAvailable')}</Typography>
-						) : (
-							<Typography></Typography>
-						)}
+								))
+							) : !loader ? (
+								<Typography>{t('noFeedbackAvailable')}</Typography>
+							) : (
+								<Typography></Typography>
+							)}
+						</div>
 					</div>
 				</div>
 			</div>

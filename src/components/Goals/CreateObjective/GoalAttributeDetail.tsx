@@ -1195,10 +1195,10 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 
 	return (
 		<Fragment>
-			<Box className='okr-drawer-content'>
-				<Box className='okr-drawer-content-inner'>
-					<form className='okr-attributes-form' noValidate autoComplete='off'>
-						<Box className='obj-label-name' id='obj-name'>
+			<Box className='drawer-inner-content'>
+				<Box className='drawer-title-panel'>
+					<form className='drawer-form-fields' noValidate autoComplete='off'>
+						<Box className='drawer-input-field' id='obj-name'>
 							<TextField
 								label={t('objectiveName')}
 								placeholder={t('giveNameGoalAttributeText')}
@@ -1219,35 +1219,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								inputRef={inputRefOkrTitle}
 							/>
 						</Box>
-						<Box className='desc-action'>
-							<Button className={`btn-link ${objDesc ? '' : ''}`} onClick={handleDescChange}>
-								{objDesc ? <DashIcon /> : <AddIconSvg />}
-								{t('objectiveDescLabel')}
-							</Button>
-						</Box>
-						<Collapse in={objDesc}>
-							<Typography component='div' className='obj-desc' ref={inputRefOkrDescription}>
-								<OKRCKEditor
-									className={'text-editor'}
-									toolbarClassName={'text-editor-toolbar'}
-									editorClassName={'text-editor-textarea'}
-									placeholder={t('descriptionPlaceHolderForObjAttr')}
-									description={
-										goalsAttribute.objectiveDescription
-											? goalsAttribute.objectiveDescription
-											: objectiveDetail.objectiveDescription
-									}
-									handleEditorChange={(value: any) => {
-										setIsSaveDisabled(false);
-										setGoalsAttribute({
-											...goalsAttribute,
-											objectiveDescription: value.toString('html') === '<p><br></p>' ? '' : value.toString('html'),
-										});
-									}}
-									//onBlurDesc={blurDesc}
-								/>
-							</Typography>
-						</Collapse>
 
 						{/* Select Nature field */}
 						{/* {okrMasterData && okrMasterData.okrNature && okrMasterData.okrNature.length > 0 && (
@@ -1307,9 +1278,9 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							</Box>
 						)} */}
 						{okrMasterData && okrMasterData.okrNature && okrMasterData.okrNature.length > 0 && (
-							<Box className='assignment-type-div'>
-								<Box className='okr-assign-btn-grp kr-assign-contributor-attr'>
-									<Box className='kr-field-row assigned-btn'>
+							<Box className='drawer-input-field'>
+								<Box className='okr-assign-btn-grp'>
+									<Box className='assigned-btn'>
 										<FormLabel component='legend'>{t('natureOfOkr')}</FormLabel>
 									</Box>
 									<ButtonGroup className='kr-btn-group' disableElevation variant='contained' color='primary'>
@@ -1331,7 +1302,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							</Box>
 						)}
 						{nature !== 0 || loggedInUserDetail.isTeamLeader || isCoachAccess ? (
-							<Box className='assignment-type-div'>
+							<Box className='drawer-input-field'>
 								{/* Creation flow and if its user okr */}
 								{(loggedInUserDetail.isTeamLeader || isCoachAccess) &&
 								(isNewOkr ||
@@ -1342,8 +1313,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 									<Box>
 										{
 											/*!objectiveDetail.isPrivate && (*/
-											<Box className='okr-assign-btn-grp kr-assign-contributor-attr'>
-												<Box className='kr-field-row assigned-btn'>
+											<Box className='okr-assign-btn-grp '>
+												<Box className='assigned-btn'>
 													<FormLabel component='legend' ref={inputRefOkrGoalType}>
 														{t('ObjectiveFor')}
 													</FormLabel>
@@ -1412,8 +1383,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 									goalsAttribute?.goalTypeId !== 2 && (
 										<Box>
 											{
-												<Box className='okr-assign-btn-grp kr-assign-contributor-attr'>
-													<Box className='kr-field-row assigned-btn'>
+												<Box className='okr-assign-btn-grp'>
+													<Box className='assigned-btn'>
 														<FormLabel component='legend' ref={inputRefOkrGoalType}>
 															{t('objectiveTypeLabel')}
 														</FormLabel>
@@ -1507,11 +1478,11 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							{selectedTeams.length > 0 &&
 								selectedTeams[0].organisationHead !== loggedInUserDetail.employeeId &&
 								!goalsAttribute.importedId && (
-									<Box className='owner-box'>
+									<Box className='drawer-input-field owner-box'>
 										{
 											/*!objectiveDetail.isPrivate && (*/
-											<Box className='okr-assign-btn-grp kr-assign-contributor-attr owner-detail'>
-												<Box className='kr-field-row assigned-btn'>
+											<Box className='okr-assign-btn-grp'>
+												<Box className='assigned-btn'>
 													<FormLabel component='legend' ref={inputRefOkrOwner}>
 														{t('behalfOwner')}
 													</FormLabel>
@@ -1747,7 +1718,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 									</Box>
 								)}
 						</Box>
-						<Box className='date-settings' {...({ ref: inputRefOkrDate } as any)}>
+						<Box className='drawer-input-field drawer-date-field' {...({ ref: inputRefOkrDate } as any)}>
 							<DatePicker
 								currentCycleEndDate={currentCycleEndDate}
 								durationCycleDetail={durationCycleDetail}
@@ -1877,12 +1848,12 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							/>
 						</Box>
 						{!goalsAttribute.isPrivate && (
-							<Box className='link-objective pos-rel'>
-								<Typography
+							<Box className='drawer-input-field link-objective pos-rel'>
+								<Box
 									component='div'
-									className='okr-assign-btn-grp kr-assign-contributor-attr linking-objective'
+									className='okr-assign-btn-grp linking-objective'
 									id='inputRefAVirtualLink'
-									ref={virtualLinkRef}
+									{...({ ref: virtualLinkRef } as any)}
 								>
 									<Box className='kr-field-row assigned-btn'>
 										{goalsAttribute.linkedObjective && goalsAttribute.linkedObjective.objectiveId ? (
@@ -1959,7 +1930,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 											)
 										)}
 									</Box>
-								</Typography>
+								</Box>
 								<LinkObjectivePopover
 									{...props}
 									popperAddClassName={'link-objective-popover'}

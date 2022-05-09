@@ -536,43 +536,38 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		let teamData = getTeamData();
 		if (teamData !== '') {
 			return (
-				<Box className='okr-assign-btn-grp kr-assign-contributor-attr owner-detail owner-details'>
-					<Typography ref={okrTeamDetailsRef} className='kr-field-row assigned-btn'>
-						{/* <FormLabel component='legend'>{t('okrTeamDetails')}</FormLabel> */}
-						<Box className='teams-listing'>
-							<Box className='user-info user-team-info'>
-								<Box className='user-img'>
-									{teamData.teamLogo ? (
-										<Avatar className='avatar-default' alt={`${teamData.teamName}`} src={teamData.teamLogo} />
-									) : (
-										<Avatar
-											className='avatar-default'
-											style={{
-												backgroundColor: getRandomBackgroundColor(teamData.backGroundColorCode),
-												color: getRandomColor(teamData.colorCode),
-											}}
-										>
-											{getUserName({
-												firstName: '',
-												lastName: '',
-												fullName: teamData.teamName,
-											})}
-										</Avatar>
-									)}
-								</Box>
-								<Box className='user-info-details'>
-									<Typography variant='h4'>{teamData.teamName}</Typography>
-									<Typography variant='subtitle2'>
-										{teamData.teamMembersCount !== undefined && teamData.teamMembersCount !== 0 ? (
-											<span className='secondary-text-span'>{teamData.teamMembersCount} Members</span>
-										) : (
-											<span className='secondary-text-span'>No Member</span>
-										)}
-									</Typography>
-								</Box>
-							</Box>
+				<Box className='drawer-field-bottom' {...({ ref: okrTeamDetailsRef } as any)}>
+					<Box className='user-info user-team-info'>
+						<Box className='user-img'>
+							{teamData.teamLogo ? (
+								<Avatar className='avatar-default' alt={`${teamData.teamName}`} src={teamData.teamLogo} />
+							) : (
+								<Avatar
+									className='avatar-default'
+									style={{
+										backgroundColor: getRandomBackgroundColor(teamData.backGroundColorCode),
+										color: getRandomColor(teamData.colorCode),
+									}}
+								>
+									{getUserName({
+										firstName: '',
+										lastName: '',
+										fullName: teamData.teamName,
+									})}
+								</Avatar>
+							)}
 						</Box>
-					</Typography>
+						<Box className='user-info-details'>
+							<Typography variant='h4'>{teamData.teamName}</Typography>
+							<Typography variant='subtitle2'>
+								{teamData.teamMembersCount !== undefined && teamData.teamMembersCount !== 0 ? (
+									<span className='secondary-text-span'>{teamData.teamMembersCount} Members</span>
+								) : (
+									<span className='secondary-text-span'>No Member</span>
+								)}
+							</Typography>
+						</Box>
+					</Box>
 				</Box>
 			);
 		}
@@ -714,6 +709,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		<Fragment>
 			<OKRDrawer
 				headerTitle={t('KrAttributeText')}
+				drawerClassName={'main-drawer-panel main-drawer-titlepanel'}
 				open={open}
 				transitionDuration={{ enter: 500, exit: 1000 }}
 				moreButton={<></>}
@@ -735,19 +731,19 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				// isSaveButtonDisabled={isKRAttributeUpdated() && !isContributorUpdated}
 				loader={loader}
 			>
-				<Box className='okr-drawer-content'>
-					<Box className='okr-drawer-content-inner'>
-						<form className='okr-attributes-form' noValidate autoComplete='off'>
-							{krNatureData && krNatureData.name && (
-								<Box className='okr-nature-type-tag'>
-									<Box className='kr-nature-type'>
-										{krNatureData.okrNatureId === 1 ? <AspirationalIcon /> : <CommittedIcon />}
-										<Typography>{krNatureData.name}</Typography>
+				<Box className='drawer-inner-content'>
+					<Box className='drawer-title-panel'>
+						<form className='drawer-form-fields' noValidate autoComplete='off'>
+							<Box className='drawer-input-field'>
+								{krNatureData && krNatureData.name && (
+									<Box className='okr-nature-type-tag'>
+										<Box className='kr-nature-type'>
+											{krNatureData.okrNatureId === 1 ? <AspirationalIcon /> : <CommittedIcon />}
+											<Typography>{krNatureData.name}</Typography>
+										</Box>
 									</Box>
-								</Box>
-							)}
-							{getOkrTeamSection()}
-							<Box className='kr-label-name'>
+								)}
+								{getOkrTeamSection()}
 								<TextField
 									label={t('keyResultName')}
 									value={keyAttribute?.keyDescription}
@@ -766,30 +762,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									id='inputKrTitle'
 								/>
 							</Box>
-							<Box className='desc-action'>
-								<Button className={`btn-link ${krDesc ? 'active' : ''}`} onClick={handleDescChange}>
-									{krDesc ? <DashIcon /> : <AddIconSvg />}
-									{t('objectiveDescLabel')}
-								</Button>
-							</Box>
-							<Collapse in={krDesc}>
-								<Typography component='div' className='obj-desc' ref={inputRefKrDescription}>
-									<OKRCKEditor
-										className={'text-editor'}
-										toolbarClassName={'text-editor-toolbar'}
-										editorClassName={'text-editor-textarea'}
-										placeholder={t('descriptionPlaceHolderForKrAttr')}
-										description={keyAttribute?.keyNotes ? keyAttribute?.keyNotes : keyData?.keyNotes || ''}
-										handleEditorChange={(value: any) => {
-											updateKeyAttrDetail(
-												'keyNotes',
-												value.toString('html') === '<p><br></p>' ? '' : value.toString('html')
-											);
-										}}
-									/>
-								</Typography>
-							</Collapse>
-							<Box className='date-settings' {...({ ref: inputRefKrDate } as any)}>
+							<Box className='drawer-input-field drawer-date-field' {...({ ref: inputRefKrDate } as any)}>
 								<DatePicker
 									id={'kr-start-date'}
 									value={getMinDate(
@@ -898,12 +871,14 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									type={!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? 'goal' : ''}
 								/>
 							</Box>
-							<Box className='kr-measure-unit choose-metric-field'>
+							<Box className='drawer-input-field  kr-measure-unit choose-metric-field'>
 								<FormLabel component='legend' ref={porgressMeasureRef}>
 									{t('porgressMeasure')}
 								</FormLabel>
-								<Box className='choose-metric-msg'>{t('chooseMetricMessage')}</Box>
-								<Box display='flex'>
+								<Box className='choose-metric-msg'>
+									<Typography className='short-des-text'>{t('chooseMetricMessage')}</Typography>
+								</Box>
+								<Box className='display-flex'>
 									{metricData.map((item: any) => {
 										const { Component } = item;
 										return (
@@ -969,8 +944,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 							</Box>
 							<Box className='kr-metrics-fileds'>
 								{Boolean(isNoUnitOrBoolean) && !Boolean(isBoolean) ? (
-									<Typography component='div' ref={metricsFieldRef}>
-										<Box display='flex'>
+									<Box className='drawer-input-field' {...({ ref: metricsFieldRef } as any)}>
+										<Box className='kr-metrics-fileds-inner'>
 											<TextField
 												disabled={goalDetail?.actionType === 'editKR' && goalDetail?.okr?.goalStatusId !== Enums.ONE}
 												value={
@@ -1063,7 +1038,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 												}}
 											/>
 										</Box>
-									</Typography>
+									</Box>
 								) : Boolean(isBoolean) ? (
 									<></>
 								) : (
@@ -1079,7 +1054,11 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									goalDetail?.kr?.isContributorOnly !== true ? (
 										''
 									) : (
-										<Typography component='div' ref={inputRefAssign} id='inputRefAssignContributor'>
+										<Box
+											className='drawer-input-field'
+											{...({ ref: inputRefAssign } as any)}
+											id='inputRefAssignContributor'
+										>
 											{selectedMetricDetail?.selectedMetric && selectedMetricDetail?.selectedMetric?.metricId ? (
 												<AssignContributors
 													updatePage={props.updatePage}
@@ -1153,7 +1132,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 													<Box className='initial-contibutor-text grey-out-section'>{t('noMetricContributor')}</Box>
 												</Box>
 											)}
-										</Typography>
+										</Box>
 									)}
 								</Fragment>
 							)}

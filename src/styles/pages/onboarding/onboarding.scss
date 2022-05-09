@@ -2,8 +2,8 @@
 /**onboarding popup**/
 .onboarding-popup {
 	@include flex;
-	align-items: center;
-	justify-content: center;
+	@include align-items(center);
+	@include justify-content(center);
 	z-index: 9999 !important;
 	div[aria-hidden='true'] {
 		background: $color-primary2-light4 !important;
@@ -82,13 +82,13 @@
 			z-index: 99;
 			font-size: 1em;
 			line-height: 1.25em;
-			font-family: $FontFamilyLatoRegular;
+			font-family: $font-family-lato-regular;
 			color: $color-white;
 			width: auto;
 			&:before,
 			&:after {
 				content: '';
-				font-family: $FontFamilyLatoRegular;
+				font-family: $font-family-lato-regular;
 				background: url(../../../images/slick-arrow.svg) no-repeat 0 center;
 				width: 0.5em;
 				height: 20px;
@@ -129,14 +129,14 @@
 			/**slide column half width**/
 			&.slide-column-half {
 				.slide-wrap-inner {
-					align-items: center;
+					@include align-items(center);
 				}
 				.slide-content {
 					width: 50%;
 					position: relative;
 					.MuiTypography-body1 {
 						font-size: $font-size-p-body1;
-						line-height: $lineHeight2;
+						line-height: $line-height2;
 						&.top-space {
 							margin-top: 1.25em;
 						}
@@ -151,7 +151,7 @@
 						.MuiTypography-body1 {
 							font-size: $font-size-subtitle2;
 							color: $color-primary2-light5;
-							font-family: $FontOther;
+							font-family: $font-family-other;
 							font-weight: bold;
 							padding-right: 0.5em;
 						}
@@ -195,7 +195,7 @@
 			}
 			&.ready-slide {
 				.slide-wrap-inner {
-					align-items: center;
+					@include align-items(center);
 				}
 				.slide-content {
 					padding-top: 4.25em;
@@ -247,7 +247,7 @@
 					}
 					.MuiBox-root {
 						@include flex;
-						align-items: flex-start;
+						@include align-items(flex-start);
 						img {
 							margin-right: 0.625em;
 						}
@@ -284,7 +284,7 @@
 						.MuiTypography-body1 {
 							font-size: $font-size-subtitle2;
 							color: $color-primary2-light5;
-							font-family: $FontOther;
+							font-family: $font-family-other;
 							font-weight: bold;
 							padding-right: 0.5em;
 						}
@@ -307,7 +307,7 @@
 						.MuiTypography-body1 {
 							font-size: $font-size-subtitle2;
 							color: $color-primary2-light5;
-							font-family: $FontOther;
+							font-family: $font-family-other;
 							font-weight: bold;
 							padding-right: 0.5em;
 							line-height: 0.9375em;
@@ -321,7 +321,7 @@
 						opacity: 0;
 						transition: opacity 1s;
 						@include flex;
-						align-items: center;
+						@include align-items(center);
 						animation-delay: 3s;
 					}
 					.slide1-active {
@@ -578,7 +578,7 @@
 		width: 100%;
 		left: 0;
 		display: flex;
-		justify-content: space-between;
+		@include justify-content(space-between);
 		padding: 0 1.375em;
 		bottom: 1.625em;
 		.MuiButton-text {
@@ -589,7 +589,7 @@
 			}
 		}
 		&.callout-btn-onlysingle {
-			justify-content: flex-end;
+			@include justify-content(flex-end);
 		}
 	}
 	&.okr-tooltip {
@@ -695,7 +695,7 @@
 		}
 		.guided-intro {
 			@include flex;
-			align-items: flex-start;
+			@include align-items(flex-start);
 			img {
 				max-width: 93px;
 			}

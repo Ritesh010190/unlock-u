@@ -9,6 +9,24 @@
 			height: 30px;
 		}
 	}
+	.user-info-list {
+		@include flex;
+		.MuiTypography-root {
+			&:last-child {
+				margin-left: 0.5em;
+				&::before {
+					content: '';
+					background: $color-bg-dot;
+					width: 4px;
+					height: 4px;
+					border-radius: 5px;
+					display: inline-block;
+					vertical-align: middle;
+					margin-right: 0.5em;
+				}
+			}
+		}
+	}
 	&.user-info-ellipsis {
 		.user-info-details {
 			h4,

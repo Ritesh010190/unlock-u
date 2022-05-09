@@ -103,12 +103,12 @@
 						> span {
 							transform: rotate(0);
 							font-size: $font-size-base;
-							font-family: $FontFamilyLatoMedium;
-							line-height: $lineHeight2;
+							font-family: $font-family-lato-medium;
+							line-height: $line-height2;
 							color: $color-primary2;
 							padding: 0 0.625em;
 							@include flex;
-							align-items: baseline;
+							@include align-items(baseline);
 							.MuiTypography-body2 {
 								color: $color-primary2;
 							}
@@ -117,7 +117,7 @@
 							}
 							.hover-currency-icon {
 								@include flex;
-								align-items: center;
+								@include align-items(center);
 								svg {
 									max-width: 11px;
 									max-height: 14px;
@@ -167,7 +167,7 @@
 		}
 		.kr-settings-value {
 			@include flex;
-			justify-content: space-between;
+			@include justify-content(space-between);
 			svg {
 				width: 10px;
 				height: 10px;

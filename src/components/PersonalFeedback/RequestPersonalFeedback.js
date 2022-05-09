@@ -359,9 +359,9 @@ const RequestPersonalFeedback = (props) => {
 	return (
 		<Fragment>
 			{tabValue === 0 ? (
-				<form className='okr-form-fields' noValidate autoComplete='off'>
+				<form className='drawer-form-fields' noValidate autoComplete='off'>
 					{loggedInUser && (
-						<FormControl className='assign-contributor' variant='outlined' style={{ width: '100%' }}>
+						<FormControl className='user-quick-search-type2' variant='outlined' style={{ width: '100%' }}>
 							<AssignContributor
 								{...props}
 								goal={formData}
@@ -377,6 +377,7 @@ const RequestPersonalFeedback = (props) => {
 							)}
 						</FormControl>
 					)}
+
 					<TextField
 						style={{ width: '100%' }}
 						className='feedback-message'
@@ -390,6 +391,7 @@ const RequestPersonalFeedback = (props) => {
 						error={formData.requestRemark.trim() === ''}
 						helperText={formData.requestRemark.trim() === '' ? t('enterValidMessage') : ''}
 					/>
+
 					<div className='okr-form-action feedback-action'>
 						<Button className='cancel-btn btn-link' onClick={(event) => submitRequest(event, 2)} color='primary'>
 							{t('cancel')}

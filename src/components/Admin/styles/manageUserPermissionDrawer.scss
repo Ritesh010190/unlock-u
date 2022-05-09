@@ -18,9 +18,9 @@
 	.role-description {
 		p {
 			font-size: $font-size-base;
-			line-height: $lineHeight2;
+			line-height: $line-height2;
 			color: $color-primary2;
-			font-family: $FontFamilyLatoRegular;
+			font-family: $font-family-lato-regular;
 		}
 	}
 }
@@ -49,11 +49,11 @@
 			padding: 0px 7px;
 			height: auto;
 			font-size: $font-size-subtitle2;
-			font-family: $FontFamilyLatoBold;
+			font-family: $font-family-lato-bold;
 			line-height: $font-size-base;
 			.MuiTypography-h4 {
 				font-size: $font-size-subtitle2;
-				font-family: $FontFamilyLatoBold;
+				font-family: $font-family-lato-bold;
 				line-height: $font-size-h4;
 				display: inline-block;
 				max-width: 300px;

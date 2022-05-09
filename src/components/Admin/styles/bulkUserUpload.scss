@@ -12,7 +12,7 @@
 			text-decoration: underline;
 		}
 		strong {
-			font-family: $FontFamilyLatoBold;
+			font-family: $font-family-lato-bold;
 			font-style: italic;
 		}
 	}
@@ -20,8 +20,8 @@
 		margin: 1em 0;
 		background-image: url('../images/mask-group-upload.svg'), url('../images/base-rectangle-upload-img.svg');
 		background-repeat: no-repeat;
-		justify-content: center;
-		align-items: center;
+		@include justify-content(center);
+		@include align-items(center);
 		background-size: cover;
 		border: 1px solid $color-input-field;
 		@include border-radius(6px);
@@ -77,7 +77,7 @@
 			}
 			.MuiTypography-h5 {
 				color: $color-text-info;
-				line-height: $lineHeight2;
+				line-height: $line-height2;
 			}
 		}
 		.download-error-link {
@@ -90,9 +90,9 @@
 			}
 			.MuiLink-root {
 				color: $color-text-info;
-				font-family: $FontFamilyLatoMedium;
+				font-family: $font-family-lato-medium;
 				font-size: $font-size-h5;
-				line-height: $lineHeight2;
+				line-height: $line-height2;
 			}
 		}
 	}
@@ -103,9 +103,9 @@
 		color: rgba(98, 98, 98, 0.8);
 
 		.MuiTypography-subtitle1 {
-			font-family: $FontFamilyLatoRegular !important;
+			font-family: $font-family-lato-regular !important;
 			strong {
-				font-family: $FontFamilyLatoBold !important;
+				font-family: $font-family-lato-bold !important;
 			}
 		}
 		ul {
@@ -139,7 +139,7 @@
 			position: absolute;
 			height: 4.5em;
 			width: 100%;
-			justify-content: space-between;
+			@include justify-content(space-between);
 			border: 1px solid $color-keyword-highlighter;
 			@include border-radius(5px);
 			@include flex;

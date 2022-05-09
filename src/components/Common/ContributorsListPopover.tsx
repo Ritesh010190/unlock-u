@@ -134,7 +134,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 							</Fragment>
 						) : kr.contributorsContribution === 0 ? (
 							<Fragment>
-								<Typography variant='body2' style={{ color }} className={props.showTarget ? 'notstarted-color' : ''}>
+								<Typography variant='body2' style={{ color }} className={props.showTarget ? 'not-achieved' : ''}>
 									{`${
 										props.showTarget && kr.metricId === Enums.FOUR
 											? t('notAchieved')
@@ -508,53 +508,61 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 											item && (
 												<MenuItem>
 													<Box className='contributordetails-left' onClick={() => onSelectedUser(item)}>
-														<ListItemAvatar>
-															{item.imagePath || item.image ? (
-																<Avatar
-																	className='avatar-default'
-																	alt={`${item.firstName} ${item.lastName}`}
-																	src={item.imagePath || item.image}
-																/>
-															) : (
-																<Avatar className='avatar-default'>
-																	{getUserName({
-																		firstName: item.firstName || '',
-																		lastName: item.lastName || '',
-																		fullName: item.fullName || '',
-																	})}
-																</Avatar>
-															)}
-														</ListItemAvatar>
-														<Box className='contributor-info'>
-															<ListItemText
-																className='contributor-name'
-																primary={`${item.firstName} ${item.lastName}`}
-																secondary={`${
-																	Boolean(item?.userType) || item?.userType === '' || item?.userType === null
-																		? item.userType === null
-																			? ''
-																			: item.userType
-																		: ''
-																}`}
-															/>
-															{item?.designation && item?.designation.length > 25 ? (
-																<Tooltip title={item.designation} arrow>
-																	<Typography variant='body2'>{item.designation.substring(0, 25) + '...'}</Typography>
-																</Tooltip>
-															) : (
-																<Typography variant='body2'>{item?.designation}</Typography>
-															)}
-															<Box className='teams-chips'>
-																<Tooltip title={item.teamName} arrow>
-																	<Chip
-																		className='chip'
-																		style={{
-																			backgroundColor: getRandomBackgroundColor(item?.backGroundColorCode),
-																			color: getRandomColor(item?.colorCode),
-																		}}
-																		label={item.teamName}
+														<Box className='user-info'>
+															<Box className='user-img'>
+																{item.imagePath || item.image ? (
+																	<Avatar
+																		className='avatar-default'
+																		alt={`${item.firstName} ${item.lastName}`}
+																		src={item.imagePath || item.image}
 																	/>
-																</Tooltip>
+																) : (
+																	<Avatar className='avatar-default'>
+																		{getUserName({
+																			firstName: item.firstName || '',
+																			lastName: item.lastName || '',
+																			fullName: item.fullName || '',
+																		})}
+																	</Avatar>
+																)}
+															</Box>
+															<Box className='user-info-details'>
+																<ListItemText
+																	className='contributor-name'
+																	primary={
+																		<Typography variant='h4'>
+																			{item.firstName} {item.lastName}
+																		</Typography>
+																	}
+																	secondary={`${
+																		Boolean(item?.userType) || item?.userType === '' || item?.userType === null
+																			? item.userType === null
+																				? ''
+																				: item.userType
+																			: ''
+																	}`}
+																/>
+																{item?.designation && item?.designation.length > 25 ? (
+																	<Tooltip title={item.designation} arrow>
+																		<Typography variant='subtitle2'>
+																			{item.designation.substring(0, 25) + '...'}
+																		</Typography>
+																	</Tooltip>
+																) : (
+																	<Typography variant='subtitle2'>{item?.designation}</Typography>
+																)}
+																<Box className='teams-chips'>
+																	<Tooltip title={item.teamName} arrow>
+																		<Chip
+																			className='chip'
+																			style={{
+																				backgroundColor: getRandomBackgroundColor(item?.backGroundColorCode),
+																				color: getRandomColor(item?.colorCode),
+																			}}
+																			label={item.teamName}
+																		/>
+																	</Tooltip>
+																</Box>
 															</Box>
 														</Box>
 													</Box>
