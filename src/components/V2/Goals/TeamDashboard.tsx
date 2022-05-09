@@ -105,8 +105,9 @@ export const TeamsDashboard: React.FC<any> = (props) => {
 		event.preventDefault();
 		event.stopPropagation();
 		const { employeeId } = userDetail;
+		_team.employeeId = _team.leaderEmployeeId
 		if (employeeId !== teamsOKR?.leaderDetails?.employeeId) {
-			setLocalStorageItem('currentUser', JSON.stringify(teamsOKR?.leaderDetails || userDetail));
+			setLocalStorageItem('currentUser', JSON.stringify(_team || userDetail));
 			// setting redirect url for dashboard teamsOkr tab
 			setLocalStorageItem(
 				'backUrl',
