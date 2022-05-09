@@ -158,7 +158,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				}
 			}
 		} else {
-			if (props.listOkrSuccess === 'success' && listOkrResult.myGoalOkrResponses.length && !isConversationRedirection) {
+			if (props.listOkrSuccess === 'success' && listOkrResult.myGoalOkrResponses?.length && !isConversationRedirection) {
 				if (getLocalStorageItem('conversationHighlight')) {
 					setLocalStorageItem('isConversationRedirection', 'true');
 					getConversationById();
