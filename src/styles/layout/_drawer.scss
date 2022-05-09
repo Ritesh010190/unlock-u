@@ -2,6 +2,40 @@
 @import '../pages/drawer/messageTrail.scss';
 @import '../pages/drawer/treeViewPopover.scss';
 @import '../pages/drawer/drawerButtonGroup.scss';
+@import '../pages/drawer/teamChip.scss';
+
+.drawer-head-common {
+	position: relative;
+	&::after {
+		content: '';
+		border-bottom: 1px solid $color-primary2-light3;
+		width: 100%;
+		height: 1px;
+		position: absolute;
+		left: 0;
+		bottom: 0;
+	}
+	&.drawer-head-tabs {
+		padding-top: 0;
+		padding-bottom: 0;
+		.drawer-tabs {
+			padding: 0;
+		}
+		.MuiSelect-select {
+			padding: 0.5em 1.5em 0.5em 0;
+			width: auto;
+			font-size: $font-size-base;
+			background: none;
+		}
+		.MuiSelect-icon {
+			width: auto;
+			height: 20px;
+		}
+		.drawer-okr-links {
+			margin: 10px 0;
+		}
+	}
+}
 .main-drawer-panel {
 	z-index: 9990 !important;
 	@include panel-shadow;
@@ -65,6 +99,30 @@
 			@include justify-content(space-between);;
 		}
 	}
+	&.drawer-no-footer {
+		.drawer-area {
+			.drawer-head {
+				@extend .drawer-head-common;
+			}
+			.drawer-content {
+				.drawer-inner-content {
+					.drawer-title-panel {
+						max-height: calc(100vh - 90px);
+						min-height: calc(100vh - 90px);
+						overflow-y: auto;
+						@include custom-scrollbar;
+						padding: 1.5em 3.75em;
+						margin: 0;
+						position: relative;
+					}
+				}
+			}
+
+			.drawer-footer-actions {
+				display: none;
+			}
+		}
+	}
 	/**main drawer sub panel css start here**/
 	&.main-drawer-subpanel {
 		.MuiDrawer-paper {
@@ -110,16 +168,7 @@
 	&.main-drawer-titlepanel {
 		.drawer-area {
 			.drawer-head {
-				position: relative;
-				&::after {
-					content: '';
-					border-bottom: 1px solid $color-primary2-light3;
-					width: 100%;
-					height: 1px;
-					position: absolute;
-					left: 0;
-					bottom: 0;
-				}
+				@extend .drawer-head-common;
 			}
 			.drawer-content {
 				padding-top: 0px;
@@ -151,8 +200,8 @@
 	}
 }
 /**drawer field row**/
-.teams-details {
-	margin-bottom: 2em;
+.drawer-field-bottom {
+	margin-bottom: 2em !important;
 }
 .drawer-field-row {
 	padding: 0 3.75em 2.5em;
@@ -165,5 +214,84 @@
 .okr-assign-btn-grp {
 	.assignee-data {
 		margin-top: 0.8em;
+	}
+}
+.objectiveName {
+	.objectiveDetails {
+		display: flex;
+		@include align-items(center);
+		img {
+			margin-right: 0.5em;
+		}
+	}
+	margin-bottom: 1em;
+	.tags {
+		margin-top: 0.5em;
+		margin-left: 1.75em;
+		button {
+			margin-right: 0.625em;
+		}
+	}
+}
+
+.feedback-keys {
+	ul {
+		position: relative;
+		padding: 0;
+		&::before {
+			content: '';
+			position: absolute;
+			top: 0;
+			left: 0.8em;
+			height: 100%;
+			width: 2px;
+			background: $color-primary1;
+			border-radius: 0.25em;
+			z-index: 1;
+		}
+		li {
+			position: relative;
+			display: block;
+			padding: 1em 2em 0;
+			&::before {
+				content: '';
+				position: absolute;
+				left: 0.55em;
+				top: 1.5em;
+				width: 0.625em;
+				height: 0.625em;
+				@include border-radius(1em);
+				background: $color-primary1;
+			}
+			.add-kr-btn {
+				position: absolute;
+				left: 0;
+			}
+			.active-key {
+				.MuiTypography-body1 {
+					color: $color-primary2;
+				}
+			}
+		}
+	}
+}
+
+.kr-decline-form {
+	.decline-img-section {
+		text-align: center;
+		padding-bottom: 3.3em;
+		img {
+			max-width: 55%;
+		}
+	}
+	.drawer-input-field {
+		padding-bottom: 1.5em !important;
+	}
+	.user-message-info {
+		@include flex;
+		@include align-items(center);
+		.user-img {
+			margin-right: 0.625em;
+		}
 	}
 }

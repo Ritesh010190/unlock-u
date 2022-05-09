@@ -27,11 +27,11 @@
 			padding: 0.5em 1.25em;
 		}
 		.primary-text {
-			//font-family: $FontFamilyLatoBold;
-			line-height: $lineHeight4;
+			//font-family: $font-family-lato-bold;
+			line-height: $line-height4;
 		}
 		.secondary-text {
-			line-height: $lineHeight4;
+			line-height: $line-height4;
 			display: none;
 		}
 	}
@@ -53,15 +53,15 @@
 				cursor: pointer;
 				.primary-text {
 					font-size: $font-size-base;
-					font-family: $FontFamilyLatoMedium;
-					line-height: $lineHeight2;
+					font-family: $font-family-lato-medium;
+					line-height: $line-height2;
 					padding: 0;
 				}
 				.secondary-text {
 					color: $color-secondary1;
 					font-size: $font-size-subtitle2;
-					line-height: $lineHeight3;
-					font-family: $FontFamilyLatoBold;
+					line-height: $line-height3;
+					font-family: $font-family-lato-bold;
 					text-transform: uppercase;
 					padding: 0;
 				}

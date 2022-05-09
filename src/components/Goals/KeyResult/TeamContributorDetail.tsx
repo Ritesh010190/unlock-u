@@ -165,7 +165,7 @@ export const TeamContributorDetail: React.FC<any> = (props) => {
 	const getBecomeAContributor = () => {
 		return (
 			<Box className='kr-assign-contributor-attr'>
-				<form className='testing' noValidate autoComplete='off'>
+				<form className='' noValidate autoComplete='off'>
 					<Box className='kr-field-row kr-assign-type'>
 						<FormLabel component='legend'>{t('KRAssignmentType')}</FormLabel>
 						{krAssignmentTypes && krAssignmentTypes.length ? (

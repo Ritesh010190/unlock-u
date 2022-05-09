@@ -1,21 +1,14 @@
 @import '../../sass-utils/variables';
 
 /**drawer outer css start here**/
-.okr-right-panel.ok-cfr-panel {
-	.MuiDrawer-paper {
-		background: $color-white;
-	}
+.main-drawer-panel.main-drawer-titlepanel.ok-cfr-panel {
 	.drawer-area {
 		.drawer-content {
-			max-height: 100vh;
-			.okr-drawer-content {
-				padding: 0;
-				min-height: 100vh;
-				.okr-drawer-content-inner {
+			.drawer-inner-content {
+				.drawer-title-panel {
+					min-height: 100vh;
+					max-height: 100vh;
 					padding: 0;
-					@include flex;
-					flex-direction: column;
-					height: 100vh;
 				}
 				.MuiLinearProgress-colorPrimary {
 					position: absolute;
@@ -25,6 +18,9 @@
 					z-index: 9;
 				}
 			}
+		}
+		.drawer-footer-actions {
+			display: none;
 		}
 	}
 }
@@ -83,7 +79,7 @@
 			padding-bottom: 10px;
 			font-weight: 400;
 			font-size: $font-size-h5;
-			line-height: $lineHeight5;
+			line-height: $line-height5;
 			color: $color-primary2;
 			padding-left: 3px;
 		}
@@ -103,7 +99,7 @@
 		}
 		#comment-text-field {
 			font-size: $font-size-h5;
-			line-height: $lineHeight2;
+			line-height: $line-height2;
 			color: $color-primary2;
 			padding: 6px 0;
 			min-height: 25px;
@@ -166,7 +162,7 @@
 			}
 		}
 		.error-text {
-			font-family: $FontFamilyLatoRegular;
+			font-family: $font-family-lato-regular;
 			font-size: $font-size-h6;
 			color: $color-text-info;
 		}
@@ -178,7 +174,7 @@
 				line-height: 20px;
 				font-weight: 500;
 				font-style: italic;
-				font-family: $FontFamilyLatoRegular;
+				font-family: $font-family-lato-regular;
 				color: $color-primary2;
 				opacity: 0.5;
 			}
@@ -224,8 +220,8 @@
 			}
 			span.count-text {
 				font-size: $font-size-h6;
-				line-height: $lineHeight5;
-				font-family: $FontFamilyLatoMedium;
+				line-height: $line-height5;
+				font-family: $font-family-lato-medium;
 				margin-left: 2px;
 			}
 			.dot-bubble {
@@ -501,13 +497,13 @@
 	text-align: left;
 	.helper-text {
 		font-size: $font-size-h6;
-		line-height: $lineHeight4;
-		font-family: $FontFamilyLatoMedium;
+		line-height: $line-height4;
+		font-family: $font-family-lato-medium;
 		font-style: italic;
 		color: $color-primary2;
 		opacity: 0.5;
 		strong {
-			font-family: $FontFamilyLatoBold;
+			font-family: $font-family-lato-bold;
 		}
 	}
 }
@@ -546,9 +542,9 @@
 		}
 		.long-text {
 			@extend p;
-			line-height: $lineHeight2;
+			line-height: $line-height2;
 			font-size: $font-size-h5;
-			font-family: $FontFamilyLatoRegular;
+			font-family: $font-family-lato-regular;
 			word-break: break-word;
 			//margin-bottom: 0.5em;
 			h1 {
@@ -560,7 +556,7 @@
 				cursor: pointer;
 			}
 			strong {
-				font-family: $FontFamilyLatoBold;
+				font-family: $font-family-lato-bold;
 			}
 			em,
 			i {
@@ -573,7 +569,7 @@
 					//margin: 0 0 0.35em 0;
 					//list-style-type: disc;
 					padding-left: 0;
-					font-family: $FontFamilyLatoRegular;
+					font-family: $font-family-lato-regular;
 				}
 			}
 
@@ -705,7 +701,7 @@
 				line-height: 26px;
 				color: $color-primary1;
 				font-size: $font-size-h5;
-				font-family: $FontFamilyLatoBold;
+				font-family: $font-family-lato-bold;
 				svg {
 					width: 16px;
 					height: 16px;
@@ -722,8 +718,8 @@
 				margin-top: 0.83em;
 
 				.MuiChip-label {
-					line-height: $lineHeight5;
-					font-family: $FontFamilyLatoBold;
+					line-height: $line-height5;
+					font-family: $font-family-lato-bold;
 					padding-left: 0.58em;
 					padding-right: 0.58em;
 					opacity: 0.5;
@@ -742,8 +738,8 @@
 			li {
 				padding: 0 0 0.25em;
 				font-size: $font-size-h6;
-				font-family: $FontFamilyLatoMedium;
-				line-height: $lineHeight5;
+				font-family: $font-family-lato-medium;
+				line-height: $line-height5;
 			}
 		}
 	}
@@ -767,7 +763,7 @@
 			color: $color-primary1;
 			padding: 0 1.5625em;
 			font-size: $font-size-h6;
-			font-family: $FontFamilyLatoMedium;
+			font-family: $font-family-lato-medium;
 			background: $color-white;
 			&:hover {
 				background: $color-white;

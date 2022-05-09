@@ -10,9 +10,9 @@
 		padding: 0;
 		li {
 			font-size: $font-size-base;
-			font-family: $FontFamilyLatoSemibold;
-			min-height: $headerHeight;
-			min-width: $headerHeight;
+			font-family: $font-family-lato-semibold;
+			min-height: $header-height;
+			min-width: $header-height;
 			position: relative;
 			a {
 				color: $color-primary2;
@@ -64,7 +64,7 @@
 					height: 3px;
 					background-color: $color-primary1;
 					content: '';
-					width: $fullWidth;
+					width: $full-width;
 				}
 				svg {
 					path {

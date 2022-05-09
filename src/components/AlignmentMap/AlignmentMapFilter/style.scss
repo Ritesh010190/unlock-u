@@ -17,7 +17,7 @@
 					overflow: hidden;
 					text-overflow: ellipsis;
 					white-space: nowrap;
-					font-family: $FontFamilyLatoMedium;
+					font-family: $font-family-lato-medium;
 				}
 				button {
 					margin-left: 0.4375em;
@@ -45,7 +45,7 @@
 						font-size: $font-size-h5;
 						color: $color-primary2;
 						text-decoration: none;
-						font-family: $FontFamilyLatoMedium;
+						font-family: $font-family-lato-medium;
 					}
 				}
 			}
@@ -116,7 +116,7 @@
 					margin-left: 9px;
 					.detail {
 						line-height: 1;
-						font-family: $FontFamilyLatoMedium;
+						font-family: $font-family-lato-medium;
 					}
 					.name {
 						font-size: 14px;
@@ -137,7 +137,7 @@
 	}
 	.MuiTypography-body2 {
 		padding-bottom: 0em;
-		font-family: $FontFamilyLatoMedium;
+		font-family: $font-family-lato-medium;
 	}
 	ul {
 		li {
@@ -260,7 +260,7 @@
 						background: $color-white;
 						color: $color-primary2;
 						font-size: $font-size-h6;
-						font-family: $FontFamilyLatoMedium;
+						font-family: $font-family-lato-medium;
 						line-height: 18px;
 					}
 					.Mui-checked + .MuiFormControlLabel-label {

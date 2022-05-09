@@ -103,8 +103,8 @@
 						> span {
 							transform: rotate(0);
 							font-size: $font-size-base;
-							font-family: $FontFamilyLatoMedium;
-							line-height: $lineHeight2;
+							font-family: $font-family-lato-medium;
+							line-height: $line-height2;
 							color: $color-primary2;
 							padding: 0 0.625em;
 							@include flex;

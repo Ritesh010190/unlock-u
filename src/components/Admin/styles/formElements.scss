@@ -27,7 +27,7 @@ body.admin-body-class {
 			position: static;
 			transform: unset;
 			font-size: $font-size-h5;
-			line-height: $lineHeight4;
+			line-height: $line-height4;
 			color: $color-primary2;
 			@include flex;
 			@include align-items(center);
@@ -50,10 +50,10 @@ body.admin-body-class {
 		.MuiInputBase-input,
 		.MuiAutocomplete-inputRoot[class*='MuiInput-root'] .MuiAutocomplete-input:first-child {
 			padding: 14px 0;
-			font-family: $FontFamilyLatoRegular !important;
+			font-family: $font-family-lato-regular !important;
 			font-size: $font-size-base;
 			color: $color-primary2;
-			line-height: $lineHeight2;
+			line-height: $line-height2;
 			height: auto;
 			@include border-radius(6px);
 			@include transition(0.25s);
@@ -117,7 +117,7 @@ body.admin-body-class {
 			padding: 0.417em 1em;
 			margin: 0;
 			color: $color-text-info;
-			font-family: $FontFamilyLatoBold;
+			font-family: $font-family-lato-bold;
 			background: $color-bg-info;
 			border: 1px solid $color-border-info;
 			@include border-radius(6px);
@@ -376,10 +376,10 @@ body.admin-body-class {
 	.note-text {
 		padding: 3.75em;
 		.MuiTypography-subtitle1 {
-			font-family: $FontFamilyLatoMedium;
+			font-family: $font-family-lato-medium;
 			font-style: italic;
 			strong {
-				font-family: $FontFamilyLatoBold;
+				font-family: $font-family-lato-bold;
 			}
 		}
 	}
@@ -403,7 +403,7 @@ body.admin-body-class {
 			li {
 				padding: 0.875em 1.25em;
 				font-size: $font-size-base;
-				line-height: $lineHeight2;
+				line-height: $line-height2;
 				color: $color-primary2;
 				border-bottom: 1.4px solid $color-hover;
 				&:last-child {
@@ -450,7 +450,7 @@ body.admin-body-class {
 		}
 		.dropdown-default__placeholder {
 			color: $color-primary2-light5;
-			font-family: $FontFamilyLatoRegular;
+			font-family: $font-family-lato-regular;
 		}
 		.dropdown-default__indicators {
 			.dropdown-default__indicator-separator,
@@ -478,7 +478,7 @@ body.admin-body-class {
 		}
 		.MuiTypography-body2 {
 			color: $color-secondary1;
-			font-family: $FontFamilyLatoBold;
+			font-family: $font-family-lato-bold;
 			white-space: normal;
 		}
 	}
@@ -515,7 +515,7 @@ body.admin-body-class {
 				}
 				.MuiTypography-body2 {
 					color: $color-secondary1;
-					font-family: $FontFamilyLatoBold;
+					font-family: $font-family-lato-bold;
 					white-space: normal;
 				}
 				&:hover {
@@ -600,7 +600,7 @@ body.admin-body-class {
 	}
 	.MuiTypography-subtitle1 {
 		color: $color-primary2 !important;
-		font-family: $FontFamilyLatoRegular !important;
+		font-family: $font-family-lato-regular !important;
 		margin: 0px !important;
 	}
 	.MuiPickersMonth-monthSelected {
@@ -636,7 +636,7 @@ body.admin-body-class {
 .days-short-text {
 	font-size: $font-size-h6;
 	color: $color-primary2-light5;
-	font-family: $FontFamilyLatoRegular;
+	font-family: $font-family-lato-regular;
 	line-height: 12px;
 	display: inline-block;
 	margin-left: 5px;

@@ -397,7 +397,7 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 						</Box>
 					</Box>
 					{sourceContributor && sourceContributor?.krAssignerMessage && (
-						<Box className='message-trail'>
+						<Box className='message-trail drawer-input-field'>
 							<Typography className='message-trail-label'>Message</Typography>
 							<List className='message-trail-first-label' component='ul'>
 								<ListItem className='first-label-row'>

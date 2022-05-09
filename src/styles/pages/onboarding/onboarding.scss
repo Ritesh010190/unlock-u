@@ -82,13 +82,13 @@
 			z-index: 99;
 			font-size: 1em;
 			line-height: 1.25em;
-			font-family: $FontFamilyLatoRegular;
+			font-family: $font-family-lato-regular;
 			color: $color-white;
 			width: auto;
 			&:before,
 			&:after {
 				content: '';
-				font-family: $FontFamilyLatoRegular;
+				font-family: $font-family-lato-regular;
 				background: url(../../../images/slick-arrow.svg) no-repeat 0 center;
 				width: 0.5em;
 				height: 20px;
@@ -136,7 +136,7 @@
 					position: relative;
 					.MuiTypography-body1 {
 						font-size: $font-size-p-body1;
-						line-height: $lineHeight2;
+						line-height: $line-height2;
 						&.top-space {
 							margin-top: 1.25em;
 						}
@@ -151,7 +151,7 @@
 						.MuiTypography-body1 {
 							font-size: $font-size-subtitle2;
 							color: $color-primary2-light5;
-							font-family: $FontOther;
+							font-family: $font-family-other;
 							font-weight: bold;
 							padding-right: 0.5em;
 						}
@@ -284,7 +284,7 @@
 						.MuiTypography-body1 {
 							font-size: $font-size-subtitle2;
 							color: $color-primary2-light5;
-							font-family: $FontOther;
+							font-family: $font-family-other;
 							font-weight: bold;
 							padding-right: 0.5em;
 						}
@@ -307,7 +307,7 @@
 						.MuiTypography-body1 {
 							font-size: $font-size-subtitle2;
 							color: $color-primary2-light5;
-							font-family: $FontOther;
+							font-family: $font-family-other;
 							font-weight: bold;
 							padding-right: 0.5em;
 							line-height: 0.9375em;

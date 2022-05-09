@@ -69,14 +69,14 @@ $color-checked-in-missed: #d7d7d7;
 $color-editor-bar: #fafafa;
 $color-bubble: rgba(227, 242, 250, 0.9);
 
-$FontFamilyLatoThin: 'Lato-Thin';
-$FontFamilyLatoRegular: 'Lato-Regular';
-$FontFamilyLatoMedium: 'Lato-Medium';
-$FontFamilyLatoSemibold: 'Lato-Semibold';
-$FontFamilyLatoBold: 'Lato-Bold';
-$FontFamilyLatoBlack: 'Lato-Black';
+$font-family-lato-thin: 'Lato-Thin';
+$font-family-lato-regular: 'Lato-Regular';
+$font-family-lato-medium: 'Lato-Medium';
+$font-family-lato-semibold: 'Lato-Semibold';
+$font-family-lato-bold: 'Lato-Bold';
+$font-family-lato-black: 'Lato-Black';
 
-$FontOther: 'indie_flowerregular';
+$font-family-other: 'indie_flowerregular';
 
 $font-size-base: 16px;
 $font-size-h1: 26px;
@@ -90,11 +90,11 @@ $font-size-p-body2: $font-size-h6;
 $font-size-subtitle1: $font-size-h5;
 $font-size-subtitle2: 10px;
 
-$lineHeight1: 30px;
-$lineHeight2: 22px;
-$lineHeight3: 20px;
-$lineHeight4: 18px;
-$lineHeight5: 16px;
+$line-height1: 30px;
+$line-height2: 22px;
+$line-height3: 20px;
+$line-height4: 18px;
+$line-height5: 16px;
 
-$fullWidth: 100%;
-$headerHeight: 64px;
+$full-width: 100%;
+$header-height: 64px;

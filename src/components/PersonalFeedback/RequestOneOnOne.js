@@ -189,7 +189,7 @@ const RequestOneOnOne = (props) => {
 
 	return (
 		<form className='okr-form-fields' noValidate autoComplete='off'>
-			<FormControl className='assign-contributor' variant='outlined' style={{ width: '100%' }}>
+			<FormControl className='user-quick-search-type2 drawer-field-bottom' variant='outlined' style={{ width: '100%' }}>
 				<AssignContributor
 					{...props}
 					goal={goal}

@@ -78,10 +78,10 @@ export const KrDeclineAttributesDetail: React.FC<any> = (props) => {
 	}, []);
 
 	return (
-		<Box className='okr-drawer-content'>
-			<Box className='okr-drawer-content-inner'>
-				<form className='okr-attributes-form kr-decline-form' noValidate autoComplete='off'>
-					<Box className='decline-kr-row user-info'>
+		<Box className='drawer-inner-content'>
+			<Box className='drawer-title-panel'>
+				<form className='drawer-form-fields kr-decline-form' noValidate autoComplete='off'>
+					<Box className='drawer-content-head user-info'>
 						<Box className='user-img'>
 							{sourceContributor && sourceContributor?.imagePath ? (
 								<Avatar alt={getFullName(sourceContributor)} src={sourceContributor?.imagePath} />
@@ -104,18 +104,18 @@ export const KrDeclineAttributesDetail: React.FC<any> = (props) => {
 						</Box>
 					</Box>
 					{orphanKRData?.assignmentTypeId === Enums.TWO ? (
-						<Box className='decline-kr-row'>
+						<Box className='drawer-input-field'>
 							<FormLabel component='legend'>Objective</FormLabel>
 							<Typography>{orphanKRData?.objectiveName}</Typography>
 						</Box>
 					) : (
 						<></>
 					)}
-					<Box className='decline-kr-row'>
+					<Box className='drawer-input-field'>
 						<FormLabel component='legend'>Key Result</FormLabel>
 						<Typography>{orphanKRData?.keyDescription}</Typography>
 					</Box>
-					<Box className='kr-field-row kr-measure-unit'>
+					<Box className='drawer-input-field kr-measure-unit'>
 						<FormLabel component='legend'>Assigned progress</FormLabel>
 						<Box display='flex'>
 							<OKRButton
@@ -191,7 +191,7 @@ export const KrDeclineAttributesDetail: React.FC<any> = (props) => {
 						<AnimatedIcon className='' width='358' type='image/svg+xml' alt='Decline' imagePath={DeclineImage} />
 					</Box> */}
 					{sourceContributor && sourceContributor?.krAssignerMessage && (
-						<Box className='message-trail'>
+						<Box className='message-trail drawer-input-field'>
 							<Typography className='message-trail-label'>Message</Typography>
 							<List className='message-trail-first-label' component='ul'>
 								<ListItem className='first-label-row'>
@@ -225,7 +225,8 @@ export const KrDeclineAttributesDetail: React.FC<any> = (props) => {
 							</List>
 						</Box>
 					)}
-					<Box className='kr-field-row'>
+
+					<Box className='drawer-input-field'>
 						<TextField
 							className='kr-text-field'
 							value={declineMessage}

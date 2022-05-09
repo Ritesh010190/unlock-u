@@ -20,6 +20,7 @@
 @import './components/listPanelHead';
 @import './components/userInfoLabel';
 @import './components/searchPopover';
+@import './components/listThreeColumn';
 
 //pages
 @import './layout/drawer';
@@ -87,10 +88,10 @@ input::placeholder {
 body {
 	// 	.MuiInputBase-root,
 	// 	.MuiInputBase-input {
-	// 		font-family: $FontFamilyLatoRegular;
+	// 		font-family: $font-family-lato-regular;
 	// 		font-size: $font-size-base;
 	// 		color: $color-primary2;
-	// 		line-height: $lineHeight2;
+	// 		line-height: $line-height2;
 	// 		height: auto;
 	// 	}
 	// 	.MuiInputBase-input {
@@ -107,12 +108,12 @@ body {
 
 	// 	.MuiPickersCalendarHeader-dayLabel {
 	// 		color: $otherColor17;
-	// 		font-family: $FontFamilyLatoMedium;
+	// 		font-family: $font-family-lato-medium;
 	// 	}
 	// 	.MuiPickersDay-day {
 	// 		.MuiTypography-body2 {
 	// 			color: $color-primary2;
-	// 			font-family: $FontFamilyLatoMedium;
+	// 			font-family: $font-family-lato-medium;
 	// 		}
 	// 	}
 	// 	.MuiPickersDay-dayDisabled {
@@ -202,7 +203,7 @@ body {
 	// 		background: $otherColor37;
 	// 		.MuiChip-label {
 	// 			font-size: $font-size-h6;
-	// 			font-family: $FontFamilyLatoBold;
+	// 			font-family: $font-family-lato-bold;
 	// 		}
 	// 	}
 
@@ -210,7 +211,7 @@ body {
 		background: $color-bg-info;
 		color: $color-tags;
 		font-size: $font-size-h6;
-		font-family: $FontFamilyLatoBold;
+		font-family: $font-family-lato-bold;
 		width: 30px;
 		height: 30px;
 	}
@@ -275,7 +276,7 @@ body {
 .main-wrapper {
 	max-width: 100%;
 	min-height: calc(100vh + 3em);
-	padding: $headerHeight 0 3em;
+	padding: $header-height 0 3em;
 	position: relative;
 	z-index: 1;
 }
@@ -560,7 +561,7 @@ body {
 					margin-right: 0em;
 				}
 				.MuiTypography-h5 {
-					font-family: $FontFamilyLatoRegular;
+					font-family: $font-family-lato-regular;
 				}
 				.MuiListItemAvatar-root {
 					min-width: auto;
@@ -569,7 +570,7 @@ body {
 						height: 24px;
 						margin-right: 0.357em;
 						font-size: $font-size-subtitle2;
-						font-family: $FontFamilyLatoBold;
+						font-family: $font-family-lato-bold;
 					}
 				}
 			}
@@ -909,7 +910,7 @@ body {
 			background-repeat: no-repeat;
 			box-shadow: 0px 25px 20px $color-primary2-light3;
 			@include border-radius(6px);
-			font-family: $FontFamilyLatoRegular;
+			font-family: $font-family-lato-regular;
 			font-size: $font-size-base;
 			color: $color-white;
 			min-height: 4.875em;
@@ -1008,7 +1009,7 @@ body {
 			.rbt-input-main {
 				padding-left: 5em;
 				border: none;
-				font-family: $FontFamilyLatoRegular;
+				font-family: $font-family-lato-regular;
 				line-height: 2.5em;
 				background-color: transparent;
 				width: calc(100% - 1em);
@@ -1094,31 +1095,9 @@ body {
 	animation-delay: -0.16s;
 }
 
-.virtualAlignment {
-	.objectiveName {
-		.objectiveDetails {
-			display: flex;
-			@include align-items(center);
-			img {
-				margin-right: 0.5em;
-			}
-		}
-		margin-bottom: 1em;
-		.tags {
-			margin-top: 0.5em;
-			margin-left: 1.75em;
-			button {
-				margin-right: 0.625em;
-			}
-		}
-	}
-}
-
 .alignmentListWrapper {
 	margin-left: 1.8em;
-	.teams-chips {
-		margin-top: 0.25em;
-	}
+
 	.okr-list-panel-head,
 	.user-listing-content {
 		padding-left: 0;
@@ -1179,7 +1158,7 @@ body {
 		.back-btn {
 			padding: 0;
 			font-size: $font-size-h6;
-			font-family: $FontFamilyLatoMedium;
+			font-family: $font-family-lato-medium;
 			color: $color-primary1;
 			svg {
 				margin-right: 0.375em;
@@ -1191,9 +1170,9 @@ body {
 		.btn-link {
 			margin: 0;
 			font-size: $font-size-h6;
-			font-family: $FontFamilyLatoMedium;
+			font-family: $font-family-lato-medium;
 			height: auto;
-			line-height: $lineHeight5;
+			line-height: $line-height5;
 			svg {
 				width: 14px;
 				height: 14px;
@@ -1293,7 +1272,7 @@ body {
 					@include align-items(center);
 					margin: 0;
 					.MuiTypography-body1 {
-						font-family: $FontFamilyLatoMedium;
+						font-family: $font-family-lato-medium;
 					}
 					.MuiListItemText-secondary {
 						padding: 0 0.625em 0 0.625em;
@@ -1301,7 +1280,7 @@ body {
 						background: $color-primary2-light2;
 						font-size: 10px;
 						line-height: 16px;
-						font-family: $FontFamilyLatoMedium;
+						font-family: $font-family-lato-medium;
 						border-radius: 0.1875em;
 						margin-left: 0.625em;
 						letter-spacing: 0.1px;
@@ -1331,9 +1310,6 @@ body {
 				@include flex;
 				@include justify-content(center);
 				flex-direction: column;
-				.teams-chips {
-					margin-top: 0.25em;
-				}
 			}
 		}
 	}
@@ -1458,7 +1434,7 @@ body {
 					background: $color-white;
 					border: 1px solid $color-input-field;
 					font-size: 12px;
-					font-family: $FontFamilyLatoMedium;
+					font-family: $font-family-lato-medium;
 				}
 				li {
 					button {
@@ -1541,7 +1517,7 @@ body {
 		background: $color-primary2-light2;
 		font-size: 10px;
 		line-height: 16px;
-		font-family: $FontFamilyLatoMedium;
+		font-family: $font-family-lato-medium;
 		border-radius: 0.1875em;
 		margin-left: 0.625em;
 		letter-spacing: 0.1px;
@@ -1676,80 +1652,5 @@ body {
 		opacity: 0;
 		left: 50%;
 		top: 50%;
-	}
-}
-
-/**user css for virtual link**/
-.okr-drawer-content.virtualAlignment {
-	.okr-list-panel-head {
-		padding: 0.5em 0;
-	}
-	.user-listing-content {
-		background-color: $color-white;
-		padding: 1em 0;
-		border-radius: 6px;
-		margin-bottom: 0.75em;
-		position: relative;
-		transition: transform 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
-		transition: transform 0.2s, filter 0.2s, box-shadow 0.4s;
-		transition: transform 0.2s, filter 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
-		z-index: 1;
-		.user-details {
-			@include flex;
-			overflow: hidden;
-			.user-details-content {
-				overflow: hidden;
-				p {
-					overflow: hidden;
-					text-overflow: ellipsis;
-				}
-			}
-		}
-		ul {
-			@include flex;
-			padding: 0;
-			li {
-				padding: 0;
-				flex: auto;
-				&.user-col3 {
-					@include flex;
-				}
-				.MuiAvatar-root {
-					margin-right: 0.5em;
-					width: 2.15em;
-					height: 2.15em;
-					font-size: 1em;
-				}
-				&.user-col7 {
-					button {
-						min-width: auto;
-						width: 2.25em;
-						height: 2.25em;
-						@include border-radius(100%);
-						&.unlock-purple-btn {
-							svg {
-								path {
-									fill: $color-keyword-highlighter;
-								}
-							}
-						}
-					}
-				}
-			}
-		}
-		&:hover {
-			box-shadow: 0 0 12px 0 rgba(0, 0, 0, 0.05);
-			transform: translateY(-4px);
-		}
-		&.virtualAlignmentList {
-			border-bottom: 1px solid $color-input-fieldLight1;
-			&:hover {
-				@include box-shadow(none);
-				transform: none;
-			}
-			&:last-child {
-				border-bottom: 0 none;
-			}
-		}
 	}
 }

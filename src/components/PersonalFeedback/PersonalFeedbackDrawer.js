@@ -72,7 +72,7 @@ const PersonalFeedbackDrawer = (props) => {
 	return (
 		<Fragment>
 			<Drawer
-				className='okr-drawer'
+				className='main-drawer-panel drawer-no-footer'
 				anchor='right'
 				open={props.open}
 				onEscapeKeyDown={handleDrawerConfirmation}
@@ -82,8 +82,8 @@ const PersonalFeedbackDrawer = (props) => {
 				<IconButton className='drawer-close-btn' onClick={(e) => handleDrawerConfirmation(e)}>
 					<RightArrowIcon />
 				</IconButton>
-				<div className='okr-drawer-area'>
-					<div className='drawer-head'>
+				<div className='drawer-area'>
+					<div className='drawer-head drawer-head-tabs'>
 						{type === 'viewPersonalFeedback' && <Typography variant='h3'>{t('viewFeedbackPF')}</Typography>}
 						{type === 'givePersonalFeedback' &&
 							(loggedInUser && !Boolean(props.feedbackData) ? (
@@ -92,7 +92,7 @@ const PersonalFeedbackDrawer = (props) => {
 									onChange={(e, value) => changeTabValue(value)}
 									TabIndicatorProps={{ style: { background: '#39A3FA' } }}
 									textColor='primary'
-									className='drawer-tabs'
+									className='okr-tabs drawer-tabs'
 									centered
 								>
 									<Tab key={'givePersonalFeedback'} label={t('givePF')} />
@@ -108,7 +108,7 @@ const PersonalFeedbackDrawer = (props) => {
 									onChange={(e, value) => changeTabValue(value)}
 									TabIndicatorProps={{ style: { background: '#39A3FA' } }}
 									textColor='primary'
-									className='drawer-tabs'
+									className='okr-tabs drawer-tabs'
 									centered
 								>
 									<Tab key={'askPersonalFeedback'} label={t('askPF')} />
@@ -129,9 +129,10 @@ const PersonalFeedbackDrawer = (props) => {
 						)}
 					</div>
 					{loader && <LinearLoader data={true} />}
-					<div className='okr-drawer-content' id='custom-scroll' ref={givenListRef}>
-						<div className='okr-drawer-content-inner'>
-							<div className='okr-drawer-form-area'>
+
+					<div className='drawer-content' id='custom-scroll' ref={givenListRef}>
+						<div className='drawer-inner-content '>
+							<div className='okr-drawer-form-area drawer-title-panel'>
 								{type === 'viewPersonalFeedback' && (
 									<ViewPersonalFeedback
 										{...props}

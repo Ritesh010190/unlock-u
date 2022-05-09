@@ -9,7 +9,7 @@
 .main-wrapper {
 	max-width: 100%;
 	min-height: calc(100vh + 3em);
-	padding: $headerHeight 0 3em;
+	padding: $header-height 0 3em;
 	position: relative;
 	z-index: 1;
 	.page-content-wrapper {
@@ -22,11 +22,11 @@
 
 /*matrial overwrite css*/
 body.admin-body-class {
-	font-family: $FontFamilyLatoRegular;
-	line-height: $lineHeight2;
+	font-family: $font-family-lato-regular;
+	line-height: $line-height2;
 	background: $color-secondary2;
 	.MuiAvatar-colorDefault {
-		font-family: $FontFamilyLatoRegular;
+		font-family: $font-family-lato-regular;
 	}
 	.MuiListItemIcon-root {
 		min-width: auto;
@@ -43,8 +43,8 @@ body.admin-body-class {
 		height: auto;
 		.MuiChip-label {
 			font-size: $font-size-subtitle2;
-			font-family: $FontFamilyLatoBold;
-			line-height: $lineHeight3;
+			font-family: $font-family-lato-bold;
+			line-height: $line-height3;
 			padding: 0px;
 			display: block;
 			text-align: center;
@@ -69,7 +69,7 @@ body.admin-body-class {
 				border: 1.4px solid $color-white;
 				color: $color-threshold;
 				background: $color-secondary2;
-				font-family: $FontFamilyLatoBold;
+				font-family: $font-family-lato-bold;
 				font-size: $font-size-subtitle2;
 				line-height: 24px;
 				width: 26px;
@@ -104,7 +104,7 @@ body.admin-body-class {
 			}
 			.MuiChip-label {
 				font-size: $font-size-h6;
-				line-height: $lineHeight5;
+				line-height: $line-height5;
 				color: $color-threshold;
 				margin: 0;
 			}
@@ -287,7 +287,7 @@ body.admin-body-class {
 					text-transform: uppercase;
 					color: $color-primary1;
 					font-size: $font-size-h6;
-					font-family: $FontFamilyLatoBold;
+					font-family: $font-family-lato-bold;
 					text-decoration: none;
 					svg {
 						margin-right: 0.25em;
@@ -354,7 +354,7 @@ body.admin-body-class {
 							margin: 0px;
 							padding-bottom: 0;
 							strong {
-								font-family: $FontFamilyLatoBold;
+								font-family: $font-family-lato-bold;
 							}
 						}
 						.delete-confirm-text {

@@ -511,7 +511,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 			<Box>
 				<form className='drawer-form-fields' noValidate autoComplete='off'>
 					{type === 2 && contributorDetail && contributorDetail.length && contributorDetail[0]?.firstName && (
-						<Box className='teams-details'>
+						<Box className='drawer-field-bottom'>
 							<Box className='user-info'>
 								<UserAvatarGroup
 									contributorDetails={contributorDetail}
