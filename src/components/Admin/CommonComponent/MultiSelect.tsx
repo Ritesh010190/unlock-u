@@ -62,7 +62,7 @@ export const MultiSelect: React.FC<any> = (props) => {
 						)}
 					</Box>
 					<Box className='search-user-info'>
-						{label.length > 25 ? (
+						{label?.length > 25 ? (
 							<Tooltip arrow title={label} aria-label='Team Name'>
 								<Typography
 									variant='h4'

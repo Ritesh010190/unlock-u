@@ -127,7 +127,7 @@ export default class RadialChart extends SampleBase {
 									<PointersDirective>
 										<PointerDirective
 											animation={{ enable: true }}
-											value={this.props.overAllProgress.myOrgMemberProgress}
+											value={this.props.overAllProgress.myOrgMemberProgress || 50}
 											radius='120%'
 											color={this.props.color3}
 											pointerWidth={20}
@@ -172,7 +172,7 @@ export default class RadialChart extends SampleBase {
 										/>
 										<PointerDirective
 											animation={{ enable: true }}
-											value={this.props.overAllProgress.myTeamMemberProgress}
+											value={this.props.overAllProgress.myTeamMemberProgress || 50}
 											radius='95%'
 											color={this.props.color2}
 											pointerWidth={20}
@@ -183,13 +183,11 @@ export default class RadialChart extends SampleBase {
 											animation={{ enable: true }}
 											value={this.props.overAllProgress.myProgress}
 											radius='70%'
-											color={
-												this.props.checkedTeam && this.props.checkedTeam.length > 0
+											color={this.props.checkedTeam && this.props.checkedTeam.length > 0
+												? this.props.checkedTeam[0].backGroundColorCode
 													? this.props.checkedTeam[0].backGroundColorCode
-														? this.props.checkedTeam[0].backGroundColorCode
-														: this.props.color1
 													: this.props.color1
-											}
+												: this.props.color1}
 											pointerWidth={20}
 											type='RangeBar'
 											roundedCornerRadius={this.props.overAllProgress.myProgress !== 100 ? 15 : 0}
@@ -202,10 +200,14 @@ export default class RadialChart extends SampleBase {
 				</Box>
 				<Box className={`radial-legend ${this.props.teamOkrProgress ? 'radial-legend-team' : ''}`}>
 					<List component='ul' disablePadding>
-						{!this.props.isTeamReport ? (
+						{this.props.isTeamReport ? (
 							<>
 								<ListItem>
-									<Typography className='legend-color' style={{ background: this.props.color1 }}></Typography>
+									<Typography className='legend-color' style={{ 
+											background: this.props.checkedTeam && this.props.checkedTeam.length > 0
+											? this.props.checkedTeam[0].backGroundColorCode
+											: this.props.color1
+										}}></Typography>
 									<Typography>{this.props.overAllProgress.myProgress}%</Typography>
 									<Typography variant='body2'>{this.props.labels[0]}</Typography>
 								</ListItem>
@@ -213,10 +215,7 @@ export default class RadialChart extends SampleBase {
 									<Typography
 										className='legend-color'
 										style={{
-											background:
-												this.props.checkedTeam && this.props.checkedTeam.length > 0
-													? this.props.checkedTeam[0].backGroundColorCode
-													: this.props.color2,
+											background: this.props.color2,
 										}}
 									></Typography>
 									<Typography>{this.props.overAllProgress.myTeamMemberProgress}%</Typography>
@@ -234,17 +233,17 @@ export default class RadialChart extends SampleBase {
 									<Typography
 										className='legend-color'
 										style={{
-											background:
-												this.props.checkedTeam && this.props.checkedTeam.length > 0
-													? this.props.checkedTeam[0].backGroundColorCode
-													: this.props.color1,
+											background: this.props.color1,
 										}}
 									></Typography>
 									<Typography>{this.props.overAllProgress.myProgress}%</Typography>
 									<Typography variant='body2'>{this.props.labels[0]}</Typography>
 								</ListItem>
 								<ListItem>
-									<Typography className='legend-color' style={{ background: this.props.color2 }}></Typography>
+									<Typography className='legend-color' style={{ background: 
+										this.props.checkedTeam && this.props.checkedTeam.length > 0 &&
+										this.props.checkedTeam[0].backGroundColorCode ? 
+										this.props.checkedTeam[0].backGroundColorCode : this.props.color2 }}></Typography>
 									<Typography>{this.props.overAllProgress.myTeamMemberProgress}%</Typography>
 									<Typography variant='body2'>{this.props.labels[1]}</Typography>
 								</ListItem>
