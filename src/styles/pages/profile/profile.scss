@@ -181,7 +181,11 @@
 	}
 }
 .image-edit-action {
-	padding: 3em 10.5% 2em;
+	padding: 1.5em 3.75em 2em;
+	.okr-form-action {
+		@include flex;
+		@include justify-content(space-between);
+	}
 }
 
 .image-edit-area {
