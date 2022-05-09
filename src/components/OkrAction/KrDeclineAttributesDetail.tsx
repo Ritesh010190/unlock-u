@@ -196,7 +196,7 @@ export const KrDeclineAttributesDetail: React.FC<any> = (props) => {
 							<List className='message-trail-first-label' component='ul'>
 								<ListItem className='first-label-row'>
 									<Box className='user-info'>
-										<Box className='user-info-img'>
+										<Box className='user-img'>
 											{sourceContributor?.imagePath ? (
 												<Avatar alt={getFullName(sourceContributor)} src={sourceContributor?.imagePath} />
 											) : (
@@ -212,10 +212,12 @@ export const KrDeclineAttributesDetail: React.FC<any> = (props) => {
 										</Box>
 										<Box className='user-info-details'>
 											<Typography variant='h4'>{getFullName(sourceContributor)}</Typography>
-											<Typography variant='subtitle2'>{`${sourceContributor?.designation}`}</Typography>
-											<Typography variant='body2'>{`Received on ${getMonthDate(
-												sourceContributor?.createdOnAssigner || new Date()
-											)}`}</Typography>
+											<Box className='user-info-list'>
+												<Typography variant='subtitle2'>{`${sourceContributor?.designation}`}</Typography>
+												<Typography variant='subtitle2'>{`Received on ${getMonthDate(
+													sourceContributor?.createdOnAssigner || new Date()
+												)}`}</Typography>
+											</Box>
 										</Box>
 									</Box>
 									<Box className='user-message-description'>

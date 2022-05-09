@@ -606,14 +606,16 @@ export const KrContributorList: React.FC<any> = (props) => {
 																						)}
 																						<Box className='user-info-details'>
 																							<Typography variant='h4'>{`${expandContributor.firstName} ${expandContributor.lastName}`}</Typography>
-																							<Typography variant='subtitle2'>
-																								{expandContributor.designation}
-																							</Typography>
-																							<Typography variant='body2'>
-																								{t('receivedOn')}{' '}
-																								{expandContributor.createdOnAssigner &&
-																									getMonthDate(expandContributor.createdOnAssignee)}
-																							</Typography>
+																							<Box className='user-info-list'>
+																								<Typography variant='subtitle2'>
+																									{expandContributor.designation}
+																								</Typography>
+																								<Typography variant='subtitle2'>
+																									{t('receivedOn')}{' '}
+																									{expandContributor.createdOnAssigner &&
+																										getMonthDate(expandContributor.createdOnAssignee)}
+																								</Typography>
+																							</Box>
 																						</Box>
 																					</Box>
 																					<Box className='user-message-description'>
@@ -658,12 +660,14 @@ export const KrContributorList: React.FC<any> = (props) => {
 																				)}
 																				<Box className='user-info-details'>
 																					<Typography variant='h4'>{`${expandContributor.firstName} ${expandContributor.lastName}`}</Typography>
-																					<Typography variant='subtitle2'>{expandContributor.designation}</Typography>
-																					<Typography variant='body2'>
-																						{t('receivedOn')}{' '}
-																						{expandContributor.createdOnAssigner &&
-																							getMonthDate(expandContributor.createdOnAssignee)}
-																					</Typography>
+																					<Box className='user-info-list'>
+																						<Typography variant='subtitle2'>{expandContributor.designation}</Typography>
+																						<Typography variant='subtitle2'>
+																							{t('receivedOn')}{' '}
+																							{expandContributor.createdOnAssigner &&
+																								getMonthDate(expandContributor.createdOnAssignee)}
+																						</Typography>
+																					</Box>
 																				</Box>
 																			</Box>
 																			<Box className='user-message-description'>

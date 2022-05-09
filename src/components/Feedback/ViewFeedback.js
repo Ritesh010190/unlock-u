@@ -240,7 +240,7 @@ export default function ViewFeedback(props) {
 								)}
 							</Box>
 						)}
-						<Box className='feedback-comments-area view-feedback-area'>
+						<Box className='feedback-comments-area view-feedback-area '>
 							{feedbackData.feedbackResponses && feedbackData.feedbackResponses.length > 0 ? (
 								feedbackData.feedbackResponses.map((feedback) => (
 									<Box
