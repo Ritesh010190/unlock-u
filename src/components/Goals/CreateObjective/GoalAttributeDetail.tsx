@@ -1,26 +1,8 @@
 import React, { Fragment, useEffect, useRef, useState } from 'react';
-import {
-	Box,
-	FormLabel,
-	Switch,
-	Typography,
-	TextField,
-	Grid,
-	Button,
-	Collapse,
-	ButtonGroup,
-	ListItemAvatar,
-	ListItemText,
-	Avatar,
-	Tooltip,
-	Select,
-	MenuItem,
-} from '@material-ui/core';
+import { Box, FormLabel, Typography, TextField, ButtonGroup, Avatar, Tooltip } from '@material-ui/core';
 import DatePicker from '../../Common/DatePicker';
 import {
-	AddIconSvg,
 	AspirationalIcon,
-	DashIcon,
 	IndividualIcon,
 	CommittedIcon,
 	TeamIcon,
@@ -99,11 +81,9 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const [linkObjectiveOpen, setLinkObjectiveOpen] = useState<boolean>(false);
 	const [linkedObjectiveData, setLinkedObjectiveData] = useState<any[]>([]);
 	const [linkObjectiveLoading, setlinkObjectiveLoading] = useState<boolean>(false);
-
 	const [linkObjectiveUserAnchorEl, setLinkObjectiveUserAnchorEl] = useState<HTMLElement | null>(null);
 	const [linkObjectiveUserOpen, setLinkObjectiveUserOpen] = useState<boolean>(false);
 	const [isLinkObjectiveInitiated, setIsLinkObjectiveInitiated] = useState<boolean>(false);
-
 	const [currentValue, setCurrentValue] = useState(0);
 	const [nature, setNature] = useState<number>(0);
 	const [otherTeams, setOtherTeams] = useState<number>(0);
@@ -1220,63 +1200,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							/>
 						</Box>
 
-						{/* Select Nature field */}
-						{/* {okrMasterData && okrMasterData.okrNature && okrMasterData.okrNature.length > 0 && (
-							<Box className='okr-nature-field'>
-								<FormLabel component='legend'>{t('natureOfOkr')}</FormLabel>
-								<Select
-									onChange={handleNatureOfOkr}
-									value={nature}
-									displayEmpty
-									id='natureOfOkr'
-									style={{ width: 318 }}
-									MenuProps={{
-										anchorOrigin: {
-											vertical: 'top',
-											horizontal: 'left',
-										},
-										transformOrigin: {
-											vertical: 'top',
-											horizontal: 'left',
-										},
-										PopoverClasses: { paper: 'okr-nature-menu' },
-										getContentAnchorEl: null,
-									}}
-									renderValue={(selected) => {
-										if (!selected) {
-											return (
-												<MenuItem value={0} className='okr-nature-menulist' disabled>
-													<em>{t('selectFromListDots')}</em>
-												</MenuItem>
-											);
-										} else {
-											return okrMasterData.okrNature.map(
-												(item: any, index: any) => selected === item.okrNatureId && <Typography>{item.name}</Typography>
-											);
-										}
-									}}
-								>
-									{okrMasterData.okrNature.map((item: any, index: any) => (
-										<MenuItem key={index} value={item.okrNatureId} className='okr-nature-menulist'>
-											{item.okrNatureId === 1 ? (
-												<AspirationalIcon />
-											) : item.okrNatureId === 2 ? (
-												<CommittedIcon />
-											) : (
-												<CommittedIcon />
-											)}
-											<Box>
-												<Typography>{item.name}</Typography>
-												<Typography variant='body2'>{item.description}</Typography>
-											</Box>
-										</MenuItem>
-									))}
-								</Select>
-								{goalAttrDateError.type === 'natureError' && (
-									<span className='error-span'>{goalAttrDateError.error}</span>
-								)}
-							</Box>
-						)} */}
 						{okrMasterData && okrMasterData.okrNature && okrMasterData.okrNature.length > 0 && (
 							<Box className='drawer-input-field'>
 								<Box className='okr-assign-btn-grp'>
@@ -1547,147 +1470,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
                                                                 )} */}
 																</Box>
 															</Fragment>
-
-															{
-																// goalsAttribute && goalsAttribute.owner && goalsAttribute.ownerFirstName && (
-																// 	<Fragment>
-																// 		<Box
-																// 			className={`teams-listing ${
-																// 				goalsAttribute.goalTypeId === 1 && selectedTeams.length > 0
-																// 					? 'dropdown-active'
-																// 					: ''
-																// 			}`}
-																// 		>
-																// 			<Box className='owner-info'>
-																// 				<ListItemAvatar>
-																// 					{goalsAttribute.ownerImagePath ? (
-																// 						<Avatar
-																// 							className='avatar-default'
-																// 							alt={`${goalsAttribute.ownerFirstName} ${goalsAttribute.ownerLastName}`}
-																// 							src={goalsAttribute.ownerImagePath}
-																// 						/>
-																// 					) : (
-																// 						<Avatar
-																// 						// style={{
-																// 						// 	backgroundColor: getRandomBackgroundColor(
-																// 						// 		goalsAttribute.backGroundColorCode
-																// 						// 	),
-																// 						// 	color: getRandomColor(goalsAttribute.colorCode),
-																// 						// }}
-																// 						>
-																// 							{getUserName({
-																// 								firstName: goalsAttribute.ownerFirstName,
-																// 								lastName: goalsAttribute.ownerLastName,
-																// 								fullName: '',
-																// 							})}
-																// 						</Avatar>
-																// 					)}
-																// 				</ListItemAvatar>
-																// 				<Box className='contributor-info'>
-																// 					<ListItemText
-																// 						className='contributor-name myself-owner'
-																// 						primary={`${goalsAttribute.ownerFirstName} ${goalsAttribute.ownerLastName}`}
-																// 						secondary={
-																// 							loggedInUserDetail.employeeId === goalsAttribute.owner && (
-																// 								<Typography variant='body2'>{t('mySelfLabel')}</Typography>
-																// 							)
-																// 						}
-																// 					/>
-																// 					<Typography variant='body2'>{goalsAttribute.ownerDesignation}</Typography>
-																// 				</Box>
-																// 			</Box>
-																// 			{/* {goalsAttribute.goalTypeId === 1 &&
-																// 	selectedTeams.length > 0 &&
-																// 	goalsAttribute.isCoach !== true ? (
-																// 		goalsAttribute.goalObjectiveId &&
-																// 		goalsAttribute?.goalObjectiveId !== 0 &&
-																// 		goalsAttribute.createdBy !== loggedInUserDetail.employeeId ? (
-																// 			''
-																// 		) : (
-																// 			<OKRButton
-																// 				icon={<DownFilledArrow />}
-																// 				handleClick={(event: any) => {
-																// 					setCustomStyle(false);
-																// 					setAddContributorAnchorEl(event.currentTarget);
-																// 					setAddContributorOpen(true);
-																// 					onHandleLinkOwnerClick();
-																// 				}}
-																// 			></OKRButton>
-																// 		)
-																// 	) : (
-																// 		<></>
-																// 	)} */}
-																// 		</Box>
-																// 	</Fragment>
-																// )
-																// : (
-																// 	<Fragment>
-																// 		<Box
-																// 			className={`teams-listing ${
-																// 				goalsAttribute.goalTypeId === 1 && selectedTeams.length > 0
-																// 					? 'dropdown-active'
-																// 					: ''
-																// 			}`}
-																// 		>
-																// 			<Box className='owner-info'>
-																// 				<ListItemAvatar>
-																// 					{loggedInUserDetail.imagePath ? (
-																// 						<Avatar
-																// 							className='avatar-default'
-																// 							alt={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
-																// 							src={loggedInUserDetail.imagePath}
-																// 						/>
-																// 					) : (
-																// 						<Avatar
-																// 							style={{
-																// 								backgroundColor: getRandomBackgroundColor(
-																// 									loggedInUserDetail.backGroundColorCode
-																// 								),
-																// 								color: getRandomColor(loggedInUserDetail.colorCode),
-																// 							}}
-																// 						>
-																// 							{getUserName({
-																// 								firstName: loggedInUserDetail.firstName,
-																// 								lastName: loggedInUserDetail.lastName,
-																// 								fullName: '',
-																// 							})}
-																// 						</Avatar>
-																// 					)}
-																// 				</ListItemAvatar>
-																// 				<Box className='contributor-info'>
-																// 					<ListItemText
-																// 						className='contributor-name myself-owner'
-																// 						primary={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
-																// 						secondary={<Typography variant='body2'>{t('mySelfLabel')}</Typography>}
-																// 					/>
-																// 					<Typography variant='body2'>{loggedInUserDetail.designation}</Typography>
-																// 				</Box>
-																// 			</Box>
-																// 			{goalsAttribute.goalTypeId === 1 && selectedTeams.length > 0 ? (
-																// 				goalsAttribute.goalObjectiveId &&
-																// 				goalsAttribute?.goalObjectiveId !== 0 &&
-																// 				goalsAttribute.createdBy !== loggedInUserDetail.employeeId ? (
-																// 					''
-																// 				) : (
-																// 					<OKRButton
-																// 						icon={<DownFilledArrow />}
-																// 						handleClick={(event: any) => {
-																// 							setCustomStyle(false);
-																// 							setAddContributorAnchorEl(event.currentTarget);
-																// 							setAddContributorOpen(true);
-																// 							onHandleLinkOwnerClick();
-																// 						}}
-																// 					></OKRButton>
-																// 				)
-																// 			) : (
-																// 				<></>
-																// 			)}
-																// 		</Box>
-																// 	</Fragment>
-																// )
-															}
 														</Box>
-														<Box className='owner-popover'>
+														{/* <Box className='owner-popover'>
 															{
 																<SearchOwnerPopover
 																	{...props}
@@ -1709,7 +1493,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																	linkOwnerLoading={linkOwnerLoading}
 																/>
 															}
-														</Box>
+														</Box> */}
 													</Box>
 												</Box>
 											</Box>
