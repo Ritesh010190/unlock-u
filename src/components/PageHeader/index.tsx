@@ -55,15 +55,6 @@ export const PageHeader: React.FC<any> = (props) => {
 		}
 	}, [listOkrResult]);
 
-	/**
-	 *
-	 * @param event
-	 */
-
-	/**
-	 *
-	 */
-
 	const history = useHistory();
 	useEffect(() => {
 		document.body.classList.add('guideme-home');
@@ -189,7 +180,7 @@ export const PageHeader: React.FC<any> = (props) => {
 				{/* )} */}
 			</Box>
 			{/* )} */}
-			<OnBoardingPopup showAddGoalForm={showAddGoalForm} currentRoute={currentRoute} {...props} />
+			{/* <OnBoardingPopup showAddGoalForm={showAddGoalForm} currentRoute={currentRoute} {...props} /> */}
 		</Fragment>
 	);
 };

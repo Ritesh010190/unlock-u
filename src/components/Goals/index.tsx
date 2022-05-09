@@ -89,13 +89,13 @@ export const Goals: React.FC<any> = (props) => {
 
 		if (getCycle && getCycle.cycleId && getCycle.year) {
 			if (getCycle.cycleId === cycleId && props.listOkrSuccess === '') {
-				props.getOnboardingCount();
+				// props.getOnboardingCount();
 				props.getOkrMasterData();
 				props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
 				fetchOkr(true);
 			}
 		} else if (!getCycle?.cycleId || !getCycle) {
-			props.getOnboardingCount();
+			// props.getOnboardingCount();
 			props.getOkrMasterData();
 			props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
 			fetchOkr(true);
