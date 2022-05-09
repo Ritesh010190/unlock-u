@@ -196,7 +196,7 @@
 .ques-ans-area {
 	.ques-ans-head {
 		@include flex;
-		@include justify-content(space-between);
+		@include justify-content(flex-end);
 		.btn-link {
 			height: auto;
 			svg {

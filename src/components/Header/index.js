@@ -239,8 +239,9 @@ export default function Header(props) {
 						className='drawer-nav'
 						anchor='left'
 						open={open}
-						onEscapeKeyDown={handleDrawerClose}
-						onBackdropClick={handleDrawerClose}
+						onClose={handleDrawerClose}
+					// onEscapeKeyDown={handleDrawerClose}
+					// onBackdropClick={handleDrawerClose}
 					>
 						<DrawerList {...props} handleToggle={handleToggle} openGuidedMenu={openGuidedMenu} />
 					</Drawer>

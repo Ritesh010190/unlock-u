@@ -692,8 +692,9 @@ export default function Notification(props) {
 				className='notification-drawer'
 				anchor='right'
 				open={openNotification}
-				onEscapeKeyDown={handleNotificationClose}
-				onBackdropClick={handleNotificationClose}
+				// onEscapeKeyDown={handleNotificationClose}
+				// onBackdropClick={handleNotificationClose}
+				onClose={handleNotificationClose}
 			>
 				<IconButton className='drawer-close-btn' aria-label='open notification' onClick={handleNotificationClose}>
 					<RightArrowIcon />

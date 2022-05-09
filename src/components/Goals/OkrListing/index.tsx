@@ -967,7 +967,7 @@ export const OkrListing: React.FC<any> = (props) => {
 														{(provided: any, snapshot: any) => (
 															<Fragment>
 																<ObjectiveList
-																{...props}	
+																	{...props}
 																	provided={provided}
 																	showActionButton={showActionButton}
 																	getItemStyle={getItemStyle}
@@ -998,7 +998,7 @@ export const OkrListing: React.FC<any> = (props) => {
 																	isLocked={props.listOkrResult && props.listOkrResult.isLocked}
 																	showArchiveList={showArchiveList}
 																	ObjectiveList={ObjectiveList}
-																	currentCycleEndDate={currentCycleEndDate}																																	
+																	currentCycleEndDate={currentCycleEndDate}
 																	progressUpdated={progressUpdated}
 																	setProgressUpdated={setProgressUpdated}
 																	goalDetail={goalDetail}
@@ -1870,7 +1870,13 @@ export const OkrListing: React.FC<any> = (props) => {
 							/>
 						</OkrTabPanel>
 						<OkrTabPanel value={tabValue} index={3}>
-							<WeeklyCheckIns {...props} userDetail={userDetail} year={year} cycleId={currentCycleId} />
+							<WeeklyCheckIns
+								{...props}
+								userDetail={userDetail}
+								year={year}
+								cycleId={currentCycleId}
+								showApiMsgs={showApiMsgs}
+							/>
 						</OkrTabPanel>
 						<OkrTabPanel value={tabValue} index={4}>
 							<OrganisationChart {...props} isOrgDashboard={true} />
