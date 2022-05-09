@@ -115,28 +115,28 @@ export default function DrawerList(props) {
 	const [anchorEl, setAnchorEl] = useState(null);
 	const inputRefGuidedTourLink = useRef();
 
-	useEffect(() => {
-		if (props.listOkrSuccess !== 'success' || props.currentRoute !== '/unlock-me' || props.dashboardCurrentTab !== 0) {
-			setCallOut({
-				open: false,
-			});
-		} else {
-			const timeout = setTimeout(() => {
-				isGuidedTourShow === 'true' && inputRefGuidedTourLink.current.focus();
-				isGuidedTourShow === 'true' && setAnchorEl(inputRefGuidedTourLink.current);
-				isGuidedTourShow === 'true' &&
-					setCallOut({
-						open: true,
-						timer: getReadTimer(t('guidedTourTooltip')),
-						text: `${t('guidedTourTooltip')}`,
-					});
-			}, 500);
-			return () => {
-				clearTimeout(timeout);
-			};
-		}
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [props.currentRoute, props.listOkrSuccess, props.dashboardCurrentTab]);
+	// useEffect(() => {
+	// 	if (props.listOkrSuccess !== 'success' || props.currentRoute !== '/unlock-me' || props.dashboardCurrentTab !== 0) {
+	// 		setCallOut({
+	// 			open: false,
+	// 		});
+	// 	} else {
+	// 		const timeout = setTimeout(() => {
+	// 			isGuidedTourShow === 'true' && inputRefGuidedTourLink.current.focus();
+	// 			isGuidedTourShow === 'true' && setAnchorEl(inputRefGuidedTourLink.current);
+	// 			isGuidedTourShow === 'true' &&
+	// 				setCallOut({
+	// 					open: true,
+	// 					timer: getReadTimer(t('guidedTourTooltip')),
+	// 					text: `${t('guidedTourTooltip')}`,
+	// 				});
+	// 		}, 500);
+	// 		return () => {
+	// 			clearTimeout(timeout);
+	// 		};
+	// 	}
+	// 	// eslint-disable-next-line react-hooks/exhaustive-deps
+	// }, [props.currentRoute, props.listOkrSuccess, props.dashboardCurrentTab]);
 
 	return (
 		<Fragment>
@@ -149,7 +149,7 @@ export default function DrawerList(props) {
 				</MenuItem>
 			</MenuList>
 			<MenuList className='drawer-bottom-links'>
-				{isGuidedTourShow === 'true' && (
+				{/* {isGuidedTourShow === 'true' && (
 					<MenuItem
 						disabled={
 							props.listOkrSuccess !== 'success' ||
@@ -167,7 +167,7 @@ export default function DrawerList(props) {
 							<Typography>{t('guidedTour')}</Typography>
 						</Link>
 					</MenuItem>
-				)}
+				)} */}
 				<MenuItem>
 					<Link onClick={(e) => openJiraIssueCollector(e)}>
 						<OpinionIcon />

@@ -75,8 +75,9 @@ const PersonalFeedbackDrawer = (props) => {
 				className='main-drawer-panel drawer-no-footer'
 				anchor='right'
 				open={props.open}
-				onEscapeKeyDown={handleDrawerConfirmation}
-				onBackdropClick={handleDrawerConfirmation}
+				onClose={handleDrawerConfirmation}
+				// onEscapeKeyDown={handleDrawerConfirmation}
+				// onBackdropClick={handleDrawerConfirmation}
 				transitionDuration={DrawerTransitionSetting}
 			>
 				<IconButton className='drawer-close-btn' onClick={(e) => handleDrawerConfirmation(e)}>

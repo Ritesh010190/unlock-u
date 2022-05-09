@@ -55,13 +55,13 @@ export default function Header(props) {
 	}, [history.location]);
 
 	useEffect(() => {
-		if (listOkrSuccess === 'success') {
-			props.getGuidedTourActivity().then((res) => {
-				if (res.data.entity.toShowGuidedTour) {
-					showGuidedTour(true);
-				}
-			});
-		}
+		// if (listOkrSuccess === 'success') {
+		// 	props.getGuidedTourActivity().then((res) => {
+		// 		if (res.data.entity.toShowGuidedTour) {
+		// 			showGuidedTour(true);
+		// 		}
+		// 	});
+		// }
 		if (
 			props.getPermissionResult &&
 			props.getPermissionResult.employeePermissions &&
@@ -167,7 +167,7 @@ export default function Header(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (err) {}
+			} catch (err) { }
 		};
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [giveFeedbackStatus]);
@@ -188,7 +188,7 @@ export default function Header(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (err) {}
+			} catch (err) { }
 		};
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [askFeedbackStatus]);
@@ -239,8 +239,9 @@ export default function Header(props) {
 						className='drawer-nav'
 						anchor='left'
 						open={open}
-						onEscapeKeyDown={handleDrawerClose}
-						onBackdropClick={handleDrawerClose}
+						onClose={handleDrawerClose}
+					// onEscapeKeyDown={handleDrawerClose}
+					// onBackdropClick={handleDrawerClose}
 					>
 						<DrawerList {...props} handleToggle={handleToggle} openGuidedMenu={openGuidedMenu} />
 					</Drawer>

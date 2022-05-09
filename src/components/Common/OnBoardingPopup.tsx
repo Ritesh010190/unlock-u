@@ -683,7 +683,7 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 					</Slider>
 				</div>
 			</Modal>
-			{isGuidedTourShow === 'true' && (
+			{/* {isGuidedTourShow === 'true' && (
 				<TourBand
 					openTourBand={openTourBand}
 					showTourBand={showTourBand}
@@ -691,7 +691,7 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 					handleClose={handleCloseGuideMe}
 					{...props}
 				/>
-			)}
+			)} */}
 		</Fragment>
 	);
 };
