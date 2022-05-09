@@ -2219,14 +2219,16 @@ span.text-name {
 				font-size: 14px;
 				font-weight: 400;
 				color: $color-primary2;
-				.okr-tabs .MuiTab-root {
-					min-height: 40px;
-				}
-				.okr-tabs .MuiTab-root:last-child {
-					color: $color-primary1;
-					cursor: default;
-					.MuiTouchRipple-root {
-						display: none;
+				.okr-tabs {
+					.MuiTab-root {
+						min-height: 40px;
+						&:last-child {
+							color: $color-primary1;
+							cursor: default;
+							.MuiTouchRipple-root {
+								display: none;
+							}
+						}
 					}
 				}
 			}

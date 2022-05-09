@@ -176,14 +176,12 @@ body {
 		&.Mui-selected {
 			background-color: #d5e7fd;
 			border-color: $color-primary1;
-			.MuiTab-wrapper {
-				svg {
-					path {
-						fill: $color-primary1;
-					}
-					circle {
-						stroke: $color-primary1;
-					}
+			svg {
+				path {
+					fill: $color-primary1;
+				}
+				circle {
+					stroke: $color-primary1;
 				}
 			}
 		}
@@ -248,22 +246,6 @@ body {
 		padding: 0.5em;
 		&:hover {
 			background: $color-white;
-		}
-	}
-	.personal-feedback-btn,
-	.download-btn {
-		min-width: auto;
-		max-width: 40px;
-		width: 40px;
-		height: 40px;
-		background: $color-white;
-		@include border-radius(100%);
-		border: 1px solid $color-input-fieldLight2;
-		@include flex;
-		@include align-items(center);
-		&:hover {
-			background: $color-white;
-			@include box-shadow(6px 9px 26px rgba(161, 171, 185, 0.2));
 		}
 	}
 	.search-btn {

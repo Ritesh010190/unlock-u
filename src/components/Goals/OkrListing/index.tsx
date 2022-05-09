@@ -967,7 +967,7 @@ export const OkrListing: React.FC<any> = (props) => {
 														{(provided: any, snapshot: any) => (
 															<Fragment>
 																<ObjectiveList
-																{...props}	
+																	{...props}
 																	provided={provided}
 																	showActionButton={showActionButton}
 																	getItemStyle={getItemStyle}
@@ -998,7 +998,7 @@ export const OkrListing: React.FC<any> = (props) => {
 																	isLocked={props.listOkrResult && props.listOkrResult.isLocked}
 																	showArchiveList={showArchiveList}
 																	ObjectiveList={ObjectiveList}
-																	currentCycleEndDate={currentCycleEndDate}																																	
+																	currentCycleEndDate={currentCycleEndDate}
 																	progressUpdated={progressUpdated}
 																	setProgressUpdated={setProgressUpdated}
 																	goalDetail={goalDetail}
@@ -1768,7 +1768,7 @@ export const OkrListing: React.FC<any> = (props) => {
 						{props.listOkrResult && props.listOkrResult.isLocked && !currentUser && (
 							<Button
 								disabled={currentUser ? true : false}
-								className='download-btn lockPurple'
+								className='btn-circle-white lockPurple'
 								onClick={() => sendUnlockRequest()}
 							>
 								<LockIcon />

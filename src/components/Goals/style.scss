@@ -634,14 +634,6 @@
 	.view-profile-user {
 		.profile-user-text {
 			@include flex;
-			.personal-feedback-btn {
-				margin-left: 1em;
-				width: auto;
-				height: auto;
-				padding: 0;
-				border: none;
-				background: transparent;
-			}
 			.MuiTouchRipple-root {
 				display: none;
 			}

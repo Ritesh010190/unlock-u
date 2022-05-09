@@ -613,7 +613,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 						{props.alignResult && props.alignResult.isLocked && !currentUser && (
 							<Button
 								disabled={currentUser ? true : false}
-								className='download-btn lockPurple'
+								className='btn-circle-white lockPurple'
 								onClick={() => sendUnlockRequest()}
 							>
 								<LockIcon />

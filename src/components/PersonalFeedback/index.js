@@ -163,7 +163,7 @@ const PersonalFeedbackMenu = (props) => {
 				<Fragment>
 					{checkPermission(getPermissionResult.employeePermissions, feedbackModule) ||
 					checkPermission(getPermissionResult.employeePermissions, OneToOneModule) ? (
-						<Button onClick={handlePopoverOpen} className='personal-feedback-btn'>
+						<Button onClick={handlePopoverOpen} className='btn-circle-white'>
 							<PersonalFeedbackIcon />
 						</Button>
 					) : (

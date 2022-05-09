@@ -96,7 +96,7 @@
 			@include box-shadow(0px 0px 17px rgba(0, 0, 0, 0.08));
 			@include flex;
 			@include align-items(center);
-			justify-content: space-between;
+			@include justify-content(space-between);;
 		}
 	}
 	&.drawer-no-footer {
