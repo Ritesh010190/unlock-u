@@ -1768,7 +1768,7 @@ export const OkrListing: React.FC<any> = (props) => {
 						{props.listOkrResult && props.listOkrResult.isLocked && !currentUser && (
 							<Button
 								disabled={currentUser ? true : false}
-								className='download-btn lockPurple'
+								className='btn-circle-white lockPurple'
 								onClick={() => sendUnlockRequest()}
 							>
 								<LockIcon />

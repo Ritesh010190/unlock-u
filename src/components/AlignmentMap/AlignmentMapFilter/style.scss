@@ -2,7 +2,6 @@
 .goal-okr-filter.alignment-map-filter {
 	@include flex;
 	@include align-items(center);
-	margin-top: 0.25em;
 	.filter-chip {
 		ul {
 			li {

@@ -149,7 +149,7 @@ export const PageHeader: React.FC<any> = (props) => {
 						{listOkrResult && listOkrResult.isLocked && !currentUser && (
 							<Button
 								disabled={currentUser ? true : false}
-								className='download-btn lockPurple'
+								className='btn-circle-white lockPurple'
 								onClick={() => sendUnlockRequest()}
 							>
 								<LockIcon />
