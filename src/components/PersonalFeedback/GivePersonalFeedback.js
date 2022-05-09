@@ -476,7 +476,7 @@ const GivePersonalFeedback = (props) => {
 		const [hover, setHover] = React.useState(selectedValue ? selectedValue.score : -1);
 
 		return (
-			<Box className='praise-rating'>
+			<Box className='praise-rating helperText-bottom'>
 				<Typography component='legend'>{label}</Typography>
 				<Rating
 					name={name}
@@ -496,7 +496,7 @@ const GivePersonalFeedback = (props) => {
 					<> </>
 				)}
 				{Boolean(formData) && formData.submit && !selectedValue ? (
-					<Typography variant='caption' color='error'>
+					<Typography className='error-field' variant='caption' color='error'>
 						{t('giveForPleaseSelect')}
 					</Typography>
 				) : (
@@ -694,7 +694,7 @@ const GivePersonalFeedback = (props) => {
 											</Box>
 										</ListItem>
 										<ListItem>
-											<Box style={{ width: '100%' }} className='feedback-message'>
+											<Box style={{ width: '100%' }} className='feedback-message helperText-bottom'>
 												<TextField
 													style={{ width: '100%' }}
 													label={t('givingForMsgLabelPF')}
@@ -740,7 +740,11 @@ const GivePersonalFeedback = (props) => {
 					) : (
 						<form className='okr-form-fields personal-feedback-form' noValidate autoComplete='off'>
 							{loggedInUser && !Boolean(currentUser) && !Boolean(feedbackData) ? (
-								<Box className='user-quick-search-type2 drawer-field-bottom'>
+								<Box
+									className={`user-quick-search-type2 drawer-field-bottom ${
+										Boolean(formData) && formData.raisedForId === 0 && formData.submit ? 'error-search' : ''
+									} `}
+								>
 									<FormControl variant='outlined' style={{ width: '100%' }}>
 										<InputLabel htmlFor='ask-feedback-from' margin={10}>
 											{t('givingForLabelPF')}
@@ -753,7 +757,7 @@ const GivePersonalFeedback = (props) => {
 											customClass={'rbt-input-main-personal-feedback'}
 										/>
 										{Boolean(formData) && formData.raisedForId === 0 && formData.submit ? (
-											<Typography variant='caption' color='error'>
+											<Typography className='error-field' variant='caption' color='error'>
 												{t('selectEmployee')}
 											</Typography>
 										) : (
@@ -820,10 +824,11 @@ const GivePersonalFeedback = (props) => {
 									)}
 								</FormControl>
 							</Box>
-							<Box className='feedback-message'>
+							<Box className='feedback-message '>
 								<TextField
 									style={{ width: '100%' }}
 									label={t('givingForMsgLabelPF')}
+									className={'helperText-bottom'}
 									multiline
 									rows={4}
 									placeholder={t('typeMessageHere')}
@@ -935,10 +940,10 @@ const GivePersonalFeedback = (props) => {
 											onClick={() => expandGivenFeedbackDetails(data)}
 										>
 											<Box className='comments-top' display='flex' justifyContent='space-between'>
-												<Typography variant='body2'>
+												<Typography variant='h6'>
 													{t('giveForGivenTo')}: {data.firstName} {data.lastName}
 												</Typography>
-												<Typography variant='body2'>{getTime(data.date)}</Typography>
+												<Typography variant='h6'>{getTime(data.date)}</Typography>
 											</Box>
 											<Typography>{data.sharedRemark}</Typography>
 										</Box>
@@ -949,7 +954,7 @@ const GivePersonalFeedback = (props) => {
 					) : loader ? (
 						<Typography></Typography>
 					) : (
-						<Box className='search-no-record' display='flex' justifyContent='center'>
+						<Box className='search-no-record-global'>
 							<Box className='no-record-message'>
 								{(Boolean(givePFList) && givePFList.length > 0) ||
 								(Boolean(searchFeedback) && searchFeedback.trim()) ? (
@@ -957,7 +962,9 @@ const GivePersonalFeedback = (props) => {
 										<Typography variant='h2' component='h2'>
 											{t('CommonOOPS')}
 										</Typography>
-										<Typography variant='h3'>{t('globalSearchNoRecord')}</Typography>
+										<Typography variant='h6' className='no-sentence-case'>
+											{t('globalSearchNoRecord')}
+										</Typography>
 									</Fragment>
 								) : (
 									<Typography variant='h2' component='h2'>

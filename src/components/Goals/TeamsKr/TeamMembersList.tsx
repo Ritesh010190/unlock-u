@@ -20,6 +20,7 @@ import { useSnackbar } from 'notistack';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../../services/StorageService';
 import AlertDialog from '../../Common/Dialog';
 import '../../../styles/pages/drawer/assignContributorPanel.scss';
+import { NoSearchRecord } from '../../Admin/CommonComponent/NoSearchRecord';
 
 export const TeamMembersList: React.FC<any> = (props) => {
 	const {
@@ -318,7 +319,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 				headerTitle={t('letsAssignContributor')}
 				children={
 					<Box className='drawer-inner-content'>
-						<Box className='drawer-tabs-panel'>
+						<Box className='drawer-title-subpanel'>
 							<Box className='assign-contributor-panel' {...({ ref: letsAssignContributorTitle } as any)}>
 								{treeNodesData !== null && treeNodesData.length > 0 ? (
 									<Fragment>
@@ -425,17 +426,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 										<span>{t('loading')}</span>
 									</Box>
 								) : (
-									<Box className='search-no-record ' display='flex' justifyContent='center'>
-										<Box className='no-record-message' textAlign='center'>
-											<Typography variant='h2' component='h2'>
-												{t('CommonOOPS')}
-											</Typography>
-											<Typography variant='h3' component='h3'>
-												{t('globalSearchNoRecord')}
-											</Typography>
-											<img alt={t('globalSearchNoRecord')} src={noRecordFound} />
-										</Box>
-									</Box>
+									<NoSearchRecord />
 								)}
 							</Box>
 						</Box>

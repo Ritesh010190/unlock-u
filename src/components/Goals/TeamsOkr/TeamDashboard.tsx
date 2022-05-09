@@ -59,7 +59,7 @@ export const TeamsDashboard: React.FC<any> = (props) => {
 				onClick={(e) => handleCardClick(e, cardType)}
 			>
 				<Box className='progress-card-top'>
-					{cardData[0] && cardData[0].score ? (
+					{cardData && cardData[0] && cardData[0].score ? (
 						<Box className='user-progress-text'>
 							<Typography variant='h3'>{`${cardData[0].score}%`}</Typography>
 							{cardData[0]?.isDeltaVisible &&
@@ -76,19 +76,21 @@ export const TeamsDashboard: React.FC<any> = (props) => {
 						<></>
 					)}
 					<Typography variant='h3'>{cardName}</Typography>
-					{cardData[0] && cardData[0].score === 0 && <Typography variant='h5'>{cardData[0].description}</Typography>}
+					{cardData && cardData[0] && cardData[0].score === 0 && (
+						<Typography variant='h5'>{cardData[0].description}</Typography>
+					)}
 				</Box>
 				<Box className='progress-card-bottom'>
 					<Box className='okrs-count'>
 						<Typography variant='h6'>OKRs</Typography>
 						<Typography variant='h6'>
-							{cardData[0] && cardData[0].objectiveCount ? cardData[0].objectiveCount : 0}
+							{cardData && cardData[0] && cardData[0].objectiveCount ? cardData[0].objectiveCount : 0}
 						</Typography>
 					</Box>
 					<Box className='progress-bar'>
 						<Slider
 							className={cardClassName || ''}
-							value={cardData[0] && cardData[0].score ? cardData[0].score : 0}
+							value={cardData && cardData[0] && cardData[0].score ? cardData[0].score : 0}
 							aria-label=''
 							valueLabelDisplay='off'
 							marks={false}

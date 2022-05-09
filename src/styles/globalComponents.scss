@@ -762,9 +762,7 @@
 		@include align-items(center);
 		background-color: $color-hover;
 		@include border-radius(3px);
-		.MuiTypography-body1 {
-			//color: $color-primary2-light5;
-		}
+
 		svg {
 			width: 12px;
 			height: 12px;

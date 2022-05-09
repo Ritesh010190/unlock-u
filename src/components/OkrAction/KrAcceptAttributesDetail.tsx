@@ -223,7 +223,7 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 							fullWidth
 						/>
 					</Box>
-					<Box className='drawer-input-field drawer-date-field'>
+					<Box className='drawer-input-field drawer-date-field helperText-bottom'>
 						<DatePicker
 							id={'kr-contributor-start-date'}
 							value={orphanKRData?.startDate}

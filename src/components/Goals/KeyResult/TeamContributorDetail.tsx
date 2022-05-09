@@ -260,7 +260,7 @@ export const TeamContributorDetail: React.FC<any> = (props) => {
 			<Fragment>
 				<Box className=''>{getBecomeAContributor()}</Box>
 				<Box className='teams-okr-btns contributorPopup'>
-					<Button className='backBtn' onClick={handleBack}>
+					<Button className='btn-link' onClick={handleBack}>
 						{<KeyboardBackspaceIcon />}
 						{t('back')}
 					</Button>

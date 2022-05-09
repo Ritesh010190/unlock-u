@@ -7,6 +7,7 @@ import { ClickAwayListener } from '@material-ui/core';
 import AlertDialog from '../../Common/Dialog';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import { getLocalStorageItem } from '../../../services/StorageService';
+import { NoSearchRecord } from '../../Admin/CommonComponent/NoSearchRecord';
 
 export const TeamsOkr: React.FC<any> = (props) => {
 	const {
@@ -187,12 +188,12 @@ export const TeamsOkr: React.FC<any> = (props) => {
 										<span>{t('loading')}</span>
 									</div>
 								) : teamDetails && teamDetails.length === 0 ? (
-									<Box className='search-no-record owner-search' display='flex' justifyContent='center'>
+									<Box className='search-no-record-global owner-search' display='flex' justifyContent='center'>
 										<Box className='no-record-message' textAlign='center'>
 											<Typography variant='h2' component='h2'>
 												{t('NoRecord')}
 											</Typography>
-											<Typography variant='h3' component='h3'>
+											<Typography variant='h6' component='h6' className='no-sentence-case'>
 												{t('allDone')}
 											</Typography>
 											<AnimatedIcon
@@ -205,17 +206,7 @@ export const TeamsOkr: React.FC<any> = (props) => {
 										</Box>
 									</Box>
 								) : (
-									<Box className='search-no-record owner-search' display='flex' justifyContent='center'>
-										<Box className='no-record-message' textAlign='center'>
-											<Typography variant='h2' component='h2'>
-												{t('CommonOOPS')}
-											</Typography>
-											<Typography variant='h3' component='h3'>
-												{t('globalSearchNoRecord')}
-											</Typography>
-											<img alt={t('globalSearchNoRecord')} src={noRecordFound} />
-										</Box>
-									</Box>
+									<NoSearchRecord />
 								)}
 							</Box>
 						</Typography>
@@ -257,7 +248,7 @@ export const TeamsOkr: React.FC<any> = (props) => {
 											) : element.membersCount !== undefined && element.membersCount !== 0 ? (
 												<span className='secondary-text-span'>{element.membersCount} Members</span>
 											) : (
-												<span className='secondary-text-span'>No Member</span>
+												<span className='secondary-text-span no-member'>No Member</span>
 											)}
 										</Typography>
 									</Box>

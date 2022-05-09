@@ -506,8 +506,6 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 	}, [contributorDetail && contributorDetail.length]);
 	const getBecomeAContributor = () => {
 		return (
-			// <Box className='drawer-inner-content'>
-			// 	<Box className='drawer-tabs-panel'>
 			<Box>
 				<form className='drawer-form-fields' noValidate autoComplete='off'>
 					{type === 2 && contributorDetail && contributorDetail.length && contributorDetail[0]?.firstName && (
@@ -532,7 +530,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 						</Box>
 					)}
 					{1 && (
-						<Box className='drawer-input-field'>
+						<Box className='drawer-input-field helperText-bottom'>
 							<TextField
 								value={krContributorDetail?.objectiveName || ''}
 								onChange={(event: any) => {
@@ -559,7 +557,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 							/>
 						</Box>
 					)}
-					<Box className='drawer-input-field'>
+					<Box className='drawer-input-field helperText-bottom'>
 						<TextField
 							value={krContributorDetail.keyResult}
 							onChange={(event: any) => {
@@ -582,7 +580,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 							fullWidth
 						/>
 					</Box>
-					<Box className='drawer-input-field drawer-date-field'>
+					<Box className='drawer-input-field drawer-date-field helperText-bottom'>
 						<DatePicker
 							id={'kr-contributor-start-date'}
 							value={krContributorDetail.startDate}
@@ -689,7 +687,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 										<TextField
 											disabled={krContributorDetail?.isAddedNew ? false : true}
 											value={krContributorDetail.startValue || ''}
-											className='current-value'
+											className='current-value helperText-bottom'
 											label={t('current')}
 											placeholder={keyData.currencyId === 1 ? '0' : '0'}
 											fullWidth
@@ -739,7 +737,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 										<TextField
 											disabled={krContributorDetail?.isAddedNew ? false : true}
 											value={krContributorDetail.targetValue || ''}
-											className='target-value'
+											className='target-value helperText-bottom'
 											label={t('target')}
 											placeholder={keyData.currencyId === 1 ? '0' : '0'}
 											fullWidth
@@ -809,8 +807,6 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 					</Box>
 				</form>
 			</Box>
-			// 	</Box>
-			// </Box>
 		);
 	};
 	return <Fragment>{type === 1 || type === 3 ? getBecomeAContributor() : <>{getBecomeAContributor()}</>}</Fragment>;

@@ -3,6 +3,7 @@ import { InputBase, ClickAwayListener, Box, Typography, Avatar, Chip } from '@ma
 import noRecordFound from '../../../images/search-placeholder.svg';
 import { SearchIcon, LinkDeleteIcon, SearchBlueIcon } from '../../../config/svg/CommonSvg';
 import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../../config/utils';
+import { NoSearchRecord } from '../../Admin/CommonComponent/NoSearchRecord';
 
 export const SearchOwnerPopover: React.FC<any> = (props) => {
 	const {
@@ -148,9 +149,7 @@ export const SearchOwnerPopover: React.FC<any> = (props) => {
 											);
 										})
 									) : searchValue !== '' ? (
-										<Box className='search-no-record' display='flex' justifyContent='center'>
-											<NoRecordFound />
-										</Box>
+										<NoSearchRecord />
 									) : linkOwnerLoading === true ? (
 										<span className='loader-owner'>{t('loading')}</span>
 									) : (

@@ -349,7 +349,11 @@ export const ReplyPersonalFeedback = (props) => {
 										}
 										secondary={
 											<Fragment>
-												<FormControl className='feedback-message' variant='outlined' style={{ width: '100%' }}>
+												<FormControl
+													className='feedback-message helperText-bottom'
+													variant='outlined'
+													style={{ width: '100%' }}
+												>
 													<TextField
 														placeholder={t('typeMessageHere')}
 														inputProps={{ 'aria-label': t('FeedbackViewAriaLabel') }}
@@ -362,7 +366,7 @@ export const ReplyPersonalFeedback = (props) => {
 										}
 									/>
 								</ListItem>
-								<div className='okr-form-action'>
+								<Box className='okr-form-action'>
 									<Button className='cancel-btn btn-link' color='primary' onClick={handleCancelReplyFeedback}>
 										{t('cancel')}
 									</Button>
@@ -375,7 +379,7 @@ export const ReplyPersonalFeedback = (props) => {
 									>
 										{t('send')}
 									</Button>
-								</div>
+								</Box>
 							</form>
 						) : (
 							<ListItem className='okr-form-action-wrap'>

@@ -172,6 +172,7 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 				</Box>
 				<Box className='drawer-footer-actions' display='flex' justifyContent='flex-end'>
 					<Box>
+						{Boolean(showBackButton) && backButton}
 						<>
 							{!Boolean(hideDefaultButton) ? (
 								<OKRButton
@@ -190,7 +191,6 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 					{/* Two button will be default */}
 					{!Boolean(hideDefaultButton) ? (
 						<Box {...({ ref: saveButtonRef } as any)}>
-							{Boolean(showBackButton) && backButton}
 							<OKRButton
 								disabled={isSaveButtonDisabled || false}
 								title={

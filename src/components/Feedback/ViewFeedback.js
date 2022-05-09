@@ -181,16 +181,16 @@ export default function ViewFeedback(props) {
 	};
 
 	return (
-		<div className='drawer-area' onClick={handleEvent}>
-			<div className='drawer-head'>
+		<Box className='drawer-area' onClick={handleEvent}>
+			<Box className='drawer-head'>
 				<Typography variant='h3'>{t('receivedReadFeedback')}</Typography>
-			</div>
+			</Box>
 
 			{loader && <LinearLoader data={props.commentFeedbackStatus === 'success'} />}
-			<div className='drawer-content' id='custom-scroll'>
-				<div className='drawer-inner-content'>
-					<div className='drawer-title-panel'>
-						<div className='okr-objective'>
+			<Box className='drawer-content' id='custom-scroll'>
+				<Box className='drawer-inner-content'>
+					<Box className='drawer-title-panel'>
+						<Box className='okr-objective'>
 							<Typography variant='h4' className={type === 'okr' ? 'active-obj' : ''}>
 								{/* This is for Dashboard Listing */}
 								{objective.assignmentTypeId && !objective.teamId && objective.assignmentTypeId !== 1
@@ -203,9 +203,9 @@ export default function ViewFeedback(props) {
 								{/* This is for Alignment map */}
 								{objective.objectiveType ? objective.name : ''}
 							</Typography>
-						</div>
+						</Box>
 						{objective.teamId < 1 && (
-							<div className='feedback-keys okr-keys'>
+							<Box className='feedback-keys okr-keys'>
 								{(type === 'okr' || feedbackOnTypeId === 1) && objective.assignmentTypeId !== 1 ? (
 									<Fragment>
 										<Button
@@ -238,19 +238,19 @@ export default function ViewFeedback(props) {
 										</ListItem>
 									</List>
 								)}
-							</div>
+							</Box>
 						)}
-						<div className='feedback-comments-area view-feedback-area'>
+						<Box className='feedback-comments-area view-feedback-area'>
 							{feedbackData.feedbackResponses && feedbackData.feedbackResponses.length > 0 ? (
 								feedbackData.feedbackResponses.map((feedback) => (
-									<div
+									<Box
 										className={
 											feedbackDetailId === feedback.feedbackDetailId ? 'feedback-comments active' : 'feedback-comments'
 										}
 										key={`feedback${feedback.feedbackDetailId}`}
 										onClick={(e) => handleAnimation(e, feedback.feedbackDetailId)}
 									>
-										<div
+										<Box
 											className={
 												feedbackDetailId === feedback.feedbackDetailId
 													? 'comments-zoom-out animate animate-fadeOut'
@@ -264,8 +264,8 @@ export default function ViewFeedback(props) {
 												<Typography variant='body2'>{getTime(feedback.createdOn)}</Typography>
 											</Box>
 											<Typography>{feedback.feedbackDetail}</Typography>
-										</div>
-										<div
+										</Box>
+										<Box
 											className={
 												feedbackDetailId === feedback.feedbackDetailId
 													? 'comments-zoom-in animate animate-fadeIn'
@@ -346,7 +346,7 @@ export default function ViewFeedback(props) {
 																	secondary={
 																		<Fragment>
 																			<FormControl
-																				className='feedback-message'
+																				className='feedback-message helperText-bottom'
 																				variant='outlined'
 																				style={{ width: '100%' }}
 																			>
@@ -366,7 +366,7 @@ export default function ViewFeedback(props) {
 																	}
 																/>
 															</ListItem>
-															<div className='okr-form-action'>
+															<Box className='okr-form-action'>
 																<Button
 																	className='cancel-btn btn-link'
 																	onClick={(e) => submitComment(e, 2)}
@@ -377,10 +377,10 @@ export default function ViewFeedback(props) {
 																<Button className='submitBtn btn-primary' type='submit' color='primary'>
 																	{t('send')}
 																</Button>
-															</div>
+															</Box>
 														</form>
 													) : (
-														<div className='okr-form-action'>
+														<Box className='okr-form-action'>
 															<Button
 																className='request-btn'
 																color='primary'
@@ -401,22 +401,22 @@ export default function ViewFeedback(props) {
 															<Button className='submitBtn btn-primary' onClick={(e) => showForm(e)}>
 																{t('reply')}
 															</Button>
-														</div>
+														</Box>
 													)}
 												</List>
 											</List>
-										</div>
-									</div>
+										</Box>
+									</Box>
 								))
 							) : !loader ? (
 								<Typography>{t('noFeedbackAvailable')}</Typography>
 							) : (
 								<Typography></Typography>
 							)}
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
+						</Box>
+					</Box>
+				</Box>
+			</Box>
+		</Box>
 	);
 }
