@@ -31,7 +31,7 @@
 		}
 	}
 	.rbt-input-main {
-		font-family: $FontFamilyLatoRegular;
+		font-family: $font-family-lato-regular;
 		font-size: $font-size-h5;
 		line-height: 2.5em;
 		padding-left: 3.857em;
@@ -115,7 +115,7 @@
 				width: 100%;
 				padding-left: 1.5em;
 				font-size: $font-size-base;
-				line-height: $lineHeight2;
+				line-height: $line-height2;
 				margin-bottom: 0.8125em;
 			}
 			.rbt-menu.dropdown-menu#async-pagination {
@@ -147,9 +147,9 @@
 	.rbt-input-main {
 		padding: 0 2em 0 2.6875em;
 		height: 50px;
-		font-family: $FontFamilyLatoRegular;
+		font-family: $font-family-lato-regular;
 		font-size: $font-size-h5;
-		line-height: $lineHeight4;
+		line-height: $line-height4;
 		color: $color-primary2;
 		max-width: 350px;
 		min-width: 350px;

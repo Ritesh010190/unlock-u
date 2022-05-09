@@ -6,7 +6,7 @@
 		border: 1px solid $color-input-fieldLight1 !important;
 		color: $color-primary2;
 		border-radius: 3em;
-		font-family: $FontFamilyLatoRegular;
+		font-family: $font-family-lato-regular;
 		@include transition-default;
 		min-width: 11.4375em;
 		&:hover {

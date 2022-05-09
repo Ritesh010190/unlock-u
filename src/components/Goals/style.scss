@@ -72,7 +72,7 @@
 		border: 1px solid $color-input-fieldLight1;
 		font-size: $font-size-h6 !important;
 		color: $color-primary2 !important;
-		font-family: $FontFamilyLatoMedium !important;
+		font-family: $font-family-lato-medium !important;
 		&:hover {
 			background-color: $color-white;
 			box-shadow: 6px 9px 26px $color-input-fieldLight4;
@@ -190,10 +190,10 @@
 		max-width: 65%;
 		.MuiTypography-body1 {
 			font-size: $font-size-h5;
-			line-height: $lineHeight4;
+			line-height: $line-height4;
 			color: $color-primary2-light6;
 			font-style: italic;
-			font-family: $FontFamilyLatoMedium;
+			font-family: $font-family-lato-medium;
 		}
 	}
 }
@@ -332,7 +332,7 @@
 	padding: 0.125em 0.625em;
 	color: $color-primary2 !important;
 	@include border-radius(3px);
-	font-family: $FontFamilyLatoBold !important;
+	font-family: $font-family-lato-bold !important;
 }
 .MuiPopover-root.contributor-popup {
 	z-index: 9991 !important;
@@ -405,7 +405,7 @@
 			width: 80%;
 			&.kr-obj-text-field {
 				.MuiInput-input {
-					font-family: $FontFamilyLatoMedium;
+					font-family: $font-family-lato-medium;
 				}
 			}
 		}
@@ -477,7 +477,7 @@
 						font-size: $font-size-h5;
 						color: $color-primary1;
 						text-decoration: none;
-						font-family: $FontFamilyLatoMedium;
+						font-family: $font-family-lato-medium;
 					}
 				}
 				.MuiTypography-body1 {
@@ -554,7 +554,7 @@
 			color: $color-primary2-light5;
 			font-style: italic;
 			line-height: 12px;
-			font-family: $FontFamilyLatoMedium;
+			font-family: $font-family-lato-medium;
 		}
 	}
 	ul {
@@ -572,7 +572,7 @@
 				padding: 0.43em 1.25em;
 				@include border-radius(2em);
 				font-size: $font-size-h6;
-				font-family: $FontFamilyLatoMedium;
+				font-family: $font-family-lato-medium;
 				min-width: 83px;
 				color: $color-primary2;
 			}
@@ -588,7 +588,7 @@
 					@include align-items(center);
 					@include justify-content(center);
 					@include border-radius(1.5em);
-					font-family: $FontFamilyLatoMedium;
+					font-family: $font-family-lato-medium;
 					margin-right: 2px;
 					font-size: 10px;
 					line-height: 18px;
@@ -596,7 +596,7 @@
 					text-align: center;
 				}
 				p {
-					font-family: $FontFamilyLatoMedium;
+					font-family: $font-family-lato-medium;
 					font-size: $font-size-h6;
 					color: $color-primary2;
 				}
@@ -650,7 +650,7 @@
 			padding-top: 0;
 			li {
 				font-size: $font-size-subtitle2;
-				font-family: $FontFamilyLatoBold;
+				font-family: $font-family-lato-bold;
 				color: $color-secondary1;
 				padding-right: 0.416em;
 				margin-right: 0.416em;
@@ -821,7 +821,7 @@
 				min-width: 320px;
 				p {
 					margin: 0;
-					font-family: $FontFamilyLatoMedium;
+					font-family: $font-family-lato-medium;
 					@include flex;
 					@include justify-content(space-between);
 					button {
@@ -857,7 +857,7 @@
 	@include justify-content(center);
 	p {
 		color: $color-white !important;
-		font-family: $FontFamilyLatoBold;
+		font-family: $font-family-lato-bold;
 		font-size: 14px;
 	}
 }
@@ -924,8 +924,8 @@
 			@include align-items(center);
 			@include justify-content(center);
 			font-size: $font-size-subtitle2;
-			line-height: $lineHeight2;
-			font-family: $FontFamilyLatoBold;
+			line-height: $line-height2;
+			font-family: $font-family-lato-bold;
 		}
 	}
 	.view-teams-icon {

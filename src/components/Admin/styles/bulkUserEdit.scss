@@ -24,7 +24,7 @@
 
 		p {
 			color: $color-whiteLight1 !important;
-			font-family: $FontFamilyLatoBold;
+			font-family: $font-family-lato-bold;
 			@include flex;
 			@include align-items(center);
 			svg {
@@ -132,7 +132,7 @@
 				}
 				.MuiTypography-body1 {
 					font-size: $font-size-h5;
-					line-height: $lineHeight4;
+					line-height: $line-height4;
 				}
 			}
 
@@ -153,7 +153,7 @@
 					}
 				}
 				.MuiTypography-body2 {
-					font-family: $FontFamilyLatoBold;
+					font-family: $font-family-lato-bold;
 					color: $color-text-info;
 				}
 			}
@@ -170,7 +170,7 @@
 					}
 					.MuiTypography-body1 {
 						font-size: $font-size-h5;
-						line-height: $lineHeight4;
+						line-height: $line-height4;
 					}
 				}
 				.user-role__control {

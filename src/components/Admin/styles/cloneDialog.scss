@@ -24,7 +24,7 @@
 				flex-direction: column;
 				padding-top: 1em;
 				.MuiFormControlLabel-label {
-					font-family: $FontFamilyLatoMedium;
+					font-family: $font-family-lato-medium;
 					margin-left: 4px;
 				}
 				.MuiCheckbox-root {
@@ -51,8 +51,8 @@
 			}
 			.MuiGrid-item {
 				font-size: $font-size-h5;
-				line-height: $lineHeight4;
-				font-family: $FontFamilyLatoRegular;
+				line-height: $line-height4;
+				font-family: $font-family-lato-regular;
 				color: $color-primary2;
 				@include flex;
 				@include align-items(center);

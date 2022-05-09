@@ -88,10 +88,10 @@ input::placeholder {
 body {
 	// 	.MuiInputBase-root,
 	// 	.MuiInputBase-input {
-	// 		font-family: $FontFamilyLatoRegular;
+	// 		font-family: $font-family-lato-regular;
 	// 		font-size: $font-size-base;
 	// 		color: $color-primary2;
-	// 		line-height: $lineHeight2;
+	// 		line-height: $line-height2;
 	// 		height: auto;
 	// 	}
 	// 	.MuiInputBase-input {
@@ -108,12 +108,12 @@ body {
 
 	// 	.MuiPickersCalendarHeader-dayLabel {
 	// 		color: $otherColor17;
-	// 		font-family: $FontFamilyLatoMedium;
+	// 		font-family: $font-family-lato-medium;
 	// 	}
 	// 	.MuiPickersDay-day {
 	// 		.MuiTypography-body2 {
 	// 			color: $color-primary2;
-	// 			font-family: $FontFamilyLatoMedium;
+	// 			font-family: $font-family-lato-medium;
 	// 		}
 	// 	}
 	// 	.MuiPickersDay-dayDisabled {
@@ -203,7 +203,7 @@ body {
 	// 		background: $otherColor37;
 	// 		.MuiChip-label {
 	// 			font-size: $font-size-h6;
-	// 			font-family: $FontFamilyLatoBold;
+	// 			font-family: $font-family-lato-bold;
 	// 		}
 	// 	}
 
@@ -211,7 +211,7 @@ body {
 		background: $color-bg-info;
 		color: $color-tags;
 		font-size: $font-size-h6;
-		font-family: $FontFamilyLatoBold;
+		font-family: $font-family-lato-bold;
 		width: 30px;
 		height: 30px;
 	}
@@ -276,7 +276,7 @@ body {
 .main-wrapper {
 	max-width: 100%;
 	min-height: calc(100vh + 3em);
-	padding: $headerHeight 0 3em;
+	padding: $header-height 0 3em;
 	position: relative;
 	z-index: 1;
 }
@@ -561,7 +561,7 @@ body {
 					margin-right: 0em;
 				}
 				.MuiTypography-h5 {
-					font-family: $FontFamilyLatoRegular;
+					font-family: $font-family-lato-regular;
 				}
 				.MuiListItemAvatar-root {
 					min-width: auto;
@@ -570,7 +570,7 @@ body {
 						height: 24px;
 						margin-right: 0.357em;
 						font-size: $font-size-subtitle2;
-						font-family: $FontFamilyLatoBold;
+						font-family: $font-family-lato-bold;
 					}
 				}
 			}
@@ -911,7 +911,7 @@ body {
 			background-repeat: no-repeat;
 			box-shadow: 0px 25px 20px $color-primary2-light3;
 			@include border-radius(6px);
-			font-family: $FontFamilyLatoRegular;
+			font-family: $font-family-lato-regular;
 			font-size: $font-size-base;
 			color: $color-white;
 			min-height: 4.875em;
@@ -1010,7 +1010,7 @@ body {
 			.rbt-input-main {
 				padding-left: 5em;
 				border: none;
-				font-family: $FontFamilyLatoRegular;
+				font-family: $font-family-lato-regular;
 				line-height: 2.5em;
 				background-color: transparent;
 				width: calc(100% - 1em);
@@ -1159,7 +1159,7 @@ body {
 		.back-btn {
 			padding: 0;
 			font-size: $font-size-h6;
-			font-family: $FontFamilyLatoMedium;
+			font-family: $font-family-lato-medium;
 			color: $color-primary1;
 			svg {
 				margin-right: 0.375em;
@@ -1171,9 +1171,9 @@ body {
 		.btn-link {
 			margin: 0;
 			font-size: $font-size-h6;
-			font-family: $FontFamilyLatoMedium;
+			font-family: $font-family-lato-medium;
 			height: auto;
-			line-height: $lineHeight5;
+			line-height: $line-height5;
 			svg {
 				width: 14px;
 				height: 14px;
@@ -1273,7 +1273,7 @@ body {
 					@include align-items(center);
 					margin: 0;
 					.MuiTypography-body1 {
-						font-family: $FontFamilyLatoMedium;
+						font-family: $font-family-lato-medium;
 					}
 					.MuiListItemText-secondary {
 						padding: 0 0.625em 0 0.625em;
@@ -1281,7 +1281,7 @@ body {
 						background: $color-primary2-light2;
 						font-size: 10px;
 						line-height: 16px;
-						font-family: $FontFamilyLatoMedium;
+						font-family: $font-family-lato-medium;
 						border-radius: 0.1875em;
 						margin-left: 0.625em;
 						letter-spacing: 0.1px;
@@ -1435,7 +1435,7 @@ body {
 					background: $color-white;
 					border: 1px solid $color-input-field;
 					font-size: 12px;
-					font-family: $FontFamilyLatoMedium;
+					font-family: $font-family-lato-medium;
 				}
 				li {
 					button {
@@ -1518,7 +1518,7 @@ body {
 		background: $color-primary2-light2;
 		font-size: 10px;
 		line-height: 16px;
-		font-family: $FontFamilyLatoMedium;
+		font-family: $font-family-lato-medium;
 		border-radius: 0.1875em;
 		margin-left: 0.625em;
 		letter-spacing: 0.1px;

@@ -99,7 +99,7 @@
 		@include justify-content(space-between);
 		@include align-items(center);
 		.MuiTypography-body2 {
-			font-family: $FontFamilyLatoBold;
+			font-family: $font-family-lato-bold;
 			&.progress-not-started {
 				color: $color-text-info;
 			}

@@ -40,7 +40,7 @@
 			}
 			span {
 				font-size: 0.75em;
-				font-family: $FontFamilyLatoThin;
+				font-family: $font-family-lato-thin;
 			}
 		}
 		ul {
@@ -63,7 +63,7 @@
 					@include justify-content(space-between);
 					.MuiAvatar-root {
 						font-size: $font-size-h5;
-						font-family: $FontFamilyLatoBold;
+						font-family: $font-family-lato-bold;
 					}
 					button {
 						padding: 0;
@@ -201,16 +201,16 @@
 		.MuiTypography-body2 {
 			color: $color-secondary1 !important;
 			font-size: $font-size-h6;
-			line-height: $lineHeight2;
-			font-family: $FontFamilyLatoBold;
+			line-height: $line-height2;
+			font-family: $font-family-lato-bold;
 		}
 		.MuiSelect-select {
 			min-height: 20px;
 			padding: 0 23px 0 0px;
 			color: $color-secondary1;
 			font-size: $font-size-h6;
-			line-height: $lineHeight2;
-			font-family: $FontFamilyLatoBold;
+			line-height: $line-height2;
+			font-family: $font-family-lato-bold;
 			&:focus {
 				background-color: transparent;
 			}
@@ -286,7 +286,7 @@
 				border-right: 1px solid $color-primary2;
 				line-height: 1;
 				strong {
-					font-family: $FontFamilyLatoBold;
+					font-family: $font-family-lato-bold;
 				}
 				&:last-child {
 					border-right: none;
@@ -341,7 +341,7 @@
 					}
 					.MuiInputBase-input {
 						padding: 0;
-						font-family: $FontFamilyLatoRegular;
+						font-family: $font-family-lato-regular;
 						font-size: $font-size-h5;
 						line-height: 2;
 						border: none;
@@ -362,8 +362,8 @@
 			.search-btn-dummy {
 				padding: 0 0.75em;
 				font-size: $font-size-subtitle2;
-				line-height: $lineHeight3;
-				font-family: $FontFamilyLatoBold;
+				line-height: $line-height3;
+				font-family: $font-family-lato-bold;
 				color: $color-white;
 				background-color: $color-primary1;
 				@include border-radius(6px);
@@ -373,8 +373,8 @@
 				padding: 0;
 				color: $color-secondary1;
 				font-size: $font-size-subtitle2;
-				line-height: $lineHeight3;
-				font-family: $FontFamilyLatoBold;
+				line-height: $line-height3;
+				font-family: $font-family-lato-bold;
 				text-transform: uppercase !important;
 				.MuiTouchRipple-root {
 					display: none;

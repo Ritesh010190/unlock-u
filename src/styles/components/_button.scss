@@ -87,7 +87,7 @@ body {
 		height: auto;
 		line-height: inherit;
 		font-size: $font-size-h6;
-		font-family: $FontFamilyLatoBold;
+		font-family: $font-family-lato-bold;
 		color: $color-primary1;
 		text-transform: uppercase !important;
 		&:hover {
@@ -105,8 +105,8 @@ body {
 		@include border-radius(50px);
 		color: $color-primary2;
 		font-size: $font-size-h6;
-		line-height: $lineHeight5;
-		font-family: $FontFamilyLatoBold;
+		line-height: $line-height5;
+		font-family: $font-family-lato-bold;
 		text-transform: uppercase !important;
 		padding: 0.375em 1.4375em;
 		opacity: 0.5;
@@ -329,7 +329,7 @@ body {
 		background: $color-primary1;
 		font-size: $font-size-h6;
 		line-height: 20px;
-		font-family: $FontFamilyLatoBold;
+		font-family: $font-family-lato-bold;
 		box-shadow: none;
 		border-radius: 0.1875em;
 		@include transition-default;
@@ -363,7 +363,7 @@ body {
 		background: $color-primary2-light2;
 		font-size: $font-size-h6;
 		line-height: 20px;
-		font-family: $FontFamilyLatoBold;
+		font-family: $font-family-lato-bold;
 		box-shadow: none;
 		border-radius: 0.1875em;
 		@include transition-default;

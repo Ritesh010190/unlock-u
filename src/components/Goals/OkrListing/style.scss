@@ -142,9 +142,9 @@
 							border: 1px solid $color-border-info;
 							.MuiChip-label {
 								font-size: $font-size-subtitle2 !important;
-								font-family: $FontFamilyLatoBold;
+								font-family: $font-family-lato-bold;
 								color: $color-tags;
-								line-height: $lineHeight5;
+								line-height: $line-height5;
 								text-transform: uppercase;
 							}
 						}
@@ -756,7 +756,7 @@
 				border: 0px;
 			}
 			textarea {
-				font-family: $FontFamilyLatoMedium;
+				font-family: $font-family-lato-medium;
 				border: 0px;
 			}
 		}
@@ -832,8 +832,8 @@
 		}
 		.MuiSelect-root {
 			font-size: $font-size-h2;
-			font-family: $FontFamilyLatoMedium;
-			line-height: $lineHeight2;
+			font-family: $font-family-lato-medium;
+			line-height: $line-height2;
 			&:focus {
 				background-color: transparent;
 			}
@@ -850,7 +850,7 @@
 		font-size: $font-size-h5;
 		font-style: italic;
 		color: $color-primary2-light5;
-		font-family: $FontFamilyLatoMedium;
+		font-family: $font-family-lato-medium;
 	}
 }
 .kr-add-objective,
@@ -977,7 +977,7 @@
 .create-new-object {
 	padding-top: 1.25em;
 	.MuiButton-root.create-obj-btn {
-		font-family: $FontFamilyLatoMedium;
+		font-family: $font-family-lato-medium;
 		font-size: $font-size-h5;
 		color: $color-primary2-light5;
 		font-style: italic;
@@ -1501,7 +1501,7 @@
 				color: $color-primary2;
 				font-size: $font-size-p-body2;
 				line-height: 18px;
-				font-family: $FontFamilyLatoBold;
+				font-family: $font-family-lato-bold;
 			}
 			.declined-text,
 			.accepted-text,
@@ -1523,7 +1523,7 @@
 	// 		@include btn;
 	// 		background-color: transparent;
 	// 		border: 1px solid $color-input-fieldLight1;
-	// 		font-family: $FontFamilyLatoRegular;
+	// 		font-family: $font-family-lato-regular;
 	// 		color: $color-primary2;
 	// 		border-radius: 3em;
 	// 		@include transition-default;
@@ -1668,7 +1668,7 @@
 		height: 85px;
 		@include custom-scrollbar;
 		strong {
-			font-family: $FontFamilyLatoBold;
+			font-family: $font-family-lato-bold;
 		}
 		a {
 			color: $color-primary1;
@@ -1746,7 +1746,7 @@
 	border-radius: 0px !important;
 	border-bottom: 1.4px solid $color-input-fieldLight1 !important;
 	padding: 0 0 0.375em;
-	font-family: $FontFamilyLatoRegular !important;
+	font-family: $font-family-lato-regular !important;
 	font-size: 1em;
 	color: $color-primary2;
 	line-height: 22px;
@@ -1894,7 +1894,7 @@
 		}
 		.checkall {
 			color: $color-primary1;
-			font-family: $FontFamilyLatoRegular;
+			font-family: $font-family-lato-regular;
 		}
 	}
 }
@@ -1928,7 +1928,7 @@
 	&.contributorPopup {
 		@include justify-content(space-between);
 		.backBtn {
-			font-family: $FontFamilyLatoMedium;
+			font-family: $font-family-lato-medium;
 			font-size: 12px;
 			color: $color-primary1;
 			svg {
@@ -2338,7 +2338,7 @@ span.text-name {
 			cursor: default;
 			display: flex;
 			p {
-				font-family: $FontFamilyLatoMedium;
+				font-family: $font-family-lato-medium;
 			}
 			span.virtualdeleteicon {
 				cursor: pointer;
@@ -2600,17 +2600,17 @@ span.text-name {
 	.kr-no-contributors-text {
 		max-width: 65%;
 		font-size: $font-size-h5;
-		line-height: $lineHeight4;
+		line-height: $line-height4;
 		color: $color-primary2-light6;
 		font-style: italic;
-		font-family: $FontFamilyLatoMedium;
+		font-family: $font-family-lato-medium;
 	}
 }
 span.external-user {
 	display: flex;
 	flex-direction: row;
 	font-size: $font-size-h6;
-	font-family: $FontFamilyLatoMedium;
+	font-family: $font-family-lato-medium;
 	color: $color-primary2;
 	padding: 0.7em 0em 0.5em 1em;
 	svg {

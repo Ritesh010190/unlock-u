@@ -5,7 +5,7 @@
 		@include align-items(center);
 		@include justify-content(space-between);
 		.MuiTypography-h2 {
-			font-family: $FontFamilyLatoBlack;
+			font-family: $font-family-lato-black;
 		}
 		.admin-tabpanel-head-left {
 			@include flex;
@@ -81,10 +81,10 @@
 	position: relative;
 	.MuiInputBase-root {
 		padding: 0 1em;
-		font-family: $FontFamilyLatoRegular !important;
+		font-family: $font-family-lato-regular !important;
 		font-size: $font-size-base;
 		color: $color-primary2;
-		line-height: $lineHeight2;
+		line-height: $line-height2;
 		height: auto;
 		@include border-radius(40px);
 		@include transition(0.25s);
@@ -100,7 +100,7 @@
 		}
 		.MuiInputBase-input {
 			padding: 4px 0;
-			font-family: $FontFamilyLatoRegular;
+			font-family: $font-family-lato-regular;
 			font-size: $font-size-base;
 		}
 		&:before,
@@ -142,7 +142,7 @@
 						line-height: 20px;
 						text-align: center;
 						font-size: 10px;
-						font-family: $FontFamilyLatoBold;
+						font-family: $font-family-lato-bold;
 					}
 				}
 				&.clear-all {
@@ -152,8 +152,8 @@
 						height: auto;
 						line-height: initial;
 						font-size: $font-size-h6;
-						line-height: $lineHeight5;
-						font-family: $FontFamilyLatoBold;
+						line-height: $line-height5;
+						font-family: $font-family-lato-bold;
 					}
 				}
 			}

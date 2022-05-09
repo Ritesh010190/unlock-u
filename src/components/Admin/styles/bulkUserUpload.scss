@@ -12,7 +12,7 @@
 			text-decoration: underline;
 		}
 		strong {
-			font-family: $FontFamilyLatoBold;
+			font-family: $font-family-lato-bold;
 			font-style: italic;
 		}
 	}
@@ -77,7 +77,7 @@
 			}
 			.MuiTypography-h5 {
 				color: $color-text-info;
-				line-height: $lineHeight2;
+				line-height: $line-height2;
 			}
 		}
 		.download-error-link {
@@ -90,9 +90,9 @@
 			}
 			.MuiLink-root {
 				color: $color-text-info;
-				font-family: $FontFamilyLatoMedium;
+				font-family: $font-family-lato-medium;
 				font-size: $font-size-h5;
-				line-height: $lineHeight2;
+				line-height: $line-height2;
 			}
 		}
 	}
@@ -103,9 +103,9 @@
 		color: rgba(98, 98, 98, 0.8);
 
 		.MuiTypography-subtitle1 {
-			font-family: $FontFamilyLatoRegular !important;
+			font-family: $font-family-lato-regular !important;
 			strong {
-				font-family: $FontFamilyLatoBold !important;
+				font-family: $font-family-lato-bold !important;
 			}
 		}
 		ul {

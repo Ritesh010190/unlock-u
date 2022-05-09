@@ -180,7 +180,7 @@
 		@include align-items(center);
 		background: $color-white;
 		.MuiTypography-body1 {
-			font-family: $FontFamilyLatoMedium;
+			font-family: $font-family-lato-medium;
 		}
 	}
 	.MuiTableCell-root {
@@ -358,7 +358,7 @@
 		height: 85px;
 		@include custom-scrollbar;
 		strong {
-			font-family: $FontFamilyLatoBold;
+			font-family: $font-family-lato-bold;
 		}
 		a {
 			color: $color-primary1;
@@ -397,7 +397,7 @@
 			height: 16px;
 			padding: 0 2px;
 			font-size: $font-size-subtitle2;
-			line-height: $lineHeight5;
+			line-height: $line-height5;
 			margin-top: 7px;
 			z-index: 99 !important;
 			position: relative;
@@ -448,8 +448,8 @@
 		}
 		.MuiInputBase-input {
 			font-size: $font-size-h2;
-			font-family: $FontFamilyLatoBlack;
-			line-height: $lineHeight3;
+			font-family: $font-family-lato-black;
+			line-height: $line-height3;
 			padding: 4px 0;
 		}
 		&.Mui-focused {
