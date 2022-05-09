@@ -1517,35 +1517,6 @@
 		}
 	}
 }
-.become-contributor-form {
-	// .kr-btn-group {
-	// 	.MuiButton-root {
-	// 		@include btn;
-	// 		background-color: transparent;
-	// 		border: 1px solid $color-input-fieldLight1;
-	// 		font-family: $font-family-lato-regular;
-	// 		color: $color-primary2;
-	// 		border-radius: 3em;
-	// 		@include transition-default;
-	// 		min-width: 11.4375em;
-	// 		&:hover {
-	// 			box-shadow: 6px 9px 26px rgba(57, 163, 250, 0.3);
-	// 		}
-	// 		&.active {
-	// 			background-color: $color-secondary2;
-	// 			border-color: $color-primary1;
-	// 		}
-	// 		&:not(:last-child) {
-	// 			border-top-right-radius: 0;
-	// 			border-bottom-right-radius: 0;
-	// 		}
-	// 		&:not(:first-child) {
-	// 			border-top-left-radius: 0;
-	// 			border-bottom-left-radius: 0;
-	// 		}
-	// 	}
-	// }
-}
 
 .unlock-me-wrapper {
 	.my-obj-listing {
@@ -2134,56 +2105,6 @@ span.text-name {
 }
 .top0 {
 	top: 0;
-}
-
-.owner-main {
-	position: relative;
-
-	.search-owner-popover {
-		.link-objective-popover {
-			max-width: 450px;
-			min-width: 370px;
-			max-height: 360px;
-			.search-user-info {
-				text-align: left;
-			}
-			.user-info {
-				padding-top: 0.3em;
-				padding-bottom: 0.3em;
-				.teams-chips {
-					margin-top: 0.3em;
-					.chip {
-						background: $color-bg-info;
-						color: $color-tags;
-					}
-				}
-			}
-			.link_objective_main {
-				.link-objective-search-users {
-					min-height: 215px;
-					text-align: center;
-					max-height: 250px;
-					.loader-owner {
-						top: 55%;
-						left: 40%;
-						position: absolute;
-						font-weight: 500;
-					}
-					.no-records-users {
-						height: auto;
-						.no-teams .no-record-message {
-							padding-top: 1em;
-						}
-					}
-				}
-				.search-link-objective {
-					.no-border {
-						width: 96%;
-					}
-				}
-			}
-		}
-	}
 }
 
 .kr-assign-contributor .assign-contributor-label .no-pointer {

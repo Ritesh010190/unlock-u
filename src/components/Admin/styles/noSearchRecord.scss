@@ -2,7 +2,7 @@
 .search-no-record-global {
 	padding: 1.25em 0.625px;
 	@include flex;
-	justify-content: center;
+	@include justify-content(center);;
 	.no-record-message {
 		text-align: center;
 		h2 {

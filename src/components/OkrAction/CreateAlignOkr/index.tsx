@@ -12,7 +12,7 @@ import {
 	Button,
 } from '@material-ui/core';
 import { AddIconSvg } from '../../../config/svg/CommonSvg';
-import { AlignObjectiveIcon, SetGoalIcon } from '../../../config/svg/MyGoalSvg';
+import { AlignObjectiveIcon, AllOkrsIcon } from '../../../config/svg/MyGoalSvg';
 import { SearchUserPopover } from '../../Common/SearchUserPopover';
 import { USER_VIEW, HOME } from '../../../config/app-url';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
@@ -150,7 +150,7 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 										}}
 									>
 										<ListItemAvatar>
-											<SetGoalIcon />
+											<AllOkrsIcon />
 										</ListItemAvatar>
 										<ListItemText primary={t('createGoalLabel')} />
 									</ListItem>
