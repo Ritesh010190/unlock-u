@@ -148,7 +148,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		if (currentUser) {
 			if (
 				props.listOkrSuccess === 'success' &&
-				listOkrResult.myGoalOkrResponses.length &&
+				listOkrResult.myGoalOkrResponses?.length &&
 				!isConversationRedirection &&
 				listOkrResult.myGoalOkrResponses[0].employeeId !== userDetail?.employeeId
 			) {
