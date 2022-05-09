@@ -1549,6 +1549,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			<OKRDrawer
 				open={open}
 				transitionDuration={{ enter: 500, exit: 1000 }}
+				drawerClassName={'main-drawer-panel main-drawer-titlepanel drawer-no-footer'}
 				headerTitle={t('virtuallylinked', { count: okr.virtualAlignmentCount })}
 				children={
 					<VirtualAlignment
@@ -1578,7 +1579,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			{
 				<OKRDrawer
 					open={openCFR}
-					drawerClassName='okr-right-panel ok-cfr-panel'
+					drawerClassName={'main-drawer-panel main-drawer-titlepanel ok-cfr-panel'}
 					transitionDuration={{ enter: 500, exit: 1000 }}
 					headerTitle={''}
 					drawerHead={false}

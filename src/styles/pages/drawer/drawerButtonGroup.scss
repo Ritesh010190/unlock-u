@@ -3,7 +3,7 @@
 	.MuiButton-root {
 		@include btn;
 		background-color: transparent;
-		border: 1px solid $color-input-fieldLight1;
+		border: 1px solid $color-input-fieldLight1 !important;
 		color: $color-primary2;
 		border-radius: 3em;
 		font-family: $FontFamilyLatoRegular;
@@ -14,7 +14,7 @@
 		}
 		&.active {
 			background-color: $color-secondary2;
-			border-color: $color-primary1;
+			border-color: $color-primary1 !important;
 		}
 		&:not(:last-child) {
 			border-top-right-radius: 0;

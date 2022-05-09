@@ -536,7 +536,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		let teamData = getTeamData();
 		if (teamData !== '') {
 			return (
-				<Box className='teams-details' {...({ ref: okrTeamDetailsRef } as any)}>
+				<Box className='drawer-field-bottom' {...({ ref: okrTeamDetailsRef } as any)}>
 					<Box className='user-info user-team-info'>
 						<Box className='user-img'>
 							{teamData.teamLogo ? (

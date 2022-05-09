@@ -1,206 +1,181 @@
 @import '../styles/sass-utils/variables';
 
 /*OKR Drawer CSS*/
-.okr-right-panel {
-	z-index: 9990 !important;
-	.MuiBackdrop-root {
-		background: $color-primary2-light3;
-	}
-	.MuiDrawer-paper {
-		overflow: inherit;
-		width: 800px;
-		background-color: $color-hover;
-	}
-	.drawer-close-btn {
-		min-width: auto;
-		width: 1.75em;
-		height: 1.75em;
-		position: absolute;
-		left: -0.75em;
-		top: 3em;
-		@include border-radius(100%);
-		background: $color-white;
-		z-index: 1;
-		box-shadow: 0px 4px 30px rgba(0, 0, 0, 0.15);
-		font-size: $font-size-base;
-		padding: 0.5em;
-		&:hover {
-			background: $color-white;
-		}
-	}
-	.drawer-area {
-		.drawer-head {
-			@include flex;
-			@include align-items(center);
-			@include justify-content(space-between);
-			padding: 0 5em;
-			min-height: 63px;
-			border-bottom: 1px solid rgba(161, 171, 185, 0.5);
-			background-color: $color-white;
-			.MuiTypography-h3 {
-				color: $color-primary1;
-			}
-		}
-		.drawer-content {
-			max-height: calc(100vh - 9.5em);
-			overflow-y: scroll;
-			@include custom-scrollbar;
-			.okr-drawer-content {
-				min-height: 65vh;
-				padding: 3.5em 2em;
-				margin: 0;
-				background-color: $color-white;
-				.okr-drawer-content-inner {
-					padding: 0 3em;
+// .okr-right-panel {
+// 	z-index: 9990 !important;
+// 	.MuiBackdrop-root {
+// 		background: $color-primary2-light3;
+// 	}
+// 	.MuiDrawer-paper {
+// 		overflow: inherit;
+// 		width: 800px;
+// 		background-color: $color-hover;
+// 	}
+// 	.drawer-close-btn {
+// 		min-width: auto;
+// 		width: 1.75em;
+// 		height: 1.75em;
+// 		position: absolute;
+// 		left: -0.75em;
+// 		top: 3em;
+// 		@include border-radius(100%);
+// 		background: $color-white;
+// 		z-index: 1;
+// 		box-shadow: 0px 4px 30px rgba(0, 0, 0, 0.15);
+// 		font-size: $font-size-base;
+// 		padding: 0.5em;
+// 		&:hover {
+// 			background: $color-white;
+// 		}
+// 	}
+// 	.drawer-area {
+// 		.drawer-head {
+// 			@include flex;
+// 			@include align-items(center);
+// 			@include justify-content(space-between);
+// 			padding: 0 5em;
+// 			min-height: 63px;
+// 			border-bottom: 1px solid rgba(161, 171, 185, 0.5);
+// 			background-color: $color-white;
+// 			.MuiTypography-h3 {
+// 				color: $color-primary1;
+// 			}
+// 		}
+// 		.drawer-content {
+// 			max-height: calc(100vh - 9.5em);
+// 			overflow-y: scroll;
+// 			@include custom-scrollbar;
+// 			.okr-drawer-content {
+// 				min-height: 65vh;
+// 				padding: 3.5em 2em;
+// 				margin: 0;
+// 				background-color: $color-white;
+// 				.okr-drawer-content-inner {
+// 					padding: 0 3em;
 
-					.MuiSwitch-root {
-						width: 24px;
-						height: 14px;
-						display: flex;
-						padding: 0;
-						margin-right: 10px;
-						.MuiSwitch-track {
-							opacity: 1;
-							background: $color-primary2-light5;
-						}
-						.MuiSwitch-switchBase {
-							padding: 2px;
-							&.Mui-checked {
-								transform: translateX(10px);
-							}
-							&.Mui-checked + .MuiSwitch-track {
-								background: $color-primary1;
-							}
-							.MuiSwitch-thumb {
-								width: 10px;
-								height: 10px;
-								background: $color-white;
-							}
-						}
-					}
-				}
-				.okr-attributes-form {
-					.okr-nature-field {
-						position: relative;
-						padding-bottom: 1.875em;
-						.MuiSelect-root {
-							padding-bottom: 0.5em;
-							border-bottom: 1.4px solid $color-input-fieldLight1;
-							&:focus {
-								background-color: $color-white;
-							}
-						}
-					}
-					&.kr-decline-form {
-						.kr-text-field {
-							border-bottom: 1.4px solid $color-text-info;
-							.MuiFormLabel-root {
-								color: $color-text-info;
-							}
-							&:hover {
-								.MuiFormLabel-root {
-									color: $color-text-info !important;
-								}
-							}
-						}
-					}
-					.obj-label-name {
-						margin-bottom: 1.875em;
-						.MuiInputBase-root {
-							min-height: 3.5em;
-							border-bottom: 1.4px solid $color-input-fieldLight1;
-						}
-					}
-					.kr-label-name {
-						margin-bottom: 1.875em;
-						.MuiInputBase-root {
-							min-height: 3.5em;
-							border-bottom: 1.4px solid $color-input-fieldLight1;
-						}
-					}
-				}
-			}
-			// .search-no-record {
-			// 	//padding-top: 1em;
-			// 	//padding-bottom: 1em;
-			// 	&.owner-search {
-			// 		padding-top: 2em;
-			// 		padding-bottom: 2em;
-			// 		.no-record-message {
-			// 			img {
-			// 				margin-top: 1em;
-			// 				max-width: 70%;
-			// 			}
-			// 		}
-			// 	}
-			// 	&.no-teams {
-			// 		padding: 3em 1em 2em;
-			// 		img {
-			// 			max-width: 30%;
-			// 		}
-			// 		.no-record-message {
-			// 			.MuiTypography-h2 {
-			// 				font-size: $font-size-h2;
-			// 				line-height: 1.2;
-			// 			}
-			// 			.MuiTypography-h3 {
-			// 				font-size: $font-size-h3;
-			// 				color: $color-input-field;
-			// 				line-height: 1.2;
-			// 			}
-			// 		}
-			// 	}
-			// 	.no-record-message {
-			// 		img {
-			// 			margin-top: 0.5em;
-			// 			max-width: 50%;
-			// 		}
-			// 		.MuiTypography-h2 {
-			// 			font-size: $font-size-h2;
-			// 			line-height: 1.2;
-			// 		}
-			// 		.MuiTypography-h3 {
-			// 			font-size: $font-size-h3;
-			// 			color: $color-input-field;
-			// 			line-height: 1.2;
-			// 		}
-			// 	}
-			// 	&.search-no-colleague {
-			// 		padding-top: 3em;
-			// 		.no-record-message {
-			// 			object {
-			// 				margin-top: 2.5em;
-			// 			}
-			// 			.MuiTypography-body2 {
-			// 				padding-top: 0.25em;
-			// 				font-family: $FontFamilyLatoRegular;
-			// 				font-size: $font-size-h5;
-			// 			}
-			// 		}
-			// 	}
-			// }
-		}
-		.drawer-footer-actions {
-			padding: 0.75em 5em 2.25em;
-			.request-btn {
-				padding-left: 2.5em;
-				padding-right: 1em;
-				margin-left: 2.125em;
-				background-color: $color-white;
-				border-radius: 2em;
-				border: 1px solid $color-input-fieldLight1;
-				background-image: url(../images/request-one-2-one.svg);
-				background-position: 1em center;
-				background-repeat: no-repeat;
-				background-size: 18px;
-				@include transition-default;
-				&:hover {
-					box-shadow: 6px 9px 26px $color-input-fieldLight1;
-				}
-			}
-		}
-	}
-}
+// 					.MuiSwitch-root {
+// 						width: 24px;
+// 						height: 14px;
+// 						display: flex;
+// 						padding: 0;
+// 						margin-right: 10px;
+// 						.MuiSwitch-track {
+// 							opacity: 1;
+// 							background: $color-primary2-light5;
+// 						}
+// 						.MuiSwitch-switchBase {
+// 							padding: 2px;
+// 							&.Mui-checked {
+// 								transform: translateX(10px);
+// 							}
+// 							&.Mui-checked + .MuiSwitch-track {
+// 								background: $color-primary1;
+// 							}
+// 							.MuiSwitch-thumb {
+// 								width: 10px;
+// 								height: 10px;
+// 								background: $color-white;
+// 							}
+// 						}
+// 					}
+// 				}
+// 				// .okr-attributes-form {
+// 				// 	&.kr-decline-form {
+// 				// 		.kr-text-field {
+// 				// 			border-bottom: 1.4px solid $color-text-info;
+// 				// 			.MuiFormLabel-root {
+// 				// 				color: $color-text-info;
+// 				// 			}
+// 				// 			&:hover {
+// 				// 				.MuiFormLabel-root {
+// 				// 					color: $color-text-info !important;
+// 				// 				}
+// 				// 			}
+// 				// 		}
+// 				// 	}
+// 				// }
+// 			}
+// 			// .search-no-record {
+// 			// 	//padding-top: 1em;
+// 			// 	//padding-bottom: 1em;
+// 			// 	&.owner-search {
+// 			// 		padding-top: 2em;
+// 			// 		padding-bottom: 2em;
+// 			// 		.no-record-message {
+// 			// 			img {
+// 			// 				margin-top: 1em;
+// 			// 				max-width: 70%;
+// 			// 			}
+// 			// 		}
+// 			// 	}
+// 			// 	&.no-teams {
+// 			// 		padding: 3em 1em 2em;
+// 			// 		img {
+// 			// 			max-width: 30%;
+// 			// 		}
+// 			// 		.no-record-message {
+// 			// 			.MuiTypography-h2 {
+// 			// 				font-size: $font-size-h2;
+// 			// 				line-height: 1.2;
+// 			// 			}
+// 			// 			.MuiTypography-h3 {
+// 			// 				font-size: $font-size-h3;
+// 			// 				color: $color-input-field;
+// 			// 				line-height: 1.2;
+// 			// 			}
+// 			// 		}
+// 			// 	}
+// 			// 	.no-record-message {
+// 			// 		img {
+// 			// 			margin-top: 0.5em;
+// 			// 			max-width: 50%;
+// 			// 		}
+// 			// 		.MuiTypography-h2 {
+// 			// 			font-size: $font-size-h2;
+// 			// 			line-height: 1.2;
+// 			// 		}
+// 			// 		.MuiTypography-h3 {
+// 			// 			font-size: $font-size-h3;
+// 			// 			color: $color-input-field;
+// 			// 			line-height: 1.2;
+// 			// 		}
+// 			// 	}
+// 			// 	&.search-no-colleague {
+// 			// 		padding-top: 3em;
+// 			// 		.no-record-message {
+// 			// 			object {
+// 			// 				margin-top: 2.5em;
+// 			// 			}
+// 			// 			.MuiTypography-body2 {
+// 			// 				padding-top: 0.25em;
+// 			// 				font-family: $FontFamilyLatoRegular;
+// 			// 				font-size: $font-size-h5;
+// 			// 			}
+// 			// 		}
+// 			// 	}
+// 			// }
+// 		}
+// 		.drawer-footer-actions {
+// 			padding: 0.75em 5em 2.25em;
+// 			// .request-btn {
+// 			// 	padding-left: 2.5em;
+// 			// 	padding-right: 1em;
+// 			// 	margin-left: 2.125em;
+// 			// 	background-color: $color-white;
+// 			// 	border-radius: 2em;
+// 			// 	border: 1px solid $color-input-fieldLight1;
+// 			// 	background-image: url(../images/request-one-2-one.svg);
+// 			// 	background-position: 1em center;
+// 			// 	background-repeat: no-repeat;
+// 			// 	background-size: 18px;
+// 			// 	@include transition-default;
+// 			// 	&:hover {
+// 			// 		box-shadow: 6px 9px 26px $color-input-fieldLight1;
+// 			// 	}
+// 			// }
+// 		}
+// 	}
+// }
 
 /**Tab panel okr card**/
 .okr-card-main {
@@ -794,42 +769,6 @@
 			width: 12px;
 			height: 12px;
 			margin-right: 5px;
-		}
-	}
-}
-body {
-	.okr-nature-menu {
-		box-shadow: 0px 10px 30px $color-primary2-light3;
-		@include border-radius(6px);
-		max-width: 318px;
-		.MuiList-root {
-			padding: 0;
-			.okr-nature-menulist {
-				@include align-items(flex-start);
-				padding: 1.25em;
-				border-bottom: 1px solid $color-hover;
-				white-space: unset;
-				&.Mui-selected {
-					background-color: $color-white;
-				}
-				&.Mui-disabled {
-					display: none;
-				}
-				&:last-child {
-					border: none;
-				}
-				&:hover {
-					background: $color-hover;
-				}
-				svg {
-					min-width: 1em;
-					height: 1em;
-					margin-right: 1.25em;
-				}
-				.MuiTouchRipple-root {
-					display: none;
-				}
-			}
 		}
 	}
 }

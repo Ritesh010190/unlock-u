@@ -1,21 +1,14 @@
 @import '../../sass-utils/variables';
 
 /**drawer outer css start here**/
-.okr-right-panel.ok-cfr-panel {
-	.MuiDrawer-paper {
-		background: $color-white;
-	}
+.main-drawer-panel.main-drawer-titlepanel.ok-cfr-panel {
 	.drawer-area {
 		.drawer-content {
-			max-height: 100vh;
-			.okr-drawer-content {
-				padding: 0;
-				min-height: 100vh;
-				.okr-drawer-content-inner {
+			.drawer-inner-content {
+				.drawer-title-panel {
+					min-height: 100vh;
+					max-height: 100vh;
 					padding: 0;
-					@include flex;
-					flex-direction: column;
-					height: 100vh;
 				}
 				.MuiLinearProgress-colorPrimary {
 					position: absolute;
@@ -25,6 +18,9 @@
 					z-index: 9;
 				}
 			}
+		}
+		.drawer-footer-actions {
+			display: none;
 		}
 	}
 }

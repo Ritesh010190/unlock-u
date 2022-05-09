@@ -29,32 +29,32 @@
 	}
 }
 .create-org-area {
-	.okr-drawer-content {
-		.okr-form-fields {
-			.due-date {
-				.MuiFormLabel-root {
-					padding-bottom: 0.75em;
-					display: block;
-				}
-				.MuiFormControl-root {
-					display: block;
-				}
-			}
-			.okr-form-action {
-				@include flex;
-				@include justify-content(flex-end);
-				padding-top: 0;
-			}
-			.MuiRadio-colorSecondary {
-				&.Mui-checked {
-					color: $color-primary1;
-					&:hover {
-						background: rgba(56, 163, 250, 0.04);
-					}
-				}
-			}
-		}
-	}
+	// .okr-drawer-content {
+	// 	.okr-form-fields {
+	// 		.due-date {
+	// 			.MuiFormLabel-root {
+	// 				padding-bottom: 0.75em;
+	// 				display: block;
+	// 			}
+	// 			.MuiFormControl-root {
+	// 				display: block;
+	// 			}
+	// 		}
+	// 		.okr-form-action {
+	// 			@include flex;
+	// 			@include justify-content(flex-end);
+	// 			padding-top: 0;
+	// 		}
+	// 		.MuiRadio-colorSecondary {
+	// 			&.Mui-checked {
+	// 				color: $color-primary1;
+	// 				&:hover {
+	// 					background: rgba(56, 163, 250, 0.04);
+	// 				}
+	// 			}
+	// 		}
+	// 	}
+	// }
 	.upload-wrapper {
 		.upload-logo {
 			position: relative;

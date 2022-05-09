@@ -434,7 +434,7 @@ export default function Feedback(props) {
 			)}
 			{/* {openAskFeedback && ( */}
 			<Drawer
-				className='okr-drawer'
+				className='main-drawer-panel drawer-no-footer'
 				anchor='right'
 				open={openAskFeedback}
 				onEscapeKeyDown={handleDrawerConfirmation}
@@ -458,7 +458,7 @@ export default function Feedback(props) {
 			{/* )} */}
 			{/* {openGiveFeedback && ( */}
 			<Drawer
-				className='okr-drawer'
+				className='main-drawer-panel drawer-no-footer'
 				anchor='right'
 				open={openGiveFeedback}
 				onEscapeKeyDown={handleDrawerConfirmation}
@@ -485,7 +485,7 @@ export default function Feedback(props) {
 			{/* )} */}
 			{/* {openRequestOneOnOne && ( */}
 			<Drawer
-				className='okr-drawer'
+				className='main-drawer-panel drawer-no-footer'
 				anchor='right'
 				open={openRequestOneOnOne}
 				onEscapeKeyDown={handleDrawerConfirmation}
@@ -509,7 +509,7 @@ export default function Feedback(props) {
 			{/* )} */}
 			{/* {openViewFeedback && ( */}
 			<Drawer
-				className='okr-drawer'
+				className='main-drawer-panel drawer-no-footer'
 				anchor='right'
 				open={openViewFeedback}
 				onEscapeKeyDown={handleDrawerConfirmation}

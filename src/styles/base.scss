@@ -20,6 +20,7 @@
 @import './components/listPanelHead';
 @import './components/userInfoLabel';
 @import './components/searchPopover';
+@import './components/listThreeColumn';
 
 //pages
 @import './layout/drawer';
@@ -1095,31 +1096,9 @@ body {
 	animation-delay: -0.16s;
 }
 
-.virtualAlignment {
-	.objectiveName {
-		.objectiveDetails {
-			display: flex;
-			@include align-items(center);
-			img {
-				margin-right: 0.5em;
-			}
-		}
-		margin-bottom: 1em;
-		.tags {
-			margin-top: 0.5em;
-			margin-left: 1.75em;
-			button {
-				margin-right: 0.625em;
-			}
-		}
-	}
-}
-
 .alignmentListWrapper {
 	margin-left: 1.8em;
-	.teams-chips {
-		margin-top: 0.25em;
-	}
+
 	.okr-list-panel-head,
 	.user-listing-content {
 		padding-left: 0;
@@ -1332,9 +1311,6 @@ body {
 				@include flex;
 				@include justify-content(center);
 				flex-direction: column;
-				.teams-chips {
-					margin-top: 0.25em;
-				}
 			}
 		}
 	}
@@ -1677,80 +1653,5 @@ body {
 		opacity: 0;
 		left: 50%;
 		top: 50%;
-	}
-}
-
-/**user css for virtual link**/
-.okr-drawer-content.virtualAlignment {
-	.okr-list-panel-head {
-		padding: 0.5em 0;
-	}
-	.user-listing-content {
-		background-color: $color-white;
-		padding: 1em 0;
-		border-radius: 6px;
-		margin-bottom: 0.75em;
-		position: relative;
-		transition: transform 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
-		transition: transform 0.2s, filter 0.2s, box-shadow 0.4s;
-		transition: transform 0.2s, filter 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
-		z-index: 1;
-		.user-details {
-			@include flex;
-			overflow: hidden;
-			.user-details-content {
-				overflow: hidden;
-				p {
-					overflow: hidden;
-					text-overflow: ellipsis;
-				}
-			}
-		}
-		ul {
-			@include flex;
-			padding: 0;
-			li {
-				padding: 0;
-				flex: auto;
-				&.user-col3 {
-					@include flex;
-				}
-				.MuiAvatar-root {
-					margin-right: 0.5em;
-					width: 2.15em;
-					height: 2.15em;
-					font-size: 1em;
-				}
-				&.user-col7 {
-					button {
-						min-width: auto;
-						width: 2.25em;
-						height: 2.25em;
-						@include border-radius(100%);
-						&.unlock-purple-btn {
-							svg {
-								path {
-									fill: $color-keyword-highlighter;
-								}
-							}
-						}
-					}
-				}
-			}
-		}
-		&:hover {
-			box-shadow: 0 0 12px 0 rgba(0, 0, 0, 0.05);
-			transform: translateY(-4px);
-		}
-		&.virtualAlignmentList {
-			border-bottom: 1px solid $color-input-fieldLight1;
-			&:hover {
-				@include box-shadow(none);
-				transform: none;
-			}
-			&:last-child {
-				border-bottom: 0 none;
-			}
-		}
 	}
 }
