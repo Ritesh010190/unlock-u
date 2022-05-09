@@ -185,7 +185,7 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 				headerTitle={t('letsAssignContributor')}
 				children={
 					<Box className='drawer-inner-content'>
-						<Box className='drawer-tabs-panel'>
+						<Box className='drawer-title-subpanel'>
 							<Box className='user-quick-search-type2' {...({ ref: letsAssignContributorTitle } as any)}>
 								<GlobalSearch
 									{...props}

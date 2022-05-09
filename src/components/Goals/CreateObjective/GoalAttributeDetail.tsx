@@ -1178,7 +1178,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			<Box className='drawer-inner-content'>
 				<Box className='drawer-title-panel'>
 					<form className='drawer-form-fields' noValidate autoComplete='off'>
-						<Box className='drawer-input-field' id='obj-name'>
+						<Box className='drawer-input-field helperText-bottom' id='obj-name'>
 							<TextField
 								label={t('objectiveName')}
 								placeholder={t('giveNameGoalAttributeText')}
@@ -1202,7 +1202,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 
 						{okrMasterData && okrMasterData.okrNature && okrMasterData.okrNature.length > 0 && (
 							<Box className='drawer-input-field'>
-								<Box className='okr-assign-btn-grp'>
+								<Box className='okr-assign-btn-grp helperText-bottom'>
 									<Box className='assigned-btn'>
 										<FormLabel component='legend'>{t('natureOfOkr')}</FormLabel>
 									</Box>
@@ -1218,10 +1218,10 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 											/>
 										))}
 									</ButtonGroup>
+									{goalAttrDateError.type === 'natureError' && (
+										<span className='error-field'>{goalAttrDateError.error}</span>
+									)}
 								</Box>
-								{goalAttrDateError.type === 'natureError' && (
-									<span className='error-span'>{goalAttrDateError.error}</span>
-								)}
 							</Box>
 						)}
 						{nature !== 0 || loggedInUserDetail.isTeamLeader || isCoachAccess ? (
@@ -1237,7 +1237,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 										{
 											/*!objectiveDetail.isPrivate && (*/
 											<Box className='okr-assign-btn-grp '>
-												<Box className='assigned-btn'>
+												<Box className='assigned-btn helperText-bottom'>
 													<FormLabel component='legend' ref={inputRefOkrGoalType}>
 														{t('ObjectiveFor')}
 													</FormLabel>
@@ -1280,14 +1280,14 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																))}
 															</ButtonGroup>
 															{goalAttrDateError.type === 'objectiveTypeError' && (
-																<span className='error-span'>{goalAttrDateError.error}</span>
+																<span className='error-field'>{goalAttrDateError.error}</span>
 															)}
 														</Fragment>
 													) : (
 														<></>
 													)}
 													{goalsAttribute.goalTypeId === 1 && (selectedTeams === null || selectedTeams.length === 0) ? (
-														<span className='error-span'>Please select a team</span>
+														<span className='error-field'>Please select a team</span>
 													) : (
 														<></>
 													)}
@@ -1307,7 +1307,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 										<Box>
 											{
 												<Box className='okr-assign-btn-grp'>
-													<Box className='assigned-btn'>
+													<Box className='assigned-btn helperText-bottom'>
 														<FormLabel component='legend' ref={inputRefOkrGoalType}>
 															{t('objectiveTypeLabel')}
 														</FormLabel>
@@ -1348,7 +1348,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																	))}
 																</ButtonGroup>
 																{goalAttrDateError.type === 'objectiveTypeError' && (
-																	<span className='error-span'>{goalAttrDateError.error}</span>
+																	<span className='error-field'>{goalAttrDateError.error}</span>
 																)}
 															</Fragment>
 														) : (
@@ -1356,7 +1356,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 														)}
 														{goalsAttribute.goalTypeId === 1 &&
 														(selectedTeams === null || selectedTeams.length === 0) ? (
-															<span className='error-span'>Please select a team</span>
+															<span className='error-field'>Please select a team</span>
 														) : (
 															<></>
 														)}
@@ -1444,7 +1444,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																		</Box>
 																		<Box className='user-info-details'>
 																			<Typography variant='h4'>
-																				${selectedTeams[0].leaderFirstName} ${selectedTeams[0].leaderLastName}
+																				{selectedTeams[0].leaderFirstName} {selectedTeams[0].leaderLastName}
 																			</Typography>
 																			<Typography variant='subtitle2'>{selectedTeams[0].leaderDesignation}</Typography>
 																		</Box>
@@ -1502,7 +1502,10 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 									</Box>
 								)}
 						</Box>
-						<Box className='drawer-input-field drawer-date-field' {...({ ref: inputRefOkrDate } as any)}>
+						<Box
+							className='drawer-input-field drawer-date-field helperText-bottom'
+							{...({ ref: inputRefOkrDate } as any)}
+						>
 							<DatePicker
 								currentCycleEndDate={currentCycleEndDate}
 								durationCycleDetail={durationCycleDetail}

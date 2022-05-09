@@ -1,6 +1,6 @@
 import React, { Fragment, useState, useRef, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Drawer, IconButton, MenuItem, Select, Tab, Tabs, Typography } from '@material-ui/core';
+import { Drawer, IconButton, MenuItem, Select, Tab, Tabs, Typography, Box } from '@material-ui/core';
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 import LinearLoader from '../Common/Loader';
 import ViewPersonalFeedback from './ViewPersonalFeedback';
@@ -83,8 +83,8 @@ const PersonalFeedbackDrawer = (props) => {
 				<IconButton className='drawer-close-btn' onClick={(e) => handleDrawerConfirmation(e)}>
 					<RightArrowIcon />
 				</IconButton>
-				<div className='drawer-area'>
-					<div className='drawer-head drawer-head-tabs'>
+				<Box className='drawer-area'>
+					<Box className='drawer-head drawer-head-tabs'>
 						{type === 'viewPersonalFeedback' && <Typography variant='h3'>{t('viewFeedbackPF')}</Typography>}
 						{type === 'givePersonalFeedback' &&
 							(loggedInUser && !Boolean(props.feedbackData) ? (
@@ -128,12 +128,15 @@ const PersonalFeedbackDrawer = (props) => {
 								<MenuItem value={'requestOneOnOne'}>{t('1to1FeedbackPF')}</MenuItem>
 							</Select>
 						)}
-					</div>
-					{loader && <LinearLoader data={true} />}
-
-					<div className='drawer-content' id='custom-scroll' ref={givenListRef}>
-						<div className='drawer-inner-content '>
-							<div className='okr-drawer-form-area drawer-title-panel'>
+					</Box>
+					{loader && (
+						<Box className='loader-wrap'>
+							<LinearLoader data={true} />
+						</Box>
+					)}
+					<Box className='drawer-content' id='custom-scroll' ref={givenListRef}>
+						<Box className='drawer-inner-content '>
+							<Box className='okr-drawer-form-area drawer-title-panel'>
 								{type === 'viewPersonalFeedback' && (
 									<ViewPersonalFeedback
 										{...props}
@@ -188,10 +191,10 @@ const PersonalFeedbackDrawer = (props) => {
 										currentUser={currentUser}
 									/>
 								)}
-							</div>
-						</div>
-					</div>
-				</div>
+							</Box>
+						</Box>
+					</Box>
+				</Box>
 			</Drawer>
 			{modalWarningOpen && (
 				<AlertDialog

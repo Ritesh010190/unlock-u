@@ -48,6 +48,9 @@
 	}
 }
 .feedback-comments-area {
+	.feedback-message {
+		margin-top: 0.5em;
+	}
 	.personal-feed-cols {
 		padding-bottom: 1em;
 	}
@@ -98,6 +101,7 @@
 	}
 	.requested-expand-mssg {
 		padding-left: 2.84375em;
+		padding-bottom: 1em;
 	}
 }
 .feedback-scale {
@@ -125,7 +129,7 @@
 	.feedback-message,
 	.feedback-ratings-area {
 		.MuiFormControl-root {
-			padding-bottom: 0.875em;
+			//padding-bottom: 0.875em;
 		}
 	}
 	.user-quick-search-type2 {
@@ -166,6 +170,9 @@
 			position: absolute;
 			left: 0;
 			bottom: 1.125em;
+		}
+		.error-field {
+			bottom: 0px;
 		}
 	}
 }
@@ -230,7 +237,7 @@
 			padding-bottom: 0.5em;
 		}
 		.MuiFormControl-root {
-			padding-bottom: 2em;
+			margin-bottom: 2em;
 		}
 	}
 }
@@ -269,6 +276,11 @@
 				@include flex;
 				@include justify-content(flex-end);
 				padding-top: 1.8em !important;
+				.MuiButton-root {
+					&:last-child {
+						margin: 0px;
+					}
+				}
 			}
 		}
 		.okr-form-fields {

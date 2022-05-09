@@ -13,16 +13,16 @@
 		padding-bottom: 0px !important;
 		color: $color-primary2;
 	}
-	.MuiTextField-root {
-		&.current-value,
-		&.target-value {
-			.MuiFormHelperText-root {
-				position: absolute;
-				top: 100%;
-				line-height: 1.1;
-			}
-		}
-	}
+	// .MuiTextField-root {
+	// 	&.current-value,
+	// 	&.target-value {
+	// 		.MuiFormHelperText-root {
+	// 			position: absolute;
+	// 			top: 100%;
+	// 			line-height: 1.1;
+	// 		}
+	// 	}
+	// }
 	&.kr-metrics-full-width {
 		width: 100%;
 		max-width: 100%;

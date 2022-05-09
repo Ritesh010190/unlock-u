@@ -150,7 +150,7 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 		<Box id='objective-link'>
 			<Box className={` ${linkObjectiveOpen ? 'link-objective-scroll' : ''}`}>
 				{linkObjectiveOpen ? (
-					<Box className='contributor-details-popover link-objective-popover pos-abs top0'>
+					<Box className='link-objective-popover'>
 						<ClickAwayListener onClickAway={handleClose}>
 							<Box className='link_objective_main'>
 								{hideList && initial.selected !== null ? (

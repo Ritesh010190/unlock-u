@@ -141,7 +141,7 @@ export const AddEditContributorDetail: React.FC<any> = (props) => {
 				headerTitle={t('AssignTeamsKr')}
 				children={
 					<Box className='drawer-inner-content'>
-						<Box className='drawer-tabs-panel'>
+						<Box className='drawer-title-subpanel'>
 							<AddContributorDetail
 								{...props}
 								t={props.t}
@@ -202,7 +202,7 @@ export const AddEditContributorDetail: React.FC<any> = (props) => {
 				showBackButton={!hideBackButton}
 				backButton={
 					<Button
-						className='backBtn'
+						className='btn-link'
 						onClick={() => {
 							handleBack(0);
 						}}
