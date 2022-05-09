@@ -11,7 +11,7 @@
 		.team-logo {
 			@include flex;
 			@include align-items(center);
-			justify-content: center;
+			@include justify-content(center);
 			width: 53px;
 			height: 44px;
 			overflow: hidden;
@@ -19,7 +19,7 @@
 			@include border-radius(168px);
 			font-size: $font-size-h2;
 			line-height: 44px;
-			font-family: $FontFamilyLatoBold;
+			font-family: $font-family-lato-bold;
 			background: $color-bg-teamtag-selected;
 			color: $color-text-teamtag;
 			cursor: pointer;
@@ -77,8 +77,8 @@
 			}
 			.btn-link {
 				font-size: $font-size-h6;
-				line-height: $lineHeight2;
-				font-family: $FontFamilyLatoBold;
+				line-height: $line-height2;
+				font-family: $font-family-lato-bold;
 				text-transform: uppercase !important;
 				height: auto;
 				margin: 0;
@@ -106,7 +106,7 @@
 	.title-field {
 		min-height: 30px;
 		@include flex;
-		align-items: center;
+		@include align-items(center);
 		padding-left: 0.75em;
 		.MuiTypography-h4 {
 			.editIcon {

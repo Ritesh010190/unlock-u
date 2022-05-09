@@ -18,8 +18,8 @@
 					padding: 1.429em 1.15em;
 					margin-bottom: 0.5em;
 					flex-direction: column;
-					align-items: flex-start;
-					justify-content: flex-start;
+					@include align-items(flex-start);
+					@include justify-content(flex-start);
 					@include border-radius(6px);
 					border-bottom: 1.4px solid $color-border-tile;
 					min-height: 7.14em;
@@ -51,7 +51,7 @@
 					@include border-radius(0px);
 					.cell-wrap {
 						@include flex;
-						justify-content: flex-end;
+						@include justify-content(flex-end);
 						padding: 0.5em 2.125em 0;
 						margin-bottom: 0;
 						border: none;
@@ -112,7 +112,7 @@
 						border-left: 1.4px solid $color-border-tile;
 						@include border-radius(6px 0px 0px 6px);
 						flex-direction: column;
-						align-items: flex-start;
+						@include align-items(flex-start);
 						padding: 1em 2.125em;
 						.MuiTypography-subtitle2 {
 							text-transform: initial;
@@ -154,7 +154,7 @@
 						&:first-child {
 							.cell-wrap {
 								flex-direction: column;
-								align-items: flex-start;
+								@include align-items(flex-start);
 								border-right: 1px solid #cee3ff;
 								padding-left: 2.85em;
 							}
@@ -176,11 +176,11 @@
 		border-bottom: 0px;
 		border-left: 0px;
 		@include flex;
-		justify-content: center;
+		@include justify-content(center);
 		@include align-items(center);
 		background: $color-white;
 		.MuiTypography-body1 {
-			font-family: $FontFamilyLatoMedium;
+			font-family: $font-family-lato-medium;
 		}
 	}
 	.MuiTableCell-root {
@@ -209,7 +209,7 @@
 			opacity: 0;
 			@include flex;
 			@include align-items(center);
-			justify-content: center;
+			@include justify-content(center);
 			@include border-radius(6px 0px 0px 6px);
 			svg {
 				@include transition(0.5s);
@@ -223,7 +223,7 @@
 	width: 100%;
 	.role-head {
 		@include flex;
-		justify-content: space-between;
+		@include justify-content(space-between);
 		margin-bottom: 0.9375em;
 		.role-head-right {
 			@include flex;
@@ -277,7 +277,7 @@
 	}
 	.role-content {
 		@include flex;
-		justify-content: space-between;
+		@include justify-content(space-between);
 		@include align-items(center);
 		.role-status {
 			.MuiTypography-subtitle2 {
@@ -358,7 +358,7 @@
 		height: 85px;
 		@include custom-scrollbar;
 		strong {
-			font-family: $FontFamilyLatoBold;
+			font-family: $font-family-lato-bold;
 		}
 		a {
 			color: $color-primary1;
@@ -397,7 +397,7 @@
 			height: 16px;
 			padding: 0 2px;
 			font-size: $font-size-subtitle2;
-			line-height: $lineHeight5;
+			line-height: $line-height5;
 			margin-top: 7px;
 			z-index: 99 !important;
 			position: relative;
@@ -448,8 +448,8 @@
 		}
 		.MuiInputBase-input {
 			font-size: $font-size-h2;
-			font-family: $FontFamilyLatoBlack;
-			line-height: $lineHeight3;
+			font-family: $font-family-lato-black;
+			line-height: $line-height3;
 			padding: 4px 0;
 		}
 		&.Mui-focused {
@@ -473,5 +473,5 @@
 }
 
 body .MuiCheckbox-colorSecondary.Mui-disabled {
-	opacity: 0.5;
+	opacity: 0.7;
 }

@@ -17,9 +17,7 @@ export default function AssignContributor(props) {
 
 	return (
 		<Fragment>
-			<InputLabel shrink htmlFor='employee-search'>
-				{fieldLabel ? fieldLabel : t('assignContributor')}
-			</InputLabel>
+			<InputLabel htmlFor='employee-search'>{fieldLabel ? fieldLabel : t('assignContributor')}</InputLabel>
 			<GlobalSearch
 				formData={goal}
 				module={'myGoal'}

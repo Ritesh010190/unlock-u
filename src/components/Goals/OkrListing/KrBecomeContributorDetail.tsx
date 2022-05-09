@@ -218,7 +218,7 @@ export const KrBecomeContributorDetail: React.FC<any> = (props) => {
 								<></>
 							) : ( */}
 							<Box className='kr-metrics-fileds'>
-								<Box className='kr-metrics-fileds-wrap'>
+								<Box className='kr-metrics-fileds-inner'>
 									<TextField
 										value={orphanKRData.startValue || '0'}
 										onChange={(event: any) => {

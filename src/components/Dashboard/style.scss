@@ -12,7 +12,7 @@
 	.progress-main-card {
 		@include flex;
 		flex-direction: column;
-		justify-content: space-between;
+		@include justify-content(space-between);
 		min-width: 400px;
 		max-width: 400px;
 		min-height: 152px;
@@ -26,7 +26,7 @@
 		border: 1.4px solid $color-border-tile;
 		.progress-card-title {
 			@include flex;
-			justify-content: space-between;
+			@include justify-content(space-between);
 		}
 		.user-progress-text {
 			.MuiTypography-body2 {
@@ -96,17 +96,17 @@
 	}
 	.user-progress-text {
 		@include flex;
-		justify-content: space-between;
-		align-items: center;
+		@include justify-content(space-between);
+		@include align-items(center);
 		.MuiTypography-body2 {
-			font-family: $FontFamilyLatoBold;
+			font-family: $font-family-lato-bold;
 			&.progress-not-started {
 				color: $color-text-info;
 			}
 			&.progress-started {
 				color: $color-primary1;
 				@include flex;
-				align-items: center;
+				@include align-items(center);
 				svg {
 					margin-right: 0.25em;
 				}
@@ -124,8 +124,8 @@
 		}
 		.tabpanel-okr-counts {
 			@include flex;
-			align-items: center;
-			justify-content: space-between;
+			@include align-items(center);
+			@include justify-content(space-between);
 			.okr-counts-text {
 				@include flex;
 				.MuiTypography-h6 {
@@ -152,7 +152,7 @@
 			}
 			.user-count-txt {
 				@include flex;
-				align-items: center;
+				@include align-items(center);
 				svg {
 					width: 12px;
 					margin-right: 0.2em;
@@ -166,7 +166,7 @@
 	.progress-card {
 		@include flex;
 		flex-direction: column;
-		justify-content: space-between;
+		@include justify-content(space-between);
 		padding: 0.875em 1.25em;
 		margin-right: 1.25em;
 		max-width: 172px;
@@ -187,7 +187,7 @@
 			align-items: unset;
 			.okrs-count {
 				@include flex;
-				justify-content: space-between;
+				@include justify-content(space-between);
 			}
 			.progress-bar {
 				.MuiSlider-root {

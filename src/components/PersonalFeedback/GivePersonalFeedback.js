@@ -634,9 +634,9 @@ const GivePersonalFeedback = (props) => {
 											<ListItemText primary={`${feedbackData.askByRequestRemark}`} />
 										</ListItem>
 										<ListItem>
-											<Box className='feedback-scale'>
+											<Box className='feedback-scale drawer-field-bottom'>
 												<FormControl variant='outlined' style={{ width: '100%' }}>
-													<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>
+													<InputLabel htmlFor='ask-feedback-from' margin={10}>
 														{t('givingForToggleLabelPF')}
 													</InputLabel>
 													<Typography component='div'>
@@ -654,7 +654,7 @@ const GivePersonalFeedback = (props) => {
 										<ListItem>
 											<Box className='feedback-ratings-area'>
 												<FormControl variant='outlined' style={{ width: '100%' }}>
-													<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>
+													<InputLabel htmlFor='ask-feedback-from' margin={10}>
 														{t('givingForFeedbackLabelPF')}
 													</InputLabel>
 													{switchCheck ? (
@@ -740,9 +740,9 @@ const GivePersonalFeedback = (props) => {
 					) : (
 						<form className='okr-form-fields personal-feedback-form' noValidate autoComplete='off'>
 							{loggedInUser && !Boolean(currentUser) && !Boolean(feedbackData) ? (
-								<Box className='assign-contributor'>
+								<Box className='user-quick-search-type2 drawer-field-bottom'>
 									<FormControl variant='outlined' style={{ width: '100%' }}>
-										<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>
+										<InputLabel htmlFor='ask-feedback-from' margin={10}>
 											{t('givingForLabelPF')}
 										</InputLabel>
 										<GlobalSearch
@@ -764,9 +764,9 @@ const GivePersonalFeedback = (props) => {
 							) : (
 								''
 							)}
-							<Box className='feedback-scale'>
+							<Box className='feedback-scale drawer-field-bottom'>
 								<FormControl variant='outlined' style={{ width: '100%' }}>
-									<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>
+									<InputLabel htmlFor='ask-feedback-from' margin={10}>
 										{t('givingForToggleLabelPF')}
 									</InputLabel>
 									<Typography component='div'>
@@ -782,7 +782,7 @@ const GivePersonalFeedback = (props) => {
 							</Box>
 							<Box className='feedback-ratings-area'>
 								<FormControl variant='outlined' style={{ width: '100%' }}>
-									<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>
+									<InputLabel htmlFor='ask-feedback-from' margin={10}>
 										{t('givingForFeedbackLabelPF')}
 									</InputLabel>
 									{switchCheck ? (

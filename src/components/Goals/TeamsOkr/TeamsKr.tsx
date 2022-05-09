@@ -426,10 +426,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 									</div>
 									{treeNodesData !== null && treeNodesData.length > 0 ? (
 										<Box>
-											<div
-												className='k-widget k-treeview contributor-details-list teams-list matListTeams'
-												id='custom-scroll'
-											>
+											<div className='k-treeview teams-list matListTeams' id='custom-scroll'>
 												{treeNodesData.map((item: any) => (
 													<Box>
 														<ListItem id={`custom-scroll-id-${item.id}`}>
@@ -591,7 +588,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 export const UserInfo = (props: any) => {
 	let kr = props.userInfo;
 	return (
-		<Box className='teams-listing'>
+		<Box className='user-team-wrap'>
 			<Box className='user-info user-team-info'>
 				<Box className='user-img'>
 					{kr && kr.imagePath ? (
@@ -680,18 +677,18 @@ export const PageFormSection = (props: any) => {
 					<span className='avatar-box'></span>
 				)}
 
-				<span className='disp-flex reset' onClick={resetForm}>
+				<span className='display-flex reset' onClick={resetForm}>
 					Reset
 				</span>
 			</Box>
 
-			<div className='assign-target-title disp-flex'>
+			<div className='assign-target-title display-flex'>
 				{props.selectedMetricDetail.selectedMetric.metricId &&
 				props.selectedMetricDetail.selectedMetric.metricId !== 5 &&
 				props.selectedMetricDetail.selectedMetric.metricId !== 4 ? (
-					<span className='assign-title disp-flex'>Assign a Target</span>
+					<span className='assign-title display-flex'>Assign a Target</span>
 				) : (
-					<span className='assign-title disp-flex'></span>
+					<span className='assign-title display-flex'></span>
 				)}
 			</div>
 			<Box className='date-settings'>
@@ -731,7 +728,7 @@ export const PageFormSection = (props: any) => {
 			props.selectedMetricDetail.selectedMetric.metricId !== 5 &&
 			props.selectedMetricDetail.selectedMetric.metricId !== 4 ? (
 				<Box className='kr-metrics-fileds'>
-					<Box display='flex'>
+					<Box className='kr-metrics-fileds-inner'>
 						<TextField
 							className='current-value'
 							label={'Current'}

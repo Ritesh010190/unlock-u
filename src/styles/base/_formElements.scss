@@ -23,7 +23,7 @@ body {
 		position: static;
 		transform: unset;
 		font-size: $font-size-h5;
-		line-height: $lineHeight4;
+		line-height: $line-height4;
 		color: $color-primary2;
 		@include flex;
 		@include align-items(center);
@@ -46,10 +46,10 @@ body {
 	.MuiInputBase-input,
 	.MuiAutocomplete-inputRoot[class*='MuiInput-root'] .MuiAutocomplete-input:first-child {
 		padding: 14px 0;
-		font-family: $FontFamilyLatoRegular !important;
+		font-family: $font-family-lato-regular !important;
 		font-size: $font-size-base;
 		color: $color-primary2;
-		line-height: $lineHeight2;
+		line-height: $line-height2;
 		height: auto;
 		@include border-radius(6px);
 		@include transition(0.25s);
@@ -67,6 +67,16 @@ body {
 		&:before,
 		&:after {
 			display: none;
+		}
+		&.MuiInputBase-adornedStart {
+			padding-left: 10px;
+			.MuiInputAdornment-positionStart {
+				margin-right: 5px;
+				svg {
+					width: 14px;
+					height: 14px;
+				}
+			}
 		}
 		&.MuiInputBase-adornedEnd {
 			padding-right: 12px;
@@ -113,7 +123,7 @@ body {
 		padding: 0.417em 1em;
 		margin: 0;
 		color: $color-text-info;
-		font-family: $FontFamilyLatoBold;
+		font-family: $font-family-lato-bold;
 		background: $color-bg-info;
 		border: 1px solid $color-border-info;
 		@include border-radius(6px);
@@ -260,7 +270,7 @@ body {
 		padding: 0 3.75em 2.5em;
 		&.drawer-input-field-col2 {
 			@include flex;
-			justify-content: space-between;
+			@include justify-content(space-between);
 
 			.helperText-bottom {
 				.MuiFormHelperText-root {
@@ -286,7 +296,7 @@ body {
 		}
 		&.drawer-field-col1-bigsize {
 			@include flex;
-			justify-content: space-between;
+			@include justify-content(space-between);
 			@include align-items(center);
 			padding-bottom: 0;
 			.field-col1 {
@@ -372,10 +382,10 @@ body {
 	.note-text {
 		padding: 3.75em;
 		.MuiTypography-subtitle1 {
-			font-family: $FontFamilyLatoMedium;
+			font-family: $font-family-lato-medium;
 			font-style: italic;
 			strong {
-				font-family: $FontFamilyLatoBold;
+				font-family: $font-family-lato-bold;
 			}
 		}
 	}
@@ -399,7 +409,7 @@ body {
 			li {
 				padding: 0.875em 1.25em;
 				font-size: $font-size-base;
-				line-height: $lineHeight2;
+				line-height: $line-height2;
 				color: $color-primary2;
 				border-bottom: 1.4px solid $color-hover;
 				&:last-child {
@@ -474,7 +484,7 @@ body {
 		}
 		.MuiTypography-body2 {
 			color: $color-secondary1;
-			font-family: $FontFamilyLatoBold;
+			font-family: $font-family-lato-bold;
 			white-space: normal;
 		}
 	}
@@ -503,7 +513,7 @@ body {
 				border-bottom: 1.4px solid $color-hover;
 				padding: 0.8125em 4.0625em 0.8125em 1.25em;
 				@include flex;
-				align-items: center;
+				@include align-items(center);
 				min-height: 50px;
 				cursor: pointer;
 				&:last-child {
@@ -511,7 +521,7 @@ body {
 				}
 				.MuiTypography-body2 {
 					color: $color-secondary1;
-					font-family: $FontFamilyLatoBold;
+					font-family: $font-family-lato-bold;
 					white-space: normal;
 				}
 				&:hover {
@@ -552,11 +562,11 @@ body {
 			top: 0;
 			width: 100%;
 			height: 52px;
-			align-items: center;
+			@include align-items(center);
 			padding: 0;
 			.MuiIconButton-label {
-				align-items: center;
-				justify-content: flex-end;
+				@include align-items(center);
+				@include justify-content(flex-end);
 				height: 100%;
 				svg {
 					margin-right: 11px;
@@ -589,8 +599,8 @@ body {
 			cursor: pointer;
 			height: 50px;
 			display: flex;
-			align-items: center;
-			justify-content: center;
+			@include align-items(center);
+			@include justify-content(center);
 			margin: 0px !important;
 		}
 	}
@@ -632,7 +642,7 @@ body {
 .days-short-text {
 	font-size: $font-size-h6;
 	color: $color-primary2-light5;
-	font-family: $FontFamilyLatoRegular;
+	font-family: $font-family-lato-regular;
 	line-height: 12px;
 	display: inline-block;
 	margin-left: 5px;

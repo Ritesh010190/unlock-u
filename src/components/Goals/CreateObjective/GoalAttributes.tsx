@@ -263,6 +263,7 @@ export const GoalAttributes: React.FC<any> = (props) => {
 		<Fragment>
 			<OKRDrawer
 				open={open}
+				drawerClassName={'main-drawer-panel main-drawer-titlepanel'}
 				transitionDuration={{ enter: 500, exit: 1000 }}
 				headerTitle={t('goalAttributeText')}
 				loader={loader}

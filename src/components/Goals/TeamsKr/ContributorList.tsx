@@ -35,6 +35,7 @@ import { AvatarGroup } from '@material-ui/lab';
 import { OKRButton } from '../../Common/OKRButton';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../../services/StorageService';
 import AlertDialog from '../../Common/Dialog';
+import '../../../styles/pages/drawer/assignTargetPanel.scss';
 
 export const ContributorList: React.FC<any> = (props) => {
 	const {
@@ -353,33 +354,33 @@ export const ContributorList: React.FC<any> = (props) => {
 						headerTitle={t('AssignTarget')}
 						headerPostFix={targetValue === 0 ? '' : { value: targetValue, icon: getCurrencyIconSpan() }}
 						children={
-							<Box className='okr-drawer-content'>
-								<Box className='assign-target-panel' {...({ ref: assignTarget } as any)}>
-									<Box className='kr-contributor-listing' onClick={() => {}}>
-										<Box className='kr-contributor-list-head'>
-											<List component='ul'>
-												<ListItem className='user-col1'>
-													<Typography variant='body2'>{t('nameLabel')}</Typography>
-												</ListItem>
-												<ListItem className='user-col2'>
-													<Typography variant='body2'>{t('startTarget')}</Typography>
-												</ListItem>
-												<ListItem className='user-col3'>
-													<Typography variant='body2'>{t('commonDueDate')}</Typography>
-												</ListItem>
-											</List>
-										</Box>
+							<Box className='drawer-inner-content'>
+								<Box className='drawer-tabs-panel'>
+									<Box className='assign-target-panel' {...({ ref: assignTarget } as any)}>
+										<Box className='kr-contributor-listing' onClick={() => {}}>
+											<Box className='kr-contributor-list-head'>
+												<List component='ul'>
+													<ListItem className='user-col1'>
+														<Typography variant='body2'>{t('nameLabel')}</Typography>
+													</ListItem>
+													<ListItem className='user-col2'>
+														<Typography variant='body2'>{t('startTarget')}</Typography>
+													</ListItem>
+													<ListItem className='user-col3'>
+														<Typography variant='body2'>{t('commonDueDate')}</Typography>
+													</ListItem>
+												</List>
+											</Box>
 
-										<Box className='kr-contributor-list-content'>
-											{selectedUsersData.length > 0 &&
-												selectedUsersData.map((selectedUser: any, index: number) => (
-													<Box className='kr-contributor-list-row'>
-														<Box>
-															<List component='ul'>
-																<ListItem className='user-col1'>
-																	<Box display='flex'>
-																		<Box className='contributors'>
-																			<AvatarGroup className='contributor-list'>
+											<Box className='kr-contributor-list-content'>
+												{selectedUsersData.length > 0 &&
+													selectedUsersData.map((selectedUser: any, index: number) => (
+														<Box className='kr-contributor-list-row'>
+															<Box>
+																<List component='ul'>
+																	<ListItem className='user-col1'>
+																		<Box className='user-info'>
+																			<Box className='user-img'>
 																				{selectedUser && selectedUser.imagePath ? (
 																					<Avatar alt={`${selectedUser.fullname}`} src={selectedUser.imagePath} />
 																				) : (
@@ -398,203 +399,204 @@ export const ContributorList: React.FC<any> = (props) => {
 																						})}
 																					</Avatar>
 																				)}
-																			</AvatarGroup>
-																		</Box>
-																		<Box className='contributor-user-info'>
-																			<Typography variant='h4'>{selectedUser.fullName}</Typography>
-																			<Typography variant='subtitle2'>
-																				{selectedUser.secondaryText ? (
-																					<span className='secondary-text-span'>{selectedUser.secondaryText}</span>
-																				) : (
-																					''
-																				)}
-																			</Typography>
-																			{selectedUser && selectedUser?.teamName && (
-																				<Box className='teams-chips'>
-																					{selectedUser?.isExternal && (
+																			</Box>
+
+																			<Box className='user-info-details'>
+																				<Typography variant='h4'>{selectedUser.fullName}</Typography>
+																				<Typography variant='subtitle2'>
+																					{selectedUser.secondaryText ? (
+																						<span className='secondary-text-span'>{selectedUser.secondaryText}</span>
+																					) : (
+																						''
+																					)}
+																				</Typography>
+																				{selectedUser && selectedUser?.teamName && (
+																					<Box className='teams-chips'>
+																						{selectedUser?.isExternal && (
+																							<Tooltip
+																								title={
+																									!getLocalStorageItem('showCallouts') || anchorElCallouts === null
+																										? t('externalContributorTooltip')
+																										: ''
+																								}
+																								arrow
+																							>
+																								<span className='external-link'>
+																									{' '}
+																									<ExternalContributorIcon />{' '}
+																								</span>
+																							</Tooltip>
+																						)}
 																						<Tooltip
 																							title={
 																								!getLocalStorageItem('showCallouts') || anchorElCallouts === null
-																									? t('externalContributorTooltip')
+																									? selectedUser?.teamName
 																									: ''
 																							}
 																							arrow
 																						>
-																							<span className='external-link'>
-																								{' '}
-																								<ExternalContributorIcon />{' '}
-																							</span>
+																							<Chip
+																								className='chip'
+																								style={{
+																									backgroundColor: getRandomBackgroundColor(
+																										selectedUser?.teambackGroundColorCode
+																									),
+																									color: getRandomColor(selectedUser?.teamcolorCode),
+																								}}
+																								label={selectedUser?.teamName}
+																							/>
 																						</Tooltip>
-																					)}
-																					<Tooltip
-																						title={
-																							!getLocalStorageItem('showCallouts') || anchorElCallouts === null
-																								? selectedUser?.teamName
-																								: ''
-																						}
-																						arrow
-																					>
-																						<Chip
-																							className='chip'
-																							style={{
-																								backgroundColor: getRandomBackgroundColor(
-																									selectedUser?.teambackGroundColorCode
-																								),
-																								color: getRandomColor(selectedUser?.teamcolorCode),
-																							}}
-																							label={selectedUser?.teamName}
-																						/>
-																					</Tooltip>
-																				</Box>
-																			)}
+																					</Box>
+																				)}
+																			</Box>
 																		</Box>
-																	</Box>
-																</ListItem>
-																<ListItem
-																	className='user-col2'
-																	ref={index === 0 ? inputRefstartTarget : inputRefstartTargetOther}
-																>
-																	{selectedMetricDetail.selectedMetric.metricId &&
-																		selectedMetricDetail.selectedMetric.metricId !== 5 &&
-																		selectedMetricDetail.selectedMetric.metricId !== 4 && (
-																			<Box>
-																				{openTarget && openId === selectedUser.id ? (
-																					<Box className='edit_icon-target'>
-																						{prevValue &&
-																							((prevValue.startValue !== '' && prevValue.startValue !== 0) ||
-																								(prevValue.targetValue !== 0 && prevValue.targetValue !== '')) &&
-																							((selectedUser.startValue !== 0 && selectedUser.startValue !== '') ||
-																								(selectedUser.targetValue !== 0 &&
-																									selectedUser.targetValue !== '')) && (
-																								<Box display='flex' className='dispFlex'>
+																	</ListItem>
+																	<ListItem
+																		className='user-col2'
+																		ref={index === 0 ? inputRefstartTarget : inputRefstartTargetOther}
+																	>
+																		{selectedMetricDetail.selectedMetric.metricId &&
+																			selectedMetricDetail.selectedMetric.metricId !== 5 &&
+																			selectedMetricDetail.selectedMetric.metricId !== 4 && (
+																				<Box className='display-flex'>
+																					{openTarget && openId === selectedUser.id ? (
+																						<Box className='edit_icon-target'>
+																							{prevValue &&
+																								((prevValue.startValue !== '' && prevValue.startValue !== 0) ||
+																									(prevValue.targetValue !== 0 && prevValue.targetValue !== '')) &&
+																								((selectedUser.startValue !== 0 && selectedUser.startValue !== '') ||
+																									(selectedUser.targetValue !== 0 &&
+																										selectedUser.targetValue !== '')) && (
+																									<Box className='display-flex'>
+																										<Typography variant='body1'>
+																											{getCurrencyIconSpan()}
+																											{prevValue.startValue === ''
+																												? 0
+																												: abbreviateNumber(prevValue.startValue)}{' '}
+																											/{getCurrencyIconSpan()}
+																											{prevValue.targetValue === ''
+																												? 0
+																												: abbreviateNumber(prevValue.targetValue)}
+																										</Typography>
+																									</Box>
+																								)}
+																						</Box>
+																					) : (
+																						((selectedUser.startValue !== 0 && selectedUser.startValue !== '') ||
+																							(selectedUser.targetValue !== 0 && selectedUser.targetValue !== '')) && (
+																							<Box className='edit_icon-target'>
+																								<Box className='display-flex'>
 																									<Typography variant='body1'>
 																										{getCurrencyIconSpan()}
-																										{prevValue.startValue === ''
+																										{selectedUser.startValue === ''
 																											? 0
-																											: abbreviateNumber(prevValue.startValue)}{' '}
-																										/{getCurrencyIconSpan()}
-																										{prevValue.targetValue === ''
+																											: abbreviateNumber(selectedUser.startValue)}{' '}
+																										/ {getCurrencyIconSpan()}
+																										{selectedUser.targetValue === ''
 																											? 0
-																											: abbreviateNumber(prevValue.targetValue)}
+																											: abbreviateNumber(selectedUser.targetValue)}
 																									</Typography>
 																								</Box>
-																							)}
-																					</Box>
-																				) : (
-																					((selectedUser.startValue !== 0 && selectedUser.startValue !== '') ||
-																						(selectedUser.targetValue !== 0 && selectedUser.targetValue !== '')) && (
-																						<Box className='edit_icon-target'>
-																							<Box display='flex' className='dispFlex'>
-																								<Typography variant='body1'>
-																									{getCurrencyIconSpan()}
-																									{selectedUser.startValue === ''
-																										? 0
-																										: abbreviateNumber(selectedUser.startValue)}{' '}
-																									/ {getCurrencyIconSpan()}
-																									{selectedUser.targetValue === ''
-																										? 0
-																										: abbreviateNumber(selectedUser.targetValue)}
-																								</Typography>
 																							</Box>
-																						</Box>
-																					)
-																				)}
-																				{(openTarget &&
-																					openId === selectedUser.id &&
-																					prevValue &&
-																					(prevValue.startValue === 0 || prevValue.startValue === '') &&
-																					(prevValue.targetValue === 0 || prevValue.targetValue === '')) ||
-																				((selectedUser.startValue === 0 || selectedUser.startValue === '') &&
-																					(selectedUser.targetValue === 0 || selectedUser.targetValue === '')) ? (
-																					<OKRButton
-																						className='target-btn'
-																						disabled={false}
-																						icon={<AddIconSvg />}
-																						text={t('target')}
-																						handleClick={(e) => {
-																							handleTarget(e, selectedUser);
+																						)
+																					)}
+																					{(openTarget &&
+																						openId === selectedUser.id &&
+																						prevValue &&
+																						(prevValue.startValue === 0 || prevValue.startValue === '') &&
+																						(prevValue.targetValue === 0 || prevValue.targetValue === '')) ||
+																					((selectedUser.startValue === 0 || selectedUser.startValue === '') &&
+																						(selectedUser.targetValue === 0 || selectedUser.targetValue === '')) ? (
+																						<OKRButton
+																							className='target-btn'
+																							disabled={false}
+																							icon={<AddIconSvg />}
+																							text={t('target')}
+																							handleClick={(e) => {
+																								handleTarget(e, selectedUser);
+																							}}
+																						/>
+																					) : (
+																						<OKRButton
+																							className={'edit-btn'}
+																							icon={<EditIcon />}
+																							title={
+																								!getLocalStorageItem('showCallouts') || anchorElCallouts === null
+																									? t('editLabel')
+																									: ''
+																							}
+																							handleClick={(e) => {
+																								handleTarget(e, selectedUser);
+																							}}
+																						/>
+																					)}
+																					<Popover
+																						className='popper-contributor-progress'
+																						open={openTarget && openId === selectedUser.id}
+																						anchorEl={anchorEl}
+																						onClose={handleClosePopup}
+																						anchorOrigin={{
+																							vertical: 'bottom',
+																							horizontal: 'center',
 																						}}
-																					/>
-																				) : (
-																					<OKRButton
-																						className={'edit-btn'}
-																						icon={<EditIcon />}
-																						title={
-																							!getLocalStorageItem('showCallouts') || anchorElCallouts === null
-																								? t('editLabel')
-																								: ''
-																						}
-																						handleClick={(e) => {
-																							handleTarget(e, selectedUser);
+																						transformOrigin={{
+																							vertical: 'top',
+																							horizontal: 'center',
 																						}}
-																					/>
-																				)}
-																				<Popover
-																					className='popper-contributor-progress'
-																					open={openTarget && openId === selectedUser.id}
-																					anchorEl={anchorEl}
-																					onClose={handleClosePopup}
-																					anchorOrigin={{
-																						vertical: 'bottom',
-																						horizontal: 'center',
-																					}}
-																					transformOrigin={{
-																						vertical: 'top',
-																						horizontal: 'center',
-																					}}
-																				>
-																					<Box className='kr-metrics-fileds'>
-																						<Box className='kr-metrics-fileds-wrap'>
-																							<Box display='flex'>
-																								<CurrentInputValue
-																									keyAttribute={keyAttribute}
-																									selectedMetricDetail={selectedMetricDetail}
-																									data={selectedUser}
-																									valueChanged={valueChanged}
-																									getCurrencyIcon={getCurrencyIcon}
-																								/>
-																								<Box className='matrics-field-seprator' component='span'>
-																									{'/'}
+																					>
+																						<Box className='kr-metrics-fileds kr-metrics-full-width'>
+																							<Box className='kr-metrics-fileds-inner'>
+																								<Box display='flex'>
+																									<CurrentInputValue
+																										keyAttribute={keyAttribute}
+																										selectedMetricDetail={selectedMetricDetail}
+																										data={selectedUser}
+																										valueChanged={valueChanged}
+																										getCurrencyIcon={getCurrencyIcon}
+																									/>
+																									<Box className='matrics-field-seprator' component='span'>
+																										{'/'}
+																									</Box>
+																									<TargetInputValue
+																										keyAttribute={keyAttribute}
+																										selectedMetricDetail={selectedMetricDetail}
+																										data={selectedUser}
+																										valueChanged={valueChanged}
+																										getCurrencyIcon={getCurrencyIcon}
+																									/>
 																								</Box>
-																								<TargetInputValue
-																									keyAttribute={keyAttribute}
-																									selectedMetricDetail={selectedMetricDetail}
-																									data={selectedUser}
-																									valueChanged={valueChanged}
-																									getCurrencyIcon={getCurrencyIcon}
-																								/>
 																							</Box>
 																						</Box>
-																					</Box>
-																				</Popover>
+																					</Popover>
+																				</Box>
+																			)}
+																		{selectedMetricDetail.selectedMetric.metricId &&
+																			selectedMetricDetail.selectedMetric.metricId === 5 &&
+																			selectedMetricDetail.selectedMetric.description}
+																		{selectedMetricDetail.selectedMetric.metricId &&
+																			selectedMetricDetail.selectedMetric.metricId === 4 &&
+																			selectedMetricDetail.selectedMetric.description}
+																	</ListItem>
+																	<ListItem
+																		className='user-col3'
+																		ref={index === 0 ? inputRefcommonDueDate : inputRefcommonDueDateOther}
+																	>
+																		<Box className='date-settings'>
+																			<Box className='calender-date'>
+																				{/*getMonthDate(selectedUser.dueDate)*/}
+																				<DueDateInput data={selectedUser} valueChanged={valueChanged} />
 																			</Box>
-																		)}
-																	{selectedMetricDetail.selectedMetric.metricId &&
-																		selectedMetricDetail.selectedMetric.metricId === 5 &&
-																		selectedMetricDetail.selectedMetric.description}
-																	{selectedMetricDetail.selectedMetric.metricId &&
-																		selectedMetricDetail.selectedMetric.metricId === 4 &&
-																		selectedMetricDetail.selectedMetric.description}
-																</ListItem>
-																<ListItem
-																	className='user-col3'
-																	ref={index === 0 ? inputRefcommonDueDate : inputRefcommonDueDateOther}
-																>
-																	<Box className='date-settings'>
-																		<Box className='calender-date'>
-																			{/*getMonthDate(selectedUser.dueDate)*/}
-																			<DueDateInput data={selectedUser} valueChanged={valueChanged} />
+																			<Typography variant='h6'>
+																				{`${t('cycle')}: `}
+																				{dueCycle ? dueCycle : quarterSymbol + ', ' + year}
+																			</Typography>
 																		</Box>
-																		<Typography variant='h6'>
-																			{`${t('cycle')}: `}
-																			{dueCycle ? dueCycle : quarterSymbol + ', ' + year}
-																		</Typography>
-																	</Box>
-																</ListItem>
-															</List>
+																	</ListItem>
+																</List>
+															</Box>
 														</Box>
-													</Box>
-												))}
+													))}
+											</Box>
 										</Box>
 									</Box>
 								</Box>
@@ -635,7 +637,7 @@ export const ContributorList: React.FC<any> = (props) => {
 								{t('back')}
 							</Button>
 						}
-						drawerClassName={'okr-right-panel kr-sub-panel'}
+						drawerClassName={'main-drawer-panel main-drawer-subpanel'}
 						// hideCloseIcon={true}
 					/>
 				</Box>

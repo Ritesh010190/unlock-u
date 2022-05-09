@@ -10,8 +10,8 @@
 
 	/*Global Header CSS*/
 	@mixin global-header {
-		justify-content: flex-end;
-		align-items: flex-start;
+		@include justify-content(flex-end);
+		@include align-items(flex-start);
 	}
 	.no-data-header {
 		@include flex;
@@ -37,7 +37,7 @@
 	.global-header {
 		@include flex;
 		@include global-header;
-		justify-content: space-between;
+		@include justify-content(space-between);
 		min-height: 5em;
 	}
 	.global-head-info {
@@ -48,7 +48,7 @@
 		}
 		.global-head-title {
 			@include flex;
-			align-items: baseline;
+			@include align-items(baseline);
 			// ul {
 			// 	padding: 0;
 			// 	@include flex;
@@ -60,7 +60,7 @@
 			// 		padding-right: 1.5em;
 			// 		.MuiTypography-body1 {
 			// 			@include flex;
-			// 			align-items: center;
+			// 			@include align-items(center);
 			// 			span {
 			// 				width: 1.75em;
 			// 				height: 1.75em;
@@ -75,39 +75,6 @@
 			// 		}
 			// 	}
 			// }
-		}
-		.global-head-link {
-			padding: 1em 0;
-			@include flex;
-			align-items: center;
-			a {
-				color: $color-primary2;
-				text-decoration: none;
-				&.expand-active {
-					svg {
-						transform: rotate(180deg);
-					}
-				}
-				&.expand-btn {
-					min-width: 6em;
-					svg {
-						margin-right: 0.25em;
-						@include transition-rotate;
-						width: 12px;
-						height: 10px;
-					}
-				}
-			}
-			.filter-btn {
-				margin-left: 0.5em;
-			}
-			.MuiTypography-h5 {
-				&.collapse {
-					svg {
-						transform: rotate(90deg);
-					}
-				}
-			}
 		}
 		.connections-btn {
 			background: $color-primary1;
@@ -129,8 +96,8 @@
 	}
 	.global-head-action {
 		@include flex;
-		align-items: center;
-		justify-content: flex-end;
+		@include align-items(center);
+		@include justify-content(flex-end);
 		flex: 1;
 		button {
 			margin-left: 0.75em;

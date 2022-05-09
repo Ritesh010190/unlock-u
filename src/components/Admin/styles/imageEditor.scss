@@ -5,8 +5,8 @@
 		background: $color-primary2;
 		.upload-action {
 			@include flex;
-			justify-content: space-between;
-			align-items: center;
+			@include justify-content(space-between);
+			@include align-items(center);
 			padding: 1.5em 1.5em 1em;
 			.upload-button {
 				label {
@@ -66,13 +66,13 @@
 	}
 	.profile-avatar-wrap {
 		@include flex;
-		align-items: center;
-		justify-content: center;
+		@include align-items(center);
+		@include justify-content(center);
 	}
 	.image-setting {
 		@include flex;
-		align-items: center;
-		justify-content: space-between;
+		@include align-items(center);
+		@include justify-content(space-between);
 		.zoom-box,
 		.straighten-box {
 			width: 100%;

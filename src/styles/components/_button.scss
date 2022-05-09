@@ -9,7 +9,7 @@ body {
 		.MuiButton-label {
 			span {
 				@include flex;
-				align-items: center;
+				@include align-items(center);
 			}
 		}
 	}
@@ -87,7 +87,7 @@ body {
 		height: auto;
 		line-height: inherit;
 		font-size: $font-size-h6;
-		font-family: $FontFamilyLatoBold;
+		font-family: $font-family-lato-bold;
 		color: $color-primary1;
 		text-transform: uppercase !important;
 		&:hover {
@@ -105,8 +105,8 @@ body {
 		@include border-radius(50px);
 		color: $color-primary2;
 		font-size: $font-size-h6;
-		line-height: $lineHeight5;
-		font-family: $FontFamilyLatoBold;
+		line-height: $line-height5;
+		font-family: $font-family-lato-bold;
 		text-transform: uppercase !important;
 		padding: 0.375em 1.4375em;
 		opacity: 0.5;
@@ -155,6 +155,36 @@ body {
 			margin-right: 0px;
 			path {
 				fill: $color-primary2-light6;
+			}
+		}
+	}
+	.btn-circle-white {
+		@include flex;
+		@include justify-content(center);
+		@include align-items(center);
+		padding: 0;
+		width: 40px;
+		height: 40px;
+		background: $color-white;
+		border: 1.4px solid $color-border-tile;
+		@include border-radius(100%);
+		svg {
+			width: 16px;
+			height: 16px;
+		}
+		&:hover,
+		&.Mui-selected {
+			background-color: #d5e7fd;
+			border-color: $color-primary1;
+			.MuiTab-wrapper {
+				svg {
+					path {
+						fill: $color-primary1;
+					}
+					circle {
+						stroke: $color-primary1;
+					}
+				}
 			}
 		}
 	}
@@ -230,7 +260,7 @@ body {
 		@include border-radius(100%);
 		border: 1px solid $color-input-fieldLight2;
 		@include flex;
-		align-items: center;
+		@include align-items(center);
 		&:hover {
 			background: $color-white;
 			@include box-shadow(6px 9px 26px rgba(161, 171, 185, 0.2));
@@ -260,8 +290,8 @@ body {
 			position: absolute;
 			left: 0;
 			@include flex;
-			align-items: center;
-			justify-content: center;
+			@include align-items(center);
+			@include justify-content(center);
 			cursor: pointer;
 			svg {
 				width: $font-size-base;
@@ -299,7 +329,7 @@ body {
 		background: $color-primary1;
 		font-size: $font-size-h6;
 		line-height: 20px;
-		font-family: $FontFamilyLatoBold;
+		font-family: $font-family-lato-bold;
 		box-shadow: none;
 		border-radius: 0.1875em;
 		@include transition-default;
@@ -333,7 +363,7 @@ body {
 		background: $color-primary2-light2;
 		font-size: $font-size-h6;
 		line-height: 20px;
-		font-family: $FontFamilyLatoBold;
+		font-family: $font-family-lato-bold;
 		box-shadow: none;
 		border-radius: 0.1875em;
 		@include transition-default;
@@ -410,7 +440,7 @@ body {
 		padding: 0.625em 1.125em;
 		color: $color-primary1;
 		min-width: 205px;
-		justify-content: flex-start;
+		@include justify-content(flex-start);
 		.MuiButton-label {
 			span {
 				width: 30px;
@@ -418,8 +448,8 @@ body {
 				background: $color-primary1;
 				border-radius: 100%;
 				@include flex;
-				justify-content: center;
-				align-items: center;
+				@include justify-content(center);
+				@include align-items(center);
 				margin-right: 0.9375em;
 				svg {
 					width: 12px;
@@ -435,8 +465,8 @@ body {
 		width: 30px;
 		height: 30px;
 		@include flex;
-		align-items: center;
-		justify-content: center;
+		@include align-items(center);
+		@include justify-content(center);
 		margin-top: -0.25em;
 		@include border-radius(100%);
 		cursor: pointer;

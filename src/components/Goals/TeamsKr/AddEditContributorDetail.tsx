@@ -1,5 +1,5 @@
 import React, { useState, useEffect, Fragment } from 'react';
-import { Button } from '@material-ui/core';
+import { Box, Button } from '@material-ui/core';
 import '../style.scss';
 import KeyboardBackspaceIcon from '@material-ui/icons/KeyboardBackspace';
 import { OKRDrawer } from '../../Common/OKRDrawer';
@@ -140,28 +140,32 @@ export const AddEditContributorDetail: React.FC<any> = (props) => {
 				transitionDuration={{ enter: 500, exit: 1000 }}
 				headerTitle={t('AssignTeamsKr')}
 				children={
-					<AddContributorDetail
-						{...props}
-						t={props.t}
-						type={2}
-						keyData={keyData}
-						durationCycleDetail={durationCycleDetail}
-						objectiveStartDate={objectiveStartDate}
-						objectiveEndDate={objectiveEndDate}
-						defaultKRDashboardDateError={krAttrDateError}
-						krContributorDetailDashboard={krContributorDetailDashboard}
-						setKRContributorDetailDashboard={setKRContributorDetailDashboard}
-						selectedContributorDetails={selectedContributorDetailsD}
-						onHandleCancelClick={onHandleCancelClick}
-						onSaveContributorDetailClick={() => {}}
-						getCurrencyIcon={getCurrencyIcon}
-						goalTypeId={goalTypeId}
-						keyAttribute={keyAttribute}
-						setCallOut={setCallOut}
-						setAnchorElCallouts={setAnchorElCallouts}
-						initialCallout={initialCallout}
-						calloutsData={calloutsData}
-					/>
+					<Box className='drawer-inner-content'>
+						<Box className='drawer-tabs-panel'>
+							<AddContributorDetail
+								{...props}
+								t={props.t}
+								type={2}
+								keyData={keyData}
+								durationCycleDetail={durationCycleDetail}
+								objectiveStartDate={objectiveStartDate}
+								objectiveEndDate={objectiveEndDate}
+								defaultKRDashboardDateError={krAttrDateError}
+								krContributorDetailDashboard={krContributorDetailDashboard}
+								setKRContributorDetailDashboard={setKRContributorDetailDashboard}
+								selectedContributorDetails={selectedContributorDetailsD}
+								onHandleCancelClick={onHandleCancelClick}
+								onSaveContributorDetailClick={() => {}}
+								getCurrencyIcon={getCurrencyIcon}
+								goalTypeId={goalTypeId}
+								keyAttribute={keyAttribute}
+								setCallOut={setCallOut}
+								setAnchorElCallouts={setAnchorElCallouts}
+								initialCallout={initialCallout}
+								calloutsData={calloutsData}
+							/>
+						</Box>
+					</Box>
 				}
 				moreButton={false}
 				handleDrawerClose={(e: any) => {
@@ -207,7 +211,7 @@ export const AddEditContributorDetail: React.FC<any> = (props) => {
 						{t('back')}
 					</Button>
 				}
-				drawerClassName={'okr-right-panel kr-sub-panel'}
+				drawerClassName={'main-drawer-panel main-drawer-subpanel'}
 				// hideCloseIcon={true}
 			/>
 			{subModalProps && (

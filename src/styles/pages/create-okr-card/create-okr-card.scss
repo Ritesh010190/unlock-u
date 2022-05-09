@@ -82,13 +82,13 @@
 		.create-obj-col {
 			min-height: 4em;
 			@include flex;
-			justify-content: space-between;
-			align-items: center;
+			@include justify-content(space-between);
+			@include align-items(center);
 		}
 		.add-objective {
 			width: 85%;
 			textarea {
-				font-family: $FontFamilyLatoMedium;
+				font-family: $font-family-lato-medium;
 			}
 		}
 	}
@@ -107,15 +107,15 @@
 		.create-obj-col {
 			min-height: 4em;
 			@include flex;
-			justify-content: space-between;
-			align-items: center;
+			@include justify-content(space-between);
+			@include align-items(center);
 			.okr-col1 {
 				padding-left: 1.5em;
 			}
 			.okr-col4 {
 				@include flex;
-				justify-content: space-between;
-				align-items: center;
+				@include justify-content(space-between);
+				@include align-items(center);
 				padding-right: 1.5em;
 				.kr-progress {
 					width: 100%;
@@ -178,7 +178,7 @@
 		padding-top: 0.5em;
 		visibility: visible;
 		opacity: 1;
-		align-items: center;
+		@include align-items(center);
 		p {
 			font-style: italic;
 			font-size: $font-size-h5;

@@ -3,13 +3,13 @@
 	padding: 2em 3%;
 	.content-header-wrap {
 		@include flex;
-		align-items: center;
-		justify-content: space-between;
+		@include align-items(center);
+		@include justify-content(space-between);
 		width: 100%;
 	}
 	.content-header-right {
 		@include flex;
-		align-items: center;
+		@include align-items(center);
 		button {
 			margin-left: 1em;
 		}
@@ -57,7 +57,7 @@
 				.MuiListItemAvatar-root {
 					min-width: 2em;
 					@include flex;
-					align-items: center;
+					@include align-items(center);
 				}
 				&:last-child {
 					border-bottom: none;

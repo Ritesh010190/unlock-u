@@ -122,13 +122,10 @@ export const TeamsOkr: React.FC<any> = (props) => {
 							ref={inputRefOkrDescription}
 							className='contributors contibutor-score teams-data'
 						>
-							<Box className='tree-view-popover contributor-details-popover'>
+							<Box className='tree-view-popover'>
 								{treeNodesData !== null && treeNodesData.length > 0 ? (
 									<Box>
-										<div
-											className='k-widget k-treeview contributor-details-list teams-list teamsDropdown'
-											id='custom-scroll'
-										>
+										<div className='k-treeview' id='custom-scroll'>
 											{props.myTeams && props.myTeams.length > 0 && <p className='team-tag-popover'>My Team(s)</p>}
 											{treeNodesData.map((item: any) => (
 												<Fragment>
@@ -229,7 +226,7 @@ export const TeamsOkr: React.FC<any> = (props) => {
 			)}
 			{showChips && selectedTeams.length > 0 ? (
 				<Fragment>
-					<Box className='teams-listing'>
+					<Box className='user-team-wrap'>
 						{selectedTeams.map((element: any, index: any) => {
 							let selectedTags = (
 								<Box className='user-info user-team-info'>
@@ -311,7 +308,7 @@ export const TeamsOkr: React.FC<any> = (props) => {
 export const UserInfo = (props: any) => {
 	let kr = props.userInfo;
 	return (
-		<Box className='teams-listing'>
+		<Box className='user-team-wrap'>
 			<Box className='user-info user-team-info'>
 				<Box className='user-img'>
 					{kr && kr.imagePath ? (

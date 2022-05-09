@@ -2,23 +2,14 @@
 
 @import '../../../styles/sass-utils/variables';
 
-// @import '../../../styles/base/reset';
-// @import '../../../styles/base/typography';
-// @import '../../../styles/base/keyFrames';
-
-// @import '../../../styles/components/tabs';
-// @import '../../../styles/components/button';
-
-//@import '../styles/button.scss';
 @import '../styles/popperMenu.scss';
 @import '../styles/tabsHeader.scss';
-@import '../styles/drawer.scss';
 @import '../styles/overwrite.scss';
 
 .main-wrapper {
 	max-width: 100%;
 	min-height: calc(100vh + 3em);
-	padding: $headerHeight 0 3em;
+	padding: $header-height 0 3em;
 	position: relative;
 	z-index: 1;
 	.page-content-wrapper {
@@ -31,11 +22,11 @@
 
 /*matrial overwrite css*/
 body.admin-body-class {
-	font-family: $FontFamilyLatoRegular;
-	line-height: $lineHeight2;
+	font-family: $font-family-lato-regular;
+	line-height: $line-height2;
 	background: $color-secondary2;
 	.MuiAvatar-colorDefault {
-		font-family: $FontFamilyLatoRegular;
+		font-family: $font-family-lato-regular;
 	}
 	.MuiListItemIcon-root {
 		min-width: auto;
@@ -52,8 +43,8 @@ body.admin-body-class {
 		height: auto;
 		.MuiChip-label {
 			font-size: $font-size-subtitle2;
-			font-family: $FontFamilyLatoBold;
-			line-height: $lineHeight3;
+			font-family: $font-family-lato-bold;
+			line-height: $line-height3;
 			padding: 0px;
 			display: block;
 			text-align: center;
@@ -78,7 +69,7 @@ body.admin-body-class {
 				border: 1.4px solid $color-white;
 				color: $color-threshold;
 				background: $color-secondary2;
-				font-family: $FontFamilyLatoBold;
+				font-family: $font-family-lato-bold;
 				font-size: $font-size-subtitle2;
 				line-height: 24px;
 				width: 26px;
@@ -89,8 +80,8 @@ body.admin-body-class {
 			}
 			.MuiChip-deleteIcon {
 				display: flex;
-				align-items: center;
-				justify-content: center;
+				@include align-items(center);
+				@include justify-content(center);
 				margin: 0 0 0 7px;
 				width: 16px;
 				height: 16px;
@@ -113,7 +104,7 @@ body.admin-body-class {
 			}
 			.MuiChip-label {
 				font-size: $font-size-h6;
-				line-height: $lineHeight5;
+				line-height: $line-height5;
 				color: $color-threshold;
 				margin: 0;
 			}
@@ -138,7 +129,7 @@ body.admin-body-class {
 			left: 0;
 			z-index: 999999;
 			@include flex;
-			justify-content: center;
+			@include justify-content(center);
 			padding: 5em;
 			flex-direction: column;
 			p {
@@ -261,7 +252,7 @@ body.admin-body-class {
 
 	.no-records-area {
 		@include flex;
-		justify-content: center;
+		@include justify-content(center);
 		padding: 100px 60px;
 		min-height: calc(100vh - 165px);
 		background-image: url(../images/blank-screen-bg2.svg), url(../images/blank-screen-bg.svg);
@@ -296,7 +287,7 @@ body.admin-body-class {
 					text-transform: uppercase;
 					color: $color-primary1;
 					font-size: $font-size-h6;
-					font-family: $FontFamilyLatoBold;
+					font-family: $font-family-lato-bold;
 					text-decoration: none;
 					svg {
 						margin-right: 0.25em;
@@ -363,7 +354,7 @@ body.admin-body-class {
 							margin: 0px;
 							padding-bottom: 0;
 							strong {
-								font-family: $FontFamilyLatoBold;
+								font-family: $font-family-lato-bold;
 							}
 						}
 						.delete-confirm-text {
@@ -387,9 +378,6 @@ body.admin-body-class {
 	}
 }
 
-.disp-flex {
-	display: flex;
-}
 .admin-org-tab {
 	.organization-wrapper {
 		.navbar {

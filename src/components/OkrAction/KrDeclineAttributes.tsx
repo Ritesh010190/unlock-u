@@ -138,6 +138,7 @@ export const KrDeclineAttributes: React.FC<any> = (props) => {
 		<Fragment>
 			<OKRDrawer
 				open={open}
+				drawerClassName={'main-drawer-panel main-drawer-titlepanel'}
 				transitionDuration={{ enter: 500, exit: 1000 }}
 				headerTitle={'Share your reasons for declining'}
 				children={

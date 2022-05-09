@@ -2,7 +2,7 @@
 .content-header {
 	.content-header-left {
 		@include flex;
-		align-items: center;
+		@include align-items(center);
 	}
 	&.content-header-primary {
 		position: -webkit-sticky;
@@ -34,7 +34,7 @@
 			padding-top: 0px;
 			background: linear-gradient(180deg, #cee3ff 89.6%, rgba(229, 240, 255, 0));
 			min-height: 4.8em;
-			align-items: flex-start;
+			@include align-items(flex-start);
 		}
 		.back-to-main {
 			@include flex;
@@ -46,7 +46,7 @@
 			}
 			.back-to-main-link {
 				@include flex;
-				align-items: center;
+				@include align-items(center);
 				color: $color-primary1;
 				font-style: normal;
 			}
