@@ -47,8 +47,9 @@
 			@include flex;
 			padding: 0;
 			li {
-				padding: 0;
+				padding: 0 0.75em 0 1.25em;
 				flex: auto;
+
 				&.user-col3 {
 					@include flex;
 				}
@@ -530,7 +531,7 @@
 					cursor: pointer;
 					position: absolute;
 					width: 1.375em;
-					height: 4.5em;
+					height: 100%;
 					left: 0;
 					top: 0;
 					background: $color-bg-teamstag;
