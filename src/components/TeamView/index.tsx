@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import { getUserDetails, getSelectedTeamDetails } from '../../config/utils';
 import { useSnackbar } from 'notistack';
-import _ from 'lodash';
+// import _ from 'lodash';
 import { CancelIcon } from '../../config/svg/Action';
 import { OKRButton } from '../Common/OKRButton';
 import GuidedTour from '../Common/GuidedTour';

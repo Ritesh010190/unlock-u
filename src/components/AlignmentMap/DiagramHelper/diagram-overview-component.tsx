@@ -1,11 +1,11 @@
-import {
-	DiagramComponent,
-	identityMatrix,
-	Rect,
-	scaleMatrix,
-	transformPointByMatrix,
-	translateMatrix,
-} from '@syncfusion/ej2-react-diagrams';
+// import {
+// 	DiagramComponent,
+// 	identityMatrix,
+// 	Rect,
+// 	scaleMatrix,
+// 	transformPointByMatrix,
+// 	translateMatrix,
+// } from '@syncfusion/ej2-react-diagrams';
 import * as React from 'react';
 import { SampleBase } from '../RelaxedMap/sample-base';
 
@@ -14,7 +14,7 @@ export default class DiagramOverview extends SampleBase {
 	ref_parent: any;
 	constructor(props: any) {
 		super(props);
-		const { diagramId } = this.props;
+		// const { diagramId } = this.props;
 		this.ref_draggbleDiv = React.createRef();
 		this.ref_parent = React.createRef();
 
@@ -83,8 +83,8 @@ export default class DiagramOverview extends SampleBase {
 	updateOverview(isUpdateContent: boolean = true) {
 		let parentBounds = this.ref_parent.current.getBoundingClientRect();
 		let dIns = this.getDiagramInstance(this.props.diagramId);
-		let diagramElement: any = document.getElementById(this.props.diagramId);
-		let dBounds: any = diagramElement?.getBoundingClientRect();
+		// let diagramElement: any = document.getElementById(this.props.diagramId);
+		// let dBounds: any = diagramElement?.getBoundingClientRect();
 		if (dIns) {
 			let s: any = dIns.scroller;
 			let diagramWidth = s.diagramWidth;
@@ -142,10 +142,10 @@ export default class DiagramOverview extends SampleBase {
 			},
 		});
 		let dIns = this.getDiagramInstance(this.props.diagramId);
-		let diagramElement: any = document.getElementById(this.props.diagramId);
+		// let diagramElement: any = document.getElementById(this.props.diagramId);
 		let s: any = dIns.scroller;
-		let ss: any = dIns.scrollSettings;
-		let currentZoom = s.currentZoom;
+		// let ss: any = dIns.scrollSettings;
+		// let currentZoom = s.currentZoom;
 		let diagramWidth = s.diagramWidth; //diaPageBounds.width; //
 		let diagramHeight = s.diagramHeight; //diaPageBounds.height;
 		diffX = (diffX / parentBounds.width) * diagramWidth;
