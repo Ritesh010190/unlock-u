@@ -95,7 +95,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 	const [addContributorOpen, setAddContributorOpen] = useState<boolean>(false);
 	const [selectedContributorDetails, setSelectedContributorDetails] = useState<any>(contributorObject);
 	const [showTeamsOkr, setShowTeamsOkr] = useState<boolean>(false);
-	const [customStyle, setCustomStyle] = useState<Boolean>(false);
+	// const [customStyle, setCustomStyle] = useState<Boolean>(false);
 	const [isButtonDisable, setIsButtonDisable] = useState<boolean>(false);
 	const [isListEnabled, setIsListEnabled] = useState<boolean>(false);
 	const [selectedValues, setSelectedValues] = React.useState<any>([]);
@@ -139,7 +139,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 	const onHandleAddUserClick = (event: any) => {
 		if (goalTypeId === 2 || isContributorOnly === true) {
 			prepareIndividualData();
-			setCustomStyle(false);
+			// setCustomStyle(false);
 			setAddContributorAnchorEl(addContributorAnchorEl ? null : event.currentTarget);
 			setAddContributorOpen(true);
 		} else {

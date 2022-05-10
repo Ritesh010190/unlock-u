@@ -14,15 +14,7 @@ import AvatarEditor from 'react-avatar-editor';
 import { createUUID } from '../../../../config/utils';
 
 export const EditOrganization: React.FC<any> = (props) => {
-	const {
-		openEditOrgDrawer,
-		handleClose,
-		isEditRole,
-		getCyclesData,
-		cycleMasterData,
-		currentOrg,
-		parentOrganisation,
-	} = props;
+	const { openEditOrgDrawer, handleClose, getCyclesData, cycleMasterData, parentOrganisation } = props;
 	const { t } = useTranslation();
 	const [selectedAddNewUserTab, setselectedAddNewUserTab] = useState<any>(0);
 	const [openUserDrawer, setOpenUserDrawer] = useState<boolean>(false);

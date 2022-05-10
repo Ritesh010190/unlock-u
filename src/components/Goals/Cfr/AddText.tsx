@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { AddIconSvg } from '../../Admin/svg/CommonSvgIcon';
 import { OKRButton } from '../../Common/OKRButton';
 import { CancelIcon, TickIcon } from '../../../config/svg/Action';
-import { RichTextWithTagging } from '../../Common/cfr/RichTextWithTagging';
+// import { RichTextWithTagging } from '../../Common/cfr/RichTextWithTagging';
 import { useState, useEffect } from 'react';
 import SfEditor from '../../Admin/CommonComponent/SfEditor/SfEditor';
 import { toolbarTaggingSettings } from '../../Admin/CommonComponent/SfEditor/SfEditorEnum';

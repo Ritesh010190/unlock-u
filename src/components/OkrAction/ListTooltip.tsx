@@ -1,15 +1,5 @@
 import React, { useRef, Fragment, useState, useEffect } from 'react';
-import {
-	Box,
-	Checkbox,
-	ClickAwayListener,
-	List,
-	ListItem,
-	Popper,
-	TextField,
-	Tooltip,
-	Typography,
-} from '@material-ui/core';
+import { Box, Checkbox, ClickAwayListener, List, ListItem, Popper, Tooltip, Typography } from '@material-ui/core';
 import { BorderCheckboxIcon, CheckedIcon } from '../Admin/svg/formElementIcons';
 import { useSnackbar } from 'notistack';
 
@@ -21,7 +11,6 @@ export const ListTooltip: React.FC<any> = (props) => {
 		objName,
 		description,
 		alignmentMapDescription = false,
-		currentUser,
 		okr,
 		type,
 		kr,

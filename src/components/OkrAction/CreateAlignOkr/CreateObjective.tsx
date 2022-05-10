@@ -106,14 +106,8 @@ export const CreateObjective: React.FC<any> = (props) => {
 			// setShowKr(false);
 		};
 	}, [goalDetail]);
-	// useEffect(() => {
-	// 	isTabChanged && isTabChanged === true && handleCloseCreateGoal({});
-	// 	// eslint-disable-next-line react-hooks/exhaustive-deps
-	// }, [isTabChanged]);
 
-	/**======= component logical functions =============*/
 	/**
-	 *
 	 * @param date
 	 * @param _name
 	 */
@@ -170,18 +164,10 @@ export const CreateObjective: React.FC<any> = (props) => {
 		});
 	};
 
-	/**
-	 *
-	 * @param open
-	 */
 	const handleKeyboardButtonClick = (open: Boolean) => {
 		setOpenCalender(open);
 	};
 
-	/**
-	 *
-	 * @param event
-	 */
 	const handleObjectiveNameChange = (event: any) => {
 		event.persist();
 		const { value } = event.target;

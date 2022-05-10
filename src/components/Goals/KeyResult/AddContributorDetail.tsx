@@ -4,22 +4,22 @@ import {
 	FormLabel,
 	InputAdornment,
 	TextField,
-	ButtonGroup,
 	Typography,
-	List,
-	ListItem,
-	ListItemAvatar,
-	MenuItem,
-	Menu,
-	MenuList,
-	Button,
+	// ButtonGroup,
+	// List,
+	// ListItem,
+	// ListItemAvatar,
+	// MenuItem,
+	// Menu,
+	// MenuList,
+	// Button,
 } from '@material-ui/core';
 import moment from 'moment';
 import DatePicker from '../../Common/DatePicker';
 import { BooleanIcon, CurrencyIcon, NoUnitsIcon, NumbersIcon, PercentageIcon } from '../../../config/svg/MyGoalSvg';
 import { OKRButton } from '../../Common/OKRButton';
 import { Enums } from '../../../config/enums';
-import { formatDate, getMonthDate, getUserDetails } from '../../../config/utils';
+import { formatDate, getUserDetails } from '../../../config/utils';
 import '../style.scss';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import { getLocalStorageItem } from '../../../services/StorageService';
@@ -29,7 +29,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 	const {
 		keyData,
 		durationCycleDetail,
-		onHandleCancelClick,
+		// onHandleCancelClick,
 		onSaveContributorDetailClick,
 		onSaveBecomeContributorClick,
 		selectedContributorDetails,
@@ -43,7 +43,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 		krContributorDetailDashboard,
 		defaultKRDashboardDateError,
 		setAssignmentTypeId,
-		goalTypeId,
+		// goalTypeId,
 		setCallOut,
 		setAnchorElCallouts,
 		initialCallout,
@@ -407,83 +407,83 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 		selectedCurrencyDetail = selectedCurrency;
 	}
 
-	const onHandleAssignmentTypeClick = (event: any, item: any) => {
-		if (item.name === 'StandAlone') {
-			setIsWithParentObjective(false);
-		} else if (item.name === 'WithParentObjective') {
-			setIsWithParentObjective(true);
-		} else {
-			setIsWithParentObjective(false);
-		}
+	// const onHandleAssignmentTypeClick = (event: any, item: any) => {
+	// 	if (item.name === 'StandAlone') {
+	// 		setIsWithParentObjective(false);
+	// 	} else if (item.name === 'WithParentObjective') {
+	// 		setIsWithParentObjective(true);
+	// 	} else {
+	// 		setIsWithParentObjective(false);
+	// 	}
 
-		if (type === 3) {
-			if (item.name === 'WithParentObjective') {
-				setKRContributorDetail({
-					...krContributorDetail,
-					goalObjectiveId: selectedContributorDetails.goalObjectiveId,
-					assignmentTypeId: Enums.TWO,
-					//assignmentTypeId: item?.assignmentTypeId ? item?.assignmentTypeId : 0,
-				});
-			} else {
-				setKRContributorDetail({
-					...krContributorDetail,
-					goalObjectiveId: Enums.ZERO,
-					assignmentTypeId: Enums.TWO,
-					//assignmentTypeId: item?.assignmentTypeId ? item?.assignmentTypeId : 0,
-				});
-			}
-		} else {
-			setKRContributorDetail({
-				...krContributorDetail,
-				assignmentTypeId: Enums.TWO,
-				//assignmentTypeId: item?.assignmentTypeId ? item?.assignmentTypeId : 0,
-			});
-		}
+	// 	if (type === 3) {
+	// 		if (item.name === 'WithParentObjective') {
+	// 			setKRContributorDetail({
+	// 				...krContributorDetail,
+	// 				goalObjectiveId: selectedContributorDetails.goalObjectiveId,
+	// 				assignmentTypeId: Enums.TWO,
+	// 				//assignmentTypeId: item?.assignmentTypeId ? item?.assignmentTypeId : 0,
+	// 			});
+	// 		} else {
+	// 			setKRContributorDetail({
+	// 				...krContributorDetail,
+	// 				goalObjectiveId: Enums.ZERO,
+	// 				assignmentTypeId: Enums.TWO,
+	// 				//assignmentTypeId: item?.assignmentTypeId ? item?.assignmentTypeId : 0,
+	// 			});
+	// 		}
+	// 	} else {
+	// 		setKRContributorDetail({
+	// 			...krContributorDetail,
+	// 			assignmentTypeId: Enums.TWO,
+	// 			//assignmentTypeId: item?.assignmentTypeId ? item?.assignmentTypeId : 0,
+	// 		});
+	// 	}
 
-		setKRContributorDetailDashboard({
-			...krContributorDetailDashboard,
-			assignmentTypeId: Enums.TWO,
-			//assignmentTypeId: item?.assignmentTypeId ? item?.assignmentTypeId : 0,
-		});
+	// 	setKRContributorDetailDashboard({
+	// 		...krContributorDetailDashboard,
+	// 		assignmentTypeId: Enums.TWO,
+	// 		//assignmentTypeId: item?.assignmentTypeId ? item?.assignmentTypeId : 0,
+	// 	});
 
-		type === 1 && setAssignmentTypeId(Enums.TWO);
+	// 	type === 1 && setAssignmentTypeId(Enums.TWO);
 
-		if (okrMasterData) {
-			const { assignmentTypes } = okrMasterData;
-			const updatedData =
-				assignmentTypes && assignmentTypes.length
-					? assignmentTypes.map((assignmentType: any) => {
-							assignmentType.activeButton = '';
-							if (item.assignmentTypeId === assignmentType.assignmentTypeId) {
-								assignmentType.activeButton = Enums.ACTIVE;
-							}
-							return assignmentType;
-					  })
-					: [];
-			setKRAssignmentTypes([...updatedData]);
-		}
-	};
+	// 	if (okrMasterData) {
+	// 		const { assignmentTypes } = okrMasterData;
+	// 		const updatedData =
+	// 			assignmentTypes && assignmentTypes.length
+	// 				? assignmentTypes.map((assignmentType: any) => {
+	// 						assignmentType.activeButton = '';
+	// 						if (item.assignmentTypeId === assignmentType.assignmentTypeId) {
+	// 							assignmentType.activeButton = Enums.ACTIVE;
+	// 						}
+	// 						return assignmentType;
+	// 				  })
+	// 				: [];
+	// 		setKRAssignmentTypes([...updatedData]);
+	// 	}
+	// };
 
-	const isAssignmentObjectiveDisabled = (item: any) => {
-		if (krContributorDetail?.goalTypeId === 1 && item?.assignmentTypeId === 1) {
-			return true;
-		}
-		if (krContributorDetail?.isAddedNew && krContributorDetail.objectiveName) {
-			return false;
-		} else if (!krContributorDetail.objectiveName) {
-			return true;
-		} else if (
-			!krContributorDetail?.isAddedNew &&
-			krContributorDetail.objectiveName &&
-			krContributorDetail.goalStatusId === Enums.GOAL_STATUS_DRAFT
-		) {
-			return false;
-		} else if (!krContributorDetail?.isAddedNew && krContributorDetail.goalStatusId !== Enums.GOAL_STATUS_DRAFT) {
-			return true;
-		}
+	// const isAssignmentObjectiveDisabled = (item: any) => {
+	// 	if (krContributorDetail?.goalTypeId === 1 && item?.assignmentTypeId === 1) {
+	// 		return true;
+	// 	}
+	// 	if (krContributorDetail?.isAddedNew && krContributorDetail.objectiveName) {
+	// 		return false;
+	// 	} else if (!krContributorDetail.objectiveName) {
+	// 		return true;
+	// 	} else if (
+	// 		!krContributorDetail?.isAddedNew &&
+	// 		krContributorDetail.objectiveName &&
+	// 		krContributorDetail.goalStatusId === Enums.GOAL_STATUS_DRAFT
+	// 	) {
+	// 		return false;
+	// 	} else if (!krContributorDetail?.isAddedNew && krContributorDetail.goalStatusId !== Enums.GOAL_STATUS_DRAFT) {
+	// 		return true;
+	// 	}
 
-		return false;
-	};
+	// 	return false;
+	// };
 	//callouts
 	const krAssignType: any = useRef();
 	useEffect(() => {

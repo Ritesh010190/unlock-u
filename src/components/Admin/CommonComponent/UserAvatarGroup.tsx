@@ -4,7 +4,7 @@ import { AvatarGroup } from '@material-ui/lab';
 import { AddIconSvg } from '../../../config/svg/CommonSvg';
 import { OKRButton } from '../../Common/OKRButton';
 import '../styles/assignUser.scss';
-import { AvtarPlaceholderIcon, TeamUserIcon } from '../svg/CommonSvgIcon';
+import { AvtarPlaceholderIcon } from '../svg/CommonSvgIcon';
 import { getUserName } from '../../../config/utils';
 import { AssignedUserListPopover } from './UserListPopover';
 import { useTranslation } from 'react-i18next';
