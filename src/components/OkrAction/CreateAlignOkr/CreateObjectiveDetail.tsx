@@ -226,12 +226,12 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 	return (
 		<Collapse in={showAddGoal}>
 			<Box className='create-okr-card' id='create-okr-card'>
-				<OKRButton
+				{/* <OKRButton
 					className='cancel-btn'
 					title={!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? t('saveAndClose') : ''}
 					icon={<CancelIcon />}
 					handleClick={(e) => handleCloseCreateGoal(e, 'cancel')}
-				/>
+				/> */}
 				<Box className='create-obj'>
 					<Box className='create-obj-col'>
 						<Box className='okr-col1'>
@@ -432,7 +432,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 						display='flex'
 						justifyContent='flex-end'
 					>
-						<OKRButton
+						{/* <OKRButton
 							className='button-blue-text create-add-another'
 							icon={<AddIconSvg />}
 							text={t('createAddAnother')}
@@ -447,7 +447,9 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 							}
 							tooltipClassName='tooltip-layout1 tooltip-layout-button'
 							buttonType='createOkr'
-						/>
+						/> */}
+						<OKRButton className='button-blue-text' text={t('saveAsDraft')} handleClick={(e:any) => {handleSaveObjective(e,3)}} />
+						<Typography>{t('orLabel')}</Typography>
 						<OKRButton
 							className='button-blue-filled'
 							text={t('createObjective')}

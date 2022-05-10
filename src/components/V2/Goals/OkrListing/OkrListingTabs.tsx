@@ -1,8 +1,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Box, Tab, Tabs, Tooltip } from '@material-ui/core';
-import { AllOkrsIcon, TeamIcon, DirectReportsIcon } from '../../../../config/svg/MyGoalSvg';
-import { OrgChartIcon } from '../../../../config/svg/CommonSvg';
+import { Badge, Box, Tab, Tabs, Tooltip } from '@material-ui/core';
+import { AllOkrsIcon, TeamIcon, DirectReportsIcon, CheckInsIcon } from '../../../../config/svg/MyGoalSvg';
+import { CheckinInfoIcon, InfoIcon, OrgChartIcon } from '../../../../config/svg/CommonSvg';
 
 export const OkrTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;
@@ -51,6 +51,17 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 				/>
 			)}
 			<Tab
+				icon={<CheckInsIcon />}
+				label={
+					<>
+						<Badge badgeContent={props.checkInResult?.isAlert && <CheckinInfoIcon />}>{t('checkInsLabel')}</Badge>
+					</>
+				}
+				value={3}
+				className='check-ins-tab'
+				{...a11yProps(3)}
+			/>
+			<Tab
 				className='org-chart-tab'
 				label={
 					<Tooltip title={t('orgChartLabel')} arrow>
@@ -59,8 +70,8 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 						</span>
 					</Tooltip>
 				}
-				value={3}
-				{...a11yProps(0)}
+				value={4}
+				{...a11yProps(4)}
 			/>
 		</Tabs>
 	);
