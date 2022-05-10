@@ -206,7 +206,7 @@ export const TeamContributorDetail: React.FC<any> = (props) => {
 							)}
 						</Box>
 					)}
-					<Box className='drawer-input-field kr-no-edit-field'>
+					<Box className='drawer-input-field kr-no-edit-field helperText-bottom'>
 						<TextField
 							className='kr-text-field'
 							value={krContributorDetail?.objectiveName || ''}
@@ -230,7 +230,7 @@ export const TeamContributorDetail: React.FC<any> = (props) => {
 						/>
 					</Box>
 
-					<Box className='drawer-input-field kr-no-edit-field'>
+					<Box className='drawer-input-field kr-no-edit-field helperText-bottom'>
 						<TextField
 							className='kr-text-field'
 							value={krContributorDetail.keyResult}
@@ -313,7 +313,7 @@ export const TeamContributorDetail: React.FC<any> = (props) => {
 				headerTitle={t('AssignTeamsKr')}
 				children={
 					<Box className='drawer-inner-content'>
-						<Box className='drawer-tabs-panel'>
+						<Box className='drawer-title-subpanel'>
 							<Box className='kr-assign-contributor'>
 								<Box className=''>{getBecomeAContributor()}</Box>
 							</Box>
@@ -334,7 +334,7 @@ export const TeamContributorDetail: React.FC<any> = (props) => {
 				showBackButton={true}
 				backButton={
 					<Button
-						className='backBtn'
+						className='btn-link'
 						onClick={() => {
 							handleBack(1);
 						}}

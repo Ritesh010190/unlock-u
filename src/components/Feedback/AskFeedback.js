@@ -426,22 +426,22 @@ export default function AskFeedback(props) {
 
 	return (
 		<Fragment>
-			<div className='okr-drawer-area' onClick={handleEvent}>
-				<div className='drawer-area'>
-					<div className='drawer-head'>
+			<Box className='okr-drawer-area' onClick={handleEvent}>
+				<Box className='drawer-area'>
+					<Box className='drawer-head'>
 						{!requestOneOnOne ? (
 							<Typography variant='h3'>{isAskFeedback ? t('requestFeedback') : t('giveFeedback')}</Typography>
 						) : (
 							<Typography variant='h3'>{t('requestOnetoOne')}</Typography>
 						)}
-					</div>
+					</Box>
 					{loader && (
 						<LinearLoader data={props.giveFeedbackStatus === 'success' || props.askFeedbackStatus === 'success'} />
 					)}
-					<div className='drawer-content' id='custom-scroll'>
-						<div className='drawer-inner-content'>
-							<div className='drawer-title-panel'>
-								<div className='okr-objective'>
+					<Box className='drawer-content' id='custom-scroll'>
+						<Box className='drawer-inner-content'>
+							<Box className='drawer-title-panel'>
+								<Box className='okr-objective'>
 									<Typography variant='h4' className={type === 'okr' ? 'active-obj' : ''}>
 										{/* This is for Dashboard Listing */}
 										{objective.assignmentTypeId && objective.assignmentTypeId !== 1
@@ -489,8 +489,8 @@ export default function AskFeedback(props) {
 											</Box>
 										)}
 									</Typography>
-								</div>
-								<div className='feedback-keys key-result'>
+								</Box>
+								<Box className='feedback-keys key-result'>
 									{(type === 'okr' || feedbackOnTypeId === 1) && objective.assignmentTypeId !== 1 ? (
 										<Fragment>
 											<Button
@@ -528,13 +528,13 @@ export default function AskFeedback(props) {
 											</List>
 										)
 									)}
-								</div>
+								</Box>
 
-								<div className='feedback-comments-area view-feedback-area'>
+								<Box className='feedback-comments-area view-feedback-area'>
 									<form className='okr-form-fields' noValidate autoComplete='off'>
 										{isAskFeedback || requestOneOnOne ? (
 											<Fragment>
-												<FormControl className='drawer-field-bottom' variant='outlined'>
+												<FormControl className='drawer-field-bottom feedback-drawer' variant='outlined'>
 													<InputLabel htmlFor='ask-feedback-from'>
 														{isAskFeedback ? t('askFeedbackFromWho') : t('withWhomOnetoOne')}
 													</InputLabel>
@@ -562,7 +562,7 @@ export default function AskFeedback(props) {
 															</Box>
 														)
 													)}
-													<div className='contributors-chip'>
+													<Box className='contributors-chip '>
 														<List>
 															{formData &&
 																formData.selectedUser &&
@@ -597,7 +597,7 @@ export default function AskFeedback(props) {
 																	</ListItem>
 																))}
 														</List>
-													</div>
+													</Box>
 													{formData.selectedUser.length === 0 && formData.submit ? (
 														<Typography variant='caption' color='error'>
 															{t('selectEmployee')}
@@ -607,7 +607,7 @@ export default function AskFeedback(props) {
 													)}
 												</FormControl>
 												<FormControl
-													className='feedback-message drawer-field-bottom'
+													className='feedback-message drawer-field-bottom helperText-bottom'
 													variant='outlined'
 													style={{ width: '100%' }}
 												>
@@ -624,7 +624,7 @@ export default function AskFeedback(props) {
 														helperText={formData.submit && formData.message.trim() === '' ? t('enterValidMessage') : ''}
 													/>
 												</FormControl>
-												<div className='okr-form-action feedback-action'>
+												<Box className='okr-form-action feedback-action'>
 													<Button
 														className='cancel-btn btn-link'
 														onClick={(event) => submitRequest(event, 2)}
@@ -640,20 +640,20 @@ export default function AskFeedback(props) {
 													>
 														{t('send')}
 													</Button>
-												</div>
+												</Box>
 											</Fragment>
 										) : (
 											<Fragment>
 												{objective.askByRequestRemark && objective.askByCreatedOn ? (
 													//=== if giving feedback when someone asked and redirected from notification
-													<div
+													<Box
 														className={
 															objective.feedbackProvideDetails.length > 1
 																? `feedback-comments active`
 																: `feedback-comments`
 														}
 													>
-														<div className={'comments-zoom-in animate-fadeIn'}>
+														<Box className={'comments-zoom-in animate-fadeIn'}>
 															<List className='comments-list'>
 																<ListItem alignItems='flex-start'>
 																	<ListItemAvatar>
@@ -700,7 +700,7 @@ export default function AskFeedback(props) {
 																				<Fragment>
 																					<TextField
 																						style={{ width: '100%' }}
-																						className='feedback-message'
+																						className='feedback-message helperText-bottom'
 																						label=''
 																						multiline
 																						rows={4}
@@ -716,7 +716,7 @@ export default function AskFeedback(props) {
 																								: ''
 																						}
 																					/>
-																					<div className='okr-form-action feedback-action'>
+																					<Box className='okr-form-action feedback-action'>
 																						<Button
 																							className='cancel-btn btn-link'
 																							onClick={(event) => submitRequest(event, 2)}
@@ -731,15 +731,15 @@ export default function AskFeedback(props) {
 																						>
 																							{t('send')}
 																						</Button>
-																					</div>
+																					</Box>
 																				</Fragment>
 																			}
 																		/>
 																	</ListItem>
 																</List>
 															</List>
-														</div>
-													</div>
+														</Box>
+													</Box>
 												) : (
 													//=== if giving feedback directly by going to others goal
 													<Fragment>
@@ -759,7 +759,7 @@ export default function AskFeedback(props) {
 																}
 															/>
 														</FormControl>
-														<div className='okr-form-action feedback-action'>
+														<Box className='okr-form-action feedback-action'>
 															<Button
 																className='cancel-btn btn-link'
 																onClick={(event) => submitRequest(event, 2)}
@@ -774,18 +774,18 @@ export default function AskFeedback(props) {
 															>
 																{t('send')}
 															</Button>
-														</div>
+														</Box>
 													</Fragment>
 												)}
 											</Fragment>
 										)}
 									</form>
-								</div>
+								</Box>
 								{objective.feedbackProvideDetails && objective.feedbackProvideDetails.length > 0
 									? objective.feedbackProvideDetails.map((feedback) => (
-											<div className='feedback-comments-area view-feedback-area'>
-												<div className='feedback-comments'>
-													<div className='comments-zoom-out'>
+											<Box className='feedback-comments-area view-feedback-area'>
+												<Box className='feedback-comments'>
+													<Box className='comments-zoom-out'>
 														<Box display='flex' justifyContent='space-between'>
 															<Typography variant='body2'>
 																Given By: {feedback.sharedByFirstname} {feedback.sharedByLastname}
@@ -793,16 +793,16 @@ export default function AskFeedback(props) {
 															<Typography variant='body2'>{getTime(feedback.sharedByCreatedOn)}</Typography>
 														</Box>
 														<Typography>{feedback.sharedRemark}</Typography>
-													</div>
-												</div>
-											</div>
+													</Box>
+												</Box>
+											</Box>
 									  ))
 									: ''}
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
+							</Box>
+						</Box>
+					</Box>
+				</Box>
+			</Box>
 		</Fragment>
 	);
 }

@@ -359,9 +359,9 @@ const RequestPersonalFeedback = (props) => {
 	return (
 		<Fragment>
 			{tabValue === 0 ? (
-				<form className='drawer-form-fields' noValidate autoComplete='off'>
+				<form className='drawer-form-fields feedback-drawer' noValidate autoComplete='off'>
 					{loggedInUser && (
-						<FormControl className='user-quick-search-type2' variant='outlined' style={{ width: '100%' }}>
+						<FormControl className='drawer-field-bottom' variant='outlined' style={{ width: '100%' }}>
 							<AssignContributor
 								{...props}
 								goal={formData}
@@ -380,7 +380,7 @@ const RequestPersonalFeedback = (props) => {
 
 					<TextField
 						style={{ width: '100%' }}
-						className='feedback-message'
+						className='feedback-message helperText-bottom'
 						label={t('askingForMsgLabelPF')}
 						multiline
 						rows={4}
@@ -392,7 +392,7 @@ const RequestPersonalFeedback = (props) => {
 						helperText={formData.requestRemark.trim() === '' ? t('enterValidMessage') : ''}
 					/>
 
-					<div className='okr-form-action feedback-action'>
+					<Box className='okr-form-action feedback-action'>
 						<Button className='cancel-btn btn-link' onClick={(event) => submitRequest(event, 2)} color='primary'>
 							{t('cancel')}
 						</Button>
@@ -404,7 +404,7 @@ const RequestPersonalFeedback = (props) => {
 						>
 							{t('send')}
 						</Button>
-					</div>
+					</Box>
 				</form>
 			) : (
 				<Fragment>
@@ -630,14 +630,16 @@ const RequestPersonalFeedback = (props) => {
 					) : loader ? (
 						<Typography></Typography>
 					) : (
-						<Box className='search-no-record' display='flex' justifyContent='center'>
+						<Box className='search-no-record-global' display='flex' justifyContent='center'>
 							<Box className='no-record-message'>
 								{(Boolean(askPFList) && askPFList.length > 0) || (Boolean(searchFeedback) && searchFeedback.trim()) ? (
 									<Fragment>
 										<Typography variant='h2' component='h2'>
 											{t('CommonOOPS')}
 										</Typography>
-										<Typography variant='h3'>{t('globalSearchNoRecord')}</Typography>
+										<Typography variant='h6' className='no-sentence-case'>
+											{t('globalSearchNoRecord')}
+										</Typography>
 									</Fragment>
 								) : (
 									<Typography variant='h2' component='h2'>

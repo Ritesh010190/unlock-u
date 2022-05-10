@@ -536,7 +536,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		let teamData = getTeamData();
 		if (teamData !== '') {
 			return (
-				<Box className='drawer-field-bottom' {...({ ref: okrTeamDetailsRef } as any)}>
+				<Box className='drawer-field-bottom ' {...({ ref: okrTeamDetailsRef } as any)}>
 					<Box className='user-info user-team-info'>
 						<Box className='user-img'>
 							{teamData.teamLogo ? (
@@ -734,7 +734,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				<Box className='drawer-inner-content'>
 					<Box className='drawer-title-panel'>
 						<form className='drawer-form-fields' noValidate autoComplete='off'>
-							<Box className='drawer-input-field'>
+							<Box className='drawer-input-field key-result-head'>
 								{krNatureData && krNatureData.name && (
 									<Box className='okr-nature-type-tag'>
 										<Box className='kr-nature-type'>
@@ -744,6 +744,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									</Box>
 								)}
 								{getOkrTeamSection()}
+							</Box>
+							<Box className='drawer-input-field helperText-bottom'>
 								<TextField
 									label={t('keyResultName')}
 									value={keyAttribute?.keyDescription}
@@ -762,7 +764,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									id='inputKrTitle'
 								/>
 							</Box>
-							<Box className='drawer-input-field drawer-date-field' {...({ ref: inputRefKrDate } as any)}>
+							<Box
+								className='drawer-input-field drawer-date-field helperText-bottom'
+								{...({ ref: inputRefKrDate } as any)}
+							>
 								<DatePicker
 									id={'kr-start-date'}
 									value={getMinDate(
@@ -936,9 +941,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								) : (
 									<></>
 								)} */}
-								<Box>
+								<Box className='helperText-bottom'>
 									{krAttrDateError.type === 'krUnit' && krAttrDateError?.error && (
-										<span className='error-metric'>{krAttrDateError?.helperText}</span>
+										<span className='error-field'>{krAttrDateError?.helperText}</span>
 									)}
 								</Box>
 							</Box>
@@ -957,7 +962,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 															: ''
 														: keyData.startValue || ''
 												}
-												className='current-value'
+												className='current-value helperText-bottom'
 												label={t('start')}
 												placeholder={selectedCurrency ? '0' : '0'}
 												fullWidth
@@ -1004,7 +1009,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 															: ''
 														: keyData.targetValue || ''
 												}
-												className='target-value'
+												className='target-value helperText-bottom'
 												label={t('target')}
 												placeholder={selectedCurrency ? '0' : '0'}
 												fullWidth

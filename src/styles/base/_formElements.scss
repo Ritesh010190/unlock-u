@@ -115,7 +115,8 @@ body {
 		}
 	}
 	.MuiFormHelperText-root,
-	.search-error {
+	.search-error,
+	.error-field {
 		position: absolute;
 		left: calc(100% + 10px);
 		top: 2.7em;
@@ -167,7 +168,8 @@ body {
 	}
 	.helperText-bottom {
 		position: relative;
-		.MuiFormHelperText-root {
+		.MuiFormHelperText-root,
+		.error-field {
 			left: 0;
 			top: auto;
 			bottom: -40px;
@@ -358,6 +360,7 @@ body {
 		}
 		.Mui-disabled {
 			opacity: 0.5 !important;
+			color: $color-primary2-light5;
 		}
 		.disableStatus {
 			.Mui-disabled {

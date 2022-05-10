@@ -250,7 +250,9 @@ export const BecomeContributor: React.FC<any> = (props) => {
 				<Box className='drawer-inner-content'>
 					<Box className='drawer-title-panel'>
 						{becomeAContributor && goalTypeId() === Enums.ONE && (
-							<UserAvatar userDetails={parentData} showParentTag={true} t={t} />
+							<Box className='drawer-field-row'>
+								<UserAvatar userDetails={parentData} showParentTag={true} t={t} />
+							</Box>
 						)}
 						<AddContributorDetail
 							{...props}

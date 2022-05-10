@@ -29,6 +29,7 @@ import { Enums } from '../../../config/enums';
 import { NumberFormatComponent } from '../../Common/NumberFormat';
 import { NumbersIcon, PercentageIcon } from '../../../config/svg/MyGoalSvg';
 import moment from 'moment';
+import { NoSearchRecord } from '../../Admin/CommonComponent/NoSearchRecord';
 
 export const TeamsKr: React.FC<any> = (props) => {
 	const {
@@ -533,17 +534,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 											<span>{t('loading')}</span>
 										</div>
 									) : (
-										<Box className='search-no-record ' display='flex' justifyContent='center'>
-											<Box className='no-record-message' textAlign='center'>
-												<Typography variant='h2' component='h2'>
-													{t('CommonOOPS')}
-												</Typography>
-												<Typography variant='h3' component='h3'>
-													{t('globalSearchNoRecord')}
-												</Typography>
-												<img alt={t('globalSearchNoRecord')} src={noRecordFound} />
-											</Box>
-										</Box>
+										<NoSearchRecord />
 									)}
 								</Box>
 							</Box>

@@ -139,6 +139,7 @@
 	> div {
 		background: $color-white !important;
 		padding: 0 0.625em;
+		//margin: 0 -0.625em;
 		z-index: 2;
 	}
 	.rbt-aux {
@@ -183,5 +184,11 @@
 				cursor: default;
 			}
 		}
+	}
+}
+.error-search {
+	max-width: 370px;
+	.rbt-input-main {
+		border-color: $color-text-info;
 	}
 }

@@ -223,7 +223,7 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 							fullWidth
 						/>
 					</Box>
-					<Box className='drawer-input-field drawer-date-field'>
+					<Box className='drawer-input-field drawer-date-field helperText-bottom'>
 						<DatePicker
 							id={'kr-contributor-start-date'}
 							value={orphanKRData?.startDate}
@@ -418,10 +418,12 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 										</Box>
 										<Box className='user-info-details'>
 											<Typography variant='h4'>{getFullName(sourceContributor)}</Typography>
-											<Typography variant='subtitle2'>{`${sourceContributor?.designation}`}</Typography>
-											<Typography variant='body2'>{`Received on ${getMonthDate(
-												sourceContributor?.createdOnAssigner || new Date()
-											)}`}</Typography>
+											<Box className='user-info-list'>
+												<Typography variant='subtitle2'>{`${sourceContributor?.designation}`}</Typography>
+												<Typography variant='subtitle2'>{`Received on ${getMonthDate(
+													sourceContributor?.createdOnAssigner || new Date()
+												)}`}</Typography>
+											</Box>
 										</Box>
 									</Box>
 									<Box className='user-message-description'>
