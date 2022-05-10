@@ -27,6 +27,7 @@
 	@include justify-content(space-between);
 	@include box-shadow(0px 0px 5px $color-primary2-light2);
 	border: 1.4px solid $color-border-tile;
+
 	&.feedbackDrawer {
 		@include box-shadow(0px 0px 0px $color-primary2-light2);
 		min-height: auto;

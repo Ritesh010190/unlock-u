@@ -30,6 +30,7 @@ import { NumberFormatComponent } from '../../Common/NumberFormat';
 import { NumbersIcon, PercentageIcon } from '../../../config/svg/MyGoalSvg';
 import moment from 'moment';
 import { NoSearchRecord } from '../../Admin/CommonComponent/NoSearchRecord';
+import { BorderCheckboxIcon, CheckedIcon } from '../../Admin/svg/formElementIcons';
 
 export const TeamsKr: React.FC<any> = (props) => {
 	const {
@@ -458,6 +459,8 @@ export const TeamsKr: React.FC<any> = (props) => {
 																		parentSelected(item, e);
 																	}}
 																	checked={isParentChecked}
+																	icon={<BorderCheckboxIcon />}
+																	checkedIcon={<CheckedIcon />}
 																/>
 															</ListItemIcon>
 															<ListItemText
@@ -487,6 +490,8 @@ export const TeamsKr: React.FC<any> = (props) => {
 																	<ListItem>
 																		<ListItemIcon>
 																			<Checkbox
+																				icon={<BorderCheckboxIcon />}
+																				checkedIcon={<CheckedIcon />}
 																				edge='end'
 																				size='medium'
 																				checked={selectedTeamIds.indexOf(child.id) !== -1}
