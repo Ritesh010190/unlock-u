@@ -1,8 +1,8 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Box, Typography } from '@material-ui/core';
-import noRecordFound from '../images/search-placeholder.svg';
-import '../styles/noSearchRecord.scss';
+import noRecordFound from '../../../images/search-placeholder.svg';
+import '../../../styles/pages/admin/noSearchRecord.scss';
 import { AnimatedIcon } from './AnimatedIcon';
 
 export const NoSearchRecord: React.FC<any> = (props) => {

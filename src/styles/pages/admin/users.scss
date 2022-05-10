@@ -47,8 +47,9 @@
 			@include flex;
 			padding: 0;
 			li {
-				padding: 0;
+				padding: 0 0.75em 0 1.25em;
 				flex: auto;
+
 				&.user-col3 {
 					@include flex;
 				}
@@ -219,7 +220,7 @@
 		.MuiSelect-icon {
 			color: $color-primary2;
 			&.MuiTablePagination-selectIcon {
-				background: url(../images/down-arrow.svg) no-repeat center center;
+				background: url(../../../images/down-arrow.svg) no-repeat center center;
 				path {
 					display: none;
 				}
@@ -237,7 +238,7 @@
 				&.Mui-disabled {
 					opacity: 0.5;
 					.MuiIconButton-label {
-						background: url(../images/down-arrow.svg) no-repeat center center;
+						background: url(../../../images/down-arrow.svg) no-repeat center center;
 						@include transform(rotate(90deg));
 					}
 				}
@@ -254,14 +255,14 @@
 			margin-right: 2px;
 			color: $color-primary1;
 			.MuiIconButton-label {
-				background: url(../images/down-arrow-blue.svg) no-repeat 6px center;
+				background: url(../../../images/down-arrow-blue.svg) no-repeat 6px center;
 				@include transform(rotate(180deg));
 			}
 		}
 		button[aria-label='Next page'] {
 			color: $color-primary1;
 			.MuiIconButton-label {
-				background: url(../images/down-arrow-blue.svg) no-repeat 6px center;
+				background: url(../../../images/down-arrow-blue.svg) no-repeat 6px center;
 			}
 			&.Mui-disabled {
 				.MuiIconButton-label {
@@ -530,7 +531,7 @@
 					cursor: pointer;
 					position: absolute;
 					width: 1.375em;
-					height: 4.5em;
+					height: 100%;
 					left: 0;
 					top: 0;
 					background: $color-bg-teamstag;

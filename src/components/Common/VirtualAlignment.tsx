@@ -5,7 +5,7 @@ import _ from 'lodash';
 import { getMonthDate, getRandomBackgroundColor, getRandomColor, getUserName } from '../../config/utils';
 import { SortIcon } from '../../config/svg/CommonSvg';
 import OKRFlag from '../../images/okrFlag.svg';
-import '../Admin/styles/users.scss';
+import '../../styles/pages/admin/users.scss';
 
 export const VirtualAlignment: React.FC<any> = (props) => {
 	const { virtualAlignmentList, t, okr, sortVirtualAlignmentList, sortingColumn, sortOrder } = props;

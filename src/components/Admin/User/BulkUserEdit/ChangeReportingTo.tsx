@@ -5,7 +5,7 @@ import { Box, ClickAwayListener, Typography } from '@material-ui/core';
 import { UserIcon } from '../../svg/CommonSvgIcon';
 import { ErrorIcon, RoleIcon } from '../../svg/formElementIcons';
 import { OKRButton } from '../../../Common/OKRButton';
-import '../../styles/bulkUserEdit.scss';
+import '../../../../styles/pages/admin/bulkUserEdit.scss';
 import { Enums } from '../../../../config/enums';
 
 export const ChangeReportingTo: React.FC<any> = (props) => {

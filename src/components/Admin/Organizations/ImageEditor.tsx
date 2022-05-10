@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import AlertDialog from '../../Common/Dialog';
 // import { createUUID } from '../../../config/utils';
 import { DeleteIcon } from '../svg/CommonSvgIcon';
-import '../styles/imageEditor.scss';
+import '../../../styles/pages/admin/imageEditor.scss';
 
 export const ImageEditor: React.FC<any> = (props) => {
 	const {

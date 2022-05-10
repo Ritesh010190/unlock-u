@@ -1,9 +1,9 @@
 import React, { useRef, useState } from 'react';
 import { Box, Button, Link, List, ListItem, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import UploadIcon from '../../images/upload-img-new.svg';
+import UploadIcon from '../../../../images/upload-img-new.svg';
 import { DeleteIcon, DownloadIcon } from '../../svg/CommonSvgIcon';
-import '../../styles/bulkUserUpload.scss';
+import '../../../../styles/pages/admin/bulkUserUpload.scss';
 import { ErrorIcon } from '../../svg/formElementIcons';
 import { useSnackbar } from 'notistack';
 import { DialogComponent } from '../../CommonComponent/DialogComponent';

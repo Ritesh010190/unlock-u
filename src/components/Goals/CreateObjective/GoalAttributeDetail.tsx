@@ -1449,55 +1449,15 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																			<Typography variant='subtitle2'>{selectedTeams[0].leaderDesignation}</Typography>
 																		</Box>
 																	</Box>
-																	{/* {goalsAttribute.goalTypeId === 1 && selectedTeams.length > 0 ? (
-                                                                    goalsAttribute.goalObjectiveId &&
-                                                                    goalsAttribute?.goalObjectiveId !== 0 &&
-                                                                    goalsAttribute.createdBy !== loggedInUserDetail.employeeId ? (
-                                                                        ''
-                                                                    ) : (
-                                                                        <OKRButton
-                                                                            icon={<DownFilledArrow />}
-                                                                            handleClick={(event: any) => {
-                                                                                setCustomStyle(false);
-                                                                                setAddContributorAnchorEl(event.currentTarget);
-                                                                                setAddContributorOpen(true);
-                                                                                onHandleLinkOwnerClick();
-                                                                            }}
-                                                                        ></OKRButton>
-                                                                    )
-                                                                ) : (
-                                                                    <></>
-                                                                )} */}
+																	
 																</Box>
 															</Fragment>
 														</Box>
-														{/* <Box className='owner-popover'>
-															{
-																<SearchOwnerPopover
-																	{...props}
-																	addContributorAnchorEl={addContributorAnchorEl}
-																	addContributorOpen={addContributorOpen}
-																	setAddContributorOpen={setAddContributorOpen}
-																	setAddContributorAnchorEl={setAddContributorAnchorEl}
-																	isCustomStyle={customStyle}
-																	onSelectedUser={() => {}}
-																	popperAnchorOrigin={{
-																		vertical: 'bottom',
-																		horizontal: 'right',
-																	}}
-																	searchPlaceHolderText={t('SearchOwner')}
-																	handleSearchUserInputChange={handleSearchUserInputChange}
-																	linkObjectiveData={linkObjectiveData}
-																	showTeamsUsersOnly={showTeamsUsersOnly}
-																	linkSelectedOwner={linkSelectedOwner}
-																	linkOwnerLoading={linkOwnerLoading}
-																/>
-															}
-														</Box> */}
+														
 													</Box>
 												</Box>
 											</Box>
-											/*)*/
+											
 										}
 									</Box>
 								)}

@@ -19,7 +19,7 @@ import {
 import { LOGIN_INITIATOR_URL, ADMIN } from '../../../config/app-url';
 import { ClientLogo } from '../../Common/ClientLogo';
 import { getUserDetails } from '../../../config/utils';
-import '../styles/main.scss';
+import '../../../styles/pages/admin/main.scss';
 
 export const Header: React.FC<any> = (props) => {
 	const { loaderStatus, listOkrSuccess } = props;

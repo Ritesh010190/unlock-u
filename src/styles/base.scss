@@ -1106,30 +1106,30 @@ body {
 	animation-delay: -0.16s;
 }
 
-.alignmentListWrapper {
-	margin-left: 1.8em;
+// .alignmentListWrapper {
+// 	margin-left: 1.8em;
 
-	.okr-list-panel-head,
-	.user-listing-content {
-		padding-left: 0;
-		padding-right: 0;
-		.user-col1 {
-			width: 35%;
-			padding: 0;
-		}
-		.user-col2 {
-			width: 50%;
-			padding: 0;
-		}
-		.user-col3 {
-			width: 15%;
-			padding: 0;
-		}
-	}
-	.user-listing-content ul {
-		@include align-items(flex-start);
-	}
-}
+// 	.okr-list-panel-head,
+// 	.user-listing-content {
+// 		padding-left: 0;
+// 		padding-right: 0;
+// 		.user-col1 {
+// 			width: 35%;
+// 			padding: 0;
+// 		}
+// 		.user-col2 {
+// 			width: 50%;
+// 			padding: 0;
+// 		}
+// 		.user-col3 {
+// 			width: 15%;
+// 			padding: 0;
+// 		}
+// 	}
+// 	.user-listing-content ul {
+// 		@include align-items(flex-start);
+// 	}
+// }
 
 .contributor-details-popover {
 	background: $color-white;
