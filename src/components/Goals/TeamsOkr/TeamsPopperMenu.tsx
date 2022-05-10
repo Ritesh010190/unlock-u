@@ -99,7 +99,7 @@ export const TeamsPopperMenu: React.FC<any> = (props) => {
 												</MenuItem>,
 										  ]
 										: []}
-									{!currentUser &&
+									{/* {!currentUser &&
 										isTeamsDashboard && [
 											checkPermission(getPermissionResult?.employeePermissions, feedbackModule) ? (
 												<MenuItem
@@ -120,7 +120,7 @@ export const TeamsPopperMenu: React.FC<any> = (props) => {
 											) : (
 												<></>
 											),
-										]}
+										]} */}
 									{team.leaderEmployeeId === userDetail.employeeId && [
 										checkPermission(getPermissionResult?.employeePermissions, feedbackModule) ? (
 											<MenuItem
