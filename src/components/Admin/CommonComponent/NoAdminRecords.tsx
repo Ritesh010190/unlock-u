@@ -1,10 +1,10 @@
 import React from 'react';
 import { Box, Link, Typography } from '@material-ui/core';
-import noRecordFound from '../../../images/search-placeholder.svg';
+
 import { useTranslation } from 'react-i18next';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import { AddIconBlue, AddUserIcon } from '../../Admin/svg/CommonSvgIcon';
-import AddUserImg from '../../Admin/images/add-user-img.svg';
+import AddUserImg from '../../../images/add-user-img.svg';
 import { checkPermission } from '../../../config/rolePermission';
 import { addNewUsers } from '../AdminConstant';
 

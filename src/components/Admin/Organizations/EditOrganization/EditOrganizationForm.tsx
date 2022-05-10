@@ -9,7 +9,7 @@ import { OKRButton } from '../../../Common/OKRButton';
 import { TextInlineEdit } from '../../CommonComponent/TextInlineEdit';
 import { CameraIcon, CrossIcon, EditIcon, NoOrgImgIcon } from '../../svg/CommonSvgIcon';
 import { CalendarIcon, CheckInReminderIcon, ErrorIcon, TimerIcon } from '../../svg/formElementIcons';
-import '../../styles/textInlineEdit.scss';
+import '../../../../styles/pages/admin/textInlineEdit.scss';
 import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../../../config/utils';
 import { DatePickerField } from '../../CommonComponent/DatePickerField';
 import { QuickSearchPopover } from '../../CommonComponent/QuickSearchPopover';

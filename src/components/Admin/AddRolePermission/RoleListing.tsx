@@ -13,7 +13,7 @@ import {
 	Tooltip,
 	Typography,
 } from '@material-ui/core';
-import '../styles/rolesPage.scss';
+import '../../../styles/pages/admin/rolesPage.scss';
 import { RoleCard } from './RoleCard';
 import { EmojiDoneIcon, RightArrowIcon } from './../svg/CommonSvgIcon';
 import { useTranslation } from 'react-i18next';

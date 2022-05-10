@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Avatar, Box, ListItem, ListItemAvatar, ListItemText, TextField, Tooltip, Typography } from '@material-ui/core';
-import '../styles/rolesPage.scss';
+import '../../../styles/pages/admin/rolesPage.scss';
 import { OKRButton } from '../../Common/OKRButton';
 import {
 	KababIcon,

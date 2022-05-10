@@ -3,8 +3,8 @@ import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Dialog, DialogContent, DialogActions, Button, Box } from '@material-ui/core';
 import { DrawerTransitionSetting } from '../../../config/utils';
-import CloneImg from '../../Admin/images/clone-img.svg';
-import '../styles/cloneDialog.scss';
+import CloneImg from '../../../images/clone-img.svg';
+import '../../../styles/pages/admin/cloneDialog.scss';
 import { AddStatusIcon, BorderCheckboxIcon, CheckedIcon } from '../svg/formElementIcons';
 
 interface CloneRoleComponentProps {
