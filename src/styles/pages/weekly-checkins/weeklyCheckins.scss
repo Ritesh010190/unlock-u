@@ -181,6 +181,9 @@
 					}
 				}
 			}
+			&.selected{
+				background: $color-secondary2;
+			}
 		}
 	}
 	.no-record {

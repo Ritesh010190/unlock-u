@@ -136,9 +136,7 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 											closePopup();
 										}}
 									>
-										<ListItemAvatar>
-											<AlignObjectiveIcon />
-										</ListItemAvatar>
+										<AlignObjectiveIcon />
 										<ListItemText primary={t('contributeToColleague')} />
 									</ListItem>
 									<ListItem
@@ -149,9 +147,7 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 											scrollTo(e);
 										}}
 									>
-										<ListItemAvatar>
-											<AllOkrsIcon />
-										</ListItemAvatar>
+										<AllOkrsIcon />
 										<ListItemText primary={t('createGoalLabel')} />
 									</ListItem>
 								</List>

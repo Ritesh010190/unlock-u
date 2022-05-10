@@ -12,7 +12,7 @@ import MyAccount from './MyAccount';
 import Notification from './Notification';
 import TenureNavigation from './TenureNavigation';
 import LinearLoader from '../Common/Loader';
-import { AppBar, Toolbar, IconButton, Drawer } from '@material-ui/core';
+import { AppBar, Toolbar, IconButton, Drawer, Box, Typography } from '@material-ui/core';
 import {
 	clearLocalStorage,
 	getLocalStorageItem,
@@ -199,7 +199,7 @@ export default function Header(props) {
 				<Fragment>
 					<AppBar className='app-header' position='fixed' onClick={checkDrawer}>
 						<Toolbar>
-							<div className='header-left'>
+							<Box className='header-left'>
 								<IconButton
 									color='inherit'
 									aria-label={t('HeaderMainAriaLabel')}
@@ -209,17 +209,19 @@ export default function Header(props) {
 								>
 									{open ? <LeftArrow /> : <MenuIcon />}
 								</IconButton>
-								<div className='app-logo'>
-									<IconButton color='inherit' onClick={() => navigateToHomePage()}>
-										<Logo />
-									</IconButton>
-								</div>
+								<Box className='app-logo'>
+									<Typography variant='h1'>
+										<IconButton color='inherit' onClick={() => navigateToHomePage()}>
+											<Logo />
+										</IconButton>
+									</Typography>
+								</Box>
 								<PrimarySearch {...props} />
-							</div>
+							</Box>
 							<nav className='main-nav' aria-label='Main'>
 								<UserNavigation {...props} />
 							</nav>
-							<div className='header-right'>
+							<Box className='header-right'>
 								<ClientLogo className='client-logo' />
 								<TenureNavigation {...props} handleToggle={handleToggle} />
 
@@ -231,7 +233,7 @@ export default function Header(props) {
 									setProfileOpen={setProfileOpen}
 									loginAs={props.loginAs}
 								/>
-							</div>
+							</Box>
 						</Toolbar>
 						{loaderStatus && <LinearLoader data={listOkrSuccess === 'success' ? false : true} />}
 					</AppBar>
