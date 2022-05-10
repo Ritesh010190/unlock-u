@@ -55,13 +55,6 @@ const TeamOkrFilters: React.FC<any> = (props) => {
 		}
 	}, [organisations, teamOkrFilterData]);
 
-	// const showApiMsgs = (msg: any, variant: any) => {
-	// 	enqueueSnackbar(msg, {
-	// 		variant: variant,
-	// 		autoHideDuration: 2000,
-	// 	});
-	// };
-
 	const getTeamDetails = () => {
 		getMyTeamDetails(`empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`)
 			.then((response: any) => {
@@ -83,7 +76,6 @@ const TeamOkrFilters: React.FC<any> = (props) => {
 				}
 			})
 			.catch((_error: any) => {
-				// showApiMsgs('There is no Team OKR for the particular user.', 'error');
 				setOrganisations([]);
 			});
 	};

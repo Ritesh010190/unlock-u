@@ -1,7 +1,7 @@
 import React from 'react';
 import { AppBar, Box, List, ListItem, Toolbar, Typography } from '@material-ui/core';
 import { Logo } from '../../config/svg/GlobalSvg';
-import '../../styles/staticPage.scss';
+import '../../styles/pages/static-pages/staticPage.scss';
 
 export default function PrivacyPolicy() {
 	return (

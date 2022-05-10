@@ -18,7 +18,7 @@ import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../con
 import { CrossIcon, TeamUserIcon, UserReportingToIcon } from '../Admin/svg/CommonSvgIcon';
 import { BorderCheckboxIcon, CheckedIcon, ErrorIcon, UnCheckedIcon } from '../Admin/svg/formElementIcons';
 import { OKRButton } from '../Common/OKRButton';
-import './style/filter.scss';
+import '../../styles/pages/reports/filter.scss';
 import { ReportsFilterIcon } from './svg/CommonSvgIcon';
 
 const ReportFilter: React.FC<any> = (props: any) => {
@@ -192,7 +192,7 @@ const ReportFilter: React.FC<any> = (props: any) => {
 						<Box className='action-btn'>
 							{filterSelectionError && (
 								<Box className='information-message'>
-									<Typography variant='h6'>
+									<Typography variant='h6' className='no-sentence-case'>
 										<ErrorIcon />
 										{t('filterInfoMessage')}
 									</Typography>

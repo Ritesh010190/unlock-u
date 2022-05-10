@@ -37,25 +37,28 @@ export const ManageUserPermissionForm: React.FC<any> = (props) => {
 
 	return (
 		<Fragment>
-			<Tabs className='admin-tabs drawer-tabs' value={0} aria-label='Admin Tabs'>
+			<Tabs className='okr-tabs drawer-tabs' value={0} aria-label='Admin Tabs'>
 				<Tab label={t('PermissionsText')} value={0} />
 			</Tabs>
 
 			<Box className='drawer-tabs-panel'>
 				<Box className='mng-perm-top'>
-					<Box className='user-detail'>
-						<Avatar
-							className='user-avatar'
-							key={`user-icon-${selectedUser.employeeId}`}
-							src={selectedUser.imagePath || ''}
-						>
-							{getUserName({
-								firstName: selectedUser.firstName || '',
-								lastName: selectedUser.lastName || '',
-								fullName: `${selectedUser.firstName} ${selectedUser.lastName}`,
-							})}
-						</Avatar>
-						<Box className='user-info'>
+					<Box className='user-info'>
+						<Box className='user-img'>
+							<Avatar
+								className='user-avatar'
+								key={`user-icon-${selectedUser.employeeId}`}
+								src={selectedUser.imagePath || ''}
+							>
+								{getUserName({
+									firstName: selectedUser.firstName || '',
+									lastName: selectedUser.lastName || '',
+									fullName: `${selectedUser.firstName} ${selectedUser.lastName}`,
+								})}
+							</Avatar>
+						</Box>
+
+						<Box className='user-info-details'>
 							<Typography variant='h4'>
 								{selectedUser.firstName} {selectedUser.lastName}
 							</Typography>

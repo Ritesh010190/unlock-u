@@ -1,5 +1,5 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { InputLabel, List, ListItem, Button, Avatar, Typography } from '@material-ui/core';
+import { InputLabel, List, ListItem, Button, Avatar, Typography, Box } from '@material-ui/core';
 import GlobalSearch from '../Common/GlobalSearch';
 import { getUserName } from '../../config/utils';
 import { CancelIcon } from '../../config/svg/Action';
@@ -17,17 +17,17 @@ export default function AssignContributor(props) {
 
 	return (
 		<Fragment>
-			<InputLabel shrink htmlFor='employee-search'>
-				{fieldLabel ? fieldLabel : t('assignContributor')}
-			</InputLabel>
-			<GlobalSearch
-				formData={goal}
-				module={'myGoal'}
-				onSelectedUser={onSelectedUser}
-				{...props}
-				defaultFocus={defaultFocus}
-			/>
-			<div className='contributors-chip'>
+			<InputLabel htmlFor='employee-search'>{fieldLabel ? fieldLabel : t('assignContributor')}</InputLabel>
+			<Box className='user-quick-search-type2'>
+				<GlobalSearch
+					formData={goal}
+					module={'myGoal'}
+					onSelectedUser={onSelectedUser}
+					{...props}
+					defaultFocus={defaultFocus}
+				/>
+			</Box>
+			<Box className='contributors-chip'>
 				<List>
 					{goal &&
 						goal.selectedUser &&
@@ -42,7 +42,7 @@ export default function AssignContributor(props) {
 							</ListItem>
 						))}
 				</List>
-			</div>
+			</Box>
 		</Fragment>
 	);
 }

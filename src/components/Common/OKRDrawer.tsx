@@ -171,17 +171,26 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 					{children}
 				</Box>
 				<Box className='drawer-footer-actions' display='flex' justifyContent='flex-end'>
-					{Boolean(showBackButton) && backButton}
+					<Box>
+						{Boolean(showBackButton) && backButton}
+						<>
+							{!Boolean(hideDefaultButton) ? (
+								<OKRButton
+									icon={cancelBtnIcon}
+									disabled={isCancelButtonDisabled || false}
+									className={cancelBtnClass || 'btn-link'}
+									text={cancelBtnText || 'Cancel'}
+									handleClick={handleCancelClick}
+								/>
+							) : (
+								<></>
+							)}
+						</>
+					</Box>
+
 					{/* Two button will be default */}
 					{!Boolean(hideDefaultButton) ? (
-						<Typography component='div' ref={saveButtonRef}>
-							<OKRButton
-								icon={cancelBtnIcon}
-								disabled={isCancelButtonDisabled || false}
-								className={cancelBtnClass || 'button-blue-text'}
-								text={cancelBtnText || 'Cancel'}
-								handleClick={handleCancelClick}
-							/>
+						<Box {...({ ref: saveButtonRef } as any)}>
 							<OKRButton
 								disabled={isSaveButtonDisabled || false}
 								title={
@@ -189,7 +198,7 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 										? nextButtonTooltip
 										: ''
 								}
-								className='button-blue-filled'
+								className='btn-primary'
 								text={saveButtonText || 'Save'}
 								handleClick={handleSaveClick}
 								//handleOver={callOutSaveButton}
@@ -200,7 +209,7 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 										: ''
 								}
 							/>
-						</Typography>
+						</Box>
 					) : (
 						<></>
 					)}

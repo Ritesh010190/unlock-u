@@ -131,7 +131,7 @@ export const DialogComponent: React.FC<any> = (props: any) => {
 							)}
 						</React.Fragment>
 					) : (
-						<Button className='button-blue-filled' onClick={(e) => handleCloseModal(e, 2)}>
+						<Button className='btn-primary' onClick={(e) => handleCloseModal(e, 2)}>
 							{t('okLabel')}
 						</Button>
 					)}

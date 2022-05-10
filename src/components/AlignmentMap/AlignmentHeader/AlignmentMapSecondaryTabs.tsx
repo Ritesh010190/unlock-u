@@ -124,23 +124,27 @@ export const AlignmentMapSecondaryTabs: React.FC<any> = (props) => {
 				<>
 					<ClickAwayListener onClickAway={handleClickAway}>
 						<Box className='search-people-user-info'>
-							<Box className='display-flex' onClick={handleClick}>
-								{currentUser && currentUser.imagePath ? (
-									<Avatar
-										className='avatar-default'
-										alt={`${currentUser.firstName} ${currentUser.lastName}`}
-										src={currentUser.imagePath}
-									/>
-								) : (
-									<Avatar className='avatar-default'>
-										{getUserName({
-											firstName: currentUser.firstName,
-											lastName: currentUser.lastName,
-											fullName: null,
-										})}
-									</Avatar>
-								)}
-								<Typography variant='h4'>{`${currentUser.firstName} ${currentUser.lastName}`}</Typography>
+							<Box className='user-info' onClick={handleClick}>
+								<Box className='user-img'>
+									{currentUser && currentUser.imagePath ? (
+										<Avatar
+											className='avatar-default'
+											alt={`${currentUser.firstName} ${currentUser.lastName}`}
+											src={currentUser.imagePath}
+										/>
+									) : (
+										<Avatar className='avatar-default'>
+											{getUserName({
+												firstName: currentUser.firstName,
+												lastName: currentUser.lastName,
+												fullName: null,
+											})}
+										</Avatar>
+									)}
+								</Box>
+								<Box className='user-info-details'>
+									<Typography variant='h4'>{`${currentUser.firstName} ${currentUser.lastName}`}</Typography>
+								</Box>
 							</Box>
 							{open ? (
 								<OKRTabPanelCard

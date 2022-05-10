@@ -210,17 +210,17 @@ export const getOkrProgressDetails = (props) => {
 	timeLeft = Math.sign(timeLeft) === -1 ? 0 : timeLeft;
 	const deviation = targetNotAchieved - timeLeft;
 
-	let color = '#bdbdbd';
+	let color = '#D5DAE1';
 	let okrProgress = 'notStarted';
 	if (getPercent > 0) {
 		if (deviation >= 20 && deviation <= 30) {
-			color = '#ffc200'; //yellow
+			color = '#FF9401'; //yellow
 			okrProgress = 'lagging';
 		} else if (deviation > 30) {
-			color = '#ff2200'; //red
+			color = '#FF0000'; //red
 			okrProgress = 'atRisk';
 		} else if (deviation < 20) {
-			color = '#60A917'; //green
+			color = '#07A363'; //green
 			okrProgress = 'onTrack';
 		}
 	}
@@ -489,7 +489,7 @@ export const checkSessionExpiration = () => {
 				return false;
 			}
 		}
-	} catch (e) {}
+	} catch (e) { }
 };
 
 const getMonths = (start, end) =>
@@ -780,4 +780,44 @@ export const getSelectedTeamDetails = () => {
 	const selectedTeam = localStorage.getItem('currentOrganisation');
 	const selectedTeamDetails = JSON.parse(selectedTeam || '{}');
 	return _.isEmpty(selectedTeamDetails) ? null : selectedTeamDetails;
+};
+
+export const isCollaboratorOkr = (objective) => {
+	let isColaborator = false;
+	if (objective.myGoalsDetails && objective.myGoalsDetails.length > 0) {
+		objective.myGoalsDetails.forEach((objectiveKr) => {
+			if (objectiveKr.isCollaborator === true) {
+				isColaborator = true;
+			}
+		});
+	}
+	return isColaborator;
+};
+
+export const contributorObject = {
+	employeeId: 0,
+	designation: '',
+	firstName: '',
+	lastName: '',
+	fullName: '',
+	imagePath: '',
+	krStatusId: 1,
+	krStatusName: 'Pending',
+	assignmentTypeId: 0,
+	keyResult: '',
+	score: 0,
+	startDate: '',
+	dueDate: '',
+	startValue: 0,
+	targetValue: 0,
+	krAssignerMessage: '',
+	metricName: '',
+	currencyName: '',
+	objectiveName: '',
+};
+
+export const nextOKRObjectToEdit = {
+	okr: null,
+	kr: null,
+	type: null,
 };

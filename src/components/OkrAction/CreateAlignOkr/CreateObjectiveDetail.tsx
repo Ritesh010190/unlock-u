@@ -4,7 +4,7 @@ import { CancelIcon } from '../../../config/svg/Action';
 import { Enums } from '../../../config/enums';
 import DatePicker from '../../Common/DatePicker';
 import { SettingsIcon } from '../../../config/svg/MyGoalSvg';
-import { CreateKeyResult } from './../../V2/Goals/KeyResult/CreateKeyResult';
+import { CreateKeyResult } from '../../Goals/KeyResult/CreateKeyResult';
 import { OKRButton } from '../../Common/OKRButton';
 import { getUserDetails } from '../../../config/utils';
 import { AddIconSvg, DeleteIcon } from '../../../config/svg/CommonSvg';
@@ -13,6 +13,7 @@ import { getLocalStorageItem } from '../../../services/StorageService';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import AlertDialog from '../../Common/Dialog';
 import { calloutsDataForOKR, defaultCalloutProps } from '../../../config/constant';
+import '../../../styles/pages/create-okr-card/create-okr-card.scss';
 
 export const CreateObjectiveDetail: React.FC<any> = (props) => {
 	const {
@@ -307,13 +308,13 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 												type={!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? 'createGoal' : ''}
 											/>
 										</Box>
-										<Typography variant='body2'>{`${t('cycle')} ${quarterSymbol}, ${year}`}</Typography>
+										<Typography variant='h6'>{`${t('cycle')} ${quarterSymbol}, ${year}`}</Typography>
 									</Box>
 								</Box>
 								<Box className='okr-col4'>
 									<Box className='obj-progress'>
 										<Slider aria-label={t('MyGoalProgressSlider')} valueLabelDisplay='off' marks={false} disabled />
-										<Typography variant='body2'>{t('notSubmitted')}</Typography>
+										<Typography variant='h6'>{t('notSubmitted')}</Typography>
 									</Box>
 								</Box>
 							</Fragment>
@@ -448,10 +449,16 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 							tooltipClassName='tooltip-layout1 tooltip-layout-button'
 							buttonType='createOkr'
 						/> */}
-						<OKRButton className='button-blue-text' text={t('saveAsDraft')} handleClick={(e:any) => {handleSaveObjective(e,3)}} />
+						<OKRButton
+							className='btn-link'
+							text={t('saveAsDraft')}
+							handleClick={(e: any) => {
+								handleSaveObjective(e, 3);
+							}}
+						/>
 						<Typography>{t('orLabel')}</Typography>
 						<OKRButton
-							className='button-blue-filled'
+							className='btn-primary'
 							text={t('createObjective')}
 							disabled={
 								isDisabled() ||

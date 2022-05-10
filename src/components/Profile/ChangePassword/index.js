@@ -238,7 +238,7 @@ export default function ChangePassword(props) {
 
 						<div className='okr-form-action password-btn-action'>
 							<Button
-								className='cancel-btn btn2'
+								className='cancel-btn btn-link'
 								color='primary'
 								onClick={handleDrawerConfirmation}
 								disabled={formData.disabled}
@@ -246,7 +246,7 @@ export default function ChangePassword(props) {
 								{t('cancelBtn')}
 							</Button>
 							<Button
-								className='submitBtn btn1 save-btn'
+								className='submitBtn btn-primary save-btn'
 								color='primary'
 								onClick={() => setModalOpen(true)}
 								disabled={formData.disabled}

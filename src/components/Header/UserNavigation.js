@@ -72,7 +72,7 @@ export default function UserNavigation(props) {
 					<Link>{t('admin')}</Link>
 				</MenuItem>
 			) : (
-				<></>
+				<MenuItem></MenuItem>
 			)}
 		</MenuList>
 	);

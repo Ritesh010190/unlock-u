@@ -1,8 +1,8 @@
-@import '../styles/globalVariable.scss';
+@import '../../../styles/sass-utils/variables';
 .clone-role-dialog {
 	z-index: 9991 !important;
 	.MuiDialog-paper {
-		@include box-shadow(0px 0px 50px $primaryColor2Light2);
+		@include panel-shadow;
 		@include border-radius(6px);
 		min-width: 564px;
 		max-width: 564px;
@@ -15,8 +15,8 @@
 		}
 		.clone-dialog-inner {
 			@include flex;
-			justify-content: space-between;
-			align-items: flex-start;
+			@include justify-content(space-between);
+			@include align-items(flex-start);
 			padding-top: 0px;
 			min-height: 156px;
 			.clone-checkbox {
@@ -24,7 +24,7 @@
 				flex-direction: column;
 				padding-top: 1em;
 				.MuiFormControlLabel-label {
-					font-weight: $fontMedium;
+					font-family: $font-family-lato-medium;
 					margin-left: 4px;
 				}
 				.MuiCheckbox-root {
@@ -35,9 +35,9 @@
 	}
 	.MuiDialogActions-root {
 		padding: 1.25em 1.25em 1.25em 2.5em;
-		border-top: 1.4px solid $otherColor14;
+		border-top: 1.4px solid $color-hover;
 		@include flex;
-		justify-content: space-between;
+		@include justify-content(space-between);
 		@include align-items(center);
 		.MuiGrid-container {
 			svg {
@@ -46,14 +46,14 @@
 				margin-right: 5px;
 				vertical-align: middle;
 				path {
-					stroke: $primaryColor2;
+					stroke: $color-primary2;
 				}
 			}
 			.MuiGrid-item {
-				font-size: $fontSize4;
-				line-height: $lineHeight4;
-				font-weight: normal;
-				color: $primaryColor2;
+				font-size: $font-size-h5;
+				line-height: $line-height4;
+				font-family: $font-family-lato-regular;
+				color: $color-primary2;
 				@include flex;
 				@include align-items(center);
 			}

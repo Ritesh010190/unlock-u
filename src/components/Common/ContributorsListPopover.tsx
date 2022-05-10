@@ -134,7 +134,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 							</Fragment>
 						) : kr.contributorsContribution === 0 ? (
 							<Fragment>
-								<Typography variant='body2' style={{ color }} className={props.showTarget ? 'notstarted-color' : ''}>
+								<Typography variant='body2' style={{ color }} className={props.showTarget ? 'not-achieved' : ''}>
 									{`${
 										props.showTarget && kr.metricId === Enums.FOUR
 											? t('notAchieved')
@@ -241,7 +241,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 							{okr.isVirtualAlignment && (
 								<Box className={`virtual-link-btn ${popupView === 1 ? 'active' : ''}`}>
 									<OKRButton
-										className='button-blue-text'
+										className='btn-link'
 										icon={<VirtualLinkContributorIcon />}
 										text={t('virtuallylinked', { count: okr.virtualAlignmentCount })}
 										handleClick={(e) => {
@@ -257,7 +257,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 						<Box className='contributors-details-head'>
 							<Typography>{'Your all Contributor(s)'}</Typography>
 							<OKRButton
-								className='button-blue-text'
+								className='btn-link'
 								text={'Edit'}
 								icon={<EditIcon />}
 								handleClick={() => {
@@ -326,12 +326,14 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 													loginUserAvatar?.lastName &&
 													(loginUserAvatar?.firstName + loginUserAvatar?.lastName).length > 15 ? (
 														<Tooltip title={loginUserAvatar?.firstName + ' ' + loginUserAvatar?.lastName} arrow>
-															<Typography className='tooltip-text' component='span' variant='inherit'>
+															<Typography className='tooltip-text' component='span' variant='h4'>
 																{loginUserAvatar?.firstName + ' ' + loginUserAvatar?.lastName}
 															</Typography>
 														</Tooltip>
 													) : (
-														`${loginUserAvatar?.firstName} ${loginUserAvatar?.lastName}`
+														<Typography variant='h4'>
+															{loginUserAvatar?.firstName} {loginUserAvatar?.lastName}
+														</Typography>
 													)
 												}
 												secondary={
@@ -355,19 +357,19 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 											{props.viewType === 'okrList' ? (
 												okrOwnerInfo && okrOwnerInfo.length > 25 ? (
 													<Tooltip title={okrOwnerInfo} arrow>
-														<Typography variant='body2'>{okrOwnerInfo.substring(0, 25) + '...'}</Typography>
+														<Typography variant='subtitle2'>{okrOwnerInfo.substring(0, 25) + '...'}</Typography>
 													</Tooltip>
 												) : (
-													<Typography variant='body2'>{okrOwnerInfo}</Typography>
+													<Typography variant='subtitle2'>{okrOwnerInfo}</Typography>
 												)
 											) : loginUserAvatar?.designation && loginUserAvatar?.designation.length > 25 ? (
 												<Tooltip title={loginUserAvatar.designation} arrow>
-													<Typography variant='body2'>
+													<Typography variant='subtitle2'>
 														{loginUserAvatar.designation.substring(0, 25) + '...'}
 													</Typography>
 												</Tooltip>
 											) : (
-												<Typography variant='body2'>{loginUserAvatar?.designation}</Typography>
+												<Typography variant='subtitle2'>{loginUserAvatar?.designation}</Typography>
 											)}
 										</Box>
 									</Box>
@@ -384,7 +386,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 									)}
 									{props.showTarget && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
 										<Box className='contributordetails-right'>
-											<Typography variant='body2'>{t('notSubmitted')}</Typography>
+											<Typography variant='h6'>{t('notSubmitted')}</Typography>
 										</Box>
 									) : (
 										getScoreDetails(loginUserAvatar)
@@ -424,12 +426,14 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 																item?.lastName &&
 																(item?.firstName + item?.lastName).length > 15 ? (
 																	<Tooltip title={item?.firstName + ' ' + item?.lastName} arrow>
-																		<Typography className='tooltip-text' component='span' variant='inherit'>
+																		<Typography className='tooltip-text' component='span' variant='h4'>
 																			{item?.firstName + ' ' + item?.lastName}
 																		</Typography>
 																	</Tooltip>
 																) : (
-																	`${item?.firstName} ${item?.lastName}`
+																	<Typography variant='h4'>
+																		{item?.firstName} {item?.lastName}
+																	</Typography>
 																)
 															}
 															secondary={`${
@@ -444,10 +448,10 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 														/>
 														{item?.designation && item?.designation.length > 25 ? (
 															<Tooltip title={item.designation} arrow>
-																<Typography variant='body2'>{item.designation.substring(0, 25) + '...'}</Typography>
+																<Typography variant='subtitle2'>{item.designation.substring(0, 25) + '...'}</Typography>
 															</Tooltip>
 														) : (
-															<Typography variant='body2'>{item?.designation}</Typography>
+															<Typography variant='subtitle2'>{item?.designation}</Typography>
 														)}
 														{showTeamDetails && item.teamName && (
 															<Box className='teams-chips'>
@@ -482,7 +486,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 												)}
 												{props.showTarget && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
 													<Box className='contributordetails-right'>
-														<Typography variant='body2'>{t('notSubmitted')}</Typography>
+														<Typography variant='h6'>{t('notSubmitted')}</Typography>
 													</Box>
 												) : (
 													props.viewType !== 'okrList' && hideScore !== true && getScoreDetails(item)
@@ -504,53 +508,61 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 											item && (
 												<MenuItem>
 													<Box className='contributordetails-left' onClick={() => onSelectedUser(item)}>
-														<ListItemAvatar>
-															{item.imagePath || item.image ? (
-																<Avatar
-																	className='avatar-default'
-																	alt={`${item.firstName} ${item.lastName}`}
-																	src={item.imagePath || item.image}
-																/>
-															) : (
-																<Avatar className='avatar-default'>
-																	{getUserName({
-																		firstName: item.firstName || '',
-																		lastName: item.lastName || '',
-																		fullName: item.fullName || '',
-																	})}
-																</Avatar>
-															)}
-														</ListItemAvatar>
-														<Box className='contributor-info'>
-															<ListItemText
-																className='contributor-name'
-																primary={`${item.firstName} ${item.lastName}`}
-																secondary={`${
-																	Boolean(item?.userType) || item?.userType === '' || item?.userType === null
-																		? item.userType === null
-																			? ''
-																			: item.userType
-																		: ''
-																}`}
-															/>
-															{item?.designation && item?.designation.length > 25 ? (
-																<Tooltip title={item.designation} arrow>
-																	<Typography variant='body2'>{item.designation.substring(0, 25) + '...'}</Typography>
-																</Tooltip>
-															) : (
-																<Typography variant='body2'>{item?.designation}</Typography>
-															)}
-															<Box className='teams-chips'>
-																<Tooltip title={item.teamName} arrow>
-																	<Chip
-																		className='chip'
-																		style={{
-																			backgroundColor: getRandomBackgroundColor(item?.backGroundColorCode),
-																			color: getRandomColor(item?.colorCode),
-																		}}
-																		label={item.teamName}
+														<Box className='user-info'>
+															<Box className='user-img'>
+																{item.imagePath || item.image ? (
+																	<Avatar
+																		className='avatar-default'
+																		alt={`${item.firstName} ${item.lastName}`}
+																		src={item.imagePath || item.image}
 																	/>
-																</Tooltip>
+																) : (
+																	<Avatar className='avatar-default'>
+																		{getUserName({
+																			firstName: item.firstName || '',
+																			lastName: item.lastName || '',
+																			fullName: item.fullName || '',
+																		})}
+																	</Avatar>
+																)}
+															</Box>
+															<Box className='user-info-details'>
+																<ListItemText
+																	className='contributor-name'
+																	primary={
+																		<Typography variant='h4'>
+																			{item.firstName} {item.lastName}
+																		</Typography>
+																	}
+																	secondary={`${
+																		Boolean(item?.userType) || item?.userType === '' || item?.userType === null
+																			? item.userType === null
+																				? ''
+																				: item.userType
+																			: ''
+																	}`}
+																/>
+																{item?.designation && item?.designation.length > 25 ? (
+																	<Tooltip title={item.designation} arrow>
+																		<Typography variant='subtitle2'>
+																			{item.designation.substring(0, 25) + '...'}
+																		</Typography>
+																	</Tooltip>
+																) : (
+																	<Typography variant='subtitle2'>{item?.designation}</Typography>
+																)}
+																<Box className='teams-chips'>
+																	<Tooltip title={item.teamName} arrow>
+																		<Chip
+																			className='chip'
+																			style={{
+																				backgroundColor: getRandomBackgroundColor(item?.backGroundColorCode),
+																				color: getRandomColor(item?.colorCode),
+																			}}
+																			label={item.teamName}
+																		/>
+																	</Tooltip>
+																</Box>
 															</Box>
 														</Box>
 													</Box>
@@ -573,7 +585,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 									handleViewAllVirtualAlignments();
 									handleClose();
 								}}
-								className='button-blue-text'
+								className='btn-link'
 								text={t('viewAll')}
 							/>
 						</Box>

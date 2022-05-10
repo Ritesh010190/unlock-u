@@ -1,4 +1,4 @@
-@import '../../Admin/styles/globalVariable.scss';
+@import '../../../styles/sass-utils/variables';
 /* Bulk user Upload  CSS*/
 .bulk-user-content {
 	padding: 0 60px;
@@ -8,11 +8,11 @@
 		@include align-items(center);
 		@include justify-content(space-between);
 		.MuiLink-root {
-			color: $primaryColor1;
+			color: $color-primary1;
 			text-decoration: underline;
 		}
 		strong {
-			font-weight: $fontBold;
+			font-family: $font-family-lato-bold;
 			font-style: italic;
 		}
 	}
@@ -20,14 +20,14 @@
 		margin: 1em 0;
 		background-image: url('../images/mask-group-upload.svg'), url('../images/base-rectangle-upload-img.svg');
 		background-repeat: no-repeat;
-		justify-content: center;
-		align-items: center;
+		@include justify-content(center);
+		@include align-items(center);
 		background-size: cover;
-		border: 1px solid $otherColor17;
+		border: 1px solid $color-input-field;
 		@include border-radius(6px);
 		@include flex;
 		cursor: pointer;
-		&-inner {
+		.upload-file-inner {
 			text-align: center;
 			.upload-img {
 				@include flex;
@@ -38,9 +38,8 @@
 
 			h4 {
 				padding-bottom: 2.5em;
-
 				a {
-					color: $primaryColor1;
+					color: $color-primary1;
 					text-decoration: none;
 				}
 			}
@@ -53,7 +52,7 @@
 
 		a {
 			margin-left: 0.3em;
-			color: $primaryColor1;
+			color: $color-primary1;
 			text-decoration: underline;
 		}
 	}
@@ -62,7 +61,7 @@
 		padding: 0.9375em 0;
 		@include flex;
 		@include justify-content(space-between);
-		border-top: 1.4px solid $primaryColor2Light7;
+		border-top: 1.4px solid $color-primary2-light2;
 		svg {
 			width: 14px;
 			height: 14px;
@@ -73,12 +72,12 @@
 			@include align-items(center);
 			svg {
 				path {
-					fill: $otherColor11;
+					fill: $color-text-info;
 				}
 			}
 			.MuiTypography-h5 {
-				color: $otherColor11;
-				line-height: $lineHeight2;
+				color: $color-text-info;
+				line-height: $line-height2;
 			}
 		}
 		.download-error-link {
@@ -86,27 +85,27 @@
 			@include align-items(center);
 			svg {
 				path {
-					fill: $otherColor11;
+					fill: $color-text-info;
 				}
 			}
 			.MuiLink-root {
-				color: $otherColor11;
-				font-weight: $fontMedium;
-				font-size: $fontSize4;
-				line-height: $lineHeight2;
+				color: $color-text-info;
+				font-family: $font-family-lato-medium;
+				font-size: $font-size-h5;
+				line-height: $line-height2;
 			}
 		}
 	}
 	.note-text {
 		margin-top: 1em;
-		font-size: $fontSize5;
+		font-size: $font-size-h6;
 		font-style: italic;
 		color: rgba(98, 98, 98, 0.8);
 
 		.MuiTypography-subtitle1 {
-			font-weight: normal !important;
+			font-family: $font-family-lato-regular !important;
 			strong {
-				font-weight: $fontBold !important;
+				font-family: $font-family-lato-bold !important;
 			}
 		}
 		ul {
@@ -121,14 +120,14 @@
 				display: list-item;
 				list-style-type: disc;
 				padding-left: 0;
-				color: $secondaryColor1;
+				color: $color-secondary1;
 			}
 		}
 	}
 }
 .uploading-bar {
 	.bar {
-		background-color: $otherColor17;
+		background-color: $color-input-field;
 		width: 100%;
 		height: 4.5em;
 		position: relative;
@@ -140,13 +139,13 @@
 			position: absolute;
 			height: 4.5em;
 			width: 100%;
-			justify-content: space-between;
-			border: 1px solid $otherColor8;
+			@include justify-content(space-between);
+			border: 1px solid $color-keyword-highlighter;
 			@include border-radius(5px);
 			@include flex;
 			@include align-items(center);
 			p {
-				color: $whiteColor;
+				color: $color-white;
 				padding: 0.2em;
 				z-index: 99;
 			}
@@ -154,39 +153,39 @@
 				padding: 0;
 				min-width: auto;
 				z-index: 99;
-				font-size: $fontSize3;
+				font-size: $font-size-base;
 				width: 14px;
 				height: 14px;
 				@include border-radius(100%);
 				svg {
 					path {
-						fill: $whiteColor;
+						fill: $color-white;
 					}
 				}
 			}
 		}
 		.success {
-			background-color: #3dd37a;
+			background-color: $color-completed;
 			position: absolute;
 			width: 100%;
 			height: 4.5em;
 			z-index: 99;
 			@include border-radius(5px);
 		}
-		.uploading {
-			background-color: #3ea2e5;
-			position: absolute;
-			width: 89%;
-			height: 4.5em;
-			z-index: 99;
-			@include border-radius(5px 0 0 5px);
+		// .uploading {
+		// 	background-color: #3ea2e5;
+		// 	position: absolute;
+		// 	width: 89%;
+		// 	height: 4.5em;
+		// 	z-index: 99;
+		// 	@include border-radius(5px 0 0 5px);
 
-			p {
-				color: $whiteColor;
-				position: absolute;
-				right: 0.5em;
-				bottom: 0.3em;
-			}
-		}
+		// 	p {
+		// 		color: $color-white;
+		// 		position: absolute;
+		// 		right: 0.5em;
+		// 		bottom: 0.3em;
+		// 	}
+		// }
 	}
 }

@@ -12,7 +12,7 @@ import MyAccount from './MyAccount';
 import Notification from './Notification';
 import TenureNavigation from './TenureNavigation';
 import LinearLoader from '../Common/Loader';
-import { AppBar, Toolbar, IconButton, Drawer } from '@material-ui/core';
+import { AppBar, Toolbar, IconButton, Drawer, Box, Typography } from '@material-ui/core';
 import {
 	clearLocalStorage,
 	getLocalStorageItem,
@@ -20,7 +20,7 @@ import {
 	removeLocalStorageItem,
 } from '../../services/StorageService';
 import { HOME, LOGIN_INITIATOR_URL } from '../../config/app-url';
-import '../../styles/header.scss';
+import '../../styles/layout/header.scss';
 import { ClientLogo } from '../Common/ClientLogo';
 
 export default function Header(props) {
@@ -55,13 +55,13 @@ export default function Header(props) {
 	}, [history.location]);
 
 	useEffect(() => {
-		if (listOkrSuccess === 'success') {
-			props.getGuidedTourActivity().then((res) => {
-				if (res.data.entity.toShowGuidedTour) {
-					showGuidedTour(true);
-				}
-			});
-		}
+		// if (listOkrSuccess === 'success') {
+		// 	props.getGuidedTourActivity().then((res) => {
+		// 		if (res.data.entity.toShowGuidedTour) {
+		// 			showGuidedTour(true);
+		// 		}
+		// 	});
+		// }
 		if (
 			props.getPermissionResult &&
 			props.getPermissionResult.employeePermissions &&
@@ -167,7 +167,7 @@ export default function Header(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (err) {}
+			} catch (err) { }
 		};
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [giveFeedbackStatus]);
@@ -188,7 +188,7 @@ export default function Header(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (err) {}
+			} catch (err) { }
 		};
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [askFeedbackStatus]);
@@ -199,7 +199,7 @@ export default function Header(props) {
 				<Fragment>
 					<AppBar className='app-header' position='fixed' onClick={checkDrawer}>
 						<Toolbar>
-							<div className='header-left'>
+							<Box className='header-left'>
 								<IconButton
 									color='inherit'
 									aria-label={t('HeaderMainAriaLabel')}
@@ -209,17 +209,19 @@ export default function Header(props) {
 								>
 									{open ? <LeftArrow /> : <MenuIcon />}
 								</IconButton>
-								<div className='app-logo'>
-									<IconButton color='inherit' onClick={() => navigateToHomePage()}>
-										<Logo />
-									</IconButton>
-								</div>
+								<Box className='app-logo'>
+									<Typography variant='h1'>
+										<IconButton color='inherit' onClick={() => navigateToHomePage()}>
+											<Logo />
+										</IconButton>
+									</Typography>
+								</Box>
 								<PrimarySearch {...props} />
-							</div>
+							</Box>
 							<nav className='main-nav' aria-label='Main'>
 								<UserNavigation {...props} />
 							</nav>
-							<div className='header-right'>
+							<Box className='header-right'>
 								<ClientLogo className='client-logo' />
 								<TenureNavigation {...props} handleToggle={handleToggle} />
 
@@ -231,7 +233,7 @@ export default function Header(props) {
 									setProfileOpen={setProfileOpen}
 									loginAs={props.loginAs}
 								/>
-							</div>
+							</Box>
 						</Toolbar>
 						{loaderStatus && <LinearLoader data={listOkrSuccess === 'success' ? false : true} />}
 					</AppBar>
@@ -239,8 +241,9 @@ export default function Header(props) {
 						className='drawer-nav'
 						anchor='left'
 						open={open}
-						onEscapeKeyDown={handleDrawerClose}
-						onBackdropClick={handleDrawerClose}
+						onClose={handleDrawerClose}
+					// onEscapeKeyDown={handleDrawerClose}
+					// onBackdropClick={handleDrawerClose}
 					>
 						<DrawerList {...props} handleToggle={handleToggle} openGuidedMenu={openGuidedMenu} />
 					</Drawer>

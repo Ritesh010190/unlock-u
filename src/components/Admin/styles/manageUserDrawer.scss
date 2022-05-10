@@ -1,4 +1,4 @@
-@import '../styles/globalVariable.scss';
+@import '../../../styles/sass-utils/variables';
 /**manage user drawer**/
 .add-user-field {
 	@include flex;
@@ -7,7 +7,7 @@
 		margin-right: 0.4375em;
 	}
 	.MuiTypography-subtitle1 {
-		color: $otherColor18;
+		color: $color-secondary1;
 	}
 }
 .manage-user-drawer {

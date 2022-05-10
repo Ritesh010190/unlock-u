@@ -1,0 +1,112 @@
+/**tooltip css**/
+body {
+	.MuiTooltip-popper {
+		.MuiTooltip-tooltip {
+			background: $color-primary2;
+			font-family: $font-family-lato-regular;
+			@include tooltip-shadow;
+			color: $color-white;
+			font-size: $font-size-h6;
+			font-family: $font-family-lato-medium;
+			line-height: $line-height5;
+			padding: 6px 10px;
+			max-width: 166px;
+		}
+		.MuiTooltip-arrow {
+			color: $color-primary2;
+		}
+		&.MuiTooltip-popperArrow[x-placement*='top'] {
+			.MuiTooltip-arrow {
+				bottom: 1px !important;
+				left: 50% !important;
+				margin-left: -6px;
+			}
+		}
+		&.MuiTooltip-popperArrow[x-placement*='bottom'] {
+			.MuiTooltip-arrow {
+				margin-top: -0.68em;
+			}
+		}
+		.MuiTypography-root {
+			color: $color-white;
+			font-size: $font-size-h6;
+			font-family: $font-family-lato-medium;
+			line-height: $line-height5;
+			font-family: $font-family-lato-regular;
+		}
+		&.tooltip-layout-with-icon {
+			.MuiTooltip-tooltip {
+				max-width: 191px;
+				margin: 13px 0 0 0;
+			}
+			.tooltip-text {
+				@include flex;
+				@include align-items(flex-start);
+				svg {
+					height: 14px;
+					margin-right: 10px;
+				}
+			}
+			&.MuiTooltip-popperArrow[x-placement*='top'] {
+				.MuiTooltip-arrow {
+					left: 42px !important;
+				}
+			}
+
+			&.MuiTooltip-popperArrow[x-placement*='bottom'] {
+				.MuiTooltip-arrow {
+					left: 38px !important;
+				}
+			}
+		}
+		&.tooltip-admin-layout1 {
+			max-width: 123px;
+			min-width: 123px;
+			.MuiTooltip-arrow {
+				left: 42px !important;
+			}
+		}
+		&.tooltip-admin-layout2 {
+			max-width: 156px;
+			min-width: 156px;
+			.MuiTooltip-tooltip {
+				margin: 6px 0;
+				max-width: 100%;
+			}
+		}
+		&.tooltip-admin-layout3 {
+			max-width: 200px;
+			min-width: 200px;
+			.MuiTooltip-tooltip {
+				margin: 6px 0;
+				max-width: 100%;
+			}
+		}
+		&.tooltip-admin-layout4 {
+			max-width: 190px;
+			min-width: 190px;
+			.MuiTooltip-tooltip {
+				margin: 6px 0;
+				max-width: 100%;
+			}
+		}
+		&.add-another-tooltip {
+			max-width: 190px;
+			min-width: 190px;
+			.MuiTooltip-tooltip {
+				margin: 0px 0 0px -46px;
+				max-width: 100%;
+			}
+		}
+		&.tooltip-layout-margin {
+			.MuiTooltip-tooltip {
+				margin: 5px 0 !important;
+			}
+		}
+		// &.tooltip-layout1 {
+		// 	.MuiTooltip-tooltip {
+		// 		max-width: 195px;
+		// 	}
+		// }
+	}
+}

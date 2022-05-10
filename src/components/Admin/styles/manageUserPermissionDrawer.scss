@@ -1,25 +1,26 @@
-@import '../styles/globalVariable.scss';
+@import '../../../styles/sass-utils/variables';
 /**manage user permission drawer**/
 .mng-perm-top {
 	padding: 0 3.75em;
-	.user-detail {
+	.user-info {
 		margin-bottom: 2.1875em;
-		.user-avatar {
-			width: 52px;
-			height: 52px;
-		}
-		.user-info {
-			.MuiTypography-subtitle2 {
-				font-size: $fontSize5;
+		.user-img {
+			margin-right: 1.25em;
+			margin-top: 0;
+			.MuiAvatar-root {
+				width: 52px;
+				height: 52px;
+				font-size: $font-size-h2;
 			}
 		}
 	}
+
 	.role-description {
 		p {
-			font-size: $fontSize3;
-			line-height: $lineHeight2;
-			color: $primaryColor2;
-			font-family: $adminFontFamily;
+			font-size: $font-size-base;
+			line-height: $line-height2;
+			color: $color-primary2;
+			font-family: $font-family-lato-regular;
 		}
 	}
 }
@@ -41,19 +42,19 @@
 		box-shadow: none !important;
 		.role-info {
 			@include flex;
-			background: $otherColor16;
+			background: $color-bg-tag;
 			min-height: 16px;
 			min-width: 3.0625em;
 			@include border-radius(10px);
 			padding: 0px 7px;
 			height: auto;
-			font-size: $fontSize6;
-			font-weight: $fontBold;
-			line-height: $fontSize3;
+			font-size: $font-size-subtitle2;
+			font-family: $font-family-lato-bold;
+			line-height: $font-size-base;
 			.MuiTypography-h4 {
-				font-size: $fontSize6;
-				font-weight: $fontBold;
-				line-height: $fontSize3;
+				font-size: $font-size-subtitle2;
+				font-family: $font-family-lato-bold;
+				line-height: $font-size-h4;
 				display: inline-block;
 				max-width: 300px;
 				text-overflow: ellipsis;
@@ -90,12 +91,12 @@
 		}
 		.user-role__placeholder {
 			margin: 0px;
-			font-size: $fontSize4;
+			font-size: $font-size-h5;
 		}
 	}
 	.user-role__menu {
 		padding: 0;
-		border: 1.4px solid $primaryColor1;
+		border: 1.4px solid $color-primary1;
 		margin-left: -15px;
 		.user-role__option {
 			&:first-child {

@@ -220,10 +220,10 @@ export const ImageEditor: React.FC<any> = (props) => {
 				</Box>
 				{/* <Box className='image-edit-action'>
 					<div className='okr-form-action'>
-						<Button className='cancel-btn btn2' color='primary' onClick={() => showImageEditor(false)}>
+						<Button className='cancel-btn btn-link' color='primary' onClick={() => showImageEditor(false)}>
 							{t('cancelBtn')}
 						</Button>
-						<Button className='submitBtn btn1' color='primary' onClick={onClickSave} disabled={uploadingPic}>
+						<Button className='submitBtn btn-primary' color='primary' onClick={onClickSave} disabled={uploadingPic}>
 							{t('saveAndExitBtn')}
 						</Button>
 					</div>

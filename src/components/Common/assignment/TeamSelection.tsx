@@ -4,7 +4,7 @@ import { OKRButton } from '../OKRButton';
 import { useTranslation } from 'react-i18next';
 import { getUserDetails } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
-import { TeamsOkr } from '../../V2/Goals/TeamsOkr';
+import { TeamsOkr } from '../../Goals/TeamsOkr/TeamsOkr';
 
 export const TeamSelection: React.FC<any> = (props) => {
 	const {
@@ -99,8 +99,8 @@ export const TeamSelection: React.FC<any> = (props) => {
 		setSelectedTeams(teams);
 	};
 	return (
-		<Box className='okr-assign-btn-grp kr-assign-contributor-attr'>
-			<Box className='kr-field-row assigned-btn'>
+		<Box className='okr-assign-btn-grp'>
+			<Box className='assigned-btn'>
 				<FormLabel component='legend'>{t('assignmentFor')}</FormLabel>
 				{goalTypes && goalTypes.length ? (
 					<ButtonGroup className='kr-btn-group' disableElevation variant='contained' color='primary'>

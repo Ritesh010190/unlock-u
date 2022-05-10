@@ -1,6 +1,6 @@
 import React, { Fragment } from 'react';
 import { Box, Typography } from '@material-ui/core';
-import '../../styles/errors.scss';
+import '../../styles/pages/error-pages/errors.scss';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../Common/OKRButton';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
@@ -24,7 +24,7 @@ export const InternalServerError: React.FC<any> = (props) => {
 				<Box className='inner-area-wrapper'>
 					<Box className='inner'>
 						<Typography variant='h1'>{t('InternalServerErrorMsg')}</Typography>
-						<OKRButton className='button-blue-filled' text={t('ReloadBtn')} handleClick={reloadPage} />
+						<OKRButton className='btn-primary' text={t('ReloadBtn')} handleClick={reloadPage} />
 					</Box>
 				</Box>
 			</Box>

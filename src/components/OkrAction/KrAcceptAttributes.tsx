@@ -2,25 +2,42 @@ import React, { Fragment, useEffect, useState } from 'react';
 import clone from 'clone';
 import { OKRDrawer } from '../Common/OKRDrawer';
 import { KrAcceptAttributeDetail } from './KrAcceptAttributesDetail';
-import './../V2/Goals/OkrListing/style.scss';
+import '../Goals/OkrListing/style.scss';
 import { Enums } from '../../config/enums';
 import { getUserDetails } from '../../config/utils';
 import AlertDialog from '../Common/Dialog';
 import { OKRButton } from '../Common/OKRButton';
 import { checkPermission } from '../../config/rolePermission';
 import { OneToOneModule } from '../Admin/AdminConstant';
+import { useTranslation } from 'react-i18next';
+import { useSnackbar } from 'notistack';
 
 export const KrAcceptAttributes: React.FC<any> = (props) => {
-	const { open, handleDrawerClose, okr, loader, setIsAcceptKRFormUpdated, kr, KRType, t } = props;
+	const {
+		open,
+		okr,
+		loader,
+		setIsAcceptKRFormUpdated,
+		kr,
+		KRType,
+		setFeedback,
+		isAcceptKRFormUpdated,
+		openDrawer,
+		setOpenDrawer,
+		setLoader,
+		fetchOkr,
+	} = props;
+	const { t } = useTranslation();
 	const keyData = KRType === 'WithParent' ? clone(kr) : clone(okr);
 	const [orphanKRData, setOrphanKRData] = useState<any>({});
 	const loggedInUserDetail = getUserDetails();
+	const { enqueueSnackbar } = useSnackbar();
 	const [krAttrDateError, setKRAttrDateError] = useState<any>({
 		error: '',
 		helperText: '',
 		type: '',
 	});
-	const [modalProps, setModalProps] = useState<any>({
+	const [acceptModalProps, setAcceptModalProps] = useState<any>({
 		open: false,
 		data: null,
 		message: '',
@@ -110,7 +127,7 @@ export const KrAcceptAttributes: React.FC<any> = (props) => {
 				helperText: '',
 				type: '',
 			});
-			handleDrawerClose(event, type, orphanKRData);
+			handleAcceptDrawerClose(event, type, orphanKRData);
 		} else if (validateAddContributorForm(orphanKRData)) {
 			let contributorsList = [];
 			if (KRType === 'WithParent' && okr && okr.myGoalsDetails && okr.myGoalsDetails.length > 0) {
@@ -128,24 +145,137 @@ export const KrAcceptAttributes: React.FC<any> = (props) => {
 				type: '',
 			});
 			if (contributorsList.length > 0) {
-				setModalProps({ open: true, data: '', message: t('alertMyKr') });
+				setAcceptModalProps({ open: true, data: '', message: t('alertMyKr') });
 			} else {
-				handleDrawerClose(event, type, orphanKRData);
+				handleAcceptDrawerClose(event, type, orphanKRData);
 			}
 		}
 	};
 	const handleCloseModal = (e: any, action: any) => {
 		if (action === 1) {
-			handleDrawerClose(e, 'save', orphanKRData);
+			handleAcceptDrawerClose(e, 'save', orphanKRData);
 		}
-		setModalProps({ open: false, data: '', type: '' });
+		setAcceptModalProps({ open: false, data: '', type: '' });
+	};
+
+	const showApiMsgs = (msg: any, variant: any) => {
+		enqueueSnackbar(msg, {
+			variant: variant,
+			autoHideDuration: 5000,
+		});
+	};
+
+	const showErrorMsgWithObject = (response: any) => {
+		try {
+			const errorMessages = Object.values(response?.data?.messageList);
+			if (errorMessages && errorMessages.length > 0) {
+				errorMessages.forEach((item: any) =>
+					enqueueSnackbar(item, {
+						variant: 'error',
+						autoHideDuration: 5000,
+					})
+				);
+			}
+		} catch (e) {}
+	};
+	const handleAcceptDrawerClose = async (event: any, type: String, orphanKRData: any) => {
+		event.preventDefault();
+		event.stopPropagation();
+		if (type === 'requestOneOnOne') {
+			const { contributors } = openDrawer.kr;
+			let sourceData = [];
+			if (contributors) {
+				sourceData = contributors && contributors.length > 0 && contributors.find((item: any) => item.isSource);
+			} else {
+				const { contributors } = openDrawer.okr;
+				sourceData = contributors && contributors.length > 0 && contributors.find((item: any) => item.isSource);
+			}
+			setFeedback({
+				open: true,
+				reqType: 4,
+				okr: openDrawer.okr,
+				kr: openDrawer.kr,
+				goalType: props.KRType === 'WithParent' ? 'kr' : 'okr',
+				goalId: props.KRType === 'WithParent' ? openDrawer.okr.goalObjectiveId : openDrawer.kr.goalKeyId,
+				sourceContributor: sourceData,
+				declineMessage: '',
+			});
+		} else if (type === 'close') {
+			if (isAcceptKRFormUpdated) {
+				setAcceptModalProps({
+					open: true,
+					type: 'AcceptKR',
+					message: t('unSavedItemAlert'),
+					module: 'user',
+					moduleType: 1,
+				});
+			} else {
+				setIsAcceptKRFormUpdated(false);
+				setOpenDrawer({ open: false });
+				setAcceptModalProps({ open: false, type: '', message: '', module: '' });
+			}
+		} else {
+			const apiRequest = {
+				goalKeyId: orphanKRData?.goalKeyId || 0,
+				goalObjectiveId: orphanKRData?.goalObjectiveId || 0,
+				keyDescription: orphanKRData?.keyDescription || '',
+				objectiveName: orphanKRData?.objectiveName || '',
+				score: orphanKRData?.score || 0,
+				startDate: orphanKRData?.startDate || new Date(),
+				dueDate: orphanKRData?.dueDate || new Date(),
+				krStatusId: Enums.KR_STATUS_ACCEPTED,
+				importedType: orphanKRData?.importedType || 0,
+				importedId: orphanKRData?.importedId || 0,
+				progress: orphanKRData?.progress || 0,
+				source: orphanKRData?.source || 0,
+				startValue: orphanKRData?.startValue || 0,
+				targetValue: orphanKRData?.targetValue || 0,
+				assignmentTypeId: orphanKRData?.assignmentTypeId || 0,
+				krAssignerMessage: orphanKRData?.krAssignerMessage || '',
+				krAssigneeMessage: orphanKRData?.krAssigneeMessage || '',
+				currencyId: orphanKRData?.currencyId || 0,
+				currencyCode: orphanKRData?.currencyCode || '',
+				goalStatusId: Enums.TWO,
+				TeamId: orphanKRData?.TeamId ? orphanKRData?.TeamId : 0,
+				IsSelf: true,
+				Contributors: orphanKRData?.Contributors ? orphanKRData?.Contributors : [],
+				GoalTypeId: orphanKRData?.GoalTypeId
+					? orphanKRData?.GoalTypeId
+					: orphanKRData.goalTypeId
+					? orphanKRData.goalTypeId
+					: 2,
+				keyNotes: orphanKRData?.keyNotes,
+				objectiveDescription: orphanKRData?.objectiveDescription,
+			};
+			if (orphanKRData?.GoalTypeId === 1) {
+				apiRequest.IsSelf = false;
+			}
+			apiRequest.GoalTypeId = orphanKRData.goalTypeId ? orphanKRData.goalTypeId : 2;
+			setLoader(true);
+			setIsAcceptKRFormUpdated(false);
+			const response = await props.acceptKr(apiRequest);
+			setLoader(false);
+			if (response && response.data.status === Enums.STATUS_SUCCESS) {
+				setOpenDrawer({ open: false });
+				setAcceptModalProps({ open: false, type: '', message: '', module: '' });
+				showApiMsgs(response?.data?.messageList?.Result, 'success');
+				fetchOkr();
+			} else if (response && response.data.status === Enums.STATUS_BAD_REQUEST) {
+				const errorMessages = Object.values(response?.data?.messageList);
+				if (errorMessages && errorMessages.length > 0) {
+					showErrorMsgWithObject(response);
+				}
+			} else if (response && response.data.status === Enums.STATUS_SERVER_ERROR) {
+				showApiMsgs(t('goalAddedFail'), 'error');
+			}
+		}
 	};
 
 	return (
 		<Fragment>
 			<OKRDrawer
 				open={open}
-				drawerClassName={'accept-drawer okr-right-panel'}
+				drawerClassName={'main-drawer-panel main-drawer-titlepanel'}
 				transitionDuration={{ enter: 500, exit: 1000 }}
 				headerTitle={'Accepting a Key Result'}
 				children={
@@ -181,12 +311,12 @@ export const KrAcceptAttributes: React.FC<any> = (props) => {
 				saveButtonText={'Accept'}
 			/>
 
-			{modalProps.open && (
+			{acceptModalProps.open && (
 				<AlertDialog
 					module={'accept'}
-					message={modalProps.message}
+					message={acceptModalProps.message}
 					handleCloseModal={handleCloseModal}
-					modalOpen={modalProps.open}
+					modalOpen={acceptModalProps.open}
 					isCancel={false}
 				/>
 			)}

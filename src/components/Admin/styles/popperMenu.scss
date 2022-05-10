@@ -1,4 +1,4 @@
-@import '../styles/globalVariable.scss';
+@import '../../../styles/sass-utils/variables';
 
 .popper-menu {
 	max-width: 14.6875em;
@@ -12,18 +12,18 @@
 	.MuiPaper-root {
 		margin-top: 0.3em;
 		@include border-radius(6px);
-		background: $whiteColor;
-		@include box-shadow(2px 2px 10px $primaryColor2Light1);
+		background: $color-white;
+		@include default-shadow;
 		position: relative;
 		//overflow: hidden;
 		.connnector-icon {
 			width: 0.6875em;
 			height: 7px;
-			background: $whiteColor;
+			background: $color-white;
 			position: absolute;
 			top: -6px;
 			right: 19px;
-			@include box-shadow(31px 42px 25px 0px $primaryColor2Light1);
+			@include box-shadow(31px 42px 25px 0px $color-primary2-light1);
 			&::before,
 			&:after {
 				width: 1em;
@@ -33,7 +33,7 @@
 				right: -1em;
 				top: 0px;
 				@include border-radius(50%);
-				border: 0 solid $whiteColor;
+				border: 0 solid $color-white;
 				border-width: 0 6px 0 0;
 				@include transform(rotate(180deg));
 			}
@@ -49,15 +49,15 @@
 				padding-top: 0.9375em;
 				padding-bottom: 0.9375em;
 				cursor: pointer;
-				border-bottom: 1.4px solid $otherColor14;
+				border-bottom: 1.4px solid $color-hover;
 				&:first-child {
 					@include border-radius(6px 6px 0 0);
 				}
 				.MuiTypography-root {
-					font-size: $fontSize4;
-					color: $primaryColor2;
-					font-weight: $fontMedium;
-					line-height: $lineHeight3;
+					font-size: $font-size-h5;
+					color: $color-primary2;
+					font-family: $font-family-lato-medium;
+					line-height: $line-height3;
 				}
 				.MuiListItemAvatar-root {
 					min-width: 1.625em;
@@ -74,7 +74,7 @@
 					@include border-radius(0px 0px 6px 6px);
 				}
 				&:hover {
-					background: $otherColor14;
+					background: $color-hover;
 				}
 			}
 		}
@@ -119,6 +119,38 @@
 							max-height: 0.875em;
 						}
 					}
+				}
+			}
+		}
+	}
+	&.popper-team-menu {
+		min-width: 270px;
+		max-width: 270px;
+		margin-left: -135px;
+		.MuiAvatar-root {
+			width: 31px;
+			height: 24px;
+			@include border-radius(168px);
+			font-size: $font-size-subtitle2;
+			font-family: $font-family-lato-bold;
+			&.all-team {
+				background: $color-bg-teamstag;
+				svg {
+					max-width: 13px !important;
+					max-height: 13px !important;
+				}
+			}
+		}
+		.MuiPaper-root {
+			//margin-top: -0.5625em;
+			.connnector-icon {
+				left: 4.25em;
+				right: auto;
+			}
+			ul {
+				li {
+					padding-left: 0.625em;
+					padding-right: 0.625em;
 				}
 			}
 		}

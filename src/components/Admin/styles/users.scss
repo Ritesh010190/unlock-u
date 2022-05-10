@@ -1,33 +1,8 @@
-@import '../../Admin/styles/globalVariable.scss';
+@import '../../../styles/sass-utils/variables';
 .admin-body-class {
-	.user-listing-head {
-		> ul {
-			padding: 0;
-			@include flex;
-			@include justify-content(space-between);
-			@include align-items(center);
-			> li {
-				@include flex;
-				@include align-items(center);
-				height: 36px;
-				text-transform: uppercase;
-				padding: 0;
-				flex: auto;
-				&:before {
-					content: '';
-					width: 2px;
-					height: 0.8125em;
-					background: linear-gradient(to bottom, rgba(41, 41, 41, 0.2) 0%, #292929 100%);
-					opacity: 0.2;
-					position: absolute;
-					left: 0;
-					bottom: 0;
-				}
-				&:first-child {
-					&:before {
-						display: none;
-					}
-				}
+	.okr-list-panel-head {
+		ul {
+			li {
 				&.user-col5 {
 					.team-filter-btn {
 						padding: 0.25em;
@@ -39,58 +14,10 @@
 						}
 					}
 				}
-				.MuiCheckbox-indeterminate {
-					svg {
-						path {
-							fill: $whiteColor;
-						}
-					}
-				}
 			}
-		}
-		.sort-title {
-			.sortable-label {
-				@include flex;
-				@include align-items(center);
-				cursor: pointer;
-				> span {
-					padding-right: 4px;
-				}
-				svg {
-					width: 10px;
-					height: 10px;
-					margin-top: 0px;
-					@include transition-rotate;
-				}
-			}
-			&.asc {
-				.sortable-label {
-					svg {
-						-webkit-transform: rotate(-180deg);
-						-moz-transform: rotate(-180deg);
-						-o-transform: rotate(-180deg);
-						-ms-transform: rotate(-180deg);
-						transform: rotate(-180deg);
-					}
-				}
-			}
-			&.desc {
-				.sortable-label {
-					svg {
-						-webkit-transform: rotate(0deg);
-						-moz-transform: rotate(0deg);
-						-o-transform: rotate(0deg);
-						-ms-transform: rotate(0deg);
-						transform: rotate(0deg);
-					}
-				}
-			}
-		}
-		.txt-wrap {
-			font-weight: $fontBold;
-			color: $secondaryColor1;
 		}
 	}
+
 	.user-listing-content {
 		position: relative;
 		padding: 1em 0;
@@ -98,8 +25,8 @@
 		transition: transform 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
 		transition: transform 0.2s, filter 0.2s, box-shadow 0.4s;
 		transition: transform 0.2s, filter 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
-		background-color: $whiteColor;
-		border: 1.4px solid $otherColor7;
+		background-color: $color-white;
+		border: 1.4px solid $color-border-tile;
 		@include border-radius(6px);
 		.user-details {
 			@include flex;
@@ -113,7 +40,7 @@
 			}
 			span {
 				font-size: 0.75em;
-				font-weight: 300;
+				font-family: $font-family-lato-thin;
 			}
 		}
 		ul {
@@ -129,13 +56,14 @@
 					margin-right: 0.5em;
 					width: 2.14em;
 					height: 2.14em;
+					margin-top: 0.3em;
 				}
 				&.user-col1 {
 					@include flex;
-					justify-content: space-between;
+					@include justify-content(space-between);
 					.MuiAvatar-root {
-						font-size: $fontSize4;
-						font-weight: $fontBold;
+						font-size: $font-size-h5;
+						font-family: $font-family-lato-bold;
 					}
 					button {
 						padding: 0;
@@ -152,7 +80,7 @@
 						&.unlock-purple-btn {
 							svg {
 								path {
-									fill: $otherColor8;
+									fill: $color-keyword-highlighter;
 								}
 							}
 						}
@@ -160,7 +88,7 @@
 							opacity: 0;
 							svg {
 								path {
-									fill: $primaryColor1;
+									fill: $color-primary1;
 								}
 							}
 						}
@@ -169,7 +97,7 @@
 							margin-left: 0;
 							svg {
 								path {
-									fill: $primaryColor1;
+									fill: $color-primary1;
 								}
 							}
 						}
@@ -180,14 +108,15 @@
 						max-width: 12em;
 						padding: 0 10px 0 0;
 						@include border-radius(12px);
-						font-size: $fontSize5;
+						font-size: $font-size-h6;
 						.MuiAvatar-root {
+							margin-top: 0;
 							width: 34px;
 							height: 24px;
 							margin-left: 0;
 							@include border-radius(12px);
 							position: relative;
-							border: 1.4px solid $whiteColor;
+							border: 1.4px solid $color-white;
 						}
 					}
 				}
@@ -206,11 +135,11 @@
 			}
 		}
 		&:hover {
-			box-shadow: 2px 2px 10px $primaryColor2Light1;
+			box-shadow: 2px 2px 10px $color-primary2-light1;
 			z-index: 1;
 		}
 		&.virtualAlignmentList {
-			border-bottom: 1px solid $otherColor17Light1;
+			border-bottom: 1px solid $color-input-fieldLight1;
 			&:hover {
 				@include box-shadow(none);
 				transform: none;
@@ -220,12 +149,10 @@
 			}
 		}
 	}
-	.user-listing-head,
+	.okr-list-panel-head,
 	.user-listing-content {
 		ul {
 			li {
-				padding-left: 1.25em;
-				padding-right: 0.75em;
 				&.user-col1 {
 					@include flex;
 					width: 28%;
@@ -260,7 +187,7 @@
 	.user-list-pagination {
 		overflow: inherit !important;
 		@include flex;
-		align-items: center;
+		@include align-items(center);
 		margin-right: 20px;
 		.MuiInputBase-root {
 			border-bottom: 0px;
@@ -273,24 +200,24 @@
 			}
 		}
 		.MuiTypography-body2 {
-			color: $secondaryColor1 !important;
-			font-size: $fontSize5;
-			line-height: $lineHeight2;
-			font-weight: $fontBold;
+			color: $color-secondary1 !important;
+			font-size: $font-size-h6;
+			line-height: $line-height2;
+			font-family: $font-family-lato-bold;
 		}
 		.MuiSelect-select {
 			min-height: 20px;
 			padding: 0 23px 0 0px;
-			color: $secondaryColor1;
-			font-size: $fontSize5;
-			line-height: $lineHeight2;
-			font-weight: $fontBold;
+			color: $color-secondary1;
+			font-size: $font-size-h6;
+			line-height: $line-height2;
+			font-family: $font-family-lato-bold;
 			&:focus {
 				background-color: transparent;
 			}
 		}
 		.MuiSelect-icon {
-			color: $primaryColor2;
+			color: $color-primary2;
 			&.MuiTablePagination-selectIcon {
 				background: url(../images/down-arrow.svg) no-repeat center center;
 				path {
@@ -318,21 +245,21 @@
 					display: none;
 				}
 				&:hover {
-					background: $whiteColor;
-					@include box-shadow(2px 4px 7px $primaryColor2Light2);
+					background: $color-white;
+					@include box-shadow(2px 4px 7px $color-primary2-light2);
 				}
 			}
 		}
 		button[aria-label='Previous page'] {
 			margin-right: 2px;
-			color: $primaryColor1;
+			color: $color-primary1;
 			.MuiIconButton-label {
 				background: url(../images/down-arrow-blue.svg) no-repeat 6px center;
 				@include transform(rotate(180deg));
 			}
 		}
 		button[aria-label='Next page'] {
-			color: $primaryColor1;
+			color: $color-primary1;
 			.MuiIconButton-label {
 				background: url(../images/down-arrow-blue.svg) no-repeat 6px center;
 			}
@@ -349,29 +276,23 @@
 	/* User listing license details CSS*/
 	.user-list-details {
 		@include flex;
-		justify-content: space-between;
-		align-items: center;
+		@include justify-content(space-between);
+		@include align-items(center);
 		.licenses-details {
 			@include flex;
 			padding-top: 16px;
 			.MuiTypography-body1 {
 				padding-right: 1em;
 				margin-right: 1em;
-				border-right: 1px solid $primaryColor2;
+				border-right: 1px solid $color-primary2;
 				line-height: 1;
 				strong {
-					font-weight: 700;
+					font-family: $font-family-lato-bold;
 				}
 				&:last-child {
 					border-right: none;
 				}
 			}
-		}
-	}
-
-	.okr-form-action {
-		.btn5 {
-			margin-left: 1.5em;
 		}
 	}
 }
@@ -385,7 +306,7 @@
 	left: -3em;
 	top: 2em;
 	.MuiPaper-elevation1 {
-		@include box-shadow(2px 2px 10px $primaryColor2Light1);
+		@include box-shadow(2px 2px 10px $color-primary2-light1);
 		@include border-radius(6px);
 		&:before {
 			width: 0.75em;
@@ -394,20 +315,20 @@
 			position: absolute;
 			left: 6em;
 			top: -0.3em;
-			background: $whiteColor;
+			background: $color-white;
 			transform: rotate(45deg);
 		}
 		.team-search-bar {
 			padding: 0.875em 0;
 			position: relative;
-			border-bottom: 1.4px solid $primaryColor2Light1;
+			border-bottom: 1.4px solid $color-primary2-light1;
 			.MuiInputAdornment-root {
 				svg {
 					max-width: 14px;
 					max-height: 14px;
 					path {
-						fill: $primaryColor1;
-						stroke: $primaryColor1;
+						fill: $color-primary1;
+						stroke: $color-primary1;
 					}
 				}
 			}
@@ -421,12 +342,12 @@
 					}
 					.MuiInputBase-input {
 						padding: 0;
-						font-family: $adminFontFamily;
-						font-size: $fontSize4;
+						font-family: $font-family-lato-regular;
+						font-size: $font-size-h5;
 						line-height: 2;
 						border: none;
 						background-color: transparent;
-						color: $primaryColor2;
+						color: $color-primary2;
 					}
 				}
 			}
@@ -441,20 +362,20 @@
 			}
 			.search-btn-dummy {
 				padding: 0 0.75em;
-				font-size: $fontSize6;
-				line-height: $lineHeight3;
-				font-weight: $fontBold;
-				color: $whiteColor;
-				background-color: $primaryColor1;
+				font-size: $font-size-subtitle2;
+				line-height: $line-height3;
+				font-family: $font-family-lato-bold;
+				color: $color-white;
+				background-color: $color-primary1;
 				@include border-radius(6px);
 				text-transform: uppercase !important;
 			}
 			.cancle-btn {
 				padding: 0;
-				color: $secondaryColor1;
-				font-size: $fontSize6;
-				line-height: $lineHeight3;
-				font-weight: $fontBold;
+				color: $color-secondary1;
+				font-size: $font-size-subtitle2;
+				line-height: $line-height3;
+				font-family: $font-family-lato-bold;
 				text-transform: uppercase !important;
 				.MuiTouchRipple-root {
 					display: none;
@@ -483,7 +404,7 @@
 					@include flex;
 					padding: 0.25em 0 0.25em 0em;
 					.MuiListItemAvatar-root {
-						min-width: auto;
+						//min-width: auto;
 						margin-top: 5px;
 						.MuiAvatar-root {
 							width: 36px;
@@ -510,20 +431,21 @@
 								width: 3px;
 								height: 3px;
 								@include border-radius(3px);
-								background-color: $otherColor18Light1;
+								background-color: $color-bg-dot;
+								opacity: 0.5;
 							}
 						}
 						.MuiTypography-subtitle2 {
 							margin-right: 0.5em;
 							@include flex;
-							align-items: center;
+							@include align-items(center);
 						}
 						svg {
 							margin-right: 0.25em;
 							width: 16px;
 							height: 16px;
 							path {
-								fill: $secondaryColor1;
+								fill: $color-secondary1;
 							}
 						}
 					}
@@ -538,13 +460,13 @@
 	}
 	.sorting-options {
 		padding-top: 0.5em;
-		border-bottom: 1.4px solid $primaryColor2Light1;
+		border-bottom: 1.4px solid $color-primary2-light1;
 		.MuiListItem-root {
 			@include flex;
-			align-items: center;
+			@include align-items(center);
 			cursor: pointer;
 			.MuiTypography-body1 {
-				font-size: $fontSize4;
+				font-size: $font-size-h5;
 			}
 			.MuiListItemIcon-root {
 				svg {
@@ -565,18 +487,18 @@
 		@include flex;
 		@include justify-content(space-between);
 		padding: 2.5em 0 0;
-		border-top: 1.4px solid $primaryColor2Light7;
+		border-top: 1.4px solid $color-primary2-light2;
 		.MuiLink-root {
 			@include flex;
 			@include align-items(center);
-			font-size: $fontSize4;
-			color: $primaryColor1;
+			font-size: $font-size-h5;
+			color: $color-primary1;
 			svg {
 				margin-right: 0.25em;
 				width: 14px;
 				height: 14px;
 				path {
-					fill: $primaryColor1;
+					fill: $color-primary1;
 				}
 			}
 		}
@@ -587,13 +509,13 @@
 			.MuiCheckbox-root {
 				svg {
 					path {
-						fill: $whiteColor;
+						fill: $color-white;
 					}
 				}
 				&.Mui-checked {
 					svg {
 						path {
-							fill: $primaryColor1;
+							fill: $color-primary1;
 						}
 					}
 				}
@@ -611,7 +533,7 @@
 					height: 4.5em;
 					left: 0;
 					top: 0;
-					background: $otherColor15;
+					background: $color-bg-teamstag;
 					opacity: 0;
 					@include flex;
 					@include align-items(center);
@@ -627,12 +549,12 @@
 						width: 14px;
 						height: 14px;
 						path {
-							fill: $primaryColor1;
+							fill: $color-primary1;
 						}
 					}
 				}
 				&:hover {
-					background: $otherColor14;
+					background: $color-hover;
 					.rotating-arrow {
 						opacity: 1;
 					}
@@ -659,7 +581,7 @@
 					display: grid;
 					.MuiListItem-root {
 						padding: 0.75em 0.625em;
-						background: $otherColor5;
+						background: $color-bg-form;
 						@include border-radius(6px);
 						margin-bottom: 0.625em;
 						.MuiIconButton-root {
@@ -674,7 +596,7 @@
 			}
 			&.expand-row {
 				.permission-collapsible-head {
-					background: $otherColor14;
+					background: $color-hover;
 				}
 				.rotating-arrow {
 					opacity: 1;

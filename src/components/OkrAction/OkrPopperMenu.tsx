@@ -32,7 +32,7 @@ import {
 import { getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 import { ALIGNMENTMAPS, PEOPLEMAPS, USER_VIEW } from '../../config/app-url';
 import { DollarIcon, EuroIcon, PoundIcon, RupeeIcon, SettingsIcon, YenIcon } from '../../config/svg/MyGoalSvg';
-import { KeyResultAttributes } from '../V2/Goals/KeyResult/KeyResultAttributes';
+import { KeyResultAttributes } from '../Goals/KeyResult/KeyResultAttributes';
 import AlertDialog from '../Common/Dialog';
 import { useSnackbar } from 'notistack';
 import PersonalFeedbackDrawer from '../PersonalFeedback/PersonalFeedbackDrawer';

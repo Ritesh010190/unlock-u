@@ -1,7 +1,7 @@
 import React, { Fragment, useCallback, useEffect, useState } from 'react';
 import { debounce } from 'lodash';
-import { DurationCycleDetailProps } from '../../V2/Goals/dataTypes';
-import { GoalAttributes } from '../../V2/Goals/GoalAttributes';
+import { DurationCycleDetailProps } from '../../Goals/dataTypes';
+import { GoalAttributes } from '../../Goals/CreateObjective/GoalAttributes';
 import { Enums } from '../../../config/enums';
 import {
 	getCurrentQuarterAndYear,
@@ -13,9 +13,10 @@ import {
 import AlertDialog from '../../Common/Dialog';
 import { CreateObjectiveDetail } from './CreateObjectiveDetail';
 import moment from 'moment';
-import { CreateKeyResult } from '../../V2/Goals/KeyResult/CreateKeyResult';
-import { CommonMessages } from '../../V2/Goals/CommonMessages';
+import { CreateKeyResult } from '../../Goals/KeyResult/CreateKeyResult';
+import { CommonMessages } from '../../Common/CommonMessages';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
+import { goalDetailObject, keyDetailObject } from '../../Common/OkrUtil';
 
 interface CurrentQuarterAndYearProps {
 	year?: String | Number | null;
@@ -34,8 +35,6 @@ export const CreateObjective: React.FC<any> = (props) => {
 		saveAndEditObjectiveAndKr,
 		formSubmit,
 		isGoalCreated,
-		keyDetailObject,
-		goalDetailObject,
 		showApiMsgs,
 		setIsTabChanged,
 		addObjectiveCallback,

@@ -22,7 +22,7 @@ import { formatDate, getUserDetails, getUserName } from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { OKRCKEditor } from '../../Common/OKRCKEditor';
-import { TeamsOkr } from '../../V2/Goals/TeamsOkr';
+import { TeamsOkr } from '../../Goals/TeamsOkr/TeamsOkr';
 
 export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const {
@@ -190,7 +190,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 						/>
 					</Box>
 					<Box className='desc-action'>
-						<Button className={`button-blue-text ${objDesc ? 'active' : ''}`} onClick={handleDescChange}>
+						<Button className={`btn-link ${objDesc ? 'active' : ''}`} onClick={handleDescChange}>
 							{objDesc ? <DashIcon /> : <AddIconSvg />}
 							{t('objectiveDescLabel')}
 						</Button>
@@ -245,8 +245,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					</Collapse>
 					<Box className='assignment-type-div'>
 						{!objectiveDetail.isPrivate && (
-							<Box className='okr-assign-btn-grp kr-assign-contributor-attr'>
-								<Box className='kr-field-row assigned-btn'>
+							<Box className='okr-assign-btn-grp'>
+								<Box className='assigned-btn'>
 									<FormLabel component='legend'>{t('ObjectiveFor')}</FormLabel>
 									{goalTypes && goalTypes.length ? (
 										<ButtonGroup className='kr-btn-group' disableElevation variant='contained' color='primary'>
@@ -295,34 +295,36 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					</Box>
 
 					<Box>
-						<Box className='okr-assign-btn-grp kr-assign-contributor-attr owner-detail'>
-							<Box className='kr-field-row assigned-btn'>
+						<Box className='okr-assign-btn-grp '>
+							<Box className='assigned-btn'>
 								<FormLabel component='legend'>{t('OKROwnerDetails')}</FormLabel>
-								<Box className=' teams-listing'>
-									<ListItemAvatar>
-										{loggedInUserDetail && loggedInUserDetail.imagePath ? (
-											<Avatar
-												className='avatar-default'
-												alt={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
-												src={loggedInUserDetail.imagePath}
+								<Box className='teams-listing'>
+									<Box className='user-info'>
+										<Box className='user-img'>
+											{loggedInUserDetail && loggedInUserDetail.imagePath ? (
+												<Avatar
+													className='avatar-default'
+													alt={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
+													src={loggedInUserDetail.imagePath}
+												/>
+											) : (
+												<Avatar className='avatar-default'>
+													{getUserName({
+														firstName: loggedInUserDetail.firstName,
+														lastName: loggedInUserDetail.lastName,
+														fullName: loggedInUserDetail.fullname,
+													})}
+												</Avatar>
+											)}
+										</Box>
+										<Box className='user-info-details'>
+											<ListItemText
+												className='contributor-name'
+												primary={`<Typography variant='h4'>${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}</Typography>`}
+												secondary={<Typography variant='body2'>{t('mySelfLabel')}</Typography>}
 											/>
-										) : (
-											<Avatar className='avatar-default'>
-												{getUserName({
-													firstName: loggedInUserDetail.firstName,
-													lastName: loggedInUserDetail.lastName,
-													fullName: loggedInUserDetail.fullname,
-												})}
-											</Avatar>
-										)}
-									</ListItemAvatar>
-									<Box className='contributor-info'>
-										<ListItemText
-											className='contributor-name'
-											primary={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
-											secondary={<Typography variant='body2'>{t('mySelfLabel')}</Typography>}
-										/>
-										<Typography variant='body2'>{loggedInUserDetail.designation}</Typography>
+											<Typography variant='subtitle2'>{loggedInUserDetail.designation}</Typography>
+										</Box>
 									</Box>
 								</Box>
 							</Box>
@@ -388,7 +390,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					</Box>
 
 					<Box hidden>
-						<Box className='okr-assign-btn-grp kr-assign-contributor-attr linking-objective'>
+						<Box className='okr-assign-btn-grp  linking-objective'>
 							<Box className='kr-field-row assigned-btn'>
 								<Box className='link-objective-label'>{t('linkObjeativeTitle')}</Box>
 								<FormLabel component='legend'>{t('linkObjeativeDescription')}</FormLabel>

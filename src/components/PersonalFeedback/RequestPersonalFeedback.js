@@ -359,9 +359,9 @@ const RequestPersonalFeedback = (props) => {
 	return (
 		<Fragment>
 			{tabValue === 0 ? (
-				<form className='okr-form-fields' noValidate autoComplete='off'>
+				<form className='drawer-form-fields feedback-drawer' noValidate autoComplete='off'>
 					{loggedInUser && (
-						<FormControl className='assign-contributor' variant='outlined' style={{ width: '100%' }}>
+						<FormControl className='drawer-field-bottom' variant='outlined' style={{ width: '100%' }}>
 							<AssignContributor
 								{...props}
 								goal={formData}
@@ -377,9 +377,10 @@ const RequestPersonalFeedback = (props) => {
 							)}
 						</FormControl>
 					)}
+
 					<TextField
 						style={{ width: '100%' }}
-						className='feedback-message'
+						className='feedback-message helperText-bottom'
 						label={t('askingForMsgLabelPF')}
 						multiline
 						rows={4}
@@ -390,19 +391,20 @@ const RequestPersonalFeedback = (props) => {
 						error={formData.requestRemark.trim() === ''}
 						helperText={formData.requestRemark.trim() === '' ? t('enterValidMessage') : ''}
 					/>
-					<div className='okr-form-action feedback-action'>
-						<Button className='cancel-btn btn2' onClick={(event) => submitRequest(event, 2)} color='primary'>
+
+					<Box className='okr-form-action feedback-action'>
+						<Button className='cancel-btn btn-link' onClick={(event) => submitRequest(event, 2)} color='primary'>
 							{t('cancel')}
 						</Button>
 						<Button
-							className='submitBtn btn1'
+							className='submitBtn btn-primary'
 							disabled={formData.requestRemark.trim() === '' || formData.raisedForId.length === 0 || loader}
 							onClick={(event) => submitRequest(event, 1)}
 							color='primary'
 						>
 							{t('send')}
 						</Button>
-					</div>
+					</Box>
 				</form>
 			) : (
 				<Fragment>
@@ -479,10 +481,10 @@ const RequestPersonalFeedback = (props) => {
 														<Avatar>{getUserName(data)}</Avatar>
 													)}
 													<Box>
-														<Typography>
+														<Typography variant='h4'>
 															{data.firstName} {data.lastName}
 														</Typography>
-														<Typography variant='body2'>{data.designation}</Typography>
+														<Typography variant='subtitle2'>{data.designation}</Typography>
 													</Box>
 												</Box>
 												<Box className='personal-feed-col2'>
@@ -560,10 +562,10 @@ const RequestPersonalFeedback = (props) => {
 														<Avatar>{getUserName(data)}</Avatar>
 													)}
 													<Box>
-														<Typography>
+														<Typography variant='h4'>
 															{data.firstName} {data.lastName}
 														</Typography>
-														<Typography variant='body2'>{data.designation}</Typography>
+														<Typography variant='subtitle2'>{data.designation}</Typography>
 													</Box>
 												</Box>
 												<Box className='personal-feed-col2'>
@@ -628,14 +630,16 @@ const RequestPersonalFeedback = (props) => {
 					) : loader ? (
 						<Typography></Typography>
 					) : (
-						<Box className='search-no-record' display='flex' justifyContent='center'>
+						<Box className='search-no-record-global' display='flex' justifyContent='center'>
 							<Box className='no-record-message'>
 								{(Boolean(askPFList) && askPFList.length > 0) || (Boolean(searchFeedback) && searchFeedback.trim()) ? (
 									<Fragment>
 										<Typography variant='h2' component='h2'>
 											{t('CommonOOPS')}
 										</Typography>
-										<Typography variant='h3'>{t('globalSearchNoRecord')}</Typography>
+										<Typography variant='h6' className='no-sentence-case'>
+											{t('globalSearchNoRecord')}
+										</Typography>
 									</Fragment>
 								) : (
 									<Typography variant='h2' component='h2'>

@@ -1,12 +1,12 @@
-@import '../styles/globalVariable.scss';
+@import '../../../styles/sass-utils/variables';
 .drawer-upload-image-panel {
 	.image-edit-area {
 		height: 480px;
-		background: $primaryColor2;
+		background: $color-primary2;
 		.upload-action {
 			@include flex;
-			justify-content: space-between;
-			align-items: center;
+			@include justify-content(space-between);
+			@include align-items(center);
 			padding: 1.5em 1.5em 1em;
 			.upload-button {
 				label {
@@ -15,8 +15,8 @@
 					line-height: 2.75em;
 					text-align: center;
 					@include border-radius(3em);
-					border: 1px solid $whiteColor;
-					color: $whiteColor;
+					border: 1px solid $color-white;
+					color: $color-white;
 					display: block;
 					cursor: pointer;
 				}
@@ -26,19 +26,19 @@
 			}
 		}
 		.MuiTypography-body1 {
-			color: $whiteColor;
+			color: $color-white;
 		}
 		.reset-btn {
 			svg {
 				path {
-					fill: $whiteColor;
+					fill: $color-white;
 				}
 			}
 		}
 		.MuiSlider-root {
-			color: $primaryColor1;
+			color: $color-primary1;
 			.MuiSlider-rail {
-				background-color: #c4c4c4;
+				background-color: $color-not-started;
 			}
 		}
 		.profile-avatar {
@@ -50,7 +50,7 @@
 				&.image-section {
 					width: 320px !important;
 					height: 320px !important;
-					background: $whiteColor url(../../../images/default-profile-avatar.svg) center center no-repeat;
+					background: $color-white url(../../../images/default-profile-avatar.svg) center center no-repeat;
 				}
 			}
 		}
@@ -66,13 +66,13 @@
 	}
 	.profile-avatar-wrap {
 		@include flex;
-		align-items: center;
-		justify-content: center;
+		@include align-items(center);
+		@include justify-content(center);
 	}
 	.image-setting {
 		@include flex;
-		align-items: center;
-		justify-content: space-between;
+		@include align-items(center);
+		@include justify-content(space-between);
 		.zoom-box,
 		.straighten-box {
 			width: 100%;
