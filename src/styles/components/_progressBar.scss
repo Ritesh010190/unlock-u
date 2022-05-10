@@ -171,6 +171,9 @@
 			svg {
 				width: 10px;
 				height: 10px;
+				path{
+					fill: $color-secondary1;
+				}
 			}
 		}
 		.kr-progress-action {

@@ -61,7 +61,7 @@ export const TeamsDashboard: React.FC<any> = (props) => {
 				<Box className='progress-card-top'>
 					{cardData && cardData[0] && cardData[0].score ? (
 						<Box className='user-progress-text'>
-							<Typography variant='h3'>{`${cardData[0].score}%`}</Typography>
+							<Typography variant='h2'>{`${cardData[0].score}%`}</Typography>
 							{cardData[0]?.isDeltaVisible &&
 								(cardData[0].lastSevenDaysProgress && cardData[0].lastSevenDaysProgress > 0 ? (
 									<Typography variant='body2' className='progress-started'>
@@ -75,9 +75,9 @@ export const TeamsDashboard: React.FC<any> = (props) => {
 					) : (
 						<></>
 					)}
-					<Typography variant='h3'>{cardName}</Typography>
+					<Typography variant='h2'>{cardName}</Typography>
 					{cardData && cardData[0] && cardData[0].score === 0 && (
-						<Typography variant='h5'>{cardData[0].description}</Typography>
+						<Typography variant='h6'>{cardData[0].description}</Typography>
 					)}
 				</Box>
 				<Box className='progress-card-bottom'>
@@ -145,7 +145,7 @@ export const TeamsDashboard: React.FC<any> = (props) => {
 							)}
 						</Box>
 						<Box className='user-info-details'>
-							<Typography variant='h4'>{teamsOKRDetails.teamName}</Typography>
+							<Typography variant='h2'>{teamsOKRDetails.teamName}</Typography>
 							<Typography variant='subtitle2'>
 								{`Leader - `}
 								<Link

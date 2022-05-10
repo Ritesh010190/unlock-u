@@ -386,7 +386,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 									)}
 									{props.showTarget && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
 										<Box className='contributordetails-right'>
-											<Typography variant='body2'>{t('notSubmitted')}</Typography>
+											<Typography variant='h6'>{t('notSubmitted')}</Typography>
 										</Box>
 									) : (
 										getScoreDetails(loginUserAvatar)
@@ -486,7 +486,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 												)}
 												{props.showTarget && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
 													<Box className='contributordetails-right'>
-														<Typography variant='body2'>{t('notSubmitted')}</Typography>
+														<Typography variant='h6'>{t('notSubmitted')}</Typography>
 													</Box>
 												) : (
 													props.viewType !== 'okrList' && hideScore !== true && getScoreDetails(item)

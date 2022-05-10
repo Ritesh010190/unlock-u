@@ -230,13 +230,24 @@ body {
 			}
 		}
 	}
-}
-.MuiCheckbox-root {
-	svg {
-		width: 18px;
-		height: 18px;
+	.MuiCheckbox-root {
+		svg {
+			width: 18px;
+			height: 18px;
+			path {
+				fill: $color-primary2-light5;
+			}
+		}
+		&.Mui-checked {
+			svg {
+				path {
+					fill: $color-primary1;
+				}
+			}
+		}
 	}
 }
+
 .roles-listing {
 	.MuiCheckbox-root {
 		svg {
@@ -349,6 +360,7 @@ body {
 		}
 		.Mui-disabled {
 			opacity: 0.5 !important;
+			color: $color-primary2-light5;
 		}
 		.disableStatus {
 			.Mui-disabled {

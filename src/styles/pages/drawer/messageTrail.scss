@@ -1,7 +1,14 @@
 @import '../../sass-utils/variables';
+.contributor-expand-collapse-view {
+	.message-trail {
+		padding: 1.25em !important;
+		margin: 0;
+	}
+}
 .message-trail {
-	padding: 1.25em;
+	padding: 1.25em 3.75em !important;
 	background: $color-bg-form;
+	margin-bottom: 2.5em;
 	.message-trail-label {
 		margin-bottom: 0.5em;
 	}

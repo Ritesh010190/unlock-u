@@ -87,8 +87,15 @@
 		}
 		.add-objective {
 			width: 85%;
-			textarea {
-				font-family: $font-family-lato-medium;
+			.MuiInputBase-root{
+				textarea {
+					padding: 0;
+					font-family: $font-family-lato-medium !important;
+				}
+				&.Mui-focused{
+					border: none;
+					box-shadow: none;
+				}
 			}
 		}
 	}
@@ -123,12 +130,22 @@
 					padding-top: 2em;
 				}
 			}
+			.add-kr {
+				width: 84%;
+				.MuiInputBase-root {
+					textarea {
+						padding: 0;
+						font-family: $font-family-lato-medium !important;
+					}
+					&.Mui-focused {
+						border: none;
+						box-shadow: none;
+					}
+				}
+			}
 		}
 		.okr-field-actions {
 			padding-left: 1.5em;
-		}
-		.add-kr {
-			width: 84%;
 		}
 	}
 	.okr-field-actions {

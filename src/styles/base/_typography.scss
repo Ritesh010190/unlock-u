@@ -93,6 +93,7 @@ body {
 	.MuiTypography-root {
 		&.subtitle3 {
 			@extend .MuiTypography-subtitle2;
+			line-height: 1.5;
 			text-transform: none;
 		}
 		&.short-des-text {

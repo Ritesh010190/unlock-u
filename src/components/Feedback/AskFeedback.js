@@ -534,7 +534,7 @@ export default function AskFeedback(props) {
 									<form className='okr-form-fields' noValidate autoComplete='off'>
 										{isAskFeedback || requestOneOnOne ? (
 											<Fragment>
-												<FormControl className='drawer-field-bottom' variant='outlined'>
+												<FormControl className='drawer-field-bottom feedback-drawer' variant='outlined'>
 													<InputLabel htmlFor='ask-feedback-from'>
 														{isAskFeedback ? t('askFeedbackFromWho') : t('withWhomOnetoOne')}
 													</InputLabel>
