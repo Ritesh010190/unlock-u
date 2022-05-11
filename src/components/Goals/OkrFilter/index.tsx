@@ -16,6 +16,7 @@ import {
 } from '@material-ui/core';
 import { CancelIcon } from '../../../config/svg/Action';
 import { FilterIcon } from '../../../config/svg/CommonSvg';
+import { BorderCheckboxIcon, CheckedIcon } from '../../Admin/svg/formElementIcons';
 
 export const GoalOkrFilter: React.FC<any> = (props) => {
 	const { t } = props;
@@ -99,6 +100,8 @@ export const GoalOkrFilter: React.FC<any> = (props) => {
 														<FormControlLabel
 															control={
 																<Checkbox
+																	icon={<BorderCheckboxIcon />}
+																	checkedIcon={<CheckedIcon />}
 																	id={`type${item.id}`}
 																	checked={item.checked ? true : false}
 																	color='primary'
@@ -120,6 +123,8 @@ export const GoalOkrFilter: React.FC<any> = (props) => {
 													<FormControlLabel
 														control={
 															<Checkbox
+																icon={<BorderCheckboxIcon />}
+																checkedIcon={<CheckedIcon />}
 																id={`score${item.id}`}
 																checked={item.checked}
 																color='primary'

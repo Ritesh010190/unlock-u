@@ -10,6 +10,7 @@ import noColleaguesImg from '../../../images/search-no-colleagues.svg';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import AlertDialog from '../../Common/Dialog';
 import '../../../styles/pages/drawer/assignContributorPanel.scss';
+import { BorderCheckboxIcon, CheckedIcon } from '../../Admin/svg/formElementIcons';
 
 export const IndividualKrMembersList: React.FC<any> = (props) => {
 	const {
@@ -210,6 +211,8 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 														>
 															<ListItemIcon>
 																<Checkbox
+																	icon={<BorderCheckboxIcon />}
+																	checkedIcon={<CheckedIcon />}
 																	inputProps={{ 'aria-label': 'uncontrolled-checkbox' }}
 																	checked={selectedTeamIds.indexOf(child.id) !== -1}
 																	onChange={(e) => {

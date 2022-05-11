@@ -456,34 +456,32 @@ export default function AskFeedback(props) {
 
 										{/* This is for Teams */}
 										{isTeamsFeedback && objective && objective.teamName && (
-											<Box className='okr-tabpanel-card feedbackDrawer'>
-												<Box className='okr-tabpanel-card-top'>
-													<Box className='user-info user-team-info'>
-														<Box className='user-img'>
-															{objective?.teamLogo ? (
-																<Avatar
-																	alt={`${objective?.firstName} ${objective?.lastName}`}
-																	src={objective?.teamLogo}
-																/>
-															) : (
-																<Avatar
-																	style={{
-																		backgroundColor: getRandomBackgroundColor(objective?.backGroundColorCode),
-																		color: getRandomColor(objective?.colorCode),
-																	}}
-																>
-																	{getUserName({ firstName: '', lastName: '', fullName: objective?.teamName })}
-																</Avatar>
-															)}
-														</Box>
-														<Box className='user-info-detail'>
-															<Typography variant='h4'>{objective?.teamName}</Typography>
-															{objective?.teamEmployeeCount !== undefined && objective?.teamEmployeeCount !== 0 ? (
-																<Typography variant='subtitle2'>{objective.teamEmployeeCount} Members</Typography>
-															) : (
-																<Typography variant='subtitle2'>{t('noMemberLabel')}</Typography>
-															)}
-														</Box>
+											<Box className='feedbackDrawer'>
+												<Box className='user-info user-team-info'>
+													<Box className='user-img'>
+														{objective?.teamLogo ? (
+															<Avatar
+																alt={`${objective?.firstName} ${objective?.lastName}`}
+																src={objective?.teamLogo}
+															/>
+														) : (
+															<Avatar
+																style={{
+																	backgroundColor: getRandomBackgroundColor(objective?.backGroundColorCode),
+																	color: getRandomColor(objective?.colorCode),
+																}}
+															>
+																{getUserName({ firstName: '', lastName: '', fullName: objective?.teamName })}
+															</Avatar>
+														)}
+													</Box>
+													<Box className='user-info-detail'>
+														<Typography variant='h4'>{objective?.teamName}</Typography>
+														{objective?.teamEmployeeCount !== undefined && objective?.teamEmployeeCount !== 0 ? (
+															<Typography variant='subtitle2'>{objective.teamEmployeeCount} Members</Typography>
+														) : (
+															<Typography variant='subtitle2'>{t('noMemberLabel')}</Typography>
+														)}
 													</Box>
 												</Box>
 											</Box>

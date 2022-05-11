@@ -245,6 +245,9 @@ body {
 				}
 			}
 		}
+		&:hover {
+			background-color: $color-secondary2 !important;
+		}
 	}
 }
 
