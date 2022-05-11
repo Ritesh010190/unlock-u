@@ -3,7 +3,7 @@ import { Avatar, Box, Typography } from '@material-ui/core';
 import { AvatarGroup } from '@material-ui/lab';
 import { AddIconSvg } from '../../../config/svg/CommonSvg';
 import { OKRButton } from '../../Common/OKRButton';
-import '../styles/assignUser.scss';
+import '../../../styles/pages/admin/assignUser.scss';
 import { AvtarPlaceholderIcon, TeamUserIcon } from '../svg/CommonSvgIcon';
 import { getUserName } from '../../../config/utils';
 import { AssignedUserListPopover } from './UserListPopover';

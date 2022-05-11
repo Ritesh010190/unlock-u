@@ -5,7 +5,7 @@ import {
 	DiagramComponent,
 	Inject,
 	LineRouting,
-	PortVisibility,
+	// PortVisibility,
 	SnapConstraints,
 	DiagramConstraints,
 	DiagramTools,
@@ -15,7 +15,7 @@ import { SampleBase } from './sample-base';
 import { OKRTabPanelCard } from '../../Common/OKRTabPanelCard';
 import PeopleRootNode from '../AlignmentListing/PeopleRootNode';
 import { ALIGNMENTMAPS } from '../../../config/app-url';
-import { Box, Typography } from '@material-ui/core';
+import { Box } from '@material-ui/core';
 
 let connectors2 = [];
 let diagramInstance;
@@ -45,7 +45,7 @@ export default class DirectReportsMapCompact extends SampleBase {
 		const parentNode = dynamicNodes.splice(pIndex, 1);
 		this.alignNodes(dynamicNodes);
 		this.createConnections(dynamicNodes);
-		let rows = Math.ceil(dynamicNodes.length / 3);
+		// let rows = Math.ceil(dynamicNodes.length / 3);
 		dynamicNodes.unshift({
 			...parentNode[0],
 			id: 'parent',
@@ -221,11 +221,11 @@ export default class DirectReportsMapCompact extends SampleBase {
 									connectors={connectors2}
 									getConnectorDefaults={getConnectorDefaults}
 									getNodeDefaults={(node) => getNodeDefaults(node, this.props.organisationFilterData, filteredData)}
-									// scrollSettings={{
-									// 	// canAutoScroll: true,
-									// 	scrollLimit: 'Infinity',
-									// 	// horizontalOffset: 0,
-									// }}
+								// scrollSettings={{
+								// 	// canAutoScroll: true,
+								// 	scrollLimit: 'Infinity',
+								// 	// horizontalOffset: 0,
+								// }}
 								>
 									<Inject services={[LineRouting]} />
 								</DiagramComponent>

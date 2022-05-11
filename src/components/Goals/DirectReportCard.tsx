@@ -5,8 +5,8 @@ import { OKRButton } from '../Common/OKRButton';
 import TabsFilter from '../Common/TabFilters';
 import { CancelIcon } from '../../config/svg/Action';
 import { getUserDetails } from '../../config/utils';
-import { HOME, USER_VIEW } from '../../config/app-url';
-import { removeLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
+import { HOME } from '../../config/app-url';
+import { removeLocalStorageItem } from '../../services/StorageService';
 import noRecordFound from '../../images/search-placeholder.svg';
 
 export const DirectReportCard: React.FC<any> = (props) => {
@@ -26,8 +26,8 @@ export const DirectReportCard: React.FC<any> = (props) => {
 	const [allSelected, setAllSelected] = useState<boolean>(true);
 	const [showDrawer, setShowDrawer] = useState<boolean>(false);
 	const [copyOriginalData, setCopyOriginalData] = useState<any>([]);
-	const [feedbackData, setFeedbackData] = useState([]);
-	const [currentUser, setCurrentUser] = useState<any>(getUserDetails());
+	// const [feedbackData, setFeedbackData] = useState([]);
+	// const [currentUser, setCurrentUser] = useState<any>(getUserDetails());
 	const [attentionCount, setAttentionCount] = useState<Number>(0);
 	const [isFilterApplied, setIsFilterApplied] = useState<boolean>(false);
 	const [currentFilter, setCurrentFilter] = useState<any>({});
@@ -200,7 +200,7 @@ export const DirectReportCard: React.FC<any> = (props) => {
 		<Fragment>
 			{/* Filters */}
 			<Box className='okr-tabpanel-actions'>
-				{filters && filters.length > 0 && (
+				{directReportResultStatus === 'success' && filters && filters.length > 0 && (
 					<>
 						<Box className='teams-filter'>
 							<TabsFilter showAll={allSelected} filters={filters} handleFilterClick={handleFilterClick} />

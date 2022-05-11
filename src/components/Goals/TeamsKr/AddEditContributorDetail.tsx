@@ -6,7 +6,6 @@ import { OKRDrawer } from '../../Common/OKRDrawer';
 import { AddContributorDetail } from '../KeyResult/AddContributorDetail';
 import moment from 'moment';
 import { Enums } from '../../../config/enums';
-import _ from 'lodash';
 import AlertDialog from '../../Common/Dialog';
 
 export const AddEditContributorDetail: React.FC<any> = (props) => {
@@ -16,20 +15,13 @@ export const AddEditContributorDetail: React.FC<any> = (props) => {
 		onSaveContributorDetailClick,
 		selectedContributorDetails,
 		getCurrencyIcon,
-		okrMasterData,
 		keyAttribute,
-		objectiveDetail,
 		t,
-		type,
 		handleBack,
 		handleCancel,
-		modalProps,
-		handleCloseModal,
-		onHandleSaveClick,
 		durationCycleDetail,
 		objectiveStartDate,
 		objectiveEndDate,
-		isIndividual,
 		hideBackButton,
 		goalTypeId,
 		setCallOut,
@@ -48,9 +40,9 @@ export const AddEditContributorDetail: React.FC<any> = (props) => {
 		setDefaultAssignData(krContributorDetailDashboard);
 	}, []);
 
-	const onHandleSaveClicked = (e: any) => {
-		onSaveContributorDetailClick(e, krContributorDetailDashboard);
-	};
+	// const onHandleSaveClicked = (e: any) => {
+	// 	onSaveContributorDetailClick(e, krContributorDetailDashboard);
+	// };
 
 	const validateAddContributorForm = (formData: any) => {
 		if (formData.assignmentTypeId === Enums.TWO) {

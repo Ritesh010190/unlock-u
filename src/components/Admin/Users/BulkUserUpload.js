@@ -6,7 +6,7 @@ import { useSnackbar } from 'notistack';
 import LinearLoader from '../../Common/Loader';
 import AlertDialog from '../../Common/Dialog';
 import { JsonToExcel } from 'react-json-excel';
-import '../../../Admin/styles/users.scss';
+import '../../../styles/pages/admin/users.scss';
 import { AddIconFilled } from '../../../config/svg/Action';
 import { useTranslation } from 'react-i18next';
 import { DeleteIcon } from '../../../config/svg/CommonSvg';

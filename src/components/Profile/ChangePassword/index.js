@@ -9,6 +9,7 @@ import {
 	Button,
 	FormHelperText,
 	Link,
+	Box,
 } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
 import AlertDialog from '../../Common/Dialog';
@@ -133,130 +134,149 @@ export default function ChangePassword(props) {
 
 	return (
 		<Fragment>
-			<div className='password-wrapper'>
-				<form className='reset-password-forminfo'>
-					<div className='title-wrapper'>
-						<Typography className='title' variant='h3'>
-							{t('resetPassword')}
-						</Typography>
-						{formData.disabled && <Typography variant='body2'>{t('ChangePasswordText')}</Typography>}
-					</div>
-					<div className='input-group-wrapper'>
-						<InputLabel htmlFor='profile-oldpassword' className='first-lbl'>
-							{t('oldPassword')}
-						</InputLabel>
-						<Input
-							fullWidth={true}
-							id='profile-oldpassword'
-							type={showOldPassword ? 'text' : 'password'}
-							value={formData.oldPassword}
-							onChange={(e) => handleChange(e, 'oldPassword')}
-							startAdornment={
-								<InputAdornment position='start'>
-									<LockIcon />
-								</InputAdornment>
-							}
-							endAdornment={
-								<InputAdornment position='end'>
-									<IconButton
-										aria-label={t('ResetPasswordInputAriaLabel')}
-										onClick={() => setShowOldPassword(!showOldPassword)}
-										disableRipple='true'
-									>
-										{showOldPassword ? <Link>{t('hideBtn')}</Link> : <Link>{t('showBtn')}</Link>}
-									</IconButton>
-								</InputAdornment>
-							}
-							disabled={formData.disabled}
-						/>
-
-						<InputLabel htmlFor='profile-newpassword'>{t('newPassword')}</InputLabel>
-						<Input
-							fullWidth={true}
-							id='profile-newpassword'
-							type={showNewPassword ? 'text' : 'password'}
-							value={formData.newPassword}
-							onChange={(e) => handleChange(e, 'newPassword')}
-							startAdornment={
-								<InputAdornment position='start'>
-									<LockIcon />
-								</InputAdornment>
-							}
-							endAdornment={
-								<InputAdornment position='end'>
-									<IconButton
-										aria-label={t('ResetPasswordInputAriaLabel')}
-										onClick={() => setShowNewPassword(!showNewPassword)}
-										disableRipple='true'
-									>
-										{showNewPassword ? <Link>{t('hideBtn')}</Link> : <Link>{t('showBtn')}</Link>}
-									</IconButton>
-								</InputAdornment>
-							}
-							disabled={formData.disabled}
-						/>
-						{isFormSubmit && !formData.isNewPasswordValid && <FormHelperText>{t('strongPassword')}</FormHelperText>}
-
-						<InputLabel htmlFor='profile-confirmpassword'>{t('confirmPassword')}</InputLabel>
-						<Input
-							className={
-								formData.newPassword === formData.confirmPassword && formData.newPassword && formData.confirmPassword
-									? 'valid'
-									: formData.newPassword &&
-									  formData.confirmPassword &&
-									  formData.newPassword !== formData.confirmPassword
-									? 'invalid'
-									: ''
-							}
-							fullWidth={true}
-							id='profile-confirmpassword'
-							type={showConfirmPassword ? 'text' : 'password'}
-							value={formData.confirmPassword}
-							onChange={(e) => handleChange(e, 'confirmPassword')}
-							startAdornment={
-								<InputAdornment position='start'>
-									<LockIcon />
-								</InputAdornment>
-							}
-							endAdornment={
-								<InputAdornment position='end'>
-									<IconButton
-										aria-label={t('ResetPasswordInputAriaLabel')}
-										onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-										disableRipple='true'
-									>
-										{showConfirmPassword ? <Link>{t('hideBtn')}</Link> : <Link>{t('showBtn')}</Link>}
-									</IconButton>
-								</InputAdornment>
-							}
-							disabled={formData.disabled}
-						/>
-						{isFormSubmit && !formData.isConfirmPasswordValid && (
-							<FormHelperText>{t('passwordNotMatch')}</FormHelperText>
-						)}
-						{/* </FormControl> */}
-
-						<div className='okr-form-action password-btn-action'>
-							<Button
-								className='cancel-btn btn-link'
-								color='primary'
-								onClick={handleDrawerConfirmation}
-								disabled={formData.disabled}
-							>
-								{t('cancelBtn')}
-							</Button>
-							<Button
-								className='submitBtn btn-primary save-btn'
-								color='primary'
-								onClick={() => setModalOpen(true)}
-								disabled={formData.disabled}
-							>
-								{t('saveChangesBtn')}
-							</Button>
-						</div>
-					</div>
-				</form>
-			</div>
+			<Box className='drawer-content'>
+				<Box className='drawer-inner-content'>
+					<Box className='drawer-title-panel'>
+						<Box className='password-wrapper'>
+							<form className='drawer-form-fields reset-password-forminfo'>
+								<Box className='drawer-field-row title-wrapper'>
+									<Typography className='title' variant='h3'>
+										{t('resetPassword')}
+									</Typography>
+									{formData.disabled && <Typography variant='body2'>{t('ChangePasswordText')}</Typography>}
+								</Box>
+								<Box className='input-group-wrapper'>
+									<Box className='drawer-input-field'>
+										<InputLabel htmlFor='profile-oldpassword' className='first-lbl'>
+											{t('oldPassword')}
+										</InputLabel>
+										<Input
+											fullWidth={true}
+											id='profile-oldpassword'
+											type={showOldPassword ? 'text' : 'password'}
+											value={formData.oldPassword}
+											onChange={(e) => handleChange(e, 'oldPassword')}
+											startAdornment={
+												<InputAdornment position='start'>
+													<LockIcon />
+												</InputAdornment>
+											}
+											endAdornment={
+												<InputAdornment position='end'>
+													<IconButton
+														aria-label={t('ResetPasswordInputAriaLabel')}
+														onClick={() => setShowOldPassword(!showOldPassword)}
+														disableRipple='true'
+													>
+														{showOldPassword ? <Link>{t('hideBtn')}</Link> : <Link>{t('showBtn')}</Link>}
+													</IconButton>
+												</InputAdornment>
+											}
+											disabled={formData.disabled}
+										/>
+									</Box>
+									<Box className='drawer-input-field'>
+										<InputLabel htmlFor='profile-newpassword'>{t('newPassword')}</InputLabel>
+										<Box className='helperText-bottom'>
+											<Input
+												fullWidth={true}
+												id='profile-newpassword'
+												type={showNewPassword ? 'text' : 'password'}
+												value={formData.newPassword}
+												onChange={(e) => handleChange(e, 'newPassword')}
+												startAdornment={
+													<InputAdornment position='start'>
+														<LockIcon />
+													</InputAdornment>
+												}
+												endAdornment={
+													<InputAdornment position='end'>
+														<IconButton
+															aria-label={t('ResetPasswordInputAriaLabel')}
+															onClick={() => setShowNewPassword(!showNewPassword)}
+															disableRipple='true'
+														>
+															{showNewPassword ? <Link>{t('hideBtn')}</Link> : <Link>{t('showBtn')}</Link>}
+														</IconButton>
+													</InputAdornment>
+												}
+												disabled={formData.disabled}
+												error={isFormSubmit && !formData.isNewPasswordValid}
+											/>
+											{isFormSubmit && !formData.isNewPasswordValid && (
+												<FormHelperText>{t('strongPassword')}</FormHelperText>
+											)}
+										</Box>
+									</Box>
+									<Box className='drawer-input-field '>
+										<InputLabel htmlFor='profile-confirmpassword'>{t('confirmPassword')}</InputLabel>
+										<Box className='helperText-bottom'>
+											<Input
+												className={
+													formData.newPassword === formData.confirmPassword &&
+													formData.newPassword &&
+													formData.confirmPassword
+														? 'valid'
+														: formData.newPassword &&
+														  formData.confirmPassword &&
+														  formData.newPassword !== formData.confirmPassword
+														? 'invalid'
+														: ''
+												}
+												fullWidth={true}
+												id='profile-confirmpassword'
+												type={showConfirmPassword ? 'text' : 'password'}
+												value={formData.confirmPassword}
+												onChange={(e) => handleChange(e, 'confirmPassword')}
+												startAdornment={
+													<InputAdornment position='start'>
+														<LockIcon />
+													</InputAdornment>
+												}
+												endAdornment={
+													<InputAdornment position='end'>
+														<IconButton
+															aria-label={t('ResetPasswordInputAriaLabel')}
+															onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+															disableRipple='true'
+														>
+															{showConfirmPassword ? <Link>{t('hideBtn')}</Link> : <Link>{t('showBtn')}</Link>}
+														</IconButton>
+													</InputAdornment>
+												}
+												disabled={formData.disabled}
+												error={isFormSubmit && !formData.isConfirmPasswordValid}
+											/>
+											{isFormSubmit && !formData.isConfirmPasswordValid && (
+												<FormHelperText>{t('passwordNotMatch')}</FormHelperText>
+											)}
+										</Box>
+										{/* </FormControl> */}
+									</Box>
+								</Box>
+							</form>
+						</Box>
+					</Box>
+				</Box>
+			</Box>
+			<Box className='drawer-footer-actions'>
+				<Button
+					className='cancel-btn btn-link'
+					color='primary'
+					onClick={handleDrawerConfirmation}
+					disabled={formData.disabled}
+				>
+					{t('cancelBtn')}
+				</Button>
+				<Button
+					className='submitBtn btn-primary save-btn'
+					color='primary'
+					onClick={() => setModalOpen(true)}
+					disabled={formData.disabled}
+				>
+					{t('saveChangesBtn')}
+				</Button>
+			</Box>
 			{modalOpen && (
 				<AlertDialog
 					module='changePassword'

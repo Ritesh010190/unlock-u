@@ -6,7 +6,7 @@ import { getUserName } from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
 import { editExistingRole } from '../AdminConstant';
 import { NoRecord } from '../CommonComponent/NoRecord';
-import '../styles/manageUserDrawer.scss';
+import '../../../styles/pages/admin/manageUserDrawer.scss';
 import { AddIconSvg, CrossIcon, SortingIcon, SearchIcon, StarIcon } from './../svg/CommonSvgIcon';
 
 export const ManageUserDrawerForm: React.FC<any> = (props) => {

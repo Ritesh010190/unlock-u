@@ -102,7 +102,7 @@
 			&:first-child {
 				&::after {
 					content: '';
-					background: url(../images/down-arrow.svg) no-repeat center center;
+					background: url(../../../images/down-arrow.svg) no-repeat center center;
 					width: 13px;
 					height: 13px;
 					@include transition(0.3s);

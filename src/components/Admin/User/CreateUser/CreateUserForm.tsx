@@ -22,7 +22,7 @@ import { InformationMessage } from '../../CommonComponent/InformationMessage';
 import { Enums } from '../../../../config/enums';
 import { USER_ROLE_ID } from '../../../../config/users';
 import { OKRButton } from '../../../Common/OKRButton';
-import '../../../Admin/styles/users.scss';
+import '../../../../styles/pages/admin/users.scss';
 
 export const CreateUserForm: React.FC<any> = (props) => {
 	const isGuidedTourShow = process.env.REACT_APP_ISGUIDEDTOURSHOW;

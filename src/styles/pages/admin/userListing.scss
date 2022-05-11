@@ -93,12 +93,20 @@
 				}
 			}
 		}
+		ul {
+			li {
+				&::before {
+					top: auto;
+				}
+			}
+		}
 	}
 	.users-list-content {
 		.users-list-row {
 			padding: 0.6875em 0.75em;
 			cursor: pointer;
 			@include transition(0.3s);
+
 			.user-info {
 				.MuiTypography-h4 {
 					word-break: break-all;
@@ -107,7 +115,7 @@
 			.MuiList-root {
 				@include flex;
 				@include align-items(flex-start);
-
+				@include justify-content(space-between);
 				.MuiListItem-gutters {
 					padding: 0px 0 0 1.25em;
 					position: relative;

@@ -2,9 +2,9 @@
 
 @import '../../../styles/sass-utils/variables';
 
-@import '../styles/popperMenu.scss';
-@import '../styles/tabsHeader.scss';
-@import '../styles/overwrite.scss';
+@import './popperMenu.scss';
+@import './tabsHeader.scss';
+@import './overwrite.scss';
 
 .main-wrapper {
 	max-width: 100%;
@@ -255,7 +255,7 @@ body.admin-body-class {
 		@include justify-content(center);
 		padding: 100px 60px;
 		min-height: calc(100vh - 165px);
-		background-image: url(../images/blank-screen-bg2.svg), url(../images/blank-screen-bg.svg);
+		background-image: url(../../../images/blank-screen-bg2.svg), url(../../../images/blank-screen-bg.svg);
 		background-position: left bottom, center bottom;
 		background-repeat: no-repeat, no-repeat;
 		.no-record-message {

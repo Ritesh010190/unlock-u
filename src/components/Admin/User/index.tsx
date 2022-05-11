@@ -24,7 +24,7 @@ import {
 	getUserDetails,
 	getUserName,
 } from '../../../config/utils';
-import '../../Admin/styles/users.scss';
+import '../../../styles/pages/admin/users.scss';
 import { useTranslation } from 'react-i18next';
 import { checkPermission } from '../../../config/rolePermission';
 import { deleteUsers, editUsers } from '../AdminConstant';

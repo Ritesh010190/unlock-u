@@ -116,6 +116,7 @@
 						padding: 1em 2.125em;
 						.MuiTypography-subtitle2 {
 							text-transform: initial;
+							line-height: 12px;
 						}
 					}
 				}
@@ -448,9 +449,9 @@
 		}
 		.MuiInputBase-input {
 			font-size: $font-size-h2;
-			font-family: $font-family-lato-black;
-			line-height: $line-height3;
-			padding: 4px 0;
+			font-family: $font-family-lato-black !important;
+			line-height: $line-height2;
+			padding: 6px 0;
 		}
 		&.Mui-focused {
 			border: 1.4px solid $color-primary1;

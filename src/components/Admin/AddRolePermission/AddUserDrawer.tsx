@@ -3,7 +3,7 @@ import { Box, Typography, FormControl, Tabs, Tab, List, ListItem, Avatar, Toolti
 import { CrossIcon, SortingIcon } from './../svg/CommonSvgIcon';
 import { OKRButton } from '../../Common/OKRButton';
 import { NoRecord } from '../CommonComponent/NoRecord';
-import '../styles/userListing.scss';
+import '../../../styles/pages/admin/userListing.scss';
 import LinearLoader from '../../Common/Loader';
 import { getUserName } from '../../../config/utils';
 import { MultiSelect } from '../CommonComponent/MultiSelect';

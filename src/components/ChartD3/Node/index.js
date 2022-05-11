@@ -45,7 +45,7 @@ export default class Node extends React.Component {
 		return orientation === 'horizontal' ? `translate(${y},${x})` : `translate(${x},${yWidth})`;
 	}
 
-	applyTransform(nodeData, transform, transitionDuration, opacity = 1, done = () => {}) {
+	applyTransform(nodeData, transform, transitionDuration, opacity = 1, done = () => { }) {
 		if (nodeData.name === 'parent') {
 			opacity = 0;
 		}
@@ -79,9 +79,9 @@ export default class Node extends React.Component {
 		return nodeSvgShape.shape === 'none'
 			? null
 			: React.createElement(nodeSvgShape.shape, {
-					...nodeStyle.circle,
-					...nodeSvgShape.shapeProps,
-			  });
+				...nodeStyle.circle,
+				...nodeSvgShape.shapeProps,
+			});
 	};
 
 	handleOnClick = (evt) => {
@@ -91,10 +91,12 @@ export default class Node extends React.Component {
 	};
 
 	handleOnMouseOver = (evt) => {
+		evt.preventDefault();
 		this.props.onMouseOver(this.props.nodeData.id, evt);
 	};
 
 	handleOnMouseOut = (evt) => {
+		evt.preventDefault();
 		this.props.onMouseOut(this.props.nodeData.id, evt);
 	};
 

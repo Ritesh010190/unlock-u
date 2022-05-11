@@ -7,7 +7,7 @@ import { OKRButton } from '../../Common/OKRButton';
 import { MultiSelect } from '../CommonComponent/MultiSelect';
 import { NoSearchRecord } from '../CommonComponent/NoSearchRecord';
 import { USER_ROLE_ID } from '../../../config/users';
-import '../styles/manageUserPermissionDrawer.scss';
+import '../../../styles/pages/admin/manageUserPermissionDrawer.scss';
 import { getUserName } from '../../../config/utils';
 
 export const ManageUserPermissionForm: React.FC<any> = (props) => {

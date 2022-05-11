@@ -117,18 +117,22 @@
 }
 .my-obj-listing {
 	ul {
-		padding: 0.25em 0 0.875em 2.5625em;
+		padding: 0.25em 0 0.875em 0;
 		@include flex;
 		@include justify-content(space-between);
 		@include align-items(center);
 		li {
 			display: block;
-			padding: 0 0 0 0;
+			padding: 0 0.75em 0 1.25em;
+			&:first-child{
+				padding: 0;
+			}
 			&.okr-col1 {
 				width: 50%;
 				min-width: 50%;
 				@include flex;
 				@include justify-content(space-between);
+				padding-left: 2.5625em;
 				.okr-col1-left {
 					width: 90%;
 					.okr-status-info {
@@ -369,7 +373,9 @@
 							min-height: 100px;
 							li {
 								&.okr-col1 {
-									//width: 50.7%;
+									padding-left: 0;
+									width: calc(50% - 2.3em);
+									min-width: calc(50% - 2.3em);
 								}
 							}
 							&:hover {
@@ -754,10 +760,14 @@
 			.MuiInputBase-root {
 				padding: 0px;
 				border: 0px;
-			}
-			textarea {
-				font-family: $font-family-lato-medium;
-				border: 0px;
+				textarea {
+					font-family: $font-family-lato-medium;
+					border: 0px;
+					padding: 0;
+				}
+				&.Mui-focused{
+					box-shadow: none;
+				}
 			}
 		}
 		.delete-btn {
@@ -1094,7 +1104,7 @@
 			max-width: 50%;
 			.MuiInputBase-root {
 				border-bottom: none;
-
+				box-shadow: none;
 				&::before,
 				&::after {
 					display: none;
@@ -1457,7 +1467,7 @@
 		}
 	}
 	.okr-listing-top-wrap {
-		top: 100px;
+		top: 95px;
 	}
 	.people-main-wrapper {
 		padding-top: 65px;
