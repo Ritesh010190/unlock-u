@@ -21,6 +21,7 @@ import { getLocalStorageItem, removeLocalStorageItem } from '../../../services/S
 import AlertDialog from '../../Common/Dialog';
 import '../../../styles/pages/drawer/assignContributorPanel.scss';
 import { NoSearchRecord } from '../../Admin/CommonComponent/NoSearchRecord';
+import { BorderCheckboxIcon, CheckedIcon } from '../../Admin/svg/formElementIcons';
 
 export const TeamMembersList: React.FC<any> = (props) => {
 	const {
@@ -352,6 +353,8 @@ export const TeamMembersList: React.FC<any> = (props) => {
 																	>
 																		<ListItemIcon>
 																			<Checkbox
+																				icon={<BorderCheckboxIcon />}
+																				checkedIcon={<CheckedIcon />}
 																				inputProps={{ 'aria-label': 'uncontrolled-checkbox' }}
 																				onChange={(e) => {
 																					parentSelected(item, e);
@@ -385,6 +388,8 @@ export const TeamMembersList: React.FC<any> = (props) => {
 																			>
 																				<ListItemIcon>
 																					<Checkbox
+																						icon={<BorderCheckboxIcon />}
+																						checkedIcon={<CheckedIcon />}
 																						inputProps={{ 'aria-label': 'uncontrolled-checkbox' }}
 																						checked={selectedTeamIds.indexOf(child.id) !== -1}
 																						onChange={(e) => {

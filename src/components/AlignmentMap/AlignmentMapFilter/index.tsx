@@ -20,6 +20,7 @@ import {
 import './style.scss';
 import { CancelIcon } from '../../../config/svg/Action';
 import { FilterIcon } from '../../../config/svg/CommonSvg';
+import { BorderCheckboxIcon, CheckedIcon } from '../../Admin/svg/formElementIcons';
 
 export const AlignmentMapFilter: React.FC<any> = (props) => {
 	const {
@@ -373,6 +374,8 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 																<FormControlLabel
 																	control={
 																		<Checkbox
+																			icon={<BorderCheckboxIcon />}
+																			checkedIcon={<CheckedIcon />}
 																			checked={item.isChecked}
 																			value={item.id}
 																			onChange={(e) => handleFilterChanged(e, item, index, 'type')}
@@ -403,6 +406,8 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 														<FormControlLabel
 															control={
 																<Checkbox
+																	icon={<BorderCheckboxIcon />}
+																	checkedIcon={<CheckedIcon />}
 																	checked={item.isChecked}
 																	disabled={directReportResultStatus === 'pending' || props.alignStatus === 'pending'}
 																	value={item.id}
