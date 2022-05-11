@@ -19,6 +19,7 @@ import Slider from '@material-ui/core/Slider';
 import { getTime, getUserName } from '../../config/utils';
 import AlertDialog from '../Common/Dialog';
 import { labels, marks } from '../../config/constant';
+import { ErrorIcon } from '../Admin/svg/formElementIcons';
 
 export const ReplyPersonalFeedback = (props) => {
 	const {
@@ -359,7 +360,16 @@ export const ReplyPersonalFeedback = (props) => {
 														inputProps={{ 'aria-label': t('FeedbackViewAriaLabel') }}
 														onChange={setMessageValue}
 														error={Boolean(replyFormData) && replyFormData.isError}
-														helperText={Boolean(replyFormData) && replyFormData.isError ? t('enterValidMessage') : ''}
+														helperText={
+															Boolean(replyFormData) && replyFormData.isError ? (
+																<>
+																	<ErrorIcon />
+																	{t('enterValidMessage')}
+																</>
+															) : (
+																''
+															)
+														}
 													/>
 												</FormControl>
 											</Fragment>
