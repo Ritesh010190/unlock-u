@@ -200,7 +200,7 @@ export const DirectReportCard: React.FC<any> = (props) => {
 		<Fragment>
 			{/* Filters */}
 			<Box className='okr-tabpanel-actions'>
-				{filters && filters.length > 0 && (
+				{directReportResultStatus === 'success' && filters && filters.length > 0 && (
 					<>
 						<Box className='teams-filter'>
 							<TabsFilter showAll={allSelected} filters={filters} handleFilterClick={handleFilterClick} />
