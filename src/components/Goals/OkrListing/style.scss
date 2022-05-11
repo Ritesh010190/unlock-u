@@ -1104,7 +1104,7 @@
 			max-width: 50%;
 			.MuiInputBase-root {
 				border-bottom: none;
-
+				box-shadow: none;
 				&::before,
 				&::after {
 					display: none;
@@ -1467,7 +1467,7 @@
 		}
 	}
 	.okr-listing-top-wrap {
-		top: 100px;
+		top: 95px;
 	}
 	.people-main-wrapper {
 		padding-top: 65px;
