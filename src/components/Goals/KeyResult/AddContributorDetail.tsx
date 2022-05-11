@@ -24,6 +24,7 @@ import '../style.scss';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { NumberFormatComponent } from '../../Common/NumberFormat';
+import { ErrorIcon } from '../../Admin/svg/formElementIcons';
 
 export const AddContributorDetail: React.FC<any> = (props) => {
 	const {
@@ -547,7 +548,12 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 									(defaultKRDashboardDateError.type === 'objectiveName' && defaultKRDashboardDateError?.error) || ''
 								}
 								helperText={
-									(defaultKRDashboardDateError.type === 'objectiveName' && defaultKRDashboardDateError?.helperText) ||
+									(defaultKRDashboardDateError.type === 'objectiveName' && defaultKRDashboardDateError?.helperText && (
+										<>
+											<ErrorIcon />
+											{defaultKRDashboardDateError?.helperText}
+										</>
+									)) ||
 									''
 								}
 								rows={2}
@@ -572,7 +578,13 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 							multiline
 							error={(defaultKRDashboardDateError.type === 'keyResult' && defaultKRDashboardDateError?.error) || ''}
 							helperText={
-								(defaultKRDashboardDateError.type === 'keyResult' && defaultKRDashboardDateError?.helperText) || ''
+								(defaultKRDashboardDateError.type === 'keyResult' && defaultKRDashboardDateError?.helperText && (
+									<>
+										<ErrorIcon />
+										{defaultKRDashboardDateError?.helperText}
+									</>
+								)) ||
+								''
 							}
 							rows={2}
 							label={t('keyResult')}
@@ -599,7 +611,13 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 							maxDate={new Date(keyAttribute?.dueDate || keyData?.dueDate || new Date())}
 							error={(defaultKRDashboardDateError.type === 'Date' && defaultKRDashboardDateError?.error) || ''}
 							helperText={
-								(defaultKRDashboardDateError.type === 'Date' && defaultKRDashboardDateError?.helperText) || ''
+								(defaultKRDashboardDateError.type === 'Date' && defaultKRDashboardDateError?.helperText && (
+									<>
+										<ErrorIcon />
+										{defaultKRDashboardDateError?.helperText}
+									</>
+								)) ||
+								''
 							}
 							format='MMM d, yyyy'
 							open={openCalender}
@@ -696,7 +714,12 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 											}
 											helperText={
 												(defaultKRDashboardDateError.type === 'startValue' &&
-													defaultKRDashboardDateError?.helperText) ||
+													defaultKRDashboardDateError?.helperText && (
+														<>
+															<ErrorIcon />
+															{defaultKRDashboardDateError?.helperText}
+														</>
+													)) ||
 												''
 											}
 											onChange={(event: any) => {
@@ -746,7 +769,12 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 											}
 											helperText={
 												(defaultKRDashboardDateError.type === 'targetValue' &&
-													defaultKRDashboardDateError?.helperText) ||
+													defaultKRDashboardDateError?.helperText && (
+														<>
+															<ErrorIcon />
+															{defaultKRDashboardDateError?.helperText}
+														</>
+													)) ||
 												''
 											}
 											onChange={(event: any) => {

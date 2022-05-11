@@ -28,6 +28,7 @@ import { ReplyPersonalFeedback } from './ReplyPersonalFeedback';
 import noRecordFound from '../../images/search-placeholder.svg';
 import { labels, marks } from '../../config/constant';
 import { AnimatedIcon } from '../Common/AnimatedIcon';
+import { ErrorIcon } from '../Admin/svg/formElementIcons';
 
 const AntSwitch = withStyles((theme) => ({
 	root: {
@@ -497,6 +498,7 @@ const GivePersonalFeedback = (props) => {
 				)}
 				{Boolean(formData) && formData.submit && !selectedValue ? (
 					<Typography className='error-field' variant='caption' color='error'>
+						<ErrorIcon />
 						{t('giveForPleaseSelect')}
 					</Typography>
 				) : (
@@ -707,9 +709,17 @@ const GivePersonalFeedback = (props) => {
 														formData && !formData.sharedRemark && formData.submit && formData.sharedRemark.trim() === ''
 													}
 													helperText={
-														formData && !formData.sharedRemark && formData.submit && formData.sharedRemark.trim() === ''
-															? t('enterValidMessage')
-															: ''
+														formData &&
+														!formData.sharedRemark &&
+														formData.submit &&
+														formData.sharedRemark.trim() === '' ? (
+															<>
+																<ErrorIcon />
+																{t('enterValidMessage')}
+															</>
+														) : (
+															''
+														)
 													}
 												/>
 											</Box>
@@ -836,9 +846,14 @@ const GivePersonalFeedback = (props) => {
 									onChange={setMessageValue}
 									error={formData && !formData.sharedRemark && formData.submit && formData.sharedRemark.trim() === ''}
 									helperText={
-										formData && !formData.sharedRemark && formData.submit && formData.sharedRemark.trim() === ''
-											? t('enterValidMessage')
-											: ''
+										formData && !formData.sharedRemark && formData.submit && formData.sharedRemark.trim() === '' ? (
+											<>
+												<ErrorIcon />
+												{t('enterValidMessage')}
+											</>
+										) : (
+											''
+										)
 									}
 								/>
 							</Box>

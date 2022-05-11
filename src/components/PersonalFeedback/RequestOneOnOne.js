@@ -5,6 +5,7 @@ import { Button, FormControl, TextField, Typography, Box } from '@material-ui/co
 import AssignContributor from '../OkrAction/AssignContributor';
 import { formatDate, getQuarterStartEnd } from '../../config/utils';
 import { getLocalStorageItem } from '../../services/StorageService';
+import { ErrorIcon } from '../Admin/svg/formElementIcons';
 
 const RequestOneOnOne = (props) => {
 	const {
@@ -206,6 +207,7 @@ const RequestOneOnOne = (props) => {
 				/>
 				{Boolean(goal) && goal.contributors && goal.contributors.length === 0 && formData.submit ? (
 					<Typography variant='caption' className='error-field'>
+						<ErrorIcon />
 						{t('selectEmployee')}
 					</Typography>
 				) : (
@@ -224,7 +226,16 @@ const RequestOneOnOne = (props) => {
 				inputRef={callbackRef}
 				onChange={setMessageValue}
 				error={formData.submit && formData.message.trim() === ''}
-				helperText={formData.submit && formData.message.trim() === '' ? t('enterValidMessage') : ''}
+				helperText={
+					formData.submit && formData.message.trim() === '' ? (
+						<>
+							<ErrorIcon />
+							{t('enterValidMessage')}
+						</>
+					) : (
+						''
+					)
+				}
 			/>
 			<Box className='okr-form-action feedback-action'>
 				<Button className='cancel-btn btn-link' onClick={(event) => submitRequest(event, 2)} color='primary'>
