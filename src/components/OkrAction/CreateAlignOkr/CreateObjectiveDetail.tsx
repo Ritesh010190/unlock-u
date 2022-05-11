@@ -280,6 +280,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 									<Box className='date-settings'>
 										<Box className='calender-date'>
 											<DatePicker
+												className='calender-popup'
 												value={objectiveDetail.endDate}
 												handleDateChange={(date: any) => {
 													setModalPropsOKR({

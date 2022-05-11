@@ -54,22 +54,16 @@ export default function DatePicker(props) {
 
 	const ToolbarComponent = (props) => {
 		return Boolean(durationCycleDetail) && durationCycleDetail.length ? (
-			<Box className='calender-toolbar' display='flex' {...props}>
+			<Box className='calender-toolbar' {...props}>
 				{durationCycleDetail.map((item, index) =>
 					item.isActive && module === 'goal' ? (
-						// <Button
-						// 	key={`objective-date-${index}`}
-						// 	disabled={!item.isActive}
-						// 	onClick={() => props.onChange(new Date(item.endOfMonthDate))}
-						// >
-						// 	{item.title}
-						// </Button>
-						<Chip
+						<Button
 							key={`objective-date-${index}`}
-							label={item.title}
 							disabled={!item.isActive}
 							onClick={() => props.onChange(new Date(item.endOfMonthDate))}
-						/>
+						>
+							{item.title}
+						</Button>
 					) : (
 						item.isActive &&
 						module !== 'goal' &&
