@@ -136,7 +136,7 @@ const PersonalFeedbackDrawer = (props) => {
 					)}
 					<Box className='drawer-content' id='custom-scroll' ref={givenListRef}>
 						<Box className='drawer-inner-content '>
-							<Box className='okr-drawer-form-area drawer-title-panel'>
+							<Box className='okr-drawer-form-area drawer-content-panel'>
 								{type === 'viewPersonalFeedback' && (
 									<ViewPersonalFeedback
 										{...props}

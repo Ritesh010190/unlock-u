@@ -4,7 +4,6 @@
 @import '../pages/drawer/drawerButtonGroup.scss';
 @import '../pages/drawer/teamChip.scss';
 @import '../pages/drawer/linkingObj.scss';
-@import '../pages/drawer/drawerComponent.scss';
 
 .drawer-head-common {
 	position: relative;
@@ -33,20 +32,15 @@
 			width: 25px;
 			height: 25px;
 		}
-		.drawer-okr-links {
-			//margin: 10px 0;
-		}
 	}
 }
 .main-drawer-panel {
 	z-index: 9990 !important;
-
 	.MuiDrawer-paper {
 		overflow: inherit;
 		width: 860px;
 		@include panel-shadow;
 	}
-	.maindrawer-close-btn,
 	.drawer-close-btn {
 		width: 1.75em;
 		height: 1.75em;
@@ -73,15 +67,15 @@
 			@include flex;
 			@include align-items(center);
 			@include justify-content(space-between);
-			padding: 1em 3.75em 1.25em;
-			min-height: 56px;
+			padding: 1em 3.75em 1em;
+			min-height: 60px;
 			svg {
 				width: 14px;
 				height: 14px;
 			}
 		}
 		.drawer-content {
-			padding-top: 0.625em;
+			position: relative;
 			.drawer-inner-content {
 				.drawer-tabs-panel {
 					max-height: calc(100vh - 220px);
@@ -103,6 +97,29 @@
 			@include justify-content(space-between);
 		}
 	}
+
+	/**main drawer title panel  css start here**/
+	&.main-drawer-titlepanel {
+		.drawer-area {
+			.drawer-head {
+				@extend .drawer-head-common;
+			}
+			.drawer-content {
+				.drawer-inner-content {
+					.drawer-content-panel {
+						max-height: calc(100vh - 153px);
+						min-height: calc(100vh - 153px);
+						overflow-y: auto;
+						@include custom-scrollbar;
+						padding: 3.75em 0;
+						margin: 0;
+						position: relative;
+					}
+				}
+			}
+		}
+	}
+	/**main drawer panel with no footer css start here**/
 	&.drawer-no-footer {
 		.drawer-area {
 			.drawer-head {
@@ -111,14 +128,18 @@
 			.drawer-content {
 				padding: 0;
 				.drawer-inner-content {
-					.drawer-title-panel {
+					.drawer-content-panel {
 						max-height: calc(100vh - 65px);
 						min-height: calc(100vh - 65px);
 						overflow-y: auto;
 						@include custom-scrollbar;
-						padding: 2.5em 3.75em 1.5em;
+						padding: 3.75em 0;
 						margin: 0;
 						position: relative;
+						&.okr-drawer-form-area {
+							padding-left: 3.75em;
+							padding-right: 3.75em;
+						}
 					}
 				}
 			}
@@ -148,23 +169,14 @@
 							min-height: calc(100vh - 90px);
 						}
 					}
-					.drawer-title-subpanel {
+					.drawer-content-subpanel {
 						@extend .drawer-tabs-panel;
 						padding: 2.5em 3.75em;
 					}
 				}
 			}
 			.drawer-head {
-				position: relative;
-				&::after {
-					content: '';
-					border-bottom: 1px solid $color-primary2-light3;
-					width: 100%;
-					height: 1px;
-					position: absolute;
-					left: 0;
-					bottom: 0;
-				}
+				@extend .drawer-head-common;
 			}
 		}
 		.drawer-form-fields {
@@ -173,29 +185,50 @@
 			}
 		}
 	}
-
-	&.main-drawer-titlepanel {
-		.drawer-area {
-			.drawer-head {
-				@extend .drawer-head-common;
-			}
-			.drawer-content {
-				padding-top: 0px;
-				.drawer-inner-content {
-					.drawer-title-panel {
-						max-height: calc(100vh - 153px);
-						min-height: calc(100vh - 153px);
-						overflow-y: auto;
-						@include custom-scrollbar;
-						padding: 2.5em 0em 1.5em;
-						margin: 0;
-						position: relative;
-					}
-					.drawer-content-head {
-						padding: 0 3.75em 1em;
-					}
-				}
-			}
+}
+/**drawer field row**/
+.drawer-field-bottom {
+	margin-bottom: 2.5em !important;
+}
+.drawer-field-row {
+	padding: 0 3.75em 2.5em;
+}
+.key-result-head {
+	padding-bottom: 0px !important;
+}
+.user-team-wrap {
+	display: flex;
+	align-items: center;
+	margin-top: 1em;
+}
+.drawer-search-field {
+	.user-quick-search-type2 {
+		margin: 0 -0.625em;
+	}
+}
+/**date field**/
+.drawer-date-field {
+	.MuiFormControl-root {
+		&:first-child {
+			margin-right: 30px;
+		}
+	}
+}
+/**virtuallink drawer top head**/
+.objectiveName {
+	.objectiveDetails {
+		display: flex;
+		@include align-items(center);
+		img {
+			margin-right: 0.5em;
+		}
+	}
+	margin-bottom: 1em;
+	.tags {
+		margin-top: 0.5em;
+		margin-left: 1.75em;
+		button {
+			margin-right: 0.625em;
 		}
 	}
 }

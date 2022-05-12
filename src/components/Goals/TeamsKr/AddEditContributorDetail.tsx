@@ -133,7 +133,7 @@ export const AddEditContributorDetail: React.FC<any> = (props) => {
 				headerTitle={t('AssignTeamsKr')}
 				children={
 					<Box className='drawer-inner-content'>
-						<Box className='drawer-title-subpanel'>
+						<Box className='drawer-content-subpanel'>
 							<AddContributorDetail
 								{...props}
 								t={props.t}

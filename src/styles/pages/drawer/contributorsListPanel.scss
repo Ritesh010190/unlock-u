@@ -25,6 +25,9 @@
 		}
 		.kr-contributor-list-row {
 			@include transition-default;
+			.MuiAvatar-root {
+				box-shadow: none;
+			}
 			.user-col3 {
 				flex-direction: column;
 			}

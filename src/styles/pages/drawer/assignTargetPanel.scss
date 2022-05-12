@@ -34,7 +34,7 @@
 						.MuiTypography-root {
 							.currency-span {
 								@include flex;
-								align-items: center;
+								@include align-items(circle);
 							}
 						}
 						.edit-btn {

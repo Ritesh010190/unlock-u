@@ -441,7 +441,7 @@ export default function AskFeedback(props) {
 					)}
 					<Box className='drawer-content' id='custom-scroll'>
 						<Box className='drawer-inner-content'>
-							<Box className='drawer-title-panel'>
+							<Box className='drawer-content-panel'>
 								<Box className='okr-objective'>
 									<Typography variant='h4' className={type === 'okr' ? 'active-obj' : ''}>
 										{/* This is for Dashboard Listing */}
@@ -534,7 +534,7 @@ export default function AskFeedback(props) {
 										{isAskFeedback || requestOneOnOne ? (
 											<Fragment>
 												<FormControl
-													className='drawer-field-bottom feedback-drawer helperText-bottom'
+													className='drawer-field-bottom drawer-search-field helperText-bottom'
 													variant='outlined'
 												>
 													<InputLabel htmlFor='ask-feedback-from'>

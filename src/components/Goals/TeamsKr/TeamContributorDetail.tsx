@@ -330,7 +330,7 @@ export const TeamContributorDetail: React.FC<any> = (props) => {
 				headerTitle={t('AssignTeamsKr')}
 				children={
 					<Box className='drawer-inner-content'>
-						<Box className='drawer-title-subpanel'>
+						<Box className='drawer-content-subpanel'>
 							<Box className='kr-assign-contributor'>
 								<Box className=''>{getBecomeAContributor()}</Box>
 							</Box>

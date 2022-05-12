@@ -1177,7 +1177,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	return (
 		<Fragment>
 			<Box className='drawer-inner-content'>
-				<Box className='drawer-title-panel'>
+				<Box className='drawer-content-panel'>
 					<form className='drawer-form-fields' noValidate autoComplete='off'>
 						<Box className='drawer-input-field helperText-bottom' id='obj-name'>
 							<TextField
