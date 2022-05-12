@@ -75,8 +75,8 @@
 		}
 	}
 	.expand-all {
+		margin-left: 2.5625em;
 		@include flex;
-		@include align-items(center);
 		@include align-items(center);
 		svg {
 			max-width: 13px;
@@ -117,7 +117,7 @@
 }
 .my-obj-listing {
 	ul {
-		padding: 0.25em 0 0.875em 0;
+		padding: 0.25em 0 0.875em 2.5625em;
 		@include flex;
 		@include justify-content(space-between);
 		@include align-items(center);
@@ -132,7 +132,6 @@
 				min-width: 50%;
 				@include flex;
 				@include justify-content(space-between);
-				padding-left: 2.5625em;
 				.okr-col1-left {
 					width: 90%;
 					.okr-status-info {
@@ -373,9 +372,6 @@
 							min-height: 100px;
 							li {
 								&.okr-col1 {
-									padding-left: 0;
-									width: calc(50% - 2.3em);
-									min-width: calc(50% - 2.3em);
 								}
 							}
 							&:hover {
