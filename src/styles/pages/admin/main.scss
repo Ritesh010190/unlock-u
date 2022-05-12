@@ -22,18 +22,6 @@
 
 /*matrial overwrite css*/
 body.admin-body-class {
-	font-family: $font-family-lato-regular;
-	line-height: $line-height2;
-	background: $color-secondary2;
-	.MuiAvatar-colorDefault {
-		font-family: $font-family-lato-regular;
-	}
-	.MuiListItemIcon-root {
-		min-width: auto;
-	}
-	.MuiListItemText-root {
-		margin: 0px;
-	}
 	.MuiChip-root {
 		background: $color-bg-tag;
 		min-height: 16px;
@@ -115,117 +103,6 @@ body.admin-body-class {
 	}
 }
 body.admin-body-class {
-	/*Lock Screen Message*/
-	.screenlock-message {
-		display: none;
-	}
-	@media only screen and (max-width: 1023px) {
-		.screenlock-message {
-			position: fixed;
-			background: $color-secondary2;
-			width: 100%;
-			height: 100%;
-			top: 0;
-			left: 0;
-			z-index: 999999;
-			@include flex;
-			@include justify-content(center);
-			padding: 5em;
-			flex-direction: column;
-			p {
-				padding-bottom: 1em;
-			}
-			.screenlock-img {
-				text-align: center;
-				margin: 0 auto 2em;
-				img {
-					max-width: 250px;
-				}
-			}
-		}
-	}
-	/* Guided Tour Call Out*/
-	.guided-tour-callout {
-		z-index: 9990;
-		padding: 0.875em;
-		background-color: $color-primary2;
-		box-shadow: 0px 30px 30px $color-primary2-light4;
-		@include border-radius(10px);
-		min-width: 300px;
-		max-width: 300px;
-		min-height: 110px;
-		margin-bottom: 8px;
-		margin-left: 60px;
-		animation-iteration-count: infinite;
-		animation-duration: 1.5s;
-		animation-name: bounce;
-		transform-origin: center bottom;
-		animation-fill-mode: both;
-
-		&::before {
-			width: 0.75em;
-			height: 0.75em;
-			content: '';
-			position: absolute;
-			left: 40px;
-			bottom: -0.4em;
-			background: $color-primary2;
-			transform: rotate(45deg);
-		}
-
-		.cancel-btn {
-			display: none;
-		}
-		.MuiTypography-body1 {
-			color: $color-white;
-			line-height: 24px;
-			svg {
-				vertical-align: text-bottom;
-			}
-		}
-	}
-	/*Bounce Loading effect*/
-	.spinner {
-		width: 50px;
-		height: 1em;
-		line-height: 1;
-		text-align: center;
-	}
-
-	.spinner > div {
-		width: 0.5em;
-		height: 0.5em;
-		background-color: $color-primary2;
-		border-radius: 100%;
-		display: inline-block;
-		-webkit-animation: sk-bouncedelay 1.4s infinite ease-in-out both;
-		animation: sk-bouncedelay 1.4s infinite ease-in-out both;
-	}
-
-	.spinner .bounce1 {
-		-webkit-animation-delay: -0.32s;
-		animation-delay: -0.32s;
-	}
-
-	.spinner .bounce2 {
-		-webkit-animation-delay: -0.16s;
-		animation-delay: -0.16s;
-	}
-	/**badge css **/
-	.MuiBadge-badge {
-		&:after {
-			width: 4px;
-			height: 4px;
-			position: absolute;
-			left: 50%;
-			top: 50%;
-			transform: translate(-50%, -50%);
-			content: '';
-			background-color: $color-white;
-			@include border-radius(4px);
-		}
-	}
-
 	/**information message css start here**/
 	.information-message {
 		position: absolute;
