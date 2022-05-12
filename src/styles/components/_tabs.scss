@@ -1,0 +1,94 @@
+/**tab css start here**/
+.okr-tabs {
+	margin-right: 1em;
+	min-height: 60px !important;
+	position: relative;
+	.MuiTab-root {
+		min-width: auto;
+		min-height: 60px;
+		opacity: 1;
+		font-size: $font-size-base;
+		font-family: $font-family-lato-semibold;
+		line-height: 1.6875em;
+		margin: 0 0.5em;
+		.MuiTab-wrapper {
+			@include flex;
+			@include align-items(center);
+			flex-direction: unset;
+			svg {
+				width: 1em;
+				height: 1em;
+				margin: 0 0.625em 0 0;
+			}
+		}
+		&.Mui-selected {
+			color: $color-primary1;
+			svg {
+				path {
+					fill: $color-primary1;
+				}
+			}
+		}
+		&.my-okr-tab {
+			margin-left: 0;
+		}
+		&.btn-circle-white {
+			margin-top: 0.6em;
+			min-width: auto;
+			max-width: 40px;
+			min-height: auto !important;
+			svg {
+				margin: 0;
+			}
+		}
+		&.check-ins-tab {
+			.MuiBadge-badge {
+				margin-right: -4px;
+				svg {
+					width: auto;
+					height: auto;
+					path {
+						fill: $color-white;
+						&:first-child {
+							fill: #cd6830;
+						}
+					}
+				}
+				&::after {
+					display: none;
+				}
+			}
+		}
+	}
+	.MuiTabs-indicator {
+		height: 3px;
+		background-color: $color-primary1;
+	}
+	/**drawer sub tabs css start here**/
+	&.drawer-tabs {
+		padding: 0 3em;
+		margin: 0px;
+		&::after {
+			content: '';
+			border-bottom: 1px solid $color-primary2-light3;
+			width: 100%;
+			height: 1px;
+			position: absolute;
+			left: 0;
+			bottom: 0;
+		}
+		.MuiTab-root {
+			font-family: $font-family-lato-medium;
+			color: $color-secondary1;
+			&.Mui-selected {
+				color: $color-primary1;
+			}
+		}
+		.MuiTabs-indicator {
+			height: 2px;
+		}
+		.MuiTabs-fixed {
+			margin-left: -0.4375em;
+		}
+	}
+}

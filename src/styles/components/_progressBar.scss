@@ -1,0 +1,194 @@
+/*Progress bar css*/
+.my-obj-listing,
+.create-okr-card {
+	.obj-progress {
+		width: 100%;
+		max-width: 170px;
+		min-height: 60px;
+		button {
+			padding: 0;
+			border: none;
+			background: transparent;
+			width: 100%;
+			text-align: left;
+		}
+		.MuiSlider-root {
+			padding: 0;
+			height: 15px;
+			display: block;
+			margin: 0.25em 0;
+			.MuiSlider-rail {
+				height: 15px;
+				opacity: 1;
+				background: $color-not-started;
+				@include border-radius(15px);
+			}
+			.MuiSlider-track {
+				height: 15px;
+				@include border-radius(15px);
+			}
+			.Mui-disabled {
+				display: none;
+			}
+			.MuiSlider-thumb {
+				width: 14px;
+				height: 14px;
+				margin-top: -7px;
+				margin-left: -5px;
+				top: 50%;
+				background: $color-white;
+				border: 1px solid $color-input-field;
+				opacity: 0.5;
+			}
+		}
+	}
+	.kr-progress {
+		button {
+			padding: 0;
+			border: none;
+			background: transparent;
+			width: 100%;
+			text-align: left;
+		}
+		.MuiSlider-root {
+			padding: 0;
+			height: 6px;
+			display: block;
+			margin: 0.25em 0;
+			.MuiSlider-rail {
+				height: 6px;
+				opacity: 1;
+				background: $color-not-started;
+				@include border-radius(15px);
+			}
+			.MuiSlider-track {
+				height: 6px;
+				@include border-radius(15px);
+			}
+			.Mui-disabled {
+				display: none;
+			}
+			.MuiSlider-thumb {
+				width: 0;
+				height: 0;
+				margin-top: 0;
+				&[aria-valuenow~='0'] {
+					margin-left: 0px;
+				}
+				&:hover {
+					box-shadow: unset;
+				}
+				&:after {
+					display: none;
+				}
+				&.MuiSlider-active,
+				&.Mui-focusVisible {
+					box-shadow: unset;
+				}
+				.MuiSlider-valueLabel {
+					top: -3em;
+					left: -50%;
+					transform: translate(-46%);
+					@include transition-default;
+					span[class^='PrivateValueLabel-circle'],
+					> span {
+						transform: rotate(0);
+						width: auto;
+						min-width: 3.5em;
+						height: 2.25em;
+						@include border-radius(6px);
+						background: $color-input-fieldLight1;
+						opacity: 0.5;
+						span[class^='PrivateValueLabel-label'],
+						> span {
+							transform: rotate(0);
+							font-size: $font-size-base;
+							font-family: $font-family-lato-medium;
+							line-height: $line-height2;
+							color: $color-primary2;
+							padding: 0 0.625em;
+							@include flex;
+							@include align-items(baseline);
+							.MuiTypography-body2 {
+								color: $color-primary2;
+							}
+							.hover-currency-tooltip {
+								@include flex;
+							}
+							.hover-currency-icon {
+								@include flex;
+								@include align-items(center);
+								svg {
+									max-width: 11px;
+									max-height: 14px;
+								}
+							}
+							.MuiTypography-h4 {
+								margin-right: 0.1875em;
+							}
+						}
+					}
+					&:after {
+						content: '';
+						width: 0px;
+						height: 0px;
+						border-left: 6px solid transparent;
+						border-right: 6px solid transparent;
+						border-top: 9px solid $color-input-fieldLight1;
+						position: absolute;
+						bottom: -9px;
+						left: 50%;
+						margin-left: -6px;
+						opacity: 0.5;
+					}
+				}
+			}
+		}
+		&:hover {
+			.MuiSlider-root {
+				.MuiSlider-thumb {
+					.MuiSlider-valueLabel {
+						span[class^='PrivateValueLabel-circle'],
+						> span,
+						&:after {
+							opacity: 1;
+						}
+					}
+				}
+			}
+			.hover-currency-icon {
+				svg {
+					path {
+						fill: $color-primary2;
+						opacity: 1;
+					}
+				}
+			}
+		}
+		.kr-settings-value {
+			@include flex;
+			@include justify-content(space-between);
+			svg {
+				width: 10px;
+				height: 10px;
+				path{
+					fill: $color-secondary1;
+				}
+			}
+		}
+		.kr-progress-action {
+			cursor: pointer;
+		}
+	}
+	.create-kr {
+		.obj-progress {
+			.MuiSlider-root {
+				height: 6px;
+				.MuiSlider-rail,
+				.MuiSlider-track {
+					height: 6px;
+				}
+			}
+		}
+	}
+}

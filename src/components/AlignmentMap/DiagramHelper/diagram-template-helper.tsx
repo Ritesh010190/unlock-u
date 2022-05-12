@@ -1,6 +1,5 @@
 import { Box, IconButton, Tooltip, Typography } from '@material-ui/core';
 import React from 'react';
-import '../../../../styles/alignmentMap.scss';
 import OKRFlag from '../../../../images/okrFlag.svg';
 import { IndividualSmallIcon, PrivateIcon } from '../../../config/svg/CommonSvg';
 import krFlag from '../../../../images/krFlag.svg';
@@ -25,6 +24,7 @@ import { Collapse } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
 import { checkPermission } from '../../../config/rolePermission';
 import { editOkrs } from '../../Admin/AdminConstant';
+import { keyDetailObject } from '../../Common/OkrUtil';
 
 export class DiagramTemplateHelper {
 	props: any;
@@ -53,7 +53,7 @@ export class DiagramTemplateHelper {
 		this.dataUpdated = {};
 		this.objectiveDetail = {
 			...this.props.goalDetailObject,
-			myGoalsDetails: [{ ...this.props.keyDetailObject }],
+			myGoalsDetails: [{ ...keyDetailObject }],
 		};
 		this.userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
 		this.year = getLocalStorageItem('currentYear');
@@ -771,9 +771,9 @@ function getFirstRowTemplate(okr: any, relaxMapContext: any) {
 				</Box>
 				<Box className='card-toggle'>
 					{okr?.isPrivate === false ? (
-						<OKRButton className='button-gray-kr ' text={'Individual'} icon={<IndividualSmallIcon />} />
+						<OKRButton className='btn-gray-chip ' text={'Individual'} icon={<IndividualSmallIcon />} />
 					) : (
-						<OKRButton className='button-gray-kr ' text={'Private'} icon={<PrivateIcon />} />
+						<OKRButton className='btn-gray-chip ' text={'Private'} icon={<PrivateIcon />} />
 					)}
 					{checkPermission(props.getPermissionResult?.employeePermissions, editOkrs) ? (
 						<Box className='okr-field-actions' onClick={openSettingsDrawer.bind(context)}>
@@ -806,7 +806,7 @@ function getFirstRowTemplate(okr: any, relaxMapContext: any) {
 						<Box className='quaterCycle'>
 							<Box className='date-settings alignment-date-settings'>
 								<Box className='calender-date'>{getMonthDate(okr?.dueDate)}</Box>
-								<Typography variant='body2'>{`${t('cycle')}: ${okr?.cycle}`}</Typography>
+								<Typography variant='h6'>{`${t('cycle')}: ${okr?.cycle}`}</Typography>
 							</Box>
 						</Box>
 

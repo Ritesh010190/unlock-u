@@ -19,7 +19,7 @@ import {
 	AskFeedbackIcon,
 	RequestOneOnOneIcon,
 } from '../../config/svg/PersonalFeedbackSvg';
-import '../../styles/personalFeedback.scss';
+import '../../styles/pages/feedback/personalFeedback.scss';
 import { getLocalStorageItem } from '../../services/StorageService';
 import PersonalFeedbackDrawer from './PersonalFeedbackDrawer';
 import AlertDialog from '../Common/Dialog';
@@ -163,7 +163,7 @@ const PersonalFeedbackMenu = (props) => {
 				<Fragment>
 					{checkPermission(getPermissionResult.employeePermissions, feedbackModule) ||
 					checkPermission(getPermissionResult.employeePermissions, OneToOneModule) ? (
-						<Button onClick={handlePopoverOpen} className='personal-feedback-btn'>
+						<Button onClick={handlePopoverOpen} className='btn-circle-white'>
 							<PersonalFeedbackIcon />
 						</Button>
 					) : (

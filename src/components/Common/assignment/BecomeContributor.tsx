@@ -2,7 +2,7 @@ import React, { Fragment, useEffect, useState } from 'react';
 import { Box, FormLabel, ButtonGroup } from '@material-ui/core';
 import { TeamSelection } from './TeamSelection';
 import { AssignContributors } from './AssignContributors';
-import { AddContributorDetail } from '../../V2/Goals/KeyResult/AddContributorDetail';
+import { AddContributorDetail } from '../../Goals/KeyResult/AddContributorDetail';
 import { OKRButton } from '../OKRButton';
 import moment from 'moment';
 import { Enums } from '../../../config/enums';
@@ -202,7 +202,7 @@ export const BecomeContributor: React.FC<any> = (props) => {
 
 	return (
 		<OKRDrawer
-			drawerClassName={'okr-right-panel add-contributor-panel'}
+			drawerClassName={'main-drawer-panel main-drawer-titlepanel'}
 			open={openDrawer}
 			transitionDuration={{ enter: 500, exit: 1000 }}
 			headerTitle={becomeAContributor ? t('becomeAContributor') : t('addAContributor')}
@@ -246,11 +246,13 @@ export const BecomeContributor: React.FC<any> = (props) => {
 			loader={loader}
 			{...(!becomeAContributor && { saveButtonText: t('send') })}
 		>
-			<Box className='kr-accept-contributor-attr become-contributor-assignment'>
-				<Box className='okr-drawer-content'>
-					<Box className='okr-drawer-content-inner'>
+			<Box className='become-contributor-assignment'>
+				<Box className='drawer-inner-content'>
+					<Box className='drawer-title-panel'>
 						{becomeAContributor && goalTypeId() === Enums.ONE && (
-							<UserAvatar userDetails={parentData} showParentTag={true} t={t} />
+							<Box className='drawer-field-row'>
+								<UserAvatar userDetails={parentData} showParentTag={true} t={t} />
+							</Box>
 						)}
 						<AddContributorDetail
 							{...props}
@@ -280,29 +282,31 @@ export const BecomeContributor: React.FC<any> = (props) => {
 							setAnchorElCallouts={() => {}}
 						/>
 						{becomeAContributor && goalTypeId() === Enums.ONE && (
-							<AssignmentSelection
-								{...props}
-								keyData={
-									objectiveKRDetails && objectiveKRDetails.krDetails
-										? objectiveKRDetails.krDetails
-										: objectiveKRDetails.okrDetails
-								}
-								kr={
-									objectiveKRDetails && objectiveKRDetails.krDetails
-										? objectiveKRDetails.krDetails
-										: objectiveKRDetails.okrDetails
-								}
-								okr={
-									objectiveKRDetails && objectiveKRDetails.okrDetails
-										? objectiveKRDetails.okrDetails
-										: objectiveKRDetails.krDetails
-								}
-								okrMasterData={okrMasterData}
-								durationCycleDetail={durationCycleDetail}
-								krAttrDateError={krAttrDateError}
-								updateData={updateData}
-								currentUser={props.currentUser}
-							/>
+							<Box className='drawer-field-row'>
+								<AssignmentSelection
+									{...props}
+									keyData={
+										objectiveKRDetails && objectiveKRDetails.krDetails
+											? objectiveKRDetails.krDetails
+											: objectiveKRDetails.okrDetails
+									}
+									kr={
+										objectiveKRDetails && objectiveKRDetails.krDetails
+											? objectiveKRDetails.krDetails
+											: objectiveKRDetails.okrDetails
+									}
+									okr={
+										objectiveKRDetails && objectiveKRDetails.okrDetails
+											? objectiveKRDetails.okrDetails
+											: objectiveKRDetails.krDetails
+									}
+									okrMasterData={okrMasterData}
+									durationCycleDetail={durationCycleDetail}
+									krAttrDateError={krAttrDateError}
+									updateData={updateData}
+									currentUser={props.currentUser}
+								/>
+							</Box>
 						)}
 					</Box>
 				</Box>

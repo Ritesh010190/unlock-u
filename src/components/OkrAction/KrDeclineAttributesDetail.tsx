@@ -78,43 +78,44 @@ export const KrDeclineAttributesDetail: React.FC<any> = (props) => {
 	}, []);
 
 	return (
-		<Box className='okr-drawer-content'>
-			<Box className='okr-drawer-content-inner'>
-				<form className='okr-attributes-form kr-decline-form' noValidate autoComplete='off'>
-					<Box className='decline-kr-row user-message-info'>
-						{sourceContributor && sourceContributor?.imagePath ? (
-							<Avatar alt={getFullName(sourceContributor)} src={sourceContributor?.imagePath} className='user-img' />
-						) : sourceContributor ? (
-							<Avatar
-								className='user-img'
-								style={{
-									backgroundColor: getRandomBackgroundColor(sourceContributor?.backGroundColorCode),
-									color: getRandomColor(sourceContributor?.colorCode),
-								}}
-							>
-								{getUserName(sourceContributor)}
-							</Avatar>
-						) : (
-							<></>
-						)}
-						<Box className='user-info'>
+		<Box className='drawer-inner-content'>
+			<Box className='drawer-title-panel'>
+				<form className='drawer-form-fields kr-decline-form' noValidate autoComplete='off'>
+					<Box className='drawer-content-head user-info'>
+						<Box className='user-img'>
+							{sourceContributor && sourceContributor?.imagePath ? (
+								<Avatar alt={getFullName(sourceContributor)} src={sourceContributor?.imagePath} />
+							) : sourceContributor ? (
+								<Avatar
+									style={{
+										backgroundColor: getRandomBackgroundColor(sourceContributor?.backGroundColorCode),
+										color: getRandomColor(sourceContributor?.colorCode),
+									}}
+								>
+									{getUserName(sourceContributor)}
+								</Avatar>
+							) : (
+								<></>
+							)}
+						</Box>
+						<Box className='user-info-details'>
 							<Typography variant='h4'>{sourceContributor ? getFullName(sourceContributor) : ''}</Typography>
-							<Typography variant='body2'>{`${sourceContributor?.designation}`}</Typography>
+							<Typography variant='subtitle2'>{`${sourceContributor?.designation}`}</Typography>
 						</Box>
 					</Box>
 					{orphanKRData?.assignmentTypeId === Enums.TWO ? (
-						<Box className='decline-kr-row'>
+						<Box className='drawer-input-field'>
 							<FormLabel component='legend'>Objective</FormLabel>
 							<Typography>{orphanKRData?.objectiveName}</Typography>
 						</Box>
 					) : (
 						<></>
 					)}
-					<Box className='decline-kr-row'>
+					<Box className='drawer-input-field'>
 						<FormLabel component='legend'>Key Result</FormLabel>
 						<Typography>{orphanKRData?.keyDescription}</Typography>
 					</Box>
-					<Box className='kr-field-row kr-measure-unit'>
+					<Box className='drawer-input-field kr-measure-unit'>
 						<FormLabel component='legend'>Assigned progress</FormLabel>
 						<Box display='flex'>
 							<OKRButton
@@ -141,7 +142,7 @@ export const KrDeclineAttributesDetail: React.FC<any> = (props) => {
 								<></>
 							) : (
 								<Box className='kr-metrics-fileds'>
-									<Box className='kr-metrics-fileds-wrap'>
+									<Box className='kr-metrics-fileds-inner'>
 										<Box className='current-value'>
 											<FormLabel component='legend'>Current</FormLabel>
 											<Box className='currency-icon-wrap'>
@@ -190,34 +191,33 @@ export const KrDeclineAttributesDetail: React.FC<any> = (props) => {
 						<AnimatedIcon className='' width='358' type='image/svg+xml' alt='Decline' imagePath={DeclineImage} />
 					</Box> */}
 					{sourceContributor && sourceContributor?.krAssignerMessage && (
-						<Box className='message-trail'>
+						<Box className='message-trail drawer-input-field'>
 							<Typography className='message-trail-label'>Message</Typography>
 							<List className='message-trail-first-label' component='ul'>
 								<ListItem className='first-label-row'>
-									<Box className='user-message-info'>
-										{sourceContributor?.imagePath ? (
-											<Avatar
-												alt={getFullName(sourceContributor)}
-												src={sourceContributor?.imagePath}
-												className='user-img'
-											/>
-										) : (
-											<Avatar
-												className='user-img'
-												style={{
-													backgroundColor: getRandomBackgroundColor(sourceContributor?.backGroundColorCode),
-													color: getRandomColor(sourceContributor?.colorCode),
-												}}
-											>
-												{getUserName(sourceContributor)}
-											</Avatar>
-										)}
-										<Box className='user-info'>
+									<Box className='user-info'>
+										<Box className='user-img'>
+											{sourceContributor?.imagePath ? (
+												<Avatar alt={getFullName(sourceContributor)} src={sourceContributor?.imagePath} />
+											) : (
+												<Avatar
+													style={{
+														backgroundColor: getRandomBackgroundColor(sourceContributor?.backGroundColorCode),
+														color: getRandomColor(sourceContributor?.colorCode),
+													}}
+												>
+													{getUserName(sourceContributor)}
+												</Avatar>
+											)}
+										</Box>
+										<Box className='user-info-details'>
 											<Typography variant='h4'>{getFullName(sourceContributor)}</Typography>
-											<Typography variant='body2'>{`${sourceContributor?.designation}`}</Typography>
-											<Typography variant='body2'>{`Received on ${getMonthDate(
-												sourceContributor?.createdOnAssigner || new Date()
-											)}`}</Typography>
+											<Box className='user-info-list'>
+												<Typography variant='subtitle2'>{`${sourceContributor?.designation}`}</Typography>
+												<Typography variant='subtitle2'>{`Received on ${getMonthDate(
+													sourceContributor?.createdOnAssigner || new Date()
+												)}`}</Typography>
+											</Box>
 										</Box>
 									</Box>
 									<Box className='user-message-description'>
@@ -227,7 +227,8 @@ export const KrDeclineAttributesDetail: React.FC<any> = (props) => {
 							</List>
 						</Box>
 					)}
-					<Box className='kr-field-row'>
+
+					<Box className='drawer-input-field'>
 						<TextField
 							className='kr-text-field'
 							value={declineMessage}

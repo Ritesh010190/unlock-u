@@ -9,7 +9,7 @@ import { SearchIcon } from '../../svg/CommonSvgIcon';
 import { LeaderIcon } from '../../svg/formElementIcons';
 import { CameraIcon, NoOrgImgIcon } from '../../svg/CommonSvgIcon';
 import { ErrorIcon, TeamsIcon } from '../../svg/formElementIcons';
-import '../../styles/textInlineEdit.scss';
+import '../.././../../styles/pages/admin/textInlineEdit.scss';
 import { QuickSearchPopover } from '../../CommonComponent/QuickSearchPopover';
 import { getUserName } from '../../../../config/utils';
 import AvatarEditor from 'react-avatar-editor';
@@ -77,7 +77,7 @@ export const AddTeamForm: React.FC<any> = (props) => {
 	return (
 		<Fragment>
 			<Tabs
-				className='admin-tabs drawer-tabs'
+				className='okr-tabs drawer-tabs'
 				value={selectedAddNewUserTab}
 				onChange={handleTabChange}
 				aria-label='Admin Tabs'

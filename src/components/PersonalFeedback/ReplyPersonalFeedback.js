@@ -19,6 +19,7 @@ import Slider from '@material-ui/core/Slider';
 import { getTime, getUserName } from '../../config/utils';
 import AlertDialog from '../Common/Dialog';
 import { labels, marks } from '../../config/constant';
+import { ErrorIcon } from '../Admin/svg/formElementIcons';
 
 export const ReplyPersonalFeedback = (props) => {
 	const {
@@ -233,12 +234,14 @@ export const ReplyPersonalFeedback = (props) => {
 							)}
 						</ListItemAvatar>
 						<ListItemText
-							primary={`${data.firstName} ${data.lastName}`}
+							primary={
+								<Typography variant='h4'>
+									{data.firstName} {data.lastName}
+								</Typography>
+							}
 							secondary={
 								<Fragment>
-									<Typography component='small' variant='body2'>
-										{getTime(data.date)}
-									</Typography>
+									<Typography variant='subtitle2'>{getTime(data.date)}</Typography>
 								</Fragment>
 							}
 						/>
@@ -252,39 +255,39 @@ export const ReplyPersonalFeedback = (props) => {
 										{Boolean(data.criteriaName)
 											? data.criteriaName
 											: Boolean(data.feedbackCriteriaName)
-												? data.feedbackCriteriaName
-												: ''}
+											? data.feedbackCriteriaName
+											: ''}
 									</InputLabel>
 									{data.criteriaTypeId === 1 ? (
 										<Box className='praise-area'>
 											{Boolean(data.criteriaFeedbackMappingResponses) &&
-												data.criteriaFeedbackMappingResponses &&
-												data.criteriaFeedbackMappingResponses.length
+											data.criteriaFeedbackMappingResponses &&
+											data.criteriaFeedbackMappingResponses.length
 												? data.criteriaFeedbackMappingResponses.map((praise) => (
-													<FeedbackPraiseRatingComponent
-														name={`feedbackPraise-${praise.criteriaName}`}
-														label={`${praise.criteriaName}`}
-														criteriaMasterId={praise.criteriaMasterId}
-														disable={true}
-														defaultValue={praise.score}
-													/>
-												))
+														<FeedbackPraiseRatingComponent
+															name={`feedbackPraise-${praise.criteriaName}`}
+															label={`${praise.criteriaName}`}
+															criteriaMasterId={praise.criteriaMasterId}
+															disable={true}
+															defaultValue={praise.score}
+														/>
+												  ))
 												: ''}
 										</Box>
 									) : (
 										<Box className='growth-opportuniy-area'>
 											{Boolean(data.criteriaFeedbackMappingResponses) &&
-												data.criteriaFeedbackMappingResponses &&
-												data.criteriaFeedbackMappingResponses.length
+											data.criteriaFeedbackMappingResponses &&
+											data.criteriaFeedbackMappingResponses.length
 												? data.criteriaFeedbackMappingResponses.map((growthOpportunity) => (
-													<FeedbackGrowthOpportunity
-														name={`feedbackGO-${growthOpportunity.criteriaName}`}
-														label={`${growthOpportunity.criteriaName}`}
-														criteriaMasterId={growthOpportunity.criteriaMasterId}
-														disable={true}
-														defaultValue={growthOpportunity.score}
-													/>
-												))
+														<FeedbackGrowthOpportunity
+															name={`feedbackGO-${growthOpportunity.criteriaName}`}
+															label={`${growthOpportunity.criteriaName}`}
+															criteriaMasterId={growthOpportunity.criteriaMasterId}
+															disable={true}
+															defaultValue={growthOpportunity.score}
+														/>
+												  ))
 												: ''}
 										</Box>
 									)}
@@ -308,23 +311,26 @@ export const ReplyPersonalFeedback = (props) => {
 						</ListItem>
 						{Boolean(data) && data?.feedbackComments && data.feedbackComments.length
 							? data.feedbackComments.map((comment) => (
-								<ListItem alignItems='flex-start' key={`comment${comment.commentId}`}>
-									<ListItemAvatar>
-										{comment.imagePath ? <Avatar src={comment.imagePath} /> : <Avatar>{getUserName(comment)}</Avatar>}
-									</ListItemAvatar>
-									<ListItemText
-										primary={`${comment.firstName} ${comment.lastName}`}
-										secondary={
-											<Fragment>
-												<Typography component='small' variant='body2'>
-													{getTime(comment.createdOn)}
+									<ListItem alignItems='flex-start' key={`comment${comment.commentId}`}>
+										<ListItemAvatar>
+											{comment.imagePath ? <Avatar src={comment.imagePath} /> : <Avatar>{getUserName(comment)}</Avatar>}
+										</ListItemAvatar>
+										<ListItemText
+											primary={
+												<Typography variant='h4'>
+													{' '}
+													{comment.firstName} {comment.lastName}{' '}
 												</Typography>
-												<Typography component='span'>{comment.comment}</Typography>
-											</Fragment>
-										}
-									/>
-								</ListItem>
-							))
+											}
+											secondary={
+												<Fragment>
+													<Typography variant='subtitle2'>{getTime(comment.createdOn)}</Typography>
+													<Typography component='span'>{comment.comment}</Typography>
+												</Fragment>
+											}
+										/>
+									</ListItem>
+							  ))
 							: ''}
 						{isReply ? (
 							<form className='okr-form-fields' noValidate autoComplete='off'>
@@ -337,28 +343,45 @@ export const ReplyPersonalFeedback = (props) => {
 										)}
 									</ListItemAvatar>
 									<ListItemText
-										primary={`${userDetail.firstName} ${userDetail.lastName}`}
+										primary={
+											<Typography variant='h4'>
+												{userDetail.firstName} {userDetail.lastName}
+											</Typography>
+										}
 										secondary={
 											<Fragment>
-												<FormControl className='feedback-message' variant='outlined' style={{ width: '100%' }}>
+												<FormControl
+													className='feedback-message helperText-bottom'
+													variant='outlined'
+													style={{ width: '100%' }}
+												>
 													<TextField
 														placeholder={t('typeMessageHere')}
 														inputProps={{ 'aria-label': t('FeedbackViewAriaLabel') }}
 														onChange={setMessageValue}
 														error={Boolean(replyFormData) && replyFormData.isError}
-														helperText={Boolean(replyFormData) && replyFormData.isError ? t('enterValidMessage') : ''}
+														helperText={
+															Boolean(replyFormData) && replyFormData.isError ? (
+																<>
+																	<ErrorIcon />
+																	{t('enterValidMessage')}
+																</>
+															) : (
+																''
+															)
+														}
 													/>
 												</FormControl>
 											</Fragment>
 										}
 									/>
 								</ListItem>
-								<div className='okr-form-action'>
-									<Button className='cancel-btn btn2' color='primary' onClick={handleCancelReplyFeedback}>
+								<Box className='okr-form-action'>
+									<Button className='cancel-btn btn-link' color='primary' onClick={handleCancelReplyFeedback}>
 										{t('cancel')}
 									</Button>
 									<Button
-										className='submitBtn btn1'
+										className='submitBtn btn-primary'
 										type='submit'
 										color='primary'
 										onClick={handleSendReplyFeedback}
@@ -366,16 +389,16 @@ export const ReplyPersonalFeedback = (props) => {
 									>
 										{t('send')}
 									</Button>
-								</div>
+								</Box>
 							</form>
 						) : (
 							<ListItem className='okr-form-action-wrap'>
 								<Box className='okr-form-action'>
-									<Button className='request-btn btn4' color='primary' onClick={handleRequestOneOnOne}>
+									<Button className='request-btn' color='primary' onClick={handleRequestOneOnOne}>
 										{t('viewrequestOnetoOne')}
 									</Button>
 									<Button
-										className='submitBtn btn1 test-reply-comp'
+										className='submitBtn btn-primary '
 										type='submit'
 										color='primary'
 										onClick={handleReplyToFeedback}

@@ -5,15 +5,15 @@ import { useTranslation } from 'react-i18next';
 import { AddIconSvg, EditIcon } from '../../../config/svg/CommonSvg';
 import { formatDate, getCurrencyIcon, getFullName } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
-import { AddEditContributorDetail } from '../../V2/Goals/TeamsKr/AddEditContributorDetail';
-import { ManageContributorList } from '../../V2/Goals/TeamsKr/ManageContributorList';
+import { AddEditContributorDetail } from '../../Goals/TeamsKr/AddEditContributorDetail';
+import { ManageContributorList } from '../../Goals/TeamsKr/ManageContributorList';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { useSnackbar } from 'notistack';
-import { TeamsKr } from '../../V2/Goals/TeamsKr/TeamsKr';
+import { TeamsKr } from '../../Goals/TeamsKr/TeamsKr';
 import { UserAvatarGroup } from '../UserAvatarGroup';
 import moment from 'moment';
 import AlertDialog from '../Dialog';
-import { IndividualKr } from '../../V2/Goals/IndividualKr/IndividualKr';
+import { IndividualKr } from '../../Goals/IndividualKr/IndividualKr';
 import { assignOkr } from '../../Admin/AdminConstant';
 import { checkPermission } from '../../../config/rolePermission';
 
@@ -95,7 +95,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 	const [addContributorOpen, setAddContributorOpen] = useState<boolean>(false);
 	const [selectedContributorDetails, setSelectedContributorDetails] = useState<any>(contributorObject);
 	const [showTeamsOkr, setShowTeamsOkr] = useState<boolean>(false);
-	const [customStyle, setCustomStyle] = useState<Boolean>(false);
+	// const [customStyle, setCustomStyle] = useState<Boolean>(false);
 	const [isButtonDisable, setIsButtonDisable] = useState<boolean>(false);
 	const [isListEnabled, setIsListEnabled] = useState<boolean>(false);
 	const [selectedValues, setSelectedValues] = React.useState<any>([]);
@@ -139,7 +139,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 	const onHandleAddUserClick = (event: any) => {
 		if (goalTypeId === 2 || isContributorOnly === true) {
 			prepareIndividualData();
-			setCustomStyle(false);
+			// setCustomStyle(false);
 			setAddContributorAnchorEl(addContributorAnchorEl ? null : event.currentTarget);
 			setAddContributorOpen(true);
 		} else {
@@ -876,7 +876,9 @@ export const AssignContributors: React.FC<any> = (props) => {
 			) : (
 				getTeamData() !== '' && (
 					<Box className='kr-no-contributors-text'>
-						<Typography>{t('ifNoContributors')}</Typography>
+						<Typography variant='subtitle1'>
+							<em>{t('ifNoContributors')}</em>
+						</Typography>
 					</Box>
 				)
 			)}

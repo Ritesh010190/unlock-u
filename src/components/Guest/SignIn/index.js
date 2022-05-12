@@ -5,7 +5,7 @@ import {
 	removeLocalStorageItem,
 	setLocalStorageItem,
 } from '../../../services/StorageService';
-import '../../../styles/login.scss';
+import '../../../styles/pages/login/login.scss';
 import { HOME, ORGANIZATIONS, LOGOUT_INITIATOR_URL } from '../../../config/app-url';
 import { loginRequest } from '../../../config/azureAuthConfig';
 import { AuthenticatedTemplate, UnauthenticatedTemplate, useMsal, useIsAuthenticated } from '@azure/msal-react';

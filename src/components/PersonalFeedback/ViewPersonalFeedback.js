@@ -100,9 +100,17 @@ const ViewPersonalFeedback = (props) => {
 
 	return (
 		<Fragment>
-			<Box className='pf-filter-actions' display='flex' justifyContent='space-between' alignItems='center'>
+			<Box className='pf-filter-actions'>
 				{(Boolean(viewPFList) && viewPFList.length > 0) || (Boolean(searchFeedback) && searchFeedback.trim()) ? (
 					<Box className='search-btn'>
+						<InputBase
+							className={searchFeedback.trim() ? 'Mui-focused' : ''}
+							placeholder={`${t('OrgHeaderSearch')}…`}
+							value={searchFeedback}
+							inputProps={{ 'aria-label': t('OrgHeaderSearch') }}
+							onChange={(e) => handleChange(e)}
+							onKeyDown={(e) => searchClicked(e)}
+						/>
 						<Box className='search-icon'>
 							{Boolean(searchFeedback) && searchFeedback.trim() ? (
 								<Box
@@ -119,14 +127,6 @@ const ViewPersonalFeedback = (props) => {
 								<SearchIcon />
 							)}
 						</Box>
-						<InputBase
-							className={searchFeedback.trim() ? 'Mui-focused' : ''}
-							placeholder={`${t('OrgHeaderSearch')}…`}
-							value={searchFeedback}
-							inputProps={{ 'aria-label': t('OrgHeaderSearch') }}
-							onChange={(e) => handleChange(e)}
-							onKeyDown={(e) => searchClicked(e)}
-						/>
 					</Box>
 				) : (
 					<></>
@@ -178,10 +178,10 @@ const ViewPersonalFeedback = (props) => {
 									onClick={() => expandViewFeedbackDetails(data)}
 								>
 									<Box className='comments-top' display='flex' justifyContent='space-between'>
-										<Typography variant='body2'>
+										<Typography variant='h6'>
 											{t('giveForGivenBy')}: {data.firstName} {data.lastName}
 										</Typography>
-										<Typography variant='body2'>{getTime(data.date)}</Typography>
+										<Typography variant='h6'>{getTime(data.date)}</Typography>
 									</Box>
 									<Typography>{data.sharedRemark}</Typography>
 								</Box>
@@ -192,14 +192,16 @@ const ViewPersonalFeedback = (props) => {
 			) : loader ? (
 				<Typography></Typography>
 			) : (
-				<Box className='search-no-record ' display='flex' justifyContent='center'>
+				<Box className='search-no-record-global' display='flex' justifyContent='center'>
 					<Box className='no-record-message'>
 						{(Boolean(viewPFList) && viewPFList.length > 0) || (Boolean(searchFeedback) && searchFeedback.trim()) ? (
 							<Fragment>
 								<Typography variant='h2' component='h2'>
 									{t('CommonOOPS')}
 								</Typography>
-								<Typography variant='h3'>{t('globalSearchNoRecord')}</Typography>
+								<Typography variant='h6' className='no-sentence-case'>
+									{t('globalSearchNoRecord')}
+								</Typography>
 							</Fragment>
 						) : (
 							<Typography variant='h2' component='h2'>

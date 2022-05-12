@@ -1,10 +1,11 @@
 import React, { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSnackbar } from 'notistack';
-import { Button, FormControl, TextField, Typography } from '@material-ui/core';
+import { Button, FormControl, TextField, Typography, Box } from '@material-ui/core';
 import AssignContributor from '../OkrAction/AssignContributor';
 import { formatDate, getQuarterStartEnd } from '../../config/utils';
 import { getLocalStorageItem } from '../../services/StorageService';
+import { ErrorIcon } from '../Admin/svg/formElementIcons';
 
 const RequestOneOnOne = (props) => {
 	const {
@@ -188,8 +189,14 @@ const RequestOneOnOne = (props) => {
 	};
 
 	return (
-		<form className='okr-form-fields' noValidate autoComplete='off'>
-			<FormControl className='assign-contributor' variant='outlined' style={{ width: '100%' }}>
+		<form className='okr-form-fields feedback-drawer' noValidate autoComplete='off'>
+			<FormControl
+				className={`drawer-field-bottom ${
+					Boolean(goal) && goal.contributors && goal.contributors.length === 0 && formData.submit ? 'error-search' : ''
+				}`}
+				variant='outlined'
+				style={{ width: '100%' }}
+			>
 				<AssignContributor
 					{...props}
 					goal={goal}
@@ -199,7 +206,8 @@ const RequestOneOnOne = (props) => {
 					fieldLabel={t('requestOneOnOneForLabelPF')}
 				/>
 				{Boolean(goal) && goal.contributors && goal.contributors.length === 0 && formData.submit ? (
-					<Typography variant='caption' color='error'>
+					<Typography variant='caption' className='error-field'>
+						<ErrorIcon />
 						{t('selectEmployee')}
 					</Typography>
 				) : (
@@ -209,7 +217,7 @@ const RequestOneOnOne = (props) => {
 
 			<TextField
 				style={{ width: '100%' }}
-				className='feedback-message'
+				className='feedback-message helperText-bottom'
 				label={t('requestOneOnOneForTextPF')}
 				multiline
 				rows={4}
@@ -218,21 +226,30 @@ const RequestOneOnOne = (props) => {
 				inputRef={callbackRef}
 				onChange={setMessageValue}
 				error={formData.submit && formData.message.trim() === ''}
-				helperText={formData.submit && formData.message.trim() === '' ? t('enterValidMessage') : ''}
+				helperText={
+					formData.submit && formData.message.trim() === '' ? (
+						<>
+							<ErrorIcon />
+							{t('enterValidMessage')}
+						</>
+					) : (
+						''
+					)
+				}
 			/>
-			<div className='okr-form-action feedback-action'>
-				<Button className='cancel-btn btn2' onClick={(event) => submitRequest(event, 2)} color='primary'>
+			<Box className='okr-form-action feedback-action'>
+				<Button className='cancel-btn btn-link' onClick={(event) => submitRequest(event, 2)} color='primary'>
 					{t('cancel')}
 				</Button>
 				<Button
-					className='submitBtn btn1'
+					className='submitBtn btn-primary'
 					onClick={(event) => submitRequest(event, 1)}
 					color='primary'
 					disabled={formData.message.trim() === '' || goal.contributors.length === 0 || loader}
 				>
 					{t('send')}
 				</Button>
-			</div>
+			</Box>
 		</form>
 	);
 };

@@ -1,5 +1,5 @@
 import React from 'react';
-import '../../styles/login.scss';
+import '../../styles/pages/login/login.scss';
 import {
 	Typography,
 	FormControl,
@@ -92,7 +92,7 @@ function CustomDomainLogin() {
 							/>
 
 							<Link to='/login'>
-								<Button className='btn1 login-btn'>{t('logIn')}</Button>
+								<Button className='btn-primary login-btn'>{t('logIn')}</Button>
 							</Link>
 						</form>
 						<div className='forget-pass'>

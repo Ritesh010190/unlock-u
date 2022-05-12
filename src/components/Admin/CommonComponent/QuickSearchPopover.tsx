@@ -3,7 +3,7 @@ import { Avatar, Box, Chip, ClickAwayListener, Paper, Typography } from '@materi
 import { OKRButton } from '../../Common/OKRButton';
 import { useTranslation } from 'react-i18next';
 import { ErrorIcon, LeaderIcon } from '../svg/formElementIcons';
-import { SearchUserPopover } from '../../V2/Goals/SearchUserPopover';
+import { SearchUserPopover } from '../../Common/SearchUserPopover';
 import { SearchUsers } from '../../Common/SearchUsers';
 import { CrossIcon } from '../svg/CommonSvgIcon';
 import { getUserName } from '../../../config/utils';

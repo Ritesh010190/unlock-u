@@ -2,7 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { AppBar, Box, List, ListItem, Toolbar, Typography } from '@material-ui/core';
 import { Logo } from '../../config/svg/GlobalSvg';
-import '../../styles/staticPage.scss';
+import '../../styles/pages/static-pages/staticPage.scss';
 import { Link } from 'react-router-dom';
 
 export default function TermsOfUse() {

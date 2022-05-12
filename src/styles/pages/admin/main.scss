@@ -1,0 +1,273 @@
+@import url('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,500;0,600;0,700;0,900;1,400&display=swap');
+
+@import '../../../styles/sass-utils/variables';
+
+@import './popperMenu.scss';
+@import './tabsHeader.scss';
+@import './overwrite.scss';
+
+.main-wrapper {
+	max-width: 100%;
+	min-height: calc(100vh + 3em);
+	padding: $header-height 0 3em;
+	position: relative;
+	z-index: 1;
+	.page-content-wrapper {
+		.admin-role-tab,
+		.admin-user-tab {
+			padding: 0 60px; /* Temproraly added this css on admin-role-tab later it will move globally on page-content wrapper */
+		}
+	}
+}
+
+/*matrial overwrite css*/
+body.admin-body-class {
+	.MuiChip-root {
+		background: $color-bg-tag;
+		min-height: 16px;
+		min-width: 3.0625em;
+		@include border-radius(10px);
+		padding: 2px 7px 2px;
+		height: auto;
+		.MuiChip-label {
+			font-size: $font-size-subtitle2;
+			font-family: $font-family-lato-bold;
+			line-height: $line-height3;
+			padding: 0px;
+			display: block;
+			text-align: center;
+			text-transform: uppercase;
+		}
+		&.chip-star {
+			position: relative;
+			padding-right: 14px;
+			sup {
+				position: absolute;
+				right: 7px;
+				top: 0;
+			}
+		}
+		&.chip-avatar {
+			padding: 0px 7px 0 0;
+			border-radius: 100px;
+			max-width: 200px;
+			background: $color-secondary2;
+			.MuiChip-avatar {
+				margin: 0px 9px 0 0px;
+				border: 1.4px solid $color-white;
+				color: $color-threshold;
+				background: $color-secondary2;
+				font-family: $font-family-lato-bold;
+				font-size: $font-size-subtitle2;
+				line-height: 24px;
+				width: 26px;
+				height: 26px;
+				.MuiAvatar-img {
+					@include border-radius(100%);
+				}
+			}
+			.MuiChip-deleteIcon {
+				display: flex;
+				@include align-items(center);
+				@include justify-content(center);
+				margin: 0 0 0 7px;
+				width: 16px;
+				height: 16px;
+				svg {
+					width: 8px;
+					height: 8px;
+					path {
+						stroke: $color-primary2;
+						stroke-width: 3px;
+					}
+				}
+				&:hover {
+					svg {
+						path {
+							fill: $color-text-info;
+							stroke: $color-text-info;
+						}
+					}
+				}
+			}
+			.MuiChip-label {
+				font-size: $font-size-h6;
+				line-height: $line-height5;
+				color: $color-threshold;
+				margin: 0;
+			}
+		}
+	}
+}
+body.admin-body-class {
+	/**information message css start here**/
+	.information-message {
+		position: absolute;
+		width: 100%;
+		left: 0;
+		top: 0;
+		padding: 0.3125em 3.75em;
+		background: $color-bg-info;
+		@include animation(slideUp 0.8s);
+		.MuiTypography-h6 {
+			@include inline-flex;
+			@include align-items(center);
+			color: $color-text-info;
+			text-transform: initial;
+			line-height: 14px;
+			svg {
+				margin-right: 0.25em;
+				path {
+					fill: $color-text-info;
+				}
+			}
+		}
+	}
+
+	.no-records-area {
+		@include flex;
+		@include justify-content(center);
+		padding: 100px 60px;
+		min-height: calc(100vh - 165px);
+		background-image: url(../../../images/blank-screen-bg2.svg), url(../../../images/blank-screen-bg.svg);
+		background-position: left bottom, center bottom;
+		background-repeat: no-repeat, no-repeat;
+		.no-record-message {
+			@include flex;
+			flex-direction: column;
+			@include align-items(center);
+			.MuiTypography-h2 {
+				padding-bottom: 0.25em;
+			}
+			.get-started-card {
+				padding: 1em 1em 0.875em;
+				margin-top: 2.25em;
+				max-width: 450px;
+				@include flex;
+				@include align-items(center);
+				background: $color-white;
+				border: 1.4px solid $color-border-tile;
+				@include border-radius(6px);
+				.add-user-img {
+					margin: 0 14px -22px -50px;
+				}
+				.MuiTypography-h4 {
+					padding-bottom: 0.375em;
+					color: $color-primary2-light6;
+				}
+				.MuiLink-root {
+					@include flex;
+					@include align-items(center);
+					text-transform: uppercase;
+					color: $color-primary1;
+					font-size: $font-size-h6;
+					font-family: $font-family-lato-bold;
+					text-decoration: none;
+					svg {
+						margin-right: 0.25em;
+					}
+				}
+			}
+			.or-separator {
+				margin: 1.875em 0;
+				padding: 0 50px;
+				position: relative;
+				opacity: 0.5;
+				&:before,
+				&:after {
+					content: '';
+					position: absolute;
+					top: 10px;
+					width: 40px;
+					height: 2px;
+					background: $color-secondary1;
+				}
+				&:before {
+					left: 0;
+				}
+				&:after {
+					right: 0;
+				}
+			}
+		}
+	}
+
+	/**default dialog box css start here**/
+	.default-dialog {
+		z-index: 9991 !important;
+		.MuiDialog-paper {
+			@include panel-shadow;
+			@include border-radius(6px);
+			padding: 1.5em 1.25em 1.25em;
+			min-width: 432px;
+			max-width: 432px;
+			.MuiDialogContent-root {
+				padding: 0;
+				text-align: left;
+				max-width: 75%;
+				@include animation(fade-in 1.8s);
+				svg {
+					margin-bottom: 0.625em;
+				}
+				p {
+					padding-bottom: 2em;
+					margin: 0;
+				}
+			}
+		}
+		/** dialog box css start here**/
+		&.delete-dialog-box {
+			.MuiDialog-paper {
+				@include custom-scrollbar;
+				.MuiDialogContent-root {
+					max-width: 100%;
+					overflow-y: initial;
+					.delete-dialog-inner {
+						padding-bottom: 2.5em;
+						p {
+							margin: 0px;
+							padding-bottom: 0;
+							strong {
+								font-family: $font-family-lato-bold;
+							}
+						}
+						.delete-confirm-text {
+							padding-bottom: 2.5em;
+							padding-right: 0.625em;
+						}
+						.delete-confirm-text-field {
+							.MuiTextField-root {
+								width: 100%;
+								margin-top: 0.75em;
+								.MuiInputBase-root {
+									padding-left: 10px;
+									padding-right: 10px;
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+.admin-org-tab {
+	.organization-wrapper {
+		.navbar {
+			padding-left: 60px !important;
+			padding-right: 60px !important;
+		}
+		.rd3t-tree-container.rd3t-grabbable {
+			padding-left: 20px !important;
+			padding-right: 20px !important;
+		}
+	}
+}
+
+.search-not-found {
+	text-align: center;
+	object {
+		margin-bottom: 2em;
+	}
+}

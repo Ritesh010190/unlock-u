@@ -1,0 +1,54 @@
+.user-info {
+	@include flex;
+	@include align-items(flex-start);
+	.user-img {
+		margin-right: 10px;
+		.MuiAvatar-root {
+			margin-top: 0.3125em;
+			width: 30px;
+			height: 30px;
+		}
+	}
+	.user-info-list {
+		@include flex;
+		.MuiTypography-root {
+			&:last-child {
+				margin-left: 0.5em;
+				&::before {
+					content: '';
+					background: $color-bg-dot;
+					width: 4px;
+					height: 4px;
+					border-radius: 5px;
+					display: inline-block;
+					vertical-align: middle;
+					margin-right: 0.5em;
+				}
+			}
+		}
+	}
+	&.user-info-ellipsis {
+		.user-info-details {
+			h4,
+			p {
+				max-width: 190px;
+				text-overflow: ellipsis;
+				white-space: nowrap;
+				overflow: hidden;
+			}
+		}
+	}
+	&.user-team-info {
+		.MuiAvatar-root {
+			width: 36px;
+			height: 30px;
+			@include border-radius(168px);
+		}
+		.user-info-details {
+			// @include flex;
+			// flex-direction: column;
+			// @include justify-content(center);
+			// min-height: 36px;
+		}
+	}
+}

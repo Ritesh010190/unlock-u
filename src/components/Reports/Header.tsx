@@ -6,13 +6,13 @@ import { HeaderTabs } from './HeaderTabs';
 export const Header: React.FC<any> = (props) => {
 	const { tabSelected, setTabSelectedTeam } = props;
 	const [anchorEl, setAnchorEl] = useState(null);
-	const [open, setOpen] = useState<boolean>(false);
+	// const [open, setOpen] = useState<boolean>(false);
 	const history = useHistory();
 
 	useEffect(() => {
 		if (tabSelected) {
 			setAnchorEl(null);
-			setOpen(false);
+			// setOpen(false);
 		}
 	}, [tabSelected]);
 	useEffect(() => {

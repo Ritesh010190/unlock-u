@@ -2,7 +2,6 @@ import { Box, Collapse, Switch, TextField, Typography, Tabs, Tab, Grid, Tooltip 
 import React, { useState, Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@material-ui/core';
-import '../styles/formElements.scss';
 import { AddIconSvg, DashIcon } from './../svg/CommonSvgIcon';
 import { UserAvatarGroup } from '../CommonComponent/UserAvatarGroup';
 import { ManageUserDrawerForm } from './ManageUserDrawerForm';
@@ -44,12 +43,7 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 
 	return (
 		<Fragment>
-			<Tabs
-				className='admin-tabs drawer-tabs'
-				value={selectedRoleTab}
-				onChange={handleTabChange}
-				aria-label='Admin Tabs'
-			>
+			<Tabs className='okr-tabs drawer-tabs' value={selectedRoleTab} onChange={handleTabChange} aria-label='Admin Tabs'>
 				<Tab label={isEditRole ? t('editRoleDetails') : t('roleDetail')} value={0} {...a11yProps(0)} />
 				{(assignedUser.length > 0 || props.isEditRole) && (
 					<Tab
@@ -110,7 +104,7 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 									{t('objectiveDescLabel')}
 								</Button>
 								<Collapse in={collape}>
-									<Box className='drawer-desc-field'>
+									<Box className='drawer-desc-field editior-pane'>
 										<SfEditor
 											isDisabled={
 												roleData.roleId > 0

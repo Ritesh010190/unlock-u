@@ -20,10 +20,11 @@ GAinitialize(process.env.REACT_APP_GOOGLE_ANALYTICS);
 const App = (props) => {
 	useEffect(() => {
 		GApageView(window.location.pathname + window.location.search);
+		console.log = console.warn = console.error = () => {};
 	}, []);
 	const theme = createTheme({
 		typography: {
-			fontFamily: ['DM Sans', 'sans-serif'].join(','),
+			fontFamily: ['Lato-Regular'].join(','),
 		},
 	});
 	const { t } = useTranslation();
@@ -32,8 +33,7 @@ const App = (props) => {
 			<MsalProvider instance={msalInstance}>
 				<ThemeProvider theme={theme}>
 					{!(window !== window.parent && !window.opener) && <AppRoutes {...props} t={t} />}
-				
-					
+
 					<div className='screenlock-message'>
 						<Box className='screenlock-img'>
 							<img src={ResponsiveImg} alt='responsive' />

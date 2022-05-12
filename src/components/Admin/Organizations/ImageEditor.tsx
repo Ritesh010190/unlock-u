@@ -1,20 +1,20 @@
-import React, { Fragment, useState, useRef } from 'react';
+import React, { Fragment, useState } from 'react';
 import { useSnackbar } from 'notistack';
-import { Button, Box, Slider, IconButton, Typography, Icon } from '@material-ui/core';
+import { Box, Slider, IconButton, Typography, Icon } from '@material-ui/core';
 import RefreshIcon from '@material-ui/icons/Refresh';
 import AvatarEditor from 'react-avatar-editor';
 import { useTranslation } from 'react-i18next';
 import AlertDialog from '../../Common/Dialog';
-import { createUUID } from '../../../config/utils';
+// import { createUUID } from '../../../config/utils';
 import { DeleteIcon } from '../svg/CommonSvgIcon';
-import '../styles/imageEditor.scss';
+import '../../../styles/pages/admin/imageEditor.scss';
 
 export const ImageEditor: React.FC<any> = (props) => {
 	const {
 		handleFileChange,
-		showImageEditor,
+		// showImageEditor,
 		removeLogo,
-		updateImageDataImagePath,
+		// updateImageDataImagePath,
 		image,
 		setImage,
 		avatarEditorRef,
@@ -24,7 +24,7 @@ export const ImageEditor: React.FC<any> = (props) => {
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
 	const [modalOpen, setModalOpen] = useState(false);
-	const [imageName, setImageName] = useState('');
+	// const [imageName, setImageName] = useState('');
 	const [sliderValue, setSliderValue] = React.useState(1);
 	const [straightenValue, setStraightenValue] = useState(0);
 	// const [uploadingPic, setUploadingPic] = useState(false);
@@ -49,7 +49,7 @@ export const ImageEditor: React.FC<any> = (props) => {
 					event.target.value = '';
 				} else {
 					handleFileChange(event, file);
-					setImageName(file.name);
+					// setImageName(file.name);
 					setImage(file);
 					event.target.value = '';
 				}
@@ -70,43 +70,6 @@ export const ImageEditor: React.FC<any> = (props) => {
 		setSliderValue(1);
 		setStraightenValue(0);
 	};
-	// const DataURIToBlob = (dataURI: any) => {
-	// 	const splitDataURI = dataURI.split(',');
-	// 	const byteString = splitDataURI[0].indexOf('base64') >= 0 ? atob(splitDataURI[1]) : decodeURI(splitDataURI[1]);
-	// 	const mimeString = splitDataURI[0].split(':')[1].split(';')[0];
-
-	// 	const ia = new Uint8Array(byteString.length);
-	// 	for (let i = 0; i < byteString.length; i++) ia[i] = byteString.charCodeAt(i);
-
-	// 	return new Blob([ia], { type: mimeString });
-	// };
-	// const onClickSave = () => {
-	// 	setUploadingPic(true);
-	// 	try {
-	// 		if (image && avatarEditorRef && avatarEditorRef.current) {
-	// 			const imageBase64 = avatarEditorRef.current?.getImageScaledToCanvas().toDataURL(image.type || 'image/png');
-	// 			const file = DataURIToBlob(imageBase64);
-	// 			updateImage(file, imageBase64);
-	// 		} else {
-	// 			updateImage('', '');
-	// 		}
-	// 	} catch (err) {
-	// 		setUploadingPic(false);
-	// 		console.log(err);
-	// 	}
-	// };
-	// const updateImage = async (file: any, imageBase64: any) => {
-	// 	if (file && imageBase64) {
-	// 		const formData = new FormData();
-	// 		const name = imageName && !imageName.includes('svg') ? imageName : `${createUUID}.png`;
-	// 		formData.append('file', file, name);
-	// 		updateImageDataImagePath(formData, imageBase64);
-	// 		console.log('imageBase64======>', imageBase64);
-	// 	} else {
-	// 		updateImageDataImagePath('', '');
-	// 	}
-	// 	showImageEditor(false);
-	// };
 
 	const onDeleteIconClick = (e: any) => {
 		setImage(null);
@@ -218,16 +181,6 @@ export const ImageEditor: React.FC<any> = (props) => {
 						</Box>
 					</Box>
 				</Box>
-				{/* <Box className='image-edit-action'>
-					<div className='okr-form-action'>
-						<Button className='cancel-btn btn2' color='primary' onClick={() => showImageEditor(false)}>
-							{t('cancelBtn')}
-						</Button>
-						<Button className='submitBtn btn1' color='primary' onClick={onClickSave} disabled={uploadingPic}>
-							{t('saveAndExitBtn')}
-						</Button>
-					</div>
-				</Box> */}
 			</Box>
 			{modalOpen && (
 				<AlertDialog

@@ -1,0 +1,245 @@
+@import '../../../styles/sass-utils/variables';
+/**user listing**/
+.users-select-fields {
+	padding-left: 0.75em;
+	.MuiFormControl-root {
+		width: 100%;
+	}
+	.action-btn {
+		@include flex;
+		@include justify-content(flex-end);
+		padding-top: 1.25em;
+		.action-btn-count {
+			flex: 1;
+			margin-top: -12px;
+			color: $color-secondary1;
+		}
+	}
+	.css-1s2u09g-control,
+	.css-1pahdxg-control {
+		min-height: 52px;
+		max-height: 90px;
+		overflow-y: auto;
+		@include custom-scrollbar;
+		@include border-radius(6px);
+		// max-height: 6em;
+		.css-319lph-ValueContainer {
+			padding: 0.5em 1.25em;
+		}
+		.primary-text {
+			//font-family: $font-family-lato-bold;
+			line-height: $line-height4;
+		}
+		.secondary-text {
+			line-height: $line-height4;
+			display: none;
+		}
+	}
+	.css-1pahdxg-control {
+		border: 1.4px solid $color-primary1;
+		@include box-shadow(0px 0px 5px rgba(30, 70, 104, 0.5));
+	}
+	.css-1hb7zxy-IndicatorsContainer {
+		display: none;
+	}
+	.css-26l3qy-menu {
+		@include box-shadow(2px 2px 10px $color-primary2-light1);
+		> div {
+			@include custom-scrollbar;
+
+			div[class*='option'] {
+				background: transparent;
+				padding: 0.6875em 1.25em;
+				cursor: pointer;
+				.primary-text {
+					font-size: $font-size-base;
+					font-family: $font-family-lato-medium;
+					line-height: $line-height2;
+					padding: 0;
+				}
+				.secondary-text {
+					color: $color-secondary1;
+					font-size: $font-size-subtitle2;
+					line-height: $line-height3;
+					font-family: $font-family-lato-bold;
+					text-transform: uppercase;
+					padding: 0;
+				}
+				&:hover {
+					background: $color-hover;
+				}
+			}
+		}
+	}
+}
+.users-listing {
+	margin-top: 1.5625em;
+	margin-bottom: 1.5625em;
+	.userCount {
+		padding: 1.25em 0.75em 0;
+	}
+	.okr-list-panel-head {
+		padding: 1em 0.75em 1.25em;
+		.MuiList-root {
+			.MuiListItem-gutters {
+				padding: 0 0 0 1.25em;
+				position: relative;
+				&.user-col1 {
+					width: 49%;
+					padding-left: 0;
+				}
+				&.user-col2 {
+					width: 50%;
+				}
+			}
+		}
+		ul {
+			li {
+				&::before {
+					top: auto;
+				}
+			}
+		}
+	}
+	.users-list-content {
+		.users-list-row {
+			padding: 0.6875em 0.75em;
+			cursor: pointer;
+			@include transition(0.3s);
+
+			.user-info {
+				.MuiTypography-h4 {
+					word-break: break-all;
+				}
+			}
+			.MuiList-root {
+				@include flex;
+				@include align-items(flex-start);
+				@include justify-content(space-between);
+				.MuiListItem-gutters {
+					padding: 0px 0 0 1.25em;
+					position: relative;
+					@include align-items(flex-start);
+					&.user-col1 {
+						width: 49%;
+						padding-left: 0;
+					}
+					&.user-col2 {
+						width: 50%;
+
+						.MuiTypography-h4 {
+							padding-right: 1px;
+							white-space: nowrap;
+						}
+					}
+					.MuiAvatar-root {
+						img {
+							@include border-radius(50%);
+						}
+					}
+					.btn-cross {
+						position: absolute;
+						right: -0.625em;
+						top: 0px;
+						opacity: 0;
+						pointer-events: none;
+						@include transition(0.5s);
+						svg {
+							path {
+								stroke: $color-primary1;
+							}
+						}
+					}
+				}
+			}
+			&:hover {
+				background: $color-hover;
+				.MuiList-root {
+					.MuiListItem-gutters {
+						.btn-cross {
+							opacity: 1;
+							pointer-events: initial;
+						}
+					}
+				}
+			}
+		}
+	}
+
+	/**user listing 3 column**/
+	&.users-listing-three-col {
+		.okr-list-panel-head {
+			.MuiList-root {
+				.MuiListItem-gutters {
+					&.user-col1 {
+						width: 38%;
+						min-width: 38%;
+						padding-left: 0;
+						&::before {
+							display: none;
+						}
+					}
+					&.user-col2 {
+						width: 42%;
+						min-width: 42%;
+					}
+					&.user-col3 {
+						width: 20%;
+					}
+					&.user-col4 {
+						width: 10px;
+						min-width: 10px;
+						&::before {
+							display: none;
+						}
+					}
+				}
+			}
+		}
+		.users-list-content {
+			.users-list-row {
+				.MuiList-root {
+					.MuiListItem-gutters {
+						&.user-col1 {
+							width: 38%;
+							min-width: 38%;
+						}
+						&.user-col2 {
+							width: 42%;
+							min-width: 42%;
+						}
+						&.user-col3 {
+							width: 20%;
+						}
+						&.user-col4 {
+							width: 10px;
+							min-width: 10px;
+						}
+					}
+				}
+				.chip-group {
+					.MuiChip-label {
+						max-width: 90px;
+					}
+				}
+			}
+		}
+	}
+}
+/**user no record**/
+.user-no-record {
+	text-align: center;
+	padding: 5em 0 1.5em;
+	.MuiTypography-h4 {
+		margin-bottom: 10px;
+	}
+	object {
+		margin-top: 3.125em;
+	}
+}
+
+/** Disable for status*/
+
+.disableStatus {
+	cursor: not-allowed;
+}

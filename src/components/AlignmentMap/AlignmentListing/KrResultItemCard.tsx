@@ -1,6 +1,5 @@
 import { Box } from '@material-ui/core';
 import React, { useState, useEffect } from 'react';
-import '../../../styles/alignmentMap.scss';
 import krFlag from '../../../images/krFlag.svg';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import { Enums } from '../../../config/enums';
@@ -12,6 +11,7 @@ import moment from 'moment';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import AlertDialog from '../../Common/Dialog';
 import { ListTooltip } from '../../OkrAction/ListTooltip';
+import { goalDetailObject, keyDetailObject } from '../../Common/OkrUtil';
 
 export interface RelaxedCardProps {}
 
@@ -22,8 +22,6 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 		data,
 		handleDeleteOkr,
 		setOpenDrawer,
-		goalDetailObject,
-		keyDetailObject,
 		setModalProps,
 		krItem,
 		teamOkrFilterData,

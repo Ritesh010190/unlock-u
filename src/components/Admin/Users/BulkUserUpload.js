@@ -6,7 +6,7 @@ import { useSnackbar } from 'notistack';
 import LinearLoader from '../../Common/Loader';
 import AlertDialog from '../../Common/Dialog';
 import { JsonToExcel } from 'react-json-excel';
-import '../../../styles/users.scss';
+import '../../../styles/pages/admin/users.scss';
 import { AddIconFilled } from '../../../config/svg/Action';
 import { useTranslation } from 'react-i18next';
 import { DeleteIcon } from '../../../config/svg/CommonSvg';
@@ -240,7 +240,7 @@ export const BulkUserUpload = (props) => {
 							<div className='okr-form-action'>
 								<Button
 									disabled={uploadFileData.fileName ? false : true}
-									className='btn5'
+									className='button-blue-border'
 									color='primary'
 									onClick={(e) => submitRequest(e, 2)}
 								>
@@ -248,7 +248,7 @@ export const BulkUserUpload = (props) => {
 								</Button>
 								<Button
 									disabled={uploadFileData.fileName ? false : true}
-									className='submitBtn btn1'
+									className='submitBtn btn-primary'
 									color='primary'
 									onClick={(e) =>
 										setModalProps({

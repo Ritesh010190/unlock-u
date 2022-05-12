@@ -24,7 +24,7 @@ import {
 	getUserDetails,
 	getUserName,
 } from '../../../config/utils';
-import '../../Admin/styles/users.scss';
+import '../../../styles/pages/admin/users.scss';
 import { useTranslation } from 'react-i18next';
 import { checkPermission } from '../../../config/rolePermission';
 import { deleteUsers, editUsers } from '../AdminConstant';
@@ -608,7 +608,7 @@ export const User: React.FC<any> = (props) => {
 				)}
 			</Box>
 			{props.listUsersResult.records && props.listUsersResult.records.length > 0 && (
-				<Box className='user-listing-head'>
+				<Box className='okr-list-panel-head'>
 					<List component='ul'>
 						<ListItem className='user-col1'>
 							{checkPermission(getPermissionResult?.employeePermissions, editUsers) ||
@@ -770,7 +770,7 @@ export const User: React.FC<any> = (props) => {
 												<></>
 											)}
 
-											<Box className='user-details'>
+											<Box className='user-info'>
 												{user && user.imagePath && user.imagePath.trim() !== '' ? (
 													<Avatar src={user.imagePath} />
 												) : user && user.firstName ? (

@@ -3,7 +3,7 @@ import { Box, Typography, FormControl, Tabs, Tab, List, ListItem, Avatar, Toolti
 import { CrossIcon, SortingIcon } from './../svg/CommonSvgIcon';
 import { OKRButton } from '../../Common/OKRButton';
 import { NoRecord } from '../CommonComponent/NoRecord';
-import '../styles/userListing.scss';
+import '../../../styles/pages/admin/userListing.scss';
 import LinearLoader from '../../Common/Loader';
 import { getUserName } from '../../../config/utils';
 import { MultiSelect } from '../CommonComponent/MultiSelect';
@@ -30,7 +30,7 @@ const AddUserDrawer: React.FC<any> = (props) => {
 
 	return (
 		<React.Fragment>
-			<Tabs className='admin-tabs drawer-tabs' value={0} aria-label='Admin Tabs'>
+			<Tabs className='okr-tabs drawer-tabs' value={0} aria-label='Admin Tabs'>
 				<Tab label={t('addUsersLabel')} value={0} />
 			</Tabs>
 			{loader && <LinearLoader data={userList.length > 0} />}
@@ -70,29 +70,29 @@ const AddUserDrawer: React.FC<any> = (props) => {
 								{selectedUserList.length > 0 && `(${selectedUserList.length} ${t('membersLabel')})`}
 							</Typography>
 						</Box>
-						<Box className='users-list-head'>
+						<Box className='okr-list-panel-head'>
 							<List component='ul' disablePadding>
 								<ListItem className='user-col1'>
-									<Typography variant='subtitle2' className={'sortTitle'}>
-										<span
-											className={`sortable-label ${
-												props.currentSort === 'label' && props.sortOrder === 'desc' ? 'desc' : ''
-											}`}
-										>
-											<span className='txt-wrap' onClick={() => handleSortData('label')}>
+									<Typography
+										variant='body2'
+										className={`sort-title ${props.currentSort === 'label' && props.sortOrder === 'asc' ? 'desc' : ''}`}
+										onClick={() => handleSortData('label')}
+									>
+										<span className='sortable-label'>
+											<span className='txt-wrap'>
 												{t('nameLabel')} <SortingIcon />
 											</span>
 										</span>
 									</Typography>
 								</ListItem>
 								<ListItem className='user-col2'>
-									<Typography variant='subtitle2' className={'sortTitle'}>
-										<span
-											className={`sortable-label ${
-												props.currentSort === 'email' && props.sortOrder === 'desc' ? 'desc' : ''
-											}`}
-										>
-											<span className='txt-wrap' onClick={(e) => handleSortData('emailId')}>
+									<Typography
+										variant='body2'
+										className={`sort-title ${props.currentSort === 'email' && props.sortOrder === 'asc' ? 'desc' : ''}`}
+										onClick={(e) => handleSortData('emailId')}
+									>
+										<span className='sortable-label'>
+											<span className='txt-wrap'>
 												{t('emailLabel')} <SortingIcon />
 											</span>
 										</span>
@@ -106,19 +106,21 @@ const AddUserDrawer: React.FC<any> = (props) => {
 									<Box className='users-list-row' key={`selectedUser${item.employeeId}`}>
 										<List component='ul' disablePadding>
 											<ListItem className='user-col1'>
-												<Box className='user-detail'>
-													<Avatar
-														className='avatar-default'
-														key={`user-icon-${item.employeeId}`}
-														src={item.imagePath || ''}
-													>
-														{getUserName({
-															firstName: item.firstName || '',
-															lastName: item.lastName || '',
-															fullName: item.label || '',
-														})}
-													</Avatar>
-													<Box className='user-info'>
+												<Box className='user-info'>
+													<Box className='user-img'>
+														<Avatar
+															className='avatar-default'
+															key={`user-icon-${item.employeeId}`}
+															src={item.imagePath || ''}
+														>
+															{getUserName({
+																firstName: item.firstName || '',
+																lastName: item.lastName || '',
+																fullName: item.label || '',
+															})}
+														</Avatar>
+													</Box>
+													<Box className='user-info-details'>
 														<Typography variant='h4'>{item?.label}</Typography>
 														<Typography variant='subtitle2'>{item.designation}</Typography>
 													</Box>

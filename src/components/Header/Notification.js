@@ -508,8 +508,8 @@ export default function Notification(props) {
 					);
 					history.push(USER_VIEW);
 				}
-			}else if (item.url && item.url.includes('people-view')){
-					setLocalStorageItem('LoginAs', 'user');
+			} else if (item.url && item.url.includes('people-view')) {
+				setLocalStorageItem('LoginAs', 'user');
 				if (item.noteId && item.noteId > 0) {
 					setLocalStorageItem('notesHighlight', JSON.stringify(item));
 				}
@@ -528,8 +528,8 @@ export default function Notification(props) {
 					removeLocalStorageItem('redirectUrl');
 					history.push(USER_VIEW);
 				}
-		}
-		} catch (err) {}
+			}
+		} catch (err) { }
 	};
 
 	const [allAlertRead, setAllAlertRead] = useState(false);
@@ -544,7 +544,7 @@ export default function Notification(props) {
 					setAllAlertRead(true);
 				}
 			}
-		} catch (err) {}
+		} catch (err) { }
 	};
 
 	/** render notification tab */
@@ -613,9 +613,8 @@ export default function Notification(props) {
 			personalFeedbackAcceptReject(requestData)
 				.then((response) => {
 					if (Boolean(response) && response.data && response.data.status === 200) {
-						const customMessage = `${t('NotificationRequestOneOnOneCustomMessage')} ${
-							status === 1 ? t('NotificationAccepted') : t('NotificationRejected')
-						} successfully`;
+						const customMessage = `${t('NotificationRequestOneOnOneCustomMessage')} ${status === 1 ? t('NotificationAccepted') : t('NotificationRejected')
+							} successfully`;
 						enqueueSnackbar(customMessage, {
 							variant: 'success',
 							autoHideDuration: 5000,
@@ -667,7 +666,7 @@ export default function Notification(props) {
 				className={
 					parseInt(props?.userUnreadNotificationResult.notificationCount) +
 						parseInt(props?.userUnreadNotificationResult.alertCount) >
-					0
+						0
 						? 'notification-btn notification-btn-alert'
 						: 'notification-btn'
 				}
@@ -678,9 +677,10 @@ export default function Notification(props) {
 					variant='dot'
 					className='chat-bubble'
 					color='secondary'
+					overlap='rectangular'
 					invisible={
 						parseInt(props?.userUnreadNotificationResult.notificationCount) +
-							parseInt(props?.userUnreadNotificationResult.alertCount) ===
+						parseInt(props?.userUnreadNotificationResult.alertCount) ===
 						0
 					}
 				>
@@ -692,8 +692,9 @@ export default function Notification(props) {
 				className='notification-drawer'
 				anchor='right'
 				open={openNotification}
-				onEscapeKeyDown={handleNotificationClose}
-				onBackdropClick={handleNotificationClose}
+				// onEscapeKeyDown={handleNotificationClose}
+				// onBackdropClick={handleNotificationClose}
+				onClose={handleNotificationClose}
 			>
 				<IconButton className='drawer-close-btn' aria-label='open notification' onClick={handleNotificationClose}>
 					<RightArrowIcon />
@@ -752,14 +753,14 @@ export default function Notification(props) {
 												<Typography variant='body2'>{getTime(item.createdOn)}</Typography>
 												<Box className='notification-actions'>
 													<Button
-														className='btn1'
+														className='btn-primary'
 														color='primary'
 														onClick={(event) => requestOneOnOneAcceptOrReject(event, item, 1)}
 													>
 														{t('acceptLabel')}
 													</Button>
 													<Button
-														className='btn2'
+														className='btn-link'
 														color='primary'
 														onClick={(event) => requestOneOnOneAcceptOrReject(event, item, 0)}
 													>
@@ -771,10 +772,18 @@ export default function Notification(props) {
 											<ListItemText onClick={(e) => readNotifications(e, item)}>
 												<Typography component='p' dangerouslySetInnerHTML={{ __html: item.notificationsMessage }} />
 												<Box className='notification-actions'>
-													<Button className='btn1' color='primary' onClick={() => requestKrAssignment(item, 'accept')}>
+													<Button
+														className='btn-primary'
+														color='primary'
+														onClick={() => requestKrAssignment(item, 'accept')}
+													>
 														{t('acceptLabel')}
 													</Button>
-													<Button className='btn2' color='primary' onClick={() => requestKrAssignment(item, 'decline')}>
+													<Button
+														className='btn-link'
+														color='primary'
+														onClick={() => requestKrAssignment(item, 'decline')}
+													>
 														{t('decline')}
 													</Button>
 												</Box>
@@ -785,7 +794,7 @@ export default function Notification(props) {
 												<Typography component='p' dangerouslySetInnerHTML={{ __html: item.notificationsMessage }} />
 												{item.url.includes('ChangeLeader') && (
 													<Box className='notification-actions'>
-														<Button className='btn1' color='primary'>
+														<Button className='btn-primary' color='primary'>
 															{t('viewOkr')}
 														</Button>
 													</Box>
@@ -904,7 +913,7 @@ export default function Notification(props) {
 					showGiveFeedback={feedbackType}
 					notificationBy={notificationBy}
 					resetNotificationData={resetNotificationData}
-					setFeedback={() => {}}
+					setFeedback={() => { }}
 					feedbackOnData={feedbackData}
 				/>
 			)}

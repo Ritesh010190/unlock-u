@@ -1,0 +1,543 @@
+@import '../sass-utils/variables';
+
+body {
+	.drawer-nav {
+		.MuiBackdrop-root {
+			background: none;
+		}
+
+		.MuiDrawer-paper {
+			padding-top: $header-height;
+			width: 280px;
+			box-shadow: 1px 4px 12px rgba(174, 174, 174, 0.2);
+			@include flex;
+			@include justify-content(space-between);
+			@include custom-scrollbar;
+			.drawer-link-list {
+				padding: 1.5em 0;
+				li {
+					padding: 0;
+					font-size: $font-size-base;
+					a {
+						padding: 0.85em 1em 0.85em 2em;
+						color: $color-primary2;
+						width: $full-width;
+						@include flex;
+						@include align-items(center);
+
+						svg {
+							margin-right: 1em;
+							width: 18px;
+							height: 18px;
+						}
+						& > * {
+							@include transition-default;
+						}
+					}
+					&.settings-link {
+						border-top: 1px solid $color-input-fieldLight1;
+						border-bottom: 1px solid $color-input-fieldLight1;
+					}
+					&:hover {
+						background: $color-hover;
+						text-decoration: none;
+					}
+					&.reports-download {
+						padding: 0.85em 1em 0.85em 2em;
+						button {
+							background: transparent;
+							border: 0;
+							font-family: $font-family-lato-regular;
+						}
+						svg {
+							width: 18px;
+							margin-right: 1em;
+						}
+					}
+					&.disable-link {
+						a {
+							cursor: default;
+							.MuiTypography-body1 {
+								color: $color-input-field;
+							}
+							svg {
+								path {
+									fill: $color-input-field;
+								}
+							}
+						}
+						&:hover {
+							background-color: $color-hover;
+						}
+					}
+					.spinner {
+						position: absolute;
+						right: 0.5em;
+					}
+				}
+			}
+			.drawer-bottom-links {
+				width: 100%;
+				li {
+					padding: 0;
+					font-size: $font-size-base;
+					a {
+						padding: 0.85em 1em 0.85em 2em;
+						color: $color-primary2;
+						width: $full-width;
+						@include flex;
+						@include align-items(center);
+
+						svg {
+							margin-right: 1em;
+							width: 18px;
+							height: 18px;
+						}
+						& > * {
+							@include transition-default;
+						}
+					}
+					&:hover {
+						background: $color-hover;
+					}
+					&.disable-link {
+						a {
+							cursor: default;
+							.MuiTypography-body1 {
+								color: $color-input-field;
+							}
+							svg {
+								path {
+									fill: $color-input-field;
+								}
+							}
+						}
+						&:hover {
+							background-color: $color-hover;
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+/*Header CSS */
+.app-header {
+	background: $color-white !important;
+	box-shadow: 0px 4px 12px rgba(174, 174, 174, 0.2) !important;
+	z-index: 9990 !important;
+	.MuiToolbar-root {
+		@include flex;
+		@include justify-content(space-between);
+	}
+	.header-left {
+		@include flex;
+		@include align-items(center);
+		min-width: 30%;
+		.MuiIconButton-root {
+			padding: 0;
+		}
+		.app-logo {
+			padding: 0 1em;
+			button {
+				&:hover {
+					background: transparent;
+				}
+			}
+			h1 {
+				line-height: 1;
+			}
+
+		}
+		.drawer-open {
+			width: 44px;
+			height: 44px;
+		}
+	}
+	.header-right {
+		@include flex;
+		@include align-items(center);
+		@include justify-content(flex-end);
+		min-width: 30%;
+		.notification-area {
+			margin: 0 1em;
+			.notification-btn {
+				width: 40px;
+				height: 40px;
+				font-size: 1em;
+				object {
+					display: none;
+				}
+				&.notification-btn-alert {
+					/*animation: pulse_animation;
+					animation-duration: 1000ms;
+					animation-iteration-count: infinite;
+					animation-timing-function: linear;*/
+					object {
+						display: block;
+						position: relative;
+						z-index: -9;
+					}
+					svg {
+						display: none;
+					}
+				}
+			}
+			.chat-bubble {
+				svg {
+					width: 1em;
+				}
+				.MuiBadge-anchorOriginTopRightRectangle {
+					top: -0.1em;
+				}
+			}
+		}
+		.user-tab {
+			position: relative;
+			@include flex;
+			@include align-items(center);
+			.profile-btn {
+				padding: 0;
+				.MuiAvatar-colorDefault {
+					width: 40px;
+					height: 40px;
+				}
+			}
+		}
+		.client-logo {
+			max-width: 100px;
+			margin-right: 1em;
+		}
+	}
+}
+.tenure-stepper {
+	position: relative;
+	width: 125px;
+	min-height: $header-height;
+	@include flex;
+	@include align-items(center);
+	.MuiMobileStepper-root {
+		padding: 0;
+		background: none;
+		width: $full-width;
+		button {
+			min-width: 30px;
+			height: 30px;
+			&:hover {
+				background: none;
+			}
+			&.Mui-disabled {
+				opacity: 0.5;
+			}
+		}
+	}
+	.tenure-stepper-text {
+		width: 80px;
+		padding: 0;
+		background: none;
+		box-shadow: none;
+		position: absolute;
+		left: 50%;
+		top: 50%;
+		transform: translate(-50%, -50%);
+		font-size: $font-size-h5;
+		font-family: $font-family-lato-regular;
+		&:hover {
+			background: none;
+			box-shadow: none;
+		}
+	}
+}
+.notification-drawer {
+	z-index: 9991 !important;
+	.MuiDrawer-paper {
+		overflow: inherit;
+		width: 386px;
+		.notification-tabs-area {
+			.MuiTabs-root {
+				min-height: 63px;
+				border-bottom: 1px solid $color-input-fieldLight1;
+				.MuiTab-root {
+					min-width: 100px;
+					min-height: 63px;
+					text-transform: inherit;
+					color: $color-primary2;
+					opacity: 1;
+					font-size: 1em;
+					margin-left: 1.75em;
+					&.Mui-selected {
+						color: $color-primary1;
+					}
+				}
+				.MuiTabs-indicator {
+					height: 3px;
+					background-color: $color-primary1;
+				}
+			}
+			.MuiBox-root {
+				padding: 0;
+				&.notification-actions {
+					margin: 0.5em 0 0.25em;
+					button {
+						&:first-child {
+							margin-left: 0;
+							margin-right: 2em;
+						}
+					}
+				}
+				.unread-message-count {
+					padding: 0.25em 3.5em 0.875em 1.75em;
+				}
+				ul {
+					padding: 1em 0;
+					overflow-x: hidden;
+					overflow-y: auto;
+					max-height: calc(100vh - 80px);
+					li {
+						padding: 1em 3.5em 0.875em 1.75em;
+						@include transition-default;
+						@include align-items(flex-start);
+						&:hover {
+							box-shadow: 5px 1px 26px rgba(107, 107, 107, 0.25);
+							@include border-radius(6px);
+							.notification-delete {
+								right: 0;
+							}
+						}
+						.MuiAvatar-root {
+							width: 45px;
+							height: 45px;
+							margin-right: 0.75em;
+						}
+						.notification-delete {
+							position: absolute;
+							background: $color-primary1;
+							right: -3.25em;
+							top: 0;
+							@include flex;
+							@include align-items(center);
+							height: 100%;
+							width: 3.25em;
+							@include justify-content(center);
+							transition: all ease-in-out 0.5s;
+						}
+						&.unread-message {
+							.MuiTypography-body1 {
+								color: $color-primary1;
+							}
+						}
+						&.load-more-link {
+							&:hover {
+								box-shadow: none;
+							}
+							.MuiListItemText-root {
+								@include flex;
+								@include align-items(center);
+								.MuiTypography-body1 {
+									cursor: pointer;
+									color: $color-primary1;
+									&:hover {
+										text-decoration: underline;
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	.MuiBackdrop-root {
+		background: $color-primary2-light5;
+	}
+	#menu-list-grow {
+		@include custom-scrollbar;
+	}
+}
+.tenure-drawer {
+	// z-index: 9990 !important;
+	height: auto;
+	.MuiDrawer-paper {
+		@include border-radius(6px);
+		width: 260px;
+		left: auto;
+		box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.1);
+		height: auto;
+	}
+	.MuiBackdrop-root {
+		background: none;
+	}
+	.tenure-list {
+		border-top: 1px solid $color-input-fieldLight4;
+		.MuiPaper-elevation1 {
+			box-shadow: none;
+			transition: all ease-in-out 0.25s;
+			&.Mui-expanded {
+				margin: 0;
+			}
+			&:before {
+				display: none;
+			}
+			&:hover {
+				.MuiExpansionPanelSummary-root {
+					background: $color-hover;
+				}
+			}
+			.MuiCollapse-entered {
+				border-bottom: 1px solid rgba(215, 215, 215, 0.5);
+			}
+			.MuiExpansionPanelDetails-root {
+				padding: 0;
+				nav {
+					width: 100%;
+					padding: 0;
+					.MuiListItem-button {
+						padding: 0.25em 1em 0.25em 3em;
+						&:hover {
+							background: none;
+							.MuiTypography-body1 {
+								color: $color-primary1;
+							}
+						}
+					}
+				}
+			}
+			.MuiExpansionPanelSummary-root {
+				border-bottom: 1px solid rgba(215, 215, 215, 0.5);
+				&.Mui-expanded {
+					min-height: 48px;
+					background: $color-secondary2;
+				}
+				.MuiExpansionPanelSummary-content {
+					&.Mui-expanded {
+						margin: 12px 0;
+					}
+				}
+			}
+		}
+		.MuiExpansionPanelSummary-expandIcon {
+			margin-right: 0;
+			margin-left: -12px;
+			order: -1;
+			&.Mui-expanded {
+				transform: rotate(90deg);
+			}
+		}
+		.MuiTouchRipple-root {
+			display: none;
+		}
+	}
+}
+.my-account {
+	z-index: 999 !important;
+	.MuiPaper-elevation1 {
+		width: 215px;
+		box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.1);
+		position: relative;
+		margin-top: 1.65em;
+		margin-right: 1em;
+		&::before {
+			@include border-radius(3px);
+			width: 15px;
+			height: 15px;
+			content: '';
+			position: absolute;
+			right: 12px;
+			top: -7px;
+			background: $color-white;
+			transform: rotate(45deg);
+		}
+		ul {
+			padding: 0;
+			li {
+				padding: 0;
+				@include align-items(center);
+				& > * {
+					@include transition-default;
+				}
+				a {
+					width: $full-width;
+					padding: 0.5em 0.75em;
+					@include flex;
+					color: $color-primary2;
+					svg {
+						margin-right: 0.5em;
+					}
+					& > * {
+						@include transition-default;
+					}
+				}
+				svg {
+					margin: 0 0.5em 0 0;
+				}
+				&.logout-btn {
+					padding: 0.5em 0.75em;
+					@include flex;
+					@include align-items(center);
+				}
+				&.pfeedback-btn {
+					svg {
+						-webkit-filter: grayscale(100%);
+						filter: grayscale(100%);
+					}
+				}
+				&:hover {
+					background-color: $color-hover;
+				}
+				.MuiTypography-body1 {
+					padding: 0;
+				}
+			}
+		}
+	}
+}
+.no-notification {
+	&:hover {
+		box-shadow: none !important;
+		border-radius: 0 !important;
+	}
+}
+.deleteIcon {
+	svg {
+		path {
+			fill: $color-white;
+		}
+	}
+}
+
+.notification-delete {
+	svg {
+		path {
+			fill: $color-white;
+		}
+	}
+}
+/**subheader**/
+.page-subheader {
+	padding: 1.5em 60px 1em;
+	.page-subheader-inner {
+		@include flex;
+		@include align-items(center);
+		@include justify-content(space-between);
+		position: relative;
+		&::after {
+			content: '';
+			width: 100%;
+			height: 1px;
+			position: absolute;
+			left: 0;
+			bottom: 0;
+			border-bottom: 1px solid rgba(161, 171, 185, 0.5);
+			opacity: 0.5;
+		}
+		.okr-tabs {
+			.MuiTabs-fixed {
+				margin-left: -1.25em;
+			}
+		}
+	}
+	.page-subheader-right {
+		@include flex;
+	}
+}

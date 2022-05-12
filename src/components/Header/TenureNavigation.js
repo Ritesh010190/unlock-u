@@ -386,8 +386,8 @@ export default function TenureNavigation(props) {
 						className='tenure-drawer'
 						anchor='right'
 						open={openTenureList}
-						onEscapeKeyDown={handleDrawerClose}
-						onBackdropClick={handleDrawerClose}
+						// onEscapeKeyDown={handleDrawerClose}
+						onClose={handleDrawerClose}
 					>
 						{stepper.length > 0 && (
 							<TenureStepper handleTenureList={handleTenureList} stepper={stepper} updateStepper={updateStepper} />

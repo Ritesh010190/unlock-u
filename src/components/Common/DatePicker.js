@@ -1,6 +1,6 @@
 import React, { Fragment } from 'react';
 import moment from 'moment';
-import { Box, Button, TextField, Tooltip } from '@material-ui/core';
+import { Box, Button, TextField, Tooltip, Chip } from '@material-ui/core';
 import { MuiPickersUtilsProvider, KeyboardDatePicker } from '@material-ui/pickers';
 import DateFnsUtils from '@date-io/date-fns';
 import { getLocalStorageItem } from '../../services/StorageService';
@@ -54,7 +54,7 @@ export default function DatePicker(props) {
 
 	const ToolbarComponent = (props) => {
 		return Boolean(durationCycleDetail) && durationCycleDetail.length ? (
-			<Box className='calender-toolbar' display='flex' {...props}>
+			<Box className='calender-toolbar' {...props}>
 				{durationCycleDetail.map((item, index) =>
 					item.isActive && module === 'goal' ? (
 						<Button

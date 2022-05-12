@@ -1,0 +1,15 @@
+@import '../../../styles/sass-utils/variables';
+.search-no-record-global {
+	padding: 1.25em 0.625px;
+	@include flex;
+	@include justify-content(center);;
+	.no-record-message {
+		text-align: center;
+		h2 {
+			margin-bottom: 0.5em;
+		}
+		object {
+			margin-top: 1.5625em;
+		}
+	}
+}

@@ -88,7 +88,7 @@ export const MainDrawer: React.FC<MainDrawerProps> = (props) => {
 					{/* Need to render children */}
 					{children}
 				</Box>
-				<Box className='drawer-footer-actions' display='flex' justifyContent='space-between'>
+				<Box className='drawer-footer-actions'>
 					<Box>
 						<OKRButton
 							icon={cancelBtnIcon}

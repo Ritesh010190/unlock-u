@@ -12,8 +12,8 @@ import {
 	Button,
 } from '@material-ui/core';
 import { AddIconSvg } from '../../../config/svg/CommonSvg';
-import { AlignObjectiveIcon, SetGoalIcon } from '../../../config/svg/MyGoalSvg';
-import { SearchUserPopover } from '../../V2/Goals/SearchUserPopover';
+import { AlignObjectiveIcon, AllOkrsIcon } from '../../../config/svg/MyGoalSvg';
+import { SearchUserPopover } from '../../Common/SearchUserPopover';
 import { USER_VIEW, HOME } from '../../../config/app-url';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
 import { getCurrentUserDetails, isCurrentCycle, GAevent } from '../../../config/utils';
@@ -136,9 +136,7 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 											closePopup();
 										}}
 									>
-										<ListItemAvatar>
-											<AlignObjectiveIcon />
-										</ListItemAvatar>
+										<AlignObjectiveIcon />
 										<ListItemText primary={t('contributeToColleague')} />
 									</ListItem>
 									<ListItem
@@ -149,9 +147,7 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 											scrollTo(e);
 										}}
 									>
-										<ListItemAvatar>
-											<SetGoalIcon />
-										</ListItemAvatar>
+										<AllOkrsIcon />
 										<ListItemText primary={t('createGoalLabel')} />
 									</ListItem>
 								</List>

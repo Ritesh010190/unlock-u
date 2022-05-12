@@ -4,7 +4,7 @@ import { OKRButton } from '../../../Common/OKRButton';
 import { DeleteIcon, KababIcon, TickIcon, UnLockIcon } from '../../svg/CommonSvgIcon';
 import { ReportingToIcon, RoleIcon } from '../../svg/formElementIcons';
 import { useTranslation } from 'react-i18next';
-import '../../styles/bulkUserEdit.scss';
+import '../../../../styles/pages/admin/bulkUserEdit.scss';
 import { USER_ROLE_ID } from '../../../../config/users';
 import { Enums } from '../../../../config/enums';
 import { useSnackbar } from 'notistack';
