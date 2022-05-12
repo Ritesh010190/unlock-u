@@ -186,16 +186,18 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 				headerTitle={t('letsAssignContributor')}
 				children={
 					<Box className='drawer-inner-content'>
-						<Box className='drawer-title-subpanel'>
-							<Box className='user-quick-search-type2' {...({ ref: letsAssignContributorTitle } as any)}>
-								<GlobalSearch
-									{...props}
-									module={'myGoal'}
-									onSelectedUser={userSelected}
-									fetchCycleUsers={true}
-									placeHolderText={t('searchColleague')}
-									defaultFocus={true}
-								/>
+						<Box className='drawer-content-subpanel'>
+							<Box className='drawer-search-field'>
+								<Box className='user-quick-search-type2' {...({ ref: letsAssignContributorTitle } as any)}>
+									<GlobalSearch
+										{...props}
+										module={'myGoal'}
+										onSelectedUser={userSelected}
+										fetchCycleUsers={true}
+										placeHolderText={t('searchColleague')}
+										defaultFocus={true}
+									/>
+								</Box>
 							</Box>
 							<Box className='assign-contributor-panel'>
 								{completeOrgData != null && completeOrgData.length > 0 ? (
@@ -293,8 +295,8 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 export const UserInfo = (props: any) => {
 	let kr = props.userInfo;
 	return (
-		<Box className='assigned-team-info'>
-			<Box className='MuiListItemAvatar-root team-avatar'>
+		<Box className='user-info '>
+			<Box className='user-img'>
 				{kr && kr.imagePath ? (
 					<Avatar alt={`${kr.fullname}`} src={kr.imagePath} />
 				) : (
@@ -312,12 +314,12 @@ export const UserInfo = (props: any) => {
 					</Avatar>
 				)}
 			</Box>
-			<Box className='contributor-info'>
+			<Box className='user-info-details'>
 				<ListItemText className={`contributor-name`}>
 					<Typography variant='h4'>{kr.fullName}</Typography>
 					{kr.isParent && (
 						<Typography
-							variant='body2'
+							variant='subtitle2'
 							style={{
 								backgroundColor: getRandomBackgroundColor(kr.parentTeamBackGroundColorCode),
 								color: getRandomColor(kr.parentTeamColorCode),

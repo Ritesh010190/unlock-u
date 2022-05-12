@@ -249,6 +249,9 @@ body {
 		&:hover {
 			background-color: $color-expanded-tiles !important;
 		}
+		&.Mui-disabled {
+			opacity: 0.7;
+		}
 	}
 	.MuiFormHelperText-root {
 		color: $color-text-info;

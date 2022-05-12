@@ -99,7 +99,7 @@ export const Cfr: React.FC<any> = (props) => {
 		<>
 			<Box className='drawer-inner-content '>
 				{loader && <LinearLoader />}
-				<Box className='drawer-title-panel'>
+				<Box className='drawer-content-panel'>
 					<Box className='cfr-head'>
 						<Box className='okr-name'>
 							<Typography variant='h4'>{type === 2 ? t('keyResultName') : t('objectiveName')}</Typography>

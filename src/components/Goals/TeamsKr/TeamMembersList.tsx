@@ -21,7 +21,7 @@ import { getLocalStorageItem, removeLocalStorageItem } from '../../../services/S
 import AlertDialog from '../../Common/Dialog';
 import '../../../styles/pages/drawer/assignContributorPanel.scss';
 import { NoSearchRecord } from '../../Admin/CommonComponent/NoSearchRecord';
-import { BorderCheckboxIcon, CheckedIcon } from '../../Admin/svg/formElementIcons';
+import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../../Admin/svg/formElementIcons';
 
 export const TeamMembersList: React.FC<any> = (props) => {
 	const {
@@ -320,18 +320,20 @@ export const TeamMembersList: React.FC<any> = (props) => {
 				headerTitle={t('letsAssignContributor')}
 				children={
 					<Box className='drawer-inner-content'>
-						<Box className='drawer-title-subpanel'>
+						<Box className='drawer-content-subpanel'>
 							<Box className='assign-contributor-panel' {...({ ref: letsAssignContributorTitle } as any)}>
 								{treeNodesData !== null && treeNodesData.length > 0 ? (
 									<Fragment>
-										<Box className='user-quick-search-type2'>
-											<GlobalSearch
-												{...props}
-												module={'myGoal'}
-												onSelectedUser={userSelected}
-												fetchCycleUsers={true}
-												placeHolderText={t('SearchTeamMembers')}
-											/>
+										<Box className='drawer-search-field'>
+											<Box className='user-quick-search-type2'>
+												<GlobalSearch
+													{...props}
+													module={'myGoal'}
+													onSelectedUser={userSelected}
+													fetchCycleUsers={true}
+													placeHolderText={t('SearchTeamMembers')}
+												/>
+											</Box>
 										</Box>
 										<Box className='teams-nested-list'>
 											<List component='div' disablePadding className='assigned-team-list'>
@@ -355,6 +357,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 																			<Checkbox
 																				icon={<BorderCheckboxIcon />}
 																				checkedIcon={<CheckedIcon />}
+																				indeterminateIcon={<UnCheckedIcon />}
 																				inputProps={{ 'aria-label': 'uncontrolled-checkbox' }}
 																				onChange={(e) => {
 																					parentSelected(item, e);
@@ -398,7 +401,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 																						disabled={child.isAlreadyAligned === true ? true : false}
 																					/>
 																				</ListItemIcon>
-																				<ListItemText>
+																				<Box className='display-flex-space-between'>
 																					<UserInfo {...props} userInfo={child} chartProps={props} />
 																					{child.isExternal === true && (
 																						<Box
@@ -410,7 +413,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 																							<LinkDeleteIcon />
 																						</Box>
 																					)}
-																				</ListItemText>
+																				</Box>
 																			</ListItem>
 																		))}
 																	</List>
@@ -511,8 +514,8 @@ export const UserInfo = (props: any) => {
 	const { t } = props;
 	let kr = props.userInfo;
 	return (
-		<Box className='assigned-team-info'>
-			<Box className='MuiListItemAvatar-root team-avatar'>
+		<Box className='user-info '>
+			<Box className='user-img'>
 				{kr && kr.imagePath ? (
 					<Avatar alt={`${kr.fullname}`} src={kr.imagePath} />
 				) : (
@@ -530,7 +533,7 @@ export const UserInfo = (props: any) => {
 					</Avatar>
 				)}
 			</Box>
-			<Box className='contributor-info'>
+			<Box className='user-info-details'>
 				<ListItemText className={`contributor-name`}>
 					<Box display='flex' alignItems='center'>
 						<Typography variant='h4'>{kr.fullName}</Typography>
@@ -542,7 +545,7 @@ export const UserInfo = (props: any) => {
 					</Box>
 					{kr.isParent && (
 						<Typography
-							variant='body2'
+							variant='subtitle2'
 							style={{
 								backgroundColor: getRandomBackgroundColor(kr.parentTeamBackGroundColorCode),
 								color: getRandomColor(kr.parentTeamColorCode),

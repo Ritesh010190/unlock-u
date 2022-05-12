@@ -355,7 +355,7 @@ export const ContributorList: React.FC<any> = (props) => {
 						headerPostFix={targetValue === 0 ? '' : { value: targetValue, icon: getCurrencyIconSpan() }}
 						children={
 							<Box className='drawer-inner-content'>
-								<Box className='drawer-title-subpanel'>
+								<Box className='drawer-content-subpanel'>
 									<Box className='assign-target-panel' {...({ ref: assignTarget } as any)}>
 										<Box className='kr-contributor-listing' onClick={() => {}}>
 											<Box className='kr-contributor-list-head'>

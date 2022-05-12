@@ -34,13 +34,6 @@ body {
 	.MuiListItemText-root {
 		margin: 0px;
 	}
-	/** loader css **/
-	.MuiLinearProgress-colorPrimary {
-		background-color: $color-bg-loader !important;
-		.MuiLinearProgress-barColorPrimary {
-			background-color: $color-keyword-highlighter;
-		}
-	}
 
 	/** switch css **/
 	.MuiSwitch-colorSecondary {

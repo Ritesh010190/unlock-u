@@ -79,9 +79,9 @@ export const KrDeclineAttributesDetail: React.FC<any> = (props) => {
 
 	return (
 		<Box className='drawer-inner-content'>
-			<Box className='drawer-title-panel'>
+			<Box className='drawer-content-panel'>
 				<form className='drawer-form-fields kr-decline-form' noValidate autoComplete='off'>
-					<Box className='drawer-content-head user-info'>
+					<Box className='drawer-field-row user-info'>
 						<Box className='user-img'>
 							{sourceContributor && sourceContributor?.imagePath ? (
 								<Avatar alt={getFullName(sourceContributor)} src={sourceContributor?.imagePath} />
