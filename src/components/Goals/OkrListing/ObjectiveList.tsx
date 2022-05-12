@@ -147,9 +147,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	useEffect(() => {
 		let isConversationRedirection = getLocalStorageItem('isConversationRedirection');
 		if (currentUser) {
-			if (
-				props.listOkrSuccess === 'success' &&
-				listOkrResult.myGoalOkrResponses.length &&
+			
+			if (props.listOkrSuccess === 'success' &&
+				listOkrResult.myGoalOkrResponses?.length &&
 				!isConversationRedirection &&
 				listOkrResult.myGoalOkrResponses[0].employeeId !== userDetail?.employeeId
 			) {
@@ -159,7 +159,10 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				}
 			}
 		} else {
-			if (props.listOkrSuccess === 'success' && listOkrResult.myGoalOkrResponses.length && !isConversationRedirection) {
+			if (props.listOkrSuccess === 'success' &&
+				listOkrResult.myGoalOkrResponses?.length &&
+				!isConversationRedirection
+			) {
 				if (getLocalStorageItem('conversationHighlight')) {
 					setLocalStorageItem('isConversationRedirection', 'true');
 					getConversationById();
@@ -170,7 +173,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		let isNoteRedirection = getLocalStorageItem('isNoteRedirection');
 		if (
 			props.listOkrSuccess === 'success' &&
-			listOkrResult.myGoalOkrResponses.length &&
+			listOkrResult.myGoalOkrResponses?.length &&
 			listOkrResult.myGoalOkrResponses[0].employeeId !== userDetail?.employeeId &&
 			!isNoteRedirection
 		) {
@@ -186,7 +189,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			let hightLightNote: any = getLocalStorageItem('notesHighlight');
 			if (Boolean(hightLightNote)) {
 				hightLightNote = JSON.parse(hightLightNote);
-				if (hightLightNote && hightLightNote.noteId && listOkrResult.myGoalOkrResponses.length) {
+				if (hightLightNote && hightLightNote.noteId && listOkrResult.myGoalOkrResponses?.length) {
 					const getNoteResponse = await props.getNoteById(`noteId=${hightLightNote.noteId}`);
 					if (getNoteResponse && getNoteResponse.data && getNoteResponse.data.status === 200) {
 						if (getNoteResponse.data.entity) {
@@ -243,7 +246,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				if (
 					hightLightConversation &&
 					hightLightConversation.conversationId &&
-					listOkrResult.myGoalOkrResponses.length
+					listOkrResult.myGoalOkrResponses?.length
 				) {
 					const getConversationResponse = await props.getConversationById(
 						`conversationId=${hightLightConversation.conversationId}`
