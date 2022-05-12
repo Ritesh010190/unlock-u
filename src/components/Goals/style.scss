@@ -74,8 +74,8 @@
 		font-size: $font-size-h6 !important;
 		color: $color-primary2 !important;
 		font-family: $font-family-lato-bold !important;
-		line-height: 1.7!important;
-		text-transform: uppercase!important;
+		line-height: 1.7 !important;
+		text-transform: uppercase !important;
 		&:hover {
 			background-color: $color-white;
 			box-shadow: 6px 9px 26px $color-input-fieldLight4;
@@ -526,11 +526,11 @@
 	}
 	.MuiAvatar-root,
 	.view-people-img {
-		width: 2.5em;
-		height: 2.5em;
+		width: 2.5em !important;
+		height: 2.5em !important;
 		@include border-radius(100%);
 		margin-right: 0.25em;
-		font-size: 2em;
+		font-size: 2em !important;
 		margin-top: 0.78125em;
 	}
 	.view-people-map-img {
