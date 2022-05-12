@@ -50,6 +50,10 @@
 .feedback-comments-area {
 	.feedback-message {
 		margin-top: 0.5em;
+		margin-bottom: 0 !important;
+		.MuiFormControl-root {
+			margin-bottom: 0 !important;
+		}
 	}
 	.personal-feed-cols {
 		padding-bottom: 1em;
