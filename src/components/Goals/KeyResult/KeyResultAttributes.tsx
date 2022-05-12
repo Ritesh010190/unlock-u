@@ -51,6 +51,7 @@ import { getLocalStorageItem } from '../../../services/StorageService';
 import { calloutsDataForKeyResult, defaultCalloutProps } from '../../../config/constant';
 import { checkPermission } from '../../../config/rolePermission';
 import { assignOkr } from '../../Admin/AdminConstant';
+import { ErrorIcon } from '../../Admin/svg/formElementIcons';
 
 export const KeyResultAttributes: React.FC<any> = (props) => {
 	const {
@@ -732,7 +733,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				loader={loader}
 			>
 				<Box className='drawer-inner-content'>
-					<Box className='drawer-title-panel'>
+					<Box className='drawer-content-panel'>
 						<form className='drawer-form-fields' noValidate autoComplete='off'>
 							<Box className='drawer-input-field key-result-head'>
 								{krNatureData && krNatureData.name && (
@@ -755,7 +756,15 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									fullWidth
 									multiline
 									error={(krAttrDateError.type === 'keyDescription' && krAttrDateError?.error) || ''}
-									helperText={(krAttrDateError.type === 'keyDescription' && krAttrDateError?.helperText) || ''}
+									helperText={
+										(krAttrDateError.type === 'keyDescription' && krAttrDateError?.helperText && (
+											<>
+												<ErrorIcon />
+												{krAttrDateError?.helperText}
+											</>
+										)) ||
+										''
+									}
 									rows={2}
 									placeholder={t('KeyResultPlaceholderText')}
 									InputProps={{ 'aria-label': t('keyResult'), disableUnderline: true }}
@@ -811,7 +820,15 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										)
 									}
 									error={(krAttrDateError.type === 'Date' && krAttrDateError?.error) || ''}
-									helperText={(krAttrDateError.type === 'Date' && krAttrDateError?.helperText) || ''}
+									helperText={
+										(krAttrDateError.type === 'Date' && krAttrDateError?.helperText && (
+											<>
+												<ErrorIcon />
+												{krAttrDateError?.helperText}
+											</>
+										)) ||
+										''
+									}
 									format='MMM d, yyyy'
 									open={openCalender}
 									disableToolbar={false}
@@ -943,7 +960,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								)} */}
 								<Box className='helperText-bottom'>
 									{krAttrDateError.type === 'krUnit' && krAttrDateError?.error && (
-										<span className='error-field'>{krAttrDateError?.helperText}</span>
+										<span className='error-field'>
+											<ErrorIcon />
+											{krAttrDateError?.helperText}
+										</span>
 									)}
 								</Box>
 							</Box>
@@ -967,7 +987,15 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 												placeholder={selectedCurrency ? '0' : '0'}
 												fullWidth
 												error={(krAttrDateError.type === 'startValue' && krAttrDateError?.error) || ''}
-												helperText={(krAttrDateError.type === 'startValue' && krAttrDateError?.helperText) || ''}
+												helperText={
+													(krAttrDateError.type === 'startValue' && krAttrDateError?.helperText && (
+														<>
+															<ErrorIcon />
+															{krAttrDateError?.helperText}
+														</>
+													)) ||
+													''
+												}
 												onChange={handelCurrentValueChange}
 												InputLabelProps={{
 													shrink: true,
@@ -1014,7 +1042,15 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 												placeholder={selectedCurrency ? '0' : '0'}
 												fullWidth
 												error={(krAttrDateError.type === 'targetValue' && krAttrDateError?.error) || ''}
-												helperText={(krAttrDateError.type === 'targetValue' && krAttrDateError?.helperText) || ''}
+												helperText={
+													(krAttrDateError.type === 'targetValue' && krAttrDateError?.helperText && (
+														<>
+															<ErrorIcon />
+															{krAttrDateError?.helperText}
+														</>
+													)) ||
+													''
+												}
 												onChange={handelTargetValueChange}
 												InputLabelProps={{
 													shrink: true,

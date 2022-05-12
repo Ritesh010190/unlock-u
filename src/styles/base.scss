@@ -21,6 +21,11 @@
 @import './components/userInfoLabel';
 @import './components/searchPopover';
 @import './components/listThreeColumn';
+@import './components/calender';
+@import './components/materialUIElements';
+@import './components/screenlockMessage';
+@import './components/snackbar';
+@import './components/loader';
 
 //pages
 @import './layout/drawer';
@@ -35,198 +40,9 @@
 	padding: 0 3% 3em;
 }
 
-input.MuiInputBase-input::-webkit-input-placeholder,
-textarea.MuiInputBase-input::-webkit-input-placeholder,
-input.rbt-input-main.form-control.rbt-input::-webkit-input-placeholder,
-input::-webkit-input-placeholder {
-	color: $color-primary2;
-	opacity: 0.5;
-}
-input.MuiInputBase-input::-moz-placeholder,
-textarea.MuiInputBase-input::-moz-placeholder,
-input.rbt-input-main.form-control.rbt-input::-moz-placeholder,
-input::-moz-placeholder {
-	color: $color-primary2;
-	opacity: 0.5;
-}
-input.MuiInputBase-input:-ms-input-placeholder,
-textarea.MuiInputBase-input:-ms-input-placeholder,
-input.rbt-input-main.form-control.rbt-input:-ms-input-placeholder,
-input:-ms-input-placeholder {
-	color: $color-primary2;
-	opacity: 0.5;
-}
-input.MuiInputBase-input:-webkit-input-placeholder,
-textarea.MuiInputBase-input:-webkit-input-placeholder,
-input.rbt-input-main.form-control.rbt-input:-webkit-input-placeholder,
-input::-webkit-input-placeholder {
-	color: $color-primary2;
-	opacity: 0.5;
-}
-input.MuiInputBase-input::placeholder,
-textarea.MuiInputBase-input::placeholder,
-input.rbt-input-main.form-control.rbt-input::placeholder,
-input::placeholder {
-	color: $color-primary2;
-	opacity: 0.5;
-}
-
-.MuiBadge-badge {
-	&:after {
-		width: 4px;
-		height: 4px;
-		position: absolute;
-		left: 50%;
-		top: 50%;
-		transform: translate(-50%, -50%);
-		content: '';
-		background-color: $color-white;
-		@include border-radius(4px);
-	}
-}
-
 body {
-	// 	.MuiInputBase-root,
-	// 	.MuiInputBase-input {
-	// 		font-family: $font-family-lato-regular;
-	// 		font-size: $font-size-base;
-	// 		color: $color-primary2;
-	// 		line-height: $line-height2;
-	// 		height: auto;
-	// 	}
-	// 	.MuiInputBase-input {
-	// 		&.Mui-disabled {
-	// 			color: $color-primary2-light5;
-	// 			opacity: 1;
-	// 		}
-	// 	}
-	// 	.MuiInputBase-root {
-	// 		padding: 0 1em;
-	// 		border: none;
-	// 		border-bottom: 1.4px solid rgba(161, 171, 185, 0.5);
-	// 	}
-
-	// 	.MuiPickersCalendarHeader-dayLabel {
-	// 		color: $otherColor17;
-	// 		font-family: $font-family-lato-medium;
-	// 	}
-	// 	.MuiPickersDay-day {
-	// 		.MuiTypography-body2 {
-	// 			color: $color-primary2;
-	// 			font-family: $font-family-lato-medium;
-	// 		}
-	// 	}
-	// 	.MuiPickersDay-dayDisabled {
-	// 		color: $otherColor17;
-	// 		.MuiTypography-body2 {
-	// 			color: $otherColor17;
-	// 		}
-	// 	}
-	// 	.MuiPickersDay-daySelected {
-	// 		color: $color-white;
-	// 		background-color: $color-primary1;
-	// 		.MuiTypography-body2 {
-	// 			color: $color-white;
-	// 		}
-	// 	}
-	// 	.MuiPickersDay-current {
-	// 		color: $color-primary1;
-	// 		.MuiTypography-body2 {
-	// 			color: $color-primary1;
-	// 		}
-	// 		&.MuiPickersDay-daySelected {
-	// 			color: $color-primary1;
-	// 			background-color: transparent;
-	// 		}
-	// 	}
-	// 	.MuiCheckbox-root {
-	// 		svg {
-	// 			width: 20px;
-	// 			height: 20px;
-	// 			path {
-	// 				fill: $color-primary2-light5;
-	// 			}
-	// 		}
-	// 		&.Mui-checked {
-	// 			svg {
-	// 				path {
-	// 					fill: $color-primary1;
-	// 				}
-	// 			}
-	// 		}
-	// 	}
-	// 	.MuiCheckbox-colorSecondary {
-	// 		&.Mui-checked {
-	// 			color: $color-primary1;
-	// 			&:hover {
-	// 				background-color: $color-primary1-light1;
-	// 			}
-	// 		}
-	// 		&:hover {
-	// 			background-color: $color-primary1-light1;
-	// 		}
-	// 	}
-	// 	.MuiRadio-root {
-	// 		svg {
-	// 			width: 20px;
-	// 			height: 20px;
-	// 			path {
-	// 				fill: $color-primary2-light5;
-	// 			}
-	// 		}
-	// 		&.Mui-checked {
-	// 			svg {
-	// 				path {
-	// 					fill: $color-primary1;
-	// 				}
-	// 			}
-	// 		}
-	// 	}
-	// 	.MuiRadio-colorSecondary {
-	// 		&.Mui-checked {
-	// 			color: $color-primary1;
-	// 			&:hover {
-	// 				background-color: $color-primary1-light1;
-	// 			}
-	// 		}
-	// 		&:hover {
-	// 			background-color: $color-primary1-light1;
-	// 		}
-	// 	}
-	// 	.MuiPaper-root {
-	// 		color: $color-primary2;
-	// 	}
-	// 	.MuiListItemText-root {
-	// 		margin: 0;
-	// 	}
-	// 	.MuiChip-root {
-	// 		background: $otherColor37;
-	// 		.MuiChip-label {
-	// 			font-size: $font-size-h6;
-	// 			font-family: $font-family-lato-bold;
-	// 		}
-	// 	}
-
-	.MuiAvatar-colorDefault {
-		background: $color-bg-info;
-		color: $color-tags;
-		font-size: $font-size-h6;
-		font-family: $font-family-lato-bold;
-		width: 30px;
-		height: 30px;
-	}
-	.MuiListItemAvatar-root {
-		min-width: auto;
-		margin-right: 0.625em;
-	}
-	.MuiSwitch-colorSecondary {
-		&.Mui-checked {
-			color: $color-white;
-		}
-		&.Mui-checked + .MuiSwitch-track {
-			background-color: $color-on-track;
-			opacity: 1;
-		}
+	.MuiBackdrop-root {
+		background: $color-primary2-light3;
 	}
 	.okr-default-dropdown {
 		box-shadow: 0px 0px 30px $color-primary2-light2;
@@ -250,9 +66,6 @@ body {
 				}
 			}
 		}
-	}
-	.MuiFormHelperText-root {
-		color: $color-text-info;
 	}
 }
 
@@ -290,22 +103,6 @@ body {
 	@include custom-scrollbar;
 }
 
-/** loader styling **/
-
-.MuiLinearProgress-colorPrimary {
-	background-color: $color-bg-loader !important;
-	.MuiLinearProgress-barColorPrimary {
-		background-color: $color-keyword-highlighter;
-	}
-}
-
-.MuiPopover-root {
-	z-index: 9999 !important;
-}
-.MuiAutocomplete-popper,
-.MuiTooltip-popper {
-	z-index: 99999 !important;
-}
 /*Global Header CSS*/
 @mixin global-header {
 	@include justify-content(flex-end);
@@ -717,6 +514,9 @@ body {
 		.MuiInputBase-root {
 			border-bottom: 0px;
 			padding: 0px;
+			@include border-radius(40px);
+			&.Mui-focused {
+			}
 		}
 	}
 	.download-pdf-loader {
@@ -726,34 +526,6 @@ body {
 		z-index: 1;
 		.MuiCircularProgress-svg {
 			color: $color-keyword-highlighter;
-		}
-	}
-}
-.screenlock-message {
-	display: none;
-}
-@media only screen and (max-width: 1023px) {
-	.screenlock-message {
-		position: fixed;
-		background: $color-secondary2;
-		width: 100%;
-		height: 100%;
-		top: 0;
-		left: 0;
-		z-index: 999999;
-		@include flex;
-		@include justify-content(center);
-		padding: 5em;
-		flex-direction: column;
-		p {
-			padding-bottom: 1em;
-		}
-		.screenlock-img {
-			text-align: center;
-			margin: 0 auto 2em;
-			img {
-				max-width: 250px;
-			}
 		}
 	}
 }
@@ -906,60 +678,7 @@ body {
 }
 
 /*V2 CSS*/
-body {
-	.custom-snackbar {
-		width: 360px;
-		z-index: 9992;
-		.MuiSnackbarContent-root {
-			width: 100%;
-			@include flex;
-			@include align-items(center);
-			padding: 0.5em 2em 0.5em 5em;
-			background-color: $color-primary2;
-			background-image: url(../images/alert-info.svg);
-			background-position: 1.5em center;
-			background-repeat: no-repeat;
-			box-shadow: 0px 25px 20px $color-primary2-light3;
-			@include border-radius(6px);
-			font-family: $font-family-lato-regular;
-			font-size: $font-size-base;
-			color: $color-white;
-			min-height: 4.875em;
-			&.custom-snackbar-success {
-				background-image: url(../images/alert-success.svg);
-			}
-			&.custom-snackbar-error,
-			&.custom-snackbar-warning {
-				background-image: url(../images/alert-error.svg);
-			}
-			&.custom-snackbar-info {
-				background-image: url(../images/alert-info.svg);
-			}
-		}
-		.MuiSnackbarContent-action {
-			position: absolute;
-			right: 0.625em;
-			top: 0.625em;
-			margin: 0;
-			padding: 0;
-			button {
-				min-width: auto;
-				width: 1.5em;
-				height: 1.5em;
-				padding: 0;
-				border-radius: 50%;
-				background: $color-whiteLight2;
-				svg {
-					width: 0.625em;
-					height: 0.625em;
-					path {
-						fill: $color-white;
-					}
-				}
-			}
-		}
-	}
-}
+
 .default-dialog {
 	z-index: 9991 !important;
 	.MuiDialog-paper {
@@ -1089,7 +808,7 @@ body {
 .spinner > div {
 	width: 0.5em;
 	height: 0.5em;
-	background-color: $color-primary2-light5;
+	background-color: $color-primary2;
 	border-radius: 100%;
 	display: inline-block;
 	-webkit-animation: sk-bouncedelay 1.4s infinite ease-in-out both;

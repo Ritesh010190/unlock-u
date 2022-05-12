@@ -19,6 +19,7 @@ import LinearLoader from '../Common/Loader';
 import { getTime, getUserDetails, getUserName } from '../../config/utils';
 import { REQUEST_TYPE_FEEDBACK } from '../../config/constant';
 import { useTranslation } from 'react-i18next';
+import { ErrorIcon } from '../Admin/svg/formElementIcons';
 
 export default function ViewFeedback(props) {
 	const { enqueueSnackbar } = useSnackbar();
@@ -189,7 +190,7 @@ export default function ViewFeedback(props) {
 			{loader && <LinearLoader data={props.commentFeedbackStatus === 'success'} />}
 			<Box className='drawer-content' id='custom-scroll'>
 				<Box className='drawer-inner-content'>
-					<Box className='drawer-title-panel'>
+					<Box className='drawer-content-panel'>
 						<Box className='okr-objective'>
 							<Typography variant='h4' className={type === 'okr' ? 'active-obj' : ''}>
 								{/* This is for Dashboard Listing */}
@@ -356,9 +357,14 @@ export default function ViewFeedback(props) {
 																					onChange={setMessageValue}
 																					error={formData.submit && formData.message.trim() === ''}
 																					helperText={
-																						formData.submit && formData.message.trim() === ''
-																							? t('enterValidMessage')
-																							: ''
+																						formData.submit && formData.message.trim() === '' ? (
+																							<>
+																								<ErrorIcon />
+																								{t('enterValidMessage')}
+																							</>
+																						) : (
+																							''
+																						)
 																					}
 																				/>
 																			</FormControl>

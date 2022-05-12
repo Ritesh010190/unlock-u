@@ -121,14 +121,15 @@
 					background: $color-white;
 					width: 28px !important;
 					height: 28px;
-					border: 1px solid $color-input-fieldLight1;
+					border: 1px solid $color-border-tile;
 					@include border-radius(32px);
 					padding: 0px !important;
 					text-align: center;
 					margin: 0 0 5px 0 !important;
 					box-shadow: none !important;
 					&:hover {
-						background: $color-hover;
+						background: $color-expanded-tiles;
+						border-color: $color-primary1;
 					}
 					.e-tbar-btn-text {
 						text-indent: -9999px;
@@ -198,7 +199,7 @@
 							}
 						}
 						&:after {
-							top: 1.33em;
+							top: 1.15em;
 						}
 						&:before {
 							top: 1em;
@@ -218,7 +219,7 @@
 						}
 						&:after,
 						&:before {
-							top: 49px;
+							top: 48px;
 						}
 					}
 					&[aria-label='Reset'] {
@@ -235,13 +236,14 @@
 						}
 						&:after,
 						&:before {
-							top: 115px;
+							top: 114px;
 						}
 					}
 					&[aria-label='Map'] {
 						&.active {
 							box-shadow: 0px 10px 30px $color-primary2-light3 !important;
-							background: $color-secondary2;
+							background: $color-expanded-tiles;
+							border-color: $color-primary1;
 						}
 						.e-tbar-btn-text {
 							background: url(../../images/map.svg) no-repeat center center;

@@ -11,8 +11,8 @@ export const VirtualAlignment: React.FC<any> = (props) => {
 	const { virtualAlignmentList, t, okr, sortVirtualAlignmentList, sortingColumn, sortOrder } = props;
 
 	return (
-		<Box className='drawer-inner-content '>
-			<Box className='drawer-title-panel'>
+		<Box className='drawer-inner-content'>
+			<Box className='drawer-content-panel'>
 				<Box className='drawer-field-row'>
 					<Box className='objectiveName'>
 						<Box className='objectiveDetails'>

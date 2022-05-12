@@ -32,6 +32,7 @@ import { Enums } from '../../config/enums';
 import { NumberFormatComponent } from '../Common/NumberFormat';
 import { AssignmentSelection } from '../Common/assignment/AssignmentSelection';
 import { UserAvatar } from '../Common/UserAvatar';
+import { ErrorIcon } from '../Admin/svg/formElementIcons';
 
 export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 	const {
@@ -178,7 +179,7 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 
 	return (
 		<Box className='drawer-inner-content'>
-			<Box className='drawer-title-panel'>
+			<Box className='drawer-content-panel'>
 				<Box className='drawer-content-head'>
 					{okr.goalTypeId === Enums.ONE && <UserAvatar userDetails={parentData} t={t} showParentTag={true} />}
 				</Box>
@@ -239,7 +240,15 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 							minDate={new Date(orphanKRData?.startDate || new Date())}
 							maxDate={new Date(orphanKRData?.dueDate || new Date())}
 							error={(krAttrDateError.type === 'Date' && krAttrDateError?.error) || ''}
-							helperText={(krAttrDateError.type === 'Date' && krAttrDateError?.helperText) || ''}
+							helperText={
+								(krAttrDateError.type === 'Date' && krAttrDateError?.helperText && (
+									<>
+										<ErrorIcon />
+										{krAttrDateError?.helperText}
+									</>
+								)) ||
+								''
+							}
 							format='MMM d, yyyy'
 							open={openCalender}
 							disableToolbar={false}

@@ -146,6 +146,10 @@ const AddNewKr: React.FC<any> = (props: any) => {
 															checkTeamIdAndCreatedBy(okr) ||
 															checkCanAddKr(okr, item)) ? (
 															<DatePicker
+																DialogProps={{
+																	className: 'calender-popup',
+																}}
+																//dialogClassName='calender-popup'
 																id={'kr-due-date'}
 																value={item.dueDate}
 																handleDateChange={(date: any) => {
@@ -176,9 +180,7 @@ const AddNewKr: React.FC<any> = (props: any) => {
 															getMonthDate(item.dueDate)
 														)}
 													</Box>
-													<Typography variant='body2'>
-														{okr.dueCycle ? `${t('cycle')}: ${okr.dueCycle}` : ''}
-													</Typography>
+													<Typography variant='h6'>{okr.dueCycle ? `${t('cycle')}: ${okr.dueCycle}` : ''}</Typography>
 												</Box>
 											</ListItem>
 											<ListItem className='okr-col4 newKrList'>

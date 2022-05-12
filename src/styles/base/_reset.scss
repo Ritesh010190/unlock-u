@@ -496,3 +496,39 @@ button {
 .MuiListItemText-root {
 	margin: 0 !important;
 }
+/**input placeholder**/
+input.MuiInputBase-input::-webkit-input-placeholder,
+textarea.MuiInputBase-input::-webkit-input-placeholder,
+input.rbt-input-main.form-control.rbt-input::-webkit-input-placeholder,
+input::-webkit-input-placeholder {
+	color: $color-primary2;
+	opacity: 0.5;
+}
+input.MuiInputBase-input::-moz-placeholder,
+textarea.MuiInputBase-input::-moz-placeholder,
+input.rbt-input-main.form-control.rbt-input::-moz-placeholder,
+input::-moz-placeholder {
+	color: $color-primary2;
+	opacity: 0.5;
+}
+input.MuiInputBase-input:-ms-input-placeholder,
+textarea.MuiInputBase-input:-ms-input-placeholder,
+input.rbt-input-main.form-control.rbt-input:-ms-input-placeholder,
+input:-ms-input-placeholder {
+	color: $color-primary2;
+	opacity: 0.5;
+}
+input.MuiInputBase-input:-webkit-input-placeholder,
+textarea.MuiInputBase-input:-webkit-input-placeholder,
+input.rbt-input-main.form-control.rbt-input:-webkit-input-placeholder,
+input::-webkit-input-placeholder {
+	color: $color-primary2;
+	opacity: 0.5;
+}
+input.MuiInputBase-input::placeholder,
+textarea.MuiInputBase-input::placeholder,
+input.rbt-input-main.form-control.rbt-input::placeholder,
+input::placeholder {
+	color: $color-primary2;
+	opacity: 0.5;
+}

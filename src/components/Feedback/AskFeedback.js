@@ -31,6 +31,7 @@ import {
 import { useTranslation } from 'react-i18next';
 import { CancelIcon } from '../../config/svg/Action';
 import { Enums } from '../../config/enums';
+import { ErrorIcon } from '../Admin/svg/formElementIcons';
 
 export default function AskFeedback(props) {
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
@@ -440,7 +441,7 @@ export default function AskFeedback(props) {
 					)}
 					<Box className='drawer-content' id='custom-scroll'>
 						<Box className='drawer-inner-content'>
-							<Box className='drawer-title-panel'>
+							<Box className='drawer-content-panel'>
 								<Box className='okr-objective'>
 									<Typography variant='h4' className={type === 'okr' ? 'active-obj' : ''}>
 										{/* This is for Dashboard Listing */}
@@ -532,7 +533,10 @@ export default function AskFeedback(props) {
 									<form className='okr-form-fields' noValidate autoComplete='off'>
 										{isAskFeedback || requestOneOnOne ? (
 											<Fragment>
-												<FormControl className='drawer-field-bottom feedback-drawer' variant='outlined'>
+												<FormControl
+													className='drawer-field-bottom drawer-search-field helperText-bottom'
+													variant='outlined'
+												>
 													<InputLabel htmlFor='ask-feedback-from'>
 														{isAskFeedback ? t('askFeedbackFromWho') : t('withWhomOnetoOne')}
 													</InputLabel>
@@ -597,7 +601,8 @@ export default function AskFeedback(props) {
 														</List>
 													</Box>
 													{formData.selectedUser.length === 0 && formData.submit ? (
-														<Typography variant='caption' color='error'>
+														<Typography variant='caption' color='error' className='error-field'>
+															<ErrorIcon />
 															{t('selectEmployee')}
 														</Typography>
 													) : (
@@ -619,7 +624,16 @@ export default function AskFeedback(props) {
 														onFocus={handleEvent}
 														onChange={setMessageValue}
 														error={formData.submit && formData.message.trim() === ''}
-														helperText={formData.submit && formData.message.trim() === '' ? t('enterValidMessage') : ''}
+														helperText={
+															formData.submit && formData.message.trim() === '' ? (
+																<>
+																	<ErrorIcon />
+																	{t('enterValidMessage')}
+																</>
+															) : (
+																''
+															)
+														}
 													/>
 												</FormControl>
 												<Box className='okr-form-action feedback-action'>
@@ -709,9 +723,14 @@ export default function AskFeedback(props) {
 																						onChange={setMessageValue}
 																						error={formData.submit && formData.message.trim() === ''}
 																						helperText={
-																							formData.submit && formData.message.trim() === ''
-																								? t('enterValidMessage')
-																								: ''
+																							formData.submit && formData.message.trim() === '' ? (
+																								<>
+																									<ErrorIcon />
+																									{t('enterValidMessage')}
+																								</>
+																							) : (
+																								''
+																							)
 																						}
 																					/>
 																					<Box className='okr-form-action feedback-action'>

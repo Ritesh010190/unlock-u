@@ -68,7 +68,7 @@ export const MainDrawer: React.FC<MainDrawerProps> = (props) => {
 			keepMounted={false}
 		>
 			{rightCloseBtn && (
-				<Button className='maindrawer-close-btn' onClick={handleDrawerClose}>
+				<Button className='drawer-close-btn' onClick={handleDrawerClose}>
 					<RightArrowIcon />
 				</Button>
 			)}

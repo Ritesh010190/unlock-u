@@ -16,6 +16,7 @@ import AlertDialog from '../../Common/Dialog';
 import { clearLocalStorage, getLocalStorageItem } from '../../../services/StorageService';
 import { LockIcon } from '../../../config/svg/CommonSvg';
 import { AZURE_LOGOUTURI } from '../../../config/constant';
+import { ErrorIcon } from '../../Admin/svg/formElementIcons';
 
 export default function ChangePassword(props) {
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
@@ -136,7 +137,7 @@ export default function ChangePassword(props) {
 		<Fragment>
 			<Box className='drawer-content'>
 				<Box className='drawer-inner-content'>
-					<Box className='drawer-title-panel'>
+					<Box className='drawer-content-panel'>
 						<Box className='password-wrapper'>
 							<form className='drawer-form-fields reset-password-forminfo'>
 								<Box className='drawer-field-row title-wrapper'>
@@ -204,7 +205,10 @@ export default function ChangePassword(props) {
 												error={isFormSubmit && !formData.isNewPasswordValid}
 											/>
 											{isFormSubmit && !formData.isNewPasswordValid && (
-												<FormHelperText>{t('strongPassword')}</FormHelperText>
+												<FormHelperText>
+													<ErrorIcon />
+													{t('strongPassword')}
+												</FormHelperText>
 											)}
 										</Box>
 									</Box>
@@ -248,7 +252,10 @@ export default function ChangePassword(props) {
 												error={isFormSubmit && !formData.isConfirmPasswordValid}
 											/>
 											{isFormSubmit && !formData.isConfirmPasswordValid && (
-												<FormHelperText>{t('passwordNotMatch')}</FormHelperText>
+												<FormHelperText>
+													<ErrorIcon />
+													{t('passwordNotMatch')}
+												</FormHelperText>
 											)}
 										</Box>
 										{/* </FormControl> */}

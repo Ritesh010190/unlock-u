@@ -246,7 +246,7 @@ const TeamReports = (props: any) => {
 				...apiRes.data?.entity?.teamMostProgressDetails,
 			];
 			let maxVal = _.maxBy(allRecords, 'progress');
-			setMaxValueRecord(maxVal);
+			setMaxValueRecord(maxVal || {});
 
 			setReportsData({
 				...reportsData,

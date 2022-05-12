@@ -120,7 +120,7 @@ body {
 		position: absolute;
 		left: calc(100% + 10px);
 		top: 2.7em;
-		width: 185px;
+		width: 186px;
 		padding: 0.417em 1em;
 		margin: 0;
 		color: $color-text-info;
@@ -194,7 +194,7 @@ body {
 				border-right: 8px solid $color-border-info;
 			}
 			svg {
-				margin-bottom: 0px;
+				margin-bottom: 0px !important;
 			}
 		}
 		.MuiFormLabel-root.Mui-error,
@@ -239,6 +239,7 @@ body {
 			}
 		}
 		&.Mui-checked {
+			color: $color-expanded-tiles !important;
 			svg {
 				path {
 					fill: $color-primary1;
@@ -246,8 +247,14 @@ body {
 			}
 		}
 		&:hover {
-			background-color: $color-secondary2 !important;
+			background-color: $color-expanded-tiles !important;
 		}
+		&.Mui-disabled {
+			opacity: 0.7;
+		}
+	}
+	.MuiFormHelperText-root {
+		color: $color-text-info;
 	}
 }
 

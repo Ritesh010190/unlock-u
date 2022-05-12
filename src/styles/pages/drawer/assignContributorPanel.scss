@@ -2,17 +2,24 @@
 .assign-contributor-panel {
 	padding: 15px 0;
 	.teams-nested-list {
+		.teams-select-all {
+			.user-img {
+				.MuiAvatar-root,
+				img {
+					width: 36px;
+					height: 30px;
+					@include border-radius(168px);
+				}
+			}
+		}
 		.assigned-team-list {
 			padding: 2em 0;
 			.assigned-team {
 				padding: 0.625em 0;
-				padding-bottom: 0px;
-				padding-top: 0px;
-
 				.MuiCheckbox-indeterminate {
 					svg {
 						path {
-							fill: $color-primary1;
+							fill: $color-white;
 						}
 					}
 				}
@@ -20,24 +27,7 @@
 			.MuiListItemIcon-root {
 				min-width: 26px;
 			}
-			.assigned-team-info {
-				@include flex;
-				align-items: center;
-				.MuiListItemAvatar-root {
-					min-width: auto;
-					.MuiAvatar-root {
-						width: 30px;
-						height: 30px;
-					}
-				}
-				.contributor-info {
-					.contributor-name {
-						.MuiTypography-body1 {
-							font-family: $font-family-lato-medium;
-						}
-					}
-				}
-			}
+
 			.assigned-team-members {
 				.MuiListItem-root {
 					padding: 0.75em 2em;
@@ -54,7 +44,7 @@
 					.MuiCheckbox-root.Mui-disabled {
 						svg {
 							path {
-								fill: $color-primary2-light3 !important;
+								//fill: $color-primary2-light3 !important;
 							}
 						}
 					}
@@ -68,4 +58,7 @@
 			}
 		}
 	}
+}
+.search-user-close-icon {
+	cursor: pointer;
 }

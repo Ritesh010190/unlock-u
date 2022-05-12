@@ -10,6 +10,7 @@ import { CancelRequest, RequestFeedbackAgain, RequestOneOnOneIcon2 } from '../..
 import AlertDialog from '../Common/Dialog';
 import noRecordFound from '../../images/search-placeholder.svg';
 import { AnimatedIcon } from '../Common/AnimatedIcon';
+import { ErrorIcon } from '../Admin/svg/formElementIcons';
 
 const RequestPersonalFeedback = (props) => {
 	const {
@@ -361,7 +362,11 @@ const RequestPersonalFeedback = (props) => {
 			{tabValue === 0 ? (
 				<form className='drawer-form-fields feedback-drawer' noValidate autoComplete='off'>
 					{loggedInUser && (
-						<FormControl className='drawer-field-bottom' variant='outlined' style={{ width: '100%' }}>
+						<FormControl
+							className='drawer-field-bottom drawer-search-field helperText-bottom'
+							variant='outlined'
+							style={{ width: '100%' }}
+						>
 							<AssignContributor
 								{...props}
 								goal={formData}
@@ -371,8 +376,8 @@ const RequestPersonalFeedback = (props) => {
 								fieldLabel={t('askingForLabelPF')}
 							/>
 							{formData.raisedForId.length === 0 && formData.submit && (
-								<Typography variant='caption' color='error'>
-									{t('selectEmployee')}
+								<Typography variant='caption' className='error-field'>
+									<ErrorIcon /> {t('selectEmployee')}
 								</Typography>
 							)}
 						</FormControl>
@@ -389,7 +394,16 @@ const RequestPersonalFeedback = (props) => {
 						inputRef={callbackRef}
 						onChange={setMessageValue}
 						error={formData.requestRemark.trim() === ''}
-						helperText={formData.requestRemark.trim() === '' ? t('enterValidMessage') : ''}
+						helperText={
+							formData.requestRemark.trim() === '' ? (
+								<>
+									<ErrorIcon />
+									{t('enterValidMessage')}
+								</>
+							) : (
+								''
+							)
+						}
 					/>
 
 					<Box className='okr-form-action feedback-action'>
