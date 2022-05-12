@@ -471,7 +471,7 @@ body {
 		height: 32px;
 		background: $color-white;
 		border-radius: 100%;
-		border: 1px solid $color-input-fieldLight2;
+		border: 1px solid $color-border-tile;
 		@include flex;
 		@include align-items(center);
 		margin-left: 0.75em;
@@ -511,10 +511,11 @@ body {
 	.search-btn {
 		margin-right: 0.75em;
 		.MuiInputBase-root {
-			border-bottom: 0px;
 			padding: 0px;
+			border: 1.4px solid $color-border-tile;
 			@include border-radius(40px);
 			&.Mui-focused {
+				border: 1.4px solid $color-primary1;
 			}
 		}
 	}

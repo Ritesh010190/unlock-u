@@ -252,13 +252,17 @@ body {
 		position: relative;
 		background: $color-white;
 		@include border-radius(40px);
-		border: 1px solid $color-input-fieldLight2;
 		.MuiInputBase-root{
 			input {
 				width: 40px;
 				height: 40px;
 				box-sizing: border-box;
 				padding-left: 40px;
+			}
+			&.Mui-focused{
+				input{
+					width: 15em;
+				}
 			}
 		}
 		.search-icon {
