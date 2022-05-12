@@ -27,6 +27,7 @@ import { LinkObjectivePopover } from '../LinkObjectivePopover';
 import { TeamsOkr } from '../TeamsOkr/TeamsOkr';
 import { CallOutTooltip } from '../../OkrAction/CallOutTooltip';
 import { calloutsDataForObjective, defaultCalloutProps } from '../../../config/constant';
+import { ErrorIcon } from '../../Admin/svg/formElementIcons';
 
 export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const {
@@ -1190,7 +1191,15 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 									shrink: true,
 								}}
 								error={(goalAttrDateError.type === 'objectiveName' && goalAttrDateError?.error) || ''}
-								helperText={(goalAttrDateError.type === 'objectiveName' && goalAttrDateError?.helperText) || ''}
+								helperText={
+									(goalAttrDateError.type === 'objectiveName' && goalAttrDateError?.helperText && (
+										<>
+											<ErrorIcon />
+											{goalAttrDateError?.helperText}
+										</>
+									)) ||
+									''
+								}
 								value={goalsAttribute.objectiveName}
 								onChange={(event: any) => {
 									setIsSaveDisabled(false);
@@ -1219,7 +1228,10 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 										))}
 									</ButtonGroup>
 									{goalAttrDateError.type === 'natureError' && (
-										<span className='error-field'>{goalAttrDateError.error}</span>
+										<span className='error-field'>
+											<ErrorIcon />
+											{goalAttrDateError.error}
+										</span>
 									)}
 								</Box>
 							</Box>
@@ -1280,14 +1292,20 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																))}
 															</ButtonGroup>
 															{goalAttrDateError.type === 'objectiveTypeError' && (
-																<span className='error-field'>{goalAttrDateError.error}</span>
+																<span className='error-field'>
+																	<ErrorIcon />
+																	{goalAttrDateError.error}
+																</span>
 															)}
 														</Fragment>
 													) : (
 														<></>
 													)}
 													{goalsAttribute.goalTypeId === 1 && (selectedTeams === null || selectedTeams.length === 0) ? (
-														<span className='error-field'>Please select a team</span>
+														<span className='error-field'>
+															<ErrorIcon />
+															Please select a team
+														</span>
 													) : (
 														<></>
 													)}
@@ -1348,7 +1366,10 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																	))}
 																</ButtonGroup>
 																{goalAttrDateError.type === 'objectiveTypeError' && (
-																	<span className='error-field'>{goalAttrDateError.error}</span>
+																	<span className='error-field'>
+																		<ErrorIcon />
+																		{goalAttrDateError.error}
+																	</span>
 																)}
 															</Fragment>
 														) : (
@@ -1356,7 +1377,10 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 														)}
 														{goalsAttribute.goalTypeId === 1 &&
 														(selectedTeams === null || selectedTeams.length === 0) ? (
-															<span className='error-field'>Please select a team</span>
+															<span className='error-field'>
+																<ErrorIcon />
+																Please select a team
+															</span>
 														) : (
 															<></>
 														)}
@@ -1449,15 +1473,12 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																			<Typography variant='subtitle2'>{selectedTeams[0].leaderDesignation}</Typography>
 																		</Box>
 																	</Box>
-																	
 																</Box>
 															</Fragment>
 														</Box>
-														
 													</Box>
 												</Box>
 											</Box>
-											
 										}
 									</Box>
 								)}
@@ -1513,7 +1534,15 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 										: new Date(currentCycleEndDate)
 								}
 								error={(goalAttrDateError.type === 'dueDate' && goalAttrDateError?.error) || ''}
-								helperText={(goalAttrDateError.type === 'dueDate' && goalAttrDateError?.helperText) || ''}
+								helperText={
+									(goalAttrDateError.type === 'dueDate' && goalAttrDateError?.helperText && (
+										<>
+											<ErrorIcon />
+											{goalAttrDateError?.helperText}
+										</>
+									)) ||
+									''
+								}
 								format='MMM d, yyyy'
 								handleKeyboardButtonClick={() => {}}
 								disableToolbar={false}

@@ -6,6 +6,7 @@ import '../style.scss';
 import KeyboardBackspaceIcon from '@material-ui/icons/KeyboardBackspace';
 import { OKRDrawer } from '../../Common/OKRDrawer';
 import AlertDialog from '../../Common/Dialog';
+import { ErrorIcon } from '../../Admin/svg/formElementIcons';
 
 export const TeamContributorDetail: React.FC<any> = (props) => {
 	const {
@@ -222,7 +223,15 @@ export const TeamContributorDetail: React.FC<any> = (props) => {
 							}}
 							multiline
 							error={krAttrDateError.type === 'objectiveName' && krAttrDateError?.error}
-							helperText={krAttrDateError.type === 'objectiveName' && krAttrDateError?.helperText}
+							helperText={
+								krAttrDateError.type === 'objectiveName' &&
+								krAttrDateError?.helperText && (
+									<>
+										<ErrorIcon />
+										{krAttrDateError?.helperText}
+									</>
+								)
+							}
 							rows={2}
 							label={t('objective')}
 							InputProps={{ 'aria-label': 'Objective', disableUnderline: true }}
@@ -246,7 +255,15 @@ export const TeamContributorDetail: React.FC<any> = (props) => {
 							}}
 							multiline
 							error={krAttrDateError.type === 'keyResult' && krAttrDateError?.error}
-							helperText={krAttrDateError.type === 'keyResult' && krAttrDateError?.helperText}
+							helperText={
+								krAttrDateError.type === 'keyResult' &&
+								krAttrDateError?.helperText && (
+									<>
+										<ErrorIcon />
+										{krAttrDateError?.helperText}
+									</>
+								)
+							}
 							rows={2}
 							label={t('keyResult')}
 							InputProps={{ 'aria-label': 'key result', disableUnderline: true }}

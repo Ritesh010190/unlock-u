@@ -163,7 +163,7 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 				...apiRes.data?.entity?.myTeamMemberProgressDetails,
 			];
 			let maxVal = _.maxBy(allRecords, 'progress');
-			setMaxValueRecord(maxVal);
+			setMaxValueRecord(maxVal || {});
 			setReportsData({
 				...reportsData,
 				myOrgMemberProgressDetails: prepareChartData(apiRes.data?.entity.myOrgMemberProgressDetails),
