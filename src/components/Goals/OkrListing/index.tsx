@@ -942,7 +942,6 @@ export const OkrListing: React.FC<any> = (props) => {
 		return (
 			<>
 				{(props.listOkrResult &&
-					props.listOkrSuccess === 'success' &&
 					props.listOkrResult.myGoalOkrResponses &&
 					props.listOkrResult.myGoalOkrResponses.length > 0) ||
 				(showArchiveList && myArchiveGoalList && myArchiveGoalList.length > 0) ? (
@@ -1736,55 +1735,53 @@ export const OkrListing: React.FC<any> = (props) => {
 					loader={loader}
 				/>
 			)}
-			<Box
-				className='my-obj-title'
-				id='obj-header'
-				style={{
-					visibility:
-						readOnlyView === true
-							? 'hidden'
-							: !currentUser && props.listOkrSuccess === 'success'
-							? 'visible'
-							: 'hidden',
-				}}
-			>
-				<Fragment>
-					<Box className='obj-title-wrap'>
-						<OkrListingTabs
-							t={t}
-							okrType={okrType}
-							handleTabChange={handleTabChange}
-							isTeamTabVisible={isTeamTabVisible}
-							tabValue={tabValue}
-							userDetail={userDetail}
-							{...props}
-						/>
-						{!showAddGoal && (
-							<Box className='goal-okr-filter'>
-								{showArchiveList && myArchiveGoalList.length > 0 ? getFilter() : !showArchiveList && getFilter()}
-							</Box>
-						)}
-					</Box>
-					<Box className='my-obj-title-right'>
-						{props.listOkrResult && props.listOkrResult.isLocked && !currentUser && (
-							<Button
-								disabled={currentUser ? true : false}
-								className='btn-circle-white lockPurple'
-								onClick={() => sendUnlockRequest()}
-							>
-								<LockIcon />
-							</Button>
-						)}
+			{props.dashboardProgressData && props.dashboardProgressData.hasOwnProperty('avgScore') && (
+				<Box
+					className='my-obj-title'
+					id='obj-header'
+					style={{
+						visibility:
+							readOnlyView === true ? 'hidden' : !currentUser && props.listOkrSuccess !== '' ? 'visible' : 'hidden',
+					}}
+				>
+					<Fragment>
+						<Box className='obj-title-wrap'>
+							<OkrListingTabs
+								t={t}
+								okrType={okrType}
+								handleTabChange={handleTabChange}
+								isTeamTabVisible={isTeamTabVisible}
+								tabValue={tabValue}
+								userDetail={userDetail}
+								{...props}
+							/>
+							{!showAddGoal && (
+								<Box className='goal-okr-filter'>
+									{showArchiveList && myArchiveGoalList.length > 0 ? getFilter() : !showArchiveList && getFilter()}
+								</Box>
+							)}
+						</Box>
+						<Box className='my-obj-title-right'>
+							{props.listOkrResult && props.listOkrResult.isLocked && !currentUser && (
+								<Button
+									disabled={currentUser ? true : false}
+									className='btn-circle-white lockPurple'
+									onClick={() => sendUnlockRequest()}
+								>
+									<LockIcon />
+								</Button>
+							)}
 
-						<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
-						{checkPermission(getPermissionResult.employeePermissions, createOkrs) ? (
-							<CreateAlignOkr {...props} showAddGoalForm={showAddGoalFormAndUpdateList} panelOpenFrom={HOME} />
-						) : (
-							<></>
-						)}
-					</Box>
-				</Fragment>
-			</Box>
+							<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
+							{checkPermission(getPermissionResult.employeePermissions, createOkrs) ? (
+								<CreateAlignOkr {...props} showAddGoalForm={showAddGoalFormAndUpdateList} panelOpenFrom={HOME} />
+							) : (
+								<></>
+							)}
+						</Box>
+					</Fragment>
+				</Box>
+			)}
 			{props.dashboardProgressData &&
 				props.dashboardProgressData.hasOwnProperty('avgScore') &&
 				!currentUser &&
