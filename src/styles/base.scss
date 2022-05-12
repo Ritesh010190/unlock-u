@@ -40,6 +40,9 @@
 }
 
 body {
+	.MuiBackdrop-root {
+		background: $color-primary2-light3;
+	}
 	.okr-default-dropdown {
 		box-shadow: 0px 0px 30px $color-primary2-light2;
 		@include border-radius(2px);

@@ -40,10 +40,11 @@
 }
 .main-drawer-panel {
 	z-index: 9990 !important;
-	@include panel-shadow;
+
 	.MuiDrawer-paper {
 		overflow: inherit;
 		width: 860px;
+		@include panel-shadow;
 	}
 	.maindrawer-close-btn,
 	.drawer-close-btn {
