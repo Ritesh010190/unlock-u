@@ -1,6 +1,6 @@
 .okr-list-panel-head {
 	> ul {
-		padding: 0 0 0 2.5625em;
+		padding: 0;
 		@include flex;
 		@include justify-content(space-between);
 		@include align-items(center);
