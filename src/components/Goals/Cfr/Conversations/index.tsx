@@ -32,7 +32,7 @@ export const Conversations: React.FC<any> = (props) => {
 		conversationCount,
 		setConversationCount,
 		setLoader,
-		setIsCfrUpdated,
+		// setIsCfrUpdated,
 		setIsTaskEdited,
 		isTaskEdited,
 		setShowDialog,
@@ -220,7 +220,7 @@ export const Conversations: React.FC<any> = (props) => {
 			response = await props.addConversation(payload);
 		}
 		if (response.data.status === Enums.STATUS_SUCCESS) {
-			setIsCfrUpdated(true);
+			// setIsCfrUpdated(true);
 			if (!editedConversation.conversationId) {
 				setSavedId(response.data?.entity?.conversationId);
 				setTimeout(function () {
@@ -319,7 +319,7 @@ export const Conversations: React.FC<any> = (props) => {
 		let data = `conversationId=${editedConversation.conversationId}`;
 		const deleteTaskResponse = await props.deleteConversation(data);
 		if (Boolean(deleteTaskResponse) && deleteTaskResponse.data.status === 200) {
-			setIsCfrUpdated(true);
+			// setIsCfrUpdated(true);
 			enqueueSnackbar(t('conversationDeleted'), {
 				variant: 'success',
 				autoHideDuration: 5000,
