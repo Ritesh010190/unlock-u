@@ -513,10 +513,8 @@ body {
 		.MuiInputBase-root {
 			border-bottom: 0px;
 			padding: 0px;
-			opacity: 0;
 			@include border-radius(40px);
 			&.Mui-focused {
-				opacity: 1;
 			}
 		}
 	}
