@@ -202,3 +202,44 @@
 		padding-bottom: 1.5em !important;
 	}
 }
+.feedback-keys {
+	ul {
+		position: relative;
+		padding: 0;
+		&::before {
+			content: '';
+			position: absolute;
+			top: 0;
+			left: 0.8em;
+			height: 100%;
+			width: 2px;
+			background: $color-primary1;
+			border-radius: 0.25em;
+			z-index: 1;
+		}
+		li {
+			position: relative;
+			display: block;
+			padding: 1em 2em 0;
+			&::before {
+				content: '';
+				position: absolute;
+				left: 0.55em;
+				top: 1.5em;
+				width: 0.625em;
+				height: 0.625em;
+				@include border-radius(1em);
+				background: $color-primary1;
+			}
+			.add-kr-btn {
+				position: absolute;
+				left: 0;
+			}
+			.active-key {
+				.MuiTypography-body1 {
+					color: $color-primary2;
+				}
+			}
+		}
+	}
+}

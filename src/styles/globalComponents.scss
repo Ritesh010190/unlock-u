@@ -610,3 +610,9 @@
 .display-flex {
 	@include flex;
 }
+.display-flex-space-between {
+	@include flex;
+	@include justify-content(space-between);
+	flex: 1;
+	align-items: center;
+}

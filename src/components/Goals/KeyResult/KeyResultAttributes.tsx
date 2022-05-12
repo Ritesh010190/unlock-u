@@ -733,7 +733,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				loader={loader}
 			>
 				<Box className='drawer-inner-content'>
-					<Box className='drawer-title-panel'>
+					<Box className='drawer-content-panel'>
 						<form className='drawer-form-fields' noValidate autoComplete='off'>
 							<Box className='drawer-input-field key-result-head'>
 								{krNatureData && krNatureData.name && (

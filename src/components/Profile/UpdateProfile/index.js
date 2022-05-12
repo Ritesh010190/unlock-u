@@ -109,7 +109,7 @@ export default function UpdateProfile(props) {
 		<Fragment>
 			<Box className='drawer-content'>
 				<Box className='drawer-inner-content' id='custom-scroll'>
-					<Box className='drawer-title-panel'>
+					<Box className='drawer-content-panel'>
 						<form className='drawer-form-fields'>
 							<Box className='drawer-field-row profile-user-info'>
 								<Box

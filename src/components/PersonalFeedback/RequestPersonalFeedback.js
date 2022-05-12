@@ -362,7 +362,11 @@ const RequestPersonalFeedback = (props) => {
 			{tabValue === 0 ? (
 				<form className='drawer-form-fields feedback-drawer' noValidate autoComplete='off'>
 					{loggedInUser && (
-						<FormControl className='drawer-field-bottom helperText-bottom' variant='outlined' style={{ width: '100%' }}>
+						<FormControl
+							className='drawer-field-bottom drawer-search-field helperText-bottom'
+							variant='outlined'
+							style={{ width: '100%' }}
+						>
 							<AssignContributor
 								{...props}
 								goal={formData}

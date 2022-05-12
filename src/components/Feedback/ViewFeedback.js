@@ -190,7 +190,7 @@ export default function ViewFeedback(props) {
 			{loader && <LinearLoader data={props.commentFeedbackStatus === 'success'} />}
 			<Box className='drawer-content' id='custom-scroll'>
 				<Box className='drawer-inner-content'>
-					<Box className='drawer-title-panel'>
+					<Box className='drawer-content-panel'>
 						<Box className='okr-objective'>
 							<Typography variant='h4' className={type === 'okr' ? 'active-obj' : ''}>
 								{/* This is for Dashboard Listing */}

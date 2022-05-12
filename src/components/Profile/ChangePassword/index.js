@@ -137,7 +137,7 @@ export default function ChangePassword(props) {
 		<Fragment>
 			<Box className='drawer-content'>
 				<Box className='drawer-inner-content'>
-					<Box className='drawer-title-panel'>
+					<Box className='drawer-content-panel'>
 						<Box className='password-wrapper'>
 							<form className='drawer-form-fields reset-password-forminfo'>
 								<Box className='drawer-field-row title-wrapper'>

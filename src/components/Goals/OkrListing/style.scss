@@ -132,7 +132,7 @@
 		li {
 			display: block;
 			padding: 0 0.75em 0 1.25em;
-			&:first-child{
+			&:first-child {
 				padding: 0;
 			}
 			&.okr-col1 {
@@ -769,7 +769,7 @@
 					border: 0px;
 					padding: 0;
 				}
-				&.Mui-focused{
+				&.Mui-focused {
 					box-shadow: none;
 				}
 			}
@@ -2229,17 +2229,6 @@ span.external-user::after {
 	border-bottom: 2px solid #efefef;
 	margin: auto;
 	margin-left: 0.5em;
-}
-
-.assigned-team-list {
-	.assigned-team-info {
-		float: left;
-	}
-	.search-user-close-icon {
-		float: right;
-		margin-top: 0.7em;
-		cursor: pointer;
-	}
 }
 
 span.external-link {
