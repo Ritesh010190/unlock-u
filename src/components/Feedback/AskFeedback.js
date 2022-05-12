@@ -441,7 +441,7 @@ export default function AskFeedback(props) {
 					)}
 					<Box className='drawer-content' id='custom-scroll'>
 						<Box className='drawer-inner-content'>
-							<Box className='drawer-title-panel'>
+							<Box className='drawer-content-panel okr-drawer-form-area'>
 								<Box className='okr-objective'>
 									<Typography variant='h4' className={type === 'okr' ? 'active-obj' : ''}>
 										{/* This is for Dashboard Listing */}
@@ -533,10 +533,7 @@ export default function AskFeedback(props) {
 									<form className='okr-form-fields' noValidate autoComplete='off'>
 										{isAskFeedback || requestOneOnOne ? (
 											<Fragment>
-												<FormControl
-													className='drawer-field-bottom feedback-drawer helperText-bottom'
-													variant='outlined'
-												>
+												<FormControl className='drawer-search-field helperText-bottom' variant='outlined'>
 													<InputLabel htmlFor='ask-feedback-from'>
 														{isAskFeedback ? t('askFeedbackFromWho') : t('withWhomOnetoOne')}
 													</InputLabel>
@@ -610,7 +607,7 @@ export default function AskFeedback(props) {
 													)}
 												</FormControl>
 												<FormControl
-													className='feedback-message drawer-field-bottom helperText-bottom'
+													className='feedback-message helperText-bottom'
 													variant='outlined'
 													style={{ width: '100%' }}
 												>

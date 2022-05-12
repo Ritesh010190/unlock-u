@@ -179,7 +179,7 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 
 	return (
 		<Box className='drawer-inner-content'>
-			<Box className='drawer-title-panel'>
+			<Box className='drawer-content-panel'>
 				<Box className='drawer-content-head'>
 					{okr.goalTypeId === Enums.ONE && <UserAvatar userDetails={parentData} t={t} showParentTag={true} />}
 				</Box>

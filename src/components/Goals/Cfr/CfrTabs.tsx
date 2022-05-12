@@ -3,7 +3,6 @@ import PropTypes from 'prop-types';
 import { Badge, Box, Tab, Tabs, Tooltip } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { ConversationIcon, NotesIcon, TasksIcon } from '../../../config/svg/CommonSvg';
-import { PersonalFeedbackIcon } from '../../../config/svg/PersonalFeedbackSvg';
 import { isConversationDisabled, isConversationUnread } from '../../../config/utils';
 
 export const CfrTabPanel: React.FC<any> = (props: any) => {
