@@ -21,8 +21,7 @@ body {
 	.MuiPopover-root {
 		z-index: 9999 !important;
 	}
-	.MuiAutocomplete-popper,
-	.MuiTooltip-popper {
+	.MuiAutocomplete-popper {
 		z-index: 99999 !important;
 	}
 }

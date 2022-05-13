@@ -937,7 +937,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 														''
 													)
 												}
-												tooltipClassName='tooltip-layout1'
+												tooltipClassName='tooltip-layout4'
 											/>
 										);
 									})}

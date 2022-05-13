@@ -1,6 +1,7 @@
 /**tooltip css**/
 body {
 	.MuiTooltip-popper {
+		z-index: 99999 !important;
 		.MuiTooltip-tooltip {
 			background: $color-primary2;
 			font-family: $font-family-lato-regular;
@@ -36,7 +37,7 @@ body {
 		}
 		&.tooltip-layout-with-icon {
 			.MuiTooltip-tooltip {
-				max-width: 191px;
+				max-width: 200px;
 				margin: 13px 0 0 0;
 			}
 			.tooltip-text {
@@ -59,43 +60,41 @@ body {
 				}
 			}
 		}
-		&.tooltip-admin-layout1 {
-			max-width: 123px;
-			min-width: 123px;
-			.MuiTooltip-arrow {
-				left: 42px !important;
+		&.tooltip-layout1 {
+			.MuiTooltip-tooltip {
+				max-width: 130px;
+				min-width: 130px;
 			}
 		}
-		&.tooltip-admin-layout2 {
-			max-width: 156px;
-			min-width: 156px;
+		&.tooltip-layout2 {
 			.MuiTooltip-tooltip {
-				margin: 6px 0;
-				max-width: 100%;
+				max-width: 156px;
+				min-width: 156px;
 			}
 		}
-		&.tooltip-admin-layout3 {
-			max-width: 200px;
-			min-width: 200px;
+		&.tooltip-layout3 {
 			.MuiTooltip-tooltip {
-				margin: 6px 0;
-				max-width: 100%;
+				max-width: 190px;
+				min-width: 190px;
 			}
 		}
-		&.tooltip-admin-layout4 {
-			max-width: 190px;
-			min-width: 190px;
+		&.tooltip-layout4 {
 			.MuiTooltip-tooltip {
-				margin: 6px 0;
-				max-width: 100%;
+				max-width: 200px;
+				min-width: 200px;
+			}
+		}
+		&.tooltip-layout5 {
+			.MuiTooltip-tooltip {
+				max-width: 250px;
+				min-width: 250px;
 			}
 		}
 		&.add-another-tooltip {
-			max-width: 190px;
-			min-width: 190px;
 			.MuiTooltip-tooltip {
 				margin: 0px 0 0px -46px;
-				max-width: 100%;
+				max-width: 190px;
+				min-width: 190px;
 			}
 		}
 		&.tooltip-layout-margin {
@@ -103,10 +102,19 @@ body {
 				margin: 5px 0 !important;
 			}
 		}
-		// &.tooltip-layout1 {
-		// 	.MuiTooltip-tooltip {
-		// 		max-width: 195px;
-		// 	}
-		// }
+	}
+
+	/**tooltip html css start here**/
+	.tooltip-html {
+		.MuiTooltip-tooltip {
+			ul {
+				li {
+					padding: 0 0 0.25em;
+					font-size: $font-size-h6;
+					font-family: $font-family-lato-medium;
+					line-height: $line-height5;
+				}
+			}
+		}
 	}
 }

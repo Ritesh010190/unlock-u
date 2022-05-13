@@ -348,7 +348,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 								}}
 								text={t('attributesLabel')}
 								title={!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? t('okrHoverText') : ''}
-								tooltipClassName='tooltip-layout1'
+								tooltipClassName='tooltip-layout3'
 							/>
 							<OKRButton
 								className='delete-btn'
@@ -476,7 +476,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 										: t('okrSubmitButtonTooltip')
 									: ''
 							}
-							tooltipClassName='tooltip-layout1'
+							tooltipClassName='tooltip-layout3'
 							buttonType='createOkr'
 						/>
 					</Box>

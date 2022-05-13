@@ -117,6 +117,7 @@ export const TeamSelection: React.FC<any> = (props) => {
 									}}
 									title={item.toolTip}
 									text={item.name}
+									tooltipClassName='tooltip-layout5'
 								/>
 							)
 						)}
