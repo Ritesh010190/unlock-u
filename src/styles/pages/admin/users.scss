@@ -55,16 +55,16 @@
 				}
 				.MuiAvatar-root {
 					margin-right: 0.5em;
-					width: 2.14em;
-					height: 2.14em;
+					// width: 2.14em;
+					// height: 2.14em;
 					margin-top: 0.3em;
 				}
 				&.user-col1 {
 					@include flex;
 					@include justify-content(space-between);
 					.MuiAvatar-root {
-						font-size: $font-size-h5;
-						font-family: $font-family-lato-bold;
+						// font-size: $font-size-h5;
+						// font-family: $font-family-lato-bold;
 					}
 					button {
 						padding: 0;
@@ -417,17 +417,17 @@
 						margin-left: 0.5em;
 						overflow: hidden;
 						.MuiTypography-h4 {
+							text-transform: initial;
+						}
+						.MuiTypography-subtitle2 {
+							margin-right: 0.5em;
+							@include flex;
+							@include align-items(center);
 							position: relative;
-							padding-right: 0.325em;
-							padding-bottom: 0.325em;
-							white-space: nowrap;
-							overflow: hidden;
-							text-overflow: ellipsis;
-							text-transform: none;
+							padding-right: 0.8em;
 							&:after {
 								content: '';
 								position: absolute;
-								top: 5px;
 								right: 0;
 								width: 3px;
 								height: 3px;
@@ -435,12 +435,13 @@
 								background-color: $color-bg-dot;
 								opacity: 0.5;
 							}
+							&:last-child {
+								&::after {
+									display: none;
+								}
+							}
 						}
-						.MuiTypography-subtitle2 {
-							margin-right: 0.5em;
-							@include flex;
-							@include align-items(center);
-						}
+
 						svg {
 							margin-right: 0.25em;
 							width: 16px;

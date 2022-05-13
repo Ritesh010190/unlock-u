@@ -762,6 +762,7 @@
 						width: 26px;
 						height: 26px;
 						font-size: $font-size-h6;
+						margin-top: 0;
 						&.contributor-owner {
 							margin-right: 0;
 						}
@@ -1323,10 +1324,10 @@
 		}
 	}
 	.MuiAvatar-root {
-		width: 100px;
-		height: 100px;
+		width: 100px !important;
+		height: 100px !important;
 		margin: 0px;
-		font-size: 1.625em;
+		font-size: 1.625em !important;
 		font-family: $font-family-lato-bold;
 	}
 }

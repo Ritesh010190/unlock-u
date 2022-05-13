@@ -204,14 +204,13 @@
 					max-width: 100%;
 				}
 				.team-info {
-					margin-left: 0.5em;
 					overflow: hidden;
 					.MuiTypography-subtitle2 {
 						margin-right: 0.5em;
 						@include flex;
 						@include align-items(center);
 						position: relative;
-						padding-right: 0.625em;
+						padding-right: 0.8em;
 						&:after {
 							content: '';
 							position: absolute;
