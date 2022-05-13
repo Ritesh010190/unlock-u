@@ -923,6 +923,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 															variant='dot'
 															className='chat-bubble'
 															color='secondary'
+															overlap='rectangle'
 															invisible={
 																(goalType === 'okr' && !okr?.isUnreadFeedback) ||
 																(goalType === 'kr' && !kr?.isUnreadFeedback)

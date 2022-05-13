@@ -559,10 +559,7 @@
 			}
 		}
 	}
-	.MuiBadge-anchorOriginTopRightRectangle {
-		top: 5px;
-		right: 7px;
-	}
+
 	.alignment-card-top {
 		.okr-after-edit {
 			padding-top: 1px;
@@ -765,6 +762,7 @@
 						width: 26px;
 						height: 26px;
 						font-size: $font-size-h6;
+						margin-top: 0;
 						&.contributor-owner {
 							margin-right: 0;
 						}
@@ -986,11 +984,14 @@
 			left: 0;
 		}
 		.card-key-result {
-			margin-top: -0.5em;
+			//margin-top: -0.5em;
 			width: 30%;
 		}
 		.action-message-wrap {
-			margin-top: -1.5em;
+			//margin-top: -1.5em;
+		}
+		&.card-toggle-compact {
+			margin-top: -0.5em;
 		}
 	}
 
@@ -1034,10 +1035,7 @@
 	max-width: 18.75em;
 	padding: 0.4375em 0.5625em;
 	min-height: 40px;
-	.MuiBadge-anchorOriginTopRightRectangle {
-		top: 3px;
-		right: -3px;
-	}
+
 	.objective-section {
 		padding: 0;
 	}
@@ -1326,10 +1324,10 @@
 		}
 	}
 	.MuiAvatar-root {
-		width: 100px;
-		height: 100px;
+		width: 100px !important;
+		height: 100px !important;
 		margin: 0px;
-		font-size: 1.625em;
+		font-size: 1.625em !important;
 		font-family: $font-family-lato-bold;
 	}
 }
@@ -1548,10 +1546,7 @@
 			}
 		}
 	}
-	.MuiBadge-anchorOriginTopRightRectangle {
-		top: 2px;
-		right: 4px;
-	}
+
 	.kr-list {
 		margin-top: 10px;
 		.kr-item {
@@ -1831,14 +1826,6 @@
 }
 body.alignment-body-class {
 	overflow: hidden !important;
-	.okr-tabs {
-		.MuiTab-root {
-			.MuiBadge-anchorOriginTopRightRectangle {
-				top: 1px;
-				right: -2px;
-			}
-		}
-	}
 }
 .compact-view.no-active {
 	.card-toggle-relaxed,

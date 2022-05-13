@@ -26,6 +26,8 @@
 @import './components/screenlockMessage';
 @import './components/snackbar';
 @import './components/loader';
+@import './components/badge';
+@import './components/avatar';
 
 //pages
 @import './layout/drawer';
@@ -246,7 +248,7 @@ body {
 		> .contributor-owner,
 		> .MuiAvatar-colorDefault {
 			margin-right: 0.5em;
-			margin-top: 3px;
+			//margin-top: 3px;
 			width: 40px;
 			height: 40px;
 		}

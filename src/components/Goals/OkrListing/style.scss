@@ -115,7 +115,7 @@
 		}
 	}
 }
-.my-goals-area{
+.my-goals-area {
 	.okr-list-panel-head {
 		ul {
 			padding-left: 2.5625em;
@@ -173,12 +173,7 @@
 						.MuiTouchRipple-root {
 							display: none;
 						}
-						.MuiBadge-anchorOriginTopRightRectangle {
-							transform: none;
-							&.MuiBadge-invisible {
-								transform: scale(0) translate(50%, -50%);
-							}
-						}
+
 						&:hover {
 							background-color: transparent;
 						}

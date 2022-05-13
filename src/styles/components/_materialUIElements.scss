@@ -1,33 +1,4 @@
-/**badge css**/
-.MuiBadge-badge {
-	&:after {
-		width: 4px;
-		height: 4px;
-		position: absolute;
-		left: 50%;
-		top: 50%;
-		@include transform(translate(-50%, -50%));
-		content: '';
-		background-color: $color-white;
-		@include border-radius(4px);
-	}
-}
 body {
-	/**default avatar css **/
-	.MuiAvatar-root {
-		&.MuiAvatar-colorDefault {
-			background: $color-bg-info;
-			color: $color-tags;
-			font-size: $font-size-h6;
-			font-family: $font-family-lato-bold;
-			width: 30px;
-			height: 30px;
-		}
-	}
-	.MuiListItemAvatar-root {
-		min-width: auto;
-		margin-right: 0.625em;
-	}
 	.MuiListItemIcon-root {
 		min-width: auto;
 	}

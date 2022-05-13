@@ -23,7 +23,7 @@ export const Conversation: React.FC<any> = (props) => {
 					<Badge
 						variant='dot'
 						className='dot-bubble'
-						color='secondary'
+						overlap='circular'
 						invisible={isConversationUnread(type, okr, kr) ? false : true}
 					>
 						<ConversationIcon />

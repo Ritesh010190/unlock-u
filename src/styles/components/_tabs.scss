@@ -41,24 +41,6 @@
 				margin: 0;
 			}
 		}
-		&.check-ins-tab {
-			.MuiBadge-badge {
-				margin-right: -4px;
-				svg {
-					width: auto;
-					height: auto;
-					path {
-						fill: $color-white;
-						&:first-child {
-							fill: #cd6830;
-						}
-					}
-				}
-				&::after {
-					display: none;
-				}
-			}
-		}
 	}
 	.MuiTabs-indicator {
 		height: 3px;
