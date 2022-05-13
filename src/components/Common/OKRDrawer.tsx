@@ -120,7 +120,7 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 
 	return (
 		<Drawer
-			className={drawerClassName || 'okr-right-panel'}
+			className={drawerClassName || 'main-drawer-panel main-drawer-titlepanel'}
 			onClose={handleDrawerClose}
 			anchor='right'
 			open={open || false}
