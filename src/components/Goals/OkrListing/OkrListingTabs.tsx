@@ -54,7 +54,11 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 				icon={<CheckInsIcon />}
 				label={
 					<>
-						<Badge overlap='rectangular' badgeContent={props.checkInResult?.isAlert && <CheckinInfoIcon />}>
+						<Badge
+							className='badge-icon'
+							overlap='rectangular'
+							badgeContent={props.checkInResult?.isAlert && <CheckinInfoIcon />}
+						>
 							{t('checkInsLabel')}
 						</Badge>
 					</>
