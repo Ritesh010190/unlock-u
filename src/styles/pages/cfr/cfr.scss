@@ -725,27 +725,7 @@
 		}
 	}
 }
-.liked-user-list {
-	.MuiTooltip-tooltip {
-		min-width: 130px;
-		max-width: 130px;
-		background-color: $color-primary2;
-		ul {
-			li {
-				padding: 0 0 0.25em;
-				font-size: $font-size-h6;
-				font-family: $font-family-lato-medium;
-				line-height: $line-height5;
-			}
-		}
-	}
-	.MuiTooltip-arrow {
-		&:before,
-		&:after {
-			background: $color-primary2;
-		}
-	}
-}
+
 .load-more-ul {
 	.load-more {
 		@include flex;

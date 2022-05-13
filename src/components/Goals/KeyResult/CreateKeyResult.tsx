@@ -620,7 +620,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 													setCallOut && setCallOut(initialCallout);
 												}
 											}}
-											tooltipClassName='tooltip-layout2'
+											tooltipClassName='tooltip-layout4'
 										/>
 										<OKRButton
 											className='delete-btn'

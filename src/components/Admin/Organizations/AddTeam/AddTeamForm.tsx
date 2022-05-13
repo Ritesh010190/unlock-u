@@ -190,7 +190,7 @@ export const AddTeamForm: React.FC<any> = (props) => {
 									{
 										<Tooltip
 											arrow
-											classes={{ popper: 'tooltip-admin-layout4' }}
+											classes={{ popper: 'tooltip-layout4' }}
 											title={(isEditForm === true && t('parentTeamTooltipText')) || ''}
 										>
 											<Box>

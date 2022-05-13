@@ -24,6 +24,9 @@
 				width: 16px;
 				height: 16px;
 				margin: 0;
+				path {
+					fill: $color-white;
+				}
 			}
 			&::after {
 				display: none;
