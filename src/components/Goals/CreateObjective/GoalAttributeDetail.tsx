@@ -1224,6 +1224,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 												handleClick={() => handleNatureOfOkr(item.okrNatureId)}
 												className={`${item.okrNatureId === nature ? 'active' : ''}`}
 												id={item.okrNatureId === 1 ? 'aspirational-btn' : 'committed-btn'}
+												tooltipClassName='tooltip-layout4'
 											/>
 										))}
 									</ButtonGroup>
@@ -1288,6 +1289,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																				  )
 																				: item.goalTypeId !== Enums.ONE
 																		}
+																		tooltipClassName='tooltip-layout4'
 																	/>
 																))}
 															</ButtonGroup>
@@ -1362,6 +1364,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																						!goalsAttribute.importedId)
 																				)
 																			}
+																			tooltipClassName='tooltip-layout4'
 																		/>
 																	))}
 																</ButtonGroup>

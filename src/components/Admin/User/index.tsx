@@ -482,8 +482,8 @@ export const User: React.FC<any> = (props) => {
 								popper:
 									licenseDetails.availableLicense === 0 ||
 									(licenseDetails.availableLicense === 0 && licenseDetails.bufferLicense === 0)
-										? 'tooltip-admin-layout3'
-										: 'tooltip-admin-layout2',
+										? 'tooltip-layout4'
+										: 'tooltip-layout2',
 							}}
 							title={`${getTooltipLicense(licenseDetails.availableLicense, licenseDetails.bufferLicense, t)}`}
 							arrow

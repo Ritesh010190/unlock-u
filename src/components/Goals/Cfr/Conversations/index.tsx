@@ -462,7 +462,7 @@ export const Conversations: React.FC<any> = (props) => {
 															</List>
 														) : undefined
 													}
-													tooltipClassName={'liked-user-list'}
+													tooltipClassName={'tooltip-html'}
 												/>
 											</Box>
 										</ListItem>

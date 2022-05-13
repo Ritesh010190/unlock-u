@@ -62,7 +62,7 @@ const ReportFilter: React.FC<any> = (props: any) => {
 										<Tooltip
 											title={toolTipText ? toolTipText : ''}
 											arrow={true}
-											classes={{ popper: 'tooltip-admin-layout3' }}
+											classes={{ popper: 'tooltip-layout4' }}
 										>
 											<FormControlLabel
 												label={t('byTeamLabel')}
