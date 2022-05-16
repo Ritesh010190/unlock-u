@@ -234,8 +234,8 @@ export const RoleCard: React.FC<any> = (props) => {
 			<Box className='role-content'>
 				<Box className='user-role-info'>
 					<Box className='user-avatar-count' onClick={() => handleManageUsersTab(roleDetail)}>
-						<AvatarGroup max={1}>
-							<Avatar alt='User Avtar'>
+						<AvatarGroup className='avatar-count-group' max={1}>
+							<Avatar className='avatar-default-grey' alt='User Avtar'>
 								<UserAvtarIcon />
 							</Avatar>
 							<Avatar alt='Remy Sharp'>{roleDetail.totalAssignedEmployees}</Avatar>

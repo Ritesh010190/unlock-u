@@ -2,16 +2,6 @@
 .assign-contributor-panel {
 	padding: 15px 0;
 	.teams-nested-list {
-		.teams-select-all {
-			.user-img {
-				.MuiAvatar-root,
-				img {
-					width: 36px;
-					height: 30px;
-					@include border-radius(168px);
-				}
-			}
-		}
 		.assigned-team-list {
 			padding: 2em 0;
 			.assigned-team {

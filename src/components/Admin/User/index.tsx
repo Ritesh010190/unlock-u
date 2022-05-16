@@ -771,14 +771,16 @@ export const User: React.FC<any> = (props) => {
 											)}
 
 											<Box className='user-info'>
-												{user && user.imagePath && user.imagePath.trim() !== '' ? (
-													<Avatar src={user.imagePath} />
-												) : user && user.firstName ? (
-													<Avatar>{getUserName(user)}</Avatar>
-												) : (
-													<Avatar></Avatar>
-												)}
-												<Box className='user-details-content'>
+												<Box className='user-img'>
+													{user && user.imagePath && user.imagePath.trim() !== '' ? (
+														<Avatar src={user.imagePath} />
+													) : user && user.firstName ? (
+														<Avatar>{getUserName(user)}</Avatar>
+													) : (
+														<Avatar></Avatar>
+													)}
+												</Box>
+												<Box className='user-info-details'>
 													<Typography variant='h4'>
 														{user.firstName} {user.lastName}
 													</Typography>
