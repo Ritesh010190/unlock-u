@@ -233,7 +233,7 @@ const TeamReports = (props: any) => {
 					y: myDetail.progress,
 				};
 			});
-			let myTeamMemberProgressDetails = apiRes.data?.entity?.teamMostProgressDetails.map((myDetail: any) => {
+			let myTeamMemberProgressDetailsData = apiRes.data?.entity?.teamMostProgressDetails.map((myDetail: any) => {
 				return {
 					...myDetail,
 					x: new Date(myDetail.date),
@@ -250,7 +250,7 @@ const TeamReports = (props: any) => {
 
 			setReportsData({
 				...reportsData,
-				myOrgMemberProgressDetails: myTeamMemberProgressDetails,
+				myOrgMemberProgressDetails: myTeamMemberProgressDetailsData,
 				myTeamMemberProgressDetails: myOrgs,
 				myProgressDetails: myProgressDetails,
 			});
@@ -342,6 +342,8 @@ const TeamReports = (props: any) => {
 						color3={'#45E7BA'}
 						maxValueRecord={maxValueRecord}
 						labels={[t('myTeamsLabel'), t('orgLabel'), t('mostProgressedTeamLabel')]}
+						isTeamReport={true}
+						checkedTeam={checkedTeam}
 					/>
 				</Box>
 			</Box>
