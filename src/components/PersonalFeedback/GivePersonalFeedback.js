@@ -751,7 +751,7 @@ const GivePersonalFeedback = (props) => {
 						<form className='okr-form-fields personal-feedback-form' noValidate autoComplete='off'>
 							{loggedInUser && !Boolean(currentUser) && !Boolean(feedbackData) ? (
 								<Box
-									className={`user-quick-search-type2 drawer-field-bottom ${
+									className={` drawer-field-bottom ${
 										Boolean(formData) && formData.raisedForId === 0 && formData.submit ? 'error-search' : ''
 									} `}
 								>
@@ -764,7 +764,7 @@ const GivePersonalFeedback = (props) => {
 											onSelectedUser={onSelectedUser}
 											{...props}
 											fetchCycleUsers={true}
-											customClass={'rbt-input-main-personal-feedback'}
+											customClass={'user-quick-search-type2'}
 										/>
 										{Boolean(formData) && formData.raisedForId === 0 && formData.submit ? (
 											<Typography className='error-field' variant='caption' color='error'>
