@@ -188,7 +188,7 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 					<Box className='drawer-inner-content'>
 						<Box className='drawer-content-subpanel'>
 							<Box className='drawer-search-field'>
-								<Box className='user-quick-search-type2' {...({ ref: letsAssignContributorTitle } as any)}>
+								<Box {...({ ref: letsAssignContributorTitle } as any)}>
 									<GlobalSearch
 										{...props}
 										module={'myGoal'}
@@ -196,6 +196,7 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 										fetchCycleUsers={true}
 										placeHolderText={t('searchColleague')}
 										defaultFocus={true}
+										customClass={'user-quick-search-type2'}
 									/>
 								</Box>
 							</Box>

@@ -325,15 +325,14 @@ export const TeamMembersList: React.FC<any> = (props) => {
 								{treeNodesData !== null && treeNodesData.length > 0 ? (
 									<Fragment>
 										<Box className='drawer-search-field'>
-											<Box className='user-quick-search-type2'>
-												<GlobalSearch
-													{...props}
-													module={'myGoal'}
-													onSelectedUser={userSelected}
-													fetchCycleUsers={true}
-													placeHolderText={t('SearchTeamMembers')}
-												/>
-											</Box>
+											<GlobalSearch
+												{...props}
+												module={'myGoal'}
+												onSelectedUser={userSelected}
+												fetchCycleUsers={true}
+												placeHolderText={t('SearchTeamMembers')}
+												customClass={'user-quick-search-type2'}
+											/>
 										</Box>
 										<Box className='teams-nested-list'>
 											<List component='div' disablePadding className='assigned-team-list'>

@@ -43,12 +43,13 @@
 	/**dropdown menu**/
 	.rbt-menu.dropdown-menu#async-pagination {
 		width: 360px !important;
-		max-height: 235px !important;
+		max-height: 236px !important;
 		background-color: transparent;
 		box-shadow: none;
 		border-top: 1.4px solid $color-hover;
 		margin-top: 1.5em;
 		@include custom-scrollbar-small-width;
+		border-radius: 0px;
 		&:before {
 			position: absolute;
 			top: 0;
@@ -58,18 +59,40 @@
 			content: '';
 		}
 	}
+
+	&.search-add-contributor-popup {
+		.MuiPopover-paper {
+			margin-left: -38px;
+			margin-top: 10px;
+		}
+		.rbt-menu {
+			&.dropdown-menu {
+				&#async-pagination {
+					max-height: 192px !important;
+				}
+			}
+		}
+	}
+	&.quick-add-contributor-popup {
+		.rbt-menu {
+			&.dropdown-menu {
+				&#async-pagination {
+					max-height: 192px !important;
+				}
+			}
+		}
+	}
 }
 .user-quick-search-type1 {
 	position: relative;
-
 	.user-quick-search-popover {
 		background: $color-white;
 		@include box-shadow(2px 2px 30px $color-primary2-light1);
 		@include border-radius(6px);
 		position: absolute !important;
 		width: 360px;
-		min-height: 54px;
-		padding: 0.9375em 0 0 0;
+		min-height: 55px;
+		padding: 0.9em 0 0 0;
 		z-index: 9999;
 		margin-top: 0.5em;
 		.connnector-icon {
@@ -113,7 +136,7 @@
 			.rbt-input-main {
 				background: url(../../images/search-icon-blue.svg) no-repeat 0 center;
 				width: 100%;
-				padding-left: 1.5em;
+				padding-left: 2em;
 				font-size: $font-size-base;
 				line-height: $line-height2;
 				margin-bottom: 0.8125em;
@@ -131,16 +154,14 @@
 .user-quick-search-type2 {
 	max-width: 370px;
 	min-width: 370px;
-	.rbt {
-		> div {
+	&.rbt {
+		> div:first-child {
 			background: $color-white !important;
+			position: relative;
+			z-index: 2;
+			padding: 0 0.625em;
+			width: calc(100% - 8px);
 		}
-	}
-	> div {
-		background: $color-white !important;
-		padding: 0 0.625em;
-		//margin: 0 -0.625em;
-		z-index: 2;
 	}
 	.rbt-aux {
 		display: none;
@@ -157,14 +178,15 @@
 		width: 100%;
 		border: none;
 		border-bottom: 1.4px solid $color-input-fieldLight1;
-		background: url(../../images/search-icon.svg) no-repeat 6px center;
-		background-size: 14px;
+		background: url(../../images/search-sprite.svg) no-repeat 0 0;
+		background-position: -40px 2px;
+
 		background-color: $color-white;
 		position: relative;
 		z-index: 2;
 		&:focus {
-			background: url(../../images/search-icon-blue.svg) no-repeat 6px center;
-			background-size: 14px;
+			background-position: -40px -112px;
+			border-color: $color-primary1;
 		}
 	}
 	.rbt-menu {
