@@ -1177,6 +1177,10 @@
 				.contributors-avatar-group {
 					> .MuiAvatar-colorDefault {
 						margin-right: 0.75em;
+						width: 30px;
+						height: 30px;
+						font-size: $font-size-h6;
+						margin-top: 0.3em;
 					}
 				}
 			}
@@ -1322,13 +1326,6 @@
 				font-size: 1.5625em;
 			}
 		}
-	}
-	.MuiAvatar-root {
-		width: 100px !important;
-		height: 100px !important;
-		margin: 0px;
-		font-size: 1.625em !important;
-		font-family: $font-family-lato-bold;
 	}
 }
 

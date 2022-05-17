@@ -120,7 +120,7 @@ export default function UpdateProfile(props) {
 									<Avatar
 										id='outImage'
 										src={imagePath ? imagePath : ''}
-										className='profile-avatar'
+										className='profile-avatar-style'
 										alt={`${firstName} ${lastName}`}
 									>
 										{imagePath ? '' : getUserName({ firstName, lastName })}

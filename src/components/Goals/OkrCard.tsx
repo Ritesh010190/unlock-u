@@ -638,9 +638,10 @@ export const OkrCard: React.FC<any> = (props) => {
 														>
 															<ListItemAvatar>
 																{team?.teamLogo ? (
-																	<Avatar alt={`${team.teamName}`} src={team?.teamLogo} />
+																	<Avatar className='team-avatar-small' alt={`${team.teamName}`} src={team?.teamLogo} />
 																) : (
 																	<Avatar
+																		className='team-avatar-small'
 																		style={{
 																			backgroundColor: getRandomBackgroundColor(team.backGroundColorCode),
 																			color: getRandomColor(team.colorCode),
@@ -753,9 +754,10 @@ export const OkrCard: React.FC<any> = (props) => {
 									<Box className='user-info user-team-info'>
 										<Box className='user-img'>
 											{team?.teamLogo ? (
-												<Avatar alt={team.teamName} src={team?.teamLogo} />
+												<Avatar className='team-avatar-small' alt={team.teamName} src={team?.teamLogo} />
 											) : (
 												<Avatar
+													className='team-avatar-small'
 													style={{
 														backgroundColor: getRandomBackgroundColor(team.backGroundColorCode),
 														color: getRandomColor(team.colorCode),

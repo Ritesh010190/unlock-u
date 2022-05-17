@@ -105,7 +105,7 @@ export const HeaderTabs: React.FC<any> = (props) => {
 							}}
 						>
 							<ListItemAvatar>
-								<Avatar className='all-team'>
+								<Avatar className='all-team team-avatar-small'>
 									<OrgIcon />
 								</Avatar>
 							</ListItemAvatar>
@@ -121,9 +121,10 @@ export const HeaderTabs: React.FC<any> = (props) => {
 								>
 									<ListItemAvatar>
 										{team.teamLogo ? (
-											<Avatar src={team.teamLogo} />
+											<Avatar className='team-avatar-small' src={team.teamLogo} />
 										) : (
 											<Avatar
+												className='team-avatar-small'
 												style={{
 													backgroundColor: getRandomBackgroundColor(team.backGroundColorCode),
 													color: getRandomColor(team.colorCode),

@@ -54,18 +54,15 @@
 					@include flex;
 				}
 				.MuiAvatar-root {
-					margin-right: 0.5em;
+					//margin-right: 0.5em;
 					// width: 2.14em;
 					// height: 2.14em;
-					margin-top: 0.3em;
+					//margin-top: 0.3em;
 				}
 				&.user-col1 {
 					@include flex;
 					@include justify-content(space-between);
-					.MuiAvatar-root {
-						// font-size: $font-size-h5;
-						// font-family: $font-family-lato-bold;
-					}
+
 					button {
 						padding: 0;
 						min-width: auto;
@@ -112,12 +109,14 @@
 						font-size: $font-size-h6;
 						.MuiAvatar-root {
 							margin-top: 0;
+							margin-right: 0.5em;
 							width: 34px;
 							height: 24px;
 							margin-left: 0;
 							@include border-radius(12px);
 							position: relative;
 							border: 1.4px solid $color-white;
+							font-size: $font-size-h6;
 						}
 					}
 				}
@@ -337,6 +336,7 @@
 				width: 100%;
 				.MuiInputBase-root {
 					border: none;
+					box-shadow: none;
 					&:before,
 					&:after {
 						display: none;
@@ -349,6 +349,7 @@
 						border: none;
 						background-color: transparent;
 						color: $color-primary2;
+						box-shadow: none;
 					}
 				}
 			}
@@ -396,62 +397,54 @@
 				margin-right: 0.25em;
 				@include custom-scrollbar;
 				.MuiListItem-root {
-					padding: 0.325em 1em;
+					padding: 0.425em 1em;
 				}
 				.MuiListItemIcon-root {
 					margin-left: -0.5em;
 				}
-				.team-details {
-					@include flex;
-					padding: 0.25em 0 0.25em 0em;
-					.MuiListItemAvatar-root {
-						//min-width: auto;
-						margin-top: 5px;
-						.MuiAvatar-root {
-							width: 36px;
-							height: 30px;
-							@include border-radius(168px);
-						}
-					}
-					.team-info {
-						margin-left: 0.5em;
-						overflow: hidden;
-						.MuiTypography-h4 {
-							text-transform: initial;
-						}
-						.MuiTypography-subtitle2 {
-							margin-right: 0.5em;
-							@include flex;
-							@include align-items(center);
-							position: relative;
-							padding-right: 0.8em;
-							&:after {
-								content: '';
-								position: absolute;
-								right: 0;
-								width: 3px;
-								height: 3px;
-								@include border-radius(3px);
-								background-color: $color-bg-dot;
-								opacity: 0.5;
-							}
-							&:last-child {
-								&::after {
-									display: none;
-								}
-							}
-						}
+				// .team-details {
+				// 	@include flex;
+				// 	padding: 0.25em 0 0.25em 0em;
 
-						svg {
-							margin-right: 0.25em;
-							width: 16px;
-							height: 16px;
-							path {
-								fill: $color-secondary1;
-							}
-						}
-					}
-				}
+				// 	.team-info {
+				// 		margin-left: 0.5em;
+				// 		overflow: hidden;
+				// 		.MuiTypography-h4 {
+				// 			text-transform: initial;
+				// 		}
+				// 		.MuiTypography-subtitle2 {
+				// 			margin-right: 0.5em;
+				// 			@include flex;
+				// 			@include align-items(center);
+				// 			position: relative;
+				// 			padding-right: 0.8em;
+				// 			&:after {
+				// 				content: '';
+				// 				position: absolute;
+				// 				right: 0;
+				// 				width: 3px;
+				// 				height: 3px;
+				// 				@include border-radius(3px);
+				// 				background-color: $color-bg-dot;
+				// 				opacity: 0.5;
+				// 			}
+				// 			&:last-child {
+				// 				&::after {
+				// 					display: none;
+				// 				}
+				// 			}
+				// 		}
+
+				// 		svg {
+				// 			margin-right: 0.25em;
+				// 			width: 16px;
+				// 			height: 16px;
+				// 			path {
+				// 				fill: $color-secondary1;
+				// 			}
+				// 		}
+				// 	}
+				// }
 				.admin-search-no-record {
 					object {
 						width: 205px !important;

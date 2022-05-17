@@ -128,6 +128,7 @@ const ReportFilter: React.FC<any> = (props: any) => {
 													<ListItemText className='team-details' disableTypography>
 														<ListItemAvatar>
 															<Avatar
+																className='team-avatar'
 																style={{
 																	backgroundColor: getRandomBackgroundColor(team.backGroundColorCode),
 																	color: getRandomColor(team?.colorCode),

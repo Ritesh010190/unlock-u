@@ -332,6 +332,7 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 												<ListItemText className='team-details' disableTypography>
 													<ListItemAvatar>
 														<Avatar
+															className='team-avatar'
 															style={{
 																backgroundColor: getRandomBackgroundColor(
 																	organisation.employeeTeamResponses?.backGroundColorCode

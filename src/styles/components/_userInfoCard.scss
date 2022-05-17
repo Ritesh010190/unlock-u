@@ -43,12 +43,7 @@
 			width: 36px;
 			height: 30px;
 			@include border-radius(168px);
-		}
-		.user-info-details {
-			// @include flex;
-			// flex-direction: column;
-			// @include justify-content(center);
-			// min-height: 36px;
+			font-size: $font-size-h5;
 		}
 	}
 }

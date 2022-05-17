@@ -46,7 +46,7 @@ export const ManageUserPermissionForm: React.FC<any> = (props) => {
 					<Box className='user-info'>
 						<Box className='user-img'>
 							<Avatar
-								className='user-avatar'
+								className='avatar-type2'
 								key={`user-icon-${selectedUser.employeeId}`}
 								src={selectedUser.imagePath || ''}
 							>
