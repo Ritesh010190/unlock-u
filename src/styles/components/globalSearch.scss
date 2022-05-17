@@ -13,11 +13,12 @@
 		width: 100%;
 		border: none;
 		background-color: transparent;
-		background-image: url(../../images/search-icon.svg);
-		background-repeat: no-repeat;
-		background-position: 0.75em center;
-		background-size: 15px;
-		@include transition-default;
+		background: url(../../images/search-sprite.svg) no-repeat 0 0;
+		background-position: -40px 9px;
+		//@include transition-default;
+		&:focus {
+			background-position: -40px -105px;
+		}
 	}
 }
 .rbt-input-hint {

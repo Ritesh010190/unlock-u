@@ -18,15 +18,16 @@ export default function AssignContributor(props) {
 	return (
 		<Fragment>
 			<InputLabel htmlFor='employee-search'>{fieldLabel ? fieldLabel : t('assignContributor')}</InputLabel>
-			<Box className='user-quick-search-type2'>
-				<GlobalSearch
-					formData={goal}
-					module={'myGoal'}
-					onSelectedUser={onSelectedUser}
-					{...props}
-					defaultFocus={defaultFocus}
-				/>
-			</Box>
+
+			<GlobalSearch
+				formData={goal}
+				module={'myGoal'}
+				onSelectedUser={onSelectedUser}
+				{...props}
+				defaultFocus={defaultFocus}
+				customClass={'user-quick-search-type2'}
+			/>
+
 			<Box className='contributors-chip'>
 				<List>
 					{goal &&

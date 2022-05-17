@@ -1700,6 +1700,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			{addContributorOpen && (
 				<SearchUserPopover
 					{...props}
+					popperAddClassName={'quick-add-contributor-popup'}
 					addContributorAnchorEl={addContributorAnchorEl}
 					addContributorOpen={addContributorOpen}
 					setAddContributorOpen={setAddContributorOpen}
