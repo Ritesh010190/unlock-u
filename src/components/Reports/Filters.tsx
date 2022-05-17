@@ -62,7 +62,7 @@ const ReportFilter: React.FC<any> = (props: any) => {
 										<Tooltip
 											title={toolTipText ? toolTipText : ''}
 											arrow={true}
-											classes={{ popper: 'tooltip-admin-layout3' }}
+											classes={{ popper: 'tooltip-layout4' }}
 										>
 											<FormControlLabel
 												label={t('byTeamLabel')}
@@ -128,6 +128,7 @@ const ReportFilter: React.FC<any> = (props: any) => {
 													<ListItemText className='team-details' disableTypography>
 														<ListItemAvatar>
 															<Avatar
+																className='team-avatar'
 																style={{
 																	backgroundColor: getRandomBackgroundColor(team.backGroundColorCode),
 																	color: getRandomColor(team?.colorCode),

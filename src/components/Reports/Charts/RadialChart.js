@@ -29,7 +29,7 @@ export default class RadialChart extends SampleBase {
 				<Box className='radial-chart-area'>
 					<Box className='radial-chart-ct-image'>
 						{!this.props.teamOkrProgress ? (
-							<Avatar className={''} src={this.props.loginUser.imagePath || ''}>
+							<Avatar className={'avatar-type1'} src={this.props.loginUser.imagePath || ''}>
 								{getUserName({
 									firstName: '',
 									lastName: '',
@@ -39,9 +39,10 @@ export default class RadialChart extends SampleBase {
 						) : this.props.checkedTeam.length && this.props.checkedTeam[0].teamId ? (
 							<>
 								{this.props.checkedTeam[0].teamLogo ? (
-									<Avatar className={''} src={this.props.checkedTeam[0].teamLogo}></Avatar>
+									<Avatar className={'avatar-type1'} src={this.props.checkedTeam[0].teamLogo}></Avatar>
 								) : (
 									<Avatar
+										className='avatar-type1'
 										style={{
 											backgroundColor: getRandomBackgroundColor(this.props.checkedTeam[0].backGroundColorCode),
 											color: getRandomColor(this.props.checkedTeam[0].colorCode),
@@ -183,11 +184,13 @@ export default class RadialChart extends SampleBase {
 											animation={{ enable: true }}
 											value={this.props.overAllProgress.myProgress}
 											radius='70%'
-											color={this.props.checkedTeam && this.props.checkedTeam.length > 0
-												? this.props.checkedTeam[0].backGroundColorCode
+											color={
+												this.props.checkedTeam && this.props.checkedTeam.length > 0
 													? this.props.checkedTeam[0].backGroundColorCode
+														? this.props.checkedTeam[0].backGroundColorCode
+														: this.props.color1
 													: this.props.color1
-												: this.props.color1}
+											}
 											pointerWidth={20}
 											type='RangeBar'
 											roundedCornerRadius={this.props.overAllProgress.myProgress !== 100 ? 15 : 0}
@@ -203,11 +206,15 @@ export default class RadialChart extends SampleBase {
 						{this.props.isTeamReport ? (
 							<>
 								<ListItem>
-									<Typography className='legend-color' style={{ 
-											background: this.props.checkedTeam && this.props.checkedTeam.length > 0
-											? this.props.checkedTeam[0].backGroundColorCode
-											: this.props.color1
-										}}></Typography>
+									<Typography
+										className='legend-color'
+										style={{
+											background:
+												this.props.checkedTeam && this.props.checkedTeam.length > 0
+													? this.props.checkedTeam[0].backGroundColorCode
+													: this.props.color1,
+										}}
+									></Typography>
 									<Typography>{this.props.overAllProgress.myProgress}%</Typography>
 									<Typography variant='body2'>{this.props.labels[0]}</Typography>
 								</ListItem>
@@ -240,10 +247,17 @@ export default class RadialChart extends SampleBase {
 									<Typography variant='body2'>{this.props.labels[0]}</Typography>
 								</ListItem>
 								<ListItem>
-									<Typography className='legend-color' style={{ background: 
-										this.props.checkedTeam && this.props.checkedTeam.length > 0 &&
-										this.props.checkedTeam[0].backGroundColorCode ? 
-										this.props.checkedTeam[0].backGroundColorCode : this.props.color2 }}></Typography>
+									<Typography
+										className='legend-color'
+										style={{
+											background:
+												this.props.checkedTeam &&
+												this.props.checkedTeam.length > 0 &&
+												this.props.checkedTeam[0].backGroundColorCode
+													? this.props.checkedTeam[0].backGroundColorCode
+													: this.props.color2,
+										}}
+									></Typography>
 									<Typography>{this.props.overAllProgress.myTeamMemberProgress}%</Typography>
 									<Typography variant='body2'>{this.props.labels[1]}</Typography>
 								</ListItem>

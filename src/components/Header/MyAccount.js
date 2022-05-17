@@ -74,9 +74,9 @@ export default function MyAccount(props) {
 				onClick={handleToggle}
 			>
 				{userDetail && userDetail.imagePath && userDetail.imagePath.trim() !== '' ? (
-					<Avatar src={userDetail.imagePath} />
+					<Avatar className='avatar-type3' src={userDetail.imagePath} />
 				) : userDetail && userDetail.firstName ? (
-					<Avatar>{getUserName(userDetail)}</Avatar>
+					<Avatar className='avatar-type3'>{getUserName(userDetail)}</Avatar>
 				) : (
 					<Avatar></Avatar>
 				)}

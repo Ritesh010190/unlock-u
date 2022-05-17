@@ -24,11 +24,11 @@ const PeopleRootNode: React.FC<any> = (props: any) => {
 					</IconButton>
 				)}
 				{userDetail && userDetail.imagePath && userDetail.imagePath.trim() !== '' ? (
-					<Avatar src={userDetail.imagePath} />
+					<Avatar className='profile-avatar-style' src={userDetail.imagePath} />
 				) : userDetail && userDetail.firstName ? (
-					<Avatar>{getUserName(userDetail)}</Avatar>
+					<Avatar className='profile-avatar-style'>{getUserName(userDetail)}</Avatar>
 				) : (
-					<Avatar></Avatar>
+					<Avatar className='profile-avatar-style'></Avatar>
 				)}
 			</Box>
 		</React.Fragment>

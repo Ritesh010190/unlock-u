@@ -25,6 +25,7 @@ import PersonalFeedbackDrawer from './PersonalFeedbackDrawer';
 import AlertDialog from '../Common/Dialog';
 import { checkPermission } from '../../config/rolePermission';
 import { feedbackModule, OneToOneModule } from '../Admin/AdminConstant';
+import { OKRButton } from '../Common/OKRButton';
 
 const PersonalFeedbackMenu = (props) => {
 	const {
@@ -163,9 +164,12 @@ const PersonalFeedbackMenu = (props) => {
 				<Fragment>
 					{checkPermission(getPermissionResult.employeePermissions, feedbackModule) ||
 					checkPermission(getPermissionResult.employeePermissions, OneToOneModule) ? (
-						<Button onClick={handlePopoverOpen} className='btn-circle-white'>
-							<PersonalFeedbackIcon />
-						</Button>
+						<OKRButton
+							title={t('feedbackLabel')}
+							icon={<PersonalFeedbackIcon />}
+							handleClick={handlePopoverOpen}
+							className='btn-circle-white'
+						/>
 					) : (
 						<></>
 					)}

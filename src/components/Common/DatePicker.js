@@ -41,7 +41,7 @@ export default function DatePicker(props) {
 								? t('dueDateHelpText')
 								: t('startDateHelpText')
 						}
-						classes={type === 'createKr' ? { popper: 'tooltip-layout1' } : {}}
+						classes={type === 'createKr' ? { popper: 'tooltip-layout3' } : {}}
 					>
 						<TextField {...props} inputProps={{ readOnly: true }} />
 					</Tooltip>

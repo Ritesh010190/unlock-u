@@ -208,8 +208,8 @@ export const CreateUserForm: React.FC<any> = (props) => {
 					toolTipClassName={
 						licenseDetails.availableLicense <= 0 ||
 						(licenseDetails.availableLicense === 0 && licenseDetails.bufferLicense === 0)
-							? 'tooltip-admin-layout3'
-							: 'tooltip-admin-layout2'
+							? 'tooltip-layout4'
+							: 'tooltip-layout2'
 					}
 				/>
 			) : (

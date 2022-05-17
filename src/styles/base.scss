@@ -18,7 +18,7 @@
 @import './components/progressBar';
 @import './components/tooltip';
 @import './components/listPanelHead';
-@import './components/userInfoLabel';
+@import './components/userInfoCard';
 @import './components/searchPopover';
 @import './components/listThreeColumn';
 @import './components/calender';
@@ -26,6 +26,9 @@
 @import './components/screenlockMessage';
 @import './components/snackbar';
 @import './components/loader';
+@import './components/badge';
+@import './components/avatar';
+@import './components/teamInfoCard';
 
 //pages
 @import './layout/drawer';
@@ -246,9 +249,10 @@ body {
 		> .contributor-owner,
 		> .MuiAvatar-colorDefault {
 			margin-right: 0.5em;
-			margin-top: 3px;
+			//margin-top: 3px;
 			width: 40px;
 			height: 40px;
+			font-size: $font-size-h5;
 		}
 		// &:hover {
 		// 	.contributor-details {
@@ -371,16 +375,6 @@ body {
 				.MuiTypography-h5 {
 					font-family: $font-family-lato-regular;
 				}
-				.MuiListItemAvatar-root {
-					min-width: auto;
-					.MuiAvatar-root {
-						width: 24px;
-						height: 24px;
-						margin-right: 0.357em;
-						font-size: $font-size-subtitle2;
-						font-family: $font-family-lato-bold;
-					}
-				}
 			}
 		}
 	}
@@ -472,7 +466,7 @@ body {
 		height: 32px;
 		background: $color-white;
 		border-radius: 100%;
-		border: 1px solid $color-input-fieldLight2;
+		border: 1px solid $color-border-tile;
 		@include flex;
 		@include align-items(center);
 		margin-left: 0.75em;
@@ -512,10 +506,11 @@ body {
 	.search-btn {
 		margin-right: 0.75em;
 		.MuiInputBase-root {
-			border-bottom: 0px;
 			padding: 0px;
+			border: 1.4px solid $color-border-tile;
 			@include border-radius(40px);
 			&.Mui-focused {
+				border: 1.4px solid $color-primary1;
 			}
 		}
 	}

@@ -356,7 +356,11 @@ export default function AdminNotification(props) {
 										style={{ cursor: 'pointer' }}
 										className={!item.isRead ? 'unread-message' : ''}
 									>
-										{item.imagePath ? <Avatar src={item.imagePath} /> : <Avatar>{getUserName(item)}</Avatar>}
+										{item.imagePath ? (
+											<Avatar className='avatar-type3' src={item.imagePath} />
+										) : (
+											<Avatar className='avatar-type3'>{getUserName(item)}</Avatar>
+										)}
 										<ListItemText onClick={(e) => readNotifications(e, item)}>
 											<Typography component='p' dangerouslySetInnerHTML={{ __html: item.notificationsMessage }} />
 											<Typography variant='body2'>{getTime(item.createdOn)}</Typography>

@@ -148,7 +148,6 @@ body {
 			h1 {
 				line-height: 1;
 			}
-
 		}
 		.drawer-open {
 			width: 44px;
@@ -188,9 +187,6 @@ body {
 				svg {
 					width: 1em;
 				}
-				.MuiBadge-anchorOriginTopRightRectangle {
-					top: -0.1em;
-				}
 			}
 		}
 		.user-tab {
@@ -199,10 +195,6 @@ body {
 			@include align-items(center);
 			.profile-btn {
 				padding: 0;
-				.MuiAvatar-colorDefault {
-					width: 40px;
-					height: 40px;
-				}
 			}
 		}
 		.client-logo {
@@ -306,8 +298,6 @@ body {
 							}
 						}
 						.MuiAvatar-root {
-							width: 45px;
-							height: 45px;
 							margin-right: 0.75em;
 						}
 						.notification-delete {

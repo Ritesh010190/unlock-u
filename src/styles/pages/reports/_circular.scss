@@ -24,20 +24,10 @@
 			font-size: $font-size-h2;
 			text-transform: uppercase;
 			font-family: $font-family-lato-medium;
-			img {
-				max-width: 69px;
-				border-radius: 50%;
-			}
+
 			svg {
 				max-width: 24px;
 				max-height: 24px;
-			}
-			.MuiAvatar-root {
-				width: 69px;
-				height: 69px;
-				font-size: $font-size-h2;
-				text-transform: uppercase;
-				font-family: $font-family-lato-medium;
 			}
 		}
 	}

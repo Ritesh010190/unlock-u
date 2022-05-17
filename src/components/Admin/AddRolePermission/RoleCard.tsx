@@ -110,7 +110,7 @@ export const RoleCard: React.FC<any> = (props) => {
 									{...(roleDetail.roleId === activeRoleId ? { open: true } : {})}
 									title={roleDetail.roleId === clonedRoleId ? `${t('manageDetailAndUsers')}` : `${t('clickEditText')}`}
 									placement={roleDetail.roleId === clonedRoleId ? 'top-start' : 'top-end'}
-									classes={{ popper: roleDetail.roleId === clonedRoleId ? 'tooltip-admin-layout1' : '' }}
+									classes={{ popper: roleDetail.roleId === clonedRoleId ? 'tooltip-layout1' : '' }}
 									arrow
 								>
 									<TextField
@@ -234,8 +234,8 @@ export const RoleCard: React.FC<any> = (props) => {
 			<Box className='role-content'>
 				<Box className='user-role-info'>
 					<Box className='user-avatar-count' onClick={() => handleManageUsersTab(roleDetail)}>
-						<AvatarGroup max={1}>
-							<Avatar alt='User Avtar'>
+						<AvatarGroup className='avatar-count-group' max={1}>
+							<Avatar className='avatar-default-grey' alt='User Avtar'>
 								<UserAvtarIcon />
 							</Avatar>
 							<Avatar alt='Remy Sharp'>{roleDetail.totalAssignedEmployees}</Avatar>

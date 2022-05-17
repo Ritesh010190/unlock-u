@@ -127,20 +127,7 @@
 		min-width: 270px;
 		max-width: 270px;
 		margin-left: -135px;
-		.MuiAvatar-root {
-			width: 31px;
-			height: 24px;
-			@include border-radius(168px);
-			font-size: $font-size-subtitle2;
-			font-family: $font-family-lato-bold;
-			&.all-team {
-				background: $color-bg-teamstag;
-				svg {
-					max-width: 13px !important;
-					max-height: 13px !important;
-				}
-			}
-		}
+
 		.MuiPaper-root {
 			//margin-top: -0.5625em;
 			.connnector-icon {

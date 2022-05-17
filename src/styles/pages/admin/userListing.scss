@@ -97,6 +97,7 @@
 			li {
 				&::before {
 					top: auto;
+					bottom: auto;
 				}
 			}
 		}
@@ -132,11 +133,7 @@
 							white-space: nowrap;
 						}
 					}
-					.MuiAvatar-root {
-						img {
-							@include border-radius(50%);
-						}
-					}
+
 					.btn-cross {
 						position: absolute;
 						right: -0.625em;

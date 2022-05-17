@@ -179,67 +179,54 @@
 					font-size: $font-size-h5 !important;
 				}
 			}
-			.team-details {
-				@include flex;
+			// .team-details {
+			// 	@include flex;
 
-				.MuiListItemAvatar-root {
-					min-width: auto;
-					margin-top: 5px;
-					.MuiAvatar-root {
-						width: 36px;
-						height: 30px;
-						@include border-radius(168px);
-						font-size: $font-size-h5;
-						font-family: $font-family-lato-bold;
-						text-transform: uppercase;
-					}
-				}
-				.MuiTypography-h5 {
-					position: relative;
-					padding-bottom: 3px;
-					white-space: nowrap;
-					overflow: hidden;
-					text-overflow: ellipsis;
-					text-transform: none;
-					max-width: 100%;
-				}
-				.team-info {
-					margin-left: 0.5em;
-					overflow: hidden;
-					.MuiTypography-subtitle2 {
-						margin-right: 0.5em;
-						@include flex;
-						@include align-items(center);
-						position: relative;
-						padding-right: 0.625em;
-						&:after {
-							content: '';
-							position: absolute;
-							right: 0;
-							width: 3px;
-							height: 3px;
-							@include border-radius(3px);
-							background-color: $color-bg-dot;
-							opacity: 0.5;
-						}
-						&:last-child {
-							&::after {
-								display: none;
-							}
-						}
-					}
-					svg {
-						margin-right: 0.3125em;
-						width: 14px;
-						min-width: 14px;
-						height: 14px;
-						min-height: 14px;
-						path {
-							fill: $color-secondary1;
-						}
-					}
-				}
-			}
+			// 	.MuiTypography-h5 {
+			// 		position: relative;
+			// 		padding-bottom: 3px;
+			// 		white-space: nowrap;
+			// 		overflow: hidden;
+			// 		text-overflow: ellipsis;
+			// 		text-transform: none;
+			// 		max-width: 100%;
+			// 	}
+			// 	.team-info {
+			// 		overflow: hidden;
+			// 		.MuiTypography-subtitle2 {
+			// 			margin-right: 0.5em;
+			// 			@include flex;
+			// 			@include align-items(center);
+			// 			position: relative;
+			// 			padding-right: 0.8em;
+			// 			&:after {
+			// 				content: '';
+			// 				position: absolute;
+			// 				right: 0;
+			// 				width: 3px;
+			// 				height: 3px;
+			// 				@include border-radius(3px);
+			// 				background-color: $color-bg-dot;
+			// 				opacity: 0.5;
+			// 			}
+			// 			&:last-child {
+			// 				&::after {
+			// 					display: none;
+			// 				}
+			// 			}
+			// 		}
+			// 		svg {
+			// 			margin-right: 0.3125em;
+			// 			width: 14px;
+			// 			min-width: 14px;
+			// 			height: 14px;
+			// 			min-height: 14px;
+			// 			path {
+			// 				fill: $color-secondary1;
+			// 			}
+			// 		}
+			// 	}
+			// }
 		}
 		.filter-list-nature {
 			.MuiListItem-root {

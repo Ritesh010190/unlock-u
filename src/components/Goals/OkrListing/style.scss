@@ -115,7 +115,7 @@
 		}
 	}
 }
-.my-goals-area{
+.my-goals-area {
 	.okr-list-panel-head {
 		ul {
 			padding-left: 2.5625em;
@@ -173,12 +173,7 @@
 						.MuiTouchRipple-root {
 							display: none;
 						}
-						.MuiBadge-anchorOriginTopRightRectangle {
-							transform: none;
-							&.MuiBadge-invisible {
-								transform: scale(0) translate(50%, -50%);
-							}
-						}
+
 						&:hover {
 							background-color: transparent;
 						}
@@ -2260,19 +2255,19 @@ body .MuiPopover-root {
 		margin-top: 1em;
 	}
 }
-.teams-kr-tag {
-	display: flex;
-	padding-left: 0px !important;
-	.team-avatar {
-		float: left;
-		padding-left: 2px;
-		padding-right: 10px;
-		.MuiAvatar-root {
-			width: 40px !important;
-			height: 40px !important;
-		}
-	}
-}
+// .teams-kr-tag {
+// 	display: flex;
+// 	padding-left: 0px !important;
+// 	.team-avatar {
+// 		float: left;
+// 		padding-left: 2px;
+// 		padding-right: 10px;
+// 		.MuiAvatar-root {
+// 			width: 40px !important;
+// 			height: 40px !important;
+// 		}
+// 	}
+// }
 .add-kr-textfield,
 .okr-drag-wrap {
 	.okr-field-actions {
