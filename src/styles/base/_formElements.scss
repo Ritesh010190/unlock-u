@@ -42,10 +42,13 @@ body {
 			margin-left: 2px;
 		}
 	}
+	.MuiAutocomplete-inputRoot[class*='MuiInput-root']{
+		padding: 0.85em 1em;
+	}
 	.MuiInputBase-root,
 	.MuiInputBase-input,
 	.MuiAutocomplete-inputRoot[class*='MuiInput-root'] .MuiAutocomplete-input:first-child {
-		padding: 14px 0;
+		padding: 0;
 		font-family: $font-family-lato-regular !important;
 		font-size: $font-size-base;
 		color: $color-primary2;
@@ -62,7 +65,7 @@ body {
 		}
 	}
 	.MuiInputBase-root {
-		padding: 0 1em;
+		padding: 0.85em 1em;
 		border: 1.4px solid $color-input-fieldLight1;
 		&:before,
 		&:after {
@@ -232,8 +235,8 @@ body {
 	}
 	.MuiCheckbox-root {
 		svg {
-			width: 18px;
-			height: 18px;
+			width: 1em;
+			height: 1em;
 			path {
 				fill: $color-primary2-light5;
 			}
