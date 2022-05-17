@@ -127,6 +127,7 @@ const OrganisationFilters: React.FC<any> = (props) => {
 												>
 													<ListItemAvatar>
 														<Avatar
+															className='team-avatar-small'
 															style={{
 																backgroundColor: getRandomBackgroundColor(team.backGroundColorCode),
 																color: getRandomColor(team.colorCode),

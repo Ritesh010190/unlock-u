@@ -196,11 +196,12 @@
 								font-size: $font-size-h6;
 								font-family: $font-family-lato-bold;
 								color: $color-tags;
-								max-width: 90px;
+								max-width: 88px;
 								text-overflow: ellipsis;
 								white-space: nowrap;
 								display: block;
 								overflow: hidden;
+								text-transform: uppercase;
 							}
 							ul {
 								display: none;
@@ -343,10 +344,10 @@
 					@include flex;
 					.MuiAvatar-root {
 						margin-right: 0.8125em;
-						width: 30px;
-						height: 30px;
+						//width: 30px;
+						//height: 30px;
 						font-size: $font-size-h5;
-						font-family: $font-family-lato-bold;
+						//font-family: $font-family-lato-bold;
 						margin-top: 0.3125em;
 					}
 					.search-user-info {
