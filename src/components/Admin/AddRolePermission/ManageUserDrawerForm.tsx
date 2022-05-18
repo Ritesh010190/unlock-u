@@ -19,6 +19,9 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 		handleSortManageUsers,
 		roleData,
 		getPermissionResult,
+		loadMoreUser,
+		currentRole,
+		pageIndex,
 	} = props;
 	const { t } = props;
 	return (
@@ -196,6 +199,9 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 										)}
 									</Fragment>
 								))}
+								{currentRole && currentRole?.totalPages !== pageIndex && (
+									<OKRButton className='btn-link' handleClick={loadMoreUser} text={'Load More...'}></OKRButton>
+								)}
 							</Box>
 						</Fragment>
 					</Box>

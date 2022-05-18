@@ -181,7 +181,7 @@ export default function rolesReducer(state = INITIAL_STATE, action) {
 			return {
 				...state,
 				currentRoleStatus: 'success',
-				currentRole: action.payload.entity,
+				currentRole: { ...action.payload.entity, ...action.payload.pagingInfo },
 			};
 		case actionTypes.GET_ROLE_FAILED:
 			return {

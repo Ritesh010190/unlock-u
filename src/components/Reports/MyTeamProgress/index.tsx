@@ -346,6 +346,7 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 						color3={'#FA989D'}
 						maxValueRecord={maxValueRecord}
 						labels={[t('meLabel'), t('myTeamsMemberLabel'), t('orgMembersLabel')]}
+						checkedTeam={checkedTeam}
 					/>
 				</Box>
 			</Box>

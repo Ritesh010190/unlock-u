@@ -9,6 +9,7 @@ import _ from 'lodash';
 import { DialogComponent } from '../CommonComponent/DialogComponent';
 import { checkPermission } from '../../../config/rolePermission';
 import { addNewRole, editExistingRole } from './../AdminConstant';
+import { useCallback } from 'react';
 interface RolesnPermissonProps {
 	addRolePermission?: (event: any) => void;
 	fetchRolePermission?: (event: any) => void;
@@ -28,6 +29,7 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		updateRole,
 		updateRoleResponse,
 		getPermissionResult,
+		currentRoleData,
 	} = props;
 
 	const [loader, setLoader] = useState(false);
@@ -68,10 +70,27 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [assignedUser]);
 
+	const [pageIndex, setPageIndex] = useState<any>(1);
+	const pageSize = 10;
+
+	const getRoleDetails = () => {
+		let data = `?roleId=${currentRoleData.roleId}&finder=${searchEmployeeText}&pageIndex=${pageIndex}&pageSize=${pageSize}`;
+		props.getRole(data);
+	};
+
+	const loadMoreUser = () => {
+		let data = `?roleId=${currentRoleData.roleId}&finder=${searchEmployeeText}&pageIndex=${
+			pageIndex + 1
+		}&pageSize=${pageSize}`;
+		props.getRole(data);
+		setPageIndex(pageIndex + 1);
+	};
+
 	/**
 	 * On unmount reset form
 	 */
 	useEffect(() => {
+		getRoleDetails();
 		return () => {
 			resetForm();
 			props.resetRole();
@@ -105,8 +124,8 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 							return { ...item, alreadyAssigned: true };
 					  })
 					: [];
-			setAssignedUser(updateList);
-			setAssignedUsersCopy(JSON.parse(JSON.stringify(updateList)));
+			setAssignedUser([...assignedUser, ...updateList]);
+			// setAssignedUsersCopy(JSON.parse(JSON.stringify(updateList)));
 		}
 	}, [currentRoleStatus, currentRole]);
 
@@ -496,24 +515,26 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 		setAddAnother(!addAnother);
 	};
 
+	const delayedQuery = useCallback(
+		_.debounce((q) => handleSearchUser(q), 800),
+		[]
+	);
+
+	const handleSearchUser = (query: any) => {
+		let data = `?roleId=${currentRoleData.roleId}&finder=${query}&pageIndex=${1}&pageSize=${pageSize}`;
+		setPageIndex(1);
+		setAssignedUser([]);
+		props.getRole(data);
+	};
+
 	/**
 	 * Handle user input in manage user drawer
 	 * @param e HTML Event
 	 */
 	const searchUser = (e: React.ChangeEvent<HTMLInputElement>) => {
 		const { value } = e.target;
-		let originalAssignedUserList = [...assignedUsersCopy];
 		setSearchEmployeeText(value);
-		let filtered = originalAssignedUserList.filter((item: any) => {
-			if (
-				`${item.firstName} ${item.lastName}`.toLowerCase().includes(value.toLowerCase()) ||
-				item.emailId.toLowerCase().includes(value.toLowerCase()) ||
-				item.employeeId === parseInt(value)
-			) {
-				return item;
-			}
-		});
-		setAssignedUser(filtered);
+		delayedQuery(value);
 	};
 
 	/**
@@ -536,6 +557,8 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 					<Box className='drawer-inner-content'>
 						<RolePermissionDrawerForm
 							{...props}
+							loadMoreUser={loadMoreUser}
+							pageIndex={pageIndex}
 							handleChangeValue={handleChangeValue}
 							handleDescription={handleDescription}
 							roleData={roleData}
