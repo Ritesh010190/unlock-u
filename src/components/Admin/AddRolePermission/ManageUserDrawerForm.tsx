@@ -200,7 +200,9 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 									</Fragment>
 								))}
 								{currentRole && currentRole?.totalPages !== pageIndex && (
-									<OKRButton className='btn-link' handleClick={loadMoreUser} text={'Load More...'}></OKRButton>
+									<Box className='alignCenter' display={'flex'} justifyContent={'center'}>
+										<OKRButton className='btn-link' handleClick={loadMoreUser} text={'Load More...'}></OKRButton>
+									</Box>
 								)}
 							</Box>
 						</Fragment>
