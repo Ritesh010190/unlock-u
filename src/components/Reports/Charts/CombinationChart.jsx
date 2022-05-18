@@ -37,6 +37,7 @@ export class CombinationChart extends React.Component {
 					primaryYAxis={{
 						title: 'ENGAGEMENT COUNT',
 						interval: Math.round(this.props.progress / 3),
+						enableScrollbarOnZooming: true,
 						titleStyle: {
 							size: '10px',
 							fontWeight: '700',
@@ -65,6 +66,13 @@ export class CombinationChart extends React.Component {
 							cornerRadius={{ bottomLeft: 0, bottomRight: 0, topLeft: 6, topRight: 6 }}
 							columnWidth='0.4'
 							pointColorMapping='color'
+							marker={{
+								dataLabel: {
+									visible: true,
+									position: 'Outer',
+									font: { fontWeight: '600', color: '#000' },
+								},
+							}}
 						/>
 					</SeriesCollectionDirective>
 				</ChartComponent>

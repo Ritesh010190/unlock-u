@@ -18,6 +18,7 @@ import {
 	updateTeamAPI,
 	deleteTeamAPI,
 	assignedEmployeeTeamAPI,
+	getOrgViewApi,
 } from '../services/OrgService';
 
 export const fetchOrgPending = () => ({
@@ -32,9 +33,9 @@ export const fetchOrgFailed = (error) => ({
 	error,
 });
 
-export const getOrgList = () => {
+export const getOrgList = (org) => {
 	return (dispatch) => {
-		return getOrgListApi();
+		return org ? getOrgViewApi() : getOrgListApi();
 	};
 };
 

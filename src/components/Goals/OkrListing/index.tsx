@@ -1,5 +1,5 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { Box, Button, Typography } from '@material-ui/core';
+import { Box, Button, MenuItem, Select, Typography } from '@material-ui/core';
 import clone from 'clone';
 import { useSnackbar } from 'notistack';
 import { OkrListingHead } from './OkrListHead';
@@ -66,7 +66,9 @@ export const OkrListing: React.FC<any> = (props) => {
 		goalDetail,
 		myArchiveGoalList,
 		showArchiveList,
+		showHideArchiveList,
 		setArchiveMyGoalList,
+		scrollTo,
 		setHighlightGoalId,
 		isTeamTabVisible,
 		addAlignmentFilter,
@@ -110,6 +112,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	const [isUnLockRequested, setIsUnLockRequested] = useState<Boolean>(false);
 	// eslint-disable-next-line @typescript-eslint/no-unused-vars
 	const [okrType, setOkrType] = useState<string>('0');
+	const [openOkrType, setOpenOkrType] = useState<boolean>(false);
 	const defaultKRDateError = { error: '', helperText: '', type: '' };
 	const [krAttrDateError, setKRAttrDateError] = useState<any>(defaultKRDateError);
 	const [krContributorDetailDashboard, setKRContributorDetailDashboard] = useState<any>(selectedContributorDetails);
@@ -1519,6 +1522,19 @@ export const OkrListing: React.FC<any> = (props) => {
 			setOkrType('1');
 		}
 	}, [showArchiveList]);
+	const handleOkrTypeChange = (event: any) => {
+		setTabValue(0);
+		setOkrType(event.target.value);
+		currentDashboardTab(event.target.value);
+	};
+
+	const handleOkrTypeClose = () => {
+		setOpenOkrType(false);
+	};
+
+	const handleOkrTypeOpen = () => {
+		setOpenOkrType(true);
+	};
 
 	useEffect(() => {
 		if (tabValue === 0) {
@@ -1747,6 +1763,45 @@ export const OkrListing: React.FC<any> = (props) => {
 				>
 					<Fragment>
 						<Box className='obj-title-wrap'>
+							<Select
+								className='okr-type-select'
+								displayEmpty={true}
+								value={showArchiveList ? 1 : 0}
+								open={openOkrType}
+								onClose={handleOkrTypeClose}
+								onOpen={handleOkrTypeOpen}
+								onChange={handleOkrTypeChange}
+								MenuProps={{
+									anchorOrigin: {
+										vertical: 'bottom',
+										horizontal: 'left',
+									},
+									transformOrigin: {
+										vertical: 'top',
+										horizontal: 'left',
+									},
+									PopoverClasses: { paper: 'okr-default-dropdown' },
+									getContentAnchorEl: null,
+								}}
+							>
+								<MenuItem
+									value={0}
+									onClick={() => {
+										showHideArchiveList(0);
+									}}
+								>
+									{t('myOkrsLabel')}
+								</MenuItem>
+								<MenuItem
+									value={1}
+									onClick={() => {
+										showHideArchiveList(1);
+										scrollTo();
+									}}
+								>
+									{t('archive')}
+								</MenuItem>
+							</Select>
 							<OkrListingTabs
 								t={t}
 								okrType={okrType}
@@ -1796,33 +1851,36 @@ export const OkrListing: React.FC<any> = (props) => {
 				(goalDetail.showAttributeDrawer && props.listOkrSuccess !== 'pending')) && (
 				<Fragment>
 					{props.okrMasterData && (
-						<CreateObjective
-							{...props}
-							showAddGoalForm={showAddGoalForm}
-							showAddGoal={showAddGoal}
-							durationCycleDetail={durationCycleDetail}
-							currentCycleEndDate={currentCycleEndDate}
-							currentCycleId={currentCycleId}
-							year={year}
-							t={t}
-							fetchOkr={fetchOkr}
-							goalDetail={goalDetail}
-							setGoalDetail={setGoalDetail}
-							setIsGoalCreated={setIsGoalCreated}
-							saveAndEditObjectiveAndKr={saveAndEditObjectiveAndKr}
-							setFormSubmit={setFormSubmit}
-							formSubmit={formSubmit}
-							isGoalCreated={isGoalCreated}
-							isTabChanged={isTabChanged}
-							setIsTabChanged={setIsTabChanged}
-							addObjectiveCallback={addObjectiveCallback}
-							isNewOkr={
-								!goalDetail.showAttributeDrawer &&
-								props.listOkrSuccess !== 'pending' &&
-								(tabValue === 0 || tabValue === 2) &&
-								showAddGoal
-							}
-						/>
+						<>
+							<CreateObjective
+								{...props}
+								showAddGoalForm={showAddGoalForm}
+								showAddGoal={showAddGoal}
+								durationCycleDetail={durationCycleDetail}
+								currentCycleEndDate={currentCycleEndDate}
+								currentCycleId={currentCycleId}
+								year={year}
+								t={t}
+								showApiMsgs={showApiMsgs}
+								fetchOkr={fetchOkr}
+								goalDetail={goalDetail}
+								setGoalDetail={setGoalDetail}
+								setIsGoalCreated={setIsGoalCreated}
+								saveAndEditObjectiveAndKr={saveAndEditObjectiveAndKr}
+								setFormSubmit={setFormSubmit}
+								formSubmit={formSubmit}
+								isGoalCreated={isGoalCreated}
+								isTabChanged={isTabChanged}
+								setIsTabChanged={setIsTabChanged}
+								addObjectiveCallback={addObjectiveCallback}
+								isNewOkr={
+									!goalDetail.showAttributeDrawer &&
+									props.listOkrSuccess !== 'pending' &&
+									(tabValue === 0 || tabValue === 2) &&
+									showAddGoal
+								}
+							/>
+						</>
 					)}
 				</Fragment>
 			)}

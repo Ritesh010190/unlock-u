@@ -61,7 +61,7 @@ export default function Organizations(props) {
 
 	const fetchOrganization = (currentItem) => {
 		setSearchClear(false);
-		getOrgList()
+		getOrgList(props.isOrgChart ? true : false)
 			.then((response) => {
 				if (response.status === 200) {
 					showLoader(false);
