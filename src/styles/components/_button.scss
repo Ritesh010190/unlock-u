@@ -252,15 +252,15 @@ body {
 		position: relative;
 		background: $color-white;
 		@include border-radius(40px);
-		.MuiInputBase-root{
+		.MuiInputBase-root {
 			input {
 				width: 40px;
 				height: 40px;
 				box-sizing: border-box;
 				padding-left: 40px;
 			}
-			&.Mui-focused{
-				input{
+			&.Mui-focused {
+				input {
 					width: 15em;
 				}
 			}
@@ -339,7 +339,7 @@ body {
 		}
 	}
 	.btn-gray-chip {
-		padding: 0 12px 0 10px;
+		padding: 0 10px 0 10px;
 		color: $color-primary2;
 		background: $color-primary2-light2;
 		font-size: $font-size-h6;
