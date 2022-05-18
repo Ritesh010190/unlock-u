@@ -29,6 +29,7 @@ body.admin-body-class {
 		@include border-radius(10px);
 		padding: 2px 7px 2px;
 		height: auto;
+		color: $color-primary2;
 		.MuiChip-label {
 			font-size: $font-size-subtitle2;
 			font-family: $font-family-lato-bold;
