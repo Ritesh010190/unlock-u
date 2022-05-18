@@ -220,25 +220,46 @@ const TeamReports = (props: any) => {
 			}
 
 			let myOrgs = apiRes.data?.entity.teamOrgMemberProgressDetails.map((org: any) => {
-				return {
-					...org,
-					x: new Date(org.date),
-					y: org.progress,
-				};
+				if (moment(org.date) > moment(new Date())) {
+					return {
+						...org,
+						x: new Date(org.date),
+					};
+				} else {
+					return {
+						...org,
+						x: new Date(org.date),
+						y: org.progress,
+					};
+				}
 			});
 			let myProgressDetails = apiRes.data?.entity?.teamProgressDetails.map((myDetail: any) => {
-				return {
-					...myDetail,
-					x: new Date(myDetail.date),
-					y: myDetail.progress,
-				};
+				if (moment(myDetail.date) > moment(new Date())) {
+					return {
+						...myDetail,
+						x: new Date(myDetail.date),
+					};
+				} else {
+					return {
+						...myDetail,
+						x: new Date(myDetail.date),
+						y: myDetail.progress,
+					};
+				}
 			});
 			let myTeamMemberProgressDetailsData = apiRes.data?.entity?.teamMostProgressDetails.map((myDetail: any) => {
-				return {
-					...myDetail,
-					x: new Date(myDetail.date),
-					y: myDetail.progress,
-				};
+				if (moment(myDetail.date) > moment(new Date())) {
+					return {
+						...myDetail,
+						x: new Date(myDetail.date),
+					};
+				} else {
+					return {
+						...myDetail,
+						x: new Date(myDetail.date),
+						y: myDetail.progress,
+					};
+				}
 			});
 			let allRecords = [
 				...apiRes.data?.entity?.teamOrgMemberProgressDetails,

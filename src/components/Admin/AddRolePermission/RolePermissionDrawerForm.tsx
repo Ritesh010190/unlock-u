@@ -27,6 +27,7 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 		searchEmployeeText,
 		isEditRole,
 		getPermissionResult,
+		currentRole,
 	} = props;
 	const { t } = useTranslation();
 	const [collape, setCollapse] = useState<boolean>(true);
@@ -48,9 +49,9 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 				{(assignedUser.length > 0 || props.isEditRole) && (
 					<Tab
 						label={`${t('manageMembers')} 
-							${roleData?.getAssignUsers?.length > 0 ? '(' : ''}${
-							roleData?.getAssignUsers?.length > 0 ? roleData?.getAssignUsers?.length : ''
-						}${roleData?.getAssignUsers?.length > 0 ? ')' : ''}`}
+							${currentRole?.totalRecords > 0 ? '(' : ''}${currentRole?.totalRecords > 0 ? currentRole?.totalRecords : ''}${
+							currentRole?.totalRecords > 0 ? ')' : ''
+						}`}
 						value={1}
 						{...a11yProps(1)}
 					/>
