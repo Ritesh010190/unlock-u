@@ -1093,7 +1093,7 @@
 		.MuiInputAdornment-positionStart {
 			position: absolute;
 			left: 0px;
-			top: 16px;
+			top: 17px;
 			svg {
 				max-height: 14px;
 				max-width: 14px;
@@ -1104,6 +1104,7 @@
 			.MuiInputBase-root {
 				border: none;
 				box-shadow: none;
+				padding: 0 0 0 1em;
 				&::before,
 				&::after {
 					display: none;
