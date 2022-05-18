@@ -840,12 +840,17 @@
 			display: none;
 		}
 		.MuiSelect-root {
+			padding: 6px 24px 7px 0;
 			font-size: $font-size-h2;
 			font-family: $font-family-lato-medium;
 			line-height: $line-height2;
 			&:focus {
 				background-color: transparent;
 			}
+		}
+		&.Mui-focused{
+			border:none;
+			box-shadow: none;
 		}
 	}
 }
