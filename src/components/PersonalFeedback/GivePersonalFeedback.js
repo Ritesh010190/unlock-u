@@ -880,6 +880,14 @@ const GivePersonalFeedback = (props) => {
 					<Box className='pf-filter-actions' display='flex' justifyContent='space-between' alignItems='center'>
 						{(Boolean(givePFList) && givePFList.length > 0) || (Boolean(searchFeedback) && searchFeedback.trim()) ? (
 							<Box className='search-btn'>
+								<InputBase
+									className={searchFeedback.trim() ? 'Mui-focused' : ''}
+									placeholder={t('giveForSearch')}
+									value={searchFeedback}
+									inputProps={{ 'aria-label': t('OrgHeaderSearch') }}
+									onChange={(e) => handleSearchUserChange(e)}
+									onKeyDown={(e) => handleSearchUserClicked(e)}
+								/>
 								<Box className='search-icon'>
 									{Boolean(searchFeedback) && searchFeedback.trim() ? (
 										<Box
@@ -895,14 +903,6 @@ const GivePersonalFeedback = (props) => {
 										<SearchIcon />
 									)}
 								</Box>
-								<InputBase
-									className={searchFeedback.trim() ? 'Mui-focused' : ''}
-									placeholder={t('giveForSearch')}
-									value={searchFeedback}
-									inputProps={{ 'aria-label': t('OrgHeaderSearch') }}
-									onChange={(e) => handleSearchUserChange(e)}
-									onKeyDown={(e) => handleSearchUserClicked(e)}
-								/>
 							</Box>
 						) : (
 							<></>
