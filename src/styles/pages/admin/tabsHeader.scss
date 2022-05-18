@@ -94,6 +94,13 @@
 		&.Mui-focused {
 			border: 1.4px solid $color-primary1;
 			box-shadow: 0px 0px 5px $color-primary1-light3;
+			.MuiInputAdornment-root {
+				svg {
+					path {
+						fill: $color-primary1;
+					}
+				}
+			}
 		}
 		&.Mui-error {
 			border: 1.4px solid $color-text-info;
@@ -113,7 +120,7 @@
 				max-width: 14px;
 				max-height: 14px;
 				path {
-					fill: $color-primary1;
+					fill: $color-primary2;
 				}
 			}
 		}

@@ -381,7 +381,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 						}
 						return (
 							<Fragment>
-								<Box className='user-info'>
+								<Box className={`user-info ${option.searchType === 2 ? 'user-team-info' : ''}`}>
 									<Box className='user-img'>
 										{option.imagePath ? (
 											<Avatar alt={`${option?.firstName} ${option?.lastName}`} src={option.imagePath} />
