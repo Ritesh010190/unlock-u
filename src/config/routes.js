@@ -1,6 +1,7 @@
 import React, { Fragment, useState, useEffect } from 'react';
 import { Route, useHistory } from 'react-router';
 import { Switch } from 'react-router-dom';
+import ProductFruits from 'react-product-fruits';
 import SignIn from '../containers/Guest/SignIn';
 import ForgotPassword from '../containers/Guest/ForgotPassword';
 import MyGoal from '../containers/MyGoal';
@@ -332,6 +333,17 @@ export default function AppRoutes(props) {
 		checkForAuthorization(url);
 
 		const currentRoute = getLocalStorageItem('currentRoute');
+
+		const userInfo = {
+			username: '<<REPLACE>>', // REQUIRED, must be unique 
+			email: '<<REPLACE>>',
+			firstname: '<<REPLACE>>',
+			lastname: '<<REPLACE>>',
+			signUpAt: '<<REPLACE>>', // Sign up date (yyyy-mm-ddThh:mm:ss) 
+			role: '<<REPLACE>>',
+			props: { customProp1: '<<REPLACE>>' }
+		};
+
 		return (
 			<Fragment>
 				{currentRoute === ADMIN ? (
@@ -339,6 +351,7 @@ export default function AppRoutes(props) {
 						<AdminHeader {...props} switchUser={switchUser} loginAs={loginAs} />
 						<main role='main' className={'main-wrapper'}>
 							{props.children}
+							<ProductFruits projectCode='0FTIwkDiujh1BC9I' language='en' {...userInfo} />
 						</main>
 					</div>
 				) : (
@@ -346,6 +359,7 @@ export default function AppRoutes(props) {
 						<Header {...props} switchUser={switchUser} loginAs={loginAs} />
 						<main role='main' className={url === 'people-view' ? 'people-main-wrapper' : 'main-wrapper'}>
 							{props.children}
+							<ProductFruits projectCode='0FTIwkDiujh1BC9I' language='en' {...userInfo} />
 						</main>
 					</div>
 				)}
