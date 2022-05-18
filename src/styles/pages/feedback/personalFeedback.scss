@@ -19,7 +19,8 @@
 		}
 		input {
 			width: 20em !important;
-			padding-left: 20px;
+			padding-left: 20px !important;
+			height: auto !important;
 		}
 		.Mui-focused + .search-icon {
 			svg {
@@ -135,20 +136,10 @@
 		}
 	}
 	.user-quick-search-type2 {
-		> div {
-			margin: 0 -0.625em;
-		}
+		margin: 0 -0.625em;
+		z-index: 2;
 	}
 }
-// .okr-drawer-area {
-// 	.okr-drawer-content {
-// 		.feedback-ratings-area {
-// 			.MuiFormControl-root {
-// 				padding-bottom: 0.875em;
-// 			}
-// 		}
-// 	}
-// }
 
 .praise-area {
 	padding: 0.65625em 1.5em;

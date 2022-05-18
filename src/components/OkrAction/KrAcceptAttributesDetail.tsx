@@ -180,8 +180,12 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 	return (
 		<Box className='drawer-inner-content'>
 			<Box className='drawer-content-panel'>
-				<Box className='drawer-content-head'>
-					{okr.goalTypeId === Enums.ONE && <UserAvatar userDetails={parentData} t={t} showParentTag={true} />}
+				<Box className='drawer-content-head '>
+					{okr.goalTypeId === Enums.ONE && (
+						<Box className='drawer-field-row'>
+							<UserAvatar userDetails={parentData} t={t} showParentTag={true} />
+						</Box>
+					)}
 				</Box>
 				<form className='drawer-form-fields' noValidate autoComplete='off'>
 					{orphanKRData?.assignmentTypeId === Enums.TWO ? (

@@ -529,7 +529,7 @@
 	"ProfileImageSizeText": "Picture size should be less than 5MB",
 	"ProfileImageFileTypeText": "Invalid file type. It should be",
 	"ProfileImageUpdateText": "Profile image updated successfully!",
-	"ProfileImageLabelText": "Upload image",
+	"ProfileImageLabelText": "Upload Image",
 	"ProfileImageZoomText": "Zoom",
 	"ProfileImageStraightenText": "Straighten",
 	"InsightsOneOnOne": "1:1 requested",

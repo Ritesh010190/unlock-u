@@ -11,6 +11,7 @@ import { SnackbarProvider } from 'notistack';
 import { CancelIcon } from './config/svg/Action';
 import { Button } from '@material-ui/core';
 // import NewRelic from 'new-relic-agent-react';
+import './styles/base/_fonts.scss';
 
 const customHistory = createBrowserHistory(); //This maintains custom history
 const notiStackRef = React.createRef();

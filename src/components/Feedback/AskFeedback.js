@@ -538,27 +538,25 @@ export default function AskFeedback(props) {
 														{isAskFeedback ? t('askFeedbackFromWho') : t('withWhomOnetoOne')}
 													</InputLabel>
 													{!requestOneOnOne ? (
-														<Box className='user-quick-search-type2 '>
+														<GlobalSearch
+															module={'myGoal'}
+															onSelectedUser={onSelectedUser}
+															fetchCycleUsers={true}
+															{...props}
+															formData={formData}
+															customClass={'user-quick-search-type2'}
+														/>
+													) : (
+														requestOneOnOne &&
+														checkOneOnOne === false && (
 															<GlobalSearch
 																module={'myGoal'}
 																onSelectedUser={onSelectedUser}
 																fetchCycleUsers={true}
 																{...props}
 																formData={formData}
+																customClass={'user-quick-search-type2'}
 															/>
-														</Box>
-													) : (
-														requestOneOnOne &&
-														checkOneOnOne === false && (
-															<Box className='user-quick-search-type2 '>
-																<GlobalSearch
-																	module={'myGoal'}
-																	onSelectedUser={onSelectedUser}
-																	fetchCycleUsers={true}
-																	{...props}
-																	formData={formData}
-																/>
-															</Box>
 														)
 													)}
 													<Box className='contributors-chip '>

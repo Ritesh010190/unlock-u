@@ -26,6 +26,9 @@
 			&.no-org-image {
 				background: $color-bg-teamstag;
 			}
+			img {
+				@include border-radius(168px);
+			}
 		}
 		.camera-icon {
 			position: absolute;

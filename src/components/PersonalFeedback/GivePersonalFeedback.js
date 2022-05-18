@@ -751,7 +751,7 @@ const GivePersonalFeedback = (props) => {
 						<form className='okr-form-fields personal-feedback-form' noValidate autoComplete='off'>
 							{loggedInUser && !Boolean(currentUser) && !Boolean(feedbackData) ? (
 								<Box
-									className={`user-quick-search-type2 drawer-field-bottom ${
+									className={` drawer-field-bottom ${
 										Boolean(formData) && formData.raisedForId === 0 && formData.submit ? 'error-search' : ''
 									} `}
 								>
@@ -764,7 +764,7 @@ const GivePersonalFeedback = (props) => {
 											onSelectedUser={onSelectedUser}
 											{...props}
 											fetchCycleUsers={true}
-											customClass={'rbt-input-main-personal-feedback'}
+											customClass={'user-quick-search-type2'}
 										/>
 										{Boolean(formData) && formData.raisedForId === 0 && formData.submit ? (
 											<Typography className='error-field' variant='caption' color='error'>
@@ -880,6 +880,14 @@ const GivePersonalFeedback = (props) => {
 					<Box className='pf-filter-actions' display='flex' justifyContent='space-between' alignItems='center'>
 						{(Boolean(givePFList) && givePFList.length > 0) || (Boolean(searchFeedback) && searchFeedback.trim()) ? (
 							<Box className='search-btn'>
+								<InputBase
+									className={searchFeedback.trim() ? 'Mui-focused' : ''}
+									placeholder={t('giveForSearch')}
+									value={searchFeedback}
+									inputProps={{ 'aria-label': t('OrgHeaderSearch') }}
+									onChange={(e) => handleSearchUserChange(e)}
+									onKeyDown={(e) => handleSearchUserClicked(e)}
+								/>
 								<Box className='search-icon'>
 									{Boolean(searchFeedback) && searchFeedback.trim() ? (
 										<Box
@@ -895,14 +903,6 @@ const GivePersonalFeedback = (props) => {
 										<SearchIcon />
 									)}
 								</Box>
-								<InputBase
-									className={searchFeedback.trim() ? 'Mui-focused' : ''}
-									placeholder={t('giveForSearch')}
-									value={searchFeedback}
-									inputProps={{ 'aria-label': t('OrgHeaderSearch') }}
-									onChange={(e) => handleSearchUserChange(e)}
-									onKeyDown={(e) => handleSearchUserClicked(e)}
-								/>
 							</Box>
 						) : (
 							<></>

@@ -18,8 +18,8 @@ export const SearchUserPopover: React.FC<any> = (props) => {
 	} = props;
 	return (
 		<OKRPopover
-			popperClassName={addUserInRole ? popperAddClassName : `search-contributor-popup ${popperAddClassName}`}
-			popperInnerClass={addUserInRole ? 'search-user-inner' : 'search-contributor-inner'}
+			popperClassName={`user-quick-search-popover ${popperAddClassName}`}
+			popperInnerClass={'search-user-inner'}
 			addButtonClassName={addUserInRole ? '' : 'icon-search'}
 			isButtonVisible={true}
 			anchorEl={addContributorAnchorEl}

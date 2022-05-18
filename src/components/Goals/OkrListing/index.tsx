@@ -1700,6 +1700,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			{addContributorOpen && (
 				<SearchUserPopover
 					{...props}
+					popperAddClassName={'quick-add-contributor-popup'}
 					addContributorAnchorEl={addContributorAnchorEl}
 					addContributorOpen={addContributorOpen}
 					setAddContributorOpen={setAddContributorOpen}
@@ -1795,7 +1796,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				(goalDetail.showAttributeDrawer && props.listOkrSuccess !== 'pending')) && (
 				<Fragment>
 					{props.okrMasterData && (
-						<CreateObjective
+						<><CreateObjective
 							{...props}
 							showAddGoalForm={showAddGoalForm}
 							showAddGoal={showAddGoal}
@@ -1804,6 +1805,7 @@ export const OkrListing: React.FC<any> = (props) => {
 							currentCycleId={currentCycleId}
 							year={year}
 							t={t}
+							showApiMsgs={showApiMsgs}
 							fetchOkr={fetchOkr}
 							goalDetail={goalDetail}
 							setGoalDetail={setGoalDetail}
@@ -1821,7 +1823,7 @@ export const OkrListing: React.FC<any> = (props) => {
 								(tabValue === 0 || tabValue === 2) &&
 								showAddGoal
 							}
-						/>
+						/></>
 					)}
 				</Fragment>
 			)}

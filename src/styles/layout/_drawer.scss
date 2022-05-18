@@ -25,6 +25,9 @@
 				display: none;
 			}
 		}
+		.drawer-okr-links {
+			padding: 0 1em;
+		}
 		.MuiSelect-select {
 			padding: 0.5em 1em 0.5em 0;
 			width: auto;
@@ -168,8 +171,8 @@
 						padding: 2.5em 3em;
 						&.drawer-upload-image-panel {
 							padding: 0;
-							max-height: calc(100vh - 90px);
-							min-height: calc(100vh - 90px);
+							max-height: calc(100vh - 89px);
+							min-height: calc(100vh - 89px);
 						}
 					}
 					.drawer-content-subpanel {
