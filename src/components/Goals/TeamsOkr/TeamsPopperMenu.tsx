@@ -121,7 +121,7 @@ export const TeamsPopperMenu: React.FC<any> = (props) => {
 												<></>
 											),
 										]} */}
-									{team.leaderEmployeeId === userDetail.employeeId && [
+									{/* {team.leaderEmployeeId === userDetail.employeeId && [
 										checkPermission(getPermissionResult?.employeePermissions, feedbackModule) ? (
 											<MenuItem
 												key={'giveFeedBack-teams'}
@@ -141,7 +141,7 @@ export const TeamsPopperMenu: React.FC<any> = (props) => {
 										) : (
 											<></>
 										),
-									]}
+									]} */}
 								</MenuList>
 							</ClickAwayListener>
 						</Paper>

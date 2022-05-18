@@ -205,7 +205,7 @@ export const GET_PERMISSIONS = `${AdminRoles}/permissions`;
 export const GET_ROLES = `${AdminRoles}/roles/rolepermissions`;
 export const EMPLOYEE_PERMISSION = `${AdminRoles}/employeeRole/permissions`;
 export const UPDATE_ROLE = `${AdminRoles}/roles`;
-export const GET_ROLE = `${AdminRoles}/roles`;
+export const GET_ROLE = `${AdminRoles}/roles/roleDetails`;
 export const UPDATE_PERMISSION = `${AdminRoles}/permissions/assignRolePermission`;
 export const DELETE_ROLE = `${AdminRoles}/roles`;
 export const CLONE_ROLE = `${AdminRoles}/roles/clone`;
@@ -218,6 +218,7 @@ export const GET_ROLE_PERMISSION = `${AdminRoles}/roles/permissions`;
 export const GET_PARENT_TEAM = `${OkrTeamManagement}/teams`;
 export const ADD_TEAM = `${OkrTeamManagement}/teams`;
 export const ASSIGNED_EMPLOYEE_TEAM = `${OkrTeamManagement}/Employeeteam`;
+export const ORG_CHART_VIEW = `${OkrTeamManagement}/organization/OrgChartView`;
 
 // Cycle data
 export const GET_CYCLE_DATA = `${TeamManagement}/cycles`;
