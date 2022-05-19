@@ -52,6 +52,7 @@ import Logout from '../components/Logout';
 import { resetOkr } from '../action/myGoal';
 import { useLocation } from 'react-router-dom';
 import { GApageView } from './utils';
+
 export default function AppRoutes(props) {
 	const history = useHistory();
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
@@ -334,14 +335,10 @@ export default function AppRoutes(props) {
 
 		const currentRoute = getLocalStorageItem('currentRoute');
 
+		let username = userDetail.firstName + ' ' + userDetail.lastName
+		
 		const userInfo = {
-			username: '<<REPLACE>>', // REQUIRED, must be unique 
-			email: '<<REPLACE>>',
-			firstname: '<<REPLACE>>',
-			lastname: '<<REPLACE>>',
-			signUpAt: '<<REPLACE>>', // Sign up date (yyyy-mm-ddThh:mm:ss) 
-			role: '<<REPLACE>>',
-			props: { customProp1: '<<REPLACE>>' }
+			username: username,
 		};
 
 		return (
