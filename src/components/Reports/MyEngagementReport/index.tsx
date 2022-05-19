@@ -135,11 +135,18 @@ const MyEngagementReport: React.FC<any> = (props: any) => {
 
 	const prepareChartData = (chartData: any) => {
 		let data = chartData.map((org: any) => {
-			return {
-				...org,
-				x: new Date(org.date),
-				y: org.progress,
-			};
+			if (moment(org.date) > moment(new Date())) {
+				return {
+					...org,
+					x: new Date(org.date),
+				};
+			} else {
+				return {
+					...org,
+					x: new Date(org.date),
+					y: org.progress,
+				};
+			}
 		});
 		return data;
 	};
@@ -172,7 +179,7 @@ const MyEngagementReport: React.FC<any> = (props: any) => {
 				...res.myTeamMemberEngagementDetails,
 			];
 			let maxVal = _.maxBy(allRecords, 'progress');
-			setMaxValueRecord(maxVal);
+			setMaxValueRecord(maxVal || {});
 			setDataLoaded(true);
 			setReportsData({
 				myOrgMemberProgressDetails: prepareChartData(res.myOrgMemberEngagementDetails),
