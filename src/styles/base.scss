@@ -33,6 +33,7 @@
 
 //pages
 @import './pages/onboarding/onboarding.scss';
+@import './pages/admin/noSearchRecord.scss';
 
 //other
 @import './globalComponents.scss';
@@ -645,6 +646,7 @@ body {
 		}
 	}
 }
+
 .camera-icon {
 	position: absolute;
 	left: 65px;
