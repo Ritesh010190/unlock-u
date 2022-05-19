@@ -113,11 +113,18 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 
 	const prepareChartData = (chartData: any) => {
 		let data = chartData.map((org: any) => {
-			return {
-				...org,
-				x: new Date(org.date),
-				y: org.progress,
-			};
+			if (moment(org.date) > moment(new Date())) {
+				return {
+					...org,
+					x: new Date(org.date),
+				};
+			} else {
+				return {
+					...org,
+					x: new Date(org.date),
+					y: org.progress,
+				};
+			}
 		});
 		return data;
 	};
@@ -163,7 +170,7 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 				...apiRes.data?.entity?.myTeamMemberProgressDetails,
 			];
 			let maxVal = _.maxBy(allRecords, 'progress');
-			setMaxValueRecord(maxVal);
+			setMaxValueRecord(maxVal || {});
 			setReportsData({
 				...reportsData,
 				myOrgMemberProgressDetails: prepareChartData(apiRes.data?.entity.myOrgMemberProgressDetails),
@@ -339,6 +346,7 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 						color3={'#FA989D'}
 						maxValueRecord={maxValueRecord}
 						labels={[t('meLabel'), t('myTeamsMemberLabel'), t('orgMembersLabel')]}
+						checkedTeam={checkedTeam}
 					/>
 				</Box>
 			</Box>
