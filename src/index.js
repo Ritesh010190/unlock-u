@@ -13,6 +13,24 @@ import { Button } from '@material-ui/core';
 // import NewRelic from 'new-relic-agent-react';
 //import './styles/base/_fonts.scss';
 import './index.scss';
+import './fonts/Lato/Lato-Black.ttf';
+import './fonts/Lato/Lato-Black.woff';
+import './fonts/Lato/Lato-Black.woff2';
+import './fonts/Lato/Lato-Bold.ttf';
+import './fonts/Lato/Lato-Bold.woff';
+import './fonts/Lato/Lato-Bold.woff2';
+import './fonts/Lato/Lato-Medium.ttf';
+import './fonts/Lato/Lato-Medium.woff';
+import './fonts/Lato/Lato-Medium.woff2';
+import './fonts/Lato/Lato-Regular.ttf';
+import './fonts/Lato/Lato-Regular.woff';
+import './fonts/Lato/Lato-Regular.woff2';
+import './fonts/Lato/Lato-Semibold.ttf';
+import './fonts/Lato/Lato-Semibold.woff';
+import './fonts/Lato/Lato-Semibold.woff2';
+import './fonts/Lato/Lato-Thin.ttf';
+import './fonts/Lato/Lato-Thin.woff';
+import './fonts/Lato/Lato-Thin.woff2';
 
 const customHistory = createBrowserHistory(); //This maintains custom history
 const notiStackRef = React.createRef();
