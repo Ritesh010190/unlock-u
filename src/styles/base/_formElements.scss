@@ -42,7 +42,7 @@ body {
 			margin-left: 2px;
 		}
 	}
-	.MuiAutocomplete-inputRoot[class*='MuiInput-root']{
+	.MuiAutocomplete-inputRoot[class*='MuiInput-root'] {
 		padding: 0.85em 1em;
 	}
 	.MuiInputBase-root,
@@ -254,6 +254,33 @@ body {
 		}
 		&.Mui-disabled {
 			opacity: 0.7;
+		}
+	}
+	.MuiRadio-root {
+		svg {
+			width: 20px;
+			height: 20px;
+			path {
+				fill: $color-primary2;
+			}
+		}
+		&.Mui-checked {
+			svg {
+				path {
+					fill: $color-primary1;
+				}
+			}
+		}
+	}
+	.MuiRadio-colorSecondary {
+		&.Mui-checked {
+			color: $color-primary1;
+			&:hover {
+				background-color: $color-expanded-tiles;
+			}
+		}
+		&:hover {
+			background-color: $color-expanded-tiles;
 		}
 	}
 	.MuiFormHelperText-root {
