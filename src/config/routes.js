@@ -335,7 +335,7 @@ export default function AppRoutes(props) {
 
 		const currentRoute = getLocalStorageItem('currentRoute');
 
-		let username = userDetail.firstName + ' ' + userDetail.lastName
+		let username = userDetail?.firstName + ' ' + userDetail?.lastName
 		
 		const userInfo = {
 			username: username,
