@@ -30,7 +30,7 @@
 	&.user-info-ellipsis {
 		.user-info-details {
 			h4,
-			p {
+			.MuiTypography-subtitle2 {
 				max-width: 190px;
 				text-overflow: ellipsis;
 				white-space: nowrap;

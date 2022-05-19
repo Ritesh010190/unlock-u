@@ -4,7 +4,7 @@
 	/**checkin head css start here**/
 	.check-ins-head {
 		@include flex;
-		@include align-items(flex-end);
+		@include align-items(baseline);
 		padding: 0.8em 0.625em 1.25em;
 		h5 {
 			color: $color-primary2;
@@ -166,7 +166,7 @@
 			@include border-radius(6px);
 			cursor: pointer;
 			&:hover {
-				background: $color-secondary2;
+				background: $color-hover;
 			}
 			.user-info {
 				flex: 1 1;
@@ -181,7 +181,7 @@
 					}
 				}
 			}
-			&.selected{
+			&.selected {
 				background: $color-secondary2;
 			}
 		}
@@ -192,6 +192,9 @@
 		padding: 0 30px;
 		object {
 			margin-bottom: 15px;
+		}
+		h2 {
+			margin-bottom: 5px;
 		}
 	}
 }
@@ -256,7 +259,7 @@
 				}
 				.MuiInputBase-root {
 					padding: 0;
-					border: 1.4px solid transparent;
+					//border: 1.4px solid transparent;
 					@include border-radius(6px);
 					@include transition(0.25s);
 					&:before,
@@ -269,7 +272,7 @@
 						padding: 1em 1.25em;
 						font-size: $font-size-h5;
 						line-height: 1.25;
-						border: 1.4px solid $color-input-fieldLight1;
+						//border: 1.4px solid $color-input-fieldLight1;
 						@include border-radius(6px);
 						background: $color-white;
 					}
@@ -404,6 +407,9 @@
 			text-align: center;
 			object {
 				margin-bottom: 15px;
+			}
+			h2 {
+				margin-bottom: 5px;
 			}
 		}
 	}
