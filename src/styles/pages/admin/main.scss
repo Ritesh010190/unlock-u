@@ -255,9 +255,14 @@ body.admin-body-class {
 
 .admin-org-tab {
 	.organization-wrapper {
+		margin-top: 0;
 		.navbar {
 			padding-left: 60px !important;
 			padding-right: 60px !important;
+			padding-top: 0px !important;
+			.MuiTypography-h2 {
+				font-family: 'Lato-Black';
+			}
 		}
 		.rd3t-tree-container.rd3t-grabbable {
 			padding-left: 20px !important;
