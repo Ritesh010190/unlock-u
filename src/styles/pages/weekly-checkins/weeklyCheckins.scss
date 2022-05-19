@@ -166,7 +166,7 @@
 			@include border-radius(6px);
 			cursor: pointer;
 			&:hover {
-				background: $color-secondary2;
+				background: $color-hover;
 			}
 			.user-info {
 				flex: 1 1;
@@ -192,6 +192,9 @@
 		padding: 0 30px;
 		object {
 			margin-bottom: 15px;
+		}
+		h2 {
+			margin-bottom: 5px;
 		}
 	}
 }
@@ -404,6 +407,9 @@
 			text-align: center;
 			object {
 				margin-bottom: 15px;
+			}
+			h2 {
+				margin-bottom: 5px;
 			}
 		}
 	}
