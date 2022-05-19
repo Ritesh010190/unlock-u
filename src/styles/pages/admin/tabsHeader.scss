@@ -4,11 +4,13 @@
 		@include flex;
 		@include align-items(center);
 		@include justify-content(space-between);
+		min-height: 64px;
 		.MuiTypography-h2 {
 			font-family: $font-family-lato-black;
 		}
 		.admin-tabpanel-head-left {
 			@include flex;
+			@include align-items(baseline);
 		}
 		.admin-tabpanel-head-right {
 			@include flex;
