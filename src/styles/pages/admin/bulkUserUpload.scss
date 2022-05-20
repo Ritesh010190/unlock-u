@@ -12,7 +12,7 @@
 			text-decoration: underline;
 		}
 		strong {
-			font-family: $font-family-lato-bold;
+			font-weight: $font-weight-bold;
 			font-style: italic;
 		}
 	}
@@ -90,7 +90,7 @@
 			}
 			.MuiLink-root {
 				color: $color-text-info;
-				font-family: $font-family-lato-medium;
+				font-weight: $font-weight-bold;
 				font-size: $font-size-h5;
 				line-height: $line-height2;
 			}
@@ -103,9 +103,9 @@
 		color: rgba(98, 98, 98, 0.8);
 
 		.MuiTypography-subtitle1 {
-			font-family: $font-family-lato-regular !important;
+			font-weight: $font-weight-regular !important;
 			strong {
-				font-family: $font-family-lato-bold !important;
+				font-weight: $font-weight-bold !important;
 			}
 		}
 		ul {

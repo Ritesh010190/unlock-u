@@ -26,7 +26,7 @@
 				border: 0;
 				.e-content {
 					// font-size: $font-size-h5;
-					font-family: $font-family-lato-regular;
+					font-weight: $font-weight-regular;
 					color: $color-primary2;
 					//line-height: $line-height2;
 					max-height: 130px;
@@ -48,7 +48,7 @@
 				.rte-placeholder {
 					//padding: 0.714em 0 !important;
 					//font-size: $font-size-h5;
-					font-family: $font-family-lato-regular;
+					font-weight: $font-weight-regular;
 					color: $color-primary2;
 					line-height: $line-height2;
 				}
@@ -83,7 +83,7 @@
 					@include transition-default;
 					border: 0px;
 					margin-right: 5px;
-					font-family: $font-family-lato-regular;
+					font-weight: $font-weight-regular;
 					&:hover {
 						background: $color-primary1;
 						color: $color-white;
@@ -109,7 +109,7 @@
 					border: 0px;
 					background: none;
 					@include transition-default;
-					font-family: $font-family-lato-regular;
+					font-weight: $font-weight-regular;
 					&:hover {
 						background: none;
 						text-decoration: underline;
@@ -121,12 +121,12 @@
 				.e-linkheader,
 				.e-dlg-header,
 				.e-img-uploadwrap.e-droparea .e-rte-upload-text {
-					font-family: $font-family-lato-regular;
+					font-weight: $font-weight-regular;
 				}
 
 				.e-input {
 					border-color: $color-input-fieldLight1;
-					font-family: $font-family-lato-regular;
+					font-weight: $font-weight-regular;
 					color: $color-primary2;
 					&:focus {
 						border-color: $color-primary1;
@@ -135,7 +135,7 @@
 
 				.e-rte-label {
 					label {
-						font-family: $font-family-lato-regular;
+						font-weight: $font-weight-regular;
 					}
 				}
 				.e-checkbox-wrapper {
@@ -197,7 +197,7 @@
 			padding: 0.625em 0.8125em;
 			cursor: pointer;
 			font-size: $font-size-base;
-			font-family: $font-family-lato-regular;
+			font-weight: $font-weight-regular;
 			line-height: $line-height2;
 			@include flex;
 			.avatar-default {
@@ -228,7 +228,7 @@
 					color: $color-secondary1;
 					font-size: $font-size-h6;
 					line-height: $line-height5;
-					font-family: $font-family-lato-regular;
+					font-weight: $font-weight-regular;
 					text-overflow: ellipsis;
 					overflow: hidden;
 				}
@@ -238,13 +238,13 @@
 				background: $color-hover;
 			}
 			span {
-				font-family: $font-family-lato-bold;
+				font-weight: $font-weight-bold;
 			}
 			&.no-match {
 				cursor: default;
 			}
 			.menu-highlighted {
-				font-family: $font-family-lato-bold;
+				font-weight: $font-weight-bold;
 			}
 		}
 	}

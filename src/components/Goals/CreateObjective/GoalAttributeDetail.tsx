@@ -27,7 +27,7 @@ import { LinkObjectivePopover } from '../LinkObjectivePopover';
 import { TeamsOkr } from '../TeamsOkr/TeamsOkr';
 import { CallOutTooltip } from '../../OkrAction/CallOutTooltip';
 import { calloutsDataForObjective, defaultCalloutProps } from '../../../config/constant';
-import { ErrorIcon } from '../../Admin/svg/formElementIcons';
+import { ErrorIcon } from '../../../config/svg/formElementIcons';
 
 export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const {

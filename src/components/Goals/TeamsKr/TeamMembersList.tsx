@@ -21,7 +21,7 @@ import { getLocalStorageItem, removeLocalStorageItem } from '../../../services/S
 import AlertDialog from '../../Common/Dialog';
 import '../../../styles/pages/drawer/assignContributorPanel.scss';
 import { NoSearchRecord } from '../../Admin/CommonComponent/NoSearchRecord';
-import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../../Admin/svg/formElementIcons';
+import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../../../config/svg/formElementIcons';
 
 export const TeamMembersList: React.FC<any> = (props) => {
 	const {

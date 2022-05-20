@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { ClickAwayListener, TextField, Box, Typography } from '@material-ui/core';
 import { OKRButton } from '../../Common/OKRButton';
-import { CrossIcon, EditIcon, TickThinIcon } from '../svg/CommonSvgIcon';
+import { CrossIcon, EditIcon, TickThinIcon } from '../../../config/svg/CommonSvgIcon';
 import { useTranslation } from 'react-i18next';
-import { ErrorIcon } from '../svg/formElementIcons';
+import { ErrorIcon } from '../../../config/svg/formElementIcons';
 
 export const TextInlineEdit: React.FC<any> = (props) => {
 	const { inlineEdit, setInlineEdit, errorText, parentName, updateValue, error } = props;

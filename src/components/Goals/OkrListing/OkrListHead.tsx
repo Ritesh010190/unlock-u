@@ -3,7 +3,7 @@ import { Box, List, ListItem, Typography } from '@material-ui/core';
 import { SortIcon } from '../../../config/svg/CommonSvg';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import './style.scss';
-import { SortingIcon } from '../../Admin/svg/CommonSvgIcon';
+import { SortingIcon } from '../../../config/svg/CommonSvgIcon';
 import { useTranslation } from 'react-i18next';
 
 export const OkrListingHead: React.FC<any> = (props) => {

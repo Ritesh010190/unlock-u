@@ -2,9 +2,8 @@ import React, { useState } from 'react';
 import PropTypes from 'prop-types';
 import { Avatar, Box, ListItem, ListItemAvatar, ListItemText, Tab, Tabs, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import { ReportsIcon, TeamReportsIcon, OrgReportsIcon, OrgIcon } from './svg/CommonSvgIcon';
 import { PopperMenu } from '../Admin/CommonComponent/PopperMenu';
-import { BottomArrowIcon } from '../Admin/svg/CommonSvgIcon';
+import { BottomArrowIcon, ReportsIcon, TeamReportsIcon, OrgIcon, OrgReportsIcon } from '../../config/svg/CommonSvgIcon';
 import { getLocalStorageItem } from '../../services/StorageService';
 import { getUserName, getUserDetails, getRandomBackgroundColor, getRandomColor } from '../../config/utils';
 

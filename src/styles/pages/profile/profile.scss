@@ -92,7 +92,7 @@
 	.PhoneInput {
 		.PhoneInputInput {
 			padding: 14px 0 14px 32px;
-			font-family: $font-family-lato-regular !important;
+			font-weight: $font-weight-regular !important;
 			font-size: $font-size-base;
 			color: $color-primary2;
 			line-height: $line-height2;
@@ -227,7 +227,7 @@
 			a {
 				color: $color-primary1;
 				font-size: $font-size-base;
-				font-family: $font-family-lato-regular;
+				font-weight: $font-weight-regular;
 				&:hover {
 					text-decoration: none;
 				}

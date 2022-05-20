@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { Box, Typography, FormControl, Tabs, Tab, List, ListItem, Avatar, Tooltip } from '@material-ui/core';
-import { CrossIcon, SortingIcon } from './../svg/CommonSvgIcon';
+import { CrossIcon, SortingIcon } from '../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../Common/OKRButton';
 import { NoRecord } from '../CommonComponent/NoRecord';
 import '../../../styles/pages/admin/userListing.scss';

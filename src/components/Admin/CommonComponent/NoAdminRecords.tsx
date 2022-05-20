@@ -3,7 +3,7 @@ import { Box, Link, Typography } from '@material-ui/core';
 
 import { useTranslation } from 'react-i18next';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
-import { AddIconBlue, AddUserIcon } from '../../Admin/svg/CommonSvgIcon';
+import { AddIconBlue, AddUserIcon } from '../../../config/svg/CommonSvgIcon';
 import AddUserImg from '../../../images/add-user-img.svg';
 import { checkPermission } from '../../../config/rolePermission';
 import { addNewUsers } from '../AdminConstant';

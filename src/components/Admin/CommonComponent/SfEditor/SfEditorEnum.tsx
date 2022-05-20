@@ -10,7 +10,7 @@ export const toolbarDefaultSettings = {
 		{
 			tooltipText: 'Insert Emoticons',
 			template:
-				'<button class="e-tbar-btn e-btn" tabindex="-1" id="custom_tbar"  style="width:100%"><div class="e-tbar-btn-text" style="font-family: $font-family-lato-medium;">&#128578;</div></button>',
+				'<button class="e-tbar-btn e-btn" tabindex="-1" id="custom_tbar"  style="width:100%"><div class="e-tbar-btn-text" style="font-family: "Lato", sans-serif; font-weight: 700;">&#128578;</div></button>',
 		},
 	],
 };
@@ -32,7 +32,7 @@ export const toolbarTaggingSettings = {
 		{
 			tooltipText: 'Insert Emoticons',
 			template:
-				'<button class="e-tbar-btn e-btn" tabindex="-1" id="custom_tbar"  style="width:100%"><div class="e-tbar-btn-text" style="font-family: $font-family-lato-medium;">&#128578;</div></button>',
+				'<button class="e-tbar-btn e-btn" tabindex="-1" id="custom_tbar"  style="width:100%"><div class="e-tbar-btn-text" style="font-family: "Lato", sans-serif; font-weight: 700;">&#128578;</div></button>',
 		},
 	],
 };

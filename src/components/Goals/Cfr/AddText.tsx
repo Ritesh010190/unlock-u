@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { Avatar, Box, InputAdornment, TextField, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import { AddIconSvg } from '../../Admin/svg/CommonSvgIcon';
+import { AddIconSvg } from '../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../Common/OKRButton';
 import { CancelIcon, TickIcon } from '../../../config/svg/Action';
 // import { RichTextWithTagging } from '../../Common/cfr/RichTextWithTagging';

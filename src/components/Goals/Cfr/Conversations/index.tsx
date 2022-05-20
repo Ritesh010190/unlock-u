@@ -6,7 +6,7 @@ import { Avatar, Box, Chip, List, ListItem, ListItemAvatar, ListItemText, Typogr
 import { OKRButton } from '../../../Common/OKRButton';
 import { KebabIcon, LikeFilledIcon, LikeIcon } from '../../../../config/svg/CommonSvg';
 import { PopperMenu } from '../../../Admin/CommonComponent/PopperMenu';
-import { DeleteIcon, EditIcon } from '../../../Admin/svg/CommonSvgIcon';
+import { DeleteIcon, EditIcon } from '../../../../config/svg/CommonSvgIcon';
 import { ReadMore } from '../ReadMore';
 import { AddText } from '../AddText';
 import { useSnackbar } from 'notistack';

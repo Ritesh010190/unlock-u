@@ -28,7 +28,7 @@ import { ReplyPersonalFeedback } from './ReplyPersonalFeedback';
 import noRecordFound from '../../images/search-placeholder.svg';
 import { labels, marks } from '../../config/constant';
 import { AnimatedIcon } from '../Common/AnimatedIcon';
-import { ErrorIcon } from '../Admin/svg/formElementIcons';
+import { ErrorIcon } from '../../config/svg/formElementIcons';
 
 const AntSwitch = withStyles((theme) => ({
 	root: {
