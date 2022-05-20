@@ -242,6 +242,7 @@
 						padding: 0.25em 0.5em;
 						border: 1px solid $color-input-field;
 						border-radius: 6px 6px 0;
+						box-shadow: none;
 					}
 					.edit-okr-actions {
 						position: absolute;
@@ -842,14 +843,14 @@
 		.MuiSelect-root {
 			padding: 6px 24px 7px 0;
 			font-size: $font-size-h2;
-			font-family: $font-family-lato-bold!important;
+			font-family: $font-family-lato-bold !important;
 			line-height: $line-height2;
 			&:focus {
 				background-color: transparent;
 			}
 		}
-		&.Mui-focused{
-			border:none;
+		&.Mui-focused {
+			border: none;
 			box-shadow: none;
 		}
 	}

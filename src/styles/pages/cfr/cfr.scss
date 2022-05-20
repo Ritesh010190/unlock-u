@@ -8,7 +8,10 @@
 				.drawer-content-panel {
 					min-height: 100vh;
 					max-height: 100vh;
+					height: 100vh;
 					padding: 0;
+					@include flex;
+					flex-direction: column;
 				}
 				.MuiLinearProgress-colorPrimary {
 					position: absolute;
@@ -286,7 +289,7 @@
 .cfr-no-record {
 	text-align: center;
 	.no-record-area {
-		max-width: 480px;
+		max-width: 420px;
 		margin: 0 auto;
 		object {
 			margin-bottom: 20px;
