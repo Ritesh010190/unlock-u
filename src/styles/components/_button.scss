@@ -363,7 +363,7 @@ body {
 		width: auto;
 		line-height: 1.8em;
 		font-size: $font-size-h6;
-		font-weight: 700;
+		font-weight: $font-weight-bold;
 		padding: 0px 0.833em;
 		text-align: center;
 		background-color: transparent;
@@ -383,7 +383,7 @@ body {
 		width: auto;
 		line-height: 1.8em;
 		font-size: $font-size-h6;
-		font-weight: 700;
+		font-weight: $font-weight-bold;
 		padding: 0px 0.833em;
 		text-align: center;
 		background-color: transparent;

@@ -80,7 +80,7 @@
 		.MuiInputBase-input {
 			padding-top: 10px;
 			padding-bottom: 10px;
-			font-weight: 400;
+			font-weight: $font-weight-regular;
 			font-size: $font-size-h5;
 			line-height: $line-height5;
 			color: $color-primary2;
@@ -172,9 +172,8 @@
 			.notes-help-text {
 				font-size: 14px;
 				line-height: 20px;
-				font-weight: 500;
+				font-weight: $font-weight-bold;
 				font-style: italic;
-				font-weight: $font-weight-regular;
 				color: $color-primary2;
 				opacity: 0.5;
 			}
@@ -192,7 +191,7 @@
 		margin-bottom: 0.42em;
 	}
 	p {
-		font-weight: 500 !important;
+		font-weight: $font-weight-bold !important;
 	}
 }
 /**okr drawer inner tabs css start here**/
