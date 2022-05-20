@@ -43,6 +43,9 @@
 }
 
 body {
+	.MuiChip-label {
+		font-weight: $font-weight-bold;
+	}
 	.MuiBackdrop-root {
 		background: $color-primary2-light3;
 	}
