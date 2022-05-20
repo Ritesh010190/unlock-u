@@ -61,6 +61,18 @@ export const CreateObjective: React.FC<any> = (props) => {
 			cycleDuration
 		);
 		setDurationCycleDetail(durationForQuarter);
+		let objDetail = {...objectiveDetail};
+		objDetail.dueDate= formatDate(currentCycleEndDate || null);
+		objDetail.endDate= formatDate(currentCycleEndDate || null);
+		if(objectiveDetail.myGoalsDetails.length === 1) {
+			objectiveDetail.myGoalsDetails.map((element: any) => {
+				if(!element.dueDate || element.dueDate === '01/01/1970') {
+					element.dueDate = formatDate(currentCycleEndDate || null)
+				}
+			})
+		}
+		setObjectiveDetail(objDetail);
+
 	}, [cycleStartDate, currentCycleEndDate, year, cycleDuration]);
 
 	const [openCalender, setOpenCalender] = useState<Boolean>(false);
