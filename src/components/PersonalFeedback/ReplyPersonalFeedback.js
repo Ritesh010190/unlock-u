@@ -19,7 +19,7 @@ import Slider from '@material-ui/core/Slider';
 import { getTime, getUserName } from '../../config/utils';
 import AlertDialog from '../Common/Dialog';
 import { labels, marks } from '../../config/constant';
-import { ErrorIcon } from '../Admin/svg/formElementIcons';
+import { ErrorIcon } from '../../config/svg/formElementIcons';
 
 export const ReplyPersonalFeedback = (props) => {
 	const {

@@ -17,7 +17,7 @@ import {
 	Checkbox,
 } from '@material-ui/core';
 import { OKRButton } from '../../Common/OKRButton';
-import { CheckedIcon } from '../svg/formElementIcons';
+import { CheckedIcon } from '../../../config/svg/formElementIcons';
 
 const UserPermissionForm: React.FC<any> = (props) => {
 	const {

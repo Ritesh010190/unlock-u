@@ -32,7 +32,7 @@ import { Enums } from '../../config/enums';
 import { NumberFormatComponent } from '../Common/NumberFormat';
 import { AssignmentSelection } from '../Common/assignment/AssignmentSelection';
 import { UserAvatar } from '../Common/UserAvatar';
-import { ErrorIcon } from '../Admin/svg/formElementIcons';
+import { ErrorIcon } from '../../config/svg/formElementIcons';
 
 export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 	const {

@@ -14,7 +14,7 @@ import {
 	RangeDirective,
 } from '@syncfusion/ej2-react-circulargauge';
 import { SampleBase } from './sample-base';
-import { OrgIcon } from '../svg/CommonSvgIcon';
+import { OrgIcon } from '../../../config/svg/CommonSvgIcon';
 import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../../config/utils';
 
 export default class RadialChart extends SampleBase {

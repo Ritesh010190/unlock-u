@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Paper, Popper, Grow, ClickAwayListener, List, Box } from '@material-ui/core';
 import { OKRButton } from '../../Common/OKRButton';
-import { KababIcon } from '../svg/CommonSvgIcon';
+import { KababIcon } from '../../../config/svg/CommonSvgIcon';
 
 export const PopperMenu: React.FC<any> = (props) => {
 	const {

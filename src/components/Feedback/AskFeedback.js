@@ -31,7 +31,7 @@ import {
 import { useTranslation } from 'react-i18next';
 import { CancelIcon } from '../../config/svg/Action';
 import { Enums } from '../../config/enums';
-import { ErrorIcon } from '../Admin/svg/formElementIcons';
+import { ErrorIcon } from '../../config/svg/formElementIcons';
 
 export default function AskFeedback(props) {
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));

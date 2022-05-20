@@ -10,7 +10,7 @@ import { CancelRequest, RequestFeedbackAgain, RequestOneOnOneIcon2 } from '../..
 import AlertDialog from '../Common/Dialog';
 import noRecordFound from '../../images/search-placeholder.svg';
 import { AnimatedIcon } from '../Common/AnimatedIcon';
-import { ErrorIcon } from '../Admin/svg/formElementIcons';
+import { ErrorIcon } from '../../config/svg/formElementIcons';
 
 const RequestPersonalFeedback = (props) => {
 	const {

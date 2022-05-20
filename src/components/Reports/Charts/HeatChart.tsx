@@ -2,7 +2,6 @@
 import React, { useState } from 'react';
 import { Box, Typography, List, ListItem } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import { FavoriteIcon, FavoriteFillIcon } from '../svg/CommonSvgIcon';
 import HeatChartTooltip from './HeatChartTooltip';
 
 const HeatChart: React.FC<any> = (props: any) => {

@@ -23,9 +23,9 @@ import {
 	TeamUserIcon,
 	UserReportingToIcon,
 	ZtoASortIcon,
-} from '../svg/CommonSvgIcon';
+} from '../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../Common/OKRButton';
-import { BorderCheckboxIcon, CheckedIcon } from '../svg/formElementIcons';
+import { BorderCheckboxIcon, CheckedIcon } from '../../../config/svg/formElementIcons';
 import _ from 'lodash';
 import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../../config/utils';
 import { useTranslation } from 'react-i18next';

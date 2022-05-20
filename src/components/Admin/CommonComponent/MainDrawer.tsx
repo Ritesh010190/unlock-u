@@ -5,7 +5,7 @@ import { DrawerTransitionSetting } from '../../../config/utils';
 import { useTranslation } from 'react-i18next';
 import LinearLoader from '../../Common/Loader';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
-import { BorderCheckboxIcon, CheckedIcon } from '../svg/formElementIcons';
+import { BorderCheckboxIcon, CheckedIcon } from '../../../config/svg/formElementIcons';
 
 interface TransitionDurationProps {
 	enter?: number;

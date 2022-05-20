@@ -10,7 +10,7 @@ import noColleaguesImg from '../../../images/search-no-colleagues.svg';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import AlertDialog from '../../Common/Dialog';
 import '../../../styles/pages/drawer/assignContributorPanel.scss';
-import { BorderCheckboxIcon, CheckedIcon } from '../../Admin/svg/formElementIcons';
+import { BorderCheckboxIcon, CheckedIcon } from '../../../config/svg/formElementIcons';
 
 export const IndividualKrMembersList: React.FC<any> = (props) => {
 	const {
