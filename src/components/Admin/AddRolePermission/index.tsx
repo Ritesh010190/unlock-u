@@ -198,7 +198,8 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 	const handleEditRole = (role: any) => {
 		setManageUsers(false);
 		handleMenuClick();
-		getRole(role.roleId);
+		let data = `?roleId=${currentRoleData.roleId}&finder=${''}&pageIndex=${1}&pageSize=${1}`;
+		getRole(data);
 		setIsEditRole(true);
 	};
 
@@ -206,9 +207,6 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 	 * Handle manage user redrection
 	 * @param role Object
 	 */
-	const [pageIndex, setpageIndex] = useState<any>(1);
-	const [pageSize, setpageSize] = useState<any>(10);
-	const [userFinder, setuserFinder] = useState<any>('');
 	const [currentRoleData, setcurrentRoleData] = useState<any>(0);
 	const handleManageUsersTab = (role: any) => {
 		setManageUsers(true);
