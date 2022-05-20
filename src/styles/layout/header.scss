@@ -223,6 +223,9 @@ body {
 				opacity: 0.5;
 			}
 		}
+		.MuiMobileStepper-progress{
+			display: none;
+		}
 	}
 	.tenure-stepper-text {
 		width: 80px;
