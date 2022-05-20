@@ -22,7 +22,7 @@
 		@include justify-content(center);
 		background: $color-bg-info;
 		color: $color-tags;
-		font-weight: 400;
+		font-weight: $font-weight-regular;
 		margin-right: 0.5em;
 	}
 	.graph-full-container,
@@ -132,7 +132,7 @@
 					&.bubble-wrapper-firstlvl {
 						.bubble-label-2 {
 							font-size: 16px;
-							font-weight: 500;
+							font-weight: $font-weight-bold;
 							display: none;
 							&:before {
 								content: '';
@@ -395,7 +395,7 @@
 				padding: 0.5em 1em;
 				color: $color-primary2;
 				@include align-items(center);
-				font-weight: 400;
+				font-weight: $font-weight-regular;
 			}
 		}
 	}

@@ -691,7 +691,7 @@
 		//min-height: 163px;
 		.MuiTypography-body1 {
 			color: $color-white;
-			font-weight: 500;
+			font-weight: $font-weight-bold;
 		}
 		.guided-intro {
 			@include flex;
