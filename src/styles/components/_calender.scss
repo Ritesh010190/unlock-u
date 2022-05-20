@@ -25,7 +25,7 @@ body{
                 margin: 0 4px;
                 @include border-radius(0);
                 .MuiTypography-body2{
-                    font-family: $font-family-lato-regular;
+                    font-weight: $font-weight-regular;
                     font-size: $font-size-subtitle1;
                 }
                 &.MuiPickersDay-daySelected{

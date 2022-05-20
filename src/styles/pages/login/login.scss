@@ -129,7 +129,7 @@
 						@include flex;
 						a {
 							font-size: $font-size-h6;
-							font-family: $font-family-lato-medium;
+							font-weight: $font-weight-bold;
 							color: $color-primary1;
 							line-height: $line-height5;
 						}
@@ -305,7 +305,7 @@
 	input:-webkit-autofill:focus,
 	input:-webkit-autofill:active {
 		-webkit-box-shadow: 0 0 0 30px white inset !important;
-		font-family: $font-family-lato-regular;
+		font-weight: $font-weight-regular;
 	}
 }
 

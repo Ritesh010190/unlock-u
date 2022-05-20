@@ -26,7 +26,7 @@
 	.link_objective_desc {
 		font-size: $font-size-h5;
 		font-style: italic;
-		font-family: $font-family-lato-medium;
+		font-weight: $font-weight-bold;
 		color: $color-secondary1;
 		padding-left: 1.25em;
 		max-width: 80%;
@@ -37,14 +37,14 @@
 			cursor: default;
 			display: flex;
 			p {
-				font-family: $font-family-lato-medium;
+				font-weight: $font-weight-bold;
 			}
 			span.virtualdeleteicon {
 				cursor: pointer;
 			}
 			.objective-chips {
 				font-size: $font-size-subtitle2;
-				font-family: $font-family-lato-bold;
+				font-weight: $font-weight-bold;
 				margin-top: 1em;
 				span {
 					margin-right: 0.518em;
@@ -178,7 +178,7 @@
 			}
 			.link_objective_data {
 				font-size: $font-size-base;
-				font-family: $font-family-lato-medium;
+				font-weight: $font-weight-bold;
 				max-height: 18em;
 				overflow: auto;
 				ul li {
@@ -186,7 +186,7 @@
 					padding: 0.9em 0.8em 0.9em 1.5em;
 					cursor: pointer;
 					.objective-chips {
-						font-family: $font-family-lato-bold;
+						font-weight: $font-weight-bold;
 						margin-top: 0.625em;
 						span {
 							margin-right: 0.518em;
@@ -209,7 +209,7 @@
 					li {
 						p {
 							&:first-child {
-								font-family: $font-family-lato-medium;
+								font-weight: $font-weight-bold;
 							}
 						}
 						&:hover {
