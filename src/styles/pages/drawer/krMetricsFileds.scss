@@ -28,7 +28,7 @@
 		height: 6.25em;
 		border: 1px solid $color-input-fieldLight1;
 		@include border-radius(6px);
-		font-family: $font-family-lato-regular;
+		font-weight: $font-weight-regular;
 		background-color: $color-white;
 		@include transition-default;
 		color: $color-primary2;

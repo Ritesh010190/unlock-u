@@ -68,14 +68,14 @@ $color-checked-in-missed: #d7d7d7;
 $color-editor-bar: #fafafa;
 $color-bubble: rgba(227, 242, 250, 0.9);
 
-$font-family-lato-thin: 'Lato-Thin';
-$font-family-lato-regular: 'Lato-Regular';
-$font-family-lato-medium: 'Lato-Medium';
-$font-family-lato-semibold: 'Lato-Semibold';
-$font-family-lato-bold: 'Lato-Bold';
-$font-family-lato-black: 'Lato-Black';
+$font-family-lato: 'Lato', sans-serif;
 
 $font-family-other: 'indie_flowerregular';
+
+$font-weight-black: 900;
+$font-weight-bold: 700;
+$font-weight-regular: 400;
+$font-weight-thin: 300;
 
 $font-size-base: 16px;
 $font-size-h1: 26px;

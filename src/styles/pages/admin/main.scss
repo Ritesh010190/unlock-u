@@ -30,7 +30,7 @@ body.admin-body-class {
 		color: $color-primary2;
 		.MuiChip-label {
 			font-size: $font-size-subtitle2;
-			font-family: $font-family-lato-bold;
+			font-weight: $font-weight-bold;
 			line-height: $line-height3;
 			padding: 0px;
 			display: block;
@@ -56,7 +56,7 @@ body.admin-body-class {
 				border: 1.4px solid $color-white;
 				color: $color-threshold;
 				background: $color-secondary2;
-				font-family: $font-family-lato-bold;
+				font-weight: $font-weight-bold;
 				font-size: $font-size-subtitle2;
 				line-height: 24px;
 				width: 26px;
@@ -160,7 +160,7 @@ body.admin-body-class {
 					text-transform: uppercase;
 					color: $color-primary1;
 					font-size: $font-size-h6;
-					font-family: $font-family-lato-bold;
+					font-weight: $font-weight-bold;
 					text-decoration: none;
 					svg {
 						margin-right: 0.25em;
@@ -227,7 +227,7 @@ body.admin-body-class {
 							margin: 0px;
 							padding-bottom: 0;
 							strong {
-								font-family: $font-family-lato-bold;
+								font-weight: $font-weight-bold;
 							}
 						}
 						.delete-confirm-text {

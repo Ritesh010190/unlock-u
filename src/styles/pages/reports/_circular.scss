@@ -23,7 +23,7 @@
 			@include justify-content(center);
 			font-size: $font-size-h2;
 			text-transform: uppercase;
-			font-family: $font-family-lato-medium;
+			font-weight: $font-weight-bold;
 
 			svg {
 				max-width: 24px;
@@ -55,10 +55,10 @@
 		@include border-radius(5px);
 	}
 	p {
-		font-family: $font-family-lato-medium;
+		font-weight: $font-weight-bold;
 	}
 	.MuiTypography-body2 {
-		font-family: $font-family-lato-semibold;
+		font-weight: $font-weight-bold;
 		opacity: 0.6;
 	}
 	&.radial-legend-team {
