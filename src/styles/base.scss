@@ -448,7 +448,7 @@ body {
 		color: $color-hover;
 		background: $color-primary1;
 		font-size: 12px;
-		font-weight: 500;
+		font-weight: $font-weight-bold;
 		box-shadow: none;
 		border-radius: 0.5em;
 		display: inline-block;
