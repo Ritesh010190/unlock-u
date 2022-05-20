@@ -16,7 +16,7 @@ import moment from 'moment';
 import { CreateKeyResult } from '../../Goals/KeyResult/CreateKeyResult';
 import { CommonMessages } from '../../Common/CommonMessages';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
-import { goalDetailObject, keyDetailObject } from '../../Common/OkrUtil';
+import { getKeyDetailObject, getGoalDetailObject } from '../../Common/OkrUtil';
 
 interface CurrentQuarterAndYearProps {
 	year?: String | Number | null;
@@ -61,26 +61,18 @@ export const CreateObjective: React.FC<any> = (props) => {
 			cycleDuration
 		);
 		setDurationCycleDetail(durationForQuarter);
-		let objDetail = {...objectiveDetail};
-		objDetail.dueDate= formatDate(currentCycleEndDate || null);
-		objDetail.endDate= formatDate(currentCycleEndDate || null);
-		if(objectiveDetail.myGoalsDetails.length === 1) {
-			objectiveDetail.myGoalsDetails.map((element: any) => {
-				if(!element.dueDate || element.dueDate === '01/01/1970') {
-					element.dueDate = formatDate(currentCycleEndDate || null)
-				}
-			})
-		}
-		setObjectiveDetail(objDetail);
 
 	}, [cycleStartDate, currentCycleEndDate, year, cycleDuration]);
 
 	const [openCalender, setOpenCalender] = useState<Boolean>(false);
 	const [openDrawer, setOpenDrawer] = useState<Boolean>(false);
 	const [modalProps, setModalProps] = useState({ open: false, type: '', message: '', module: '', details: { id: '' } });
+	
+	const [keyDetailObject, setKeyDetailObject] = useState<any>(getKeyDetailObject());
+	const [goalDetailObject, setGoalDetailObject] = useState<any>(getGoalDetailObject());
 	const [objectiveDetail, setObjectiveDetail] = useState<any>({
-		...goalDetailObject,
-		myGoalsDetails: [{ ...keyDetailObject }],
+		...getGoalDetailObject(),
+		myGoalsDetails: [{ ...getKeyDetailObject() }],
 	});
 	const [goalAttrDateError, setGaolAttrDateError] = useState<any>(defaultGaolDateError);
 	const [goalFormError, setGoalFormError] = useState<any>(defaultFormError);
