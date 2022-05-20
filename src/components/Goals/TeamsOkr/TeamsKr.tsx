@@ -30,7 +30,7 @@ import { NumberFormatComponent } from '../../Common/NumberFormat';
 import { NumbersIcon, PercentageIcon } from '../../../config/svg/MyGoalSvg';
 import moment from 'moment';
 import { NoSearchRecord } from '../../Admin/CommonComponent/NoSearchRecord';
-import { BorderCheckboxIcon, CheckedIcon } from '../../Admin/svg/formElementIcons';
+import { BorderCheckboxIcon, CheckedIcon } from '../../../config/svg/formElementIcons';
 
 export const TeamsKr: React.FC<any> = (props) => {
 	const {

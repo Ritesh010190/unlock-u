@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { Box, Tab, Tabs } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import { OrgIcon, EditUserIcon, TeamUserIcon } from './svg/CommonSvgIcon';
+import { OrgIcon, EditUserIcon, TeamUserIcon } from '../../config/svg/CommonSvgIcon';
 import { checkPermission } from '../../config/rolePermission';
 import { viewOrganizationManagementPage, viewRoleManagement, viewUserManagementPage } from './AdminConstant';
 

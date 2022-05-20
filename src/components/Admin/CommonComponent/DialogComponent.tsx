@@ -11,8 +11,8 @@ import {
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 import { DrawerTransitionSetting } from '../../../config/utils';
-import { AdminAlertUnsavedIcon } from '../svg/CommonSvgIcon';
-import { ErrorIcon } from '../svg/formElementIcons';
+import { AdminAlertUnsavedIcon } from '../../../config/svg/CommonSvgIcon';
+import { ErrorIcon } from '../../../config/svg/formElementIcons';
 
 export const DialogComponent: React.FC<any> = (props: any) => {
 	const {

@@ -1,8 +1,8 @@
 import { Box, List, ListItem, ListItemAvatar, ListItemText, Typography } from '@material-ui/core';
 import React, { Fragment, useEffect, useState } from 'react';
 import { OKRButton } from '../../../Common/OKRButton';
-import { DeleteIcon, KababIcon, TickIcon, UnLockIcon } from '../../svg/CommonSvgIcon';
-import { ReportingToIcon, RoleIcon } from '../../svg/formElementIcons';
+import { DeleteIcon, KababIcon, TickIcon, UnLockIcon } from '../../../../config/svg/CommonSvgIcon';
+import { ReportingToIcon, RoleIcon } from '../../../../config/svg/formElementIcons';
 import { useTranslation } from 'react-i18next';
 import '../../../../styles/pages/admin/bulkUserEdit.scss';
 import { USER_ROLE_ID } from '../../../../config/users';

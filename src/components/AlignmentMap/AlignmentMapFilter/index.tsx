@@ -20,7 +20,7 @@ import {
 import './style.scss';
 import { CancelIcon } from '../../../config/svg/Action';
 import { FilterIcon } from '../../../config/svg/CommonSvg';
-import { BorderCheckboxIcon, CheckedIcon } from '../../Admin/svg/formElementIcons';
+import { BorderCheckboxIcon, CheckedIcon } from '../../../config/svg/formElementIcons';
 
 export const AlignmentMapFilter: React.FC<any> = (props) => {
 	const {

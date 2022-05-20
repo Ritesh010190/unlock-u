@@ -11,8 +11,8 @@ import {
 	ReportingToIcon,
 	TeamsIcon,
 	RolePermissionIcon,
-} from '../../svg/formElementIcons';
-import { EditIcon } from '../../svg/CommonSvgIcon';
+} from '../../../../config/svg/formElementIcons';
+import { EditIcon } from '../../../../config/svg/CommonSvgIcon';
 import _ from 'lodash';
 import { MultiSelect } from '../../CommonComponent/MultiSelect';
 import { userDataFields } from '../UsersHelper';

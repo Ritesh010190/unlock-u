@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Box, Tooltip, Typography } from '@material-ui/core';
-import { InformationIcon } from '../svg/CommonSvgIcon';
+import { InformationIcon } from '../../../config/svg/CommonSvgIcon';
 
 export const InformationMessage: React.FC<any> = (props) => {
 	const { messageText, title, icon, toolTipClassName } = props;

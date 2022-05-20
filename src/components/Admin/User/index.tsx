@@ -29,7 +29,7 @@ import { useTranslation } from 'react-i18next';
 import { checkPermission } from '../../../config/rolePermission';
 import { deleteUsers, editUsers } from '../AdminConstant';
 import { NoAdminRecords } from '../CommonComponent/NoAdminRecords';
-import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../svg/formElementIcons';
+import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../../../config/svg/formElementIcons';
 import { OKRButton } from '../../Common/OKRButton';
 import {
 	UnLockIcon,
@@ -41,7 +41,7 @@ import {
 	SearchIcon,
 	CrossIcon,
 	StarIcon,
-} from '../svg/CommonSvgIcon';
+} from '../../../config/svg/CommonSvgIcon';
 import { UserTeamSearchFilter } from './UserTeamsSearchFilter';
 import AlertDialog from '../../Common/Dialog';
 import { DialogComponent } from '../CommonComponent/DialogComponent';

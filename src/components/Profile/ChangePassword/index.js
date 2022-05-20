@@ -16,7 +16,7 @@ import AlertDialog from '../../Common/Dialog';
 import { clearLocalStorage, getLocalStorageItem } from '../../../services/StorageService';
 import { LockIcon } from '../../../config/svg/CommonSvg';
 import { AZURE_LOGOUTURI } from '../../../config/constant';
-import { ErrorIcon } from '../../Admin/svg/formElementIcons';
+import { ErrorIcon } from '../../../config/svg/formElementIcons';
 
 export default function ChangePassword(props) {
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
