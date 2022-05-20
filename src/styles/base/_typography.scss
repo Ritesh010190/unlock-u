@@ -1,12 +1,12 @@
 body {
 	background: $color-secondary2;
-	font-family: $font-family-lato-regular;
+	font-weight: $font-weight-regular;
 	font-size: $font-size-base;
 	line-height: $line-height2;
 	color: $color-primary2;
 	.MuiButton-root,
 	.MuiIconButton-root {
-		font-family: $font-family-lato-regular;
+		font-weight: $font-weight-regular;
 		letter-spacing: unset;
 		font-size: $font-size-base;
 		color: $color-primary2;
@@ -14,7 +14,7 @@ body {
 	.MuiTypography-h1,
 	h1 {
 		font-size: $font-size-h1;
-		font-family: $font-family-lato-bold;
+		font-weight: $font-weight-bold;
 		line-height: $line-height1;
 		color: $color-primary2;
 		padding: 0;
@@ -22,7 +22,7 @@ body {
 	.MuiTypography-h2,
 	h2 {
 		font-size: $font-size-h2;
-		font-family: $font-family-lato-bold;
+		font-weight: $font-weight-bold;
 		line-height: $line-height2;
 		color: $color-primary2;
 		padding: 0;
@@ -34,12 +34,12 @@ body {
 	.MuiTypography-h3,
 	h3 {
 		@extend .MuiTypography-h2;
-		font-family: $font-family-lato-medium;
+		font-weight: $font-weight-bold;
 	}
 	.MuiTypography-h4,
 	h4 {
 		font-size: $font-size-h4;
-		font-family: $font-family-lato-medium;
+		font-weight: $font-weight-bold;
 		line-height: $line-height2;
 		color: $color-primary2;
 		padding: 0;
@@ -47,7 +47,7 @@ body {
 	.MuiTypography-h5,
 	h5 {
 		font-size: $font-size-h5;
-		font-family: $font-family-lato-medium;
+		font-weight: $font-weight-bold;
 		line-height: $line-height3;
 		color: $color-primary2;
 		padding: 0;
@@ -57,7 +57,7 @@ body {
 		color: $color-secondary1;
 		font-size: $font-size-h6;
 		line-height: $line-height5;
-		font-family: $font-family-lato-bold;
+		font-weight: $font-weight-bold;
 		padding: 0;
 	}
 	.MuiTypography-body1,
@@ -67,7 +67,7 @@ body {
 		font-size: $font-size-p-body1;
 		line-height: $line-height2;
 		color: $color-primary2;
-		font-family: $font-family-lato-regular;
+		font-weight: $font-weight-regular;
 		text-transform: unset;
 	}
 
@@ -78,7 +78,7 @@ body {
 	.MuiTypography-subtitle1 {
 		color: $color-secondary1;
 		@extend .MuiTypography-h5;
-		font-family: $font-family-lato-bold;
+		font-weight: $font-weight-bold;
 		padding: 0;
 		text-transform: unset;
 	}
@@ -86,7 +86,7 @@ body {
 		color: $color-secondary1;
 		font-size: $font-size-subtitle2;
 		line-height: $line-height3;
-		font-family: $font-family-lato-bold;
+		font-weight: $font-weight-bold;
 		text-transform: uppercase;
 		padding: 0;
 	}
@@ -111,10 +111,10 @@ body {
 		font-style: italic;
 	}
 	.extra-bold-font {
-		font-family: $font-family-lato-black;
+		font-weight: $font-weight-black;
 	}
 	strong {
-		font-family: $font-family-lato-bold;
+		font-weight: $font-weight-bold;
 	}
 }
 /**status message**/
@@ -124,7 +124,7 @@ body {
 		padding: 0.125em 0.625em;
 		color: $color-completed !important;
 		@include border-radius(3px);
-		font-family: $font-family-lato-bold !important;
+		font-weight: $font-weight-bold !important;
 		opacity: 0.7;
 	}
 	&.declined-text {
@@ -132,13 +132,13 @@ body {
 		padding: 0.125em 0.625em;
 		color: $color-text-info !important;
 		@include border-radius(3px);
-		font-family: $font-family-lato-bold !important;
+		font-weight: $font-weight-bold !important;
 	}
 	&.pending-text {
 		background: $color-primary2-light2;
 		padding: 0.125em 0.625em;
 		@include border-radius(3px);
 		color: $color-primary2 !important;
-		font-family: $font-family-lato-bold !important;
+		font-weight: $font-weight-bold !important;
 	}
 }

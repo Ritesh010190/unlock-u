@@ -72,7 +72,7 @@
 		@include flex;
 		flex-direction: row;
 		font-size: $font-size-h6;
-		font-family: $font-family-lato-medium;
+		font-weight: $font-weight-bold;
 		color: $color-primary2;
 		padding: 0em 0em 0.5em 2em;
 		&:after {

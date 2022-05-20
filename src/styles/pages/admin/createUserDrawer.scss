@@ -27,7 +27,7 @@
 		}
 		.user-role__placeholder {
 			color: $color-primary2-light5;
-			font-family: $font-family-lato-regular;
+			font-weight: $font-weight-regular;
 		}
 		.user-role__indicators {
 			.user-role__indicator-separator,
@@ -55,7 +55,7 @@
 		}
 		.MuiTypography-body2 {
 			color: $color-secondary1;
-			font-family: $font-family-lato-bold;
+			font-weight: $font-weight-bold;
 			white-space: normal;
 		}
 	}
@@ -93,7 +93,7 @@
 				}
 				.MuiTypography-body2 {
 					color: $color-secondary1;
-					font-family: $font-family-lato-bold;
+					font-weight: $font-weight-bold;
 					white-space: normal;
 				}
 				&:hover {
@@ -122,7 +122,7 @@
 	.MuiButton-root.btn-link {
 		height: auto;
 		font-size: $font-size-h6;
-		font-family: $font-family-lato-bold;
+		font-weight: $font-weight-bold;
 		line-height: 14px;
 		text-transform: uppercase !important;
 		text-decoration: none;
@@ -137,7 +137,7 @@
 	}
 	.MuiTypography-subtitle1 {
 		font-style: italic;
-		font-family: $font-family-lato-medium !important;
+		font-weight: $font-weight-bold !important;
 	}
 }
 
@@ -183,7 +183,7 @@
 							height: 24px;
 							border: 1.4px solid $color-white;
 							font-size: $font-size-h6;
-							font-family: $font-family-lato-bold;
+							font-weight: $font-weight-bold;
 							text-transform: uppercase;
 							background: $color-bg-info;
 						}
@@ -194,7 +194,7 @@
 							}
 							.MuiTypography-h4 {
 								font-size: $font-size-h6;
-								font-family: $font-family-lato-bold;
+								font-weight: $font-weight-bold;
 								color: $color-tags;
 								max-width: 88px;
 								text-overflow: ellipsis;
@@ -227,7 +227,7 @@
 		}
 		.react-select__placeholder {
 			color: $color-primary2-light5;
-			font-family: $font-family-lato-regular;
+			font-weight: $font-weight-regular;
 			margin: 0px;
 		}
 		.react-select__indicators {
@@ -348,7 +348,7 @@
 						//width: 30px;
 						//height: 30px;
 						font-size: $font-size-h5;
-						//font-family: $font-family-lato-bold;
+						//font-weight: $font-weight-bold;
 						margin-top: 0.3125em;
 					}
 					.search-user-info {

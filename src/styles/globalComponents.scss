@@ -48,7 +48,7 @@
 			}
 			.contribution-text {
 				padding: 0.25em 0 1em;
-				font-family: $font-family-lato-bold;
+				font-weight: $font-weight-bold;
 			}
 		}
 		.okr-tabpanel-card-actions {
@@ -63,7 +63,7 @@
 					.CircularProgressbar-text {
 						font-size: 20px !important;
 						font-weight: bold;
-						font-family: $font-family-lato-regular;
+						font-weight: $font-weight-regular;
 					}
 				}
 			}
@@ -77,7 +77,7 @@
 			@include align-items(center);
 			height: 2.25em;
 			.MuiTypography-body2 {
-				font-family: $font-family-lato-bold;
+				font-weight: $font-weight-bold;
 				&.progress-not-started {
 					color: $color-text-info;
 				}
@@ -203,7 +203,7 @@
 				overflow: hidden;
 				.MuiTypography-body2 {
 					padding: 0.2em 0.45em;
-					font-family: $font-family-lato-bold;
+					font-weight: $font-weight-bold;
 				}
 				.team-progress {
 					.MuiTypography-body2 {
@@ -276,7 +276,7 @@
 			padding-right: 0.625em;
 			.MuiTypography-body1 {
 				font-size: $font-size-h5;
-				font-family: $font-family-lato-bold;
+				font-weight: $font-weight-bold;
 			}
 		}
 	}
@@ -299,7 +299,7 @@
 			margin-right: 0.5em;
 			padding: 0.33em 1.07em;
 			font-size: $font-size-h5;
-			font-family: $font-family-lato-medium;
+			font-weight: $font-weight-bold;
 			@include border-radius(0.375em);
 			@include transition-default;
 			min-height: 32px;
@@ -433,7 +433,7 @@
 							.CircularProgressbar-text {
 								font-size: 20px !important;
 								font-weight: bold;
-								font-family: $font-family-lato-regular;
+								font-weight: $font-weight-regular;
 							}
 						}
 					}
@@ -490,7 +490,7 @@
 					box-sizing: border-box;
 					@include border-radius(6px);
 					color: $color-lagging;
-					font-family: $font-family-lato-bold;
+					font-weight: $font-weight-bold;
 					padding: 0;
 					margin: 0;
 					text-align: center;
@@ -573,7 +573,7 @@
 	.MuiTypography-body1 {
 		text-transform: uppercase;
 		//color: $color-primary2-light6;
-		font-family: $font-family-lato-bold;
+		font-weight: $font-weight-bold;
 		font-size: $font-size-subtitle2;
 		line-height: 1.6;
 		border-radius: 1em;

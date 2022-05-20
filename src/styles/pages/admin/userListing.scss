@@ -27,7 +27,7 @@
 			padding: 0.5em 1.25em;
 		}
 		.primary-text {
-			//font-family: $font-family-lato-bold;
+			//font-weight: $font-weight-bold;
 			line-height: $line-height4;
 		}
 		.secondary-text {
@@ -53,7 +53,7 @@
 				cursor: pointer;
 				.primary-text {
 					font-size: $font-size-base;
-					font-family: $font-family-lato-medium;
+					font-weight: $font-weight-bold;
 					line-height: $line-height2;
 					padding: 0;
 				}
@@ -61,7 +61,7 @@
 					color: $color-secondary1;
 					font-size: $font-size-subtitle2;
 					line-height: $line-height3;
-					font-family: $font-family-lato-bold;
+					font-weight: $font-weight-bold;
 					text-transform: uppercase;
 					padding: 0;
 				}
