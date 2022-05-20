@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Box, Checkbox, List, ListItem, TextField, Typography } from '@material-ui/core';
 import { OKRButton } from '../../../Common/OKRButton';
 import { DeleteIcon } from '../../../../config/svg/CommonSvg';
-import { CheckedIcon, BorderCheckboxIcon } from '../../../Admin/svg/formElementIcons';
+import { CheckedIcon, BorderCheckboxIcon } from '../../../../config/svg/formElementIcons';
 import { CancelIcon, TickIcon } from '../../../../config/svg/Action';
 import { NoRecord } from '../NoRecord';
 import NotesImg from '../../../../images/no-found-notes.svg';

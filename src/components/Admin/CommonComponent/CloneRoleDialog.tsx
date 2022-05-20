@@ -5,7 +5,7 @@ import { Dialog, DialogContent, DialogActions, Button, Box } from '@material-ui/
 import { DrawerTransitionSetting } from '../../../config/utils';
 import CloneImg from '../../../images/clone-img.svg';
 import '../../../styles/pages/admin/cloneDialog.scss';
-import { AddStatusIcon, BorderCheckboxIcon, CheckedIcon } from '../svg/formElementIcons';
+import { AddStatusIcon, BorderCheckboxIcon, CheckedIcon } from '../../../config/svg/formElementIcons';
 
 interface CloneRoleComponentProps {
 	handleCloseModal: (event: any) => void;

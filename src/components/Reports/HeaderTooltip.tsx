@@ -1,7 +1,7 @@
 import { Box, ClickAwayListener, Popper, Typography } from '@material-ui/core';
 import React, { useState } from 'react';
 import { OKRButton } from '../Common/OKRButton';
-import { ReportsTooltipIcon } from './svg/CommonSvgIcon';
+import { ReportsTooltipIcon } from '../../config/svg/CommonSvgIcon';
 
 export const HeaderTooltip: React.FC<any> = (props) => {
 	const { tooltipText } = props;

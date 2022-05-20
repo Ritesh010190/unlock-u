@@ -24,7 +24,7 @@ import '../style.scss';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { NumberFormatComponent } from '../../Common/NumberFormat';
-import { ErrorIcon } from '../../Admin/svg/formElementIcons';
+import { ErrorIcon } from '../../../config/svg/formElementIcons';
 
 export const AddContributorDetail: React.FC<any> = (props) => {
 	const {

@@ -11,7 +11,7 @@ import {
 	SettingIcon,
 	AddIconSvg,
 	AddManageUserIcon,
-} from './../svg/CommonSvgIcon';
+} from '../../../config/svg/CommonSvgIcon';
 import { useTranslation } from 'react-i18next';
 import { PopperMenu } from '../CommonComponent/PopperMenu';
 import { AvatarGroup } from '@material-ui/lab';

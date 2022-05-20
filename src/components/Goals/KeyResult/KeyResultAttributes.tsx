@@ -51,7 +51,7 @@ import { getLocalStorageItem } from '../../../services/StorageService';
 import { calloutsDataForKeyResult, defaultCalloutProps } from '../../../config/constant';
 import { checkPermission } from '../../../config/rolePermission';
 import { assignOkr } from '../../Admin/AdminConstant';
-import { ErrorIcon } from '../../Admin/svg/formElementIcons';
+import { ErrorIcon } from '../../../config/svg/formElementIcons';
 
 export const KeyResultAttributes: React.FC<any> = (props) => {
 	const {

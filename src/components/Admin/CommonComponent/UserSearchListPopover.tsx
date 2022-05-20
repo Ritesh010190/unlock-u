@@ -1,6 +1,6 @@
 import React from 'react';
 import { Box, Button, ClickAwayListener, ListItemText, MenuItem, MenuList, Popper } from '@material-ui/core';
-import { CrossIcon } from '../svg/CommonSvgIcon';
+import { CrossIcon } from '../../../config/svg/CommonSvgIcon';
 
 export const UserSearchListPopover: React.FC<any> = (props) => {
 	const { open, anchorEl, setOpen, setAnchorEl, searchTextArray, clearSearch } = props;

@@ -6,7 +6,7 @@ import '../style.scss';
 import KeyboardBackspaceIcon from '@material-ui/icons/KeyboardBackspace';
 import { OKRDrawer } from '../../Common/OKRDrawer';
 import AlertDialog from '../../Common/Dialog';
-import { ErrorIcon } from '../../Admin/svg/formElementIcons';
+import { ErrorIcon } from '../../../config/svg/formElementIcons';
 
 export const TeamContributorDetail: React.FC<any> = (props) => {
 	const {

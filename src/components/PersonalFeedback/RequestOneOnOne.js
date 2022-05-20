@@ -5,7 +5,7 @@ import { Button, FormControl, TextField, Typography, Box } from '@material-ui/co
 import AssignContributor from '../OkrAction/AssignContributor';
 import { formatDate, getQuarterStartEnd } from '../../config/utils';
 import { getLocalStorageItem } from '../../services/StorageService';
-import { ErrorIcon } from '../Admin/svg/formElementIcons';
+import { ErrorIcon } from '../../config/svg/formElementIcons';
 
 const RequestOneOnOne = (props) => {
 	const {

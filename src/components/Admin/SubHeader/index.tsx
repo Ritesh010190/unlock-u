@@ -6,7 +6,7 @@ import { AddIconSvg } from '../../../config/svg/CommonSvg';
 import { addNewRole, addNewUsers, createTeams } from '../AdminConstant';
 import { AdminListingTabs } from '../AdminListingTabs';
 import { PopperMenu } from '../CommonComponent/PopperMenu';
-import { AddRoleIcon, AddTeamsIcon, AddUserIcon } from '../svg/CommonSvgIcon';
+import { AddRoleIcon, AddTeamsIcon, AddUserIcon } from '../../../config/svg/CommonSvgIcon';
 import { DialogComponent } from '../CommonComponent/DialogComponent';
 
 export const SubHeader: React.FC<any> = (props) => {

@@ -19,7 +19,7 @@ import LinearLoader from '../Common/Loader';
 import { getTime, getUserDetails, getUserName } from '../../config/utils';
 import { REQUEST_TYPE_FEEDBACK } from '../../config/constant';
 import { useTranslation } from 'react-i18next';
-import { ErrorIcon } from '../Admin/svg/formElementIcons';
+import { ErrorIcon } from '../../config/svg/formElementIcons';
 
 export default function ViewFeedback(props) {
 	const { enqueueSnackbar } = useSnackbar();

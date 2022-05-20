@@ -4,7 +4,7 @@ import Select, { components, StylesConfig } from 'react-select';
 import _ from 'lodash';
 import { Avatar, Box, List, ListItem, Tooltip, Typography } from '@material-ui/core';
 import { getRandomBackgroundColor, getUserName, getRandomColor } from '../../../config/utils';
-import { LeaderIcon, TeamCountIcon } from '../svg/formElementIcons';
+import { LeaderIcon, TeamCountIcon } from '../../../config/svg/formElementIcons';
 import { NoSearchRecord } from './NoSearchRecord';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../../Common/OKRButton';
