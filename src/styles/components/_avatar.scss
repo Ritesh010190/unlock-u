@@ -80,6 +80,8 @@ body {
 	}
 	/**avtar group count max 1**/
 	.avatar-count-group {
+		@include flex;
+		align-items: center;
 		.MuiAvatar-root {
 			&:nth-child(2) {
 				background: $color-primary1;
@@ -91,7 +93,6 @@ body {
 				padding: 0 2px;
 				font-size: $font-size-subtitle2;
 				line-height: $line-height5;
-				margin-top: 7px;
 				z-index: 99 !important;
 				position: relative;
 				@include border-radius(100px);

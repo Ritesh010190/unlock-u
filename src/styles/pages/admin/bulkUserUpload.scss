@@ -102,11 +102,8 @@
 		font-style: italic;
 		color: rgba(98, 98, 98, 0.8);
 
-		.MuiTypography-subtitle1 {
-			font-weight: $font-weight-regular !important;
-			strong {
-				font-weight: $font-weight-bold !important;
-			}
+		strong {
+			font-weight: $font-weight-bold !important;
 		}
 		ul {
 			padding: 0;
