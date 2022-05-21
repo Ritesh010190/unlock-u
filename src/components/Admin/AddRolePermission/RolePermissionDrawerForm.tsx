@@ -178,7 +178,7 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 								/>
 							</Box>
 							<Box className='note-text'>
-								<Typography variant='subtitle1'>
+								<Typography className='short-des-text'>
 									<strong>{t('note')}</strong> {t('emailNotify')}
 								</Typography>
 							</Box>
