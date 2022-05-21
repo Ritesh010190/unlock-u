@@ -96,8 +96,8 @@ export default class UltraCompactViewTeamMap extends SampleBase {
 							? okrObj[j.objectiveId].okrScore
 							: j.score
 						: krObj[j.objectiveId]
-						? krObj[j.objectiveId].krScore
-						: j.score,
+							? krObj[j.objectiveId].krScore
+							: j.score,
 				okrViewKeyResults: j.okrViewKeyResults.map((kr) => ({
 					...kr,
 					krScore: krObj[kr.krId] ? krObj[kr.krId].krScore : kr.krScore,
@@ -303,7 +303,6 @@ export default class UltraCompactViewTeamMap extends SampleBase {
 			nodeToUpdate.data = data;
 			let reactProps = nodeToUpdate.reactProps;
 			reactProps.setOkrData.forEach((f) => {
-				console.log('react props');
 				f({ data: {} });
 				f(nodeToUpdate);
 			});

@@ -88,8 +88,8 @@ export default class TeamMap extends SampleBase {
 							? okrObj[j.objectiveId].okrScore
 							: j.score
 						: krObj[j.objectiveId]
-						? krObj[j.objectiveId].krScore
-						: j.score,
+							? krObj[j.objectiveId].krScore
+							: j.score,
 				krCurrentValue: krObj[j.objectiveId] ? krObj[j.objectiveId].krCurrentValue : j.krCurrentValue,
 				inValue: krObj[j.objectiveId] ? krObj[j.objectiveId].inValue : j.inValue,
 				outValue: krObj[j.objectiveId] ? krObj[j.objectiveId].outValue : j.outValue,
@@ -338,7 +338,6 @@ export default class TeamMap extends SampleBase {
 			nodeToUpdate.data = data;
 			let reactProps = nodeToUpdate.reactProps;
 			reactProps.setOkrData.forEach((f) => {
-				console.log('react props');
 				f({ data: {} });
 				f(nodeToUpdate);
 			});
