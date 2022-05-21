@@ -3,8 +3,8 @@ import React from 'react';
 export const DownArrowIcon = () => (
 	<svg width='30' height='30' viewBox='0 0 30 30' fill='none' xmlns='http://www.w3.org/2000/svg'>
 		<path
-			fill-rule='evenodd'
-			clip-rule='evenodd'
+			fillRule='evenodd'
+			clipRule='evenodd'
 			d='M0.855895 6.77437C1.46376 6.21153 2.41281 6.24803 2.97565 6.85589L15 19.8422L27.0244 6.8559C27.5872 6.24803 28.5363 6.21153 29.1441 6.77437C29.752 7.33721 29.7885 8.28625 29.2256 8.89412L16.1006 23.0691C15.8168 23.3757 15.4179 23.55 15 23.55C14.5822 23.55 14.1833 23.3757 13.8994 23.0691L0.774366 8.89412C0.211526 8.28625 0.248028 7.33721 0.855895 6.77437Z'
 			fill='#292929'
 		/>
@@ -14,8 +14,8 @@ export const DownArrowIcon = () => (
 export const RightArrowIcon = () => (
 	<svg width='20' height='20' viewBox='0 0 30 30' fill='none' xmlns='http://www.w3.org/2000/svg'>
 		<path
-			fill-rule='evenodd'
-			clip-rule='evenodd'
+			fillRule='evenodd'
+			clipRule='evenodd'
 			d='M6.77437 29.1441C6.21153 28.5362 6.24803 27.5872 6.85589 27.0244L19.8422 15L6.8559 2.97563C6.24803 2.41279 6.21153 1.46375 6.77437 0.855879C7.33721 0.248013 8.28625 0.21151 8.89412 0.774351L23.0691 13.8994C23.3757 14.1832 23.55 14.5821 23.55 15C23.55 15.4178 23.3757 15.8167 23.0691 16.1006L8.89412 29.2256C8.28625 29.7885 7.33721 29.752 6.77437 29.1441Z'
 			fill='#292929'
 		/>
@@ -34,8 +34,8 @@ export const TopArrowIcon = () => (
 export const LeftArrow = () => (
 	<svg width='16' height='16' viewBox='0 0 30 30' fill='none' xmlns='http://www.w3.org/2000/svg'>
 		<path
-			fill-rule='evenodd'
-			clip-rule='evenodd'
+			fillRule='evenodd'
+			clipRule='evenodd'
 			d='M23.2256 0.855895C23.7885 1.46376 23.752 2.41281 23.1441 2.97565L10.1578 15L23.1441 27.0244C23.752 27.5872 23.7885 28.5363 23.2256 29.1441C22.6628 29.752 21.7137 29.7885 21.1059 29.2256L6.93088 16.1006C6.62428 15.8168 6.45 15.4179 6.45 15C6.45 14.5822 6.62428 14.1833 6.93088 13.8994L21.1059 0.774366C21.7137 0.211526 22.6628 0.248028 23.2256 0.855895Z'
 			fill='#292929'
 		/>
@@ -53,8 +53,8 @@ export const InfoArrow = () => (
 export const DownFilledArrow = () => (
 	<svg width='20' height='20' viewBox='0 0 30 30' fill='none' xmlns='http://www.w3.org/2000/svg'>
 		<path
-			fill-rule='evenodd'
-			clip-rule='evenodd'
+			fillRule='evenodd'
+			clipRule='evenodd'
 			d='M23.1153 9.52175C23.2986 9.84426 23.2946 10.2404 23.1047 10.559L15.8859 20.4262C15.7 20.7384 15.3634 20.9297 15 20.9297C14.6366 20.9297 14.3 20.7384 14.1141 20.4262L6.8953 10.559C6.70544 10.2404 6.70138 9.84426 6.88465 9.52175C7.06793 9.19923 7.4103 9 7.78125 9L22.2187 9C22.5897 9 22.9321 9.19923 23.1153 9.52175Z'
 			fill='#292929'
 		/>
