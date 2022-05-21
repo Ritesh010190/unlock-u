@@ -1436,8 +1436,11 @@
 		padding-right: 4%;
 		padding-bottom: 0.6em;
 		padding-top: 1.8em;
+		.content-header-wrap {
+			@include align-items(flex-start);
+		}
 		.content-header-right {
-			padding-top: 6px;
+			padding-top: 21px;
 		}
 		&.sticky-header {
 			background: $color-white;

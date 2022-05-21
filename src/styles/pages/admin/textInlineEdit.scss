@@ -8,6 +8,9 @@
 		height: 44px;
 		margin-right: 0.5em;
 		margin-top: 0.5625em;
+		.profile-avatar {
+			border: 1.4px solid $color-bg-teamstag;
+		}
 		.team-logo {
 			@include flex;
 			@include align-items(center);
@@ -23,6 +26,7 @@
 			background: $color-bg-teamtag-selected;
 			color: $color-text-teamtag;
 			cursor: pointer;
+
 			&.no-org-image {
 				background: $color-bg-teamstag;
 			}
