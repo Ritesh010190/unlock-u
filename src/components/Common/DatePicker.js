@@ -43,10 +43,10 @@ export default function DatePicker(props) {
 						}
 						classes={type === 'createKr' ? { popper: 'tooltip-layout3' } : {}}
 					>
-						<TextField inputProps={{ readOnly: true }} />
+						<TextField {...props} inputProps={{ readOnly: true }} />
 					</Tooltip>
 				) : (
-					<TextField inputProps={{ readOnly: true }} />
+					<TextField {...props} inputProps={{ readOnly: true }} />
 				)}
 			</Fragment>
 		);
