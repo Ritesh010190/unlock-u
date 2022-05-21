@@ -610,6 +610,7 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 							sortOrder={sortOrder}
 							customFilter={customFilter}
 							currentSort={currentSort}
+							currentRole={currentRole}
 						/>
 					</Box>
 				}

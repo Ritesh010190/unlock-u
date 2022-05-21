@@ -30,6 +30,7 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 	const [openDeleteDialog, setOpenDeleteDialog] = useState<boolean>(false);
 	const [selectedRole, setSelectedRole] = useState<any>({});
 	const { enqueueSnackbar } = useSnackbar();
+	const pageSize = 10;
 	const [openCloneDialog, setOpenCloneDialog] = useState<any>({
 		open: false,
 		roleDetails: {},
@@ -198,7 +199,7 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 	const handleEditRole = (role: any) => {
 		setManageUsers(false);
 		handleMenuClick();
-		let data = `?roleId=${currentRoleData.roleId}&finder=${''}&pageIndex=${1}&pageSize=${1}`;
+		let data = `?roleId=${role.roleId}&finder=${''}&pageIndex=${1}&pageSize=${pageSize}`;
 		getRole(data);
 		setIsEditRole(true);
 	};

@@ -20,8 +20,8 @@ const AddUserDrawer: React.FC<any> = (props) => {
 		customFilter,
 		handleAddUserNextClick,
 		noRecordMessage,
+		currentRole,
 	} = props;
-	console.log(props);
 	const [loader, setLoader] = React.useState<boolean>(true);
 
 	React.useEffect(() => {
@@ -34,7 +34,9 @@ const AddUserDrawer: React.FC<any> = (props) => {
 				<Tab label={t('addUsersLabel')} value={0} />
 			</Tabs>
 			{loader && <LinearLoader data={userList.length > 0} />}
-			{!loader && <Box>{t('adduserInfoText', { roleNumber: 'HR Admin' })}</Box>}
+			{!loader && currentRole && currentRole.roleId && (
+				<Box>{t('adduserInfoText', { roleName: `${currentRole.roleName}` })}</Box>
+			)}
 			<Box className='drawer-tabs-panel'>
 				<Box className='users-select-fields'>
 					<FormControl variant='outlined'>
