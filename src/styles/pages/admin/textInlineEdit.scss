@@ -19,7 +19,7 @@
 			@include border-radius(168px);
 			font-size: $font-size-h2;
 			line-height: 44px;
-			font-family: $font-family-lato-bold;
+			font-weight: $font-weight-bold;
 			background: $color-bg-teamtag-selected;
 			color: $color-text-teamtag;
 			cursor: pointer;
@@ -81,7 +81,7 @@
 			.btn-link {
 				font-size: $font-size-h6;
 				line-height: $line-height2;
-				font-family: $font-family-lato-bold;
+				font-weight: $font-weight-bold;
 				text-transform: uppercase !important;
 				height: auto;
 				margin: 0;

@@ -82,13 +82,13 @@
 			z-index: 99;
 			font-size: 1em;
 			line-height: 1.25em;
-			font-family: $font-family-lato-regular;
+			font-weight: $font-weight-regular;
 			color: $color-white;
 			width: auto;
 			&:before,
 			&:after {
 				content: '';
-				font-family: $font-family-lato-regular;
+				font-weight: $font-weight-regular;
 				background: url(../../../images/slick-arrow.svg) no-repeat 0 center;
 				width: 0.5em;
 				height: 20px;
@@ -691,7 +691,7 @@
 		//min-height: 163px;
 		.MuiTypography-body1 {
 			color: $color-white;
-			font-weight: 500;
+			font-weight: $font-weight-bold;
 		}
 		.guided-intro {
 			@include flex;

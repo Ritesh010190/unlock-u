@@ -80,7 +80,7 @@
 		.MuiInputBase-input {
 			padding-top: 10px;
 			padding-bottom: 10px;
-			font-weight: 400;
+			font-weight: $font-weight-regular;
 			font-size: $font-size-h5;
 			line-height: $line-height5;
 			color: $color-primary2;
@@ -162,7 +162,7 @@
 			}
 		}
 		.error-text {
-			font-family: $font-family-lato-regular;
+			font-weight: $font-weight-regular;
 			font-size: $font-size-h6;
 			color: $color-text-info;
 		}
@@ -172,9 +172,8 @@
 			.notes-help-text {
 				font-size: 14px;
 				line-height: 20px;
-				font-weight: 500;
+				font-weight: $font-weight-bold;
 				font-style: italic;
-				font-family: $font-family-lato-regular;
 				color: $color-primary2;
 				opacity: 0.5;
 			}
@@ -192,7 +191,7 @@
 		margin-bottom: 0.42em;
 	}
 	p {
-		font-weight: 500 !important;
+		font-weight: $font-weight-bold !important;
 	}
 }
 /**okr drawer inner tabs css start here**/
@@ -221,7 +220,7 @@
 			span.count-text {
 				font-size: $font-size-h6;
 				line-height: $line-height5;
-				font-family: $font-family-lato-medium;
+				font-weight: $font-weight-bold;
 				margin-left: 2px;
 			}
 			.dot-bubble {
@@ -497,12 +496,12 @@
 	.helper-text {
 		font-size: $font-size-h6;
 		line-height: $line-height4;
-		font-family: $font-family-lato-medium;
+		font-weight: $font-weight-bold;
 		font-style: italic;
 		color: $color-primary2;
 		opacity: 0.5;
 		strong {
-			font-family: $font-family-lato-bold;
+			font-weight: $font-weight-bold;
 		}
 	}
 }
@@ -543,7 +542,7 @@
 			@extend p;
 			line-height: $line-height2;
 			font-size: $font-size-h5;
-			font-family: $font-family-lato-regular;
+			font-weight: $font-weight-regular;
 			word-break: break-word;
 			//margin-bottom: 0.5em;
 			h1 {
@@ -555,7 +554,7 @@
 				cursor: pointer;
 			}
 			strong {
-				font-family: $font-family-lato-bold;
+				font-weight: $font-weight-bold;
 			}
 			em,
 			i {
@@ -568,7 +567,7 @@
 					//margin: 0 0 0.35em 0;
 					//list-style-type: disc;
 					padding-left: 0;
-					font-family: $font-family-lato-regular;
+					font-weight: $font-weight-regular;
 				}
 			}
 
@@ -698,7 +697,7 @@
 				line-height: 26px;
 				color: $color-primary1;
 				font-size: $font-size-h5;
-				font-family: $font-family-lato-bold;
+				font-weight: $font-weight-bold;
 				svg {
 					width: 16px;
 					height: 16px;
@@ -716,7 +715,7 @@
 
 				.MuiChip-label {
 					line-height: $line-height5;
-					font-family: $font-family-lato-bold;
+					font-weight: $font-weight-bold;
 					padding-left: 0.58em;
 					padding-right: 0.58em;
 					opacity: 0.5;
@@ -740,7 +739,7 @@
 			color: $color-primary1;
 			padding: 0 1.5625em;
 			font-size: $font-size-h6;
-			font-family: $font-family-lato-medium;
+			font-weight: $font-weight-bold;
 			background: $color-white;
 			&:hover {
 				background: $color-white;

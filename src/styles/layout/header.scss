@@ -47,7 +47,7 @@ body {
 						button {
 							background: transparent;
 							border: 0;
-							font-family: $font-family-lato-regular;
+							font-weight: $font-weight-regular;
 						}
 						svg {
 							width: 18px;
@@ -237,7 +237,7 @@ body {
 		top: 50%;
 		transform: translate(-50%, -50%);
 		font-size: $font-size-h5;
-		font-family: $font-family-lato-regular;
+		font-weight: $font-weight-regular;
 		&:hover {
 			background: none;
 			box-shadow: none;

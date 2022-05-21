@@ -93,7 +93,7 @@
 			.MuiInputBase-root{
 				textarea {
 					padding: 0;
-					font-family: $font-family-lato-medium !important;
+					font-weight: $font-weight-bold !important;
 				}
 				&.Mui-focused{
 					border: none;
@@ -138,7 +138,7 @@
 				.MuiInputBase-root {
 					textarea {
 						padding: 0;
-						font-family: $font-family-lato-medium !important;
+						font-weight: $font-weight-bold !important;
 					}
 					&.Mui-focused {
 						border: none;
