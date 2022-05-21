@@ -341,7 +341,7 @@
 				}
 				.saving-changes {
 					text-transform: uppercase;
-					font-weight: 700;
+					font-weight: $font-weight-bold;
 					color: $color-primary2-light5;
 					@include flex;
 					@include align-items(center);
