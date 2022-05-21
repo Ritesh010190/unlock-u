@@ -560,7 +560,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 						</Box>
 					)}
 					<Box className='note-text'>
-						<Typography variant='subtitle1'>
+						<Typography className='short-des-text'>
 							<strong>{t('note')}</strong> {t('emailNotify')}
 						</Typography>
 					</Box>

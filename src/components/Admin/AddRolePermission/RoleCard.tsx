@@ -238,7 +238,7 @@ export const RoleCard: React.FC<any> = (props) => {
 							<Avatar className='avatar-default-grey' alt='User Avtar'>
 								<UserAvtarIcon />
 							</Avatar>
-							<Avatar alt='Remy Sharp'>{roleDetail.totalAssignedEmployees}</Avatar>
+							<Avatar alt='User Avtar Count'>{roleDetail.totalAssignedEmployees}</Avatar>
 						</AvatarGroup>
 					</Box>
 					<Box className='user-quick-search'>

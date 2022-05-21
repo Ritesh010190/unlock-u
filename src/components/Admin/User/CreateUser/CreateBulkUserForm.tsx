@@ -186,17 +186,10 @@ export const CreateBulkUserForm: React.FC<any> = (props) => {
 					</Box>
 				)}
 				<Box className='note-text' id='uploaded-file-details'>
-					<Typography variant='subtitle1'>
-						<strong>{t('RoleEditNote')}:</strong>
+					<Typography variant='body1' className='short-des-text'>
+						<strong>{t('RoleEditNote')}:</strong> {t('bulkUploadEmailNotify')} <br />
+						{t('bulkUploadNotificationText')}
 					</Typography>
-					<List component='ul'>
-						<ListItem>
-							<Typography variant='subtitle1'>{t('bulkUploadEmailNotify')}</Typography>
-						</ListItem>
-						<ListItem>
-							<Typography variant='subtitle1'>{t('bulkUploadNotificationText')}</Typography>
-						</ListItem>
-					</List>
 				</Box>
 			</Box>
 			{modalProps.open && (
