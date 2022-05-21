@@ -13,7 +13,6 @@ import { getLocalStorageItem } from '../../../services/StorageService';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import AlertDialog from '../../Common/Dialog';
 import { calloutsDataForOKR, defaultCalloutProps } from '../../../config/constant';
-import '../../../styles/pages/create-okr-card/create-okr-card.scss';
 
 export const CreateObjectiveDetail: React.FC<any> = (props) => {
 	const {
@@ -243,7 +242,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 								multiline
 								error={(goalFormError.type === 'objectiveName' && goalFormError?.error) || ''}
 								helperText={(goalFormError.type === 'objectiveName' && goalFormError?.helperText) || ''}
-								rows={2}
+								minRows={2}
 								placeholder={t('AddAnobjective')} //listOkrResult?.isFirstTimeUser ? t('AddFirstObjective')
 								InputProps={{ 'aria-label': 'Add Objective', disableUnderline: true }}
 								inputRef={inputRefOkrTitle}
@@ -385,40 +384,42 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 				</Box>
 				{Boolean(objectiveDetail?.myGoalsDetails) && objectiveDetail?.myGoalsDetails.length ? (
 					objectiveDetail.myGoalsDetails.map((item: Number, index: Number) => (
-						<CreateKeyResult
-							placeHolderTxt={t('addKeyRes')} //getPlaceHolderText(index)
-							currentCycleEndDate={currentCycleEndDate}
-							objectiveEndDate={objectiveDetail.endDate || new Date()}
-							objectiveStartDate={objectiveDetail.startDate || new Date()}
-							objectiveDetail={objectiveDetail}
-							durationCycleDetail={durationCycleDetail}
-							defaultTypeChar={Enums.DEFAULT_TYPE_CHAR}
-							t={t}
-							addNewKR={addNewKR}
-							updateFormDetail={updateFormDetail}
-							resetKeyAttributeById={resetKeyAttributeById}
-							keyData={item}
-							deleteAddedKR={deleteAddedKR}
-							formData={objectiveDetail.myGoalsDetails.find((krData: any) => krData.index === item)}
-							goalFormError={goalFormError}
-							setShowKr={setShowKr}
-							autoSaveData={autoSaveData}
-							isAutoSaving={isAutoSaving}
-							setIsDataSaved={setIsDataSaved}
-							setCallOut={setCallOut}
-							anchorElCallouts={anchorElCallouts}
-							setAnchorElCallouts={setAnchorElCallouts}
-							initialCallout={initialCallout}
-							showKrCallouts={showKrCallouts}
-							showKrSettingCallouts={showKrSettingCallouts}
-							setShowKrSettingCallouts={setShowKrSettingCallouts}
-							setShowKrCallouts={setShowKrCallouts}
-							index={index}
-							calloutsData={calloutsData}
-							finalSubmitted={finalSubmitted}
-							krFocus={props.krFocus}
-							{...props}
-						/>
+						<Fragment key='index'>
+							<CreateKeyResult
+								placeHolderTxt={t('addKeyRes')} //getPlaceHolderText(index)
+								currentCycleEndDate={currentCycleEndDate}
+								objectiveEndDate={objectiveDetail.endDate || new Date()}
+								objectiveStartDate={objectiveDetail.startDate || new Date()}
+								objectiveDetail={objectiveDetail}
+								durationCycleDetail={durationCycleDetail}
+								defaultTypeChar={Enums.DEFAULT_TYPE_CHAR}
+								t={t}
+								addNewKR={addNewKR}
+								updateFormDetail={updateFormDetail}
+								resetKeyAttributeById={resetKeyAttributeById}
+								keyData={item}
+								deleteAddedKR={deleteAddedKR}
+								formData={objectiveDetail.myGoalsDetails.find((krData: any) => krData.index === item)}
+								goalFormError={goalFormError}
+								setShowKr={setShowKr}
+								autoSaveData={autoSaveData}
+								isAutoSaving={isAutoSaving}
+								setIsDataSaved={setIsDataSaved}
+								setCallOut={setCallOut}
+								anchorElCallouts={anchorElCallouts}
+								setAnchorElCallouts={setAnchorElCallouts}
+								initialCallout={initialCallout}
+								showKrCallouts={showKrCallouts}
+								showKrSettingCallouts={showKrSettingCallouts}
+								setShowKrSettingCallouts={setShowKrSettingCallouts}
+								setShowKrCallouts={setShowKrCallouts}
+								index={index}
+								calloutsData={calloutsData}
+								finalSubmitted={finalSubmitted}
+								krFocus={props.krFocus}
+								{...props}
+							/>
+						</Fragment>
 					))
 				) : (
 					<></>

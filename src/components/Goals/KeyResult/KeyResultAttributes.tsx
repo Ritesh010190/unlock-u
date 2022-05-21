@@ -765,7 +765,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										)) ||
 										''
 									}
-									rows={2}
+									minRows={2}
 									placeholder={t('KeyResultPlaceholderText')}
 									InputProps={{ 'aria-label': t('keyResult'), disableUnderline: true }}
 									inputRef={inputRefKrTitle}
@@ -901,7 +901,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									<Typography className='short-des-text'>{t('chooseMetricMessage')}</Typography>
 								</Box>
 								<Box className='display-flex'>
-									{metricData.map((item: any) => {
+									{metricData.map((item: any, index: number) => {
 										const { Component } = item;
 										return (
 											<OKRButton
@@ -911,6 +911,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 													handleMetric(event, item);
 													//callOutMetricsField(item);
 												}}
+												key={index}
 												icon={<Component />}
 												text={item.description}
 												disabled={

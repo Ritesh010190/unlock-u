@@ -734,13 +734,13 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								return (
 									<Fragment>
 										<Typography variant='h4'>{okr.score}%</Typography>
-										<Typography variant='body2' className='hover-currency-tooltip'>
+										<Box className='hover-currency-tooltip'>
 											<Typography variant='body2'>(</Typography>
-											<Typography className='hover-currency-icon' variant='body2'>
+											<Box className='hover-currency-icon'>
 												{getCurrencyIcon(getCurrencyName(okr?.metricId, okr?.currencyId))}
 												<Typography variant='body2'>{formatNumberWithCommas(okr.currentValue)})</Typography>
-											</Typography>
-										</Typography>
+											</Box>
+										</Box>
 									</Fragment>
 								);
 							}}

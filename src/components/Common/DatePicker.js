@@ -36,10 +36,10 @@ export default function DatePicker(props) {
 							type === 'createGoal'
 								? t('okrDuedateTooltip')
 								: type === 'createKr'
-								? t('krDuedateTooltip')
-								: type === 'goal' && props.name === 'dueDate'
-								? t('dueDateHelpText')
-								: t('startDateHelpText')
+									? t('krDuedateTooltip')
+									: type === 'goal' && props.name === 'dueDate'
+										? t('dueDateHelpText')
+										: t('startDateHelpText')
 						}
 						classes={type === 'createKr' ? { popper: 'tooltip-layout3' } : {}}
 					>

@@ -59,7 +59,6 @@ export class RichTextWithTagging extends SampleBase {
 			} else {
 				cb([]);
 			}
-			console.log(entityList);
 		}
 	};
 

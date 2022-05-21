@@ -75,7 +75,6 @@ export const ContributorList: React.FC<any> = (props) => {
 	const [defaultSelectedUsersData, setDefaultSelectedUsersData] = useState([]);
 
 	useEffect(() => {
-		console.log(completeOrgData, contributorList);
 		if (contributorList && contributorList.length > 0 && completeOrgData.length > 0) {
 			setSelectedUsersData(contributorList);
 			isSaveButtonActive();

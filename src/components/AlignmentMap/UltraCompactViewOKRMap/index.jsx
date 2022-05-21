@@ -242,7 +242,6 @@ export default class UltraCompactViewOKRMap extends SampleBase {
 				nodeToUpdate.data = data;
 				let reactProps = nodeToUpdate.reactProps;
 				reactProps.setOkrData.forEach((f) => {
-					console.log('react props');
 					f({ data: {} });
 					f(nodeToUpdate);
 				});

@@ -109,7 +109,7 @@ export const EditOrganization: React.FC<any> = (props) => {
 				}
 			} catch (err) {
 				setUploadingPic(false);
-				console.log(err);
+				// console.log(err);
 			}
 		} else {
 			showImageEditor(false);
