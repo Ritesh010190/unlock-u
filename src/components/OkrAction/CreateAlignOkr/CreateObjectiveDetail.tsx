@@ -13,7 +13,6 @@ import { getLocalStorageItem } from '../../../services/StorageService';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import AlertDialog from '../../Common/Dialog';
 import { calloutsDataForOKR, defaultCalloutProps } from '../../../config/constant';
-import '../../../styles/pages/create-okr-card/create-okr-card.scss';
 
 export const CreateObjectiveDetail: React.FC<any> = (props) => {
 	const {
