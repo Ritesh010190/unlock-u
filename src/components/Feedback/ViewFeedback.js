@@ -26,7 +26,6 @@ export default function ViewFeedback(props) {
 	const { t } = useTranslation();
 	const userDetail = getUserDetails();
 	const { objective, type, objId } = props;
-	console.log(objective, type);
 	const { objectiveName, myGoalsDetails, keyDetails, okrViewKeyResults } = objective || {
 		objectiveName: '',
 		myGoalsDetails: [],

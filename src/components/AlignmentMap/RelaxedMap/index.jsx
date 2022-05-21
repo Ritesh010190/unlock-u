@@ -365,7 +365,7 @@ export default class RelaxedMap extends SampleBase {
 			nodeToUpdate.data = data;
 			let reactProps = nodeToUpdate.reactProps;
 			reactProps.setOkrData.forEach((f) => {
-				console.log('react props');
+				// console.log('react props');
 				f({ data: {} });
 				f(nodeToUpdate);
 			});

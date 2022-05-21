@@ -47,7 +47,7 @@ const TenureStepper = (props) => {
 			<MobileStepper
 				steps={maxSteps}
 				position='static'
-				variant=''
+				variant='progress'
 				activeStep={activeStep}
 				nextButton={
 					<Button className='tenure-next' size='small' onClick={handleNext} disabled={activeStep === maxSteps - 1}>
@@ -110,7 +110,7 @@ export default function TenureNavigation(props) {
 								if (getLocalStorageItem('LoginAs') === 'user') {
 									//== redirect to Url
 									//== if set else redirect to HOME
-								//	redirectToUrl();
+									//	redirectToUrl();
 								}
 								getOrganizationObjective(`organisationId=${userDetail.organisationId}`).then((response) => {
 									if (resp.data.entity) {
@@ -127,7 +127,7 @@ export default function TenureNavigation(props) {
 							} else if (resp.data.entity && resp.data.entity.cycleStart === 'InActive') {
 								showErrorPopup();
 							}
-						} catch (err) {}
+						} catch (err) { }
 					}
 				});
 			} else {
