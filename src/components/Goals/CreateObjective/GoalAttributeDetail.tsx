@@ -580,17 +580,17 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	useEffect(() => {
 		objectiveDetail.objectiveName && objectiveDetail.isCoach
 			? setGoalsAttribute({
-					...goalsAttribute,
-					isPrivate: objectiveDetail.isPrivate,
-					objectiveName: objectiveDetail.objectiveName,
-					isCoach: objectiveDetail.isCoach,
-			  })
+				...goalsAttribute,
+				isPrivate: objectiveDetail.isPrivate,
+				objectiveName: objectiveDetail.objectiveName,
+				isCoach: objectiveDetail.isCoach,
+			})
 			: objectiveDetail.objectiveName &&
-			  setGoalsAttribute({
-					...goalsAttribute,
-					isPrivate: objectiveDetail.isPrivate,
-					objectiveName: objectiveDetail.objectiveName,
-			  });
+			setGoalsAttribute({
+				...goalsAttribute,
+				isPrivate: objectiveDetail.isPrivate,
+				objectiveName: objectiveDetail.objectiveName,
+			});
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [objectiveDetail]);
 
@@ -935,11 +935,11 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			if (goalsAttribute.goalObjectiveId) {
 				const apiRes = await props.resetObjective(
 					'employeeId=' +
-						goalsAttribute.employeeId +
-						'&goalObjectiveId=' +
-						goalsAttribute.goalObjectiveId +
-						'&goalType=' +
-						modalProps.data.goalTypeId
+					goalsAttribute.employeeId +
+					'&goalObjectiveId=' +
+					goalsAttribute.goalObjectiveId +
+					'&goalType=' +
+					modalProps.data.goalTypeId
 				);
 			}
 			assignmentSetter(modalProps.data, modalProps.callReset);
@@ -947,11 +947,11 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			if (goalsAttribute.goalObjectiveId) {
 				const apiRes = await props.resetObjective(
 					'employeeId=' +
-						goalsAttribute.employeeId +
-						'&goalObjectiveId=' +
-						goalsAttribute.goalObjectiveId +
-						'&goalType=' +
-						goalsAttribute.goalTypeId
+					goalsAttribute.employeeId +
+					'&goalObjectiveId=' +
+					goalsAttribute.goalObjectiveId +
+					'&goalType=' +
+					goalsAttribute.goalTypeId
 				);
 			}
 			if (modalProps.callReset === true) {
@@ -962,10 +962,10 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			if (goalsAttribute.goalObjectiveId) {
 				const apiRes = await props.resetObjective(
 					'employeeId=' +
-						goalsAttribute.employeeId +
-						'&goalObjectiveId=' +
-						goalsAttribute.goalObjectiveId +
-						'&goalType=1'
+					goalsAttribute.employeeId +
+					'&goalObjectiveId=' +
+					goalsAttribute.goalObjectiveId +
+					'&goalType=1'
 				);
 			}
 			setUpdateModalProps(false);
@@ -996,11 +996,11 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				if (goalsAttribute.goalObjectiveId) {
 					const apiRes = await props.resetObjective(
 						'employeeId=' +
-							goalsAttribute.employeeId +
-							'&goalObjectiveId=' +
-							goalsAttribute.goalObjectiveId +
-							'&goalType=' +
-							2
+						goalsAttribute.employeeId +
+						'&goalObjectiveId=' +
+						goalsAttribute.goalObjectiveId +
+						'&goalType=' +
+						2
 					);
 				}
 				setCurrentGoalId(2);
@@ -1033,11 +1033,11 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				if (goalsAttribute.goalObjectiveId) {
 					const apiRes = await props.resetObjective(
 						'employeeId=' +
-							goalsAttribute.employeeId +
-							'&goalObjectiveId=' +
-							goalsAttribute.goalObjectiveId +
-							'&goalType=' +
-							1
+						goalsAttribute.employeeId +
+						'&goalObjectiveId=' +
+						goalsAttribute.goalObjectiveId +
+						'&goalType=' +
+						1
 					);
 				}
 				await setGoalsAttribute({
@@ -1174,6 +1174,11 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		});
 	};
 
+	const shouldDateChangePopup = (okrData: any, date: any) => {
+		return (new Date(date)).toDateString() !== (new Date(okrData.endDate)).toDateString() &&
+			(okrData.myGoalsDetails.filter((item: any) => item.keyDescription.length > 0).length>0)
+	}
+
 	return (
 		<Fragment>
 			<Box className='drawer-inner-content'>
@@ -1241,11 +1246,11 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							<Box className='drawer-input-field'>
 								{/* Creation flow and if its user okr */}
 								{(loggedInUserDetail.isTeamLeader || isCoachAccess) &&
-								(isNewOkr ||
-									goalsAttribute.goalStatusId === 1 ||
-									goalsAttribute.owner === loggedInUserDetail.employeeId ||
-									goalsAttribute.isCoach) &&
-								(!goalsAttribute.importedId || goalsAttribute.importedId === Enums.ZERO) ? (
+									(isNewOkr ||
+										goalsAttribute.goalStatusId === 1 ||
+										goalsAttribute.owner === loggedInUserDetail.employeeId ||
+										goalsAttribute.isCoach) &&
+									(!goalsAttribute.importedId || goalsAttribute.importedId === Enums.ZERO) ? (
 									<Box>
 										{
 											/*!objectiveDetail.isPrivate && (*/
@@ -1264,9 +1269,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 															>
 																{goalTypes.map((item: any) => (
 																	<OKRButton
-																		className={`teams-btn assign-${item?.name?.toLowerCase()} ${
-																			item.goalTypeId === currentGoalId ? 'active' : ''
-																		}`}
+																		className={`teams-btn assign-${item?.name?.toLowerCase()} ${item.goalTypeId === currentGoalId ? 'active' : ''
+																			}`}
 																		handleClick={(event: any) => {
 																			onHandleAssignmentTypeClick(event, item);
 																		}}
@@ -1283,10 +1287,10 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																		disabled={
 																			!goalsAttribute.isCoachCreated
 																				? !(
-																						!goalsAttribute?.goalObjectiveId ||
-																						(goalsAttribute.createdBy === loggedInUserDetail.employeeId &&
-																							!goalsAttribute.importedId)
-																				  )
+																					!goalsAttribute?.goalObjectiveId ||
+																					(goalsAttribute.createdBy === loggedInUserDetail.employeeId &&
+																						!goalsAttribute.importedId)
+																				)
 																				: item.goalTypeId !== Enums.ONE
 																		}
 																		tooltipClassName='tooltip-layout4'
@@ -1341,9 +1345,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																>
 																	{goalTypes.map((item: any) => (
 																		<OKRButton
-																			className={`teams-btn assign-${item?.name?.toLowerCase()} ${
-																				item.goalTypeId === currentGoalId ? 'active' : ''
-																			}`}
+																			className={`teams-btn assign-${item?.name?.toLowerCase()} ${item.goalTypeId === currentGoalId ? 'active' : ''
+																				}`}
 																			handleClick={(event: any) => {
 																				onHandleAssignmentTypeClick(event, item);
 																			}}
@@ -1379,7 +1382,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 															<></>
 														)}
 														{goalsAttribute.goalTypeId === 1 &&
-														(selectedTeams === null || selectedTeams.length === 0) ? (
+															(selectedTeams === null || selectedTeams.length === 0) ? (
 															<span className='error-field'>
 																<ErrorIcon />
 																Please select a team
@@ -1440,9 +1443,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 														<Box className='owner-details'>
 															<Fragment>
 																<Box
-																	className={`teams-listing ${
-																		goalsAttribute.goalTypeId === 1 && selectedTeams.length > 0 ? 'dropdown-active' : ''
-																	}`}
+																	className={`teams-listing ${goalsAttribute.goalTypeId === 1 && selectedTeams.length > 0 ? 'dropdown-active' : ''
+																		}`}
 																>
 																	<Box className='user-info'>
 																		<Box className='user-img'>
@@ -1528,8 +1530,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 									goalsAttribute?.importedId > 0 && goalsAttribute.parentStartDate
 										? goalsAttribute.parentStartDate
 										: goalsAttribute.startDate
-										? goalsAttribute.startDate
-										: objectiveDetail.startDate
+											? goalsAttribute.startDate
+											: objectiveDetail.startDate
 								)}
 								maxDate={
 									goalsAttribute?.importedId > 0 && goalsAttribute.parentDueDate
@@ -1547,7 +1549,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 									''
 								}
 								format='MMM d, yyyy'
-								handleKeyboardButtonClick={() => {}}
+								handleKeyboardButtonClick={() => { }}
 								disableToolbar={false}
 								handleEndOfMonthDateSelection={(detail: any) => {
 									setIsSaveDisabled(false);
@@ -1565,7 +1567,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								value={goalsAttribute.endDate ? goalsAttribute.endDate : objectiveDetail.endDate}
 								handleDateChange={(date: any) => {
 									setIsSaveDisabled(false);
-									if (goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal') {
+									if (goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal' && shouldDateChangePopup(goalsAttribute, date)) {
 										//updateGoalDueDate(date, true);
 										setModalProps({
 											open: true,
@@ -1578,7 +1580,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 											event: null,
 											data: { metricId: '', date: date, type: 'dueDate' },
 										});
-									} else if (!Boolean(goalsAttribute?.goalObjectiveId)) {
+									} else if (!Boolean(goalsAttribute?.goalObjectiveId) && shouldDateChangePopup(objectiveDetail, date)) {
 										setModalProps({
 											open: true,
 											type: 'updateDateForKR',
@@ -1599,8 +1601,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 									goalsAttribute?.importedId > 0 && goalsAttribute.parentStartDate
 										? goalsAttribute.parentStartDate
 										: goalsAttribute.startDate
-										? goalsAttribute.startDate
-										: objectiveDetail.startDate
+											? goalsAttribute.startDate
+											: objectiveDetail.startDate
 								)}
 								maxDate={
 									goalsAttribute?.importedId > 0 && goalsAttribute.parentDueDate
@@ -1610,7 +1612,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								error={''}
 								helperText={''}
 								format='MMM d, yyyy'
-								handleKeyboardButtonClick={() => {}}
+								handleKeyboardButtonClick={() => { }}
 								disableToolbar={false}
 								handleEndOfMonthDateSelection={(detail: any) => {
 									if (goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal') {
@@ -1650,7 +1652,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 															{goalsAttribute.linkedObjective.dueCycle !== '' && (
 																<span
 																	className='objective-chip quarter-chip'
-																	// title={goalsAttribute.linkedObjective.dueCycle}
+																// title={goalsAttribute.linkedObjective.dueCycle}
 																>
 																	{' '}
 																	{goalsAttribute.linkedObjective.dueCycle}
@@ -1680,15 +1682,15 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 															(goalDetail.actionType === 'editGoal' &&
 																(goalsAttribute.createdBy === loggedInUserDetail.employeeId ||
 																	goalsAttribute.owner === loggedInUserDetail.employeeId))) && (
-															<span
-																className='virtualdeleteicon'
-																onClick={(e) => {
-																	linkSelected({ objectiveId: 0 });
-																}}
-															>
-																<VirtualDeleteIcon />
-															</span>
-														)}
+																<span
+																	className='virtualdeleteicon'
+																	onClick={(e) => {
+																		linkSelected({ objectiveId: 0 });
+																	}}
+																>
+																	<VirtualDeleteIcon />
+																</span>
+															)}
 													</Box>
 												</li>
 											</ul>
