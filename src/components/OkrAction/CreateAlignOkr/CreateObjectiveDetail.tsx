@@ -240,6 +240,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 								value={objectiveDetail?.objectiveName}
 								onChange={handleObjectiveNameChange}
 								multiline
+								autoFocus={true}
 								error={(goalFormError.type === 'objectiveName' && goalFormError?.error) || ''}
 								helperText={(goalFormError.type === 'objectiveName' && goalFormError?.helperText) || ''}
 								minRows={2}

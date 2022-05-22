@@ -607,8 +607,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const onHandleAssignmentTypeClick = (event: any, item: any) => {
 		if (
 			isReset === false &&
-			goalsAttribute.goalTypeId !== 0 &&
-			goalsAttribute.goalStatusId !== Enums.GOAL_STATUS_DRAFT &&
+			//goalsAttribute.goalTypeId !== 0 &&
+			//goalsAttribute.goalStatusId !== Enums.GOAL_STATUS_DRAFT &&
 			goalsAttribute.goalTypeId !== item.goalTypeId
 		) {
 			if (goalDetail.actionType === 'editGoal') {
