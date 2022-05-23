@@ -12,7 +12,7 @@ import MyAccount from './MyAccount';
 import Notification from './Notification';
 import TenureNavigation from './TenureNavigation';
 import LinearLoader from '../Common/Loader';
-import { AppBar, Toolbar, IconButton, Drawer, Box, Typography } from '@material-ui/core';
+import { AppBar, Toolbar, IconButton, Drawer, Box, Typography, Tooltip } from '@material-ui/core';
 import {
 	clearLocalStorage,
 	getLocalStorageItem,
@@ -167,7 +167,7 @@ export default function Header(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (err) { }
+			} catch (err) {}
 		};
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [giveFeedbackStatus]);
@@ -188,7 +188,7 @@ export default function Header(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (err) { }
+			} catch (err) {}
 		};
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [askFeedbackStatus]);
@@ -211,9 +211,11 @@ export default function Header(props) {
 								</IconButton>
 								<Box className='app-logo'>
 									<Typography variant='h1'>
-										<IconButton color='inherit' onClick={() => navigateToHomePage()}>
-											<Logo />
-										</IconButton>
+										<Tooltip title={`${t('homeLabel')}`} arrow>
+											<IconButton color='inherit' onClick={() => navigateToHomePage()}>
+												<Logo />
+											</IconButton>
+										</Tooltip>
 									</Typography>
 								</Box>
 								<PrimarySearch {...props} />
@@ -242,8 +244,8 @@ export default function Header(props) {
 						anchor='left'
 						open={open}
 						onClose={handleDrawerClose}
-					// onEscapeKeyDown={handleDrawerClose}
-					// onBackdropClick={handleDrawerClose}
+						// onEscapeKeyDown={handleDrawerClose}
+						// onBackdropClick={handleDrawerClose}
 					>
 						<DrawerList {...props} handleToggle={handleToggle} openGuidedMenu={openGuidedMenu} />
 					</Drawer>

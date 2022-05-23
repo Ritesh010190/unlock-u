@@ -33,7 +33,7 @@ export default function UserNavigation(props) {
 					props.switchUser(e, 'user', HOME);
 				}}
 			>
-				<Link>{t('home')}</Link>
+				<Link>{t('okrsLabel')}</Link>
 			</MenuItem>
 			<MenuItem
 				id='alignmentMaps'
