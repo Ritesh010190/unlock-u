@@ -70,7 +70,7 @@ export const QuesAns: React.FC<any> = (props) => {
 									alt={'Not Yet Checked In'}
 									imagePath={NotYetCheckedIn}
 								/>
-								<Typography variant='h2'>{t('notYetCheckedInPrimaryText')}</Typography>
+								<Typography variant='h2'>{t('notYetCheckedInLabel')}</Typography>
 								<Typography>
 									{t('notYetCheckedInSecondaryText', {
 										userName: `${selectedUser?.firstName} ${selectedUser?.lastName}`,
