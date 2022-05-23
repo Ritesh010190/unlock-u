@@ -14,6 +14,7 @@ import {
 	List,
 	ListItem,
 	Avatar,
+	Tooltip,
 } from '@material-ui/core';
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 import { DeleteIcon } from '../../config/svg/CommonSvg';
@@ -34,7 +35,7 @@ function NotificationTabPanel(props) {
 	const { children, value, index, ...other } = props;
 
 	return (
-		<div
+		<Box
 			role='tabpanel'
 			hidden={value !== index}
 			id={`notification-tabpanel-${index}`}
@@ -42,7 +43,7 @@ function NotificationTabPanel(props) {
 			{...other}
 		>
 			{value === index && <Box p={3}>{children}</Box>}
-		</div>
+		</Box>
 	);
 }
 
@@ -284,32 +285,34 @@ export default function AdminNotification(props) {
 	};
 
 	return (
-		<div className='notification-area' id='notification-area'>
-			<IconButton
-				className={
-					parseInt(props?.adminUnreadNotificationResult.notificationCount) +
-						parseInt(props?.adminUnreadNotificationResult.alertCount) >
-					0
-						? 'notification-btn notification-btn-alert'
-						: 'notification-btn'
-				}
-				aria-label='open notification'
-				onClick={handleNotificationOpen}
-			>
-				<Badge
-					variant='dot'
-					className='chat-bubble'
-					color='secondary'
-					invisible={
+		<Box className='notification-area' id='notification-area'>
+			<Tooltip title={t('notificationLabel')} arrow>
+				<IconButton
+					className={
 						parseInt(props?.adminUnreadNotificationResult.notificationCount) +
-							parseInt(props?.adminUnreadNotificationResult.alertCount) ===
+							parseInt(props?.adminUnreadNotificationResult.alertCount) >
 						0
+							? 'notification-btn notification-btn-alert'
+							: 'notification-btn'
 					}
+					aria-label='open notification'
+					onClick={handleNotificationOpen}
 				>
-					<NotificationIcon />
-					<AnimatedIcon className='' width='16' type='image/svg+xml' alt='UserImage' imagePath={NotificationImage} />
-				</Badge>
-			</IconButton>
+					<Badge
+						variant='dot'
+						className='chat-bubble'
+						color='secondary'
+						invisible={
+							parseInt(props?.adminUnreadNotificationResult.notificationCount) +
+								parseInt(props?.adminUnreadNotificationResult.alertCount) ===
+							0
+						}
+					>
+						<NotificationIcon />
+						<AnimatedIcon className='' width='16' type='image/svg+xml' alt='UserImage' imagePath={NotificationImage} />
+					</Badge>
+				</IconButton>
+			</Tooltip>
 			<Drawer
 				className='notification-drawer'
 				anchor='right'
@@ -378,9 +381,9 @@ export default function AdminNotification(props) {
 											<Typography component='p' dangerouslySetInnerHTML={{ __html: item.notificationsMessage }} />
 											<Typography variant='body2'>{getTime(item.createdOn)}</Typography>
 										</ListItemText>
-										<div className='notification-delete' role='button' onClick={(e) => deleteNotification(e, item.id)}>
+										<Box className='notification-delete' role='button' onClick={(e) => deleteNotification(e, item.id)}>
 											<DeleteIcon />
-										</div>
+										</Box>
 									</ListItem>
 								))
 							) : loader ? (
@@ -489,6 +492,6 @@ export default function AdminNotification(props) {
 					setFeedback={() => {}}
 				/>
 			)}
-		</div>
+		</Box>
 	);
 }
