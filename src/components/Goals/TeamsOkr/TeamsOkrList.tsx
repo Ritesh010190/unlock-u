@@ -872,6 +872,7 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 				setBecomeAContributor(false);
 				setObjectiveKRDetails({ krDetails: null, okrDetails: null });
 				props.fetchOkr();
+				props.getMyTeamOKR(teamsOKR);
 			}
 		}
 	};

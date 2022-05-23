@@ -90,7 +90,7 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	 * On unmount reset form
 	 */
 	useEffect(() => {
-		getRoleDetails();
+		// getRoleDetails();
 		return () => {
 			resetForm();
 			props.resetRole();
