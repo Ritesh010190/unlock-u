@@ -1091,9 +1091,35 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								<></>
 							) : (
 								<Fragment>
-									{((goalDetail?.okr?.goalStatusId === Enums.ONE && goalDetail?.okr?.isCoach) ||
-										objectiveDetail.owner !== loggedInUserDetail.employeeId) &&
-									goalDetail?.kr?.isContributorOnly !== true ? (
+									{(goalDetail?.okr?.goalTypeId === 0 ? (
+										<Box className='kr-assign-contributor assignee-data'>
+											<Box className='assign-contributor-label'>
+												<Box display='flex' alignItems='center'>
+													<Fragment>
+														<OKRButton
+															className={`add-btn2 no-pointer  red-out-section`}
+															icon={<AddIconSvg />}
+															color='primary'
+															disabled={false}
+														/>
+														<FormLabel component='legend'>{t('noGoalTypeContributor')}</FormLabel>
+													</Fragment>
+												</Box>
+												<Box>
+													<OKRButton
+														className={`manage-contri-btn disabled no-pointer`}
+														disabled={true}
+														icon={<EditIcon />}
+														text={t('manageContributor')}
+													/>
+												</Box>
+											</Box>
+											<Box className='initial-contibutor-text grey-out-section'>{t('noMetricContributor')}</Box>
+										</Box>
+									) : (
+										(goalDetail?.okr?.goalStatusId === Enums.ONE && goalDetail?.okr?.isCoach) ||
+										objectiveDetail.owner !== loggedInUserDetail.employeeId
+									)) && goalDetail?.kr?.isContributorOnly !== true ? (
 										''
 									) : (
 										<Box

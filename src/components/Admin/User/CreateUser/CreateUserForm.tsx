@@ -405,7 +405,13 @@ export const CreateUserForm: React.FC<any> = (props) => {
 								)}
 							/>
 							{(isGuidedTourShow === 'true' || isEditForm === true) && (
-								<Box className='field-col2'>
+								<Box
+									className={`field-col2 ${
+										formError[userDataFields.reportingTo] && formError[userDataFields.reportingTo]
+											? 'select-error helperText-bottom '
+											: ''
+									}`}
+								>
 									<FormLabel>
 										<ReportingToIcon />
 										{t('reportingToLabel')}
