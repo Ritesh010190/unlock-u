@@ -213,7 +213,8 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 		setManageUsers(true);
 		setIsEditRole(true);
 		handleMenuClick();
-		// getRole(role.roleId);
+		let data = `?roleId=${role.roleId}&finder=${''}&pageIndex=${1}&pageSize=${10}`;
+		props.getRole(data);
 		setcurrentRoleData(role);
 	};
 
