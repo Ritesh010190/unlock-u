@@ -82,7 +82,6 @@ const LogoEditor = (props) => {
 			}
 		} catch (err) {
 			setUploadingPic(false);
-			console.log(err);
 		}
 	};
 	const updateImage = async (file, imageBase64) => {

@@ -119,9 +119,11 @@ export const TextInlineEdit: React.FC<any> = (props) => {
 									handleClick={(e) => {
 										e.preventDefault();
 										e.stopPropagation();
-										updateValue(textValue);
-										handleClickAway();
-										setSaveClicked(true);
+										if (textValue.trim() !== '') {
+											updateValue(textValue);
+											handleClickAway();
+											setSaveClicked(true);
+										}
 									}}
 								/>
 							</Box>

@@ -834,7 +834,6 @@
 	"home": "OKRs",
 	"alignmentMaps": "Alignment Maps",
 	"roleDescriptionRequired": "Please enter role description",
-	"addUsersLabel": "Add Members",
 	"assigneUser": "Assign Users",
 	"assigneUserHelpText": "You can Assign this Role to multiple Members.",
 	"assignedUsers": "Assigned Members",
