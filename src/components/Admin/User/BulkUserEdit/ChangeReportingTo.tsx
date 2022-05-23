@@ -67,6 +67,7 @@ export const ChangeReportingTo: React.FC<any> = (props) => {
 							</Box>
 							<MultiSelect
 								key={'reportingTo'}
+								id='change-reporting'
 								selectedOptions={selectedReportingTo}
 								optionsList={reportingToOptions}
 								onSelectOption={(value: any) => {
@@ -81,7 +82,7 @@ export const ChangeReportingTo: React.FC<any> = (props) => {
 								performSearch={searchReportingTo}
 								closeMenuOnSelect={true}
 								labelTemplate={'avatarLabel'}
-								selectClassName={'select-search-dropdown select-search-dropdown-top'}
+								selectClassName={'select-search-dropdown select-search-dropdown-top select-search-icon'}
 								selectClassNamePrefix={'react-select'}
 								blurCalled={() => {
 									setReportingToOptions([]);
