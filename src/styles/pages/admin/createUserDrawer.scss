@@ -293,13 +293,14 @@
 	&.select-search-icon {
 		.react-select__control {
 			cursor: pointer;
-			&.react-select__control--menu-is-open {
+			&.react-select__control--menu-is-open,
+			&.react-select__control--is-focused {
 				.react-select__dropdown-indicator {
 					@include transform(rotate(180deg));
 				}
 				.react-select__value-container {
 					.react-select__input-container {
-						background: url(../../../images/search-icon-blue.svg) no-repeat 0 center;
+						background-position: 0px -107.5px;
 					}
 				}
 			}
@@ -308,7 +309,8 @@
 					margin-left: 26px;
 				}
 				.react-select__input-container {
-					background: url(../../../images/search-icon.svg) no-repeat 0 center;
+					background: url(../../../images/search-sprite.svg) no-repeat 0 0;
+					background-position: 0px 7px;
 					padding-left: 26px;
 				}
 				.react-select__multi-value + .react-select__input-container {
@@ -410,6 +412,14 @@
 			margin: 0;
 			height: auto;
 			line-height: 26px;
+		}
+	}
+
+	&#reporting-to-dropdown,
+	&#team-id-dropdown,
+	&#change-reporting {
+		.react-select__indicators {
+			display: none;
 		}
 	}
 }

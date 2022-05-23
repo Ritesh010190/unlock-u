@@ -39,6 +39,7 @@
 		background-color: initial;
 		width: calc(100% - 1em);
 		color: $color-primary2;
+		font-family: $font-family-lato;
 	}
 	/**dropdown menu**/
 	.rbt-menu.dropdown-menu#async-pagination {
@@ -179,13 +180,13 @@
 		border: none;
 		border-bottom: 1.4px solid $color-input-fieldLight1;
 		background: url(../../images/search-sprite.svg) no-repeat 0 0;
-		background-position: -40px 2px;
-
+		background-position: 6px 18px;
+		font-family: $font-family-lato;
 		background-color: $color-white;
 		position: relative;
 		z-index: 2;
 		&:focus {
-			background-position: -40px -112px;
+			background-position: 6px -96px;
 			border-color: $color-primary1;
 		}
 	}
