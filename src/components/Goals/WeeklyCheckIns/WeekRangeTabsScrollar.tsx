@@ -40,7 +40,7 @@ export const WeekRangeTabs: React.FC<any> = (props) => {
 
 	return (
 		<div>
-			<Box className='tabScroller'>
+			<Box className='tab-scroller'>
 				<Tabs
 					value={tabSelected}
 					onChange={handleTabChange}
