@@ -52,6 +52,8 @@ interface UserAvatarGroupProps {
 	popoverNoModifiers?: any;
 	actionLevel?: any;
 	getPermissionResult?: any;
+	tooltipText?: string;
+	buttonType?: string;
 }
 
 export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
@@ -85,6 +87,8 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 		popoverNoModifiers,
 		actionLevel,
 		getPermissionResult,
+		tooltipText,
+		buttonType,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -240,9 +244,10 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 					className='add-btn2'
 					icon={<AddIconSvg />}
 					color='primary'
-					title={'Assign Contributor'}
+					title={tooltipText || 'Assign Contributor'}
 					handleClick={handleAddUserClick}
 					disabled={isButtonDisable}
+					buttonType={buttonType}
 				/>
 			) : (
 				<></>

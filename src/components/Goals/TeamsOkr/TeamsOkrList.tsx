@@ -401,7 +401,9 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 			const findKrLength = okr && okr.myGoalsDetails ? okr.myGoalsDetails?.length : 0;
 			let hasContributor = keyData?.contributors.filter((item: any) => item.employeeId !== userDetail.employeeId);
 			if (findKrLength === 1) {
-				message = t('keyAlignedObjective');
+				message = t('deleteConfirmationForAlignment', {
+					type: t('keyResult'),
+				});
 			} else if (Boolean(hasContributor) && hasContributor.length > 0) {
 				message = t('deleteConfirmationWithKr');
 			}

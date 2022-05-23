@@ -1099,5 +1099,6 @@
 	"submit": "Submit",
 	"leastFieldError": "Atleast one question should be answered to submit",
 	"myTeamLabel": "My Team",
-	"editResponses": "Edit Responses"
+	"editResponses": "Edit Responses",
+	"noGoalTypeContributor": "Please select type of objective under Objective attributes - (Team/Individual)"
 }
