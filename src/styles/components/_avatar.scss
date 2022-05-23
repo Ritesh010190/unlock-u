@@ -8,9 +8,7 @@ body {
 		width: 30px;
 		height: 30px;
 		text-transform: uppercase;
-		img {
-			//@include border-radius(50%);
-		}
+		border: 1.4px solid $color-bg-teamstag;
 		&.avatar-default-grey {
 			background: $color-hover;
 			border: 1px solid $color-white;

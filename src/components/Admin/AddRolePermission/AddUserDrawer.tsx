@@ -7,6 +7,7 @@ import '../../../styles/pages/admin/userListing.scss';
 import LinearLoader from '../../Common/Loader';
 import { getUserName } from '../../../config/utils';
 import { MultiSelect } from '../CommonComponent/MultiSelect';
+import { InformationMessage } from '../CommonComponent/InformationMessage';
 
 const AddUserDrawer: React.FC<any> = (props) => {
 	const {
@@ -31,13 +32,13 @@ const AddUserDrawer: React.FC<any> = (props) => {
 	return (
 		<React.Fragment>
 			<Tabs className='okr-tabs drawer-tabs' value={0} aria-label='Admin Tabs'>
-				<Tab label={t('addUsersLabel')} value={0} />
+				<Tab label={t('addMembersLabel')} value={0} />
 			</Tabs>
 			{loader && <LinearLoader data={userList.length > 0} />}
-			{!loader && currentRole && currentRole.roleId && (
-				<Box>{t('adduserInfoText', { roleName: `${currentRole.roleName}` })}</Box>
-			)}
 			<Box className='drawer-tabs-panel'>
+				{!loader && currentRole && currentRole.roleId && (
+					<InformationMessage messageText={t('adduserInfoText', { roleName: `${currentRole.roleName}` })} icon={true} />
+				)}
 				<Box className='users-select-fields'>
 					<FormControl variant='outlined'>
 						<MultiSelect

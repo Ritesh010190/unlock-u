@@ -13,7 +13,6 @@ import { getLocalStorageItem } from '../../../services/StorageService';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import AlertDialog from '../../Common/Dialog';
 import { calloutsDataForOKR, defaultCalloutProps } from '../../../config/constant';
-import '../../../styles/pages/create-okr-card/create-okr-card.scss';
 
 export const CreateObjectiveDetail: React.FC<any> = (props) => {
 	const {
@@ -241,6 +240,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 								value={objectiveDetail?.objectiveName}
 								onChange={handleObjectiveNameChange}
 								multiline
+								autoFocus={true}
 								error={(goalFormError.type === 'objectiveName' && goalFormError?.error) || ''}
 								helperText={(goalFormError.type === 'objectiveName' && goalFormError?.helperText) || ''}
 								minRows={2}
