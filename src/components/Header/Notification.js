@@ -32,7 +32,7 @@ import { AnimatedIcon } from '../Common/AnimatedIcon';
 import NotificationImage from '../../images/notification.svg';
 import { Enums } from '../../config/enums';
 import LinearLoader from '../Common/Loader';
-
+const signalR = require('@microsoft/signalr');
 function NotificationTabPanel(props) {
 	const { children, value, index, ...other } = props;
 
@@ -73,6 +73,7 @@ export default function Notification(props) {
 	const [feedbackType, setFeedbackType] = useState(0);
 	const [notificationBy, setNotificationBy] = useState(0);
 	const [pfRedirection, setPFRedirection] = useState(false);
+	const [isNotificationUpdated, setIsNotificationUpdated] = useState(false);
 	const [showPersonalFeedback, setShowPersonalFeedback] = useState('');
 	const { t } = useTranslation();
 	const { deleteNotificationSuccess, resetNotification, personalFeedbackAcceptReject } = props;
@@ -89,6 +90,26 @@ export default function Notification(props) {
 			setModalOpen(false);
 			resetNotification();
 		};
+	}, []);
+
+
+	//SignalR implement
+	useEffect(() => {
+		let connection = new signalR.HubConnectionBuilder()
+			.withUrl('https://unlockokr-signalr-dev.azurewebsites.net/api/')
+			.build();
+		connection.on('TopicAddContributor', (data) => {
+			const thisEmployeesId = data.find((employeeId) => {
+				if (employeeId === userDetail.employeeId && props.currentRoute === '/unlock-me') {
+					return true;
+				}
+				return false;
+			});
+			if (thisEmployeesId) {
+				setIsNotificationUpdated(true);
+			}
+		});
+		connection.start().then(() => connection.invoke('send', 'Hello'));
 	}, []);
 
 	/** delete notification tracking to show snackbar */
@@ -188,6 +209,7 @@ export default function Notification(props) {
 
 	/** open notification drawer */
 	const handleNotificationOpen = () => {
+		setIsNotificationUpdated(false);
 		setNotificationData([]);
 		setAlertData([]);
 		if (
@@ -529,7 +551,7 @@ export default function Notification(props) {
 					history.push(USER_VIEW);
 				}
 			}
-		} catch (err) {}
+		} catch (err) { }
 	};
 
 	const [allAlertRead, setAllAlertRead] = useState(false);
@@ -544,7 +566,7 @@ export default function Notification(props) {
 					setAllAlertRead(true);
 				}
 			}
-		} catch (err) {}
+		} catch (err) { }
 	};
 
 	/** render notification tab */
@@ -613,9 +635,8 @@ export default function Notification(props) {
 			personalFeedbackAcceptReject(requestData)
 				.then((response) => {
 					if (Boolean(response) && response.data && response.data.status === 200) {
-						const customMessage = `${t('NotificationRequestOneOnOneCustomMessage')} ${
-							status === 1 ? t('NotificationAccepted') : t('NotificationRejected')
-						} successfully`;
+						const customMessage = `${t('NotificationRequestOneOnOneCustomMessage')} ${status === 1 ? t('NotificationAccepted') : t('NotificationRejected')
+							} successfully`;
 						enqueueSnackbar(customMessage, {
 							variant: 'success',
 							autoHideDuration: 5000,
@@ -667,7 +688,7 @@ export default function Notification(props) {
 				className={
 					parseInt(props?.userUnreadNotificationResult.notificationCount) +
 						parseInt(props?.userUnreadNotificationResult.alertCount) >
-					0
+						0
 						? 'notification-btn notification-btn-alert'
 						: 'notification-btn'
 				}
@@ -675,13 +696,13 @@ export default function Notification(props) {
 				onClick={handleNotificationOpen}
 			>
 				<Badge
-					variant='dot'
+					variant={isNotificationUpdated ? 'standard' : 'dot'}
 					className='chat-bubble'
 					color='secondary'
 					overlap='rectangular'
 					invisible={
 						parseInt(props?.userUnreadNotificationResult.notificationCount) +
-							parseInt(props?.userUnreadNotificationResult.alertCount) ===
+						parseInt(props?.userUnreadNotificationResult.alertCount) ===
 						0
 					}
 				>
@@ -918,7 +939,7 @@ export default function Notification(props) {
 					showGiveFeedback={feedbackType}
 					notificationBy={notificationBy}
 					resetNotificationData={resetNotificationData}
-					setFeedback={() => {}}
+					setFeedback={() => { }}
 					feedbackOnData={feedbackData}
 				/>
 			)}

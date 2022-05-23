@@ -45,6 +45,7 @@
 		"@material-ui/icons": "^4.9.1",
 		"@material-ui/lab": "^4.0.0-alpha.46",
 		"@material-ui/pickers": "^3.2.10",
+		"@microsoft/signalr": "^6.0.5",
 		"@react-pdf/renderer": "^1.6.11",
 		"@syncfusion/ej2-base": "^19.1.54",
 		"@syncfusion/ej2-data": "^19.1.54",
