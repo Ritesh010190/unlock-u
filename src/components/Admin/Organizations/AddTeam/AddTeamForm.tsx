@@ -194,7 +194,7 @@ export const AddTeamForm: React.FC<any> = (props) => {
 											<Box>
 												<MultiSelectLoadMore
 													key={'parentId'}
-													id='team-id-dropdown'
+													id='team-org-dropdown'
 													selectedOptions={teamFormData.parentId}
 													onSelectOption={(value: any) => {
 														setTeamFieldData('parentId', value);
