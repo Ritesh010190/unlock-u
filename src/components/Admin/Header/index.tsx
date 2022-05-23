@@ -9,7 +9,7 @@ import AdminNavigation from './AdminNavigation';
 import MyAccount from './MyAccount';
 import AdminNotification from './AdminNotification';
 import LinearLoader from '../../Common/Loader';
-import { AppBar, Toolbar, IconButton, Drawer, Box, Typography } from '@material-ui/core';
+import { AppBar, Toolbar, IconButton, Drawer, Box, Typography, Tooltip } from '@material-ui/core';
 import {
 	clearLocalStorage,
 	getLocalStorageItem,
@@ -119,9 +119,11 @@ export const Header: React.FC<any> = (props) => {
 								</IconButton>
 								<Box className='app-logo'>
 									<Typography variant='h1'>
-										<IconButton color='inherit' onClick={() => navigateToHomePage()}>
-											<Logo />
-										</IconButton>
+										<Tooltip title={`${t('homeLabel')}`} arrow>
+											<IconButton color='inherit' onClick={() => navigateToHomePage()}>
+												<Logo />
+											</IconButton>
+										</Tooltip>
 									</Typography>
 								</Box>
 							</Box>

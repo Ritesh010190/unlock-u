@@ -15,6 +15,7 @@ import {
 	Avatar,
 	Button,
 	Collapse,
+	Tooltip,
 } from '@material-ui/core';
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 import { DeleteIcon, NotificationAlertIcon } from '../../config/svg/CommonSvg';
@@ -37,7 +38,7 @@ function NotificationTabPanel(props) {
 	const { children, value, index, ...other } = props;
 
 	return (
-		<div
+		<Box
 			role='tabpanel'
 			hidden={value !== index}
 			id={`notification-tabpanel-${index}`}
@@ -45,7 +46,7 @@ function NotificationTabPanel(props) {
 			{...other}
 		>
 			{value === index && <Box p={3}>{children}</Box>}
-		</div>
+		</Box>
 	);
 }
 NotificationTabPanel.propTypes = {
@@ -662,33 +663,35 @@ export default function Notification(props) {
 	};
 
 	return (
-		<div className='notification-area' id='notification-area'>
-			<IconButton
-				className={
-					parseInt(props?.userUnreadNotificationResult.notificationCount) +
-						parseInt(props?.userUnreadNotificationResult.alertCount) >
-					0
-						? 'notification-btn notification-btn-alert'
-						: 'notification-btn'
-				}
-				aria-label='open notification'
-				onClick={handleNotificationOpen}
-			>
-				<Badge
-					variant='dot'
-					className='chat-bubble'
-					color='secondary'
-					overlap='rectangular'
-					invisible={
+		<Box className='notification-area' id='notification-area'>
+			<Tooltip title={t('notificationLabel')} arrow>
+				<IconButton
+					className={
 						parseInt(props?.userUnreadNotificationResult.notificationCount) +
-							parseInt(props?.userUnreadNotificationResult.alertCount) ===
+							parseInt(props?.userUnreadNotificationResult.alertCount) >
 						0
+							? 'notification-btn notification-btn-alert'
+							: 'notification-btn'
 					}
+					aria-label='open notification'
+					onClick={handleNotificationOpen}
 				>
-					<NotificationIcon />
-					<AnimatedIcon className='' width='16' type='image/svg+xml' alt='UserImage' imagePath={NotificationImage} />
-				</Badge>
-			</IconButton>
+					<Badge
+						variant='dot'
+						className='chat-bubble'
+						color='secondary'
+						overlap='rectangular'
+						invisible={
+							parseInt(props?.userUnreadNotificationResult.notificationCount) +
+								parseInt(props?.userUnreadNotificationResult.alertCount) ===
+							0
+						}
+					>
+						<NotificationIcon />
+						<AnimatedIcon className='' width='16' type='image/svg+xml' alt='UserImage' imagePath={NotificationImage} />
+					</Badge>
+				</IconButton>
+			</Tooltip>
 			<Drawer
 				className='notification-drawer'
 				anchor='right'
@@ -807,9 +810,9 @@ export default function Notification(props) {
 												<Typography variant='body2'>{getTime(item.createdOn)}</Typography>
 											</ListItemText>
 										)}
-										<div className='notification-delete' role='button' onClick={(e) => deleteNotification(e, item.id)}>
+										<Box className='notification-delete' role='button' onClick={(e) => deleteNotification(e, item.id)}>
 											<DeleteIcon />
-										</div>
+										</Box>
 									</ListItem>
 								))
 							) : loader ? (
@@ -934,6 +937,6 @@ export default function Notification(props) {
 					setFeedbackData={setFeedbackData}
 				/>
 			)}
-		</div>
+		</Box>
 	);
 }
