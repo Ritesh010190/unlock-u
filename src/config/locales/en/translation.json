@@ -1100,5 +1100,6 @@
 	"submit": "Submit",
 	"leastFieldError": "Atleast one question should be answered to submit",
 	"myTeamLabel": "My Team",
-	"editResponses": "Edit Responses"
+	"editResponses": "Edit Responses",
+	"dashboardUpdated": "Dashboard Updated successfully"
 }

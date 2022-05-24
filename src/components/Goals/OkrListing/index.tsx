@@ -554,6 +554,16 @@ export const OkrListing: React.FC<any> = (props) => {
 		}
 	};
 
+	useEffect(() => {
+		if (props.isProgressUpdated) {
+			const selectedYear = getLocalStorageItem('year') || year;
+			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
+			props.getDashboardProgress(data, true);
+			props.updateDashboardProgress(false);
+			showApiMsgs(t('dashboardUpdated'), 'success');
+		}
+	}, [props.isProgressUpdated]);
+
 	const updateProgress = async (
 		goalKeyId: number,
 		assignmentTypeId: number,

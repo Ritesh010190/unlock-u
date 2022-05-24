@@ -68,4 +68,21 @@ export enum Enums {
 	NOT_YET_CHECKED_IN = 3,
 	CHECKED_IN_MISSED = 1,
 	CHECKED_IN_NO_DATA = 4,
+
+	/** SignalR Topics*/
+	topicAddContributor = 'TopicAddContributor',
+	topicDeleteOKR = 'TopicDeleteOKR',
+	topicConversationTag = 'TopicConversationTag',
+	topicNotesTag = 'TopicNotesTag',
+	topicNudgeTeam = 'TopicNudgeTeam',
+	topicUpdateOKRDueDate = 'TopicUpdateOKRDueDate',
+	topicOKRCoach = 'TopicOKRCoach',
+	topicNudge = 'TopicNudge',
+	topicAcceptOKR = 'TopicAcceptOKR',
+	topicDeclineOKR = 'TopicDeclineOKR',
+	topicGivePersonalFeedback = 'TopicGivePersonalFeedback',
+	topicFeedbackOneOnOne = 'TopicFeedbackOneOnOne',
+	topicPersonalFeedback = 'TopicPersonalFeedback',
+	topicUpdateKrScore = 'TopicUpdateKrScore',
+	topicUpdateKrValueAlignmentMap = 'TopicUpdateKrValueAlignmentMap',
 }

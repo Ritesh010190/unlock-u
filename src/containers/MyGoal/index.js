@@ -61,6 +61,7 @@ import {
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import { addAlignmentFilter, updateObjetciveDueDate } from '../../action/alignment';
+import { showNotification, updateDashboardProgress } from '../../action/signalR';
 import { Goals } from '../../components/Goals';
 
 import { searchEmployee, globalSearchAPIWithTeam, searchTeamEmpAPI } from '../../action/search';
@@ -177,6 +178,8 @@ const mapStateToProps = (state) => {
 		conversationList: state.cfrReducer.conversationList,
 		getConversationStatus: state.cfrReducer.getConversationStatus,
 		checkInResult: state.okrReducer.checkInData,
+		notificationHighLight: state.signalRReducer.showNotification,
+		isProgressUpdated: state.signalRReducer.updateProgress,
 	};
 };
 
@@ -290,6 +293,8 @@ const mapDispatchToProps = (dispatch) =>
 			getCheckInData,
 			updateCheckInData,
 			getUserDirectEmployees,
+			showNotification,
+			updateDashboardProgress,
 		},
 		dispatch
 	);
