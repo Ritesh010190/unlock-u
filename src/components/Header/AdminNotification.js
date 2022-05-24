@@ -297,6 +297,7 @@ export default function AdminNotification(props) {
 					}
 					aria-label='open notification'
 					onClick={handleNotificationOpen}
+					id='notification-btn'
 				>
 					<Badge
 						variant='dot'
@@ -368,20 +369,33 @@ export default function AdminNotification(props) {
 								notificationData.map((item) => (
 									<ListItem
 										key={`notification${item.id}`}
-										id={`notification${item.id}`}
+										id={`notification-${item.id}`}
 										style={{ cursor: 'pointer' }}
 										className={!item.isRead ? 'unread-message' : ''}
 									>
 										{item.imagePath ? (
-											<Avatar className='avatar-type3' src={item.imagePath} />
+											<Avatar id={`notification-avatar-${item.id}`} className='avatar-type3' src={item.imagePath} />
 										) : (
-											<Avatar className='avatar-type3'>{getUserName(item)}</Avatar>
+											<Avatar id={`notification-avatar-${item.id}`} className='avatar-type3'>
+												{getUserName(item)}
+											</Avatar>
 										)}
 										<ListItemText onClick={(e) => readNotifications(e, item)}>
-											<Typography component='p' dangerouslySetInnerHTML={{ __html: item.notificationsMessage }} />
-											<Typography variant='body2'>{getTime(item.createdOn)}</Typography>
+											<Typography
+												id={`notification-msg-${item.id}`}
+												component='p'
+												dangerouslySetInnerHTML={{ __html: item.notificationsMessage }}
+											/>
+											<Typography id={`created-on-${item.id}`} variant='body2'>
+												{getTime(item.createdOn)}
+											</Typography>
 										</ListItemText>
-										<Box className='notification-delete' role='button' onClick={(e) => deleteNotification(e, item.id)}>
+										<Box
+											id={`notification-delete-${item.id}`}
+											className='notification-delete'
+											role='button'
+											onClick={(e) => deleteNotification(e, item.id)}
+										>
 											<DeleteIcon />
 										</Box>
 									</ListItem>
@@ -402,6 +416,7 @@ export default function AdminNotification(props) {
 										onClick={(e) => {
 											fetchAdminNotifications(pageIndex || 0);
 										}}
+										id='notification-load-more'
 									>
 										{loader ? (
 											<Box className='spinner'>
@@ -430,11 +445,14 @@ export default function AdminNotification(props) {
 								alertData.map((item) => (
 									<ListItem
 										key={`alert${item.id}`}
-										id={`alert${item.id}`}
+										id={`alert-${item.id}`}
 										className={!item.isRead || !allAlertRead ? 'unread-message' : ''}
 									>
-										<Avatar>!</Avatar>
-										<ListItemText primary={<span dangerouslySetInnerHTML={{ __html: item.notificationsMessage }} />} />
+										<Avatar id={`alert-icon-${item.id}`}>!</Avatar>
+										<ListItemText
+											id={`alert-msg-${item.id}`}
+											primary={<span dangerouslySetInnerHTML={{ __html: item.notificationsMessage }} />}
+										/>
 									</ListItem>
 								))
 							) : loader ? (
@@ -452,6 +470,7 @@ export default function AdminNotification(props) {
 										onClick={(e) => {
 											fetchAdminAlerts(pageIndex || 0);
 										}}
+										id='alert-load-more'
 									>
 										{loader ? (
 											<Box className='spinner'>
