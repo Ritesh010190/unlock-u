@@ -163,7 +163,7 @@ const GlobalSearch = (props) => {
 	};
 
 	const _handleSearch = async (query) => {
-		setSearchClass(!searchClass);
+		setSearchClass(true);
 		const resp = await makeAndHandleRequest(query);
 		setInitial({
 			...initial,
@@ -175,7 +175,6 @@ const GlobalSearch = (props) => {
 
 	const _handleInputChange = (input) => {
 		setSearchTyped(true);
-		setSearchClass(false);
 		if (input === '') {
 			ref.current.clear();
 			setInitial({
