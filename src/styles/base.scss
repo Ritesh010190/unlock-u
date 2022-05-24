@@ -231,17 +231,31 @@ body {
 				background-color: $color-primary1;
 				color: $color-white;
 				z-index: 2 !important;
-				font-size: 0.75em;
+				font-size: $font-size-subtitle2;
+				font-weight: $font-weight-bold;
 			}
 			&.MuiAvatar-colorDefault.removeBlue:nth-child(3) {
 				background: $color-bg-info;
 				color: $color-tags;
-				font-size: 14px;
+				font-size: $font-size-h6;
 				width: 30px;
 				height: 30px;
+				font-weight: $font-weight-regular;
 			}
 			&.MuiSkeleton-root {
 				background: $color-hover;
+			}
+		}
+		&.not-two-digit {
+			.MuiAvatarGroup-avatar {
+				&.MuiAvatar-colorDefault:nth-child(3) {
+					@include border-radius(168px);
+					padding: 0 4px;
+					width: auto;
+					height: 18px;
+					margin-top: 1px;
+					font-size: $font-size-subtitle2;
+				}
 			}
 		}
 	}

@@ -52,6 +52,8 @@ interface UserAvatarGroupProps {
 	popoverNoModifiers?: any;
 	actionLevel?: any;
 	getPermissionResult?: any;
+	tooltipText?: string;
+	buttonType?: string;
 }
 
 export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
@@ -85,6 +87,8 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 		popoverNoModifiers,
 		actionLevel,
 		getPermissionResult,
+		tooltipText,
+		buttonType,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -167,7 +171,12 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 				{!isCoach && (
 					<Fragment>
 						{contributorDetails && contributorDetails.length ? (
-							<AvatarGroup max={max || 10} className='contributor-list'>
+							<AvatarGroup
+								max={max || 10}
+								className={`contributor-list  ${
+									contributorDetails && contributorDetails.length >= 99 ? 'not-two-digit' : ''
+								}`}
+							>
 								{contributorDetails.map((item: ContributorDetailsProps) =>
 									props.showTarget && item.krStatusId === 3 ? (
 										<Avatar className='avatar-decline'></Avatar>
@@ -177,14 +186,22 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 										(item.employeeId || item.teamId) &&
 										(item.imagePath || item.image ? (
 											<Avatar
-												className={`${contributorDetails.length <= 3 ? 'removeBlue' : avatarClassName}`}
+												className={`${
+													contributorDetails.length <= 3 || contributorDetails.length <= 10
+														? 'removeBlue'
+														: avatarClassName
+												}`}
 												key={`user-icon-${item.employeeId}`}
 												alt={`${item.firstName} ${item.lastName}`}
 												src={item.imagePath || item.image || ''}
 											/>
 										) : (
 											<Avatar
-												className={`${contributorDetails.length <= 3 ? 'removeBlue' : avatarClassName}`}
+												className={`${
+													contributorDetails.length <= 3 || contributorDetails.length <= 10
+														? 'removeBlue'
+														: avatarClassName
+												}`}
 												key={`user-icon-${item.employeeId}`}
 											>
 												{getUserName({
@@ -240,9 +257,10 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 					className='add-btn2'
 					icon={<AddIconSvg />}
 					color='primary'
-					title={'Assign Contributor'}
+					title={tooltipText || 'Assign Contributor'}
 					handleClick={handleAddUserClick}
 					disabled={isButtonDisable}
+					buttonType={buttonType}
 				/>
 			) : (
 				<></>
