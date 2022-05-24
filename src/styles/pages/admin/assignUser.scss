@@ -57,6 +57,7 @@
 						line-height: 24px;
 						font-weight: $font-weight-bold;
 					}
+
 					&.MuiAvatar-colorDefault.removeBlue:nth-child(6) {
 						background: $color-bg-info;
 						color: $color-tags;
@@ -64,6 +65,17 @@
 						width: 30px;
 						height: 30px;
 						font-weight: $font-weight-regular;
+					}
+				}
+				&.not-two-digit {
+					.MuiAvatarGroup-avatar {
+						&.MuiAvatar-colorDefault:nth-child(6) {
+							@include border-radius(168px);
+							padding: 0 4px;
+							width: auto;
+							height: 18px;
+							margin-top: 1px;
+						}
 					}
 				}
 			}
