@@ -171,7 +171,12 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 				{!isCoach && (
 					<Fragment>
 						{contributorDetails && contributorDetails.length ? (
-							<AvatarGroup max={max || 10} className='contributor-list'>
+							<AvatarGroup
+								max={max || 10}
+								className={`contributor-list  ${
+									contributorDetails && contributorDetails.length >= 99 ? 'not-two-digit' : ''
+								}`}
+							>
 								{contributorDetails.map((item: ContributorDetailsProps) =>
 									props.showTarget && item.krStatusId === 3 ? (
 										<Avatar className='avatar-decline'></Avatar>
@@ -181,14 +186,22 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 										(item.employeeId || item.teamId) &&
 										(item.imagePath || item.image ? (
 											<Avatar
-												className={`${contributorDetails.length <= 3 ? 'removeBlue' : avatarClassName}`}
+												className={`${
+													contributorDetails.length <= 3 || contributorDetails.length <= 10
+														? 'removeBlue'
+														: avatarClassName
+												}`}
 												key={`user-icon-${item.employeeId}`}
 												alt={`${item.firstName} ${item.lastName}`}
 												src={item.imagePath || item.image || ''}
 											/>
 										) : (
 											<Avatar
-												className={`${contributorDetails.length <= 3 ? 'removeBlue' : avatarClassName}`}
+												className={`${
+													contributorDetails.length <= 3 || contributorDetails.length <= 10
+														? 'removeBlue'
+														: avatarClassName
+												}`}
 												key={`user-icon-${item.employeeId}`}
 											>
 												{getUserName({
