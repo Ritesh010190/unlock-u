@@ -186,9 +186,9 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 				headerTitle={t('letsAssignContributor')}
 				children={
 					<Box className='drawer-inner-content'>
-						<Box className='drawer-content-subpanel'>
-							<Box className='drawer-search-field'>
-								<Box {...({ ref: letsAssignContributorTitle } as any)}>
+						<Box className='drawer-content-subpanel assign-contributor-panel-wrap'>
+							<Box className='assign-contributor-panel'>
+								<Box className='drawer-search-field' {...({ ref: letsAssignContributorTitle } as any)}>
 									<GlobalSearch
 										{...props}
 										module={'myGoal'}
@@ -199,8 +199,7 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 										customClass={'user-quick-search-type2'}
 									/>
 								</Box>
-							</Box>
-							<Box className='assign-contributor-panel'>
+
 								{completeOrgData != null && completeOrgData.length > 0 ? (
 									<Fragment>
 										<Box className='teams-nested-list'>
