@@ -41,7 +41,7 @@ const TenureStepper = (props) => {
 	}, [stepper]);
 	return (
 		<div className='tenure-stepper'>
-			<Button variant='contained' className='tenure-stepper-text' onClick={handleTenureList}>
+			<Button variant='contained' className='tenure-stepper-text' onClick={handleTenureList} id='tenure-btn'>
 				{stepper[activeStep] ? stepper[activeStep].label : ''}
 			</Button>
 			<MobileStepper
@@ -50,12 +50,24 @@ const TenureStepper = (props) => {
 				variant='progress'
 				activeStep={activeStep}
 				nextButton={
-					<Button className='tenure-next' size='small' onClick={handleNext} disabled={activeStep === maxSteps - 1}>
+					<Button
+						className='tenure-next'
+						id='tenure-btn-next'
+						size='small'
+						onClick={handleNext}
+						disabled={activeStep === maxSteps - 1}
+					>
 						{theme.direction === 'rtl' ? <LeftArrowIcon /> : <RightArrowIcon />}
 					</Button>
 				}
 				backButton={
-					<Button className='tenure-previous' size='small' onClick={handleBack} disabled={activeStep === 0}>
+					<Button
+						className='tenure-previous'
+						id='tenure-btn-previous'
+						size='small'
+						onClick={handleBack}
+						disabled={activeStep === 0}
+					>
 						{theme.direction === 'rtl' ? <RightArrowIcon /> : <LeftArrowIcon />}
 					</Button>
 				}
@@ -127,7 +139,7 @@ export default function TenureNavigation(props) {
 							} else if (resp.data.entity && resp.data.entity.cycleStart === 'InActive') {
 								showErrorPopup();
 							}
-						} catch (err) { }
+						} catch (err) {}
 					}
 				});
 			} else {
@@ -388,11 +400,12 @@ export default function TenureNavigation(props) {
 						open={openTenureList}
 						// onEscapeKeyDown={handleDrawerClose}
 						onClose={handleDrawerClose}
+						id='tenure-drawer'
 					>
 						{stepper.length > 0 && (
 							<TenureStepper handleTenureList={handleTenureList} stepper={stepper} updateStepper={updateStepper} />
 						)}
-						<div className='tenure-list'>
+						<div className='tenure-list' id='tenure-list'>
 							{organizationCycle &&
 								organizationCycle.cycleDetails &&
 								organizationCycle.cycleDetails
@@ -402,6 +415,7 @@ export default function TenureNavigation(props) {
 												key={`navigation-${idx}`}
 												expanded={expanded === keys}
 												onChange={handleChange(keys)}
+												id={`navigation-${idx}`}
 											>
 												<ExpansionPanelSummary
 													expandIcon={<RightArrowIcon />}
@@ -417,7 +431,11 @@ export default function TenureNavigation(props) {
 																.map(
 																	(quarter, qid) =>
 																		quarter.organisationCycleId <= currentCycleId && (
-																			<ListItem button key={`tenure${quarter.symbol}${keys.year}${qid}`}>
+																			<ListItem
+																				button
+																				key={`tenure${quarter.symbol}${keys.year}${qid}`}
+																				id={`tenure-${quarter.symbol}${keys.year}${qid}`}
+																			>
 																				<ListItemText
 																					primary={`${quarter.symbol} ${keys.year}`}
 																					onClick={() => redirectTo(`${qid + 1}${keys.year}`, quarter, keys.year)}
