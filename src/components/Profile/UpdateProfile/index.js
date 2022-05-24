@@ -147,7 +147,7 @@ export default function UpdateProfile(props) {
 									>{`${designation} | ${department}`}</Typography>
 									<Box className='chip-wrapper'>
 										<Chip label={`${score}${t('percentScore')}`} />
-										<Chip label={`${objectives} ${t('goals')}`} />
+										<Chip label={`${objectives} ${t('okrsLabel')}`} />
 										<Chip label={`${keyResults} ${t('keyResults')}`} />
 									</Box>
 								</Box>

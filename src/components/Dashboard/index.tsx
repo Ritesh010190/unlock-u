@@ -89,7 +89,7 @@ export const Dashboard: React.FC<any> = (props) => {
 				</Box>
 				<Box className='progress-card-bottom'>
 					<Box className='okrs-count'>
-						<Typography variant='h6'>{t('goals')}</Typography>
+						<Typography variant='h6'>{t('okrsLabel')}</Typography>
 						<Typography variant='h6'>
 							{cardData && cardData.length > 0 && cardData[0] && cardData[0].objectiveCount
 								? cardData[0].objectiveCount

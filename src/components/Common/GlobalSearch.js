@@ -361,7 +361,7 @@ const GlobalSearch = (props) => {
 													color='primary'
 													onClick={(e) => changeRoute(e, 2, option)}
 												>
-													{t('goals')}
+													{t('okrsLabel')}
 												</Button>
 											</Box>
 										)}
