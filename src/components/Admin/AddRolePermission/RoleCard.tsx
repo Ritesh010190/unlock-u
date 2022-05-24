@@ -238,7 +238,12 @@ export const RoleCard: React.FC<any> = (props) => {
 							<Avatar className='avatar-default-grey' alt='User Avtar'>
 								<UserAvtarIcon />
 							</Avatar>
-							<Avatar alt='User Avtar Count'>{roleDetail.totalAssignedEmployees}</Avatar>
+							<Avatar
+								alt='User Avtar Count'
+								className={roleDetail.totalAssignedEmployees.toString().length > 2 ? 'count-more-then-two' : ''}
+							>
+								{roleDetail.totalAssignedEmployees}
+							</Avatar>
 						</AvatarGroup>
 					</Box>
 					<Box className='user-quick-search'>

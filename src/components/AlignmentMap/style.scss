@@ -797,6 +797,16 @@
 								height: 22px;
 							}
 						}
+						&.not-two-digit {
+							.MuiAvatarGroup-avatar {
+								&.MuiAvatar-colorDefault:nth-child(2) {
+									@include border-radius(168px);
+									padding: 0 4px;
+									width: auto;
+									height: 18px;
+								}
+							}
+						}
 					}
 				}
 			}
