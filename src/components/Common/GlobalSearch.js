@@ -32,6 +32,7 @@ const GlobalSearch = (props) => {
 	const [defaultId, setDefaultId] = useState(false);
 	const [loading, setLoading] = useState(false);
 	const [searchTyped, setSearchTyped] = useState(true);
+	const [searchClass, setSearchClass] = useState(false);
 	const [initial, setInitial] = useState({
 		isLoading: false,
 		options: [],
@@ -162,6 +163,7 @@ const GlobalSearch = (props) => {
 	};
 
 	const _handleSearch = async (query) => {
+		setSearchClass(!searchClass);
 		const resp = await makeAndHandleRequest(query);
 		setInitial({
 			...initial,
@@ -173,6 +175,7 @@ const GlobalSearch = (props) => {
 
 	const _handleInputChange = (input) => {
 		setSearchTyped(true);
+		setSearchClass(false);
 		if (input === '') {
 			ref.current.clear();
 			setInitial({
@@ -191,6 +194,7 @@ const GlobalSearch = (props) => {
 
 	const handleInputThrottled = (value) => {
 		setSearchTyped(true);
+		setSearchClass(true);
 		delayedQuery(value);
 	};
 	const delayedQuery = useCallback(
@@ -204,6 +208,7 @@ const GlobalSearch = (props) => {
 		if (props.module === 'feedback' || props.module === 'myGoal') {
 			if (!selected.find((item) => item.employeeId === userDetail.employeeId)) {
 				props.onSelectedUser(selected);
+				setSearchClass(false);
 			}
 			setInitial({ ...initial, selected });
 			if (props.module === 'myGoal') {
@@ -222,6 +227,7 @@ const GlobalSearch = (props) => {
 		} else if (props.module === 'alignObjective' || props.module === 'organization' || props.module === 'addUser') {
 			props.onSelectedUser(selected);
 			setInitial({ ...initial, selected });
+			setSearchClass(false);
 		} else {
 			try {
 				ref.current.clear();
@@ -237,6 +243,7 @@ const GlobalSearch = (props) => {
 	};
 
 	const handleClickAway = (e) => {
+		setSearchClass(false);
 		try {
 			if (
 				(props.module !== 'feedback' && props.module !== 'organization' && props.module !== 'addUser') ||
@@ -298,7 +305,7 @@ const GlobalSearch = (props) => {
 
 	return (
 		<ClickAwayListener onClickAway={handleClickAway}>
-			<div>
+			<Box className={searchClass ? 'search-menu-active' : ''}>
 				<AsyncTypeahead
 					{...initial}
 					className={Boolean(customClass) ? customClass : ''}
@@ -365,7 +372,7 @@ const GlobalSearch = (props) => {
 					}}
 					useCache={false}
 				/>
-			</div>
+			</Box>
 		</ClickAwayListener>
 	);
 };

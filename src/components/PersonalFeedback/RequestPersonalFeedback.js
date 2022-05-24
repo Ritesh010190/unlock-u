@@ -422,7 +422,7 @@ const RequestPersonalFeedback = (props) => {
 				</form>
 			) : (
 				<Fragment>
-					<Box className='pf-filter-actions' display='flex' justifyContent='space-between' alignItems='center'>
+					<Box className='pf-filter-actions'>
 						{(Boolean(askPFList) && askPFList.length > 0) || (Boolean(searchFeedback) && searchFeedback.trim()) ? (
 							<Box className='search-btn'>
 								<InputBase
