@@ -154,7 +154,12 @@
 .search-menu-active {
 	.user-quick-search-type2 {
 		@include box-shadow(0px 0px 5px $color-primary1-light3);
-		@include border-radius(6px 6px 0 0);
+		@include border-radius(6px);
+		.rbt-input-main {
+			&:focus {
+				box-shadow: none;
+			}
+		}
 	}
 }
 .user-quick-search-type2 {
@@ -213,7 +218,7 @@
 		@include box-shadow(0px 0px 5px $color-primary1-light3);
 		//margin-top: -3.125em;
 		//padding: 3.125em 0 0 0;
-		@include custom-scrollbar-dark-theme;
+		@include custom-scrollbar;
 		@include border-radius(0 0 6px 6px);
 		z-index: 1;
 		max-height: 300px !important;
