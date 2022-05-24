@@ -151,61 +151,84 @@
 		}
 	}
 }
-
+.search-menu-active {
+	.user-quick-search-type2 {
+		@include box-shadow(0px 0px 5px $color-primary1-light3);
+		@include border-radius(6px 6px 0 0);
+	}
+}
 .user-quick-search-type2 {
-	max-width: 370px;
+	max-width: 100%;
 	min-width: 370px;
+	width: 100%;
+
 	&.rbt {
 		> div:first-child {
 			background: $color-white !important;
 			position: relative;
 			z-index: 2;
-			padding: 0 0.625em;
-			width: calc(100% - 8px);
+			@include border-radius(6px);
 		}
 	}
 	.rbt-aux {
 		display: none;
 	}
 	.rbt-input-main {
-		padding: 0 2em 0 2.6875em;
+		padding: 0 3em 0 3em;
 		height: 50px;
 		font-weight: $font-weight-regular;
 		font-size: $font-size-h5;
 		line-height: $line-height4;
 		color: $color-primary2;
-		max-width: 350px;
+		max-width: 100%;
 		min-width: 350px;
 		width: 100%;
 		border: none;
-		border-bottom: 1.4px solid $color-input-fieldLight1;
+		border: 1.4px solid $color-input-fieldLight1;
+		@include border-radius(6px);
 		background: url(../../images/search-sprite.svg) no-repeat 0 0;
-		background-position: 6px 18px;
+		background-position: 15px 18px;
 		font-family: $font-family-lato;
 		background-color: $color-white;
 		position: relative;
 		z-index: 2;
+		min-height: 52px;
+
 		&:focus {
-			background-position: 6px -96px;
+			background-position: 15px -96px;
 			border-color: $color-primary1;
+			@include box-shadow(0px 0px 5px $color-primary1-light3);
+		}
+		&[aria-expanded='true'] {
+			@include border-radius(6px 6px 0 0);
+			border-color: $color-primary1;
+			border-bottom: 0px;
+			box-shadow: none;
 		}
 	}
-	.rbt-menu {
+	.rbt-menu#async-pagination {
 		width: 100% !important;
-		max-width: 370px !important;
+		max-width: 100% !important;
 		min-width: 370px !important;
-		border: 0px;
-		@include panel-shadow;
-		margin-top: -3.125em;
-		padding: 3.125em 0 0 0;
-		margin-left: -0.625em;
-		@include border-radius(6px);
+		@include box-shadow(0px 0px 5px $color-primary1-light3);
+		//margin-top: -3.125em;
+		//padding: 3.125em 0 0 0;
+		@include custom-scrollbar-dark-theme;
+		@include border-radius(0 0 6px 6px);
 		z-index: 1;
 		max-height: 300px !important;
+		border: 1.4px solid $color-primary1;
+		border-top-color: $color-input-fieldLight1;
+		margin-top: 0px;
 		a {
 			&.disabled {
 				cursor: default;
 			}
+		}
+	}
+	.search-no-record {
+		object {
+			max-width: 245px;
 		}
 	}
 }

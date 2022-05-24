@@ -1,7 +1,19 @@
 @import '../../sass-utils/variables';
+.assign-contributor-panel-wrap {
+	padding: 0px !important;
+}
 .assign-contributor-panel {
-	padding: 15px 0;
+	//padding: 15px 0;
+	.drawer-search-field {
+		position: -webkit-sticky;
+		position: sticky;
+		top: 0px;
+		padding: 2.5em 3.75em 0;
+		background: $color-white;
+		z-index: 1;
+	}
 	.teams-nested-list {
+		padding: 0 3.75em 0;
 		.assigned-team-list {
 			padding: 2em 0;
 			.assigned-team {

@@ -9,17 +9,23 @@
 		border: none;
 		border-radius: unset;
 		background: transparent;
+		.MuiInputBase-root {
+			padding-left: 2.6em;
+			padding-right: 1.3em;
+		}
 		.search-icon {
 			width: 1.5em;
-			height: 1.5em;
+			height: 14px;
 			cursor: pointer;
-			top: 50%;
-			margin-top: -12px;
-			left: 8px;
+			top: 20px;
+			left: 12px;
+			svg {
+				width: 14px;
+			}
 		}
 		input {
 			width: 20em !important;
-			padding-left: 20px !important;
+			padding-left: 0px !important;
 			height: auto !important;
 		}
 		.Mui-focused + .search-icon {
@@ -136,7 +142,7 @@
 		}
 	}
 	.user-quick-search-type2 {
-		margin: 0 -0.625em;
+		//margin: 0 -0.625em;
 		z-index: 2;
 	}
 }
