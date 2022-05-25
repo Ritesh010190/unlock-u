@@ -581,11 +581,6 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 									<Typography variant='h3' className='page-title'>
 										{currentUser.firstName}'s {t('alignmentMap')}
 									</Typography>
-									{/*
-										<Box className='goal-okr-filter alignment-map-filter'>
-											<AlignmentMapFilter viewPage={'alignmentMap'} viewName={tabButtonFilter} {...props} />
-										</Box>
-									*/}
 								</Fragment>
 							) : (
 								<Fragment>

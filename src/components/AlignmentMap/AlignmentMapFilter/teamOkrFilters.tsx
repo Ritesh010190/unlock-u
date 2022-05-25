@@ -27,7 +27,7 @@ import ProgressLabel from '../../Common/ProgressLabel';
 // import uniqBy from 'lodash/uniqBy';
 
 const TeamOkrFilters: React.FC<any> = (props) => {
-	const { getMyTeamDetails, addTeamOkrFilter, teamOkrFilterData, userDetail } = props;
+	const { t, getMyTeamDetails, addTeamOkrFilter, teamOkrFilterData, userDetail } = props;
 	// const { enqueueSnackbar } = useSnackbar();
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const [openTeamMenu, setOpenTeamMenu] = useState<boolean>(false);
@@ -133,7 +133,7 @@ const TeamOkrFilters: React.FC<any> = (props) => {
 			{organisations && organisations?.length > 2 && (
 				<Fragment>
 					<Box className='teams-filter-dropdown'>
-						<OKRButton icon={<DownFilledArrow />} handleClick={handleToggle} />
+						<OKRButton title={t('moreTeams')} icon={<DownFilledArrow />} handleClick={handleToggle} />
 					</Box>
 					<Popper
 						className='popper-menu-list team-filter-list-menu'

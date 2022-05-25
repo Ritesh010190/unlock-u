@@ -64,6 +64,7 @@ export default function UserNavigation(props) {
 			</MenuItem>
 			{adminTabPermission(employeePermissions) ? (
 				<MenuItem
+					id='admin'
 					className={currentRoute === ADMIN ? 'active' : ''}
 					onClick={(e) => {
 						props.switchUser(e, 'admin', ADMIN);

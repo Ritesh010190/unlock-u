@@ -114,13 +114,14 @@ export const Header: React.FC<any> = (props) => {
 									onClick={() => handleToggle(1)}
 									edge='start'
 									className='drawer-open'
+									id='side-nav-bar'
 								>
 									{open ? <LeftArrow /> : <MenuIcon />}
 								</IconButton>
 								<Box className='app-logo'>
 									<Typography variant='h1'>
 										<Tooltip title={`${t('homeLabel')}`} arrow>
-											<IconButton color='inherit' onClick={() => navigateToHomePage()}>
+											<IconButton color='inherit' onClick={() => navigateToHomePage()} id='logo'>
 												<Logo />
 											</IconButton>
 										</Tooltip>

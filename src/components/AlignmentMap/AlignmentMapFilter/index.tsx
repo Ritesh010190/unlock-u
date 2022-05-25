@@ -21,6 +21,7 @@ import './style.scss';
 import { CancelIcon } from '../../../config/svg/Action';
 import { FilterIcon } from '../../../config/svg/CommonSvg';
 import { BorderCheckboxIcon, CheckedIcon } from '../../../config/svg/formElementIcons';
+import { OKRButton } from '../../Common/OKRButton';
 
 export const AlignmentMapFilter: React.FC<any> = (props) => {
 	const {
@@ -229,9 +230,12 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 
 	return (
 		<Fragment>
-			<Button onClick={handleToggleFilter} className='btn-circle-white' color='primary'>
-				<FilterIcon />
-			</Button>
+			<OKRButton
+				icon={<FilterIcon />}
+				title={t('filterLabel')}
+				className='btn-circle-white'
+				handleClick={handleToggleFilter}
+			/>
 			<Box className='filter-chip'>
 				<List>
 					{filter &&

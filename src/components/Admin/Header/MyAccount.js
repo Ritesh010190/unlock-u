@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
+	Box,
 	Avatar,
 	ClickAwayListener,
 	MenuList,
@@ -10,6 +11,7 @@ import {
 	IconButton,
 	Paper,
 	Typography,
+	Tooltip,
 	Link as MaterialLink,
 } from '@material-ui/core';
 import Profile from '../../Profile';
@@ -51,22 +53,25 @@ export default function MyAccount(props) {
 	}, []);
 
 	return (
-		<div className='user-tab'>
-			<IconButton
-				className='profile-btn'
-				type='button'
-				ref={anchorRef}
-				aria-controls={open ? 'menu-list-grow' : undefined}
-				onClick={handleToggle}
-			>
-				{userDetail && userDetail.imagePath && userDetail.imagePath.trim() !== '' ? (
-					<Avatar className='avatar-type3' src={userDetail.imagePath} />
-				) : userDetail && userDetail.firstName ? (
-					<Avatar className='avatar-type3'>{getUserName(userDetail)}</Avatar>
-				) : (
-					<Avatar className='avatar-type3'></Avatar>
-				)}
-			</IconButton>
+		<Box className='user-tab'>
+			<Tooltip title={t('meLabel')} arrow>
+				<IconButton
+					className='profile-btn'
+					type='button'
+					ref={anchorRef}
+					aria-controls={open ? 'menu-list-grow' : undefined}
+					onClick={handleToggle}
+					id='profile-btn'
+				>
+					{userDetail && userDetail.imagePath && userDetail.imagePath.trim() !== '' ? (
+						<Avatar className='avatar-type3' src={userDetail.imagePath} />
+					) : userDetail && userDetail.firstName ? (
+						<Avatar className='avatar-type3'>{getUserName(userDetail)}</Avatar>
+					) : (
+						<Avatar className='avatar-type3'></Avatar>
+					)}
+				</IconButton>
+			</Tooltip>
 			<Popper className='my-account' open={open} anchorEl={anchorRef.current} transition>
 				{({ TransitionProps, placement }) => (
 					<Grow
@@ -94,6 +99,6 @@ export default function MyAccount(props) {
 				)}
 			</Popper>
 			{profileOpen && <Profile {...props} setProfileOpen={setProfileOpen} open={profileOpen} />}
-		</div>
+		</Box>
 	);
 }
