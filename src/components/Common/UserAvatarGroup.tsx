@@ -27,7 +27,7 @@ interface UserAvatarGroupProps {
 	avatarGroupClassName?: string;
 	isButtonVisible?: Boolean;
 	isButtonDisable?: boolean;
-	max?: number;
+	max: number;
 	loginUserAvatar?: any;
 	showLoginUserAvatar?: any;
 	currentUser?: any;
@@ -173,8 +173,8 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 						{contributorDetails && contributorDetails.length ? (
 							<AvatarGroup
 								max={max || 10}
-								className={`contributor-list  ${
-									contributorDetails && contributorDetails.length >= 99 ? 'not-two-digit' : ''
+								className={`contributor-list ${
+									contributorDetails && contributorDetails.length - (max - 1) > 9 ? 'not-two-digit' : ''
 								}`}
 							>
 								{contributorDetails.map((item: ContributorDetailsProps) =>

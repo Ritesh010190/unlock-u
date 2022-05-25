@@ -81,14 +81,14 @@ export default function MyAccount(props) {
 						<Paper className=''>
 							<ClickAwayListener onClickAway={handleClose}>
 								<MenuList id='menu-list-grow'>
-									<MenuItem className='profile-btn' onClick={handleClose}>
+									<MenuItem className='profile-btn' id='profile-link' onClick={handleClose}>
 										<MaterialLink underline='none' to={'#'} onClick={() => setProfileOpen(true)}>
 											<ProfileIcon />
 											<Typography>{t('profile')}</Typography>
 										</MaterialLink>
 									</MenuItem>
 
-									<MenuItem className='logout-btn' onClick={logoutUser}>
+									<MenuItem className='logout-btn' id='logout-link' onClick={logoutUser}>
 										<LogoutIcon />
 										<Typography>{t('logout')}</Typography>
 									</MenuItem>
