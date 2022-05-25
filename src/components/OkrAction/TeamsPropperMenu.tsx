@@ -95,7 +95,7 @@ export const TeamsPopperMenu: React.FC<any> = (props) => {
 
 	return (
 		<Fragment>
-			<OKRButton className='kebab-icon' icon={<KebabIcon />} handleClick={handleToggle} />
+			<OKRButton title={t('moreOptions')} className='kebab-icon' icon={<KebabIcon />} handleClick={handleToggle} />
 			<Popper
 				className='popper-menu-list okr-list-popper-menu'
 				open={openMenu}
