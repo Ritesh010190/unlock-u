@@ -122,10 +122,18 @@ const PersonalFeedbackDrawer = (props) => {
 
 						{loggedInUser && !Boolean(props.feedbackData) && (
 							<Select value={type} onChange={handleLinkChange} className='drawer-okr-links' id='okr-link-name'>
-								<MenuItem value={'viewPersonalFeedback'}>{t('viewFeedbackPF')}</MenuItem>
-								<MenuItem value={'askPersonalFeedback'}>{t('askFeedbackPF')}</MenuItem>
-								<MenuItem value={'givePersonalFeedback'}>{t('giveFeedbackPF')}</MenuItem>
-								<MenuItem value={'requestOneOnOne'}>{t('1to1FeedbackPF')}</MenuItem>
+								<MenuItem value={'viewPersonalFeedback'} id={'view-feedback-link'}>
+									{t('viewFeedbackPF')}
+								</MenuItem>
+								<MenuItem value={'askPersonalFeedback'} id={'ask-feedback-link'}>
+									{t('askFeedbackPF')}
+								</MenuItem>
+								<MenuItem value={'givePersonalFeedback'} id={'give-feedback-link'}>
+									{t('giveFeedbackPF')}
+								</MenuItem>
+								<MenuItem value={'requestOneOnOne'} id={'request-one-onone-link'}>
+									{t('1to1FeedbackPF')}
+								</MenuItem>
 							</Select>
 						)}
 					</Box>

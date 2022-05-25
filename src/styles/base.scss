@@ -226,8 +226,8 @@ body {
 				z-index: 1 !important;
 			}
 			&.MuiAvatar-colorDefault:nth-child(3) {
-				width: 24px;
-				height: 24px;
+				width: 18px;
+				height: 18px;
 				background-color: $color-primary1;
 				color: $color-white;
 				z-index: 2 !important;
@@ -250,7 +250,7 @@ body {
 			.MuiAvatarGroup-avatar {
 				&.MuiAvatar-colorDefault:nth-child(3) {
 					@include border-radius(168px);
-					padding: 0 4px;
+					padding: 0 5px;
 					width: auto;
 					height: 18px;
 					margin-top: 1px;
