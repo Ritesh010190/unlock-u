@@ -1,5 +1,15 @@
 import React from 'react';
-import { Typography, Card, CardContent, CardHeader, IconButton, Avatar, CardActions, Box } from '@material-ui/core';
+import {
+	Typography,
+	Card,
+	CardContent,
+	CardHeader,
+	IconButton,
+	Avatar,
+	CardActions,
+	Box,
+	Tooltip,
+} from '@material-ui/core';
 import { KebabIcon, DeleteIcon, OrganizationIcon } from '../../../config/svg/CommonSvg';
 import { getUserName } from '../../../config/utils';
 import { useTranslation } from 'react-i18next';
@@ -16,14 +26,16 @@ const OrganizationChart = (props) => {
 			<Box className={nodeData.highlight ? 'oc-node highlight-node-default' : 'oc-node'}>
 				<Card className='org-node-card'>
 					<Box className='card-head-action'>
-						<IconButton
-							aria-label='settings'
-							aria-controls='simple-menu'
-							aria-haspopup='true'
-							onClick={(e) => handleToggle(e, e.currentTarget, nodeData)}
-						>
-							<KebabIcon />
-						</IconButton>
+						<Tooltip title={t('moreOptions')} arrow>
+							<IconButton
+								aria-label='settings'
+								aria-controls='simple-menu'
+								aria-haspopup='true'
+								onClick={(e) => handleToggle(e, e.currentTarget, nodeData)}
+							>
+								<KebabIcon />
+							</IconButton>
+						</Tooltip>
 					</Box>
 					{nodeData.parentId === 0 ? (
 						<CardHeader

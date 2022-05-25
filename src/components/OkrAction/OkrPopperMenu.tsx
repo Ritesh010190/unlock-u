@@ -497,22 +497,27 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 						color='secondary'
 						invisible={(goalType === 'okr' && !okr?.isUnreadFeedback) || (goalType === 'kr' && !kr?.isUnreadFeedback)}
 					>
-						<OKRButton className='kebab-icon' icon={<KebabIcon />} handleClick={handleToggle} />
+						<OKRButton
+							title={t('moreOptions')}
+							className='kebab-icon'
+							icon={<KebabIcon />}
+							handleClick={handleToggle}
+						/>
 					</Badge>
 				) : (
-					<OKRButton className='kebab-icon' icon={<KebabIcon />} handleClick={handleToggle} />
+					<OKRButton title={t('moreOptions')} className='kebab-icon' icon={<KebabIcon />} handleClick={handleToggle} />
 				)
 			) : currentUser && userDetail.employeeId !== currentUser.employeeId ? (
 				checkPermission(getPermissionResult.employeePermissions, feedbackModule) ||
 				checkPermission(getPermissionResult.employeePermissions, OneToOneModule) ? (
-					<OKRButton className='kebab-icon' icon={<KebabIcon />} handleClick={handleToggle} />
+					<OKRButton title={t('moreOptions')} className='kebab-icon' icon={<KebabIcon />} handleClick={handleToggle} />
 				) : (
 					<></>
 				)
 			) : props.readOnlyView === true ? (
 				<></>
 			) : (
-				<OKRButton className='kebab-icon' icon={<KebabIcon />} handleClick={handleToggle} />
+				<OKRButton title={t('moreOptions')} className='kebab-icon' icon={<KebabIcon />} handleClick={handleToggle} />
 			)}
 			<Popper
 				className={poperClassName || 'popper-menu-list okr-list-popper-menu'}

@@ -339,6 +339,7 @@ export const Notes: React.FC<any> = (props) => {
 
 														{canEditOrModify() && (
 															<OKRButton
+																title={t('moreOptions')}
 																className={`menu-btn ${open && clickedData.noteId === item.noteId ? 'active' : ''}`}
 																handleClick={(e: any) => {
 																	handleClick(e, item);
