@@ -301,8 +301,12 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 								</Box>
 							</Box>
 							<Box className='user-count-txt'>
-								<ProfileIcon />
-								<Typography variant='h6'>{directData?.contributorsCount}</Typography>
+								<Tooltip title={t('contributorsLabel')} arrow>
+									<span>
+										<ProfileIcon />
+										<Typography variant='h6'>{directData?.contributorsCount}</Typography>
+									</span>
+								</Tooltip>
 							</Box>
 						</Box>
 					)}
