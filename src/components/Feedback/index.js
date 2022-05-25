@@ -9,7 +9,7 @@ import {
 	ClickAwayListener,
 	MenuList,
 	MenuItem,
-	Icon,
+	Tooltip,
 } from '@material-ui/core';
 import { KebabIcon } from '../../config/svg/CommonSvg';
 import AskFeedback from '../Feedback/AskFeedback';
@@ -47,25 +47,29 @@ const FeedbackMenu = (props) => {
 	return (
 		<Fragment>
 			{alignment ? (
-				<Icon
-					className='kebab-icon'
-					ref={anchorRef}
-					aria-controls={open ? 'menu-list-grow' : undefined}
-					aria-haspopup='true'
-					onClick={handleToggle}
-				>
-					<KebabIcon />
-				</Icon>
+				<Tooltip title={t('moreOptions')} arrow>
+					<IconButton
+						className='kebab-icon'
+						ref={anchorRef}
+						aria-controls={open ? 'menu-list-grow' : undefined}
+						aria-haspopup='true'
+						onClick={handleToggle}
+					>
+						<KebabIcon />
+					</IconButton>
+				</Tooltip>
 			) : (
-				<IconButton
-					className='kebab-icon'
-					ref={anchorRef}
-					aria-controls={open ? 'menu-list-grow' : undefined}
-					aria-haspopup='true'
-					onClick={handleToggle}
-				>
-					<KebabIcon />
-				</IconButton>
+				<Tooltip title={t('moreOptions')} arrow>
+					<IconButton
+						className='kebab-icon'
+						ref={anchorRef}
+						aria-controls={open ? 'menu-list-grow' : undefined}
+						aria-haspopup='true'
+						onClick={handleToggle}
+					>
+						<KebabIcon />
+					</IconButton>
+				</Tooltip>
 			)}
 			<Popper className='popper-menu-list' open={open} anchorEl={anchorRef.current} placement='bottom-end' transition>
 				{({ TransitionProps }) => (

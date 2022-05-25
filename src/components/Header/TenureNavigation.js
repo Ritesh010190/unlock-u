@@ -3,9 +3,9 @@ import React, { useState, useEffect } from 'react';
 import { useHistory } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
+	Box,
 	MobileStepper,
 	Typography,
-	Button,
 	Drawer,
 	ExpansionPanel,
 	ExpansionPanelSummary,
@@ -20,12 +20,14 @@ import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from
 import { Fragment } from 'react';
 import AlertDialog from '../Common/Dialog';
 import { LOGIN_INITIATOR_URL } from '../../config/app-url';
+import { OKRButton } from '../Common/OKRButton';
 
 const TenureStepper = (props) => {
 	const { stepper, handleTenureList } = props || [];
 	const [activeStep, setActiveStep] = useState(stepper.findIndex((item) => item.active));
 	const maxSteps = stepper ? stepper.length : 0;
 	const theme = '';
+	const { t } = useTranslation();
 	const handleNext = () => {
 		setActiveStep((prevActiveStep) => prevActiveStep + 1);
 		props.updateStepper(stepper[activeStep + 1]?.id, stepper[activeStep + 1], stepper[activeStep + 1]?.year);
@@ -40,39 +42,43 @@ const TenureStepper = (props) => {
 		setActiveStep(stepper.findIndex((item) => item.active));
 	}, [stepper]);
 	return (
-		<div className='tenure-stepper'>
-			<Button variant='contained' className='tenure-stepper-text' onClick={handleTenureList} id='tenure-btn'>
-				{stepper[activeStep] ? stepper[activeStep].label : ''}
-			</Button>
+		<Box className='tenure-stepper'>
+			<OKRButton
+				title={`${t('currentCycle')}`}
+				text={stepper[activeStep] ? stepper[activeStep].label : ''}
+				variant='contained'
+				className='tenure-stepper-text'
+				handleClick={handleTenureList}
+				id='tenure-btn'
+			/>
+
 			<MobileStepper
 				steps={maxSteps}
 				position='static'
 				variant='progress'
 				activeStep={activeStep}
 				nextButton={
-					<Button
+					<OKRButton
+						title={`${t('nextCycle')}`}
 						className='tenure-next'
 						id='tenure-btn-next'
-						size='small'
-						onClick={handleNext}
+						handleClick={handleNext}
 						disabled={activeStep === maxSteps - 1}
-					>
-						{theme.direction === 'rtl' ? <LeftArrowIcon /> : <RightArrowIcon />}
-					</Button>
+						icon={theme.direction === 'rtl' ? <LeftArrowIcon /> : <RightArrowIcon />}
+					/>
 				}
 				backButton={
-					<Button
+					<OKRButton
+						title={`${t('previousCycle')}`}
 						className='tenure-previous'
 						id='tenure-btn-previous'
-						size='small'
-						onClick={handleBack}
+						handleClick={handleBack}
 						disabled={activeStep === 0}
-					>
-						{theme.direction === 'rtl' ? <RightArrowIcon /> : <LeftArrowIcon />}
-					</Button>
+						icon={theme.direction === 'rtl' ? <RightArrowIcon /> : <LeftArrowIcon />}
+					/>
 				}
 			/>
-		</div>
+		</Box>
 	);
 };
 
@@ -390,7 +396,7 @@ export default function TenureNavigation(props) {
 	return (
 		<Fragment>
 			{getLocalStorageItem('LoginAs') === 'user' && (
-				<div className='tenure-navigation'>
+				<Box className='tenure-navigation'>
 					{stepper.length > 0 && (
 						<TenureStepper handleTenureList={handleTenureList} stepper={stepper} updateStepper={updateStepper} />
 					)}
@@ -405,7 +411,7 @@ export default function TenureNavigation(props) {
 						{stepper.length > 0 && (
 							<TenureStepper handleTenureList={handleTenureList} stepper={stepper} updateStepper={updateStepper} />
 						)}
-						<div className='tenure-list' id='tenure-list'>
+						<Box className='tenure-list' id='tenure-list'>
 							{organizationCycle &&
 								organizationCycle.cycleDetails &&
 								organizationCycle.cycleDetails
@@ -450,9 +456,9 @@ export default function TenureNavigation(props) {
 										);
 									})
 									.reverse()}
-						</div>
+						</Box>
 					</Drawer>
-				</div>
+				</Box>
 			)}
 			{modalProps.open && (
 				<AlertDialog
