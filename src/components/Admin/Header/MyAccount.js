@@ -61,6 +61,7 @@ export default function MyAccount(props) {
 					ref={anchorRef}
 					aria-controls={open ? 'menu-list-grow' : undefined}
 					onClick={handleToggle}
+					id='profile-btn'
 				>
 					{userDetail && userDetail.imagePath && userDetail.imagePath.trim() !== '' ? (
 						<Avatar className='avatar-type3' src={userDetail.imagePath} />

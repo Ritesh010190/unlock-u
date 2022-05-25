@@ -12,7 +12,7 @@ export default function TermsOfUse() {
 			<AppBar className='app-header' position='fixed'>
 				<Toolbar>
 					<Box className='header-left'>
-						<Box className='app-logo'>
+						<Box className='app-logo' id='logo'>
 							<Logo />
 						</Box>
 					</Box>
