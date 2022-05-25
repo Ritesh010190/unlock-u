@@ -110,8 +110,9 @@ const ViewPersonalFeedback = (props) => {
 							inputProps={{ 'aria-label': t('OrgHeaderSearch') }}
 							onChange={(e) => handleChange(e)}
 							onKeyDown={(e) => searchClicked(e)}
+							id={'view-pf-src-field'}
 						/>
-						<Box className='search-icon'>
+						<Box className='search-icon' id='view-pf-src-icon'>
 							{Boolean(searchFeedback) && searchFeedback.trim() ? (
 								<Box
 									style={{ transform: 'rotate(45deg)', cursor: 'pointer', zIndex: '1' }}
@@ -133,10 +134,18 @@ const ViewPersonalFeedback = (props) => {
 				)}
 				{Boolean(viewPFList) && viewPFList.length > 0 && (
 					<Box className='sorting-action' display='flex'>
-						<Link className={sortFeedback ? 'active' : ''} onClick={(e) => sortViewFeedbackList(e, true)}>
+						<Link
+							id='filter-newest-viewpf'
+							className={sortFeedback ? 'active' : ''}
+							onClick={(e) => sortViewFeedbackList(e, true)}
+						>
 							Newest
 						</Link>
-						<Link className={sortFeedback ? '' : 'active'} onClick={(e) => sortViewFeedbackList(e, false)}>
+						<Link
+							id='filter-oldest-viewpf'
+							className={sortFeedback ? '' : 'active'}
+							onClick={(e) => sortViewFeedbackList(e, false)}
+						>
 							Oldest
 						</Link>
 					</Box>
@@ -145,7 +154,11 @@ const ViewPersonalFeedback = (props) => {
 
 			{Boolean(viewPFList) && viewPFList.length > 0 ? (
 				viewPFList.map((data) => (
-					<Box className='feedback-comments-area pf-comments-area' key={`viewPF_${data.feedbackDetailId}`}>
+					<Box
+						className='feedback-comments-area pf-comments-area'
+						key={`viewPF_${data.feedbackDetailId}`}
+						id={`view-pf-${data.feedbackDetailId}`}
+					>
 						<Box
 							className={
 								Boolean(expandViewFeedback) && expandViewFeedback.feedbackDetailId === data.feedbackDetailId

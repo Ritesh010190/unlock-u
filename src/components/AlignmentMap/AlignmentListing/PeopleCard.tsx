@@ -79,6 +79,7 @@ const PeopleCard: React.FC<PeopleCardProps> = (props: any) => {
 											: okr
 										: okr
 								}
+								max={1}
 							/>
 
 							<Box className='contributor-people-info'>

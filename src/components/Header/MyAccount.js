@@ -91,7 +91,7 @@ export default function MyAccount(props) {
 						<Paper className=''>
 							<ClickAwayListener onClickAway={handleClose}>
 								<MenuList id='menu-list-grow'>
-									<MenuItem className='profile-btn' onClick={handleClose}>
+									<MenuItem className='profile-btn' onClick={handleClose} id='profile-link'>
 										<MaterialLink underline='none' to={'#'} onClick={() => setProfileOpen(true)}>
 											<ProfileIcon />
 											<Typography>{t('profile')}</Typography>
@@ -99,12 +99,12 @@ export default function MyAccount(props) {
 									</MenuItem>
 
 									{getLocalStorageItem('LoginAs') === 'user' && (
-										<MenuItem className='logout-btn pfeedback-btn' onClick={openPersonalFeedback}>
+										<MenuItem className='logout-btn pfeedback-btn' id='feedback-link' onClick={openPersonalFeedback}>
 											<PersonalFeedbackIcon />
 											<Typography>{t('myPF')}</Typography>
 										</MenuItem>
 									)}
-									<MenuItem className='logout-btn' onClick={logoutUser}>
+									<MenuItem className='logout-btn' onClick={logoutUser} id='logout-link'>
 										<LogoutIcon />
 										<Typography>{t('logout')}</Typography>
 									</MenuItem>
