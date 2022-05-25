@@ -617,7 +617,7 @@ export const OkrCard: React.FC<any> = (props) => {
 					{showTeamsBar && teamDetails && teamDetails?.length > 2 && (
 						<Fragment>
 							<Box className='teams-filter-dropdown'>
-								<OKRButton icon={<DownFilledArrow />} handleClick={handleToggle} />
+								<OKRButton title={t('moreTeams')} icon={<DownFilledArrow />} handleClick={handleToggle} />
 							</Box>
 							<Popper
 								className='popper-menu-list team-filter-list-menu'
