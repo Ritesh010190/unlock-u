@@ -1,7 +1,7 @@
 import React, { Fragment, useState, useEffect } from 'react';
 import { Route, useHistory } from 'react-router';
 import { Switch } from 'react-router-dom';
-import ProductFruits from 'react-product-fruits';
+// import ProductFruits from 'react-product-fruits';
 import SignIn from '../containers/Guest/SignIn';
 import ForgotPassword from '../containers/Guest/ForgotPassword';
 import MyGoal from '../containers/MyGoal';
@@ -335,11 +335,11 @@ export default function AppRoutes(props) {
 
 		const currentRoute = getLocalStorageItem('currentRoute');
 
-		let username = userDetail?.firstName + ' ' + userDetail?.lastName
-		
-		const userInfo = {
-			username: username,
-		};
+		// let username = userDetail?.firstName + ' ' + userDetail?.lastName
+
+		// const userInfo = {
+		// 	username: username,
+		// };
 
 		return (
 			<Fragment>
@@ -348,7 +348,7 @@ export default function AppRoutes(props) {
 						<AdminHeader {...props} switchUser={switchUser} loginAs={loginAs} />
 						<main role='main' className={'main-wrapper'}>
 							{props.children}
-							<ProductFruits projectCode='0FTIwkDiujh1BC9I' language='en' {...userInfo} />
+							{/* <ProductFruits projectCode='0FTIwkDiujh1BC9I' language='en' {...userInfo} /> */}
 						</main>
 					</div>
 				) : (
@@ -356,7 +356,7 @@ export default function AppRoutes(props) {
 						<Header {...props} switchUser={switchUser} loginAs={loginAs} />
 						<main role='main' className={url === 'people-view' ? 'people-main-wrapper' : 'main-wrapper'}>
 							{props.children}
-							<ProductFruits projectCode='0FTIwkDiujh1BC9I' language='en' {...userInfo} />
+							{/* <ProductFruits projectCode='0FTIwkDiujh1BC9I' language='en' {...userInfo} /> */}
 						</main>
 					</div>
 				)}
