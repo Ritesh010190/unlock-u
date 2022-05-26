@@ -1597,7 +1597,7 @@ export const OkrListing: React.FC<any> = (props) => {
 								Boolean(response) && response.length && response[0] && response[0].value ? response[0].value : '';
 							let getKRDetail =
 								Boolean(response) && response.length && response[1] && response[1].value ? response[1].value : '';
-							if (getOKRDetail.status === 200 && getKRDetail.status === 200) {
+							if (getOKRDetail.data.status === 200 && getKRDetail.data.status === 200) {
 								if (getKRDetail.data.entity.krStatusId === Enums.KR_STATUS_PENDING) {
 									setOpenDrawer({
 										open: true,
@@ -1617,6 +1617,23 @@ export const OkrListing: React.FC<any> = (props) => {
 										moduleType: 1,
 									});
 								}
+							} else {
+								
+								const getOKRDetailresponseAPI = getOKRDetail.data.messageList;
+								const getOKRDetailkeys = Object.keys(getOKRDetailresponseAPI);
+								const getKRDetailresponseAPI = getKRDetail.data.messageList;
+								const getKRDetailkeys = Object.keys(getKRDetailresponseAPI);
+								const messagesGoal = getOKRDetailkeys.map((item) => getOKRDetailresponseAPI[item]);
+								const messagesKR = getKRDetailkeys.map((item) => getKRDetailresponseAPI[item]);
+								console.log(messagesGoal, messagesKR);
+								setModalProps({
+									open: true,
+									type: 'AcceptKR',
+									message: t('actionAlreadyTaken'),
+									module: 'user',
+									isCancel: true,
+									moduleType: 1,
+								});
 							}
 						}
 					});
