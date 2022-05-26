@@ -5,6 +5,7 @@ import { KababIcon } from '../../../config/svg/CommonSvgIcon';
 
 export const PopperMenu: React.FC<any> = (props) => {
 	const {
+		t,
 		anchorEl,
 		handleClose,
 		open,
@@ -38,7 +39,9 @@ export const PopperMenu: React.FC<any> = (props) => {
 
 	return (
 		<>
-			{includeKebabMenu && <OKRButton className={className} handleClick={handleClick} icon={<KababIcon />} />}
+			{includeKebabMenu && (
+				<OKRButton title={t('moreOptions')} className={className} handleClick={handleClick} icon={<KababIcon />} />
+			)}
 			<Popper
 				className={popperClassName || `popper-menu ${connectorIcon ? '' : 'popper-menu-type1'}`}
 				open={includeKebabMenu ? openKebabMenu : open}

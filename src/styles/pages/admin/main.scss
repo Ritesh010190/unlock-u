@@ -24,7 +24,7 @@ body.admin-body-class {
 		background: $color-bg-tag;
 		min-height: 16px;
 		min-width: 3.0625em;
-		@include border-radius(10px);
+		@include border-radius(12px);
 		padding: 2px 7px 2px;
 		height: auto;
 		color: $color-primary2;
