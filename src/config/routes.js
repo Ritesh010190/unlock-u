@@ -52,6 +52,7 @@ import Logout from '../components/Logout';
 import { resetOkr } from '../action/myGoal';
 import { useLocation } from 'react-router-dom';
 import { GApageView } from './utils';
+import Footer from '../containers/Footer';
 
 export default function AppRoutes(props) {
 	const history = useHistory();
@@ -360,6 +361,7 @@ export default function AppRoutes(props) {
 						</main>
 					</div>
 				)}
+				{/* <Footer {...props} /> */}
 			</Fragment>
 		);
 	};
