@@ -812,11 +812,12 @@ export const AssignContributors: React.FC<any> = (props) => {
 
 			{contributorDetails && contributorDetails.length ? (
 				<Box>
-					<Box className='add-more-contri'>
+					<Box className='add-more-contri sgdgd'>
 						<Box className='kr-attribute-avatar-list'>
 							<UserAvatarGroup
 								{...props}
 								t={t}
+								max={10}
 								contributorDetails={contributorDetails}
 								handleAddUserClick={onHandleAddUserClick}
 								addButtonClassName='add-btn'

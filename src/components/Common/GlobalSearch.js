@@ -331,7 +331,7 @@ const GlobalSearch = (props) => {
 						return (
 							<Fragment>
 								<Box className='user-info' onClick={(e) => changeRoute(e, 2, option)}>
-									<Box className='user-img'>
+									<Box className='user-img' id={`src-user-img-${option.employeeId}`}>
 										{option.imagePath ? (
 											<Avatar alt={`${option.firstName} ${option.lastName}`} src={option.imagePath} />
 										) : (
@@ -347,10 +347,12 @@ const GlobalSearch = (props) => {
 									</Box>
 									<Box className='user-info-details'>
 										<Box className='user-info-label'>
-											<Typography variant='h4' key={option.employeeId}>
+											<Typography variant='h4' key={option.employeeId} id={`src-user-name-${option.employeeId}`}>
 												<Highlighter search={props.text}>{`${option.firstName} ${option.lastName}`}</Highlighter>
 											</Typography>
-											<Typography variant='subtitle2'>{option.designation}</Typography>
+											<Typography variant='subtitle2' id={`src-user-info-${option.employeeId}`}>
+												{option.designation}
+											</Typography>
 										</Box>
 
 										{module === 'global' && (
@@ -359,6 +361,7 @@ const GlobalSearch = (props) => {
 													className='submitBtn btn-secondary'
 													color='primary'
 													onClick={(e) => changeRoute(e, 2, option)}
+													id={`src-action-btn-${option.employeeId}`}
 												>
 													{t('okrsLabel')}
 												</Button>

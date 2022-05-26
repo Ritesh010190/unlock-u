@@ -13,7 +13,7 @@ import {
 	ConnectionPointOrigin,
 	ConnectorConstraints,
 } from '@syncfusion/ej2-react-diagrams';
-import { Box, IconButton, Typography } from '@material-ui/core';
+import { Box, IconButton, Typography, Tooltip } from '@material-ui/core';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { IndividualSmallIcon, VirtualLinkContributorIcon, LinkIcon } from '../../../config/svg/CommonSvg';
 import { SampleBase } from './sample-base';
@@ -463,9 +463,11 @@ export default class RelaxedMap extends SampleBase {
 			}
 			if (node.id.indexOf('contributorIcon') >= 0 && node.data.isContributorExist && !node.data.isParentOkr) {
 				return (
-					<IconButton className='connect-icon connect-icon-first'>
-						<IndividualSmallIcon />
-					</IconButton>
+					<Tooltip title={'Contributors'} arrow>
+						<IconButton className='connect-icon connect-icon-first'>
+							<IndividualSmallIcon />
+						</IconButton>
+					</Tooltip>
 				);
 			}
 			if (node.id.indexOf('sourceIcon') >= 0 && node.data.isSourceExist) {
@@ -479,11 +481,13 @@ export default class RelaxedMap extends SampleBase {
 					);
 				} else {
 					return (
-						<IconButton
-							className={`connect-icon connect-icon-arrow ${node.data.isactionLevel > 0 ? 'default-icon' : ''}`}
-						>
-							<RightArrowIcon />
-						</IconButton>
+						<Tooltip title={'Parent'} arrow>
+							<IconButton
+								className={`connect-icon connect-icon-arrow ${node.data.isactionLevel > 0 ? 'default-icon' : ''}`}
+							>
+								<RightArrowIcon />
+							</IconButton>
+						</Tooltip>
 					);
 				}
 			}
@@ -671,7 +675,7 @@ export default class RelaxedMap extends SampleBase {
 									/*{
 										type: 'Button',
 										//tooltipText: 'Reset',
-										text: 'ToggleExpand',
+										text: 'ToggleExpand',`
 										//prefixIcon: 'e-diagram-icons e-diagram-reset',
 									},*/
 								]}

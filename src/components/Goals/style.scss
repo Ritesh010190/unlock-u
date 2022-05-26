@@ -173,12 +173,40 @@
 						font-size: 14px;
 					}
 					&:nth-child(10) {
-						width: 24px;
-						height: 24px;
+						width: 18px;
+						height: 18px;
 						background-color: $color-primary1;
 						color: $color-white;
-						z-index: 11 !important;
-						font-size: 0.75em;
+						z-index: 17 !important;
+						font-size: $font-size-subtitle2;
+						font-weight: $font-weight-bold;
+					}
+					&.MuiAvatar-colorDefault.removeBlue:nth-child(10) {
+						background: $color-bg-info;
+						color: $color-tags;
+						font-size: $font-size-h6;
+						width: 30px;
+						height: 30px;
+					}
+				}
+			}
+			&.not-two-digit {
+				.MuiAvatarGroup-avatar {
+					&.MuiAvatar-colorDefault:nth-child(10) {
+						@include border-radius(168px);
+						padding: 0 5px;
+						width: auto;
+						height: 18px;
+						margin-top: 1px;
+					}
+					&:nth-child(3) {
+						width: 30px !important;
+						height: 30px !important;
+						background-color: $color-bg-info;
+						color: $color-tags;
+						z-index: 2 !important;
+						font-size: $font-size-h5 !important;
+						@include border-radius(50%!important);
 					}
 				}
 			}

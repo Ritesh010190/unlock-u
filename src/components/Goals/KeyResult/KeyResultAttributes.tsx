@@ -196,20 +196,20 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			const updatedData =
 				Boolean(metricMasters) && metricMasters.length
 					? metricMasters.map(async (item: any, index: number) => {
-						let SvgIcon: any = `${item.name}Icon`;
-						let Icon: any = await import(`../../../config/svg/MyGoalSvg`);
-						item.Component = Icon[SvgIcon];
-						item.activeButton = '';
-						if (item.isDefault && keyData.metricId === Enums.ZERO && keyAttribute.metricId === Enums.ZERO) {
-							//item.activeButton = Enums.ACTIVE;
-							//item.isDisabled = true;
-							//updateKeyAttrDetail('metricId', item.metricId);
-						}
-						return item;
-					})
+							let SvgIcon: any = `${item.name}Icon`;
+							let Icon: any = await import(`../../../config/svg/MyGoalSvg`);
+							item.Component = Icon[SvgIcon];
+							item.activeButton = '';
+							if (item.isDefault && keyData.metricId === Enums.ZERO && keyAttribute.metricId === Enums.ZERO) {
+								//item.activeButton = Enums.ACTIVE;
+								//item.isDisabled = true;
+								//updateKeyAttrDetail('metricId', item.metricId);
+							}
+							return item;
+					  })
 					: [];
 			setMetricData(await Promise.all(updatedData));
-		} catch (e) { }
+		} catch (e) {}
 	};
 
 	const handleCloseModal = (event: any, type: Number) => {
@@ -288,13 +288,13 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		const updatedData =
 			Boolean(metricMasters) && metricMasters.length
 				? metricMasters.map((item: any) => {
-					item.activeButton = '';
-					item.isDisabled = false;
-					if (item.metricId === data.metricId) {
-						item.activeButton = 'active';
-					}
-					return item;
-				})
+						item.activeButton = '';
+						item.isDisabled = false;
+						if (item.metricId === data.metricId) {
+							item.activeButton = 'active';
+						}
+						return item;
+				  })
 				: [];
 		if (data.metricId === 2) {
 			type === 1 ? setAnchorEl(event.currentTarget) : setAnchorEl(event);
@@ -968,9 +968,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									)}
 								</Box>
 							</Box>
-							<Box className='kr-metrics-fileds'>
+							<Box className='drawer-input-field'>
 								{Boolean(isNoUnitOrBoolean) && !Boolean(isBoolean) ? (
-									<Box className='drawer-input-field' {...({ ref: metricsFieldRef } as any)}>
+									<Box className='kr-metrics-fileds' {...({ ref: metricsFieldRef } as any)}>
 										<Box className='kr-metrics-fileds-inner'>
 											<TextField
 												disabled={goalDetail?.actionType === 'editKR' && goalDetail?.okr?.goalStatusId !== Enums.ONE}
@@ -978,10 +978,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 													keyAttribute.startValue
 														? keyAttribute.startValue
 														: isStartValueUpdated
+														? keyAttribute.startValue
 															? keyAttribute.startValue
-																? keyAttribute.startValue
-																: ''
-															: keyData.startValue || ''
+															: ''
+														: keyData.startValue || ''
 												}
 												className='current-value helperText-bottom'
 												label={t('start')}
@@ -1005,8 +1005,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 												InputProps={{
 													...(selectedMetricDetail &&
 														selectedMetricDetail?.selectedMetric?.name !== 'Percentage' && {
-														inputComponent: NumberFormatComponent,
-													}),
+															inputComponent: NumberFormatComponent,
+														}),
 													startAdornment: (
 														<InputAdornment position='start'>
 															{selectedMetricDetail && selectedMetricDetail?.selectedMetric?.name === 'Percentage' ? (
@@ -1033,10 +1033,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 													keyAttribute.targetValue
 														? keyAttribute.targetValue
 														: isTargetValueUpdated
+														? keyAttribute.targetValue
 															? keyAttribute.targetValue
-																? keyAttribute.targetValue
-																: ''
-															: keyData.targetValue || ''
+															: ''
+														: keyData.targetValue || ''
 												}
 												className='target-value helperText-bottom'
 												label={t('target')}
@@ -1060,8 +1060,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 												InputProps={{
 													...(selectedMetricDetail &&
 														selectedMetricDetail?.selectedMetric?.name !== 'Percentage' && {
-														inputComponent: NumberFormatComponent,
-													}),
+															inputComponent: NumberFormatComponent,
+														}),
 													startAdornment: (
 														<InputAdornment position='start'>
 															{selectedMetricDetail && selectedMetricDetail?.selectedMetric?.name === 'Percentage' ? (
@@ -1090,40 +1090,38 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 							{checkObjectiveIsPrivate() ? (
 								<></>
 							) : (
-								<Fragment>
-									{
-									(
-										(goalDetail?.okr?.goalTypeId === 0 && goalDetail.actionType === 'editKR') || 
-										(objectiveDetail.goalTypeId === 0 && goalDetail.actionType !== 'editKR')
-									) ? (
-										<Box className='kr-assign-contributor assignee-data'>
-											<Box className='assign-contributor-label'>
-												<Box display='flex' alignItems='center'>
-													<Fragment>
+								<>
+									{(goalDetail?.okr?.goalTypeId === 0 && goalDetail.actionType === 'editKR') ||
+									(objectiveDetail.goalTypeId === 0 && goalDetail.actionType !== 'editKR') ? (
+										<Box className='drawer-input-field'>
+											<Box className='kr-assign-contributor assignee-data'>
+												<Box className='assign-contributor-label'>
+													<Box display='flex' alignItems='center'>
+														<Fragment>
+															<OKRButton
+																className={`add-btn2 no-pointer grey-out-section`}
+																icon={<AddIconSvg />}
+																color='primary'
+																disabled={false}
+															/>
+															<FormLabel component='legend'>{t('contributorsLabel')}</FormLabel>
+														</Fragment>
+													</Box>
+													<Box>
 														<OKRButton
-															className={`add-btn2 no-pointer  red-out-section`}
-															icon={<AddIconSvg />}
-															color='primary'
-															disabled={false}
+															className={`manage-contri-btn disabled no-pointer`}
+															disabled={true}
+															icon={<EditIcon />}
+															text={t('manageContributor')}
 														/>
-														<FormLabel component='legend'>{t('contributorsLabel')}</FormLabel>
-													</Fragment>
+													</Box>
 												</Box>
-												<Box>
-													<OKRButton
-														className={`manage-contri-btn disabled no-pointer`}
-														disabled={true}
-														icon={<EditIcon />}
-														text={t('manageContributor')}
-													/>
-												</Box>
+												<Typography className='short-des-text'>{t('noGoalTypeContributor')}</Typography>
 											</Box>
-											<Box className='initial-contibutor-text grey-out-section'>{t('noGoalTypeContributor')}</Box>
 										</Box>
-									) : (
-										(goalDetail?.okr?.goalStatusId === Enums.ONE && goalDetail?.okr?.isCoach) ||
-										objectiveDetail.owner !== loggedInUserDetail.employeeId
-									) && goalDetail?.kr?.isContributorOnly !== true ? (
+									) : ((goalDetail?.okr?.goalStatusId === Enums.ONE && goalDetail?.okr?.isCoach) ||
+											objectiveDetail.owner !== loggedInUserDetail.employeeId) &&
+									  goalDetail?.kr?.isContributorOnly !== true ? (
 										''
 									) : (
 										<Box
@@ -1201,12 +1199,12 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 															/>
 														</Box>
 													</Box>
-													<Box className='initial-contibutor-text grey-out-section'>{t('noMetricContributor')}</Box>
+													<Typography className='short-des-text'>{t('noMetricContributor')}</Typography>
 												</Box>
 											)}
 										</Box>
 									)}
-								</Fragment>
+								</>
 							)}
 						</form>
 					</Box>

@@ -400,6 +400,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 																isButtonVisible={false}
 																isButtonDisable={true}
 																avatarGroupClassName='contributor-user-avatar'
+																max={1}
 															/>
 															<Box className='user-info-details'>
 																<Typography variant='h4'>

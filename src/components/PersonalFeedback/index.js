@@ -165,7 +165,7 @@ const PersonalFeedbackMenu = (props) => {
 					{checkPermission(getPermissionResult.employeePermissions, feedbackModule) ||
 					checkPermission(getPermissionResult.employeePermissions, OneToOneModule) ? (
 						<OKRButton
-							title={t('feedbackLabel')}
+							title={t('feedbacksand1and1')}
 							icon={<PersonalFeedbackIcon />}
 							handleClick={handlePopoverOpen}
 							className='btn-circle-white'

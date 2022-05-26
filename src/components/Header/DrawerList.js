@@ -141,7 +141,7 @@ export default function DrawerList(props) {
 	return (
 		<Fragment>
 			<MenuList className='drawer-link-list'>
-				<MenuItem className='settings-link'>
+				<MenuItem className='settings-link' id='about-link'>
 					<Link onClick={(e) => openAboutUs(e, true)}>
 						<UnlockOkrIcon />
 						<Typography>{t('aboutUnlockOKR')}</Typography>
@@ -168,7 +168,7 @@ export default function DrawerList(props) {
 						</Link>
 					</MenuItem>
 				)} */}
-				<MenuItem>
+				<MenuItem id='improvements-link'>
 					<Link onClick={(e) => openJiraIssueCollector(e)}>
 						<OpinionIcon />
 						<Typography>{t('shareOpinion')}</Typography>

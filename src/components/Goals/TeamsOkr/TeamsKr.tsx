@@ -668,6 +668,7 @@ export const PageFormSection = (props: any) => {
 						contributorDetails={props.data.children}
 						avatarClassName='contributor-people-img'
 						avatarGroupClassName='contributor-user-avatar'
+						max={1}
 					/>
 				) : (
 					<span className='avatar-box'></span>

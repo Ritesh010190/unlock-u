@@ -386,6 +386,7 @@ const RequestPersonalFeedback = (props) => {
 					<TextField
 						style={{ width: '100%' }}
 						className='feedback-message helperText-bottom'
+						id='request-pf-msg'
 						label={t('askingForMsgLabelPF')}
 						multiline
 						rows={4}
@@ -407,11 +408,17 @@ const RequestPersonalFeedback = (props) => {
 					/>
 
 					<Box className='okr-form-action feedback-action'>
-						<Button className='cancel-btn btn-link' onClick={(event) => submitRequest(event, 2)} color='primary'>
+						<Button
+							id='req-pf-cancel'
+							className='cancel-btn btn-link'
+							onClick={(event) => submitRequest(event, 2)}
+							color='primary'
+						>
 							{t('cancel')}
 						</Button>
 						<Button
 							className='submitBtn btn-primary'
+							id='req-pf-send'
 							disabled={formData.requestRemark.trim() === '' || formData.raisedForId.length === 0 || loader}
 							onClick={(event) => submitRequest(event, 1)}
 							color='primary'
@@ -432,8 +439,9 @@ const RequestPersonalFeedback = (props) => {
 									inputProps={{ 'aria-label': t('OrgHeaderSearch') }}
 									onChange={(e) => handleChange(e)}
 									onKeyDown={(e) => searchClicked(e)}
+									id={'request-pf-src-field'}
 								/>
-								<Box className='search-icon'>
+								<Box className='search-icon' id='request-pf-src-icon'>
 									{Boolean(searchFeedback) && searchFeedback.trim() ? (
 										<Box
 											style={{ transform: 'rotate(45deg)', cursor: 'pointer', zIndex: '1' }}
@@ -455,10 +463,18 @@ const RequestPersonalFeedback = (props) => {
 						)}
 						{Boolean(askPFList) && askPFList.length > 0 && (
 							<Box className='sorting-action' display='flex'>
-								<Link className={sortFeedback ? 'active' : ''} onClick={(e) => sortAskFeedbackList(e, true)}>
+								<Link
+									id='filter-newest-requestpf'
+									className={sortFeedback ? 'active' : ''}
+									onClick={(e) => sortAskFeedbackList(e, true)}
+								>
 									Newest
 								</Link>
-								<Link className={sortFeedback ? '' : 'active'} onClick={(e) => sortAskFeedbackList(e, false)}>
+								<Link
+									id='filter-newest-requestpf'
+									className={sortFeedback ? '' : 'active'}
+									onClick={(e) => sortAskFeedbackList(e, false)}
+								>
 									Oldest
 								</Link>
 							</Box>
@@ -473,6 +489,7 @@ const RequestPersonalFeedback = (props) => {
 										: 'feedback-comments-area pf-comments-area'
 								}
 								key={`requestPF_${data.feedbackRequestId}`}
+								id={`request-pf-${data.feedbackRequestId}`}
 							>
 								{Boolean(expandRequestFeedback) &&
 								expandRequestFeedback.feedbackRequestId === data.feedbackRequestId ? (
@@ -514,6 +531,7 @@ const RequestPersonalFeedback = (props) => {
 												>
 													<Tooltip title={t('requestOnetoOne')} arrow>
 														<Button
+															id={`request-one-btn-${data.feedbackRequestId}`}
 															onClick={() =>
 																setModalProps({
 																	open: true,
@@ -534,6 +552,7 @@ const RequestPersonalFeedback = (props) => {
 														<Fragment>
 															<Tooltip title={t('RequestPFCancelRequest')} arrow>
 																<Button
+																	id={`request-cancel-btn-${data.feedbackRequestId}`}
 																	onClick={() =>
 																		setModalProps({
 																			open: true,
@@ -546,8 +565,15 @@ const RequestPersonalFeedback = (props) => {
 																	<CancelRequest />
 																</Button>
 															</Tooltip>
-															<Tooltip title={t('resendRequestNotification')} arrow>
-																<Button onClick={() => requestAgainPF(data.feedbackRequestId)}>
+															<Tooltip
+																title={t('resendRequestNotification')}
+																arrow
+																classes={{ popper: 'tooltip-layout3' }}
+															>
+																<Button
+																	id={`request-feedback-againbtn-${data.feedbackRequestId}`}
+																	onClick={() => requestAgainPF(data.feedbackRequestId)}
+																>
 																	<RequestFeedbackAgain />
 																</Button>
 															</Tooltip>
@@ -595,6 +621,7 @@ const RequestPersonalFeedback = (props) => {
 												>
 													<Tooltip title={t('requestOnetoOne')} arrow>
 														<Button
+															id={`request-one-btn-${data.feedbackRequestId}`}
 															onClick={() =>
 																setModalProps({
 																	open: true,
@@ -615,6 +642,7 @@ const RequestPersonalFeedback = (props) => {
 														<Fragment>
 															<Tooltip title='Cancel Request' arrow>
 																<Button
+																	id={`request-cancel-btn-${data.feedbackRequestId}`}
 																	onClick={() =>
 																		setModalProps({
 																			open: true,
@@ -627,8 +655,15 @@ const RequestPersonalFeedback = (props) => {
 																	<CancelRequest />
 																</Button>
 															</Tooltip>
-															<Tooltip title={t('resendRequestNotification')} arrow>
-																<Button onClick={() => requestAgainPF(data.feedbackRequestId)}>
+															<Tooltip
+																title={t('resendRequestNotification')}
+																arrow
+																classes={{ popper: 'tooltip-layout3' }}
+															>
+																<Button
+																	id={`request-feedback-againbtn-${data.feedbackRequestId}`}
+																	onClick={() => requestAgainPF(data.feedbackRequestId)}
+																>
 																	<RequestFeedbackAgain />
 																</Button>
 															</Tooltip>

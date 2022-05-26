@@ -699,6 +699,7 @@ const GivePersonalFeedback = (props) => {
 											<Box style={{ width: '100%' }} className='feedback-message helperText-bottom'>
 												<TextField
 													style={{ width: '100%' }}
+													id='given-feedback-msg'
 													label={t('givingForMsgLabelPF')}
 													multiline
 													rows={4}
