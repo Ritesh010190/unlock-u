@@ -60,6 +60,7 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 	const {
 		contributorDetails,
 		handleAddUserClick,
+		addButtonClassName,
 		avatarClassName,
 		isButtonVisible,
 		isButtonDisable,
@@ -254,7 +255,7 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 			</Box>
 			{checkPermission(getPermissionResult?.employeePermissions, assignOkr) && isButtonVisible && !currentUser ? (
 				<OKRButton
-					className='add-btn2'
+					className={`add-btn2 ${isButtonDisable ? addButtonClassName : ''}`}
 					icon={<AddIconSvg />}
 					color='primary'
 					title={tooltipText || 'Assign Contributor'}

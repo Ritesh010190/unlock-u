@@ -997,7 +997,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											: []
 									}
 									okr={okr}
-									addButtonClassName='add-btn'
+									addButtonClassName='add-btn grey-out-section'
 									avatarClassName=''
 									isCoach={okr.isCoach}
 									isButtonVisible={false}
@@ -1296,7 +1296,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																? kr.contributors.filter((itemKR: any) => !itemKR.isSource)
 																: []
 														}
-														addButtonClassName='add-btn'
+														addButtonClassName='grey-out-section'
 														avatarClassName=''
 														isButtonVisible={
 															!isLocked &&
@@ -1304,9 +1304,15 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															kr.krStatusId === Enums.KR_STATUS_ACCEPTED &&
 															userDetail?.employeeId === okr?.owner
 														}
-														tooltipText={okr?.goalTypeId === 0 ? t('noGoalTypeContributor') : ''}
-														buttonType={okr?.goalTypeId === 0 ? 'disableButtonTooltip' : ''}
-														isButtonDisable={okr?.goalTypeId === 0}
+														tooltipText={
+															okr?.goalTypeId === 0
+																? t('noGoalTypeContributor')
+																: kr.metricId === 0
+																? t('noMetricContributor')
+																: ''
+														}
+														buttonType={okr?.goalTypeId === 0 || kr.metricId === 0 ? 'disableButtonTooltip' : ''}
+														isButtonDisable={okr?.goalTypeId === 0 || kr.metricId === 0}
 														max={3}
 														handleAddUserClick={(event: any) => handleAddUserClick(event, kr, okr)}
 														loginUserAvatar={
@@ -1331,7 +1337,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																? kr.contributors.filter((itemKR: any) => !itemKR.isSource)
 																: []
 														}
-														addButtonClassName='add-btn'
+														addButtonClassName='grey-out-section'
 														avatarClassName=''
 														isButtonVisible={
 															!isLocked &&
@@ -1340,9 +1346,15 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															kr.krStatusId === Enums.KR_STATUS_ACCEPTED &&
 															isKrContributor(okr, kr)
 														}
-														tooltipText={okr?.goalTypeId === 0 ? t('noGoalTypeContributor') : ''}
-														buttonType={okr?.goalTypeId === 0 ? 'disableButtonTooltip' : ''}
-														isButtonDisable={okr?.goalTypeId === 0}
+														tooltipText={
+															okr?.goalTypeId === 0
+																? t('noGoalTypeContributor')
+																: kr.metricId === 0
+																? t('noMetricContributor')
+																: ''
+														}
+														buttonType={okr?.goalTypeId === 0 || kr.metricId === 0 ? 'disableButtonTooltip' : ''}
+														isButtonDisable={okr?.goalTypeId === 0 || kr.metricId === 0}
 														max={3}
 														handleAddUserClick={(event: any) => handleAddUserClick(event, kr, okr)}
 														loginUserAvatar={
