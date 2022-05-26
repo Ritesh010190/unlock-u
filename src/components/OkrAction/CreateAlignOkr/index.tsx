@@ -120,6 +120,7 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 						color='primary'
 						ref={anchorRef}
 						onClick={handleToggle}
+						id='create-okr-bn'
 					>
 						<AddIconSvg />
 					</Button>

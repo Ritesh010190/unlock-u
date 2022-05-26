@@ -703,6 +703,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 				onClick={handleToggle}
 				onMouseEnter={() => setShowTime(false)}
 				onMouseLeave={() => setShowTime(true)}
+				id={`kr-progress-${okr.goalKeyId || okr.krId}`}
 			>
 				{okr.metricId === 1 ? (
 					//=== Percentage

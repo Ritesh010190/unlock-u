@@ -235,6 +235,7 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 				title={t('filterLabel')}
 				className='btn-circle-white'
 				handleClick={handleToggleFilter}
+				id='map-filter-btn'
 			/>
 			<Box className='filter-chip'>
 				<List>
