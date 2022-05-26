@@ -382,7 +382,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 						return (
 							<Fragment>
 								<Box className={`user-info ${option.searchType === 2 ? 'user-team-info' : ''}`}>
-									<Box className='user-img'>
+									<Box className='user-img' id={`src-user-img-${option.employeeId}`}>
 										{option.imagePath ? (
 											<Avatar alt={`${option?.firstName} ${option?.lastName}`} src={option.imagePath} />
 										) : (
@@ -398,7 +398,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 									</Box>
 									<Box className='user-info-details'>
 										<Box className='user-info-label'>
-											<Typography variant='h4' key={option.employeeId}>
+											<Typography variant='h4' key={option.employeeId} id={`src-user-name-${option.employeeId}`}>
 												<Highlighter search={text}>{getLabelKey(option)}</Highlighter>
 												{option.self && (
 													<Typography component='span' className='myself-txt' variant='body2'>
@@ -406,7 +406,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 													</Typography>
 												)}
 											</Typography>
-											<Typography variant='subtitle2'>
+											<Typography variant='subtitle2' id={`src-user-info-${option.employeeId}`}>
 												{option.searchType === 2 ? (
 													option.firstName ? (
 														<span>
