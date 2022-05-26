@@ -76,7 +76,7 @@ import {
 	updateCalloutPanel,
 } from '../../action/onboarding';
 import { Goals } from '../../components/Goals';
-import { showNotification, updateDashboardProgress } from '../../action/signalR';
+import { showNotification, updateDashboardProgress, isAnyDrawerOpened } from '../../action/signalR';
 import { getOrgList, fetchOrganizationsList, fetchOrgFailed, fetchOrgCompleted } from '../../action/organization';
 import { searchEmployee, globalSearchAPIWithTeam, searchTeamEmpAPI } from '../../action/search';
 import {
@@ -207,6 +207,7 @@ const mapStateToProps = (state) => {
 		checkInResult: state.okrReducer.checkInData,
 		notificationHighLight: state.signalRReducer.showNotification,
 		isProgressUpdated: state.signalRReducer.updateProgress,
+		appDrawerInfo: state.signalRReducer.appDrawerInfo,
 	};
 };
 
@@ -337,6 +338,7 @@ const mapDispatchToProps = (dispatch) =>
 			getUserDirectEmployees,
 			showNotification,
 			updateDashboardProgress,
+			isAnyDrawerOpened,
 		},
 		dispatch
 	);

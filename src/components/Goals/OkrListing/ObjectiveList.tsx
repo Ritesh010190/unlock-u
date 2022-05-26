@@ -107,6 +107,10 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	const [isCfrUpdated, setIsCfrUpdated] = useState<boolean>(false);
 	const [modalCfrData, setModalCfrData] = useState<any>({ type: 1, okr: {}, kr: {} });
 
+	useEffect(() => {
+		props.setCfrOpened && props.setCfrOpened(openCFR);
+	}, [openCFR]);
+
 	const handleCfrOpen = (event: any, type: number, kr: any, okr: any, tabToOpen?: string) => {
 		if (Boolean(okr) || Boolean(kr)) {
 			setOpenCFR(true);
@@ -147,8 +151,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	useEffect(() => {
 		let isConversationRedirection = getLocalStorageItem('isConversationRedirection');
 		if (currentUser) {
-			
-			if (props.listOkrSuccess === 'success' &&
+			if (
+				props.listOkrSuccess === 'success' &&
 				listOkrResult.myGoalOkrResponses?.length &&
 				!isConversationRedirection &&
 				listOkrResult.myGoalOkrResponses[0].employeeId !== userDetail?.employeeId
@@ -159,7 +163,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				}
 			}
 		} else {
-			if (props.listOkrSuccess === 'success' &&
+			if (
+				props.listOkrSuccess === 'success' &&
 				listOkrResult.myGoalOkrResponses?.length &&
 				!isConversationRedirection
 			) {
@@ -1569,6 +1574,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				handleSaveClick={(event: any) => handleDrawerClose(event)}
 				handleCancelClick={(event: any) => handleDrawerClose(event)}
 				hideDefaultButton={true}
+				isAnyDrawerOpened={props.isAnyDrawerOpened}
+				appDrawerInfo={props.appDrawerInfo}
 			/>
 			{modalPropsOKR.open && (
 				<AlertDialog
@@ -1605,6 +1612,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 					handleSaveClick={(event: any) => handleCfrDrawerClose(event)}
 					handleCancelClick={(event: any) => handleCfrDrawerClose(event)}
 					hideDefaultButton={true}
+					isAnyDrawerOpened={props.isAnyDrawerOpened}
+					appDrawerInfo={props.appDrawerInfo}
 				/>
 			}
 		</Fragment>

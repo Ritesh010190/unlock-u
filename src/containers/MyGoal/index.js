@@ -61,7 +61,7 @@ import {
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import { addAlignmentFilter, updateObjetciveDueDate } from '../../action/alignment';
-import { showNotification, updateDashboardProgress } from '../../action/signalR';
+import { showNotification, updateDashboardProgress, isAnyDrawerOpened } from '../../action/signalR';
 import { Goals } from '../../components/Goals';
 
 import { searchEmployee, globalSearchAPIWithTeam, searchTeamEmpAPI } from '../../action/search';
@@ -180,6 +180,7 @@ const mapStateToProps = (state) => {
 		checkInResult: state.okrReducer.checkInData,
 		notificationHighLight: state.signalRReducer.showNotification,
 		isProgressUpdated: state.signalRReducer.updateProgress,
+		appDrawerInfo: state.signalRReducer.appDrawerInfo,
 	};
 };
 
@@ -295,6 +296,7 @@ const mapDispatchToProps = (dispatch) =>
 			getUserDirectEmployees,
 			showNotification,
 			updateDashboardProgress,
+			isAnyDrawerOpened,
 		},
 		dispatch
 	);

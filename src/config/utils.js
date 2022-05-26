@@ -830,9 +830,12 @@ export const nextOKRObjectToEdit = {
 export const signalRConnection = (topicName) => {
 	const userDetail = localStorage.getItem('userDetail');
 	const userDetails = JSON.parse(userDetail || '{}');
-	let connection = new signalR.HubConnectionBuilder().withUrl(process.env.REACT_APP_SIGNALR_CONNECTION).build();
+	let connection = new signalR.HubConnectionBuilder()
+		.withUrl(process.env.REACT_APP_SIGNALR_CONNECTION)
+		.withAutomaticReconnect()
+		.build();
 	connection.on(topicName, (data) => {
-		console.log(data, 'u[pdate dtaat');
+		console.log(data, 'update data');
 		const isCurrentUser = data.find((employeeId) => {
 			if (employeeId === userDetails.employeeId) {
 				return true;
@@ -850,4 +853,7 @@ export const signalRConnection = (topicName) => {
 		}
 	});
 	connection.start().then(() => connection.invoke('send', 'Hello'));
+	connection.onclose(() => {
+		connection.start();
+	});
 };

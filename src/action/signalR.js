@@ -14,3 +14,8 @@ export const okrUpdated = (data) => ({
     type: actionTypes.SIGNALR_OKR_UPDATED,
     payload: data,
 });
+
+export const isAnyDrawerOpened = (data) => ({
+    type: actionTypes.IS_DRAWER_DIALOG_OPENED,
+    payload: data,
+});

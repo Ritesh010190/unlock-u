@@ -731,6 +731,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				hideDefaultButton={false}
 				// isSaveButtonDisabled={isKRAttributeUpdated() && !isContributorUpdated}
 				loader={loader}
+				isAnyDrawerOpened={props.isAnyDrawerOpened}
+				appDrawerInfo={props.appDrawerInfo}
 			>
 				<Box className='drawer-inner-content'>
 					<Box className='drawer-content-panel'>
