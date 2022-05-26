@@ -11,18 +11,22 @@ import { SnackbarProvider } from 'notistack';
 import { CancelIcon } from './config/svg/Action';
 import { Button } from '@material-ui/core';
 // import NewRelic from 'new-relic-agent-react';
+import ProductFruits from 'react-product-fruits';
+import { getLocalStorageItem } from './services/StorageService';
 
 const customHistory = createBrowserHistory(); //This maintains custom history
 const notiStackRef = React.createRef();
 const onClickDismiss = (key) => () => {
 	notiStackRef.current.closeSnackbar(key);
 };
+const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 
 render(
 	<Provider store={store}>
 		<I18nextProvider i18n={i18n}>
 			<Router history={customHistory}>
 				{/* <NewRelic licenseKey='0e7f46013c7a61d4d7d9f3f8285023eab375NRAL' applicationID='unlockokr-dev' /> */}
+				{userDetail?.employeeId && <ProductFruits projectCode='0FTIwkDiujh1BC9I' language='en' {...userDetail} />}
 				<SnackbarProvider
 					hideIconVariant
 					className='custom-snackbar'
