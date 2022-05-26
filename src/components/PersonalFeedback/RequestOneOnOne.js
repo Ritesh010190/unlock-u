@@ -218,6 +218,7 @@ const RequestOneOnOne = (props) => {
 			<TextField
 				style={{ width: '100%' }}
 				className='feedback-message helperText-bottom'
+				id='req-one-onone-msg'
 				label={t('requestOneOnOneForTextPF')}
 				multiline
 				rows={4}
@@ -238,11 +239,17 @@ const RequestOneOnOne = (props) => {
 				}
 			/>
 			<Box className='okr-form-action feedback-action'>
-				<Button className='cancel-btn btn-link' onClick={(event) => submitRequest(event, 2)} color='primary'>
+				<Button
+					id='req-one-cancel-btn'
+					className='cancel-btn btn-link'
+					onClick={(event) => submitRequest(event, 2)}
+					color='primary'
+				>
 					{t('cancel')}
 				</Button>
 				<Button
 					className='submitBtn btn-primary'
+					id='req-one-send-btn'
 					onClick={(event) => submitRequest(event, 1)}
 					color='primary'
 					disabled={formData.message.trim() === '' || goal.contributors.length === 0 || loader}

@@ -134,6 +134,7 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 								<List>
 									<ListItem
 										className='align-to-colleague'
+										id='align-to-colleague'
 										onClick={(e) => {
 											onHandleAddUserClick(e);
 											closePopup();
@@ -144,6 +145,7 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 									</ListItem>
 									<ListItem
 										className='set-new-goal'
+										id='create-new-okr'
 										onClick={(e) => {
 											closePopup();
 											showAddGoalForm(true);
