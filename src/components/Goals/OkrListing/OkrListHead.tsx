@@ -59,7 +59,7 @@ export const OkrListingHead: React.FC<any> = (props) => {
 										</Fragment>
 									)}
 								</Box>
-								<Typography variant='body2' className='sort-title sort-obj-title'>
+								<Typography variant='body2' className='sort-title sort-obj-title' id='sort-obj-title'>
 									<span className='sortable-label'>
 										<span className='txt-wrap'>{t('objectives')}</span>
 									</span>
@@ -71,6 +71,7 @@ export const OkrListingHead: React.FC<any> = (props) => {
 								variant='body2'
 								className={sortingColumn === 'noOfContributor' ? `sort-title ${sortOrder}` : 'sort-title asc'}
 								onClick={(e) => sortGoalList(e, 'noOfContributor')}
+								id='sort-contributor-title'
 							>
 								<span className='sortable-label'>
 									<span className='txt-wrap'>{t('contributorsLabel')}</span> <SortingIcon />
@@ -82,6 +83,7 @@ export const OkrListingHead: React.FC<any> = (props) => {
 								variant='body2'
 								className={sortingColumn === 'dueDate' ? `sort-title ${sortOrder}` : 'sort-title asc'}
 								onClick={(e) => sortGoalList(e, 'dueDate')}
+								id='due-date-title'
 							>
 								<span className='sortable-label'>
 									<span className='txt-wrap'>{t('dueDate')}</span> <SortingIcon />
@@ -93,6 +95,7 @@ export const OkrListingHead: React.FC<any> = (props) => {
 								variant='body2'
 								className={sortingColumn === 'score' ? `sort-title ${sortOrder}` : 'sort-title asc'}
 								onClick={(e) => sortGoalList(e, 'score')}
+								id='progress-title'
 							>
 								<span className='sortable-label'>
 									<span className='txt-wrap'>{t('progress')}</span> <SortingIcon />

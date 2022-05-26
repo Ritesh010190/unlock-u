@@ -12,12 +12,14 @@ export const Conversation: React.FC<any> = (props) => {
 	const handleOpen = (event: any) => {
 		handleCfrOpen(event, type, kr, okr, selectTab);
 	};
-
+	const keyData = type === 2 ? kr : okr;
+	const id = type === 1 ? okr.goalObjectiveId : keyData.goalKeyId;
 	return (
 		<>
 			<OKRButton
 				handleClick={(e) => handleOpen(e)}
 				className={`conversation-btn`}
+				id={`conv-btn-${id}`}
 				disabled={isConversationDisabled(type, okr, kr)}
 				icon={
 					<Badge

@@ -237,6 +237,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 						<Box className='okr-col1'>
 							<TextField
 								className='add-objective'
+								id='create-objective-field'
 								value={objectiveDetail?.objectiveName}
 								onChange={handleObjectiveNameChange}
 								multiline
@@ -278,7 +279,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 								</Box>
 								<Box className='okr-col3'>
 									<Box className='date-settings'>
-										<Box className='calender-date'>
+										<Box className='calender-date' id={'create-okr-cal-date'}>
 											<DatePicker
 												className='calender-popup'
 												value={objectiveDetail.endDate}
@@ -331,6 +332,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 										? 'settings-btn settings-btn-error'
 										: 'settings-btn'
 								}
+								id='objective-setting-btn'
 								icon={<SettingsIcon />}
 								handleClick={(e) => {
 									props.updateCalloutPanel('');
@@ -352,6 +354,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 							/>
 							<OKRButton
 								className='delete-btn'
+								id='objective-delete-btn'
 								icon={<DeleteIcon />}
 								handleClick={(e) => handleCloseCreateGoal(e, 'delete')}
 								handleOver={(e) => {}}
@@ -377,6 +380,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 								icon={<SettingsIcon />}
 								handleClick={(e) => {}}
 								text={t('attributesLabel')}
+								id='objective-setting-btn'
 							/>
 						</Typography>
 					) : (
@@ -454,6 +458,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 						/> */}
 						<OKRButton
 							className='btn-link'
+							id='save-as-draft'
 							text={t('saveAsDraft')}
 							handleClick={(e: any) => {
 								handleSaveObjective(e, 3);
@@ -462,6 +467,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 						<Typography>{t('orLabel')}</Typography>
 						<OKRButton
 							className='btn-primary'
+							id='create-obj-btn'
 							text={t('createObjective')}
 							disabled={
 								isDisabled() ||

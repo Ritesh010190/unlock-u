@@ -56,11 +56,12 @@ export const Dashboard: React.FC<any> = (props) => {
 	};
 
 	const ProgressCard = (cardDetails: any) => {
-		const { cardName, cardData, cardClassName, cardType } = cardDetails;
+		const { cardName, cardData, cardClassName, cardType, cardId } = cardDetails;
 
 		return (
 			<Box
 				className={cardDashboard[cardType] ? 'progress-card active' : 'progress-card'}
+				id={cardId}
 				onClick={(e) => handleCardClick(e, cardType)}
 			>
 				<Box className='progress-card-top'>
@@ -115,7 +116,7 @@ export const Dashboard: React.FC<any> = (props) => {
 		<>
 			<Box className='progress-cards' id='dashboard'>
 				<Box className='progress-cards-dashboard'>
-					<Box className='progress-main-card'>
+					<Box className='progress-main-card' id='my-progress-card'>
 						<Box className='progress-card-top'>
 							<Box className='progress-card-title'>
 								<Typography variant='h2' className='page-title-large'>
@@ -166,10 +167,34 @@ export const Dashboard: React.FC<any> = (props) => {
 							</Box>
 						</Box>
 					</Box>
-					<ProgressCard cardName={'On Track'} cardData={onTrack} cardType={'onTrack'} cardClassName={'green'} />
-					<ProgressCard cardName={'Lagging'} cardData={lagging} cardType={'lagging'} cardClassName={'yellow'} />
-					<ProgressCard cardName={'At Risk'} cardData={atRisk} cardType={'atRisk'} cardClassName={'red'} />
-					<ProgressCard cardName={'Not Started'} cardData={notStarted} cardType={'notStarted'} cardClassName={'grey'} />
+					<ProgressCard
+						cardName={'On Track'}
+						cardData={onTrack}
+						cardType={'onTrack'}
+						cardClassName={'green'}
+						cardId={'on-track-card'}
+					/>
+					<ProgressCard
+						cardName={'Lagging'}
+						cardData={lagging}
+						cardType={'lagging'}
+						cardClassName={'yellow'}
+						cardId={'lagging-card'}
+					/>
+					<ProgressCard
+						cardName={'At Risk'}
+						cardData={atRisk}
+						cardType={'atRisk'}
+						cardClassName={'red'}
+						cardId={'at-risk-card'}
+					/>
+					<ProgressCard
+						cardName={'Not Started'}
+						cardData={notStarted}
+						cardType={'notStarted'}
+						cardClassName={'grey'}
+						cardId={'not-started-card'}
+					/>
 				</Box>
 				{open && (
 					<ContributorsListPopover

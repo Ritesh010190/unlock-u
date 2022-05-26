@@ -462,6 +462,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 								<Box className='okr-col1'>
 									<TextField
 										className='add-kr'
+										id='create-keyresult-field'
 										value={keyData.keyDescription}
 										onChange={handleKRNameChange}
 										onFocus={handleKRFocus}
@@ -523,7 +524,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 										</Box>
 										<Box className='okr-col3'>
 											<Box className='date-settings'>
-												<Box className='calender-date'>
+												<Box className='calender-date' id={'create-kr-cal-date'}>
 													{keyData.keyDescription && keyData.keyDescription.trim() !== '' ? (
 														<DatePicker
 															value={keyData.dueDate}
@@ -603,6 +604,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 													? 'settings-btn settings-btn-error'
 													: 'settings-btn'
 											}
+											id='kr-setting-btn'
 											handleClick={(e) => {
 												props.updateCalloutPanel && props.updateCalloutPanel('');
 												setTimeout(() => {
@@ -624,6 +626,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 										/>
 										<OKRButton
 											className='delete-btn'
+											id='kr-delete-btn'
 											handleClick={(event) => deleteAddedKR(event, keyData)}
 											icon={<DeleteIcon />}
 											text={t('delete')}
@@ -653,6 +656,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 													handleClick={(e) => {}}
 													icon={<SettingsIcon />}
 													text={t('attributesLabel')}
+													id='kr-setting-btn'
 												/>
 											</Typography>
 										)}

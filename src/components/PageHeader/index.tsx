@@ -151,6 +151,7 @@ export const PageHeader: React.FC<any> = (props) => {
 								disabled={currentUser ? true : false}
 								className='btn-circle-white lockPurple'
 								onClick={() => sendUnlockRequest()}
+								id={'lock-btn'}
 							>
 								<LockIcon />
 							</Button>

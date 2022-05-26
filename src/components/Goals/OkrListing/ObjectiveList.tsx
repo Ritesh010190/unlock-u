@@ -799,7 +799,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 						: 'my-obj-listing-content obj-listing-content'
 				}
 				key={`okr${okr.goalObjectiveId}`}
-				id={`myGoal${okr.goalObjectiveId}`}
+				id={`my-okr-${okr.goalObjectiveId}`}
 				name={'ObjectiveTitle'}
 				style={getItemStyle(snapshot.isDragging, provided.draggableProps?.style)}
 			>
@@ -869,6 +869,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											icon={<RightArrowIcon />}
 											text={`${okr?.myGoalsDetails?.length} ${t('keyResults')}`}
 											handleClick={(e) => expandKeyResult(e, okr, 'expand')}
+											id={`card-toggle-btn-${okr.goalObjectiveId}`}
 										/>
 										{okr.teamName && okr.teamName.length > 0 && !props.teamsOkr && (
 											<Box className='teams-chips'>
@@ -1015,7 +1016,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							</ListItem>
 							<ListItem className='okr-col3'>
 								<Box className='date-settings'>
-									<Box className='calender-date' onClick={handleUserClickOnCard}>
+									<Box className='calender-date' id={`cal-date-${okr.goalObjectiveId}`} onClick={handleUserClickOnCard}>
 										{checkIfOkrList() &&
 										findKrStatusPending(okr) &&
 										(checkOkrOwner(okr) ||
@@ -1186,6 +1187,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																	icon={<ContributorIcon />}
 																	title={t('becomeAContributor')}
 																	handleClick={(event: any) => handleBecomeAContributorClick(event, kr, okr)}
+																	id={`become-a-contributor-${kr.goalKeyId}`}
 																/>
 															</Fragment>
 														) : kr.isContributor &&
@@ -1196,6 +1198,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																	className='alignment-btn'
 																	icon={<AlignedAsContributor />}
 																	title={t('alignedAsContributor')}
+																	id={`aligned-as-contributor-${kr.goalKeyId}`}
 																/>
 															</Fragment>
 														) : (
@@ -1215,6 +1218,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																		handleClick={() =>
 																			setOpenDrawer({ open: true, okr, kr, type: 'accept', KRType: 'WithParent' })
 																		}
+																		id={`accept-btn-${kr.goalKeyId}`}
 																	/>
 																	<OKRButton
 																		className='btn-decline'
@@ -1222,6 +1226,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																		handleClick={() =>
 																			setOpenDrawer({ open: true, okr, kr, type: 'decline', KRType: 'WithParent' })
 																		}
+																		id={`decline-btn-${kr.goalKeyId}`}
 																	/>
 																</Box>
 															</Box>
@@ -1372,7 +1377,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											</ListItem>
 											<ListItem className='okr-col3'>
 												<Box className='date-settings'>
-													<Box className='calender-date'>
+													<Box className='calender-date' id={`cal-date-${kr.goalKeyId}`}>
 														{checkIfOkrList() &&
 														kr.keyDescription &&
 														kr.keyDescription.trim() !== '' &&
@@ -1507,6 +1512,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											handleClick={(e: any) => addNewKeyResult(e, okr)}
 											icon={<AddIconSvg />}
 											text={'Add Key Result'}
+											id={`add-key-btn-${okr.goalObjectiveId}`}
 										/>
 									</Fragment>
 								)}
@@ -1523,6 +1529,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										className='btn-link draft-btn'
 										text={t('saveAsDraft')}
 										handleClick={(e: any) => checkNewKrChanges(e, okr, 3)}
+										id={`save-draft-btn-${okr.goalObjectiveId}`}
 									/>
 									<Typography>{t('orLabel')}</Typography>
 								</Fragment>
@@ -1536,6 +1543,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										icon={<SaveAsDraft />}
 										text={t('saveAsDraft')}
 										handleClick={(e: any) => checkNewKrChanges(e, okr, 3)}
+										id={`save-draft-btn-${okr.goalObjectiveId}`}
 									/>
 									<Typography>{t('orLabel')}</Typography>
 								</Fragment>
@@ -1554,6 +1562,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											text={t('createObjective')}
 											disabled={hasEmptyKr()}
 											handleClick={(e: any) => checkNewKrChanges(e, okr, 2)}
+											id={`save-draft-btn-${okr.goalObjectiveId}`}
 										/>
 									</Box>
 								)}

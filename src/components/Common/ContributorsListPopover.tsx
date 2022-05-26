@@ -398,7 +398,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 									(item: ContributorDetailsProps) =>
 										item &&
 										item.employeeId && (
-											<MenuItem key={`cd${item.employeeId}`}>
+											<MenuItem key={`cd${item.employeeId}`} id={`contributor-detail-${item.employeeId}`}>
 												<Box className='contributordetails-left' onClick={() => onSelectedUser(item)}>
 													<ListItemAvatar className={item.employeeId === userDetail.employeeId ? 'owner-avatar' : ''}>
 														{item.imagePath || item.image ? (

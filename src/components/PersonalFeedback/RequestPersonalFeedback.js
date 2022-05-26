@@ -471,7 +471,7 @@ const RequestPersonalFeedback = (props) => {
 									Newest
 								</Link>
 								<Link
-									id='filter-newest-requestpf'
+									id='filter-oldest-requestpf'
 									className={sortFeedback ? '' : 'active'}
 									onClick={(e) => sortAskFeedbackList(e, false)}
 								>
