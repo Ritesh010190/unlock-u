@@ -2,10 +2,9 @@ import React, { useEffect, useState } from 'react';
 import { Paper, Popper, Grow, ClickAwayListener, List, Box } from '@material-ui/core';
 import { OKRButton } from '../../Common/OKRButton';
 import { KababIcon } from '../../../config/svg/CommonSvgIcon';
-
+import { useTranslation } from 'react-i18next';
 export const PopperMenu: React.FC<any> = (props) => {
 	const {
-		t,
 		anchorEl,
 		handleClose,
 		open,
@@ -19,7 +18,7 @@ export const PopperMenu: React.FC<any> = (props) => {
 
 	const [anchorKebabEl, setAnchorKebabEl] = useState(null);
 	const [openKebabMenu, setOpenKebabMenu] = useState<boolean>(false);
-
+	const { t } = useTranslation();
 	const handleClick = (event: any) => {
 		setAnchorKebabEl(anchorKebabEl ? null : event.currentTarget);
 		setOpenKebabMenu(true);
