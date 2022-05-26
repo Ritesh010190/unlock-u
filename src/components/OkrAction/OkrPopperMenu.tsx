@@ -326,6 +326,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 		const apiData = `sourceType=${sourceType}&sourceId=${sourceId}&employeeId=${selectedUser.employeeId}`;
 		const resp = await props.checkAlignStatus(apiData);
 		const { entity } = resp.data;
+
 		if (entity && entity?.isAligned === false) {
 			setSelectedContributorDetails({
 				...selectedContributorDetails,
@@ -502,22 +503,41 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 							className='kebab-icon'
 							icon={<KebabIcon />}
 							handleClick={handleToggle}
+							id={`kebab-btn-${goalId}`}
 						/>
 					</Badge>
 				) : (
-					<OKRButton title={t('moreOptions')} className='kebab-icon' icon={<KebabIcon />} handleClick={handleToggle} />
+					<OKRButton
+						title={t('moreOptions')}
+						className='kebab-icon'
+						icon={<KebabIcon />}
+						handleClick={handleToggle}
+						id={`kebab-btn-${goalId}`}
+					/>
 				)
 			) : currentUser && userDetail.employeeId !== currentUser.employeeId ? (
 				checkPermission(getPermissionResult.employeePermissions, feedbackModule) ||
 				checkPermission(getPermissionResult.employeePermissions, OneToOneModule) ? (
-					<OKRButton title={t('moreOptions')} className='kebab-icon' icon={<KebabIcon />} handleClick={handleToggle} />
+					<OKRButton
+						title={t('moreOptions')}
+						className='kebab-icon'
+						icon={<KebabIcon />}
+						handleClick={handleToggle}
+						id={`kebab-btn-${goalId}`}
+					/>
 				) : (
 					<></>
 				)
 			) : props.readOnlyView === true ? (
 				<></>
 			) : (
-				<OKRButton title={t('moreOptions')} className='kebab-icon' icon={<KebabIcon />} handleClick={handleToggle} />
+				<OKRButton
+					title={t('moreOptions')}
+					className='kebab-icon'
+					icon={<KebabIcon />}
+					handleClick={handleToggle}
+					id={`kebab-btn-${goalId}`}
+				/>
 			)}
 			<Popper
 				className={poperClassName || 'popper-menu-list okr-list-popper-menu'}

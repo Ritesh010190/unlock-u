@@ -729,6 +729,7 @@ const GivePersonalFeedback = (props) => {
 											<div className='okr-form-action feedback-action'>
 												<Button
 													className='cancel-btn btn-link'
+													id='given-pf-cancel-btn'
 													onClick={(event) => submitRequest(event, 2)}
 													color='primary'
 												>
@@ -736,6 +737,7 @@ const GivePersonalFeedback = (props) => {
 												</Button>
 												<Button
 													className='submitBtn btn-primary'
+													id='given-pf-send-btn'
 													disabled={(formData && formData.isError) || loader}
 													onClick={(event) => submitRequest(event, 1)}
 													color='primary'
@@ -838,6 +840,7 @@ const GivePersonalFeedback = (props) => {
 							<Box className='feedback-message '>
 								<TextField
 									style={{ width: '100%' }}
+									id={'given-feedback-msg'}
 									label={t('givingForMsgLabelPF')}
 									className={'helperText-bottom'}
 									multiline
@@ -859,11 +862,17 @@ const GivePersonalFeedback = (props) => {
 								/>
 							</Box>
 							<div className='okr-form-action feedback-action'>
-								<Button className='cancel-btn btn-link' onClick={(event) => submitRequest(event, 2)} color='primary'>
+								<Button
+									className='cancel-btn btn-link'
+									id={'given-pf-cancel'}
+									onClick={(event) => submitRequest(event, 2)}
+									color='primary'
+								>
 									{t('cancel')}
 								</Button>
 								<Button
 									className='submitBtn btn-primary'
+									id={'given-pf-send'}
 									disabled={(formData && formData.isError) || loader}
 									onClick={(event) => submitRequest(event, 1)}
 									color='primary'
@@ -883,6 +892,7 @@ const GivePersonalFeedback = (props) => {
 							<Box className='search-btn'>
 								<InputBase
 									className={searchFeedback.trim() ? 'Mui-focused' : ''}
+									id='give-pf-search'
 									placeholder={t('giveForSearch')}
 									value={searchFeedback}
 									inputProps={{ 'aria-label': t('OrgHeaderSearch') }}
@@ -910,10 +920,18 @@ const GivePersonalFeedback = (props) => {
 						)}
 						{Boolean(givePFList) && givePFList.length > 0 && (
 							<Box className='sorting-action' display='flex'>
-								<Link className={sortFeedback ? 'active' : ''} onClick={(e) => sortAskFeedbackList(e, true)}>
+								<Link
+									id='filter-newest-givepf'
+									className={sortFeedback ? 'active' : ''}
+									onClick={(e) => sortAskFeedbackList(e, true)}
+								>
 									{t('giveForNewest')}
 								</Link>
-								<Link className={sortFeedback ? '' : 'active'} onClick={(e) => sortAskFeedbackList(e, false)}>
+								<Link
+									id='filter-oldest-givepf'
+									className={sortFeedback ? '' : 'active'}
+									onClick={(e) => sortAskFeedbackList(e, false)}
+								>
 									{t('giveForOldest')}
 								</Link>
 							</Box>
@@ -923,6 +941,7 @@ const GivePersonalFeedback = (props) => {
 						givePFList.map((data) => (
 							<Box
 								key={data.feedbackDetailId}
+								id={`give-pf-list-${data.feedbackDetailId}`}
 								className={
 									Boolean(maxFeedbackRequestId) && data.feedbackDetailId > maxFeedbackRequestId
 										? 'newly-highlighted feedback-comments-area pf-comments-area'
