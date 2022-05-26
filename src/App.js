@@ -10,6 +10,7 @@ import { MsalProvider } from '@azure/msal-react';
 import { msalConfig } from './config/azureAuthConfig';
 import { GAinitialize, GApageView } from './config/utils';
 import './styles/base.scss';
+import Footer from './containers/Footer';
 /**
  * Initialize a PublicClientApplication instance which is provided to the MsalProvider component
  * We recommend initializing this outside of your root component to ensure it is not re-initialized on re-renders
@@ -31,9 +32,13 @@ const App = (props) => {
 		<Fragment>
 			<MsalProvider instance={msalInstance}>
 				<ThemeProvider theme={theme}>
-					{!(window !== window.parent && !window.opener) && <AppRoutes {...props} t={t} />}
-				
-					
+					{!(window !== window.parent && !window.opener) && (
+						<>
+							<AppRoutes {...props} t={t} />
+							<Footer {...props} t={t} />
+						</>
+					)}
+
 					<div className='screenlock-message'>
 						<Box className='screenlock-img'>
 							<img src={ResponsiveImg} alt='responsive' />
