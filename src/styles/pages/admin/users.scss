@@ -19,6 +19,7 @@
 	}
 
 	.user-listing-content {
+		min-height: 92px;
 		position: relative;
 		padding: 1em 0;
 		margin-bottom: -1px;
@@ -103,20 +104,26 @@
 				}
 				&.user-col5 {
 					.user-team-chip {
+						position: relative;
 						max-width: 12em;
-						padding: 0 10px 0 0;
+						padding: 0 10px 0 40px;
 						@include border-radius(12px);
 						font-size: $font-size-h6;
 						.MuiAvatar-root {
+							position: absolute;
+							left: 0;
+							top: -1.4px;
 							margin-top: 0;
 							margin-right: 0.5em;
 							width: 34px;
-							height: 24px;
+							height: 24.8px;
 							margin-left: 0;
 							@include border-radius(12px);
-							position: relative;
 							border: 1.4px solid $color-white;
 							font-size: $font-size-h6;
+						}
+						.MuiChip-label{
+							line-height: $line-height2;
 						}
 					}
 				}
