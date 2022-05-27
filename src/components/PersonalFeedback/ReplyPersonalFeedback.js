@@ -248,7 +248,7 @@ export const ReplyPersonalFeedback = (props) => {
 					</ListItem>
 					<List className='comments-sub-list'>
 						<ListItem>
-							<Box className='feedback-ratings-area' id={`viewPF${data.feedbackDetailId}`}>
+							<Box className='feedback-ratings-area' id={`view-pf-${data.feedbackDetailId}`}>
 								<FormControl variant='outlined' style={{ width: '100%' }}>
 									<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>
 										{`${t('giveForRatedOn')}: `}
@@ -360,6 +360,7 @@ export const ReplyPersonalFeedback = (props) => {
 													style={{ width: '100%' }}
 												>
 													<TextField
+														id={`reply-text-${data.feedbackDetailId}`}
 														placeholder={t('typeMessageHere')}
 														inputProps={{ 'aria-label': t('FeedbackViewAriaLabel') }}
 														onChange={setMessageValue}

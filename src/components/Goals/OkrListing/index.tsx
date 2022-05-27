@@ -1767,6 +1767,7 @@ export const OkrListing: React.FC<any> = (props) => {
 						<Box className='obj-title-wrap'>
 							<Select
 								className='okr-type-select'
+								id='my-okr-selectbox'
 								displayEmpty={true}
 								value={showArchiveList ? 1 : 0}
 								open={openOkrType}
@@ -1791,6 +1792,7 @@ export const OkrListing: React.FC<any> = (props) => {
 									onClick={() => {
 										showHideArchiveList(0);
 									}}
+									id='my-okr-link'
 								>
 									{t('myOkrsLabel')}
 								</MenuItem>
@@ -1800,6 +1802,7 @@ export const OkrListing: React.FC<any> = (props) => {
 										showHideArchiveList(1);
 										scrollTo();
 									}}
+									id='archive-link'
 								>
 									{t('archive')}
 								</MenuItem>

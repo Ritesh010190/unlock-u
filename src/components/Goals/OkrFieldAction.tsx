@@ -83,6 +83,7 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 					{!peopleViewActions && isOnlyEdit === true && (
 						<OKRButton
 							className={`edit-btn ${keyData.edit ? 'edit-active' : ''} `}
+							id={`edit-btn-${id}`}
 							icon={<EditIcon />}
 							title={'Edit'}
 							handleClick={(e: any) => handleListAction(e, okr, kr, type)}
@@ -91,6 +92,7 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 					{!peopleViewActions && !isOnlyEdit && (
 						<OKRButton
 							className={`edit-btn ${keyData.edit ? 'edit-active' : ''} `}
+							id={`edit-btn-${id}`}
 							icon={<EditIcon />}
 							title={'Edit'}
 							handleClick={(e: any) => handleListAction(e, okr, kr, type)}
@@ -99,6 +101,7 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 					{!peopleViewActions && !isOnlyEdit && (
 						<OKRButton
 							className={settingBtnclassName ? settingBtnclassName : 'settings-btn'}
+							id={`setting-btn-${id}`}
 							icon={<SettingsIcon />}
 							title={`${type === 1 ? 'Objective Attributes' : 'Key Result Attributes'}`}
 							handleClick={(e: any) => {
@@ -116,6 +119,7 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 					)}
 					<OKRButton
 						className={`task-btn`}
+						id={`task-btn-${id}`}
 						icon={<TasksIcon />}
 						title={
 							(type === 2 ? kr.totalTask : okr.totalTask) === 0
@@ -129,6 +133,7 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 					/>
 					<OKRButton
 						className={`note-btn`}
+						id={`note-btn-${id}`}
 						icon={<NotesIcon />}
 						title={t('notesNumberText', { toalNotes: type === 2 ? kr.totalNotes : okr.totalNotes })}
 						handleClick={(e: any) => handleOpen(e, 'notes')}

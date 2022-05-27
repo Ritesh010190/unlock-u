@@ -138,6 +138,7 @@ export const TeamsOkr: React.FC<any> = (props) => {
 															onClick={() => {
 																nodeClicked(item);
 															}}
+															id={`team-list-row-${item.id}`}
 														>
 															{item.membersCount === undefined || parseInt(item.membersCount) === 0 ? (
 																<Tooltip arrow title={t('teamsZeroMember')}>
@@ -165,6 +166,7 @@ export const TeamsOkr: React.FC<any> = (props) => {
 																	onClick={() => {
 																		nodeClicked(item);
 																	}}
+																	id={`team-list-row-${item.id}`}
 																>
 																	{item.membersCount === undefined || parseInt(item.membersCount) === 0 ? (
 																		<Tooltip arrow title={t('teamsZeroMember')}>
@@ -264,7 +266,7 @@ export const TeamsOkr: React.FC<any> = (props) => {
 													arrow
 													title={!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? 'Edit' : ''}
 												>
-													<span className='edit-tree' onClick={callTreeNodes}>
+													<span className='edit-tree' id='eidt-team-tree' onClick={callTreeNodes}>
 														<EditTreeIcon />
 													</span>
 												</Tooltip>

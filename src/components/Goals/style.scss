@@ -163,7 +163,8 @@
 		.contributor-list {
 			.MuiAvatarGroup-avatar {
 				margin-right: 5px;
-				&.MuiAvatar-colorDefault {
+				&.MuiAvatar-colorDefault,
+				&.MuiAvatarGroup-avatar {
 					&:nth-child(3) {
 						width: 30px;
 						height: 30px;
@@ -171,13 +172,29 @@
 						color: $color-tags;
 						z-index: 2 !important;
 						font-size: 14px;
+						border: 1.4px solid $color-bg-teamstag !important;
+					}
+					&:nth-child(5) {
+						z-index: 17 !important;
+					}
+					&:nth-child(6) {
+						z-index: 18 !important;
+					}
+					&:nth-child(7) {
+						z-index: 19 !important;
+					}
+					&:nth-child(8) {
+						z-index: 20 !important;
+					}
+					&:nth-child(9) {
+						z-index: 21 !important;
 					}
 					&:nth-child(10) {
 						width: 18px;
 						height: 18px;
 						background-color: $color-primary1;
 						color: $color-white;
-						z-index: 17 !important;
+						z-index: 22 !important;
 						font-size: $font-size-subtitle2;
 						font-weight: $font-weight-bold;
 					}
@@ -198,6 +215,7 @@
 						width: auto;
 						height: 18px;
 						margin-top: 1px;
+						border: 0px;
 					}
 					&:nth-child(3) {
 						width: 30px !important;
@@ -207,6 +225,7 @@
 						z-index: 2 !important;
 						font-size: $font-size-h5 !important;
 						@include border-radius(50%!important);
+						border: 1.4px solid $color-bg-teamstag !important;
 					}
 				}
 			}
