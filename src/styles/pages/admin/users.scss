@@ -209,7 +209,7 @@
 		.MuiTypography-body2 {
 			color: $color-secondary1 !important;
 			line-height: $line-height2;
-			text-transform: uppercase;
+			text-transform: capitalize;
 		}
 		.MuiSelect-select {
 			min-height: 20px;
@@ -611,3 +611,15 @@
 		}
 	}
 }
+.okr-default-dropdown{
+	&.user-number-dropdown {
+		.MuiMenu-list{
+			.MuiListItem-root{
+				padding: 0 0.5em;
+				@include justify-content(center);
+				height: 2.25em;
+			}
+		}
+	}
+}
+
