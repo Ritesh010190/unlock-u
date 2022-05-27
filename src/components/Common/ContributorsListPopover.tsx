@@ -294,7 +294,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 							}`}
 						>
 							{loginUserAvatar && (
-								<MenuItem>
+								<MenuItem id={`login-contributor-${loginUserAvatar.employeeId}`}>
 									<Box className='contributordetails-left ' onClick={() => onSelectedUser(loginUserAvatar)}>
 										<ListItemAvatar
 											className={
@@ -506,7 +506,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 									virtualAlignmentListPopUp.map(
 										(item: any) =>
 											item && (
-												<MenuItem>
+												<MenuItem id={`virtual-card-${item}`}>
 													<Box className='contributordetails-left' onClick={() => onSelectedUser(item)}>
 														<Box className='user-info'>
 															<Box className='user-img'>
@@ -587,6 +587,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 								}}
 								className='btn-link'
 								text={t('viewAll')}
+								id={'view-all-btn'}
 							/>
 						</Box>
 					)}

@@ -375,7 +375,7 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 													{byTypes &&
 														byTypes.length > 0 &&
 														byTypes.map((item: any, index: number) => (
-															<ListItem key={index}>
+															<ListItem key={index} id={`type-filter-list-${index}`}>
 																<FormControlLabel
 																	control={
 																		<Checkbox
@@ -407,7 +407,7 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 												filterObjs &&
 												filterObjs.length > 0 &&
 												filterObjs.map((item: any, index: number) => (
-													<ListItem key={index}>
+													<ListItem key={index} id={`prog-filter-list-${index}`}>
 														<FormControlLabel
 															control={
 																<Checkbox

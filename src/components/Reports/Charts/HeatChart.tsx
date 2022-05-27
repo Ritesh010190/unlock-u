@@ -68,6 +68,7 @@ const HeatChart: React.FC<any> = (props: any) => {
 							onClick={(e: any) => {
 								handleOpen(e, item);
 							}}
+							id={`team-card-${index}`}
 						>
 							<Box className={`${getProgressClass(item.teamProgress)} team-report-card`}>
 								<Typography variant='h3'>{item.teamProgress}%</Typography>

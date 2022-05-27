@@ -51,12 +51,13 @@ export const TeamsDashboard: React.FC<any> = (props) => {
 	};
 
 	const ProgressCard = (cardDetails: any) => {
-		const { cardName, cardData, cardClassName, cardType } = cardDetails;
+		const { cardName, cardData, cardClassName, cardType, cardId } = cardDetails;
 
 		return (
 			<Box
 				className={cardDashboard[cardType] ? 'progress-card active' : 'progress-card'}
 				onClick={(e) => handleCardClick(e, cardType)}
+				id={cardId}
 			>
 				<Box className='progress-card-top'>
 					{cardData && cardData[0] && cardData[0].score ? (
@@ -105,7 +106,7 @@ export const TeamsDashboard: React.FC<any> = (props) => {
 		event.preventDefault();
 		event.stopPropagation();
 		const { employeeId } = userDetail;
-		_team.employeeId = _team.leaderEmployeeId
+		_team.employeeId = _team.leaderEmployeeId;
 		if (employeeId !== teamsOKR?.leaderDetails?.employeeId) {
 			setLocalStorageItem('currentUser', JSON.stringify(_team || userDetail));
 			// setting redirect url for dashboard teamsOkr tab
@@ -124,7 +125,7 @@ export const TeamsDashboard: React.FC<any> = (props) => {
 	};
 	return (
 		<Box className='progress-cards team-progress-cards' id='dashboard'>
-			<Box className='okr-tabpanel-card'>
+			<Box className='okr-tabpanel-card' id='team-progress-card'>
 				<Box className='okr-tabpanel-card-top'>
 					<Box className='user-info user-team-info'>
 						<Box className='user-img'>
@@ -225,19 +226,28 @@ export const TeamsDashboard: React.FC<any> = (props) => {
 				cardName={'On Track'}
 				cardData={teamsOKRDetails?.onTrack}
 				cardClassName={'green'}
+				cardId={'team-on-track-card'}
 			/>
 			<ProgressCard
 				cardType={'lagging'}
 				cardName={'Lagging'}
 				cardData={teamsOKRDetails?.lagging}
 				cardClassName={'yellow'}
+				cardId={'team-lagging-card'}
 			/>
-			<ProgressCard cardType={'atRisk'} cardName={'At Risk'} cardData={teamsOKRDetails?.atRisk} cardClassName={'red'} />
+			<ProgressCard
+				cardType={'atRisk'}
+				cardName={'At Risk'}
+				cardData={teamsOKRDetails?.atRisk}
+				cardClassName={'red'}
+				cardId={'team-at-risk-card'}
+			/>
 			<ProgressCard
 				cardType={'notStarted'}
 				cardName={'Not Started'}
 				cardData={teamsOKRDetails?.notStarted}
 				cardClassName={'grey'}
+				cardId={'team-not-started-card'}
 			/>
 		</Box>
 	);

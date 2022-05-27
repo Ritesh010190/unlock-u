@@ -54,6 +54,7 @@ interface UserAvatarGroupProps {
 	getPermissionResult?: any;
 	tooltipText?: string;
 	buttonType?: string;
+	kr?: any;
 }
 
 export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
@@ -90,6 +91,7 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 		getPermissionResult,
 		tooltipText,
 		buttonType,
+		kr,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -122,6 +124,7 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 			onEditHeaderclick(e);
 		}
 	};
+
 	return (
 		<Box className='contributors'>
 			<Box
@@ -262,6 +265,7 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 					handleClick={handleAddUserClick}
 					disabled={isButtonDisable}
 					buttonType={buttonType}
+					id={`assign-contributor-btn-${kr.goalKeyId}`}
 				/>
 			) : (
 				<></>

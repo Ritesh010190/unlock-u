@@ -1103,6 +1103,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									}
 									key={'kr_list' + kr.goalKeyId}
 									onClick={(e) => handleUserClickOnCard(e)}
+									id={`kr-list-${kr.goalKeyId}`}
 								>
 									<Box className='my-obj-listing-inner'>
 										<List component='ul'>
@@ -1301,6 +1302,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																? kr.contributors.filter((itemKR: any) => !itemKR.isSource)
 																: []
 														}
+														kr={kr}
 														addButtonClassName='grey-out-section'
 														avatarClassName=''
 														isButtonVisible={
@@ -1342,6 +1344,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																? kr.contributors.filter((itemKR: any) => !itemKR.isSource)
 																: []
 														}
+														kr={kr}
 														addButtonClassName='grey-out-section'
 														avatarClassName=''
 														isButtonVisible={
