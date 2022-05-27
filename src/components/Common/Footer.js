@@ -10,7 +10,7 @@ export default function FooterComponent(props) {
 		if (props.listOkrStatusSuccess === 'success') {
 			const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 			setIsPFOpened(true);
-			setUserDetail({ username: userDetail?.employeeId });
+			setUserDetail({ username: userDetail?.emailId });
 		}
 	}, [props.listOkrStatusSuccess]);
 
