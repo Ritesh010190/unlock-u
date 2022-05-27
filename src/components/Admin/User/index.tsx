@@ -518,7 +518,7 @@ export const User: React.FC<any> = (props) => {
 							onChangeRowsPerPage={handleChangeRowsPerPage}
 							SelectProps={{
 								MenuProps: {
-									PopoverClasses: { paper: 'okr-default-dropdown' },
+									PopoverClasses: { paper: 'okr-default-dropdown user-number-dropdown' },
 								},
 							}}
 						/>

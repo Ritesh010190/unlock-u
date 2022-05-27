@@ -3,8 +3,11 @@
 .create-okr-card {
 	.obj-progress {
 		width: 100%;
-		max-width: 170px;
+		max-width: calc(100% - 40px);
 		min-height: 60px;
+		> .kr-progress{
+			max-width: 100%!important;
+		}
 		button {
 			padding: 0;
 			border: none;
