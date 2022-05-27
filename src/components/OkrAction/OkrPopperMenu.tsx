@@ -536,7 +536,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 					className='kebab-icon'
 					icon={<KebabIcon />}
 					handleClick={handleToggle}
-					id={`kebab-btn-${goalId}`}
+					id={`kebab-btn-${goalId || okr?.employeeId}`}
 				/>
 			)}
 			<Popper
@@ -856,6 +856,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 														handleAcceptDeclineClick(true, okr, kr, 'accept', KRType);
 													}}
 													key={'accept-okr'}
+													id={`accept-okr-${okr?.goalKeyId || keyData?.goalKeyId}`}
 												>
 													<ListItemIcon>
 														<AcceptIcon />
@@ -869,6 +870,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 														setOpenMenu(false);
 														handleAcceptDeclineClick(true, okr, kr, 'decline', KRType);
 													}}
+													id={`decline-okr-${okr?.goalKeyId || keyData?.goalKeyId}`}
 												>
 													<ListItemIcon>
 														<DeclineIcon />

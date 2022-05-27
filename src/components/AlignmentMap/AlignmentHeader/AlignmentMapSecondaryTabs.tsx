@@ -43,6 +43,7 @@ export const AlignmentMapSecondaryTabs: React.FC<any> = (props) => {
 					<ListItem className={tabFilter === 'relaxed' ? 'active' : ''} key={'relaxed'}>
 						<OKRButton
 							icon={<RelaxedIcon />}
+							id={'okr-view-relaxed'}
 							title={t('relaxed')}
 							handleClick={(e) => {
 								setTabFilter('relaxed');
@@ -57,6 +58,7 @@ export const AlignmentMapSecondaryTabs: React.FC<any> = (props) => {
 					<ListItem className={tabFilter === 'compact' ? 'active' : ''} key={'compact'}>
 						<OKRButton
 							icon={<CompactIcon />}
+							id={'okr-view-compact'}
 							title={t('compact')}
 							handleClick={() => {
 								setTabFilter('compact');
@@ -71,6 +73,7 @@ export const AlignmentMapSecondaryTabs: React.FC<any> = (props) => {
 					<ListItem className={tabFilter === 'ultracompact' ? 'active' : ''} key={'ultracompact'}>
 						<OKRButton
 							icon={<UltraCompactIcon />}
+							id={'okr-view-ultra-compact'}
 							title={t('ultraCompact')}
 							handleClick={() => {
 								setTabFilter('ultracompact');
@@ -89,6 +92,7 @@ export const AlignmentMapSecondaryTabs: React.FC<any> = (props) => {
 					<ListItem className={tabFilter === 'peoplerelaxed' ? 'active' : ''} key={'peoplerelaxed'}>
 						<OKRButton
 							icon={<RelaxedIcon />}
+							id={'ppl-view-relaxed'}
 							title={t('relaxed')}
 							handleClick={(e) => {
 								setTabFilter('peoplerelaxed');
@@ -99,6 +103,7 @@ export const AlignmentMapSecondaryTabs: React.FC<any> = (props) => {
 					<ListItem className={tabFilter === 'peoplecompact' ? 'active' : ''} key={'peoplecompact'}>
 						<OKRButton
 							icon={<CompactIcon />}
+							id={'ppl-view-compact'}
 							title={t('compact')}
 							handleClick={() => {
 								setTabFilter('peoplecompact');
@@ -109,6 +114,7 @@ export const AlignmentMapSecondaryTabs: React.FC<any> = (props) => {
 					<ListItem className={tabFilter === 'peopleultracompact' ? 'active' : ''} key={'peopleultracompact'}>
 						<OKRButton
 							icon={<UltraCompactIcon />}
+							id={'ppl-view-ultracompact'}
 							title={t('ultraCompact')}
 							handleClick={() => {
 								setTabFilter('peopleultracompact');
@@ -163,6 +169,7 @@ export const AlignmentMapSecondaryTabs: React.FC<any> = (props) => {
 						<OKRButton
 							key='okrView'
 							className={tabButtonFilter === 'okrView' ? 'active' : ''}
+							id={'okr-view-btn'}
 							text={t('oKRView')}
 							handleClick={() => {
 								setTabButtonFilter('okrView');
@@ -175,6 +182,7 @@ export const AlignmentMapSecondaryTabs: React.FC<any> = (props) => {
 						<OKRButton
 							key='peopleView'
 							className={tabButtonFilter !== 'okrView' ? 'active' : ''}
+							id={'ppl-view-btn'}
 							text={t('peopleView')}
 							handleClick={() => {
 								setTabButtonFilter('peopleView');

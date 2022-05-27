@@ -102,6 +102,7 @@ export const HeaderTabs: React.FC<any> = (props) => {
 							onClick={() => {
 								handleClose('All');
 							}}
+							id='all-teams'
 						>
 							<ListItemAvatar>
 								<Avatar className='all-team team-avatar-small'>
@@ -117,6 +118,7 @@ export const HeaderTabs: React.FC<any> = (props) => {
 									onClick={() => {
 										handleClose(team.teamId);
 									}}
+									id={`leading-teams-${team?.teamId}`}
 								>
 									<ListItemAvatar>
 										{team.teamLogo ? (

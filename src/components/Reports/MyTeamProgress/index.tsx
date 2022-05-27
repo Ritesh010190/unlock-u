@@ -289,7 +289,7 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 			<Box className='reports-head'>
 				<Box className='reports-head-left'>
 					<Typography variant='h2'>{t('myOkrProgressReportLabel')}</Typography>
-					<HeaderTooltip tooltipText={t('okrProgressReportTooltipText')} />
+					<HeaderTooltip tooltipText={t('okrProgressReportTooltipText')} btnId={'my-team-prg-tooltip'} />
 				</Box>
 				<Box className='reports-head-right'>
 					<ReportFilter
@@ -306,6 +306,7 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 						filterSelectionError={filterSelectionError}
 						anchorEl={anchorEl}
 						isFilterChanged={isFilterChanged}
+						filterId={'my-team'}
 					/>
 				</Box>
 			</Box>
