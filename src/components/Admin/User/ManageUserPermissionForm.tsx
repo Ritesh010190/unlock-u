@@ -20,6 +20,7 @@ export const ManageUserPermissionForm: React.FC<any> = (props) => {
 		permissionsTree,
 		rolesOptions,
 		handleRoleChangeDropDown,
+		getUserPermissionsStatus
 	} = props;
 
 	const { t } = useTranslation();
@@ -83,7 +84,7 @@ export const ManageUserPermissionForm: React.FC<any> = (props) => {
 								noOptionsMessage={<NoSearchRecord />}
 								fetchAsyncData={false}
 								isSingleSelection={false}
-								performSearch={() => {}}
+								performSearch={() => { }}
 								closeMenuOnSelect={true}
 								labelTemplate={'onlyLabel'}
 								isMulti={false}
@@ -106,80 +107,84 @@ export const ManageUserPermissionForm: React.FC<any> = (props) => {
 								{t('resetAllLabel')}
 							</Link>
 						</Box>
-						<Box className='permission-collapsible'>
-							{permissionsTree &&
-								permissionsTree.length > 0 &&
-								permissionsTree.map((role: any, roleIndex: number) => (
-									<Box
-										key={roleIndex}
-										className={`permission-collapsible-body ${
-											open.permissionOpen && open.id === role.moduleId ? 'expand-row' : ''
-										}`}
-									>
-										<Box className='permission-collapsible-head'>
-											<Box className='permission-collapsible-head-content'>
-												<Box className='rotating-arrow' onClick={(e) => handleManagePermission(e, role.moduleId)}>
-													<RightArrowIcon />
-												</Box>
-												<Checkbox
-													key={role.moduleId}
-													checkedIcon={<CheckedIcon />}
-													aria-label='Permission Checkbox'
-													indeterminate={role.isActive === null}
-													indeterminateIcon={<UnCheckedIcon />}
-													checked={role.isActive}
-													onChange={(e) => handleChangeModule(e, roleIndex)}
-													icon={<PartialCheckedIcon />}
-												/>
-												<Box>
-													<Typography variant='body1'>
-														{role.moduleName}
-														{role.isIndividual && (
-															<sup>
-																<StarIcon />
-															</sup>
-														)}
-													</Typography>
-													<Typography className='subtitle3'>{role.description}</Typography>
-												</Box>
-											</Box>
-											<Box onClick={(e) => stopBubbling(e)}>
-												{role.isIndividual && (
-													<OKRButton
-														className='reset-btn'
-														handleClick={(e) => handleModuleReset(e, role.moduleId)}
-														icon={<ResetIcon />}
-													/>
-												)}
-											</Box>
-										</Box>
-										<Collapse
-											className='permission-collapsible-content'
-											in={open.permissionOpen && open.id === role.moduleId}
-											timeout='auto'
-											unmountOnExit
+						{props.getUserPermissionsStatus === 'success' ?
+							<Box className='permission-collapsible'>
+								{permissionsTree &&
+									permissionsTree.length > 0 &&
+									permissionsTree.map((role: any, roleIndex: number) => (
+										<Box
+											key={roleIndex}
+											className={`permission-collapsible-body ${open.permissionOpen && open.id === role.moduleId ? 'expand-row' : ''
+												}`}
 										>
-											<List>
-												{role.permissions.length > 0 &&
-													role.permissions.map((permission: any, permissionIndex: number) => (
-														<ListItem>
-															<Checkbox
-																key={permission.permissionId}
-																checkedIcon={<CheckedIcon />}
-																icon={<PartialCheckedIcon />}
-																aria-label='Permission Checkbox'
-																checked={permission.isActive}
-																disabled={!permission.isEditable}
-																onChange={(e) => handleChangePermissions(e, roleIndex, permissionIndex)}
-															/>
-															<Typography>{permission.permissionName}</Typography>
-														</ListItem>
-													))}
-											</List>
-										</Collapse>
-									</Box>
-								))}
-						</Box>
+											<Box className='permission-collapsible-head'>
+												<Box className='permission-collapsible-head-content'>
+													<Box className='rotating-arrow' onClick={(e) => handleManagePermission(e, role.moduleId)}>
+														<RightArrowIcon />
+													</Box>
+													<Checkbox
+														key={role.moduleId}
+														checkedIcon={<CheckedIcon />}
+														aria-label='Permission Checkbox'
+														indeterminate={role.isActive === null}
+														indeterminateIcon={<UnCheckedIcon />}
+														checked={role.isActive}
+														onChange={(e) => handleChangeModule(e, roleIndex)}
+														icon={<PartialCheckedIcon />}
+													/>
+													<Box>
+														<Typography variant='body1'>
+															{role.moduleName}
+															{role.isIndividual && (
+																<sup>
+																	<StarIcon />
+																</sup>
+															)}
+														</Typography>
+														<Typography className='subtitle3'>{role.description}</Typography>
+													</Box>
+												</Box>
+												<Box onClick={(e) => stopBubbling(e)}>
+													{role.isIndividual && (
+														<OKRButton
+															className='reset-btn'
+															handleClick={(e) => handleModuleReset(e, role.moduleId)}
+															icon={<ResetIcon />}
+														/>
+													)}
+												</Box>
+											</Box>
+											<Collapse
+												className='permission-collapsible-content'
+												in={open.permissionOpen && open.id === role.moduleId}
+												timeout='auto'
+												unmountOnExit
+											>
+												<List>
+													{role.permissions.length > 0 &&
+														role.permissions.map((permission: any, permissionIndex: number) => (
+															<ListItem>
+																<Checkbox
+																	key={permission.permissionId}
+																	checkedIcon={<CheckedIcon />}
+																	icon={<PartialCheckedIcon />}
+																	aria-label='Permission Checkbox'
+																	checked={permission.isActive}
+																	disabled={!permission.isEditable}
+																	onChange={(e) => handleChangePermissions(e, roleIndex, permissionIndex)}
+																/>
+																<Typography>{permission.permissionName}</Typography>
+															</ListItem>
+														))}
+												</List>
+											</Collapse>
+										</Box>
+									))}
+							</Box>
+							: <Box textAlign='center' paddingTop={5}>
+								<Typography>{t('loading')}</Typography>
+							</Box>
+						}
 					</Box>
 				</Box>
 			</Box>
