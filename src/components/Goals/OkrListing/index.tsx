@@ -1620,16 +1620,19 @@ export const OkrListing: React.FC<any> = (props) => {
 							} else {
 								
 								const getOKRDetailresponseAPI = getOKRDetail.data.messageList;
-								const getOKRDetailkeys = Object.keys(getOKRDetailresponseAPI);
 								const getKRDetailresponseAPI = getKRDetail.data.messageList;
-								const getKRDetailkeys = Object.keys(getKRDetailresponseAPI);
-								const messagesGoal = getOKRDetailkeys.map((item) => getOKRDetailresponseAPI[item]);
-								const messagesKR = getKRDetailkeys.map((item) => getKRDetailresponseAPI[item]);
-								console.log(messagesGoal, messagesKR);
+								const messagesGoal = Object.keys(getOKRDetailresponseAPI).map((item) => getOKRDetailresponseAPI[item]);
+								const messagesKR = Object.keys(getKRDetailresponseAPI).map((item) => getKRDetailresponseAPI[item]);
+								let errorMessage = []
+								if(messagesGoal.length > 0){
+									errorMessage =  messagesGoal
+								}else if(messagesKR.length > 0){
+									errorMessage =  messagesKR
+								}
 								setModalProps({
 									open: true,
 									type: 'AcceptKR',
-									message: t('actionAlreadyTaken'),
+									message: errorMessage,
 									module: 'user',
 									isCancel: true,
 									moduleType: 1,

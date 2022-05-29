@@ -120,6 +120,7 @@ export const BulkUserEdit: React.FC<any> = (props) => {
 		if (response.data.status === Enums.STATUS_SUCCESS) {
 			// Handle Success
 			handleAPImessages(response.data.messageList, 'success');
+			props.getLicenseDetails();
 			resetListing();
 		} else if (response.data.status === Enums.STATUS_BAD_REQUEST) {
 			handleAPImessages(response.data.messageList, 'error');
