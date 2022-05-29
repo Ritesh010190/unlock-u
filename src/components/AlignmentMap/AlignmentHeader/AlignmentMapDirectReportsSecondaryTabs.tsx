@@ -29,6 +29,7 @@ export const AlignmentMapDirectReportsSecondaryTabs: React.FC<any> = (props) => 
 					<ListItem className={tabFilter === 'relaxed' ? 'active' : ''} key={'relaxed'}>
 						<OKRButton
 							icon={<RelaxedIcon />}
+							id={'direct-report-relaxed'}
 							title={t('relaxed')}
 							handleClick={(e) => {
 								setTabFilter('relaxed');
@@ -39,6 +40,7 @@ export const AlignmentMapDirectReportsSecondaryTabs: React.FC<any> = (props) => 
 					<ListItem className={tabFilter === 'compact' ? 'active' : ''} key={'compact'}>
 						<OKRButton
 							icon={<CompactIcon />}
+							id={'direct-report-compact'}
 							title={t('compact')}
 							handleClick={() => {
 								setTabFilter('compact');
@@ -49,6 +51,7 @@ export const AlignmentMapDirectReportsSecondaryTabs: React.FC<any> = (props) => 
 					<ListItem className={tabFilter === 'ultracompact' ? 'active' : ''} key={'ultracompact'}>
 						<OKRButton
 							icon={<UltraCompactIcon />}
+							id={'direct-report-ultracompact'}
 							title={t('ultraCompact')}
 							handleClick={() => {
 								setTabFilter('ultracompact');
@@ -68,7 +71,12 @@ export const AlignmentMapDirectReportsSecondaryTabs: React.FC<any> = (props) => 
 						<Typography variant='body2'>
 							{getCount} {t('NudgeOrTalk')}
 						</Typography>
-						<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={() => setGetCount(0)} />
+						<OKRButton
+							id={'nudge-cancel-btn'}
+							className='cancel-btn'
+							icon={<CancelIcon />}
+							handleClick={() => setGetCount(0)}
+						/>
 					</Box>
 				</Box>
 			)}

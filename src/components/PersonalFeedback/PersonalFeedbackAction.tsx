@@ -192,7 +192,7 @@ export const PersonalFeedbackAction: React.FC<any> = (props) => {
 		<Fragment>
 			{!feedbackRedirection && (
 				<Fragment>
-					<Button onClick={handlePopoverOpen} className='people-feedback-btn'>
+					<Button onClick={handlePopoverOpen} className='people-feedback-btn' id='feedback-more-btn'>
 						{t('more')}
 						<DownFilledArrow />
 					</Button>
@@ -212,6 +212,7 @@ export const PersonalFeedbackAction: React.FC<any> = (props) => {
 											{props.peopleAlignmentMap && [
 												currentUser && currentUser.objectivesCount > 0 && currentUser.keyResultCount > 0 && (
 													<MenuItem
+														id='ppl-view-okr-btn'
 														onClick={(e) => {
 															e.preventDefault();
 															e.stopPropagation();
@@ -226,6 +227,7 @@ export const PersonalFeedbackAction: React.FC<any> = (props) => {
 													</MenuItem>
 												),
 												<MenuItem
+													id='ppl-nudge-person-btn'
 													onClick={(e) => {
 														e.preventDefault();
 														e.stopPropagation();
@@ -239,19 +241,19 @@ export const PersonalFeedbackAction: React.FC<any> = (props) => {
 													<ListItemText primary={t('nudgePerson')} />
 												</MenuItem>,
 											]}
-											<MenuItem onClick={(e) => openDrawer(e, 'askPersonalFeedback')}>
+											<MenuItem id='ppl-ask-pf-btn' onClick={(e) => openDrawer(e, 'askPersonalFeedback')}>
 												<ListItemIcon>
 													<AskFeedbackIcon />
 												</ListItemIcon>
 												<ListItemText primary={t('askFeedbackPF')} />
 											</MenuItem>
-											<MenuItem onClick={(e) => openDrawer(e, 'givePersonalFeedback')}>
+											<MenuItem id='ppl-give-pf-btn' onClick={(e) => openDrawer(e, 'givePersonalFeedback')}>
 												<ListItemIcon>
 													<GiveFeedbackIcon />
 												</ListItemIcon>
 												<ListItemText primary={t('giveFeedbackPF')} />
 											</MenuItem>
-											<MenuItem onClick={(e) => openDrawer(e, 'requestOneOnOne')}>
+											<MenuItem id='ppl-req-one-btn' onClick={(e) => openDrawer(e, 'requestOneOnOne')}>
 												<ListItemIcon>
 													<RequestOneOnOneIcon />
 												</ListItemIcon>

@@ -307,7 +307,7 @@ const TeamEngagementReport: React.FC<any> = (props: any) => {
 			<Box className='reports-head'>
 				<Box className='reports-head-left'>
 					<Typography variant='h2'>{headTitle}</Typography>
-					<HeaderTooltip tooltipText={headTitleTooltip} />
+					<HeaderTooltip tooltipText={headTitleTooltip} btnId={'team-eng-reports-tooltip'} />
 				</Box>
 				<Box className='reports-head-right'>
 					{leadingTeams && leadingTeams.length > 1 && (
@@ -325,6 +325,7 @@ const TeamEngagementReport: React.FC<any> = (props: any) => {
 							filterSelectionError={filterSelectionError}
 							anchorEl={anchorEl}
 							isFilterChanged={isFilterChanged}
+							filterId={'team-eng'}
 						/>
 					)}
 				</Box>

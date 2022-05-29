@@ -39,6 +39,7 @@ export const QuesAns: React.FC<any> = (props) => {
 							text={t('editResponses')}
 							className={'btn-link'}
 							disabled={isEdit}
+							id={'edit-res-btn'}
 						></OKRButton>
 					)}
 				</Box>
@@ -96,6 +97,7 @@ export const QuesAns: React.FC<any> = (props) => {
 												className={currentDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit ? 'inactive' : ''}
 												disabled={currentDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit}
 												onChange={(e) => handleQuestionChange(e, item, index)}
+												id={`question-${index}`}
 											/>
 										) : (
 											<Typography variant='body2'>{item.checkInDetails ? item.checkInDetails : '--'}</Typography>
@@ -120,6 +122,7 @@ export const QuesAns: React.FC<any> = (props) => {
 								className='btn-primary'
 								disabled={currentDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit}
 								text={currentDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit ? t('submitted') : t('submit')}
+								id={'ques-submit-btn'}
 							/>
 						</Box>
 					</Box>

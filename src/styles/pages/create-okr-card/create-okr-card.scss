@@ -127,9 +127,12 @@
 				@include justify-content(space-between);
 				@include align-items(center);
 				padding-right: 1.5em;
+				.obj-progress{
+					max-width: calc(100% - 16px);
+				}
 				.kr-progress {
 					width: 100%;
-					max-width: 170px;
+					max-width: calc(100% - 40px);
 					padding-top: 2em;
 				}
 			}

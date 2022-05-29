@@ -64,7 +64,7 @@ export const PeopleHeader: React.FC<any> = (props) => {
 				<Box className='view-people-details'>
 					<Box className='back-to-main'>
 						<Typography>
-							<Link onClick={goBack}>
+							<Link onClick={goBack} id='back-btn'>
 								<BackArrow /> {isTeamHeader ? t('backToOrgMap') : t('back')}
 							</Link>{' '}
 							{t('watchingObjective', { name: currentUser.firstName })}
