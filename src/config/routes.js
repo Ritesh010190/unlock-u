@@ -230,7 +230,7 @@ export default function AppRoutes(props) {
 						goalType: goalType,
 						goalId: goalId,
 						employeeId: employeeId,
-					}),
+					})
 				);
 			}
 			// setLocalStorageItem('empId', empId);
