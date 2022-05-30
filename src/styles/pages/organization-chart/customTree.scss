@@ -163,6 +163,7 @@
 				}
 			}
 			.card-head-action {
+				height: 34px;
 				@include flex;
 				@include justify-content(flex-end);
 				button {
