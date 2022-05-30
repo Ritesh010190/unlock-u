@@ -180,8 +180,10 @@
 		}
 	}
 	.user-count-txt {
-		@include flex;
-		@include align-items(center);
+		span{
+			@include flex;
+			@include align-items(center);
+		}
 		svg {
 			margin-right: 0.2em;
 			width: 1em;
