@@ -159,9 +159,9 @@ export default function usersReducer(state = INITIAL_STATE, action) {
 			return {
 				...state,
 				listUserPending: false,
-	listUsersSuccess: false,
-	listUsersResult: [],
-	listUsersError: '',
+				listUsersSuccess: false,
+				listUsersResult: [],
+				listUsersError: '',
 			};
 		}
 		default:
