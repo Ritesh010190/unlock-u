@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Fragment } from 'react';
 import {
 	Typography,
 	Card,
@@ -15,7 +15,7 @@ import { getUserName } from '../../../config/utils';
 import { useTranslation } from 'react-i18next';
 import { checkPermission } from '../../../config/rolePermission';
 import { deleteTeams, teamsPermissionModule } from '../AdminConstant';
-import { Fragment } from 'react';
+import { createTeams, editMainOrganization } from '../AdminConstant';
 
 const OrganizationChart = (props) => {
 	const { nodeData, handleToggle, handleDeleteOrganization, getPermissionResult } = props;
@@ -26,16 +26,21 @@ const OrganizationChart = (props) => {
 			<Box className={nodeData.highlight ? 'oc-node highlight-node-default' : 'oc-node'}>
 				<Card className='org-node-card'>
 					<Box className='card-head-action'>
-						<Tooltip title={t('moreOptions')} arrow>
-							<IconButton
-								aria-label='settings'
-								aria-controls='simple-menu'
-								aria-haspopup='true'
-								onClick={(e) => handleToggle(e, e.currentTarget, nodeData)}
-							>
-								<KebabIcon />
-							</IconButton>
-						</Tooltip>
+						{checkPermission(getPermissionResult.employeePermissions, editMainOrganization) &&
+						checkPermission(getPermissionResult.employeePermissions, createTeams) ? (
+							<Tooltip title={t('moreOptions')} arrow>
+								<IconButton
+									aria-label='settings'
+									aria-controls='simple-menu'
+									aria-haspopup='true'
+									onClick={(e) => handleToggle(e, e.currentTarget, nodeData)}
+								>
+									<KebabIcon />
+								</IconButton>
+							</Tooltip>
+						) : (
+							<></>
+						)}
 					</Box>
 					{nodeData.parentId === 0 ? (
 						<CardHeader
