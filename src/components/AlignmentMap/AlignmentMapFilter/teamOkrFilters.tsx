@@ -125,6 +125,7 @@ const TeamOkrFilters: React.FC<any> = (props) => {
 								color: getRandomColor(item.colorCode),
 							}}
 							percentage={item}
+							id={`team-name-${item?.teamId}`}
 						/>
 					</Fragment>
 				))}
@@ -154,6 +155,7 @@ const TeamOkrFilters: React.FC<any> = (props) => {
 														handleFilterClick(e, team);
 														handleToggle(e);
 													}}
+													id={`team-name-${team?.teamId}`}
 												>
 													<ListItemAvatar>
 														<Avatar

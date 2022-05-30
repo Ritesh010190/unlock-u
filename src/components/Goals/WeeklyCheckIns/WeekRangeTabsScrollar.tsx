@@ -78,7 +78,7 @@ export const WeekRangeTabs: React.FC<any> = (props) => {
 											<span>{item.displayDate}</span>
 										</>
 									}
-									{...a11yProps(0)}
+									{...a11yProps(index)}
 									onClick={(e) => handleSelectDate(e, item)}
 								/>
 							</Tooltip>

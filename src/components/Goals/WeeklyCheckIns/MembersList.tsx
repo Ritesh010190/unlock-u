@@ -20,6 +20,7 @@ export const MembersList: React.FC<any> = (props) => {
 							<ListItem
 								className={item?.isSelected ? 'selected' : ''}
 								key={item.employeeId}
+								id={`member-list-${item.employeeId}`}
 								onClick={() => handleUserClick(item, true)}
 							>
 								<Box className='user-info user-info-ellipsis'>
