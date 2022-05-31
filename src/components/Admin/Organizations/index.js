@@ -34,7 +34,6 @@ export default function Organizations(props) {
 	useEffect(() => {
 		if (tabSelected === 2) {
 			showLoader(true);
-			props.getMasterData();
 			fetchOrganization();
 			props.getLicenseDetails();
 		}
@@ -123,7 +122,6 @@ export default function Organizations(props) {
 					}}
 					enqueueSnackbar={enqueueSnackbar}
 					deleteOrganization={props.deleteOrganization}
-					listMasterDataResult={props.listMasterDataResult}
 					filterSearchValue={filterSearchValue}
 					chartType='organization'
 					callApi={props.callApi}
