@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Box, Slider, Typography } from '@material-ui/core';
+import { Box, Slider, Typography, Tooltip } from '@material-ui/core';
 import '../../styles/dashboard.scss';
 import './style.scss';
 import { ProfileIcon } from '../../config/svg/CommonSvg';
@@ -161,8 +161,12 @@ export const Dashboard: React.FC<any> = (props) => {
 									<Typography variant='h6'>{`${keyCount || 0} Key Result(s)`}</Typography>
 								</Box>
 								<Box className='user-count-txt'>
-									<ProfileIcon />
-									<Typography variant='h6'>{contributorsCount || 0}</Typography>
+									<Tooltip title={`${t('contributorsLabel')}`} arrow>
+										<span>
+											<ProfileIcon />
+											<Typography variant='h6'>{contributorsCount || 0}</Typography>
+										</span>
+									</Tooltip>
 								</Box>
 							</Box>
 						</Box>

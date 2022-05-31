@@ -1,5 +1,5 @@
 import React from 'react';
-import { Avatar, Box, Link, Slider, Typography } from '@material-ui/core';
+import { Avatar, Box, Link, Slider, Typography, Tooltip } from '@material-ui/core';
 import '../../../styles/dashboard.scss';
 import '../style.scss';
 import {
@@ -215,8 +215,12 @@ export const TeamsDashboard: React.FC<any> = (props) => {
 							<Typography variant='h6'>{`${teamsOKRDetails?.keyCount || 0} Key Result(s)`}</Typography>
 						</Box>
 						<Box className='user-count-txt'>
-							<ProfileIcon />
-							<Typography variant='h6'>{teamsOKRDetails?.teamEmployeeCount || 0}</Typography>
+							<Tooltip title={`${t('contributorsLabel')}`} arrow>
+								<span>
+									<ProfileIcon />
+									<Typography variant='h6'>{teamsOKRDetails?.teamEmployeeCount || 0}</Typography>
+								</span>
+							</Tooltip>
 						</Box>
 					</Box>
 				</Box>
