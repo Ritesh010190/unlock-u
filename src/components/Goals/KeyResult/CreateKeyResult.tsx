@@ -576,6 +576,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 													currentUser={currentUser}
 													okrMasterData={props.okrMasterData}
 													isScoreLocked={props.listOkrResult.isScoreLocked}
+													// appDrawerInfo={props.appDrawerInfo}
 												/>
 											) : (
 												<Box className='obj-progress'>

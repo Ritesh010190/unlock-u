@@ -178,9 +178,10 @@ const mapStateToProps = (state) => {
 		conversationList: state.cfrReducer.conversationList,
 		getConversationStatus: state.cfrReducer.getConversationStatus,
 		checkInResult: state.okrReducer.checkInData,
-		notificationHighLight: state.signalRReducer.showNotification,
+		// notificationHighLight: state.signalRReducer.showNotification,
 		isProgressUpdated: state.signalRReducer.updateProgress,
 		appDrawerInfo: state.signalRReducer.appDrawerInfo,
+		showRefreshOptionSnackBar: state.signalRReducer.showRefreshOptionSnackBar,
 	};
 };
 

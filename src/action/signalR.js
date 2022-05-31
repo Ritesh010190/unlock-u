@@ -19,3 +19,8 @@ export const isAnyDrawerOpened = (data) => ({
     type: actionTypes.IS_DRAWER_DIALOG_OPENED,
     payload: data,
 });
+
+export const showRefreshSnackBar = (data) => ({
+    type: actionTypes.SHOW_REFRESH_SNACKBAR,
+    payload: data,
+});

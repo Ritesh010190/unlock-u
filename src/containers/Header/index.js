@@ -117,6 +117,7 @@ const mapStateToProps = (state) => {
 		isFederationUserSuccess: state.commonReducer.isFederationUserSuccess,
 		isFederationUserResult: state.commonReducer.isFederationUserResult,
 		notificationHighLight: state.signalRReducer.showNotification,
+		showRefreshOptionSnackBar: state.signalRReducer.showRefreshOptionSnackBar,
 	};
 };
 

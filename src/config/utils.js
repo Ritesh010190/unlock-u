@@ -843,11 +843,18 @@ export const signalRConnection = (topicName) => {
 			return false;
 		});
 		if (isCurrentUser) {
-			console.log(topicName);
 			store.dispatch(showNotification(true));
-			if (topicName === Enums.topicUpdateKrScore) {
-				console.log(data);
-				store.dispatch(updateDashboardProgress(true));
+			if (
+				topicName === Enums.topicUpdateKrScore ||
+				topicName === Enums.topicAddContributor ||
+				topicName === Enums.topicNotesTag ||
+				topicName === Enums.topicConversationTag ||
+				topicName === Enums.topicAcceptOKR ||
+				topicName === Enums.topicDeclineOKR
+			) {
+				if (store.getState()) {
+					store.dispatch(updateDashboardProgress(true));
+				}
 			}
 			return true;
 		}

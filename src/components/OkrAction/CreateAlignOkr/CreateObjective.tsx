@@ -65,15 +65,6 @@ export const CreateObjective: React.FC<any> = (props) => {
 		setDurationCycleDetail(durationForQuarter);
 	}, [cycleStartDate, currentCycleEndDate, year, cycleDuration]);
 
-	useEffect(() => {
-		if (showAddGoalForm) {
-			isAnyDrawerOpened({
-				...appDrawerInfo,
-				isNewObjectiveFormOpened: true,
-			});
-		}
-	}, [showAddGoal]);
-
 	const [openCalender, setOpenCalender] = useState<Boolean>(false);
 	const [openDrawer, setOpenDrawer] = useState<Boolean>(false);
 	const [modalProps, setModalProps] = useState({ open: false, type: '', message: '', module: '', details: { id: '' } });

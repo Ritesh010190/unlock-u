@@ -1020,3 +1020,20 @@
 .teamCountZero {
 	opacity: 0.4;
 }
+
+.refreshDashboard{
+	z-index: 999999;
+	border: 1px solid rgb(242, 227, 132);
+	background-color: rgb(251, 246, 217);
+	color: rgb(131, 92, 0);
+	position: fixed;
+	bottom: 10px;
+	display: inline-block;
+	padding: 3px 8px;
+	right: 10px;
+	font-size: 14px;
+	span{
+		color: #008cff;
+		cursor: pointer;
+	}
+}

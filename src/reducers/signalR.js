@@ -2,15 +2,19 @@ import * as actionTypes from '../action/actionTypes';
 
 const INITIAL_STATE = {
     showNotification: false,
-    updateProgress: false,
+    updateProgress: null,
     updatedOkr: {},
+    showRefreshOptionSnackBar: false,
     appDrawerInfo: {
+        showRefreshOption: false,
         isDrawerOpened: false,
         isNewObjectiveFormOpened: false,
         isProgressPopperOpened: false,
         isKebabMenuOpened: false,
         isOKREdit: false,
         isNewKRAdded: false,
+        isCalendarOpen: false,
+        isFilterApplied: false,
     },
 };
 
@@ -22,10 +26,18 @@ export default function signalRReducer(state = INITIAL_STATE, action) {
                 showNotification: action.payload,
             };
         case actionTypes.SIGNALR_UPDATE_PROGRESS:
-            return {
-                ...state,
-                updateProgress: action.payload,
-            };
+            if (Object.values(state.appDrawerInfo).some((key) => key === true)) {
+                return {
+                    ...state,
+                    showRefreshOptionSnackBar: true,
+                };
+            } else {
+                return {
+                    ...state,
+                    updateProgress: action.payload,
+                    showRefreshOptionSnackBar: false,
+                };
+            }
         case actionTypes.SIGNALR_OKR_UPDATED:
             return {
                 ...state,
@@ -35,6 +47,11 @@ export default function signalRReducer(state = INITIAL_STATE, action) {
             return {
                 ...state,
                 appDrawerInfo: action.payload,
+            };
+        case actionTypes.SHOW_REFRESH_SNACKBAR:
+            return {
+                ...state,
+                showRefreshOptionSnackBar: action.payload,
             };
         default:
             return state;

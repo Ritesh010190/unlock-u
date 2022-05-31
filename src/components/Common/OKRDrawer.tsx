@@ -123,18 +123,19 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 	}, [activeOnboardingPanel]);
 
 	useEffect(() => {
-		if (open) {
-			isAnyDrawerOpened({
-				...appDrawerInfo,
-				isDrawerOpened: true,
-			});
+		if (isAnyDrawerOpened) {
+			if (open) {
+				isAnyDrawerOpened({
+					...appDrawerInfo,
+					isDrawerOpened: true,
+				});
+			} else {
+				isAnyDrawerOpened({
+					...appDrawerInfo,
+					isDrawerOpened: false,
+				});
+			}
 		}
-		return () => {
-			isAnyDrawerOpened({
-				...appDrawerInfo,
-				isDrawerOpened: false,
-			});
-		};
 	}, [open]);
 
 	return (
