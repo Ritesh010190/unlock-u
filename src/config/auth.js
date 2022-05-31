@@ -40,9 +40,10 @@ axios.interceptors.request.use((req) => {
 			const data = `EmployeeId=${userDetail.employeeId}`;
 			if (getLocalStorageItem('LoginAs') === 'admin') {
 				store.dispatch(adminUnreadNotification(data));
-			} else {
-				store.dispatch(userUnreadNotification(data));
 			}
+			// else {
+			// 	store.dispatch(userUnreadNotification(data));
+			// }
 		}, 2000);
 	}
 	return req;

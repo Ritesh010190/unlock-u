@@ -6,6 +6,11 @@ import { DollarIcon, EuroIcon, NumbersIcon, PercentageIcon, PoundIcon, RupeeIcon
 import CryptoJS from 'crypto-js'; //imports
 import { Enums } from './enums';
 import ReactGA from 'react-ga';
+import { showNotification, updateDashboardProgress } from '../action/signalR';
+import store from '../store/configureStore';
+
+const signalR = require('@microsoft/signalr');
+
 export const userIdentity = () => {
 	const userDetailsString = getLocalStorageItem('userDetail');
 	if (userDetailsString) {
@@ -820,4 +825,42 @@ export const nextOKRObjectToEdit = {
 	okr: null,
 	kr: null,
 	type: null,
+};
+
+export const signalRConnection = (topicName) => {
+	const userDetail = localStorage.getItem('userDetail');
+	const userDetails = JSON.parse(userDetail || '{}');
+	let connection = new signalR.HubConnectionBuilder()
+		.withUrl(process.env.REACT_APP_SIGNALR_CONNECTION)
+		.withAutomaticReconnect()
+		.build();
+	connection.on(topicName, (data) => {
+		console.log(data, 'update data');
+		const isCurrentUser = data.find((employeeId) => {
+			if (employeeId === userDetails.employeeId) {
+				return true;
+			}
+			return false;
+		});
+		if (isCurrentUser) {
+			store.dispatch(showNotification(true));
+			if (
+				topicName === Enums.topicUpdateKrScore ||
+				topicName === Enums.topicAddContributor ||
+				topicName === Enums.topicNotesTag ||
+				topicName === Enums.topicConversationTag ||
+				topicName === Enums.topicAcceptOKR ||
+				topicName === Enums.topicDeclineOKR
+			) {
+				if (store.getState()) {
+					store.dispatch(updateDashboardProgress(true));
+				}
+			}
+			return true;
+		}
+	});
+	connection.start().then(() => connection.invoke('send', 'Hello'));
+	connection.onclose(() => {
+		connection.start();
+	});
 };

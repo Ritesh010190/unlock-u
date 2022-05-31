@@ -199,6 +199,8 @@ const AddNewKr: React.FC<any> = (props: any) => {
 													newKr={true}
 													isScoreLocked={listOkrResult?.isScoreLocked}
 													enqueueSnackbar={enqueueSnackbar}
+													isAnyDrawerOpened={props.isAnyDrawerOpened}
+													appDrawerInfo={props.appDrawerInfo}
 												/>
 											</ListItem>
 										</React.Fragment>

@@ -32,9 +32,9 @@
 	"thirdPartyNotice": "Third party notices",
 	"notificationLabel": "Notifications",
 	"alertLabel": "Alert",
-	"previousCycle":"Previous Cycle",
-	"nextCycle":"Next Cycle",
-	"currentCycle":"Current Cycle",
+	"previousCycle": "Previous Cycle",
+	"nextCycle": "Next Cycle",
+	"currentCycle": "Current Cycle",
 	"profile": "Profile",
 	"admin": "Admin",
 	"logout": "Logout",
@@ -1110,5 +1110,6 @@
 	"leastFieldError": "Atleast one question should be answered to submit",
 	"myTeamLabel": "My Team",
 	"editResponses": "Edit Responses",
+	"dashboardUpdated": "Dashboard Updated successfully",
 	"noGoalTypeContributor": "Please select type of objective under Objective attributes - (Team/Individual)"
 }

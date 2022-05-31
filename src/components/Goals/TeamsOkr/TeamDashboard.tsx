@@ -150,16 +150,20 @@ export const TeamsDashboard: React.FC<any> = (props) => {
 							<Typography variant='h2'>{teamsOKRDetails.teamName}</Typography>
 							<Typography variant='subtitle2'>
 								{`Leader - `}
-								<Link
-									href='#'
-									onClick={(event: any) => {
-										event.preventDefault();
-										event.stopPropagation();
-										redirectToPeoplePage(event, teamsOKRDetails);
-									}}
-								>
-									{teamsOKRDetails?.leaderName}
-								</Link>
+								{teamsOKRDetails?.leaderEmployeeId === 0 ? (
+									teamsOKRDetails?.leaderName
+								) : (
+									<Link
+										href='#'
+										onClick={(event: any) => {
+											event.preventDefault();
+											event.stopPropagation();
+											redirectToPeoplePage(event, teamsOKRDetails);
+										}}
+									>
+										{teamsOKRDetails?.leaderName}
+									</Link>
+								)}
 							</Typography>
 						</Box>
 					</Box>

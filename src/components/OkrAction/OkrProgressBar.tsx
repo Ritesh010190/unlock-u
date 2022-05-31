@@ -67,6 +67,23 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 	const [showTime, setShowTime] = useState<boolean>(true);
 	const [progressValue, setProgressValue] = useState<number | number[]>(scoreValue);
 	//let { currentYear } = getQuarterStartEnd();
+
+	useEffect(() => {
+		if (props.isAnyDrawerOpened) {
+			if (anchorEl === null) {
+				props.isAnyDrawerOpened({
+					...props.appDrawerInfo,
+					isProgressPopperOpened: false,
+				});
+			} else {
+				props.isAnyDrawerOpened({
+					...props.appDrawerInfo,
+					isProgressPopperOpened: true,
+				});
+			}
+		}
+	}, [anchorEl]);
+
 	let currentYear = getLocalStorageItem('currentYear');
 	const [fieldProgress, setFieldProgress] = useState<any>({
 		goalKeyId: 0,
