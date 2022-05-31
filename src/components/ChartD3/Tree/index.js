@@ -875,7 +875,6 @@ class Tree extends React.Component {
 			allowForeignObjects,
 			styles,
 			organizationList,
-			listMasterDataResult,
 			filterSearchValue,
 			loaderStatus,
 			orgData,
