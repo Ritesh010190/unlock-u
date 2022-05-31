@@ -214,6 +214,8 @@ export const GoalAttributes: React.FC<any> = (props) => {
 				handleCancelClick={(event: any) => handleDrawerClose(event, 'close')}
 				hideDefaultButton={false}
 				isSaveButtonDisabled={isGoalAttributeUpdated()}
+				isAnyDrawerOpened={props.isAnyDrawerOpened}
+				appDrawerInfo={props.appDrawerInfo}
 			/>
 			{goalAttributeModalProps.open && (
 				<AlertDialog

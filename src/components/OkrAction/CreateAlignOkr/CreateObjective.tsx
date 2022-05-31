@@ -38,6 +38,8 @@ export const CreateObjective: React.FC<any> = (props) => {
 		showApiMsgs,
 		setIsTabChanged,
 		addObjectiveCallback,
+		appDrawerInfo,
+		isAnyDrawerOpened,
 	} = props;
 
 	const currentCycleEndDate = getLocalStorageItem('currentCycleEndDate') || null;
@@ -61,13 +63,12 @@ export const CreateObjective: React.FC<any> = (props) => {
 			cycleDuration
 		);
 		setDurationCycleDetail(durationForQuarter);
-
 	}, [cycleStartDate, currentCycleEndDate, year, cycleDuration]);
 
 	const [openCalender, setOpenCalender] = useState<Boolean>(false);
 	const [openDrawer, setOpenDrawer] = useState<Boolean>(false);
 	const [modalProps, setModalProps] = useState({ open: false, type: '', message: '', module: '', details: { id: '' } });
-	
+
 	const [keyDetailObject, setKeyDetailObject] = useState<any>(getKeyDetailObject());
 	const [goalDetailObject, setGoalDetailObject] = useState<any>(getGoalDetailObject());
 	const [objectiveDetail, setObjectiveDetail] = useState<any>({
@@ -781,6 +782,10 @@ export const CreateObjective: React.FC<any> = (props) => {
 					myGoalsDetails: [{ ...keyDetailObject }],
 				});
 				addObjectiveCallback(type);
+				isAnyDrawerOpened({
+					...appDrawerInfo,
+					isNewObjectiveFormOpened: false,
+				});
 			} else {
 				if (response !== 'error' && response?.goalObjectiveId) {
 					setAutoSaveData(response ? response : {});

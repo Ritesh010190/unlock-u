@@ -309,6 +309,8 @@ export const KrAcceptAttributes: React.FC<any> = (props) => {
 				loader={loader}
 				isSaveButtonDisabled={false}
 				saveButtonText={'Accept'}
+				isAnyDrawerOpened={props.isAnyDrawerOpened}
+				appDrawerInfo={props.appDrawerInfo}
 			/>
 
 			{acceptModalProps.open && (

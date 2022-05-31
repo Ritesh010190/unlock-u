@@ -636,6 +636,8 @@ export const ContributorList: React.FC<any> = (props) => {
 								{t('back')}
 							</Button>
 						}
+						isAnyDrawerOpened={props.isAnyDrawerOpened}
+						appDrawerInfo={props.appDrawerInfo}
 						drawerClassName={'main-drawer-panel main-drawer-subpanel'}
 						// hideCloseIcon={true}
 					/>

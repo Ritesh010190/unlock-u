@@ -137,6 +137,20 @@ export const OkrListing: React.FC<any> = (props) => {
 	});
 	const [nextObjectToEdit, setNextEditedObjective] = useState<any>(nextOKRObjectToEdit);
 
+	// useEffect(() => {
+	// 	if (addContributorAnchorEl === null) {
+	// 		props.isAnyDrawerOpened({
+	// 			...props.appDrawerInfo,
+	// 			isDrawerOpened: false,
+	// 		});
+	// 	} else {
+	// 		props.isAnyDrawerOpened({
+	// 			...props.appDrawerInfo,
+	// 			isDrawerOpened: true,
+	// 		});
+	// 	}
+	// }, [addContributorAnchorEl]);
+
 	useEffect(() => {
 		setTimeout(() => {
 			checkRedirectToUrl();
@@ -313,8 +327,11 @@ export const OkrListing: React.FC<any> = (props) => {
 			});
 			return false;
 		}
-
 		enableEdit(goal, keyData, type);
+		props.isAnyDrawerOpened({
+			...props.appDrawerInfo,
+			isOKREdit: true,
+		});
 	};
 
 	const handleKREndOfMonthDateSelection = (details: DurationCycleDetailProps) => {
@@ -509,6 +526,10 @@ export const OkrListing: React.FC<any> = (props) => {
 
 					setMyGoalList(updatedList);
 					setShowEditLoader({ status: '', id: 0 });
+					props.isAnyDrawerOpened({
+						...props.appDrawerInfo,
+						isOKREdit: false,
+					});
 				}
 			} else if (type === 2) {
 				setShowEditLoader({ status: 'pending', id: kr.goalKeyId });
@@ -530,6 +551,10 @@ export const OkrListing: React.FC<any> = (props) => {
 					});
 					setMyGoalList(updatedList);
 					setShowEditLoader({ status: '', id: 0 });
+					props.isAnyDrawerOpened({
+						...props.appDrawerInfo,
+						isOKREdit: false,
+					});
 				}
 			} else if (type === 3) {
 				setShowEditLoader({ status: 'pending', id: okr.goalKeyId });
@@ -553,6 +578,26 @@ export const OkrListing: React.FC<any> = (props) => {
 			showApiMsgs(t('blankValueText'), 'error');
 		}
 	};
+
+	useEffect(() => {
+		if (props.isAnyDrawerOpened) {
+			if (props.isProgressUpdated) {
+				if (!props.appDrawerInfo.isDrawerOpened) {
+					const selectedYear = getLocalStorageItem('year') || year;
+					const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
+					props.getDashboardProgress(data, true);
+					props.updateDashboardProgress(false);
+					props.fetchOkr();
+					showApiMsgs(t('dashboardUpdated'), 'success');
+				} else {
+					props.isAnyDrawerOpened({
+						...props.appDrawerInfo,
+						showRefreshOption: true,
+					});
+				}
+			}
+		}
+	}, [props.isProgressUpdated]);
 
 	const updateProgress = async (
 		goalKeyId: number,
@@ -698,6 +743,10 @@ export const OkrListing: React.FC<any> = (props) => {
 	};
 
 	const handleClickInputAway = (e: any, okr: any, type: number, kr: any, textValue: any, showAlert: boolean = true) => {
+		props.isAnyDrawerOpened({
+			...props.appDrawerInfo,
+			isOKREdit: false,
+		});
 		if (
 			showAlert &&
 			((type === 1 && textValue !== dataBeforeEdit.objectiveName) ||
@@ -1353,6 +1402,22 @@ export const OkrListing: React.FC<any> = (props) => {
 		});
 	};
 
+	useEffect(() => {
+		if (props.isAnyDrawerOpened) {
+			if (modalProps.open) {
+				props.isAnyDrawerOpened({
+					...props.appDrawerInfo,
+					isDrawerOpened: true,
+				});
+			} else {
+				props.isAnyDrawerOpened({
+					...props.appDrawerInfo,
+					isDrawerOpened: false,
+				});
+			}
+		}
+	}, [modalProps]);
+
 	const fetchDashboardProgress = () => {
 		const selectedYear = getLocalStorageItem('year') || year;
 		if (userDetail.employeeId && currentCycleId && selectedYear) {
@@ -1731,6 +1796,20 @@ export const OkrListing: React.FC<any> = (props) => {
 		}
 		showAddGoalForm(type);
 	};
+
+	useEffect(() => {
+		if (showAddGoal) {
+			props.isAnyDrawerOpened({
+				...props.appDrawerInfo,
+				isNewObjectiveFormOpened: true,
+			});
+		} else {
+			props.isAnyDrawerOpened({
+				...props.appDrawerInfo,
+				isNewObjectiveFormOpened: false,
+			});
+		}
+	}, [showAddGoal]);
 
 	return (
 		<Fragment>

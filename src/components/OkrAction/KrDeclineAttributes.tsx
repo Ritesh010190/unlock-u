@@ -203,6 +203,8 @@ export const KrDeclineAttributes: React.FC<any> = (props) => {
 				isCancelButtonDisabled={
 					checkPermission(props.getPermissionResult?.employeePermissions, OneToOneModule) ? false : true
 				}
+				isAnyDrawerOpened={props.isAnyDrawerOpened}
+				appDrawerInfo={props.appDrawerInfo}
 			/>
 		</Fragment>
 	);

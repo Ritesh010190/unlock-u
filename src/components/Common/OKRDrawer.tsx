@@ -44,6 +44,8 @@ interface OKRDrawerProps {
 	activeOnboardingPanel?: any;
 	handlePrevForSubmit?: () => void;
 	setShowSubmitCallouts?: (value: boolean) => void;
+	isAnyDrawerOpened?: any;
+	appDrawerInfo?: any;
 	nextButtonTooltip?: any;
 	drawerHead?: any;
 }
@@ -80,6 +82,8 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 		handlePrevForSubmit,
 		setShowSubmitCallouts,
 		drawerHead = true,
+		isAnyDrawerOpened,
+		appDrawerInfo,
 	} = props;
 	const { t } = useTranslation();
 	//callout popup
@@ -117,6 +121,22 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [activeOnboardingPanel]);
+
+	useEffect(() => {
+		if (isAnyDrawerOpened) {
+			if (open) {
+				isAnyDrawerOpened({
+					...appDrawerInfo,
+					isDrawerOpened: true,
+				});
+			} else {
+				isAnyDrawerOpened({
+					...appDrawerInfo,
+					isDrawerOpened: false,
+				});
+			}
+		}
+	}, [open]);
 
 	return (
 		<Drawer
