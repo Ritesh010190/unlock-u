@@ -174,6 +174,7 @@
 				@include justify-content(flex-end);
 				padding: 0;
 				.map-delete-icon {
+					height: 40px;
 					cursor: pointer;
 					display: inline-flex;
 					@include align-items(center);

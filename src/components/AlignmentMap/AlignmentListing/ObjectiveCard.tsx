@@ -399,7 +399,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 														objName={okr?.name || ''}
 														description={okr?.objectiveDescription || ''}
 														alignmentMapDescription={true}
-														characterCount={getTabFilter() === 'compact' && okr?.activeNode !== true ? 68 : 86}
+														characterCount={getTabFilter() === 'compact' && okr?.activeNode !== true ? 80 : 102}
 														titleClassName={'cardTitle'}
 														currentUser={currentUser}
 														diagramInstance={props.diagramInstance}
