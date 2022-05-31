@@ -326,6 +326,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 		const apiData = `sourceType=${sourceType}&sourceId=${sourceId}&employeeId=${selectedUser.employeeId}`;
 		const resp = await props.checkAlignStatus(apiData);
 		const { entity } = resp.data;
+
 		if (entity && entity?.isAligned === false) {
 			setSelectedContributorDetails({
 				...selectedContributorDetails,
@@ -497,22 +498,46 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 						color='secondary'
 						invisible={(goalType === 'okr' && !okr?.isUnreadFeedback) || (goalType === 'kr' && !kr?.isUnreadFeedback)}
 					>
-						<OKRButton className='kebab-icon' icon={<KebabIcon />} handleClick={handleToggle} />
+						<OKRButton
+							title={t('moreOptions')}
+							className='kebab-icon'
+							icon={<KebabIcon />}
+							handleClick={handleToggle}
+							id={`kebab-btn-${goalId}`}
+						/>
 					</Badge>
 				) : (
-					<OKRButton className='kebab-icon' icon={<KebabIcon />} handleClick={handleToggle} />
+					<OKRButton
+						title={t('moreOptions')}
+						className='kebab-icon'
+						icon={<KebabIcon />}
+						handleClick={handleToggle}
+						id={`kebab-btn-${goalId}`}
+					/>
 				)
 			) : currentUser && userDetail.employeeId !== currentUser.employeeId ? (
 				checkPermission(getPermissionResult.employeePermissions, feedbackModule) ||
 				checkPermission(getPermissionResult.employeePermissions, OneToOneModule) ? (
-					<OKRButton className='kebab-icon' icon={<KebabIcon />} handleClick={handleToggle} />
+					<OKRButton
+						title={t('moreOptions')}
+						className='kebab-icon'
+						icon={<KebabIcon />}
+						handleClick={handleToggle}
+						id={`kebab-btn-${goalId}`}
+					/>
 				) : (
 					<></>
 				)
 			) : props.readOnlyView === true ? (
 				<></>
 			) : (
-				<OKRButton className='kebab-icon' icon={<KebabIcon />} handleClick={handleToggle} />
+				<OKRButton
+					title={t('moreOptions')}
+					className='kebab-icon'
+					icon={<KebabIcon />}
+					handleClick={handleToggle}
+					id={`kebab-btn-${goalId || okr?.employeeId}`}
+				/>
 			)}
 			<Popper
 				className={poperClassName || 'popper-menu-list okr-list-popper-menu'}
@@ -831,6 +856,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 														handleAcceptDeclineClick(true, okr, kr, 'accept', KRType);
 													}}
 													key={'accept-okr'}
+													id={`accept-okr-${okr?.goalKeyId || keyData?.goalKeyId}`}
 												>
 													<ListItemIcon>
 														<AcceptIcon />
@@ -844,6 +870,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 														setOpenMenu(false);
 														handleAcceptDeclineClick(true, okr, kr, 'decline', KRType);
 													}}
+													id={`decline-okr-${okr?.goalKeyId || keyData?.goalKeyId}`}
 												>
 													<ListItemIcon>
 														<DeclineIcon />

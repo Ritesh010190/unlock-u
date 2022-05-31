@@ -582,6 +582,7 @@ export const OkrCard: React.FC<any> = (props) => {
 									<Tooltip title={teamDetails[team].teamName} arrow>
 										<OKRButton
 											key={teamDetails[team]?.teamId}
+											id={`team-name-${teamDetails[team]?.teamId}`}
 											className={`team-btn ${teamsOKR?.teamId === teamDetails[team]?.teamId ? 'active' : ''}`}
 											text={teamDetails[team].teamName.substring(0, 12) + '...'}
 											handleClick={(event: any) =>
@@ -597,6 +598,7 @@ export const OkrCard: React.FC<any> = (props) => {
 								) : (
 									<OKRButton
 										key={teamDetails[team]?.teamId}
+										id={`team-name-${teamDetails[team]?.teamId}`}
 										className={`team-btn ${teamsOKR?.teamId === teamDetails[team]?.teamId ? 'active' : ''}`}
 										text={teamDetails[team].teamName}
 										handleClick={(event: any) =>
@@ -617,7 +619,7 @@ export const OkrCard: React.FC<any> = (props) => {
 					{showTeamsBar && teamDetails && teamDetails?.length > 2 && (
 						<Fragment>
 							<Box className='teams-filter-dropdown'>
-								<OKRButton icon={<DownFilledArrow />} handleClick={handleToggle} />
+								<OKRButton title={t('moreTeams')} icon={<DownFilledArrow />} handleClick={handleToggle} />
 							</Box>
 							<Popper
 								className='popper-menu-list team-filter-list-menu'
@@ -634,6 +636,7 @@ export const OkrCard: React.FC<any> = (props) => {
 													{teamDetails.slice(2, teamDetails.length).map((team: any) => (
 														<MenuItem
 															key={team?.teamId}
+															id={`team-name-${team?.teamId}`}
 															onClick={(event: any) => viewSelectedTeamsOkr(event, team, team?.teamName)}
 														>
 															<ListItemAvatar>

@@ -613,6 +613,10 @@
 			}
 			.cardTitle {
 				overflow: hidden;
+				text-overflow: ellipsis;
+				display: -webkit-box;
+				-webkit-line-clamp: 2;
+				-webkit-box-orient: vertical;
 			}
 			.okr-nature-type-tag {
 				margin-left: 1.95em;
@@ -781,13 +785,13 @@
 							height: 22px;
 							font-size: $font-size-h6;
 							&.MuiAvatar-colorDefault:nth-child(2) {
-								width: 20px;
-								height: 20px;
+								width: 18px;
+								height: 18px;
 								background-color: $color-primary1;
 								color: $color-white;
 								z-index: 2 !important;
 								font-size: $font-size-subtitle2;
-								line-height: 19px;
+								line-height: 18px;
 							}
 							&.MuiAvatar-colorDefault.removeBlue:nth-child(2) {
 								background: $color-bg-info;
@@ -795,6 +799,17 @@
 								font-size: $font-size-subtitle2;
 								width: 22px;
 								height: 22px;
+							}
+						}
+						&.not-two-digit {
+							.MuiAvatarGroup-avatar {
+								&.MuiAvatar-colorDefault:nth-child(2) {
+									@include border-radius(168px);
+									padding: 0 5px;
+									width: auto;
+									height: 18px;
+									border: 0px;
+								}
 							}
 						}
 					}
@@ -925,6 +940,12 @@
 		}
 		.MuiTextField-root {
 			width: 100%;
+			.MuiInputBase-root {
+				&.Mui-focused {
+					border: none;
+					box-shadow: none;
+				}
+			}
 		}
 		.MuiInputAdornment-positionEnd {
 			right: 0;
@@ -938,7 +959,7 @@
 	}
 	input {
 		padding: 0;
-		width: 4.5em;
+		width: 3.75em;
 	}
 	button {
 		padding: 0;
@@ -1060,6 +1081,9 @@
 				img {
 					display: block;
 				}
+			}
+			.cardTitle {
+				-webkit-line-clamp: 1;
 			}
 		}
 		.cardHeader-col2 {

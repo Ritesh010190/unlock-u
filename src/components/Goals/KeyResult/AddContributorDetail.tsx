@@ -518,6 +518,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 									isButtonVisible={false}
 									isButtonDisable={true}
 									avatarGroupClassName='contributor-user-avatar'
+									max={1}
 								/>
 								{contributorDetail && contributorDetail.length ? (
 									<Box className='user-info-details'>

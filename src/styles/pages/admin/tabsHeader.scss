@@ -82,7 +82,7 @@
 	flex-direction: column;
 	position: relative;
 	.MuiInputBase-root {
-		padding: 0 1em;
+		padding: 0 1em!important;
 		font-weight: $font-weight-regular !important;
 		font-size: $font-size-base;
 		color: $color-primary2;

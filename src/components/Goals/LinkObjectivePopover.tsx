@@ -204,6 +204,7 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 												autoFocus={true}
 												onChange={(e) => handleInputThrottled(e.target.value)}
 												value={searchValue}
+												id='search-emp'
 											/>
 											{searchValue && searchValue.trim().length > 0 && (
 												<span
@@ -223,7 +224,11 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 										initial.options.map((option: any) => {
 											return (
 												<Fragment>
-													<Box onClick={(e) => onSelectedUser(option)} className='user-info'>
+													<Box
+														onClick={(e) => onSelectedUser(option)}
+														className='user-info'
+														id={`search-user-${option.employeeId}`}
+													>
 														<Box className='user-img'>
 															{option.imagePath ? (
 																<Avatar src={option.imagePath} />
@@ -272,6 +277,7 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 												{filteredList.map((item: any) => (
 													<li
 														className={`objective-li ${item.objectiveId === selectedLink ? 'active' : ''}`}
+														id={`objective-li-${item.objectiveId}`}
 														onClick={() => {
 															linkSelected(item);
 															setLinkObjectiveOpen(false);

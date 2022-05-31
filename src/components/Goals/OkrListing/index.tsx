@@ -1384,7 +1384,9 @@ export const OkrListing: React.FC<any> = (props) => {
 			const findKrLength = okr && okr.myGoalsDetails ? okr.myGoalsDetails?.length : 0;
 			let hasContributor = keyData?.contributors.filter((item: any) => item.employeeId !== userDetail.employeeId);
 			if (findKrLength === 1) {
-				message = t('keyAlignedObjective');
+				message = t('deleteConfirmationForAlignment', {
+					type: t('keyResult'),
+				});
 			} else if (Boolean(hasContributor) && hasContributor.length > 0) {
 				message = t('deleteConfirmationWithKr');
 			}
@@ -1618,7 +1620,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	const getFilter = () => {
 		if (props.alignmentFilterData) {
 			return (
-				<Box className='goal-okr-filter alignment-map-filter'>
+				<>
 					{tabValue !== 3 && tabValue !== 4 && (
 						<AlignmentMapFilter
 							setCardDashboard={setCardDashboard}
@@ -1627,7 +1629,7 @@ export const OkrListing: React.FC<any> = (props) => {
 							addDirectReportSortBy={addDirectReportSortBy}
 						/>
 					)}
-				</Box>
+				</>
 			);
 		}
 	};
@@ -1660,7 +1662,7 @@ export const OkrListing: React.FC<any> = (props) => {
 								Boolean(response) && response.length && response[0] && response[0].value ? response[0].value : '';
 							let getKRDetail =
 								Boolean(response) && response.length && response[1] && response[1].value ? response[1].value : '';
-							if (getOKRDetail.status === 200 && getKRDetail.status === 200) {
+							if (getOKRDetail.data.status === 200 && getKRDetail.data.status === 200) {
 								if (getKRDetail.data.entity.krStatusId === Enums.KR_STATUS_PENDING) {
 									setOpenDrawer({
 										open: true,
@@ -1680,6 +1682,26 @@ export const OkrListing: React.FC<any> = (props) => {
 										moduleType: 1,
 									});
 								}
+							} else {
+								
+								const getOKRDetailresponseAPI = getOKRDetail.data.messageList;
+								const getKRDetailresponseAPI = getKRDetail.data.messageList;
+								const messagesGoal = Object.keys(getOKRDetailresponseAPI).map((item) => getOKRDetailresponseAPI[item]);
+								const messagesKR = Object.keys(getKRDetailresponseAPI).map((item) => getKRDetailresponseAPI[item]);
+								let errorMessage = []
+								if(messagesGoal.length > 0){
+									errorMessage =  messagesGoal
+								}else if(messagesKR.length > 0){
+									errorMessage =  messagesKR
+								}
+								setModalProps({
+									open: true,
+									type: 'AcceptKR',
+									message: errorMessage,
+									module: 'user',
+									isCancel: true,
+									moduleType: 1,
+								});
 							}
 						}
 					});
@@ -1844,6 +1866,7 @@ export const OkrListing: React.FC<any> = (props) => {
 						<Box className='obj-title-wrap'>
 							<Select
 								className='okr-type-select'
+								id='my-okr-selectbox'
 								displayEmpty={true}
 								value={showArchiveList ? 1 : 0}
 								open={openOkrType}
@@ -1868,6 +1891,7 @@ export const OkrListing: React.FC<any> = (props) => {
 									onClick={() => {
 										showHideArchiveList(0);
 									}}
+									id='my-okr-link'
 								>
 									{t('myOkrsLabel')}
 								</MenuItem>
@@ -1877,6 +1901,7 @@ export const OkrListing: React.FC<any> = (props) => {
 										showHideArchiveList(1);
 										scrollTo();
 									}}
+									id='archive-link'
 								>
 									{t('archive')}
 								</MenuItem>

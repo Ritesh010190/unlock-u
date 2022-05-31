@@ -34,6 +34,7 @@ const ReportFilter: React.FC<any> = (props: any) => {
 		anchorEl,
 		isSencondFilters,
 		toolTipText,
+		filterId,
 	} = props;
 	const { t } = useTranslation();
 	return (
@@ -44,6 +45,7 @@ const ReportFilter: React.FC<any> = (props: any) => {
 					icon={<ReportsFilterIcon />}
 					text='Filters'
 					handleClick={(e) => handleFilterBtnClick(e)}
+					id={`btn-${filterId}`}
 				/>
 				{anchorEl && (
 					<Box className={`filter-popover  ${!isSencondFilters ? 'filter-second-popover' : ''}`}>
@@ -76,6 +78,7 @@ const ReportFilter: React.FC<any> = (props: any) => {
 															teams.filter((item: any) => item.isChecked).length !== teams.length
 														}
 														checked={teams.filter((item: any) => item.isChecked).length === teams.length}
+														id={`${filterId}-team-chkbox`}
 													/>
 												}
 											/>
@@ -102,6 +105,7 @@ const ReportFilter: React.FC<any> = (props: any) => {
 															secondFiltersOption.filter((item: any) => item.isChecked).length !==
 																secondFiltersOption.length
 														}
+														id={`${filterId}-nature-chkbox`}
 													/>
 												}
 											/>
@@ -115,7 +119,7 @@ const ReportFilter: React.FC<any> = (props: any) => {
 										{teams &&
 											teams.length > 0 &&
 											teams.map((team: any, index: number) => (
-												<ListItem component='div' key={index}>
+												<ListItem component='div' key={index} id={`${filterId}-col-${index}`}>
 													<ListItemIcon>
 														<Checkbox
 															onChange={(e) => handleFilterOption(e, 'teams', team.teamId)}
@@ -170,7 +174,7 @@ const ReportFilter: React.FC<any> = (props: any) => {
 											{secondFiltersOption &&
 												secondFiltersOption.length > 0 &&
 												secondFiltersOption.map((item: any, index: any) => (
-													<ListItem component='div' key={index}>
+													<ListItem component='div' key={index} id={`${filterId}-scdcol-${index}`}>
 														<FormControlLabel
 															control={
 																<Checkbox
@@ -203,6 +207,7 @@ const ReportFilter: React.FC<any> = (props: any) => {
 								className='btn-secondary'
 								handleClick={handleApplyFilter}
 								text={t('applyLabel')}
+								id={`apply-btn-${filterId}`}
 							/>
 						</Box>
 					</Box>

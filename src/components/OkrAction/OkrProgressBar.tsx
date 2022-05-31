@@ -720,6 +720,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 				onClick={handleToggle}
 				onMouseEnter={() => setShowTime(false)}
 				onMouseLeave={() => setShowTime(true)}
+				id={`kr-progress-${okr.goalKeyId || okr.krId}`}
 			>
 				{okr.metricId === 1 ? (
 					//=== Percentage
@@ -947,7 +948,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 				? okr.goalProgressTime
 				: okr.keyProgressTime;
 		return (
-			<Box className='kr-progress'>
+			<Box className='kr-progress' id={`kr-progress-${okr?.goalKeyId || okr?.krId}`}>
 				{okr.metricId === 1 ? (
 					//=== Percentage
 					<Fragment>
@@ -1107,18 +1108,19 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 	const scaleStyle = {
 		transform: `scale(${scaleValue})`,
 	};
+
 	return (
 		<Fragment>
 			{type === 'krAlignmentMap' ? (
 				<Fragment>
 					{okr?.objectiveType === 2 && okr?.krStatusId === Enums.KR_STATUS_PENDING ? (
-						<Box className='cursor'>
+						<Box className='cursor' id={`kr-prg-${okr?.krUniqueId}`}>
 							<Box className='' onMouseEnter={handleToggle} onMouseLeave={handleClose}>
 								<CircularProgress percentage={okr?.score} score={okr.score} dueDate={okr.dueDate} />
 							</Box>
 						</Box>
 					) : okr?.krStatusId === Enums.KR_STATUS_PENDING ? (
-						<Box>
+						<Box id={`kr-prg-${okr?.krUniqueId}`}>
 							<Typography
 								className='kr-percentage cursor'
 								style={{ color: color }}
@@ -1131,23 +1133,23 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 					) : okr?.score || okr?.score === 0 ? (
 						<>
 							{okr.employeeId !== userDetail.employeeId ? (
-								<Box className='no-cursor'>
+								<Box className='no-cursor' id={`kr-prg-${okr?.krUniqueId}`}>
 									<CircularProgress percentage={okr?.score} score={okr.score} dueDate={okr.dueDate} />
 								</Box>
 							) : (
-								<Box onClick={handleToggle} className='cursor'>
+								<Box onClick={handleToggle} className='cursor' id={`kr-prg-${okr?.krUniqueId}`}>
 									<CircularProgress percentage={okr?.score} score={okr.score} dueDate={okr.dueDate} />
 								</Box>
 							)}
 						</>
 					) : okr.employeeId !== userDetail.employeeId || currentUser || props.readOnlyView === true ? (
-						<Box>
+						<Box id={`kr-prg-${okr?.krUniqueId}`}>
 							<Typography className='kr-percentage no-cursor' style={{ color: color }}>
 								{okr?.krScore}%
 							</Typography>
 						</Box>
 					) : (
-						<Box onClick={handleToggle}>
+						<Box id={`kr-prg-${okr?.krUniqueId}`} onClick={handleToggle}>
 							<Typography className='kr-percentage' style={{ color: color }}>
 								{okr?.krScore}%
 							</Typography>

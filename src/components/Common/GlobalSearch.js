@@ -32,6 +32,7 @@ const GlobalSearch = (props) => {
 	const [defaultId, setDefaultId] = useState(false);
 	const [loading, setLoading] = useState(false);
 	const [searchTyped, setSearchTyped] = useState(true);
+	const [searchClass, setSearchClass] = useState(false);
 	const [initial, setInitial] = useState({
 		isLoading: false,
 		options: [],
@@ -162,6 +163,7 @@ const GlobalSearch = (props) => {
 	};
 
 	const _handleSearch = async (query) => {
+		setSearchClass(true);
 		const resp = await makeAndHandleRequest(query);
 		setInitial({
 			...initial,
@@ -191,6 +193,7 @@ const GlobalSearch = (props) => {
 
 	const handleInputThrottled = (value) => {
 		setSearchTyped(true);
+		setSearchClass(true);
 		delayedQuery(value);
 	};
 	const delayedQuery = useCallback(
@@ -204,6 +207,7 @@ const GlobalSearch = (props) => {
 		if (props.module === 'feedback' || props.module === 'myGoal') {
 			if (!selected.find((item) => item.employeeId === userDetail.employeeId)) {
 				props.onSelectedUser(selected);
+				setSearchClass(false);
 			}
 			setInitial({ ...initial, selected });
 			if (props.module === 'myGoal') {
@@ -222,6 +226,7 @@ const GlobalSearch = (props) => {
 		} else if (props.module === 'alignObjective' || props.module === 'organization' || props.module === 'addUser') {
 			props.onSelectedUser(selected);
 			setInitial({ ...initial, selected });
+			setSearchClass(false);
 		} else {
 			try {
 				ref.current.clear();
@@ -237,6 +242,7 @@ const GlobalSearch = (props) => {
 	};
 
 	const handleClickAway = (e) => {
+		setSearchClass(false);
 		try {
 			if (
 				(props.module !== 'feedback' && props.module !== 'organization' && props.module !== 'addUser') ||
@@ -298,7 +304,7 @@ const GlobalSearch = (props) => {
 
 	return (
 		<ClickAwayListener onClickAway={handleClickAway}>
-			<div>
+			<Box className={searchClass ? 'search-menu-active' : ''}>
 				<AsyncTypeahead
 					{...initial}
 					className={Boolean(customClass) ? customClass : ''}
@@ -325,7 +331,7 @@ const GlobalSearch = (props) => {
 						return (
 							<Fragment>
 								<Box className='user-info' onClick={(e) => changeRoute(e, 2, option)}>
-									<Box className='user-img'>
+									<Box className='user-img' id={`src-user-img-${option.employeeId}`}>
 										{option.imagePath ? (
 											<Avatar alt={`${option.firstName} ${option.lastName}`} src={option.imagePath} />
 										) : (
@@ -341,10 +347,12 @@ const GlobalSearch = (props) => {
 									</Box>
 									<Box className='user-info-details'>
 										<Box className='user-info-label'>
-											<Typography variant='h4' key={option.employeeId}>
+											<Typography variant='h4' key={option.employeeId} id={`src-user-name-${option.employeeId}`}>
 												<Highlighter search={props.text}>{`${option.firstName} ${option.lastName}`}</Highlighter>
 											</Typography>
-											<Typography variant='subtitle2'>{option.designation}</Typography>
+											<Typography variant='subtitle2' id={`src-user-info-${option.employeeId}`}>
+												{option.designation}
+											</Typography>
 										</Box>
 
 										{module === 'global' && (
@@ -353,8 +361,9 @@ const GlobalSearch = (props) => {
 													className='submitBtn btn-secondary'
 													color='primary'
 													onClick={(e) => changeRoute(e, 2, option)}
+													id={`src-action-btn-${option.employeeId}`}
 												>
-													{t('goals')}
+													{t('okrsLabel')}
 												</Button>
 											</Box>
 										)}
@@ -365,7 +374,7 @@ const GlobalSearch = (props) => {
 					}}
 					useCache={false}
 				/>
-			</div>
+			</Box>
 		</ClickAwayListener>
 	);
 };

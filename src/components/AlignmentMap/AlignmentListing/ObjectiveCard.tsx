@@ -364,11 +364,12 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 		if (isRelaxedCard) return 'relaxed';
 		return tabFilter;
 	};
+
 	return (
 		<React.Fragment>
 			<Box className={'bg'}>
 				{(getTabFilter() === 'compact' || getTabFilter() === 'relaxed') && (
-					<Box>
+					<Box id={`alignment-card-${okr?.objectiveId}`}>
 						<Box
 							className={`alignment-card ${
 								getTabFilter() === 'compact' && okr?.activeNode !== true
@@ -398,7 +399,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 														objName={okr?.name || ''}
 														description={okr?.objectiveDescription || ''}
 														alignmentMapDescription={true}
-														characterCount={getTabFilter() === 'compact' && okr?.activeNode !== true ? 68 : 86}
+														characterCount={getTabFilter() === 'compact' && okr?.activeNode !== true ? 80 : 102}
 														titleClassName={'cardTitle'}
 														currentUser={currentUser}
 														diagramInstance={props.diagramInstance}
@@ -557,7 +558,12 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 											okr.okrViewKeyResults.find((item: any) => item.krStatusId === 0 || item.krStatusId === 2) &&
 											(checkPermission(props.getPermissionResult?.employeePermissions, editOkrs) ? (
 												<Box className='okr-field-actions' onClick={() => openSettingsDrawer(okr)}>
-													<OKRButton className='settings-btn' icon={<SettingsIcon />} title={t('attributesLabel')} />
+													<OKRButton
+														className='settings-btn'
+														icon={<SettingsIcon />}
+														title={t('attributesLabel')}
+														id={`setting-btn-${okr?.objectiveId}`}
+													/>
 												</Box>
 											) : (
 												<></>
@@ -589,7 +595,10 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 									<Box className='cycleProgress'>
 										<Box className='quaterCycle'>
 											<Box className='date-settings alignment-date-settings'>
-												<Box className={`calender-date ${okr?.isMyOkr !== true ? 'no-click' : ''}`}>
+												<Box
+													className={`calender-date ${okr?.isMyOkr !== true ? 'no-click' : ''}`}
+													id={`cal-date-${okr?.objectiveId}`}
+												>
 													{!isLocked &&
 													!currentUser &&
 													((okr.teamId &&

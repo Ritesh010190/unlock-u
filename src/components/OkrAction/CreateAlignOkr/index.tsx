@@ -10,6 +10,7 @@ import {
 	ListItemAvatar,
 	ListItemText,
 	Button,
+	Tooltip,
 } from '@material-ui/core';
 import { AddIconSvg } from '../../../config/svg/CommonSvg';
 import { AlignObjectiveIcon, AllOkrsIcon } from '../../../config/svg/MyGoalSvg';
@@ -113,14 +114,17 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 	return (
 		<React.Fragment>
 			{!isLocked && !currentUser && isCurrentCycle() && (
-				<Button
-					className={open || addContributorOpen ? 'add-btn active' : 'add-btn'}
-					color='primary'
-					ref={anchorRef}
-					onClick={handleToggle}
-				>
-					<AddIconSvg />
-				</Button>
+				<Tooltip title={`${t('createandAlign')}`} arrow>
+					<Button
+						className={open || addContributorOpen ? 'add-btn active' : 'add-btn'}
+						color='primary'
+						ref={anchorRef}
+						onClick={handleToggle}
+						id='create-okr-bn'
+					>
+						<AddIconSvg />
+					</Button>
+				</Tooltip>
 			)}
 
 			<Popper className='my-goal-actions' open={open || false} anchorEl={anchorEl} placement={'bottom-end'} transition>
@@ -131,6 +135,7 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 								<List>
 									<ListItem
 										className='align-to-colleague'
+										id='align-to-colleague'
 										onClick={(e) => {
 											onHandleAddUserClick(e);
 											closePopup();
@@ -141,6 +146,7 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 									</ListItem>
 									<ListItem
 										className='set-new-goal'
+										id='create-new-okr'
 										onClick={(e) => {
 											closePopup();
 											showAddGoalForm(true);

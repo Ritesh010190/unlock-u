@@ -22,7 +22,7 @@ interface UserAvatarGroupProps {
 	handleAddUserClick?: (event: any) => void;
 	isButtonDisable?: boolean;
 	diagramInstance?: any;
-	max?: number;
+	max: number;
 	subTitle?: any;
 	helpText?: any;
 	isOnHoverVisible?: Boolean;
@@ -62,10 +62,13 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 				>
 					{/**avatar for no user added **/}
 					{assignedUserDetails && assignedUserDetails.length ? (
-						<AvatarGroup max={max || 6} className='assign-user-list'>
+						<AvatarGroup
+							max={max || 6}
+							className={`assign-user-list ${assignedUserDetails.length - (max - 1) > 9 ? 'not-two-digit' : ''}`}
+						>
 							{assignedUserDetails.map((item: AssignedUserDetailsProps) => (
 								<Avatar
-									className={`${assignedUserDetails.length <= 6 ? 'removeBlue' : ''}`}
+									className={assignedUserDetails.length <= 6 ? 'removeBlue' : ''}
 									key={`user-icon-${item.employeeId}`}
 									src={item.imagePath || ''}
 								>

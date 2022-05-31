@@ -35,6 +35,7 @@ export const AlignmentMapTeamsSecondaryTabs: React.FC<any> = (props) => {
 					<ListItem className={tabFilter === 'relaxed' ? 'active' : ''} key={'relaxed'}>
 						<OKRButton
 							icon={<RelaxedIcon />}
+							id={'team-okr-relaxed'}
 							title={t('relaxed')}
 							handleClick={(e) => {
 								setTabFilter('relaxed');
@@ -46,6 +47,7 @@ export const AlignmentMapTeamsSecondaryTabs: React.FC<any> = (props) => {
 					<ListItem className={tabFilter === 'compact' ? 'active' : ''} key={'compact'}>
 						<OKRButton
 							icon={<CompactIcon />}
+							id={'team-okr-compact'}
 							title={t('compact')}
 							handleClick={() => {
 								setTabFilter('compact');
@@ -57,6 +59,7 @@ export const AlignmentMapTeamsSecondaryTabs: React.FC<any> = (props) => {
 					<ListItem className={tabFilter === 'ultracompact' ? 'active' : ''} key={'ultracompact'}>
 						<OKRButton
 							icon={<UltraCompactIcon />}
+							id={'team-okr-ultracompact'}
 							title={t('ultraCompact')}
 							handleClick={() => {
 								setTabFilter('ultracompact');

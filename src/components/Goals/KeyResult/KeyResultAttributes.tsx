@@ -970,9 +970,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									)}
 								</Box>
 							</Box>
-							<Box className='kr-metrics-fileds'>
+							<Box className='drawer-input-field'>
 								{Boolean(isNoUnitOrBoolean) && !Boolean(isBoolean) ? (
-									<Box className='drawer-input-field' {...({ ref: metricsFieldRef } as any)}>
+									<Box className='kr-metrics-fileds' {...({ ref: metricsFieldRef } as any)}>
 										<Box className='kr-metrics-fileds-inner'>
 											<TextField
 												disabled={goalDetail?.actionType === 'editKR' && goalDetail?.okr?.goalStatusId !== Enums.ONE}
@@ -1092,10 +1092,38 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 							{checkObjectiveIsPrivate() ? (
 								<></>
 							) : (
-								<Fragment>
-									{((goalDetail?.okr?.goalStatusId === Enums.ONE && goalDetail?.okr?.isCoach) ||
-										objectiveDetail.owner !== loggedInUserDetail.employeeId) &&
-									goalDetail?.kr?.isContributorOnly !== true ? (
+								<>
+									{(goalDetail?.okr?.goalTypeId === 0 && goalDetail.actionType === 'editKR') ||
+									(objectiveDetail.goalTypeId === 0 && goalDetail.actionType !== 'editKR') ? (
+										<Box className='drawer-input-field'>
+											<Box className='kr-assign-contributor assignee-data'>
+												<Box className='assign-contributor-label'>
+													<Box display='flex' alignItems='center'>
+														<Fragment>
+															<OKRButton
+																className={`add-btn2 no-pointer grey-out-section`}
+																icon={<AddIconSvg />}
+																color='primary'
+																disabled={false}
+															/>
+															<FormLabel component='legend'>{t('contributorsLabel')}</FormLabel>
+														</Fragment>
+													</Box>
+													<Box>
+														<OKRButton
+															className={`manage-contri-btn disabled no-pointer`}
+															disabled={true}
+															icon={<EditIcon />}
+															text={t('manageContributor')}
+														/>
+													</Box>
+												</Box>
+												<Typography className='short-des-text'>{t('noGoalTypeContributor')}</Typography>
+											</Box>
+										</Box>
+									) : ((goalDetail?.okr?.goalStatusId === Enums.ONE && goalDetail?.okr?.isCoach) ||
+											objectiveDetail.owner !== loggedInUserDetail.employeeId) &&
+									  goalDetail?.kr?.isContributorOnly !== true ? (
 										''
 									) : (
 										<Box
@@ -1173,12 +1201,12 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 															/>
 														</Box>
 													</Box>
-													<Box className='initial-contibutor-text grey-out-section'>{t('noMetricContributor')}</Box>
+													<Typography className='short-des-text'>{t('noMetricContributor')}</Typography>
 												</Box>
 											)}
 										</Box>
 									)}
-								</Fragment>
+								</>
 							)}
 						</form>
 					</Box>

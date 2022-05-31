@@ -208,7 +208,7 @@
 
 				.kr-progress {
 					width: 100%;
-					max-width: 170px;
+					max-width: calc(100% - 40px);
 					padding-top: 2em;
 					&.not-accepted-progress,
 					&.orphan-kr-progress {
@@ -2063,10 +2063,6 @@ span.text-name {
 }
 .grey-out-section {
 	opacity: 0.5;
-}
-.initial-contibutor-text {
-	font-size: 14px;
-	font-weight: $font-weight-bold;
 }
 .error-metric {
 	display: block;

@@ -40,7 +40,7 @@ export const WeekRangeTabs: React.FC<any> = (props) => {
 
 	return (
 		<div>
-			<Box className='tabScroller'>
+			<Box className='tab-scroller'>
 				<Tabs
 					value={tabSelected}
 					onChange={handleTabChange}
@@ -78,7 +78,7 @@ export const WeekRangeTabs: React.FC<any> = (props) => {
 											<span>{item.displayDate}</span>
 										</>
 									}
-									{...a11yProps(0)}
+									{...a11yProps(index)}
 									onClick={(e) => handleSelectDate(e, item)}
 								/>
 							</Tooltip>

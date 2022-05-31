@@ -851,8 +851,8 @@ export const getMyTeamGoalDetails = (data) => {
 export const dispatchLoader = (loader) => {
 	return (dispatch) => {
 		dispatch(showLoader(loader));
-	}
-}
+	};
+};
 
 /** Checkins */
 

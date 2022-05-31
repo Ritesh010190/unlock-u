@@ -436,6 +436,7 @@ export const Conversations: React.FC<any> = (props) => {
 													</Box>
 													{loggedInUserDetail.employeeId === item.createdBy && (
 														<OKRButton
+															title={t('moreOptions')}
 															className={`menu-btn ${
 																open && clickedData.conversationId === item.conversationId ? 'active' : ''
 															}`}

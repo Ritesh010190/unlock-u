@@ -8,11 +8,11 @@ export default function PrivacyPolicy() {
 		<Box className='static-page-wrapper wrapper'>
 			<AppBar className='app-header' position='fixed'>
 				<Toolbar>
-					<div className='header-left'>
-						<div className='app-logo'>
+					<Box className='header-left'>
+						<Box className='app-logo' id='logo'>
 							<Logo />
-						</div>
-					</div>
+						</Box>
+					</Box>
 				</Toolbar>
 			</AppBar>
 			<Box className='main-wrapper'>

@@ -96,8 +96,8 @@ export default class UltraCompactViewTeamMap extends SampleBase {
 							? okrObj[j.objectiveId].okrScore
 							: j.score
 						: krObj[j.objectiveId]
-							? krObj[j.objectiveId].krScore
-							: j.score,
+						? krObj[j.objectiveId].krScore
+						: j.score,
 				okrViewKeyResults: j.okrViewKeyResults.map((kr) => ({
 					...kr,
 					krScore: krObj[kr.krId] ? krObj[kr.krId].krScore : kr.krScore,

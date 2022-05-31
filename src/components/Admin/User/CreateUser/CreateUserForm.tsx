@@ -405,7 +405,13 @@ export const CreateUserForm: React.FC<any> = (props) => {
 								)}
 							/>
 							{(isGuidedTourShow === 'true' || isEditForm === true) && (
-								<Box className='field-col2'>
+								<Box
+									className={`field-col2 ${
+										formError[userDataFields.reportingTo] && formError[userDataFields.reportingTo]
+											? 'select-error helperText-bottom '
+											: ''
+									}`}
+								>
 									<FormLabel>
 										<ReportingToIcon />
 										{t('reportingToLabel')}
@@ -430,7 +436,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 										performSearch={searchReportingTo}
 										closeMenuOnSelect={true}
 										labelTemplate={'avatarLabel'}
-										selectClassName={'select-search-dropdown'}
+										selectClassName={'select-search-dropdown select-search-icon'}
 										selectClassNamePrefix={'react-select'}
 										error={(formError[userDataFields.reportingTo] && formError[userDataFields.reportingTo]) || ''}
 										helperText={(formError[userDataFields.reportingTo] && formError[userDataFields.reportingTo]) || ''}
@@ -484,7 +490,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 										}}
 										closeMenuOnSelect={true}
 										labelTemplate={'teamAvatarLabel'}
-										selectClassName={'select-search-dropdown select-search-team-dropdown'}
+										selectClassName={'select-search-dropdown select-search-team-dropdown select-search-icon'}
 										selectClassNamePrefix={'react-select'}
 										error={(formError[userDataFields.teamId] && formError[userDataFields.teamId]) || ''}
 										helperText={

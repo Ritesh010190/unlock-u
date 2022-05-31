@@ -42,7 +42,7 @@ export const TeamsPopperMenu: React.FC<any> = (props) => {
 		<Fragment>
 			{checkPermission(getPermissionResult?.employeePermissions, feedbackModule) ||
 			(!currentUser && team?.keyCount && team?.keyCount > 0) ? (
-				<OKRButton className='kebab-icon' icon={<KebabIcon />} handleClick={handleToggle} />
+				<OKRButton title={t('moreOptions')} className='kebab-icon' icon={<KebabIcon />} handleClick={handleToggle} />
 			) : (
 				<></>
 			)}
@@ -63,6 +63,7 @@ export const TeamsPopperMenu: React.FC<any> = (props) => {
 											checkPermission(getPermissionResult?.employeePermissions, feedbackModule) ? (
 												<MenuItem
 													key={'view-okr'}
+													id={'view-okr-link'}
 													onClick={(event: any) => {
 														event.preventDefault();
 														event.stopPropagation();
@@ -84,6 +85,7 @@ export const TeamsPopperMenu: React.FC<any> = (props) => {
 										? [
 												<MenuItem
 													key={'nudge-team'}
+													id={'nudge-team-link'}
 													onClick={(event: any) => {
 														event.preventDefault();
 														event.stopPropagation();

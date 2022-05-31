@@ -33,7 +33,7 @@ export default function UserNavigation(props) {
 					props.switchUser(e, 'user', HOME);
 				}}
 			>
-				<Link>{t('home')}</Link>
+				<Link>{t('okrsLabel')}</Link>
 			</MenuItem>
 			<MenuItem
 				id='alignmentMaps'
@@ -64,6 +64,7 @@ export default function UserNavigation(props) {
 			</MenuItem>
 			{adminTabPermission(employeePermissions) ? (
 				<MenuItem
+					id='admin'
 					className={currentRoute === ADMIN ? 'active' : ''}
 					onClick={(e) => {
 						props.switchUser(e, 'admin', ADMIN);

@@ -21,6 +21,7 @@ import './style.scss';
 import { CancelIcon } from '../../../config/svg/Action';
 import { FilterIcon } from '../../../config/svg/CommonSvg';
 import { BorderCheckboxIcon, CheckedIcon } from '../../../config/svg/formElementIcons';
+import { OKRButton } from '../../Common/OKRButton';
 
 export const AlignmentMapFilter: React.FC<any> = (props) => {
 	const {
@@ -229,9 +230,13 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 
 	return (
 		<Fragment>
-			<Button onClick={handleToggleFilter} className='btn-circle-white' color='primary'>
-				<FilterIcon />
-			</Button>
+			<OKRButton
+				icon={<FilterIcon />}
+				title={t('filterLabel')}
+				className='btn-circle-white'
+				handleClick={handleToggleFilter}
+				id='map-filter-btn'
+			/>
 			<Box className='filter-chip'>
 				<List>
 					{filter &&
@@ -370,7 +375,7 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 													{byTypes &&
 														byTypes.length > 0 &&
 														byTypes.map((item: any, index: number) => (
-															<ListItem key={index}>
+															<ListItem key={index} id={`type-filter-list-${index}`}>
 																<FormControlLabel
 																	control={
 																		<Checkbox
@@ -402,7 +407,7 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 												filterObjs &&
 												filterObjs.length > 0 &&
 												filterObjs.map((item: any, index: number) => (
-													<ListItem key={index}>
+													<ListItem key={index} id={`prog-filter-list-${index}`}>
 														<FormControlLabel
 															control={
 																<Checkbox

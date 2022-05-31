@@ -248,7 +248,7 @@ export const ReplyPersonalFeedback = (props) => {
 					</ListItem>
 					<List className='comments-sub-list'>
 						<ListItem>
-							<Box className='feedback-ratings-area' id={`viewPF${data.feedbackDetailId}`}>
+							<Box className='feedback-ratings-area' id={`view-pf-${data.feedbackDetailId}`}>
 								<FormControl variant='outlined' style={{ width: '100%' }}>
 									<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>
 										{`${t('giveForRatedOn')}: `}
@@ -311,7 +311,11 @@ export const ReplyPersonalFeedback = (props) => {
 						</ListItem>
 						{Boolean(data) && data?.feedbackComments && data.feedbackComments.length
 							? data.feedbackComments.map((comment) => (
-									<ListItem alignItems='flex-start' key={`comment${comment.commentId}`}>
+									<ListItem
+										alignItems='flex-start'
+										key={`comment${comment.commentId}`}
+										id={`comment-${comment.commentId}`}
+									>
 										<ListItemAvatar>
 											{comment.imagePath ? <Avatar src={comment.imagePath} /> : <Avatar>{getUserName(comment)}</Avatar>}
 										</ListItemAvatar>
@@ -356,6 +360,7 @@ export const ReplyPersonalFeedback = (props) => {
 													style={{ width: '100%' }}
 												>
 													<TextField
+														id={`reply-text-${data.feedbackDetailId}`}
 														placeholder={t('typeMessageHere')}
 														inputProps={{ 'aria-label': t('FeedbackViewAriaLabel') }}
 														onChange={setMessageValue}
@@ -377,11 +382,17 @@ export const ReplyPersonalFeedback = (props) => {
 									/>
 								</ListItem>
 								<Box className='okr-form-action'>
-									<Button className='cancel-btn btn-link' color='primary' onClick={handleCancelReplyFeedback}>
+									<Button
+										id={`view-pf-cancel-${data.feedbackDetailId}`}
+										className='cancel-btn btn-link'
+										color='primary'
+										onClick={handleCancelReplyFeedback}
+									>
 										{t('cancel')}
 									</Button>
 									<Button
 										className='submitBtn btn-primary'
+										id={`view-pf-submit-${data.feedbackDetailId}`}
 										type='submit'
 										color='primary'
 										onClick={handleSendReplyFeedback}
@@ -394,7 +405,12 @@ export const ReplyPersonalFeedback = (props) => {
 						) : (
 							<ListItem className='okr-form-action-wrap'>
 								<Box className='okr-form-action'>
-									<Button className='request-btn' color='primary' onClick={handleRequestOneOnOne}>
+									<Button
+										id={`view-pf-requestbtn-${data.feedbackDetailId}`}
+										className='request-btn'
+										color='primary'
+										onClick={handleRequestOneOnOne}
+									>
 										{t('viewrequestOnetoOne')}
 									</Button>
 									<Button
@@ -402,6 +418,7 @@ export const ReplyPersonalFeedback = (props) => {
 										type='submit'
 										color='primary'
 										onClick={handleReplyToFeedback}
+										id={`view-pf-replybtn-${data.feedbackDetailId}`}
 									>
 										{t('reply')}
 									</Button>

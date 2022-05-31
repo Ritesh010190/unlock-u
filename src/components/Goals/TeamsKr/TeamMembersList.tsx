@@ -320,7 +320,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 				headerTitle={t('letsAssignContributor')}
 				children={
 					<Box className='drawer-inner-content'>
-						<Box className='drawer-content-subpanel'>
+						<Box className='drawer-content-subpanel assign-contributor-panel-wrap'>
 							<Box className='assign-contributor-panel' {...({ ref: letsAssignContributorTitle } as any)}>
 								{treeNodesData !== null && treeNodesData.length > 0 ? (
 									<Fragment>

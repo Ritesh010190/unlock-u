@@ -118,14 +118,14 @@ export default function UpdateProfile(props) {
 									onClick={(event) => showImageEditor(event, true)}
 								>
 									<Avatar
-										id='outImage'
+										id='profile-avatar'
 										src={imagePath ? imagePath : ''}
 										className='profile-avatar-style'
 										alt={`${firstName} ${lastName}`}
 									>
 										{imagePath ? '' : getUserName({ firstName, lastName })}
 									</Avatar>
-									<Box className='camera-icon'>
+									<Box className='camera-icon' id='profile-upload-btn'>
 										<label htmlFor='file-input' className='upload-image-label'>
 											<CameraIcon />
 										</label>
@@ -147,7 +147,7 @@ export default function UpdateProfile(props) {
 									>{`${designation} | ${department}`}</Typography>
 									<Box className='chip-wrapper'>
 										<Chip label={`${score}${t('percentScore')}`} />
-										<Chip label={`${objectives} ${t('goals')}`} />
+										<Chip label={`${objectives} ${t('okrsLabel')}`} />
 										<Chip label={`${keyResults} ${t('keyResults')}`} />
 									</Box>
 								</Box>
@@ -163,12 +163,14 @@ export default function UpdateProfile(props) {
 										disabled={true}
 										label={t('firstNameLabel')}
 										defaultValue={firstName}
+										id='user-first-name'
 									/>
 									<TextField
 										className='field-col2 helperText-bottom'
 										disabled={true}
 										label={t('lastNameLabel')}
 										defaultValue={lastName}
+										id='user-last-name'
 									/>
 								</Box>
 								<Box className='drawer-input-field drawer-input-field-col2'>
@@ -177,12 +179,14 @@ export default function UpdateProfile(props) {
 										disabled={true}
 										label={t('employeeIDLabel')}
 										defaultValue={employeeCode}
+										id='user-emp-id'
 									/>
 									<TextField
 										className='field-col2 helperText-bottom'
 										disabled={true}
 										label={t('emailLabel')}
 										defaultValue={emailId}
+										id='user-email'
 									/>
 								</Box>
 								<Box className='drawer-input-field drawer-input-field-col2'>
@@ -191,12 +195,14 @@ export default function UpdateProfile(props) {
 										disabled={true}
 										label={t('designationLabel')}
 										defaultValue={designation}
+										id='user-designation'
 									/>
 									<TextField
 										className='field-col2 helperText-bottom'
 										disabled={true}
 										label={t('roleLabel')}
 										defaultValue={role}
+										id='user-role'
 									/>
 								</Box>
 							</Box>
@@ -221,6 +227,7 @@ export default function UpdateProfile(props) {
 											value={formData.phoneNumber}
 											onChange={(value) => changePhoneNumber(value)}
 											disabled={isReadOnlyMode}
+											id='user-phone-no'
 										/>
 									</Box>
 									<TextField
@@ -238,6 +245,7 @@ export default function UpdateProfile(props) {
 										label={t('deskPhoneNumberLabel')}
 										value={formData.deskPhoneNumber}
 										onChange={(e) => handleChange(e, 'deskPhoneNumber')}
+										id='user-deskphone-no'
 									/>
 								</Box>
 								<Box className='drawer-input-field drawer-input-field-col2'>
@@ -255,6 +263,7 @@ export default function UpdateProfile(props) {
 										label={t('ProfileSkypeText')}
 										value={formData.skypeUrl}
 										onChange={(e) => handleChange(e, 'skypeUrl')}
+										id='user-skype-id'
 									/>
 									<TextField
 										className='field-col2 helperText-bottom'
@@ -270,6 +279,7 @@ export default function UpdateProfile(props) {
 										label={t('ProfileTwitterText')}
 										value={formData.twitterUrl}
 										onChange={(e) => handleChange(e, 'twitterUrl')}
+										id='user-twitter-id'
 									/>
 								</Box>
 								<Box className='drawer-input-field drawer-input-field-col2'>
@@ -288,6 +298,7 @@ export default function UpdateProfile(props) {
 										label={t('ProfileLinkedInText')}
 										value={formData.linkedInUrl}
 										onChange={(e) => handleChange(e, 'linkedInUrl')}
+										id='user-linkedin-id'
 									/>
 								</Box>
 							</Box>
@@ -297,12 +308,22 @@ export default function UpdateProfile(props) {
 			</Box>
 			<Box className='drawer-footer-actions'>
 				<Box>
-					<Button className='cancel-btn btn-link' color='primary' onClick={handleDrawerConfirmation}>
+					<Button
+						className='cancel-btn btn-link'
+						id='profile-cancel-btn'
+						color='primary'
+						onClick={handleDrawerConfirmation}
+					>
 						{t('cancelBtn')}
 					</Button>
 				</Box>
 				<Box>
-					<Button className='submitBtn btn-primary' color='primary' onClick={(e) => submitRequest(e, 2)}>
+					<Button
+						className='submitBtn btn-primary'
+						id='profile-submit-btn'
+						color='primary'
+						onClick={(e) => submitRequest(e, 2)}
+					>
 						{t('saveAndExitBtn')}
 					</Button>
 				</Box>
