@@ -57,7 +57,7 @@ export const GoalAttributes: React.FC<any> = (props) => {
 	);
 	const loggedInUserDetail = getUserDetails();
 	const resetContributor = () => {
-		props.updateFormDetail(keyData, '', '', true, parentKeyAttribute, true);
+		props.updateFormDetail && props.updateFormDetail(keyData, '', '', true, parentKeyAttribute, true);
 	};
 	const changeOwnerApi = async () => {
 		const apiRes: any = await props.changeOwnerData(
