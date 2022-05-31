@@ -649,7 +649,7 @@
 	"addedAsContributor": "Congrats! You have successfully become a contributor",
 	"addAContributor": "Add a Contributor",
 	"updateObjectiveAttribute": "Objective attribute(s) have been modified which will be updated for all O/KR(s) and its contributor(s). Do you want to continue?",
-	"updateObjAttrNoContributor": "Objective attribute(s) have been modified which will be updated for KR(s). Do you want to continue?",
+	"updateObjAttrNoContributor": "You have modified Objective dates that will also impact the KR dates. Do you want to continue?",
 	"updateKRAttribute": "KR attribute(s) have been modified which will be updated for all contributor(s). Do you want to continue?",
 	"contributorAssignedToKrDueDate": "Due date cannot be changed as you have contributors who are assisting you",
 	"contributorAssignedToKrStartDate": "Start date cannot be changed as you have contributors who are assisting you",
