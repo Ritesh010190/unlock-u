@@ -155,9 +155,12 @@ export default function Login(props) {
 					const accounts = JSON.parse(getLocalStorageItem('msalAccounts'));
 					const isAuthenticated = getLocalStorageItem('isAuthenticated');
 					if (!accounts || !isAuthenticated) {
+						let queryString = props.location.search.split('?emailId=');
+						let id = queryString[1] ? queryString[1] : '';
+						loginRequest.loginHint=id;
 						// redirect anonymous user to login page
 						instance.loginRedirect(loginRequest).catch((error) => {
-							// console.log(error);
+							console.log(error);
 						});
 					}
 				})
