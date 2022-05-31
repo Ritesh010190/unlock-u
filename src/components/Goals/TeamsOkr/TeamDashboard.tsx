@@ -151,6 +151,8 @@ export const TeamsDashboard: React.FC<any> = (props) => {
 							<Typography variant='subtitle2'>
 								{`Leader - `}
 								{teamsOKRDetails?.leaderEmployeeId === 0 ? (
+									teamsOKRDetails?.leaderName
+								) : (
 									<Link
 										href='#'
 										onClick={(event: any) => {
@@ -161,8 +163,6 @@ export const TeamsDashboard: React.FC<any> = (props) => {
 									>
 										{teamsOKRDetails?.leaderName}
 									</Link>
-								) : (
-									teamsOKRDetails?.leaderName
 								)}
 							</Typography>
 						</Box>
