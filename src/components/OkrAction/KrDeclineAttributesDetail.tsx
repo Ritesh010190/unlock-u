@@ -120,6 +120,7 @@ export const KrDeclineAttributesDetail: React.FC<any> = (props) => {
 						<Box display='flex'>
 							<OKRButton
 								className={`measure-btn`}
+								id={`measure-btn-${orphanKRData && orphanKRData?.metricName}`}
 								icon={
 									orphanKRData && orphanKRData?.metricName === 'Percentage' ? (
 										<PercentageIcon />
@@ -231,6 +232,7 @@ export const KrDeclineAttributesDetail: React.FC<any> = (props) => {
 					<Box className='drawer-input-field'>
 						<TextField
 							className='kr-text-field'
+							id={'decline-msg-field'}
 							value={declineMessage}
 							multiline
 							rows={2}

@@ -60,7 +60,7 @@ export const RoleListing: React.FC<any> = (props) => {
 					<Table stickyHeader aria-label='collapsible table'>
 						<TableHead>
 							<TableRow>
-								<TableCell align='center'>
+								<TableCell align='center' id={`role-cell-0`}>
 									<Box className='cell-wrap'>
 										<Typography variant='subtitle2'>{t('PermissionsText')}</Typography>
 										<Tooltip
@@ -87,6 +87,7 @@ export const RoleListing: React.FC<any> = (props) => {
 									<TableCell
 										align='center'
 										key={`roleCell${row.roleId}`}
+										id={`role-cell-${row.roleId}`}
 										className={`${row.roleId === activeRoleId ? 'activerole' : ''}`}
 									>
 										<Box className='cell-wrap' id={`role-card-${row.roleId}`}>

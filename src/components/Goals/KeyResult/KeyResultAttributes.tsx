@@ -912,6 +912,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 													//callOutMetricsField(item);
 												}}
 												key={index}
+												id={`measure-btn-${index}`}
 												icon={<Component />}
 												text={item.description}
 												disabled={
@@ -984,6 +985,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 														: keyData.startValue || ''
 												}
 												className='current-value helperText-bottom'
+												id={'kr-start-date'}
 												label={t('start')}
 												placeholder={selectedCurrency ? '0' : '0'}
 												fullWidth
@@ -1039,6 +1041,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 														: keyData.targetValue || ''
 												}
 												className='target-value helperText-bottom'
+												id={'kr-target-date'}
 												label={t('target')}
 												placeholder={selectedCurrency ? '0' : '0'}
 												fullWidth
@@ -1103,6 +1106,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 																icon={<AddIconSvg />}
 																color='primary'
 																disabled={false}
+																id={'add-contributor-btn'}
 															/>
 															<FormLabel component='legend'>{t('contributorsLabel')}</FormLabel>
 														</Fragment>
@@ -1113,6 +1117,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 															disabled={true}
 															icon={<EditIcon />}
 															text={t('manageContributor')}
+															id={'mng-contributor-btn'}
 														/>
 													</Box>
 												</Box>
@@ -1186,6 +1191,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 																	icon={<AddIconSvg />}
 																	color='primary'
 																	disabled={false}
+																	id={'add-contributor-btn'}
 																/>
 																<FormLabel component='legend'>{t('contributorsLabel')}</FormLabel>
 															</Fragment>
@@ -1196,6 +1202,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 																disabled={true}
 																icon={<EditIcon />}
 																text={t('manageContributor')}
+																id={'mng-contributor-btn'}
 															/>
 														</Box>
 													</Box>

@@ -192,6 +192,7 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 						<Box className='drawer-input-field'>
 							<TextField
 								className=''
+								id='objective-name-dw'
 								value={orphanKRData?.objectiveName}
 								onChange={(event: any) => {
 									const { value } = event.target;
@@ -213,6 +214,7 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 					<Box className='drawer-input-field'>
 						<TextField
 							className=''
+							id='key-des-dw'
 							value={orphanKRData?.keyDescription}
 							onChange={(event: any) => {
 								const { value } = event.target;
@@ -306,6 +308,7 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 						<Box display='flex'>
 							<OKRButton
 								className={`measure-btn active`}
+								id={`measure-btn-${orphanKRData && orphanKRData?.metricName}`}
 								icon={
 									orphanKRData && orphanKRData?.metricName === 'Percentage' ? (
 										<PercentageIcon />
@@ -339,6 +342,7 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 												setIsAcceptKRFormUpdated(true);
 											}}
 											className='current-value'
+											id={'current-value'}
 											label='Current'
 											placeholder='0'
 											fullWidth
@@ -378,6 +382,7 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 												setIsAcceptKRFormUpdated(true);
 											}}
 											className='target-value'
+											id={'target-value'}
 											label='Target'
 											placeholder='0'
 											fullWidth
@@ -484,6 +489,7 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 											<Box className='kr-short-info'>
 												<OKRButton
 													className='btn-grey-border'
+													id={'key-rs-btn'}
 													text={`${
 														selectedGoalData.myGoalsDetails ? selectedGoalData.myGoalsDetails.length : ''
 													} Key Result`}
@@ -522,7 +528,8 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 											filterGoal.map((item: any, index: any) => (
 												<MenuItem
 													className=''
-													key={item}
+													key={`list-${item}`}
+													id={item}
 													selected={item?.goalObjectiveId === selectedGoalData?.goalObjectiveId}
 													onClick={(event: any) => handleMenuItemClick(event, item)}
 												>

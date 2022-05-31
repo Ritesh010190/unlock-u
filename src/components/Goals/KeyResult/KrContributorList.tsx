@@ -388,6 +388,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 													? 'expanded-contributor'
 													: ''
 											}`}
+											id={`kr-contributor-list-${item.employeeId}`}
 											onClick={(event: any) => expandCollapseHandleClick(event, item)}
 										>
 											<Box className='contributor-expand-collapse-view'>
@@ -481,6 +482,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 														<Box className='btn-wrap'>
 															<OKRButton
 																className='edit-btn'
+																id={`kr-contributor-edit-${item.employeeId}`}
 																disabled={false}
 																icon={<EditIcon />}
 																handleClick={(event: any) => onEditContributor(event, item, 'Edit')}
@@ -492,6 +494,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 															/>
 															<OKRButton
 																className='delete-btn'
+																id={`kr-contributor-delete-${item.employeeId}`}
 																disabled={false}
 																icon={<DeleteIcon />}
 																handleClick={(event: any) => onDeleteContributor(event, item, 'Delete')}

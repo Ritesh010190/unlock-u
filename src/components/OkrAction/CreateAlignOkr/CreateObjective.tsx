@@ -61,13 +61,12 @@ export const CreateObjective: React.FC<any> = (props) => {
 			cycleDuration
 		);
 		setDurationCycleDetail(durationForQuarter);
-
 	}, [cycleStartDate, currentCycleEndDate, year, cycleDuration]);
 
 	const [openCalender, setOpenCalender] = useState<Boolean>(false);
 	const [openDrawer, setOpenDrawer] = useState<Boolean>(false);
 	const [modalProps, setModalProps] = useState({ open: false, type: '', message: '', module: '', details: { id: '' } });
-	
+
 	const [keyDetailObject, setKeyDetailObject] = useState<any>(getKeyDetailObject());
 	const [goalDetailObject, setGoalDetailObject] = useState<any>(getGoalDetailObject());
 	const [objectiveDetail, setObjectiveDetail] = useState<any>({

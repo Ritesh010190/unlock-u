@@ -81,6 +81,7 @@ const AddUserDrawer: React.FC<any> = (props) => {
 										variant='body2'
 										className={`sort-title ${props.currentSort === 'label' && props.sortOrder === 'asc' ? 'desc' : ''}`}
 										onClick={() => handleSortData('label')}
+										id={'name-sort'}
 									>
 										<span className='sortable-label'>
 											<span className='txt-wrap'>
@@ -94,6 +95,7 @@ const AddUserDrawer: React.FC<any> = (props) => {
 										variant='body2'
 										className={`sort-title ${props.currentSort === 'email' && props.sortOrder === 'asc' ? 'desc' : ''}`}
 										onClick={(e) => handleSortData('emailId')}
+										id={'emailid-sort'}
 									>
 										<span className='sortable-label'>
 											<span className='txt-wrap'>
@@ -107,7 +109,11 @@ const AddUserDrawer: React.FC<any> = (props) => {
 						<Box className='users-list-content'>
 							{selectedUserList.length > 0 &&
 								selectedUserList.map((item: any, index: number) => (
-									<Box className='users-list-row' key={`selectedUser${item.employeeId}`}>
+									<Box
+										className='users-list-row'
+										key={`selectedUser${item.employeeId}`}
+										id={`selected-user-${item.employeeId}`}
+									>
 										<List component='ul' disablePadding>
 											<ListItem className='user-col1'>
 												<Box className='user-info'>
@@ -141,6 +147,7 @@ const AddUserDrawer: React.FC<any> = (props) => {
 												<OKRButton
 													icon={<CrossIcon />}
 													className={'btn-cross'}
+													id={'btn-close'}
 													handleClick={(e) => handleAddUserDelete(e, index)}
 												/>
 											</ListItem>

@@ -16,16 +16,7 @@ import { goalDetailObject, keyDetailObject } from '../../Common/OkrUtil';
 export interface RelaxedCardProps {}
 
 const KrResultItemCard: React.FC<any> = (props: any) => {
-	const {
-		t,
-		currentUser,
-		data,
-		handleDeleteOkr,
-		setOpenDrawer,
-		setModalProps,
-		krItem,
-		teamOkrFilterData,
-	} = props;
+	const { t, currentUser, data, handleDeleteOkr, setOpenDrawer, setModalProps, krItem, teamOkrFilterData } = props;
 	const okr = data.data;
 
 	const [showKr, setShowKr] = useState(false);

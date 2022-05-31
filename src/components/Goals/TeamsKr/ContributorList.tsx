@@ -374,10 +374,10 @@ export const ContributorList: React.FC<any> = (props) => {
 											<Box className='kr-contributor-list-content'>
 												{selectedUsersData.length > 0 &&
 													selectedUsersData.map((selectedUser: any, index: number) => (
-														<Box className='kr-contributor-list-row'>
+														<Box className='kr-contributor-list-row' id={`kr-contributor-list-${index}`}>
 															<Box>
 																<List component='ul'>
-																	<ListItem className='user-col1'>
+																	<ListItem className='user-col1' id={`kr-contributor-list-${index}`}>
 																		<Box className='user-info'>
 																			<Box className='user-img'>
 																				{selectedUser && selectedUser.imagePath ? (

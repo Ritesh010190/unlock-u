@@ -269,6 +269,7 @@ export const Tasks: React.FC<any> = (props) => {
 					<>
 						<AddText
 							{...props}
+							setId={'tasks-tab'}
 							handleSave={handleAddNewTask}
 							handleCancel={handleCancelTask}
 							showAvatar={false}
