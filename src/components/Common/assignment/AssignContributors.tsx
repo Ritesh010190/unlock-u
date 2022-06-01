@@ -688,13 +688,13 @@ export const AssignContributors: React.FC<any> = (props) => {
 			isAligned = true;
 			if (entity?.alignStatus === Enums.ONE) {
 				//Pending
-				enqueueSnackbar(`${t('pendingUserMessage')}`, {
+				enqueueSnackbar(`${t('pendingUserMessage')} ${getFullName(selectedUser)}`, {
 					variant: 'info',
 					autoHideDuration: 3000,
 				});
 			} else if (entity?.alignStatus === Enums.THREE) {
 				//Declined
-				enqueueSnackbar(`${t('declinedUserMessage')}`, {
+				enqueueSnackbar(`${getFullName(selectedUser)} ${t('declinedUserMessage')}`, {
 					variant: 'info',
 					autoHideDuration: 3000,
 				});

@@ -117,7 +117,7 @@ export const BulkEmailUpdateForm: React.FC<any> = (props) => {
 			<Box className='bulk-user-content'>
 				<Box className='upload-head'>
 					<Typography variant='h5'>
-						<Link target='_blank' rel='noopener noreferrer' href={BulkEmailCsvTemplateUrl}>
+						<Link id={'download-temp'} target='_blank' rel='noopener noreferrer' href={BulkEmailCsvTemplateUrl}>
 							{t('downloadTemplate')}
 						</Link>{' '}
 						<span dangerouslySetInnerHTML={{ __html: t('bulkUpdateHeading') }}></span>
@@ -132,7 +132,7 @@ export const BulkEmailUpdateForm: React.FC<any> = (props) => {
 					<Box className='upload-file-inner'>
 						<img src={UploadIcon} alt='Upload File' className='upload-img' />
 						<Typography variant='h4'>
-							<Link href='#' onClick={preventDefault}>
+							<Link id={'browse-btn'} href='#' onClick={preventDefault}>
 								{t('UsersBulkUploadBrowseFile')}
 							</Link>
 						</Typography>

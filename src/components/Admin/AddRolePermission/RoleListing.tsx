@@ -113,7 +113,7 @@ export const RoleListing: React.FC<any> = (props) => {
 										onClick={(e) => handleTableRowClick(e, permission.moduleId)}
 										className={`${open.permissionOpen && open.id === permission.moduleId ? 'expandRow' : ''}`}
 									>
-										<TableCell>
+										<TableCell id={'module-name'}>
 											<Box className='cell-wrap'>
 												<Typography variant='body1'>{permission.moduleName}</Typography>
 												<Typography variant='subtitle2'>{permission.description}</Typography>
@@ -125,6 +125,7 @@ export const RoleListing: React.FC<any> = (props) => {
 										{rolesList.map((roles: any, roleIndex: any) => (
 											<TableCell
 												key={`module-${permission.moduleId}-${roles.roleId}`}
+												id={`module-${permission.moduleId}-${roles.roleId}`}
 												className={`${roles.roleId === activeRoleId ? 'activerole' : ''}`}
 											>
 												<Box
@@ -160,14 +161,14 @@ export const RoleListing: React.FC<any> = (props) => {
 												{permission.permissions.length &&
 													permission.permissions.map((subPermission: any, subPermissionIndex: any) => (
 														<TableRow key={`subPermission${subPermission.permissionId}`}>
-															<TableCell>
+															<TableCell id={'sub-permission-name'}>
 																<Box className='cell-wrap'>
 																	<Typography variant='body1'>{subPermission.permissionName}</Typography>
 																</Box>
 															</TableCell>
 
 															{rolesList.map((role: any, index: any) => (
-																<TableCell align='center' key={index}>
+																<TableCell align='center' key={index} id={`sub-permission-id-${index}`}>
 																	<Box className='cell-wrap'>
 																		<Checkbox
 																			checkedIcon={<CheckedIcon />}

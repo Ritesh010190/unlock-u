@@ -20,7 +20,7 @@ export const ManageUserPermissionForm: React.FC<any> = (props) => {
 		permissionsTree,
 		rolesOptions,
 		handleRoleChangeDropDown,
-		getUserPermissionsStatus
+		getUserPermissionsStatus,
 	} = props;
 
 	const { t } = useTranslation();
@@ -84,7 +84,7 @@ export const ManageUserPermissionForm: React.FC<any> = (props) => {
 								noOptionsMessage={<NoSearchRecord />}
 								fetchAsyncData={false}
 								isSingleSelection={false}
-								performSearch={() => { }}
+								performSearch={() => {}}
 								closeMenuOnSelect={true}
 								labelTemplate={'onlyLabel'}
 								isMulti={false}
@@ -102,20 +102,22 @@ export const ManageUserPermissionForm: React.FC<any> = (props) => {
 					<Box className='user-permissions-list'>
 						<Box className='user-permissions-head'>
 							<Typography variant='h5'>{t('userPermissionsLabel')}</Typography>
-							<Link onClick={() => handleModuleReset()}>
+							<Link id={'reset-all'} onClick={() => handleModuleReset()}>
 								<ResetIcon />
 								{t('resetAllLabel')}
 							</Link>
 						</Box>
-						{props.getUserPermissionsStatus === 'success' ?
+						{props.getUserPermissionsStatus === 'success' ? (
 							<Box className='permission-collapsible'>
 								{permissionsTree &&
 									permissionsTree.length > 0 &&
 									permissionsTree.map((role: any, roleIndex: number) => (
 										<Box
 											key={roleIndex}
-											className={`permission-collapsible-body ${open.permissionOpen && open.id === role.moduleId ? 'expand-row' : ''
-												}`}
+											id={`permission-list-${roleIndex}`}
+											className={`permission-collapsible-body ${
+												open.permissionOpen && open.id === role.moduleId ? 'expand-row' : ''
+											}`}
 										>
 											<Box className='permission-collapsible-head'>
 												<Box className='permission-collapsible-head-content'>
@@ -124,6 +126,7 @@ export const ManageUserPermissionForm: React.FC<any> = (props) => {
 													</Box>
 													<Checkbox
 														key={role.moduleId}
+														id={`permission-chk-${role.moduleId}`}
 														checkedIcon={<CheckedIcon />}
 														aria-label='Permission Checkbox'
 														indeterminate={role.isActive === null}
@@ -163,7 +166,7 @@ export const ManageUserPermissionForm: React.FC<any> = (props) => {
 												<List>
 													{role.permissions.length > 0 &&
 														role.permissions.map((permission: any, permissionIndex: number) => (
-															<ListItem>
+															<ListItem id={`permission-sub-module-${permissionIndex}`}>
 																<Checkbox
 																	key={permission.permissionId}
 																	checkedIcon={<CheckedIcon />}
@@ -181,10 +184,11 @@ export const ManageUserPermissionForm: React.FC<any> = (props) => {
 										</Box>
 									))}
 							</Box>
-							: <Box textAlign='center' paddingTop={5}>
+						) : (
+							<Box textAlign='center' paddingTop={5}>
 								<Typography>{t('loading')}</Typography>
 							</Box>
-						}
+						)}
 					</Box>
 				</Box>
 			</Box>

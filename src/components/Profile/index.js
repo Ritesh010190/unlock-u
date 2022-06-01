@@ -74,7 +74,6 @@ export default function Profile(props) {
 				onEscapeKeyDown={handleDrawerConfirmation}
 				onBackdropClick={handleDrawerConfirmation}
 			>
-				{loader && <LinearLoader />}
 				{isImageEditor ? (
 					<Box className='okr-drawer-area'>
 						<ImageEditor
@@ -107,6 +106,7 @@ export default function Profile(props) {
 									{changePasswordVisible ? <Tab key={'ChangePassword'} label={t('changePassword')} /> : <></>}
 								</Tabs>
 							</Box>
+							{loader && <LinearLoader />}
 							<>
 								{value === 0 ? (
 									profileDetail &&

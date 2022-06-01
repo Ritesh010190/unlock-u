@@ -907,13 +907,13 @@ export const OkrListing: React.FC<any> = (props) => {
 		} else if (entity?.isAligned && entity?.alignStatus) {
 			if (entity?.alignStatus === Enums.ONE) {
 				//Pending
-				enqueueSnackbar(`${t('pendingUserMessage')}`, {
+				enqueueSnackbar(`${t('pendingUserMessage')} ${getFullName(selectedUser)}`, {
 					variant: 'info',
 					autoHideDuration: 3000,
 				});
 			} else if (entity?.alignStatus === Enums.THREE) {
 				//Declined
-				enqueueSnackbar(`${t('declinedUserMessage')}`, {
+				enqueueSnackbar(`${getFullName(selectedUser)} ${t('declinedUserMessage')}`, {
 					variant: 'info',
 					autoHideDuration: 3000,
 				});
@@ -1082,13 +1082,13 @@ export const OkrListing: React.FC<any> = (props) => {
 				setAddContributorOpen(false);
 				if (isExist.krStatusId === Enums.ONE) {
 					//Pending
-					enqueueSnackbar(`${t('pendingUserMessage')}`, {
+					enqueueSnackbar(`${t('pendingUserMessage')} ${getFullName(selectedUser)}`, {
 						variant: 'info',
 						autoHideDuration: 3000,
 					});
 				} else if (isExist.krStatusId === Enums.THREE) {
 					//Declined
-					enqueueSnackbar(`${t('declinedUserMessage')}`, {
+					enqueueSnackbar(`${getFullName(selectedUser)} ${t('declinedUserMessage')}`, {
 						variant: 'info',
 						autoHideDuration: 3000,
 					});
@@ -1135,13 +1135,13 @@ export const OkrListing: React.FC<any> = (props) => {
 				} else if (entity?.isAligned && entity?.alignStatus) {
 					if (entity?.alignStatus === Enums.ONE) {
 						//Pending
-						enqueueSnackbar(`${t('pendingUserMessage')}`, {
+						enqueueSnackbar(`${t('pendingUserMessage')} ${getFullName(selectedUser)}`, {
 							variant: 'info',
 							autoHideDuration: 3000,
 						});
 					} else if (entity?.alignStatus === Enums.THREE) {
 						//Declined
-						enqueueSnackbar(`${t('declinedUserMessage')}`, {
+						enqueueSnackbar(`${getFullName(selectedUser)} ${t('declinedUserMessage')}`, {
 							variant: 'info',
 							autoHideDuration: 3000,
 						});
@@ -1618,16 +1618,15 @@ export const OkrListing: React.FC<any> = (props) => {
 									});
 								}
 							} else {
-								
 								const getOKRDetailresponseAPI = getOKRDetail.data.messageList;
 								const getKRDetailresponseAPI = getKRDetail.data.messageList;
 								const messagesGoal = Object.keys(getOKRDetailresponseAPI).map((item) => getOKRDetailresponseAPI[item]);
 								const messagesKR = Object.keys(getKRDetailresponseAPI).map((item) => getKRDetailresponseAPI[item]);
-								let errorMessage = []
-								if(messagesGoal.length > 0){
-									errorMessage =  messagesGoal
-								}else if(messagesKR.length > 0){
-									errorMessage =  messagesKR
+								let errorMessage = [];
+								if (messagesGoal.length > 0) {
+									errorMessage = messagesGoal;
+								} else if (messagesKR.length > 0) {
+									errorMessage = messagesKR;
 								}
 								setModalProps({
 									open: true,

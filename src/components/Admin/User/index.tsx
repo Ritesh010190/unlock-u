@@ -887,7 +887,10 @@ export const User: React.FC<any> = (props) => {
 															<></>
 														)}
 														{checkPermission(getPermissionResult?.employeePermissions, deleteUsers) ? (
-															<ListItem id={`delete-${user?.employeeId}`} onClick={(e) => handleDeleteUser(e, user)}>
+															<ListItem
+																id={`delete-user-${user?.employeeId}`}
+																onClick={(e) => handleDeleteUser(e, user)}
+															>
 																<ListItemAvatar>
 																	<DeleteIcon />
 																</ListItemAvatar>

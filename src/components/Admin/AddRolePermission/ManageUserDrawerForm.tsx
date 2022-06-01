@@ -29,6 +29,7 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 			<Box className='drawer-input-field add-user-field'>
 				<OKRButton
 					className='add-btn2'
+					id={'add-member-btn'}
 					handleClick={handleAssignModal}
 					icon={<AddIconSvg />}
 					color='primary'
@@ -42,6 +43,7 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 				<Box className='drawer-input-field drawer-user-search-field'>
 					<TextField
 						className='user-search-field'
+						id='user-src-field'
 						placeholder={t('searchMember')}
 						fullWidth
 						onChange={searchUser}
@@ -206,7 +208,12 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 								))}
 								{currentRole && currentRole?.totalPages !== pageIndex && (
 									<Box className='alignCenter' display={'flex'} justifyContent={'center'}>
-										<OKRButton className='btn-link' handleClick={loadMoreUser} text={'Load More...'}></OKRButton>
+										<OKRButton
+											id='load-more'
+											className='btn-link'
+											handleClick={loadMoreUser}
+											text={'Load More...'}
+										></OKRButton>
 									</Box>
 								)}
 							</Box>

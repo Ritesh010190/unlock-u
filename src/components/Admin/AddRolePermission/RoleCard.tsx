@@ -189,13 +189,13 @@ export const RoleCard: React.FC<any> = (props) => {
 							<>
 								{checkPermission(getPermissionResult?.employeePermissions, editExistingRole) ? (
 									<>
-										<ListItem onClick={() => handleEditRole(roleDetail)} id={`role-setting-${roleDetail.roleId}`}>
+										<ListItem onClick={() => handleEditRole(roleDetail)} id={`edit-role-${roleDetail.roleId}`}>
 											<ListItemAvatar>
 												<SettingIcon />
 											</ListItemAvatar>
 											<ListItemText primary={t('editDetailsTooltipText')} />
 										</ListItem>
-										<ListItem onClick={() => handleManageUsersTab(roleDetail)} id={`add-mng-${roleDetail.roleId}`}>
+										<ListItem onClick={() => handleManageUsersTab(roleDetail)} id={`add-mng-user-${roleDetail.roleId}`}>
 											<ListItemAvatar>
 												<AddManageUserIcon />
 											</ListItemAvatar>
