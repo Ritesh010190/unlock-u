@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { NoRecord } from '../NoRecord';
 import ConversationImg from '../../../../images/no-found-conversation.svg';
@@ -21,7 +21,7 @@ import {
 } from '../../../../config/utils';
 import { EditConversations } from './EditConversations';
 import AlertDialog from '../../../Common/Dialog';
-import { getLocalStorageItem, removeLocalStorageItem } from '../../../../services/StorageService';
+import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../../services/StorageService';
 
 export const Conversations: React.FC<any> = (props) => {
 	const {
@@ -36,6 +36,7 @@ export const Conversations: React.FC<any> = (props) => {
 		setIsTaskEdited,
 		isTaskEdited,
 		setShowDialog,
+		getCycleDetails,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -56,11 +57,66 @@ export const Conversations: React.FC<any> = (props) => {
 	const [listData, setListData] = useState<any[]>([]);
 	const [disableBtn, setDisableBtn] = useState<boolean>(false);
 	const [listPending, setListPending] = useState<boolean>(true);
+	const [currentCycleId, setCurrentCycleId] = useState(0);
+	const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
+	const [organizationCycle, setOrganizationCycle] = useState([]);
+	const [modalProps, setModalProps] = useState({ open: false, message: '' });
+	const [readOnlyCfr, setReadOnlyCfr] = useState<boolean>(false);
+
+	const selectedCycleId = parseInt(localStorage.getItem('cycleId') || '');
 
 	React.useEffect(() => {
 		setListPending(true);
 		getConversation();
 	}, []);
+
+	const showErrorPopup = () => {
+		if (getLocalStorageItem('LoginAs') === 'user') {
+			setModalProps({
+				open: true,
+				message: t('notStardedCycle'),
+			});
+		}
+	};
+
+	useEffect(() => {
+		if (userDetail) {
+			if (!getLocalStorageItem('cycleDetail')) {
+				getCycleDetails(`organisationId=${userDetail.organisationId}`).then((resp: any) => {
+					if (resp.status === 200) {
+						try {
+							if (resp.data.entity && resp.data.entity.cycleStart === 'Active') {
+								setLocalStorageItem('cycleDetail', JSON.stringify(resp.data.entity));
+								setOrganizationCycle(resp.data.entity);
+							} else if (resp.data.entity && resp.data.entity.cycleStart === 'InActive') {
+								showErrorPopup();
+							}
+						} catch (err) {}
+					}
+				});
+			} else {
+				const cycleList = JSON.parse(getLocalStorageItem('cycleDetail') || '{}');
+				setOrganizationCycle(cycleList);
+				if (cycleList) {
+					const cycleDetails = cycleList.cycleDetails.find((item: any) => item.isCurrentYear);
+					if (cycleDetails) {
+						const currentDetail = cycleDetails.quarterDetails.find((item: any) => item.isCurrentQuarter);
+						const { organisationCycleId } = currentDetail;
+						setCurrentCycleId(organisationCycleId);
+					}
+				}
+			}
+			
+		}
+	}, []);
+
+	useEffect(() => {
+		if (currentCycleId === selectedCycleId) {
+			setReadOnlyCfr(false)
+		} else if (currentCycleId !== selectedCycleId) {
+			setReadOnlyCfr(true)
+		}
+	}, [currentCycleId, selectedCycleId])
 
 	React.useEffect(() => {
 		if (props.getConversationStatus === 'success') {
@@ -220,7 +276,6 @@ export const Conversations: React.FC<any> = (props) => {
 			response = await props.addConversation(payload);
 		}
 		if (response.data.status === Enums.STATUS_SUCCESS) {
-			setLoader(false);
 			// setIsCfrUpdated(true);
 			if (!editedConversation.conversationId) {
 				setSavedId(response.data?.entity?.conversationId);
@@ -237,7 +292,6 @@ export const Conversations: React.FC<any> = (props) => {
 			hideAddEditor();
 			setDisableBtn(false);
 		} else {
-			setLoader(false);
 			enqueueSnackbar(response?.data?.messageList.message, {
 				variant: 'error',
 				autoHideDuration: 5000,
@@ -334,10 +388,13 @@ export const Conversations: React.FC<any> = (props) => {
 			});
 		}
 	};
+
+	// console.log('readOnlyCfr = ', readOnlyCfr, 'currentCycleId = ', currentCycleId, 'selectedCycleId = ', selectedCycleId)
+
 	return (
 		<>
 			<Box className='cfr-tab-inner-head'>
-				{
+				{!readOnlyCfr ?
 					<AddText
 						{...props}
 						tabSelected={tabSelected}
@@ -366,7 +423,12 @@ export const Conversations: React.FC<any> = (props) => {
 						isTaskEdited={isTaskEdited}
 						setIsTaskEdited={setIsTaskEdited}
 						setShowDialog={setShowDialog}
-					/>
+					/> :
+					<Box className='task-help-text'>
+						<Typography className='helper-text'>
+							{t('conversationsNotPermitted')}
+						</Typography>
+					</Box>
 				}
 				<Box className='count-head'>
 					<Typography variant='body2'>
@@ -436,7 +498,7 @@ export const Conversations: React.FC<any> = (props) => {
 															<></>
 														)}
 													</Box>
-													{loggedInUserDetail.employeeId === item.createdBy && (
+													{loggedInUserDetail.employeeId === item.createdBy && !readOnlyCfr && (
 														<OKRButton
 															title={t('moreOptions')}
 															className={`menu-btn ${
@@ -453,7 +515,7 @@ export const Conversations: React.FC<any> = (props) => {
 													className={`like-btn ${item.isLiked ? 'active' : ''}`}
 													text={item.totalLikeCount ? item.totalLikeCount : ' 0'}
 													handleClick={(e: any) => {
-														likeConversationClicked(item);
+														!readOnlyCfr && likeConversationClicked(item);
 													}}
 													icon={item.isLiked ? <LikeFilledIcon /> : <LikeIcon />}
 													title={
@@ -466,6 +528,7 @@ export const Conversations: React.FC<any> = (props) => {
 														) : undefined
 													}
 													tooltipClassName={'tooltip-html'}
+													disableRipple={readOnlyCfr}
 												/>
 											</Box>
 										</ListItem>

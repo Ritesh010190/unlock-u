@@ -1,4 +1,4 @@
-import * as React from 'react';
+import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Box, Checkbox, List, ListItem, TextField, Typography } from '@material-ui/core';
 import { OKRButton } from '../../../Common/OKRButton';
@@ -10,6 +10,7 @@ import NotesImg from '../../../../images/no-found-notes.svg';
 import AlertDialog from '../../../Common/Dialog';
 import { getCurrentUserDetails, getTime } from '../../../../config/utils';
 import { AddText } from '../AddText';
+import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../../services/StorageService';
 
 export const Tasks: React.FC<any> = (props) => {
 	const {
@@ -29,6 +30,7 @@ export const Tasks: React.FC<any> = (props) => {
 		setIsTaskEdited,
 		isTaskEdited,
 		setShowDialog,
+		getCycleDetails,
 	} = props;
 	const { t } = useTranslation();
 	const [openDeleteDialog, setOpenDeleteDialog] = React.useState<boolean>(false);
@@ -37,6 +39,60 @@ export const Tasks: React.FC<any> = (props) => {
 	const [taskText, setTaskText] = React.useState<string>('');
 	const [addTaskChanged, setAddTaskChanged] = React.useState<boolean>(false);
 	const currentUser = getCurrentUserDetails();
+	const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
+	const [organizationCycle, setOrganizationCycle] = useState([]);
+	const [currentCycleId, setCurrentCycleId] = useState(0);
+	const [modalProps, setModalProps] = useState({ open: false, message: '' });
+	const selectedCycleId = parseInt(localStorage.getItem('cycleId') || '');
+	const [readOnlyCfr, setReadOnlyCfr] = useState<boolean>(false);
+
+	useEffect(() => {
+		if (userDetail) {
+			if (!getLocalStorageItem('cycleDetail')) {
+				getCycleDetails(`organisationId=${userDetail.organisationId}`).then((resp: any) => {
+					if (resp.status === 200) {
+						try {
+							if (resp.data.entity && resp.data.entity.cycleStart === 'Active') {
+								setLocalStorageItem('cycleDetail', JSON.stringify(resp.data.entity));
+								setOrganizationCycle(resp.data.entity);
+							} else if (resp.data.entity && resp.data.entity.cycleStart === 'InActive') {
+								showErrorPopup();
+							}
+						} catch (err) {}
+					}
+				});
+			} else {
+				const cycleList = JSON.parse(getLocalStorageItem('cycleDetail') || '{}');
+				setOrganizationCycle(cycleList);
+				if (cycleList) {
+					const cycleDetails = cycleList.cycleDetails.find((item: any) => item.isCurrentYear);
+					if (cycleDetails) {
+						const currentDetail = cycleDetails.quarterDetails.find((item: any) => item.isCurrentQuarter);
+						const { organisationCycleId } = currentDetail;
+						setCurrentCycleId(organisationCycleId);
+					}
+				}
+			}
+			
+		}
+	}, []);
+
+	useEffect(() => {
+		if (currentCycleId === selectedCycleId) {
+			setReadOnlyCfr(false)
+		} else if (currentCycleId !== selectedCycleId) {
+			setReadOnlyCfr(true)
+		}
+	}, [currentCycleId, selectedCycleId])
+
+	const showErrorPopup = () => {
+		if (getLocalStorageItem('LoginAs') === 'user') {
+			setModalProps({
+				open: true,
+				message: t('notStardedCycle'),
+			});
+		}
+	};
 
 	React.useEffect(() => {
 		if (isTaskEdited) {
@@ -265,7 +321,7 @@ export const Tasks: React.FC<any> = (props) => {
 	return (
 		<>
 			<Box className='cfr-tab-inner-head'>
-				{canEditOrModify() && (
+				{canEditOrModify() && !readOnlyCfr ? (
 					<>
 						<AddText
 							{...props}
@@ -287,7 +343,14 @@ export const Tasks: React.FC<any> = (props) => {
 							</Typography>
 						</Box>
 					</>
-				)}
+				)  : readOnlyCfr ?
+				(<Box className='task-help-text'>
+					<Typography className='helper-text'>
+						{t('tasksNotPermitted')}
+					</Typography>
+				</Box>)
+			: null}
+
 				<Box className='count-head'>
 					<Typography variant='body2'>
 						{taskCount.totalTask === 0
@@ -307,14 +370,14 @@ export const Tasks: React.FC<any> = (props) => {
 										!canEditOrModify() ? 'task-view-only' : task.isEditMode ? 'task-is-active' : ''
 									}`}
 								>
-									<Box className='task-text-field'>
+									<Box className={`task-text-field ${!readOnlyCfr && 'quick-hover'}`}>
 										<Checkbox
 											className='task-checkbox'
 											icon={<BorderCheckboxIcon />}
 											checkedIcon={<CheckedIcon />}
 											aria-label='Task Checkbox'
 											checked={task.isCompleted}
-											disabled={!canEditOrModify() || task.isEditMode || task.disabled}
+											disabled={!canEditOrModify() || task.isEditMode || task.disabled || readOnlyCfr}
 											onChange={(e) => handleCompleteTask(e, task)}
 										/>
 										{!task.openEditMode && (
@@ -322,7 +385,7 @@ export const Tasks: React.FC<any> = (props) => {
 										)}
 										{task.openEditMode && (
 											<>
-												<TextField
+												{!readOnlyCfr ? <TextField
 													disabled={!canEditOrModify() || task.isCompleted}
 													onChange={(e) => handleTaskChange(e, index)}
 													value={task.taskName}
@@ -332,7 +395,12 @@ export const Tasks: React.FC<any> = (props) => {
 													inputProps={{ maxLength: 150 }}
 													onBlur={(e) => handleBlurTask(e, index)}
 												/>
-												{canEditOrModify() && (
+												: <Box>
+												      <Typography>
+													  	{task.taskName}
+													  </Typography>
+												  </Box>}
+												{canEditOrModify() &&  (
 													<Box className='task-edit-actions'>
 														<OKRButton
 															className='task-edit-cancel'
@@ -340,6 +408,7 @@ export const Tasks: React.FC<any> = (props) => {
 															handleClick={(e) => {
 																handleCancelUpdate(e, index);
 															}}
+															disabled={readOnlyCfr}
 														/>
 														<OKRButton
 															className='task-edit-save'
@@ -347,6 +416,7 @@ export const Tasks: React.FC<any> = (props) => {
 															handleClick={(e) => {
 																handleTaskUpdate(task);
 															}}
+															disabled={readOnlyCfr}
 														/>
 													</Box>
 												)}
@@ -372,6 +442,7 @@ export const Tasks: React.FC<any> = (props) => {
 										handleClick={(e) => handleDeleteTask(e, task)}
 										className='delete-btn'
 										icon={<DeleteIcon />}
+										disabled={readOnlyCfr}
 									/>
 								)}
 							</ListItem>
