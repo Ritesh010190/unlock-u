@@ -11,7 +11,7 @@ import { ContributorsListPopover } from './ContributorsListPopover';
 import { AlignmentOkrListPopover } from './AlignmentOkrListPopover';
 
 export const OKRTabPanelCard: React.FC<any> = (props) => {
-	const { data, t, panelUsed, alignmentmapTab } = props;
+	const { data, t, panelUsed, alignmentmapTab, cardId } = props;
 	const directData = data.data ? data.data : data;
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -79,6 +79,7 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 		<Fragment>
 			<Grow in={true} style={{ transformOrigin: '0 0 0' }} {...(true ? { timeout: 1500 } : {})}>
 				<Box
+					id={cardId || ''}
 					onClick={(e) => {
 						handleCardClick(e, directData);
 					}}

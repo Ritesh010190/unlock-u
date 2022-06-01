@@ -1100,6 +1100,7 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 					onSelectedUser={onSelectedUser}
 					handleSearchUserInputChange={handleSearchUserInputChange}
 					currentObjective={currentObjective}
+					customId={'team-add-contri-src-field'}
 				/>
 			) : (
 				<></>

@@ -231,6 +231,7 @@ export const DirectReportCard: React.FC<any> = (props) => {
 								data={item}
 								userDetail={userDetail}
 								t={t}
+								cardId={`card-${index}`}
 							/>
 						))}
 					</Box>

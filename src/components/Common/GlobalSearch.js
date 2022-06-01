@@ -24,6 +24,7 @@ const GlobalSearch = (props) => {
 		fetchCycleUsers,
 		updateValue,
 		setUpdateValue,
+		customId,
 	} = props;
 	const { t } = useTranslation();
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
@@ -324,6 +325,7 @@ const GlobalSearch = (props) => {
 					placeholder={placeHolderText ? placeHolderText : t('searchPeople')}
 					selected={initial.selected}
 					labelKey={(option) => `${option.firstName} ${option.lastName}`}
+					inputProps={{ id: customId ? customId : 'src-input-field' }}
 					renderMenuItemChildren={(option, props) => {
 						if (option.length === 0) {
 							return null;

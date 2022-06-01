@@ -178,6 +178,7 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 				searchPlaceHolderText={t('SearchTeamColleague')}
 				handleSearchUserInputChange={handleSearchUserInputChange}
 				isTeamSearch={true}
+				customId={'align-okr-src-field'}
 			/>
 		</React.Fragment>
 	);
