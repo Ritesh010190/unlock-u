@@ -99,7 +99,6 @@ export const User: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		if (tabSelected === 0) {
-			props.getMasterData();
 			props.getLicenseDetails();
 		}
 	}, [tabSelected]);

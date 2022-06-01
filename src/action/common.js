@@ -2,9 +2,7 @@ import * as actionTypes from './actionTypes';
 import {
 	getCycleDetailsApi,
 	getPreviousCycleDetailsApi,
-	getMasterDataApi,
 	getUsersByIdAPI,
-	getOrganizationObjectiveApi,
 	getGuidedTourDataApi,
 	getGuidedTourActivityDataApi,
 	isFederationUserApi,
@@ -62,44 +60,10 @@ export const getCycleDetails = (id) => {
 	};
 };
 
-export const getOrganizationObjective = (id) => {
-	return () => {
-		return getOrganizationObjectiveApi(id);
-	};
-};
 
 export const getPreviousCycleDetails = (id) => {
 	return () => {
 		return getPreviousCycleDetailsApi(id);
-	};
-};
-
-const fetchMasterDataPending = () => ({
-	type: actionTypes.FETCH_MASTER_DATA_PENDING,
-});
-const fetchMasterDataCompleted = (payload) => ({
-	type: actionTypes.FETCH_MASTER_DATA_SUCCESS,
-	payload,
-});
-const fetchMasterDataFailed = (error) => ({
-	type: actionTypes.FETCH_MASTER_DATA_FAILED,
-	error,
-});
-
-export const getMasterData = (data) => {
-	return (dispatch) => {
-		dispatch(fetchMasterDataPending());
-		return getMasterDataApi(data)
-			.then((response) => {
-				if (response.status === 200) {
-					dispatch(fetchMasterDataCompleted(response.data));
-				} else {
-					dispatch(fetchMasterDataFailed('error'));
-				}
-			})
-			.catch((error) => {
-				dispatch(fetchMasterDataFailed(error));
-			});
 	};
 };
 

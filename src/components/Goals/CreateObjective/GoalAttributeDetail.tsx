@@ -702,6 +702,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			objectiveDetail.teamOkrRequests = [];
 			objectiveDetail.teamId = 0;
 			objectiveDetail.teamName = '';
+			objectiveDetail.isCoach = false;
 			if (goalsAttribute.goalTypeId && goalsAttribute.goalTypeId !== item.goalTypeId) {
 				setGoalsAttribute({
 					...goalsAttribute,
@@ -717,6 +718,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					ownerFirstName: loggedInUserDetail.firstName,
 					ownerLastName: loggedInUserDetail.lastName,
 					ownerImagePath: loggedInUserDetail.imagePath,
+					isCoach:false,
 					ownerEmployeeCode: loggedInUserDetail.employeeCode,
 				});
 				if (callReset === true) {
@@ -728,6 +730,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					goalTypeId: item.goalTypeId,
 					teamId: 0,
 					teamName: '',
+					isCoach:false,
 					teamOkrRequests: [],
 				});
 			}

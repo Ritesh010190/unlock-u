@@ -83,7 +83,7 @@ const TenureStepper = (props) => {
 };
 
 export default function TenureNavigation(props) {
-	const { getCycleDetails, getOrganizationObjective, cycleDetailsAction } = props;
+	const { getCycleDetails, cycleDetailsAction } = props;
 	const { t } = useTranslation();
 
 	const history = useHistory();
@@ -130,18 +130,7 @@ export default function TenureNavigation(props) {
 									//== if set else redirect to HOME
 									//	redirectToUrl();
 								}
-								getOrganizationObjective(`organisationId=${userDetail.organisationId}`).then((response) => {
-									if (resp.data.entity) {
-										let isPrivate = false;
-										const privateObj = response.data.entity.objectiveDetails.find(
-											(item) => item.objectiveName === 'Private'
-										);
-										if (privateObj) {
-											isPrivate = privateObj.isActive;
-										}
-										setLocalStorageItem('isPrivate', JSON.stringify(isPrivate));
-									}
-								});
+							
 							} else if (resp.data.entity && resp.data.entity.cycleStart === 'InActive') {
 								showErrorPopup();
 							}

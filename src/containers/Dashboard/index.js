@@ -91,7 +91,6 @@ import {
 	getGuidedTourActivity,
 	currentDashboardTab,
 	userClosedGuidedTour,
-	getMasterData,
 } from '../../action/common';
 import {
 	giveFeedback,
@@ -325,7 +324,6 @@ const mapDispatchToProps = (dispatch) =>
 			fetchOrganizationsList,
 			fetchOrgFailed,
 			getLicenseDetails,
-			getMasterData,
 			fetchOrgCompleted,
 			isCheckinSubmitted,
 			getCheckInWeeklyDates,

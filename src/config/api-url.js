@@ -35,7 +35,6 @@ export const FORGOT_PASSWORD = `${UserManagement}/User/SendResetPasswordMail`;
 export const RESET_PASSWORD = `${UserManagement}/User/ResetPassword`;
 export const RESET_PASSWORD_MAIL = `${UserManagement}/User/ReSendResetPasswordMail`;
 export const OKR_STATUS = `${UserManagement}/Master/GetAllOkrFilters`;
-export const MASTER_DATA = `${UserManagement}/Master/GetAllMaster`;
 export const LIST_USER = `${OkrUserManagement}/users/getAll`;
 export const ADD_USER = `${OkrUserManagement}/users`;
 export const ADD_AD_USER = `${UserManagement}/User/AddAdUser`;
@@ -163,7 +162,6 @@ export const REDIRECT_FEEDBACK = `${FEEDBACK_BASE_URL}/Feedback/MyGoalFeedbackRe
 /** common */
 export const CYCLE_DETAILS = `${TeamManagement}/cycles/TeamCycleDetails`;
 export const IMPORT_CYCLE_DETAILS = `${UserManagement}/Organisation/GetImportOkrCycle`;
-export const GET_ORGANIZATION_OBJECTIVE = `${UserManagement}/Organisation/GetObjectives`;
 export const GET_OWNER_TEAMS = `${OkrManagement}/Dashboard/TeamDetailsById`;
 
 /** Personal Feedback */

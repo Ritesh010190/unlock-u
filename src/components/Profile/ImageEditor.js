@@ -1,4 +1,4 @@
-import React, { Fragment, useRef, useState } from 'react';
+import React, { Fragment, useEffect, useRef, useState } from 'react';
 import { Button, Box, Slider, IconButton, Typography, Icon } from '@material-ui/core';
 import RefreshIcon from '@material-ui/icons/Refresh';
 import AvatarEditor from 'react-avatar-editor';
@@ -7,6 +7,7 @@ import { getLocalStorageItem, setLocalStorageItem } from '../../services/Storage
 import { DeleteIcon } from '../../config/svg/CommonSvg';
 import AlertDialog from '../Common/Dialog';
 import { useTranslation } from 'react-i18next';
+import { getRequest, postRequest, putRequest, deleteRequest } from '../../config/auth';
 
 export const ImageEditor = (props) => {
 	const { showImageEditor, setProfileDetail } = props;
@@ -21,6 +22,24 @@ export const ImageEditor = (props) => {
 	const avatarEditorRef = useRef();
 	const { enqueueSnackbar } = useSnackbar();
 	const { t } = useTranslation();
+
+	const createFile = async (filePath) =>{
+		try {
+			let response = await getRequest(filePath);
+			let data = await response.blob();
+			return new File([data], "file.jpg", { type: 'image/jpeg' });
+		} catch {
+			return null;
+		}
+	}
+
+	useEffect(() => {
+		createFile(imagePath).then(image => {
+			if (image) {
+				setImage(image);
+			}
+		});
+	}, [imagePath])
 
 	const uploadImage = (event) => {
 		props.setFormDataUpdated(true);
@@ -42,6 +61,7 @@ export const ImageEditor = (props) => {
 					event.target.value = '';
 				} else {
 					setImageName(file.name);
+					console.log(file, 'file')
 					setImage(file);
 					setIsImageUpload(false);
 					event.target.value = '';
@@ -77,7 +97,9 @@ export const ImageEditor = (props) => {
 		setUploadingPic(true);
 		try {
 			if (avatarEditorRef && avatarEditorRef.current) {
+				console.log(avatarEditorRef, 'inside1', avatarEditorRef.current.getImage(), avatarEditorRef.current.getImageScaledToCanvas());
 				const imageBase64 = avatarEditorRef.current.getImageScaledToCanvas().toDataURL();
+				console.log(imageBase64, 'inside2')
 				const file = DataURIToBlob(imageBase64);
 				updateImage(file);
 			}
@@ -151,7 +173,7 @@ export const ImageEditor = (props) => {
 		}
 		setModalOpen(false);
 	};
-
+	console.log(imagePath, 'imagePath')
 	return (
 		<Fragment>
 			<Box className='image-edit-area' style={{ backgroundColor: '#292929' }}>
@@ -212,6 +234,9 @@ export const ImageEditor = (props) => {
 							disableHiDPIScaling={false}
 							// crossOrigin={'anonymous'}
 							className='image-section'
+							onImageReady={(event) => console.log(event, 'onImageReady')}
+							onLoadSuccess={(imgInfo) => console.log(imgInfo, 'imgInfo')}
+							onLoadFailure={(event) => console.log(event, 'failure')}
 						/>
 					</Box>
 				</Box>

@@ -220,6 +220,7 @@ export const Conversations: React.FC<any> = (props) => {
 			response = await props.addConversation(payload);
 		}
 		if (response.data.status === Enums.STATUS_SUCCESS) {
+			setLoader(false);
 			// setIsCfrUpdated(true);
 			if (!editedConversation.conversationId) {
 				setSavedId(response.data?.entity?.conversationId);
@@ -236,6 +237,7 @@ export const Conversations: React.FC<any> = (props) => {
 			hideAddEditor();
 			setDisableBtn(false);
 		} else {
+			setLoader(false);
 			enqueueSnackbar(response?.data?.messageList.message, {
 				variant: 'error',
 				autoHideDuration: 5000,
