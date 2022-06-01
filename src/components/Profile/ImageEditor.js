@@ -23,18 +23,17 @@ export const ImageEditor = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
 	const { t } = useTranslation();
 
-	const createFile = async (filePath) => {
+	const createFile = async (filePath) =>{
 		try {
-			let response = await getRequest(filePath);
-			let data = await response.blob();
-			return new File([data], 'file.jpg', { type: 'image/jpeg' });
-		} catch {
+			let response = await getRequest(filePath, undefined, { responseType: 'blob' });
+			return new File([response.data], "file.jpg", { type: 'image/jpeg' });
+		} catch(error) {
 			return null;
 		}
 	};
 
 	useEffect(() => {
-		createFile(imagePath).then((image) => {
+		createFile(imagePath).then(image => {
 			if (image) {
 				setImage(image);
 			}
@@ -61,7 +60,6 @@ export const ImageEditor = (props) => {
 					event.target.value = '';
 				} else {
 					setImageName(file.name);
-					console.log(file, 'file');
 					setImage(file);
 					setIsImageUpload(false);
 					event.target.value = '';
@@ -70,7 +68,6 @@ export const ImageEditor = (props) => {
 				event.target.value = '';
 			}
 		} catch (err) {
-			console.log(err);
 		}
 	};
 	const handleSliderChange = (event, newValue) => {
@@ -97,14 +94,7 @@ export const ImageEditor = (props) => {
 		setUploadingPic(true);
 		try {
 			if (avatarEditorRef && avatarEditorRef.current) {
-				console.log(
-					avatarEditorRef,
-					'inside1',
-					avatarEditorRef.current.getImage(),
-					avatarEditorRef.current.getImageScaledToCanvas()
-				);
 				const imageBase64 = avatarEditorRef.current.getImageScaledToCanvas().toDataURL();
-				console.log(imageBase64, 'inside2');
 				const file = DataURIToBlob(imageBase64);
 				updateImage(file);
 			}
@@ -178,7 +168,6 @@ export const ImageEditor = (props) => {
 		}
 		setModalOpen(false);
 	};
-	console.log(imagePath, 'imagePath');
 	return (
 		<Fragment>
 			<Box className='image-edit-area' style={{ backgroundColor: '#292929' }}>
@@ -239,9 +228,9 @@ export const ImageEditor = (props) => {
 							disableHiDPIScaling={false}
 							// crossOrigin={'anonymous'}
 							className='image-section'
-							onImageReady={(event) => console.log(event, 'onImageReady')}
-							onLoadSuccess={(imgInfo) => console.log(imgInfo, 'imgInfo')}
-							onLoadFailure={(event) => console.log(event, 'failure')}
+							onImageReady={(event) => (event, 'onImageReady')}
+							onLoadSuccess={(imgInfo) => (imgInfo, 'imgInfo')}
+							onLoadFailure={(event) => (event, 'failure')}
 						/>
 					</Box>
 				</Box>
