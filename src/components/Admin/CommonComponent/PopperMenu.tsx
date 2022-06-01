@@ -39,7 +39,13 @@ export const PopperMenu: React.FC<any> = (props) => {
 	return (
 		<>
 			{includeKebabMenu && (
-				<OKRButton title={t('moreOptions')} className={className} handleClick={handleClick} icon={<KababIcon />} />
+				<OKRButton
+					id={className}
+					title={t('moreOptions')}
+					className={className}
+					handleClick={handleClick}
+					icon={<KababIcon />}
+				/>
 			)}
 			<Popper
 				className={popperClassName || `popper-menu ${connectorIcon ? '' : 'popper-menu-type1'}`}

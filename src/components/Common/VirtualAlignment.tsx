@@ -66,7 +66,7 @@ export const VirtualAlignment: React.FC<any> = (props) => {
 						<Box className=''>
 							{virtualAlignmentList?.virtualDetails?.length &&
 								virtualAlignmentList.virtualDetails.map((item: any, index: number) => (
-									<Box className='list-panel-content'>
+									<Box className='list-panel-content' id={`virtual-list ${index}`}>
 										<List component='ul'>
 											<ListItem className='user-col1'>
 												<Box className='user-info'>

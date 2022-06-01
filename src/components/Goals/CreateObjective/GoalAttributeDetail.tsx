@@ -718,7 +718,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					ownerFirstName: loggedInUserDetail.firstName,
 					ownerLastName: loggedInUserDetail.lastName,
 					ownerImagePath: loggedInUserDetail.imagePath,
-					isCoach:false,
+					isCoach: false,
 					ownerEmployeeCode: loggedInUserDetail.employeeCode,
 				});
 				if (callReset === true) {
@@ -730,7 +730,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					goalTypeId: item.goalTypeId,
 					teamId: 0,
 					teamName: '',
-					isCoach:false,
+					isCoach: false,
 					teamOkrRequests: [],
 				});
 			}
@@ -1701,6 +1701,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																	goalsAttribute.owner === loggedInUserDetail.employeeId))) && (
 															<span
 																className='virtualdeleteicon'
+																id='virtual-delete-icon'
 																onClick={(e) => {
 																	linkSelected({ objectiveId: 0 });
 																}}

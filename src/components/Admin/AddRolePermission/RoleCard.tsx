@@ -115,6 +115,7 @@ export const RoleCard: React.FC<any> = (props) => {
 								>
 									<TextField
 										key={roleDetail.roleId}
+										id={`role-name-${roleDetail.roleId}`}
 										placeholder=''
 										fullWidth
 										inputProps={{ maxLength: Enums.MAX_LENGTH_ROLE_NAME }}
@@ -161,6 +162,7 @@ export const RoleCard: React.FC<any> = (props) => {
 							handleClick={() => handleEditRole(roleDetail)}
 							icon={<EditIcon />}
 							title={t('editDetailsTooltipText')}
+							id={`edit-role-name-${roleDetail.roleId}`}
 						/>
 					) : (
 						<></>
@@ -168,7 +170,12 @@ export const RoleCard: React.FC<any> = (props) => {
 
 					{checkPermission(getPermissionResult?.employeePermissions, editExistingRole) ||
 					checkPermission(getPermissionResult?.employeePermissions, deleteRole) ? (
-						<OKRButton className='role-menu-btn' handleClick={handleClick} icon={<KababIcon />} />
+						<OKRButton
+							className='role-menu-btn'
+							id={`role-kabab-icon-${roleDetail.roleId}`}
+							handleClick={handleClick}
+							icon={<KababIcon />}
+						/>
 					) : (
 						<></>
 					)}
@@ -182,13 +189,13 @@ export const RoleCard: React.FC<any> = (props) => {
 							<>
 								{checkPermission(getPermissionResult?.employeePermissions, editExistingRole) ? (
 									<>
-										<ListItem onClick={() => handleEditRole(roleDetail)}>
+										<ListItem onClick={() => handleEditRole(roleDetail)} id={`edit-role-${roleDetail.roleId}`}>
 											<ListItemAvatar>
 												<SettingIcon />
 											</ListItemAvatar>
 											<ListItemText primary={t('editDetailsTooltipText')} />
 										</ListItem>
-										<ListItem onClick={() => handleManageUsersTab(roleDetail)}>
+										<ListItem onClick={() => handleManageUsersTab(roleDetail)} id={`add-mng-user-${roleDetail.roleId}`}>
 											<ListItemAvatar>
 												<AddManageUserIcon />
 											</ListItemAvatar>
@@ -200,7 +207,11 @@ export const RoleCard: React.FC<any> = (props) => {
 								)}
 
 								{checkPermission(getPermissionResult?.employeePermissions, addNewRole) ? (
-									<ListItem disabled={!roleDetail.isEditable} onClick={() => props.handleCloneRole(roleDetail)}>
+									<ListItem
+										disabled={!roleDetail.isEditable}
+										onClick={() => props.handleCloneRole(roleDetail)}
+										id={`clone-role-${roleDetail.roleId}`}
+									>
 										<ListItemAvatar>
 											<CloneIcon />
 										</ListItemAvatar>
@@ -217,7 +228,7 @@ export const RoleCard: React.FC<any> = (props) => {
 								)}
 
 								{checkPermission(getPermissionResult?.employeePermissions, deleteRole) && !roleDetail.isDefault ? (
-									<ListItem onClick={() => props.handleDeleteRole(roleDetail)}>
+									<ListItem onClick={() => props.handleDeleteRole(roleDetail)} id={`delete-role-${roleDetail.roleId}`}>
 										<ListItemAvatar>
 											<DeleteIcon />
 										</ListItemAvatar>
@@ -248,7 +259,12 @@ export const RoleCard: React.FC<any> = (props) => {
 					</Box>
 					<Box className='user-quick-search'>
 						{checkPermission(getPermissionResult?.employeePermissions, editExistingRole) ? (
-							<OKRButton className='add-btn2' icon={<AddIconSvg />} handleClick={(e) => handleAddUsersClick(e)} />
+							<OKRButton
+								className='add-btn2'
+								icon={<AddIconSvg />}
+								handleClick={(e) => handleAddUsersClick(e)}
+								id={`quick-add-${roleDetail.roleId}`}
+							/>
 						) : (
 							<></>
 						)}
@@ -263,6 +279,7 @@ export const RoleCard: React.FC<any> = (props) => {
 							handleSearchUserInputChange={handleSearchUserInputChange}
 							addUserInRole={true} //Flag to role only
 							popperAddClassName={'user-quick-search-popover'}
+							customId={'role-card-src-field'}
 						/>
 					</Box>
 				</Box>

@@ -261,6 +261,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 						customClass={'user-quick-search-type2'}
 						placeHolderText={t('searchPeopleText')}
 						onSelectedUser={onSelectedUser}
+						customId={'weekly-checkins-src'}
 					/>
 					<MembersList
 						{...props}

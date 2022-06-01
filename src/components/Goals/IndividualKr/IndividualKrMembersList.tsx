@@ -197,6 +197,7 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 										placeHolderText={t('searchColleague')}
 										defaultFocus={true}
 										customClass={'user-quick-search-type2'}
+										customId={'indv-member-src'}
 									/>
 								</Box>
 

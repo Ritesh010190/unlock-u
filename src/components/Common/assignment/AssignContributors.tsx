@@ -688,13 +688,13 @@ export const AssignContributors: React.FC<any> = (props) => {
 			isAligned = true;
 			if (entity?.alignStatus === Enums.ONE) {
 				//Pending
-				enqueueSnackbar(`${t('pendingUserMessage')}`, {
+				enqueueSnackbar(`${t('pendingUserMessage')} ${getFullName(selectedUser)}`, {
 					variant: 'info',
 					autoHideDuration: 3000,
 				});
 			} else if (entity?.alignStatus === Enums.THREE) {
 				//Declined
-				enqueueSnackbar(`${t('declinedUserMessage')}`, {
+				enqueueSnackbar(`${getFullName(selectedUser)} ${t('declinedUserMessage')}`, {
 					variant: 'info',
 					autoHideDuration: 3000,
 				});
@@ -781,6 +781,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 								color='primary'
 								handleClick={onHandleAddUserClick}
 								disabled={false}
+								id={'add-contributor-btn'}
 							/>
 							<FormLabel component='legend'>{t('contributorsLabel')}</FormLabel>
 						</Fragment>
@@ -796,6 +797,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 							icon={<EditIcon />}
 							text={t('manageContributor')}
 							handleClick={onHandleShowAllContributors}
+							id={'mng-contributor-btn'}
 						/>
 					) : (
 						<OKRButton
@@ -805,6 +807,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 							disabled={hideDefaultButton}
 							icon={<EditIcon />}
 							text={t('manageContributor')}
+							id={'mng-contributor-btn'}
 						/>
 					)}
 				</Box>
@@ -812,7 +815,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 
 			{contributorDetails && contributorDetails.length ? (
 				<Box>
-					<Box className='add-more-contri sgdgd'>
+					<Box className='add-more-contri'>
 						<Box className='kr-attribute-avatar-list'>
 							<UserAvatarGroup
 								{...props}
@@ -846,6 +849,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 								}
 								handleClick={onHandleAddUserClick}
 								disabled={false}
+								id={'add-contributor-btn'}
 							/>
 						) : (
 							<></>
@@ -855,6 +859,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 						<FormControl fullWidth>
 							<TextField
 								className='assign-contributor-message'
+								id={'assign-contributor-msg'}
 								defaultValue={keyAttribute.krMsg}
 								onChange={(event: any) => {
 									const { value } = event.target;

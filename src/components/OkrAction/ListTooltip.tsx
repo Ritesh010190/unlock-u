@@ -206,7 +206,7 @@ export const ListTooltip: React.FC<any> = (props) => {
 				<Fragment>
 					{allowTooltip ? (
 						<Fragment>
-							<Tooltip title={objName} arrow>
+							<Tooltip title={objName} arrow classes={{ popper: 'tooltip-layout5' }}>
 								<Typography variant='h4' className='withTooltip' ref={divRef}>
 									{objName}
 								</Typography>

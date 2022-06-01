@@ -32,6 +32,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 		isTeamSearch,
 		globalSearchAPIWithTeam,
 		searchEmployeeInRole,
+		customId,
 	} = props;
 	const { t } = useTranslation();
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
@@ -375,6 +376,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 					emptyLabel={!searchTyped ? <NoRecordFound text={''} /> : t('apiLoading')}
 					selected={initial.selected}
 					labelKey={(option: any) => getLabelKey(option)}
+					inputProps={{ id: customId ? customId : 'src-input-box' }}
 					renderMenuItemChildren={(option: any, props: any) => {
 						if (option.length === 0) {
 							return null;

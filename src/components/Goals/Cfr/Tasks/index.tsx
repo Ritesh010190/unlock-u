@@ -325,6 +325,7 @@ export const Tasks: React.FC<any> = (props) => {
 					<>
 						<AddText
 							{...props}
+							setId={'tasks-tab'}
 							handleSave={handleAddNewTask}
 							handleCancel={handleCancelTask}
 							showAvatar={false}
@@ -404,6 +405,7 @@ export const Tasks: React.FC<any> = (props) => {
 													<Box className='task-edit-actions'>
 														<OKRButton
 															className='task-edit-cancel'
+															id='task-edit-cancel'
 															icon={<CancelIcon />}
 															handleClick={(e) => {
 																handleCancelUpdate(e, index);
@@ -412,6 +414,7 @@ export const Tasks: React.FC<any> = (props) => {
 														/>
 														<OKRButton
 															className='task-edit-save'
+															id='task-edit-save'
 															icon={<TickIcon />}
 															handleClick={(e) => {
 																handleTaskUpdate(task);

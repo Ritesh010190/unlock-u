@@ -1,11 +1,11 @@
-import { Enums } from "../../config/enums";
-import { createUUID, formatDate, getUserDetails } from "../../config/utils";
-import { getLocalStorageItem } from "../../services/StorageService";
+import { Enums } from '../../config/enums';
+import { createUUID, formatDate, getUserDetails } from '../../config/utils';
+import { getLocalStorageItem } from '../../services/StorageService';
 
 export const getEmployeeId = () => {
 	let userDetails = getUserDetails();
 	return userDetails ? userDetails.employeeId : Enums.ZERO;
-}
+};
 
 export const keyDetailObject = {
 	id: createUUID(),
@@ -32,7 +32,7 @@ export const keyDetailObject = {
 	krMsg: '',
 };
 
-export 	const goalDetailObject = {
+export const goalDetailObject = {
 	goalObjectiveId: Enums.ZERO,
 	employeeId: getEmployeeId(),
 	year: getLocalStorageItem('currentYear') || null,
@@ -87,10 +87,10 @@ export const getKeyDetailObject = () => {
 		owner: 0 || Enums.ZERO,
 		krMsg: '',
 	};
-}
+};
 
 export const getGoalDetailObject = () => {
-	return  {
+	return {
 		goalObjectiveId: Enums.ZERO,
 		employeeId: getEmployeeId(),
 		year: getLocalStorageItem('currentYear') || null,

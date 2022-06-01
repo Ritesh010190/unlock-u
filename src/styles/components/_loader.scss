@@ -15,3 +15,13 @@
 		width: 100%;
 	}
 }
+.loader-wrap-type1 {
+	position: relative;
+	.MuiLinearProgress-root {
+		position: absolute;
+		top: 60px;
+		left: 0;
+		width: 100%;
+		//z-index: 9;
+	}
+}

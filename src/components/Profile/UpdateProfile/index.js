@@ -212,7 +212,7 @@ export default function UpdateProfile(props) {
 									<Typography className='title' variant='h4'>
 										{t('contactDetails')}
 									</Typography>
-									<Box onClick={() => changeReadOnlyMode(false)} className='edit-details-wrapper'>
+									<Box onClick={() => changeReadOnlyMode(false)} className='edit-details-wrapper' id='edit-details'>
 										<EditIcon />
 										<span className='underlined-text'>{t('editDetails')}</span>
 									</Box>

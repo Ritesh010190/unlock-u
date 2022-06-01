@@ -428,6 +428,7 @@ export default function CreateOrganization(props) {
 													defaultValue={createType === 'editOrg' ? orgData.organisationLeader : ''}
 													updateValue={updateValue}
 													setUpdateValue={setUpdateValue}
+													customId={'create-org-src'}
 												/>
 											</FormControl>
 											{((currentItem && currentItem.parentId === 0) || createType === 'addOrg') && (

@@ -297,14 +297,14 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 											<Typography variant='body2'>{t('sortBy')}:</Typography>
 											<RadioGroup aria-label='progress' name='progress' value={sortValue} onChange={handleSortChange}>
 												<List>
-													<ListItem key={`Chk`}>
+													<ListItem key={`Chk`} id={`direct-report-list0`}>
 														<FormControlLabel
 															value='mostprogress'
 															control={<Radio disabled={directReportResultStatus === 'pending'} />}
 															label={t('mostProgress')}
 														/>
 													</ListItem>
-													<ListItem key={`Chk1`}>
+													<ListItem key={`Chk1`} id={`direct-report-list1`}>
 														<FormControlLabel
 															value='leastprogress'
 															control={<Radio disabled={directReportResultStatus === 'pending'} />}
@@ -346,14 +346,14 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 															</Box>
 														)} */}
 													</ListItem>
-													<ListItem key={`Chk5`}>
+													<ListItem key={`Chk5`} id={`direct-report-list2`}>
 														<FormControlLabel
 															value='mostcontribution'
 															control={<Radio disabled={directReportResultStatus === 'pending'} />}
 															label={t('mostContribution')}
 														/>
 													</ListItem>
-													<ListItem key={`Chk6`}>
+													<ListItem key={`Chk6`} id={`direct-report-list3`}>
 														<FormControlLabel
 															value='leastcontribution'
 															control={<Radio disabled={directReportResultStatus === 'pending'} />}

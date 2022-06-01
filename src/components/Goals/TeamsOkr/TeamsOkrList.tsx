@@ -358,13 +358,13 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 		} else if (entity?.isAligned && entity?.alignStatus) {
 			if (entity?.alignStatus === Enums.ONE) {
 				//Pending
-				enqueueSnackbar(`${t('pendingUserMessage')}`, {
+				enqueueSnackbar(`${t('pendingUserMessage')} ${getFullName(selectedUser)}`, {
 					variant: 'info',
 					autoHideDuration: 3000,
 				});
 			} else if (entity?.alignStatus === Enums.THREE) {
 				//Declined
-				enqueueSnackbar(`${t('declinedUserMessage')}`, {
+				enqueueSnackbar(`${getFullName(selectedUser)} ${t('declinedUserMessage')}`, {
 					variant: 'info',
 					autoHideDuration: 3000,
 				});
@@ -899,13 +899,13 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 				setAddContributorOpen(false);
 				if (isExist.krStatusId === Enums.ONE) {
 					//Pending
-					enqueueSnackbar(`${t('pendingUserMessage')}`, {
+					enqueueSnackbar(`${t('pendingUserMessage')} ${getFullName(selectedUser)}`, {
 						variant: 'info',
 						autoHideDuration: 3000,
 					});
 				} else if (isExist.krStatusId === Enums.THREE) {
 					//Declined
-					enqueueSnackbar(`${t('declinedUserMessage')}`, {
+					enqueueSnackbar(`${getFullName(selectedUser)} ${t('declinedUserMessage')}`, {
 						variant: 'info',
 						autoHideDuration: 3000,
 					});
@@ -952,13 +952,13 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 				} else if (entity?.isAligned && entity?.alignStatus) {
 					if (entity?.alignStatus === Enums.ONE) {
 						//Pending
-						enqueueSnackbar(`${t('pendingUserMessage')}`, {
+						enqueueSnackbar(`${t('pendingUserMessage')} ${getFullName(selectedUser)}`, {
 							variant: 'info',
 							autoHideDuration: 3000,
 						});
 					} else if (entity?.alignStatus === Enums.THREE) {
 						//Declined
-						enqueueSnackbar(`${t('declinedUserMessage')}`, {
+						enqueueSnackbar(`${getFullName(selectedUser)} ${t('declinedUserMessage')}`, {
 							variant: 'info',
 							autoHideDuration: 3000,
 						});
@@ -1100,6 +1100,7 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 					onSelectedUser={onSelectedUser}
 					handleSearchUserInputChange={handleSearchUserInputChange}
 					currentObjective={currentObjective}
+					customId={'team-add-contri-src-field'}
 				/>
 			) : (
 				<></>

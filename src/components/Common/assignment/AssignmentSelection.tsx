@@ -57,7 +57,7 @@ export const AssignmentSelection: React.FC<any> = (props) => {
 	return (
 		<Box className='okr-assign-btn-grp'>
 			{loggedInUserDetail.isTeamLeader === true && (
-				<Box className='kr-field-row assigned-btn'>
+				<Box className='kr-field-row assigned-btn helperText-bottom'>
 					<TeamSelection
 						{...props}
 						keyData={keyData}
@@ -70,10 +70,11 @@ export const AssignmentSelection: React.FC<any> = (props) => {
 						selectedTeams={selectedTeams}
 						setSelectedTeams={setSelectedTeams}
 					/>
-					<span className='error-txt-validation-message' id='error-txt-validation-message-label'>
-						{' '}
-						{(krAttrDateError.type === 'assignment_error' && krAttrDateError?.error) || ''}
-					</span>
+					{krAttrDateError.type === 'assignment_error' && krAttrDateError?.error && (
+						<span className='error-txt-validation-message error-field' id='error-txt-validation-message-label'>
+							{(krAttrDateError.type === 'assignment_error' && krAttrDateError?.error) || ''}
+						</span>
+					)}
 				</Box>
 			)}
 			{checkPermission(getPermissionResult?.employeePermissions, assignOkr) &&

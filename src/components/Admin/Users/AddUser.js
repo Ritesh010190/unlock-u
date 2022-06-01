@@ -441,6 +441,7 @@ export const AddUser = (props) => {
 													{...props}
 													module='addUser'
 													defaultValue={formData.reportingTo}
+													customId={'add-user-src'}
 												/>
 											</FormControl>
 										</div>

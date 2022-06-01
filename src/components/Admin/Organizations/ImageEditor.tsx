@@ -93,7 +93,7 @@ export const ImageEditor: React.FC<any> = (props) => {
 			<Box className='drawer-tabs-panel drawer-upload-image-panel'>
 				<Box className='image-edit-area'>
 					<Box className='upload-action'>
-						<div className='upload-button'>
+						<div className='upload-button' id='upload-btn'>
 							<label htmlFor='file-input-for-editor' className='upload-image-label'>
 								{t('uploadPhoto')}
 							</label>

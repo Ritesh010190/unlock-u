@@ -104,7 +104,7 @@ export const TeamSelection: React.FC<any> = (props) => {
 				<FormLabel component='legend'>{t('assignmentFor')}</FormLabel>
 				{goalTypes && goalTypes.length ? (
 					<ButtonGroup className='kr-btn-group' disableElevation variant='contained' color='primary'>
-						{goalTypes.map((item: any) =>
+						{goalTypes.map((item: any, index: any) =>
 							loggedInUserDetail.isTeamLeader === false && item.goalTypeId === 1 ? (
 								''
 							) : (
@@ -112,6 +112,7 @@ export const TeamSelection: React.FC<any> = (props) => {
 									className={`teams-btn assign-${item?.name?.toLowerCase()} ${
 										item.goalTypeId === currentGoalId ? 'active' : ''
 									}`}
+									id={`btn-${index}`}
 									handleClick={(event: any) => {
 										onHandleAssignmentTypeClick(event, item);
 									}}

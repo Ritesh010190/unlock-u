@@ -23,23 +23,23 @@ export const ImageEditor = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
 	const { t } = useTranslation();
 
-	const createFile = async (filePath) =>{
+	const createFile = async (filePath) => {
 		try {
 			let response = await getRequest(filePath);
 			let data = await response.blob();
-			return new File([data], "file.jpg", { type: 'image/jpeg' });
+			return new File([data], 'file.jpg', { type: 'image/jpeg' });
 		} catch {
 			return null;
 		}
-	}
+	};
 
 	useEffect(() => {
-		createFile(imagePath).then(image => {
+		createFile(imagePath).then((image) => {
 			if (image) {
 				setImage(image);
 			}
 		});
-	}, [imagePath])
+	}, [imagePath]);
 
 	const uploadImage = (event) => {
 		props.setFormDataUpdated(true);
@@ -61,7 +61,7 @@ export const ImageEditor = (props) => {
 					event.target.value = '';
 				} else {
 					setImageName(file.name);
-					console.log(file, 'file')
+					console.log(file, 'file');
 					setImage(file);
 					setIsImageUpload(false);
 					event.target.value = '';
@@ -97,9 +97,14 @@ export const ImageEditor = (props) => {
 		setUploadingPic(true);
 		try {
 			if (avatarEditorRef && avatarEditorRef.current) {
-				console.log(avatarEditorRef, 'inside1', avatarEditorRef.current.getImage(), avatarEditorRef.current.getImageScaledToCanvas());
+				console.log(
+					avatarEditorRef,
+					'inside1',
+					avatarEditorRef.current.getImage(),
+					avatarEditorRef.current.getImageScaledToCanvas()
+				);
 				const imageBase64 = avatarEditorRef.current.getImageScaledToCanvas().toDataURL();
-				console.log(imageBase64, 'inside2')
+				console.log(imageBase64, 'inside2');
 				const file = DataURIToBlob(imageBase64);
 				updateImage(file);
 			}
@@ -173,12 +178,12 @@ export const ImageEditor = (props) => {
 		}
 		setModalOpen(false);
 	};
-	console.log(imagePath, 'imagePath')
+	console.log(imagePath, 'imagePath');
 	return (
 		<Fragment>
 			<Box className='image-edit-area' style={{ backgroundColor: '#292929' }}>
 				<Box className='upload-action'>
-					<div className='upload-button'>
+					<div className='upload-button' id='upload-btn'>
 						<label htmlFor='file-input-for-editor' className='upload-image-label'>
 							{t('ProfileImageLabelText')}
 						</label>
@@ -271,10 +276,21 @@ export const ImageEditor = (props) => {
 			</Box>
 			<Box className='image-edit-action'>
 				<div className='okr-form-action'>
-					<Button className='cancel-btn btn-link' color='primary' onClick={() => showImageEditor({}, false)}>
+					<Button
+						id='cancel-btn'
+						className='cancel-btn btn-link'
+						color='primary'
+						onClick={() => showImageEditor({}, false)}
+					>
 						{t('cancelBtn')}
 					</Button>
-					<Button className='submitBtn btn-primary' color='primary' onClick={onClickSave} disabled={uploadingPic}>
+					<Button
+						id='save-btn'
+						className='submitBtn btn-primary'
+						color='primary'
+						onClick={onClickSave}
+						disabled={uploadingPic}
+					>
 						{t('saveAndExitBtn')}
 					</Button>
 				</div>

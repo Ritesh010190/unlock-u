@@ -642,6 +642,7 @@ export const User: React.FC<any> = (props) => {
 								variant='body2'
 								className={sortingColumn === 'firstName' ? `sort-title ${sortOrder}` : 'sort-title asc'}
 								onClick={(e) => sortUserList(e, 'firstName')}
+								id={'sort-name'}
 							>
 								<span className='sortable-label'>
 									<span className='txt-wrap'>{t('nameLabel')}</span> <SortingIcon />
@@ -654,6 +655,7 @@ export const User: React.FC<any> = (props) => {
 								variant='body2'
 								className={sortingColumn === 'roleName' ? `sort-title ${sortOrder}` : 'sort-title asc'}
 								onClick={(e) => sortUserList(e, 'roleName')}
+								id={'sort-role-name'}
 							>
 								<span className='sortable-label'>
 									<span className='txt-wrap'>{t('roleLabel')}</span> <SortingIcon />
@@ -665,6 +667,7 @@ export const User: React.FC<any> = (props) => {
 								variant='body2'
 								className={sortingColumn === 'employeeCode' ? `sort-title ${sortOrder}` : 'sort-title asc'}
 								onClick={(e) => sortUserList(e, 'employeeCode')}
+								id={'sort-emp'}
 							>
 								<span className='sortable-label'>
 									<span className='txt-wrap'>{t('employeeId')}</span> <SortingIcon />
@@ -678,6 +681,7 @@ export const User: React.FC<any> = (props) => {
 									sortingColumn === 'reportingManagerResponse.firstName' ? `sort-title ${sortOrder}` : 'sort-title asc'
 								}
 								onClick={(e) => sortUserList(e, 'reportingManagerResponse.firstName')}
+								id={'sort-reportto'}
 							>
 								<span className='sortable-label'>
 									<span className='txt-wrap'>{t('reportingToLabel')}</span> <SortingIcon />
@@ -688,6 +692,7 @@ export const User: React.FC<any> = (props) => {
 							<Typography
 								variant='body2'
 								className={sortingColumn === 'team' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+								id={'sort-team'}
 								// onClick={(e) => sortUserList(e, 'reportingToFirstName')}
 							>
 								<UserTeamSearchFilter
@@ -725,7 +730,11 @@ export const User: React.FC<any> = (props) => {
 				<Box className='user-listing-area'>
 					{userList &&
 						userList.map((user: any) => (
-							<Box key={`userList${user?.employeeId}`} className='user-listing-content'>
+							<Box
+								key={`userList${user?.employeeId}`}
+								className='user-listing-content'
+								id={`user-list-${user?.employeeId}`}
+							>
 								<List component='ul'>
 									<ListItem className='user-col1'>
 										<Box className='user-col1-left' display='flex' alignItems='center'>
@@ -802,6 +811,7 @@ export const User: React.FC<any> = (props) => {
 															title={getTranslationText('userAlreadyUnlocked')}
 															className='unlock-purple-btn'
 															icon={<UnLockIcon />}
+															id={`unlock-icon-${user?.employeeId}`}
 														/>
 													)}
 													{user && user.lockStatus === 0 && (
@@ -810,6 +820,7 @@ export const User: React.FC<any> = (props) => {
 															<OKRButton
 																handleClick={(e) => handleMenuClick(e, 'unlockOkr', user)}
 																icon={<LockIcon />}
+																id={`lock-icon-${user?.employeeId}`}
 															/>
 														</Tooltip>
 													)}
@@ -820,6 +831,7 @@ export const User: React.FC<any> = (props) => {
 															title={getTranslationText('userUnclokedLabel')}
 															handleClick={(e) => handleMenuClick(e, 'unlockOkr', user)}
 															icon={<LockIcon />}
+															id={`lock-icon-${user?.employeeId}`}
 														/>
 													)}
 													{/* lockStatus = 2 - user request Approved or manually unlocked - We are using unlock purple ICON */}
@@ -828,6 +840,7 @@ export const User: React.FC<any> = (props) => {
 															title={getTranslationText('userAlreadyUnlocked')}
 															className='unlock-purple-btn'
 															icon={<UnLockIcon />}
+															id={`unlock-icon-${user?.employeeId}`}
 														/>
 													)}
 												</>
@@ -841,6 +854,7 @@ export const User: React.FC<any> = (props) => {
 													handleClick={(e) => handleMenuClick(e, 'editUser', user)}
 													icon={<EditIcon />}
 													title={t('editUserDetailsText')}
+													id={`edit-user-icon-${user?.employeeId}`}
 												/>
 											) : (
 												<></>
@@ -857,6 +871,7 @@ export const User: React.FC<any> = (props) => {
 													<>
 														{checkPermission(getPermissionResult?.employeePermissions, editUsers) ? (
 															<ListItem
+																id={`mng-permission-${user?.employeeId}`}
 																onClick={(e) => {
 																	handleManagePermission(e, user);
 																	setPopperMenuClicked(!popperMenuClicked);
@@ -871,7 +886,10 @@ export const User: React.FC<any> = (props) => {
 															<></>
 														)}
 														{checkPermission(getPermissionResult?.employeePermissions, deleteUsers) ? (
-															<ListItem onClick={(e) => handleDeleteUser(e, user)}>
+															<ListItem
+																id={`delete-user-${user?.employeeId}`}
+																onClick={(e) => handleDeleteUser(e, user)}
+															>
 																<ListItemAvatar>
 																	<DeleteIcon />
 																</ListItemAvatar>

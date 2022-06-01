@@ -173,6 +173,7 @@ export const TeamContributorDetail: React.FC<any> = (props) => {
 								{krAssignmentTypes.map((item: any) => (
 									<OKRButton
 										key={`assignmentType-${item.assignmentTypeId}`}
+										id={`assignment-type-${item.assignmentTypeId}`}
 										className={item.activeButton ? item.activeButton : 2 === item.assignmentTypeId ? 'active' : ''}
 										disabled={true}
 										text={item.description}

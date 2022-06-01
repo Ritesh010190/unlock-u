@@ -108,7 +108,7 @@ class Tree extends React.Component {
 		let selectedOrg = { ...currentOrg };
 		delete selectedOrg['parent'];
 		this.setState({ ...this.state, anchorEl: null, open: false });
-		
+
 		//Set current organisation
 		setLocalStorageItem('currentOrganisation', JSON.stringify(selectedOrg));
 		// setting redirect url for dashboard teamsOkr tab
@@ -121,7 +121,7 @@ class Tree extends React.Component {
 		);
 		this.props.resetOkr();
 		this.props.history.push(TEAM_VIEW);
-	}
+	};
 
 	handleCloseModal = async (e, type) => {
 		if (type === 1 && !this.state.modalProps.isCancel) {
@@ -933,7 +933,9 @@ class Tree extends React.Component {
 											key={nodeData.id}
 											nodeSvgShape={{ ...nodeSvgShape, ...nodeData.nodeSvgShape }}
 											nodeLabelComponent={{
-												render: <OrganizationChart {...this.props} handleViewOrganisation={this.handleViewOrganisation}/>,
+												render: (
+													<OrganizationChart {...this.props} handleViewOrganisation={this.handleViewOrganisation} />
+												),
 											}}
 											nodeSize={nodeSize}
 											orientation={orientation}

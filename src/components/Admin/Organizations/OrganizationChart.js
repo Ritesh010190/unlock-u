@@ -34,6 +34,7 @@ const OrganizationChart = (props) => {
 									aria-controls='simple-menu'
 									aria-haspopup='true'
 									onClick={(e) => handleToggle(e, e.currentTarget, nodeData)}
+									id='org-menu-btn'
 								>
 									<KebabIcon />
 								</IconButton>

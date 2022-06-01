@@ -83,8 +83,12 @@ export const MainDrawer: React.FC<MainDrawerProps> = (props) => {
 						</Box> */}
 					</Box>
 				)}
-				{loader && <LinearLoader />}
 				<Box className='drawer-content'>
+					{loader && (
+						<Box className='loader-wrap-type1'>
+							<LinearLoader />
+						</Box>
+					)}
 					{/* Need to render children */}
 					{children}
 				</Box>

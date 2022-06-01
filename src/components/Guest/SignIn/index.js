@@ -25,45 +25,45 @@ const ProfileContent = (props) => {
 
 	const handleApiCalls = (response) => {
 		setLocalStorageItem('tokenId', JSON.stringify(response.idToken));
-					setLocalStorageItem('accessTokenId', JSON.stringify(response.accessToken));
-					// if (!signInStatus) {
-					setLocalStorageItem('signInStatus', 200);
-					const userToken = jwtDecode(getLocalStorageItem('tokenId'));
-					try {
-						props
-							.tenantAction({
-								subDomain: origin,
-								emailId: !!userToken.email ? userToken.email : accounts[0] && accounts[0].username,
-							})
-							.then((resp) => {
-								//avoid multiple calls
-								if (resp.data.status === 200) {
-									props.setFormData({ ...props.formData, loadingMessage: 'Welcome ' + accounts[0].name + '...' });
-									setTimeout(() => {
-										props.azureSignInAction({});
-									}, 3000);
-								} else {
-									if (resp && resp.data && resp.data.messageList && resp.data.messageList.record) {
-										props.setFormData({ ...props.formData, loadingMessage: resp.data.messageList.record });
-									} else {
-										props.setFormData({
-											...props.formData,
-											loadingMessage: t('userNotRegistered', { domainName: origin }),
-										});
-									}
-									setTimeout(() => {
-										props.logoutUser();
-									}, 5000);
-								}
-								setLocalStorageItem(
-									'TenantId',
-									resp !== null && resp.data !== null && resp.data.entity !== null ? resp.data.entity.tenant : ''
-								);
+		setLocalStorageItem('accessTokenId', JSON.stringify(response.accessToken));
+		// if (!signInStatus) {
+		setLocalStorageItem('signInStatus', 200);
+		const userToken = jwtDecode(getLocalStorageItem('tokenId'));
+		try {
+			props
+				.tenantAction({
+					subDomain: origin,
+					emailId: !!userToken.email ? userToken.email : accounts[0] && accounts[0].username,
+				})
+				.then((resp) => {
+					//avoid multiple calls
+					if (resp.data.status === 200) {
+						props.setFormData({ ...props.formData, loadingMessage: 'Welcome ' + accounts[0].name + '...' });
+						setTimeout(() => {
+							props.azureSignInAction({});
+						}, 3000);
+					} else {
+						if (resp && resp.data && resp.data.messageList && resp.data.messageList.record) {
+							props.setFormData({ ...props.formData, loadingMessage: resp.data.messageList.record });
+						} else {
+							props.setFormData({
+								...props.formData,
+								loadingMessage: t('userNotRegistered', { domainName: origin }),
 							});
-					} catch (err) {
-						// console.log(err, 'error in try catch tenant api call');
+						}
+						setTimeout(() => {
+							props.logoutUser();
+						}, 5000);
 					}
-	}
+					setLocalStorageItem(
+						'TenantId',
+						resp !== null && resp.data !== null && resp.data.entity !== null ? resp.data.entity.tenant : ''
+					);
+				});
+		} catch (err) {
+			// console.log(err, 'error in try catch tenant api call');
+		}
+	};
 
 	useEffect(() => {
 		if (accounts && accounts[0] && isAuthenticated) {
