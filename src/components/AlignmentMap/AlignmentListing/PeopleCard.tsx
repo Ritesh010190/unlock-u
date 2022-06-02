@@ -33,6 +33,7 @@ const PeopleCard: React.FC<PeopleCardProps> = (props: any) => {
 		value: okr.score || okr.krScore,
 		dueDate: okr.cycleEndDate || okr.cycleEndDate,
 	});
+
 	return (
 		<React.Fragment>
 			<Box
@@ -43,6 +44,7 @@ const PeopleCard: React.FC<PeopleCardProps> = (props: any) => {
 						? 'people-ultra-view'
 						: 'people-relax-view'
 				}`}
+				id={`ppl-card-${data?.data.employeeUniqueId}`}
 			>
 				<Box className='people-view-card-inner'>
 					<Box className='people-header'>
@@ -61,7 +63,7 @@ const PeopleCard: React.FC<PeopleCardProps> = (props: any) => {
 							</Tooltip>
 						)}
 						{data?.data.isSourceExist === true && data?.data.isParent === true && (
-							<Tooltip title={t('contributorsLabel')} arrow>
+							<Tooltip title={t('parentLabel')} arrow>
 								<IconButton className='connect-icon connect-icon-arrow'>
 									<RightArrowIcon />
 								</IconButton>
