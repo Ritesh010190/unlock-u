@@ -583,7 +583,7 @@ export const ContributorList: React.FC<any> = (props) => {
 																		ref={index === 0 ? inputRefcommonDueDate : inputRefcommonDueDateOther}
 																	>
 																		<Box className='date-settings'>
-																			<Box className='calender-date'>
+																			<Box className='calender-date helperText-bottom'>
 																				{/*getMonthDate(selectedUser.dueDate)*/}
 																				<DueDateInput data={selectedUser} valueChanged={valueChanged} />
 																			</Box>
