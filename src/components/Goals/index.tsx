@@ -793,7 +793,10 @@ export const Goals: React.FC<any> = (props) => {
 						currentCycleEndDate={currentCycleEndDate}
 						fetchOkr={fetchOkr}
 						setMyGoalList={setMyGoalList}
-						myGoalList={myGoalList}
+						myGoalList={showArchiveList ? myArchiveGoalList :  myGoalList}
+						showArchiveList={showArchiveList}
+						showHideArchiveList={showHideArchiveList}
+						setArchiveMyGoalList={setArchiveMyGoalList}
 						t={t}
 						currentUser={currentUser}
 						durationCycleDetail={durationCycleDetail}
@@ -817,9 +820,6 @@ export const Goals: React.FC<any> = (props) => {
 						setGoalDetail={setGoalDetail}
 						goalDetail={goalDetail}
 						myArchiveGoalList={myArchiveGoalList}
-						showArchiveList={showArchiveList}
-						showHideArchiveList={showHideArchiveList}
-						setArchiveMyGoalList={setArchiveMyGoalList}
 						isLocked={props.listOkrResult && props.listOkrResult.isLocked}
 						scrollTo={scrollTo}
 						isTeamTabVisible={isTeamTabVisible}

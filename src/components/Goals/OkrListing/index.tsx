@@ -941,7 +941,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	};
 
 	const getListing = () => {
-		let okrList = showArchiveList ? myArchiveGoalList : myGoalList;
+		//let okrList = showArchiveList ? myArchiveGoalList : myGoalList;
 		return (
 			<>
 				{(props.listOkrResult &&
@@ -959,8 +959,8 @@ export const OkrListing: React.FC<any> = (props) => {
 								{(provided: any) => (
 									<div ref={provided.innerRef} {...provided.droppableProps}>
 										<Box className='my-obj-listing'>
-											{okrList && okrList.length > 0 ? (
-												okrList.map((okr: any, index: number) => (
+											{myGoalList && myGoalList.length > 0 ? (
+												myGoalList.map((okr: any, index: number) => (
 													<Draggable
 														key={okr.assignmentTypeId === 1 ? okr.goalKeyId : okr.goalObjectiveId}
 														draggableId={`draggable_${okr.goalObjectiveId}`}
