@@ -280,8 +280,8 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 													),
 												}}
 												onChange={(e) => {
-													let value = parseInt(e.target.value) || 1;
-													value > 0 && value <= Enums.GRACE_PERIOD && handleOrganisationFieldsChange(e);
+													let value = parseInt(e.target.value) || 0;
+													value >= 0 && value <= Enums.GRACE_PERIOD && handleOrganisationFieldsChange(e);
 												}}
 												onBlur={(e) => {
 													props.handleOrganisationFieldsBlur(e);
