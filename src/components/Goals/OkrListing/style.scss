@@ -1547,24 +1547,24 @@
 						max-height: 44px;
 						overflow: hidden !important;
 						position: relative;
-						display: inline-block;
+						//display: inline-block;
 						padding-right: 1.5em;
-						&:before {
-							content: '...';
-							position: absolute;
-							right: 14px;
-							bottom: 0;
-						}
+						// &:before {
+						// 	content: '...';
+						// 	position: absolute;
+						// 	right: 14px;
+						// 	bottom: 0;
+						// }
 
-						&.withoutTooltip {
-							padding-right: 0px;
-							&:before {
-								display: none;
-							}
-							&:after {
-								display: none;
-							}
-						}
+						// &.without-tooltip {
+						// 	padding-right: 0px;
+						// 	&:before {
+						// 		display: none;
+						// 	}
+						// 	&:after {
+						// 		display: none;
+						// 	}
+						// }
 					}
 				}
 			}
