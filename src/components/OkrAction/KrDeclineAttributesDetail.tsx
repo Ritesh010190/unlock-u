@@ -142,7 +142,7 @@ export const KrDeclineAttributesDetail: React.FC<any> = (props) => {
 							{orphanKRData && (orphanKRData?.metricName === 'NoUnits' || orphanKRData?.metricName === 'Boolean') ? (
 								<></>
 							) : (
-								<Box className='kr-metrics-fileds'>
+								<Box className='kr-metrics-fileds decline-metrics-field'>
 									<Box className='kr-metrics-fileds-inner'>
 										<Box className='current-value'>
 											<FormLabel component='legend'>Current</FormLabel>
