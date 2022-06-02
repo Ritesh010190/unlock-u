@@ -70,6 +70,19 @@ export const ListTooltip: React.FC<any> = (props) => {
 	useEffect(() => {
 		if (!allowTooltip && divRef.current.scrollHeight > divRef.current.offsetHeight) {
 			setAllowTooltip(true);
+			if (showTasks) {
+				const className = 'description-arrow';
+				const elem = document.createElement('span');
+				elem.className = className;
+				elem.innerHTML = 'arrow';
+				elem.onclick = function (event: any) {
+					handleClickUser();
+					setAnchorEl(anchorEl ? null : event.currentTarget);
+				};
+				if (divToolRef?.current?.childElementCount === 0) {
+					divToolRef?.current?.appendChild(elem);
+				}
+			}
 		} else {
 			if (showTasks) {
 				const className = 'description-arrow';
@@ -206,15 +219,20 @@ export const ListTooltip: React.FC<any> = (props) => {
 				<Fragment>
 					{allowTooltip ? (
 						<Fragment>
-							<Tooltip title={objName} arrow classes={{ popper: 'tooltip-layout5' }}>
-								<Typography variant='h4' className='withTooltip' ref={divRef}>
-									{objName}
-								</Typography>
-							</Tooltip>
+							<Typography variant='h4' className='withTooltip' ref={divRef}>
+								<Tooltip title={objName} arrow classes={{ popper: 'tooltip-layout5' }}>
+									<span>{objName}</span>
+								</Tooltip>
+								{showTasks && (
+									<Tooltip title={'Tasks'} arrow>
+										<span ref={divToolRef} className='des-without-tooltip'></span>
+									</Tooltip>
+								)}
+							</Typography>
 						</Fragment>
 					) : (
 						<Fragment>
-							<Typography variant='h4' className='withoutTooltip' ref={divRef}>
+							<Typography variant='h4' className='without-tooltip' ref={divRef}>
 								<Fragment>
 									{objName}
 									{showTasks && (

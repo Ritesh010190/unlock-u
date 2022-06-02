@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { Box, IconButton, List, ListItem, Typography } from '@material-ui/core';
+import { Box, IconButton, List, ListItem, Typography, Tooltip } from '@material-ui/core';
 import { IndividualSmallIcon } from '../../../config/svg/CommonSvg';
 import CircularProgress from '../../OkrAction/CircularProgress';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
@@ -47,24 +47,32 @@ const PeopleCard: React.FC<PeopleCardProps> = (props: any) => {
 				<Box className='people-view-card-inner'>
 					<Box className='people-header'>
 						{data?.data.isContributorExist === true && data?.data.isParent === false && (
-							<IconButton className='connect-icon connect-icon-first'>
-								<IndividualSmallIcon />
-							</IconButton>
+							<Tooltip title={t('contributorsLabel')} arrow>
+								<IconButton className='connect-icon connect-icon-first'>
+									<IndividualSmallIcon />
+								</IconButton>
+							</Tooltip>
 						)}
 						{data?.data.isContributorExist === false && data?.data.isParent === true && (
-							<IconButton className='connect-icon connect-icon-first'>
-								<IndividualSmallIcon />
-							</IconButton>
+							<Tooltip title={t('contributorsLabel')} arrow>
+								<IconButton className='connect-icon connect-icon-first'>
+									<IndividualSmallIcon />
+								</IconButton>
+							</Tooltip>
 						)}
 						{data?.data.isSourceExist === true && data?.data.isParent === true && (
-							<IconButton className='connect-icon connect-icon-arrow'>
-								<RightArrowIcon />
-							</IconButton>
+							<Tooltip title={t('contributorsLabel')} arrow>
+								<IconButton className='connect-icon connect-icon-arrow'>
+									<RightArrowIcon />
+								</IconButton>
+							</Tooltip>
 						)}
 						{data?.data.isSourceExist === false && data?.data.isParent === false && (
-							<IconButton className='connect-icon connect-icon-arrow'>
-								<RightArrowIcon />
-							</IconButton>
+							<Tooltip title={t('parentLabel')} arrow>
+								<IconButton className='connect-icon connect-icon-arrow'>
+									<RightArrowIcon />
+								</IconButton>
+							</Tooltip>
 						)}
 						<Box className='people-header-col1'>
 							<UserAvatarGroup
