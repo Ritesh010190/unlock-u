@@ -228,6 +228,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 							{popupView === 1 && (
 								<OKRButton
 									className='back-btn'
+									id={'back-btn'}
 									handleClick={(e) => handleTabChange(e, 0)}
 									icon={<BackArrow />}
 									text={t('back')}
@@ -242,6 +243,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 								<Box className={`virtual-link-btn ${popupView === 1 ? 'active' : ''}`}>
 									<OKRButton
 										className='btn-link'
+										id={'virtual-link-btn'}
 										icon={<VirtualLinkContributorIcon />}
 										text={t('virtuallylinked', { count: okr.virtualAlignmentCount })}
 										handleClick={(e) => {
@@ -504,9 +506,9 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 							<Box className='virtualAlignments'>
 								{virtualAlignmentListPopUp && virtualAlignmentListPopUp.length ? (
 									virtualAlignmentListPopUp.map(
-										(item: any) =>
+										(item: any, index: any) =>
 											item && (
-												<MenuItem id={`virtual-card-${item}`}>
+												<MenuItem id={`virtual-card-${index}`}>
 													<Box className='contributordetails-left' onClick={() => onSelectedUser(item)}>
 														<Box className='user-info'>
 															<Box className='user-img'>

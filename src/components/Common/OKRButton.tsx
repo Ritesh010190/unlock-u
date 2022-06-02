@@ -20,6 +20,7 @@ interface OKRButtonProps {
 	buttonType?: any;
 	id?: string;
 	tooltipPlacement?: any;
+	disableRipple?: boolean;
 }
 
 export const OKRButton: React.FC<OKRButtonProps> = (props) => {
@@ -38,6 +39,7 @@ export const OKRButton: React.FC<OKRButtonProps> = (props) => {
 		buttonType,
 		id,
 		tooltipPlacement,
+		disableRipple,
 	} = props;
 
 	return (
@@ -52,6 +54,7 @@ export const OKRButton: React.FC<OKRButtonProps> = (props) => {
 						onMouseOver={handleOver}
 						onMouseLeave={handleLeave}
 						id={id ? id : ''}
+						disableRipple={disableRipple}
 					>
 						<span className='icon'>{icon}</span> {text || ''}
 						{percentage && !isNaN(percentage?.teamScore) && (
@@ -70,6 +73,7 @@ export const OKRButton: React.FC<OKRButtonProps> = (props) => {
 					onMouseOver={handleOver}
 					onMouseLeave={handleLeave}
 					id={id ? id : ''}
+					disableRipple={disableRipple}
 				>
 					<span className='icon'>{icon}</span> {text || ''}
 					{percentage && !isNaN(percentage?.teamScore) && (

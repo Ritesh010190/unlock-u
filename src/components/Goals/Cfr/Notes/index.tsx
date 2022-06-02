@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { NoRecord } from '../NoRecord';
 import NotesImg from '../../../../images/no-found-notes.svg';
@@ -14,7 +14,7 @@ import { Enums } from '../../../../config/enums';
 import { getCurrentUserDetails, getTime } from '../../../../config/utils';
 import { EditNotes } from './EditNotes';
 import AlertDialog from '../../../Common/Dialog';
-import { getLocalStorageItem, removeLocalStorageItem } from '../../../../services/StorageService';
+import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../../services/StorageService';
 
 export const Notes: React.FC<any> = (props) => {
 	const {
@@ -29,6 +29,7 @@ export const Notes: React.FC<any> = (props) => {
 		setIsTaskEdited,
 		isTaskEdited,
 		setShowDialog,
+		getCycleDetails,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -48,6 +49,60 @@ export const Notes: React.FC<any> = (props) => {
 	const [listData, setListData] = useState<any[]>([]);
 	const [disableBtn, setDisableBtn] = useState<boolean>(false);
 	const [listPending, setListPending] = useState<boolean>(true);
+	const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
+	const [organizationCycle, setOrganizationCycle] = useState([]);
+	const [currentCycleId, setCurrentCycleId] = useState(0);
+	const [modalProps, setModalProps] = useState({ open: false, message: '' });
+	const selectedCycleId = parseInt(localStorage.getItem('cycleId') || '');
+	const [readOnlyCfr, setReadOnlyCfr] = useState<boolean>(false);
+
+	useEffect(() => {
+		if (userDetail) {
+			if (!getLocalStorageItem('cycleDetail')) {
+				getCycleDetails(`organisationId=${userDetail.organisationId}`).then((resp: any) => {
+					if (resp.status === 200) {
+						try {
+							if (resp.data.entity && resp.data.entity.cycleStart === 'Active') {
+								setLocalStorageItem('cycleDetail', JSON.stringify(resp.data.entity));
+								setOrganizationCycle(resp.data.entity);
+							} else if (resp.data.entity && resp.data.entity.cycleStart === 'InActive') {
+								showErrorPopup();
+							}
+						} catch (err) {}
+					}
+				});
+			} else {
+				const cycleList = JSON.parse(getLocalStorageItem('cycleDetail') || '{}');
+				setOrganizationCycle(cycleList);
+				if (cycleList) {
+					const cycleDetails = cycleList.cycleDetails.find((item: any) => item.isCurrentYear);
+					if (cycleDetails) {
+						const currentDetail = cycleDetails.quarterDetails.find((item: any) => item.isCurrentQuarter);
+						const { organisationCycleId } = currentDetail;
+						setCurrentCycleId(organisationCycleId);
+					}
+				}
+			}
+			
+		}
+	}, []);
+
+	useEffect(() => {
+		if (currentCycleId === selectedCycleId) {
+			setReadOnlyCfr(false)
+		} else if (currentCycleId !== selectedCycleId) {
+			setReadOnlyCfr(true)
+		}
+	}, [currentCycleId, selectedCycleId])
+
+	const showErrorPopup = () => {
+		if (getLocalStorageItem('LoginAs') === 'user') {
+			setModalProps({
+				open: true,
+				message: t('notStardedCycle'),
+			});
+		}
+	};
 
 	React.useEffect(() => {
 		setListPending(true);
@@ -258,10 +313,11 @@ export const Notes: React.FC<any> = (props) => {
 			});
 		}
 	};
+	// console.log('readOnlyCfr = ', readOnlyCfr, 'currentCycleId = ', currentCycleId, 'selectedCycleId = ', selectedCycleId)
 	return (
 		<>
 			<Box className='cfr-tab-inner-head'>
-				{canEditOrModify() && (
+				{canEditOrModify() && !readOnlyCfr ? (
 					<AddText
 						{...props}
 						tabSelected={tabSelected}
@@ -287,7 +343,13 @@ export const Notes: React.FC<any> = (props) => {
 						setIsTaskEdited={setIsTaskEdited}
 						setShowDialog={setShowDialog}
 					/>
-				)}
+				)  : readOnlyCfr ?
+				(<Box className='task-help-text'>
+					<Typography className='helper-text'>
+						{t('notesNotPermitted')}
+					</Typography>
+				</Box>)
+			: null}
 				<Box className='count-head'>
 					<Typography variant='body2'>
 						{notesCount} {t('notesCountLabel')}
@@ -337,7 +399,7 @@ export const Notes: React.FC<any> = (props) => {
 															</Box>
 														</Box>
 
-														{canEditOrModify() && (
+														{canEditOrModify() && !readOnlyCfr && (
 															<OKRButton
 																title={t('moreOptions')}
 																className={`menu-btn ${open && clickedData.noteId === item.noteId ? 'active' : ''}`}

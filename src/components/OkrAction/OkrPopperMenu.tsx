@@ -554,6 +554,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 								<MenuList id='menu-list-grow'>
 									{peopleMap && [
 										<MenuItem
+											id={'view-people-okr'}
 											onClick={() => {
 												setAnchorEl(null);
 												setOpenMenu(false);
@@ -566,6 +567,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 											<ListItemText primary={t('viewOkr')} />
 										</MenuItem>,
 										<MenuItem
+											id={'people-alignmentmap-link'}
 											onClick={(event: any) => {
 												event.preventDefault();
 												event.stopPropagation();
@@ -591,6 +593,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 										</MenuItem>,
 										checkPermission(getPermissionResult.employeePermissions, OneToOneModule) ? (
 											<MenuItem
+												id={'request-one-toonepf'}
 												onClick={(e) => {
 													e.preventDefault();
 													e.stopPropagation();
@@ -607,6 +610,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 										),
 										okr.actionLevel > 0 && (
 											<MenuItem
+												id={'nudge-person'}
 												onClick={(e) => {
 													e.preventDefault();
 													e.stopPropagation();
@@ -627,6 +631,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 										okr.objectivesCount > 0 && okr.keyResultCount > 0 && (
 											<MenuItem
 												key={`viewOkrDirectReport`}
+												id={`view-okr-direct-report`}
 												onClick={(e) => {
 													e.preventDefault();
 													e.stopPropagation();
@@ -643,6 +648,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 										),
 										!props.peopleAlignmentMap && (
 											<MenuItem
+												id={`ppl-alignment-map`}
 												onClick={(e) => {
 													e.preventDefault();
 													e.stopPropagation();
@@ -669,6 +675,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 										),
 										<MenuItem
 											key={`nudgeDirectReport`}
+											id={`nudge-direct-report`}
 											onClick={(e) => {
 												e.preventDefault();
 												e.stopPropagation();
@@ -686,6 +693,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 											[
 												<MenuItem
 													key={`askDirectReport`}
+													id={`ask-direct-report`}
 													onClick={(e) => {
 														e.preventDefault();
 														e.stopPropagation();
@@ -699,6 +707,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 												</MenuItem>,
 												<MenuItem
 													key={`giveDirectReport`}
+													id={`give-direct-report`}
 													onClick={(e) => {
 														e.preventDefault();
 														e.stopPropagation();
@@ -717,6 +726,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 										checkPermission(getPermissionResult.employeePermissions, OneToOneModule) ? (
 											<MenuItem
 												key={`requestDirectReport`}
+												id={`request-direct-report`}
 												onClick={(e) => {
 													e.preventDefault();
 													e.stopPropagation();
@@ -758,6 +768,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 											checkPermission(getPermissionResult.employeePermissions, OneToOneModule) ? (
 												<MenuItem
 													key={'req-one-on-one-okr'}
+													id={'req-one-on-one-okr'}
 													onClick={() => {
 														setAnchorEl(null);
 														setOpenMenu(false);
@@ -782,6 +793,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 											),
 											(okr.isVirtualLink || okr.isParentVirtualLink) && !okr.isMyOkr && (
 												<MenuItem
+													id={'view-okr-link'}
 													onClick={() => {
 														setAnchorEl(null);
 														setOpenMenu(false);
@@ -801,6 +813,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 												!kr.isContributor && (
 													<MenuItem
 														key={'become-a-contributor'}
+														id={'become-a-contributor'}
 														onClick={(e) => {
 															setAnchorEl(null);
 															setOpenMenu(false);
@@ -832,6 +845,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 													checkPermission(props.getPermissionResult?.employeePermissions, editOkrs) ? (
 														<MenuItem
 															key={'key-result-attribute'}
+															id={'key-result-attribute'}
 															onClick={() => {
 																setAnchorEl(null);
 																setOpenMenu(false);
@@ -893,6 +907,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 													checkPermission(props.getPermissionResult?.employeePermissions, editOkrs) ? (
 														<MenuItem
 															key={'req-feedback-okr2'}
+															id={'req-feedback-okr2'}
 															onClick={() => {
 																setAnchorEl(null);
 																if (handleKRClick) {
@@ -937,6 +952,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 												checkPermission(getPermissionResult.employeePermissions, feedbackModule) ? (
 													<MenuItem
 														key={'read-feedback-okr'}
+														id={'read-feedback-okr'}
 														onClick={() => {
 															setAnchorEl(null);
 															setOpenMenu(false);
@@ -967,6 +983,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 											checkPermission(getPermissionResult.employeePermissions, OneToOneModule) ? (
 												<MenuItem
 													key={'req-one-on-one-okr'}
+													id={'req-one-on-one-okr'}
 													onClick={() => {
 														setAnchorEl(null);
 														setOpenMenu(false);
@@ -985,6 +1002,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 												keyData?.krStatusId !== Enums.KR_STATUS_PENDING && [
 													<MenuItem
 														key={'delete-all'}
+														id={'delete-all'}
 														onClick={(e: any) => {
 															setAnchorEl(null);
 															setOpenMenu(false);
@@ -1022,6 +1040,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 											// ),
 											checkPermission(getPermissionResult.employeePermissions, OneToOneModule) ? (
 												<MenuItem
+													id={'req-one-to-one'}
 													onClick={() => {
 														setAnchorEl(null);
 														setOpenMenu(false);
@@ -1051,6 +1070,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 														handleAcceptDeclineClick(true, okr, kr, 'accept', KRType);
 													}}
 													key={'accept-okr'}
+													id={'accept-okr'}
 												>
 													<ListItemIcon>
 														<AcceptIcon />
@@ -1059,6 +1079,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 												</MenuItem>,
 												<MenuItem
 													key={'decline-okr'}
+													id={'decline-okr'}
 													onClick={() => {
 														setAnchorEl(null);
 														setOpenMenu(false);
@@ -1073,6 +1094,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 												checkPermission(getPermissionResult.employeePermissions, OneToOneModule) ? (
 													<MenuItem
 														key={'req-one-on-one-okr'}
+														id={'req-one-to-one'}
 														onClick={() => {
 															setAnchorEl(null);
 															setOpenMenu(false);
@@ -1118,6 +1140,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 												checkPermission(getPermissionResult.employeePermissions, feedbackModule) ? (
 													<MenuItem
 														key={'read-feedback-okr'}
+														id={'read-feedback-okr'}
 														onClick={() => {
 															setAnchorEl(null);
 															setOpenMenu(false);
@@ -1140,6 +1163,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 												checkPermission(getPermissionResult.employeePermissions, OneToOneModule) ? (
 													<MenuItem
 														key={'req-one-on-one-kr-okr'}
+														id={'req-one-on-one-kr-okr'}
 														onClick={() => {
 															setAnchorEl(null);
 															setOpenMenu(false);
@@ -1157,6 +1181,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 												!isLocked && okr.teamId < 1 && (
 													<MenuItem
 														key={'delete-okr'}
+														id={'delete-okr'}
 														onClick={(e: any) => {
 															setAnchorEl(null);
 															setOpenMenu(false);
@@ -1174,6 +1199,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 													(props.dashboardCurrentTab === 0 || userDetail.employeeId === okr.owner) && (
 														<MenuItem
 															key={'delete-okr'}
+															id={'delete-okr'}
 															onClick={(e: any) => {
 																setAnchorEl(null);
 																setOpenMenu(false);
@@ -1194,6 +1220,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 										  !currentUser && (
 												<MenuItem
 													key={'delete-all'}
+													id={'delete-all'}
 													onClick={(e: any) => {
 														setAnchorEl(null);
 														setOpenMenu(false);

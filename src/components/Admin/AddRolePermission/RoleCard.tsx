@@ -279,6 +279,7 @@ export const RoleCard: React.FC<any> = (props) => {
 							handleSearchUserInputChange={handleSearchUserInputChange}
 							addUserInRole={true} //Flag to role only
 							popperAddClassName={'user-quick-search-popover'}
+							customId={'role-card-src-field'}
 						/>
 					</Box>
 				</Box>

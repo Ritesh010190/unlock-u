@@ -289,6 +289,7 @@
 	"relationshipYourGoals": "Assign and align your OKRs to your team to see your contributor and their relationship with your Objectives",
 	"forbiddenPrimaryMsg": "Unauthorized Access!",
 	"forbiddenSecondaryMsg": "You have attempted to access a page for which you are not authorized.",
+	"UnauthorizedAccess": "You have attempted to access a page for which you are not authorized. Please contact your admin.",
 	"InternalServerErrorMsg": "Sorry, It's not you. It's us!",
 	"ReloadBtn": "Reload Page",
 	"globalSearchNoRecord": "Try using different search terms?",
@@ -1110,5 +1111,8 @@
 	"leastFieldError": "Atleast one question should be answered to submit",
 	"myTeamLabel": "My Team",
 	"editResponses": "Edit Responses",
-	"noGoalTypeContributor": "Please select type of objective under Objective attributes - (Team/Individual)"
+	"noGoalTypeContributor": "Please select type of objective under Objective attributes - (Team/Individual)",
+	"conversationsNotPermitted": "You will be able to add/edit/delete Conversation only in active cycle",
+	"tasksNotPermitted": "You will be able to add/edit/delete Tasks only in active cycle",
+	"notesNotPermitted": "You will be able to add/edit/delete Notes only in active cycle"
 }

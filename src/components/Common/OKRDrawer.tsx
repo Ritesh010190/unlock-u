@@ -179,6 +179,7 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 									icon={cancelBtnIcon}
 									disabled={isCancelButtonDisabled || false}
 									className={cancelBtnClass || 'btn-link'}
+									id={'btn-cancel'}
 									text={cancelBtnText || 'Cancel'}
 									handleClick={handleCancelClick}
 								/>
@@ -195,6 +196,7 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 										icon={cancelBtnIcon}
 										disabled={isCancelButtonDisabled || false}
 										className={cancelBtnClass || 'btn-link'}
+										id={'btn-cancel'}
 										text={cancelBtnText || 'Cancel'}
 										handleClick={handleCancelClick}
 									/>
@@ -214,6 +216,7 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 											: ''
 									}
 									className='btn-primary'
+									id={'btn-save'}
 									text={saveButtonText || 'Save'}
 									handleClick={handleSaveClick}
 									//handleOver={callOutSaveButton}

@@ -508,6 +508,7 @@ export const ContributorList: React.FC<any> = (props) => {
 																						(selectedUser.targetValue === 0 || selectedUser.targetValue === '')) ? (
 																						<OKRButton
 																							className='target-btn'
+																							id='target-btn'
 																							disabled={false}
 																							icon={<AddIconSvg />}
 																							text={t('target')}
@@ -518,6 +519,7 @@ export const ContributorList: React.FC<any> = (props) => {
 																					) : (
 																						<OKRButton
 																							className={'edit-btn'}
+																							id='edit-btn'
 																							icon={<EditIcon />}
 																							title={
 																								!getLocalStorageItem('showCallouts') || anchorElCallouts === null
@@ -659,6 +661,7 @@ export const CurrentInputValue = (props: any) => {
 	return (
 		<TextField
 			className='current-value'
+			id='current-value'
 			label={'Start'}
 			placeholder={props.selectedMetricDetail.selectedMetric.metricId === 2 ? '0' : '0'}
 			value={props.data['startValue']}
@@ -699,6 +702,7 @@ export const TargetInputValue = (props: any) => {
 	return (
 		<TextField
 			className='target-value'
+			id='target-value'
 			label={'Target'}
 			placeholder={props.selectedMetricDetail.selectedMetric.metricId === 2 ? '0' : '0'}
 			value={props.data['targetValue']}
