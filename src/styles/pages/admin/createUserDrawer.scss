@@ -264,6 +264,9 @@
 								width: 34px;
 								height: 24px;
 								@include border-radius(12px);
+								img {
+									@include border-radius(12px);
+								}
 							}
 							.search-user-info {
 								.MuiTypography-h4 {
@@ -284,6 +287,9 @@
 							width: 36px;
 							height: 30px;
 							@include border-radius(168px);
+							img {
+								@include border-radius(168px);
+							}
 						}
 					}
 				}
@@ -420,6 +426,13 @@
 	&#change-reporting {
 		.react-select__indicators {
 			display: none;
+		}
+	}
+	&#team-id-dropdown {
+		.search-user-img {
+			img {
+				@include border-radius(168px);
+			}
 		}
 	}
 }

@@ -109,6 +109,7 @@
 						padding: 0 10px 0 40px;
 						@include border-radius(12px);
 						font-size: $font-size-h6;
+						min-height: 22px;
 						.MuiAvatar-root {
 							position: absolute;
 							left: 0;
@@ -121,8 +122,11 @@
 							@include border-radius(12px);
 							border: 1.4px solid $color-white;
 							font-size: $font-size-h6;
+							img {
+								@include border-radius(12px);
+							}
 						}
-						.MuiChip-label{
+						.MuiChip-label {
 							line-height: $line-height2;
 						}
 					}
@@ -278,7 +282,6 @@
 		.MuiTablePagination-toolbar {
 			min-height: auto;
 			margin-top: 0.45em;
-
 		}
 	}
 	/* User listing license details CSS*/
@@ -611,10 +614,10 @@
 		}
 	}
 }
-.okr-default-dropdown{
+.okr-default-dropdown {
 	&.user-number-dropdown {
-		.MuiMenu-list{
-			.MuiListItem-root{
+		.MuiMenu-list {
+			.MuiListItem-root {
 				padding: 0 0.5em;
 				@include justify-content(center);
 				height: 2.25em;
@@ -622,4 +625,3 @@
 		}
 	}
 }
-
