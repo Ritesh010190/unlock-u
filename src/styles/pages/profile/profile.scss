@@ -218,6 +218,9 @@
 	.MuiInput-root {
 		// margin-bottom: 2.813em;
 		//padding: 0px;
+		.MuiInputBase-input {
+			border-radius: 0;
+		}
 	}
 	button {
 		&:hover {

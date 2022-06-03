@@ -44,6 +44,9 @@
 			height: 30px;
 			@include border-radius(168px);
 			font-size: $font-size-h5;
+			img {
+				@include border-radius(168px);
+			}
 		}
 	}
 }
