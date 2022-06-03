@@ -219,9 +219,9 @@ export const ListTooltip: React.FC<any> = (props) => {
 				<Fragment>
 					{allowTooltip ? (
 						<Fragment>
-							<Typography variant='h4' className='withTooltip' ref={divRef}>
+							<Typography variant='h4' className='with-tooltip' ref={divRef}>
 								<Tooltip title={objName} arrow classes={{ popper: 'tooltip-layout5' }}>
-									<span>{objName}</span>
+									<span className='obj-tooltip-txt'>{objName}</span>
 								</Tooltip>
 								{showTasks && (
 									<Tooltip title={'Tasks'} arrow>
@@ -242,34 +242,34 @@ export const ListTooltip: React.FC<any> = (props) => {
 									)}
 								</Fragment>
 							</Typography>
-							{showTasks && (
-								<Popper className='okr-description-popup' open={open} anchorEl={anchorEl} placement='bottom-start'>
-									<ClickAwayListener onClickAway={handleClose}>
-										{/* <Box className='textarea-expand' dangerouslySetInnerHTML={{ __html: description }}></Box> */}
-										<List className='task-lists tasks-expand'>
-											{allTasks &&
-												allTasks.length > 0 &&
-												allTasks.map((task: any, index: number) => (
-													<ListItem key={index} className={task.isCompleted ? 'completed-task' : ''}>
-														<Box className='task-box'>
-															<Checkbox
-																className='task-checkbox'
-																icon={<BorderCheckboxIcon />}
-																checkedIcon={<CheckedIcon />}
-																aria-label='Task Checkbox'
-																checked={task.isCompleted}
-																onChange={(e) => handleCompleteTask(e, task)}
-															/>
-															<Typography>{task.taskName}</Typography>
-															{/* <TextField disabled value={task.taskName} /> */}
-														</Box>
-													</ListItem>
-												))}
-										</List>
-									</ClickAwayListener>
-								</Popper>
-							)}
 						</Fragment>
+					)}
+					{showTasks && (
+						<Popper className='okr-description-popup' open={open} anchorEl={anchorEl} placement='bottom-start'>
+							<ClickAwayListener onClickAway={handleClose}>
+								{/* <Box className='textarea-expand' dangerouslySetInnerHTML={{ __html: description }}></Box> */}
+								<List className='task-lists tasks-expand'>
+									{allTasks &&
+										allTasks.length > 0 &&
+										allTasks.map((task: any, index: number) => (
+											<ListItem key={index} className={task.isCompleted ? 'completed-task' : ''}>
+												<Box className='task-box'>
+													<Checkbox
+														className='task-checkbox'
+														icon={<BorderCheckboxIcon />}
+														checkedIcon={<CheckedIcon />}
+														aria-label='Task Checkbox'
+														checked={task.isCompleted}
+														onChange={(e) => handleCompleteTask(e, task)}
+													/>
+													<Typography>{task.taskName}</Typography>
+													{/* <TextField disabled value={task.taskName} /> */}
+												</Box>
+											</ListItem>
+										))}
+								</List>
+							</ClickAwayListener>
+						</Popper>
 					)}
 				</Fragment>
 			)}
