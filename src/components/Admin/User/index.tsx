@@ -527,6 +527,7 @@ export const User: React.FC<any> = (props) => {
 					<Box className='user-search'>
 						<TextField
 							className='search-text-field'
+							id='user-src-field'
 							placeholder={t('searchPeople')}
 							fullWidth
 							value={searchValue}
@@ -866,6 +867,7 @@ export const User: React.FC<any> = (props) => {
 												includeKebabMenu={true}
 												menuClicked={popperMenuClicked}
 												setPopperMenuClicked={setPopperMenuClicked}
+												btnId={`more-btn-${user?.employeeId}`}
 												{...props}
 												children={
 													<>

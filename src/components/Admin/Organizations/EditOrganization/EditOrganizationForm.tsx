@@ -139,6 +139,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 														<OKRButton
 															handleClick={(e) => handleClick()}
 															className='editIcon'
+															id='edit-btn'
 															icon={<EditIcon />}
 															title={t('editTitleLabel')}
 															tooltipPlacement={'top'}
@@ -322,7 +323,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 													),
 												}}
 												onChange={(e) => {
-													let value = parseInt(e.target.value) || (parseInt(e.target.value) > 0);
+													let value = parseInt(e.target.value) || parseInt(e.target.value) > 0;
 													value > 0 &&
 														value <= Enums.MAX_CADENCE_FOR_CHECKIN_NOTIFICATON &&
 														handleOrganisationFieldsChange(e);

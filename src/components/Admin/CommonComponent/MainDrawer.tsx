@@ -100,6 +100,7 @@ export const MainDrawer: React.FC<MainDrawerProps> = (props) => {
 							className={cancelBtnClass || 'btn-link'}
 							text={cancelBtnText || t('cancelBtn')}
 							handleClick={handleCancelClick}
+							id='cancel-btn'
 						/>
 					</Box>
 					<Box>
@@ -116,6 +117,7 @@ export const MainDrawer: React.FC<MainDrawerProps> = (props) => {
 									}
 									label={t('addAnotherLabel')}
 									className='add-another-option'
+									id='add-another-option'
 								/>
 							</Tooltip>
 						)}
@@ -124,6 +126,7 @@ export const MainDrawer: React.FC<MainDrawerProps> = (props) => {
 							className='btn-primary'
 							text={saveButtonText || t('saveBtn')}
 							handleClick={handleSaveClick}
+							id='save-btn'
 						/>
 					</Box>
 				</Box>
