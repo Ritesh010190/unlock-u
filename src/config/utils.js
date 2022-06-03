@@ -832,7 +832,8 @@ export const signalRConnection = (topicName) => {
 	const userDetails = JSON.parse(userDetail || '{}');
 	let connection = new signalR.HubConnectionBuilder()
 		.withUrl(process.env.REACT_APP_SIGNALR_CONNECTION)
-		.withAutomaticReconnect()
+
+		//.withAutomaticReconnect()
 		.build();
 	connection.on(topicName, (data) => {
 		console.log(data, 'update data');
@@ -861,6 +862,9 @@ export const signalRConnection = (topicName) => {
 	});
 	connection.start().then(() => connection.invoke('send', 'Hello'));
 	connection.onclose(() => {
-		connection.start();
+		//connection.start();
+		setTimeout(function () {
+			connection.start();
+		}, 5000);
 	});
 };
