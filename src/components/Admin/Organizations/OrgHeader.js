@@ -64,6 +64,7 @@ export default function OrgHeader(props) {
 							onChange={(e) => handleChange(e)}
 							onKeyDown={(e) => searchClicked(e)}
 							inputProps={{ 'aria-label': t('OrgHeaderSearch') }}
+							id='org-src'
 						/>
 					</Box>
 				</Box>

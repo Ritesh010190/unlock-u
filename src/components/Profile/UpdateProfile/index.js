@@ -116,6 +116,7 @@ export default function UpdateProfile(props) {
 									className='profile-image-wrapper'
 									style={{ cursor: 'pointer' }}
 									onClick={(event) => showImageEditor(event, true)}
+									id={'profile-user-avatar'}
 								>
 									<Avatar
 										id='profile-avatar'

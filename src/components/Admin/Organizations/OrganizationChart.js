@@ -22,7 +22,7 @@ const OrganizationChart = (props) => {
 	const { t } = useTranslation();
 
 	return (
-		<Box className='edit-chart-wrapper'>
+		<Box className='edit-chart-wrapper' id={`org-card-${nodeData?.teamId}`}>
 			<Box className={nodeData.highlight ? 'oc-node highlight-node-default' : 'oc-node'}>
 				<Card className='org-node-card'>
 					<Box className='card-head-action'>

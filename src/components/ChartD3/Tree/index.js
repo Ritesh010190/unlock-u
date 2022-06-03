@@ -895,7 +895,7 @@ class Tree extends React.Component {
 				<Box className='global-header-info'>
 					<Box className='fit-screen-action'>
 						<Tooltip title={'Zoom to Fit'} arrow>
-							<Button className='fit-to-screen-icon' onClick={() => this.zoomFit(0.75, 500)}>
+							<Button id='fit-to-screen-btn' className='fit-to-screen-icon' onClick={() => this.zoomFit(0.75, 500)}>
 								<FitToScreenIcon />
 							</Button>
 						</Tooltip>

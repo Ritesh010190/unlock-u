@@ -14,6 +14,7 @@ export const PopperMenu: React.FC<any> = (props) => {
 		includeKebabMenu,
 		popperPlacement,
 		popperClassName,
+		btnId,
 	} = props;
 
 	const [anchorKebabEl, setAnchorKebabEl] = useState(null);
@@ -40,7 +41,7 @@ export const PopperMenu: React.FC<any> = (props) => {
 		<>
 			{includeKebabMenu && (
 				<OKRButton
-					id={className}
+					id={btnId}
 					title={t('moreOptions')}
 					className={className}
 					handleClick={handleClick}

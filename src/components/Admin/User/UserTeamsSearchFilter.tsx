@@ -274,6 +274,7 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 							<Box className='team-search-bar'>
 								<TextField
 									className='team-search-field'
+									id='team-src-field'
 									fullWidth
 									InputProps={{
 										startAdornment: (
@@ -300,6 +301,7 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 
 										<OKRButton
 											className='cancle-btn'
+											id='cancel-btn'
 											text={t('clearSelectedItems')}
 											handleClick={(e) => handleClearAllOrg(e)}
 										/>
@@ -310,6 +312,7 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 								{!noRecord && (
 									<OKRButton
 										className='search-btn-dummy'
+										id={'apply-btn'}
 										handleClick={(e) => searchUserByOrganisation(e)}
 										text={'Apply'}
 									/>
@@ -320,7 +323,7 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 									{organisations &&
 										organisations.length > 0 &&
 										organisations.map((organisation: any, index: any) => (
-											<ListItem component='div' key={index}>
+											<ListItem component='div' key={index} id={`team-list-${index}`}>
 												<ListItemIcon>
 													<Checkbox
 														onChange={(e) => handleOrganisationCheck(e, organisation.teamId)}
