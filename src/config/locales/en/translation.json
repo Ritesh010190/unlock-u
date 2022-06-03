@@ -644,7 +644,7 @@
 	"contributerDateMismatch": "It seems you already have contributors who are assisting you considering these OKR entities as reference. The changes would impact them. Please remove all the contributors to make the necessary modifications.",
 	"SearchEmployee": "Search Employee(s)",
 	"SearchTeamColleague": "Search Team or Colleague",
-	"SearchTeamMembers": "Search Team Members or Other Collegue",
+	"SearchTeamMembers": "Search Team Members or Other Colleague",
 	"becomeAContributor": "Become a Contributor",
 	"more": "More",
 	"addedAsContributor": "Congrats! You have successfully become a contributor",
