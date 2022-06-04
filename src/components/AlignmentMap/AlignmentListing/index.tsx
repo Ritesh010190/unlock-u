@@ -349,7 +349,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 										year={year}
 										highlightGoalId={highlightGoalId}
 										setHighlightGoalId={setHighlightGoalId}
-										isLocked={props.listOkrResult && props.listOkrResult.isLocked}
+										isLocked={props.alignResult && props.alignResult.isLocked}
 										setDataUpdated={setDataUpdated}
 										setIsSaveDisabled={setIsSaveDisabled}
 										showChips={showChips}
