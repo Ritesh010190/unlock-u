@@ -427,6 +427,7 @@ export const User: React.FC<any> = (props) => {
 			});
 			setSelectedUser({});
 			props.getLicenseDetails();
+			props.getAllOrganisations();
 		} else {
 			const responseAPI = response.data.messageList;
 			const keys = Object.keys(responseAPI);
