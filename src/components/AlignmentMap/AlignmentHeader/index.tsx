@@ -678,7 +678,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 								setOpenDrawer={setOpenDrawer}
 								setModalProps={setModalProps}
 								getAlignmentData={getAlignmentData}
-								isLocked={props.listOkrResult && props.listOkrResult.isLocked}
+								isLocked={props.alignResult && props.alignResult.isLocked}
 								setIsUnreadFeedback={setIsUnreadFeedback}
 							/>
 						}
@@ -705,7 +705,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 								setOpenDrawer={setOpenDrawer}
 								setModalProps={setModalProps}
 								getAlignmentData={getAlignmentData}
-								isLocked={props.listOkrResult && props.listOkrResult.isLocked}
+								isLocked={props.alignResult && props.alignResult.isLocked}
 								deleteTeamOkrKr={deleteTeamOkrKr}
 								reloadTeam={reloadTeam}
 								setIsUnreadFeedback={setIsUnreadFeedback}
@@ -732,7 +732,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 								setOpenDrawer={setOpenDrawer}
 								setModalProps={setModalProps}
 								getAlignmentData={getAlignmentData}
-								isLocked={props.listOkrResult && props.listOkrResult.isLocked}
+								isLocked={props.alignResult && props.alignResult.isLocked}
 								setIsUnreadFeedback={setIsUnreadFeedback}
 							/>
 						}
