@@ -84,6 +84,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 	const [krAttrDateError, setKRAttrDateError] = useState<any>(defaultKRDateError);
 	const [modalOpen, setModalOpen] = useState(false);
 	const [scaleValue, setScaleValue] = useState<any>(1);
+	const loggedInUserDetail = getUserDetails();
 	const handleToggle = (e: any) => {
 		e.preventDefault();
 		e.stopPropagation();
@@ -292,18 +293,26 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 						Boolean(response) && response.length && response[0] && response[0].value ? response[0].value : '';
 					let getKRDetail =
 						Boolean(response) && response.length && response[1] && response[1].value ? response[1].value : '';
+
+					let isAlreadyAlignedContributor = okr.okrViewKeyResults.filter((kr: any) => {
+						let hasContributor = kr?.okrViewKeyContributors.filter(
+							(items: any) =>
+								items.employeeId === loggedInUserDetail.employeeId && items.krStatusId === Enums.KR_STATUS_ACCEPTED
+						);
+						return hasContributor.length > 0;
+					});
 					if (getOKRDetail.status === 200 && getKRDetail.status === 200) {
 						if (getKRDetail.data.entity.krStatusId === Enums.KR_STATUS_PENDING) {
 						} else {
-							_handleBecomeAContributor(getKRDetail.data.entity, getOKRDetail.data.entity);
+							_handleBecomeAContributor(getKRDetail.data.entity, getOKRDetail.data.entity, isAlreadyAlignedContributor);
 						}
 					}
 				}
 			});
 		}
 	};
-	const _handleBecomeAContributor = async (krDetails: any, okrDetails: any) => {
-		setObjectiveKRDetails({ krDetails: krDetails || null, okrDetails: okrDetails || null });
+	const _handleBecomeAContributor = async (krDetails: any, okrDetails: any, isAlreadyAlignedContributor: any) => {
+		setObjectiveKRDetails({ krDetails: krDetails || null, okrDetails: {...okrDetails, okrContributors: isAlreadyAlignedContributor} || null });
 
 		const { objectiveName } = okrDetails;
 		const {
@@ -1328,6 +1337,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 					okrMasterData={props.okrMasterData}
 					openDrawer={openAddContributorDrawer}
 					loader={loader}
+					alignmentMap={alignmentMap}
 				/>
 			)}
 		</Fragment>

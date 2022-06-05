@@ -764,6 +764,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 					setOpenDrawer={setOpenDrawer}
 					setLoader={setLoader}
 					fetchOkr={fetchOkr}
+					isAlignment={true}
 				/>
 			)}
 			{openDrawer.open && openDrawer.type === 'decline' && (

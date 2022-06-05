@@ -34,6 +34,7 @@ export const BecomeContributor: React.FC<any> = (props) => {
 		type,
 		openDrawer,
 		loader,
+		alignmentMap,
 	} = props;
 	const [krContributorDetailDashboard, setKRContributorDetailDashboard] = useState<any>(selectedContributorDetails);
 	const [parentData, setParentData] = useState<any>({});
@@ -173,8 +174,17 @@ export const BecomeContributor: React.FC<any> = (props) => {
 	const handleDrawerCloseClick = (event: any) => {
 		if (validateAddContributorForm(krContributorDetailDashboard)) {
 			setKRAttrDateError(defaultKRDateError);
-			if (goalTypeId() === Enums.ONE) {
-				let contributorsList = [];
+			let contributorsList = [];
+			if (alignmentMap) {
+				if (
+					objectiveKRDetails &&
+					objectiveKRDetails.okrDetails &&
+					objectiveKRDetails.okrDetails.okrContributors &&
+					objectiveKRDetails.okrDetails.okrContributors.length > 0
+				) {
+					contributorsList = objectiveKRDetails.okrDetails.okrContributors;
+				}
+			} else {
 				if (
 					objectiveKRDetails &&
 					objectiveKRDetails.okrDetails &&
@@ -189,11 +199,9 @@ export const BecomeContributor: React.FC<any> = (props) => {
 						return hasContributor.length > 0;
 					});
 				}
-				if (contributorsList.length > 0) {
-					setModalProps({ open: true, data: '', message: t('alertMyKr') });
-				} else {
-					onSaveBecomeContributorClick && onSaveBecomeContributorClick(event, krContributorDetailDashboard);
-				}
+			}
+			if (contributorsList.length > 0) {
+				setModalProps({ open: true, data: '', message: t('alertMyKr') });
 			} else {
 				onSaveBecomeContributorClick && onSaveBecomeContributorClick(event, krContributorDetailDashboard);
 			}
