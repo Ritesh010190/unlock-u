@@ -994,7 +994,8 @@ export const OkrListing: React.FC<any> = (props) => {
 																	highlightGoalId={props.highlightGoalId}
 																	setHighlightGoalId={setHighlightGoalId}
 																	addNewKeyResult={addNewKeyResult}
-																	saveChanges={saveChanges}
+																	currentCycleId={currentCycleId}
+																	saveAndEditObjectiveAndKr={saveAndEditObjectiveAndKr}
 																	handleDeleteOkr={handleDeleteOkr}
 																	openDrawer={openDrawer}
 																	setOpenDrawer={setOpenDrawer}
@@ -1009,6 +1010,10 @@ export const OkrListing: React.FC<any> = (props) => {
 																	currentUser={currentUser}
 																	lastProgressUpdate={lastProgressUpdate}
 																	setLastProgressUpdate={setLastProgressUpdate}
+																	myArchiveGoalList={myArchiveGoalList}
+																	setArchiveMyGoalList={setArchiveMyGoalList}
+																	myGoalList={myGoalList}
+																	setMyGoalList={setMyGoalList}
 																/>
 															</Fragment>
 														)}
@@ -1265,52 +1270,6 @@ export const OkrListing: React.FC<any> = (props) => {
 		const goalListIndex = myGoalList.findIndex((item: any) => item.goalObjectiveId === okr.goalObjectiveId);
 		newList[goalListIndex] = { ...newList[goalListIndex], isNewKey: !newList[goalListIndex].isNewKey };
 		setMyGoalList(newList);
-	};
-
-	const saveChanges = (event: any, okr: any, saveType: number) => {
-		const data = okr;
-		const updatedOkr =
-			data && data?.contributors && data?.myGoalsDetails
-				? {
-						...data,
-						contributors: data.contributors.filter(
-							(item: any) => !item.isSource && item.employeeId !== userDetail.employeeId
-						),
-						myGoalsDetails:
-							data?.myGoalsDetails.length > 0
-								? data?.myGoalsDetails.map((item: any) => {
-										return {
-											...item,
-											contributors: item.contributors.filter(
-												(items: any) => !items.isSource && items.employeeId !== userDetail.employeeId
-											),
-										};
-								  })
-								: [],
-				  }
-				: data;
-		updatedOkr.objectiveCycleId = currentCycleId;
-		if (saveType === 2) {
-			if (updatedOkr.myGoalsDetails && updatedOkr.myGoalsDetails.length > 0) {
-				saveAndEditObjectiveAndKr(updatedOkr, saveType, false);
-			} else {
-				showApiMsgs(t('atLeast1KrMsg'), 'error');
-			}
-		} else if (saveType === 3) {
-			saveAndEditObjectiveAndKr(updatedOkr, saveType, false);
-		} else if (saveType === 1) {
-			if (okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE) {
-				const newList = [...myArchiveGoalList];
-				const goalListIndex = myArchiveGoalList.findIndex((item: any) => item.goalObjectiveId === okr.goalObjectiveId);
-				newList[goalListIndex] = { ...newList[goalListIndex], expand: !newList[goalListIndex].expand };
-				setArchiveMyGoalList(newList);
-			} else {
-				const newList = [...myGoalList];
-				const goalListIndex = myGoalList.findIndex((item: any) => item.goalObjectiveId === okr.goalObjectiveId);
-				newList[goalListIndex] = { ...newList[goalListIndex], expand: !newList[goalListIndex].expand };
-				setMyGoalList(newList);
-			}
-		}
 	};
 
 	const handleDeleteOkr = (e: any, okr: any, kr: any, type: any) => {
