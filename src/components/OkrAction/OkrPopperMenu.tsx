@@ -312,7 +312,10 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 		}
 	};
 	const _handleBecomeAContributor = async (krDetails: any, okrDetails: any, isAlreadyAlignedContributor: any) => {
-		setObjectiveKRDetails({ krDetails: krDetails || null, okrDetails: {...okrDetails, okrContributors: isAlreadyAlignedContributor} || null });
+		setObjectiveKRDetails({
+			krDetails: krDetails || null,
+			okrDetails: { ...okrDetails, okrContributors: isAlreadyAlignedContributor } || null,
+		});
 
 		const { objectiveName } = okrDetails;
 		const {
@@ -612,7 +615,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 												<ListItemIcon>
 													<RequestOneOnOneIcon />
 												</ListItemIcon>
-												<ListItemText primary={t('requestOnetoOnePF')} />
+												<ListItemText primary={t('requestOnetoOne')} />
 											</MenuItem>
 										) : (
 											<></>
@@ -745,7 +748,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 												<ListItemIcon>
 													<RequestOneOnOneIcon />
 												</ListItemIcon>
-												<ListItemText primary={t('requestOnetoOnePF')} />
+												<ListItemText primary={t('requestOnetoOne')} />
 											</MenuItem>
 										) : (
 											<></>
