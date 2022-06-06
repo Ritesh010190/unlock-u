@@ -78,7 +78,10 @@ export const BecomeContributor: React.FC<any> = (props) => {
 	}, []);
 
 	const isUserAlreadyAligned = async () => {
-		const sourceId = alignedStatusData.source && alignedStatusData.source > 0 ? alignedStatusData.source : alignedStatusData.goalKeyId || 0;
+		const sourceId =
+			alignedStatusData.source && alignedStatusData.source > 0
+				? alignedStatusData.source
+				: alignedStatusData.goalKeyId || 0;
 		const apiData = `sourceType=${alignedStatusData.sourceType}&sourceId=${sourceId}&employeeId=${selectedContributorDetails.employeeId}`;
 		const resp = await props.checkAlignStatus(apiData);
 		const { entity } = resp.data;
@@ -110,7 +113,7 @@ export const BecomeContributor: React.FC<any> = (props) => {
 			});
 			setSaveEnabled(true);
 		}
-	}
+	};
 	const validateAddContributorForm = (formData: any) => {
 		if (formData.assignmentTypeId === Enums.TWO) {
 			if (!formData.objectiveName) {
