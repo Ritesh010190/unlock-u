@@ -494,7 +494,7 @@ export const checkSessionExpiration = () => {
 				return false;
 			}
 		}
-	} catch (e) {}
+	} catch (e) { }
 };
 
 const getMonths = (start, end) =>
@@ -832,7 +832,6 @@ export const signalRConnection = (topicName) => {
 	const userDetails = JSON.parse(userDetail || '{}');
 	let connection = new signalR.HubConnectionBuilder()
 		.withUrl(process.env.REACT_APP_SIGNALR_CONNECTION)
-
 		//.withAutomaticReconnect()
 		.build();
 	connection.on(topicName, (data) => {
@@ -860,7 +859,7 @@ export const signalRConnection = (topicName) => {
 			return true;
 		}
 	});
-	connection.start().then(() => connection.invoke('send', 'Hello'));
+	connection.start({ withCredentials: false }).then(() => connection.invoke('send', 'Hello'));
 	connection.onclose(() => {
 		//connection.start();
 		setTimeout(function () {
