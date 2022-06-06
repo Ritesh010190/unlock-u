@@ -29,7 +29,7 @@ export const getUsersListAPI = (data) => postRequest(`${LIST_USER}`, data);
 export const getSearchUsersListAPI = (data) => getRequest(`${SEARCH_USER}?${data}`, data);
 export const addUsersAPI = (data) => postRequest(`${ADD_USER}`, data);
 export const addAdUsersAPI = (data) => postRequest(`${ADD_AD_USER}`, data);
-export const editUsersAPI = (data) => postRequest(`${EDIT_USER}`, data);
+export const editUsersAPI = (data) => putRequest(`${EDIT_USER}`, data);
 export const deleteUsersAPI = (data) => deleteRequest(`${DELETE_USER}`, data);
 export const unlockUsersAPI = (data) => postRequest(`${UNLOCK_USER}`, data);
 export const changeUsersRoleAPI = (data) => postRequest(`${CHANGE_ROLE}`, data);
