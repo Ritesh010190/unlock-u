@@ -224,7 +224,7 @@ export default function UpdateProfile(props) {
 										<PhoneInput
 											international
 											limitMaxLength={true}
-											placeholder={t('phoneNumberPlaceholder')}
+											placeholder={t('phoneNumberLabel')}
 											value={formData.phoneNumber}
 											onChange={(value) => changePhoneNumber(value)}
 											disabled={isReadOnlyMode}
