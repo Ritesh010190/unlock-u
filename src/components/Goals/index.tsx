@@ -86,24 +86,32 @@ export const Goals: React.FC<any> = (props) => {
 
 		removeLocalStorageItem('showCallouts');
 		props.updateCalloutPanel('');
-
 		if (getCycle && getCycle.cycleId && getCycle.year) {
 			if (getCycle.cycleId === cycleId && props.listOkrSuccess === '') {
 				// props.getOnboardingCount();
-				props.getOkrMasterData();
-				props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
-				fetchOkr(true);
+				if (!Boolean(props?.okrMasterData)) {
+					props.getOkrMasterData();
+				}
+				if (cycleId) {
+					props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
+					fetchOkr(true);
+					!currentUser && props.isCheckinSubmitted();
+				}
+				// props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
+				// fetchOkr(true);
 			}
 		} else if (!getCycle?.cycleId || !getCycle) {
 			// props.getOnboardingCount();
-			props.getOkrMasterData();
-			props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
-			fetchOkr(true);
+			if (!Boolean(props?.okrMasterData)) {
+				props.getOkrMasterData();
+			}
+			if (cycleId) {
+				props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
+				fetchOkr(true);
+				!currentUser && props.isCheckinSubmitted();
+			}
 		}
-		// fetchDashboardProgress();
-		{
-			!currentUser && props.isCheckinSubmitted();
-		}
+
 		if (userDetail.employeeId && cycleId && selectedYear) {
 			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			props.getDashboardProgress(data);
@@ -793,7 +801,7 @@ export const Goals: React.FC<any> = (props) => {
 						currentCycleEndDate={currentCycleEndDate}
 						fetchOkr={fetchOkr}
 						setMyGoalList={setMyGoalList}
-						myGoalList={showArchiveList ? myArchiveGoalList :  myGoalList}
+						myGoalList={showArchiveList ? myArchiveGoalList : myGoalList}
 						showArchiveList={showArchiveList}
 						showHideArchiveList={showHideArchiveList}
 						setArchiveMyGoalList={setArchiveMyGoalList}

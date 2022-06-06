@@ -125,16 +125,27 @@ export default function TenureNavigation(props) {
 								setLocalStorageItem('cycleDetail', JSON.stringify(resp.data.entity));
 								setOrganizationCycle(resp.data.entity);
 								setStepperDetail(resp.data.entity);
-								if (getLocalStorageItem('LoginAs') === 'user') {
-									//== redirect to Url
-									//== if set else redirect to HOME
-									//	redirectToUrl();
-								}
-							
+								// if (getLocalStorageItem('LoginAs') === 'user') {
+								// 	//== redirect to Url
+								// 	//== if set else redirect to HOME
+								// //	redirectToUrl();
+								// }
+								// getOrganizationObjective(`organisationId=${userDetail.organisationId}`).then((response) => {
+								// 	if (resp.data.entity) {
+								// 		let isPrivate = false;
+								// 		const privateObj = response.data.entity.objectiveDetails.find(
+								// 			(item) => item.objectiveName === 'Private'
+								// 		);
+								// 		if (privateObj) {
+								// 			isPrivate = privateObj.isActive;
+								// 		}
+								// 		setLocalStorageItem('isPrivate', JSON.stringify(isPrivate));
+								// 	}
+								// });
 							} else if (resp.data.entity && resp.data.entity.cycleStart === 'InActive') {
 								showErrorPopup();
 							}
-						} catch (err) {}
+						} catch (err) { }
 					}
 				});
 			} else {
