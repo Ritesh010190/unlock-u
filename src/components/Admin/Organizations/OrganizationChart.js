@@ -117,7 +117,13 @@ const OrganizationChart = (props) => {
 						{!props.isOrgDashboard && nodeData.parentId !== 0 ? (
 							<Fragment>
 								<Box className='map-delete-icon' onClick={(e) => handleDeleteOrganization(e, nodeData)}>
-									{checkPermission(getPermissionResult.employeePermissions, deleteTeams) ? <DeleteIcon /> : <></>}
+									{checkPermission(getPermissionResult.employeePermissions, deleteTeams) ? (
+										<span>
+											<DeleteIcon />
+										</span>
+									) : (
+										<></>
+									)}
 								</Box>
 							</Fragment>
 						) : (
