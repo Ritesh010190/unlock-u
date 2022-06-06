@@ -45,23 +45,23 @@ export default function Header(props) {
 	const { t } = useTranslation();
 
 	//SignalR implement
-	useEffect(() => {
-		signalRConnection(Enums.topicNotesTag);
-		signalRConnection(Enums.topicAddContributor);
-		signalRConnection(Enums.topicDeleteOKR);
-		signalRConnection(Enums.topicConversationTag);
-		signalRConnection(Enums.topicNudgeTeam);
-		signalRConnection(Enums.topicUpdateOKRDueDate);
-		// signalRConnection(Enums.topicOKRCoach);
-		signalRConnection(Enums.topicAcceptOKR);
-		signalRConnection(Enums.topicDeclineOKR);
-		signalRConnection(Enums.topicGivePersonalFeedback);
-		signalRConnection(Enums.topicPersonalFeedback);
-		signalRConnection(Enums.topicFeedbackOneOnOne);
-		signalRConnection(Enums.topicUpdateKrScore);
-		signalRConnection(Enums.topicUpdateKrValueAlignmentMap);
-		signalRConnection(Enums.topicUpdateKrValueAlignmentMap);
-	}, []);
+	// useEffect(() => {
+	// 	signalRConnection(Enums.topicNotesTag);
+	// 	signalRConnection(Enums.topicAddContributor);
+	// 	signalRConnection(Enums.topicDeleteOKR);
+	// 	signalRConnection(Enums.topicConversationTag);
+	// 	signalRConnection(Enums.topicNudgeTeam);
+	// 	signalRConnection(Enums.topicUpdateOKRDueDate);
+	// 	// signalRConnection(Enums.topicOKRCoach);
+	// 	signalRConnection(Enums.topicAcceptOKR);
+	// 	signalRConnection(Enums.topicDeclineOKR);
+	// 	signalRConnection(Enums.topicGivePersonalFeedback);
+	// 	signalRConnection(Enums.topicPersonalFeedback);
+	// 	signalRConnection(Enums.topicFeedbackOneOnOne);
+	// 	signalRConnection(Enums.topicUpdateKrScore);
+	// 	signalRConnection(Enums.topicUpdateKrValueAlignmentMap);
+	// 	signalRConnection(Enums.topicUpdateKrValueAlignmentMap);
+	// }, []);
 
 	useEffect(() => {
 		if (props.getPermissionStatus === '') {
@@ -188,7 +188,7 @@ export default function Header(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (err) {}
+			} catch (err) { }
 		};
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [giveFeedbackStatus]);
@@ -209,7 +209,7 @@ export default function Header(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (err) {}
+			} catch (err) { }
 		};
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [askFeedbackStatus]);
@@ -266,8 +266,8 @@ export default function Header(props) {
 						anchor='left'
 						open={open}
 						onClose={handleDrawerClose}
-						// onEscapeKeyDown={handleDrawerClose}
-						// onBackdropClick={handleDrawerClose}
+					// onEscapeKeyDown={handleDrawerClose}
+					// onBackdropClick={handleDrawerClose}
 					>
 						<DrawerList {...props} handleToggle={handleToggle} openGuidedMenu={openGuidedMenu} />
 					</Drawer>

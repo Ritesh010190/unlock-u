@@ -265,7 +265,7 @@ export const Goals: React.FC<any> = (props) => {
 			setMyGoalList(originalGoalList);
 		}
 
-		if (alignmentFilterData.length) {
+		if (alignmentFilterData && alignmentFilterData?.length) {
 			props.isAnyDrawerOpened({
 				...props.appDrawerInfo,
 				isFilterApplied: true,
