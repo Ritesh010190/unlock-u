@@ -114,22 +114,10 @@ export default function Login(props) {
 	 */
 
 	const logoutUser = () => {
-		// const msalAccounts = JSON.parse(getLocalStorageItem('msalAccounts'));
-		// if (msalAccounts) {
-		// 	instance.logoutRedirect({
-		// 		account: msalAccounts,
-		// 		postLogoutRedirectUri: LOGOUT_INITIATOR_URL,
-		// 	});
-		// } else {
-		// 	instance.logoutRedirect({
-		// 		postLogoutRedirectUri: LOGOUT_INITIATOR_URL,
-		// 	});
-		// }
-		// //props.logoutAction();
-		// clearLocalStorage();
+		const isAzureLogout = getLocalStorageItem('isAzureLogout');
 		clearLocalStorage();
 		sessionStorage.clear();
-		window.location.href = AZURE_LOGOUTURI;
+		window.location.href=isAzureLogout==="false"? window.location.origin +'/logout':AZURE_LOGOUTURI;
 	};
 
 	//AAD login
@@ -178,6 +166,7 @@ export default function Login(props) {
 		const isAuthenticated = getLocalStorageItem('isAuthenticated');
 		console.log('isAuthenticated=', isAuthenticated, 'signInStatus', props.signInStatus);
 		if (id !== '') {
+			setLocalStorageItem('isAzureLogout', "false");
 			callLoginPostAPI(id).then((response) => {
 				if (response.status === 401) {
 					clearLocalStorage();
