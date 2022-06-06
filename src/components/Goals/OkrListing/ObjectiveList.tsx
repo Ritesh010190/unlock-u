@@ -63,7 +63,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		showEditLoader,
 		handleAddUserClick,
 		maxObjectiveId,
-		saveChanges,
 		handleDeleteOkr,
 		setOpenDrawer,
 		isLocked,
@@ -81,6 +80,12 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		virtualAlignment,
 		currentCycleEndDate,
 		highlightKR,
+		myGoalList,
+		setMyGoalList,
+		currentCycleId,
+		saveAndEditObjectiveAndKr,
+		myArchiveGoalList,
+		setArchiveMyGoalList,
 	} = props;
 
 	const [newKeyList, setNewKeyList] = useState<any>([]);
@@ -419,6 +424,62 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		return isError;
 	};
 
+	const saveChanges = async (event: any, okr: any, saveType: number) => {
+		const data = okr;
+		const updatedOkr =
+			data && data?.contributors && data?.myGoalsDetails
+				? {
+						...data,
+						contributors: data.contributors.filter(
+							(item: any) => !item.isSource && item.employeeId !== userDetail.employeeId
+						),
+						myGoalsDetails:
+							data?.myGoalsDetails.length > 0
+								? data?.myGoalsDetails.map((item: any) => {
+										return {
+											...item,
+											contributors: item.contributors.filter(
+												(items: any) => !items.isSource && items.employeeId !== userDetail.employeeId
+											),
+										};
+								  })
+								: [],
+				  }
+				: data;
+		updatedOkr.objectiveCycleId = currentCycleId;
+		if (saveType === 2) {
+			if (updatedOkr.myGoalsDetails && updatedOkr.myGoalsDetails.length > 0) {
+				const response = await saveAndEditObjectiveAndKr(updatedOkr, saveType, false);
+				if (response === 'success') {
+					setNewKeyList([]);
+					setIsAddClicked(false);
+				}
+			} else {
+				showApiMsgs(t('atLeast1KrMsg'), 'error');
+			}
+		} else if (saveType === 3) {
+			const response = await saveAndEditObjectiveAndKr(updatedOkr, saveType, false);
+			if (response === 'success') {
+				setNewKeyList([]);
+				setIsAddClicked(false);
+			}
+		} else if (saveType === 1) {
+			if (okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE) {
+				const newList = [...myArchiveGoalList];
+				const goalListIndex = myArchiveGoalList.findIndex((item: any) => item.goalObjectiveId === okr.goalObjectiveId);
+				newList[goalListIndex] = { ...newList[goalListIndex], expand: !newList[goalListIndex].expand };
+				setArchiveMyGoalList(newList);
+			} else {
+				const newList = [...myGoalList];
+				const goalListIndex = myGoalList.findIndex((item: any) => item.goalObjectiveId === okr.goalObjectiveId);
+				newList[goalListIndex] = { ...newList[goalListIndex], expand: !newList[goalListIndex].expand };
+				setMyGoalList(newList);
+			}
+			setNewKeyList([]);
+			setIsAddClicked(false);
+		}
+	};
+
 	const checkNewKrChanges = (event: any, okr: any, saveType: number) => {
 		if (saveType !== 3) {
 			setFinalSubmitted(true);
@@ -483,8 +544,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 					updatedDetails.linkedObjectiveId = updatedDetails.linkedObjective.objectiveId;
 				}
 				saveChanges(event, updatedDetails, saveType);
-				setNewKeyList([]);
-				setIsAddClicked(false);
 			} else if (saveType !== 3) {
 				setModalPropsOKR({
 					open: true,
@@ -528,8 +587,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			}
 			if (!isInvalid) {
 				saveChanges(event, okr, saveType);
-				setNewKeyList([]);
-				setIsAddClicked(false);
 			}
 		}
 	};
@@ -1191,7 +1248,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																	id={`become-a-contributor-${kr.goalKeyId}`}
 																/>
 															</Fragment>
-														) : kr.isContributor &&
+														) : isKrContributor(okr, kr) &&
 														  userDetail &&
 														  kr.contributors[0].employeeId !== userDetail.employeeId ? (
 															<Fragment>

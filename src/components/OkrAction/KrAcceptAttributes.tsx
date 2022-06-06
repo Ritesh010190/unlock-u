@@ -26,6 +26,7 @@ export const KrAcceptAttributes: React.FC<any> = (props) => {
 		setOpenDrawer,
 		setLoader,
 		fetchOkr,
+		isAlignment,
 	} = props;
 	const { t } = useTranslation();
 	const keyData = KRType === 'WithParent' ? clone(kr) : clone(okr);
@@ -130,14 +131,20 @@ export const KrAcceptAttributes: React.FC<any> = (props) => {
 			handleAcceptDrawerClose(event, type, orphanKRData);
 		} else if (validateAddContributorForm(orphanKRData)) {
 			let contributorsList = [];
-			if (KRType === 'WithParent' && okr && okr.myGoalsDetails && okr.myGoalsDetails.length > 0) {
-				contributorsList = okr.myGoalsDetails.filter((kr: any) => {
-					let hasContributor = kr.contributors.filter(
-						(items: any) =>
-							items.employeeId === loggedInUserDetail.employeeId && items.krStatusId === Enums.KR_STATUS_ACCEPTED
-					);
-					return hasContributor.length > 0;
-				});
+			if (isAlignment) {
+				if (KRType === 'WithParent' && okr && okr.okrContributors && okr.okrContributors.length > 0) {
+					contributorsList = okr.okrContributors;
+				}
+			} else {
+				if (KRType === 'WithParent' && okr && okr.myGoalsDetails && okr.myGoalsDetails.length > 0) {
+					contributorsList = okr.myGoalsDetails.filter((kr: any) => {
+						let hasContributor = kr.contributors.filter(
+							(items: any) =>
+								items.employeeId === loggedInUserDetail.employeeId && items.krStatusId === Enums.KR_STATUS_ACCEPTED
+						);
+						return hasContributor.length > 0;
+					});
+				}
 			}
 			setKRAttrDateError({
 				error: '',
