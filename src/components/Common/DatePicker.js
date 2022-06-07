@@ -97,7 +97,7 @@ export default function DatePicker(props) {
 				format={format}
 				id={createUUID()}
 				key={createUUID()}
-				label={showLabel === false ? t('startDateLabel') : t('commonDueDate')}
+				label={showLabel === false ? t('startDateLabel') : t('dueDate')}
 				value={value ? value : null}
 				onChange={(e) => handleDateChange(e, name)}
 				keyboardIcon={<CalenderIcon />}

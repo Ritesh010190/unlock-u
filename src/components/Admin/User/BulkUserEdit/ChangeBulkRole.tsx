@@ -60,7 +60,7 @@ export const ChangeBulkRole: React.FC<any> = (props) => {
 						</Box>
 					</Box>
 					<Box className='bulk-user-popup-actions'>
-						<OKRButton className='btn-link' text={t('cancel')} handleClick={() => setOpenChangeRole(false)} />
+						<OKRButton className='btn-link' text={t('cancelBtn')} handleClick={() => setOpenChangeRole(false)} />
 						<OKRButton
 							disabled={selectedRole[0].roleId <= 0}
 							className='btn-primary'

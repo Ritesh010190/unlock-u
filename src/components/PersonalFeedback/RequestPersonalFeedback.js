@@ -414,7 +414,7 @@ const RequestPersonalFeedback = (props) => {
 							onClick={(event) => submitRequest(event, 2)}
 							color='primary'
 						>
-							{t('cancel')}
+							{t('cancelBtn')}
 						</Button>
 						<Button
 							className='submitBtn btn-primary'
@@ -434,9 +434,9 @@ const RequestPersonalFeedback = (props) => {
 							<Box className='search-btn'>
 								<InputBase
 									className={searchFeedback.trim() ? 'Mui-focused' : ''}
-									placeholder={`${t('OrgHeaderSearch')}…`}
+									placeholder={`${t('searchPeople')}…`}
 									value={searchFeedback}
-									inputProps={{ 'aria-label': t('OrgHeaderSearch') }}
+									inputProps={{ 'aria-label': t('searchPeople') }}
 									onChange={(e) => handleChange(e)}
 									onKeyDown={(e) => searchClicked(e)}
 									id={'request-pf-src-field'}

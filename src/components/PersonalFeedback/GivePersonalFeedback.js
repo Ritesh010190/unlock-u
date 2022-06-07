@@ -733,7 +733,7 @@ const GivePersonalFeedback = (props) => {
 													onClick={(event) => submitRequest(event, 2)}
 													color='primary'
 												>
-													{t('cancel')}
+													{t('cancelBtn')}
 												</Button>
 												<Button
 													className='submitBtn btn-primary'
@@ -869,7 +869,7 @@ const GivePersonalFeedback = (props) => {
 									onClick={(event) => submitRequest(event, 2)}
 									color='primary'
 								>
-									{t('cancel')}
+									{t('cancelBtn')}
 								</Button>
 								<Button
 									className='submitBtn btn-primary'
@@ -894,9 +894,9 @@ const GivePersonalFeedback = (props) => {
 								<InputBase
 									className={searchFeedback.trim() ? 'Mui-focused' : ''}
 									id='give-pf-search'
-									placeholder={t('giveForSearch')}
+									placeholder={t('searchPeople')}
 									value={searchFeedback}
-									inputProps={{ 'aria-label': t('OrgHeaderSearch') }}
+									inputProps={{ 'aria-label': t('searchPeople') }}
 									onChange={(e) => handleSearchUserChange(e)}
 									onKeyDown={(e) => handleSearchUserClicked(e)}
 								/>

@@ -639,7 +639,7 @@ export default function AskFeedback(props) {
 														onClick={(event) => submitRequest(event, 2)}
 														color='primary'
 													>
-														{t('cancel')}
+														{t('cancelBtn')}
 													</Button>
 													<Button
 														className='submitBtn btn-primary'
@@ -736,7 +736,7 @@ export default function AskFeedback(props) {
 																							onClick={(event) => submitRequest(event, 2)}
 																							color='primary'
 																						>
-																							{t('cancel')}
+																							{t('cancelBtn')}
 																						</Button>
 																						<Button
 																							className='submitBtn btn-primary'
@@ -779,7 +779,7 @@ export default function AskFeedback(props) {
 																onClick={(event) => submitRequest(event, 2)}
 																color='primary'
 															>
-																{t('cancel')}
+																{t('cancelBtn')}
 															</Button>
 															<Button
 																className='submitBtn btn-primary'

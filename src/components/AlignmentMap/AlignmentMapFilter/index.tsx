@@ -370,7 +370,7 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 									{viewName && viewName === 'okrView' && (
 										<>
 											<Box className='okr-type-filter'>
-												<Typography variant='body2'>{t('byType')}:</Typography>
+												<Typography variant='body2'>{t('byTypeLabel')}:</Typography>
 												<List>
 													{byTypes &&
 														byTypes.length > 0 &&
@@ -401,7 +401,7 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 									)}
 									{/* <Box className='okr-type-filter'> */}
 									<Box className='okr-progress-filter'>
-										<Typography variant='body2'>{t('byProgress')}:</Typography>
+										<Typography variant='body2'>{t('byProgressLabel')}:</Typography>
 										<List>
 											{openFilter &&
 												filterObjs &&

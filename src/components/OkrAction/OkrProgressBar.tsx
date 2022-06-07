@@ -676,6 +676,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 						<Box className='add-cfr-actions'>
 							<OKRButton
 								className='add-cfr-cancel'
+								id={'add-cfr-cancel'}
 								icon={<CancelIcon />}
 								handleClick={(e) => {
 									handleCloseProgressPopper(e);
@@ -683,6 +684,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							/>
 							<OKRButton
 								className={`add-cfr-save ${!notesContent ? 'btn-disabled' : ''}`}
+								id={'add-cfr-save'}
 								icon={<TickIcon />}
 								disabled={!notesContent}
 								handleClick={(e: any) => {

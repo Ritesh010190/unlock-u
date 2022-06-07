@@ -192,7 +192,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					<Box className='desc-action'>
 						<Button className={`btn-link ${objDesc ? 'active' : ''}`} onClick={handleDescChange}>
 							{objDesc ? <DashIcon /> : <AddIconSvg />}
-							{t('objectiveDescLabel')}
+							{t('descriptionLabel')}
 						</Button>
 						{isPrivate === 'true' && (
 							<Typography component='div'>
@@ -226,7 +226,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								className={'text-editor'}
 								toolbarClassName={'text-editor-toolbar'}
 								editorClassName={'text-editor-textarea'}
-								label={t('objectiveDescLabel')}
+								label={t('descriptionLabel')}
 								placeholder={t('objectiveDescPlaceholder')}
 								description={
 									goalsAttribute.objectiveDescription

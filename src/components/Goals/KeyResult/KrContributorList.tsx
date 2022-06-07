@@ -352,7 +352,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 											onClick={(e) => sortContributorsList(e, 'dueDate')}
 										>
 											<span className='sortable-label'>
-												<span className='txt-wrap'>{t('commonDueDate')}</span>
+												<span className='txt-wrap'>{t('dueDate')}</span>
 												<SortIcon />
 											</span>
 										</Typography>

@@ -388,7 +388,7 @@ export const ReplyPersonalFeedback = (props) => {
 										color='primary'
 										onClick={handleCancelReplyFeedback}
 									>
-										{t('cancel')}
+										{t('cancelBtn')}
 									</Button>
 									<Button
 										className='submitBtn btn-primary'
@@ -411,7 +411,7 @@ export const ReplyPersonalFeedback = (props) => {
 										color='primary'
 										onClick={handleRequestOneOnOne}
 									>
-										{t('viewrequestOnetoOne')}
+										{t('requestOnetoOne')}
 									</Button>
 									<Button
 										className='submitBtn btn-primary '

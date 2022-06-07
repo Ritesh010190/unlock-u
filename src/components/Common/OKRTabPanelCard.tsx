@@ -45,8 +45,8 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 				props.history.push(PEOPLEMAPS);
 				props.updateRoute(PEOPLEMAPS);
 			} else {
-				if (resp.data.entity) {
-					setLocalStorageItem('currentUser', JSON.stringify(resp.data.entity));
+				if (resp.data.entityList[0]) {
+					setLocalStorageItem('currentUser', JSON.stringify(resp.data.entityList[0]));
 				}
 				props.resetOkr();
 				props.history.push(USER_VIEW);
