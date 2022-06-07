@@ -8,9 +8,10 @@ import moment from 'moment';
 import { Enums } from '../../../config/enums';
 import { AssignmentSelection } from './AssignmentSelection';
 import { UserAvatar } from '../UserAvatar';
-import { getUserDetails } from '../../../config/utils';
+import { getUserDetails, getFullName } from '../../../config/utils';
 import AlertDialog from '../Dialog';
 import { OKRDrawer } from '../OKRDrawer';
+import { useSnackbar } from 'notistack';
 
 export const BecomeContributor: React.FC<any> = (props) => {
 	const {
@@ -35,6 +36,7 @@ export const BecomeContributor: React.FC<any> = (props) => {
 		openDrawer,
 		loader,
 		alignmentMap,
+		alignedStatusData,
 	} = props;
 	const [krContributorDetailDashboard, setKRContributorDetailDashboard] = useState<any>(selectedContributorDetails);
 	const [parentData, setParentData] = useState<any>({});
@@ -44,6 +46,8 @@ export const BecomeContributor: React.FC<any> = (props) => {
 		data: null,
 		message: '',
 	});
+	const { enqueueSnackbar } = useSnackbar();
+	const [saveEnabled, setSaveEnabled] = useState<boolean>(false);
 	useEffect(() => {
 		const objectiveData =
 			objectiveKRDetails && objectiveKRDetails.okrDetails
@@ -70,8 +74,46 @@ export const BecomeContributor: React.FC<any> = (props) => {
 		if (contributorsList.length > 0) {
 			setParentData(contributorsList[0]);
 		}
+		isUserAlreadyAligned();
 	}, []);
 
+	const isUserAlreadyAligned = async () => {
+		const sourceId =
+			alignedStatusData.source && alignedStatusData.source > 0
+				? alignedStatusData.source
+				: alignedStatusData.goalKeyId || 0;
+		const apiData = `sourceType=${alignedStatusData.sourceType}&sourceId=${sourceId}&employeeId=${selectedContributorDetails.employeeId}`;
+		const resp = await props.checkAlignStatus(apiData);
+		const { entity } = resp.data;
+		if (entity && entity?.isAligned === false) {
+		} else if (entity?.isAligned && entity?.alignStatus) {
+			if (entity?.alignStatus === Enums.ONE) {
+				//Pending
+				enqueueSnackbar(`${t('pendingUserMessage')} ${getFullName(krContributorDetailDashboard)}`, {
+					variant: 'info',
+					autoHideDuration: 3000,
+				});
+			} else if (entity?.alignStatus === Enums.THREE) {
+				//Declined
+				enqueueSnackbar(`${getFullName(krContributorDetailDashboard)} ${t('declinedUserMessage')}`, {
+					variant: 'info',
+					autoHideDuration: 3000,
+				});
+			} else {
+				enqueueSnackbar(`${getFullName(krContributorDetailDashboard)} ${t('alreadyAlign')}`, {
+					variant: 'info',
+					autoHideDuration: 3000,
+				});
+			}
+			setSaveEnabled(true);
+		} else {
+			enqueueSnackbar(`${getFullName(krContributorDetailDashboard)} ${t('alreadyAlign')}`, {
+				variant: 'info',
+				autoHideDuration: 3000,
+			});
+			setSaveEnabled(true);
+		}
+	};
 	const validateAddContributorForm = (formData: any) => {
 		if (formData.assignmentTypeId === Enums.TWO) {
 			if (!formData.objectiveName) {
@@ -252,6 +294,7 @@ export const BecomeContributor: React.FC<any> = (props) => {
 			}}
 			handleCancelClick={(event: any) => handleAddContributor(event, 'close')}
 			loader={loader}
+			isSaveButtonDisabled={saveEnabled}
 			{...(!becomeAContributor && { saveButtonText: t('send') })}
 		>
 			<Box className='become-contributor-assignment'>
