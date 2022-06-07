@@ -147,21 +147,24 @@ export default class TeamMap extends SampleBase {
 
 	checkUnreadFeedback(data) {
 		const { alignResult } = this.props;
-
-		const allUnread = alignResult.okrViewResponses.filter(
-			(item) => item.isMyOkr && (item.isUnreadFeedback || item.okrViewKeyResults.some((i) => i.isUnreadFeedback))
+		const allUnread = alignResult?.okrViewResponses?.filter(
+			(item) => item?.isMyOkr && (item?.isUnreadFeedback || item?.okrViewKeyResults?.some((i) => {
+				return i?.isUnreadFeedback
+			}))
 		);
 
-		const teamUnread = data.filter(
-			(item) => item.isMyOkr && (item.isUnreadFeedback || item.okrViewKeyResults.some((i) => i.isUnreadFeedback))
+		const teamUnread = data?.filter(
+			(item) => item?.isMyOkr && (item?.isUnreadFeedback || item?.okrViewKeyResults?.some((i) => {
+				return i?.isUnreadFeedback
+			}))
 		);
 
 		// const teamUnread = allUnread && allUnread.length && allUnread.filter((item) => item.teamId);
 
 		// console.log('team', this.props, allUnread);
 		return {
-			allUnread: allUnread.length + teamUnread.length,
-			teamUnread: teamUnread.length,
+			allUnread: allUnread?.length + teamUnread?.length,
+			teamUnread: teamUnread?.length,
 		};
 	}
 
