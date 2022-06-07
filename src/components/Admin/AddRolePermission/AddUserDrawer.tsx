@@ -53,6 +53,7 @@ const AddUserDrawer: React.FC<any> = (props) => {
 							noOptionsMessage={t('userNotFound')}
 							showNoOptions={true}
 							performSearch={() => {}}
+							id={'employee-select'}
 						/>
 					</FormControl>
 					<Box className='action-btn'>
