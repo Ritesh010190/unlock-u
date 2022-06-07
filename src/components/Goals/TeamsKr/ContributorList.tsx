@@ -757,7 +757,7 @@ export const DueDateInput = (props: any) => {
 			handleDateChange={(date: any) => {
 				valueChanged(date, 'dueDate', 'date');
 			}}
-			minDate={new Date(props.data['startDate'] || new Date())}
+			minDate={new Date()}
 			maxDate={new Date(props.data['dueDate'] || new Date())}
 			error={props.data['invalid'] && props.data['invalid']['dueDate'] ? true : false}
 			helperText={props.data['invalid'] && props.data['invalid']['dueDate'] ? props.data['invalid']['dueDate'] : ''}
