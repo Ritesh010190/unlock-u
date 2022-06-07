@@ -250,8 +250,8 @@ export const MultiSelect: React.FC<any> = (props) => {
 				classNamePrefix={selectClassNamePrefix}
 				isClearable={false}
 				isSearchable={!disableSearch}
-				inputId={`${id}`}
-				instanceId={`${id}`}
+				inputId={`${id || 'input-id'}`}
+				instanceId={`${id || 'input-placeholder'}`}
 
 				//menuIsOpen={true}
 			/>

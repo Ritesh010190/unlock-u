@@ -290,8 +290,8 @@ export const MultiSelectLoadMore: React.FC<any> = (props) => {
 					isMenuOpen(false);
 				}}
 				isDisabled={disabled === true}
-				inputId={`${id}`}
-				instanceId={`${id}`}
+				inputId={`${id || 'input-id'}`}
+				instanceId={`${id || 'input-placeholder'}`}
 			/>
 			{helperText && helperText !== '' ? <p className='MuiFormHelperText-root Mui-error'>{helperText}</p> : <></>}
 		</Box>
