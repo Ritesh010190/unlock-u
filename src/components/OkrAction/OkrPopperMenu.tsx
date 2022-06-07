@@ -749,7 +749,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 											// 		<ListItemIcon>
 											// 			<GiveFeedbackIcon />
 											// 		</ListItemIcon>
-											// 		<ListItemText primary={t('menuItemGiveFeedback')} />
+											// 		<ListItemText primary={t('giveFeedback')} />
 											// 	</MenuItem>
 											// ) : (
 											// 	<></>
@@ -866,7 +866,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 													<ListItemIcon>
 														<AcceptIcon />
 													</ListItemIcon>
-													<ListItemText primary={t('accept')} />
+													<ListItemText primary={t('acceptLabel')} />
 												</MenuItem>,
 												<MenuItem
 													key={'decline-okr'}
@@ -1024,7 +1024,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 											// 		<ListItemIcon>
 											// 			<GiveFeedbackIcon />
 											// 		</ListItemIcon>
-											// 		<ListItemText primary={t('menuItemGiveFeedback')} />
+											// 		<ListItemText primary={t('giveFeedback')} />
 											// 	</MenuItem>
 											// ) : (
 											// 	<></>
@@ -1066,7 +1066,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 													<ListItemIcon>
 														<AcceptIcon />
 													</ListItemIcon>
-													<ListItemText primary={t('accept')} />
+													<ListItemText primary={t('acceptLabel')} />
 												</MenuItem>,
 												<MenuItem
 													key={'decline-okr'}

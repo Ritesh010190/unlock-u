@@ -377,7 +377,7 @@ export default function ViewFeedback(props) {
 																	onClick={(e) => submitComment(e, 2)}
 																	color='primary'
 																>
-																	{t('cancel')}
+																	{t('cancelBtn')}
 																</Button>
 																<Button className='submitBtn btn-primary' type='submit' color='primary'>
 																	{t('send')}
@@ -400,7 +400,7 @@ export default function ViewFeedback(props) {
 																	)
 																}
 															>
-																{t('viewrequestOnetoOne')}
+																{t('requestOnetoOne')}
 															</Button>
 
 															<Button className='submitBtn btn-primary' onClick={(e) => showForm(e)}>

@@ -222,7 +222,7 @@ const PersonalFeedbackMenu = (props) => {
 													<ListItemIcon>
 														<RequestOneOnOneIcon />
 													</ListItemIcon>
-													<ListItemText primary={t('1to1FeedbackPF')} />
+													<ListItemText primary={t('requestOnetoOne')} />
 												</MenuItem>
 											) : (
 												<></>

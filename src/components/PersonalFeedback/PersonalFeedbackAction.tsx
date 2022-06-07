@@ -257,7 +257,7 @@ export const PersonalFeedbackAction: React.FC<any> = (props) => {
 												<ListItemIcon>
 													<RequestOneOnOneIcon />
 												</ListItemIcon>
-												<ListItemText primary={t('1to1FeedbackPF')} />
+												<ListItemText primary={t('requestOnetoOne')} />
 											</MenuItem>
 										</MenuList>
 									</ClickAwayListener>

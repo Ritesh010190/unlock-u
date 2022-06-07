@@ -91,7 +91,7 @@ export const ChangeReportingTo: React.FC<any> = (props) => {
 						</Box>
 					</Box>
 					<Box className='bulk-user-popup-actions'>
-						<OKRButton className='btn-link' text={t('cancel')} handleClick={() => setOpenChangeReportingTo(false)} />
+						<OKRButton className='btn-link' text={t('cancelBtn')} handleClick={() => setOpenChangeReportingTo(false)} />
 						<OKRButton
 							disabled={selectedReportingTo.length <= 0}
 							className='btn-primary'

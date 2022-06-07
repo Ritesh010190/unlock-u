@@ -366,7 +366,7 @@ export const ContributorList: React.FC<any> = (props) => {
 														<Typography variant='body2'>{t('startTarget')}</Typography>
 													</ListItem>
 													<ListItem className='user-col3'>
-														<Typography variant='body2'>{t('commonDueDate')}</Typography>
+														<Typography variant='body2'>{t('dueDate')}</Typography>
 													</ListItem>
 												</List>
 											</Box>
