@@ -194,6 +194,11 @@ export const EditOrganization: React.FC<any> = (props) => {
 
 	const handleOrgSave = async () => {
 		if (validateForm()) {
+			console.log('organisationDetails.cadenceDays', 
+			organisationDetails.cadenceDays, typeof(organisationDetails.cadenceDays))
+			if (organisationDetails.cadenceDays === 0) {
+				return
+			}
 			setShowLoader(true);
 			try {
 				let data = organisationDetails;
