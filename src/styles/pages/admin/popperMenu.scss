@@ -139,6 +139,9 @@
 				li {
 					padding-left: 0.625em;
 					padding-right: 0.625em;
+					.MuiTypography-root {
+						text-transform: capitalize;
+					}
 				}
 			}
 		}
