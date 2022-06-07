@@ -93,9 +93,7 @@ export const Goals: React.FC<any> = (props) => {
 					props.getOkrMasterData();
 				}
 				if (cycleId) {
-					props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
 					fetchOkr(true);
-					!currentUser && props.isCheckinSubmitted();
 				}
 				// props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
 				// fetchOkr(true);
@@ -106,9 +104,7 @@ export const Goals: React.FC<any> = (props) => {
 				props.getOkrMasterData();
 			}
 			if (cycleId) {
-				props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
 				fetchOkr(true);
-				!currentUser && props.isCheckinSubmitted();
 			}
 		}
 
@@ -143,11 +139,14 @@ export const Goals: React.FC<any> = (props) => {
 				setIsUnLockRequested(props.listOkrResult.isUnLockRequested);
 				const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 				if (props.listOkrResult.isDeltaVisible) {
-					props.getDeltaScore(data, true);
+					props.getDeltaScore(data, false);
 				}
 				if (!getLocalStorageItem('recentCalled')) {
-					props.getRecentContributordDetail(data, true);
+					props.getRecentContributordDetail(data, false);
 				}
+				!currentUser && fetchIfTeamVisible();
+				!currentUser && props.isCheckinSubmitted();
+				props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
 
 				//==== check is highlightGoal is set and goal is exits in the list
 				removeLocalStorageItem('reloadComplete');
@@ -315,7 +314,6 @@ export const Goals: React.FC<any> = (props) => {
 		if (!currentUser && userDetail && userDetail.employeeId && !isDashboard && cycleId !== 0) {
 			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			props.getDashboardDetail(data, isLoader);
-			fetchIfTeamVisible();
 		} else if (currentUser && currentUser.employeeId && cycleId !== 0) {
 			const data = `empId=${currentUser.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			props.getEmployeeViewGoals(data);
@@ -323,8 +321,7 @@ export const Goals: React.FC<any> = (props) => {
 			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			// added CASE: team - so that api can triggered when team-okr progress updated.
 			if (props.okrType === 'goal' || props.okrType === 'team') {
-				props.getDashboardDetail(data, isLoader);
-				fetchIfTeamVisible();
+				props.getDashboardDetail(data, isLoader);			
 			}
 		}
 	};
@@ -360,9 +357,9 @@ export const Goals: React.FC<any> = (props) => {
 		return objectiveData.map((item: any) => {
 			item.myGoalsDetails = item.myGoalsDetails
 				? item.myGoalsDetails.map((subItem: any) => ({
-						...subItem,
-						noOfContributor: subItem.contributors.length + 1,
-				  }))
+					...subItem,
+					noOfContributor: subItem.contributors.length + 1,
+				}))
 				: [];
 
 			if (item.myGoalsDetails.find((sub: any) => sub.krStatusId === Enums.KR_STATUS_PENDING)) {
@@ -617,9 +614,9 @@ export const Goals: React.FC<any> = (props) => {
 			item.contributors = objectiveDetail?.isPrivate
 				? []
 				: item.contributors.map((contributor: any) => {
-						setGoalStatusId(type, contributor);
-						return contributor;
-				  });
+					setGoalStatusId(type, contributor);
+					return contributor;
+				});
 
 			return item;
 		});
@@ -663,8 +660,8 @@ export const Goals: React.FC<any> = (props) => {
 						type === Enums.THREE
 							? t('successMessageForOkrDraft')
 							: Boolean(response) && response.data && response.data.messageList
-							? response.data.messageList.Result
-							: t('successMessageForOkrCreation'),
+								? response.data.messageList.Result
+								: t('successMessageForOkrCreation'),
 						{
 							variant: type === Enums.THREE ? 'info' : 'success',
 							autoHideDuration: 3000,
