@@ -284,6 +284,11 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 	const [selectedContributorDetails, setSelectedContributorDetails] = useState<any>(contributorObject);
 	const [krContributorDetailDashboard, setKRContributorDetailDashboard] = useState<any>(selectedContributorDetails);
 	const [objectiveKRDetails, setObjectiveKRDetails] = useState<any>({ krDetails: null, okrDetails: null });
+	const [alignedStatusData, setAlignedStatusData] = useState<any>({
+		source: 0,
+		goalKeyId: 0,
+		sourceType: 0,
+	});
 
 	const handleBecomeAContributor = (kr: any, okr: any) => {
 		if (okr.objectiveId > 0) {
@@ -334,62 +339,36 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 		const selectedUser = getUserDetails();
 		let sourceType = Enums.TWO;
 		let goalId = okrDetails?.goalObjectiveId ? okrDetails?.goalObjectiveId : 0;
-		const sourceId = source && source > 0 ? source : goalKeyId || 0;
-		const apiData = `sourceType=${sourceType}&sourceId=${sourceId}&employeeId=${selectedUser.employeeId}`;
-		const resp = await props.checkAlignStatus(apiData);
-		const { entity } = resp.data;
-
-		if (entity && entity?.isAligned === false) {
-			setSelectedContributorDetails({
-				...selectedContributorDetails,
-				...selectedUser,
-				goalObjectiveId: goalId,
-				goalStatusId: okrDetails?.goalStatusId || Enums.TWO,
-				goalTypeId: okrDetails?.goalTypeId,
-				krStatusId: Enums.TWO,
-				krStatusName: 'Pending',
-				assignmentTypeId: assignmentTypeId || Enums.TWO,
-				keyResult: keyDescription || '',
-				score: score || Enums.ZERO,
-				startDate: startDate || '',
-				dueDate: dueDate || '',
-				startValue: startValue || Enums.ZERO,
-				targetValue: targetValue || Enums.ZERO,
-				message: '',
-				metricName: '',
-				currencyName: '',
-				objectiveName: objectiveName || '',
-				currencyId: currencyId || Enums.ZERO,
-				metricId: metricId || Enums.ZERO,
-				goalKeyId: goalKeyId || Enums.ZERO,
-				isAddedNew: true,
-			});
-			setOpenAddContributorDrawer(true);
-		} else if (entity?.isAligned && entity?.alignStatus) {
-			if (entity?.alignStatus === Enums.ONE) {
-				//Pending
-				enqueueSnackbar(`${t('pendingUserMessage')} ${getFullName(selectedUser)}`, {
-					variant: 'info',
-					autoHideDuration: 3000,
-				});
-			} else if (entity?.alignStatus === Enums.THREE) {
-				//Declined
-				enqueueSnackbar(`${getFullName(selectedUser)} ${t('declinedUserMessage')}`, {
-					variant: 'info',
-					autoHideDuration: 3000,
-				});
-			} else {
-				enqueueSnackbar(`${getFullName(selectedUser)} ${t('alreadyAlign')}`, {
-					variant: 'info',
-					autoHideDuration: 3000,
-				});
-			}
-		} else {
-			enqueueSnackbar(`${getFullName(selectedUser)} ${t('alreadyAlign')}`, {
-				variant: 'info',
-				autoHideDuration: 3000,
-			});
-		}
+		setAlignedStatusData({
+			source: source,
+			goalKeyId: goalKeyId,
+			sourceType: sourceType,
+		});
+		setSelectedContributorDetails({
+			...selectedContributorDetails,
+			...selectedUser,
+			goalObjectiveId: goalId,
+			goalStatusId: okrDetails?.goalStatusId || Enums.TWO,
+			goalTypeId: okrDetails?.goalTypeId,
+			krStatusId: Enums.TWO,
+			krStatusName: 'Pending',
+			assignmentTypeId: assignmentTypeId || Enums.TWO,
+			keyResult: keyDescription || '',
+			score: score || Enums.ZERO,
+			startDate: startDate || '',
+			dueDate: dueDate || '',
+			startValue: startValue || Enums.ZERO,
+			targetValue: targetValue || Enums.ZERO,
+			message: '',
+			metricName: '',
+			currencyName: '',
+			objectiveName: objectiveName || '',
+			currencyId: currencyId || Enums.ZERO,
+			metricId: metricId || Enums.ZERO,
+			goalKeyId: goalKeyId || Enums.ZERO,
+			isAddedNew: true,
+		});
+		setOpenAddContributorDrawer(true);
 	};
 
 	const handleAddContributor = (event: any, type: String) => {
@@ -1341,6 +1320,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 					openDrawer={openAddContributorDrawer}
 					loader={loader}
 					alignmentMap={alignmentMap}
+					alignedStatusData={alignedStatusData}
 				/>
 			)}
 		</Fragment>
