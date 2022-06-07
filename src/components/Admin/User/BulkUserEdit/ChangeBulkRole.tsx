@@ -35,6 +35,7 @@ export const ChangeBulkRole: React.FC<any> = (props) => {
 							</Box>
 							<MultiSelect
 								key={'rolesIdDropdown'}
+								id={'change-role-dropdown'}
 								selectedOptions={selectedRole}
 								onSelectOption={(value: any) => {
 									setSelectedRole(value);
