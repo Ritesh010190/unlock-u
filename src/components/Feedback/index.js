@@ -114,23 +114,23 @@ const FeedbackMenu = (props) => {
 									)}
 
 									{!currentUser && (
-										<MenuItem onClick={(e) => props.handleAskFeedback(e)}>{t('menuItemRequestFeedback')}</MenuItem>
+										<MenuItem onClick={(e) => props.handleAskFeedback(e)}>{t('requestFeedback')}</MenuItem>
 									)}
 									{currentUser && userDetail.employeeId !== currentUser.employeeId && (
-										<MenuItem onClick={props.handleGiveFeedback}>{t('menuItemGiveFeedback')}</MenuItem>
+										<MenuItem onClick={props.handleGiveFeedback}>{t('giveFeedback')}</MenuItem>
 									)}
 									{!currentUser && Boolean(isAnyFeedback) && (
 										<MenuItem onClick={props.handleViewFeedback}>{t('menuItemReadFeedback')}</MenuItem>
 									)}
 									{!currentUser ? (
-										<MenuItem onClick={props.handleRequestOneOnOne}>{t('viewrequestOnetoOne')}</MenuItem>
+										<MenuItem onClick={props.handleRequestOneOnOne}>{t('requestOnetoOne')}</MenuItem>
 									) : (
 										currentUser &&
 										userDetail.employeeId !== currentUser.employeeId && (
 											<MenuItem
 												onClick={(e) => props.handlePeopleRequestOneOnOne(e, type, objId, objective, currentUser)}
 											>
-												{t('viewrequestOnetoOne')}
+												{t('requestOnetoOne')}
 											</MenuItem>
 										)
 									)}
@@ -445,7 +445,7 @@ export default function Feedback(props) {
 				onBackdropClick={handleDrawerConfirmation}
 				transitionDuration={DrawerTransitionSetting}
 			>
-				<IconButton className='drawer-close-btn' onClick={handleDrawerConfirmation}>
+				<IconButton className='drawer-close-btn' id='drawer-close-btn' onClick={handleDrawerConfirmation}>
 					<RightArrowIcon />
 				</IconButton>
 				<AskFeedback
@@ -469,7 +469,7 @@ export default function Feedback(props) {
 				onBackdropClick={handleDrawerConfirmation}
 				transitionDuration={DrawerTransitionSetting}
 			>
-				<IconButton className='drawer-close-btn' onClick={handleDrawerConfirmation}>
+				<IconButton className='drawer-close-btn' id='drawer-close-btn' onClick={handleDrawerConfirmation}>
 					<RightArrowIcon />
 				</IconButton>
 				<AskFeedback
@@ -496,7 +496,7 @@ export default function Feedback(props) {
 				onBackdropClick={handleDrawerConfirmation}
 				transitionDuration={DrawerTransitionSetting}
 			>
-				<IconButton className='drawer-close-btn' onClick={handleDrawerConfirmation}>
+				<IconButton className='drawer-close-btn' id='drawer-close-btn' onClick={handleDrawerConfirmation}>
 					<RightArrowIcon />
 				</IconButton>
 				<AskFeedback
@@ -520,7 +520,7 @@ export default function Feedback(props) {
 				onBackdropClick={handleDrawerConfirmation}
 				transitionDuration={DrawerTransitionSetting}
 			>
-				<IconButton className='drawer-close-btn' onClick={handleDrawerConfirmation}>
+				<IconButton className='drawer-close-btn' id='drawer-close-btn' onClick={handleDrawerConfirmation}>
 					<RightArrowIcon />
 				</IconButton>
 				<ViewFeedback

@@ -227,7 +227,7 @@ export const EditOrganization: React.FC<any> = (props) => {
 				const response = await props.updateParentOrganisation(orgData);
 				if (response && response.data.status === 200) {
 					setShowLoader(false);
-					showApiMsgs(t('organisationUpdatedSuccess'), 'success');
+					showApiMsgs(t('orgUpdatedSuccess'), 'success');
 					props.handleOrgUpdate();
 					handleClose();
 				} else {

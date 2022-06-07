@@ -42,7 +42,13 @@ export const TeamsPopperMenu: React.FC<any> = (props) => {
 		<Fragment>
 			{checkPermission(getPermissionResult?.employeePermissions, feedbackModule) ||
 			(!currentUser && team?.keyCount && team?.keyCount > 0) ? (
-				<OKRButton title={t('moreOptions')} className='kebab-icon' icon={<KebabIcon />} handleClick={handleToggle} />
+				<OKRButton
+					id='team-menu-btn'
+					title={t('moreOptions')}
+					className='kebab-icon'
+					icon={<KebabIcon />}
+					handleClick={handleToggle}
+				/>
 			) : (
 				<></>
 			)}

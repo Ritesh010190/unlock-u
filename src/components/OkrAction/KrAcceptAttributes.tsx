@@ -302,7 +302,7 @@ export const KrAcceptAttributes: React.FC<any> = (props) => {
 					checkPermission(props.getPermissionResult?.employeePermissions, OneToOneModule) ? (
 						<OKRButton
 							className={'request-btn request11Btn'}
-							text={t('Request11')}
+							text={t('requestOnetoOne')}
 							handleClick={(event) => handleDrawerCloseClick(event, 'requestOneOnOne')}
 						/>
 					) : (

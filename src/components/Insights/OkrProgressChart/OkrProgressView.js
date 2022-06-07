@@ -65,7 +65,7 @@ const OkrProgressView = (props) => {
 							<Menu id='menu-list-grow' anchorEl={anchorEl} keepMounted open={open} onClose={handleClose}>
 								<MenuItem onClick={(e) => handleMenuClick(e, 1)}>{t('viewGoalsMap')}</MenuItem>
 								<MenuItem onClick={(e) => handleMenuClick(e, 2)}>{t('ViewProfile')}</MenuItem>
-								<MenuItem onClick={(e) => handleMenuClick(e, 3)}>{t('viewrequestOnetoOne')}</MenuItem>
+								<MenuItem onClick={(e) => handleMenuClick(e, 3)}>{t('requestOnetoOne')}</MenuItem>
 							</Menu>
 						</Fragment>
 					}
