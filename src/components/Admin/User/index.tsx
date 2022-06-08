@@ -85,6 +85,8 @@ export const User: React.FC<any> = (props) => {
 	const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
 	const [userRoleUpdated, setUserRoleUpdated] = useState<boolean>(false);
 
+	console.log(selectedTeams, 'test2');
+
 	const [editUserDetails, setEditUserDetail] = useState<any>({});
 	const [isUserEdited, setIsUserEdited] = useState(false);
 	useEffect(() => {
@@ -417,17 +419,25 @@ export const User: React.FC<any> = (props) => {
 		if (response && response.data && response.data.status === 200) {
 			setOpenDeleteDialog(false);
 			enqueueSnackbar(t('userDeletedSuccess'), { variant: 'success', autoHideDuration: 3000 });
+			props.getAllOrganisations();
+			// fetchUsers({
+			// 	listingPageIndex: props.listUsersResult.pagingInfo.totalPages,
+			// 	lisingPageSize: pageSize,
+			// 	sortingColumn: sortingColumn,
+			// 	sortOrder: sortOrder,
+			// 	teamToFilter: selectedTeams,
+			// 	finder: searchTextArray,
+			// });
 			fetchUsers({
 				listingPageIndex: pageIndex,
 				lisingPageSize: pageSize,
-				sortingColumn: '',
-				sortOrder: '',
-				teamToFilter: [],
-				finder: [],
+				sortingColumn: sortingColumn,
+				sortOrder: sortOrder,
+				teamToFilter: selectedTeams,
+				finder: searchTextArray,
 			});
 			setSelectedUser({});
 			props.getLicenseDetails();
-			props.getAllOrganisations();
 		} else {
 			const responseAPI = response.data.messageList;
 			const keys = Object.keys(responseAPI);
