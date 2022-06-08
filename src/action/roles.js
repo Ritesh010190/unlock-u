@@ -287,7 +287,7 @@ export const getEmployeePermission = (data, history) => {
 		dispatch(getPermissionPending());
 		return getEmployeePermissionAPI(data)
 			.then((response) => {
-				if (response?.data?.status !== 200) {
+				if (response?.data?.status === 200) {
 					if ((response?.entity === {} || null) && (response?.entity?.employeePermissions === [] || null)) {
 						history && history.push(UNAUTHORIZED)
 					} else {
