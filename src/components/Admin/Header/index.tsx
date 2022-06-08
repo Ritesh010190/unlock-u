@@ -33,7 +33,7 @@ export const Header: React.FC<any> = (props) => {
 	useEffect(() => {
 		if (props.getPermissionStatus !== 'success') {
 			//==== Get employee profile related permission
-			props.getEmployeePermission();
+			props.getEmployeePermission(undefined, history);
 		}
 		if (props.listRolesSuccess !== 'success') {
 			//==== Fetch roles listing

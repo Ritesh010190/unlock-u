@@ -1,4 +1,5 @@
 import { connect } from 'react-redux';
+import { withRouter } from 'react-router-dom';
 import { bindActionCreators } from 'redux';
 import UnauthorizedAccess from '../../../components/UnauthorizedAccess';
 import { getEmployeePermission } from '../../../action/roles';
@@ -18,4 +19,4 @@ const mapDispatchToProps = (dispatch) =>
 		dispatch
 	);
 
-export default connect()(UnauthorizedAccess);
+export default withRouter(connect(mapStateToProps, mapDispatchToProps)(UnauthorizedAccess));
