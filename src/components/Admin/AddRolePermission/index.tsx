@@ -65,6 +65,7 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 					variant: 'success',
 					autoHideDuration: 2000,
 				});
+				props.resetAllRoleStatus();
 			}
 		}
 	}, [props.updateRoleNameSuccess]);

@@ -38,6 +38,7 @@ import {
 	getRoleListing,
 	getEmployeePermission,
 	resetRole,
+	resetAllRoleStatus,
 	updateRoleName,
 	updatePermission,
 	deleteRole,
@@ -204,7 +205,8 @@ const mapDispatchToProps = (dispatch) =>
 			getEmployeePermission,
 			updateRole,
 			getRole,
-			resetRole,
+			resetAllRoleStatus,
+			resetRoleStatus,
 			updateRoleName,
 
 			updatePermission,
