@@ -33,15 +33,8 @@ import { Enums } from '../../../config/enums';
 import { NoSearchRecord } from '../CommonComponent/NoSearchRecord';
 
 export const UserTeamSearchFilter: React.FC<any> = (props) => {
-	const {
-		allOrganisations,
-		sortingColumn,
-		sortOrder,
-		setSortOrder,
-		setSelectedTeams,
-		setSortingColumn,
-		setPageIndex,
-	} = props;
+	const { allOrganisations, sortingColumn, sortOrder, setSortOrder, setSelectedTeams, setSortingColumn, setPageIndex } =
+		props;
 	const [openFilter, setOpenFilter] = useState<boolean>(false);
 	const [noRecord, setNoRecord] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
@@ -78,16 +71,19 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 		}
 	}, [allOrganisations]);
 
-	const updateOrganisation = () => {
+	const updateOrg = (orgs: any) => {
 		let addCheck = allOrganisations.map((item: any) => {
 			return {
 				...item,
-				isChecked: false,
+				isChecked: ((orgs.find((org: any) => org.teamId === item.teamId) || {}).isChecked) || false
 			};
 		});
+		return addCheck;
+	}
 
-		setOrganisations(addCheck);
-		setOrganisationsCopy(JSON.parse(JSON.stringify(addCheck)));
+	const updateOrganisation = () => {
+		setOrganisations(updateOrg);
+		setOrganisationsCopy(updateOrg);
 	};
 
 	const getOrganisations = () => {
@@ -274,7 +270,6 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 							<Box className='team-search-bar'>
 								<TextField
 									className='team-search-field'
-									id='team-src-field'
 									fullWidth
 									InputProps={{
 										startAdornment: (
@@ -301,7 +296,6 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 
 										<OKRButton
 											className='cancle-btn'
-											id='cancel-btn'
 											text={t('clearSelectedItems')}
 											handleClick={(e) => handleClearAllOrg(e)}
 										/>
@@ -312,7 +306,6 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 								{!noRecord && (
 									<OKRButton
 										className='search-btn-dummy'
-										id={'apply-btn'}
 										handleClick={(e) => searchUserByOrganisation(e)}
 										text={'Apply'}
 									/>
@@ -323,7 +316,7 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 									{organisations &&
 										organisations.length > 0 &&
 										organisations.map((organisation: any, index: any) => (
-											<ListItem component='div' key={index} id={`team-list-${index}`}>
+											<ListItem component='div' key={index}>
 												<ListItemIcon>
 													<Checkbox
 														onChange={(e) => handleOrganisationCheck(e, organisation.teamId)}
@@ -335,7 +328,6 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 												<ListItemText className='team-details' disableTypography>
 													<ListItemAvatar>
 														<Avatar
-															className='team-avatar'
 															style={{
 																backgroundColor: getRandomBackgroundColor(
 																	organisation.employeeTeamResponses?.backGroundColorCode
