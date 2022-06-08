@@ -326,6 +326,15 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	}, [highlightTeamsOkrId, props.teamsOkrProgressStatus]);
 
 	useEffect(() => {
+		if (maxObjectiveId) {
+			const element = document.getElementsByClassName(`newly-highlighted`)[0];
+			if (element) {
+				element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
+			}
+		}
+	}, [maxObjectiveId]);
+
+	useEffect(() => {
 		const { saved } = goalDetail;
 		if (goalDetail && goalDetail.actionType === 'addNewKr' && saved) {
 			const detail = goalDetail;
