@@ -70,6 +70,7 @@ export const ManageUserPermissionForm: React.FC<any> = (props) => {
 						<Box className='user-role-dropdown'>
 							<MultiSelect
 								key={'selectedRole.roleId'}
+								id={'select-user-role'}
 								selectedOptions={selectedRole}
 								onSelectOption={(value: any) => {
 									handleRoleChangeDropDown(value);

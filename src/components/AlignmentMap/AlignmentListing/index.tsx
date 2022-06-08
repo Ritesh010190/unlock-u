@@ -371,7 +371,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 														{t('CommonOOPS')}
 													</Typography>
 													<Typography variant='h3'>{t('allDone')}</Typography>
-													<Typography>{t('noOkr')}</Typography>
+													{/* <Typography>{t('noOkr')}</Typography> */}
 													<img width='440' alt={t('globalSearchNoRecord')} src={noRecordFound} />
 												</Box>
 											</Box>
@@ -423,7 +423,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 														{t('CommonOOPS')}
 													</Typography>
 													<Typography variant='h3'>{t('allDone')}</Typography>
-													<Typography>{t('noOkr')}</Typography>
+													{/* <Typography>{t('noOkr')}</Typography> */}
 													<img width='440' alt={t('globalSearchNoRecord')} src={noRecordFound} />
 												</Box>
 											</Box>
@@ -473,7 +473,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 														{t('CommonOOPS')}
 													</Typography>
 													<Typography variant='h3'>{t('allDone')}</Typography>
-													<Typography>{t('noOkr')}</Typography>
+													{/* <Typography>{t('noOkr')}</Typography> */}
 													<img width='440' alt={t('globalSearchNoRecord')} src={noRecordFound} />
 												</Box>
 											</Box>
@@ -523,7 +523,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 														{t('CommonOOPS')}
 													</Typography>
 													<Typography variant='h3'>{t('allDone')}</Typography>
-													<Typography>{t('noOkr')}</Typography>
+													{/* <Typography>{t('noOkr')}</Typography> */}
 													<img width='440' alt={t('globalSearchNoRecord')} src={noRecordFound} />
 												</Box>
 											</Box>
@@ -663,7 +663,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 												{t('NoRecord')}
 											</Typography>
 											<Typography variant='h3'>{t('allDone')}</Typography>
-											<Typography>{t('noOkr')}</Typography>
+											{/* <Typography>{t('noOkr')}</Typography> */}
 											<img width='440' alt={t('globalSearchNoRecord')} src={noRecordFound} />
 										</Box>
 									</Box>

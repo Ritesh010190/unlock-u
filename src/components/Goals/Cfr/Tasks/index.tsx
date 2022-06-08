@@ -372,15 +372,15 @@ export const Tasks: React.FC<any> = (props) => {
 									}`}
 								>
 									<Box className={`task-text-field ${!readOnlyCfr && 'quick-hover'}`}>
-										<Checkbox
+										{!readOnlyCfr && <Checkbox
 											className='task-checkbox'
 											icon={<BorderCheckboxIcon />}
 											checkedIcon={<CheckedIcon />}
 											aria-label='Task Checkbox'
 											checked={task.isCompleted}
-											disabled={!canEditOrModify() || task.isEditMode || task.disabled || readOnlyCfr}
+											disabled={!canEditOrModify() || task.isEditMode || task.disabled}
 											onChange={(e) => handleCompleteTask(e, task)}
-										/>
+										/>}
 										{!task.openEditMode && (
 											<Typography onClick={(e) => handleEditMode(e, index)}>{task.taskName}</Typography>
 										)}
@@ -401,7 +401,7 @@ export const Tasks: React.FC<any> = (props) => {
 													  	{task.taskName}
 													  </Typography>
 												  </Box>}
-												{canEditOrModify() &&  (
+												{canEditOrModify() && !readOnlyCfr ? (
 													<Box className='task-edit-actions'>
 														<OKRButton
 															className='task-edit-cancel'
@@ -410,7 +410,6 @@ export const Tasks: React.FC<any> = (props) => {
 															handleClick={(e) => {
 																handleCancelUpdate(e, index);
 															}}
-															disabled={readOnlyCfr}
 														/>
 														<OKRButton
 															className='task-edit-save'
@@ -419,10 +418,9 @@ export const Tasks: React.FC<any> = (props) => {
 															handleClick={(e) => {
 																handleTaskUpdate(task);
 															}}
-															disabled={readOnlyCfr}
 														/>
 													</Box>
-												)}
+												) : readOnlyCfr ? <></> : null}
 											</>
 										)}
 									</Box>
@@ -440,14 +438,15 @@ export const Tasks: React.FC<any> = (props) => {
 										</Typography>
 									</Box>
 								</Box>
-								{canEditOrModify() && !task.disabled && (
+								{canEditOrModify() && !task.disabled && !readOnlyCfr ? (
 									<OKRButton
 										handleClick={(e) => handleDeleteTask(e, task)}
 										className='delete-btn'
 										icon={<DeleteIcon />}
-										disabled={readOnlyCfr}
 									/>
-								)}
+								) : readOnlyCfr ? <></> : null
+							
+							}
 							</ListItem>
 						))}
 					</List>

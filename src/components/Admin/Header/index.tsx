@@ -39,11 +39,6 @@ export const Header: React.FC<any> = (props) => {
 			//==== Fetch roles listing
 			props.getRoles();
 		}
-
-		document.body.classList.add('admin-body-class');
-		return () => {
-			document.body.classList.remove('admin-body-class');
-		};
 	}, [history.location]);
 
 	if (!userDetail) {

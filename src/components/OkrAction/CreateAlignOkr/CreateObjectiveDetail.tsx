@@ -358,7 +358,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 								icon={<DeleteIcon />}
 								handleClick={(e) => handleCloseCreateGoal(e, 'delete')}
 								handleOver={(e) => {}}
-								text={t('deleteObjective')}
+								text={t('delete')}
 								title={!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? t('okrDeleteHoverText') : ''}
 							/>
 							{objectiveDetail?.isTyped && isAutoSaving ? (

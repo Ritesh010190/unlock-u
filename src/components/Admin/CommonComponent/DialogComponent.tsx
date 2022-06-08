@@ -48,11 +48,11 @@ export const DialogComponent: React.FC<any> = (props: any) => {
 
 	const getButtonText = (type: any) => {
 		if (dialogFor === 'unlockUsers') {
-			return type === 1 ? t('unlockLabel') : t('Cancel');
+			return type === 1 ? t('unlockLabel') : t('cancelBtn');
 		} else if (module === 'information') {
 			return type === 1 ? t('cancelBtn') : t('yesLabel');
 		} else if (module === 'confirmation') {
-			return type === 1 ? t('delete') : t('Cancel');
+			return type === 1 ? t('delete') : t('cancelBtn');
 		}
 	};
 

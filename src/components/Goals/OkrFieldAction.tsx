@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { checkPermission } from '../../config/rolePermission';
 import { EditIcon, NotesIcon, TasksIcon } from '../../config/svg/CommonSvg';
 import { SettingsIcon } from '../../config/svg/MyGoalSvg';
-import { removeLocalStorageItem } from '../../services/StorageService';
+import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 import { editOkrs } from '../Admin/AdminConstant';
 import { OKRButton } from '../Common/OKRButton';
 import { OKRDrawer } from '../Common/OKRDrawer';
@@ -22,12 +22,67 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 		settingBtnclassName,
 		peopleViewActions,
 		handleCfrOpen,
+		getCycleDetails,
 	} = props;
 	const keyData = type === 2 ? kr : okr;
 	const id = type === 1 ? okr.goalObjectiveId : keyData.goalKeyId;
 
 	// commented for now as YW suggested to open Drawer Fast
 	const [apiCallWip, setApiCallWip] = useState(false);
+	const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
+	const [organizationCycle, setOrganizationCycle] = useState([]);
+	const [currentCycleId, setCurrentCycleId] = useState(0);
+	const [modalProps, setModalProps] = useState({ open: false, message: '' });
+	const selectedCycleId = parseInt(localStorage.getItem('cycleId') || '');
+	const [readOnlyCfr, setReadOnlyCfr] = useState<boolean>(false);
+
+	useEffect(() => {
+		if (userDetail) {
+			if (!getLocalStorageItem('cycleDetail')) {
+				getCycleDetails(`organisationId=${userDetail.organisationId}`).then((resp: any) => {
+					if (resp.status === 200) {
+						try {
+							if (resp.data.entity && resp.data.entity.cycleStart === 'Active') {
+								setLocalStorageItem('cycleDetail', JSON.stringify(resp.data.entity));
+								setOrganizationCycle(resp.data.entity);
+							} else if (resp.data.entity && resp.data.entity.cycleStart === 'InActive') {
+								showErrorPopup();
+							}
+						} catch (err) {}
+					}
+				});
+			} else {
+				const cycleList = JSON.parse(getLocalStorageItem('cycleDetail') || '{}');
+				setOrganizationCycle(cycleList);
+				if (cycleList) {
+					const cycleDetails = cycleList.cycleDetails.find((item: any) => item.isCurrentYear);
+					if (cycleDetails) {
+						const currentDetail = cycleDetails.quarterDetails.find((item: any) => item.isCurrentQuarter);
+						const { organisationCycleId } = currentDetail;
+						setCurrentCycleId(organisationCycleId);
+					}
+				}
+			}
+			
+		}
+	}, []);
+
+	useEffect(() => {
+		if (currentCycleId === selectedCycleId) {
+			setReadOnlyCfr(false)
+		} else if (currentCycleId !== selectedCycleId) {
+			setReadOnlyCfr(true)
+		}
+	}, [currentCycleId, selectedCycleId])
+
+	const showErrorPopup = () => {
+		if (getLocalStorageItem('LoginAs') === 'user') {
+			setModalProps({
+				open: true,
+				message: t('notStardedCycle'),
+			});
+		}
+	};
 
 	const callAPIForOkr = (e: any) => {
 		if (type === 1) {
@@ -80,7 +135,7 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 		<>
 			{checkPermission(props.getPermissionResult?.employeePermissions, editOkrs) ? (
 				<Box className='okr-field-actions'>
-					{!peopleViewActions && isOnlyEdit === true && (
+					{!peopleViewActions && isOnlyEdit === true && !readOnlyCfr ? (
 						<OKRButton
 							className={`edit-btn ${keyData.edit ? 'edit-active' : ''} `}
 							id={`edit-btn-${id}`}
@@ -88,8 +143,8 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 							title={'Edit'}
 							handleClick={(e: any) => handleListAction(e, okr, kr, type)}
 						/>
-					)}
-					{!peopleViewActions && !isOnlyEdit && (
+					) : readOnlyCfr ? <></> : null}
+					{!peopleViewActions && !isOnlyEdit && !readOnlyCfr ? (
 						<OKRButton
 							className={`edit-btn ${keyData.edit ? 'edit-active' : ''} `}
 							id={`edit-btn-${id}`}
@@ -97,8 +152,8 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 							title={'Edit'}
 							handleClick={(e: any) => handleListAction(e, okr, kr, type)}
 						/>
-					)}
-					{!peopleViewActions && !isOnlyEdit && (
+					) : readOnlyCfr ? <></> : null}
+					{!peopleViewActions && !isOnlyEdit && !readOnlyCfr ? (
 						<OKRButton
 							className={settingBtnclassName ? settingBtnclassName : 'settings-btn'}
 							id={`setting-btn-${id}`}
@@ -116,7 +171,7 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 								}
 							}}
 						/>
-					)}
+					) : readOnlyCfr ? <></> : null}
 					<OKRButton
 						className={`task-btn`}
 						id={`task-btn-${id}`}

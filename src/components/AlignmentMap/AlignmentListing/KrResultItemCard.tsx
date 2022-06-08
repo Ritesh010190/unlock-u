@@ -3,7 +3,7 @@ import React, { useState, useEffect } from 'react';
 import krFlag from '../../../images/krFlag.svg';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import { Enums } from '../../../config/enums';
-import { getTeamFilterQueryString } from '../../../config/utils';
+import { getTeamFilterQueryString, getUserDetails } from '../../../config/utils';
 import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
 import { getDifferenceBetweenDates } from '../../../config/utils';
 import { OkrProgressBar } from '../../OkrAction/OkrProgressBar';
@@ -44,6 +44,7 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 	const year = getLocalStorageItem('currentYear') || null;
 	const selectedYear = getLocalStorageItem('year') || year;
 	const cycleId = getLocalStorageItem('cycleId') || 0;
+	const loggedInUserDetail = getUserDetails();
 
 	const handleKRClick = async (krObj: any, okrObj: any) => {
 		Promise.allSettled([props.getOkrDetail(okrObj.objectiveId), props.getKrDetail(krObj.krId)]).then(
@@ -346,11 +347,22 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 						Boolean(response) && response.length && response[0] && response[0].value ? response[0].value : '';
 					let getKRDetail =
 						Boolean(response) && response.length && response[1] && response[1].value ? response[1].value : '';
+
+					let isAlreadyAlignedContributor = okr.okrViewKeyResults.filter((kr: any) => {
+						let hasContributor = kr?.okrViewKeyContributors.filter(
+							(items: any) =>
+								items.employeeId === loggedInUserDetail.employeeId && items.krStatusId === Enums.KR_STATUS_ACCEPTED
+						);
+						return hasContributor.length > 0;
+					});
 					if (getOKRDetail.status === 200 && getKRDetail.status === 200) {
 						if (getKRDetail.data.entity.krStatusId === Enums.KR_STATUS_PENDING) {
 							setOpenDrawer({
 								open: true,
-								okr: getOKRDetail.data.entity,
+								okr: {
+									...getOKRDetail.data.entity,
+									okrContributors: isAlreadyAlignedContributor,
+								},
 								kr: getKRDetail.data.entity,
 								type: type,
 								KRType: 'WithParent',

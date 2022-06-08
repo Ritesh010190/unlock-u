@@ -1,5 +1,5 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { Box, Button, MenuItem, Select, Typography } from '@material-ui/core';
+import { Box, Button, MenuItem, Select, Tooltip, Typography } from '@material-ui/core';
 import clone from 'clone';
 import { useSnackbar } from 'notistack';
 import { OkrListingHead } from './OkrListHead';
@@ -137,6 +137,11 @@ export const OkrListing: React.FC<any> = (props) => {
 	});
 	const [nextObjectToEdit, setNextEditedObjective] = useState<any>(nextOKRObjectToEdit);
 
+	const [alignedStatusData, setAlignedStatusData] = useState<any>({
+		source: 0,
+		goalKeyId: 0,
+		sourceType: 0,
+	});
 	useEffect(() => {
 		setTimeout(() => {
 			checkRedirectToUrl();
@@ -871,64 +876,39 @@ export const OkrListing: React.FC<any> = (props) => {
 		const selectedUser = getUserDetails();
 		let sourceType = Enums.TWO;
 		let goalId = okrDetails?.goalObjectiveId ? okrDetails?.goalObjectiveId : 0;
-		const sourceId = source && source > 0 ? source : goalKeyId || 0;
-		const apiData = `sourceType=${sourceType}&sourceId=${sourceId}&employeeId=${selectedUser.employeeId}`;
-		const resp = await props.checkAlignStatus(apiData);
-		const { entity } = resp.data;
-		if (entity && entity?.isAligned === false) {
-			setSelectedContributorDetails({
-				...selectedContributorDetails,
-				...selectedUser,
-				goalObjectiveId: goalId,
-				goalStatusId: okrDetails?.goalStatusId || Enums.TWO,
-				goalTypeId: okrDetails?.goalTypeId,
-				krStatusId: Enums.TWO,
-				krStatusName: 'Pending',
-				assignmentTypeId: assignmentTypeId || Enums.TWO,
-				keyResult: keyDescription || '',
-				score: score || Enums.ZERO,
-				startDate: startDate || '',
-				dueDate: dueDate || '',
-				startValue: startValue || Enums.ZERO,
-				targetValue: targetValue || Enums.ZERO,
-				message: '',
-				metricName: '',
-				currencyName: '',
-				objectiveName: objectiveName || '',
-				currencyId: currencyId || Enums.ZERO,
-				metricId: metricId || Enums.ZERO,
-				goalKeyId: goalKeyId || Enums.ZERO,
-				isAddedNew: true,
-			});
-			setAddContributorAnchorEl(null);
-			setAddContributorOpen(false);
-			setOpenAddContributorDrawer(true);
-			setBecomeAContributor(true);
-		} else if (entity?.isAligned && entity?.alignStatus) {
-			if (entity?.alignStatus === Enums.ONE) {
-				//Pending
-				enqueueSnackbar(`${t('pendingUserMessage')} ${getFullName(selectedUser)}`, {
-					variant: 'info',
-					autoHideDuration: 3000,
-				});
-			} else if (entity?.alignStatus === Enums.THREE) {
-				//Declined
-				enqueueSnackbar(`${getFullName(selectedUser)} ${t('declinedUserMessage')}`, {
-					variant: 'info',
-					autoHideDuration: 3000,
-				});
-			} else {
-				enqueueSnackbar(`${getFullName(selectedUser)} ${t('alreadyAlign')}`, {
-					variant: 'info',
-					autoHideDuration: 3000,
-				});
-			}
-		} else {
-			enqueueSnackbar(`${getFullName(selectedUser)} ${t('alreadyAlign')}`, {
-				variant: 'info',
-				autoHideDuration: 3000,
-			});
-		}
+		setAlignedStatusData({
+			source: source,
+			goalKeyId: goalKeyId,
+			sourceType: sourceType,
+		});
+		setSelectedContributorDetails({
+			...selectedContributorDetails,
+			...selectedUser,
+			goalObjectiveId: goalId,
+			goalStatusId: okrDetails?.goalStatusId || Enums.TWO,
+			goalTypeId: okrDetails?.goalTypeId,
+			krStatusId: Enums.TWO,
+			krStatusName: 'Pending',
+			assignmentTypeId: assignmentTypeId || Enums.TWO,
+			keyResult: keyDescription || '',
+			score: score || Enums.ZERO,
+			startDate: startDate || '',
+			dueDate: dueDate || '',
+			startValue: startValue || Enums.ZERO,
+			targetValue: targetValue || Enums.ZERO,
+			message: '',
+			metricName: '',
+			currencyName: '',
+			objectiveName: objectiveName || '',
+			currencyId: currencyId || Enums.ZERO,
+			metricId: metricId || Enums.ZERO,
+			goalKeyId: goalKeyId || Enums.ZERO,
+			isAddedNew: true,
+		});
+		setAddContributorAnchorEl(null);
+		setAddContributorOpen(false);
+		setOpenAddContributorDrawer(true);
+		setBecomeAContributor(true);
 	};
 
 	const handleAddUserClick = (event: any, krDetails: any, okrDetails: any) => {
@@ -994,7 +974,8 @@ export const OkrListing: React.FC<any> = (props) => {
 																	highlightGoalId={props.highlightGoalId}
 																	setHighlightGoalId={setHighlightGoalId}
 																	addNewKeyResult={addNewKeyResult}
-																	saveChanges={saveChanges}
+																	currentCycleId={currentCycleId}
+																	saveAndEditObjectiveAndKr={saveAndEditObjectiveAndKr}
 																	handleDeleteOkr={handleDeleteOkr}
 																	openDrawer={openDrawer}
 																	setOpenDrawer={setOpenDrawer}
@@ -1009,6 +990,10 @@ export const OkrListing: React.FC<any> = (props) => {
 																	currentUser={currentUser}
 																	lastProgressUpdate={lastProgressUpdate}
 																	setLastProgressUpdate={setLastProgressUpdate}
+																	myArchiveGoalList={myArchiveGoalList}
+																	setArchiveMyGoalList={setArchiveMyGoalList}
+																	myGoalList={myGoalList}
+																	setMyGoalList={setMyGoalList}
 																/>
 															</Fragment>
 														)}
@@ -1103,60 +1088,35 @@ export const OkrListing: React.FC<any> = (props) => {
 				let sourceType = Enums.TWO;
 				const details = krDetails ? krDetails : okrDetails;
 				const goalKeyId = details?.goalKeyId ? details?.goalKeyId : 0;
-				const sourceId = details?.source && details?.source > 0 ? details?.source : goalKeyId;
-				const apiData = `sourceType=${sourceType}&sourceId=${sourceId}&employeeId=${selectedUser.employeeId}`;
-				const resp = await props.checkAlignStatus(apiData);
-				const { entity } = resp.data;
-				if (entity && entity?.isAligned === false) {
-					setSelectedContributorDetails({
-						...selectedContributorDetails,
-						...selectedUser,
-						goalStatusId: okrDetails?.goalStatusId || Enums.TWO,
-						goalTypeId: okrDetails?.goalTypeId,
-						krStatusId: Enums.ONE,
-						krStatusName: 'Pending',
-						assignmentTypeId: assignmentTypeId || Enums.TWO,
-						keyResult: keyDescription || '',
-						score: score || Enums.ZERO,
-						startDate: startDate || '',
-						dueDate: dueDate || '',
-						startValue: startValue || Enums.ZERO,
-						targetValue: targetValue || Enums.ZERO,
-						message: '',
-						metricName: '',
-						currencyName: '',
-						objectiveName: objectiveName || '',
-						isAddedNew: true,
-					});
-					setAddContributorAnchorEl(null);
-					setAddContributorOpen(false);
-					setOpenAddContributorDrawer(true);
-					setKRAttrDateError(defaultKRDateError);
-				} else if (entity?.isAligned && entity?.alignStatus) {
-					if (entity?.alignStatus === Enums.ONE) {
-						//Pending
-						enqueueSnackbar(`${t('pendingUserMessage')} ${getFullName(selectedUser)}`, {
-							variant: 'info',
-							autoHideDuration: 3000,
-						});
-					} else if (entity?.alignStatus === Enums.THREE) {
-						//Declined
-						enqueueSnackbar(`${getFullName(selectedUser)} ${t('declinedUserMessage')}`, {
-							variant: 'info',
-							autoHideDuration: 3000,
-						});
-					} else {
-						enqueueSnackbar(`${getFullName(selectedUser)} ${t('alreadyAlign')}`, {
-							variant: 'info',
-							autoHideDuration: 3000,
-						});
-					}
-				} else {
-					enqueueSnackbar(`${getFullName(selectedUser)} ${t('alreadyAlign')}`, {
-						variant: 'info',
-						autoHideDuration: 3000,
-					});
-				}
+				setAlignedStatusData({
+					source: details?.source,
+					goalKeyId: goalKeyId,
+					sourceType: sourceType,
+				});
+				setSelectedContributorDetails({
+					...selectedContributorDetails,
+					...selectedUser,
+					goalStatusId: okrDetails?.goalStatusId || Enums.TWO,
+					goalTypeId: okrDetails?.goalTypeId,
+					krStatusId: Enums.ONE,
+					krStatusName: 'Pending',
+					assignmentTypeId: assignmentTypeId || Enums.TWO,
+					keyResult: keyDescription || '',
+					score: score || Enums.ZERO,
+					startDate: startDate || '',
+					dueDate: dueDate || '',
+					startValue: startValue || Enums.ZERO,
+					targetValue: targetValue || Enums.ZERO,
+					message: '',
+					metricName: '',
+					currencyName: '',
+					objectiveName: objectiveName || '',
+					isAddedNew: true,
+				});
+				setAddContributorAnchorEl(null);
+				setAddContributorOpen(false);
+				setOpenAddContributorDrawer(true);
+				setKRAttrDateError(defaultKRDateError);
 			}
 		} else {
 			setSelectedContributorDetails(contributorObject);
@@ -1265,52 +1225,6 @@ export const OkrListing: React.FC<any> = (props) => {
 		const goalListIndex = myGoalList.findIndex((item: any) => item.goalObjectiveId === okr.goalObjectiveId);
 		newList[goalListIndex] = { ...newList[goalListIndex], isNewKey: !newList[goalListIndex].isNewKey };
 		setMyGoalList(newList);
-	};
-
-	const saveChanges = (event: any, okr: any, saveType: number) => {
-		const data = okr;
-		const updatedOkr =
-			data && data?.contributors && data?.myGoalsDetails
-				? {
-						...data,
-						contributors: data.contributors.filter(
-							(item: any) => !item.isSource && item.employeeId !== userDetail.employeeId
-						),
-						myGoalsDetails:
-							data?.myGoalsDetails.length > 0
-								? data?.myGoalsDetails.map((item: any) => {
-										return {
-											...item,
-											contributors: item.contributors.filter(
-												(items: any) => !items.isSource && items.employeeId !== userDetail.employeeId
-											),
-										};
-								  })
-								: [],
-				  }
-				: data;
-		updatedOkr.objectiveCycleId = currentCycleId;
-		if (saveType === 2) {
-			if (updatedOkr.myGoalsDetails && updatedOkr.myGoalsDetails.length > 0) {
-				saveAndEditObjectiveAndKr(updatedOkr, saveType, false);
-			} else {
-				showApiMsgs(t('atLeast1KrMsg'), 'error');
-			}
-		} else if (saveType === 3) {
-			saveAndEditObjectiveAndKr(updatedOkr, saveType, false);
-		} else if (saveType === 1) {
-			if (okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE) {
-				const newList = [...myArchiveGoalList];
-				const goalListIndex = myArchiveGoalList.findIndex((item: any) => item.goalObjectiveId === okr.goalObjectiveId);
-				newList[goalListIndex] = { ...newList[goalListIndex], expand: !newList[goalListIndex].expand };
-				setArchiveMyGoalList(newList);
-			} else {
-				const newList = [...myGoalList];
-				const goalListIndex = myGoalList.findIndex((item: any) => item.goalObjectiveId === okr.goalObjectiveId);
-				newList[goalListIndex] = { ...newList[goalListIndex], expand: !newList[goalListIndex].expand };
-				setMyGoalList(newList);
-			}
-		}
 	};
 
 	const handleDeleteOkr = (e: any, okr: any, kr: any, type: any) => {
@@ -1772,6 +1686,7 @@ export const OkrListing: React.FC<any> = (props) => {
 					okrMasterData={props.okrMasterData}
 					openDrawer={openAddContributorDrawer}
 					loader={loader}
+					alignedStatusData={alignedStatusData}
 				/>
 			)}
 			{props.dashboardProgressData && props.dashboardProgressData.hasOwnProperty('avgScore') && (
@@ -1844,13 +1759,15 @@ export const OkrListing: React.FC<any> = (props) => {
 						</Box>
 						<Box className='my-obj-title-right'>
 							{props.listOkrResult && props.listOkrResult.isLocked && !currentUser && (
-								<Button
-									disabled={currentUser ? true : false}
-									className='btn-circle-white lockPurple'
-									onClick={() => sendUnlockRequest()}
-								>
-									<LockIcon />
-								</Button>
+								<Tooltip title={`${t('lockTooltipText')}`} arrow>
+									<Button
+										disabled={currentUser ? true : false}
+										className='btn-circle-white lockPurple'
+										onClick={() => sendUnlockRequest()}
+									>
+										<LockIcon />
+									</Button>
+								</Tooltip>
 							)}
 
 							<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />

@@ -366,7 +366,7 @@ export const ContributorList: React.FC<any> = (props) => {
 														<Typography variant='body2'>{t('startTarget')}</Typography>
 													</ListItem>
 													<ListItem className='user-col3'>
-														<Typography variant='body2'>{t('commonDueDate')}</Typography>
+														<Typography variant='body2'>{t('dueDate')}</Typography>
 													</ListItem>
 												</List>
 											</Box>
@@ -757,7 +757,7 @@ export const DueDateInput = (props: any) => {
 			handleDateChange={(date: any) => {
 				valueChanged(date, 'dueDate', 'date');
 			}}
-			minDate={new Date(props.data['startDate'] || new Date())}
+			minDate={new Date()}
 			maxDate={new Date(props.data['dueDate'] || new Date())}
 			error={props.data['invalid'] && props.data['invalid']['dueDate'] ? true : false}
 			helperText={props.data['invalid'] && props.data['invalid']['dueDate'] ? props.data['invalid']['dueDate'] : ''}

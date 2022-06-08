@@ -202,13 +202,14 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 		let data = `?roleId=${role.roleId}&finder=${''}&pageIndex=${1}&pageSize=${pageSize}`;
 		getRole(data);
 		setIsEditRole(true);
+		setcurrentRoleData(role);
 	};
 
 	/**
 	 * Handle manage user redrection
 	 * @param role Object
 	 */
-	const [currentRoleData, setcurrentRoleData] = useState<any>(0);
+	const [currentRoleData, setcurrentRoleData] = useState<any>({});
 	const handleManageUsersTab = (role: any) => {
 		setManageUsers(true);
 		setIsEditRole(true);

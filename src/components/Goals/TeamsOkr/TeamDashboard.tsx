@@ -62,10 +62,10 @@ export const TeamsDashboard: React.FC<any> = (props) => {
 				<Box className='progress-card-top'>
 					{cardData && cardData[0] && cardData[0].score ? (
 						<Box className='user-progress-text'>
-							<Typography variant='h2'>{`${cardData[0].score}%`}</Typography>
+							<Typography variant='h2' id={`score-${cardId}`}>{`${cardData[0].score}%`}</Typography>
 							{cardData[0]?.isDeltaVisible &&
 								(cardData[0].lastSevenDaysProgress && cardData[0].lastSevenDaysProgress > 0 ? (
-									<Typography variant='body2' className='progress-started'>
+									<Typography variant='body2' className='progress-started' id={`delta-score-${cardId}`}>
 										<ProgressUpArrow />
 										{`${cardData[0].lastSevenDaysProgress}%`}
 									</Typography>
@@ -84,13 +84,14 @@ export const TeamsDashboard: React.FC<any> = (props) => {
 				<Box className='progress-card-bottom'>
 					<Box className='okrs-count'>
 						<Typography variant='h6'>OKRs</Typography>
-						<Typography variant='h6'>
+						<Typography variant='h6' id={`okr-count-${cardId}`}>
 							{cardData && cardData[0] && cardData[0].objectiveCount ? cardData[0].objectiveCount : 0}
 						</Typography>
 					</Box>
 					<Box className='progress-bar'>
 						<Slider
 							className={cardClassName || ''}
+							id={`prgbar-${cardId}`}
 							value={cardData && cardData[0] && cardData[0].score ? cardData[0].score : 0}
 							aria-label=''
 							valueLabelDisplay='off'
@@ -183,19 +184,24 @@ export const TeamsDashboard: React.FC<any> = (props) => {
 						{teamsOKRDetails?.keyCount && teamsOKRDetails?.keyCount > 0 ? (
 							teamsOKRData?.isDeltaVisible &&
 							(teamsOKRDetails?.lastSevenDaysProgress > 0 ? (
-								<Typography variant='body2' className='progress-started' onClick={handleProgressOpen}>
+								<Typography
+									variant='body2'
+									id='team-delta-prg-started'
+									className='progress-started'
+									onClick={handleProgressOpen}
+								>
 									<ProgressUpArrow />
-									{`${teamsOKRDetails?.lastSevenDaysProgress || 0}% Progress in last 7 Days`}
+									{`${teamsOKRDetails?.lastSevenDaysProgress || 0}% ${t('progressLastSevenDays')}`}
 								</Typography>
 							) : (
-								<Typography variant='body2' className='progress-not-started'>
-									0% Progress in last 7 Days
+								<Typography id='team-delta-prg-not-started' variant='body2' className='progress-not-started'>
+									0% {t('progressLastSevenDays')}
 								</Typography>
 							))
 						) : (
 							<Typography variant='h6'>{`OKRs not yet created`}</Typography>
 						)}
-						<Typography variant='h2'>
+						<Typography variant='h2' id='team-okr-progress'>
 							{`${
 								teamsOKRDetails?.keyCount && teamsOKRDetails?.keyCount > 0 ? teamsOKRDetails?.teamAvgScore || 0 : 0
 							}%`}
@@ -211,18 +217,21 @@ export const TeamsDashboard: React.FC<any> = (props) => {
 							valueLabelDisplay='off'
 							marks={false}
 							disabled
+							id='team-avg-progress-bar'
 						/>
 					</Box>
 					<Box className='tabpanel-okr-counts'>
 						<Box className='okr-counts-text'>
-							<Typography variant='h6'>{`${teamsOKRDetails?.okrCount || 0} Objective(s)`}</Typography>
-							<Typography variant='h6'>{`${teamsOKRDetails?.keyCount || 0} Key Result(s)`}</Typography>
+							<Typography variant='h6' id='okr-count'>{`${teamsOKRDetails?.okrCount || 0} Objective(s)`}</Typography>
+							<Typography variant='h6' id='kr-count'>{`${teamsOKRDetails?.keyCount || 0} Key Result(s)`}</Typography>
 						</Box>
 						<Box className='user-count-txt'>
 							<Tooltip title={`${t('contributorsLabel')}`} arrow>
 								<span>
 									<ProfileIcon />
-									<Typography variant='h6'>{teamsOKRDetails?.teamEmployeeCount || 0}</Typography>
+									<Typography variant='h6' id='team-emp-count'>
+										{teamsOKRDetails?.teamEmployeeCount || 0}
+									</Typography>
 								</span>
 							</Tooltip>
 						</Box>

@@ -152,6 +152,7 @@ const mapStateToProps = (state) => {
 		getRolePermission: state.rolesReducer.getRolePermission,
 		cycleMasterData: state.organizationReducer.cycleMasterData,
 		parentOrganisation: state.organizationReducer.parentOrganisation,
+		currentRoute: state.commonReducer.currentRoute,
 	};
 };
 

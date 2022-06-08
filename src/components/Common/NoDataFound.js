@@ -75,7 +75,7 @@ export default function NoDataFound(props) {
 						{t('NoRecord')}
 					</Typography>
 					<Typography variant='h3'>{t('allDone')}</Typography>
-					<Typography>{t('noOkr')}</Typography>
+					{/* <Typography>{t('noOkr')}</Typography> */}
 					<AnimatedIcon
 						className='no-record-img'
 						width='250'

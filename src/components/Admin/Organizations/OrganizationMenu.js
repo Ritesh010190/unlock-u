@@ -78,7 +78,7 @@ export default function OrganizationMenu(props) {
 										)}
 										{checkPermission(getPermissionResult.employeePermissions, createTeams) ? (
 											<MenuItem id={'add-team'} onClick={() => openOrgDrawer('addChild', 'Add Child', currentOrg)}>
-												{t('addChildLabel')}
+												{t('addTeamLabel')}
 											</MenuItem>
 										) : (
 											<></>

@@ -3,7 +3,7 @@ import { Box, Typography, FormControl, Tabs, Tab, List, ListItem, Avatar, Toolti
 import { CrossIcon, SortingIcon } from '../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../Common/OKRButton';
 import { NoRecord } from '../CommonComponent/NoRecord';
-import '../../../styles/pages/admin/userListing.scss';
+import '../../../styles/pages/admin/users.scss';
 import LinearLoader from '../../Common/Loader';
 import { getUserName } from '../../../config/utils';
 import { MultiSelect } from '../CommonComponent/MultiSelect';
@@ -53,6 +53,7 @@ const AddUserDrawer: React.FC<any> = (props) => {
 							noOptionsMessage={t('userNotFound')}
 							showNoOptions={true}
 							performSearch={() => {}}
+							id={'employee-select'}
 						/>
 					</FormControl>
 					<Box className='action-btn'>

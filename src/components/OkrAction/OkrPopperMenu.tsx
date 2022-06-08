@@ -84,6 +84,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 	const [krAttrDateError, setKRAttrDateError] = useState<any>(defaultKRDateError);
 	const [modalOpen, setModalOpen] = useState(false);
 	const [scaleValue, setScaleValue] = useState<any>(1);
+	const loggedInUserDetail = getUserDetails();
 	const handleToggle = (e: any) => {
 		e.preventDefault();
 		e.stopPropagation();
@@ -283,6 +284,11 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 	const [selectedContributorDetails, setSelectedContributorDetails] = useState<any>(contributorObject);
 	const [krContributorDetailDashboard, setKRContributorDetailDashboard] = useState<any>(selectedContributorDetails);
 	const [objectiveKRDetails, setObjectiveKRDetails] = useState<any>({ krDetails: null, okrDetails: null });
+	const [alignedStatusData, setAlignedStatusData] = useState<any>({
+		source: 0,
+		goalKeyId: 0,
+		sourceType: 0,
+	});
 
 	const handleBecomeAContributor = (kr: any, okr: any) => {
 		if (okr.objectiveId > 0) {
@@ -292,18 +298,29 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 						Boolean(response) && response.length && response[0] && response[0].value ? response[0].value : '';
 					let getKRDetail =
 						Boolean(response) && response.length && response[1] && response[1].value ? response[1].value : '';
+
+					let isAlreadyAlignedContributor = okr.okrViewKeyResults.filter((kr: any) => {
+						let hasContributor = kr?.okrViewKeyContributors.filter(
+							(items: any) =>
+								items.employeeId === loggedInUserDetail.employeeId && items.krStatusId === Enums.KR_STATUS_ACCEPTED
+						);
+						return hasContributor.length > 0;
+					});
 					if (getOKRDetail.status === 200 && getKRDetail.status === 200) {
 						if (getKRDetail.data.entity.krStatusId === Enums.KR_STATUS_PENDING) {
 						} else {
-							_handleBecomeAContributor(getKRDetail.data.entity, getOKRDetail.data.entity);
+							_handleBecomeAContributor(getKRDetail.data.entity, getOKRDetail.data.entity, isAlreadyAlignedContributor);
 						}
 					}
 				}
 			});
 		}
 	};
-	const _handleBecomeAContributor = async (krDetails: any, okrDetails: any) => {
-		setObjectiveKRDetails({ krDetails: krDetails || null, okrDetails: okrDetails || null });
+	const _handleBecomeAContributor = async (krDetails: any, okrDetails: any, isAlreadyAlignedContributor: any) => {
+		setObjectiveKRDetails({
+			krDetails: krDetails || null,
+			okrDetails: { ...okrDetails, okrContributors: isAlreadyAlignedContributor } || null,
+		});
 
 		const { objectiveName } = okrDetails;
 		const {
@@ -322,62 +339,36 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 		const selectedUser = getUserDetails();
 		let sourceType = Enums.TWO;
 		let goalId = okrDetails?.goalObjectiveId ? okrDetails?.goalObjectiveId : 0;
-		const sourceId = source && source > 0 ? source : goalKeyId || 0;
-		const apiData = `sourceType=${sourceType}&sourceId=${sourceId}&employeeId=${selectedUser.employeeId}`;
-		const resp = await props.checkAlignStatus(apiData);
-		const { entity } = resp.data;
-
-		if (entity && entity?.isAligned === false) {
-			setSelectedContributorDetails({
-				...selectedContributorDetails,
-				...selectedUser,
-				goalObjectiveId: goalId,
-				goalStatusId: okrDetails?.goalStatusId || Enums.TWO,
-				goalTypeId: okrDetails?.goalTypeId,
-				krStatusId: Enums.TWO,
-				krStatusName: 'Pending',
-				assignmentTypeId: assignmentTypeId || Enums.TWO,
-				keyResult: keyDescription || '',
-				score: score || Enums.ZERO,
-				startDate: startDate || '',
-				dueDate: dueDate || '',
-				startValue: startValue || Enums.ZERO,
-				targetValue: targetValue || Enums.ZERO,
-				message: '',
-				metricName: '',
-				currencyName: '',
-				objectiveName: objectiveName || '',
-				currencyId: currencyId || Enums.ZERO,
-				metricId: metricId || Enums.ZERO,
-				goalKeyId: goalKeyId || Enums.ZERO,
-				isAddedNew: true,
-			});
-			setOpenAddContributorDrawer(true);
-		} else if (entity?.isAligned && entity?.alignStatus) {
-			if (entity?.alignStatus === Enums.ONE) {
-				//Pending
-				enqueueSnackbar(`${t('pendingUserMessage')} ${getFullName(selectedUser)}`, {
-					variant: 'info',
-					autoHideDuration: 3000,
-				});
-			} else if (entity?.alignStatus === Enums.THREE) {
-				//Declined
-				enqueueSnackbar(`${getFullName(selectedUser)} ${t('declinedUserMessage')}`, {
-					variant: 'info',
-					autoHideDuration: 3000,
-				});
-			} else {
-				enqueueSnackbar(`${getFullName(selectedUser)} ${t('alreadyAlign')}`, {
-					variant: 'info',
-					autoHideDuration: 3000,
-				});
-			}
-		} else {
-			enqueueSnackbar(`${getFullName(selectedUser)} ${t('alreadyAlign')}`, {
-				variant: 'info',
-				autoHideDuration: 3000,
-			});
-		}
+		setAlignedStatusData({
+			source: source,
+			goalKeyId: goalKeyId,
+			sourceType: sourceType,
+		});
+		setSelectedContributorDetails({
+			...selectedContributorDetails,
+			...selectedUser,
+			goalObjectiveId: goalId,
+			goalStatusId: okrDetails?.goalStatusId || Enums.TWO,
+			goalTypeId: okrDetails?.goalTypeId,
+			krStatusId: Enums.TWO,
+			krStatusName: 'Pending',
+			assignmentTypeId: assignmentTypeId || Enums.TWO,
+			keyResult: keyDescription || '',
+			score: score || Enums.ZERO,
+			startDate: startDate || '',
+			dueDate: dueDate || '',
+			startValue: startValue || Enums.ZERO,
+			targetValue: targetValue || Enums.ZERO,
+			message: '',
+			metricName: '',
+			currencyName: '',
+			objectiveName: objectiveName || '',
+			currencyId: currencyId || Enums.ZERO,
+			metricId: metricId || Enums.ZERO,
+			goalKeyId: goalKeyId || Enums.ZERO,
+			isAddedNew: true,
+		});
+		setOpenAddContributorDrawer(true);
 	};
 
 	const handleAddContributor = (event: any, type: String) => {
@@ -603,7 +594,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 												<ListItemIcon>
 													<RequestOneOnOneIcon />
 												</ListItemIcon>
-												<ListItemText primary={t('requestOnetoOnePF')} />
+												<ListItemText primary={t('requestOnetoOne')} />
 											</MenuItem>
 										) : (
 											<></>
@@ -736,7 +727,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 												<ListItemIcon>
 													<RequestOneOnOneIcon />
 												</ListItemIcon>
-												<ListItemText primary={t('requestOnetoOnePF')} />
+												<ListItemText primary={t('requestOnetoOne')} />
 											</MenuItem>
 										) : (
 											<></>
@@ -758,7 +749,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 											// 		<ListItemIcon>
 											// 			<GiveFeedbackIcon />
 											// 		</ListItemIcon>
-											// 		<ListItemText primary={t('menuItemGiveFeedback')} />
+											// 		<ListItemText primary={t('giveFeedback')} />
 											// 	</MenuItem>
 											// ) : (
 											// 	<></>
@@ -875,7 +866,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 													<ListItemIcon>
 														<AcceptIcon />
 													</ListItemIcon>
-													<ListItemText primary={t('accept')} />
+													<ListItemText primary={t('acceptLabel')} />
 												</MenuItem>,
 												<MenuItem
 													key={'decline-okr'}
@@ -1033,7 +1024,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 											// 		<ListItemIcon>
 											// 			<GiveFeedbackIcon />
 											// 		</ListItemIcon>
-											// 		<ListItemText primary={t('menuItemGiveFeedback')} />
+											// 		<ListItemText primary={t('giveFeedback')} />
 											// 	</MenuItem>
 											// ) : (
 											// 	<></>
@@ -1075,7 +1066,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 													<ListItemIcon>
 														<AcceptIcon />
 													</ListItemIcon>
-													<ListItemText primary={t('accept')} />
+													<ListItemText primary={t('acceptLabel')} />
 												</MenuItem>,
 												<MenuItem
 													key={'decline-okr'}
@@ -1328,6 +1319,8 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 					okrMasterData={props.okrMasterData}
 					openDrawer={openAddContributorDrawer}
 					loader={loader}
+					alignmentMap={alignmentMap}
+					alignedStatusData={alignedStatusData}
 				/>
 			)}
 		</Fragment>
