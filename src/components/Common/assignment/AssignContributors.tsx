@@ -369,7 +369,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 						colorCode: childData.colorCode,
 						canHaveForm: true,
 						isParent: false,
-						parentID: childData.organisationId,
+						parentID: orgData.organisationId,
 						hasForm: isExists,
 						teamId: orgData.organisationId,
 						startDate: startDate,
