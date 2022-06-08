@@ -914,5 +914,6 @@
 	"notesNotPermitted": "You will be able to add/edit/delete Notes only in active cycle",
 	"lockTooltipText":"Locked",
 	"authenticating":"Authenticating...",
-	"zeroNotAllowedText": "Cannot be zero days"
+	"zeroNotAllowedText": "Cannot be zero days",
+	"pastCycleNotFoundText":"Nothing to see! You are viewing a past cycle dashboard where there were no OKRs created."
 }
