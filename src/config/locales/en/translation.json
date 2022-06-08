@@ -807,7 +807,7 @@
 	"filterTeamTooltip": "Selecting teams will impact the 'My team members' progress bar and line only & Team members to compare will be fetched from the selected teams.",
 	"filterTeamOkrTooltip": "Selecting teams will impact the 'My teams' progress bar and line only & Team data to compare will be fetched for the selected teams.",
 	"resetLabel": "Reset",
-	"byTeamLabel": "BY Team",
+	"byTeamLabel": "By Team",
 	"natureOfOKRs": "NATURE OF OKRs",
 	"applyLabel": "Apply",
 	"orgReportTitle": "Team-wise Progress Heat Map ",

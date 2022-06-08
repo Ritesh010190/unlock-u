@@ -332,7 +332,7 @@ const TeamReports = (props: any) => {
 					<Typography variant='h4'>
 						{t('overallPerformanceLabel')}
 						<span>
-							{t('overAllCurrentDate', { currentDate: moment(overAllProgress?.progressDate).format('MMM d, yyyy') })}
+							{t('overAllCurrentDate', { currentDate: moment(overAllProgress?.progressDate).format('MMMM D, YYYY') })}
 						</span>
 					</Typography>
 					<RadialChart

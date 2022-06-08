@@ -297,7 +297,7 @@ const MyEngagementReport: React.FC<any> = (props: any) => {
 				<Box className='report-col col-one-third'>
 					<Typography variant='h4'>
 						{t('overallPerformanceLabel')}
-						<span>{t('overAllCurrentDate', { currentDate: moment(new Date()).format('MMM d, yyyy') })}</span>
+						<span>{t('overAllCurrentDate', { currentDate: moment(new Date()).format('MMMM D, YYYY') })}</span>
 					</Typography>
 					<CombinationChart
 						progress={maxOverAllProgress}
