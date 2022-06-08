@@ -831,8 +831,11 @@ export const signalRConnection = (topicName) => {
 	const userDetail = localStorage.getItem('userDetail');
 	const userDetails = JSON.parse(userDetail || '{}');
 	let connection = new signalR.HubConnectionBuilder()
-		.withUrl(process.env.REACT_APP_SIGNALR_CONNECTION)
-		//.withAutomaticReconnect()
+		.withUrl(process.env.REACT_APP_SIGNALR_CONNECTION, {
+			transport: signalR.HttpTransportType.WebSockets,
+			skipNegotiation: true,
+		})
+		// .withAutomaticReconnect()
 		.build();
 	connection.on(topicName, (data) => {
 		console.log(data, 'update data');
@@ -844,22 +847,26 @@ export const signalRConnection = (topicName) => {
 		});
 		if (isCurrentUser) {
 			store.dispatch(showNotification(true));
-			if (
-				topicName === Enums.topicUpdateKrScore ||
-				topicName === Enums.topicAddContributor ||
-				topicName === Enums.topicNotesTag ||
-				topicName === Enums.topicConversationTag ||
-				topicName === Enums.topicAcceptOKR ||
-				topicName === Enums.topicDeclineOKR
-			) {
+			if (topicName === Enums.topicUpdateKrScore || topicName === Enums.topicAddContributor) {
 				if (store.getState()) {
 					store.dispatch(updateDashboardProgress(true));
 				}
 			}
+
+			// else if (
+			// 	topicName === Enums.topicNotesTag ||
+			// 	topicName === Enums.topicConversationTag ||
+			// 	topicName === Enums.topicAcceptOKR ||
+			// 	topicName === Enums.topicDeclineOKR
+			// ) {
+			// 	if (store.getState()) {
+			// 		store.dispatch(updateDashboardProgress(true));
+			// 	}
+			// }
 			return true;
 		}
 	});
-	connection.start({ withCredentials: false }).then(() => connection.invoke('send', 'Hello'));
+	connection.start({ withCredentials: false }).catch((err) => console.error(err));
 	connection.onclose(() => {
 		//connection.start();
 		setTimeout(function () {

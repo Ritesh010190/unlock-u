@@ -7,6 +7,8 @@ import { getLocalStorageItem } from '../../services/StorageService';
 import { CalenderIcon } from '../../config/svg/CommonSvg';
 import { useTranslation } from 'react-i18next';
 import { createUUID, formatDate } from '../../config/utils';
+// import { handleCalendarOpen } from '../../action/signalR';
+// import store from '../../store/configureStore';
 
 export default function DatePicker(props) {
 	const {
@@ -88,6 +90,10 @@ export default function DatePicker(props) {
 		);
 	};
 
+	// const handleCalendar = () => {
+	// 	store.dispatch(handleCalendarOpen(true));
+	// };
+
 	return (
 		<MuiPickersUtilsProvider utils={DateFnsUtils}>
 			<KeyboardDatePicker
@@ -111,10 +117,10 @@ export default function DatePicker(props) {
 				// 	})
 				// }
 				// onClose={() =>
-				// 	props.isAnyDrawerOpened({
-				// 		...props.appDrawerInfo,
-				// 		isCalendarOpen: false,
-				// 	})
+				//     props.isAnyDrawerOpened({
+				//         ...props.appDrawerInfo,
+				//         isCalendarOpen: false,
+				//     })
 				// }
 				minDate={minDate ? minDate : new Date()}
 				maxDate={maxDate ? maxDate : new Date(cycleEndDate)}
@@ -126,8 +132,8 @@ export default function DatePicker(props) {
 					e.preventDefault();
 					e.stopPropagation();
 					// props.isAnyDrawerOpened({
-					// 	...props.appDrawerInfo,
-					// 	isCalendarOpen: true,
+					//     ...props.appDrawerInfo,
+					//     isCalendarOpen: true,
 					// });
 				}}
 				name={name}
