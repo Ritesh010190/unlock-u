@@ -164,6 +164,9 @@
 			}
 			&:last-child {
 				padding-right: 4.25em;
+				.MuiTypography-body1 {
+					text-transform: initial;
+				}
 			}
 		}
 		.filter-list {

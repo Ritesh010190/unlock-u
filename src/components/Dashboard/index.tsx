@@ -149,11 +149,11 @@ export const Dashboard: React.FC<any> = (props) => {
 											onClick={handleProgressOpen}
 										>
 											<ProgressUpArrow />
-											{displayScore(avgScore, deltaScoreData.lastSevenDaysProgress)}% Progress in last 7 Days
+											{displayScore(avgScore, deltaScoreData.lastSevenDaysProgress)}% {t('progressLastSevenDays')}
 										</Typography>
 									) : (
 										<Typography id='delta-progress-not-started' variant='body2' className='progress-not-started'>
-											0% Progress in last 7 Days
+											0% {t('progressLastSevenDays')}
 										</Typography>
 									))
 								) : (

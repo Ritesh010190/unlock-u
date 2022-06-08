@@ -808,11 +808,11 @@ export const OkrCard: React.FC<any> = (props) => {
 											(team?.lastSevenDaysProgress > 0 ? (
 												<Typography variant='body2' className='progress-started'>
 													<ProgressUpArrow />
-													{`${team?.lastSevenDaysProgress || 0}% Progress in last 7 Days`}
+													{`${team?.lastSevenDaysProgress || 0}% ${t('progressLastSevenDays')}`}
 												</Typography>
 											) : (
 												<Typography variant='body2' className='progress-not-started'>
-													0% Progress in last 7 Days
+													0% {t('progressLastSevenDays')}
 												</Typography>
 											))
 										) : (

@@ -1,5 +1,5 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { Box, Button, MenuItem, Select, Typography } from '@material-ui/core';
+import { Box, Button, MenuItem, Select, Tooltip, Typography } from '@material-ui/core';
 import clone from 'clone';
 import { useSnackbar } from 'notistack';
 import { OkrListingHead } from './OkrListHead';
@@ -1759,13 +1759,15 @@ export const OkrListing: React.FC<any> = (props) => {
 						</Box>
 						<Box className='my-obj-title-right'>
 							{props.listOkrResult && props.listOkrResult.isLocked && !currentUser && (
-								<Button
-									disabled={currentUser ? true : false}
-									className='btn-circle-white lockPurple'
-									onClick={() => sendUnlockRequest()}
-								>
-									<LockIcon />
-								</Button>
+								<Tooltip title={`${t('lockTooltipText')}`} arrow>
+									<Button
+										disabled={currentUser ? true : false}
+										className='btn-circle-white lockPurple'
+										onClick={() => sendUnlockRequest()}
+									>
+										<LockIcon />
+									</Button>
+								</Tooltip>
 							)}
 
 							<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />

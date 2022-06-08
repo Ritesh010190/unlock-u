@@ -315,7 +315,7 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 					<Typography variant='h4'>
 						{t('overallPerformanceLabel')}
 						<span>
-							{t('overAllCurrentDate', { currentDate: moment(overAllProgress?.progressDate).format('DD-MM-YYYY') })}
+							{t('overAllCurrentDate', { currentDate: moment(overAllProgress?.progressDate).format('MMM d, yyyy') })}
 						</span>
 					</Typography>
 					<RadialChart

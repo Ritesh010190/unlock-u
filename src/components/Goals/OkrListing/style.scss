@@ -689,7 +689,7 @@
 		}
 	}
 	.no-record-message {
-		padding-top: 1em;
+		padding-top: 2em;
 	}
 }
 
@@ -1537,11 +1537,11 @@
 					max-width: 100%;
 					max-height: 44px;
 					position: relative;
-					&.with-tooltip{
+					&.with-tooltip {
 						@include flex;
 						@include align-items(flex-end);
-						span{
-							&.obj-tooltip-txt{
+						span {
+							&.obj-tooltip-txt {
 								overflow: hidden;
 								text-overflow: ellipsis;
 								display: -webkit-box;

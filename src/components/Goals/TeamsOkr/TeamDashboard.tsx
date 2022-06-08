@@ -191,11 +191,11 @@ export const TeamsDashboard: React.FC<any> = (props) => {
 									onClick={handleProgressOpen}
 								>
 									<ProgressUpArrow />
-									{`${teamsOKRDetails?.lastSevenDaysProgress || 0}% Progress in last 7 Days`}
+									{`${teamsOKRDetails?.lastSevenDaysProgress || 0}% ${t('progressLastSevenDays')}`}
 								</Typography>
 							) : (
 								<Typography id='team-delta-prg-not-started' variant='body2' className='progress-not-started'>
-									0% Progress in last 7 Days
+									0% {t('progressLastSevenDays')}
 								</Typography>
 							))
 						) : (

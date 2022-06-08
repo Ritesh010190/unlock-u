@@ -212,11 +212,11 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 												(directData?.lastSevenDaysProgress > 0 ? (
 													<Typography variant='body2' className='progress-started' onClick={handleProgressOpen}>
 														<ProgressUpArrow />
-														{directData?.lastSevenDaysProgress}% Progress in last 7 Days
+														{directData?.lastSevenDaysProgress}% {t('progressLastSevenDays')}
 													</Typography>
 												) : (
 													<Typography variant='body2' className='progress-not-started'>
-														0% Progress in last 7 Days
+														0% {t('progressLastSevenDays')}
 													</Typography>
 												))
 											) : (
