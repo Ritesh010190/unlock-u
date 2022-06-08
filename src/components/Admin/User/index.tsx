@@ -85,8 +85,6 @@ export const User: React.FC<any> = (props) => {
 	const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
 	const [userRoleUpdated, setUserRoleUpdated] = useState<boolean>(false);
 
-	console.log(selectedTeams, 'test2');
-
 	const [editUserDetails, setEditUserDetail] = useState<any>({});
 	const [isUserEdited, setIsUserEdited] = useState(false);
 	useEffect(() => {

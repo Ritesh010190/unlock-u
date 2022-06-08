@@ -46,8 +46,6 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 	const [selectedOrganisation, setSelectedOrganisation] = useState<any>([]);
 	const myRef = useRef<any>(null || {});
 
-	console.log(organisations, 'test1', searchTeamText, 'test');
-
 	const handleToggleFilter = (event?: any) => {
 		if (event) {
 			event.stopPropagation();
@@ -138,7 +136,6 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 		setSortOrder('ASC');
 		if (getFilterList.length > 0) {
 			let getAllSelectedIds = _.map(getFilterList, 'teamId');
-			console.log('getAllSelectedIds = ', getAllSelectedIds)
 			setOrganisations(setOrder);
 			props.fetchUsers({
 				listingPageIndex: 1,
