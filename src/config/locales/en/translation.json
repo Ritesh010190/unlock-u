@@ -911,5 +911,6 @@
 	"noGoalTypeContributor": "Please select type of objective under Objective attributes - (Team/Individual)",
 	"conversationsNotPermitted": "You will be able to add/edit/delete Conversation only in active cycle",
 	"tasksNotPermitted": "You will be able to add/edit/delete Tasks only in active cycle",
-	"notesNotPermitted": "You will be able to add/edit/delete Notes only in active cycle"
+	"notesNotPermitted": "You will be able to add/edit/delete Notes only in active cycle",
+	"zeroNotAllowedText": "Cannot be zero days"
 }
