@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useHistory } from 'react-router';
 import {
 	clearLocalStorage,
 	getLocalStorageItem,
@@ -99,6 +100,7 @@ const ProfileContent = (props) => {
 };
 
 export default function Login(props) {
+	const history = useHistory();
 	const { t } = useTranslation();
 	const staticData = {
 		loadingMessage: t('loading'),
@@ -241,7 +243,7 @@ export default function Login(props) {
 			setLocalStorageItem('isAbleToDesign', false);
 
 			//==== Get Employee profile related permission
-			props.getEmployeePermission();
+			props.getEmployeePermission(undefined, history);
 
 			//bind current cycle data
 			if (props.entity.organisationId) {

@@ -45,7 +45,7 @@ export default function Header(props) {
 	useEffect(() => {
 		if (props.getPermissionStatus === '') {
 			//==== Get Employee profile related permission
-			props.getEmployeePermission();
+			props.getEmployeePermission(undefined, history);
 		}
 
 		document.body.classList.add('user-body-class');
@@ -67,7 +67,7 @@ export default function Header(props) {
 			props.getPermissionResult.employeePermissions &&
 			!props.getPermissionResult.employeePermissions.length
 		) {
-			props.getEmployeePermission();
+			props.getEmployeePermission(undefined, history);
 		}
 	}, [listOkrResult]);
 
