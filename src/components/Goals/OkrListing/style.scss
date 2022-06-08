@@ -663,6 +663,7 @@
 			}
 		}
 		&.newly-highlighted {
+			scroll-margin: 20px;
 			.my-obj-listing-inner {
 				background-color: $color-okr-highlighter !important;
 				border: 2px solid $color-border-info;

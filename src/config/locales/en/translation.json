@@ -913,5 +913,6 @@
 	"tasksNotPermitted": "You will be able to add/edit/delete Tasks only in active cycle",
 	"notesNotPermitted": "You will be able to add/edit/delete Notes only in active cycle",
 	"lockTooltipText":"Locked",
-	"authenticating":"Authenticating..."
+	"authenticating":"Authenticating...",
+	"zeroNotAllowedText": "Cannot be zero days"
 }
