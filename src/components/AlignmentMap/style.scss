@@ -1501,6 +1501,14 @@
 		left: 0px;
 		@include transition-default;
 	}
+	.user-info {
+		@include align-items(center);
+		.user-img {
+			.MuiAvatar-root {
+				margin-top: 0px;
+			}
+		}
+	}
 }
 .alignment-direct-reports-tab,
 .search-people-user-info {

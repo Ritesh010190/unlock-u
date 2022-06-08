@@ -15,6 +15,7 @@ import { WithoutHttpDefaultOrigin, AZURE_LOGOUTURI } from '../../../config/const
 import { callLoginPostAPI } from '../../../config/graph';
 import jwtDecode from 'jwt-decode';
 import { azureSignInAction } from '../../../action/signin';
+import { Typography } from '@material-ui/core';
 
 const ProfileContent = (props) => {
 	const { t } = useTranslation();
@@ -29,6 +30,9 @@ const ProfileContent = (props) => {
 		// if (!signInStatus) {
 		setLocalStorageItem('signInStatus', 200);
 		const userToken = jwtDecode(getLocalStorageItem('tokenId'));
+		try {
+			document.getElementById('loading-typo').remove();
+		} catch {}
 		try {
 			props
 				.tenantAction({
@@ -157,7 +161,7 @@ export default function Login(props) {
 					if (!accounts || !isAuthenticated) {
 						let queryString = props.location.search.split('?emailId=');
 						let id = queryString[1] ? queryString[1] : '';
-						loginRequest.loginHint=id;
+						loginRequest.loginHint = id;
 						// redirect anonymous user to login page
 						instance.loginRedirect(loginRequest).catch((error) => {
 							console.log(error);
@@ -305,9 +309,18 @@ export default function Login(props) {
 		props.updateStatus();
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [props.signInStatus]);
-
+	const handleAuthText = () => {
+		return document.getElementById('loading-first') ? (
+			''
+		) : (
+			<Typography id='loading-typo' variant='h5'>
+				{t('authenticating')}
+			</Typography>
+		);
+	};
 	return (
 		<section className='sign-in-area'>
+			{handleAuthText()}
 			<AuthenticatedTemplate>
 				<ProfileContent
 					tenantAction={props.tenantAction}
@@ -320,7 +333,9 @@ export default function Login(props) {
 			</AuthenticatedTemplate>
 
 			<UnauthenticatedTemplate>
-				<div>{t('loading')}</div>
+				<Typography id='loading-first' variant='h5'>
+					{t('loading')}
+				</Typography>
 			</UnauthenticatedTemplate>
 		</section>
 	);

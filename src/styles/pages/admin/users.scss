@@ -213,7 +213,7 @@
 		.MuiTypography-body2 {
 			color: $color-secondary1 !important;
 			line-height: $line-height2;
-			text-transform: capitalize;
+			//text-transform: capitalize;
 		}
 		.MuiSelect-select {
 			min-height: 20px;
@@ -311,7 +311,7 @@
 .user-search-filter-popover {
 	width: 360px;
 	margin-top: 0.5em;
-	margin-left: -0.5em;
+	margin-left: -1em;
 	z-index: 9;
 	position: absolute;
 	left: -3em;
@@ -324,7 +324,7 @@
 			height: 0.75em;
 			content: '';
 			position: absolute;
-			left: 6em;
+			left: 6.8em;
 			top: -0.3em;
 			background: $color-white;
 			transform: rotate(45deg);
@@ -337,17 +337,15 @@
 				svg {
 					max-width: 14px;
 					max-height: 14px;
-					path {
-						fill: $color-primary1;
-						stroke: $color-primary1;
-					}
 				}
 			}
+
 			.team-search-field {
 				width: 100%;
 				.MuiInputBase-root {
 					border: none;
 					box-shadow: none;
+					padding-left: 1em;
 					&:before,
 					&:after {
 						display: none;
@@ -361,6 +359,14 @@
 						background-color: transparent;
 						color: $color-primary2;
 						box-shadow: none;
+					}
+					&.Mui-focused {
+						svg {
+							path {
+								fill: $color-primary1;
+								stroke: $color-primary1;
+							}
+						}
 					}
 				}
 			}
@@ -823,5 +829,3 @@
 .disableStatus {
 	cursor: not-allowed;
 }
-
-
