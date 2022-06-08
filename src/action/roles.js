@@ -322,6 +322,11 @@ export const resetRole = () => ({
 	type: actionTypes.RESET_CURRENT_ROLE,
 });
 
+export const resetAllRoleStatus = (data) => ({
+	type: actionTypes.UPDATE_ROLE_STATUS_RESET,
+	data,
+});
+
 export const getRole = (data) => {
 	return (dispatch) => {
 		dispatch(getRolePending());

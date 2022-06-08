@@ -708,14 +708,9 @@ export const OkrListing: React.FC<any> = (props) => {
 			((type === 1 && textValue !== dataBeforeEdit.objectiveName) ||
 				(type === 2 && textValue !== dataBeforeEdit.keyDescription))
 		) {
+			
 			setCurrentEditedObjective({ okr, kr, type, updatedDescription: textValue });
-			setModalProps({
-				open: true,
-				type: 'unsavedGoalDescription',
-				message: t('unSavedItemAlert'),
-				module: 'user',
-				moduleType: 1,
-			});
+			updateName(e, okr,type,kr,textValue);
 			setNextEditedObjective({
 				okr: null,
 				kr: null,
