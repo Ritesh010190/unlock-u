@@ -47,6 +47,12 @@ export const EditOrganization: React.FC<any> = (props) => {
 	const [formError, setFormError] = useState({});
 	const [teamData, setTeamData] = useState({ imagePath: '', imageName: '' });
 	const [uploadedImage, setUploadedImage] = useState('');
+	const [zeroNotAllowed, setZeroNotAllowed] = useState<boolean>(false)
+	const [cadenceDaysError, setCadenceDaysError] = useState<any>({
+		error: '',
+		helperText: '',
+		type: '',
+	});
 
 	useEffect(() => {
 		props.getParentOrganization();
@@ -193,12 +199,25 @@ export const EditOrganization: React.FC<any> = (props) => {
 	}, [cycleMasterData, parentOrganisation]);
 
 	const handleOrgSave = async () => {
-		if (validateForm()) {
-			console.log('organisationDetails.cadenceDays', 
-			organisationDetails.cadenceDays, typeof(organisationDetails.cadenceDays))
-			if (organisationDetails.cadenceDays === 0) {
-				return
-			}
+		if (validateForm()) { 
+			if (organisationDetails?.cadenceDays === 0) {
+				setZeroNotAllowed(true)
+				setCadenceDaysError({
+					error: t('zeroNotAllowedText'),
+					helperText: t('zeroNotAllowedText'),
+					type: 'cadenceDays',
+				})
+				
+				return false
+			} 
+			// else {
+			// 	setZeroNotAllowed(false)
+			// 	setCadenceDaysError({
+			// 		error: '',
+			// 		helperText: '',
+			// 		type: '',
+			// 	})
+			// }
 			setShowLoader(true);
 			try {
 				let data = organisationDetails;
@@ -462,6 +481,9 @@ export const EditOrganization: React.FC<any> = (props) => {
 
 	const handleOrganisationFieldsChange = (e: any) => {
 		const { name, value } = e.target;
+		if (e.target.value !== 0) {
+			setZeroNotAllowed(false)
+		}
 		let organisation = { ...organisationDetails };
 		organisation[name] = parseInt(value);
 		setOrganisationDetails(organisation);
@@ -581,6 +603,9 @@ export const EditOrganization: React.FC<any> = (props) => {
 							handleOrgNameChange={handleOrgNameChange}
 							handleSortManageUsers={handleSortManageUsers}
 							sortOrder={sortOrder}
+							zeroNotAllowed={zeroNotAllowed}
+							setZeroNotAllowed={setZeroNotAllowed}
+							cadenceDaysError={cadenceDaysError}
 						/>
 					</Box>
 				}
