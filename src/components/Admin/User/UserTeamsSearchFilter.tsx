@@ -79,13 +79,13 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 	}, [allOrganisations]);
 
 	const updateOrg = (orgs: any) => {
-		let addCheck = allOrganisations.map((item: any) => {
+		let result = allOrganisations.map((item: any) => {
 			return {
 				...item,
 				isChecked: (orgs.find((org: any) => org.teamId === item.teamId) || {}).isChecked || false,
 			};
 		});
-		return addCheck;
+		return _.orderBy(result, 'isChecked', ['desc']);
 	};
 
 	const updateOrganisation = () => {
