@@ -118,9 +118,9 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 		const data = 'empId=' + employeeId;
 		const resp = await props.getUserById(data);
 		if (resp && resp.status === 200 && resp.data && resp.data.status === 200) {
-			if (resp.data.entity) {
-				setLocalStorageItem('currentUser', JSON.stringify(resp.data.entity));
-				setCurrentUser(resp.data.entity);
+			if (resp.data.entityList) {
+				setLocalStorageItem('currentUser', JSON.stringify(resp.data.entityList));
+				setCurrentUser(resp.data.entityList);
 			}
 			setLocalStorageItem(
 				'backUrl',

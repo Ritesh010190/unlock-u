@@ -431,7 +431,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			const data = items.map((ele: any, index: number) => {
 				const goalType = ele.assignmentTypeId === 1 ? 2 : 1;
 				const goalId = ele.assignmentTypeId === 1 ? ele.goalKeyId : ele.goalObjectiveId;
-				return { goalId, sequence: index, goalType, goalCycleId: currentCycleId };
+				return { goalId, sequence: index, goalType, goalCycleId: cycleId };
 			});
 			props.updateSequence(data);
 			setMyGoalList(items);
@@ -496,14 +496,16 @@ export const OkrListing: React.FC<any> = (props) => {
 	};
 
 	/** edit text for objective, key result and standalone */
-	const updateName = async (e: any, okr: any, type: number, kr: any, value: any) => {
+	const updateName = async (e: any, okr: any, type: number, kr: any, value: any, showSnackbar=true) => {
 		if (value && value.trim() !== '') {
 			if (type === 1) {
 				setShowEditLoader({ status: 'pending', id: okr.goalObjectiveId });
 				const data = { goalId: okr.goalObjectiveId, goalType: 1, description: value, dueDate: okr.dueDate };
 				const resp = await props.updateGoalAndKrName(data);
 				if (resp && resp.data.status === Enums.STATUS_SUCCESS) {
-					showApiMsgs(resp?.data?.messageList?.goal, 'success');
+					if(showSnackbar){
+						showApiMsgs(resp?.data?.messageList?.goal, 'success');
+					}
 					const updatedList = myGoalList.map((item: any) => {
 						if (item.goalObjectiveId === okr.goalObjectiveId) {
 							item.edit = false;
@@ -520,7 +522,9 @@ export const OkrListing: React.FC<any> = (props) => {
 				const data = { goalId: kr.goalKeyId, goalType: 2, description: value, dueDate: kr.dueDate };
 				const resp = await props.updateGoalAndKrName(data);
 				if (resp && resp.data.status === Enums.STATUS_SUCCESS) {
-					showApiMsgs(resp?.data?.messageList?.goal, 'success');
+					if(showSnackbar){
+						showApiMsgs(resp?.data?.messageList?.goal, 'success');
+					}
 					const updatedList = myGoalList.map((item: any) => {
 						if (item.goalObjectiveId === okr.goalObjectiveId) {
 							item.myGoalsDetails = item.myGoalsDetails.map((keys: any) => {
@@ -541,7 +545,9 @@ export const OkrListing: React.FC<any> = (props) => {
 				const data = { goalId: okr.goalKeyId, goalType: 2, description: value, dueDate: okr.dueDate };
 				const resp = await props.updateGoalAndKrName(data);
 				if (resp && resp.data.status === Enums.STATUS_SUCCESS) {
-					showApiMsgs(resp?.data?.messageList?.goal, 'success');
+					if(showSnackbar){
+						showApiMsgs(resp?.data?.messageList?.goal, 'success');
+					}
 					const updatedList = myGoalList.map((item: any) => {
 						if (item.goalKeyId === okr.goalKeyId) {
 							item.edit = false;
@@ -708,9 +714,12 @@ export const OkrListing: React.FC<any> = (props) => {
 			((type === 1 && textValue !== dataBeforeEdit.objectiveName) ||
 				(type === 2 && textValue !== dataBeforeEdit.keyDescription))
 		) {
-			
 			setCurrentEditedObjective({ okr, kr, type, updatedDescription: textValue });
-			updateName(e, okr,type,kr,textValue);
+			let showSnackbar = true;
+			if(e?.target?.classList?.contains('MuiButton-label') === true){
+				showSnackbar = false;
+			}
+			updateName(e, okr,type,kr,textValue, showSnackbar);
 			setNextEditedObjective({
 				okr: null,
 				kr: null,

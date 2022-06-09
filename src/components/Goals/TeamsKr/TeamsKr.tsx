@@ -230,6 +230,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 			}
 			setContributorObj({
 				...selectedContributorDetails,
+				keyResult: keyData?.keyDescription || keyAttribute?.keyDescription || '',
 				isAddedNew: true,
 				goalTypeId: 1,
 				assignmentTypeId: 2,

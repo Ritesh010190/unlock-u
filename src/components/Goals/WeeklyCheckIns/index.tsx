@@ -137,6 +137,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 			let submitCheckIn = await props.updateCheckInData(setCheckInDataCopy);
 			if (submitCheckIn.data.status === Enums.STATUS_SUCCESS) {
 				handleAPImessages(submitCheckIn.data.messageList, 'success');
+				props.isCheckinSubmitted();
 				getCheckInDates();
 				setIsEdit(false);
 			}
