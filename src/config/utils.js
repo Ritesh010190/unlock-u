@@ -855,7 +855,10 @@ export const signalRConnection = (topicName) => {
 				topicName === Enums.topicNotesTag ||
 				topicName === Enums.topicConversationTag ||
 				topicName === Enums.topicAcceptOKR ||
-				topicName === Enums.topicDeclineOKR
+				topicName === Enums.topicDeclineOKR ||
+				topicName === Enums.topicGivePersonalFeedback ||
+				topicName === Enums.topicPersonalFeedback ||
+				topicName === Enums.topicFeedbackOneOnOne
 			) {
 				if (store.getState()) {
 					store.dispatch(isNonDashboardUpdated(true));
@@ -868,7 +871,7 @@ export const signalRConnection = (topicName) => {
 	connection.onclose(() => {
 		//connection.start();
 		setTimeout(function () {
-			connection.start();
+			connection.start({ withCredentials: false });
 		}, 5000);
 	});
 };
