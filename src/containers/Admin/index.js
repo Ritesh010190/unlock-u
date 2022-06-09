@@ -211,7 +211,7 @@ const mapDispatchToProps = (dispatch) =>
 
 			updatePermission,
 			deleteRole,
-			resetRoleStatus,
+			resetRole,
 			getAllUsersList,
 			cloneRole,
 			getActiveRoles,
