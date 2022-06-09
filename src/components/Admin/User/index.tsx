@@ -90,9 +90,7 @@ export const User: React.FC<any> = (props) => {
 	const [isUserEdited, setIsUserEdited] = useState(false);
 
 	useEffect(() => {
-		if (
-			props.listUsersPending &&
-			(!props.listUsersResult || props.listUsersResult.length === 0)) {
+		if (props.listUsersPending && (!props.listUsersResult || props.listUsersResult.length === 0)) {
 			setShowLoading(true);
 		} else {
 			setShowLoading(false);
@@ -501,7 +499,7 @@ export const User: React.FC<any> = (props) => {
 							classes={{
 								popper:
 									licenseDetails.availableLicense === 0 ||
-										(licenseDetails.availableLicense === 0 && licenseDetails.bufferLicense === 0)
+									(licenseDetails.availableLicense === 0 && licenseDetails.bufferLicense === 0)
 										? 'tooltip-layout4'
 										: 'tooltip-layout2',
 							}}
@@ -568,7 +566,7 @@ export const User: React.FC<any> = (props) => {
 									{searchTextArray.map((user: any, idx) => {
 										if (idx < 3)
 											return (
-												<ListItem key={`user${user}${idx}`}>
+												<ListItem key={`user${user}${idx}`} id={`user-chip-${user}${idx}`}>
 													{user.length > 20 ? (
 														<Tooltip title={user} arrow>
 															<Chip
@@ -599,6 +597,7 @@ export const User: React.FC<any> = (props) => {
 										<>
 											<ListItem
 												className='search-more'
+												id='src-more'
 												aria-owns={openUserSearch ? 'mouse-over-popover' : undefined}
 												aria-haspopup='true'
 												onMouseOver={isOnHoverVisible && handleUserOpen}
@@ -618,6 +617,7 @@ export const User: React.FC<any> = (props) => {
 											<ListItem className='clear-all'>
 												<OKRButton
 													className='btn-link'
+													id='clear-all'
 													handleClick={() => clearSearch('all')}
 													text={'Clear All'}
 												></OKRButton>
@@ -638,7 +638,7 @@ export const User: React.FC<any> = (props) => {
 					<List component='ul'>
 						<ListItem className='user-col1'>
 							{checkPermission(getPermissionResult?.employeePermissions, editUsers) ||
-								checkPermission(getPermissionResult?.employeePermissions, deleteUsers) ? (
+							checkPermission(getPermissionResult?.employeePermissions, deleteUsers) ? (
 								<FormControlLabel
 									control={
 										<Checkbox
@@ -715,7 +715,7 @@ export const User: React.FC<any> = (props) => {
 								variant='body2'
 								className={sortingColumn === 'team' ? `sort-title ${sortOrder}` : 'sort-title asc'}
 								id={'sort-team'}
-							// onClick={(e) => sortUserList(e, 'reportingToFirstName')}
+								// onClick={(e) => sortUserList(e, 'reportingToFirstName')}
 							>
 								<UserTeamSearchFilter
 									{...props}
@@ -746,9 +746,15 @@ export const User: React.FC<any> = (props) => {
 						</ListItem> */}
 					</List>
 				</Box>
-			) : <>{showLoading && <Box textAlign='center' paddingTop={5}>
-				<Typography>{t('loading')}</Typography>
-			</Box>}</>}
+			) : (
+				<>
+					{showLoading && (
+						<Box textAlign='center' paddingTop={5}>
+							<Typography>{t('loading')}</Typography>
+						</Box>
+					)}
+				</>
+			)}
 
 			{props.listUsersResult.records && props.listUsersResult.records.length > 0 ? (
 				<Box className='user-listing-area'>
@@ -763,7 +769,7 @@ export const User: React.FC<any> = (props) => {
 									<ListItem className='user-col1'>
 										<Box className='user-col1-left' display='flex' alignItems='center'>
 											{checkPermission(getPermissionResult?.employeePermissions, editUsers) ||
-												checkPermission(getPermissionResult?.employeePermissions, deleteUsers) ? (
+											checkPermission(getPermissionResult?.employeePermissions, deleteUsers) ? (
 												<>
 													{loginUser && loginUser.employeeId === user?.employeeId ? (
 														<FormControlLabel
@@ -949,7 +955,7 @@ export const User: React.FC<any> = (props) => {
 										<Typography variant='h4'>{user?.employeeCode}</Typography>
 									</ListItem>
 									<ListItem className='user-col4'>
-										<Box>
+										<Box className='reporting-to-box'>
 											<Typography variant='h4'>
 												{user?.reportingManagerResponse?.firstName} {user?.reportingManagerResponse?.lastName}
 											</Typography>

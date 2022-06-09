@@ -6,6 +6,7 @@
 				&.user-col5 {
 					.team-filter-btn {
 						padding: 0.25em;
+						padding-top: 0;
 						.MuiTouchRipple-root {
 							display: none;
 						}
@@ -171,6 +172,21 @@
 					.user-col1-left {
 						min-width: calc(100% - 90px);
 						max-width: calc(100% - 90px);
+						.user-info {
+							@include flex;
+							overflow: hidden;
+							.user-info-details {
+								overflow: hidden;
+								p {
+									overflow: hidden;
+									text-overflow: ellipsis;
+								}
+							}
+							span {
+								font-size: 0.75em;
+								font-weight: $font-weight-thin;
+							}
+						}
 					}
 					.MuiFormControlLabel-root {
 						margin-right: 0.5em;
@@ -828,4 +844,13 @@
 
 .disableStatus {
 	cursor: not-allowed;
+}
+
+.reporting-to-box {
+	width: 100%;
+	.subtitle3 {
+		text-overflow: ellipsis;
+		overflow: hidden;
+		white-space: nowrap;
+	}
 }

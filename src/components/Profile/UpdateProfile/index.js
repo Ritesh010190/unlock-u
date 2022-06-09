@@ -208,7 +208,7 @@ export default function UpdateProfile(props) {
 								</Box>
 							</Box>
 
-							<Box className='drawer-form-fields-group'>
+							<Box className='drawer-form-fields-group profile-contact-details'>
 								<Box className='details-wrapper field-head'>
 									<Typography className='title' variant='h4'>
 										{t('contactDetails')}
