@@ -46,10 +46,10 @@ export default function Header(props) {
 
 	//SignalR implement
 	useEffect(() => {
-		signalRConnection(Enums.topicNotesTag);
+		// signalRConnection(Enums.topicNotesTag);
 		signalRConnection(Enums.topicAddContributor);
 		signalRConnection(Enums.topicDeleteOKR);
-		signalRConnection(Enums.topicConversationTag);
+		// signalRConnection(Enums.topicConversationTag);
 		signalRConnection(Enums.topicNudgeTeam);
 		signalRConnection(Enums.topicUpdateOKRDueDate);
 		// signalRConnection(Enums.topicOKRCoach);
@@ -61,6 +61,8 @@ export default function Header(props) {
 		signalRConnection(Enums.topicUpdateKrScore);
 		// signalRConnection(Enums.topicUpdateKrValueAlignmentMap);
 		// signalRConnection(Enums.topicUpdateKrValueAlignmentMap);
+
+		signalRConnection(Enums.topicSignalR);
 	}, []);
 
 	useEffect(() => {
