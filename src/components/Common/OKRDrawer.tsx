@@ -129,11 +129,6 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 					...appDrawerInfo,
 					isDrawerOpened: true,
 				});
-			} else {
-				isAnyDrawerOpened({
-					...appDrawerInfo,
-					isDrawerOpened: false,
-				});
 			}
 		}
 	}, [open]);

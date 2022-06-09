@@ -24,3 +24,14 @@ export const showRefreshSnackBar = (data) => ({
     type: actionTypes.SHOW_REFRESH_SNACKBAR,
     payload: data,
 });
+
+export const handleCalendarOpen = (data) => ({
+    type: actionTypes.CALENDAR_OPEN_STATE,
+    payload: data,
+});
+
+
+export const isNonDashboardUpdated = (data) => ({
+    type: actionTypes.IS_NON_DASHBOARD_UPDATED,
+    payload: data,
+});

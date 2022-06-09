@@ -5,6 +5,7 @@ const INITIAL_STATE = {
     updateProgress: null,
     updatedOkr: {},
     showRefreshOptionSnackBar: false,
+    isCalendarOpen: false,
     appDrawerInfo: {
         showRefreshOption: false,
         isDrawerOpened: false,
@@ -13,7 +14,6 @@ const INITIAL_STATE = {
         isKebabMenuOpened: false,
         isOKREdit: false,
         isNewKRAdded: false,
-        isCalendarOpen: false,
         isFilterApplied: false,
     },
 };
@@ -49,6 +49,16 @@ export default function signalRReducer(state = INITIAL_STATE, action) {
                 appDrawerInfo: action.payload,
             };
         case actionTypes.SHOW_REFRESH_SNACKBAR:
+            return {
+                ...state,
+                showRefreshOptionSnackBar: action.payload,
+            };
+        case actionTypes.CALENDAR_OPEN_STATE:
+            return {
+                ...state,
+                isCalendarOpen: action.payload,
+            };
+        case actionTypes.IS_NON_DASHBOARD_UPDATED:
             return {
                 ...state,
                 showRefreshOptionSnackBar: action.payload,

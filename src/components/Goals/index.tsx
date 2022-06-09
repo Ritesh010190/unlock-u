@@ -117,6 +117,22 @@ export const Goals: React.FC<any> = (props) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [cycleId, selectedYear, props.location]);
 
+	useEffect(() => {
+		if (goalDetail && !goalDetail.showAttributeDrawer) {
+			props.isAnyDrawerOpened({
+				...props.appDrawerInfo,
+				isDrawerOpened: false,
+			});
+		}
+	}, [goalDetail]);
+
+	useEffect(() => {
+		props.isAnyDrawerOpened({
+			...props.appDrawerInfo,
+			isNewObjectiveFormOpened: showAddGoal,
+		});
+	}, [showAddGoal]);
+
 	const fetchDashboardProgress = () => {
 		if (userDetail.employeeId && cycleId && selectedYear) {
 			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
@@ -265,7 +281,7 @@ export const Goals: React.FC<any> = (props) => {
 			setMyGoalList(originalGoalList);
 		}
 
-		if (alignmentFilterData.length) {
+		if (alignmentFilterData && alignmentFilterData?.length) {
 			props.isAnyDrawerOpened({
 				...props.appDrawerInfo,
 				isFilterApplied: true,
@@ -316,6 +332,7 @@ export const Goals: React.FC<any> = (props) => {
 	/** fetch Okr */
 	const fetchOkr = (isLoader: boolean) => {
 		setGoalDetail({});
+		setShowAddGoal(false);
 		if (!currentUser && userDetail && userDetail.employeeId && !isDashboard && cycleId !== 0) {
 			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			props.getDashboardDetail(data, isLoader);

@@ -109,6 +109,10 @@ export const ObjectiveList: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		props.setCfrOpened && props.setCfrOpened(openCFR);
+		props.isAnyDrawerOpened({
+			...props.appDrawerInfo,
+			isDrawerOpened: openCFR,
+		});
 	}, [openCFR]);
 
 	const handleCfrOpen = (event: any, type: number, kr: any, okr: any, tabToOpen?: string) => {

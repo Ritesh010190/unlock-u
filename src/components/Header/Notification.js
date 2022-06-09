@@ -345,8 +345,8 @@ export default function Notification(props) {
 						const goalId = id;
 						const resp = await props.getUserById(data);
 						if (resp && resp.status === 200 && resp.data && resp.data.status === 200) {
-							if (resp.data.entity) {
-								setLocalStorageItem('currentUser', JSON.stringify(resp.data.entity));
+							if (resp.data.entityList) {
+								setLocalStorageItem('currentUser', JSON.stringify(resp.data.entityList[0]));
 							}
 							setLocalStorageItem('goalType', goalType);
 							setLocalStorageItem('highlightGoal', goalId);
@@ -469,8 +469,8 @@ export default function Notification(props) {
 					const data = `empId=${employeeId}`;
 					const resp = await props.getUserById(data);
 					if (resp && resp.status === 200 && resp.data && resp.data.status === 200) {
-						if (resp.data.entity) {
-							setLocalStorageItem('currentUser', JSON.stringify(resp.data.entity));
+						if (resp.data.entityList) {
+							setLocalStorageItem('currentUser', JSON.stringify(resp.data.entityList[0]));
 						}
 						props.resetOkr();
 						setLocalStorageItem(
@@ -496,8 +496,8 @@ export default function Notification(props) {
 
 				const resp = await props.getUserById(data);
 				if (resp && resp.status === 200 && resp.data && resp.data.status === 200) {
-					if (resp.data.entity) {
-						setLocalStorageItem('currentUser', JSON.stringify(resp.data.entity));
+					if (resp.data.entityList) {
+						setLocalStorageItem('currentUser', JSON.stringify(resp.data.entityList[0]));
 					}
 					setLocalStorageItem(
 						'notesHighlight',
@@ -522,8 +522,8 @@ export default function Notification(props) {
 				const goalId = item.objectiveId;
 				const resp = await props.getUserById(data);
 				if (resp && resp.status === 200 && resp.data && resp.data.status === 200) {
-					if (resp.data.entity) {
-						setLocalStorageItem('currentUser', JSON.stringify(resp.data.entity));
+					if (resp.data.entityList) {
+						setLocalStorageItem('currentUser', JSON.stringify(resp.data.entityList[0]));
 					}
 					setLocalStorageItem('goalType', item.goalType);
 					setLocalStorageItem('highlightGoal', goalId);
