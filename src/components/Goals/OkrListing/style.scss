@@ -813,6 +813,7 @@
 	}
 	.goal-okr-filter {
 		@include flex;
+		@include align-items(center);
 	}
 	.obj-title-wrap {
 		@include flex;
