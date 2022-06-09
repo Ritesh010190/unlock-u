@@ -171,6 +171,21 @@
 					.user-col1-left {
 						min-width: calc(100% - 90px);
 						max-width: calc(100% - 90px);
+						.user-info {
+							@include flex;
+							overflow: hidden;
+							.user-info-details {
+								overflow: hidden;
+								p {
+									overflow: hidden;
+									text-overflow: ellipsis;
+								}
+							}
+							span {
+								font-size: 0.75em;
+								font-weight: $font-weight-thin;
+							}
+						}
 					}
 					.MuiFormControlLabel-root {
 						margin-right: 0.5em;

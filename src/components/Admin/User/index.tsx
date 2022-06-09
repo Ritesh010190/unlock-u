@@ -90,9 +90,7 @@ export const User: React.FC<any> = (props) => {
 	const [isUserEdited, setIsUserEdited] = useState(false);
 
 	useEffect(() => {
-		if (
-			props.listUsersPending &&
-			(!props.listUsersResult || props.listUsersResult.length === 0)) {
+		if (props.listUsersPending && (!props.listUsersResult || props.listUsersResult.length === 0)) {
 			setShowLoading(true);
 		} else {
 			setShowLoading(false);
@@ -501,7 +499,7 @@ export const User: React.FC<any> = (props) => {
 							classes={{
 								popper:
 									licenseDetails.availableLicense === 0 ||
-										(licenseDetails.availableLicense === 0 && licenseDetails.bufferLicense === 0)
+									(licenseDetails.availableLicense === 0 && licenseDetails.bufferLicense === 0)
 										? 'tooltip-layout4'
 										: 'tooltip-layout2',
 							}}
@@ -638,7 +636,7 @@ export const User: React.FC<any> = (props) => {
 					<List component='ul'>
 						<ListItem className='user-col1'>
 							{checkPermission(getPermissionResult?.employeePermissions, editUsers) ||
-								checkPermission(getPermissionResult?.employeePermissions, deleteUsers) ? (
+							checkPermission(getPermissionResult?.employeePermissions, deleteUsers) ? (
 								<FormControlLabel
 									control={
 										<Checkbox
@@ -715,7 +713,7 @@ export const User: React.FC<any> = (props) => {
 								variant='body2'
 								className={sortingColumn === 'team' ? `sort-title ${sortOrder}` : 'sort-title asc'}
 								id={'sort-team'}
-							// onClick={(e) => sortUserList(e, 'reportingToFirstName')}
+								// onClick={(e) => sortUserList(e, 'reportingToFirstName')}
 							>
 								<UserTeamSearchFilter
 									{...props}
@@ -746,9 +744,15 @@ export const User: React.FC<any> = (props) => {
 						</ListItem> */}
 					</List>
 				</Box>
-			) : <>{showLoading && <Box textAlign='center' paddingTop={5}>
-				<Typography>{t('loading')}</Typography>
-			</Box>}</>}
+			) : (
+				<>
+					{showLoading && (
+						<Box textAlign='center' paddingTop={5}>
+							<Typography>{t('loading')}</Typography>
+						</Box>
+					)}
+				</>
+			)}
 
 			{props.listUsersResult.records && props.listUsersResult.records.length > 0 ? (
 				<Box className='user-listing-area'>
@@ -763,7 +767,7 @@ export const User: React.FC<any> = (props) => {
 									<ListItem className='user-col1'>
 										<Box className='user-col1-left' display='flex' alignItems='center'>
 											{checkPermission(getPermissionResult?.employeePermissions, editUsers) ||
-												checkPermission(getPermissionResult?.employeePermissions, deleteUsers) ? (
+											checkPermission(getPermissionResult?.employeePermissions, deleteUsers) ? (
 												<>
 													{loginUser && loginUser.employeeId === user?.employeeId ? (
 														<FormControlLabel
