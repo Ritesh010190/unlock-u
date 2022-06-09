@@ -13,7 +13,7 @@ import AlertDialog from '../../Common/Dialog';
 import { ListTooltip } from '../../OkrAction/ListTooltip';
 import { goalDetailObject, keyDetailObject } from '../../Common/OkrUtil';
 
-export interface RelaxedCardProps {}
+export interface RelaxedCardProps { }
 
 const KrResultItemCard: React.FC<any> = (props: any) => {
 	const { t, currentUser, data, handleDeleteOkr, setOpenDrawer, setModalProps, krItem, teamOkrFilterData } = props;
@@ -216,15 +216,6 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 				const { showAttributeDrawer, actionType } = dataUpdated || {};
 				if (showAttributeDrawer && actionType === 'editKR') {
 					let updateContributors = { ...keyAttribute };
-					let contributors = updateContributors.contributors
-						? updateContributors.contributors.map((item: any) => {
-								return {
-									...item,
-									keyResult: keyAttribute?.keyDescription,
-								};
-						  })
-						: [];
-					updateContributors.contributors = contributors;
 					const data = { ...updateContributors, year };
 					if (validateAddKRForm(data)) {
 						/* 
@@ -248,9 +239,8 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 								props.getAlignmentData();
 							} else if (props.tabValue === 1) {
 								const teamFilter = getTeamFilterQueryString(teamOkrFilterData);
-								const data = `empId=${
-									userDetail && userDetail.employeeId
-								}&cycle=${cycleId}&year=${selectedYear}${teamFilter}`;
+								const data = `empId=${userDetail && userDetail.employeeId
+									}&cycle=${cycleId}&year=${selectedYear}${teamFilter}`;
 								props.fetchTeamsAlignmentMap(data);
 							}
 							/* 
