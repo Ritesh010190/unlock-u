@@ -208,7 +208,7 @@
 	"feedbackRequestError": "Error while requesting feedback",
 	"deleteNotification": "Notification Deleted Successfully",
 	"noNotification": "No new notification(s)",
-	"noAlerts": "No new alerts",
+	"noAlerts": "No new alert(s)",
 	"unreadMessages": "You have {{unreadCount}} unread messages",
 	"notStardedCycle": "Your organization cycle duration hasn't started",
 	"objectives": "Objective(s)",
