@@ -58,6 +58,11 @@ export default function signalRReducer(state = INITIAL_STATE, action) {
                 ...state,
                 isCalendarOpen: action.payload,
             };
+        case actionTypes.IS_NON_DASHBOARD_UPDATED:
+            return {
+                ...state,
+                showRefreshOptionSnackBar: action.payload,
+            };
         default:
             return state;
     }

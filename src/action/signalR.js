@@ -29,3 +29,9 @@ export const handleCalendarOpen = (data) => ({
     type: actionTypes.CALENDAR_OPEN_STATE,
     payload: data,
 });
+
+
+export const isNonDashboardUpdated = (data) => ({
+    type: actionTypes.IS_NON_DASHBOARD_UPDATED,
+    payload: data,
+});

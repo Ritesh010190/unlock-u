@@ -1811,6 +1811,13 @@ export const OkrListing: React.FC<any> = (props) => {
 		}
 	}, [showAddGoal]);
 
+	useEffect(() => {
+		props.isAnyDrawerOpened({
+			...props.appDrawerInfo,
+			isDrawerOpened: openAddContributorDrawer,
+		});
+	}, [openAddContributorDrawer]);
+
 	return (
 		<Fragment>
 			{snackbarProps.show && <CommonMessages snackbarProps={snackbarProps} setSnackbarProps={setSnackbarProps} />}

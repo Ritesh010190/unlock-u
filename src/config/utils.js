@@ -6,7 +6,7 @@ import { DollarIcon, EuroIcon, NumbersIcon, PercentageIcon, PoundIcon, RupeeIcon
 import CryptoJS from 'crypto-js'; //imports
 import { Enums } from './enums';
 import ReactGA from 'react-ga';
-import { showNotification, updateDashboardProgress } from '../action/signalR';
+import { showNotification, updateDashboardProgress, okrUpdated, isNonDashboardUpdated } from '../action/signalR';
 import store from '../store/configureStore';
 
 const signalR = require('@microsoft/signalr');
@@ -851,18 +851,16 @@ export const signalRConnection = (topicName) => {
 				if (store.getState()) {
 					store.dispatch(updateDashboardProgress(true));
 				}
+			} else if (
+				topicName === Enums.topicNotesTag ||
+				topicName === Enums.topicConversationTag ||
+				topicName === Enums.topicAcceptOKR ||
+				topicName === Enums.topicDeclineOKR
+			) {
+				if (store.getState()) {
+					store.dispatch(isNonDashboardUpdated(true));
+				}
 			}
-
-			// else if (
-			// 	topicName === Enums.topicNotesTag ||
-			// 	topicName === Enums.topicConversationTag ||
-			// 	topicName === Enums.topicAcceptOKR ||
-			// 	topicName === Enums.topicDeclineOKR
-			// ) {
-			// 	if (store.getState()) {
-			// 		store.dispatch(updateDashboardProgress(true));
-			// 	}
-			// }
 			return true;
 		}
 	});
