@@ -175,8 +175,8 @@ export default function TenureNavigation(props) {
 				const goalId = redirectUrl.objectiveId;
 				const resp = await props.getUserById(data);
 				if (resp && resp.status === 200 && resp.data && resp.data.status === 200) {
-					if (resp.data.entity) {
-						setLocalStorageItem('currentUser', JSON.stringify(resp.data.entity));
+					if (resp.data.entityList) {
+						setLocalStorageItem('currentUser', JSON.stringify(resp.data.entityList));
 					}
 					setLocalStorageItem('goalType', redirectUrl.goalType);
 					setLocalStorageItem('highlightGoal', goalId);

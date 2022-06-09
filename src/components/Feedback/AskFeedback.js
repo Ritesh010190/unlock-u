@@ -81,8 +81,8 @@ export default function AskFeedback(props) {
 					getUserById(`empId=${defaultVal}`).then((resp) => {
 						if (resp && resp.status === 200) {
 							const { data } = resp;
-							const { entity } = data;
-							onSelectedUser([entity]);
+							const { entityList } = data;
+							onSelectedUser(entityList);
 						}
 					});
 			}
