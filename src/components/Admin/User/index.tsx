@@ -161,7 +161,7 @@ export const User: React.FC<any> = (props) => {
 	}, [userRoleUpdated]);
 
 	const resetListing = () => {
-		setUserList([]);
+		// setUserList([]);
 		setCheckedAll(false);
 		setCheckedUser([]);
 		fetchUsers({
