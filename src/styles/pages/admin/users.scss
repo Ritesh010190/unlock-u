@@ -6,6 +6,7 @@
 				&.user-col5 {
 					.team-filter-btn {
 						padding: 0.25em;
+						padding-top: 0;
 						.MuiTouchRipple-root {
 							display: none;
 						}
@@ -843,4 +844,13 @@
 
 .disableStatus {
 	cursor: not-allowed;
+}
+
+.reporting-to-box {
+	width: 100%;
+	.subtitle3 {
+		text-overflow: ellipsis;
+		overflow: hidden;
+		white-space: nowrap;
+	}
 }

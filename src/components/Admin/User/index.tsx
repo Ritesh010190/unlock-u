@@ -566,7 +566,7 @@ export const User: React.FC<any> = (props) => {
 									{searchTextArray.map((user: any, idx) => {
 										if (idx < 3)
 											return (
-												<ListItem key={`user${user}${idx}`}>
+												<ListItem key={`user${user}${idx}`} id={`user-chip-${user}${idx}`}>
 													{user.length > 20 ? (
 														<Tooltip title={user} arrow>
 															<Chip
@@ -597,6 +597,7 @@ export const User: React.FC<any> = (props) => {
 										<>
 											<ListItem
 												className='search-more'
+												id='src-more'
 												aria-owns={openUserSearch ? 'mouse-over-popover' : undefined}
 												aria-haspopup='true'
 												onMouseOver={isOnHoverVisible && handleUserOpen}
@@ -616,6 +617,7 @@ export const User: React.FC<any> = (props) => {
 											<ListItem className='clear-all'>
 												<OKRButton
 													className='btn-link'
+													id='clear-all'
 													handleClick={() => clearSearch('all')}
 													text={'Clear All'}
 												></OKRButton>
@@ -953,7 +955,7 @@ export const User: React.FC<any> = (props) => {
 										<Typography variant='h4'>{user?.employeeCode}</Typography>
 									</ListItem>
 									<ListItem className='user-col4'>
-										<Box>
+										<Box className='reporting-to-box'>
 											<Typography variant='h4'>
 												{user?.reportingManagerResponse?.firstName} {user?.reportingManagerResponse?.lastName}
 											</Typography>
