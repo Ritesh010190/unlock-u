@@ -59,8 +59,8 @@ export default function Header(props) {
 		signalRConnection(Enums.topicPersonalFeedback);
 		signalRConnection(Enums.topicFeedbackOneOnOne);
 		signalRConnection(Enums.topicUpdateKrScore);
-		signalRConnection(Enums.topicUpdateKrValueAlignmentMap);
-		signalRConnection(Enums.topicUpdateKrValueAlignmentMap);
+		// signalRConnection(Enums.topicUpdateKrValueAlignmentMap);
+		// signalRConnection(Enums.topicUpdateKrValueAlignmentMap);
 	}, []);
 
 	useEffect(() => {
