@@ -838,7 +838,7 @@ export const signalRConnection = (topicName) => {
 		// .withAutomaticReconnect()
 		.build();
 	connection.on(topicName, (data) => {
-		console.log(data, 'update data');
+		console.log('topicName', topicName, data);
 		const isCurrentUser = data.find((employeeId) => {
 			if (employeeId === userDetails.employeeId) {
 				return true;
