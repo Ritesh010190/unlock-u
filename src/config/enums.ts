@@ -85,4 +85,5 @@ export enum Enums {
 	topicPersonalFeedback = 'TopicPersonalFeedback',
 	topicUpdateKrScore = 'TopicUpdateKrScore',
 	topicUpdateKrValueAlignmentMap = 'TopicUpdateKrValueAlignmentMap',
+	topicSignalR = 'TopicSignalR',
 }
