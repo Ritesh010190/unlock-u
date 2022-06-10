@@ -30,7 +30,7 @@
 				}
 				&.clear-all {
 					padding: 0 11px;
-					@include tooltip-shadow;
+					//@include tooltip-shadow;
 					a {
 						font-size: $font-size-h6;
 					}
