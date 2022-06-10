@@ -837,8 +837,9 @@ export const signalRConnection = (topicName) => {
 		})
 		// .withAutomaticReconnect()
 		.build();
+	// connection.connectionId
 	connection.on(topicName, (data) => {
-		console.log('topicName', topicName, data);
+		console.log('topicName', topicName, data, connection.connectionId);
 		const isCurrentUser = data.find((employeeId) => {
 			if (employeeId === userDetails.employeeId) {
 				return true;
@@ -869,9 +870,9 @@ export const signalRConnection = (topicName) => {
 	});
 	connection.start({ withCredentials: false }).catch((err) => console.error(err));
 	connection.onclose(() => {
-		//connection.start();
 		setTimeout(function () {
 			connection.start({ withCredentials: false });
 		}, 5000);
 	});
+	// connection.stop();
 };

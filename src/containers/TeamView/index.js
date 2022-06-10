@@ -59,6 +59,7 @@ import {
 import { fetchFeedback } from '../../action/feedback';
 import { addAlignmentFilter, updateObjetciveDueDate } from '../../action/alignment';
 import { TeamView } from '../../components/TeamView';
+import { showNotification, updateDashboardProgress, isAnyDrawerOpened } from '../../action/signalR';
 
 import { searchEmployee, globalSearchAPIWithTeam, searchTeamEmpAPI } from '../../action/search';
 import {
@@ -172,6 +173,8 @@ const mapStateToProps = (state) => {
 		getNotesStatus: state.cfrReducer.getNotesStatus,
 		conversationList: state.cfrReducer.conversationList,
 		getConversationStatus: state.cfrReducer.getConversationStatus,
+		appDrawerInfo: state.signalRReducer.appDrawerInfo,
+		showRefreshOptionSnackBar: state.signalRReducer.showRefreshOptionSnackBar,
 	};
 };
 
@@ -279,6 +282,9 @@ const mapDispatchToProps = (dispatch) =>
 			resetNotes,
 			getMyTeamGoalDetails,
 			dispatchLoader,
+			isAnyDrawerOpened,
+			showNotification,
+			updateDashboardProgress,
 		},
 		dispatch
 	);

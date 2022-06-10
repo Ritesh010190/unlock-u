@@ -46,24 +46,25 @@ export default function Header(props) {
 
 	//SignalR implement
 	useEffect(() => {
-		signalRConnection(Enums.topicNotesTag);
-		signalRConnection(Enums.topicAddContributor);
-		signalRConnection(Enums.topicDeleteOKR);
-		signalRConnection(Enums.topicConversationTag);
-		signalRConnection(Enums.topicNudgeTeam);
-		signalRConnection(Enums.topicUpdateOKRDueDate);
-		// signalRConnection(Enums.topicOKRCoach);
-		signalRConnection(Enums.topicAcceptOKR);
-		signalRConnection(Enums.topicDeclineOKR);
-		signalRConnection(Enums.topicGivePersonalFeedback);
-		signalRConnection(Enums.topicPersonalFeedback);
-		signalRConnection(Enums.topicFeedbackOneOnOne);
-		signalRConnection(Enums.topicUpdateKrScore);
-		// signalRConnection(Enums.topicUpdateKrValueAlignmentMap);
-		// signalRConnection(Enums.topicUpdateKrValueAlignmentMap);
+		if (history.location.pathname === '/unlock-me') {
+			signalRConnection(Enums.topicNotesTag);
+			signalRConnection(Enums.topicAddContributor);
+			signalRConnection(Enums.topicDeleteOKR);
+			signalRConnection(Enums.topicConversationTag);
+			signalRConnection(Enums.topicNudgeTeam);
+			signalRConnection(Enums.topicUpdateOKRDueDate);
+			// signalRConnection(Enums.topicOKRCoach);
+			signalRConnection(Enums.topicAcceptOKR);
+			signalRConnection(Enums.topicDeclineOKR);
+			signalRConnection(Enums.topicGivePersonalFeedback);
+			signalRConnection(Enums.topicPersonalFeedback);
+			signalRConnection(Enums.topicFeedbackOneOnOne);
+			signalRConnection(Enums.topicUpdateKrScore);
+			signalRConnection(Enums.topicUpdateKrValueAlignmentMap);
+		}
 
 		// signalRConnection(Enums.topicSignalR);
-	}, []);
+	}, [history.location]);
 
 	useEffect(() => {
 		if (props.getPermissionStatus === '') {
