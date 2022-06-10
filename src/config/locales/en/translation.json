@@ -228,7 +228,7 @@
 	"allDone": "All done here!",
 	"objectiveDescPlaceholder": "Add description and external links here...",
 	"atLeast1KrMsg": "You need to add at least 1 key result",
-	"ssoLoginRedirectingMsg": "The OKR platform has a new look now!  You will be redirected to experience the new Unlock OKR!",	
+	"ssoLoginRedirectingMsg": "The OKR platform has a new look now!  You will be redirected to experience the new Unlock:OKR!",	
 	"okrDeletedSuccess": "Objective deleted successfully!",
 	"contributorDeletedSuccess": "Contributor removed successfully!",
 	"contributorDeletedFail": "Error while removing contributor",
