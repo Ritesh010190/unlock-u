@@ -142,6 +142,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		goalKeyId: 0,
 		sourceType: 0,
 	});
+	const [prevCycleMsg, setPrevCycleMsg] = useState<boolean>(false);
 	useEffect(() => {
 		setTimeout(() => {
 			checkRedirectToUrl();
@@ -202,6 +203,14 @@ export const OkrListing: React.FC<any> = (props) => {
 			}, 200);
 		}
 	}, [tabZeroOnTeamCreateObjecive]);
+
+	useEffect(() => {
+		if (currentCycleId === cycleId) {
+			setPrevCycleMsg(false);
+		} else if (currentCycleId !== cycleId) {
+			setPrevCycleMsg(true);
+		}
+	}, [currentCycleId, cycleId]);
 
 	const backUrlNavigation = () => {
 		const backUrl = JSON.parse(getLocalStorageItem('backUrl') || '{}');
@@ -1075,8 +1084,17 @@ export const OkrListing: React.FC<any> = (props) => {
 									alt='WelcomeImage'
 									imagePath={WelcomeImage}
 								/>
-								<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
-								<Typography>{t('myGoalNoDataMsg2')}</Typography>
+								{prevCycleMsg ? (
+									<>
+										<Typography variant='h2'>{t('NoRecord')}</Typography>
+										<Typography className='no-record-max'>{t('pastCycleNotFoundText')}</Typography>
+									</>
+								) : (
+									<>
+										<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
+										<Typography>{t('myGoalNoDataMsg2')}</Typography>
+									</>
+								)}
 							</Box>
 						)}
 					</Box>
