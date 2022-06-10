@@ -1,4 +1,4 @@
-import React, { Fragment, useState } from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 import { Box, Typography } from '@material-ui/core';
 import { NoListFound } from './NoListFound';
 import { AnimatedIcon } from '../Common/AnimatedIcon';
@@ -10,6 +10,7 @@ import { ContributorsListPopover } from '../Common/ContributorsListPopover';
 import _ from 'lodash';
 import { TeamsDashboard } from './TeamsOkr/TeamDashboard';
 import { CreateObjective } from '../OkrAction/CreateAlignOkr/CreateObjective';
+import { getLocalStorageItem } from '../../services/StorageService';
 
 export const OkrCardDetails: React.FC<any> = (props) => {
 	const {
@@ -31,7 +32,16 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 	const [sortOrder, setSortOrder] = useState<string>('asc');
 	const [isExpandAll, setIsExpandAll] = useState<boolean>(false);
 	const [popupView, setPopupView] = useState<number>(0);
-
+	const currentCycleId = getLocalStorageItem('currentCycleId') || 0;
+	const cycleId = getLocalStorageItem('cycleId') || 0;
+	const [prevCycleMsg, setPrevCycleMsg] = useState<boolean>(false);
+	useEffect(() => {
+		if (currentCycleId === cycleId) {
+			setPrevCycleMsg(false);
+		} else if (currentCycleId !== cycleId) {
+			setPrevCycleMsg(true);
+		}
+	}, [currentCycleId, cycleId]);
 	const expandCollapseAll = (type: number) => {
 		if (type === 1) {
 			setIsExpandAll(!isExpandAll);
@@ -157,8 +167,17 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 					) : (
 						<Box textAlign='center'>
 							<AnimatedIcon className='' width='516' type='image/svg+xml' alt='WelcomeImage' imagePath={WelcomeImage} />
-							<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
-							<Typography>{t('myGoalNoDataMsg2')}</Typography>
+							{prevCycleMsg ? (
+								<>
+									<Typography variant='h2'>{t('NoRecord')}</Typography>
+									<Typography className='no-record-max'>{t('pastCycleNotFoundText')}</Typography>
+								</>
+							) : (
+								<>
+									<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
+									<Typography>{t('myGoalNoDataMsg2')}</Typography>
+								</>
+							)}
 						</Box>
 					)}
 				</Box>

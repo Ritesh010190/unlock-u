@@ -232,4 +232,8 @@ body.admin-body-class {
 .edit-mode-field,
 .react-select--is-disabled {
 	opacity: 0.8;
+	.react-select__value-container,
+	.react-select__indicators {
+		opacity: 0.6;
+	}
 }
