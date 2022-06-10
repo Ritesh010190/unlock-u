@@ -1620,7 +1620,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 								<></>
 							)}
 							{!isLocked &&
-								((okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE && okr?.myGoalsDetails.length) ||
+								((okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE && okr?.myGoalsDetails.length && okr?.isLastStatusDraft) ||
 									(okr?.goalStatusId !== Enums.GOAL_STATUS_ARCHIVE &&
 										(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
 											isAddClicked ||
