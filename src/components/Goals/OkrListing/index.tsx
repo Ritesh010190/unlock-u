@@ -496,14 +496,14 @@ export const OkrListing: React.FC<any> = (props) => {
 	};
 
 	/** edit text for objective, key result and standalone */
-	const updateName = async (e: any, okr: any, type: number, kr: any, value: any, showSnackbar=true) => {
+	const updateName = async (e: any, okr: any, type: number, kr: any, value: any, showSnackbar = true) => {
 		if (value && value.trim() !== '') {
 			if (type === 1) {
 				setShowEditLoader({ status: 'pending', id: okr.goalObjectiveId });
 				const data = { goalId: okr.goalObjectiveId, goalType: 1, description: value, dueDate: okr.dueDate };
 				const resp = await props.updateGoalAndKrName(data);
 				if (resp && resp.data.status === Enums.STATUS_SUCCESS) {
-					if(showSnackbar){
+					if (showSnackbar) {
 						showApiMsgs(resp?.data?.messageList?.goal, 'success');
 					}
 					const updatedList = myGoalList.map((item: any) => {
@@ -522,7 +522,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				const data = { goalId: kr.goalKeyId, goalType: 2, description: value, dueDate: kr.dueDate };
 				const resp = await props.updateGoalAndKrName(data);
 				if (resp && resp.data.status === Enums.STATUS_SUCCESS) {
-					if(showSnackbar){
+					if (showSnackbar) {
 						showApiMsgs(resp?.data?.messageList?.goal, 'success');
 					}
 					const updatedList = myGoalList.map((item: any) => {
@@ -545,7 +545,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				const data = { goalId: okr.goalKeyId, goalType: 2, description: value, dueDate: okr.dueDate };
 				const resp = await props.updateGoalAndKrName(data);
 				if (resp && resp.data.status === Enums.STATUS_SUCCESS) {
-					if(showSnackbar){
+					if (showSnackbar) {
 						showApiMsgs(resp?.data?.messageList?.goal, 'success');
 					}
 					const updatedList = myGoalList.map((item: any) => {
@@ -716,10 +716,10 @@ export const OkrListing: React.FC<any> = (props) => {
 		) {
 			setCurrentEditedObjective({ okr, kr, type, updatedDescription: textValue });
 			let showSnackbar = true;
-			if(e?.target?.classList?.contains('MuiButton-label') === true){
+			if (e?.target?.classList?.contains('MuiButton-label') === true) {
 				showSnackbar = false;
 			}
-			updateName(e, okr,type,kr,textValue, showSnackbar);
+			updateName(e, okr, type, kr, textValue, showSnackbar);
 			setNextEditedObjective({
 				okr: null,
 				kr: null,
@@ -1756,7 +1756,7 @@ export const OkrListing: React.FC<any> = (props) => {
 								{...props}
 							/>
 							{!showAddGoal && (
-								<Box className='goal-okr-filter'>
+								<Box className='goal-okr-filter alignment-map-filter'>
 									{showArchiveList && myArchiveGoalList.length > 0 ? getFilter() : !showArchiveList && getFilter()}
 								</Box>
 							)}

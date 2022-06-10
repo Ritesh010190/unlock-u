@@ -6,14 +6,14 @@
 		ul {
 			li {
 				padding: 0.25em 0.625em 0.25em 0.625em;
-				margin: 0 0 0 0.4375em;
-				border: 1.4px solid $color-input-fieldLight1;
+				margin: 0 0 0 0.35em;
+				border: 1.4px solid $color-border-tile;
 				min-height: 32px;
 				&:before {
 					display: none;
 				}
 				.MuiTypography-body2 {
-					max-width: 32px;
+					max-width: 35px;
 					overflow: hidden;
 					text-overflow: ellipsis;
 					white-space: nowrap;
@@ -30,7 +30,7 @@
 				}
 				&.clear-all {
 					padding: 0 11px;
-					@include tooltip-shadow;
+					//@include tooltip-shadow;
 					a {
 						font-size: $font-size-h6;
 					}
