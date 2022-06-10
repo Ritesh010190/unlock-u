@@ -92,9 +92,7 @@ export const Goals: React.FC<any> = (props) => {
 				if (!Boolean(props?.okrMasterData)) {
 					props.getOkrMasterData();
 				}
-				if (cycleId) {
-					fetchOkr(true);
-				}
+				fetchOkr(true);
 				// props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
 				// fetchOkr(true);
 			}
@@ -103,9 +101,7 @@ export const Goals: React.FC<any> = (props) => {
 			if (!Boolean(props?.okrMasterData)) {
 				props.getOkrMasterData();
 			}
-			if (cycleId) {
-				fetchOkr(true);
-			}
+			fetchOkr(true);
 		}
 
 		if (userDetail.employeeId && cycleId && selectedYear) {
@@ -321,7 +317,7 @@ export const Goals: React.FC<any> = (props) => {
 			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			// added CASE: team - so that api can triggered when team-okr progress updated.
 			if (props.okrType === 'goal' || props.okrType === 'team') {
-				props.getDashboardDetail(data, isLoader);			
+				props.getDashboardDetail(data, isLoader);
 			}
 		}
 	};
@@ -357,9 +353,9 @@ export const Goals: React.FC<any> = (props) => {
 		return objectiveData.map((item: any) => {
 			item.myGoalsDetails = item.myGoalsDetails
 				? item.myGoalsDetails.map((subItem: any) => ({
-					...subItem,
-					noOfContributor: subItem.contributors.length + 1,
-				}))
+						...subItem,
+						noOfContributor: subItem.contributors.length + 1,
+				  }))
 				: [];
 
 			if (item.myGoalsDetails.find((sub: any) => sub.krStatusId === Enums.KR_STATUS_PENDING)) {
@@ -614,9 +610,9 @@ export const Goals: React.FC<any> = (props) => {
 			item.contributors = objectiveDetail?.isPrivate
 				? []
 				: item.contributors.map((contributor: any) => {
-					setGoalStatusId(type, contributor);
-					return contributor;
-				});
+						setGoalStatusId(type, contributor);
+						return contributor;
+				  });
 
 			return item;
 		});
@@ -660,8 +656,8 @@ export const Goals: React.FC<any> = (props) => {
 						type === Enums.THREE
 							? t('successMessageForOkrDraft')
 							: Boolean(response) && response.data && response.data.messageList
-								? response.data.messageList.Result
-								: t('successMessageForOkrCreation'),
+							? response.data.messageList.Result
+							: t('successMessageForOkrCreation'),
 						{
 							variant: type === Enums.THREE ? 'info' : 'success',
 							autoHideDuration: 3000,
