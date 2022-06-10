@@ -236,7 +236,7 @@ export default function Notification(props) {
 		e.stopPropagation();
 		if (type === 1) {
 			props.deleteNotification(notificationId);
-			const element = document.getElementById(`notification${notificationId}`);
+			const element = document.getElementById(`notification-${notificationId}`);
 			if (element) {
 				element.parentNode.removeChild(element);
 			}
