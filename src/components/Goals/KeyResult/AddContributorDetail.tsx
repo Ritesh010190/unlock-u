@@ -67,9 +67,9 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 	const userDetail: any = getUserDetails();
 
 	useEffect(() => {
-		if (type === 3) {
-			fetchOkrForCurrentUser();
-		}
+		// if (type === 3) {
+		// 	fetchOkrForCurrentUser();
+		// }
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [type]);
 

@@ -1868,7 +1868,7 @@ export const OkrListing: React.FC<any> = (props) => {
 								directReportFilter={directReportFilter}
 								userDetail={userDetail}
 								year={year}
-								cycleId={currentCycleId}
+								cycleId={cycleId}
 								{...props}
 							/>
 						</OkrTabPanel>
