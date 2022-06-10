@@ -147,14 +147,16 @@ export const PageHeader: React.FC<any> = (props) => {
 					</Box>
 					<Box className={`content-header-right ${props.showAddGoal ? 'create-form-display' : ''}`}>
 						{listOkrResult && listOkrResult.isLocked && !currentUser && (
-							<Button
-								disabled={currentUser ? true : false}
-								className='btn-circle-white lockPurple'
-								onClick={() => sendUnlockRequest()}
-								id={'lock-btn'}
-							>
-								<LockIcon />
-							</Button>
+							<Tooltip title={`${t('lockTooltipText')}`} arrow>
+								<Button
+									disabled={currentUser ? true : false}
+									className='btn-circle-white lockPurple'
+									onClick={() => sendUnlockRequest()}
+									id={'lock-btn'}
+								>
+									<LockIcon />
+								</Button>
+							</Tooltip>
 						)}
 						{listOkrResult && !currentUser ? (
 							<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />

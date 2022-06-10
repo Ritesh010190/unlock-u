@@ -3,7 +3,7 @@ import { Box, Typography, FormControl, Tabs, Tab, List, ListItem, Avatar, Toolti
 import { CrossIcon, SortingIcon } from '../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../Common/OKRButton';
 import { NoRecord } from '../CommonComponent/NoRecord';
-import '../../../styles/pages/admin/userListing.scss';
+import '../../../styles/pages/admin/users.scss';
 import LinearLoader from '../../Common/Loader';
 import { getUserName } from '../../../config/utils';
 import { MultiSelect } from '../CommonComponent/MultiSelect';
@@ -53,6 +53,7 @@ const AddUserDrawer: React.FC<any> = (props) => {
 							noOptionsMessage={t('userNotFound')}
 							showNoOptions={true}
 							performSearch={() => {}}
+							id={'employee-select'}
 						/>
 					</FormControl>
 					<Box className='action-btn'>
@@ -62,6 +63,7 @@ const AddUserDrawer: React.FC<any> = (props) => {
 						<OKRButton
 							disabled={!employeeList.length}
 							className='btn-secondary'
+							id='action-add-btn'
 							text={t('addBtn')}
 							handleClick={handleAddUserNextClick}
 						/>
@@ -81,6 +83,7 @@ const AddUserDrawer: React.FC<any> = (props) => {
 										variant='body2'
 										className={`sort-title ${props.currentSort === 'label' && props.sortOrder === 'asc' ? 'desc' : ''}`}
 										onClick={() => handleSortData('label')}
+										id={'name-sort'}
 									>
 										<span className='sortable-label'>
 											<span className='txt-wrap'>
@@ -94,6 +97,7 @@ const AddUserDrawer: React.FC<any> = (props) => {
 										variant='body2'
 										className={`sort-title ${props.currentSort === 'email' && props.sortOrder === 'asc' ? 'desc' : ''}`}
 										onClick={(e) => handleSortData('emailId')}
+										id={'emailid-sort'}
 									>
 										<span className='sortable-label'>
 											<span className='txt-wrap'>
@@ -107,7 +111,11 @@ const AddUserDrawer: React.FC<any> = (props) => {
 						<Box className='users-list-content'>
 							{selectedUserList.length > 0 &&
 								selectedUserList.map((item: any, index: number) => (
-									<Box className='users-list-row' key={`selectedUser${item.employeeId}`}>
+									<Box
+										className='users-list-row'
+										key={`selectedUser${item.employeeId}`}
+										id={`selected-user-${item.employeeId}`}
+									>
 										<List component='ul' disablePadding>
 											<ListItem className='user-col1'>
 												<Box className='user-info'>
@@ -141,6 +149,7 @@ const AddUserDrawer: React.FC<any> = (props) => {
 												<OKRButton
 													icon={<CrossIcon />}
 													className={'btn-cross'}
+													id={'btn-close'}
 													handleClick={(e) => handleAddUserDelete(e, index)}
 												/>
 											</ListItem>

@@ -73,6 +73,7 @@ import {
 	showLoader,
 	updateGoalType,
 	getUserById,
+	getCycleDetails
 } from '../../action/common';
 import {
 	giveFeedback,
@@ -298,6 +299,7 @@ const mapDispatchToProps = (dispatch) =>
 			showNotification,
 			updateDashboardProgress,
 			isAnyDrawerOpened,
+			getCycleDetails,
 		},
 		dispatch
 	);

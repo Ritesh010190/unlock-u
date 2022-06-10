@@ -41,7 +41,12 @@ export const SubHeader: React.FC<any> = (props) => {
 					checkPermission(getPermissionResult?.employeePermissions, addNewRole) ||
 					checkPermission(getPermissionResult.employeePermissions, createTeams) ? (
 						<>
-							<Button className={open ? 'add-btn active' : 'add-btn'} color='primary' onClick={handleClick}>
+							<Button
+								className={open ? 'add-btn active' : 'add-btn'}
+								color='primary'
+								onClick={handleClick}
+								id={'quick-link-add'}
+							>
 								<AddIconSvg />
 							</Button>
 							<PopperMenu

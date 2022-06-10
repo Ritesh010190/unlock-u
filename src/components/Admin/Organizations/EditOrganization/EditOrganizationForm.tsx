@@ -36,6 +36,9 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 		handleOrgHead,
 		errors,
 		parentOrganisation,
+		zeroNotAllowed,
+		cadenceDaysError,
+		setZeroNotAllowed,
 	} = props;
 	const { t } = useTranslation();
 	const [inlineEdit, setInlineEdit] = React.useState(false);
@@ -55,7 +58,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 			fetchOrganizationsList();
 		}
 	}, [listOrgResult]);
-
+	
 	return (
 		<Fragment>
 			<Tabs
@@ -139,6 +142,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 														<OKRButton
 															handleClick={(e) => handleClick()}
 															className='editIcon'
+															id='edit-btn'
 															icon={<EditIcon />}
 															title={t('editTitleLabel')}
 															tooltipPlacement={'top'}
@@ -305,7 +309,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 													</Fragment>
 												}
 												placeholder={t('cadencsNotificationPlaceholdar')}
-												value={organisationDetails.cadenceDays}
+												value={organisationDetails?.cadenceDays}
 												name='cadenceDays'
 												InputLabelProps={{
 													shrink: true,
@@ -330,6 +334,16 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 												onBlur={(e) => {
 													props.handleOrganisationFieldsBlur(e);
 												}}
+												error={(cadenceDaysError?.type === 'cadenceDays' && zeroNotAllowed === true && cadenceDaysError?.error) || ''}
+												helperText={
+													(cadenceDaysError?.type === 'cadenceDays' && zeroNotAllowed === true && cadenceDaysError?.helperText && (
+														<>
+															<ErrorIcon />
+															{cadenceDaysError?.helperText}
+														</>
+													)) ||
+													''
+												}
 											/>
 											<Typography className='short-des-text'>{t('cadencsNotificationShortText')}</Typography>
 										</Box>

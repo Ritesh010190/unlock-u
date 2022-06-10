@@ -1,5 +1,5 @@
 import React, { useState, Fragment, useEffect } from 'react';
-import { Box, Button, Link, Typography } from '@material-ui/core';
+import { Box, Button, Link, Tooltip, Typography } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
 import './style.scss';
@@ -608,13 +608,15 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 					</Box>
 					<Box className={`content-header-right ${showAddGoal ? 'create-form-display' : ''}`}>
 						{props.alignResult && props.alignResult.isLocked && !currentUser && (
-							<Button
-								disabled={currentUser ? true : false}
-								className='btn-circle-white lockPurple'
-								onClick={() => sendUnlockRequest()}
-							>
-								<LockIcon />
-							</Button>
+							<Tooltip title={`${t('lockTooltipText')}`} arrow>
+								<Button
+									disabled={currentUser ? true : false}
+									className='btn-circle-white lockPurple'
+									onClick={() => sendUnlockRequest()}
+								>
+									<LockIcon />
+								</Button>
+							</Tooltip>
 						)}
 
 						{props.listOkrResult && !currentUser ? (
@@ -678,7 +680,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 								setOpenDrawer={setOpenDrawer}
 								setModalProps={setModalProps}
 								getAlignmentData={getAlignmentData}
-								isLocked={props.listOkrResult && props.listOkrResult.isLocked}
+								isLocked={props.alignResult && props.alignResult.isLocked}
 								setIsUnreadFeedback={setIsUnreadFeedback}
 							/>
 						}
@@ -705,7 +707,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 								setOpenDrawer={setOpenDrawer}
 								setModalProps={setModalProps}
 								getAlignmentData={getAlignmentData}
-								isLocked={props.listOkrResult && props.listOkrResult.isLocked}
+								isLocked={props.alignResult && props.alignResult.isLocked}
 								deleteTeamOkrKr={deleteTeamOkrKr}
 								reloadTeam={reloadTeam}
 								setIsUnreadFeedback={setIsUnreadFeedback}
@@ -732,7 +734,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 								setOpenDrawer={setOpenDrawer}
 								setModalProps={setModalProps}
 								getAlignmentData={getAlignmentData}
-								isLocked={props.listOkrResult && props.listOkrResult.isLocked}
+								isLocked={props.alignResult && props.alignResult.isLocked}
 								setIsUnreadFeedback={setIsUnreadFeedback}
 							/>
 						}
@@ -764,6 +766,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 					setOpenDrawer={setOpenDrawer}
 					setLoader={setLoader}
 					fetchOkr={fetchOkr}
+					isAlignment={true}
 				/>
 			)}
 			{openDrawer.open && openDrawer.type === 'decline' && (

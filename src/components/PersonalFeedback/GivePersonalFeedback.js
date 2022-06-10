@@ -733,7 +733,7 @@ const GivePersonalFeedback = (props) => {
 													onClick={(event) => submitRequest(event, 2)}
 													color='primary'
 												>
-													{t('cancel')}
+													{t('cancelBtn')}
 												</Button>
 												<Button
 													className='submitBtn btn-primary'
@@ -768,6 +768,7 @@ const GivePersonalFeedback = (props) => {
 											{...props}
 											fetchCycleUsers={true}
 											customClass={'user-quick-search-type2'}
+											customId={'give-pf-src'}
 										/>
 										{Boolean(formData) && formData.raisedForId === 0 && formData.submit ? (
 											<Typography className='error-field' variant='caption' color='error'>
@@ -868,7 +869,7 @@ const GivePersonalFeedback = (props) => {
 									onClick={(event) => submitRequest(event, 2)}
 									color='primary'
 								>
-									{t('cancel')}
+									{t('cancelBtn')}
 								</Button>
 								<Button
 									className='submitBtn btn-primary'
@@ -893,9 +894,9 @@ const GivePersonalFeedback = (props) => {
 								<InputBase
 									className={searchFeedback.trim() ? 'Mui-focused' : ''}
 									id='give-pf-search'
-									placeholder={t('giveForSearch')}
+									placeholder={t('searchPeople')}
 									value={searchFeedback}
-									inputProps={{ 'aria-label': t('OrgHeaderSearch') }}
+									inputProps={{ 'aria-label': t('searchPeople') }}
 									onChange={(e) => handleSearchUserChange(e)}
 									onKeyDown={(e) => handleSearchUserClicked(e)}
 								/>

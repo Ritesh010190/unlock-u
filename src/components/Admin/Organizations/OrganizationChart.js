@@ -22,7 +22,7 @@ const OrganizationChart = (props) => {
 	const { t } = useTranslation();
 
 	return (
-		<Box className='edit-chart-wrapper'>
+		<Box className='edit-chart-wrapper' id={`org-card-${nodeData?.teamId}`}>
 			<Box className={nodeData.highlight ? 'oc-node highlight-node-default' : 'oc-node'}>
 				<Card className='org-node-card'>
 					<Box className='card-head-action'>
@@ -34,6 +34,7 @@ const OrganizationChart = (props) => {
 									aria-controls='simple-menu'
 									aria-haspopup='true'
 									onClick={(e) => handleToggle(e, e.currentTarget, nodeData)}
+									id='org-menu-btn'
 								>
 									<KebabIcon />
 								</IconButton>
@@ -116,7 +117,13 @@ const OrganizationChart = (props) => {
 						{!props.isOrgDashboard && nodeData.parentId !== 0 ? (
 							<Fragment>
 								<Box className='map-delete-icon' onClick={(e) => handleDeleteOrganization(e, nodeData)}>
-									{checkPermission(getPermissionResult.employeePermissions, deleteTeams) ? <DeleteIcon /> : <></>}
+									{checkPermission(getPermissionResult.employeePermissions, deleteTeams) ? (
+										<span>
+											<DeleteIcon />
+										</span>
+									) : (
+										<></>
+									)}
 								</Box>
 							</Fragment>
 						) : (

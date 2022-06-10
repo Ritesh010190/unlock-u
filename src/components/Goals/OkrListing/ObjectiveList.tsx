@@ -63,7 +63,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		showEditLoader,
 		handleAddUserClick,
 		maxObjectiveId,
-		saveChanges,
 		handleDeleteOkr,
 		setOpenDrawer,
 		isLocked,
@@ -81,6 +80,13 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		virtualAlignment,
 		currentCycleEndDate,
 		highlightKR,
+		myGoalList,
+		setMyGoalList,
+		currentCycleId,
+		saveAndEditObjectiveAndKr,
+		myArchiveGoalList,
+		setArchiveMyGoalList,
+		getCycleDetails,
 	} = props;
 
 	const [newKeyList, setNewKeyList] = useState<any>([]);
@@ -106,6 +112,59 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	const [currentTab, setCurrentTab] = useState<string>('');
 	const [isCfrUpdated, setIsCfrUpdated] = useState<boolean>(false);
 	const [modalCfrData, setModalCfrData] = useState<any>({ type: 1, okr: {}, kr: {} });
+	const [organizationCycle, setOrganizationCycle] = useState([]);
+	const [currentCycleId1, setCurrentCycleId1] = useState(0);
+	const [modalProps, setModalProps] = useState({ open: false, message: '' });
+	const selectedCycleId = parseInt(localStorage.getItem('cycleId') || '');
+	const [readOnlyCfr, setReadOnlyCfr] = useState<boolean>(false);
+
+	useEffect(() => {
+		if (userDetail) {
+			if (!getLocalStorageItem('cycleDetail')) {
+				getCycleDetails(`organisationId=${userDetail.organisationId}`).then((resp: any) => {
+					if (resp.status === 200) {
+						try {
+							if (resp.data.entity && resp.data.entity.cycleStart === 'Active') {
+								setLocalStorageItem('cycleDetail', JSON.stringify(resp.data.entity));
+								setOrganizationCycle(resp.data.entity);
+							} else if (resp.data.entity && resp.data.entity.cycleStart === 'InActive') {
+								showErrorPopup();
+							}
+						} catch (err) {}
+					}
+				});
+			} else {
+				const cycleList = JSON.parse(getLocalStorageItem('cycleDetail') || '{}');
+				setOrganizationCycle(cycleList);
+				if (cycleList) {
+					const cycleDetails = cycleList.cycleDetails.find((item: any) => item.isCurrentYear);
+					if (cycleDetails) {
+						const currentDetail = cycleDetails.quarterDetails.find((item: any) => item.isCurrentQuarter);
+						const { organisationCycleId } = currentDetail;
+						setCurrentCycleId1(organisationCycleId);
+					}
+				}
+			}
+			
+		}
+	}, []);
+
+	useEffect(() => {
+		if (currentCycleId1 === selectedCycleId) {
+			setReadOnlyCfr(false)
+		} else if (currentCycleId1 !== selectedCycleId) {
+			setReadOnlyCfr(true)
+		}
+	}, [currentCycleId1, selectedCycleId])
+
+	const showErrorPopup = () => {
+		if (getLocalStorageItem('LoginAs') === 'user') {
+			setModalProps({
+				open: true,
+				message: t('notStardedCycle'),
+			});
+		}
+	};
 
 	useEffect(() => {
 		props.setCfrOpened && props.setCfrOpened(openCFR);
@@ -329,6 +388,15 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	}, [highlightTeamsOkrId, props.teamsOkrProgressStatus]);
 
 	useEffect(() => {
+		if (maxObjectiveId) {
+			const element = document.getElementsByClassName(`newly-highlighted`)[0];
+			if (element) {
+				element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
+			}
+		}
+	}, [maxObjectiveId]);
+
+	useEffect(() => {
 		const { saved } = goalDetail;
 		if (goalDetail && goalDetail.actionType === 'addNewKr' && saved) {
 			const detail = goalDetail;
@@ -427,6 +495,62 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		return isError;
 	};
 
+	const saveChanges = async (event: any, okr: any, saveType: number) => {
+		const data = okr;
+		const updatedOkr =
+			data && data?.contributors && data?.myGoalsDetails
+				? {
+						...data,
+						contributors: data.contributors.filter(
+							(item: any) => !item.isSource && item.employeeId !== userDetail.employeeId
+						),
+						myGoalsDetails:
+							data?.myGoalsDetails.length > 0
+								? data?.myGoalsDetails.map((item: any) => {
+										return {
+											...item,
+											contributors: item.contributors.filter(
+												(items: any) => !items.isSource && items.employeeId !== userDetail.employeeId
+											),
+										};
+								  })
+								: [],
+				  }
+				: data;
+		updatedOkr.objectiveCycleId = currentCycleId;
+		if (saveType === 2) {
+			if (updatedOkr.myGoalsDetails && updatedOkr.myGoalsDetails.length > 0) {
+				const response = await saveAndEditObjectiveAndKr(updatedOkr, saveType, false);
+				if (response === 'success') {
+					setNewKeyList([]);
+					setIsAddClicked(false);
+				}
+			} else {
+				showApiMsgs(t('atLeast1KrMsg'), 'error');
+			}
+		} else if (saveType === 3) {
+			const response = await saveAndEditObjectiveAndKr(updatedOkr, saveType, false);
+			if (response === 'success') {
+				setNewKeyList([]);
+				setIsAddClicked(false);
+			}
+		} else if (saveType === 1) {
+			if (okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE) {
+				const newList = [...myArchiveGoalList];
+				const goalListIndex = myArchiveGoalList.findIndex((item: any) => item.goalObjectiveId === okr.goalObjectiveId);
+				newList[goalListIndex] = { ...newList[goalListIndex], expand: !newList[goalListIndex].expand };
+				setArchiveMyGoalList(newList);
+			} else {
+				const newList = [...myGoalList];
+				const goalListIndex = myGoalList.findIndex((item: any) => item.goalObjectiveId === okr.goalObjectiveId);
+				newList[goalListIndex] = { ...newList[goalListIndex], expand: !newList[goalListIndex].expand };
+				setMyGoalList(newList);
+			}
+			setNewKeyList([]);
+			setIsAddClicked(false);
+		}
+	};
+
 	const checkNewKrChanges = (event: any, okr: any, saveType: number) => {
 		if (saveType !== 3) {
 			setFinalSubmitted(true);
@@ -491,8 +615,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 					updatedDetails.linkedObjectiveId = updatedDetails.linkedObjective.objectiveId;
 				}
 				saveChanges(event, updatedDetails, saveType);
-				setNewKeyList([]);
-				setIsAddClicked(false);
 			} else if (saveType !== 3) {
 				setModalPropsOKR({
 					open: true,
@@ -536,8 +658,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			}
 			if (!isInvalid) {
 				saveChanges(event, okr, saveType);
-				setNewKeyList([]);
-				setIsAddClicked(false);
 			}
 		}
 	};
@@ -912,6 +1032,25 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												)}
 											</Box>
 										)}
+
+										{readOnlyCfr && 
+											<OkrFieldActions
+												handleListAction={handleListAction}
+												showGoalAndKrAttribute={showGoalAndKrAttribute}
+												showEditLoader={showEditLoader}
+												okr={okr}
+												openCFR={openCFR}
+												setOpenCFR={setOpenCFR}
+												handleCfrOpen={handleCfrOpen}
+												type={1}
+												settingBtnclassName={
+													!checkMandatoryFieldforObjective(okr) && finalSubmitted
+														? 'settings-btn settings-btn-error'
+														: 'settings-btn'
+												}
+												{...props}
+											/>}
+
 										{checkIfOkrList() &&
 										findKrStatusPending(okr) &&
 										(checkOkrOwner(okr) || checkTeamIdAndOwner(okr) || checkTeamIdAndCreatedBy(okr)) ? (
@@ -938,7 +1077,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												checkTeamIdAndOwner(okr) ||
 												(okr.teamId !== Enums.ZERO && checkCanAddKr(okr, null)) ||
 												checkTeamIdAndCreatedBy(okr)) && (
-												<OkrFieldActions
+													<OkrFieldActions
 													handleListAction={handleListAction}
 													showGoalAndKrAttribute={showGoalAndKrAttribute}
 													showEditLoader={showEditLoader}
@@ -1203,7 +1342,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																	id={`become-a-contributor-${kr.goalKeyId}`}
 																/>
 															</Fragment>
-														) : kr.isContributor &&
+														) : isKrContributor(okr, kr) &&
 														  userDetail &&
 														  kr.contributors[0].employeeId !== userDetail.employeeId ? (
 															<Fragment>
@@ -1248,7 +1387,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															(kr?.owner === userDetail?.employeeId ||
 																checkTeamIdAndCreatedBy(okr) ||
 																checkCanAddKr(okr, kr)) && (
-																<OkrFieldActions
+																	<OkrFieldActions
 																	openCFR={openCFR}
 																	setOpenCFR={setOpenCFR}
 																	handleCfrOpen={handleCfrOpen}
@@ -1288,6 +1427,25 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																}
 															/>
 														)}
+
+														{readOnlyCfr &&
+															<OkrFieldActions
+																openCFR={openCFR}
+																setOpenCFR={setOpenCFR}
+																handleCfrOpen={handleCfrOpen}
+																handleListAction={handleListAction}
+																showGoalAndKrAttribute={showGoalAndKrAttribute}
+																showEditLoader={showEditLoader}
+																okr={okr}
+																kr={kr}
+																type={2}
+																{...props}
+																settingBtnclassName={
+																	!checkMandatoryFieldforKR(kr) && finalSubmitted
+																		? 'settings-btn settings-btn-error'
+																		: 'settings-btn'
+																}
+															/>}
 													</Box>
 												</Box>
 												{props.readOnlyView === true ? (
@@ -1360,6 +1518,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														addButtonClassName='grey-out-section'
 														avatarClassName=''
 														isButtonVisible={
+															!props.readOnlyView &&
 															!isLocked &&
 															!showArchiveList &&
 															!okr.isPrivate &&
@@ -1576,7 +1735,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 								<></>
 							)}
 							{!isLocked &&
-								((okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE && okr?.myGoalsDetails.length) ||
+								((okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE && okr?.myGoalsDetails.length && okr?.isLastStatusDraft) ||
 									(okr?.goalStatusId !== Enums.GOAL_STATUS_ARCHIVE &&
 										(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
 											isAddClicked ||

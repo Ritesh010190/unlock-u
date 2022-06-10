@@ -284,7 +284,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 				setIsUpdated(true);
 				setKRAttrDateError({
 					error: t('startDateDueDateError'),
-					helperText: t('startDateEndDateError'),
+					helperText: t('startDateDueDateError'),
 					type: 'Date',
 				});
 				setShowKr(false);

@@ -81,8 +81,8 @@ export default function AskFeedback(props) {
 					getUserById(`empId=${defaultVal}`).then((resp) => {
 						if (resp && resp.status === 200) {
 							const { data } = resp;
-							const { entity } = data;
-							onSelectedUser([entity]);
+							const { entityList } = data;
+							onSelectedUser(entityList);
 						}
 					});
 			}
@@ -545,6 +545,7 @@ export default function AskFeedback(props) {
 															{...props}
 															formData={formData}
 															customClass={'user-quick-search-type2'}
+															customId={'ask-feedback-src'}
 														/>
 													) : (
 														requestOneOnOne &&
@@ -556,6 +557,7 @@ export default function AskFeedback(props) {
 																{...props}
 																formData={formData}
 																customClass={'user-quick-search-type2'}
+																customId={'req-one-src'}
 															/>
 														)
 													)}
@@ -637,7 +639,7 @@ export default function AskFeedback(props) {
 														onClick={(event) => submitRequest(event, 2)}
 														color='primary'
 													>
-														{t('cancel')}
+														{t('cancelBtn')}
 													</Button>
 													<Button
 														className='submitBtn btn-primary'
@@ -734,7 +736,7 @@ export default function AskFeedback(props) {
 																							onClick={(event) => submitRequest(event, 2)}
 																							color='primary'
 																						>
-																							{t('cancel')}
+																							{t('cancelBtn')}
 																						</Button>
 																						<Button
 																							className='submitBtn btn-primary'
@@ -777,7 +779,7 @@ export default function AskFeedback(props) {
 																onClick={(event) => submitRequest(event, 2)}
 																color='primary'
 															>
-																{t('cancel')}
+																{t('cancelBtn')}
 															</Button>
 															<Button
 																className='submitBtn btn-primary'

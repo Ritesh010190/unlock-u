@@ -260,6 +260,7 @@ export default function okrReducer(state = INITIAL_STATE, action) {
 		case actionTypes.RESET_OKR: {
 			return {
 				...INITIAL_STATE,
+				okrMasterData: state.okrMasterData
 			};
 		}
 		case actionTypes.ARCHIVE_OKR_PENDING: {

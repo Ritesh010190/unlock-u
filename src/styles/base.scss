@@ -1018,6 +1018,9 @@ body {
 					max-height: 30px;
 					margin: 0 auto;
 					font-size: $font-size-h6;
+					img {
+						@include border-radius(100%);
+					}
 				}
 			}
 			.contributordetails-right {

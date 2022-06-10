@@ -231,6 +231,7 @@ export const DirectReportCard: React.FC<any> = (props) => {
 								data={item}
 								userDetail={userDetail}
 								t={t}
+								cardId={`card-${index}`}
 							/>
 						))}
 					</Box>
@@ -241,7 +242,7 @@ export const DirectReportCard: React.FC<any> = (props) => {
 								{t('CommonOOPS')}
 							</Typography>
 							<Typography variant='h3'>{t('allDone')}</Typography>
-							<Typography>{t('noOkr')}</Typography>
+							{/* <Typography>{t('noOkr')}</Typography> */}
 							<img width='440' alt={t('globalSearchNoRecord')} src={noRecordFound} />
 						</Box>
 					</Box>

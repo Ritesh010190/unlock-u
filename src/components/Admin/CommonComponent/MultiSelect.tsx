@@ -218,7 +218,6 @@ export const MultiSelect: React.FC<any> = (props) => {
 			},
 		}),
 	};
-
 	return (
 		<Box className={`width-100 `}>
 			<Select
@@ -251,6 +250,9 @@ export const MultiSelect: React.FC<any> = (props) => {
 				classNamePrefix={selectClassNamePrefix}
 				isClearable={false}
 				isSearchable={!disableSearch}
+				inputId={`${id || 'input-id'}`}
+				instanceId={`${id || 'input-placeholder'}`}
+
 				//menuIsOpen={true}
 			/>
 			{helperText && helperText !== '' ? <p className='MuiFormHelperText-root Mui-error'>{helperText}</p> : <></>}

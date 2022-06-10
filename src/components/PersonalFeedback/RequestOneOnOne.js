@@ -245,7 +245,7 @@ const RequestOneOnOne = (props) => {
 					onClick={(event) => submitRequest(event, 2)}
 					color='primary'
 				>
-					{t('cancel')}
+					{t('cancelBtn')}
 				</Button>
 				<Button
 					className='submitBtn btn-primary'

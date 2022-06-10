@@ -13,7 +13,8 @@ export default function Users(props) {
 				<div className='inner-area-wrapper'>
 					<div className='inner'>
 						<Typography variant='h1'>
-							{loginUser.firstName}, {t('forbiddenPrimaryMsg')}
+							{/* {loginUser.firstName} */}
+							{t('forbiddenPrimaryMsg')}
 						</Typography>
 
 						<Typography>{t('forbiddenSecondaryMsg')}</Typography>

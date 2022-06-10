@@ -326,6 +326,13 @@
 					line-height: 1.25;
 					border: 1.4px solid transparent;
 					@include border-radius(6px);
+					// &:hover {
+					// 	border: 1.4px solid $color-input-fieldLight1;
+					// }
+				}
+			}
+			.quick-hover {
+				p {
 					&:hover {
 						border: 1.4px solid $color-input-fieldLight1;
 					}

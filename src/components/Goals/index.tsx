@@ -79,6 +79,7 @@ export const Goals: React.FC<any> = (props) => {
 	let getCycle = JSON.parse(getLocalStorageItem('otherCycleObjective') || '{}');
 
 	useEffect(() => {
+		console.log('cycleId 0000----------------------', cycleId);
 		if (!currentUser) {
 			//== remove ActiveTab for alignment-map
 			removeLocalStorageItem('activeTab');
@@ -86,24 +87,25 @@ export const Goals: React.FC<any> = (props) => {
 
 		removeLocalStorageItem('showCallouts');
 		props.updateCalloutPanel('');
-
 		if (getCycle && getCycle.cycleId && getCycle.year) {
 			if (getCycle.cycleId === cycleId && props.listOkrSuccess === '') {
 				// props.getOnboardingCount();
-				props.getOkrMasterData();
-				props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
+				if (!Boolean(props?.okrMasterData)) {
+					props.getOkrMasterData();
+				}
 				fetchOkr(true);
+				// props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
+				// fetchOkr(true);
 			}
 		} else if (!getCycle?.cycleId || !getCycle) {
+			console.log('cycleId----------------------', cycleId);
 			// props.getOnboardingCount();
-			props.getOkrMasterData();
-			props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
+			if (!Boolean(props?.okrMasterData)) {
+				props.getOkrMasterData();
+			}
 			fetchOkr(true);
 		}
-		// fetchDashboardProgress();
-		{
-			!currentUser && props.isCheckinSubmitted();
-		}
+
 		if (userDetail.employeeId && cycleId && selectedYear) {
 			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			props.getDashboardProgress(data);
@@ -114,7 +116,6 @@ export const Goals: React.FC<any> = (props) => {
 			clearAllFilter();
 			setGoalDetail({});
 		};
-		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [cycleId, selectedYear, props.location]);
 
 	useEffect(() => {
@@ -151,11 +152,14 @@ export const Goals: React.FC<any> = (props) => {
 				setIsUnLockRequested(props.listOkrResult.isUnLockRequested);
 				const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 				if (props.listOkrResult.isDeltaVisible) {
-					props.getDeltaScore(data, true);
+					props.getDeltaScore(data, false);
 				}
 				if (!getLocalStorageItem('recentCalled')) {
-					props.getRecentContributordDetail(data, true);
+					props.getRecentContributordDetail(data, false);
 				}
+				!currentUser && fetchIfTeamVisible();
+				!currentUser && props.isCheckinSubmitted();
+				props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
 
 				//==== check is highlightGoal is set and goal is exits in the list
 				removeLocalStorageItem('reloadComplete');
@@ -337,7 +341,6 @@ export const Goals: React.FC<any> = (props) => {
 		if (!currentUser && userDetail && userDetail.employeeId && !isDashboard && cycleId !== 0) {
 			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			props.getDashboardDetail(data, isLoader);
-			fetchIfTeamVisible();
 		} else if (currentUser && currentUser.employeeId && cycleId !== 0) {
 			const data = `empId=${currentUser.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			props.getEmployeeViewGoals(data);
@@ -346,7 +349,6 @@ export const Goals: React.FC<any> = (props) => {
 			// added CASE: team - so that api can triggered when team-okr progress updated.
 			if (props.okrType === 'goal' || props.okrType === 'team') {
 				props.getDashboardDetail(data, isLoader);
-				fetchIfTeamVisible();
 			}
 		}
 	};
@@ -844,7 +846,10 @@ export const Goals: React.FC<any> = (props) => {
 						currentCycleEndDate={currentCycleEndDate}
 						fetchOkr={fetchOkr}
 						setMyGoalList={setMyGoalList}
-						myGoalList={myGoalList}
+						myGoalList={showArchiveList ? myArchiveGoalList : myGoalList}
+						showArchiveList={showArchiveList}
+						showHideArchiveList={showHideArchiveList}
+						setArchiveMyGoalList={setArchiveMyGoalList}
 						t={t}
 						currentUser={currentUser}
 						durationCycleDetail={durationCycleDetail}
@@ -868,9 +873,6 @@ export const Goals: React.FC<any> = (props) => {
 						setGoalDetail={setGoalDetail}
 						goalDetail={goalDetail}
 						myArchiveGoalList={myArchiveGoalList}
-						showArchiveList={showArchiveList}
-						showHideArchiveList={showHideArchiveList}
-						setArchiveMyGoalList={setArchiveMyGoalList}
 						isLocked={props.listOkrResult && props.listOkrResult.isLocked}
 						scrollTo={scrollTo}
 						isTeamTabVisible={isTeamTabVisible}

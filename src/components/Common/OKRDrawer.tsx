@@ -142,7 +142,7 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 			transitionDuration={DrawerTransitionSetting}
 		>
 			{/* {!hideCloseIcon && ( */}
-			<Button className='drawer-close-btn' onClick={handleDrawerClose}>
+			<Button className='drawer-close-btn' id='drawer-close-btn' onClick={handleDrawerClose}>
 				<RightArrowIcon />
 			</Button>
 			{/* )} */}
@@ -194,6 +194,7 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 									icon={cancelBtnIcon}
 									disabled={isCancelButtonDisabled || false}
 									className={cancelBtnClass || 'btn-link'}
+									id={'btn-cancel'}
 									text={cancelBtnText || 'Cancel'}
 									handleClick={handleCancelClick}
 								/>
@@ -210,6 +211,7 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 										icon={cancelBtnIcon}
 										disabled={isCancelButtonDisabled || false}
 										className={cancelBtnClass || 'btn-link'}
+										id={'btn-cancel'}
 										text={cancelBtnText || 'Cancel'}
 										handleClick={handleCancelClick}
 									/>
@@ -229,6 +231,7 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 											: ''
 									}
 									className='btn-primary'
+									id={'btn-save'}
 									text={saveButtonText || 'Save'}
 									handleClick={handleSaveClick}
 									//handleOver={callOutSaveButton}

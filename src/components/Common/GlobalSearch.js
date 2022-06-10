@@ -24,6 +24,7 @@ const GlobalSearch = (props) => {
 		fetchCycleUsers,
 		updateValue,
 		setUpdateValue,
+		customId,
 	} = props;
 	const { t } = useTranslation();
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
@@ -47,13 +48,13 @@ const GlobalSearch = (props) => {
 			getUserById(`empId=${defaultValue}`).then((resp) => {
 				if (resp && resp.status === 200) {
 					const { data } = resp;
-					const { entity } = data;
+					const { entityList } = data;
 					setInitial({
 						isLoading: false,
-						options: [{ ...entity }],
+						options: [{ ...entityList }],
 						query: '',
 						page: 1,
-						selected: [{ ...entity }],
+						selected: [{ ...entityList }],
 						totalCount: 1,
 					});
 				}
@@ -324,6 +325,7 @@ const GlobalSearch = (props) => {
 					placeholder={placeHolderText ? placeHolderText : t('searchPeople')}
 					selected={initial.selected}
 					labelKey={(option) => `${option.firstName} ${option.lastName}`}
+					inputProps={{ id: customId ? customId : 'src-input-field' }}
 					renderMenuItemChildren={(option, props) => {
 						if (option.length === 0) {
 							return null;

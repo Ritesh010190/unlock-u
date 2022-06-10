@@ -225,7 +225,7 @@ export const AddUser = (props) => {
 				onEscapeKeyDown={handleDrawerConfirmation}
 				onBackdropClick={handleDrawerConfirmation}
 			>
-				<IconButton className='drawer-close-btn' onClick={handleDrawerConfirmation}>
+				<IconButton className='drawer-close-btn' id='drawer-close-btn' onClick={handleDrawerConfirmation}>
 					<RightArrowIcon />
 				</IconButton>
 
@@ -441,6 +441,7 @@ export const AddUser = (props) => {
 													{...props}
 													module='addUser'
 													defaultValue={formData.reportingTo}
+													customId={'add-user-src'}
 												/>
 											</FormControl>
 										</div>

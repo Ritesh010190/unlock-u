@@ -243,7 +243,7 @@ const toDate = (eObj) => {
 	return currentDate;
 };
 
-export const request = async (path, data, method) => {
+export const request = async (path, data, method, axiosConfig) => {
 	const loginRequired = getLocalStorageItem('signInStatus');
 	const tenantId = getLocalStorageItem('TenantId');
 	let headers = {};
@@ -275,10 +275,11 @@ export const request = async (path, data, method) => {
 		url: path,
 		headers: headers,
 		data,
+		...(axiosConfig || {}),
 	});
 };
 
-export const getRequest = (path, data) => request(path, data, 'GET');
+export const getRequest = (path, data, axiosConfig) => request(path, data, 'GET', axiosConfig);
 export const postRequest = (path, data) => request(path, data, 'POST');
 export const patchRequest = (path, data) => request(path, data, 'PATCH');
 export const deleteRequest = (path, data) => request(path, data, 'DELETE');

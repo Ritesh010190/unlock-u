@@ -83,7 +83,7 @@ const TenureStepper = (props) => {
 };
 
 export default function TenureNavigation(props) {
-	const { getCycleDetails, getOrganizationObjective, cycleDetailsAction } = props;
+	const { getCycleDetails, cycleDetailsAction } = props;
 	const { t } = useTranslation();
 
 	const history = useHistory();
@@ -125,27 +125,27 @@ export default function TenureNavigation(props) {
 								setLocalStorageItem('cycleDetail', JSON.stringify(resp.data.entity));
 								setOrganizationCycle(resp.data.entity);
 								setStepperDetail(resp.data.entity);
-								if (getLocalStorageItem('LoginAs') === 'user') {
-									//== redirect to Url
-									//== if set else redirect to HOME
-									//	redirectToUrl();
-								}
-								getOrganizationObjective(`organisationId=${userDetail.organisationId}`).then((response) => {
-									if (resp.data.entity) {
-										let isPrivate = false;
-										const privateObj = response.data.entity.objectiveDetails.find(
-											(item) => item.objectiveName === 'Private'
-										);
-										if (privateObj) {
-											isPrivate = privateObj.isActive;
-										}
-										setLocalStorageItem('isPrivate', JSON.stringify(isPrivate));
-									}
-								});
+								// if (getLocalStorageItem('LoginAs') === 'user') {
+								// 	//== redirect to Url
+								// 	//== if set else redirect to HOME
+								// //	redirectToUrl();
+								// }
+								// getOrganizationObjective(`organisationId=${userDetail.organisationId}`).then((response) => {
+								// 	if (resp.data.entity) {
+								// 		let isPrivate = false;
+								// 		const privateObj = response.data.entity.objectiveDetails.find(
+								// 			(item) => item.objectiveName === 'Private'
+								// 		);
+								// 		if (privateObj) {
+								// 			isPrivate = privateObj.isActive;
+								// 		}
+								// 		setLocalStorageItem('isPrivate', JSON.stringify(isPrivate));
+								// 	}
+								// });
 							} else if (resp.data.entity && resp.data.entity.cycleStart === 'InActive') {
 								showErrorPopup();
 							}
-						} catch (err) {}
+						} catch (err) { }
 					}
 				});
 			} else {
@@ -175,8 +175,8 @@ export default function TenureNavigation(props) {
 				const goalId = redirectUrl.objectiveId;
 				const resp = await props.getUserById(data);
 				if (resp && resp.status === 200 && resp.data && resp.data.status === 200) {
-					if (resp.data.entity) {
-						setLocalStorageItem('currentUser', JSON.stringify(resp.data.entity));
+					if (resp.data.entityList) {
+						setLocalStorageItem('currentUser', JSON.stringify(resp.data.entityList));
 					}
 					setLocalStorageItem('goalType', redirectUrl.goalType);
 					setLocalStorageItem('highlightGoal', goalId);

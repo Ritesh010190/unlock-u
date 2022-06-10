@@ -64,6 +64,7 @@ const CloneRoleComponent: React.FC<CloneRoleComponentProps> = (props) => {
 									onChange={handleCloneForm}
 									icon={<BorderCheckboxIcon />}
 									checkedIcon={<CheckedIcon />}
+									id={'is-role-name'}
 								/>
 							}
 							label={t('roleNameLabel')}
@@ -77,6 +78,7 @@ const CloneRoleComponent: React.FC<CloneRoleComponentProps> = (props) => {
 									onChange={handleCloneForm}
 									icon={<BorderCheckboxIcon />}
 									checkedIcon={<CheckedIcon />}
+									id={'is-role-des'}
 								/>
 							}
 							label={t('roleDescriptionLabel')}
@@ -89,6 +91,7 @@ const CloneRoleComponent: React.FC<CloneRoleComponentProps> = (props) => {
 									onChange={handleCloneForm}
 									icon={<BorderCheckboxIcon />}
 									checkedIcon={<CheckedIcon />}
+									id={'is-permission'}
 								/>
 							}
 							label={t('PermissionsText')}
@@ -121,10 +124,10 @@ const CloneRoleComponent: React.FC<CloneRoleComponentProps> = (props) => {
 					</Grid>
 				</Box>
 				<Box className='action-btn'>
-					<Button className='btn-link' onClick={handleCloseModal}>
+					<Button className='btn-link' onClick={handleCloseModal} id='cancel-btn'>
 						{t('cancelBtn')}
 					</Button>
-					<Button className='btn-primary' onClick={(e) => handleCloneSubmit(e, cloneObj, modalOpen)}>
+					<Button id='clone-btn' className='btn-primary' onClick={(e) => handleCloneSubmit(e, cloneObj, modalOpen)}>
 						{t('clone')}
 					</Button>
 				</Box>

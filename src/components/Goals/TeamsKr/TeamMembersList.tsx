@@ -332,6 +332,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 												fetchCycleUsers={true}
 												placeHolderText={t('SearchTeamMembers')}
 												customClass={'user-quick-search-type2'}
+												customId={'team-member-src'}
 											/>
 										</Box>
 										<Box className='teams-nested-list'>

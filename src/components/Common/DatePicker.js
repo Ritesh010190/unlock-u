@@ -38,10 +38,10 @@ export default function DatePicker(props) {
 							type === 'createGoal'
 								? t('okrDuedateTooltip')
 								: type === 'createKr'
-									? t('krDuedateTooltip')
-									: type === 'goal' && props.name === 'dueDate'
-										? t('dueDateHelpText')
-										: t('startDateHelpText')
+								? t('krDuedateTooltip')
+								: type === 'goal' && props.name === 'dueDate'
+								? t('dueDateHelpText')
+								: t('startDateHelpText')
 						}
 						classes={type === 'createKr' ? { popper: 'tooltip-layout3' } : {}}
 					>
@@ -103,7 +103,7 @@ export default function DatePicker(props) {
 				format={format}
 				id={createUUID()}
 				key={createUUID()}
-				label={showLabel === false ? t('startDateLabel') : t('commonDueDate')}
+				label={showLabel === false ? t('startDateLabel') : t('dueDate')}
 				value={value ? value : null}
 				onChange={(e) => handleDateChange(e, name)}
 				keyboardIcon={<CalenderIcon />}

@@ -67,9 +67,9 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 	const userDetail: any = getUserDetails();
 
 	useEffect(() => {
-		if (type === 3) {
-			fetchOkrForCurrentUser();
-		}
+		// if (type === 3) {
+		// 	fetchOkrForCurrentUser();
+		// }
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [type]);
 
@@ -535,6 +535,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 						<Box className='drawer-input-field helperText-bottom'>
 							<TextField
 								value={krContributorDetail?.objectiveName || ''}
+								id={'obj-name-field'}
 								onChange={(event: any) => {
 									const { value } = event.target;
 									setKRContributorDetail({ ...krContributorDetail, objectiveName: value });
@@ -567,6 +568,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 					<Box className='drawer-input-field helperText-bottom'>
 						<TextField
 							value={krContributorDetail.keyResult}
+							id={'key-result-field'}
 							onChange={(event: any) => {
 								const { value } = event.target;
 								setKRContributorDetail({ ...krContributorDetail, keyResult: value });
@@ -680,6 +682,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 						<Box display='flex'>
 							<OKRButton
 								className={`measure-btn active`}
+								id={`measure-btn-${selectedMetric && selectedMetric?.name}`}
 								icon={
 									selectedMetric && selectedMetric?.name === 'Percentage' ? (
 										<PercentageIcon />
@@ -707,6 +710,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 											disabled={krContributorDetail?.isAddedNew ? false : true}
 											value={krContributorDetail.startValue || ''}
 											className='current-value helperText-bottom'
+											id='kr-contributor-start-value'
 											label={t('current')}
 											placeholder={keyData.currencyId === 1 ? '0' : '0'}
 											fullWidth
@@ -762,6 +766,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 											disabled={krContributorDetail?.isAddedNew ? false : true}
 											value={krContributorDetail.targetValue || ''}
 											className='target-value helperText-bottom'
+											id='kr-contributor-target-value'
 											label={t('target')}
 											placeholder={keyData.currencyId === 1 ? '0' : '0'}
 											fullWidth
@@ -819,6 +824,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 						<TextField
 							className='kr-text-field'
 							value={krContributorDetail?.krAssignerMessage}
+							id='kr-assign-msg'
 							onChange={(event: any) => {
 								const { value } = event.target;
 								setKRContributorDetail({ ...krContributorDetail, krAssignerMessage: value });

@@ -137,6 +137,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 			let submitCheckIn = await props.updateCheckInData(setCheckInDataCopy);
 			if (submitCheckIn.data.status === Enums.STATUS_SUCCESS) {
 				handleAPImessages(submitCheckIn.data.messageList, 'success');
+				props.isCheckinSubmitted();
 				getCheckInDates();
 				setIsEdit(false);
 			}
@@ -261,6 +262,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 						customClass={'user-quick-search-type2'}
 						placeHolderText={t('searchPeopleText')}
 						onSelectedUser={onSelectedUser}
+						customId={'weekly-checkins-src'}
 					/>
 					<MembersList
 						{...props}
