@@ -708,9 +708,8 @@ export const OkrListing: React.FC<any> = (props) => {
 			((type === 1 && textValue !== dataBeforeEdit.objectiveName) ||
 				(type === 2 && textValue !== dataBeforeEdit.keyDescription))
 		) {
-			
 			setCurrentEditedObjective({ okr, kr, type, updatedDescription: textValue });
-			updateName(e, okr,type,kr,textValue);
+			updateName(e, okr, type, kr, textValue);
 			setNextEditedObjective({
 				okr: null,
 				kr: null,
@@ -1747,7 +1746,7 @@ export const OkrListing: React.FC<any> = (props) => {
 								{...props}
 							/>
 							{!showAddGoal && (
-								<Box className='goal-okr-filter'>
+								<Box className='goal-okr-filter alignment-map-filter'>
 									{showArchiveList && myArchiveGoalList.length > 0 ? getFilter() : !showArchiveList && getFilter()}
 								</Box>
 							)}
