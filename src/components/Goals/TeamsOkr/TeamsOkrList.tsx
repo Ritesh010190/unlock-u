@@ -701,7 +701,7 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 			const data = items.map((ele: any, index: number) => {
 				const goalType = ele.assignmentTypeId === 1 ? 1 : 2;
 				const goalId = ele.assignmentTypeId === 1 ? ele.goalKeyId : ele.goalObjectiveId;
-				return { goalId, sequence: index, goalType, goalCycleId: currentCycleId };
+				return { goalId, sequence: index, goalType, goalCycleId: cycleId };
 			});
 			props.updateSequence(data);
 			setMyGoalList(items);

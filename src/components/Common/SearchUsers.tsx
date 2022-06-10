@@ -55,13 +55,13 @@ export const SearchUsers: React.FC<any> = (props) => {
 			getUserById(`empId=${defaultValue}`).then((resp: any) => {
 				if (resp && resp.status === 200) {
 					const { data } = resp;
-					const { entity } = data;
+					const { entityList } = data;
 					setInitial({
 						isLoading: false,
-						options: [{ ...entity }],
+						options: [{ ...entityList }],
 						query: '',
 						page: 1,
-						selected: [{ ...entity }],
+						selected: [{ ...entityList }],
 						totalCount: 1,
 					});
 				}
