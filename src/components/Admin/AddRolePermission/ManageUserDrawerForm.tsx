@@ -164,20 +164,22 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 														<>
 															<ListItem className='user-col3'>
 																<Box className='chip-group'>
-																	<Chip
-																		className={item.isIndividualPermission ? 'chip chip-star' : 'chip'}
-																		label={
-																			<>
-																				{roleData?.roleName}{' '}
-																				{item.isIndividualPermission && (
-																					<sup>
-																						<StarIcon />
-																					</sup>
-																				)}
-																			</>
-																		}
-																		component='h2'
-																	/>
+																	{roleData?.roleName && (
+																		<Chip
+																			className={item.isIndividualPermission ? 'chip chip-star' : 'chip'}
+																			label={
+																				<>
+																					{roleData?.roleName}
+																					{item.isIndividualPermission && (
+																						<sup>
+																							<StarIcon />
+																						</sup>
+																					)}
+																				</>
+																			}
+																			component='h2'
+																		/>
+																	)}
 																</Box>
 															</ListItem>
 															<ListItem className='user-col4'>
@@ -206,7 +208,7 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 										)}
 									</Fragment>
 								))}
-								{currentRole && currentRole?.totalPages !== pageIndex && (
+								{currentRole && currentRole?.totalPages !== pageIndex && roleData?.roleId > 0 && (
 									<Box className='alignCenter' display={'flex'} justifyContent={'center'}>
 										<OKRButton
 											id='load-more'
