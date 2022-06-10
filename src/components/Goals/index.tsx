@@ -79,6 +79,7 @@ export const Goals: React.FC<any> = (props) => {
 	let getCycle = JSON.parse(getLocalStorageItem('otherCycleObjective') || '{}');
 
 	useEffect(() => {
+		console.log('cycleId 0000----------------------', cycleId);
 		if (!currentUser) {
 			//== remove ActiveTab for alignment-map
 			removeLocalStorageItem('activeTab');
@@ -97,6 +98,7 @@ export const Goals: React.FC<any> = (props) => {
 				// fetchOkr(true);
 			}
 		} else if (!getCycle?.cycleId || !getCycle) {
+			console.log('cycleId----------------------', cycleId);
 			// props.getOnboardingCount();
 			if (!Boolean(props?.okrMasterData)) {
 				props.getOkrMasterData();
@@ -114,7 +116,6 @@ export const Goals: React.FC<any> = (props) => {
 			clearAllFilter();
 			setGoalDetail({});
 		};
-		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [cycleId, selectedYear, props.location]);
 
 	const fetchDashboardProgress = () => {
@@ -307,6 +308,7 @@ export const Goals: React.FC<any> = (props) => {
 	/** fetch Okr */
 	const fetchOkr = (isLoader: boolean) => {
 		setGoalDetail({});
+		console.log(userDetail, isDashboard);
 		if (!currentUser && userDetail && userDetail.employeeId && !isDashboard && cycleId !== 0) {
 			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			props.getDashboardDetail(data, isLoader);
