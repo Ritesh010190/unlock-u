@@ -379,7 +379,7 @@ export default function CreateOrganization(props) {
 				onEscapeKeyDown={handleDrawerConfirmation}
 				onBackdropClick={handleDrawerConfirmation}
 			>
-				<IconButton className='drawer-close-btn' onClick={handleDrawerConfirmation}>
+				<IconButton className='drawer-close-btn' id='drawer-close-btn' onClick={handleDrawerConfirmation}>
 					<RightArrowIcon />
 				</IconButton>
 				<div className='okr-drawer-area create-org-area'>
@@ -428,6 +428,7 @@ export default function CreateOrganization(props) {
 													defaultValue={createType === 'editOrg' ? orgData.organisationLeader : ''}
 													updateValue={updateValue}
 													setUpdateValue={setUpdateValue}
+													customId={'create-org-src'}
 												/>
 											</FormControl>
 											{((currentItem && currentItem.parentId === 0) || createType === 'addOrg') && (

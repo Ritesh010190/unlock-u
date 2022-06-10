@@ -9,6 +9,9 @@ body {
 		height: 30px;
 		text-transform: uppercase;
 		border: 1.4px solid $color-bg-teamstag;
+		img {
+			@include border-radius(100%);
+		}
 		&.avatar-default-grey {
 			background: $color-hover;
 			border: 1px solid $color-white;
@@ -25,11 +28,17 @@ body {
 			height: 30px;
 			@include border-radius(168px);
 			font-size: $font-size-h5;
+			img {
+				@include border-radius(168px);
+			}
 		}
 		&.team-avatar-small {
 			width: 31px;
 			height: 24px;
 			@include border-radius(168px);
+			img {
+				@include border-radius(168px);
+			}
 			&.all-team {
 				background: $color-bg-teamstag;
 				svg {

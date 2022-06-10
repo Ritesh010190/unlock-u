@@ -29,6 +29,7 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 			<Box className='drawer-input-field add-user-field'>
 				<OKRButton
 					className='add-btn2'
+					id={'add-member-btn'}
 					handleClick={handleAssignModal}
 					icon={<AddIconSvg />}
 					color='primary'
@@ -42,6 +43,7 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 				<Box className='drawer-input-field drawer-user-search-field'>
 					<TextField
 						className='user-search-field'
+						id='user-src-field'
 						placeholder={t('searchMember')}
 						fullWidth
 						onChange={searchUser}
@@ -75,6 +77,7 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 											variant='body2'
 											className={`sort-title ${props.sortOrder === 'asc' ? 'desc' : ''}`}
 											onClick={handleSortManageUsers}
+											id='sort-name'
 										>
 											<span className='sortable-label'>
 												<span className='txt-wrap'>
@@ -84,7 +87,7 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 										</Typography>
 									</ListItem>
 									<ListItem className='user-col2'>
-										<Typography variant='body2' className={'sort-title'}>
+										<Typography variant='body2' className={'sort-title'} id='sort-email'>
 											<span className={`sortable-label `}>
 												<span className='txt-wrap'>{t('emailLabel')}</span>
 											</span>
@@ -93,7 +96,7 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 									{props.view !== 'editOrganisation' && props.view !== 'editTeam' && (
 										<>
 											<ListItem className='user-col3'>
-												<Typography variant='body2' className={'sort-title'}>
+												<Typography variant='body2' className={'sort-title'} id='sort-role'>
 													<span className={`sortable-label `}>
 														<span className='txt-wrap'>{t('roleLabel')}</span>
 													</span>
@@ -108,7 +111,11 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 								{assignedUser.map((item: any, index: number) => (
 									<Fragment>
 										{!item.isRemoved && (
-											<Box className='users-list-row' key={`selectedUser${item.employeeId}`}>
+											<Box
+												className='users-list-row'
+												key={`selectedUser${item.employeeId}`}
+												id={`selected-user-${item.employeeId}`}
+											>
 												<List component='ul' disablePadding>
 													<ListItem className='user-col1'>
 														<Box className='user-info'>
@@ -157,20 +164,22 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 														<>
 															<ListItem className='user-col3'>
 																<Box className='chip-group'>
-																	<Chip
-																		className={item.isIndividualPermission ? 'chip chip-star' : 'chip'}
-																		label={
-																			<>
-																				{roleData?.roleName}{' '}
-																				{item.isIndividualPermission && (
-																					<sup>
-																						<StarIcon />
-																					</sup>
-																				)}
-																			</>
-																		}
-																		component='h2'
-																	/>
+																	{roleData?.roleName && (
+																		<Chip
+																			className={item.isIndividualPermission ? 'chip chip-star' : 'chip'}
+																			label={
+																				<>
+																					{roleData?.roleName}
+																					{item.isIndividualPermission && (
+																						<sup>
+																							<StarIcon />
+																						</sup>
+																					)}
+																				</>
+																			}
+																			component='h2'
+																		/>
+																	)}
 																</Box>
 															</ListItem>
 															<ListItem className='user-col4'>
@@ -199,9 +208,14 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 										)}
 									</Fragment>
 								))}
-								{currentRole && currentRole?.totalPages !== pageIndex && (
+								{currentRole && currentRole?.totalPages !== pageIndex && roleData?.roleId > 0 && (
 									<Box className='alignCenter' display={'flex'} justifyContent={'center'}>
-										<OKRButton className='btn-link' handleClick={loadMoreUser} text={'Load More...'}></OKRButton>
+										<OKRButton
+											id='load-more'
+											className='btn-link'
+											handleClick={loadMoreUser}
+											text={'Load More...'}
+										></OKRButton>
 									</Box>
 								)}
 							</Box>

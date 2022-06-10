@@ -59,6 +59,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 	const currentUser: any = getCurrentUserDetails();
 	const { employeeId }: any = getUserDetails();
 	const [showChips, setShowChips] = useState<boolean>(false);
+	const [prevCycleMsg, setPrevCycleMsg] = useState<boolean>(false);
 
 	const updateProgress = async (goalKeyId: number, assignmentTypeId: number, value: number, year: number) => {
 		const selectedYear = getLocalStorageItem('year') || year;
@@ -106,7 +107,13 @@ export const AlignmentListing: React.FC<any> = (props) => {
 			fetchDirectsReportsMap();
 		}
 	}, [directReportSortBy]);
-
+	useEffect(() => {
+		if (currentCycleId === cycleId) {
+			setPrevCycleMsg(false);
+		} else if (currentCycleId !== cycleId) {
+			setPrevCycleMsg(true);
+		}
+	}, [currentCycleId, cycleId]);
 	const makeFilter = () => {
 		let filters = alignmentFilterData.length
 			? alignmentFilterData
@@ -349,7 +356,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 										year={year}
 										highlightGoalId={highlightGoalId}
 										setHighlightGoalId={setHighlightGoalId}
-										isLocked={props.listOkrResult && props.listOkrResult.isLocked}
+										isLocked={props.alignResult && props.alignResult.isLocked}
 										setDataUpdated={setDataUpdated}
 										setIsSaveDisabled={setIsSaveDisabled}
 										showChips={showChips}
@@ -371,7 +378,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 														{t('CommonOOPS')}
 													</Typography>
 													<Typography variant='h3'>{t('allDone')}</Typography>
-													<Typography>{t('noOkr')}</Typography>
+													{/* <Typography>{t('noOkr')}</Typography> */}
 													<img width='440' alt={t('globalSearchNoRecord')} src={noRecordFound} />
 												</Box>
 											</Box>
@@ -385,8 +392,17 @@ export const AlignmentListing: React.FC<any> = (props) => {
 														alt='WelcomeImage'
 														imagePath={AlignmentImage}
 													/>
-													<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
-													<Typography>{t('myGoalNoDataMsg2')}</Typography>
+													{prevCycleMsg ? (
+														<>
+															<Typography variant='h2'>{t('NoRecord')}</Typography>
+															<Typography className='no-record-max'>{t('pastCycleNotFoundText')}</Typography>
+														</>
+													) : (
+														<>
+															<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
+															<Typography>{t('myGoalNoDataMsg2')}</Typography>
+														</>
+													)}
 												</Box>
 											</Box>
 										)}
@@ -423,7 +439,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 														{t('CommonOOPS')}
 													</Typography>
 													<Typography variant='h3'>{t('allDone')}</Typography>
-													<Typography>{t('noOkr')}</Typography>
+													{/* <Typography>{t('noOkr')}</Typography> */}
 													<img width='440' alt={t('globalSearchNoRecord')} src={noRecordFound} />
 												</Box>
 											</Box>
@@ -437,8 +453,17 @@ export const AlignmentListing: React.FC<any> = (props) => {
 														alt='WelcomeImage'
 														imagePath={AlignmentImage}
 													/>
-													<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
-													<Typography>{t('myGoalNoDataMsg2')}</Typography>
+													{prevCycleMsg ? (
+														<>
+															<Typography variant='h2'>{t('NoRecord')}</Typography>
+															<Typography className='no-record-max'>{t('pastCycleNotFoundText')}</Typography>
+														</>
+													) : (
+														<>
+															<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
+															<Typography>{t('myGoalNoDataMsg2')}</Typography>
+														</>
+													)}
 												</Box>
 											</Box>
 										)}
@@ -473,7 +498,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 														{t('CommonOOPS')}
 													</Typography>
 													<Typography variant='h3'>{t('allDone')}</Typography>
-													<Typography>{t('noOkr')}</Typography>
+													{/* <Typography>{t('noOkr')}</Typography> */}
 													<img width='440' alt={t('globalSearchNoRecord')} src={noRecordFound} />
 												</Box>
 											</Box>
@@ -487,8 +512,17 @@ export const AlignmentListing: React.FC<any> = (props) => {
 														alt='WelcomeImage'
 														imagePath={AlignmentImage}
 													/>
-													<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
-													<Typography>{t('myGoalNoDataMsg2')}</Typography>
+													{prevCycleMsg ? (
+														<>
+															<Typography variant='h2'>{t('NoRecord')}</Typography>
+															<Typography className='no-record-max'>{t('pastCycleNotFoundText')}</Typography>
+														</>
+													) : (
+														<>
+															<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
+															<Typography>{t('myGoalNoDataMsg2')}</Typography>
+														</>
+													)}
 												</Box>
 											</Box>
 										)}
@@ -523,7 +557,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 														{t('CommonOOPS')}
 													</Typography>
 													<Typography variant='h3'>{t('allDone')}</Typography>
-													<Typography>{t('noOkr')}</Typography>
+													{/* <Typography>{t('noOkr')}</Typography> */}
 													<img width='440' alt={t('globalSearchNoRecord')} src={noRecordFound} />
 												</Box>
 											</Box>
@@ -537,8 +571,17 @@ export const AlignmentListing: React.FC<any> = (props) => {
 														alt='WelcomeImage'
 														imagePath={AlignmentImage}
 													/>
-													<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
-													<Typography>{t('myGoalNoDataMsg2')}</Typography>
+													{prevCycleMsg ? (
+														<>
+															<Typography variant='h2'>{t('NoRecord')}</Typography>
+															<Typography className='no-record-max'>{t('pastCycleNotFoundText')}</Typography>
+														</>
+													) : (
+														<>
+															<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
+															<Typography>{t('myGoalNoDataMsg2')}</Typography>
+														</>
+													)}
 												</Box>
 											</Box>
 										)}
@@ -631,8 +674,17 @@ export const AlignmentListing: React.FC<any> = (props) => {
 														alt='WelcomeImage'
 														imagePath={AlignmentImage}
 													/>
-													<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
-													<Typography>{t('myGoalNoDataMsg2')}</Typography>
+													{prevCycleMsg ? (
+														<>
+															<Typography variant='h2'>{t('NoRecord')}</Typography>
+															<Typography className='no-record-max'>{t('pastCycleNotFoundText')}</Typography>
+														</>
+													) : (
+														<>
+															<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
+															<Typography>{t('myGoalNoDataMsg2')}</Typography>
+														</>
+													)}
 												</Box>
 											</Box>
 										)}
@@ -652,8 +704,17 @@ export const AlignmentListing: React.FC<any> = (props) => {
 												alt='WelcomeImage'
 												imagePath={AlignmentImage}
 											/>
-											<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
-											<Typography>{t('myGoalNoDataMsg2')}</Typography>
+											{prevCycleMsg ? (
+												<>
+													<Typography variant='h2'>{t('NoRecord')}</Typography>
+													<Typography className='no-record-max'>{t('pastCycleNotFoundText')}</Typography>
+												</>
+											) : (
+												<>
+													<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
+													<Typography>{t('myGoalNoDataMsg2')}</Typography>
+												</>
+											)}
 										</Box>
 									</Box>
 								) : (
@@ -663,7 +724,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 												{t('NoRecord')}
 											</Typography>
 											<Typography variant='h3'>{t('allDone')}</Typography>
-											<Typography>{t('noOkr')}</Typography>
+											{/* <Typography>{t('noOkr')}</Typography> */}
 											<img width='440' alt={t('globalSearchNoRecord')} src={noRecordFound} />
 										</Box>
 									</Box>

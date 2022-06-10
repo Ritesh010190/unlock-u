@@ -347,7 +347,7 @@ export default function CreateChild(props) {
 				onEscapeKeyDown={handleDrawerConfirmation}
 				onBackdropClick={handleDrawerConfirmation}
 			>
-				<IconButton className='drawer-close-btn' onClick={handleDrawerConfirmation}>
+				<IconButton className='drawer-close-btn' id='drawer-close-btn' onClick={handleDrawerConfirmation}>
 					<RightArrowIcon />
 				</IconButton>
 				<div className='okr-drawer-area'>
@@ -410,6 +410,7 @@ export default function CreateChild(props) {
 											defaultValue={createType === 'editChild' ? orgData.leaderId : ''}
 											updateValue={updateValue}
 											setUpdateValue={setUpdateValue}
+											customId={'org-src'}
 										/>
 									</FormControl>
 									<div className='users-fields'>

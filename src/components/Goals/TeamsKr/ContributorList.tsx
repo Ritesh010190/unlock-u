@@ -366,7 +366,7 @@ export const ContributorList: React.FC<any> = (props) => {
 														<Typography variant='body2'>{t('startTarget')}</Typography>
 													</ListItem>
 													<ListItem className='user-col3'>
-														<Typography variant='body2'>{t('commonDueDate')}</Typography>
+														<Typography variant='body2'>{t('dueDate')}</Typography>
 													</ListItem>
 												</List>
 											</Box>
@@ -374,10 +374,10 @@ export const ContributorList: React.FC<any> = (props) => {
 											<Box className='kr-contributor-list-content'>
 												{selectedUsersData.length > 0 &&
 													selectedUsersData.map((selectedUser: any, index: number) => (
-														<Box className='kr-contributor-list-row'>
+														<Box className='kr-contributor-list-row' id={`kr-contributor-list-${index}`}>
 															<Box>
 																<List component='ul'>
-																	<ListItem className='user-col1'>
+																	<ListItem className='user-col1' id={`kr-contributor-list-${index}`}>
 																		<Box className='user-info'>
 																			<Box className='user-img'>
 																				{selectedUser && selectedUser.imagePath ? (
@@ -508,6 +508,7 @@ export const ContributorList: React.FC<any> = (props) => {
 																						(selectedUser.targetValue === 0 || selectedUser.targetValue === '')) ? (
 																						<OKRButton
 																							className='target-btn'
+																							id='target-btn'
 																							disabled={false}
 																							icon={<AddIconSvg />}
 																							text={t('target')}
@@ -518,6 +519,7 @@ export const ContributorList: React.FC<any> = (props) => {
 																					) : (
 																						<OKRButton
 																							className={'edit-btn'}
+																							id='edit-btn'
 																							icon={<EditIcon />}
 																							title={
 																								!getLocalStorageItem('showCallouts') || anchorElCallouts === null
@@ -581,7 +583,7 @@ export const ContributorList: React.FC<any> = (props) => {
 																		ref={index === 0 ? inputRefcommonDueDate : inputRefcommonDueDateOther}
 																	>
 																		<Box className='date-settings'>
-																			<Box className='calender-date'>
+																			<Box className='calender-date helperText-bottom'>
 																				{/*getMonthDate(selectedUser.dueDate)*/}
 																				<DueDateInput data={selectedUser} valueChanged={valueChanged} />
 																			</Box>
@@ -661,6 +663,7 @@ export const CurrentInputValue = (props: any) => {
 	return (
 		<TextField
 			className='current-value'
+			id='current-value'
 			label={'Start'}
 			placeholder={props.selectedMetricDetail.selectedMetric.metricId === 2 ? '0' : '0'}
 			value={props.data['startValue']}
@@ -701,6 +704,7 @@ export const TargetInputValue = (props: any) => {
 	return (
 		<TextField
 			className='target-value'
+			id='target-value'
 			label={'Target'}
 			placeholder={props.selectedMetricDetail.selectedMetric.metricId === 2 ? '0' : '0'}
 			value={props.data['targetValue']}
@@ -755,7 +759,7 @@ export const DueDateInput = (props: any) => {
 			handleDateChange={(date: any) => {
 				valueChanged(date, 'dueDate', 'date');
 			}}
-			minDate={new Date(props.data['startDate'] || new Date())}
+			minDate={new Date().setDate((new Date()).getDate() + 1)}
 			maxDate={new Date(props.data['dueDate'] || new Date())}
 			error={props.data['invalid'] && props.data['invalid']['dueDate'] ? true : false}
 			helperText={props.data['invalid'] && props.data['invalid']['dueDate'] ? props.data['invalid']['dueDate'] : ''}

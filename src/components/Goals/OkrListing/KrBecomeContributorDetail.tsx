@@ -229,6 +229,7 @@ export const KrBecomeContributorDetail: React.FC<any> = (props) => {
 											setIsAcceptKRFormUpdated(true);
 										}}
 										className='current-value'
+										id={'start-value'}
 										label='Current'
 										placeholder='0'
 										fullWidth
@@ -265,6 +266,7 @@ export const KrBecomeContributorDetail: React.FC<any> = (props) => {
 											setIsAcceptKRFormUpdated(true);
 										}}
 										className='target-value'
+										id={'target-value'}
 										label='Target'
 										placeholder='0'
 										fullWidth

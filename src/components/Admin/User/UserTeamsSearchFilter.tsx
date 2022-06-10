@@ -78,16 +78,19 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 		}
 	}, [allOrganisations]);
 
-	const updateOrganisation = () => {
-		let addCheck = allOrganisations.map((item: any) => {
+	const updateOrg = (orgs: any) => {
+		let result = allOrganisations.map((item: any) => {
 			return {
 				...item,
-				isChecked: false,
+				isChecked: (orgs.find((org: any) => org.teamId === item.teamId) || {}).isChecked || false,
 			};
 		});
+		return _.orderBy(result, 'isChecked', ['desc']);
+	};
 
-		setOrganisations(addCheck);
-		setOrganisationsCopy(JSON.parse(JSON.stringify(addCheck)));
+	const updateOrganisation = () => {
+		setOrganisations(updateOrg);
+		setOrganisationsCopy(updateOrg);
 	};
 
 	const getOrganisations = () => {
@@ -230,7 +233,7 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 			<span className='sortable-label'>
 				<span onClick={handleToggleFilter}>
 					<span className='txt-wrap'>{t('teamLabel')}</span>
-					<OKRButton className='team-filter-btn' icon={<BottomArrowIcon />} />
+					<OKRButton className='team-filter-btn' id='team-filter-btn' icon={<BottomArrowIcon />} />
 				</span>
 			</span>
 			{openFilter ? (
@@ -240,6 +243,7 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 							<Box className='sorting-options'>
 								<List disablePadding>
 									<ListItem
+										id='sort-atoz-label'
 										onClick={(e) => {
 											sortTeams(e, 'team', 'asc');
 											setSortOrder('asc');
@@ -254,6 +258,7 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 										</ListItemText>
 									</ListItem>
 									<ListItem
+										id='sort-ztoa-label'
 										onClick={(e) => {
 											sortTeams(e, 'team', 'desc');
 											setSortOrder('desc');
@@ -274,6 +279,7 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 							<Box className='team-search-bar'>
 								<TextField
 									className='team-search-field'
+									id='team-src-field'
 									fullWidth
 									InputProps={{
 										startAdornment: (
@@ -300,6 +306,7 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 
 										<OKRButton
 											className='cancle-btn'
+											id='cancel-btn'
 											text={t('clearSelectedItems')}
 											handleClick={(e) => handleClearAllOrg(e)}
 										/>
@@ -310,6 +317,7 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 								{!noRecord && (
 									<OKRButton
 										className='search-btn-dummy'
+										id={'apply-btn'}
 										handleClick={(e) => searchUserByOrganisation(e)}
 										text={'Apply'}
 									/>
@@ -320,13 +328,14 @@ export const UserTeamSearchFilter: React.FC<any> = (props) => {
 									{organisations &&
 										organisations.length > 0 &&
 										organisations.map((organisation: any, index: any) => (
-											<ListItem component='div' key={index}>
+											<ListItem component='div' key={index} id={`team-list-${index}`}>
 												<ListItemIcon>
 													<Checkbox
 														onChange={(e) => handleOrganisationCheck(e, organisation.teamId)}
 														checked={organisation.isChecked || false}
 														icon={<BorderCheckboxIcon />}
 														checkedIcon={<CheckedIcon />}
+														id={`org-checkbox-${index}`}
 													/>
 												</ListItemIcon>
 												<ListItemText className='team-details' disableTypography>

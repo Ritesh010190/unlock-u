@@ -728,6 +728,7 @@ export const PageFormSection = (props: any) => {
 					<Box className='kr-metrics-fileds-inner'>
 						<TextField
 							className='current-value'
+							id={'start-value'}
 							label={'Current'}
 							placeholder={props.selectedMetricDetail.selectedMetric.metricId === 2 ? '0' : '0'}
 							value={props.data['startValue']}
@@ -766,6 +767,7 @@ export const PageFormSection = (props: any) => {
 						</Box>
 						<TextField
 							className='target-value'
+							id={'target-date'}
 							label={'Target'}
 							placeholder={props.selectedMetricDetail.selectedMetric.metricId === 2 ? '0' : '0'}
 							value={props.data['targetValue']}

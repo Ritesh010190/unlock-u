@@ -24,7 +24,7 @@ function SimpleDialog(props) {
 			open={aboutUsOpen}
 			className='about-main-wrapper'
 		>
-			<Link className='close-icon-right' onClick={(e) => openAboutUs(e, false)}>
+			<Link id='close-icon' className='close-icon-right' onClick={(e) => openAboutUs(e, false)}>
 				<CloseIcon />
 			</Link>
 			<div className='about-us-wrapper'>
@@ -41,11 +41,11 @@ function SimpleDialog(props) {
 							&copy; {currentYear} {t('infoproRights')}
 						</Typography>
 						<p>
-							<Link target='_blank' to='/terms-of-use'>
+							<Link id='terms-of-use' target='_blank' to='/terms-of-use'>
 								{t('licenseTerms')}
 							</Link>
 							<span className='seprator'>|</span>
-							<Link target='_blank' to='/privacy-policy'>
+							<Link id='privacy-policy' target='_blank' to='/privacy-policy'>
 								{t('privacyPolicy')}
 							</Link>
 						</p>

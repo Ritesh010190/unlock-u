@@ -178,10 +178,15 @@
 					cursor: pointer;
 					display: inline-flex;
 					@include align-items(center);
-					padding: 0.7em;
 					@include border-radius(50%);
-					&:hover {
-						background-color: rgba(0, 0, 0, 0.04);
+					span {
+						display: inline-flex;
+						@include align-items(center);
+						padding: 0.7em;
+						@include border-radius(50%);
+						&:hover {
+							background-color: rgba(0, 0, 0, 0.04);
+						}
 					}
 				}
 			}

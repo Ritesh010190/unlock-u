@@ -27,6 +27,7 @@ export const EditNotes: React.FC<any> = (props) => {
 		<>
 			<AddText
 				{...props}
+				setId={'notes-tab-edit'}
 				tabSelected={3}
 				showEditor={showEditEditor}
 				setShowEditor={(val: any) => {

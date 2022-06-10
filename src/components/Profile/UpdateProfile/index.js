@@ -116,6 +116,7 @@ export default function UpdateProfile(props) {
 									className='profile-image-wrapper'
 									style={{ cursor: 'pointer' }}
 									onClick={(event) => showImageEditor(event, true)}
+									id={'profile-user-avatar'}
 								>
 									<Avatar
 										id='profile-avatar'
@@ -207,12 +208,12 @@ export default function UpdateProfile(props) {
 								</Box>
 							</Box>
 
-							<Box className='drawer-form-fields-group'>
+							<Box className='drawer-form-fields-group profile-contact-details'>
 								<Box className='details-wrapper field-head'>
 									<Typography className='title' variant='h4'>
 										{t('contactDetails')}
 									</Typography>
-									<Box onClick={() => changeReadOnlyMode(false)} className='edit-details-wrapper'>
+									<Box onClick={() => changeReadOnlyMode(false)} className='edit-details-wrapper' id='edit-details'>
 										<EditIcon />
 										<span className='underlined-text'>{t('editDetails')}</span>
 									</Box>
@@ -223,7 +224,7 @@ export default function UpdateProfile(props) {
 										<PhoneInput
 											international
 											limitMaxLength={true}
-											placeholder={t('phoneNumberPlaceholder')}
+											placeholder={t('phoneNumberLabel')}
 											value={formData.phoneNumber}
 											onChange={(value) => changePhoneNumber(value)}
 											disabled={isReadOnlyMode}

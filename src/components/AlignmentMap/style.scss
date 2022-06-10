@@ -698,6 +698,11 @@
 					cursor: pointer;
 				}
 			}
+			.MuiAvatar-root {
+				img {
+					@include border-radius(100%);
+				}
+			}
 		}
 		.cycleProgress {
 			@include flex;
@@ -772,6 +777,9 @@
 						margin-top: 0;
 						&.contributor-owner {
 							margin-right: 0;
+						}
+						img {
+							@include border-radius(100%);
 						}
 					}
 					.contributor-list {
@@ -1259,6 +1267,13 @@
 		// 	background: $otherColor53;
 		// 	color: $otherColor54 !important;
 		// }
+		.contributors {
+			.MuiAvatar-root {
+				img {
+					@include border-radius(100%);
+				}
+			}
+		}
 	}
 	&.people-compact-view {
 		.people-view-card-inner {
@@ -1485,6 +1500,14 @@
 		top: -1em;
 		left: 0px;
 		@include transition-default;
+	}
+	.user-info {
+		@include align-items(center);
+		.user-img {
+			.MuiAvatar-root {
+				margin-top: 0px;
+			}
+		}
 	}
 }
 .alignment-direct-reports-tab,
@@ -1724,7 +1747,7 @@
 			cursor: default;
 		}
 	}
-	.cursorTitle,
+	.cursor-title,
 	.cursor {
 		cursor: pointer;
 	}
@@ -1760,6 +1783,11 @@
 		&[x-placement='top-start'] {
 			.contributor-details-inner {
 				transform-origin: bottom left;
+			}
+		}
+		.MuiAvatar-root {
+			img {
+				@include border-radius(100%);
 			}
 		}
 	}

@@ -241,6 +241,16 @@
 							}
 						}
 					}
+					.react-select__control {
+						&.react-select__control--menu-is-open,
+						&.react-select__control--is-focused {
+							.react-select__value-container {
+								.react-select__input-container {
+									background-position: 0px -107px;
+								}
+							}
+						}
+					}
 					.react-select__value-container {
 						.react-select__multi-value__remove {
 							svg {

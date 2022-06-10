@@ -323,6 +323,7 @@ export default function AdminNotification(props) {
 			>
 				<IconButton
 					className='drawer-close-btn'
+					id='drawer-close-btn'
 					aria-label={t('NotificationAriaLabel')}
 					onClick={handleNotificationClose}
 				>

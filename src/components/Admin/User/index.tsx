@@ -84,9 +84,19 @@ export const User: React.FC<any> = (props) => {
 	const [openManageUserPermDrawer, setOpenManageUserPermDrawer] = useState<boolean>(false);
 	const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
 	const [userRoleUpdated, setUserRoleUpdated] = useState<boolean>(false);
+	const [showLoading, setShowLoading] = useState<boolean>(false);
 
 	const [editUserDetails, setEditUserDetail] = useState<any>({});
 	const [isUserEdited, setIsUserEdited] = useState(false);
+
+	useEffect(() => {
+		if (props.listUsersPending && (!props.listUsersResult || props.listUsersResult.length === 0)) {
+			setShowLoading(true);
+		} else {
+			setShowLoading(false);
+		}
+	}, [tabSelected]);
+
 	useEffect(() => {
 		if (openCreateUserDrawer === false) {
 			setIsUserEdited(false);
@@ -99,7 +109,6 @@ export const User: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		if (tabSelected === 0) {
-			props.getMasterData();
 			props.getLicenseDetails();
 		}
 	}, [tabSelected]);
@@ -152,7 +161,7 @@ export const User: React.FC<any> = (props) => {
 	}, [userRoleUpdated]);
 
 	const resetListing = () => {
-		setUserList([]);
+		// setUserList([]);
 		setCheckedAll(false);
 		setCheckedUser([]);
 		fetchUsers({
@@ -418,13 +427,22 @@ export const User: React.FC<any> = (props) => {
 		if (response && response.data && response.data.status === 200) {
 			setOpenDeleteDialog(false);
 			enqueueSnackbar(t('userDeletedSuccess'), { variant: 'success', autoHideDuration: 3000 });
+			props.getAllOrganisations();
+			// fetchUsers({
+			// 	listingPageIndex: props.listUsersResult.pagingInfo.totalPages,
+			// 	lisingPageSize: pageSize,
+			// 	sortingColumn: sortingColumn,
+			// 	sortOrder: sortOrder,
+			// 	teamToFilter: selectedTeams,
+			// 	finder: searchTextArray,
+			// });
 			fetchUsers({
 				listingPageIndex: pageIndex,
 				lisingPageSize: pageSize,
-				sortingColumn: '',
-				sortOrder: '',
-				teamToFilter: [],
-				finder: [],
+				sortingColumn: sortingColumn,
+				sortOrder: sortOrder,
+				teamToFilter: selectedTeams,
+				finder: searchTextArray,
 			});
 			setSelectedUser({});
 			props.getLicenseDetails();
@@ -528,6 +546,7 @@ export const User: React.FC<any> = (props) => {
 					<Box className='user-search'>
 						<TextField
 							className='search-text-field'
+							id='user-src-field'
 							placeholder={t('searchPeople')}
 							fullWidth
 							value={searchValue}
@@ -547,7 +566,7 @@ export const User: React.FC<any> = (props) => {
 									{searchTextArray.map((user: any, idx) => {
 										if (idx < 3)
 											return (
-												<ListItem key={`user${user}${idx}`}>
+												<ListItem key={`user${user}${idx}`} id={`user-chip-${user}${idx}`}>
 													{user.length > 20 ? (
 														<Tooltip title={user} arrow>
 															<Chip
@@ -578,6 +597,7 @@ export const User: React.FC<any> = (props) => {
 										<>
 											<ListItem
 												className='search-more'
+												id='src-more'
 												aria-owns={openUserSearch ? 'mouse-over-popover' : undefined}
 												aria-haspopup='true'
 												onMouseOver={isOnHoverVisible && handleUserOpen}
@@ -597,6 +617,7 @@ export const User: React.FC<any> = (props) => {
 											<ListItem className='clear-all'>
 												<OKRButton
 													className='btn-link'
+													id='clear-all'
 													handleClick={() => clearSearch('all')}
 													text={'Clear All'}
 												></OKRButton>
@@ -612,7 +633,7 @@ export const User: React.FC<any> = (props) => {
 					<BulkUserEdit {...props} checkedUser={checkedUser} resetListing={resetListing} />
 				)}
 			</Box>
-			{props.listUsersResult.records && props.listUsersResult.records.length > 0 && (
+			{props.listUsersResult.records && props.listUsersResult.records.length > 0 ? (
 				<Box className='okr-list-panel-head'>
 					<List component='ul'>
 						<ListItem className='user-col1'>
@@ -643,6 +664,7 @@ export const User: React.FC<any> = (props) => {
 								variant='body2'
 								className={sortingColumn === 'firstName' ? `sort-title ${sortOrder}` : 'sort-title asc'}
 								onClick={(e) => sortUserList(e, 'firstName')}
+								id={'sort-name'}
 							>
 								<span className='sortable-label'>
 									<span className='txt-wrap'>{t('nameLabel')}</span> <SortingIcon />
@@ -655,6 +677,7 @@ export const User: React.FC<any> = (props) => {
 								variant='body2'
 								className={sortingColumn === 'roleName' ? `sort-title ${sortOrder}` : 'sort-title asc'}
 								onClick={(e) => sortUserList(e, 'roleName')}
+								id={'sort-role-name'}
 							>
 								<span className='sortable-label'>
 									<span className='txt-wrap'>{t('roleLabel')}</span> <SortingIcon />
@@ -666,6 +689,7 @@ export const User: React.FC<any> = (props) => {
 								variant='body2'
 								className={sortingColumn === 'employeeCode' ? `sort-title ${sortOrder}` : 'sort-title asc'}
 								onClick={(e) => sortUserList(e, 'employeeCode')}
+								id={'sort-emp'}
 							>
 								<span className='sortable-label'>
 									<span className='txt-wrap'>{t('employeeId')}</span> <SortingIcon />
@@ -679,6 +703,7 @@ export const User: React.FC<any> = (props) => {
 									sortingColumn === 'reportingManagerResponse.firstName' ? `sort-title ${sortOrder}` : 'sort-title asc'
 								}
 								onClick={(e) => sortUserList(e, 'reportingManagerResponse.firstName')}
+								id={'sort-reportto'}
 							>
 								<span className='sortable-label'>
 									<span className='txt-wrap'>{t('reportingToLabel')}</span> <SortingIcon />
@@ -689,6 +714,7 @@ export const User: React.FC<any> = (props) => {
 							<Typography
 								variant='body2'
 								className={sortingColumn === 'team' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+								id={'sort-team'}
 								// onClick={(e) => sortUserList(e, 'reportingToFirstName')}
 							>
 								<UserTeamSearchFilter
@@ -720,13 +746,25 @@ export const User: React.FC<any> = (props) => {
 						</ListItem> */}
 					</List>
 				</Box>
+			) : (
+				<>
+					{showLoading && (
+						<Box textAlign='center' paddingTop={5}>
+							<Typography>{t('loading')}</Typography>
+						</Box>
+					)}
+				</>
 			)}
 
 			{props.listUsersResult.records && props.listUsersResult.records.length > 0 ? (
 				<Box className='user-listing-area'>
 					{userList &&
 						userList.map((user: any) => (
-							<Box key={`userList${user?.employeeId}`} className='user-listing-content'>
+							<Box
+								key={`userList${user?.employeeId}`}
+								className='user-listing-content'
+								id={`user-list-${user?.employeeId}`}
+							>
 								<List component='ul'>
 									<ListItem className='user-col1'>
 										<Box className='user-col1-left' display='flex' alignItems='center'>
@@ -803,6 +841,7 @@ export const User: React.FC<any> = (props) => {
 															title={getTranslationText('userAlreadyUnlocked')}
 															className='unlock-purple-btn'
 															icon={<UnLockIcon />}
+															id={`unlock-icon-${user?.employeeId}`}
 														/>
 													)}
 													{user && user.lockStatus === 0 && (
@@ -811,6 +850,7 @@ export const User: React.FC<any> = (props) => {
 															<OKRButton
 																handleClick={(e) => handleMenuClick(e, 'unlockOkr', user)}
 																icon={<LockIcon />}
+																id={`lock-icon-${user?.employeeId}`}
 															/>
 														</Tooltip>
 													)}
@@ -821,6 +861,7 @@ export const User: React.FC<any> = (props) => {
 															title={getTranslationText('userUnclokedLabel')}
 															handleClick={(e) => handleMenuClick(e, 'unlockOkr', user)}
 															icon={<LockIcon />}
+															id={`lock-icon-${user?.employeeId}`}
 														/>
 													)}
 													{/* lockStatus = 2 - user request Approved or manually unlocked - We are using unlock purple ICON */}
@@ -829,6 +870,7 @@ export const User: React.FC<any> = (props) => {
 															title={getTranslationText('userAlreadyUnlocked')}
 															className='unlock-purple-btn'
 															icon={<UnLockIcon />}
+															id={`unlock-icon-${user?.employeeId}`}
 														/>
 													)}
 												</>
@@ -842,6 +884,7 @@ export const User: React.FC<any> = (props) => {
 													handleClick={(e) => handleMenuClick(e, 'editUser', user)}
 													icon={<EditIcon />}
 													title={t('editUserDetailsText')}
+													id={`edit-user-icon-${user?.employeeId}`}
 												/>
 											) : (
 												<></>
@@ -853,11 +896,13 @@ export const User: React.FC<any> = (props) => {
 												includeKebabMenu={true}
 												menuClicked={popperMenuClicked}
 												setPopperMenuClicked={setPopperMenuClicked}
+												btnId={`more-btn-${user?.employeeId}`}
 												{...props}
 												children={
 													<>
 														{checkPermission(getPermissionResult?.employeePermissions, editUsers) ? (
 															<ListItem
+																id={`mng-permission-${user?.employeeId}`}
 																onClick={(e) => {
 																	handleManagePermission(e, user);
 																	setPopperMenuClicked(!popperMenuClicked);
@@ -872,7 +917,10 @@ export const User: React.FC<any> = (props) => {
 															<></>
 														)}
 														{checkPermission(getPermissionResult?.employeePermissions, deleteUsers) ? (
-															<ListItem onClick={(e) => handleDeleteUser(e, user)}>
+															<ListItem
+																id={`delete-user-${user?.employeeId}`}
+																onClick={(e) => handleDeleteUser(e, user)}
+															>
 																<ListItemAvatar>
 																	<DeleteIcon />
 																</ListItemAvatar>
@@ -907,7 +955,7 @@ export const User: React.FC<any> = (props) => {
 										<Typography variant='h4'>{user?.employeeCode}</Typography>
 									</ListItem>
 									<ListItem className='user-col4'>
-										<Box>
+										<Box className='reporting-to-box'>
 											<Typography variant='h4'>
 												{user?.reportingManagerResponse?.firstName} {user?.reportingManagerResponse?.lastName}
 											</Typography>

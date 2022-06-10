@@ -76,7 +76,7 @@
 						}
 						.MuiInputBase-input {
 							padding: 0;
-							width: 4.5em;
+							width: 3.2em;
 						}
 						button {
 							padding: 0;
@@ -90,6 +90,18 @@
 							.edit-btn {
 								opacity: 1;
 							}
+						}
+					}
+				}
+				.calender-date {
+					&.helperText-bottom {
+						.MuiInputBase-root {
+							border: 0px !important;
+						}
+						.MuiFormHelperText-root {
+							width: 150px;
+							bottom: -60px;
+							left: -8px;
 						}
 					}
 				}

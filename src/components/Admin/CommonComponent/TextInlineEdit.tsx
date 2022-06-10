@@ -101,6 +101,7 @@ export const TextInlineEdit: React.FC<any> = (props) => {
 							<Box className='edit-actions'>
 								<OKRButton
 									className='edit-cancel'
+									id='edit-cancel'
 									icon={<CrossIcon />}
 									handleClick={(e) => {
 										e.preventDefault();
@@ -115,6 +116,7 @@ export const TextInlineEdit: React.FC<any> = (props) => {
 								/>
 								<OKRButton
 									className='edit-save'
+									id='edit-save'
 									icon={<TickThinIcon />}
 									handleClick={(e) => {
 										e.preventDefault();

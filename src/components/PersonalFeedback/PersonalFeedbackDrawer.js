@@ -80,7 +80,7 @@ const PersonalFeedbackDrawer = (props) => {
 				// onBackdropClick={handleDrawerConfirmation}
 				transitionDuration={DrawerTransitionSetting}
 			>
-				<IconButton className='drawer-close-btn' onClick={(e) => handleDrawerConfirmation(e)}>
+				<IconButton className='drawer-close-btn' id='drawer-close-btn' onClick={(e) => handleDrawerConfirmation(e)}>
 					<RightArrowIcon />
 				</IconButton>
 				<Box className='drawer-area'>
@@ -96,8 +96,8 @@ const PersonalFeedbackDrawer = (props) => {
 									className='okr-tabs drawer-tabs'
 									centered
 								>
-									<Tab key={'givePersonalFeedback'} label={t('givePF')} />
-									<Tab key={'giveDetailsPersonalFeedback'} label={t('giveDetailsPF')} />
+									<Tab key={'givePersonalFeedback'} label={t('givePF')} id='give-pf' />
+									<Tab key={'giveDetailsPersonalFeedback'} label={t('giveDetailsPF')} id='given-pf' />
 								</Tabs>
 							) : (
 								<Typography variant='h3'>{t('givePF')}</Typography>
@@ -112,13 +112,13 @@ const PersonalFeedbackDrawer = (props) => {
 									className='okr-tabs drawer-tabs'
 									centered
 								>
-									<Tab key={'askPersonalFeedback'} label={t('askPF')} />
-									<Tab key={'askDetailsPersonalFeedback'} label={t('askDetailsPF')} />
+									<Tab key={'askPersonalFeedback'} label={t('askPF')} id='ask-pf' />
+									<Tab key={'askDetailsPersonalFeedback'} label={t('askDetailsPF')} id='requested-pf' />
 								</Tabs>
 							) : (
 								<Typography variant='h3'>{t('askPF')}</Typography>
 							))}
-						{type === 'requestOneOnOne' && <Typography variant='h3'>{t('1to1FeedbackPF')}</Typography>}
+						{type === 'requestOneOnOne' && <Typography variant='h3'>{t('requestOnetoOne')}</Typography>}
 
 						{loggedInUser && !Boolean(props.feedbackData) && (
 							<Select value={type} onChange={handleLinkChange} className='drawer-okr-links' id='okr-link-name'>
@@ -132,7 +132,7 @@ const PersonalFeedbackDrawer = (props) => {
 									{t('giveFeedbackPF')}
 								</MenuItem>
 								<MenuItem value={'requestOneOnOne'} id={'request-one-onone-link'}>
-									{t('1to1FeedbackPF')}
+									{t('requestOnetoOne')}
 								</MenuItem>
 							</Select>
 						)}

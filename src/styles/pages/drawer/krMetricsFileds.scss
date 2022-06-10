@@ -18,6 +18,17 @@
 		width: 100%;
 		max-width: 100%;
 	}
+	&.decline-metrics-field {
+		.kr-metrics-fileds-inner {
+			.currency-icon-wrap {
+				@include flex;
+				svg {
+					max-width: 14px;
+					max-height: 22px;
+				}
+			}
+		}
+	}
 }
 
 .kr-measure-unit {

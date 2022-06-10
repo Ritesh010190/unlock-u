@@ -68,7 +68,7 @@ export const MainDrawer: React.FC<MainDrawerProps> = (props) => {
 			keepMounted={false}
 		>
 			{rightCloseBtn && (
-				<Button className='drawer-close-btn' onClick={handleDrawerClose}>
+				<Button className='drawer-close-btn' id='drawer-close-btn' onClick={handleDrawerClose}>
 					<RightArrowIcon />
 				</Button>
 			)}
@@ -83,8 +83,12 @@ export const MainDrawer: React.FC<MainDrawerProps> = (props) => {
 						</Box> */}
 					</Box>
 				)}
-				{loader && <LinearLoader />}
 				<Box className='drawer-content'>
+					{loader && (
+						<Box className='loader-wrap-type1'>
+							<LinearLoader />
+						</Box>
+					)}
 					{/* Need to render children */}
 					{children}
 				</Box>
@@ -96,6 +100,7 @@ export const MainDrawer: React.FC<MainDrawerProps> = (props) => {
 							className={cancelBtnClass || 'btn-link'}
 							text={cancelBtnText || t('cancelBtn')}
 							handleClick={handleCancelClick}
+							id='cancel-btn'
 						/>
 					</Box>
 					<Box>
@@ -112,6 +117,7 @@ export const MainDrawer: React.FC<MainDrawerProps> = (props) => {
 									}
 									label={t('addAnotherLabel')}
 									className='add-another-option'
+									id='add-another-option'
 								/>
 							</Tooltip>
 						)}
@@ -120,6 +126,7 @@ export const MainDrawer: React.FC<MainDrawerProps> = (props) => {
 							className='btn-primary'
 							text={saveButtonText || t('saveBtn')}
 							handleClick={handleSaveClick}
+							id='save-btn'
 						/>
 					</Box>
 				</Box>

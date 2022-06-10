@@ -139,7 +139,7 @@ export default function ChangePassword(props) {
 				<Box className='drawer-inner-content'>
 					<Box className='drawer-content-panel'>
 						<Box className='password-wrapper'>
-							<form className='drawer-form-fields reset-password-forminfo'>
+							<form className='drawer-form-fields reset-password-forminfo drawer-form-fields'>
 								<Box className='drawer-field-row title-wrapper'>
 									<Typography className='title' variant='h3'>
 										{t('resetPassword')}

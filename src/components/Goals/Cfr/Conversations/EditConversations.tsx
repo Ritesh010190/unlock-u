@@ -34,6 +34,7 @@ export const EditConversations: React.FC<any> = (props) => {
 		<>
 			<AddText
 				{...props}
+				setId={'cfr-tab-edit'}
 				tabSelected={3}
 				showEditor={showEditEditor}
 				setShowEditor={(val: any) => {
