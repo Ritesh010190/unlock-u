@@ -11,6 +11,7 @@ import { checkPermission } from '../../config/rolePermission';
 import { OneToOneModule } from '../Admin/AdminConstant';
 import { useTranslation } from 'react-i18next';
 import { useSnackbar } from 'notistack';
+import { getLocalStorageItem} from '../../services/StorageService';
 
 export const KrAcceptAttributes: React.FC<any> = (props) => {
 	const {
@@ -30,8 +31,11 @@ export const KrAcceptAttributes: React.FC<any> = (props) => {
 	} = props;
 	const { t } = useTranslation();
 	const keyData = KRType === 'WithParent' ? clone(kr) : clone(okr);
+	const year = getLocalStorageItem('currentYear') || null;
+	const selectedYear = getLocalStorageItem('year') || year;
 	const [orphanKRData, setOrphanKRData] = useState<any>({});
 	const loggedInUserDetail = getUserDetails();
+	const cycleId = getLocalStorageItem('cycleId') || 0;
 	const { enqueueSnackbar } = useSnackbar();
 	const [krAttrDateError, setKRAttrDateError] = useState<any>({
 		error: '',
@@ -263,6 +267,10 @@ export const KrAcceptAttributes: React.FC<any> = (props) => {
 			const response = await props.acceptKr(apiRequest);
 			setLoader(false);
 			if (response && response.data.status === Enums.STATUS_SUCCESS) {
+				if (loggedInUserDetail.employeeId && cycleId && selectedYear) {
+					const data = `empId=${loggedInUserDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
+					props.getDashboardProgress(data);
+				}
 				setOpenDrawer({ open: false });
 				setAcceptModalProps({ open: false, type: '', message: '', module: '' });
 				showApiMsgs(response?.data?.messageList?.Result, 'success');
