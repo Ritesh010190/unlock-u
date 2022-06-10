@@ -831,7 +831,10 @@ export const signalRConnection = (topicName) => {
 	const userDetail = localStorage.getItem('userDetail');
 	const userDetails = JSON.parse(userDetail || '{}');
 	let connection = new signalR.HubConnectionBuilder()
-		.withUrl(process.env.REACT_APP_SIGNALR_CONNECTION)
+		.withUrl(process.env.REACT_APP_SIGNALR_CONNECTION, {
+			transport: signalR.HttpTransportType.WebSockets,
+			skipNegotiation: true,
+		})
 		// .withAutomaticReconnect()
 		.build();
 	// connection.connectionId
