@@ -1506,6 +1506,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														addButtonClassName='grey-out-section'
 														avatarClassName=''
 														isButtonVisible={
+															!props.readOnlyView &&
 															!isLocked &&
 															!showArchiveList &&
 															!okr.isPrivate &&
