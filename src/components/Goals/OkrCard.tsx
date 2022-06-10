@@ -79,6 +79,8 @@ export const OkrCard: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
 	const cycleId = getLocalStorageItem('cycleId') || 0;
 	const selectedYear = getLocalStorageItem('year') || year;
+	const currentCycleId = getLocalStorageItem('currentCycleId') || 0;
+	const [prevCycleMsg, setPrevCycleMsg] = useState<boolean>(false);
 
 	const handleToggle = (e: any) => {
 		e.preventDefault();
@@ -93,6 +95,13 @@ export const OkrCard: React.FC<any> = (props) => {
 		setAnchorEl(null);
 		setOpenTeamMenu(false);
 	};
+	useEffect(() => {
+		if (currentCycleId === cycleId) {
+			setPrevCycleMsg(false);
+		} else if (currentCycleId !== cycleId) {
+			setPrevCycleMsg(true);
+		}
+	}, [currentCycleId, cycleId]);
 
 	useEffect(() => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -846,8 +855,17 @@ export const OkrCard: React.FC<any> = (props) => {
 			{teamDetails && teamDetails.length < 1 && (
 				<Box textAlign='center'>
 					<AnimatedIcon className='' width='516' type='image/svg+xml' alt='WelcomeImage' imagePath={WelcomeImage} />
-					<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
-					<Typography>{t('myGoalNoDataMsg2')}</Typography>
+					{prevCycleMsg ? (
+						<>
+							<Typography variant='h2'>{t('NoRecord')}</Typography>
+							<Typography className='no-record-max'>{t('pastCycleNotFoundText')}</Typography>
+						</>
+					) : (
+						<>
+							<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
+							<Typography>{t('myGoalNoDataMsg2')}</Typography>
+						</>
+					)}
 				</Box>
 			)}
 
