@@ -211,6 +211,7 @@ export const RoleCard: React.FC<any> = (props) => {
 										disabled={!roleDetail.isEditable}
 										onClick={() => props.handleCloneRole(roleDetail)}
 										id={`clone-role-${roleDetail.roleId}`}
+										className={!roleDetail.isEditable ? 'non-Clickable' : ''}
 									>
 										<ListItemAvatar>
 											<CloneIcon />

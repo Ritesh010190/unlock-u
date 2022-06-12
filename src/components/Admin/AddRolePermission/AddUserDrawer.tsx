@@ -134,7 +134,9 @@ const AddUserDrawer: React.FC<any> = (props) => {
 													</Box>
 													<Box className='user-info-details'>
 														<Typography variant='h4'>{item?.label}</Typography>
-														<Typography variant='subtitle2'>{item.designation}</Typography>
+														<Typography variant='subtitle2'>
+															{item.designation ? item.designation : t('notAvailable')}
+														</Typography>
 													</Box>
 												</Box>
 											</ListItem>
