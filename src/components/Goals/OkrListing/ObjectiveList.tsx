@@ -1330,7 +1330,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																	id={`become-a-contributor-${kr.goalKeyId}`}
 																/>
 															</Fragment>
-														) : isKrContributor(okr, kr) &&
+														) : kr.isContributor &&
 														  userDetail &&
 														  kr.contributors[0].employeeId !== userDetail.employeeId ? (
 															<Fragment>
