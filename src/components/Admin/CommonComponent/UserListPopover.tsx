@@ -79,7 +79,7 @@ export const AssignedUserListPopover: React.FC<any> = (props) => {
 														</Tooltip>
 													) : (
 														<Typography variant='subtitle2' className='secondary-text'>
-															{item?.designation}
+															{item?.designation ? item?.designation : t('notAvailable')}
 														</Typography>
 													)
 												}
