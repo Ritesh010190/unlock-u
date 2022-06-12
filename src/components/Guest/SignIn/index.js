@@ -71,9 +71,9 @@ const ProfileContent = (props) => {
 	};
 
 	useEffect(() => {
-		// if (accounts && accounts[0] && isAuthenticated) {
-			// setLocalStorageItem('isAuthenticated', isAuthenticated);
-			// setLocalStorageItem('msalAccounts', JSON.stringify(accounts[0]));
+		if (accounts && accounts[0] && isAuthenticated) {
+			setLocalStorageItem('isAuthenticated', isAuthenticated);
+			setLocalStorageItem('msalAccounts', JSON.stringify(accounts[0]));
 			// Silently acquires an access token which is then attached to a request for MS Graph data
 			instance
 				.acquireTokenSilent({
@@ -82,8 +82,6 @@ const ProfileContent = (props) => {
 				})
 				.then((response) => {
 					handleApiCalls(response);
-					setLocalStorageItem('isAuthenticated', isAuthenticated);
-					setLocalStorageItem('msalAccounts', JSON.stringify(accounts[0]));
 				})
 				.catch((e) => {
 					instance
@@ -93,11 +91,9 @@ const ProfileContent = (props) => {
 						})
 						.then((response) => {
 							handleApiCalls(response);
-							setLocalStorageItem('isAuthenticated', isAuthenticated);
-							setLocalStorageItem('msalAccounts', JSON.stringify(accounts[0]));
 						});
 				});
-		// }
+		}
 	}, []);
 
 	return <h5 className='card-title'>{props.formData.loadingMessage}</h5>;
