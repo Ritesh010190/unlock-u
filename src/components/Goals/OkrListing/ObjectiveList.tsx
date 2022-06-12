@@ -1667,7 +1667,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 
 						{checkPermission(props.getPermissionResult?.employeePermissions, createOkrs) ? (
 							<Box className='key-result-action'>
-								{checkIfOkrList() && !isCollaboratorOkr(okr) && checkCanAddKr(okr, null, true) && (
+								{checkIfOkrList() && !isCollaboratorOkr(okr) && checkCanAddKr(okr, null, true) && !props.readOnlyView && (
 									<Fragment>
 										<OKRButton
 											className='btn-add-key'
