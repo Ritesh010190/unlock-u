@@ -33,7 +33,7 @@ const ProfileContent = (props) => {
 		const userToken = jwtDecode(getLocalStorageItem('tokenId'));
 		try {
 			document.getElementById('loading-typo').remove();
-		} catch {}
+		} catch { }
 		try {
 			props
 				.tenantAction({
@@ -249,6 +249,7 @@ export default function Login(props) {
 			if (props.entity.organisationId) {
 				props.orgCurrentCycleAction().then((response) => {
 					setLocalStorageItem('currentCycle', JSON.stringify(response.data.entity));
+					setLocalStorageItem('cycleId', JSON.stringify(response.data.entity.organisationCycleId));
 				});
 			}
 
