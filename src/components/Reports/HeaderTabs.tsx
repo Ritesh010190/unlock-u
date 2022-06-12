@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
 import { Avatar, Box, ListItem, ListItemAvatar, ListItemText, Tab, Tabs, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
@@ -60,6 +60,12 @@ export const HeaderTabs: React.FC<any> = (props) => {
 		setOpen(false);
 		setTabSelectedTeam(teamId);
 	};
+
+	useEffect(() => {
+		if (tabSelected !== 1) {
+			setTabSelectedTeam(0);
+		}
+	}, [tabSelected]);
 
 	return (
 		<>
