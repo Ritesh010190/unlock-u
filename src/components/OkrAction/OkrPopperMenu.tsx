@@ -18,6 +18,7 @@ import {
 	ViewPeopleOkrIcon,
 	NudgeTeamIcon,
 	AlignmentMapIcon,
+	ContributorIcon,
 } from '../../config/svg/CommonSvg';
 import { OKRButton } from '../Common/OKRButton';
 import { Enums } from '../../config/enums';
@@ -812,7 +813,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 														}}
 													>
 														<ListItemIcon>
-															<RequestOneOnOneIcon />
+															<ContributorIcon />
 														</ListItemIcon>
 														<ListItemText primary={t('becomeAContributor')} />
 													</MenuItem>
