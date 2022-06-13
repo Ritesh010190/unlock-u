@@ -8,7 +8,7 @@ import './styles/syncfusion.css';
 import { PublicClientApplication } from '@azure/msal-browser';
 import { MsalProvider } from '@azure/msal-react';
 import { msalConfig } from './config/azureAuthConfig';
-import { GAinitialize, GApageView } from './config/utils';
+// import { GAinitialize, GApageView } from './config/utils';
 import './styles/base.scss';
 /**
  * Initialize a PublicClientApplication instance which is provided to the MsalProvider component
@@ -16,12 +16,12 @@ import './styles/base.scss';
  */
 
 const msalInstance = new PublicClientApplication(msalConfig);
-GAinitialize(process.env.REACT_APP_GOOGLE_ANALYTICS);
+// GAinitialize(process.env.REACT_APP_GOOGLE_ANALYTICS);
 const App = (props) => {
-	useEffect(() => {
-		GApageView(window.location.pathname + window.location.search);
-		//console.log = console.warn = console.error = () => {};
-	}, []);
+	// useEffect(() => {
+	// 	GApageView(window.location.pathname + window.location.search);
+	// 	//console.log = console.warn = console.error = () => {};
+	// }, []);
 	const theme = createTheme({
 		typography: {
 			fontFamily: ['Lato', 'sans-serif'].join(','),
