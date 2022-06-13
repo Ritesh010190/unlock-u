@@ -219,6 +219,10 @@
 	}
 }
 
+
+.non-Clickable{
+	pointer-events: none;
+}
 /**role card css here**/
 .role-card {
 	width: 100%;
