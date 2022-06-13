@@ -201,14 +201,7 @@ export const KrDeclineAttributesDetail: React.FC<any> = (props) => {
 											{sourceContributor?.imagePath ? (
 												<Avatar alt={getFullName(sourceContributor)} src={sourceContributor?.imagePath} />
 											) : (
-												<Avatar
-													style={{
-														backgroundColor: getRandomBackgroundColor(sourceContributor?.backGroundColorCode),
-														color: getRandomColor(sourceContributor?.colorCode),
-													}}
-												>
-													{getUserName(sourceContributor)}
-												</Avatar>
+												<Avatar>{getUserName(sourceContributor)}</Avatar>
 											)}
 										</Box>
 										<Box className='user-info-details'>
