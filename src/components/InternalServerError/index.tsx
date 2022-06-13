@@ -15,8 +15,7 @@ declare global {
 	interface Window {
 		ATL_JQ_PAGE_PROPS?: any;
 	}
-  }
-  
+}
 
 export const InternalServerError: React.FC<any> = (props) => {
 	const { t } = useTranslation();
@@ -76,6 +75,7 @@ export const InternalServerError: React.FC<any> = (props) => {
 				<Box className='inner-area-wrapper'>
 					<Box className='inner'>
 						<Typography variant='h1'>{t('InternalServerErrorMsg')}</Typography>
+						<Typography>{t('internalServer500')}</Typography>
 						<Box className='btn-group'>
 							<Link onClick={(e: any) => openJiraIssueCollector(e)}>Give us Feedback</Link>
 							<OKRButton className='btn-primary' text={t('ReloadBtn')} handleClick={reloadPage} />
