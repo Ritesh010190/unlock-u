@@ -916,5 +916,7 @@
 	"lockTooltipText": "Locked",
 	"authenticating": "Authenticating...",
 	"zeroNotAllowedText": "Cannot be zero days",
-	"pastCycleNotFoundText": "Nothing to see! You are viewing a past cycle where there were no OKRs created."
+	"pastCycleNotFoundText": "Nothing to see! You are viewing a past cycle where there were no OKRs created.",
+	"notAvailable": "not available",
+	"internalServer500": "We're experiencing an internal server problem. Please try again later or contact admin."
 }

@@ -1342,7 +1342,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																	id={`become-a-contributor-${kr.goalKeyId}`}
 																/>
 															</Fragment>
-														) : isKrContributor(okr, kr) &&
+														) : kr.isContributor &&
 														  userDetail &&
 														  kr.contributors[0].employeeId !== userDetail.employeeId ? (
 															<Fragment>
@@ -1683,7 +1683,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 
 						{checkPermission(props.getPermissionResult?.employeePermissions, createOkrs) ? (
 							<Box className='key-result-action'>
-								{checkIfOkrList() && !isCollaboratorOkr(okr) && checkCanAddKr(okr, null, true) && (
+								{checkIfOkrList() && !isCollaboratorOkr(okr) && checkCanAddKr(okr, null, true) && !props.readOnlyView && (
 									<Fragment>
 										<OKRButton
 											className='btn-add-key'

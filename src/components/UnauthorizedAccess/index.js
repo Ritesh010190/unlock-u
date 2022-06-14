@@ -11,7 +11,7 @@ export default function UnauthorizedAccess(props) {
 		getEmployeePermission,
 	} = props;
 	const [open, setOpen] = useState(false);
-	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
+	const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
 	const { t } = useTranslation();
 	const history = useHistory();
 
@@ -66,8 +66,8 @@ export default function UnauthorizedAccess(props) {
 			<Box className='not-found-area'>
 				<Box className='inner-area-wrapper'>
 					<Box className='inner'>
-						<Typography variant='h1'>{t('forbiddenPrimaryMsg')}</Typography>
-
+						<Typography variant='h1'>{userDetail.firstName ? userDetail.firstName : 'Hey'}, we have a problem!</Typography>
+						
 						<Typography>{t('UnauthorizedAccess')}</Typography>
 						<Box className='btn-group'>
 							<Link onClick={(e) => openJiraIssueCollector(e)}>Give us Feedback</Link>
