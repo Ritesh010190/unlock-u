@@ -40,10 +40,11 @@ export default function MyAccount(props) {
 	};
 
 	const logoutUser = () => {
-		props.logoutAction();
+		//props.logoutAction();
+		const isAzureLogout = getLocalStorageItem('isAzureLogout');
 		clearLocalStorage();
 		sessionStorage.clear();
-		window.location.href = AZURE_LOGOUTURI;
+		window.location.href=isAzureLogout==="false"? window.location.origin +'/logout':AZURE_LOGOUTURI;
 	};
 
 	useEffect(() => {

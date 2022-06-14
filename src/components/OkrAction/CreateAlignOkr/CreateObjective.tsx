@@ -38,6 +38,8 @@ export const CreateObjective: React.FC<any> = (props) => {
 		showApiMsgs,
 		setIsTabChanged,
 		addObjectiveCallback,
+		appDrawerInfo,
+		isAnyDrawerOpened,
 	} = props;
 
 	const currentCycleEndDate = getLocalStorageItem('currentCycleEndDate') || null;
@@ -780,6 +782,10 @@ export const CreateObjective: React.FC<any> = (props) => {
 					myGoalsDetails: [{ ...keyDetailObject }],
 				});
 				addObjectiveCallback(type);
+				isAnyDrawerOpened({
+					...appDrawerInfo,
+					isNewObjectiveFormOpened: false,
+				});
 			} else {
 				if (response !== 'error' && response?.goalObjectiveId) {
 					setAutoSaveData(response ? response : {});

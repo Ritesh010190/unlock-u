@@ -1,4 +1,4 @@
-import React, { Fragment } from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 import moment from 'moment';
 import { Box, Button, TextField, Tooltip, Chip } from '@material-ui/core';
 import { MuiPickersUtilsProvider, KeyboardDatePicker } from '@material-ui/pickers';
@@ -7,6 +7,8 @@ import { getLocalStorageItem } from '../../services/StorageService';
 import { CalenderIcon } from '../../config/svg/CommonSvg';
 import { useTranslation } from 'react-i18next';
 import { createUUID, formatDate } from '../../config/utils';
+// import { handleCalendarOpen } from '../../action/signalR';
+// import store from '../../store/configureStore';
 
 export default function DatePicker(props) {
 	const {
@@ -88,6 +90,10 @@ export default function DatePicker(props) {
 		);
 	};
 
+	// const handleCalendar = () => {
+	// 	store.dispatch(handleCalendarOpen(true));
+	// };
+
 	return (
 		<MuiPickersUtilsProvider utils={DateFnsUtils}>
 			<KeyboardDatePicker
@@ -104,6 +110,18 @@ export default function DatePicker(props) {
 				KeyboardButtonProps={{
 					'aria-label': t('CommonChangeDate'),
 				}}
+				// onOpen={() =>
+				// 	props.isAnyDrawerOpened({
+				// 		...props.appDrawerInfo,
+				// 		isCalendarOpen: true,
+				// 	})
+				// }
+				// onClose={() =>
+				//     props.isAnyDrawerOpened({
+				//         ...props.appDrawerInfo,
+				//         isCalendarOpen: false,
+				//     })
+				// }
 				minDate={minDate ? minDate : new Date()}
 				maxDate={maxDate ? maxDate : new Date(cycleEndDate)}
 				error={error}
@@ -113,6 +131,10 @@ export default function DatePicker(props) {
 				onClick={(e) => {
 					e.preventDefault();
 					e.stopPropagation();
+					// props.isAnyDrawerOpened({
+					//     ...props.appDrawerInfo,
+					//     isCalendarOpen: true,
+					// });
 				}}
 				name={name}
 			/>

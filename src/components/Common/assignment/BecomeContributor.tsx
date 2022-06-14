@@ -294,6 +294,8 @@ export const BecomeContributor: React.FC<any> = (props) => {
 			}}
 			handleCancelClick={(event: any) => handleAddContributor(event, 'close')}
 			loader={loader}
+			isAnyDrawerOpened={props.isAnyDrawerOpened}
+			appDrawerInfo={props.appDrawerInfo}
 			isSaveButtonDisabled={saveEnabled}
 			{...(!becomeAContributor && { saveButtonText: t('send') })}
 		>
