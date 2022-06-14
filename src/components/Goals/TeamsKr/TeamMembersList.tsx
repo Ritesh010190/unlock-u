@@ -497,6 +497,8 @@ export const TeamMembersList: React.FC<any> = (props) => {
 				drawerClassName={'main-drawer-panel main-drawer-subpanel'}
 				activeOnboardingPanel={props.activeOnboardingPanel}
 				// hideCloseIcon={true}
+				isAnyDrawerOpened={props.isAnyDrawerOpened}
+				appDrawerInfo={props.appDrawerInfo}
 			/>
 			{subModalProps && (
 				<AlertDialog

@@ -23,11 +23,11 @@ export const ImageEditor = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
 	const { t } = useTranslation();
 
-	const createFile = async (filePath) =>{
+	const createFile = async (filePath) => {
 		try {
 			let response = await getRequest(filePath, undefined, { responseType: 'blob' });
 			return new File([response.data], "file.jpg", { type: 'image/jpeg' });
-		} catch(error) {
+		} catch (error) {
 			return null;
 		}
 	};
@@ -153,7 +153,7 @@ export const ImageEditor = (props) => {
 						});
 					}
 				})
-				.catch(() => {});
+				.catch(() => { });
 		} else {
 			setImage(imagePath);
 			setIsImageUpload(true);

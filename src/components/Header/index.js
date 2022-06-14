@@ -22,6 +22,8 @@ import {
 import { HOME, LOGIN_INITIATOR_URL } from '../../config/app-url';
 import '../../styles/layout/header.scss';
 import { ClientLogo } from '../Common/ClientLogo';
+import { signalRConnection } from '../../config/utils';
+import { Enums } from '../../config/enums';
 
 export default function Header(props) {
 	const {
@@ -41,6 +43,28 @@ export default function Header(props) {
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const [open, setOpen] = useState(false);
 	const { t } = useTranslation();
+
+	//SignalR implement
+	useEffect(() => {
+		if (history.location.pathname === '/unlock-me') {
+			signalRConnection(Enums.topicNotesTag);
+			signalRConnection(Enums.topicAddContributor);
+			signalRConnection(Enums.topicDeleteOKR);
+			signalRConnection(Enums.topicConversationTag);
+			signalRConnection(Enums.topicNudgeTeam);
+			signalRConnection(Enums.topicUpdateOKRDueDate);
+			// signalRConnection(Enums.topicOKRCoach);
+			signalRConnection(Enums.topicAcceptOKR);
+			signalRConnection(Enums.topicDeclineOKR);
+			signalRConnection(Enums.topicGivePersonalFeedback);
+			signalRConnection(Enums.topicPersonalFeedback);
+			signalRConnection(Enums.topicFeedbackOneOnOne);
+			signalRConnection(Enums.topicUpdateKrScore);
+			signalRConnection(Enums.topicUpdateKrValueAlignmentMap);
+		}
+
+		// signalRConnection(Enums.topicSignalR);
+	}, [history.location]);
 
 	useEffect(() => {
 		if (props.getPermissionStatus === '') {
@@ -167,7 +191,7 @@ export default function Header(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (err) {}
+			} catch (err) { }
 		};
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [giveFeedbackStatus]);
@@ -188,7 +212,7 @@ export default function Header(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (err) {}
+			} catch (err) { }
 		};
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [askFeedbackStatus]);
@@ -245,8 +269,8 @@ export default function Header(props) {
 						anchor='left'
 						open={open}
 						onClose={handleDrawerClose}
-						// onEscapeKeyDown={handleDrawerClose}
-						// onBackdropClick={handleDrawerClose}
+					// onEscapeKeyDown={handleDrawerClose}
+					// onBackdropClick={handleDrawerClose}
 					>
 						<DrawerList {...props} handleToggle={handleToggle} openGuidedMenu={openGuidedMenu} />
 					</Drawer>

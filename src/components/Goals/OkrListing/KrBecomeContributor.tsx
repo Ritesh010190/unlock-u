@@ -103,6 +103,8 @@ export const KrBecomeContributor: React.FC<any> = (props) => {
 				hideDefaultButton={false}
 				loader={loader}
 				isSaveButtonDisabled={false}
+				isAnyDrawerOpened={props.isAnyDrawerOpened}
+				appDrawerInfo={props.appDrawerInfo}
 			/>
 		</Fragment>
 	);
