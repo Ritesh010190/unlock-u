@@ -874,7 +874,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									minDate={
 										new Date(
 											goalDetail.actionType === 'editKR' ? goalDetail?.okr.startDate : objectiveStartDate || new Date()
-										)
+										) > (new Date()) ? new Date(
+											goalDetail.actionType === 'editKR' ? goalDetail?.okr.startDate : objectiveStartDate || new Date()
+										) : (new Date())
 									}
 									maxDate={
 										new Date(
