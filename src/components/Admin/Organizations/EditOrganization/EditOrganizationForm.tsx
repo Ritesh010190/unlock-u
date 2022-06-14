@@ -7,9 +7,9 @@ import { ManageUserDrawerForm } from '../../AddRolePermission/ManageUserDrawerFo
 import { UserAvatarGroup } from '../../CommonComponent/UserAvatarGroup';
 import { OKRButton } from '../../../Common/OKRButton';
 import { TextInlineEdit } from '../../CommonComponent/TextInlineEdit';
-import { CameraIcon, CrossIcon, EditIcon, NoOrgImgIcon } from '../../svg/CommonSvgIcon';
-import { CalendarIcon, CheckInReminderIcon, ErrorIcon, TimerIcon } from '../../svg/formElementIcons';
-import '../../styles/textInlineEdit.scss';
+import { CameraIcon, CrossIcon, EditIcon, NoOrgImgIcon } from '../../../../config/svg/CommonSvgIcon';
+import { CalendarIcon, CheckInReminderIcon, ErrorIcon, TimerIcon } from '../../../../config/svg/formElementIcons';
+import '../../../../styles/pages/admin/textInlineEdit.scss';
 import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../../../config/utils';
 import { DatePickerField } from '../../CommonComponent/DatePickerField';
 import { QuickSearchPopover } from '../../CommonComponent/QuickSearchPopover';
@@ -36,6 +36,9 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 		handleOrgHead,
 		errors,
 		parentOrganisation,
+		zeroNotAllowed,
+		cadenceDaysError,
+		setZeroNotAllowed,
 	} = props;
 	const { t } = useTranslation();
 	const [inlineEdit, setInlineEdit] = React.useState(false);
@@ -55,11 +58,11 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 			fetchOrganizationsList();
 		}
 	}, [listOrgResult]);
-
+	
 	return (
 		<Fragment>
 			<Tabs
-				className='admin-tabs drawer-tabs'
+				className='okr-tabs drawer-tabs'
 				value={selectedAddNewUserTab}
 				onChange={handleTabChange}
 				aria-label='Admin Tabs'
@@ -139,6 +142,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 														<OKRButton
 															handleClick={(e) => handleClick()}
 															className='editIcon'
+															id='edit-btn'
 															icon={<EditIcon />}
 															title={t('editTitleLabel')}
 															tooltipPlacement={'top'}
@@ -305,7 +309,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 													</Fragment>
 												}
 												placeholder={t('cadencsNotificationPlaceholdar')}
-												value={organisationDetails.cadenceDays}
+												value={organisationDetails?.cadenceDays}
 												name='cadenceDays'
 												InputLabelProps={{
 													shrink: true,
@@ -330,6 +334,16 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 												onBlur={(e) => {
 													props.handleOrganisationFieldsBlur(e);
 												}}
+												error={(cadenceDaysError?.type === 'cadenceDays' && zeroNotAllowed === true && cadenceDaysError?.error) || ''}
+												helperText={
+													(cadenceDaysError?.type === 'cadenceDays' && zeroNotAllowed === true && cadenceDaysError?.helperText && (
+														<>
+															<ErrorIcon />
+															{cadenceDaysError?.helperText}
+														</>
+													)) ||
+													''
+												}
 											/>
 											<Typography className='short-des-text'>{t('cadencsNotificationShortText')}</Typography>
 										</Box>
@@ -345,6 +359,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 											assignedUserDetails={
 												assignedUser.length > 0 && assignedUser.map((item: any, index: number) => item)
 											}
+											max={6}
 										/>
 									</Box>
 								</Box>

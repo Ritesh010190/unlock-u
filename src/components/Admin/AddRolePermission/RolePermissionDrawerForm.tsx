@@ -2,12 +2,11 @@ import { Box, Collapse, Switch, TextField, Typography, Tabs, Tab, Grid, Tooltip 
 import React, { useState, Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@material-ui/core';
-import '../styles/formElements.scss';
-import { AddIconSvg, DashIcon } from './../svg/CommonSvgIcon';
+import { AddIconSvg, DashIcon } from '../../../config/svg/CommonSvgIcon';
 import { UserAvatarGroup } from '../CommonComponent/UserAvatarGroup';
 import { ManageUserDrawerForm } from './ManageUserDrawerForm';
 import SfEditor from '../CommonComponent/SfEditor/SfEditor';
-import { AddStatusIcon, ErrorIcon, RoleIcon } from './../svg/formElementIcons';
+import { AddStatusIcon, ErrorIcon, RoleIcon } from '../../../config/svg/formElementIcons';
 import { Enums } from '../../../config/enums';
 import { checkPermission } from '../../../config/rolePermission';
 import { addNewRole, editExistingRole } from '../AdminConstant';
@@ -28,6 +27,7 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 		searchEmployeeText,
 		isEditRole,
 		getPermissionResult,
+		currentRole,
 	} = props;
 	const { t } = useTranslation();
 	const [collape, setCollapse] = useState<boolean>(true);
@@ -44,19 +44,14 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 
 	return (
 		<Fragment>
-			<Tabs
-				className='admin-tabs drawer-tabs'
-				value={selectedRoleTab}
-				onChange={handleTabChange}
-				aria-label='Admin Tabs'
-			>
+			<Tabs className='okr-tabs drawer-tabs' value={selectedRoleTab} onChange={handleTabChange} aria-label='Admin Tabs'>
 				<Tab label={isEditRole ? t('editRoleDetails') : t('roleDetail')} value={0} {...a11yProps(0)} />
 				{(assignedUser.length > 0 || props.isEditRole) && (
 					<Tab
 						label={`${t('manageMembers')} 
-							${roleData?.getAssignUsers?.length > 0 ? '(' : ''}${
-							roleData?.getAssignUsers?.length > 0 ? roleData?.getAssignUsers?.length : ''
-						}${roleData?.getAssignUsers?.length > 0 ? ')' : ''}`}
+							${currentRole?.totalRecords > 0 ? '(' : ''}${currentRole?.totalRecords > 0 ? currentRole?.totalRecords : ''}${
+							currentRole?.totalRecords > 0 ? ')' : ''
+						}`}
 						value={1}
 						{...a11yProps(1)}
 					/>
@@ -107,10 +102,10 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 							<Box className='drawer-input-field'>
 								<Button id='toggleButton' className='btn-small-text desc-btn-link' onClick={handleDescriptionToggle}>
 									{collape ? <DashIcon /> : <AddIconSvg />}
-									{t('objectiveDescLabel')}
+									{t('descriptionLabel')}
 								</Button>
 								<Collapse in={collape}>
-									<Box className='drawer-desc-field'>
+									<Box className='drawer-desc-field editior-pane'>
 										<SfEditor
 											isDisabled={
 												roleData.roleId > 0
@@ -180,10 +175,11 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 									}
 									assignedUserDetails={assignedUser.length > 0 && assignedUser.map((item: any, index: number) => item)}
 									handleAddUserClick={handleAssignModal}
+									max={6}
 								/>
 							</Box>
 							<Box className='note-text'>
-								<Typography variant='subtitle1'>
+								<Typography className='short-des-text'>
 									<strong>{t('note')}</strong> {t('emailNotify')}
 								</Typography>
 							</Box>

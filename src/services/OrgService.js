@@ -17,9 +17,11 @@ import {
 	ADD_TEAM,
 	DELETE_TEAM,
 	ASSIGNED_EMPLOYEE_TEAM,
+	ORG_CHART_VIEW,
 } from '../config/api-url';
 
 export const getOrgListApi = (data) => getRequest(`${LIST_ORG}`, data);
+export const getOrgViewApi = (data) => getRequest(`${ORG_CHART_VIEW}`, data);
 export const addOrgAPI = (data) => postRequest(`${ADD_ORG}`, data);
 export const addParentAPI = (data) => postRequest(`${ADD_PARENT}`, data);
 export const getOrganizationAPI = (data) => getRequest(`${GET_ORGANIZATION}?${data}`, data);

@@ -19,7 +19,7 @@ import { getRandomBackgroundColor, getRandomColor, getUserName, getUserDetails }
 import uniqBy from 'lodash/uniqBy';
 
 const OrganisationFilters: React.FC<any> = (props) => {
-	const { directReportResult, addOrganisationFilter, organisationFilterData } = props;
+	const { t, directReportResult, addOrganisationFilter, organisationFilterData } = props;
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const [openTeamMenu, setOpenTeamMenu] = useState<boolean>(false);
 	const [organisations, setOrganisations] = useState<any[]>([]);
@@ -103,7 +103,7 @@ const OrganisationFilters: React.FC<any> = (props) => {
 			{organisations && organisations?.length > 2 && (
 				<Fragment>
 					<Box className='teams-filter-dropdown'>
-						<OKRButton icon={<DownFilledArrow />} handleClick={handleToggle} />
+						<OKRButton title={t('moreTeams')} icon={<DownFilledArrow />} handleClick={handleToggle} />
 					</Box>
 					<Popper
 						className='popper-menu-list team-filter-list-menu'
@@ -127,6 +127,7 @@ const OrganisationFilters: React.FC<any> = (props) => {
 												>
 													<ListItemAvatar>
 														<Avatar
+															className='team-avatar-small'
 															style={{
 																backgroundColor: getRandomBackgroundColor(team.backGroundColorCode),
 																color: getRandomColor(team.colorCode),

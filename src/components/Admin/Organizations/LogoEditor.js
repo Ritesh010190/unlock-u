@@ -82,7 +82,6 @@ const LogoEditor = (props) => {
 			}
 		} catch (err) {
 			setUploadingPic(false);
-			console.log(err);
 		}
 	};
 	const updateImage = async (file, imageBase64) => {
@@ -117,7 +116,7 @@ const LogoEditor = (props) => {
 		<Fragment>
 			<Box className='image-edit-area' style={{ backgroundColor: '#292929' }}>
 				<Box className='upload-action'>
-					<div className='upload-button'>
+					<div className='upload-button' id='upload-btn'>
 						<label htmlFor='file-input-for-editor' className='upload-image-label'>
 							{t('uploadPhoto')}
 						</label>
@@ -206,10 +205,21 @@ const LogoEditor = (props) => {
 			</Box>
 			<Box className='image-edit-action'>
 				<div className='okr-form-action'>
-					<Button className='cancel-btn btn2' color='primary' onClick={() => showImageEditor({}, false)}>
+					<Button
+						id='cancel-btn'
+						className='cancel-btn btn-link'
+						color='primary'
+						onClick={() => showImageEditor({}, false)}
+					>
 						{t('cancelBtn')}
 					</Button>
-					<Button className='submitBtn btn1' color='primary' onClick={onClickSave} disabled={uploadingPic}>
+					<Button
+						id='save-btn'
+						className='submitBtn btn-primary'
+						color='primary'
+						onClick={onClickSave}
+						disabled={uploadingPic}
+					>
 						{t('saveAndExitBtn')}
 					</Button>
 				</div>

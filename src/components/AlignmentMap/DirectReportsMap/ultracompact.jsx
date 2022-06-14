@@ -5,7 +5,7 @@ import {
 	DiagramComponent,
 	Inject,
 	LineRouting,
-	PortVisibility,
+	// PortVisibility,
 	SnapConstraints,
 	DiagramConstraints,
 	DiagramTools,
@@ -15,7 +15,7 @@ import { SampleBase } from './sample-base';
 import { OKRTabPanelCard } from '../../Common/OKRTabPanelCard';
 import PeopleRootNode from '../AlignmentListing/PeopleRootNode';
 import { ALIGNMENTMAPS } from '../../../config/app-url';
-import { Box, Typography } from '@material-ui/core';
+import { Box } from '@material-ui/core';
 
 let connectors2 = [];
 let diagramInstance;
@@ -45,7 +45,7 @@ export default class DirectReportsMapUltra extends SampleBase {
 		const parentNode = dynamicNodes.splice(pIndex, 1);
 		this.alignNodes(dynamicNodes);
 		this.createConnections(dynamicNodes);
-		let rows = Math.ceil(dynamicNodes.length / 3);
+		// let rows = Math.ceil(dynamicNodes.length / 3);
 		dynamicNodes.unshift({
 			...parentNode[0],
 			id: 'parent',
@@ -122,24 +122,10 @@ export default class DirectReportsMapUltra extends SampleBase {
 	alignNodes(allNodes) {
 		let x = 200;
 		let y = 100;
-		let rows = Math.ceil(allNodes.length / 3);
+		// let rows = Math.ceil(allNodes.length / 3);
 		// rows = rows > 4 ? rows : 4;
 		allNodes.forEach((item, i) => {
 			item.data = JSON.parse(JSON.stringify(item));
-			/* if (i % 4 !== 0) {
-				y += 100;
-			} else if (i % 4 === 0) {
-				x += 440;
-				y = 100;
-			} */
-
-			/* if (i % rows !== 0) {
-				y += 100;
-			} else if (i % rows === 0) {
-				x += 440;
-				y = 100;
-			} */
-
 			if (i % 3 !== 0) {
 				x += 440;
 			} else if (i % 3 === 0) {
@@ -244,15 +230,9 @@ export default class DirectReportsMapUltra extends SampleBase {
 									connectors={connectors2}
 									getConnectorDefaults={getConnectorDefaults}
 									getNodeDefaults={(node) => getNodeDefaults(node, this.props.organisationFilterData, filteredData)}
-									// scrollSettings={{
-									// 	canAutoScroll: true,
-									// 	scrollLimit: 'Infinity',
-									// 	horizontalOffset: 0,
-									// }}
 								>
 									<Inject services={[LineRouting]} />
 								</DiagramComponent>
-								{/*<button onClick={this.forceUpdateHandler}>Click me</button>*/}
 							</div>
 						</div>
 					</div>

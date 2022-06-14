@@ -91,10 +91,12 @@ export default class Node extends React.Component {
 	};
 
 	handleOnMouseOver = (evt) => {
+		evt.preventDefault();
 		this.props.onMouseOver(this.props.nodeData.id, evt);
 	};
 
 	handleOnMouseOut = (evt) => {
+		evt.preventDefault();
 		this.props.onMouseOut(this.props.nodeData.id, evt);
 	};
 

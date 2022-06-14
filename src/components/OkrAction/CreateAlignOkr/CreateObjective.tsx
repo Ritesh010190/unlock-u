@@ -1,7 +1,7 @@
 import React, { Fragment, useCallback, useEffect, useState } from 'react';
 import { debounce } from 'lodash';
-import { DurationCycleDetailProps } from '../../V2/Goals/dataTypes';
-import { GoalAttributes } from '../../V2/Goals/GoalAttributes';
+import { DurationCycleDetailProps } from '../../Goals/dataTypes';
+import { GoalAttributes } from '../../Goals/CreateObjective/GoalAttributes';
 import { Enums } from '../../../config/enums';
 import {
 	getCurrentQuarterAndYear,
@@ -13,9 +13,10 @@ import {
 import AlertDialog from '../../Common/Dialog';
 import { CreateObjectiveDetail } from './CreateObjectiveDetail';
 import moment from 'moment';
-import { CreateKeyResult } from '../../V2/Goals/KeyResult/CreateKeyResult';
-import { CommonMessages } from '../../V2/Goals/CommonMessages';
+import { CreateKeyResult } from '../../Goals/KeyResult/CreateKeyResult';
+import { CommonMessages } from '../../Common/CommonMessages';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
+import { getKeyDetailObject, getGoalDetailObject } from '../../Common/OkrUtil';
 
 interface CurrentQuarterAndYearProps {
 	year?: String | Number | null;
@@ -34,8 +35,6 @@ export const CreateObjective: React.FC<any> = (props) => {
 		saveAndEditObjectiveAndKr,
 		formSubmit,
 		isGoalCreated,
-		keyDetailObject,
-		goalDetailObject,
 		showApiMsgs,
 		setIsTabChanged,
 		addObjectiveCallback,
@@ -67,9 +66,12 @@ export const CreateObjective: React.FC<any> = (props) => {
 	const [openCalender, setOpenCalender] = useState<Boolean>(false);
 	const [openDrawer, setOpenDrawer] = useState<Boolean>(false);
 	const [modalProps, setModalProps] = useState({ open: false, type: '', message: '', module: '', details: { id: '' } });
+
+	const [keyDetailObject, setKeyDetailObject] = useState<any>(getKeyDetailObject());
+	const [goalDetailObject, setGoalDetailObject] = useState<any>(getGoalDetailObject());
 	const [objectiveDetail, setObjectiveDetail] = useState<any>({
-		...goalDetailObject,
-		myGoalsDetails: [{ ...keyDetailObject }],
+		...getGoalDetailObject(),
+		myGoalsDetails: [{ ...getKeyDetailObject() }],
 	});
 	const [goalAttrDateError, setGaolAttrDateError] = useState<any>(defaultGaolDateError);
 	const [goalFormError, setGoalFormError] = useState<any>(defaultFormError);
@@ -107,14 +109,8 @@ export const CreateObjective: React.FC<any> = (props) => {
 			// setShowKr(false);
 		};
 	}, [goalDetail]);
-	// useEffect(() => {
-	// 	isTabChanged && isTabChanged === true && handleCloseCreateGoal({});
-	// 	// eslint-disable-next-line react-hooks/exhaustive-deps
-	// }, [isTabChanged]);
 
-	/**======= component logical functions =============*/
 	/**
-	 *
 	 * @param date
 	 * @param _name
 	 */
@@ -171,18 +167,10 @@ export const CreateObjective: React.FC<any> = (props) => {
 		});
 	};
 
-	/**
-	 *
-	 * @param open
-	 */
 	const handleKeyboardButtonClick = (open: Boolean) => {
 		setOpenCalender(open);
 	};
 
-	/**
-	 *
-	 * @param event
-	 */
 	const handleObjectiveNameChange = (event: any) => {
 		event.persist();
 		const { value } = event.target;
@@ -435,7 +423,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 						}
 
 						if (goalsAttribute.goalTypeId === 1) {
-							data.owner = goalsAttribute?.teamOkrRequests[0].isMyTeam
+							data.owner = goalsAttribute.isCoach === true
 								? goalsAttribute.owner
 								: goalsAttribute?.teamOkrRequests[0].organisationHead;
 						}

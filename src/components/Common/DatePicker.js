@@ -1,6 +1,6 @@
 import React, { Fragment } from 'react';
 import moment from 'moment';
-import { Box, Button, TextField, Tooltip } from '@material-ui/core';
+import { Box, Button, TextField, Tooltip, Chip } from '@material-ui/core';
 import { MuiPickersUtilsProvider, KeyboardDatePicker } from '@material-ui/pickers';
 import DateFnsUtils from '@date-io/date-fns';
 import { getLocalStorageItem } from '../../services/StorageService';
@@ -41,7 +41,7 @@ export default function DatePicker(props) {
 								? t('dueDateHelpText')
 								: t('startDateHelpText')
 						}
-						classes={type === 'createKr' ? { popper: 'tooltip-layout1' } : {}}
+						classes={type === 'createKr' ? { popper: 'tooltip-layout3' } : {}}
 					>
 						<TextField {...props} inputProps={{ readOnly: true }} />
 					</Tooltip>
@@ -54,7 +54,7 @@ export default function DatePicker(props) {
 
 	const ToolbarComponent = (props) => {
 		return Boolean(durationCycleDetail) && durationCycleDetail.length ? (
-			<Box className='calender-toolbar' display='flex' {...props}>
+			<Box className='calender-toolbar' {...props}>
 				{durationCycleDetail.map((item, index) =>
 					item.isActive && module === 'goal' ? (
 						<Button
@@ -97,7 +97,7 @@ export default function DatePicker(props) {
 				format={format}
 				id={createUUID()}
 				key={createUUID()}
-				label={showLabel === false ? t('startDateLabel') : t('commonDueDate')}
+				label={showLabel === false ? t('startDateLabel') : t('dueDate')}
 				value={value ? value : null}
 				onChange={(e) => handleDateChange(e, name)}
 				keyboardIcon={<CalenderIcon />}

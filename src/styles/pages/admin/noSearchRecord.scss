@@ -1,0 +1,24 @@
+@import '../../../styles/sass-utils/variables';
+.search-no-record-global {
+	padding: 1.25em 0.625px;
+	@include flex;
+	@include justify-content(center);
+	.no-record-message {
+		text-align: center;
+		h2 {
+			margin-bottom: 0.5em;
+			text-transform: initial;
+		}
+		object {
+			margin-top: 1.5625em;
+		}
+	}
+}
+.no-record-message {
+	h2 {
+		margin-bottom: 5px;
+	}
+	.MuiTypography-h3 {
+		font-size: $font-size-h4;
+	}
+}

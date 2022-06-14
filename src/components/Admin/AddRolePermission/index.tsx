@@ -30,6 +30,7 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 	const [openDeleteDialog, setOpenDeleteDialog] = useState<boolean>(false);
 	const [selectedRole, setSelectedRole] = useState<any>({});
 	const { enqueueSnackbar } = useSnackbar();
+	const pageSize = 10;
 	const [openCloneDialog, setOpenCloneDialog] = useState<any>({
 		open: false,
 		roleDetails: {},
@@ -64,6 +65,7 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 					variant: 'success',
 					autoHideDuration: 2000,
 				});
+				props.resetAllRoleStatus();
 			}
 		}
 	}, [props.updateRoleNameSuccess]);
@@ -198,19 +200,24 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 	const handleEditRole = (role: any) => {
 		setManageUsers(false);
 		handleMenuClick();
-		getRole(role.roleId);
+		let data = `?roleId=${role.roleId}&finder=${''}&pageIndex=${1}&pageSize=${pageSize}`;
+		getRole(data);
 		setIsEditRole(true);
+		setcurrentRoleData(role);
 	};
 
 	/**
 	 * Handle manage user redrection
 	 * @param role Object
 	 */
+	const [currentRoleData, setcurrentRoleData] = useState<any>({});
 	const handleManageUsersTab = (role: any) => {
 		setManageUsers(true);
 		setIsEditRole(true);
 		handleMenuClick();
-		getRole(role.roleId);
+		let data = `?roleId=${role.roleId}&finder=${''}&pageIndex=${1}&pageSize=${10}`;
+		props.getRole(data);
+		setcurrentRoleData(role);
 	};
 
 	const handleDialogCancelClick = () => {
@@ -320,6 +327,7 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 					setManageUsers={setManageUsers}
 					isEditRole={isEditRole}
 					setIsEditRole={setIsEditRole}
+					currentRoleData={currentRoleData}
 				/>
 			)}
 

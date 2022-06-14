@@ -470,13 +470,7 @@ export default class CompactViewOKRMap extends SampleBase {
 						setFormSubmit={this.props.setFormSubmit}
 						formSubmit={this.props.formSubmit}
 						isGoalCreated={this.props.isGoalCreated}
-						keyDetailObject={this.props.keyDetailObject}
-						goalDetailObject={this.props.goalDetailObject}
 						diagramInstance={diagramInstance}
-						// showApiMsgs={showApiMsgs}
-						// isTabChanged={isTabChanged}
-						// setIsTabChanged={setIsTabChanged}
-						// addObjectiveCallback={addObjectiveCallback}
 					/>
 				);
 			}
@@ -506,14 +500,8 @@ export default class CompactViewOKRMap extends SampleBase {
 						setFormSubmit={this.props.setFormSubmit}
 						formSubmit={this.props.formSubmit}
 						isGoalCreated={this.props.isGoalCreated}
-						keyDetailObject={this.props.keyDetailObject}
-						goalDetailObject={this.props.goalDetailObject}
 						isLocked={this.props.isLocked}
 						diagramInstance={diagramInstance}
-						// showApiMsgs={showApiMsgs}
-						// isTabChanged={isTabChanged}
-						// setIsTabChanged={setIsTabChanged}
-						// addObjectiveCallback={addObjectiveCallback}
 					/>
 				);
 			}
@@ -571,7 +559,7 @@ export default class CompactViewOKRMap extends SampleBase {
 		DiagramHelperUtil.MapType = MapTypes.CompactViewOkr;
 		const { alignResult } = this.props;
 		this.setDiagramTimer();
-		if (alignResult.length <= 0) {
+		if (alignResult.okrViewResponses.length <= 0) {
 			return (
 				<Box className='welcome-content'>
 					<Box textAlign='center'>
@@ -580,7 +568,7 @@ export default class CompactViewOKRMap extends SampleBase {
 				</Box>
 			);
 		} else {
-			alignmentData = alignResult;
+			alignmentData = alignResult.okrViewResponses;
 			alignmentData =
 				alignmentData &&
 				alignmentData.length > 0 &&

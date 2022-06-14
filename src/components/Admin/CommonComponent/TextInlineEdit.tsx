@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { ClickAwayListener, TextField, Box, Typography } from '@material-ui/core';
 import { OKRButton } from '../../Common/OKRButton';
-import { CrossIcon, EditIcon, TickThinIcon } from '../svg/CommonSvgIcon';
+import { CrossIcon, EditIcon, TickThinIcon } from '../../../config/svg/CommonSvgIcon';
 import { useTranslation } from 'react-i18next';
-import { ErrorIcon } from '../svg/formElementIcons';
+import { ErrorIcon } from '../../../config/svg/formElementIcons';
 
 export const TextInlineEdit: React.FC<any> = (props) => {
 	const { inlineEdit, setInlineEdit, errorText, parentName, updateValue, error } = props;
@@ -101,6 +101,7 @@ export const TextInlineEdit: React.FC<any> = (props) => {
 							<Box className='edit-actions'>
 								<OKRButton
 									className='edit-cancel'
+									id='edit-cancel'
 									icon={<CrossIcon />}
 									handleClick={(e) => {
 										e.preventDefault();
@@ -115,13 +116,16 @@ export const TextInlineEdit: React.FC<any> = (props) => {
 								/>
 								<OKRButton
 									className='edit-save'
+									id='edit-save'
 									icon={<TickThinIcon />}
 									handleClick={(e) => {
 										e.preventDefault();
 										e.stopPropagation();
-										updateValue(textValue);
-										handleClickAway();
-										setSaveClicked(true);
+										if (textValue.trim() !== '') {
+											updateValue(textValue);
+											handleClickAway();
+											setSaveClicked(true);
+										}
 									}}
 								/>
 							</Box>

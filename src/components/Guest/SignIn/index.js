@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from 'react';
+import { useHistory } from 'react-router';
 import {
 	clearLocalStorage,
 	getLocalStorageItem,
 	removeLocalStorageItem,
 	setLocalStorageItem,
 } from '../../../services/StorageService';
-import '../../../styles/login.scss';
+import '../../../styles/pages/login/login.scss';
 import { HOME, ORGANIZATIONS, LOGOUT_INITIATOR_URL } from '../../../config/app-url';
 import { loginRequest } from '../../../config/azureAuthConfig';
 import { AuthenticatedTemplate, UnauthenticatedTemplate, useMsal, useIsAuthenticated } from '@azure/msal-react';
@@ -15,6 +16,7 @@ import { WithoutHttpDefaultOrigin, AZURE_LOGOUTURI } from '../../../config/const
 import { callLoginPostAPI } from '../../../config/graph';
 import jwtDecode from 'jwt-decode';
 import { azureSignInAction } from '../../../action/signin';
+import { Typography } from '@material-ui/core';
 
 const ProfileContent = (props) => {
 	const { t } = useTranslation();
@@ -25,45 +27,48 @@ const ProfileContent = (props) => {
 
 	const handleApiCalls = (response) => {
 		setLocalStorageItem('tokenId', JSON.stringify(response.idToken));
-					setLocalStorageItem('accessTokenId', JSON.stringify(response.accessToken));
-					// if (!signInStatus) {
-					setLocalStorageItem('signInStatus', 200);
-					const userToken = jwtDecode(getLocalStorageItem('tokenId'));
-					try {
-						props
-							.tenantAction({
-								subDomain: origin,
-								emailId: !!userToken.email ? userToken.email : accounts[0] && accounts[0].username,
-							})
-							.then((resp) => {
-								//avoid multiple calls
-								if (resp.data.status === 200) {
-									props.setFormData({ ...props.formData, loadingMessage: 'Welcome ' + accounts[0].name + '...' });
-									setTimeout(() => {
-										props.azureSignInAction({});
-									}, 3000);
-								} else {
-									if (resp && resp.data && resp.data.messageList && resp.data.messageList.record) {
-										props.setFormData({ ...props.formData, loadingMessage: resp.data.messageList.record });
-									} else {
-										props.setFormData({
-											...props.formData,
-											loadingMessage: t('userNotRegistered', { domainName: origin }),
-										});
-									}
-									setTimeout(() => {
-										props.logoutUser();
-									}, 5000);
-								}
-								setLocalStorageItem(
-									'TenantId',
-									resp !== null && resp.data !== null && resp.data.entity !== null ? resp.data.entity.tenant : ''
-								);
+		setLocalStorageItem('accessTokenId', JSON.stringify(response.accessToken));
+		// if (!signInStatus) {
+		setLocalStorageItem('signInStatus', 200);
+		const userToken = jwtDecode(getLocalStorageItem('tokenId'));
+		try {
+			document.getElementById('loading-typo').remove();
+		} catch { }
+		try {
+			props
+				.tenantAction({
+					subDomain: origin,
+					emailId: !!userToken.email ? userToken.email : accounts[0] && accounts[0].username,
+				})
+				.then((resp) => {
+					//avoid multiple calls
+					if (resp.data.status === 200) {
+						props.setFormData({ ...props.formData, loadingMessage: 'Welcome ' + accounts[0].name + '...' });
+						setTimeout(() => {
+							props.azureSignInAction({});
+						}, 3000);
+					} else {
+						if (resp && resp.data && resp.data.messageList && resp.data.messageList.record) {
+							props.setFormData({ ...props.formData, loadingMessage: resp.data.messageList.record });
+						} else {
+							props.setFormData({
+								...props.formData,
+								loadingMessage: t('userNotRegistered', { domainName: origin }),
 							});
-					} catch (err) {
-						console.log(err, 'error in try catch tenant api call');
+						}
+						setTimeout(() => {
+							props.logoutUser();
+						}, 5000);
 					}
-	}
+					setLocalStorageItem(
+						'TenantId',
+						resp !== null && resp.data !== null && resp.data.entity !== null ? resp.data.entity.tenant : ''
+					);
+				});
+		} catch (err) {
+			// console.log(err, 'error in try catch tenant api call');
+		}
+	};
 
 	useEffect(() => {
 		if (accounts && accounts[0] && isAuthenticated) {
@@ -95,6 +100,7 @@ const ProfileContent = (props) => {
 };
 
 export default function Login(props) {
+	const history = useHistory();
 	const { t } = useTranslation();
 	const staticData = {
 		loadingMessage: t('loading'),
@@ -144,7 +150,7 @@ export default function Login(props) {
 					props.azureSignInAction({});
 				})
 				.catch((e) => {
-					console.log(e);
+					// console.log(e);
 				});
 		} else if (loginType === 'redirect') {
 			// handle auth redired/do all initial setup for msal
@@ -155,6 +161,9 @@ export default function Login(props) {
 					const accounts = JSON.parse(getLocalStorageItem('msalAccounts'));
 					const isAuthenticated = getLocalStorageItem('isAuthenticated');
 					if (!accounts || !isAuthenticated) {
+						let queryString = props.location.search.split('?emailId=');
+						let id = queryString[1] ? queryString[1] : '';
+						loginRequest.loginHint = id;
 						// redirect anonymous user to login page
 						instance.loginRedirect(loginRequest).catch((error) => {
 							console.log(error);
@@ -163,7 +172,7 @@ export default function Login(props) {
 				})
 				.catch((err) => {
 					// TODO: Handle errors
-					console.log(err);
+					// console.log(err);
 				});
 		}
 	};
@@ -173,7 +182,7 @@ export default function Login(props) {
 		let id = queryString[1] ? queryString[1] : '';
 
 		const isAuthenticated = getLocalStorageItem('isAuthenticated');
-		console.log('isAuthenticated=', isAuthenticated, 'signInStatus', props.signInStatus);
+		// console.log('isAuthenticated=', isAuthenticated, 'signInStatus', props.signInStatus);
 		if (id !== '') {
 			callLoginPostAPI(id).then((response) => {
 				if (response.status === 401) {
@@ -217,7 +226,7 @@ export default function Login(props) {
 								);
 							})
 							.catch((e) => {
-								console.log(e);
+								// console.log(e);
 							});
 					}
 				}
@@ -234,12 +243,13 @@ export default function Login(props) {
 			setLocalStorageItem('isAbleToDesign', false);
 
 			//==== Get Employee profile related permission
-			props.getEmployeePermission();
+			props.getEmployeePermission(undefined, history);
 
 			//bind current cycle data
 			if (props.entity.organisationId) {
 				props.orgCurrentCycleAction().then((response) => {
 					setLocalStorageItem('currentCycle', JSON.stringify(response.data.entity));
+					setLocalStorageItem('cycleId', JSON.stringify(response.data.entity.organisationCycleId));
 				});
 			}
 
@@ -302,9 +312,18 @@ export default function Login(props) {
 		props.updateStatus();
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [props.signInStatus]);
-
+	const handleAuthText = () => {
+		return document.getElementById('loading-first') ? (
+			''
+		) : (
+			<Typography id='loading-typo' variant='h5'>
+				{t('authenticating')}
+			</Typography>
+		);
+	};
 	return (
 		<section className='sign-in-area'>
+			{handleAuthText()}
 			<AuthenticatedTemplate>
 				<ProfileContent
 					tenantAction={props.tenantAction}
@@ -317,7 +336,9 @@ export default function Login(props) {
 			</AuthenticatedTemplate>
 
 			<UnauthenticatedTemplate>
-				<div>{t('loading')}</div>
+				<Typography id='loading-first' variant='h5'>
+					{t('loading')}
+				</Typography>
 			</UnauthenticatedTemplate>
 		</section>
 	);

@@ -7,7 +7,7 @@ import { CloseIcon } from '../../../config/svg/GlobalSvg';
 import DownloadReports from './DownloadReports';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import Dialog from '@material-ui/core/Dialog';
-import '../../../styles/about.scss';
+import '../../../styles/pages/about/about.scss';
 import Logo from '../../../images/okr-logo.svg';
 import { getQuarterStartEnd, getReadTimer } from '../../../config/utils';
 
@@ -24,7 +24,7 @@ function SimpleDialog(props) {
 			open={aboutUsOpen}
 			className='about-main-wrapper'
 		>
-			<Link className='close-icon-right' onClick={(e) => openAboutUs(e, false)}>
+			<Link id='close-icon' className='close-icon-right' onClick={(e) => openAboutUs(e, false)}>
 				<CloseIcon />
 			</Link>
 			<div className='about-us-wrapper'>
@@ -41,11 +41,11 @@ function SimpleDialog(props) {
 							&copy; {currentYear} {t('infoproRights')}
 						</Typography>
 						<p>
-							<Link target='_blank' to='/terms-of-use'>
+							<Link id='terms-of-use' target='_blank' to='/terms-of-use'>
 								{t('licenseTerms')}
 							</Link>
 							<span className='seprator'>|</span>
-							<Link target='_blank' to='/privacy-policy'>
+							<Link id='privacy-policy' target='_blank' to='/privacy-policy'>
 								{t('privacyPolicy')}
 							</Link>
 						</p>
@@ -108,7 +108,7 @@ export default function DrawerList(props) {
 	return (
 		<Fragment>
 			<MenuList className='drawer-link-list'>
-				<MenuItem className='settings-link'>
+				<MenuItem className='settings-link' id='about-link'>
 					<Link onClick={(e) => openAboutUs(e, true)}>
 						<UnlockOkrIcon />
 						<Typography>{t('aboutUnlockOKR')}</Typography>
@@ -117,7 +117,7 @@ export default function DrawerList(props) {
 				{userDetail && userDetail.roleId && userDetail.roleId === 1 && <DownloadReports {...props} />}
 			</MenuList>
 			<MenuList className='drawer-bottom-links'>
-				<MenuItem>
+				<MenuItem id='improvements-link'>
 					<Link onClick={(e) => openJiraIssueCollector(e)}>
 						<OpinionIcon />
 						<Typography>{t('shareOpinion')}</Typography>

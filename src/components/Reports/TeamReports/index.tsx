@@ -305,7 +305,7 @@ const TeamReports = (props: any) => {
 			<Box className='reports-head'>
 				<Box className='reports-head-left'>
 					<Typography variant='h2'>{t('myTeamProgressReportLabel')}</Typography>
-					<HeaderTooltip tooltipText={t('teamOkrProgressReportTooltipText')} />
+					<HeaderTooltip tooltipText={t('teamOkrProgressReportTooltipText')} btnId={'team-reports-tooltip'} />
 				</Box>
 				<Box className='reports-head-right'>
 					{leadingTeams && leadingTeams.length > 1 && (
@@ -322,6 +322,7 @@ const TeamReports = (props: any) => {
 							filterSelectionError={filterSelectionError}
 							anchorEl={anchorEl}
 							isFilterChanged={isFilterChanged}
+							filterId={'team-reports'}
 						/>
 					)}
 				</Box>
@@ -331,7 +332,7 @@ const TeamReports = (props: any) => {
 					<Typography variant='h4'>
 						{t('overallPerformanceLabel')}
 						<span>
-							{t('overAllCurrentDate', { currentDate: moment(overAllProgress?.progressDate).format('DD-MM-YYYY') })}
+							{t('overAllCurrentDate', { currentDate: moment(overAllProgress?.progressDate).format('MMMM D, YYYY') })}
 						</span>
 					</Typography>
 					<RadialChart

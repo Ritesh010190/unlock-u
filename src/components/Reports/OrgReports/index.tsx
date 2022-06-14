@@ -2,7 +2,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Box, Typography, Tooltip, Icon } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import '../style/orgreport.scss';
+import '../../../styles/pages/reports/orgreport.scss';
 import HeatChart from '../Charts/HeatChart';
 import ProgressChart from '../Charts/ProgressChart';
 import { getLocalStorageItem } from '../../../services/StorageService';
@@ -36,7 +36,7 @@ const OrgReports: React.FC<any> = (props: any) => {
 			<Box className='reports-head'>
 				<Box className='reports-head-left'>
 					<Typography variant='h2'>{t('orgReportTitle')}</Typography>
-					<HeaderTooltip tooltipText={t('orgProgressReportTooltipText')} />
+					<HeaderTooltip tooltipText={t('orgProgressReportTooltipText')} btnId={'org-report-tooltip'} />
 				</Box>
 			</Box>
 			{props.orgReportStatus === 'pending' || props.orgReportStatus === 'failed' || !orgData ? (

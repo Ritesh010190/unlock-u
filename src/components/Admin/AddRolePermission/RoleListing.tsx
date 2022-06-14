@@ -13,11 +13,11 @@ import {
 	Tooltip,
 	Typography,
 } from '@material-ui/core';
-import '../styles/rolesPage.scss';
+import '../../../styles/pages/admin/rolesPage.scss';
 import { RoleCard } from './RoleCard';
-import { EmojiDoneIcon, RightArrowIcon } from './../svg/CommonSvgIcon';
+import { EmojiDoneIcon, RightArrowIcon } from '../../../config/svg/CommonSvgIcon';
 import { useTranslation } from 'react-i18next';
-import { CheckedIcon, PartialCheckedIcon, UnCheckedIcon } from './../svg/formElementIcons';
+import { CheckedIcon, PartialCheckedIcon, UnCheckedIcon } from '../../../config/svg/formElementIcons';
 
 export const RoleListing: React.FC<any> = (props) => {
 	const {
@@ -60,7 +60,7 @@ export const RoleListing: React.FC<any> = (props) => {
 					<Table stickyHeader aria-label='collapsible table'>
 						<TableHead>
 							<TableRow>
-								<TableCell align='center'>
+								<TableCell align='center' id={`role-cell-0`}>
 									<Box className='cell-wrap'>
 										<Typography variant='subtitle2'>{t('PermissionsText')}</Typography>
 										<Tooltip
@@ -87,6 +87,7 @@ export const RoleListing: React.FC<any> = (props) => {
 									<TableCell
 										align='center'
 										key={`roleCell${row.roleId}`}
+										id={`role-cell-${row.roleId}`}
 										className={`${row.roleId === activeRoleId ? 'activerole' : ''}`}
 									>
 										<Box className='cell-wrap' id={`role-card-${row.roleId}`}>
@@ -112,7 +113,7 @@ export const RoleListing: React.FC<any> = (props) => {
 										onClick={(e) => handleTableRowClick(e, permission.moduleId)}
 										className={`${open.permissionOpen && open.id === permission.moduleId ? 'expandRow' : ''}`}
 									>
-										<TableCell>
+										<TableCell id={'module-name'}>
 											<Box className='cell-wrap'>
 												<Typography variant='body1'>{permission.moduleName}</Typography>
 												<Typography variant='subtitle2'>{permission.description}</Typography>
@@ -124,6 +125,7 @@ export const RoleListing: React.FC<any> = (props) => {
 										{rolesList.map((roles: any, roleIndex: any) => (
 											<TableCell
 												key={`module-${permission.moduleId}-${roles.roleId}`}
+												id={`module-${permission.moduleId}-${roles.roleId}`}
 												className={`${roles.roleId === activeRoleId ? 'activerole' : ''}`}
 											>
 												<Box
@@ -159,14 +161,14 @@ export const RoleListing: React.FC<any> = (props) => {
 												{permission.permissions.length &&
 													permission.permissions.map((subPermission: any, subPermissionIndex: any) => (
 														<TableRow key={`subPermission${subPermission.permissionId}`}>
-															<TableCell>
+															<TableCell id={'sub-permission-name'}>
 																<Box className='cell-wrap'>
 																	<Typography variant='body1'>{subPermission.permissionName}</Typography>
 																</Box>
 															</TableCell>
 
 															{rolesList.map((role: any, index: any) => (
-																<TableCell align='center' key={index}>
+																<TableCell align='center' key={index} id={`sub-permission-id-${index}`}>
 																	<Box className='cell-wrap'>
 																		<Checkbox
 																			checkedIcon={<CheckedIcon />}

@@ -11,8 +11,8 @@ import {
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 import { DrawerTransitionSetting } from '../../../config/utils';
-import { AdminAlertUnsavedIcon } from '../svg/CommonSvgIcon';
-import { ErrorIcon } from '../svg/formElementIcons';
+import { AdminAlertUnsavedIcon } from '../../../config/svg/CommonSvgIcon';
+import { ErrorIcon } from '../../../config/svg/formElementIcons';
 
 export const DialogComponent: React.FC<any> = (props: any) => {
 	const {
@@ -48,11 +48,11 @@ export const DialogComponent: React.FC<any> = (props: any) => {
 
 	const getButtonText = (type: any) => {
 		if (dialogFor === 'unlockUsers') {
-			return type === 1 ? t('unlockLabel') : t('Cancel');
+			return type === 1 ? t('unlockLabel') : t('cancelBtn');
 		} else if (module === 'information') {
 			return type === 1 ? t('cancelBtn') : t('yesLabel');
 		} else if (module === 'confirmation') {
-			return type === 1 ? t('delete') : t('Cancel');
+			return type === 1 ? t('delete') : t('cancelBtn');
 		}
 	};
 
@@ -131,7 +131,7 @@ export const DialogComponent: React.FC<any> = (props: any) => {
 							)}
 						</React.Fragment>
 					) : (
-						<Button className='button-blue-filled' onClick={(e) => handleCloseModal(e, 2)}>
+						<Button className='btn-primary' onClick={(e) => handleCloseModal(e, 2)}>
 							{t('okLabel')}
 						</Button>
 					)}

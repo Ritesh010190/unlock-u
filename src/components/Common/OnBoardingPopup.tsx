@@ -487,7 +487,7 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 														</List>
 														<Box className='button-wrap fade'>
 															<OKRButton
-																className='button-blue-text more-btn'
+																className='btn-link more-btn'
 																text='More'
 																handleClick={() => setOkrSlide(okrSlide + 1)}
 															/>
@@ -541,13 +541,13 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 														</List>
 														<Box className='button-wrap fade'>
 															<OKRButton
-																className='button-blue-text back-arrow'
+																className='btn-link back-arrow'
 																text='Back'
 																handleClick={() => setOkrSlide(okrSlide - 1)}
 															/>
 
 															<OKRButton
-																className='button-blue-text more-btn'
+																className='btn-link more-btn'
 																text='More'
 																handleClick={() => setOkrSlide(okrSlide + 1)}
 															/>
@@ -603,13 +603,13 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 														</List>
 														<Box className='button-wrap fade'>
 															<OKRButton
-																className='button-blue-text back-arrow'
+																className='btn-link back-arrow'
 																text='Back'
 																handleClick={() => setOkrSlide(okrSlide - 1)}
 															/>
 
 															<OKRButton
-																className='button-blue-text back-btn'
+																className='btn-link back-btn'
 																text='Back'
 																handleClick={() => setOkrSlide(okrSlide - 1)}
 															/>
@@ -683,7 +683,7 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 					</Slider>
 				</div>
 			</Modal>
-			{isGuidedTourShow === 'true' && (
+			{/* {isGuidedTourShow === 'true' && (
 				<TourBand
 					openTourBand={openTourBand}
 					showTourBand={showTourBand}
@@ -691,7 +691,7 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 					handleClose={handleCloseGuideMe}
 					{...props}
 				/>
-			)}
+			)} */}
 		</Fragment>
 	);
 };

@@ -15,6 +15,7 @@ import {
 	Avatar,
 	Button,
 	Collapse,
+	Tooltip,
 } from '@material-ui/core';
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 import { DeleteIcon, NotificationAlertIcon } from '../../config/svg/CommonSvg';
@@ -37,7 +38,7 @@ function NotificationTabPanel(props) {
 	const { children, value, index, ...other } = props;
 
 	return (
-		<div
+		<Box
 			role='tabpanel'
 			hidden={value !== index}
 			id={`notification-tabpanel-${index}`}
@@ -45,7 +46,7 @@ function NotificationTabPanel(props) {
 			{...other}
 		>
 			{value === index && <Box p={3}>{children}</Box>}
-		</div>
+		</Box>
 	);
 }
 NotificationTabPanel.propTypes = {
@@ -235,7 +236,7 @@ export default function Notification(props) {
 		e.stopPropagation();
 		if (type === 1) {
 			props.deleteNotification(notificationId);
-			const element = document.getElementById(`notification${notificationId}`);
+			const element = document.getElementById(`notification-${notificationId}`);
 			if (element) {
 				element.parentNode.removeChild(element);
 			}
@@ -343,8 +344,8 @@ export default function Notification(props) {
 						const goalId = id;
 						const resp = await props.getUserById(data);
 						if (resp && resp.status === 200 && resp.data && resp.data.status === 200) {
-							if (resp.data.entity) {
-								setLocalStorageItem('currentUser', JSON.stringify(resp.data.entity));
+							if (resp.data.entityList) {
+								setLocalStorageItem('currentUser', JSON.stringify(resp.data.entityList[0]));
 							}
 							setLocalStorageItem('goalType', goalType);
 							setLocalStorageItem('highlightGoal', goalId);
@@ -467,8 +468,8 @@ export default function Notification(props) {
 					const data = `empId=${employeeId}`;
 					const resp = await props.getUserById(data);
 					if (resp && resp.status === 200 && resp.data && resp.data.status === 200) {
-						if (resp.data.entity) {
-							setLocalStorageItem('currentUser', JSON.stringify(resp.data.entity));
+						if (resp.data.entityList) {
+							setLocalStorageItem('currentUser', JSON.stringify(resp.data.entityList[0]));
 						}
 						props.resetOkr();
 						setLocalStorageItem(
@@ -494,8 +495,8 @@ export default function Notification(props) {
 
 				const resp = await props.getUserById(data);
 				if (resp && resp.status === 200 && resp.data && resp.data.status === 200) {
-					if (resp.data.entity) {
-						setLocalStorageItem('currentUser', JSON.stringify(resp.data.entity));
+					if (resp.data.entityList) {
+						setLocalStorageItem('currentUser', JSON.stringify(resp.data.entityList[0]));
 					}
 					setLocalStorageItem(
 						'notesHighlight',
@@ -508,8 +509,8 @@ export default function Notification(props) {
 					);
 					history.push(USER_VIEW);
 				}
-			}else if (item.url && item.url.includes('people-view')){
-					setLocalStorageItem('LoginAs', 'user');
+			} else if (item.url && item.url.includes('people-view')) {
+				setLocalStorageItem('LoginAs', 'user');
 				if (item.noteId && item.noteId > 0) {
 					setLocalStorageItem('notesHighlight', JSON.stringify(item));
 				}
@@ -520,15 +521,15 @@ export default function Notification(props) {
 				const goalId = item.objectiveId;
 				const resp = await props.getUserById(data);
 				if (resp && resp.status === 200 && resp.data && resp.data.status === 200) {
-					if (resp.data.entity) {
-						setLocalStorageItem('currentUser', JSON.stringify(resp.data.entity));
+					if (resp.data.entityList) {
+						setLocalStorageItem('currentUser', JSON.stringify(resp.data.entityList[0]));
 					}
 					setLocalStorageItem('goalType', item.goalType);
 					setLocalStorageItem('highlightGoal', goalId);
 					removeLocalStorageItem('redirectUrl');
 					history.push(USER_VIEW);
 				}
-		}
+			}
 		} catch (err) {}
 	};
 
@@ -662,40 +663,50 @@ export default function Notification(props) {
 	};
 
 	return (
-		<div className='notification-area' id='notification-area'>
-			<IconButton
-				className={
-					parseInt(props?.userUnreadNotificationResult.notificationCount) +
-						parseInt(props?.userUnreadNotificationResult.alertCount) >
-					0
-						? 'notification-btn notification-btn-alert'
-						: 'notification-btn'
-				}
-				aria-label='open notification'
-				onClick={handleNotificationOpen}
-			>
-				<Badge
-					variant='dot'
-					className='chat-bubble'
-					color='secondary'
-					invisible={
+		<Box className='notification-area' id='notification-area'>
+			<Tooltip title={t('notificationLabel')} arrow>
+				<IconButton
+					className={
 						parseInt(props?.userUnreadNotificationResult.notificationCount) +
-							parseInt(props?.userUnreadNotificationResult.alertCount) ===
+							parseInt(props?.userUnreadNotificationResult.alertCount) >
 						0
+							? 'notification-btn notification-btn-alert'
+							: 'notification-btn'
 					}
+					aria-label='open notification'
+					onClick={handleNotificationOpen}
+					id='notification-btn'
 				>
-					<NotificationIcon />
-					<AnimatedIcon className='' width='16' type='image/svg+xml' alt='UserImage' imagePath={NotificationImage} />
-				</Badge>
-			</IconButton>
+					<Badge
+						variant='dot'
+						className='chat-bubble'
+						color='secondary'
+						overlap='rectangular'
+						invisible={
+							parseInt(props?.userUnreadNotificationResult.notificationCount) +
+								parseInt(props?.userUnreadNotificationResult.alertCount) ===
+							0
+						}
+					>
+						<NotificationIcon />
+						<AnimatedIcon className='' width='16' type='image/svg+xml' alt='UserImage' imagePath={NotificationImage} />
+					</Badge>
+				</IconButton>
+			</Tooltip>
 			<Drawer
 				className='notification-drawer'
 				anchor='right'
 				open={openNotification}
-				onEscapeKeyDown={handleNotificationClose}
-				onBackdropClick={handleNotificationClose}
+				// onEscapeKeyDown={handleNotificationClose}
+				// onBackdropClick={handleNotificationClose}
+				onClose={handleNotificationClose}
 			>
-				<IconButton className='drawer-close-btn' aria-label='open notification' onClick={handleNotificationClose}>
+				<IconButton
+					className='drawer-close-btn'
+					id='drawer-close-btn'
+					aria-label='open notification'
+					onClick={handleNotificationClose}
+				>
 					<RightArrowIcon />
 				</IconButton>
 
@@ -741,25 +752,39 @@ export default function Notification(props) {
 								notificationData.map((item) => (
 									<ListItem
 										key={`notification${item.id}`}
-										id={`notification${item.id}`}
+										id={`notification-${item.id}`}
 										style={{ cursor: 'pointer' }}
 										className={!item.isRead ? 'unread-message' : ''}
 									>
-										{item.imagePath ? <Avatar src={item.imagePath} /> : <Avatar>{getUserName(item)}</Avatar>}
+										{item.imagePath ? (
+											<Avatar id={`notification-avatar-${item.id}`} className='avatar-type3' src={item.imagePath} />
+										) : (
+											<Avatar id={`notification-avatar-${item.id}`} className='avatar-type3'>
+												{getUserName(item)}
+											</Avatar>
+										)}
 										{checkRequestOneOnOneType(item) ? (
 											<ListItemText onClick={(e) => readNotifications(e, item)}>
-												<Typography component='p' dangerouslySetInnerHTML={{ __html: item.notificationsMessage }} />
-												<Typography variant='body2'>{getTime(item.createdOn)}</Typography>
+												<Typography
+													id={`notification-msg-${item.id}`}
+													component='p'
+													dangerouslySetInnerHTML={{ __html: item.notificationsMessage }}
+												/>
+												<Typography id={`created-on-${item.id}`} variant='body2'>
+													{getTime(item.createdOn)}
+												</Typography>
 												<Box className='notification-actions'>
 													<Button
-														className='btn1'
+														className='btn-primary'
+														id={`accept-btn-${item.id}`}
 														color='primary'
 														onClick={(event) => requestOneOnOneAcceptOrReject(event, item, 1)}
 													>
 														{t('acceptLabel')}
 													</Button>
 													<Button
-														className='btn2'
+														className='btn-link'
+														id={`decline-btn-${item.id}`}
 														color='primary'
 														onClick={(event) => requestOneOnOneAcceptOrReject(event, item, 0)}
 													>
@@ -769,33 +794,60 @@ export default function Notification(props) {
 											</ListItemText>
 										) : checkKrAssignment(item) && !isLocked ? (
 											<ListItemText onClick={(e) => readNotifications(e, item)}>
-												<Typography component='p' dangerouslySetInnerHTML={{ __html: item.notificationsMessage }} />
+												<Typography
+													id={`notification-msg-${item.id}`}
+													component='p'
+													dangerouslySetInnerHTML={{ __html: item.notificationsMessage }}
+												/>
 												<Box className='notification-actions'>
-													<Button className='btn1' color='primary' onClick={() => requestKrAssignment(item, 'accept')}>
+													<Button
+														className='btn-primary'
+														id={`accept-btn-${item.id}`}
+														color='primary'
+														onClick={() => requestKrAssignment(item, 'accept')}
+													>
 														{t('acceptLabel')}
 													</Button>
-													<Button className='btn2' color='primary' onClick={() => requestKrAssignment(item, 'decline')}>
+													<Button
+														className='btn-link'
+														id={`decline-btn-${item.id}`}
+														color='primary'
+														onClick={() => requestKrAssignment(item, 'decline')}
+													>
 														{t('decline')}
 													</Button>
 												</Box>
-												<Typography variant='body2'>{getTime(item.createdOn)}</Typography>
+												<Typography variant='body2' id={`created-on-${item.id}`}>
+													{getTime(item.createdOn)}
+												</Typography>
 											</ListItemText>
 										) : (
 											<ListItemText onClick={(e) => readNotifications(e, item)}>
-												<Typography component='p' dangerouslySetInnerHTML={{ __html: item.notificationsMessage }} />
+												<Typography
+													id={`notification-msg-${item.id}`}
+													component='p'
+													dangerouslySetInnerHTML={{ __html: item.notificationsMessage }}
+												/>
 												{item.url.includes('ChangeLeader') && (
 													<Box className='notification-actions'>
-														<Button className='btn1' color='primary'>
+														<Button className='btn-primary' color='primary' id={`view-okr-${item.id}`}>
 															{t('viewOkr')}
 														</Button>
 													</Box>
 												)}
-												<Typography variant='body2'>{getTime(item.createdOn)}</Typography>
+												<Typography variant='body2' id={`created-on-${item.id}`}>
+													{getTime(item.createdOn)}
+												</Typography>
 											</ListItemText>
 										)}
-										<div className='notification-delete' role='button' onClick={(e) => deleteNotification(e, item.id)}>
+										<Box
+											id={`notification-delete-${item.id}`}
+											className='notification-delete'
+											role='button'
+											onClick={(e) => deleteNotification(e, item.id)}
+										>
 											<DeleteIcon />
-										</div>
+										</Box>
 									</ListItem>
 								))
 							) : loader ? (
@@ -814,6 +866,7 @@ export default function Notification(props) {
 										onClick={(e) => {
 											fetchNotifications(pageIndex || 0);
 										}}
+										id='notification-load-more'
 									>
 										{loader ? (
 											<Box className='spinner'>
@@ -845,10 +898,13 @@ export default function Notification(props) {
 										id={`alert${item.id}`}
 										className={!item.isRead && !allAlertRead ? 'unread-message' : ''}
 									>
-										<Avatar>
+										<Avatar id={`alert-icon-${item.id}`}>
 											<NotificationAlertIcon />
 										</Avatar>
-										<ListItemText primary={<span dangerouslySetInnerHTML={{ __html: item.notificationsMessage }} />} />
+										<ListItemText
+											id={`alert-msg-${item.id}`}
+											primary={<span dangerouslySetInnerHTML={{ __html: item.notificationsMessage }} />}
+										/>
 									</ListItem>
 								))
 							) : loader ? (
@@ -867,6 +923,7 @@ export default function Notification(props) {
 										onClick={(e) => {
 											fetchAlerts(pageIndex || 0);
 										}}
+										id='alert-load-more'
 									>
 										{loader ? (
 											<Box className='spinner'>
@@ -920,6 +977,6 @@ export default function Notification(props) {
 					setFeedbackData={setFeedbackData}
 				/>
 			)}
-		</div>
+		</Box>
 	);
 }

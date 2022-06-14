@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Avatar, Box, ListItem, ListItemAvatar, ListItemText, TextField, Tooltip, Typography } from '@material-ui/core';
-import '../styles/rolesPage.scss';
-import '../styles/userSearchPopover.scss';
+import '../../../styles/pages/admin/rolesPage.scss';
 import { OKRButton } from '../../Common/OKRButton';
 import {
 	KababIcon,
@@ -12,7 +11,7 @@ import {
 	SettingIcon,
 	AddIconSvg,
 	AddManageUserIcon,
-} from './../svg/CommonSvgIcon';
+} from '../../../config/svg/CommonSvgIcon';
 import { useTranslation } from 'react-i18next';
 import { PopperMenu } from '../CommonComponent/PopperMenu';
 import { AvatarGroup } from '@material-ui/lab';
@@ -20,7 +19,7 @@ import { Enums } from '../../../config/enums';
 import { DescriptionTooltip } from '../CommonComponent/DescriptionTooltip';
 import { checkPermission } from '../../../config/rolePermission';
 import { addNewRole, deleteRole, editExistingRole } from './../AdminConstant';
-import { SearchUserPopover } from '../../V2/Goals/SearchUserPopover';
+import { SearchUserPopover } from '../../Common/SearchUserPopover';
 
 export const RoleCard: React.FC<any> = (props) => {
 	const {
@@ -111,11 +110,12 @@ export const RoleCard: React.FC<any> = (props) => {
 									{...(roleDetail.roleId === activeRoleId ? { open: true } : {})}
 									title={roleDetail.roleId === clonedRoleId ? `${t('manageDetailAndUsers')}` : `${t('clickEditText')}`}
 									placement={roleDetail.roleId === clonedRoleId ? 'top-start' : 'top-end'}
-									classes={{ popper: roleDetail.roleId === clonedRoleId ? 'tooltip-admin-layout1' : '' }}
+									classes={{ popper: roleDetail.roleId === clonedRoleId ? 'tooltip-layout1' : '' }}
 									arrow
 								>
 									<TextField
 										key={roleDetail.roleId}
+										id={`role-name-${roleDetail.roleId}`}
 										placeholder=''
 										fullWidth
 										inputProps={{ maxLength: Enums.MAX_LENGTH_ROLE_NAME }}
@@ -162,6 +162,7 @@ export const RoleCard: React.FC<any> = (props) => {
 							handleClick={() => handleEditRole(roleDetail)}
 							icon={<EditIcon />}
 							title={t('editDetailsTooltipText')}
+							id={`edit-role-name-${roleDetail.roleId}`}
 						/>
 					) : (
 						<></>
@@ -169,7 +170,12 @@ export const RoleCard: React.FC<any> = (props) => {
 
 					{checkPermission(getPermissionResult?.employeePermissions, editExistingRole) ||
 					checkPermission(getPermissionResult?.employeePermissions, deleteRole) ? (
-						<OKRButton className='role-menu-btn' handleClick={handleClick} icon={<KababIcon />} />
+						<OKRButton
+							className='role-menu-btn'
+							id={`role-kabab-icon-${roleDetail.roleId}`}
+							handleClick={handleClick}
+							icon={<KababIcon />}
+						/>
 					) : (
 						<></>
 					)}
@@ -183,13 +189,13 @@ export const RoleCard: React.FC<any> = (props) => {
 							<>
 								{checkPermission(getPermissionResult?.employeePermissions, editExistingRole) ? (
 									<>
-										<ListItem onClick={() => handleEditRole(roleDetail)}>
+										<ListItem onClick={() => handleEditRole(roleDetail)} id={`edit-role-${roleDetail.roleId}`}>
 											<ListItemAvatar>
 												<SettingIcon />
 											</ListItemAvatar>
 											<ListItemText primary={t('editDetailsTooltipText')} />
 										</ListItem>
-										<ListItem onClick={() => handleManageUsersTab(roleDetail)}>
+										<ListItem onClick={() => handleManageUsersTab(roleDetail)} id={`add-mng-user-${roleDetail.roleId}`}>
 											<ListItemAvatar>
 												<AddManageUserIcon />
 											</ListItemAvatar>
@@ -201,7 +207,12 @@ export const RoleCard: React.FC<any> = (props) => {
 								)}
 
 								{checkPermission(getPermissionResult?.employeePermissions, addNewRole) ? (
-									<ListItem disabled={!roleDetail.isEditable} onClick={() => props.handleCloneRole(roleDetail)}>
+									<ListItem
+										disabled={!roleDetail.isEditable}
+										onClick={() => props.handleCloneRole(roleDetail)}
+										id={`clone-role-${roleDetail.roleId}`}
+										className={!roleDetail.isEditable ? 'non-Clickable' : ''}
+									>
 										<ListItemAvatar>
 											<CloneIcon />
 										</ListItemAvatar>
@@ -218,7 +229,7 @@ export const RoleCard: React.FC<any> = (props) => {
 								)}
 
 								{checkPermission(getPermissionResult?.employeePermissions, deleteRole) && !roleDetail.isDefault ? (
-									<ListItem onClick={() => props.handleDeleteRole(roleDetail)}>
+									<ListItem onClick={() => props.handleDeleteRole(roleDetail)} id={`delete-role-${roleDetail.roleId}`}>
 										<ListItemAvatar>
 											<DeleteIcon />
 										</ListItemAvatar>
@@ -235,16 +246,26 @@ export const RoleCard: React.FC<any> = (props) => {
 			<Box className='role-content'>
 				<Box className='user-role-info'>
 					<Box className='user-avatar-count' onClick={() => handleManageUsersTab(roleDetail)}>
-						<AvatarGroup max={1}>
-							<Avatar alt='User Avtar'>
+						<AvatarGroup className='avatar-count-group' max={1}>
+							<Avatar className='avatar-default-grey' alt='User Avtar'>
 								<UserAvtarIcon />
 							</Avatar>
-							<Avatar alt='Remy Sharp'>{roleDetail.totalAssignedEmployees}</Avatar>
+							<Avatar
+								alt='User Avtar Count'
+								className={roleDetail.totalAssignedEmployees.toString().length > 2 ? 'count-more-then-two' : ''}
+							>
+								{roleDetail.totalAssignedEmployees}
+							</Avatar>
 						</AvatarGroup>
 					</Box>
 					<Box className='user-quick-search'>
 						{checkPermission(getPermissionResult?.employeePermissions, editExistingRole) ? (
-							<OKRButton className='add-btn2' icon={<AddIconSvg />} handleClick={(e) => handleAddUsersClick(e)} />
+							<OKRButton
+								className='add-btn2'
+								icon={<AddIconSvg />}
+								handleClick={(e) => handleAddUsersClick(e)}
+								id={`quick-add-${roleDetail.roleId}`}
+							/>
 						) : (
 							<></>
 						)}
@@ -259,6 +280,7 @@ export const RoleCard: React.FC<any> = (props) => {
 							handleSearchUserInputChange={handleSearchUserInputChange}
 							addUserInRole={true} //Flag to role only
 							popperAddClassName={'user-quick-search-popover'}
+							customId={'role-card-src-field'}
 						/>
 					</Box>
 				</Box>

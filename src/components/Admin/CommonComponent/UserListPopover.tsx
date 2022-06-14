@@ -40,7 +40,7 @@ export const AssignedUserListPopover: React.FC<any> = (props) => {
 						{assignedUserDetails &&
 							assignedUserDetails.length > 0 &&
 							assignedUserDetails.map((item: any, index: number) => (
-								<MenuItem key={index}>
+								<MenuItem key={index} id={`assigned-user-${index}`}>
 									<Box className='assignedUser-details-left'>
 										<ListItemAvatar>
 											<Avatar
@@ -79,7 +79,7 @@ export const AssignedUserListPopover: React.FC<any> = (props) => {
 														</Tooltip>
 													) : (
 														<Typography variant='subtitle2' className='secondary-text'>
-															{item?.designation}
+															{item?.designation ? item?.designation : t('notAvailable')}
 														</Typography>
 													)
 												}

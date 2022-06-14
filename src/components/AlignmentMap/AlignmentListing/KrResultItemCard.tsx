@@ -1,10 +1,9 @@
 import { Box } from '@material-ui/core';
 import React, { useState, useEffect } from 'react';
-import '../../../styles/alignmentMap.scss';
 import krFlag from '../../../images/krFlag.svg';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import { Enums } from '../../../config/enums';
-import { getTeamFilterQueryString } from '../../../config/utils';
+import { getTeamFilterQueryString, getUserDetails } from '../../../config/utils';
 import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
 import { getDifferenceBetweenDates } from '../../../config/utils';
 import { OkrProgressBar } from '../../OkrAction/OkrProgressBar';
@@ -12,22 +11,12 @@ import moment from 'moment';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import AlertDialog from '../../Common/Dialog';
 import { ListTooltip } from '../../OkrAction/ListTooltip';
+import { goalDetailObject, keyDetailObject } from '../../Common/OkrUtil';
 
-export interface RelaxedCardProps {}
+export interface RelaxedCardProps { }
 
 const KrResultItemCard: React.FC<any> = (props: any) => {
-	const {
-		t,
-		currentUser,
-		data,
-		handleDeleteOkr,
-		setOpenDrawer,
-		goalDetailObject,
-		keyDetailObject,
-		setModalProps,
-		krItem,
-		teamOkrFilterData,
-	} = props;
+	const { t, currentUser, data, handleDeleteOkr, setOpenDrawer, setModalProps, krItem, teamOkrFilterData } = props;
 	const okr = data.data;
 
 	const [showKr, setShowKr] = useState(false);
@@ -55,6 +44,7 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 	const year = getLocalStorageItem('currentYear') || null;
 	const selectedYear = getLocalStorageItem('year') || year;
 	const cycleId = getLocalStorageItem('cycleId') || 0;
+	const loggedInUserDetail = getUserDetails();
 
 	const handleKRClick = async (krObj: any, okrObj: any) => {
 		Promise.allSettled([props.getOkrDetail(okrObj.objectiveId), props.getKrDetail(krObj.krId)]).then(
@@ -226,15 +216,6 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 				const { showAttributeDrawer, actionType } = dataUpdated || {};
 				if (showAttributeDrawer && actionType === 'editKR') {
 					let updateContributors = { ...keyAttribute };
-					let contributors = updateContributors.contributors
-						? updateContributors.contributors.map((item: any) => {
-								return {
-									...item,
-									keyResult: keyAttribute?.keyDescription,
-								};
-						  })
-						: [];
-					updateContributors.contributors = contributors;
 					const data = { ...updateContributors, year };
 					if (validateAddKRForm(data)) {
 						/* 
@@ -253,14 +234,13 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 							// setGoalDetail({});
 							// setdataUpdated({});
 							// setShowKr(false);
-							props.fetchOkr();
+							//props.fetchOkr();
 							if (props.tabValue === 0) {
 								props.getAlignmentData();
 							} else if (props.tabValue === 1) {
 								const teamFilter = getTeamFilterQueryString(teamOkrFilterData);
-								const data = `empId=${
-									userDetail && userDetail.employeeId
-								}&cycle=${cycleId}&year=${selectedYear}${teamFilter}`;
+								const data = `empId=${userDetail && userDetail.employeeId
+									}&cycle=${cycleId}&year=${selectedYear}${teamFilter}`;
 								props.fetchTeamsAlignmentMap(data);
 							}
 							/* 
@@ -357,11 +337,22 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 						Boolean(response) && response.length && response[0] && response[0].value ? response[0].value : '';
 					let getKRDetail =
 						Boolean(response) && response.length && response[1] && response[1].value ? response[1].value : '';
+
+					let isAlreadyAlignedContributor = okr.okrViewKeyResults.filter((kr: any) => {
+						let hasContributor = kr?.okrViewKeyContributors.filter(
+							(items: any) =>
+								items.employeeId === loggedInUserDetail.employeeId && items.krStatusId === Enums.KR_STATUS_ACCEPTED
+						);
+						return hasContributor.length > 0;
+					});
 					if (getOKRDetail.status === 200 && getKRDetail.status === 200) {
 						if (getKRDetail.data.entity.krStatusId === Enums.KR_STATUS_PENDING) {
 							setOpenDrawer({
 								open: true,
-								okr: getOKRDetail.data.entity,
+								okr: {
+									...getOKRDetail.data.entity,
+									okrContributors: isAlreadyAlignedContributor,
+								},
 								kr: getKRDetail.data.entity,
 								type: type,
 								KRType: 'WithParent',

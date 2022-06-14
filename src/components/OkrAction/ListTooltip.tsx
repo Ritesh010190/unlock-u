@@ -1,16 +1,6 @@
 import React, { useRef, Fragment, useState, useEffect } from 'react';
-import {
-	Box,
-	Checkbox,
-	ClickAwayListener,
-	List,
-	ListItem,
-	Popper,
-	TextField,
-	Tooltip,
-	Typography,
-} from '@material-ui/core';
-import { BorderCheckboxIcon, CheckedIcon } from '../Admin/svg/formElementIcons';
+import { Box, Checkbox, ClickAwayListener, List, ListItem, Popper, Tooltip, Typography } from '@material-ui/core';
+import { BorderCheckboxIcon, CheckedIcon } from '../../config/svg/formElementIcons';
 import { useSnackbar } from 'notistack';
 
 export const ListTooltip: React.FC<any> = (props) => {
@@ -21,7 +11,6 @@ export const ListTooltip: React.FC<any> = (props) => {
 		objName,
 		description,
 		alignmentMapDescription = false,
-		currentUser,
 		okr,
 		type,
 		kr,
@@ -81,6 +70,19 @@ export const ListTooltip: React.FC<any> = (props) => {
 	useEffect(() => {
 		if (!allowTooltip && divRef.current.scrollHeight > divRef.current.offsetHeight) {
 			setAllowTooltip(true);
+			if (showTasks) {
+				const className = 'description-arrow';
+				const elem = document.createElement('span');
+				elem.className = className;
+				elem.innerHTML = 'arrow';
+				elem.onclick = function (event: any) {
+					handleClickUser();
+					setAnchorEl(anchorEl ? null : event.currentTarget);
+				};
+				if (divToolRef?.current?.childElementCount === 0) {
+					divToolRef?.current?.appendChild(elem);
+				}
+			}
 		} else {
 			if (showTasks) {
 				const className = 'description-arrow';
@@ -217,15 +219,20 @@ export const ListTooltip: React.FC<any> = (props) => {
 				<Fragment>
 					{allowTooltip ? (
 						<Fragment>
-							<Tooltip title={objName} arrow>
-								<Typography variant='h4' className='withTooltip' ref={divRef}>
-									{objName}
-								</Typography>
-							</Tooltip>
+							<Typography variant='h4' className='with-tooltip' ref={divRef}>
+								<Tooltip title={objName} arrow classes={{ popper: 'tooltip-layout5' }}>
+									<span className='obj-tooltip-txt'>{objName}</span>
+								</Tooltip>
+								{showTasks && (
+									<Tooltip title={'Tasks'} arrow>
+										<span ref={divToolRef} className='des-without-tooltip'></span>
+									</Tooltip>
+								)}
+							</Typography>
 						</Fragment>
 					) : (
 						<Fragment>
-							<Typography variant='h4' className='withoutTooltip' ref={divRef}>
+							<Typography variant='h4' className='without-tooltip' ref={divRef}>
 								<Fragment>
 									{objName}
 									{showTasks && (
@@ -235,34 +242,34 @@ export const ListTooltip: React.FC<any> = (props) => {
 									)}
 								</Fragment>
 							</Typography>
-							{showTasks && (
-								<Popper className='okr-description-popup' open={open} anchorEl={anchorEl} placement='bottom-start'>
-									<ClickAwayListener onClickAway={handleClose}>
-										{/* <Box className='textarea-expand' dangerouslySetInnerHTML={{ __html: description }}></Box> */}
-										<List className='task-lists tasks-expand'>
-											{allTasks &&
-												allTasks.length > 0 &&
-												allTasks.map((task: any, index: number) => (
-													<ListItem key={index} className={task.isCompleted ? 'completed-task' : ''}>
-														<Box className='task-box'>
-															<Checkbox
-																className='task-checkbox'
-																icon={<BorderCheckboxIcon />}
-																checkedIcon={<CheckedIcon />}
-																aria-label='Task Checkbox'
-																checked={task.isCompleted}
-																onChange={(e) => handleCompleteTask(e, task)}
-															/>
-															<Typography>{task.taskName}</Typography>
-															{/* <TextField disabled value={task.taskName} /> */}
-														</Box>
-													</ListItem>
-												))}
-										</List>
-									</ClickAwayListener>
-								</Popper>
-							)}
 						</Fragment>
+					)}
+					{showTasks && (
+						<Popper className='okr-description-popup' open={open} anchorEl={anchorEl} placement='bottom-start'>
+							<ClickAwayListener onClickAway={handleClose}>
+								{/* <Box className='textarea-expand' dangerouslySetInnerHTML={{ __html: description }}></Box> */}
+								<List className='task-lists tasks-expand'>
+									{allTasks &&
+										allTasks.length > 0 &&
+										allTasks.map((task: any, index: number) => (
+											<ListItem key={index} className={task.isCompleted ? 'completed-task' : ''}>
+												<Box className='task-box'>
+													<Checkbox
+														className='task-checkbox'
+														icon={<BorderCheckboxIcon />}
+														checkedIcon={<CheckedIcon />}
+														aria-label='Task Checkbox'
+														checked={task.isCompleted}
+														onChange={(e) => handleCompleteTask(e, task)}
+													/>
+													<Typography>{task.taskName}</Typography>
+													{/* <TextField disabled value={task.taskName} /> */}
+												</Box>
+											</ListItem>
+										))}
+								</List>
+							</ClickAwayListener>
+						</Popper>
 					)}
 				</Fragment>
 			)}
