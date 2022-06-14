@@ -147,21 +147,24 @@ export default class TeamMap extends SampleBase {
 
 	checkUnreadFeedback(data) {
 		const { alignResult } = this.props;
-
-		const allUnread = alignResult.filter(
-			(item) => item.isMyOkr && (item.isUnreadFeedback || item.okrViewKeyResults.some((i) => i.isUnreadFeedback))
+		const allUnread = alignResult?.okrViewResponses?.filter(
+			(item) => item?.isMyOkr && (item?.isUnreadFeedback || item?.okrViewKeyResults?.some((i) => {
+				return i?.isUnreadFeedback
+			}))
 		);
 
-		const teamUnread = data.filter(
-			(item) => item.isMyOkr && (item.isUnreadFeedback || item.okrViewKeyResults.some((i) => i.isUnreadFeedback))
+		const teamUnread = data?.filter(
+			(item) => item?.isMyOkr && (item?.isUnreadFeedback || item?.okrViewKeyResults?.some((i) => {
+				return i?.isUnreadFeedback
+			}))
 		);
 
 		// const teamUnread = allUnread && allUnread.length && allUnread.filter((item) => item.teamId);
 
 		// console.log('team', this.props, allUnread);
 		return {
-			allUnread: allUnread.length + teamUnread.length,
-			teamUnread: teamUnread.length,
+			allUnread: allUnread?.length + teamUnread?.length,
+			teamUnread: teamUnread?.length,
 		};
 	}
 
@@ -189,7 +192,7 @@ export default class TeamMap extends SampleBase {
 			let krId = nextProps.alignmentMapAction.value[0].krId;
 			this.markDataRead(alignmentData, objectiveId, krId);
 			const { alignResult } = this.props;
-			this.markDataRead(alignResult, objectiveId, krId);
+			this.markDataRead(alignResult.okrViewResponses, objectiveId, krId);
 			this.props.setIsUnreadFeedback(this.checkUnreadFeedback(alignmentData));
 		}
 	}
@@ -338,7 +341,6 @@ export default class TeamMap extends SampleBase {
 			nodeToUpdate.data = data;
 			let reactProps = nodeToUpdate.reactProps;
 			reactProps.setOkrData.forEach((f) => {
-				console.log('react props');
 				f({ data: {} });
 				f(nodeToUpdate);
 			});
@@ -476,8 +478,6 @@ export default class TeamMap extends SampleBase {
 						setFormSubmit={this.props.setFormSubmit}
 						formSubmit={this.props.formSubmit}
 						isGoalCreated={this.props.isGoalCreated}
-						keyDetailObject={this.props.keyDetailObject}
-						goalDetailObject={this.props.goalDetailObject}
 						isLocked={this.props.isLocked}
 						scaleValue={scaleValue}
 						diagramInstance={diagramInstance}
@@ -534,7 +534,7 @@ export default class TeamMap extends SampleBase {
 		this.setMapType();
 		const { teamResult } = this.props;
 		this.setDiagramTimer();
-		alignmentData = teamResult;
+		alignmentData = teamResult.okrViewResponses;
 		alignmentData =
 			alignmentData &&
 			alignmentData.length > 0 &&

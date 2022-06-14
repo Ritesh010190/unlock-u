@@ -21,7 +21,7 @@ export default function NoDataFound(props) {
 							</Box>
 							<Box className='okr-keys'>
 								<Skeleton width='25%'>
-									<Button className='btn3'></Button>
+									<Button className='btn-blue-chip'></Button>
 								</Skeleton>
 							</Box>
 						</ListItem>
@@ -75,7 +75,7 @@ export default function NoDataFound(props) {
 						{t('NoRecord')}
 					</Typography>
 					<Typography variant='h3'>{t('allDone')}</Typography>
-					<Typography>{t('noOkr')}</Typography>
+					{/* <Typography>{t('noOkr')}</Typography> */}
 					<AnimatedIcon
 						className='no-record-img'
 						width='250'

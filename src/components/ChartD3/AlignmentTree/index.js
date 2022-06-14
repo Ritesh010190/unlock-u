@@ -193,7 +193,7 @@ class Tree extends React.Component {
 
 	zoomFit = (paddingPercent, transitionDuration, top, node, type, nodeType) => {
 		try {
-			if (type !== 1 && this.checkForNodeLength(this.props.alignResult)) {
+			if (type !== 1 && this.checkForNodeLength(this.props.alignResult.okrViewResponses)) {
 				paddingPercent = 0.95;
 				top = 150;
 			}
@@ -752,7 +752,7 @@ class Tree extends React.Component {
 							</Button>
 						</Tooltip>
 						<Tooltip title={'Zoom to Fit'} arrow>
-							<Button className='fit-to-screen-icon' onClick={() => this.zoomFit(0.6, 0, 80)}>
+							<Button id='fit-to-screen-btn' className='fit-to-screen-icon' onClick={() => this.zoomFit(0.6, 0, 80)}>
 								<FitToScreenIcon />
 							</Button>
 						</Tooltip>

@@ -120,14 +120,14 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 
 	return (
 		<Drawer
-			className={drawerClassName || 'okr-right-panel'}
+			className={drawerClassName || 'main-drawer-panel main-drawer-titlepanel'}
 			onClose={handleDrawerClose}
 			anchor='right'
 			open={open || false}
 			transitionDuration={DrawerTransitionSetting}
 		>
 			{/* {!hideCloseIcon && ( */}
-			<Button className='drawer-close-btn' onClick={handleDrawerClose}>
+			<Button className='drawer-close-btn' id='drawer-close-btn' onClick={handleDrawerClose}>
 				<RightArrowIcon />
 			</Button>
 			{/* )} */}
@@ -171,41 +171,69 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 					{children}
 				</Box>
 				<Box className='drawer-footer-actions' display='flex' justifyContent='flex-end'>
-					{Boolean(showBackButton) && backButton}
-					{/* Two button will be default */}
-					{!Boolean(hideDefaultButton) ? (
-						<Typography component='div' ref={saveButtonRef}>
-							<OKRButton
-								icon={cancelBtnIcon}
-								disabled={isCancelButtonDisabled || false}
-								className={cancelBtnClass || 'button-blue-text'}
-								text={cancelBtnText || 'Cancel'}
-								handleClick={handleCancelClick}
-							/>
-							<OKRButton
-								disabled={isSaveButtonDisabled || false}
-								title={
-									activeOnboardingPanel === 'memberListDrawer' && isSaveButtonDisabled && saveButtonText === 'Next'
-										? nextButtonTooltip
-										: ''
-								}
-								className='button-blue-filled'
-								text={saveButtonText || 'Save'}
-								handleClick={handleSaveClick}
-								//handleOver={callOutSaveButton}
-								//handleLeave={callOutClose}
-								buttonType={
-									activeOnboardingPanel === 'memberListDrawer' && isSaveButtonDisabled && saveButtonText === 'Next'
-										? 'disableButtonTooltip'
-										: ''
-								}
-							/>
-						</Typography>
-					) : (
-						<></>
-					)}
-					{/* Add more button */}
-					{moreButton}
+					<Box>
+						{Boolean(showBackButton) && backButton}
+						<>
+							{!Boolean(hideDefaultButton) && !Boolean(showBackButton) ? (
+								<OKRButton
+									icon={cancelBtnIcon}
+									disabled={isCancelButtonDisabled || false}
+									className={cancelBtnClass || 'btn-link'}
+									id={'btn-cancel'}
+									text={cancelBtnText || 'Cancel'}
+									handleClick={handleCancelClick}
+								/>
+							) : (
+								<></>
+							)}
+						</>
+					</Box>
+					<Box className='display-flex'>
+						{Boolean(showBackButton) && (
+							<>
+								{!Boolean(hideDefaultButton) ? (
+									<OKRButton
+										icon={cancelBtnIcon}
+										disabled={isCancelButtonDisabled || false}
+										className={cancelBtnClass || 'btn-link'}
+										id={'btn-cancel'}
+										text={cancelBtnText || 'Cancel'}
+										handleClick={handleCancelClick}
+									/>
+								) : (
+									<></>
+								)}
+							</>
+						)}
+						{/* Two button will be default */}
+						{!Boolean(hideDefaultButton) ? (
+							<Box {...({ ref: saveButtonRef } as any)}>
+								<OKRButton
+									disabled={isSaveButtonDisabled || false}
+									title={
+										activeOnboardingPanel === 'memberListDrawer' && isSaveButtonDisabled && saveButtonText === 'Next'
+											? nextButtonTooltip
+											: ''
+									}
+									className='btn-primary'
+									id={'btn-save'}
+									text={saveButtonText || 'Save'}
+									handleClick={handleSaveClick}
+									//handleOver={callOutSaveButton}
+									//handleLeave={callOutClose}
+									buttonType={
+										activeOnboardingPanel === 'memberListDrawer' && isSaveButtonDisabled && saveButtonText === 'Next'
+											? 'disableButtonTooltip'
+											: ''
+									}
+								/>
+							</Box>
+						) : (
+							<></>
+						)}
+						{/* Add more button */}
+						{moreButton}
+					</Box>
 				</Box>
 			</Box>
 

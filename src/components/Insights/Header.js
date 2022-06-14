@@ -32,7 +32,7 @@ const Header = (props) => {
 					</div>
 				</div>
 				<div className='global-head-action'>
-					<Button className='download-btn' onClick={props.callApis}>
+					<Button className='btn-circle-white' onClick={props.callApis}>
 						<RefreshIcon />
 					</Button>
 				</div>

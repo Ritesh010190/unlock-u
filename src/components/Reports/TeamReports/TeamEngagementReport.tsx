@@ -307,7 +307,7 @@ const TeamEngagementReport: React.FC<any> = (props: any) => {
 			<Box className='reports-head'>
 				<Box className='reports-head-left'>
 					<Typography variant='h2'>{headTitle}</Typography>
-					<HeaderTooltip tooltipText={headTitleTooltip} />
+					<HeaderTooltip tooltipText={headTitleTooltip} btnId={'team-eng-reports-tooltip'} />
 				</Box>
 				<Box className='reports-head-right'>
 					{leadingTeams && leadingTeams.length > 1 && (
@@ -325,6 +325,7 @@ const TeamEngagementReport: React.FC<any> = (props: any) => {
 							filterSelectionError={filterSelectionError}
 							anchorEl={anchorEl}
 							isFilterChanged={isFilterChanged}
+							filterId={'team-eng'}
 						/>
 					)}
 				</Box>
@@ -333,7 +334,7 @@ const TeamEngagementReport: React.FC<any> = (props: any) => {
 				<Box className='report-col col-one-third'>
 					<Typography variant='h4'>
 						{t('overallPerformanceLabel')}
-						<span>{t('overAllCurrentDate', { currentDate: moment(new Date()).format('DD-MM-YYYY') })}</span>
+						<span>{t('overAllCurrentDate', { currentDate: moment(new Date()).format('MMMM D, YYYY') })}</span>
 					</Typography>
 					<CombinationChart
 						progress={maxOverAllProgress}

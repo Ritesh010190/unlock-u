@@ -6,9 +6,7 @@ import { SubHeader } from './SubHeader';
 import { RolesPermissionList } from './AddRolePermission';
 import { checkPermission } from '../../config/rolePermission';
 import { viewOrganizationManagementPage, viewRoleManagement, viewUserManagementPage } from './AdminConstant';
-import { NoAdminRecords } from './CommonComponent/NoAdminRecords';
 import { User } from './User';
-import { AddTeam } from './Organizations/AddTeam/AddTeam';
 
 export const Admin: React.FC<any> = (props: any) => {
 	const [tabSelected, setTabSelected] = useState<Number>(0);
@@ -36,7 +34,13 @@ export const Admin: React.FC<any> = (props: any) => {
 	useEffect(() => {
 		window.scrollTo(0, 0);
 	}, [tabSelected]);
+	useEffect(() => {
+		if (props.currentRoute === '/admin') {
+			document.body.classList.add('admin-body-class');
 
+			document.body.classList.remove('user-body-class');
+		}
+	}, [props.currentRoute]);
 	/**
 	 *
 	 * @param event HTMLEvent

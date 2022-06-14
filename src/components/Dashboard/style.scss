@@ -1,0 +1,222 @@
+// @import '../../../styles/sass-utils/variables';
+@import '../../styles/sass-utils/variables';
+.my-progress-content {
+	min-height: 5em;
+}
+.progress-cards {
+	@include flex;
+	padding: 1.375em 0 1.875em;
+	.progress-cards-dashboard {
+		@include flex;
+	}
+	.progress-main-card {
+		@include flex;
+		flex-direction: column;
+		@include justify-content(space-between);
+		min-width: 400px;
+		max-width: 400px;
+		min-height: 152px;
+		width: 100%;
+		height: 100%;
+		padding: 0.875em 1.25em;
+		margin-right: 1.25em;
+		background: $color-white;
+		box-shadow: 0px 0px 5px $color-primary2-light2;
+		border-radius: 6px;
+		border: 1.4px solid $color-border-tile;
+		.progress-card-title {
+			@include flex;
+			@include justify-content(space-between);
+		}
+		.user-progress-text {
+			.MuiTypography-body2 {
+				&.progress-started {
+					cursor: pointer;
+				}
+			}
+		}
+	}
+	.progress-bar {
+		button {
+			padding: 0;
+			border: none;
+			background: transparent;
+			width: 100%;
+			text-align: left;
+		}
+		.MuiSlider-root {
+			padding: 0;
+			height: 15px;
+			display: block;
+			margin: 0.25em 0;
+			.MuiSlider-rail {
+				height: 15px;
+				opacity: 1;
+				background: $color-not-started;
+				@include border-radius(15px);
+			}
+			.MuiSlider-track {
+				height: 15px;
+				@include border-radius(15px);
+			}
+			.Mui-disabled {
+				display: none;
+			}
+			.MuiSlider-thumb {
+				width: 14px;
+				height: 14px;
+				margin-top: -7px;
+				margin-left: -5px;
+				top: 50%;
+				background: $color-white;
+				border: 1px solid $color-input-field;
+				opacity: 0.5;
+			}
+		}
+		.green {
+			.MuiSlider-track {
+				background-color: $color-on-track;
+			}
+		}
+		.red {
+			.MuiSlider-track {
+				background-color: $color-text-info;
+			}
+		}
+		.yellow {
+			.MuiSlider-track {
+				background-color: $color-lagging;
+			}
+		}
+		.grey {
+			.MuiSlider-track {
+				background-color: $color-not-started;
+			}
+		}
+	}
+	.user-progress-text {
+		@include flex;
+		@include justify-content(space-between);
+		@include align-items(center);
+		.MuiTypography-body2 {
+			font-weight: $font-weight-bold;
+			&.progress-not-started {
+				color: $color-text-info;
+			}
+			&.progress-started {
+				color: $color-primary1;
+				@include flex;
+				@include align-items(center);
+				svg {
+					margin-right: 0.25em;
+				}
+			}
+		}
+	}
+	.progress-card-top {
+		.MuiTypography-h2 {
+			padding-bottom: 5px;
+		}
+	}
+	.progress-card-bottom {
+		.user-progress-text {
+			height: 2.25em;
+		}
+		.tabpanel-okr-counts {
+			@include flex;
+			@include align-items(center);
+			@include justify-content(space-between);
+			.okr-counts-text {
+				@include flex;
+				.MuiTypography-h6 {
+					padding-right: 10px;
+					margin-right: 5px;
+					position: relative;
+					&:after {
+						position: absolute;
+						right: 0;
+						top: 50%;
+						transform: translateY(-50%);
+						width: 5px;
+						height: 5px;
+						content: '';
+						background: $color-input-field;
+						@include border-radius(10px);
+					}
+					&:last-child {
+						&:after {
+							display: none;
+						}
+					}
+				}
+			}
+			.user-count-txt {
+				span{
+					@include flex;
+					@include align-items(center);
+				}
+				svg {
+					width: 12px;
+					margin-right: 0.2em;
+					path {
+						fill: $color-secondary1;
+					}
+				}
+			}
+		}
+	}
+	.progress-card {
+		@include flex;
+		flex-direction: column;
+		@include justify-content(space-between);
+		padding: 0.875em 1.25em;
+		margin-right: 1.25em;
+		max-width: 172px;
+		min-width: 172px;
+		min-height: 152px;
+		width: 100%;
+		height: 100%;
+		background: $color-white;
+		@include border-radius(5px);
+		box-shadow: 0px 0px 5px $color-primary2-light2;
+		border: 1.4px solid $color-border-tile;
+		cursor: pointer;
+		&:last-child {
+			margin-right: 0;
+		}
+		.progress-card-bottom {
+			flex-direction: column;
+			align-items: unset;
+			.okrs-count {
+				@include flex;
+				@include justify-content(space-between);
+			}
+			.progress-bar {
+				.MuiSlider-root {
+					height: 6px;
+					.MuiSlider-rail,
+					.MuiSlider-track {
+						height: 6px;
+					}
+				}
+			}
+		}
+		&.active {
+			box-shadow: 0px 10px 15px $color-primary2-light4;
+		}
+	}
+	&.team-progress-cards {
+		.okr-tabpanel-card {
+			min-width: 400px;
+			min-height: 172px;
+			margin-right: 1.25em;
+			margin-top: 0;
+			.okr-tabpanel-card-bottom {
+				padding: 0 1.25em 0.75em 1.25em;
+			}
+		}
+		.progress-card {
+			min-height: 172px;
+		}
+	}
+}

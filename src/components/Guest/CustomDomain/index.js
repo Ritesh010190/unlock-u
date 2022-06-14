@@ -17,7 +17,7 @@ import { VisibilityOff, Visibility } from '../../../config/svg/ProfileSvg';
 import { ProfileIcon } from '../../../config/svg/CommonSvg';
 import { Link } from 'react-router-dom';
 import { getQuarterStartEnd } from '../../../config/utils';
-import '../../../styles/login.scss';
+import '../../../styles/pages/login/login.scss';
 import { ClientLogo } from '../../Common/ClientLogo';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 
@@ -105,7 +105,7 @@ export default function CustomDomain(props) {
 								</FormControl>
 								<Typography className='info-domain'>https://domain.unlockokr.com</Typography>
 
-								<Button className='btn1 login-btn' disabled={!formData.formValid}>
+								<Button className='btn-primary login-btn' disabled={!formData.formValid}>
 									{t('continue')}
 								</Button>
 								<Link to='/login'>{t('back')}</Link>

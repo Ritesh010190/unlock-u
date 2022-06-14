@@ -3,8 +3,8 @@ import { Avatar, Box, Typography } from '@material-ui/core';
 import { AvatarGroup } from '@material-ui/lab';
 import { AddIconSvg } from '../../../config/svg/CommonSvg';
 import { OKRButton } from '../../Common/OKRButton';
-import '../styles/assignUser.scss';
-import { AvtarPlaceholderIcon, TeamUserIcon } from '../svg/CommonSvgIcon';
+import '../../../styles/pages/admin/assignUser.scss';
+import { AvtarPlaceholderIcon, TeamUserIcon } from '../../../config/svg/CommonSvgIcon';
 import { getUserName } from '../../../config/utils';
 import { AssignedUserListPopover } from './UserListPopover';
 import { useTranslation } from 'react-i18next';
@@ -22,7 +22,7 @@ interface UserAvatarGroupProps {
 	handleAddUserClick?: (event: any) => void;
 	isButtonDisable?: boolean;
 	diagramInstance?: any;
-	max?: number;
+	max: number;
 	subTitle?: any;
 	helpText?: any;
 	isOnHoverVisible?: Boolean;
@@ -62,10 +62,13 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 				>
 					{/**avatar for no user added **/}
 					{assignedUserDetails && assignedUserDetails.length ? (
-						<AvatarGroup max={max || 6} className='assign-user-list'>
+						<AvatarGroup
+							max={max || 6}
+							className={`assign-user-list ${assignedUserDetails.length - (max - 1) > 9 ? 'not-two-digit' : ''}`}
+						>
 							{assignedUserDetails.map((item: AssignedUserDetailsProps) => (
 								<Avatar
-									className={`${assignedUserDetails.length <= 6 ? 'removeBlue' : ''}`}
+									className={assignedUserDetails.length <= 6 ? 'removeBlue' : ''}
 									key={`user-icon-${item.employeeId}`}
 									src={item.imagePath || ''}
 								>
@@ -94,7 +97,13 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 						/>
 					)}
 				</Box>
-				<OKRButton className='add-btn2' icon={<AddIconSvg />} handleClick={handleAddUserClick} disabled={isDisabled} />
+				<OKRButton
+					id='add-member'
+					className='add-btn2'
+					icon={<AddIconSvg />}
+					handleClick={handleAddUserClick}
+					disabled={isDisabled}
+				/>
 				<Typography variant='subtitle1'>
 					<em>{subTitle || t('addMembersLabel')}</em>
 				</Typography>

@@ -59,51 +59,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 	const currentUser: any = getCurrentUserDetails();
 	const { employeeId }: any = getUserDetails();
 	const [showChips, setShowChips] = useState<boolean>(false);
-
-	const keyDetailObject = {
-		id: createUUID(),
-		goalKeyId: Enums.ZERO,
-		keyDescription: '',
-		keyNotes: '',
-		score: Enums.ZERO,
-		startDate: formatDate(new Date()),
-		dueDate: formatDate(currentCycleEndDate),
-		importedType: Enums.ZERO,
-		importedId: Enums.ZERO,
-		progress: Enums.ZERO,
-		source: Enums.ZERO,
-		contributors: [],
-		metricId: Enums.ZERO,
-		currencyId: Enums.ZERO,
-		startValue: Enums.ZERO,
-		targetValue: Enums.ZERO,
-		assignmentTypeId: Enums.TWO,
-		krStatusId: Enums.TWO,
-		goalStatusId: Enums.TWO,
-		isNewKey: true,
-		owner: userDetail?.employeeId || Enums.ZERO,
-	};
-	const goalDetailObject = {
-		goalObjectiveId: Enums.ZERO,
-		employeeId,
-		year,
-		isPrivate: false,
-		objectiveName: '',
-		objectiveDescription: '',
-		objectiveCycleId: currentCycleId,
-		startDate: formatDate(new Date()),
-		endDate: formatDate(currentCycleEndDate),
-		progress: Enums.ZERO,
-		source: Enums.ZERO,
-		sequence: Enums.ZERO,
-		goalStatusId: Enums.TWO,
-		goalTypeId: Enums.TWO,
-		myGoalsDetails: [],
-		showCurrentTarget: false,
-		metricName: '',
-		owner: userDetail?.employeeId || Enums.ZERO,
-		teamOkrRequests: [],
-	};
+	const [prevCycleMsg, setPrevCycleMsg] = useState<boolean>(false);
 
 	const updateProgress = async (goalKeyId: number, assignmentTypeId: number, value: number, year: number) => {
 		const selectedYear = getLocalStorageItem('year') || year;
@@ -151,7 +107,13 @@ export const AlignmentListing: React.FC<any> = (props) => {
 			fetchDirectsReportsMap();
 		}
 	}, [directReportSortBy]);
-
+	useEffect(() => {
+		if (currentCycleId === cycleId) {
+			setPrevCycleMsg(false);
+		} else if (currentCycleId !== cycleId) {
+			setPrevCycleMsg(true);
+		}
+	}, [currentCycleId, cycleId]);
 	const makeFilter = () => {
 		let filters = alignmentFilterData.length
 			? alignmentFilterData
@@ -181,7 +143,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 	const fetchTeamsAlignmentMap = () => {
 		if (tabValue === 1 && ['relaxed', 'compact', 'ultracompact'].indexOf(tabFilter) > -1) {
 			// calling all teams API if not in store to show red dot on all tabs
-			if (!alignResult || !alignResult.length) {
+			if (!alignResult.okrViewResponses || !alignResult.okrViewResponses.length) {
 				const endpoint = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 				props.getAlignmentList(endpoint);
 			}
@@ -352,7 +314,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 			}
 		} catch (e) {
 			setFormSubmit(false);
-			console.error(e);
+			// console.error(e);
 		}
 	};
 
@@ -366,7 +328,9 @@ export const AlignmentListing: React.FC<any> = (props) => {
 					<Fragment>
 						{tabFilter === 'relaxed' || tabFilter === 'compact' || tabFilter === 'ultracompact' ? (
 							<Box className='relaxed-tab'>
-								{alignStatus === 'success' && alignResult && alignResult.length > 0 ? (
+								{alignStatus === 'success' &&
+								alignResult.okrViewResponses &&
+								alignResult.okrViewResponses.length > 0 ? (
 									<RelaxedMap
 										{...props}
 										userDetail={userDetail}
@@ -392,9 +356,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 										year={year}
 										highlightGoalId={highlightGoalId}
 										setHighlightGoalId={setHighlightGoalId}
-										keyDetailObject={keyDetailObject}
-										goalDetailObject={goalDetailObject}
-										isLocked={props.listOkrResult && props.listOkrResult.isLocked}
+										isLocked={props.alignResult && props.alignResult.isLocked}
 										setDataUpdated={setDataUpdated}
 										setIsSaveDisabled={setIsSaveDisabled}
 										showChips={showChips}
@@ -416,7 +378,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 														{t('CommonOOPS')}
 													</Typography>
 													<Typography variant='h3'>{t('allDone')}</Typography>
-													<Typography>{t('noOkr')}</Typography>
+													{/* <Typography>{t('noOkr')}</Typography> */}
 													<img width='440' alt={t('globalSearchNoRecord')} src={noRecordFound} />
 												</Box>
 											</Box>
@@ -430,8 +392,17 @@ export const AlignmentListing: React.FC<any> = (props) => {
 														alt='WelcomeImage'
 														imagePath={AlignmentImage}
 													/>
-													<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
-													<Typography>{t('myGoalNoDataMsg2')}</Typography>
+													{prevCycleMsg ? (
+														<>
+															<Typography variant='h2'>{t('NoRecord')}</Typography>
+															<Typography className='no-record-max'>{t('pastCycleNotFoundText')}</Typography>
+														</>
+													) : (
+														<>
+															<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
+															<Typography>{t('myGoalNoDataMsg2')}</Typography>
+														</>
+													)}
 												</Box>
 											</Box>
 										)}
@@ -440,64 +411,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 									<></>
 								)}
 							</Box>
-						) : // : tabFilter === 'ultracompact' ? (
-						// 	<Box className='relaxed-tab'>
-						// 		{alignStatus === 'success' && alignResult && alignResult.length > 0 ? (
-						// 			<UltraCompactViewOKRMap
-						// 				{...props}
-						// 				userDetail={userDetail}
-						// 				tabValue={tabValue}
-						// 				tabFilter={tabFilter}
-						// 				handleDeleteOkr={handleDeleteOkr}
-						// 				updateProgress={updateProgress}
-						// 				showEditLoader={showEditLoader}
-						// 				setGoalDetail={setGoalDetail}
-						// 				goalDetail={goalDetail}
-						// 				setDataUpdated={setDataUpdated}
-						// 				goalDetailObject={goalDetailObject}
-						// 			/>
-						// 		) : alignStatus === 'pending' ? (
-						// 			<Box className='welcome-content'>
-						// 				<Box textAlign='center'>
-						// 					<Typography>{t('loading')}</Typography>
-						// 				</Box>
-						// 			</Box>
-						// 		) : alignStatus === 'success' ? (
-						// 			<Fragment>
-						// 				{alignmentFilterData.length > 0 ? (
-						// 					<Box display='flex' justifyContent='center'>
-						// 						<Box className='no-record-message' textAlign='center'>
-						// 							<Typography variant='h2' component='h2'>
-						// 								{t('CommonOOPS')}
-						// 							</Typography>
-						// 							<Typography variant='h3'>{t('allDone')}</Typography>
-						// 							<Typography>{t('noOkr')}</Typography>
-						// 							<img width='440' alt={t('globalSearchNoRecord')} src={noRecordFound} />
-						// 						</Box>
-						// 					</Box>
-						// 				) : (
-						// 					<Box className='welcome-content'>
-						// 						<Box textAlign='center'>
-						// 							<AnimatedIcon
-						// 								className=''
-						// 								width='519'
-						// 								type='image/svg+xml'
-						// 								alt='WelcomeImage'
-						// 								imagePath={AlignmentImage}
-						// 							/>
-						// 							<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
-						// 							<Typography>{t('myGoalNoDataMsg2')}</Typography>
-						// 						</Box>
-						// 					</Box>
-						// 				)}
-						// 			</Fragment>
-						// 		) : (
-						// 			<></>
-						// 		)}
-						// 	</Box>
-						// )
-
-						tabFilter === 'peoplerelaxed' ? (
+						) : tabFilter === 'peoplerelaxed' ? (
 							<Box className='people-relexed-tab'>
 								{peopleStatus === 'success' && peopleResult && peopleResult.length > 0 ? (
 									<>
@@ -525,7 +439,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 														{t('CommonOOPS')}
 													</Typography>
 													<Typography variant='h3'>{t('allDone')}</Typography>
-													<Typography>{t('noOkr')}</Typography>
+													{/* <Typography>{t('noOkr')}</Typography> */}
 													<img width='440' alt={t('globalSearchNoRecord')} src={noRecordFound} />
 												</Box>
 											</Box>
@@ -539,8 +453,17 @@ export const AlignmentListing: React.FC<any> = (props) => {
 														alt='WelcomeImage'
 														imagePath={AlignmentImage}
 													/>
-													<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
-													<Typography>{t('myGoalNoDataMsg2')}</Typography>
+													{prevCycleMsg ? (
+														<>
+															<Typography variant='h2'>{t('NoRecord')}</Typography>
+															<Typography className='no-record-max'>{t('pastCycleNotFoundText')}</Typography>
+														</>
+													) : (
+														<>
+															<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
+															<Typography>{t('myGoalNoDataMsg2')}</Typography>
+														</>
+													)}
 												</Box>
 											</Box>
 										)}
@@ -575,7 +498,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 														{t('CommonOOPS')}
 													</Typography>
 													<Typography variant='h3'>{t('allDone')}</Typography>
-													<Typography>{t('noOkr')}</Typography>
+													{/* <Typography>{t('noOkr')}</Typography> */}
 													<img width='440' alt={t('globalSearchNoRecord')} src={noRecordFound} />
 												</Box>
 											</Box>
@@ -589,8 +512,17 @@ export const AlignmentListing: React.FC<any> = (props) => {
 														alt='WelcomeImage'
 														imagePath={AlignmentImage}
 													/>
-													<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
-													<Typography>{t('myGoalNoDataMsg2')}</Typography>
+													{prevCycleMsg ? (
+														<>
+															<Typography variant='h2'>{t('NoRecord')}</Typography>
+															<Typography className='no-record-max'>{t('pastCycleNotFoundText')}</Typography>
+														</>
+													) : (
+														<>
+															<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
+															<Typography>{t('myGoalNoDataMsg2')}</Typography>
+														</>
+													)}
 												</Box>
 											</Box>
 										)}
@@ -625,7 +557,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 														{t('CommonOOPS')}
 													</Typography>
 													<Typography variant='h3'>{t('allDone')}</Typography>
-													<Typography>{t('noOkr')}</Typography>
+													{/* <Typography>{t('noOkr')}</Typography> */}
 													<img width='440' alt={t('globalSearchNoRecord')} src={noRecordFound} />
 												</Box>
 											</Box>
@@ -639,8 +571,17 @@ export const AlignmentListing: React.FC<any> = (props) => {
 														alt='WelcomeImage'
 														imagePath={AlignmentImage}
 													/>
-													<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
-													<Typography>{t('myGoalNoDataMsg2')}</Typography>
+													{prevCycleMsg ? (
+														<>
+															<Typography variant='h2'>{t('NoRecord')}</Typography>
+															<Typography className='no-record-max'>{t('pastCycleNotFoundText')}</Typography>
+														</>
+													) : (
+														<>
+															<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
+															<Typography>{t('myGoalNoDataMsg2')}</Typography>
+														</>
+													)}
 												</Box>
 											</Box>
 										)}
@@ -655,7 +596,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 					</Fragment>
 				) : tabValue === 1 ? (
 					<Fragment>
-						{teamStatus === 'success' && teamResult && teamResult.length > 0 ? (
+						{teamStatus === 'success' && teamResult?.okrViewResponses && teamResult?.okrViewResponses?.length > 0 ? (
 							<Box className='relaxed-tab'>
 								{tabFilter === 'relaxed' ? (
 									<TeamMap
@@ -674,7 +615,6 @@ export const AlignmentListing: React.FC<any> = (props) => {
 										currentUser={currentUser}
 										alignmentFilterData={alignmentFilterData}
 										teamOkrFilterData={teamOkrFilterData}
-										goalDetailObject={goalDetailObject}
 									/>
 								) : tabFilter === 'compact' ? (
 									<CompactViewTeamMap
@@ -691,7 +631,6 @@ export const AlignmentListing: React.FC<any> = (props) => {
 										updateProgress={updateProgress}
 										showEditLoader={showEditLoader}
 										currentUser={currentUser}
-										goalDetailObject={goalDetailObject}
 									/>
 								) : tabFilter === 'ultracompact' ? (
 									<UltraCompactViewTeamMap
@@ -708,7 +647,6 @@ export const AlignmentListing: React.FC<any> = (props) => {
 										updateProgress={updateProgress}
 										showEditLoader={showEditLoader}
 										currentUser={currentUser}
-										goalDetailObject={goalDetailObject}
 									/>
 								) : (
 									<></>
@@ -736,8 +674,17 @@ export const AlignmentListing: React.FC<any> = (props) => {
 														alt='WelcomeImage'
 														imagePath={AlignmentImage}
 													/>
-													<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
-													<Typography>{t('myGoalNoDataMsg2')}</Typography>
+													{prevCycleMsg ? (
+														<>
+															<Typography variant='h2'>{t('NoRecord')}</Typography>
+															<Typography className='no-record-max'>{t('pastCycleNotFoundText')}</Typography>
+														</>
+													) : (
+														<>
+															<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
+															<Typography>{t('myGoalNoDataMsg2')}</Typography>
+														</>
+													)}
 												</Box>
 											</Box>
 										)}
@@ -757,8 +704,17 @@ export const AlignmentListing: React.FC<any> = (props) => {
 												alt='WelcomeImage'
 												imagePath={AlignmentImage}
 											/>
-											<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
-											<Typography>{t('myGoalNoDataMsg2')}</Typography>
+											{prevCycleMsg ? (
+												<>
+													<Typography variant='h2'>{t('NoRecord')}</Typography>
+													<Typography className='no-record-max'>{t('pastCycleNotFoundText')}</Typography>
+												</>
+											) : (
+												<>
+													<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
+													<Typography>{t('myGoalNoDataMsg2')}</Typography>
+												</>
+											)}
 										</Box>
 									</Box>
 								) : (
@@ -768,7 +724,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 												{t('NoRecord')}
 											</Typography>
 											<Typography variant='h3'>{t('allDone')}</Typography>
-											<Typography>{t('noOkr')}</Typography>
+											{/* <Typography>{t('noOkr')}</Typography> */}
 											<img width='440' alt={t('globalSearchNoRecord')} src={noRecordFound} />
 										</Box>
 									</Box>

@@ -1,6 +1,6 @@
 import React, { Fragment } from 'react';
 import { Typography } from '@material-ui/core';
-import '../../styles/errors.scss';
+import '../../styles/pages/error-pages/errors.scss';
 import { getLocalStorageItem } from '../../services/StorageService';
 import { useTranslation } from 'react-i18next';
 
@@ -13,13 +13,14 @@ export default function Users(props) {
 				<div className='inner-area-wrapper'>
 					<div className='inner'>
 						<Typography variant='h1'>
-							{loginUser.firstName}, {t('forbiddenPrimaryMsg')}
+							{/* {loginUser.firstName} */}
+							{t('forbiddenPrimaryMsg')}
 						</Typography>
 
 						<Typography>{t('forbiddenSecondaryMsg')}</Typography>
 
 						{/* <div className='btn-group'>
-							<Button onClick={() => (window.location = "http://unlockokr.com/")} className='btn1'>Back to Home</Button>
+							<Button onClick={() => (window.location = "http://unlockokr.com/")} className='btn-primary'>Back to Home</Button>
 
 							<Link>Give us Feedback</Link>
 						</div> */}

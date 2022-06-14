@@ -9,7 +9,7 @@ import {
 	ClickAwayListener,
 	MenuList,
 	MenuItem,
-	Icon,
+	Tooltip,
 } from '@material-ui/core';
 import { KebabIcon } from '../../config/svg/CommonSvg';
 import AskFeedback from '../Feedback/AskFeedback';
@@ -19,7 +19,7 @@ import AlertDialog from '../Common/Dialog';
 import { useTranslation } from 'react-i18next';
 import { ALIGNMENT_MAP } from '../../config/app-url';
 import { DrawerTransitionSetting, getUserDetails } from '../../config/utils';
-import '../../styles/feedback.scss';
+import '../../styles/pages/feedback/feedback.scss';
 import { useSnackbar } from 'notistack';
 
 const FeedbackMenu = (props) => {
@@ -47,25 +47,29 @@ const FeedbackMenu = (props) => {
 	return (
 		<Fragment>
 			{alignment ? (
-				<Icon
-					className='kebab-icon'
-					ref={anchorRef}
-					aria-controls={open ? 'menu-list-grow' : undefined}
-					aria-haspopup='true'
-					onClick={handleToggle}
-				>
-					<KebabIcon />
-				</Icon>
+				<Tooltip title={t('moreOptions')} arrow>
+					<IconButton
+						className='kebab-icon'
+						ref={anchorRef}
+						aria-controls={open ? 'menu-list-grow' : undefined}
+						aria-haspopup='true'
+						onClick={handleToggle}
+					>
+						<KebabIcon />
+					</IconButton>
+				</Tooltip>
 			) : (
-				<IconButton
-					className='kebab-icon'
-					ref={anchorRef}
-					aria-controls={open ? 'menu-list-grow' : undefined}
-					aria-haspopup='true'
-					onClick={handleToggle}
-				>
-					<KebabIcon />
-				</IconButton>
+				<Tooltip title={t('moreOptions')} arrow>
+					<IconButton
+						className='kebab-icon'
+						ref={anchorRef}
+						aria-controls={open ? 'menu-list-grow' : undefined}
+						aria-haspopup='true'
+						onClick={handleToggle}
+					>
+						<KebabIcon />
+					</IconButton>
+				</Tooltip>
 			)}
 			<Popper className='popper-menu-list' open={open} anchorEl={anchorRef.current} placement='bottom-end' transition>
 				{({ TransitionProps }) => (
@@ -110,23 +114,23 @@ const FeedbackMenu = (props) => {
 									)}
 
 									{!currentUser && (
-										<MenuItem onClick={(e) => props.handleAskFeedback(e)}>{t('menuItemRequestFeedback')}</MenuItem>
+										<MenuItem onClick={(e) => props.handleAskFeedback(e)}>{t('requestFeedback')}</MenuItem>
 									)}
 									{currentUser && userDetail.employeeId !== currentUser.employeeId && (
-										<MenuItem onClick={props.handleGiveFeedback}>{t('menuItemGiveFeedback')}</MenuItem>
+										<MenuItem onClick={props.handleGiveFeedback}>{t('giveFeedback')}</MenuItem>
 									)}
 									{!currentUser && Boolean(isAnyFeedback) && (
 										<MenuItem onClick={props.handleViewFeedback}>{t('menuItemReadFeedback')}</MenuItem>
 									)}
 									{!currentUser ? (
-										<MenuItem onClick={props.handleRequestOneOnOne}>{t('viewrequestOnetoOne')}</MenuItem>
+										<MenuItem onClick={props.handleRequestOneOnOne}>{t('requestOnetoOne')}</MenuItem>
 									) : (
 										currentUser &&
 										userDetail.employeeId !== currentUser.employeeId && (
 											<MenuItem
 												onClick={(e) => props.handlePeopleRequestOneOnOne(e, type, objId, objective, currentUser)}
 											>
-												{t('viewrequestOnetoOne')}
+												{t('requestOnetoOne')}
 											</MenuItem>
 										)
 									)}
@@ -434,14 +438,14 @@ export default function Feedback(props) {
 			)}
 			{/* {openAskFeedback && ( */}
 			<Drawer
-				className='okr-drawer'
+				className='main-drawer-panel drawer-no-footer'
 				anchor='right'
 				open={openAskFeedback}
 				onEscapeKeyDown={handleDrawerConfirmation}
 				onBackdropClick={handleDrawerConfirmation}
 				transitionDuration={DrawerTransitionSetting}
 			>
-				<IconButton className='drawer-close-btn' onClick={handleDrawerConfirmation}>
+				<IconButton className='drawer-close-btn' id='drawer-close-btn' onClick={handleDrawerConfirmation}>
 					<RightArrowIcon />
 				</IconButton>
 				<AskFeedback
@@ -458,14 +462,14 @@ export default function Feedback(props) {
 			{/* )} */}
 			{/* {openGiveFeedback && ( */}
 			<Drawer
-				className='okr-drawer'
+				className='main-drawer-panel drawer-no-footer'
 				anchor='right'
 				open={openGiveFeedback}
 				onEscapeKeyDown={handleDrawerConfirmation}
 				onBackdropClick={handleDrawerConfirmation}
 				transitionDuration={DrawerTransitionSetting}
 			>
-				<IconButton className='drawer-close-btn' onClick={handleDrawerConfirmation}>
+				<IconButton className='drawer-close-btn' id='drawer-close-btn' onClick={handleDrawerConfirmation}>
 					<RightArrowIcon />
 				</IconButton>
 				<AskFeedback
@@ -485,14 +489,14 @@ export default function Feedback(props) {
 			{/* )} */}
 			{/* {openRequestOneOnOne && ( */}
 			<Drawer
-				className='okr-drawer'
+				className='main-drawer-panel drawer-no-footer'
 				anchor='right'
 				open={openRequestOneOnOne}
 				onEscapeKeyDown={handleDrawerConfirmation}
 				onBackdropClick={handleDrawerConfirmation}
 				transitionDuration={DrawerTransitionSetting}
 			>
-				<IconButton className='drawer-close-btn' onClick={handleDrawerConfirmation}>
+				<IconButton className='drawer-close-btn' id='drawer-close-btn' onClick={handleDrawerConfirmation}>
 					<RightArrowIcon />
 				</IconButton>
 				<AskFeedback
@@ -509,14 +513,14 @@ export default function Feedback(props) {
 			{/* )} */}
 			{/* {openViewFeedback && ( */}
 			<Drawer
-				className='okr-drawer'
+				className='main-drawer-panel drawer-no-footer'
 				anchor='right'
 				open={openViewFeedback}
 				onEscapeKeyDown={handleDrawerConfirmation}
 				onBackdropClick={handleDrawerConfirmation}
 				transitionDuration={DrawerTransitionSetting}
 			>
-				<IconButton className='drawer-close-btn' onClick={handleDrawerConfirmation}>
+				<IconButton className='drawer-close-btn' id='drawer-close-btn' onClick={handleDrawerConfirmation}>
 					<RightArrowIcon />
 				</IconButton>
 				<ViewFeedback

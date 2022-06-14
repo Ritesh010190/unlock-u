@@ -75,8 +75,8 @@ import {
 	getOnboardingCount,
 	updateCalloutPanel,
 } from '../../action/onboarding';
-import { Goals } from '../../components/V2/Goals';
-import { getOrgList, fetchOrganizationsList, fetchOrgFailed, fetchOrgCompleted} from '../../action/organization';
+import { Goals } from '../../components/Goals';
+import { getOrgList, fetchOrganizationsList, fetchOrgFailed, fetchOrgCompleted } from '../../action/organization';
 import { searchEmployee, globalSearchAPIWithTeam, searchTeamEmpAPI } from '../../action/search';
 import {
 	updatePage,
@@ -91,7 +91,6 @@ import {
 	getGuidedTourActivity,
 	currentDashboardTab,
 	userClosedGuidedTour,
-	getMasterData,
 } from '../../action/common';
 import {
 	giveFeedback,
@@ -325,7 +324,6 @@ const mapDispatchToProps = (dispatch) =>
 			fetchOrganizationsList,
 			fetchOrgFailed,
 			getLicenseDetails,
-			getMasterData,
 			fetchOrgCompleted,
 			isCheckinSubmitted,
 			getCheckInWeeklyDates,

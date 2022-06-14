@@ -145,15 +145,25 @@ export class Line extends SampleBase {
 												visible: true,
 												width: 10,
 												height: 10,
-												fill: this.props.checkedTeam &&
-													this.props.checkedTeam.length > 0 ? (this.props.checkedTeam[0].backGroundColorCode ? this.props.checkedTeam[0].backGroundColorCode : this.props.color2) :
-													this.props.teamReportEngagement ? this.props.color3 : this.props.color2,
+												fill:
+													this.props.checkedTeam && this.props.checkedTeam.length > 0
+														? this.props.checkedTeam[0].backGroundColorCode
+															? this.props.checkedTeam[0].backGroundColorCode
+															: this.props.color2
+														: this.props.teamReportEngagement
+															? this.props.color3
+															: this.props.color2,
 												border: { width: 2, color: 'rgba(255, 255, 255, 0.6)' },
 											}}
-
-											fill={this.props.checkedTeam &&
-												this.props.checkedTeam.length > 0 ? (this.props.checkedTeam[0].backGroundColorCode ? this.props.checkedTeam[0].backGroundColorCode : this.props.color2) :
-												this.props.teamReportEngagement ? this.props.color3 : this.props.color2}
+											fill={
+												this.props.checkedTeam && this.props.checkedTeam.length > 0
+													? this.props.checkedTeam[0].backGroundColorCode
+														? this.props.checkedTeam[0].backGroundColorCode
+														: this.props.color2
+													: this.props.teamReportEngagement
+														? this.props.color3
+														: this.props.color2
+											}
 										></SeriesDirective>
 									) : (
 										<SeriesDirective
@@ -185,14 +195,25 @@ export class Line extends SampleBase {
 												visible: true,
 												width: 10,
 												height: 10,
-												fill: this.props.checkedTeam &&
-													this.props.checkedTeam.length > 0 ? (this.props.checkedTeam[0].backGroundColorCode ? this.props.checkedTeam[0].backGroundColorCode : this.props.color2) :
-													this.props.teamReportEngagement ? this.props.color3 : this.props.color2,
+												fill:
+													this.props.checkedTeam && this.props.checkedTeam.length > 0
+														? this.props.checkedTeam[0].backGroundColorCode
+															? this.props.checkedTeam[0].backGroundColorCode
+															: this.props.color2
+														: this.props.teamReportEngagement
+															? this.props.color3
+															: this.props.color2,
 												border: { width: 2, color: 'rgba(255, 255, 255, 0.6)' },
 											}}
-											fill={this.props.checkedTeam &&
-												this.props.checkedTeam.length > 0 ? (this.props.checkedTeam[0].backGroundColorCode ? this.props.checkedTeam[0].backGroundColorCode : this.props.color2) :
-												this.props.teamReportEngagement ? this.props.color3 : this.props.color2}
+											fill={
+												this.props.checkedTeam && this.props.checkedTeam.length > 0
+													? this.props.checkedTeam[0].backGroundColorCode
+														? this.props.checkedTeam[0].backGroundColorCode
+														: this.props.color2
+													: this.props.teamReportEngagement
+														? this.props.color3
+														: this.props.color2
+											}
 										></SeriesDirective>
 									) : (
 										<SeriesDirective
@@ -240,14 +261,21 @@ export class Line extends SampleBase {
 												visible: true,
 												width: 10,
 												height: 10,
-												fill: this.props.checkedTeam &&
-													this.props.checkedTeam.length > 0 ? (this.props.checkedTeam[0].backGroundColorCode ? this.props.checkedTeam[0].backGroundColorCode : this.props.color1) :
-													this.props.color1,
+												fill:
+													this.props.checkedTeam && this.props.checkedTeam.length > 0
+														? this.props.checkedTeam[0].backGroundColorCode
+															? this.props.checkedTeam[0].backGroundColorCode
+															: this.props.color1
+														: this.props.color1,
 												border: { width: 2, color: 'rgba(255, 255, 255, 0.6)' },
 											}}
-											fill={this.props.checkedTeam &&
-												this.props.checkedTeam.length > 0 ? (this.props.checkedTeam[0].backGroundColorCode ? this.props.checkedTeam[0].backGroundColorCode : this.props.color1) :
-												this.props.color1}
+											fill={
+												this.props.checkedTeam && this.props.checkedTeam.length > 0
+													? this.props.checkedTeam[0].backGroundColorCode
+														? this.props.checkedTeam[0].backGroundColorCode
+														: this.props.color1
+													: this.props.color1
+											}
 										></SeriesDirective>
 									)}
 
@@ -280,14 +308,21 @@ export class Line extends SampleBase {
 												visible: true,
 												width: 10,
 												height: 10,
-												fill: this.props.checkedTeam &&
-													this.props.checkedTeam.length > 0 ? (this.props.checkedTeam[0].backGroundColorCode ? this.props.checkedTeam[0].backGroundColorCode : this.props.color1) :
-													this.props.color1,
+												fill:
+													this.props.checkedTeam && this.props.checkedTeam.length > 0
+														? this.props.checkedTeam[0].backGroundColorCode
+															? this.props.checkedTeam[0].backGroundColorCode
+															: this.props.color1
+														: this.props.color1,
 												border: { width: 2, color: 'rgba(255, 255, 255, 0.6)' },
 											}}
-											fill={this.props.checkedTeam &&
-												this.props.checkedTeam.length > 0 ? (this.props.checkedTeam[0].backGroundColorCode ? this.props.checkedTeam[0].backGroundColorCode : this.props.color1) :
-												this.props.color1}
+											fill={
+												this.props.checkedTeam && this.props.checkedTeam.length > 0
+													? this.props.checkedTeam[0].backGroundColorCode
+														? this.props.checkedTeam[0].backGroundColorCode
+														: this.props.color1
+													: this.props.color1
+											}
 										></SeriesDirective>
 									)}
 								</SeriesCollectionDirective>
@@ -303,21 +338,37 @@ export class Line extends SampleBase {
 										</ListItem>
 									) : (
 										<ListItem>
-											<Typography className='legend-cirlce' style={{
-												background: this.props.checkedTeam &&
-													this.props.checkedTeam.length > 0 ? (this.props.checkedTeam[0].backGroundColorCode ? this.props.checkedTeam[0].backGroundColorCode : this.props.color1) :
-													this.props.teamReportEngagement ? this.props.color1 : this.props.color1
-											}}></Typography>
+											<Typography
+												className='legend-cirlce'
+												style={{
+													background:
+														this.props.checkedTeam && this.props.checkedTeam.length > 0
+															? this.props.checkedTeam[0].backGroundColorCode
+																? this.props.checkedTeam[0].backGroundColorCode
+																: this.props.color1
+															: this.props.teamReportEngagement
+																? this.props.color1
+																: this.props.color1,
+												}}
+											></Typography>
 											<Typography variant='body2'>{this.props.labels[0]}</Typography>
 										</ListItem>
 									)}
 									{!this.props.isTeamReport ? (
 										<ListItem>
-											<Typography className='legend-cirlce' style={{
-												background: this.props.checkedTeam &&
-													this.props.checkedTeam.length > 0 ? (this.props.checkedTeam[0].backGroundColorCode ? this.props.checkedTeam[0].backGroundColorCode : this.props.color2) :
-													this.props.teamReportEngagement ? this.props.color3 : this.props.color2
-											}}></Typography>
+											<Typography
+												className='legend-cirlce'
+												style={{
+													background:
+														this.props.checkedTeam && this.props.checkedTeam.length > 0
+															? this.props.checkedTeam[0].backGroundColorCode
+																? this.props.checkedTeam[0].backGroundColorCode
+																: this.props.color2
+															: this.props.teamReportEngagement
+																? this.props.color3
+																: this.props.color2,
+												}}
+											></Typography>
 											<Typography variant='body2'>{this.props.labels[1]}</Typography>
 										</ListItem>
 									) : (

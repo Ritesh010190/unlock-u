@@ -4,7 +4,7 @@ import { TextField } from '@material-ui/core';
 import { MuiPickersUtilsProvider, KeyboardDatePicker } from '@material-ui/pickers';
 import DateFnsUtils from '@date-io/date-fns';
 import { useTranslation } from 'react-i18next';
-import { CalendarIcon } from '../svg/formElementIcons';
+import { CalendarIcon } from '../../../config/svg/formElementIcons';
 
 export const DatePickerField: React.FC<any> = (props) => {
 	const { label, onDateChange, selectedDate, disabled } = props;

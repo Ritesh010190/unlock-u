@@ -12,7 +12,7 @@ describe('Organizations index file', () => {
 				resolve([]);
 			});
 		},
-		getMasterData: () => {},
+	
 	};
 
 	const component = mount(

@@ -4,8 +4,8 @@ import Select, { StylesConfig } from 'react-select';
 import _ from 'lodash';
 import { Avatar, Box, List, ListItem, Tooltip, Typography } from '@material-ui/core';
 import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../../config/utils';
-import { LeaderIcon, TeamCountIcon } from '../svg/formElementIcons';
-import { StarIcon } from '../svg/CommonSvgIcon';
+import { LeaderIcon, TeamCountIcon } from '../../../config/svg/formElementIcons';
+import { StarIcon } from '../../../config/svg/CommonSvgIcon';
 
 export const MultiSelect: React.FC<any> = (props) => {
 	const {
@@ -218,7 +218,6 @@ export const MultiSelect: React.FC<any> = (props) => {
 			},
 		}),
 	};
-
 	return (
 		<Box className={`width-100 `}>
 			<Select
@@ -251,6 +250,9 @@ export const MultiSelect: React.FC<any> = (props) => {
 				classNamePrefix={selectClassNamePrefix}
 				isClearable={false}
 				isSearchable={!disableSearch}
+				inputId={`${id || 'input-id'}`}
+				instanceId={`${id || 'input-placeholder'}`}
+
 				//menuIsOpen={true}
 			/>
 			{helperText && helperText !== '' ? <p className='MuiFormHelperText-root Mui-error'>{helperText}</p> : <></>}

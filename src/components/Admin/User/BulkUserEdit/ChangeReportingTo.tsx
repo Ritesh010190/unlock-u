@@ -2,10 +2,10 @@ import React from 'react';
 import { NoSearchRecord } from '../../CommonComponent/NoSearchRecord';
 import { MultiSelect } from '../../CommonComponent/MultiSelect';
 import { Box, ClickAwayListener, Typography } from '@material-ui/core';
-import { UserIcon } from '../../svg/CommonSvgIcon';
-import { ErrorIcon, RoleIcon } from '../../svg/formElementIcons';
+import { UserIcon } from '../../../../config/svg/CommonSvgIcon';
+import { ErrorIcon, RoleIcon } from '../../../../config/svg/formElementIcons';
 import { OKRButton } from '../../../Common/OKRButton';
-import '../../styles/bulkUserEdit.scss';
+import '../../../../styles/pages/admin/bulkUserEdit.scss';
 import { Enums } from '../../../../config/enums';
 
 export const ChangeReportingTo: React.FC<any> = (props) => {
@@ -67,6 +67,7 @@ export const ChangeReportingTo: React.FC<any> = (props) => {
 							</Box>
 							<MultiSelect
 								key={'reportingTo'}
+								id='change-reporting'
 								selectedOptions={selectedReportingTo}
 								optionsList={reportingToOptions}
 								onSelectOption={(value: any) => {
@@ -81,7 +82,7 @@ export const ChangeReportingTo: React.FC<any> = (props) => {
 								performSearch={searchReportingTo}
 								closeMenuOnSelect={true}
 								labelTemplate={'avatarLabel'}
-								selectClassName={'select-search-dropdown select-search-dropdown-top'}
+								selectClassName={'select-search-dropdown select-search-dropdown-top select-search-icon'}
 								selectClassNamePrefix={'react-select'}
 								blurCalled={() => {
 									setReportingToOptions([]);
@@ -90,7 +91,7 @@ export const ChangeReportingTo: React.FC<any> = (props) => {
 						</Box>
 					</Box>
 					<Box className='bulk-user-popup-actions'>
-						<OKRButton className='btn-link' text={t('cancel')} handleClick={() => setOpenChangeReportingTo(false)} />
+						<OKRButton className='btn-link' text={t('cancelBtn')} handleClick={() => setOpenChangeReportingTo(false)} />
 						<OKRButton
 							disabled={selectedReportingTo.length <= 0}
 							className='btn-primary'

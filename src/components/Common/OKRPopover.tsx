@@ -7,7 +7,7 @@ import { CancelIcon } from '../../config/svg/Action';
 const okrStyles = makeStyles(() =>
 	createStyles({
 		root: {
-			'&& .MuiPopover-paper': { height: 296 },
+			'&& .MuiPopover-paper': { height: 280 },
 		},
 	})
 );

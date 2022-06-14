@@ -1,25 +1,23 @@
-@import '../../../styles/globalVariable.scss';
+@import '../../../styles/sass-utils/variables';
 .goal-okr-filter.alignment-map-filter {
 	@include flex;
-	align-items: center;
-	margin-top: 0.3125em;
-	//flex: 1;
+	@include align-items(center);
 	.filter-chip {
 		ul {
 			li {
 				padding: 0.25em 0.625em 0.25em 0.625em;
-				margin: 0 0 0 0.4375em;
-				border: 1.4px solid $color2Light1;
+				margin: 0 0 0 0.35em;
+				border: 1.4px solid $color-border-tile;
 				min-height: 32px;
 				&:before {
 					display: none;
 				}
 				.MuiTypography-body2 {
-					max-width: 32px;
+					max-width: 35px;
 					overflow: hidden;
 					text-overflow: ellipsis;
 					white-space: nowrap;
-					font-weight: $fontWeightMed;
+					font-weight: $font-weight-bold;
 				}
 				button {
 					margin-left: 0.4375em;
@@ -32,9 +30,9 @@
 				}
 				&.clear-all {
 					padding: 0 11px;
-					@include box-shadow(0px 5px 10px rgba(41, 41, 41, 0.15));
+					//@include tooltip-shadow;
 					a {
-						font-size: $textSize2;
+						font-size: $font-size-h6;
 					}
 				}
 				&.more-filter-count {
@@ -42,12 +40,12 @@
 					height: 32px;
 					@include border-radius(100%);
 					padding: 0;
-					justify-content: center;
+					@include justify-content(center);
 					a {
-						font-size: $textSize3;
-						color: $color9;
+						font-size: $font-size-h5;
+						color: $color-primary2;
 						text-decoration: none;
-						font-weight: 500;
+						font-weight: $font-weight-bold;
 					}
 				}
 			}
@@ -66,7 +64,7 @@
 			position: absolute;
 			left: 0.6em;
 			top: -0.3em;
-			background: $backgroundColor1;
+			background: $color-white;
 			transform: rotate(45deg);
 		}
 	}
@@ -88,7 +86,7 @@
 		// }
 		.recentContrib {
 			line-height: 1.375em;
-			font-size: $textSize1;
+			font-size: $font-size-base;
 			padding: 1.25em 5em 0 1.25em;
 		}
 		.MuiPaper-elevation1 {
@@ -103,8 +101,8 @@
 		}
 		.usersList {
 			@include flex;
-			align-items: center;
-			justify-content: space-between;
+			@include align-items(center);
+			@include justify-content(space-between);
 			padding-bottom: 11px;
 			padding-top: 11px;
 			width: 100%;
@@ -118,40 +116,35 @@
 					margin-left: 9px;
 					.detail {
 						line-height: 1;
-						font-weight: 500;
+						font-weight: $font-weight-bold;
 					}
 					.name {
 						font-size: 14px;
-						color: $color3;
+						color: $color-primary2;
 						padding-bottom: 3px;
 					}
 					.designaton {
-						color: $color9;
+						color: $color-primary2;
 						font-size: 10px;
 					}
 				}
 			}
 			.scoreCount {
-				font-size: $textSize2;
-				color: $color1;
-				svg {
-					path {
-						// fill: #FA0000;
-					}
-				}
+				font-size: $font-size-h6;
+				color: $color-primary1;
 			}
 		}
 	}
 	.MuiTypography-body2 {
 		padding-bottom: 0em;
-		font-weight: $fontWeightMed;
+		//font-weight: $font-weight-bold;
 	}
 	ul {
 		li {
 			padding: 0;
 			.MuiFormControlLabel-root {
 				.MuiTypography-body1 {
-					font-size: $textSize3;
+					//font-size: $font-size-h5;
 				}
 			}
 			label {
@@ -167,26 +160,26 @@
 		ul {
 			li {
 				@include flex;
-				justify-content: space-between;
+				@include justify-content(space-between);
 				.color-circle {
 					width: 15px;
 					height: 15px;
 					@include border-radius(50px);
-					background: $color2;
+					background: $color-input-field;
 					margin-right: 4px;
 					position: absolute;
 					right: 1.125em;
 					&.not-started-circle {
-						background: $color2;
+						background: $color-input-field;
 					}
 					&.at-risk-circle {
-						background: #fa0000;
+						background: $color-text-info;
 					}
 					&.in-progress-circle {
-						background: #ff9c07;
+						background: $color-lagging;
 					}
 					&.on-track-circle {
-						background: #09cc8c;
+						background: $color-on-track;
 					}
 				}
 			}
@@ -195,7 +188,7 @@
 	.private-public-filter {
 		ul {
 			li {
-				justify-content: space-between;
+				@include justify-content(space-between);
 				//padding-top: 0.6875em;
 				//padding-bottom: 0.6875em;
 				padding: 0.6875em 1.125em !important;
@@ -210,7 +203,7 @@
 					margin-right: 4px;
 					.MuiSwitch-track {
 						opacity: 1;
-						background: $color9;
+						background: $color-primary2;
 					}
 					.MuiSwitch-switchBase {
 						padding: 2px;
@@ -218,12 +211,12 @@
 							transform: translateX(10px);
 						}
 						&.Mui-checked + .MuiSwitch-track {
-							background: $color1;
+							background: $color-primary1;
 						}
 						.MuiSwitch-thumb {
 							width: 10px;
 							height: 10px;
-							background: $backgroundColor1;
+							background: $color-white;
 						}
 					}
 				}
@@ -264,15 +257,15 @@
 						min-width: 40px;
 						min-height: 20px;
 						text-align: center;
-						background: $backgroundColor1;
-						color: $color3;
-						font-size: $textSize2;
-						font-weight: $fontWeightMed;
+						background: $color-white;
+						color: $color-primary2;
+						font-size: $font-size-h6;
+						font-weight: $font-weight-bold;
 						line-height: 18px;
 					}
 					.Mui-checked + .MuiFormControlLabel-label {
-						background: $backgroundColor2;
-						border: 1px solid $color1;
+						background: $color-secondary2;
+						border: 1px solid $color-primary1;
 					}
 				}
 			}

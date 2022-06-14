@@ -1,3 +1,4 @@
+import { useHistory } from 'react-router';
 import * as actionTypes from './actionTypes';
 import {
 	getRolesListApi,
@@ -24,6 +25,9 @@ import {
 	getRolePermissionByRoleIdAPI,
 } from '../services/RolesService';
 import { showLoader } from './common';
+import { UNAUTHORIZED } from '../config/app-url';
+
+// const history = useHistory();
 
 const fetchRolesPending = () => ({
 	type: actionTypes.FETCH_ROLES_PENDING,
@@ -278,14 +282,23 @@ const getPermissionFailed = (error) => ({
 	error,
 });
 
-export const getEmployeePermission = (data) => {
+export const getEmployeePermission = (data, history) => {
 	return (dispatch) => {
 		dispatch(getPermissionPending());
 		return getEmployeePermissionAPI(data)
 			.then((response) => {
-				dispatch(getPermissionCompleted(response.data));
+				if (response?.data?.status === 200) {
+					if ((response?.entity === {} || null) && (response?.entity?.employeePermissions === [] || null)) {
+						history && history.push(UNAUTHORIZED)
+					} else {
+						dispatch(getPermissionCompleted(response.data));
+					}
+				} else {
+					history && history.push(UNAUTHORIZED)
+				}
 			})
 			.catch((error) => {
+				history && history.push(UNAUTHORIZED)
 				dispatch(getPermissionFailed(error));
 			});
 	};
@@ -307,6 +320,11 @@ const getRoleFailed = (error) => ({
 
 export const resetRole = () => ({
 	type: actionTypes.RESET_CURRENT_ROLE,
+});
+
+export const resetAllRoleStatus = (data) => ({
+	type: actionTypes.UPDATE_ROLE_STATUS_RESET,
+	data,
 });
 
 export const getRole = (data) => {

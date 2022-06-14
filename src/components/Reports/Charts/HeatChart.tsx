@@ -2,7 +2,6 @@
 import React, { useState } from 'react';
 import { Box, Typography, List, ListItem } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import { FavoriteIcon, FavoriteFillIcon } from '../svg/CommonSvgIcon';
 import HeatChartTooltip from './HeatChartTooltip';
 
 const HeatChart: React.FC<any> = (props: any) => {
@@ -69,6 +68,7 @@ const HeatChart: React.FC<any> = (props: any) => {
 							onClick={(e: any) => {
 								handleOpen(e, item);
 							}}
+							id={`team-card-${index}`}
 						>
 							<Box className={`${getProgressClass(item.teamProgress)} team-report-card`}>
 								<Typography variant='h3'>{item.teamProgress}%</Typography>
