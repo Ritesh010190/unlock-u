@@ -839,7 +839,7 @@ export const signalRConnection = (topicName) => {
 		.build();
 	// connection.connectionId
 	connection.on(topicName, (data) => {
-		console.log('topicName', topicName, data, connection.connectionId);
+		console.log('topicName', topicName, data);
 		const isCurrentUser = data.find((employeeId) => {
 			if (employeeId === userDetails.employeeId) {
 				return true;
