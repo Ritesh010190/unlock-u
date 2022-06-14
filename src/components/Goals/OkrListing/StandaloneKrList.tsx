@@ -365,6 +365,8 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 								currentUser={currentUser}
 								okrMasterData={okrMasterData}
 								isScoreLocked={props.listOkrResult.isScoreLocked}
+								isAnyDrawerOpened={props.isAnyDrawerOpened}
+								appDrawerInfo={props.appDrawerInfo}
 							/>
 							{!isLocked && (
 								<OkrPopperMenu

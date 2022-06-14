@@ -166,6 +166,14 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		}
 	};
 
+	useEffect(() => {
+		props.setCfrOpened && props.setCfrOpened(openCFR);
+		props.isAnyDrawerOpened({
+			...props.appDrawerInfo,
+			isDrawerOpened: openCFR,
+		});
+	}, [openCFR]);
+
 	const handleCfrOpen = (event: any, type: number, kr: any, okr: any, tabToOpen?: string) => {
 		if (Boolean(okr) || Boolean(kr)) {
 			setOpenCFR(true);
@@ -1192,6 +1200,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												handleKeyboardButtonClick={() => {}}
 												disableToolbar={false}
 												handleEndOfMonthDateSelection={null}
+												isAnyDrawerOpened={() => props.isAnyDrawerOpened()}
+												appDrawerInfo={props.appDrawerInfo}
 											/>
 										) : (
 											getMonthDate(okr.dueDate)
@@ -1214,6 +1224,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									okrMasterData={okrMasterData}
 									isScoreLocked={listOkrResult.isScoreLocked}
 									enqueueSnackbar={enqueueSnackbar}
+									isAnyDrawerOpened={props.isAnyDrawerOpened}
+									appDrawerInfo={props.appDrawerInfo}
 								/>
 								<Box onClick={handleUserClickOnCard}>
 									{findKrStatusPending(okr) && (
@@ -1572,6 +1584,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																disableToolbar={false}
 																durationCycleDetail={props.durationCycleDetail}
 																handleEndOfMonthDateSelection={(details: any) => {}}
+																isAnyDrawerOpened={() => props.isAnyDrawerOpened()}
+																appDrawerInfo={props.appDrawerInfo}
 															/>
 														) : (
 															getMonthDate(kr.dueDate)
@@ -1605,6 +1619,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													showArchiveList={showArchiveList}
 													isScoreLocked={listOkrResult.isScoreLocked}
 													enqueueSnackbar={enqueueSnackbar}
+													isAnyDrawerOpened={props.isAnyDrawerOpened}
+													appDrawerInfo={props.appDrawerInfo}
 												/>
 												{!isLocked &&
 													(kr.krStatusId === Enums.KR_STATUS_PENDING ? (
@@ -1671,7 +1687,13 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									<Fragment>
 										<OKRButton
 											className='btn-add-key'
-											handleClick={(e: any) => addNewKeyResult(e, okr)}
+											handleClick={(e: any) => {
+												addNewKeyResult(e, okr);
+												props.isAnyDrawerOpened({
+													...props.appDrawerInfo,
+													isDrawerOpened: true,
+												});
+											}}
 											icon={<AddIconSvg />}
 											text={'Add Key Result'}
 											id={`add-key-btn-${okr.goalObjectiveId}`}
@@ -1761,6 +1783,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				handleSaveClick={(event: any) => handleDrawerClose(event)}
 				handleCancelClick={(event: any) => handleDrawerClose(event)}
 				hideDefaultButton={true}
+				isAnyDrawerOpened={props.isAnyDrawerOpened}
+				appDrawerInfo={props.appDrawerInfo}
 			/>
 			{modalPropsOKR.open && (
 				<AlertDialog
@@ -1797,6 +1821,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 					handleSaveClick={(event: any) => handleCfrDrawerClose(event)}
 					handleCancelClick={(event: any) => handleCfrDrawerClose(event)}
 					hideDefaultButton={true}
+					isAnyDrawerOpened={props.isAnyDrawerOpened}
+					appDrawerInfo={props.appDrawerInfo}
 				/>
 			}
 		</Fragment>

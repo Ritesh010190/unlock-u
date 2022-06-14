@@ -6,6 +6,11 @@ import { DollarIcon, EuroIcon, NumbersIcon, PercentageIcon, PoundIcon, RupeeIcon
 import CryptoJS from 'crypto-js'; //imports
 import { Enums } from './enums';
 import ReactGA from 'react-ga';
+import { showNotification, updateDashboardProgress, okrUpdated, isNonDashboardUpdated } from '../action/signalR';
+import store from '../store/configureStore';
+
+const signalR = require('@microsoft/signalr');
+
 export const userIdentity = () => {
 	const userDetailsString = getLocalStorageItem('userDetail');
 	if (userDetailsString) {
@@ -489,7 +494,7 @@ export const checkSessionExpiration = () => {
 				return false;
 			}
 		}
-	} catch (e) {}
+	} catch (e) { }
 };
 
 const getMonths = (start, end) =>
@@ -820,4 +825,54 @@ export const nextOKRObjectToEdit = {
 	okr: null,
 	kr: null,
 	type: null,
+};
+
+export const signalRConnection = (topicName) => {
+	const userDetail = localStorage.getItem('userDetail');
+	const userDetails = JSON.parse(userDetail || '{}');
+	let connection = new signalR.HubConnectionBuilder()
+		.withUrl(process.env.REACT_APP_SIGNALR_CONNECTION, {
+			transport: signalR.HttpTransportType.WebSockets,
+			skipNegotiation: true,
+		})
+		// .withAutomaticReconnect()
+		.build();
+	// connection.connectionId
+	connection.on(topicName, (data) => {
+		console.log('topicName', topicName, data, connection.connectionId);
+		const isCurrentUser = data.find((employeeId) => {
+			if (employeeId === userDetails.employeeId) {
+				return true;
+			}
+			return false;
+		});
+		if (isCurrentUser) {
+			store.dispatch(showNotification(true));
+			if (topicName === Enums.topicUpdateKrScore || topicName === Enums.topicAddContributor) {
+				if (store.getState()) {
+					store.dispatch(updateDashboardProgress(true));
+				}
+			} else if (
+				topicName === Enums.topicNotesTag ||
+				topicName === Enums.topicConversationTag ||
+				topicName === Enums.topicAcceptOKR ||
+				topicName === Enums.topicDeclineOKR ||
+				topicName === Enums.topicGivePersonalFeedback ||
+				topicName === Enums.topicPersonalFeedback ||
+				topicName === Enums.topicFeedbackOneOnOne
+			) {
+				if (store.getState()) {
+					store.dispatch(isNonDashboardUpdated(true));
+				}
+			}
+			return true;
+		}
+	});
+	connection.start({ withCredentials: false }).catch((err) => console.error(err));
+	connection.onclose(() => {
+		setTimeout(function () {
+			connection.start({ withCredentials: false });
+		}, 5000);
+	});
+	// connection.stop();
 };

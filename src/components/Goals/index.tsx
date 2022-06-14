@@ -116,6 +116,22 @@ export const Goals: React.FC<any> = (props) => {
 		};
 	}, [cycleId, selectedYear, props.location]);
 
+	useEffect(() => {
+		if (goalDetail && !goalDetail.showAttributeDrawer) {
+			props.isAnyDrawerOpened({
+				...props.appDrawerInfo,
+				isDrawerOpened: false,
+			});
+		}
+	}, [goalDetail]);
+
+	useEffect(() => {
+		props.isAnyDrawerOpened({
+			...props.appDrawerInfo,
+			isNewObjectiveFormOpened: showAddGoal,
+		});
+	}, [showAddGoal]);
+
 	const fetchDashboardProgress = () => {
 		if (userDetail.employeeId && cycleId && selectedYear) {
 			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
@@ -266,6 +282,18 @@ export const Goals: React.FC<any> = (props) => {
 		} else {
 			setMyGoalList(originalGoalList);
 		}
+
+		if (alignmentFilterData && alignmentFilterData?.length) {
+			props.isAnyDrawerOpened({
+				...props.appDrawerInfo,
+				isFilterApplied: true,
+			});
+		} else {
+			props.isAnyDrawerOpened({
+				...props.appDrawerInfo,
+				isFilterApplied: false,
+			});
+		}
 	}, [alignmentFilterData, listOkrResult, originalGoalList]);
 
 	const setRecentContributor = (goalListUpdated: any = null) => {
@@ -306,7 +334,10 @@ export const Goals: React.FC<any> = (props) => {
 	/** fetch Okr */
 	const fetchOkr = (isLoader: boolean) => {
 		setGoalDetail({});
-		console.log(userDetail, isDashboard);
+		setShowAddGoal(false);
+		if (props.showRefreshSnackBar) {
+			props.showRefreshSnackBar(false);
+		}
 		if (!currentUser && userDetail && userDetail.employeeId && !isDashboard && cycleId !== 0) {
 			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			props.getDashboardDetail(data, isLoader);
@@ -731,6 +762,22 @@ export const Goals: React.FC<any> = (props) => {
 	};
 
 	useEffect(() => {
+		if (Object.keys(cardDashboard).length > 0) {
+			if (Object.values(cardDashboard).every((card: any) => card === false)) {
+				props.isAnyDrawerOpened({
+					...props.appDrawerInfo,
+					isFilterApplied: false,
+				});
+			} else {
+				props.isAnyDrawerOpened({
+					...props.appDrawerInfo,
+					isFilterApplied: true,
+				});
+			}
+		}
+	}, [cardDashboard]);
+
+	useEffect(() => {
 		filterMyOkr(originalGoalList);
 	}, [cardDashboard, originalGoalList]);
 
@@ -748,6 +795,11 @@ export const Goals: React.FC<any> = (props) => {
 			});
 			setMyGoalList(isFilter === 0 ? myOkrs : filteredArray);
 		}
+	};
+
+	const handleRefreshDashboard = () => {
+		fetchOkr(true);
+		props.showRefreshSnackBar(false);
 	};
 
 	return (
@@ -835,6 +887,11 @@ export const Goals: React.FC<any> = (props) => {
 			</Box>
 
 			{isGuidedTourShow === 'true' && <GuidedTour {...props} />}
+			{props.showRefreshOptionSnackBar && (
+				<Box className='refreshDashboard'>
+					Refresh to get latest updates <span onClick={handleRefreshDashboard}>Refresh Now</span>
+				</Box>
+			)}
 		</Fragment>
 	);
 };

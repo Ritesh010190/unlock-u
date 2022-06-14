@@ -60,7 +60,7 @@ import {
 	fetchFeedback,
 } from '../../action/feedback';
 import { resetAlignment, setAlignmentMapAction } from '../../action/alignment';
-
+import { showNotification } from '../../action/signalR';
 import Header from '../../components/Header';
 
 const mapStateToProps = (state) => {
@@ -115,6 +115,8 @@ const mapStateToProps = (state) => {
 
 		isFederationUserSuccess: state.commonReducer.isFederationUserSuccess,
 		isFederationUserResult: state.commonReducer.isFederationUserResult,
+		notificationHighLight: state.signalRReducer.showNotification,
+		showRefreshOptionSnackBar: state.signalRReducer.showRefreshOptionSnackBar,
 	};
 };
 
@@ -179,6 +181,7 @@ const mapDispatchToProps = (dispatch) =>
 			adminUnreadNotification,
 			getEmployeePermission,
 			isFederationUser,
+			showNotification,
 		},
 		dispatch
 	);
