@@ -306,7 +306,6 @@ export const Goals: React.FC<any> = (props) => {
 	/** fetch Okr */
 	const fetchOkr = (isLoader: boolean) => {
 		setGoalDetail({});
-		console.log(userDetail, isDashboard);
 		if (!currentUser && userDetail && userDetail.employeeId && !isDashboard && cycleId !== 0) {
 			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			props.getDashboardDetail(data, isLoader);
