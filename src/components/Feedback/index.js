@@ -282,7 +282,7 @@ export default function Feedback(props) {
 		if (showGiveFeedback) {
 			try {
 				resetNotificationData();
-			} catch (err) {}
+			} catch (err) { }
 		}
 		//=== on close right section
 		//=== reset feedback data
@@ -326,7 +326,7 @@ export default function Feedback(props) {
 			requestedTo = [feedbackDetail.employeeId];
 		}
 
-		if (type === 1 || type === 2) {
+		if (type === 1) {
 			const data = {
 				requestId: feedbackDetail.id,
 				requestType: type === 2 ? type : feedbackDetail.typeId,
@@ -412,7 +412,7 @@ export default function Feedback(props) {
 			handleFeedbackClose(e);
 			try {
 				resetNotificationData();
-			} catch (err) {}
+			} catch (err) { }
 		}
 		setWarningModalOpen(false);
 	};
