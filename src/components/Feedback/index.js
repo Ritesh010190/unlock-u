@@ -326,7 +326,7 @@ export default function Feedback(props) {
 			requestedTo = [feedbackDetail.employeeId];
 		}
 
-		if (type === 1 || type === 2) {
+		if (type === 1) {
 			const data = {
 				requestId: feedbackDetail.id,
 				requestType: type === 2 ? type : feedbackDetail.typeId,

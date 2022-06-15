@@ -26,6 +26,7 @@ import {
 	changeCycleId,
 	getGuidedTourActivity,
 	isFederationUser,
+	signalRConnectionStatus,
 } from '../../action/common';
 import {
 	requestOneToOnePersonalFeedback,
@@ -117,6 +118,7 @@ const mapStateToProps = (state) => {
 		isFederationUserResult: state.commonReducer.isFederationUserResult,
 		notificationHighLight: state.signalRReducer.showNotification,
 		showRefreshOptionSnackBar: state.signalRReducer.showRefreshOptionSnackBar,
+		isSignalRConnected: state.commonReducer.isSignalRConnected,
 	};
 };
 
@@ -182,6 +184,7 @@ const mapDispatchToProps = (dispatch) =>
 			getEmployeePermission,
 			isFederationUser,
 			showNotification,
+			signalRConnectionStatus,
 		},
 		dispatch
 	);
