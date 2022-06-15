@@ -46,7 +46,8 @@ export default function Header(props) {
 
 	//SignalR implement
 	useEffect(() => {
-		if (history.location.pathname === '/unlock-me') {
+		if (history.location.pathname === '/unlock-me' && !props.isSignalRConnected) {
+			props.signalRConnectionStatus(true);
 			signalRConnection(Enums.topicNotesTag);
 			signalRConnection(Enums.topicAddContributor);
 			signalRConnection(Enums.topicDeleteOKR);
