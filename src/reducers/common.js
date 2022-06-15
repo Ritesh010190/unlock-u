@@ -19,6 +19,7 @@ const INITIAL_STATE = {
 	},
 	isFederationUserSuccess: false,
 	isFederationUserResult: {},
+	isSignalRConnected: false,
 };
 
 export default function commonReducer(state = INITIAL_STATE, action) {
@@ -68,6 +69,11 @@ export default function commonReducer(state = INITIAL_STATE, action) {
 				...state,
 				isFederationUserSuccess: false,
 				isFederationUserResult: {},
+			};
+		case actionTypes.SIGNAL_R_CONNECTION_STATUS:
+			return {
+				...state,
+				isSignalRConnected: action.payload,
 			};
 		default:
 			return { ...state };
