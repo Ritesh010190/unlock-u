@@ -179,3 +179,8 @@ export const isFederationUser = (emailId) => {
 			});
 	};
 };
+
+export const signalRConnectionStatus = (payload) => ({
+	type: actionTypes.SIGNAL_R_CONNECTION_STATUS,
+	payload,
+});
