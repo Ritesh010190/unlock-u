@@ -1620,7 +1620,13 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 										: goalsAttribute.startDate
 										? goalsAttribute.startDate
 										: objectiveDetail.startDate
-								)}
+								) > new Date() ? getMinDate(
+									goalsAttribute?.importedId > 0 && goalsAttribute.parentStartDate
+										? goalsAttribute.parentStartDate
+										: goalsAttribute.startDate
+										? goalsAttribute.startDate
+										: objectiveDetail.startDate
+								) : new Date()}
 								maxDate={
 									goalsAttribute?.importedId > 0 && goalsAttribute.parentDueDate
 										? goalsAttribute.parentDueDate
