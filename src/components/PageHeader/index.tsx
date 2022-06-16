@@ -129,7 +129,7 @@ export const PageHeader: React.FC<any> = (props) => {
 				{/* {listOkrSuccess === 'success' && ( */}
 				<Box className='content-header-wrap'>
 					<Box className='content-header-left'>
-						{!currentUser && (
+						{/* {!currentUser && (
 							<Fragment>
 								<Box className='header-title'>
 									<Typography variant='h2' className='my-name'>
@@ -140,12 +140,12 @@ export const PageHeader: React.FC<any> = (props) => {
 									</Typography>
 								</Box>
 							</Fragment>
-						)}
+						)} */}
 						{listOkrResult && currentUser && (
 							<PeopleHeader {...props} currentUser={currentUser} listOkrResult={listOkrResult} />
 						)}
 					</Box>
-					<Box className={`content-header-right ${props.showAddGoal ? 'create-form-display' : ''}`}>
+					{/* <Box className={`content-header-right ${props.showAddGoal ? 'create-form-display' : ''}`}>
 						{listOkrResult && listOkrResult.isLocked && !currentUser && (
 							<Tooltip title={`${t('lockTooltipText')}`} arrow>
 								<Button
@@ -178,7 +178,7 @@ export const PageHeader: React.FC<any> = (props) => {
 								modalOpen={modalProps.open}
 							/>
 						)}
-					</Box>
+					</Box> */}
 				</Box>
 				{/* )} */}
 			</Box>
