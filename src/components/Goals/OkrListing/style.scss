@@ -820,10 +820,10 @@
 		@include align-items(center);
 	}
 	.my-obj-title-right {
-		opacity: 0;
+		// opacity: 0;
 		@include flex;
 		@include align-items(center);
-		pointer-events: none;
+		// pointer-events: none;
 		button {
 			margin-left: 1em;
 		}
