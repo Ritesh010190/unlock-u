@@ -62,7 +62,7 @@
 		padding: 0.9375em 0;
 		@include flex;
 		@include justify-content(space-between);
-		border-top: 1.4px solid $color-primary2-light2;
+		border-top: 1.4px solid rgba($color-primary2, 0.1);
 		svg {
 			width: 14px;
 			height: 14px;

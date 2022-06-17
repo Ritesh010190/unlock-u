@@ -51,7 +51,7 @@
 		&.edit-active {
 			svg {
 				path {
-					fill: $color-primary2-light5;
+					fill: rgba($color-primary2, 0.5);
 				}
 			}
 		}
@@ -144,10 +144,10 @@
 			}
 			&.disabled {
 				pointer-events: none;
-				color: $color-primary2-light4;
+				color: rgba($color-primary2, 0.3);
 				svg {
 					path {
-						fill: $color-primary2-light4;
+						fill: rgba($color-primary2, 0.3);
 					}
 				}
 			}
@@ -241,7 +241,7 @@
 		.MuiTypography-body1 {
 			font-size: $font-size-h5;
 			line-height: $line-height4;
-			color: $color-primary2-light6;
+			color: rgba($color-primary2, 0.7);
 			font-style: italic;
 			font-weight: $font-weight-bold;
 		}
@@ -295,7 +295,7 @@
 			@include transition-default;
 			&:hover {
 				background: $color-hover;
-				box-shadow: 0px 10px 30px $color-primary2-light3;
+				box-shadow: 0px 10px 30px rgba($color-primary2, 0.2);
 				.MuiList-root {
 					border-bottom: 2px solid transparent;
 				}
@@ -366,7 +366,7 @@
 			}
 			&.expanded-contributor {
 				background: $color-white;
-				box-shadow: 0px 10px 30px $color-primary2-light3;
+				box-shadow: 0px 10px 30px rgba($color-primary2, 0.2);
 				@include border-radius(0 0 6px 6px);
 				overflow: hidden;
 				.MuiList-root {
@@ -378,7 +378,7 @@
 }
 
 .self-text {
-	background: $color-primary2-light2;
+	background: rgba($color-primary2, 0.1);
 	padding: 0.125em 0.625em;
 	color: $color-primary2 !important;
 	@include border-radius(3px);
@@ -392,7 +392,7 @@
 		max-width: 636px;
 	}
 	.MuiPaper-root {
-		box-shadow: 0px 10px 30px $color-primary2-light3;
+		box-shadow: 0px 10px 30px rgba($color-primary2, 0.2);
 	}
 }
 
@@ -521,7 +521,7 @@
 		}
 		p {
 			font-size: $font-size-h6;
-			color: $color-primary2-light5;
+			color: rgba($color-primary2, 0.5);
 			font-style: italic;
 			line-height: 12px;
 			font-weight: $font-weight-bold;
@@ -775,7 +775,7 @@
 		@include align-items(flex-start);
 		.MuiDialog-paper {
 			margin-top: 6em;
-			box-shadow: 0px 10px 30px $color-primary2-light3;
+			box-shadow: 0px 10px 30px rgba($color-primary2, 0.2);
 			border-radius: 4em;
 			.MuiDialogContent-root,
 			.MuiDialogContent-root:first-child {
@@ -791,7 +791,7 @@
 						padding: 0;
 						height: 1.5em;
 						border-radius: 1.5em;
-						background: $color-primary2-light5;
+						background: rgba($color-primary2, 0.5);
 						margin-left: 0.5em;
 						svg {
 							width: 10px;

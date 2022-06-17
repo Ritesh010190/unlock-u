@@ -103,7 +103,7 @@
 	top: 0;
 	z-index: 9999;
 	@include border-radius(6px);
-	@include box-shadow(0px 0px 30px $color-primary2-light2);
+	@include box-shadow(0px 0px 30px rgba($color-primary2, 0.1));
 
 	.link_objective_main {
 		position: relative;
@@ -139,7 +139,7 @@
 		.link-objective-search-users {
 			width: 100%;
 			background-color: $color-white;
-			@include box-shadow(0px 10px 30px $color-primary2-light3);
+			@include box-shadow(0px 10px 30px rgba($color-primary2, 0.2));
 			@include border-radius(6px);
 			max-height: 306px;
 			overflow: auto;
@@ -151,7 +151,7 @@
 			position: absolute;
 			background-color: $color-white;
 			min-height: 306px;
-			@include box-shadow(0px 10px 30px $color-primary2-light3);
+			@include box-shadow(0px 10px 30px rgba($color-primary2, 0.2));
 			width: 100%;
 			z-index: -1;
 			top: 3em;

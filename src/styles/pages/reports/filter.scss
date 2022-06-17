@@ -21,7 +21,7 @@
 		position: absolute;
 		top: -8px;
 		right: 41px;
-		@include box-shadow(31px 42px 25px 0px $color-primary2-light1);
+		@include box-shadow(31px 42px 25px 0px rgba($color-primary2, 0.12));
 		&::before,
 		&:after {
 			width: 1em;
