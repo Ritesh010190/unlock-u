@@ -240,6 +240,7 @@ export default function Login(props) {
 				props.orgCurrentCycleAction().then((response) => {
 					setLocalStorageItem('currentCycle', JSON.stringify(response.data.entity));
 					setLocalStorageItem('cycleId', JSON.stringify(response.data.entity.organisationCycleId));
+					setLocalStorageItem('selectedYear', JSON.stringify(response.data.entity.cycleYear));
 				});
 			}
 
