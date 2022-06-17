@@ -14,6 +14,7 @@ import { ProfileIcon } from '../../../config/svg/CommonSvg';
 import { setLocalStorageItem } from '../../../services/StorageService';
 import { USER_VIEW, HOME } from '../../../config/app-url';
 import { ProgressUpArrow } from '../../../config/svg/ArrowSvg';
+import { KeyResultIcon, ObjectiveIcon } from '../../../config/svg/MyGoalSvg';
 
 export const TeamsDashboard: React.FC<any> = (props) => {
 	const {
@@ -74,20 +75,13 @@ export const TeamsDashboard: React.FC<any> = (props) => {
 								))}
 						</Box>
 					) : (
-						<></>
+						<Typography variant='h2'>0%</Typography>
 					)}
-					<Typography variant='h2'>{cardName}</Typography>
-					{cardData && cardData[0] && cardData[0].score === 0 && (
-						<Typography variant='h6'>{cardData[0].description}</Typography>
-					)}
+					<Box className={`progress-card-name ${cardClassName}`}>
+						<span>{cardName}</span>
+					</Box>
 				</Box>
 				<Box className='progress-card-bottom'>
-					<Box className='okrs-count'>
-						<Typography variant='h6'>OKRs</Typography>
-						<Typography variant='h6' id={`okr-count-${cardId}`}>
-							{cardData && cardData[0] && cardData[0].objectiveCount ? cardData[0].objectiveCount : 0}
-						</Typography>
-					</Box>
 					<Box className='progress-bar'>
 						<Slider
 							className={cardClassName || ''}
@@ -98,6 +92,12 @@ export const TeamsDashboard: React.FC<any> = (props) => {
 							marks={false}
 							disabled
 						/>
+					</Box>
+					<Box className='okrs-count'>
+						<Typography variant='h6'>{t('keyResult')}</Typography>
+						<Typography variant='h6' id={`okr-count-${cardId}`}>
+							{cardData && cardData[0] && cardData[0].objectiveCount ? cardData[0].objectiveCount : 0}
+						</Typography>
 					</Box>
 				</Box>
 			</Box>
@@ -222,8 +222,14 @@ export const TeamsDashboard: React.FC<any> = (props) => {
 					</Box>
 					<Box className='tabpanel-okr-counts'>
 						<Box className='okr-counts-text'>
-							<Typography variant='h6' id='okr-count'>{`${teamsOKRDetails?.okrCount || 0} Objective(s)`}</Typography>
-							<Typography variant='h6' id='kr-count'>{`${teamsOKRDetails?.keyCount || 0} Key Result(s)`}</Typography>
+							<Typography variant='h6' id='okr-count'>
+								<ObjectiveIcon />
+								{`${teamsOKRDetails?.okrCount || 0} Objective(s)`}
+							</Typography>
+							<Typography variant='h6' id='kr-count'>
+								<KeyResultIcon />
+								{`${teamsOKRDetails?.keyCount || 0} Key Result(s)`}
+							</Typography>
 						</Box>
 						<Box className='user-count-txt'>
 							<Tooltip title={`${t('contributorsLabel')}`} arrow>

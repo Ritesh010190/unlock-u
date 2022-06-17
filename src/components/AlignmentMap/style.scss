@@ -20,7 +20,7 @@
 		margin-top: 0px;
 		border: 1px solid $color-border-tile;
 		&:hover {
-			@include box-shadow(0px 10px 30px $color-primary2-light3);
+			@include box-shadow(0px 10px 30px rgba($color-primary2, 0.2));
 		}
 	}
 
@@ -38,7 +38,7 @@
 			[id*='topDistNode_'] {
 				tspan {
 					font-weight: $font-weight-bold !important;
-					fill: $color-primary2-light6 !important;
+					fill: rgba($color-primary2, 0.7) !important;
 				}
 			}
 			#okrlabel_Parent_OKRs_groupElement {
@@ -244,7 +244,7 @@
 					}
 					&[aria-label='Map'] {
 						&.active {
-							box-shadow: 0px 10px 30px $color-primary2-light3 !important;
+							box-shadow: 0px 10px 30px rgba($color-primary2, 0.2) !important;
 							background: $color-expanded-tiles;
 							border-color: $color-primary1;
 						}
@@ -434,7 +434,7 @@
 				width: 2.25em;
 				background: $color-white;
 				@include border-radius(6px);
-				@include box-shadow(0px 0px 10px $color-primary1-light1);
+				@include box-shadow(0px 0px 10px rgba($color-primary1, 0.04));
 				z-index: 1;
 				@include transition(0.25s ease-out);
 			}
@@ -550,12 +550,12 @@
 	max-width: 31.25em;
 	border: 1px solid $color-border-tile;
 	@include border-radius(0.375em);
-	@include box-shadow(0px 0px 5px $color-primary2-light2);
+	@include box-shadow(0px 0px 5px rgba($color-primary2, 0.1));
 	background-color: $color-white;
 	padding: 0.625em;
 	position: relative;
 	&:hover {
-		@include box-shadow(0px 10px 30px $color-primary2-light3);
+		@include box-shadow(0px 10px 30px rgba($color-primary2, 0.2));
 		.card-toggle {
 			.okr-field-actions {
 				opacity: 1;
@@ -571,7 +571,7 @@
 	}
 	.btn-gray-chip {
 		box-shadow: none !important;
-		//background: $color-primary2-light2 !important;
+		//background: rgba($color-primary2, 0.1) !important;
 		cursor: text;
 		margin-right: 0.5em;
 	}
@@ -1186,12 +1186,12 @@
 	max-width: 31.25em;
 	border: 1px solid $color-border-tile;
 	@include border-radius(0.375em);
-	@include box-shadow(0px 0px 5px $color-primary2-light2);
+	@include box-shadow(0px 0px 5px rgba($color-primary2, 0.1));
 	background-color: $color-white;
 	position: relative;
 	min-width: 31.25em;
 	&:hover {
-		@include box-shadow(0px 10px 30px $color-primary2-light3);
+		@include box-shadow(0px 10px 30px rgba($color-primary2, 0.2));
 	}
 	.MuiIconButton-root.connect-icon {
 		top: 76px;
@@ -1342,7 +1342,7 @@
 	height: 7.5em;
 	border: 2px solid $color-primary1;
 	@include border-radius(0.375em);
-	@include box-shadow(0px 10px 30px $color-primary2-light3);
+	@include box-shadow(0px 10px 30px rgba($color-primary2, 0.2));
 	background-color: $color-white;
 	position: relative;
 	border-radius: 100%;
@@ -1388,7 +1388,7 @@
 .alignment-popper-menu {
 	margin-right: 0px !important;
 	.MuiPaper-elevation1 {
-		//@include box-shadow(0px 0px 30px $color-primary2-light2);
+		//@include box-shadow(0px 0px 30px rgba($color-primary2, 0.1));
 		transform-origin: top right;
 	}
 	&[x-placement='top-end'] {
@@ -1450,7 +1450,7 @@
 		z-index: 9990;
 		padding: 0.625em 0.625em 1.25em;
 		border-radius: 0.375em;
-		box-shadow: 0px 0.625em 1.875em $color-primary2-light3;
+		box-shadow: 0px 0.625em 1.875em rgba($color-primary2, 0.2);
 		background-color: $color-white;
 		min-width: 270px;
 		max-width: 270px;
@@ -1586,7 +1586,7 @@
 	min-width: 30em;
 	cursor: pointer;
 	&:hover {
-		@include box-shadow(0px 10px 30px $color-primary2-light3);
+		@include box-shadow(0px 10px 30px rgba($color-primary2, 0.2));
 		.card-toggle {
 			.okr-field-actions {
 				opacity: 1;
@@ -1678,20 +1678,20 @@
 	&.diagram-control-pane .e-diagram {
 		[id*='_diagramLayer_svg'] {
 			g > g > g[id*='_content_groupElement'] {
-				-webkit-filter: drop-shadow(0px 0px 5px $color-primary2-light2);
-				filter: drop-shadow(0px 0px 5px $color-primary2-light2);
+				-webkit-filter: drop-shadow(0px 0px 5px rgba($color-primary2, 0.1));
+				filter: drop-shadow(0px 0px 5px rgba($color-primary2, 0.1));
 			}
 		}
 		.svg-hover-shadow {
-			-webkit-filter: drop-shadow(0px 9px 30px $color-primary2-light3);
-			filter: drop-shadow(0px 9px 30px $color-primary2-light3);
+			-webkit-filter: drop-shadow(0px 9px 30px rgba($color-primary2, 0.2));
+			filter: drop-shadow(0px 9px 30px rgba($color-primary2, 0.2));
 		}
 	}
 	[id*='okrlabel_'],
 	[id*='topDistNode_'] {
 		tspan {
 			font-weight: $font-weight-bold !important;
-			fill: $color-primary2-light6 !important;
+			fill: rgba($color-primary2, 0.7) !important;
 		}
 	}
 	#okrlabel_Parent_OKRs_groupElement,
@@ -1770,7 +1770,7 @@
 		overflow: initial;
 		.contributor-details-inner {
 			background: $color-white;
-			box-shadow: 0px 0px 30px $color-primary2-light2;
+			box-shadow: 0px 0px 30px rgba($color-primary2, 0.1);
 			border-radius: 0.375em;
 			min-width: 300px !important;
 			max-width: 300px !important;
@@ -1826,7 +1826,7 @@
 		overflow: initial;
 		.contributor-details-inner {
 			background: $color-white;
-			box-shadow: 0px 0px 30px $color-primary2-light2;
+			box-shadow: 0px 0px 30px rgba($color-primary2, 0.1);
 			border-radius: 0.375em;
 			min-width: 440px !important;
 			max-width: 440px !important;
@@ -1858,7 +1858,7 @@
 	background: $color-bg-form;
 	border: 1px solid $color-border-tile;
 	@include border-radius(6px);
-	box-shadow: 0px 10px 30px $color-primary2-light2;
+	box-shadow: 0px 10px 30px rgba($color-primary2, 0.1);
 	overflow: hidden;
 }
 

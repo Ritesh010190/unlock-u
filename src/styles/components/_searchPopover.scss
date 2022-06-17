@@ -88,7 +88,7 @@
 	position: relative;
 	.user-quick-search-popover {
 		background: $color-white;
-		@include box-shadow(2px 2px 30px $color-primary2-light1);
+		@include box-shadow(2px 2px 30px rgba($color-primary2, 0.12));
 		@include border-radius(6px);
 		position: absolute !important;
 		width: 360px;
@@ -103,7 +103,7 @@
 			position: absolute;
 			top: -8px;
 			left: 40px;
-			@include box-shadow(31px 42px 25px 0px $color-primary2-light1);
+			@include box-shadow(31px 42px 25px 0px rgba($color-primary2, 0.12));
 			&::before,
 			&:after {
 				width: 1em;
@@ -144,7 +144,7 @@
 			}
 			.rbt-menu.dropdown-menu#async-pagination {
 				background: $color-white !important;
-				@include box-shadow(2px 2px 30px $color-primary2-light1);
+				@include box-shadow(2px 2px 30px rgba($color-primary2, 0.12));
 				margin-top: 0.8125em !important;
 				margin-left: -1.25em;
 			}
@@ -153,7 +153,7 @@
 }
 .search-menu-active {
 	.user-quick-search-type2 {
-		@include box-shadow(0px 0px 5px $color-primary1-light3);
+		@include box-shadow(0px 0px 5px rgba($color-primary1, 0.5));
 		@include border-radius(6px);
 		.rbt-input-main {
 			&:focus {
@@ -202,7 +202,7 @@
 		&:focus {
 			background-position: 15px -96px;
 			border-color: $color-primary1;
-			@include box-shadow(0px 0px 5px $color-primary1-light3);
+			@include box-shadow(0px 0px 5px rgba($color-primary1, 0.5));
 		}
 		&[aria-expanded='true'] {
 			@include border-radius(6px 6px 0 0);
@@ -215,7 +215,7 @@
 		width: 100% !important;
 		max-width: 100% !important;
 		min-width: 370px !important;
-		@include box-shadow(0px 0px 5px $color-primary1-light3);
+		@include box-shadow(0px 0px 5px rgba($color-primary1, 0.5));
 		//margin-top: -3.125em;
 		//padding: 3.125em 0 0 0;
 		@include custom-scrollbar;

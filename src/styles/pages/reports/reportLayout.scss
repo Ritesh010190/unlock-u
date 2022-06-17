@@ -134,7 +134,7 @@
 				.MuiTab-wrapper {
 					background: $color-white;
 					@include border-radius(28px);
-					@include box-shadow(0px 0px 10px -2px $color-primary2-light1);
+					@include box-shadow(0px 0px 10px -2px rgba($color-primary2, 0.12));
 				}
 			}
 			&.Mui-selected {

@@ -6,6 +6,7 @@ import { ProfileIcon } from '../../config/svg/CommonSvg';
 import { useTranslation } from 'react-i18next';
 import { ProgressUpArrow } from '../../config/svg/ArrowSvg';
 import { ContributorsListPopover } from '../Common/ContributorsListPopover';
+import { KeyResultIcon, ObjectiveIcon } from '../../config/svg/MyGoalSvg';
 
 export const Dashboard: React.FC<any> = (props) => {
 	const { listOkrResult, deltaScoreData, handleCardClick, cardDashboard, dashboardProgressData } = props;
@@ -65,36 +66,29 @@ export const Dashboard: React.FC<any> = (props) => {
 				onClick={(e) => handleCardClick(e, cardType)}
 			>
 				<Box className='progress-card-top'>
-					{cardData && cardData.length > 0 && cardData[0] && cardData[0].score ? (
-						<Box className='user-progress-text'>
-							<Typography variant='h2' id={`score-${cardId}`}>{`${cardData[0].score}%`}</Typography>
-							{listOkrResult?.isDeltaVisible &&
-								(deltaScoreData[cardType] && deltaScoreData[cardType] > 0 ? (
-									<Typography variant='body2' id={`delta-score-${cardId}`} className='progress-started'>
-										<ProgressUpArrow />
-										{`${displayScore(cardData[0].score, deltaScoreData[cardType])}%`}
-									</Typography>
-								) : (
-									<></>
-								))}
-						</Box>
-					) : (
-						<></>
-					)}
-					<Typography variant='h2'>{cardName}</Typography>
-					{cardData && cardData.length > 0 && cardData[0] && cardData[0].score === 0 && (
-						<Typography variant='h6'>{cardData[0] && cardData[0].description}</Typography>
-					)}
+					<Box className='user-progress-text'>
+						{cardData && cardData.length > 0 && cardData[0] && cardData[0].score ? (
+							<>
+								<Typography variant='h2' id={`score-${cardId}`}>{`${cardData[0].score}%`}</Typography>
+								{listOkrResult?.isDeltaVisible &&
+									(deltaScoreData[cardType] && deltaScoreData[cardType] > 0 ? (
+										<Typography variant='body2' id={`delta-score-${cardId}`} className='progress-started'>
+											<ProgressUpArrow />
+											{`${displayScore(cardData[0].score, deltaScoreData[cardType])}%`}
+										</Typography>
+									) : (
+										<></>
+									))}
+							</>
+						) : (
+							<Typography variant='h2'>0%</Typography>
+						)}
+					</Box>
+					<Box className={`progress-card-name ${cardClassName}`}>
+						<span>{cardName}</span>
+					</Box>
 				</Box>
 				<Box className='progress-card-bottom'>
-					<Box className='okrs-count'>
-						<Typography variant='h6'>{t('okrsLabel')}</Typography>
-						<Typography variant='h6' id={`okr-count-${cardId}`}>
-							{cardData && cardData.length > 0 && cardData[0] && cardData[0].objectiveCount
-								? cardData[0].objectiveCount
-								: 0}
-						</Typography>
-					</Box>
 					<Box className='progress-bar'>
 						<Slider
 							className={cardClassName || ''}
@@ -105,6 +99,14 @@ export const Dashboard: React.FC<any> = (props) => {
 							marks={false}
 							disabled
 						/>
+					</Box>
+					<Box className='okrs-count'>
+						<Typography variant='h6'>{t('keyResult')}</Typography>
+						<Typography variant='h6' id={`okr-count-${cardId}`}>
+							{cardData && cardData.length > 0 && cardData[0] && cardData[0].objectiveCount
+								? cardData[0].objectiveCount
+								: 0}
+						</Typography>
 					</Box>
 				</Box>
 			</Box>
@@ -118,12 +120,25 @@ export const Dashboard: React.FC<any> = (props) => {
 					<Box className='progress-main-card' id='my-progress-card'>
 						<Box className='progress-card-top'>
 							<Box className='progress-card-title'>
-								<Typography variant='h2' className='page-title-large'>
-									{t('myProgressLabel')}
-								</Typography>
-								<Typography variant='h2' className='page-title-large' id='my-avg-progress'>
-									{avgScore}%
-								</Typography>
+								<Box className='p-card-title-left'>
+									<Typography variant='h6'>{t('myProgressLabel')}</Typography>
+									<Typography variant='h2' id='my-avg-progress'>
+										{avgScore}%
+									</Typography>
+								</Box>
+								<Box className='p-card-title-right'>
+									{listOkrResult?.isDeltaVisible && deltaScoreData?.lastSevenDaysProgress > 0 && (
+										<Typography
+											id='delta-progress-started'
+											variant='body2'
+											className='progress-started'
+											onClick={handleProgressOpen}
+										>
+											<ProgressUpArrow />
+											{displayScore(avgScore, deltaScoreData.lastSevenDaysProgress)}%
+										</Typography>
+									)}
+								</Box>
 							</Box>
 							<Box className='progress-bar'>
 								<Slider
@@ -138,32 +153,16 @@ export const Dashboard: React.FC<any> = (props) => {
 							</Box>
 						</Box>
 						<Box className='progress-card-bottom'>
-							<Box className='user-progress-text'>
-								{keyCount && keyCount > 0 ? (
-									listOkrResult?.isDeltaVisible &&
-									(deltaScoreData?.lastSevenDaysProgress > 0 ? (
-										<Typography
-											id='delta-progress-started'
-											variant='body2'
-											className='progress-started'
-											onClick={handleProgressOpen}
-										>
-											<ProgressUpArrow />
-											{displayScore(avgScore, deltaScoreData.lastSevenDaysProgress)}% {t('progressLastSevenDays')}
-										</Typography>
-									) : (
-										<Typography id='delta-progress-not-started' variant='body2' className='progress-not-started'>
-											0% {t('progressLastSevenDays')}
-										</Typography>
-									))
-								) : (
-									<Typography variant='body2'>{`OKRs not yet created`}</Typography>
-								)}
-							</Box>
 							<Box className='tabpanel-okr-counts'>
 								<Box className='okr-counts-text'>
-									<Typography variant='h6' id='okr-count'>{`${okrCount || 0} Objective(s)`}</Typography>
-									<Typography variant='h6' id='kr-count'>{`${keyCount || 0} Key Result(s)`}</Typography>
+									<Typography variant='h6' id='okr-count'>
+										<ObjectiveIcon />
+										{`${okrCount || 0} Objective(s)`}
+									</Typography>
+									<Typography variant='h6' id='kr-count'>
+										<KeyResultIcon />
+										{`${keyCount || 0} Key Result(s)`}
+									</Typography>
 								</Box>
 								<Box className='user-count-txt'>
 									<Tooltip title={`${t('contributorsLabel')}`} arrow>

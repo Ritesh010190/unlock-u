@@ -108,7 +108,7 @@
 			border: 1.4px solid $color-input-fieldLight1;
 			&:focus {
 				border: 1.4px solid $color-primary1;
-				@include box-shadow(0px 0px 5px $color-primary1-light3);
+				@include box-shadow(0px 0px 5px rgba($color-primary1, 0.5));
 			}
 			&.Mui-error {
 				border: 1.4px solid $color-text-info;
@@ -222,7 +222,7 @@
 	}
 	label {
 		font-size: 1em;
-		color: $color-primary2-light5;
+		color: rgba($color-primary2, 0.5);
 	}
 	.MuiInput-underline:hover:not(.Mui-disabled):before {
 		border-bottom: 0px solid rgba(161, 171, 185, 0.5);
