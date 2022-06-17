@@ -26,10 +26,37 @@
 	width: 100%;
 	z-index: 999;
 	.MuiPaper-root {
-		margin-top: 0.75em;
+		margin-top: 0.3em;
 		@include border-radius(6px);
-		box-shadow: 0px 4px 12px rgba(174, 174, 174, 0.2);
+		@include panel-shadow;
 		position: relative;
+		.connnector-icon {
+			width: 0.6875em;
+			height: 7px;
+			background: $color-white;
+			position: absolute;
+			top: -6px;
+			right: 19px;
+			@include box-shadow(31px 42px 25px 0px rgba($color-primary2, 0.12));
+			&::before,
+			&:after {
+				width: 1em;
+				height: 7px;
+				content: '';
+				position: absolute;
+				right: -1em;
+				top: 0px;
+				@include border-radius(50%);
+				border: 0 solid $color-white;
+				border-width: 0 6px 0 0;
+				@include transform(rotate(180deg));
+			}
+			&:after {
+				transform: none;
+				right: 0;
+				left: -1em;
+			}
+		}
 		ul {
 			padding: 0;
 			li {
@@ -37,23 +64,6 @@
 				padding-bottom: 0.75em;
 				cursor: pointer;
 				border-bottom: 1px solid $color-input-fieldLight4;
-				&:first-child {
-					&::before {
-						width: 0.75em;
-						height: 0.75em;
-						content: '';
-						position: absolute;
-						right: 1.25em;
-						top: -0.4em;
-						background: $color-white;
-						transform: rotate(45deg);
-					}
-					&:hover {
-						&::before {
-							background: $color-hover;
-						}
-					}
-				}
 				.MuiListItemAvatar-root {
 					min-width: 2em;
 					@include flex;
