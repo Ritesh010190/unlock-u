@@ -35,11 +35,11 @@ export const TeamsDashboard: React.FC<any> = (props) => {
 	const getCardColor = (progress: any) => {
 		let colorClass = 'grey';
 		if (progress) {
-			if (progress?.toLowerCase() === 'ffc200') {
+			if (progress?.toLowerCase() === 'ff9401') {
 				colorClass = 'yellow';
-			} else if (progress?.toLowerCase() === 'ff2200') {
+			} else if (progress?.toLowerCase() === 'ff0000') {
 				colorClass = 'red';
-			} else if (progress?.toLowerCase() === '60a917') {
+			} else if (progress?.toLowerCase() === '07a363') {
 				colorClass = 'green';
 			}
 		}
