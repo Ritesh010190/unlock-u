@@ -911,7 +911,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	const checkOkrOwner = (okr: any) => {
 		return okr.teamId === Enums.ZERO && okr?.employeeId === userDetail?.employeeId;
 	};
-
+	
 	return (
 		<Fragment>
 			<Box
@@ -1190,7 +1190,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												showLabel={false}
 												minDate={getMinDate(
 													okr?.importedId > 0 && okr.parentStartDate ? okr.parentStartDate : okr?.startDate
-												)}
+												) > new Date() ? getMinDate(
+													okr?.importedId > 0 && okr.parentStartDate ? okr.parentStartDate : okr?.startDate
+												) : new Date()}
 												maxDate={
 													okr?.importedId > 0 && okr.parentDueDate ? okr.parentDueDate : new Date(currentCycleEndDate)
 												}
@@ -1576,7 +1578,10 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																}}
 																name={''}
 																showLabel={true}
-																minDate={new Date(kr.startDate || new Date())}
+																minDate={
+																	new Date(kr.startDate || new Date()) > (new Date()) ? 
+																		new Date(kr.startDate || new Date()) : (new Date())
+																}
 																maxDate={new Date(kr.dueDate || new Date())}
 																error={''}
 																helperText={''}
