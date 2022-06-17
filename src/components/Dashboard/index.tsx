@@ -4,7 +4,7 @@ import '../../styles/dashboard.scss';
 import './style.scss';
 import { ProfileIcon } from '../../config/svg/CommonSvg';
 import { useTranslation } from 'react-i18next';
-import { ProgressUpArrow } from '../../config/svg/ArrowSvg';
+import { ProgressDownArrow, ProgressUpArrow } from '../../config/svg/ArrowSvg';
 import { ContributorsListPopover } from '../Common/ContributorsListPopover';
 import { KeyResultIcon, ObjectiveIcon } from '../../config/svg/MyGoalSvg';
 
@@ -20,6 +20,7 @@ export const Dashboard: React.FC<any> = (props) => {
 		notStarted,
 		onTrack,
 		contributorsCount,
+		deltaProgress,
 	} = dashboardProgressData;
 
 	const { t } = useTranslation();
@@ -66,7 +67,7 @@ export const Dashboard: React.FC<any> = (props) => {
 				onClick={(e) => handleCardClick(e, cardType)}
 			>
 				<Box className='progress-card-top'>
-					<Box className='user-progress-text'>
+					{/* <Box className='user-progress-text'>
 						{cardData && cardData.length > 0 && cardData[0] && cardData[0].score ? (
 							<>
 								<Typography variant='h2' id={`score-${cardId}`}>{`${cardData[0].score}%`}</Typography>
@@ -83,7 +84,7 @@ export const Dashboard: React.FC<any> = (props) => {
 						) : (
 							<Typography variant='h2'>0%</Typography>
 						)}
-					</Box>
+					</Box> */}
 					<Box className={`progress-card-name ${cardClassName}`}>
 						<span>{cardName}</span>
 					</Box>
@@ -127,15 +128,16 @@ export const Dashboard: React.FC<any> = (props) => {
 									</Typography>
 								</Box>
 								<Box className='p-card-title-right'>
-									{listOkrResult?.isDeltaVisible && deltaScoreData?.lastSevenDaysProgress > 0 && (
+									{listOkrResult?.isDeltaVisible && (
 										<Typography
 											id='delta-progress-started'
 											variant='body2'
 											className='progress-started'
-											onClick={handleProgressOpen}
+											// onClick={handleProgressOpen}
 										>
-											<ProgressUpArrow />
-											{displayScore(avgScore, deltaScoreData.lastSevenDaysProgress)}%
+											{deltaProgress < 0 ? <ProgressDownArrow /> : <ProgressUpArrow />}
+											{/* {displayScore(avgScore, deltaScoreData.lastSevenDaysProgress)}% */}
+											{deltaProgress}%
 										</Typography>
 									)}
 								</Box>

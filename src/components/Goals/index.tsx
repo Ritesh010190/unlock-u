@@ -149,9 +149,9 @@ export const Goals: React.FC<any> = (props) => {
 				setDashboardDetails(props.listOkrResult);
 				setIsUnLockRequested(props.listOkrResult.isUnLockRequested);
 				const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
-				if (props.listOkrResult.isDeltaVisible) {
-					props.getDeltaScore(data, false);
-				}
+				// if (props.listOkrResult.isDeltaVisible) {
+				// 	props.getDeltaScore(data, false);
+				// }
 				if (!getLocalStorageItem('recentCalled')) {
 					props.getRecentContributordDetail(data, false);
 				}
