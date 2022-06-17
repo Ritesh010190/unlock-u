@@ -68,6 +68,15 @@ export const ProgressUpArrow = () => (
 		/>
 	</svg>
 );
+export const ProgressDownArrow = () => (
+	<svg width='10' height='10' viewBox='0 0 30 30' fill='none' xmlns='http://www.w3.org/2000/svg'>
+		<path
+			d='M18.6038 25.4035C16.8899 27.9762 13.1101 27.9762 11.3962 25.4036L0.733711 9.3979C-1.18336 6.52016 0.879629 2.66699 4.33746 2.66699L25.6625 2.66699C29.1204 2.66699 31.1834 6.52015 29.2663 9.39789L18.6038 25.4035Z'
+			fill='#292929'
+		/>
+	</svg>
+);
+
 export const SelectArrow = () => (
 	<svg width='11' height='8' viewBox='0 0 11 8' fill='none' xmlns='http://www.w3.org/2000/svg'>
 		<path
