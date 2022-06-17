@@ -165,7 +165,7 @@
 			display: block;
 		}
 		.MuiTypography-body2 {
-			color: $color-primary2-light5;
+			color: rgba($color-primary2, 0.5);
 			position: absolute;
 			left: 0;
 			bottom: 1.125em;
@@ -204,7 +204,7 @@
 					bottom: 85%;
 					font-size: $font-size-h6;
 					font-weight: 300;
-					color: $color-primary2-light5;
+					color: rgba($color-primary2, 0.5);
 				}
 			}
 			.MuiSlider-thumb {
@@ -303,7 +303,7 @@
 		text-align: center;
 		.MuiTypography-h4 {
 			font-size: 1.5em;
-			color: $color-primary2-light5;
+			color: rgba($color-primary2, 0.5);
 		}
 		.MuiButton-root {
 			font-size: 100%;

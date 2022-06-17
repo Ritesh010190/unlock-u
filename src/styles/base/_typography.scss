@@ -27,10 +27,10 @@ body {
 		line-height: $line-height2;
 		color: $color-primary2;
 		padding: 0;
-		&.page-title-large {
-			font-size: $font-size-h1;
-			line-height: $line-height1;
-		}
+		// &.page-title-large {
+		// 	font-size: $font-size-h1;
+		// 	line-height: $line-height1;
+		// }
 	}
 	.MuiTypography-h3,
 	h3 {
@@ -136,7 +136,7 @@ body {
 		font-weight: $font-weight-bold !important;
 	}
 	&.pending-text {
-		background: $color-primary2-light2;
+		background: rgba($color-primary2, 0.1);
 		padding: 0.125em 0.625em;
 		@include border-radius(3px);
 		color: $color-primary2 !important;

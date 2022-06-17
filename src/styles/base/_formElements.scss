@@ -61,7 +61,7 @@ body {
 		@include transition(0.25s);
 		&.Mui-focused {
 			border: 1.4px solid $color-primary1;
-			@include box-shadow(0px 0px 5px $color-primary1-light3);
+			@include box-shadow(0px 0px 5px rgba($color-primary1, 0.5));
 		}
 		&.Mui-error {
 			border: 1.4px solid $color-text-info;
@@ -137,7 +137,7 @@ body {
 		background: $color-bg-info;
 		border: 1px solid $color-border-info;
 		@include border-radius(6px);
-		@include box-shadow(0px 10px 25px $color-primary2-light2);
+		@include box-shadow(0px 10px 25px rgba($color-primary2, 0.1));
 		font-size: $font-size-h6;
 		@include flex;
 		&:before {
@@ -244,7 +244,7 @@ body {
 			width: 1em;
 			height: 1em;
 			path {
-				fill: $color-primary2-light5;
+				fill: rgba($color-primary2, 0.5);
 			}
 		}
 		&.Mui-checked {
@@ -318,7 +318,7 @@ body {
 .drawer-form-fields {
 	.drawer-form-fields-group {
 		padding-top: 1.875em;
-		border-top: 1.4px solid $color-primary2-light3;
+		border-top: 1.4px solid rgba($color-primary2, 0.2);
 		.field-head {
 			padding: 0 3.75em 1.875em;
 		}
@@ -424,7 +424,7 @@ body {
 		}
 		.Mui-disabled {
 			opacity: 0.8 !important;
-			color: $color-primary2-light5;
+			color: rgba($color-primary2, 0.5);
 			svg {
 				opacity: 0.6 !important;
 			}
@@ -524,7 +524,7 @@ body {
 		}
 		&.dropdown-default__control--is-focused {
 			border: 1.4px solid $color-primary1;
-			box-shadow: 0px 0px 5px $color-primary1-light3;
+			box-shadow: 0px 0px 5px rgba($color-primary1, 0.5);
 		}
 		&.dropdown-default__control--menu-is-open {
 			z-index: 9;
@@ -536,7 +536,7 @@ body {
 			}
 		}
 		.dropdown-default__placeholder {
-			color: $color-primary2-light5;
+			color: rgba($color-primary2, 0.5);
 			font-weight: normal;
 		}
 		.dropdown-default__indicators {
@@ -571,7 +571,7 @@ body {
 	}
 
 	.dropdown-default__menu {
-		@include box-shadow(0px 0px 5px $color-primary1-light3);
+		@include box-shadow(0px 0px 5px rgba($color-primary1, 0.5));
 		@include border-radius(6px);
 		border: 1.4px solid $color-primary1;
 		border-top: 0px;
@@ -667,7 +667,7 @@ body {
 }
 .datepicker-popover {
 	border-radius: 6px !important;
-	box-shadow: 0px 0px 30px $color-primary2-light2 !important;
+	box-shadow: 0px 0px 30px rgba($color-primary2, 0.1) !important;
 	width: 356px !important;
 	max-height: 268px !important;
 	//margin-left: 5px;
@@ -725,7 +725,7 @@ body {
 }
 .days-short-text {
 	font-size: $font-size-h6;
-	color: $color-primary2-light5;
+	color: rgba($color-primary2, 0.5);
 	font-weight: $font-weight-regular;
 	line-height: 12px;
 	display: inline-block;

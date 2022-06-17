@@ -6,7 +6,7 @@
 	@include justify-content(center);
 	z-index: 9999 !important;
 	div[aria-hidden='true'] {
-		background: $color-primary2-light4 !important;
+		background: rgba($color-primary2, 0.3) !important;
 	}
 	.fade {
 		opacity: 0;
@@ -20,12 +20,12 @@
 		min-height: 28.75em;
 		background: $color-white;
 		@include border-radius(6px);
-		@include box-shadow(0px 0px 60px $color-primary2-light3);
+		@include box-shadow(0px 0px 60px rgba($color-primary2, 0.2));
 		.skip-btn {
 			position: absolute;
 			right: 1.0625em;
 			top: 0.375em;
-			color: $color-primary2-light5;
+			color: rgba($color-primary2, 0.5);
 			font-size: $font-size-h5;
 			line-height: 1.25em;
 			z-index: 9;
@@ -150,7 +150,7 @@
 						bottom: -3.8125em;
 						.MuiTypography-body1 {
 							font-size: $font-size-subtitle2;
-							color: $color-primary2-light5;
+							color: rgba($color-primary2, 0.5);
 							font-family: $font-family-other;
 							font-weight: bold;
 							padding-right: 0.5em;
@@ -163,7 +163,7 @@
 					max-width: 21.5625em;
 					min-height: 14.9375em;
 					padding: 0.625em 0 0.625em 0.625em;
-					@include box-shadow(0px 0px 1.875em $color-primary2-light2);
+					@include box-shadow(0px 0px 1.875em rgba($color-primary2, 0.1));
 					@include border-radius(0.75em 0px 0px 0.75em);
 					border: 1px solid $color-hover;
 					margin-left: 2.4375em;
@@ -283,7 +283,7 @@
 						}
 						.MuiTypography-body1 {
 							font-size: $font-size-subtitle2;
-							color: $color-primary2-light5;
+							color: rgba($color-primary2, 0.5);
 							font-family: $font-family-other;
 							font-weight: bold;
 							padding-right: 0.5em;
@@ -306,7 +306,7 @@
 						}
 						.MuiTypography-body1 {
 							font-size: $font-size-subtitle2;
-							color: $color-primary2-light5;
+							color: rgba($color-primary2, 0.5);
 							font-family: $font-family-other;
 							font-weight: bold;
 							padding-right: 0.5em;
@@ -454,7 +454,7 @@
 	background-repeat: no-repeat;
 	background-position: 0 bottom;
 	@include border-radius(10px);
-	@include box-shadow(0px 0px 30px $color-primary2-light4);
+	@include box-shadow(0px 0px 30px rgba($color-primary2, 0.3));
 	border: 1px solid #abd9ff;
 	min-width: 330px;
 	max-width: 330px;
@@ -683,7 +683,7 @@
 		background-image: url(../../../images/hills_City.png);
 		background-repeat: no-repeat;
 		background-position: 0 bottom;
-		@include box-shadow(0px 0px 20px $color-primary2-light3);
+		@include box-shadow(0px 0px 20px rgba($color-primary2, 0.2));
 		@include border-radius(6px);
 		border: 1px solid #abd9ff;
 		min-width: 350px;
