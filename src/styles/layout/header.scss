@@ -342,7 +342,7 @@ body {
 		}
 	}
 	.MuiBackdrop-root {
-		background: $color-primary2-light5;
+		background: rgba($color-primary2, 0.5);
 	}
 	#menu-list-grow {
 		@include custom-scrollbar;

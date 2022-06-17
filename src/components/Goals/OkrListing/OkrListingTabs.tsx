@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { Badge, Box, Tab, Tabs, Tooltip } from '@material-ui/core';
-import { AllOkrsIcon, TeamIcon, DirectReportsIcon, CheckInsIcon } from '../../../config/svg/MyGoalSvg';
+import { ObjectiveIcon, TeamIcon, DirectReportsIcon, CheckInsIcon } from '../../../config/svg/MyGoalSvg';
 import { CheckinInfoIcon, InfoIcon, OrgChartIcon } from '../../../config/svg/CommonSvg';
 
 export const OkrTabPanel: React.FC<any> = (props: any) => {
@@ -37,7 +37,7 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 	const { t, tabValue, handleTabChange, userDetail, isTeamTabVisible, okrType } = props;
 	return (
 		<Tabs className='okr-tabs' value={tabValue} onChange={handleTabChange} aria-label='OKR Tabs'>
-			<Tab className='my-okr-tab' icon={<AllOkrsIcon />} label={t('AllTabLabel')} value={0} {...a11yProps(0)} />
+			<Tab className='my-okr-tab' icon={<ObjectiveIcon />} label={t('AllTabLabel')} value={0} {...a11yProps(0)} />
 			{isTeamTabVisible === true && (
 				<Tab disabled={okrType === 1} icon={<TeamIcon />} value={1} label={t('TeamOkrsLabel')} {...a11yProps(1)} />
 			)}

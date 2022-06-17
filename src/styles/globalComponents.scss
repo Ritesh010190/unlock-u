@@ -12,7 +12,7 @@
 			// @include transition(1s);
 			transition: all 1s ease !important;
 			&:hover {
-				@include box-shadow(0px 10px 30px $color-primary2-light3);
+				@include box-shadow(0px 10px 30px rgba($color-primary2, 0.2));
 			}
 		}
 	}
@@ -25,11 +25,11 @@
 	@include flex;
 	flex-direction: column;
 	@include justify-content(space-between);
-	@include box-shadow(0px 0px 5px $color-primary2-light2);
+	@include box-shadow(0px 0px 5px rgba($color-primary2, 0.1));
 	border: 1.4px solid $color-border-tile;
 
 	&.feedbackDrawer {
-		@include box-shadow(0px 0px 0px $color-primary2-light2);
+		@include box-shadow(0px 0px 0px rgba($color-primary2, 0.1));
 		min-height: auto;
 		margin-top: 0;
 		.okr-tabpanel-card-top {
@@ -306,13 +306,13 @@
 			@include transition-default;
 			min-height: 32px;
 			&:hover {
-				@include box-shadow(0px 10px 30px $color-primary2-light3);
+				@include box-shadow(0px 10px 30px rgba($color-primary2, 0.2));
 			}
 			&.all-teams-btn {
 				background: $color-white;
 				border: 1.4px solid $color-input-fieldLight1;
 				&.active {
-					@include box-shadow(5px 8px 24px $color-primary2-light3);
+					@include box-shadow(5px 8px 24px rgba($color-primary2, 0.2));
 				}
 			}
 			&.team-btn {
@@ -321,7 +321,7 @@
 				//color: $otherColor38;
 				//background: $otherColor39;
 				&.active {
-					@include box-shadow(0px 10px 30px $color-primary2-light3);
+					@include box-shadow(0px 10px 30px rgba($color-primary2, 0.2));
 				}
 				.percentage {
 					padding: 7px;
@@ -361,7 +361,7 @@
 /**OKR Popover(list of OKR & KR)**/
 .okr-popover-dropdown {
 	//background: $color-white;
-	//box-shadow: 0px 0px 30px $color-primary2-light2;
+	//box-shadow: 0px 0px 30px rgba($color-primary2, 0.1);
 	//border-radius: 0.375em;
 	//min-width: 480px;
 	//max-width: 480px;
@@ -378,7 +378,7 @@
 	}
 	.okr-popover-dropdown-wrap {
 		background: $color-white;
-		box-shadow: 0px 0px 30px $color-primary2-light2;
+		box-shadow: 0px 0px 30px rgba($color-primary2, 0.1);
 		border-radius: 0.375em;
 		min-width: 480px;
 		max-width: 480px;
@@ -511,7 +511,7 @@
 			position: absolute;
 			top: -9px;
 			font-size: 10px;
-			color: $color-primary2-light5;
+			color: rgba($color-primary2, 0.5);
 			//opacity: 0.5;
 			padding-right: 0.5em;
 			padding-left: 0.5em;
@@ -574,7 +574,7 @@
 	@include flex;
 	.MuiTypography-body1 {
 		text-transform: uppercase;
-		//color: $color-primary2-light6;
+		//color: rgba($color-primary2, 0.7);
 		font-weight: $font-weight-bold;
 		font-size: $font-size-subtitle2;
 		line-height: 1.6;

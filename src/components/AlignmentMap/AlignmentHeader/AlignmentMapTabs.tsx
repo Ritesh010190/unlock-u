@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { Box, Tab, Tabs, Badge } from '@material-ui/core';
-import { AllOkrsIcon, DirectReportsIcon, TeamIcon } from '../../../config/svg/MyGoalSvg';
+import { ObjectiveIcon, DirectReportsIcon, TeamIcon } from '../../../config/svg/MyGoalSvg';
 import { checkPermission } from '../../../config/rolePermission';
 import { feedbackModule } from '../../Admin/AdminConstant';
 
@@ -62,7 +62,7 @@ export const AlignmentMapTabs: React.FC<any> = (props) => {
 	return (
 		<Tabs className='okr-tabs' value={tabValue} onChange={handleTabChange} aria-label='OKR Tabs'>
 			<Tab
-				icon={<AllOkrsIcon />}
+				icon={<ObjectiveIcon />}
 				label={getTabText(t('AllTabLabel'), isUnreadFeedback.allUnread)}
 				onClick={() => {
 					addTeamOkrFilter(null);

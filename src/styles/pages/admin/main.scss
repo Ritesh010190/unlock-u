@@ -152,7 +152,7 @@ body.admin-body-class {
 				}
 				.MuiTypography-h4 {
 					padding-bottom: 0.375em;
-					color: $color-primary2-light6;
+					color: rgba($color-primary2, 0.7);
 				}
 				.MuiLink-root {
 					@include flex;
