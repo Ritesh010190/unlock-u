@@ -278,7 +278,7 @@
 	&.team-progress-cards {
 		.okr-tabpanel-card {
 			min-width: 400px;
-			min-height: 172px;
+			min-height: 156px;
 			margin-right: 1.25em;
 			margin-top: 0;
 			background: $color-threshold;
@@ -304,8 +304,9 @@
 			.okr-tabpanel-card-bottom {
 				padding: 0 1.25em 0.75em 1.25em;
 				.user-progress-text{
-					.MuiTypography-body2,
-					.MuiTypography-h2{
+					.MuiTypography-h2,
+					.MuiTypography-h6,
+					.MuiTypography-body2{
 						color: $color-white;
 					}
 				}
@@ -323,6 +324,7 @@
 							@include align-items(center);
 							color: $color-white;
 							svg{
+								margin-right: 0.25em;
 								width: 20px;
 								height: 20px;
 							}
@@ -347,7 +349,7 @@
 			}
 		}
 		.progress-card {
-			min-height: 172px;
+			min-height: 156px;
 		}
 	}
 }

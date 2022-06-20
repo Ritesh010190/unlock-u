@@ -24,7 +24,7 @@ import {
 	nextOKRObjectToEdit,
 } from '../../../config/utils';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
-import { LockIcon } from '../../../config/svg/CommonSvg';
+import { AddIconSvg, LockIcon } from '../../../config/svg/CommonSvg';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
 import PersonalFeedbackMenu from '../../PersonalFeedback';
 import { CreateAlignOkr } from '../../OkrAction/CreateAlignOkr';
@@ -42,6 +42,8 @@ import { checkPermission } from '../../../config/rolePermission';
 import { createOkrs } from '../../Admin/AdminConstant';
 import { WeeklyCheckIns } from '../WeeklyCheckIns';
 import OrganisationChart from '../OrganisationChart';
+import { AlignObjectiveIcon, ObjectiveIcon } from '../../../config/svg/MyGoalSvg';
+import { OKRButton } from '../../Common/OKRButton';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -1057,47 +1059,86 @@ export const OkrListing: React.FC<any> = (props) => {
 						</DragDropContext>
 					</Fragment>
 				) : props.listOkrSuccess === 'success' ? (
-					<Box className='welcome-content dashboard' id='welcome-id'>
-						{showAddGoal ? (
-							<Fragment>
-								<OkrListingHead showAddGoal={showAddGoal} />
-								<NoListFound showSkeleton={true} />
-							</Fragment>
-						) : currentUser ? (
-							<Box textAlign='center'>
-								<AnimatedIcon
-									className=''
-									width='516'
-									type='image/svg+xml'
-									alt='WelcomeImage'
-									imagePath={WelcomeImage}
-								/>
-								<Typography variant='h2'>{t('usersGoalNoDataMsg1')}</Typography>
-								<Typography>{t('usersGoalNoDataMsg2')}</Typography>
+					<>
+						<Box className='welcome-content dashboard' id='welcome-id'>
+							{showAddGoal ? (
+								<Fragment>
+									<OkrListingHead showAddGoal={showAddGoal} />
+									<NoListFound showSkeleton={true} />
+								</Fragment>
+							) : currentUser ? (
+								<Box textAlign='center'>
+									<AnimatedIcon
+										className=''
+										width='516'
+										type='image/svg+xml'
+										alt='WelcomeImage'
+										imagePath={WelcomeImage}
+									/>
+									<Typography variant='h2'>{t('usersGoalNoDataMsg1')}</Typography>
+									<Typography>{t('usersGoalNoDataMsg2')}</Typography>
+								</Box>
+							) : (
+								<Box textAlign='center'>
+									<AnimatedIcon
+										className=''
+										width='516'
+										type='image/svg+xml'
+										alt='WelcomeImage'
+										imagePath={WelcomeImage}
+									/>
+									{prevCycleMsg ? (
+										<>
+											<Typography variant='h2'>{t('NoRecord')}</Typography>
+											<Typography className='no-record-max'>{t('pastCycleNotFoundText')}</Typography>
+										</>
+									) : (
+										<>
+											<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
+											<Typography>{t('myGoalNoDataMsg2')}</Typography>
+										</>
+									)}
+								</Box>
+							)}
+						</Box>
+						<Box className='no-records-area'>
+							<Box className='no-record-message'>
+								<Typography variant='h2' component='h2'>
+									{t('myGoalNoDataMsg1')}
+								</Typography>
+								<Typography variant='h4'>{t('myGoalNoDataMsg2')}</Typography>
+								<Box className='create-align-link-area'>
+									<Box className='create-align-card create-new-obj-card'>
+										<Box className='card-left'>
+											<ObjectiveIcon />
+											<Box>
+												<Typography variant='h2'>{t('createGoalLabel')}</Typography>
+												<Typography>{t('letsStartOKRMsg')}</Typography>
+											</Box>
+										</Box>
+										<Box className='card-right'>
+											<OKRButton className='add-btn' id='create-new-obj' icon={<AddIconSvg />} />
+										</Box>
+									</Box>
+									<Box className='create-align-card contribute-to-colleague-card'>
+										<Box className='card-left'>
+											<AlignObjectiveIcon />
+											<Box>
+												<Typography variant='h2'>{t('contributeToColleague')}</Typography>
+												<Typography>{t('startAlignOKRMsg')}</Typography>
+											</Box>
+										</Box>
+										<Box className='card-right'>
+											<OKRButton className='add-btn' id='contri-to-collegue' icon={<AddIconSvg />} />
+										</Box>
+									</Box>
+								</Box>
+								<Box className='or-separator'>
+									<Typography variant='subtitle2'>{t('orLabel')}</Typography>
+								</Box>
 							</Box>
-						) : (
-							<Box textAlign='center'>
-								<AnimatedIcon
-									className=''
-									width='516'
-									type='image/svg+xml'
-									alt='WelcomeImage'
-									imagePath={WelcomeImage}
-								/>
-								{prevCycleMsg ? (
-									<>
-										<Typography variant='h2'>{t('NoRecord')}</Typography>
-										<Typography className='no-record-max'>{t('pastCycleNotFoundText')}</Typography>
-									</>
-								) : (
-									<>
-										<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
-										<Typography>{t('myGoalNoDataMsg2')}</Typography>
-									</>
-								)}
-							</Box>
-						)}
-					</Box>
+						</Box>
+					</>
 				) : (
 					<></>
 				)}
