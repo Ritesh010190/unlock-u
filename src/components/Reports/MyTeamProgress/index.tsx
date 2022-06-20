@@ -60,7 +60,7 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 	};
 
 	React.useEffect(() => {
-		let data = `cycleId=${currentCycleId}`;
+		let data = `cycleId=${cycleId}`;
 		// if (!leadingTeams.length) {
 		getLeadingTeamsDetails(data);
 		// }
