@@ -27,6 +27,7 @@ interface UserAvatarGroupProps {
 	helpText?: any;
 	isOnHoverVisible?: Boolean;
 	isDisabled?: boolean;
+	totalMembers?: number;
 }
 
 export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
@@ -38,6 +39,7 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 		assignedUserDetails,
 		isOnHoverVisible = true,
 		isDisabled,
+		totalMembers = 0,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -62,24 +64,27 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 				>
 					{/**avatar for no user added **/}
 					{assignedUserDetails && assignedUserDetails.length ? (
-						<AvatarGroup
-							max={max || 6}
-							className={`assign-user-list ${assignedUserDetails.length - (max - 1) > 9 ? 'not-two-digit' : ''}`}
-						>
-							{assignedUserDetails.map((item: AssignedUserDetailsProps) => (
-								<Avatar
-									className={assignedUserDetails.length <= 6 ? 'removeBlue' : ''}
-									key={`user-icon-${item.employeeId}`}
-									src={item.imagePath || ''}
-								>
-									{getUserName({
-										firstName: item.firstName || '',
-										lastName: item.lastName || '',
-										fullName: item.fullName || '',
-									})}
-								</Avatar>
-							))}
-						</AvatarGroup>
+						<>
+							<AvatarGroup
+								max={max || 6}
+								className={`assign-user-list ${assignedUserDetails.length - (max - 1) > 9 ? 'not-two-digit' : ''}`}
+							>
+								{assignedUserDetails.map((item: AssignedUserDetailsProps) => (
+									<Avatar
+										className={assignedUserDetails.length <= 6 ? 'removeBlue' : ''}
+										key={`user-icon-${item.employeeId}`}
+										src={item.imagePath || ''}
+									>
+										{getUserName({
+											firstName: item.firstName || '',
+											lastName: item.lastName || '',
+											fullName: item.fullName || '',
+										})}
+									</Avatar>
+								))}
+							</AvatarGroup>
+							{totalMembers > 0 && totalMembers > 5 && <Box>+{totalMembers - (max - 1)}</Box>}
+						</>
 					) : (
 						<Avatar className='user-avatar user-avatar-placeholder' key={`user-icon`}>
 							<AvtarPlaceholderIcon />
