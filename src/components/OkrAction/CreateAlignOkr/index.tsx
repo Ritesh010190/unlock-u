@@ -7,10 +7,10 @@ import {
 	ClickAwayListener,
 	List,
 	ListItem,
-	ListItemAvatar,
 	ListItemText,
 	Button,
 	Tooltip,
+	Box,
 } from '@material-ui/core';
 import { AddIconSvg } from '../../../config/svg/CommonSvg';
 import { AlignObjectiveIcon, ObjectiveIcon } from '../../../config/svg/MyGoalSvg';
@@ -131,19 +131,9 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 				{({ TransitionProps }) => (
 					<Grow {...TransitionProps}>
 						<Paper>
+							<Box className='connnector-icon'></Box>
 							<ClickAwayListener onClickAway={() => closePopup()}>
 								<List>
-									<ListItem
-										className='align-to-colleague'
-										id='align-to-colleague'
-										onClick={(e) => {
-											onHandleAddUserClick(e);
-											closePopup();
-										}}
-									>
-										<AlignObjectiveIcon />
-										<ListItemText primary={t('contributeToColleague')} />
-									</ListItem>
 									<ListItem
 										className='set-new-goal'
 										id='create-new-okr'
@@ -155,6 +145,17 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 									>
 										<ObjectiveIcon />
 										<ListItemText primary={t('createGoalLabel')} />
+									</ListItem>
+									<ListItem
+										className='align-to-colleague'
+										id='align-to-colleague'
+										onClick={(e) => {
+											onHandleAddUserClick(e);
+											closePopup();
+										}}
+									>
+										<AlignObjectiveIcon />
+										<ListItemText primary={t('contributeToColleague')} />
 									</ListItem>
 								</List>
 							</ClickAwayListener>

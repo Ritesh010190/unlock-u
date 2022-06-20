@@ -911,7 +911,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	const checkOkrOwner = (okr: any) => {
 		return okr.teamId === Enums.ZERO && okr?.employeeId === userDetail?.employeeId;
 	};
-	console.log(okr?.importedId, okr.parentStartDate, okr?.startDate, 'calling1')
+	
 	return (
 		<Fragment>
 			<Box

@@ -128,7 +128,7 @@ export default class RadialChart extends SampleBase {
 									<PointersDirective>
 										<PointerDirective
 											animation={{ enable: true }}
-											value={this.props.overAllProgress.myOrgMemberProgress || 50}
+											value={this.props.overAllProgress.myOrgMemberProgress}
 											radius='120%'
 											color={this.props.color3}
 											pointerWidth={20}
@@ -173,7 +173,7 @@ export default class RadialChart extends SampleBase {
 										/>
 										<PointerDirective
 											animation={{ enable: true }}
-											value={this.props.overAllProgress.myTeamMemberProgress || 50}
+											value={this.props.overAllProgress.myTeamMemberProgress}
 											radius='95%'
 											color={this.props.color2}
 											pointerWidth={20}
