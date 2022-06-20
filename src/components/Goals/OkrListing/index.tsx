@@ -137,6 +137,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		type: null,
 		updatedDescription: null,
 	});
+	const [showProgressCard, setShowProgressCard] = useState<boolean>(false);
 	const [nextObjectToEdit, setNextEditedObjective] = useState<any>(nextOKRObjectToEdit);
 
 	const [alignedStatusData, setAlignedStatusData] = useState<any>({
@@ -974,10 +975,11 @@ export const OkrListing: React.FC<any> = (props) => {
 		//let okrList = showArchiveList ? myArchiveGoalList : myGoalList;
 		return (
 			<>
-				{(props.listOkrResult &&
+				{myGoalList.length > 0 &&
+				((props.listOkrResult &&
 					props.listOkrResult.myGoalOkrResponses &&
 					props.listOkrResult.myGoalOkrResponses.length > 0) ||
-				(showArchiveList && myArchiveGoalList && myArchiveGoalList.length > 0) ? (
+					(showArchiveList && myArchiveGoalList && myArchiveGoalList.length > 0)) ? (
 					<Fragment>
 						{showArchiveList && myArchiveGoalList.length > 0
 							? getListHeader()
@@ -1078,7 +1080,7 @@ export const OkrListing: React.FC<any> = (props) => {
 									<Typography variant='h2'>{t('usersGoalNoDataMsg1')}</Typography>
 									<Typography>{t('usersGoalNoDataMsg2')}</Typography>
 								</Box>
-							) : (
+							) : prevCycleMsg ? (
 								<Box textAlign='center'>
 									<AnimatedIcon
 										className=''
@@ -1087,59 +1089,58 @@ export const OkrListing: React.FC<any> = (props) => {
 										alt='WelcomeImage'
 										imagePath={WelcomeImage}
 									/>
-									{prevCycleMsg ? (
-										<>
-											<Typography variant='h2'>{t('NoRecord')}</Typography>
-											<Typography className='no-record-max'>{t('pastCycleNotFoundText')}</Typography>
-										</>
-									) : (
-										<>
-											<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
-											<Typography>{t('myGoalNoDataMsg2')}</Typography>
-										</>
-									)}
+									<Typography variant='h2'>{t('NoRecord')}</Typography>
+									<Typography className='no-record-max'>{t('pastCycleNotFoundText')}</Typography>
+								</Box>
+							) : (
+								<Box className='no-records-area '>
+									<Box className='no-record-message'>
+										<Box className='create-align-link-area'>
+											<Box
+												className='create-align-card create-new-obj-card'
+												onClick={(e) => {
+													showAddGoalForm(true);
+													setShowProgressCard(true);
+													scrollTo(e);
+												}}
+											>
+												<Box className='card-left'>
+													<ObjectiveIcon />
+													<Box>
+														<Typography variant='h2'>{t('createGoalLabel')}</Typography>
+														<Typography>{t('letsStartOKRMsg')}</Typography>
+													</Box>
+												</Box>
+												<Box className='card-right'>
+													<OKRButton
+														title={t('createGoalLabel')}
+														className='add-btn-white'
+														id='create-new-obj'
+														icon={<AddIconSvg />}
+													/>
+												</Box>
+											</Box>
+											<Box className='create-align-card contribute-to-colleague-card'>
+												<Box className='card-left'>
+													<AlignObjectiveIcon />
+													<Box>
+														<Typography variant='h2'>{t('contributeToColleague')}</Typography>
+														<Typography>{t('startAlignOKRMsg')}</Typography>
+													</Box>
+												</Box>
+												<Box className='card-right'>
+													<OKRButton
+														title={t('contributeToColleague')}
+														className='add-btn-white'
+														id='contri-to-collegue'
+														icon={<AddIconSvg />}
+													/>
+												</Box>
+											</Box>
+										</Box>
+									</Box>
 								</Box>
 							)}
-						</Box>
-						<Box className='no-records-area '>
-							<Box className='no-record-message'>
-								<Box className='create-align-link-area'>
-									<Box className='create-align-card create-new-obj-card'>
-										<Box className='card-left'>
-											<ObjectiveIcon />
-											<Box>
-												<Typography variant='h2'>{t('createGoalLabel')}</Typography>
-												<Typography>{t('letsStartOKRMsg')}</Typography>
-											</Box>
-										</Box>
-										<Box className='card-right'>
-											<OKRButton
-												title={t('createGoalLabel')}
-												className='add-btn-white'
-												id='create-new-obj'
-												icon={<AddIconSvg />}
-											/>
-										</Box>
-									</Box>
-									<Box className='create-align-card contribute-to-colleague-card'>
-										<Box className='card-left'>
-											<AlignObjectiveIcon />
-											<Box>
-												<Typography variant='h2'>{t('contributeToColleague')}</Typography>
-												<Typography>{t('startAlignOKRMsg')}</Typography>
-											</Box>
-										</Box>
-										<Box className='card-right'>
-											<OKRButton
-												title={t('contributeToColleague')}
-												className='add-btn-white'
-												id='contri-to-collegue'
-												icon={<AddIconSvg />}
-											/>
-										</Box>
-									</Box>
-								</Box>
-							</Box>
 						</Box>
 					</>
 				) : (
@@ -1477,6 +1478,10 @@ export const OkrListing: React.FC<any> = (props) => {
 				if (response.data.status === 200) {
 					fetchDashboardProgress();
 					let updatedOkr = myGoalList.filter((okr: any) => okr.goalObjectiveId !== id);
+
+					if (updatedOkr.length === 0) {
+						setShowProgressCard(false);
+					}
 					setMyGoalList(updatedOkr);
 					showApiMsgs(response?.data?.messageList?.Result, 'success');
 				} else {
@@ -1759,6 +1764,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			setOpenTeamDetails(null);
 			currentDashboardTab(0);
 		}
+		setShowProgressCard(true);
 		showAddGoalForm(type);
 	};
 
@@ -1922,7 +1928,13 @@ export const OkrListing: React.FC<any> = (props) => {
 				props.dashboardProgressData.hasOwnProperty('avgScore') &&
 				!currentUser &&
 				!showArchiveList &&
-				tabValue === 0 && <Dashboard cardDashboard={cardDashboard} handleCardClick={handleCardClick} {...props} />}
+				tabValue === 0 &&
+				((myGoalList.length > 0 &&
+					((props.listOkrResult &&
+						props.listOkrResult.myGoalOkrResponses &&
+						props.listOkrResult.myGoalOkrResponses.length > 0) ||
+						(showArchiveList && myArchiveGoalList && myArchiveGoalList.length > 0))) ||
+					showProgressCard) && <Dashboard cardDashboard={cardDashboard} handleCardClick={handleCardClick} {...props} />}
 
 			{((!goalDetail.showAttributeDrawer &&
 				props.listOkrSuccess !== 'pending' &&
