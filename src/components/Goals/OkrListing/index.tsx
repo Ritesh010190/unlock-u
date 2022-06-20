@@ -702,7 +702,7 @@ export const OkrListing: React.FC<any> = (props) => {
 
 			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			props.getDashboardProgress(data, true);
-			props.getDeltaScore(data, false);
+			// props.getDeltaScore(data, false);
 			setProgressUpdated(true);
 		} else {
 			setShowEditLoader({ status: '', id: 0 });
