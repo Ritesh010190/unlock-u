@@ -135,7 +135,7 @@ export const Dashboard: React.FC<any> = (props) => {
 											className='progress-started'
 											// onClick={handleProgressOpen}
 										>
-											{deltaProgress < 0 ? <ProgressDownArrow /> : <ProgressUpArrow />}
+											{deltaProgress <= 0 ? <ProgressDownArrow /> : <ProgressUpArrow />}
 											{/* {displayScore(avgScore, deltaScoreData.lastSevenDaysProgress)}% */}
 											{deltaProgress}%
 										</Typography>
