@@ -7,6 +7,7 @@ const INITIAL_STATE = {
 	pending: false,
 	messageList: [],
 	error: {},
+	currentCycleData: {},
 };
 
 export default function signReducer(state = INITIAL_STATE, action) {
@@ -40,6 +41,12 @@ export default function signReducer(state = INITIAL_STATE, action) {
 				pending: false,
 				messageList: [],
 				error: {},
+			};
+		}
+		case actionTypes.CURRENT_CYCLE_DATA: {
+			return {
+				...state,
+				currentCycleData: action.payload,
 			};
 		}
 		case actionTypes.LOGOUT:
