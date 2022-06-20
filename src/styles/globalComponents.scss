@@ -698,6 +698,7 @@
 				background: $color-white;
 				border: 1.4px solid #cde4ef;
 				@include border-radius(6px);
+				cursor: pointer;
 				.card-left {
 					margin-right: 30px;
 					@include flex;
@@ -710,6 +711,20 @@
 				.MuiTypography-body1 {
 					font-size: $font-size-h5;
 					line-height: $line-height3;
+				}
+				&:hover {
+					@include box-shadow(2px 0px 10px rgba(41, 41, 41, 0.12));
+					.add-btn-white {
+						background: $color-primary1;
+						svg {
+							path {
+								fill: $color-white;
+							}
+						}
+					}
+				}
+				&.active {
+					border: 1.4px solid $color-primary1;
 				}
 			}
 		}
