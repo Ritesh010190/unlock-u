@@ -177,6 +177,7 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 									handleAddUserClick={handleAssignModal}
 									max={6}
 									roleData={roleData}
+									totalMembers={currentRole?.totalRecords}
 								/>
 							</Box>
 							<Box className='note-text'>

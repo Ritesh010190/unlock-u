@@ -13,7 +13,7 @@ import { TeamsPopperMenu } from './TeamsPopperMenu';
 import { ProfileIcon } from '../../../config/svg/CommonSvg';
 import { setLocalStorageItem } from '../../../services/StorageService';
 import { USER_VIEW, HOME } from '../../../config/app-url';
-import { ProgressUpArrow } from '../../../config/svg/ArrowSvg';
+import { ProgressDownArrow, ProgressUpArrow } from '../../../config/svg/ArrowSvg';
 import { KeyResultIcon, ObjectiveIcon } from '../../../config/svg/MyGoalSvg';
 
 export const TeamsDashboard: React.FC<any> = (props) => {
@@ -148,7 +148,15 @@ export const TeamsDashboard: React.FC<any> = (props) => {
 							)}
 						</Box>
 						<Box className='user-info-details'>
-							<Typography variant='h2'>{teamsOKRDetails.teamName}</Typography>
+							<Box className='card-team-name'>
+								<Typography variant='h6'>{teamsOKRDetails.teamName} </Typography>
+								<Typography variant='h2' id='team-okr-progress'>
+									{`${
+										teamsOKRDetails?.keyCount && teamsOKRDetails?.keyCount > 0 ? teamsOKRDetails?.teamAvgScore || 0 : 0
+									}%`}
+								</Typography>
+							</Box>
+
 							<Typography variant='subtitle2'>
 								{`Leader - `}
 								{teamsOKRDetails?.leaderEmployeeId === 0 ? (
@@ -169,6 +177,26 @@ export const TeamsDashboard: React.FC<any> = (props) => {
 						</Box>
 					</Box>
 					<Box className='okr-tabpanel-card-actions'>
+						{teamsOKRDetails.isDeltaVisible && teamsOKRDetails?.deltaProgress > 0 ? (
+							<Typography
+								variant='body2'
+								id='team-delta-prg-started'
+								className='progress-started'
+								onClick={handleProgressOpen}
+							>
+								<ProgressUpArrow />
+								{`${teamsOKRDetails?.deltaProgress}%`}
+							</Typography>
+						) : (
+							<Typography
+								id='team-delta-prg-not-started'
+								variant='body2'
+								className='progress-not-started progress-started'
+							>
+								<ProgressDownArrow />
+								{teamsOKRDetails?.deltaProgress}%
+							</Typography>
+						)}
 						<TeamsPopperMenu
 							team={teamsOKRDetails}
 							t={t}
@@ -180,33 +208,6 @@ export const TeamsDashboard: React.FC<any> = (props) => {
 					</Box>
 				</Box>
 				<Box className='okr-tabpanel-card-bottom'>
-					<Box className='user-progress-text'>
-						{teamsOKRDetails?.keyCount && teamsOKRDetails?.keyCount > 0 ? (
-							teamsOKRData?.isDeltaVisible &&
-							(teamsOKRDetails?.lastSevenDaysProgress > 0 ? (
-								<Typography
-									variant='body2'
-									id='team-delta-prg-started'
-									className='progress-started'
-									onClick={handleProgressOpen}
-								>
-									<ProgressUpArrow />
-									{`${teamsOKRDetails?.lastSevenDaysProgress || 0}% ${t('progressLastSevenDays')}`}
-								</Typography>
-							) : (
-								<Typography id='team-delta-prg-not-started' variant='body2' className='progress-not-started'>
-									0% {t('progressLastSevenDays')}
-								</Typography>
-							))
-						) : (
-							<Typography variant='h6'>{`OKRs not yet created`}</Typography>
-						)}
-						<Typography variant='h2' id='team-okr-progress'>
-							{`${
-								teamsOKRDetails?.keyCount && teamsOKRDetails?.keyCount > 0 ? teamsOKRDetails?.teamAvgScore || 0 : 0
-							}%`}
-						</Typography>
-					</Box>
 					<Box className='user-progress-bar'>
 						<Slider
 							className={`linear-slider ${getCardColor(teamsOKRDetails?.progressCode)}`}

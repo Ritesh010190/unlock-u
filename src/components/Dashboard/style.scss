@@ -18,33 +18,33 @@
 		min-height: 124px;
 		width: 100%;
 		height: 100%;
-		padding: 1em 1.25em;
+		padding: 1em 1.25em 15px;
 		margin-right: 1.25em;
 		background: $color-threshold;
 		@include border-radius(6px);
 		border: 1.4px solid $color-border-tile;
 		.progress-card-title {
-			padding-bottom: 0.25em;
+			padding-bottom: 0.5em;
 			@include flex;
 			@include align-items(baseline);
 			@include justify-content(space-between);
-			h2{
+			h2 {
 				color: $color-white;
 			}
-			h6{
+			h6 {
 				margin-right: 0.5em;
 				color: $color-white;
 			}
-			.p-card-title-left{
+			.p-card-title-left {
 				@include flex;
 				@include align-items(baseline);
 			}
-			.p-card-title-right{
-				p{
+			.p-card-title-right {
+				p {
 					color: $color-white;
-					svg{
+					svg {
 						margin-right: 4px;
-						path{
+						path {
 							fill: $color-white;
 						}
 					}
@@ -58,15 +58,15 @@
 				}
 			}
 		}
-		.progress-bar{
-			.MuiSlider-root{
-				.MuiSlider-rail{
+		.progress-bar {
+			.MuiSlider-root {
+				.MuiSlider-rail {
 					background: rgba($color-white, 0.1);
 				}
 			}
 		}
-		.progress-card-bottom{
-			.MuiTypography-h6{
+		.progress-card-bottom {
+			.MuiTypography-h6 {
 				color: $color-white;
 			}
 		}
@@ -155,23 +155,24 @@
 		}
 	}
 	.progress-card-bottom {
-		.MuiTypography-h6{
+		.MuiTypography-h6 {
 			color: $color-secondary1;
 		}
 		.tabpanel-okr-counts {
 			@include flex;
 			@include align-items(center);
 			@include justify-content(space-between);
+			margin-top: 14px;
 			.okr-counts-text {
 				@include flex;
 				.MuiTypography-h6 {
 					@include flex;
 					@include align-items(center);
 					padding-right: 10px;
-					margin-right: 5px;
+					margin-right: 10px;
 					position: relative;
 					color: $color-white;
-					svg{
+					svg {
 						margin-right: 0.25em;
 						width: 20px;
 						height: 20px;
@@ -179,7 +180,7 @@
 				}
 			}
 			.user-count-txt {
-				span{
+				span {
 					@include flex;
 					@include align-items(center);
 				}
@@ -198,8 +199,8 @@
 		flex-direction: column;
 		@include justify-content(space-between);
 		padding: 0.875em 1.25em;
-		max-width: 172px;
-		min-width: 172px;
+		max-width: 190px;
+		min-width: 190px;
 		min-height: 124px;
 		width: 100%;
 		height: 100%;
@@ -208,7 +209,7 @@
 		margin-right: 1px;
 		border: 1.4px solid transparent;
 		@include transition(0.25s);
-		&:nth-of-type(2){
+		&:nth-of-type(2) {
 			@include border-radius(6px 0 0 6px);
 		}
 		&:last-child {
@@ -218,9 +219,11 @@
 		.progress-card-bottom {
 			flex-direction: column;
 			align-items: unset;
+			padding-bottom: 3px;
 			.okrs-count {
 				@include flex;
 				@include justify-content(space-between);
+				padding-top: 3px;
 			}
 			.progress-bar {
 				.MuiSlider-root {
@@ -232,15 +235,16 @@
 				}
 			}
 		}
-		&:hover{
+		&:hover {
 			box-shadow: 2px 0px 10px rgba($color-primary2, 0.12);
 		}
 		&.active {
 			border: 1.4px solid $color-primary1;
 			box-shadow: 2px 0px 10px rgba($color-primary2, 0.12);
+			@include border-radius(6px);
 		}
-		.progress-card-name{
-			span{
+		.progress-card-name {
+			span {
 				display: inline-block;
 				padding: 0 0.7em;
 				font-size: $font-size-subtitle2;
@@ -248,27 +252,28 @@
 				line-height: $line-height5;
 				text-transform: uppercase;
 				@include border-radius(1.6em);
+				vertical-align: top;
 			}
-			&.green{
-				span{
+			&.green {
+				span {
 					color: rgba($color-white, 0.9);
 					background-color: $color-on-track;
 				}
 			}
-			&.yellow{
-				span{
+			&.yellow {
+				span {
 					color: rgba($color-white, 0.9);
 					background-color: $color-lagging;
 				}
 			}
-			&.red{
-				span{
+			&.red {
+				span {
 					color: rgba($color-white, 0.9);
 					background-color: $color-text-info;
 				}
 			}
-			&.grey{
-				span{
+			&.grey {
+				span {
 					color: rgba($color-primary2, 0.7);
 					background-color: $color-not-started;
 				}
@@ -278,23 +283,54 @@
 	&.team-progress-cards {
 		.okr-tabpanel-card {
 			min-width: 400px;
-			min-height: 156px;
+			min-height: 124px;
 			margin-right: 1.25em;
 			margin-top: 0;
 			background: $color-threshold;
 			border: none;
-			.okr-tabpanel-card-top{
+			.okr-tabpanel-card-top {
 				padding-bottom: 0.5em;
-				.user-team-info{
+				padding-top: 15px;
+				.user-team-info {
 					.MuiTypography-h2,
-					.MuiTypography-subtitle2{
+					.MuiTypography-subtitle2 {
 						color: $color-white;
 					}
+					.MuiTypography-subtitle2 {
+						color: $color-white;
+						opacity: 0.5;
+						a {
+							color: $color-white;
+						}
+					}
 				}
-				.okr-tabpanel-card-actions{
-					.kebab-icon{
-						svg{
-							path{
+				.card-team-name {
+					@include flex;
+					align-items: baseline;
+					.MuiTypography-h6 {
+						color: $color-white;
+						margin-right: 0.5em;
+						text-transform: capitalize;
+					}
+				}
+				.okr-tabpanel-card-actions {
+					align-items: baseline;
+					.kebab-icon {
+						margin-top: -3px;
+						margin-right: -12px;
+						svg {
+							width: 14px;
+							height: 14px;
+							path {
+								fill: $color-white;
+							}
+						}
+					}
+					.progress-started {
+						color: $color-white;
+						svg {
+							margin-right: 4px;
+							path {
 								fill: $color-white;
 							}
 						}
@@ -302,46 +338,47 @@
 				}
 			}
 			.okr-tabpanel-card-bottom {
-				padding: 0 1.25em 0.75em 1.25em;
-				.user-progress-text{
-					.MuiTypography-h2,
-					.MuiTypography-h6,
-					.MuiTypography-body2{
+				padding: 0 1.25em 15px 1.25em;
+				.user-progress-text {
+					.MuiTypography-body2,
+					.MuiTypography-h2 {
 						color: $color-white;
 					}
 				}
-				.user-progress-bar{
-					.MuiSlider-root{
-						.MuiSlider-rail{
+				.user-progress-bar {
+					.MuiSlider-root {
+						.MuiSlider-rail {
 							background: rgba($color-white, 0.1);
 						}
 					}
 				}
-				.tabpanel-okr-counts{
-					.okr-counts-text{
-						.MuiTypography-h6{
+				.tabpanel-okr-counts {
+					padding-top: 6px;
+					.okr-counts-text {
+						.MuiTypography-h6 {
 							@include flex;
 							@include align-items(center);
 							color: $color-white;
-							svg{
-								margin-right: 0.25em;
+							margin-right: 10px;
+							svg {
 								width: 20px;
 								height: 20px;
+								margin-right: 0.25em;
 							}
-							&:after{
-								display:none;
+							&:after {
+								display: none;
 							}
 						}
 					}
-					.user-count-txt{
-						svg{
+					.user-count-txt {
+						svg {
 							width: 14px;
 							height: 14px;
-							path{
+							path {
 								fill: $color-white;
 							}
 						}
-						.MuiTypography-h6{
+						.MuiTypography-h6 {
 							color: $color-white;
 						}
 					}
@@ -349,7 +386,7 @@
 			}
 		}
 		.progress-card {
-			min-height: 156px;
+			min-height: 124px;
 		}
 	}
 }

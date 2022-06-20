@@ -51,8 +51,8 @@ export const HeaderTabs: React.FC<any> = (props) => {
 		}
 	};
 	const prepareTeamsData = async () => {
-		const currentCycleId = getLocalStorageItem('currentCycleId') || 0;
-		let data = `cycleId=${currentCycleId}`;
+		const selectedCycleId = getLocalStorageItem('cycleId') || 0;
+		let data = `cycleId=${selectedCycleId}`;
 		await getLeadingTeamsDetails(data);
 	};
 	const handleClose = (teamId: any) => {
