@@ -13,9 +13,10 @@ import {
 	Tooltip,
 } from '@material-ui/core';
 import { getUserName } from '../../../config/utils';
+import { OKRButton } from '../../Common/OKRButton';
 
 export const AssignedUserListPopover: React.FC<any> = (props) => {
-	const { open, anchorEl, setOpen, setAnchorEl, poperContainer, t, assignedUserDetails } = props;
+	const { open, anchorEl, setOpen, setAnchorEl, poperContainer, t, assignedUserDetails, roleData } = props;
 	const handleClose = () => {
 		setOpen(false);
 		setAnchorEl(null);
@@ -92,6 +93,17 @@ export const AssignedUserListPopover: React.FC<any> = (props) => {
 								</MenuItem>
 							))}
 					</MenuList>
+
+					{roleData && roleData?.totalPages !== props.pageIndex && roleData?.roleId > 0 && (
+						<Box className='alignCenter' display={'flex'} justifyContent={'center'}>
+							<OKRButton
+								id='load-more'
+								className='btn-link'
+								handleClick={props.loadMoreUser}
+								text={'Load More...'}
+							></OKRButton>
+						</Box>
+					)}
 				</Box>
 			</ClickAwayListener>
 		</Popper>
