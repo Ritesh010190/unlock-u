@@ -13,7 +13,7 @@ import { TeamsPopperMenu } from './TeamsPopperMenu';
 import { ProfileIcon } from '../../../config/svg/CommonSvg';
 import { setLocalStorageItem } from '../../../services/StorageService';
 import { USER_VIEW, HOME } from '../../../config/app-url';
-import { ProgressUpArrow } from '../../../config/svg/ArrowSvg';
+import { ProgressDownArrow, ProgressUpArrow } from '../../../config/svg/ArrowSvg';
 import { KeyResultIcon, ObjectiveIcon } from '../../../config/svg/MyGoalSvg';
 
 export const TeamsDashboard: React.FC<any> = (props) => {
@@ -182,8 +182,7 @@ export const TeamsDashboard: React.FC<any> = (props) => {
 				<Box className='okr-tabpanel-card-bottom'>
 					<Box className='user-progress-text'>
 						{teamsOKRDetails?.keyCount && teamsOKRDetails?.keyCount > 0 ? (
-							teamsOKRData?.isDeltaVisible &&
-							(teamsOKRDetails?.lastSevenDaysProgress > 0 ? (
+							teamsOKRDetails?.deltaProgress > 0 ? (
 								<Typography
 									variant='body2'
 									id='team-delta-prg-started'
@@ -191,13 +190,14 @@ export const TeamsDashboard: React.FC<any> = (props) => {
 									onClick={handleProgressOpen}
 								>
 									<ProgressUpArrow />
-									{`${teamsOKRDetails?.lastSevenDaysProgress || 0}% ${t('progressLastSevenDays')}`}
+									{`${teamsOKRDetails?.deltaProgress}% ${t('progressLastSevenDays')}`}
 								</Typography>
 							) : (
 								<Typography id='team-delta-prg-not-started' variant='body2' className='progress-not-started'>
-									0% {t('progressLastSevenDays')}
+									<ProgressDownArrow />
+									{teamsOKRDetails?.deltaProgress}% {t('progressLastSevenDays')}
 								</Typography>
-							))
+							)
 						) : (
 							<Typography variant='h6'>{`OKRs not yet created`}</Typography>
 						)}

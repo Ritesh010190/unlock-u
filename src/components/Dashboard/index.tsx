@@ -67,11 +67,11 @@ export const Dashboard: React.FC<any> = (props) => {
 				onClick={(e) => handleCardClick(e, cardType)}
 			>
 				<Box className='progress-card-top'>
-					{/* <Box className='user-progress-text'>
+					<Box className='user-progress-text'>
 						{cardData && cardData.length > 0 && cardData[0] && cardData[0].score ? (
 							<>
 								<Typography variant='h2' id={`score-${cardId}`}>{`${cardData[0].score}%`}</Typography>
-								{listOkrResult?.isDeltaVisible &&
+								{/* {listOkrResult?.isDeltaVisible &&
 									(deltaScoreData[cardType] && deltaScoreData[cardType] > 0 ? (
 										<Typography variant='body2' id={`delta-score-${cardId}`} className='progress-started'>
 											<ProgressUpArrow />
@@ -79,12 +79,12 @@ export const Dashboard: React.FC<any> = (props) => {
 										</Typography>
 									) : (
 										<></>
-									))}
+									))} */}
 							</>
 						) : (
 							<Typography variant='h2'>0%</Typography>
 						)}
-					</Box> */}
+					</Box>
 					<Box className={`progress-card-name ${cardClassName}`}>
 						<span>{cardName}</span>
 					</Box>
@@ -135,7 +135,7 @@ export const Dashboard: React.FC<any> = (props) => {
 											className='progress-started'
 											// onClick={handleProgressOpen}
 										>
-											{deltaProgress < 0 ? <ProgressDownArrow /> : <ProgressUpArrow />}
+											{deltaProgress <= 0 ? <ProgressDownArrow /> : <ProgressUpArrow />}
 											{/* {displayScore(avgScore, deltaScoreData.lastSevenDaysProgress)}% */}
 											{deltaProgress}%
 										</Typography>

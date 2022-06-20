@@ -123,8 +123,8 @@ export default function Login(props) {
 		const isAzureLogout = getLocalStorageItem('isAzureLogout');
 		clearLocalStorage();
 		sessionStorage.clear();
-		window.location.href=isAzureLogout==="false"? window.location.origin +'/logout':AZURE_LOGOUTURI;
-		
+		window.location.href = isAzureLogout === "false" ? window.location.origin + '/logout' : AZURE_LOGOUTURI;
+
 	};
 
 	//AAD login
@@ -240,7 +240,8 @@ export default function Login(props) {
 				props.orgCurrentCycleAction().then((response) => {
 					setLocalStorageItem('currentCycle', JSON.stringify(response.data.entity));
 					setLocalStorageItem('cycleId', JSON.stringify(response.data.entity.organisationCycleId));
-					setLocalStorageItem('year', JSON.stringify(response.data.entity.cycleYear));
+					setLocalStorageItem('year', response.data.entity.cycleYear);
+					setLocalStorageItem('currentYear', response.data.entity.cycleYear);
 				});
 			}
 
