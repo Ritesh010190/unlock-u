@@ -242,6 +242,47 @@ export default function Login(props) {
 					setLocalStorageItem('year', response.data.entity.cycleYear);
 					setLocalStorageItem('currentYear', response.data.entity.cycleYear);
 					props.currentCycleStatus(response.data.entity);
+
+					let redirectUrl = getLocalStorageItem('redirectUrl');
+					if (Boolean(redirectUrl)) {
+						redirectUrl = JSON.parse(redirectUrl);
+						if (redirectUrl.url && redirectUrl.url.includes('/')) {
+							if (
+								redirectUrl.url.includes('Organization') &&
+								props.entity.loggedInAs &&
+								props.entity.loggedInAs === 'Admin'
+							) {
+								setLocalStorageItem('LoginAs', 'admin');
+								props.history.push(ORGANIZATIONS);
+							} else {
+								//== if redirect url is set and redirection
+								//== is not for login user
+								let empId = getLocalStorageItem('empId');
+								if (empId && parseInt(empId) !== props.entity.employeeId) {
+									removeLocalStorageItem('redirectUrl');
+									removeLocalStorageItem('empId');
+								}
+
+								setLocalStorageItem('LoginAs', 'user');
+
+								//== if Contributors is set in the redirect url
+								if (redirectUrl.url.includes('Contributors')) {
+									const itemArray = redirectUrl.url.split('/');
+									const goalId = itemArray[1] ? itemArray[1] : 0;
+									setLocalStorageItem('highlightGoal', goalId);
+									removeLocalStorageItem('redirectUrl');
+								}
+								props.history.push(HOME);
+							}
+						} else {
+							setLocalStorageItem('LoginAs', 'user');
+							props.history.push(redirectUrl.url);
+						}
+						removeLocalStorageItem('empId');
+					} else {
+						setLocalStorageItem('LoginAs', 'user');
+						props.history.push(HOME);
+					}
 				});
 			}
 
@@ -252,47 +293,6 @@ export default function Login(props) {
 				(props.entity && parseInt(props.entity.readyCount) + parseInt(props.entity.skipCount) < 2)
 			) {
 				props.getOnboarding();
-			}
-
-			let redirectUrl = getLocalStorageItem('redirectUrl');
-			if (Boolean(redirectUrl)) {
-				redirectUrl = JSON.parse(redirectUrl);
-				if (redirectUrl.url && redirectUrl.url.includes('/')) {
-					if (
-						redirectUrl.url.includes('Organization') &&
-						props.entity.loggedInAs &&
-						props.entity.loggedInAs === 'Admin'
-					) {
-						setLocalStorageItem('LoginAs', 'admin');
-						props.history.push(ORGANIZATIONS);
-					} else {
-						//== if redirect url is set and redirection
-						//== is not for login user
-						let empId = getLocalStorageItem('empId');
-						if (empId && parseInt(empId) !== props.entity.employeeId) {
-							removeLocalStorageItem('redirectUrl');
-							removeLocalStorageItem('empId');
-						}
-
-						setLocalStorageItem('LoginAs', 'user');
-
-						//== if Contributors is set in the redirect url
-						if (redirectUrl.url.includes('Contributors')) {
-							const itemArray = redirectUrl.url.split('/');
-							const goalId = itemArray[1] ? itemArray[1] : 0;
-							setLocalStorageItem('highlightGoal', goalId);
-							removeLocalStorageItem('redirectUrl');
-						}
-						props.history.push(HOME);
-					}
-				} else {
-					setLocalStorageItem('LoginAs', 'user');
-					props.history.push(redirectUrl.url);
-				}
-				removeLocalStorageItem('empId');
-			} else {
-				setLocalStorageItem('LoginAs', 'user');
-				props.history.push(HOME);
 			}
 			//window.location.reload();
 		} else if (props.signInStatus === 400) {
