@@ -15,7 +15,6 @@ import { useSnackbar } from 'notistack';
 import { WithoutHttpDefaultOrigin, AZURE_LOGOUTURI } from '../../../config/constant';
 import { callLoginPostAPI } from '../../../config/graph';
 import jwtDecode from 'jwt-decode';
-import { azureSignInAction } from '../../../action/signin';
 import { Typography } from '@material-ui/core';
 
 const ProfileContent = (props) => {
@@ -242,6 +241,7 @@ export default function Login(props) {
 					setLocalStorageItem('cycleId', JSON.stringify(response.data.entity.organisationCycleId));
 					setLocalStorageItem('year', response.data.entity.cycleYear);
 					setLocalStorageItem('currentYear', response.data.entity.cycleYear);
+					props.currentCycleStatus(response.data.entity);
 				});
 			}
 

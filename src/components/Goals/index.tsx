@@ -32,6 +32,7 @@ export const Goals: React.FC<any> = (props) => {
 		alignmentFilterData,
 		recentContributorData,
 		recentContibutorSuccess,
+		currentCycleData,
 	} = props;
 
 	const { enqueueSnackbar } = useSnackbar();
@@ -114,7 +115,7 @@ export const Goals: React.FC<any> = (props) => {
 			clearAllFilter();
 			setGoalDetail({});
 		};
-	}, [cycleId, selectedYear, props.location]);
+	}, [cycleId, selectedYear, props.location, currentCycleData]);
 
 	useEffect(() => {
 		if (goalDetail && !goalDetail.showAttributeDrawer) {

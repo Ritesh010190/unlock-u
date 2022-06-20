@@ -213,6 +213,7 @@ const mapStateToProps = (state) => {
 		isProgressUpdated: state.signalRReducer.updateProgress,
 		appDrawerInfo: state.signalRReducer.appDrawerInfo,
 		showRefreshOptionSnackBar: state.signalRReducer.showRefreshOptionSnackBar,
+		currentCycleData: state.signReducer.currentCycleData,
 	};
 };
 
