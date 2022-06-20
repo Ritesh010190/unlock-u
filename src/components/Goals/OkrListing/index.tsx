@@ -1101,12 +1101,8 @@ export const OkrListing: React.FC<any> = (props) => {
 								</Box>
 							)}
 						</Box>
-						<Box className='no-records-area'>
+						<Box className='no-records-area '>
 							<Box className='no-record-message'>
-								<Typography variant='h2' component='h2'>
-									{t('myGoalNoDataMsg1')}
-								</Typography>
-								<Typography variant='h4'>{t('myGoalNoDataMsg2')}</Typography>
 								<Box className='create-align-link-area'>
 									<Box className='create-align-card create-new-obj-card'>
 										<Box className='card-left'>
@@ -1117,7 +1113,12 @@ export const OkrListing: React.FC<any> = (props) => {
 											</Box>
 										</Box>
 										<Box className='card-right'>
-											<OKRButton className='add-btn' id='create-new-obj' icon={<AddIconSvg />} />
+											<OKRButton
+												title={t('createGoalLabel')}
+												className='add-btn-white'
+												id='create-new-obj'
+												icon={<AddIconSvg />}
+											/>
 										</Box>
 									</Box>
 									<Box className='create-align-card contribute-to-colleague-card'>
@@ -1129,12 +1130,14 @@ export const OkrListing: React.FC<any> = (props) => {
 											</Box>
 										</Box>
 										<Box className='card-right'>
-											<OKRButton className='add-btn' id='contri-to-collegue' icon={<AddIconSvg />} />
+											<OKRButton
+												title={t('contributeToColleague')}
+												className='add-btn-white'
+												id='contri-to-collegue'
+												icon={<AddIconSvg />}
+											/>
 										</Box>
 									</Box>
-								</Box>
-								<Box className='or-separator'>
-									<Typography variant='subtitle2'>{t('orLabel')}</Typography>
 								</Box>
 							</Box>
 						</Box>

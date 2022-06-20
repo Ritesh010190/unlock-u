@@ -619,7 +619,7 @@
 	max-width: 430px;
 	margin: 0 auto !important;
 }
-/** no-record css **/ 
+/** no-record css **/
 .no-records-area {
 	@include flex;
 	@include justify-content(center);
@@ -686,27 +686,37 @@
 				right: 0;
 			}
 		}
-		.create-align-link-area{
+		.create-align-link-area {
 			margin-top: 30px;
 			@include flex;
-			.create-align-card{
+			.create-align-card {
 				max-width: 385px;
 				padding: 30px;
 				margin: 0 15px;
 				@include flex;
 				@include align-items(center);
 				background: $color-white;
-				border: 1.4px solid #CDE4EF;
+				border: 1.4px solid #cde4ef;
 				@include border-radius(6px);
-				.card-left{
+				.card-left {
 					margin-right: 30px;
 					@include flex;
-					@include align-items(center);
-					svg{
+					@include align-items(flex-start);
+					svg {
 						margin-right: 0.5em;
+						margin-top: -3px;
 					}
+				}
+				.MuiTypography-body1 {
+					font-size: $font-size-h5;
+					line-height: $line-height3;
 				}
 			}
 		}
+	}
+}
+.unlock-me-wrapper {
+	.no-records-area {
+		min-height: calc(100vh - 124px);
 	}
 }
