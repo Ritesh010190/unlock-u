@@ -52,11 +52,22 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 		setAnchorEl(null);
 	};
 	const { t } = useTranslation();
+	const handleClass = () => {
+		if (totalMembers - (max - 1) > 9 && totalMembers - (max - 1) < 99) {
+			return 'two-digit';
+		} else if (totalMembers - (max - 1) > 99 && totalMembers - (max - 1) < 999) {
+			return 'three-digit';
+		} else if (totalMembers - (max - 1) > 999) {
+			return 'four-digit';
+		} else {
+			return '';
+		}
+	};
 	return (
 		<Box className='assign-users'>
 			<Box className='assign-users-inner'>
 				<Box
-					className='user-avatar-group'
+					className={`user-avatar-group ${totalMembers ? handleClass() : ''}`}
 					aria-haspopup='true'
 					aria-owns={open ? 'mouse-over-popover' : undefined}
 					onMouseOver={isOnHoverVisible && handleOpen}
@@ -83,7 +94,11 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 									</Avatar>
 								))}
 							</AvatarGroup>
-							{totalMembers > 0 && totalMembers > 5 && <Box>+{totalMembers - (max - 1)}</Box>}
+							{totalMembers > 0 && totalMembers > 6 && (
+								<Box className={`total-member-count ${totalMembers - (max - 1) > 9 ? 'not-two-digit' : ''}`}>
+									+{totalMembers - (max - 1)}
+								</Box>
+							)}
 						</>
 					) : (
 						<Avatar className='user-avatar user-avatar-placeholder' key={`user-icon`}>
