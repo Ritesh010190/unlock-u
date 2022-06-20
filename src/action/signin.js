@@ -78,3 +78,8 @@ export const tenantAction = (data) => {
 export const updateStatus = () => ({
 	type: actionTypes.UPDATE_STATUS,
 });
+
+export const currentCycleStatus = (payload) => ({
+	type: actionTypes.CURRENT_CYCLE_DATA,
+	payload,
+});
