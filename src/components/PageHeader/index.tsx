@@ -145,7 +145,7 @@ export const PageHeader: React.FC<any> = (props) => {
 							<PeopleHeader {...props} currentUser={currentUser} listOkrResult={listOkrResult} />
 						)}
 					</Box>
-					{/* <Box className={`content-header-right ${props.showAddGoal ? 'create-form-display' : ''}`}>
+					<Box className={`content-header-right ${props.showAddGoal ? 'create-form-display' : ''}`}>
 						{listOkrResult && listOkrResult.isLocked && !currentUser && (
 							<Tooltip title={`${t('lockTooltipText')}`} arrow>
 								<Button
@@ -159,16 +159,17 @@ export const PageHeader: React.FC<any> = (props) => {
 							</Tooltip>
 						)}
 						{listOkrResult && !currentUser ? (
-							<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
+							// <PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
+							<></>
 						) : (
 							<PersonalFeedbackAction {...props} loggedInUser={!currentUser} userDetail={userDetail} />
 						)}
 
-						{checkPermission(getPermissionResult.employeePermissions, createOkrs) ? (
+						{/* {checkPermission(getPermissionResult.employeePermissions, createOkrs) ? (
 							<CreateAlignOkr {...props} showAddGoalForm={showAddGoalForm} panelOpenFrom={HOME} />
 						) : (
 							<></>
-						)}
+						)} */}
 
 						{modalProps.open && (
 							<AlertDialog
@@ -178,7 +179,7 @@ export const PageHeader: React.FC<any> = (props) => {
 								modalOpen={modalProps.open}
 							/>
 						)}
-					</Box> */}
+					</Box>
 				</Box>
 				{/* )} */}
 			</Box>
