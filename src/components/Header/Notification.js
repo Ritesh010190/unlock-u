@@ -36,7 +36,6 @@ import LinearLoader from '../Common/Loader';
 const signalR = require('@microsoft/signalr');
 function NotificationTabPanel(props) {
 	const { children, value, index, ...other } = props;
-
 	return (
 		<Box
 			role='tabpanel'
@@ -79,6 +78,11 @@ export default function Notification(props) {
 	const { deleteNotificationSuccess, resetNotification, personalFeedbackAcceptReject } = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const isLocked = props.listOkrResult && props.listOkrResult.isLocked;
+	const currentCycleId = getLocalStorageItem('currentCycleId') || 0;
+	const [notSameCycleId, setNotSameCycleId] = useState(false)
+	const [isCancel, setIsCancel] = useState(false)
+	const [cycleYear, setCycleYear] = useState(null);
+	const [quarterSymbol, setQuarterSymbol] = useState(null);
 
 	/** call fetch notification at initial loading */
 	useEffect(() => {
@@ -229,6 +233,7 @@ export default function Notification(props) {
 	const deleteNotification = (event, id) => {
 		event.preventDefault();
 		setNotificationId(id);
+		setNotSameCycleId(false)
 		setModalOpen(true);
 	};
 
@@ -243,6 +248,8 @@ export default function Notification(props) {
 			}
 			setModalOpen(false);
 		}
+		setQuarterSymbol(null);
+		setCycleYear(null);
 		setModalOpen(false);
 		setNotificationId(0);
 	};
@@ -260,6 +267,148 @@ export default function Notification(props) {
 		handleNotificationClose();
 		setPFRedirection(true);
 		setShowPersonalFeedback(type);
+	};
+
+	const handleNotesDifferentCycleItem = async (e, item) => {
+		const itemArray = item.url && item.url.split('/');
+		const noteId = itemArray[1] ? parseInt(itemArray[1]) : 0;
+		const goalType = itemArray[2] ? parseInt(itemArray[2]) : 0;
+		const goalId = itemArray[3] ? parseInt(itemArray[3]) : 0;
+		const notesCycleId = itemArray[4] ? parseInt(itemArray[4]) : 0;
+		let employeeId = null;
+		if (item?.url.toLowerCase().includes('notes') && parseInt(notesCycleId) !== parseInt(currentCycleId)) {
+			const cycleDetails = JSON.parse(getLocalStorageItem('cycleDetail'));
+			let quarter = null;
+			const cycle = cycleDetails.cycleDetails.find(item => {
+				const q = item.quarterDetails.find(it => it.organisationCycleId === notesCycleId);
+				if (q) {
+					quarter = q;
+					return true;
+				}
+				return false;
+			});
+			if (cycle && quarter) {
+				setCycleYear(cycle.year);
+				setQuarterSymbol(quarter.symbol);
+			}
+			setIsCancel(true)
+			setNotSameCycleId(true)
+			setModalOpen(true)
+		} else if (item?.url.toLowerCase().includes('notes')) {
+			removeLocalStorageItem('currentUser');
+			const data = `empId=${employeeId ? employeeId : item.notificationsBy}`;
+			const resp = await props.getUserById(data);
+			if (resp && resp.status === 200 && resp.data && resp.data.status === 200) {
+				if (resp.data.entityList) {
+					setLocalStorageItem('currentUser', JSON.stringify(resp.data.entityList[0]));
+				}
+				setLocalStorageItem(
+					'notesHighlight',
+					JSON.stringify({
+						noteId: noteId,
+						goalType: goalType,
+						goalId: goalId,
+						employeeId: item.notificationsBy,
+					})
+				);
+				history.push(USER_VIEW);
+			}
+		}
+	}
+
+	const handleConversationsDifferentCycleItem = async (e, item) => {
+		const itemArray = item.url && item.url.split('/');
+		const conversationId = itemArray[1] ? parseInt(itemArray[1]) : 0;
+		const conversationGoalType = itemArray[2] ? parseInt(itemArray[2]) : 0;
+		const conversationGoalId = itemArray[3] ? parseInt(itemArray[3]) : 0;
+		const employeeId = itemArray[4] ? parseInt(itemArray[4]) : 0;
+		const conversationsCycleId = itemArray[5] ? parseInt(itemArray[5]) : 0;
+		if (item?.url.toLowerCase().includes('conversations') && parseInt(conversationsCycleId) !== parseInt(currentCycleId)) {
+			const cycleDetails = JSON.parse(getLocalStorageItem('cycleDetail'));
+			let quarter = null;
+			const cycle = cycleDetails.cycleDetails.find(item => {
+				const q = item.quarterDetails.find(it => it.organisationCycleId === conversationsCycleId);
+				if (q) {
+					quarter = q;
+					return true;
+				}
+				return false;
+			});
+			if (cycle && quarter) {
+				setCycleYear(cycle.year);
+				setQuarterSymbol(quarter.symbol);
+			}
+			setIsCancel(true)
+			setNotSameCycleId(true)
+			setModalOpen(true)
+		} 
+		else if (item?.url.toLowerCase().includes('conversations')) {
+			if (employeeId === userDetail.employeeId) {
+				//if request one to one Done on other's OKR
+				props.resetOkr();
+				setLocalStorageItem(
+					'conversationHighlight',
+					JSON.stringify({
+						conversationId: conversationId,
+						goalType: conversationGoalType,
+						goalId: conversationGoalId,
+						employeeId: employeeId,
+					})
+				);
+				handleNotificationClose();
+				history.push(HOME);
+			} else {
+				//if request one to one Done on self OKR
+				const data = `empId=${employeeId}`;
+				const resp = await props.getUserById(data);
+				if (resp && resp.status === 200 && resp.data && resp.data.status === 200) {
+					if (resp.data.entityList) {
+						setLocalStorageItem('currentUser', JSON.stringify(resp.data.entityList[0]));
+					}
+					props.resetOkr();
+					setLocalStorageItem(
+						'conversationHighlight',
+						JSON.stringify({
+							conversationId: conversationId,
+							goalType: conversationGoalType,
+							goalId: conversationGoalId,
+							employeeId: employeeId,
+						})
+					);
+					history.push(USER_VIEW);
+				}
+			}
+		}
+	}
+
+	const handleNotesDifferentCycle = (notification) => {
+		const itemArray = notification.url && notification.url.split('/');
+		if (itemArray && itemArray.length > 1) {
+			const type = itemArray[4] ? parseInt(itemArray[4]) : 0; 
+			let flag = false;
+			if (notification.url && notification.url.toLowerCase().includes('notes') && type > 0) {
+					flag = true;
+			} else {
+				flag = false;
+			}
+			return flag;
+		}
+		return false;
+	};
+
+	const handleConversationsDifferentCycle = (notification) => {
+		const itemArray = notification.url && notification.url.split('/');
+		if (itemArray && itemArray.length > 1) {
+			const type1 = itemArray[5] ? parseInt(itemArray[5]) : 0;
+			let flag = false;
+			if (notification.url && notification.url.toLowerCase().includes('conversations') && type1 > 0) {
+					flag = true;
+			} else {
+				flag = false;
+			}
+			return flag;
+		}
+		return false;
 	};
 
 	/** read single notification */
@@ -493,7 +642,6 @@ export default function Notification(props) {
 				const employeeId = itemArray[4] ? parseInt(itemArray[4]) : 0;
 				removeLocalStorageItem('currentUser');
 				const data = `empId=${employeeId ? employeeId : item.notificationsBy}`;
-
 				const resp = await props.getUserById(data);
 				if (resp && resp.status === 200 && resp.data && resp.data.status === 200) {
 					if (resp.data.entityList) {
@@ -661,7 +809,7 @@ export default function Notification(props) {
 			console.error(error);
 		}
 	};
-
+	
 	return (
 		<Box className='notification-area' id='notification-area'>
 			<Tooltip title={t('notificationLabel')} arrow>
@@ -822,6 +970,42 @@ export default function Notification(props) {
 													{getTime(item.createdOn)}
 												</Typography>
 											</ListItemText>
+										) : handleNotesDifferentCycle(item) ? (
+											<ListItemText onClick={(e) => handleNotesDifferentCycleItem(e, item)}>
+												<Typography
+													id={`notification-msg-${item.id}`}
+													component='p'
+													dangerouslySetInnerHTML={{ __html: item.notificationsMessage }}
+												/>
+												{item.url.includes('ChangeLeader') && (
+													<Box className='notification-actions'>
+														<Button className='btn-primary' color='primary' id={`view-okr-${item.id}`}>
+															{t('viewOkr')}
+														</Button>
+													</Box>
+												)}
+												<Typography variant='body2' id={`created-on-${item.id}`}>
+													{getTime(item.createdOn)}
+												</Typography>
+											</ListItemText>
+										) : handleConversationsDifferentCycle(item) ? (
+											<ListItemText onClick={(e) => handleConversationsDifferentCycleItem(e, item)}>
+												<Typography
+													id={`notification-msg-${item.id}`}
+													component='p'
+													dangerouslySetInnerHTML={{ __html: item.notificationsMessage }}
+												/>
+												{item.url.includes('ChangeLeader') && (
+													<Box className='notification-actions'>
+														<Button className='btn-primary' color='primary' id={`view-okr-${item.id}`}>
+															{t('viewOkr')}
+														</Button>
+													</Box>
+												)}
+												<Typography variant='body2' id={`created-on-${item.id}`}>
+													{getTime(item.createdOn)}
+												</Typography>
+											</ListItemText>
 										) : (
 											<ListItemText onClick={(e) => readNotifications(e, item)}>
 												<Typography
@@ -892,7 +1076,7 @@ export default function Notification(props) {
 							) : (
 								<></>
 							)}
-							{alertData && alertData.length > 0 ? (
+							 {alertData && alertData.length > 0 ? (
 								alertData.map((item) => (
 									<ListItem
 										key={`alert${item.id}`}
@@ -942,11 +1126,20 @@ export default function Notification(props) {
 					</NotificationTabPanel>
 				</Box>
 
-				{modalOpen && (
+				{modalOpen && !notSameCycleId && (
 					<AlertDialog
 						message={t('notificationDeleteMessage')}
 						handleCloseModal={handleCloseModal}
 						modalOpen={modalOpen}
+					/>
+				)}
+				
+				{modalOpen && notSameCycleId && (
+					<AlertDialog
+						message={t('notSameCycle', { notSameCycle: `${quarterSymbol}, ${cycleYear}` })}
+						handleCloseModal={handleCloseModal}
+						modalOpen={modalOpen}
+						isCancel={isCancel}
 					/>
 				)}
 			</Drawer>
