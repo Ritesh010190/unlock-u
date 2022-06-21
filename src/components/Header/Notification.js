@@ -1076,7 +1076,7 @@ export default function Notification(props) {
 							) : (
 								<></>
 							)}
-							{alertData && alertData.length > 0 ? (
+							 {alertData && alertData.length > 0 ? (
 								alertData.map((item) => (
 									<ListItem
 										key={`alert${item.id}`}
