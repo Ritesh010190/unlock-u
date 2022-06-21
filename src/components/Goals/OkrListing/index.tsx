@@ -1,5 +1,5 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { Box, Button, MenuItem, Select, Tooltip, Typography } from '@material-ui/core';
+import { Box, Button, MenuItem, Select, Tooltip, Typography, Popper, Grow, Paper, ClickAwayListener } from '@material-ui/core';
 import clone from 'clone';
 import { useSnackbar } from 'notistack';
 import { OkrListingHead } from './OkrListHead';
@@ -22,6 +22,7 @@ import {
 	getCurrencyIcon,
 	contributorObject,
 	nextOKRObjectToEdit,
+	GAevent,
 } from '../../../config/utils';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import { AddIconSvg, LockIcon } from '../../../config/svg/CommonSvg';
@@ -35,7 +36,7 @@ import { OkrListingTabs, OkrTabPanel } from './OkrListingTabs';
 import { Dashboard } from '../../Dashboard';
 import { OkrCard } from '../OkrCard';
 import { DirectReportCard } from '../DirectReportCard';
-import { HOME } from '../../../config/app-url';
+import { HOME, USER_VIEW } from '../../../config/app-url';
 import { AlignmentMapFilter } from '../../AlignmentMap/AlignmentMapFilter';
 import { BecomeContributor } from '../../Common/assignment/BecomeContributor';
 import { checkPermission } from '../../../config/rolePermission';
@@ -92,9 +93,14 @@ export const OkrListing: React.FC<any> = (props) => {
 	const [showEditLoader, setShowEditLoader] = useState<any>({ status: '', id: 0 });
 	const [progressUpdated, setProgressUpdated] = useState<boolean>(false);
 	const [addContributorAnchorEl, setAddContributorAnchorEl] = useState<HTMLElement | null>(null);
+	const [addContributorAnchorEl1, setAddContributorAnchorEl1] = useState<HTMLElement | null>(null);
 	const [customStyle, setCustomStyle] = useState<Boolean>(false);
+	const [customStyle1, setCustomStyle1] = useState<Boolean>(false);
 	const [addContributorOpen, setAddContributorOpen] = useState<boolean>(false);
+	const [addContributorOpen1, setAddContributorOpen1] = useState<boolean>(false);
+	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const [openAddContributorDrawer, setOpenAddContributorDrawer] = useState<boolean>(false);
+	const [open, setOpen] = useState<boolean>(false);
 	const [selectedContributorDetails, setSelectedContributorDetails] = useState<any>(contributorObject);
 	const [objectiveKRDetails, setObjectiveKRDetails] = useState<any>({ krDetails: null, okrDetails: null });
 	const [loader, setLoader] = useState<boolean>(false);
@@ -909,7 +915,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	const handleBecomeAContributorClick = async (event: any, krDetails: any, okrDetails: any) => {
 		setObjectiveKRDetails({ krDetails: krDetails || null, okrDetails: okrDetails || null });
 		setCustomStyle(false);
-
+		setCustomStyle1(false);
 		const { objectiveName } = okrDetails;
 		const {
 			assignmentTypeId,
@@ -957,7 +963,9 @@ export const OkrListing: React.FC<any> = (props) => {
 			isAddedNew: true,
 		});
 		setAddContributorAnchorEl(null);
+		setAddContributorAnchorEl1(null);
 		setAddContributorOpen(false);
+		setAddContributorOpen1(false);
 		setOpenAddContributorDrawer(true);
 		setBecomeAContributor(true);
 	};
@@ -965,10 +973,27 @@ export const OkrListing: React.FC<any> = (props) => {
 	const handleAddUserClick = (event: any, krDetails: any, okrDetails: any) => {
 		setObjectiveKRDetails({ krDetails: krDetails || null, okrDetails: okrDetails || null });
 		setCustomStyle(false);
+		setCustomStyle1(false);
 		setAddContributorAnchorEl(addContributorAnchorEl ? null : event.currentTarget);
+		setAddContributorAnchorEl1(null);
 		setAddContributorOpen(true);
+		setAddContributorOpen1(false);
 		setBecomeAContributor(false);
 		setCurrentObjective(krDetails);
+	};
+
+	// const closePopup = () => {
+	// 	GAevent('OKRCreation', 'Clicked Create OKR', 'Create a new Objective');
+	// 	setAnchorEl(null);
+	// 	setOpen(false);
+	// };
+	const onHandleAddUserClick = (event: any) => {
+		setCustomStyle(false);
+		setCustomStyle1(false);
+		setAddContributorAnchorEl(null);
+		setAddContributorAnchorEl1(addContributorAnchorEl ? null : anchorEl || event.currentTarget);
+		setAddContributorOpen(false);
+		setAddContributorOpen1(true);
 	};
 
 	const getListing = () => {
@@ -1120,7 +1145,12 @@ export const OkrListing: React.FC<any> = (props) => {
 													/>
 												</Box>
 											</Box>
-											<Box className='create-align-card contribute-to-colleague-card'>
+											<Box 
+												className={`create-align-card contribute-to-colleague-card ${addContributorAnchorEl1 ? 'active': ''}`}
+												onClick={(e) => {
+													onHandleAddUserClick(e);
+												}}	
+											>
 												<Box className='card-left'>
 													<AlignObjectiveIcon />
 													<Box>
@@ -1137,6 +1167,26 @@ export const OkrListing: React.FC<any> = (props) => {
 													/>
 												</Box>
 											</Box>
+
+											<SearchUserPopover
+												{...props}
+												popperAddClassName={'popperPosition'}
+												addContributorAnchorEl={addContributorAnchorEl1}
+												addContributorOpen={addContributorOpen1}
+												setAddContributorOpen={setAddContributorOpen1}
+												setAddContributorAnchorEl={setAddContributorAnchorEl1}
+												isCustomStyle={customStyle1}
+												onSelectedUser={onSelectedUser1}
+												popperAnchorOrigin={{
+													vertical: 'center',
+													horizontal: 'left',
+												}}
+												searchPlaceHolderText={t('SearchTeamColleague')}
+												handleSearchUserInputChange={handleSearchUserInputChange1}
+												isTeamSearch={true}
+												customId={'align-okr-src-field1'}
+											/>
+
 										</Box>
 									</Box>
 								</Box>
@@ -1149,6 +1199,32 @@ export const OkrListing: React.FC<any> = (props) => {
 			</>
 		);
 	};
+
+	const onSelectedUser1 = (selected: any, ref?: any) => {
+		if (Boolean(selected) && selected.length) {
+			if (selected.isLeaderClicked === true) {
+				setLocalStorageItem('currentUser', JSON.stringify(selected[0]));
+				props.resetOkr();
+				props.history.push(USER_VIEW);
+				props.updateRoute(USER_VIEW);
+			} else {
+				if (selected[0]?.searchType && selected[0]?.searchType === 2) {
+					setLocalStorageItem('currentSearchedTeam', JSON.stringify(selected[0]));
+					setLocalStorageItem('currentSearchedTeamId', JSON.stringify(selected[0].organisationId));
+					setLocalStorageItem('currentSearchedTeamData', JSON.stringify(selected[0]));
+					props.resetOkr();
+					props.history.push(HOME);
+					props.updateRoute(HOME);
+				} else {
+					setLocalStorageItem('currentUser', JSON.stringify(selected[0]));
+					props.resetOkr();
+					props.history.push(USER_VIEW);
+					props.updateRoute(USER_VIEW);
+				}
+			}
+		}
+	};
+
 	const onSelectedUser = async (selected: any) => {
 		if (Boolean(selected) && selected.length) {
 			const { objectiveName } = objectiveKRDetails && objectiveKRDetails.okrDetails;
@@ -1166,7 +1242,9 @@ export const OkrListing: React.FC<any> = (props) => {
 			if (isExist) {
 				setSelectedContributorDetails(contributorObject);
 				setAddContributorAnchorEl(null);
+				setAddContributorAnchorEl1(null);
 				setAddContributorOpen(false);
+				setAddContributorOpen1(false);
 				if (isExist.krStatusId === Enums.ONE) {
 					//Pending
 					enqueueSnackbar(`${t('pendingUserMessage')} ${getFullName(selectedUser)}`, {
@@ -1216,7 +1294,9 @@ export const OkrListing: React.FC<any> = (props) => {
 					isAddedNew: true,
 				});
 				setAddContributorAnchorEl(null);
+				setAddContributorAnchorEl1(null);
 				setAddContributorOpen(false);
+				setAddContributorOpen1(false);
 				setOpenAddContributorDrawer(true);
 				setKRAttrDateError(defaultKRDateError);
 			}
@@ -1230,6 +1310,14 @@ export const OkrListing: React.FC<any> = (props) => {
 			setCustomStyle(false);
 		} else {
 			setCustomStyle(true);
+		}
+	};
+
+	const handleSearchUserInputChange1 = (input: any, _searchUserRef: any) => {
+		if (input === '') {
+			setCustomStyle1(false);
+		} else {
+			setCustomStyle1(true);
 		}
 	};
 
