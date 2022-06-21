@@ -170,7 +170,7 @@ export default class SfEditor extends React.Component {
 		}
 	}
 	remoteSearch = async (text, cb) => {
-		if (text.length > 3) {
+		if (text.length > 2) {
 			let resp = await this.props.globalSearchAPIWithTeam(text, 1, 15, 1);
 			let entityList = resp.data.entityList;
 			if (entityList) {
