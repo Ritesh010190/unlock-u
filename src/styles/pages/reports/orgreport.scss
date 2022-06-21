@@ -127,7 +127,7 @@
 	.chart-legend-default {
 		margin-bottom: 0.5em;
 		display: flex;
-		@include justify-content(flex-end);
+		@include justify-content(center);
 		ul {
 			li {
 				margin-right: 1.5em;
