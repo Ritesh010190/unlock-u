@@ -1,6 +1,6 @@
 @import '../../../styles/sass-utils/variables';
 .content-header {
-	padding: 0;
+	padding: 2em 3%;
 	.content-header-left {
 		@include flex;
 		@include align-items(center);
