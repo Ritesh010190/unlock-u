@@ -413,7 +413,10 @@ export const SearchUsers: React.FC<any> = (props) => {
 													option.firstName ? (
 														<span>
 															{t('leaderLabelText')}&nbsp;-&nbsp;
-															<span className='organization-leader-name' onClick={leaderClicked}>
+															<span 
+																className='organization-leader-name' 
+																// onClick={leaderClicked}
+															>
 																{option.firstName} {option.lastName}
 															</span>
 														</span>
