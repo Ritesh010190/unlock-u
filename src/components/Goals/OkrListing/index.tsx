@@ -1682,6 +1682,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		} else {
 			setTabButtonFilter('directReport');
 		}
+		setShowProgressCard(false);
 	}, [tabValue]);
 
 	const addDirectReportSortBy = (value: any) => {
