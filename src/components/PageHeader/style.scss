@@ -94,6 +94,10 @@
 		min-width: auto;
 		margin-right: 0.75em;
 	}
+	.MuiTypography-root {
+		font-size: $font-size-h5;
+		font-weight: $font-weight-bold;
+	}
 }
 .personal-feedback-menu {
 	&.popper-menu-list {

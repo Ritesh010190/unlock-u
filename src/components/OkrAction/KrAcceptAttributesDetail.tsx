@@ -189,7 +189,7 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 				</Box>
 				<form className='drawer-form-fields' noValidate autoComplete='off'>
 					{orphanKRData?.assignmentTypeId === Enums.TWO ? (
-						<Box className='drawer-input-field'>
+						<Box className='drawer-input-field helperText-bottom'>
 							<TextField
 								className=''
 								id='objective-name-dw'
@@ -211,7 +211,7 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 					) : (
 						<></>
 					)}
-					<Box className='drawer-input-field'>
+					<Box className='drawer-input-field helperText-bottom'>
 						<TextField
 							className=''
 							id='key-des-dw'
@@ -341,7 +341,7 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 												setOrphanKRData({ ...orphanKRData, startValue: checkNumber(value) });
 												setIsAcceptKRFormUpdated(true);
 											}}
-											className='current-value'
+											className='current-value helperText-bottom'
 											id={'current-value'}
 											label='Current'
 											placeholder='0'
@@ -381,7 +381,7 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 												setOrphanKRData({ ...orphanKRData, targetValue: checkNumber(value) });
 												setIsAcceptKRFormUpdated(true);
 											}}
-											className='target-value'
+											className='target-value helperText-bottom'
 											id={'target-value'}
 											label='Target'
 											placeholder='0'
