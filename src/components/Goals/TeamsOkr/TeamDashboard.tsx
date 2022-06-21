@@ -94,7 +94,7 @@ export const TeamsDashboard: React.FC<any> = (props) => {
 						/>
 					</Box>
 					<Box className='okrs-count'>
-						<Typography variant='h6'>{t('keyResult')}</Typography>
+						<Typography variant='h6'>{t('keyResults')}</Typography>
 						<Typography variant='h6' id={`okr-count-${cardId}`}>
 							{cardData && cardData[0] && cardData[0].objectiveCount ? cardData[0].objectiveCount : 0}
 						</Typography>
