@@ -186,6 +186,7 @@ body {
 			.chat-bubble {
 				svg {
 					width: 1em;
+					height: 1em;
 				}
 			}
 		}
@@ -223,7 +224,7 @@ body {
 				opacity: 0.5;
 			}
 		}
-		.MuiMobileStepper-progress{
+		.MuiMobileStepper-progress {
 			display: none;
 		}
 	}

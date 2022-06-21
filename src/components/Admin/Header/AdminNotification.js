@@ -296,7 +296,7 @@ export default function AdminNotification(props) {
 							0
 						}
 					>
-						{/* <NotificationIcon /> */}
+						<NotificationIcon />
 						<AnimatedIcon className='' width='16' type='image/svg+xml' alt='UserImage' imagePath={NotificationImage} />
 					</Badge>
 				</IconButton>
