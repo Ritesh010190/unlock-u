@@ -887,7 +887,7 @@ export const Goals: React.FC<any> = (props) => {
 			</Box>
 
 			{isGuidedTourShow === 'true' && <GuidedTour {...props} />}
-			{props.showRefreshOptionSnackBar && (
+			{props.showRefreshOptionSnackBar && props.currentRoute === '/unlock-me' && props.okrType === 'goal' && (
 				<Box className='refreshDashboard'>
 					Refresh to get latest updates <span onClick={handleRefreshDashboard}>Refresh Now</span>
 				</Box>

@@ -820,7 +820,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 							)}
 						</Box>
 					</Box>
-					<Box className='drawer-input-field'>
+					{/* <Box className='drawer-input-field'>
 						<TextField
 							className='kr-text-field'
 							value={krContributorDetail?.krAssignerMessage}
@@ -839,7 +839,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 							InputProps={{ 'aria-label': t('addMessage'), disableUnderline: true }}
 							fullWidth
 						/>
-					</Box>
+					</Box> */}
 				</form>
 			</Box>
 		);
