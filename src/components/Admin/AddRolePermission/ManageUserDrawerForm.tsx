@@ -67,9 +67,9 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 					>
 						{roleData && roleData.roleId > 0 ? (
 							<Box className='userCount'>
-								<Typography variant='subtitle2'>{`(${assignedUser.length} of ${roleData?.totalRecords}) ${t(
+								<Typography variant='subtitle2'>{`(${assignedUser.length} of ${roleData?.totalRecords} ${t(
 									'membersLabel'
-								)}`}</Typography>
+								)})`}</Typography>
 							</Box>
 						) : (
 							<Box className='userCount'>
