@@ -83,6 +83,14 @@
 				opacity: 0.5;
 			}
 		}
+		.column-chart,
+		.spline-chart{
+			.chart-legend-default{
+				@include flex;
+				@include align-items(center);
+				@include justify-content(center);
+			}	
+		}
 	}
 }
 /**tabs overwrite css**/
