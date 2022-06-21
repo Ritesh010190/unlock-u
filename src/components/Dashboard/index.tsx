@@ -102,7 +102,7 @@ export const Dashboard: React.FC<any> = (props) => {
 						/>
 					</Box>
 					<Box className='okrs-count'>
-						<Typography variant='h6'>{t('keyResults')}</Typography>
+						<Typography variant='h6'>{t('okrsLabel')}</Typography>
 						<Typography variant='h6' id={`okr-count-${cardId}`}>
 							{cardData && cardData.length > 0 && cardData[0] && cardData[0].objectiveCount
 								? cardData[0].objectiveCount
