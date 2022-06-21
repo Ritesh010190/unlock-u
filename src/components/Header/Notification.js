@@ -34,7 +34,6 @@ import NotificationImage from '../../images/notification.svg';
 import { Enums } from '../../config/enums';
 import LinearLoader from '../Common/Loader';
 const signalR = require('@microsoft/signalr');
-// const cycleDetails = JSON.parse(getLocalStorageItem('cycleDetail'));
 function NotificationTabPanel(props) {
 	const { children, value, index, ...other } = props;
 	return (
@@ -380,83 +379,6 @@ export default function Notification(props) {
 				}
 			}
 		}
-	}
-
-	const handleNotesConversationsDifferentCycleItem = async (e, item) => {
-		// const itemArray = item.url && item.url.split('/');
-		// const noteId = itemArray[1] ? parseInt(itemArray[1]) : 0;
-		// const goalType = itemArray[2] ? parseInt(itemArray[2]) : 0;
-		// const goalId = itemArray[3] ? parseInt(itemArray[3]) : 0;
-		// const conversationId = itemArray[1] ? parseInt(itemArray[1]) : 0;
-		// const conversationGoalType = itemArray[2] ? parseInt(itemArray[2]) : 0;
-		// const conversationGoalId = itemArray[3] ? parseInt(itemArray[3]) : 0;
-		// const employeeId = itemArray[4] ? parseInt(itemArray[4]) : 0;
-		// const employeeId1 = itemArray[5] ? parseInt(itemArray[5]) : 0;
-		// if (
-		// 	(item?.url.toLowerCase().includes('notes') && parseInt(employeeId) !== parseInt(currentCycleId))
-		// 	|| (item?.url.toLowerCase().includes('conversations') && parseInt(employeeId1) !== parseInt(currentCycleId))
-		// 	) {
-		// 		setIsCancel(true)
-		// 		setNotSameCycleId(true)
-		// 		setModalOpen(true)
-		// } 
-		// else if (item?.url.toLowerCase().includes('notes')) {
-		// 	removeLocalStorageItem('currentUser');
-		// 	const data = `empId=${employeeId ? employeeId : item.notificationsBy}`;
-		// 	const resp = await props.getUserById(data);
-		// 	if (resp && resp.status === 200 && resp.data && resp.data.status === 200) {
-		// 		if (resp.data.entityList) {
-		// 			setLocalStorageItem('currentUser', JSON.stringify(resp.data.entityList[0]));
-		// 		}
-		// 		setLocalStorageItem(
-		// 			'notesHighlight',
-		// 			JSON.stringify({
-		// 				noteId: noteId,
-		// 				goalType: goalType,
-		// 				goalId: goalId,
-		// 				employeeId: employeeId,
-		// 			})
-		// 		);
-		// 		history.push(USER_VIEW);
-		// 	}
-		// } 
-		// else if (item?.url.toLowerCase().includes('conversations')) {
-		// 	if (employeeId === userDetail.employeeId) {
-		// 		//if request one to one Done on other's OKR
-		// 		props.resetOkr();
-		// 		setLocalStorageItem(
-		// 			'conversationHighlight',
-		// 			JSON.stringify({
-		// 				conversationId: conversationId,
-		// 				goalType: conversationGoalType,
-		// 				goalId: conversationGoalId,
-		// 				employeeId: employeeId,
-		// 			})
-		// 		);
-		// 		handleNotificationClose();
-		// 		history.push(HOME);
-		// 	} else {
-		// 		//if request one to one Done on self OKR
-		// 		const data = `empId=${employeeId}`;
-		// 		const resp = await props.getUserById(data);
-		// 		if (resp && resp.status === 200 && resp.data && resp.data.status === 200) {
-		// 			if (resp.data.entityList) {
-		// 				setLocalStorageItem('currentUser', JSON.stringify(resp.data.entityList[0]));
-		// 			}
-		// 			props.resetOkr();
-		// 			setLocalStorageItem(
-		// 				'conversationHighlight',
-		// 				JSON.stringify({
-		// 					conversationId: conversationId,
-		// 					goalType: conversationGoalType,
-		// 					goalId: conversationGoalId,
-		// 					employeeId: employeeId,
-		// 				})
-		// 			);
-		// 			history.push(USER_VIEW);
-		// 		}
-		// 	}
-		// }
 	}
 
 	const handleNotesDifferentCycle = (notification) => {
@@ -1211,12 +1133,10 @@ export default function Notification(props) {
 						modalOpen={modalOpen}
 					/>
 				)}
-				{console.log(`${cycleYear}${quarterSymbol}`)}
-				{/* {console.log(props.listOkrResult.myGoalOkrResponses)} */}
+				
 				{modalOpen && notSameCycleId && (
 					<AlertDialog
 						message={t('notSameCycle', { notSameCycle: `${quarterSymbol}, ${cycleYear}` })}
-						// message={t('notSameCycle')}
 						handleCloseModal={handleCloseModal}
 						modalOpen={modalOpen}
 						isCancel={isCancel}
