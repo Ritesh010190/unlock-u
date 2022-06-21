@@ -1,5 +1,16 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { Box, Button, MenuItem, Select, Tooltip, Typography, Popper, Grow, Paper, ClickAwayListener } from '@material-ui/core';
+import {
+	Box,
+	Button,
+	MenuItem,
+	Select,
+	Tooltip,
+	Typography,
+	Popper,
+	Grow,
+	Paper,
+	ClickAwayListener,
+} from '@material-ui/core';
 import clone from 'clone';
 import { useSnackbar } from 'notistack';
 import { OkrListingHead } from './OkrListHead';
@@ -1145,11 +1156,13 @@ export const OkrListing: React.FC<any> = (props) => {
 													/>
 												</Box>
 											</Box>
-											<Box 
-												className={`create-align-card contribute-to-colleague-card ${addContributorAnchorEl1 ? 'active': ''}`}
+											<Box
+												className={`create-align-card contribute-to-colleague-card ${
+													addContributorAnchorEl1 ? 'active' : ''
+												}`}
 												onClick={(e) => {
 													onHandleAddUserClick(e);
-												}}	
+												}}
 											>
 												<Box className='card-left'>
 													<AlignObjectiveIcon />
@@ -1186,7 +1199,6 @@ export const OkrListing: React.FC<any> = (props) => {
 												isTeamSearch={true}
 												customId={'align-okr-src-field1'}
 											/>
-
 										</Box>
 									</Box>
 								</Box>
@@ -1815,8 +1827,13 @@ export const OkrListing: React.FC<any> = (props) => {
 			window.scrollTo({ top: 0 });
 			props.updateGoalType('team');
 		} else if (newValue === 2) {
+			props.updateGoalType('directReports');
 			window.scrollTo({ top: 0 });
 			props.resetAlignment();
+		} else if (newValue === 3) {
+			props.updateGoalType('checkIns');
+		} else if (newValue === 4) {
+			props.updateGoalType('organisation');
 		}
 		const tabToOpen =
 			newValue === 2
