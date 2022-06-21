@@ -121,7 +121,7 @@ export const AddText: React.FC<any> = (props) => {
 								toolbarSettings={toolbarTaggingSettings}
 								placeholder={placeholderText}
 								handleEditorChange={(value: string) => {
-									if (value.trim() === '' || value.trim() === '<p></p>' || value.trim() === '<p><br></p>') {
+									if (value && (value.trim() === '' || value.trim() === '<p></p>' || value.trim() === '<p><br></p>')) {
 										setIsTaskEdited(false);
 									} else {
 										setIsTaskEdited(true);
