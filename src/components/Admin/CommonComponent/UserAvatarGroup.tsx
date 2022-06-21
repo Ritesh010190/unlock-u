@@ -54,13 +54,13 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 	const { t } = useTranslation();
 	const handleClass = () => {
 		if (totalMembers - (max - 1) > 9 && totalMembers - (max - 1) < 99) {
-			return 'two-digit';
+			return 'user-total-no two-digit';
 		} else if (totalMembers - (max - 1) > 99 && totalMembers - (max - 1) < 999) {
-			return 'three-digit';
+			return 'user-total-no three-digit';
 		} else if (totalMembers - (max - 1) > 999) {
-			return 'four-digit';
+			return 'user-total-no four-digit';
 		} else {
-			return '';
+			return 'user-total-no';
 		}
 	};
 	return (

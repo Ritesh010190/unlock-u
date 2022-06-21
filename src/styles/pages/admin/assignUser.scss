@@ -7,6 +7,18 @@
 		.user-avatar-group {
 			margin-right: 0.625em;
 			position: relative;
+			&.user-total-no {
+				.assign-user-list {
+					.MuiAvatarGroup-avatar {
+						&:nth-child(6) {
+							opacity: 0;
+						}
+						&.removeBlue:nth-child(6) {
+							opacity: 1;
+						}
+					}
+				}
+			}
 			&.two-digit {
 				padding-right: 8px;
 			}
@@ -105,7 +117,7 @@
 				@include border-radius(100%);
 				position: absolute;
 				left: 110px;
-				top: 5px;
+				top: 6px;
 				text-align: center;
 				&.not-two-digit {
 					@include border-radius(168px);
