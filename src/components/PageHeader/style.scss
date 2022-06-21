@@ -1,6 +1,9 @@
 @import '../../styles/sass-utils/variables';
+.unlock-me-wrapper .content-header {
+	padding: 0;
+}
 .content-header {
-	padding: 2em 3%;
+	
 	.content-header-wrap {
 		@include flex;
 		@include align-items(center);
