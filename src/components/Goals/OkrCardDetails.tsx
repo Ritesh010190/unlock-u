@@ -95,7 +95,15 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 		setSortOrder(sortClass);
 		setSortingColumn(column);
 	};
-
+	const isFilterSelected = () => {
+		let filters: boolean = false;
+		Object.keys(cardDashboard).forEach((element: any) => {
+			if(cardDashboard[element] === true) {
+				filters = true;
+			}
+		});
+		return filters;
+	}
 	return (
 		<Fragment>
 			{props.teamsOkrProgressData && props.teamsOkrProgressData.hasOwnProperty('teamAvgScore') ? (
@@ -181,8 +189,9 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 									<Typography className='no-record-max'>{t('pastCycleNotFoundText')}</Typography>
 								</>
 							) : (
+								
 								<>
-									{Object.keys(cardDashboard).length > 0 || props.alignmentFilterData.length > 0 ? (
+									{isFilterSelected() || props.alignmentFilterData.length > 0 ? (
 										<Box className='no-okr-area'>
 											<Typography variant='h2' component='h2'>
 												{t('noOkrFound')}
