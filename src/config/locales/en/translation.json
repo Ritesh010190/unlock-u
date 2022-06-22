@@ -298,8 +298,8 @@
 	"usersGoalNoDataMsg2": "It appears that the user is yet to create their Objectives",
 	"myGoalNoDataMsg1": "Setting Objectives is the first step towards success",
 	"myGoalNoDataMsg2": "Start aligning to Organizational Objectives",
-	"letsStartOKRMsg":"Let's start with your first Objective and Key Results",
-	"startAlignOKRMsg":"Start aligning to colleagues",
+	"letsStartOKRMsg": "Let's start with your first Objective and Key Results",
+	"startAlignOKRMsg": "Start aligning to colleagues",
 	"uploadPhoto": "Upload Logo",
 	"skypePlaceholder": "Paste your Skype user ID",
 	"linkedinPlaceholder": "Paste your profile URL",
@@ -921,6 +921,7 @@
 	"pastCycleNotFoundText": "Nothing to see! You are viewing a past cycle where there were no OKRs created.",
 	"notAvailable": "not available",
 	"internalServer500": "We're experiencing an internal server problem. Please try again later or contact admin.",
+	"refreshUpdate": "Refresh to see updates.",
 	"notSameCycle": "The message you're accessing is from a previous cycle {{notSameCycle}}, please go to previous cycle from the top to view the message.",
-	"noOkrFound":"No OKRs found for the selected filter"
+	"noOkrFound": "No OKRs found for the selected filter"
 }

@@ -61,7 +61,7 @@ import {
 	fetchFeedback,
 } from '../../action/feedback';
 import { resetAlignment, setAlignmentMapAction } from '../../action/alignment';
-import { showNotification } from '../../action/signalR';
+import { showNotification, showRefreshSnackBar } from '../../action/signalR';
 import Header from '../../components/Header';
 
 const mapStateToProps = (state) => {
@@ -119,6 +119,7 @@ const mapStateToProps = (state) => {
 		notificationHighLight: state.signalRReducer.showNotification,
 		showRefreshOptionSnackBar: state.signalRReducer.showRefreshOptionSnackBar,
 		isSignalRConnected: state.commonReducer.isSignalRConnected,
+		okrType: state.commonReducer.okrType,
 	};
 };
 
@@ -185,6 +186,7 @@ const mapDispatchToProps = (dispatch) =>
 			isFederationUser,
 			showNotification,
 			signalRConnectionStatus,
+			showRefreshSnackBar,
 		},
 		dispatch
 	);
