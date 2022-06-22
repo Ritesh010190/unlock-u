@@ -56,6 +56,7 @@ import { WeeklyCheckIns } from '../WeeklyCheckIns';
 import OrganisationChart from '../OrganisationChart';
 import { AlignObjectiveIcon, ObjectiveIcon } from '../../../config/svg/MyGoalSvg';
 import { OKRButton } from '../../Common/OKRButton';
+import noRecordFound from '../../../images/search-placeholder.svg';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -1139,15 +1140,10 @@ export const OkrListing: React.FC<any> = (props) => {
 									<Box className='no-record-message'>
 										{Object.keys(cardDashboard).length > 0 || props.alignmentFilterData.length > 0 ? (
 											<>
-												<AnimatedIcon
-													className=''
-													width='516'
-													type='image/svg+xml'
-													alt='WelcomeImage'
-													imagePath={WelcomeImage}
-												/>
-												<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
-												<Typography>{t('myGoalNoDataMsg2')}</Typography>
+												<Typography variant='h2' component='h2'>
+													{t('noOkrFound')}
+												</Typography>
+												<img width='440' alt={t('globalSearchNoRecord')} src={noRecordFound} />
 											</>
 										) : (
 											<Box className='create-align-link-area'>
