@@ -7,6 +7,7 @@ import CheckInsMissed from '../../../images/check-ins-missed.svg';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import { EditIcon } from '../../../config/svg/CommonSvg';
 import { Enums } from '../../../config/enums';
+import SfEditor from '../../Admin/CommonComponent/SfEditor/SfEditor';
 
 export const QuesAns: React.FC<any> = (props) => {
 	const {
@@ -90,15 +91,14 @@ export const QuesAns: React.FC<any> = (props) => {
 									<Typography variant='h3'>{item.checkInPoints}</Typography>
 									<Box className='ans-box'>
 										{canCheckInEdit() ? (
-											<TextField
-												value={item.checkInDetails}
-												multiline
-												minRows={2}
-												className={currentDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit ? 'inactive' : ''}
-												disabled={currentDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit}
-												onChange={(e) => handleQuestionChange(e, item, index)}
-												id={`question-${index}`}
-											/>
+										
+											<SfEditor
+											className={currentDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit ? 'inactive' : ''}
+											isDisabled={currentDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit}
+											value={item.checkInDetails}
+											handleEditorChange={(value: string) => handleQuestionChange(value, item, index)}
+											id={`question-${index}`}
+										/>
 										) : (
 											<Typography variant='body2'>{item.checkInDetails ? item.checkInDetails : '--'}</Typography>
 										)}
