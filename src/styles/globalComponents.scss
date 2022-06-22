@@ -620,6 +620,9 @@
 	margin: 0 auto !important;
 }
 /** no-record css **/
+.no-okr-area {
+	text-align: center;
+}
 .no-records-area {
 	@include flex;
 	@include justify-content(center);
