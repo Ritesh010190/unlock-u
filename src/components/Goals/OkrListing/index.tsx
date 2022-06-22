@@ -1678,8 +1678,13 @@ export const OkrListing: React.FC<any> = (props) => {
 			window.scrollTo({ top: 0 });
 			props.updateGoalType('team');
 		} else if (newValue === 2) {
+			props.updateGoalType('directReports');
 			window.scrollTo({ top: 0 });
 			props.resetAlignment();
+		} else if (newValue === 3) {
+			props.updateGoalType('checkIns');
+		} else if (newValue === 4) {
+			props.updateGoalType('organisation');
 		}
 		const tabToOpen =
 			newValue === 2

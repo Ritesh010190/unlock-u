@@ -887,11 +887,6 @@ export const Goals: React.FC<any> = (props) => {
 			</Box>
 
 			{isGuidedTourShow === 'true' && <GuidedTour {...props} />}
-			{props.showRefreshOptionSnackBar && (
-				<Box className='refreshDashboard'>
-					Refresh to get latest updates <span onClick={handleRefreshDashboard}>Refresh Now</span>
-				</Box>
-			)}
 		</Fragment>
 	);
 };
