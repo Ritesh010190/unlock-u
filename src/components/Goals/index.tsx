@@ -347,7 +347,13 @@ export const Goals: React.FC<any> = (props) => {
 		} else if (isDashboard && cycleId !== 0 && !currentUser) {
 			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			// added CASE: team - so that api can triggered when team-okr progress updated.
-			if (props.okrType === 'goal' || props.okrType === 'team') {
+			if (
+				props.okrType === 'goal' ||
+				props.okrType === 'team' ||
+				props.okrType === 'directReports' ||
+				props.okrType === 'checkIns' ||
+				props.okrType === 'organisation'
+			) {
 				props.getDashboardDetail(data, isLoader);
 			}
 		}
