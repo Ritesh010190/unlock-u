@@ -582,7 +582,6 @@
 	"teamListGuidedText": "Here is your team for this free trial. Go ahead and explore.",
 	"measurementGuidedText": "Here select measurement unit to track progress of KR. ",
 	"matricFieldGuidedText": "Choose a type that best measures success of this key result and give it a start and target value.",
-	"alertMyKr": "One of the KRs linked to this Objective is already present on your Dashboard. This KR will be tucked in/added within the same Objective",
 	"parentLabel": "Parent",
 	"krTeamGuidedText": "Here is the Team for which this key result is being created",
 	"krcontributorsGuidedText": "Now, Let's add contributors. Contributor's will help you in achieving this key result.",

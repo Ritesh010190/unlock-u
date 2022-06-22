@@ -134,32 +134,7 @@ export const KrAcceptAttributes: React.FC<any> = (props) => {
 			});
 			handleAcceptDrawerClose(event, type, orphanKRData);
 		} else if (validateAddContributorForm(orphanKRData)) {
-			let contributorsList = [];
-			if (isAlignment) {
-				if (KRType === 'WithParent' && okr && okr.okrContributors && okr.okrContributors.length > 0) {
-					contributorsList = okr.okrContributors;
-				}
-			} else {
-				if (KRType === 'WithParent' && okr && okr.myGoalsDetails && okr.myGoalsDetails.length > 0) {
-					contributorsList = okr.myGoalsDetails.filter((kr: any) => {
-						let hasContributor = kr.contributors.filter(
-							(items: any) =>
-								items.employeeId === loggedInUserDetail.employeeId && items.krStatusId === Enums.KR_STATUS_ACCEPTED
-						);
-						return hasContributor.length > 0;
-					});
-				}
-			}
-			setKRAttrDateError({
-				error: '',
-				helperText: '',
-				type: '',
-			});
-			if (contributorsList.length > 0) {
-				setAcceptModalProps({ open: true, data: '', message: t('alertMyKr') });
-			} else {
-				handleAcceptDrawerClose(event, type, orphanKRData);
-			}
+			handleAcceptDrawerClose(event, type, orphanKRData);
 		}
 	};
 	const handleCloseModal = (e: any, action: any) => {
