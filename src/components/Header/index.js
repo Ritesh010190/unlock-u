@@ -12,7 +12,7 @@ import MyAccount from './MyAccount';
 import Notification from './Notification';
 import TenureNavigation from './TenureNavigation';
 import LinearLoader from '../Common/Loader';
-import { AppBar, Toolbar, IconButton, Drawer, Box, Typography, Tooltip } from '@material-ui/core';
+import { AppBar, Toolbar, IconButton, Drawer, Box, Typography, Tooltip, Dialog, DialogContent, DialogContentText, Slide } from '@material-ui/core';
 import {
 	clearLocalStorage,
 	getLocalStorageItem,
@@ -218,6 +218,10 @@ export default function Header(props) {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [askFeedbackStatus]);
 
+	const closeSignalRUpdateDialog = () => {
+		props.showRefreshSnackBar(false);
+	};
+
 	return (
 		<Fragment>
 			{userDetail && (
@@ -276,6 +280,30 @@ export default function Header(props) {
 						<DrawerList {...props} handleToggle={handleToggle} openGuidedMenu={openGuidedMenu} />
 					</Drawer>
 				</Fragment>
+			)}
+			{/* {props.showRefreshOptionSnackBar && props.currentRoute === '/unlock-me' && props.okrType === 'goal' && (
+				<Box className='refreshDashboard'>Refresh to see updates.</Box>
+			)} */}
+
+			{props.showRefreshOptionSnackBar && props.currentRoute === '/unlock-me' && props.okrType === 'goal' && (
+				<Dialog
+					className='search-dialog signalR'
+					open={true}
+					onClose={closeSignalRUpdateDialog}
+					aria-labelledby='responsive-dialog-title'
+					TransitionComponent={Slide}
+					transitionDuration={{ enter: 500, exit: 800 }}
+					BackdropProps={{ invisible: true }}
+				>
+					<DialogContent>
+						<DialogContentText>
+							<Typography variant='h4' className='signalR'>
+								{t('refreshUpdate')}
+							</Typography>
+							{/* <OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={handleDialogClose} /> */}
+						</DialogContentText>
+					</DialogContent>
+				</Dialog>
 			)}
 		</Fragment>
 	);
