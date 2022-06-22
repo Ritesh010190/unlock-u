@@ -746,6 +746,7 @@ export const OkrCard: React.FC<any> = (props) => {
 						addObjectiveCallback={props.addObjectiveCallback}
 						openTeamDetails={openTeamDetails}
 						setIsProgressUpdate={setIsProgressUpdate}
+						cardDashboard={cardDashboard}
 					/>
 				) : teamsOKRDetails && teamsOKRDetails.length === 0 ? (
 					<Box>No Teams Available</Box>

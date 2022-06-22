@@ -781,6 +781,14 @@ export const Goals: React.FC<any> = (props) => {
 		filterMyOkr(originalGoalList);
 	}, [cardDashboard, originalGoalList]);
 
+	useEffect(() => {
+		if (props.showRefreshOptionSnackBar) {
+			setTimeout(() => {
+				props.showRefreshSnackBar(false);
+			}, 4000);
+		}
+	}, [props.showRefreshOptionSnackBar]);
+
 	const filterMyOkr = (myOkrs: any) => {
 		let isFilter = 0;
 		if (Object.keys(cardDashboard).length) {
@@ -795,11 +803,6 @@ export const Goals: React.FC<any> = (props) => {
 			});
 			setMyGoalList(isFilter === 0 ? myOkrs : filteredArray);
 		}
-	};
-
-	const handleRefreshDashboard = () => {
-		fetchOkr(true);
-		props.showRefreshSnackBar(false);
 	};
 
 	return (
@@ -887,11 +890,6 @@ export const Goals: React.FC<any> = (props) => {
 			</Box>
 
 			{isGuidedTourShow === 'true' && <GuidedTour {...props} />}
-			{props.showRefreshOptionSnackBar && props.currentRoute === '/unlock-me' && props.okrType === 'goal' && (
-				<Box className='refreshDashboard'>
-					Refresh to get latest updates <span onClick={handleRefreshDashboard}>Refresh Now</span>
-				</Box>
-			)}
 		</Fragment>
 	);
 };
