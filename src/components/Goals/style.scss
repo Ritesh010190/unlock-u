@@ -1086,3 +1086,49 @@
 		cursor: pointer;
 	}
 }
+
+.search-dialog.signalR {
+	z-index: 9999 !important;
+	.MuiDialog-scrollPaper {
+		@include align-items(flex-start);
+		.MuiDialog-paper {
+			margin-top: 6em;
+			box-shadow: 0px 10px 30px rgba($color-primary2, 0.2);
+			border-radius: 4em;
+			.MuiDialogContent-root,
+			.MuiDialogContent-root:first-child {
+				padding: 0.625em 0.625em 0.625em 1.25em;
+				min-width: 250px;
+				p {
+					margin: 0;
+					font-weight: $font-weight-bold;
+					text-align: center;
+					display: block;
+					// @include flex;
+					// @include justify-content(space-between);
+					button {
+						min-width: 1.5em;
+						padding: 0;
+						height: 1.5em;
+						border-radius: 1.5em;
+						background: rgba($color-primary2, 0.5);
+						margin-left: 0.5em;
+						svg {
+							width: 10px;
+							path {
+								fill: $color-white;
+							}
+						}
+					}
+					&.signalR{
+						text-align: center;
+					}
+				}
+			}
+		}
+	}
+	.MuiBackdrop-root {
+		display: none;
+		background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.5) 42.02%);
+	}
+}

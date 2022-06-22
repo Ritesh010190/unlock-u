@@ -683,6 +683,7 @@ export default function Notification(props) {
 						color='secondary'
 						overlap='rectangular'
 						invisible={
+							!props.notificationHighLight &&
 							parseInt(props?.userUnreadNotificationResult.notificationCount) +
 							parseInt(props?.userUnreadNotificationResult.alertCount) ===
 							0

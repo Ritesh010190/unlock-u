@@ -778,6 +778,14 @@ export const Goals: React.FC<any> = (props) => {
 	}, [cardDashboard]);
 
 	useEffect(() => {
+		if (props.showRefreshOptionSnackBar) {
+			setTimeout(() => {
+				props.showRefreshSnackBar(false);
+			}, 4000);
+		}
+	}, [props.showRefreshOptionSnackBar]);
+
+	useEffect(() => {
 		filterMyOkr(originalGoalList);
 	}, [cardDashboard, originalGoalList]);
 
@@ -887,11 +895,6 @@ export const Goals: React.FC<any> = (props) => {
 			</Box>
 
 			{isGuidedTourShow === 'true' && <GuidedTour {...props} />}
-			{props.showRefreshOptionSnackBar && (
-				<Box className='refreshDashboard'>
-					Refresh to get latest updates <span onClick={handleRefreshDashboard}>Refresh Now</span>
-				</Box>
-			)}
 		</Fragment>
 	);
 };
