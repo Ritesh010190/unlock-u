@@ -56,6 +56,7 @@ import { WeeklyCheckIns } from '../WeeklyCheckIns';
 import OrganisationChart from '../OrganisationChart';
 import { AlignObjectiveIcon, ObjectiveIcon } from '../../../config/svg/MyGoalSvg';
 import { OKRButton } from '../../Common/OKRButton';
+import noRecordFound from '../../../images/search-placeholder.svg';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -1129,77 +1130,92 @@ export const OkrListing: React.FC<any> = (props) => {
 									<Typography className='no-record-max'>{t('pastCycleNotFoundText')}</Typography>
 								</Box>
 							) : (
-								<Box className='no-records-area '>
+								<Box
+									className={` ${
+										Object.keys(cardDashboard).length > 0 || props.alignmentFilterData.length > 0
+											? 'no-okr-area'
+											: 'no-records-area'
+									}`}
+								>
 									<Box className='no-record-message'>
-										<Box className='create-align-link-area'>
-											<Box
-												className='create-align-card create-new-obj-card'
-												onClick={(e) => {
-													showAddGoalForm(true);
-													setShowProgressCard(true);
-													scrollTo(e);
-												}}
-											>
-												<Box className='card-left'>
-													<ObjectiveIcon />
-													<Box>
-														<Typography variant='h2'>{t('createGoalLabel')}</Typography>
-														<Typography>{t('letsStartOKRMsg')}</Typography>
+										{Object.keys(cardDashboard).length > 0 || props.alignmentFilterData.length > 0 ? (
+											<>
+												<Typography variant='h2' component='h2'>
+													{t('noOkrFound')}
+												</Typography>
+												<img width='440' alt={t('globalSearchNoRecord')} src={noRecordFound} />
+											</>
+										) : (
+											<Box className='create-align-link-area'>
+												<Box
+													className='create-align-card create-new-obj-card'
+													onClick={(e) => {
+														showAddGoalForm(true);
+														setShowProgressCard(true);
+														scrollTo(e);
+													}}
+												>
+													<Box className='card-left'>
+														<ObjectiveIcon />
+														<Box>
+															<Typography variant='h2'>{t('createGoalLabel')}</Typography>
+															<Typography>{t('letsStartOKRMsg')}</Typography>
+														</Box>
+													</Box>
+													<Box className='card-right'>
+														<OKRButton
+															title={t('createGoalLabel')}
+															className='add-btn-white'
+															id='create-new-obj'
+															icon={<AddIconSvg />}
+														/>
 													</Box>
 												</Box>
-												<Box className='card-right'>
-													<OKRButton
-														title={t('createGoalLabel')}
-														className='add-btn-white'
-														id='create-new-obj'
-														icon={<AddIconSvg />}
-													/>
-												</Box>
-											</Box>
-											<Box
-												className={`create-align-card contribute-to-colleague-card ${
-													addContributorAnchorEl1 ? 'active' : ''
-												}`}
-												onClick={(e) => {
-													onHandleAddUserClick(e);
-												}}
-											>
-												<Box className='card-left'>
-													<AlignObjectiveIcon />
-													<Box>
-														<Typography variant='h2'>{t('contributeToColleague')}</Typography>
-														<Typography>{t('startAlignOKRMsg')}</Typography>
+												<Box
+													className={`create-align-card contribute-to-colleague-card ${
+														addContributorAnchorEl1 ? 'active' : ''
+													}`}
+													onClick={(e) => {
+														onHandleAddUserClick(e);
+													}}
+												>
+													<Box className='card-left'>
+														<AlignObjectiveIcon />
+														<Box>
+															<Typography variant='h2'>{t('contributeToColleague')}</Typography>
+															<Typography>{t('startAlignOKRMsg')}</Typography>
+														</Box>
+													</Box>
+													<Box className='card-right'>
+														<OKRButton
+															title={t('contributeToColleague')}
+															className='add-btn-white'
+															id='contri-to-collegue'
+															icon={<AddIconSvg />}
+														/>
 													</Box>
 												</Box>
-												<Box className='card-right'>
-													<OKRButton
-														title={t('contributeToColleague')}
-														className='add-btn-white'
-														id='contri-to-collegue'
-														icon={<AddIconSvg />}
-													/>
-												</Box>
-											</Box>
 
-											<SearchUserPopover
-												{...props}
-												popperAddClassName={'popperPosition'}
-												addContributorAnchorEl={addContributorAnchorEl1}
-												addContributorOpen={addContributorOpen1}
-												setAddContributorOpen={setAddContributorOpen1}
-												setAddContributorAnchorEl={setAddContributorAnchorEl1}
-												isCustomStyle={customStyle1}
-												onSelectedUser={onSelectedUser1}
-												popperAnchorOrigin={{
-													vertical: 'center',
-													horizontal: 'left',
-												}}
-												searchPlaceHolderText={t('SearchTeamColleague')}
-												handleSearchUserInputChange={handleSearchUserInputChange1}
-												isTeamSearch={true}
-												customId={'align-okr-src-field1'}
-											/>
-										</Box>
+												<SearchUserPopover
+													{...props}
+													popperAddClassName={'popperPosition'}
+													addContributorAnchorEl={addContributorAnchorEl1}
+													addContributorOpen={addContributorOpen1}
+													setAddContributorOpen={setAddContributorOpen1}
+													setAddContributorAnchorEl={setAddContributorAnchorEl1}
+													isCustomStyle={customStyle1}
+													onSelectedUser={onSelectedUser1}
+													popperAnchorOrigin={{
+														vertical: 'center',
+														horizontal: 'left',
+													}}
+													searchPlaceHolderText={t('SearchTeamColleague')}
+													handleSearchUserInputChange={handleSearchUserInputChange1}
+													isTeamSearch={true}
+													customId={'align-okr-src-field1'}
+												/>
+											</Box>
+										)}
 									</Box>
 								</Box>
 							)}
@@ -1682,6 +1698,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		} else {
 			setTabButtonFilter('directReport');
 		}
+		setShowProgressCard(false);
 	}, [tabValue]);
 
 	const addDirectReportSortBy = (value: any) => {
@@ -2039,8 +2056,11 @@ export const OkrListing: React.FC<any> = (props) => {
 						props.listOkrResult.myGoalOkrResponses &&
 						props.listOkrResult.myGoalOkrResponses.length > 0) ||
 						(showArchiveList && myArchiveGoalList && myArchiveGoalList.length > 0))) ||
-					showProgressCard) && <Dashboard cardDashboard={cardDashboard} handleCardClick={handleCardClick} {...props} />}
-
+					showProgressCard ||
+					Object.keys(cardDashboard).length > 0 ||
+					props.alignmentFilterData.length > 0) && (
+					<Dashboard cardDashboard={cardDashboard} handleCardClick={handleCardClick} {...props} />
+				)}
 			{((!goalDetail.showAttributeDrawer &&
 				props.listOkrSuccess !== 'pending' &&
 				(tabValue === 0 || tabValue === 2) &&

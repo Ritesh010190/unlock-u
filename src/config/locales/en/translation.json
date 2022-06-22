@@ -921,5 +921,7 @@
 	"pastCycleNotFoundText": "Nothing to see! You are viewing a past cycle where there were no OKRs created.",
 	"notAvailable": "not available",
 	"internalServer500": "We're experiencing an internal server problem. Please try again later or contact admin.",
-	"refreshUpdate": "Refresh to see updates."
+	"refreshUpdate": "Refresh to see updates.",
+	"notSameCycle": "The message you're accessing is from a previous cycle {{notSameCycle}}, please go to previous cycle from the top to view the message.",
+	"noOkrFound": "No OKRs found for the selected filter"
 }
