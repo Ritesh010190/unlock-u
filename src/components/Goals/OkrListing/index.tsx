@@ -432,39 +432,6 @@ export const OkrListing: React.FC<any> = (props) => {
 		}
 	};
 
-	const handleCloseModal1 = async (e: any, type: any) => {
-		if (type === 1) {
-			const data = {
-				year: currentYear,
-				cycle: currentCycleId,
-				employeeId: userDetail.employeeId,
-			};
-			try {
-				setModalProps({ open: false });
-				const response = await props.unlockRequest(data);
-				if (response.data.status === 200) {
-					setIsUnLockRequested(true);
-					enqueueSnackbar(response.data.messageList.unlockStatus, {
-						variant: 'success',
-						autoHideDuration: 5000,
-					});
-				} else {
-					enqueueSnackbar(t('unlockRequest'), {
-						variant: 'error',
-						autoHideDuration: 5000,
-					});
-				}
-			} catch (err) {
-				enqueueSnackbar(t('unlockRequest'), {
-					variant: 'error',
-					autoHideDuration: 5000,
-				});
-			}
-		}
-
-		setModalProps({ open: false, message: '' });
-	};
-
 	const reorder = (list: any, startIndex: number, endIndex: number) => {
 		const result = Array.from(list);
 		const [removed] = result.splice(startIndex, 1);
@@ -2231,7 +2198,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				<AlertDialog
 					module={modalProps.module ? modalProps.module : 'user'}
 					message={modalProps.message}
-					handleCloseModal={handleCloseModal1}
+					handleCloseModal={handleCloseModal}
 					modalOpen={modalProps.open}
 					isCancel={modalProps.isCancel || false}
 				/>
