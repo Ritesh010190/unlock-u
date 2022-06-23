@@ -784,6 +784,14 @@ export const Goals: React.FC<any> = (props) => {
 	}, [cardDashboard]);
 
 	useEffect(() => {
+		if (props.showRefreshOptionSnackBar) {
+			setTimeout(() => {
+				props.showRefreshSnackBar(false);
+			}, 4000);
+		}
+	}, [props.showRefreshOptionSnackBar]);
+
+	useEffect(() => {
 		filterMyOkr(originalGoalList);
 	}, [cardDashboard, originalGoalList]);
 
