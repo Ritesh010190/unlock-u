@@ -2132,6 +2132,7 @@ export const OkrListing: React.FC<any> = (props) => {
 								setIsTabChanged={setIsTabChanged}
 								addObjectiveCallback={addObjectiveCallback}
 								cardDashboard={cardDashboard}
+								showApiMsgs={showApiMsgs}
 								
 							/>
 						</OkrTabPanel>

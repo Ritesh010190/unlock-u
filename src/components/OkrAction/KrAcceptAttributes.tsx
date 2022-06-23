@@ -275,6 +275,10 @@ export const KrAcceptAttributes: React.FC<any> = (props) => {
 				setAcceptModalProps({ open: false, type: '', message: '', module: '' });
 				showApiMsgs(response?.data?.messageList?.Result, 'success');
 				fetchOkr();
+				if (isAlignment) {
+					const endpoint = `empId=${loggedInUserDetail && loggedInUserDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
+					props.getAlignmentList(endpoint);
+				}
 			} else if (response && response.data.status === Enums.STATUS_BAD_REQUEST) {
 				const errorMessages = Object.values(response?.data?.messageList);
 				if (errorMessages && errorMessages.length > 0) {
