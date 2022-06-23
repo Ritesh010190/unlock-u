@@ -27,6 +27,7 @@ interface UserAvatarGroupProps {
 	helpText?: any;
 	isOnHoverVisible?: Boolean;
 	isDisabled?: boolean;
+	totalMembers?: number;
 }
 
 export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
@@ -38,6 +39,7 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 		assignedUserDetails,
 		isOnHoverVisible = true,
 		isDisabled,
+		totalMembers = 0,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -50,11 +52,22 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 		setAnchorEl(null);
 	};
 	const { t } = useTranslation();
+	const handleClass = () => {
+		if (totalMembers - (max - 1) > 9 && totalMembers - (max - 1) < 99) {
+			return 'user-total-no two-digit';
+		} else if (totalMembers - (max - 1) > 99 && totalMembers - (max - 1) < 999) {
+			return 'user-total-no three-digit';
+		} else if (totalMembers - (max - 1) > 999) {
+			return 'user-total-no four-digit';
+		} else {
+			return 'user-total-no';
+		}
+	};
 	return (
 		<Box className='assign-users'>
 			<Box className='assign-users-inner'>
 				<Box
-					className='user-avatar-group'
+					className={`user-avatar-group ${totalMembers ? handleClass() : ''}`}
 					aria-haspopup='true'
 					aria-owns={open ? 'mouse-over-popover' : undefined}
 					onMouseOver={isOnHoverVisible && handleOpen}
@@ -62,24 +75,31 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 				>
 					{/**avatar for no user added **/}
 					{assignedUserDetails && assignedUserDetails.length ? (
-						<AvatarGroup
-							max={max || 6}
-							className={`assign-user-list ${assignedUserDetails.length - (max - 1) > 9 ? 'not-two-digit' : ''}`}
-						>
-							{assignedUserDetails.map((item: AssignedUserDetailsProps) => (
-								<Avatar
-									className={assignedUserDetails.length <= 6 ? 'removeBlue' : ''}
-									key={`user-icon-${item.employeeId}`}
-									src={item.imagePath || ''}
-								>
-									{getUserName({
-										firstName: item.firstName || '',
-										lastName: item.lastName || '',
-										fullName: item.fullName || '',
-									})}
-								</Avatar>
-							))}
-						</AvatarGroup>
+						<>
+							<AvatarGroup
+								max={max || 6}
+								className={`assign-user-list ${assignedUserDetails.length - (max - 1) > 9 ? 'not-two-digit' : ''}`}
+							>
+								{assignedUserDetails.map((item: AssignedUserDetailsProps) => (
+									<Avatar
+										className={assignedUserDetails.length <= 6 ? 'removeBlue' : ''}
+										key={`user-icon-${item.employeeId}`}
+										src={item.imagePath || ''}
+									>
+										{getUserName({
+											firstName: item.firstName || '',
+											lastName: item.lastName || '',
+											fullName: item.fullName || '',
+										})}
+									</Avatar>
+								))}
+							</AvatarGroup>
+							{totalMembers > 0 && totalMembers > 6 && (
+								<Box className={`total-member-count ${totalMembers - (max - 1) > 9 ? 'not-two-digit' : ''}`}>
+									+{totalMembers - (max - 1)}
+								</Box>
+							)}
+						</>
 					) : (
 						<Avatar className='user-avatar user-avatar-placeholder' key={`user-icon`}>
 							<AvtarPlaceholderIcon />

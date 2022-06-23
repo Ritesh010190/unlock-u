@@ -7,13 +7,13 @@ import {
 	ClickAwayListener,
 	List,
 	ListItem,
-	ListItemAvatar,
 	ListItemText,
 	Button,
 	Tooltip,
+	Box,
 } from '@material-ui/core';
 import { AddIconSvg } from '../../../config/svg/CommonSvg';
-import { AlignObjectiveIcon, AllOkrsIcon } from '../../../config/svg/MyGoalSvg';
+import { AlignObjectiveIcon, ObjectiveIcon } from '../../../config/svg/MyGoalSvg';
 import { SearchUserPopover } from '../../Common/SearchUserPopover';
 import { USER_VIEW, HOME } from '../../../config/app-url';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
@@ -131,8 +131,21 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 				{({ TransitionProps }) => (
 					<Grow {...TransitionProps}>
 						<Paper>
+							<Box className='connnector-icon'></Box>
 							<ClickAwayListener onClickAway={() => closePopup()}>
 								<List>
+									<ListItem
+										className='set-new-goal'
+										id='create-new-okr'
+										onClick={(e) => {
+											closePopup();
+											showAddGoalForm(true);
+											scrollTo(e);
+										}}
+									>
+										<ObjectiveIcon />
+										<ListItemText primary={t('createGoalLabel')} />
+									</ListItem>
 									<ListItem
 										className='align-to-colleague'
 										id='align-to-colleague'
@@ -143,18 +156,6 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 									>
 										<AlignObjectiveIcon />
 										<ListItemText primary={t('contributeToColleague')} />
-									</ListItem>
-									<ListItem
-										className='set-new-goal'
-										id='create-new-okr'
-										onClick={(e) => {
-											closePopup();
-											showAddGoalForm(true);
-											scrollTo(e);
-										}}
-									>
-										<AllOkrsIcon />
-										<ListItemText primary={t('createGoalLabel')} />
 									</ListItem>
 								</List>
 							</ClickAwayListener>

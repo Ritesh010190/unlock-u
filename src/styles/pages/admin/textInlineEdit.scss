@@ -168,9 +168,9 @@ body.admin-body-class {
 				background: rgba(239, 239, 239, 0.5);
 				@include border-radius(6px 6px 0px 6px);
 				border: 1.4px solid $color-primary1;
-				-moz-box-shadow: 0px 0px 5px $color-primary1-light3, inset 0px 0px 5px $color-primary1-light2;
-				-webkit-box-shadow: 0px 0px 5px $color-primary1-light3, inset 0px 0px 5px $color-primary1-light2;
-				box-shadow: 0px 0px 5px $color-primary1-light3, inset 0px 0px 5px $color-primary1-light2;
+				-moz-box-shadow: 0px 0px 5px rgba($color-primary1, 0.5), inset 0px 0px 5px rgba($color-primary1, 0.35);
+				-webkit-box-shadow: 0px 0px 5px rgba($color-primary1, 0.5), inset 0px 0px 5px rgba($color-primary1, 0.35);
+				box-shadow: 0px 0px 5px rgba($color-primary1, 0.5), inset 0px 0px 5px rgba($color-primary1, 0.35);
 				.MuiInputBase-input {
 					padding: 2px 0px 2px;
 					min-height: 23px;
@@ -178,9 +178,9 @@ body.admin-body-class {
 				}
 				&.Mui-focused {
 					border: 1.4px solid $color-primary1;
-					-moz-box-shadow: 0px 0px 5px $color-primary1-light3, inset 0px 0px 5px $color-primary1-light2;
-					-webkit-box-shadow: 0px 0px 5px $color-primary1-light3, inset 0px 0px 5px $color-primary1-light2;
-					box-shadow: 0px 0px 5px $color-primary1-light3, inset 0px 0px 5px $color-primary1-light2;
+					-moz-box-shadow: 0px 0px 5px rgba($color-primary1, 0.5), inset 0px 0px 5px rgba($color-primary1, 0.35);
+					-webkit-box-shadow: 0px 0px 5px rgba($color-primary1, 0.5), inset 0px 0px 5px rgba($color-primary1, 0.35);
+					box-shadow: 0px 0px 5px rgba($color-primary1, 0.5), inset 0px 0px 5px rgba($color-primary1, 0.35);
 				}
 			}
 			.MuiFormHelperText-root {

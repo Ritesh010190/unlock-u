@@ -64,7 +64,7 @@
 			p {
 				font-size: $font-size-h6;
 				line-height: $line-height5;
-				color: $color-primary2-light5;
+				color: rgba($color-primary2, 0.5);
 				font-style: italic;
 				font-weight: $font-weight-bold;
 			}
@@ -342,7 +342,7 @@
 				.saving-changes {
 					text-transform: uppercase;
 					font-weight: $font-weight-bold;
-					color: $color-primary2-light5;
+					color: rgba($color-primary2, 0.5);
 					@include flex;
 					@include align-items(center);
 					padding-top: 5px;

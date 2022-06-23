@@ -149,9 +149,9 @@ export const Goals: React.FC<any> = (props) => {
 				setDashboardDetails(props.listOkrResult);
 				setIsUnLockRequested(props.listOkrResult.isUnLockRequested);
 				const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
-				if (props.listOkrResult.isDeltaVisible) {
-					props.getDeltaScore(data, false);
-				}
+				// if (props.listOkrResult.isDeltaVisible) {
+				// 	props.getDeltaScore(data, false);
+				// }
 				if (!getLocalStorageItem('recentCalled')) {
 					props.getRecentContributordDetail(data, false);
 				}
@@ -795,6 +795,14 @@ export const Goals: React.FC<any> = (props) => {
 		filterMyOkr(originalGoalList);
 	}, [cardDashboard, originalGoalList]);
 
+	useEffect(() => {
+		if (props.showRefreshOptionSnackBar) {
+			setTimeout(() => {
+				props.showRefreshSnackBar(false);
+			}, 4000);
+		}
+	}, [props.showRefreshOptionSnackBar]);
+
 	const filterMyOkr = (myOkrs: any) => {
 		let isFilter = 0;
 		if (Object.keys(cardDashboard).length) {
@@ -809,11 +817,6 @@ export const Goals: React.FC<any> = (props) => {
 			});
 			setMyGoalList(isFilter === 0 ? myOkrs : filteredArray);
 		}
-	};
-
-	const handleRefreshDashboard = () => {
-		fetchOkr(true);
-		props.showRefreshSnackBar(false);
 	};
 
 	return (

@@ -12,7 +12,7 @@
 			// @include transition(1s);
 			transition: all 1s ease !important;
 			&:hover {
-				@include box-shadow(0px 10px 30px $color-primary2-light3);
+				@include box-shadow(0px 10px 30px rgba($color-primary2, 0.2));
 			}
 		}
 	}
@@ -25,11 +25,11 @@
 	@include flex;
 	flex-direction: column;
 	@include justify-content(space-between);
-	@include box-shadow(0px 0px 5px $color-primary2-light2);
+	@include box-shadow(0px 0px 5px rgba($color-primary2, 0.1));
 	border: 1.4px solid $color-border-tile;
 
 	&.feedbackDrawer {
-		@include box-shadow(0px 0px 0px $color-primary2-light2);
+		@include box-shadow(0px 0px 0px rgba($color-primary2, 0.1));
 		min-height: auto;
 		margin-top: 0;
 		.okr-tabpanel-card-top {
@@ -306,13 +306,13 @@
 			@include transition-default;
 			min-height: 32px;
 			&:hover {
-				@include box-shadow(0px 10px 30px $color-primary2-light3);
+				@include box-shadow(0px 10px 30px rgba($color-primary2, 0.2));
 			}
 			&.all-teams-btn {
 				background: $color-white;
 				border: 1.4px solid $color-input-fieldLight1;
 				&.active {
-					@include box-shadow(5px 8px 24px $color-primary2-light3);
+					@include box-shadow(5px 8px 24px rgba($color-primary2, 0.2));
 				}
 			}
 			&.team-btn {
@@ -321,7 +321,7 @@
 				//color: $otherColor38;
 				//background: $otherColor39;
 				&.active {
-					@include box-shadow(0px 10px 30px $color-primary2-light3);
+					@include box-shadow(0px 10px 30px rgba($color-primary2, 0.2));
 				}
 				.percentage {
 					padding: 7px;
@@ -361,7 +361,7 @@
 /**OKR Popover(list of OKR & KR)**/
 .okr-popover-dropdown {
 	//background: $color-white;
-	//box-shadow: 0px 0px 30px $color-primary2-light2;
+	//box-shadow: 0px 0px 30px rgba($color-primary2, 0.1);
 	//border-radius: 0.375em;
 	//min-width: 480px;
 	//max-width: 480px;
@@ -378,7 +378,7 @@
 	}
 	.okr-popover-dropdown-wrap {
 		background: $color-white;
-		box-shadow: 0px 0px 30px $color-primary2-light2;
+		box-shadow: 0px 0px 30px rgba($color-primary2, 0.1);
 		border-radius: 0.375em;
 		min-width: 480px;
 		max-width: 480px;
@@ -511,7 +511,7 @@
 			position: absolute;
 			top: -9px;
 			font-size: 10px;
-			color: $color-primary2-light5;
+			color: rgba($color-primary2, 0.5);
 			//opacity: 0.5;
 			padding-right: 0.5em;
 			padding-left: 0.5em;
@@ -574,7 +574,7 @@
 	@include flex;
 	.MuiTypography-body1 {
 		text-transform: uppercase;
-		//color: $color-primary2-light6;
+		//color: rgba($color-primary2, 0.7);
 		font-weight: $font-weight-bold;
 		font-size: $font-size-subtitle2;
 		line-height: 1.6;
@@ -618,4 +618,129 @@
 .no-record-max {
 	max-width: 430px;
 	margin: 0 auto !important;
+}
+/** no-record css **/
+.no-okr-area {
+	text-align: center;
+	h2 {
+		margin-bottom: 0.5em;
+	}
+}
+.team-okr-no-record {
+	margin-top: 2em;
+}
+.no-records-area {
+	@include flex;
+	@include justify-content(center);
+	padding: 100px 60px;
+	min-height: calc(100vh - 165px);
+	background-image: url(../images/blank-screen-bg2.svg), url(../images/blank-screen-bg.svg);
+	background-position: left bottom, center bottom;
+	background-repeat: no-repeat, no-repeat;
+	.no-record-message {
+		@include flex;
+		flex-direction: column;
+		@include align-items(center);
+		.MuiTypography-h2 {
+			padding-bottom: 0.25em;
+			margin-bottom: 0;
+		}
+		.get-started-card {
+			padding: 1em 1em 0.875em;
+			margin-top: 2.25em;
+			max-width: 450px;
+			@include flex;
+			@include align-items(center);
+			background: $color-white;
+			border: 1.4px solid $color-border-tile;
+			@include border-radius(6px);
+			.add-user-img {
+				margin: 0 14px -22px -50px;
+			}
+			.MuiTypography-h4 {
+				padding-bottom: 0.375em;
+				color: rgba($color-primary2, 0.7);
+			}
+			.MuiLink-root {
+				@include flex;
+				@include align-items(center);
+				text-transform: uppercase;
+				color: $color-primary1;
+				font-size: $font-size-h6;
+				font-weight: $font-weight-bold;
+				text-decoration: none;
+				svg {
+					margin-right: 0.25em;
+				}
+			}
+		}
+		.or-separator {
+			margin: 1.875em 0;
+			padding: 0 50px;
+			position: relative;
+			opacity: 0.5;
+			&:before,
+			&:after {
+				content: '';
+				position: absolute;
+				top: 10px;
+				width: 40px;
+				height: 2px;
+				background: $color-secondary1;
+			}
+			&:before {
+				left: 0;
+			}
+			&:after {
+				right: 0;
+			}
+		}
+		.create-align-link-area {
+			margin-top: 30px;
+			@include flex;
+			.create-align-card {
+				max-width: 385px;
+				padding: 30px;
+				margin: 0 15px;
+				@include flex;
+				@include align-items(center);
+				background: $color-white;
+				border: 1.4px solid #cde4ef;
+				@include border-radius(6px);
+				cursor: pointer;
+				.card-left {
+					margin-right: 30px;
+					@include flex;
+					@include align-items(flex-start);
+					svg {
+						margin-right: 0.5em;
+						margin-top: -3px;
+					}
+				}
+				.MuiTypography-body1 {
+					font-size: $font-size-h5;
+					line-height: $line-height3;
+				}
+				&:hover {
+					@include box-shadow(2px 0px 10px rgba(41, 41, 41, 0.12));
+					.add-btn-white {
+						background: $color-primary1;
+						svg {
+							path {
+								fill: $color-white;
+							}
+						}
+					}
+				}
+				&.active {
+					border: 1.4px solid $color-primary1;
+				}
+			}
+		}
+	}
+}
+.unlock-me-wrapper {
+	.no-records-area {
+		//min-height: calc(100vh - 124px);
+	}
 }

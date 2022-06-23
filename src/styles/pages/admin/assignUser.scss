@@ -6,6 +6,28 @@
 		width: 100%;
 		.user-avatar-group {
 			margin-right: 0.625em;
+			position: relative;
+			&.user-total-no {
+				.assign-user-list {
+					.MuiAvatarGroup-avatar {
+						&:nth-child(6) {
+							opacity: 0;
+						}
+						&.removeBlue:nth-child(6) {
+							opacity: 1;
+						}
+					}
+				}
+			}
+			&.two-digit {
+				padding-right: 8px;
+			}
+			&.three-digit {
+				padding-right: 14px;
+			}
+			&.four-digit {
+				padding-right: 20px;
+			}
 			.user-avatar {
 				border: none;
 				width: 30px;
@@ -78,6 +100,33 @@
 							border: 0px;
 						}
 					}
+				}
+			}
+			/**total member list**/
+			.total-member-count {
+				width: 18px;
+				height: 18px;
+				background-color: $color-primary1;
+				color: $color-white;
+				z-index: 8 !important;
+				font-size: $font-size-subtitle2;
+				line-height: 18px;
+				font-weight: $font-weight-bold;
+				border: none;
+				display: inline-block;
+				@include border-radius(100%);
+				position: absolute;
+				left: 110px;
+				top: 6px;
+				text-align: center;
+				&.not-two-digit {
+					@include border-radius(168px);
+					padding: 0 5px;
+					width: auto;
+					height: 18px;
+					margin-top: 1px;
+					border: 0px;
+					display: inline-block;
 				}
 			}
 		}

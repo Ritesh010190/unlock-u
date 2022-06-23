@@ -1,5 +1,6 @@
 @import '../../../styles/sass-utils/variables';
 .content-header {
+	padding: 2em 3%;
 	.content-header-left {
 		@include flex;
 		@include align-items(center);
@@ -15,6 +16,10 @@
 		padding-bottom: 0;
 		background: $color-border-tileLight1;
 		.content-header-wrap {
+			width: 100%;
+			@include flex;
+			@include align-items(center);
+			@include justify-content(space-between);
 			position: relative;
 			min-height: 60px;
 			&:after {

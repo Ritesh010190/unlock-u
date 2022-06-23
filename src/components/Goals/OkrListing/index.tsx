@@ -1,5 +1,16 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { Box, Button, MenuItem, Select, Tooltip, Typography } from '@material-ui/core';
+import {
+	Box,
+	Button,
+	MenuItem,
+	Select,
+	Tooltip,
+	Typography,
+	Popper,
+	Grow,
+	Paper,
+	ClickAwayListener,
+} from '@material-ui/core';
 import clone from 'clone';
 import { useSnackbar } from 'notistack';
 import { OkrListingHead } from './OkrListHead';
@@ -22,9 +33,10 @@ import {
 	getCurrencyIcon,
 	contributorObject,
 	nextOKRObjectToEdit,
+	GAevent,
 } from '../../../config/utils';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
-import { LockIcon } from '../../../config/svg/CommonSvg';
+import { AddIconSvg, LockIcon } from '../../../config/svg/CommonSvg';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
 import PersonalFeedbackMenu from '../../PersonalFeedback';
 import { CreateAlignOkr } from '../../OkrAction/CreateAlignOkr';
@@ -35,13 +47,16 @@ import { OkrListingTabs, OkrTabPanel } from './OkrListingTabs';
 import { Dashboard } from '../../Dashboard';
 import { OkrCard } from '../OkrCard';
 import { DirectReportCard } from '../DirectReportCard';
-import { HOME } from '../../../config/app-url';
+import { HOME, USER_VIEW } from '../../../config/app-url';
 import { AlignmentMapFilter } from '../../AlignmentMap/AlignmentMapFilter';
 import { BecomeContributor } from '../../Common/assignment/BecomeContributor';
 import { checkPermission } from '../../../config/rolePermission';
 import { createOkrs } from '../../Admin/AdminConstant';
 import { WeeklyCheckIns } from '../WeeklyCheckIns';
 import OrganisationChart from '../OrganisationChart';
+import { AlignObjectiveIcon, ObjectiveIcon } from '../../../config/svg/MyGoalSvg';
+import { OKRButton } from '../../Common/OKRButton';
+import noRecordFound from '../../../images/search-placeholder.svg';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -90,9 +105,14 @@ export const OkrListing: React.FC<any> = (props) => {
 	const [showEditLoader, setShowEditLoader] = useState<any>({ status: '', id: 0 });
 	const [progressUpdated, setProgressUpdated] = useState<boolean>(false);
 	const [addContributorAnchorEl, setAddContributorAnchorEl] = useState<HTMLElement | null>(null);
+	const [addContributorAnchorEl1, setAddContributorAnchorEl1] = useState<HTMLElement | null>(null);
 	const [customStyle, setCustomStyle] = useState<Boolean>(false);
+	const [customStyle1, setCustomStyle1] = useState<Boolean>(false);
 	const [addContributorOpen, setAddContributorOpen] = useState<boolean>(false);
+	const [addContributorOpen1, setAddContributorOpen1] = useState<boolean>(false);
+	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const [openAddContributorDrawer, setOpenAddContributorDrawer] = useState<boolean>(false);
+	const [open, setOpen] = useState<boolean>(false);
 	const [selectedContributorDetails, setSelectedContributorDetails] = useState<any>(contributorObject);
 	const [objectiveKRDetails, setObjectiveKRDetails] = useState<any>({ krDetails: null, okrDetails: null });
 	const [loader, setLoader] = useState<boolean>(false);
@@ -135,6 +155,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		type: null,
 		updatedDescription: null,
 	});
+	const [showProgressCard, setShowProgressCard] = useState<boolean>(false);
 	const [nextObjectToEdit, setNextEditedObjective] = useState<any>(nextOKRObjectToEdit);
 
 	const [alignedStatusData, setAlignedStatusData] = useState<any>({
@@ -700,7 +721,7 @@ export const OkrListing: React.FC<any> = (props) => {
 
 			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			props.getDashboardProgress(data, true);
-			props.getDeltaScore(data, false);
+			// props.getDeltaScore(data, false);
 			setProgressUpdated(true);
 		} else {
 			setShowEditLoader({ status: '', id: 0 });
@@ -906,7 +927,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	const handleBecomeAContributorClick = async (event: any, krDetails: any, okrDetails: any) => {
 		setObjectiveKRDetails({ krDetails: krDetails || null, okrDetails: okrDetails || null });
 		setCustomStyle(false);
-
+		setCustomStyle1(false);
 		const { objectiveName } = okrDetails;
 		const {
 			assignmentTypeId,
@@ -954,7 +975,9 @@ export const OkrListing: React.FC<any> = (props) => {
 			isAddedNew: true,
 		});
 		setAddContributorAnchorEl(null);
+		setAddContributorAnchorEl1(null);
 		setAddContributorOpen(false);
+		setAddContributorOpen1(false);
 		setOpenAddContributorDrawer(true);
 		setBecomeAContributor(true);
 	};
@@ -962,20 +985,38 @@ export const OkrListing: React.FC<any> = (props) => {
 	const handleAddUserClick = (event: any, krDetails: any, okrDetails: any) => {
 		setObjectiveKRDetails({ krDetails: krDetails || null, okrDetails: okrDetails || null });
 		setCustomStyle(false);
+		setCustomStyle1(false);
 		setAddContributorAnchorEl(addContributorAnchorEl ? null : event.currentTarget);
+		setAddContributorAnchorEl1(null);
 		setAddContributorOpen(true);
+		setAddContributorOpen1(false);
 		setBecomeAContributor(false);
 		setCurrentObjective(krDetails);
+	};
+
+	// const closePopup = () => {
+	// 	GAevent('OKRCreation', 'Clicked Create OKR', 'Create a new Objective');
+	// 	setAnchorEl(null);
+	// 	setOpen(false);
+	// };
+	const onHandleAddUserClick = (event: any) => {
+		setCustomStyle(false);
+		setCustomStyle1(false);
+		setAddContributorAnchorEl(null);
+		setAddContributorAnchorEl1(addContributorAnchorEl ? null : anchorEl || event.currentTarget);
+		setAddContributorOpen(false);
+		setAddContributorOpen1(true);
 	};
 
 	const getListing = () => {
 		//let okrList = showArchiveList ? myArchiveGoalList : myGoalList;
 		return (
 			<>
-				{(props.listOkrResult &&
+				{myGoalList.length > 0 &&
+				((props.listOkrResult &&
 					props.listOkrResult.myGoalOkrResponses &&
 					props.listOkrResult.myGoalOkrResponses.length > 0) ||
-				(showArchiveList && myArchiveGoalList && myArchiveGoalList.length > 0) ? (
+					(showArchiveList && myArchiveGoalList && myArchiveGoalList.length > 0)) ? (
 					<Fragment>
 						{showArchiveList && myArchiveGoalList.length > 0
 							? getListHeader()
@@ -1057,53 +1098,161 @@ export const OkrListing: React.FC<any> = (props) => {
 						</DragDropContext>
 					</Fragment>
 				) : props.listOkrSuccess === 'success' ? (
-					<Box className='welcome-content dashboard' id='welcome-id'>
-						{showAddGoal ? (
-							<Fragment>
-								<OkrListingHead showAddGoal={showAddGoal} />
-								<NoListFound showSkeleton={true} />
-							</Fragment>
-						) : currentUser ? (
-							<Box textAlign='center'>
-								<AnimatedIcon
-									className=''
-									width='516'
-									type='image/svg+xml'
-									alt='WelcomeImage'
-									imagePath={WelcomeImage}
-								/>
-								<Typography variant='h2'>{t('usersGoalNoDataMsg1')}</Typography>
-								<Typography>{t('usersGoalNoDataMsg2')}</Typography>
-							</Box>
-						) : (
-							<Box textAlign='center'>
-								<AnimatedIcon
-									className=''
-									width='516'
-									type='image/svg+xml'
-									alt='WelcomeImage'
-									imagePath={WelcomeImage}
-								/>
-								{prevCycleMsg ? (
-									<>
-										<Typography variant='h2'>{t('NoRecord')}</Typography>
-										<Typography className='no-record-max'>{t('pastCycleNotFoundText')}</Typography>
-									</>
-								) : (
-									<>
-										<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
-										<Typography>{t('myGoalNoDataMsg2')}</Typography>
-									</>
-								)}
-							</Box>
-						)}
-					</Box>
+					<>
+						<Box className='welcome-content dashboard' id='welcome-id'>
+							{showAddGoal ? (
+								<Fragment>
+									<OkrListingHead showAddGoal={showAddGoal} />
+									<NoListFound showSkeleton={true} />
+								</Fragment>
+							) : currentUser ? (
+								<Box textAlign='center'>
+									<AnimatedIcon
+										className=''
+										width='516'
+										type='image/svg+xml'
+										alt='WelcomeImage'
+										imagePath={WelcomeImage}
+									/>
+									<Typography variant='h2'>{t('usersGoalNoDataMsg1')}</Typography>
+									<Typography>{t('usersGoalNoDataMsg2')}</Typography>
+								</Box>
+							) : prevCycleMsg ? (
+								<Box textAlign='center'>
+									<AnimatedIcon
+										className=''
+										width='516'
+										type='image/svg+xml'
+										alt='WelcomeImage'
+										imagePath={WelcomeImage}
+									/>
+									<Typography variant='h2'>{t('NoRecord')}</Typography>
+									<Typography className='no-record-max'>{t('pastCycleNotFoundText')}</Typography>
+								</Box>
+							) : (
+								<Box
+									className={` ${
+										Object.keys(cardDashboard).length > 0 || props.alignmentFilterData.length > 0
+											? 'no-okr-area'
+											: 'no-records-area'
+									}`}
+								>
+									<Box className='no-record-message'>
+										{Object.keys(cardDashboard).length > 0 || props.alignmentFilterData.length > 0 ? (
+											<>
+												<Typography variant='h2' component='h2'>
+													{t('noOkrFound')}
+												</Typography>
+												<img width='440' alt={t('globalSearchNoRecord')} src={noRecordFound} />
+											</>
+										) : (
+											<Box className='create-align-link-area'>
+												<Box
+													className='create-align-card create-new-obj-card'
+													onClick={(e) => {
+														showAddGoalForm(true);
+														setShowProgressCard(true);
+														scrollTo(e);
+													}}
+												>
+													<Box className='card-left'>
+														<ObjectiveIcon />
+														<Box>
+															<Typography variant='h2'>{t('createGoalLabel')}</Typography>
+															<Typography>{t('letsStartOKRMsg')}</Typography>
+														</Box>
+													</Box>
+													<Box className='card-right'>
+														<OKRButton
+															title={t('createGoalLabel')}
+															className='add-btn-white'
+															id='create-new-obj'
+															icon={<AddIconSvg />}
+														/>
+													</Box>
+												</Box>
+												<Box
+													className={`create-align-card contribute-to-colleague-card ${
+														addContributorAnchorEl1 ? 'active' : ''
+													}`}
+													onClick={(e) => {
+														onHandleAddUserClick(e);
+													}}
+												>
+													<Box className='card-left'>
+														<AlignObjectiveIcon />
+														<Box>
+															<Typography variant='h2'>{t('contributeToColleague')}</Typography>
+															<Typography>{t('startAlignOKRMsg')}</Typography>
+														</Box>
+													</Box>
+													<Box className='card-right'>
+														<OKRButton
+															title={t('contributeToColleague')}
+															className='add-btn-white'
+															id='contri-to-collegue'
+															icon={<AddIconSvg />}
+														/>
+													</Box>
+												</Box>
+
+												<SearchUserPopover
+													{...props}
+													popperAddClassName={'popperPosition'}
+													addContributorAnchorEl={addContributorAnchorEl1}
+													addContributorOpen={addContributorOpen1}
+													setAddContributorOpen={setAddContributorOpen1}
+													setAddContributorAnchorEl={setAddContributorAnchorEl1}
+													isCustomStyle={customStyle1}
+													onSelectedUser={onSelectedUser1}
+													popperAnchorOrigin={{
+														vertical: 'center',
+														horizontal: 'left',
+													}}
+													searchPlaceHolderText={t('SearchTeamColleague')}
+													handleSearchUserInputChange={handleSearchUserInputChange1}
+													isTeamSearch={true}
+													customId={'align-okr-src-field1'}
+												/>
+											</Box>
+										)}
+									</Box>
+								</Box>
+							)}
+						</Box>
+					</>
 				) : (
 					<></>
 				)}
 			</>
 		);
 	};
+
+	const onSelectedUser1 = (selected: any, ref?: any) => {
+		if (Boolean(selected) && selected.length) {
+			if (selected.isLeaderClicked === true) {
+				setLocalStorageItem('currentUser', JSON.stringify(selected[0]));
+				props.resetOkr();
+				props.history.push(USER_VIEW);
+				props.updateRoute(USER_VIEW);
+			} else {
+				if (selected[0]?.searchType && selected[0]?.searchType === 2) {
+					setLocalStorageItem('currentSearchedTeam', JSON.stringify(selected[0]));
+					setLocalStorageItem('currentSearchedTeamId', JSON.stringify(selected[0].organisationId));
+					setLocalStorageItem('currentSearchedTeamData', JSON.stringify(selected[0]));
+					props.resetOkr();
+					props.history.push(HOME);
+					props.updateRoute(HOME);
+				} else {
+					setLocalStorageItem('currentUser', JSON.stringify(selected[0]));
+					props.resetOkr();
+					props.history.push(USER_VIEW);
+					props.updateRoute(USER_VIEW);
+				}
+			}
+		}
+	};
+
 	const onSelectedUser = async (selected: any) => {
 		if (Boolean(selected) && selected.length) {
 			const { objectiveName } = objectiveKRDetails && objectiveKRDetails.okrDetails;
@@ -1121,7 +1270,9 @@ export const OkrListing: React.FC<any> = (props) => {
 			if (isExist) {
 				setSelectedContributorDetails(contributorObject);
 				setAddContributorAnchorEl(null);
+				setAddContributorAnchorEl1(null);
 				setAddContributorOpen(false);
+				setAddContributorOpen1(false);
 				if (isExist.krStatusId === Enums.ONE) {
 					//Pending
 					enqueueSnackbar(`${t('pendingUserMessage')} ${getFullName(selectedUser)}`, {
@@ -1171,7 +1322,9 @@ export const OkrListing: React.FC<any> = (props) => {
 					isAddedNew: true,
 				});
 				setAddContributorAnchorEl(null);
+				setAddContributorAnchorEl1(null);
 				setAddContributorOpen(false);
+				setAddContributorOpen1(false);
 				setOpenAddContributorDrawer(true);
 				setKRAttrDateError(defaultKRDateError);
 			}
@@ -1185,6 +1338,14 @@ export const OkrListing: React.FC<any> = (props) => {
 			setCustomStyle(false);
 		} else {
 			setCustomStyle(true);
+		}
+	};
+
+	const handleSearchUserInputChange1 = (input: any, _searchUserRef: any) => {
+		if (input === '') {
+			setCustomStyle1(false);
+		} else {
+			setCustomStyle1(true);
 		}
 	};
 
@@ -1433,6 +1594,10 @@ export const OkrListing: React.FC<any> = (props) => {
 				if (response.data.status === 200) {
 					fetchDashboardProgress();
 					let updatedOkr = myGoalList.filter((okr: any) => okr.goalObjectiveId !== id);
+
+					if (updatedOkr.length === 0) {
+						setShowProgressCard(false);
+					}
 					setMyGoalList(updatedOkr);
 					showApiMsgs(response?.data?.messageList?.Result, 'success');
 				} else {
@@ -1533,6 +1698,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		} else {
 			setTabButtonFilter('directReport');
 		}
+		setShowProgressCard(false);
 	}, [tabValue]);
 
 	const addDirectReportSortBy = (value: any) => {
@@ -1720,6 +1886,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			setOpenTeamDetails(null);
 			currentDashboardTab(0);
 		}
+		setShowProgressCard(true);
 		showAddGoalForm(type);
 	};
 
@@ -1883,8 +2050,17 @@ export const OkrListing: React.FC<any> = (props) => {
 				props.dashboardProgressData.hasOwnProperty('avgScore') &&
 				!currentUser &&
 				!showArchiveList &&
-				tabValue === 0 && <Dashboard cardDashboard={cardDashboard} handleCardClick={handleCardClick} {...props} />}
-
+				tabValue === 0 &&
+				((myGoalList.length > 0 &&
+					((props.listOkrResult &&
+						props.listOkrResult.myGoalOkrResponses &&
+						props.listOkrResult.myGoalOkrResponses.length > 0) ||
+						(showArchiveList && myArchiveGoalList && myArchiveGoalList.length > 0))) ||
+					showProgressCard ||
+					Object.keys(cardDashboard).length > 0 ||
+					props.alignmentFilterData.length > 0) && (
+					<Dashboard cardDashboard={cardDashboard} handleCardClick={handleCardClick} {...props} />
+				)}
 			{((!goalDetail.showAttributeDrawer &&
 				props.listOkrSuccess !== 'pending' &&
 				(tabValue === 0 || tabValue === 2) &&
@@ -1956,6 +2132,7 @@ export const OkrListing: React.FC<any> = (props) => {
 								setIsTabChanged={setIsTabChanged}
 								addObjectiveCallback={addObjectiveCallback}
 								cardDashboard={cardDashboard}
+								
 							/>
 						</OkrTabPanel>
 						<OkrTabPanel value={tabValue} index={2}>

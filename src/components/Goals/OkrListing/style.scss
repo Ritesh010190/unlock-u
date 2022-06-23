@@ -322,12 +322,12 @@
 			@include transition-default;
 			background-color: $color-white;
 			@include border-radius(0.375em);
-			@include box-shadow(0px 0px 5px $color-primary2-light2);
+			@include box-shadow(0px 0px 5px rgba($color-primary2, 0.1));
 			border: 2px solid transparent;
 			cursor: pointer;
 			&:hover,
 			&.active-okr-list {
-				@include box-shadow(0px 10px 30px $color-primary2-light3);
+				@include box-shadow(0px 10px 30px rgba($color-primary2, 0.2));
 			}
 			.kebab-icon {
 				min-width: auto;
@@ -372,7 +372,7 @@
 								}
 							}
 							&:hover {
-								box-shadow: 0px 10px 30px $color-primary2-light3;
+								box-shadow: 0px 10px 30px rgba($color-primary2, 0.2);
 							}
 						}
 						&:hover {
@@ -820,10 +820,10 @@
 		@include align-items(center);
 	}
 	.my-obj-title-right {
-		opacity: 0;
+		// opacity: 0;
 		@include flex;
 		@include align-items(center);
-		pointer-events: none;
+		// pointer-events: none;
 		button {
 			margin-left: 1em;
 		}
@@ -859,7 +859,7 @@
 		padding-top: 0.3125em;
 		font-size: $font-size-h5;
 		font-style: italic;
-		color: $color-primary2-light5;
+		color: rgba($color-primary2, 0.5);
 		font-weight: $font-weight-bold;
 	}
 }
@@ -899,14 +899,14 @@
 			}
 		}
 		&.choose-txt {
-			color: $color-primary2-light5;
+			color: rgba($color-primary2, 0.5);
 			background: none !important;
 			line-height: 28px !important;
 			border-bottom: 1.4px solid $color-input-fieldLight1 !important;
 			padding: 0 0 0.375em !important;
 			position: relative;
 			.MuiTypography-root {
-				color: $color-primary2-light5 !important;
+				color: rgba($color-primary2, 0.5) !important;
 			}
 			&:after {
 				content: '';
@@ -989,7 +989,7 @@
 	.MuiButton-root.create-obj-btn {
 		font-weight: $font-weight-bold;
 		font-size: $font-size-h5;
-		color: $color-primary2-light5;
+		color: rgba($color-primary2, 0.5);
 		font-style: italic;
 		padding: 0px;
 		max-width: 219px;
@@ -1037,7 +1037,7 @@
 	z-index: 9990;
 	padding: 0.625em 0.625em 1.25em;
 	border-radius: 0.375em;
-	box-shadow: 0px 0.625em 1.875em $color-primary2-light3;
+	box-shadow: 0px 0.625em 1.875em rgba($color-primary2, 0.2);
 	background-color: $color-white;
 	min-width: 280px;
 	max-width: 280px;
@@ -1134,7 +1134,7 @@
 			text-align: right;
 			.MuiTypography-root {
 				font-size: 14px;
-				color: $color-primary2-light5;
+				color: rgba($color-primary2, 0.5);
 			}
 		}
 	}
@@ -1600,7 +1600,7 @@
 .okr-description-popup {
 	z-index: 9999;
 	background: $color-white;
-	box-shadow: 0px 10px 30px $color-primary2-light3;
+	box-shadow: 0px 10px 30px rgba($color-primary2, 0.2);
 	border-radius: 0.375em;
 	padding: 0.625em;
 	margin-top: 10px;
@@ -1700,7 +1700,7 @@
 				.task-box {
 					.MuiInputBase-root {
 						input {
-							color: $color-primary2-light5;
+							color: rgba($color-primary2, 0.5);
 							text-decoration: line-through;
 						}
 					}
@@ -1981,7 +1981,7 @@
 }
 .assigned-list {
 	.MuiPaper-rounded {
-		box-shadow: 0px 0px 30px $color-primary2-light2;
+		box-shadow: 0px 0px 30px rgba($color-primary2, 0.1);
 		opacity: 0.1;
 		border-radius: 6px;
 		margin-right: -1em;
@@ -2145,7 +2145,7 @@ span.text-name {
 		margin-top: 1em;
 		min-height: 102px;
 		border-radius: 0.375em;
-		box-shadow: 0px 0.625em 1.875em $color-primary2-light3;
+		box-shadow: 0px 0.625em 1.875em rgba($color-primary2, 0.2);
 		background-color: $color-white;
 		overflow: unset;
 		&:before {
@@ -2195,7 +2195,7 @@ span.text-name {
 		max-width: 65%;
 		font-size: $font-size-h5;
 		line-height: $line-height4;
-		color: $color-primary2-light6;
+		color: rgba($color-primary2, 0.7);
 		font-style: italic;
 		font-weight: $font-weight-bold;
 	}

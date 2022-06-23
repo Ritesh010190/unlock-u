@@ -115,6 +115,7 @@ export const PageHeader: React.FC<any> = (props) => {
 			wrapElement?.classList.remove('sticky-wrapelement');
 		}
 	};
+	
 	return (
 		<Fragment>
 			{/* {!showArchiveList && ( */}
@@ -129,7 +130,7 @@ export const PageHeader: React.FC<any> = (props) => {
 				{/* {listOkrSuccess === 'success' && ( */}
 				<Box className='content-header-wrap'>
 					<Box className='content-header-left'>
-						{!currentUser && (
+						{/* {!currentUser && (
 							<Fragment>
 								<Box className='header-title'>
 									<Typography variant='h2' className='my-name'>
@@ -140,13 +141,13 @@ export const PageHeader: React.FC<any> = (props) => {
 									</Typography>
 								</Box>
 							</Fragment>
-						)}
+						)} */}
 						{listOkrResult && currentUser && (
 							<PeopleHeader {...props} currentUser={currentUser} listOkrResult={listOkrResult} />
 						)}
 					</Box>
 					<Box className={`content-header-right ${props.showAddGoal ? 'create-form-display' : ''}`}>
-						{listOkrResult && listOkrResult.isLocked && !currentUser && (
+						{/* {listOkrResult && listOkrResult.isLocked && !currentUser && (
 							<Tooltip title={`${t('lockTooltipText')}`} arrow>
 								<Button
 									disabled={currentUser ? true : false}
@@ -157,18 +158,19 @@ export const PageHeader: React.FC<any> = (props) => {
 									<LockIcon />
 								</Button>
 							</Tooltip>
-						)}
+						)} */}
 						{listOkrResult && !currentUser ? (
-							<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
+							// <PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
+							<></>
 						) : (
 							<PersonalFeedbackAction {...props} loggedInUser={!currentUser} userDetail={userDetail} />
 						)}
 
-						{checkPermission(getPermissionResult.employeePermissions, createOkrs) ? (
+						{/* {checkPermission(getPermissionResult.employeePermissions, createOkrs) ? (
 							<CreateAlignOkr {...props} showAddGoalForm={showAddGoalForm} panelOpenFrom={HOME} />
 						) : (
 							<></>
-						)}
+						)} */}
 
 						{modalProps.open && (
 							<AlertDialog

@@ -65,9 +65,17 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 								: 'users-listing'
 						}
 					>
-						<Box className='userCount'>
-							<Typography variant='subtitle2'>{`(${assignedUser.length} ${t('membersLabel')})`}</Typography>
-						</Box>
+						{roleData && roleData.roleId > 0 ? (
+							<Box className='userCount'>
+								<Typography variant='subtitle2'>{`(${assignedUser.length} of ${roleData?.totalRecords} ${t(
+									'membersLabel'
+								)})`}</Typography>
+							</Box>
+						) : (
+							<Box className='userCount'>
+								<Typography variant='subtitle2'>{`(${assignedUser.length} ${t('membersLabel')})`}</Typography>
+							</Box>
+						)}
 
 						<Fragment>
 							<Box className='okr-list-panel-head'>

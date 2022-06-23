@@ -16,6 +16,8 @@ export const SearchUserPopover: React.FC<any> = (props) => {
 		searchPlaceHolderText,
 		addUserInRole,
 		customId,
+		popperTransformOrigin,
+		popperAnchorPosition,
 	} = props;
 	return (
 		<OKRPopover
@@ -30,6 +32,8 @@ export const SearchUserPopover: React.FC<any> = (props) => {
 			handlePopperClose={() => {}}
 			useCustomStyle={isCustomStyle}
 			popperAnchorOrigin={popperAnchorOrigin}
+			popperTransformOrigin={popperTransformOrigin}
+			popperAnchorPosition={popperAnchorPosition}
 			{...props}
 		>
 			<SearchUsers

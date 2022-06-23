@@ -196,7 +196,7 @@ export default function AdminNotification(props) {
 		e.stopPropagation();
 		if (type === 1) {
 			props.deleteNotification(notificationId);
-			const element = document.getElementById(`notification${notificationId}`);
+			const element = document.getElementById(`notification-${notificationId}`);
 			if (element) {
 				element.parentNode.removeChild(element);
 			}
@@ -296,7 +296,7 @@ export default function AdminNotification(props) {
 							0
 						}
 					>
-						{/* <NotificationIcon /> */}
+						<NotificationIcon />
 						<AnimatedIcon className='' width='16' type='image/svg+xml' alt='UserImage' imagePath={NotificationImage} />
 					</Badge>
 				</IconButton>

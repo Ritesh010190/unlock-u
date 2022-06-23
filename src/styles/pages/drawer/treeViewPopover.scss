@@ -2,7 +2,7 @@
 .tree-view-popover {
 	width: 400px;
 	background: $color-white;
-	box-shadow: 0px 0px 30px $color-primary2-light2;
+	box-shadow: 0px 0px 30px rgba($color-primary2, 0.1);
 	border-radius: 6px;
 	min-width: 470px;
 	z-index: 99999;
