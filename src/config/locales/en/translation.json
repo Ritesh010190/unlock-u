@@ -296,6 +296,7 @@
 	"privateGoalLabel": "Please select this only if you want to enable the \"Private Objectives\" feature",
 	"usersGoalNoDataMsg1": "No data could be fetched for this request",
 	"usersGoalNoDataMsg2": "It appears that the user is yet to create their Objectives",
+	"usersGoalNoDataMsg3": "No Objectives were created for this organisation",
 	"myGoalNoDataMsg1": "Setting Objectives is the first step towards success",
 	"myGoalNoDataMsg2": "Start aligning to Organizational Objectives",
 	"letsStartOKRMsg": "Let's start with your first Objective and Key Results",
