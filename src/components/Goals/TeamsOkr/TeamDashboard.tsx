@@ -177,25 +177,29 @@ export const TeamsDashboard: React.FC<any> = (props) => {
 						</Box>
 					</Box>
 					<Box className='okr-tabpanel-card-actions'>
-						{teamsOKRDetails.isDeltaVisible && teamsOKRDetails?.deltaProgress > 0 ? (
-							<Typography
-								variant='body2'
-								id='team-delta-prg-started'
-								className='progress-started'
-								onClick={handleProgressOpen}
-							>
-								<ProgressUpArrow />
-								{`${teamsOKRDetails?.deltaProgress}%`}
-							</Typography>
-						) : (
-							<Typography
-								id='team-delta-prg-not-started'
-								variant='body2'
-								className='progress-not-started progress-started'
-							>
-								<ProgressDownArrow />
-								{teamsOKRDetails?.deltaProgress}%
-							</Typography>
+						{teamsOKRDetails.isDeltaVisible && (
+							<>
+								{teamsOKRDetails?.deltaProgress > 0 ? (
+									<Typography
+										variant='body2'
+										id='team-delta-prg-started'
+										className='progress-started'
+										onClick={handleProgressOpen}
+									>
+										<ProgressUpArrow />
+										{`${teamsOKRDetails?.deltaProgress}%`}
+									</Typography>
+								) : (
+									<Typography
+										id='team-delta-prg-not-started'
+										variant='body2'
+										className='progress-not-started progress-started'
+									>
+										<ProgressDownArrow />
+										{teamsOKRDetails?.deltaProgress}%
+									</Typography>
+								)}
+							</>
 						)}
 						<TeamsPopperMenu
 							team={teamsOKRDetails}
