@@ -49,6 +49,7 @@ import {
 	changeOwnerData,
 	updateProgress,
 	unlockRequest,
+	getDashboardProgress,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import {
@@ -192,6 +193,7 @@ const mapDispatchToProps = (dispatch) =>
 			updateOnboardingCount,
 			getOnboardingCount,
 			updateCalloutPanel,
+			getDashboardProgress,
 		},
 		dispatch
 	);
