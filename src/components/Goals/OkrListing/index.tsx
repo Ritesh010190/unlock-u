@@ -245,6 +245,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				if (backUrl.teamDetails && teamDetails) {
 					setOpenTeamDetails(teamDetails);
 				}
+				removeLocalStorageItem('backUrl');
 			} else if (backUrl.tabToOpen && backUrl.tabToOpen === 'directReport') {
 				addAlignmentFilter([]);
 				setTabValue(2);
@@ -2132,7 +2133,6 @@ export const OkrListing: React.FC<any> = (props) => {
 								setIsTabChanged={setIsTabChanged}
 								addObjectiveCallback={addObjectiveCallback}
 								cardDashboard={cardDashboard}
-								
 							/>
 						</OkrTabPanel>
 						<OkrTabPanel value={tabValue} index={2}>
