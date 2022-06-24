@@ -1131,6 +1131,18 @@ export const OkrListing: React.FC<any> = (props) => {
 									<Typography variant='h2'>{t('NoRecord')}</Typography>
 									<Typography className='no-record-max'>{t('pastCycleNotFoundText')}</Typography>
 								</Box>
+							) : currentRoute === '/team-view' && listOkrResult.myGoalOkrResponses.length === 0 ? (
+								<Box textAlign='center'>
+									<AnimatedIcon
+										className=''
+										width='516'
+										type='image/svg+xml'
+										alt='WelcomeImage'
+										imagePath={WelcomeImage}
+									/>
+									<Typography variant='h2'>{t('usersGoalNoDataMsg1')}</Typography>
+									<Typography>{t('usersGoalNoDataMsg3')}</Typography>
+								</Box>
 							) : (
 								<Box
 									className={` ${
