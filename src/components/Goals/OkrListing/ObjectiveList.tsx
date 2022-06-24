@@ -524,6 +524,11 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				if (response === 'success') {
 					setNewKeyList([]);
 					setIsAddClicked(false);
+					if (props.teamsOkr) {
+						if (props.getMyTeamOKR) {
+							props.getMyTeamOKR(props.selectedTeam);
+						}
+					}
 				}
 			} else {
 				showApiMsgs(t('atLeast1KrMsg'), 'error');
