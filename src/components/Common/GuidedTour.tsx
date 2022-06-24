@@ -1,5 +1,5 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import ReactJoyride, { CallBackProps, STATUS, ACTIONS, EVENTS, Step, StoreHelpers } from 'react-joyride';
+import ReactJoyride, { STATUS, ACTIONS, EVENTS, StoreHelpers } from 'react-joyride';
 import { Box, Typography, Select, MenuItem, OutlinedInput } from '@material-ui/core';
 import { SelectArrow } from '../../config/svg/ArrowSvg';
 
@@ -186,11 +186,6 @@ export const GuidedTour: React.FC<any> = (props: any) => {
 				allSteps = allSteps.filter((item: any) => item.dataIndex !== 3);
 				setsteps(allSteps);
 			}
-
-			// if (listOkrResult.keyCount === 0) {
-			// 	allSteps = allSteps.filter((item: any) => item.dataIndex !== 2);
-			// 	setsteps(allSteps);
-			// }
 		}
 	}, [guidedTourData, filterGuidedTourData]);
 
@@ -225,11 +220,6 @@ export const GuidedTour: React.FC<any> = (props: any) => {
 				let checkOkrCount = checkIfUnlocked.filter((item: any) => item.guidedId !== 3);
 				setFilterGuidedTourData(checkOkrCount);
 			}
-
-			// if (!listOkrResult.keyCount) {
-			// 	let checkKeyCount = checkIfUnlocked.filter((item: any) => item.guidedId !== 2);
-			// 	setFilterGuidedTourData(checkKeyCount);
-			// }
 		}
 	}, [guidedTourData]);
 

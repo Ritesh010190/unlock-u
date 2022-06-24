@@ -42,6 +42,5 @@ describe('common actions', () => {
 	// });
 
 	// it('should get Organization Objective', () => {
-	// 	expect(actions.getOrganizationObjective({})).toEqual({});
 	// });
 });

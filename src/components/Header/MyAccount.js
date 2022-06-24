@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
+	Box,
 	Avatar,
 	ClickAwayListener,
 	MenuList,
@@ -9,6 +10,7 @@ import {
 	Grow,
 	IconButton,
 	Paper,
+	Tooltip,
 	Typography,
 	Link as MaterialLink,
 } from '@material-ui/core';
@@ -53,10 +55,11 @@ export default function MyAccount(props) {
 	};
 
 	const logoutUser = () => {
-		props.logoutAction();
+		const isAzureLogout = getLocalStorageItem('isAzureLogout');
 		clearLocalStorage();
 		sessionStorage.clear();
-		window.location.href = AZURE_LOGOUTURI;
+		window.location.href=isAzureLogout==="false"? window.location.origin +'/logout':AZURE_LOGOUTURI;
+		
 	};
 
 	const resetPFData = () => {
@@ -65,22 +68,25 @@ export default function MyAccount(props) {
 	};
 
 	return (
-		<div className='user-tab'>
-			<IconButton
-				className='profile-btn'
-				type='button'
-				ref={anchorRef}
-				aria-controls={open ? 'menu-list-grow' : undefined}
-				onClick={handleToggle}
-			>
-				{userDetail && userDetail.imagePath && userDetail.imagePath.trim() !== '' ? (
-					<Avatar src={userDetail.imagePath} />
-				) : userDetail && userDetail.firstName ? (
-					<Avatar>{getUserName(userDetail)}</Avatar>
-				) : (
-					<Avatar></Avatar>
-				)}
-			</IconButton>
+		<Box className='user-tab'>
+			<Tooltip title={t('meLabel')} arrow>
+				<IconButton
+					className='profile-btn'
+					type='button'
+					ref={anchorRef}
+					aria-controls={open ? 'menu-list-grow' : undefined}
+					onClick={handleToggle}
+					id='profile-btn'
+				>
+					{userDetail && userDetail.imagePath && userDetail.imagePath.trim() !== '' ? (
+						<Avatar className='avatar-type3' src={userDetail.imagePath} />
+					) : userDetail && userDetail.firstName ? (
+						<Avatar className='avatar-type3'>{getUserName(userDetail)}</Avatar>
+					) : (
+						<Avatar></Avatar>
+					)}
+				</IconButton>
+			</Tooltip>
 			<Popper className='my-account' open={open} anchorEl={anchorRef.current} transition>
 				{({ TransitionProps, placement }) => (
 					<Grow
@@ -90,7 +96,7 @@ export default function MyAccount(props) {
 						<Paper className=''>
 							<ClickAwayListener onClickAway={handleClose}>
 								<MenuList id='menu-list-grow'>
-									<MenuItem className='profile-btn' onClick={handleClose}>
+									<MenuItem className='profile-btn' onClick={handleClose} id='profile-link'>
 										<MaterialLink underline='none' to={'#'} onClick={() => setProfileOpen(true)}>
 											<ProfileIcon />
 											<Typography>{t('profile')}</Typography>
@@ -98,12 +104,12 @@ export default function MyAccount(props) {
 									</MenuItem>
 
 									{getLocalStorageItem('LoginAs') === 'user' && (
-										<MenuItem className='logout-btn pfeedback-btn' onClick={openPersonalFeedback}>
+										<MenuItem className='logout-btn pfeedback-btn' id='feedback-link' onClick={openPersonalFeedback}>
 											<PersonalFeedbackIcon />
 											<Typography>{t('myPF')}</Typography>
 										</MenuItem>
 									)}
-									<MenuItem className='logout-btn' onClick={logoutUser}>
+									<MenuItem className='logout-btn' onClick={logoutUser} id='logout-link'>
 										<LogoutIcon />
 										<Typography>{t('logout')}</Typography>
 									</MenuItem>
@@ -125,6 +131,6 @@ export default function MyAccount(props) {
 				/>
 			)}
 			{profileOpen && <Profile {...props} setProfileOpen={setProfileOpen} open={profileOpen} />}
-		</div>
+		</Box>
 	);
 }

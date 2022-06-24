@@ -1,6 +1,5 @@
 import React, { Fragment, useState } from 'react';
 import { Box, Avatar, Typography, Grow, Tooltip } from '@material-ui/core';
-import '../../styles/globalComponents.scss';
 import { LinkIcon, ProfileIcon } from '../../config/svg/CommonSvg';
 import { ProgressUpArrow } from '../../config/svg/ArrowSvg';
 import CircularProgress from '../OkrAction/CircularProgress';
@@ -12,7 +11,7 @@ import { ContributorsListPopover } from './ContributorsListPopover';
 import { AlignmentOkrListPopover } from './AlignmentOkrListPopover';
 
 export const OKRTabPanelCard: React.FC<any> = (props) => {
-	const { data, t, panelUsed, alignmentmapTab } = props;
+	const { data, t, panelUsed, alignmentmapTab, cardId } = props;
 	const directData = data.data ? data.data : data;
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -46,8 +45,8 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 				props.history.push(PEOPLEMAPS);
 				props.updateRoute(PEOPLEMAPS);
 			} else {
-				if (resp.data.entity) {
-					setLocalStorageItem('currentUser', JSON.stringify(resp.data.entity));
+				if (resp.data.entityList) {
+					setLocalStorageItem('currentUser', JSON.stringify(resp.data.entityList[0]));
 				}
 				props.resetOkr();
 				props.history.push(USER_VIEW);
@@ -80,6 +79,7 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 		<Fragment>
 			<Grow in={true} style={{ transformOrigin: '0 0 0' }} {...(true ? { timeout: 1500 } : {})}>
 				<Box
+					id={cardId || ''}
 					onClick={(e) => {
 						handleCardClick(e, directData);
 					}}
@@ -92,60 +92,63 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 					}`}
 				>
 					<Box className='okr-tabpanel-card-top'>
-						<Box className='user-info-details'>
-							{directData?.imagePath ? (
-								<Avatar
-									className='avatar-default'
-									alt={`${directData?.firstName} ${directData?.lastName}`}
-									src={directData?.imagePath}
-								/>
-							) : (
-								<Avatar className='avatar-default'>
-									{getUserName({
-										firstName: directData?.firstName,
-										lastName: directData?.lastName,
-										fullName: directData?.fullname,
-									})}
-								</Avatar>
-							)}
-
-							<Box className='user-info-text'>
-								<Typography variant='h4'>{`${directData?.firstName} ${directData?.lastName}`}</Typography>
-								{props.tabFilter !== 'ultracompact' && (
-									<Typography variant='body2'>{directData?.designation}</Typography>
-								)}
-
-								{props.panelUsed === ALIGNMENTMAPS ? (
-									<Typography
-										className='contribution-text'
-										variant='body2'
-										aria-owns={open ? 'mouse-over-popover' : undefined}
-										aria-haspopup='true'
-										onMouseOver={handleOpen}
-										onMouseLeave={handleClose}
-									>
-										<LinkIcon /> {directData?.contributions} Contribution(s)
-										<AlignmentOkrListPopover
-											{...props}
-											data={data?.data}
-											open={okropen}
-											setOpen={okrsetOpen}
-											anchorEl={okranchorEl}
-											setAnchorEl={setOkrAnchorEl}
-											directReportCard={true}
-											okrListKey={directData.directReportsObjectives}
-											scaleValue={scaleValue}
-											alignmentMapPopover={alignmentmapTab ? true : false}
-											popoverClassName={
-												alignmentmapTab ? 'okr-popover-dropdown scale-popover-dropdown' : 'okr-popover-dropdown'
-											}
-										/>
-									</Typography>
+						<Box className='user-info'>
+							<Box className='user-img'>
+								{directData?.imagePath ? (
+									<Avatar
+										className='avatar-default'
+										alt={`${directData?.firstName} ${directData?.lastName}`}
+										src={directData?.imagePath}
+									/>
 								) : (
-									<Typography className='contribution-text' variant='body2' aria-haspopup='true'>
-										<LinkIcon /> {directData?.contributions} Contribution(s)
-									</Typography>
+									<Avatar className='avatar-default'>
+										{getUserName({
+											firstName: directData?.firstName,
+											lastName: directData?.lastName,
+											fullName: directData?.fullname,
+										})}
+									</Avatar>
 								)}
+							</Box>
+							<Box className='user-info-details'>
+								<Box className='user-info-label'>
+									<Typography variant='h4'>{`${directData?.firstName} ${directData?.lastName}`}</Typography>
+									{props.tabFilter !== 'ultracompact' && (
+										<Typography variant='subtitle2'>{directData?.designation}</Typography>
+									)}
+
+									{props.panelUsed === ALIGNMENTMAPS ? (
+										<Typography
+											className='contribution-text'
+											variant='body2'
+											aria-owns={open ? 'mouse-over-popover' : undefined}
+											aria-haspopup='true'
+											onMouseOver={handleOpen}
+											onMouseLeave={handleClose}
+										>
+											<LinkIcon /> {directData?.contributions} Contribution(s)
+											<AlignmentOkrListPopover
+												{...props}
+												data={data?.data}
+												open={okropen}
+												setOpen={okrsetOpen}
+												anchorEl={okranchorEl}
+												setAnchorEl={setOkrAnchorEl}
+												directReportCard={true}
+												okrListKey={directData.directReportsObjectives}
+												scaleValue={scaleValue}
+												alignmentMapPopover={alignmentmapTab ? true : false}
+												popoverClassName={
+													alignmentmapTab ? 'okr-popover-dropdown scale-popover-dropdown' : 'okr-popover-dropdown'
+												}
+											/>
+										</Typography>
+									) : (
+										<Typography className='contribution-text' variant='body2' aria-haspopup='true'>
+											<LinkIcon /> {directData?.contributions} Contribution(s)
+										</Typography>
+									)}
+								</Box>
 							</Box>
 						</Box>
 						<Box className='okr-tabpanel-card-actions'>
@@ -209,11 +212,11 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 												(directData?.lastSevenDaysProgress > 0 ? (
 													<Typography variant='body2' className='progress-started' onClick={handleProgressOpen}>
 														<ProgressUpArrow />
-														{directData?.lastSevenDaysProgress}% Progress in last 7 Days
+														{directData?.lastSevenDaysProgress}% {t('progressLastSevenDays')}
 													</Typography>
 												) : (
 													<Typography variant='body2' className='progress-not-started'>
-														0% Progress in last 7 Days
+														0% {t('progressLastSevenDays')}
 													</Typography>
 												))
 											) : (
@@ -223,10 +226,10 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 									)}
 									<Box className='tabpanel-okr-counts'>
 										<Box className='okr-counts-text'>
-											<Typography variant='body2'>
+											<Typography variant='h6'>
 												{`${directData?.objectivesCount || directData?.objectiveCount || 0} ${t('objectives')}`}
 											</Typography>
-											<Typography variant='body2'>{`${directData?.keyResultCount} ${t('keyResults')}`}</Typography>
+											<Typography variant='h6'>{`${directData?.keyResultCount} ${t('keyResults')}`}</Typography>
 										</Box>
 									</Box>
 								</Box>
@@ -299,8 +302,12 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 								</Box>
 							</Box>
 							<Box className='user-count-txt'>
-								<ProfileIcon />
-								<Typography variant='body2'>{directData?.contributorsCount}</Typography>
+								<Tooltip title={t('contributorsLabel')} arrow>
+									<span>
+										<ProfileIcon />
+										<Typography variant='h6'>{directData?.contributorsCount}</Typography>
+									</span>
+								</Tooltip>
 							</Box>
 						</Box>
 					)}

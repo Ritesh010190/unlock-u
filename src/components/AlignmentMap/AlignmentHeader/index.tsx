@@ -1,8 +1,7 @@
 import React, { useState, Fragment, useEffect } from 'react';
-import { Box, Button, Link, Typography } from '@material-ui/core';
+import { Box, Button, Link, Tooltip, Typography } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
-import '../../../styles/globalComponents.scss';
 import './style.scss';
 import { useTranslation } from 'react-i18next';
 import { AlignmentMapTabPanel, AlignmentMapTabs } from './AlignmentMapTabs';
@@ -88,51 +87,6 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 		allUnread: 0,
 		teamUnread: 0,
 	});
-
-	const keyDetailObject = {
-		id: createUUID(),
-		goalKeyId: Enums.ZERO,
-		keyDescription: '',
-		keyNotes: '',
-		score: Enums.ZERO,
-		startDate: formatDate(new Date()),
-		dueDate: formatDate(currentCycleEndDate),
-		importedType: Enums.ZERO,
-		importedId: Enums.ZERO,
-		progress: Enums.ZERO,
-		source: Enums.ZERO,
-		contributors: [],
-		metricId: Enums.ZERO,
-		currencyId: Enums.ZERO,
-		startValue: Enums.ZERO,
-		targetValue: Enums.ZERO,
-		assignmentTypeId: Enums.TWO,
-		krStatusId: Enums.TWO,
-		goalStatusId: Enums.TWO,
-		isNewKey: true,
-		owner: userDetail?.employeeId || Enums.ZERO,
-	};
-	const goalDetailObject = {
-		goalObjectiveId: Enums.ZERO,
-		employeeId,
-		year,
-		isPrivate: false,
-		objectiveName: '',
-		objectiveDescription: '',
-		objectiveCycleId: currentCycleId,
-		startDate: formatDate(new Date()),
-		endDate: formatDate(currentCycleEndDate),
-		progress: Enums.ZERO,
-		source: Enums.ZERO,
-		sequence: Enums.ZERO,
-		goalStatusId: Enums.TWO,
-		goalTypeId: Enums.TWO,
-		myGoalsDetails: [],
-		showCurrentTarget: false,
-		metricName: '',
-		owner: userDetail?.employeeId || Enums.ZERO,
-		teamOkrRequests: [],
-	};
 
 	useEffect(() => {
 		window.addEventListener('scroll', scrollListHeader);
@@ -259,7 +213,9 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 		if (Boolean(kr) && findKrLength === 1 && kr.owner !== kr.employeeId) {
 			message = t('deleteConfirmationWithObjectiveOwner');
 		} else if (Boolean(kr) && findKrLength === 1 && kr.contributorCount === 0) {
-			message = t('keyAlignedObjective');
+			message = t('deleteConfirmationForAlignment', {
+				type: t('keyResult'),
+			});
 		} else if (Boolean(kr) && findKrLength === 1 && kr.contributorCount && kr.contributorCount > 0) {
 			message = t('deleteConfirmationWithKrcontributor');
 		} else if (Boolean(kr) && kr.contributorCount && kr.contributorCount > 0) {
@@ -335,179 +291,10 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 		setObjectiveModalProps(defaultModalProps);
 	};
 
-	const handleAcceptDrawerClose = async (event: any, type: String, orphanKRData: any) => {
-		event.preventDefault();
-		event.stopPropagation();
-		if (type === 'requestOneOnOne') {
-			const { contributors } = openDrawer.kr;
-			let sourceData = [];
-			if (contributors) {
-				sourceData = contributors && contributors.length > 0 && contributors.find((item: any) => item.isSource);
-			} else {
-				const { contributors } = openDrawer.okr;
-				sourceData = contributors && contributors.length > 0 && contributors.find((item: any) => item.isSource);
-			}
-			setFeedback({
-				open: true,
-				reqType: 4,
-				okr: openDrawer.okr,
-				kr: openDrawer.kr,
-				goalType: props.KRType === 'WithParent' ? 'kr' : 'okr',
-				goalId: props.KRType === 'WithParent' ? openDrawer.okr.goalObjectiveId : openDrawer.kr.goalKeyId,
-				sourceContributor: sourceData,
-				declineMessage: '',
-			});
-		} else if (type === 'close') {
-			if (isAcceptKRFormUpdated) {
-				setModalProps({
-					open: true,
-					type: 'AcceptKR',
-					message: t('unSavedItemAlert'),
-					module: 'user',
-				});
-			} else {
-				setIsAcceptKRFormUpdated(false);
-				setOpenDrawer({ open: false });
-				setModalProps(defaultModalProps);
-			}
-		} else {
-			const apiRequest = {
-				goalKeyId: orphanKRData?.goalKeyId || 0,
-				goalObjectiveId: orphanKRData?.goalObjectiveId || 0,
-				keyDescription: orphanKRData?.keyDescription || '',
-				objectiveName: orphanKRData?.objectiveName || '',
-				score: orphanKRData?.score || 0,
-				startDate: orphanKRData?.startDate || new Date(),
-				dueDate: orphanKRData?.dueDate || new Date(),
-				krStatusId: Enums.KR_STATUS_ACCEPTED,
-				importedType: orphanKRData?.importedType || 0,
-				importedId: orphanKRData?.importedId || 0,
-				progress: orphanKRData?.progress || 0,
-				source: orphanKRData?.source || 0,
-				startValue: orphanKRData?.startValue || 0,
-				targetValue: orphanKRData?.targetValue || 0,
-				assignmentTypeId: orphanKRData?.assignmentTypeId || 0,
-				krAssignerMessage: orphanKRData?.krAssignerMessage || '',
-				krAssigneeMessage: orphanKRData?.krAssigneeMessage || '',
-				currencyId: orphanKRData?.currencyId || 0,
-				currencyCode: orphanKRData?.currencyCode || '',
-				goalStatusId: Enums.TWO,
-				TeamId: orphanKRData?.TeamId ? orphanKRData?.TeamId : 0,
-				IsSelf: true,
-				Contributors: orphanKRData?.Contributors ? orphanKRData?.Contributors : [],
-				GoalTypeId: orphanKRData?.GoalTypeId
-					? orphanKRData?.GoalTypeId
-					: orphanKRData.goalTypeId
-					? orphanKRData.goalTypeId
-					: 2,
-			};
-			if (orphanKRData?.GoalTypeId === 1) {
-				apiRequest.IsSelf = false;
-			}
-			apiRequest.GoalTypeId = orphanKRData.goalTypeId ? orphanKRData.goalTypeId : 2;
-			setLoader(true);
-			setIsAcceptKRFormUpdated(false);
-			const response = await acceptKr(apiRequest);
-			setLoader(false);
-			if (response && response.data.status === Enums.STATUS_SUCCESS) {
-				setOpenDrawer({ open: false });
-				setModalProps(defaultModalProps);
-				enqueueSnackbar(response?.data?.messageList?.Result, {
-					variant: 'success',
-					autoHideDuration: 5000,
-				});
-				getAlignmentData();
-				setReloadTeam(true);
-			} else if (response && response.data.status === Enums.STATUS_BAD_REQUEST) {
-				const errorMessages = Object.values(response?.data?.messageList);
-				if (errorMessages && errorMessages.length > 0) {
-					errorMessages.forEach((item: any) =>
-						enqueueSnackbar(item, {
-							variant: 'error',
-							autoHideDuration: 5000,
-						})
-					);
-				}
-			} else if (response && response.data.status === Enums.STATUS_SERVER_ERROR) {
-				enqueueSnackbar(t('goalAddedFail'), {
-					variant: 'error',
-					autoHideDuration: 5000,
-				});
-			}
-		}
-	};
-
 	const resetDecline = () => {
 		setFeedback({ type: 0, open: false });
 		setOpenDrawer({ open: false });
 		setModalProps(defaultModalProps);
-	};
-	/** handle drawer close */
-	const handleDeclineDrawerClose = async (
-		event: any,
-		type: String,
-		orphanKRData: any,
-		declineMessage: any,
-		okr: any,
-		kr: any,
-		goalId: any,
-		goalType: any,
-		sourceContributor: any
-	) => {
-		event.preventDefault();
-		event.stopPropagation();
-		if (type === 'requestOneOnOne') {
-			setFeedback({ open: true, reqType: 4, okr, kr, goalType, goalId, sourceContributor, declineMessage });
-		} else if (type === 'close') {
-			if (declineMessage) {
-				setModalProps({
-					open: true,
-					type: 'DeclineKR',
-					message: t('unSavedItemAlert'),
-					module: 'user',
-				});
-			} else {
-				setOpenDrawer({ open: false });
-				setModalProps(defaultModalProps);
-			}
-		} else {
-			const declineMessageValue = clone(declineMessage);
-			const apiRequest = {
-				goalKeyId: orphanKRData?.goalKeyId || 0,
-				goalObjectiveId: orphanKRData?.goalObjectiveId || 0,
-				keyDescription: orphanKRData?.keyDescription || '',
-				objectiveName: orphanKRData?.objectiveName || '',
-				score: orphanKRData?.score || 0,
-				startDate: orphanKRData?.startDate || new Date(),
-				dueDate: orphanKRData?.dueDate || new Date(),
-				krStatusId: Enums.KR_STATUS_DECLINED,
-				importedType: orphanKRData?.importedType || 0,
-				importedId: orphanKRData?.importedId || 0,
-				progress: orphanKRData?.progress || 0,
-				source: orphanKRData?.source || 0,
-				startValue: orphanKRData?.startValue || 0,
-				targetValue: orphanKRData?.targetValue || 0,
-				assignmentTypeId: orphanKRData?.assignmentTypeId || 0,
-				krAssignerMessage: orphanKRData?.krAssignerMessage || '',
-				krAssigneeMessage: declineMessageValue || '',
-				currencyId: orphanKRData?.currencyId || 0,
-				currencyCode: orphanKRData?.currencyCode || '',
-				goalStatusId: Enums.TWO,
-			};
-			setLoader(true);
-			const response = await acceptKr(apiRequest);
-			setLoader(false);
-			if (response && response.data.status === Enums.STATUS_SUCCESS) {
-				setOpenDrawer({ open: false });
-				setModalProps(defaultModalProps);
-				showApiMsgs(response?.data?.messageList?.Result, 'success');
-				getAlignmentData();
-			} else if (response && response.data.status === Enums.STATUS_BAD_REQUEST) {
-				showErrorMsgWithObject(response);
-			} else if (response && response.data.status === Enums.STATUS_SERVER_ERROR) {
-				showApiMsgs(t('goalAddedFail'), 'error');
-			}
-		}
 	};
 
 	// based on save action type calling api
@@ -676,7 +463,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 			}
 		} catch (e) {
 			setFormSubmit(false);
-			console.error(e);
+			// console.error(e);
 		}
 	};
 	const showAddGoalForm = (show: Boolean) => {
@@ -765,7 +552,6 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 			}
 		}
 	};
-
 	return (
 		<Fragment>
 			<Box
@@ -795,11 +581,6 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 									<Typography variant='h3' className='page-title'>
 										{currentUser.firstName}'s {t('alignmentMap')}
 									</Typography>
-									{/*
-										<Box className='goal-okr-filter alignment-map-filter'>
-											<AlignmentMapFilter viewPage={'alignmentMap'} viewName={tabButtonFilter} {...props} />
-										</Box>
-									*/}
 								</Fragment>
 							) : (
 								<Fragment>
@@ -826,14 +607,16 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 						</Fragment>
 					</Box>
 					<Box className={`content-header-right ${showAddGoal ? 'create-form-display' : ''}`}>
-						{props.listOkrResult && props.listOkrResult.isLocked && !currentUser && (
-							<Button
-								disabled={currentUser ? true : false}
-								className='download-btn lockPurple'
-								onClick={() => sendUnlockRequest()}
-							>
-								<LockIcon />
-							</Button>
+						{props.alignResult && props.alignResult.isLocked && !currentUser && (
+							<Tooltip title={`${t('lockTooltipText')}`} arrow>
+								<Button
+									disabled={currentUser ? true : false}
+									className='btn-circle-white lockPurple'
+									onClick={() => sendUnlockRequest()}
+								>
+									<LockIcon />
+								</Button>
+							</Tooltip>
 						)}
 
 						{props.listOkrResult && !currentUser ? (
@@ -865,8 +648,6 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 							setFormSubmit={setFormSubmit}
 							formSubmit={formSubmit}
 							isGoalCreated={isGoalCreated}
-							keyDetailObject={keyDetailObject}
-							goalDetailObject={goalDetailObject}
 							showApiMsgs={showApiMsgs}
 							isTabChanged={isTabChanged}
 							setIsTabChanged={setIsTabChanged}
@@ -899,7 +680,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 								setOpenDrawer={setOpenDrawer}
 								setModalProps={setModalProps}
 								getAlignmentData={getAlignmentData}
-								isLocked={props.listOkrResult && props.listOkrResult.isLocked}
+								isLocked={props.alignResult && props.alignResult.isLocked}
 								setIsUnreadFeedback={setIsUnreadFeedback}
 							/>
 						}
@@ -926,7 +707,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 								setOpenDrawer={setOpenDrawer}
 								setModalProps={setModalProps}
 								getAlignmentData={getAlignmentData}
-								isLocked={props.listOkrResult && props.listOkrResult.isLocked}
+								isLocked={props.alignResult && props.alignResult.isLocked}
 								deleteTeamOkrKr={deleteTeamOkrKr}
 								reloadTeam={reloadTeam}
 								setIsUnreadFeedback={setIsUnreadFeedback}
@@ -953,7 +734,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 								setOpenDrawer={setOpenDrawer}
 								setModalProps={setModalProps}
 								getAlignmentData={getAlignmentData}
-								isLocked={props.listOkrResult && props.listOkrResult.isLocked}
+								isLocked={props.alignResult && props.alignResult.isLocked}
 								setIsUnreadFeedback={setIsUnreadFeedback}
 							/>
 						}
@@ -978,9 +759,14 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 					okr={openDrawer.okr}
 					KRType={openDrawer?.KRType || 'Standalone'}
 					kr={openDrawer?.kr || {}}
-					handleDrawerClose={handleAcceptDrawerClose}
 					isAcceptKRFormUpdated={isAcceptKRFormUpdated}
 					setIsAcceptKRFormUpdated={setIsAcceptKRFormUpdated}
+					setFeedback={setFeedback}
+					openDrawer={openDrawer}
+					setOpenDrawer={setOpenDrawer}
+					setLoader={setLoader}
+					fetchOkr={fetchOkr}
+					isAlignment={true}
 				/>
 			)}
 			{openDrawer.open && openDrawer.type === 'decline' && (
@@ -992,7 +778,11 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 					okr={openDrawer.okr}
 					KRType={openDrawer?.KRType || 'Standalone'}
 					kr={openDrawer?.kr || {}}
-					handleDeclineDrawerClose={handleDeclineDrawerClose}
+					setFeedback={setFeedback}
+					setModalProps={setModalProps}
+					setOpenDrawer={setOpenDrawer}
+					setLoader={setLoader}
+					fetchOkr={fetchOkr}
 				/>
 			)}
 			{feedback.open && (

@@ -128,11 +128,13 @@ export const ManageUserPermission: React.FC<any> = (props) => {
 			enqueueSnackbar(t('userPermissionSuccessMsg'), { variant: 'success', autoHideDuration: 3000 });
 			setOpenManageUserPermDrawer(!openManageUserPermDrawer);
 			props.setUserRoleUpdated(true);
+			setLoader(false);
 		} else {
 			const responseAPI = response.data.messageList;
 			const keys = Object.keys(responseAPI);
 			const messages = keys.map((item) => responseAPI[item]);
 			enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 3000 });
+			setLoader(false);
 		}
 	};
 

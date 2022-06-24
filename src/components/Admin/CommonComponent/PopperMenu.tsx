@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { Paper, Popper, Grow, ClickAwayListener, List, Box } from '@material-ui/core';
 import { OKRButton } from '../../Common/OKRButton';
-import { KababIcon } from '../svg/CommonSvgIcon';
-
+import { KababIcon } from '../../../config/svg/CommonSvgIcon';
+import { useTranslation } from 'react-i18next';
 export const PopperMenu: React.FC<any> = (props) => {
 	const {
 		anchorEl,
@@ -14,11 +14,12 @@ export const PopperMenu: React.FC<any> = (props) => {
 		includeKebabMenu,
 		popperPlacement,
 		popperClassName,
+		btnId,
 	} = props;
 
 	const [anchorKebabEl, setAnchorKebabEl] = useState(null);
 	const [openKebabMenu, setOpenKebabMenu] = useState<boolean>(false);
-
+	const { t } = useTranslation();
 	const handleClick = (event: any) => {
 		setAnchorKebabEl(anchorKebabEl ? null : event.currentTarget);
 		setOpenKebabMenu(true);
@@ -38,7 +39,15 @@ export const PopperMenu: React.FC<any> = (props) => {
 
 	return (
 		<>
-			{includeKebabMenu && <OKRButton className={className} handleClick={handleClick} icon={<KababIcon />} />}
+			{includeKebabMenu && (
+				<OKRButton
+					id={btnId}
+					title={t('moreOptions')}
+					className={className}
+					handleClick={handleClick}
+					icon={<KababIcon />}
+				/>
+			)}
 			<Popper
 				className={popperClassName || `popper-menu ${connectorIcon ? '' : 'popper-menu-type1'}`}
 				open={includeKebabMenu ? openKebabMenu : open}

@@ -4,7 +4,7 @@ import { CancelIcon } from '../../../config/svg/Action';
 import { Enums } from '../../../config/enums';
 import DatePicker from '../../Common/DatePicker';
 import { SettingsIcon } from '../../../config/svg/MyGoalSvg';
-import { CreateKeyResult } from './../../V2/Goals/KeyResult/CreateKeyResult';
+import { CreateKeyResult } from '../../Goals/KeyResult/CreateKeyResult';
 import { OKRButton } from '../../Common/OKRButton';
 import { getUserDetails } from '../../../config/utils';
 import { AddIconSvg, DeleteIcon } from '../../../config/svg/CommonSvg';
@@ -237,12 +237,14 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 						<Box className='okr-col1'>
 							<TextField
 								className='add-objective'
+								id='create-objective-field'
 								value={objectiveDetail?.objectiveName}
 								onChange={handleObjectiveNameChange}
 								multiline
+								autoFocus={true}
 								error={(goalFormError.type === 'objectiveName' && goalFormError?.error) || ''}
 								helperText={(goalFormError.type === 'objectiveName' && goalFormError?.helperText) || ''}
-								rows={2}
+								minRows={2}
 								placeholder={t('AddAnobjective')} //listOkrResult?.isFirstTimeUser ? t('AddFirstObjective')
 								InputProps={{ 'aria-label': 'Add Objective', disableUnderline: true }}
 								inputRef={inputRefOkrTitle}
@@ -277,8 +279,9 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 								</Box>
 								<Box className='okr-col3'>
 									<Box className='date-settings'>
-										<Box className='calender-date'>
+										<Box className='calender-date' id={'create-okr-cal-date'}>
 											<DatePicker
+												className='calender-popup'
 												value={objectiveDetail.endDate}
 												handleDateChange={(date: any) => {
 													setModalPropsOKR({
@@ -307,13 +310,13 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 												type={!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? 'createGoal' : ''}
 											/>
 										</Box>
-										<Typography variant='body2'>{`${t('cycle')} ${quarterSymbol}, ${year}`}</Typography>
+										<Typography variant='h6'>{`${t('cycle')} ${quarterSymbol}, ${year}`}</Typography>
 									</Box>
 								</Box>
 								<Box className='okr-col4'>
 									<Box className='obj-progress'>
 										<Slider aria-label={t('MyGoalProgressSlider')} valueLabelDisplay='off' marks={false} disabled />
-										<Typography variant='body2'>{t('notSubmitted')}</Typography>
+										<Typography variant='h6'>{t('notSubmitted')}</Typography>
 									</Box>
 								</Box>
 							</Fragment>
@@ -329,6 +332,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 										? 'settings-btn settings-btn-error'
 										: 'settings-btn'
 								}
+								id='objective-setting-btn'
 								icon={<SettingsIcon />}
 								handleClick={(e) => {
 									props.updateCalloutPanel('');
@@ -346,14 +350,15 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 								}}
 								text={t('attributesLabel')}
 								title={!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? t('okrHoverText') : ''}
-								tooltipClassName='tooltip-layout1'
+								tooltipClassName='tooltip-layout3'
 							/>
 							<OKRButton
 								className='delete-btn'
+								id='objective-delete-btn'
 								icon={<DeleteIcon />}
 								handleClick={(e) => handleCloseCreateGoal(e, 'delete')}
 								handleOver={(e) => {}}
-								text={t('deleteObjective')}
+								text={t('delete')}
 								title={!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? t('okrDeleteHoverText') : ''}
 							/>
 							{objectiveDetail?.isTyped && isAutoSaving ? (
@@ -375,6 +380,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 								icon={<SettingsIcon />}
 								handleClick={(e) => {}}
 								text={t('attributesLabel')}
+								id='objective-setting-btn'
 							/>
 						</Typography>
 					) : (
@@ -383,40 +389,42 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 				</Box>
 				{Boolean(objectiveDetail?.myGoalsDetails) && objectiveDetail?.myGoalsDetails.length ? (
 					objectiveDetail.myGoalsDetails.map((item: Number, index: Number) => (
-						<CreateKeyResult
-							placeHolderTxt={t('addKeyRes')} //getPlaceHolderText(index)
-							currentCycleEndDate={currentCycleEndDate}
-							objectiveEndDate={objectiveDetail.endDate || new Date()}
-							objectiveStartDate={objectiveDetail.startDate || new Date()}
-							objectiveDetail={objectiveDetail}
-							durationCycleDetail={durationCycleDetail}
-							defaultTypeChar={Enums.DEFAULT_TYPE_CHAR}
-							t={t}
-							addNewKR={addNewKR}
-							updateFormDetail={updateFormDetail}
-							resetKeyAttributeById={resetKeyAttributeById}
-							keyData={item}
-							deleteAddedKR={deleteAddedKR}
-							formData={objectiveDetail.myGoalsDetails.find((krData: any) => krData.index === item)}
-							goalFormError={goalFormError}
-							setShowKr={setShowKr}
-							autoSaveData={autoSaveData}
-							isAutoSaving={isAutoSaving}
-							setIsDataSaved={setIsDataSaved}
-							setCallOut={setCallOut}
-							anchorElCallouts={anchorElCallouts}
-							setAnchorElCallouts={setAnchorElCallouts}
-							initialCallout={initialCallout}
-							showKrCallouts={showKrCallouts}
-							showKrSettingCallouts={showKrSettingCallouts}
-							setShowKrSettingCallouts={setShowKrSettingCallouts}
-							setShowKrCallouts={setShowKrCallouts}
-							index={index}
-							calloutsData={calloutsData}
-							finalSubmitted={finalSubmitted}
-							krFocus={props.krFocus}
-							{...props}
-						/>
+						<Fragment key='index'>
+							<CreateKeyResult
+								placeHolderTxt={t('addKeyRes')} //getPlaceHolderText(index)
+								currentCycleEndDate={currentCycleEndDate}
+								objectiveEndDate={objectiveDetail.endDate || new Date()}
+								objectiveStartDate={objectiveDetail.startDate || new Date()}
+								objectiveDetail={objectiveDetail}
+								durationCycleDetail={durationCycleDetail}
+								defaultTypeChar={Enums.DEFAULT_TYPE_CHAR}
+								t={t}
+								addNewKR={addNewKR}
+								updateFormDetail={updateFormDetail}
+								resetKeyAttributeById={resetKeyAttributeById}
+								keyData={item}
+								deleteAddedKR={deleteAddedKR}
+								formData={objectiveDetail.myGoalsDetails.find((krData: any) => krData.index === item)}
+								goalFormError={goalFormError}
+								setShowKr={setShowKr}
+								autoSaveData={autoSaveData}
+								isAutoSaving={isAutoSaving}
+								setIsDataSaved={setIsDataSaved}
+								setCallOut={setCallOut}
+								anchorElCallouts={anchorElCallouts}
+								setAnchorElCallouts={setAnchorElCallouts}
+								initialCallout={initialCallout}
+								showKrCallouts={showKrCallouts}
+								showKrSettingCallouts={showKrSettingCallouts}
+								setShowKrSettingCallouts={setShowKrSettingCallouts}
+								setShowKrCallouts={setShowKrCallouts}
+								index={index}
+								calloutsData={calloutsData}
+								finalSubmitted={finalSubmitted}
+								krFocus={props.krFocus}
+								{...props}
+							/>
+						</Fragment>
 					))
 				) : (
 					<></>
@@ -448,10 +456,18 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 							tooltipClassName='tooltip-layout1 tooltip-layout-button'
 							buttonType='createOkr'
 						/> */}
-						<OKRButton className='button-blue-text' text={t('saveAsDraft')} handleClick={(e:any) => {handleSaveObjective(e,3)}} />
+						<OKRButton
+							className='btn-link'
+							id='save-as-draft'
+							text={t('saveAsDraft')}
+							handleClick={(e: any) => {
+								handleSaveObjective(e, 3);
+							}}
+						/>
 						<Typography>{t('orLabel')}</Typography>
 						<OKRButton
-							className='button-blue-filled'
+							className='btn-primary'
+							id='create-obj-btn'
 							text={t('createObjective')}
 							disabled={
 								isDisabled() ||
@@ -468,7 +484,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 										: t('okrSubmitButtonTooltip')
 									: ''
 							}
-							tooltipClassName='tooltip-layout1'
+							tooltipClassName='tooltip-layout3'
 							buttonType='createOkr'
 						/>
 					</Box>

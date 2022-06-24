@@ -271,7 +271,7 @@ export default class PeopleMap extends SampleBase {
 
 	onAfterDiagramCreated() {
 		if (diagramInstance) {
-			console.log('after diagram created called');
+			// console.log('after diagram created called');
 			this.ResetZoom();
 			this.MakeCenterPosition();
 			diagramInstance.dataBind();
@@ -314,10 +314,10 @@ export default class PeopleMap extends SampleBase {
 		if (diagramTimer) {
 			clearTimeout(diagramTimer);
 			//this.toggleDiagramLoading(true);
-			console.log('onAfterDiagramCreated cleared');
+			// console.log('onAfterDiagramCreated cleared');
 		}
 		diagramTimer = setTimeout(() => {
-			console.log('onAfterDiagramCreated started');
+			// console.log('onAfterDiagramCreated started');
 			//this.toggleDiagramLoading(false);
 			this.onAfterDiagramCreated();
 		}, 10);
@@ -412,7 +412,7 @@ export default class PeopleMap extends SampleBase {
 				{
 					content: label,
 					style: {
-						color: '#626262',
+						color: '#292929',
 					},
 				},
 			],

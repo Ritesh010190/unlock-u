@@ -1,6 +1,6 @@
 import React, { Fragment, useState, useRef, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Drawer, IconButton, MenuItem, Select, Tab, Tabs, Typography } from '@material-ui/core';
+import { Drawer, IconButton, MenuItem, Select, Tab, Tabs, Typography, Box } from '@material-ui/core';
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 import LinearLoader from '../Common/Loader';
 import ViewPersonalFeedback from './ViewPersonalFeedback';
@@ -72,18 +72,19 @@ const PersonalFeedbackDrawer = (props) => {
 	return (
 		<Fragment>
 			<Drawer
-				className='okr-drawer'
+				className='main-drawer-panel drawer-no-footer'
 				anchor='right'
 				open={props.open}
-				onEscapeKeyDown={handleDrawerConfirmation}
-				onBackdropClick={handleDrawerConfirmation}
+				onClose={handleDrawerConfirmation}
+				// onEscapeKeyDown={handleDrawerConfirmation}
+				// onBackdropClick={handleDrawerConfirmation}
 				transitionDuration={DrawerTransitionSetting}
 			>
-				<IconButton className='drawer-close-btn' onClick={(e) => handleDrawerConfirmation(e)}>
+				<IconButton className='drawer-close-btn' id='drawer-close-btn' onClick={(e) => handleDrawerConfirmation(e)}>
 					<RightArrowIcon />
 				</IconButton>
-				<div className='okr-drawer-area'>
-					<div className='drawer-head'>
+				<Box className='drawer-area'>
+					<Box className='drawer-head drawer-head-tabs'>
 						{type === 'viewPersonalFeedback' && <Typography variant='h3'>{t('viewFeedbackPF')}</Typography>}
 						{type === 'givePersonalFeedback' &&
 							(loggedInUser && !Boolean(props.feedbackData) ? (
@@ -92,11 +93,11 @@ const PersonalFeedbackDrawer = (props) => {
 									onChange={(e, value) => changeTabValue(value)}
 									TabIndicatorProps={{ style: { background: '#39A3FA' } }}
 									textColor='primary'
-									className='drawer-tabs'
+									className='okr-tabs drawer-tabs'
 									centered
 								>
-									<Tab key={'givePersonalFeedback'} label={t('givePF')} />
-									<Tab key={'giveDetailsPersonalFeedback'} label={t('giveDetailsPF')} />
+									<Tab key={'givePersonalFeedback'} label={t('givePF')} id='give-pf' />
+									<Tab key={'giveDetailsPersonalFeedback'} label={t('giveDetailsPF')} id='given-pf' />
 								</Tabs>
 							) : (
 								<Typography variant='h3'>{t('givePF')}</Typography>
@@ -108,30 +109,42 @@ const PersonalFeedbackDrawer = (props) => {
 									onChange={(e, value) => changeTabValue(value)}
 									TabIndicatorProps={{ style: { background: '#39A3FA' } }}
 									textColor='primary'
-									className='drawer-tabs'
+									className='okr-tabs drawer-tabs'
 									centered
 								>
-									<Tab key={'askPersonalFeedback'} label={t('askPF')} />
-									<Tab key={'askDetailsPersonalFeedback'} label={t('askDetailsPF')} />
+									<Tab key={'askPersonalFeedback'} label={t('askPF')} id='ask-pf' />
+									<Tab key={'askDetailsPersonalFeedback'} label={t('askDetailsPF')} id='requested-pf' />
 								</Tabs>
 							) : (
 								<Typography variant='h3'>{t('askPF')}</Typography>
 							))}
-						{type === 'requestOneOnOne' && <Typography variant='h3'>{t('1to1FeedbackPF')}</Typography>}
+						{type === 'requestOneOnOne' && <Typography variant='h3'>{t('requestOnetoOne')}</Typography>}
 
 						{loggedInUser && !Boolean(props.feedbackData) && (
 							<Select value={type} onChange={handleLinkChange} className='drawer-okr-links' id='okr-link-name'>
-								<MenuItem value={'viewPersonalFeedback'}>{t('viewFeedbackPF')}</MenuItem>
-								<MenuItem value={'askPersonalFeedback'}>{t('askFeedbackPF')}</MenuItem>
-								<MenuItem value={'givePersonalFeedback'}>{t('giveFeedbackPF')}</MenuItem>
-								<MenuItem value={'requestOneOnOne'}>{t('1to1FeedbackPF')}</MenuItem>
+								<MenuItem value={'viewPersonalFeedback'} id={'view-feedback-link'}>
+									{t('viewFeedbackPF')}
+								</MenuItem>
+								<MenuItem value={'askPersonalFeedback'} id={'ask-feedback-link'}>
+									{t('askFeedbackPF')}
+								</MenuItem>
+								<MenuItem value={'givePersonalFeedback'} id={'give-feedback-link'}>
+									{t('giveFeedbackPF')}
+								</MenuItem>
+								<MenuItem value={'requestOneOnOne'} id={'request-one-onone-link'}>
+									{t('requestOnetoOne')}
+								</MenuItem>
 							</Select>
 						)}
-					</div>
-					{loader && <LinearLoader data={true} />}
-					<div className='okr-drawer-content' id='custom-scroll' ref={givenListRef}>
-						<div className='okr-drawer-content-inner'>
-							<div className='okr-drawer-form-area'>
+					</Box>
+					{loader && (
+						<Box className='loader-wrap'>
+							<LinearLoader data={true} />
+						</Box>
+					)}
+					<Box className='drawer-content' id='custom-scroll' ref={givenListRef}>
+						<Box className='drawer-inner-content '>
+							<Box className='okr-drawer-form-area drawer-content-panel'>
 								{type === 'viewPersonalFeedback' && (
 									<ViewPersonalFeedback
 										{...props}
@@ -186,10 +199,10 @@ const PersonalFeedbackDrawer = (props) => {
 										currentUser={currentUser}
 									/>
 								)}
-							</div>
-						</div>
-					</div>
-				</div>
+							</Box>
+						</Box>
+					</Box>
+				</Box>
 			</Drawer>
 			{modalWarningOpen && (
 				<AlertDialog

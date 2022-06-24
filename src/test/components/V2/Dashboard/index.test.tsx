@@ -1,6 +1,6 @@
 import React from 'react';
 import { shallow } from 'enzyme';
-import { Dashboard } from '../../../../components/V2/Dashboard';
+import { Dashboard } from '../../../../components/Dashboard';
 
 describe('Dashboard index file', () => {
 	const props = {

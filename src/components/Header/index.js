@@ -12,7 +12,7 @@ import MyAccount from './MyAccount';
 import Notification from './Notification';
 import TenureNavigation from './TenureNavigation';
 import LinearLoader from '../Common/Loader';
-import { AppBar, Toolbar, IconButton, Drawer } from '@material-ui/core';
+import { AppBar, Toolbar, IconButton, Drawer, Box, Typography, Tooltip, Dialog, Slide, DialogContent, DialogContentText } from '@material-ui/core';
 import {
 	clearLocalStorage,
 	getLocalStorageItem,
@@ -20,8 +20,10 @@ import {
 	removeLocalStorageItem,
 } from '../../services/StorageService';
 import { HOME, LOGIN_INITIATOR_URL } from '../../config/app-url';
-import '../../styles/header.scss';
+import '../../styles/layout/header.scss';
 import { ClientLogo } from '../Common/ClientLogo';
+import { signalRConnection } from '../../config/utils';
+import { Enums } from '../../config/enums';
 
 export default function Header(props) {
 	const {
@@ -42,10 +44,33 @@ export default function Header(props) {
 	const [open, setOpen] = useState(false);
 	const { t } = useTranslation();
 
+	//SignalR implement
+	useEffect(() => {
+		if (history.location.pathname === '/unlock-me' && !props.isSignalRConnected) {
+			props.signalRConnectionStatus(true);
+			signalRConnection(Enums.topicNotesTag);
+			signalRConnection(Enums.topicAddContributor);
+			signalRConnection(Enums.topicDeleteOKR);
+			signalRConnection(Enums.topicConversationTag);
+			signalRConnection(Enums.topicNudgeTeam);
+			signalRConnection(Enums.topicUpdateOKRDueDate);
+			// signalRConnection(Enums.topicOKRCoach);
+			signalRConnection(Enums.topicAcceptOKR);
+			signalRConnection(Enums.topicDeclineOKR);
+			signalRConnection(Enums.topicGivePersonalFeedback);
+			signalRConnection(Enums.topicPersonalFeedback);
+			signalRConnection(Enums.topicFeedbackOneOnOne);
+			signalRConnection(Enums.topicUpdateKrScore);
+			signalRConnection(Enums.topicUpdateKrValueAlignmentMap);
+		}
+
+		// signalRConnection(Enums.topicSignalR);
+	}, [history.location]);
+
 	useEffect(() => {
 		if (props.getPermissionStatus === '') {
 			//==== Get Employee profile related permission
-			props.getEmployeePermission();
+			props.getEmployeePermission(undefined, history);
 		}
 
 		document.body.classList.add('user-body-class');
@@ -55,19 +80,19 @@ export default function Header(props) {
 	}, [history.location]);
 
 	useEffect(() => {
-		if (listOkrSuccess === 'success') {
-			props.getGuidedTourActivity().then((res) => {
-				if (res.data.entity.toShowGuidedTour) {
-					showGuidedTour(true);
-				}
-			});
-		}
+		// if (listOkrSuccess === 'success') {
+		// 	props.getGuidedTourActivity().then((res) => {
+		// 		if (res.data.entity.toShowGuidedTour) {
+		// 			showGuidedTour(true);
+		// 		}
+		// 	});
+		// }
 		if (
 			props.getPermissionResult &&
 			props.getPermissionResult.employeePermissions &&
 			!props.getPermissionResult.employeePermissions.length
 		) {
-			props.getEmployeePermission();
+			props.getEmployeePermission(undefined, history);
 		}
 	}, [listOkrResult]);
 
@@ -167,7 +192,7 @@ export default function Header(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (err) {}
+			} catch (err) { }
 		};
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [giveFeedbackStatus]);
@@ -188,10 +213,14 @@ export default function Header(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (err) {}
+			} catch (err) { }
 		};
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [askFeedbackStatus]);
+
+	const closeSignalRUpdateDialog = () => {
+		props.showRefreshSnackBar(false);
+	};
 
 	return (
 		<Fragment>
@@ -199,27 +228,32 @@ export default function Header(props) {
 				<Fragment>
 					<AppBar className='app-header' position='fixed' onClick={checkDrawer}>
 						<Toolbar>
-							<div className='header-left'>
+							<Box className='header-left'>
 								<IconButton
 									color='inherit'
 									aria-label={t('HeaderMainAriaLabel')}
 									onClick={() => handleToggle(1)}
 									edge='start'
 									className='drawer-open'
+									id='side-nav-bar'
 								>
 									{open ? <LeftArrow /> : <MenuIcon />}
 								</IconButton>
-								<div className='app-logo'>
-									<IconButton color='inherit' onClick={() => navigateToHomePage()}>
-										<Logo />
-									</IconButton>
-								</div>
+								<Box className='app-logo'>
+									<Typography variant='h1'>
+										<Tooltip title={`${t('homeLabel')}`} arrow>
+											<IconButton color='inherit' onClick={() => navigateToHomePage()} id='logo'>
+												<Logo />
+											</IconButton>
+										</Tooltip>
+									</Typography>
+								</Box>
 								<PrimarySearch {...props} />
-							</div>
+							</Box>
 							<nav className='main-nav' aria-label='Main'>
 								<UserNavigation {...props} />
 							</nav>
-							<div className='header-right'>
+							<Box className='header-right'>
 								<ClientLogo className='client-logo' />
 								<TenureNavigation {...props} handleToggle={handleToggle} />
 
@@ -231,7 +265,7 @@ export default function Header(props) {
 									setProfileOpen={setProfileOpen}
 									loginAs={props.loginAs}
 								/>
-							</div>
+							</Box>
 						</Toolbar>
 						{loaderStatus && <LinearLoader data={listOkrSuccess === 'success' ? false : true} />}
 					</AppBar>
@@ -239,12 +273,34 @@ export default function Header(props) {
 						className='drawer-nav'
 						anchor='left'
 						open={open}
-						onEscapeKeyDown={handleDrawerClose}
-						onBackdropClick={handleDrawerClose}
+						onClose={handleDrawerClose}
+					// onEscapeKeyDown={handleDrawerClose}
+					// onBackdropClick={handleDrawerClose}
 					>
 						<DrawerList {...props} handleToggle={handleToggle} openGuidedMenu={openGuidedMenu} />
 					</Drawer>
 				</Fragment>
+			)}
+
+			{props.showRefreshOptionSnackBar && props.currentRoute === '/unlock-me' && props.okrType === 'goal' && (
+				<Dialog
+					className='search-dialog signalR'
+					open={true}
+					onClose={closeSignalRUpdateDialog}
+					aria-labelledby='responsive-dialog-title'
+					TransitionComponent={Slide}
+					transitionDuration={{ enter: 500, exit: 800 }}
+					BackdropProps={{ invisible: true }}
+				>
+					<DialogContent>
+						<DialogContentText>
+							<Typography variant='h4' className='signalR'>
+								{t('refreshUpdate')}
+							</Typography>
+							{/* <OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={handleDialogClose} /> */}
+						</DialogContentText>
+					</DialogContent>
+				</Dialog>
 			)}
 		</Fragment>
 	);

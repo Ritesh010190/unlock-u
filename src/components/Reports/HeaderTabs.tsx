@@ -1,10 +1,9 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
 import { Avatar, Box, ListItem, ListItemAvatar, ListItemText, Tab, Tabs, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import { ReportsIcon, TeamReportsIcon, OrgReportsIcon, OrgIcon } from './svg/CommonSvgIcon';
 import { PopperMenu } from '../Admin/CommonComponent/PopperMenu';
-import { BottomArrowIcon } from '../Admin/svg/CommonSvgIcon';
+import { BottomArrowIcon, ReportsIcon, TeamReportsIcon, OrgIcon, OrgReportsIcon } from '../../config/svg/CommonSvgIcon';
 import { getLocalStorageItem } from '../../services/StorageService';
 import { getUserName, getUserDetails, getRandomBackgroundColor, getRandomColor } from '../../config/utils';
 
@@ -52,8 +51,8 @@ export const HeaderTabs: React.FC<any> = (props) => {
 		}
 	};
 	const prepareTeamsData = async () => {
-		const currentCycleId = getLocalStorageItem('currentCycleId') || 0;
-		let data = `cycleId=${currentCycleId}`;
+		const selectedCycleId = getLocalStorageItem('cycleId') || 0;
+		let data = `cycleId=${selectedCycleId}`;
 		await getLeadingTeamsDetails(data);
 	};
 	const handleClose = (teamId: any) => {
@@ -62,9 +61,15 @@ export const HeaderTabs: React.FC<any> = (props) => {
 		setTabSelectedTeam(teamId);
 	};
 
+	useEffect(() => {
+		if (tabSelected !== 1) {
+			setTabSelectedTeam(0);
+		}
+	}, [tabSelected]);
+
 	return (
 		<>
-			<Tabs className='admin-tabs report-tabs' value={tabSelected} onChange={handleTabChange} aria-label='Report Tabs'>
+			<Tabs className='okr-tabs report-tabs' value={tabSelected} onChange={handleTabChange} aria-label='Report Tabs'>
 				<Tab icon={<ReportsIcon />} label={t('myReportsLabel')} value={0} {...a11yProps(0)} />
 				{loggedInUserDetail.isTeamLeader !== false && (
 					<Tab
@@ -103,9 +108,10 @@ export const HeaderTabs: React.FC<any> = (props) => {
 							onClick={() => {
 								handleClose('All');
 							}}
+							id='all-teams'
 						>
 							<ListItemAvatar>
-								<Avatar className='all-team'>
+								<Avatar className='all-team team-avatar-small'>
 									<OrgIcon />
 								</Avatar>
 							</ListItemAvatar>
@@ -118,12 +124,14 @@ export const HeaderTabs: React.FC<any> = (props) => {
 									onClick={() => {
 										handleClose(team.teamId);
 									}}
+									id={`leading-teams-${team?.teamId}`}
 								>
 									<ListItemAvatar>
 										{team.teamLogo ? (
-											<Avatar src={team.teamLogo} />
+											<Avatar className='team-avatar-small' src={team.teamLogo} />
 										) : (
 											<Avatar
+												className='team-avatar-small'
 												style={{
 													backgroundColor: getRandomBackgroundColor(team.backGroundColorCode),
 													color: getRandomColor(team.colorCode),

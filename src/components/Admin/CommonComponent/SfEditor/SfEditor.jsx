@@ -20,7 +20,6 @@ import '../../../../../node_modules/@syncfusion/ej2-lists/styles/material.css';
 import '../../../../../node_modules/@syncfusion/ej2-navigations/styles/material.css';
 import '../../../../../node_modules/@syncfusion/ej2-popups/styles/material.css';
 import '../../../../../node_modules/@syncfusion/ej2-richtexteditor/styles/material.css';
-import '../../../../styles/editor.scss';
 import Tribute from 'tributejs';
 import { getRandomBackgroundColor, getUserName, getRandomColor } from '../../../../config/utils';
 import { getHeaders } from '../../../../config/auth';
@@ -69,7 +68,9 @@ export default class SfEditor extends React.Component {
 				this.dialogObj.show();
 			};
 		}
-		if(this.props.focusOnLoad){this.rteObj.focusIn();}
+		if (this.props.focusOnLoad) {
+			this.rteObj.focusIn();
+		}
 		if (this.props.enableTagging) {
 			var tribute = new Tribute({
 				values: (text, cb) => {
@@ -169,7 +170,7 @@ export default class SfEditor extends React.Component {
 		}
 	}
 	remoteSearch = async (text, cb) => {
-		if (text.length > 3) {
+		if (text.length > 2) {
 			let resp = await this.props.globalSearchAPIWithTeam(text, 1, 15, 1);
 			let entityList = resp.data.entityList;
 			if (entityList) {

@@ -196,8 +196,8 @@ export class DiagramSelectionHelper {
 			} else {
 				// check if clicked okr has any pending node then enable click
 				let pendingNode =
-					actualObject.data.okrViewKeyResults &&
-					actualObject.data.okrViewKeyResults.find((item: any) => item.krStatusId === 1);
+					actualObject?.data?.okrViewKeyResults &&
+					actualObject?.data?.okrViewKeyResults?.find((item: any) => item.krStatusId === 1);
 				if (
 					(DiagramHelperUtil.MapType === MapTypes.CompactViewOkr ||
 						DiagramHelperUtil.MapType === MapTypes.CompactViewTeam) &&

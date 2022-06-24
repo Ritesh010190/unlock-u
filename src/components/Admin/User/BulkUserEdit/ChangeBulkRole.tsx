@@ -2,10 +2,10 @@ import React from 'react';
 import { NoSearchRecord } from '../../CommonComponent/NoSearchRecord';
 import { MultiSelect } from '../../CommonComponent/MultiSelect';
 import { Box, ClickAwayListener, Typography } from '@material-ui/core';
-import { UserIcon } from '../../svg/CommonSvgIcon';
-import { ErrorIcon, RoleIcon } from '../../svg/formElementIcons';
+import { UserIcon } from '../../../../config/svg/CommonSvgIcon';
+import { ErrorIcon, RoleIcon } from '../../../../config/svg/formElementIcons';
 import { OKRButton } from '../../../Common/OKRButton';
-import '../../styles/bulkUserEdit.scss';
+import '../../../../styles/pages/admin/bulkUserEdit.scss';
 
 export const ChangeBulkRole: React.FC<any> = (props) => {
 	const { setOpenChangeRole, checkedUser, t, selectedRole, setSelectedRole, rolesOptions, confirmUpdate } = props;
@@ -35,6 +35,7 @@ export const ChangeBulkRole: React.FC<any> = (props) => {
 							</Box>
 							<MultiSelect
 								key={'rolesIdDropdown'}
+								id={'change-role-dropdown'}
 								selectedOptions={selectedRole}
 								onSelectOption={(value: any) => {
 									setSelectedRole(value);
@@ -60,7 +61,7 @@ export const ChangeBulkRole: React.FC<any> = (props) => {
 						</Box>
 					</Box>
 					<Box className='bulk-user-popup-actions'>
-						<OKRButton className='btn-link' text={t('cancel')} handleClick={() => setOpenChangeRole(false)} />
+						<OKRButton className='btn-link' text={t('cancelBtn')} handleClick={() => setOpenChangeRole(false)} />
 						<OKRButton
 							disabled={selectedRole[0].roleId <= 0}
 							className='btn-primary'

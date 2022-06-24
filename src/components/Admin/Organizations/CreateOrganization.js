@@ -379,7 +379,7 @@ export default function CreateOrganization(props) {
 				onEscapeKeyDown={handleDrawerConfirmation}
 				onBackdropClick={handleDrawerConfirmation}
 			>
-				<IconButton className='drawer-close-btn' onClick={handleDrawerConfirmation}>
+				<IconButton className='drawer-close-btn' id='drawer-close-btn' onClick={handleDrawerConfirmation}>
 					<RightArrowIcon />
 				</IconButton>
 				<div className='okr-drawer-area create-org-area'>
@@ -428,6 +428,7 @@ export default function CreateOrganization(props) {
 													defaultValue={createType === 'editOrg' ? orgData.organisationLeader : ''}
 													updateValue={updateValue}
 													setUpdateValue={setUpdateValue}
+													customId={'create-org-src'}
 												/>
 											</FormControl>
 											{((currentItem && currentItem.parentId === 0) || createType === 'addOrg') && (
@@ -561,22 +562,26 @@ export default function CreateOrganization(props) {
 											<div className='okr-form-action'>
 												{createType !== 'editOrg' && (
 													<Fragment>
-														<Button className='btn5' color='primary' onClick={(e) => submitRequest(e, 2)}>
+														<Button className='button-blue-border' color='primary' onClick={(e) => submitRequest(e, 2)}>
 															{t('saveAndExitBtn')}
 														</Button>
-														<Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 1)}>
+														<Button
+															className='submitBtn btn-primary'
+															color='primary'
+															onClick={(e) => submitRequest(e, 1)}
+														>
 															{t('saveAndAddBtn')}
 														</Button>
 													</Fragment>
 												)}
 												{createType === 'editOrg' && (
 													<Fragment>
-														<Button className='cancel-btn btn2' color='primary' onClick={handleDrawerConfirmation}>
+														<Button className='cancel-btn btn-link' color='primary' onClick={handleDrawerConfirmation}>
 															{t('cancelBtn')}
 														</Button>
 														<Button
 															disabled={checkForUpdate()}
-															className='submitBtn btn1'
+															className='submitBtn btn-primary'
 															color='primary'
 															onClick={(e) => submitRequest(e, 2)}
 														>

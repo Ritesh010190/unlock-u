@@ -117,7 +117,7 @@ export default class UltraCompactViewTeamMap extends SampleBase {
 	checkUnreadFeedback(data) {
 		const { alignResult } = this.props;
 
-		const allUnread = alignResult.filter(
+		const allUnread = alignResult.okrViewResponses.filter(
 			(item) => item.isMyOkr && (item.isUnreadFeedback || item.okrViewKeyResults.some((i) => i.isUnreadFeedback))
 		);
 
@@ -158,7 +158,7 @@ export default class UltraCompactViewTeamMap extends SampleBase {
 			let krId = nextProps.alignmentMapAction.value[0].krId;
 			this.markDataRead(alignmentData, objectiveId, krId);
 			const { alignResult } = this.props;
-			this.markDataRead(alignResult, objectiveId, krId);
+			this.markDataRead(alignResult.okrViewResponses, objectiveId, krId);
 			this.props.setIsUnreadFeedback(this.checkUnreadFeedback(alignmentData));
 		}
 	}
@@ -303,7 +303,6 @@ export default class UltraCompactViewTeamMap extends SampleBase {
 			nodeToUpdate.data = data;
 			let reactProps = nodeToUpdate.reactProps;
 			reactProps.setOkrData.forEach((f) => {
-				console.log('react props');
 				f({ data: {} });
 				f(nodeToUpdate);
 			});
@@ -441,8 +440,6 @@ export default class UltraCompactViewTeamMap extends SampleBase {
 						setFormSubmit={this.props.setFormSubmit}
 						formSubmit={this.props.formSubmit}
 						isGoalCreated={this.props.isGoalCreated}
-						keyDetailObject={this.props.keyDetailObject}
-						goalDetailObject={this.props.goalDetailObject}
 						isLocked={this.props.isLocked}
 						scaleValue={scaleValue}
 						diagramInstance={diagramInstance}
@@ -509,7 +506,7 @@ export default class UltraCompactViewTeamMap extends SampleBase {
 									{t('CommonOOPS')}
 								</Typography>
 								<Typography variant='h3'>{t('allDone')}</Typography>
-								<Typography>{t('noOkr')}</Typography>
+								{/* <Typography>{t('noOkr')}</Typography> */}
 								<img width='440' alt={t('globalSearchNoRecord')} src={noRecordFound} />
 							</Box>
 						</Box>
@@ -539,7 +536,7 @@ export default class UltraCompactViewTeamMap extends SampleBase {
 				</Box>
 			);
 		} else {
-			alignmentData = teamResult;
+			alignmentData = teamResult.okrViewResponses;
 			alignmentData =
 				alignmentData &&
 				alignmentData.length > 0 &&

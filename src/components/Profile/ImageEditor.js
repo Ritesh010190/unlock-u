@@ -1,4 +1,4 @@
-import React, { Fragment, useRef, useState } from 'react';
+import React, { Fragment, useEffect, useRef, useState } from 'react';
 import { Button, Box, Slider, IconButton, Typography, Icon } from '@material-ui/core';
 import RefreshIcon from '@material-ui/icons/Refresh';
 import AvatarEditor from 'react-avatar-editor';
@@ -7,6 +7,7 @@ import { getLocalStorageItem, setLocalStorageItem } from '../../services/Storage
 import { DeleteIcon } from '../../config/svg/CommonSvg';
 import AlertDialog from '../Common/Dialog';
 import { useTranslation } from 'react-i18next';
+import { getRequest, postRequest, putRequest, deleteRequest } from '../../config/auth';
 
 export const ImageEditor = (props) => {
 	const { showImageEditor, setProfileDetail } = props;
@@ -21,6 +22,23 @@ export const ImageEditor = (props) => {
 	const avatarEditorRef = useRef();
 	const { enqueueSnackbar } = useSnackbar();
 	const { t } = useTranslation();
+
+	const createFile = async (filePath) => {
+		try {
+			let response = await getRequest(filePath, undefined, { responseType: 'blob' });
+			return new File([response.data], "file.jpg", { type: 'image/jpeg' });
+		} catch (error) {
+			return null;
+		}
+	};
+
+	useEffect(() => {
+		createFile(imagePath).then(image => {
+			if (image) {
+				setImage(image);
+			}
+		});
+	}, [imagePath]);
 
 	const uploadImage = (event) => {
 		props.setFormDataUpdated(true);
@@ -50,7 +68,6 @@ export const ImageEditor = (props) => {
 				event.target.value = '';
 			}
 		} catch (err) {
-			console.log(err);
 		}
 	};
 	const handleSliderChange = (event, newValue) => {
@@ -83,7 +100,6 @@ export const ImageEditor = (props) => {
 			}
 		} catch (err) {
 			setUploadingPic(false);
-			console.log(err);
 		}
 	};
 	const updateImage = async (file) => {
@@ -137,7 +153,7 @@ export const ImageEditor = (props) => {
 						});
 					}
 				})
-				.catch(() => {});
+				.catch(() => { });
 		} else {
 			setImage(imagePath);
 			setIsImageUpload(true);
@@ -152,12 +168,11 @@ export const ImageEditor = (props) => {
 		}
 		setModalOpen(false);
 	};
-
 	return (
 		<Fragment>
 			<Box className='image-edit-area' style={{ backgroundColor: '#292929' }}>
 				<Box className='upload-action'>
-					<div className='upload-button'>
+					<div className='upload-button' id='upload-btn'>
 						<label htmlFor='file-input-for-editor' className='upload-image-label'>
 							{t('ProfileImageLabelText')}
 						</label>
@@ -213,6 +228,9 @@ export const ImageEditor = (props) => {
 							disableHiDPIScaling={false}
 							// crossOrigin={'anonymous'}
 							className='image-section'
+							onImageReady={(event) => (event, 'onImageReady')}
+							onLoadSuccess={(imgInfo) => (imgInfo, 'imgInfo')}
+							onLoadFailure={(event) => (event, 'failure')}
 						/>
 					</Box>
 				</Box>
@@ -247,10 +265,21 @@ export const ImageEditor = (props) => {
 			</Box>
 			<Box className='image-edit-action'>
 				<div className='okr-form-action'>
-					<Button className='cancel-btn btn2' color='primary' onClick={() => showImageEditor({}, false)}>
+					<Button
+						id='cancel-btn'
+						className='cancel-btn btn-link'
+						color='primary'
+						onClick={() => showImageEditor({}, false)}
+					>
 						{t('cancelBtn')}
 					</Button>
-					<Button className='submitBtn btn1' color='primary' onClick={onClickSave} disabled={uploadingPic}>
+					<Button
+						id='save-btn'
+						className='submitBtn btn-primary'
+						color='primary'
+						onClick={onClickSave}
+						disabled={uploadingPic}
+					>
 						{t('saveAndExitBtn')}
 					</Button>
 				</div>

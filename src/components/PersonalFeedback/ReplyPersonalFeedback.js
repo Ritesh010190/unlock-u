@@ -19,6 +19,7 @@ import Slider from '@material-ui/core/Slider';
 import { getTime, getUserName } from '../../config/utils';
 import AlertDialog from '../Common/Dialog';
 import { labels, marks } from '../../config/constant';
+import { ErrorIcon } from '../../config/svg/formElementIcons';
 
 export const ReplyPersonalFeedback = (props) => {
 	const {
@@ -161,7 +162,6 @@ export const ReplyPersonalFeedback = (props) => {
 		event.preventDefault();
 		event.stopPropagation();
 		try {
-			setLoader(true);
 			deleteJsonKey(replyFormData);
 			if (
 				Boolean(replyFormData) &&
@@ -171,6 +171,7 @@ export const ReplyPersonalFeedback = (props) => {
 				data.criteriaTypeId &&
 				data.feedbackDetailId
 			) {
+				setLoader(true);
 				const requestData = {
 					comments: replyFormData.sharedRemark,
 					feedbackDetailId: data.feedbackDetailId ? data.feedbackDetailId : 0,
@@ -233,19 +234,21 @@ export const ReplyPersonalFeedback = (props) => {
 							)}
 						</ListItemAvatar>
 						<ListItemText
-							primary={`${data.firstName} ${data.lastName}`}
+							primary={
+								<Typography variant='h4'>
+									{data.firstName} {data.lastName}
+								</Typography>
+							}
 							secondary={
 								<Fragment>
-									<Typography component='small' variant='body2'>
-										{getTime(data.date)}
-									</Typography>
+									<Typography variant='subtitle2'>{getTime(data.date)}</Typography>
 								</Fragment>
 							}
 						/>
 					</ListItem>
 					<List className='comments-sub-list'>
 						<ListItem>
-							<Box className='feedback-ratings-area' id={`viewPF${data.feedbackDetailId}`}>
+							<Box className='feedback-ratings-area' id={`view-pf-${data.feedbackDetailId}`}>
 								<FormControl variant='outlined' style={{ width: '100%' }}>
 									<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>
 										{`${t('giveForRatedOn')}: `}
@@ -308,17 +311,24 @@ export const ReplyPersonalFeedback = (props) => {
 						</ListItem>
 						{Boolean(data) && data?.feedbackComments && data.feedbackComments.length
 							? data.feedbackComments.map((comment) => (
-									<ListItem alignItems='flex-start' key={`comment${comment.commentId}`}>
+									<ListItem
+										alignItems='flex-start'
+										key={`comment${comment.commentId}`}
+										id={`comment-${comment.commentId}`}
+									>
 										<ListItemAvatar>
 											{comment.imagePath ? <Avatar src={comment.imagePath} /> : <Avatar>{getUserName(comment)}</Avatar>}
 										</ListItemAvatar>
 										<ListItemText
-											primary={`${comment.firstName} ${comment.lastName}`}
+											primary={
+												<Typography variant='h4'>
+													{' '}
+													{comment.firstName} {comment.lastName}{' '}
+												</Typography>
+											}
 											secondary={
 												<Fragment>
-													<Typography component='small' variant='body2'>
-														{getTime(comment.createdOn)}
-													</Typography>
+													<Typography variant='subtitle2'>{getTime(comment.createdOn)}</Typography>
 													<Typography component='span'>{comment.comment}</Typography>
 												</Fragment>
 											}
@@ -337,28 +347,52 @@ export const ReplyPersonalFeedback = (props) => {
 										)}
 									</ListItemAvatar>
 									<ListItemText
-										primary={`${userDetail.firstName} ${userDetail.lastName}`}
+										primary={
+											<Typography variant='h4'>
+												{userDetail.firstName} {userDetail.lastName}
+											</Typography>
+										}
 										secondary={
 											<Fragment>
-												<FormControl className='feedback-message' variant='outlined' style={{ width: '100%' }}>
+												<FormControl
+													className='feedback-message helperText-bottom'
+													variant='outlined'
+													style={{ width: '100%' }}
+												>
 													<TextField
+														id={`reply-text-${data.feedbackDetailId}`}
 														placeholder={t('typeMessageHere')}
 														inputProps={{ 'aria-label': t('FeedbackViewAriaLabel') }}
 														onChange={setMessageValue}
 														error={Boolean(replyFormData) && replyFormData.isError}
-														helperText={Boolean(replyFormData) && replyFormData.isError ? t('enterValidMessage') : ''}
+														helperText={
+															Boolean(replyFormData) && replyFormData.isError ? (
+																<>
+																	<ErrorIcon />
+																	{t('enterValidMessage')}
+																</>
+															) : (
+																''
+															)
+														}
 													/>
 												</FormControl>
 											</Fragment>
 										}
 									/>
 								</ListItem>
-								<div className='okr-form-action'>
-									<Button className='cancel-btn btn2' color='primary' onClick={handleCancelReplyFeedback}>
-										{t('cancel')}
+								<Box className='okr-form-action'>
+									<Button
+										id={`view-pf-cancel-${data.feedbackDetailId}`}
+										className='cancel-btn btn-link'
+										color='primary'
+										onClick={handleCancelReplyFeedback}
+									>
+										{t('cancelBtn')}
 									</Button>
 									<Button
-										className='submitBtn btn1'
+										className='submitBtn btn-primary'
+										id={`view-pf-submit-${data.feedbackDetailId}`}
 										type='submit'
 										color='primary'
 										onClick={handleSendReplyFeedback}
@@ -366,19 +400,25 @@ export const ReplyPersonalFeedback = (props) => {
 									>
 										{t('send')}
 									</Button>
-								</div>
+								</Box>
 							</form>
 						) : (
 							<ListItem className='okr-form-action-wrap'>
 								<Box className='okr-form-action'>
-									<Button className='request-btn btn4' color='primary' onClick={handleRequestOneOnOne}>
-										{t('viewrequestOnetoOne')}
+									<Button
+										id={`view-pf-requestbtn-${data.feedbackDetailId}`}
+										className='request-btn'
+										color='primary'
+										onClick={handleRequestOneOnOne}
+									>
+										{t('requestOnetoOne')}
 									</Button>
 									<Button
-										className='submitBtn btn1 test-reply-comp'
+										className='submitBtn btn-primary '
 										type='submit'
 										color='primary'
 										onClick={handleReplyToFeedback}
+										id={`view-pf-replybtn-${data.feedbackDetailId}`}
 									>
 										{t('reply')}
 									</Button>

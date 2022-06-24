@@ -181,7 +181,7 @@ export default function rolesReducer(state = INITIAL_STATE, action) {
 			return {
 				...state,
 				currentRoleStatus: 'success',
-				currentRole: action.payload.entity,
+				currentRole: { ...action.payload.entity, ...action.payload.pagingInfo },
 			};
 		case actionTypes.GET_ROLE_FAILED:
 			return {
@@ -224,6 +224,13 @@ export default function rolesReducer(state = INITIAL_STATE, action) {
 				...state,
 				updateRoleStatus: 'pending',
 				updateRoleResponse: [],
+			};
+		case actionTypes.UPDATE_ROLE_STATUS_RESET:
+			return {
+				...state,
+				updateRoleNamePending: false,
+				updateRoleNameSuccess: false,
+				updateRoleNameFailed: false,
 			};
 		case actionTypes.UPDATE_ROLE_SUCCESS:
 			return {

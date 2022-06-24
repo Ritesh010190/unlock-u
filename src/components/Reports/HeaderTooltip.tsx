@@ -1,10 +1,10 @@
 import { Box, ClickAwayListener, Popper, Typography } from '@material-ui/core';
 import React, { useState } from 'react';
 import { OKRButton } from '../Common/OKRButton';
-import { ReportsTooltipIcon } from './svg/CommonSvgIcon';
+import { ReportsTooltipIcon } from '../../config/svg/CommonSvgIcon';
 
 export const HeaderTooltip: React.FC<any> = (props) => {
-	const { tooltipText } = props;
+	const { tooltipText, btnId } = props;
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
 
@@ -19,7 +19,7 @@ export const HeaderTooltip: React.FC<any> = (props) => {
 
 	return (
 		<>
-			<OKRButton icon={<ReportsTooltipIcon />} handleClick={handleOpen} />
+			<OKRButton id={btnId} icon={<ReportsTooltipIcon />} handleClick={handleOpen} />
 			<Popper
 				className={'role-description-popup report-header-tooltip'}
 				open={open}

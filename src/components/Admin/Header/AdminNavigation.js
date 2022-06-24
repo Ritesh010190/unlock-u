@@ -21,7 +21,7 @@ export default function AdminNavigation(props) {
 					props.switchUser(e, 'user', HOME);
 				}}
 			>
-				<Link>{t('home')}</Link>
+				<Link>{t('okrsLabel')}</Link>
 			</MenuItem>
 			<MenuItem
 				className={currentRoute === ALIGNMENTMAPS ? 'active' : ''}

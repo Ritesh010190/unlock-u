@@ -3,9 +3,9 @@ import React, { useState, useEffect } from 'react';
 import { useHistory } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
+	Box,
 	MobileStepper,
 	Typography,
-	Button,
 	Drawer,
 	ExpansionPanel,
 	ExpansionPanelSummary,
@@ -20,12 +20,14 @@ import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from
 import { Fragment } from 'react';
 import AlertDialog from '../Common/Dialog';
 import { LOGIN_INITIATOR_URL } from '../../config/app-url';
+import { OKRButton } from '../Common/OKRButton';
 
 const TenureStepper = (props) => {
 	const { stepper, handleTenureList } = props || [];
 	const [activeStep, setActiveStep] = useState(stepper.findIndex((item) => item.active));
 	const maxSteps = stepper ? stepper.length : 0;
 	const theme = '';
+	const { t } = useTranslation();
 	const handleNext = () => {
 		setActiveStep((prevActiveStep) => prevActiveStep + 1);
 		props.updateStepper(stepper[activeStep + 1]?.id, stepper[activeStep + 1], stepper[activeStep + 1]?.year);
@@ -40,32 +42,48 @@ const TenureStepper = (props) => {
 		setActiveStep(stepper.findIndex((item) => item.active));
 	}, [stepper]);
 	return (
-		<div className='tenure-stepper'>
-			<Button variant='contained' className='tenure-stepper-text' onClick={handleTenureList}>
-				{stepper[activeStep] ? stepper[activeStep].label : ''}
-			</Button>
+		<Box className='tenure-stepper'>
+			<OKRButton
+				title={`${t('currentCycle')}`}
+				text={stepper[activeStep] ? stepper[activeStep].label : ''}
+				variant='contained'
+				className='tenure-stepper-text'
+				handleClick={handleTenureList}
+				id='tenure-btn'
+			/>
+
 			<MobileStepper
 				steps={maxSteps}
 				position='static'
-				variant=''
+				variant='progress'
 				activeStep={activeStep}
 				nextButton={
-					<Button className='tenure-next' size='small' onClick={handleNext} disabled={activeStep === maxSteps - 1}>
-						{theme.direction === 'rtl' ? <LeftArrowIcon /> : <RightArrowIcon />}
-					</Button>
+					<OKRButton
+						title={`${t('nextCycle')}`}
+						className='tenure-next'
+						id='tenure-btn-next'
+						handleClick={handleNext}
+						disabled={activeStep === maxSteps - 1}
+						icon={theme.direction === 'rtl' ? <LeftArrowIcon /> : <RightArrowIcon />}
+					/>
 				}
 				backButton={
-					<Button className='tenure-previous' size='small' onClick={handleBack} disabled={activeStep === 0}>
-						{theme.direction === 'rtl' ? <RightArrowIcon /> : <LeftArrowIcon />}
-					</Button>
+					<OKRButton
+						title={`${t('previousCycle')}`}
+						className='tenure-previous'
+						id='tenure-btn-previous'
+						handleClick={handleBack}
+						disabled={activeStep === 0}
+						icon={theme.direction === 'rtl' ? <RightArrowIcon /> : <LeftArrowIcon />}
+					/>
 				}
 			/>
-		</div>
+		</Box>
 	);
 };
 
 export default function TenureNavigation(props) {
-	const { getCycleDetails, getOrganizationObjective, cycleDetailsAction } = props;
+	const { getCycleDetails, cycleDetailsAction } = props;
 	const { t } = useTranslation();
 
 	const history = useHistory();
@@ -107,27 +125,27 @@ export default function TenureNavigation(props) {
 								setLocalStorageItem('cycleDetail', JSON.stringify(resp.data.entity));
 								setOrganizationCycle(resp.data.entity);
 								setStepperDetail(resp.data.entity);
-								if (getLocalStorageItem('LoginAs') === 'user') {
-									//== redirect to Url
-									//== if set else redirect to HOME
-								//	redirectToUrl();
-								}
-								getOrganizationObjective(`organisationId=${userDetail.organisationId}`).then((response) => {
-									if (resp.data.entity) {
-										let isPrivate = false;
-										const privateObj = response.data.entity.objectiveDetails.find(
-											(item) => item.objectiveName === 'Private'
-										);
-										if (privateObj) {
-											isPrivate = privateObj.isActive;
-										}
-										setLocalStorageItem('isPrivate', JSON.stringify(isPrivate));
-									}
-								});
+								// if (getLocalStorageItem('LoginAs') === 'user') {
+								// 	//== redirect to Url
+								// 	//== if set else redirect to HOME
+								// //	redirectToUrl();
+								// }
+								// getOrganizationObjective(`organisationId=${userDetail.organisationId}`).then((response) => {
+								// 	if (resp.data.entity) {
+								// 		let isPrivate = false;
+								// 		const privateObj = response.data.entity.objectiveDetails.find(
+								// 			(item) => item.objectiveName === 'Private'
+								// 		);
+								// 		if (privateObj) {
+								// 			isPrivate = privateObj.isActive;
+								// 		}
+								// 		setLocalStorageItem('isPrivate', JSON.stringify(isPrivate));
+								// 	}
+								// });
 							} else if (resp.data.entity && resp.data.entity.cycleStart === 'InActive') {
 								showErrorPopup();
 							}
-						} catch (err) {}
+						} catch (err) { }
 					}
 				});
 			} else {
@@ -157,8 +175,8 @@ export default function TenureNavigation(props) {
 				const goalId = redirectUrl.objectiveId;
 				const resp = await props.getUserById(data);
 				if (resp && resp.status === 200 && resp.data && resp.data.status === 200) {
-					if (resp.data.entity) {
-						setLocalStorageItem('currentUser', JSON.stringify(resp.data.entity));
+					if (resp.data.entityList) {
+						setLocalStorageItem('currentUser', JSON.stringify(resp.data.entityList));
 					}
 					setLocalStorageItem('goalType', redirectUrl.goalType);
 					setLocalStorageItem('highlightGoal', goalId);
@@ -378,7 +396,7 @@ export default function TenureNavigation(props) {
 	return (
 		<Fragment>
 			{getLocalStorageItem('LoginAs') === 'user' && (
-				<div className='tenure-navigation'>
+				<Box className='tenure-navigation'>
 					{stepper.length > 0 && (
 						<TenureStepper handleTenureList={handleTenureList} stepper={stepper} updateStepper={updateStepper} />
 					)}
@@ -386,13 +404,14 @@ export default function TenureNavigation(props) {
 						className='tenure-drawer'
 						anchor='right'
 						open={openTenureList}
-						onEscapeKeyDown={handleDrawerClose}
-						onBackdropClick={handleDrawerClose}
+						// onEscapeKeyDown={handleDrawerClose}
+						onClose={handleDrawerClose}
+						id='tenure-drawer'
 					>
 						{stepper.length > 0 && (
 							<TenureStepper handleTenureList={handleTenureList} stepper={stepper} updateStepper={updateStepper} />
 						)}
-						<div className='tenure-list'>
+						<Box className='tenure-list' id='tenure-list'>
 							{organizationCycle &&
 								organizationCycle.cycleDetails &&
 								organizationCycle.cycleDetails
@@ -402,6 +421,7 @@ export default function TenureNavigation(props) {
 												key={`navigation-${idx}`}
 												expanded={expanded === keys}
 												onChange={handleChange(keys)}
+												id={`navigation-${idx}`}
 											>
 												<ExpansionPanelSummary
 													expandIcon={<RightArrowIcon />}
@@ -417,7 +437,11 @@ export default function TenureNavigation(props) {
 																.map(
 																	(quarter, qid) =>
 																		quarter.organisationCycleId <= currentCycleId && (
-																			<ListItem button key={`tenure${quarter.symbol}${keys.year}${qid}`}>
+																			<ListItem
+																				button
+																				key={`tenure${quarter.symbol}${keys.year}${qid}`}
+																				id={`tenure-${quarter.symbol}${keys.year}${qid}`}
+																			>
 																				<ListItemText
 																					primary={`${quarter.symbol} ${keys.year}`}
 																					onClick={() => redirectTo(`${qid + 1}${keys.year}`, quarter, keys.year)}
@@ -432,9 +456,9 @@ export default function TenureNavigation(props) {
 										);
 									})
 									.reverse()}
-						</div>
+						</Box>
 					</Drawer>
-				</div>
+				</Box>
 			)}
 			{modalProps.open && (
 				<AlertDialog

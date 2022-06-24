@@ -25,7 +25,7 @@ export const NOTIFICATION_LISTING = `${NOTIFICATION_BASE_URL}/NotificationsAsync
 export const READ_ALERTS = `${NOTIFICATION_BASE_URL}/ReadAlerts`;
 
 /** ------UserManagement------- */
-export const AZURE_SIGN_IN = `${UserManagement}/User/UserByToken`;
+export const AZURE_SIGN_IN = `${OkrUserManagement}/Identity/userByToken`;
 export const ORG_CURRENT_CYCLE = `${TeamManagement}/cycles/currentcycle`;
 export const SIGN_IN = `${UserManagement}/User/Login`;
 export const LOGOUT = `${UserManagement}/User/LogOut`;
@@ -35,15 +35,14 @@ export const FORGOT_PASSWORD = `${UserManagement}/User/SendResetPasswordMail`;
 export const RESET_PASSWORD = `${UserManagement}/User/ResetPassword`;
 export const RESET_PASSWORD_MAIL = `${UserManagement}/User/ReSendResetPasswordMail`;
 export const OKR_STATUS = `${UserManagement}/Master/GetAllOkrFilters`;
-export const MASTER_DATA = `${UserManagement}/Master/GetAllMaster`;
 export const LIST_USER = `${OkrUserManagement}/users/getAll`;
 export const ADD_USER = `${OkrUserManagement}/users`;
 export const ADD_AD_USER = `${UserManagement}/User/AddAdUser`;
-export const EDIT_USER = `${OkrUserManagement}/users/EditUser`;
+export const EDIT_USER = `${OkrUserManagement}/users`;
 export const UPLOAD_BULK_USER = `${OkrUserManagement}/users/Bulk`;
 export const UPLOAD_BULK_EMAILS = `${OkrUserManagement}/users/bulkEditEmails`;
 export const SEARCH_USER = `${UserManagement}/User/Search`;
-export const GET_USER_BY_ID = `${UserManagement}/User/GetUsersById`;
+export const GET_USER_BY_ID = `${OkrUserManagement}/users`;
 export const DELETE_USER = `${OkrUserManagement}/users`;
 export const CHANGE_ROLE = `${OkrAuth}/employeeRole/assignRole`;
 export const CHANGE_REPORTING = `${OkrUserManagement}/users/Reporting`;
@@ -163,7 +162,6 @@ export const REDIRECT_FEEDBACK = `${FEEDBACK_BASE_URL}/Feedback/MyGoalFeedbackRe
 /** common */
 export const CYCLE_DETAILS = `${TeamManagement}/cycles/TeamCycleDetails`;
 export const IMPORT_CYCLE_DETAILS = `${UserManagement}/Organisation/GetImportOkrCycle`;
-export const GET_ORGANIZATION_OBJECTIVE = `${UserManagement}/Organisation/GetObjectives`;
 export const GET_OWNER_TEAMS = `${OkrManagement}/Dashboard/TeamDetailsById`;
 
 /** Personal Feedback */
@@ -205,7 +203,7 @@ export const GET_PERMISSIONS = `${AdminRoles}/permissions`;
 export const GET_ROLES = `${AdminRoles}/roles/rolepermissions`;
 export const EMPLOYEE_PERMISSION = `${AdminRoles}/employeeRole/permissions`;
 export const UPDATE_ROLE = `${AdminRoles}/roles`;
-export const GET_ROLE = `${AdminRoles}/roles`;
+export const GET_ROLE = `${AdminRoles}/roles/roleDetails`;
 export const UPDATE_PERMISSION = `${AdminRoles}/permissions/assignRolePermission`;
 export const DELETE_ROLE = `${AdminRoles}/roles`;
 export const CLONE_ROLE = `${AdminRoles}/roles/clone`;
@@ -218,6 +216,7 @@ export const GET_ROLE_PERMISSION = `${AdminRoles}/roles/permissions`;
 export const GET_PARENT_TEAM = `${OkrTeamManagement}/teams`;
 export const ADD_TEAM = `${OkrTeamManagement}/teams`;
 export const ASSIGNED_EMPLOYEE_TEAM = `${OkrTeamManagement}/Employeeteam`;
+export const ORG_CHART_VIEW = `${OkrTeamManagement}/organization/OrgChartView`;
 
 // Cycle data
 export const GET_CYCLE_DATA = `${TeamManagement}/cycles`;

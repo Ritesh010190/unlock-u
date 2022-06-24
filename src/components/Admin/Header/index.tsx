@@ -9,7 +9,7 @@ import AdminNavigation from './AdminNavigation';
 import MyAccount from './MyAccount';
 import AdminNotification from './AdminNotification';
 import LinearLoader from '../../Common/Loader';
-import { AppBar, Toolbar, IconButton, Drawer } from '@material-ui/core';
+import { AppBar, Toolbar, IconButton, Drawer, Box, Typography, Tooltip } from '@material-ui/core';
 import {
 	clearLocalStorage,
 	getLocalStorageItem,
@@ -19,7 +19,7 @@ import {
 import { LOGIN_INITIATOR_URL, ADMIN } from '../../../config/app-url';
 import { ClientLogo } from '../../Common/ClientLogo';
 import { getUserDetails } from '../../../config/utils';
-import '../styles/main.scss';
+import '../../../styles/pages/admin/main.scss';
 
 export const Header: React.FC<any> = (props) => {
 	const { loaderStatus, listOkrSuccess } = props;
@@ -33,17 +33,12 @@ export const Header: React.FC<any> = (props) => {
 	useEffect(() => {
 		if (props.getPermissionStatus !== 'success') {
 			//==== Get employee profile related permission
-			props.getEmployeePermission();
+			props.getEmployeePermission(undefined, history);
 		}
 		if (props.listRolesSuccess !== 'success') {
 			//==== Fetch roles listing
 			props.getRoles();
 		}
-
-		document.body.classList.add('admin-body-class');
-		return () => {
-			document.body.classList.remove('admin-body-class');
-		};
 	}, [history.location]);
 
 	if (!userDetail) {
@@ -107,26 +102,31 @@ export const Header: React.FC<any> = (props) => {
 				<Fragment>
 					<AppBar className='app-header' position='fixed' onClick={checkDrawer}>
 						<Toolbar>
-							<div className='header-left'>
+							<Box className='header-left'>
 								<IconButton
 									color='inherit'
 									aria-label={t('HeaderMainAriaLabel')}
 									onClick={() => handleToggle(1)}
 									edge='start'
 									className='drawer-open'
+									id='side-nav-bar'
 								>
 									{open ? <LeftArrow /> : <MenuIcon />}
 								</IconButton>
-								<div className='app-logo'>
-									<IconButton color='inherit' onClick={() => navigateToHomePage()}>
-										<Logo />
-									</IconButton>
-								</div>
-							</div>
+								<Box className='app-logo'>
+									<Typography variant='h1'>
+										<Tooltip title={`${t('homeLabel')}`} arrow>
+											<IconButton color='inherit' onClick={() => navigateToHomePage()} id='logo'>
+												<Logo />
+											</IconButton>
+										</Tooltip>
+									</Typography>
+								</Box>
+							</Box>
 							<nav className='main-nav' aria-label='Main'>
 								<AdminNavigation {...props} />
 							</nav>
-							<div className='header-right'>
+							<Box className='header-right'>
 								<ClientLogo className='client-logo' />
 
 								<AdminNotification {...props} />
@@ -137,7 +137,7 @@ export const Header: React.FC<any> = (props) => {
 									setProfileOpen={setProfileOpen}
 									loginAs={props.loginAs}
 								/>
-							</div>
+							</Box>
 						</Toolbar>
 						{loaderStatus && <LinearLoader data={listOkrSuccess === 'success' ? false : true} />}
 					</AppBar>
