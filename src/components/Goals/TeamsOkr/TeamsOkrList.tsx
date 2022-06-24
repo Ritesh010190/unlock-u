@@ -1023,6 +1023,7 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 																teamsOkr={true}
 																currentCycleEndDate={currentCycleEndDate}
 																{...props}
+																selectedTeam={teamsOKR}
 															/>
 														)}
 													</Fragment>
