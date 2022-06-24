@@ -52,7 +52,7 @@ export default function UserNavigation(props) {
 				}}
 			>
 				<Link>{t('insights')}</Link>
-			</MenuItem> */}
+			</MenuItem>*/}
 			<MenuItem
 				id='reports'
 				className={currentRoute === REPORTS ? 'active' : ''}
@@ -61,7 +61,7 @@ export default function UserNavigation(props) {
 				}}
 			>
 				<Link>{t('reports')}</Link>
-			</MenuItem>
+			</MenuItem> 
 			{adminTabPermission(employeePermissions) ? (
 				<MenuItem
 					id='admin'
