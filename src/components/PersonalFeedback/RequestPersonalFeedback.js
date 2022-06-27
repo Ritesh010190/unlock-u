@@ -10,6 +10,7 @@ import { CancelRequest, RequestFeedbackAgain, RequestOneOnOneIcon2 } from '../..
 import AlertDialog from '../Common/Dialog';
 import noRecordFound from '../../images/search-placeholder.svg';
 import { AnimatedIcon } from '../Common/AnimatedIcon';
+import { ErrorIcon } from '../../config/svg/formElementIcons';
 
 const RequestPersonalFeedback = (props) => {
 	const {
@@ -359,9 +360,13 @@ const RequestPersonalFeedback = (props) => {
 	return (
 		<Fragment>
 			{tabValue === 0 ? (
-				<form className='okr-form-fields' noValidate autoComplete='off'>
+				<form className='drawer-form-fields feedback-drawer' noValidate autoComplete='off'>
 					{loggedInUser && (
-						<FormControl className='assign-contributor' variant='outlined' style={{ width: '100%' }}>
+						<FormControl
+							className='drawer-field-bottom drawer-search-field helperText-bottom'
+							variant='outlined'
+							style={{ width: '100%' }}
+						>
 							<AssignContributor
 								{...props}
 								goal={formData}
@@ -371,15 +376,17 @@ const RequestPersonalFeedback = (props) => {
 								fieldLabel={t('askingForLabelPF')}
 							/>
 							{formData.raisedForId.length === 0 && formData.submit && (
-								<Typography variant='caption' color='error'>
-									{t('selectEmployee')}
+								<Typography variant='caption' className='error-field'>
+									<ErrorIcon /> {t('selectEmployee')}
 								</Typography>
 							)}
 						</FormControl>
 					)}
+
 					<TextField
 						style={{ width: '100%' }}
-						className='feedback-message'
+						className='feedback-message helperText-bottom'
+						id='request-pf-msg'
 						label={t('askingForMsgLabelPF')}
 						multiline
 						rows={4}
@@ -388,28 +395,53 @@ const RequestPersonalFeedback = (props) => {
 						inputRef={callbackRef}
 						onChange={setMessageValue}
 						error={formData.requestRemark.trim() === ''}
-						helperText={formData.requestRemark.trim() === '' ? t('enterValidMessage') : ''}
+						helperText={
+							formData.requestRemark.trim() === '' ? (
+								<>
+									<ErrorIcon />
+									{t('enterValidMessage')}
+								</>
+							) : (
+								''
+							)
+						}
 					/>
-					<div className='okr-form-action feedback-action'>
-						<Button className='cancel-btn btn2' onClick={(event) => submitRequest(event, 2)} color='primary'>
-							{t('cancel')}
+
+					<Box className='okr-form-action feedback-action'>
+						<Button
+							id='req-pf-cancel'
+							className='cancel-btn btn-link'
+							onClick={(event) => submitRequest(event, 2)}
+							color='primary'
+						>
+							{t('cancelBtn')}
 						</Button>
 						<Button
-							className='submitBtn btn1'
+							className='submitBtn btn-primary'
+							id='req-pf-send'
 							disabled={formData.requestRemark.trim() === '' || formData.raisedForId.length === 0 || loader}
 							onClick={(event) => submitRequest(event, 1)}
 							color='primary'
 						>
 							{t('send')}
 						</Button>
-					</div>
+					</Box>
 				</form>
 			) : (
 				<Fragment>
-					<Box className='pf-filter-actions' display='flex' justifyContent='space-between' alignItems='center'>
+					<Box className='pf-filter-actions'>
 						{(Boolean(askPFList) && askPFList.length > 0) || (Boolean(searchFeedback) && searchFeedback.trim()) ? (
 							<Box className='search-btn'>
-								<Box className='search-icon'>
+								<InputBase
+									className={searchFeedback.trim() ? 'Mui-focused' : ''}
+									placeholder={`${t('searchPeople')}…`}
+									value={searchFeedback}
+									inputProps={{ 'aria-label': t('searchPeople') }}
+									onChange={(e) => handleChange(e)}
+									onKeyDown={(e) => searchClicked(e)}
+									id={'request-pf-src-field'}
+								/>
+								<Box className='search-icon' id='request-pf-src-icon'>
 									{Boolean(searchFeedback) && searchFeedback.trim() ? (
 										<Box
 											style={{ transform: 'rotate(45deg)', cursor: 'pointer', zIndex: '1' }}
@@ -425,24 +457,24 @@ const RequestPersonalFeedback = (props) => {
 										<SearchIcon />
 									)}
 								</Box>
-								<InputBase
-									className={searchFeedback.trim() ? 'Mui-focused' : ''}
-									placeholder={`${t('OrgHeaderSearch')}…`}
-									value={searchFeedback}
-									inputProps={{ 'aria-label': t('OrgHeaderSearch') }}
-									onChange={(e) => handleChange(e)}
-									onKeyDown={(e) => searchClicked(e)}
-								/>
 							</Box>
 						) : (
 							<></>
 						)}
 						{Boolean(askPFList) && askPFList.length > 0 && (
 							<Box className='sorting-action' display='flex'>
-								<Link className={sortFeedback ? 'active' : ''} onClick={(e) => sortAskFeedbackList(e, true)}>
+								<Link
+									id='filter-newest-requestpf'
+									className={sortFeedback ? 'active' : ''}
+									onClick={(e) => sortAskFeedbackList(e, true)}
+								>
 									Newest
 								</Link>
-								<Link className={sortFeedback ? '' : 'active'} onClick={(e) => sortAskFeedbackList(e, false)}>
+								<Link
+									id='filter-oldest-requestpf'
+									className={sortFeedback ? '' : 'active'}
+									onClick={(e) => sortAskFeedbackList(e, false)}
+								>
 									Oldest
 								</Link>
 							</Box>
@@ -457,6 +489,7 @@ const RequestPersonalFeedback = (props) => {
 										: 'feedback-comments-area pf-comments-area'
 								}
 								key={`requestPF_${data.feedbackRequestId}`}
+								id={`request-pf-${data.feedbackRequestId}`}
 							>
 								{Boolean(expandRequestFeedback) &&
 								expandRequestFeedback.feedbackRequestId === data.feedbackRequestId ? (
@@ -479,10 +512,10 @@ const RequestPersonalFeedback = (props) => {
 														<Avatar>{getUserName(data)}</Avatar>
 													)}
 													<Box>
-														<Typography>
+														<Typography variant='h4'>
 															{data.firstName} {data.lastName}
 														</Typography>
-														<Typography variant='body2'>{data.designation}</Typography>
+														<Typography variant='subtitle2'>{data.designation}</Typography>
 													</Box>
 												</Box>
 												<Box className='personal-feed-col2'>
@@ -498,6 +531,7 @@ const RequestPersonalFeedback = (props) => {
 												>
 													<Tooltip title={t('requestOnetoOne')} arrow>
 														<Button
+															id={`request-one-btn-${data.feedbackRequestId}`}
 															onClick={() =>
 																setModalProps({
 																	open: true,
@@ -518,6 +552,7 @@ const RequestPersonalFeedback = (props) => {
 														<Fragment>
 															<Tooltip title={t('RequestPFCancelRequest')} arrow>
 																<Button
+																	id={`request-cancel-btn-${data.feedbackRequestId}`}
 																	onClick={() =>
 																		setModalProps({
 																			open: true,
@@ -530,8 +565,15 @@ const RequestPersonalFeedback = (props) => {
 																	<CancelRequest />
 																</Button>
 															</Tooltip>
-															<Tooltip title={t('resendRequestNotification')} arrow>
-																<Button onClick={() => requestAgainPF(data.feedbackRequestId)}>
+															<Tooltip
+																title={t('resendRequestNotification')}
+																arrow
+																classes={{ popper: 'tooltip-layout3' }}
+															>
+																<Button
+																	id={`request-feedback-againbtn-${data.feedbackRequestId}`}
+																	onClick={() => requestAgainPF(data.feedbackRequestId)}
+																>
 																	<RequestFeedbackAgain />
 																</Button>
 															</Tooltip>
@@ -560,10 +602,10 @@ const RequestPersonalFeedback = (props) => {
 														<Avatar>{getUserName(data)}</Avatar>
 													)}
 													<Box>
-														<Typography>
+														<Typography variant='h4'>
 															{data.firstName} {data.lastName}
 														</Typography>
-														<Typography variant='body2'>{data.designation}</Typography>
+														<Typography variant='subtitle2'>{data.designation}</Typography>
 													</Box>
 												</Box>
 												<Box className='personal-feed-col2'>
@@ -579,6 +621,7 @@ const RequestPersonalFeedback = (props) => {
 												>
 													<Tooltip title={t('requestOnetoOne')} arrow>
 														<Button
+															id={`request-one-btn-${data.feedbackRequestId}`}
 															onClick={() =>
 																setModalProps({
 																	open: true,
@@ -599,6 +642,7 @@ const RequestPersonalFeedback = (props) => {
 														<Fragment>
 															<Tooltip title='Cancel Request' arrow>
 																<Button
+																	id={`request-cancel-btn-${data.feedbackRequestId}`}
 																	onClick={() =>
 																		setModalProps({
 																			open: true,
@@ -611,8 +655,15 @@ const RequestPersonalFeedback = (props) => {
 																	<CancelRequest />
 																</Button>
 															</Tooltip>
-															<Tooltip title={t('resendRequestNotification')} arrow>
-																<Button onClick={() => requestAgainPF(data.feedbackRequestId)}>
+															<Tooltip
+																title={t('resendRequestNotification')}
+																arrow
+																classes={{ popper: 'tooltip-layout3' }}
+															>
+																<Button
+																	id={`request-feedback-againbtn-${data.feedbackRequestId}`}
+																	onClick={() => requestAgainPF(data.feedbackRequestId)}
+																>
 																	<RequestFeedbackAgain />
 																</Button>
 															</Tooltip>
@@ -628,14 +679,16 @@ const RequestPersonalFeedback = (props) => {
 					) : loader ? (
 						<Typography></Typography>
 					) : (
-						<Box className='search-no-record' display='flex' justifyContent='center'>
+						<Box className='search-no-record-global' display='flex' justifyContent='center'>
 							<Box className='no-record-message'>
 								{(Boolean(askPFList) && askPFList.length > 0) || (Boolean(searchFeedback) && searchFeedback.trim()) ? (
 									<Fragment>
 										<Typography variant='h2' component='h2'>
 											{t('CommonOOPS')}
 										</Typography>
-										<Typography variant='h3'>{t('globalSearchNoRecord')}</Typography>
+										<Typography variant='h6' className='no-sentence-case'>
+											{t('globalSearchNoRecord')}
+										</Typography>
 									</Fragment>
 								) : (
 									<Typography variant='h2' component='h2'>

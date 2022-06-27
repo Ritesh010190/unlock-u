@@ -7,13 +7,14 @@ import {
 	ClickAwayListener,
 	List,
 	ListItem,
-	ListItemAvatar,
 	ListItemText,
 	Button,
+	Tooltip,
+	Box,
 } from '@material-ui/core';
 import { AddIconSvg } from '../../../config/svg/CommonSvg';
-import { AlignObjectiveIcon, SetGoalIcon } from '../../../config/svg/MyGoalSvg';
-import { SearchUserPopover } from '../../V2/Goals/SearchUserPopover';
+import { AlignObjectiveIcon, ObjectiveIcon } from '../../../config/svg/MyGoalSvg';
+import { SearchUserPopover } from '../../Common/SearchUserPopover';
 import { USER_VIEW, HOME } from '../../../config/app-url';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
 import { getCurrentUserDetails, isCurrentCycle, GAevent } from '../../../config/utils';
@@ -113,46 +114,48 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 	return (
 		<React.Fragment>
 			{!isLocked && !currentUser && isCurrentCycle() && (
-				<Button
-					className={open || addContributorOpen ? 'add-btn active' : 'add-btn'}
-					color='primary'
-					ref={anchorRef}
-					onClick={handleToggle}
-				>
-					<AddIconSvg />
-				</Button>
+				<Tooltip title={`${t('createandAlign')}`} arrow>
+					<Button
+						className={open || addContributorOpen ? 'add-btn active' : 'add-btn'}
+						color='primary'
+						ref={anchorRef}
+						onClick={handleToggle}
+						id='create-okr-bn'
+					>
+						<AddIconSvg />
+					</Button>
+				</Tooltip>
 			)}
 
 			<Popper className='my-goal-actions' open={open || false} anchorEl={anchorEl} placement={'bottom-end'} transition>
 				{({ TransitionProps }) => (
 					<Grow {...TransitionProps}>
 						<Paper>
+							<Box className='connnector-icon'></Box>
 							<ClickAwayListener onClickAway={() => closePopup()}>
 								<List>
 									<ListItem
-										className='align-to-colleague'
-										onClick={(e) => {
-											onHandleAddUserClick(e);
-											closePopup();
-										}}
-									>
-										<ListItemAvatar>
-											<AlignObjectiveIcon />
-										</ListItemAvatar>
-										<ListItemText primary={t('contributeToColleague')} />
-									</ListItem>
-									<ListItem
 										className='set-new-goal'
+										id='create-new-okr'
 										onClick={(e) => {
 											closePopup();
 											showAddGoalForm(true);
 											scrollTo(e);
 										}}
 									>
-										<ListItemAvatar>
-											<SetGoalIcon />
-										</ListItemAvatar>
+										<ObjectiveIcon />
 										<ListItemText primary={t('createGoalLabel')} />
+									</ListItem>
+									<ListItem
+										className='align-to-colleague'
+										id='align-to-colleague'
+										onClick={(e) => {
+											onHandleAddUserClick(e);
+											closePopup();
+										}}
+									>
+										<AlignObjectiveIcon />
+										<ListItemText primary={t('contributeToColleague')} />
 									</ListItem>
 								</List>
 							</ClickAwayListener>
@@ -176,6 +179,7 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 				searchPlaceHolderText={t('SearchTeamColleague')}
 				handleSearchUserInputChange={handleSearchUserInputChange}
 				isTeamSearch={true}
+				customId={'align-okr-src-field'}
 			/>
 		</React.Fragment>
 	);

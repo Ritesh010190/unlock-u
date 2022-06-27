@@ -75,8 +75,14 @@ import {
 	getOnboardingCount,
 	updateCalloutPanel,
 } from '../../action/onboarding';
-import { Goals } from '../../components/V2/Goals';
-import { getOrgList, fetchOrganizationsList, fetchOrgFailed, fetchOrgCompleted} from '../../action/organization';
+import { Goals } from '../../components/Goals';
+import {
+	showNotification,
+	updateDashboardProgress,
+	isAnyDrawerOpened,
+	showRefreshSnackBar,
+} from '../../action/signalR';
+import { getOrgList, fetchOrganizationsList, fetchOrgFailed, fetchOrgCompleted } from '../../action/organization';
 import { searchEmployee, globalSearchAPIWithTeam, searchTeamEmpAPI } from '../../action/search';
 import {
 	updatePage,
@@ -91,7 +97,6 @@ import {
 	getGuidedTourActivity,
 	currentDashboardTab,
 	userClosedGuidedTour,
-	getMasterData,
 } from '../../action/common';
 import {
 	giveFeedback,
@@ -204,6 +209,11 @@ const mapStateToProps = (state) => {
 		getConversationStatus: state.cfrReducer.getConversationStatus,
 		listOrgResult: state.organizationReducer.listOrgResult,
 		checkInResult: state.okrReducer.checkInData,
+		// notificationHighLight: state.signalRReducer.showNotification,
+		isProgressUpdated: state.signalRReducer.updateProgress,
+		appDrawerInfo: state.signalRReducer.appDrawerInfo,
+		showRefreshOptionSnackBar: state.signalRReducer.showRefreshOptionSnackBar,
+		currentCycleData: state.signReducer.currentCycleData,
 	};
 };
 
@@ -325,13 +335,16 @@ const mapDispatchToProps = (dispatch) =>
 			fetchOrganizationsList,
 			fetchOrgFailed,
 			getLicenseDetails,
-			getMasterData,
 			fetchOrgCompleted,
 			isCheckinSubmitted,
 			getCheckInWeeklyDates,
 			getCheckInData,
 			updateCheckInData,
 			getUserDirectEmployees,
+			showNotification,
+			updateDashboardProgress,
+			isAnyDrawerOpened,
+			showRefreshSnackBar,
 		},
 		dispatch
 	);

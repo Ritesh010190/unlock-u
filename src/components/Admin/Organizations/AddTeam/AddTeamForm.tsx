@@ -5,11 +5,9 @@ import { MultiSelectLoadMore } from '../../CommonComponent/MultiSelectLoadMore';
 import { ManageUserDrawerForm } from '../../AddRolePermission/ManageUserDrawerForm';
 import { UserAvatarGroup } from '../../CommonComponent/UserAvatarGroup';
 import { TextInlineEdit } from '../../CommonComponent/TextInlineEdit';
-import { SearchIcon } from '../../svg/CommonSvgIcon';
-import { LeaderIcon } from '../../svg/formElementIcons';
-import { CameraIcon, NoOrgImgIcon } from '../../svg/CommonSvgIcon';
-import { ErrorIcon, TeamsIcon } from '../../svg/formElementIcons';
-import '../../styles/textInlineEdit.scss';
+import { CameraIcon, NoOrgImgIcon } from '../../../../config/svg/CommonSvgIcon';
+import { ErrorIcon, TeamsIcon } from '../../../../config/svg/formElementIcons';
+import '../.././../../styles/pages/admin/textInlineEdit.scss';
 import { QuickSearchPopover } from '../../CommonComponent/QuickSearchPopover';
 import { getUserName } from '../../../../config/utils';
 import AvatarEditor from 'react-avatar-editor';
@@ -77,7 +75,7 @@ export const AddTeamForm: React.FC<any> = (props) => {
 	return (
 		<Fragment>
 			<Tabs
-				className='admin-tabs drawer-tabs'
+				className='okr-tabs drawer-tabs'
 				value={selectedAddNewUserTab}
 				onChange={handleTabChange}
 				aria-label='Admin Tabs'
@@ -190,13 +188,13 @@ export const AddTeamForm: React.FC<any> = (props) => {
 									{
 										<Tooltip
 											arrow
-											classes={{ popper: 'tooltip-admin-layout4' }}
+											classes={{ popper: 'tooltip-layout4' }}
 											title={(isEditForm === true && t('parentTeamTooltipText')) || ''}
 										>
 											<Box>
 												<MultiSelectLoadMore
 													key={'parentId'}
-													id='team-id-dropdown'
+													id='team-org-dropdown'
 													selectedOptions={teamFormData.parentId}
 													onSelectOption={(value: any) => {
 														setTeamFieldData('parentId', value);
@@ -245,6 +243,7 @@ export const AddTeamForm: React.FC<any> = (props) => {
 											assignedUserDetails={
 												assignedUser.length > 0 && assignedUser.map((item: any, index: number) => item)
 											}
+											max={6}
 										/>
 									</Box>
 								</Box>

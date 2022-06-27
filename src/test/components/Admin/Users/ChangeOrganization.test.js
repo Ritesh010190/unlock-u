@@ -36,6 +36,6 @@ describe('<ChangeOrganization />', () => {
 	});
 
 	it('renders canceling or exiting button', () => {
-		expect(component.find('.btn5').exists()).toBe(false);
+		expect(component.find('.button-blue-border').exists()).toBe(false);
 	});
 });

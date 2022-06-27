@@ -32,6 +32,7 @@ import { Enums } from '../../config/enums';
 import { NumberFormatComponent } from '../Common/NumberFormat';
 import { AssignmentSelection } from '../Common/assignment/AssignmentSelection';
 import { UserAvatar } from '../Common/UserAvatar';
+import { ErrorIcon } from '../../config/svg/formElementIcons';
 
 export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 	const {
@@ -177,14 +178,21 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 	};
 
 	return (
-		<Box className='okr-drawer-content'>
-			<Box className='okr-drawer-content-inner'>
-				{okr.goalTypeId === Enums.ONE && <UserAvatar userDetails={parentData} t={t} showParentTag={true} />}
-				<form className='okr-attributes-form kr-accept-attributes-form' noValidate autoComplete='off'>
+		<Box className='drawer-inner-content'>
+			<Box className='drawer-content-panel'>
+				<Box className='drawer-content-head '>
+					{okr.goalTypeId === Enums.ONE && (
+						<Box className='drawer-field-row'>
+							<UserAvatar userDetails={parentData} t={t} showParentTag={true} />
+						</Box>
+					)}
+				</Box>
+				<form className='drawer-form-fields' noValidate autoComplete='off'>
 					{orphanKRData?.assignmentTypeId === Enums.TWO ? (
-						<Box className='kr-field-row'>
+						<Box className='drawer-input-field helperText-bottom'>
 							<TextField
-								className='kr-text-field'
+								className=''
+								id='objective-name-dw'
 								value={orphanKRData?.objectiveName}
 								onChange={(event: any) => {
 									const { value } = event.target;
@@ -203,9 +211,10 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 					) : (
 						<></>
 					)}
-					<Box className='kr-field-row'>
+					<Box className='drawer-input-field helperText-bottom'>
 						<TextField
-							className='kr-text-field'
+							className=''
+							id='key-des-dw'
 							value={orphanKRData?.keyDescription}
 							onChange={(event: any) => {
 								const { value } = event.target;
@@ -221,7 +230,7 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 							fullWidth
 						/>
 					</Box>
-					<Box className='kr-field-row date-settings'>
+					<Box className='drawer-input-field drawer-date-field helperText-bottom'>
 						<DatePicker
 							id={'kr-contributor-start-date'}
 							value={orphanKRData?.startDate}
@@ -237,7 +246,15 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 							minDate={new Date(orphanKRData?.startDate || new Date())}
 							maxDate={new Date(orphanKRData?.dueDate || new Date())}
 							error={(krAttrDateError.type === 'Date' && krAttrDateError?.error) || ''}
-							helperText={(krAttrDateError.type === 'Date' && krAttrDateError?.helperText) || ''}
+							helperText={
+								(krAttrDateError.type === 'Date' && krAttrDateError?.helperText && (
+									<>
+										<ErrorIcon />
+										{krAttrDateError?.helperText}
+									</>
+								)) ||
+								''
+							}
 							format='MMM d, yyyy'
 							open={openCalender}
 							disableToolbar={false}
@@ -253,6 +270,7 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 							}}
 							module='key-attribute'
 						/>
+
 						<DatePicker
 							id={'kr-contributor-due-date'}
 							value={orphanKRData?.dueDate}
@@ -285,11 +303,12 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 							module='key-attribute'
 						/>
 					</Box>
-					<Box className='kr-field-row kr-measure-unit'>
+					<Box className='drawer-input-field kr-measure-unit'>
 						<FormLabel component='legend'>How will you measure progress?</FormLabel>
 						<Box display='flex'>
 							<OKRButton
 								className={`measure-btn active`}
+								id={`measure-btn-${orphanKRData && orphanKRData?.metricName}`}
 								icon={
 									orphanKRData && orphanKRData?.metricName === 'Percentage' ? (
 										<PercentageIcon />
@@ -312,7 +331,7 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 								<></>
 							) : (
 								<Box className='kr-metrics-fileds'>
-									<Box className='kr-metrics-fileds-wrap'>
+									<Box className='kr-metrics-fileds-inner'>
 										<TextField
 											value={orphanKRData.startValue || '0'}
 											onChange={(event: any) => {
@@ -322,7 +341,8 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 												setOrphanKRData({ ...orphanKRData, startValue: checkNumber(value) });
 												setIsAcceptKRFormUpdated(true);
 											}}
-											className='current-value'
+											className='current-value helperText-bottom'
+											id={'current-value'}
 											label='Current'
 											placeholder='0'
 											fullWidth
@@ -361,7 +381,8 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 												setOrphanKRData({ ...orphanKRData, targetValue: checkNumber(value) });
 												setIsAcceptKRFormUpdated(true);
 											}}
-											className='target-value'
+											className='target-value helperText-bottom'
+											id={'target-value'}
 											label='Target'
 											placeholder='0'
 											fullWidth
@@ -394,34 +415,26 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 						</Box>
 					</Box>
 					{sourceContributor && sourceContributor?.krAssignerMessage && (
-						<Box className='message-trail'>
+						<Box className='message-trail drawer-input-field'>
 							<Typography className='message-trail-label'>Message</Typography>
 							<List className='message-trail-first-label' component='ul'>
 								<ListItem className='first-label-row'>
-									<Box className='user-message-info'>
-										{sourceContributor?.imagePath ? (
-											<Avatar
-												alt={getFullName(sourceContributor)}
-												src={sourceContributor?.imagePath}
-												className='user-img'
-											/>
-										) : (
-											<Avatar
-												className='user-img'
-												style={{
-													backgroundColor: getRandomBackgroundColor(sourceContributor?.backGroundColorCode),
-													color: getRandomColor(sourceContributor?.colorCode),
-												}}
-											>
-												{getUserName(sourceContributor)}
-											</Avatar>
-										)}
-										<Box className='user-info'>
+									<Box className='user-info'>
+										<Box className='user-img'>
+											{sourceContributor?.imagePath ? (
+												<Avatar alt={getFullName(sourceContributor)} src={sourceContributor?.imagePath} />
+											) : (
+												<Avatar>{getUserName(sourceContributor)}</Avatar>
+											)}
+										</Box>
+										<Box className='user-info-details'>
 											<Typography variant='h4'>{getFullName(sourceContributor)}</Typography>
-											<Typography variant='body2'>{`${sourceContributor?.designation}`}</Typography>
-											<Typography variant='body2'>{`Received on ${getMonthDate(
-												sourceContributor?.createdOnAssigner || new Date()
-											)}`}</Typography>
+											<Box className='user-info-list'>
+												<Typography variant='subtitle2'>{`${sourceContributor?.designation}`}</Typography>
+												<Typography variant='subtitle2'>{`Received on ${getMonthDate(
+													sourceContributor?.createdOnAssigner || new Date()
+												)}`}</Typography>
+											</Box>
 										</Box>
 									</Box>
 									<Box className='user-message-description'>
@@ -469,6 +482,7 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 											<Box className='kr-short-info'>
 												<OKRButton
 													className='btn-grey-border'
+													id={'key-rs-btn'}
 													text={`${
 														selectedGoalData.myGoalsDetails ? selectedGoalData.myGoalsDetails.length : ''
 													} Key Result`}
@@ -507,7 +521,8 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 											filterGoal.map((item: any, index: any) => (
 												<MenuItem
 													className=''
-													key={item}
+													key={`list-${item}`}
+													id={item}
 													selected={item?.goalObjectiveId === selectedGoalData?.goalObjectiveId}
 													onClick={(event: any) => handleMenuItemClick(event, item)}
 												>
@@ -556,16 +571,18 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 						<></>
 					)}
 					{okr.goalTypeId === Enums.ONE && (
-						<AssignmentSelection
-							{...props}
-							keyData={orphanKRData}
-							kr={kr}
-							okr={okr}
-							okrMasterData={okrMasterData}
-							durationCycleDetail={durationCycleDetail}
-							krAttrDateError={krAttrDateError}
-							updateData={updateData}
-						/>
+						<Box className='drawer-field-row'>
+							<AssignmentSelection
+								{...props}
+								keyData={orphanKRData}
+								kr={kr}
+								okr={okr}
+								okrMasterData={okrMasterData}
+								durationCycleDetail={durationCycleDetail}
+								krAttrDateError={krAttrDateError}
+								updateData={updateData}
+							/>
+						</Box>
 					)}
 				</form>
 			</Box>

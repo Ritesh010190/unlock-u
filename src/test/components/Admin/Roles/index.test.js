@@ -5,11 +5,8 @@ import Index from '../../../../components/Admin/Roles_backup';
 
 describe('Roles index file', () => {
 	const props = {
-		getMasterData: () => {},
+	
 		history: {},
-		listMasterDataResult: {
-			roleMasterDetails: [],
-		},
 		getRolesList: () => {},
 	};
 

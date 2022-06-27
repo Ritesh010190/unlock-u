@@ -7,7 +7,7 @@ import { CancelIcon } from '../../config/svg/Action';
 const okrStyles = makeStyles(() =>
 	createStyles({
 		root: {
-			'&& .MuiPopover-paper': { height: 296 },
+			'&& .MuiPopover-paper': { height: 280 },
 		},
 	})
 );
@@ -35,6 +35,7 @@ interface OKRPopoverProps {
 	popperTransformOrigin?: any;
 	addUserInRole: any;
 	popperHeight: any;
+	popperAnchorPosition: any;
 }
 
 export const OKRPopover: React.FC<OKRPopoverProps> = (props) => {
@@ -54,6 +55,7 @@ export const OKRPopover: React.FC<OKRPopoverProps> = (props) => {
 		useCustomStyle,
 		popperAnchorOrigin,
 		popperTransformOrigin,
+		popperAnchorPosition,
 	} = props;
 
 	const handleClose = (event: any) => {
@@ -70,6 +72,7 @@ export const OKRPopover: React.FC<OKRPopoverProps> = (props) => {
 			className={popperClassName || ''}
 			anchorOrigin={popperAnchorOrigin || { vertical: 'top', horizontal: 'left' }}
 			transformOrigin={popperTransformOrigin || { vertical: 'top', horizontal: 'left' }}
+			anchorPosition={popperAnchorPosition}
 			classes={{ root: useCustomStyle ? classes.root : '' }}
 		>
 			<Box className={popperInnerClass || ''}>

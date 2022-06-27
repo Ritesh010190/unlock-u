@@ -11,8 +11,8 @@ import {
 	ReportingToIcon,
 	TeamsIcon,
 	RolePermissionIcon,
-} from '../../svg/formElementIcons';
-import { EditIcon } from '../../svg/CommonSvgIcon';
+} from '../../../../config/svg/formElementIcons';
+import { EditIcon } from '../../../../config/svg/CommonSvgIcon';
 import _ from 'lodash';
 import { MultiSelect } from '../../CommonComponent/MultiSelect';
 import { userDataFields } from '../UsersHelper';
@@ -22,7 +22,7 @@ import { InformationMessage } from '../../CommonComponent/InformationMessage';
 import { Enums } from '../../../../config/enums';
 import { USER_ROLE_ID } from '../../../../config/users';
 import { OKRButton } from '../../../Common/OKRButton';
-import '../../../Admin/styles/users.scss';
+import '../../../../styles/pages/admin/users.scss';
 
 export const CreateUserForm: React.FC<any> = (props) => {
 	const isGuidedTourShow = process.env.REACT_APP_ISGUIDEDTOURSHOW;
@@ -108,12 +108,6 @@ export const CreateUserForm: React.FC<any> = (props) => {
 			}
 		}
 	}, [listOrgResult]);
-
-	useEffect(() => {
-		if (!listOrgResult.isSuccess) {
-			fetchOrganizationsList();
-		}
-	}, []);
 
 	/**
 	 * Designation on change funtion to initiate throttle call
@@ -208,8 +202,8 @@ export const CreateUserForm: React.FC<any> = (props) => {
 					toolTipClassName={
 						licenseDetails.availableLicense <= 0 ||
 						(licenseDetails.availableLicense === 0 && licenseDetails.bufferLicense === 0)
-							? 'tooltip-admin-layout3'
-							: 'tooltip-admin-layout2'
+							? 'tooltip-layout4'
+							: 'tooltip-layout2'
 					}
 				/>
 			) : (
@@ -411,7 +405,13 @@ export const CreateUserForm: React.FC<any> = (props) => {
 								)}
 							/>
 							{(isGuidedTourShow === 'true' || isEditForm === true) && (
-								<Box className='field-col2'>
+								<Box
+									className={`field-col2 ${
+										formError[userDataFields.reportingTo] && formError[userDataFields.reportingTo]
+											? 'select-error helperText-bottom '
+											: ''
+									}`}
+								>
 									<FormLabel>
 										<ReportingToIcon />
 										{t('reportingToLabel')}
@@ -436,7 +436,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 										performSearch={searchReportingTo}
 										closeMenuOnSelect={true}
 										labelTemplate={'avatarLabel'}
-										selectClassName={'select-search-dropdown'}
+										selectClassName={'select-search-dropdown select-search-icon'}
 										selectClassNamePrefix={'react-select'}
 										error={(formError[userDataFields.reportingTo] && formError[userDataFields.reportingTo]) || ''}
 										helperText={(formError[userDataFields.reportingTo] && formError[userDataFields.reportingTo]) || ''}
@@ -490,7 +490,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 										}}
 										closeMenuOnSelect={true}
 										labelTemplate={'teamAvatarLabel'}
-										selectClassName={'select-search-dropdown select-search-team-dropdown'}
+										selectClassName={'select-search-dropdown select-search-team-dropdown select-search-icon'}
 										selectClassNamePrefix={'react-select'}
 										error={(formError[userDataFields.teamId] && formError[userDataFields.teamId]) || ''}
 										helperText={
@@ -560,7 +560,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 						</Box>
 					)}
 					<Box className='note-text'>
-						<Typography variant='subtitle1'>
+						<Typography className='short-des-text'>
 							<strong>{t('note')}</strong> {t('emailNotify')}
 						</Typography>
 					</Box>

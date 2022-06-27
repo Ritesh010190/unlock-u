@@ -135,11 +135,18 @@ const MyEngagementReport: React.FC<any> = (props: any) => {
 
 	const prepareChartData = (chartData: any) => {
 		let data = chartData.map((org: any) => {
-			return {
-				...org,
-				x: new Date(org.date),
-				y: org.progress,
-			};
+			if (moment(org.date) > moment(new Date())) {
+				return {
+					...org,
+					x: new Date(org.date),
+				};
+			} else {
+				return {
+					...org,
+					x: new Date(org.date),
+					y: org.progress,
+				};
+			}
 		});
 		return data;
 	};
@@ -172,7 +179,7 @@ const MyEngagementReport: React.FC<any> = (props: any) => {
 				...res.myTeamMemberEngagementDetails,
 			];
 			let maxVal = _.maxBy(allRecords, 'progress');
-			setMaxValueRecord(maxVal);
+			setMaxValueRecord(maxVal || {});
 			setDataLoaded(true);
 			setReportsData({
 				myOrgMemberProgressDetails: prepareChartData(res.myOrgMemberEngagementDetails),
@@ -265,7 +272,7 @@ const MyEngagementReport: React.FC<any> = (props: any) => {
 			<Box className='reports-head'>
 				<Box className='reports-head-left'>
 					<Typography variant='h2'>{headTitle}</Typography>
-					<HeaderTooltip tooltipText={headTitleTooltip} />
+					<HeaderTooltip tooltipText={headTitleTooltip} btnId={'my-eng-tooltip'} />
 				</Box>
 				<Box className='reports-head-right'>
 					<ReportFilter
@@ -282,6 +289,7 @@ const MyEngagementReport: React.FC<any> = (props: any) => {
 						filterSelectionError={filterSelectionError}
 						anchorEl={anchorEl}
 						isFilterChanged={isFilterChanged}
+						filterId={'my-eng'}
 					/>
 				</Box>
 			</Box>
@@ -289,7 +297,7 @@ const MyEngagementReport: React.FC<any> = (props: any) => {
 				<Box className='report-col col-one-third'>
 					<Typography variant='h4'>
 						{t('overallPerformanceLabel')}
-						<span>{t('overAllCurrentDate', { currentDate: moment(new Date()).format('DD-MM-YYYY') })}</span>
+						<span>{t('overAllCurrentDate', { currentDate: moment(new Date()).format('MMMM D, YYYY') })}</span>
 					</Typography>
 					<CombinationChart
 						progress={maxOverAllProgress}

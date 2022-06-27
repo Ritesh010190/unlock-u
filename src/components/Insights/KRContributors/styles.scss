@@ -1,4 +1,4 @@
-@import '../../../styles/globalVariable.scss';
+@import '../../../styles/sass-utils/variables';
 
 .chart-contributors-list {
 	.okr-progress {
@@ -8,7 +8,7 @@
 		margin-bottom: 10px;
 
 		.MuiTypography-root.MuiTypography-body1 {
-			color: $color3;
+			color: $color-primary2;
 		}
 	}
 
@@ -21,7 +21,7 @@
 	.contributor-pagination-wrapper {
 		width: 100%;
 		display: flex;
-		justify-content: space-around;
+		@include justify-content(space-around);
 		user-select: none;
 
 		.contributor-pagination-arrow-wrapper {

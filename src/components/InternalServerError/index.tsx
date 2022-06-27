@@ -1,15 +1,27 @@
-import React, { Fragment } from 'react';
-import { Box, Typography } from '@material-ui/core';
-import '../../styles/errors.scss';
+import React, { Fragment, useState } from 'react';
+import { Box, Typography, Link } from '@material-ui/core';
+import '../../styles/pages/error-pages/errors.scss';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../Common/OKRButton';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
+import { getUserDetails } from '../../config/utils';
 import { useHistory } from 'react-router-dom';
 import { HOME, ORGANIZATIONS } from '../../config/app-url';
+
+// interface Window {
+// 	ATL_JQ_PAGE_PROPS?: any;
+// }
+declare global {
+	interface Window {
+		ATL_JQ_PAGE_PROPS?: any;
+	}
+}
 
 export const InternalServerError: React.FC<any> = (props) => {
 	const { t } = useTranslation();
 	const history = useHistory();
+	const [open, setOpen] = useState(false);
+	const userDetail: any = getUserDetails();
 	const reloadPage = () => {
 		removeLocalStorageItem('currentUser');
 		if (getLocalStorageItem('LoginAs') === 'user') {
@@ -18,13 +30,56 @@ export const InternalServerError: React.FC<any> = (props) => {
 			history.push(ORGANIZATIONS);
 		}
 	};
+	const openJiraIssueCollector = (e: any) => {
+		e.preventDefault();
+		e.stopPropagation();
+		handleToggle(2);
+
+		const script = document.createElement('script');
+		const script2 = document.createElement('script');
+
+		script.type = 'text/javascript';
+		script.src =
+			'https://workspace.compunnel.com/s/d41d8cd98f00b204e9800998ecf8427e-CDN/-vlzq2r/814001/1b2186679a631144916156ab6aec18b5/2.2.4.7/_/download/batch/com.atlassian.plugins.jquery:jquery/com.atlassian.plugins.jquery:jquery.js?collectorId=b7f0e5f9';
+		script.async = true;
+		script2.type = 'text/javascript';
+		script2.src =
+			'https://workspace.compunnel.com/s/56730ade5b3fdaa1e3162b422b430e6d-T/-vlzq2r/814001/1b2186679a631144916156ab6aec18b5/4.0.3/_/download/batch/com.atlassian.jira.collector.plugin.jira-issue-collector-plugin:issuecollector/com.atlassian.jira.collector.plugin.jira-issue-collector-plugin:issuecollector.js?locale=en-US&collectorId=b7f0e5f9';
+		script2.async = true;
+
+		document.head.append(script);
+		document.head.append(script2);
+
+		window.ATL_JQ_PAGE_PROPS = {
+			triggerFunction: function (showCollectorDialog: any) {
+				showCollectorDialog();
+			},
+			fieldValues: {
+				fullname: (userDetail && userDetail.firstName) + ' ' + (userDetail && userDetail.lastName),
+				email: userDetail && userDetail.emailId,
+				customfield_11308: window.location.hostname,
+			},
+		};
+	};
+
+	const handleToggle = (flag: any) => {
+		if (flag === 1) {
+			setOpen((prevOpen) => !prevOpen);
+		} else {
+			setOpen(false);
+		}
+	};
 	return (
 		<Fragment>
 			<Box className='internal-server-error-area'>
 				<Box className='inner-area-wrapper'>
 					<Box className='inner'>
 						<Typography variant='h1'>{t('InternalServerErrorMsg')}</Typography>
-						<OKRButton className='button-blue-filled' text={t('ReloadBtn')} handleClick={reloadPage} />
+						<Typography>{t('internalServer500')}</Typography>
+						<Box className='btn-group'>
+							<Link onClick={(e: any) => openJiraIssueCollector(e)}>Give us Feedback</Link>
+							<OKRButton className='btn-primary' text={t('ReloadBtn')} handleClick={reloadPage} />
+						</Box>
 					</Box>
 				</Box>
 			</Box>

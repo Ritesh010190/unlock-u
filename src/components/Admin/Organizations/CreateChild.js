@@ -347,7 +347,7 @@ export default function CreateChild(props) {
 				onEscapeKeyDown={handleDrawerConfirmation}
 				onBackdropClick={handleDrawerConfirmation}
 			>
-				<IconButton className='drawer-close-btn' onClick={handleDrawerConfirmation}>
+				<IconButton className='drawer-close-btn' id='drawer-close-btn' onClick={handleDrawerConfirmation}>
 					<RightArrowIcon />
 				</IconButton>
 				<div className='okr-drawer-area'>
@@ -410,6 +410,7 @@ export default function CreateChild(props) {
 											defaultValue={createType === 'editChild' ? orgData.leaderId : ''}
 											updateValue={updateValue}
 											setUpdateValue={setUpdateValue}
+											customId={'org-src'}
 										/>
 									</FormControl>
 									<div className='users-fields'>
@@ -428,12 +429,12 @@ export default function CreateChild(props) {
 									</div>
 									{createType === 'editChild' ? (
 										<div class='okr-form-action'>
-											<Button className='btn5' color='primary' onClick={handleDrawerConfirmation}>
+											<Button className='button-blue-border' color='primary' onClick={handleDrawerConfirmation}>
 												{t('cancelBtn')}
 											</Button>
 											<Button
 												disabled={checkForUpdate()}
-												className='submitBtn btn1'
+												className='submitBtn btn-primary'
 												color='primary'
 												onClick={(e) => submitRequest(e, 2)}
 											>
@@ -442,10 +443,10 @@ export default function CreateChild(props) {
 										</div>
 									) : (
 										<div class='okr-form-action'>
-											<Button className='btn5' color='primary' onClick={(e) => submitRequest(e, 2)}>
+											<Button className='button-blue-border' color='primary' onClick={(e) => submitRequest(e, 2)}>
 												{t('saveAndExitBtn')}
 											</Button>
-											<Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 1)}>
+											<Button className='submitBtn btn-primary' color='primary' onClick={(e) => submitRequest(e, 1)}>
 												{t('saveAndAddBtn')}
 											</Button>
 										</div>

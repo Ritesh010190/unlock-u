@@ -60,7 +60,7 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 	};
 
 	React.useEffect(() => {
-		let data = `cycleId=${currentCycleId}`;
+		let data = `cycleId=${cycleId}`;
 		// if (!leadingTeams.length) {
 		getLeadingTeamsDetails(data);
 		// }
@@ -113,11 +113,18 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 
 	const prepareChartData = (chartData: any) => {
 		let data = chartData.map((org: any) => {
-			return {
-				...org,
-				x: new Date(org.date),
-				y: org.progress,
-			};
+			if (moment(org.date) > moment(new Date())) {
+				return {
+					...org,
+					x: new Date(org.date),
+				};
+			} else {
+				return {
+					...org,
+					x: new Date(org.date),
+					y: org.progress,
+				};
+			}
 		});
 		return data;
 	};
@@ -163,7 +170,7 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 				...apiRes.data?.entity?.myTeamMemberProgressDetails,
 			];
 			let maxVal = _.maxBy(allRecords, 'progress');
-			setMaxValueRecord(maxVal);
+			setMaxValueRecord(maxVal || {});
 			setReportsData({
 				...reportsData,
 				myOrgMemberProgressDetails: prepareChartData(apiRes.data?.entity.myOrgMemberProgressDetails),
@@ -282,7 +289,7 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 			<Box className='reports-head'>
 				<Box className='reports-head-left'>
 					<Typography variant='h2'>{t('myOkrProgressReportLabel')}</Typography>
-					<HeaderTooltip tooltipText={t('okrProgressReportTooltipText')} />
+					<HeaderTooltip tooltipText={t('okrProgressReportTooltipText')} btnId={'my-team-prg-tooltip'} />
 				</Box>
 				<Box className='reports-head-right'>
 					<ReportFilter
@@ -299,6 +306,7 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 						filterSelectionError={filterSelectionError}
 						anchorEl={anchorEl}
 						isFilterChanged={isFilterChanged}
+						filterId={'my-team'}
 					/>
 				</Box>
 			</Box>
@@ -307,7 +315,7 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 					<Typography variant='h4'>
 						{t('overallPerformanceLabel')}
 						<span>
-							{t('overAllCurrentDate', { currentDate: moment(overAllProgress?.progressDate).format('DD-MM-YYYY') })}
+							{t('overAllCurrentDate', { currentDate: moment(overAllProgress?.progressDate).format('MMMM D, YYYY') })}
 						</span>
 					</Typography>
 					<RadialChart
@@ -339,6 +347,7 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 						color3={'#FA989D'}
 						maxValueRecord={maxValueRecord}
 						labels={[t('meLabel'), t('myTeamsMemberLabel'), t('orgMembersLabel')]}
+						checkedTeam={checkedTeam}
 					/>
 				</Box>
 			</Box>

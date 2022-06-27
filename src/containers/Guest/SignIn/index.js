@@ -8,6 +8,7 @@ import {
 	azureSignInAction,
 	tenantAction,
 	orgCurrentCycleAction,
+	currentCycleStatus,
 } from '../../../action/signin';
 import SignIn from '../../../components/Guest/SignIn';
 import { updateRoute, showLoader, updatePage, getCycleDetails } from '../../../action/common';
@@ -38,6 +39,7 @@ const mapDispatchToProps = (dispatch) =>
 			getOnboarding,
 			updateOnboardingCount,
 			getEmployeePermission,
+			currentCycleStatus,
 		},
 		dispatch
 	);

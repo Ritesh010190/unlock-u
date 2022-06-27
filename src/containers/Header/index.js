@@ -19,7 +19,6 @@ import {
 	showLoader,
 	updatePage,
 	getCycleDetails,
-	getOrganizationObjective,
 	updatePrevRoute,
 	getUserById,
 	showGuidedTour,
@@ -27,6 +26,7 @@ import {
 	changeCycleId,
 	getGuidedTourActivity,
 	isFederationUser,
+	signalRConnectionStatus,
 } from '../../action/common';
 import {
 	requestOneToOnePersonalFeedback,
@@ -61,7 +61,7 @@ import {
 	fetchFeedback,
 } from '../../action/feedback';
 import { resetAlignment, setAlignmentMapAction } from '../../action/alignment';
-
+import { showNotification, showRefreshSnackBar } from '../../action/signalR';
 import Header from '../../components/Header';
 
 const mapStateToProps = (state) => {
@@ -116,6 +116,10 @@ const mapStateToProps = (state) => {
 
 		isFederationUserSuccess: state.commonReducer.isFederationUserSuccess,
 		isFederationUserResult: state.commonReducer.isFederationUserResult,
+		notificationHighLight: state.signalRReducer.showNotification,
+		showRefreshOptionSnackBar: state.signalRReducer.showRefreshOptionSnackBar,
+		isSignalRConnected: state.commonReducer.isSignalRConnected,
+		okrType: state.commonReducer.okrType,
 	};
 };
 
@@ -148,7 +152,6 @@ const mapDispatchToProps = (dispatch) =>
 			resetOkr,
 			resetAlignment,
 			getOrganization,
-			getOrganizationObjective,
 			updatePrevRoute,
 			updateProfileDetail,
 			updateProfilePassword,
@@ -181,6 +184,9 @@ const mapDispatchToProps = (dispatch) =>
 			adminUnreadNotification,
 			getEmployeePermission,
 			isFederationUser,
+			showNotification,
+			signalRConnectionStatus,
+			showRefreshSnackBar,
 		},
 		dispatch
 	);

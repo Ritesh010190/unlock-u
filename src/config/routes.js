@@ -41,6 +41,7 @@ import Reports from '../containers/Reports';
 import Insight from '../containers/Insight';
 import ResetPassword from '../containers/Guest/ResetPassword';
 import CustomLogin from '../containers/Guest/CustomDomain';
+import UnauthorizedAccess from '../containers/Guest/UnauthorizedAccess';
 import SsoLogin from '../containers/SsoLogin';
 import Forbidden from '../containers/Forbidden';
 import { InternalServerError } from '../components/InternalServerError';
@@ -61,9 +62,9 @@ export default function AppRoutes(props) {
 		userDetail && userDetail.loggedInAs && userDetail.loggedInAs === 'Admin' ? 'admin' : 'user'
 	);
 	const location = useLocation();
-	useEffect(() => {
-		GApageView(window.location.pathname + window.location.search);
-	}, [location.pathname]);
+	// useEffect(() => {
+	// 	GApageView(window.location.pathname + window.location.search);
+	// }, [location.pathname]);
 	const switchUser = (e, type, url) => {
 		e.preventDefault();
 		removeLocalStorageItem('currentUser');
@@ -233,7 +234,7 @@ export default function AppRoutes(props) {
 						goalType: goalType,
 						goalId: goalId,
 						employeeId: employeeId,
-					}),
+					})
 				);
 			}
 			// setLocalStorageItem('empId', empId);
@@ -389,6 +390,7 @@ export default function AppRoutes(props) {
 	const ForgotPasswordComponent = () => <ForgotPassword {...props} />;
 	const ResetPasswordComponent = () => <ResetPassword {...props} />;
 	const CustomDomainComponent = () => <CustomLogin {...props} />;
+	const UnauthorizedAccessComponent = () => <UnauthorizedAccess {...props} />;
 	const PrivacyPolicyComponent = () => <PrivacyPolicy {...props} />;
 	const TermsOfUseComponent = () => <TermsOfUse {...props} />;
 	const LogoutComponent = () => <Logout {...props} />;
@@ -401,7 +403,7 @@ export default function AppRoutes(props) {
 			<Route path='/forgot-password' exact component={ForgotPasswordComponent} />
 			<Route path='/reset-password' exact component={ResetPasswordComponent} />
 			<Route path='/custom-login' exact component={CustomDomainComponent} />
-			<Route path='/unauthorized' exact />
+			<Route path='/unauthorized' exact component={UnauthorizedAccessComponent} />
 			<Route path={PRIVACY_POLICY} exact component={PrivacyPolicyComponent} />
 			<Route path={TERMS_OF_USE} exact component={TermsOfUseComponent} />
 			<Route path={'/logout'} exact component={LogoutComponent} />

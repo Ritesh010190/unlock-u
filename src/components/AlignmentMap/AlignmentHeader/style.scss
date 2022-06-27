@@ -1,20 +1,25 @@
-@import '../../../styles/globalVariable.scss';
+@import '../../../styles/sass-utils/variables';
 .content-header {
-	.content-header-left{
+	padding: 2em 3%;
+	.content-header-left {
 		@include flex;
-		align-items: center;
+		@include align-items(center);
 	}
-	&.content-header-primary{
+	&.content-header-primary {
 		position: -webkit-sticky;
 		position: sticky;
 		top: 4em;
 		left: 0;
 		width: 100%;
 		z-index: 99;
-		@include transition-value(all 0.3s ease-in-out) ;
+		@include transition(all 0.3s ease-in-out);
 		padding-bottom: 0;
-		background: $color12Light1;
-		.content-header-wrap{
+		background: $color-border-tileLight1;
+		.content-header-wrap {
+			width: 100%;
+			@include flex;
+			@include align-items(center);
+			@include justify-content(space-between);
 			position: relative;
 			min-height: 60px;
 			&:after {
@@ -24,37 +29,32 @@
 				position: absolute;
 				top: 100%;
 				left: 0;
-				background: $color2Light1;
+				background: $color-input-fieldLight1;
 			}
 		}
-		.page-title{
+		.page-title {
 			padding-right: 1em;
 		}
-		&.create-card-active{
-			padding-top:0px;
-			background: linear-gradient(180deg,#CEE3FF 89.6%,rgba(229,240,255,0));
+		&.create-card-active {
+			padding-top: 0px;
+			background: linear-gradient(180deg, #cee3ff 89.6%, rgba(229, 240, 255, 0));
 			min-height: 4.8em;
-			align-items: flex-start	;
+			@include align-items(flex-start);
 		}
-		.back-to-main{
+		.back-to-main {
 			@include flex;
 			position: absolute;
-			top:-0.625em;
-			left:0px;
-			svg{
+			top: -0.625em;
+			left: 0px;
+			svg {
 				margin-right: 0.25em;
 			}
-			.back-to-main-link{
+			.back-to-main-link {
 				@include flex;
-				align-items: center;
-				color: $color1;
+				@include align-items(center);
+				color: $color-primary1;
 				font-style: normal;
 			}
 		}
 	}
 }
-
-
-
-
-

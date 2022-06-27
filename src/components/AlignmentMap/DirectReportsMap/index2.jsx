@@ -1,11 +1,9 @@
-// import { render } from 'react-dom';
-// import './index.css';
 import * as React from 'react';
 import {
 	DiagramComponent,
 	Inject,
 	LineRouting,
-	PortVisibility,
+	// PortVisibility,
 	SnapConstraints,
 	DiagramConstraints,
 	DiagramTools,
@@ -15,7 +13,7 @@ import { SampleBase } from './sample-base';
 import { OKRTabPanelCard } from '../../Common/OKRTabPanelCard';
 import PeopleRootNode from '../AlignmentListing/PeopleRootNode';
 import { ALIGNMENTMAPS } from '../../../config/app-url';
-import { Box, Typography } from '@material-ui/core';
+import { Box } from '@material-ui/core';
 
 let connectors2 = [];
 let diagramInstance;
@@ -158,11 +156,6 @@ export default class DirectReportsMap extends SampleBase {
 				);
 				// this.createLayout(filteredData);
 			}
-
-			/* if (this.props.directReportSortBy) {
-				this.sortData(filteredData, this.props.directReportSortBy);
-				// console.log('filteredData', filteredData);
-			} */
 			this.createLayout(filteredData);
 
 			return (
