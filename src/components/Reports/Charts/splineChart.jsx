@@ -134,84 +134,249 @@ export class Line extends SampleBase {
 										border={{ color: '#FA989D' }}
 									></SeriesDirective>
 
-									<SeriesDirective
-										dataSource={this.props.reportsData && this.props.reportsData.myTeamMemberProgressDetails}
-										xName='x'
-										yName='y'
-										type='Spline'
-										width={2}
-										marker={{
-											visible: true,
-											width: 10,
-											height: 10,
-											fill: this.props.teamReportEngagement ? this.props.color3 :  this.props.color2,
-											border: { width: 2, color: 'rgba(255, 255, 255, 0.6)' },
-										}}
-										fill={this.props.teamReportEngagement ? this.props.color3 :  this.props.color2}
-									></SeriesDirective>
+									{!this.props.isTeamReport ? (
+										<SeriesDirective
+											dataSource={this.props.reportsData && this.props.reportsData.myTeamMemberProgressDetails}
+											xName='x'
+											yName='y'
+											type='Spline'
+											width={2}
+											marker={{
+												visible: true,
+												width: 10,
+												height: 10,
+												fill:
+													this.props.checkedTeam && this.props.checkedTeam.length > 0
+														? this.props.checkedTeam[0].backGroundColorCode
+															? this.props.checkedTeam[0].backGroundColorCode
+															: this.props.color2
+														: this.props.teamReportEngagement
+															? this.props.color3
+															: this.props.color2,
+												border: { width: 2, color: 'rgba(255, 255, 255, 0.6)' },
+											}}
+											fill={
+												this.props.checkedTeam && this.props.checkedTeam.length > 0
+													? this.props.checkedTeam[0].backGroundColorCode
+														? this.props.checkedTeam[0].backGroundColorCode
+														: this.props.color2
+													: this.props.teamReportEngagement
+														? this.props.color3
+														: this.props.color2
+											}
+										></SeriesDirective>
+									) : (
+										<SeriesDirective
+											dataSource={this.props.reportsData && this.props.reportsData.myTeamMemberProgressDetails}
+											xName='x'
+											yName='y'
+											type='Spline'
+											width={2}
+											marker={{
+												visible: true,
+												width: 10,
+												height: 10,
+												fill: this.props.color2,
+												border: { width: 2, color: 'rgba(255, 255, 255, 0.6)' },
+											}}
+											fill={this.props.color2}
+										></SeriesDirective>
+									)}
 
-									<SeriesDirective
-										dataSource={this.props.reportsData && this.props.reportsData.myTeamMemberProgressDetails}
-										xName='x'
-										yName='y'
-										opacity={0.18}
-										type='SplineArea'
-										width={2}
-										marker={{
-											visible: true,
-											width: 10,
-											height: 10,
-											fill: this.props.teamReportEngagement ? this.props.color3 : this.props.color2,
-											border: { width: 2, color: 'rgba(255, 255, 255, 0.6)' },
-										}}
-										fill={this.props.teamReportEngagement ? this.props.color3 :  this.props.color2}
-									></SeriesDirective>
+									{!this.props.isTeamReport ? (
+										<SeriesDirective
+											dataSource={this.props.reportsData && this.props.reportsData.myTeamMemberProgressDetails}
+											xName='x'
+											yName='y'
+											opacity={0.18}
+											type='SplineArea'
+											width={2}
+											marker={{
+												visible: true,
+												width: 10,
+												height: 10,
+												fill:
+													this.props.checkedTeam && this.props.checkedTeam.length > 0
+														? this.props.checkedTeam[0].backGroundColorCode
+															? this.props.checkedTeam[0].backGroundColorCode
+															: this.props.color2
+														: this.props.teamReportEngagement
+															? this.props.color3
+															: this.props.color2,
+												border: { width: 2, color: 'rgba(255, 255, 255, 0.6)' },
+											}}
+											fill={
+												this.props.checkedTeam && this.props.checkedTeam.length > 0
+													? this.props.checkedTeam[0].backGroundColorCode
+														? this.props.checkedTeam[0].backGroundColorCode
+														: this.props.color2
+													: this.props.teamReportEngagement
+														? this.props.color3
+														: this.props.color2
+											}
+										></SeriesDirective>
+									) : (
+										<SeriesDirective
+											dataSource={this.props.reportsData && this.props.reportsData.myTeamMemberProgressDetails}
+											xName='x'
+											yName='y'
+											opacity={0.18}
+											type='SplineArea'
+											width={2}
+											marker={{
+												visible: true,
+												width: 10,
+												height: 10,
+												fill: this.props.color2,
+												border: { width: 2, color: 'rgba(255, 255, 255, 0.6)' },
+											}}
+											fill={this.props.color2}
+										></SeriesDirective>
+									)}
 
-									<SeriesDirective
-										dataSource={this.props.reportsData && this.props.reportsData.myProgressDetails}
-										xName='x'
-										yName='y'
-										type='Spline'
-										width={2}
-										marker={{
-											visible: true,
-											width: 10,
-											height: 10,
-											fill: this.props.color1,
-											border: { width: 2, color: 'rgba(255, 255, 255, 0.6)' },
-										}}
-										fill={this.props.color1}
-									></SeriesDirective>
-									<SeriesDirective
-										dataSource={this.props.reportsData && this.props.reportsData.myProgressDetails}
-										xName='x'
-										yName='y'
-										opacity={0.18}
-										type='SplineArea'
-										width={2}
-										marker={{
-											visible: true,
-											width: 10,
-											height: 10,
-											fill: this.props.color1,
-											border: { width: 2, color: 'rgba(255, 255, 255, 0.6)' },
-										}}
-										fill={this.props.color1}
-									></SeriesDirective>
+									{!this.props.isTeamReport ? (
+										<SeriesDirective
+											dataSource={this.props.reportsData && this.props.reportsData.myProgressDetails}
+											xName='x'
+											yName='y'
+											type='Spline'
+											width={2}
+											marker={{
+												visible: true,
+												width: 10,
+												height: 10,
+												fill: this.props.color1,
+												border: { width: 2, color: 'rgba(255, 255, 255, 0.6)' },
+											}}
+											fill={this.props.color1}
+										></SeriesDirective>
+									) : (
+										<SeriesDirective
+											dataSource={this.props.reportsData && this.props.reportsData.myProgressDetails}
+											xName='x'
+											yName='y'
+											type='Spline'
+											width={2}
+											marker={{
+												visible: true,
+												width: 10,
+												height: 10,
+												fill:
+													this.props.checkedTeam && this.props.checkedTeam.length > 0
+														? this.props.checkedTeam[0].backGroundColorCode
+															? this.props.checkedTeam[0].backGroundColorCode
+															: this.props.color1
+														: this.props.color1,
+												border: { width: 2, color: 'rgba(255, 255, 255, 0.6)' },
+											}}
+											fill={
+												this.props.checkedTeam && this.props.checkedTeam.length > 0
+													? this.props.checkedTeam[0].backGroundColorCode
+														? this.props.checkedTeam[0].backGroundColorCode
+														: this.props.color1
+													: this.props.color1
+											}
+										></SeriesDirective>
+									)}
+
+									{!this.props.isTeamReport ? (
+										<SeriesDirective
+											dataSource={this.props.reportsData && this.props.reportsData.myProgressDetails}
+											xName='x'
+											yName='y'
+											opacity={0.18}
+											type='SplineArea'
+											width={2}
+											marker={{
+												visible: true,
+												width: 10,
+												height: 10,
+												fill: this.props.color1,
+												border: { width: 2, color: 'rgba(255, 255, 255, 0.6)' },
+											}}
+											fill={this.props.color1}
+										></SeriesDirective>
+									) : (
+										<SeriesDirective
+											dataSource={this.props.reportsData && this.props.reportsData.myProgressDetails}
+											xName='x'
+											yName='y'
+											opacity={0.18}
+											type='SplineArea'
+											width={2}
+											marker={{
+												visible: true,
+												width: 10,
+												height: 10,
+												fill:
+													this.props.checkedTeam && this.props.checkedTeam.length > 0
+														? this.props.checkedTeam[0].backGroundColorCode
+															? this.props.checkedTeam[0].backGroundColorCode
+															: this.props.color1
+														: this.props.color1,
+												border: { width: 2, color: 'rgba(255, 255, 255, 0.6)' },
+											}}
+											fill={
+												this.props.checkedTeam && this.props.checkedTeam.length > 0
+													? this.props.checkedTeam[0].backGroundColorCode
+														? this.props.checkedTeam[0].backGroundColorCode
+														: this.props.color1
+													: this.props.color1
+											}
+										></SeriesDirective>
+									)}
 								</SeriesCollectionDirective>
 							</ChartComponent>
 						</Box>
 						{this.props.showLegend && (
 							<Box className='chart-legend-default'>
 								<List component='ul' disablePadding>
-									<ListItem>
-										<Typography className='legend-cirlce' style={{ background: this.props.color1 }}></Typography>
-										<Typography variant='body2'>{this.props.labels[0]}</Typography>
-									</ListItem>
-									<ListItem>
-										<Typography className='legend-cirlce' style={{ background: this.props.color2 }}></Typography>
-										<Typography variant='body2'>{this.props.labels[1]}</Typography>
-									</ListItem>
+									{!this.props.isTeamReport ? (
+										<ListItem>
+											<Typography className='legend-cirlce' style={{ background: this.props.color1 }}></Typography>
+											<Typography variant='body2'>{this.props.labels[0]}</Typography>
+										</ListItem>
+									) : (
+										<ListItem>
+											<Typography
+												className='legend-cirlce'
+												style={{
+													background:
+														this.props.checkedTeam && this.props.checkedTeam.length > 0
+															? this.props.checkedTeam[0].backGroundColorCode
+																? this.props.checkedTeam[0].backGroundColorCode
+																: this.props.color1
+															: this.props.teamReportEngagement
+																? this.props.color1
+																: this.props.color1,
+												}}
+											></Typography>
+											<Typography variant='body2'>{this.props.labels[0]}</Typography>
+										</ListItem>
+									)}
+									{!this.props.isTeamReport ? (
+										<ListItem>
+											<Typography
+												className='legend-cirlce'
+												style={{
+													background:
+														this.props.checkedTeam && this.props.checkedTeam.length > 0
+															? this.props.checkedTeam[0].backGroundColorCode
+																? this.props.checkedTeam[0].backGroundColorCode
+																: this.props.color2
+															: this.props.teamReportEngagement
+																? this.props.color3
+																: this.props.color2,
+												}}
+											></Typography>
+											<Typography variant='body2'>{this.props.labels[1]}</Typography>
+										</ListItem>
+									) : (
+										<ListItem>
+											<Typography className='legend-cirlce' style={{ background: this.props.color2 }}></Typography>
+											<Typography variant='body2'>{this.props.labels[1]}</Typography>
+										</ListItem>
+									)}
 									<ListItem>
 										<Typography className='legend-cirlce' style={{ background: this.props.color3 }}></Typography>
 										<Typography variant='body2'>{this.props.labels[2]}</Typography>

@@ -57,7 +57,7 @@ export default function OrganizationMenu(props) {
 							<Paper>
 								{props.isOrgDashboard ? (
 									<MenuList className='org-menu-list' autoFocusItem={open} id='org-menu-list-grow'>
-										<MenuItem onClick={(e) => handleViewOrganisation(e, currentOrg)}>
+										<MenuItem id={'view-okr-list'} onClick={(e) => handleViewOrganisation(e, currentOrg)}>
 											<OkrIcon /> {t('viewOkr')}
 										</MenuItem>
 									</MenuList>
@@ -65,18 +65,20 @@ export default function OrganizationMenu(props) {
 									<MenuList autoFocusItem={open} id='menu-list-grow'>
 										{checkPermission(getPermissionResult.employeePermissions, editMainOrganization) &&
 										currentOrg.parentId === 0 ? (
-											<MenuItem onClick={(e) => openEditOrgDrawer(e, 'editOrg')}>{t('editLabel')}</MenuItem>
+											<MenuItem id={'edit-org'} onClick={(e) => openEditOrgDrawer(e, 'editOrg')}>
+												{t('editLabel')}
+											</MenuItem>
 										) : checkPermission(getPermissionResult.employeePermissions, editTeams) &&
 										  currentOrg.parentId !== 0 ? (
-											<MenuItem onClick={() => openOrgDrawer('editChild', 'Edit Child', currentOrg)}>
+											<MenuItem id={'edit-org'} onClick={() => openOrgDrawer('editChild', 'Edit Child', currentOrg)}>
 												{t('editLabel')}
 											</MenuItem>
 										) : (
 											<></>
 										)}
 										{checkPermission(getPermissionResult.employeePermissions, createTeams) ? (
-											<MenuItem onClick={() => openOrgDrawer('addChild', 'Add Child', currentOrg)}>
-												{t('addChildLabel')}
+											<MenuItem id={'add-team'} onClick={() => openOrgDrawer('addChild', 'Add Child', currentOrg)}>
+												{t('addTeamLabel')}
 											</MenuItem>
 										) : (
 											<></>

@@ -26,24 +26,25 @@ axios.interceptors.request.use((req) => {
 
 	if (loginRequired && userDetail) {
 		if (token === null || tokenExpTime <= toDate(Date.now())) {
-			console.log('inside testing');
+			// console.log('inside testing');
 			refreshToken();
 		}
 	}
-	if (
-		loginRequired &&
-		userDetail &&
-		((req && req.method === 'post') || req.method === 'put' || req.method === 'delete')
-	) {
-		setTimeout(() => {
-			const data = `EmployeeId=${userDetail.employeeId}`;
-			if (getLocalStorageItem('LoginAs') === 'admin') {
-				store.dispatch(adminUnreadNotification(data));
-			} else {
-				store.dispatch(userUnreadNotification(data));
-			}
-		}, 2000);
-	}
+	// if (
+	// 	loginRequired &&
+	// 	userDetail &&
+	// 	((req && req.method === 'post') || req.method === 'put' || req.method === 'delete')
+	// ) {
+	// 	setTimeout(() => {
+	// 		const data = `EmployeeId=${userDetail.employeeId}`;
+	// 		if (getLocalStorageItem('LoginAs') === 'admin') {
+	// 			store.dispatch(adminUnreadNotification(data));
+	// 		}
+	// 		// else {
+	// 		// 	store.dispatch(userUnreadNotification(data));
+	// 		// }
+	// 	}, 2000);
+	// }
 	return req;
 });
 
@@ -115,7 +116,7 @@ axios.interceptors.response.use(
 						const token = jwtDecode(response.idToken);
 						if (token === null || token == null) {
 							//logoutUser();
-							console.log('401-token-null');
+							// console.log('401-token-null');
 							clearLocalStorage();
 							sessionStorage.clear();
 							//handleLogin('redirect');
@@ -123,8 +124,8 @@ axios.interceptors.response.use(
 						} else {
 							var tokenExpTime = toDate(token.exp); // get current date
 							if (tokenExpTime <= toDate(Date.now())) {
-								console.log('401-token-sametoken-tokenExpTime', tokenExpTime);
-								console.log('401-token-sametoken-currentdateTime', toDate(Date.now()));
+								// console.log('401-token-sametoken-tokenExpTime', tokenExpTime);
+								// console.log('401-token-sametoken-currentdateTime', toDate(Date.now()));
 								//logoutUser();
 								clearLocalStorage();
 								sessionStorage.clear();
@@ -137,15 +138,15 @@ axios.interceptors.response.use(
 								originalRequest.headers['Authorization'] = 'Bearer ' + response.idToken;
 								isRefreshed = true;
 								newToken = response.idToken;
-								console.log('401-token-newtoken-tokenExpTime', tokenExpTime);
-								console.log('401-token-newtoken-currentdateTime', toDate(Date.now()));
+								// console.log('401-token-newtoken-tokenExpTime', tokenExpTime);
+								// console.log('401-token-newtoken-currentdateTime', toDate(Date.now()));
 								processQueue(null, response.idToken);
 								resolve(axios(originalRequest));
 							}
 						}
 					})
 					.catch((err) => {
-						console.log('401-token-error', error);
+						// console.log('401-token-error', error);
 						processQueue(err, null);
 						reject(err);
 						//logoutUser();
@@ -176,13 +177,13 @@ const handleLogin = (loginType) => {
 				if (!accounts || !isAuthenticated) {
 					// redirect anonymous user to login page
 					msalInstance.loginRedirect(loginRequest).catch((error) => {
-						console.log(error);
+						// console.log(error);
 					});
 				}
 			})
 			.catch((err) => {
 				// TODO: Handle errors
-				console.log(err);
+				// console.log(err);
 			});
 	}
 };
@@ -196,7 +197,7 @@ const refreshToken = () => {
 		.then((response) => {
 			const token = jwtDecode(response.idToken);
 			if (token === null) {
-				console.log('refreshToken-token-null');
+				// console.log('refreshToken-token-null');
 				clearLocalStorage();
 				sessionStorage.clear();
 				window.location.href = window.location.origin;
@@ -204,8 +205,8 @@ const refreshToken = () => {
 			} else {
 				var tokenExpTime = toDate(token.exp); // get current date
 				if (tokenExpTime <= toDate(Date.now())) {
-					console.log('refreshToken-token-sametoken-tokenExpTime', tokenExpTime);
-					console.log('refreshToken-token-sametoken-currentdateTime', toDate(Date.now()));
+					// console.log('refreshToken-token-sametoken-tokenExpTime', tokenExpTime);
+					// console.log('refreshToken-token-sametoken-currentdateTime', toDate(Date.now()));
 					//logoutUser();
 					clearLocalStorage();
 					sessionStorage.clear();
@@ -213,14 +214,14 @@ const refreshToken = () => {
 				} else {
 					setLocalStorageItem('tokenId', JSON.stringify(response.idToken));
 					setLocalStorageItem('accessTokenId', JSON.stringify(response.accessToken));
-					console.log('refreshToken-token-newtoken-tokenExpTime', tokenExpTime);
-					console.log('refreshToken-token-newtoken-currentdateTime', toDate(Date.now()));
+					// console.log('refreshToken-token-newtoken-tokenExpTime', tokenExpTime);
+					// console.log('refreshToken-token-newtoken-currentdateTime', toDate(Date.now()));
 				}
 			}
 		})
 		.catch((error) => {
-			console.log('refreshToken-token-error', error);
-			console.log(error);
+			// console.log('refreshToken-token-error', error);
+			// console.log(error);
 			//logoutUser();
 			clearLocalStorage();
 			sessionStorage.clear();
@@ -241,7 +242,7 @@ const toDate = (eObj) => {
 	return currentDate;
 };
 
-export const request = async (path, data, method) => {
+export const request = async (path, data, method, axiosConfig) => {
 	const loginRequired = getLocalStorageItem('signInStatus');
 	const tenantId = getLocalStorageItem('TenantId');
 	let headers = {};
@@ -273,10 +274,11 @@ export const request = async (path, data, method) => {
 		url: path,
 		headers: headers,
 		data,
+		...(axiosConfig || {}),
 	});
 };
 
-export const getRequest = (path, data) => request(path, data, 'GET');
+export const getRequest = (path, data, axiosConfig) => request(path, data, 'GET', axiosConfig);
 export const postRequest = (path, data) => request(path, data, 'POST');
 export const patchRequest = (path, data) => request(path, data, 'PATCH');
 export const deleteRequest = (path, data) => request(path, data, 'DELETE');

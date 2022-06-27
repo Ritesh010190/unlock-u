@@ -19,12 +19,13 @@ import {
 	AskFeedbackIcon,
 	RequestOneOnOneIcon,
 } from '../../config/svg/PersonalFeedbackSvg';
-import '../../styles/personalFeedback.scss';
+import '../../styles/pages/feedback/personalFeedback.scss';
 import { getLocalStorageItem } from '../../services/StorageService';
 import PersonalFeedbackDrawer from './PersonalFeedbackDrawer';
 import AlertDialog from '../Common/Dialog';
 import { checkPermission } from '../../config/rolePermission';
 import { feedbackModule, OneToOneModule } from '../Admin/AdminConstant';
+import { OKRButton } from '../Common/OKRButton';
 
 const PersonalFeedbackMenu = (props) => {
 	const {
@@ -163,9 +164,13 @@ const PersonalFeedbackMenu = (props) => {
 				<Fragment>
 					{checkPermission(getPermissionResult.employeePermissions, feedbackModule) ||
 					checkPermission(getPermissionResult.employeePermissions, OneToOneModule) ? (
-						<Button onClick={handlePopoverOpen} className='personal-feedback-btn'>
-							<PersonalFeedbackIcon />
-						</Button>
+						<OKRButton
+							title={t('feedbacksand1and1')}
+							icon={<PersonalFeedbackIcon />}
+							handleClick={handlePopoverOpen}
+							className='btn-circle-white'
+							id='feedback-btn'
+						/>
 					) : (
 						<></>
 					)}
@@ -188,20 +193,20 @@ const PersonalFeedbackMenu = (props) => {
 											{checkPermission(getPermissionResult.employeePermissions, feedbackModule) ? (
 												<>
 													{loggedInUser && (
-														<MenuItem onClick={(e) => openDrawer(e, 'viewPersonalFeedback')}>
+														<MenuItem id='view-pf-popper-link' onClick={(e) => openDrawer(e, 'viewPersonalFeedback')}>
 															<ListItemIcon>
 																<ViewFeedback />
 															</ListItemIcon>
 															<ListItemText primary={t('viewFeedbackPF')} />
 														</MenuItem>
 													)}
-													<MenuItem onClick={(e) => openDrawer(e, 'askPersonalFeedback')}>
+													<MenuItem id='ask-pf-popper-link' onClick={(e) => openDrawer(e, 'askPersonalFeedback')}>
 														<ListItemIcon>
 															<AskFeedbackIcon />
 														</ListItemIcon>
 														<ListItemText primary={t('askFeedbackPF')} />
 													</MenuItem>
-													<MenuItem onClick={(e) => openDrawer(e, 'givePersonalFeedback')}>
+													<MenuItem id='give-pf-popper-link' onClick={(e) => openDrawer(e, 'givePersonalFeedback')}>
 														<ListItemIcon>
 															<GiveFeedbackIcon />
 														</ListItemIcon>
@@ -213,11 +218,11 @@ const PersonalFeedbackMenu = (props) => {
 											)}
 
 											{checkPermission(getPermissionResult.employeePermissions, OneToOneModule) ? (
-												<MenuItem onClick={(e) => openDrawer(e, 'requestOneOnOne')}>
+												<MenuItem id='request-pf-popper-link' onClick={(e) => openDrawer(e, 'requestOneOnOne')}>
 													<ListItemIcon>
 														<RequestOneOnOneIcon />
 													</ListItemIcon>
-													<ListItemText primary={t('1to1FeedbackPF')} />
+													<ListItemText primary={t('requestOnetoOne')} />
 												</MenuItem>
 											) : (
 												<></>

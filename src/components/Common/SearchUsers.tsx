@@ -4,7 +4,7 @@ import { AsyncTypeahead, Highlighter } from 'react-bootstrap-typeahead';
 import { Avatar, Typography, ClickAwayListener, Box, Chip } from '@material-ui/core';
 import 'react-bootstrap-typeahead/css/Typeahead.css';
 import noRecordFound from '../../images/search-placeholder.svg';
-import '../../styles/globalSearch.scss';
+import '../../styles/components/globalSearch.scss';
 import { getLocalStorageItem } from '../../services/StorageService';
 import { useTranslation } from 'react-i18next';
 import { AnimatedIcon } from './AnimatedIcon';
@@ -32,6 +32,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 		isTeamSearch,
 		globalSearchAPIWithTeam,
 		searchEmployeeInRole,
+		customId,
 	} = props;
 	const { t } = useTranslation();
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
@@ -54,13 +55,13 @@ export const SearchUsers: React.FC<any> = (props) => {
 			getUserById(`empId=${defaultValue}`).then((resp: any) => {
 				if (resp && resp.status === 200) {
 					const { data } = resp;
-					const { entity } = data;
+					const { entityList } = data;
 					setInitial({
 						isLoading: false,
-						options: [{ ...entity }],
+						options: [{ ...entityList }],
 						query: '',
 						page: 1,
-						selected: [{ ...entity }],
+						selected: [{ ...entityList }],
 						totalCount: 1,
 					});
 				}
@@ -166,10 +167,10 @@ export const SearchUsers: React.FC<any> = (props) => {
 		return (
 			<Box className='search-no-record'>
 				<Box className='no-record-message'>
-					<Typography variant='h2' component='h2'>
-						{t('CommonOOPS')}
+					<Typography variant='h2'>{t('CommonOOPS')}</Typography>
+					<Typography variant='h6' className='no-sentence-case'>
+						{t('globalSearchNoRecord')}
 					</Typography>
-					<Typography variant='h3'>{t('globalSearchNoRecord')}</Typography>
 					<Typography>{text}</Typography>
 					<AnimatedIcon
 						className=''
@@ -375,14 +376,15 @@ export const SearchUsers: React.FC<any> = (props) => {
 					emptyLabel={!searchTyped ? <NoRecordFound text={''} /> : t('apiLoading')}
 					selected={initial.selected}
 					labelKey={(option: any) => getLabelKey(option)}
+					inputProps={{ id: customId ? customId : 'src-input-box' }}
 					renderMenuItemChildren={(option: any, props: any) => {
 						if (option.length === 0) {
 							return null;
 						}
 						return (
 							<Fragment>
-								<Box className='search-result'>
-									<Box className='search-user-img'>
+								<Box className={`user-info ${option.searchType === 2 ? 'user-team-info' : ''}`}>
+									<Box className='user-img' id={`src-user-img-${option.employeeId}`}>
 										{option.imagePath ? (
 											<Avatar alt={`${option?.firstName} ${option?.lastName}`} src={option.imagePath} />
 										) : (
@@ -396,9 +398,9 @@ export const SearchUsers: React.FC<any> = (props) => {
 											</Avatar>
 										)}
 									</Box>
-									<Box className='search-user-info'>
-										<Box className='user-info'>
-											<Typography key={option.employeeId}>
+									<Box className='user-info-details'>
+										<Box className='user-info-label'>
+											<Typography variant='h4' key={option.employeeId} id={`src-user-name-${option.employeeId}`}>
 												<Highlighter search={text}>{getLabelKey(option)}</Highlighter>
 												{option.self && (
 													<Typography component='span' className='myself-txt' variant='body2'>
@@ -406,12 +408,15 @@ export const SearchUsers: React.FC<any> = (props) => {
 													</Typography>
 												)}
 											</Typography>
-											<Typography variant='body2' color='textSecondary'>
+											<Typography variant='subtitle2' id={`src-user-info-${option.employeeId}`}>
 												{option.searchType === 2 ? (
 													option.firstName ? (
 														<span>
 															{t('leaderLabelText')}&nbsp;-&nbsp;
-															<span className='organization-leader-name' onClick={leaderClicked}>
+															<span 
+																className='organization-leader-name' 
+																// onClick={leaderClicked}
+															>
 																{option.firstName} {option.lastName}
 															</span>
 														</span>

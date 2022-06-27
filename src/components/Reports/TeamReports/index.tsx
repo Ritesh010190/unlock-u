@@ -220,25 +220,46 @@ const TeamReports = (props: any) => {
 			}
 
 			let myOrgs = apiRes.data?.entity.teamOrgMemberProgressDetails.map((org: any) => {
-				return {
-					...org,
-					x: new Date(org.date),
-					y: org.progress,
-				};
+				if (moment(org.date) > moment(new Date())) {
+					return {
+						...org,
+						x: new Date(org.date),
+					};
+				} else {
+					return {
+						...org,
+						x: new Date(org.date),
+						y: org.progress,
+					};
+				}
 			});
 			let myProgressDetails = apiRes.data?.entity?.teamProgressDetails.map((myDetail: any) => {
-				return {
-					...myDetail,
-					x: new Date(myDetail.date),
-					y: myDetail.progress,
-				};
+				if (moment(myDetail.date) > moment(new Date())) {
+					return {
+						...myDetail,
+						x: new Date(myDetail.date),
+					};
+				} else {
+					return {
+						...myDetail,
+						x: new Date(myDetail.date),
+						y: myDetail.progress,
+					};
+				}
 			});
-			let myTeamMemberProgressDetails = apiRes.data?.entity?.teamMostProgressDetails.map((myDetail: any) => {
-				return {
-					...myDetail,
-					x: new Date(myDetail.date),
-					y: myDetail.progress,
-				};
+			let myTeamMemberProgressDetailsData = apiRes.data?.entity?.teamMostProgressDetails.map((myDetail: any) => {
+				if (moment(myDetail.date) > moment(new Date())) {
+					return {
+						...myDetail,
+						x: new Date(myDetail.date),
+					};
+				} else {
+					return {
+						...myDetail,
+						x: new Date(myDetail.date),
+						y: myDetail.progress,
+					};
+				}
 			});
 			let allRecords = [
 				...apiRes.data?.entity?.teamOrgMemberProgressDetails,
@@ -246,11 +267,11 @@ const TeamReports = (props: any) => {
 				...apiRes.data?.entity?.teamMostProgressDetails,
 			];
 			let maxVal = _.maxBy(allRecords, 'progress');
-			setMaxValueRecord(maxVal);
+			setMaxValueRecord(maxVal || {});
 
 			setReportsData({
 				...reportsData,
-				myOrgMemberProgressDetails: myTeamMemberProgressDetails,
+				myOrgMemberProgressDetails: myTeamMemberProgressDetailsData,
 				myTeamMemberProgressDetails: myOrgs,
 				myProgressDetails: myProgressDetails,
 			});
@@ -284,7 +305,7 @@ const TeamReports = (props: any) => {
 			<Box className='reports-head'>
 				<Box className='reports-head-left'>
 					<Typography variant='h2'>{t('myTeamProgressReportLabel')}</Typography>
-					<HeaderTooltip tooltipText={t('teamOkrProgressReportTooltipText')} />
+					<HeaderTooltip tooltipText={t('teamOkrProgressReportTooltipText')} btnId={'team-reports-tooltip'} />
 				</Box>
 				<Box className='reports-head-right'>
 					{leadingTeams && leadingTeams.length > 1 && (
@@ -301,6 +322,7 @@ const TeamReports = (props: any) => {
 							filterSelectionError={filterSelectionError}
 							anchorEl={anchorEl}
 							isFilterChanged={isFilterChanged}
+							filterId={'team-reports'}
 						/>
 					)}
 				</Box>
@@ -310,7 +332,7 @@ const TeamReports = (props: any) => {
 					<Typography variant='h4'>
 						{t('overallPerformanceLabel')}
 						<span>
-							{t('overAllCurrentDate', { currentDate: moment(overAllProgress?.progressDate).format('DD-MM-YYYY') })}
+							{t('overAllCurrentDate', { currentDate: moment(overAllProgress?.progressDate).format('MMMM D, YYYY') })}
 						</span>
 					</Typography>
 					<RadialChart
@@ -342,6 +364,8 @@ const TeamReports = (props: any) => {
 						color3={'#45E7BA'}
 						maxValueRecord={maxValueRecord}
 						labels={[t('myTeamsLabel'), t('orgLabel'), t('mostProgressedTeamLabel')]}
+						isTeamReport={true}
+						checkedTeam={checkedTeam}
 					/>
 				</Box>
 			</Box>

@@ -2,10 +2,10 @@ import React, { useEffect, useState } from 'react';
 import { Avatar, Box, Chip, ClickAwayListener, Paper, Typography } from '@material-ui/core';
 import { OKRButton } from '../../Common/OKRButton';
 import { useTranslation } from 'react-i18next';
-import { ErrorIcon, LeaderIcon } from '../svg/formElementIcons';
-import { SearchUserPopover } from '../../V2/Goals/SearchUserPopover';
+import { ErrorIcon, LeaderIcon } from '../../../config/svg/formElementIcons';
+import { SearchUserPopover } from '../../Common/SearchUserPopover';
 import { SearchUsers } from '../../Common/SearchUsers';
-import { CrossIcon } from '../svg/CommonSvgIcon';
+import { CrossIcon } from '../../../config/svg/CommonSvgIcon';
 import { getUserName } from '../../../config/utils';
 
 export const QuickSearchPopover: React.FC<any> = (props) => {

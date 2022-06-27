@@ -130,14 +130,14 @@ export class DiagramHelperUtil {
 
 	static TimerStart(message: any) {
 		this.datetime = Date.now();
-		console.log(message);
+		// console.log(message);
 	}
 
 	static TimerEnd(message: any) {
 		var end: any;
 		end = Date.now();
 		var timeSpent = (end - this.datetime) / 1000 + 'secs';
-		console.log(message + '   ' + timeSpent);
+		// console.log(message + '   ' + timeSpent);
 	}
 
 	static RefreshDiagram(diagramins: any) {

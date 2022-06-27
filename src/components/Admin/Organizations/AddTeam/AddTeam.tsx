@@ -186,7 +186,7 @@ export const AddTeam: React.FC<any> = (props) => {
 				showImageEditor(false);
 			} catch (err) {
 				setUploadingPic(false);
-				console.log(err);
+				// console.log(err);
 			}
 		} else {
 			showImageEditor(false);

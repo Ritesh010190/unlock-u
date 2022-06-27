@@ -1,12 +1,12 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useState, useEffect, Fragment, useCallback } from 'react';
 import { AsyncTypeahead, Highlighter } from 'react-bootstrap-typeahead';
-import { Avatar, Typography, ClickAwayListener, Button, Tooltip, Chip } from '@material-ui/core';
+import { Avatar, Typography, ClickAwayListener, Button, Box } from '@material-ui/core';
 import { useHistory } from 'react-router-dom';
 import 'react-bootstrap-typeahead/css/Typeahead.css';
 import noRecordFound from '../../images/search-placeholder.svg';
 import { ALIGNMENT_MAP, USER_VIEW } from '../../config/app-url';
-import '../../styles/globalSearch.scss';
+import '../../styles/components/globalSearch.scss';
 import { setLocalStorageItem, getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import { getRandomBackgroundColor, getRandomColor } from '../../config/utils';
 import { useTranslation } from 'react-i18next';
@@ -24,6 +24,7 @@ const GlobalSearch = (props) => {
 		fetchCycleUsers,
 		updateValue,
 		setUpdateValue,
+		customId,
 	} = props;
 	const { t } = useTranslation();
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
@@ -32,6 +33,7 @@ const GlobalSearch = (props) => {
 	const [defaultId, setDefaultId] = useState(false);
 	const [loading, setLoading] = useState(false);
 	const [searchTyped, setSearchTyped] = useState(true);
+	const [searchClass, setSearchClass] = useState(false);
 	const [initial, setInitial] = useState({
 		isLoading: false,
 		options: [],
@@ -46,13 +48,13 @@ const GlobalSearch = (props) => {
 			getUserById(`empId=${defaultValue}`).then((resp) => {
 				if (resp && resp.status === 200) {
 					const { data } = resp;
-					const { entity } = data;
+					const { entityList } = data;
 					setInitial({
 						isLoading: false,
-						options: [{ ...entity }],
+						options: [{ ...entityList }],
 						query: '',
 						page: 1,
-						selected: [{ ...entity }],
+						selected: [{ ...entityList }],
 						totalCount: 1,
 					});
 				}
@@ -130,15 +132,11 @@ const GlobalSearch = (props) => {
 			<div className='search-no-record'>
 				<div className='no-record-message'>
 					<Typography variant='h2' component='h2'>
-						{module === 'weeklycheckin' ? t('findMatch') : t('CommonOOPS')}
+						{t('CommonOOPS')}
 					</Typography>
-					{module === 'weeklycheckin' ? (
-						<Typography variant='h3'>
-							{t('donotBeSad')}&#x1F641;, {t('tryAgain')}
-						</Typography>
-					) : (
-						<Typography variant='h3'>{t('globalSearchNoRecord')}</Typography>
-					)}
+					<Typography variant='h6' className='no-sentence-case'>
+						{t('globalSearchNoRecord')}
+					</Typography>
 
 					<Typography>{text}</Typography>
 					<AnimatedIcon
@@ -166,6 +164,7 @@ const GlobalSearch = (props) => {
 	};
 
 	const _handleSearch = async (query) => {
+		setSearchClass(true);
 		const resp = await makeAndHandleRequest(query);
 		setInitial({
 			...initial,
@@ -195,6 +194,7 @@ const GlobalSearch = (props) => {
 
 	const handleInputThrottled = (value) => {
 		setSearchTyped(true);
+		setSearchClass(true);
 		delayedQuery(value);
 	};
 	const delayedQuery = useCallback(
@@ -208,6 +208,7 @@ const GlobalSearch = (props) => {
 		if (props.module === 'feedback' || props.module === 'myGoal') {
 			if (!selected.find((item) => item.employeeId === userDetail.employeeId)) {
 				props.onSelectedUser(selected);
+				setSearchClass(false);
 			}
 			setInitial({ ...initial, selected });
 			if (props.module === 'myGoal') {
@@ -226,6 +227,7 @@ const GlobalSearch = (props) => {
 		} else if (props.module === 'alignObjective' || props.module === 'organization' || props.module === 'addUser') {
 			props.onSelectedUser(selected);
 			setInitial({ ...initial, selected });
+			setSearchClass(false);
 		} else {
 			try {
 				ref.current.clear();
@@ -241,6 +243,7 @@ const GlobalSearch = (props) => {
 	};
 
 	const handleClickAway = (e) => {
+		setSearchClass(false);
 		try {
 			if (
 				(props.module !== 'feedback' && props.module !== 'organization' && props.module !== 'addUser') ||
@@ -302,7 +305,7 @@ const GlobalSearch = (props) => {
 
 	return (
 		<ClickAwayListener onClickAway={handleClickAway}>
-			<div>
+			<Box className={searchClass ? 'search-menu-active' : ''}>
 				<AsyncTypeahead
 					{...initial}
 					className={Boolean(customClass) ? customClass : ''}
@@ -322,14 +325,15 @@ const GlobalSearch = (props) => {
 					placeholder={placeHolderText ? placeHolderText : t('searchPeople')}
 					selected={initial.selected}
 					labelKey={(option) => `${option.firstName} ${option.lastName}`}
+					inputProps={{ id: customId ? customId : 'src-input-field' }}
 					renderMenuItemChildren={(option, props) => {
 						if (option.length === 0) {
 							return null;
 						}
 						return (
 							<Fragment>
-								<div className='search-result' onClick={(e) => changeRoute(e, 2, option)}>
-									<div className='search-user-img'>
+								<Box className='user-info' onClick={(e) => changeRoute(e, 2, option)}>
+									<Box className='user-img' id={`src-user-img-${option.employeeId}`}>
 										{option.imagePath ? (
 											<Avatar alt={`${option.firstName} ${option.lastName}`} src={option.imagePath} />
 										) : (
@@ -342,37 +346,37 @@ const GlobalSearch = (props) => {
 												{getUserName(option)}
 											</Avatar>
 										)}
-									</div>
-									<div className='search-user-info'>
-										<div className='user-info'>
-											<Typography key={option.employeeId}>
+									</Box>
+									<Box className='user-info-details'>
+										<Box className='user-info-label'>
+											<Typography variant='h4' key={option.employeeId} id={`src-user-name-${option.employeeId}`}>
 												<Highlighter search={props.text}>{`${option.firstName} ${option.lastName}`}</Highlighter>
 											</Typography>
-											<Typography variant='body2' color='textSecondary'>
+											<Typography variant='subtitle2' id={`src-user-info-${option.employeeId}`}>
 												{option.designation}
 											</Typography>
-										</div>
+										</Box>
 
 										{module === 'global' && (
-											<div className='search-action'>
-												<Button className='submitBtn btn1' color='primary' onClick={(e) => changeRoute(e, 2, option)}>
-													{t('goals')}
+											<Box className='search-action'>
+												<Button
+													className='submitBtn btn-secondary'
+													color='primary'
+													onClick={(e) => changeRoute(e, 2, option)}
+													id={`src-action-btn-${option.employeeId}`}
+												>
+													{t('okrsLabel')}
 												</Button>
-											</div>
+											</Box>
 										)}
-										{module === 'weeklycheckin' && (
-											<Tooltip title={'Infopro Learning'} arrow>
-												<Chip style={{}} label={'Infopro Learning'} />
-											</Tooltip>
-										)}
-									</div>
-								</div>
+									</Box>
+								</Box>
 							</Fragment>
 						);
 					}}
 					useCache={false}
 				/>
-			</div>
+			</Box>
 		</ClickAwayListener>
 	);
 };

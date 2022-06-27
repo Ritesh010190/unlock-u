@@ -6,6 +6,11 @@ import { DollarIcon, EuroIcon, NumbersIcon, PercentageIcon, PoundIcon, RupeeIcon
 import CryptoJS from 'crypto-js'; //imports
 import { Enums } from './enums';
 import ReactGA from 'react-ga';
+import { showNotification, updateDashboardProgress, okrUpdated, isNonDashboardUpdated } from '../action/signalR';
+import store from '../store/configureStore';
+
+const signalR = require('@microsoft/signalr');
+
 export const userIdentity = () => {
 	const userDetailsString = getLocalStorageItem('userDetail');
 	if (userDetailsString) {
@@ -210,17 +215,17 @@ export const getOkrProgressDetails = (props) => {
 	timeLeft = Math.sign(timeLeft) === -1 ? 0 : timeLeft;
 	const deviation = targetNotAchieved - timeLeft;
 
-	let color = '#bdbdbd';
+	let color = '#D5DAE1';
 	let okrProgress = 'notStarted';
 	if (getPercent > 0) {
 		if (deviation >= 20 && deviation <= 30) {
-			color = '#ffc200'; //yellow
+			color = '#FF9401'; //yellow
 			okrProgress = 'lagging';
 		} else if (deviation > 30) {
-			color = '#ff2200'; //red
+			color = '#FF0000'; //red
 			okrProgress = 'atRisk';
 		} else if (deviation < 20) {
-			color = '#60A917'; //green
+			color = '#07A363'; //green
 			okrProgress = 'onTrack';
 		}
 	}
@@ -489,7 +494,7 @@ export const checkSessionExpiration = () => {
 				return false;
 			}
 		}
-	} catch (e) {}
+	} catch (e) { }
 };
 
 const getMonths = (start, end) =>
@@ -780,4 +785,108 @@ export const getSelectedTeamDetails = () => {
 	const selectedTeam = localStorage.getItem('currentOrganisation');
 	const selectedTeamDetails = JSON.parse(selectedTeam || '{}');
 	return _.isEmpty(selectedTeamDetails) ? null : selectedTeamDetails;
+};
+
+export const isCollaboratorOkr = (objective) => {
+	let isColaborator = false;
+	if (objective.myGoalsDetails && objective.myGoalsDetails.length > 0) {
+		objective.myGoalsDetails.forEach((objectiveKr) => {
+			if (objectiveKr.isCollaborator === true) {
+				isColaborator = true;
+			}
+		});
+	}
+	return isColaborator;
+};
+
+export const contributorObject = {
+	employeeId: 0,
+	designation: '',
+	firstName: '',
+	lastName: '',
+	fullName: '',
+	imagePath: '',
+	krStatusId: 1,
+	krStatusName: 'Pending',
+	assignmentTypeId: 0,
+	keyResult: '',
+	score: 0,
+	startDate: '',
+	dueDate: '',
+	startValue: 0,
+	targetValue: 0,
+	krAssignerMessage: '',
+	metricName: '',
+	currencyName: '',
+	objectiveName: '',
+};
+
+export const nextOKRObjectToEdit = {
+	okr: null,
+	kr: null,
+	type: null,
+};
+
+export const signalRConnection = (topicName) => {
+	const userDetail = localStorage.getItem('userDetail');
+	const userDetails = JSON.parse(userDetail || '{}');
+	let connection = new signalR.HubConnectionBuilder()
+		.withUrl(process.env.REACT_APP_SIGNALR_CONNECTION, {
+			transport: signalR.HttpTransportType.WebSockets,
+			skipNegotiation: true,
+		})
+		// .withAutomaticReconnect()
+		.build();
+	// connection.connectionId
+	connection.on(topicName, (data) => {
+		console.log('topicName', topicName, data);
+		const isCurrentUser = data.find((employeeId) => {
+			if (employeeId === userDetails.employeeId) {
+				return true;
+			}
+			return false;
+		});
+		if (isCurrentUser) {
+			store.dispatch(showNotification(true));
+			if (topicName === Enums.topicUpdateKrScore || topicName === Enums.topicAddContributor) {
+				if (store.getState()) {
+					store.dispatch(updateDashboardProgress(true));
+				}
+			} else if (
+				topicName === Enums.topicNotesTag ||
+				topicName === Enums.topicConversationTag ||
+				topicName === Enums.topicAcceptOKR ||
+				topicName === Enums.topicDeclineOKR ||
+				topicName === Enums.topicGivePersonalFeedback ||
+				topicName === Enums.topicPersonalFeedback ||
+				topicName === Enums.topicFeedbackOneOnOne
+			) {
+				if (store.getState()) {
+					store.dispatch(isNonDashboardUpdated(true));
+				}
+			}
+			return true;
+		}
+	});
+	connection.start({ withCredentials: false }).catch((err) => console.error(err));
+	connection.onclose((e) => {
+		console.log(e, 'called connection closed');
+		connection
+			.stop()
+			.then((response) => {
+				console.log(response, 'Connection stopped');
+			})
+			.catch((error) => {
+				console.log(error, 'Connection stopped error');
+			});
+		connection
+			.start({ withCredentials: false })
+			.then((res) => {
+				console.log(res, 'Connection restarted');
+			})
+			.catch((err) => {
+				console.log(err, 'Connection restart error');
+			});
+	});
+	// connection.stop();
 };

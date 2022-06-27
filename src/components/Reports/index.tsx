@@ -4,7 +4,7 @@ import { Box } from '@material-ui/core';
 import { Header } from './Header';
 import { ReportTabPanel } from './HeaderTabs';
 import { useTranslation } from 'react-i18next';
-import './style/main.scss';
+import '../../styles/pages/reports/reportLayout.scss';
 import MyTeamsProgress from './MyTeamProgress';
 import OrgReports from './OrgReports';
 import TeamReports from './TeamReports';

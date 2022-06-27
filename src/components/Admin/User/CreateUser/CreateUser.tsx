@@ -3,7 +3,7 @@ import React, { Fragment, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { MainDrawer } from '../../CommonComponent/MainDrawer';
 import { CreateUserDrawerForm } from './CreateUserDrawerForm';
-import '../../styles/createUserDrawer.scss';
+import '../../../../styles/pages/admin/createUserDrawer.scss';
 import {
 	defaultUserData,
 	userDataRequiredFields,

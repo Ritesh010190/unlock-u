@@ -15,7 +15,7 @@ import {
 } from '@syncfusion/ej2-react-circulargauge';
 import { SampleBase } from './sample-base';
 
-import { IndividualIcon, KrsIcon, ObjIcon } from '../svg/CommonSvgIcon';
+import { IndividualIcon, KrsIcon, ObjIcon } from '../../../config/svg/CommonSvgIcon';
 
 export default class ProgressChart extends SampleBase {
 	constructor(props) {

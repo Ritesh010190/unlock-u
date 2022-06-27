@@ -1,14 +1,6 @@
-@import '../styles/globalVariable.scss';
+@import '../styles/sass-utils/variables';
 
 $csspieheight: 50px;
-
-// Browser Prefixes
-@mixin transform($transforms) {
-	-webkit-transform: $transforms;
-	-moz-transform: $transforms;
-	-ms-transform: $transforms;
-	transform: $transforms;
-}
 
 .my-progress {
 	.home-title {
@@ -18,7 +10,7 @@ $csspieheight: 50px;
 
 .okr-progress-area {
 	@include flex;
-	align-items: center;
+	@include align-items(center);
 	padding-bottom: 0.8em;
 
 	.donut-chart-dashboard {
@@ -35,30 +27,30 @@ $csspieheight: 50px;
 			margin: 0 0 0 1.25em;
 			padding: 1em;
 			@include flex;
-			@include transition;
+			@include transition-default;
 			flex-direction: column;
-			justify-content: space-between;
+			@include justify-content(space-between);
 			min-height: 8.75em;
 			@include border-radius(6px);
 			background: rgba(255, 255, 255, 0.3);
-			border: 1px solid $backgroundColor1;
+			border: 1px solid $color-white;
 			&:hover {
-				background: $backgroundColor1;
+				background: $color-white;
 				box-shadow: 0px 20px 50px rgba(174, 174, 174, 0.5);
 				.pie-wrapper {
 					&:after {
-						background: $backgroundColor1;
+						background: $color-white;
 					}
 				}
 			}
 			&.clicked {
-				background: $backgroundColor1;
+				background: $color-white;
 				box-shadow: 0px 20px 50px rgba(174, 174, 174, 0.5);
 				@include border-radius(6px);
 
 				.pie-wrapper {
 					&:after {
-						background: $backgroundColor1;
+						background: $color-white;
 					}
 				}
 			}
@@ -67,7 +59,7 @@ $csspieheight: 50px;
 				width: 50px;
 				position: relative;
 				@include border-radius($csspieheight / 2);
-				@include transition;
+				@include transition-default;
 				&:after {
 					width: 40px;
 					height: 40px;
@@ -75,8 +67,8 @@ $csspieheight: 50px;
 					left: 50%;
 					top: 50%;
 					transform: translate(-50%, -50%);
-					background: $backgroundColor2;
-					border: 2px solid $color2;
+					background: $color-secondary2;
+					border: 2px solid $color-input-field;
 					content: '';
 					border-radius: 100%;
 					z-index: 0;
@@ -85,43 +77,43 @@ $csspieheight: 50px;
 
 			.progress-card-content {
 				@include flex;
-				align-items: center;
-				justify-content: space-between;
+				@include align-items(center);
+				@include justify-content(space-between);
 				.progress-title {
 					width: calc(100% - 55px);
 				}
 			}
-			.okr-details {
-				@include flex;
+			// .okr-details {
+			// 	@include flex;
 
-				h4 {
-					color: #292929;
-				}
+			// 	h4 {
+			// 		color: $color-primary2;
+			// 	}
 
-				p {
-					margin-right: 0.5em;
-					@include flex;
-					align-items: center;
-					flex: 1;
-					&:last-child {
-						margin-right: 0;
-					}
-				}
+			// 	p {
+			// 		margin-right: 0.5em;
+			// 		@include flex;
+			// 		@include align-items(center);
+			// 		flex: 1;
+			// 		&:last-child {
+			// 			margin-right: 0;
+			// 		}
+			// 	}
 
-				span {
-					width: 1.75em;
-					height: 1.75em;
-					line-height: 1.75em;
-					border-radius: 100%;
-					background: #ffdff8;
-					color: #ff00c7;
-					font-size: $textSize2;
-					text-align: center;
-					margin-left: 0.5em;
-					display: inline-block;
-					font-weight: 500;
-				}
-			}
+			// 	span {
+			// 		width: 1.75em;
+			// 		height: 1.75em;
+			// 		line-height: 1.75em;
+			// 		border-radius: 100%;
+			// 		background: #ffdff8;
+			// 		color: #ff00c7;
+			// 		font-size: $font-size-h6;
+			// 		text-align: center;
+			// 		margin-left: 0.5em;
+			// 		display: inline-block;
+			// 		font-weight: $font-weight-bold;
+			// 	}
+			// }
 		}
 	}
 }
@@ -150,28 +142,28 @@ $csspieheight: 50px;
 .notStarted {
 	.csspie:before,
 	.csspie:after {
-		background-color: $color8;
+		background-color: $color-not-started;
 	}
 }
 
 .atRisk {
 	.csspie:before,
 	.csspie:after {
-		background-color: $backgroundColor6;
+		background-color: $color-text-info;
 	}
 }
 
 .lagging {
 	.csspie:before,
 	.csspie:after {
-		background-color: $backgroundColor7;
+		background-color: $color-lagging;
 	}
 }
 
 .onTrack {
 	.csspie:before,
 	.csspie:after {
-		background-color: $backgroundColor8;
+		background-color: $color-on-track;
 	}
 }
 
@@ -232,7 +224,7 @@ $csspieheight: 50px;
 .dashboard-my-goals {
 	.my-goal-title {
 		@include flex;
-		align-items: center;
+		@include align-items(center);
 		.home-title {
 			margin-right: 0.5em;
 		}
@@ -242,13 +234,13 @@ $csspieheight: 50px;
 			max-width: 32px;
 			width: 32px;
 			height: 32px;
-			background: $backgroundColor1;
+			background: $color-white;
 			@include border-radius(100%);
-			border: 1px solid $color2Light4;
+			border: 1px solid $color-input-fieldLight2;
 			@include flex;
-			align-items: center;
+			@include align-items(center);
 			&:hover {
-				background: $color1Light1;
+				background: $color-secondary2;
 			}
 		}
 	}

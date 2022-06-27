@@ -1,6 +1,5 @@
 import React, { useEffect } from 'react';
 import { Box, Typography } from '@material-ui/core';
-import './style/main.scss';
 import { AnimatedIcon } from '../Common/AnimatedIcon';
 import noRecordFound from '../../images/no-reports-img.svg';
 import { useHistory } from 'react-router-dom';

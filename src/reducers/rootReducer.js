@@ -15,6 +15,7 @@ import ssoLoginReducer from '../reducers/ssoLogin';
 import onboardingReducer from '../reducers/onboarding';
 import reportsReducer from '../reducers/reports';
 import cfrReducer from '../reducers/cfr';
+import signalRReducer from '../reducers/signalR';
 
 const mainReducer = combineReducers({
 	commonReducer,
@@ -33,6 +34,7 @@ const mainReducer = combineReducers({
 	onboardingReducer,
 	reportsReducer,
 	cfrReducer,
+	signalRReducer,
 });
 
 const rootReducer = (state, action) => {

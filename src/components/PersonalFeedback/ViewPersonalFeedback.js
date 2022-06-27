@@ -100,10 +100,19 @@ const ViewPersonalFeedback = (props) => {
 
 	return (
 		<Fragment>
-			<Box className='pf-filter-actions' display='flex' justifyContent='space-between' alignItems='center'>
+			<Box className='pf-filter-actions'>
 				{(Boolean(viewPFList) && viewPFList.length > 0) || (Boolean(searchFeedback) && searchFeedback.trim()) ? (
 					<Box className='search-btn'>
-						<Box className='search-icon'>
+						<InputBase
+							className={searchFeedback.trim() ? 'Mui-focused' : ''}
+							placeholder={`${t('searchPeople')}…`}
+							value={searchFeedback}
+							inputProps={{ 'aria-label': t('searchPeople') }}
+							onChange={(e) => handleChange(e)}
+							onKeyDown={(e) => searchClicked(e)}
+							id={'view-pf-src-field'}
+						/>
+						<Box className='search-icon' id='view-pf-src-icon'>
 							{Boolean(searchFeedback) && searchFeedback.trim() ? (
 								<Box
 									style={{ transform: 'rotate(45deg)', cursor: 'pointer', zIndex: '1' }}
@@ -119,24 +128,24 @@ const ViewPersonalFeedback = (props) => {
 								<SearchIcon />
 							)}
 						</Box>
-						<InputBase
-							className={searchFeedback.trim() ? 'Mui-focused' : ''}
-							placeholder={`${t('OrgHeaderSearch')}…`}
-							value={searchFeedback}
-							inputProps={{ 'aria-label': t('OrgHeaderSearch') }}
-							onChange={(e) => handleChange(e)}
-							onKeyDown={(e) => searchClicked(e)}
-						/>
 					</Box>
 				) : (
 					<></>
 				)}
 				{Boolean(viewPFList) && viewPFList.length > 0 && (
 					<Box className='sorting-action' display='flex'>
-						<Link className={sortFeedback ? 'active' : ''} onClick={(e) => sortViewFeedbackList(e, true)}>
+						<Link
+							id='filter-newest-viewpf'
+							className={sortFeedback ? 'active' : ''}
+							onClick={(e) => sortViewFeedbackList(e, true)}
+						>
 							Newest
 						</Link>
-						<Link className={sortFeedback ? '' : 'active'} onClick={(e) => sortViewFeedbackList(e, false)}>
+						<Link
+							id='filter-oldest-viewpf'
+							className={sortFeedback ? '' : 'active'}
+							onClick={(e) => sortViewFeedbackList(e, false)}
+						>
 							Oldest
 						</Link>
 					</Box>
@@ -145,7 +154,11 @@ const ViewPersonalFeedback = (props) => {
 
 			{Boolean(viewPFList) && viewPFList.length > 0 ? (
 				viewPFList.map((data) => (
-					<Box className='feedback-comments-area pf-comments-area' key={`viewPF_${data.feedbackDetailId}`}>
+					<Box
+						className='feedback-comments-area pf-comments-area'
+						key={`viewPF_${data.feedbackDetailId}`}
+						id={`view-pf-${data.feedbackDetailId}`}
+					>
 						<Box
 							className={
 								Boolean(expandViewFeedback) && expandViewFeedback.feedbackDetailId === data.feedbackDetailId
@@ -178,10 +191,10 @@ const ViewPersonalFeedback = (props) => {
 									onClick={() => expandViewFeedbackDetails(data)}
 								>
 									<Box className='comments-top' display='flex' justifyContent='space-between'>
-										<Typography variant='body2'>
+										<Typography variant='h6'>
 											{t('giveForGivenBy')}: {data.firstName} {data.lastName}
 										</Typography>
-										<Typography variant='body2'>{getTime(data.date)}</Typography>
+										<Typography variant='h6'>{getTime(data.date)}</Typography>
 									</Box>
 									<Typography>{data.sharedRemark}</Typography>
 								</Box>
@@ -192,14 +205,16 @@ const ViewPersonalFeedback = (props) => {
 			) : loader ? (
 				<Typography></Typography>
 			) : (
-				<Box className='search-no-record ' display='flex' justifyContent='center'>
+				<Box className='search-no-record-global' display='flex' justifyContent='center'>
 					<Box className='no-record-message'>
 						{(Boolean(viewPFList) && viewPFList.length > 0) || (Boolean(searchFeedback) && searchFeedback.trim()) ? (
 							<Fragment>
 								<Typography variant='h2' component='h2'>
 									{t('CommonOOPS')}
 								</Typography>
-								<Typography variant='h3'>{t('globalSearchNoRecord')}</Typography>
+								<Typography variant='h6' className='no-sentence-case'>
+									{t('globalSearchNoRecord')}
+								</Typography>
 							</Fragment>
 						) : (
 							<Typography variant='h2' component='h2'>

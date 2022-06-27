@@ -9,11 +9,12 @@ import { ListTooltip } from '../../OkrAction/ListTooltip';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { formatDate, getDifferenceBetweenDates, getTeamFilterQueryString } from '../../../config/utils';
 // import { GoalAttributes } from './GoalAttributes';
-import { GoalAttributes } from '../../../components/V2/Goals/GoalAttributes';
+import { GoalAttributes } from '../../Goals/CreateObjective/GoalAttributes';
 import { Enums } from '../../../config/enums';
 import moment from 'moment';
 import { Collapse } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
+import { keyDetailObject, goalDetailObject } from '../../Common/OkrUtil';
 const year = getLocalStorageItem('currentYear') || null;
 const selectedYear = getLocalStorageItem('year') || year;
 const cycleId = getLocalStorageItem('cycleId') || 0;
@@ -26,8 +27,6 @@ const UltraCompactObjectiveCard: React.FC<any> = (props: any) => {
 		currentUser,
 		data,
 		handleDeleteOkr,
-		goalDetailObject,
-		keyDetailObject,
 		setModalProps,
 		goalDetail,
 		fetchOkr,
@@ -299,7 +298,7 @@ const UltraCompactObjectiveCard: React.FC<any> = (props: any) => {
 										objName={okr?.name || ''}
 										description={okr?.objectiveDescription || ''}
 										alignmentMapDescription={true}
-										characterCount={18}
+										characterCount={20}
 										titleClassName={'cardTitle'}
 										diagramInstance={props.diagramInstance}
 									/>

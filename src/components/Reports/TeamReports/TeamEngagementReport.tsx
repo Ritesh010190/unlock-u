@@ -161,11 +161,23 @@ const TeamEngagementReport: React.FC<any> = (props: any) => {
 
 	const prepareChartData = (chartData: any) => {
 		let data = chartData.map((org: any) => {
-			return {
-				...org,
-				x: new Date(org.date),
-				y: org.progress,
-			};
+			// return {
+			// 	...org,
+			// 	x: new Date(org.date),
+			// 	y: org.progress,
+			// };
+			if (moment(org.date) > moment(new Date())) {
+				return {
+					...org,
+					x: new Date(org.date),
+				};
+			} else {
+				return {
+					...org,
+					x: new Date(org.date),
+					y: org.progress,
+				};
+			}
 		});
 		return data;
 	};
@@ -202,7 +214,7 @@ const TeamEngagementReport: React.FC<any> = (props: any) => {
 				...res.teamMemberEngagementDetails,
 			];
 			let maxVal = _.maxBy(allRecords, 'progress');
-			setMaxValueRecord(maxVal);
+			setMaxValueRecord(maxVal || {});
 			setDataLoaded(true);
 			setReportsData({
 				myOrgMemberProgressDetails: prepareChartData(res.teamOrgMemberEngagementDetails),
@@ -295,7 +307,7 @@ const TeamEngagementReport: React.FC<any> = (props: any) => {
 			<Box className='reports-head'>
 				<Box className='reports-head-left'>
 					<Typography variant='h2'>{headTitle}</Typography>
-					<HeaderTooltip tooltipText={headTitleTooltip} />
+					<HeaderTooltip tooltipText={headTitleTooltip} btnId={'team-eng-reports-tooltip'} />
 				</Box>
 				<Box className='reports-head-right'>
 					{leadingTeams && leadingTeams.length > 1 && (
@@ -313,6 +325,7 @@ const TeamEngagementReport: React.FC<any> = (props: any) => {
 							filterSelectionError={filterSelectionError}
 							anchorEl={anchorEl}
 							isFilterChanged={isFilterChanged}
+							filterId={'team-eng'}
 						/>
 					)}
 				</Box>
@@ -321,7 +334,7 @@ const TeamEngagementReport: React.FC<any> = (props: any) => {
 				<Box className='report-col col-one-third'>
 					<Typography variant='h4'>
 						{t('overallPerformanceLabel')}
-						<span>{t('overAllCurrentDate', { currentDate: moment(new Date()).format('DD-MM-YYYY') })}</span>
+						<span>{t('overAllCurrentDate', { currentDate: moment(new Date()).format('MMMM D, YYYY') })}</span>
 					</Typography>
 					<CombinationChart
 						progress={maxOverAllProgress}

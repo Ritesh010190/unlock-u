@@ -6,8 +6,7 @@ import { AddIconSvg } from '../../../config/svg/CommonSvg';
 import { addNewRole, addNewUsers, createTeams } from '../AdminConstant';
 import { AdminListingTabs } from '../AdminListingTabs';
 import { PopperMenu } from '../CommonComponent/PopperMenu';
-import { CreateUser } from '../User/CreateUser/CreateUser';
-import { AddRoleIcon, AddTeamsIcon, AddUserIcon } from '../svg/CommonSvgIcon';
+import { AddRoleIcon, AddTeamsIcon, AddUserIcon } from '../../../config/svg/CommonSvgIcon';
 import { DialogComponent } from '../CommonComponent/DialogComponent';
 
 export const SubHeader: React.FC<any> = (props) => {
@@ -42,7 +41,12 @@ export const SubHeader: React.FC<any> = (props) => {
 					checkPermission(getPermissionResult?.employeePermissions, addNewRole) ||
 					checkPermission(getPermissionResult.employeePermissions, createTeams) ? (
 						<>
-							<Button className={open ? 'add-btn active' : 'add-btn'} color='primary' onClick={handleClick}>
+							<Button
+								className={open ? 'add-btn active' : 'add-btn'}
+								color='primary'
+								onClick={handleClick}
+								id={'quick-link-add'}
+							>
 								<AddIconSvg />
 							</Button>
 							<PopperMenu

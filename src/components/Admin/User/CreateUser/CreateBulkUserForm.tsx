@@ -1,10 +1,10 @@
 import React, { useRef, useState } from 'react';
 import { Box, Button, Link, List, ListItem, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import UploadIcon from '../../images/upload-img-new.svg';
-import { DeleteIcon, DownloadIcon } from '../../svg/CommonSvgIcon';
-import '../../styles/bulkUserUpload.scss';
-import { ErrorIcon } from '../../svg/formElementIcons';
+import UploadIcon from '../../../../images/upload-img-new.svg';
+import { DeleteIcon, DownloadIcon } from '../../../../config/svg/CommonSvgIcon';
+import '../../../../styles/pages/admin/bulkUserUpload.scss';
+import { ErrorIcon } from '../../../../config/svg/formElementIcons';
 import { useSnackbar } from 'notistack';
 import { DialogComponent } from '../../CommonComponent/DialogComponent';
 import exportFromJSON from 'export-from-json';
@@ -121,7 +121,7 @@ export const CreateBulkUserForm: React.FC<any> = (props) => {
 			<Box className='bulk-user-content'>
 				<Box className='upload-head'>
 					<Typography variant='h5'>
-						<Link target='_blank' rel='noopener noreferrer' href={BulkCsvTemplateUrl}>
+						<Link id={'download-temp'} target='_blank' rel='noopener noreferrer' href={BulkCsvTemplateUrl}>
 							{t('downloadTemplate')}
 						</Link>{' '}
 						<span dangerouslySetInnerHTML={{ __html: t('bulkUploadHeading') }}></span>
@@ -136,7 +136,7 @@ export const CreateBulkUserForm: React.FC<any> = (props) => {
 					<Box className='upload-file-inner'>
 						<img src={UploadIcon} alt='Upload File' className='upload-img' />
 						<Typography variant='h4'>
-							<Link href='#' onClick={preventDefault}>
+							<Link id={'browse-btn'} href='#' onClick={preventDefault}>
 								{t('UsersBulkUploadBrowseFile')}
 							</Link>
 						</Typography>
@@ -186,17 +186,10 @@ export const CreateBulkUserForm: React.FC<any> = (props) => {
 					</Box>
 				)}
 				<Box className='note-text' id='uploaded-file-details'>
-					<Typography variant='subtitle1'>
-						<strong>{t('RoleEditNote')}:</strong>
+					<Typography variant='body1' className='short-des-text'>
+						<strong>{t('RoleEditNote')}:</strong> {t('bulkUploadEmailNotify')} <br />
+						{t('bulkUploadNotificationText')}
 					</Typography>
-					<List component='ul'>
-						<ListItem>
-							<Typography variant='subtitle1'>{t('bulkUploadEmailNotify')}</Typography>
-						</ListItem>
-						<ListItem>
-							<Typography variant='subtitle1'>{t('bulkUploadNotificationText')}</Typography>
-						</ListItem>
-					</List>
 				</Box>
 			</Box>
 			{modalProps.open && (

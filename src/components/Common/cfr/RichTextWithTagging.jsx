@@ -1,5 +1,4 @@
 import { render } from 'react-dom';
-import '../../../styles/editor.scss';
 import * as React from 'react';
 import { Box } from '@material-ui/core';
 import {
@@ -60,7 +59,6 @@ export class RichTextWithTagging extends SampleBase {
 			} else {
 				cb([]);
 			}
-			console.log(entityList);
 		}
 	};
 
@@ -72,7 +70,7 @@ export class RichTextWithTagging extends SampleBase {
 
 	render() {
 		return (
-			<Box className='cfr-editior-pane'>
+			<Box className='editior-pane'>
 				<Box className='cfr-control-section' id='rteImage'>
 					<RichTextEditorComponent
 						id='defaultRTE'

@@ -6,8 +6,8 @@ import { getUserName } from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
 import { editExistingRole } from '../AdminConstant';
 import { NoRecord } from '../CommonComponent/NoRecord';
-import '../styles/manageUserDrawer.scss';
-import { AddIconSvg, CrossIcon, SortingIcon, SearchIcon, StarIcon } from './../svg/CommonSvgIcon';
+import '../../../styles/pages/admin/manageUserDrawer.scss';
+import { AddIconSvg, CrossIcon, SortingIcon, SearchIcon, StarIcon } from '../../../config/svg/CommonSvgIcon';
 
 export const ManageUserDrawerForm: React.FC<any> = (props) => {
 	const {
@@ -19,6 +19,9 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 		handleSortManageUsers,
 		roleData,
 		getPermissionResult,
+		loadMoreUser,
+		currentRole,
+		pageIndex,
 	} = props;
 	const { t } = props;
 	return (
@@ -26,6 +29,7 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 			<Box className='drawer-input-field add-user-field'>
 				<OKRButton
 					className='add-btn2'
+					id={'add-member-btn'}
 					handleClick={handleAssignModal}
 					icon={<AddIconSvg />}
 					color='primary'
@@ -39,6 +43,7 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 				<Box className='drawer-input-field drawer-user-search-field'>
 					<TextField
 						className='user-search-field'
+						id='user-src-field'
 						placeholder={t('searchMember')}
 						fullWidth
 						onChange={searchUser}
@@ -60,19 +65,29 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 								: 'users-listing'
 						}
 					>
-						<Box className='userCount'>
-							<Typography variant='subtitle2'>{`(${assignedUser.length} ${t('membersLabel')})`}</Typography>
-						</Box>
+						{roleData && roleData.roleId > 0 ? (
+							<Box className='userCount'>
+								<Typography variant='subtitle2'>{`(${assignedUser.length} of ${roleData?.totalRecords} ${t(
+									'membersLabel'
+								)})`}</Typography>
+							</Box>
+						) : (
+							<Box className='userCount'>
+								<Typography variant='subtitle2'>{`(${assignedUser.length} ${t('membersLabel')})`}</Typography>
+							</Box>
+						)}
 
 						<Fragment>
-							<Box className='users-list-head'>
+							<Box className='okr-list-panel-head'>
 								<List component='ul' disablePadding>
 									<ListItem className='user-col1'>
-										<Typography variant='subtitle2' className={'sortTitle'}>
-											<span
-												className={`sortable-label ${props.sortOrder === 'asc' ? 'desc' : ''}`}
-												onClick={handleSortManageUsers}
-											>
+										<Typography
+											variant='body2'
+											className={`sort-title ${props.sortOrder === 'asc' ? 'desc' : ''}`}
+											onClick={handleSortManageUsers}
+											id='sort-name'
+										>
+											<span className='sortable-label'>
 												<span className='txt-wrap'>
 													{t('nameLabel')} <SortingIcon />
 												</span>
@@ -80,7 +95,7 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 										</Typography>
 									</ListItem>
 									<ListItem className='user-col2'>
-										<Typography variant='subtitle2' className={'sortTitle'}>
+										<Typography variant='body2' className={'sort-title'} id='sort-email'>
 											<span className={`sortable-label `}>
 												<span className='txt-wrap'>{t('emailLabel')}</span>
 											</span>
@@ -89,7 +104,7 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 									{props.view !== 'editOrganisation' && props.view !== 'editTeam' && (
 										<>
 											<ListItem className='user-col3'>
-												<Typography variant='subtitle2' className={'sortTitle'}>
+												<Typography variant='body2' className={'sort-title'} id='sort-role'>
 													<span className={`sortable-label `}>
 														<span className='txt-wrap'>{t('roleLabel')}</span>
 													</span>
@@ -104,22 +119,28 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 								{assignedUser.map((item: any, index: number) => (
 									<Fragment>
 										{!item.isRemoved && (
-											<Box className='users-list-row' key={`selectedUser${item.employeeId}`}>
+											<Box
+												className='users-list-row'
+												key={`selectedUser${item.employeeId}`}
+												id={`selected-user-${item.employeeId}`}
+											>
 												<List component='ul' disablePadding>
 													<ListItem className='user-col1'>
-														<Box className='user-detail'>
-															<Avatar
-																className='avatar-default'
-																key={`user-icon-${item.employeeId}`}
-																src={item.imagePath || ''}
-															>
-																{getUserName({
-																	firstName: item.firstName || '',
-																	lastName: item.lastName || '',
-																	fullName: item.label || '',
-																})}
-															</Avatar>
-															<Box className='user-info'>
+														<Box className='user-info'>
+															<Box className='user-img'>
+																<Avatar
+																	className='avatar-default'
+																	key={`user-icon-${item.employeeId}`}
+																	src={item.imagePath || ''}
+																>
+																	{getUserName({
+																		firstName: item.firstName || '',
+																		lastName: item.lastName || '',
+																		fullName: item.label || '',
+																	})}
+																</Avatar>
+															</Box>
+															<Box className='user-info-details'>
 																<Typography variant='h4'>
 																	{item.firstName} {item.lastName}
 																</Typography>
@@ -151,20 +172,22 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 														<>
 															<ListItem className='user-col3'>
 																<Box className='chip-group'>
-																	<Chip
-																		className={item.isIndividualPermission ? 'chip chip-star' : 'chip'}
-																		label={
-																			<>
-																				{roleData?.roleName}{' '}
-																				{item.isIndividualPermission && (
-																					<sup>
-																						<StarIcon />
-																					</sup>
-																				)}
-																			</>
-																		}
-																		component='h2'
-																	/>
+																	{roleData?.roleName && (
+																		<Chip
+																			className={item.isIndividualPermission ? 'chip chip-star' : 'chip'}
+																			label={
+																				<>
+																					{roleData?.roleName}
+																					{item.isIndividualPermission && (
+																						<sup>
+																							<StarIcon />
+																						</sup>
+																					)}
+																				</>
+																			}
+																			component='h2'
+																		/>
+																	)}
 																</Box>
 															</ListItem>
 															<ListItem className='user-col4'>
@@ -193,6 +216,16 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 										)}
 									</Fragment>
 								))}
+								{currentRole && currentRole?.totalPages !== pageIndex && roleData?.roleId > 0 && (
+									<Box className='alignCenter' display={'flex'} justifyContent={'center'}>
+										<OKRButton
+											id='load-more'
+											className='btn-link'
+											handleClick={loadMoreUser}
+											text={'Load More...'}
+										></OKRButton>
+									</Box>
+								)}
 							</Box>
 						</Fragment>
 					</Box>

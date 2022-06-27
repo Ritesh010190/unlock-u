@@ -4,8 +4,8 @@ import { Typography } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
 import Tree from '../../ChartD3/index';
 import { toTree, find } from '../../../config/utils';
-import '../../../styles/organization.scss';
-import '../../../styles/customTree.scss';
+import '../../../styles/pages/organization-chart/organization.scss';
+import '../../../styles/pages/organization-chart/customTree.scss';
 import { useTranslation } from 'react-i18next';
 import RolesnPermisson from '../AddRolePermission/RolePermission';
 import { AddTeam } from '../Organizations/AddTeam/AddTeam';
@@ -34,7 +34,6 @@ export default function Organizations(props) {
 	useEffect(() => {
 		if (tabSelected === 2) {
 			showLoader(true);
-			props.getMasterData();
 			fetchOrganization();
 			props.getLicenseDetails();
 		}
@@ -61,7 +60,7 @@ export default function Organizations(props) {
 
 	const fetchOrganization = (currentItem) => {
 		setSearchClear(false);
-		getOrgList()
+		getOrgList(props.isOrgChart ? true : false)
 			.then((response) => {
 				if (response.status === 200) {
 					showLoader(false);
@@ -123,7 +122,6 @@ export default function Organizations(props) {
 					}}
 					enqueueSnackbar={enqueueSnackbar}
 					deleteOrganization={props.deleteOrganization}
-					listMasterDataResult={props.listMasterDataResult}
 					filterSearchValue={filterSearchValue}
 					chartType='organization'
 					callApi={props.callApi}

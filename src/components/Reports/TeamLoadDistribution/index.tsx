@@ -10,7 +10,7 @@ const TeamLoadDistribution: React.FC<any> = (props: any) => {
 			<Box className='reports-head'>
 				<Box className='reports-head-left'>
 					<Typography variant='h2'>{t('myTeamloadDistnText')}</Typography>
-					<HeaderTooltip tooltipText={t('teamLoadDistributionTooltipText')} />
+					<HeaderTooltip tooltipText={t('teamLoadDistributionTooltipText')} btnId={'team-load-dist-tooltip'} />
 				</Box>
 				<Box className='reports-head-right'></Box>
 			</Box>

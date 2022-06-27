@@ -37,7 +37,7 @@ export const CreateUserDrawerForm: React.FC<any> = (props) => {
 		<Fragment>
 			{isEditForm === true ? (
 				<Tabs
-					className='admin-tabs drawer-tabs'
+					className='okr-tabs drawer-tabs'
 					value={selectedAddNewUserTab}
 					onChange={handleTabChange}
 					aria-label='Admin Tabs'
@@ -46,7 +46,7 @@ export const CreateUserDrawerForm: React.FC<any> = (props) => {
 				</Tabs>
 			) : (
 				<Tabs
-					className='admin-tabs drawer-tabs'
+					className='okr-tabs drawer-tabs'
 					value={selectedAddNewUserTab}
 					onChange={handleTabChange}
 					aria-label='Admin Tabs'

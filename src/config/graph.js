@@ -1,4 +1,3 @@
-import axios from 'axios';
 import { graphConfig } from './azureAuthConfig';
 import CryptoJS from 'crypto-js'; //imports
 import { OkrTrial } from './url';

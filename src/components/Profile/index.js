@@ -1,10 +1,10 @@
 import React, { useState, useEffect, Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
-import { IconButton, Drawer, Tab, Tabs } from '@material-ui/core';
+import { IconButton, Drawer, Tab, Tabs, Box } from '@material-ui/core';
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 import ChangePassword from './ChangePassword';
 import UpdateProfile from './UpdateProfile';
-import '../../styles/profile.scss';
+import '../../styles/pages/profile/profile.scss';
 import LinearLoader from '../Common/Loader';
 import AlertDialog from '../Common/Dialog';
 import { ImageEditor } from './ImageEditor';
@@ -70,13 +70,12 @@ export default function Profile(props) {
 			<Drawer
 				open={open}
 				anchor='right'
-				className='okr-drawer'
+				className='main-drawer-panel main-drawer-titlepanel'
 				onEscapeKeyDown={handleDrawerConfirmation}
 				onBackdropClick={handleDrawerConfirmation}
 			>
-				{loader && <LinearLoader />}
 				{isImageEditor ? (
-					<div className='okr-drawer-area'>
+					<Box className='okr-drawer-area'>
 						<ImageEditor
 							{...props}
 							setModalProps={setModalProps}
@@ -86,58 +85,55 @@ export default function Profile(props) {
 							profileDetail={profileDetail}
 							setProfileDetail={setProfileDetail}
 						/>
-					</div>
+					</Box>
 				) : (
 					<Fragment>
-						<IconButton className='drawer-close-btn' onClick={() => handleDrawerConfirmation()}>
+						<IconButton className='drawer-close-btn' id='drawer-close-btn' onClick={() => handleDrawerConfirmation()}>
 							<RightArrowIcon />
 						</IconButton>
 
-						<div className='okr-drawer-area'>
-							<div className='drawer-head'>
+						<Box className='drawer-area'>
+							<Box className='drawer-head drawer-head-tabs'>
 								<Tabs
 									value={value}
 									onChange={(e, value) => setValue(value)}
 									TabIndicatorProps={{ style: { background: '#39A3FA' } }}
 									textColor='primary'
-									className='drawer-tabs'
+									className='okr-tabs drawer-tabs'
 									centered
 								>
 									<Tab key={'UpdateProfile'} label={t('updateProfile')} />
 									{changePasswordVisible ? <Tab key={'ChangePassword'} label={t('changePassword')} /> : <></>}
 								</Tabs>
-							</div>
-							<div className='okr-drawer-content' id='custom-scroll'>
-								<div className='okr-drawer-content-inner'>
-									<div className='okr-drawer-form-area'>
-										{value === 0 ? (
-											profileDetail &&
-											profileDetail.firstName && (
-												<UpdateProfile
-													{...props}
-													{...profileDetail}
-													setProfileOpen={setProfileOpen}
-													userData={userData}
-													setLoader={setLoader}
-													setModalProps={setModalProps}
-													setFormDataUpdated={setFormDataUpdated}
-													setProfileDetail={setProfileDetail}
-													showImageEditor={showImageEditor}
-												/>
-											)
-										) : (
-											<ChangePassword
-												{...props}
-												setProfileOpen={setProfileOpen}
-												setLoader={setLoader}
-												setModalProps={setModalProps}
-												setFormDataUpdated={setFormDataUpdated}
-											/>
-										)}
-									</div>
-								</div>
-							</div>
-						</div>
+							</Box>
+							{loader && <LinearLoader />}
+							<>
+								{value === 0 ? (
+									profileDetail &&
+									profileDetail.firstName && (
+										<UpdateProfile
+											{...props}
+											{...profileDetail}
+											setProfileOpen={setProfileOpen}
+											userData={userData}
+											setLoader={setLoader}
+											setModalProps={setModalProps}
+											setFormDataUpdated={setFormDataUpdated}
+											setProfileDetail={setProfileDetail}
+											showImageEditor={showImageEditor}
+										/>
+									)
+								) : (
+									<ChangePassword
+										{...props}
+										setProfileOpen={setProfileOpen}
+										setLoader={setLoader}
+										setModalProps={setModalProps}
+										setFormDataUpdated={setFormDataUpdated}
+									/>
+								)}
+							</>
+						</Box>
 					</Fragment>
 				)}
 			</Drawer>

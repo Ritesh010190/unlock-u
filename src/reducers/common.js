@@ -8,7 +8,6 @@ const INITIAL_STATE = {
 	listMasterDataPending: false,
 	listMasterDataSuccess: false,
 	listMasterDataError: {},
-	listMasterDataResult: {},
 	showNotifier: false,
 	okrType: 'goal',
 	guideTourVisible: null,
@@ -20,6 +19,7 @@ const INITIAL_STATE = {
 	},
 	isFederationUserSuccess: false,
 	isFederationUserResult: {},
+	isSignalRConnected: false,
 };
 
 export default function commonReducer(state = INITIAL_STATE, action) {
@@ -38,27 +38,7 @@ export default function commonReducer(state = INITIAL_STATE, action) {
 			return { ...state, isClosedByUser: action.isClosedByUser };
 		case actionTypes.CURRENT_DASHBOARD_TAB:
 			return { ...state, dashboardCurrentTab: action.currentTab };
-		case actionTypes.FETCH_MASTER_DATA_PENDING:
-			return {
-				...state,
-				listMasterDataPending: true,
-				listMasterDataSuccess: false,
-			};
-		case actionTypes.FETCH_MASTER_DATA_SUCCESS:
-			return {
-				...state,
-				listMasterDataPending: false,
-				listMasterDataSuccess: true,
-				listMasterDataResult: action.payload.entity,
-			};
-		case actionTypes.FETCH_MASTER_DATA_FAILED:
-			return {
-				...state,
-				listMasterDataPending: false,
-				listMasterDataSuccess: false,
-				listMasterDataError: action.error,
-			};
-		case actionTypes.SHOW_HIDE_SNACKBAR:
+	    case actionTypes.SHOW_HIDE_SNACKBAR:
 			return { ...state, showNotifier: action.payload };
 		case actionTypes.UPDATE_GOAT_TYPE:
 			return { ...state, okrType: action.payload };
@@ -89,6 +69,11 @@ export default function commonReducer(state = INITIAL_STATE, action) {
 				...state,
 				isFederationUserSuccess: false,
 				isFederationUserResult: {},
+			};
+		case actionTypes.SIGNAL_R_CONNECTION_STATUS:
+			return {
+				...state,
+				isSignalRConnected: action.payload,
 			};
 		default:
 			return { ...state };

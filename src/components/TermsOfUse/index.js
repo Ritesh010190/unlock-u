@@ -2,7 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { AppBar, Box, List, ListItem, Toolbar, Typography } from '@material-ui/core';
 import { Logo } from '../../config/svg/GlobalSvg';
-import '../../styles/staticPage.scss';
+import '../../styles/pages/static-pages/staticPage.scss';
 import { Link } from 'react-router-dom';
 
 export default function TermsOfUse() {
@@ -11,11 +11,11 @@ export default function TermsOfUse() {
 		<Box className='static-page-wrapper wrapper'>
 			<AppBar className='app-header' position='fixed'>
 				<Toolbar>
-					<div className='header-left'>
-						<div className='app-logo'>
+					<Box className='header-left'>
+						<Box className='app-logo' id='logo'>
 							<Logo />
-						</div>
-					</div>
+						</Box>
+					</Box>
 				</Toolbar>
 			</AppBar>
 			<Box className='main-wrapper'>
