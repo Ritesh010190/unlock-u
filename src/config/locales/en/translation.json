@@ -926,5 +926,7 @@
 	"notSameCycle": "The message you're accessing is from a previous cycle {{notSameCycle}}, please go to previous cycle from the top to view the message.",
 	"noOkrFound": "No OKRs found for the selected filter",
 	"duringGracePeriod": "Account for this past cycle is locked. You can only update your OKR progress",
-	"afterGracePeriod": "Your execution cycle has ended and hence account for this past cycle is locked"
+	"afterGracePeriod": "Your execution cycle has ended and hence account for this past cycle is locked",
+	"pastCycles":"Past Cycles",
+	"yourPastOKRsCycles":"Your past OKRs cycles"
 }

@@ -13,14 +13,17 @@ import {
 	List,
 	ListItem,
 	ListItemText,
+	Link,
 } from '@material-ui/core';
-import { LeftArrowIcon, RightArrowIcon } from '../../config/svg/GlobalSvg';
+import { BackArrow, RightArrowIcon } from '../../config/svg/GlobalSvg';
+import { DownFilledArrow, LeftArrow, RightArrow } from '../../config/svg/ArrowSvg';
 import { MY_GOAL, HOME, USER_VIEW, ORGANIZATIONS } from '../../config/app-url';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 import { Fragment } from 'react';
 import AlertDialog from '../Common/Dialog';
 import { LOGIN_INITIATOR_URL } from '../../config/app-url';
 import { OKRButton } from '../Common/OKRButton';
+import { PastCycleIcon } from '../../config/svg/CommonSvg';
 
 const TenureStepper = (props) => {
 	const { stepper, handleTenureList } = props || [];
@@ -50,6 +53,7 @@ const TenureStepper = (props) => {
 				className='tenure-stepper-text'
 				handleClick={handleTenureList}
 				id='tenure-btn'
+				icon={<DownFilledArrow />}
 			/>
 
 			<MobileStepper
@@ -64,7 +68,7 @@ const TenureStepper = (props) => {
 						id='tenure-btn-next'
 						handleClick={handleNext}
 						disabled={activeStep === maxSteps - 1}
-						icon={theme.direction === 'rtl' ? <LeftArrowIcon /> : <RightArrowIcon />}
+						icon={theme.direction === 'rtl' ? <LeftArrow /> : <RightArrow />}
 					/>
 				}
 				backButton={
@@ -74,7 +78,7 @@ const TenureStepper = (props) => {
 						id='tenure-btn-previous'
 						handleClick={handleBack}
 						disabled={activeStep === 0}
-						icon={theme.direction === 'rtl' ? <RightArrowIcon /> : <LeftArrowIcon />}
+						icon={theme.direction === 'rtl' ? <RightArrow /> : <LeftArrow />}
 					/>
 				}
 			/>
@@ -145,7 +149,7 @@ export default function TenureNavigation(props) {
 							} else if (resp.data.entity && resp.data.entity.cycleStart === 'InActive') {
 								showErrorPopup();
 							}
-						} catch (err) { }
+						} catch (err) {}
 					}
 				});
 			} else {
@@ -408,10 +412,18 @@ export default function TenureNavigation(props) {
 						onClose={handleDrawerClose}
 						id='tenure-drawer'
 					>
-						{stepper.length > 0 && (
+						{/* {stepper.length > 0 && (
 							<TenureStepper handleTenureList={handleTenureList} stepper={stepper} updateStepper={updateStepper} />
-						)}
+						)} */}
 						<Box className='tenure-list' id='tenure-list'>
+							<Box className='back-to-main'>
+								<Typography>
+									<Link id='back-btn'>
+										<BackArrow /> {t('back')}
+									</Link>
+									{t('yourPastOKRsCycles')}
+								</Typography>
+							</Box>
 							{organizationCycle &&
 								organizationCycle.cycleDetails &&
 								organizationCycle.cycleDetails
@@ -446,6 +458,9 @@ export default function TenureNavigation(props) {
 																					primary={`${quarter.symbol} ${keys.year}`}
 																					onClick={() => redirectTo(`${qid + 1}${keys.year}`, quarter, keys.year)}
 																				/>
+																				<Typography variant='subtitle2' className='current-cycle-tag'>
+																					{t('currentCycle')}
+																				</Typography>
 																			</ListItem>
 																		)
 																)
@@ -456,6 +471,10 @@ export default function TenureNavigation(props) {
 										);
 									})
 									.reverse()}
+							<Box className='past-cycle-link'>
+								<PastCycleIcon />
+								{t('pastCycles')}
+							</Box>
 						</Box>
 					</Drawer>
 				</Box>

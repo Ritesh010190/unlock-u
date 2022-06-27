@@ -206,22 +206,41 @@ body {
 }
 .tenure-stepper {
 	position: relative;
-	width: 125px;
-	min-height: $header-height;
+	min-width: 177px;
+	min-height: 40px;
 	@include flex;
 	@include align-items(center);
+	background: $color-hover;
+	padding: 0px 35px;
+	@include border-radius(128px);
 	.MuiMobileStepper-root {
-		padding: 0;
+		padding: 0px;
 		background: none;
-		width: $full-width;
+
 		button {
-			min-width: 30px;
+			width: 30px;
 			height: 30px;
+			@include border-radius(50%);
+			background: rgba($color-primary2, 0.05);
+			position: absolute;
 			&:hover {
-				background: none;
+				background: rgba($color-primary2, 0.08);
 			}
 			&.Mui-disabled {
 				opacity: 0.5;
+			}
+			&.tenure-previous {
+				left: 5px;
+			}
+			&.tenure-next {
+				right: 5px;
+			}
+			svg {
+				width: 12px;
+				path {
+					stroke: $color-primary2;
+					stroke-width: 2px;
+				}
 			}
 		}
 		.MuiMobileStepper-progress {
@@ -229,19 +248,53 @@ body {
 		}
 	}
 	.tenure-stepper-text {
-		width: 80px;
+		width: 100%;
+		text-align: center;
 		padding: 0;
 		background: none;
 		box-shadow: none;
-		position: absolute;
-		left: 50%;
-		top: 50%;
-		transform: translate(-50%, -50%);
+		position: static;
+		//left: 50%;
+		//top: 50%;
+		//transform: translate(-50%, -50%);
 		font-size: $font-size-h5;
 		font-weight: $font-weight-regular;
+		min-height: 38px;
 		&:hover {
 			background: none;
 			box-shadow: none;
+		}
+		.icon {
+			order: 2;
+			svg {
+				width: 14px;
+				margin-left: 5px;
+				height: 14px;
+			}
+		}
+		.MuiTouchRipple-root {
+			display: none;
+		}
+	}
+	&.not-current-cycle {
+		background: $color-primary1;
+		svg {
+			path {
+				fill: $color-white;
+			}
+		}
+		.tenure-stepper-text {
+			color: $color-white;
+		}
+		.MuiMobileStepper-root {
+			button {
+				background: rgba($color-white, 0.1);
+				svg {
+					path {
+						stroke: $color-white;
+					}
+				}
+			}
 		}
 	}
 }
@@ -353,17 +406,21 @@ body {
 	// z-index: 9990 !important;
 	height: auto;
 	.MuiDrawer-paper {
-		@include border-radius(6px);
-		width: 260px;
+		//@include border-radius(6px);
+		width: 386px;
 		left: auto;
 		box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.1);
 		height: auto;
+		padding-top: 64px;
 	}
 	.MuiBackdrop-root {
 		background: none;
 	}
 	.tenure-list {
-		border-top: 1px solid $color-input-fieldLight4;
+		//border-top: 1px solid $color-input-fieldLight4;
+		height: calc(100vh - 64px);
+		overflow-y: auto;
+		@include custom-scrollbar;
 		.MuiPaper-elevation1 {
 			box-shadow: none;
 			transition: all ease-in-out 0.25s;
@@ -373,11 +430,7 @@ body {
 			&:before {
 				display: none;
 			}
-			&:hover {
-				.MuiExpansionPanelSummary-root {
-					background: $color-hover;
-				}
-			}
+
 			.MuiCollapse-entered {
 				border-bottom: 1px solid rgba(215, 215, 215, 0.5);
 			}
@@ -387,25 +440,51 @@ body {
 					width: 100%;
 					padding: 0;
 					.MuiListItem-button {
-						padding: 0.25em 1em 0.25em 3em;
+						padding: 0.25em 1.5em 0.25em 3.4em;
+						min-height: 40px;
 						&:hover {
 							background: none;
 							.MuiTypography-body1 {
 								color: $color-primary1;
 							}
 						}
+						&.active {
+							background: $color-secondary2;
+						}
+						.MuiTypography-body1 {
+							font-size: $font-size-h5;
+							line-height: $line-height4;
+						}
 					}
 				}
 			}
 			.MuiExpansionPanelSummary-root {
 				border-bottom: 1px solid rgba(215, 215, 215, 0.5);
+				padding: 0px 26px;
+				&:hover {
+					background: $color-hover;
+				}
 				&.Mui-expanded {
 					min-height: 48px;
-					background: $color-secondary2;
+					//background: $color-secondary2;
+					.MuiTypography-body1 {
+						color: $color-primary1;
+					}
+					.MuiExpansionPanelSummary-expandIcon {
+						svg {
+							path {
+								fill: $color-primary1;
+							}
+						}
+					}
 				}
 				.MuiExpansionPanelSummary-content {
 					&.Mui-expanded {
 						margin: 12px 0;
+					}
+					.MuiTypography-body1 {
+						font-size: $font-size-h5;
+						line-height: $line-height4;
 					}
 				}
 			}
@@ -420,6 +499,51 @@ body {
 		}
 		.MuiTouchRipple-root {
 			display: none;
+		}
+	}
+	.current-cycle-tag {
+		background: $color-bg-tag;
+		padding: 5px 7px;
+		@include border-radius(100px);
+		line-height: 10px;
+		color: $color-primary2;
+	}
+	.past-cycle-link {
+		padding: 0 28px;
+		@include flex;
+		align-items: center;
+		min-height: 48px;
+		cursor: pointer;
+		font-size: $font-size-h5;
+		line-height: $line-height4;
+
+		svg {
+			max-width: 16px;
+			margin-right: 9px;
+		}
+		&:hover {
+			background: $color-hover;
+			@include transition(all ease-in-out 0.25s);
+		}
+	}
+	.back-to-main {
+		padding: 1em 0 0.625em 1.725em;
+		a {
+			color: $color-primary1;
+			font-style: normal;
+			margin-right: 0.625em;
+			svg {
+				display: inline-block;
+				vertical-align: middle;
+				margin-top: -2px;
+			}
+		}
+		p {
+			font-size: $font-size-h6;
+			color: rgba($color-primary2, 0.5);
+			font-style: italic;
+			line-height: 12px;
+			font-weight: $font-weight-bold;
 		}
 	}
 }
