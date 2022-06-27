@@ -28,7 +28,7 @@ export const PageHeader: React.FC<any> = (props) => {
 		getPermissionResult,
 	} = props;
 
-	const [isUnLockRequested, setIsUnLockRequested] = useState<Boolean>(false);
+	// const [isUnLockRequested, setIsUnLockRequested] = useState<Boolean>(false);
 	const [modalProps, setModalProps] = useState<any>({ open: false, message: '' });
 	const userDetail: any = getUserDetails();
 	const currentYear: any = getLocalStorageItem('year') || null;
@@ -46,11 +46,11 @@ export const PageHeader: React.FC<any> = (props) => {
 	useEffect(() => {
 		let unlockUser = getLocalStorageItem('unlockUser') || null;
 		if (listOkrResult && listOkrResult.isLocked && unlockUser) {
-			setModalProps({
-				open: true,
-				message: isUnLockRequested ? t('request4AlreadyRaised') : t('request4Editing', { emailID: userDetail.emailId }),
-				unlockRequest: true,
-			});
+			// setModalProps({
+			// 	open: true,
+			// 	message: isUnLockRequested ? t('request4AlreadyRaised') : t('request4Editing', { emailID: userDetail.emailId }),
+			// 	unlockRequest: true,
+			// });
 			removeLocalStorageItem('unlockUser');
 		}
 	}, [listOkrResult]);
@@ -63,46 +63,46 @@ export const PageHeader: React.FC<any> = (props) => {
 		};
 	}, [history.location]);
 
-	const sendUnlockRequest = () => {
-		setModalProps({
-			open: true,
-			message: isUnLockRequested ? t('request4AlreadyRaised') : t('request4Editing', { emailID: userDetail.emailId }),
-			unlockRequest: true,
-		});
-	};
+	// const sendUnlockRequest = () => {
+	// 	setModalProps({
+	// 		open: true,
+	// 		message: isUnLockRequested ? t('request4AlreadyRaised') : t('request4Editing', { emailID: userDetail.emailId }),
+	// 		unlockRequest: true,
+	// 	});
+	// };
 
-	const handleCloseModal = async (e: any, type: any) => {
-		if (type === 1) {
-			const data = {
-				year: currentYear,
-				cycle: currentCycleId,
-				employeeId: userDetail.employeeId,
-			};
-			try {
-				setModalProps({ open: false });
-				const response = await props.unlockRequest(data);
-				if (response.data.status === 200) {
-					setIsUnLockRequested(true);
-					enqueueSnackbar(response.data.messageList.unlockStatus, {
-						variant: 'success',
-						autoHideDuration: 5000,
-					});
-				} else {
-					enqueueSnackbar(t('unlockRequest'), {
-						variant: 'error',
-						autoHideDuration: 5000,
-					});
-				}
-			} catch (err) {
-				enqueueSnackbar(t('unlockRequest'), {
-					variant: 'error',
-					autoHideDuration: 5000,
-				});
-			}
-		}
+	// const handleCloseModal = async (e: any, type: any) => {
+	// 	if (type === 1) {
+	// 		const data = {
+	// 			year: currentYear,
+	// 			cycle: currentCycleId,
+	// 			employeeId: userDetail.employeeId,
+	// 		};
+	// 		try {
+	// 			setModalProps({ open: false });
+	// 			const response = await props.unlockRequest(data);
+	// 			if (response.data.status === 200) {
+	// 				setIsUnLockRequested(true);
+	// 				enqueueSnackbar(response.data.messageList.unlockStatus, {
+	// 					variant: 'success',
+	// 					autoHideDuration: 5000,
+	// 				});
+	// 			} else {
+	// 				enqueueSnackbar(t('unlockRequest'), {
+	// 					variant: 'error',
+	// 					autoHideDuration: 5000,
+	// 				});
+	// 			}
+	// 		} catch (err) {
+	// 			enqueueSnackbar(t('unlockRequest'), {
+	// 				variant: 'error',
+	// 				autoHideDuration: 5000,
+	// 			});
+	// 		}
+	// 	}
 
-		setModalProps({ open: false, message: '' });
-	};
+	// 	setModalProps({ open: false, message: '' });
+	// };
 	const scrollPeopleHeader = (e: any) => {
 		const objElement = document.getElementById('goal-header');
 		const wrapElement = document.getElementById('wrap-container');
@@ -172,14 +172,14 @@ export const PageHeader: React.FC<any> = (props) => {
 							<></>
 						)} */}
 
-						{modalProps.open && (
+						{/* {modalProps.open && (
 							<AlertDialog
 								module='myGoal'
 								message={modalProps.message}
 								handleCloseModal={handleCloseModal}
 								modalOpen={modalProps.open}
 							/>
-						)}
+						)} */}
 					</Box>
 				</Box>
 				{/* )} */}
