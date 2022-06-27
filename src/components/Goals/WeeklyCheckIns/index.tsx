@@ -121,9 +121,8 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	};
 
 	const handleQuestionChange = (e: any, checkInQuestion: any, index: number) => {
-		const { value, name } = e.target;
 		let checkInDataClone = [...checkInData];
-		checkInDataClone[index].checkInDetails = value;
+		checkInDataClone[index].checkInDetails = e;
 		// checkInDataClone[index].isEdited = true;
 		setCheckInData(checkInDataClone);
 	};

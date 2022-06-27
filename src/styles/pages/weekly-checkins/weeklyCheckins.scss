@@ -222,7 +222,7 @@
 	}
 	.ques-ans-list {
 		padding: 1.25em 0 1em 2.625em;
-		li {
+		> li {
 			position: relative;
 			padding: 1.75em 2em 2.25em;
 			margin-bottom: 10px;
