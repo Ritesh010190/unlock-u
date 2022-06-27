@@ -868,25 +868,19 @@ export const signalRConnection = (topicName) => {
 			return true;
 		}
 	});
-	connection.start({ withCredentials: false }).catch((err) => console.error(err));
+	connection.start().catch((err) => console.error(err));
+
 	connection.onclose((e) => {
 		console.log(e, 'called connection closed');
-		connection
-			.stop()
-			.then((response) => {
-				console.log(response, 'Connection stopped');
-			})
-			.catch((error) => {
-				console.log(error, 'Connection stopped error');
-			});
-		connection
-			.start({ withCredentials: false })
-			.then((res) => {
-				console.log(res, 'Connection restarted');
-			})
-			.catch((err) => {
-				console.log(err, 'Connection restart error');
-			});
+		setTimeout(function () {
+			connection
+				.start()
+				.then((res) => {
+					console.log(res, 'Connection restarted');
+				})
+				.catch((err) => {
+					console.log(err, 'Connection restart error');
+				});
+		}, 5000);
 	});
-	// connection.stop();
 };
