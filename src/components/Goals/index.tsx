@@ -49,7 +49,7 @@ export const Goals: React.FC<any> = (props) => {
 	});
 	const [dashboardDetails, setDashboardDetails] = useState<any>();
 	// eslint-disable-next-line @typescript-eslint/no-unused-vars
-	const [isUnLockRequested, setIsUnLockRequested] = useState<Boolean>(false);
+	// const [isUnLockRequested, setIsUnLockRequested] = useState<Boolean>(false);
 	// eslint-disable-next-line @typescript-eslint/no-unused-vars
 	const [clearDashboardFilter, setClearDashboardFilter] = useState<Boolean>(false);
 	const [sortOrder, setSortOrder] = useState<string>('asc');
@@ -147,7 +147,7 @@ export const Goals: React.FC<any> = (props) => {
 				setMyGoalList(goalListUpdated);
 				updateCheckedOption(false);
 				setDashboardDetails(props.listOkrResult);
-				setIsUnLockRequested(props.listOkrResult.isUnLockRequested);
+				// setIsUnLockRequested(props.listOkrResult.isUnLockRequested);
 				const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 				// if (props.listOkrResult.isDeltaVisible) {
 				// 	props.getDeltaScore(data, false);
