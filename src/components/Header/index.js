@@ -12,7 +12,7 @@ import MyAccount from './MyAccount';
 import Notification from './Notification';
 import TenureNavigation from './TenureNavigation';
 import LinearLoader from '../Common/Loader';
-import { AppBar, Toolbar, IconButton, Drawer, Box, Typography, Tooltip, Dialog, DialogContent, DialogContentText, Slide } from '@material-ui/core';
+import { AppBar, Toolbar, IconButton, Drawer, Box, Typography, Tooltip, Dialog, Slide, DialogContent, DialogContentText } from '@material-ui/core';
 import {
 	clearLocalStorage,
 	getLocalStorageItem,
@@ -281,9 +281,6 @@ export default function Header(props) {
 					</Drawer>
 				</Fragment>
 			)}
-			{/* {props.showRefreshOptionSnackBar && props.currentRoute === '/unlock-me' && props.okrType === 'goal' && (
-				<Box className='refreshDashboard'>Refresh to see updates.</Box>
-			)} */}
 
 			{props.showRefreshOptionSnackBar && props.currentRoute === '/unlock-me' && props.okrType === 'goal' && (
 				<Dialog
