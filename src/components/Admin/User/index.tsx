@@ -487,7 +487,7 @@ export const User: React.FC<any> = (props) => {
 		setOpenManageUserPermDrawer(!openManageUserPermDrawer);
 		setSelectedUser(user);
 	};
-
+	console.log('listUsersResult', props.listUsersResult)
 	/***** ========== Search List User Popover End =========== *****/
 	return (
 		<Box className='admin-tabpanel-inner'>
@@ -833,50 +833,52 @@ export const User: React.FC<any> = (props) => {
 											</Box>
 										</Box>
 										<Box className='user-actions'>
-											{checkPermission(getPermissionResult?.employeePermissions, editUsers) ? (
-												<>
-													{user && user.lockStatus === -1 && (
-														//lockStatus = -1 - for first 15 day of quatrer start - We are using lock gray ICON with confirmation msg
-														<OKRButton
-															title={getTranslationText('userAlreadyUnlocked')}
-															className='unlock-purple-btn'
-															icon={<UnLockIcon />}
-															id={`unlock-icon-${user?.employeeId}`}
-														/>
-													)}
-													{user && user.lockStatus === 0 && (
-														//lockStatus = 0 (default) - action btn manual unlock - We are using lock gray ICON
-														<Tooltip title={getTranslationText('userUnclokedLabel')} arrow>
-															<OKRButton
-																handleClick={(e) => handleMenuClick(e, 'unlockOkr', user)}
-																icon={<LockIcon />}
-																id={`lock-icon-${user?.employeeId}`}
-															/>
-														</Tooltip>
-													)}
-													{user && user.lockStatus === 1 && (
-														//lockStatus = 1 - action btn approve users unlock request - We are using lock purple ICON
+											{
+											// checkPermission(getPermissionResult?.employeePermissions, editUsers) ? (
+											// 	<>
+											// 		{user && user.lockStatus === -1 && (
+											// 			//lockStatus = -1 - for first 15 day of quatrer start - We are using lock gray ICON with confirmation msg
+											// 			<OKRButton
+											// 				title={getTranslationText('userAlreadyUnlocked')}
+											// 				className='unlock-purple-btn'
+											// 				icon={<UnLockIcon />}
+											// 				id={`unlock-icon-${user?.employeeId}`}
+											// 			/>
+											// 		)}
+											// 		{user && user.lockStatus === 0 && (
+											// 			//lockStatus = 0 (default) - action btn manual unlock - We are using lock gray ICON
+											// 			<Tooltip title={getTranslationText('userUnclokedLabel')} arrow>
+											// 				<OKRButton
+											// 					handleClick={(e) => handleMenuClick(e, 'unlockOkr', user)}
+											// 					icon={<LockIcon />}
+											// 					id={`lock-icon-${user?.employeeId}`}
+											// 				/>
+											// 			</Tooltip>
+											// 		)}
+											// 		{user && user.lockStatus === 1 && (
+											// 			//lockStatus = 1 - action btn approve users unlock request - We are using lock purple ICON
 
-														<OKRButton
-															title={getTranslationText('userUnclokedLabel')}
-															handleClick={(e) => handleMenuClick(e, 'unlockOkr', user)}
-															icon={<LockIcon />}
-															id={`lock-icon-${user?.employeeId}`}
-														/>
-													)}
-													{/* lockStatus = 2 - user request Approved or manually unlocked - We are using unlock purple ICON */}
-													{user && user.lockStatus === 2 && (
-														<OKRButton
-															title={getTranslationText('userAlreadyUnlocked')}
-															className='unlock-purple-btn'
-															icon={<UnLockIcon />}
-															id={`unlock-icon-${user?.employeeId}`}
-														/>
-													)}
-												</>
-											) : (
-												<></>
-											)}
+											// 			<OKRButton
+											// 				title={getTranslationText('userUnclokedLabel')}
+											// 				handleClick={(e) => handleMenuClick(e, 'unlockOkr', user)}
+											// 				icon={<LockIcon />}
+											// 				id={`lock-icon-${user?.employeeId}`}
+											// 			/>
+											// 		)}
+											// 		{/* lockStatus = 2 - user request Approved or manually unlocked - We are using unlock purple ICON */}
+											// 		{user && user.lockStatus === 2 && (
+											// 			<OKRButton
+											// 				title={getTranslationText('userAlreadyUnlocked')}
+											// 				className='unlock-purple-btn'
+											// 				icon={<UnLockIcon />}
+											// 				id={`unlock-icon-${user?.employeeId}`}
+											// 			/>
+											// 		)}
+											// 	</>
+											// ) : (
+											// 	<></>
+											// )
+											}
 
 											{checkPermission(getPermissionResult.employeePermissions, editUsers) ? (
 												<OKRButton
