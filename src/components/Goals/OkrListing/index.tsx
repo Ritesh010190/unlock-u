@@ -381,6 +381,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				if (modalProps.type === 'AddToObjective') {
 					setLoader(false);
 				} else if (modalProps.type === 'DeclineKR') {
+					setModalProps({ open: false, type: '', message: '', module: '' });
 					setOpenDrawer({ open: false });
 				} else if (modalProps.type === 'AcceptKR') {
 					setModalProps({ open: false, type: '', message: '', module: '' });
