@@ -239,6 +239,16 @@ body {
 			}
 		}
 	}
+	.field-label-twocol {
+		label {
+			@include flex;
+			@include justify-content(space-between);
+			> div {
+				@include flex;
+				@include align-items(center);
+			}
+		}
+	}
 	.MuiCheckbox-root {
 		svg {
 			width: 1em;
@@ -720,6 +730,7 @@ body {
 	svg {
 		path {
 			stroke: $color-primary2;
+			stroke-width: 0.4px;
 		}
 	}
 }

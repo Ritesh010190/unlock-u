@@ -1,4 +1,15 @@
-import { Box, Tabs, Tab, Typography, FormLabel, Avatar, Chip, TextField, InputAdornment } from '@material-ui/core';
+import {
+	Box,
+	Tabs,
+	Tab,
+	Typography,
+	FormLabel,
+	Avatar,
+	Chip,
+	TextField,
+	InputAdornment,
+	Switch,
+} from '@material-ui/core';
 import React, { Fragment, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { MultiSelect } from '../../CommonComponent/MultiSelect';
@@ -14,6 +25,7 @@ import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../../
 import { DatePickerField } from '../../CommonComponent/DatePickerField';
 import { QuickSearchPopover } from '../../CommonComponent/QuickSearchPopover';
 import { Enums } from '../../../../config/enums';
+import { EmailTriggerIcon } from '../../../../config/svg/formElementIcons';
 
 export const EditOrganizationForm: React.FC<any> = (props) => {
 	const {
@@ -58,7 +70,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 			fetchOrganizationsList();
 		}
 	}, [listOrgResult]);
-	
+
 	return (
 		<Fragment>
 			<Tabs
@@ -293,10 +305,6 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 											/>
 											<Typography className='short-des-text'>{t('gracePeriodShortText')}</Typography>
 										</Box>
-									</Box>
-								</Box>
-								<Box className='drawer-form-fields-group'>
-									<Box className='drawer-input-field drawer-input-field-col2'>
 										<Box className='field-col2 helperText-bottom'>
 											<TextField
 												id='cadencsNotification'
@@ -334,18 +342,109 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 												onBlur={(e) => {
 													props.handleOrganisationFieldsBlur(e);
 												}}
-												error={(cadenceDaysError?.type === 'cadenceDays' && zeroNotAllowed === true && cadenceDaysError?.error) || ''}
+												error={
+													(cadenceDaysError?.type === 'cadenceDays' &&
+														zeroNotAllowed === true &&
+														cadenceDaysError?.error) ||
+													''
+												}
 												helperText={
-													(cadenceDaysError?.type === 'cadenceDays' && zeroNotAllowed === true && cadenceDaysError?.helperText && (
-														<>
-															<ErrorIcon />
-															{cadenceDaysError?.helperText}
-														</>
-													)) ||
+													(cadenceDaysError?.type === 'cadenceDays' &&
+														zeroNotAllowed === true &&
+														cadenceDaysError?.helperText && (
+															<>
+																<ErrorIcon />
+																{cadenceDaysError?.helperText}
+															</>
+														)) ||
 													''
 												}
 											/>
 											<Typography className='short-des-text'>{t('cadencsNotificationShortText')}</Typography>
+										</Box>
+									</Box>
+								</Box>
+								<Box className='drawer-form-fields-group'>
+									<Box className='drawer-input-field drawer-input-field-col2'>
+										<Box className='field-col2 helperText-bottom'>
+											<TextField
+												id='planning-period'
+												fullWidth
+												className='field-label-twocol'
+												label={
+													<Fragment>
+														<Box>
+															<EmailTriggerIcon />
+															{t('planningPeriodLabel')}
+														</Box>
+														<Switch
+															id='exec-email-status'
+															name='isActive'
+															//checked={() => {}}
+															//onChange={() => {}}
+															inputProps={{ 'aria-label': 'controlled' }}
+														/>
+													</Fragment>
+												}
+												placeholder={t('planningPeriodLabel')}
+												value={'05'}
+												name='planning-period'
+												InputLabelProps={{
+													shrink: true,
+												}}
+												type='number'
+												InputProps={{
+													endAdornment: (
+														<InputAdornment position='end'>
+															<>
+																{t('daysLabel')}
+																<span className='days-short-text'>{t('max20Days')}</span>
+															</>
+														</InputAdornment>
+													),
+												}}
+											/>
+											<Typography className='short-des-text'>{t('planningPeriodDes')}</Typography>
+										</Box>
+										<Box className='field-col2 helperText-bottom'>
+											<TextField
+												id='execution-period'
+												fullWidth
+												className='field-label-twocol'
+												label={
+													<Fragment>
+														<Box>
+															<EmailTriggerIcon />
+															{t('ExecutionPeriodLabel')}
+														</Box>
+														<Switch
+															id='exec-email-status'
+															name='isActive'
+															//checked={() => {}}
+															//onChange={() => {}}
+															inputProps={{ 'aria-label': 'controlled' }}
+														/>
+													</Fragment>
+												}
+												placeholder={t('ExecutionPeriodLabel')}
+												value={'20'}
+												name='planning-period'
+												InputLabelProps={{
+													shrink: true,
+												}}
+												type='number'
+												InputProps={{
+													endAdornment: (
+														<InputAdornment position='end'>
+															<>
+																{t('daysLabel')}
+																<span className='days-short-text'>{t('max20Days')}</span>
+															</>
+														</InputAdornment>
+													),
+												}}
+											/>
+											<Typography className='short-des-text'>{t('ExecutionPeriodDes')}</Typography>
 										</Box>
 									</Box>
 								</Box>
