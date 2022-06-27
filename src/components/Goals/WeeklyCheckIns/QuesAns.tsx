@@ -99,7 +99,7 @@ export const QuesAns: React.FC<any> = (props) => {
 												id={`question-${index}`}
 											/>
 										) : (
-											<Typography variant='body2' dangerouslySetInnerHTML={{ __html: item.checkInDetails }}></Typography>
+											<Typography variant='body2' dangerouslySetInnerHTML={{ __html: item.checkInDetails ? item.checkInDetails : '--' }}></Typography>
 										)}
 									</Box>
 								</ListItem>
