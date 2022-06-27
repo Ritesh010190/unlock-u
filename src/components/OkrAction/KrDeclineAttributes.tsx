@@ -8,9 +8,11 @@ import { checkPermission } from '../../config/rolePermission';
 import { useTranslation } from 'react-i18next';
 import { Enums } from '../../config/enums';
 import { useSnackbar } from 'notistack';
+import { getUserDetails } from '../../config/utils';
+import { getLocalStorageItem } from '../../services/StorageService';
 
 export const KrDeclineAttributes: React.FC<any> = (props) => {
-	const { open, okr, loader, kr, KRType, setFeedback, setModalProps, setOpenDrawer, setLoader, fetchOkr } = props;
+	const { open, okr, loader, kr, KRType, setFeedback, setModalProps, setOpenDrawer, setLoader, fetchOkr, isAlignment } = props;
 	const keyData = KRType === 'WithParent' ? clone(kr) : clone(okr);
 	const [orphanKRData, setOrphanKRData] = useState<any>(keyData);
 	const [declineMessage, setDeclineMessage] = useState<any>(null);
@@ -19,6 +21,10 @@ export const KrDeclineAttributes: React.FC<any> = (props) => {
 	const goalType = KRType === 'WithParent' ? 'kr' : 'okr';
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
+	const loggedInUserDetail = getUserDetails();
+	const year = getLocalStorageItem('currentYear') || null;
+	const selectedYear = getLocalStorageItem('year') || year;
+	const cycleId = getLocalStorageItem('cycleId') || 0;
 
 	useEffect(() => {
 		const { contributors } = kr;
@@ -126,6 +132,10 @@ export const KrDeclineAttributes: React.FC<any> = (props) => {
 				setModalProps({ open: false, type: '', message: '', module: '' });
 				showApiMsgs(response?.data?.messageList?.Result, 'success');
 				fetchOkr();
+				if (isAlignment) {
+					const endpoint = `empId=${loggedInUserDetail && loggedInUserDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
+					props.getAlignmentList(endpoint);
+				}
 			} else if (response && response.data.status === Enums.STATUS_BAD_REQUEST) {
 				showErrorMsgWithObject(response);
 			} else if (response && response.data.status === Enums.STATUS_SERVER_ERROR) {
