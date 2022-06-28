@@ -101,6 +101,7 @@ export default function TenureNavigation(props) {
 	if (!userDetail) {
 		window.location = LOGIN_INITIATOR_URL;
 	}
+	const [pastCycles, setPastCycles] = useState(false)
 	// const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
 
 	const showErrorPopup = () => {
@@ -397,6 +398,11 @@ export default function TenureNavigation(props) {
 		});
 		setStepper(updatedStepper);
 	};
+
+	const handlePastCycles = () => {
+		setPastCycles(!pastCycles)
+	}
+
 	return (
 		<Fragment>
 			{getLocalStorageItem('LoginAs') === 'user' && (
@@ -416,7 +422,8 @@ export default function TenureNavigation(props) {
 							<TenureStepper handleTenureList={handleTenureList} stepper={stepper} updateStepper={updateStepper} />
 						)} */}
 						<Box className='tenure-list' id='tenure-list'>
-							<Box className='back-to-main'>
+							{pastCycles && <>
+							<Box className='back-to-main' onClick={handlePastCycles}>
 								<Typography>
 									<Link id='back-btn'>
 										<BackArrow /> {t('back')}
@@ -429,7 +436,7 @@ export default function TenureNavigation(props) {
 								organizationCycle.cycleDetails
 									.map((keys, idx) => {
 										return (
-											<ExpansionPanel
+											keys.cycleStatus === 1 && <ExpansionPanel
 												key={`navigation-${idx}`}
 												expanded={expanded === keys}
 												onChange={handleChange(keys)}
@@ -458,23 +465,76 @@ export default function TenureNavigation(props) {
 																					primary={`${quarter.symbol} ${keys.year}`}
 																					onClick={() => redirectTo(`${qid + 1}${keys.year}`, quarter, keys.year)}
 																				/>
-																				<Typography variant='subtitle2' className='current-cycle-tag'>
+																				{quarter.isCurrentQuarter && <Typography variant='subtitle2' className='current-cycle-tag'>
 																					{t('currentCycle')}
-																				</Typography>
+																				</Typography>}
 																			</ListItem>
 																		)
 																)
-																.reverse()}
+																// .reverse()
+																}
+													</List>
+												</ExpansionPanelDetails>
+											</ExpansionPanel>
+										);
+									})
+									// .reverse()
+									}
+								</>}
+							{!pastCycles && <>
+							{organizationCycle &&
+								organizationCycle.cycleDetails &&
+								organizationCycle.cycleDetails
+									.map((keys, idx) => {
+										return (
+											keys.cycleStatus === 2 && <ExpansionPanel
+												key={`navigation-${idx}`}
+												expanded={expanded === keys}
+												onChange={handleChange(keys)}
+												id={`navigation-${idx}`}
+											>
+												<ExpansionPanelSummary
+													expandIcon={<RightArrowIcon />}
+													aria-controls='panel1a-content'
+													id='panel1a-header'
+												>
+													<Typography>Year {keys.year}</Typography>
+												</ExpansionPanelSummary>
+												<ExpansionPanelDetails>
+													<List component='nav' aria-label={t('HeaderTenureNavigation')}>
+														{keys.quarterDetails &&
+															keys.quarterDetails
+																.map(
+																	(quarter, qid) =>
+																		quarter.organisationCycleId <= currentCycleId && (
+																			<ListItem
+																				button
+																				key={`tenure${quarter.symbol}${keys.year}${qid}`}
+																				id={`tenure-${quarter.symbol}${keys.year}${qid}`}
+																			>
+																				<ListItemText
+																					primary={`${quarter.symbol} ${keys.year}`}
+																					onClick={() => redirectTo(`${qid + 1}${keys.year}`, quarter, keys.year)}
+																				/>
+																				{/* <Typography variant='subtitle2' className='current-cycle-tag'>
+																					{t('currentCycle')}
+																				</Typography> */}
+																			</ListItem>
+																		)
+																)
+																// .reverse()
+																}
 													</List>
 												</ExpansionPanelDetails>
 											</ExpansionPanel>
 										);
 									})
 									.reverse()}
-							<Box className='past-cycle-link'>
-								<PastCycleIcon />
-								{t('pastCycles')}
-							</Box>
+								<Box className='past-cycle-link' onClick={handlePastCycles}>
+									<PastCycleIcon />
+									{t('pastCycles')}
+								</Box>
+							</>}
 						</Box>
 					</Drawer>
 				</Box>
