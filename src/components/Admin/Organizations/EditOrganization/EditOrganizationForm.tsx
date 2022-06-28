@@ -51,6 +51,9 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 		zeroNotAllowed,
 		cadenceDaysError,
 		setZeroNotAllowed,
+		emailPlanningPeriodError,
+		emailExecutionPeriodError,
+		handleOrganisationToggleChange,
 	} = props;
 	const { t } = useTranslation();
 	const [inlineEdit, setInlineEdit] = React.useState(false);
@@ -368,7 +371,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 									<Box className='drawer-input-field drawer-input-field-col2'>
 										<Box className='field-col2 helperText-bottom'>
 											<TextField
-												id='planning-period'
+												id='emailPlanningPeriod'
 												fullWidth
 												className='field-label-twocol'
 												label={
@@ -378,37 +381,64 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 															{t('planningPeriodLabel')}
 														</Box>
 														<Switch
-															id='exec-email-status'
-															name='isActive'
-															//checked={() => {}}
-															//onChange={() => {}}
+															id='isEmailPlanningPeriod'
+															name='isEmailPlanningPeriod'
+															checked={Boolean(organisationDetails?.isEmailPlanningPeriod)}
+															onChange={handleOrganisationToggleChange}
 															inputProps={{ 'aria-label': 'controlled' }}
 														/>
 													</Fragment>
 												}
 												placeholder={t('planningPeriodLabel')}
-												value={'05'}
-												name='planning-period'
+												value={organisationDetails?.emailPlanningPeriod || Enums.ZERO}
+												name='emailPlanningPeriod'
 												InputLabelProps={{
 													shrink: true,
 												}}
 												type='number'
 												InputProps={{
+													disabled: !organisationDetails?.isEmailPlanningPeriod,
 													endAdornment: (
 														<InputAdornment position='end'>
 															<>
 																{t('daysLabel')}
-																<span className='days-short-text'>{t('max20Days')}</span>
+																<span className='days-short-text'>{t('max30Days')}</span>
 															</>
 														</InputAdornment>
 													),
 												}}
+												onChange={(e) => {
+													let value = parseInt(e.target.value) || Enums.ZERO;
+													value >= Enums.ZERO &&
+														value <= Enums.MAX_PERIOD_FOR_EMAIL_TRIGGER &&
+														handleOrganisationFieldsChange(e);
+												}}
+												onBlur={(e) => {
+													props.handleOrganisationFieldsBlur(e);
+												}}
+												error={
+													(emailPlanningPeriodError?.type === 'emailPlanningPeriod' &&
+														zeroNotAllowed === true &&
+														emailPlanningPeriodError?.error) ||
+													''
+												}
+												helperText={
+													(emailPlanningPeriodError?.type === 'emailPlanningPeriod' &&
+														zeroNotAllowed === true &&
+														emailPlanningPeriodError?.helperText && (
+															<>
+																<ErrorIcon />
+																{emailPlanningPeriodError?.helperText}
+															</>
+														)) ||
+													''
+												}
 											/>
 											<Typography className='short-des-text'>{t('planningPeriodDes')}</Typography>
 										</Box>
 										<Box className='field-col2 helperText-bottom'>
 											<TextField
-												id='execution-period'
+												id='emailExecutionPeriod'
 												fullWidth
 												className='field-label-twocol'
 												label={
@@ -418,31 +448,58 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 															{t('ExecutionPeriodLabel')}
 														</Box>
 														<Switch
-															id='exec-email-status'
-															name='isActive'
-															//checked={() => {}}
-															//onChange={() => {}}
+															id='isEmailExecutionPeriod'
+															name='isEmailExecutionPeriod'
+															checked={Boolean(organisationDetails?.isEmailExecutionPeriod)}
+															onChange={handleOrganisationToggleChange}
 															inputProps={{ 'aria-label': 'controlled' }}
 														/>
 													</Fragment>
 												}
 												placeholder={t('ExecutionPeriodLabel')}
-												value={'20'}
-												name='planning-period'
+												value={organisationDetails?.emailExecutionPeriod || Enums.ONE}
+												name='emailExecutionPeriod'
 												InputLabelProps={{
 													shrink: true,
 												}}
 												type='number'
 												InputProps={{
+													disabled: !organisationDetails?.isEmailExecutionPeriod,
 													endAdornment: (
 														<InputAdornment position='end'>
 															<>
 																{t('daysLabel')}
-																<span className='days-short-text'>{t('max20Days')}</span>
+																<span className='days-short-text'>{t('max30Days')}</span>
 															</>
 														</InputAdornment>
 													),
 												}}
+												onChange={(e) => {
+													let value = parseInt(e.target.value) || Enums.ONE;
+													value >= Enums.ONE &&
+														value <= Enums.MAX_PERIOD_FOR_EMAIL_TRIGGER &&
+														handleOrganisationFieldsChange(e);
+												}}
+												onBlur={(e) => {
+													props.handleOrganisationFieldsBlur(e);
+												}}
+												error={
+													(emailExecutionPeriodError?.type === 'emailExecutionPeriod' &&
+														zeroNotAllowed === true &&
+														emailExecutionPeriodError?.error) ||
+													''
+												}
+												helperText={
+													(emailExecutionPeriodError?.type === 'emailExecutionPeriod' &&
+														zeroNotAllowed === true &&
+														emailExecutionPeriodError?.helperText && (
+															<>
+																<ErrorIcon />
+																{emailExecutionPeriodError?.helperText}
+															</>
+														)) ||
+													''
+												}
 											/>
 											<Typography className='short-des-text'>{t('ExecutionPeriodDes')}</Typography>
 										</Box>
