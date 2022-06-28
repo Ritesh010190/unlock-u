@@ -7,6 +7,7 @@ import CheckInsMissed from '../../../images/check-ins-missed.svg';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import { EditIcon } from '../../../config/svg/CommonSvg';
 import { Enums } from '../../../config/enums';
+import SfEditor from '../../Admin/CommonComponent/SfEditor/SfEditor';
 
 export const QuesAns: React.FC<any> = (props) => {
 	const {
@@ -88,19 +89,17 @@ export const QuesAns: React.FC<any> = (props) => {
 								<ListItem key={index}>
 									<Typography className='qa-list-index'>{item.checkInPointsId}</Typography>
 									<Typography variant='h3'>{item.checkInPoints}</Typography>
-									<Box className='ans-box'>
-										{canCheckInEdit() ? (
-											<TextField
-												value={item.checkInDetails}
-												multiline
-												minRows={2}
+									<Box className='ans-box editior-pane'>
+										{canCheckInEdit() && !(currentDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit) ? (
+											<SfEditor
 												className={currentDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit ? 'inactive' : ''}
-												disabled={currentDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit}
-												onChange={(e) => handleQuestionChange(e, item, index)}
+												//isDisabled={currentDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit}
+												value={item.checkInDetails}
+												handleEditorChange={(value: string) => handleQuestionChange(value, item, index)}
 												id={`question-${index}`}
 											/>
 										) : (
-											<Typography variant='body2'>{item.checkInDetails ? item.checkInDetails : '--'}</Typography>
+											<Typography variant='body2' dangerouslySetInnerHTML={{ __html: item.checkInDetails ? item.checkInDetails : '--' }}></Typography>
 										)}
 									</Box>
 								</ListItem>

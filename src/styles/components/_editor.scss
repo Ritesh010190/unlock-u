@@ -172,6 +172,15 @@
 			display: inline-block;
 		}
 	}
+	&.ans-box {
+		#rteSection {
+			.e-richtexteditor {
+				&.e-rte-tb-expand {
+					@include border-radius(6px);
+				}
+			}
+		}
+	}
 }
 
 //tagged list

@@ -214,14 +214,14 @@ export const BulkUserEdit: React.FC<any> = (props) => {
 										<></>
 									)}
 								</ListItem>
-								<ListItem>
+								{/* <ListItem>
 									<OKRButton
 										icon={<UnLockIcon />}
 										title={t('unlockLabel')}
 										className='action-btn'
 										handleClick={() => setOpenDialog({ type: 'unlockUsers', open: true, id: 0 })}
 									></OKRButton>
-								</ListItem>
+								</ListItem> */}
 							</>
 						) : (
 							<></>

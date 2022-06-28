@@ -129,7 +129,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	const [isAcceptKRFormUpdated, setIsAcceptKRFormUpdated] = useState<boolean>(false);
 	const [isExpandAll, setIsExpandAll] = useState<boolean>(false);
 	const [snackbarProps, setSnackbarProps] = useState<any>({});
-	const [isUnLockRequested, setIsUnLockRequested] = useState<Boolean>(false);
+	// const [isUnLockRequested, setIsUnLockRequested] = useState<Boolean>(false);
 	// eslint-disable-next-line @typescript-eslint/no-unused-vars
 	const [okrType, setOkrType] = useState<string>('0');
 	const [openOkrType, setOpenOkrType] = useState<boolean>(false);
@@ -382,39 +382,42 @@ export const OkrListing: React.FC<any> = (props) => {
 				if (modalProps.type === 'AddToObjective') {
 					setLoader(false);
 				} else if (modalProps.type === 'DeclineKR') {
+					setModalProps({ open: false, type: '', message: '', module: '' });
 					setOpenDrawer({ open: false });
 				} else if (modalProps.type === 'AcceptKR') {
 					setModalProps({ open: false, type: '', message: '', module: '' });
 					setOpenDrawer({ open: false });
 					setIsAcceptKRFormUpdated(false);
-				} else if (modalProps.type === 'myGoal') {
-					const data = {
-						year: currentYear,
-						cycle: currentCycleId,
-						employeeId: userDetail.employeeId,
-					};
-					try {
-						setModalProps({ open: false });
-						const response = await props.unlockRequest(data);
-						if (response.data.status === 200) {
-							setIsUnLockRequested(true);
-							enqueueSnackbar(response.data.messageList.unlockStatus, {
-								variant: 'success',
-								autoHideDuration: 5000,
-							});
-						} else {
-							enqueueSnackbar(t('unlockRequest'), {
-								variant: 'error',
-								autoHideDuration: 5000,
-							});
-						}
-					} catch (err) {
-						enqueueSnackbar(t('unlockRequest'), {
-							variant: 'error',
-							autoHideDuration: 5000,
-						});
-					}
-				} else if (modalProps.type === 'unsavedGoalDescription') {
+				}
+				// else if (modalProps.type === 'myGoal') {
+				// 	const data = {
+				// 		year: currentYear,
+				// 		cycle: currentCycleId,
+				// 		employeeId: userDetail.employeeId,
+				// 	};
+				// 	try {
+				// 		setModalProps({ open: false });
+				// 		const response = await props.unlockRequest(data);
+				// 		if (response.data.status === 200) {
+				// 			setIsUnLockRequested(true);
+				// 			enqueueSnackbar(response.data.messageList.unlockStatus, {
+				// 				variant: 'success',
+				// 				autoHideDuration: 5000,
+				// 			});
+				// 		} else {
+				// 			enqueueSnackbar(t('unlockRequest'), {
+				// 				variant: 'error',
+				// 				autoHideDuration: 5000,
+				// 			});
+				// 		}
+				// 	} catch (err) {
+				// 		enqueueSnackbar(t('unlockRequest'), {
+				// 			variant: 'error',
+				// 			autoHideDuration: 5000,
+				// 		});
+				// 	}
+				// }
+				else if (modalProps.type === 'unsavedGoalDescription') {
 					// when user click on Yes
 					if (nextObjectToEdit.okr || nextObjectToEdit.kr) {
 						enableEdit(nextObjectToEdit.okr, nextObjectToEdit.kr, nextObjectToEdit.type);
@@ -1130,6 +1133,18 @@ export const OkrListing: React.FC<any> = (props) => {
 									<Typography variant='h2'>{t('NoRecord')}</Typography>
 									<Typography className='no-record-max'>{t('pastCycleNotFoundText')}</Typography>
 								</Box>
+							) : currentRoute === '/team-view' && listOkrResult.myGoalOkrResponses.length === 0 ? (
+								<Box textAlign='center'>
+									<AnimatedIcon
+										className=''
+										width='516'
+										type='image/svg+xml'
+										alt='WelcomeImage'
+										imagePath={WelcomeImage}
+									/>
+									<Typography variant='h2'>{t('usersGoalNoDataMsg1')}</Typography>
+									<Typography>{t('usersGoalNoDataMsg3')}</Typography>
+								</Box>
 							) : (
 								<Box
 									className={` ${
@@ -1660,14 +1675,26 @@ export const OkrListing: React.FC<any> = (props) => {
 			wrapperContainer?.classList.remove('sticky-obj-shadow');
 		}
 	};
-	const sendUnlockRequest = () => {
-		setModalProps({
-			open: true,
-			message: isUnLockRequested ? t('request4AlreadyRaised') : t('request4Editing', { emailID: userDetail.emailId }),
-			unlockRequest: true,
-			module: 'myGoal',
-			moduleType: 1,
-		});
+	const sendUnlockRequest = async () => {
+		// setModalProps({
+		// 	open: true,
+		// 	message: isUnLockRequested ? t('request4AlreadyRaised') : t('request4Editing', { emailID: userDetail.emailId }),
+		// 	unlockRequest: true,
+		// 	module: 'myGoal',
+		// 	moduleType: 1,
+		// });
+		console.log(props?.listOkrResult);
+		if (!props?.listOkrResult?.isScoreLocked) {
+			enqueueSnackbar(t('duringGracePeriod'), {
+				variant: 'error',
+				autoHideDuration: 5000,
+			});
+		} else {
+			enqueueSnackbar(t('afterGracePeriod'), {
+				variant: 'error',
+				autoHideDuration: 5000,
+			});
+		}
 	};
 
 	useEffect(() => {
@@ -2133,6 +2160,7 @@ export const OkrListing: React.FC<any> = (props) => {
 								setIsTabChanged={setIsTabChanged}
 								addObjectiveCallback={addObjectiveCallback}
 								cardDashboard={cardDashboard}
+								showApiMsgs={showApiMsgs}
 							/>
 						</OkrTabPanel>
 						<OkrTabPanel value={tabValue} index={2}>

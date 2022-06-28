@@ -35,7 +35,7 @@ import { AlignmentMap } from '../../../config/url';
 
 export const AlignmentHeader: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
-	const { deleteContributor, acceptKr, fetchOkr, alignmentFilterData, getAlignmentList, addAlignmentFilter } = props;
+	const { deleteContributor, acceptKr, fetchOkr, alignmentFilterData, getAlignmentList, addAlignmentFilter, alignResult } = props;
 	const { t } = useTranslation();
 	const [tabValue, setTabValue] = useState<Number>(0);
 	const [tabFilter, setTabFilter] = useState<string>('relaxed');
@@ -71,7 +71,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 	const [showAddGoal, setShowAddGoal] = useState<Boolean>(false);
 	const [formSubmit, setFormSubmit] = useState<Boolean>(false);
 	const [goalDetail, setGoalDetail] = useState<any>({ actionType: '', goalDetail: {} });
-	const [isUnLockRequested, setIsUnLockRequested] = useState<Boolean>(false);
+	// const [isUnLockRequested, setIsUnLockRequested] = useState<Boolean>(false);
 	const [durationCycleDetail, setDurationCycleDetail] = useState<any>(null);
 	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
 	const cycleStartDate = getLocalStorageItem('cycleStartDate') || null;
@@ -131,7 +131,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 					(data: any) => data.goalStatusId !== Enums.GOAL_STATUS_ARCHIVE
 				);
 				setMyGoalList(allObjectiveData);
-				setIsUnLockRequested(props.listOkrResult.isUnLockRequested);
+				// setIsUnLockRequested(props.listOkrResult.isUnLockRequested);
 			}
 		}
 		return () => clearTimeout();
@@ -309,34 +309,35 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 			} else if (modalProps.type === 'AcceptKR') {
 				setOpenDrawer({ open: false });
 				setIsAcceptKRFormUpdated(false);
-			} else if (modalProps.type === 'myGoal') {
-				const data = {
-					year: year,
-					cycle: currentCycleId,
-					employeeId: userDetail.employeeId,
-				};
-				try {
-					setModalProps(defaultModalProps);
-					const response = await props.unlockRequest(data);
-					if (response.data.status === 200) {
-						setIsUnLockRequested(true);
-						enqueueSnackbar(response.data.messageList.unlockStatus, {
-							variant: 'success',
-							autoHideDuration: 5000,
-						});
-					} else {
-						enqueueSnackbar(t('unlockRequest'), {
-							variant: 'error',
-							autoHideDuration: 5000,
-						});
-					}
-				} catch (err) {
-					enqueueSnackbar(t('unlockRequest'), {
-						variant: 'error',
-						autoHideDuration: 5000,
-					});
-				}
-			}
+			} 
+			// else if (modalProps.type === 'myGoal') {
+			// 	const data = {
+			// 		year: year,
+			// 		cycle: currentCycleId,
+			// 		employeeId: userDetail.employeeId,
+			// 	};
+			// 	try {
+			// 		setModalProps(defaultModalProps);
+			// 		const response = await props.unlockRequest(data);
+			// 		if (response.data.status === 200) {
+			// 			setIsUnLockRequested(true);
+			// 			enqueueSnackbar(response.data.messageList.unlockStatus, {
+			// 				variant: 'success',
+			// 				autoHideDuration: 5000,
+			// 			});
+			// 		} else {
+			// 			enqueueSnackbar(t('unlockRequest'), {
+			// 				variant: 'error',
+			// 				autoHideDuration: 5000,
+			// 			});
+			// 		}
+			// 	} catch (err) {
+			// 		enqueueSnackbar(t('unlockRequest'), {
+			// 			variant: 'error',
+			// 			autoHideDuration: 5000,
+			// 		});
+			// 	}
+			// }
 		}
 		setModalProps(defaultModalProps);
 	};
@@ -484,13 +485,25 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 
 	/* Add Objective END*/
 	const sendUnlockRequest = () => {
-		setModalProps({
-			open: true,
-			message: isUnLockRequested ? t('request4AlreadyRaised') : t('request4Editing', { emailID: userDetail.emailId }),
-			unlockRequest: true,
-			type: 'myGoal',
-			module: 'myGoal',
-		});
+		// setModalProps({
+		// 	open: true,
+		// 	message: isUnLockRequested ? t('request4AlreadyRaised') : t('request4Editing', { emailID: userDetail.emailId }),
+		// 	unlockRequest: true,
+		// 	type: 'myGoal',
+		// 	module: 'myGoal',
+		// });
+		console.log(props?.alignResult)
+		if (!props?.alignResult?.isScoreLocked) {
+			enqueueSnackbar(t('duringGracePeriod'), {
+				variant: 'error',
+				autoHideDuration: 5000,
+			});
+		} else {
+			enqueueSnackbar(t('afterGracePeriod'), {
+				variant: 'error',
+				autoHideDuration: 5000,
+			});
+		}
 	};
 
 	useEffect(() => {
@@ -783,6 +796,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 					setOpenDrawer={setOpenDrawer}
 					setLoader={setLoader}
 					fetchOkr={fetchOkr}
+					isAlignment={true}
 				/>
 			)}
 			{feedback.open && (

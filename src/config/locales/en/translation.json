@@ -296,6 +296,7 @@
 	"privateGoalLabel": "Please select this only if you want to enable the \"Private Objectives\" feature",
 	"usersGoalNoDataMsg1": "No data could be fetched for this request",
 	"usersGoalNoDataMsg2": "It appears that the user is yet to create their Objectives",
+	"usersGoalNoDataMsg3": "No Objectives were created for this organisation",
 	"myGoalNoDataMsg1": "Setting Objectives is the first step towards success",
 	"myGoalNoDataMsg2": "Start aligning to Organizational Objectives",
 	"letsStartOKRMsg": "Let's start with your first Objective and Key Results",
@@ -582,7 +583,6 @@
 	"teamListGuidedText": "Here is your team for this free trial. Go ahead and explore.",
 	"measurementGuidedText": "Here select measurement unit to track progress of KR. ",
 	"matricFieldGuidedText": "Choose a type that best measures success of this key result and give it a start and target value.",
-	"alertMyKr": "One of the KRs linked to this Objective is already present on your Dashboard. This KR will be tucked in/added within the same Objective",
 	"parentLabel": "Parent",
 	"krTeamGuidedText": "Here is the Team for which this key result is being created",
 	"krcontributorsGuidedText": "Now, Let's add contributors. Contributor's will help you in achieving this key result.",
@@ -923,5 +923,7 @@
 	"internalServer500": "We're experiencing an internal server problem. Please try again later or contact admin.",
 	"refreshUpdate": "Refresh to see updates.",
 	"notSameCycle": "The message you're accessing is from a previous cycle {{notSameCycle}}, please go to previous cycle from the top to view the message.",
-	"noOkrFound": "No OKRs found for the selected filter"
+	"noOkrFound": "No OKRs found for the selected filter",
+	"duringGracePeriod": "Account for this past cycle is locked. You can only update your OKR progress",
+	"afterGracePeriod": "Your execution cycle has ended and hence account for this past cycle is locked"
 }
