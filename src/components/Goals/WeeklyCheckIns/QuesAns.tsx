@@ -90,16 +90,16 @@ export const QuesAns: React.FC<any> = (props) => {
 									<Typography className='qa-list-index'>{item.checkInPointsId}</Typography>
 									<Typography variant='h3'>{item.checkInPoints}</Typography>
 									<Box className='ans-box editior-pane'>
-										{canCheckInEdit() ? (
+										{canCheckInEdit() && !(currentDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit) ? (
 											<SfEditor
 												className={currentDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit ? 'inactive' : ''}
-												isDisabled={currentDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit}
+												//isDisabled={currentDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit}
 												value={item.checkInDetails}
 												handleEditorChange={(value: string) => handleQuestionChange(value, item, index)}
 												id={`question-${index}`}
 											/>
 										) : (
-											<Typography variant='body2'>{item.checkInDetails ? item.checkInDetails : '--'}</Typography>
+											<Typography variant='body2' dangerouslySetInnerHTML={{ __html: item.checkInDetails ? item.checkInDetails : '--' }}></Typography>
 										)}
 									</Box>
 								</ListItem>
