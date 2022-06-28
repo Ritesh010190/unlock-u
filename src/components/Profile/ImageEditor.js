@@ -7,13 +7,13 @@ import { getLocalStorageItem, setLocalStorageItem } from '../../services/Storage
 import { DeleteIcon } from '../../config/svg/CommonSvg';
 import AlertDialog from '../Common/Dialog';
 import { useTranslation } from 'react-i18next';
-import { getRequest, postRequest, putRequest, deleteRequest } from '../../config/auth';
+import { getRequest } from '../../config/auth';
 
 export const ImageEditor = (props) => {
 	const { showImageEditor, setProfileDetail } = props;
 	const userDetails = getLocalStorageItem('userDetail') && JSON.parse(getLocalStorageItem('userDetail'));
 	const { imagePath } = userDetails;
-	const [image, setImage] = useState(imagePath);
+	const [image, setImage] = useState(null);
 	const [sliderValue, setSliderValue] = React.useState(1);
 	const [straightenValue, setStraightenValue] = useState(0);
 	const [imageName, setImageName] = useState('');
@@ -23,23 +23,29 @@ export const ImageEditor = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
 	const { t } = useTranslation();
 
+	useEffect(() => {
+		imagePath && getUpdatedImage(imagePath);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [imagePath]);
+
 	const createFile = async (filePath) => {
 		try {
-			let response = await getRequest(filePath, undefined, { responseType: 'blob' });
-			return new File([response.data], "file.jpg", { type: 'image/jpeg' });
+			const response = await getRequest(filePath, undefined, { responseType: 'blob' });
+			return new File([response.data], 'file.jpg', { type: 'image/jpeg' });
 		} catch (error) {
 			return null;
 		}
 	};
 
-	useEffect(() => {
-		createFile(imagePath).then(image => {
+	const getUpdatedImage = (imgPath) => {
+		createFile(imagePath).then((image) => {
 			if (image) {
 				setImage(image);
+			} else {
+				showImageEditor({}, false, 1);
 			}
 		});
-	}, [imagePath]);
-
+	};
 	const uploadImage = (event) => {
 		props.setFormDataUpdated(true);
 		const file = event.target.files[0];
@@ -67,8 +73,7 @@ export const ImageEditor = (props) => {
 			} else {
 				event.target.value = '';
 			}
-		} catch (err) {
-		}
+		} catch (err) {}
 	};
 	const handleSliderChange = (event, newValue) => {
 		setSliderValue(newValue);
@@ -153,7 +158,7 @@ export const ImageEditor = (props) => {
 						});
 					}
 				})
-				.catch(() => { });
+				.catch(() => {});
 		} else {
 			setImage(imagePath);
 			setIsImageUpload(true);
