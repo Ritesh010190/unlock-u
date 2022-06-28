@@ -97,6 +97,8 @@ export const QuesAns: React.FC<any> = (props) => {
 												value={item.checkInDetails}
 												handleEditorChange={(value: string) => handleQuestionChange(value, item, index)}
 												id={`question-${index}`}
+												editorId={`question-${index}`}
+												toolbarSettings={toolbarNoSimleySettings}
 											/>
 										) : (
 											<Box
