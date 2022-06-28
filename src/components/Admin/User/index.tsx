@@ -218,8 +218,8 @@ export const User: React.FC<any> = (props) => {
 				...checkedUser,
 				{
 					employeeId: user.employeeId,
-					year: user.currentCycleYear,
-					cycle: user.currentCycleId,
+					// year: user.currentCycleYear,
+					// cycle: user.currentCycleId,
 					reportingTo: user.reportingTo,
 				},
 			]);
@@ -244,8 +244,8 @@ export const User: React.FC<any> = (props) => {
 				(user: any) =>
 					typeof checkedUser.find((item: any) => item.employeeId === user.employeeId) === 'undefined' && {
 						employeeId: user.employeeId,
-						year: user.currentCycleYear,
-						cycle: user.currentCycleId,
+						// year: user.currentCycleYear,
+						// cycle: user.currentCycleId,
 						reportingTo: user.reportingTo,
 					}
 			);
@@ -271,8 +271,8 @@ export const User: React.FC<any> = (props) => {
 				let data = [
 					{
 						employeeId: userDetail.employeeId,
-						year: userDetail.currentCycleYear,
-						cycle: userDetail.currentCycleId,
+						// year: userDetail.currentCycleYear,
+						// cycle: userDetail.currentCycleId,
 					},
 				];
 				const response = await props.unlockUsers(data);
@@ -487,7 +487,7 @@ export const User: React.FC<any> = (props) => {
 		setOpenManageUserPermDrawer(!openManageUserPermDrawer);
 		setSelectedUser(user);
 	};
-	console.log('listUsersResult', props.listUsersResult)
+	console.log('testing', checkedUser)
 	/***** ========== Search List User Popover End =========== *****/
 	return (
 		<Box className='admin-tabpanel-inner'>
@@ -755,7 +755,7 @@ export const User: React.FC<any> = (props) => {
 					)}
 				</>
 			)}
-
+			
 			{props.listUsersResult.records && props.listUsersResult.records.length > 0 ? (
 				<Box className='user-listing-area'>
 					{userList &&
