@@ -80,7 +80,11 @@ axios.interceptors.response.use(
 		if (error.response.status === 500) {
 			window.location = '/500';
 		} else if (error.response.status === 403) {
-			window.location = '/forbidden';
+			if (error.response.config.url.includes('.png') || error.response.config.url.includes('/ProfileImage')) {
+				// This is used to bypass profile image 403 to re call profile image API
+			} else {
+				window.location = '/forbidden';
+			}
 		} else if (error.response.status === 401 && !originalRequest._retry) {
 			if (isRefreshed) {
 				originalRequest.headers['Authorization'] = 'Bearer ' + newToken;

@@ -55,8 +55,11 @@ export default function Profile(props) {
 		}
 	};
 
-	const showImageEditor = (event, open) => {
+	const showImageEditor = (event, open, type) => {
 		setIsImageEditor(open);
+		if (type === 1) {
+			setIsImageEditor(true);
+		}
 	};
 
 	const isChangePasswordEnable = () => {
