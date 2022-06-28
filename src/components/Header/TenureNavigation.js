@@ -23,7 +23,7 @@ import { Fragment } from 'react';
 import AlertDialog from '../Common/Dialog';
 import { LOGIN_INITIATOR_URL } from '../../config/app-url';
 import { OKRButton } from '../Common/OKRButton';
-import { PastCycleIcon } from '../../config/svg/CommonSvg';
+import { CycleIcon, PastCycleIcon } from '../../config/svg/CommonSvg';
 
 const TenureStepper = (props) => {
 	const { stepper, handleTenureList } = props || [];
@@ -440,7 +440,10 @@ export default function TenureNavigation(props) {
 													aria-controls='panel1a-content'
 													id='panel1a-header'
 												>
-													<Typography>Year {keys.year}</Typography>
+													<Typography>
+														Year {keys.year}
+														<CycleIcon />
+													</Typography>
 												</ExpansionPanelSummary>
 												<ExpansionPanelDetails>
 													<List component='nav' aria-label={t('HeaderTenureNavigation')}>
@@ -456,6 +459,7 @@ export default function TenureNavigation(props) {
 																			>
 																				<ListItemText
 																					primary={`${quarter.symbol} ${keys.year}`}
+																					secondary={<CycleIcon />}
 																					onClick={() => redirectTo(`${qid + 1}${keys.year}`, quarter, keys.year)}
 																				/>
 																				<Typography variant='subtitle2' className='current-cycle-tag'>
