@@ -129,7 +129,12 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 
 	const handleCheckInUpdate = async (e: any) => {
 		let setCheckInDataCopy = [...checkInData];
-		let findBlankField = setCheckInDataCopy.filter((item: any) => item.checkInDetails === '').length;
+		let findBlankField = setCheckInDataCopy.filter((item: any) => (
+			!item.checkInDetail ||
+			item.checkInDetails?.trim() === '' ||
+			item.checkInDetails?.trim() === '<p></p>' ||
+			item.checkInDetails?.trim() === '<p><br></p>')
+		).length;
 		if (findBlankField === checkInData.length) {
 			showApiMsgs(t('leastFieldError'), 'error');
 		} else {
