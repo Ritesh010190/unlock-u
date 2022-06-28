@@ -423,9 +423,9 @@ export default function TenureNavigation(props) {
 						)} */}
 						<Box className='tenure-list' id='tenure-list'>
 							{pastCycles && <>
-							<Box className='back-to-main' onClick={handlePastCycles}>
+							<Box className='back-to-main'>
 								<Typography>
-									<Link id='back-btn'>
+									<Link id='back-btn' onClick={handlePastCycles}>
 										<BackArrow /> {t('back')}
 									</Link>
 									{t('yourPastOKRsCycles')}
@@ -478,7 +478,7 @@ export default function TenureNavigation(props) {
 											</ExpansionPanel>
 										);
 									})
-									// .reverse()
+									.reverse()
 									}
 								</>}
 							{!pastCycles && <>
@@ -529,7 +529,8 @@ export default function TenureNavigation(props) {
 											</ExpansionPanel>
 										);
 									})
-									.reverse()}
+									// .reverse()
+									}
 								<Box className='past-cycle-link' onClick={handlePastCycles}>
 									<PastCycleIcon />
 									{t('pastCycles')}
