@@ -245,6 +245,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				if (backUrl.teamDetails && teamDetails) {
 					setOpenTeamDetails(teamDetails);
 				}
+				removeLocalStorageItem('backUrl');
 			} else if (backUrl.tabToOpen && backUrl.tabToOpen === 'directReport') {
 				addAlignmentFilter([]);
 				setTabValue(2);
@@ -387,7 +388,7 @@ export const OkrListing: React.FC<any> = (props) => {
 					setModalProps({ open: false, type: '', message: '', module: '' });
 					setOpenDrawer({ open: false });
 					setIsAcceptKRFormUpdated(false);
-				} 
+				}
 				// else if (modalProps.type === 'myGoal') {
 				// 	const data = {
 				// 		year: currentYear,
@@ -415,7 +416,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				// 			autoHideDuration: 5000,
 				// 		});
 				// 	}
-				// } 
+				// }
 				else if (modalProps.type === 'unsavedGoalDescription') {
 					// when user click on Yes
 					if (nextObjectToEdit.okr || nextObjectToEdit.kr) {
@@ -1682,7 +1683,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		// 	module: 'myGoal',
 		// 	moduleType: 1,
 		// });
-		console.log(props?.listOkrResult)
+		console.log(props?.listOkrResult);
 		if (!props?.listOkrResult?.isScoreLocked) {
 			enqueueSnackbar(t('duringGracePeriod'), {
 				variant: 'error',
@@ -1694,7 +1695,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				autoHideDuration: 5000,
 			});
 		}
-	}
+	};
 
 	useEffect(() => {
 		if (showArchiveList) {
@@ -2160,7 +2161,6 @@ export const OkrListing: React.FC<any> = (props) => {
 								addObjectiveCallback={addObjectiveCallback}
 								cardDashboard={cardDashboard}
 								showApiMsgs={showApiMsgs}
-								
 							/>
 						</OkrTabPanel>
 						<OkrTabPanel value={tabValue} index={2}>
