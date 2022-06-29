@@ -357,6 +357,7 @@ const TeamEngagementReport: React.FC<any> = (props: any) => {
 						color1={color1}
 						color2={color2}
 						color3={color3}
+						showLegend={true}
 						dataLoaded={dataLoaded}
 						maxValueRecord={maxValueRecord}
 						reportsData={reportsData}
