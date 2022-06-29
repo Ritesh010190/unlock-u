@@ -20,6 +20,8 @@ const INITIAL_STATE = {
 	isFederationUserSuccess: false,
 	isFederationUserResult: {},
 	isSignalRConnected: false,
+	currentCycleId: {},
+	cycleIdDetails: {},
 };
 
 export default function commonReducer(state = INITIAL_STATE, action) {
@@ -38,7 +40,7 @@ export default function commonReducer(state = INITIAL_STATE, action) {
 			return { ...state, isClosedByUser: action.isClosedByUser };
 		case actionTypes.CURRENT_DASHBOARD_TAB:
 			return { ...state, dashboardCurrentTab: action.currentTab };
-	    case actionTypes.SHOW_HIDE_SNACKBAR:
+		case actionTypes.SHOW_HIDE_SNACKBAR:
 			return { ...state, showNotifier: action.payload };
 		case actionTypes.UPDATE_GOAT_TYPE:
 			return { ...state, okrType: action.payload };
@@ -74,6 +76,16 @@ export default function commonReducer(state = INITIAL_STATE, action) {
 			return {
 				...state,
 				isSignalRConnected: action.payload,
+			};
+		case actionTypes.CURRENT_ORG_CYCLE_ID:
+			return {
+				...state,
+				currentCycleId: action.payload,
+			};
+		case actionTypes.CYCLE_ID_DETAILS:
+			return {
+				...state,
+				cycleIdDetails: action.payload,
 			};
 		default:
 			return { ...state };

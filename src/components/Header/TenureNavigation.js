@@ -27,6 +27,8 @@ import { CycleIcon, PastCycleIcon } from '../../config/svg/CommonSvg';
 
 const TenureStepper = (props) => {
 	const { stepper, handleTenureList, currentCycleId, setSelectedCycle } = props || [];
+	console.log(currentCycleId);
+
 	const [activeStep, setActiveStep] = useState(stepper.findIndex((item) => item.active));
 	const maxSteps = stepper ? stepper.length : 0;
 	const theme = '';
@@ -47,7 +49,9 @@ const TenureStepper = (props) => {
 			props.setPastCycles(true);
 		}
 		setSelectedCycle(stepper[activeStep]);
+		props.updateCurrentCycleId(stepper[activeStep]);
 	}, [stepper]);
+
 	return (
 		<Box
 			className={`tenure-stepper ${stepper[activeStep].organisationCycleId !== currentCycleId ? 'not-current-cycle' : ''
@@ -104,17 +108,13 @@ export default function TenureNavigation(props) {
 	const [stepper, setStepper] = useState([]);
 	const [currentCycleId, setCurrentCycleId] = useState(0);
 	const [selectedCycle, setSelectedCycle] = useState({});
+	const [currentCycleObj, setCurrentCycleObj] = useState({});
 	const [modalProps, setModalProps] = useState({ open: false, message: '' });
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	if (!userDetail) {
 		window.location = LOGIN_INITIATOR_URL;
 	}
 	const [pastCycles, setPastCycles] = useState(false);
-	// const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
-
-	useEffect(() => {
-		console.log(pastCycles);
-	}, [pastCycles]);
 
 	const showErrorPopup = () => {
 		if (getLocalStorageItem('LoginAs') === 'user') {
@@ -268,6 +268,8 @@ export default function TenureNavigation(props) {
 			const currentDetail = cycleDetails.quarterDetails.find((item) => item.isCurrentQuarter);
 			if (currentDetail) {
 				const { organisationCycleId, endDate, startDate } = currentDetail;
+				setCurrentCycleObj(currentDetail);
+				props.currentCycleIdObject(currentDetail);
 				setCurrentCycleId(organisationCycleId);
 
 				if (!getLocalStorageItem('year')) {
@@ -291,6 +293,10 @@ export default function TenureNavigation(props) {
 			}
 		}
 	};
+
+	// useEffect(() => {
+
+	// }, [props.currentCycleId])
 
 	const setStepperDetail = (data) => {
 		const cycleDetails = data.cycleDetails.find((item) => item.isCurrentYear);
@@ -433,6 +439,7 @@ export default function TenureNavigation(props) {
 							updateStepper={updateStepper}
 							setPastCycles={setPastCycles}
 							setSelectedCycle={setSelectedCycle}
+							updateCurrentCycleId={props.updateCurrentCycleId}
 						/>
 					)}
 					<Drawer
