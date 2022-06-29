@@ -52,7 +52,7 @@ export default class SfEditor extends React.Component {
 	}
 	shouldComponentUpdate(newProps, newState) {
 		return (
-			(this.props.value !== newProps.value && newProps.value != '') || this.props.isDisabled !== newProps.isDisabled
+			(this.props.value !== newProps.value && (newProps.value != '' || this.props.skipBlankCheck)) || this.props.isDisabled !== newProps.isDisabled
 		);
 	}
 	onCreate() {
