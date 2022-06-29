@@ -2077,7 +2077,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			{props.dashboardProgressData &&
 				props.dashboardProgressData.hasOwnProperty('avgScore') &&
 				!currentUser &&
-				!showArchiveList &&
+				!showArchiveList && props.isFutureCycle != true &&
 				tabValue === 0 &&
 				((myGoalList.length > 0 &&
 					((props.listOkrResult &&
