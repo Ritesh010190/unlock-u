@@ -46,7 +46,7 @@ const TenureStepper = (props) => {
 		setActiveStep(stepper.findIndex((item) => item.active));
 	}, [stepper]);
 	return (
-		<Box className='tenure-stepper'>
+		<Box className='tenure-stepper not-current-cycle'>
 			<OKRButton
 				title={`${t('currentCycle')}`}
 				text={stepper[activeStep] ? stepper[activeStep].label : ''}
@@ -369,7 +369,6 @@ export default function TenureNavigation(props) {
 	};
 
 	const redirectTo = (id, quarterData, year) => {
-		debugger;
 		handleDrawerClose();
 		setExpanded(false);
 		updateStepper(id, quarterData, year);
