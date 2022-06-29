@@ -38,7 +38,7 @@ export const ImageEditor = (props) => {
 	};
 
 	const getUpdatedImage = (imgPath) => {
-		createFile(imagePath).then((image) => {
+		createFile(imgPath).then((image) => {
 			if (image) {
 				setImage(image);
 			} else {
