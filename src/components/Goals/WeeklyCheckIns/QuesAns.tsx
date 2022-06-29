@@ -8,6 +8,7 @@ import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import { EditIcon } from '../../../config/svg/CommonSvg';
 import { Enums } from '../../../config/enums';
 import SfEditor from '../../Admin/CommonComponent/SfEditor/SfEditor';
+import { toolbarNoSimleySettings } from '../../Admin/CommonComponent/SfEditor/SfEditorEnum';
 
 export const QuesAns: React.FC<any> = (props) => {
 	const {
@@ -95,8 +96,11 @@ export const QuesAns: React.FC<any> = (props) => {
 												className={currentDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit ? 'inactive' : ''}
 												//isDisabled={currentDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit}
 												value={item.checkInDetails}
+												skipBlankCheck={true}
 												handleEditorChange={(value: string) => handleQuestionChange(value, item, index)}
 												id={`question-${index}`}
+												editorId={`question-${index}`}
+												toolbarSettings={toolbarNoSimleySettings}
 											/>
 										) : (
 											<Box

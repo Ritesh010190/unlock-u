@@ -10,6 +10,7 @@ import {
 	Grow,
 	Paper,
 	ClickAwayListener,
+	Link,
 } from '@material-ui/core';
 import clone from 'clone';
 import { useSnackbar } from 'notistack';
@@ -57,6 +58,7 @@ import OrganisationChart from '../OrganisationChart';
 import { AlignObjectiveIcon, ObjectiveIcon } from '../../../config/svg/MyGoalSvg';
 import { OKRButton } from '../../Common/OKRButton';
 import noRecordFound from '../../../images/search-placeholder.svg';
+import { BackArrow } from '../../../config/svg/GlobalSvg';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -1957,7 +1959,6 @@ export const OkrListing: React.FC<any> = (props) => {
 					customId={'add-contri-src-field'}
 				/>
 			)}
-
 			{openAddContributorDrawer && (
 				<BecomeContributor
 					{...props}
@@ -1983,6 +1984,21 @@ export const OkrListing: React.FC<any> = (props) => {
 					alignedStatusData={alignedStatusData}
 				/>
 			)}
+
+			{props.isFutureCycle === true && !currentUser && (
+				<>
+					<Box className='back-to-main future-cycle-back'>
+						<Typography variant='body2'>
+							<Link id='back-btn'>
+								<BackArrow />
+								{t('back')}
+							</Link>
+
+							{t('watchingOKRS', { name: 'Q4, 2022' })}
+						</Typography>
+					</Box>
+				</>
+			)}
 			{props.dashboardProgressData && props.dashboardProgressData.hasOwnProperty('avgScore') && (
 				<Box
 					className='my-obj-title'
@@ -1994,48 +2010,50 @@ export const OkrListing: React.FC<any> = (props) => {
 				>
 					<Fragment>
 						<Box className='obj-title-wrap'>
-							<Select
-								className='okr-type-select'
-								id='my-okr-selectbox'
-								displayEmpty={true}
-								value={showArchiveList ? 1 : 0}
-								open={openOkrType}
-								onClose={handleOkrTypeClose}
-								onOpen={handleOkrTypeOpen}
-								onChange={handleOkrTypeChange}
-								MenuProps={{
-									anchorOrigin: {
-										vertical: 'bottom',
-										horizontal: 'left',
-									},
-									transformOrigin: {
-										vertical: 'top',
-										horizontal: 'left',
-									},
-									PopoverClasses: { paper: 'okr-default-dropdown' },
-									getContentAnchorEl: null,
-								}}
-							>
-								<MenuItem
-									value={0}
-									onClick={() => {
-										showHideArchiveList(0);
+							{props.isFutureCycle !== true && (
+								<Select
+									className='okr-type-select'
+									id='my-okr-selectbox'
+									displayEmpty={true}
+									value={showArchiveList ? 1 : 0}
+									open={openOkrType}
+									onClose={handleOkrTypeClose}
+									onOpen={handleOkrTypeOpen}
+									onChange={handleOkrTypeChange}
+									MenuProps={{
+										anchorOrigin: {
+											vertical: 'bottom',
+											horizontal: 'left',
+										},
+										transformOrigin: {
+											vertical: 'top',
+											horizontal: 'left',
+										},
+										PopoverClasses: { paper: 'okr-default-dropdown' },
+										getContentAnchorEl: null,
 									}}
-									id='my-okr-link'
 								>
-									{t('myOkrsLabel')}
-								</MenuItem>
-								<MenuItem
-									value={1}
-									onClick={() => {
-										showHideArchiveList(1);
-										scrollTo();
-									}}
-									id='archive-link'
-								>
-									{t('archive')}
-								</MenuItem>
-							</Select>
+									<MenuItem
+										value={0}
+										onClick={() => {
+											showHideArchiveList(0);
+										}}
+										id='my-okr-link'
+									>
+										{t('myOkrsLabel')}
+									</MenuItem>
+									<MenuItem
+										value={1}
+										onClick={() => {
+											showHideArchiveList(1);
+											scrollTo();
+										}}
+										id='archive-link'
+									>
+										{t('archive')}
+									</MenuItem>
+								</Select>
+							)}
 							<OkrListingTabs
 								t={t}
 								okrType={okrType}
@@ -2045,7 +2063,7 @@ export const OkrListing: React.FC<any> = (props) => {
 								userDetail={userDetail}
 								{...props}
 							/>
-							{!showAddGoal && (
+							{!showAddGoal && props.isFutureCycle !== true && (
 								<Box className='goal-okr-filter alignment-map-filter'>
 									{showArchiveList && myArchiveGoalList.length > 0 ? getFilter() : !showArchiveList && getFilter()}
 								</Box>
@@ -2078,6 +2096,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				props.dashboardProgressData.hasOwnProperty('avgScore') &&
 				!currentUser &&
 				!showArchiveList &&
+				props.isFutureCycle != true &&
 				tabValue === 0 &&
 				((myGoalList.length > 0 &&
 					((props.listOkrResult &&
@@ -2129,7 +2148,6 @@ export const OkrListing: React.FC<any> = (props) => {
 					)}
 				</Fragment>
 			)}
-
 			<Box className='okr-tab-panel'>
 				{currentUser ? (
 					getListing()
@@ -2221,7 +2239,6 @@ export const OkrListing: React.FC<any> = (props) => {
 					fetchOkr={fetchOkr}
 				/>
 			)}
-
 			{modalProps.open && (
 				<AlertDialog
 					module={modalProps.module ? modalProps.module : 'user'}
@@ -2231,7 +2248,6 @@ export const OkrListing: React.FC<any> = (props) => {
 					isCancel={modalProps.isCancel || false}
 				/>
 			)}
-
 			{feedback.open && (
 				<Feedback
 					feedbackOld={true}

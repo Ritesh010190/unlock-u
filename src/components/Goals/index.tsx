@@ -899,6 +899,7 @@ export const Goals: React.FC<any> = (props) => {
 						filterMyOkr={filterMyOkr}
 						tabZeroOnTeamCreateObjecive={tabZeroOnTeamCreateObjecive}
 						setTabZeroOnTeamCreateObjecive={setTabZeroOnTeamCreateObjecive}
+						isFutureCycle={true}
 					/>
 				</Box>
 			</Box>

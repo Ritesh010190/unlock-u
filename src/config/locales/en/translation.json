@@ -251,6 +251,7 @@
 	"byProgressLabel": "By Progress",
 	"viewPrivateOkrs": "View Private OKRs",
 	"watchingObjective": "You are watching {{name}}'s Objectives",
+	"watchingOKRS": "You are watching your {{name}} OKRs",
 	"okrstoFocus": "OKRs to Focus",
 	"okrstoFocusTooltip": "A 360-degree hawk eye view of your personal and contributor's OKRs spread across the level of business criticality",
 	"contributorPerformance": "Contributor Performance",
@@ -792,6 +793,7 @@
 	"selectTeamLeader": "select team leader",
 	"max90Days": "(max 90 Days)",
 	"max30Days": "(max 30 Days)",
+	"max20Days": "(max 20 Days)",
 	"addUserMsg": "You can add multiple members to this organization",
 	"addUserToTeamMsg": "You can add multiple members to this team",
 	"bulkUploadNotificationText": "Upload the file with not more than 200 records.",
@@ -926,6 +928,11 @@
 	"noOkrFound": "No OKRs found for the selected filter",
 	"duringGracePeriod": "Account for this past cycle is locked. You can only update your OKR progress",
 	"afterGracePeriod": "Your execution cycle has ended and hence account for this past cycle is locked",
-	"pastCycles":"Past Cycles",
-	"yourPastOKRsCycles":"Your past OKRs cycles"
+	"pastCycles": "Past Cycles",
+	"yourPastOKRsCycles": "Your past OKRs cycles",
+	"planningPeriodDes": "Users can trigger next cycle planning emails in the current cycle itself",
+	"planningPeriodLabel": "Planning Period Trigger for Emails",
+	"ExecutionPeriodDes": "Users can trigger execution phase emails even with 'No Lock' in the system",
+	"ExecutionPeriodLabel": "Execution Period Trigger for Emails",
+	"progRestricted": "Progress update is restricted"
 }

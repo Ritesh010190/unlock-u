@@ -41,7 +41,7 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 			{isTeamTabVisible === true && (
 				<Tab disabled={okrType === 1} icon={<TeamIcon />} value={1} label={t('TeamOkrsLabel')} {...a11yProps(1)} />
 			)}
-			{userDetail.directReports === true && (
+			{userDetail.directReports === true || props.isFutureCycle != true && (
 				<Tab
 					disabled={okrType === 1}
 					icon={<DirectReportsIcon />}
@@ -50,6 +50,7 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 					{...a11yProps(2)}
 				/>
 			)}
+			{props.isFutureCycle != true && (
 			<Tab
 				icon={<CheckInsIcon />}
 				label={
@@ -67,6 +68,8 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 				className='check-ins-tab'
 				{...a11yProps(3)}
 			/>
+			)}
+			{props.isFutureCycle != true && (
 			<Tab
 				className='btn-circle-white'
 				label={
@@ -79,6 +82,8 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 				value={4}
 				{...a11yProps(4)}
 			/>
+			)}
 		</Tabs>
+		
 	);
 };
