@@ -435,6 +435,7 @@ export default function TenureNavigation(props) {
 								organizationCycle.cycleDetails &&
 								organizationCycle.cycleDetails
 									.map((keys, idx) => {
+										// console.log('organizationCycle.cycleDetails', organizationCycle.cycleDetails)
 										return (
 											keys.cycleStatus === 1 && <ExpansionPanel
 												key={`navigation-${idx}`}
@@ -454,7 +455,9 @@ export default function TenureNavigation(props) {
 														{keys.quarterDetails &&
 															keys.quarterDetails
 																.map(
-																	(quarter, qid) =>
+																	(quarter, qid) => { 
+																		console.log('quarter.isCurrentQuarter', quarter.isCurrentQuarter)
+																		return (
 																		quarter.organisationCycleId <= currentCycleId && (
 																			<ListItem
 																				button
@@ -465,12 +468,12 @@ export default function TenureNavigation(props) {
 																					primary={`${quarter.symbol} ${keys.year}`}
 																					onClick={() => redirectTo(`${qid + 1}${keys.year}`, quarter, keys.year)}
 																				/>
-																				{quarter.isCurrentQuarter && <Typography variant='subtitle2' className='current-cycle-tag'>
+																				<Typography variant='subtitle2' className='current-cycle-tag'>
 																					{t('currentCycle')}
-																				</Typography>}
+																				</Typography>
 																			</ListItem>
 																		)
-																)
+																		)})
 																// .reverse()
 																}
 													</List>
@@ -505,23 +508,27 @@ export default function TenureNavigation(props) {
 														{keys.quarterDetails &&
 															keys.quarterDetails
 																.map(
-																	(quarter, qid) =>
+																	(quarter, qid) => { 
+																		// console.log(quarter.organisationCycleId, currentCycleId)
+																		return (
 																		quarter.organisationCycleId <= currentCycleId && (
 																			<ListItem
+																				className={`${quarter.isCurrentQuarter && 'active'}`}
 																				button
 																				key={`tenure${quarter.symbol}${keys.year}${qid}`}
 																				id={`tenure-${quarter.symbol}${keys.year}${qid}`}
 																			>
 																				<ListItemText
+																					// className={`${quarter.isCurrentQuarter && 'active'}`}
 																					primary={`${quarter.symbol} ${keys.year}`}
 																					onClick={() => redirectTo(`${qid + 1}${keys.year}`, quarter, keys.year)}
 																				/>
-																				{/* <Typography variant='subtitle2' className='current-cycle-tag'>
+																				{quarter.isCurrentQuarter && <Typography variant='subtitle2' className='current-cycle-tag'>
 																					{t('currentCycle')}
-																				</Typography> */}
+																				</Typography>}
 																			</ListItem>
 																		)
-																)
+																	)})
 																// .reverse()
 																}
 													</List>
