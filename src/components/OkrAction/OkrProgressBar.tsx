@@ -835,6 +835,9 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 						{t('clickToUpdateProgress')}
 					</Typography>
 				)}
+				<Typography className='kr-progress-action' variant='h6'>
+					{t('progRestricted')}
+				</Typography>
 			</Box>
 		);
 	};

@@ -251,6 +251,7 @@
 	"byProgressLabel": "By Progress",
 	"viewPrivateOkrs": "View Private OKRs",
 	"watchingObjective": "You are watching {{name}}'s Objectives",
+	"watchingOKRS": "You are watching your {{name}} OKRs",
 	"okrstoFocus": "OKRs to Focus",
 	"okrstoFocusTooltip": "A 360-degree hawk eye view of your personal and contributor's OKRs spread across the level of business criticality",
 	"contributorPerformance": "Contributor Performance",
@@ -930,5 +931,6 @@
 	"planningPeriodDes":"Users can trigger next cycle planning emails in the current cycle itself",
 	"planningPeriodLabel":"Planning Period Trigger for Emails",
 	"ExecutionPeriodDes":"Users can trigger execution phase emails even with 'No Lock' in the system",
-	"ExecutionPeriodLabel":"Execution Period Trigger for Emails"
+	"ExecutionPeriodLabel":"Execution Period Trigger for Emails",
+	"progRestricted":"Progress update is restricted"
 }
