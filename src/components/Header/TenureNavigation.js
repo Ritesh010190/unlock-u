@@ -17,17 +17,16 @@ import {
 } from '@material-ui/core';
 import { BackArrow, RightArrowIcon } from '../../config/svg/GlobalSvg';
 import { DownFilledArrow, LeftArrow, RightArrow } from '../../config/svg/ArrowSvg';
-import { MY_GOAL, HOME, USER_VIEW, ORGANIZATIONS } from '../../config/app-url';
+import { HOME, USER_VIEW, ORGANIZATIONS } from '../../config/app-url';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 import { Fragment } from 'react';
 import AlertDialog from '../Common/Dialog';
 import { LOGIN_INITIATOR_URL } from '../../config/app-url';
 import { OKRButton } from '../Common/OKRButton';
-import { PastCycleIcon } from '../../config/svg/CommonSvg';
+import { CycleIcon, PastCycleIcon } from '../../config/svg/CommonSvg';
 
 const TenureStepper = (props) => {
-	const { stepper, handleTenureList } = props || [];
-	console.log(stepper);
+	const { stepper, handleTenureList, currentCycleId, setSelectedCycle } = props || [];
 	const [activeStep, setActiveStep] = useState(stepper.findIndex((item) => item.active));
 	const maxSteps = stepper ? stepper.length : 0;
 	const theme = '';
@@ -44,9 +43,16 @@ const TenureStepper = (props) => {
 
 	useEffect(() => {
 		setActiveStep(stepper.findIndex((item) => item.active));
+		if (stepper[activeStep].organisationCycleId < currentCycleId) {
+			props.setPastCycles(true);
+		}
+		setSelectedCycle(stepper[activeStep]);
 	}, [stepper]);
 	return (
-		<Box className='tenure-stepper not-current-cycle'>
+		<Box
+			className={`tenure-stepper ${stepper[activeStep].organisationCycleId !== currentCycleId ? 'not-current-cycle' : ''
+				}`}
+		>
 			<OKRButton
 				title={`${t('currentCycle')}`}
 				text={stepper[activeStep] ? stepper[activeStep].label : ''}
@@ -97,13 +103,18 @@ export default function TenureNavigation(props) {
 	const [expanded, setExpanded] = useState(false);
 	const [stepper, setStepper] = useState([]);
 	const [currentCycleId, setCurrentCycleId] = useState(0);
+	const [selectedCycle, setSelectedCycle] = useState({});
 	const [modalProps, setModalProps] = useState({ open: false, message: '' });
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	if (!userDetail) {
 		window.location = LOGIN_INITIATOR_URL;
 	}
-	const [pastCycles, setPastCycles] = useState(false)
+	const [pastCycles, setPastCycles] = useState(false);
 	// const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
+
+	useEffect(() => {
+		console.log(pastCycles);
+	}, [pastCycles]);
 
 	const showErrorPopup = () => {
 		if (getLocalStorageItem('LoginAs') === 'user') {
@@ -285,7 +296,6 @@ export default function TenureNavigation(props) {
 		const cycleDetails = data.cycleDetails.find((item) => item.isCurrentYear);
 		if (cycleDetails) {
 			const { organisationCycleId } = cycleDetails.quarterDetails.find((item) => item.isCurrentQuarter);
-
 			let updatedDetail = [];
 			setYearAndQuarter(data);
 			data.cycleDetails.forEach((item) => {
@@ -294,7 +304,14 @@ export default function TenureNavigation(props) {
 						// if (q.organisationCycleId <= organisationCycleId) {
 						const json = { active: false, label: '', year: item.year, id: '', quarter: 0 };
 						const navId = getLocalStorageItem('navigationId');
-						json.active = navId && navId === `${idx + 1}${item.year}` ? true : false;
+						const cycleId = getLocalStorageItem('cycleId');
+						// json.active =  navId && navId === `${idx + 1}${item.year}` ? true : q.isCurrentQuarter;
+						json.active =
+							navId && navId === `${idx + 1}${item.year}`
+								? true
+								: q.organisationCycleId === parseInt(cycleId)
+									? q.isCurrentQuarter
+									: false;
 						json.label = `${q.symbol} ${item.year}`;
 						json.id = `${idx + 1}${item.year}`;
 						json.organisationCycleId = q.organisationCycleId;
@@ -409,7 +426,14 @@ export default function TenureNavigation(props) {
 			{getLocalStorageItem('LoginAs') === 'user' && (
 				<Box className='tenure-navigation'>
 					{stepper.length > 0 && (
-						<TenureStepper handleTenureList={handleTenureList} stepper={stepper} updateStepper={updateStepper} />
+						<TenureStepper
+							currentCycleId={currentCycleId}
+							handleTenureList={handleTenureList}
+							stepper={stepper}
+							updateStepper={updateStepper}
+							setPastCycles={setPastCycles}
+							setSelectedCycle={setSelectedCycle}
+						/>
 					)}
 					<Drawer
 						className='tenure-drawer'
@@ -423,128 +447,170 @@ export default function TenureNavigation(props) {
 							<TenureStepper handleTenureList={handleTenureList} stepper={stepper} updateStepper={updateStepper} />
 						)} */}
 						<Box className='tenure-list' id='tenure-list'>
-							{pastCycles && <>
-								<Box className='back-to-main'>
-									<Typography>
-										<Link id='back-btn' onClick={handlePastCycles}>
-											<BackArrow /> {t('back')}
-										</Link>
-										{t('yourPastOKRsCycles')}
-									</Typography>
-								</Box>
-								{organizationCycle &&
-									organizationCycle.cycleDetails &&
-									organizationCycle.cycleDetails
-										.map((keys, idx) => {
-											// console.log('organizationCycle.cycleDetails', organizationCycle.cycleDetails)
-											return (
-												keys.cycleStatus === 1 && <ExpansionPanel
-													key={`navigation-${idx}`}
-													expanded={expanded === keys}
-													onChange={handleChange(keys)}
-													id={`navigation-${idx}`}
-												>
-													<ExpansionPanelSummary
-														expandIcon={<RightArrowIcon />}
-														aria-controls='panel1a-content'
-														id='panel1a-header'
-													>
-														<Typography>Year {keys.year}</Typography>
-													</ExpansionPanelSummary>
-													<ExpansionPanelDetails>
-														<List component='nav' aria-label={t('HeaderTenureNavigation')}>
-															{keys.quarterDetails &&
-																keys.quarterDetails
-																	.map(
-																		(quarter, qid) => {
-																			return (
-																				// quarter.organisationCycleId <= currentCycleId && (
-																				<ListItem
-																					button
-																					key={`tenure${quarter.symbol}${keys.year}${qid}`}
-																					id={`tenure-${quarter.symbol}${keys.year}${qid}`}
-																				>
-																					<ListItemText
-																						primary={`${quarter.symbol} ${keys.year}`}
-																						onClick={() => redirectTo(`${qid + 1}${keys.year}`, quarter, keys.year)}
-																					/>
-																					<Typography variant='subtitle2' className='current-cycle-tag'>
-																						{t('currentCycle')}
-																					</Typography>
-																				</ListItem>
-																				// )
-																			)
-																		})
-																// .reverse()
+							{pastCycles && (
+								<>
+									<Box className='back-to-main'>
+										<Typography>
+											<Link id='back-btn' onClick={handlePastCycles}>
+												<BackArrow /> {t('back')}
+											</Link>
+											{t('yourPastOKRsCycles')}
+										</Typography>
+									</Box>
+									{organizationCycle &&
+										organizationCycle.cycleDetails &&
+										organizationCycle.cycleDetails
+											.map((keys, idx) => {
+												// console.log('organizationCycle.cycleDetails', organizationCycle.cycleDetails)
+												return (
+													keys.cycleStatus === 1 && (
+														<ExpansionPanel
+															key={`navigation-${idx}`}
+															expanded={
+																selectedCycle &&
+																selectedCycle.organisationCycleId &&
+																keys.quarterDetails.find(
+																	(item) => item.organisationCycleId === selectedCycle.organisationCycleId
+																)
 															}
-														</List>
-													</ExpansionPanelDetails>
-												</ExpansionPanel>
+															onChange={handleChange(keys)}
+															id={`navigation-${idx}`}
+														>
+															<ExpansionPanelSummary
+																expandIcon={<RightArrowIcon />}
+																aria-controls='panel1a-content'
+																id='panel1a-header'
+															>
+																<Typography>Year {keys.year}</Typography>
+															</ExpansionPanelSummary>
+															<ExpansionPanelDetails>
+																<List component='nav' aria-label={t('HeaderTenureNavigation')}>
+																	{keys.quarterDetails &&
+																		keys.quarterDetails
+																			.map(
+																				(quarter, qid) => {
+																					return (
+																						// quarter.organisationCycleId <= currentCycleId && (
+																						<ListItem
+																							className={
+																								selectedCycle &&
+																									selectedCycle.organisationCycleId &&
+																									selectedCycle.organisationCycleId === quarter.organisationCycleId
+																									? 'active'
+																									: ''
+																							}
+																							button
+																							key={`tenure${quarter.symbol}${keys.year}${qid}`}
+																							id={`tenure-${quarter.symbol}${keys.year}${qid}`}
+																						>
+																							<ListItemText
+																								primary={`${quarter.symbol} ${keys.year}`}
+																								secondary={quarter.isOkrAvailable ? <CycleIcon /> : <></>}
+																								onClick={(e) => {
+																									e.preventDefault();
+																									redirectTo(`${qid + 1}${keys.year}`, quarter, keys.year)
+																								}}
+																							/>
+																							{quarter.isCurrentQuarter && (
+																								<Typography variant='subtitle2' className='current-cycle-tag'>
+																									{t('currentCycle')}
+																								</Typography>
+																							)}
+																						</ListItem>
+																						// )
+																					)
+																				})
+																		// .reverse()
+																	}
+																</List>
+															</ExpansionPanelDetails>
+														</ExpansionPanel>
+													)
+												);
+											})
+											.reverse()}
+								</>
+							)}
+							{!pastCycles && (
+								<>
+									{
+										organizationCycle &&
+										organizationCycle.cycleDetails &&
+										organizationCycle.cycleDetails.map((keys, idx) => {
+											return (
+												(keys.cycleStatus === 2 || keys.cycleStatus === 3) && (
+													<ExpansionPanel
+														key={`navigation-${idx}`}
+														expanded={
+															selectedCycle &&
+															selectedCycle.organisationCycleId &&
+															keys.quarterDetails.find(
+																(item) => item.organisationCycleId === selectedCycle.organisationCycleId
+															)
+														}
+														onChange={handleChange(keys)}
+														id={`navigation-${idx}`}
+													>
+														<ExpansionPanelSummary
+															expandIcon={<RightArrowIcon />}
+															aria-controls='panel1a-content'
+															id='panel1a-header'
+														>
+															<Typography>
+																Year {keys.year}
+																{keys.isOkrAvailable && <CycleIcon />}
+															</Typography>
+														</ExpansionPanelSummary>
+														<ExpansionPanelDetails>
+															<List component='nav' aria-label={t('HeaderTenureNavigation')}>
+																{keys.quarterDetails &&
+																	keys.quarterDetails
+																		.map(
+																			(quarter, qid) => {
+																				// console.log(quarter.organisationCycleId, currentCycleId)
+																				return (
+																					(quarter.cycleStatus === 2 || quarter.cycleStatus === 3) &&
+																					<ListItem
+																						className={
+																							selectedCycle &&
+																								selectedCycle.organisationCycleId &&
+																								selectedCycle.organisationCycleId === quarter.organisationCycleId
+																								? 'active'
+																								: ''
+																						}
+																						button
+																						key={`tenure${quarter.symbol}${keys.year}${qid}`}
+																						id={`tenure-${quarter.symbol}${keys.year}${qid}`}
+																					>
+																						<ListItemText
+																							// className={`${quarter.isCurrentQuarter && 'active'}`}
+																							primary={`${quarter.symbol} ${keys.year}`}
+																							secondary={quarter.isOkrAvailable ? <CycleIcon /> : <></>}
+																							onClick={() => redirectTo(`${qid + 1}${keys.year}`, quarter, keys.year)}
+																						/>
+																						{quarter.isCurrentQuarter && <Typography variant='subtitle2' className='current-cycle-tag'>
+																							{t('currentCycle')}
+																						</Typography>}
+																					</ListItem>
+																					// )
+																				)
+																			})
+																	// .reverse()
+																}
+															</List>
+														</ExpansionPanelDetails>
+													</ExpansionPanel>
+												)
 											);
 										})
-										.reverse()
-								}
-							</>}
-							{!pastCycles && <>
-								{organizationCycle &&
-									organizationCycle.cycleDetails &&
-									organizationCycle.cycleDetails
-										.map((keys, idx) => {
-											return (
-												keys.cycleStatus === 2 && <ExpansionPanel
-													key={`navigation-${idx}`}
-													expanded={expanded === keys}
-													onChange={handleChange(keys)}
-													id={`navigation-${idx}`}
-												>
-													<ExpansionPanelSummary
-														expandIcon={<RightArrowIcon />}
-														aria-controls='panel1a-content'
-														id='panel1a-header'
-													>
-														<Typography>Year {keys.year}</Typography>
-													</ExpansionPanelSummary>
-													<ExpansionPanelDetails>
-														<List component='nav' aria-label={t('HeaderTenureNavigation')}>
-															{keys.quarterDetails &&
-																keys.quarterDetails
-																	.map(
-																		(quarter, qid) => {
-																			// console.log(quarter.organisationCycleId, currentCycleId)
-																			return (
-																				quarter.cycleStatus === 2 &&
-																				<ListItem
-																					className={`${quarter.isCurrentQuarter && 'active'}`}
-																					button
-																					key={`tenure${quarter.symbol}${keys.year}${qid}`}
-																					id={`tenure-${quarter.symbol}${keys.year}${qid}`}
-																				>
-																					<ListItemText
-																						// className={`${quarter.isCurrentQuarter && 'active'}`}
-																						primary={`${quarter.symbol} ${keys.year}`}
-																						onClick={() => redirectTo(`${qid + 1}${keys.year}`, quarter, keys.year)}
-																					/>
-																					{quarter.isCurrentQuarter && <Typography variant='subtitle2' className='current-cycle-tag'>
-																						{t('currentCycle')}
-																					</Typography>}
-																				</ListItem>
-																				// )
-																			)
-																		})
-																// .reverse()
-															}
-														</List>
-													</ExpansionPanelDetails>
-												</ExpansionPanel>
-											);
-										})
-									// .reverse()
-								}
-								<Box className='past-cycle-link' onClick={handlePastCycles}>
-									<PastCycleIcon />
-									{t('pastCycles')}
-								</Box>
-							</>}
+										// .reverse()
+									}
+									<Box className='past-cycle-link' onClick={handlePastCycles}>
+										<PastCycleIcon />
+										{t('pastCycles')}
+									</Box>
+								</>
+							)}
 						</Box>
 					</Drawer>
 				</Box>

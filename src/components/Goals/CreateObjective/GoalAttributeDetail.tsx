@@ -478,7 +478,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			goalsAttribute.linkedObjectiveId = objectiveDetail.linkedObjectiveId;
 		}
 
-		if (objectiveDetail.owner && !goalsAttribute.owner) {
+		/*if (objectiveDetail.owner && !goalsAttribute.owner) {
 			goalsAttribute.owner = objectiveDetail.owner;
 			goalsAttribute.ownerDesignation = objectiveDetail.ownerDesignation;
 			goalsAttribute.ownerEmailId = objectiveDetail.ownerEmailId;
@@ -486,7 +486,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			goalsAttribute.ownerLastName = objectiveDetail.ownerLastName;
 			goalsAttribute.ownerImagePath = objectiveDetail.ownerImagePath;
 			goalsAttribute.ownerEmployeeCode = objectiveDetail.ownerEmployeeCode;
-		}
+		}*/
 
 		if (
 			objectiveDetail.isCoach !== undefined &&
