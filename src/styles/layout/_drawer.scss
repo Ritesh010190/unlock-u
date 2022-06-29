@@ -84,8 +84,8 @@
 			position: relative;
 			.drawer-inner-content {
 				.drawer-tabs-panel {
-					max-height: calc(100vh - 220px);
-					min-height: calc(100vh - 220px);
+					max-height: calc(100vh - 215px);
+					min-height: calc(100vh - 215px);
 					overflow-y: auto;
 					@include custom-scrollbar;
 					padding: 3.75em 0;
