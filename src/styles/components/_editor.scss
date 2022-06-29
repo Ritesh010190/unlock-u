@@ -139,6 +139,7 @@
 					}
 				}
 				.e-checkbox-wrapper {
+					display: none;
 					label {
 						@include flex;
 						@include align-items(center);
