@@ -49,7 +49,7 @@ const TenureStepper = (props) => {
 			props.setPastCycles(true);
 		}
 		setSelectedCycle(stepper[activeStep]);
-		props.updateCurrentCycleId(stepper[activeStep]);
+		props.userSelectedCycle(stepper[activeStep]);
 	}, [stepper]);
 
 	return (
@@ -269,7 +269,10 @@ export default function TenureNavigation(props) {
 			if (currentDetail) {
 				const { organisationCycleId, endDate, startDate } = currentDetail;
 				setCurrentCycleObj(currentDetail);
-				props.currentCycleIdObject(currentDetail);
+				props.currentCycleIdObject({
+					...currentDetail,
+					year: year,
+				});
 				setCurrentCycleId(organisationCycleId);
 
 				if (!getLocalStorageItem('year')) {
@@ -294,9 +297,24 @@ export default function TenureNavigation(props) {
 		}
 	};
 
-	// useEffect(() => {
-
-	// }, [props.currentCycleId])
+	useEffect(() => {
+		let saveCycleObject = { index: 0, quarter: {} };
+		if (organizationCycle.cycleDetails && organizationCycle.cycleDetails.length) {
+			let currentCycleObj = organizationCycle.cycleDetails.filter((item) =>
+				item.quarterDetails.reverse().some((quarter, index) => {
+					if (quarter.organisationCycleId === parseInt(props.currentCycleId.organisationCycleId)) {
+						saveCycleObject = {
+							cycleYear: item.year,
+							quarter: quarter,
+							index: `${index + 1}${cycleYear}`,
+						};
+					}
+				})
+			);
+			redirectTo(saveCycleObject.index, saveCycleObject.quarter, saveCycleObject.cycleYear);
+			setCurrentCycle(currentCycleObj);
+		}
+	}, [props.currentCycleId]);
 
 	const setStepperDetail = (data) => {
 		const cycleDetails = data.cycleDetails.find((item) => item.isCurrentYear);
@@ -323,6 +341,7 @@ export default function TenureNavigation(props) {
 						json.organisationCycleId = q.organisationCycleId;
 						json.endDate = q.endDate;
 						json.startDate = q.startDate;
+						json.cycleStatus = q.cycleStatus;
 						//json.hide = q.organisationCycleId > currentCycleId ? true : false;
 						updatedDetail = [...updatedDetail, json];
 						// }
@@ -439,7 +458,7 @@ export default function TenureNavigation(props) {
 							updateStepper={updateStepper}
 							setPastCycles={setPastCycles}
 							setSelectedCycle={setSelectedCycle}
-							updateCurrentCycleId={props.updateCurrentCycleId}
+							userSelectedCycle={props.userSelectedCycle}
 						/>
 					)}
 					<Drawer

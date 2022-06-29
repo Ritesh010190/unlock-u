@@ -29,6 +29,7 @@ import {
 	signalRConnectionStatus,
 	updateCurrentCycleId,
 	currentCycleIdObject,
+	userSelectedCycle,
 } from '../../action/common';
 import {
 	requestOneToOnePersonalFeedback,
@@ -124,6 +125,7 @@ const mapStateToProps = (state) => {
 		okrType: state.commonReducer.okrType,
 		currentCycleId: state.commonReducer.currentCycleId,
 		cycleIdDetails: state.commonReducer.cycleIdDetails,
+		userSelectedCycle: state.commonReducer.userSelectedCycle,
 	};
 };
 
@@ -193,6 +195,7 @@ const mapDispatchToProps = (dispatch) =>
 			showRefreshSnackBar,
 			updateCurrentCycleId,
 			currentCycleIdObject,
+			userSelectedCycle,
 		},
 		dispatch
 	);

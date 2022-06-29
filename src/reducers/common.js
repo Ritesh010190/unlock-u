@@ -22,6 +22,7 @@ const INITIAL_STATE = {
 	isSignalRConnected: false,
 	currentCycleId: {},
 	cycleIdDetails: {},
+	userSelectedCycle: {},
 };
 
 export default function commonReducer(state = INITIAL_STATE, action) {
@@ -86,6 +87,11 @@ export default function commonReducer(state = INITIAL_STATE, action) {
 			return {
 				...state,
 				cycleIdDetails: action.payload,
+			};
+		case actionTypes.USER_SELECTED_CYCLE:
+			return {
+				...state,
+				userSelectedCycle: action.payload,
 			};
 		default:
 			return { ...state };

@@ -69,9 +69,9 @@ export const Goals: React.FC<any> = (props) => {
 	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
 	const cycleStartDate = getLocalStorageItem('cycleStartDate') || null;
 	const currentCycleEndDate = getLocalStorageItem('currentCycleEndDate') || null;
-	const currentCycleId = getLocalStorageItem('currentCycleId') || 0;
+	const currentCycleId: any = getLocalStorageItem('currentCycleId') || 0;
 	const selectedYear = getLocalStorageItem('year') || year;
-	const cycleId = getLocalStorageItem('cycleId') || 0;
+	const cycleId: any = getLocalStorageItem('cycleId') || 0;
 	const userDetail: any = getUserDetails();
 	const currentUser: any = getCurrentUserDetails();
 	const [tabZeroOnTeamCreateObjecive, setTabZeroOnTeamCreateObjecive] = useState<Boolean>(false);
@@ -899,7 +899,9 @@ export const Goals: React.FC<any> = (props) => {
 						filterMyOkr={filterMyOkr}
 						tabZeroOnTeamCreateObjecive={tabZeroOnTeamCreateObjecive}
 						setTabZeroOnTeamCreateObjecive={setTabZeroOnTeamCreateObjecive}
-						isFutureCycle={true}
+						isFutureCycle={
+							props.userSelectedCycle?.cycleStatus === 1 || props.userSelectedCycle?.cycleStatus === 2 ? false : true
+						}
 					/>
 				</Box>
 			</Box>

@@ -1941,6 +1941,10 @@ export const OkrListing: React.FC<any> = (props) => {
 		});
 	}, [openAddContributorDrawer]);
 
+	const handleBackBtn = () => {
+		props.updateCurrentCycleId(props.cycleIdDetails);
+	};
+
 	return (
 		<Fragment>
 			{snackbarProps.show && <CommonMessages snackbarProps={snackbarProps} setSnackbarProps={setSnackbarProps} />}
@@ -1989,7 +1993,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				<>
 					<Box className='back-to-main future-cycle-back'>
 						<Typography variant='body2'>
-							<Link id='back-btn'>
+							<Link id='back-btn' onClick={handleBackBtn}>
 								<BackArrow />
 								{t('back')}
 							</Link>
