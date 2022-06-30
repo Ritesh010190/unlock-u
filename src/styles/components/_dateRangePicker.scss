@@ -1,0 +1,61 @@
+body{
+    .daterangepicker{
+        z-index: 9999;
+        @include border-radius(6px);
+        box-shadow: 2px 0px 10px rgba($color-primary2, 0.12);
+        border: none;
+        * {
+            font-family: $font-family-lato;
+        }
+        .date-range-header{
+            padding: 10px 10px 10px 20px;
+            @include flex;
+            @include justify-content(space-between);
+            @include align-items(center);
+            border-bottom: 1.4px solid $color-hover;
+            .MuiTypography-body1{
+                font-size: $font-size-h5;
+            }
+        }
+        .drp-calendar{
+            &.left{
+                padding-left: 20px;
+            }
+            .calendar-table{
+                table{
+                    border-collapse: separate;
+                    border-spacing: 0 2px;
+                    th{
+                        font-size: $font-size-h6;
+                        color: $color-secondary1;
+                        &.month{
+                            text-transform: uppercase;
+                            font-size: $font-size-subtitle2;
+                            font-weight: $font-weight-bold;
+                            color: $color-primary2;
+                        }
+                    }
+                    td{
+                        width: 31px;
+                        height: 31px;
+                        font-size: $font-size-h5;
+                        &.start-date{
+                            @include border-radius(31px);
+                            background: $color-text-selection;
+                        }
+                        &.end-date,
+                        &.active{
+                            color: $color-primary2;
+                        }
+                        &.in-range{
+                            background: rgba($color-text-selection, 0.3);
+                        }
+                        &.off{
+                            color: $color-input-field;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

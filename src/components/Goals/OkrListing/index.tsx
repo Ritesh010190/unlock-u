@@ -57,7 +57,6 @@ import OrganisationChart from '../OrganisationChart';
 import { AlignObjectiveIcon, ObjectiveIcon } from '../../../config/svg/MyGoalSvg';
 import { OKRButton } from '../../Common/OKRButton';
 import noRecordFound from '../../../images/search-placeholder.svg';
-import CustomDateRangePicker from '../../Common/CustomDateRangePicker';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -1017,8 +1016,6 @@ export const OkrListing: React.FC<any> = (props) => {
 		//let okrList = showArchiveList ? myArchiveGoalList : myGoalList;
 		return (
 			<>
-				<CustomDateRangePicker />
-
 				{myGoalList.length > 0 &&
 				((props.listOkrResult &&
 					props.listOkrResult.myGoalOkrResponses &&

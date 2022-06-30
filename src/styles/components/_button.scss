@@ -304,7 +304,7 @@ body {
 		height: 32px;
 		background: $color-white;
 		@include border-radius(100%);
-		border: 1px solid $color-input-fieldLight2;
+		border: 1px solid rgba($color-input-field, 0.4);
 		&:hover {
 			background: $color-secondary2;
 		}
@@ -422,7 +422,7 @@ body {
 		}
 	}
 	.btn-add-key {
-		border: 1px solid $color-input-fieldLight1;
+		border: 1px solid rgba($color-input-field, 0.5);
 		border-radius: 0.375em;
 		padding: 0.625em 1.125em;
 		color: $color-primary1;
@@ -472,7 +472,7 @@ body {
 		margin-right: 2.125em;
 		background-color: $color-white;
 		border-radius: 2em;
-		border: 1px solid $color-input-fieldLight1;
+		border: 1px solid rgba($color-input-field, 0.5);
 		background-image: url(../../images/request-one-2-one.svg);
 		background-position: 1em center;
 		background-repeat: no-repeat;

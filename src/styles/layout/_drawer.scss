@@ -215,6 +215,15 @@
 			margin-right: 30px;
 		}
 	}
+	input{
+		&.form-control{
+			width: 246px;
+			padding: 0.85em 1em;
+			border: 1.4px solid rgba($color-input-field, 0.5);
+			@include border-radius(6px);
+			font-family: $font-family-lato;
+		}
+	}
 }
 /**virtuallink drawer top head**/
 .objectiveName {

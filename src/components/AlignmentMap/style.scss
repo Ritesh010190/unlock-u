@@ -475,7 +475,7 @@
 	.MuiButton-root {
 		@include btn;
 		background-color: $color-white;
-		border: 1px solid $color-input-fieldLight1 !important;
+		border: 1px solid rgba($color-input-field, 0.5) !important;
 		color: $color-primary2;
 		border-radius: 3em;
 		font-weight: $font-weight-regular;
@@ -1543,7 +1543,7 @@
 /**people more button **/
 .MuiButtonBase-root.people-feedback-btn {
 	background: $color-white;
-	border: 1px solid $color-input-fieldLight1;
+	border: 1px solid rgba($color-input-field, 0.5);
 	border-radius: 50px;
 	font-size: $font-size-h5;
 	color: $color-primary2;

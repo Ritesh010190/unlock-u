@@ -6,6 +6,8 @@ import DateRangePicker from 'react-bootstrap-daterangepicker';
 //import 'bootstrap/dist/css/bootstrap.css';
 // you will also need the css that comes with bootstrap-daterangepicker
 import 'bootstrap-daterangepicker/daterangepicker.css';
+import { Typography, Box } from '@material-ui/core';
+import { OKRButton } from '../Common/OKRButton';
 
 export default function CustomDateRangePicker(props) {
 	const myRef = useRef();
@@ -28,19 +30,21 @@ export default function CustomDateRangePicker(props) {
 
 	const CustomBody = () => {
 		return (
-			<div id='ele'>
-				<div id='mainCylceDiv' style={{ height: 30 }}>
-					<div>Set Dates</div>
-					<div style={{ float: 'right' }}>
+			<Box id='ele'>
+				<Box className='date-range-header' id='mainCylceDiv'>
+					<Typography>Set Dates</Typography>
+					<Box className='cycle-dropdown'>
 						<select>
 							<option>Cycle 1</option>
 						</select>
-					</div>
-				</div>
-				<hr></hr>
-				<div id='mainQuarterDiv'>Quarter Details</div>
-				<hr></hr>
-			</div>
+					</Box>
+				</Box>
+				<Box className='calender-toolbar'>
+					<OKRButton text='End of July, 2022' />
+					<OKRButton text='End of August, 2022' />
+					<OKRButton text='End of September, 2022' />
+				</Box>
+			</Box>
 		);
 	};
 

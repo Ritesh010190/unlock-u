@@ -28,6 +28,7 @@ import { TeamsOkr } from '../TeamsOkr/TeamsOkr';
 import { CallOutTooltip } from '../../OkrAction/CallOutTooltip';
 import { calloutsDataForObjective, defaultCalloutProps } from '../../../config/constant';
 import { ErrorIcon } from '../../../config/svg/formElementIcons';
+import CustomDateRangePicker from '../../Common/CustomDateRangePicker';
 
 export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const {
@@ -1614,19 +1615,23 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								}}
 								name={'dueDate'}
 								showLabel={true}
-								minDate={getMinDate(
-									goalsAttribute?.importedId > 0 && goalsAttribute.parentStartDate
-										? goalsAttribute.parentStartDate
-										: goalsAttribute.startDate
-										? goalsAttribute.startDate
-										: objectiveDetail.startDate
-								) > new Date() ? getMinDate(
-									goalsAttribute?.importedId > 0 && goalsAttribute.parentStartDate
-										? goalsAttribute.parentStartDate
-										: goalsAttribute.startDate
-										? goalsAttribute.startDate
-										: objectiveDetail.startDate
-								) : new Date()}
+								minDate={
+									getMinDate(
+										goalsAttribute?.importedId > 0 && goalsAttribute.parentStartDate
+											? goalsAttribute.parentStartDate
+											: goalsAttribute.startDate
+											? goalsAttribute.startDate
+											: objectiveDetail.startDate
+									) > new Date()
+										? getMinDate(
+												goalsAttribute?.importedId > 0 && goalsAttribute.parentStartDate
+													? goalsAttribute.parentStartDate
+													: goalsAttribute.startDate
+													? goalsAttribute.startDate
+													: objectiveDetail.startDate
+										  )
+										: new Date()
+								}
 								maxDate={
 									goalsAttribute?.importedId > 0 && goalsAttribute.parentDueDate
 										? goalsAttribute.parentDueDate
@@ -1650,6 +1655,10 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 										: ''
 								}
 							/>
+						</Box>
+						<Box className='drawer-input-field drawer-date-field helperText-bottom'>
+							<FormLabel component='legend'>{t('setATimeframe')}</FormLabel>
+							<CustomDateRangePicker />
 						</Box>
 						{!goalsAttribute.isPrivate && (
 							<Box className='drawer-input-field link-objective pos-rel'>
