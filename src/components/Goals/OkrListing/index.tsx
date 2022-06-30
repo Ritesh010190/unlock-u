@@ -59,6 +59,7 @@ import { AlignObjectiveIcon, ObjectiveIcon } from '../../../config/svg/MyGoalSvg
 import { OKRButton } from '../../Common/OKRButton';
 import noRecordFound from '../../../images/search-placeholder.svg';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
+import { CycleDropdown } from '../../Common/CycleDropdown';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -2098,6 +2099,7 @@ export const OkrListing: React.FC<any> = (props) => {
 					</Fragment>
 				</Box>
 			)}
+			<CycleDropdown />
 			{props.dashboardProgressData &&
 				props.dashboardProgressData.hasOwnProperty('avgScore') &&
 				!currentUser &&
