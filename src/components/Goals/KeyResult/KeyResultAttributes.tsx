@@ -844,7 +844,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								/>
 								<DatePicker
 									id={'kr-due-date'}
-									value={keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate || objectiveEndDate}
+									value={keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate || objectiveDetail.endDate}
 									handleDateChange={(date: any) => {
 										if (goalDetail.actionType === 'editKR' && keyAttribute?.contributors?.length > 0) {
 											setModalProps({
@@ -874,9 +874,13 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									minDate={
 										new Date(
 											goalDetail.actionType === 'editKR' ? goalDetail?.okr.startDate : objectiveStartDate || new Date()
-										) > (new Date()) ? new Date(
-											goalDetail.actionType === 'editKR' ? goalDetail?.okr.startDate : objectiveStartDate || new Date()
-										) : (new Date())
+										) > new Date()
+											? new Date(
+													goalDetail.actionType === 'editKR'
+														? goalDetail?.okr.startDate
+														: objectiveStartDate || new Date()
+											  )
+											: new Date()
 									}
 									maxDate={
 										new Date(
