@@ -546,23 +546,6 @@ body {
 	}
 	.back-to-main {
 		padding: 1em 0 0.625em 1.725em;
-		a {
-			color: $color-primary1;
-			font-style: normal;
-			margin-right: 0.625em;
-			svg {
-				display: inline-block;
-				vertical-align: middle;
-				margin-top: -2px;
-			}
-		}
-		p {
-			font-size: $font-size-h6;
-			color: rgba($color-primary2, 0.5);
-			font-style: italic;
-			line-height: 12px;
-			font-weight: $font-weight-bold;
-		}
 	}
 }
 .my-account {
