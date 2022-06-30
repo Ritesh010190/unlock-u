@@ -1535,16 +1535,22 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								}}
 								name={'startDate'}
 								showLabel={false}
-								minDate={getMinDate(
-									goalsAttribute?.importedId > 0 && goalsAttribute.parentStartDate
-										? goalsAttribute.parentStartDate
-										: goalsAttribute.startDate
-										? goalsAttribute.startDate
-										: objectiveDetail.startDate
-								)}
+								minDate={
+									isNewOkr && props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID
+										? objectiveDetail.startDate
+										: getMinDate(
+												goalsAttribute?.importedId > 0 && goalsAttribute.parentStartDate
+													? goalsAttribute.parentStartDate
+													: goalsAttribute.startDate
+													? goalsAttribute.startDate
+													: objectiveDetail.startDate
+										  )
+								}
 								maxDate={
 									goalsAttribute?.importedId > 0 && goalsAttribute.parentDueDate
 										? goalsAttribute.parentDueDate
+										: objectiveDetail.endDate
+										? objectiveDetail.endDate
 										: new Date(currentCycleEndDate)
 								}
 								error={(goalAttrDateError.type === 'dueDate' && goalAttrDateError?.error) || ''}
@@ -1614,22 +1620,30 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								}}
 								name={'dueDate'}
 								showLabel={true}
-								minDate={getMinDate(
-									goalsAttribute?.importedId > 0 && goalsAttribute.parentStartDate
-										? goalsAttribute.parentStartDate
-										: goalsAttribute.startDate
-										? goalsAttribute.startDate
-										: objectiveDetail.startDate
-								) > new Date() ? getMinDate(
-									goalsAttribute?.importedId > 0 && goalsAttribute.parentStartDate
-										? goalsAttribute.parentStartDate
-										: goalsAttribute.startDate
-										? goalsAttribute.startDate
-										: objectiveDetail.startDate
-								) : new Date()}
+								minDate={
+									isNewOkr && props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID
+										? objectiveDetail.startDate
+										: getMinDate(
+												goalsAttribute?.importedId > 0 && goalsAttribute.parentStartDate
+													? goalsAttribute.parentStartDate
+													: goalsAttribute.startDate
+													? goalsAttribute.startDate
+													: objectiveDetail.startDate
+										  ) > new Date()
+										? getMinDate(
+												goalsAttribute?.importedId > 0 && goalsAttribute.parentStartDate
+													? goalsAttribute.parentStartDate
+													: goalsAttribute.startDate
+													? goalsAttribute.startDate
+													: objectiveDetail.startDate
+										  )
+										: new Date()
+								}
 								maxDate={
 									goalsAttribute?.importedId > 0 && goalsAttribute.parentDueDate
 										? goalsAttribute.parentDueDate
+										: objectiveDetail.endDate
+										? objectiveDetail.endDate
 										: new Date(currentCycleEndDate)
 								}
 								error={''}
