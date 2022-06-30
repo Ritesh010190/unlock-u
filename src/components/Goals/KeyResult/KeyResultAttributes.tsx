@@ -844,7 +844,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								/>
 								<DatePicker
 									id={'kr-due-date'}
-									value={keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate || objectiveDetail.endDate}
+									value={keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate || objectiveEndDate}
 									handleDateChange={(date: any) => {
 										if (goalDetail.actionType === 'editKR' && keyAttribute?.contributors?.length > 0) {
 											setModalProps({
