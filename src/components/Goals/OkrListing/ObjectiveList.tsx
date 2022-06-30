@@ -152,7 +152,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	useEffect(() => {
 		if (currentCycleId1 === selectedCycleId) {
 			setReadOnlyCfr(false)
-		} else if (currentCycleId1 !== selectedCycleId) {
+		} else if (currentCycleId1 !== selectedCycleId && props.userSelectedCycle?.cycleStatus !== Enums.FUTURE_CYCLE_ID) {
 			setReadOnlyCfr(true)
 		}
 	}, [currentCycleId1, selectedCycleId])
@@ -517,7 +517,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 								: [],
 				  }
 				: data;
-		updatedOkr.objectiveCycleId = currentCycleId;
+		updatedOkr.objectiveCycleId = props.userSelectedCycle.organisationCycleId;
 		if (saveType === 2) {
 			if (updatedOkr.myGoalsDetails && updatedOkr.myGoalsDetails.length > 0) {
 				const response = await saveAndEditObjectiveAndKr(updatedOkr, saveType, false);
@@ -1193,11 +1193,15 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												}}
 												name={''}
 												showLabel={false}
-												minDate={getMinDate(
-													okr?.importedId > 0 && okr.parentStartDate ? okr.parentStartDate : okr?.startDate
-												) > new Date() ? getMinDate(
-													okr?.importedId > 0 && okr.parentStartDate ? okr.parentStartDate : okr?.startDate
-												) : new Date()}
+												minDate={
+													getMinDate(
+														okr?.importedId > 0 && okr.parentStartDate ? okr.parentStartDate : okr?.startDate
+													) > new Date()
+														? getMinDate(
+																okr?.importedId > 0 && okr.parentStartDate ? okr.parentStartDate : okr?.startDate
+														  )
+														: new Date()
+												}
 												maxDate={
 													okr?.importedId > 0 && okr.parentDueDate ? okr.parentDueDate : new Date(currentCycleEndDate)
 												}

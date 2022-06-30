@@ -184,3 +184,19 @@ export const signalRConnectionStatus = (payload) => ({
 	type: actionTypes.SIGNAL_R_CONNECTION_STATUS,
 	payload,
 });
+
+export const updateCurrentCycleId = (payload) => ({
+	type: actionTypes.CURRENT_ORG_CYCLE_ID,
+	payload,
+});
+
+export const currentCycleIdObject = (payload) => ({
+	type: actionTypes.CYCLE_ID_DETAILS,
+	payload,
+});
+
+export const userSelectedCycle = (payload) => ({
+	type: actionTypes.USER_SELECTED_CYCLE,
+	payload,
+});
+

@@ -63,7 +63,7 @@ export const PeopleHeader: React.FC<any> = (props) => {
 
 				<Box className='view-people-details'>
 					<Box className='back-to-main'>
-						<Typography>
+						<Typography variant='body2'>
 							<Link onClick={goBack} id='back-btn'>
 								<BackArrow /> {isTeamHeader ? t('backToOrgMap') : t('back')}
 							</Link>{' '}

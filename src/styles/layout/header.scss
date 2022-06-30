@@ -206,22 +206,41 @@ body {
 }
 .tenure-stepper {
 	position: relative;
-	width: 125px;
-	min-height: $header-height;
+	min-width: 177px;
+	min-height: 40px;
 	@include flex;
 	@include align-items(center);
+	background: $color-hover;
+	padding: 0px 35px;
+	@include border-radius(128px);
 	.MuiMobileStepper-root {
-		padding: 0;
+		padding: 0px;
 		background: none;
-		width: $full-width;
+
 		button {
-			min-width: 30px;
+			width: 30px;
 			height: 30px;
+			@include border-radius(50%);
+			background: rgba($color-primary2, 0.05);
+			position: absolute;
 			&:hover {
-				background: none;
+				background: rgba($color-primary2, 0.08);
 			}
 			&.Mui-disabled {
 				opacity: 0.5;
+			}
+			&.tenure-previous {
+				left: 5px;
+			}
+			&.tenure-next {
+				right: 5px;
+			}
+			svg {
+				width: 12px;
+				path {
+					stroke: $color-primary2;
+					stroke-width: 2px;
+				}
 			}
 		}
 		.MuiMobileStepper-progress {
@@ -229,19 +248,53 @@ body {
 		}
 	}
 	.tenure-stepper-text {
-		width: 80px;
+		width: 100%;
+		text-align: center;
 		padding: 0;
 		background: none;
 		box-shadow: none;
-		position: absolute;
-		left: 50%;
-		top: 50%;
-		transform: translate(-50%, -50%);
+		position: static;
+		//left: 50%;
+		//top: 50%;
+		//transform: translate(-50%, -50%);
 		font-size: $font-size-h5;
 		font-weight: $font-weight-regular;
+		min-height: 38px;
 		&:hover {
 			background: none;
 			box-shadow: none;
+		}
+		.icon {
+			order: 2;
+			svg {
+				width: 14px;
+				margin-left: 5px;
+				height: 14px;
+			}
+		}
+		.MuiTouchRipple-root {
+			display: none;
+		}
+	}
+	&.not-current-cycle {
+		background: $color-primary1;
+		svg {
+			path {
+				fill: $color-white;
+			}
+		}
+		.tenure-stepper-text {
+			color: $color-white;
+		}
+		.MuiMobileStepper-root {
+			button {
+				background: rgba($color-white, 0.1);
+				svg {
+					path {
+						stroke: $color-white;
+					}
+				}
+			}
 		}
 	}
 }
@@ -347,80 +400,6 @@ body {
 	}
 	#menu-list-grow {
 		@include custom-scrollbar;
-	}
-}
-.tenure-drawer {
-	// z-index: 9990 !important;
-	height: auto;
-	.MuiDrawer-paper {
-		@include border-radius(6px);
-		width: 260px;
-		left: auto;
-		box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.1);
-		height: auto;
-	}
-	.MuiBackdrop-root {
-		background: none;
-	}
-	.tenure-list {
-		border-top: 1px solid rgba($color-input-field, 0.2);
-		.MuiPaper-elevation1 {
-			box-shadow: none;
-			transition: all ease-in-out 0.25s;
-			&.Mui-expanded {
-				margin: 0;
-			}
-			&:before {
-				display: none;
-			}
-			&:hover {
-				.MuiExpansionPanelSummary-root {
-					background: $color-hover;
-				}
-			}
-			.MuiCollapse-entered {
-				border-bottom: 1px solid rgba(215, 215, 215, 0.5);
-			}
-			.MuiExpansionPanelDetails-root {
-				padding: 0;
-				nav {
-					width: 100%;
-					padding: 0;
-					.MuiListItem-button {
-						padding: 0.25em 1em 0.25em 3em;
-						&:hover {
-							background: none;
-							.MuiTypography-body1 {
-								color: $color-primary1;
-							}
-						}
-					}
-				}
-			}
-			.MuiExpansionPanelSummary-root {
-				border-bottom: 1px solid rgba(215, 215, 215, 0.5);
-				&.Mui-expanded {
-					min-height: 48px;
-					background: $color-secondary2;
-				}
-				.MuiExpansionPanelSummary-content {
-					&.Mui-expanded {
-						margin: 12px 0;
-					}
-				}
-			}
-		}
-		.MuiExpansionPanelSummary-expandIcon {
-			margin-right: 0;
-			margin-left: -12px;
-			order: -1;
-			&.Mui-expanded {
-				transform: rotate(90deg);
-			}
-		}
-		.MuiTouchRipple-root {
-			display: none;
-		}
 	}
 }
 .my-account {

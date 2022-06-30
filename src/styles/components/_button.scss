@@ -514,4 +514,41 @@ body {
 			}
 		}
 	}
+	.cycle-dropdown-btn {
+		padding: 0.25em 1.125em;
+		font-size: $font-size-h5;
+		line-height: $line-height2;
+		color: $color-primary1;
+
+		@include border-radius(100px);
+		&:hover,
+		&.open {
+			background: $color-hover;
+		}
+		.icon {
+			order: 2;
+			svg {
+				width: 14px;
+				margin-left: 5px;
+				height: 14px;
+				path {
+					fill: $color-primary1;
+				}
+			}
+		}
+		&.not-current-cycle {
+			background-color: $color-primary1;
+			color: $color-white;
+			&:hover {
+				background-color: $color-primary1;
+			}
+			.icon {
+				svg {
+					path {
+						fill: $color-white;
+					}
+				}
+			}
+		}
+	}
 }

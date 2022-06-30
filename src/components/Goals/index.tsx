@@ -69,9 +69,9 @@ export const Goals: React.FC<any> = (props) => {
 	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
 	const cycleStartDate = getLocalStorageItem('cycleStartDate') || null;
 	const currentCycleEndDate = getLocalStorageItem('currentCycleEndDate') || null;
-	const currentCycleId = getLocalStorageItem('currentCycleId') || 0;
+	const currentCycleId: any = getLocalStorageItem('currentCycleId') || 0;
 	const selectedYear = getLocalStorageItem('year') || year;
-	const cycleId = getLocalStorageItem('cycleId') || 0;
+	const cycleId: any = getLocalStorageItem('cycleId') || 0;
 	const userDetail: any = getUserDetails();
 	const currentUser: any = getCurrentUserDetails();
 	const [tabZeroOnTeamCreateObjecive, setTabZeroOnTeamCreateObjecive] = useState<Boolean>(false);
@@ -818,10 +818,18 @@ export const Goals: React.FC<any> = (props) => {
 			setMyGoalList(isFilter === 0 ? myOkrs : filteredArray);
 		}
 	};
+	useEffect(() => {
+		if (props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID && !currentUser) {
+			setOpenDialog(true);
+			setTimeout(() => {
+				setOpenDialog(false);
+			}, 3000);
+		}
+	}, [props.userSelectedCycle]);
 
 	return (
 		<Fragment>
-			{currentUser && (
+			{(Boolean(currentUser) || props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID) && (
 				<Dialog
 					className='search-dialog'
 					open={openDialog}
@@ -835,6 +843,8 @@ export const Goals: React.FC<any> = (props) => {
 							<Typography variant='h4'>
 								{currentUser
 									? t('watchingObjective', { name: `${currentUser.firstName} ${currentUser.lastName}` })
+									: props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID
+									? t('watchingOKRS', { name: `${props.userSelectedCycle.label}` })
 									: ''}
 							</Typography>
 							<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={handleDialogClose} />
@@ -899,6 +909,12 @@ export const Goals: React.FC<any> = (props) => {
 						filterMyOkr={filterMyOkr}
 						tabZeroOnTeamCreateObjecive={tabZeroOnTeamCreateObjecive}
 						setTabZeroOnTeamCreateObjecive={setTabZeroOnTeamCreateObjecive}
+						isFutureCycle={
+							props.userSelectedCycle?.cycleStatus === Enums.PAST_CYCLE_ID ||
+							props.userSelectedCycle?.cycleStatus === Enums.CURRENT_CYCLE_ID
+								? false
+								: true
+						}
 					/>
 				</Box>
 			</Box>

@@ -251,6 +251,7 @@
 	"byProgressLabel": "By Progress",
 	"viewPrivateOkrs": "View Private OKRs",
 	"watchingObjective": "You are watching {{name}}'s Objectives",
+	"watchingOKRS": "You are watching {{name}} OKRs",
 	"okrstoFocus": "OKRs to Focus",
 	"okrstoFocusTooltip": "A 360-degree hawk eye view of your personal and contributor's OKRs spread across the level of business criticality",
 	"contributorPerformance": "Contributor Performance",
@@ -927,9 +928,12 @@
 	"noOkrFound": "No OKRs found for the selected filter",
 	"duringGracePeriod": "Account for this past cycle is locked. You can only update your OKR progress",
 	"afterGracePeriod": "Your execution cycle has ended and hence account for this past cycle is locked",
-	"planningPeriodDes":"Users can trigger next cycle planning emails in the current cycle itself",
-	"planningPeriodLabel":"Planning Period Trigger for Emails",
-	"ExecutionPeriodDes":"Users can trigger execution phase emails even with 'No Lock' in the system",
-	"ExecutionPeriodLabel":"Execution Period Trigger for Emails",
-	"setATimeframe":"Set a Timeframe"
+	"setATimeframe":"Set a Timeframe",
+	"pastCycles": "Past Cycles",
+	"yourPastOKRsCycles": "Your past OKRs cycles",
+	"planningPeriodDes": "Users can trigger next cycle planning emails in the current cycle itself",
+	"planningPeriodLabel": "Planning Period Trigger for Emails",
+	"ExecutionPeriodDes": "Users can trigger execution phase emails even with 'No Lock' in the system",
+	"ExecutionPeriodLabel": "Execution Period Trigger for Emails",
+	"progRestricted": "Progress update is restricted"
 }

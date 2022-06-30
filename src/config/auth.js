@@ -13,22 +13,25 @@ const msalInstance = new PublicClientApplication(msalConfig);
 axios.interceptors.request.use((req) => {
 	//set token in header
 	const tokenId = JSON.parse(getLocalStorageItem('tokenId'));
-	req.headers['Authorization'] = 'Bearer ' + tokenId;
+	if (!req.isProfileUrl) {
+		// we will not be require all these headers for loading profile image
+		req.headers['Authorization'] = 'Bearer ' + tokenId;
 
-	const accessTokenId = JSON.parse(getLocalStorageItem('accessTokenId'));
-	req.headers['AccessTokenId'] = accessTokenId;
+		const accessTokenId = JSON.parse(getLocalStorageItem('accessTokenId'));
+		req.headers['AccessTokenId'] = accessTokenId;
 
-	const token = jwtDecode(getLocalStorageItem('tokenId'));
-	const loginRequired = getLocalStorageItem('signInStatus');
-	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
+		const token = jwtDecode(getLocalStorageItem('tokenId'));
+		const loginRequired = getLocalStorageItem('signInStatus');
+		const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 
-	var tokenExpTime = toDate(token.exp); // get current date
-	tokenExpTime.setHours(tokenExpTime.getHours(), tokenExpTime.getMinutes() - 10, 0, 0); //set token exp time to 5 min before
+		var tokenExpTime = toDate(token.exp); // get current date
+		tokenExpTime.setHours(tokenExpTime.getHours(), tokenExpTime.getMinutes() - 10, 0, 0); //set token exp time to 5 min before
 
-	if (loginRequired && userDetail) {
-		if (token === null || tokenExpTime <= toDate(Date.now())) {
-			// console.log('inside testing');
-			refreshToken();
+		if (loginRequired && userDetail) {
+			if (token === null || tokenExpTime <= toDate(Date.now())) {
+				// console.log('inside testing');
+				refreshToken();
+			}
 		}
 	}
 	// if (
@@ -80,11 +83,7 @@ axios.interceptors.response.use(
 		if (error.response.status === 500) {
 			window.location = '/500';
 		} else if (error.response.status === 403) {
-			if (error.response.config.url.includes('.png') || error.response.config.url.includes('/ProfileImage')) {
-				// This is used to bypass profile image 403 to re call profile image API
-			} else {
-				window.location = '/forbidden';
-			}
+			window.location = '/forbidden';
 		} else if (error.response.status === 401 && !originalRequest._retry) {
 			if (isRefreshed) {
 				originalRequest.headers['Authorization'] = 'Bearer ' + newToken;
@@ -283,7 +282,26 @@ export const request = async (path, data, method, axiosConfig) => {
 	});
 };
 
+/**
+ * Created new method for handling profile image api call
+ * @param {string} path
+ * @param {obkect*} data
+ * @param {string*} method
+ * @param {*object} axiosConfig
+ * @returns promise
+ */
+const requestImage = (path, data, method, axiosConfig) => {
+	return axios({
+		method,
+		url: path,
+		data,
+		...(axiosConfig || {}),
+	});
+};
+
 export const getRequest = (path, data, axiosConfig) => request(path, data, 'GET', axiosConfig);
+export const getRequestImage = (path, data, axiosConfig) => requestImage(path, data, 'GET', axiosConfig);
+
 export const postRequest = (path, data) => request(path, data, 'POST');
 export const patchRequest = (path, data) => request(path, data, 'PATCH');
 export const deleteRequest = (path, data) => request(path, data, 'DELETE');
