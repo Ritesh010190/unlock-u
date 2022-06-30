@@ -61,7 +61,7 @@
 		}
 
 		.MuiCollapse-entered {
-			border-bottom: 1px solid rgba(215, 215, 215, 0.5);
+			border-bottom: 1px solid $color-hover;
 		}
 		.MuiExpansionPanelDetails-root {
 			padding: 0;
@@ -69,7 +69,7 @@
 				width: 100%;
 				padding: 0;
 				.MuiListItem-button {
-					padding: 0.25em 1.5em 0.25em 3.4em;
+					padding: 0.25em 1.25em 0.25em 3.4em;
 					min-height: 40px;
 					&:hover {
 						background: none;
@@ -90,7 +90,7 @@
 						svg {
 							width: 12px;
 							height: 12px;
-							margin-left: 5px;
+							margin-left: 8px;
 							margin-top: 4px;
 						}
 					}
@@ -153,15 +153,29 @@
 
 .cycle-dropdown {
 	position: relative;
+	display: inline-block;
 	.tenure-list {
 		position: absolute;
 		z-index: 99;
 		top: 40px;
+		right: 0;
 		width: 282px;
 		height: auto;
 		max-height: 294px;
 		background: $color-white;
 		@include box-shadow(2px 0px 10px rgba($color-primary1, 0.12));
 		@include border-radius(8px);
+		.MuiPaper-elevation1 {
+			.MuiExpansionPanelSummary-root {
+				padding: 0 0.9375em;
+			}
+			.MuiExpansionPanelDetails-root {
+				nav {
+					.MuiListItem-button {
+						padding-left: 2.65em;
+					}
+				}
+			}
+		}
 	}
 }

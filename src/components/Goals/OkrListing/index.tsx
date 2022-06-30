@@ -2099,7 +2099,6 @@ export const OkrListing: React.FC<any> = (props) => {
 					</Fragment>
 				</Box>
 			)}
-			<CycleDropdown />
 			{props.dashboardProgressData &&
 				props.dashboardProgressData.hasOwnProperty('avgScore') &&
 				!currentUser &&

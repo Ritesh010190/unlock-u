@@ -34,7 +34,7 @@ export const CycleDropdown: React.FC<any> = (props) => {
 			<OKRButton
 				title={`${t('currentCycle')}`}
 				text={`${t('cycle')} : Q2 2022`}
-				className='cycle-dropdown-btn'
+				className={`cycle-dropdown-btn ${open ? 'open' : ''}`}
 				id='cycle-dropdown-btn'
 				icon={<DownFilledArrow />}
 				handleClick={handleClick}
