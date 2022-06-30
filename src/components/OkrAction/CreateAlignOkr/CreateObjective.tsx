@@ -90,6 +90,19 @@ export const CreateObjective: React.FC<any> = (props) => {
 	const [krFocus, setKrFocus] = useState<Boolean>(false);
 
 	useEffect(() => {
+		const updatedData = objectiveDetail.myGoalsDetails.map((item: any) => {
+			return {
+				...item,
+				dueDate:
+					props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID
+						? props.userSelectedCycle.endDate
+						: item.dueDate,
+				startDate:
+					props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID
+						? props.userSelectedCycle.startDate
+						: item.startDate,
+			};
+		});
 		setObjectiveDetail({
 			...objectiveDetail,
 			startDate:
@@ -102,7 +115,13 @@ export const CreateObjective: React.FC<any> = (props) => {
 					: objectiveDetail.endDate,
 			objectiveCycleId: props.userSelectedCycle?.organisationCycleId,
 			year: props.userSelectedCycle?.year,
+			dueDate:
+				props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID
+					? props.userSelectedCycle.endDate
+					: objectiveDetail.dueDate,
+			myGoalsDetails: updatedData,
 		});
+		// getKeyDetailObject;
 	}, []);
 
 	/** ======================================== */
