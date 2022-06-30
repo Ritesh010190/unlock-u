@@ -230,6 +230,8 @@ export const OkrListing: React.FC<any> = (props) => {
 	useEffect(() => {
 		if (currentCycleId === cycleId) {
 			setPrevCycleMsg(false);
+		} else if (currentCycleId !== cycleId && props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID) {
+			setPrevCycleMsg(false);
 		} else if (currentCycleId !== cycleId) {
 			setPrevCycleMsg(true);
 		}
@@ -1998,7 +2000,7 @@ export const OkrListing: React.FC<any> = (props) => {
 								{t('back')}
 							</Link>
 
-							{t('watchingOKRS', { name: 'Q4, 2022' })}
+							{t('watchingOKRS', { name: `${props.userSelectedCycle?.label}` })}
 						</Typography>
 					</Box>
 				</>

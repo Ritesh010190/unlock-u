@@ -819,42 +819,39 @@ export const Goals: React.FC<any> = (props) => {
 		}
 	};
 	useEffect(() => {
-		if (props.userSelectedCycle?.cycleStatus === 3 && !Boolean(currentUser)) {
+		if (props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID && !currentUser) {
 			setOpenDialog(true);
-			setAlreadyShown(false);
 			setTimeout(() => {
 				setOpenDialog(false);
 			}, 3000);
-			//console.log(props.userSelectedCycle);
 		}
 	}, [props.userSelectedCycle]);
 
 	return (
 		<Fragment>
-			{Boolean(currentUser) ||
-				(props.userSelectedCycle?.cycleStatus === 3 && (
-					<Dialog
-						className='search-dialog'
-						open={openDialog}
-						onClose={handleDialogClose}
-						aria-labelledby='responsive-dialog-title'
-						TransitionComponent={Slide}
-						transitionDuration={{ enter: 500, exit: 800 }}
-					>
-						<DialogContent>
-							<DialogContentText>
-								<Typography variant='h4'>
-									{currentUser
-										? t('watchingObjective', { name: `${currentUser.firstName} ${currentUser.lastName}` })
-										: props.userSelectedCycle?.cycleStatus === 3
-										? t('watchingOKRS', { name: `${props.userSelectedCycle.label}` })
-										: ''}
-								</Typography>
-								<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={handleDialogClose} />
-							</DialogContentText>
-						</DialogContent>
-					</Dialog>
-				))}
+			{(Boolean(currentUser) || props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID) && (
+				<Dialog
+					className='search-dialog'
+					open={openDialog}
+					onClose={handleDialogClose}
+					aria-labelledby='responsive-dialog-title'
+					TransitionComponent={Slide}
+					transitionDuration={{ enter: 500, exit: 800 }}
+				>
+					<DialogContent>
+						<DialogContentText>
+							<Typography variant='h4'>
+								{currentUser
+									? t('watchingObjective', { name: `${currentUser.firstName} ${currentUser.lastName}` })
+									: props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID
+									? t('watchingOKRS', { name: `${props.userSelectedCycle.label}` })
+									: ''}
+							</Typography>
+							<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={handleDialogClose} />
+						</DialogContentText>
+					</DialogContent>
+				</Dialog>
+			)}
 
 			<PageHeader
 				{...props}
@@ -913,7 +910,10 @@ export const Goals: React.FC<any> = (props) => {
 						tabZeroOnTeamCreateObjecive={tabZeroOnTeamCreateObjecive}
 						setTabZeroOnTeamCreateObjecive={setTabZeroOnTeamCreateObjecive}
 						isFutureCycle={
-							props.userSelectedCycle?.cycleStatus === 1 || props.userSelectedCycle?.cycleStatus === 2 ? false : true
+							props.userSelectedCycle?.cycleStatus === Enums.PAST_CYCLE_ID ||
+							props.userSelectedCycle?.cycleStatus === Enums.CURRENT_CYCLE_ID
+								? false
+								: true
 						}
 					/>
 				</Box>

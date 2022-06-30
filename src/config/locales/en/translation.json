@@ -251,7 +251,7 @@
 	"byProgressLabel": "By Progress",
 	"viewPrivateOkrs": "View Private OKRs",
 	"watchingObjective": "You are watching {{name}}'s Objectives",
-	"watchingOKRS": "You are watching your {{name}} OKRs",
+	"watchingOKRS": "You are watching {{name}} OKRs",
 	"okrstoFocus": "OKRs to Focus",
 	"okrstoFocusTooltip": "A 360-degree hawk eye view of your personal and contributor's OKRs spread across the level of business criticality",
 	"contributorPerformance": "Contributor Performance",
