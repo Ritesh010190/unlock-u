@@ -152,7 +152,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	useEffect(() => {
 		if (currentCycleId1 === selectedCycleId) {
 			setReadOnlyCfr(false)
-		} else if (currentCycleId1 !== selectedCycleId) {
+		} else if (currentCycleId1 !== selectedCycleId && props.userSelectedCycle?.cycleStatus !== Enums.FUTURE_CYCLE_ID) {
 			setReadOnlyCfr(true)
 		}
 	}, [currentCycleId1, selectedCycleId])

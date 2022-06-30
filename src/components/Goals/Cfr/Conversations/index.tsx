@@ -113,7 +113,7 @@ export const Conversations: React.FC<any> = (props) => {
 	useEffect(() => {
 		if (currentCycleId === selectedCycleId) {
 			setReadOnlyCfr(false)
-		} else if (currentCycleId !== selectedCycleId) {
+		} else if (currentCycleId !== selectedCycleId && props.userSelectedCycle?.cycleStatus !== Enums.FUTURE_CYCLE_ID) {
 			setReadOnlyCfr(true)
 		}
 	}, [currentCycleId, selectedCycleId])
