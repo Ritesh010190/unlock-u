@@ -7,13 +7,13 @@ import { getLocalStorageItem, setLocalStorageItem } from '../../services/Storage
 import { DeleteIcon } from '../../config/svg/CommonSvg';
 import AlertDialog from '../Common/Dialog';
 import { useTranslation } from 'react-i18next';
-import { getRequest } from '../../config/auth';
+import { getRequestImage } from '../../config/auth';
 
 export const ImageEditor = (props) => {
 	const { showImageEditor, setProfileDetail } = props;
 	const userDetails = getLocalStorageItem('userDetail') && JSON.parse(getLocalStorageItem('userDetail'));
 	const { imagePath } = userDetails;
-	const [image, setImage] = useState(null);
+	const [image, setImage] = useState(imagePath);
 	const [sliderValue, setSliderValue] = React.useState(1);
 	const [straightenValue, setStraightenValue] = useState(0);
 	const [imageName, setImageName] = useState('');
@@ -30,7 +30,7 @@ export const ImageEditor = (props) => {
 
 	const createFile = async (filePath) => {
 		try {
-			const response = await getRequest(filePath, undefined, { responseType: 'blob' });
+			const response = await getRequestImage(filePath, undefined, { responseType: 'blob', isProfileUrl: true });
 			return new File([response.data], 'file.jpg', { type: 'image/jpeg' });
 		} catch (error) {
 			return null;
@@ -41,11 +41,10 @@ export const ImageEditor = (props) => {
 		createFile(imagePath).then((image) => {
 			if (image) {
 				setImage(image);
-			} else {
-				showImageEditor({}, false, 1);
 			}
 		});
 	};
+
 	const uploadImage = (event) => {
 		props.setFormDataUpdated(true);
 		const file = event.target.files[0];
