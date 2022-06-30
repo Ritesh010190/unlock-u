@@ -126,7 +126,7 @@ export const QuesAns: React.FC<any> = (props) => {
 							<OKRButton
 								handleClick={(e) => handleCheckInUpdate(e)}
 								className='btn-primary'
-								disabled={currentDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit}
+								disabled={(currentDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit) || props.isDataSaving}
 								text={currentDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit ? t('submitted') : t('submit')}
 								id={'ques-submit-btn'}
 							/>
