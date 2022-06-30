@@ -89,6 +89,22 @@ export const CreateObjective: React.FC<any> = (props) => {
 	const [parentKeyAttribute, setParentKeyAttribute] = useState<any>({});
 	const [krFocus, setKrFocus] = useState<Boolean>(false);
 
+	useEffect(() => {
+		setObjectiveDetail({
+			...objectiveDetail,
+			startDate:
+				props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID
+					? props.userSelectedCycle.startDate
+					: objectiveDetail.startDate,
+			endDate:
+				props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID
+					? props.userSelectedCycle.endDate
+					: objectiveDetail.endDate,
+			objectiveCycleId: props.userSelectedCycle?.organisationCycleId,
+			year: props.userSelectedCycle?.year,
+		});
+	}, []);
+
 	/** ======================================== */
 	useEffect(() => {
 		setShowKr(false);
@@ -425,9 +441,10 @@ export const CreateObjective: React.FC<any> = (props) => {
 						}
 
 						if (goalsAttribute.goalTypeId === 1) {
-							data.owner = goalsAttribute.isCoach === true
-								? goalsAttribute.owner
-								: goalsAttribute?.teamOkrRequests[0].organisationHead;
+							data.owner =
+								goalsAttribute.isCoach === true
+									? goalsAttribute.owner
+									: goalsAttribute?.teamOkrRequests[0].organisationHead;
 						}
 						const response = await props.updateGoalAttributes(data);
 						if (response && response.data && response.data.status === 200) {
