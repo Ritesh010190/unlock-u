@@ -1,5 +1,6 @@
 import { Box } from '@material-ui/core';
 import React, { useEffect, useState } from 'react';
+import { Enums } from '../../config/enums';
 import { checkPermission } from '../../config/rolePermission';
 import { EditIcon, NotesIcon, TasksIcon } from '../../config/svg/CommonSvg';
 import { SettingsIcon } from '../../config/svg/MyGoalSvg';
@@ -70,7 +71,7 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 	useEffect(() => {
 		if (currentCycleId === selectedCycleId) {
 			setReadOnlyCfr(false)
-		} else if (currentCycleId !== selectedCycleId) {
+		} else if (currentCycleId !== selectedCycleId && props.userSelectedCycle?.cycleStatus !== Enums.FUTURE_CYCLE_ID) {
 			setReadOnlyCfr(true)
 		}
 	}, [currentCycleId, selectedCycleId])
