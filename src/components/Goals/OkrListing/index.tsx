@@ -235,7 +235,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		} else if (currentCycleId !== cycleId) {
 			setPrevCycleMsg(true);
 		}
-	}, [currentCycleId, cycleId]);
+	}, [currentCycleId, cycleId, props.userSelectedCycle]);
 
 	const backUrlNavigation = () => {
 		const backUrl = JSON.parse(getLocalStorageItem('backUrl') || '{}');
