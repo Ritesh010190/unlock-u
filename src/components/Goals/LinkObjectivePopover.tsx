@@ -6,6 +6,7 @@ import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../con
 import _ from 'lodash';
 import { Enums } from '../../config/enums';
 import { NoSearchRecord } from '../Admin/CommonComponent/NoSearchRecord';
+import { getLocalStorageItem } from '../../services/StorageService';
 
 export const LinkObjectivePopover: React.FC<any> = (props) => {
 	const {
@@ -31,6 +32,7 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 		selected: null,
 		totalCount: 0,
 	});
+	const cycleId: any = getLocalStorageItem('cycleId') || 0;
 	const [linkObjectiveLoading, setlinkObjectiveLoading] = useState<boolean>(false);
 	useEffect(() => {
 		if (isLinkObjectiveInitiated === false && linkObjectiveOpen === true) {
@@ -81,7 +83,7 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 		let apiRes;
 		if (userData) {
 			apiRes = await props.getLinkObjectiveData(
-				'?searchEmployeeId=' + userData.employeeId + '&searchEmployeeCycleId=' + userData.cycleId
+				'?searchEmployeeId=' + userData.employeeId + '&searchEmployeeCycleId=' + cycleId
 			);
 		} else {
 			apiRes = await props.getLinkObjectiveData('');
