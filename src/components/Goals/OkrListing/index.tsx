@@ -1402,7 +1402,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				startValue: contributorDetail.startValue,
 				metricId: contributorDetail.metricId,
 				currencyId: contributorDetail.currencyId,
-				ObjectiveCycleId: props.userSelectedCycle.organisationCycleId,
+				ObjectiveCycleId: props.userSelectedCycle?.organisationCycleId,
 				objectiveName: contributorDetail.objectiveName,
 				TeamId: contributorDetail?.TeamId ? contributorDetail?.TeamId : 0,
 				IsSelf: true,
