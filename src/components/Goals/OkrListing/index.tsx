@@ -961,6 +961,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		setSelectedContributorDetails({
 			...selectedContributorDetails,
 			...selectedUser,
+			cycleId:cycleId,
 			goalObjectiveId: goalId,
 			goalStatusId: okrDetails?.goalStatusId || Enums.TWO,
 			goalTypeId: okrDetails?.goalTypeId,
@@ -1324,6 +1325,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				setSelectedContributorDetails({
 					...selectedContributorDetails,
 					...selectedUser,
+					cycleId:cycleId,
 					goalStatusId: okrDetails?.goalStatusId || Enums.TWO,
 					goalTypeId: okrDetails?.goalTypeId,
 					krStatusId: Enums.ONE,
