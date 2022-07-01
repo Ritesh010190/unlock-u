@@ -73,6 +73,7 @@ interface CreateKeyResultProps {
 	finalSubmitted?: Boolean;
 	listOkrResult?: any;
 	krFocus?: boolean;
+	userSelectedCycle?: any;
 }
 
 export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
@@ -105,6 +106,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		index,
 		calloutsData,
 		finalSubmitted,
+		userSelectedCycle,
 	} = props;
 	const defaultKRDateError = { error: '', helperText: '', type: '' };
 	const loginUserAvatar = getUserDetails();
@@ -561,7 +563,9 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 														getMonthDate(keyData.dueDate)
 													)}
 												</Box>
-												<Typography variant='h6'>{`${t('cycle')} ${quarterSymbol}, ${year}`}</Typography>
+												<Typography variant='h6'>{`${t('cycle')} ${userSelectedCycle?.symbol}, ${
+													userSelectedCycle?.year
+												}`}</Typography>
 											</Box>
 										</Box>
 										<Box className='okr-col4'>
