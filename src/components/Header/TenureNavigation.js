@@ -48,7 +48,7 @@ const TenureStepper = (props) => {
 			props.setPastCycles(true);
 		}
 		setSelectedCycle(stepper[activeStep]);
-		props.userSelectedCycle(stepper[activeStep]);
+		props.getUserSelectedCycle(stepper[activeStep]);
 	}, [stepper]);
 
 	return (
@@ -457,7 +457,7 @@ export default function TenureNavigation(props) {
 							updateStepper={updateStepper}
 							setPastCycles={setPastCycles}
 							setSelectedCycle={setSelectedCycle}
-							userSelectedCycle={props.userSelectedCycle}
+							getUserSelectedCycle={props.getUserSelectedCycle}
 						/>
 					)}
 					<Drawer
