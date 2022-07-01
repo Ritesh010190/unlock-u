@@ -1,5 +1,6 @@
 import React, { useRef } from 'react';
 import ReactDOM from 'react-dom';
+// import { makeStyles } from '@material-ui/core/styles';
 import DateRangePicker from 'react-bootstrap-daterangepicker';
 // you will need the css that comes with bootstrap@3. if you are using
 // a tool like webpack, you can do the following:
@@ -10,9 +11,17 @@ import { Typography, Box } from '@material-ui/core';
 import { OKRButton } from '../Common/OKRButton';
 import { CycleDropdown } from './CycleDropdown';
 
+// const useStyles = makeStyles({
+// 	customControls: {
+// 		left: 20,
+// 		top: 30,
+// 	},
+// });
+
 export default function CustomDateRangePicker(props) {
 	const myRef = useRef();
-	const divRef = useRef();
+	// const classes = useStyles();
+	// const divRef = useRef();
 	const {
 		value,
 		handleDateChange,
@@ -45,6 +54,14 @@ export default function CustomDateRangePicker(props) {
 		);
 	};
 
+	const CustomDatePickerFooter = () => {
+		return (
+			<Box id='footerComp'>
+				<span>Duration: July 1, 2022 - Sept 30, 2022</span>
+			</Box>
+		);
+	};
+
 	const onShow = (event, picker) => {
 		//const node = CustomBody();
 		//const { offsetWidth, offsetTop } = event.currentTarget;
@@ -65,7 +82,11 @@ export default function CustomDateRangePicker(props) {
 		pickerNode.insertBefore(divElement, pickerNode.firstChild);
 		ReactDOM.render(<CustomBody />, divElement);
 		//let reactNode = ReactDOM.findDOMNode(node);
-		console.log(pickerNode);
+
+		let divElement2 = document.createElement('div');
+		divElement2.id = 'durationDetailsFooter';
+		pickerNode.appendChild(divElement2, pickerNode.firstChild);
+		ReactDOM.render(<CustomDatePickerFooter />, divElement2);
 		//dataSet.daterangepicker.container[0].children = [...CustomBody(), ...dataSet.daterangepicker.container[0].children];
 		//dataSet.daterangepicker.container[0].appendChild(<CustomBody />);
 	};
@@ -73,6 +94,7 @@ export default function CustomDateRangePicker(props) {
 	const onHide = () => {
 		let pickerNode = document.querySelector('.daterangepicker');
 		pickerNode.removeChild(pickerNode.firstElementChild);
+		pickerNode.removeChild(pickerNode.lastElementChild);
 	};
 
 	return (
@@ -96,13 +118,21 @@ export default function CustomDateRangePicker(props) {
 				initialSettings={{
 					startDate: '1/1/2014',
 					endDate: '3/1/2014',
-					//autoApply: true,
-					//parentEl: '#id1',
-					//opens: 'center',
-					//drops: 'down',
+					autoApply: true,
+					parentEl: '#dateRangeTopContainer',
+					opens: 'right',
+					drops: 'down',
+					// buttonClasses: 'btn btn-sm',
+					// applyButtonClasses: 'btn-primary',
+					// cancelButtonClasses: 'btn-default',
+					locale: {
+						direction: 'custom-controls',
+						// applyLabel: 'Apply',
+						// cancelLabel: 'Cancel',
+						// weekLabel: 'W',
+					},
 				}}
 			>
-				{/* <button>Click Me To Open Picker!</button> */}
 				<input type='text' className='form-control' />
 			</DateRangePicker>
 		</div>

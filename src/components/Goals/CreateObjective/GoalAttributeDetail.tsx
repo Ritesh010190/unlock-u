@@ -28,7 +28,8 @@ import { TeamsOkr } from '../TeamsOkr/TeamsOkr';
 import { CallOutTooltip } from '../../OkrAction/CallOutTooltip';
 import { calloutsDataForObjective, defaultCalloutProps } from '../../../config/constant';
 import { ErrorIcon } from '../../../config/svg/formElementIcons';
-import CustomDateRangePicker from '../../Common/CustomDateRangePicker';
+// import CustomDateRangePicker from '../../Common/CustomDateRangePicker';
+import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
 
 export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const {
@@ -1668,8 +1669,12 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 						</Box>
 						<Box className='drawer-input-field drawer-date-field helperText-bottom'>
 							<FormLabel component='legend'>{t('setATimeframe')}</FormLabel>
-							<CustomDateRangePicker />
+							<ReactDateRangePicker />
 						</Box>
+						{/* <Box id='dateRangeTopContainer' className='drawer-input-field drawer-date-field helperText-bottom'>
+							<FormLabel component='legend'>{t('setATimeframe')}</FormLabel>
+							<CustomDateRangePicker />
+						</Box> */}
 						{!goalsAttribute.isPrivate && (
 							<Box className='drawer-input-field link-objective pos-rel'>
 								<Box
