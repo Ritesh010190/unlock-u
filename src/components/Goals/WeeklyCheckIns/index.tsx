@@ -30,6 +30,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const [directReporteesLoaded, setDirectReporteesLoaded] = useState<boolean>(false);
 	const [isEdit, setIsEdit] = useState<boolean>(false);
 	const [viewToShow, setViewToShow] = useState<string>('');
+	const [isDataSaving, setIsDataSaving] = useState<boolean>(false);
 
 	useEffect(() => {
 		setSelectedUser(userDetail);
@@ -128,15 +129,18 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	};
 
 	const handleCheckInUpdate = async (e: any) => {
+		setIsDataSaving(true);
 		let setCheckInDataCopy = [...checkInData];
-		let findBlankField = setCheckInDataCopy.filter((item: any) => (
-			!item.checkInDetails ||
-			item.checkInDetails?.trim() === '' ||
-			item.checkInDetails?.trim() === '<p></p>' ||
-			item.checkInDetails?.trim() === '<p><br></p>')
+		let findBlankField = setCheckInDataCopy.filter(
+			(item: any) =>
+				!item.checkInDetails ||
+				item.checkInDetails?.trim() === '' ||
+				item.checkInDetails?.trim() === '<p></p>' ||
+				item.checkInDetails?.trim() === '<p><br></p>'
 		).length;
 		if (findBlankField === checkInData.length) {
 			showApiMsgs(t('leastFieldError'), 'error');
+			setIsDataSaving(false);
 		} else {
 			let submitCheckIn = await props.updateCheckInData(setCheckInDataCopy);
 			if (submitCheckIn.data.status === Enums.STATUS_SUCCESS) {
@@ -144,6 +148,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 				props.isCheckinSubmitted();
 				getCheckInDates();
 				setIsEdit(false);
+				setIsDataSaving(false);
 			}
 		}
 	};
@@ -255,6 +260,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 							editCheckIn={editCheckIn}
 							isEdit={isEdit}
 							selectedUser={selectedUser}
+							isDataSaving={isDataSaving}
 						/>
 					</WeekRangeTabPanel>
 				</Box>

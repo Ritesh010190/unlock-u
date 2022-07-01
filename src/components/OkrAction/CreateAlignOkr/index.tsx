@@ -18,6 +18,7 @@ import { SearchUserPopover } from '../../Common/SearchUserPopover';
 import { USER_VIEW, HOME } from '../../../config/app-url';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
 import { getCurrentUserDetails, isCurrentCycle, GAevent } from '../../../config/utils';
+import { Enums } from '../../../config/enums';
 
 export interface CreateAlignOkrProps {
 	showAddGoalForm?: (hideShowFlag: Boolean) => void;
@@ -113,7 +114,7 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 
 	return (
 		<React.Fragment>
-			{!isLocked && !currentUser && isCurrentCycle() && (
+			{!isLocked && !currentUser && (isCurrentCycle() || props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID) &&  (
 				<Tooltip title={`${t('createandAlign')}`} arrow>
 					<Button
 						className={open || addContributorOpen ? 'add-btn active' : 'add-btn'}

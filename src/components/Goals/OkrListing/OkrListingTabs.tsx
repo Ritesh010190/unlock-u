@@ -34,14 +34,14 @@ function a11yProps(index: number) {
 }
 
 export const OkrListingTabs: React.FC<any> = (props) => {
-	const { t, tabValue, handleTabChange, userDetail, isTeamTabVisible, okrType } = props;
+	const { t, tabValue, handleTabChange, userDetail, okrType } = props;
 	return (
 		<Tabs className='okr-tabs' value={tabValue} onChange={handleTabChange} aria-label='OKR Tabs'>
 			<Tab className='my-okr-tab' icon={<ObjectiveIcon />} label={t('AllTabLabel')} value={0} {...a11yProps(0)} />
-			{isTeamTabVisible === true && (
-				<Tab disabled={okrType === 1} icon={<TeamIcon />} value={1} label={t('TeamOkrsLabel')} {...a11yProps(1)} />
-			)}
-			{userDetail.directReports === true && (
+
+			<Tab disabled={okrType === 1} icon={<TeamIcon />} value={1} label={t('TeamOkrsLabel')} {...a11yProps(1)} />
+
+			{userDetail.directReports === true || props.isFutureCycle != true && (
 				<Tab
 					disabled={okrType === 1}
 					icon={<DirectReportsIcon />}
@@ -50,35 +50,40 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 					{...a11yProps(2)}
 				/>
 			)}
-			<Tab
-				icon={<CheckInsIcon />}
-				label={
-					<>
-						<Badge
-							className='badge-icon'
-							overlap='rectangular'
-							badgeContent={props.checkInResult?.isAlert && <CheckinInfoIcon />}
-						>
-							{t('checkInsLabel')}
-						</Badge>
-					</>
-				}
-				value={3}
-				className='check-ins-tab'
-				{...a11yProps(3)}
-			/>
-			<Tab
-				className='btn-circle-white'
-				label={
-					<Tooltip title={t('orgChartLabel')} arrow>
-						<span>
-							<OrgChartIcon />
-						</span>
-					</Tooltip>
-				}
-				value={4}
-				{...a11yProps(4)}
-			/>
+			{props.isFutureCycle != true && (
+				<Tab
+					icon={<CheckInsIcon />}
+					label={
+						<>
+							<Badge
+								className='badge-icon'
+								overlap='rectangular'
+								badgeContent={props.checkInResult?.isAlert && <CheckinInfoIcon />}
+							>
+								{t('checkInsLabel')}
+							</Badge>
+						</>
+					}
+					value={3}
+					className='check-ins-tab'
+					{...a11yProps(3)}
+				/>
+			)}
+			{props.isFutureCycle != true && (
+				<Tab
+					className='btn-circle-white'
+					label={
+						<Tooltip title={t('orgChartLabel')} arrow>
+							<span>
+								<OrgChartIcon />
+							</span>
+						</Tooltip>
+					}
+					value={4}
+					{...a11yProps(4)}
+				/>
+			)}
 		</Tabs>
+
 	);
 };

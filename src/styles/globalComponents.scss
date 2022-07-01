@@ -744,3 +744,30 @@
 		//min-height: calc(100vh - 124px);
 	}
 }
+/**back to main link**/
+.back-to-main {
+	padding-bottom: 0.625em;
+	a {
+		color: $color-primary1;
+		font-style: normal;
+		margin-right: 0.625em;
+		svg {
+			display: inline-block;
+			vertical-align: middle;
+			margin-top: -2px;
+			margin-right: 3px;
+			width: 16px;
+			height: 16px;
+			path {
+				fill: $color-primary1;
+			}
+		}
+	}
+	p {
+		color: rgba($color-primary2, 0.5);
+	}
+	&.future-cycle-back {
+		padding-bottom: 0;
+		margin-top: 1.25em;
+	}
+}
