@@ -893,8 +893,8 @@ export const Goals: React.FC<any> = (props) => {
 						tabZeroOnTeamCreateObjecive={tabZeroOnTeamCreateObjecive}
 						setTabZeroOnTeamCreateObjecive={setTabZeroOnTeamCreateObjecive}
 						isFutureCycle={
-							props.userSelectedCycle?.cycleStatus === Enums.PAST_CYCLE_ID ||
-							props.userSelectedCycle?.cycleStatus === Enums.CURRENT_CYCLE_ID
+							(props.userSelectedCycle && props.userSelectedCycle?.cycleStatus === Enums.PAST_CYCLE_ID) ||
+							(props.userSelectedCycle && props.userSelectedCycle?.cycleStatus === Enums.CURRENT_CYCLE_ID)
 								? false
 								: true
 						}
