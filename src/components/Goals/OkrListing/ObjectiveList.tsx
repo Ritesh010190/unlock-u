@@ -121,18 +121,19 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	useEffect(() => {
 		if (userDetail) {
 			if (!getLocalStorageItem('cycleDetail')) {
-				getCycleDetails(`organisationId=${userDetail.organisationId}`).then((resp: any) => {
-					if (resp.status === 200) {
-						try {
-							if (resp.data.entity && resp.data.entity.cycleStart === 'Active') {
-								setLocalStorageItem('cycleDetail', JSON.stringify(resp.data.entity));
-								setOrganizationCycle(resp.data.entity);
-							} else if (resp.data.entity && resp.data.entity.cycleStart === 'InActive') {
-								showErrorPopup();
-							}
-						} catch (err) {}
-					}
-				});
+				getCycleDetails &&
+					getCycleDetails(`organisationId=${userDetail.organisationId}`).then((resp: any) => {
+						if (resp.status === 200) {
+							try {
+								if (resp.data.entity && resp.data.entity.cycleStart === 'Active') {
+									setLocalStorageItem('cycleDetail', JSON.stringify(resp.data.entity));
+									setOrganizationCycle(resp.data.entity);
+								} else if (resp.data.entity && resp.data.entity.cycleStart === 'InActive') {
+									showErrorPopup();
+								}
+							} catch (err) {}
+						}
+					});
 			} else {
 				const cycleList = JSON.parse(getLocalStorageItem('cycleDetail') || '{}');
 				setOrganizationCycle(cycleList);
