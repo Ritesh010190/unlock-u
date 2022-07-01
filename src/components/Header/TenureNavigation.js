@@ -351,7 +351,7 @@ export default function TenureNavigation(props) {
 						json.active =
 							navId && navId === `${idx + 1}${item.year}`
 								? true
-								: q.organisationCycleId === parseInt(cycleId)
+								: cycleId && q.organisationCycleId === parseInt(cycleId)
 									? q.isCurrentQuarter
 									: false;
 						json.label = `${q.symbol} ${item.year}`;
