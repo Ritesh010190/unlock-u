@@ -156,7 +156,7 @@ export const Goals: React.FC<any> = (props) => {
 					props.getRecentContributordDetail(data, false);
 				}
 				!currentUser && fetchIfTeamVisible();
-				!currentUser && props.isCheckinSubmitted();
+				// !currentUser && props.isCheckinSubmitted();
 				props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
 
 				//==== check is highlightGoal is set and goal is exits in the list
@@ -819,8 +819,9 @@ export const Goals: React.FC<any> = (props) => {
 		}
 	};
 	useEffect(() => {
-		if (props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID && !currentUser) {
+		if (props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID && !currentUser && !alreadyShown) {
 			setOpenDialog(true);
+			setAlreadyShown(true);
 			setTimeout(() => {
 				setOpenDialog(false);
 			}, 3000);
