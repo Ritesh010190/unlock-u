@@ -11,6 +11,7 @@ import AlertDialog from '../../../Common/Dialog';
 import { getCurrentUserDetails, getTime } from '../../../../config/utils';
 import { AddText } from '../AddText';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../../services/StorageService';
+import { Enums } from '../../../../config/enums';
 
 export const Tasks: React.FC<any> = (props) => {
 	const {
@@ -80,7 +81,7 @@ export const Tasks: React.FC<any> = (props) => {
 	useEffect(() => {
 		if (currentCycleId === selectedCycleId) {
 			setReadOnlyCfr(false)
-		} else if (currentCycleId !== selectedCycleId) {
+		} else if (currentCycleId !== selectedCycleId && props.userSelectedCycle?.cycleStatus !== Enums.FUTURE_CYCLE_ID) {
 			setReadOnlyCfr(true)
 		}
 	}, [currentCycleId, selectedCycleId])

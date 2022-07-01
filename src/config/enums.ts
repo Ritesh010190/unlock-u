@@ -70,6 +70,11 @@ export enum Enums {
 	CHECKED_IN_MISSED = 1,
 	CHECKED_IN_NO_DATA = 4,
 
+	/** Cycle Status */
+	FUTURE_CYCLE_ID = 3,
+	CURRENT_CYCLE_ID = 2,
+	PAST_CYCLE_ID = 1,
+
 	/** SignalR Topics*/
 	topicAddContributor = 'TopicAddContributor',
 	topicDeleteOKR = 'TopicDeleteOKR',
