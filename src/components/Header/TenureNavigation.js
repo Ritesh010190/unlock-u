@@ -360,6 +360,7 @@ export default function TenureNavigation(props) {
 						json.endDate = q.endDate;
 						json.startDate = q.startDate;
 						json.cycleStatus = q.cycleStatus;
+						json.symbol = q.symbol;
 						//json.hide = q.organisationCycleId > currentCycleId ? true : false;
 						updatedDetail = [...updatedDetail, json];
 						// }

@@ -4,6 +4,7 @@ import { Box, Tab, Tabs, Badge } from '@material-ui/core';
 import { ObjectiveIcon, DirectReportsIcon, TeamIcon } from '../../../config/svg/MyGoalSvg';
 import { checkPermission } from '../../../config/rolePermission';
 import { feedbackModule } from '../../Admin/AdminConstant';
+import { Enums } from '../../../config/enums';
 
 export const AlignmentMapTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;
@@ -83,7 +84,7 @@ export const AlignmentMapTabs: React.FC<any> = (props) => {
 				{...a11yProps(1)}
 			/>
 
-			{userDetail.directReports === true && (
+			{props.userSelectedCycle?.cycleStatus !== Enums.FUTURE_CYCLE_ID && userDetail.directReports === true && (
 				<Tab
 					icon={<DirectReportsIcon />}
 					label={t('DirectReportsLable')}
