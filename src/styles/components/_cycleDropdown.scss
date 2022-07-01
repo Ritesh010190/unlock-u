@@ -58,7 +58,7 @@
 		}
 
 		.MuiCollapse-entered {
-			border-bottom: 1px solid rgba(215, 215, 215, 0.5);
+			border-bottom: 1px solid $color-hover;
 		}
 		.MuiExpansionPanelDetails-root {
 			padding: 0;
@@ -66,7 +66,7 @@
 				width: 100%;
 				padding: 0;
 				.MuiListItem-button {
-					padding: 0.25em 1.5em 0.25em 3.4em;
+					padding: 0.25em 1.25em 0.25em 3.4em;
 					min-height: 40px;
 					&:hover {
 						background: none;
@@ -87,7 +87,7 @@
 						svg {
 							width: 12px;
 							height: 12px;
-							margin-left: 5px;
+							margin-left: 8px;
 							margin-top: 4px;
 						}
 					}
