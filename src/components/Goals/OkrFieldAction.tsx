@@ -40,18 +40,19 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 	useEffect(() => {
 		if (userDetail) {
 			if (!getLocalStorageItem('cycleDetail')) {
-				getCycleDetails(`organisationId=${userDetail.organisationId}`).then((resp: any) => {
-					if (resp.status === 200) {
-						try {
-							if (resp.data.entity && resp.data.entity.cycleStart === 'Active') {
-								setLocalStorageItem('cycleDetail', JSON.stringify(resp.data.entity));
-								setOrganizationCycle(resp.data.entity);
-							} else if (resp.data.entity && resp.data.entity.cycleStart === 'InActive') {
-								showErrorPopup();
-							}
-						} catch (err) {}
-					}
-				});
+				getCycleDetails &&
+					getCycleDetails(`organisationId=${userDetail.organisationId}`).then((resp: any) => {
+						if (resp.status === 200) {
+							try {
+								if (resp.data.entity && resp.data.entity.cycleStart === 'Active') {
+									setLocalStorageItem('cycleDetail', JSON.stringify(resp.data.entity));
+									setOrganizationCycle(resp.data.entity);
+								} else if (resp.data.entity && resp.data.entity.cycleStart === 'InActive') {
+									showErrorPopup();
+								}
+							} catch (err) {}
+						}
+					});
 			} else {
 				const cycleList = JSON.parse(getLocalStorageItem('cycleDetail') || '{}');
 				setOrganizationCycle(cycleList);
@@ -64,17 +65,16 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 					}
 				}
 			}
-			
 		}
 	}, []);
 
 	useEffect(() => {
 		if (currentCycleId === selectedCycleId) {
-			setReadOnlyCfr(false)
+			setReadOnlyCfr(false);
 		} else if (currentCycleId !== selectedCycleId && props.userSelectedCycle?.cycleStatus !== Enums.FUTURE_CYCLE_ID) {
-			setReadOnlyCfr(true)
+			setReadOnlyCfr(true);
 		}
-	}, [currentCycleId, selectedCycleId])
+	}, [currentCycleId, selectedCycleId]);
 
 	const showErrorPopup = () => {
 		if (getLocalStorageItem('LoginAs') === 'user') {
@@ -144,7 +144,9 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 							title={'Edit'}
 							handleClick={(e: any) => handleListAction(e, okr, kr, type)}
 						/>
-					) : readOnlyCfr ? <></> : null}
+					) : readOnlyCfr ? (
+						<></>
+					) : null}
 					{!peopleViewActions && !isOnlyEdit && !readOnlyCfr ? (
 						<OKRButton
 							className={`edit-btn ${keyData.edit ? 'edit-active' : ''} `}
@@ -153,7 +155,9 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 							title={'Edit'}
 							handleClick={(e: any) => handleListAction(e, okr, kr, type)}
 						/>
-					) : readOnlyCfr ? <></> : null}
+					) : readOnlyCfr ? (
+						<></>
+					) : null}
 					{!peopleViewActions && !isOnlyEdit && !readOnlyCfr ? (
 						<OKRButton
 							className={settingBtnclassName ? settingBtnclassName : 'settings-btn'}
@@ -172,7 +176,9 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 								}
 							}}
 						/>
-					) : readOnlyCfr ? <></> : null}
+					) : readOnlyCfr ? (
+						<></>
+					) : null}
 					<OKRButton
 						className={`task-btn`}
 						id={`task-btn-${id}`}
