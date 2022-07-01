@@ -175,6 +175,8 @@ const mapStateToProps = (state) => {
 		getConversationStatus: state.cfrReducer.getConversationStatus,
 		appDrawerInfo: state.signalRReducer.appDrawerInfo,
 		showRefreshOptionSnackBar: state.signalRReducer.showRefreshOptionSnackBar,
+		userSelectedCycle: state.commonReducer.userSelectedCycle,
+		cycleIdDetails: state.commonReducer.cycleIdDetails,
 	};
 };
 
