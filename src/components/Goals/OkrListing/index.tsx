@@ -87,7 +87,6 @@ export const OkrListing: React.FC<any> = (props) => {
 		setArchiveMyGoalList,
 		scrollTo,
 		setHighlightGoalId,
-		isTeamTabVisible,
 		addAlignmentFilter,
 		listOkrResult,
 		cardDashboard,
@@ -2066,7 +2065,6 @@ export const OkrListing: React.FC<any> = (props) => {
 								t={t}
 								okrType={okrType}
 								handleTabChange={handleTabChange}
-								isTeamTabVisible={isTeamTabVisible}
 								tabValue={tabValue}
 								userDetail={userDetail}
 								{...props}

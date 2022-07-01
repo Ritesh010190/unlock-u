@@ -195,7 +195,7 @@ export const currentCycleIdObject = (payload) => ({
 	payload,
 });
 
-export const userSelectedCycle = (payload) => ({
+export const getUserSelectedCycle = (payload) => ({
 	type: actionTypes.USER_SELECTED_CYCLE,
 	payload,
 });
