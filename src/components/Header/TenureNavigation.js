@@ -583,10 +583,10 @@ export default function TenureNavigation(props) {
 														key={`navigation-${idx}`}
 														expanded={
 															selectedCycle &&
-															selectedCycle.organisationCycleId &&
-															keys.quarterDetails.find(
-																(item) => item.organisationCycleId === selectedCycle.organisationCycleId
-															)
+																selectedCycle.organisationCycleId &&
+																keys.quarterDetails.find(
+																	(item) => item.organisationCycleId === selectedCycle.organisationCycleId
+																) ? true : expanded === keys
 														}
 														onChange={handleChange(keys)}
 														id={`navigation-${idx}`}
