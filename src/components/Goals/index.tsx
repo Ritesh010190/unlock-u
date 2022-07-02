@@ -898,6 +898,7 @@ export const Goals: React.FC<any> = (props) => {
 								? false
 								: true
 						}
+						isPastCycle={props?.userSelectedCycle?.cycleStatus === Enums.PAST_CYCLE_ID}
 					/>
 				</Box>
 			</Box>
