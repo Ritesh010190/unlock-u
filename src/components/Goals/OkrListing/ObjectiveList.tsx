@@ -86,7 +86,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		saveAndEditObjectiveAndKr,
 		myArchiveGoalList,
 		setArchiveMyGoalList,
-		getCycleDetails,
+		isPastCycle,
 	} = props;
 
 	const [newKeyList, setNewKeyList] = useState<any>([]);
@@ -112,60 +112,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	const [currentTab, setCurrentTab] = useState<string>('');
 	const [isCfrUpdated, setIsCfrUpdated] = useState<boolean>(false);
 	const [modalCfrData, setModalCfrData] = useState<any>({ type: 1, okr: {}, kr: {} });
-	const [organizationCycle, setOrganizationCycle] = useState([]);
-	const [currentCycleId1, setCurrentCycleId1] = useState(0);
-	const [modalProps, setModalProps] = useState({ open: false, message: '' });
-	const selectedCycleId = parseInt(localStorage.getItem('cycleId') || '');
-	const [readOnlyCfr, setReadOnlyCfr] = useState<boolean>(false);
-
-	useEffect(() => {
-		if (userDetail) {
-			if (!getLocalStorageItem('cycleDetail')) {
-				getCycleDetails &&
-					getCycleDetails(`organisationId=${userDetail.organisationId}`).then((resp: any) => {
-						if (resp.status === 200) {
-							try {
-								if (resp.data.entity && resp.data.entity.cycleStart === 'Active') {
-									setLocalStorageItem('cycleDetail', JSON.stringify(resp.data.entity));
-									setOrganizationCycle(resp.data.entity);
-								} else if (resp.data.entity && resp.data.entity.cycleStart === 'InActive') {
-									showErrorPopup();
-								}
-							} catch (err) {}
-						}
-					});
-			} else {
-				const cycleList = JSON.parse(getLocalStorageItem('cycleDetail') || '{}');
-				setOrganizationCycle(cycleList);
-				if (cycleList) {
-					const cycleDetails = cycleList.cycleDetails.find((item: any) => item.isCurrentYear);
-					if (cycleDetails) {
-						const currentDetail = cycleDetails.quarterDetails.find((item: any) => item.isCurrentQuarter);
-						const { organisationCycleId } = currentDetail;
-						setCurrentCycleId1(organisationCycleId);
-					}
-				}
-			}
-			
-		}
-	}, []);
-
-	useEffect(() => {
-		if (currentCycleId1 === selectedCycleId) {
-			setReadOnlyCfr(false)
-		} else if (currentCycleId1 !== selectedCycleId && props.userSelectedCycle?.cycleStatus !== Enums.FUTURE_CYCLE_ID) {
-			setReadOnlyCfr(true)
-		}
-	}, [currentCycleId1, selectedCycleId])
-
-	const showErrorPopup = () => {
-		if (getLocalStorageItem('LoginAs') === 'user') {
-			setModalProps({
-				open: true,
-				message: t('notStardedCycle'),
-			});
-		}
-	};
 
 	useEffect(() => {
 		props.setCfrOpened && props.setCfrOpened(openCFR);
@@ -1039,7 +985,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											</Box>
 										)}
 
-										{readOnlyCfr && 
+										{isPastCycle && 
 											<OkrFieldActions
 												handleListAction={handleListAction}
 												showGoalAndKrAttribute={showGoalAndKrAttribute}
@@ -1440,7 +1386,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															/>
 														)}
 
-														{readOnlyCfr &&
+														{isPastCycle &&
 															<OkrFieldActions
 																openCFR={openCFR}
 																setOpenCFR={setOpenCFR}
