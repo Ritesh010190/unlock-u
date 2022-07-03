@@ -130,7 +130,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							} else if (resp.data.entity && resp.data.entity.cycleStart === 'InActive') {
 								showErrorPopup();
 							}
-						} catch (err) {}
+						} catch (err) { }
 					}
 				});
 			} else {
@@ -145,7 +145,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 					}
 				}
 			}
-			
+
 		}
 	}, []);
 
@@ -500,22 +500,22 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		const updatedOkr =
 			data && data?.contributors && data?.myGoalsDetails
 				? {
-						...data,
-						contributors: data.contributors.filter(
-							(item: any) => !item.isSource && item.employeeId !== userDetail.employeeId
-						),
-						myGoalsDetails:
-							data?.myGoalsDetails.length > 0
-								? data?.myGoalsDetails.map((item: any) => {
-										return {
-											...item,
-											contributors: item.contributors.filter(
-												(items: any) => !items.isSource && items.employeeId !== userDetail.employeeId
-											),
-										};
-								  })
-								: [],
-				  }
+					...data,
+					contributors: data.contributors.filter(
+						(item: any) => !item.isSource && item.employeeId !== userDetail.employeeId
+					),
+					myGoalsDetails:
+						data?.myGoalsDetails.length > 0
+							? data?.myGoalsDetails.map((item: any) => {
+								return {
+									...item,
+									contributors: item.contributors.filter(
+										(items: any) => !items.isSource && items.employeeId !== userDetail.employeeId
+									),
+								};
+							})
+							: [],
+				}
 				: data;
 		updatedOkr.objectiveCycleId = currentCycleId;
 		if (saveType === 2) {
@@ -604,12 +604,12 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				const newList =
 					newKeyListFiltered && newKeyListFiltered.length > 0
 						? newKeyListFiltered.map((element: any, index: number) => {
-								element.contributors.map((ele: any) => {
-									ele.krStatusId = Enums.KR_STATUS_PENDING;
-									return ele;
-								});
-								return element;
-						  })
+							element.contributors.map((ele: any) => {
+								ele.krStatusId = Enums.KR_STATUS_PENDING;
+								return ele;
+							});
+							return element;
+						})
 						: [];
 				const updatedDetails = { ...okr, myGoalsDetails: [...okr.myGoalsDetails, ...newList] };
 				if (
@@ -916,7 +916,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	const checkOkrOwner = (okr: any) => {
 		return okr.teamId === Enums.ZERO && okr?.employeeId === userDetail?.employeeId;
 	};
-	
+
 	return (
 		<Fragment>
 			<Box
@@ -925,11 +925,11 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				{...provided.dragHandleProps}
 				className={
 					(getLocalStorageItem('goalType') && okr.goalObjectiveId === highlightGoalId) ||
-					okr.goalObjectiveId === highlightTeamsOkrId
+						okr.goalObjectiveId === highlightTeamsOkrId
 						? 'my-obj-listing-content obj-listing-content newly-highlighted'
 						: maxObjectiveId && okr.goalObjectiveId > maxObjectiveId
-						? 'newly-highlighted my-obj-listing-content obj-listing-content'
-						: 'my-obj-listing-content obj-listing-content'
+							? 'newly-highlighted my-obj-listing-content obj-listing-content'
+							: 'my-obj-listing-content obj-listing-content'
 				}
 				key={`okr${okr.goalObjectiveId}`}
 				id={`my-okr-${okr.goalObjectiveId}`}
@@ -1038,27 +1038,11 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											</Box>
 										)}
 
-										{readOnlyCfr && 
-											<OkrFieldActions
-												handleListAction={handleListAction}
-												showGoalAndKrAttribute={showGoalAndKrAttribute}
-												showEditLoader={showEditLoader}
-												okr={okr}
-												openCFR={openCFR}
-												setOpenCFR={setOpenCFR}
-												handleCfrOpen={handleCfrOpen}
-												type={1}
-												settingBtnclassName={
-													!checkMandatoryFieldforObjective(okr) && finalSubmitted
-														? 'settings-btn settings-btn-error'
-														: 'settings-btn'
-												}
-												{...props}
-											/>}
 
-										{checkIfOkrList() &&
-										findKrStatusPending(okr) &&
-										(checkOkrOwner(okr) || checkTeamIdAndOwner(okr) || checkTeamIdAndCreatedBy(okr)) ? (
+
+										{(checkIfOkrList() &&
+											findKrStatusPending(okr) &&
+											(checkOkrOwner(okr) || checkTeamIdAndOwner(okr) || checkTeamIdAndCreatedBy(okr)) || readOnlyCfr) ? (
 											<OkrFieldActions
 												handleListAction={handleListAction}
 												showGoalAndKrAttribute={showGoalAndKrAttribute}
@@ -1077,12 +1061,30 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											/>
 										) : (
 											checkIfOkrList() &&
-											findKrStatusPending(okr) &&
-											(checkOkrOwner(okr) ||
-												checkTeamIdAndOwner(okr) ||
-												(okr.teamId !== Enums.ZERO && checkCanAddKr(okr, null)) ||
-												checkTeamIdAndCreatedBy(okr)) && (
-													<OkrFieldActions
+												findKrStatusPending(okr) &&
+												(checkOkrOwner(okr) ||
+													checkTeamIdAndOwner(okr) ||
+													(okr.teamId !== Enums.ZERO && checkCanAddKr(okr, null)) ||
+													checkTeamIdAndCreatedBy(okr)) ? (
+												<OkrFieldActions
+													handleListAction={handleListAction}
+													showGoalAndKrAttribute={showGoalAndKrAttribute}
+													showEditLoader={showEditLoader}
+													okr={okr}
+													type={1}
+													settingBtnclassName={
+														!checkMandatoryFieldforObjective(okr) && finalSubmitted
+															? 'settings-btn settings-btn-error'
+															: 'settings-btn'
+													}
+													{...props}
+													openCFR={openCFR}
+													setOpenCFR={setOpenCFR}
+													handleCfrOpen={handleCfrOpen}
+												/>
+											) : currentUser && (
+												<OkrFieldActions
+													peopleViewActions={true}
 													handleListAction={handleListAction}
 													showGoalAndKrAttribute={showGoalAndKrAttribute}
 													showEditLoader={showEditLoader}
@@ -1099,26 +1101,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													handleCfrOpen={handleCfrOpen}
 												/>
 											)
-										)}
-
-										{currentUser && (
-											<OkrFieldActions
-												peopleViewActions={true}
-												handleListAction={handleListAction}
-												showGoalAndKrAttribute={showGoalAndKrAttribute}
-												showEditLoader={showEditLoader}
-												okr={okr}
-												type={1}
-												settingBtnclassName={
-													!checkMandatoryFieldforObjective(okr) && finalSubmitted
-														? 'settings-btn settings-btn-error'
-														: 'settings-btn'
-												}
-												{...props}
-												openCFR={openCFR}
-												setOpenCFR={setOpenCFR}
-												handleCfrOpen={handleCfrOpen}
-											/>
 										)}
 									</Box>
 								</Box>
@@ -1143,11 +1125,11 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									contributorDetails={
 										okr.contributors && okr.contributors.length && !okr.isCoach
 											? okr.contributors
-													.slice(1, okr.contributors.length)
-													.filter((items: any) => items.goalStatusId === Enums.KR_STATUS_ACCEPTED)
+												.slice(1, okr.contributors.length)
+												.filter((items: any) => items.goalStatusId === Enums.KR_STATUS_ACCEPTED)
 											: okr.isCoach
-											? okr.contributors
-											: []
+												? okr.contributors
+												: []
 									}
 									okr={okr}
 									addButtonClassName='add-btn grey-out-section'
@@ -1170,11 +1152,11 @@ export const ObjectiveList: React.FC<any> = (props) => {
 								<Box className='date-settings'>
 									<Box className='calender-date' id={`cal-date-${okr.goalObjectiveId}`} onClick={handleUserClickOnCard}>
 										{checkIfOkrList() &&
-										findKrStatusPending(okr) &&
-										(checkOkrOwner(okr) ||
-											checkTeamIdAndOwner(okr) ||
-											(okr.teamId !== Enums.ZERO && checkCanAddKr(okr, null)) ||
-											checkTeamIdAndCreatedBy(okr)) ? (
+											findKrStatusPending(okr) &&
+											(checkOkrOwner(okr) ||
+												checkTeamIdAndOwner(okr) ||
+												(okr.teamId !== Enums.ZERO && checkCanAddKr(okr, null)) ||
+												checkTeamIdAndCreatedBy(okr)) ? (
 											<DatePicker
 												currentCycleEndDate={currentCycleEndDate}
 												durationCycleDetail={props.durationCycleDetail}
@@ -1204,7 +1186,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												error={''}
 												helperText={''}
 												format='MMM d'
-												handleKeyboardButtonClick={() => {}}
+												handleKeyboardButtonClick={() => { }}
 												disableToolbar={false}
 												handleEndOfMonthDateSelection={null}
 												isAnyDrawerOpened={() => props.isAnyDrawerOpened()}
@@ -1350,8 +1332,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																/>
 															</Fragment>
 														) : kr.isContributor &&
-														  userDetail &&
-														  kr.contributors[0].employeeId !== userDetail.employeeId ? (
+															userDetail &&
+															kr.contributors[0].employeeId !== userDetail.employeeId ? (
 															<Fragment>
 																<OKRButton
 																	className='alignment-btn'
@@ -1390,11 +1372,11 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																</Box>
 															</Box>
 														) : (
-															checkIfOkrList() &&
-															(kr?.owner === userDetail?.employeeId ||
-																checkTeamIdAndCreatedBy(okr) ||
-																checkCanAddKr(okr, kr)) && (
-																	<OkrFieldActions
+															(checkIfOkrList() &&
+																(kr?.owner === userDetail?.employeeId ||
+																	checkTeamIdAndCreatedBy(okr) ||
+																	checkCanAddKr(okr, kr)) || readOnlyCfr) ? (
+																<OkrFieldActions
 																	openCFR={openCFR}
 																	setOpenCFR={setOpenCFR}
 																	handleCfrOpen={handleCfrOpen}
@@ -1411,48 +1393,32 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																			: 'settings-btn'
 																	}
 																/>
-															)
+															) :
+																currentUser && (
+																	<OkrFieldActions
+																		peopleViewActions={true}
+																		openCFR={openCFR}
+																		setOpenCFR={setOpenCFR}
+																		handleCfrOpen={handleCfrOpen}
+																		handleListAction={handleListAction}
+																		showGoalAndKrAttribute={showGoalAndKrAttribute}
+																		showEditLoader={showEditLoader}
+																		okr={okr}
+																		kr={kr}
+																		type={2}
+																		{...props}
+																		settingBtnclassName={
+																			!checkMandatoryFieldforKR(kr) && finalSubmitted
+																				? 'settings-btn settings-btn-error'
+																				: 'settings-btn'
+																		}
+																	/>
+																)
+
 														)}
 
-														{currentUser && (
-															<OkrFieldActions
-																peopleViewActions={true}
-																openCFR={openCFR}
-																setOpenCFR={setOpenCFR}
-																handleCfrOpen={handleCfrOpen}
-																handleListAction={handleListAction}
-																showGoalAndKrAttribute={showGoalAndKrAttribute}
-																showEditLoader={showEditLoader}
-																okr={okr}
-																kr={kr}
-																type={2}
-																{...props}
-																settingBtnclassName={
-																	!checkMandatoryFieldforKR(kr) && finalSubmitted
-																		? 'settings-btn settings-btn-error'
-																		: 'settings-btn'
-																}
-															/>
-														)}
 
-														{readOnlyCfr &&
-															<OkrFieldActions
-																openCFR={openCFR}
-																setOpenCFR={setOpenCFR}
-																handleCfrOpen={handleCfrOpen}
-																handleListAction={handleListAction}
-																showGoalAndKrAttribute={showGoalAndKrAttribute}
-																showEditLoader={showEditLoader}
-																okr={okr}
-																kr={kr}
-																type={2}
-																{...props}
-																settingBtnclassName={
-																	!checkMandatoryFieldforKR(kr) && finalSubmitted
-																		? 'settings-btn settings-btn-error'
-																		: 'settings-btn'
-																}
-															/>}
+
 													</Box>
 												</Box>
 												{props.readOnlyView === true ? (
@@ -1492,8 +1458,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															okr?.goalTypeId === 0
 																? t('noGoalTypeContributor')
 																: kr.metricId === 0
-																? t('noMetricContributor')
-																: ''
+																	? t('noMetricContributor')
+																	: ''
 														}
 														buttonType={okr?.goalTypeId === 0 || kr.metricId === 0 ? 'disableButtonTooltip' : ''}
 														isButtonDisable={okr?.goalTypeId === 0 || kr.metricId === 0}
@@ -1517,9 +1483,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															kr.contributors && kr.contributors.length && okr.goalStatusId === Enums.GOAL_STATUS_PUBLIC
 																? kr.contributors.filter((itemKR: any) => !itemKR.isSource)
 																: okr.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
-																  okr.goalStatusId === Enums.GOAL_STATUS_ARCHIVE
-																? kr.contributors.filter((itemKR: any) => !itemKR.isSource)
-																: []
+																	okr.goalStatusId === Enums.GOAL_STATUS_ARCHIVE
+																	? kr.contributors.filter((itemKR: any) => !itemKR.isSource)
+																	: []
 														}
 														kr={kr}
 														addButtonClassName='grey-out-section'
@@ -1536,8 +1502,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															okr?.goalTypeId === 0
 																? t('noGoalTypeContributor')
 																: kr.metricId === 0
-																? t('noMetricContributor')
-																: ''
+																	? t('noMetricContributor')
+																	: ''
 														}
 														buttonType={okr?.goalTypeId === 0 || kr.metricId === 0 ? 'disableButtonTooltip' : ''}
 														isButtonDisable={okr?.goalTypeId === 0 || kr.metricId === 0}
@@ -1560,11 +1526,11 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												<Box className='date-settings'>
 													<Box className='calender-date' id={`cal-date-${kr.goalKeyId}`}>
 														{checkIfOkrList() &&
-														kr.keyDescription &&
-														kr.keyDescription.trim() !== '' &&
-														(kr?.owner === userDetail?.employeeId ||
-															checkTeamIdAndCreatedBy(okr) ||
-															checkCanAddKr(okr, kr)) ? (
+															kr.keyDescription &&
+															kr.keyDescription.trim() !== '' &&
+															(kr?.owner === userDetail?.employeeId ||
+																checkTeamIdAndCreatedBy(okr) ||
+																checkCanAddKr(okr, kr)) ? (
 															<DatePicker
 																id={'kr-due-date'}
 																value={kr.dueDate}
@@ -1584,7 +1550,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																name={''}
 																showLabel={true}
 																minDate={
-																	new Date(kr.startDate || new Date()) > (new Date()) ? 
+																	new Date(kr.startDate || new Date()) > (new Date()) ?
 																		new Date(kr.startDate || new Date()) : (new Date())
 																}
 																maxDate={new Date(kr.dueDate || new Date())}
@@ -1593,7 +1559,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																format='MMM d'
 																disableToolbar={false}
 																durationCycleDetail={props.durationCycleDetail}
-																handleEndOfMonthDateSelection={(details: any) => {}}
+																handleEndOfMonthDateSelection={(details: any) => { }}
 																isAnyDrawerOpened={() => props.isAnyDrawerOpened()}
 																appDrawerInfo={props.appDrawerInfo}
 															/>
@@ -1728,9 +1694,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									<Typography>{t('orLabel')}</Typography>
 								</Fragment>
 							) : showArchiveList &&
-							  okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE &&
-							  okr?.isLastStatusDraft &&
-							  !isLocked ? (
+								okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE &&
+								okr?.isLastStatusDraft &&
+								!isLocked ? (
 								<Fragment>
 									<OKRButton
 										className='btn-link draft-btn'
