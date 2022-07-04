@@ -43,6 +43,7 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 	const anchorRef = useRef<HTMLButtonElement>(null);
 
 	const onHandleAddUserClick = (event: any) => {
+		process.env.REACT_APP_ENV === "trial" && GAevent('TeamOKRCreation', 'Clicked Create Team OKR', 'Contribute to a Team or Colleague');
 		setCustomStyle(false);
 		setAddContributorAnchorEl(addContributorAnchorEl ? null : anchorEl || event.currentTarget);
 		setAddContributorOpen(true);
@@ -81,6 +82,7 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 	};
 
 	const scrollTo = (e: any) => {
+		process.env.REACT_APP_ENV === "trial" && GAevent('OKRCreation', 'Clicked Create OKR', 'Create a new Objective');
 		let element = document.getElementById('dashboard');
 		if (element) {
 			let eleHeight = element!.offsetHeight;
@@ -106,7 +108,7 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 		removeLocalStorageItem('showCallouts');
 	};
 	const closePopup = () => {
-		GAevent('OKRCreation', 'Clicked Create OKR', 'Create a new Objective');
+		// GAevent('OKRCreation', 'Clicked Create OKR', 'Create a new Objective');
 		setAnchorEl(null);
 		setOpen(false);
 	};

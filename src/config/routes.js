@@ -62,9 +62,9 @@ export default function AppRoutes(props) {
 		userDetail && userDetail.loggedInAs && userDetail.loggedInAs === 'Admin' ? 'admin' : 'user'
 	);
 	const location = useLocation();
-	// useEffect(() => {
-	// 	GApageView(window.location.pathname + window.location.search);
-	// }, [location.pathname]);
+	useEffect(() => {
+		process.env.REACT_APP_ENV === "trial" && GApageView(window.location.pathname + window.location.search);
+	}, [location.pathname]);
 	const switchUser = (e, type, url) => {
 		e.preventDefault();
 		removeLocalStorageItem('currentUser');
