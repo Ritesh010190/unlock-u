@@ -1151,11 +1151,22 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								</Box>
 							)}
 						</>
-					) : okr.employeeId !== userDetail.employeeId || currentUser || props.readOnlyView === true || props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID ? (
+					) : okr.employeeId !== userDetail.employeeId ||
+					  currentUser ||
+					  props.readOnlyView === true ||
+					  props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID ? (
 						<Box id={`kr-prg-${okr?.krUniqueId}`}>
-							<Typography className='kr-percentage no-cursor' style={{ color: color }}>
-								{okr?.krScore}%
-							</Typography>
+							{props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID ? (
+								<Tooltip arrow title={t('progRestricted')}>
+									<Typography className='kr-percentage' style={{ color: color }}>
+										{okr?.krScore}%
+									</Typography>
+								</Tooltip>
+							) : (
+								<Typography className='kr-percentage' style={{ color: color }}>
+									{okr?.krScore}%
+								</Typography>
+							)}
 						</Box>
 					) : (
 						<Box id={`kr-prg-${okr?.krUniqueId}`} onClick={handleToggle}>
