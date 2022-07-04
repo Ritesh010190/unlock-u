@@ -929,6 +929,8 @@
 	"duringGracePeriod": "Account for this past cycle is locked. You can only update your OKR progress",
 	"afterGracePeriod": "Your execution cycle has ended and hence account for this past cycle is locked",
 	"pastCycles": "Past Cycles",
+	"pastCycle": "Past Cycle",
+	"futureCycle":"Future Cycle",
 	"yourPastOKRsCycles": "Your past OKRs cycles",
 	"planningPeriodDes": "Users can trigger next cycle planning emails in the current cycle itself",
 	"planningPeriodLabel": "Planning Period Trigger for Emails",
