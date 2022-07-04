@@ -68,6 +68,12 @@
                             border-top-right-radius: 100%;
                         }
                     }
+                    .DateRangePicker__CalendarSelection--single{
+                        @include border-radius(100%);
+                    }
+                }
+                &.DateRangePicker__Date--weekend{
+                    background-color: transparent;
                 }
                 &.DateRangePicker__Date--is-highlighted{
                     .DateRangePicker__CalendarHighlight{
