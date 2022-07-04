@@ -635,9 +635,11 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 										{...props}
 										isUnreadFeedback={isUnreadFeedback}
 									/>
-									<Box className='goal-okr-filter alignment-map-filter'>
-										<AlignmentMapFilter viewPage={'alignmentMap'} viewName={tabButtonFilter} {...props} />
-									</Box>
+									{props.userSelectedCycle?.cycleStatus !== Enums.FUTURE_CYCLE_ID && (
+										<Box className='goal-okr-filter alignment-map-filter'>
+											<AlignmentMapFilter viewPage={'alignmentMap'} viewName={tabButtonFilter} {...props} />
+										</Box>
+									)}
 								</Fragment>
 							)}
 						</Fragment>
