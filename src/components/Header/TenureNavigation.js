@@ -545,7 +545,7 @@ export default function TenureNavigation(props) {
 																						id={`tenure-${quarter.symbol}${keys.year}${qid}`}
 																					>
 																						<ListItemText
-																							primary={`${quarter.symbol} ${keys.year}`}
+																							primary={`${quarter.symbol}, ${keys.year}`}
 																							secondary={quarter.isOkrAvailable ? <CycleIcon /> : <></>}
 																							onClick={(e) => {
 																								e.preventDefault();
@@ -623,7 +623,7 @@ export default function TenureNavigation(props) {
 																				>
 																					<ListItemText
 																						// className={`${quarter.isCurrentQuarter && 'active'}`}
-																						primary={`${quarter.symbol} ${keys.year}`}
+																						primary={`${quarter.symbol}, ${keys.year}`}
 																						secondary={quarter.isOkrAvailable ? <CycleIcon /> : <></>}
 																						onClick={() => redirectTo(`${qid + 1}${keys.year}`, quarter, keys.year)}
 																					/>
