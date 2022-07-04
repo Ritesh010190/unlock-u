@@ -78,7 +78,7 @@ export default function Notification(props) {
 	const { deleteNotificationSuccess, resetNotification, personalFeedbackAcceptReject } = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const isLocked = props.listOkrResult && props.listOkrResult.isLocked;
-	const currentCycleId = getLocalStorageItem('currentCycleId') || 0;
+	const currentCycleId = getLocalStorageItem('cycleId') || 0;
 	const [notSameCycleId, setNotSameCycleId] = useState(false)
 	const [isCancel, setIsCancel] = useState(false)
 	const [cycleYear, setCycleYear] = useState(null);

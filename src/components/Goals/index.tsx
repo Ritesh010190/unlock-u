@@ -63,8 +63,6 @@ export const Goals: React.FC<any> = (props) => {
 	const [alreadyShown, setAlreadyShown] = useState<boolean>(false);
 	const [highlightGoalId, setHighlightGoalId] = useState<Number>(0);
 	const [highlightKR, setHighlightKR] = useState<Number>(0);
-	const [isTeamTabVisible, setIsTeamTabVisible] = useState<boolean>(false);
-
 	const year = getLocalStorageItem('currentYear') || null;
 	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
 	const cycleStartDate = getLocalStorageItem('cycleStartDate') || null;
@@ -155,7 +153,6 @@ export const Goals: React.FC<any> = (props) => {
 				if (!getLocalStorageItem('recentCalled')) {
 					props.getRecentContributordDetail(data, false);
 				}
-				!currentUser && fetchIfTeamVisible();
 				!currentUser && props.isCheckinSubmitted();
 				props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
 
@@ -357,20 +354,6 @@ export const Goals: React.FC<any> = (props) => {
 				props.getDashboardDetail(data, isLoader);
 			}
 		}
-	};
-
-	const fetchIfTeamVisible = () => {
-		props
-			.getMyTeamDetails(`empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`)
-			.then((response: any) => {
-				if (response.data?.entityList?.length > 0) {
-					setIsTeamTabVisible(true);
-				} else {
-					if (response.data?.messageList?.empId > 0) {
-						setIsTeamTabVisible(false);
-					}
-				}
-			});
 	};
 
 	const showAddGoalForm = (show: Boolean) => {
@@ -819,8 +802,9 @@ export const Goals: React.FC<any> = (props) => {
 		}
 	};
 	useEffect(() => {
-		if (props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID && !currentUser) {
+		if (props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID && !currentUser && !alreadyShown) {
 			setOpenDialog(true);
+			setAlreadyShown(true);
 			setTimeout(() => {
 				setOpenDialog(false);
 			}, 3000);
@@ -902,7 +886,6 @@ export const Goals: React.FC<any> = (props) => {
 						myArchiveGoalList={myArchiveGoalList}
 						isLocked={props.listOkrResult && props.listOkrResult.isLocked}
 						scrollTo={scrollTo}
-						isTeamTabVisible={isTeamTabVisible}
 						handleCardClick={handleCardClick}
 						cardDashboard={cardDashboard}
 						setCardDashboard={setCardDashboard}
@@ -910,11 +893,12 @@ export const Goals: React.FC<any> = (props) => {
 						tabZeroOnTeamCreateObjecive={tabZeroOnTeamCreateObjecive}
 						setTabZeroOnTeamCreateObjecive={setTabZeroOnTeamCreateObjecive}
 						isFutureCycle={
-							props.userSelectedCycle?.cycleStatus === Enums.PAST_CYCLE_ID ||
-							props.userSelectedCycle?.cycleStatus === Enums.CURRENT_CYCLE_ID
+							(props.userSelectedCycle && props.userSelectedCycle?.cycleStatus === Enums.PAST_CYCLE_ID) ||
+							(props.userSelectedCycle && props.userSelectedCycle?.cycleStatus === Enums.CURRENT_CYCLE_ID)
 								? false
 								: true
 						}
+						isPastCycle={props?.userSelectedCycle?.cycleStatus === Enums.PAST_CYCLE_ID}
 					/>
 				</Box>
 			</Box>

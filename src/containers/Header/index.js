@@ -29,7 +29,7 @@ import {
 	signalRConnectionStatus,
 	updateCurrentCycleId,
 	currentCycleIdObject,
-	userSelectedCycle,
+	getUserSelectedCycle,
 } from '../../action/common';
 import {
 	requestOneToOnePersonalFeedback,
@@ -195,7 +195,7 @@ const mapDispatchToProps = (dispatch) =>
 			showRefreshSnackBar,
 			updateCurrentCycleId,
 			currentCycleIdObject,
-			userSelectedCycle,
+			getUserSelectedCycle,
 		},
 		dispatch
 	);

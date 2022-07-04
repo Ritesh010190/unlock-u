@@ -35,7 +35,15 @@ import { AlignmentMap } from '../../../config/url';
 
 export const AlignmentHeader: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
-	const { deleteContributor, acceptKr, fetchOkr, alignmentFilterData, getAlignmentList, addAlignmentFilter, alignResult } = props;
+	const {
+		deleteContributor,
+		acceptKr,
+		fetchOkr,
+		alignmentFilterData,
+		getAlignmentList,
+		addAlignmentFilter,
+		alignResult,
+	} = props;
 	const { t } = useTranslation();
 	const [tabValue, setTabValue] = useState<Number>(0);
 	const [tabFilter, setTabFilter] = useState<string>('relaxed');
@@ -309,7 +317,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 			} else if (modalProps.type === 'AcceptKR') {
 				setOpenDrawer({ open: false });
 				setIsAcceptKRFormUpdated(false);
-			} 
+			}
 			// else if (modalProps.type === 'myGoal') {
 			// 	const data = {
 			// 		year: year,
@@ -492,7 +500,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 		// 	type: 'myGoal',
 		// 	module: 'myGoal',
 		// });
-		console.log(props?.alignResult)
+		console.log(props?.alignResult);
 		if (!props?.alignResult?.isScoreLocked) {
 			enqueueSnackbar(t('duringGracePeriod'), {
 				variant: 'error',
@@ -565,6 +573,11 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 			}
 		}
 	};
+
+	const handleBackBtn = () => {
+		props.updateCurrentCycleId(props.cycleIdDetails);
+	};
+
 	return (
 		<Fragment>
 			<Box
@@ -581,6 +594,16 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 			>
 				<Box className='content-header-wrap'>
 					<Box className='content-header-left'>
+						{props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID && (
+							<Box className='back-to-main'>
+								<Typography variant='body2'>
+									<Link className='back-to-main-link' onClick={handleBackBtn}>
+										<BackArrow /> {t('back')}
+									</Link>
+									{t('watchingOKRS', { name: `${props.userSelectedCycle?.label}` })}
+								</Typography>
+							</Box>
+						)}
 						<Fragment>
 							{currentUser ? (
 								<Fragment>
@@ -612,9 +635,11 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 										{...props}
 										isUnreadFeedback={isUnreadFeedback}
 									/>
-									<Box className='goal-okr-filter alignment-map-filter'>
-										<AlignmentMapFilter viewPage={'alignmentMap'} viewName={tabButtonFilter} {...props} />
-									</Box>
+									{props.userSelectedCycle?.cycleStatus !== Enums.FUTURE_CYCLE_ID && (
+										<Box className='goal-okr-filter alignment-map-filter'>
+											<AlignmentMapFilter viewPage={'alignmentMap'} viewName={tabButtonFilter} {...props} />
+										</Box>
+									)}
 								</Fragment>
 							)}
 						</Fragment>

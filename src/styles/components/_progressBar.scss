@@ -5,8 +5,8 @@
 		width: 100%;
 		max-width: calc(100% - 40px);
 		min-height: 60px;
-		> .kr-progress{
-			max-width: 100%!important;
+		> .kr-progress {
+			max-width: 100% !important;
 		}
 		button {
 			padding: 0;
@@ -174,13 +174,18 @@
 			svg {
 				width: 10px;
 				height: 10px;
-				path{
+				path {
 					fill: $color-secondary1;
 				}
 			}
 		}
 		.kr-progress-action {
 			cursor: pointer;
+		}
+		&.no-cursor {
+			.MuiSlider-root {
+				cursor: text;
+			}
 		}
 	}
 	.create-kr {

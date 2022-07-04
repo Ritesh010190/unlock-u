@@ -718,7 +718,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 	const getActionableProgressScore = () => {
 		return (
 			<Box
-				className='kr-progress'
+				className={`kr-progress ${props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID && 'no-cursor'}`}
 				onClick={handleToggle}
 				onMouseEnter={() => setShowTime(false)}
 				onMouseLeave={() => setShowTime(true)}
@@ -826,9 +826,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 					<></>
 				)}
 				{props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID ? (
-					<Typography className='kr-progress-action' variant='h6'>
-						{t('progRestricted')}
-					</Typography>
+					<Typography variant='h6'>{t('progRestricted')}</Typography>
 				) : showTime ? (
 					<Typography className='kr-progress-action' variant='h6'>
 						Updated {getTime(okr.keyProgressTime)}
@@ -838,7 +836,6 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 						{t('clickToUpdateProgress')}
 					</Typography>
 				)}
-
 			</Box>
 		);
 	};
@@ -852,8 +849,8 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							name: okr.ownerFirstName
 								? okr.ownerFirstName + ' ' + okr.ownerLastName
 								: okr.okrOwner
-									? okr.okrOwner
-									: '',
+								? okr.okrOwner
+								: '',
 						})}
 					</Typography>
 					{okr.metricId === 1 ? (
@@ -951,10 +948,13 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 			okr.assignmentTypeId === 1
 				? okr.keyProgressTime
 				: okr.goalProgressTime
-					? okr.goalProgressTime
-					: okr.keyProgressTime;
+				? okr.goalProgressTime
+				: okr.keyProgressTime;
 		return (
-			<Box className='kr-progress' id={`kr-progress-${okr?.goalKeyId || okr?.krId}`}>
+			<Box
+				className={`kr-progress ${props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID && 'no-cursor'}`}
+				id={`kr-progress-${okr?.goalKeyId || okr?.krId}`}
+			>
 				{okr.metricId === 1 ? (
 					//=== Percentage
 					<Fragment>
@@ -1056,11 +1056,12 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 				) : (
 					<></>
 				)}
-		
+
 				{props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID ? (
-					<Typography className='kr-progress-action' variant='h6'>
-						{t('progRestricted')}
-					</Typography>): time && <Typography variant='h6'>Updated {getTime(time)}</Typography>}
+					<Typography variant='h6'>{t('progRestricted')}</Typography>
+				) : (
+					time && <Typography variant='h6'>Updated {getTime(time)}</Typography>
+				)}
 			</Box>
 		);
 	};
@@ -1151,7 +1152,10 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								</Box>
 							)}
 						</>
-					) : okr.employeeId !== userDetail.employeeId || currentUser || props.readOnlyView === true || props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID ? (
+					) : okr.employeeId !== userDetail.employeeId ||
+					  currentUser ||
+					  props.readOnlyView === true ||
+					  props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID ? (
 						<Box id={`kr-prg-${okr?.krUniqueId}`}>
 							<Typography className='kr-percentage no-cursor' style={{ color: color }}>
 								{okr?.krScore}%
@@ -1170,7 +1174,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 						open={openProgressDetail}
 						anchorEl={anchorEl || null}
 						placement='bottom'
-					//transition
+						//transition
 					>
 						{({ TransitionProps }) => (
 							<Grow {...TransitionProps}>
@@ -1179,10 +1183,10 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 										{okr.krStatusId === Enums.KR_STATUS_PENDING
 											? getNonActionableProgressBar()
 											: tabValue === 0 ||
-												(okr.teamId && okr.owner === userDetail.employeeId) ||
-												(!okr.teamId && okr.employeeId === userDetail.employeeId)
-												? getActionableAlignmentMapPB()
-												: getNonActionableProgressBar()}
+											  (okr.teamId && okr.owner === userDetail.employeeId) ||
+											  (!okr.teamId && okr.employeeId === userDetail.employeeId)
+											? getActionableAlignmentMapPB()
+											: getNonActionableProgressBar()}
 									</Box>
 								</ClickAwayListener>
 							</Grow>
@@ -1232,9 +1236,14 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 						step={10}
 						disabled
 					/>
-					{(okr.goalProgressTime && props.userSelectedCycle?.cycleStatus !== Enums.FUTURE_CYCLE_ID) && <Typography variant='h6'>Updated {getTime(okr.goalProgressTime)}</Typography>}
+					{okr.goalProgressTime && props.userSelectedCycle?.cycleStatus !== Enums.FUTURE_CYCLE_ID && (
+						<Typography variant='h6'>Updated {getTime(okr.goalProgressTime)}</Typography>
+					)}
 				</Box>
-			) : currentUser || createKr || props.readOnlyView === true || props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID ? (
+			) : currentUser ||
+			  createKr ||
+			  props.readOnlyView === true ||
+			  props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID ? (
 				getProgressForPeople()
 			) : okr.assignmentTypeId === 1 ? (
 				//standalone Case

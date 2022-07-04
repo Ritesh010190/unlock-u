@@ -310,7 +310,9 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 												type={!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? 'createGoal' : ''}
 											/>
 										</Box>
-										<Typography variant='h6'>{`${t('cycle')} ${quarterSymbol}, ${year}`}</Typography>
+										<Typography variant='h6'>{`${t('cycle')} ${props.userSelectedCycle?.symbol}, ${
+											props.userSelectedCycle?.year
+										}`}</Typography>
 									</Box>
 								</Box>
 								<Box className='okr-col4'>

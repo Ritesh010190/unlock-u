@@ -88,7 +88,6 @@ export const OkrListing: React.FC<any> = (props) => {
 		setArchiveMyGoalList,
 		scrollTo,
 		setHighlightGoalId,
-		isTeamTabVisible,
 		addAlignmentFilter,
 		listOkrResult,
 		cardDashboard,
@@ -962,6 +961,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		setSelectedContributorDetails({
 			...selectedContributorDetails,
 			...selectedUser,
+			cycleId:cycleId,
 			goalObjectiveId: goalId,
 			goalStatusId: okrDetails?.goalStatusId || Enums.TWO,
 			goalTypeId: okrDetails?.goalTypeId,
@@ -1325,6 +1325,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				setSelectedContributorDetails({
 					...selectedContributorDetails,
 					...selectedUser,
+					cycleId:cycleId,
 					goalStatusId: okrDetails?.goalStatusId || Enums.TWO,
 					goalTypeId: okrDetails?.goalTypeId,
 					krStatusId: Enums.ONE,
@@ -1403,7 +1404,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				startValue: contributorDetail.startValue,
 				metricId: contributorDetail.metricId,
 				currencyId: contributorDetail.currencyId,
-				ObjectiveCycleId: props.userSelectedCycle.organisationCycleId,
+				ObjectiveCycleId: props.userSelectedCycle?.organisationCycleId,
 				objectiveName: contributorDetail.objectiveName,
 				TeamId: contributorDetail?.TeamId ? contributorDetail?.TeamId : 0,
 				IsSelf: true,
@@ -1992,7 +1993,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				/>
 			)}
 
-			{props.isFutureCycle === true && !currentUser && (
+			{props.userSelectedCycle.label && props.isFutureCycle === true && !currentUser && (
 				<>
 					<Box className='back-to-main future-cycle-back'>
 						<Typography variant='body2'>
@@ -2065,7 +2066,6 @@ export const OkrListing: React.FC<any> = (props) => {
 								t={t}
 								okrType={okrType}
 								handleTabChange={handleTabChange}
-								isTeamTabVisible={isTeamTabVisible}
 								tabValue={tabValue}
 								userDetail={userDetail}
 								{...props}

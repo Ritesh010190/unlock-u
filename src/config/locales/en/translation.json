@@ -930,6 +930,8 @@
 	"afterGracePeriod": "Your execution cycle has ended and hence account for this past cycle is locked",
 	"setATimeframe":"Set a Timeframe",
 	"pastCycles": "Past Cycles",
+	"pastCycle": "Past Cycle",
+	"futureCycle":"Future Cycle",
 	"yourPastOKRsCycles": "Your past OKRs cycles",
 	"planningPeriodDes": "Users can trigger next cycle planning emails in the current cycle itself",
 	"planningPeriodLabel": "Planning Period Trigger for Emails",

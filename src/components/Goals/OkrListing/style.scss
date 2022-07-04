@@ -1427,8 +1427,8 @@
 		@include align-items(flex-start);
 		width: 100%;
 		@include transition-default;
-		padding-left: 4%;
-		padding-right: 4%;
+		padding-left: 3%;
+		padding-right: 3%;
 		padding-bottom: 0.6em;
 		padding-top: 1.8em;
 		.content-header-wrap {
@@ -1439,7 +1439,7 @@
 		}
 		&.sticky-header {
 			background: $color-white;
-			padding: 8px 4%;
+			padding: 8px 3%;
 			width: 100%;
 			z-index: 9990;
 			position: fixed;
@@ -1477,8 +1477,8 @@
 		padding-top: 65px;
 	}
 	.wrapper-container {
-		max-width: 98%;
-		margin: 0 auto;
+		//max-width: 98%;
+		//margin: 0 auto;
 		&.sticky-wrapelement {
 			padding-top: 65px;
 			padding-bottom: 80px;
