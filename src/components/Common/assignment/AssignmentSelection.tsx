@@ -129,6 +129,7 @@ export const AssignmentSelection: React.FC<any> = (props) => {
 					updateCalloutPanel={() => {}}
 					getPermissionResult={getPermissionResult}
 					resetTeamListData={resetTeamsListingData}
+					userSelectedCycle={props.userSelectedCycle}
 				/>
 			) : (
 				<></>
