@@ -96,15 +96,9 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 	};
 
 	const handleToggle = (event: React.MouseEvent<HTMLElement>) => {
-		if (year !== currentYear) {
-			window.location.reload();
-			setAnchorEl(null);
-			setOpen(false);
-		} else {
-			setAnchorEl(anchorEl ? null : event.currentTarget);
-			setOpen(anchorEl ? false : true);
-		}
-		removeLocalStorageItem('showCallouts');
+		setAnchorEl(anchorEl ? null : event.currentTarget);
+		setOpen(anchorEl ? false : true);
+	removeLocalStorageItem('showCallouts');
 	};
 	const closePopup = () => {
 		GAevent('OKRCreation', 'Clicked Create OKR', 'Create a new Objective');
