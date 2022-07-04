@@ -141,9 +141,7 @@ export default function ReactDateRangePicker(props) {
 						<Typography>Set Dates</Typography>
 						<CycleDropdown allCycleDetails={allCycleDetails} handleCycleChange={handleCycleChange} />
 					</Box>
-					<Box className='calender-toolbar'>
-						<ToolbarComponent />
-					</Box>
+					<ToolbarComponent />
 					<DateRangePicker
 						numberOfCalendars={2}
 						selectionType='range'
@@ -154,7 +152,9 @@ export default function ReactDateRangePicker(props) {
 						value={selectedDateRange}
 						onSelect={handleSelect}
 					/>
-					<Box className='calender-toolbar'>{bottomChildComponent}</Box>
+					<Box className='calender-footer-bar'>
+						<Typography>{bottomChildComponent}</Typography>
+					</Box>
 				</Box>
 			</OKRPopover>
 		</>

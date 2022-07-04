@@ -22,6 +22,10 @@
         * {
             font-family: $font-family-lato;
         }
+        .DateRangePicker__Month{
+            width: 245px;
+            margin: 0 18px;
+        }
         .DateRangePicker__MonthHeader{
             text-transform: uppercase;
             font-size: $font-size-subtitle2;
@@ -38,7 +42,7 @@
             }
             .DateRangePicker__Date{
                 font-size: $font-size-h5;
-                padding: 0.903em 0;
+                padding: 0.75em 0;
                 border: 0 solid $color-white;
                 border-right-width:0;
                 &.DateRangePicker__Date--is-selected{
@@ -68,6 +72,12 @@
                             border-top-right-radius: 100%;
                         }
                     }
+                    .DateRangePicker__CalendarSelection--single{
+                        @include border-radius(100%);
+                    }
+                }
+                &.DateRangePicker__Date--weekend{
+                    background-color: transparent;
                 }
                 &.DateRangePicker__Date--is-highlighted{
                     .DateRangePicker__CalendarHighlight{
@@ -81,6 +91,12 @@
                     }
                 }
             }
+        }
+    }
+    .calender-footer-bar{
+        padding:  0.75em 1.25em;
+        .MuiTypography-body1{
+            font-size: $font-size-h5;
         }
     }
 }
