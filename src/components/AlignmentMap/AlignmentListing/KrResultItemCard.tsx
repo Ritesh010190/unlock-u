@@ -451,6 +451,7 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 							tabValue={props.tabValue}
 							diagramInstance={props.diagramInstance}
 							isScoreLocked={props.listOkrResult.isScoreLocked}
+							userSelectedCycle={props.userSelectedCycle}
 						/>
 
 						{krItem.krStatusId === Enums.KR_STATUS_PENDING ? (

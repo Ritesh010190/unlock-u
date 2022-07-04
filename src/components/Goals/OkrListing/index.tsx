@@ -249,13 +249,25 @@ export const OkrListing: React.FC<any> = (props) => {
 					setOpenTeamDetails(teamDetails);
 				}
 				removeLocalStorageItem('backUrl');
-			} else if (backUrl.tabToOpen && backUrl.tabToOpen === 'directReport') {
+			} else if (
+				backUrl.tabToOpen &&
+				backUrl.tabToOpen === 'directReport' &&
+				props.userSelectedCycle?.cycleStatus !== Enums.FUTURE_CYCLE_ID
+			) {
 				addAlignmentFilter([]);
 				setTabValue(2);
-			} else if (backUrl.tabToOpen && backUrl.tabToOpen === 'orgChart') {
+			} else if (
+				backUrl.tabToOpen &&
+				backUrl.tabToOpen === 'orgChart' &&
+				props.userSelectedCycle?.cycleStatus !== Enums.FUTURE_CYCLE_ID
+			) {
 				removeLocalStorageItem('backUrl');
 				setTabValue(4);
-			} else if (backUrl.tabToOpen && backUrl.tabToOpen === 'checkIn') {
+			} else if (
+				backUrl.tabToOpen &&
+				backUrl.tabToOpen === 'checkIn' &&
+				props.userSelectedCycle?.cycleStatus !== Enums.FUTURE_CYCLE_ID
+			) {
 				removeLocalStorageItem('backUrl');
 				setTabValue(3);
 			}
