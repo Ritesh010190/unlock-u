@@ -494,7 +494,7 @@ export const checkSessionExpiration = () => {
 				return false;
 			}
 		}
-	} catch (e) { }
+	} catch (e) {}
 };
 
 const getMonths = (start, end) =>
@@ -606,14 +606,14 @@ export const getRandomBackgroundColor = (colorCode = null) => {
 	if (colorCode) {
 		return colorCode;
 	} else {
-		return '#ffe3e3';
+		return '#ffeded';
 	}
 };
 export const getRandomColor = (colorCode = null) => {
 	if (colorCode) {
 		return colorCode;
 	} else {
-		return '#ec6363';
+		return '#cb6228';
 	}
 };
 
