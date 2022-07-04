@@ -63,6 +63,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 	const [filteredConList, setFilteredConList] = useState([]);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const [openPopper, setOpenPopper] = useState<boolean>(false);
+	const selectedYear = getLocalStorageItem('year') || year;
 
 	useEffect(() => {
 		setAddOpen(false);
@@ -466,7 +467,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 														<Typography variant='h6'>
 															{props.goalDetail && props.goalDetail?.okr?.goalTypeId
 																? props.goalDetail.okr.dueCycle
-																: quarterSymbol + ', ' + year}
+																: quarterSymbol + ', ' + selectedYear}
 														</Typography>
 													</ListItem>
 
