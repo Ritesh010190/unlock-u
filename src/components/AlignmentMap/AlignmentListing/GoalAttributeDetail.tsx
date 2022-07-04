@@ -23,7 +23,6 @@ import { OKRButton } from '../../Common/OKRButton';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { OKRCKEditor } from '../../Common/OKRCKEditor';
 import { TeamsOkr } from '../../Goals/TeamsOkr/TeamsOkr';
-import CustomDateRangePicker from '../../Common/CustomDateRangePicker';
 
 export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const {

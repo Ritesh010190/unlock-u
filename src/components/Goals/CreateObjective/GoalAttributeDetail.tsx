@@ -56,6 +56,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		isCoachAccess,
 		isNewOkr,
 		setGaolAttrDateError,
+		getCycleDetails,
 	} = props;
 
 	const { goalTypes } = Boolean(okrMasterData) && okrMasterData;
@@ -90,6 +91,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const [nature, setNature] = useState<number>(0);
 	const [otherTeams, setOtherTeams] = useState<number>(0);
 	const [myTeams, setMyTeams] = useState<number>(0);
+	const [allCycleDetails, setAllCycleDetails] = useState(null);
 	//callout popup
 	const [showCallouts, setShowCallouts] = useState<boolean>(false);
 	useEffect(() => {
@@ -135,6 +137,22 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [showPrevForSubmitCallouts]);
+
+	useEffect(() => {
+		!allCycleDetails &&
+			getCycleDetails(`organisationId=${loggedInUserDetail.organisationId}`).then((resp: any) => {
+				if (resp.status === 200) {
+					try {
+						if (resp.data.entity && resp.data.entity.cycleStart === 'Active') {
+							setAllCycleDetails(resp.data.entity);
+						} else if (resp.data.entity && resp.data.entity.cycleStart === 'InActive') {
+							// showErrorPopup();
+						}
+					} catch (err) {}
+				}
+			});
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [allCycleDetails]);
 
 	const nextCallout = (currentCalloutIndex: Number) => {
 		if (currentCalloutIndex === 0) {
@@ -1668,12 +1686,45 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 						</Box>
 						<Box className='drawer-input-field drawer-date-field helperText-bottom'>
 							<FormLabel component='legend'>{t('setATimeframe')}</FormLabel>
-							<ReactDateRangePicker />
+							<ReactDateRangePicker
+								currentCycleEndDate={currentCycleEndDate}
+								durationCycleDetail={durationCycleDetail}
+								satertDateValue={goalsAttribute.startDate ? goalsAttribute.startDate : objectiveDetail.startDate}
+								endDateValue={goalsAttribute.endDate ? goalsAttribute.endDate : objectiveDetail.endDate}
+								minimumDate={
+									isNewOkr && props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID
+										? objectiveDetail.startDate
+										: getMinDate(
+												goalsAttribute?.importedId > 0 && goalsAttribute.parentStartDate
+													? goalsAttribute.parentStartDate
+													: goalsAttribute.startDate
+													? goalsAttribute.startDate
+													: objectiveDetail.startDate
+										  ) > new Date()
+										? getMinDate(
+												goalsAttribute?.importedId > 0 && goalsAttribute.parentStartDate
+													? goalsAttribute.parentStartDate
+													: goalsAttribute.startDate
+													? goalsAttribute.startDate
+													: objectiveDetail.startDate
+										  )
+										: new Date()
+								}
+								maximumDate={
+									goalsAttribute?.importedId > 0 && goalsAttribute.parentDueDate
+										? goalsAttribute.parentDueDate
+										: objectiveDetail.endDate
+										? objectiveDetail.endDate
+										: new Date(currentCycleEndDate)
+								}
+								handleDateSelection={(range: any) => {
+									console.log(range);
+								}}
+								currentCycle={<></>}
+								bottomChildComponent={<>Due in 60 Days</>}
+								allCycleDetails={allCycleDetails}
+							/>
 						</Box>
-						{/* <Box id='dateRangeTopContainer' className='drawer-input-field drawer-date-field helperText-bottom'>
-							<FormLabel component='legend'>{t('setATimeframe')}</FormLabel>
-							<CustomDateRangePicker />
-						</Box> */}
 						{!goalsAttribute.isPrivate && (
 							<Box className='drawer-input-field link-objective pos-rel'>
 								<Box
