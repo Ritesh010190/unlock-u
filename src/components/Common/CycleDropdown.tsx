@@ -15,11 +15,24 @@ import { useTranslation } from 'react-i18next';
 import { DownFilledArrow } from '../../config/svg/ArrowSvg';
 import { CycleIcon } from '../../config/svg/CommonSvg';
 import { RightArrowIcon } from '../../config/svg/GlobalSvg';
+import { Enums } from '../../config/enums';
+import { getLocalStorageItem } from '../../services/StorageService';
 
 export const CycleDropdown: React.FC<any> = (props) => {
+	const { allCycleDetails, handleCycleChange } = props;
 	const { t } = useTranslation();
+	const cycleId = getLocalStorageItem('cycleId');
+	const currentCycleYear = getLocalStorageItem('year');
+	const cycleDuration = getLocalStorageItem('cycleDuration');
+
 	const [expanded, setExpanded] = useState(false);
 	const [open, setOpen] = React.useState(false);
+	const [selectedCycle, setSelectedCycle] = useState<any>({
+		organisationCycleId: cycleId,
+		currentCycleYear,
+		cycleDuration,
+	});
+
 	const handleChange = (panel: any) => (event: any, isExpanded: any) => {
 		setExpanded(isExpanded ? panel : false);
 	};
@@ -29,6 +42,19 @@ export const CycleDropdown: React.FC<any> = (props) => {
 	const handleClickAway = () => {
 		setOpen(false);
 	};
+
+	const redirectTo = (id: any, quarterData: any, year: any) => {
+		setOpen(false);
+		setExpanded(false);
+		setSelectedCycle({
+			organisationCycleId: quarterData?.organisationCycleId || cycleId,
+			currentCycleYear: year || currentCycleYear,
+			cycleDuration: quarterData?.cycleDuration || cycleDuration,
+		});
+		handleCycleChange(id, quarterData, year);
+	};
+	console.log(allCycleDetails);
+
 	return (
 		<Box className='cycle-dropdown'>
 			<OKRButton
@@ -42,7 +68,7 @@ export const CycleDropdown: React.FC<any> = (props) => {
 			{open && (
 				<ClickAwayListener onClickAway={handleClickAway}>
 					<Box className='tenure-list' id='cycle-dropdown-wrapper'>
-						<ExpansionPanel key={`cycle-panel-`} onChange={handleChange('panel1')} id={`cycle-panel-`}>
+						{/* <ExpansionPanel key={`cycle-panel-`} onChange={handleChange('panel1')} id={`cycle-panel-`}>
 							<ExpansionPanelSummary
 								expandIcon={<RightArrowIcon />}
 								aria-controls='panel1a-content'
@@ -63,7 +89,76 @@ export const CycleDropdown: React.FC<any> = (props) => {
 									</ListItem>
 								</List>
 							</ExpansionPanelDetails>
-						</ExpansionPanel>
+						</ExpansionPanel> */}
+						{allCycleDetails &&
+							allCycleDetails.cycleDetails &&
+							allCycleDetails.cycleDetails.map((keys: any, idx: Number) => {
+								return (
+									(keys.cycleStatus === Enums.CURRENT_CYCLE_ID || keys.cycleStatus === Enums.FUTURE_CYCLE_ID) && (
+										<ExpansionPanel
+											key={`navigation-${idx}`}
+											expanded={
+												selectedCycle &&
+												selectedCycle.organisationCycleId &&
+												keys.quarterDetails.find(
+													(item: any) => item.organisationCycleId === selectedCycle.organisationCycleId
+												)
+													? true
+													: expanded === keys
+											}
+											onChange={handleChange(keys)}
+											id={`navigation-${idx}`}
+										>
+											<ExpansionPanelSummary
+												expandIcon={<RightArrowIcon />}
+												aria-controls='panel1a-content'
+												id='panel1a-header'
+											>
+												<Typography>
+													Year {keys.year}
+													{keys.isOkrAvailable && <CycleIcon />}
+												</Typography>
+											</ExpansionPanelSummary>
+											<ExpansionPanelDetails>
+												<List component='nav' aria-label={t('HeaderTenureNavigation')}>
+													{keys.quarterDetails &&
+														keys.quarterDetails.map((quarter: any, qid: any) => {
+															return (
+																(quarter.cycleStatus === 2 || quarter.cycleStatus === 3) && (
+																	<ListItem
+																		className={
+																			selectedCycle &&
+																			selectedCycle.organisationCycleId &&
+																			selectedCycle.organisationCycleId === quarter.organisationCycleId
+																				? 'active'
+																				: ''
+																		}
+																		button
+																		key={`tenure${quarter.symbol}${keys.year}${qid}`}
+																		id={`tenure-${quarter.symbol}${keys.year}${qid}`}
+																	>
+																		<ListItemText
+																			// className={`${quarter.isCurrentQuarter && 'active'}`}
+																			primary={`${quarter.symbol}, ${keys.year}`}
+																			secondary={quarter.isOkrAvailable ? <CycleIcon /> : <></>}
+																			onClick={() => redirectTo(`${qid + 1}${keys.year}`, quarter, keys.year)}
+																		/>
+																		{quarter.isCurrentQuarter && (
+																			<Typography variant='subtitle2' className='current-cycle-tag'>
+																				{t('currentCycle')}
+																			</Typography>
+																		)}
+																	</ListItem>
+																)
+																// )
+															);
+														})}
+												</List>
+											</ExpansionPanelDetails>
+										</ExpansionPanel>
+									)
+								);
+							})}
 					</Box>
 				</ClickAwayListener>
 			)}
