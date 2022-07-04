@@ -52,6 +52,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 		showAssignKrTitleCallouts,
 		calloutsData,
 		getPermissionResult,
+		resetTeamListData,
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
@@ -135,6 +136,12 @@ export const AssignContributors: React.FC<any> = (props) => {
 			setShowKrAddMessage(false);
 		}
 	}, [contributorDetails]);
+
+	useEffect(() => {
+		if (resetTeamListData) {
+			setCompleteOrgData([]);
+		}
+	}, [resetTeamListData]);
 
 	const onHandleAddUserClick = (event: any) => {
 		if (goalTypeId === 2 || isContributorOnly === true) {
