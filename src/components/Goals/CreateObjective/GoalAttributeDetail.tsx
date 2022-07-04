@@ -28,7 +28,6 @@ import { TeamsOkr } from '../TeamsOkr/TeamsOkr';
 import { CallOutTooltip } from '../../OkrAction/CallOutTooltip';
 import { calloutsDataForObjective, defaultCalloutProps } from '../../../config/constant';
 import { ErrorIcon } from '../../../config/svg/formElementIcons';
-// import CustomDateRangePicker from '../../Common/CustomDateRangePicker';
 import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
 
 export const GoalAttributeDetail: React.FC<any> = (props) => {

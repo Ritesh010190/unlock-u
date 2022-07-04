@@ -1,58 +1,83 @@
-body{
-    .daterangepicker{
-        z-index: 9999;
-        @include border-radius(6px);
-        box-shadow: 2px 0px 10px rgba($color-primary2, 0.12);
-        border: none;
+.calender-control-popover{
+    .MuiPopover-paper{
+        @include default-shadow;
+    }
+    .date-range-header{
+        padding: 10px 10px 10px 20px;
+        @include flex;
+        @include justify-content(space-between);
+        @include align-items(center);
+        border-bottom: 1.4px solid $color-hover;
+        .MuiTypography-body1{
+            font-size: $font-size-h5;
+        }
+    }
+    .calender-toolbar{
+        max-width: 630px;
+        button{
+            flex: 0 1 auto;
+        }
+    }
+    .DateRangePicker{
         * {
             font-family: $font-family-lato;
         }
-        .date-range-header{
-            padding: 10px 10px 10px 20px;
-            @include flex;
-            @include justify-content(space-between);
-            @include align-items(center);
-            border-bottom: 1.4px solid $color-hover;
-            .MuiTypography-body1{
-                font-size: $font-size-h5;
-            }
+        .DateRangePicker__MonthHeader{
+            text-transform: uppercase;
+            font-size: $font-size-subtitle2;
+            font-weight: $font-weight-bold;
+            color: $color-primary2;
         }
-        .drp-calendar{
-            &.left{
-                padding-left: 20px;
+        .DateRangePicker__MonthDates{
+            .DateRangePicker__WeekdayHeading{
+                abbr[title]{
+                    font-size: $font-size-h6;
+                    font-weight: $font-weight-regular;
+                    color: $color-secondary1;
+                }
             }
-            .calendar-table{
-                table{
-                    border-collapse: separate;
-                    border-spacing: 0 2px;
-                    th{
-                        font-size: $font-size-h6;
-                        color: $color-secondary1;
-                        &.month{
-                            text-transform: uppercase;
-                            font-size: $font-size-subtitle2;
-                            font-weight: $font-weight-bold;
-                            color: $color-primary2;
+            .DateRangePicker__Date{
+                font-size: $font-size-h5;
+                padding: 0.903em 0;
+                border: 0 solid $color-white;
+                border-right-width:0;
+                &.DateRangePicker__Date--is-selected{
+                    color: $color-primary2;
+                    .DateRangePicker__CalendarSelection{
+                        left: 0;
+                        right: 0;
+                        bottom: 0;
+                        top:0;
+                        background-color: rgba($color-text-selection, 0.3);
+                        border: none;
+                        &.DateRangePicker__CalendarSelection--start{
+                            background-color: $color-text-selection;
+                            border-radius: 100%;
+                            &:after{
+                                content: '';
+                                position: absolute;
+                                top:0;
+                                left: 50%;
+                                width: 50%;
+                                height: 100%;
+                                background-color: rgba($color-text-selection, 0.3);
+                            }
+                        }
+                        &.DateRangePicker__CalendarSelection--end{
+                            border-bottom-right-radius: 100%;
+                            border-top-right-radius: 100%;
                         }
                     }
-                    td{
-                        width: 31px;
-                        height: 31px;
-                        font-size: $font-size-h5;
-                        &.start-date{
-                            @include border-radius(31px);
-                            background: $color-text-selection;
-                        }
-                        &.end-date,
-                        &.active{
-                            color: $color-primary2;
-                        }
-                        &.in-range{
-                            background: rgba($color-text-selection, 0.3);
-                        }
-                        &.off{
-                            color: $color-input-field;
-                        }
+                }
+                &.DateRangePicker__Date--is-highlighted{
+                    .DateRangePicker__CalendarHighlight{
+                        left: 0;
+                        right: 0;
+                        bottom: 0;
+                        top:0;
+                        background-color: $color-text-selection;
+                        border: none;
+                        border-radius: 100%;
                     }
                 }
             }
