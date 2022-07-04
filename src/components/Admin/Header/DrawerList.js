@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { MenuList, MenuItem, Typography } from '@material-ui/core';
 import { UnlockOkrIcon, OpinionIcon, JourneyIcon } from '../../../config/svg/DrawerSvg';
 import { CloseIcon } from '../../../config/svg/GlobalSvg';
-import DownloadReports from './DownloadReports';
+// import DownloadReports from './DownloadReports';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import Dialog from '@material-ui/core/Dialog';
 import '../../../styles/pages/about/about.scss';
@@ -114,7 +114,7 @@ export default function DrawerList(props) {
 						<Typography>{t('aboutUnlockOKR')}</Typography>
 					</Link>
 				</MenuItem>
-				{userDetail && userDetail.roleId && userDetail.roleId === 1 && <DownloadReports {...props} />}
+				{/* {userDetail && userDetail.roleId && userDetail.roleId === 1 && <DownloadReports {...props} />} */}
 			</MenuList>
 			<MenuList className='drawer-bottom-links'>
 				<MenuItem id='improvements-link'>

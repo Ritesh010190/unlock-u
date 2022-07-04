@@ -10,6 +10,7 @@ import '../../styles/pages/about/about.scss';
 import Logo from '../../images/okr-logo.svg';
 import { getQuarterStartEnd } from '../../config/utils';
 import { CallOutTooltip } from '../../components/OkrAction/CallOutTooltip';
+import DownloadReports from '../Admin/Header/DownloadReports';
 
 function SimpleDialog(props) {
 	const { openAboutUs, aboutUsOpen } = props;
@@ -147,6 +148,8 @@ export default function DrawerList(props) {
 						<Typography>{t('aboutUnlockOKR')}</Typography>
 					</Link>
 				</MenuItem>
+				{/* {userDetail && userDetail.roleId && userDetail.roleId === 1 && <DownloadReports {...props} />} */}
+				<DownloadReports {...props} />
 			</MenuList>
 			<MenuList className='drawer-bottom-links'>
 				{/* {isGuidedTourShow === 'true' && (
