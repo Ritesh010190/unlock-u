@@ -5,12 +5,15 @@ import { getLocalStorageItem } from '../../../services/StorageService';
 import { DownloadIcon } from '../../../config/svg/CommonSvg';
 import { CSVLink } from 'react-csv';
 import { Fragment } from 'react';
+import { BorderCheckboxIcon, CheckedIcon } from '../../../config/svg/formElementIcons';
 
 const TeamReportCheck = ({ type, checkedValue, isDisabled, handleTeamReportCheckClick }) => (
 	<FormControl variant='outlined'>
 		<FormControlLabel
 			control={
 				<Checkbox
+					icon={<BorderCheckboxIcon />}
+					checkedIcon={<CheckedIcon />}
 					id={type}
 					name={type}
 					checked={Boolean(checkedValue)}

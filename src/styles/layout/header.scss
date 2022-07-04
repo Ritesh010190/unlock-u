@@ -51,7 +51,21 @@ body {
 						}
 						svg {
 							width: 18px;
+							height: 18px;
 							margin-right: 1em;
+						}
+						.MuiTypography-button{
+							min-width: 140px;
+						}
+						.MuiFormControl-root{
+							.MuiFormControlLabel-root{
+								margin-right: 0;
+								.MuiCheckbox-root{
+									svg{
+										margin-right: 0;
+									}
+								}
+							}
 						}
 					}
 					&.disable-link {
