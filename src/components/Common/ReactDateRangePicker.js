@@ -64,6 +64,8 @@ export default function ReactDateRangePicker(props) {
 		dueDaysDiff,
 		setDueDaysDiff,
 		isCurrectCycle,
+		isCycleVisible = false,
+		isEndOfMonthVisible = false,
 	} = props;
 	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
 	const cycleId = getLocalStorageItem('cycleId') || null;
@@ -179,22 +181,26 @@ export default function ReactDateRangePicker(props) {
 				<Box className='calender-control-area'>
 					<Box className='date-range-header' id='mainCylceDiv'>
 						<Typography>Set Dates</Typography>
-						<CycleDropdown
-							allCycleDetails={allCycleDetails}
-							currentCycleId={currentCycleId}
-							currentSelectedCycleYear={currentSelectedCycleYear}
-							cycleDuration={cycleDuration}
-							handleCycleChange={handleCycleChange}
-							selectedCycleDetails={selectedCycleDetails}
-							currentCycleYear={currentCycleYear}
-							isCurrectCycle={isCurrectCycle}
-						/>
+						{isCycleVisible && (
+							<CycleDropdown
+								allCycleDetails={allCycleDetails}
+								currentCycleId={currentCycleId}
+								currentSelectedCycleYear={currentSelectedCycleYear}
+								cycleDuration={cycleDuration}
+								handleCycleChange={handleCycleChange}
+								selectedCycleDetails={selectedCycleDetails}
+								currentCycleYear={currentCycleYear}
+								isCurrectCycle={isCurrectCycle}
+							/>
+						)}
 					</Box>
-					<ToolbarComponent
-						durationCycleDetailForRange={durationCycleDetailForRange}
-						onChange={onChange}
-						maximumDate={selectedMaxDate}
-					/>
+					{isEndOfMonthVisible && (
+						<ToolbarComponent
+							durationCycleDetailForRange={durationCycleDetailForRange}
+							onChange={onChange}
+							maximumDate={selectedMaxDate}
+						/>
+					)}
 					<DateRangePicker
 						numberOfCalendars={Enums.TWO}
 						selectionType='range' // single or range

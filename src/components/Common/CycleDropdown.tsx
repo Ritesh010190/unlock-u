@@ -67,10 +67,10 @@ export const CycleDropdown: React.FC<any> = (props) => {
 						? `${selectedCycleDetails?.symbol} ${selectedCycleDetails?.year || currentSelectedCycleYear}`
 						: ''
 				}`}
-				className={`${
+				className={`cycle-dropdown-btn ${
 					parseInt(selectedCycleDetails?.organisationCycleId) > parseInt(isCurrectCycle?.organisationCycleId)
 						? 'not-current-cycle'
-						: 'cycle-dropdown-btn'
+						: ''
 				} ${open ? 'open' : ''}`}
 				id='cycle-dropdown-btn'
 				icon={<DownFilledArrow />}
@@ -133,37 +133,39 @@ export const CycleDropdown: React.FC<any> = (props) => {
 											<ExpansionPanelDetails>
 												<List component='nav' aria-label={t('HeaderTenureNavigation')}>
 													{keys.quarterDetails &&
-														keys.quarterDetails.map((quarter: any, qid: any) => {
-															return (
-																(quarter.cycleStatus === 2 || quarter.cycleStatus === 3) && (
-																	<ListItem
-																		className={
-																			selectedCycle &&
-																			selectedCycle.organisationCycleId &&
-																			selectedCycle.organisationCycleId === quarter.organisationCycleId
-																				? 'active'
-																				: ''
-																		}
-																		button
-																		key={`tenure${quarter.symbol}${keys.year}${qid}`}
-																		id={`tenure-${quarter.symbol}${keys.year}${qid}`}
-																	>
-																		<ListItemText
-																			// className={`${quarter.isCurrentQuarter && 'active'}`}
-																			primary={`${quarter.symbol}, ${keys.year}`}
-																			secondary={quarter.isOkrAvailable ? <CycleIcon /> : <></>}
-																			onClick={() => redirectTo(`${qid + 1}${keys.year}`, quarter, keys.year)}
-																		/>
-																		{quarter.isCurrentQuarter && (
-																			<Typography variant='subtitle2' className='current-cycle-tag'>
-																				{t('currentCycle')}
-																			</Typography>
-																		)}
-																	</ListItem>
-																)
-																// )
-															);
-														})}
+														keys.quarterDetails
+															.map((quarter: any, qid: any) => {
+																return (
+																	(quarter.cycleStatus === 2 || quarter.cycleStatus === 3) && (
+																		<ListItem
+																			className={
+																				selectedCycle &&
+																				selectedCycle.organisationCycleId &&
+																				selectedCycle.organisationCycleId === quarter.organisationCycleId
+																					? 'active'
+																					: ''
+																			}
+																			button
+																			key={`tenure${quarter.symbol}${keys.year}${qid}`}
+																			id={`tenure-${quarter.symbol}${keys.year}${qid}`}
+																		>
+																			<ListItemText
+																				// className={`${quarter.isCurrentQuarter && 'active'}`}
+																				primary={`${quarter.symbol}, ${keys.year}`}
+																				secondary={quarter.isOkrAvailable ? <CycleIcon /> : <></>}
+																				onClick={() => redirectTo(`${qid + 1}${keys.year}`, quarter, keys.year)}
+																			/>
+																			{quarter.isCurrentQuarter && (
+																				<Typography variant='subtitle2' className='current-cycle-tag'>
+																					{t('currentCycle')}
+																				</Typography>
+																			)}
+																		</ListItem>
+																	)
+																	// )
+																);
+															})
+															.reverse()}
 												</List>
 											</ExpansionPanelDetails>
 										</ExpansionPanel>

@@ -1751,6 +1751,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								dueDaysDiff={dueDaysDiff}
 								setDueDaysDiff={setDueDaysDiff}
 								isCurrectCycle={isCurrectCycle}
+								isCycleVisible={true}
+								isEndOfMonthVisible={true}
 							/>
 							<Box className='cycle-and-remaining-days'>
 								<Typography variant='h6'>
