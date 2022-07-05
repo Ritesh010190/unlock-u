@@ -20,6 +20,13 @@ export const showLoader = (showLoaderStatus) => {
 	};
 };
 
+export const userAdded = (userAddedStatus) => {
+	return {
+		type: actionTypes.USER_ADDED,
+		payload: userAddedStatus,
+	};
+};
+
 /**
  * Update Route
  * @param {*} route
