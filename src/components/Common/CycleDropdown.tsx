@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
 	Box,
 	ClickAwayListener,
@@ -16,20 +16,25 @@ import { DownFilledArrow } from '../../config/svg/ArrowSvg';
 import { CycleIcon } from '../../config/svg/CommonSvg';
 import { RightArrowIcon } from '../../config/svg/GlobalSvg';
 import { Enums } from '../../config/enums';
-import { getLocalStorageItem } from '../../services/StorageService';
 
 export const CycleDropdown: React.FC<any> = (props) => {
-	const { allCycleDetails, handleCycleChange } = props;
-	const { t } = useTranslation();
-	const cycleId = getLocalStorageItem('cycleId');
-	const currentCycleYear = getLocalStorageItem('year');
-	const cycleDuration = getLocalStorageItem('cycleDuration');
-
-	const [expanded, setExpanded] = useState(false);
-	const [open, setOpen] = React.useState(false);
-	const [selectedCycle, setSelectedCycle] = useState<any>({
-		organisationCycleId: cycleId,
+	const {
+		allCycleDetails,
+		handleCycleChange,
+		currentCycleId,
+		currentSelectedCycleYear,
+		cycleDuration,
+		selectedCycleDetails,
 		currentCycleYear,
+		isCurrectCycle,
+	} = props;
+	const { t } = useTranslation();
+
+	const [expanded, setExpanded] = useState<Boolean>(false);
+	const [open, setOpen] = React.useState<Boolean>(false);
+	const [selectedCycle, setSelectedCycle] = useState<any>({
+		organisationCycleId: currentCycleId,
+		currentSelectedCycleYear,
 		cycleDuration,
 	});
 
@@ -37,30 +42,36 @@ export const CycleDropdown: React.FC<any> = (props) => {
 		setExpanded(isExpanded ? panel : false);
 	};
 	const handleClick = () => {
-		setOpen((prev) => !prev);
+		setOpen((prev: Boolean) => !prev);
 	};
 	const handleClickAway = () => {
 		setOpen(false);
 	};
-
 	const redirectTo = (id: any, quarterData: any, year: any) => {
+		handleCycleChange(id, quarterData, year);
 		setOpen(false);
 		setExpanded(false);
 		setSelectedCycle({
-			organisationCycleId: quarterData?.organisationCycleId || cycleId,
-			currentCycleYear: year || currentCycleYear,
+			organisationCycleId: quarterData?.organisationCycleId || currentCycleId,
+			currentCycleYear: year || currentSelectedCycleYear,
 			cycleDuration: quarterData?.cycleDuration || cycleDuration,
 		});
-		handleCycleChange(id, quarterData, year);
 	};
-	console.log(allCycleDetails);
 
 	return (
 		<Box className='cycle-dropdown'>
 			<OKRButton
 				title={`${t('currentCycle')}`}
-				text={`${t('cycle')} : Q2 2022`}
-				className={`cycle-dropdown-btn ${open ? 'open' : ''}`}
+				text={`${t('cycle')} : ${
+					selectedCycleDetails
+						? `${selectedCycleDetails?.symbol} ${selectedCycleDetails?.year || currentSelectedCycleYear}`
+						: ''
+				}`}
+				className={`${
+					parseInt(selectedCycleDetails?.organisationCycleId) > parseInt(isCurrectCycle?.organisationCycleId)
+						? 'not-current-cycle'
+						: 'cycle-dropdown-btn'
+				} ${open ? 'open' : ''}`}
 				id='cycle-dropdown-btn'
 				icon={<DownFilledArrow />}
 				handleClick={handleClick}
