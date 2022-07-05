@@ -52,6 +52,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 		showAssignKrTitleCallouts,
 		calloutsData,
 		getPermissionResult,
+		resetTeamListData,
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
@@ -135,6 +136,12 @@ export const AssignContributors: React.FC<any> = (props) => {
 			setShowKrAddMessage(false);
 		}
 	}, [contributorDetails]);
+
+	useEffect(() => {
+		if (resetTeamListData) {
+			setCompleteOrgData([]);
+		}
+	}, [resetTeamListData]);
 
 	const onHandleAddUserClick = (event: any) => {
 		if (goalTypeId === 2 || isContributorOnly === true) {
@@ -490,7 +497,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 				imagePath: selectedTeam.imagePath,
 				goalStatusId: 2,
 				cycleId: getLocalStorageItem('cycleId') || 0,
-				year: year,
+				year: props.userSelectedCycle?.year,
 				teamId: selectedTeam.isParent ? selectedTeam.id : selectedTeam.parentID,
 				teamName: selectedTeam.teamName,
 				backGroundColorCode: selectedTeam.teambackGroundColorCode,
@@ -554,7 +561,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 				imagePath: selectedTeam.imagePath,
 				goalStatusId: 2,
 				cycleId: getLocalStorageItem('cycleId') || 0,
-				year: year,
+				year: props.userSelectedCycle?.year,
 				backGroundColorCode: selectedTeam.teambackGroundColorCode,
 				colorCode: selectedTeam.teamcolorCode,
 				selectedMetric: selectedMetricDetail,
