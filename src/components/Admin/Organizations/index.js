@@ -42,7 +42,7 @@ export default function Organizations(props) {
 	}, [tabSelected]);
 
 	useEffect(() => {
-		if (isUserAdded === true) {
+		if (isUserAdded) {
 			fetchOrganization();
 			userAdded(false)
 		}
