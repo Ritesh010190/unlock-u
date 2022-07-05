@@ -21,6 +21,7 @@ export const Dashboard: React.FC<any> = (props) => {
 		onTrack,
 		contributorsCount,
 		deltaProgress,
+		isDeltaVisible,
 	} = dashboardProgressData;
 
 	const { t } = useTranslation();
@@ -128,7 +129,7 @@ export const Dashboard: React.FC<any> = (props) => {
 									</Typography>
 								</Box>
 								<Box className='p-card-title-right'>
-									{listOkrResult?.isDeltaVisible && (
+									{isDeltaVisible && (
 										<Typography
 											id='delta-progress-started'
 											variant='body2'
@@ -136,7 +137,6 @@ export const Dashboard: React.FC<any> = (props) => {
 											// onClick={handleProgressOpen}
 										>
 											{deltaProgress <= 0 ? <ProgressDownArrow /> : <ProgressUpArrow />}
-											{/* {displayScore(avgScore, deltaScoreData.lastSevenDaysProgress)}% */}
 											{deltaProgress}%
 										</Typography>
 									)}
