@@ -10,7 +10,7 @@ import { useTranslation } from 'react-i18next';
 import { getRequestImage } from '../../config/auth';
 
 export const ImageEditor = (props) => {
-	const { showImageEditor, setProfileDetail } = props;
+	const { showImageEditor, setProfileDetail, profileDetail } = props;
 	const userDetails = getLocalStorageItem('userDetail') && JSON.parse(getLocalStorageItem('userDetail'));
 	const { imagePath } = userDetails;
 	const [image, setImage] = useState(imagePath);
@@ -115,18 +115,17 @@ export const ImageEditor = (props) => {
 		if (resp.data.status === 200) {
 			setUploadingPic(false);
 			props.setFormDataUpdated(false);
-			props.getProfile('').then((response) => {
-				if (response && response.data && response.data.entity) {
-					setProfileDetail(response.data.entity);
-					const UserDetailUpdate = {
-						...userDetails,
-						imagePath: response.data.entity.imagePath,
-					};
-					setLocalStorageItem('userDetail', JSON.stringify(UserDetailUpdate));
-					setIsImageUpload(true);
-					showImageEditor({}, false);
-				}
-			});
+			// OP-9655 - removed get profile API call after update profile pic
+			if (resp && resp.data && resp.data.entity) {
+				setProfileDetail({ ...profileDetail, imagePath: resp.data.entity || '' });
+				const UserDetailUpdate = {
+					...userDetails,
+					imagePath: resp.data.entity,
+				};
+				setLocalStorageItem('userDetail', JSON.stringify(UserDetailUpdate));
+				setIsImageUpload(true);
+				showImageEditor({}, false);
+			}
 			enqueueSnackbar(t('ProfileImageUpdateText'), { variant: 'success', autoHideDuration: 5000 });
 		} else {
 			setUploadingPic(false);
