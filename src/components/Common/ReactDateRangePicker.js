@@ -1,4 +1,4 @@
-import React, { Fragment, useEffect, useState } from 'react';
+import React, { Fragment, useState } from 'react';
 import { Box, Button, Typography } from '@material-ui/core';
 import DateRangePicker from 'react-daterange-picker';
 import { CycleDropdown } from './CycleDropdown';
@@ -137,10 +137,16 @@ export default function ReactDateRangePicker(props) {
 		quarterData?.startDate && setSelectedMinDate(new Date(quarterData?.startDate));
 		quarterData?.endDate && setSelectedMaxDate(new Date(quarterData?.endDate));
 		setSelectedDateRange(moment().range(new Date(quarterData?.startDate), new Date(quarterData?.endDate)));
+		updateDueDays(quarterData?.startDate, quarterData?.endDate);
 
 		quarterData?.organisationCycleId && setCurrentCycleId(quarterData?.organisationCycleId);
 		year && setCurrentSelectedCycleYear(year);
 		setSelectedCycleDetails({ ...quarterData, year });
+	};
+	const updateDueDays = (startDt, endDt) => {
+		const satertDateValue = moment(startDt);
+		const endDateValue = moment(endDt);
+		setDueDaysDiff(endDateValue.diff(satertDateValue, 'days'));
 	};
 
 	return (
@@ -191,7 +197,7 @@ export default function ReactDateRangePicker(props) {
 					/>
 					<DateRangePicker
 						numberOfCalendars={Enums.TWO}
-						selectionType='range'
+						selectionType='range' // single or range
 						singleDateRange
 						initialFromValue
 						minimumDate={moment(new Date(selectedMinDate))}
