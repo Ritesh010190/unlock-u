@@ -467,7 +467,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 														<Typography variant='h6'>
 															{props.goalDetail && props.goalDetail?.okr?.goalTypeId
 																? props.goalDetail.okr.dueCycle
-																: quarterSymbol + ', ' + selectedYear}
+																: props.userSelectedCycle.symbol + ', ' + selectedYear}
 														</Typography>
 													</ListItem>
 
