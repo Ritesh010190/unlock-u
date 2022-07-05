@@ -1724,6 +1724,10 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								bottomChildComponent={<>Due in 60 Days</>}
 								allCycleDetails={allCycleDetails}
 							/>
+							<Box className='cycle-and-remaining-days'>
+								<Typography variant='h6'>Cycle Q2, 2022</Typography>
+								<Typography variant='body2'>Due in 90 days</Typography>
+							</Box>
 						</Box>
 						{!goalsAttribute.isPrivate && (
 							<Box className='drawer-input-field link-objective pos-rel'>

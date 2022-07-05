@@ -224,6 +224,12 @@
 			font-family: $font-family-lato;
 		}
 	}
+	.cycle-and-remaining-days{
+		margin-top: 0.5em;
+		max-width: 246px;
+		@include flex;
+		@include justify-content(space-between);
+	}
 }
 /**virtuallink drawer top head**/
 .objectiveName {

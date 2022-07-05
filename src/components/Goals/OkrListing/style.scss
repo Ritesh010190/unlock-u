@@ -730,6 +730,28 @@
 		border: 0;
 		margin: 0;
 	}
+	.cycle-date-field{
+		position: relative;
+		.days-remaining-chip{
+			padding: 5px 10px;
+			position: absolute;
+			top:-4px;
+			left:-9px;
+			visibility: hidden;
+			@include transition-default;
+			background: #F8F9F9;
+			@include border-radius(10px);
+			.MuiTypography-body2{
+				color: $color-primary1;
+				text-transform: uppercase;
+			}
+		}
+		&:hover{
+			.days-remaining-chip{
+				visibility: visible;
+			}
+		}
+	}
 }
 .key-result-action {
 	padding-bottom: 0.3125em;
