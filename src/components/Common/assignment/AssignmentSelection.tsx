@@ -21,6 +21,7 @@ export const AssignmentSelection: React.FC<any> = (props) => {
 	const [contributors, setContributors] = useState<any[]>([]);
 	const [selectedTeams, setSelectedTeams] = React.useState<any>([]);
 	const [selectedMetric, setSelectedMetric] = React.useState<any>({});
+	const [resetTeamsListingData, setResetTeamsListingData] = React.useState<boolean>(false);
 	const loggedInUserDetail = getUserDetails();
 
 	useEffect(() => {
@@ -51,7 +52,19 @@ export const AssignmentSelection: React.FC<any> = (props) => {
 	}, [krAttrDateError]);
 
 	useEffect(() => {
-		updateData({ currentGoalId, contributors, selectedTeams });
+		let contributorData = contributors ? contributors : [];
+		let teamId = 0;
+		if (selectedTeams && selectedTeams.length > 0) {
+			teamId = selectedTeams[0].id;
+		}
+		if (keyData.TeamId !== teamId) {
+			contributorData = [];
+			setContributors([]);
+			setResetTeamsListingData(true);
+		} else{
+			setResetTeamsListingData(false);
+		}
+		updateData({ currentGoalId, 'contributors' : contributorData, selectedTeams });
 	}, [currentGoalId, contributors, selectedTeams]);
 
 	return (
@@ -115,6 +128,8 @@ export const AssignmentSelection: React.FC<any> = (props) => {
 					setAnchorElCallouts={() => {}}
 					updateCalloutPanel={() => {}}
 					getPermissionResult={getPermissionResult}
+					resetTeamListData={resetTeamsListingData}
+					userSelectedCycle={props.userSelectedCycle}
 				/>
 			) : (
 				<></>
