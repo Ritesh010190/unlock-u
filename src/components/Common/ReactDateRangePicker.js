@@ -7,6 +7,7 @@ import moment from 'moment';
 import { formatDate, getEndDateForEveryMonthForQuarter } from '../../config/utils';
 import { OKRPopover } from './OKRPopover';
 import { getLocalStorageItem } from '../../services/StorageService';
+import { Enums } from '../../config/enums';
 
 const ToolbarComponent = ({ durationCycleDetailForRange, onChange, maximumDate }) => {
 	return Boolean(durationCycleDetailForRange) && durationCycleDetailForRange.length ? (
@@ -189,7 +190,7 @@ export default function ReactDateRangePicker(props) {
 						maximumDate={selectedMaxDate}
 					/>
 					<DateRangePicker
-						numberOfCalendars={2}
+						numberOfCalendars={Enums.TWO}
 						selectionType='range'
 						singleDateRange
 						initialFromValue
