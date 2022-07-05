@@ -593,7 +593,7 @@
 	"okrButtonDisableTooltip": "You need to add at least 1 Key Result to Submit the OKR",
 	"okrSubmitButtonTooltip": "By submitting the OKR, you are committing to try and achieve your set target",
 	"okrSubmitAnotherButtonTooltip": "Commit to this OKR and create a new one",
-	"okrDuedateTooltip": "You can select your Objective Due date here",
+	"okrDuedateTooltip": "Select your OKR start and end date here",
 	"krDuedateTooltip": "You can change the due date of your Key Result, this comes by default from the Objective.",
 	"okrHoverText": "Add your objective details (dates, virtual links....etc.) here",
 	"krHoverText": "Add your key result details  (metrics, contributors....etc.) here",
