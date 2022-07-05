@@ -23,6 +23,8 @@ export default function Organizations(props) {
 		fetchOrgCompleted,
 		openAddTeamDrawer,
 		handleMenuClick,
+		userAdded,
+		isUserAdded,
 	} = props;
 	const [dataFound, setDataFound] = useState(false);
 	const [orgData, setOrgData] = useState([]);
@@ -38,6 +40,13 @@ export default function Organizations(props) {
 			props.getLicenseDetails();
 		}
 	}, [tabSelected]);
+
+	useEffect(() => {
+		if (isUserAdded) {
+			fetchOrganization();
+			userAdded(false)
+		}
+	}, [isUserAdded])
 
 	const [isSearch, setIsSearch] = useState(false);
 	const filterSearchValue = (text) => {
@@ -94,6 +103,7 @@ export default function Organizations(props) {
 			});
 	};
 	/* ==== Add Users ==== */
+	
 	return (
 		<Fragment>
 			<div

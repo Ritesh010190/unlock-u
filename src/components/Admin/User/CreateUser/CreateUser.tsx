@@ -28,6 +28,7 @@ export const CreateUser: React.FC<any> = (props) => {
 		isEditForm,
 		editUserDetails,
 		editUsers,
+		userAdded,
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
@@ -125,6 +126,8 @@ export const CreateUser: React.FC<any> = (props) => {
 	 * perform create user api call and show message on error / success
 	 * @param event
 	 */
+
+	
 	const createUser = async (event: any) => {
 		if (validateUserForm() === true) {
 			let createUserPayload: any = prepareApiPayload(userFormData);
@@ -152,7 +155,7 @@ export const CreateUser: React.FC<any> = (props) => {
 					variant: 'success',
 					autoHideDuration: 5000,
 				});
-
+				userAdded(true);
 				if (addAnother === true) {
 					setAddAnother(!addAnother);
 					setUserFormData(prepareAddAnotherFormData(userFormData));
@@ -174,7 +177,7 @@ export const CreateUser: React.FC<any> = (props) => {
 			}
 		}
 	};
-
+	
 	/**
 	 * alert box button click event
 	 * @param e

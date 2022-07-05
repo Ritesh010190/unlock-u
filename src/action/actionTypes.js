@@ -135,6 +135,7 @@ export const ADD_ORG_SUCCESS = 'ADD_ORG_SUCCESS';
 export const ADD_ORG_FAILED = 'ADD_ORG_FAILED';
 export const CALL_API = 'CALL_API';
 export const UPDATE_ORG_LIST = 'UPDATE_ORG_LIST';
+export const USER_ADDED = 'USER_ADDED';
 
 /**========================== Organization END ================================**/
 
