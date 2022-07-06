@@ -70,6 +70,8 @@ export default function ReactDateRangePicker(props) {
 		selectionType = 'range',
 		selectedDateRange,
 		setSelectedDateRange,
+		isDateRangeTextFieldVisible,
+		isOnlyDueDateVisible,
 	} = props;
 	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
 	const cycleId = getLocalStorageItem('cycleId') || null;
@@ -189,17 +191,20 @@ export default function ReactDateRangePicker(props) {
 
 	return (
 		<>
-			<input
-				type='text'
-				className='form-control'
-				readOnly={true}
-				value={
-					selectedDateRange && selectedDateRange.start && selectedDateRange.end
-						? `${formatDate(selectedDateRange.start)} - ${formatDate(selectedDateRange.end)}`
-						: ''
-				}
-				onClick={handleCalenderToggle}
-			/>
+			{isDateRangeTextFieldVisible && (
+				<input
+					type='text'
+					className='form-control'
+					readOnly={true}
+					value={
+						selectedDateRange && selectedDateRange.start && selectedDateRange.end
+							? `${formatDate(selectedDateRange.start)} - ${formatDate(selectedDateRange.end)}`
+							: ''
+					}
+					onClick={handleCalenderToggle}
+				/>
+			)}
+			{isOnlyDueDateVisible && <Typography>Jul 14</Typography>}
 			<OKRPopover
 				open={openCalender}
 				setOpen={setOpenCalender}

@@ -1861,6 +1861,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								selectionType={selectionType}
 								selectedDateRange={selectedDateRange}
 								setSelectedDateRange={setSelectedDateRange}
+								isDateRangeTextFieldVisible={true}
+								isOnlyDueDateVisible={false}
 							/>
 							<Box className='cycle-and-remaining-days'>
 								<Typography variant='h6'>
