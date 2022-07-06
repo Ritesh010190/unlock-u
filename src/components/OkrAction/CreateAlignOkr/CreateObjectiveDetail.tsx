@@ -6,6 +6,7 @@ import DatePicker from '../../Common/DatePicker';
 import { SettingsIcon } from '../../../config/svg/MyGoalSvg';
 import { CreateKeyResult } from '../../Goals/KeyResult/CreateKeyResult';
 import { OKRButton } from '../../Common/OKRButton';
+import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
 import { getUserDetails } from '../../../config/utils';
 import { AddIconSvg, DeleteIcon } from '../../../config/svg/CommonSvg';
 import { CallOutTooltip } from '../CallOutTooltip';
@@ -124,10 +125,15 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 
 	//callout popup
 	const [showCallouts, setShowCallouts] = useState<boolean>(false);
+	const [allCycleDetails, setAllCycleDetails] = useState<any>([]);
+	const [selectedDateRange, setSelectedDateRange] = useState<any>([]);
 	useEffect(() => {
 		if (getLocalStorageItem('showCallouts')) {
 			setShowCallouts(true);
 		}
+
+		let getCycleDetails = JSON.parse(getLocalStorageItem('cycleDetail') || '');
+		setAllCycleDetails(getCycleDetails);
 	}, []);
 
 	const initialCallout = defaultCalloutProps;
@@ -280,7 +286,53 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 								<Box className='okr-col3'>
 									<Box className='date-settings'>
 										<Box className='calender-date' id={'create-okr-cal-date'}>
-											<DatePicker
+											<ReactDateRangePicker
+												currentCycleEndDate={currentCycleEndDate}
+												durationCycleDetail={durationCycleDetail}
+												satertDateValue={objectiveDetail.startDate}
+												endDateValue={objectiveDetail.endDate}
+												minimumDate={objectiveDetail.startDate}
+												maximumDate={new Date(currentCycleEndDate)}
+												handleDateSelection={(
+													range: any,
+													start: any,
+													end: any,
+													selectionType: String,
+													isCycleChanged: Boolean
+												) => {
+													if (!isCycleChanged) {
+														// dateChangeHandler(range, start, end, selectionType);
+														setModalPropsOKR({
+															open: true,
+															type: 'updateDateForOKR',
+															message: hasContributor(objectiveDetail)
+																? t('updateObjectiveAttribute')
+																: t('updateObjAttrNoContributor'),
+															module: 'user',
+															data: { date: end, okr: objectiveDetail },
+														});
+														setSelectedDateRange(range);
+													}
+													// else {
+													// 	updateDueDays(start, end, selectionType);
+													// 	setSelectedDateRange(range);
+													// }
+												}}
+												bottomChildComponent={<Typography variant='body2'>{`Due in ${10} days`}</Typography>}
+												allCycleDetails={allCycleDetails}
+												// selectedCycleDetails={selectedCycleDetails}
+												// setSelectedCycleDetails={setSelectedCycleDetails}
+												// dueDaysDiff={dueDaysDiff}
+												// setDueDaysDiff={setDueDaysDiff}
+												isCurrectCycle={props.userSelectedCycle.organisationCycleId}
+												isCycleVisible={true}
+												isEndOfMonthVisible={false}
+												numberOfCalendars={Enums.TWO}
+												// selectionType={'range'}
+												selectedDateRange={selectedDateRange}
+												setSelectedDateRange={setSelectedDateRange}
+											/>
+											{/* <DatePicker
 												className='calender-popup'
 												value={objectiveDetail.endDate}
 												handleDateChange={(date: any) => {
@@ -308,7 +360,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 												handleEndOfMonthDateSelection={handleEndOfMonthDateSelection}
 												module='goal'
 												type={!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? 'createGoal' : ''}
-											/>
+											/> */}
 										</Box>
 										<Typography variant='h6'>{`${t('cycle')} ${props.userSelectedCycle?.symbol}, ${
 											props.userSelectedCycle?.year
