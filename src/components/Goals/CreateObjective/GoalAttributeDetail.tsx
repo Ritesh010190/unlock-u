@@ -92,11 +92,12 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 
 	// Added below code for Date Range Picker ==> Start
 	const cycleId = getLocalStorageItem('cycleId') && parseInt(getLocalStorageItem('cycleId') || '0');
-	const allCycleDetails = getLocalStorageItem('cycleDetail') && JSON.parse(getLocalStorageItem('cycleDetail') || '');
+	const cycleDetail = getLocalStorageItem('cycleDetail') && JSON.parse(getLocalStorageItem('cycleDetail') || '');
 	const [selectedCycleDetails, setSelectedCycleDetails] = useState<any>(null);
 	const [dueDaysDiff, setDueDaysDiff] = useState<any>(0);
 	const [isCurrectCycle, setIsCurrectCycle] = useState<any>(null);
 	const [selectedDateRange, setSelectedDateRange] = useState<any>();
+	const [allCycleDetails, setAllCycleDetails] = useState<any>(cycleDetail);
 	const selectionType = 'range';
 
 	useEffect(() => {
@@ -1783,8 +1784,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 						<Box className='drawer-input-field drawer-date-field helperText-bottom'>
 							<FormLabel component='legend'>{t('setATimeframe')}</FormLabel>
 							<ReactDateRangePicker
-								// currentCycleEndDate={currentCycleEndDate}
-								// durationCycleDetail={durationCycleDetail}
+								currentCycleEndDate={currentCycleEndDate}
+								durationCycleDetail={durationCycleDetail}
 								satertDateValue={goalsAttribute.startDate ? goalsAttribute.startDate : objectiveDetail.startDate}
 								endDateValue={goalsAttribute.endDate ? goalsAttribute.endDate : objectiveDetail.endDate}
 								minimumDate={
