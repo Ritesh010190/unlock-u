@@ -97,8 +97,9 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	//callout popup
 	const [showCallouts, setShowCallouts] = useState<boolean>(false);
 	const [selectedCycleDetails, setSelectedCycleDetails] = useState<any>(null);
-	const [dueDaysDiff, setDueDaysDiff] = useState<any>(null);
+	const [dueDaysDiff, setDueDaysDiff] = useState<any>(0);
 	const [isCurrectCycle, setIsCurrectCycle] = useState<any>(null);
+	const selectionType = 'range';
 
 	useEffect(() => {
 		if (allCycleDetails && allCycleDetails.cycleDetails && allCycleDetails.cycleDetails.length) {
@@ -114,11 +115,13 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		}
 	}, [allCycleDetails]);
 	useEffect(() => {
-		const satertDateValue = goalsAttribute.startDate ? goalsAttribute.startDate : objectiveDetail.startDate;
-		const endDateValue = goalsAttribute.endDate ? goalsAttribute.endDate : objectiveDetail.endDate;
-		const startDt = moment(satertDateValue);
-		const endDt = moment(endDateValue);
-		setDueDaysDiff(endDt.diff(startDt, 'days'));
+		if (selectionType === 'range') {
+			const satertDateValue = goalsAttribute.startDate ? goalsAttribute.startDate : objectiveDetail.startDate;
+			const endDateValue = goalsAttribute.endDate ? goalsAttribute.endDate : objectiveDetail.endDate;
+			const startDt = moment(satertDateValue);
+			const endDt = moment(endDateValue);
+			setDueDaysDiff(endDt.diff(startDt, 'days'));
+		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [goalsAttribute]);
 
@@ -1231,6 +1234,10 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		);
 	};
 
+	const dateChangeHandler = (range: any, start: any, end: any, selectionType: any) => {
+		console.log(range, start, end, selectionType);
+	};
+
 	return (
 		<Fragment>
 			<Box className='drawer-inner-content'>
@@ -1745,10 +1752,13 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 										? objectiveDetail.endDate
 										: new Date(currentCycleEndDate)
 								}
-								handleDateSelection={(range: any, start: any, end: any) => {
-									const startDt = moment(start);
-									const endDt = moment(end);
-									setDueDaysDiff(endDt.diff(startDt, 'days'));
+								handleDateSelection={(range: any, start: any, end: any, selectionType: String) => {
+									if (selectionType === 'range') {
+										const startDt = moment(start);
+										const endDt = moment(end);
+										setDueDaysDiff(endDt.diff(startDt, 'days'));
+									}
+									dateChangeHandler(range, start, end, selectionType);
 								}}
 								bottomChildComponent={<Typography variant='body2'>{`Due in ${dueDaysDiff} days`}</Typography>}
 								allCycleDetails={allCycleDetails}
@@ -1759,6 +1769,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								isCurrectCycle={isCurrectCycle}
 								isCycleVisible={true}
 								isEndOfMonthVisible={true}
+								numberOfCalendars={Enums.TWO}
+								selectionType={selectionType}
 							/>
 							<Box className='cycle-and-remaining-days'>
 								<Typography variant='h6'>

@@ -66,13 +66,17 @@ export default function ReactDateRangePicker(props) {
 		isCurrectCycle,
 		isCycleVisible = false,
 		isEndOfMonthVisible = false,
+		numberOfCalendars = Enums.TWO,
+		selectionType = 'range',
 	} = props;
 	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
 	const cycleId = getLocalStorageItem('cycleId') || null;
 	const currentCycleYear = getLocalStorageItem('year') || null;
 
 	const [selectedDateRange, setSelectedDateRange] = useState(
-		moment().range(new Date(satertDateValue), new Date(endDateValue))
+		selectionType === 'range'
+			? moment().range(new Date(satertDateValue), new Date(endDateValue))
+			: moment(new Date(satertDateValue))
 	);
 	const [selectedMinDate, setSelectedMinDate] = useState(minimumDate);
 	const [selectedMaxDate, setSelectedMaxDate] = useState(maximumDate);
@@ -110,11 +114,17 @@ export default function ReactDateRangePicker(props) {
 	 * @param {Object} range - This will conrains start and end date in moment format
 	 */
 	const handleSelect = (range) => {
-		const startDT = formatDate(range?.start?._d);
-		const endDT = formatDate(range?.end?._d);
+		let startDT = null;
+		let endDT = null;
+		if (selectionType === 'range') {
+			startDT = formatDate(range?.start?._d);
+			endDT = formatDate(range?.end?._d);
+		} else {
+			startDT = formatDate(range?._d);
+		}
 		setSelectedDateRange(range);
 
-		handleDateSelection(range, startDT, endDT);
+		handleDateSelection(range, startDT, endDT, selectionType);
 		setOpenCalender(false);
 	};
 	/**
@@ -122,12 +132,18 @@ export default function ReactDateRangePicker(props) {
 	 * @param {Date} maxDateRange - This will contain user selected end of month date
 	 */
 	const onChange = (maxDateRange) => {
-		const momentDate = moment().range(new Date(selectedDateRange.start._d), new Date(maxDateRange));
-		const startDT = formatDate(selectedDateRange?.start?._d);
-		const endDT = formatDate(maxDateRange);
+		let momentDate = null;
+		let startDT = null;
+		let endDT = null;
+		if (selectionType === 'range') {
+			momentDate = moment().range(new Date(selectedDateRange.start._d), new Date(maxDateRange));
+			startDT = formatDate(selectedDateRange?.start?._d);
+			endDT = formatDate(maxDateRange);
+		} else {
+			momentDate = moment(new Date(maxDateRange));
+		}
 		setSelectedDateRange(momentDate);
-
-		handleDateSelection(momentDate, startDT, endDT);
+		handleDateSelection(momentDate, startDT, endDT, selectionType);
 	};
 
 	/**
@@ -143,7 +159,10 @@ export default function ReactDateRangePicker(props) {
 			year,
 			cycleDuration
 		);
-		const momentDate = moment().range(new Date(quarterData?.startDate), new Date(quarterData?.endDate));
+		const momentDate =
+			selectionType === 'range'
+				? moment().range(new Date(quarterData?.startDate), new Date(quarterData?.endDate))
+				: moment(new Date(quarterData?.startDate));
 		durationForQuarter && setDurationCycleDetailForRange(durationForQuarter);
 		quarterData?.startDate && setSelectedMinDate(new Date(quarterData?.startDate));
 		quarterData?.endDate && setSelectedMaxDate(new Date(quarterData?.endDate));
@@ -154,7 +173,7 @@ export default function ReactDateRangePicker(props) {
 		year && setCurrentSelectedCycleYear(year);
 		setSelectedCycleDetails({ ...quarterData, year });
 
-		handleDateSelection(momentDate, quarterData?.startDate, quarterData?.endDate);
+		handleDateSelection(momentDate, quarterData?.startDate, quarterData?.endDate, selectionType);
 	};
 	const updateDueDays = (startDt, endDt) => {
 		const satertDateValue = moment(startDt);
@@ -213,10 +232,11 @@ export default function ReactDateRangePicker(props) {
 						/>
 					)}
 					<DateRangePicker
-						numberOfCalendars={Enums.TWO}
-						selectionType='range' // single or range
-						singleDateRange
-						initialFromValue
+						numberOfCalendars={numberOfCalendars}
+						selectionType={selectionType} // single or range
+						singleDateRange={selectionType === 'range' ? true : false}
+						initialFromValue={selectionType === 'range' ? true : false}
+						// initialDate={moment(new Date(selectedMinDate))}
 						minimumDate={moment(new Date(selectedMinDate))}
 						maximumDate={moment(new Date(selectedMaxDate))}
 						value={selectedDateRange}
