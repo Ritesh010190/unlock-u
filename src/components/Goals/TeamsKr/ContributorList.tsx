@@ -75,7 +75,7 @@ export const ContributorList: React.FC<any> = (props) => {
 	const [defaultSelectedUsersData, setDefaultSelectedUsersData] = useState([]);
 	const selectedYear = getLocalStorageItem('year') || year;
 
-
+	
 	useEffect(() => {
 		if (contributorList && contributorList.length > 0 && completeOrgData.length > 0) {
 			setSelectedUsersData(contributorList);
@@ -591,7 +591,7 @@ export const ContributorList: React.FC<any> = (props) => {
 																			</Box>
 																			<Typography variant='h6'>
 																				{`${t('cycle')}: `}
-																				{dueCycle ? dueCycle : quarterSymbol + ', ' + selectedYear}
+																				{dueCycle ? dueCycle : props.userSelectedCycle.symbol + ', ' + selectedYear}
 																			</Typography>
 																		</Box>
 																	</ListItem>
