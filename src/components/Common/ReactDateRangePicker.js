@@ -8,6 +8,7 @@ import { formatDate, getEndDateForEveryMonthForQuarter, getMonthDateYear } from 
 import { OKRPopover } from './OKRPopover';
 import { getLocalStorageItem } from '../../services/StorageService';
 import { Enums } from '../../config/enums';
+import AlertDialog from './Dialog';
 
 // Not in use for now == below commented code is used for End Of month buttons
 /*const ToolbarComponent = ({ durationCycleDetailForRange, onChange, maximumDate }) => {
@@ -88,6 +89,10 @@ export default function ReactDateRangePicker(props) {
 	// const [durationCycleDetailForRange, setDurationCycleDetailForRange] = useState(durationCycleDetail);
 	const [currentCycleId, setCurrentCycleId] = useState(cycleId);
 	const [currentSelectedCycleYear, setCurrentSelectedCycleYear] = useState(currentCycleYear);
+	const [modalProps, setModalProps] = useState({
+		open: false,
+		message: '',
+	});
 
 	// useEffect(() => {
 	// 	minimumDate && setSelectedMinDate(minimumDate);
@@ -172,6 +177,20 @@ export default function ReactDateRangePicker(props) {
 			cycleDuration
 		);
 		durationForQuarter && setDurationCycleDetailForRange(durationForQuarter);*/
+		if (selectedCycleDetails?.organisationCycleId !== quarterData?.organisationCycleId) {
+			setModalProps({
+				...modalProps,
+				open: true,
+				message: 'Test Message',
+				type: 'dateRangeCycleChange',
+				cycleDetails: { quarterData, year },
+			});
+		} else {
+			setModalProps({ open: false, message: '' });
+			updateCycleDetails(quarterData, year);
+		}
+	};
+	const updateCycleDetails = (quarterData, year) => {
 		const momentDate =
 			selectionType === 'range'
 				? moment().range(new Date(quarterData?.startDate), new Date(quarterData?.endDate))
@@ -184,6 +203,16 @@ export default function ReactDateRangePicker(props) {
 		setSelectedCycleDetails({ ...quarterData, year });
 
 		handleDateSelection(momentDate, quarterData?.startDate, quarterData?.endDate, selectionType, true);
+	};
+
+	const handleCloseModal = (e, action) => {
+		if (action === 1) {
+			const { cycleDetails } = modalProps;
+			updateCycleDetails(cycleDetails?.quarterData, cycleDetails?.year);
+		} else {
+			//
+		}
+		setModalProps({ open: false, message: '' });
 	};
 
 	return (
@@ -256,6 +285,12 @@ export default function ReactDateRangePicker(props) {
 					</Box>
 				</Box>
 			</OKRPopover>
+			<AlertDialog
+				module={modalProps?.type === 'dateRangeCycleChange'}
+				message={modalProps?.message}
+				handleCloseModal={handleCloseModal}
+				modalOpen={modalProps?.open}
+			/>
 		</>
 	);
 }
