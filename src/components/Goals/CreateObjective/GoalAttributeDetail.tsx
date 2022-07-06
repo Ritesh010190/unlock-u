@@ -62,6 +62,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 
 	const { goalTypes } = Boolean(okrMasterData) && okrMasterData;
 	const isPrivate = getLocalStorageItem('isPrivate');
+	const cycleId = getLocalStorageItem('cycleId') && parseInt(getLocalStorageItem('cycleId') || '0');
 	const [objDesc, setObjDesc] = useState<boolean>(false);
 	const [showTeamsOkr, setShowTeamsOkr] = useState<boolean>(false);
 	const [currentGoalId, setCurrentGoalId] = useState<number>(0);
@@ -101,12 +102,15 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		if (allCycleDetails && allCycleDetails.cycleDetails && allCycleDetails.cycleDetails.length) {
-			const cycleDetails = allCycleDetails.cycleDetails.find((item: any) => item.isCurrentYear);
-			if (cycleDetails) {
-				const currentQuarterDetails = cycleDetails?.quarterDetails?.find((item: any) => item.isCurrentQuarter);
-				currentQuarterDetails && setSelectedCycleDetails({ ...currentQuarterDetails, year: cycleDetails?.year });
-				currentQuarterDetails && setIsCurrectCycle({ ...currentQuarterDetails, year: cycleDetails?.year });
-			}
+			allCycleDetails.cycleDetails.forEach((cycleDetails: any) => {
+				const currentQuarterDetails = cycleDetails.quarterDetails.find(
+					(item: any) => item.organisationCycleId === cycleId
+				);
+				if (currentQuarterDetails) {
+					setSelectedCycleDetails({ ...currentQuarterDetails, year: cycleDetails?.year });
+					setIsCurrectCycle({ ...currentQuarterDetails, year: cycleDetails?.year });
+				}
+			});
 		}
 	}, [allCycleDetails]);
 	useEffect(() => {
