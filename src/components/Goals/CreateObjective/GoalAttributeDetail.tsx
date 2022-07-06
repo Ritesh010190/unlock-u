@@ -63,6 +63,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const { goalTypes } = Boolean(okrMasterData) && okrMasterData;
 	const isPrivate = getLocalStorageItem('isPrivate');
 	const cycleId = getLocalStorageItem('cycleId') && parseInt(getLocalStorageItem('cycleId') || '0');
+	const cycleDetail = getLocalStorageItem('cycleDetail') && JSON.parse(getLocalStorageItem('cycleDetail') || '');
 	const [objDesc, setObjDesc] = useState<boolean>(false);
 	const [showTeamsOkr, setShowTeamsOkr] = useState<boolean>(false);
 	const [currentGoalId, setCurrentGoalId] = useState<number>(0);
@@ -93,7 +94,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const [nature, setNature] = useState<number>(0);
 	const [otherTeams, setOtherTeams] = useState<number>(0);
 	const [myTeams, setMyTeams] = useState<number>(0);
-	const [allCycleDetails, setAllCycleDetails] = useState<any>(null);
+	const [allCycleDetails, setAllCycleDetails] = useState<any>(cycleDetail);
 	//callout popup
 	const [showCallouts, setShowCallouts] = useState<boolean>(false);
 	const [selectedCycleDetails, setSelectedCycleDetails] = useState<any>(null);
@@ -114,6 +115,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				}
 			});
 		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [allCycleDetails]);
 	useEffect(() => {
 		if (selectionType === 'range') {
@@ -168,21 +170,21 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [showPrevForSubmitCallouts]);
 
-	useEffect(() => {
-		!allCycleDetails &&
-			getCycleDetails(`organisationId=${loggedInUserDetail.organisationId}`).then((resp: any) => {
-				if (resp.status === 200) {
-					try {
-						if (resp.data.entity && resp.data.entity.cycleStart === 'Active') {
-							setAllCycleDetails(resp.data.entity);
-						} else if (resp.data.entity && resp.data.entity.cycleStart === 'InActive') {
-							// showErrorPopup();
-						}
-					} catch (err) {}
-				}
-			});
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [allCycleDetails]);
+	// useEffect(() => {
+	// 	!allCycleDetails &&
+	// 		getCycleDetails(`organisationId=${loggedInUserDetail.organisationId}`).then((resp: any) => {
+	// 			if (resp.status === 200) {
+	// 				try {
+	// 					if (resp.data.entity && resp.data.entity.cycleStart === 'Active') {
+	// 						setAllCycleDetails(resp.data.entity);
+	// 					} else if (resp.data.entity && resp.data.entity.cycleStart === 'InActive') {
+	// 						// showErrorPopup();
+	// 					}
+	// 				} catch (err) {}
+	// 			}
+	// 		});
+	// 	// eslint-disable-next-line react-hooks/exhaustive-deps
+	// }, [allCycleDetails]);
 
 	const nextCallout = (currentCalloutIndex: Number) => {
 		if (currentCalloutIndex === 0) {

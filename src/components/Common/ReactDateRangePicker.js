@@ -106,6 +106,7 @@ export default function ReactDateRangePicker(props) {
 				? moment().range(new Date(satertDateValue), new Date(endDateValue))
 				: moment(new Date(satertDateValue))
 		);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
 	/**
