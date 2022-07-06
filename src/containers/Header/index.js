@@ -30,6 +30,7 @@ import {
 	updateCurrentCycleId,
 	currentCycleIdObject,
 	getUserSelectedCycle,
+	teamCycleDetails,
 } from '../../action/common';
 import {
 	requestOneToOnePersonalFeedback,
@@ -198,6 +199,7 @@ const mapDispatchToProps = (dispatch) =>
 			getUserSelectedCycle,
 			getConversationById,
 			getNoteById,
+			teamCycleDetails,
 		},
 		dispatch
 	);

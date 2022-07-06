@@ -207,3 +207,7 @@ export const getUserSelectedCycle = (payload) => ({
 	payload,
 });
 
+export const teamCycleDetails = (payload) => ({
+	type: actionTypes.TEAM_CYCLE_DETAILS,
+	payload,
+});

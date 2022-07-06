@@ -3,6 +3,7 @@ import { Avatar, Box, Slider, TextField, Typography } from '@material-ui/core';
 import moment from 'moment';
 import { DurationCycleDetailProps } from '../dataTypes';
 import DatePicker from '../../Common/DatePicker';
+import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
 import { SettingsIcon } from '../../../config/svg/MyGoalSvg';
 import { DeleteIcon } from '../../../config/svg/CommonSvg';
 import { KeyResultAttributes } from './KeyResultAttributes';
@@ -107,6 +108,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		calloutsData,
 		finalSubmitted,
 		userSelectedCycle,
+		currentCycleEndDate,
 	} = props;
 	const defaultKRDateError = { error: '', helperText: '', type: '' };
 	const loginUserAvatar = getUserDetails();
@@ -452,6 +454,13 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		return Boolean(keyData) && keyData.keyDescription.length >= Enums.DEFAULT_TYPE_CHAR && keyData.metricId;
 	};
 
+	const [selectedDateRange, setSelectedDateRange] = useState<any>([]);
+	const [allCycleDetails, setAllCycleDetails] = useState<any>([]);
+	useEffect(() => {
+		let getCycleDetails = JSON.parse(getLocalStorageItem('cycleDetail') || '');
+		setAllCycleDetails(getCycleDetails);
+	}, []);
+
 	return (
 		<Fragment>
 			{keyData && (
@@ -526,40 +535,91 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 										</Box>
 										<Box className='okr-col3'>
 											<Box className='date-settings'>
+												{console.log(props.objectiveEndDate)}
+												{console.log(props.objectiveStartDate)}
 												<Box className='calender-date' id={'create-kr-cal-date'}>
 													{keyData.keyDescription && keyData.keyDescription.trim() !== '' ? (
-														<DatePicker
-															value={keyData.dueDate}
-															handleDateChange={(date: any) => {
-																if (keyData?.contributors.length >= 1) {
-																	setModalPropsOKR({
-																		open: true,
-																		type: 'updateDateForKR',
-																		message: t('updateKRAttribute'),
-																		module: 'user',
-																		data: { date: date, okr: keyData },
-																	});
-																} else {
-																	setOpenCalender(false);
-																	updateFormDetail(keyData, 'dueDate', formatDate(new Date(date)), false, {});
-																}
-															}}
-															name={''}
-															showLabel={false}
-															minDate={new Date(objectiveStartDate || new Date())}
-															maxDate={new Date(objectiveEndDate || new Date())}
-															error={''}
-															helperText={''}
-															format='MMM d'
-															disableToolbar={false}
-															open={openCalender}
-															handleKeyboardButtonClick={handleKeyboardButtonClick}
+														<ReactDateRangePicker
+															currentCycleEndDate={currentCycleEndDate}
 															durationCycleDetail={durationCycleDetail}
-															handleEndOfMonthDateSelection={handleKREndOfMonthDateSelection}
-															module='add-key'
-															type={!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? 'createKr' : ''}
+															satertDateValue={new Date(objectiveStartDate || new Date())}
+															endDateValue={new Date(objectiveEndDate || new Date())}
+															minimumDate={new Date(objectiveStartDate || new Date())}
+															maximumDate={new Date(objectiveEndDate || new Date())}
+															handleDateSelection={(
+																range: any,
+																start: any,
+																end: any,
+																selectionType: String,
+																isCycleChanged: Boolean
+															) => {
+																if (!isCycleChanged) {
+																	console.log(start, end);
+																	// dateChangeHandler(range, start, end, selectionType);
+																	if (keyData?.contributors.length >= 1) {
+																		setModalPropsOKR({
+																			open: true,
+																			type: 'updateDateForKR',
+																			message: t('updateKRAttribute'),
+																			module: 'user',
+																			data: { date: end, okr: keyData },
+																		});
+																	} else {
+																		setOpenCalender(false);
+																		updateFormDetail(keyData, 'dueDate', formatDate(new Date(end)), false, {});
+																	}
+																	setSelectedDateRange(range);
+																}
+																// else {
+																// 	updateDueDays(start, end, selectionType);
+																// 	setSelectedDateRange(range);
+																// }
+															}}
+															bottomChildComponent={<Typography variant='body2'>{`Due in ${10} days`}</Typography>}
+															allCycleDetails={allCycleDetails}
+															// selectedCycleDetails={selectedCycleDetails}
+															// setSelectedCycleDetails={setSelectedCycleDetails}
+															// dueDaysDiff={dueDaysDiff}
+															// setDueDaysDiff={setDueDaysDiff}
+															isCurrectCycle={props.userSelectedCycle.organisationCycleId}
+															isCycleVisible={true}
+															isEndOfMonthVisible={false}
+															numberOfCalendars={Enums.TWO}
+															selectedDateRange={selectedDateRange}
+															setSelectedDateRange={setSelectedDateRange}
 														/>
 													) : (
+														// <DatePicker
+														// 	value={keyData.dueDate}
+														// 	handleDateChange={(date: any) => {
+														// 		if (keyData?.contributors.length >= 1) {
+														// 			setModalPropsOKR({
+														// 				open: true,
+														// 				type: 'updateDateForKR',
+														// 				message: t('updateKRAttribute'),
+														// 				module: 'user',
+														// 				data: { date: date, okr: keyData },
+														// 			});
+														// 		} else {
+														// 			setOpenCalender(false);
+														// 			updateFormDetail(keyData, 'dueDate', formatDate(new Date(date)), false, {});
+														// 		}
+														// 	}}
+														// 	name={''}
+														// 	showLabel={false}
+														// 	minDate={new Date(objectiveStartDate || new Date())}
+														// 	maxDate={new Date(objectiveEndDate || new Date())}
+														// 	error={''}
+														// 	helperText={''}
+														// 	format='MMM d'
+														// 	disableToolbar={false}
+														// 	open={openCalender}
+														// 	handleKeyboardButtonClick={handleKeyboardButtonClick}
+														// 	durationCycleDetail={durationCycleDetail}
+														// 	handleEndOfMonthDateSelection={handleKREndOfMonthDateSelection}
+														// 	module='add-key'
+														// 	type={!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? 'createKr' : ''}
+														// />
 														getMonthDate(keyData.dueDate)
 													)}
 												</Box>
