@@ -1745,8 +1745,10 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 										? objectiveDetail.endDate
 										: new Date(currentCycleEndDate)
 								}
-								handleDateSelection={(range: any) => {
-									console.log(range);
+								handleDateSelection={(range: any, start: any, end: any) => {
+									const startDt = moment(start);
+									const endDt = moment(end);
+									setDueDaysDiff(endDt.diff(startDt, 'days'));
 								}}
 								bottomChildComponent={<Typography variant='body2'>{`Due in ${dueDaysDiff} days`}</Typography>}
 								allCycleDetails={allCycleDetails}

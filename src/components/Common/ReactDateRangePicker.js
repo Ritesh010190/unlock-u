@@ -110,8 +110,11 @@ export default function ReactDateRangePicker(props) {
 	 * @param {Object} range - This will conrains start and end date in moment format
 	 */
 	const handleSelect = (range) => {
+		const startDT = formatDate(range?.start?._d);
+		const endDT = formatDate(range?.end?._d);
 		setSelectedDateRange(range);
-		handleDateSelection(range);
+
+		handleDateSelection(range, startDT, endDT);
 		setOpenCalender(false);
 	};
 	/**
@@ -119,7 +122,12 @@ export default function ReactDateRangePicker(props) {
 	 * @param {Date} maxDateRange - This will contain user selected end of month date
 	 */
 	const onChange = (maxDateRange) => {
-		setSelectedDateRange(moment().range(new Date(selectedDateRange.start._d), new Date(maxDateRange)));
+		const momentDate = moment().range(new Date(selectedDateRange.start._d), new Date(maxDateRange));
+		const startDT = formatDate(selectedDateRange?.start?._d);
+		const endDT = formatDate(maxDateRange);
+		setSelectedDateRange(momentDate);
+
+		handleDateSelection(momentDate, startDT, endDT);
 	};
 
 	/**
@@ -135,15 +143,18 @@ export default function ReactDateRangePicker(props) {
 			year,
 			cycleDuration
 		);
+		const momentDate = moment().range(new Date(quarterData?.startDate), new Date(quarterData?.endDate));
 		durationForQuarter && setDurationCycleDetailForRange(durationForQuarter);
 		quarterData?.startDate && setSelectedMinDate(new Date(quarterData?.startDate));
 		quarterData?.endDate && setSelectedMaxDate(new Date(quarterData?.endDate));
-		setSelectedDateRange(moment().range(new Date(quarterData?.startDate), new Date(quarterData?.endDate)));
+		setSelectedDateRange(momentDate);
 		updateDueDays(quarterData?.startDate, quarterData?.endDate);
 
 		quarterData?.organisationCycleId && setCurrentCycleId(quarterData?.organisationCycleId);
 		year && setCurrentSelectedCycleYear(year);
 		setSelectedCycleDetails({ ...quarterData, year });
+
+		handleDateSelection(momentDate, quarterData?.startDate, quarterData?.endDate);
 	};
 	const updateDueDays = (startDt, endDt) => {
 		const satertDateValue = moment(startDt);
