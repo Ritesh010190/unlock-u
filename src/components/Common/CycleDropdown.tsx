@@ -27,6 +27,7 @@ export const CycleDropdown: React.FC<any> = (props) => {
 		selectedCycleDetails,
 		currentCycleYear,
 		isCurrectCycle,
+		isCycleDisable,
 	} = props;
 	const { t } = useTranslation();
 
@@ -61,7 +62,11 @@ export const CycleDropdown: React.FC<any> = (props) => {
 	return (
 		<Box className='cycle-dropdown'>
 			<OKRButton
-				title={`${t('currentCycle')}`}
+				title={
+					parseInt(selectedCycleDetails?.organisationCycleId) > parseInt(isCurrectCycle?.organisationCycleId)
+						? `${t('futureCycle')}`
+						: `${t('currentCycle')}`
+				}
 				text={`${t('cycle')} : ${
 					selectedCycleDetails
 						? `${selectedCycleDetails?.symbol} ${selectedCycleDetails?.year || currentSelectedCycleYear}`
@@ -109,11 +114,8 @@ export const CycleDropdown: React.FC<any> = (props) => {
 										<ExpansionPanel
 											key={`navigation-${idx}`}
 											expanded={
-												selectedCycle &&
-												selectedCycle.organisationCycleId &&
-												keys.quarterDetails.find(
-													(item: any) => item.organisationCycleId === selectedCycle.organisationCycleId
-												)
+												currentCycleId &&
+												keys.quarterDetails.find((item: any) => item.organisationCycleId === currentCycleId)
 													? true
 													: expanded === keys
 											}

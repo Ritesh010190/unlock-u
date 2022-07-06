@@ -93,6 +93,10 @@ export const getMonthDate = (time) => {
 	return moment(date).format('MMM D');
 };
 
+export const getMonthDateYear = (date) => {
+	return moment(new Date(date)).format('MMM D, YYYY');
+};
+
 export const formatDate = (date) => {
 	return moment(new Date(date)).format('MM/DD/YYYY');
 };
@@ -883,4 +887,11 @@ export const signalRConnection = (topicName) => {
 				});
 		}, 5000);
 	});
+};
+
+export const getDueDays = (startDt, endDt) => {
+	const startDateValue = moment(startDt);
+	const endDateValue = moment(endDt);
+	const diffInDays = endDateValue.diff(startDateValue, 'days');
+	return diffInDays;
 };

@@ -180,24 +180,28 @@ export const TeamsDashboard: React.FC<any> = (props) => {
 						{teamsOKRDetails.isDeltaVisible && (
 							<>
 								{teamsOKRDetails?.deltaProgress > 0 ? (
-									<Typography
-										variant='body2'
-										id='team-delta-prg-started'
-										className='progress-started'
-										onClick={handleProgressOpen}
-									>
-										<ProgressUpArrow />
-										{`${teamsOKRDetails?.deltaProgress}%`}
-									</Typography>
+									<Tooltip title={`${t('deltaProgressHover')}`} arrow classes={{ popper: 'tooltip-layout2' }}>
+										<Typography
+											variant='body2'
+											id='team-delta-prg-started'
+											className='progress-started'
+											onClick={handleProgressOpen}
+										>
+											<ProgressUpArrow />
+											{`${teamsOKRDetails?.deltaProgress}%`}
+										</Typography>
+									</Tooltip>
 								) : (
-									<Typography
-										id='team-delta-prg-not-started'
-										variant='body2'
-										className='progress-not-started progress-started'
-									>
-										<ProgressDownArrow />
-										{teamsOKRDetails?.deltaProgress}%
-									</Typography>
+									<Tooltip title={`${t('deltaProgressHover')}`} arrow classes={{ popper: 'tooltip-layout2' }}>
+										<Typography
+											id='team-delta-prg-not-started'
+											variant='body2'
+											className='progress-not-started progress-started'
+										>
+											{teamsOKRDetails?.deltaProgress < 0 && <ProgressDownArrow />}
+											{teamsOKRDetails?.deltaProgress}%
+										</Typography>
+									</Tooltip>
 								)}
 							</>
 						)}
