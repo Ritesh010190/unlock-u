@@ -4,7 +4,7 @@ import DateRangePicker from 'react-daterange-picker';
 import { CycleDropdown } from './CycleDropdown';
 import 'react-daterange-picker/dist/css/react-calendar.css';
 import moment from 'moment';
-import { formatDate, getEndDateForEveryMonthForQuarter } from '../../config/utils';
+import { formatDate, getEndDateForEveryMonthForQuarter, getMonthDateYear } from '../../config/utils';
 import { OKRPopover } from './OKRPopover';
 import { getLocalStorageItem } from '../../services/StorageService';
 import { Enums } from '../../config/enums';
@@ -199,7 +199,7 @@ export default function ReactDateRangePicker(props) {
 					readOnly={true}
 					value={
 						selectedDateRange && selectedDateRange.start && selectedDateRange.end
-							? `${formatDate(selectedDateRange.start)} - ${formatDate(selectedDateRange.end)}`
+							? `${getMonthDateYear(selectedDateRange.start)} - ${getMonthDateYear(selectedDateRange.end)}`
 							: ''
 					}
 					onClick={handleCalenderToggle}
