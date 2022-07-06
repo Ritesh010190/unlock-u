@@ -13,6 +13,7 @@ import { getLocalStorageItem } from '../../../services/StorageService';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import AlertDialog from '../../Common/Dialog';
 import { calloutsDataForOKR, defaultCalloutProps } from '../../../config/constant';
+import moment from 'moment';
 
 export const CreateObjectiveDetail: React.FC<any> = (props) => {
 	const {
@@ -138,6 +139,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 	const [showKrSettingCallouts, setShowKrSettingCallouts] = useState(false);
 	const inputRefOkrTitle: any = useRef();
 	const inputRefOkrSetting: any = useRef();
+	const [dueDaysDiff, setDueDaysDiff] = useState<any>(null);
 	const nextCallout = (currentCalloutIndex: Number) => {
 		setShowKrCallouts(false);
 		setShowKrSettingCallouts(false);
@@ -223,6 +225,14 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [activeOnboardingPanel]);
+	useEffect(() => {
+		const satertDateValue = objectiveDetail.startDate;
+		const endDateValue = objectiveDetail.endDate;
+		const startDt = moment(satertDateValue);
+		const endDt = moment(endDateValue);
+		setDueDaysDiff(endDt.diff(startDt, 'days'));
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [objectiveDetail]);
 	return (
 		<Collapse in={showAddGoal}>
 			<Box className='create-okr-card' id='create-okr-card'>
@@ -310,9 +320,14 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 												type={!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? 'createGoal' : ''}
 											/>
 										</Box>
-										<Typography variant='h6'>{`${t('cycle')} ${props.userSelectedCycle?.symbol}, ${
-											props.userSelectedCycle?.year
-										}`}</Typography>
+										<Box className='cycle-date-field'>
+											<Typography variant='h6'>{`${t('cycle')} ${props.userSelectedCycle?.symbol}, ${
+												props.userSelectedCycle?.year
+											}`}</Typography>
+											<Box className='days-remaining-chip'>
+												<Typography variant='body2'>{dueDaysDiff} days remaining</Typography>
+											</Box>
+										</Box>
 									</Box>
 								</Box>
 								<Box className='okr-col4'>

@@ -928,6 +928,7 @@
 	"noOkrFound": "No OKRs found for the selected filter",
 	"duringGracePeriod": "Account for this past cycle is locked. You can only update your OKR progress",
 	"afterGracePeriod": "Your execution cycle has ended and hence account for this past cycle is locked",
+	"setATimeframe":"Set a Timeframe",
 	"pastCycles": "Past Cycles",
 	"pastCycle": "Past Cycle",
 	"futureCycle":"Future Cycle",
