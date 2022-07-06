@@ -72,6 +72,7 @@ export default function ReactDateRangePicker(props) {
 		setSelectedDateRange,
 		isDateRangeTextFieldVisible,
 		isOnlyDueDateVisible,
+		isCycleDisable = false,
 	} = props;
 	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
 	const cycleId = getLocalStorageItem('cycleId') || null;
