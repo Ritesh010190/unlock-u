@@ -494,7 +494,7 @@ export const checkSessionExpiration = () => {
 				return false;
 			}
 		}
-	} catch (e) {}
+	} catch (e) { }
 };
 
 const getMonths = (start, end) =>
@@ -883,4 +883,23 @@ export const signalRConnection = (topicName) => {
 				});
 		}, 5000);
 	});
+};
+
+export const getSelectedCycle = (cycleId, orgCycleList) => {
+	let saveCycleObject = { index: 0, quarter: {} };
+	if (orgCycleList && orgCycleList.length) {
+		let selectedCycle = [];
+		let currentCycleObj = orgCycleList.filter((item) =>
+			item.quarterDetails.some((quarter, index) => {
+				if (quarter.organisationCycleId === parseInt(cycleId)) {
+					saveCycleObject = {
+						cycleYear: item.year.toString(),
+						quarter: quarter,
+					};
+				}
+			})
+		);
+		selectedCycle = currentCycleObj;
+	}
+	return saveCycleObject;
 };
