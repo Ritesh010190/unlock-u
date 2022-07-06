@@ -9,7 +9,8 @@ import { OKRPopover } from './OKRPopover';
 import { getLocalStorageItem } from '../../services/StorageService';
 import { Enums } from '../../config/enums';
 
-const ToolbarComponent = ({ durationCycleDetailForRange, onChange, maximumDate }) => {
+// Not in use for now == below commented code is used for End Of month buttons
+/*const ToolbarComponent = ({ durationCycleDetailForRange, onChange, maximumDate }) => {
 	return Boolean(durationCycleDetailForRange) && durationCycleDetailForRange.length ? (
 		<Box className='calender-toolbar'>
 			{durationCycleDetailForRange.map((item, index) =>
@@ -43,7 +44,7 @@ const ToolbarComponent = ({ durationCycleDetailForRange, onChange, maximumDate }
 	) : (
 		<Fragment />
 	);
-};
+};*/
 
 export default function ReactDateRangePicker(props) {
 	const {
@@ -53,7 +54,7 @@ export default function ReactDateRangePicker(props) {
 		popperAnchorPosition,
 		bottomChildComponent = <></>, // This will be used to show any custom component in date range bottom part
 		handleDateSelection,
-		durationCycleDetail,
+		// durationCycleDetail, // This will be used for End Of month buttons creation
 		minimumDate,
 		maximumDate,
 		satertDateValue,
@@ -61,11 +62,8 @@ export default function ReactDateRangePicker(props) {
 		allCycleDetails,
 		selectedCycleDetails,
 		setSelectedCycleDetails,
-		dueDaysDiff,
-		setDueDaysDiff,
 		isCurrectCycle,
 		isCycleVisible = false,
-		isEndOfMonthVisible = false,
 		numberOfCalendars = Enums.TWO,
 		selectionType = 'range',
 		selectedDateRange,
@@ -87,7 +85,7 @@ export default function ReactDateRangePicker(props) {
 	const [selectedMaxDate, setSelectedMaxDate] = useState(maximumDate);
 	const [calenderAnchorEl, setCalenderAnchorEl] = useState(null);
 	const [openCalender, setOpenCalender] = useState(false);
-	const [durationCycleDetailForRange, setDurationCycleDetailForRange] = useState(durationCycleDetail);
+	// const [durationCycleDetailForRange, setDurationCycleDetailForRange] = useState(durationCycleDetail);
 	const [currentCycleId, setCurrentCycleId] = useState(cycleId);
 	const [currentSelectedCycleYear, setCurrentSelectedCycleYear] = useState(currentCycleYear);
 
@@ -125,7 +123,7 @@ export default function ReactDateRangePicker(props) {
 
 	/**
 	 * @function handleSelect - This is used to handle date range selection from calender
-	 * @param {Object} range - This will conrains start and end date in moment format
+	 * @param {Object} range - This will contains start and end date in moment format
 	 */
 	const handleSelect = (range) => {
 		let startDT = null;
@@ -136,16 +134,15 @@ export default function ReactDateRangePicker(props) {
 		} else {
 			startDT = formatDate(range?._d);
 		}
-		// setSelectedDateRange(range);
-
 		handleDateSelection(range, startDT, endDT, selectionType);
 		setOpenCalender(false);
 	};
+	// below commented method is used for End Of month buttons click
 	/**
 	 * @function onChange - This is used to handle end of month date selection
 	 * @param {Date} maxDateRange - This will contain user selected end of month date
 	 */
-	const onChange = (maxDateRange) => {
+	/*const onChange = (maxDateRange) => {
 		let momentDate = null;
 		let startDT = null;
 		let endDT = null;
@@ -158,7 +155,7 @@ export default function ReactDateRangePicker(props) {
 		}
 		// setSelectedDateRange(momentDate);
 		handleDateSelection(momentDate, startDT, endDT, selectionType);
-	};
+	};*/
 
 	/**
 	 * @function handleCycleChange - This is used to handle cycle change in date range picker
@@ -167,21 +164,20 @@ export default function ReactDateRangePicker(props) {
 	 * @param {Number} year - Current selected year
 	 */
 	const handleCycleChange = (id, quarterData, year) => {
-		const durationForQuarter = getEndDateForEveryMonthForQuarter(
+		// below commented code is used for End Of month buttons
+		/*const durationForQuarter = getEndDateForEveryMonthForQuarter(
 			quarterData?.startDate,
 			quarterData?.endDate,
 			year,
 			cycleDuration
 		);
+		durationForQuarter && setDurationCycleDetailForRange(durationForQuarter);*/
 		const momentDate =
 			selectionType === 'range'
 				? moment().range(new Date(quarterData?.startDate), new Date(quarterData?.endDate))
 				: moment(new Date(quarterData?.startDate));
-		durationForQuarter && setDurationCycleDetailForRange(durationForQuarter);
 		quarterData?.startDate && setSelectedMinDate(new Date(quarterData?.startDate));
 		quarterData?.endDate && setSelectedMaxDate(new Date(quarterData?.endDate));
-		// setSelectedDateRange(momentDate);
-		// updateDueDays(quarterData?.startDate, quarterData?.endDate);
 
 		quarterData?.organisationCycleId && setCurrentCycleId(quarterData?.organisationCycleId);
 		year && setCurrentSelectedCycleYear(year);
