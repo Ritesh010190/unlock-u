@@ -582,7 +582,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 															// dueDaysDiff={dueDaysDiff}
 															// setDueDaysDiff={setDueDaysDiff}
 															isCurrectCycle={props.userSelectedCycle.organisationCycleId}
-															isCycleVisible={true}
+															isCycleVisible={false}
 															isEndOfMonthVisible={false}
 															numberOfCalendars={Enums.TWO}
 															selectedDateRange={selectedDateRange}

@@ -151,7 +151,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 	 * @param date
 	 * @param _name
 	 */
-	const handleDateChange = (date: any, _name: any) => {
+	const handleDateChange = (date: any, _name: any, startDate: any) => {
 		setOpenCalender(false);
 		const updatedData = objectiveDetail.myGoalsDetails.map((item: any) => {
 			const datesDifferenceInDays = moment(new Date(item.dueDate || new Date())).isAfter(
@@ -167,11 +167,16 @@ export const CreateObjective: React.FC<any> = (props) => {
 		setObjectiveDetail({
 			...objectiveDetail,
 			endDate: formatDate(date),
+			startDate: formatDate(startDate),
 			myGoalsDetails: [...updatedData],
 			isTyped: true,
 		});
 		getCallAutoSave({ ...objectiveDetail, endDate: formatDate(date), myGoalsDetails: [...updatedData], isTyped: true });
 	};
+
+	useEffect(() => {
+		console.log(objectiveDetail);
+	}, [objectiveDetail]);
 
 	/**
 	 *

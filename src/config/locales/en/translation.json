@@ -928,15 +928,17 @@
 	"noOkrFound": "No OKRs found for the selected filter",
 	"duringGracePeriod": "Account for this past cycle is locked. You can only update your OKR progress",
 	"afterGracePeriod": "Your execution cycle has ended and hence account for this past cycle is locked",
-	"setATimeframe":"Set a Timeframe",
+	"setATimeframe": "Set a Timeframe",
 	"pastCycles": "Past Cycles",
 	"pastCycle": "Past Cycle",
-	"futureCycle":"Future Cycle",
+	"futureCycle": "Future Cycle",
 	"yourPastOKRsCycles": "Your past OKRs cycles",
 	"planningPeriodDes": "Users can trigger next cycle planning emails in the current cycle itself",
 	"planningPeriodLabel": "Planning Period Trigger for Emails",
 	"ExecutionPeriodDes": "Users can trigger execution phase emails even with 'No Lock' in the system",
 	"ExecutionPeriodLabel": "Execution Period Trigger for Emails",
 	"progRestricted": "Progress update is restricted",
-	"withoutOwnerText":"Team selected has no Team Leader assigned yet. Dummy user \"Unlock Valet\" will be marked as a Temporary owner of this OKR & will be automatically replaced once admin adds a Leader for this team."
+	"withoutOwnerText": "Team selected has no Team Leader assigned yet. Dummy user \"Unlock Valet\" will be marked as a Temporary owner of this OKR & will be automatically replaced once admin adds a Leader for this team.",
+	"onSelectFutureOkrWithContributors": "Objective cycle have been modified which will be updated for all O/KR(s) and its contributor(s). Do you want to continue?",
+	"onSelectFutureOkrWithNoContributor": "You have modified Objective dates to future date that will move this okr to future cycle. Do you want to continue?"
 }

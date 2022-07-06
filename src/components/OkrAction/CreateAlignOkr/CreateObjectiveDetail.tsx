@@ -50,11 +50,13 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 
 	const loginUserAvatar = getUserDetails();
 	const [modalPropsOKR, setModalPropsOKR] = useState<any>({ open: false, type: '', message: '', module: '', data: {} });
-	const handleDateCloseModal = (event: any, type: Number) => {
+	const handleDateCloseModal = (event: any, type: Number, startDate?: any) => {
 		if (type === 1) {
 			if (modalPropsOKR.type === 'updateDateForOKR') {
 				setModalPropsOKR({ open: false, type: '', message: '', module: '', data: {} });
-				handleDateChange(modalPropsOKR.data.date, '');
+				handleDateChange(modalPropsOKR.data.date, '', modalPropsOKR.data.startDate);
+			} else if (modalPropsOKR.type === 'createFutureOkr') {
+				setModalPropsOKR({ open: false, type: '', message: '', module: '', data: {} });
 			}
 		}
 		setModalPropsOKR({ open: false, type: '', message: '', module: '' });
@@ -229,6 +231,9 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [activeOnboardingPanel]);
+
+	const [selectedCycleDetails, setSelectedCycleDetails] = useState<any>(props.userSelectedCycle);
+
 	return (
 		<Collapse in={showAddGoal}>
 			<Box className='create-okr-card' id='create-okr-card'>
@@ -300,8 +305,10 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 													selectionType: String,
 													isCycleChanged: Boolean
 												) => {
+													debugger;
 													if (!isCycleChanged) {
 														// dateChangeHandler(range, start, end, selectionType);
+														setSelectedDateRange(range);
 														setModalPropsOKR({
 															open: true,
 															type: 'updateDateForOKR',
@@ -309,19 +316,26 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 																? t('updateObjectiveAttribute')
 																: t('updateObjAttrNoContributor'),
 															module: 'user',
-															data: { date: end, okr: objectiveDetail },
+															data: { date: end, okr: objectiveDetail, startDate: start },
 														});
+													} else {
+														// updateDueDays(start, end, selectionType);
 														setSelectedDateRange(range);
+														// setModalPropsOKR({
+														// 	open: true,
+														// 	type: 'createFutureOkr',
+														// 	message: hasContributor(objectiveDetail)
+														// 		? t('onSelectFutureOkrWithContributors')
+														// 		: t('onSelectFutureOkrWithNoContributor'),
+														// 	module: 'user',
+														// 	data: { date: end, okr: objectiveDetail, startDate: start },
+														// });
 													}
-													// else {
-													// 	updateDueDays(start, end, selectionType);
-													// 	setSelectedDateRange(range);
-													// }
 												}}
 												bottomChildComponent={<Typography variant='body2'>{`Due in ${10} days`}</Typography>}
 												allCycleDetails={allCycleDetails}
-												// selectedCycleDetails={selectedCycleDetails}
-												// setSelectedCycleDetails={setSelectedCycleDetails}
+												selectedCycleDetails={selectedCycleDetails}
+												setSelectedCycleDetails={setSelectedCycleDetails}
 												// dueDaysDiff={dueDaysDiff}
 												// setDueDaysDiff={setDueDaysDiff}
 												isCurrectCycle={props.userSelectedCycle.organisationCycleId}
