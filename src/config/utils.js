@@ -884,3 +884,10 @@ export const signalRConnection = (topicName) => {
 		}, 5000);
 	});
 };
+
+export const getDueDays = (startDt, endDt) => {
+	const startDateValue = moment(startDt);
+	const endDateValue = moment(endDt);
+	const diffInDays = endDateValue.diff(startDateValue, 'days');
+	return diffInDays;
+};

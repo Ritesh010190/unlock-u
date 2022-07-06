@@ -11,6 +11,7 @@ import {
 } from '../../../config/svg/CommonSvg';
 import { Enums } from '../../../config/enums';
 import {
+	getDueDays,
 	getMinDate,
 	getRandomBackgroundColor,
 	getRandomColor,
@@ -1311,10 +1312,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 
 	const updateDueDays = (startDt: any, endDt: any, rangeSelectionType: String) => {
 		if (rangeSelectionType === 'range') {
-			console.log('updateDueDays ===> ', startDt, endDt);
-			const satertDateValue = moment(startDt);
-			const endDateValue = moment(endDt);
-			const diffInDays = endDateValue.diff(satertDateValue, 'days');
+			const diffInDays = getDueDays(startDt, endDt);
 			setDueDaysDiff(diffInDays);
 		}
 	};
