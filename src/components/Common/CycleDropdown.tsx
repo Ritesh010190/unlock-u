@@ -27,6 +27,7 @@ export const CycleDropdown: React.FC<any> = (props) => {
 		selectedCycleDetails,
 		currentCycleYear,
 		isCurrectCycle,
+		isCycleDisable,
 	} = props;
 	const { t } = useTranslation();
 

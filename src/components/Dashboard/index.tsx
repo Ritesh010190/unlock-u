@@ -130,15 +130,17 @@ export const Dashboard: React.FC<any> = (props) => {
 								</Box>
 								<Box className='p-card-title-right'>
 									{isDeltaVisible && (
-										<Typography
-											id='delta-progress-started'
-											variant='body2'
-											className='progress-started'
-											// onClick={handleProgressOpen}
-										>
-											{deltaProgress <= 0 ? <ProgressDownArrow /> : <ProgressUpArrow />}
-											{deltaProgress}%
-										</Typography>
+										<Tooltip title={`${t('deltaProgressHover')}`} arrow classes={{ popper: 'tooltip-layout2' }}>
+											<Typography
+												id='delta-progress-started'
+												variant='body2'
+												className='progress-started'
+												// onClick={handleProgressOpen}
+											>
+												{deltaProgress < 0 ? <ProgressDownArrow /> : deltaProgress > 0 ? <ProgressUpArrow /> : ''}
+												{deltaProgress}%
+											</Typography>
+										</Tooltip>
 									)}
 								</Box>
 							</Box>

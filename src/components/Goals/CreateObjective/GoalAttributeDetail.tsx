@@ -11,6 +11,7 @@ import {
 } from '../../../config/svg/CommonSvg';
 import { Enums } from '../../../config/enums';
 import {
+	getDueDays,
 	getMinDate,
 	getRandomBackgroundColor,
 	getRandomColor,
@@ -19,9 +20,6 @@ import {
 } from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
 import { getLocalStorageItem } from '../../../services/StorageService';
-import { OKRCKEditor } from '../../Common/OKRCKEditor';
-import { DownFilledArrow, SelectArrow } from '../../../config/svg/ArrowSvg';
-import { SearchOwnerPopover } from './SearchOwnerPopover';
 import AlertDialog from '../../Common/Dialog';
 import { LinkObjectivePopover } from '../LinkObjectivePopover';
 import { TeamsOkr } from '../TeamsOkr/TeamsOkr';
@@ -29,7 +27,6 @@ import { CallOutTooltip } from '../../OkrAction/CallOutTooltip';
 import { calloutsDataForObjective, defaultCalloutProps } from '../../../config/constant';
 import { ErrorIcon } from '../../../config/svg/formElementIcons';
 import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
-import moment from 'moment';
 
 export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const {
@@ -57,12 +54,10 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		isCoachAccess,
 		isNewOkr,
 		setGaolAttrDateError,
-		getCycleDetails,
 	} = props;
 
 	const { goalTypes } = Boolean(okrMasterData) && okrMasterData;
 	const isPrivate = getLocalStorageItem('isPrivate');
-	const cycleId = getLocalStorageItem('cycleId') && parseInt(getLocalStorageItem('cycleId') || '0');
 	const [objDesc, setObjDesc] = useState<boolean>(false);
 	const [showTeamsOkr, setShowTeamsOkr] = useState<boolean>(false);
 	const [currentGoalId, setCurrentGoalId] = useState<number>(0);
@@ -89,17 +84,20 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const [linkObjectiveUserAnchorEl, setLinkObjectiveUserAnchorEl] = useState<HTMLElement | null>(null);
 	const [linkObjectiveUserOpen, setLinkObjectiveUserOpen] = useState<boolean>(false);
 	const [isLinkObjectiveInitiated, setIsLinkObjectiveInitiated] = useState<boolean>(false);
-	const [currentValue, setCurrentValue] = useState(0);
 	const [nature, setNature] = useState<number>(0);
 	const [otherTeams, setOtherTeams] = useState<number>(0);
 	const [myTeams, setMyTeams] = useState<number>(0);
-	const [allCycleDetails, setAllCycleDetails] = useState<any>(null);
 	//callout popup
 	const [showCallouts, setShowCallouts] = useState<boolean>(false);
+
+	// Added below code for Date Range Picker ==> Start
+	const cycleId = getLocalStorageItem('cycleId') && parseInt(getLocalStorageItem('cycleId') || '0');
+	const cycleDetail = getLocalStorageItem('cycleDetail') && JSON.parse(getLocalStorageItem('cycleDetail') || '');
 	const [selectedCycleDetails, setSelectedCycleDetails] = useState<any>(null);
 	const [dueDaysDiff, setDueDaysDiff] = useState<any>(0);
 	const [isCurrectCycle, setIsCurrectCycle] = useState<any>(null);
 	const [selectedDateRange, setSelectedDateRange] = useState<any>();
+	const [allCycleDetails, setAllCycleDetails] = useState<any>(cycleDetail);
 	const selectionType = 'range';
 
 	useEffect(() => {
@@ -114,15 +112,17 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				}
 			});
 		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [allCycleDetails]);
 	useEffect(() => {
 		if (selectionType === 'range') {
-			const satertDateValue = goalsAttribute.startDate ? goalsAttribute.startDate : objectiveDetail.startDate;
+			const startDateValue = goalsAttribute.startDate ? goalsAttribute.startDate : objectiveDetail.startDate;
 			const endDateValue = goalsAttribute.endDate ? goalsAttribute.endDate : objectiveDetail.endDate;
-			updateDueDays(satertDateValue, endDateValue, selectionType);
+			updateDueDays(startDateValue, endDateValue, selectionType);
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [goalsAttribute]);
+	}, []);
+	// Added below code for Date Range Picker ==> End
 
 	useEffect(() => {
 		if (getLocalStorageItem('showCallouts')) {
@@ -167,22 +167,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [showPrevForSubmitCallouts]);
-
-	useEffect(() => {
-		!allCycleDetails &&
-			getCycleDetails(`organisationId=${loggedInUserDetail.organisationId}`).then((resp: any) => {
-				if (resp.status === 200) {
-					try {
-						if (resp.data.entity && resp.data.entity.cycleStart === 'Active') {
-							setAllCycleDetails(resp.data.entity);
-						} else if (resp.data.entity && resp.data.entity.cycleStart === 'InActive') {
-							// showErrorPopup();
-						}
-					} catch (err) {}
-				}
-			});
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [allCycleDetails]);
 
 	const nextCallout = (currentCalloutIndex: Number) => {
 		if (currentCalloutIndex === 0) {
@@ -1243,8 +1227,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		);
 	};
 
+	// Added below code for Date Range Picker ==> Start
 	const dateChangeHandler = (range: any, start: any, end: any, selectionType: any) => {
-		console.log(range, start, end, selectionType);
 		const dateDetails = { startDate: { date: start }, endDate: { date: end }, range };
 		if (start) {
 			if (goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal') {
@@ -1309,13 +1293,11 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 
 	const updateDueDays = (startDt: any, endDt: any, rangeSelectionType: String) => {
 		if (rangeSelectionType === 'range') {
-			console.log('updateDueDays ===> ', startDt, endDt);
-			const satertDateValue = moment(startDt);
-			const endDateValue = moment(endDt);
-			const diffInDays = endDateValue.diff(satertDateValue, 'days');
+			const diffInDays = getDueDays(startDt, endDt);
 			setDueDaysDiff(diffInDays);
 		}
 	};
+	// Added below code for Date Range Picker ==> End
 
 	return (
 		<Fragment>
@@ -1850,15 +1832,14 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								allCycleDetails={allCycleDetails}
 								selectedCycleDetails={selectedCycleDetails}
 								setSelectedCycleDetails={setSelectedCycleDetails}
-								dueDaysDiff={dueDaysDiff}
-								setDueDaysDiff={setDueDaysDiff}
 								isCurrectCycle={isCurrectCycle}
 								isCycleVisible={true}
-								isEndOfMonthVisible={false}
 								numberOfCalendars={Enums.TWO}
 								selectionType={selectionType}
 								selectedDateRange={selectedDateRange}
 								setSelectedDateRange={setSelectedDateRange}
+								isDateRangeTextFieldVisible={true}
+								isOnlyDueDateVisible={false}
 							/>
 							<Box className='cycle-and-remaining-days'>
 								<Typography variant='h6'>

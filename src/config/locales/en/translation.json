@@ -924,7 +924,7 @@
 	"notAvailable": "not available",
 	"internalServer500": "We're experiencing an internal server problem. Please try again later or contact admin.",
 	"refreshUpdate": "Refresh to see updates.",
-	"notSameCycle": "The message you're accessing is from a previous cycle {{notSameCycle}}, please go to previous cycle from the top to view the message.",
+	"notSameCycle": "The message you're accessing is from another cycle {{notSameCycle}}, please go to that cycle from the top to view the message.",
 	"noOkrFound": "No OKRs found for the selected filter",
 	"duringGracePeriod": "Account for this past cycle is locked. You can only update your OKR progress",
 	"afterGracePeriod": "Your execution cycle has ended and hence account for this past cycle is locked",
@@ -940,5 +940,6 @@
 	"progRestricted": "Progress update is restricted",
 	"withoutOwnerText": "Team selected has no Team Leader assigned yet. Dummy user \"Unlock Valet\" will be marked as a Temporary owner of this OKR & will be automatically replaced once admin adds a Leader for this team.",
 	"onSelectFutureOkrWithContributors": "Objective cycle have been modified which will be updated for all O/KR(s) and its contributor(s). Do you want to continue?",
-	"onSelectFutureOkrWithNoContributor": "You have modified Objective dates to future date that will move this okr to future cycle. Do you want to continue?"
+	"onSelectFutureOkrWithNoContributor": "You have modified Objective dates to future date that will move this okr to future cycle. Do you want to continue?",
+	"deltaProgressHover": "Progress percentage updated since past 7 days"
 }

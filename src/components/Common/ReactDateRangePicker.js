@@ -4,12 +4,14 @@ import DateRangePicker from 'react-daterange-picker';
 import { CycleDropdown } from './CycleDropdown';
 import 'react-daterange-picker/dist/css/react-calendar.css';
 import moment from 'moment';
-import { formatDate, getEndDateForEveryMonthForQuarter } from '../../config/utils';
+import { formatDate, getEndDateForEveryMonthForQuarter, getMonthDateYear } from '../../config/utils';
 import { OKRPopover } from './OKRPopover';
 import { getLocalStorageItem } from '../../services/StorageService';
 import { Enums } from '../../config/enums';
+import AlertDialog from './Dialog';
 
-const ToolbarComponent = ({ durationCycleDetailForRange, onChange, maximumDate }) => {
+// Not in use for now == below commented code is used for End Of month buttons
+/*const ToolbarComponent = ({ durationCycleDetailForRange, onChange, maximumDate }) => {
 	return Boolean(durationCycleDetailForRange) && durationCycleDetailForRange.length ? (
 		<Box className='calender-toolbar'>
 			{durationCycleDetailForRange.map((item, index) =>
@@ -43,7 +45,7 @@ const ToolbarComponent = ({ durationCycleDetailForRange, onChange, maximumDate }
 	) : (
 		<Fragment />
 	);
-};
+};*/
 
 export default function ReactDateRangePicker(props) {
 	const {
@@ -53,7 +55,7 @@ export default function ReactDateRangePicker(props) {
 		popperAnchorPosition,
 		bottomChildComponent = <></>, // This will be used to show any custom component in date range bottom part
 		handleDateSelection,
-		durationCycleDetail,
+		// durationCycleDetail, // This will be used for End Of month buttons creation
 		minimumDate,
 		maximumDate,
 		satertDateValue,
@@ -61,15 +63,15 @@ export default function ReactDateRangePicker(props) {
 		allCycleDetails,
 		selectedCycleDetails,
 		setSelectedCycleDetails,
-		dueDaysDiff,
-		setDueDaysDiff,
 		isCurrectCycle,
 		isCycleVisible = false,
-		isEndOfMonthVisible = false,
 		numberOfCalendars = Enums.TWO,
 		selectionType = 'range',
 		selectedDateRange,
 		setSelectedDateRange,
+		isDateRangeTextFieldVisible,
+		isOnlyDueDateVisible,
+		isCycleDisable = false,
 	} = props;
 	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
 	const cycleId = getLocalStorageItem('cycleId') || null;
@@ -84,9 +86,13 @@ export default function ReactDateRangePicker(props) {
 	const [selectedMaxDate, setSelectedMaxDate] = useState(maximumDate);
 	const [calenderAnchorEl, setCalenderAnchorEl] = useState(null);
 	const [openCalender, setOpenCalender] = useState(false);
-	const [durationCycleDetailForRange, setDurationCycleDetailForRange] = useState(durationCycleDetail);
+	// const [durationCycleDetailForRange, setDurationCycleDetailForRange] = useState(durationCycleDetail);
 	const [currentCycleId, setCurrentCycleId] = useState(cycleId);
 	const [currentSelectedCycleYear, setCurrentSelectedCycleYear] = useState(currentCycleYear);
+	const [modalProps, setModalProps] = useState({
+		open: false,
+		message: '',
+	});
 
 	// useEffect(() => {
 	// 	minimumDate && setSelectedMinDate(minimumDate);
@@ -106,6 +112,7 @@ export default function ReactDateRangePicker(props) {
 				? moment().range(new Date(satertDateValue), new Date(endDateValue))
 				: moment(new Date(satertDateValue))
 		);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
 	/**
@@ -121,7 +128,7 @@ export default function ReactDateRangePicker(props) {
 
 	/**
 	 * @function handleSelect - This is used to handle date range selection from calender
-	 * @param {Object} range - This will conrains start and end date in moment format
+	 * @param {Object} range - This will contains start and end date in moment format
 	 */
 	const handleSelect = (range) => {
 		let startDT = null;
@@ -132,16 +139,15 @@ export default function ReactDateRangePicker(props) {
 		} else {
 			startDT = formatDate(range?._d);
 		}
-		// setSelectedDateRange(range);
-
 		handleDateSelection(range, startDT, endDT, selectionType);
 		setOpenCalender(false);
 	};
+	// below commented method is used for End Of month buttons click
 	/**
 	 * @function onChange - This is used to handle end of month date selection
 	 * @param {Date} maxDateRange - This will contain user selected end of month date
 	 */
-	const onChange = (maxDateRange) => {
+	/*const onChange = (maxDateRange) => {
 		let momentDate = null;
 		let startDT = null;
 		let endDT = null;
@@ -154,7 +160,7 @@ export default function ReactDateRangePicker(props) {
 		}
 		// setSelectedDateRange(momentDate);
 		handleDateSelection(momentDate, startDT, endDT, selectionType);
-	};
+	};*/
 
 	/**
 	 * @function handleCycleChange - This is used to handle cycle change in date range picker
@@ -163,21 +169,34 @@ export default function ReactDateRangePicker(props) {
 	 * @param {Number} year - Current selected year
 	 */
 	const handleCycleChange = (id, quarterData, year) => {
-		const durationForQuarter = getEndDateForEveryMonthForQuarter(
+		// below commented code is used for End Of month buttons
+		/*const durationForQuarter = getEndDateForEveryMonthForQuarter(
 			quarterData?.startDate,
 			quarterData?.endDate,
 			year,
 			cycleDuration
 		);
+		durationForQuarter && setDurationCycleDetailForRange(durationForQuarter);*/
+		if (selectedCycleDetails?.organisationCycleId !== quarterData?.organisationCycleId) {
+			setModalProps({
+				...modalProps,
+				open: true,
+				message: 'Test Message',
+				type: 'dateRangeCycleChange',
+				cycleDetails: { quarterData, year },
+			});
+		} else {
+			setModalProps({ open: false, message: '' });
+			updateCycleDetails(quarterData, year);
+		}
+	};
+	const updateCycleDetails = (quarterData, year) => {
 		const momentDate =
 			selectionType === 'range'
 				? moment().range(new Date(quarterData?.startDate), new Date(quarterData?.endDate))
 				: moment(new Date(quarterData?.startDate));
-		durationForQuarter && setDurationCycleDetailForRange(durationForQuarter);
 		quarterData?.startDate && setSelectedMinDate(new Date(quarterData?.startDate));
 		quarterData?.endDate && setSelectedMaxDate(new Date(quarterData?.endDate));
-		// setSelectedDateRange(momentDate);
-		// updateDueDays(quarterData?.startDate, quarterData?.endDate);
 
 		quarterData?.organisationCycleId && setCurrentCycleId(quarterData?.organisationCycleId);
 		year && setCurrentSelectedCycleYear(year);
@@ -186,19 +205,32 @@ export default function ReactDateRangePicker(props) {
 		handleDateSelection(momentDate, quarterData?.startDate, quarterData?.endDate, selectionType, true);
 	};
 
+	const handleCloseModal = (e, action) => {
+		if (action === 1) {
+			const { cycleDetails } = modalProps;
+			updateCycleDetails(cycleDetails?.quarterData, cycleDetails?.year);
+		} else {
+			//
+		}
+		setModalProps({ open: false, message: '' });
+	};
+
 	return (
 		<>
-			<input
-				type='text'
-				className='form-control'
-				readOnly={true}
-				value={
-					selectedDateRange && selectedDateRange.start && selectedDateRange.end
-						? `${formatDate(selectedDateRange.start)} - ${formatDate(selectedDateRange.end)}`
-						: ''
-				}
-				onClick={handleCalenderToggle}
-			/>
+			{isDateRangeTextFieldVisible && (
+				<input
+					type='text'
+					className='form-control'
+					readOnly={true}
+					value={
+						selectedDateRange && selectedDateRange.start && selectedDateRange.end
+							? `${getMonthDateYear(selectedDateRange.start)} - ${getMonthDateYear(selectedDateRange.end)}`
+							: ''
+					}
+					onClick={handleCalenderToggle}
+				/>
+			)}
+			{isOnlyDueDateVisible && <Typography>Jul 14</Typography>}
 			<OKRPopover
 				open={openCalender}
 				setOpen={setOpenCalender}
@@ -226,6 +258,7 @@ export default function ReactDateRangePicker(props) {
 								selectedCycleDetails={selectedCycleDetails}
 								currentCycleYear={currentCycleYear}
 								isCurrectCycle={isCurrectCycle}
+								isCycleDisable={isCycleDisable}
 							/>
 						)}
 					</Box>
@@ -252,6 +285,12 @@ export default function ReactDateRangePicker(props) {
 					</Box>
 				</Box>
 			</OKRPopover>
+			<AlertDialog
+				module={modalProps?.type === 'dateRangeCycleChange'}
+				message={modalProps?.message}
+				handleCloseModal={handleCloseModal}
+				modalOpen={modalProps?.open}
+			/>
 		</>
 	);
 }
