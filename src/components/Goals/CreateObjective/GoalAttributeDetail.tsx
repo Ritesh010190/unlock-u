@@ -99,6 +99,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const [selectedCycleDetails, setSelectedCycleDetails] = useState<any>(null);
 	const [dueDaysDiff, setDueDaysDiff] = useState<any>(0);
 	const [isCurrectCycle, setIsCurrectCycle] = useState<any>(null);
+	const [selectedDateRange, setSelectedDateRange] = useState<any>();
 	const selectionType = 'range';
 
 	useEffect(() => {
@@ -118,9 +119,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		if (selectionType === 'range') {
 			const satertDateValue = goalsAttribute.startDate ? goalsAttribute.startDate : objectiveDetail.startDate;
 			const endDateValue = goalsAttribute.endDate ? goalsAttribute.endDate : objectiveDetail.endDate;
-			const startDt = moment(satertDateValue);
-			const endDt = moment(endDateValue);
-			setDueDaysDiff(endDt.diff(startDt, 'days'));
+			updateDueDays(satertDateValue, endDateValue, selectionType);
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [goalsAttribute]);
@@ -965,11 +964,18 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const handleCloseModal = (e: any, action: any) => {
 		if (action === 1) {
 			if (modalProps.type === 'updateDateForKR') {
-				if (modalProps.data.type === 'startDate') {
-					updateStartDate(modalProps.data.date);
-				} else if (modalProps.data.type === 'dueDate') {
-					updateDueDate(modalProps.data.date);
+				const { dateDetails } = modalProps.data;
+				if (dateDetails) {
+					updateStartDate(dateDetails?.startDate.date || modalProps.data.date);
+					updateDueDate(dateDetails?.endDate.date || modalProps.data.date);
+					dateDetails?.range && setSelectedDateRange(dateDetails?.range);
+					updateDueDays(dateDetails?.startDate?.date, dateDetails?.endDate?.date, selectionType);
 				}
+				// if (modalProps.data.type === 'startDate') {
+				// 	updateStartDate(modalProps.data.date);
+				// } else if (modalProps.data.type === 'dueDate') {
+				// 	updateDueDate(modalProps.data.date);
+				// }
 			} else {
 				setModalProps({ ...modalProps, open: false });
 				resetObjectiveId();
@@ -978,6 +984,9 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			if (modalProps.type === 'private') {
 				objectiveDetail.isPrivate = !modalProps.data;
 				setGoalsAttribute({ ...goalsAttribute, isPrivate: !modalProps.data });
+			}
+			if (modalProps.type === 'updateDateForKR') {
+				selectedDateRange && setSelectedDateRange(selectedDateRange);
 			}
 			setIsReset(false);
 		}
@@ -1236,6 +1245,76 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 
 	const dateChangeHandler = (range: any, start: any, end: any, selectionType: any) => {
 		console.log(range, start, end, selectionType);
+		const dateDetails = { startDate: { date: start }, endDate: { date: end }, range };
+		if (start) {
+			if (goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal') {
+				// setModalProps({
+				// 	open: true,
+				// 	type: 'updateDateForKR',
+				// 	message:
+				// 		goalDetail?.contributors?.length > 1 ? t('updateObjectiveAttribute') : t('updateObjAttrNoContributor'),
+				// 	module: 'user',
+				// 	event: null,
+				// 	data: { metricId: '', date: start, type: 'startDate', dateDetails },
+				// });
+			} else if (!Boolean(goalsAttribute?.goalObjectiveId)) {
+				// setModalProps({
+				// 	open: true,
+				// 	type: 'updateDateForKR',
+				// 	message: hasContributor(objectiveDetail) ? t('updateObjectiveAttribute') : t('updateObjAttrNoContributor'),
+				// 	module: 'user',
+				// 	event: null,
+				// 	data: { metricId: '', date: start, type: 'startDate', dateDetails },
+				// });
+			} else {
+				updateGoalStartDate(start, false);
+				range && setSelectedDateRange(range);
+				updateDueDays(start, end, selectionType);
+			}
+		}
+		if (start && end) {
+			setIsSaveDisabled(false);
+			if (
+				goalDetail &&
+				goalDetail.showAttributeDrawer &&
+				goalDetail.actionType === 'editGoal' &&
+				shouldDateChangePopup(goalsAttribute, end)
+			) {
+				//updateGoalDueDate(date, true);
+				setModalProps({
+					open: true,
+					type: 'updateDateForKR',
+					message:
+						goalDetail?.contributors?.length > 1 ? t('updateObjectiveAttribute') : t('updateObjAttrNoContributor'),
+					module: 'user',
+					event: null,
+					data: { metricId: '', date: end, type: 'dueDate', dateDetails },
+				});
+			} else if (!Boolean(goalsAttribute?.goalObjectiveId) && shouldDateChangePopup(objectiveDetail, end)) {
+				setModalProps({
+					open: true,
+					type: 'updateDateForKR',
+					message: hasContributor(objectiveDetail) ? t('updateObjectiveAttribute') : t('updateObjAttrNoContributor'),
+					module: 'user',
+					event: null,
+					data: { metricId: '', date: end, type: 'dueDate', dateDetails },
+				});
+			} else {
+				updateGoalDueDate(end, false);
+				range && setSelectedDateRange(range);
+				updateDueDays(start, end, selectionType);
+			}
+		}
+	};
+
+	const updateDueDays = (startDt: any, endDt: any, rangeSelectionType: String) => {
+		if (rangeSelectionType === 'range') {
+			console.log('updateDueDays ===> ', startDt, endDt);
+			const satertDateValue = moment(startDt);
+			const endDateValue = moment(endDt);
+			const diffInDays = endDateValue.diff(satertDateValue, 'days');
+			setDueDaysDiff(diffInDays);
+		}
 	};
 
 	return (
@@ -1552,6 +1631,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								)}
 						</Box>
 						<Box
+							style={{ display: 'none' }}
 							className='drawer-input-field drawer-date-field helperText-bottom'
 							{...({ ref: inputRefOkrDate } as any)}
 						>
@@ -1752,13 +1832,19 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 										? objectiveDetail.endDate
 										: new Date(currentCycleEndDate)
 								}
-								handleDateSelection={(range: any, start: any, end: any, selectionType: String) => {
-									if (selectionType === 'range') {
-										const startDt = moment(start);
-										const endDt = moment(end);
-										setDueDaysDiff(endDt.diff(startDt, 'days'));
+								handleDateSelection={(
+									range: any,
+									start: any,
+									end: any,
+									selectionType: String,
+									isCycleChanged: Boolean
+								) => {
+									if (!isCycleChanged) {
+										dateChangeHandler(range, start, end, selectionType);
+									} else {
+										updateDueDays(start, end, selectionType);
+										setSelectedDateRange(range);
 									}
-									dateChangeHandler(range, start, end, selectionType);
 								}}
 								bottomChildComponent={<Typography variant='body2'>{`Due in ${dueDaysDiff} days`}</Typography>}
 								allCycleDetails={allCycleDetails}
@@ -1768,9 +1854,11 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								setDueDaysDiff={setDueDaysDiff}
 								isCurrectCycle={isCurrectCycle}
 								isCycleVisible={true}
-								isEndOfMonthVisible={true}
+								isEndOfMonthVisible={false}
 								numberOfCalendars={Enums.TWO}
 								selectionType={selectionType}
+								selectedDateRange={selectedDateRange}
+								setSelectedDateRange={setSelectedDateRange}
 							/>
 							<Box className='cycle-and-remaining-days'>
 								<Typography variant='h6'>

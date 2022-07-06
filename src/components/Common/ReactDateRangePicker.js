@@ -1,4 +1,4 @@
-import React, { Fragment, useState } from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 import { Box, Button, Typography } from '@material-ui/core';
 import DateRangePicker from 'react-daterange-picker';
 import { CycleDropdown } from './CycleDropdown';
@@ -68,16 +68,18 @@ export default function ReactDateRangePicker(props) {
 		isEndOfMonthVisible = false,
 		numberOfCalendars = Enums.TWO,
 		selectionType = 'range',
+		selectedDateRange,
+		setSelectedDateRange,
 	} = props;
 	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
 	const cycleId = getLocalStorageItem('cycleId') || null;
 	const currentCycleYear = getLocalStorageItem('year') || null;
 
-	const [selectedDateRange, setSelectedDateRange] = useState(
-		selectionType === 'range'
-			? moment().range(new Date(satertDateValue), new Date(endDateValue))
-			: moment(new Date(satertDateValue))
-	);
+	// const [selectedDateRange, setSelectedDateRange] = useState(
+	// 	selectionType === 'range'
+	// 		? moment().range(new Date(satertDateValue), new Date(endDateValue))
+	// 		: moment(new Date(satertDateValue))
+	// );
 	const [selectedMinDate, setSelectedMinDate] = useState(minimumDate);
 	const [selectedMaxDate, setSelectedMaxDate] = useState(maximumDate);
 	const [calenderAnchorEl, setCalenderAnchorEl] = useState(null);
@@ -97,6 +99,14 @@ export default function ReactDateRangePicker(props) {
 	// useEffect(() => {
 	// 	durationCycleDetail && setDurationCycleDetailForRange(durationCycleDetail);
 	// }, [durationCycleDetail]);
+
+	useEffect(() => {
+		setSelectedDateRange(
+			selectionType === 'range'
+				? moment().range(new Date(satertDateValue), new Date(endDateValue))
+				: moment(new Date(satertDateValue))
+		);
+	}, []);
 
 	/**
 	 * @function handleCalenderToggle - this is used to open date range pop up
@@ -122,7 +132,7 @@ export default function ReactDateRangePicker(props) {
 		} else {
 			startDT = formatDate(range?._d);
 		}
-		setSelectedDateRange(range);
+		// setSelectedDateRange(range);
 
 		handleDateSelection(range, startDT, endDT, selectionType);
 		setOpenCalender(false);
@@ -142,7 +152,7 @@ export default function ReactDateRangePicker(props) {
 		} else {
 			momentDate = moment(new Date(maxDateRange));
 		}
-		setSelectedDateRange(momentDate);
+		// setSelectedDateRange(momentDate);
 		handleDateSelection(momentDate, startDT, endDT, selectionType);
 	};
 
@@ -166,19 +176,14 @@ export default function ReactDateRangePicker(props) {
 		durationForQuarter && setDurationCycleDetailForRange(durationForQuarter);
 		quarterData?.startDate && setSelectedMinDate(new Date(quarterData?.startDate));
 		quarterData?.endDate && setSelectedMaxDate(new Date(quarterData?.endDate));
-		setSelectedDateRange(momentDate);
-		updateDueDays(quarterData?.startDate, quarterData?.endDate);
+		// setSelectedDateRange(momentDate);
+		// updateDueDays(quarterData?.startDate, quarterData?.endDate);
 
 		quarterData?.organisationCycleId && setCurrentCycleId(quarterData?.organisationCycleId);
 		year && setCurrentSelectedCycleYear(year);
 		setSelectedCycleDetails({ ...quarterData, year });
 
-		handleDateSelection(momentDate, quarterData?.startDate, quarterData?.endDate, selectionType);
-	};
-	const updateDueDays = (startDt, endDt) => {
-		const satertDateValue = moment(startDt);
-		const endDateValue = moment(endDt);
-		setDueDaysDiff(endDateValue.diff(satertDateValue, 'days'));
+		handleDateSelection(momentDate, quarterData?.startDate, quarterData?.endDate, selectionType, true);
 	};
 
 	return (
@@ -224,13 +229,13 @@ export default function ReactDateRangePicker(props) {
 							/>
 						)}
 					</Box>
-					{isEndOfMonthVisible && (
+					{/* {isEndOfMonthVisible && (
 						<ToolbarComponent
 							durationCycleDetailForRange={durationCycleDetailForRange}
 							onChange={onChange}
 							maximumDate={selectedMaxDate}
 						/>
-					)}
+					)} */}
 					<DateRangePicker
 						numberOfCalendars={numberOfCalendars}
 						selectionType={selectionType} // single or range
