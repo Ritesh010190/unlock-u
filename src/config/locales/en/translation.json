@@ -938,5 +938,5 @@
 	"ExecutionPeriodLabel": "Execution Period Trigger for Emails",
 	"progRestricted": "Progress update is restricted",
 	"withoutOwnerText":"Team selected has no Team Leader assigned yet. Dummy user \"Unlock Valet\" will be marked as a Temporary owner of this OKR & will be automatically replaced once admin adds a Leader for this team.",
-	"deltaProgressHover":"Percentage change from last 7 days"
+	"deltaProgressHover":"Progress percentage updated since past 7 days"
 }
