@@ -233,6 +233,7 @@ export default function ReactDateRangePicker(props) {
 								selectedCycleDetails={selectedCycleDetails}
 								currentCycleYear={currentCycleYear}
 								isCurrectCycle={isCurrectCycle}
+								isCycleDisable={isCycleDisable}
 							/>
 						)}
 					</Box>
