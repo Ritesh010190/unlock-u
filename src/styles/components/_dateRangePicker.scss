@@ -111,13 +111,15 @@
             button {
                 padding: 0;
                 .MuiButton-label{
-                    width: 82px;
                     @include flex;
                     @include justify-content(space-between);
-                    flex-direction: row-reverse;
+                    font-size: $font-size-h6;
+                    font-weight: $font-weight-bold;
+                    color: $color-primary1;
                     svg {
-                        width: 1em;
-                        height: 1em;
+                        width: 14px;
+                        height: 14px;
+                        margin-right: 5px;
                         path {
                             fill: $color-primary1;
                         }
@@ -136,28 +138,5 @@
 		padding: 0;
 		border: 0;
 		margin: 0;
-	}
-	.cycle-and-remaining-days{
-		position: relative;
-		.days-remaining-chip{
-			padding: 2px 10px;
-			position: absolute;
-			top:-2px;
-			left:-9px;
-			visibility: hidden;
-			@include transition-default;
-			background: #F8F9F9;
-			@include border-radius(10px);
-			.MuiTypography-body2{
-                font-size: $font-size-subtitle2;
-				color: $color-primary1;
-				text-transform: uppercase;
-			}
-		}
-		&:hover{
-			.days-remaining-chip{
-				visibility: visible;
-			}
-		}
 	}
 }

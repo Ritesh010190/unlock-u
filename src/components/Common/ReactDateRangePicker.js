@@ -10,7 +10,7 @@ import { getLocalStorageItem } from '../../services/StorageService';
 import { Enums } from '../../config/enums';
 import AlertDialog from './Dialog';
 import { OKRButton } from './OKRButton';
-import { CalenderIcon } from '../../config/svg/CommonSvg';
+import { CalendarIcon } from '../../config/svg/CommonSvgIcon';
 
 // Not in use for now == below commented code is used for End Of month buttons
 /*const ToolbarComponent = ({ durationCycleDetailForRange, onChange, maximumDate }) => {
@@ -235,14 +235,9 @@ export default function ReactDateRangePicker(props) {
 			{isOnlyDueDateVisible && (
 				<Box className='timeline-field'>
 					<Box className='calendar-btn'>
-						<OKRButton text={getMonthDate(selectedDateRange.end)} icon={<CalenderIcon />} />
+						<OKRButton text={`${getMonthDate(selectedDateRange.end)} (Q3)`} icon={<CalendarIcon />} />
 					</Box>
-					<Box className='cycle-and-remaining-days'>
-						<Typography variant='h6'>Cycle, Q3</Typography>
-						<Box className='days-remaining-chip'>
-							<Typography variant='body2'>{`90 days remaining`}</Typography>
-						</Box>
-					</Box>
+					<Typography variant='h6'>{`90 days remaining`}</Typography>
 				</Box>
 			)}
 			<OKRPopover
