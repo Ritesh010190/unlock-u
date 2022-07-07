@@ -1127,7 +1127,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							<ListItem className='okr-col3'>
 								<Box className='date-settings'>
 									<Box className='calender-date' id={`cal-date-${okr.goalObjectiveId}`} onClick={handleUserClickOnCard}>
-										{/* {checkIfOkrList() &&
+										{checkIfOkrList() &&
 										findKrStatusPending(okr) &&
 										(checkOkrOwner(okr) ||
 											checkTeamIdAndOwner(okr) ||
@@ -1174,13 +1174,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											/>
 										) : (
 											getMonthDate(okr.dueDate)
-										)} */}
-										<Box className='timeline-field'>
-											<Box className='calendar-btn'>
-												<OKRButton text={`Sep 30 (Q3)`} icon={<CalendarIcon />} />
-											</Box>
-											<Typography variant='h6'>{`90 days remaining`}</Typography>
-										</Box>
+										)}
 									</Box>
 								</Box>
 							</ListItem>
